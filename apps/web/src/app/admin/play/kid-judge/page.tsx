@@ -8,7 +8,8 @@ import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { LOOP_KIND_KO } from '@/lib/play-factory/loop-classify'
-import { kidInventory, levelLabel, rightsOk, suggestKidBand } from '@/lib/play-factory/kid-judge'
+import { kidAiSuggestionMap, kidInventory, levelLabel, rightsOk, suggestKidBand } from '@/lib/play-factory/kid-judge'
+import kidAiFile from '@/lib/play-factory/kid-judge-ai-20261216.json'
 import { loadKidJudgeBooks } from '@/lib/play-factory/kid-judge-server'
 
 import { KidJudgeQueue, type KidQueueItem } from './KidJudgeQueue'
@@ -24,10 +25,11 @@ export default async function AdminPlayKidJudgePage() {
 
   // 대기열 순서: 권리 통과 → 모으기·잇기(섬 2, 가장 모자람) → 나머지 고리 → 판정 보류 → 레벨.
   const rank = (loop: string | null) => (loop === 'sort_pattern' ? 0 : loop ? 1 : 2)
+  const ai = kidAiSuggestionMap(kidAiFile)
   const items: KidQueueItem[] = books
     .filter((b) => b.ageBand === null)
     .sort((a, b) => Number(rightsOk(b.license)) - Number(rightsOk(a.license)) || rank(a.loop) - rank(b.loop) || levelLabel(a).localeCompare(levelLabel(b)) || a.title.localeCompare(b.title))
-    .map((b) => ({ id: b.id, title: b.title, source: b.source, status: b.status, level: levelLabel(b), loop: b.loop ? LOOP_KIND_KO[b.loop] : '판정 보류', rights: rightsOk(b.license), pages: b.pages, suggestion: suggestKidBand(b) }))
+    .map((b) => ({ id: b.id, title: b.title, source: b.source, status: b.status, level: levelLabel(b), loop: b.loop ? LOOP_KIND_KO[b.loop] : '판정 보류', rights: rightsOk(b.license), pages: b.pages, suggestion: suggestKidBand(b), ai: ai.get(b.id) ?? null }))
   const inv = kidInventory(books)
   const kidsTotal = inv.reduce((s, c) => s + c.count, 0)
 

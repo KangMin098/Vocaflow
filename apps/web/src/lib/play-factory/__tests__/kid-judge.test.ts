@@ -62,3 +62,22 @@ describe('kidInventory', () => {
     expect(rightsOk('CC BY-NC 4.0')).toBe(false)
   })
 })
+
+describe('kidAiSuggestionMap — 두 AI 제안(ai_review)', () => {
+  it('같으면 agree, 다르거나 하나 없으면 null · 모르는 값은 버린다', async () => {
+    const { kidAiSuggestionMap } = await import('../kid-judge')
+    const o = (verdict: string) => ({ verdict, reasons: 'r', flag_pages: [], review: 'ai_review', actor: 'ai:x', ai_model: 'm' })
+    const m = kidAiSuggestionMap({ books: [{ id: 'a', claude: o('kids'), codex: o('kids') }, { id: 'b', claude: o('kids'), codex: o('hold') }, { id: 'c', claude: o('weird'), codex: o('kids') }, { nope: 1 }] })
+    expect(m.size).toBe(3)
+    expect(m.get('a')?.agree).toBe('kids')
+    expect(m.get('b')?.agree).toBeNull()
+    expect(m.get('c')?.claude).toBeNull()
+    expect(m.get('c')?.agree).toBeNull()
+  })
+  it('저장소 제안 파일: 157권 · 모두 ai_review · 사람 판정 기록 없음', async () => {
+    const file = (await import('../kid-judge-ai-20261216.json')).default as { review: string; books: { claude: { review: string } | null; codex: { review: string } | null }[] }
+    expect(file.review).toBe('ai_review')
+    expect(file.books).toHaveLength(157)
+    expect(JSON.stringify(file)).not.toContain('human_review')
+  })
+})

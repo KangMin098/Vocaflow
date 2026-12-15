@@ -1,0 +1,3707 @@
+{
+ "version": 1,
+ "created_at": "2026-12-16",
+ "review": "ai_review",
+ "note": "두 AI 독립 제안(사람 판정 아님). library_books.age_band 에 쓰지 않는다 — 둘 다 kids 인 책의 쓰기는 사용자 승인 SQL 로만.",
+ "criteria": "docs/curriculum/AGE_BAND_CRITERIA.md",
+ "population": "library_books · 그림책 5원천 · published/ready · 쪽 글 있음 · age_band NULL · CC BY",
+ "reviewers": [
+  {
+   "actor": "ai:claude-subagent:kid-judge",
+   "ai_model": "claude-sonnet",
+   "input": "쪽 글 전부"
+  },
+  {
+   "actor": "ai:codex-cli:kid-judge",
+   "ai_model": "gpt-6-luna",
+   "input": "쪽 글 전부 · codex exec --sandbox read-only"
+  }
+ ],
+ "tally": {
+  "kids/kids": 142,
+  "all/kids": 3,
+  "kids/hold": 9,
+  "hold/kids": 1,
+  "teen/hold": 1,
+  "kids/all": 1
+ },
+ "both_kids": 142,
+ "books": [
+  {
+   "id": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+   "title": "Visiting grandmother",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "어린이들이 방학에 할머니를 방문하고 함께 지내는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
+   "title": "Secret Owner",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "수탉을 훔친 인물이 꾀에 넘어가 교훈을 얻는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "0374a2d8-1260-4198-b510-78abe4c318aa",
+   "title": "The Flying Cake",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이들이 생일 케이크를 만들며 실수하고 사과하는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+   "title": "Chameleon Races Rabbit",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "동물들의 경주와 장난을 그린 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "06d57882-16fb-4000-8e44-db64d79e5eba",
+   "title": "Tig’s World",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이와 부모의 대화를 통해 지구와 중력을 설명하는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "0a2c67d8-01f9-46b4-9735-60d2446cd8d4",
+   "title": "The lost laugh",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "하이에나가 웃음을 되찾는 어린이 동물 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+   "title": "My school clothes",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "학교에서 입는 옷을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+   "title": "Why Frog is so ugly",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "all",
+    "reasons": "개구리가 끓는 물에 뛰어들어 피부가 타고 꼬리가 떨어지는 민담 결말이다.",
+    "flag_pages": [
+     7,
+     8
+    ],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "민담 속 개구리의 외모 변화를 그린 짧은 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "0d655f86-599e-4073-bf94-a6b5c6857d76",
+   "title": "It's a Ghost!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "사람을 놀래키던 유령이 생쥐에게 들키는 가벼운 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "0d6f3491-56cc-4553-b223-b70ee5488561",
+   "title": "Stick Your Tongue Out",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "혀의 쓰임과 동물의 먹이 사냥을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "0face907-f523-410c-8404-418a678bbe58",
+   "title": "Monkey eats his own tail",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "all",
+    "reasons": "원숭이를 때리고 꼬리를 잘라 요리해 먹이는 폭력적 민담이다.",
+    "flag_pages": [
+     8,
+     10,
+     11
+    ],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "동물 우화에서 장난과 속임수가 코믹하게 그려집니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+   "title": "Goby's Noisy Best Friend",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "물고기 친구들이 배고픈 농어를 피해 다니는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "11838814-3021-46a5-a0f4-d3933d683743",
+   "title": "What Am I?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "물의 중요성을 수수께끼 형식으로 소개합니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "11d3c43c-25fe-494b-b1f7-78cb4ac10dce",
+   "title": "Festival Food: Aalum",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이가 축제 음식을 만들다 손을 살짝 데는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
+   "title": "Gagan Visits Kamal",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이의 방문과 일상을 그린 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "129db02b-7be0-4c85-94d1-fac3f0c7824d",
+   "title": "Rats!",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "쥐를 소재로 한 어린이 그림책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "all",
+    "reasons": "척추 결핵으로 휠체어를 쓰게 된 실존 선수의 투병·극복 이야기다.",
+    "flag_pages": [
+     2,
+     3
+    ],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "장애를 가진 운동선수의 도전과 꿈을 소개하는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+   "title": "Shhhhh!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "소리를 주제로 한 어린이 그림책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+   "title": "Namu's bicycle",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "자전거를 소재로 한 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+   "title": "Muna and Milan's Game",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이들의 놀이를 그린 짧은 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+   "title": "What's Ameena Up To?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "어린이의 일상을 다룬 그림책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "title": "Eat Fruit of All Colours!",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "과일의 색깔과 건강한 식습관을 소개합니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+   "title": "Put it Here",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "물건을 어디에 둘지 익히는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "1e2448ba-a5b6-432c-8439-04d098209c8b",
+   "title": "The Day It Rained Fish",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "생일 소원으로 물고기가 내리는 환상적인 이야기를 그립니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "21f776d3-0004-46fd-80f4-e5da72b4e621",
+   "title": "The 3 Doof-Doofs",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "장난꾸러기 캐릭터들의 유쾌한 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "침대 밑의 호랑이를 무서워했다가 엄마와 함께 확인하는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "title": "Where Is...?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "위치를 묻고 답하는 어린이 그림책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+   "title": "Sister, Sister, Why Don't Things Fall Up?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "중력을 신과 악마의 상상으로 풀어낸 어린이 시입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+   "title": "Naughty Dog",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "강아지가 새로운 것을 배우는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+   "title": "Funny story",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "어린이용 짧은 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "title": "Seven Colours in a Rainbow",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "무지개의 색을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+   "title": "Fat King Thin Dog",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "왕과 개의 크기를 대비하는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이들이 사모사를 만들며 요리하는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "38215e15-e68d-45e1-85d9-31036008d353",
+   "title": "Grandma's Glasses",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "안경을 찾는 할머니를 돕는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "title": "Dudu’s Hat",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이들이 모자를 던지며 노는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+   "title": "Different Houses",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "여러 종류의 집을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+   "title": "My first day at the market",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "시장에 온 아이가 엄마를 잃고 아이들이 팔리는지 걱정하는 민감한 장면이 있습니다.",
+    "flag_pages": [
+     9,
+     11
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "3bc9bf8f-3eaf-4ca5-98c1-84b11b188021",
+   "title": "The dancing goat",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "늑대가 염소를 잡아먹으려 하고 염소가 죽음을 말하는 장면이 있습니다.",
+    "flag_pages": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "3c9e9117-850c-4218-9c85-11d08aa7fef2",
+   "title": "The staring game",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "동물들이 누가 오래 응시하는지 겨루는 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "3cb09564-f895-4872-b195-bf4208076210",
+   "title": "Snail Speeds Up!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "달팽이가 집으로 가는 여정을 그린 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "손자가 할아버지를 따라 하는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "3ea0de22-e341-442f-8ec5-b42f6b9ebdc2",
+   "title": "Knight Times",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "기사 역할놀이와 상상 속 공격 장면을 그립니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+   "title": "Wiggle Jiggle",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "몸을 움직이는 놀이를 다룬 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "42f3b6eb-931a-44c9-901f-d4066b8d8098",
+   "title": "I want to!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "hold",
+    "reasons": "'I want to'만 반복돼 본문 재료가 없어 판정할 수 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이가 하고 싶은 일을 말하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+   "title": "Cow with one horn",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "뿔이 하나인 소를 그린 어린이 동물 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+   "title": "Where is my bat?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "야구 방망이를 찾는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "48fec0bc-6451-4e6e-b8c3-991843cd37ef",
+   "title": "How far?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "동물들이 창을 던져 거리를 겨루는 가벼운 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "4a41bf84-47de-4ea5-a0d5-311d1293eaaa",
+   "title": "Hippo Wants to Dance",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "춤을 못 춰 슬퍼하는 하마가 위로받는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+   "title": "The Hare & the Tortoise (Again!)",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "토끼와 거북이 이야기를 다시 풀어낸 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "50b0d840-42a3-40e3-9e54-d92c167367a4",
+   "title": "Body",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "신체 부위를 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "517afe70-3165-4256-9e04-651f4d7b8b32",
+   "title": "Puppy's Birthday Party",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "강아지 생일 파티를 그린 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+   "title": "Playtime",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이들이 몸을 포개며 노는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "깨끗한 고양이를 소재로 한 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+   "title": "Let’s Party!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "괴물 분장을 포함한 어린이 파티 상상 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "원숭이의 장난을 다룬 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "59654648-761a-4d26-b9c4-b1a053b2749d",
+   "title": "Curious baby elephant",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "아기 코끼리가 악어에게 코를 물리고 잡아먹힐 위기에 놓이는 장면이 있습니다.",
+    "flag_pages": [
+     14
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+   "title": "Who is big?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "동물들의 크기를 비교하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+   "title": "My cat is hiding",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "숨은 고양이를 찾는 어린이 그림책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "title": "Whose Voice is This?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "동물들의 목소리를 알아보는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
+   "title": "The Pumpkin Chase",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "파이 도둑을 뒤쫓는 코믹한 어린이 모험입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+   "title": "Where is Thabo?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "학교에 가는 아이의 일상을 그립니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "6485f1e5-3c3f-409e-9a22-67caabaac3cb",
+   "title": "Cockroaches Fighting Humans",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "바퀴벌레와 사람의 다툼을 과장해 그린 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "64cadb30-5c3c-48f1-9809-a28ce8a54c63",
+   "title": "Egg",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "어린이가 알을 발견하는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+   "title": "I Spy!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "생일 파티에서 친구들을 찾는 어린이 숨바꼭질 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "생선 장사를 하는 이모를 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+   "title": "The Lion Runs and the Cow Walks",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "동물들의 움직임을 비교하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "6b7c1520-0214-45be-ae87-86c928e77e50",
+   "title": "Have you ever seen?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "주변에서 볼 수 있는 것들을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "title": "Now I've Got You!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "개구리와 말벌이 서로 돕는 어린이 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "70744de7-e574-4399-b392-e3668bdeb9f5",
+   "title": "The Elephant in the Room",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "코끼리를 만나는 상상 속 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "72e4f5b5-e8ae-4bdb-a70a-7d03d7ed5bcc",
+   "title": "Let's Ride on Raindrops",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "비와 물의 순환을 상상력 있게 설명합니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+   "title": "Run Rabbit run!",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "토끼가 달리는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "7af5ad7b-d782-4ecd-b955-d29e8d4a437a",
+   "title": "The race",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "토끼와 달팽이가 경주하는 어린이 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "7d1d7aea-2e30-4ec5-9b06-52462948b18c",
+   "title": "Baby Babble",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아기의 옹알이를 담은 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+   "title": "Tikky! Boom! Tish!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "소리를 흉내 내는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "81d6bbec-84f2-4495-ae80-e98247108071",
+   "title": "Nema buys thread",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이가 실과 바늘을 사러 가는 일상 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "title": "How do you want your eggs?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "달걀 요리를 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+   "title": "Tone’s Big Drop",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "빗방울의 움직임을 그린 어린이 과학 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a",
+   "title": "A Very Tall Man",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "키가 큰 남자를 소재로 한 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+   "title": "Everyone Eats",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "여러 사람이 먹는 음식을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "87dd160c-4b51-45f1-ba6c-ee1c8243eb51",
+   "title": "It's All the Cat's Fault!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아이 독자를 겨냥한 쉬운 그림책으로 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "고양이에게 벌어진 일을 유쾌하게 그립니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "89029426-c127-407f-ba7d-ab1cce075831",
+   "title": "Who Took My Shoe?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Who Took My Shoe?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "잃어버린 신발을 찾는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+   "title": "A house for Mouse",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: A house for Mouse",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "생쥐가 따뜻한 집을 찾는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
+   "title": "Lazy Anansi",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Lazy Anansi",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "게으른 아난시를 소재로 한 어린이 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+   "title": "Topsy Turvy",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Topsy Turvy",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "거울 속 모습이 달라지는 환상적인 어린이 시입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "8e39e46a-c228-4a3e-ae32-beea952019a8",
+   "title": "Auntie Boi’s Gift",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Auntie Boi’s Gift",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "이모에게 주는 선물을 다룬 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "title": "Knock! Knock! Knock!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Knock! Knock! Knock!",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "문을 두드리는 소리와 이웃을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+   "title": "Where is the kitten?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Where is the kitten?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "고양이의 위치를 찾는 어린이 그림책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "9068c946-3273-4d20-9850-ea5a2e941174",
+   "title": "My red ball",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: My red ball",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "빨간 공을 소재로 한 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+   "title": "Can Duck Jump?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Can Duck Jump?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "오리가 뛸 수 있는지 묻는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "93dfbdba-83aa-4034-b100-35b09eed6494",
+   "title": "Animal Hide-and-Seek",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Animal Hide-and-Seek",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "동물들이 숨바꼭질을 하는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "9409cb46-cce8-4572-abbb-d423daa5a7de",
+   "title": "That’s Not Thabi, That’s a Hippopotamus",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: That’s Not Thabi, That’s a Hippopotamus",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "하마와 아이를 소재로 한 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "97746e60-ec7d-4432-bd2f-080452c288b9",
+   "title": "Where is Gogo?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Where is Gogo?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "동물원에서 고릴라를 찾아다니는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "97fe6567-83e1-497e-9531-205a10f40e58",
+   "title": "Bobby falls",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "사냥개가 구덩이에 빠졌다 구조되는 아동용 이야기다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "구멍에 빠진 강아지를 아이들이 구하는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+   "title": "Selemeng\\'s cats",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Selemeng\\'s cats",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "고양이와 개의 친구 관계를 그린 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "98f28883-74ec-4356-8666-dc444f22f4ab",
+   "title": "Why Hippos Have No Hair",
+   "source": "lets_read",
+   "license": "CC BY 3.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "동물이 불에 털을 잃는 유래담으로 아이 대상 민담이며 묘사가 가볍다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "토끼가 불을 내어 하마의 털이 타는 보복 장면이 있습니다.",
+    "flag_pages": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+   "title": "Tlotlego’s Tea Party",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Tlotlego’s Tea Party",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "어린이의 차 모임을 그린 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "낯선 존재를 만나는 짧은 아동용 그림책이다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "무엇인지 맞히는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "title": "Busy Ants",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Busy Ants",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "개미의 일상을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "a2b28136-e43a-44f0-bba5-a86c5c6f0eb1",
+   "title": "Cheep Cheep Drip Drip",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Cheep Cheep Drip Drip",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "빗소리와 움직임을 담은 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "title": "Is it salt or sugar",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Is it salt or sugar",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "소금과 설탕을 구별하는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+   "title": "Listen to my body",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Listen to my body",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "감정을 느끼고 표현하는 법을 다루는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "a490d67e-8d62-44ea-920c-add2b80afb33",
+   "title": "The cooking game",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "teen",
+    "reasons": "토끼가 친구 원숭이를 솥에 넣어 죽이고 잡아먹는 결말이 나오는 민담이다.",
+    "flag_pages": [
+     10
+    ],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "원숭이가 끓는 냄비에 들어가 죽고 잡아먹히는 장면이 있습니다.",
+    "flag_pages": [
+     5,
+     10
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "a6811909-b026-4dc1-9369-02ec2988f750",
+   "title": "A trip to the tap",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: A trip to the tap",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "수돗물과 물 사용을 다루는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+   "title": "Khalai talks to plants",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Khalai talks to plants",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "식물과 대화하는 아이를 그린 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "a8d094fe-f44c-481b-aa70-d0bddce6214b",
+   "title": "Colorful Birds",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Colorful Birds",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "새들의 색깔을 둘러싼 어린이 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+   "title": "Different Occupations",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Different Occupations",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "여러 직업을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
+   "title": "African Day at my School",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: African Day at my School",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "학교에서 다양한 아프리카 전통 옷을 소개합니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+   "title": "Esuuk Builds a Bridge",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Esuuk Builds a Bridge",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "다리를 만드는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+   "title": "Who is our friend?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Who is our friend?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "친구가 되어 달라는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+   "title": "Mina and the Birthday Dress",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Mina and the Birthday Dress",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "생일 드레스를 소재로 한 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "b3faaf04-b3c3-45d7-be61-9850a3de9479",
+   "title": "Maddy Moona’s Menagerie",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "동물 펫을 고르는 유머 운문으로 위험 묘사는 농담 수준이다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이가 다양한 동물을 반려동물로 상상하는 유쾌한 시입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+   "title": "Soccer skills",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Soccer skills",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "축구 기술을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "title": "It Wasn’t Me!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "소리와 짧은 문장만 있는 아동용 그림책이며 걸리는 내용이 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이들이 책임을 배우는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "baddfef6-9fd9-4c2f-826d-869d0b8069d9",
+   "title": "Run, Run, Run!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Run, Run, Run!",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "달리기를 소재로 한 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "becf49ab-e277-42ce-a3b0-c29453997c31",
+   "title": "Rain for Nomvula",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Rain for Nomvula",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "비를 기다리는 어린이들의 이야기를 담았습니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "bf99600f-a344-422c-80e1-cbbcf966ecae",
+   "title": "Come Back, Cat!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Come Back, Cat!",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "고양이가 돌아오기를 바라는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+   "title": "Elephant\\'s nose",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Elephant\\'s nose",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아기 코끼리와 악어가 등장하는 민담을 어린이용으로 풀었습니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+   "title": "Pig that wouldn\\'t listen",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Pig that wouldn\\'t listen",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "농장 동물들이 서로 부탁하며 돼지가 우리로 가는 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
+   "title": "Hello",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Hello",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "햇빛과 자연에 인사하는 어린이 시입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+   "title": "What’s In The Pot?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: What’s In The Pot?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이가 엄마와 함께 요리를 돕는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+   "title": "Can We Eat a Rainbow?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Can We Eat a Rainbow?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "무지개 색깔과 음식을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+   "title": "Jadav and The Tree-Place",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "멸종 위기 뱀을 살리려 나무를 심는 실화 기반 아동 그림책이며 순화되어 있다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "가뭄으로 뱀들이 죽어가는 장면과 동물의 죽음을 다루는 부분이 있습니다.",
+    "flag_pages": [
+     3,
+     4,
+     5,
+     15
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "ccf10fa6-3428-4225-a34d-ab6417b19199",
+   "title": "Colours",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Colours",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "색깔을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "cecc5f26-cade-4f2a-9623-4c70db9330fe",
+   "title": "Woof-woof!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Woof-woof!",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "강아지가 무서워하지 말라고 하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
+   "title": "There’s an alien in my house!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: There’s an alien in my house!",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "집 안의 낯선 상황을 외계인으로 상상하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "d21a7da3-4ae7-413b-bfbd-fd6659e502f1",
+   "title": "Catch That Cat!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Catch That Cat!",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "고양이를 잡으려는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+   "title": "My Special Hair",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: My Special Hair",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "자연스러운 곱슬머리에 대한 긍정적인 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "d7fbca52-f443-4171-8950-f715744cf912",
+   "title": "Who is following Orok?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Who is following Orok?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "자기 그림자를 낯선 존재로 착각하는 가벼운 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+   "title": "How Do You Feel?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: How Do You Feel?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "감정의 이름을 배우는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "db1eaef8-b329-4142-baff-d385b5277043",
+   "title": "My Egg",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: My Egg",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "안전한 둥지를 찾아 알을 낳는 닭의 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+   "title": "You! Yes You!",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: You! Yes You!",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "전사와 괴물의 상상 속 모험을 함께하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "title": "What shall I use to travel?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: What shall I use to travel?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "여러 가지 이동 수단을 상상해 보는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "e09451b5-9d35-4b54-9481-694b2cac9951",
+   "title": "Leo's Planetary Parade",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Leo's Planetary Parade",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "행성들을 캐릭터로 표현한 어린이 우주 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+   "title": "Keeper and His Nursery",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "고아 동물을 돌보는 아동용 이야기로 새끼 영양의 죽음이 한 줄 나오나 절제되어 있다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "야생동물 보호소에서 어린 영양이 죽는 장면을 직접 다룹니다.",
+    "flag_pages": [
+     15
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "e596178a-4034-4e84-b328-20eea27e73ee",
+   "title": "Going to the city",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Going to the city",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이의 도시 방문과 가족을 그리워하는 마음을 다룹니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+   "title": "We Visit Siem Reap",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: We Visit Siem Reap",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "씨엠립을 방문하는 어린이 여행 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+   "title": "Who Ate My Hat?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Who Ate My Hat?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "잃어버린 모자를 찾는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+   "title": "Who's That Baby?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Who's That Baby?",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아기의 모습을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "e71836df-f36a-4724-b618-a8806812fa04",
+   "title": "Disobedience!",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Disobedience!",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "불과 물, 돼지가 나오는 반복 구조의 어린이 우화입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
+   "title": "Kaka and Munni: A Folktale from Punjab",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "새와 까마귀의 아동용 민담으로 폭력 묘사가 없다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "개가 사슴을 죽이도록 시키고 새가 불에 타는 장면이 있습니다.",
+    "flag_pages": [
+     7,
+     13,
+     14
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
+   "title": "\"My Fish!\" \"No, My Fish!\"",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: \"My Fish!\" \"No, My Fish!\"",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "물고기를 아끼고 살려 주려는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+   "title": "I Dabble, Waddle, Wiggle, Quack",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: I Dabble, Waddle, Wiggle, Quack",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "오리의 몸과 소리를 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "ec01da46-45ac-4907-ab42-f4bbf4ae59c7",
+   "title": "Amo and the missing mielies",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Amo and the missing mielies",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "옥수수를 지키며 새와 함께 살아가는 어린이 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+   "title": "Kaushik, the Kind Detective",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Kaushik, the Kind Detective",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "비를 피해 집이 없는 아이와 가족이 등장해 주거 취약 상황을 다룹니다.",
+    "flag_pages": [
+     7,
+     8,
+     9
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "ed596b9b-ff98-44fa-8edc-c71ae592e0a4",
+   "title": "Foxy Joxy Plays a Trick",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Foxy Joxy Plays a Trick",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "수박을 속여 판 여우가 동물들의 장난으로 교훈을 얻습니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "eede8127-0c75-4323-bba4-1f18cacc260c",
+   "title": "The Hat Seller",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: The Hat Seller",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "모자를 훔친 원숭이들에게 모자 장수가 꾀를 씁니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "ef7302a3-bc1f-4ea7-a090-78f1ac683132",
+   "title": "Ann's Extraordinary Experiment",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Ann's Extraordinary Experiment",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "과학자 안나 마니의 독서와 날씨 연구를 소개합니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+   "title": "The Houses That Grew from the Earth",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: The Houses That Grew from the Earth",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "흙과 물로 집을 짓는 흰개미를 소개하는 어린이 자연 그림책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+   "title": "Spot and Spike",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Spot and Spike",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "흙집 흰개미 둔덕의 생태를 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+   "title": "Hatchu! Ha-aaa-tchu!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Hatchu! Ha-aaa-tchu!",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "재채기 소리에 사람들이 놀라는 과장된 코미디입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182",
+   "title": "Look Up",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Look Up",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "하늘과 자연에서 다른 모양을 찾는 어린이 활동책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+   "title": "Teacher Akinyi",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Teacher Akinyi",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "선생님과 교실의 일상을 소개하는 어린이 책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "f7c7c354-2908-411c-ac2e-d67f99f8dc89",
+   "title": "The sticky doll",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "토끼가 끈끈한 인형에 붙었다 도망치는 아동용 민담이다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "hold",
+    "reasons": "토끼가 죽인다고 위협하고 잡힌 뒤 요리되어 먹히는 장면이 있습니다.",
+    "flag_pages": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "title": "The Ok Om Bok Festival",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: The Ok Om Bok Festival",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "아이가 가족과 함께 오크 옴 복 축제와 음식 준비, 전통 의식을 배우는 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+   "title": "3…2…1… Blast Off",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "우주 개념을 숫자 세기로 소개하는 아동용 학습 그림책이다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "all",
+    "reasons": "로켓과 우주 탐사를 설명하는 과학 정보책으로, 어린이용 이야기 형식은 아닙니다.",
+    "flag_pages": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14,
+     16,
+     18,
+     20,
+     22,
+     24
+    ],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": null
+  },
+  {
+   "id": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+   "title": "Hide-and-Seek",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Hide-and-Seek",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "엄마와 숨바꼭질을 하는 단순하고 유아 친화적인 이야기입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  },
+  {
+   "id": "fe881492-7c15-4aaa-8670-4f6d3d79952d",
+   "title": "Face",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "claude": {
+    "verdict": "kids",
+    "reasons": "아동 그림책으로 쉬운 문장의 일상·동물 이야기이며 걸리는 내용이 없다: Face",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:claude-subagent:kid-judge",
+    "ai_model": "claude-sonnet"
+   },
+   "codex": {
+    "verdict": "kids",
+    "reasons": "눈, 귀, 입 등 얼굴 부위를 알려주는 유아용 낱말 그림책입니다.",
+    "flag_pages": [],
+    "review": "ai_review",
+    "actor": "ai:codex-cli:kid-judge",
+    "ai_model": "gpt-6-luna"
+   },
+   "agree": "kids"
+  }
+ ]
+}

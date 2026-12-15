@@ -5,7 +5,7 @@
 
 import { useMemo, useState } from 'react'
 
-import { KID_BANDS, KID_BAND_KO, KID_JUDGE_BATCH_MAX, flaggedPages, type KidBand, type KidSuggestion } from '@/lib/play-factory/kid-judge'
+import { KID_AI_VERDICT_KO, KID_BANDS, KID_BAND_KO, KID_JUDGE_BATCH_MAX, flaggedPages, type KidAiSuggestion, type KidBand, type KidSuggestion } from '@/lib/play-factory/kid-judge'
 
 export interface KidQueueItem {
   id: string
@@ -17,6 +17,8 @@ export interface KidQueueItem {
   rights: boolean
   pages: string[]
   suggestion: KidSuggestion
+  /** 두 AI 독립 제안(ai_review) — 판정 아님. */
+  ai?: KidAiSuggestion | null
 }
 
 const BTN = 'inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border px-3 text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]'
@@ -72,6 +74,14 @@ export function KidJudgeQueue({ items }: { items: KidQueueItem[] }) {
                 기계 제안(ai_review): <b>{i.suggestion.band ? KID_BAND_KO[i.suggestion.band] : '없음 — 직접 판단'}</b> · {i.suggestion.reason}
                 {i.suggestion.flags.length > 0 && <> · 걸림: {i.suggestion.flags.map((f) => `${f.word}(${f.topic})`).join(', ')} · 쪽 {flagged.join(', ')}</>}
               </p>
+              {i.ai && (
+                <ul aria-label="AI 제안(ai_review)" className="mt-1 space-y-0.5 break-keep text-[13px]">
+                  {([['Claude', i.ai.claude], ['Codex', i.ai.codex]] as const).map(([who, o]) => (
+                    <li key={who}>AI 제안 {who}(ai_review · {o?.ai_model ?? '없음'}): <b>{o ? KID_AI_VERDICT_KO[o.verdict] : '없음'}</b>{o ? ` · ${o.reasons}` : ''}{o && o.flag_pages.length > 0 ? ` · 쪽 ${o.flag_pages.join(', ')}` : ''}</li>
+                  ))}
+                  <li className="text-[var(--t2)]">{i.ai.agree ? `두 AI 같음: ${KID_AI_VERDICT_KO[i.ai.agree]}` : '두 AI 다름 — 본문을 직접 보세요'} · 판정이 아니며 저장되지 않습니다</li>
+                </ul>
+              )}
               <details className="mt-2">
                 <summary className="cursor-pointer text-[13px] text-[var(--t2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">쪽 글 {i.pages.length}쪽 보기</summary>
                 <ol className="mt-2 list-decimal space-y-1 pl-5 text-[13px]">

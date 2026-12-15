@@ -145,3 +145,22 @@ export function kidInventory(rows: readonly (Pick<KidJudgeRow, 'swLevel' | 'vLev
   }
   return [...tally.values()].sort((a, b) => a.level.localeCompare(b.level) || a.loop.localeCompare(b.loop))
 }
+
+// ── 두 AI 독립 제안(2026-12-16 · ai_review) — 판정 아님, age_band 에 쓰지 않는다 ──
+export interface KidAiOpinion { verdict: KidBand | 'hold'; reasons: string; flag_pages: number[]; review: 'ai_review'; actor: string; ai_model: string }
+export interface KidAiSuggestion { id: string; claude: KidAiOpinion | null; codex: KidAiOpinion | null; agree: KidAiOpinion['verdict'] | null }
+export const KID_AI_VERDICT_KO: Record<KidAiOpinion['verdict'], string> = { ...KID_BAND_KO, hold: '보류' }
+
+/** 제안 파일(kid-judge-ai-*.json)의 books 를 id 맵으로. 모르는 판정 값은 버린다. */
+export function kidAiSuggestionMap(file: { books?: readonly unknown[] } | null | undefined): Map<string, KidAiSuggestion> {
+  const ok = (v: unknown): v is KidAiOpinion => !!v && typeof v === 'object' && [...KID_BANDS, 'hold'].includes((v as KidAiOpinion).verdict) && (v as KidAiOpinion).review === 'ai_review'
+  const out = new Map<string, KidAiSuggestion>()
+  for (const b of file?.books ?? []) {
+    const r = b as Partial<KidAiSuggestion>
+    if (typeof r.id !== 'string') continue
+    const claude = ok(r.claude) ? r.claude : null
+    const codex = ok(r.codex) ? r.codex : null
+    out.set(r.id, { id: r.id, claude, codex, agree: claude && codex && claude.verdict === codex.verdict ? claude.verdict : null })
+  }
+  return out
+}
