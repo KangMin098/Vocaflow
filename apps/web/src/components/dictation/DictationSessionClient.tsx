@@ -28,6 +28,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { DictationItemMap } from './DictationItemMap'
 import {
   ArrowRight,
   Download,
@@ -566,7 +567,14 @@ export function DictationSessionClient() {
         `}</style>
       )}
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-8 md:px-6 md:py-10">
+      {/* PC xl: 가운데 문항 칼럼 · 왼쪽 문항 지도(바깥 폭 1350) */}
+      <div className="mx-auto xl:grid xl:max-w-[1350px] xl:grid-cols-[minmax(0,1fr)_minmax(0,768px)_minmax(0,1fr)] xl:items-start xl:gap-10 xl:px-6">
+      <DictationItemMap
+        total={session.items.length}
+        current={session.currentIndex}
+        contexts={session.items.map((it) => it.contextLabel ?? null)}
+      />
+      <div data-slot="dictation-column" className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-8 md:px-6 md:py-10 xl:px-0">
         {/* ─── Header ─── */}
         {/* 나가기는 세션 틀 오른쪽 위 「세션 닫기」가 맡는다(다른 세션과 같은 자리 · ?from= 또는 /dictate 복귀 — 2026-10-19).
             예전 화면 안 「나가기」(router.back)는 같은 일을 하는 두 번째 출구였다. 답안은 문항마다 이미 저장된다(persist.ts). */}
@@ -876,6 +884,7 @@ export function DictationSessionClient() {
             isLast={session.currentIndex >= session.items.length - 1}
           />
         )}
+      </div>
       </div>
     </div>
   )
