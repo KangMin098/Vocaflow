@@ -1,0 +1,124 @@
+// apps/web/src/lib/play-factory/__tests__/stem.test.ts
+import { describe, expect, it } from 'vitest'
+
+import { similarityToTeacherNotes } from '../guide-review'
+import {
+  EXPLORATION_STEPS, STEM_INDEX, STEP_RULES, appendUnitReview, buildTopicMap, homeTryHazards, stemCatalogSql, stemMetaForBook,
+  swBookIdOf, topicOf, unitDraftInput, unitPublishGate, withStoryweaverStem, type ExplorationUnit,
+} from '../stem'
+import { STEM_PILOT_UNITS } from '../stem-pilots'
+
+const PLAN_KEYS = ['id', 'doc', 'topic', 'subject', 'grade', 'books', 'counts', 'words']
+
+describe('STEM 색인 — 문장 없음', () => {
+  it('수업안 80개, 허용 키만', () => {
+    expect(STEM_INDEX.plans).toHaveLength(80)
+    for (const p of STEM_INDEX.plans) expect(Object.keys(p).sort()).toEqual([...PLAN_KEYS].sort())
+    expect(STEM_INDEX.rights).toBe('reference_only')
+  })
+  it('낱말은 1~3낱말·30자 이하, 문장 부호로 끝나는 문장이 없다', () => {
+    for (const w of STEM_INDEX.plans.flatMap((p) => p.words)) {
+      expect(w.length).toBeLessThanOrEqual(30)
+      expect(w.split(/\s+/).length).toBeLessThanOrEqual(3)
+      expect(w).not.toMatch(/[.?!]$/)
+    }
+  })
+  it('색인 파일 어디에도 뜻풀이·그림 주소·교사 안내 키가 없다', () => {
+    const raw = JSON.stringify(STEM_INDEX)
+    for (const k of ['description', 'imageUrl', 'teacherSay', 'teacherNotes', 'question', 'wrong', 'correct', 'point']) expect(raw).not.toContain(`"${k}"`)
+  })
+})
+
+describe('주제 지도', () => {
+  it('Play 후보는 모두 지도 줄에 든다', () => {
+    const m = buildTopicMap()
+    expect(m.unmatched.map((p) => p.topic)).toEqual([])
+    expect(m.cells.reduce((s, c) => s + c.plans.length, 0) + m.later.length).toBe(80)
+  })
+  it('열쇠말 줄 고르기', () => {
+    expect(topicOf({ topic: 'Plant Life' })?.key).toBe('plants')
+    expect(topicOf({ topic: 'Water Around Us' })?.key).toBe('water')
+    expect(topicOf({ topic: 'Simple Machines' })).toBeNull()
+  })
+})
+
+describe('카탈로그 키', () => {
+  it('연결 책의 storyweaver_stem 과 다른 키 보존', () => {
+    const id = STEM_INDEX.plans[0]!.books[0]!.id
+    const meta = stemMetaForBook(id)!
+    expect(meta.plans[0]!.id).toBe(STEM_INDEX.plans[0]!.id)
+    expect(meta.rights).toBe('reference_only')
+    expect(stemMetaForBook('0')).toBeNull()
+    const out = withStoryweaverStem({ storyweaver_teacher: { a: 1 }, play_usage: { x: 1 } }, meta)
+    expect(out.storyweaver_teacher).toEqual({ a: 1 })
+    expect(out.play_usage).toEqual({ x: 1 })
+    expect(swBookIdOf('4628-reeti-and-mithu')).toBe('4628')
+  })
+  it('승인용 SQL — 책 수만큼, 키 하나만, 되돌리기는 그 키만 뺀다', () => {
+    const s = stemCatalogSql()
+    expect(s.rows).toBe(new Set(STEM_INDEX.plans.flatMap((p) => p.books.map((b) => b.id))).size)
+    expect(s.apply).toContain("jsonb_build_object('storyweaver_stem'")
+    expect(s.apply).toContain('coalesce(c.curation_meta')
+    expect(s.rollback).toContain("curation_meta - 'storyweaver_stem'")
+  })
+})
+
+const human = (role: 'english' | 'fact' | 'tone_safety', actor: string) => ({ role, actor, at: '2026-12-15T00:00:00Z', decision: 'approved' as const, ...(role === 'tone_safety' ? { safetyChecklist: true } : {}), reviewer_kind: 'human' as const })
+const SIM_OK = { score: 0, ok: true, flagged: [] }
+
+function reviewed(u: ExplorationUnit): ExplorationUnit {
+  let x: ExplorationUnit = { ...u, producer: 'maker' }
+  for (const [role, actor] of [['english', 'r1'], ['fact', 'r2'], ['tone_safety', 'r1']] as const) {
+    const r = appendUnitReview(x, human(role, actor))
+    if ('error' in r) throw new Error(r.error)
+    x = r.unit
+  }
+  return x
+}
+
+describe('탐험 유닛 관문', () => {
+  it('걸음 1은 채점·근거 없음, 3~5만 스스로 근거', () => {
+    expect(STEP_RULES.wonder).toMatchObject({ scored: false, selfEvidence: false })
+    expect(EXPLORATION_STEPS.filter((k) => STEP_RULES[k].selfEvidence)).toEqual(['find_out', 'really', 'say_write'])
+  })
+  it('시범 3권은 섬 4·5·6 고리이고 초안이라 검수·유사도·권리에서 막힌다', () => {
+    expect(STEM_PILOT_UNITS.map((u) => [u.island, u.loop.kind])).toEqual([[4, 'why'], [5, 'compare_explain'], [6, 'investigate']])
+    for (const u of STEM_PILOT_UNITS) {
+      const g = unitPublishGate({ unit: u, rightsOk: false, similarity: null })
+      expect(g.ok).toBe(false)
+      expect(g.reasons).toEqual(expect.arrayContaining(['similarity_unchecked', 'rights', 'review.english', 'review.fact', 'producer']))
+      expect(g.reasons.filter((r) => r.startsWith('step.') || r.startsWith('self_task.') || r === 'parent' || r === 'home_safety' || r === 'banned_phrase' || r === 'loop_kind')).toEqual([])
+    }
+  })
+  it('사람 검수 셋·계정 분리·유사도·권리가 갖춰지면 통과', () => {
+    for (const u of STEM_PILOT_UNITS) expect(unitPublishGate({ unit: reviewed(u), rightsOk: true, similarity: SIM_OK })).toEqual({ ok: true, reasons: [] })
+  })
+  it('AI 검수는 기록되지만 사람 검수로 세지 않는다', () => {
+    const u = { ...STEM_PILOT_UNITS[0]!, producer: 'maker' }
+    expect('error' in appendUnitReview(u, { role: 'fact', actor: 'ai', at: 'x', decision: 'approved', reviewer_kind: 'ai_review' })).toBe(true)
+    const r = appendUnitReview(u, { role: 'fact', actor: 'ai', at: 'x', decision: 'approved', reviewer_kind: 'ai_review', ai_model: 'claude-opus-5-5' })
+    expect('unit' in r && r.unit.reviews).toHaveLength(1)
+    if ('unit' in r) expect(unitPublishGate({ unit: r.unit, rightsOk: true, similarity: SIM_OK }).reasons).toContain('review.fact')
+  })
+  it('제작자는 검수 못 하고, 영어와 사실은 다른 계정', () => {
+    const u = reviewed(STEM_PILOT_UNITS[1]!)
+    expect('error' in appendUnitReview(u, human('fact', 'maker'))).toBe(true)
+    expect('error' in appendUnitReview({ ...STEM_PILOT_UNITS[1]!, producer: 'maker', reviews: [{ ...human('english', 'r1'), revision: 1 }] }, human('fact', 'r1'))).toBe(true)
+  })
+  it('유사도가 넘으면 막힌다(수업안 문장은 검수 때만 호출자가 넣는다)', () => {
+    const u = reviewed(STEM_PILOT_UNITS[0]!)
+    const sim = similarityToTeacherNotes([u.steps.find_out!.en], ['The tree has many big leaves and they hide her well.'])
+    expect(sim.ok).toBe(false)
+    expect(unitPublishGate({ unit: u, rightsOk: true, similarity: sim }).reasons).toContain('similarity')
+  })
+  it('집에서 해 보기 안전 관문이 불·칼·작은 물건·약품·끈을 막는다', () => {
+    for (const t of ['촛불을 켜고 그림자를 봐요', '가위로 잎을 잘라요', '구슬을 세어 봐요', '세제를 섞어 거품을 봐요', 'Use a candle', '끈으로 길이를 재요']) expect(homeTryHazards({ homeTryKo: t })).not.toEqual([])
+    expect(homeTryHazards({ homeTryKo: '이불 속에서 손전등 없이 눈을 감아 봐요' })).toEqual([])
+    const bad = reviewed({ ...STEM_PILOT_UNITS[2]!, parent: { ...STEM_PILOT_UNITS[2]!.parent, homeTryKo: '가위로 종이를 잘라 물길을 만들어요' } })
+    expect(unitPublishGate({ unit: bad, rightsOk: true, similarity: SIM_OK }).reasons).toContain('home_safety')
+  })
+  it('초안 입력은 책 본문·주제·섬 낱말 세 칸뿐', () => {
+    const x = unitDraftInput({ bookPages: [{ page: 1, text: 'a' }], topic: 'Plant Life', islandWords: ['tree'], ...({ lessonPlan: 'should be dropped' } as object) } as never)
+    expect(Object.keys(x).sort()).toEqual(['bookPages', 'islandWords', 'topic'])
+  })
+})

@@ -1,0 +1,3313 @@
+{
+ "source": "https://storyweaver.org.in/en/stem-literacy-programme",
+ "rights": "reference_only",
+ "note": "수업안 문장 없음 — 주제·과목·학년·번호·연결 책·칸별 개수·낱말만(STEM 지시문 §2).",
+ "synced_at": "2026-12-15",
+ "plans": [
+  {
+   "id": 2,
+   "doc": "brvfkp76cvr2am5ln47xv8e4",
+   "topic": "Human Relationship",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "4628",
+     "role": "activity"
+    },
+    {
+     "id": "266079",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 9,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "family",
+    "sibling",
+    "spouse",
+    "neighbour",
+    "relatives",
+    "uncle/aunt",
+    "cousin",
+    "grandparent",
+    "single parent"
+   ]
+  },
+  {
+   "id": 6,
+   "doc": "jkil5se3ndulgd2013ks9hpt",
+   "topic": "Household and Neighbourhood",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "329920",
+     "role": "activity"
+    },
+    {
+     "id": "27450",
+     "role": "activity"
+    },
+    {
+     "id": "273822",
+     "role": "more"
+    },
+    {
+     "id": "380940",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 12,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 6,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "household",
+    "neighbourhood",
+    "neighbour",
+    "community",
+    "street",
+    "bylanes",
+    "traffic",
+    "local trains",
+    "restaurant",
+    "movie theatre",
+    "park",
+    "street dog rescue"
+   ]
+  },
+  {
+   "id": 8,
+   "doc": "lpj6kemsct06dkvfiw8gbzk3",
+   "topic": "Animals and Birds",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "1112",
+     "role": "activity"
+    },
+    {
+     "id": "61292",
+     "role": "activity"
+    },
+    {
+     "id": "375319",
+     "role": "more"
+    },
+    {
+     "id": "43617",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 15,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 5,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "nature",
+    "pond",
+    "birds",
+    "insects",
+    "reptiles",
+    "amphibians",
+    "mammals",
+    "hop",
+    "croak",
+    "crawl",
+    "peck",
+    "stomp",
+    "swing",
+    "waddle",
+    "slither"
+   ]
+  },
+  {
+   "id": 9,
+   "doc": "qeqt96f2ipqaruwj1sfmfleb",
+   "topic": "Plant Life",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "339149",
+     "role": "activity"
+    },
+    {
+     "id": "342334",
+     "role": "activity"
+    },
+    {
+     "id": "336656",
+     "role": "more"
+    },
+    {
+     "id": "223330",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 11,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 7,
+    "hots": 6,
+    "everyday": 4
+   },
+   "words": [
+    "tree",
+    "trunk",
+    "bark",
+    "herb",
+    "shrub",
+    "shade",
+    "leaves",
+    "thorn",
+    "flower",
+    "seed",
+    "germination"
+   ]
+  },
+  {
+   "id": 10,
+   "doc": "fligjk5t2fxclf5mtfi00e7g",
+   "topic": "Trade, Occupation & Livelihood",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "367848",
+     "role": "activity"
+    },
+    {
+     "id": "162761",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 8,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 6,
+    "everyday": 2
+   },
+   "words": [
+    "profession",
+    "occupation",
+    "career",
+    "architect",
+    "skylight",
+    "cowshed",
+    "bridge",
+    "library"
+   ]
+  },
+  {
+   "id": 11,
+   "doc": "mcv9uxkchtx2o49uvuu6a9fg",
+   "topic": "Animals and Birds",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "127691",
+     "role": "activity"
+    },
+    {
+     "id": "123172",
+     "role": "activity"
+    },
+    {
+     "id": "59533",
+     "role": "more"
+    },
+    {
+     "id": "366151",
+     "role": "more"
+    },
+    {
+     "id": "43617",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 14,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 7,
+    "hots": 6,
+    "everyday": 3
+   },
+   "words": [
+    "energy",
+    "feather",
+    "beak",
+    "hatch",
+    "chicks",
+    "nest",
+    "nectar",
+    "sucking",
+    "herbivores",
+    "carnivores",
+    "predator",
+    "prey",
+    "herd",
+    "pattern"
+   ]
+  },
+  {
+   "id": 12,
+   "doc": "dqx0pwn04ofzixkvnz5x2dad",
+   "topic": "Addition",
+   "subject": "math",
+   "grade": 1,
+   "books": [
+    {
+     "id": "351358",
+     "role": "activity"
+    },
+    {
+     "id": "371579",
+     "role": "more"
+    },
+    {
+     "id": "355041",
+     "role": "more"
+    },
+    {
+     "id": "368749",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 7,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 3,
+    "hots": 2,
+    "everyday": 2
+   },
+   "words": [
+    "addition",
+    "sum",
+    "total",
+    "more",
+    "plus",
+    "equal to",
+    "school of fish"
+   ]
+  },
+  {
+   "id": 13,
+   "doc": "hblpohe2kiz9jiri6kuk8ult",
+   "topic": "Subtraction",
+   "subject": "math",
+   "grade": 1,
+   "books": [
+    {
+     "id": "10823",
+     "role": "activity"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 3,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 3,
+    "hots": 3,
+    "everyday": 2
+   },
+   "words": [
+    "subtraction",
+    "leftover",
+    "minus"
+   ]
+  },
+  {
+   "id": 14,
+   "doc": "z8tod7qbo15ro9zj9teru85o",
+   "topic": "Pattern Recognition",
+   "subject": "math",
+   "grade": 1,
+   "books": [
+    {
+     "id": "374691",
+     "role": "activity"
+    },
+    {
+     "id": "324045",
+     "role": "more"
+    },
+    {
+     "id": "264075",
+     "role": "more"
+    },
+    {
+     "id": "355041",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 3,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 5,
+    "everyday": 5
+   },
+   "words": [
+    "pattern",
+    "sequence",
+    "collection"
+   ]
+  },
+  {
+   "id": 15,
+   "doc": "nxbn4ep73prla4bxhh1y8w1n",
+   "topic": "Addition",
+   "subject": "math",
+   "grade": 2,
+   "books": [
+    {
+     "id": "58665",
+     "role": "activity"
+    },
+    {
+     "id": "51422",
+     "role": "activity"
+    },
+    {
+     "id": "58551",
+     "role": "more"
+    },
+    {
+     "id": "367806",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 12,
+    "project": 2,
+    "misconception": 5,
+    "discussion": 5,
+    "hots": 3,
+    "everyday": 4
+   },
+   "words": [
+    "even numbers",
+    "odd numbers",
+    "addition",
+    "sum",
+    "total",
+    "more",
+    "plus",
+    "equal to",
+    "count",
+    "counting",
+    "tens",
+    "grouping"
+   ]
+  },
+  {
+   "id": 16,
+   "doc": "xbiu28tkl3c12ls7qtuzjq86",
+   "topic": "Subtraction",
+   "subject": "math",
+   "grade": 2,
+   "books": [
+    {
+     "id": "10823",
+     "role": "activity"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 4,
+    "hots": 3,
+    "everyday": 5
+   },
+   "words": [
+    "subtraction",
+    "leftover",
+    "minus",
+    "borrowing/ carrying over"
+   ]
+  },
+  {
+   "id": 17,
+   "doc": "edn6g5mnbpr9fqz2bemz5t8w",
+   "topic": "Division",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "34990",
+     "role": "activity"
+    },
+    {
+     "id": "10823",
+     "role": "activity"
+    },
+    {
+     "id": "10398",
+     "role": "more"
+    },
+    {
+     "id": "29919",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 2,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 5,
+    "discussion": 5,
+    "hots": 3,
+    "everyday": 3
+   },
+   "words": [
+    "division",
+    "divisor",
+    "dividend",
+    "quotient",
+    "remainder",
+    "grouping"
+   ]
+  },
+  {
+   "id": 18,
+   "doc": "aanfd4m3h0bwf2yt959lyegd",
+   "topic": "Weather and Climate",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "28270",
+     "role": "activity"
+    },
+    {
+     "id": "5052",
+     "role": "activity"
+    },
+    {
+     "id": "5398",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 8,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 7,
+    "hots": 6,
+    "everyday": 3
+   },
+   "words": [
+    "weather",
+    "climate",
+    "weather forecast",
+    "meteorology",
+    "ozonesonde",
+    "forest",
+    "conservationist",
+    "forest restoration"
+   ]
+  },
+  {
+   "id": 19,
+   "doc": "rcj6mnvgduut63tgy7zq2i6l",
+   "topic": "Food and Nutrition",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "50301",
+     "role": "activity"
+    },
+    {
+     "id": "353206",
+     "role": "more"
+    },
+    {
+     "id": "54646",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 6,
+    "hots": 4,
+    "everyday": 2
+   },
+   "words": [
+    "food pyramid",
+    "food groups",
+    "dairy",
+    "cereal grains"
+   ]
+  },
+  {
+   "id": 20,
+   "doc": "m8rci5ovqx049qdbr5itvzkd",
+   "topic": "Plant Life",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "123206",
+     "role": "activity"
+    },
+    {
+     "id": "122989",
+     "role": "activity"
+    },
+    {
+     "id": "4407",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 4,
+    "discussion": 10,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "hydroponics",
+    "roots",
+    "photosynthesis",
+    "heliotropism",
+    "germination",
+    "flower"
+   ]
+  },
+  {
+   "id": 21,
+   "doc": "ycj685o76t1gx73huf4ov3wt",
+   "topic": "Human Relationship",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "27121",
+     "role": "activity"
+    },
+    {
+     "id": "4938",
+     "role": "activity"
+    },
+    {
+     "id": "4628",
+     "role": "more"
+    },
+    {
+     "id": "266079",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 12,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 4,
+    "everyday": 4
+   },
+   "words": [
+    "family",
+    "single parent",
+    "sibling",
+    "spouse",
+    "relatives",
+    "uncle/aunt",
+    "cousin",
+    "grandparent",
+    "division of labour",
+    "traits",
+    "generation",
+    "inheritance"
+   ]
+  },
+  {
+   "id": 22,
+   "doc": "gtbwb5ifgklv0j7ifdommysa",
+   "topic": "Working with Numbers",
+   "subject": "math",
+   "grade": 1,
+   "books": [
+    {
+     "id": "329840",
+     "role": "activity"
+    },
+    {
+     "id": "63859",
+     "role": "more"
+    },
+    {
+     "id": "103141",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 1,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 5
+   },
+   "words": [
+    "count",
+    "counting",
+    "ordering",
+    "compare"
+   ]
+  },
+  {
+   "id": 23,
+   "doc": "u9bxrwmh4dotrs3dmb0nlusg",
+   "topic": "Working with Numbers",
+   "subject": "math",
+   "grade": 2,
+   "books": [
+    {
+     "id": "342703",
+     "role": "activity"
+    },
+    {
+     "id": "193507",
+     "role": "more"
+    },
+    {
+     "id": "329840",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 7,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 4
+   },
+   "words": [
+    "count",
+    "counting",
+    "compare",
+    "tens",
+    "ordering",
+    "ascending order",
+    "descending order"
+   ]
+  },
+  {
+   "id": 24,
+   "doc": "longja6qw686bcq679g4tnql",
+   "topic": "Addition",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "355422",
+     "role": "activity"
+    },
+    {
+     "id": "28736",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 11,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 2,
+    "everyday": 3
+   },
+   "words": [
+    "addition",
+    "sum",
+    "total",
+    "more",
+    "plus",
+    "equal to",
+    "place value",
+    "tens",
+    "hundreds",
+    "rupees"
+   ]
+  },
+  {
+   "id": 25,
+   "doc": "rscr53vo81lz4eyltqd3ylpc",
+   "topic": "Fractions and Decimals",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "10398",
+     "role": "activity"
+    },
+    {
+     "id": "31966",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 5,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 2,
+    "everyday": 3
+   },
+   "words": [
+    "fraction",
+    "whole",
+    "one-by-two / half",
+    "one-by-three / one-third",
+    "one-by-four / quarter"
+   ]
+  },
+  {
+   "id": 30,
+   "doc": "asvkvl4r53m2kbiwfn3zzuor",
+   "topic": "Plant Life",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "259479",
+     "role": "activity"
+    },
+    {
+     "id": "4407",
+     "role": "activity"
+    },
+    {
+     "id": "342334",
+     "role": "more"
+    },
+    {
+     "id": "336656",
+     "role": "more"
+    },
+    {
+     "id": "212",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 10,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 5,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "photosynthesis",
+    "leaves",
+    "chlorophyll",
+    "venation",
+    "seeds",
+    "pod",
+    "flower",
+    "seed",
+    "germination",
+    "plant life cycle"
+   ]
+  },
+  {
+   "id": 31,
+   "doc": "ca9wi7kul2lep6ladvx1jdk3",
+   "topic": "Division",
+   "subject": "math",
+   "grade": 4,
+   "books": [
+    {
+     "id": "329224",
+     "role": "activity"
+    },
+    {
+     "id": "29919",
+     "role": "more"
+    },
+    {
+     "id": "31966",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 9,
+    "project": 1,
+    "misconception": 3,
+    "discussion": 5,
+    "hots": 3,
+    "everyday": 3
+   },
+   "words": [
+    "division",
+    "divisor",
+    "dividend",
+    "quotient",
+    "remainder",
+    "grouping",
+    "half",
+    "one-third",
+    "quarter"
+   ]
+  },
+  {
+   "id": 32,
+   "doc": "d4azhct6c7xgvbk7yo8d86k1",
+   "topic": "Multiplication",
+   "subject": "math",
+   "grade": 4,
+   "books": [
+    {
+     "id": "355422",
+     "role": "activity"
+    },
+    {
+     "id": "329224",
+     "role": "more"
+    },
+    {
+     "id": "34318",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 5,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "multiplication",
+    "multiple/product",
+    "multiplication table",
+    "twice",
+    "thrice"
+   ]
+  },
+  {
+   "id": 33,
+   "doc": "ttihrx3flvcwrl4x5r90surz",
+   "topic": "Subtraction",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "5699",
+     "role": "activity"
+    },
+    {
+     "id": "28736",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 10,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 4
+   },
+   "words": [
+    "subtraction",
+    "left over",
+    "minus",
+    "borrowing",
+    "difference",
+    "total",
+    "place value",
+    "tens",
+    "hundreds"
+   ]
+  },
+  {
+   "id": 34,
+   "doc": "klc73nn78n78g7m65fkwgafg",
+   "topic": "Terrain, Topography, Maps & Basic Geography",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "31874",
+     "role": "activity"
+    },
+    {
+     "id": "46999",
+     "role": "more"
+    },
+    {
+     "id": "25146",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 2,
+    "activity": 2,
+    "vocabulary": 9,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 4
+   },
+   "words": [
+    "location",
+    "map",
+    "behind",
+    "front",
+    "symbols",
+    "map reading",
+    "cartographer",
+    "cartography",
+    "trail"
+   ]
+  },
+  {
+   "id": 35,
+   "doc": "p9va1bugwrl7hsa5vf1mx749",
+   "topic": "Human Relationship",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "10448",
+     "role": "activity"
+    },
+    {
+     "id": "61394",
+     "role": "activity"
+    },
+    {
+     "id": "60808",
+     "role": "more"
+    },
+    {
+     "id": "60805",
+     "role": "more"
+    },
+    {
+     "id": "329920",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 9,
+    "project": 3,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 3,
+    "everyday": 3
+   },
+   "words": [
+    "family",
+    "single parent",
+    "sibling",
+    "spouse",
+    "relatives",
+    "uncle/aunt",
+    "cousin",
+    "grandparents",
+    "neighbour"
+   ]
+  },
+  {
+   "id": 36,
+   "doc": "anlddfyy4147x01h0xdaeemt",
+   "topic": "Comparison and Grouping",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "10963",
+     "role": "activity"
+    },
+    {
+     "id": "371579",
+     "role": "more"
+    },
+    {
+     "id": "113926",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 2,
+    "misconception": 1,
+    "discussion": 4,
+    "hots": 3,
+    "everyday": 3
+   },
+   "words": [
+    "compare",
+    "categorise / classify",
+    "groups",
+    "sorting"
+   ]
+  },
+  {
+   "id": 37,
+   "doc": "rs45zw8qz27j8u2kw73uvidh",
+   "topic": "Division",
+   "subject": "math",
+   "grade": 5,
+   "books": [
+    {
+     "id": "329224",
+     "role": "activity"
+    },
+    {
+     "id": "29919",
+     "role": "more"
+    },
+    {
+     "id": "31966",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 12,
+    "project": 2,
+    "misconception": 4,
+    "discussion": 6,
+    "hots": 5,
+    "everyday": 3
+   },
+   "words": [
+    "division",
+    "divisor",
+    "dividend",
+    "quotient",
+    "remainder",
+    "grouping",
+    "half",
+    "one-third",
+    "quarter",
+    "one-fifth",
+    "factor",
+    "decimal"
+   ]
+  },
+  {
+   "id": 38,
+   "doc": "nl0gpqlwzey3z4ub9umhi5fs",
+   "topic": "Fractions and Decimals",
+   "subject": "math",
+   "grade": 5,
+   "books": [
+    {
+     "id": "356934",
+     "role": "activity"
+    },
+    {
+     "id": "352043",
+     "role": "activity"
+    },
+    {
+     "id": "31966",
+     "role": "more"
+    },
+    {
+     "id": "4772",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 9,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 4,
+    "hots": 5,
+    "everyday": 6
+   },
+   "words": [
+    "fraction",
+    "whole",
+    "equivalent fractions",
+    "one-by-two / half",
+    "one-by-three / one-third",
+    "one-by-four / quarter",
+    "decimal",
+    "pie chart",
+    "percentage"
+   ]
+  },
+  {
+   "id": 39,
+   "doc": "yt2bdqn16obg3nphshecwrf6",
+   "topic": "Household and Neighbourhood",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "117565",
+     "role": "activity"
+    },
+    {
+     "id": "31874",
+     "role": "activity"
+    },
+    {
+     "id": "273822",
+     "role": "more"
+    },
+    {
+     "id": "380940",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 20,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 6,
+    "everyday": 3
+   },
+   "words": [
+    "household",
+    "neighbourhood",
+    "neighbour",
+    "community",
+    "street",
+    "bylanes",
+    "location",
+    "map",
+    "symbols",
+    "map reading",
+    "cartography",
+    "trail",
+    "floor plan",
+    "civil engineering",
+    "hospital",
+    "traffic",
+    "restaurant",
+    "movie theatre",
+    "park",
+    "stations"
+   ]
+  },
+  {
+   "id": 40,
+   "doc": "cizneyocf0b5fhav0so3s37u",
+   "topic": "Weather and climate",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "5398",
+     "role": "activity"
+    },
+    {
+     "id": "34911",
+     "role": "activity"
+    },
+    {
+     "id": "28270",
+     "role": "more"
+    },
+    {
+     "id": "5052",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 16,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 6,
+    "hots": 5,
+    "everyday": 3
+   },
+   "words": [
+    "climate change",
+    "global warming",
+    "green house gas",
+    "pollution",
+    "deforestation",
+    "water scarcity",
+    "drought",
+    "tank",
+    "bund",
+    "river",
+    "stream",
+    "lake",
+    "pond",
+    "spring",
+    "well",
+    "water table"
+   ]
+  },
+  {
+   "id": 41,
+   "doc": "ue1uw44438x5js58rw8hypcl",
+   "topic": "Working with Numbers",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "10730",
+     "role": "activity"
+    },
+    {
+     "id": "342703",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 9,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 3,
+    "everyday": 4
+   },
+   "words": [
+    "count",
+    "counting",
+    "estimation",
+    "approximate",
+    "more or less",
+    "tens",
+    "hundreds",
+    "thousands",
+    "compare"
+   ]
+  },
+  {
+   "id": 42,
+   "doc": "sjw6xyzvbg1l8icws7i7ih2h",
+   "topic": "Pattern Recognition",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "122951",
+     "role": "activity"
+    },
+    {
+     "id": "374691",
+     "role": "more"
+    },
+    {
+     "id": "264075",
+     "role": "more"
+    },
+    {
+     "id": "355041",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 3,
+    "misconception": 3,
+    "discussion": 6,
+    "hots": 5,
+    "everyday": 5
+   },
+   "words": [
+    "pattern",
+    "sequence",
+    "collection",
+    "tessellation/tiling",
+    "kaleidoscope"
+   ]
+  },
+  {
+   "id": 43,
+   "doc": "aoi4j13ujp7nbjs641z7t134",
+   "topic": "Household and Neighbourhood",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "11627",
+     "role": "activity"
+    },
+    {
+     "id": "273822",
+     "role": "more"
+    },
+    {
+     "id": "380940",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 14,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "household",
+    "neighbourhood",
+    "neighbour",
+    "community",
+    "relocation / migration",
+    "festivals",
+    "street",
+    "bylanes",
+    "hospital",
+    "traffic",
+    "restaurant",
+    "movie theatre",
+    "park",
+    "stations"
+   ]
+  },
+  {
+   "id": 61,
+   "doc": "fpy34nqipk5wkty9d7crdu3a",
+   "topic": "Pattern Recognition",
+   "subject": "math",
+   "grade": 2,
+   "books": [
+    {
+     "id": "28121",
+     "role": "activity"
+    },
+    {
+     "id": "366114",
+     "role": "activity"
+    },
+    {
+     "id": "324045",
+     "role": "more"
+    },
+    {
+     "id": "264075",
+     "role": "more"
+    },
+    {
+     "id": "355041",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 3,
+    "vocabulary": 4,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 4,
+    "everyday": 5
+   },
+   "words": [
+    "pattern",
+    "sequence",
+    "collection",
+    "missing"
+   ]
+  },
+  {
+   "id": 62,
+   "doc": "nx2xnm7zohszytphkxdy8hd8",
+   "topic": "Health and Hygiene",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "11144",
+     "role": "activity"
+    },
+    {
+     "id": "353206",
+     "role": "activity"
+    },
+    {
+     "id": "28890",
+     "role": "more"
+    },
+    {
+     "id": "111303",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 5,
+    "hots": 3,
+    "everyday": 4
+   },
+   "words": [
+    "health",
+    "hygiene",
+    "diseases",
+    "culture"
+   ]
+  },
+  {
+   "id": 63,
+   "doc": "xkdcixyv64of17dpamtd5ojo",
+   "topic": "Shapes and Objects",
+   "subject": "math",
+   "grade": 2,
+   "books": [
+    {
+     "id": "64986",
+     "role": "activity"
+    },
+    {
+     "id": "24039",
+     "role": "more"
+    },
+    {
+     "id": "355041",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 8,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 3
+   },
+   "words": [
+    "standing line",
+    "sleeping line",
+    "curve",
+    "slanting line",
+    "circle",
+    "rectangle",
+    "square",
+    "triangle"
+   ]
+  },
+  {
+   "id": 64,
+   "doc": "wk4q1hazuxpqlv2g41qlt8le",
+   "topic": "Food and Nutrition",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "10115",
+     "role": "activity"
+    },
+    {
+     "id": "353206",
+     "role": "more"
+    },
+    {
+     "id": "352108",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 11,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "food pyramid",
+    "food groups",
+    "dairy",
+    "cereal grains",
+    "nut",
+    "poultry",
+    "food spoilage",
+    "microbes",
+    "herbivores",
+    "carnivores",
+    "omnivores"
+   ]
+  },
+  {
+   "id": 65,
+   "doc": "nll6tugl1rz2tqt44lcamq3r",
+   "topic": "Animals and Birds",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "37744",
+     "role": "activity"
+    },
+    {
+     "id": "152975",
+     "role": "activity"
+    },
+    {
+     "id": "5287",
+     "role": "more"
+    },
+    {
+     "id": "3905",
+     "role": "more"
+    },
+    {
+     "id": "31970",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 13,
+    "project": 2,
+    "misconception": 4,
+    "discussion": 7,
+    "hots": 8,
+    "everyday": 4
+   },
+   "words": [
+    "habitat",
+    "aquatic",
+    "aerial",
+    "adaptation",
+    "streamline body",
+    "gills",
+    "fins",
+    "wings",
+    "migration",
+    "bioluminescence",
+    "mating",
+    "chick",
+    "nest"
+   ]
+  },
+  {
+   "id": 66,
+   "doc": "yzcm8csv9w5mlywv7bf5ag8k",
+   "topic": "Health and Hygiene",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "54646",
+     "role": "activity"
+    },
+    {
+     "id": "28890",
+     "role": "more"
+    },
+    {
+     "id": "111303",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 5,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 6,
+    "hots": 6,
+    "everyday": 3
+   },
+   "words": [
+    "microbes",
+    "spoilage",
+    "expiry",
+    "shelf life",
+    "balance diet"
+   ]
+  },
+  {
+   "id": 67,
+   "doc": "mdobqebbuc1t17iup96a9f1t",
+   "topic": "Estimation and Measurements",
+   "subject": "math",
+   "grade": 1,
+   "books": [
+    {
+     "id": "46947",
+     "role": "activity"
+    },
+    {
+     "id": "32055",
+     "role": "activity"
+    },
+    {
+     "id": "144609",
+     "role": "more"
+    },
+    {
+     "id": "336637",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 8,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 5,
+    "everyday": 3
+   },
+   "words": [
+    "size",
+    "length",
+    "distance",
+    "height",
+    "width/thickness",
+    "weight",
+    "age",
+    "quantity"
+   ]
+  },
+  {
+   "id": 72,
+   "doc": "p9dr1st49npfyrxl7dy8i9c4",
+   "topic": "Health and Hygiene",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "327645",
+     "role": "activity"
+    },
+    {
+     "id": "352163",
+     "role": "more"
+    },
+    {
+     "id": "352108",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 8,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 5,
+    "hots": 3,
+    "everyday": 3
+   },
+   "words": [
+    "farmer",
+    "trader",
+    "mandi",
+    "disease",
+    "communicable diseases",
+    "non-communicable diseases",
+    "germs",
+    "symptoms"
+   ]
+  },
+  {
+   "id": 78,
+   "doc": "a3z43iu4o08kd5w278gq9wrf",
+   "topic": "Transport and Communication",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "329919",
+     "role": "activity"
+    },
+    {
+     "id": "273822",
+     "role": "more"
+    },
+    {
+     "id": "113926",
+     "role": "more"
+    },
+    {
+     "id": "371473",
+     "role": "more"
+    },
+    {
+     "id": "353163",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "map",
+    "station",
+    "communication",
+    "travel",
+    "signage",
+    "ticket"
+   ]
+  },
+  {
+   "id": 90,
+   "doc": "ig8mv1ti7cxszsi655r45sfb",
+   "topic": "Transport and Communication",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "353163",
+     "role": "activity"
+    },
+    {
+     "id": "31924",
+     "role": "more"
+    },
+    {
+     "id": "371473",
+     "role": "more"
+    },
+    {
+     "id": "329919",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 8,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 3,
+    "everyday": 4
+   },
+   "words": [
+    "port",
+    "cargo ship",
+    "ferry",
+    "row boat",
+    "house boat",
+    "internet",
+    "technology"
+   ]
+  },
+  {
+   "id": 91,
+   "doc": "rx6ndm2doopg37ec3qe9owqt",
+   "topic": "Transport and Communication",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "371473",
+     "role": "activity"
+    },
+    {
+     "id": "4314",
+     "role": "activity"
+    },
+    {
+     "id": "329919",
+     "role": "more"
+    },
+    {
+     "id": "353163",
+     "role": "more"
+    },
+    {
+     "id": "359366",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 1,
+    "discussion": 6,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "aeroplane",
+    "helicopter",
+    "rocket",
+    "fuel",
+    "renewable energy",
+    "scarcity"
+   ]
+  },
+  {
+   "id": 92,
+   "doc": "rqmr7byb464yeex7elnrsyzl",
+   "topic": "Food and Nutrition",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "327645",
+     "role": "activity"
+    },
+    {
+     "id": "343422",
+     "role": "more"
+    },
+    {
+     "id": "352163",
+     "role": "more"
+    },
+    {
+     "id": "353206",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 17,
+    "project": 2,
+    "misconception": 1,
+    "discussion": 5,
+    "hots": 7,
+    "everyday": 7
+   },
+   "words": [
+    "farmer",
+    "trader",
+    "mandi",
+    "crop",
+    "sprinkler",
+    "sickle",
+    "digestion",
+    "teeth",
+    "food groups",
+    "dairy",
+    "cereal grains",
+    "nut",
+    "herbivores",
+    "carnivores",
+    "omnivores",
+    "nutrition",
+    "malnutrition"
+   ]
+  },
+  {
+   "id": 93,
+   "doc": "bbpclsskd9az7n391i7zsp0u",
+   "topic": "Trade, Occupation & Livelihood",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "136819",
+     "role": "activity"
+    },
+    {
+     "id": "61595",
+     "role": "more"
+    },
+    {
+     "id": "362189",
+     "role": "more"
+    },
+    {
+     "id": "9825",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 10,
+    "project": 2,
+    "misconception": 1,
+    "discussion": 6,
+    "hots": 4,
+    "everyday": 4
+   },
+   "words": [
+    "profession",
+    "occupation",
+    "career",
+    "employment",
+    "livelihood",
+    "passion",
+    "skill",
+    "monetise",
+    "assistant",
+    "trade"
+   ]
+  },
+  {
+   "id": 94,
+   "doc": "sxvkhvpum0wcu9corl1m1qex",
+   "topic": "Estimation and Measurements",
+   "subject": "math",
+   "grade": 2,
+   "books": [
+    {
+     "id": "28266",
+     "role": "activity"
+    },
+    {
+     "id": "144609",
+     "role": "more"
+    },
+    {
+     "id": "4445",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 8,
+    "project": 3,
+    "misconception": 1,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "size",
+    "length",
+    "distance",
+    "height",
+    "width/thickness",
+    "weight",
+    "quantity",
+    "unit of measurement"
+   ]
+  },
+  {
+   "id": 103,
+   "doc": "ahprftq67j2s7of9s4vpjli3",
+   "topic": "Shapes and Objects",
+   "subject": "math",
+   "grade": 1,
+   "books": [
+    {
+     "id": "355041",
+     "role": "activity"
+    },
+    {
+     "id": "24039",
+     "role": "more"
+    },
+    {
+     "id": "269546",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 9,
+    "project": 2,
+    "misconception": 1,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 2
+   },
+   "words": [
+    "shape",
+    "size",
+    "curve",
+    "pointed",
+    "circle",
+    "rectangle",
+    "square",
+    "triangle",
+    "cylindrical"
+   ]
+  },
+  {
+   "id": 112,
+   "doc": "e919u61474px5t92wz579xlf",
+   "topic": "Multiplication",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "28736",
+     "role": "activity"
+    },
+    {
+     "id": "355422",
+     "role": "more"
+    },
+    {
+     "id": "329224",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 5,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "multiplication",
+    "multiple/product",
+    "multiplication table",
+    "twice",
+    "thrice"
+   ]
+  },
+  {
+   "id": 113,
+   "doc": "ypzzhsswo2l581qckdnokqrd",
+   "topic": "Estimation and Measurements",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "344821",
+     "role": "activity"
+    },
+    {
+     "id": "355071",
+     "role": "more"
+    },
+    {
+     "id": "113266",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 1,
+    "discussion": 5,
+    "hots": 4,
+    "everyday": 4
+   },
+   "words": [
+    "length",
+    "distance",
+    "height",
+    "width/thickness",
+    "weight",
+    "unit of measurement"
+   ]
+  },
+  {
+   "id": 124,
+   "doc": "ea7o7eglk5fsdxtsj1rt1hz7",
+   "topic": "Terrain, Topography, Maps & Basic Geography",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "119223",
+     "role": "activity"
+    },
+    {
+     "id": "46999",
+     "role": "activity"
+    },
+    {
+     "id": "336656",
+     "role": "more"
+    },
+    {
+     "id": "139804",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 11,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 6,
+    "hots": 7,
+    "everyday": 3
+   },
+   "words": [
+    "terrain",
+    "topography",
+    "river",
+    "lake",
+    "mountain",
+    "hill",
+    "valley",
+    "plateau",
+    "plain",
+    "soil",
+    "sedimentation"
+   ]
+  },
+  {
+   "id": 125,
+   "doc": "c267lpniy3ews4xht1xehkqa",
+   "topic": "Multiplication",
+   "subject": "math",
+   "grade": 5,
+   "books": [
+    {
+     "id": "4772",
+     "role": "activity"
+    },
+    {
+     "id": "329224",
+     "role": "more"
+    },
+    {
+     "id": "34318",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 7,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "multiplication",
+    "multiple/product",
+    "multiplication table",
+    "multiplicand",
+    "multiplier"
+   ]
+  },
+  {
+   "id": 241,
+   "doc": "cdyg8rwqac03jkmu3dj8new7",
+   "topic": "Terrain, Topography, Maps & Basic Geography",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "361239",
+     "role": "activity"
+    },
+    {
+     "id": "336656",
+     "role": "more"
+    },
+    {
+     "id": "139804",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 11,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 6,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "terrain",
+    "topography",
+    "river",
+    "lake",
+    "mountain",
+    "hill",
+    "valley",
+    "plateau",
+    "plain",
+    "soil",
+    "sedimentation"
+   ]
+  },
+  {
+   "id": 242,
+   "doc": "o4ou4rdhqy658fd9vwp7e77q",
+   "topic": "Shapes and Objects",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "12218",
+     "role": "activity"
+    },
+    {
+     "id": "24191",
+     "role": "more"
+    },
+    {
+     "id": "11314",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 9,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "side",
+    "corner",
+    "2 dimensional shapes",
+    "3 dimensional shapes",
+    "circle",
+    "oval",
+    "rectangle",
+    "square",
+    "triangle"
+   ]
+  },
+  {
+   "id": 243,
+   "doc": "egxaboouprx0acjzo8ks25mq",
+   "topic": "Fractions and Decimals",
+   "subject": "math",
+   "grade": 4,
+   "books": [
+    {
+     "id": "10398",
+     "role": "activity"
+    },
+    {
+     "id": "31966",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 5,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 2,
+    "everyday": 3
+   },
+   "words": [
+    "fraction",
+    "whole",
+    "one-by-two / half",
+    "one-by-three / one-third",
+    "one-by-four / quarter"
+   ]
+  },
+  {
+   "id": 244,
+   "doc": "xieg32oiucw7lz7togowwg0r",
+   "topic": "Estimation and Measurements",
+   "subject": "math",
+   "grade": 4,
+   "books": [
+    {
+     "id": "4445",
+     "role": "activity"
+    },
+    {
+     "id": "113266",
+     "role": "more"
+    },
+    {
+     "id": "344821",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 3
+   },
+   "words": [
+    "length",
+    "distance",
+    "height",
+    "width/thickness",
+    "perimeter",
+    "unit of measurement"
+   ]
+  },
+  {
+   "id": 245,
+   "doc": "dde7aes13g65chwj3z4ioq8k",
+   "topic": "Comparison and Grouping",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "31137",
+     "role": "activity"
+    },
+    {
+     "id": "371579",
+     "role": "more"
+    },
+    {
+     "id": "10963",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 3
+   },
+   "words": [
+    "compare",
+    "categorise / classify",
+    "groups",
+    "sorting",
+    "heavier",
+    "lighter"
+   ]
+  },
+  {
+   "id": 246,
+   "doc": "kmtjofhbkeusbvm7btvu66r9",
+   "topic": "Shapes and Objects",
+   "subject": "math",
+   "grade": 4,
+   "books": [
+    {
+     "id": "11314",
+     "role": "activity"
+    },
+    {
+     "id": "31922",
+     "role": "more"
+    },
+    {
+     "id": "56813",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 6,
+    "hots": 3,
+    "everyday": 3
+   },
+   "words": [
+    "centre",
+    "radius",
+    "diameter",
+    "circumference",
+    "area",
+    "perimeter"
+   ]
+  },
+  {
+   "id": 247,
+   "doc": "ko4fvxf5sw8zmqkaahlljguk",
+   "topic": "Time, Day, Date, Calendar",
+   "subject": "math",
+   "grade": 1,
+   "books": [
+    {
+     "id": "27121",
+     "role": "activity"
+    },
+    {
+     "id": "374691",
+     "role": "more"
+    },
+    {
+     "id": "24725",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 7,
+    "hots": 5,
+    "everyday": 5
+   },
+   "words": [
+    "hours",
+    "day",
+    "week",
+    "month",
+    "year"
+   ]
+  },
+  {
+   "id": 298,
+   "doc": "l31ut8epji7yq0f8tok49tbz",
+   "topic": "Shapes and Objects",
+   "subject": "math",
+   "grade": 5,
+   "books": [
+    {
+     "id": "56813",
+     "role": "activity"
+    },
+    {
+     "id": "31922",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "angle",
+    "right angle",
+    "acute angle",
+    "obtuse angle",
+    "degrees",
+    "protractor"
+   ]
+  },
+  {
+   "id": 312,
+   "doc": "pa40w0xyewvu0h9pzm6i8g83",
+   "topic": "Time, day, date, calendar",
+   "subject": "math",
+   "grade": 2,
+   "books": [
+    {
+     "id": "363202",
+     "role": "activity"
+    },
+    {
+     "id": "374691",
+     "role": "more"
+    },
+    {
+     "id": "24725",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 8,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 7,
+    "hots": 4,
+    "everyday": 5
+   },
+   "words": [
+    "seconds",
+    "minutes",
+    "hours",
+    "day",
+    "week",
+    "month",
+    "year"
+   ]
+  },
+  {
+   "id": 313,
+   "doc": "dc81z6ap40nz2c0484h3vdjo",
+   "topic": "Multiplication",
+   "subject": "math",
+   "grade": 2,
+   "books": [
+    {
+     "id": "111783",
+     "role": "activity"
+    },
+    {
+     "id": "28736",
+     "role": "more"
+    },
+    {
+     "id": "355422",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 3,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "multiplication",
+    "multiple/product",
+    "multiplication table"
+   ]
+  },
+  {
+   "id": 322,
+   "doc": "gzq5mpkdkyl8iw4gj3p5i4wp",
+   "topic": "Sports and Games",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "98337",
+     "role": "activity"
+    },
+    {
+     "id": "49530",
+     "role": "more"
+    },
+    {
+     "id": "51690",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 5,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 6,
+    "everyday": 4
+   },
+   "words": [
+    "marching",
+    "mass drill",
+    "sports day",
+    "relay",
+    "competitive games"
+   ]
+  },
+  {
+   "id": 323,
+   "doc": "q8fqdhrdy8yg0sxy7h7e8jtt",
+   "topic": "Addition",
+   "subject": "math",
+   "grade": 4,
+   "books": [
+    {
+     "id": "5619",
+     "role": "activity"
+    },
+    {
+     "id": "69028",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 3
+   },
+   "words": [
+    "fibonacci series",
+    "sequence",
+    "patterns",
+    "square"
+   ]
+  },
+  {
+   "id": 364,
+   "doc": "qg4abxjim70c1w2682y0bnrl",
+   "topic": "Data Handling and Interpretation",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "351653",
+     "role": "activity"
+    },
+    {
+     "id": "371579",
+     "role": "more"
+    },
+    {
+     "id": "10963",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 3,
+    "hots": 3,
+    "everyday": 3
+   },
+   "words": [
+    "venn diagram",
+    "compare",
+    "contrast",
+    "tally marks",
+    "data",
+    "data interpretation"
+   ]
+  },
+  {
+   "id": 365,
+   "doc": "ixiclvpsu55kiy49v62ul3hw",
+   "topic": "Data Handling and Interpretation",
+   "subject": "math",
+   "grade": 4,
+   "books": [
+    {
+     "id": "351667",
+     "role": "activity"
+    },
+    {
+     "id": "371579",
+     "role": "more"
+    },
+    {
+     "id": "351653",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 1,
+    "misconception": 3,
+    "discussion": 3,
+    "hots": 3,
+    "everyday": 3
+   },
+   "words": [
+    "data",
+    "data interpretation",
+    "bar graph",
+    "axis"
+   ]
+  },
+  {
+   "id": 366,
+   "doc": "jajhm2mefyees3ack7s70om5",
+   "topic": "Data Handling and Data Interpretation",
+   "subject": "math",
+   "grade": 5,
+   "books": [
+    {
+     "id": "352043",
+     "role": "activity"
+    },
+    {
+     "id": "69028",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 3,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 3,
+    "everyday": 4
+   },
+   "words": [
+    "data",
+    "data interpretation",
+    "pie chart"
+   ]
+  },
+  {
+   "id": 367,
+   "doc": "put7rxsmcpdqbpi2rpahxsel",
+   "topic": "Basic Observable Science",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "264337",
+     "role": "activity"
+    },
+    {
+     "id": "124411",
+     "role": "more"
+    },
+    {
+     "id": "351653",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 3,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 3
+   },
+   "words": [
+    "primary colours",
+    "secondary colours",
+    "colour wheel"
+   ]
+  },
+  {
+   "id": 368,
+   "doc": "yhmw9oxc9vms08rutx8dmmww",
+   "topic": "Basic Observable Science",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "3905",
+     "role": "activity"
+    },
+    {
+     "id": "31970",
+     "role": "more"
+    },
+    {
+     "id": "136824",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 2,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 1,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "adaptation",
+    "predators",
+    "food chain",
+    "pigments",
+    "proteins"
+   ]
+  },
+  {
+   "id": 369,
+   "doc": "it7awym99hxvoyo7vgw3b838",
+   "topic": "Observable Science",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "11050",
+     "role": "activity"
+    },
+    {
+     "id": "31833",
+     "role": "more"
+    },
+    {
+     "id": "25462",
+     "role": "more"
+    },
+    {
+     "id": "70193",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 1,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 3,
+    "everyday": 2
+   },
+   "words": [
+    "astronaut",
+    "spacecraft",
+    "rocket",
+    "spacesuit",
+    "gravity",
+    "weightlessness"
+   ]
+  },
+  {
+   "id": 370,
+   "doc": "zux902o8j6cruiukctb604pe",
+   "topic": "Spatial Thinking",
+   "subject": "math",
+   "grade": 3,
+   "books": [
+    {
+     "id": "339109",
+     "role": "activity"
+    },
+    {
+     "id": "113266",
+     "role": "more"
+    },
+    {
+     "id": "31137",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 8,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 4,
+    "everyday": 4
+   },
+   "words": [
+    "size",
+    "length",
+    "distance",
+    "height",
+    "width/thickness",
+    "weight",
+    "quantity",
+    "spatial vocabulary"
+   ]
+  },
+  {
+   "id": 371,
+   "doc": "ok51sgnk55r09jxe8jxix0p7",
+   "topic": "Understanding The Human Body",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "141570",
+     "role": "activity"
+    },
+    {
+     "id": "32723",
+     "role": "more"
+    },
+    {
+     "id": "75559",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 2,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 6,
+    "everyday": 3
+   },
+   "words": [
+    "sense organs",
+    "sight"
+   ]
+  },
+  {
+   "id": 372,
+   "doc": "ywzg4fkb8ea9e57z51amqk3y",
+   "topic": "Water Around Us",
+   "subject": "science",
+   "grade": 3,
+   "books": [
+    {
+     "id": "110883",
+     "role": "activity"
+    },
+    {
+     "id": "86700",
+     "role": "more"
+    },
+    {
+     "id": "63826",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 1,
+    "misconception": 1,
+    "discussion": 6,
+    "hots": 6,
+    "everyday": 4
+   },
+   "words": [
+    "conservation of water",
+    "scarcity of water",
+    "aquifer",
+    "water pollution"
+   ]
+  },
+  {
+   "id": 373,
+   "doc": "kct71g5h0kz461ruohsz34hk",
+   "topic": "Water Around Us",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "34971",
+     "role": "activity"
+    },
+    {
+     "id": "119223",
+     "role": "more"
+    },
+    {
+     "id": "34911",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 1,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "gravity",
+    "buoyancy",
+    "archimedes' principle",
+    "density"
+   ]
+  },
+  {
+   "id": 374,
+   "doc": "vsmltz07ukk87x0v1xy94nin",
+   "topic": "Subtraction",
+   "subject": "math",
+   "grade": 4,
+   "books": [
+    {
+     "id": "5699",
+     "role": "activity"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 4,
+    "hots": 4,
+    "everyday": 4
+   },
+   "words": [
+    "subtraction",
+    "addition",
+    "carry over",
+    "remaining"
+   ]
+  },
+  {
+   "id": 375,
+   "doc": "dyv436tyfas69upbsk6gaxpy",
+   "topic": "Water Around Us",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "111303",
+     "role": "activity"
+    },
+    {
+     "id": "119223",
+     "role": "more"
+    },
+    {
+     "id": "34911",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 6,
+    "project": 1,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 4
+   },
+   "words": [
+    "pollution",
+    "contaminants",
+    "filtering",
+    "evaporation",
+    "condensation",
+    "renewable resource"
+   ]
+  },
+  {
+   "id": 381,
+   "doc": "grf3xe8bakm6sxrg1m3vsqmn",
+   "topic": "Simple Machines",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "10118",
+     "role": "activity"
+    },
+    {
+     "id": "373315",
+     "role": "more"
+    },
+    {
+     "id": "36947",
+     "role": "more"
+    },
+    {
+     "id": "38628",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 7,
+    "project": 2,
+    "misconception": 3,
+    "discussion": 5,
+    "hots": 5,
+    "everyday": 3
+   },
+   "words": [
+    "simple machine",
+    "lever",
+    "wedge",
+    "screw",
+    "wheel and axle",
+    "pulley",
+    "inclined plane"
+   ]
+  },
+  {
+   "id": 426,
+   "doc": "kv6zip5tzgie3g6pl9jrg401",
+   "topic": "Technology and Personal Security Awareness",
+   "subject": "science",
+   "grade": 5,
+   "books": [
+    {
+     "id": "35195",
+     "role": "activity"
+    },
+    {
+     "id": "62386",
+     "role": "more"
+    },
+    {
+     "id": "50835",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 3,
+    "activity": 2,
+    "vocabulary": 4,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 5,
+    "hots": 4,
+    "everyday": 2
+   },
+   "words": [
+    "technology",
+    "online",
+    "labour",
+    "production"
+   ]
+  },
+  {
+   "id": 433,
+   "doc": "i3t90ivtox5h4oym1t05lmk7",
+   "topic": "Energy and Conservation",
+   "subject": "science",
+   "grade": 4,
+   "books": [
+    {
+     "id": "359366",
+     "role": "activity"
+    },
+    {
+     "id": "359294",
+     "role": "more"
+    },
+    {
+     "id": "122938",
+     "role": "more"
+    }
+   ],
+   "counts": {
+    "learnings": 4,
+    "activity": 2,
+    "vocabulary": 3,
+    "project": 2,
+    "misconception": 2,
+    "discussion": 6,
+    "hots": 4,
+    "everyday": 2
+   },
+   "words": [
+    "energy",
+    "electricity",
+    "non-renewable energy"
+   ]
+  }
+ ]
+}
