@@ -239,20 +239,23 @@ export function PairFlipHub({
           </span>
         </header>
 
-        {/* Level */}
-        <div className="mb-5">
-          <p className="mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
-            난이도
-          </p>
-          <PairFlipLevelSelector selected={level} onChange={(next) => { setLevel(next); setStoreFailed(false) }} />
-        </div>
+        {/* PC: 난이도·모드를 나란히 — 1440×900 실측(2026-12-15) 「시작하기」가 910px(첫 화면 밖)이었다 */}
+        <div className="lg:grid lg:grid-cols-[3fr_2fr] lg:gap-6">
+          {/* Level */}
+          <div className="mb-5">
+            <p className="mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
+              난이도
+            </p>
+            <PairFlipLevelSelector selected={level} onChange={(next) => { setLevel(next); setStoreFailed(false) }} />
+          </div>
 
-        {/* Mode */}
-        <div className="mb-5">
-          <p className="mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
-            매칭 모드
-          </p>
-          <PairFlipModeSelector selected={mode} onChange={(next) => { setMode(next); setStoreFailed(false) }} />
+          {/* Mode */}
+          <div className="mb-5">
+            <p className="mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
+              매칭 모드
+            </p>
+            <PairFlipModeSelector selected={mode} onChange={(next) => { setMode(next); setStoreFailed(false) }} />
+          </div>
         </div>
 
         {/* CTA — Editorial 골드/네이비, 다만 hub 안에 정렬 */}
