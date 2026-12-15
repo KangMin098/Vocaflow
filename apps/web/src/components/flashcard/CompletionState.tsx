@@ -6,7 +6,7 @@ import { completionArt, completionHeadline } from '@/lib/flashcard/completion-he
 import { Clock, RefreshCw } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
 import { sanitizeInternalPath } from '@/lib/layout/session-return'
@@ -16,6 +16,7 @@ import { NextActionCard } from '@/components/recommend/NextActionCard'
 import type { ContentRef } from '@/lib/content/content-ref'
 import type { RecommendedAction } from '@/lib/recommend/types'
 import { useRecordGameScore } from '@/lib/scores/record-score'
+import { compareToPrevious, usePreviousAccuracy } from '@/lib/scores/previous-score'
 import type { SessionStats } from '@/types/flashcard'
 import type { NextReviewSummary } from '@/lib/flashcard/next-review-summary'
 
@@ -97,6 +98,9 @@ export function CompletionState({
     },
     ...(viewerId !== undefined ? { expectedUserId: viewerId } : {}),
   })
+  const [openedAt] = useState(() => new Date())
+  const previousAccuracy = usePreviousAccuracy('flashcard', openedAt)
+  const comparison = totalRated > 0 ? compareToPrevious(Math.round((correctCount / totalRated) * 100), previousAccuracy) : null
 
   return (
     <section className="flex flex-1 items-center justify-center p-8">
@@ -138,6 +142,19 @@ export function CompletionState({
           <CompletionStat value={`${totalMinutes}m`} label="학습 시간" order={1} />
           <CompletionStat value={hardOrAgainCount} label="몰라요·어려워요" order={2} />
         </div>
+        {/* 지난번 대비 — 직전 플래시카드 세션 정확도(실측). 첫 세션 · 비로그인에는 숨긴다. */}
+        {comparison && (
+          <p
+            data-completion-vs-previous={comparison.tone}
+            className="-mt-4 mb-8 break-keep font-body text-[14px] text-[var(--t2)]"
+          >
+            지난번 {comparison.previous}% → 이번{' '}
+            <strong className="font-[700] text-[var(--t1)]">{comparison.current}%</strong>
+            {comparison.tone === 'up' && <span className="ml-1.5 font-[700] text-[var(--success)]">+{comparison.delta}</span>}
+            {comparison.tone === 'down' && <span className="ml-1.5 text-[var(--t2)]">({comparison.delta}) · 어려운 카드를 솔직히 고른 만큼 다음 복습이 정확해져요</span>}
+            {comparison.tone === 'same' && <span className="ml-1.5">· 그대로 유지</span>}
+          </p>
+        )}
 
         {/* 어려웠던 단어 */}
         {stats.difficultWords.length > 0 && (
