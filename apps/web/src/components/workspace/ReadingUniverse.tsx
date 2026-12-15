@@ -450,10 +450,11 @@ export function ReadingUniverse({
                       <span
                         key={partIdx}
                         data-word={word.id}
+                        data-memory={word.status ?? undefined}
                         role="button"
                         tabIndex={0}
                         aria-label={`${word.text} — 기억 카드 열기`}
-                        className={`relative cursor-help transition-colors duration-[var(--dur-fast)] ${isActive ? '' : 'hover:bg-[rgba(59,130,246,0.10)]'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] ${statusClass} `}
+                        className={`relative cursor-help transition-colors duration-[var(--dur-fast)] ${isActive ? '' : 'hover:bg-[color-mix(in_srgb,var(--p)_10%,transparent)]'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] ${statusClass} `}
                         onMouseEnter={(e) => handleWordEnter(word, e, illus?.url)}
                         onMouseLeave={handleWordLeave}
                         onClick={(e) => handleWordEnter(word, e, illus?.url)}

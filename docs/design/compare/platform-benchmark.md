@@ -279,5 +279,5 @@ DESIGN.md §0 「완료」 행(P4)의 정본. 원인 분석은 [root-cause-20261
 
 #### 11-9a. 읽기 화면 PC 실측(2026-12-15 · 1440)
 
-책 펼침 판 1050px 가운데 · 영어 본문 칸 450px · 「학습 인사이트」는 `InsightPanel` 모달 서랍(role=dialog, 화면 밖 translate) — 첫 화면에 단어 레일 없음 · 본문 낱말에 기억 상태 속성 없음.
+책 펼침 판 1050px 가운데 · 영어 본문 칸 450px · 「학습 인사이트」는 `InsightPanel` 모달 서랍(role=dialog, 화면 밖 translate) — 첫 화면에 단어 레일 없음 · 본문 낱말 기억 4색 밑줄은 이미 있음(`ReadingUniverse` F1 — 이 글은 저장 낱말 4개뿐이라 적게 보였다).
 LingQ/Readlang 의 상시 단어 레일 대비 구성·기능 격차. 레일화는 모달→보조 영역(complementary) 전환·판 좌측 이동·포커스 계약 변경이라 한 사이클 단위를 넘는다 — 별도 설계 후 진행.
