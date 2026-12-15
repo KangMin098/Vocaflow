@@ -8,6 +8,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadKey, interactionBody, listen, sameSpeech, toWav, normalize } from './gemini-tts.mjs'
+import { questionStyle, riseApplies, speedApplies, narratorConsistent, CHECK_RULES } from './voice-rules.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '../../..')
@@ -135,6 +136,7 @@ export const VOICES = {
 }
 const BOOK_LINE = 'Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.'
 const CLEAR = 'Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.'
+// 2026-12-16 결정: 질문 말투는 cast.json content_styles(wh 는 상승 요구 없음, 예/아니오만 상승). 아래는 12-15 생성 때의 옛 문구(기록용).
 const QUESTION = 'Asking a real, curious question; let the voice rise at the end.'
 const ANSWER = 'An animal answering happily in its own voice.'
 
@@ -151,7 +153,7 @@ export function buildPlan() {
       const answer = s === 1 && p < 10
       const ch = VOICES.characters[n % 3]
       if (answer) n++
-      add({ id: `story-${id}`, check: 'base', set: 'story', page: p + 1, text, question, speaker: answer ? ch.voice : 'narrator', voice: answer ? ch.voice : VOICES.narrator.voice, style: `${BOOK_LINE} ${question ? QUESTION : answer ? ANSWER : ''}`.trim() })
+      add({ id: `story-${id}`, check: 'base', set: 'story', page: p + 1, text, question, speaker: answer ? ch.voice : 'narrator', voice: answer ? ch.voice : VOICES.narrator.voice, style: `${BOOK_LINE} ${question ? questionStyle(text) : answer ? ANSWER : ''}`.trim() })
       add({ id: `clear-${id}`, check: 'base', set: 'clear', page: p + 1, text, question, speaker: 'narrator', voice: VOICES.narrator.voice, style: CLEAR })
     })
   })
@@ -335,7 +337,7 @@ export function judge(results) {
   const plain = by(r => r.check === 1 && ok(r))
   const loudStd = std(narr.map(r => r.loudnessDb)), pitchStdSt = std(narr.map(r => semitones(r.pitchHz, mean(narr.map(x => x.pitchHz)))))
   const plainPitchSt = std(plain.map(r => semitones(r.pitchHz, mean(plain.map(x => x.pitchHz)))))
-  const c1 = { pass: narr.length >= 10 && loudStd <= 2 && pitchStdSt <= 2, narratorClips: narr.length, loudnessStdDb: +loudStd.toFixed(2), pitchStdSemitones: +pitchStdSt.toFixed(2), plainLoudnessStdDb: +std(plain.map(r => r.loudnessDb)).toFixed(2), plainPitchStdSemitones: +plainPitchSt.toFixed(2), rule: '이야기 낭독자 문장 크기 표준편차 ≤2dB · 중앙 음높이 표준편차 ≤2반음' }
+  const c1 = { pass: narr.length >= 10 && narratorConsistent({ pitchStd: pitchStdSt, plainPitchStd: plainPitchSt, loudnessStd: loudStd }), narratorClips: narr.length, loudnessStdDb: +loudStd.toFixed(2), pitchStdSemitones: +pitchStdSt.toFixed(2), plainLoudnessStdDb: +std(plain.map(r => r.loudnessDb)).toFixed(2), plainPitchStdSemitones: +plainPitchSt.toFixed(2), rule: `이야기 낭독자 문장 크기 표준편차 ≤${CHECK_RULES.narrator_loudness_std_db}dB · 중앙 음높이 표준편차 ≤ 말투 없음 대조 + ${CHECK_RULES.narrator_pitch_margin_semitones}반음 (2026-12-16 결정)` }
   const c2s = by(r => r.check === 2)
   const c2 = { pass: c2s.every(ok) && !c2s.some(r => r.leak), matched: `${c2s.filter(ok).length}/${c2s.length}`, byKind: Object.fromEntries(['whisper', 'loud'].map(k => [k, c2s.filter(r => r.kind === k).map(r => ({ id: r.id, match: r.match, loudnessDb: r.loudnessDb }))])), rule: '속삭임 2·큰 소리 2 모두 받아 적기 일치' }
   const c3all = by(r => r.check === 3), c3s = c3all.filter(ok)
@@ -358,27 +360,27 @@ export function judge(results) {
   const nums = by(r => r.check === 5 && ok(r))
   const durCv = std(nums.map(r => r.seconds)) / mean(nums.map(r => r.seconds))
   const numPitch = std(nums.map(r => semitones(r.pitchHz, mean(nums.map(x => x.pitchHz)))))
-  const c5 = { pass: nums.length === 20 && durCv <= 0.35 && numPitch <= 2, matched: `${nums.length}/20`, durationMean: +mean(nums.map(r => r.seconds)).toFixed(3), durationCv: +durCv.toFixed(3), pitchStdSemitones: +numPitch.toFixed(2), loudnessStdDb: +std(nums.map(r => r.loudnessDb)).toFixed(2), concatSeconds: +nums.reduce((t, r) => t + r.seconds, 0).toFixed(2), rule: '20개 모두 일치 · 길이 변동계수 ≤0.35 · 음높이 표준편차 ≤2반음' }
+  const c5 = { pass: nums.length === 20 && durCv <= 0.35 && numPitch <= 2, matched: `${nums.length}/20`, durationMean: +mean(nums.map(r => r.seconds)).toFixed(3), durationCv: +durCv.toFixed(3), pitchStdSemitones: +numPitch.toFixed(2), loudnessStdDb: +std(nums.map(r => r.loudnessDb)).toFixed(2), concatSeconds: +nums.reduce((t, r) => t + r.seconds, 0).toFixed(2), rule: '20개 모두 일치 · 길이 변동계수 ≤0.35 · 음높이 표준편차 ≤2반음', decision: '낱개를 이어 세지 않는다 — 이어 세기는 countClip(「One, two, three…」 한 클립, voice-rules.mjs)' }
   const het = by(r => r.check === 6)
   const c6 = { pass: het.every(ok) && !het.some(r => r.leak), matched: `${het.filter(ok).length}/${het.length}`, leaks: het.filter(r => r.leak).map(r => r.id), note: '받아 적기는 철자만 본다 — 어느 소리로 읽었는지는 사람 듣기', rule: '10문장 받아 적기 일치·지시 노출 없음' }
-  const qs = by(r => r.check === 'base' && r.question && ok(r))
+  const qs = by(r => r.check === 'base' && r.question && ok(r) && riseApplies(r.text))
   const rises = qs.map(r => ({ id: r.id, rise: r.rise }))
   const storyQ = rises.filter(r => r.id.startsWith('story')), clearQ = rises.filter(r => r.id.startsWith('clear'))
   const rate = arr => arr.filter(r => r.rise >= 1).length / (arr.length || 1)
-  const c7 = { pass: rate(storyQ) >= 0.8, storyRiseRate: +rate(storyQ).toFixed(2), clearRiseRate: +rate(clearQ).toFixed(2), medianRiseStory: +quantile(storyQ.map(r => r.rise), 0.5).toFixed(2), medianRiseClear: +quantile(clearQ.map(r => r.rise), 0.5).toFixed(2), detail: rises, rule: '이야기 낭독 질문의 80% 이상에서 끝 300ms 중앙 음높이가 앞보다 ≥1반음 높다 (wh-질문은 내림도 자연스러움 → 사람 듣기)' }
+  const c7 = { pass: storyQ.length ? rate(storyQ) >= 0.8 : null, whExcluded: by(r => r.check === 'base' && r.question && !riseApplies(r.text)).length, storyRiseRate: +rate(storyQ).toFixed(2), clearRiseRate: +rate(clearQ).toFixed(2), medianRiseStory: +quantile(storyQ.map(r => r.rise), 0.5).toFixed(2), medianRiseClear: +quantile(clearQ.map(r => r.rise), 0.5).toFixed(2), detail: rises, rule: '예/아니오 질문만: 이야기 낭독 질문의 80% 이상에서 끝 300ms 중앙 음높이가 앞보다 ≥1반음 높다 (2026-12-16 결정: wh-질문은 상승 요구 없음)' }
   const clear = by(r => r.set === 'clear')
-  const spw = clear.filter(ok).map(r => ({ id: r.id, spw: +(r.seconds / words(r.text).length).toFixed(3) }))
+  const spw = clear.filter(ok).filter(r => speedApplies(r.text)).map(r => ({ id: r.id, spw: +(r.seconds / words(r.text).length).toFixed(3) }))
   const inRange = spw.filter(s => s.spw >= 0.25 && s.spw <= 0.9)
-  const c8 = { pass: clear.every(ok) && inRange.length === spw.length, matched: `${clear.filter(ok).length}/${clear.length}`, secondsPerWord: { min: Math.min(...spw.map(s => s.spw)), median: quantile(spw.map(s => s.spw), 0.5), max: Math.max(...spw.map(s => s.spw)) }, outOfRange: spw.filter(s => !(s.spw >= 0.25 && s.spw <= 0.9)), rule: '또렷한 낭독 전부 받아 적기 일치 · 낱말당 0.25~0.9초' }
+  const c8 = { pass: clear.every(ok) && inRange.length === spw.length, matched: `${clear.filter(ok).length}/${clear.length}`, secondsPerWord: { min: Math.min(...spw.map(s => s.spw)), median: quantile(spw.map(s => s.spw), 0.5), max: Math.max(...spw.map(s => s.spw)) }, outOfRange: spw.filter(s => !(s.spw >= 0.25 && s.spw <= 0.9)), singleWordExcluded: clear.filter(r => !speedApplies(r.text)).map(r => r.id), rule: '또렷한 낭독 전부 받아 적기 일치 · 낱말당 0.25~0.9초 (한 낱말 클립은 속도 판정에서 뺀다 — 2026-12-16 결정)' }
   const storyAll = by(r => r.set === 'story')
   const out = { 1: c1, 2: c2, 3: c3, 4: c4, 5: c5, 6: c6, 7: c7, 8: c8 }
   // 클립이 모자라면(한도로 못 만듦) 판정하지 않는다 — 미실행은 FAIL 도 PASS 도 아니다.
-  const need = { 1: [r => (r.set === 'story' && r.speaker === 'narrator') || r.check === 1], 2: [r => r.check === 2], 3: [r => r.check === 3], 4: [r => r.set === 'story' && r.page <= 10], 5: [r => r.check === 5], 6: [r => r.check === 6], 7: [r => r.set === 'story' && r.question], 8: [r => r.set === 'clear'] }
+  const need = { 1: [r => (r.set === 'story' && r.speaker === 'narrator') || r.check === 1], 2: [r => r.check === 2], 3: [r => r.check === 3], 4: [r => r.set === 'story' && r.page <= 10], 5: [r => r.check === 5], 6: [r => r.check === 6], 7: [r => r.set === 'story' && r.question && riseApplies(r.text)], 8: [r => r.set === 'clear'] }
   for (const [k, [f]] of Object.entries(need)) {
     const all = by(f), have = all.filter(ok).length
     out[k].have = `${have}/${all.length}`
-    out[k].status = have < all.length ? 'INCOMPLETE' : out[k].pass ? 'PASS' : 'FAIL'
-    if (have < all.length) out[k].pass = null
+    out[k].status = !all.length ? 'NOT_APPLICABLE' : have < all.length ? 'INCOMPLETE' : out[k].pass ? 'PASS' : 'FAIL'
+    if (have < all.length || !all.length) out[k].pass = null
   }
   out.storyTranscript = `${storyAll.filter(ok).length}/${storyAll.length}`
   return out

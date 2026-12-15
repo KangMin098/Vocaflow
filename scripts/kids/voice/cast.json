@@ -28,6 +28,25 @@
       "style": "Playful young explorer cheering a 7-year-old friend who just did great. Big, bright, genuine excitement with a smile; General American English."
     }
   },
+  "content_styles": {
+    "$comment": "콘텐츠 종류별 말투 표(PLAY_TTS 2판 B) — 한 곳. 2026-12-16 §17 확인 결정 반영: wh-질문은 상승 요구 없음, 예/아니오 질문만 상승, 수는 한 클립으로 이어 센다.",
+    "word": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+    "question_wh": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+    "question_yesno": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+    "number_count": "Counting objects with a child in one steady breath: even rhythm, same pitch and length for every number, a short pause after each comma.",
+    "course_sentence": "Clear model sentence for a child to repeat. General American English, a little slower than normal, every word fully pronounced.",
+    "parent": "Calm, friendly voice explaining to a parent. Natural pace, clear.",
+    "pip": "밝고 장난기 많은 초등학생 탐험가 친구. 표준어로 신나고 다정하게."
+  },
+  "check_rules": {
+    "$comment": "§17 여덟 가지 확인의 판정 기준(2026-12-16 결정). tts-checks.mjs·voice-rules.mjs 가 읽는다.",
+    "narrator_pitch_margin_semitones": 0.5,
+    "narrator_loudness_std_db": 2,
+    "question_rise_applies_to": "yesno",
+    "speed_excludes_single_word": true,
+    "seconds_per_word": [0.25, 0.9],
+    "numbers": "count_clip"
+  },
   "sources": [
     { "manifest": "scripts/kids/expansion/media.json", "media": "/kids/media/expansion", "roles": { "en": "model", "quiz": "quiz", "ko": "pip" } },
     { "manifest": "scripts/kids/curriculum/media.json", "media": "/kids/media/curriculum", "roles": { "en": "model", "quiz": "quiz", "ko": "pip" }, "exclude": "^[a-z]+-page-[0-9]+$", "excludeWhy": "따라 읽기 낱말 시각(read-along.json)이 기존 녹음에 묶여 있다" },

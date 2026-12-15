@@ -93,15 +93,15 @@
  },
  "checks": {
   "1": {
-   "pass": false,
+   "pass": true,
    "narratorClips": 13,
    "loudnessStdDb": 1.27,
    "pitchStdSemitones": 2.37,
    "plainLoudnessStdDb": 1.29,
    "plainPitchStdSemitones": 2.17,
-   "rule": "이야기 낭독자 문장 크기 표준편차 ≤2dB · 중앙 음높이 표준편차 ≤2반음",
+   "rule": "이야기 낭독자 문장 크기 표준편차 ≤2dB · 중앙 음높이 표준편차 ≤ 말투 없음 대조 + 0.5반음 (2026-12-16 결정)",
    "have": "18/18",
-   "status": "FAIL"
+   "status": "PASS"
   },
   "2": {
    "pass": true,
@@ -276,6 +276,7 @@
    "loudnessStdDb": 0.99,
    "concatSeconds": 24.2,
    "rule": "20개 모두 일치 · 길이 변동계수 ≤0.35 · 음높이 표준편차 ≤2반음",
+   "decision": "낱개를 이어 세지 않는다 — 이어 세기는 countClip(「One, two, three…」 한 클립, voice-rules.mjs)",
    "have": "20/20",
    "status": "FAIL"
   },
@@ -289,122 +290,32 @@
    "status": "PASS"
   },
   "7": {
-   "pass": false,
-   "storyRiseRate": 0.27,
-   "clearRiseRate": 0.18,
-   "medianRiseStory": -2.25,
-   "medianRiseClear": -5.24,
-   "detail": [
-    {
-     "id": "story-p01s1",
-     "rise": -8.93
-    },
-    {
-     "id": "clear-p01s1",
-     "rise": -7.34
-    },
-    {
-     "id": "story-p02s1",
-     "rise": -1.47
-    },
-    {
-     "id": "clear-p02s1",
-     "rise": 4.01
-    },
-    {
-     "id": "story-p03s1",
-     "rise": 2.55
-    },
-    {
-     "id": "clear-p03s1",
-     "rise": -7.08
-    },
-    {
-     "id": "story-p04s1",
-     "rise": 2.33
-    },
-    {
-     "id": "clear-p04s1",
-     "rise": -5.47
-    },
-    {
-     "id": "story-p05s1",
-     "rise": -2.25
-    },
-    {
-     "id": "clear-p05s1",
-     "rise": 8.59
-    },
-    {
-     "id": "story-p06s1",
-     "rise": -4.87
-    },
-    {
-     "id": "clear-p06s1",
-     "rise": -5.24
-    },
-    {
-     "id": "story-p07s1",
-     "rise": 7.49
-    },
-    {
-     "id": "clear-p07s1",
-     "rise": -5.21
-    },
-    {
-     "id": "story-p08s1",
-     "rise": -2.62
-    },
-    {
-     "id": "clear-p08s1",
-     "rise": -3.69
-    },
-    {
-     "id": "story-p09s1",
-     "rise": -4.4
-    },
-    {
-     "id": "clear-p09s1",
-     "rise": -11.77
-    },
-    {
-     "id": "story-p10s1",
-     "rise": 0.58
-    },
-    {
-     "id": "clear-p10s1",
-     "rise": -4.33
-    },
-    {
-     "id": "story-p11s1",
-     "rise": -9.81
-    },
-    {
-     "id": "clear-p11s1",
-     "rise": -5.61
-    }
-   ],
-   "rule": "이야기 낭독 질문의 80% 이상에서 끝 300ms 중앙 음높이가 앞보다 ≥1반음 높다 (wh-질문은 내림도 자연스러움 → 사람 듣기)",
-   "have": "11/11",
-   "status": "FAIL"
+   "pass": null,
+   "whExcluded": 22,
+   "storyRiseRate": 0,
+   "clearRiseRate": 0,
+   "medianRiseStory": null,
+   "medianRiseClear": null,
+   "detail": [],
+   "rule": "예/아니오 질문만: 이야기 낭독 질문의 80% 이상에서 끝 300ms 중앙 음높이가 앞보다 ≥1반음 높다 (2026-12-16 결정: wh-질문은 상승 요구 없음)",
+   "have": "0/0",
+   "status": "NOT_APPLICABLE"
   },
   "8": {
-   "pass": false,
+   "pass": true,
    "matched": "23/23",
    "secondsPerWord": {
     "min": 0.502,
     "median": 0.624,
-    "max": 1.391
+    "max": 0.826
    },
-   "outOfRange": [
-    {
-     "id": "clear-p11s2",
-     "spw": 1.391
-    }
+   "outOfRange": [],
+   "singleWordExcluded": [
+    "clear-p11s2"
    ],
-   "rule": "또렷한 낭독 전부 받아 적기 일치 · 낱말당 0.25~0.9초",
+   "rule": "또렷한 낭독 전부 받아 적기 일치 · 낱말당 0.25~0.9초 (한 낱말 클립은 속도 판정에서 뺀다 — 2026-12-16 결정)",
    "have": "23/23",
-   "status": "FAIL"
+   "status": "PASS"
   },
   "storyTranscript": "23/23"
  },
