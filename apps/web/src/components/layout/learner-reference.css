@@ -105,7 +105,9 @@
   .growth-memory-detail h2 { font: 400 76px/1 var(--font-display); }
   .growth-memory-detail > aside { margin-top: 32px; padding: 24px 0; border-top: 1px solid var(--bd); border-radius: 0; background: transparent; }
   .growth-memory-detail > aside > p:first-child { font-size: 15px; }
-  .dashboard-reference__history > div { grid-template-columns: 1fr; gap: 32px; }
+  /* 되찾은 단어 · 28일 흐름은 한 줄 전체 폭에 나란히 — 왼쪽 칸에만 쌓이면 오른쪽 칸이 ~500px 비었다(실측 2026-12-15) */
+  .dashboard-reference__history { grid-column: 1 / -1; }
+  .dashboard-reference__history > div { grid-template-columns: 1fr 1fr; gap: 32px; }
   .dashboard-reference__history > div > section { padding: 28px; }
   .dashboard-reference__reach, .dashboard-reference__manage { grid-column: 1 / -1; }
   .dashboard-reference [data-design-card] { border-radius: 0; border-width: 1px 0 0; padding: 24px 0; background: transparent; box-shadow: none; }
