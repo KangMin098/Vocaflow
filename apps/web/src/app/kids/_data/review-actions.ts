@@ -4,7 +4,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { guardianClient, ownedChild } from './profiles'
 import { readPlayWordEvidence } from './word-memory-server'
-import { reviewChoiceCount, reviewWords } from './word-memory'
+import { REVIEW_DAILY_MAX, reviewChoiceCount, reviewWords } from './word-memory'
 import { playBundlesEnabled } from './bundle-server'
 
 const WORD = /^[a-z][a-z' -]{0,39}$/
@@ -21,7 +21,8 @@ export async function submitPlayReview(childId: string, word: string, choice: st
   await ownedChild(db, guardianId, childId)
   const now = new Date()
   const { evidence, words } = await readPlayWordEvidence(db, guardianId, childId)
-  const memory = reviewWords(evidence, now, 2).find(item => item.word === word)
+  // 화면과 같은 묶음(밀린 수에 따라 2~8개)으로 판정한다 — 고정 2개면 3번째 낱말부터 거절된다.
+  const memory = reviewWords(evidence, now).find(item => item.word === word)
   if (!memory || !words.has(choice)) throw new Error('지금 다시 만날 낱말이 아닙니다.')
   const dayStart = kstDayStart(now)
   const today = await db.from('play_review_receipts').select('id').eq('child_id', childId).eq('guardian_id', guardianId).eq('word', word).gte('created_at', dayStart.toISOString()).limit(1)
@@ -36,7 +37,8 @@ export async function submitPlayReview(childId: string, word: string, choice: st
 }
 
 /** 하루에 받는 「다시 떠올리기」 영수증 상한(동료·박물관·정원·엽서·계절 무대 합). 같은 낱말은 하루 1회(다시 만나기와 같은 표·같은 규칙). */
-const RECALL_DAILY_LIMIT = 20
+// 떠올리기 20개 + 다시 만나기 하루 묶음(같은 영수증 표를 함께 센다) — 다시 만나기가 늘어도 떠올리기 몫이 줄지 않게.
+const RECALL_DAILY_LIMIT = 20 + REVIEW_DAILY_MAX
 /** 하루 경계 = 한국 시간 0시(성장 계산의 날짜와 같게 — UTC 0시면 한국 오전 9시에 하루가 바뀐다). */
 const KST_OFFSET_MS = 9 * 3600000
 

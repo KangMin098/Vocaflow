@@ -71,13 +71,20 @@ export function wordMemory(evidence: readonly WordEvidence[], now: Date): Map<st
   return result
 }
 
+/** 다시 만나기 하루 묶음: 밀린 낱말이 적으면 2개, 밀릴수록 늘려(밀린 수의 1/5, 올림) 최대 REVIEW_DAILY_MAX. 새 낱말이 하루 12개까지 들어와도 복습이 영영 밀리지 않게 한다. */
+export const REVIEW_DAILY_MIN = 2
+export const REVIEW_DAILY_MAX = 8
+export function reviewDailyLimit(backlog: number): number {
+  return Math.min(REVIEW_DAILY_MAX, Math.max(REVIEW_DAILY_MIN, Math.ceil(Math.max(0, backlog) / 5)))
+}
+
 /** 오늘 다시 만날 낱말: 예정일이 지났거나 기억 확률이 목표(0.85) 아래. 가장 잊기 쉬운 순. */
-export function reviewWords(evidence: readonly WordEvidence[], now: Date, limit = 2): WordMemory[] {
+export function reviewWords(evidence: readonly WordEvidence[], now: Date, limit?: number): WordMemory[] {
   const target = VOCAFLOW_DEFAULT_PARAMS.request_retention ?? 0.85
-  return [...wordMemory(evidence, now).values()]
+  const due = [...wordMemory(evidence, now).values()]
     .filter(memory => memory.due.getTime() <= now.getTime() || memory.retrievability < target)
     .sort((a, b) => a.retrievability - b.retrievability || a.word.localeCompare(b.word))
-    .slice(0, limit)
+  return due.slice(0, limit ?? reviewDailyLimit(due.length))
 }
 
 /** 보기 수 조절: 잊어 가는 낱말은 2개(성공 경험), 자리 잡은 낱말은 4개(더 어려운 인출), 그 사이는 3개. */

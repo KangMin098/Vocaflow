@@ -93,4 +93,8 @@ describe('reviewChoiceCount', () => {
     expect(reviewChoiceCount({ retrievability: 0.7, reviews: 3, lapses: 0 })).toBe(3)
     expect(reviewChoiceCount({ retrievability: 0.82, reviews: 2, lapses: 0 })).toBe(4)
   })
+  it('daily review grows with the backlog: 2 when few are due, up to 8', async () => {
+    const { reviewDailyLimit } = await import('../word-memory')
+    expect([0, 3, 10, 11, 25, 40, 400].map(reviewDailyLimit)).toEqual([2, 2, 2, 3, 5, 8, 8])
+  })
 })

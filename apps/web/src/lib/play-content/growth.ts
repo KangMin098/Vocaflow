@@ -88,7 +88,7 @@ export function learnedWordList(memory: readonly (GrowthMemory & { word: string 
  */
 export interface GrowthFloor { v: 1; learned: number; words: string[] }
 /** 바닥값에 두는 낱말 수 상한(먼저 들어온 낱말을 남긴다 — 수는 learned 로 따로 지켜 상한 때문에 줄지 않는다). */
-export const GROWTH_FLOOR_WORDS = 2000
+export const GROWTH_FLOOR_WORDS = 4000
 
 const floorWord = (word: unknown): string | null => typeof word === 'string' && word.trim() ? word.trim().toLowerCase() : null
 const floorWords = (cap: number, ...lists: readonly (readonly unknown[] | undefined)[]): string[] => {

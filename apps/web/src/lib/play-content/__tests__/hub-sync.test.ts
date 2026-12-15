@@ -403,7 +403,7 @@ describe('Round 8 (8) — 성장 바닥 · 금화 연출 최고치는 늘기만 
     const server = JSON.stringify({ v: 1, learned: 12, words: ['apple', 'bear'] })
     const local = JSON.stringify({ v: 1, learned: 9, words: ['bear', 'cat'] })
     expect(JSON.parse(mergeHubState({ [FLOOR]: server }, { [FLOOR]: local }, { [FLOOR]: server })[FLOOR])).toEqual({ v: 1, learned: 12, words: ['apple', 'bear', 'cat'] })
-    const big = JSON.stringify({ v: 1, learned: 3000, words: Array.from({ length: 1990 }, (_, i) => `w${i}`) })
+    const big = JSON.stringify({ v: 1, learned: 3000, words: Array.from({ length: GROWTH_FLOOR_WORDS_MAX - 10 }, (_, i) => `w${i}`) })
     const more = JSON.stringify({ v: 1, learned: 5, words: Array.from({ length: 30 }, (_, i) => `x${i}`) })
     const merged = JSON.parse(mergeValue(big, more, undefined, FLOOR))
     expect(merged.words).toHaveLength(GROWTH_FLOOR_WORDS_MAX)

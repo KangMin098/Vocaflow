@@ -122,7 +122,7 @@ export function rescuedActivity(activity: KidsActivity | undefined, response: Re
  * 오늘 다시 만날 낱말(보호자 RLS 읽기, 읽기 전용). 고를 그림이 3개 이상 모일 때만 보인다.
  * 실패하면 다시 만나기를 숨긴다.
  */
-export async function loadPlayReview(childId: string, now: Date, limit = 2): Promise<PlayReviewState> {
+export async function loadPlayReview(childId: string, now: Date, limit?: number): Promise<PlayReviewState> {
   try {
     const { db, guardianId } = await guardianClient()
     await ownedChild(db, guardianId, childId)

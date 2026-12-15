@@ -35,7 +35,8 @@ export const HUB_SYNC_MARK = `${MARK_NAME}:*`
 const MARK_DEVICES = 24
 const TOKEN = /^[a-z0-9]{6,32}$/
 /** 성장 바닥(학습 담당): { v:1, learned, words } — 합치면 learned 큰 값, words 합집합(뒤에서 이만큼) */
-export const GROWTH_FLOOR_WORDS_MAX = 2000
+// 낱말 4,000개 ≈ 53KB — 허브 상태 DB 검사(pg_column_size ≤ 96KB, 20261212120000)에 다른 키 몫을 남긴다. 늘리려면 그 검사부터.
+export const GROWTH_FLOOR_WORDS_MAX = 4000
 
 /** 저장 키 → 서버 키(`이름:*[:보조]`). 이 아이의 허브 키가 아니면 null. */
 export function hubKey(storageKey: string, childId: string): string | null {
