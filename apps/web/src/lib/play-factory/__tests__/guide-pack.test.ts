@@ -27,11 +27,25 @@ describe('guideReadiness', () => {
     expect(r.missing).toEqual([])
     expect(r.variants).toEqual({ parentEn: true, parentKo: true, pip: true, later: true })
   })
-  it('fails the pip variant when a pip line or its voice is missing', () => {
-    const g = full({ voice: { open: 'a', point: 'b', link: 'c', pipOpen: 'd', pipPoint: 'e' } })
+  it('treats missing Korean (pip) voices as warnings — pip shows as text', () => {
+    const g = full({ voice: { open: 'a', point: 'b', link: 'c' } })
+    const r = guideReadiness(g, { pageCount: 8 })
+    expect(r.ok).toBe(true)
+    expect(r.missing).toEqual([])
+    expect(r.variants.pip).toBe(false)
+    expect(r.warnings).toEqual(expect.arrayContaining(['voice.pipOpen', 'voice.pipPoint', 'voice.pipLink', 'variant.pip']))
+  })
+  it('still requires English voices', () => {
+    const r = guideReadiness(full({ voice: { open: 'a', point: 'b', pipOpen: 'd', pipPoint: 'e', pipLink: 'f' } }), { pageCount: 8 })
+    expect(r.ok).toBe(false)
+    expect(r.missing).toEqual(expect.arrayContaining(['voice.link', 'variant.parentKo']))
+  })
+  it('fails the pip variant when a pip line is missing', () => {
+    const g = full()
+    g.moments!.open = { ...g.moments!.open!, pipKo: '' }
     const r = guideReadiness(g)
     expect(r.ok).toBe(false)
-    expect(r.variants.pip).toBe(false)
+    expect(r.missing).toContain('variant.pip')
   })
   it('needs the evidence page inside the book', () => {
     expect(guideReadiness(full(), { pageCount: 3 }).missing).toContain('loop.evidence_page')
@@ -46,6 +60,12 @@ describe('guideReadiness', () => {
 
 describe('guidePublishGate', () => {
   it('passes a complete reviewed B pack', () => expect(gate(full())).toMatchObject({ ok: true, reasons: [] }))
+  it('still blocks publishing without Korean voices', () => {
+    const r = gate(full({ voice: { open: 'a', point: 'b', link: 'c' } }))
+    expect(r.ok).toBe(false)
+    expect(r.reasons).toEqual(expect.arrayContaining(['ready.voice.pipOpen', 'ready.variant.pip']))
+    expect(r.warnings).not.toContain('voice.pipOpen')
+  })
   it('blocks self review and english = fact', () => {
     const g = full({ hasFacts: true, reviews: [
       { role: 'english', actor: 'p1', at: 't', decision: 'approved', revision: 2, similarityOk: true },

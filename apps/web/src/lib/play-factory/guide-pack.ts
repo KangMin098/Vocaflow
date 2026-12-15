@@ -280,6 +280,10 @@ export function loopCoherence(g: PlayGuidePack): string[] {
 
 const needsMoments = (g: GuideGrade) => g === 'A' || g === 'B'
 
+/** 한국어 소리 칸 — readiness 에서는 경고, 발행 게이트에서는 여전히 사유. */
+export const KO_VOICE_KEYS = ['pipOpen', 'pipPoint', 'pipLink'] as const
+const KO_VOICE_WARNINGS = new Set(['voice.pipOpen', 'voice.pipPoint', 'voice.pipLink', 'variant.pip'])
+
 /** 등급별 필수 재료와 세 판(§2.4) 성립 판정. pageCount 를 주면 근거 쪽 범위도 본다. */
 export function guideReadiness(guide: PlayGuidePack | undefined, opts: ReadinessOpts = {}): Readiness {
   const missing: string[] = []
@@ -333,7 +337,11 @@ export function guideReadiness(guide: PlayGuidePack | undefined, opts: Readiness
   if (!guide.linkKind) missing.push('linkKind')
   if (guide.linkKind === 'together' && !nonEmpty(guide.materialsKo)) missing.push('materialsKo')
   const v = guide.voice ?? {}
-  for (const k of ['open', 'point', 'link', 'pipOpen', 'pipPoint', 'pipLink'] as const) if (!v[k]) missing.push(`voice.${k}`)
+  // 한국어 소리(핍)는 2026-12-16 사용자 결정으로 당분간 만들지 않는다 — 없으면 경고, 핍은 글로만 보인다.
+  // 영어 소리(열기·짚기·잇기)는 계속 필수다. 발행 게이트는 경고를 다시 사유로 올려 그대로 막는다.
+  const koWarn: string[] = []
+  for (const k of ['open', 'point', 'link'] as const) if (!v[k]) missing.push(`voice.${k}`)
+  for (const k of KO_VOICE_KEYS) if (!v[k]) koWarn.push(`voice.${k}`)
   if (mc && !v.misconception) missing.push('voice.misconception')
 
   const all = MOMENTS.map((k) => m[k]).filter((x): x is GuideMoment => !!x)
@@ -342,10 +350,15 @@ export function guideReadiness(guide: PlayGuidePack | undefined, opts: Readiness
   variants.parentKo = full && all.every((x) => nonEmpty(x.parentKo) && nonEmpty(x.en)) && !!(v.open && v.point && v.link)
   variants.pip = full && all.every((x) => nonEmpty(x.pipKo)) && !!(v.pipOpen && v.pipPoint && v.pipLink)
   variants.later = full && all.every((x) => nonEmpty(x.laterLineKo))
-  for (const [k, ok] of Object.entries(variants)) if (!ok) missing.push(`variant.${k}`)
+  for (const [k, ok] of Object.entries(variants)) {
+    if (ok) continue
+    // 핍 판이 한국어 소리만 없어서 빠졌으면 경고(글로 보이는 핍)로 둔다.
+    if (k === 'pip' && full && all.every((x) => nonEmpty(x.pipKo))) koWarn.push('variant.pip')
+    else missing.push(`variant.${k}`)
+  }
   const isl = islandEnglishCheck(guide, opts.bookWords, opts.storyWords)
   missing.push(...isl.blocking)
-  return { ok: missing.length === 0, missing: [...new Set(missing)], variants, warnings: isl.warnings }
+  return { ok: missing.length === 0, missing: [...new Set(missing)], variants, warnings: [...koWarn, ...isl.warnings] }
 }
 
 /** 모든 사람이 읽는 문장 — 금지 문구·안전 검사 대상. */
@@ -451,7 +464,9 @@ export function guidePublishGate(input: GateInput): GateResult {
     if (g.grade === 'A' && g.isExplorationUnit && (g.explorationSteps ?? 0) < 5) reasons.push('exploration_steps')
   }
   // 경고(발행은 막지 않음) — 근거 쪽이 표지·첫 쪽이면 세기·찾기의 답이 미리 보인다.
-  const warnings: string[] = [...(rd.warnings ?? [])]
+  // 한국어 소리 경고는 발행에서는 여전히 막는다(게이트는 완화하지 않음).
+  reasons.push(...(rd.warnings ?? []).filter((w) => KO_VOICE_WARNINGS.has(w)).map((w) => `ready.${w}`))
+  const warnings: string[] = (rd.warnings ?? []).filter((w) => !KO_VOICE_WARNINGS.has(w))
   if (g.loop && g.loop.evidence_page === 0 && (g.loop.kind === "find_count" || g.loop.kind === "sort_pattern")) warnings.push("loop.evidence_on_first_page")
   // 섬 1~3: 생각 바꾸기·「정말일까?」를 필수로 걸지 않는다(readiness 가 요구하지 않음을 확인).
   return { ok: reasons.length === 0, reasons: [...new Set(reasons)], warnings }

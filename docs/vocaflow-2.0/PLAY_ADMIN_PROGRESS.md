@@ -180,3 +180,7 @@
 - 승인 ③ `approval3.sql`(sha 43090b7b…) 적용 — `dictionary_kid_core` +3(cone·pyramid·tongue, approval `play-admin-3-20261215`) · `shared_dictionary.kid_safe` NULL→true 3. 확인 3·3. 되돌리기는 SQL 파일 끝 주석.
 - 승인 ④ STEM: 승인본(sha 6111fff7…)의 책 번호 정규식이 `'^(d+)'`(역슬래시 유실)라 0행이 될 오류 → `'^(\d+)'` 한 글자 고친 v2(sha 385b652e…)와 같은 효과를 service role 행 단위 합치기로 적용. `curation_meta.storyweaver_stem` 156/156행, 미대응 0. 되돌리기: `update library_seed_catalog set curation_meta = curation_meta - 'storyweaver_stem' where source='storyweaver' and curation_meta ? 'storyweaver_stem';`
 - 꾸러미 2행: Cube Cat(`ec0ba0dc`) point.en 「Cone, pyramid. Same!」 · link.en 「Where is a cone?」(shape·have·point 제거) · contentRevision 3 — **이전 검수(판 2)는 무효, 영어·사실·말투 재검수 필요**. Gappu(`d216ecb2`) `guide.names=['Gappu']`. 두 행 elements_sha256 다시 계산(이전 해시 일치 조건부 갱신).
+
+## 한국어 소리 없이 진행 (2026-12-16, 사용자 결정)
+
+- `guideReadiness`: 핍 소리(`voice.pipOpen/pipPoint/pipLink`)와 그것만 없어 빠진 `variant.pip` 은 missing → warnings. 영어 소리(open·point·link)는 계속 필수. `guidePublishGate` 는 이 경고를 `ready.*` 사유로 다시 올려 발행 기준은 그대로. 한국어 TTS 는 만들지 않는다.
