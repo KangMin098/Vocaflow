@@ -14,6 +14,7 @@ import { GameViewerGate } from '@/components/game/GameViewerGate'
 import { SpellForge } from '@/components/spellforge/SpellForge'
 import { contentRefFromScope } from '@/lib/content/content-ref'
 import { resolveSessionReturnHref, sanitizeInternalPath } from '@/lib/layout/session-return'
+import { fetchStreakAfter } from '@/lib/learner/streak-after'
 import { fetchDueSpellForgeWords } from '@/lib/spellforge/hub-words'
 import { fetchScopedSpellForgeWords } from '@/lib/spellforge/scoped-words'
 import { createClient } from '@/lib/supabase/server'
@@ -72,6 +73,7 @@ export default async function SpellForgePlayPage({ searchParams }: PageProps) {
     })
     if (scoped && scoped.words.length > 0) {
       const words = applyLimit(scoped.words)
+      const streakAfter = user ? await fetchStreakAfter() : null
       // 자료 제목(본인 글 제목일 수 있다) · 단어 · 입력은 서버가 단어를 읽은 사람의 것 — 같은 사람일 때만(GameViewerGate)
       return (
         <GameViewerGate viewerId={user?.id ?? null}>
@@ -91,6 +93,7 @@ export default async function SpellForgePlayPage({ searchParams }: PageProps) {
             backHref={backHref}
             content={contentRefFromScope({ set, text, chapter })}
             viewerId={user?.id ?? null}
+            streakAfter={streakAfter}
           />
         </GameViewerGate>
       )
@@ -107,6 +110,7 @@ export default async function SpellForgePlayPage({ searchParams }: PageProps) {
   const all = await fetchDueSpellForgeWords(client, user.id)
   if (all.length === 0) return <HubEmpty reason="empty" />
   const words = applyLimit(all)
+  const streakAfter = await fetchStreakAfter()
 
   return (
     <GameViewerGate viewerId={user.id}>
@@ -127,6 +131,7 @@ export default async function SpellForgePlayPage({ searchParams }: PageProps) {
         backHref={backHref}
         content={{ type: 'mine' }}
         viewerId={user.id}
+        streakAfter={streakAfter}
       />
     </GameViewerGate>
   )

@@ -88,6 +88,8 @@ interface SpellForgeProps {
   viewerId?: string | null
   /** 시험 · 하네스 주입(없으면 StoryAuthSourceContext → 실제 브라우저 세션) */
   authSource?: StoryAuthSource
+  /** 완료 시 며칠째 연속인지 — 서버 계산(lib/learner/streak-after). 모르면 null · 없으면 배지 없음 */
+  streakAfter?: number | null
 }
 
 const SUCCESS_MESSAGES = [
@@ -100,7 +102,7 @@ const SUCCESS_MESSAGES = [
 
 const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-export function SpellForge({ textId, textTitle, words, backHref, content, viewerId, authSource }: SpellForgeProps) {
+export function SpellForge({ textId, textTitle, words, backHref, content, viewerId, authSource, streakAfter = null }: SpellForgeProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   // ── 연습 주인 결속 ── 전역 대기열 주인은 계정 전환을 따라간다. 옛 A 화면의 새 평가가 B 전환 뒤 들어오면 B 의 큐가 되므로,
   //   지금 같은 사람으로 확인됐고 대기열 주인이 다른 사람이 아닐 때만 평가 · 발음을 한다(주인 미상 = 보류 항목, T-0172).
@@ -548,6 +550,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
         content={content}
         recommendation={recommendation}
         viewerId={viewerId}
+        streakAfter={streakAfter}
         retypeSession={{ key: recapKey, available: recapAvailable, canRetype }}
         missedWords={session.words
           .filter((w) => missed[w.id])

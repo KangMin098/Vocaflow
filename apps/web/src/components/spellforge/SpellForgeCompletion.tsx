@@ -14,6 +14,7 @@ import type { RecommendedAction } from '@/lib/recommend/types'
 import { useRecordGameScore } from '@/lib/scores/record-score'
 import { MissedWordRetype, missedRetypeScope, type MissedRetypeSession } from './MissedWordRetype'
 import { MissedMeaningRecall } from './MissedMeaningRecall'
+import { StreakBadge } from '@/components/learner/StreakBadge'
 
 interface SpellForgeCompletionProps {
   totalWords: number
@@ -32,6 +33,8 @@ interface SpellForgeCompletionProps {
   missedWords?: MissedWord[]
   /** Current parent session capability; absence preserves existing recap-only callers. */
   retypeSession?: MissedRetypeSession
+  /** 이 판을 마치면 며칠째 연속인지 — 서버 계산. null·0 이면 배지 없음 */
+  streakAfter?: number | null
 }
 
 /** skipped = 건너뜀 · retried = 틀린 뒤 다시 입력 */
@@ -171,6 +174,7 @@ export function SpellForgeCompletion({
   viewerId,
   missedWords = [],
   retypeSession,
+  streakAfter = null,
 }: SpellForgeCompletionProps) {
   // 마운트 시점에 durationMs 1회 캡처 — 이후 리렌더에 영향 없음
   const [durationMs] = useState(() => Date.now() - startedAt.getTime())
@@ -210,6 +214,7 @@ export function SpellForgeCompletion({
         <p className="mb-8 font-english text-[16px] italic text-[var(--t2)]">
           {totalWords}개의 단어와 함께한 {minutes}분의 깊은 시간
         </p>
+        <StreakBadge days={streakAfter} className="-mt-5 mb-8" />
 
         <div className="mb-8 grid grid-cols-3 gap-3">
           <Stat value={totalWords} label="학습한 단어" />
