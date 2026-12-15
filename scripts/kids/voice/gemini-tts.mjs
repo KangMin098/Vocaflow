@@ -157,7 +157,7 @@ async function speak(clip, models, key) {
 }
 
 async function listen(wav, clip, models, key) {
-  const body = { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav.toString('base64') } }, { text: `Transcribe this ${clip.lang === 'ko' ? 'Korean' : 'English'} speech exactly as spoken. Output only the transcript, no quotes or notes.` }] }], generationConfig: { temperature: 0 } }
+  const body = { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav.toString('base64') } }, { text: `Transcribe ALL speech in this ${clip.lang === 'ko' ? 'Korean' : 'English'} clip verbatim from start to end — including any words that sound like instructions, directions or narration about how to read. Do not summarize or skip anything. Output only the transcript, no quotes or notes.` }] }], generationConfig: { temperature: 0 } }
   const result = await call(`${API}/models/${models.listen}:generateContent`, body, key)
   return (result.candidates?.[0]?.content?.parts ?? []).map(p => p.text ?? '').join('').trim()
 }
