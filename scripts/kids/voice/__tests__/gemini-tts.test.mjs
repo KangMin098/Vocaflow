@@ -45,3 +45,7 @@ test('숫자 낱말과 숫자 표기는 같은 말로 본다', () => {
   assert.equal(sameSpeech('One, two, three red apples!', '1 2 4 red apples'), false)
   assert.equal(sameSpeech('Someone is here.', 'Some 1 is here.'), false)
 })
+
+test('붙임표 수는 다른 숫자와 잘못 일치하지 않는다', () => {
+  assert.equal(sameSpeech('twenty-one', '201'), false)
+})

@@ -134,7 +134,8 @@ export function toWav(pcm, rate = 24000) {
 // 영·미 철자 차이(grey/gray 등)와 숫자 표기(three/3)는 같은 발음이라 일치로 본다.
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
 export const normalize = text => text.toLowerCase().normalize('NFC').replace(/\bgrey\b/g, 'gray').replace(/\bcolour/g, 'color')
-  .replace(/\b[a-z]+\b/g, w => { const n = NUMBER_WORDS.indexOf(w); return n < 0 ? w : String(n) }).replace(/[^\p{L}\p{N}]+/gu, '')
+  // 붙임표로 이어진 수(twenty-one)는 바꾸지 않는다 — 바꾸면 「201」과 잘못 일치한다(독립 검토 지적).
+  .replace(/(?<![-\w])[a-z]+(?![-\w])/g, w => { const n = NUMBER_WORDS.indexOf(w); return n < 0 ? w : String(n) }).replace(/[^\p{L}\p{N}]+/gu, '')
 /** 받아 적은 말이 대본과 같은가(문장부호·띄어쓰기·대소문자 무시, 한국어는 한두 글자 오차 허용). */
 export function sameSpeech(expected, heard, lang) {
   const a = normalize(expected), b = normalize(heard)
