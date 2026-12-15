@@ -92,3 +92,56 @@
 - W4 쓰임 판정: 계약 `lib/play-content/storyweaver-usage.ts`(쓰임 넷·상태·섬 구간·출발값·`curation_meta.play_usage` 읽기/합치기·이야기 낱말 관문 판정), 순수 초안 `lib/play-factory/usage-draft.ts`(§3.2 표 + 길이 규칙 + 새 낱말 8 상한 → 초안, 확정, 덮음 판, 승인용 SQL). 화면 `/admin/play/curation?tab=usage`(초안 → 확정 · 덮음 판: 단계별 판정·쓰임·발행 · 섬별 · 낱말 덮음). **드라이런** — 저장은 승인 ④ SQL(`jsonb_set … '{play_usage}'`) 뒤.
 - W5: 섬 1~3 초안 영어 검사의 임시 규칙(책 쪽 글 낱말 = 경고 `story_word_unverified`)을 관문 기준으로 교체 — 관문 통과(dictionary_kid_core) 책 낱말만 허용, 책에 있지만 관문 전이면 막음 `story_word_ungated:<w>`. 이끎 파이프라인이 그 책의 관문 통과 낱말을 읽어 넘긴다.
 - 남음: StoryWeaver 카탈로그 `word_count` 전부 비어 있음(초안에 `word_count_unknown` 표시) · 새 낱말 수는 W1 곡선/책 사다리 연결 전 수동 입력 · 꾸러미 편집기(GuideEditor)는 관문 낱말을 아직 받지 않아 책 낱말이 관문 전으로 막힘(더 엄격한 쪽).
+
+## 차례 5 — 아이용 판정 늘리기 (2026-12-15)
+
+**까닭(읽기 전용 SQL·코드 실측)**
+- 판정 칸: `library_books.age_band`(kids·teen·all·adult·NULL=미판정, 기준 `docs/curriculum/AGE_BAND_CRITERIA.md`). 꾸러미 발행 관문 `guidePublishGate`(`book-shelf-server.ts`)가 권리=kids+CC BY, 쓰임=kids+섬 1~6을 요구 — kids가 아니면 재고가 되지 못한다.
+- 쓰는 길은 둘뿐이었다. ① `app/api/lcp/dev-process` — **StoryWeaver만** 판정 없이 kids로 둔다. ② `scripts/curriculum/age-band-drain.mjs` — 2026-12-05 한 번 돌았고 기본 `--status published`라 그날 발행된 책만 판정(550행, kids 53 = SW 20·Book Dash 5·Standard Ebooks 28). 그 뒤 들어온 African Storybook·Let's Read·Book Dash·GDL 그림책과 `ready` 상태 책은 한 번도 판정되지 않았다. ③ 어드민 `/admin/curriculum/age-band`는 **조회 전용**(쓰기 화면 없음).
+- 결과(그림책 원천 5곳 · published/ready · 쪽 그림 있음): kids+CC BY **56권**(발행 30 — 꾸러미 있음 13·없음 17, ready SW 26). **미판정 CC BY 157권**(발행 48 · ready 109)이 막혀 있다. GDL 28권은 CC BY가 아니라 판정해도 권리 관문 밖. 「23권」은 발행·kids·CC BY·쪽 그림·꾸러미 없음 조건의 당시 값(지금 17 + ready SW는 발행 전).
+
+**만든 것** — `/admin/play/kid-judge`(새 경로, 큐레이션 탭 무변경)
+- 미판정 그림책 대기열: 권리 통과 → 섬 2(모으기·잇기) → 다른 고리 → 판정 보류 순. 쪽 글 펼침, 걸림 낱말(폭력·죽음·술·공포·연애·질병)과 그 쪽 굵게 표시.
+- 기계 제안은 `ai_review`(규칙 `rule:kid-judge@1`)로만 보이고 저장되지 않는다. 「제안 채우기」는 고르기만 채움. 저장은 사람이 고른 판정만(한 번 50권, `age_band IS NULL`인 행만 — 덮지 않음), `curation_metadata.kid_judge`에 `review:'human_review'`·`decided_by`·제안·일치 여부를 남긴다.
+- 화면 위에 레벨 × 고리 유형 재고 표(kids·CC BY). 도움말 `lib/admin/help/play-kid-judge.ts`.
+- 일괄 SQL은 만들지 않았다 — 판정은 사람이 화면에서 하는 것이라 대신 쓸 값이 없다.
+
+**재고(kids · CC BY, 2026-12-15, 고리 = `curation_metadata.play_loop` 초안 포함)**
+
+| 레벨 | 찾기·세기(섬1) | 모으기·잇기(섬2) | 견주기·차례(섬3) | 판정 보류 | 계 |
+| --- | --- | --- | --- | --- | --- |
+| SW 1 | 2 | 0 | 3 | 3 | 8 |
+| SW 2 | 3 | 0 | 1 | 3 | 7 |
+| SW 3 | 1 | 0 | 2 | 0 | 3 |
+| SW 4 | 7 | 0 | 16 | 4 | 27 |
+| V1~V6(SW 레벨 없음) | 2 | 1 | 1 | 7 | 11 |
+| 계 | 15 | **1** | 23 | 17 | 56 |
+
+- 섬 2 모으기·잇기는 kids 재고 **1권**(V6, 꾸러미 있음). 미판정 CC BY 중 모으기·잇기 초안 **8권**(발행 1 · ready 7) — 대기열 맨 앞에 둔다. 판정이 모두 kids가 되어도 섬 2는 9권뿐이라 원천 확보(새 책 소싱)가 따로 필요하다.
+- SW 4가 27권으로 쏠려 있고 SW 1~3은 18권(V 레벨만 있는 11권 별도). 섬 1~2용 낮은 레벨이 모자란다.
+- 까닭(why) 초안은 미판정에 2권, kids 0.
+
+**남은 사람 일**: 미판정 CC BY 157권을 화면에서 판정(관리자 계정). 판정 뒤 재고 표를 다시 적는다. ready 상태 kids 26권은 발행 단계가 남았다.
+
+## 차례 4 — W2·W3·이름 규칙·승인 ③ 준비·계약 판 3 (2026-12-15)
+
+- **W2 이야기 낱말 작업대 + W3 책 사다리**: 새 화면 `/admin/play/words`(읽기 전용, 화면도움말 `play-story-words`). 위 = 이끎 꾸러미 책을 `book-ladder.ts` 탐욕 순서로 세운 사다리(아는 낱말 = 섬 1~3 낱말 + dictionary_kid_core, `guide.names` 이름 뺌 · 8 넘으면 「다리 필요」 · 한 권에만 나오는 낱말 밑줄). 아래 = 고른 책의 새 낱말마다 처음 쪽(장면 자르기 자리)·이 책 횟수·다른 책 권수(published·ready 쪽 글 모집단)·사전·kid_safe·소리 클립 2(`word/<w>`·`word/<w>@<bookId>`)·관문(통과 / 승인 ③ 대기 / 아이 적합 표시 필요 / 안 맞음 / 사전 없음)·「이렇게 읽기 필요」(같은 철자 다른 소리 목록). 순수 함수 `lib/play-factory/story-words.ts`, 읽기 `story-words-server.ts`.
+- **소리 클립: TTS 하루 한도로 호출하지 않음** — 화면은 모두 「없음」. 장면 자르기도 저장소가 없어 모두 「없음」(자리 = 처음 나오는 쪽).
+- **인물 이름 규칙**: `PlayGuidePack.names?: string[]` + 이끎 편집기 「인물 이름」 칸. 여기 명시한 이름(소유격 's 포함)만 섬 1~3 영어 검사에서 뺀다 — 대문자 추측 없음. Gappu Can't Dance 는 꾸러미에 `names: ['Gappu']` 를 넣으면 W5 막음이 풀린다(꾸러미 저장은 이끎 편집기에서 — DB 쓰기 안 함).
+- **승인 ③ 준비(실행 안 함)**: 조회 — cone·pyramid·tongue 모두 shared_dictionary 에 있음(archived false) · kid_safe NULL · kid_core 없음. `dictionary_kid_core` 열 word·kid_v_level(0~2)·source(CHECK 8종)·added_at·evidence·split. SQL = kid_safe NULL→true(3) + kid_core 넣기(source `picture_book_audit`, kid_v_level 2, evidence.approval `play-admin-3-20261215`) + 되돌리기. 파일은 세션 scratchpad `approval3.sql`, sha256 `43090b7b8df740bf27be08cce3fe9d53f9c991db1dc0006af375306e2e02ddae`.
+  - Cube Cat Cone Cat 의 have·point·shape 는 책 밖 낱말(english_outside_island) — kid_core 로는 풀리지 않는다. 이끎 영어를 섬 낱말로 고치거나 섬 낱말 목록을 넓히는 결정이 필요(남은 일).
+- **계약 판 3**: `PLAY_CONTRACT_HANDOFF.md` — 미리 만날 낱말 `elements.premeet`(`readPremeet`), 낱말 클립 id, 색인 `sha256` 맵(선택), 층 표시 curriculum·story, `guide.names`. 모두 선택 칸 · 판 1 견본 그대로 읽힘(테스트). 판 2 번호는 차례 3 낭독 계약 자리로 비워 둠.
+- **「요청」 칸 처리**: 이끎 소리 누락·낭독/쪽 글 0·수 낱말 클립 = 대기(TTS 한도·확인 5 판정 전) · sha256 칸 = 계약 반영(값은 다음 소리 생성 때).
+- 남은 사람 일: 승인 ③ SQL 승인 · 「이렇게 읽기」 낱말의 읽기 적기·듣기.
+
+## 차례 6 — STEM (2026-12-15)
+
+- **R1 원천**: `strapi.storyweaver.org.in/api/lesson-plans` 목록·상세가 로그인 없이 읽힌다(1.5초 간격, 429 없음). 수업안 **80**(수학 39 · 과학 41), 연결 책 **156권**(설계서 §2.2의 167과 다름 — 활동용·더 읽을 책 번호를 겹침 제거해 센 값), 낱말 593(서로 다른 364). 능력 표시(`stemSkillSet`)는 로그인 없이 `{id}`만 내줘 **skills는 빈 배열**. 이용 조건 문구는 이번에 다시 확인하지 않음(권리 `reference_only` 유지).
+- **어디에 있나**: DB에 수업안 데이터는 없었다(`storyweaver_stem` 0행, 관련 표 없음). 저장소에도 없음. → 정적 색인 `apps/web/src/lib/play-factory/stem-index.json`(주제·과목·학년·번호·연결 책과 역할·칸별 개수·낱말만). 수집 `scripts/play/stem/stem-index.mjs`(드라이런 기본, `--write`).
+- **L1 카탈로그 키**: 156권 모두 `library_seed_catalog`(source=storyweaver, source_id 앞 숫자)와 일치. `curation_meta.storyweaver_stem` 쓰기는 **승인 ④ 대기** — SQL·되돌리기는 `stemCatalogSql()`(화면에도 표시). 마이그레이션 없음.
+- **L3 STEM 화면**: 새 경로 `/admin/play/stem`(큐레이션 탭 파일 무변경) — 주제 지도 22줄(§6), Play 후보 수업안이 모두 줄에 든다(미배정 0), 주제 칸에 수업안 번호·칸 수·낱말·원천 링크, 연결 책의 단계·입고·쓰임 판정. 도움말 `play-stem`(`lib/admin/help/play.ts`).
+- **L5 탐험 유닛**: `lib/play-factory/stem.ts` — 다섯 걸음(걸음 1 채점 없음, 3~5만 스스로 근거), 보호자 칸 여섯, 초안 입력 제한(책 본문·주제·섬 낱말), 발행 관문(다섯 걸음·네 기능 스스로 과제·보호자 칸·집에서 해 보기 안전·금지 문구·수업안 유사도·권리·영어/사실/말투안전 사람 검수와 계정 분리). 검수 기록·계정 분리·유사도는 이끎 꾸러미 함수(`canReview`·`currentApprovals`·`reviewSeparation`·`similarityToTeacherNotes`)를 그대로 쓴다. AI 검수는 `reviewer_kind:'ai_review'`+`ai_model`로만 기록, 사람 검수로 세지 않음.
+- **시범 3권(초안)** `stem-pilots.ts`: 섬 4 까닭 《The Mango Tree》(식물) · 섬 5 견주어 말하기 《Busy Ants》(동물) · 섬 6 알아보기 《The Case of the Missing Water》(물). 수업안 유사도(원천에서 그 주제 수업안 3개씩 읽어 계산, 문장은 저장하지 않음): 0.286 · 0.182 · 0.200 — 모두 기준 0.3 미만 통과(망고나무는 기준에 가까움 — 검수 때 다시 잰다). 관문 드라이런: 셋 다 검수·권리·유사도 기록 전이라 막힘(내용 칸·안전·금지 문구는 통과).
+- 테스트 `stem.test.ts` 15/15 · eslint 변경 파일 0 오류 · tsc(아래 보고).
+- **남은 사람 일**: 승인 ④(storyweaver_stem 156행) · 시범 3권의 영어·사실·말투안전 사람 검수(계정 분리) · 《Busy Ants》 다리 세기 근거 쪽 주석 확정 · 책 권리 판정(Busy Ants는 Let's Read).
+- **남음(다음)**: 유닛 저장 자리(꾸러미 JSON 또는 표 — 저장 전까지 정적 초안) · 작업대 편집·초안 생성 실행 · 큐레이션 허브에서 STEM 링크(다른 세션 편집 중이라 미반영) · 탐험 유닛 아이 화면(앱 세션).

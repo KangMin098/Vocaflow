@@ -1,0 +1,64 @@
+// apps/web/src/lib/play-factory/__tests__/kid-judge.test.ts
+import { describe, expect, it } from 'vitest'
+
+import { KID_JUDGE_BATCH_MAX, flaggedPages, kidInventory, kidJudgeRecord, parseKidDecisions, rightsOk, suggestKidBand, withKidJudge } from '../kid-judge'
+
+const ID = '02b2a7e2-1ecd-4f38-8ea5-d242e93e7d9c'
+const pages = ['The cat sat on a red mat in the sun.', 'The dog ran to the cat and they played all day.', 'Then the sun went down and they went home to sleep.']
+
+describe('suggestKidBand', () => {
+  it('아동 출처·걸림 없음 → kids 제안(ai_review)', () => {
+    const s = suggestKidBand({ source: 'lets_read', title: 'Cat and Dog', pages })
+    expect(s).toMatchObject({ band: 'kids', review: 'ai_review', flags: [] })
+  })
+  it('걸림 낱말이 있으면 제안 없음 · 쪽 표시', () => {
+    const s = suggestKidBand({ source: 'book_dash', title: 'Grandpa', pages: [...pages, 'Grandpa died and we went to the funeral.'] })
+    expect(s.band).toBeNull()
+    expect(s.flags.map((f) => f.word)).toEqual(['died', 'funeral'])
+    expect(flaggedPages([...pages, 'Grandpa died and we went to the funeral.'], s.flags)).toEqual([4])
+  })
+  it('아동 출처가 아니거나 글이 거의 없으면 제안 없음', () => {
+    expect(suggestKidBand({ source: 'gutenberg', title: 'X', pages }).band).toBeNull()
+    expect(suggestKidBand({ source: 'storyweaver', title: 'Hi', pages: ['Hi.'] }).band).toBeNull()
+  })
+})
+
+describe('parseKidDecisions', () => {
+  it('올바른 목록을 받는다', () => expect(parseKidDecisions({ decisions: [{ id: ID, band: 'kids' }] })).toEqual([{ id: ID, band: 'kids' }]))
+  it('빈 목록·모르는 값·중복·한도 초과를 거절', () => {
+    expect(() => parseKidDecisions({ decisions: [] })).toThrow()
+    expect(() => parseKidDecisions({ decisions: [{ id: ID, band: 'auto' }] })).toThrow()
+    expect(() => parseKidDecisions({ decisions: [{ id: 'x', band: 'kids' }] })).toThrow()
+    expect(() => parseKidDecisions({ decisions: [{ id: ID, band: 'kids' }, { id: ID, band: 'all' }] })).toThrow()
+    expect(() => parseKidDecisions({ decisions: Array.from({ length: KID_JUDGE_BATCH_MAX + 1 }, () => ({ id: ID, band: 'kids' })) })).toThrow()
+  })
+})
+
+describe('kidJudgeRecord', () => {
+  const now = new Date('2026-12-15T00:00:00Z')
+  it('사람 판정은 human_review, 제안은 ai_review 로 따로', () => {
+    const r = kidJudgeRecord('all', 'uid-1', now, suggestKidBand({ source: 'lets_read', title: 'Cat', pages }))
+    expect(r).toMatchObject({ band: 'all', review: 'human_review', decided_by: 'uid-1', decided_at: '2026-12-15T00:00:00.000Z', agreed_with_suggestion: false })
+    expect(r.suggestion).toMatchObject({ band: 'kids', review: 'ai_review' })
+  })
+  it('판정자 없으면 거절 · 기존 메타 키 보존', () => {
+    expect(() => kidJudgeRecord('kids', '', now, null)).toThrow()
+    const m = withKidJudge({ storyweaver: { level: '1' } }, kidJudgeRecord('kids', 'u', now, null))
+    expect(m.storyweaver).toEqual({ level: '1' })
+    expect((m.kid_judge as { agreed_with_suggestion: unknown }).agreed_with_suggestion).toBeNull()
+  })
+})
+
+describe('kidInventory', () => {
+  it('kids·CC BY 만 레벨 × 고리로 센다', () => {
+    const inv = kidInventory([
+      { ageBand: 'kids', license: 'CC BY 4.0', swLevel: '1', vLevel: null, loop: 'sort_pattern' },
+      { ageBand: 'kids', license: 'CC BY 4.0', swLevel: '1', vLevel: null, loop: 'sort_pattern' },
+      { ageBand: 'kids', license: 'CC BY-NC 4.0', swLevel: '1', vLevel: null, loop: 'sort_pattern' },
+      { ageBand: null, license: 'CC BY 4.0', swLevel: null, vLevel: 2, loop: null },
+      { ageBand: 'kids', license: 'CC BY 4.0', swLevel: null, vLevel: 2, loop: null },
+    ])
+    expect(inv).toEqual([{ level: 'SW 1', loop: '모으기·잇기', count: 2 }, { level: 'V2', loop: '판정 보류', count: 1 }])
+    expect(rightsOk('CC BY-NC 4.0')).toBe(false)
+  })
+})
