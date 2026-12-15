@@ -3,7 +3,8 @@ import type { FacetId } from '@/lib/framework/axes'
 
 const ROOT = '/illustrations/tines/'
 /** 한 화풍(잉크+수채) 원화 — docs/design/compare/platform-benchmark.md §9. 값이 '/' 로 시작하면 ROOT 를 붙이지 않는다. */
-const WATERCOLOR_VAULT = '/art/vault-hero.webp'
+// v2(2026-12-15): 성장 v2 와 같은 학생 — 화면 사이 인물 연속성. ChatGPT 생성 · 글자 없음 검수
+const WATERCOLOR_VAULT = '/art/vault-hero-v2.webp'
 // v2(2026-12-15): 사람이 등장하는 첫 장면 — 감성 축 격차(§11). ChatGPT 생성 · 글자 없음 검수
 const WATERCOLOR_GROWTH = '/art/growth-hero-v2.webp'
 const WATERCOLOR_JOURNEY = '/art/journey-hero.webp'
