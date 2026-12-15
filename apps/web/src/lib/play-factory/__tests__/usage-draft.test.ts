@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { readPlayUsage, storyWordGateMissing, usageJudged, withPlayUsage } from '@/lib/play-content/storyweaver-usage'
-import { buildUsageCoverage, confirmPlayUsage, draftPlayUsage, usageUpdateSql } from '../usage-draft'
+import { bridgeNeeded, buildUsageCoverage, confirmPlayUsage, draftPlayUsage, ladderNewWords, usageUpdateSql } from '../usage-draft'
 
 const NOW = '2026-12-15T00:00:00.000Z'
 const d = (stage: number | null, wordCount: number | null = 100, newWords: number | null = 3, pictureOnly = true, ccBy = false) => draftPlayUsage({ stage, wordCount, newWords, pictureOnly, ccBy }, NOW)
@@ -36,11 +36,35 @@ describe('draftPlayUsage — §3.2 table', () => {
     expect(d(2, 1200, 3, true, true).play_edition?.status).toBe('draft')
     expect(d(2, 1200).flags).toContain('over_1000')
   })
-  it('flags bridge books (>8 new words) and unknowns', () => {
-    expect(d(1, 100, 9).flags).toContain('bridge_needed')
+  it('flags bridge books by context-exposure share (new words beyond 8 pre-meet) and unknowns', () => {
+    // 100낱말 책: 문맥 낱말 5개(5%)까지 통과, 6개(6%) 다리 필요
+    expect(d(1, 100, 13).flags ?? []).not.toContain('bridge_needed')
+    expect(d(1, 100, 14).flags).toContain('bridge_needed')
     expect(d(1, 100, 8).flags ?? []).not.toContain('bridge_needed')
+    // 본문 토큰이 있으면 그것이 분모 · 길이를 모르면 문맥 11개 초과
+    expect(draftPlayUsage({ stage: 1, wordCount: 100, newWords: 14, pictureOnly: true, tokens: 400 }, NOW).flags ?? []).not.toContain('bridge_needed')
+    expect(draftPlayUsage({ stage: 1, wordCount: 100, newWords: 14, pictureOnly: true, tokens: 400 }, NOW).basis?.tokens).toBe(400)
+    expect(bridgeNeeded(19, null)).toBe(false)
+    expect(bridgeNeeded(20, null)).toBe(true)
     expect(d(1, null, null).flags).toEqual(expect.arrayContaining(['word_count_unknown', 'new_words_unknown']))
     expect(d(null).flags).toEqual(['stage_unknown'])
+  })
+})
+
+describe('ladderNewWords', () => {
+  it('counts new lemmas per book in ladder order within each stage, known words excluded', () => {
+    const m = ladderNewWords([
+      { id: 'a', group: 1, texts: ['The cat runs. The cat ran.'] },
+      { id: 'b', group: 1, texts: ['The cat runs to a big mango tree. Mangoes!'] },
+      { id: 'c', group: 2, texts: ['A dog.'] },
+      { id: 'x', group: null, texts: ['ignored'] },
+      { id: 'e', group: 1, texts: [] },
+    ], ['the', 'a'])
+    expect(m.get('a')).toEqual({ newWords: 2, tokens: 6, order: 1, groupSize: 2 }) // cat · run
+    expect(m.get('b')?.newWords).toBe(4) // to · big · mango · tree
+    expect(m.get('c')).toMatchObject({ newWords: 1, order: 1, groupSize: 1 })
+    expect(m.has('x')).toBe(false)
+    expect(m.has('e')).toBe(false)
   })
 })
 

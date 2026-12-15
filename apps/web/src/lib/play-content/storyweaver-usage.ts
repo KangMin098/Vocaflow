@@ -30,7 +30,7 @@ export interface PlayUsage {
   read?: UsageEntry
   play_edition?: UsageEntry
   /** 초안 입력(다시 계산할 때 대조). */
-  basis?: { stage: number; wordCount: number | null; newWords: number | null; pictureOnly: boolean }
+  basis?: { stage: number; wordCount: number | null; newWords: number | null; pictureOnly: boolean; tokens?: number | null }
   flags?: string[]
   drafted_at?: string
   confirmed_by?: string
@@ -43,8 +43,16 @@ export const USAGE_DEFAULTS = {
   lengthLimit: { '1-2': 150, '3-4': 350, '5-6': 650 } as Record<IslandBand, number>,
   /** 이 길이를 넘으면 나눠 읽어 주거나 줄인 판. */
   abridgeOver: 1000,
-  /** 미리 만나기 상한 — 넘으면 앞에 다리 책이 필요. */
+  /** 미리 만나기 상한 — 책당 가르치는 낱말(미리 만나기) 최대 수. 나머지 새 낱말은 문맥으로 만난다. */
   preteachMax: 8,
+  /**
+   * 다리 책 표시 — 미리 만나기(8) 뒤 문맥으로만 만나는 새 낱말(원형)이 본문 낱말의 이 비율(%)을 넘으면.
+   * 2026-12-16 실측(241권, 원형 묶기 + kid_core 시작, 사다리 순서): 문맥 비율 p50 2.7 · p75 4.4 · p90 6.9 → 5%면 45권(18.7%) 표시.
+   * 옛 기준(새 낱말 > 8)은 원형 219권(91%)·철자형 231권(96%)을 표시했다(PLAY_ADMIN_PROGRESS 차례 4 W1 판정).
+   */
+  contextMaxPct: 5,
+  /** 본문 낱말 수를 모를 때의 대체 기준 — 문맥 노출 새 낱말 수(같은 실측 문맥 낱말 수 p75 = 11). */
+  contextMaxCount: 11,
 } as const
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)

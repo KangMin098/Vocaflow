@@ -30,12 +30,15 @@ export async function UsageBoard({ sp, actor }: { sp: UsageSearch; actor: string
   }
   const cov = buildUsageCoverage(coverageRows(data.books), data.publishedWords, data.gatedWords)
   const book = sp.usageBook ? data.books.find(b => b.id === sp.usageBook) : undefined
-  const newWords = sp.newWords !== undefined && sp.newWords !== '' && Number.isInteger(Number(sp.newWords)) ? Number(sp.newWords) : null
+  const rung = book ? data.ladder.get(book.id) : undefined
+  // 새 낱말 수 — 책 사다리 값이 있으면 그것(입력은 덮어쓰기용), 없으면 입력.
+  const typed = sp.newWords !== undefined && sp.newWords !== '' && Number.isInteger(Number(sp.newWords)) ? Number(sp.newWords) : null
+  const newWords = typed ?? rung?.newWords ?? null
   const pictureOnly = sp.pictureOnly === '1'
   const now = new Date().toISOString()
-  const draft = book ? draftPlayUsage({ stage: book.stage, wordCount: book.wordCount, newWords, pictureOnly }, now) : null
+  const draft = book ? draftPlayUsage({ stage: book.stage, wordCount: book.wordCount, newWords, pictureOnly, tokens: rung?.tokens ?? null }, now) : null
   const confirmed = draft && sp.confirm === '1' ? confirmPlayUsage(draft, actor, now) : null
-  const pending = data.books.filter(b => !readPlayUsage(b.meta)).slice(0, 12)
+  const pending = data.books.filter(b => !readPlayUsage(b.meta)).sort((a, b) => Number(data.ladder.has(b.id)) - Number(data.ladder.has(a.id))).slice(0, 12)
   const stages = Object.keys(cov.byStage).sort()
 
   return <section className="space-y-6" aria-labelledby="usage-h">
@@ -59,12 +62,13 @@ export async function UsageBoard({ sp, actor }: { sp: UsageSearch; actor: string
         <input type="hidden" name="tab" value="usage" />
         <label className="text-sm">책<select name="usageBook" defaultValue={book?.id ?? ''} className="ml-2 min-h-11 rounded border border-[var(--bd)]">
           <option value="">— 판정 전 책 —</option>
-          {[...(book ? [book] : []), ...pending.filter(p => p.id !== book?.id)].map(p => <option key={p.id} value={p.id}>{p.title} ({p.stage ?? '?'}단계)</option>)}
+          {[...(book ? [book] : []), ...pending.filter(p => p.id !== book?.id)].map(p => <option key={p.id} value={p.id}>{p.title} ({p.stage ?? '?'}단계{data.ladder.has(p.id) ? ` · 새 낱말 ${data.ladder.get(p.id)!.newWords}` : ''})</option>)}
         </select></label>
-        <label className="text-sm">새 낱말 수<input name="newWords" inputMode="numeric" defaultValue={sp.newWords ?? ''} className="ml-2 min-h-11 w-20 rounded border border-[var(--bd)] px-2" /></label>
+        <label className="text-sm">새 낱말 수<input name="newWords" inputMode="numeric" defaultValue={sp.newWords ?? ''} placeholder={rung ? String(rung.newWords) : '책 사다리 없음'} className="ml-2 min-h-11 w-20 rounded border border-[var(--bd)] px-2" /></label>
         <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="pictureOnly" value="1" defaultChecked={pictureOnly} />그림만으로 이해됨</label>
         <button className={btn} type="submit">초안 만들기</button>
       </form>
+      {book ? <p className="text-sm">{rung ? <>책 사다리: {book.stage}단계 {rung.groupSize}권 중 {rung.order}번째 · 새 낱말(원형) <b>{rung.newWords}</b> · 본문 {rung.tokens}낱말{typed !== null ? ` — 입력값 ${typed}로 덮어씀` : ' — 자동 채움'}</> : '책 사다리 없음(입고된 쪽 글 없음) — 새 낱말 수를 직접 넣으세요.'}</p> : null}
       {draft ? <div className="space-y-2">
         <UsageView u={draft} />
         {sp.confirm !== '1' ? <Link className={btn} href={`?tab=usage&usageBook=${book!.id}&newWords=${sp.newWords ?? ''}&pictureOnly=${pictureOnly ? 1 : 0}&confirm=1`}>이 초안으로 확정</Link> : null}

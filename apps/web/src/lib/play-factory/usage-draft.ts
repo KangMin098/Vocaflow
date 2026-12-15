@@ -18,6 +18,8 @@ import {
   type UsageStatus,
 } from '@/lib/play-content/storyweaver-usage'
 
+import { buildBookLadder, lemmatize, tokenizeText } from './book-ladder'
+
 export interface UsageDraftInput {
   /** 0 = 글 없는 책·그림 찾기 책, 1~4 = StoryWeaver 단계. null = 모름. */
   stage: number | null
@@ -25,17 +27,30 @@ export interface UsageDraftInput {
   /** 그 책이 새로 요구하는 낱말 수(§3.4). null = 아직 안 셈. */
   newWords: number | null
   pictureOnly: boolean
+  /** 본문 낱말 수(쪽 글 토큰) — 다리 판정의 문맥 비율 분모. 없으면 wordCount, 그것도 없으면 수 기준. */
+  tokens?: number | null
   /** CC BY 책인가 — 줄인 판은 CC BY 에서만. */
   ccBy?: boolean
 }
 
 const e = (bands: IslandBand[], mode?: UsageEntry['mode'], reason?: string): UsageEntry => ({ bands, status: 'draft', ...(mode ? { mode } : {}), ...(reason ? { reason } : {}) })
 
+/**
+ * 다리 책이 필요한가 — 가르치는 낱말은 미리 만나기 상한(8)까지, 나머지는 문맥 노출.
+ * 문맥 노출 새 낱말이 본문의 contextMaxPct(%)를 넘으면(본문 길이 모르면 contextMaxCount 개를 넘으면) 다리 필요.
+ */
+export function bridgeNeeded(newWords: number, tokens: number | null | undefined): boolean {
+  const context = Math.max(0, newWords - USAGE_DEFAULTS.preteachMax)
+  if (context === 0) return false
+  if (tokens && tokens > 0) return (100 * context) / tokens > USAGE_DEFAULTS.contextMaxPct
+  return context > USAGE_DEFAULTS.contextMaxCount
+}
+
 /** §3.2 판정표 + §3.6 길이 규칙 + §3.4 새 낱말 상한. now 는 주입한다. */
 export function draftPlayUsage(input: UsageDraftInput, now: string): PlayUsage {
   const { stage, wordCount, newWords, pictureOnly } = input
   const flags: string[] = []
-  const u: PlayUsage = { basis: { stage: stage ?? -1, wordCount, newWords, pictureOnly }, drafted_at: now }
+  const u: PlayUsage = { basis: { stage: stage ?? -1, wordCount, newWords, pictureOnly, ...(input.tokens != null ? { tokens: input.tokens } : {}) }, drafted_at: now }
   if (stage === null || !Number.isInteger(stage) || stage < 0 || stage > 4) {
     u.flags = ['stage_unknown']
     return u
@@ -77,7 +92,7 @@ export function draftPlayUsage(input: UsageDraftInput, now: string): PlayUsage {
     }
   }
   if (newWords === null) flags.push('new_words_unknown')
-  else if (newWords > USAGE_DEFAULTS.preteachMax) flags.push('bridge_needed')
+  else if (bridgeNeeded(newWords, input.tokens ?? wordCount)) flags.push('bridge_needed')
   if (flags.length) u.flags = flags
   return u
 }
@@ -113,6 +128,35 @@ export function usageUpdateSql(rows: readonly { id: string; usage: PlayUsage }[]
 }
 
 // ── 덮음 판(§3.7) ─────────────────────────────────────────────────────────
+export interface LadderBookText {
+  id: string
+  /** 사다리를 세우는 묶음(단계). null 은 세지 않는다. */
+  group: number | null
+  /** 쪽 글 */
+  texts: readonly string[]
+}
+
+/**
+ * 책 사다리(§3.4)로 책마다 새 낱말 수를 센다 — 쓰임 초안의 newWords 자동 채움.
+ * 묶음(단계)마다 탐욕 순서로 세우고, 낱말은 원형으로 묶는다(본문·아는 낱말에 있는 원형만 — W1 재측정과 같은 규칙).
+ * known = 이미 아는 낱말(섬 1~3 낱말 + 관문 통과 dictionary_kid_core). tokens = 그 책 본문 낱말 수(다리 비율 분모).
+ */
+export function ladderNewWords(books: readonly LadderBookText[], known: Iterable<string>): Map<string, { newWords: number; tokens: number; order: number; groupSize: number }> {
+  const raw = books.map((b) => ({ ...b, tokens: b.texts.flatMap((t) => tokenizeText(t)) }))
+  const knownList = [...known].map((w) => w.toLowerCase())
+  const vocab = new Set([...knownList, ...raw.flatMap((b) => b.tokens)])
+  const lem = (w: string) => lemmatize(w, (x) => vocab.has(x))
+  const knownLemmas = new Set(knownList.map(lem))
+  const groups = new Map<number, { id: string; tokens: string[] }[]>()
+  for (const b of raw) if (b.group !== null && b.tokens.length) (groups.get(b.group) ?? groups.set(b.group, []).get(b.group)!).push({ id: b.id, tokens: b.tokens.map(lem) })
+  const out = new Map<string, { newWords: number; tokens: number; order: number; groupSize: number }>()
+  for (const set of groups.values()) {
+    const len = new Map(set.map((b) => [b.id, b.tokens.length]))
+    for (const s of buildBookLadder(set, { known: knownLemmas }).steps) out.set(s.id, { newWords: s.newWords.length, tokens: len.get(s.id) ?? 0, order: s.order, groupSize: set.length })
+  }
+  return out
+}
+
 export interface CoverageRow { stage: number | null; meta: unknown; published: boolean }
 export interface CoverageCell { total: number; judged: number; withUse: number; published: number }
 export interface UsageCoverage {

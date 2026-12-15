@@ -9,7 +9,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { createAdminClient } from '@/lib/supabase/admin'
 
-import type { CoverageRow } from './usage-draft'
+import { ISLAND_WORDS } from './guide-words'
+import { ladderNewWords, type CoverageRow } from './usage-draft'
 
 type Rows = { data: Record<string, unknown>[] | null; error: { message: string } | null }
 const PAGE = 1000
@@ -33,7 +34,9 @@ async function paged(q: (from: number, to: number) => Promise<Rows>, label: stri
   return out
 }
 
-export async function loadUsageBoard(client: SupabaseClient = createAdminClient() as unknown as SupabaseClient): Promise<{ books: UsageBoardBook[]; publishedWords: string[]; gatedWords: string[] }> {
+export type LadderCounts = ReturnType<typeof ladderNewWords>
+
+export async function loadUsageBoard(client: SupabaseClient = createAdminClient() as unknown as SupabaseClient): Promise<{ books: UsageBoardBook[]; publishedWords: string[]; gatedWords: string[]; ladder: LadderCounts }> {
   const [catalog, bundles, gated] = await Promise.all([
     paged((a, b) => client.from('library_seed_catalog').select('id,title,word_count,imported_book_id,level:curation_meta->storyweaver->>level,play_usage:curation_meta->play_usage').ilike('source', '%storyweaver%').eq('language', 'en').order('id').range(a, b) as unknown as Promise<Rows>, 'StoryWeaver 카탈로그'),
     client.from('play_book_bundles').select('book_id,status').in('status', ['approved', 'published']).limit(1000) as unknown as Promise<Rows>,
@@ -54,7 +57,18 @@ export async function loadUsageBoard(client: SupabaseClient = createAdminClient(
     const lb = (await (client.from('library_books').select('id,illustrations').in('id', [...pubIds]) as unknown as Promise<Rows>))
     if (!lb.error) publishedWords = [...new Set((lb.data ?? []).flatMap((b) => (Array.isArray(b.illustrations) ? b.illustrations : []).flatMap((i: { alt?: unknown }) => (typeof i?.alt === 'string' ? i.alt.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [] : []))))]
   }
-  return { books, publishedWords, gatedWords: gated.map((r) => String(r.word)) }
+  const gatedWords = gated.map((r) => String(r.word))
+  // 책 사다리(§3.4) — 입고된 책의 쪽 글로 단계별 새 낱말 수를 센다. 아는 낱말 = 섬 1~3 낱말 + 관문 통과 낱말.
+  const importedOf = new Map(catalog.filter((r) => typeof r.imported_book_id === 'string').map((r) => [String(r.imported_book_id), String(r.id)]))
+  const texts = new Map<string, string[]>()
+  const ids = [...importedOf.keys()]
+  for (let i = 0; i < ids.length; i += 200) {
+    const lb = await (client.from('library_books').select('id,illustrations').in('id', ids.slice(i, i + 200)) as unknown as Promise<Rows>)
+    if (lb.error) throw new Error('입고된 책 쪽 글을 읽지 못했습니다.')
+    for (const b of lb.data ?? []) texts.set(importedOf.get(String(b.id))!, (Array.isArray(b.illustrations) ? b.illustrations : []).map((x: { alt?: unknown }) => (typeof x?.alt === 'string' ? x.alt : '')).filter(Boolean))
+  }
+  const ladder = ladderNewWords(books.filter((b) => texts.has(b.id)).map((b) => ({ id: b.id, group: b.stage, texts: texts.get(b.id)! })), [...ISLAND_WORDS[3], ...gatedWords])
+  return { books, publishedWords, gatedWords, ladder }
 }
 
 export const coverageRows = (books: readonly UsageBoardBook[]): CoverageRow[] => books.map((b) => ({ stage: b.stage, meta: b.meta, published: b.published }))
