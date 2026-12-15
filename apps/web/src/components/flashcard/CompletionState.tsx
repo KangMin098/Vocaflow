@@ -133,9 +133,9 @@ export function CompletionState({
 
         {/* 통계 3-카드 */}
         <div className="mb-8 grid grid-cols-3 gap-3">
-          <CompletionStat value={totalRated} label="학습한 단어" />
-          <CompletionStat value={`${totalMinutes}m`} label="학습 시간" />
-          <CompletionStat value={hardOrAgainCount} label="몰라요·어려워요" />
+          <CompletionStat value={totalRated} label="학습한 단어" order={0} />
+          <CompletionStat value={`${totalMinutes}m`} label="학습 시간" order={1} />
+          <CompletionStat value={hardOrAgainCount} label="몰라요·어려워요" order={2} />
         </div>
 
         {/* 어려웠던 단어 */}
@@ -274,9 +274,14 @@ function CompletionSaveStatus({ state, onRetry }: { state: FlashcardSaveState; o
   )
 }
 
-function CompletionStat({ value, label }: { value: string | number; label: string }) {
+function CompletionStat({ value, label, order = 0 }: { value: string | number; label: string; order?: number }) {
+  // 완료 순간을 한 장씩 차례로 드러낸다(2026-12-15 독립 채점 감성 6.3 — 「보상 순간이 정적」). 줄인 모션은 페이드만
   return (
-    <div className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5">
+    <div
+      data-completion-stat
+      style={{ animationDelay: `${300 + order * 140}ms` }}
+      className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 motion-safe:animate-[vf-rise_var(--dur-slow,480ms)_var(--ease-spring)_both] motion-reduce:animate-[vf-fade_240ms_ease-out_both]"
+    >
       <p className="mb-1.5 font-display text-[32px] font-[800] tabular-nums leading-none text-[var(--t1)]">
         {value}
       </p>
