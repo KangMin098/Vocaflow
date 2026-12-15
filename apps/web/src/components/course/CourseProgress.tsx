@@ -2,6 +2,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, Check, Circle, CirclePause, CornerDownRight, GitBranch, Minus, RefreshCw } from 'lucide-react'
@@ -67,6 +68,7 @@ export function CourseProgress({ snapshot, variant, onReload, onInteraction }: C
   return <section className={shell} aria-labelledby={headingId} data-testid="course-progress" data-variant={variant}>
     <header className="flex flex-wrap items-start justify-between gap-5">
       <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[.12em] text-[var(--t2)]">{variant === 'map' ? 'Course' : 'Growth'}</p><h2 id={headingId} className="mt-2 font-display text-2xl leading-snug md:text-3xl">{course?.title ?? '고를 수 있는 과정'}</h2></div>
+      {!course && <Image src="/illustrations/tines/spot-welcome.webp" alt="" width={112} height={112} className="hidden shrink-0 select-none lg:block" />}
       {course && <Link href="/hub" className={`${CONTROL} shrink-0 bg-[var(--p)] text-[var(--on-p)]`} onClick={() => onInteraction?.('continue')}>{course.next ? '오늘에서 이어하기' : '오늘에서 과정 고르기'}<ArrowRight size={17} aria-hidden="true" /></Link>}
     </header>
     {!course ? <div className="mt-5">
