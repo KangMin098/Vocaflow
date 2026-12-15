@@ -28,7 +28,7 @@ export default async function ScriptQuizHubPage() {
   const hub = await loadScriptQuizHub(client)
 
   return (
-    <Screen width="content" background="bg2" padX="md">
+    <Screen width="shelf" background="bg2" padX="md">
       {hub.status === 'ok' ? (
         <ScriptQuizQueue queue={hub.queue} hasCatalog={hub.hasCatalog} />
       ) : (
