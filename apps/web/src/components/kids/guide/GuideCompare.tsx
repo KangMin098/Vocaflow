@@ -24,7 +24,6 @@ export function sayOneLine(island: number, checked: string): { en: string; targe
 
 export function GuideCompare({ estimate, checked, island, onSay, onDone }: GuideCompareProps) {
   const [step, setStep] = useState<'compare' | 'say'>('compare')
-  const matched = estimate !== null && estimate.trim().toLowerCase() === checked.trim().toLowerCase()
   const say = sayOneLine(island, checked)
   const finish = (result: 'heard' | 'tried' | 'skipped') => { onSay(result); onDone() }
   if (step === 'compare') return <section className="guide-compare" aria-live="polite">
@@ -34,7 +33,7 @@ export function GuideCompare({ estimate, checked, island, onSay, onDone }: Guide
       <ArrowRight aria-hidden className="guide-compare-arrow" />
       <div className="guide-compare-cell" data-cell="checked"><span className="guide-compare-label break-keep">알아보니</span><b>{checked}</b></div>
     </div>
-    <p className="guide-compare-line break-keep">{matched ? '맞혔네!' : '알아보니 달랐네!'}</p>
+    <p className="guide-compare-line break-keep">{/* 어림은 채점하지 않는다 — 같든 다르든 같은 말 */ '어떻게 알아봤는지 봤지!'}</p>
     <button type="button" className="kids-button guide-next" onClick={() => setStep('say')} aria-label="다음"><ArrowRight size={32} aria-hidden /></button>
   </section>
   return <section className="guide-say" aria-label="같이 말해 보기">
