@@ -148,6 +148,22 @@ export function RecommendedBooks({ books, vLevel, failed = false }: RecommendedB
   )
 }
 
+/** 표지색 없는 책의 천 장정 팔레트 — 모두 흰 글자가 4.5:1 이상인 진한 색 */
+const CLOTH: ReadonlyArray<readonly [string, string]> = [
+  ['#2F4A3A', '#1F3328'],
+  ['#6B2E2A', '#4A1F1C'],
+  ['#28385E', '#1B2642'],
+  ['#5A3F1E', '#3E2B14'],
+  ['#4B2F55', '#33203B'],
+  ['#2E4A52', '#1F3338'],
+]
+
+function titleHash(t: string): number {
+  let h = 0
+  for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0
+  return h
+}
+
 // ─── iOS App Store 카드 ─────────────────────────────────
 function BookCard({
   book,
@@ -158,8 +174,10 @@ function BookCard({
 }) {
   const fitMeta = fit ? FIT_META[fit] : null
   const coverUrl = (book as { cover_image_url?: string | null }).cover_image_url ?? null
-  const fromColor = book.cover_from ?? 'var(--learn-fresh)'
-  const toColor = book.cover_to ?? '#1D4ED8'
+  // 표지색이 없으면 제목에서 고른 진한 천 장정색 — 실측 2026-12-15: 권장 5권이 모두 같은 파랑이라 한 권처럼 보였다
+  const cloth = CLOTH[titleHash(book.title) % CLOTH.length]
+  const fromColor = book.cover_from ?? cloth[0]
+  const toColor = book.cover_to ?? cloth[1]
   // ⚠️ DB 표지색은 아무 값이나 올 수 있다. 흰 제목을 무조건 얹으면 옅은 표지에서 사라진다 —
   //    실측 2026-08-22: 'Introduction to Sociology' 가 옅은 민트 표지에서 **1.1:1** 이었다.
   //    판정은 `bookCover` 가 소유한다(표지가 자기 색에서 잉크를 정한다).
