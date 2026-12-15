@@ -155,7 +155,18 @@ export function WordVaultBrowseClient({
   // 'all' | 'a' | 'b' | 'c' | 'A1'…'C2' — 허브의 레벨 막대는 낱개 CEFR 로 보내고
   // 화면 셀렉트는 묶음으로 고른다. 둘 다 정당한 요청이라 둘 다 들고 있는다.
   const [levelFilter, setLevelFilter] = useState<string>(searchParams?.get('level') ?? 'all')
-  const [sortBy, setSortBy] = useState('recent') // recent | alpha | mastery
+  // 정렬은 주소(?sort=)에 남긴다 — 새로고침·뒤로가기·공유 링크에서 고른 정렬이 되살아난다(PC 대량 관리, 2026-12-15).
+  const [sortBy, setSortByState] = useState(() => normalizeSort(searchParams?.get('sort'))) // recent | alpha | mastery
+  const setSortBy = useCallback((next: string) => {
+    const v = normalizeSort(next)
+    setSortByState(v)
+    if (typeof window === 'undefined') return
+    const url = new URL(window.location.href)
+    if (v === 'recent') url.searchParams.delete('sort')
+    else url.searchParams.set('sort', v)
+    // 서버 재조회 없이 주소만 바꾼다(Next 14.1+ 는 history.replaceState 를 useSearchParams 와 동기화)
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash)
+  }, [])
   const [listenSettings, setListenSettings] = useState<ListenSettings>({
     content: 'word',
     speed: 1.0,
@@ -554,6 +565,7 @@ export function WordVaultBrowseClient({
                     onSearchChange={setSearchQuery}
                     onLevelChange={setLevelFilter}
                     onSortChange={setSortBy}
+                    sort={sortBy}
                   />
                 </div>
                 <HideToggleBar hideStates={hideStates} onToggle={handleToggleHide} />
@@ -692,4 +704,9 @@ function SourceRecallEntry({ href, count }: { href: string; count: number }) {
       </Link>
     </div>
   )
+}
+
+/** 알 수 없는 정렬 값은 기본(최근)으로 — 주소창에서 온 값이라 검증한다. */
+export function normalizeSort(v: string | null | undefined): 'recent' | 'alpha' | 'mastery' {
+  return v === 'alpha' || v === 'mastery' ? v : 'recent'
 }

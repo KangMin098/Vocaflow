@@ -14,6 +14,8 @@ export interface SearchRowProps {
   onSearchChange?: (query: string) => void
   onLevelChange?: (level: string) => void
   onSortChange?: (sort: string) => void
+  /** 현재 정렬 — 주소(?sort=)에서 복원된 값을 셀렉트가 그대로 보이게(없으면 비제어) */
+  sort?: string
 }
 
 export function SearchRow({
@@ -22,6 +24,7 @@ export function SearchRow({
   onSearchChange,
   onLevelChange,
   onSortChange,
+  sort,
 }: SearchRowProps) {
   const [query, setQuery] = useState(initialQuery)
 
@@ -57,6 +60,8 @@ export function SearchRow({
       </select>
 
       <select
+        aria-label="정렬"
+        {...(sort !== undefined ? { value: sort } : {})}
         onChange={(e) => onSortChange?.(e.target.value)}
         className="h-11 cursor-pointer appearance-none rounded-md border border-bd bg-bg bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2210%22%20height=%2210%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23A1A1AA%22%20stroke-width=%222.5%22%3E%3Cpolyline%20points=%226%209%2012%2015%2018%209%22/%3E%3C/svg%3E')] bg-[right_11px_center] bg-no-repeat pl-[12px] pr-[32px] font-display text-[13px] font-semibold tracking-[-0.01em] text-t2 focus:border-bdf focus:outline-none"
       >
