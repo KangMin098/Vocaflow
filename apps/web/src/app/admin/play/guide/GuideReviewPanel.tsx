@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { currentApprovals, type GateResult, type PlayGuidePack, type ReviewRole } from '@/lib/play-factory/guide-pack'
 import { SAFETY_CHECKS, SAFETY_CHECK_LABEL, type SafetyCheck } from '@/lib/play-factory/guide-review'
 import { restReviews } from '@/lib/play-factory/review-focus'
+import { ConfirmRecords } from './ConfirmRecords'
 import { ReviewFocus } from './ReviewFocus'
 
 const input = 'min-h-11 w-full rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
@@ -22,13 +23,15 @@ const WARNING_LABEL: Record<string, string> = { 'loop.evidence_on_first_page': '
 
 export interface GuideStatus { gate: GateResult; inCSample: boolean; contentRevision: number | null }
 
-export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, pages, onReviewed }: {
+export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, elements, pages, onReviewed }: {
   bundleId: string
   /** 책 쪽 그림 — 3분 검수의 근거 쪽 번호 대조 */
   pages?: { image: string }[]
   bundleRevision: number
   status: string
   guide: PlayGuidePack
+  /** 저장된 꾸러미 elements — bundle_core.reviews(꾸러미 핵심 검수) 표시용 */
+  elements?: unknown
   onReviewed: () => Promise<void> | void
 }) {
   const [gs, setGs] = useState<GuideStatus | null>(null)
@@ -72,6 +75,7 @@ export function GuideReviewPanel({ bundleId, bundleRevision, status, guide, page
       <p>제작자(마지막으로 이끎 내용을 고친 계정): <code>{guide.producer ?? '없음 — 먼저 초안을 저장하세요'}</code></p>
       {guide.grade === 'C' && gs && <p>C 등급 표본: {gs.inCSample ? '이 책은 표본입니다 — 영어·말투·안전 검수가 필요합니다' : '표본이 아닙니다'}</p>}
       <ReviewFocus guide={guide} revision={rev} bundleId={bundleId} bundleRevision={bundleRevision} open={open} pages={pages} onConfirmed={onReviewed} />
+      <ConfirmRecords guide={guide} elements={elements} />
       <p>이 개정의 승인: {approvals.length ? approvals.map((a) => `${ROLE_LABEL[a.role]}(${a.actor.slice(0, 8)})`).join(' · ') : '없음'}</p>
 
       <div role="status" aria-live="polite" className="rounded-lg border border-[var(--bd)] p-2">

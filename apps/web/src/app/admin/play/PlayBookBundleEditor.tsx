@@ -10,6 +10,7 @@ import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
 import { carryNotesConfirmation } from '@/lib/play-factory/guide-review'
 import { GuideEditor } from './guide/GuideEditor'
 import { GuidePreview } from './guide/GuidePreview'
+import { DevReleasePanel } from './guide/DevReleasePanel'
 import { GuideReviewPanel } from './guide/GuideReviewPanel'
 
 type Interaction = 'bundle_book' | 'check_bundle' | 'save_bundle' | 'submit_bundle' | 'bundle_review'
@@ -196,8 +197,9 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
               <h3 className="font-semibold">세 판 미리보기</h3>
               <GuidePreview guide={el.guide} pageCount={pageCount} pages={book.pages} />
               {savedRow?.elements.guide
-                ? <GuideReviewPanel bundleId={savedRow.id} bundleRevision={savedRow.revision} status={savedRow.status} guide={savedRow.elements.guide} pages={book.pages} onReviewed={afterGuideReview} />
+                ? <GuideReviewPanel bundleId={savedRow.id} bundleRevision={savedRow.revision} status={savedRow.status} guide={savedRow.elements.guide} elements={savedRow.elements} pages={book.pages} onReviewed={afterGuideReview} />
                 : <p className="text-sm text-[var(--t2)]">이끎 검수는 초안을 저장한 뒤 다른 계정이 합니다.</p>}
+              {savedRow?.elements.guide && <DevReleasePanel bundleId={savedRow.id} bundleRevision={savedRow.revision} onChanged={afterGuideReview} />}
             </div>
           )}
 
