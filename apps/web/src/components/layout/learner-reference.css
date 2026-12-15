@@ -215,3 +215,8 @@
   .hub-reference [data-hub-final] > div:last-child > div { border: 0; border-radius: 0; background: transparent; padding: 0; text-align: left; }
   .hub-reference [data-hub-final] > div:last-child > div > div { justify-content: flex-start; }
 }
+
+/* 1024–1279px: 「지금 할 1가지」 오른쪽 칸(기억 4상태·단어)이 좁아지지 않게 간격·여백을 줄인다 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .dashboard-reference > [data-testid="dashboard-today-focus"] { column-gap: 32px; padding: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
