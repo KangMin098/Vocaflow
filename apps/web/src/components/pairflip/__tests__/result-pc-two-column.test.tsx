@@ -40,7 +40,7 @@ describe('PairFlip 결과 PC 2단', () => {
     const out = html()
     expect(out).toContain('data-slot="summary"')
     expect(out).toContain('data-slot="detail"')
-    expect(out).toContain('lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]')
+    expect(out).toContain('lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]')
     expect(out).toContain('lg:sticky')
   })
 })

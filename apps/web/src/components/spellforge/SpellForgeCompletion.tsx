@@ -200,7 +200,7 @@ export function SpellForgeCompletion({
   return (
     <section className="flex flex-1 items-center justify-center bg-[var(--reading-bg)] p-8">
       {/* PC lg: 왼쪽 = 결과 요약(sticky) · 오른쪽 = 틀린 낱말·다음 행동 */}
-      <div className="w-full max-w-[600px] text-center lg:grid lg:max-w-[1080px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-12">
+      <div className="w-full max-w-[600px] text-center lg:grid lg:max-w-[1120px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-10">
         <div data-slot="summary" className="lg:sticky lg:top-20">
         {/* 플래시카드 완료와 같은 인물 원화(2026-12-15) — 장식이라 alt="" */}
         <Image

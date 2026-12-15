@@ -323,7 +323,7 @@ export function DictationResultsClient() {
 
   return (
     // PC lg: 왼쪽 = 점수 요약(sticky) · 오른쪽 = 남은 것·추천·문항별 결과·다음 행동
-    <div className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-8 md:px-6 md:py-10 lg:grid lg:max-w-[1180px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-8">
+    <div className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-8 md:px-6 md:py-10 lg:grid lg:max-w-[1120px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-10">
       <div data-slot="summary" className="flex flex-col gap-4 lg:sticky lg:top-20">
       {/* ─── Hero ─── */}
       <header
