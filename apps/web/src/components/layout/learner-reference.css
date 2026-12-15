@@ -94,7 +94,7 @@
   .dashboard-reference { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px 72px; padding-top: 18px; }
   .dashboard-reference > header { grid-column: 1 / -1; min-height: 0; align-items: center; }
   .dashboard-reference > header h1 { max-width: 20ch; font-size: 44px; }
-  .dashboard-reference > header .reference-scene { width: 180px; }
+  .dashboard-reference > header .reference-scene { width: 320px; } /* v2 원화는 사람이 있어 180px 이면 얼굴이 안 보였다(2026-12-15) */
   .dashboard-reference > div > h2 { font-size: 26px; }
   .dashboard-reference h2 { margin-top: 0; }
   .dashboard-reference__memory > h2,
