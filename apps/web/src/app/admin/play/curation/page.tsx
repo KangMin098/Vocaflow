@@ -51,7 +51,7 @@ export default async function PlayCurationPage({ searchParams = {} }: { searchPa
   return <main className="mx-auto max-w-6xl space-y-5 p-6 break-keep">
     <header className="flex flex-wrap items-center justify-between gap-4">
       <div><p className="text-sm text-[var(--t2)]">everyEn Play</p><h1 className="text-2xl font-semibold">Play 큐레이션</h1></div>
-      <div className="flex flex-wrap gap-2"><Link className={linkClass} href="/admin/play">콘텐츠 공장(유닛 조립)</Link><AdminScreenHelp screen="play-curation" tab={TABS.find(t => t.id === tab)!.label} /></div>
+      <div className="flex flex-wrap gap-2"><Link className={linkClass} href="/admin/play">콘텐츠 공장(유닛 조립)</Link><Link className={linkClass} href="/admin/play/stem">STEM 색인·탐험 유닛</Link><Link className={linkClass} href="/admin/play/kid-judge">아이용 판정</Link><Link className={linkClass} href="/admin/play/words">이야기 낱말·책 사다리</Link><AdminScreenHelp screen="play-curation" tab={TABS.find(t => t.id === tab)!.label} /></div>
     </header>
     <nav aria-label="큐레이션 작업 탭" className="flex flex-wrap gap-2">
       {TABS.map(t => <Link key={t.id} className={tabClass(t.id === tab)} aria-current={t.id === tab ? 'page' : undefined} href={hubHref(t.id)}>{t.label}</Link>)}
