@@ -145,3 +145,15 @@
 - 테스트 `stem.test.ts` 15/15 · eslint 변경 파일 0 오류 · tsc(아래 보고).
 - **남은 사람 일**: 승인 ④(storyweaver_stem 156행) · 시범 3권의 영어·사실·말투안전 사람 검수(계정 분리) · 《Busy Ants》 다리 세기 근거 쪽 주석 확정 · 책 권리 판정(Busy Ants는 Let's Read).
 - **남음(다음)**: 유닛 저장 자리(꾸러미 JSON 또는 표 — 저장 전까지 정적 초안) · 작업대 편집·초안 생성 실행 · 큐레이션 허브에서 STEM 링크(다른 세션 편집 중이라 미반영) · 탐험 유닛 아이 화면(앱 세션).
+
+## 차례 4 — W2·W3·이름 규칙·승인 ③ 준비·계약 판 3 (2026-12-15)
+
+- **W2 이야기 낱말 작업대 + W3 책 사다리**: 새 화면 `/admin/play/words`(읽기 전용, 화면도움말 `play-story-words`). 위 = 이끎 꾸러미 책을 `book-ladder.ts` 탐욕 순서로 세운 사다리(아는 낱말 = 섬 1~3 낱말 + dictionary_kid_core, `guide.names` 이름 뺌 · 8 넘으면 「다리 필요」 · 한 권에만 나오는 낱말 밑줄). 아래 = 고른 책의 새 낱말마다 처음 쪽(장면 자르기 자리)·이 책 횟수·다른 책 권수(published·ready 쪽 글 모집단)·사전·kid_safe·소리 클립 2(`word/<w>`·`word/<w>@<bookId>`)·관문(통과 / 승인 ③ 대기 / 아이 적합 표시 필요 / 안 맞음 / 사전 없음)·「이렇게 읽기 필요」(같은 철자 다른 소리 목록). 순수 함수 `lib/play-factory/story-words.ts`, 읽기 `story-words-server.ts`.
+- **소리 클립: TTS 하루 한도로 호출하지 않음** — 화면은 모두 「없음」. 장면 자르기도 저장소가 없어 모두 「없음」(자리 = 처음 나오는 쪽).
+- **인물 이름 규칙**: `PlayGuidePack.names?: string[]` + 이끎 편집기 「인물 이름」 칸. 여기 명시한 이름(소유격 's 포함)만 섬 1~3 영어 검사에서 뺀다 — 대문자 추측 없음. Gappu Can't Dance 는 꾸러미에 `names: ['Gappu']` 를 넣으면 W5 막음이 풀린다(꾸러미 저장은 이끎 편집기에서 — DB 쓰기 안 함).
+- **승인 ③ 준비(실행 안 함)**: 조회 — cone·pyramid·tongue 모두 shared_dictionary 에 있음(archived false) · kid_safe NULL · kid_core 없음. `dictionary_kid_core` 열 word·kid_v_level(0~2)·source(CHECK 8종)·added_at·evidence·split. SQL = kid_safe NULL→true(3) + kid_core 넣기(source `picture_book_audit`, kid_v_level 2, evidence.approval `play-admin-3-20261215`) + 되돌리기. 파일은 세션 scratchpad `approval3.sql`, sha256 `43090b7b8df740bf27be08cce3fe9d53f9c991db1dc0006af375306e2e02ddae`.
+  - Cube Cat Cone Cat 의 have·point·shape 는 책 밖 낱말(english_outside_island) — kid_core 로는 풀리지 않는다. 이끎 영어를 섬 낱말로 고치거나 섬 낱말 목록을 넓히는 결정이 필요(남은 일).
+- **계약 판 3**: `PLAY_CONTRACT_HANDOFF.md` — 미리 만날 낱말 `elements.premeet`(`readPremeet`), 낱말 클립 id, 색인 `sha256` 맵(선택), 층 표시 curriculum·story, `guide.names`. 모두 선택 칸 · 판 1 견본 그대로 읽힘(테스트). 판 2 번호는 차례 3 낭독 계약 자리로 비워 둠.
+- **「요청」 칸 처리**: 이끎 소리 누락·낭독/쪽 글 0·수 낱말 클립 = 대기(TTS 한도·확인 5 판정 전) · sha256 칸 = 계약 반영(값은 다음 소리 생성 때).
+- 남은 사람 일: 승인 ③ SQL 승인 · 「이렇게 읽기」 낱말의 읽기 적기·듣기.
+
