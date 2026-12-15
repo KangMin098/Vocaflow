@@ -167,7 +167,7 @@ async function bundleContext(bookId: string, elements: PlayBookBundleElements, c
   const bookTexts = ills.map((i) => i.alt ?? '')
   const { count } = await client.from('play_book_editions').select('id', { count: 'exact', head: true }).eq('book_id', bookId).eq('status', 'approved')
   const allowed = await playAllowedWords([...bookTexts, elements?.talk_card?.answer_en ?? '', elements?.opening?.word ?? '', ...(elements?.words ?? [])], client)
-  return { pageCount: ills.length, bookTexts, allowed, hasApprovedEdition: (count ?? 0) > 0 }
+  return { pageCount: ills.length, bookTexts, allowed, hasApprovedEdition: (count ?? 0) > 0, storyWords: await loadStoryWords(bookTexts, client) }
 }
 
 export async function checkBundleAgainstBook(bookId: string, elements: PlayBookBundleElements, client = createAdminClient() as unknown as SupabaseClient): Promise<BundleCheck> {

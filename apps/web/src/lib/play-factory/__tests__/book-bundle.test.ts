@@ -32,6 +32,18 @@ describe('checkBookBundle', () => {
   it('flags talk card words outside the range', () => {
     expect(checkBookBundle({ ...good, talk_card: { question_ko: '무엇을 보았니?', answer_en: 'I see an elephant.' } }, ctx).issues.join()).toContain('elephant')
   })
+  it('accepts story words that passed the gate (inflection matched), but only in the words check', () => {
+    const c = { ...ctx, bookTexts: [...ctx.bookTexts, 'Two giraffes and a crow eat mangoes.'] }
+    const w = { ...good, words: ['mango', 'giraffe', 'crow'] }
+    const before = checkBookBundle(w, c)
+    expect(before.issues.filter((i) => i.includes('Play 범위 밖'))).toHaveLength(3)
+    expect(checkBookBundle(w, { ...c, storyWords: ['mangoes', 'giraffes', 'crow'] })).toEqual({ passed: true, issues: [] })
+    // 관문 통과 낱말이라도 책에 없으면 막는다 · 대화 카드·여는 장면은 그대로 Play 범위
+    const off = checkBookBundle({ ...w, words: ['mango', 'giraffe', 'lion'], opening: { illustration: 1, word: 'crow' } }, { ...c, storyWords: ['mangoes', 'giraffes', 'crow', 'lion'] })
+    expect(off.issues.join()).toContain('"lion" 는 책에 없는')
+    expect(off.issues.join()).toContain('여는 장면: "crow" 는 Play 범위 밖')
+    expect(checkBookBundle({ ...w, words: ['mango', 'giraffe', 'eat'] }, { ...c, storyWords: ['mangoes', 'giraffes'] }).issues.join()).toContain('"eat" 는 Play 범위 밖')
+  })
   it('hash ignores key order', () => {
     const { talk_card, ...rest } = good
     const reordered = JSON.parse(JSON.stringify({ talk_card, ...rest }))

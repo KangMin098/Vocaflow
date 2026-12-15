@@ -5,6 +5,7 @@
 import type { BookMaterials, BookQuestion } from '@/lib/play-content/motto'
 import type { PlayGuidePack } from './guide-pack'
 import type { PremeetMaterial } from './story-words'
+import { stems } from './guide-words'
 
 export const BUNDLE_SCHEMA = 'vocaflow/play-book-bundle@1'
 export const TRY_KINDS = ['hidden_picture', 'order', 'repeat'] as const
@@ -101,6 +102,8 @@ export interface BundleContext {
   /** Play 범위 낱말(핵심 + 사전 V1 이하 kid_safe) */
   allowed: ReadonlySet<string>
   hasApprovedEdition: boolean
+  /** 이야기 낱말 관문(dictionary_kid_core)을 통과한 책 낱말(loadStoryWords) — `words` 검사에서만 Play 범위 대신 인정한다. */
+  storyWords?: readonly string[]
 }
 
 export interface BundleCheck {
@@ -138,9 +141,11 @@ export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): 
   const words = Array.isArray(e?.words) ? e.words.map((w) => String(w).trim().toLowerCase()) : []
   if (words.length < 3 || words.length > 6) issues.push('낱말: 3~6개')
   if (new Set(words).size !== words.length) issues.push('낱말: 중복')
+  // 관문 통과 낱말은 굴절(-s/-es/-ies)을 걷어 맞춘다 — 책의 mangoes ↔ 꾸러미 mango.
+  const gated = new Set((ctx.storyWords ?? []).flatMap((s) => stems(s.trim().toLowerCase())))
   for (const w of words) {
     if (!inBook.has(w)) issues.push(`낱말: "${w}" 는 책에 없는 낱말`)
-    if (!ctx.allowed.has(w)) issues.push(`낱말: "${w}" 는 Play 범위 밖`)
+    if (!ctx.allowed.has(w) && !stems(w).some((s) => gated.has(s))) issues.push(`낱말: "${w}" 는 Play 범위 밖`)
   }
   const qs = Array.isArray(e?.questions) ? e.questions : []
   if (qs.length < 2 || qs.length > 3) issues.push('이해 질문: 2~3개')
