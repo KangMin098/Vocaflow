@@ -80,7 +80,8 @@ export function SRSBar({ visible, srs, onJudge }: SRSBarProps) {
   }, [visible])
   return (
     <div
-      className={`mt-6 grid w-full max-w-[540px] grid-cols-4 gap-2 transition-all duration-[var(--dur-slow)] ease-[var(--ease)] ${
+      // PC 1440×900 실측(2026-12-15): 뒷면이 길면 평가 바가 첫 화면 아래(928px)로 밀렸다 — 화면 아래에 붙여 늘 보이게
+      className={`mt-6 grid w-full max-w-[540px] grid-cols-4 gap-2 lg:sticky lg:bottom-4 lg:z-10 lg:rounded-[var(--r-xl)] lg:bg-[var(--bg2)] lg:p-2 lg:shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.18)] transition-all duration-[var(--dur-slow)] ease-[var(--ease)] ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2.5 opacity-0'
       } `}
       aria-hidden={!visible}
