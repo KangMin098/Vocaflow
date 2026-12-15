@@ -70,7 +70,7 @@ export function CourseProgress({ snapshot, variant, onReload, onInteraction }: C
       {course && <Link href="/hub" className={`${CONTROL} shrink-0 bg-[var(--p)] text-[var(--on-p)]`} onClick={() => onInteraction?.('continue')}>{course.next ? '오늘에서 이어하기' : '오늘에서 과정 고르기'}<ArrowRight size={17} aria-hidden="true" /></Link>}
     </header>
     {!course ? <div className="mt-5">
-      <p className="text-sm text-[var(--t2)]">{snapshot.viewerId ? '아직 선택한 과정이 없어요. 오늘에서 원하는 과정을 골라요.' : '로그인하면 고른 과정의 위치와 기록을 함께 볼 수 있어요.'}</p>
+      <p className="text-sm text-[var(--t2)]">{snapshot.viewerId ? '아래 과정 하나를 고르면 지금 위치와 걸음 기록이 여기 쌓여요.' : '로그인하면 고른 과정의 위치와 기록을 함께 볼 수 있어요.'}</p>
       {snapshot.catalog.length > 0 ? <ul className="mt-5 divide-y divide-[var(--bd)]">{snapshot.catalog.map(item => <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><span className="font-medium">{item.title}</span><Link className={CONTROL} href={snapshot.viewerId ? '/hub' : '/login?next=%2Fhub'} onClick={() => onInteraction?.('catalog')}>오늘에서 선택<ArrowRight size={16} aria-hidden="true" /></Link></li>)}</ul> : <p className="mt-4 text-sm text-[var(--t2)]">발행된 자료로 과정을 준비하고 있어요.</p>}
     </div> : <>
       <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4 border-y border-[var(--bd)] py-4" data-testid="course-progress-totals">
