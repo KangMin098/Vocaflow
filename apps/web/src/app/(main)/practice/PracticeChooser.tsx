@@ -30,6 +30,7 @@ import Link from 'next/link'
 
 import { useFacetSummary } from '@/components/wordvault/hooks/useFacetSummary'
 import { FACETS, FACET_ORDER, type FacetId } from '@/lib/framework/axes'
+import { orderFacetsByNeed } from '@/lib/practice/facet-order'
 import {
   GAME_LAB_HREF,
   gameLabCount,
@@ -97,8 +98,7 @@ export function PracticeChooser({
 
   // 강조는 계산된 사실일 때만 "가장 무른 곳" 이라 부른다. 아니면 첫 면을 조용히 권한다.
   const lead: FacetId = weakestHasTool ? weakest! : 'recognize'
-  const rest = FACET_ORDER.filter((f) => f !== lead)
-
+  
   /** 면별 대기 분량 — 그 면을 기록하는 도구의 실제 큐. 없으면 렌더하지 않는다. */
   const amountOf = (f: FacetId): number | null => {
     if (f === 'recognize' || f === 'spell') return sessionSize
@@ -114,6 +114,9 @@ export function PracticeChooser({
     if (!d || d.tried === 0) return null
     return d
   }
+
+  // 나머지 면은 실제 통과율이 낮은 순 — 다음에 할 것이 위에 온다.
+  const rest = orderFacetsByNeed(FACET_ORDER.filter((f) => f !== lead), progressOf)
 
   return (
     <div className="flex flex-col gap-6 py-8 md:py-10">
