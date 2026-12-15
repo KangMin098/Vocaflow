@@ -10,6 +10,8 @@ import { USAGE_DEFAULTS } from './storyweaver-usage'
 export const STORY_MEET = {
   /** 하루 새 낱말 상한(코스 새 낱말 + 미리 만나기 합) — PLAY_ADMIN_PROGRESS 출발값 */
   dailyNewCap: 12,
+  /** 섬 1~2의 하루 새 낱말 상한(§3.4) */
+  dailyNewCapEarly: 8,
   /** 간격 복습에 올리는 최소 등장 권수 */
   reviewMinBooks: 3,
   /** 낱말 사다리 첫 칸과 그 뒤 간격 */
@@ -35,9 +37,9 @@ export interface MeetPlan { meet: StoryMeetWord[]; review: string[]; heldForCap:
 
 /**
  * 오늘 이 책 앞에서 만날 낱말. known: 아이가 이미 아는 낱말(소문자). newToday: 오늘 이미 만난 새 낱말 수.
- * 관문 미통과·이미 아는 낱말은 빠지고, 상한을 넘는 몫은 heldForCap 으로 센다(다음 날·다음 책에서).
+ * island: 아이의 섬(1~2는 하루 상한 8). 관문 미통과·이미 아는 낱말은 빠지고, 상한을 넘는 몫은 heldForCap 으로 센다(다음 날·다음 책에서).
  */
-export function planStoryMeet(words: readonly StoryMeetWord[], known: ReadonlySet<string>, newToday: number): MeetPlan {
+export function planStoryMeet(words: readonly StoryMeetWord[], known: ReadonlySet<string>, newToday: number, island = 3): MeetPlan {
   const seen = new Set<string>()
   const fresh = words.filter(w => {
     const key = w.word.toLowerCase()
@@ -46,7 +48,7 @@ export function planStoryMeet(words: readonly StoryMeetWord[], known: ReadonlySe
     seen.add(key)
     return true
   })
-  const room = Math.max(0, Math.min(USAGE_DEFAULTS.preteachMax, STORY_MEET.dailyNewCap - Math.max(0, newToday)))
+  const room = Math.max(0, Math.min(USAGE_DEFAULTS.preteachMax, (island <= 2 ? STORY_MEET.dailyNewCapEarly : STORY_MEET.dailyNewCap) - Math.max(0, newToday)))
   const meet = fresh.slice(0, room)
   return { meet, review: meet.filter(w => w.bookCount >= STORY_MEET.reviewMinBooks).map(w => w.word.toLowerCase()), heldForCap: fresh.length - meet.length }
 }

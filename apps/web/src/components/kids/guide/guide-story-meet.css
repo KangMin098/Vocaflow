@@ -1,0 +1,21 @@
+/* apps/web/src/components/kids/guide/guide-story-meet.css — STEM L6 미리 만나기(누름 대상 64px 이상) */
+.guide-meet{display:grid;justify-items:center;gap:16px;max-width:960px;margin:0 auto;padding:24px 16px;color:#183e60;text-align:center}
+.guide-meet-count{margin:0;font:700 18px/1 Hahmlet,serif;opacity:.7}
+.guide-meet-word{margin:0;font:800 clamp(44px,6vw,72px)/1.1 Lora,serif;animation:guide-meet-in var(--dur-base,.3s) var(--ease-out,ease-out)}
+.guide-meet-sound{display:grid;place-items:center;min-width:72px;min-height:72px;border:0;border-radius:999px;background:#ffd66b;color:#3a2a10;box-shadow:0 5px 0 #c98a00;cursor:pointer}
+.guide-meet-sound:disabled{opacity:.4;box-shadow:none;cursor:default}
+.guide-meet-picture{width:min(420px,80vw);aspect-ratio:1;object-fit:contain;border-radius:28px;background:#fff;box-shadow:0 8px 0 #0b21331f;animation:guide-meet-pop var(--dur-slow,.45s) var(--ease-out,ease-out)}
+.guide-meet-ask{margin:0;font:800 clamp(22px,2.6vw,28px)/1.3 Hahmlet,serif}
+.guide-meet-scenes{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.guide-meet-scene{width:min(340px,42vw);min-height:64px;padding:8px;border:4px solid transparent;border-radius:24px;background:#fff;box-shadow:0 6px 0 #0b213326;cursor:pointer;transition:transform var(--dur-fast,.15s) var(--ease-out,ease-out)}
+.guide-meet-scene img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.guide-meet-scene:active:not(:disabled){transform:scale(.97)}
+.guide-meet-scene:disabled{cursor:default}
+.guide-meet-scene[aria-pressed=true]{border-color:#2a8fc9}
+.guide-meet-scene[data-scene]{border-color:#2e9a5e;box-shadow:0 0 0 6px #2e9a5e40,0 6px 0 #0b213326}
+.guide-meet-after{margin:0;font:700 22px/1.4 Hahmlet,serif}
+.guide-meet button:focus-visible{outline:4px solid #2f7de1;outline-offset:3px}
+@keyframes guide-meet-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes guide-meet-pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.guide-meet-word,.guide-meet-picture{animation-name:guide-meet-fade}.guide-meet-scene{transition:none}}
+@keyframes guide-meet-fade{from{opacity:0}to{opacity:1}}

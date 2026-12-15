@@ -16,6 +16,8 @@ describe('story meet (STEM L6)', () => {
     expect(late.meet).toHaveLength(3)
     expect(late.heldForCap).toBe(8)
     expect(planStoryMeet(many, new Set(), 40).meet).toHaveLength(0)
+    expect(planStoryMeet(many, new Set(), 4, 2).meet).toHaveLength(4)
+    expect(planStoryMeet(many, new Set(), 4, 3).meet).toHaveLength(8)
   })
   it('puts only words in 3+ books into spaced review', () => {
     expect(planStoryMeet([w('Loom', { bookCount: 3 }), w('shuttle', { bookCount: 2 })], new Set(), 0).review).toEqual(['loom'])
