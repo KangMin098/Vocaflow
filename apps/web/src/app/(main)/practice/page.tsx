@@ -80,7 +80,7 @@ export default async function PracticePage({ searchParams }: { searchParams?: { 
   const reassessment = await readPracticeReassessment(client as unknown as SupabaseClient)
 
   return (
-    <Screen width="wide" background="bg2" padX="md">
+    <Screen width="shelf" background="bg2" padX="md">
       <PracticeBody
         // 전체 개수를 못 센 날은 총수를 말하지 않는다 — 세션 개수(≤50)를 「내 단어」로 보이지 않게
         ownedTotal={queue && queue.vocabTotalKnown !== false ? queue.vocabTotal : null}
