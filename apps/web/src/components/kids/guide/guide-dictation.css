@@ -1,0 +1,20 @@
+/* apps/web/src/components/kids/guide/guide-dictation.css — 단계 E 받아쓰기(누름 대상 64px 이상) */
+.guide-dictation{display:grid;justify-items:center;gap:18px;max-width:1000px;margin:0 auto;padding:24px 16px;color:#183e60}
+.guide-dictation-ask{display:flex;align-items:center;gap:10px;margin:0;font:800 clamp(22px,2.6vw,28px)/1.3 Hahmlet,serif}
+.guide-dictation-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.guide-dictation-choice{display:grid;justify-items:center;gap:8px;min-width:180px;min-height:120px;padding:16px;border:0;border-radius:24px;background:#fff;color:#183e60;box-shadow:0 6px 0 #0b213326;font:800 20px/1.25 Hahmlet,serif;cursor:pointer}
+.guide-dictation-tools{display:flex;gap:12px}
+.guide-dictation-tool{display:inline-flex;align-items:center;gap:8px;min-width:64px;min-height:64px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#183e60;box-shadow:0 4px 0 #0b213326;font:800 18px/1 Hahmlet,serif;cursor:pointer}
+.guide-dictation-tool:disabled{opacity:.45;cursor:default}
+.guide-dictation-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0;font:700 clamp(26px,3.4vw,38px)/1.5 Lora,serif}
+.guide-dictation-letters{display:inline-flex;gap:4px}
+.guide-dictation-slot{display:inline-grid;place-items:center;min-width:44px;min-height:56px;padding:0 6px;border-bottom:4px solid #2a8fc9;color:#183e60}
+.guide-dictation-slot-word{min-width:96px}
+.guide-dictation-slot[data-filled]{background:#eaf5ff;border-radius:10px 10px 0 0}
+.guide-dictation-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.guide-dictation-tile{min-width:72px;min-height:72px;padding:0 18px;border:0;border-radius:18px;background:#ffd66b;color:#3a2a10;box-shadow:0 5px 0 #c98a00;font:800 28px/1 Lora,serif;cursor:pointer}
+.guide-dictation-tile:disabled{opacity:.35;box-shadow:none;cursor:default}
+.guide-dictation-after{display:grid;justify-items:center;gap:10px;text-align:center;font:700 22px/1.4 Hahmlet,serif}
+.guide-dictation-after p{margin:0}
+.guide-dictation-heard{font:700 28px/1.4 Lora,serif}
+.guide-dictation button:focus-visible{outline:4px solid #2f7de1;outline-offset:3px}

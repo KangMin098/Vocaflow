@@ -1,4 +1,5 @@
 // apps/web/src/lib/play-content/guide-moments.ts
+import { DICTATION_RECEIPT_KIND, type DictationRecord } from './guide-dictation'
 import type { GrowthReceipt } from './growth'
 // 순간 기록 — play_book_reads 에 더할 jsonb 한 칸(승인 ① 전에는 메모리 구현). 정본: PLAY_GUIDE_LEARNER_DESIGN §6.
 import type { GuideLead } from './guide-flow'
@@ -27,6 +28,8 @@ export interface GuideMomentsRecord {
   laterLine: string | null
   /** 보호자가 고른 돌려주기(고정 보기 중 하나 — 자유 글 없음). 옛 행에는 없다. */
   reply?: string | null
+  /** 책 끝 받아쓰는 활동(고르면, 단계 E) — 서버가 책 본문으로 판정. 옛 행에는 없다. */
+  dictation?: DictationRecord | null
 }
 
 export const emptyMoments = (revision: number): GuideMomentsRecord => ({
@@ -90,6 +93,9 @@ export function guideGrowthReceipts(rows: readonly GuideMomentsRow[]): GrowthRec
     const at = new Date(row.readAt)
     const base = { assisted: check.assisted, at, activityId: `guide:${row.bookId}:${row.readAt}`, independent: check.independent, unseen: check.unseen, stair: island! }
     const out: GrowthReceipt[] = [{ ...base, kind: island! <= 2 ? 'listen-find' : 'read-pick', correct: check.correct }]
+    const dictation = row.moments.dictation
+    // 받아쓰기는 다시 들은 횟수만 도움 판단에 쓴다(짚기 도움과 따로). 처음 보는 낱말 판단은 짚기와 같다.
+    if (dictation) out.push({ ...base, kind: DICTATION_RECEIPT_KIND[dictation.kind], correct: dictation.correct, assisted: dictation.assisted, independent: !dictation.assisted, activityId: `${base.activityId}:dictation` })
     if (row.moments.sayOne === 'heard') out.push({ ...base, kind: 'repeat', correct: null, heard: true, activityId: `${base.activityId}:say` })
     return out
   })

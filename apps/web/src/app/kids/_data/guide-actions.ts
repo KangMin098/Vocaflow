@@ -7,6 +7,7 @@ import { loadGuideBooks, loadGuidePack } from './guide-server'
 import { guideMomentsStore } from './guide-moments-store'
 import { checkedValue, judgeGuideCheck, laterLine, replyChoices } from '@/lib/play-content/guide-view'
 import { emptyMoments, weekMoments, type GuideMomentsRecord, type GuideMomentsRow } from '@/lib/play-content/guide-moments'
+import { dictationAssisted, dictationPage, judgeDictation, GUIDE_DICTATION_KINDS, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
 import type { GuideBook } from './guide-server'
 
@@ -134,4 +135,25 @@ export async function sendGuideReply(childId: string, bookId: string, readAt: st
   row.moments.reply = reply
   await store.save(row)
   return { reply }
+}
+
+/**
+ * 받아쓰는 활동의 첫 응답(단계 E) — 서버가 같은 책 본문의 받아쓰기 쪽으로 다시 판정한다. 한 읽기에 한 번만 센다.
+ * 다시 들은 횟수(replays)만 받는다 — 처음 한 번 + 허용 횟수까지는 도움이 아니다.
+ */
+export async function checkGuideDictation(childId: string, bookId: string, readAt: string, kind: GuideDictationKind, response: string[], replays: number): Promise<{ correct: boolean }> {
+  if (typeof bookId !== 'string' || !ISO.test(readAt) || !GUIDE_DICTATION_KINDS.includes(kind) || !Array.isArray(response) || response.length > 40 || response.some(v => typeof v !== 'string' || v.length > 40) || !Number.isInteger(replays) || replays < 0 || replays > 99) throw bad()
+  const { store } = await owned(childId)
+  const book = (await loadGuideBooks(childId)).find(item => item.id === bookId)
+  const found = book && await loadGuidePack(bookId, childId)
+  if (!book || !found) throw bad()
+  const page = dictationPage(book.pages)
+  if (page < 0) throw bad()
+  const latest = await store.latest(childId, bookId)
+  const row: GuideMomentsRow = latest && latest.readAt === readAt ? latest : { childId, bookId, readAt, moments: emptyMoments(found.revision) }
+  if (row.moments.dictation) return { correct: row.moments.dictation.correct }
+  const correct = judgeDictation(kind, book.pages[page].text, response)
+  row.moments.dictation = { kind, page, firstResponse: response.slice(0, 40), correct, assisted: dictationAssisted(replays), replays }
+  await store.save(row)
+  return { correct }
 }

@@ -14,6 +14,8 @@ import { GuideBookReader } from './GuideBookReader'
 import { GuideCheck } from './GuideCheck'
 import { GuideCompare } from './GuideCompare'
 import { GuideLinkCard } from './GuideLinkCard'
+import { GuideDictation } from './GuideDictation'
+import { dictationPage, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import { pushOutbox, type GuideOutboxItem } from '@/lib/play-content/guide-outbox'
 import type { GuideBook, PlayClip } from './guide-types'
 import './guide.css'
@@ -23,6 +25,8 @@ export interface GuideFlowActions {
   check: (bookId: string, readAt: string, response: string[], assisted: boolean) => Promise<{ correct: boolean; checked: string }>
   save: (bookId: string, readAt: string, patch: { lead?: GuideLead; handedToPip?: boolean; estimate?: string; sayOne?: 'heard' | 'tried' | 'skipped'; readMode?: BookReadMode; ended?: boolean }) => Promise<unknown>
   resume?: (bookId: string) => Promise<{ readAt: string; openAnswered: boolean; checkDone: boolean } | null>
+  /** 받아쓰는 활동 첫 응답(단계 E) — 없으면 책 끝에서 받아쓰기를 권하지 않는다 */
+  dictation?: (bookId: string, readAt: string, kind: GuideDictationKind, response: string[], replays: number) => Promise<{ correct: boolean }>
 }
 
 const WHO_KEY = (childId: string) => `everyen-play-guide-who:${childId}`
@@ -58,6 +62,9 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
   const [page, setPage] = useState(0)
   const readAt = useRef(now().toISOString())
   const checkedRef = useRef('')
+  const [dictating, setDictating] = useState(false)
+  // 받아쓰기 쪽: 낭독 있는 짧은 한 문장 쪽(없으면 권하지 않는다)
+  const dictationAt = useMemo(() => dictationPage(book.pages), [book.pages])
   const acted = useRef(false)
   // 순간 기록은 읽고-고쳐-쓰기라 한 줄로 세운다(겹치면 앞선 기록이 지워진다)
   const queue = useRef<Promise<unknown>>(Promise.resolve())
@@ -100,7 +107,9 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
         catch { keep({ kind: 'check', bookId: book.id, readAt: at, response, assisted }); checkedRef.current = ''; return { correct: true, checked: '' } }
       }} onDone={() => { if (checkedRef.current) setChecked(checkedRef.current); else go('check') /* 연결 없음: 판정은 나중에 — 나란히 보기를 건너뛴다 */ }} />}
     {step === 'check' && checked && <GuideCompare estimate={estimate} checked={checked.trim()} kind={guide.kind} island={guide.island} play={play} onSay={result => save({ sayOne: result })} onDone={() => go('check')} />}
-    {step === 'end' && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" onClick={() => { save({ ended: true }); go('end') }}>다음</button></div>}
+    {step === 'end' && !dictating && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" onClick={() => { save({ ended: true }); if (dictationAt >= 0 && actions.dictation) setDictating(true); else go('end') }}>다음</button></div>}
+    {step === 'end' && dictating && <GuideDictation pages={book.pages} page={dictationAt} seed={book.id} play={play}
+      onAnswer={(kind, response, replays) => { const at = readAt.current; return inLine(() => actions.dictation!(book.id, at, kind, response, replays)).catch(() => null) }} onDone={() => go('end')} />}
     {step === 'link' && <GuideLinkCard guide={guide} lead={lead} play={play} onClose={() => go('link')} />}
     {lead === 'adult' && moment && <AdultBand moment={moment} play={play} onHandToPip={handToPip} korean={korean} />}
   </div>

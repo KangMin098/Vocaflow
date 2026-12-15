@@ -6,7 +6,7 @@ import { bindHome, type PlayHomeData } from '@/lib/play-port/home'
 import type { PlayCommands } from '@/lib/play-port/contract'
 import { PlayTodayBook } from './PlayTodayBook'
 import { checkTodayBookAnswer, recordTodayBookRead } from '@/app/kids/_data/today-book-actions'
-import { checkGuideFirstResponse, loadGuideBooksFor, loadGuideMail, markGuideLinkDone, resumeGuide, saveGuideMoments } from '@/app/kids/_data/guide-actions'
+import { checkGuideDictation, checkGuideFirstResponse, loadGuideBooksFor, loadGuideMail, markGuideLinkDone, resumeGuide, saveGuideMoments } from '@/app/kids/_data/guide-actions'
 import { GuideHomeShelf, type GuideHomeActions } from './guide/GuideHomeShelf'
 
 /** 이끎 흐름의 서버 액션 묶음(웹). 패드 앱은 같은 모양을 HTTP 로 채운다. */
@@ -18,6 +18,7 @@ function guideActions(childId: string): GuideHomeActions {
     check: (bookId, readAt, response, assisted) => checkGuideFirstResponse(childId, bookId, readAt, response, assisted),
     save: (bookId, readAt, patch) => saveGuideMoments(childId, bookId, readAt, patch),
     resume: bookId => resumeGuide(childId, bookId),
+    dictation: (bookId, readAt, kind, response, replays) => checkGuideDictation(childId, bookId, readAt, kind, response, replays),
   }
 }
 

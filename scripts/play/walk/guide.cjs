@@ -61,12 +61,16 @@ fs.mkdirSync(out, { recursive: true })
         else if (await page.locator('.guide-check-pages').count()) await page.locator('.guide-check-choices button').first().click()
         else if (await page.locator('.guide-check-tally').count() || await spots.count()) {
           const k = await spots.count()
-          for (let i = 0; i < k; i++) await spots.nth(i).click()
+          const free = page.locator('.guide-spot:not([disabled]):not([data-on])'); for (let i = 0; i < 12 && await free.count(); i++) await free.first().click()
           await shot('check-counted')
           await page.locator('.guide-check-choice').filter({ hasText: String(k) }).first().click().catch(async () => page.locator('.guide-check-choice').first().click())
         }
         await page.waitForTimeout(800)
       }
+    } else if (step === 'end' && await page.locator('.guide-dictation').count()) {
+      if (await page.locator('.guide-dictation-choice').count()) { await shot('dictation-choose'); await page.locator('.guide-dictation-choice').first().click(); await page.waitForTimeout(800) }
+      else if (await page.locator('.guide-dictation-after').count()) { await shot('dictation-after'); await page.locator('.guide-dictation-after .guide-next').click() }
+      else { const tile = page.locator('.guide-dictation-tile:not([disabled])'); if (await tile.count()) await tile.first().click(); await page.waitForTimeout(1500) }
     } else if (step === 'end') await page.getByRole('button', { name: '다음' }).first().click()
     else if (step === 'link') { await page.waitForTimeout(500); await page.locator('.guide-link-actions button').last().click() }
     await page.waitForTimeout(700)
