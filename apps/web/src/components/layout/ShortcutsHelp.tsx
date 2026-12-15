@@ -21,6 +21,10 @@ export const SHORTCUT_GROUPS: ReadonlyArray<{ title: string; items: ReadonlyArra
     { keys: ['3'], label: '기억나요' },
     { keys: ['4'], label: '너무 쉬워요' },
   ] },
+  { title: '단어장', items: [
+    { keys: ['J'], label: '다음 단어로' },
+    { keys: ['K'], label: '이전 단어로' },
+  ] },
   { title: 'SpellForge', items: [
     { keys: ['Enter'], label: '입력한 철자 확인' },
   ] },

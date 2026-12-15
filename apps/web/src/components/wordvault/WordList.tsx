@@ -5,7 +5,7 @@
 
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 
 import { cn } from '@/lib/utils/cn'
 import { WordRow } from './WordRow'
@@ -127,8 +127,8 @@ export function WordList({
         </div>
       </div>
 
-      {/* 단어 행 리스트 */}
-      <div className="overflow-hidden rounded-b-xl border border-bd bg-bg">
+      {/* 단어 행 리스트 — J/K(↓/↑)로 다음·이전 단어의 발음 버튼으로 초점을 옮긴다(PC 대량 훑기, 2026-12-15) */}
+      <div className="overflow-hidden rounded-b-xl border border-bd bg-bg" onKeyDown={onRowNavKey}>
         {visibleWords.map((w) => (
           <WordRow
             key={w.id}
@@ -154,4 +154,29 @@ export function WordList({
       </div>
     </>
   )
+}
+
+/** 행 이동 키 → 방향(+1/-1). 수정 키 · 입력 중이면 null. */
+export function rowNavDelta(e: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'altKey'>): 1 | -1 | null {
+  if (e.ctrlKey || e.metaKey || e.altKey) return null
+  if (e.key === 'j' || e.key === 'J' || e.key === 'ArrowDown') return 1
+  if (e.key === 'k' || e.key === 'K' || e.key === 'ArrowUp') return -1
+  return null
+}
+
+function onRowNavKey(e: ReactKeyboardEvent<HTMLDivElement>) {
+  const target = e.target as HTMLElement
+  if (target.closest('input, textarea, select, [contenteditable="true"]')) return
+  const delta = rowNavDelta(e)
+  if (delta == null) return
+  const rows = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[data-testid="word-row"]'))
+  const at = rows.findIndex((r) => r.contains(target))
+  if (at < 0) return
+  const next = rows[Math.min(rows.length - 1, Math.max(0, at + delta))]
+  // 행의 첫 버튼은 체크박스다 — 정식 경로인 발음 버튼으로 간다
+  const btn = next?.querySelector<HTMLElement>('button[aria-label$="발음 듣기"]') ?? next?.querySelector<HTMLElement>('button')
+  if (!btn || next === rows[at]) return
+  e.preventDefault()
+  btn.focus()
+  next.scrollIntoView({ block: 'nearest' })
 }
