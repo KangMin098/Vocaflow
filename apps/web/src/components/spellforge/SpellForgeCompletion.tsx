@@ -15,7 +15,7 @@ import { useRecordGameScore } from '@/lib/scores/record-score'
 import { MissedWordRetype, missedRetypeScope, type MissedRetypeSession } from './MissedWordRetype'
 import { MissedMeaningRecall } from './MissedMeaningRecall'
 import { StreakBadge } from '@/components/learner/StreakBadge'
-import { spellCompletionHeadline } from '@/lib/spellforge/completion-headline'
+import { spellCompletionArt, spellCompletionHeadline } from '@/lib/spellforge/completion-headline'
 
 interface SpellForgeCompletionProps {
   totalWords: number
@@ -201,7 +201,7 @@ export function SpellForgeCompletion({
       <div className="w-full max-w-[600px] text-center">
         {/* 플래시카드 완료와 같은 인물 원화(2026-12-15) — 장식이라 alt="" */}
         <Image
-          src="/art/review-done.webp"
+          src={spellCompletionArt(correctCount, totalWords)}
           alt=""
           width={480}
           height={480}

@@ -12,3 +12,9 @@ export function completionHeadline(c: RatingCounts): string {
   if (struggled / total >= 0.5) return '어려운 단어와 끝까지 씨름했어요'
   return '오늘의 학습이 완료됐어요'
 }
+
+/** 완료 원화 — 씨름한 판(어려움 절반 이상)은 다짐하는 장면, 그 밖은 카드를 안는 장면. 제목과 같은 경계를 쓴다. */
+export const COMPLETION_ART = { done: '/art/review-done.webp', struggle: '/art/review-struggle.webp' } as const
+export function completionArt(c: RatingCounts): string {
+  return completionHeadline(c) === '어려운 단어와 끝까지 씨름했어요' ? COMPLETION_ART.struggle : COMPLETION_ART.done
+}

@@ -15,3 +15,11 @@ describe('completionHeadline', () => {
     expect(completionHeadline({ again: 0, hard: 0, good: 0, easy: 0 })).toBe('오늘의 학습이 완료됐어요')
   })
 })
+
+describe('completionArt', async () => {
+  const { completionArt } = await import('@/lib/flashcard/completion-headline')
+  it('uses the determined scene only for a hard session', () => {
+    expect(completionArt({ again: 3, hard: 0, good: 1, easy: 0 })).toBe('/art/review-struggle.webp')
+    expect(completionArt({ again: 0, hard: 0, good: 4, easy: 0 })).toBe('/art/review-done.webp')
+  })
+})

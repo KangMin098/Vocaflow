@@ -2,7 +2,7 @@
 
 'use client'
 
-import { completionHeadline } from '@/lib/flashcard/completion-headline'
+import { completionArt, completionHeadline } from '@/lib/flashcard/completion-headline'
 import { Clock, RefreshCw } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -103,7 +103,7 @@ export function CompletionState({
       <div className="w-full max-w-[600px] text-center">
         {/* 같은 학생이 복습을 마치고 카드를 안는 장면(홈·단어장·성장 원화와 같은 인물, 2026-12-15) — 장식이라 alt="" */}
         <Image
-          src="/art/review-done.webp"
+          src={completionArt(stats.ratingCounts)}
           alt=""
           width={480}
           height={480}
