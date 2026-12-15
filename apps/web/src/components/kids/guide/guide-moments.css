@@ -33,3 +33,4 @@
 .guide-week-report{display:grid;gap:6px;margin:12px 0;padding:14px 16px;border-radius:16px;background:#f2f6ff;color:#1d2b45}
 .guide-week-report h4{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:16px}
 .guide-week-report ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px;line-height:1.5}
+.guide-guardian-explore{display:grid;gap:6px;padding:16px;border-radius:18px;background:#f3f9ff;color:#183e60}.guide-guardian-explore h4{display:flex;align-items:center;gap:6px;margin:8px 0 0;font:800 16px/1.3 Hahmlet,serif}.guide-guardian-explore p,.guide-guardian-explore ul{margin:0;font:500 15px/1.5 Hahmlet,serif}
