@@ -11,6 +11,12 @@ import { loadKidsCourse } from './load-course'
 import { guardianClient, ownedChild } from './profiles'
 import { createSupabaseBookReads } from './play-motto-db'
 import { kidsCurriculumContext } from './curriculum-server'
+import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
+
+/** 개발 발행(release:'dev') 꾸러미는 개발 환경에서만 오늘의 책 후보가 된다(PLAY_CONTRACT_HANDOFF 요청-to-app). */
+export function readableBundleRows<T extends { elements?: unknown }>(rows: readonly T[], env: ReleaseEnv): T[] {
+  return rows.filter(row => isReadableRelease(bundleRelease(row.elements), env))
+}
 
 /** 이 아이가 읽은 오늘의 책 기록(보호자 소유 확인 뒤 play_book_reads). */
 export async function loadBookReads(childId: string) {
@@ -33,10 +39,12 @@ export async function loadTodayBookShelf(): Promise<ReturnType<typeof todayBookS
     const db = createAdminClient() as unknown as SupabaseClient
     const bundles = await db.from('play_book_bundles').select('book_id,status,elements').eq('status', 'approved').order('book_id').order('revision', { ascending: false }).limit(2000)
     if (bundles.error || !Array.isArray(bundles.data) || !bundles.data.length) return []
-    const ids = [...new Set((bundles.data as ShelfBundleRow[]).map(row => row.book_id))]
+    const rows = readableBundleRows(bundles.data as ShelfBundleRow[], releaseEnvFromProcess())
+    if (!rows.length) return []
+    const ids = [...new Set(rows.map(row => row.book_id))]
     const books = await db.from('library_books').select('id,title,illustrations').in('id', ids)
     if (books.error || !Array.isArray(books.data)) return []
-    return todayBookShelf(bundles.data as ShelfBundleRow[], (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] })))
+    return todayBookShelf(rows, (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] })))
   } catch { return [] }
 }
 
