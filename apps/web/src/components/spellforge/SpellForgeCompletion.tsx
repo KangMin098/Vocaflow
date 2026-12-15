@@ -4,6 +4,7 @@
 'use client'
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import type { SpellForgeWord } from '@/types/spellforge'
 
@@ -193,12 +194,15 @@ export function SpellForgeCompletion({
   return (
     <section className="flex flex-1 items-center justify-center bg-[var(--reading-bg)] p-8">
       <div className="w-full max-w-[600px] text-center">
-        <span
-          className="mb-6 inline-block animate-[celebrate_1s_var(--ease-spring)] text-[72px]"
-          aria-hidden="true"
-        >
-          ⚡
-        </span>
+        {/* 플래시카드 완료와 같은 인물 원화(2026-12-15) — 장식이라 alt="" */}
+        <Image
+          src="/art/review-done.webp"
+          alt=""
+          width={480}
+          height={480}
+          priority
+          className="mx-auto mb-6 h-[168px] w-[168px] select-none rounded-full object-cover [mask-image:radial-gradient(circle,black_62%,transparent_72%)] motion-safe:animate-[celebrate_1s_var(--ease-spring)]"
+        />
 
         <h1 className="mb-2 font-editorial text-[32px] font-[800] text-[var(--t1)]">
           오늘의 학습이 완료됐어요
