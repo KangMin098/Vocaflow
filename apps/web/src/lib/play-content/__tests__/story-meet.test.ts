@@ -38,3 +38,13 @@ describe('story meet (STEM L6)', () => {
     expect(exploreEvidence(5, { correct: true, assisted: true }).independent).toBe(false)
   })
 })
+
+describe('reading parts', () => {
+  it('splits at page boundaries by the island band limit', async () => {
+    const { readingParts } = await import('../story-meet')
+    expect(readingParts([100, 100, 100], 1)).toEqual([0, 1, 2])
+    expect(readingParts([60, 60, 60], 1)).toEqual([0, 2])
+    expect(readingParts([60, 60, 60], 5)).toEqual([0])
+    expect(readingParts([400], 3)).toEqual([0])
+  })
+})

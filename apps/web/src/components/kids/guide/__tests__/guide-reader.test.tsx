@@ -70,4 +70,15 @@ describe('GuideBookReader', () => {
     expect(play).not.toHaveBeenCalled()
     expect(onMode).toHaveBeenLastCalledWith('walk')
   })
+
+  it('shared reading: a long island-1 book rests once at each part boundary', async () => {
+    const long = (n: number) => Array.from({ length: n }, () => 'word').join(' ') + '.'
+    const big: GuideBook = { ...book(null), pages: [0, 1, 2].map(i => ({ image: `/p${i}.jpg`, imageAlt: `p${i}`, text: long(100), audio: null })) }
+    await act(async () => root.render(<GuideBookReader book={big} island={1} play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
+    expect(host.querySelector('.guide-reader')?.getAttribute('data-parts')).toBe('3')
+    await act(async () => button('다음 쪽').click())
+    expect(host.textContent).toContain('3부분 중 1부분을 읽었어')
+    await act(async () => [...host.querySelectorAll('button')].find(b => b.textContent === '이어 읽기')!.click())
+    expect(host.querySelector('.guide-reader-rest')).toBeNull()
+  })
 })

@@ -12,6 +12,8 @@ import { useCompareVoices } from '../activities/RepeatActivity'
 import { SpeakCheck } from '../activities/SpeakCheck'
 import type { BookReadMode, GuideReaderProps } from './guide-types'
 import './guide-reader.css'
+import { readingParts } from '@/lib/play-content/story-meet'
+import { wordsOf } from '@/lib/play-content/guide-dictation'
 
 const MODES: { mode: BookReadMode; label: string; icon: (size: number) => React.ReactNode; needsAudio: boolean }[] = [
   { mode: 'listen', label: '듣기', icon: size => <Ear size={size} aria-hidden />, needsAudio: true },
@@ -54,6 +56,10 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   const preferred = defaultReadMode(island)
   const [mode, setMode] = useState<BookReadMode>(audioMode(preferred) ? preferred : 'together')
   const [page, setPage] = useState(Math.min(Math.max(0, startPage), book.pages.length - 1))
+  // 나눠 읽기(STEM L6): 섬의 한 번 길이를 넘는 책은 부분마다 쉬어 가는 자리
+  const parts = useMemo(() => readingParts(book.pages.map(p => wordsOf(p.text).length), island), [book.pages, island])
+  const [resting, setResting] = useState<number | null>(null)
+  const rested = useRef(new Set<number>())
   const [slow, setSlow] = useState(false)
   const [hideText, setHideText] = useState(false)
   const [echo, setEcho] = useState<'idle' | 'listen' | 'speak' | 'done'>('idle')
@@ -92,6 +98,8 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     stop()
     if (timer.current) clearTimeout(timer.current)
     if (next >= book.pages.length) { onFinish(); return }
+    // 나눠 읽기: 앞으로 넘겨 새 부분에 들어서면 쉬어 가는 자리를 한 번 보여 준다
+    if (next > page && parts.includes(next) && !rested.current.has(next)) { rested.current.add(next); setResting(next); return }
     setPage(Math.max(0, next))
   }
   function choose(next: BookReadMode) { if (!audioMode(next)) return; stop(); setMode(next) }
@@ -116,7 +124,14 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   // 인식기 확인은 쪽 마지막 낱말 하나로(채점 아님 — 들으면 표시만)
   const checkWord = sentenceWords(sentences.at(-1) ?? '').map(w => w.replace(/[^A-Za-z']/g, '')).filter(Boolean).at(-1) ?? ''
   const recording = recorder.status === 'recording'
-  return <section className="guide-reader" data-mode={mode} data-single-voice="true" data-narration-missing={book.narrationMissing || undefined} aria-label={`${book.title} 읽기`}>
+  if (resting !== null) {
+    const part = parts.indexOf(resting) + 1
+    return <section className="guide-reader guide-reader-rest" aria-label="쉬어 가기" data-part={part}>
+      <p className="break-keep" role="status">{parts.length}부분 중 {part - 1}부분을 읽었어. 여기서 쉬었다 가도 돼.</p>
+      <button type="button" className="guide-next" onClick={() => { setPage(resting); setResting(null) }}>이어 읽기</button>
+    </section>
+  }
+  return <section className="guide-reader" data-parts={parts.length > 1 ? parts.length : undefined} data-mode={mode} data-single-voice="true" data-narration-missing={book.narrationMissing || undefined} aria-label={`${book.title} 읽기`}>
     <div className="guide-reader-modes" role="radiogroup" aria-label="읽는 방식">
       {MODES.map(item => {
         const ok = audioMode(item.mode)

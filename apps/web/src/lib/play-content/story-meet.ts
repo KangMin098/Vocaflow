@@ -71,3 +71,18 @@ export function exploreEvidence(step: ExploreStep, attempt: { correct: boolean |
   const independent = step >= 3 && attempt.correct === true && !attempt.assisted
   return { scored: true, correct: attempt.correct, independent }
 }
+
+/**
+ * 나눠 읽기(§3.2): 섬의 한 번 길이 한도(낱말 수)를 넘는 책을 쪽 경계에서 나눈다. 돌려주는 값은 각 부분이 시작하는 쪽 번호(0 포함).
+ * 한 쪽이 한도보다 길어도 쪽 가운데서는 자르지 않는다.
+ */
+export function readingParts(pageWords: readonly number[], island: number): number[] {
+  const limit = USAGE_DEFAULTS.lengthLimit[island <= 2 ? '1-2' : island <= 4 ? '3-4' : '5-6']
+  const starts = [0]
+  let sum = 0
+  pageWords.forEach((count, page) => {
+    if (page > 0 && sum + count > limit) { starts.push(page); sum = 0 }
+    sum += count
+  })
+  return starts
+}
