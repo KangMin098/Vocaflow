@@ -49,7 +49,7 @@ export function ManageSection({ overview, now }: { overview: ManageOverview; now
         {/* Level — 수준 미측정이면 1순위 강조(alert) */}
         <ManageCard
           icon={<Compass size={16} strokeWidth={1.75} />}
-          title="Level"
+          title="수준"
           href="/diagnostic"
           cta={failed.level ? 'Level 보기' : overview.vLevel ? '다시 측정' : '수준 측정'}
           alert={undiagnosed}
@@ -73,7 +73,7 @@ export function ManageSection({ overview, now }: { overview: ManageOverview; now
         {/* Plan */}
         <ManageCard
           icon={<Target size={16} strokeWidth={1.75} />}
-          title="Plan"
+          title="계획"
           href="/plan"
           cta={failed.plan ? '계획 보기' : overview.plan ? '계획 수정' : '계획 세우기'}
         >
@@ -98,7 +98,7 @@ export function ManageSection({ overview, now }: { overview: ManageOverview; now
         {/* Report */}
         <ManageCard
           icon={<CalendarRange size={16} strokeWidth={1.75} />}
-          title="Report"
+          title="주간 리포트"
           href="/reports"
           cta="전체 보기"
         >
