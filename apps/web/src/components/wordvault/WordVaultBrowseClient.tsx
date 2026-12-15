@@ -52,6 +52,7 @@ import { MemoryFilterBar } from './MemoryFilterBar'
 import { ScriptsChipNav, type ScriptChip } from './ScriptsChipNav'
 import { SearchRow } from './SearchRow'
 import { WordList } from './WordList'
+import { ExportCsvButton } from './ExportCsvButton'
 import type { HideStates, HideType, ListenSettings } from './types'
 
 interface BookContext {
@@ -556,6 +557,7 @@ export function WordVaultBrowseClient({
                   />
                 </div>
                 <HideToggleBar hideStates={hideStates} onToggle={handleToggleHide} />
+                <ExportCsvButton words={words} />
               </div>
             </section>
 
