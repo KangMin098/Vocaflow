@@ -11,6 +11,7 @@
 'use client'
 
 import { ArrowRight } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { track } from '@/lib/analytics/client'
@@ -114,6 +115,8 @@ export function TodayFocus({ memory, words = [] }: { memory: TodayMemory; words?
       className="rounded-[var(--r-2xl)] border border-[var(--bd)] bg-[var(--bg)] px-5 py-6 shadow-[var(--sh-sm)] md:px-8 md:py-7"
     >
       <div data-slot="action" className="min-w-0">
+      {/* 감성 — 수채 원화 한 점(장식, alt 없음). PC 넓은 띠에서만, 글 흐름 옆에 띄운다. */}
+      <Image src="/art/review-done.webp" alt="" width={480} height={480} sizes="128px" data-testid="dashboard-today-art" className="float-right ml-6 hidden h-32 w-32 select-none rounded-[var(--r-xl)] object-cover lg:block" />
       <p className="font-display text-[13px] font-[700] tracking-[0.04em] text-[var(--ju)]">오늘 할 일</p>
       <h2
         id="today-focus-title"
