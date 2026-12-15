@@ -68,6 +68,8 @@ interface FlashcardSessionProps {
   content?: ContentRef
   /** 이 세션의 주인(서버 getUser · 로그인 없음 = null) — 완료 화면의 scores 적재 경계(expectedUserId). 화면 경계는 FlashcardViewerGate. */
   viewerId?: string | null
+  /** 완료 화면의 연속 학습일(서버 계산) — 모르면 null */
+  streakAfter?: number | null
 }
 
 export function FlashcardSession({
@@ -75,6 +77,7 @@ export function FlashcardSession({
   backHref = '/flashcard',
   content,
   viewerId,
+  streakAfter = null,
 }: FlashcardSessionProps) {
   // 뜻 · 예문 · 출처가 바뀌면 옛 큐와 완료 통계를 새 자료에 붙이지 않는다.
   // 같은 값의 새 배열과 SRS 갱신만으로는 진행을 지우지 않는다. 원문은 메모리에서만 비교하고 key 는 세대 번호만 쓴다.
@@ -95,7 +98,7 @@ export function FlashcardSession({
     lifetime.current = { material, generation: lifetime.current.generation + 1 }
   }
   const generation = lifetime.current.generation
-  return <FlashcardSessionBody key={generation} initialWords={initialWords} backHref={backHref} content={content} viewerId={viewerId} isCurrent={() => lifetime.current.generation === generation} />
+  return <FlashcardSessionBody key={generation} initialWords={initialWords} backHref={backHref} content={content} viewerId={viewerId} streakAfter={streakAfter} isCurrent={() => lifetime.current.generation === generation} />
 }
 
 function FlashcardSessionBody({
@@ -103,6 +106,7 @@ function FlashcardSessionBody({
   backHref = '/flashcard',
   content,
   viewerId,
+  streakAfter = null,
   isCurrent,
 }: FlashcardSessionProps & { isCurrent: () => boolean }) {
   // §17.3 추천 축 (3곳 중 1곳: 세션 종료 직후) — 실 사용자 상태 기반 (decide P1~P4)
@@ -416,6 +420,7 @@ function FlashcardSessionBody({
         onRetrySave={retrySave}
         viewerId={viewerId}
         nextReviews={summarizeNextReviews(ratedReviewsRef.current, new Date())}
+        streakAfter={streakAfter}
       />
     )
   }

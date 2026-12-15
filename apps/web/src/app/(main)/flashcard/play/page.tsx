@@ -147,6 +147,11 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
   const all = await fetchDueFlashcardWords(client, user.id)
   if (all.length === 0) return <HubEmpty reason="empty" />
   const words = applyLimit(all)
+  // 완료 화면의 연속일 — 성장 화면과 같은 계산(growth-stats). 읽기 실패면 null(표시 안 함). 오늘 활동이 아직 없으면 이 세션이 오늘을 채운다.
+  // 늦은 import — 단어 경로의 모듈 그래프(테스트 포함)에 성장 통계를 끌어들이지 않는다
+  const growth = await import('@/lib/learner/growth-stats').then((m) => m.fetchGrowthStats()).catch(() => null)
+  const today = growth?.days28.at(-1)
+  const streakAfter = growth && !growth.activityUnavailable && today ? (today.minutes > 0 || today.words > 0 || today.reviews > 0 ? growth.streak : growth.streak + 1) : null
 
   return (
     <FlashcardViewerGate viewerId={user.id} reopenHref={reopenHref}>
@@ -161,7 +166,7 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
         }}
         total={words.length}
       />
-      <FlashcardSession initialWords={words} backHref={backHref} content={contentRefFromScope({ set, text, chapter })} viewerId={user.id} />
+      <FlashcardSession initialWords={words} backHref={backHref} content={contentRefFromScope({ set, text, chapter })} viewerId={user.id} streakAfter={streakAfter} />
     </FlashcardViewerGate>
   )
 }

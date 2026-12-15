@@ -43,6 +43,8 @@ interface CompletionStateProps {
   viewerId?: string | null
   /** 이번 평가로 FSRS 가 계산한 다음 복습 시점 묶음 — 없으면 그리지 않는다. */
   nextReviews?: NextReviewSummary
+  /** 이 세션을 마친 뒤의 연속 학습일(서버가 최근 28일 활동으로 계산 · 오늘 활동이 없었으면 +1). 모르면 null — 숫자를 지어내지 않는다. */
+  streakAfter?: number | null
 }
 
 export function CompletionState({
@@ -55,6 +57,7 @@ export function CompletionState({
   onRetrySave,
   viewerId,
   nextReviews,
+  streakAfter = null,
 }: CompletionStateProps) {
   const totalMinutes = Math.round(stats.durationSeconds / 60)
 
@@ -117,6 +120,16 @@ export function CompletionState({
         <p className="mb-8 font-editorial text-[17px] text-[var(--t2)] [word-break:keep-all]">
           {totalRated}개의 단어와 함께한 {totalMinutes}분의 깊은 시간
         </p>
+        {/* 연속 학습일 — 저장이 실패한 세션에는 말하지 않는다(오늘이 기록됐는지 모른다). */}
+        {streakAfter != null && streakAfter > 0 && saveState?.phase !== 'unconfirmed' && saveState?.phase !== 'identity-unavailable' && (
+          <p
+            data-completion-streak
+            className="-mt-5 mb-8 inline-flex items-center gap-2 rounded-[var(--r-full)] bg-[var(--tint-lavender)] px-4 py-2 font-display text-[14px] font-[700] text-[var(--t1)] motion-safe:animate-[celebrate_1s_var(--ease-spring)_0.25s_both]"
+          >
+            <span className="font-editorial text-[22px] leading-none text-[var(--p)]">{streakAfter}</span>
+            일째 이어 가는 중
+          </p>
+        )}
 
         {/* 통계 3-카드 */}
         <div className="mb-8 grid grid-cols-3 gap-3">
