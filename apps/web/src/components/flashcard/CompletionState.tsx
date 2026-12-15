@@ -101,7 +101,9 @@ export function CompletionState({
 
   return (
     <section className="flex flex-1 items-center justify-center p-8">
-      <div className="w-full max-w-[600px] text-center">
+      {/* PC lg: 왼쪽 = 결과 요약(원화·제목·통계·지난번 대비, sticky) · 오른쪽 = 단어·평가·다음 행동 */}
+      <div className="w-full max-w-[600px] text-center lg:grid lg:max-w-[1080px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-12">
+        <div data-slot="summary" className="lg:sticky lg:top-20">
         {/* 같은 학생이 복습을 마치고 카드를 안는 장면(홈·단어장·성장 원화와 같은 인물, 2026-12-15) — 장식이라 alt="" */}
         <Image
           src={completionArt(stats.ratingCounts)}
@@ -146,6 +148,9 @@ export function CompletionState({
           downHint="어려운 카드를 솔직히 고른 만큼 다음 복습이 정확해져요"
           className="-mt-4 mb-8"
         />
+        </div>
+
+        <div data-slot="detail" className="min-w-0">
 
         {/* 어려웠던 단어 */}
         {stats.difficultWords.length > 0 && (
@@ -250,6 +255,7 @@ export function CompletionState({
           >
             {NEXT_READING_CHOICE.label}
           </Link>
+        </div>
         </div>
       </div>
     </section>
