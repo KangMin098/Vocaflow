@@ -15,6 +15,7 @@ import { useRecordGameScore } from '@/lib/scores/record-score'
 import { MissedWordRetype, missedRetypeScope, type MissedRetypeSession } from './MissedWordRetype'
 import { MissedMeaningRecall } from './MissedMeaningRecall'
 import { StreakBadge } from '@/components/learner/StreakBadge'
+import { spellCompletionHeadline } from '@/lib/spellforge/completion-headline'
 
 interface SpellForgeCompletionProps {
   totalWords: number
@@ -209,7 +210,7 @@ export function SpellForgeCompletion({
         />
 
         <h1 className="mb-2 font-editorial text-[32px] font-[800] text-[var(--t1)]">
-          오늘의 학습이 완료됐어요
+          {spellCompletionHeadline(correctCount, totalWords)}
         </h1>
         <p className="mb-8 font-english text-[16px] italic text-[var(--t2)]">
           {totalWords}개의 단어와 함께한 {minutes}분의 깊은 시간
