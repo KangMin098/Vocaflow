@@ -127,3 +127,19 @@ describe('later line particles', () => {
     expect(['cat', 'nine', 'long', '3', '7', '10', 'ten', '책'].map(hasFinalConsonant)).toEqual([true, true, true, true, true, true, true, true])
   })
 })
+
+describe('guide growth receipts (A7)', () => {
+  it('counts the first check on the island stair and a heard say-one as speaking', async () => {
+    const { guideGrowthReceipts } = await import('../guide-moments')
+    const { independentStair } = await import('../growth')
+    const row = (island: number | undefined, extra: Partial<import('../guide-moments').GuideMomentsRecord> = {}): GuideMomentsRow => ({ childId: 'c', bookId: `b${island}`, readAt: '2026-12-15T01:00:00.000Z',
+      moments: { ...emptyMoments(1), check: { method: 'tap_count', firstResponse: ['5'], correct: true, assisted: false, independent: true, unseen: true, ...(island ? { island } : {}) }, ...extra } })
+    const receipts = guideGrowthReceipts([row(1, { sayOne: 'heard', estimate: '9', lead: 'adult' }), row(3), row(undefined)])
+    expect(receipts.map(r => [r.kind, r.stair])).toEqual([['listen-find', 1], ['repeat', 1], ['read-pick', 3]])
+    expect(receipts.every(r => !('estimate' in r))).toBe(true)
+    const stairs = independentStair(receipts)
+    expect(stairs.listen.independentCount).toBe(1)
+    expect(stairs.read.independentCount).toBe(1)
+    expect(guideGrowthReceipts([row(1, { sayOne: 'tried' })]).some(r => r.kind === 'repeat')).toBe(false)
+  })
+})

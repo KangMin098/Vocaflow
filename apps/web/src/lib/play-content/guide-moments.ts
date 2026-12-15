@@ -1,4 +1,5 @@
 // apps/web/src/lib/play-content/guide-moments.ts
+import type { GrowthReceipt } from './growth'
 // 순간 기록 — play_book_reads 에 더할 jsonb 한 칸(승인 ① 전에는 메모리 구현). 정본: PLAY_GUIDE_LEARNER_DESIGN §6.
 import type { GuideLead } from './guide-flow'
 
@@ -14,7 +15,7 @@ export interface GuideMomentsRecord {
   /** 미리 답한 값(채점 안 함) */
   estimate: string | null
   /** 확인의 첫 응답과 도움 — 서버가 다시 판정한 값 */
-  check: { method: string; firstResponse: string[]; correct: boolean; assisted: boolean; independent: boolean; unseen: boolean } | null
+  check: { method: string; firstResponse: string[]; correct: boolean; assisted: boolean; independent: boolean; unseen: boolean; island?: number } | null
   /** 나란히 보기: 어림과 확인이 같았는가(어림이 없으면 null) */
   matched: boolean | null
   /** 그 섬의 말 한마디 — 건너뛰면 skipped, 인식기가 들었으면 heard */
@@ -74,4 +75,22 @@ export function memoryGuideMoments(): GuideMomentsPort {
 export function weekMoments(rows: readonly GuideMomentsRow[], limit = 3): GuideMomentsRow[] {
   const withLine = rows.filter(r => r.moments.laterLine)
   return [...withLine].sort((a, b) => Number(a.moments.matched !== false) - Number(b.moments.matched !== false) || b.readAt.localeCompare(a.readAt)).slice(0, limit)
+}
+
+/**
+ * 이끎 책의 성장 근거(A7) — 짚기 첫 응답 하나 = 그 섬 계단의 과제 하나(섬 1~2 듣기, 섬 3부터 읽기).
+ * 말 한마디는 기기 인식기가 처음에 알아들은(heard) 것만 말하기 근거. 어림·이끈 이·보호자 참여는 넣지 않는다(부모 없이도 같은 성장).
+ * 섬을 모르는 옛 기록은 세지 않는다(모르는 것을 추측하지 않는다).
+ */
+export function guideGrowthReceipts(rows: readonly GuideMomentsRow[]): GrowthReceipt[] {
+  return rows.flatMap(row => {
+    const check = row.moments.check
+    const island = check?.island
+    if (!check || !Number.isInteger(island) || island! < 1 || island! > 6) return []
+    const at = new Date(row.readAt)
+    const base = { assisted: check.assisted, at, activityId: `guide:${row.bookId}:${row.readAt}`, independent: check.independent, unseen: check.unseen, stair: island! }
+    const out: GrowthReceipt[] = [{ ...base, kind: island! <= 2 ? 'listen-find' : 'read-pick', correct: check.correct }]
+    if (row.moments.sayOne === 'heard') out.push({ ...base, kind: 'repeat', correct: null, heard: true, activityId: `${base.activityId}:say` })
+    return out
+  })
 }

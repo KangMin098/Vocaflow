@@ -39,7 +39,7 @@ export async function checkGuideFirstResponse(childId: string, bookId: string, r
   const firstAssisted = assisted === true
   // 처음 보는 책의 확인이므로 처음 만나는 과제(unseen). 도움 없이 한 번에 하면 스스로 근거(PLAY_MOTTO_DESIGN §1.1).
   const previous = (await store.list(childId)).some(r => r.bookId === bookId && r.readAt !== readAt && r.moments.check)
-  current.moments.check = { method: found.pack.loop!.check.method, firstResponse: response.slice(0, 40), correct, assisted: firstAssisted, independent: !firstAssisted, unseen: !previous }
+  current.moments.check = { method: found.pack.loop!.check.method, firstResponse: response.slice(0, 40), correct, assisted: firstAssisted, independent: !firstAssisted, unseen: !previous, island: found.pack.island }
   current.moments.matched = current.moments.estimate === null ? null : current.moments.estimate.trim().toLowerCase() === checked.trim().toLowerCase()
   await store.save(current)
   return { correct, checked }

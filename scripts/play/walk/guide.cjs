@@ -15,6 +15,7 @@ fs.mkdirSync(out, { recursive: true })
 ;(async () => {
   const ctx = await chromium.launchPersistentContext(process.env.PLAY_WALK_PROFILE || require('node:os').tmpdir() + '/play-walk-profile', {})
   const page = ctx.pages()[0] ?? await ctx.newPage()
+  globalThis.__page = page
   await page.setViewportSize({ width: w, height: h })
   const t0 = Date.now()
   const times = {}
@@ -51,7 +52,7 @@ fs.mkdirSync(out, { recursive: true })
         const slots = page.locator('.guide-check-slots')
         if (await basket.count()) {
           const k = Math.min(await spots.count(), 3)
-          for (let i = 0; i < k; i++) { await spots.nth(i).click(); await basket.first().click() }
+          const open = page.locator('.guide-spot:not([disabled])'); for (let i = 0; i < k && await open.count(); i++) { await open.first().click(); await basket.first().click() }
           await page.getByRole('button', { name: '다 모았어요' }).click()
         } else if (await slots.count()) {
           const choices = page.locator('.guide-check-choice:not([disabled])')
@@ -77,4 +78,4 @@ fs.mkdirSync(out, { recursive: true })
   const mail = await page.locator('.play-guide-mail li').count()
   console.log(JSON.stringify({ tag, ms: Date.now() - t0, stepMs: times, mail }))
   await ctx.close()
-})().catch(e => { console.error('FAIL', e.message.split('\n').slice(0, 14).join(' | ')); process.exit(1) })
+})().catch(async e => { await globalThis.__page?.screenshot({ path: path.join(out, `${tag}-FAIL.png`) }).catch(() => undefined); console.error('FAIL', e.message.split('\n').slice(0, 14).join(' | ')); process.exit(1) })
