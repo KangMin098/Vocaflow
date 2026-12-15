@@ -155,11 +155,15 @@ describe('island English gate (islands 1~3)', () => {
     expect(r.reasons.some((x) => x.startsWith('ready.english_outside_island'))).toBe(false)
     expect(guideReadiness(withEn(1, "Let's count the cats.", 'How many cats?')).missing).toContain('english_outside_island:count')
   })
-  it('book page words pass with a story_word_unverified warning', () => {
+  it('story-word gate: gated book words pass, ungated book words block, non-book words block', () => {
     const g = withEn(1, 'How many legs?', 'Where is the meerkat?')
-    const r = gate(g, { bookWords: ['Spider has eight legs.', 'We sleep in a heap, meerkat.'] })
-    expect(r.reasons.filter((x) => x.startsWith('english_outside_island'))).toEqual([])
-    expect(r.warnings).toEqual(expect.arrayContaining(['story_word_unverified:legs', 'story_word_unverified:meerkat']))
+    const bookWords = ['Spider has eight legs.', 'We sleep in a heap, meerkat.']
+    const r = gate(g, { bookWords })
+    expect(r.reasons).toEqual(expect.arrayContaining(['story_word_ungated:legs', 'story_word_ungated:meerkat']))
+    expect(r.warnings ?? []).not.toEqual(expect.arrayContaining([expect.stringMatching(/^story_word_unverified/)]))
+    const ok = gate(g, { bookWords, storyWords: ['leg', 'meerkat'] })
+    expect(ok.reasons.filter((x) => x.startsWith('story_word_') || x.startsWith('english_outside_island'))).toEqual([])
+    expect(gate(g, { storyWords: ['meerkat'] }).reasons).toContain('english_outside_island:legs')
     expect(gate(g).reasons).toContain('english_outside_island:legs')
   })
   it('allows island 2·3 words and skips island 4+', () => {

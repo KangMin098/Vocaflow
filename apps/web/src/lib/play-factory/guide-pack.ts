@@ -208,25 +208,27 @@ export interface ReadinessVariants { parentEn: boolean; parentKo: boolean; pip: 
 export interface Readiness { ok: boolean; missing: string[]; variants: ReadinessVariants; warnings?: string[] }
 export interface ReadinessOpts {
   pageCount?: number
-  /** 그 책 쪽 글(library_books.illustrations[].alt). 섬 1~3 영어 검사에서 이야기 낱말로 임시 허용(경고)한다. */
+  /** 그 책 쪽 글(library_books.illustrations[].alt). 섬 1~3 영어 검사에서 책 낱말인지 가른다. */
   bookWords?: readonly string[]
+  /** 이야기 낱말 관문(PLAY_STORYWEAVER_STEM_DESIGN §3.3)을 통과한 낱말 — dictionary_kid_core 의 낱말. */
+  storyWords?: readonly string[]
 }
 
 /**
- * 섬 1~3 영어(loop.question_en + 세 순간 en)의 섬 낱말 검사.
- * 이야기 낱말 관문이 생기기 전 임시 규칙: 책 쪽 글에 나오는 낱말은 경고 `story_word_unverified:<w>`,
- * 책에도 없는 낱말은 막음 `english_outside_island:<w>`. 섬 4 이상은 늘 빈 결과.
+ * 섬 1~3 영어(loop.question_en + 세 순간 en)의 섬 낱말 검사 — 이야기 낱말 관문 기준(§3.3).
+ * 관문(사전·아이 적합·소리·장면 그림)을 통과한 이야기 낱말은 허용, 책 쪽 글에 나오지만 관문 전인 낱말은
+ * 막음 `story_word_ungated:<w>`, 책에도 없는 낱말은 막음 `english_outside_island:<w>`. 섬 4 이상은 늘 빈 결과.
+ * (2026-12-15 W5: 이전 임시 규칙 「책 쪽 글 낱말 = 경고 story_word_unverified」를 대체.)
  */
-export function islandEnglishCheck(g: PlayGuidePack, bookWords: readonly string[] = []): { blocking: string[]; warnings: string[] } {
+export function islandEnglishCheck(g: PlayGuidePack, bookWords: readonly string[] = [], storyWords: readonly string[] = []): { blocking: string[]; warnings: string[] } {
   const blocking: string[] = []
-  const warnings: string[] = []
   const lines = [g.loop?.question_en, g.misconception?.childEn, g.question?.promptEn, ...MOMENTS.map((k) => g.moments?.[k]?.en)].filter(nonEmpty)
-  const outside = [...new Set(lines.flatMap((l) => englishOutsideIsland(l, g.island)))]
+  const outside = [...new Set(lines.flatMap((l) => englishOutsideIsland(l, g.island, storyWords)))]
   for (const w of outside) {
-    if (englishOutsideIsland(w, g.island, bookWords).length === 0) warnings.push(`story_word_unverified:${w}`)
+    if (englishOutsideIsland(w, g.island, bookWords).length === 0) blocking.push(`story_word_ungated:${w}`)
     else blocking.push(`english_outside_island:${w}`)
   }
-  return { blocking, warnings }
+  return { blocking, warnings: [] }
 }
 
 const STOP = new Set(['a', 'an', 'the', 'is', 'are', 'do', 'does', 'you', 'which', 'what', 'where', 'who', 'how', 'many', 'and', 'or', 'here', 'there', 'it', 'this', 'that', 'i', 'can', 'see', 'one', 'two', 'three'])
@@ -330,7 +332,7 @@ export function guideReadiness(guide: PlayGuidePack | undefined, opts: Readiness
   variants.pip = full && all.every((x) => nonEmpty(x.pipKo)) && !!(v.pipOpen && v.pipPoint && v.pipLink)
   variants.later = full && all.every((x) => nonEmpty(x.laterLineKo))
   for (const [k, ok] of Object.entries(variants)) if (!ok) missing.push(`variant.${k}`)
-  const isl = islandEnglishCheck(guide, opts.bookWords)
+  const isl = islandEnglishCheck(guide, opts.bookWords, opts.storyWords)
   missing.push(...isl.blocking)
   return { ok: missing.length === 0, missing: [...new Set(missing)], variants, warnings: isl.warnings }
 }
@@ -367,6 +369,7 @@ export interface GateInput {
   wordsOk: boolean // 새 낱말 관문
   inCSample?: boolean // C 등급 표본에 든 책
   bookWords?: readonly string[] // 책 쪽 글(illustrations[].alt) — 섬 1~3 영어 검사
+  storyWords?: readonly string[] // 이야기 낱말 관문 통과 낱말
 }
 export interface GateResult { ok: boolean; reasons: string[]; warnings?: string[] }
 
@@ -413,9 +416,9 @@ export function guidePublishGate(input: GateInput): GateResult {
   // 제작자 기록·쪽 수가 없으면 계정 분리·근거 쪽 범위를 잴 수 없다(독립 검토 V1-2·V1-3).
   if (g.grade !== 'C' && !g.producer) reasons.push('producer')
   if (g.grade !== 'C' && !(typeof input.pageCount === 'number' && input.pageCount > 0)) reasons.push('page_count_unknown')
-  const rd = guideReadiness(g, { pageCount: input.pageCount, bookWords: input.bookWords })
+  const rd = guideReadiness(g, { pageCount: input.pageCount, bookWords: input.bookWords, storyWords: input.storyWords })
   // 섬 낱말 밖 영어는 ready. 없이 그대로 싣는다(english_outside_island:<낱말>).
-  reasons.push(...rd.missing.map((m) => (m.startsWith('english_outside_island:') ? m : `ready.${m}`)))
+  reasons.push(...rd.missing.map((m) => (m.startsWith('english_outside_island:') || m.startsWith('story_word_ungated:') ? m : `ready.${m}`)))
   const banned = guideTexts(g).flatMap(bannedPhrases)
   if (banned.length) reasons.push('banned_phrase')
   // 안전은 등급과 무관하다(C 도 잇기 재료를 보여 줄 수 있다).

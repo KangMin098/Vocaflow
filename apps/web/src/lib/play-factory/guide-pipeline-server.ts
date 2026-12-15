@@ -41,8 +41,16 @@ export async function loadGuidePipelineInput(client: SupabaseClient = createAdmi
     if (ill.error || !ill.data) throw new Error('책 쪽 글을 읽지 못했습니다.')
     for (const r of ill.data) alt.set(String(r.id), Array.isArray(r.illustrations) ? (r.illustrations as { alt?: unknown }[]).map((i) => (typeof i?.alt === 'string' ? i.alt : '')).filter(Boolean) : [])
   }
+  // 이야기 낱말 관문 통과 낱말(dictionary_kid_core) — 섬 1~3 영어 검사(W5). 못 읽으면 빈 목록(더 엄격하게 막힌다).
+  const tokens = [...new Set([...alt.values()].flat().flatMap((t) => t.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? []))]
+  const gated = new Set<string>()
+  for (let i = 0; i < tokens.length; i += 500) {
+    const r = (await (client.from('dictionary_kid_core').select('word').in('word', tokens.slice(i, i + 500)) as unknown as Promise<Rows>))
+    if (!r.error) for (const x of r.data ?? []) gated.add(String(x.word))
+  }
+  const storyWordsOf = (id: string) => [...new Set((alt.get(id) ?? []).flatMap((t) => t.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? []).filter((w) => gated.has(w)))]
   return books.map((b) => ({
-    book: { id: b.id, title: b.title, status: b.status, license: license.get(b.id) ?? null, ageBand: b.ageBand, vLevel: b.vLevel, verdict: b.review.verdict, blocker: b.review.blocker, pageCount: b.pageCount, edition: b.edition, loop: loop.get(b.id) ?? null, bookWords: alt.get(b.id) },
+    book: { id: b.id, title: b.title, status: b.status, license: license.get(b.id) ?? null, ageBand: b.ageBand, vLevel: b.vLevel, verdict: b.review.verdict, blocker: b.review.blocker, pageCount: b.pageCount, edition: b.edition, loop: loop.get(b.id) ?? null, bookWords: alt.get(b.id), storyWords: storyWordsOf(b.id) },
     bundle: bundle.get(b.id) ?? null,
   }))
 }
