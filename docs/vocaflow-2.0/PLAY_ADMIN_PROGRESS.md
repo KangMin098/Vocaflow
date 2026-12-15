@@ -216,3 +216,25 @@
 - 결함: `guideGateFor`(검수 대기·승인·관문 상태)와 편집기 `guideReadiness` 가 `storyWords` 를 넘기지 않아, 관문 통과 낱말(coconut)의 굴절형 `coconuts` 도 `story_word_ungated` 로 막혔다. `book-shelf-server.ts` 에 `loadStoryWords`(굴절 원형으로 dictionary_kid_core 조회) 추가 → `guideGateFor`·`loadBundleBook`(→ GuideEditor `storyWords`)이 같은 값을 쓴다. 회귀 `story-words-server.test.ts`.
 - 97ed006c(Ammachi's Amazing Machines): devReleaseGate 통과 → `release:'dev'` (d5b6fd72→e54cd7a2).
 - f153a9cc(The Mango Tree): words `dog`→`garden`(2쪽 「in her garden」, 꾸러미 낱말 검사 통과). 재검수 AI 기록 english·fact(codex-cli) · tone_safety(claude 서브에이전트) 승인, devReleaseGate 통과 · release dev 유지 (38046648→fac92447). 안내 영어 변화 없음 → 소리 생성 없음.
+
+## 차례 4 후속 — 꾸러미 낱말 규칙·쓰임 탭 책 사다리·다리 기준 보정·원형 재측정 (2026-12-16)
+
+- **꾸러미 낱말 규칙**: `checkBookBundle` 의 `words` 검사가 Play 범위(CONTENT_WORDS · 사전 V1 이하 kid_safe) 밖이라도 **이야기 낱말 관문 통과(dictionary_kid_core) 책 낱말**이면 받는다(굴절 -s/-es/-ies 는 `guide-words` `stems`, mangoes ↔ mango). `bundleContext` 가 `loadStoryWords` 로 넘긴다. 여는 장면·대화 카드·책에 있어야 한다는 조건은 그대로.
+- **원형 묶기**: `book-ladder.ts` `lemmatize` — 불규칙 표(ran→run, went→go, children→child 등) + -ies/-es/-s · -ied/-ed · -ing 를 걷은 꼴이 사전·본문 낱말(또는 불규칙 원형)에 있을 때만 묶는다. -er/-est 는 걷지 않는다(mother→moth 방지), morning·evening·thing 등은 그대로.
+- **W1 재측정**(`node --tls-max-v1.2 scripts/play/ladder/word-curve.mjs`, 읽기 전용, 같은 241권). 낱말 6,548 → 원형 **4,940**(−24.6%).
+
+| 낱말 | 시작 낱말 | 낱말 수 | 누적 새 낱말 10·25·50·100·150·200·241권 | 책별 새 낱말 중앙값(p25–p75, p90, 최대) | ≤8 | ≤12 | 첫 「8 넘음」 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 철자형 | 없음 | 6,548 | 95 · 287 · 666 · 1,459 · 2,381 · 3,711 · 6,548 | 18 (16–28, 57, 146) | 5 | 14 | 4번째 |
+| 철자형 | kid_core 355 | 6,231 | 63 · 220 · 528 · 1,256 · 2,113 · 3,414 · 6,231 | 17 (14–27, 57, 146) | 10 | 45 | 9번째 |
+| **원형** | 없음 | 4,940 | 91 · 260 · 573 · 1,171 · 1,848 · 2,870 · 4,940 | 14 (12–20, 41, 99) | 5 | 74 | 4번째 |
+| **원형** | kid_core 355 | 4,608 | 55 · 180 · 418 · 945 · 1,566 · 2,560 · 4,608 | 12 (10–19, 41, 99) | 22 | 125 | 13번째 |
+
+- 원형 기준 3권 이상 낱말 1,551개 = **31.4%**, 본문 출현의 **88.6%**. 한 권에만 나오는 원형 2,664개(53.9%). 사전 있음 3,921(79%) · kid_safe 760(15%). 3권 이상 1,551 중 사전 1,478(95%) · kid_safe 641(41%) · kid_core 276.
+- 출처별 원형 새 낱말 중앙값: african_storybook 20 · book_dash 26 · lets_read 29 · gdl 50 · storyweaver 66.
+- **정정**: 앞 W1 표의 사전 덮음(사전 2,801 · kid_safe 599)은 `shared_dictionary` 를 정렬 없이 쪽 나눠 읽어 행이 빠진 값이었다. 정렬(`order('word')`)로 다시 읽으면 철자형 6,548 중 사전 5,403(82.5%) · kid_safe 1,285(19.6%) · kid_core 575, 3권 이상 1,862 중 사전 1,743 · kid_safe 930. 누적·분포 값은 같다.
+- 판정 갱신: 원형으로 묶어도 8 이하 책은 kid_core 를 알 때 22권(9%) — 「8 넘으면 다리」는 여전히 91%를 표시한다. 12(하루 상한)는 원형·kid_core 기준 125권(52%)이 맞는다. 3권 기준은 그대로 맞다.
+
+- **다리 기준 보정(bridge_needed)**: 새 낱말 중 8개까지는 가르치는 낱말(미리 만나기), 나머지는 문맥 노출. 원형·kid_core 기준 책별 문맥 낱말 수 p50 4 · p75 11 · p90 33 · 0인 책 22, 본문 대비 비율 p50 2.7% · p75 4.4% · p90 6.9% · 최대 15.9%(본문 낱말 중앙값 177). → **문맥 비율 > 5%면 다리 필요**(45권, 18.7%), 본문 길이를 모르면 문맥 낱말 > 11(p75). 옛 기준(새 낱말 > 8)은 원형 219권(91%) · 철자형 231권(96%). `USAGE_DEFAULTS.contextMaxPct`·`contextMaxCount`, `usage-draft.ts` `bridgeNeeded`. 5%는 「모르는 낱말 5% 이하면 문맥으로 읽힌다」는 95% 덮음 기준과도 맞는다 — 실제 이해는 학습자 확인 전이다.
+- **쓰임 탭 책 사다리**: `/admin/play/curation?tab=usage` 초안의 새 낱말 수를 책 사다리로 자동 채움 — 같은 단계의 입고 책(쪽 글 있음)을 원형 사다리로 세우고, 아는 낱말 = 섬 1~3 낱말 + dictionary_kid_core. 입력 칸은 덮어쓰기용으로 남김. 본문 낱말 수가 다리 비율 분모(`basis.tokens`). 입고 안 된 책은 「책 사다리 없음」. 도움말 같은 커밋.
+- 남음: 사다리는 StoryWeaver 카탈로그 중 입고된 책만 센다(카탈로그 대부분은 쪽 글 없음). 원형 규칙은 사전 품사 없이 철자 규칙이라 left(왼쪽)·saw(톱) 같은 명사도 동사 원형으로 묶는다.

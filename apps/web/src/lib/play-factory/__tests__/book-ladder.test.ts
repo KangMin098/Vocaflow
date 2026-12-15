@@ -1,9 +1,22 @@
 // apps/web/src/lib/play-factory/__tests__/book-ladder.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { buildBookLadder, tokenizeText } from '../book-ladder'
+import { buildBookLadder, lemmatize, tokenizeText } from '../book-ladder'
 
 const book = (id: string, text: string) => ({ id, tokens: tokenizeText(text) })
+
+describe('lemmatize', () => {
+  const vocab = new Set(['run', 'jump', 'stop', 'hop', 'baby', 'box', 'like', 'cry', 'make', 'bus', 'moth', 'flow', 'for', 'eve', 'mango', 'giraffe'])
+  const is = (w: string) => vocab.has(w)
+  it('groups irregular and regular inflections onto a known base', () => {
+    expect(['run', 'runs', 'ran', 'running'].map((w) => lemmatize(w, is))).toEqual(['run', 'run', 'run', 'run'])
+    expect(['jumped', 'stopped', 'hopping', 'babies', 'boxes', 'liked', 'cried', 'making', 'mangoes', 'giraffes'].map((w) => lemmatize(w, is))).toEqual(['jump', 'stop', 'hop', 'baby', 'box', 'like', 'cry', 'make', 'mango', 'giraffe'])
+    expect(['was', 'children', 'feet', 'went'].map((w) => lemmatize(w, is))).toEqual(['be', 'child', 'foot', 'go'])
+  })
+  it('leaves words alone when the base is unknown or would change meaning', () => {
+    expect(['mother', 'flower', 'forest', 'evening', 'bus', 'zebras'].map((w) => lemmatize(w, is))).toEqual(['mother', 'flower', 'forest', 'evening', 'bus', 'zebras'])
+  })
+})
 
 describe('tokenizeText', () => {
   it('소문자·소유격 제거·곡선 따옴표', () => {

@@ -3,12 +3,15 @@
 // 차례 4 W1 낱말 곡선(읽기 전용). 본문(illustrations[].alt)이 있는 그림책 전체를
 // 책 사다리(lib/play-factory/book-ladder.ts) 탐욕 순서로 세워 누적 낱말·책별 새 낱말 분포·
 // 3권 이상 낱말 비율·사전/kid_safe/dictionary_kid_core 덮음을 출력한다. DB 에 쓰지 않는다.
+// 원형 묶기(--lemma 기본 함께 출력): book-ladder.ts lemmatize — 불규칙 표 + -s/-es/-ies/-ed/-ing 를 걷은 꼴이
+// 사전(shared_dictionary) 또는 본문 낱말에 있을 때만 묶는다(run/runs/ran → run).
+// 다리 판정 보정용으로 책별 「문맥 노출 낱말」 = 새 낱말 − 미리 만나기 8 의 분포와 본문 대비 비율도 낸다.
 // 실행: node --tls-max-v1.2 scripts/play/ladder/word-curve.mjs [--out <json>]
 
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { buildBookLadder, tokenizeText } from '../../../apps/web/src/lib/play-factory/book-ladder.ts'
+import { BOOK_LADDER_DEFAULTS, buildBookLadder, lemmatize, tokenizeText } from '../../../apps/web/src/lib/play-factory/book-ladder.ts'
 
 function loadEnv() {
   const f = path.resolve('apps/web/.env.local')
@@ -53,7 +56,7 @@ for (const r of rows) {
   books.push({ id: r.id, title: r.title, source: r.source, status: r.status, tokens })
 }
 
-const dict = await pageAll(() => db.from('shared_dictionary').select('word,kid_safe,archived'))
+const dict = await pageAll(() => db.from('shared_dictionary').select('word,kid_safe,archived').order('word'))
 const dictMap = new Map()
 for (const d of dict) if (!d.archived) dictMap.set(String(d.word).toLowerCase(), d.kid_safe === true)
 const kidCore = new Set((await pageAll(() => db.from('dictionary_kid_core').select('word'))).map((r) => String(r.word).toLowerCase()))
@@ -96,6 +99,14 @@ function summarize(label, set, known) {
     firstBookNew: news[0],
     booksLe8: news.filter((n) => n <= 8).length,
     booksLe12: news.filter((n) => n <= 12).length,
+    context: (() => {
+      // 미리 만나기(8) 뒤 문맥으로만 만나는 새 낱말 — 수와 본문 낱말 대비 비율(%)
+      const byId = new Map(set.map((b) => [b.id, b.tokens.length]))
+      const ctx = r.steps.map((s) => Math.max(0, s.newWords.length - BOOK_LADDER_DEFAULTS.maxNewWords))
+      const dens = r.steps.map((s) => (100 * Math.max(0, s.newWords.length - BOOK_LADDER_DEFAULTS.maxNewWords)) / Math.max(1, byId.get(s.id)))
+      const q = (a) => ({ p50: quant(a, 0.5), p75: quant(a, 0.75), p90: quant(a, 0.9), max: Math.max(...a) })
+      return { count: q(ctx), zero: ctx.filter((n) => n === 0).length, over5pct: dens.filter((d) => d > 5).length, over12: ctx.filter((n) => n > 12).length, densityPct: Object.fromEntries(Object.entries(q(dens)).map(([k, v]) => [k, Math.round(v * 10) / 10])), tokens: q(set.map((b) => b.tokens.length)) }
+    })(),
     firstOver8At: r.steps.findIndex((s) => s.needsBridge) + 1,
     singleBookWords: r.singleBookWords.length,
     ge3Words: ge3.length,
@@ -110,6 +121,14 @@ function summarize(label, set, known) {
   }
 }
 
+// 원형 묶기 — 사전 낱말·본문 낱말을 원형 후보의 인정 집합으로 쓴다.
+const corpus = new Set(books.flatMap((b) => b.tokens))
+const isWord = (w) => dictMap.has(w) || corpus.has(w)
+const lemmaCache = new Map()
+const lem = (w) => { let x = lemmaCache.get(w); if (x === undefined) { x = lemmatize(w, isWord); lemmaCache.set(w, x) } return x }
+const lemmaBooks = books.map((b) => ({ ...b, tokens: b.tokens.map(lem) }))
+const kidCoreLemma = new Set([...kidCore].map(lem))
+
 const bySource = {}
 for (const b of books) (bySource[b.source] ??= []).push(b)
 const out = {
@@ -117,6 +136,13 @@ const out = {
   dictionaryKidCoreRows: kidCore.size,
   all: summarize('all', books),
   allKnownKidCore: kidCore.size ? summarize('all+kidCore', books, kidCore) : null,
+  lemma: {
+    surfaceVocab: corpus.size,
+    lemmaVocab: new Set(lemmaBooks.flatMap((b) => b.tokens)).size,
+    all: summarize('lemma', lemmaBooks),
+    allKnownKidCore: kidCore.size ? summarize('lemma+kidCore', lemmaBooks, kidCoreLemma) : null,
+    sources: Object.fromEntries(Object.entries(Object.groupBy(lemmaBooks, (b) => b.source)).map(([s, set]) => [s, summarize(s, set)])),
+  },
   sources: Object.fromEntries(Object.entries(bySource).map(([s, set]) => [s, summarize(s, set)])),
 }
 const json = JSON.stringify(out, null, 2)
