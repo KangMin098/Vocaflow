@@ -1,0 +1,96 @@
+// apps/web/src/lib/play-factory/dev-release.ts
+/**
+ * 개발 발행(PLAY_ADMIN_MASTER_DESIGN §4) — 운영 관문(guidePublishGate)은 그대로 두고,
+ * 개발 환경에서만 읽히는 `release: 'dev'` 표시를 판정한다. 순수 함수.
+ *
+ * 개발 발행 = AI 쪽 주석 확정 + AI 역할 검수(영어·사실·말투안전, 서로 다른 AI) + 소리 완비
+ *           + 운영 관문의 나머지 조건 전부.
+ * 우회하는 것은 아래 HUMAN_ONLY_CHECKS 로 열거한 사람 전용 조건뿐이다 — AI 기록을 그 자리에
+ * 「사람 자리」로 올려 운영 관문을 그대로 다시 돌린다(정답↔주석 대조·계정 분리·안전·금지 문구 등은 그대로 검사).
+ *
+ * 저장: DB 스키마를 바꾸지 않는다. 표시는 꾸러미 elements JSON 의 `release` 키(더하기만).
+ * 없으면 'prod' 로 읽는다(기존 승인 꾸러미 = 운영). 질의 필터가 필요해지면 SQL 열이 더 낫다(만들지 않음).
+ */
+import { guidePublishGate, type GateInput, type GateResult, type GuideReview, type PlayGuidePack, type ReviewRole } from './guide-pack'
+
+export type PlayRelease = 'dev' | 'prod'
+export type ReleaseEnv = 'development' | 'test' | 'production'
+
+/** 운영 관문에서 개발 발행이 AI 기록으로 대신하는 사람 전용 조건(이것만 우회한다). */
+export const HUMAN_ONLY_CHECKS = [
+  'page_notes.human_confirmed', // checkAnswerAgainstNotes: confirmed_kind === 'ai_review' 거부
+  'review.human_kind', // currentApprovals: reviewer_kind === 'ai_review' 제외
+] as const
+
+export const DEV_AI_ROLES: readonly ReviewRole[] = ['english', 'fact', 'tone_safety']
+
+/** elements.release 읽기 — 없거나 모르는 값은 'prod'. */
+export function bundleRelease(elements: unknown): PlayRelease {
+  const r = elements && typeof elements === 'object' ? (elements as { release?: unknown }).release : undefined
+  return r === 'dev' ? 'dev' : 'prod'
+}
+
+/** 'dev' 꾸러미는 개발 환경에서만 읽힌다. 'prod' 는 어디서나. */
+export function isReadableRelease(release: PlayRelease, env: ReleaseEnv): boolean {
+  return release === 'prod' || env === 'development'
+}
+
+/** NODE_ENV 값 → ReleaseEnv. development 일 때만 개발, 모르는 값은 production. */
+export function currentReleaseEnv(nodeEnv: string | undefined): ReleaseEnv {
+  return nodeEnv === 'development' ? 'development' : nodeEnv === 'test' ? 'test' : 'production'
+}
+
+/** process.env 얇은 감싸개 — 서버 읽기 경로에서만 부른다. */
+export function releaseEnvFromProcess(): ReleaseEnv {
+  return currentReleaseEnv(process.env.NODE_ENV)
+}
+
+export interface DevReleaseInput extends GateInput {
+  requiredClipIds: readonly string[]
+  availableClipIds: readonly string[]
+}
+
+/** 현재 revision 의 승인된 AI 검수. */
+function aiApprovals(g: PlayGuidePack, revision: number): GuideReview[] {
+  return (g.reviews ?? []).filter((r) => r.reviewer_kind === 'ai_review' && r.decision === 'approved' && r.revision === revision)
+}
+
+/** 개발 발행 판정 — 운영 관문 + 사람 전용 조건만 AI 로 대신. */
+export function devReleaseGate(input: DevReleaseInput): GateResult {
+  const g = input.guide
+  if (!g) return { ok: false, reasons: ['guide'] }
+  const reasons: string[] = []
+
+  // AI 역할 검수 — 세 역할 모두, 서로 다른 AI, 모델 기록.
+  const ai = aiApprovals(g, input.revision)
+  const byRole = new Map<ReviewRole, GuideReview>()
+  for (const role of DEV_AI_ROLES) {
+    const r = ai.find((x) => x.role === role)
+    if (!r) reasons.push(`dev.ai_review.${role}`)
+    else {
+      byRole.set(role, r)
+      if (!r.ai_model) reasons.push(`dev.ai_model.${role}`)
+    }
+  }
+  const actors = [...byRole.values()].map((r) => r.actor)
+  if (new Set(actors).size !== actors.length) reasons.push('dev.ai_review.same_actor')
+
+  // AI 쪽 주석 확정(주석이 있는 꾸러미) — 없으면 운영 관문이 page_notes.* 로 잡는다.
+  const notes = g.page_notes
+  if (notes && !(notes.confirmed_kind === 'ai_review' && notes.confirmed_by && notes.confirmed_at)) reasons.push('dev.page_notes.ai_unconfirmed')
+
+  // 소리 완비.
+  const have = new Set(input.availableClipIds)
+  const missingClips = input.requiredClipIds.filter((id) => !have.has(id))
+  if (missingClips.length) reasons.push(...missingClips.map((id) => `dev.audio.${id}`))
+
+  // 운영 관문 — 사람 전용 조건만 AI 기록으로 대신(HUMAN_ONLY_CHECKS). 사람 검수는 지운다(개발 발행은 AI 근거로만).
+  const promoted: PlayGuidePack = {
+    ...g,
+    page_notes: notes && notes.confirmed_kind === 'ai_review' ? { ...notes, confirmed_kind: 'human' } : notes,
+    reviews: [...byRole.values()].map((r) => ({ ...r, reviewer_kind: 'human' as const })),
+  }
+  const prod = guidePublishGate({ ...input, guide: promoted })
+  reasons.push(...prod.reasons)
+  return { ok: reasons.length === 0, reasons: [...new Set(reasons)], warnings: prod.warnings }
+}
