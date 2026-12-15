@@ -217,12 +217,16 @@ export function CompletionState({
             <RefreshCw size={14} strokeWidth={2} aria-hidden="true" />
             <span>다시 학습</span>
           </button>
+          {/* 추천 카드가 있으면 그것이 유일한 1차 행동 — 돌아가기는 보조 무게로 내린다(구성 위계). */}
           <Link
             href={backHref}
-            className="inline-flex items-center gap-2 rounded-[var(--r-md)] px-6 py-3 font-display text-[14px] font-[700] text-[var(--on-p)] no-underline shadow-[0_4px_12px_color-mix(in_srgb,var(--p)_25%,transparent)] transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_color-mix(in_srgb,var(--p)_35%,transparent)]"
-            style={{
-              background: 'linear-gradient(135deg, var(--p) 0%, var(--p-dark) 100%)',
-            }}
+            data-emphasis={recommendation ? 'secondary' : 'primary'}
+            className={
+              recommendation
+                ? 'inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-6 py-3 font-display text-[14px] font-[700] text-[var(--t1)] no-underline transition-all duration-[var(--dur-normal)] hover:border-[var(--p)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]'
+                : 'inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-6 py-3 font-display text-[14px] font-[700] text-[var(--on-p)] no-underline shadow-[0_4px_12px_color-mix(in_srgb,var(--p)_25%,transparent)] transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_color-mix(in_srgb,var(--p)_35%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2'
+            }
+            style={recommendation ? undefined : { background: 'linear-gradient(135deg, var(--p) 0%, var(--p-dark) 100%)' }}
           >
             <span>Workspace 돌아가기</span>
             <span aria-hidden="true">→</span>
