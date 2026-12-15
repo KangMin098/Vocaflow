@@ -51,7 +51,7 @@ import { resolveMissedRetrySource } from '@/lib/dictation/retry-missed'
 import { GameIdentityNotice } from '@/components/game/GameIdentityNotice'
 import { ILLO_04_DICTATION_CHOOSE } from '@/components/illustrations/generated/illo-04-dictation-choose'
 
-const DICTATION_ACCENT = '#0EA5E9'
+const DICTATION_ACCENT = 'var(--p)' // 토큰 밖 하늘색(#0EA5E9) 대신 앱 주색 — 2026-12-15 색감 정합
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2'
 
@@ -589,7 +589,7 @@ export function DictationSetupClient() {
         onClick={start}
         disabled={starting}
         className={`group flex items-center justify-center gap-2 rounded-[var(--r-lg)] py-4 font-display text-[15px] font-[700] text-[var(--ti)] shadow-[var(--sh-md)] transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:shadow-[var(--sh-lg)] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS_RING}`}
-        style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+        style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
       >
         {starting ? (
           <>

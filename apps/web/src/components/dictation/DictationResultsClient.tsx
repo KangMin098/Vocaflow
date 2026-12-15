@@ -48,7 +48,7 @@ import type { WordResult } from '@/lib/dictation/types'
 import { dictationFrom, dictationRetryHref, missedWordLookupHref, withDictationFrom, type DictationRetrySource } from '@/lib/dictation/return'
 import { MISSED_RETRY_HREF, isMissedAttempt, missedRetryPayload, stashMissedRetry, type MissedRetryPayload } from '@/lib/dictation/retry-missed'
 
-const DICTATION_ACCENT = '#0EA5E9'
+const DICTATION_ACCENT = 'var(--p)' // 토큰 밖 하늘색(#0EA5E9) 대신 앱 주색 — 2026-12-15 색감 정합
 
 export function DictationResultsClient() {
   const router = useRouter()
@@ -296,7 +296,7 @@ export function DictationResultsClient() {
         <Link
           href="/dictate"
           className="inline-flex h-11 items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
         >
           받아쓰기로 돌아가기
           <ArrowRight size={14} />
@@ -325,7 +325,7 @@ export function DictationResultsClient() {
       {/* ─── Hero ─── */}
       <header
         className="relative overflow-hidden rounded-[var(--r-2xl)] p-7 text-[var(--ti)] shadow-[var(--sh-md)]"
-        style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+        style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
       >
         <div className="flex flex-col items-center text-center">
           <span className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--ti)_15%,transparent)]">
@@ -975,7 +975,7 @@ export function DictationResultActions({
         <Link
           href="/dashboard"
           className="flex items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
         >
           <BarChart3 size={14} />
           통계

@@ -53,7 +53,7 @@ import { GameIdentityNotice } from '@/components/game/GameIdentityNotice'
 import { HINT_STAGES, type HintLevel } from '@/lib/dictation/hint'
 import type { WordResult } from '@/lib/dictation/types'
 
-const DICTATION_ACCENT = '#0EA5E9'
+const DICTATION_ACCENT = 'var(--p)' // 토큰 밖 하늘색(#0EA5E9) 대신 앱 주색 — 2026-12-15 색감 정합
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2'
@@ -360,7 +360,7 @@ export function DictationSessionClient() {
           type="button"
           onClick={() => router.replace(withDictationFrom(`/dictate/results?sessionId=${sessionId}`, from))}
           className={`inline-flex h-11 items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 ${FOCUS_RING}`}
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
         >
           결과 보기
           <ArrowRight size={14} />
@@ -410,7 +410,7 @@ export function DictationSessionClient() {
             disabled={restoring}
             aria-busy={restoring}
             className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 ${FOCUS_RING}`}
-            style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+            style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
           >
             <RotateCw size={14} aria-hidden className={restoring ? 'animate-spin motion-reduce:animate-none' : undefined} />
             {restoring ? '다시 불러오는 중…' : '같은 받아쓰기 다시 불러오기'}
@@ -447,7 +447,7 @@ export function DictationSessionClient() {
           type="button"
           onClick={() => router.push('/dictate')}
           className={`inline-flex h-11 items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 ${FOCUS_RING}`}
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
         >
           받아쓰기로 돌아가기
           <ArrowRight size={14} />
@@ -488,7 +488,7 @@ export function DictationSessionClient() {
                 if (usable()) retryFinish()
               }}
               className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] ${FOCUS_RING}`}
-              style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+              style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
             >
               다시 저장하기
               <ArrowRight size={14} aria-hidden />
@@ -522,7 +522,7 @@ export function DictationSessionClient() {
             if (usable()) finishSaved()
           }}
           className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 ${FOCUS_RING}`}
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
         >
           저장된 답으로 결과 보기
           <ArrowRight size={14} aria-hidden />
@@ -581,7 +581,7 @@ export function DictationSessionClient() {
                   className="h-full rounded-full transition-[width] duration-300"
                   style={{
                     width: `${progress * 100}%`,
-                    background: `linear-gradient(90deg, ${DICTATION_ACCENT}, #1D4ED8)`,
+                    background: `linear-gradient(90deg, ${DICTATION_ACCENT}, var(--p-dark))`,
                   }}
                 />
               </div>
@@ -666,7 +666,7 @@ export function DictationSessionClient() {
               type="button"
               onClick={audio.isPlaying ? stopAudio : playAudio}
               className={`inline-flex h-14 w-14 items-center justify-center rounded-full text-[var(--ti)] shadow-[var(--sh-md)] transition-transform active:scale-95 ${FOCUS_RING}`}
-              style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+              style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
               aria-label={audio.isPlaying ? '정지' : '재생'}
             >
               {audio.isPlaying ? <Pause size={22} /> : <Play size={22} className="ml-1" />}
@@ -848,7 +848,7 @@ export function DictationSessionClient() {
                 onClick={handleSubmit}
                 disabled={userInput.trim().length === 0}
                 className={`flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-all hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS_RING}`}
-                style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+                style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
               >
                 제출
                 <ArrowRight size={14} />
@@ -1053,7 +1053,7 @@ function FeedbackSection({
           type="button"
           onClick={onNext}
           className={`flex flex-1 items-center justify-center gap-2 rounded-[var(--r-md)] py-2 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 ${FOCUS_RING}`}
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
         >
           {isLast ? '마치기' : '다음'}
           <ArrowRight size={14} />
