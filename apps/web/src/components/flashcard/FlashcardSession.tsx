@@ -424,7 +424,7 @@ function FlashcardSessionBody({
 
   return (
     <section
-      className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg2)] px-6 py-10"
+      className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg2)] px-6 py-10 lg:py-3"
       aria-label="플래시카드 학습"
     >
       <RecallPhase
@@ -449,9 +449,12 @@ function FlashcardSessionBody({
         />
       </div>
 
-      <FirstJudge visible={phase === 'flippable'} onJudge={submitFirstJudge} />
-
-      <SRSBar visible={phase === 'flipped'} srs={currentWord.srs} onJudge={handleSRSRating} />
+      {/* 첫 판정과 SRS 평가는 동시에 보이지 않는다 — 한 자리에 겹쳐 두어 숨은 쪽이 세로 공간을 먹지 않게 한다.
+          실측 2026-12-15 PC 1440×900: 숨은 첫 판정 줄(72px)까지 쌓여 평가 바가 첫 화면 아래(928px)로 밀렸다. */}
+      <div className="grid w-full max-w-[540px] items-start [&>*]:[grid-area:1/1]">
+        <FirstJudge visible={phase === 'flippable'} onJudge={submitFirstJudge} />
+        <SRSBar visible={phase === 'flipped'} srs={currentWord.srs} onJudge={handleSRSRating} />
+      </div>
 
       <HonestyHint visible={phase === 'flipped'} />
 

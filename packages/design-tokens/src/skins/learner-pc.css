@@ -322,6 +322,9 @@
   /* Both faces occupy one intrinsic grid cell: a long explanation determines a stable, unclipped height. */
   :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] { display: grid; height: auto; min-height: 380px; }
   :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] > [data-card-face] { position: relative; inset: auto; grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; }
+  /* 1440×900 실측(2026-12-15): 뒷면 631px 로 평가 바가 첫 화면 밖(940px). 면 여백·머리 간격을 줄여 한 화면에 넣는다. */
+  :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] > [data-card-face] { padding: 20px 28px; }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] > [data-card-face] > :first-child { margin-bottom: 12px; }
   :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] [data-card-meta] { opacity: 1; font-size: 12px; }
   :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] [data-card-instruction] { opacity: 1; font-size: 12px; }
   :root:has([data-learner-pc-color="tines"]) [data-card-illustration] { margin: 0 0 16px; border: 0; border-radius: 12px; background: var(--bg2); }

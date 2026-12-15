@@ -80,7 +80,7 @@ export function SRSBar({ visible, srs, onJudge }: SRSBarProps) {
   }, [visible])
   return (
     <div
-      className={`mt-6 grid w-full max-w-[540px] grid-cols-4 gap-2 transition-all duration-[var(--dur-slow)] ease-[var(--ease)] ${
+      className={`mt-6 lg:mt-3 grid w-full max-w-[540px] grid-cols-4 gap-2 transition-all duration-[var(--dur-slow)] ease-[var(--ease)] ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2.5 opacity-0'
       } `}
       aria-hidden={!visible}
@@ -96,7 +96,7 @@ export function SRSBar({ visible, srs, onJudge }: SRSBarProps) {
             key={rating}
             ref={i === 0 ? firstRef : undefined}
             onClick={() => onJudge(rating)}
-            className={`group/srs relative flex min-h-[88px] flex-col items-center gap-2 rounded-[var(--r-md)] border bg-[var(--bg)] px-2 py-4 pb-3 text-center transition-[background-color,border-color] duration-[var(--dur-fast)] ease-[var(--ease)] active:translate-y-[1px] ${styles.border} ${styles.hover} `}
+            className={`group/srs relative flex min-h-[88px] flex-col items-center gap-2 rounded-[var(--r-md)] border bg-[var(--bg)] px-2 py-4 pb-3 lg:min-h-[80px] lg:py-3 lg:pb-2 text-center transition-[background-color,border-color] duration-[var(--dur-fast)] ease-[var(--ease)] active:translate-y-[1px] ${styles.border} ${styles.hover} `}
             aria-label={`${label}, ${formatNextReview(rating, srs)}`}
           >
             <span
@@ -119,10 +119,6 @@ export function SRSBar({ visible, srs, onJudge }: SRSBarProps) {
             <span className="font-mono text-[10px] font-[500] text-[var(--t2)]">
               {formatNextReview(rating, srs)}
             </span>
-            {/* PC 키보드 학습자에게 숫자 단축키를 보여 준다(Anki·Quizlet 웹과 같은 안내) — 터치 폭에선 숨김 */}
-            <kbd aria-hidden className="hidden rounded border border-[var(--bd)] bg-[var(--bg2)] px-1.5 font-mono text-[10px] font-[700] text-[var(--t2)] lg:inline-block">
-              {keyHint}
-            </kbd>
           </button>
         )
       })}
