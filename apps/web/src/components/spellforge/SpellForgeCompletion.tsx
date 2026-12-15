@@ -15,6 +15,7 @@ import { useRecordGameScore } from '@/lib/scores/record-score'
 import { MissedWordRetype, missedRetypeScope, type MissedRetypeSession } from './MissedWordRetype'
 import { MissedMeaningRecall } from './MissedMeaningRecall'
 import { StreakBadge } from '@/components/learner/StreakBadge'
+import { VsPreviousLine } from '@/components/learner/VsPreviousLine'
 import { spellCompletionArt, spellCompletionHeadline } from '@/lib/spellforge/completion-headline'
 
 interface SpellForgeCompletionProps {
@@ -222,6 +223,7 @@ export function SpellForgeCompletion({
           <Stat value={`${minutes}m`} label="학습 시간" order={1} />
           <Stat value={`${accuracy}%`} label="정확도" order={2} />
         </div>
+        <VsPreviousLine module="spellforge" accuracy={totalWords > 0 ? accuracy : null} downHint={missedWords.length > 0 ? '틀린 낱말을 아래에서 한 번 더 써 보면 다음에 남아요' : undefined} className="-mt-4 mb-8" />
 
         {missedWords.length > 0 && (
           <section className="mb-8 text-left" aria-labelledby="sf-miss-h">
