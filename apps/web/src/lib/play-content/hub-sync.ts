@@ -24,8 +24,8 @@ export type HubState = Readonly<Record<string, string>>
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const NAME = /^everyen-play-[a-z0-9-]{1,40}$/
 const EXTRA = /^[a-z0-9-]{1,40}$/
-/** 기기마다 다른 것이 맞는 값: 마지막으로 연 탭 */
-const LOCAL_ONLY = new Set(['everyen-play-growth-tab'])
+/** 기기마다 다른 것이 맞는 값: 마지막으로 연 탭 · 이끎 보낼 함(이 기기가 못 보낸 기록 — 다른 기기로 옮기면 비운 뒤 되살아난다) */
+const LOCAL_ONLY = new Set(['everyen-play-growth-tab', 'everyen-play-guide-outbox'])
 export const HUB_STATE_MAX_CHARS = 90_000
 export const HUB_SYNC_META = (childId: string) => `everyen-play-sync-meta:${childId}`
 const MARK_NAME = 'everyen-play-sync-mark'

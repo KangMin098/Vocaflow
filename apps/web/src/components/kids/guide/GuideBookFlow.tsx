@@ -14,6 +14,7 @@ import { GuideBookReader } from './GuideBookReader'
 import { GuideCheck } from './GuideCheck'
 import { GuideCompare } from './GuideCompare'
 import { GuideLinkCard } from './GuideLinkCard'
+import { pushOutbox, type GuideOutboxItem } from '@/lib/play-content/guide-outbox'
 import type { GuideBook, PlayClip } from './guide-types'
 import './guide.css'
 import './guide-flow.css'
@@ -77,7 +78,9 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
   useEffect(() => { if (who.skip && who.lead) void inLine(() => actions.save(book.id, readAt.current, { lead: who.lead! })).catch(() => undefined) }, [actions, book.id, who]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const go = (from: GuideStep) => { acted.current = true; stop(); setStep(nextGuideStep(steps, from)) }
-  const save = (patch: Parameters<GuideFlowActions['save']>[2]) => { void inLine(() => actions.save(book.id, readAt.current, patch)).catch(() => undefined) }
+  // 못 보낸 기록은 기기 보낼 함에 차례대로 담는다(B5 오프라인) — 홈이 연결되면 같은 차례로 다시 보낸다.
+  const keep = (item: GuideOutboxItem) => { try { pushOutbox(localStorage, childId, item) } catch { /* 기기 저장 불가 */ } }
+  const save = (patch: Parameters<GuideFlowActions['save']>[2]) => { const at = readAt.current; void inLine(() => actions.save(book.id, at, patch)).catch(() => keep({ kind: 'save', bookId: book.id, readAt: at, patch })) }
   const handToPip = () => { setLead('pip'); save({ handedToPip: true, lead: 'pip' }) }
   const moment = step === 'open' ? guide.moments.open : step === 'check' ? guide.moments.point : step === 'link' ? guide.moments.link : null
   const openPage = book.pages[guide.openPage] ?? book.pages[0]
@@ -91,7 +94,11 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
     {step === 'read' && <GuideBookReader book={book} island={guide.island} play={play} stop={stop} startPage={page} onPage={setPage} onMode={mode => save({ readMode: mode })} onFinish={() => go('read')}
       playingAudio={playing ? activeSrc : null} position={position} />}
     {step === 'check' && !checked && <GuideCheck guide={guide} image={evidence.image} imageAlt={evidence.imageAlt} pages={book.pages.map(p => ({ image: p.image, imageAlt: p.imageAlt }))} lead={lead} play={play}
-      onFirstResponse={async (response, assisted) => { const result = await inLine(() => actions.check(book.id, readAt.current, response, assisted)); checkedRef.current = result.checked; return result }} onDone={() => setChecked(checkedRef.current || ' ')} />}
+      onFirstResponse={async (response, assisted) => {
+        const at = readAt.current
+        try { const result = await inLine(() => actions.check(book.id, at, response, assisted)); checkedRef.current = result.checked; return result }
+        catch { keep({ kind: 'check', bookId: book.id, readAt: at, response, assisted }); checkedRef.current = ''; return { correct: true, checked: '' } }
+      }} onDone={() => { if (checkedRef.current) setChecked(checkedRef.current); else go('check') /* 연결 없음: 판정은 나중에 — 나란히 보기를 건너뛴다 */ }} />}
     {step === 'check' && checked && <GuideCompare estimate={estimate} checked={checked.trim()} kind={guide.kind} island={guide.island} play={play} onSay={result => save({ sayOne: result })} onDone={() => go('check')} />}
     {step === 'end' && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" onClick={() => { save({ ended: true }); go('end') }}>다음</button></div>}
     {step === 'link' && <GuideLinkCard guide={guide} lead={lead} play={play} onClose={() => go('link')} />}
