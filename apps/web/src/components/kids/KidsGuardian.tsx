@@ -6,6 +6,7 @@ import { PlayGuardianNotifications } from './PlayGuardianNotifications'
 import { PlayGuardianMission } from './PlayMission'
 import { PlayGuardianExport } from './PlayGuardianExport'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
+import { SKILLS, type Skill } from '@/lib/play-content/growth'
 
 export type KidsB5Interaction = 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit'
 export interface KidsGuardianProps {
@@ -16,11 +17,20 @@ export interface KidsGuardianProps {
   onReload?: () => Promise<KidsRewardsState>
   onChange?: (state: KidsRewardsState) => void
   onInteraction?: (action: KidsB5Interaction) => void
+  /** 지난 7일 기능별 「스스로」 증가(나무와 같은 기준). 없으면 줄을 그리지 않는다. */
+  selfWeek?: Record<Skill, number> | null
 }
 
 function duration(seconds: number) {
   const value = Math.max(0, Math.floor(seconds))
   return value < 60 ? `${value}초` : `${Math.floor(value / 60)}분 ${value % 60}초`
+}
+const SKILL_NAME: Record<Skill, string> = { listen: '듣기', speak: '말하기', read: '읽기', write: '쓰기' }
+/** 지난 7일 「스스로」 변화 — 숫자가 늘어난 기능만, 없으면 「아직」으로 정직하게. */
+export function SelfWeekLine({ selfWeek }: { selfWeek?: Record<Skill, number> | null }) {
+  if (!selfWeek) return null
+  const grew = SKILLS.filter(skill => (selfWeek[skill] ?? 0) > 0)
+  return <p className="kids-guardian-selfweek break-keep" data-testid="guardian-self-week"><b>지난 7일 스스로 해낸 수</b> {grew.length ? grew.map(skill => `${SKILL_NAME[skill]} +${selfWeek[skill]}`).join(' · ') : '아직 늘어난 기능이 없어요'}</p>
 }
 function date(value: string) { return value.replace(/-/g, '.') }
 function WordList({ words, empty }: { words: string[]; empty: string }) {
@@ -29,7 +39,7 @@ function WordList({ words, empty }: { words: string[]; empty: string }) {
 
 /** Embedded after the guardian gate. Server receipts supply every report value. */
 export function KidsGuardian(props: KidsGuardianProps) { return <GuardianPanel key={props.profileId} {...props} /> }
-function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, onChange, onInteraction }: KidsGuardianProps) {
+function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, onChange, onInteraction, selfWeek }: KidsGuardianProps) {
   const [snapshot, setSnapshot] = useState(state)
   const [period, setPeriod] = useState<'today' | 'lastWeek'>('today')
   const [limit, setLimit] = useState<15 | 30 | 45 | null>(state?.available ? state.timeBudget.limitMinutes : null)
@@ -62,6 +72,7 @@ function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, on
   return <section className="kids-guardian" aria-label={`${profileName}의 학습 기록`} aria-busy={busy}>
     <header className="kids-guardian-heading"><span className="kids-guardian-symbol"><Ear aria-hidden="true" /></span><div><h3>{profileName}의 소리 발자국</h3><p>스스로 고른 낱말과 함께 만난 낱말</p></div></header>
     <PlayGuardianMission mission={snapshot.mission} />
+    <SelfWeekLine selfWeek={selfWeek} />
     <PlayGuardianNotifications feed={snapshot.notifications} refreshing={busy} onReload={onReload ? async () => {
       const next = await update('reload')
       if (!next?.notifications?.available) throw new Error('Unavailable notification receipt')

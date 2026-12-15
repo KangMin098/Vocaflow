@@ -8,7 +8,7 @@ import { loadKidsCourse } from './load-course'
 import { confirmationKey } from '@/lib/play-content/output-confirmations'
 import { createSupabaseOutputConfirmations } from './play-motto-db'
 import { receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
-import { computeGrowth, independentStair, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { computeGrowth, independentStair, independentWeekGain, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: ReceiptResponse | null; created_at: string }
@@ -208,5 +208,5 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
   // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
   // 읽지 못한 영수증이 있으면 알린다(없으면 필드 생략) — 기기 쪽 바닥값(useGrowthFloor)이 줄어든 수를 그대로 그리지 않는다.
   // 네 모습 계단 — 말하기는 보호자 「들었어요」(play_output_confirmations)로 확인된 활동만 오른다.
-  return { ...growth, stairs: independentStair(growthReceipts, confirmedActivityIds), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
+  return { ...growth, stairs: independentStair(growthReceipts, confirmedActivityIds), selfWeek: independentWeekGain(growthReceipts, confirmedActivityIds, now), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
 }

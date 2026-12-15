@@ -56,6 +56,8 @@ export interface PlayGrowth {
   degraded?: { missing: number }
   /** 네 모습 계단(PLAY_MOTTO §4·§7.2) — 「스스로」 근거로만 오른다. 서버 기록에서 왔을 때만 있다. */
   stairs?: Record<Skill, SkillStair>
+  /** 지난 7일 동안 기능마다 늘어난 「스스로」 수(계단과 같은 기준) — 보호자 리포트용. */
+  selfWeek?: Record<Skill, number>
 }
 export interface GrowthWeek { start: number; skills: Record<Skill, number>; listening: number | null }
 
@@ -434,4 +436,12 @@ export function independentStair(receipts: readonly GrowthReceipt[], confirmed?:
     result[skill] = { stair, ready: isReadyStair(skill, stair), measured: counts[skill] > 0, independentCount: counts[skill], nextNeed }
   }
   return result
+}
+
+/** 지난 7일(now 기준) 동안 늘어난 「스스로」 수 — 지금 수에서 7일 전까지의 기록만으로 센 수를 뺀다(같은 기준·같은 확인). */
+export function independentWeekGain(receipts: readonly GrowthReceipt[], confirmed: OutputConfirmations | undefined, now: Date): Record<Skill, number> {
+  const cut = now.getTime() - 7 * 24 * 60 * 60 * 1000
+  const nowStairs = independentStair(receipts, confirmed)
+  const before = independentStair(receipts.filter(receipt => receipt.at.getTime() <= cut), confirmed)
+  return Object.fromEntries(SKILLS.map(skill => [skill, Math.max(0, nowStairs[skill].independentCount - before[skill].independentCount)])) as Record<Skill, number>
 }
