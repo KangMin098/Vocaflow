@@ -119,6 +119,10 @@ export function SRSBar({ visible, srs, onJudge }: SRSBarProps) {
             <span className="font-mono text-[10px] font-[500] text-[var(--t2)]">
               {formatNextReview(rating, srs)}
             </span>
+            {/* PC 키보드 학습자에게 숫자 단축키를 보여 준다(Anki·Quizlet 웹과 같은 안내) — 터치 폭에선 숨김 */}
+            <kbd aria-hidden className="hidden rounded border border-[var(--bd)] bg-[var(--bg2)] px-1.5 font-mono text-[10px] font-[700] text-[var(--t2)] lg:inline-block">
+              {keyHint}
+            </kbd>
           </button>
         )
       })}
