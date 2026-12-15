@@ -1,6 +1,8 @@
 {
   "revision": "voice-g1",
   "provider": "Google Gemini TTS (AI Studio API)",
+  "model": "gemini-3.8-flash-tts",
+  "api": "interactions",
   "output": "apps/web/public/kids/media/voice-g1",
   "index": "apps/web/src/lib/play-content/voice-g1.json",
   "doc": "docs/vocaflow-2.0/PLAY_VOICE.md",
@@ -8,22 +10,22 @@
     "model": {
       "voice": "Sulafat",
       "why": "따뜻한 여성 원어 모델. 학습 낱말·문장·장면 낭독. 또렷함이 재미보다 먼저다.",
-      "prompt": "You are the warm, smiling narrator of a picture book for 7-year-olds. Read the English below in natural General American English, a little slower than normal, every consonant crisp and every word fully pronounced. Sound delighted, not exaggerated: no baby talk, no stretched vowels, no extra words. Text: \"{text}\""
+      "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk."
     },
     "quiz": {
       "voice": "Achird",
       "why": "듣기 확인 전용 친근한 남성 목소리. 학습 목소리와 달라야 소리 자체를 알아듣는지 확인된다(기존 계약: quiz 목소리는 학습 목소리와 다름).",
-      "prompt": "Say this single English word exactly once, clearly and kindly, in General American English, like a friendly game-show host asking a child to find it. Say only the word, nothing else: \"{text}\""
+      "style": "Friendly game-show host asking a child to find a word. General American English, clear and kind, said once."
     },
     "pip": {
       "voice": "Leda",
       "why": "주인공 핍(탐험가 아홀로틀). 밝고 젊은 목소리로 한국어 안내를 친구처럼. 유아 말투 금지(초등 게임형).",
-      "prompt": "너는 초등학생 친구들과 모험하는 밝고 장난기 많은 탐험가 캐릭터 핍이야. 아래 한국어 문장을 표준어로, 신나고 다정하게, 친구에게 말하듯 자연스럽게 읽어. 아기 말투나 과장된 연기는 하지 말고 문장 그대로만 말해: \"{text}\""
+      "style": "밝고 장난기 많은 초등학생 탐험가 친구. 표준어로 신나고 다정하게, 친구에게 말하듯 자연스럽게. 아기 말투나 과장된 연기 없이."
     },
     "cheer": {
       "voice": "Leda",
       "why": "핍의 영어 응원 한마디. 놀이 끝·최고 기록·연속 정답에서 짧게 터지는 재미 + 덤 영어 노출.",
-      "prompt": "You are Pip, a playful young explorer cheering for a 7-year-old friend who just did great in a game. Shout this short English cheer with big, bright, genuine excitement and a smile in your voice, General American English. Say only: \"{text}\""
+      "style": "Playful young explorer cheering a 7-year-old friend who just did great. Big, bright, genuine excitement with a smile; General American English."
     }
   },
   "sources": [

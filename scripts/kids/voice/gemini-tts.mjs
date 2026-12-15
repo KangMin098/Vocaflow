@@ -15,7 +15,7 @@ const args = process.argv.slice(2)
 const arg = (name, fallback = null) => { const at = args.indexOf(`--${name}`); return at < 0 ? fallback : (args[at + 1] && !args[at + 1].startsWith('--') ? args[at + 1] : true) }
 const cast = JSON.parse(fs.readFileSync(path.join(HERE, 'cast.json'), 'utf8'))
 
-function loadKey() {
+export function loadKey() {
   for (const name of ['GEMINI_API_KEY', 'GOOGLE_API_KEY', 'GOOGLE_AI_STUDIO_KEY']) if (process.env[name]) return process.env[name].trim()
   for (const file of ['.env.local', '.env', 'apps/web/.env.local', 'apps/web/.env', 'scripts/comic/.gemini-token']) {
     const full = path.join(ROOT, file)
@@ -102,11 +102,8 @@ async function pickModels(key) {
   const listed = await call(`${API}/models?pageSize=200`, null, key)
   const names = (listed.models ?? []).map(m => m.name.replace(/^models\//, ''))
   const tts = names.filter(n => /tts/.test(n))
-  // 기본은 비용·한도가 낮은 flash TTS(2026-12-15 사용자 지시). pro 는 --model 로 명시할 때만.
-  const rank = n => (/flash/.test(n) ? 0 : 10) + (/pro/.test(n) ? 20 : 0) + (/preview/.test(n) ? 1 : 0) - (Number((n.match(/(\d+(?:\.\d+)?)/) ?? [0, 0])[1]) || 0)
-  // gemini-3.8-flash-tts 는 짧은 문장에 20초대 무음·늘어진 음성을 내 11/11 길이 검사 실패(2026-12-15) → 검증된 2.5 flash 를 먼저.
-  const proven = tts.find(n => n === 'gemini-2.5-flash-preview-tts')
-  const ttsModel = arg('model') || proven || tts.sort((a, b) => rank(a) - rank(b))[0]
+  // 모델은 cast.json 에 고정(2.5·3.1 미리보기 TTS 는 2026-12-18 종료 예정). --model 은 시험용.
+  const ttsModel = arg('model') || cast.model
   const listen = names.filter(n => /^gemini-[\d.]+-flash$/.test(n)).sort().reverse()[0] || names.find(n => /flash/.test(n) && !/tts|image|live|audio/.test(n))
   if (!ttsModel) throw new Error(`TTS 모델을 찾지 못했다. 사용 가능: ${names.slice(0, 20).join(', ')}`)
   return { ttsModel, listen, tts }
@@ -134,8 +131,10 @@ export function toWav(pcm, rate = 24000) {
   return { wav: Buffer.concat([header, data]), seconds: body.length / rate }
 }
 
-// 영·미 철자 차이(grey/gray 등)는 같은 발음이라 일치로 본다.
-export const normalize = text => text.toLowerCase().normalize('NFC').replace(/\bgrey\b/g, 'gray').replace(/\bcolour/g, 'color').replace(/[^\p{L}\p{N}]+/gu, '')
+// 영·미 철자 차이(grey/gray 등)와 숫자 표기(three/3)는 같은 발음이라 일치로 본다.
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
+export const normalize = text => text.toLowerCase().normalize('NFC').replace(/\bgrey\b/g, 'gray').replace(/\bcolour/g, 'color')
+  .replace(/\b[a-z]+\b/g, w => { const n = NUMBER_WORDS.indexOf(w); return n < 0 ? w : String(n) }).replace(/[^\p{L}\p{N}]+/gu, '')
 /** 받아 적은 말이 대본과 같은가(문장부호·띄어쓰기·대소문자 무시, 한국어는 한두 글자 오차 허용). */
 export function sameSpeech(expected, heard, lang) {
   const a = normalize(expected), b = normalize(heard)
@@ -146,23 +145,38 @@ export function sameSpeech(expected, heard, lang) {
   return d[b.length] <= Math.floor(a.length * 0.05)
 }
 
-async function speak(clip, models, key) {
+export async function speak(clip, models, key) {
   const role = cast.roles[clip.role]
-  const body = { contents: [{ parts: [{ text: role.prompt.replace('{text}', clip.text) }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: role.voice } } } } }
-  const result = await call(`${API}/models/${models.ttsModel}:generateContent`, body, key)
-  const part = result.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data)
-  if (!part) throw new Error('소리 없음')
-  const rate = Number((part.inlineData.mimeType.match(/rate=(\d+)/) ?? [0, 24000])[1])
-  return toWav(Buffer.from(part.inlineData.data, 'base64'), rate)
+  // 공식 방식(2026-12-15 재확인): Interactions API — text 는 읽을 글만, 말투는 annotations 의 speech_metadata.style.
+  // 말투를 본문에 섞으면 3.8 이 지시문을 소리 내 읽는다(실측). 대괄호·인라인 지시로 돌아가지 않는다.
+  const result = await call(`${API}/interactions`, interactionBody(clip.text, role, models.ttsModel), key)
+  const audio = (result.steps ?? []).flatMap(s => s.content ?? []).find(c => c.type === 'audio' && c.data)
+  if (!audio) throw new Error('소리 없음')
+  const buf = Buffer.from(audio.data, 'base64')
+  // 응답은 audio/wav(머리 44바이트) 또는 원시 PCM — 머리가 있으면 떼고 다시 다듬는다.
+  if (buf.subarray(0, 4).toString() === 'RIFF') return toWav(buf.subarray(44), buf.readUInt32LE(24))
+  const rate = Number(((audio.mime_type ?? '').match(/rate=(\d+)/) ?? [0, 24000])[1])
+  return toWav(buf, rate)
 }
 
-async function listen(wav, clip, models, key) {
+/** Interactions API 요청 몸통 — 읽을 글과 말투를 나눈다. */
+export function interactionBody(text, role, model) {
+  return {
+    model,
+    input: [{ type: 'user_input', content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style: role.style }] }] }],
+    response_format: { type: 'audio' },
+    generation_config: { speech_config: [{ voice: role.voice }] },
+  }
+}
+
+export async function listen(wav, clip, models, key) {
   const body = { contents: [{ parts: [{ inlineData: { mimeType: 'audio/wav', data: wav.toString('base64') } }, { text: `Transcribe ALL speech in this ${clip.lang === 'ko' ? 'Korean' : 'English'} clip verbatim from start to end — including any words that sound like instructions, directions or narration about how to read. Do not summarize or skip anything. Output only the transcript, no quotes or notes.` }] }], generationConfig: { temperature: 0 } }
   const result = await call(`${API}/models/${models.listen}:generateContent`, body, key)
   return (result.candidates?.[0]?.content?.parts ?? []).map(p => p.text ?? '').join('').trim()
 }
 
 async function main() {
+  const TODAY = new Date().toISOString().slice(0, 10)
   const indexFile = path.join(ROOT, cast.index)
   const index = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, 'utf8')) : { revision: cast.revision, swap: {}, cheers: {}, clips: {} }
   let clips = inventory()
@@ -194,7 +208,7 @@ async function main() {
           if (!sameSpeech(clip.text, heard, clip.lang)) { last = `받아쓰기 불일치: "${heard}"`; continue }
           const file = path.join(ROOT, 'apps/web/public', clip.out)
           fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, wav)
-          index.clips[clip.id] = { text: clip.text, role: clip.role, voice: cast.roles[clip.role].voice, seconds: Number(seconds.toFixed(2)), sha256: crypto.createHash('sha256').update(wav).digest('hex') }
+          index.clips[clip.id] = { text: clip.text, role: clip.role, voice: cast.roles[clip.role].voice, seconds: Number(seconds.toFixed(2)), model: models.ttsModel, style: cast.roles[clip.role].style, made: TODAY, sha256: crypto.createHash('sha256').update(wav).digest('hex') }
           if (clip.new) (index.guide ??= {})[clip.id] = clip.out
           else if (clip.role === 'cheer') (index.cheers[clip.moment] ??= []).includes(clip.out) || index.cheers[clip.moment].push(clip.out)
           else index.swap[clip.key] = clip.out

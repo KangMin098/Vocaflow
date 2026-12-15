@@ -29,3 +29,19 @@ test('영·미 철자 차이는 같은 말로 본다', () => {
   assert.equal(sameSpeech('The grey cat is long.', 'The gray cat is long.'), true)
   assert.equal(sameSpeech('The grey cat is long.', 'The great cat is long.'), false)
 })
+
+test('3.8 요청은 읽을 글과 말투를 나눈다(지시문이 text 에 섞이지 않는다)', async () => {
+  const { interactionBody } = await import('../gemini-tts.mjs')
+  const b = interactionBody('Which cat is long?', { voice: 'Sulafat', style: 'warm narrator' }, 'gemini-3.8-flash-tts')
+  const part = b.input[0].content[0]
+  assert.equal(part.text, 'Which cat is long?')
+  assert.deepEqual(part.annotations, [{ type: 'speech_metadata', style: 'warm narrator' }])
+  assert.deepEqual(b.generation_config.speech_config, [{ voice: 'Sulafat' }])
+  assert.equal(b.model, 'gemini-3.8-flash-tts')
+})
+
+test('숫자 낱말과 숫자 표기는 같은 말로 본다', () => {
+  assert.equal(sameSpeech('One, two, three red apples!', '1 2 3 red apples'), true)
+  assert.equal(sameSpeech('One, two, three red apples!', '1 2 4 red apples'), false)
+  assert.equal(sameSpeech('Someone is here.', 'Some 1 is here.'), false)
+})
