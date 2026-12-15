@@ -7,7 +7,8 @@ const ROOT = '/illustrations/tines/'
 const WATERCOLOR_VAULT = '/art/vault-hero-v2.webp'
 // v2(2026-12-15): 사람이 등장하는 첫 장면 — 감성 축 격차(§11). ChatGPT 생성 · 글자 없음 검수
 const WATERCOLOR_GROWTH = '/art/growth-hero-v2.webp'
-const WATERCOLOR_JOURNEY = '/art/journey-hero.webp'
+// v2(2026-12-15): 같은 학생의 아침 책상 — 홈·단어장·성장 인물 연속. ChatGPT 생성 · 글자 없음 검수
+const WATERCOLOR_JOURNEY = '/art/journey-hero-v2.webp'
 const at = (file: string) => (file.startsWith('/') ? file : ROOT + file)
 
 /** Decorative PC artwork. Content covers, answer illustrations and small icons stay independent. */
