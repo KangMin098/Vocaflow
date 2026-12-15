@@ -274,3 +274,15 @@
   - Busy Ants 2쪽 근거 주석: Claude(약 50마리 줄, 다리 셀 수 없음)·Codex(약 27마리 줄, 다리 셀 수 없음) **둘 다 거부**. 8쪽(큰 공을 든 개미)은 「작은 동물도 힘세다」 근거로 맞음(Claude). → 다리 세기 근거를 다른 쪽·다른 책으로 바꾸거나 고리를 바꿔야 함.
 - **16 아이용 판정 AI 제안**: 미판정 CC BY 157권(쪽 글 전부)을 Claude 서브에이전트 2개(청크 4)와 Codex CLI 가 따로 판정 → `lib/play-factory/kid-judge-ai-20261216.json`. 둘 다 kids **142** · Claude all/Codex kids 3 · Claude kids/Codex hold 9 · Claude hold/Codex kids 1 · teen/hold 1(The cooking game) · kids/all 1. Codex 가 UUID 3개를 틀리게 적어 편집 거리로 맞춤, 빠진 7권은 다시 돌림. `/admin/play/kid-judge` 책마다 두 제안(ai_review)과 같음/다름 표시 — 저장·판정 아님. 142권 age_band 쓰기 SQL 은 scratchpad `approval-kid-ai.sql` — **승인 대기, 적용 안 함**. Claude 쪽 kids 이유는 대부분 공통 문장(책별 인용 아님).
 - **남은 일**: 승인 2건(아래 보고) · Mango·Missing Water 보호자 칸 「어른과 함께」 고친 뒤 개정 2 재검수 · Busy Ants 근거 쪽 바꾸기 · 보호자 칸 사실 검수(한국어 입력 인코딩 고쳐 다시).
+
+## 차례 5·6 이어서 — 13~16 (2026-12-16)
+
+- **13 링크**: `/admin/play/curation` 머리에 STEM(`/admin/play/stem`) · 아이용 판정(`/admin/play/kid-judge`) · 이야기 낱말(`/admin/play/words`) 링크(사이드바 작업 공간 수는 그대로). 도움말 `play-curation` 「머리 연결 링크」.
+- **14 유닛 저장 자리**: 새 표 없이 중심 책 `library_books.curation_metadata.play_stem_unit`(jsonb 키 하나). `stem.ts` `readStemUnit`·`withStemUnit`·`applyUnitEdit`(바뀐 칸만 · 개정 +1 · 편집자 기록)·`parseUnitEdit`·`stemUnitSeedSql`, 읽기·저장 `stem-units-server.ts`, API `POST /api/admin/play/stem-unit`(관리자 · 같은 사이트 · 개정 조건부 · 키 없으면 `dry_run` 쓰기 없음), 화면 편집기 `StemUnitEditor`. 승인 SQL(씨앗 3행 · 키 있으면 건너뜀 · 되돌리기 = 키 빼기)은 세션 scratchpad `approval-stem-units.sql` — **승인 대기, 적용 안 함**.
+- **15 시범 3권 AI 검수**(모두 `reviewer_kind:'ai_review'`, 사람 검수로 세지 않음 · `stem-pilots.ts` `AI_RECORDS`):
+  - english·fact = Codex CLI `codex exec --sandbox read-only`(gpt-6-luna, Busy Ants 2쪽 그림 첨부). Mango english 승인 · fact 고침 요청(「잎이 숨겨 준다」는 3쪽 글에 없음) · Busy Ants english·fact 고침 요청(2쪽 그림에서 다리를 셀 수 없음) · Missing Water english·fact 승인. Codex 입력에서 한국어 보호자 칸이 깨져 읽혀 보호자 칸 사실 검수는 빠짐 — 다시 받아야 함.
+  - tone_safety = 별도 Claude 서브에이전트(claude-sonnet). Busy Ants 승인 · Mango·Missing Water 고침 요청(밖 활동에 「어른과 함께」 없음, 물웅덩이 근처).
+  - 유사도 다시 잼(같은 주제 수업안 3개를 원천에서 읽어 계산 · 문장 저장 안 함): Mango 0.286(#9·#20·#30) · Busy Ants 0.182(#8·#11·#65) · Missing Water 0.200(#372·#373·#375) — 어제와 같은 값, 모두 0.3 미만. Mango 는 여유 0.014.
+  - Busy Ants 2쪽 근거 주석: Claude(약 50마리 줄, 다리 셀 수 없음)·Codex(약 27마리 줄, 다리 셀 수 없음) **둘 다 거부**. 8쪽(큰 공을 든 개미)은 「작은 동물도 힘세다」 근거로 맞음(Claude). → 다리 세기 근거를 다른 쪽·다른 책으로 바꾸거나 고리를 바꿔야 함.
+- **16 아이용 판정 AI 제안**: 미판정 CC BY 157권(쪽 글 전부)을 Claude 서브에이전트 2개(청크 4)와 Codex CLI 가 따로 판정 → `lib/play-factory/kid-judge-ai-20261216.json`. 둘 다 kids **142** · Claude all/Codex kids 3 · Claude kids/Codex hold 9 · Claude hold/Codex kids 1 · teen/hold 1(The cooking game) · kids/all 1. Codex 가 UUID 3개를 틀리게 적어 편집 거리로 맞춤, 빠진 7권은 다시 돌림. `/admin/play/kid-judge` 책마다 두 제안(ai_review)과 같음/다름 표시 — 저장·판정 아님. 142권 age_band 쓰기 SQL 은 scratchpad `approval-kid-ai.sql` — **승인 대기, 적용 안 함**. Claude 쪽 kids 이유는 대부분 공통 문장(책별 인용 아님).
+- **남은 일**: 승인 2건(아래 보고) · Mango·Missing Water 보호자 칸 「어른과 함께」 고친 뒤 개정 2 재검수 · Busy Ants 근거 쪽 바꾸기 · 보호자 칸 사실 검수(한국어 입력 인코딩 고쳐 다시).

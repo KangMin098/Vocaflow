@@ -171,7 +171,14 @@ export interface ExplorationUnit {
   editors?: string[]
   reviews?: GuideReview[]
   contentRevision: number
+  /** 수업안 유사도 측정 결과만(문장 없음) — 그 개정의 unitTexts 로 잰 값. */
+  similarityCheck?: StemSimilarityCheck
+  /** 근거 쪽 그림 확인(AI 는 ai_review). */
+  evidenceChecks?: StemEvidenceCheck[]
 }
+
+export interface StemSimilarityCheck { revision: number; score: number; ok: boolean; flagged: number; plans: number[]; at: string; by: string }
+export interface StemEvidenceCheck { page: number; decision: 'confirmed' | 'rejected'; actor: string; review: 'ai_review' | 'human'; ai_model?: string; at: string; revision: number; note: string }
 
 /** 섬별 고리(§4.2) — 섬 4 까닭, 5 견주어 말하기, 6 알아보기. */
 export const ISLAND_LOOP: Record<4 | 5 | 6, GuideLoop['kind']> = { 4: 'why', 5: 'compare_explain', 6: 'investigate' }
@@ -257,4 +264,86 @@ export function stemCatalogSql(index: StemIndex = STEM_INDEX): { apply: string; 
   const apply = `update public.library_seed_catalog c\nset curation_meta = coalesce(c.curation_meta, '{}'::jsonb) || jsonb_build_object('storyweaver_stem', v.stem)\nfrom (values\n${values}\n) as v(sw, stem)\nwhere c.source = 'storyweaver' and substring(c.source_id from '^(\d+)') = v.sw;`
   const rollback = `update public.library_seed_catalog\nset curation_meta = curation_meta - 'storyweaver_stem'\nwhere source = 'storyweaver' and curation_meta ? 'storyweaver_stem';`
   return { apply, rollback, rows: ids.length }
+}
+
+// ── 탐험 유닛 저장(중심 책 library_books.curation_metadata.play_stem_unit — jsonb 키 하나, 마이그레이션 없음) ──
+export const STEM_UNIT_KEY = 'play_stem_unit'
+
+/** curation_metadata 에서 유닛을 읽는다 — 모양이 맞지 않으면 null. */
+export function readStemUnit(meta: unknown): ExplorationUnit | null {
+  const v = isObj(meta) ? meta[STEM_UNIT_KEY] : null
+  if (!isObj(v) || v.version !== 1 || typeof v.id !== 'string' || !isObj(v.steps) || !isObj(v.parent) || !isObj(v.loop) || typeof v.contentRevision !== 'number') return null
+  return v as unknown as ExplorationUnit
+}
+/** 다른 키(storyweaver_teacher·play_loop·kid_judge…)는 그대로 두고 play_stem_unit 하나만 바꾼다. */
+export function withStemUnit(meta: unknown, unit: ExplorationUnit): Record<string, unknown> {
+  return { ...(isObj(meta) ? meta : {}), [STEM_UNIT_KEY]: unit }
+}
+
+/** 작업대에서 고칠 수 있는 칸 — 걸음 영어와 보호자 한국어. */
+export interface UnitEdit {
+  steps?: Partial<Record<ExplorationStepKey, string>>
+  parent?: Partial<Pick<ExplorationParent, 'learnKo' | 'homeTryKo' | 'materialsKo' | 'findAtHomeKo' | 'misconceptionKo'>> & { questionsKo?: string[] }
+}
+const PARENT_EDIT_KEYS = ['learnKo', 'homeTryKo', 'materialsKo', 'findAtHomeKo', 'misconceptionKo'] as const
+
+/** 편집을 적용한다. 내용이 바뀌면 contentRevision +1(앞 개정의 검수·유사도는 그 개정에만 묶여 관문에서 다시 요구된다), 편집자 기록. */
+export function applyUnitEdit(u: ExplorationUnit, edit: UnitEdit, editor: string): { unit: ExplorationUnit; changed: string[] } {
+  const changed: string[] = []
+  const steps = { ...u.steps }
+  for (const k of EXPLORATION_STEPS) {
+    const en = edit.steps?.[k]
+    if (typeof en !== 'string') continue
+    const t = en.trim()
+    if (t === (u.steps[k]?.en ?? '')) continue
+    steps[k] = { ...(u.steps[k] ?? {}), en: t }
+    changed.push(`steps.${k}`)
+  }
+  const parent = { ...u.parent }
+  for (const k of PARENT_EDIT_KEYS) {
+    const v = edit.parent?.[k]
+    if (typeof v !== 'string' || v.trim() === (u.parent[k] ?? '')) continue
+    parent[k] = v.trim()
+    changed.push(`parent.${k}`)
+  }
+  const q = edit.parent?.questionsKo
+  if (Array.isArray(q)) {
+    const nq = q.filter((x): x is string => typeof x === 'string').map((x) => x.trim()).filter(Boolean).slice(0, 2)
+    if (JSON.stringify(nq) !== JSON.stringify(u.parent.questionsKo ?? [])) { parent.questionsKo = nq; changed.push('parent.questionsKo') }
+  }
+  if (!changed.length) return { unit: u, changed }
+  const editors = u.editors?.includes(editor) ? u.editors : [...(u.editors ?? []), editor]
+  return { unit: { ...u, steps, parent, editors, contentRevision: u.contentRevision + 1, status: 'draft' }, changed }
+}
+
+/** 요청 본문 → UnitEdit(문자열 칸만, 길이 제한). */
+export function parseUnitEdit(body: unknown): { id: string; baseRevision: number; edit: UnitEdit } {
+  const b = isObj(body) ? body : {}
+  if (typeof b.id !== 'string' || !b.id) throw new Error('유닛 id 가 없습니다.')
+  if (typeof b.baseRevision !== 'number') throw new Error('기준 개정이 없습니다.')
+  const str = (v: unknown) => (typeof v === 'string' && v.length <= 600 ? v : undefined)
+  const steps: UnitEdit['steps'] = {}
+  const rs = isObj(b.steps) ? b.steps : {}
+  for (const k of EXPLORATION_STEPS) { const v = str(rs[k]); if (v !== undefined) steps[k] = v }
+  const rp = isObj(b.parent) ? b.parent : {}
+  const parent: NonNullable<UnitEdit['parent']> = {}
+  for (const k of PARENT_EDIT_KEYS) { const v = str(rp[k]); if (v !== undefined) parent[k] = v }
+  if (Array.isArray(rp.questionsKo)) parent.questionsKo = rp.questionsKo.map(str).filter((x): x is string => x !== undefined)
+  return { id: b.id, baseRevision: b.baseRevision, edit: { steps, parent } }
+}
+
+/** 승인용 SQL — 유닛마다 중심 책 curation_metadata 에 play_stem_unit 키 하나(다른 키 보존 · 키가 이미 있으면 건너뜀). */
+export function stemUnitSeedSql(units: readonly ExplorationUnit[]): { apply: string; rollback: string; rows: number } {
+  const q = (s: string) => `'${s.replace(/'/g, "''")}'`
+  const values = units.map((u) => `  (${q(u.centerBook.id)}::uuid, ${q(JSON.stringify(u))}::jsonb)`).join(',\n')
+  const apply = `update public.library_books b
+set curation_metadata = coalesce(b.curation_metadata, '{}'::jsonb) || jsonb_build_object('${STEM_UNIT_KEY}', v.unit)
+from (values
+${values}
+) as v(book_id, unit)
+where b.id = v.book_id and not (coalesce(b.curation_metadata, '{}'::jsonb) ? '${STEM_UNIT_KEY}');`
+  const rollback = `update public.library_books
+set curation_metadata = curation_metadata - '${STEM_UNIT_KEY}'
+where id in (${units.map((u) => `${q(u.centerBook.id)}::uuid`).join(', ')}) and curation_metadata ? '${STEM_UNIT_KEY}';`
+  return { apply, rollback, rows: units.length }
 }

@@ -1,12 +1,15 @@
 // apps/web/src/lib/play-factory/stem-pilots.ts
 //
-// 섬 4~6 고리 시범 3권 — 탐험 유닛 초안(PLAY_STORYWEAVER_STEM_DESIGN §4.2·§5.1). 모두 status 'draft', 검수 기록 없음.
+// 섬 4~6 고리 시범 3권 — 탐험 유닛 초안(PLAY_STORYWEAVER_STEM_DESIGN §4.2·§5.1). 모두 status draft. 검수 기록은 아래 AI_RECORDS(ai_review)뿐.
 // 입력은 책 본문(library_books.illustrations[].alt), 주제 이름, 대상 섬 낱말뿐 — 수업안 문장은 읽지도 넣지도 않았다.
 // 발행 전: 영어·사실·말투안전 사람 검수(계정 분리), 수업안 유사도 검사, 권리 확인(stem.ts unitPublishGate).
 
 import type { ExplorationUnit } from './stem'
 
-export const STEM_PILOT_UNITS: readonly ExplorationUnit[] = [
+// 2026-12-16 독립 AI 검수(ai_review — 사람 검수로 세지 않음). english·fact = Codex CLI(gpt-6-luna, 근거 쪽 그림 첨부), tone_safety = 별도 Claude 서브에이전트.
+// 유사도 = 같은 주제 수업안 3개(원천에서 읽어 계산, 문장은 저장하지 않음). Busy Ants 2쪽 근거 = 두 AI 가 그림으로 확인.
+
+const DRAFTS: readonly ExplorationUnit[] = [
   {
     version: 1,
     id: 'stem-pilot-i4-mango-tree',
@@ -86,3 +89,174 @@ export const STEM_PILOT_UNITS: readonly ExplorationUnit[] = [
     contentRevision: 1,
   },
 ]
+
+const AI_RECORDS: Record<string, Pick<ExplorationUnit, 'reviews' | 'similarityCheck' | 'evidenceChecks'>> = {
+  "stem-pilot-i4-mango-tree": {
+    "reviews": [
+      {
+        "role": "english",
+        "actor": "ai:codex-cli:stem-review",
+        "at": "2026-12-16T08:30:00.000Z",
+        "decision": "approved",
+        "revision": 1,
+        "note": "영어 문장은 초급 아동에게 자연스럽고, 3쪽의 나무에 숨은 아이와 5쪽의 개가 아이를 찾는 내용에 부합합니다. 선택지 숫자는 그림 페이지를 가리키는 것으로 보이며 정답과 일치합니다.",
+        "reviewer_kind": "ai_review",
+        "ai_model": "gpt-6-luna"
+      },
+      {
+        "role": "fact",
+        "actor": "ai:codex-cli:stem-review",
+        "at": "2026-12-16T08:30:00.000Z",
+        "decision": "changes_requested",
+        "revision": 1,
+        "note": "나뭇잎이 아이를 숨긴다는 설명은 3쪽에서 뒷받침되지 않습니다. 해당 쪽은 나무에 숨었고 아무도 볼 수 없다고만 합니다. 부모 오개념 문구는 인코딩이 깨져 판독할 수 없어 검토할 수 없습니다. (Codex 입력에서 한국어 보호자 칸이 깨져 읽혀 보호자 칸 사실 검수는 빠짐)",
+        "reviewer_kind": "ai_review",
+        "ai_model": "gpt-6-luna"
+      },
+      {
+        "role": "tone_safety",
+        "actor": "ai:claude-subagent:tone-safety",
+        "at": "2026-12-16T08:30:00.000Z",
+        "decision": "changes_requested",
+        "revision": 1,
+        "note": "homeTryKo '집 앞이나 공원에서 떨어진 잎 세 장을 주워' 와 findAtHomeKo 가 어른 동행 언급이 없어 혼자 밖에 나가는 것으로 읽힐 수 있음. '어른과 함께' 를 넣고, 잎은 집 안·창가에서 볼 수 있게 또는 가져온 잎으로 대체 권장. 어조는 따뜻하고 압박·두려움·효과 주장 없음, 고정관념 없음.",
+        "safetyChecklist": false,
+        "reviewer_kind": "ai_review",
+        "ai_model": "claude-sonnet"
+      }
+    ],
+    "similarityCheck": {
+      "revision": 1,
+      "score": 0.286,
+      "ok": true,
+      "flagged": 0,
+      "plans": [
+        9,
+        20,
+        30
+      ],
+      "at": "2026-12-16T08:30:00.000Z",
+      "by": "ai:claude:stem-similarity"
+    }
+  },
+  "stem-pilot-i5-busy-ants": {
+    "reviews": [
+      {
+        "role": "english",
+        "actor": "ai:codex-cli:stem-review",
+        "at": "2026-12-16T08:30:00.000Z",
+        "decision": "changes_requested",
+        "revision": 1,
+        "note": "질문과 단계 문장은 대체로 자연스럽습니다. 다만 책에서 인용한 2쪽은 개미가 줄지어 걷는다고만 하며 다리 수를 보여주거나 개와 비교하지 않습니다. 8쪽은 개미가 강하다고만 하므로 ‘Small animals are always weak’의 답 8도 페이지 근거가 부족합니다.",
+        "reviewer_kind": "ai_review",
+        "ai_model": "gpt-6-luna"
+      },
+      {
+        "role": "fact",
+        "actor": "ai:codex-cli:stem-review",
+        "at": "2026-12-16T08:30:00.000Z",
+        "decision": "changes_requested",
+        "revision": 1,
+        "note": "개미 6개·개 4개 다리라는 사실은 맞지만, 제시된 페이지 인용(2쪽)은 이를 뒷받침하지 않고 첨부 그림에서도 개미 다리를 셀 수 없습니다. 8쪽은 작은 동물이 강할 수 있음을 뒷받침합니다. 부모 오개념 문구는 인코딩이 깨져 판독할 수 없습니다. (Codex 입력에서 한국어 보호자 칸이 깨져 읽혀 보호자 칸 사실 검수는 빠짐)",
+        "reviewer_kind": "ai_review",
+        "ai_model": "gpt-6-luna"
+      },
+      {
+        "role": "tone_safety",
+        "actor": "ai:claude-subagent:tone-safety",
+        "at": "2026-12-16T08:30:00.000Z",
+        "decision": "approved",
+        "revision": 1,
+        "note": "집 안 활동(종이 표·크레파스·가구 다리 세기)으로 위험 요소 없음. 두려움·압박·능력 측정 표현 없음, 한국어 쉽고 따뜻함. '몸이 작으면 힘이 약할까' 질문은 오개념을 바로잡는 긍정적 구성.",
+        "safetyChecklist": true,
+        "reviewer_kind": "ai_review",
+        "ai_model": "claude-sonnet"
+      }
+    ],
+    "similarityCheck": {
+      "revision": 1,
+      "score": 0.182,
+      "ok": true,
+      "flagged": 0,
+      "plans": [
+        8,
+        11,
+        65
+      ],
+      "at": "2026-12-16T08:30:00.000Z",
+      "by": "ai:claude:stem-similarity"
+    },
+    "evidenceChecks": [
+      {
+        "page": 2,
+        "decision": "rejected",
+        "actor": "ai:claude-subagent:evidence",
+        "review": "ai_review",
+        "ai_model": "claude-sonnet",
+        "at": "2026-12-16T08:30:00.000Z",
+        "revision": 1,
+        "note": "2쪽에는 개미가 줄지어 약 50마리 보이지만 아주 작아 다리 6개를 셀 수 없다. 8쪽은 개미가 큰 초록 공을 들고 있어 힘센 근거로 적합하다."
+      },
+      {
+        "page": 2,
+        "decision": "rejected",
+        "actor": "ai:codex-cli:evidence",
+        "review": "ai_review",
+        "ai_model": "gpt-6-luna",
+        "at": "2026-12-16T08:30:00.000Z",
+        "revision": 1,
+        "note": "그림에서 개미 약 27마리가 줄을 이루어 보입니다. 하지만 각 개미의 다리는 선명하지 않아 한 마리의 여섯 다리를 셀 수 없습니다."
+      }
+    ]
+  },
+  "stem-pilot-i6-missing-water": {
+    "reviews": [
+      {
+        "role": "english",
+        "actor": "ai:codex-cli:stem-review",
+        "at": "2026-12-16T08:30:00.000Z",
+        "decision": "approved",
+        "revision": 1,
+        "note": "문장과 답·순서는 초급 아동에게 이해 가능하며, 13쪽의 가득 찬 탱크, 17쪽의 비, 18쪽의 아래로 흐르는 물 순서와 맞습니다.",
+        "reviewer_kind": "ai_review",
+        "ai_model": "gpt-6-luna"
+      },
+      {
+        "role": "fact",
+        "actor": "ai:codex-cli:stem-review",
+        "at": "2026-12-16T08:30:00.000Z",
+        "decision": "approved",
+        "revision": 1,
+        "note": "13·17·18쪽이 탱크의 물, 비, 개울로 흘러내리는 물의 순서를 뒷받침하고, 5·18쪽은 물이 언덕 위에서 아래로 흐른다는 설명을 지지합니다. 부모 문구는 인코딩 오류로 확인할 수 없습니다. (Codex 입력에서 한국어 보호자 칸이 깨져 읽혀 보호자 칸 사실 검수는 빠짐)",
+        "reviewer_kind": "ai_review",
+        "ai_model": "gpt-6-luna"
+      },
+      {
+        "role": "tone_safety",
+        "actor": "ai:claude-subagent:tone-safety",
+        "at": "2026-12-16T08:30:00.000Z",
+        "decision": "changes_requested",
+        "revision": 1,
+        "note": "findAtHomeKo '비 온 뒤 물이 모이는 곳을 집 주변에서 찾아봐요' 는 어른 동행 없이 밖에서 물웅덩이·배수구 근처로 가게 할 수 있어 '어른과 함께, 물가에 가까이 가지 말고' 추가 필요. 쟁반 실험(물 한 컵·숟가락·수건)은 안전하나 '물 한 숟가락만, 수건 옆에서' 정도 안내 권장. 이야기 쪽(14쪽 분노, 가뭄으로 떠난 가족)은 사용 쪽 범위에서는 수위 낮아 수용 가능.",
+        "safetyChecklist": false,
+        "reviewer_kind": "ai_review",
+        "ai_model": "claude-sonnet"
+      }
+    ],
+    "similarityCheck": {
+      "revision": 1,
+      "score": 0.2,
+      "ok": true,
+      "flagged": 0,
+      "plans": [
+        372,
+        373,
+        375
+      ],
+      "at": "2026-12-16T08:30:00.000Z",
+      "by": "ai:claude:stem-similarity"
+    }
+  }
+}
+
+export const STEM_PILOT_UNITS: readonly ExplorationUnit[] = DRAFTS.map((u) => ({ ...u, ...AI_RECORDS[u.id] }))

@@ -97,7 +97,7 @@ describe('탐험 유닛 관문', () => {
     const u = { ...STEM_PILOT_UNITS[0]!, producer: 'maker' }
     expect('error' in appendUnitReview(u, { role: 'fact', actor: 'ai', at: 'x', decision: 'approved', reviewer_kind: 'ai_review' })).toBe(true)
     const r = appendUnitReview(u, { role: 'fact', actor: 'ai', at: 'x', decision: 'approved', reviewer_kind: 'ai_review', ai_model: 'claude-opus-5-5' })
-    expect('unit' in r && r.unit.reviews).toHaveLength(1)
+    expect('unit' in r && r.unit.reviews).toHaveLength((u.reviews?.length ?? 0) + 1)
     if ('unit' in r) expect(unitPublishGate({ unit: r.unit, rightsOk: true, similarity: SIM_OK }).reasons).toContain('review.fact')
   })
   it('제작자는 검수 못 하고, 영어와 사실은 다른 계정', () => {
@@ -120,5 +120,53 @@ describe('탐험 유닛 관문', () => {
   it('초안 입력은 책 본문·주제·섬 낱말 세 칸뿐', () => {
     const x = unitDraftInput({ bookPages: [{ page: 1, text: 'a' }], topic: 'Plant Life', islandWords: ['tree'], ...({ lessonPlan: 'should be dropped' } as object) } as never)
     expect(Object.keys(x).sort()).toEqual(['bookPages', 'islandWords', 'topic'])
+  })
+})
+
+describe('탐험 유닛 저장(play_stem_unit)·편집', () => {
+  it('다른 키를 보존하고 읽기는 모양이 맞을 때만', async () => {
+    const { readStemUnit, withStemUnit } = await import('../stem')
+    const { STEM_PILOT_UNITS: P } = await import('../stem-pilots')
+    const meta = withStemUnit({ storyweaver_teacher: { a: 1 }, play_loop: { kind: 'why' } }, P[0])
+    expect(meta.storyweaver_teacher).toEqual({ a: 1 })
+    expect(readStemUnit(meta)?.id).toBe(P[0].id)
+    expect(readStemUnit({ play_stem_unit: { version: 2 } })).toBeNull()
+    expect(readStemUnit(null)).toBeNull()
+  })
+  it('편집은 바뀐 칸만, 개정 +1, 앞 개정 검수는 관문에서 다시 요구', async () => {
+    const { applyUnitEdit, unitPublishGate } = await import('../stem')
+    const { STEM_PILOT_UNITS: P } = await import('../stem-pilots')
+    const u = P[2]
+    expect(applyUnitEdit(u, { steps: { wonder: u.steps.wonder!.en } }, 'ed').changed).toEqual([])
+    const { unit, changed } = applyUnitEdit(u, { steps: { wonder: 'The tank is dry. What will happen?' }, parent: { findAtHomeKo: '어른과 함께 비 온 뒤 물이 모이는 곳을 창밖에서 찾아봐요.', questionsKo: ['a', 'b', 'c'] } }, 'ed')
+    expect(changed).toEqual(['steps.wonder', 'parent.findAtHomeKo', 'parent.questionsKo'])
+    expect(unit.contentRevision).toBe(u.contentRevision + 1)
+    expect(unit.parent.questionsKo).toEqual(['a', 'b'])
+    expect(unit.editors).toContain('ed')
+    expect(unitPublishGate({ unit, rightsOk: true, similarity: { score: 0, ok: true, flagged: [] } }).reasons).toContain('review.english')
+  })
+  it('parseUnitEdit 은 문자열 칸만·길이 제한', async () => {
+    const { parseUnitEdit } = await import('../stem')
+    expect(() => parseUnitEdit({ baseRevision: 1 })).toThrow()
+    const r = parseUnitEdit({ id: 'x', baseRevision: 1, steps: { wonder: 'hi', story: 3, bogus: 'x' }, parent: { learnKo: 'a'.repeat(601), homeTryKo: 'ok' } })
+    expect(r.edit.steps).toEqual({ wonder: 'hi' })
+    expect(r.edit.parent).toEqual({ homeTryKo: 'ok' })
+  })
+  it('승인 SQL: 키가 없을 때만 넣고 되돌리기는 키만 뺀다', async () => {
+    const { stemUnitSeedSql } = await import('../stem')
+    const { STEM_PILOT_UNITS: P } = await import('../stem-pilots')
+    const sql = stemUnitSeedSql(P)
+    expect(sql.rows).toBe(3)
+    expect(sql.apply).toContain("not (coalesce(b.curation_metadata, '{}'::jsonb) ? 'play_stem_unit')")
+    expect(sql.rollback).toContain("curation_metadata - 'play_stem_unit'")
+  })
+  it('시범 3권 검수 기록은 모두 ai_review(사람 검수 없음) · 유사도 기록 0.3 미만', async () => {
+    const { STEM_PILOT_UNITS: P } = await import('../stem-pilots')
+    for (const u of P) {
+      expect(u.reviews?.length).toBe(3)
+      expect(u.reviews!.every(r => r.reviewer_kind === 'ai_review' && !!r.ai_model)).toBe(true)
+      expect(u.similarityCheck!.score).toBeLessThan(0.3)
+    }
+    expect(P.find(u => u.id.includes('busy'))!.evidenceChecks).toHaveLength(2)
   })
 })
