@@ -43,7 +43,9 @@ export function PairFlipResultScreen({ result }: ResultScreenProps) {
           'linear-gradient(180deg, #FFFBF5 0%, #FEF6E1 55%, #FDE9C2 100%)',
       }}
     >
-      <div className="mx-auto flex max-w-2xl flex-col gap-5 px-4 py-10 md:px-6 md:py-14">
+      <div className="mx-auto flex max-w-2xl flex-col gap-5 px-4 py-10 md:px-6 md:py-14 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-8">
+        {/* PC: 왼쪽 기둥 = 결과(히어로·통계), 오른쪽 = 낱말·다음 행동 */}
+        <div data-slot="summary" className="flex flex-col gap-5 lg:sticky lg:top-20">
         {/* Hero */}
         <header className="flex flex-col items-center gap-4 rounded-[var(--r-2xl)] border border-[var(--bd)] bg-[var(--bg)] p-6 shadow-[var(--sh-md)] md:p-8">
           <PairFlipMascot mood={mascotMood} size={96} />
@@ -78,6 +80,9 @@ export function PairFlipResultScreen({ result }: ResultScreenProps) {
           />
         </section>
 
+        </div>
+
+        <div data-slot="detail" className="flex min-w-0 flex-col gap-5">
         {/* 학습 단어 리스트 */}
         <PairFlipPairsList pairs={result.pairResults} resultIdentity={result} />
 
@@ -98,6 +103,7 @@ export function PairFlipResultScreen({ result }: ResultScreenProps) {
         >
           PairFlip 홈으로
         </Link>
+        </div>
       </div>
     </div>
   )
