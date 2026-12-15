@@ -43,7 +43,7 @@ export function NextActionCard({ recommendation, prelude }: NextActionCardProps)
 
   return (
     <section
-      className="rounded-[var(--r-lg)] border border-[rgba(59,130,246,0.2)] bg-gradient-to-br from-[var(--p-light)] to-[var(--bg2)] p-5"
+      className="rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--p)_20%,transparent)] bg-gradient-to-br from-[var(--p-light)] to-[var(--bg2)] p-5"
       aria-label="다음 추천"
     >
       <div className="mb-3 flex items-center gap-2">

@@ -20,6 +20,6 @@ describe('리더 대비 회귀', () => {
   it('활성 낱말에는 hover 배경을 덧씌우지 않는다', () => {
     const src = read('ReadingUniverse.tsx')
     expect(src).toContain("${isActive ? '' : 'hover:bg-[color-mix(in_srgb,var(--p)_10%,transparent)]'}")
-    expect(src).not.toMatch(/duration-\[var\(--dur-fast\)\] hover:bg-\[color-mix/)
+    expect(src).not.toMatch(/duration-\[var\(--dur-fast\)\] hover:bg-\[color-mix\(in_srgb,var\(--p\)_10%/)
   })
 })

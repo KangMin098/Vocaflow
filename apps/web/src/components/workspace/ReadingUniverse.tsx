@@ -120,7 +120,7 @@ function renderLookupTokens(text: string): React.ReactNode[] {
         <span
           key={key++}
           data-lookup={word}
-          className="cursor-pointer rounded-[2px] transition-colors duration-[var(--dur-fast)] hover:bg-[rgba(59,130,246,0.08)]"
+          className="cursor-pointer rounded-[2px] transition-colors duration-[var(--dur-fast)] hover:bg-[color-mix(in_srgb,var(--p)_8%,transparent)]"
         >
           {word}
         </span>,

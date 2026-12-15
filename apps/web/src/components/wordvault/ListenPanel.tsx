@@ -126,7 +126,7 @@ export function ListenPanel({
       className={cn(
         'mb-s-3 rounded-xl border bg-bg px-s-4 py-s-3',
         'transition-all duration-normal',
-        isPlaying ? 'border-learn-fresh shadow-[0_0_0_4px_rgba(59,130,246,0.15)]' : 'border-bd'
+        isPlaying ? 'border-learn-fresh shadow-[0_0_0_4px_color-mix(in_srgb,var(--p)_15%,transparent)]' : 'border-bd'
       )}
     >
       {/* 상단 — 타이틀 + 액션 */}
@@ -237,7 +237,7 @@ export function ListenPanel({
         <div className="mt-s-3">
           <div className="mb-s-2 h-[4px] overflow-hidden rounded-[2px] bg-bg2">
             <div
-              className="h-full rounded-[2px] shadow-[0_0_8px_rgba(59,130,246,0.3)] transition-all duration-normal"
+              className="h-full rounded-[2px] shadow-[0_0_8px_color-mix(in_srgb,var(--p)_30%,transparent)] transition-all duration-normal"
               style={{
                 width: `${queueLength > 0 ? ((currentIndex + 1) / queueLength) * 100 : 0}%`,
                 // v07 — 파랑→보라 그라데이션을 걷어냈다. AI 생성 UI 의 표식이고(vocaflow-design §2 가

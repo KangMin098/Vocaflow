@@ -320,7 +320,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
         <div className="mr-s-5 flex flex-1 items-center gap-s-3">
           <div className="h-[6px] flex-1 overflow-hidden rounded-[3px] bg-bg2">
             <div
-              className="h-full rounded-[3px] shadow-[0_0_6px_rgba(59,130,246,0.3)] transition-all duration-slow"
+              className="h-full rounded-[3px] shadow-[0_0_6px_color-mix(in_srgb,var(--p)_30%,transparent)] transition-all duration-slow"
               style={{
                 width: `${progress}%`,
                 // v07 — 파랑→보라 그라데이션을 걷어냈다. AI 생성 UI 의 표식이고(vocaflow-design §2 가
@@ -396,7 +396,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
               'flex items-center justify-center',
               'transition-all duration-fast',
               'hover:-translate-y-1 hover:bg-[#2563EB] hover:shadow-lg',
-              'shadow-[0_4px_14px_rgba(59,130,246,0.3)]',
+              'shadow-[0_4px_14px_color-mix(in_srgb,var(--p)_30%,transparent)]',
               isPlayingMain && 'animate-[audio-glow_1.2s_ease-in-out_infinite]'
             )}
           >

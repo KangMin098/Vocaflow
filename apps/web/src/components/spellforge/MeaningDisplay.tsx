@@ -65,7 +65,7 @@ export function MeaningDisplay({
         className={`mb-8 inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-full)] border px-4 py-2 font-display text-[12px] font-[600] transition-all duration-[var(--dur-normal)] ${
           isPlaying
             ? 'border-[var(--p)] bg-[var(--p)] text-white'
-            : 'border-[var(--bd)] bg-[var(--bg)] text-[var(--t2)] hover:-translate-y-0.5 hover:border-[var(--p)] hover:bg-[var(--bg2)] hover:text-[var(--p)] hover:shadow-[0_2px_8px_rgba(59,130,246,0.15)]'
+            : 'border-[var(--bd)] bg-[var(--bg)] text-[var(--t2)] hover:-translate-y-0.5 hover:border-[var(--p)] hover:bg-[var(--bg2)] hover:text-[var(--p)] hover:shadow-[0_2px_8px_color-mix(in_srgb,var(--p)_15%,transparent)]'
         } `}
         aria-label="발음 듣기"
       >
