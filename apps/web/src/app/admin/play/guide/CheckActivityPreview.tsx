@@ -4,6 +4,7 @@
 // 재료 확인용이다 — 실제 Play 화면이 아니다. 좌표는 PageNoteItem 의 0~100(%).
 import { useMemo, useState, type DragEvent, type ReactNode } from 'react'
 import type { GuideLoop, LoopValue, PageNoteItem, PageNotes } from '@/lib/play-factory/guide-pack'
+import { judgeDragGroup, judgeOrderScenes, judgePick, judgeRechoose, judgeTablePlace, judgeTapCount, judgeTapFind, orderScenesBase, orderScenesStart, pageTurnLabels, sideBySidePair, swapOrder, tablePlaceGroups, toggleIndex } from '@/lib/play-factory/loop-check'
 
 const button = 'min-h-11 min-w-11 rounded-lg border border-[var(--bd)] px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-40'
 const pressed = 'border-[var(--p)] bg-[var(--p)] text-white'
@@ -30,8 +31,6 @@ function PictureWithItems({ imageUrl, items, isOn, onTap, labelOf }: { imageUrl?
     </div>
   )
 }
-
-const same = (a: LoopValue | LoopValue[], b: LoopValue) => typeof a !== 'object' && String(a).trim().toLowerCase() === String(b).trim().toLowerCase()
 
 export function CheckActivityPreview({ loop, notes, pages }: { loop: GuideLoop; notes: PageNotes | undefined; pages: { image: string }[] }) {
   const [key, setKey] = useState(0)
@@ -64,25 +63,27 @@ export function CheckActivityPreview({ loop, notes, pages }: { loop: GuideLoop; 
 function TapCount({ items, image, answer }: { items: PageNoteItem[]; image?: string; answer: LoopValue | LoopValue[] }) {
   const [on, setOn] = useState<number[]>([])
   const [done, setDone] = useState(false)
-  const toggle = (i: number) => { setDone(false); setOn((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i])) }
+  const toggle = (i: number) => { setDone(false); setOn((p) => toggleIndex(p, i)) }
+  const v = judgeTapCount(answer, on)
   return (
     <div className="space-y-2">
       <p>그림에서 하나씩 눌러 셉니다. 다시 누르면 빠집니다.</p>
       <PictureWithItems imageUrl={image} items={items} isOn={(i) => on.includes(i)} onTap={toggle} labelOf={(_, i) => (on.includes(i) ? on.indexOf(i) + 1 : '')} />
       <p aria-live="polite">센 수: <strong>{on.length}</strong></p>
       <button type="button" className={button} onClick={() => setDone(true)}>다 셌어요</button>
-      <Verdict done={done} ok={Number(answer) === on.length} detail={`센 수 ${on.length} · 정답 ${String(answer)}`} />
+      <Verdict done={done} ok={v.ok} detail={v.detail} />
     </div>
   )
 }
 
 function TapFind({ items, image, answer }: { items: PageNoteItem[]; image?: string; answer: LoopValue | LoopValue[] }) {
   const [pick, setPick] = useState<number | null>(null)
+  const v = judgeTapFind(answer, items, pick)
   return (
     <div className="space-y-2">
       <p>찾는 것을 그림에서 누릅니다.</p>
       <PictureWithItems imageUrl={image} items={items} isOn={(i) => pick === i} onTap={setPick} labelOf={(_, i) => i + 1} />
-      <Verdict done={pick !== null} ok={pick !== null && same(answer, items[pick].label)} detail={pick !== null ? `고른 것 ${items[pick].label} · 정답 ${String(answer)}` : ''} />
+      <Verdict done={pick !== null} ok={v.ok} detail={v.detail} />
     </div>
   )
 }
@@ -91,10 +92,9 @@ function DragGroup({ items, answer }: { items: PageNoteItem[]; answer: LoopValue
   const [bin, setBin] = useState<number[]>([])
   const [done, setDone] = useState(false)
   const target = String(answer)
-  const want = items.map((it, i) => (it.group === target ? i : -1)).filter((i) => i >= 0)
-  const move = (i: number) => { setDone(false); setBin((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i])) }
+  const move = (i: number) => { setDone(false); setBin((p) => toggleIndex(p, i)) }
   const onDrop = (e: DragEvent<HTMLDivElement>) => { e.preventDefault(); const i = Number(e.dataTransfer.getData('text/plain')); if (Number.isInteger(i) && !bin.includes(i)) move(i) }
-  const ok = want.length > 0 && want.length === bin.length && want.every((i) => bin.includes(i))
+  const v = judgeDragGroup(items, answer, bin)
   const chip = (i: number) => (
     <button key={i} type="button" draggable onDragStart={(e) => e.dataTransfer.setData('text/plain', String(i))} onClick={() => move(i)} className={`${button} ${bin.includes(i) ? pressed : ''}`} aria-pressed={bin.includes(i)}>
       <span lang="en">{items[i].label}</span>
@@ -109,7 +109,7 @@ function DragGroup({ items, answer }: { items: PageNoteItem[]; answer: LoopValue
         <div className="flex flex-wrap gap-2">{bin.map(chip)}</div>
       </div>
       <button type="button" className={button} onClick={() => setDone(true)}>다 모았어요</button>
-      <Verdict done={done} ok={ok} detail={`모은 것 ${bin.length} · 「${target}」 ${want.length}개`} />
+      <Verdict done={done} ok={v.ok} detail={v.detail} />
     </div>
   )
 }
@@ -117,7 +117,7 @@ function DragGroup({ items, answer }: { items: PageNoteItem[]; answer: LoopValue
 function PageTurn({ items, pages, start, answer }: { items: PageNoteItem[]; pages: { image: string }[]; start: number; answer: LoopValue | LoopValue[] }) {
   const [at, setAt] = useState(start)
   const [pick, setPick] = useState<string | null>(null)
-  const labels = [...new Set(items.map((i) => i.label))]
+  const labels = pageTurnLabels(items)
   return (
     <div className="space-y-2">
       <p>쪽을 넘겨 보고, 확인한 것을 고릅니다. 지금 {at + 1}쪽.</p>
@@ -130,13 +130,13 @@ function PageTurn({ items, pages, start, answer }: { items: PageNoteItem[]; page
         <button type="button" className={button} disabled={at >= pages.length - 1} onClick={() => setAt(at + 1)}>다음 쪽 넘기기</button>
       </div>
       <div className="flex flex-wrap gap-2">{labels.map((l) => <button key={l} type="button" className={`${button} ${pick === l ? pressed : ''}`} aria-pressed={pick === l} onClick={() => setPick(l)}><span lang="en">{l}</span></button>)}</div>
-      <Verdict done={pick !== null} ok={pick !== null && same(answer, pick)} detail={`고른 것 ${pick ?? ''} · 정답 ${String(answer)}`} />
+      <Verdict done={pick !== null} {...judgePick(answer, pick)} />
     </div>
   )
 }
 
 function SideBySide({ items, notes, image, answer }: { items: PageNoteItem[]; notes?: PageNotes; image?: string; answer: LoopValue | LoopValue[] }) {
-  const pair = notes?.pairs?.[0] ?? (items.length >= 2 ? [items[0].label, items[1].label] : null)
+  const pair = sideBySidePair(items, notes)
   const [pick, setPick] = useState<string | null>(null)
   if (!pair) return <p>견줄 두 그림(짝 또는 점 둘)이 없습니다.</p>
   const two = pair.map((l) => items.find((i) => i.label === l))
@@ -154,18 +154,18 @@ function SideBySide({ items, notes, image, answer }: { items: PageNoteItem[]; no
           )
         })}
       </div>
-      <Verdict done={pick !== null} ok={pick !== null && same(answer, pick)} detail={`고른 것 ${pick ?? ''} · 정답 ${String(answer)}`} />
+      <Verdict done={pick !== null} {...judgePick(answer, pick)} />
     </div>
   )
 }
 
 function OrderScenes({ items, notes, answer }: { items: PageNoteItem[]; notes?: PageNotes; answer: LoopValue | LoopValue[] }) {
-  const base = useMemo(() => (notes?.order?.length ? notes.order : items.map((i) => i.label)), [notes, items])
+  const base = useMemo(() => orderScenesBase(items, notes), [notes, items])
   // 섞은 출발 차례 — 한 칸씩 돌려 정답 차례와 다르게 시작한다(무작위 아님: 재현 가능).
-  const [order, setOrder] = useState<string[]>(() => (base.length > 1 ? [...base.slice(1), base[0]] : [...base]))
+  const [order, setOrder] = useState<string[]>(() => orderScenesStart(base))
   const [done, setDone] = useState(false)
-  const swap = (i: number, j: number) => { if (j < 0 || j >= order.length) return; const o = [...order]; [o[i], o[j]] = [o[j], o[i]]; setOrder(o); setDone(false) }
-  const want = Array.isArray(answer) ? answer.map(String) : []
+  const swap = (i: number, j: number) => { const o = swapOrder(order, i, j); if (!o) return; setOrder(o); setDone(false) }
+  const v = judgeOrderScenes(answer, order)
   return (
     <div className="space-y-2">
       <p>장면을 위·아래로 옮겨 차례대로 놓습니다.</p>
@@ -178,7 +178,7 @@ function OrderScenes({ items, notes, answer }: { items: PageNoteItem[]; notes?: 
         ))}
       </ol>
       <button type="button" className={button} onClick={() => setDone(true)}>다 놓았어요</button>
-      <Verdict done={done} ok={want.length > 0 && want.join('|') === order.join('|')} detail={`놓은 차례 ${order.join(' → ')} · 정답 ${want.join(' → ')}`} />
+      <Verdict done={done} ok={v.ok} detail={v.detail} />
     </div>
   )
 }
@@ -193,16 +193,16 @@ function Rechoose({ options, answer }: { options: LoopValue[]; answer: LoopValue
     <div className="space-y-2">
       <p>읽기 전 고른 답(채점 안 함)</p>{row(first, setFirst, '처음 고른 답')}
       <p>읽은 뒤 다시 고르기</p>{row(second, setSecond, '다시 고른 답')}
-      <Verdict done={second !== null} ok={second !== null && same(answer, second)} detail={`처음 ${first ?? '-'} → 다시 ${second ?? ''} · 정답 ${String(answer)}`} />
+      <Verdict done={second !== null} {...judgeRechoose(answer, first, second)} />
     </div>
   )
 }
 
 function TablePlace({ items }: { items: PageNoteItem[] }) {
-  const groups = [...new Set(items.map((i) => i.group).filter((g): g is string => !!g))]
+  const groups = tablePlaceGroups(items)
   const [put, setPut] = useState<Record<number, string>>({})
   const [done, setDone] = useState(false)
-  const ok = items.length > 0 && items.every((it, i) => put[i] === it.group)
+  const v = judgeTablePlace(items, put)
   return (
     <div className="space-y-2">
       <p>그림 속 것을 표의 칸에 놓습니다.</p>
@@ -215,7 +215,7 @@ function TablePlace({ items }: { items: PageNoteItem[] }) {
         ))}
       </ul>
       <button type="button" className={button} onClick={() => setDone(true)}>다 놓았어요</button>
-      <Verdict done={done} ok={ok} detail={`${items.filter((it, i) => put[i] === it.group).length}/${items.length} 맞게 놓음`} />
+      <Verdict done={done} ok={v.ok} detail={v.detail} />
     </div>
   )
 }
