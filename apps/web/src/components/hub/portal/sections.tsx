@@ -130,7 +130,7 @@ function FrameRail({ model, facts }: { model: WayfinderModel | null; facts: HubP
                   slot="panel"
                   index={2}
                   className={`flex min-h-[44px] items-center gap-2.5 rounded-[8px] px-2 font-display text-[length:var(--fs-15)] ${
-                    s.current ? 'bg-[var(--tint-lavender)] font-[600] text-[var(--t1)]' : 'font-[500] text-[var(--ju)] hover:bg-[var(--tint-lavender)]'
+                    s.current ? 'bg-[var(--tint-lavender)] font-[600] text-[var(--t1)]' : 'font-[500] text-[var(--t2)] hover:bg-[var(--tint-lavender)] hover:text-[var(--t1)]'
                   } ${FOCUS}`}
                 >
                   <span
