@@ -24,6 +24,7 @@ import { FirstJudge } from './FirstJudge'
 import type { ContentRef } from '@/lib/content/content-ref'
 import { HonestyHint } from './HonestyHint'
 import { MicroPause } from './MicroPause'
+import { SessionProgressRail, SessionRatingsRail } from './SessionRail'
 import { RecallPhase } from './RecallPhase'
 import { SRSBar } from './SRSBar'
 
@@ -432,6 +433,10 @@ function FlashcardSessionBody({
       className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg2)] px-6 py-10 lg:py-3"
       aria-label="플래시카드 학습"
     >
+      {/* PC xl: 카드 가운데 · 왼쪽 진행 · 오른쪽 판정 분포(바깥 폭 1350) */}
+      <div className="w-full xl:grid xl:max-w-[1350px] xl:grid-cols-[minmax(0,1fr)_minmax(0,680px)_minmax(0,1fr)] xl:items-center xl:gap-10">
+      <SessionProgressRail current={currentIdx + 1} total={queue.length} />
+      <div data-slot="card-column" className="flex w-full flex-col items-center">
       <RecallPhase
         visible={phase === 'recall' || phase === 'flippable'}
         progress={recallProgress}
@@ -462,6 +467,9 @@ function FlashcardSessionBody({
       </div>
 
       <HonestyHint visible={phase === 'flipped'} />
+      </div>
+      <SessionRatingsRail counts={stats.ratingCounts} />
+      </div>
 
       <p
         className="mt-6 font-mono text-[12px] text-[var(--t2)]"
