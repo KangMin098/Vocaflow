@@ -24,6 +24,10 @@ describe('premeetWords (contract v3 §6)', () => {
       ['kite', 'p0.png', null, 0],
     ])
   })
+  it('leaves out words the child already knows', () => {
+    const out = premeetWords({ premeet: { words: [{ word: 'loom', layer: 'story', page: 1 }, { word: 'kite', layer: 'story', page: 1 }] } }, pages, 3, new Set(['loom']))
+    expect(out.map(w => w.word)).toEqual(['kite'])
+  })
   it('island 1–2 keeps the daily cap of 8', () => {
     const words = Array.from({ length: 10 }, (_, i) => ({ word: `w${i}`, layer: 'story', page: 1 }))
     expect(premeetWords({ premeet: { words } }, pages, 1)).toHaveLength(8)

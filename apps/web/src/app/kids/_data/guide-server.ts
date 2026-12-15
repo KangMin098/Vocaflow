@@ -71,16 +71,16 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
 
 /**
  * 계약 판 3 §6 → 미리 만나기 화면 값. 어드민이 관문 통과 낱말만 넣으므로 gatePassed. 그림은 쪽 그림(자른 장면이 생기기 전까지).
- * read_as 가 있으면 그 책 문장 속 클립(clips[1])만 쓴다. 아는 낱말 거르기는 「내 단어」 연결 전까지 하지 않는다 — 상한(책당 8·섬 1~2 하루 8)만.
+ * read_as 가 있으면 그 책 문장 속 클립(clips[1])만 쓴다. known(「내 단어」: 지금 아는 낱말 ∪ 한 번이라도 기억한 낱말)은 빼고, 상한(책당 8·섬 1~2 하루 8)을 건다.
  */
-export function premeetWords(elements: unknown, pages: readonly { image: string }[], island: number): StoryMeetWord[] {
+export function premeetWords(elements: unknown, pages: readonly { image: string }[], island: number, known: ReadonlySet<string> = new Set()): StoryMeetWord[] {
   const words: StoryMeetWord[] = readPremeet(elements).words.flatMap(w => {
     const picture = pages[w.page - 1]?.image ?? null
     if (!picture) return []
     const sound = w.read_as ? wordClipSrc(w.clips?.[1]) : (wordClipSrc(w.clips?.[0]) ?? wordClipSrc(w.clips?.[1]))
     return [{ word: w.word, gatePassed: true, abstract: false, bookCount: 1, sound, picture, scenePage: w.page - 1 }]
   })
-  return planStoryMeet(words, new Set(), 0, island).meet
+  return planStoryMeet(words, known, 0, island).meet
 }
 
 async function readRows(db: SupabaseClient, statuses: string[]): Promise<{ bundles: BundleRow[]; books: Map<string, BookRow> }> {
@@ -107,14 +107,16 @@ export async function loadGuidePack(bookId: string, childId: string): Promise<{ 
 }
 
 /** 이끎이 붙은 책 목록(아이 화면 값 — 정답 없음). */
-export async function loadGuideBooks(childId: string): Promise<GuideBook[]> {
+export async function loadGuideBooks(childId: string, now: Date = new Date()): Promise<GuideBook[]> {
   try {
     const db = createAdminClient() as unknown as SupabaseClient
     const dev = devGuideBranchOpen(childId)
     const { bundles, books } = await readRows(db, dev ? ['approved', 'draft'] : ['approved'])
-    return bundles.flatMap(row => {
+    const rawByBook = new Map<string, BundleRow>()
+    const result = bundles.flatMap(row => {
       const book = books.get(row.book_id)
       if (!book || !row.elements.guide) return []
+      rawByBook.set(row.book_id, row)
       const { ok, devOnly } = guideReadable(row, childId)
       if (!ok) return []
       const view = bundleToGuideBook(row, book, devOnly)
@@ -122,5 +124,16 @@ export async function loadGuideBooks(childId: string): Promise<GuideBook[]> {
       if (!view?.guide || (!devOnly && view.narrationMissing && view.level <= 2)) return []
       return [view]
     })
+    return await withoutKnownMeet(result, childId, rawByBook, now)
   } catch { return [] }
+}
+
+/** 미리 만나기에서 「내 단어」를 뺀다. 미리 만날 낱말이 있는 책이 있을 때만 성장 기록을 읽는다(못 읽으면 거르지 않고 그대로). */
+async function withoutKnownMeet(books: GuideBook[], childId: string, raw: Map<string, BundleRow>, now: Date): Promise<GuideBook[]> {
+  if (!books.some(book => book.meet.length)) return books
+  const { loadPlayGrowth } = await import('./word-memory-server')
+  const growth = await loadPlayGrowth(childId, now).catch(() => null)
+  const known = new Set([...(growth?.knownWords ?? []), ...(growth?.learnedWords ?? [])].map(word => word.toLowerCase()))
+  if (!known.size) return books
+  return books.map(book => (book.meet.length && raw.has(book.id) ? { ...book, meet: premeetWords(raw.get(book.id)!.elements, book.pages, book.guide?.island ?? 3, known) } : book))
 }
