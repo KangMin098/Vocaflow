@@ -193,7 +193,7 @@ async function completeForAck(kind = 'normal', count = 1): Promise<Page> {
     await page.keyboard.press('Digit3')
     if (kind === 'missing' && i === count - 1) await page.evaluate(() => (window as unknown as AckWindow).__loseOwnQueue())
   }
-  await page.getByRole('heading', { name: '오늘의 학습이 완료됐어요' }).waitFor()
+  await page.getByRole('heading', { name: /^(모두 기억해 냈어요|오늘의 학습이 완료됐어요)$/ }).waitFor()
   return page
 }
 
