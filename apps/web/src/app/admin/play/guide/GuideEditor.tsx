@@ -36,12 +36,14 @@ export function newLoop(kind: LoopKind, evidencePage = 1): GuideLoop {
 /** 「3, 4, 5」 → [3, 4, 5] · 「cat, dog」 → ['cat', 'dog'] — 수처럼 보이면 수로. */
 const toValues = (s: string): LoopValue[] => s.split(',').map((x) => x.trim()).filter(Boolean).map((x) => (/^-?[0-9]+$/.test(x) ? Number(x) : x))
 
-export function GuideEditor({ guide, onChange, pageCount, pages, savedGuide, onConfirmNotes, guardian, level, disabled }: {
+export function GuideEditor({ guide, onChange, pageCount, pages, storyWords, savedGuide, onConfirmNotes, guardian, level, disabled }: {
   guide: PlayGuidePack | undefined
   onChange: (g: PlayGuidePack) => void
   pageCount: number
   /** 책 쪽 그림(보관 삽화 주소) — 쪽 주석 편집기 */
   pages?: { image: string; text?: string }[]
+  /** 이야기 낱말 관문 통과 낱말(서버 loadStoryWords) — 섬 1~3 영어 검사가 관문과 같게 본다 */
+  storyWords?: readonly string[]
   /** 서버에 저장된 guide — 쪽 주석 확정 가능 여부 */
   savedGuide?: PlayGuidePack
   onConfirmNotes?: () => Promise<void>
@@ -66,7 +68,7 @@ export function GuideEditor({ guide, onChange, pageCount, pages, savedGuide, onC
   const g = guide
   const set = (patch: Partial<PlayGuidePack>) => onChange({ ...g, ...patch })
   const setMoment = (k: MomentKey, patch: Partial<GuideMoment>) => set({ moments: { ...g.moments, [k]: { ...(g.moments?.[k] ?? emptyMoment(k)), ...patch } } })
-  const ready = guideReadiness(g, { pageCount, bookWords: pages?.map((p) => p.text ?? '') })
+  const ready = guideReadiness(g, { pageCount, bookWords: pages?.map((p) => p.text ?? ''), storyWords })
   const needsMoments = g.grade !== 'C'
   const toggle = <T,>(list: readonly T[] | undefined, v: T) => (list ?? []).includes(v) ? (list ?? []).filter((x) => x !== v) : [...(list ?? []), v]
 

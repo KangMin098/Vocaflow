@@ -22,7 +22,7 @@ function withServerGuideMeta(local: PlayGuidePack | undefined, saved: PlayGuideP
   const notes = carryNotesConfirmation(saved.page_notes, local.page_notes)
   return { ...local, producer: saved.producer, reviews: saved.reviews, contentRevision: saved.contentRevision, ...(notes ? { page_notes: notes } : {}) }
 }
-interface BookPages { id: string; title: string; ageBand: string | null; pages: { image: string; text: string }[] }
+interface BookPages { id: string; title: string; ageBand: string | null; pages: { image: string; text: string }[]; storyWords?: string[] }
 
 const button = 'min-h-11 rounded-lg border border-[var(--bd)] px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-40'
 const input = 'min-h-11 w-full rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
@@ -190,7 +190,7 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
             <label className="space-y-1 text-sm"><span className="block">대화 카드 — 아이 답(영어 한 문장)</span><input className={input} lang="en" value={el.talk_card.answer_en} onChange={(e) => set({ talk_card: { ...el.talk_card, answer_en: e.target.value } })} /></label>
           </fieldset>
 
-          <GuideEditor guide={el.guide} onChange={(guide) => set({ guide })} pageCount={pageCount} pages={book.pages} savedGuide={savedRow?.elements.guide} onConfirmNotes={savedRow ? confirmNotes : undefined} guardian={el.guardian} level={el.level} disabled={busy} />
+          <GuideEditor guide={el.guide} onChange={(guide) => set({ guide })} pageCount={pageCount} pages={book.pages} storyWords={book.storyWords} savedGuide={savedRow?.elements.guide} onConfirmNotes={savedRow ? confirmNotes : undefined} guardian={el.guardian} level={el.level} disabled={busy} />
           {el.guide && (
             <div className="space-y-3 rounded-lg border border-[var(--bd)] p-3">
               <h3 className="font-semibold">세 판 미리보기</h3>

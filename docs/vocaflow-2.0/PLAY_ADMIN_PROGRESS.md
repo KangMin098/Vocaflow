@@ -210,3 +210,9 @@
 - `release:'dev'`(조건부 갱신·elements_sha256 재계산, status draft 유지): d216ecb2(bb2bc5ce→f93b5c29) · 00eb751d(ab145cd2→bfb696aa) · 8bfa38d7(2fad5db6→e3a8cbfe) · 0dd15a6d(21e84e16→fb98ca54). 저장 뒤 devReleaseGate 재판정 4/4 통과(경고 ready.variant.pip 만).
 - 범위 밖 낱말: branch·brick·crayon·crow 는 이미 kid_core(이야기 관문 통과) — 꾸러미 words 는 v_level 기준이라 kid_core 로 열리지 않아 뺐다. giraffe 만 kid_core 없음 → 선택 승인 ③b 후보 SQL(세션 scratchpad `approval3b.sql`, sha256 `61bbe0cabdb53c66003073a0a1e06afbe73f4c658f40162a89e3403187ce5242`, 실행 안 함).
 - 소리: 대화 카드 영어 문장은 소리 경로가 없어(아이 화면·관문 모두 클립 요구 없음) 생성하지 않음.
+
+## 2026-12-16 — 이야기 낱말 관문 호출부 결함(fx5)
+
+- 결함: `guideGateFor`(검수 대기·승인·관문 상태)와 편집기 `guideReadiness` 가 `storyWords` 를 넘기지 않아, 관문 통과 낱말(coconut)의 굴절형 `coconuts` 도 `story_word_ungated` 로 막혔다. `book-shelf-server.ts` 에 `loadStoryWords`(굴절 원형으로 dictionary_kid_core 조회) 추가 → `guideGateFor`·`loadBundleBook`(→ GuideEditor `storyWords`)이 같은 값을 쓴다. 회귀 `story-words-server.test.ts`.
+- 97ed006c(Ammachi's Amazing Machines): devReleaseGate 통과 → `release:'dev'` (d5b6fd72→e54cd7a2).
+- f153a9cc(The Mango Tree): words `dog`→`garden`(2쪽 「in her garden」, 꾸러미 낱말 검사 통과). 재검수 AI 기록 english·fact(codex-cli) · tone_safety(claude 서브에이전트) 승인, devReleaseGate 통과 · release dev 유지 (38046648→fac92447). 안내 영어 변화 없음 → 소리 생성 없음.

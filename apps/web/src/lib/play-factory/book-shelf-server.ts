@@ -7,6 +7,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { checkPlayEdition, playEditionSha256, type PlayEditionArtifact, type PlayEditionCheck, type PlayEditionKind } from '@vocaflow/library-pipeline/story'
 import { bundleSha256 } from './book-bundle-hash'
 import { checkBookBundle, type BundleCheck, type PlayBookBundleElements } from './book-bundle'
+import { englishTokens, gatedStoryWords, storyWordLookups } from './guide-words'
 import { guidePublishGate, guideTexts, type GateResult, type GuideReview, type PlayGuidePack } from './guide-pack'
 import { appendGuideReview, confirmPageNotes, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes, type GuideReviewInput } from './guide-review'
 import { PLAY_SHELF_LEVELS, PLAY_SHELF_TOPICS, measureBookFit, rankShelfCandidates, type BookFit, type ShelfCandidate, type ShelfCatalogRow } from './book-shelf'
@@ -253,8 +254,27 @@ export async function guideGateFor(bookId: string, elements: PlayBookBundleEleme
     usageOk: kids && Number.isInteger(g.island) && g.island >= 1 && g.island <= 6,
     wordsOk,
     inCSample: inCSample(bookId),
-    bookWords: Array.isArray(book.illustrations) ? (book.illustrations as { alt?: unknown }[]).map((i) => (typeof i?.alt === 'string' ? i.alt : '')).filter(Boolean) : [],
+    bookWords: altTexts(book.illustrations),
+    storyWords: await loadStoryWords(altTexts(book.illustrations), client),
   })
+}
+
+const altTexts = (ills: unknown): string[] => (Array.isArray(ills) ? (ills as { alt?: unknown }[]).map((i) => (typeof i?.alt === 'string' ? i.alt : '')).filter(Boolean) : [])
+
+/**
+ * 책 쪽 글 낱말 중 이야기 낱말 관문(dictionary_kid_core)을 통과한 낱말 — 굴절(-s/-es/-ies)을 걷어 원형으로 찾는다.
+ * 관문·편집기·개발 발행이 모두 이것을 쓴다(storyWords 를 빼면 coconuts 처럼 관문 통과 낱말도 story_word_ungated 로 막힌다).
+ * 못 읽으면 빈 목록(더 엄격하게 막힌다).
+ */
+export async function loadStoryWords(texts: readonly string[], client = createAdminClient() as unknown as SupabaseClient): Promise<string[]> {
+  const tokens = texts.flatMap((t) => englishTokens(t))
+  const lookups = storyWordLookups(tokens)
+  const gated = new Set<string>()
+  for (let i = 0; i < lookups.length; i += 500) {
+    const r = await client.from('dictionary_kid_core').select('word').in('word', lookups.slice(i, i + 500))
+    if (!r.error) for (const x of (r.data ?? []) as { word: unknown }[]) gated.add(String(x.word))
+  }
+  return gatedStoryWords(tokens, gated)
 }
 
 /** 화면용 — 저장된 꾸러미의 관문 결과·C 표본 여부. 읽기만. */
@@ -313,9 +333,10 @@ export async function confirmPlayGuideNotes(actor: string, id: string, bundleRev
 }
 
 /** 꾸러미 편집용 — 책 쪽(보관 삽화 주소·원문 글). 쓰기 없음. */
-export async function loadBundleBook(bookId: string, client = createAdminClient() as unknown as SupabaseClient): Promise<{ id: string; title: string; ageBand: string | null; pages: { image: string; text: string }[] }> {
+export async function loadBundleBook(bookId: string, client = createAdminClient() as unknown as SupabaseClient): Promise<{ id: string; title: string; ageBand: string | null; pages: { image: string; text: string }[]; storyWords: string[] }> {
   const { data, error } = await client.from('library_books').select('id,title,age_band,illustrations').eq('id', bookId).single()
   if (error || !data) throw new Error('책을 찾지 못했다')
   const ills = Array.isArray(data.illustrations) ? (data.illustrations as { url?: string; alt?: string; idx?: number }[]) : []
-  return { id: data.id as string, title: data.title as string, ageBand: (data.age_band as string | null) ?? null, pages: [...ills].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0)).map((i) => ({ image: i.url ?? '', text: i.alt ?? '' })) }
+  const pages = [...ills].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0)).map((i) => ({ image: i.url ?? '', text: i.alt ?? '' }))
+  return { id: data.id as string, title: data.title as string, ageBand: (data.age_band as string | null) ?? null, pages, storyWords: await loadStoryWords(pages.map((p) => p.text), client) }
 }
