@@ -12,5 +12,5 @@ export function PlayCompleteView({ data, port }: { data: PlayCompleteData; port:
   const { course, childId } = data
   const book = data.rewardsEnabled && childId ? { onBookBegin: port.beginBookRead.bind(null, childId, course.id, course.revision), onBookPage: port.recordBookPage.bind(null, childId, course.id, course.revision) } : {}
   const todayBook = data.todayBook ? <PlayTodayBook pick={data.todayBook} onRecord={childId ? (bookId, mode, responses) => recordTodayBookRead(childId, bookId, mode, responses) : undefined} onCheck={childId ? (bookId, index, choice) => checkTodayBookAnswer(childId, bookId, index, choice) : undefined} /> : undefined
-  return <KidsComplete course={course} todayBook={todayBook} {...book} />
+  return <KidsComplete course={course} todayBook={todayBook} metBefore={data.metBefore} {...book} />
 }

@@ -263,16 +263,21 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
 
 
 /** §4.1: 코스 끝에서는 스스로 한 수(첫 주에는 0)가 아니라 오늘 만난 낱말을 크게 보여 준다. */
-function TodayMetWords({ course }: { course: KidsCourse }) {
+function TodayMetWords({ course, metBefore }: { course: KidsCourse; metBefore?: readonly string[] }) {
   const words = [...new Map(course.activities.flatMap(activityWords).map(word => [word.word.toLowerCase(), word])).values()]
   if (!words.length) return null
-  return <section className="play-complete-met break-keep" aria-label={`오늘 만난 낱말 ${words.length}개`}>
-    <span className="play-complete-met-line" aria-hidden="true">오늘 만난 낱말 <b>{words.length}</b>개</span>
-    <ul aria-hidden="true">{words.slice(0, 8).map(word => <li key={word.word} lang="en">{word.word}</li>)}</ul>
+  const before = metBefore ? new Set(metBefore) : null
+  const isNew = (word: string) => !!before && !before.has(word.toLowerCase())
+  const fresh = before ? words.filter(word => isNew(word.word)).length : null
+  // 처음 만난 낱말을 앞에 — 다시 만난 낱말은 뒤에(복습도 성장이다)
+  const shown = before ? [...words].sort((a, b) => Number(isNew(b.word)) - Number(isNew(a.word))) : words
+  return <section className="play-complete-met break-keep" aria-label={`오늘 만난 낱말 ${words.length}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`}>
+    <span className="play-complete-met-line" aria-hidden="true">오늘 만난 낱말 <b>{words.length}</b>개{fresh !== null && fresh > 0 && <> · 처음 <b>{fresh}</b>개</>}</span>
+    <ul aria-hidden="true">{shown.slice(0, 8).map(word => <li key={word.word} lang="en" data-new={isNew(word.word) || undefined}>{word.word}</li>)}</ul>
   </section>
 }
 
-export function KidsComplete({ course, onBookBegin, onBookPage, todayBook }: { course: KidsCourse; /** 오늘의 책 입구(코스 밖, 시간 문 면제) */ todayBook?: React.ReactNode } & BookBindings) {
+export function KidsComplete({ course, onBookBegin, onBookPage, todayBook, metBefore }: { course: KidsCourse; /** 오늘의 책 입구(코스 밖, 시간 문 면제) */ todayBook?: React.ReactNode; /** 앞서 끝낸 코스의 낱말(소문자) — 있으면 「처음」을 센다 */ metBefore?: readonly string[] } & BookBindings) {
   const { play, stop, retry, failed, playing, activeSrc, position } = useKidsAudio()
   const usage = useKidsUsage()
   const canFree = !usage.enabled || (!usage.failed && !!usage.budget?.mayStartFreeActivity)
@@ -286,7 +291,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage, todayBook }: { c
     <span className="play-complete-ribbon break-keep" aria-hidden="true">핍과 한 바퀴!</span>
     <KidsRewardStars earned={stars} /><Moru mood="happy" />
     <TodayGrowthStrip kinds={course.activities.map(activity => activity.kind)} />
-    <TodayMetWords course={course} />
+    <TodayMetWords course={course} metBefore={metBefore} />
     {!bookOpen && failed && <AudioRecovery onRetry={retry} />}
     <h1 className="kids-sr">핍과 한 바퀴!</h1>
     <p className="kids-sr">오늘 놀이를 마쳤어요. 맞힌 개수와 관계없이 코스 완료 별 세 개예요.</p>

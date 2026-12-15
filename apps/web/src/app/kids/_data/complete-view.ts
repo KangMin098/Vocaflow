@@ -7,6 +7,8 @@ import { loadKidsProgress } from '../actions'
 import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
 import { kidsRewardsEnabled } from './rewards-server'
 import { loadTodayBookFor } from './today-book-server'
+import { KIDS_COURSES } from './catalog'
+import { activityWords } from '@/components/kids/contracts'
 
 export async function loadPlayComplete(): Promise<PlayCompleteData> {
   const account = await loadKidsAccount()
@@ -22,5 +24,16 @@ export async function loadPlayComplete(): Promise<PlayCompleteData> {
   if (!course) return { view: 'none' }
   // 오늘의 책(§5.2) — 예산 15분이면 여기 두지 않고 다음 날 홈 첫 순서로. 실패해도 완료 화면은 그대로 연다.
   const todayBook = child && state ? await loadTodayBookFor('complete', child, new Date()).catch(() => null) : null
-  return { view: 'complete', childId: child, course, rewardsEnabled: kidsRewardsEnabled() && !!child, todayBook }
+  return { view: 'complete', childId: child, course, rewardsEnabled: kidsRewardsEnabled() && !!child, todayBook, metBefore: wordsMetBefore(state?.completedCourseIds ?? [], course.id) }
+}
+
+/** 이번 코스보다 앞서 끝낸 코스들의 낱말(소문자) — 완료 화면의 「처음 만난 낱말」을 가른다. 목록에 없는 코스는 건너뛴다. */
+export function wordsMetBefore(completedCourseIds: readonly string[], currentCourseId: string): string[] {
+  const words = new Set<string>()
+  for (const id of completedCourseIds) {
+    if (id === currentCourseId) continue
+    const course = KIDS_COURSES.find(item => item.id === id)
+    if (course) for (const word of course.activities.flatMap(activityWords)) words.add(word.word.toLowerCase())
+  }
+  return [...words].sort()
 }

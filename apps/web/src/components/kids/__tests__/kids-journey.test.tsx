@@ -411,4 +411,18 @@ describe('Kids island journey', () => {
     expect(host.querySelector('.play-complete-met')?.getAttribute('aria-label')).toMatch(/^오늘 만난 낱말 [0-9]+개$/)
     expect(control('섬으로 돌아가기').getAttribute('href')).toBe('/everyen/play')
   })
+
+  it('separates first-met words from words met again when earlier words are known', async () => {
+    const met = () => host.querySelector('.play-complete-met')!
+    await render(<KidsComplete course={course} metBefore={['not-in-this-course']} />)
+    const count = met().querySelectorAll('li').length
+    expect(count).toBeGreaterThan(0)
+    expect(met().getAttribute('aria-label')).toMatch(new RegExp(`, 처음 만난 낱말 ${count}개$`))
+    expect(met().querySelectorAll('li[data-new]')).toHaveLength(count)
+    const words = [...met().querySelectorAll('li')].map(item => item.textContent!.toLowerCase())
+    await render(<KidsComplete course={course} metBefore={words} />)
+    expect(met().getAttribute('aria-label')).toMatch(/, 처음 만난 낱말 0개$/)
+    expect(met().querySelector('li[data-new]')).toBeNull()
+    expect(met().querySelector('.play-complete-met-line')?.textContent).not.toContain('처음') // 0개면 줄에 쓰지 않는다
+  })
 })

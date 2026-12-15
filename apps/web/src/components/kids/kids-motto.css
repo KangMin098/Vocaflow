@@ -42,3 +42,4 @@
 .play-complete-met b{font-size:1.6em;color:#ffc93c}
 .play-complete-met ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 0;padding:0;list-style:none}
 .play-complete-met li{padding:6px 14px;border-radius:14px;background:#fff;color:#2c2a4a;font-size:.8em}
+.play-complete-met li[data-new]{box-shadow:inset 0 0 0 3px #ffc93c}.play-complete-met li[data-new]::before{content:'✦ ';color:#c98a00}
