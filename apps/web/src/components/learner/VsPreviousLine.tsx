@@ -34,7 +34,7 @@ export function VsPreviousLine({
   return (
     <figure
       data-completion-vs-previous={c.tone}
-      className={`mx-auto w-full max-w-[360px] rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3 text-left ${className}`}
+      className={`mx-auto w-full max-w-[360px] lg:max-w-none rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3 text-left ${className}`}
     >
       <figcaption className="mb-2 flex items-baseline justify-between gap-2 font-body text-[12px] font-[600] text-[var(--t2)]">
         <span>지난번 대비 정확도</span>
