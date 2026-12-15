@@ -9,6 +9,8 @@ const WATERCOLOR_VAULT = '/art/vault-hero-v2.webp'
 const WATERCOLOR_GROWTH = '/art/growth-hero-v2.webp'
 // v2(2026-12-15): 같은 학생의 아침 책상 — 홈·단어장·성장 인물 연속. ChatGPT 생성 · 글자 없음 검수
 const WATERCOLOR_JOURNEY = '/art/journey-hero-v2.webp'
+// 2026-12-15: 짝 맞추기 장면 — 낱말카드(recall)와 같은 그림을 쓰던 중복 해소. 같은 학생 · ChatGPT 생성 · 글자 없음 검수
+const WATERCOLOR_PAIRFLIP = '/art/pairflip-hero.webp'
 const at = (file: string) => (file.startsWith('/') ? file : ROOT + file)
 
 /** Decorative PC artwork. Content covers, answer illustrations and small icons stay independent. */
@@ -38,7 +40,7 @@ const MODULE_SCENES: Record<string, string> = {
   'tile-hub': WATERCOLOR_JOURNEY,
   'tile-about': 'scene-journey-v5.png',
   'tile-flashcard': 'scene-recall-v5.png',
-  'tile-pairflip': 'scene-recall-v5.png',
+  'tile-pairflip': WATERCOLOR_PAIRFLIP,
   'tile-wordblitz': 'scene-fluency-v5.png',
   'tile-spellforge': 'scene-produce-v5.png',
   'tile-dictation': 'scene-listen-v5.png',
