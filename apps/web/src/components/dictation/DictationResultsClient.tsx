@@ -322,7 +322,9 @@ export function DictationResultsClient() {
   const BandIcon = band.icon
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-8 md:px-6 md:py-10">
+    // PC lg: 왼쪽 = 점수 요약(sticky) · 오른쪽 = 남은 것·추천·문항별 결과·다음 행동
+    <div className="mx-auto flex max-w-4xl flex-col gap-4 px-4 py-8 md:px-6 md:py-10 lg:grid lg:max-w-[1180px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-8">
+      <div data-slot="summary" className="flex flex-col gap-4 lg:sticky lg:top-20">
       {/* ─── Hero ─── */}
       <header
         className="relative overflow-hidden rounded-[var(--r-2xl)] p-7 text-[var(--ti)] shadow-[var(--sh-md)]"
@@ -360,6 +362,9 @@ export function DictationResultsClient() {
         since={s.startedAt}
         downHint="힌트를 줄이거나 한 번 더 들어 보면 다음에 올라가요"
       />
+      </div>
+
+      <div data-slot="detail" className="flex min-w-0 flex-col gap-4">
 
       {/* ─── 오늘 무엇이 남았나 ─── */}
       <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -521,6 +526,7 @@ export function DictationResultsClient() {
         onRetryMissed={retryMissed}
         retryFailed={retryFailed}
       />
+      </div>
     </div>
   )
 }
