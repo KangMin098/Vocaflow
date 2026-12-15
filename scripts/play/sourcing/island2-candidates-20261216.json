@@ -1,0 +1,52 @@
+{
+  "schema": "vocaflow/play-island2-candidates@1",
+  "generated": "2026-12-16",
+  "island": 2,
+  "loop_kind": "sort_pattern",
+  "method": "Read-only SQL on library_seed_catalog + library_books (sources storyweaver, book_dash, african_storybook, lets_read, gdl; English; licence CC BY without NC/ND). Keyword score on title+description+subjects: same/different/alike/odd one out (3), sort/match/pair/group (3), colour/shape/pattern (2), socks/shoes/buttons/opposites (1). Imported books additionally carry curation_metadata.play_loop drafts (kind sort_pattern, signals). Page text and pictures were NOT inspected here — every candidate still needs page-level confirmation that the pictures show sortable groups (same/different, colour/shape) before a drag_group loop is written.",
+  "baseline": "kids + CC BY stock for island 2 = 1 book (Cube Cat, Cone Cat, 370bacbe, bundle exists).",
+  "notes": [
+    "No DB writes were made. Tier A/B books still need age_band judgement in /admin/play/kid-judge (all are age_band NULL).",
+    "StoryWeaver rows: licence CC BY 4.0 (Pratham), but rights verdict 'hold' where set — body access /read returns 401, so not importable until a public path exists.",
+    "Duplicates across sources (Let's Read / GDL / ASB copies) are listed once with alt_ids."
+  ],
+  "tiers": {
+    "A": "Imported (library_books), sort_pattern draft already, CC BY — judge age_band first",
+    "B": "Imported, CC BY, theme supports grouping but loop draft is another kind or none",
+    "C": "Catalog only (not imported) — strong sorting/matching theme, needs import + rights pass"
+  },
+  "candidates": [
+    {"rank": 1, "tier": "A", "book_id": "377135ae-9190-43dd-8583-6846a180ed57", "title": "Samoosas!", "source": "book_dash", "status": "ready", "license": "CC BY 4.0", "pages_with_images": 14, "signals": ["shape_same:4", "size_order:1", "how_many:1"], "reason": "Triangles vs. imperfect samoosas — explicit shape same/different contrast ('different can be delicious'); natural drag_group same/different by shape."},
+    {"rank": 2, "tier": "A", "book_id": "38e3cd7e-b560-459d-b290-2197ef39b62b", "title": "Different Houses", "source": "lets_read", "status": "published", "license": "CC BY 4.0", "pages_with_images": 8, "signals": ["shape_same:3", "size_order:1", "frame:'my house is' x7"], "reason": "Repeated frame + many house types per page; groupable by material/shape. Already published — fastest path once judged kids."},
+    {"rank": 3, "tier": "A", "book_id": "f1e26d10-3c4f-4163-b392-555fa5b20fed", "title": "Spot and Spike", "source": "lets_read", "status": "ready", "license": "CC BY 4.0", "pages_with_images": 6, "signals": ["shape_same:12"], "reason": "Highest same-shape signal (12); two contrasting characters invite spot/spike sorting."},
+    {"rank": 4, "tier": "A", "book_id": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182", "title": "Look Up", "source": "lets_read", "status": "ready", "license": "CC BY 4.0", "pages_with_images": 11, "signals": ["shape_same:7", "size_order:4", "why:2"], "reason": "Strong same-shape and size signals; sky objects can be grouped by kind/size."},
+    {"rank": 5, "tier": "A", "book_id": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d", "title": "My Special Hair", "source": "book_dash", "status": "ready", "license": "CC BY 4.0", "pages_with_images": 12, "signals": ["shape_same:2", "size_order:2", "why:2", "frame:'my special hair' x5"], "reason": "Hair styles compared across pages; grouping by style (same/different). Check tone (identity theme) in kid-judge."},
+    {"rank": 6, "tier": "A", "book_id": "8fbde1ce-e6b9-443f-83e4-897cb136e331", "title": "Where is the kitten?", "source": "lets_read", "status": "ready", "license": "CC BY 4.0", "pages_with_images": 12, "signals": ["shape_same:1", "frame:'where is the' x11"], "reason": "Search frame — weaker for sorting (closer to island 1 find); keep as fallback."},
+    {"rank": 7, "tier": "A", "book_id": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156", "title": "My cat is hiding", "source": "african_storybook", "status": "ready", "license": "CC BY 4.0", "pages_with_images": 8, "signals": ["shape_same:1", "frame:'where is my' x8"], "reason": "Same as above — find frame, sorting weak."},
+    {"rank": 8, "tier": "A", "book_id": "022d4269-e51f-41d3-a3f0-a69b397521ee", "title": "Visiting grandmother", "source": "african_storybook", "status": "ready", "license": "CC BY 4.0", "pages_with_images": 19, "signals": ["how_many:1", "shape_same:1"], "reason": "Weak signal; long (19 pages)."},
+    {"rank": 9, "tier": "A", "book_id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832", "title": "How Does the Toothpaste Get into the Tube?", "source": "gdl", "status": "ready", "license": "CC-BY-4.0", "pages_with_images": 12, "signals": ["shape_same:3", "size_order:1", "why:1"], "reason": "Process/STEM book; better fit for island 4 (why). Low for island 2."},
+    {"rank": 10, "tier": "B", "book_id": "8709cf4e-468e-4798-84bc-07c4f1a6661e", "title": "Everyone Eats", "source": "lets_read", "status": "ready", "license": "CC BY 4.0", "pages_with_images": 13, "reason": "'Each animal likes different food' — animal↔food matching (잇기) is a direct fit; no loop draft yet."},
+    {"rank": 11, "tier": "B", "book_id": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4", "title": "Whose Voice is This?", "source": "lets_read", "status": "ready", "license": "CC BY 4.0", "pages_with_images": 13, "reason": "Animal↔sound matching; pictures carry the animals."},
+    {"rank": 12, "tier": "B", "book_id": "64cadb30-5c3c-48f1-9809-a28ce8a54c63", "title": "Egg", "source": "book_dash", "status": "published", "license": "CC BY 4.0", "pages_with_images": 11, "reason": "Whose egg? — animal↔egg matching; published."},
+    {"rank": 13, "tier": "B", "book_id": "915bceb9-b20f-436f-9f50-44a1c69f17ee", "title": "Can Duck Jump?", "source": "lets_read", "status": "published", "license": "CC BY 4.0", "pages_with_images": 8, "reason": "Animals grouped by how they move (jump/swim/fly); published."},
+    {"rank": 14, "tier": "B", "book_id": "0d6f3491-56cc-4553-b223-b70ee5488561", "title": "Stick Your Tongue Out", "source": "lets_read", "status": "published", "license": "CC BY 4.0", "pages_with_images": 11, "current_loop": "compare_order", "reason": "Tongues of different shapes/colours — could be re-cast as sort by colour; current draft is island 3."},
+    {"rank": 15, "tier": "B", "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29", "title": "Different Occupations", "source": "lets_read", "status": "published", "license": "CC BY 4.0", "pages_with_images": 12, "reason": "Person↔tool matching possible; vocabulary likely above island 2."},
+    {"rank": 16, "tier": "C", "source": "african_storybook", "source_id": "24702", "title": "Buttons", "license": "CC BY 4.0", "rights_verdict": "pass", "reason": "'Different colours and button qualities' — textbook colour/size sorting; best catalog-only pick."},
+    {"rank": 17, "tier": "C", "source": "african_storybook", "source_id": "34359", "title": "Types of shoes", "license": "CC BY 4.0", "rights_verdict": "pass", "reason": "Shoe types + pairs — sort by type, match pairs."},
+    {"rank": 18, "tier": "C", "source": "african_storybook", "source_id": "1927", "title": "Colours", "license": "CC BY 4.0", "rights_verdict": "pass", "reason": "Colour grouping theme."},
+    {"rank": 19, "tier": "C", "source": "lets_read", "source_id": "0219f8bc-05de-4065-a207-3373211d1efe", "alt_ids": ["gdl:same-same-or-different"], "title": "Same Same or Different", "license": "CC BY 4.0", "rights_verdict": "pass", "reason": "Title is the loop; but theme is friendship — check pictures show comparable pairs."},
+    {"rank": 20, "tier": "C", "source": "lets_read", "source_id": "7de6c39a-59a9-4cd2-8ef6-464ae487561d", "alt_ids": ["gdl:how-the-insects-got-their-colors"], "title": "How the Insects Got Their Colors", "license": "CC BY 4.0", "rights_verdict": "pass", "reason": "Insects grouped by chosen colour."},
+    {"rank": 21, "tier": "C", "source": "african_storybook", "source_id": "32142", "alt_ids": ["african_storybook:918 (imported 86ce7c31, compare_order)"], "title": "A very tall man", "license": "CC BY 4.0", "rights_verdict": "pass", "reason": "Too short/too small vs. 'match his size' — size matching; imported copy is drafted as island 3."},
+    {"rank": 22, "tier": "C", "source": "storyweaver", "source_id": "356866-sorting-things-around-us", "title": "Sorting Things Around Us", "sw_level": "3", "license": "CC BY 4.0", "reason": "Explicit sorting book; blocked by StoryWeaver body access (401)."},
+    {"rank": 23, "tier": "C", "source": "storyweaver", "source_id": "624572-odd-one-out", "title": "Odd one out", "sw_level": "2", "license": "CC BY 4.0", "reason": "Odd-one-out = same/different; StoryWeaver access hold."},
+    {"rank": 24, "tier": "C", "source": "storyweaver", "source_id": "623719-same-or-different", "title": "Same or Different?", "sw_level": "3", "license": "CC BY 4.0", "reason": "Direct loop title; StoryWeaver access hold."},
+    {"rank": 25, "tier": "C", "source": "storyweaver", "source_id": "156431-different-and-similar", "title": "Different and Similar", "sw_level": "2", "license": "CC BY 4.0", "reason": "Direct loop title; StoryWeaver access hold."},
+    {"rank": 26, "tier": "C", "source": "storyweaver", "source_id": "470392-we-like-different-things", "title": "We like Different Things", "sw_level": "1", "license": "CC BY 4.0", "reason": "Level 1 — fills the low-level gap; StoryWeaver access hold."},
+    {"rank": 27, "tier": "C", "source": "storyweaver", "source_id": "104233-creating-oh-no-we-look-the-same", "title": "(Creating) Oh, No! We Look the Same!", "sw_level": "1", "license": "CC BY 4.0", "reason": "Level 1 same/different; title suggests a draft ('Creating') — check quality."},
+    {"rank": 28, "tier": "C", "source": "storyweaver", "source_id": "49721-my-first-pair-of-shoes", "alt_ids": ["african_storybook:10446"], "title": "My First Pair of Shoes", "sw_level": "2", "license": "CC BY 4.0", "reason": "Pair matching; ASB copy (rights pass) is importable."}
+  ],
+  "excluded_examples": [
+    {"title": "Two (Colour-in)", "source": "african_storybook:32478", "why": "rights verdict reject (CC BY 3.0 row)"},
+    {"title": "MATCH OF CRICKET / Destiny Match / boxing match", "why": "'match' = sports/romance, not matching"}
+  ]
+}
