@@ -98,3 +98,17 @@ describe('reviewChoiceCount', () => {
     expect([0, 3, 10, 11, 25, 40, 400].map(reviewDailyLimit)).toEqual([2, 2, 2, 3, 5, 8, 8])
   })
 })
+
+describe('newWordsToday (STEM §3.4 하루 새 낱말)', () => {
+  it('첫 만남이 오늘인 낱말 + 오늘 미리 만난 낱말(전에 만난 것 제외), 한국 날짜 기준', async () => {
+    const { newWordsToday } = await import('../word-memory')
+    const now = new Date('2026-12-16T03:00:00Z') // KST 12:00
+    const ev = [
+      { word: 'sun', correct: true, at: new Date('2026-12-10T01:00:00Z') },
+      { word: 'sun', correct: true, at: new Date('2026-12-16T01:00:00Z') },
+      { word: 'moon', correct: false, at: new Date('2026-12-15T16:00:00Z') }, // KST 12-16 01:00
+      { word: 'star', correct: true, at: new Date('2026-12-15T14:00:00Z') }, // KST 12-15 23:00
+    ]
+    expect(newWordsToday(ev, ['loom', 'sun', 'Moon'], now)).toBe(2) // moon, loom
+  })
+})

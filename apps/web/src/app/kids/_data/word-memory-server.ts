@@ -9,7 +9,7 @@ import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
 import { confirmationKey } from '@/lib/play-content/output-confirmations'
 import { createSupabaseOutputConfirmations } from './play-motto-db'
-import { receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
+import { kstDayStartOf, newWordsToday, receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
 import { computeGrowth, independentStair, independentWeekGain, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
@@ -190,7 +190,7 @@ export async function countRecallCorrect(db: SupabaseClient, guardianId: string,
 
 /** 소유 확인을 마친 뒤의 나무 계산. 실패는 던진다(부르는 쪽이 null 로 숨긴다). */
 async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: string, now: Date): Promise<PlayGrowth> {
-  const [{ evidence, missing }, receipts, confirmedActivityIds, guideReceipts, metWords] = await Promise.all([
+  const [{ evidence, missing }, receipts, confirmedActivityIds, guideReceipts, metWords, metToday] = await Promise.all([
     readPlayWordEvidence(db, guardianId, childId),
     readNewestRows<GrowthRow>((from, to) => db.from('play_activity_receipts').select('course_id,revision,response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
       .order('created_at', { ascending: false }).order('course_id', { ascending: false }).order('revision', { ascending: false }).order('activity_id', { ascending: false }).range(from, to)),
@@ -198,7 +198,7 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
     createSupabaseOutputConfirmations(db, guardianId).list(childId).then(rows => [...new Set(rows.map(confirmationKey))]).catch(() => [] as string[]),
     // 이끎 책 짚기 첫 응답(A7) — 못 읽으면 더하지 않는다(나무·계단은 나머지 기록으로 그대로).
     guideMomentsStore(db, guardianId).list(childId).catch(() => []),
-  ]).then(([evidenceResult, receiptRows, confirmed, guideRows]) => [evidenceResult, receiptRows, confirmed, guideGrowthReceipts(guideRows), guideMetWords(guideRows)] as const)
+  ]).then(([evidenceResult, receiptRows, confirmed, guideRows]) => [evidenceResult, receiptRows, confirmed, guideGrowthReceipts(guideRows), guideMetWords(guideRows), guideMetWords(guideRows.filter(row => new Date(row.readAt).getTime() >= kstDayStartOf(now).getTime()))] as const)
   const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
     ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at),
       ...(typeof row.response.activityId === 'string' ? { activityId: row.response.activityId } : {}), ...(row.course_id && row.revision ? { courseId: row.course_id, revision: row.revision } : {}), independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, ...(typeof row.response.stair === 'number' ? { stair: row.response.stair } : {}) }]
@@ -215,5 +215,5 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
   // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
   // 읽지 못한 영수증이 있으면 알린다(없으면 필드 생략) — 기기 쪽 바닥값(useGrowthFloor)이 줄어든 수를 그대로 그리지 않는다.
   // 네 모습 계단 — 말하기는 보호자 「들었어요」(play_output_confirmations)로 확인된 활동만 오른다.
-  return { ...growth, stairs: independentStair(growthReceipts, confirmedActivityIds), selfWeek: independentWeekGain(growthReceipts, confirmedActivityIds, now), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), ...(missing > 0 ? { degraded: { missing } } : {}) }
+  return { ...growth, stairs: independentStair(growthReceipts, confirmedActivityIds), selfWeek: independentWeekGain(growthReceipts, confirmedActivityIds, now), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), newToday: newWordsToday(evidence, metToday, now), ...(missing > 0 ? { degraded: { missing } } : {}) }
 }

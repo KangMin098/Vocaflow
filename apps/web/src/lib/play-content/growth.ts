@@ -52,6 +52,8 @@ export interface PlayGrowth {
   knownWords?: string[]
   /** 한 번이라도 기억한 낱말 목록(learned 기준, 소문자·정렬). 서버 기록에서 왔을 때만 있다. */
   learnedWords?: string[]
+  /** 오늘(한국 날짜) 처음 만난 낱말 수 — 코스·놀이 기록의 첫 만남 + 책 앞 미리 만나기. 하루 새 낱말 상한(STEM §3.4)에 쓴다. 서버 기록에서 왔을 때만. */
+  newToday?: number
   /** 코스·판을 못 읽어 증거에 넣지 못한 영수증이 있었다(missing = 그 수). 이때 낱말 수는 실제보다 작을 수 있다. 없으면 필드가 없다. */
   degraded?: { missing: number }
   /** 네 모습 계단(PLAY_MOTTO §4·§7.2) — 「스스로」 근거로만 오른다. 서버 기록에서 왔을 때만 있다. */

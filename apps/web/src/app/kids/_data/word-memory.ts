@@ -71,6 +71,25 @@ export function wordMemory(evidence: readonly WordEvidence[], now: Date): Map<st
   return result
 }
 
+const KST_OFFSET_MS = 9 * 3600000
+/** now 가 속한 한국 날짜의 0시(UTC 시각). */
+export function kstDayStartOf(now: Date): Date {
+  const local = new Date(now.getTime() + KST_OFFSET_MS)
+  return new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()) - KST_OFFSET_MS)
+}
+
+/**
+ * 오늘 처음 만난 낱말 수: 기록상 첫 만남이 오늘인 낱말 ∪ 오늘 책 앞에서 미리 만난 낱말(이미 만난 적 있는 낱말은 빼고). 하루 새 낱말 상한의 newToday.
+ */
+export function newWordsToday(evidence: readonly WordEvidence[], metToday: readonly string[], now: Date): number {
+  const start = kstDayStartOf(now).getTime()
+  const first = new Map<string, number>()
+  for (const item of evidence) { const key = item.word.toLowerCase(); const t = item.at.getTime(); if (!first.has(key) || t < first.get(key)!) first.set(key, t) }
+  const fresh = new Set([...first].filter(([, t]) => t >= start).map(([word]) => word))
+  for (const word of metToday) { const key = word.toLowerCase(); if (!first.has(key) || first.get(key)! >= start) fresh.add(key) }
+  return fresh.size
+}
+
 /** 다시 만나기 하루 묶음: 밀린 낱말이 적으면 2개, 밀릴수록 늘려(밀린 수의 1/5, 올림) 최대 REVIEW_DAILY_MAX. 새 낱말이 하루 12개까지 들어와도 복습이 영영 밀리지 않게 한다. */
 export const REVIEW_DAILY_MIN = 2
 export const REVIEW_DAILY_MAX = 8

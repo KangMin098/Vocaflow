@@ -73,14 +73,14 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
  * 계약 판 3 §6 → 미리 만나기 화면 값. 어드민이 관문 통과 낱말만 넣으므로 gatePassed. 그림은 쪽 그림(자른 장면이 생기기 전까지).
  * read_as 가 있으면 그 책 문장 속 클립(clips[1])만 쓴다. known(「내 단어」: 지금 아는 낱말 ∪ 한 번이라도 기억한 낱말)은 빼고, 상한(책당 8·섬 1~2 하루 8)을 건다.
  */
-export function premeetWords(elements: unknown, pages: readonly { image: string }[], island: number, known: ReadonlySet<string> = new Set()): StoryMeetWord[] {
+export function premeetWords(elements: unknown, pages: readonly { image: string }[], island: number, known: ReadonlySet<string> = new Set(), newToday = 0): StoryMeetWord[] {
   const words: StoryMeetWord[] = readPremeet(elements).words.flatMap(w => {
     const picture = pages[w.page - 1]?.image ?? null
     if (!picture) return []
     const sound = w.read_as ? wordClipSrc(w.clips?.[1]) : (wordClipSrc(w.clips?.[0]) ?? wordClipSrc(w.clips?.[1]))
     return [{ word: w.word, gatePassed: true, abstract: false, bookCount: 1, sound, picture, scenePage: w.page - 1 }]
   })
-  return planStoryMeet(words, known, 0, island).meet
+  return planStoryMeet(words, known, newToday, island).meet
 }
 
 async function readRows(db: SupabaseClient, statuses: string[]): Promise<{ bundles: BundleRow[]; books: Map<string, BookRow> }> {
@@ -134,6 +134,7 @@ async function withoutKnownMeet(books: GuideBook[], childId: string, raw: Map<st
   const { loadPlayGrowth } = await import('./word-memory-server')
   const growth = await loadPlayGrowth(childId, now).catch(() => null)
   const known = new Set([...(growth?.knownWords ?? []), ...(growth?.learnedWords ?? [])].map(word => word.toLowerCase()))
-  if (!known.size) return books
-  return books.map(book => (book.meet.length && raw.has(book.id) ? { ...book, meet: premeetWords(raw.get(book.id)!.elements, book.pages, book.guide?.island ?? 3, known) } : book))
+  const newToday = growth?.newToday ?? 0
+  if (!known.size && !newToday) return books
+  return books.map(book => (book.meet.length && raw.has(book.id) ? { ...book, meet: premeetWords(raw.get(book.id)!.elements, book.pages, book.guide?.island ?? 3, known, newToday) } : book))
 }
