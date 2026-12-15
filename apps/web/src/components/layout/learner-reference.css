@@ -107,6 +107,9 @@
   .growth-memory-detail > aside > p:first-child { font-size: 15px; }
   /* 되찾은 단어 · 28일 흐름은 한 줄 전체 폭에 나란히 — 왼쪽 칸에만 쌓이면 오른쪽 칸이 ~500px 비었다(실측 2026-12-15) */
   .dashboard-reference__history { grid-column: 1 / -1; }
+  /* 과정 카드는 옆 「기억이 버티는 시간」 높이까지 채운다 — 카드 아래 ~300px 빈 칸(실측 2026-12-15) */
+  .dashboard-reference > [data-testid="course-progress-surface"] { margin: 0; display: flex; flex-direction: column; }
+  .dashboard-reference > [data-testid="course-progress-surface"] > :only-child { flex: 1; }
   .dashboard-reference__history > div { grid-template-columns: 1fr 1fr; gap: 32px; }
   .dashboard-reference__history > div > section { padding: 28px; }
   .dashboard-reference__reach, .dashboard-reference__manage { grid-column: 1 / -1; }
