@@ -1,0 +1,2072 @@
+{
+ "made": "2026-12-15",
+ "model": "gemini-3.8-flash-tts",
+ "listenModel": "gemini-3.8-flash",
+ "book": {
+  "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+  "title": "How Do You Sleep?"
+ },
+ "voices": {
+  "narrator": {
+   "voice": "Sulafat",
+   "why": "따뜻한 여성 — 기존 원어 모델과 같은 목소리(앱의 목소리)"
+  },
+  "characters": [
+   {
+    "voice": "Puck",
+    "why": "밝고 장난스러운 남성 — 동물 대답 1"
+   },
+   {
+    "voice": "Leda",
+    "why": "젊고 밝은 여성 — 동물 대답 2(cheer 와 같은 계열)"
+   },
+   {
+    "voice": "Zephyr",
+    "why": "밝은 여성 — 동물 대답 3"
+   }
+  ]
+ },
+ "styles": {
+  "book": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+  "clear": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+  "question": "Asking a real, curious question; let the voice rise at the end.",
+  "answer": "An animal answering happily in its own voice."
+ },
+ "limits": {
+  "attempts": 100,
+  "triesPerClip": 3,
+  "dollars": 0.3,
+  "tokensPerSecond": 25,
+  "dollarsPerMillion": 9
+ },
+ "stopped": "attempts",
+ "attempts": 100,
+ "spend": {
+  "tokensFromUsage": 3513,
+  "tokensEstimatedFromSeconds": 0,
+  "dollars": 0.0316,
+  "usageSample": [
+   {
+    "total_tokens": 76,
+    "total_input_tokens": 7,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 7
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 69,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 69
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 7
+   },
+   {
+    "total_tokens": 69,
+    "total_input_tokens": 8,
+    "input_tokens_by_modality": [
+     {
+      "modality": "text",
+      "tokens": 8
+     }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 61,
+    "output_tokens_by_modality": [
+     {
+      "modality": "audio",
+      "tokens": 61
+     }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 0,
+    "initial_input_tokens": 8
+   }
+  ]
+ },
+ "checks": {
+  "1": {
+   "pass": null,
+   "narratorClips": 12,
+   "loudnessStdDb": 1.04,
+   "pitchStdSemitones": 2.29,
+   "plainLoudnessStdDb": 0,
+   "plainPitchStdSemitones": 0,
+   "rule": "이야기 낭독자 문장 크기 표준편차 ≤2dB · 중앙 음높이 표준편차 ≤2반음",
+   "have": "13/18",
+   "status": "INCOMPLETE"
+  },
+  "2": {
+   "pass": null,
+   "matched": "0/4",
+   "byKind": {
+    "whisper": [
+     {
+      "id": "c2-whisper-1",
+      "match": false
+     },
+     {
+      "id": "c2-whisper-2",
+      "match": false
+     }
+    ],
+    "loud": [
+     {
+      "id": "c2-loud-1",
+      "match": false
+     },
+     {
+      "id": "c2-loud-2",
+      "match": false
+     }
+    ]
+   },
+   "rule": "속삭임 2·큰 소리 2 모두 받아 적기 일치",
+   "have": "0/4",
+   "status": "INCOMPLETE"
+  },
+  "3": {
+   "pass": null,
+   "hitRate": 1,
+   "marks": 4,
+   "hits": 4,
+   "matched": "2/6",
+   "detail": [
+    {
+     "id": "c3-pause-4",
+     "match": true,
+     "leak": false,
+     "marks": 2,
+     "hits": 2,
+     "gaps": 5
+    },
+    {
+     "id": "c3-pause-5",
+     "match": true,
+     "leak": false,
+     "marks": 2,
+     "hits": 2,
+     "gaps": 4
+    }
+   ],
+   "rule": "표시 자리(낱말 비례 예상 시각 ±15%)의 90% 이상에서 0.15초 넘는 무음 + 표시를 읽지 않음",
+   "have": "2/6",
+   "status": "INCOMPLETE"
+  },
+  "4": {
+   "pass": true,
+   "pairs": 10,
+   "maxAbsDeltaDb": 2.23,
+   "meanAbsDeltaDb": 1.31,
+   "detail": [
+    {
+     "page": 1,
+     "voice": "Puck",
+     "deltaDb": -1.9,
+     "pitchSt": -11.67
+    },
+    {
+     "page": 2,
+     "voice": "Leda",
+     "deltaDb": 1.14,
+     "pitchSt": -3.28
+    },
+    {
+     "page": 3,
+     "voice": "Zephyr",
+     "deltaDb": -0.08,
+     "pitchSt": -5.3
+    },
+    {
+     "page": 4,
+     "voice": "Puck",
+     "deltaDb": -1.82,
+     "pitchSt": -9.75
+    },
+    {
+     "page": 5,
+     "voice": "Leda",
+     "deltaDb": 1.8,
+     "pitchSt": -1.94
+    },
+    {
+     "page": 6,
+     "voice": "Zephyr",
+     "deltaDb": 0.77,
+     "pitchSt": -1.58
+    },
+    {
+     "page": 7,
+     "voice": "Puck",
+     "deltaDb": -1.07,
+     "pitchSt": -3.26
+    },
+    {
+     "page": 8,
+     "voice": "Leda",
+     "deltaDb": 0.79,
+     "pitchSt": -2.57
+    },
+    {
+     "page": 9,
+     "voice": "Zephyr",
+     "deltaDb": 2.23,
+     "pitchSt": 1.5
+    },
+    {
+     "page": 10,
+     "voice": "Puck",
+     "deltaDb": -1.48,
+     "pitchSt": -9.63
+    }
+   ],
+   "rule": "낭독자 질문 → 인물 대답 크기 차 |Δ| ≤3dB (어색함은 사람 듣기)",
+   "have": "20/20",
+   "status": "PASS"
+  },
+  "5": {
+   "pass": null,
+   "matched": "0/20",
+   "durationMean": 0,
+   "durationCv": null,
+   "pitchStdSemitones": 0,
+   "loudnessStdDb": 0,
+   "concatSeconds": 0,
+   "rule": "20개 모두 일치 · 길이 변동계수 ≤0.35 · 음높이 표준편차 ≤2반음",
+   "have": "0/20",
+   "status": "INCOMPLETE"
+  },
+  "6": {
+   "pass": null,
+   "matched": "0/10",
+   "leaks": [],
+   "note": "받아 적기는 철자만 본다 — 어느 소리로 읽었는지는 사람 듣기",
+   "rule": "10문장 받아 적기 일치·지시 노출 없음",
+   "have": "0/10",
+   "status": "INCOMPLETE"
+  },
+  "7": {
+   "pass": false,
+   "storyRiseRate": 0.27,
+   "clearRiseRate": 0.2,
+   "medianRiseStory": -2.25,
+   "medianRiseClear": -5.24,
+   "detail": [
+    {
+     "id": "story-p01s1",
+     "rise": -8.93
+    },
+    {
+     "id": "clear-p01s1",
+     "rise": -7.34
+    },
+    {
+     "id": "story-p02s1",
+     "rise": -1.47
+    },
+    {
+     "id": "clear-p02s1",
+     "rise": 4.01
+    },
+    {
+     "id": "story-p03s1",
+     "rise": 2.55
+    },
+    {
+     "id": "clear-p03s1",
+     "rise": -7.08
+    },
+    {
+     "id": "story-p04s1",
+     "rise": 2.33
+    },
+    {
+     "id": "clear-p04s1",
+     "rise": -5.47
+    },
+    {
+     "id": "story-p05s1",
+     "rise": -2.25
+    },
+    {
+     "id": "clear-p05s1",
+     "rise": 8.59
+    },
+    {
+     "id": "story-p06s1",
+     "rise": -4.87
+    },
+    {
+     "id": "clear-p06s1",
+     "rise": -5.24
+    },
+    {
+     "id": "story-p07s1",
+     "rise": 7.49
+    },
+    {
+     "id": "clear-p07s1",
+     "rise": -5.21
+    },
+    {
+     "id": "story-p08s1",
+     "rise": -2.62
+    },
+    {
+     "id": "story-p09s1",
+     "rise": -4.4
+    },
+    {
+     "id": "clear-p09s1",
+     "rise": -11.77
+    },
+    {
+     "id": "story-p10s1",
+     "rise": 0.58
+    },
+    {
+     "id": "clear-p10s1",
+     "rise": -4.33
+    },
+    {
+     "id": "story-p11s1",
+     "rise": -9.81
+    },
+    {
+     "id": "clear-p11s1",
+     "rise": -5.61
+    }
+   ],
+   "rule": "이야기 낭독 질문의 80% 이상에서 끝 300ms 중앙 음높이가 앞보다 ≥1반음 높다 (wh-질문은 내림도 자연스러움 → 사람 듣기)",
+   "have": "11/11",
+   "status": "FAIL"
+  },
+  "8": {
+   "pass": null,
+   "matched": "21/23",
+   "secondsPerWord": {
+    "min": 0.502,
+    "median": 0.624,
+    "max": 1.391
+   },
+   "outOfRange": [
+    {
+     "id": "clear-p11s2",
+     "spw": 1.391
+    }
+   ],
+   "rule": "또렷한 낭독 전부 받아 적기 일치 · 낱말당 0.25~0.9초",
+   "have": "21/23",
+   "status": "INCOMPLETE"
+  },
+  "storyTranscript": "22/23"
+ },
+ "clips": [
+  {
+   "id": "story-p01s1",
+   "check": "base",
+   "set": "story",
+   "page": 1,
+   "text": "How do you sleep, bird?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, bird?",
+   "leak": false,
+   "seconds": 2.571,
+   "loudnessDb": -16.74,
+   "pitchHz": 303.8,
+   "rise": -8.93,
+   "gaps": [
+    [
+     0.31,
+     0.46
+    ],
+    [
+     1.45,
+     1.69
+    ],
+    [
+     2.16,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "clear-p01s1",
+   "check": "base",
+   "set": "clear",
+   "page": 1,
+   "text": "How do you sleep, bird?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, bird?",
+   "leak": false,
+   "seconds": 3.181,
+   "loudnessDb": -15.67,
+   "pitchHz": 260.9,
+   "rise": -7.34,
+   "gaps": [
+    [
+     1.97,
+     2.44
+    ],
+    [
+     2.82,
+     3.01
+    ]
+   ]
+  },
+  {
+   "id": "story-p01s2",
+   "check": "base",
+   "set": "story",
+   "page": 1,
+   "text": "I fly in my sleep.",
+   "question": false,
+   "speaker": "Puck",
+   "voice": "Puck",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 1,
+   "match": true,
+   "heard": "I fly in my sleep",
+   "leak": false,
+   "seconds": 3.021,
+   "loudnessDb": -18.64,
+   "pitchHz": 154.8,
+   "rise": 16.08,
+   "gaps": []
+  },
+  {
+   "id": "clear-p01s2",
+   "check": "base",
+   "set": "clear",
+   "page": 1,
+   "text": "I fly in my sleep.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "I fly in my sleep",
+   "leak": false,
+   "seconds": 2.901,
+   "loudnessDb": -16.19,
+   "pitchHz": 242.4,
+   "rise": 3.12,
+   "gaps": []
+  },
+  {
+   "id": "story-p02s1",
+   "check": "base",
+   "set": "story",
+   "page": 2,
+   "text": "How do you sleep, bat?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, Bat?",
+   "leak": false,
+   "seconds": 3.261,
+   "loudnessDb": -17.31,
+   "pitchHz": 263.7,
+   "rise": -1.47,
+   "gaps": [
+    [
+     2,
+     2.26
+    ],
+    [
+     2.73,
+     3.09
+    ]
+   ]
+  },
+  {
+   "id": "clear-p02s1",
+   "check": "base",
+   "set": "clear",
+   "page": 2,
+   "text": "How do you sleep, bat?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, bat?",
+   "leak": false,
+   "seconds": 3.121,
+   "loudnessDb": -16.33,
+   "pitchHz": 282.4,
+   "rise": 4.01,
+   "gaps": [
+    [
+     1.95,
+     2.36
+    ],
+    [
+     2.68,
+     2.83
+    ]
+   ]
+  },
+  {
+   "id": "story-p02s2",
+   "check": "base",
+   "set": "story",
+   "page": 2,
+   "text": "I sleep upside down.",
+   "question": false,
+   "speaker": "Leda",
+   "voice": "Leda",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 1,
+   "match": true,
+   "heard": "I sleep upside down.",
+   "leak": false,
+   "seconds": 2.441,
+   "loudnessDb": -16.17,
+   "pitchHz": 218.2,
+   "rise": -1.52,
+   "gaps": [
+    [
+     1.95,
+     2.27
+    ]
+   ]
+  },
+  {
+   "id": "clear-p02s2",
+   "check": "base",
+   "set": "clear",
+   "page": 2,
+   "text": "I sleep upside down.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "I sleep upside down.",
+   "leak": false,
+   "seconds": 2.928,
+   "loudnessDb": -16.52,
+   "pitchHz": 244.9,
+   "rise": 3.26,
+   "gaps": [
+    [
+     1.18,
+     1.55
+    ]
+   ]
+  },
+  {
+   "id": "story-p03s1",
+   "check": "base",
+   "set": "story",
+   "page": 3,
+   "text": "How do you sleep, bullfrog?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, bullfrog?",
+   "leak": false,
+   "seconds": 2.661,
+   "loudnessDb": -17.26,
+   "pitchHz": 252.6,
+   "rise": 2.55,
+   "gaps": [
+    [
+     1.31,
+     1.48
+    ],
+    [
+     1.5,
+     1.73
+    ]
+   ]
+  },
+  {
+   "id": "clear-p03s1",
+   "check": "base",
+   "set": "clear",
+   "page": 3,
+   "text": "How do you sleep, bullfrog?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, Bullfrog?",
+   "leak": false,
+   "seconds": 3.061,
+   "loudnessDb": -16.8,
+   "pitchHz": 263.7,
+   "rise": -7.08,
+   "gaps": [
+    [
+     1.74,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "story-p03s2",
+   "check": "base",
+   "set": "story",
+   "page": 3,
+   "text": "I rest on my side.",
+   "question": false,
+   "speaker": "Zephyr",
+   "voice": "Zephyr",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 1,
+   "match": true,
+   "heard": "I rest on my side.",
+   "leak": false,
+   "seconds": 2.061,
+   "loudnessDb": -17.34,
+   "pitchHz": 186,
+   "rise": -4.2,
+   "gaps": []
+  },
+  {
+   "id": "clear-p03s2",
+   "check": "base",
+   "set": "clear",
+   "page": 3,
+   "text": "I rest on my side.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "I rest on my side.",
+   "leak": false,
+   "seconds": 3.181,
+   "loudnessDb": -16.53,
+   "pitchHz": 228.6,
+   "rise": -6.29,
+   "gaps": [
+    [
+     1.03,
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "story-p04s1",
+   "check": "base",
+   "set": "story",
+   "page": 4,
+   "text": "How do you sleep, octopus?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, octopus?",
+   "leak": false,
+   "seconds": 2.791,
+   "loudnessDb": -17.72,
+   "pitchHz": 224.3,
+   "rise": 2.33,
+   "gaps": [
+    [
+     1.57,
+     1.78
+    ]
+   ]
+  },
+  {
+   "id": "clear-p04s1",
+   "check": "base",
+   "set": "clear",
+   "page": 4,
+   "text": "How do you sleep, octopus?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 2,
+   "match": true,
+   "heard": "How do you sleep, Octopus?",
+   "leak": false,
+   "seconds": 2.511,
+   "loudnessDb": -16.71,
+   "pitchHz": 296.3,
+   "rise": -5.47,
+   "gaps": [
+    [
+     1.35,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "story-p04s2",
+   "check": "base",
+   "set": "story",
+   "page": 4,
+   "text": "I change colour in my dreams.",
+   "question": false,
+   "speaker": "Puck",
+   "voice": "Puck",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 2,
+   "match": true,
+   "heard": "I change color in my dreams.",
+   "leak": false,
+   "seconds": 3.001,
+   "loudnessDb": -19.54,
+   "pitchHz": 127.7,
+   "rise": -0.72,
+   "gaps": [
+    [
+     1.41,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "clear-p04s2",
+   "check": "base",
+   "set": "clear",
+   "page": 4,
+   "text": "I change colour in my dreams.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "I change color in my dreams.",
+   "leak": false,
+   "seconds": 3.881,
+   "loudnessDb": -17.38,
+   "pitchHz": 220.2,
+   "rise": -6.08,
+   "gaps": [
+    [
+     1.73,
+     2.04
+    ]
+   ]
+  },
+  {
+   "id": "story-p05s1",
+   "check": "base",
+   "set": "story",
+   "page": 5,
+   "text": "How do you sleep, duck?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, duck?",
+   "leak": false,
+   "seconds": 3.091,
+   "loudnessDb": -17.73,
+   "pitchHz": 237.6,
+   "rise": -2.25,
+   "gaps": [
+    [
+     1.85,
+     2
+    ],
+    [
+     2.05,
+     2.31
+    ],
+    [
+     2.65,
+     2.92
+    ]
+   ]
+  },
+  {
+   "id": "clear-p05s1",
+   "check": "base",
+   "set": "clear",
+   "page": 5,
+   "text": "How do you sleep, duck?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, Duck?",
+   "leak": false,
+   "seconds": 3.483,
+   "loudnessDb": -16.43,
+   "pitchHz": 260.9,
+   "rise": 8.59,
+   "gaps": [
+    [
+     2.12,
+     2.47
+    ],
+    [
+     2.66,
+     2.85
+    ],
+    [
+     2.9,
+     3.31
+    ]
+   ]
+  },
+  {
+   "id": "story-p05s2",
+   "check": "base",
+   "set": "story",
+   "page": 5,
+   "text": "We take turns to guard each other.",
+   "question": false,
+   "speaker": "Leda",
+   "voice": "Leda",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 1,
+   "match": true,
+   "heard": "We take turns to guard each other.",
+   "leak": false,
+   "seconds": 2.771,
+   "loudnessDb": -15.93,
+   "pitchHz": 212.4,
+   "rise": -6.29,
+   "gaps": [
+    [
+     2.27,
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "clear-p05s2",
+   "check": "base",
+   "set": "clear",
+   "page": 5,
+   "text": "We take turns to guard each other.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "We take turns to guard each other.",
+   "leak": false,
+   "seconds": 4.161,
+   "loudnessDb": -16.88,
+   "pitchHz": 212.4,
+   "rise": -2.29,
+   "gaps": [
+    [
+     1.71,
+     1.9
+    ],
+    [
+     3.58,
+     3.99
+    ]
+   ]
+  },
+  {
+   "id": "story-p06s1",
+   "check": "base",
+   "set": "story",
+   "page": 6,
+   "text": "How do you sleep, baby owl?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, baby owl?",
+   "leak": false,
+   "seconds": 3.261,
+   "loudnessDb": -19.35,
+   "pitchHz": 190.5,
+   "rise": -4.87,
+   "gaps": [
+    [
+     1.77,
+     2.16
+    ]
+   ]
+  },
+  {
+   "id": "clear-p06s1",
+   "check": "base",
+   "set": "clear",
+   "page": 6,
+   "text": "How do you sleep, baby owl?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, baby owl?",
+   "leak": false,
+   "seconds": 3.191,
+   "loudnessDb": -17.13,
+   "pitchHz": 240,
+   "rise": -5.24,
+   "gaps": [
+    [
+     1.55,
+     1.87
+    ]
+   ]
+  },
+  {
+   "id": "story-p06s2",
+   "check": "base",
+   "set": "story",
+   "page": 6,
+   "text": "I sleep on my face.",
+   "question": false,
+   "speaker": "Zephyr",
+   "voice": "Zephyr",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 1,
+   "match": true,
+   "heard": "I sleep on my face",
+   "leak": false,
+   "seconds": 2.591,
+   "loudnessDb": -18.58,
+   "pitchHz": 173.9,
+   "rise": -6.67,
+   "gaps": [
+    [
+     0.84,
+     1.12
+    ],
+    [
+     1.61,
+     1.86
+    ]
+   ]
+  },
+  {
+   "id": "clear-p06s2",
+   "check": "base",
+   "set": "clear",
+   "page": 6,
+   "text": "I sleep on my face.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "I sleep on my face",
+   "leak": false,
+   "seconds": 3.661,
+   "loudnessDb": -17.14,
+   "pitchHz": 214.3,
+   "rise": -17.9,
+   "gaps": [
+    [
+     1.2,
+     1.5
+    ],
+    [
+     3.07,
+     3.49
+    ]
+   ]
+  },
+  {
+   "id": "story-p07s1",
+   "check": "base",
+   "set": "story",
+   "page": 7,
+   "text": "How do you sleep, otter?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, Otter?",
+   "leak": false,
+   "seconds": 2.781,
+   "loudnessDb": -17.4,
+   "pitchHz": 216.2,
+   "rise": 7.49,
+   "gaps": [
+    [
+     1.51,
+     1.67
+    ],
+    [
+     1.69,
+     1.92
+    ],
+    [
+     2.33,
+     2.61
+    ]
+   ]
+  },
+  {
+   "id": "clear-p07s1",
+   "check": "base",
+   "set": "clear",
+   "page": 7,
+   "text": "How do you sleep, otter?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, Otter?",
+   "leak": false,
+   "seconds": 3.581,
+   "loudnessDb": -16.5,
+   "pitchHz": 216.2,
+   "rise": -5.21,
+   "gaps": [
+    [
+     0.67,
+     0.88
+    ],
+    [
+     2.46,
+     2.85
+    ]
+   ]
+  },
+  {
+   "id": "story-p07s2",
+   "check": "base",
+   "set": "story",
+   "page": 7,
+   "text": "We sleep holding hands.",
+   "question": false,
+   "speaker": "Puck",
+   "voice": "Puck",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 1,
+   "match": true,
+   "heard": "We sleep holding hands",
+   "leak": false,
+   "seconds": 2.841,
+   "loudnessDb": -18.47,
+   "pitchHz": 179.1,
+   "rise": -3.02,
+   "gaps": [
+    [
+     0.89,
+     1.13
+    ]
+   ]
+  },
+  {
+   "id": "clear-p07s2",
+   "check": "base",
+   "set": "clear",
+   "page": 7,
+   "text": "We sleep holding hands.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "We sleep holding hands.",
+   "leak": false,
+   "seconds": 3.091,
+   "loudnessDb": -16.68,
+   "pitchHz": 244.9,
+   "rise": -8.81,
+   "gaps": [
+    [
+     1.1,
+     1.35
+    ],
+    [
+     2.66,
+     2.92
+    ]
+   ]
+  },
+  {
+   "id": "story-p08s1",
+   "check": "base",
+   "set": "story",
+   "page": 8,
+   "text": "How do you sleep, walrus?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, walrus?",
+   "leak": false,
+   "seconds": 2.761,
+   "loudnessDb": -17.6,
+   "pitchHz": 240,
+   "rise": -2.62,
+   "gaps": [
+    [
+     1.69,
+     1.89
+    ]
+   ]
+  },
+  {
+   "id": "clear-p08s1",
+   "check": "base",
+   "set": "clear",
+   "page": 8,
+   "text": "How do you sleep, walrus?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h23m45s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "story-p08s2",
+   "check": "base",
+   "set": "story",
+   "page": 8,
+   "text": "I sleep on the land and under the water.",
+   "question": false,
+   "speaker": "Leda",
+   "voice": "Leda",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 2,
+   "match": true,
+   "heard": "I sleep on the land and under the water.",
+   "leak": false,
+   "seconds": 4.501,
+   "loudnessDb": -16.81,
+   "pitchHz": 206.9,
+   "rise": 1.55,
+   "gaps": [
+    [
+     1.95,
+     2.49
+    ],
+    [
+     2.96,
+     3.17
+    ],
+    [
+     4.09,
+     4.33
+    ]
+   ]
+  },
+  {
+   "id": "clear-p08s2",
+   "check": "base",
+   "set": "clear",
+   "page": 8,
+   "text": "I sleep on the land and under the water.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "I sleep on the land and under the water.",
+   "leak": false,
+   "seconds": 4.961,
+   "loudnessDb": -16.45,
+   "pitchHz": 210.5,
+   "rise": 5.65,
+   "gaps": [
+    [
+     1.21,
+     1.4
+    ],
+    [
+     2.41,
+     2.78
+    ],
+    [
+     3.3,
+     3.55
+    ]
+   ]
+  },
+  {
+   "id": "story-p09s1",
+   "check": "base",
+   "set": "story",
+   "page": 9,
+   "text": "How do you sleep, giraffe?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, giraffe?",
+   "leak": false,
+   "seconds": 3.391,
+   "loudnessDb": -18.94,
+   "pitchHz": 198.3,
+   "rise": -4.4,
+   "gaps": [
+    [
+     2.06,
+     2.25
+    ],
+    [
+     2.96,
+     3.22
+    ]
+   ]
+  },
+  {
+   "id": "clear-p09s1",
+   "check": "base",
+   "set": "clear",
+   "page": 9,
+   "text": "How do you sleep, giraffe?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, Giraffe?",
+   "leak": false,
+   "seconds": 2.781,
+   "loudnessDb": -16.92,
+   "pitchHz": 315.8,
+   "rise": -11.77,
+   "gaps": [
+    [
+     1.57,
+     1.85
+    ]
+   ]
+  },
+  {
+   "id": "story-p09s2",
+   "check": "base",
+   "set": "story",
+   "page": 9,
+   "text": "We sleep on each other.",
+   "question": false,
+   "speaker": "Zephyr",
+   "voice": "Zephyr",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 1,
+   "match": true,
+   "heard": "We sleep on each other.",
+   "leak": false,
+   "seconds": 2.181,
+   "loudnessDb": -16.71,
+   "pitchHz": 216.2,
+   "rise": -3.7,
+   "gaps": [
+    [
+     1.83,
+     2.01
+    ]
+   ]
+  },
+  {
+   "id": "clear-p09s2",
+   "check": "base",
+   "set": "clear",
+   "page": 9,
+   "text": "We sleep on each other.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "We sleep on each other.",
+   "leak": false,
+   "seconds": 2.991,
+   "loudnessDb": -17.13,
+   "pitchHz": 258.1,
+   "rise": -7.08,
+   "gaps": [
+    [
+     1.31,
+     1.56
+    ]
+   ]
+  },
+  {
+   "id": "story-p10s1",
+   "check": "base",
+   "set": "story",
+   "page": 10,
+   "text": "How do you sleep, meerkat?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 3,
+   "match": true,
+   "heard": "How do you sleep, meerkat?",
+   "leak": false,
+   "seconds": 2.641,
+   "loudnessDb": -16.74,
+   "pitchHz": 266.7,
+   "rise": 0.58,
+   "gaps": [
+    [
+     1.53,
+     1.71
+    ]
+   ]
+  },
+  {
+   "id": "clear-p10s1",
+   "check": "base",
+   "set": "clear",
+   "page": 10,
+   "text": "How do you sleep, meerkat?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, Meerkat?",
+   "leak": false,
+   "seconds": 3.031,
+   "loudnessDb": -18.39,
+   "pitchHz": 218.2,
+   "rise": -4.33,
+   "gaps": [
+    [
+     1.89,
+     2.08
+    ]
+   ]
+  },
+  {
+   "id": "story-p10s2",
+   "check": "base",
+   "set": "story",
+   "page": 10,
+   "text": "We sleep in a heap.",
+   "question": false,
+   "speaker": "Puck",
+   "voice": "Puck",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+   "tries": 2,
+   "match": true,
+   "heard": "We sleep in a heap",
+   "leak": false,
+   "seconds": 2.171,
+   "loudnessDb": -18.22,
+   "pitchHz": 152.9,
+   "rise": -4.69,
+   "gaps": [
+    [
+     1.76,
+     1.92
+    ]
+   ]
+  },
+  {
+   "id": "clear-p10s2",
+   "check": "base",
+   "set": "clear",
+   "page": 10,
+   "text": "We sleep in a heap.",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "We sleep in a heap.",
+   "leak": false,
+   "seconds": 3.121,
+   "loudnessDb": -18.09,
+   "pitchHz": 237.6,
+   "rise": 13.22,
+   "gaps": [
+    [
+     1.31,
+     1.65
+    ],
+    [
+     2.79,
+     2.95
+    ]
+   ]
+  },
+  {
+   "id": "story-p11s1",
+   "check": "base",
+   "set": "story",
+   "page": 11,
+   "text": "How do you sleep, Pula?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+   "tries": 3,
+   "match": true,
+   "heard": "How do you sleep, Pula?",
+   "leak": false,
+   "seconds": 2.521,
+   "loudnessDb": -17.57,
+   "pitchHz": 252.6,
+   "rise": -9.81,
+   "gaps": [
+    [
+     1.59,
+     1.83
+    ]
+   ]
+  },
+  {
+   "id": "clear-p11s1",
+   "check": "base",
+   "set": "clear",
+   "page": 11,
+   "text": "How do you sleep, Pula?",
+   "question": true,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "How do you sleep, Pula?",
+   "leak": false,
+   "seconds": 3.091,
+   "loudnessDb": -17.45,
+   "pitchHz": 250,
+   "rise": -5.61,
+   "gaps": [
+    [
+     1.96,
+     2.34
+    ]
+   ]
+  },
+  {
+   "id": "story-p11s2",
+   "check": "base",
+   "set": "story",
+   "page": 11,
+   "text": "Goodnight!",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h22m2s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "clear-p11s2",
+   "check": "base",
+   "set": "clear",
+   "page": 11,
+   "text": "Goodnight!",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 2,
+   "match": true,
+   "heard": "Good night.",
+   "leak": false,
+   "seconds": 1.391,
+   "loudnessDb": -14.8,
+   "pitchHz": 214.3,
+   "rise": 3.8,
+   "gaps": [
+    [
+     0.97,
+     1.22
+    ]
+   ]
+  },
+  {
+   "id": "story-p11s3",
+   "check": "base",
+   "set": "story",
+   "page": 11,
+   "text": "Sleep tight",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+   "tries": 1,
+   "match": true,
+   "heard": "Sleep tight",
+   "leak": false,
+   "seconds": 1.521,
+   "loudnessDb": -15.28,
+   "pitchHz": 260.9,
+   "rise": 6.95,
+   "gaps": [
+    [
+     1.03,
+     1.35
+    ]
+   ]
+  },
+  {
+   "id": "clear-p11s3",
+   "check": "base",
+   "set": "clear",
+   "page": 11,
+   "text": "Sleep tight",
+   "question": false,
+   "speaker": "narrator",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h21m31s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c1-plain-1",
+   "check": 1,
+   "text": "How do you sleep, bird?",
+   "voice": "Sulafat",
+   "style": null,
+   "tries": 3,
+   "match": true,
+   "heard": "How do you sleep, bird?",
+   "leak": false,
+   "seconds": 1.971,
+   "loudnessDb": -15.87,
+   "pitchHz": 235.3,
+   "rise": -10.13,
+   "gaps": [
+    [
+     1.52,
+     1.8
+    ]
+   ]
+  },
+  {
+   "id": "c1-plain-2",
+   "check": 1,
+   "text": "How do you sleep, otter?",
+   "voice": "Sulafat",
+   "style": null,
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h20m49s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c1-plain-3",
+   "check": 1,
+   "text": "How do you sleep, meerkat?",
+   "voice": "Sulafat",
+   "style": null,
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h20m35s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c1-plain-4",
+   "check": 1,
+   "text": "Goodnight!",
+   "voice": "Sulafat",
+   "style": null,
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h20m5s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c1-plain-5",
+   "check": 1,
+   "text": "How do you sleep, Pula?",
+   "voice": "Sulafat",
+   "style": null,
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h19m34s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c2-whisper-1",
+   "check": 2,
+   "kind": "whisper",
+   "text": "We sleep in a heap.",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Whisper this softly, as if a baby is asleep nearby, but keep every word clear.",
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h19m22s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c2-whisper-2",
+   "check": 2,
+   "kind": "whisper",
+   "text": "Goodnight! Sleep tight.",
+   "voice": "Sulafat",
+   "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Whisper this softly, as if a baby is asleep nearby, but keep every word clear.",
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h18m58s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c2-loud-1",
+   "check": 2,
+   "kind": "loud",
+   "text": "I fly in my sleep.",
+   "voice": "Puck",
+   "style": "Loud, proud and excited, calling out across the sky, every word clear.",
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h18m21s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c2-loud-2",
+   "check": 2,
+   "kind": "loud",
+   "text": "I change colour in my dreams.",
+   "voice": "Leda",
+   "style": "Loud, amazed and excited, almost shouting with joy, every word clear.",
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h17m44s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c3-pause-1",
+   "check": 3,
+   "text": "The little bat hangs upside down <short pause> in a dark and quiet cave <short pause> and sleeps all day long.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 3,
+   "match": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "c3-pause-2",
+   "check": 3,
+   "text": "The two otters float on the water <short pause> and hold hands <short pause> so they do not drift apart.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h17m or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c3-pause-3",
+   "check": 3,
+   "text": "The tall giraffes lie down together <short pause> and rest their long necks <short pause> on each other.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 3,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h16m24s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c3-pause-4",
+   "check": 3,
+   "text": "One duck keeps watch <short pause> while the other duck sleeps <short pause> and then they take turns.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "One duck keeps watch while the other duck sleeps, and then they take turns.",
+   "leak": false,
+   "seconds": 8.341,
+   "loudnessDb": -16.64,
+   "pitchHz": 222.2,
+   "rise": 9.89,
+   "gaps": [
+    [
+     1.33,
+     1.57
+    ],
+    [
+     2.63,
+     3.32
+    ],
+    [
+     5.35,
+     6.05
+    ],
+    [
+     6.66,
+     6.88
+    ],
+    [
+     7.94,
+     8.17
+    ]
+   ]
+  },
+  {
+   "id": "c3-pause-5",
+   "check": 3,
+   "text": "The baby owl is so sleepy <short pause> that it puts its face down <short pause> and sleeps on its tummy.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": true,
+   "heard": "The baby owl is so sleepy that it puts its face down and sleeps on its tummy.",
+   "leak": false,
+   "seconds": 8.631,
+   "loudnessDb": -18.14,
+   "pitchHz": 240,
+   "rise": 1.44,
+   "gaps": [
+    [
+     1.74,
+     1.89
+    ],
+    [
+     3.56,
+     3.98
+    ],
+    [
+     4.27,
+     4.42
+    ],
+    [
+     6.19,
+     6.44
+    ]
+   ]
+  },
+  {
+   "id": "c3-pause-6",
+   "check": 3,
+   "text": "All the meerkats pile up in a heap <short pause> to stay warm <short pause> until the sun comes up.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+   "tries": 1,
+   "match": false,
+   "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 100 requests per day on Tier 1). Please retry in 3h16m24s or upgrade your tier at https://aistudio.google.com/rate-limit.\",\"code\":\"too_many_requests\"}}"
+  },
+  {
+   "id": "c5-num-01",
+   "check": 5,
+   "text": "One.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-02",
+   "check": 5,
+   "text": "Two.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-03",
+   "check": 5,
+   "text": "Three.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-04",
+   "check": 5,
+   "text": "Four.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-05",
+   "check": 5,
+   "text": "Five.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-06",
+   "check": 5,
+   "text": "Six.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-07",
+   "check": 5,
+   "text": "Seven.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-08",
+   "check": 5,
+   "text": "Eight.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-09",
+   "check": 5,
+   "text": "Nine.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-10",
+   "check": 5,
+   "text": "Ten.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-11",
+   "check": 5,
+   "text": "Eleven.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-12",
+   "check": 5,
+   "text": "Twelve.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-13",
+   "check": 5,
+   "text": "Thirteen.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-14",
+   "check": 5,
+   "text": "Fourteen.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-15",
+   "check": 5,
+   "text": "Fifteen.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-16",
+   "check": 5,
+   "text": "Sixteen.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-17",
+   "check": 5,
+   "text": "Seventeen.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-18",
+   "check": 5,
+   "text": "Eighteen.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-19",
+   "check": 5,
+   "text": "Nineteen.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c5-num-20",
+   "check": 5,
+   "text": "Twenty.",
+   "voice": "Sulafat",
+   "style": "Counting objects with a child: say this one number once, clearly, at a steady medium pitch and even length, falling slightly at the end.",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-read-1",
+   "check": 6,
+   "word": "read",
+   "hint": "Say 'read' as REED (present tense).",
+   "text": "I read a book every night.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'read' as REED (present tense).",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-read-2",
+   "check": 6,
+   "word": "read",
+   "hint": "Say 'read' as RED (past tense).",
+   "text": "Last night I read a book.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'read' as RED (past tense).",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-live-1",
+   "check": 6,
+   "word": "live",
+   "hint": "Say 'live' as LIV (to live somewhere).",
+   "text": "Owls live in trees.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'live' as LIV (to live somewhere).",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-live-2",
+   "check": 6,
+   "word": "live",
+   "hint": "Say 'live' as LYVE (alive).",
+   "text": "We saw a live owl.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'live' as LYVE (alive).",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-wind-1",
+   "check": 6,
+   "word": "wind",
+   "hint": "Say 'wind' as WIND rhyming with 'pinned' (moving air).",
+   "text": "The wind is cold.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'wind' as WIND rhyming with 'pinned' (moving air).",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-wind-2",
+   "check": 6,
+   "word": "wind",
+   "hint": "Say 'wind' as WYND rhyming with 'find' (to turn).",
+   "text": "Wind the toy clock.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'wind' as WYND rhyming with 'find' (to turn).",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-tear-1",
+   "check": 6,
+   "word": "tear",
+   "hint": "Say 'tear' as TEER rhyming with 'ear' (from crying).",
+   "text": "A tear fell from her eye.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'tear' as TEER rhyming with 'ear' (from crying).",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-tear-2",
+   "check": 6,
+   "word": "tear",
+   "hint": "Say 'tear' as TAIR rhyming with 'bear' (to rip).",
+   "text": "Do not tear the page.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'tear' as TAIR rhyming with 'bear' (to rip).",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-bow-1",
+   "check": 6,
+   "word": "bow",
+   "hint": "Say 'bow' as BOW rhyming with 'cow' (bending forward).",
+   "text": "The bird takes a bow.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'bow' as BOW rhyming with 'cow' (bending forward).",
+   "tries": 0,
+   "match": false
+  },
+  {
+   "id": "c6-bow-2",
+   "check": 6,
+   "word": "bow",
+   "hint": "Say 'bow' as BOH rhyming with 'go' (a ribbon).",
+   "text": "She has a red bow.",
+   "voice": "Sulafat",
+   "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced. Say 'bow' as BOH rhyming with 'go' (a ribbon).",
+   "tries": 0,
+   "match": false
+  }
+ ],
+ "generated": 46
+}
