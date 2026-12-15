@@ -16,7 +16,7 @@ const aiReviews = () => [ai('english', 'ai-en'), ai('fact', 'ai-fact'), ai('tone
 const pack = (over: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
   version: 1, grade: 'B', island: 3, learnKo: '이 책으로 세는 법을 만나요', producer: 'p1',
   loop: { kind: 'find_count', question_en: 'How many cats?', options: [3, 5, 7], evidence_page: 4, check: { method: 'tap_count', answer: 5 }, estimate_scored: false },
-  page_notes: { page: 4, items: [1, 2, 3, 4, 5].map((i) => ({ label: 'cat', x: i * 10, y: 50 })), count: 5, confirmed_by: 'ai-notes', confirmed_at: 't', confirmed_kind: 'ai_review' },
+  page_notes: { page: 4, items: [1, 2, 3, 4, 5].map((i) => ({ label: 'cat', x: i * 10, y: 50 })), count: 5, confirmed_by: 'ai-notes', confirmed_at: 't', confirmed_kind: 'ai_review', confirmations: [{ actor: 'ai:codex:notes', kind: 'ai_review', ai_model: 'codex', at: 't', verdict: 'confirmed' }] },
   linkKind: 'find', moments: { open: { ...moment(true), en: 'How many cats?' }, point: { ...moment(true), parentKo: '4쪽 고양이를 세어 보자.', en: 'How many cats here?' }, link: moment(false) },
   voice: { open: 'a', point: 'b', link: 'c', pipOpen: 'd', pipPoint: 'e', pipLink: 'f' },
   reviews: aiReviews(),
@@ -32,6 +32,29 @@ describe('production gate unchanged', () => {
     expect(r.ok).toBe(false)
     expect(r.reasons).toEqual(expect.arrayContaining(['review.english', 'review.tone_safety', 'review.similarity', 'ready.page_notes.ai_confirmed_only']))
   })
+})
+
+describe('two independent AI note confirmers', () => {
+  const notes = pack().page_notes!
+  it('blocks dev release with only one AI confirmer', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [] } })).reasons).toContain('dev.page_notes.second_ai_missing'))
+  it('does not count the same actor twice', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [{ actor: 'ai-notes', kind: 'ai_review', ai_model: 'm', at: 't', verdict: 'confirmed' }] } })).reasons).toContain('dev.page_notes.second_ai_missing'))
+  it('needs ai_model on the second confirmer', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [{ actor: 'ai:codex:notes', kind: 'ai_review', at: 't', verdict: 'confirmed' }] } })).reasons).toContain('dev.page_notes.second_ai_missing'))
+  it('blocks on a rejecting AI confirmer', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [...notes.confirmations!, { actor: 'ai:x', kind: 'ai_review', ai_model: 'x', at: 't', verdict: 'rejected' }] } })).reasons).toContain('dev.page_notes.ai_rejected'))
+  it('production gate still blocks two AI confirmers (human required)', () => {
+    const r = guidePublishGate({ guide: pack(), ...base })
+    expect(r.ok).toBe(false)
+    expect(r.reasons).toContain('ready.page_notes.ai_confirmed_only')
+  })
+})
+
+describe('Korean pip voice', () => {
+  const noKo = () => pack({ voice: { open: 'a', point: 'b', link: 'c' } })
+  it('is a warning for dev release', () => {
+    const r = dev(noKo())
+    expect(r.ok).toBe(true)
+    expect(r.warnings).toEqual(expect.arrayContaining(['ready.voice.pipOpen', 'ready.variant.pip']))
+  })
+  it('still blocks the production gate', () => expect(guidePublishGate({ guide: noKo(), ...base }).reasons).toEqual(expect.arrayContaining(['ready.voice.pipOpen', 'ready.variant.pip'])))
 })
 
 describe('devReleaseGate', () => {

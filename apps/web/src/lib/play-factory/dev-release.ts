@@ -3,7 +3,7 @@
  * 개발 발행(PLAY_ADMIN_MASTER_DESIGN §4) — 운영 관문(guidePublishGate)은 그대로 두고,
  * 개발 환경에서만 읽히는 `release: 'dev'` 표시를 판정한다. 순수 함수.
  *
- * 개발 발행 = AI 쪽 주석 확정 + AI 역할 검수(영어·사실·말투안전, 서로 다른 AI) + 소리 완비
+ * 개발 발행 = AI 쪽 주석 확정(서로 다른 AI 확정자 둘) + AI 역할 검수(영어·사실·말투안전, 서로 다른 AI) + 소리 완비
  *           + 운영 관문의 나머지 조건 전부.
  * 우회하는 것은 아래 HUMAN_ONLY_CHECKS 로 열거한 사람 전용 조건뿐이다 — AI 기록을 그 자리에
  * 「사람 자리」로 올려 운영 관문을 그대로 다시 돌린다(정답↔주석 대조·계정 분리·안전·금지 문구 등은 그대로 검사).
@@ -21,6 +21,12 @@ export const HUMAN_ONLY_CHECKS = [
   'page_notes.human_confirmed', // checkAnswerAgainstNotes: confirmed_kind === 'ai_review' 거부
   'review.human_kind', // currentApprovals: reviewer_kind === 'ai_review' 제외
 ] as const
+
+/**
+ * 운영 관문 사유 중 개발 발행에서는 경고로 내리는 것 — 한국어 핍 소리(2026-12-16 사용자 결정: 당분간 만들지 않음,
+ * 핍은 글로만 보인다). 운영 관문(guidePublishGate)은 그대로 사유로 막는다.
+ */
+export const DEV_WARNING_REASONS = ['ready.voice.pipOpen', 'ready.voice.pipPoint', 'ready.voice.pipLink', 'ready.variant.pip'] as const
 
 export const DEV_AI_ROLES: readonly ReviewRole[] = ['english', 'fact', 'tone_safety']
 
@@ -76,8 +82,15 @@ export function devReleaseGate(input: DevReleaseInput): GateResult {
   if (new Set(actors).size !== actors.length) reasons.push('dev.ai_review.same_actor')
 
   // AI 쪽 주석 확정(주석이 있는 꾸러미) — 없으면 운영 관문이 page_notes.* 로 잡는다.
+  // 서로 다른 AI 확정자 둘(첫 확정 + confirmations 의 독립 AI 확인, 모델 기록)이 있어야 한다. 거부가 하나라도 있으면 막는다.
   const notes = g.page_notes
   if (notes && !(notes.confirmed_kind === 'ai_review' && notes.confirmed_by && notes.confirmed_at)) reasons.push('dev.page_notes.ai_unconfirmed')
+  else if (notes) {
+    const extra = (notes.confirmations ?? []).filter((c) => c.kind === 'ai_review')
+    if (extra.some((c) => c.verdict === 'rejected')) reasons.push('dev.page_notes.ai_rejected')
+    const second = extra.filter((c) => c.verdict === 'confirmed' && c.ai_model && c.at && c.actor !== notes.confirmed_by)
+    if (!second.length) reasons.push('dev.page_notes.second_ai_missing')
+  }
 
   // 소리 완비.
   const have = new Set(input.availableClipIds)
@@ -91,6 +104,8 @@ export function devReleaseGate(input: DevReleaseInput): GateResult {
     reviews: [...byRole.values()].map((r) => ({ ...r, reviewer_kind: 'human' as const })),
   }
   const prod = guidePublishGate({ ...input, guide: promoted })
-  reasons.push(...prod.reasons)
-  return { ok: reasons.length === 0, reasons: [...new Set(reasons)], warnings: prod.warnings }
+  const devWarn = new Set<string>(DEV_WARNING_REASONS)
+  reasons.push(...prod.reasons.filter((r) => !devWarn.has(r)))
+  const warnings = [...(prod.warnings ?? []), ...prod.reasons.filter((r) => devWarn.has(r))]
+  return { ok: reasons.length === 0, reasons: [...new Set(reasons)], warnings }
 }

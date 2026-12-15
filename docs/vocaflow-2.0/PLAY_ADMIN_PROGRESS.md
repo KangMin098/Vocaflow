@@ -39,6 +39,14 @@
 - 검수 기록 표·개발 발행 열: 필요 없음(꾸러미 JSON 안). 세 번째 계정: 만들지 않음 — 기존 admin 2·curator 1로 세 역할 분리.
 - **사용자 결정: 한국어(핍) 음성은 일단 제외.** 이끎 핍 한국어 13클립은 만들지 않는다. 이후 낭독·낱말 클립도 영어만.
 
+### 차례 2 P3 — 개발 발행 (2026-12-16)
+
+- 이야기 낱말 관문: 책 낱말↔`dictionary_kid_core` 대조에 단순 굴절(-s/-es/-ies) 걷기(`guide-words.ts` `gatedStoryWords`·`storyWordLookups`, 이끎 파이프라인 서버). `story_word_ungated:legs`(Let's Count Legs)·`:crayon`(Angry Akku) 해소.
+- 개발 발행 관문(`dev-release.ts`): 쪽 주석은 **서로 다른 AI 확정자 둘** 필요(첫 확정 + `page_notes.confirmations[]` 독립 AI 확인, ai_model 기록, rejected 있으면 막음). 한국어 핍 소리는 개발 발행에서만 경고. 운영 관문(`guidePublishGate`)은 그대로 — 사람 확정·사람 검수·한국어 소리 사유 유지(테스트로 확인).
+- 두 번째 확정자: Codex CLI 0.169(`codex exec` read-only, 모델 gpt-6-luna)가 근거 쪽 그림을 직접 보고 판정 → `confirmations[]`에 actor `ai:codex:notes`, kind `ai_review`로 기록(사람 기록 아님). 12권 중 확인 8 · 거부 4(How Do You Sleep? 60f02f7d — 그림이 「지키기」 답을 받치지 않음 · How Many? b0290d59 — 물고기 한 점 위치 · Ammachi 97ed006c — 나무 코코넛 위치·색 · The Mango Tree f153a9cc — 새 색 라벨 하나 틀림).
+- `release:'dev'` 기록(조건부 갱신·elements_sha256 재계산, status 는 draft 그대로): Cube Cat, Cone Cat `ec0ba0dc`(→304dcb5a) · How Do You Eat? `7a0ae43b`(→b76845f0) · Can We Count Our Cats? `96630482`(→98c999f5) · Let's Count Legs `5d1e94dd`(→af1b8b9b).
+- 남은 막힘: 주석 거부 4권(주석 고친 뒤 다시 두 AI 확인) · 꾸러미 검사(`words`) 미통과 6권(d216ecb2·00eb751d·97ed006c·8bfa38d7·f153a9cc·0dd15a6d — 이해 질문·해 보기·우리 집에서·대화 카드 칸 비어 있음, 일부 Play 범위 밖 낱말) · 운영 발행은 사람 확정 대기.
+
 ## 차례 3 — 소리 확인 여덟 가지 (2026-12-15)
 
 - 승인 ② 범위: 영어만 · gemini-3.8-flash-tts(Interactions) · 클립 ~100 · 클립당 3회 · $0.30. 책 「How Do You Sleep?」(`5139e2e2-…`, 11쪽 23문장). 낭독자 Sulafat, 인물 Puck·Leda·Zephyr(대답 차례대로 셋).

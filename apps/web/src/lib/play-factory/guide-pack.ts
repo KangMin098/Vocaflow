@@ -102,6 +102,17 @@ export interface PageNotes {
   confirmed_at?: string
   /** 'ai_review' 면 AI 가 그림을 보고 확정한 것 — 기록은 남기되 사람 확정으로 세지 않는다. */
   confirmed_kind?: 'human' | 'ai_review'
+  /** 추가 독립 확인(AI 역할 등) — 개발 발행만 읽는다. 운영 관문은 사람 확정(confirmed_kind 'human')만 센다. */
+  confirmations?: PageNoteConfirmation[]
+}
+
+export interface PageNoteConfirmation {
+  actor: string // 예: 'ai:codex:notes' · 'ai:claude-subagent:notes'
+  kind: 'ai_review' | 'human'
+  ai_model?: string
+  at: string
+  verdict: 'confirmed' | 'rejected'
+  note?: string
 }
 
 /** 정답이 쪽 주석과 맞는가(사유 문자열 또는 null). */

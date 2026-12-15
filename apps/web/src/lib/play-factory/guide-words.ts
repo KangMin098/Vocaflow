@@ -25,7 +25,7 @@ export const ISLAND_WORDS: Readonly<Record<1 | 2 | 3, readonly string[]>> = {
 export const englishTokens = (text: string) => (text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [])
 /** 복수·3인칭 -s/-es 를 걷은 후보(cats → cat, buses → bus). */
 // 걷은 꼴은 3글자 이상만 — 「ises」→「is」 같은 꼼수를 막는다(독립 검토 V2-3).
-const stems = (w: string) => [w, ...[w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/ies$/, 'y')].filter((s) => s !== w && s.length >= 3)]
+export const stems = (w: string) => [w, ...[w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/ies$/, 'y')].filter((s) => s !== w && s.length >= 3)]
 
 /**
  * 섬 1~3 영어 문장에서 그 섬 낱말·이야기 낱말 밖의 낱말을 돌려준다(겹침 없이, 나온 순서).
@@ -40,4 +40,17 @@ export function englishOutsideIsland(text: string, island: number, storyWords: r
     if (!out.includes(w)) out.push(w)
   }
   return out
+}
+
+/**
+ * 책 낱말 중 이야기 낱말 관문(dictionary_kid_core)을 통과한 낱말 — 단순 굴절(-s/-es/-ies)을 걷어 맞춘다
+ * (책의 legs ↔ 사전의 leg). 돌려주는 것은 책에 나온 꼴이다. englishOutsideIsland 가 다시 걷어 원형도 허용한다.
+ */
+export function gatedStoryWords(tokens: readonly string[], gated: ReadonlySet<string>): string[] {
+  return [...new Set(tokens.filter((w) => stems(w).some((s) => gated.has(s))))]
+}
+
+/** 사전 조회용 — 낱말과 그 굴절 원형 후보 전부. */
+export function storyWordLookups(tokens: readonly string[]): string[] {
+  return [...new Set(tokens.flatMap(stems))]
 }
