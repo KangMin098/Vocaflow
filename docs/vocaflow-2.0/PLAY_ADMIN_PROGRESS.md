@@ -174,3 +174,9 @@
 | 8 | 또렷한 낭독 | FAIL(23/23 일치) | 낱말당 0.50~0.77초, 한 낱말 클립 1.39초만 범위 밖 | 한 낱말 클립은 속도 판정에서 뺀다 |
 
 - 남은 사람 일 추가: `c6-*.wav` 10개 — 같은 철자를 맞는 소리로 읽었나. `c5-*.wav` 이어 듣기 — 튐이 들리나.
+
+## 승인 ③·④ 적용 (2026-12-16, 사용자 「승인」)
+
+- 승인 ③ `approval3.sql`(sha 43090b7b…) 적용 — `dictionary_kid_core` +3(cone·pyramid·tongue, approval `play-admin-3-20261215`) · `shared_dictionary.kid_safe` NULL→true 3. 확인 3·3. 되돌리기는 SQL 파일 끝 주석.
+- 승인 ④ STEM: 승인본(sha 6111fff7…)의 책 번호 정규식이 `'^(d+)'`(역슬래시 유실)라 0행이 될 오류 → `'^(\d+)'` 한 글자 고친 v2(sha 385b652e…)와 같은 효과를 service role 행 단위 합치기로 적용. `curation_meta.storyweaver_stem` 156/156행, 미대응 0. 되돌리기: `update library_seed_catalog set curation_meta = curation_meta - 'storyweaver_stem' where source='storyweaver' and curation_meta ? 'storyweaver_stem';`
+- 꾸러미 2행: Cube Cat(`ec0ba0dc`) point.en 「Cone, pyramid. Same!」 · link.en 「Where is a cone?」(shape·have·point 제거) · contentRevision 3 — **이전 검수(판 2)는 무효, 영어·사실·말투 재검수 필요**. Gappu(`d216ecb2`) `guide.names=['Gappu']`. 두 행 elements_sha256 다시 계산(이전 해시 일치 조건부 갱신).
