@@ -15,6 +15,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { VsPreviousLine } from '@/components/learner/VsPreviousLine'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import {
@@ -351,6 +352,14 @@ export function DictationResultsClient() {
           </div>
         </div>
       </header>
+
+      {/* 지난번 대비 — 이 세션 시작 전 마지막 받아쓰기 정확도(실측). 첫 세션 · 비로그인에는 숨긴다. */}
+      <VsPreviousLine
+        module="dictation"
+        accuracy={Math.round(totalAccuracy)}
+        since={s.startedAt}
+        downHint="힌트를 줄이거나 한 번 더 들어 보면 다음에 올라가요"
+      />
 
       {/* ─── 오늘 무엇이 남았나 ─── */}
       <section className="grid grid-cols-1 gap-3 md:grid-cols-2">

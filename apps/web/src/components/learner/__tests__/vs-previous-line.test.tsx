@@ -35,3 +35,11 @@ describe('VsPreviousLine', () => {
     expect(renderToStaticMarkup(<VsPreviousLine module="flashcard" accuracy={null} />)).toBe('')
   })
 })
+
+describe('VsPreviousLine since', () => {
+  it('since 가 주어져도 같은 비교를 그린다(세션 시작 기준)', () => {
+    prev = 70
+    const out = renderToStaticMarkup(<VsPreviousLine module="dictation" accuracy={80} since="2026-12-16T00:00:00Z" />)
+    expect(out).toContain('+10')
+  })
+})

@@ -12,6 +12,7 @@ export function VsPreviousLine({
   module,
   accuracy,
   downHint,
+  since,
   className = '',
 }: {
   module: ScoreModule
@@ -19,10 +20,14 @@ export function VsPreviousLine({
   accuracy: number | null
   /** 내려갔을 때 덧붙일 한 마디(없으면 수치만) */
   downHint?: string
+  /** 이 시각 이전 기록만 비교(이미 이번 결과가 적재된 뒤 열리는 화면 — 세션 시작 시각). 없으면 화면이 열린 시각 */
+  since?: string | number | Date | null
   className?: string
 }) {
   const [openedAt] = useState(() => new Date())
-  const previous = usePreviousAccuracy(module, openedAt)
+  const sinceDate = since != null ? new Date(since) : null
+  const cutoff = sinceDate && !Number.isNaN(sinceDate.getTime()) ? sinceDate : openedAt
+  const previous = usePreviousAccuracy(module, cutoff)
   const c = accuracy === null ? null : compareToPrevious(accuracy, previous)
   if (!c) return null
   const nowColor = c.tone === 'up' ? 'var(--success)' : 'var(--p)'
