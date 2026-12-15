@@ -155,7 +155,7 @@ export function CompletionState({
         {/* 이번 자기평가 — 일정이 아니라 평가 결과 */}
         <div className="mb-8 text-left">
           <SectionTitle>이번 자기평가</SectionTitle>
-          <div className="rounded-[var(--r-lg)] border border-[rgba(59,130,246,0.2)] bg-gradient-to-br from-[var(--p-light)] to-[var(--bg2)] p-5">
+          <div className="rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--p)_20%,transparent)] bg-gradient-to-br from-[var(--p-light)] to-[var(--bg2)] p-5">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[var(--p)] text-[var(--on-p)]">
                 <Clock size={20} strokeWidth={2} aria-hidden="true" />
@@ -219,7 +219,7 @@ export function CompletionState({
           </button>
           <Link
             href={backHref}
-            className="inline-flex items-center gap-2 rounded-[var(--r-md)] px-6 py-3 font-display text-[14px] font-[700] text-[var(--on-p)] no-underline shadow-[0_4px_12px_rgba(59,130,246,0.25)] transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(59,130,246,0.35)]"
+            className="inline-flex items-center gap-2 rounded-[var(--r-md)] px-6 py-3 font-display text-[14px] font-[700] text-[var(--on-p)] no-underline shadow-[0_4px_12px_color-mix(in_srgb,var(--p)_25%,transparent)] transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:shadow-[0_8px_20px_color-mix(in_srgb,var(--p)_35%,transparent)]"
             style={{
               background: 'linear-gradient(135deg, var(--p) 0%, var(--p-dark) 100%)',
             }}
