@@ -104,7 +104,9 @@ async function pickModels(key) {
   const tts = names.filter(n => /tts/.test(n))
   // 기본은 비용·한도가 낮은 flash TTS(2026-12-15 사용자 지시). pro 는 --model 로 명시할 때만.
   const rank = n => (/flash/.test(n) ? 0 : 10) + (/pro/.test(n) ? 20 : 0) + (/preview/.test(n) ? 1 : 0) - (Number((n.match(/(\d+(?:\.\d+)?)/) ?? [0, 0])[1]) || 0)
-  const ttsModel = arg('model') || tts.sort((a, b) => rank(a) - rank(b))[0]
+  // gemini-3.8-flash-tts 는 짧은 문장에 20초대 무음·늘어진 음성을 내 11/11 길이 검사 실패(2026-12-15) → 검증된 2.5 flash 를 먼저.
+  const proven = tts.find(n => n === 'gemini-2.5-flash-preview-tts')
+  const ttsModel = arg('model') || proven || tts.sort((a, b) => rank(a) - rank(b))[0]
   const listen = names.filter(n => /^gemini-[\d.]+-flash$/.test(n)).sort().reverse()[0] || names.find(n => /flash/.test(n) && !/tts|image|live|audio/.test(n))
   if (!ttsModel) throw new Error(`TTS 모델을 찾지 못했다. 사용 가능: ${names.slice(0, 20).join(', ')}`)
   return { ttsModel, listen, tts }
@@ -132,7 +134,8 @@ export function toWav(pcm, rate = 24000) {
   return { wav: Buffer.concat([header, data]), seconds: body.length / rate }
 }
 
-export const normalize = text => text.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu, '')
+// 영·미 철자 차이(grey/gray 등)는 같은 발음이라 일치로 본다.
+export const normalize = text => text.toLowerCase().normalize('NFC').replace(/\bgrey\b/g, 'gray').replace(/\bcolour/g, 'color').replace(/[^\p{L}\p{N}]+/gu, '')
 /** 받아 적은 말이 대본과 같은가(문장부호·띄어쓰기·대소문자 무시, 한국어는 한두 글자 오차 허용). */
 export function sameSpeech(expected, heard, lang) {
   const a = normalize(expected), b = normalize(heard)

@@ -24,3 +24,8 @@ test('inventory skips read-along pages and covers every role', () => {
   for (const role of ['model', 'quiz', 'pip', 'cheer']) assert.ok(clips.some(c => c.role === role), role)
   assert.equal(new Set(clips.map(c => c.out)).size, clips.length)
 })
+
+test('영·미 철자 차이는 같은 말로 본다', () => {
+  assert.equal(sameSpeech('The grey cat is long.', 'The gray cat is long.'), true)
+  assert.equal(sameSpeech('The grey cat is long.', 'The great cat is long.'), false)
+})
