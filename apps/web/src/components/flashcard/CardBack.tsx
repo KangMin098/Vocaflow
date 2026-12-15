@@ -159,6 +159,8 @@ export function CardBack({ word, isExampleAudioPlaying, canPlayExample = false, 
         </span>
       </div>
 
+      {/* PC: 표현·파생·어원·기억법을 두 칸으로 — 1440×900 에서 뒷면이 길어 평가 바가 첫 화면 밖으로 밀렸다(2026-12-15 실측). 좁은 폭은 그대로 한 줄씩. */}
+      <div className="contents lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-6">
       {/* 자주 함께 쓰는 표현 — 데이터 있을 때만 절제 노출(Progressive Disclosure).
           정답면 하단, 예문 보조 톤. 학습 중 자극 최소화(Calm UI) — 최대 3개. */}
       {word.collocations && word.collocations.length > 0 && (
@@ -245,6 +247,7 @@ export function CardBack({ word, isExampleAudioPlaying, canPlayExample = false, 
           <span>{word.mnemonic}</span>
         </p>
       )}
+      </div>
     </>
   )
 }
