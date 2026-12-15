@@ -132,6 +132,7 @@ export function GuideEditor({ guide, onChange, pageCount, pages, savedGuide, onC
             <div className="text-sm" role="group" aria-label="능력 표시"><span className="block">능력 표시</span>
               <div className="flex flex-wrap gap-3">{ABILITY_TAGS.map((t) => <label key={t} className="flex min-h-11 items-center gap-1"><input type="checkbox" disabled={disabled} checked={(g.abilities ?? []).includes(t)} onChange={() => set({ abilities: toggle(g.abilities, t) })} />{ABILITY_LABEL[t]}</label>)}</div>
             </div>
+            <label className="space-y-1 text-sm"><span className="block">인물 이름(쉼표로 · 여기 적은 이름만 섬 영어 검사에서 뺌)</span><input lang="en" className={input} disabled={disabled} value={(g.names ?? []).join(', ')} onChange={(e) => set({ names: e.target.value.split(',').map((n) => n.trimStart()) })} /></label>
             {g.grade === 'A' && (
               <>
                 <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" disabled={disabled} checked={!!g.isExplorationUnit} onChange={(e) => set({ isExplorationUnit: e.target.checked })} />탐험 유닛</label>

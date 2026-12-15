@@ -4,6 +4,7 @@
 
 import type { BookMaterials, BookQuestion } from '@/lib/play-content/motto'
 import type { PlayGuidePack } from './guide-pack'
+import type { PremeetMaterial } from './story-words'
 
 export const BUNDLE_SCHEMA = 'vocaflow/play-book-bundle@1'
 export const TRY_KINDS = ['hidden_picture', 'order', 'repeat'] as const
@@ -47,6 +48,8 @@ export interface PlayBookBundleElements {
   level?: number
   /** 이끎 꾸러미(PLAY_GUIDE_PACK_CURATION_DESIGN §2) — 선택. bundleTemplate 에 넣지 않는다(옛 해시 보존). */
   guide?: PlayGuidePack
+  /** 계약 판 3 — 미리 만날 낱말·이름·층 표시(story-words.ts readPremeet) — 선택. bundleTemplate 에 넣지 않는다. */
+  premeet?: PremeetMaterial
 }
 
 /** 꾸러미 → 공용 계약 BookMaterials(materialReadiness 입력). 이해 질문 칸은 motto_questions 를 쓴다. */

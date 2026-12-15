@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { BUNDLE_SCHEMA, type PlayBookBundleElements } from '../book-bundle'
 import { bundleRelease } from '../dev-release'
 import { CHECK_METHODS, LOOP_RULES, checkAnswerAgainstNotes, loopCoherence } from '../guide-pack'
+import { readPremeet } from '../story-words'
 import { dragGroupTargets, judgeDragGroup, judgePick, judgeTapCount } from '../loop-check'
 
 const DIR = path.resolve(__dirname, '../__fixtures__/handoff')
@@ -16,6 +17,20 @@ const load = (n: string) => JSON.parse(fs.readFileSync(path.join(DIR, `${n}.json
 describe('handoff fixtures', () => {
   it('고리 유형 셋이 하나씩', () => {
     expect(NAMES.map((n) => load(n).elements.guide?.loop?.kind)).toEqual(['find_count', 'sort_pattern', 'compare_order'])
+  })
+
+  it('판 3: 판 1 견본(premeet·names 칸 없음)이 그대로 읽힌다', () => {
+    for (const n of NAMES) {
+      const f = load(n)
+      expect(f.elements.schema).toBe(BUNDLE_SCHEMA)
+      expect(readPremeet(f.elements)).toEqual({ words: [], names: [] })
+      expect(f.elements.guide?.names).toBeUndefined()
+    }
+  })
+  it('판 3: premeet 를 너그럽게 읽는다', () => {
+    const p = readPremeet({ premeet: { words: [{ word: 'Cone', layer: 'story', page: 2, clips: ['word/cone', 'word/cone@b'] }, { word: 'read', layer: 'x', page: 0, read_as: '/riːd/' }, { nope: 1 }], names: ['Gappu', ''] } })
+    expect(p.words).toEqual([{ word: 'cone', layer: 'story', page: 2, clips: ['word/cone', 'word/cone@b'] }, { word: 'read', layer: 'story', page: 1, read_as: '/riːd/' }])
+    expect(p.names).toEqual(['Gappu'])
   })
 
   for (const name of NAMES) {

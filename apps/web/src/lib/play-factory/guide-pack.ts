@@ -189,6 +189,15 @@ export interface PlayGuidePack {
   contentRevision?: number
   explorationSteps?: number // 탐험 유닛 다섯 걸음(A·탐험 유닛일 때)
   isExplorationUnit?: boolean
+  /** 인물 이름(예: Gappu) — 여기 **명시한 이름만** 섬 1~3 영어 검사에서 뺀다(계약 판 3). 낱말이 아니라 이름이다. */
+  names?: string[]
+}
+
+/** 꾸러미에 명시한 인물 이름의 소문자 낱말(빈 값·숫자 제외). */
+export function guideNameTokens(g: Pick<PlayGuidePack, 'names'>): Set<string> {
+  const out = new Set<string>()
+  for (const n of Array.isArray(g.names) ? g.names : []) if (typeof n === 'string') for (const w of n.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? []) out.add(w.replace(/'s$/, ''))
+  return out
 }
 
 const nonEmpty = (s: unknown): s is string => typeof s === 'string' && s.trim().length > 0
@@ -218,12 +227,14 @@ export interface ReadinessOpts {
  * 섬 1~3 영어(loop.question_en + 세 순간 en)의 섬 낱말 검사 — 이야기 낱말 관문 기준(§3.3).
  * 관문(사전·아이 적합·소리·장면 그림)을 통과한 이야기 낱말은 허용, 책 쪽 글에 나오지만 관문 전인 낱말은
  * 막음 `story_word_ungated:<w>`, 책에도 없는 낱말은 막음 `english_outside_island:<w>`. 섬 4 이상은 늘 빈 결과.
+ * `g.names` 에 명시한 인물 이름(소유격 's 포함)은 검사에서 뺀다 — 명시한 이름만, 대문자 추측은 하지 않는다.
  * (2026-12-15 W5: 이전 임시 규칙 「책 쪽 글 낱말 = 경고 story_word_unverified」를 대체.)
  */
 export function islandEnglishCheck(g: PlayGuidePack, bookWords: readonly string[] = [], storyWords: readonly string[] = []): { blocking: string[]; warnings: string[] } {
   const blocking: string[] = []
   const lines = [g.loop?.question_en, g.misconception?.childEn, g.question?.promptEn, ...MOMENTS.map((k) => g.moments?.[k]?.en)].filter(nonEmpty)
-  const outside = [...new Set(lines.flatMap((l) => englishOutsideIsland(l, g.island, storyWords)))]
+  const names = guideNameTokens(g)
+  const outside = [...new Set(lines.flatMap((l) => englishOutsideIsland(l, g.island, storyWords)))].filter((w) => !names.has(w.replace(/'s$/, '')))
   for (const w of outside) {
     if (englishOutsideIsland(w, g.island, bookWords).length === 0) blocking.push(`story_word_ungated:${w}`)
     else blocking.push(`english_outside_island:${w}`)

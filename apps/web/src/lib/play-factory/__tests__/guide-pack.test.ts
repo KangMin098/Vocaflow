@@ -166,6 +166,16 @@ describe('island English gate (islands 1~3)', () => {
     expect(gate(g, { storyWords: ['meerkat'] }).reasons).toContain('english_outside_island:legs')
     expect(gate(g).reasons).toContain('english_outside_island:legs')
   })
+  it('proper nouns: only names listed in guide.names are excluded', () => {
+    const g = withEn(1, 'Where is Gappu?', "How many of Gappu's cats?")
+    expect(gate(g).reasons).toContain('english_outside_island:gappu')
+    const named = { ...g, names: ['Gappu'] }
+    expect(gate(named).reasons.join()).not.toContain('gappu')
+    // 이름 칸에 없는 다른 낱말은 그대로 막힌다(대문자 추측 없음)
+    const other = withEn(1, 'Where is Gappu?', 'Where is Mango?')
+    expect(gate({ ...other, names: ['Gappu'] }).reasons).toContain('english_outside_island:mango')
+    expect(gate({ ...g, names: [] }).reasons).toContain('english_outside_island:gappu')
+  })
   it('allows island 2·3 words and skips island 4+', () => {
     expect(gate(withEn(2, 'Same or different?', 'Which is next?')).reasons.join()).not.toContain('english_outside_island')
     expect(gate(withEn(2, 'Which is long?', 'How many?')).reasons).toContain('english_outside_island:long')

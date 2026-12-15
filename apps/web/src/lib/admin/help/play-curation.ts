@@ -122,4 +122,19 @@ export const PLAY_CURATION_HELP: HelpRegistry = {
       },
     },
   },
+  'play-story-words': {
+    title: '이야기 낱말 작업대·책 사다리',
+    screen: {
+      summary: '이끎 꾸러미가 있는 책을 새 낱말이 적은 순서로 세운 책 사다리와, 고른 책의 새 낱말마다 사전·아이 적합(kid_safe)·소리 클립 두 개·장면 그림 자르기 자리·다른 책에 나오는 권수·관문 상태·「이렇게 읽기」 표시를 봅니다. 읽기 전용입니다(저장 없음).',
+      when: '책을 발행하기 전에 그 책이 새로 요구하는 낱말과 그 낱말이 다른 책에도 쓰이는지 볼 때, 승인 ③(dictionary_kid_core 넣기) 낱말 목록을 고를 때.',
+      fields: [
+        { label: '책 사다리', detail: '아는 낱말 = 섬 1~3 낱말 + 관문 통과 낱말(dictionary_kid_core). 꾸러미 guide.names 에 적은 인물 이름은 세지 않습니다. 새 낱말이 8개(출발값)를 넘으면 「다리 필요」, 밑줄은 이 묶음에서 한 권에만 나오는 낱말(복습에 올리지 않음)입니다. 순서는 book-ladder.ts 탐욕 순서입니다.' },
+        { label: '관문', detail: '관문 통과 = dictionary_kid_core 에 있음 · 승인 ③ 대기 = 사전에 있고 kid_safe 맞음 · 아이 적합 표시 필요 = 사전에 있으나 kid_safe 비어 있음 · 사전 없음. 낱말은 철자 그대로 또는 -s/-es/-ies/-ed/-ing 를 떼어 찾습니다(원형 묶기는 아직 없음).' },
+        { label: '소리 클립 2', detail: '계약 판 3 id: 낱말만 word/<낱말>, 그 책 문장 속 word/<낱말>@<bookId>. 지금은 TTS 하루 한도로 만들지 않아 모두 「없음」입니다.' },
+        { label: '이렇게 읽기 필요', detail: '같은 철자에 소리가 다른 낱말(read·live·wind·tear 등)입니다. 클립을 만들 때 그 책 문장 속 읽기를 사람이 적고 듣습니다.' },
+        { label: '다른 책', detail: '모집단(published·ready 이고 쪽 글이 있는 그림책) 가운데 이 책을 뺀 권수입니다. 여러 책에 걸치는 낱말부터 관문에 올립니다.' },
+      ],
+      cautions: ['이 화면은 관문을 통과시키지 않습니다 — dictionary_kid_core 넣기와 kid_safe 표시는 승인 ③ SQL 로만 합니다.', '인물 이름 빼기는 꾸러미 이끎 편집기의 「인물 이름」 칸에 적은 이름만 적용됩니다(대문자 추측 없음).'],
+    },
+  },
 }
