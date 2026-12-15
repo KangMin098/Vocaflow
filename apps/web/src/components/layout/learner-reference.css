@@ -110,10 +110,10 @@
   /* 「지금 할 1가지」 — 첫 화면 전체 폭 한 줄: 왼쪽 행동(제목·이유·시작) · 오른쪽 기억 4상태·실제 단어.
      카드들이 같은 무게로 나란히 서서 다음 행동 위계가 약했다(2026-12-15 독립 채점 구성 7.0) */
   .dashboard-reference > [data-testid="dashboard-today-focus"] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 56px; align-content: start; padding: 36px 40px; background: var(--tint-lavender); border-color: transparent; }
-  .dashboard-reference > [data-testid="dashboard-today-focus"] > :not(ul) { grid-column: 1; }
-  .dashboard-reference > [data-testid="dashboard-today-focus"] > ul { grid-column: 2; margin: 0; }
-  .dashboard-reference > [data-testid="dashboard-today-focus"] > ul:first-of-type { grid-row: 1 / span 3; align-self: end; border-top: 0; padding-top: 0; }
-  .dashboard-reference > [data-testid="dashboard-today-focus"] > ul:nth-of-type(2) { grid-row: 4; align-self: center; }
+  /* 명시 슬롯 — 형제 순서에 기대지 않는다(독립 채점 §11-9 지적) */
+  .dashboard-reference > [data-testid="dashboard-today-focus"] > [data-slot="memory"] { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .dashboard-reference > [data-testid="dashboard-today-focus"] > [data-slot="memory"] > ul { margin: 0; }
+  .dashboard-reference > [data-testid="dashboard-today-focus"] > [data-slot="memory"] > ul:first-child { border-top: 0; padding-top: 0; }
   /* 과정 카드는 옆 「기억이 버티는 시간」 높이까지 채운다 — 카드 아래 ~300px 빈 칸(실측 2026-12-15) */
   .dashboard-reference > [data-testid="course-progress-surface"] { margin: 0; display: flex; flex-direction: column; }
   .dashboard-reference > [data-testid="course-progress-surface"] > :only-child { flex: 1; }

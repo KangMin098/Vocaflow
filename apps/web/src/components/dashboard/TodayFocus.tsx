@@ -113,6 +113,7 @@ export function TodayFocus({ memory, words = [] }: { memory: TodayMemory; words?
       data-action={action.kind}
       className="rounded-[var(--r-2xl)] border border-[var(--bd)] bg-[var(--bg)] px-5 py-6 shadow-[var(--sh-sm)] md:px-8 md:py-7"
     >
+      <div data-slot="action" className="min-w-0">
       <p className="font-display text-[13px] font-[700] tracking-[0.04em] text-[var(--ju)]">오늘 할 일</p>
       <h2
         id="today-focus-title"
@@ -131,7 +132,10 @@ export function TodayFocus({ memory, words = [] }: { memory: TodayMemory; words?
         {action.kind === 'review' ? '지금 시작' : action.kind === 'learn' ? '처음 만나기' : '읽을 글 고르기'}
         <ArrowRight size={16} aria-hidden className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
       </Link>
+      </div>
 
+      {(total > 0 || words.length > 0) && (
+      <div data-slot="memory" className="min-w-0">
       {/* 기억 4상태 — 모양 + 이름 + 수. 단어가 없으면 범례를 세우지 않는다(0 네 개는 정보가 아니다). */}
       {total > 0 && (
         <ul aria-label="지금 기억 상태" className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[var(--bd)] pt-4 sm:grid-cols-4">
@@ -157,6 +161,8 @@ export function TodayFocus({ memory, words = [] }: { memory: TodayMemory; words?
             </li>
           ))}
         </ul>
+      )}
+      </div>
       )}
     </section>
   )
