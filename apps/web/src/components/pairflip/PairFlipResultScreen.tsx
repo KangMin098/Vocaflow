@@ -40,7 +40,7 @@ export function PairFlipResultScreen({ result }: ResultScreenProps) {
       className="relative min-h-screen"
       style={{
         background:
-          'linear-gradient(180deg, #FFFBF5 0%, #FEF6E1 55%, #FDE9C2 100%)',
+          'linear-gradient(180deg, var(--bg2) 0%, color-mix(in srgb, var(--warning-light) 60%, var(--bg2)) 55%, var(--warning-light) 100%)',
       }}
     >
       <div className="mx-auto flex max-w-2xl flex-col gap-5 px-4 py-10 md:px-6 md:py-14 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-8">
