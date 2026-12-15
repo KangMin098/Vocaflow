@@ -150,7 +150,7 @@ export function CompletionState({
         />
         </div>
 
-        <div data-slot="detail" className="min-w-0">
+        <div data-slot="detail" className="min-w-0 lg:text-left">
 
         {/* 어려웠던 단어 */}
         {stats.difficultWords.length > 0 && (
@@ -222,7 +222,7 @@ export function CompletionState({
         )}
 
         {/* Actions */}
-        <div className="flex justify-center gap-3">
+        <div className="flex justify-center gap-3 lg:justify-start">
           <button
             onClick={onRestart}
             className="inline-flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-6 py-3 font-display text-[14px] font-[700] text-[var(--t1)] transition-all duration-[var(--dur-normal)] hover:border-[var(--p)] hover:text-[var(--p)]"
@@ -247,7 +247,7 @@ export function CompletionState({
         </div>
 
         {/* R0 — 복습 뒤 다음에 읽을 글을 스스로 고르는 보조 선택(기사 연습 완료와 같은 서가 · 같은 문구). 추천 카드와 별개 · 처방이 아니다. */}
-        <div className="mt-3 flex justify-center">
+        <div className="mt-3 flex justify-center lg:justify-start">
           <Link
             href={NEXT_READING_CHOICE.href}
             data-testid="flashcard-done-next-reading"
