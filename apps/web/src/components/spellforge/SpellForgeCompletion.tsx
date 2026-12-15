@@ -199,7 +199,9 @@ export function SpellForgeCompletion({
 
   return (
     <section className="flex flex-1 items-center justify-center bg-[var(--reading-bg)] p-8">
-      <div className="w-full max-w-[600px] text-center">
+      {/* PC lg: 왼쪽 = 결과 요약(sticky) · 오른쪽 = 틀린 낱말·다음 행동 */}
+      <div className="w-full max-w-[600px] text-center lg:grid lg:max-w-[1080px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-12">
+        <div data-slot="summary" className="lg:sticky lg:top-20">
         {/* 플래시카드 완료와 같은 인물 원화(2026-12-15) — 장식이라 alt="" */}
         <Image
           src={spellCompletionArt(correctCount, totalWords)}
@@ -224,6 +226,8 @@ export function SpellForgeCompletion({
           <Stat value={`${accuracy}%`} label="정확도" order={2} />
         </div>
         <VsPreviousLine module="spellforge" accuracy={totalWords > 0 ? accuracy : null} downHint={missedWords.length > 0 ? '틀린 낱말을 아래에서 한 번 더 써 보면 다음에 남아요' : undefined} className="-mt-4 mb-8" />
+        </div>
+        <div data-slot="detail" className="min-w-0 lg:text-left">
 
         {missedWords.length > 0 && (
           <section className="mb-8 text-left" aria-labelledby="sf-miss-h">
@@ -249,7 +253,7 @@ export function SpellForgeCompletion({
           </div>
         )}
 
-        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
           <Link
             href={backHref}
             data-testid="sf-back"
@@ -265,6 +269,7 @@ export function SpellForgeCompletion({
           >
             전체 단어장으로
           </Link>
+        </div>
         </div>
       </div>
     </section>
