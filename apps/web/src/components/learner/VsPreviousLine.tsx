@@ -3,7 +3,7 @@
 // 첫 세션 · 비로그인 · 읽기 실패에는 아무것도 그리지 않는다. 막대는 장식이라 수치를 글로도 말한다.
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { compareToPrevious, usePreviousAccuracy } from '@/lib/scores/previous-score'
 import type { ScoreModule } from '@/lib/scores/record-score'
@@ -57,17 +57,23 @@ export function VsPreviousLine({
 }
 
 function Bar({ label, value, color, strong = false }: { label: string; value: number; color: string; strong?: boolean }) {
-  const w = Math.max(0, Math.min(100, value))
+  // 처음엔 0 에서 시작해 다음 프레임에 실제 값으로 — 이번 막대가 차오르는 순간을 보인다(줄인 모션에서는 즉시)
+  const [filled, setFilled] = useState(false)
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setFilled(true))
+    return () => cancelAnimationFrame(id)
+  }, [])
+  const w = filled ? Math.max(0, Math.min(100, value)) : 0
   return (
     <div className="flex items-center gap-2">
       <span className={`w-10 flex-shrink-0 font-body text-[12px] ${strong ? 'font-[700] text-[var(--t1)]' : 'text-[var(--t2)]'}`}>{label}</span>
-      <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--bg3)]">
+      <div data-bar={label} className="h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--bg3)]">
         <div
-          className="h-full rounded-full motion-safe:transition-[width] motion-safe:duration-[var(--dur-slow)]"
+          className="h-full rounded-full motion-safe:transition-[width] motion-safe:duration-[900ms] motion-safe:ease-[var(--ease)]"
           style={{ width: `${w}%`, background: color }}
         />
       </div>
-      <span className={`w-10 flex-shrink-0 text-right font-mono text-[12px] tabular-nums ${strong ? 'font-[700] text-[var(--t1)]' : 'text-[var(--t2)]'}`}>{value}%</span>
+      <span className={`w-10 flex-shrink-0 text-right font-display text-[13px] tabular-nums ${strong ? 'font-[700] text-[var(--t1)]' : 'text-[var(--t2)]'}`}>{value}%</span>
     </div>
   )
 }

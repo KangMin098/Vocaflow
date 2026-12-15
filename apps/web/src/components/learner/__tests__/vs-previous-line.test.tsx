@@ -21,8 +21,8 @@ describe('VsPreviousLine', () => {
     const out = renderToStaticMarkup(<VsPreviousLine module="flashcard" accuracy={85} />)
     expect(out).toContain('data-completion-vs-previous="up"')
     expect(out).toContain('+25')
-    expect(out).toContain('width:60%')
-    expect(out).toContain('width:85%')
+    // 첫 그림은 0 에서 시작한다(마운트 뒤 차오름)
+    expect(out.match(/width:0%/g)).toHaveLength(2)
     expect(out).toContain('지난번 60퍼센트, 이번 85퍼센트')
   })
   it('내림: 안내는 downHint 가 있을 때만', () => {
