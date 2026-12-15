@@ -201,3 +201,12 @@
 - How Many? `b0290d59`: 물고기 3·4 점을 몸통으로(58,27)(73,52). **release dev** (ff732464→617873de).
 - The Mango Tree `f153a9cc`: 파란 새 3 = same(정답) · 빨강/주황 새 5 = different(빨강·주황 구분 안 함, 쥐는 새가 아니라 점 없음). 꾸러미 검사 칸 채움(이해 질문 2·해 보기·우리 집에서·대화 카드 「Many birds come.」), 낱말 mango(범위 밖)→dog. **release dev** (e5cc6b2c→38046648).
 - Ammachi `97ed006c`: 나무 초록 코코넛 점 (17,28) = different · 딴 갈색 코코넛 5 = same(정답 brown→same). 꾸러미 검사 칸 채움, 낱말·여는 낱말 coconut(범위 밖)→brown·ready·good. 주석 두 AI 확인·꾸러미 검사 통과, **개발 발행은 막힘**: `story_word_ungated:coconuts` — 이끎 영어의 coconut 이 dictionary_kid_core 에 없다(추가는 DB 승인 대상). (d76ce22b→d5b6fd72, release 없음)
+
+### 차례 2 P3 이어서 — 꾸러미 낱말 관문 4권 채움 (2026-12-16)
+
+- 막힘 원인: 개발 발행의 `words` = `checkBookBundle` 전체 통과(이해 질문 2~3·해 보기·우리 집에서·대화 카드 칸 + 낱말·여는 낱말이 책에 있고 Play 범위 = CONTENT_WORDS 또는 사전 v_level≤1·kid_safe). 이끎 관문의 나머지 조건은 이미 통과 상태였다.
+- 채움(책 쪽 글에서만 · 수업안/교사 안내 문장 안 씀): Gappu Can't Dance `d216ecb2`(질문 3·해 보기·집·카드 「Yes, she can dance.」) · Sleepy Mr Sloth `00eb751d`(낱말 giraffe·branch → tree·bird·bed·sleep, 카드 「He sleeps in the tree.」) · Angry Akku `8bfa38d7`(여는 장면 crow → 9쪽 boy, 낱말 crow·crayons·brick → angry·draw·boy·paper, 카드 「She is angry.」) · Hugs in the City `0dd15a6d`(낱말 + old·young, 카드 「I see a long cat.」).
+- 독립 AI 검수(사람 기록 아님, `elements.bundle_core.reviews`, reviewer_kind `ai_review`): english·fact = Codex CLI `codex exec --sandbox read-only`(gpt-6-luna) · tone_safety = 별도 Claude 서브에이전트(claude-sonnet). 12건 모두 approved. 제작 = `ai:claude:bundle-writer`(claude-opus-5-5).
+- `release:'dev'`(조건부 갱신·elements_sha256 재계산, status draft 유지): d216ecb2(bb2bc5ce→f93b5c29) · 00eb751d(ab145cd2→bfb696aa) · 8bfa38d7(2fad5db6→e3a8cbfe) · 0dd15a6d(21e84e16→fb98ca54). 저장 뒤 devReleaseGate 재판정 4/4 통과(경고 ready.variant.pip 만).
+- 범위 밖 낱말: branch·brick·crayon·crow 는 이미 kid_core(이야기 관문 통과) — 꾸러미 words 는 v_level 기준이라 kid_core 로 열리지 않아 뺐다. giraffe 만 kid_core 없음 → 선택 승인 ③b 후보 SQL(세션 scratchpad `approval3b.sql`, sha256 `61bbe0cabdb53c66003073a0a1e06afbe73f4c658f40162a89e3403187ce5242`, 실행 안 함).
+- 소리: 대화 카드 영어 문장은 소리 경로가 없어(아이 화면·관문 모두 클립 요구 없음) 생성하지 않음.
