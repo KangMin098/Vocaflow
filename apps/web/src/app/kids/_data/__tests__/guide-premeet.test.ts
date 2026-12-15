@@ -33,3 +33,27 @@ describe('premeetWords (contract v3 §6)', () => {
     expect(premeetWords({ premeet: { words } }, pages, 1)).toHaveLength(8)
   })
 })
+
+describe('orderGuideBooks (D3·D4)', () => {
+  const book = (id: string, island: number, text: string, meet: string[] = []) => ({
+    id, title: id, revision: 1, level: island, devOnly: false, narrationMissing: false,
+    pages: [{ image: 'p.png', imageAlt: '', text, audio: null }],
+    guide: { island } as never,
+    meet: meet.map(word => ({ word, gatePassed: true, abstract: false, bookCount: 1, sound: null, picture: 'p.png' })),
+  })
+  const now = new Date('2026-12-16T03:00:00Z')
+  it('island 3+: higher coverage first; pre-met words count as known for that book', async () => {
+    const { orderGuideBooks } = await import('../guide-server')
+    const known = new Set(['cat', 'dog', 'runs'])
+    const hard = book('hard', 3, 'The loom weaves cloth slowly.')
+    const easy = book('easy', 3, 'The cat runs. The dog runs.')
+    const meetHelps = book('meet', 3, 'The loom weaves.', ['loom', 'weaves'])
+    expect(orderGuideBooks([hard, easy, meetHelps], { known, newToday: 0, newCounts: new Map(), now }).map(b => b.id)).toEqual(['easy', 'meet', 'hard'])
+  })
+  it('a book whose new words exceed today’s room moves back; island 1–2 keeps order otherwise', async () => {
+    const { orderGuideBooks } = await import('../guide-server')
+    const a = book('a', 1, 'x'), b = book('b', 1, 'y')
+    expect(orderGuideBooks([a, b], { known: new Set(), newToday: 5, newCounts: new Map([['a', 4], ['b', 1]]), now }).map(x => x.id)).toEqual(['b', 'a'])
+    expect(orderGuideBooks([a, b], { known: new Set(), newToday: 0, newCounts: new Map([['a', 4], ['b', 1]]), now }).map(x => x.id)).toEqual(['a', 'b'])
+  })
+})

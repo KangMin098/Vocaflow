@@ -8,7 +8,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
 import { toGuideView, type GuideView } from '@/lib/play-content/guide-view'
 import { readPremeet } from '@/lib/play-factory/story-words'
-import { planStoryMeet, type StoryMeetWord } from '@/lib/play-content/story-meet'
+import { planStoryMeet, STORY_MEET, type StoryMeetWord } from '@/lib/play-content/story-meet'
+import { bookCoverage } from '@/lib/play-content/book-reads'
 import { wordClipSrc } from '@/lib/play-content/voice'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { bundleRelease, currentReleaseEnv, isReadableRelease } from '@/lib/play-factory/dev-release'
@@ -128,13 +129,35 @@ export async function loadGuideBooks(childId: string, now: Date = new Date()): P
   } catch { return [] }
 }
 
-/** 미리 만나기에서 「내 단어」를 뺀다. 미리 만날 낱말이 있는 책이 있을 때만 성장 기록을 읽는다(못 읽으면 거르지 않고 그대로). */
+/**
+ * 아이에 맞추기(STEM §3.4 · 모토 §8.3): 미리 만나기에서 「내 단어」를 빼고, 오늘의 책 순서를 정한다(orderGuideBooks).
+ * 책이 둘 이상이거나 미리 만날 낱말이 있을 때만 성장 기록을 읽는다. 못 읽으면 지금 순서·재료 그대로.
+ */
 async function withoutKnownMeet(books: GuideBook[], childId: string, raw: Map<string, BundleRow>, now: Date): Promise<GuideBook[]> {
-  if (!books.some(book => book.meet.length)) return books
+  if (books.length < 2 && !books.some(book => book.meet.length)) return books
   const { loadPlayGrowth } = await import('./word-memory-server')
   const growth = await loadPlayGrowth(childId, now).catch(() => null)
-  const known = new Set([...(growth?.knownWords ?? []), ...(growth?.learnedWords ?? [])].map(word => word.toLowerCase()))
-  const newToday = growth?.newToday ?? 0
-  if (!known.size && !newToday) return books
-  return books.map(book => (book.meet.length && raw.has(book.id) ? { ...book, meet: premeetWords(raw.get(book.id)!.elements, book.pages, book.guide?.island ?? 3, known, newToday) } : book))
+  if (!growth) return books
+  const known = new Set([...(growth.knownWords ?? []), ...(growth.learnedWords ?? [])].map(word => word.toLowerCase()))
+  const newToday = growth.newToday ?? 0
+  const fitted = books.map(book => (book.meet.length && raw.has(book.id) ? { ...book, meet: premeetWords(raw.get(book.id)!.elements, book.pages, book.guide?.island ?? 3, known, newToday) } : book))
+  const newCounts = new Map(books.map(book => [book.id, raw.has(book.id) ? readPremeet(raw.get(book.id)!.elements).words.filter(word => !known.has(word.word)).length : 0]))
+  return orderGuideBooks(fitted, { known, newToday, newCounts, now })
+}
+
+/**
+ * 오늘의 책 순서(안정 정렬):
+ * D3 — 책의 새 낱말(모르는 미리 만날 낱말)이 오늘 남은 몫(하루 상한 − newToday)에 들어가는 책 먼저. 넘는 책은 뒤로(내일 몫).
+ * D4 — 섬 3부터: 아는 낱말(내 단어 ∪ 그 책에서 미리 만날 낱말)로 덮는 비율(bookCoverage, 기능어 제외)이 높은 책 먼저. 95% 를 넘는 책이 앞.
+ *      섬 1~2 는 낱말 비율 기준을 쓰지 않는다(모토 §8.3 보완) — 지금 순서 그대로.
+ */
+export function orderGuideBooks(books: readonly GuideBook[], input: { known: ReadonlySet<string>; newToday: number; newCounts: ReadonlyMap<string, number>; now: Date }): GuideBook[] {
+  const scored = books.map((book, index) => {
+    const island = book.guide?.island ?? 3
+    const room = (island <= 2 ? STORY_MEET.dailyNewCapEarly : STORY_MEET.dailyNewCap) - Math.max(0, input.newToday)
+    const fits = (input.newCounts.get(book.id) ?? 0) <= Math.max(0, room)
+    const coverage = island <= 2 ? 0 : bookCoverage({ pages: book.pages.map(page => ({ ...page, audio: page.audio ?? '' })) }, [...input.known, ...book.meet.map(word => word.word)], input.now)
+    return { book, index, fits, coverage }
+  })
+  return scored.sort((a, b) => Number(b.fits) - Number(a.fits) || b.coverage - a.coverage || a.index - b.index).map(item => item.book)
 }
