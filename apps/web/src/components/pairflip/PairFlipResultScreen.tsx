@@ -69,12 +69,12 @@ export function PairFlipResultScreen({ result }: ResultScreenProps) {
             value={timeLabel}
           />
           <Stat
-            icon={<Target size={16} aria-hidden className="text-[#EC4899]" />}
+            icon={<Target size={16} aria-hidden className="text-[var(--accent-plum)]" />}
             label="매칭"
             value={`${result.matchedPairs}/${result.totalPairs}`}
           />
           <Stat
-            icon={<Flame size={16} aria-hidden className="text-[#F59E0B]" />}
+            icon={<Flame size={16} aria-hidden className="text-[var(--warning)]" />}
             label="최고 콤보"
             value={`×${result.maxCombo}`}
           />
