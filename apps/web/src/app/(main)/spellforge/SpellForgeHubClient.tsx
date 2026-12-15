@@ -81,13 +81,6 @@ export function SpellForgeHubClient({
         totalLabel={empty ? '0개' : queue.vocabTotalKnown !== false ? `내 단어 ${queue.vocabTotal}개 중 ${sessionSize}개` : `${sessionSize}개`}
       />
 
-      <RecentScoresList
-        scores={recent}
-        best={best}
-        accent={SPELLFORGE_ACCENT}
-        emptyHint="아직 이 모듈 기록이 없어요. 한 세션을 마치면 점수와 정확도가 여기에 남아요."
-      />
-
       <HubStartCard
         title="세션 길이"
         description={empty ? undefined : '어려울수록 기억은 단단해져요 (Desirable Difficulty)'}
@@ -132,6 +125,14 @@ export function SpellForgeHubClient({
           disabled: empty,
           disabledReason: '연습할 단어가 아직 없어요',
         }}
+      />
+
+      {/* 최근 기록은 시작 단추 뒤 — PC 1440×900 실측(2026-12-15): 빈 기록 카드가 앞에 있어 「시작하기」가 907px(첫 화면 밖)이었다 */}
+      <RecentScoresList
+        scores={recent}
+        best={best}
+        accent={SPELLFORGE_ACCENT}
+        emptyHint="아직 이 모듈 기록이 없어요. 한 세션을 마치면 점수와 정확도가 여기에 남아요."
       />
     </div>
   )
