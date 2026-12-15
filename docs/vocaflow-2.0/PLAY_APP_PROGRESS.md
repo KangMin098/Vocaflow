@@ -65,7 +65,7 @@
 | 어댑터 | 자리 | 없앨 때 |
 | --- | --- | --- |
 | 개발 발행 판단 `isDevReviewedDraft`(release 표시 없는 AI 검수 draft) | `app/kids/_data/guide-server.ts guideReadable` | DB 에 `release:'dev'` 꾸러미가 생기면 |
-| 순간 기록 메모리 저장 | `app/kids/_data/guide-moments-store.ts` | 승인 ① 적용 |
+| ~~순간 기록 메모리 저장~~ → `play_guide_moments` 실제 저장(걷기로 행·우편 확인) | `guide-moments-store.ts` | 없앰 |
 | 쪽 글 = 삽화 alt | `guide-server.ts bundleToGuideBook` | 판 2의 쪽 글·낭독 |
 | 두 벌 소리 = 한 벌(`data-single-voice`) | `GuideBookReader.tsx` | 판 2의 또렷한 낭독 |
 
@@ -83,7 +83,7 @@
 3. 수 낱말 클립(one~ten) — 눌러 세기에서 누를 때마다 수 소리.
 - (철회) loop-check.ts·page_turn 정답 형태 — 판 1로 해결.
 
-## 승인 ① (DB) — 대기
+## 승인 ① (DB) — 적용 2026-12-15
 
 `supabase/migrations/20261215140000_play_guide_moments.sql`(sha256 `72e413419b79efe9905df6394c6f3a3ea907d1dc444c065b5fda05e2041fd2fb`). `play_book_reads` 에 열을 더하는 대신 작은 표 — `play_book_reads` 는 책 끝 한 번 INSERT 표(갱신 권한 없음)라, 도중 이어 가기·「해 봤어요」를 담으면 읽기 시작에 「읽은 책」 행이 생겨 오늘의 책 예산 계산이 바뀐다.
 
