@@ -31,3 +31,10 @@
 - H1 `loop-check.ts` 판정 8종 분리(d6b9a36e6, 테스트 33) · H2 `dev-release.ts` 개발 발행 표시·판정(1353c4028, 테스트 17, 운영 관문 무변경) · H3 `PLAY_CONTRACT_HANDOFF.md` 판 1 + 견본 꾸러미 3권(556dd3769, 테스트 13).
 - 독립 검토(만든 갈래가 아닌 에이전트): 항목 1~5 PASS, vitest 92/92. 지적: ① 운영 읽기 경로(`app/kids/_data/today-book-server.ts:34`)가 아직 `isReadableRelease`를 부르지 않는다 — 앱 세션 소유라 넘김 문서 요청으로 둠. **이 거르기가 연결되기 전에는 DB 꾸러미에 `release:'dev'`를 써서 발행 상태로 올리지 않는다**(차례 2 P3의 선행 조건). ② 숫자 정규화 「twenty-one」→「201」 오탐 → 고침(테스트).
 - 넘김 문서 쓰기 도구가 「고침」으로 표시: git 이력에는 이전 판이 없다. 커밋 안 된 초안이 있었다면 덮였을 수 있음 — 앱 세션 확인 필요.
+
+## 차례 2 — 승인 ① (2026-12-15)
+
+- 사용자 승인(대화): 스토리지 버킷 `play-book-audio` 생성 — 공개 읽기, 10MB, 소리 mime 5종, 정책 없음(쓰기는 service_role). 적용·확인 완료(execute_sql, 결과 행 1).
+- 되돌리기(삭제 — 따로 승인 필요): `delete from storage.buckets where id='play-book-audio' and not exists (select 1 from storage.objects where bucket_id='play-book-audio');`
+- 검수 기록 표·개발 발행 열: 필요 없음(꾸러미 JSON 안). 세 번째 계정: 만들지 않음 — 기존 admin 2·curator 1로 세 역할 분리.
+- **사용자 결정: 한국어(핍) 음성은 일단 제외.** 이끎 핍 한국어 13클립은 만들지 않는다. 이후 낭독·낱말 클립도 영어만.
