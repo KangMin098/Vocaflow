@@ -6,7 +6,7 @@ import { guardianClient, ownedChild, UUID } from './profiles'
 import { loadGuideBooks, loadGuidePack } from './guide-server'
 import { guideMomentsStore } from './guide-moments-store'
 import { checkedValue, judgeGuideCheck, laterLine, replyChoices } from '@/lib/play-content/guide-view'
-import { emptyMoments, weekMoments, type GuideMomentsRecord, type GuideMomentsRow } from '@/lib/play-content/guide-moments'
+import { emptyMoments, weekMoments, type GuideMomentsRecord, type GuideMomentsRow, acceptMet } from '@/lib/play-content/guide-moments'
 import { dictationAssisted, dictationPage, judgeDictation, GUIDE_DICTATION_KINDS, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
 import type { GuideBook } from './guide-server'
@@ -46,7 +46,7 @@ export async function checkGuideFirstResponse(childId: string, bookId: string, r
   return { correct, checked }
 }
 
-type MomentPatch = Partial<Pick<GuideMomentsRecord, 'lead' | 'handedToPip' | 'estimate' | 'sayOne' | 'readMode'>> & { ended?: boolean }
+type MomentPatch = Partial<Pick<GuideMomentsRecord, 'lead' | 'handedToPip' | 'estimate' | 'sayOne' | 'readMode' | 'met'>> & { ended?: boolean }
 
 /** 흐름의 순간을 더한다(어림·이끈 이·말 한마디·읽기 방식). 책 끝(ended)이면 부모에게 갈 한 줄을 만든다. */
 export async function saveGuideMoments(childId: string, bookId: string, readAt: string, patch: MomentPatch): Promise<{ laterLine: string | null }> {
@@ -61,6 +61,9 @@ export async function saveGuideMoments(childId: string, bookId: string, readAt: 
   if (patch.handedToPip === true) m.handedToPip = true
   if (typeof patch.estimate === 'string' && patch.estimate.length <= 40 && m.estimate === null) m.estimate = patch.estimate
   if (patch.sayOne && ['heard', 'tried', 'skipped'].includes(patch.sayOne)) m.sayOne = patch.sayOne
+  // 미리 만난 낱말: 그 꾸러미의 premeet 에 있는 낱말만(클라이언트 값은 거른다).
+  const met = acceptMet(patch.met, found.premeet, m.met)
+  if (met) m.met = met
   if (patch.readMode && ['listen', 'together', 'echo', 'alone', 'walk'].includes(patch.readMode)) m.readMode = patch.readMode
   if (patch.ended && m.estimate !== null && m.check) {
     const { data } = await db.from('kids_child_profiles').select('display_name').eq('id', childId).eq('guardian_id', guardianId).maybeSingle()

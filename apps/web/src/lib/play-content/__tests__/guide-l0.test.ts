@@ -168,3 +168,14 @@ describe('guide feedback aggregate (contract mapping)', () => {
     expect(guideFeedbackAggregate('none', rows).children).toBe(0)
   })
 })
+
+describe('미리 만난 낱말 기록(D1)', () => {
+  it('acceptMet: 꾸러미 premeet 에 있는 낱말만, 기존 값과 합침, 없으면 null', async () => {
+    const { acceptMet, guideMetWords } = await import('../guide-moments')
+    expect(acceptMet(['Loom', 'hacker', 3], ['loom', 'kite'], ['kite'])).toEqual(['kite', 'loom'])
+    expect(acceptMet(['zzz'], ['loom'], undefined)).toBeNull()
+    expect(acceptMet('loom', ['loom'], undefined)).toBeNull()
+    const row = (met?: string[]) => ({ childId: 'c', bookId: 'b', readAt: 'x', moments: { met } }) as never
+    expect(guideMetWords([row(['loom']), row(['Loom', 'kite']), row()])).toEqual(['loom', 'kite'])
+  })
+})

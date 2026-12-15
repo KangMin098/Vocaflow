@@ -31,6 +31,8 @@ export interface GuideMomentsRecord {
   reply?: string | null
   /** 책 끝 받아쓰는 활동(고르면, 단계 E) — 서버가 책 본문으로 판정. 옛 행에는 없다. */
   dictation?: DictationRecord | null
+  /** 책 앞에서 미리 만난 낱말(STEM §3.4, 소문자). 채점 없음 — 「만난 낱말」 수와 그 책의 아는 낱말 계산에만 쓴다. 옛 행에는 없다. */
+  met?: string[]
 }
 
 export const emptyMoments = (revision: number): GuideMomentsRecord => ({
@@ -86,6 +88,19 @@ export function weekMoments(rows: readonly GuideMomentsRow[], limit = 3): GuideM
  * 말 한마디는 기기 인식기가 처음에 알아들은(heard) 것만 말하기 근거. 어림·이끈 이·보호자 참여는 넣지 않는다(부모 없이도 같은 성장).
  * 섬을 모르는 옛 기록은 세지 않는다(모르는 것을 추측하지 않는다).
  */
+/** 서버: 클라이언트가 보낸 미리 만난 낱말 가운데 그 꾸러미 premeet 에 있는 것만 받아 기존 값에 더한다. 받을 것이 없으면 null. */
+export function acceptMet(sent: unknown, allowed: readonly string[], existing: readonly string[] | undefined): string[] | null {
+  if (!Array.isArray(sent)) return null
+  const ok = new Set(allowed.map(word => word.toLowerCase()))
+  const met = sent.filter((word): word is string => typeof word === 'string').map(word => word.toLowerCase()).filter(word => ok.has(word))
+  return met.length ? [...new Set([...(existing ?? []), ...met])] : null
+}
+
+/** 미리 만난 낱말 전부(소문자·중복 없음) — 간격 복습 근거가 아니다(정답·오답이 없다). */
+export function guideMetWords(rows: readonly GuideMomentsRow[]): string[] {
+  return [...new Set(rows.flatMap(row => row.moments.met ?? []).map(word => word.toLowerCase()))]
+}
+
 export function guideGrowthReceipts(rows: readonly GuideMomentsRow[]): GrowthReceipt[] {
   return rows.flatMap(row => {
     const check = row.moments.check

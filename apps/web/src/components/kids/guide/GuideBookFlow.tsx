@@ -26,7 +26,7 @@ import './guide-flow.css'
 
 export interface GuideFlowActions {
   check: (bookId: string, readAt: string, response: string[], assisted: boolean) => Promise<{ correct: boolean; checked: string }>
-  save: (bookId: string, readAt: string, patch: { lead?: GuideLead; handedToPip?: boolean; estimate?: string; sayOne?: 'heard' | 'tried' | 'skipped'; readMode?: BookReadMode; ended?: boolean }) => Promise<unknown>
+  save: (bookId: string, readAt: string, patch: { lead?: GuideLead; handedToPip?: boolean; estimate?: string; sayOne?: 'heard' | 'tried' | 'skipped'; readMode?: BookReadMode; met?: string[]; ended?: boolean }) => Promise<unknown>
   resume?: (bookId: string) => Promise<{ readAt: string; openAnswered: boolean; checkDone: boolean } | null>
   /** 받아쓰는 활동 첫 응답(단계 E) — 없으면 책 끝에서 받아쓰기를 권하지 않는다 */
   dictation?: (bookId: string, readAt: string, kind: GuideDictationKind, response: string[], replays: number) => Promise<{ correct: boolean }>
@@ -116,7 +116,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
   return <div className="play-guide-flow" role="dialog" aria-modal="true" aria-label={book.title} data-step={step} data-lead={lead} data-dev-only={book.devOnly || undefined}>
     <button type="button" className="play-guide-close" aria-label="닫기" onClick={() => { stop(); onClose() }}><X size={32} aria-hidden /></button>
     {step === 'who' && <GuideWho onPick={picked => { setLead(picked); rememberWho(childId, picked, now()); save({ lead: picked }); go('who') }} />}
-    {step === 'meet' && <GuideStoryMeet words={book.meet} pages={book.pages} play={play} onDone={() => go('meet')} />}
+    {step === 'meet' && <GuideStoryMeet words={book.meet} pages={book.pages} play={play} onDone={() => { save({ met: book.meet.map(word => word.word) }); go('meet') }} />}
     {step === 'open' && <GuideOpen guide={guide} image={openPage.image} imageAlt={openPage.imageAlt} lead={lead} play={play} onEstimate={value => { setEstimate(value); save({ estimate: value }); go('open') }} />}
     {step === 'read' && <GuideBookReader book={book} island={guide.island} play={play} stop={stop} startPage={page} onPage={setPage} onMode={mode => save({ readMode: mode })} onFinish={() => go('read')}
       playingAudio={playing ? activeSrc : null} position={position} />}
