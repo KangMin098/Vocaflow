@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 
 const SRC = path.resolve(__dirname, '../../..')
 const DIRS = ['components/flashcard', 'components/spellforge', 'components/dictation', 'components/wordvault', 'components/workspace', 'components/recommend', 'components/dashboard', 'components/pairflip', 'app/(main)/practice']
-const BANNED = /rgba\(\s*59\s*,\s*130\s*,\s*246|#0EA5E9|#1D4ED8|#3B82F6/i
+const BANNED = /rgba\(\s*59\s*,\s*130\s*,\s*246|#0EA5E9|#1D4ED8|#3B82F6|#2563EB/i
 
 function walk(dir: string, out: string[] = []): string[] {
   if (!fs.existsSync(dir)) return out

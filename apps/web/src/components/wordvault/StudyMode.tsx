@@ -395,7 +395,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
               'bg-learn-fresh border-learn-fresh border-[1.5px] text-white',
               'flex items-center justify-center',
               'transition-all duration-fast',
-              'hover:-translate-y-1 hover:bg-[#2563EB] hover:shadow-lg',
+              'hover:-translate-y-1 hover:bg-[color-mix(in_srgb,var(--learn-fresh)_85%,black)] hover:shadow-lg',
               'shadow-[0_4px_14px_color-mix(in_srgb,var(--p)_30%,transparent)]',
               isPlayingMain && 'animate-[audio-glow_1.2s_ease-in-out_infinite]'
             )}
