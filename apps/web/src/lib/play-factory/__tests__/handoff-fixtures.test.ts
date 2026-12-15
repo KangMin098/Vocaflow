@@ -1,5 +1,6 @@
 // apps/web/src/lib/play-factory/__tests__/handoff-fixtures.test.ts
 // 앱 세션 인계 견본(PLAY_CONTRACT_HANDOFF 판 1) — 견본이 꾸러미 계약·판정 함수와 맞고 소리 파일이 실재하는지.
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -7,6 +8,7 @@ import { BUNDLE_SCHEMA, type PlayBookBundleElements } from '../book-bundle'
 import { bundleRelease } from '../dev-release'
 import { CHECK_METHODS, LOOP_RULES, checkAnswerAgainstNotes, loopCoherence } from '../guide-pack'
 import { readPremeet } from '../story-words'
+import { NARRATION_SCHEMA, narrationGate, pickClip, readNarrationV2 } from '../../play-content/narration'
 import { dragGroupTargets, judgeDragGroup, judgePick, judgeTapCount } from '../loop-check'
 
 const DIR = path.resolve(__dirname, '../__fixtures__/handoff')
@@ -74,4 +76,38 @@ describe('handoff fixtures', () => {
       })
     })
   }
+})
+
+describe('판 2: 두 벌 낭독 견본', () => {
+  const f = JSON.parse(fs.readFileSync(path.join(DIR, 'narration-two-voice.json'), 'utf8')) as { bookId: string; _handoff: { sourceDir: string }; elements: PlayBookBundleElements & { narration_v2?: unknown } }
+  const n = readNarrationV2(f.elements)!
+
+  it('판 1 견본에는 낭독 판 2 칸이 없다(null) — 판 1 그대로 읽힘', () => {
+    for (const name of NAMES) expect(readNarrationV2(load(name).elements)).toBeNull()
+  })
+
+  it('계약 모양: 모든 문장에 두 벌, 개발 발행, 클립 id 규칙의 주소', () => {
+    expect(f.elements.schema).toBe(BUNDLE_SCHEMA)
+    expect(bundleRelease(f.elements)).toBe('dev')
+    expect(n.schema).toBe(NARRATION_SCHEMA)
+    expect(n.sentences).toHaveLength(23)
+    for (const s of n.sentences) {
+      expect(s.story && s.clear).toBeTruthy()
+      expect(s.clear!.url).toBe(`/kids/media/narr/${f.bookId}/${s.id}-clear.wav`)
+      expect(pickClip(s, 'replay')).toBe(s.clear)
+      expect(pickClip(s, 'first_listen')).toBe(s.story)
+    }
+    // 연출표는 자동 초안 — 운영 관문은 확정 전이라 막는다
+    expect(narrationGate(n, { island: 2 })).toEqual(['direction.unconfirmed'])
+  })
+
+  it('sha256·길이가 실제 wav 바이트와 맞다', () => {
+    const src = path.resolve(__dirname, '../../../../../..', f._handoff.sourceDir)
+    for (const s of n.sentences) for (const set of ['story', 'clear'] as const) {
+      const c = s[set]!
+      const buf = fs.readFileSync(path.join(src, `${set}-${s.id}.wav`))
+      expect(crypto.createHash('sha256').update(buf).digest('hex')).toBe(c.sha256)
+      expect(Math.abs((buf.length - 44) / 2 / buf.readUInt32LE(24) - c.seconds)).toBeLessThan(0.01)
+    }
+  })
 })

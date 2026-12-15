@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **3** (2026-12-15 · 판 2 번호는 차례 3 낭독 계약 자리로 비워 둔다 — 판 1 칸은 그대로)
+현재 판: **3** (판 2 = 2026-12-16 차례 3 낭독 계약으로 채움 · 판 1·3 칸은 그대로)
 
 ## 판 1
 
@@ -90,6 +90,51 @@ elements
 - `guide.voice` 는 wav 가 실제 있는 것만 넣었다. How Many? 는 `pipOpen` 소리가 없어 빠졌다(`_handoff.voiceMissing`).
 - 견본 `page_notes` 는 AI 확정(`confirmed_kind: 'ai_review'`)이라 운영 관문은 통과하지 못한다 — 개발 발행 전용.
 
+## 판 2 (2026-12-16 · 차례 3 책 낭독 두 벌)
+
+판 1·3 칸은 하나도 바꾸지 않았다. 옛 `elements.narration`(쪽 단위 `{page,audio}`)도 그대로 둔다 — 아래 `elements.narration_v2` 는 **선택 칸**이고, 없으면 앱은 판 1 그대로 읽는다(회귀: `handoff-fixtures.test.ts` 「판 2」).
+
+### 10. 책 낭독 두 벌 — `elements.narration_v2`
+
+타입·읽기·고르기 정본: `apps/web/src/lib/play-content/narration.ts` — `BookNarrationV2`, `NarrationDirection`, `NarrationClip`, `readNarrationV2(elements)`(없거나 schema 가 다르면 `null`, 해시·길이가 없는 클립은 버림), `pickClip(sentence, use)`.
+
+```
+elements.narration_v2?
+├─ schema: 'vocaflow/play-narration@2'
+├─ direction: 낭독 연출표
+│  ├─ flavor(맛 8: bedtime·counting·call_response·funny·adventure·everyday·feelings·nature) · line(한 줄 연출)
+│  ├─ narrator(warm·bright·calm·lively) · pace('slow'|'normal') · grade 'A'|'B' · status 'draft'|'confirmed'
+│  ├─ characters[{id,name,voice}] (셋까지) · refrains[문장 id] · say_as[{word,say}]
+│  └─ sentences[{ id 'pNNsK', page, text(화면 글), say_text(합성 글), kind, speaker('narrator'|인물 id), style?, refrain_of? }]
+└─ sentences[]: { id · page · text · speaker · story?: NarrationClip · clear?: NarrationClip · start? }
+   NarrationClip = { url · sha256(파일 바이트 hex 64) · seconds · model · voice · style · made_at }
+```
+
+- **두 벌**: `story`(이야기 낭독 — 책 한 줄 연출 + 문장 연출, 인물 문장은 인물 목소리) · `clear`(또렷한 낭독 — 낭독자 목소리, 연기 없음).
+- **고르기**(`pickClip`): 처음 듣기 = `story`(없으면 `clear`) · 눌러 다시 듣기·따라 읽기·받아쓰기 = `clear` 만(없으면 소리 없음). `story` 로 대신하지 않는다.
+- 되풀이 구절은 첫 문장의 클립을 그대로 쓴다(같은 주소·해시).
+- 화면에는 `text`, 합성에는 `say_text`(이렇게 읽기 적용). 앱은 `say_text` 를 보이지 않는다.
+- 낭독 관문 `narrationGate`(어드민 발행 판정): 연출표 확정 · 모든 문장에 `clear` · `story` 받아 적기 통과 · 섬 1~2 에 강한 연출 없음 · 인물 셋 이하. 앱은 관문을 다시 돌리지 않고, 받은 꾸러미의 클립만 해시로 대조한다.
+
+### 11. 소리 주소와 해시
+
+- 클립 id: `narr/<bookId>/<문장 id>-<story|clear>`(`narrationClipId`). 파일: `/kids/media/narr/<bookId>/<문장 id>-<벌>.<확장자>`(내용 해시 주소로 바뀌면 `url` 만 바뀌고 id 규칙은 그대로).
+- `sha256` = 받은 파일 바이트 전체의 sha256(hex 소문자). `seconds` = 소리 길이.
+- 모델은 `gemini-3.8-flash-tts` 고정(`NARRATION_MODEL`). 문장 사이 쉼 0.35초, 느리게 0.8배(음높이 유지) — `SENTENCE_GAP_SECONDS`·`SLOW_RATE`.
+
+### 12. 내려받기 규칙
+
+- 오늘의 책이 정해질 때 그 책의 `narration_v2` 클립(두 벌)을 미리 받는다. 내일 책 한 권까지.
+- 받은 바이트의 sha256 이 `sha256` 과 다르면 그 클립은 **없는 것**으로 다루고 기록만 한다(재생하지 않는다). 다른 클립은 그대로 쓴다.
+- `clear` 가 없는 문장이 하나라도 있는 책은 섬 1~2 아이에게 「듣기」로 열지 않는다. 기기 내장 음성으로 대신 읽지 않는다.
+- 기기 보관은 20권까지 — 넘으면 가장 오래 안 연 책부터 지운다.
+- 덜 받았으면 기다림 표시. 소리 실패로 다른 진행을 막지 않는다(글자만).
+
+### 13. 견본
+
+`apps/web/src/lib/play-factory/__fixtures__/handoff/narration-two-voice.json` — How Do You Sleep?(`5139e2e2-…`, release dev) 23문장 두 벌. 소리는 §17 확인 묶음 wav(`scripts/kids/voice/checks/20261215`)이고 `url` 경로에는 **아직 올리지 않았다**(배포·버킷은 승인 뒤). `sha256`·`seconds` 는 그 wav 바이트 기준(테스트가 대조). 연출표는 자동 초안이라 `narrationGate` 는 `direction.unconfirmed` 로 막는다 — 개발 확인 전용.
+- 시범 12권 연출표 초안: `apps/web/src/lib/play-content/narration-directions.json`(생성 `scripts/kids/voice/narration-directions.mjs`, 계획만 `--dry`).
+
 ## 판 3 (2026-12-15 · 차례 4 낱말)
 
 판 1 칸은 하나도 바꾸지 않았다. 아래는 모두 **선택 칸**이다 — 없으면 판 1 그대로 읽는다(회귀: `handoff-fixtures.test.ts` 「판 3: 판 1 견본이 그대로 읽힌다」).
@@ -129,7 +174,7 @@ elements.premeet?
 | 날짜 | 요청 | 이유 | 상태 |
 | --- | --- | --- | --- |
 | 2026-12-15 | 이끎 소리 — 색인(id 규칙) 기준 Gappu Can't Dance 1·Let's Count Legs 2·Angry Akku 2·The Mango Tree 3·Hugs in the City 3클립 없음. 그리고 `guide.voice` 칸이 11권 모두 비어 있음 | 앱은 판 1 §3 id 규칙으로 색인에서 찾아 쓰는 중 — 없는 순간은 글자만 | 대기 — TTS 하루 한도(Tier 1 · 100회/일). 한도가 풀린 뒤 차례 3 남은 클립과 함께 · `guide.voice` 는 검증 통과 클립이 생길 때 채운다 |
-| 2026-12-15 | 이끎 책 낭독(`narration`)·쪽 글(`page_words`) — 11권 0 | 운영에서 섬 1~2 아이에게 열리지 않음(개발 발행은 「소리 없음」·삽화 alt 를 쪽 글로) | 대기 — 차례 3 낭독(계약 판 2 자리) 범위. TTS 한도로 멈춤 |
+| 2026-12-15 | 이끎 책 낭독(`narration`)·쪽 글(`page_words`) — 11권 0 | 운영에서 섬 1~2 아이에게 열리지 않음(개발 발행은 「소리 없음」·삽화 alt 를 쪽 글로) | 계약 판 2 반영(2026-12-16, §10~§13 · 시범 12권 연출표 초안) — 소리 생성은 승인 ① 뒤 |
 | 2026-12-15 | 수 낱말 클립 one~ten | 눌러 세기에서 누를 때마다 수 소리(지금은 화면 수만) | 대기 — 소리 확인 5(수 클립 이어 세기) 판정 전에는 만들지 않음 · TTS 한도. id 는 판 3 §7 `word/<수>` |
 | 2026-12-15 | 낭독·이끎 소리 항목에 `sha256`(파일 바이트) 칸 | 앱이 받은 클립을 해시로 대조해 어긋나면 「소리 없음」으로 다룸(B5·독립 검토 5) — 지금 계약에 칸이 없어 대조 불가 | 계약 반영(판 3 §7 색인 `sha256` 맵) — 값 채우기는 다음 소리 생성 때 |
 | 2026-12-15 | (완료 알림) 요청-to-app `today-book-server` 개발 발행 거르기 | `readableBundleRows` 로 넣음 — 운영·테스트에서 release:'dev' 제외(테스트 포함) | 앱 완료 |
@@ -140,4 +185,5 @@ elements.premeet?
 | 판 | 날짜 | 더한 것 |
 | --- | --- | --- |
 | 1 | 2026-12-15 | 꾸러미 모양(guide·loop·page_notes), 판정 함수 위치(loop-check.ts), 이끎 소리 id 규칙, 개발 발행 표시(release), 견본 3권 |
+| 2 | 2026-12-16 | 책 낭독 두 벌 `elements.narration_v2`(story·clear, 연출표 direction), 소리 주소·sha256·길이·모델, 내려받기 규칙, pickClip(다시 듣기·따라 읽기·받아쓰기 = clear), 견본 narration-two-voice.json — 선택 칸, 판 1·3 견본 그대로 읽힘 |
 | 3 | 2026-12-15 | 미리 만날 낱말 `elements.premeet`(readPremeet), 낱말 클립 id `word/<w>`·`word/<w>@<bookId>`, 색인 `sha256` 맵(선택), 층 표시 curriculum·story, `guide.names` 인물 이름 — 모두 선택 칸, 판 1 견본 그대로 읽힘 |

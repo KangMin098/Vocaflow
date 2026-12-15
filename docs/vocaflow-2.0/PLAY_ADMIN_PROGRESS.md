@@ -217,6 +217,30 @@
 - 97ed006c(Ammachi's Amazing Machines): devReleaseGate 통과 → `release:'dev'` (d5b6fd72→e54cd7a2).
 - f153a9cc(The Mango Tree): words `dog`→`garden`(2쪽 「in her garden」, 꾸러미 낱말 검사 통과). 재검수 AI 기록 english·fact(codex-cli) · tone_safety(claude 서브에이전트) 승인, devReleaseGate 통과 · release dev 유지 (38046648→fac92447). 안내 영어 변화 없음 → 소리 생성 없음.
 
+### 차례 2 P3 — 관리 화면 9~12 (2026-12-16)
+
+- 9 개발 발행 동작: `dev-release-action.ts`(순수 — 계획·같은 사이트·클립·기록·현황 줄) + `dev-release-server.ts`(관문 입력 = 운영 관문과 같은 권리·쓰임·낱말·storyWords + 영어 클립 색인 voice-g1) + `POST /api/admin/play/dev-release`(admin 만 · Origin/Sec-Fetch-Site 같은 사이트 · 이전 elements_sha256 조건 갱신 · 해시 재계산 · status·revision 그대로). 편집기 「개발 발행」 칸(DevReleasePanel): 관문 통과·사유·경고, 「개발 발행」·「개발 발행 해제」. 운영 발행 변경 없음. 테스트 `dev-release-action.test.ts` 11. DB 에 호출하지 않음.
+- 10 검수 화면 확인 기록(ConfirmRecords, 이끎 검수 칸): 쪽 주석 첫 확정 + `page_notes.confirmations[]` + 이끎 검수 + `bundle_core.reviews` — AI 기록(ai_review·모델)/사람 기록을 글로 구분, AI 는 운영 관문에 세지 않음을 표시.
+- 11 운영 관문 storyWords: `guidePublishGate` 호출부 = `guideGateFor`(loadStoryWords) · `guide-pipeline`(같은 gatedStoryWords/storyWordLookups) · 개발 발행(dev-release-server, 같은 loadStoryWords). 아이 앱 읽기(`app/kids/_data/*`)는 관문을 부르지 않고 release·status 만 읽음(앱 소유, 변경 없음). 회귀 `guide-gate-story-words.test.ts`(coconut 관문 → coconuts 통과, 사람 조건은 그대로 막음).
+- 12 현황판 `/admin/play/curation/dev-release`(읽기만): 이끎 꾸러미별 release·관문 사유·영어 소리 n/3·한국어 핍 소리 경고·쪽 주석 독립 확인 수, 책 이름 → 편집기. 도움말 `play-curation` 탭 키 「개발 발행 현황」(새 키만).
+
+## 차례 5 후속 — 섬 2(모으기·잇기) 후보 찾기 (2026-12-16, 읽기만)
+
+- 파일: `scripts/play/sourcing/island2-candidates-20261216.json`(28권 · 순위·까닭). DB 쓰기 없음. 원천 5곳(StoryWeaver·Book Dash·ASB·Let's Read·GDL) 영어·CC BY(NC/ND 제외)를 제목·소개·주제 낱말(same/different·sort/match/pair·colour/shape)로 점수 매기고 `curation_metadata.play_loop` 초안 신호와 합쳤다. 쪽 그림은 아직 안 봤다 — 고리를 쓰기 전에 그림이 묶을 수 있는 무리를 받치는지 쪽 단위로 확인해야 한다.
+- A(입고·sort_pattern 초안·판정 전) 9권: Samoosas!(모양 같음/다름, 1순위) · Different Houses(발행) · Spot and Spike · Look Up · My Special Hair · 찾기 틀이 강한 3권(섬 1에 더 가까움) · 치약(섬 4에 더 가까움). → `/admin/play/kid-judge`에서 아이용 판정이 먼저다.
+- B(입고·다른 고리/없음, 잇기 적합) 6권: Everyone Eats(동물↔먹이) · Whose Voice is This?(동물↔소리) · Egg(동물↔알, 발행) · Can Duck Jump?(움직임으로 묶기, 발행) · Stick Your Tongue Out · Different Occupations.
+- C(카탈로그만) 13권: ASB Buttons(색·크기 분류, 권리 pass — 입고 1순위) · Types of shoes · Colours · Same Same or Different · How the Insects Got Their Colors · StoryWeaver Sorting Things Around Us / Odd one out / Same or Different? / Different and Similar / We like Different Things(1단계) — StoryWeaver는 본문 접근 401로 권리 보류.
+- 판정이 모두 kids가 되면 섬 2 재고는 1 → 최대 16(A 9 + B 6 + 기존 1), 그림 확인으로 줄어든다. 낮은 레벨 공급은 C의 ASB 입고가 필요하다.
+
+### 차례 3 — 확인 결정 반영 · 두 벌 연출표 · 재생 미리보기 · 계약 판 2 (2026-12-16)
+
+- **결정 반영(소리 도구)**: `cast.json` `content_styles`(낱말·wh 질문·예/아니오 질문·이어 세기·코스 문장·부모·핍) + `check_rules` · 순수 규칙 `scripts/kids/voice/voice-rules.mjs`. wh-질문 상승 요구 제거(예/아니오만 상승·판정) · 한 낱말 클립은 속도 판정 제외 · 수는 `countClip`(「One, two, three…」 한 클립, 낱개 이어 붙이기는 `numberConcatError`로 막음) · 같은 낭독자 = 말투 없음 대조 +0.5반음 이내. `tts-checks.mjs --judge` 다시 판정: 1 PASS(2.37 ≤ 2.17+0.5) · 7 해당 없음(시범 질문 22개 모두 wh) · 8 PASS(`clear-p11s2` 제외) · 5 FAIL 그대로(낱개 이어 세기 불가 근거). 테스트 `voice-rules.test.mjs`.
+- **두 벌 낭독 계약·연출표**: `lib/play-content/narration.ts`(story·clear 클립, 연출표 direction, `draftDirection` 쪽 글만으로 초안, `synthesisInput`, `narrationPlan`, `narrationGate`, `readNarrationV2`, `pickClip`). 시범 12권(release dev 최신 개정) 연출표 초안 `lib/play-content/narration-directions.json` — 생성 `node --tls-max-v1.2 scripts/kids/voice/narration-directions.mjs`(DB 읽기만), 계획 `--dry`(네트워크 없음). 모두 B 등급·draft(큐레이터 확정 편집기는 아직 없음).
+- **생성 계획(실행 안 함, 승인 ① 대상)**: gemini-3.8-flash-tts · 책 12 · 문장 420 · 클립 748(story 374 + clear 374, 되풀이 다시 씀) · 글자 19,444 · 예상 2,491초(41.5분) · 62,276 오디오 토큰 · **약 $0.56**. Tier 1 하루 100회 한도면 생성만 8일 이상 — 한도 상향 또는 Batch 필요.
+- **재생 미리보기** `/admin/play/narration`(도움말 `play-narration`): 책 고르기 · 연출표 요약 · 문장마다 이야기/또렷한 듣기 · 이어 듣기와 문장 불빛 · 인물 목소리 표시 · 느리게 0.8배. 소리는 How Do You Sleep? §17 확인 wav(관리자 전용 `/admin/play/narration/clip`)만, 나머지는 「없음」.
+- **계약 판 2**: `PLAY_CONTRACT_HANDOFF.md` §10~§13 — `elements.narration_v2`, 소리 주소·sha256·길이, 내려받기 규칙, 견본 `__fixtures__/handoff/narration-two-voice.json`(23문장 두 벌, sha256 = 실제 wav 바이트). 판 1 견본은 `readNarrationV2` = null 로 그대로 읽힘(테스트).
+- 남은 사람 일: 12권 연출표 확정(맛·낭독자, A 등급은 문장별 연출·인물) · 두 벌 생성 승인 ① · 버킷/배포 승인 ②.
+
 ## 차례 4 후속 — 꾸러미 낱말 규칙·쓰임 탭 책 사다리·다리 기준 보정·원형 재측정 (2026-12-16)
 
 - **꾸러미 낱말 규칙**: `checkBookBundle` 의 `words` 검사가 Play 범위(CONTENT_WORDS · 사전 V1 이하 kid_safe) 밖이라도 **이야기 낱말 관문 통과(dictionary_kid_core) 책 낱말**이면 받는다(굴절 -s/-es/-ies 는 `guide-words` `stems`, mangoes ↔ mango). `bundleContext` 가 `loadStoryWords` 로 넘긴다. 여는 장면·대화 카드·책에 있어야 한다는 조건은 그대로.
@@ -238,3 +262,15 @@
 - **다리 기준 보정(bridge_needed)**: 새 낱말 중 8개까지는 가르치는 낱말(미리 만나기), 나머지는 문맥 노출. 원형·kid_core 기준 책별 문맥 낱말 수 p50 4 · p75 11 · p90 33 · 0인 책 22, 본문 대비 비율 p50 2.7% · p75 4.4% · p90 6.9% · 최대 15.9%(본문 낱말 중앙값 177). → **문맥 비율 > 5%면 다리 필요**(45권, 18.7%), 본문 길이를 모르면 문맥 낱말 > 11(p75). 옛 기준(새 낱말 > 8)은 원형 219권(91%) · 철자형 231권(96%). `USAGE_DEFAULTS.contextMaxPct`·`contextMaxCount`, `usage-draft.ts` `bridgeNeeded`. 5%는 「모르는 낱말 5% 이하면 문맥으로 읽힌다」는 95% 덮음 기준과도 맞는다 — 실제 이해는 학습자 확인 전이다.
 - **쓰임 탭 책 사다리**: `/admin/play/curation?tab=usage` 초안의 새 낱말 수를 책 사다리로 자동 채움 — 같은 단계의 입고 책(쪽 글 있음)을 원형 사다리로 세우고, 아는 낱말 = 섬 1~3 낱말 + dictionary_kid_core. 입력 칸은 덮어쓰기용으로 남김. 본문 낱말 수가 다리 비율 분모(`basis.tokens`). 입고 안 된 책은 「책 사다리 없음」. 도움말 같은 커밋.
 - 남음: 사다리는 StoryWeaver 카탈로그 중 입고된 책만 센다(카탈로그 대부분은 쪽 글 없음). 원형 규칙은 사전 품사 없이 철자 규칙이라 left(왼쪽)·saw(톱) 같은 명사도 동사 원형으로 묶는다.
+
+## 차례 5·6 이어서 — 13~16 (2026-12-16)
+
+- **13 링크**: `/admin/play/curation` 머리에 STEM(`/admin/play/stem`) · 아이용 판정(`/admin/play/kid-judge`) · 이야기 낱말(`/admin/play/words`) 링크(사이드바 작업 공간 수는 그대로). 도움말 `play-curation` 「머리 연결 링크」.
+- **14 유닛 저장 자리**: 새 표 없이 중심 책 `library_books.curation_metadata.play_stem_unit`(jsonb 키 하나). `stem.ts` `readStemUnit`·`withStemUnit`·`applyUnitEdit`(바뀐 칸만 · 개정 +1 · 편집자 기록)·`parseUnitEdit`·`stemUnitSeedSql`, 읽기·저장 `stem-units-server.ts`, API `POST /api/admin/play/stem-unit`(관리자 · 같은 사이트 · 개정 조건부 · 키 없으면 `dry_run` 쓰기 없음), 화면 편집기 `StemUnitEditor`. 승인 SQL(씨앗 3행 · 키 있으면 건너뜀 · 되돌리기 = 키 빼기)은 세션 scratchpad `approval-stem-units.sql` — **승인 대기, 적용 안 함**.
+- **15 시범 3권 AI 검수**(모두 `reviewer_kind:'ai_review'`, 사람 검수로 세지 않음 · `stem-pilots.ts` `AI_RECORDS`):
+  - english·fact = Codex CLI `codex exec --sandbox read-only`(gpt-6-luna, Busy Ants 2쪽 그림 첨부). Mango english 승인 · fact 고침 요청(「잎이 숨겨 준다」는 3쪽 글에 없음) · Busy Ants english·fact 고침 요청(2쪽 그림에서 다리를 셀 수 없음) · Missing Water english·fact 승인. Codex 입력에서 한국어 보호자 칸이 깨져 읽혀 보호자 칸 사실 검수는 빠짐 — 다시 받아야 함.
+  - tone_safety = 별도 Claude 서브에이전트(claude-sonnet). Busy Ants 승인 · Mango·Missing Water 고침 요청(밖 활동에 「어른과 함께」 없음, 물웅덩이 근처).
+  - 유사도 다시 잼(같은 주제 수업안 3개를 원천에서 읽어 계산 · 문장 저장 안 함): Mango 0.286(#9·#20·#30) · Busy Ants 0.182(#8·#11·#65) · Missing Water 0.200(#372·#373·#375) — 어제와 같은 값, 모두 0.3 미만. Mango 는 여유 0.014.
+  - Busy Ants 2쪽 근거 주석: Claude(약 50마리 줄, 다리 셀 수 없음)·Codex(약 27마리 줄, 다리 셀 수 없음) **둘 다 거부**. 8쪽(큰 공을 든 개미)은 「작은 동물도 힘세다」 근거로 맞음(Claude). → 다리 세기 근거를 다른 쪽·다른 책으로 바꾸거나 고리를 바꿔야 함.
+- **16 아이용 판정 AI 제안**: 미판정 CC BY 157권(쪽 글 전부)을 Claude 서브에이전트 2개(청크 4)와 Codex CLI 가 따로 판정 → `lib/play-factory/kid-judge-ai-20261216.json`. 둘 다 kids **142** · Claude all/Codex kids 3 · Claude kids/Codex hold 9 · Claude hold/Codex kids 1 · teen/hold 1(The cooking game) · kids/all 1. Codex 가 UUID 3개를 틀리게 적어 편집 거리로 맞춤, 빠진 7권은 다시 돌림. `/admin/play/kid-judge` 책마다 두 제안(ai_review)과 같음/다름 표시 — 저장·판정 아님. 142권 age_band 쓰기 SQL 은 scratchpad `approval-kid-ai.sql` — **승인 대기, 적용 안 함**. Claude 쪽 kids 이유는 대부분 공통 문장(책별 인용 아님).
+- **남은 일**: 승인 2건(아래 보고) · Mango·Missing Water 보호자 칸 「어른과 함께」 고친 뒤 개정 2 재검수 · Busy Ants 근거 쪽 바꾸기 · 보호자 칸 사실 검수(한국어 입력 인코딩 고쳐 다시).

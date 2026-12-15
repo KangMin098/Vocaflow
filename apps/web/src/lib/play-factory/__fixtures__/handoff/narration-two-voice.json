@@ -1,0 +1,807 @@
+{
+ "_handoff": {
+  "note": "판 2 견본 — How Do You Sleep? 두 벌 낭독. 소리는 §17 확인 묶음(scripts/kids/voice/checks/20261215)의 wav 이며 url 경로에는 아직 올리지 않았다(배포 전). sha256·seconds 는 그 wav 바이트 기준. 연출표는 자동 초안(status draft) — 운영 관문은 통과하지 못한다.",
+  "sourceDir": "scripts/kids/voice/checks/20261215"
+ },
+ "bookId": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+ "elements": {
+  "schema": "vocaflow/play-book-bundle@1",
+  "release": "dev",
+  "narration_v2": {
+   "schema": "vocaflow/play-narration@2",
+   "direction": {
+    "schema": "vocaflow/play-narration@2",
+    "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+    "title": "How Do You Sleep?",
+    "flavor": "bedtime",
+    "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+    "narrator": "warm",
+    "pace": "slow",
+    "characters": [
+     {
+      "id": "c1",
+      "name": "인물 1",
+      "voice": "Puck"
+     },
+     {
+      "id": "c2",
+      "name": "인물 2",
+      "voice": "Leda"
+     },
+     {
+      "id": "c3",
+      "name": "인물 3",
+      "voice": "Zephyr"
+     }
+    ],
+    "sentences": [
+     {
+      "id": "p01s1",
+      "page": 1,
+      "text": "How do you sleep, bird?",
+      "say_text": "How do you sleep, bird?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p01s2",
+      "page": 1,
+      "text": "I fly in my sleep.",
+      "say_text": "I fly in my sleep.",
+      "kind": "statement",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p02s1",
+      "page": 2,
+      "text": "How do you sleep, bat?",
+      "say_text": "How do you sleep, bat?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p02s2",
+      "page": 2,
+      "text": "I sleep upside down.",
+      "say_text": "I sleep upside down.",
+      "kind": "statement",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p03s1",
+      "page": 3,
+      "text": "How do you sleep, bullfrog?",
+      "say_text": "How do you sleep, bullfrog?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p03s2",
+      "page": 3,
+      "text": "I rest on my side.",
+      "say_text": "I rest on my side.",
+      "kind": "statement",
+      "speaker": "c3",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p04s1",
+      "page": 4,
+      "text": "How do you sleep, octopus?",
+      "say_text": "How do you sleep, octopus?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p04s2",
+      "page": 4,
+      "text": "I change colour in my dreams.",
+      "say_text": "I change colour in my dreams.",
+      "kind": "statement",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s1",
+      "page": 5,
+      "text": "How do you sleep, duck?",
+      "say_text": "How do you sleep, duck?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p05s2",
+      "page": 5,
+      "text": "We take turns to guard each other.",
+      "say_text": "We take turns to guard each other.",
+      "kind": "statement",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s1",
+      "page": 6,
+      "text": "How do you sleep, baby owl?",
+      "say_text": "How do you sleep, baby owl?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p06s2",
+      "page": 6,
+      "text": "I sleep on my face.",
+      "say_text": "I sleep on my face.",
+      "kind": "statement",
+      "speaker": "c3",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p07s1",
+      "page": 7,
+      "text": "How do you sleep, otter?",
+      "say_text": "How do you sleep, otter?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p07s2",
+      "page": 7,
+      "text": "We sleep holding hands.",
+      "say_text": "We sleep holding hands.",
+      "kind": "statement",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s1",
+      "page": 8,
+      "text": "How do you sleep, walrus?",
+      "say_text": "How do you sleep, walrus?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p08s2",
+      "page": 8,
+      "text": "I sleep on the land and under the water.",
+      "say_text": "I sleep on the land and under the water.",
+      "kind": "statement",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p09s1",
+      "page": 9,
+      "text": "How do you sleep, giraffe?",
+      "say_text": "How do you sleep, giraffe?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p09s2",
+      "page": 9,
+      "text": "We sleep on each other.",
+      "say_text": "We sleep on each other.",
+      "kind": "statement",
+      "speaker": "c3",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p10s1",
+      "page": 10,
+      "text": "How do you sleep, meerkat?",
+      "say_text": "How do you sleep, meerkat?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p10s2",
+      "page": 10,
+      "text": "We sleep in a heap.",
+      "say_text": "We sleep in a heap.",
+      "kind": "statement",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p11s1",
+      "page": 11,
+      "text": "How do you sleep, Pula?",
+      "say_text": "How do you sleep, Pula?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p11s2",
+      "page": 11,
+      "text": "Goodnight!",
+      "say_text": "Goodnight!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p11s3",
+      "page": 11,
+      "text": "Sleep tight",
+      "say_text": "Sleep tight",
+      "kind": "statement",
+      "speaker": "narrator"
+     }
+    ],
+    "refrains": [],
+    "say_as": [],
+    "grade": "B",
+    "status": "draft",
+    "drafted_by": "auto"
+   },
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "How do you sleep, bird?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p01s1-story.wav",
+      "sha256": "2b5136f7d99042cf5abe442856046e2fe758bd6f8881b4e28d771e750dbe4da2",
+      "seconds": 2.571,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p01s1-clear.wav",
+      "sha256": "96e53cef4f69aa27ef9e0eab9ab4f3f927ded071168ca7c1218d969419297042",
+      "seconds": 3.181,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I fly in my sleep.",
+     "speaker": "c1",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p01s2-story.wav",
+      "sha256": "d8a3588f6d62705cdbff69d41ee7af08f4943224b582ea0e94a6276b227695b2",
+      "seconds": 3.021,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p01s2-clear.wav",
+      "sha256": "03deea9dc9d520a01fb534ac9687aa973ef3cd8f4e19020f644e7ebd32a6c686",
+      "seconds": 2.901,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "How do you sleep, bat?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p02s1-story.wav",
+      "sha256": "afab596d42722e5934df87083a8086f821a65a948bba638e47f1153dd54b67d0",
+      "seconds": 3.261,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p02s1-clear.wav",
+      "sha256": "d56ee3a9042757bca11e55c4c9aa1242af70a65f7f37a970a72f7427bf0d320d",
+      "seconds": 3.121,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I sleep upside down.",
+     "speaker": "c2",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p02s2-story.wav",
+      "sha256": "e944dfc62433c06447947cd9dc9b5e3edb2703bd851f63781fb996557002a7c4",
+      "seconds": 2.441,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Leda",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p02s2-clear.wav",
+      "sha256": "48155c03914c9552d44dd9ae5d3678dc4b104b9f6e7be29d1130a1f4bff1e01f",
+      "seconds": 2.928,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "How do you sleep, bullfrog?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p03s1-story.wav",
+      "sha256": "c09e9b9450c21140337f27f6c52c29d1e53807c5b3e9cf0a4850a023f87897dc",
+      "seconds": 2.661,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p03s1-clear.wav",
+      "sha256": "5412bd25a2a26c1e1fa1dec951acdfe57adb348e1085d2666b39ffe683efefaa",
+      "seconds": 3.061,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I rest on my side.",
+     "speaker": "c3",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p03s2-story.wav",
+      "sha256": "ab489ace02a3c1ff1772e5107a6affd749de180704a27a589e235281f16af34f",
+      "seconds": 2.061,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Zephyr",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p03s2-clear.wav",
+      "sha256": "556bd83e071a7053d17d454cbfd774615b08d0c5fd0a543237c331a4c2b95080",
+      "seconds": 3.181,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "How do you sleep, octopus?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p04s1-story.wav",
+      "sha256": "e6c41f5130a391ac59d2ee6e5ab231dad0b0bf59a6c9a2ba7219c895635f5867",
+      "seconds": 2.791,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p04s1-clear.wav",
+      "sha256": "7520344115c206d2cde99028b77c56b8724677b5caf32b1f51a376058f516036",
+      "seconds": 2.511,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I change colour in my dreams.",
+     "speaker": "c1",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p04s2-story.wav",
+      "sha256": "3bf77857958283d68dd487f5d698ab08fd90b3c545ae617fe76426ae60c9895b",
+      "seconds": 3.001,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p04s2-clear.wav",
+      "sha256": "1f0bba1a6a716d58fb0f67c851991230ae259b0b1fbc12275be5622fd004d8e6",
+      "seconds": 3.881,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "How do you sleep, duck?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p05s1-story.wav",
+      "sha256": "2773d72184c874e6f1b61d6534e6209360ab6290fea3759e2b72d0d7febb6702",
+      "seconds": 3.091,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p05s1-clear.wav",
+      "sha256": "d5a7ea3194bf12b6fa133adc8df1805c04a9805a37fc409b5ff41a12319c8321",
+      "seconds": 3.483,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "We take turns to guard each other.",
+     "speaker": "c2",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p05s2-story.wav",
+      "sha256": "74f31f9c8cd11ef41bb22a6b83ef0924a73a148ecf2c24ad524f91b81059131d",
+      "seconds": 2.771,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Leda",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p05s2-clear.wav",
+      "sha256": "b00800bfee6a2ff36d5d6ebf749245792893c3e8148a2425a74a8432bc17d078",
+      "seconds": 4.161,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "How do you sleep, baby owl?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p06s1-story.wav",
+      "sha256": "b545a4686194ebe599a524a8d9b99ed12dd7943adab30350615ba7e0247f9060",
+      "seconds": 3.261,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p06s1-clear.wav",
+      "sha256": "6bd7ce2af3f966cc9a983028b37cc3b6f6898af9dd1ee4e7d12c39d9a6e8fc29",
+      "seconds": 3.191,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I sleep on my face.",
+     "speaker": "c3",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p06s2-story.wav",
+      "sha256": "cac23e1b33d222477c3c05781d57667359a69ef759efb79ef4c9619f6357a860",
+      "seconds": 2.591,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Zephyr",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p06s2-clear.wav",
+      "sha256": "6ba02b106cac51a3a694d27c815a13f5df5f733e7fab4518c28cc3ca1038a8ff",
+      "seconds": 3.661,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "How do you sleep, otter?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p07s1-story.wav",
+      "sha256": "d89789cb0327e15a7e5679d54ee68b132780873e7611ccfe38c289867c7034a9",
+      "seconds": 2.781,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p07s1-clear.wav",
+      "sha256": "5b805817b726f25e35d6f7431eff47add789486ea9bb3bc0728e1ef9779ad489",
+      "seconds": 3.581,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "We sleep holding hands.",
+     "speaker": "c1",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p07s2-story.wav",
+      "sha256": "2cdceedc2449b72bbed0db11728f7ba5a22490df14b5c74f1ff359848a24ed29",
+      "seconds": 2.841,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p07s2-clear.wav",
+      "sha256": "10c92bdfbb0273d62f51092e81e44c05fc6f70aef8419fd87a461d30b22bc165",
+      "seconds": 3.091,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "How do you sleep, walrus?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p08s1-story.wav",
+      "sha256": "1e89032286ee38ccd14f1c22b5ac5271806612817a1d86f5670451a1099a3c6b",
+      "seconds": 2.761,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p08s1-clear.wav",
+      "sha256": "4ef5797ace298a0a4e00ef42d669ac9b2ad52b767ebdb555bdbbc927cae85d54",
+      "seconds": 2.611,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I sleep on the land and under the water.",
+     "speaker": "c2",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p08s2-story.wav",
+      "sha256": "accdbc0ac13ccfadaf50102cffa392b4dc2a2c83df906cd6d6dd89b83281a9a7",
+      "seconds": 4.501,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Leda",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p08s2-clear.wav",
+      "sha256": "b6de1c918cd69f82a3090310c348072fb2686c4207603978ff2a7efa5289e955",
+      "seconds": 4.961,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "How do you sleep, giraffe?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p09s1-story.wav",
+      "sha256": "3850d1c3a552d6f95129cbdfbf9d14cc44a7b55c259115e6af8fd7e81e741bc2",
+      "seconds": 3.391,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p09s1-clear.wav",
+      "sha256": "a035a36516fef79fecab01d871616ff7111f17e082abc7041fab0b0f22732e7d",
+      "seconds": 2.781,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "We sleep on each other.",
+     "speaker": "c3",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p09s2-story.wav",
+      "sha256": "4b596a47c5ed64be1fb92689181f5a68c381bef010227a02dffe45d2f8e1c823",
+      "seconds": 2.181,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Zephyr",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p09s2-clear.wav",
+      "sha256": "d1faf5ab92be2fc9685b54809cdee6d8272ad35809b48abd598d90c644b5db98",
+      "seconds": 2.991,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "How do you sleep, meerkat?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p10s1-story.wav",
+      "sha256": "d2d70fc2d193066c325831c579ebb95e4c7688730488a4e90a1672da246ded58",
+      "seconds": 2.641,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p10s1-clear.wav",
+      "sha256": "64a25bd9e11f7723efbf9ce853c15b83220e78f13be9e3124932f889ddd87e45",
+      "seconds": 3.031,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "We sleep in a heap.",
+     "speaker": "c1",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p10s2-story.wav",
+      "sha256": "86d99bb73955946c859be586cd05231217b78ba2fb71f80649e9c6951f23d030",
+      "seconds": 2.171,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Puck",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. An animal answering happily in its own voice.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p10s2-clear.wav",
+      "sha256": "9b75a006ad6564a8eef954cffcb8cb37b4cec392a5583bef8f86b2181e99b29c",
+      "seconds": 3.121,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p11s1",
+     "page": 11,
+     "text": "How do you sleep, Pula?",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s1-story.wav",
+      "sha256": "335168a8080fed077a3e88d4bd8dabb0c084ccb2fc2d234c98f29300fb8e6391",
+      "seconds": 2.521,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a real, curious question; let the voice rise at the end.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s1-clear.wav",
+      "sha256": "924bb3a9f7cf45f8676951a1a610c6bc672fc787fa305703024723d8119c6862",
+      "seconds": 3.091,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p11s2",
+     "page": 11,
+     "text": "Goodnight!",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s2-story.wav",
+      "sha256": "6fc3776500d52d6c422024cf018b0fb757702042da8320c86db90c8f75852dba",
+      "seconds": 1.391,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s2-clear.wav",
+      "sha256": "310a0c242be8b1fa17697364ff280ef871adf641917f44c333043ab2176d97b2",
+      "seconds": 1.391,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    },
+    {
+     "id": "p11s3",
+     "page": 11,
+     "text": "Sleep tight",
+     "speaker": "narrator",
+     "story": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s3-story.wav",
+      "sha256": "3593ffe1f80b37e67964e965ec3ba81e4d4fe2bc6accd34d7a99d3f7a7fd13a8",
+      "seconds": 1.521,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+      "made_at": "2026-12-15"
+     },
+     "clear": {
+      "url": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s3-clear.wav",
+      "sha256": "a15a9bea84d4e31478a672c1cf74e6283a81836bdc9e9e99c42b09c6f2431b27",
+      "seconds": 1.651,
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Sulafat",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "made_at": "2026-12-15"
+     }
+    }
+   ]
+  }
+ }
+}
