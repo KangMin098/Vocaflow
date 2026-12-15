@@ -192,3 +192,12 @@
 ## 한국어 소리 없이 진행 (2026-12-16, 사용자 결정)
 
 - `guideReadiness`: 핍 소리(`voice.pipOpen/pipPoint/pipLink`)와 그것만 없어 빠진 `variant.pip` 은 missing → warnings. 영어 소리(open·point·link)는 계속 필수. `guidePublishGate` 는 이 경고를 `ready.*` 사유로 다시 올려 발행 기준은 그대로. 한국어 TTS 는 만들지 않는다.
+
+### 차례 2 P3 후속 — 주석 거부 4권 고침 (2026-12-16)
+
+- 모으기(drag_group) 묶음 이름을 보기와 맞춤: `same`(서로 같은 것) / `different`(다른 것), 정답 = 보기 안의 값. 이끎 영어는 바뀌지 않음(contentRevision·검수·영어 소리 그대로, TTS 0클립).
+- 첫 확정 `ai:claude-subagent:notes`(그림 직접 확인) → 두 번째 Codex CLI(gpt-6-luna, 그림 첨부) 모두 confirmed. 앞 거부 기록은 고친 주석에 대해 무효라 새 확인으로 바꿈.
+- How Do You Sleep? `60f02f7d`: 자는 오리 4 = same · 깬 오리 1 = different, 정답 guard→different. **release dev** (d146a92b→c11b9340).
+- How Many? `b0290d59`: 물고기 3·4 점을 몸통으로(58,27)(73,52). **release dev** (ff732464→617873de).
+- The Mango Tree `f153a9cc`: 파란 새 3 = same(정답) · 빨강/주황 새 5 = different(빨강·주황 구분 안 함, 쥐는 새가 아니라 점 없음). 꾸러미 검사 칸 채움(이해 질문 2·해 보기·우리 집에서·대화 카드 「Many birds come.」), 낱말 mango(범위 밖)→dog. **release dev** (e5cc6b2c→38046648).
+- Ammachi `97ed006c`: 나무 초록 코코넛 점 (17,28) = different · 딴 갈색 코코넛 5 = same(정답 brown→same). 꾸러미 검사 칸 채움, 낱말·여는 낱말 coconut(범위 밖)→brown·ready·good. 주석 두 AI 확인·꾸러미 검사 통과, **개발 발행은 막힘**: `story_word_ungated:coconuts` — 이끎 영어의 coconut 이 dictionary_kid_core 에 없다(추가는 DB 승인 대상). (d76ce22b→d5b6fd72, release 없음)
