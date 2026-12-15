@@ -1,0 +1,136 @@
+// scripts/kids/voice/queue/queue.mjs
+// Q4 대기열(설계 §2.3·§2.4): 대기열 파일·상태·우선순위·하루 몫(생산·고침·시험)·429 멈춤·실패 요청 반 쪼개기·고침 묶음·날마다 한 줄 기록.
+// 순수 함수(파일 읽고 쓰기는 load/save 만). 요청 수 셈은 recordCall 한 곳 — run.mjs 가 실제 호출 직전에 꼭 한 번 부른다.
+import fs from 'node:fs'
+import path from 'node:path'
+
+import { assemble } from './assemble.mjs'
+import { blockedReason } from './targets.mjs'
+import { HERE } from './config.mjs'
+
+export const QUEUE_FILE = path.join(HERE, 'queue.json')
+export const LEDGER_FILE = path.join(HERE, 'ledger.json')
+export const INBOX_FILE = path.join(HERE, 'inbox.json')
+
+/** 항목 상태: queued → sent → done | fix(조각 일부 고침으로) | failed(쪼갤 수 없음) · blocked(막힌 종류, 보내지 않음) · split(반으로 쪼개져 대체됨) */
+export const STATES = ['queued', 'sent', 'done', 'fix', 'failed', 'blocked', 'split']
+export const LANES = ['production', 'fix', 'test']
+
+export const emptyQueue = () => ({ version: 1, approved: null, items: [], days: {}, log: [] })
+
+export function readJsonFile(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return fallback }
+}
+export function writeJsonFile(file, value) {
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  const tmp = `${file}.tmp`
+  fs.writeFileSync(tmp, JSON.stringify(value, null, 1) + '\n')
+  fs.renameSync(tmp, file)
+}
+
+/** 한도 날: 한국 시간 reset_hour 에 바뀐다. now = Date(주입). 반환 'YYYY-MM-DD'(그 한도 날이 시작된 한국 날짜). */
+export function quotaDay(now, resetHourKst = 17) {
+  const kst = new Date(now.getTime() + 9 * 3600e3 - resetHourKst * 3600e3)
+  return kst.toISOString().slice(0, 10)
+}
+
+export function day(q, key) {
+  return (q.days[key] ??= { tts_calls: { production: 0, fix: 0, test: 0 }, listen_calls: 0, stopped: null, made_seconds: 0, passed: 0, failed: 0 })
+}
+
+/** 대기열에 넣기. 막힌 조각이 있는 요청은 blocked 상태로 남기고 보내지 않는다. 같은 id 는 다시 넣지 않는다. */
+export function enqueue(q, requests, at) {
+  const have = new Set(q.items.map((i) => i.id))
+  let added = 0, skipped = 0, blocked = 0
+  for (const r of requests) {
+    if (have.has(r.id)) { skipped++; continue }
+    const why = r.segments.map(blockedReason).find(Boolean)
+    q.items.push({ ...r, state: why ? 'blocked' : 'queued', ...(why ? { blocked: why } : {}), tries: 0, added: at, history: [] })
+    have.add(r.id)
+    why ? blocked++ : added++
+  }
+  return { added, skipped, blocked }
+}
+
+export const remaining = (q, key, lane, cfg) => cfg.budget[lane] - day(q, key).tts_calls[lane]
+
+/** 오늘 보낼 차례(보내기 전 계획). 길마다 제 몫 안에서만 — 시험은 시험 몫만, 생산 몫을 쓰지 못한다. 429 로 멈춘 날은 빈 목록. */
+export function pickToday(q, key, cfg) {
+  const d = day(q, key)
+  if (d.stopped) return []
+  const left = Object.fromEntries(LANES.map((l) => [l, Math.max(0, remaining(q, key, l, cfg))]))
+  const out = []
+  for (const it of q.items.filter((i) => i.state === 'queued').sort((a, b) => a.priority - b.priority || a.added?.localeCompare?.(b.added ?? '') || a.id.localeCompare(b.id))) {
+    if (left[it.lane] > 0) { out.push(it); left[it.lane]-- }
+  }
+  return out
+}
+
+/** 보낼 수 있는가(429 멈춤·길 몫·하루 한도). */
+export function canSend(q, key, lane, cfg) {
+  const d = day(q, key)
+  if (d.stopped) return false
+  const total = LANES.reduce((a, l) => a + d.tts_calls[l], 0)
+  return remaining(q, key, lane, cfg) > 0 && total < cfg.daily_limit
+}
+
+/** 실제 TTS 호출 하나를 센다 — 호출 직전에 꼭 한 번. 몫을 넘으면 예외(보내지 않는다). */
+export function recordCall(q, key, lane, cfg) {
+  if (!canSend(q, key, lane, cfg)) throw new Error(`몫 없음: ${key} ${lane}`)
+  day(q, key).tts_calls[lane]++
+}
+
+/** 429: 그날은 멈춘다. 그 요청은 세어진 채로 다시 대기(다음 날). */
+export function stopFor429(q, key, item) {
+  day(q, key).stopped = '429'
+  item.state = 'queued'
+  item.history.push({ day: key, event: '429' })
+}
+
+/** 실패한 요청을 반으로 쪼갠다(조각 1개면 failed). 새 항목은 같은 길·우선순위로 대기. */
+export function halve(q, item, why, at) {
+  item.tries++
+  item.history.push({ at, event: 'fail', why })
+  if (item.segments.length < 2) { item.state = 'failed'; item.why = why; return [] }
+  const mid = Math.ceil(item.segments.length / 2)
+  const parts = [item.segments.slice(0, mid), item.segments.slice(mid)].map((segs, i) => ({
+    ...item, id: `${item.id}-${i === 0 ? 'a' : 'b'}`, segments: segs.map((s, j) => ({ ...s, n: j + 1 })), seconds: Math.round(item.seconds * segs.length / item.segments.length * 10) / 10,
+    voices: [...new Set(segs.map((s) => s.voice))], styles: [...new Set(segs.map((s) => s.style))], state: 'queued', tries: 0, added: at, history: [{ at, event: 'split_from', from: item.id }],
+  }))
+  item.state = 'split'
+  q.items.push(...parts)
+  return parts
+}
+
+/** 고침 묶음: 검증 실패 조각들을 목소리·말투별로 고침 길(fix) 요청으로 다시 묶어 넣는다. */
+export function enqueueFixes(q, failedSegments, cfg, at) {
+  if (!failedSegments.length) return { added: 0 }
+  const segs = failedSegments.map(({ n, ...s }) => ({ ...s, lane: s.lane === 'test' ? 'test' : 'fix', group: s.group === 'narration' ? 'narration' : s.group, priority: s.priority }))
+  return enqueue(q, assemble(segs, cfg), at)
+}
+
+/** 남은 일과 예상 끝나는 날. 생산·고침·시험 길마다 남은 요청 ÷ 하루 몫, 가장 늦은 날. */
+export function projection(q, key, cfg) {
+  const left = Object.fromEntries(LANES.map((l) => [l, q.items.filter((i) => i.lane === l && i.state === 'queued').length]))
+  const days = Math.max(0, ...LANES.map((l) => Math.ceil(left[l] / Math.max(1, cfg.budget[l]))))
+  if (!days) return { left, days, finish: key }
+  // 오늘 몫이 다 쓰였거나 멈췄으면 내일부터 센다. 오늘 몫이 남았으면 오늘이 첫날(남은 몫은 다 찼다고 보지 않고 하루로 센다).
+  const todayOpen = !day(q, key).stopped && LANES.some((l) => left[l] && remaining(q, key, l, cfg) > 0)
+  const d = new Date(`${key}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + (todayOpen ? 0 : 1) + days - 1)
+  return { left, days, finish: d.toISOString().slice(0, 10) }
+}
+
+/** 날마다 한 줄 기록. */
+export function dailyLine(q, key, cfg) {
+  const d = day(q, key)
+  const used = LANES.reduce((a, l) => a + d.tts_calls[l], 0)
+  const p = projection(q, key, cfg)
+  return `${key} · 요청 ${used}(생산 ${d.tts_calls.production}·고침 ${d.tts_calls.fix}·시험 ${d.tts_calls.test}) · 받아 적기 ${d.listen_calls} · 만든 ${Math.round(d.made_seconds)}초 · 통과 조각 ${d.passed} · 실패 조각 ${d.failed}${d.stopped ? ` · 멈춤 ${d.stopped}` : ''} · 남은 요청 ${p.left.production + p.left.fix + p.left.test} · 예상 끝 ${p.finish}`
+}
+
+/** 승인 범위 열쇠 — 대기열 범위(요청 id 목록)가 바뀌면 다른 열쇠가 된다. */
+export function scopeOf(q) {
+  const ids = q.items.filter((i) => i.state === 'queued' && i.lane !== 'fix').map((i) => i.id).sort()
+  return ids
+}

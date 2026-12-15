@@ -1,0 +1,126 @@
+// scripts/kids/voice/queue/cli.mjs
+// 음성 대기열 명령(PLAY_TTS_QUOTA_DESIGN §2). TTS 호출은 `run` 만 한다 — 나머지는 파일만 읽고 쓴다.
+//   node scripts/kids/voice/queue/cli.mjs plan [--json]            글 검사(무료) + 대기열 범위(요청·분·금액·날) 출력. 아무것도 쓰지 않는다.
+//   node scripts/kids/voice/queue/cli.mjs enqueue [--inbox-only]   계획 범위(+ 어드민 「대기열에 넣기」 inbox)를 queue.json 에 넣는다(재실행 안전: 같은 요청 id 는 건너뜀).
+//   node scripts/kids/voice/queue/cli.mjs approve --confirm-sha <sha>  사용자 승인 범위 기록(대기 중 생산·시험 요청 id 목록의 sha). 범위가 바뀌면 sha 가 달라 거부.
+//   node scripts/kids/voice/queue/cli.mjs status                   오늘 한 줄 기록.
+//   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs run  승인 항목만 그날 몫만 보낸다(한국 17시 뒤).
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { assemble, dedupe, totals } from './assemble.mjs'
+import { ROOT, VOICE_DIR, loadConfig } from './config.mjs'
+import { INBOX_FILE, LEDGER_FILE, QUEUE_FILE, dailyLine, emptyQueue, enqueue, quotaDay, readJsonFile, scopeOf, writeJsonFile } from './queue.mjs'
+import { checkTargets, guideTargets, narrationTargets, numberTargets, textCheck } from './targets.mjs'
+
+const DIRECTIONS_FILE = path.join(ROOT, 'apps/web/src/lib/play-content/narration-directions.json')
+const INDEX_FILE = path.join(ROOT, 'apps/web/src/lib/play-content/voice-g1.json')
+const GUIDE_FILE = path.join(VOICE_DIR, 'book-guide-lines.json')
+
+export const emptyLedger = () => ({ version: 1, clips: {}, pages: {} })
+
+/** 대상 → 글 검사 → 장부 대조 → 요청. bookIds 를 주면 그 책 낭독만. */
+export function buildScope({ cfg, cast, directions, guideLines, index, ledger, bookIds = null, sets = ['clear', 'story'], include = { narration: true, number: true, guide: true, check: true } }) {
+  const dirs = bookIds ? directions.filter((d) => bookIds.includes(d.book_id)) : directions
+  const model = cfg.model
+  const all = [
+    ...(include.narration ? narrationTargets(dirs, { model, perSegmentStyle: cfg.per_segment_style }).filter((s) => sets.includes(s.set)) : []),
+    ...(include.number ? numberTargets(cast, { model }) : []),
+    ...(include.guide ? guideTargets(cast, { model, lines: guideLines, index }) : []),
+    ...(include.check ? checkTargets(directions, { model }) : []),
+  ]
+  const rejected = []
+  const ok = []
+  for (const s of all) { const why = textCheck(s, { sayAs: s.say_as }); if (why.length) rejected.push({ id: s.id, why }); else ok.push(s) }
+  const { fresh, reused } = dedupe(ok, ledger.clips)
+  const requests = assemble(fresh, cfg)
+  return { all, rejected, fresh, reused, requests }
+}
+
+export function scopeSha(ids) { return crypto.createHash('sha256').update([...ids].sort().join('\n')).digest('hex') }
+
+function summarize(scope, cfg) {
+  const by = (pred) => totals(scope.requests.filter(pred), cfg)
+  const prod = by((r) => r.lane === 'production'), test = by((r) => r.lane === 'test')
+  const groups = {}
+  for (const r of scope.requests) { const g = `${r.priority}·${r.group}${r.set ? `/${r.set}` : ''}`; const t = (groups[g] ??= { requests: 0, segments: 0, seconds: 0 }); t.requests++; t.segments += r.segments.length; t.seconds += r.seconds }
+  const books = new Set(scope.requests.filter((r) => r.book_id).map((r) => r.book_id)).size
+  return {
+    config: { request_max_seconds: cfg.request_max_seconds, silence_seconds: cfg.silence_seconds, words_per_request: cfg.words_per_request, transcribe_batch: cfg.transcribe_batch, budget: cfg.budget, per_segment_style: cfg.per_segment_style, sources: cfg.sources },
+    targets: scope.all.length, rejected: scope.rejected.length, reused: scope.reused.length, fresh: scope.fresh.length,
+    all: totals(scope.requests, cfg), production: prod, test,
+    days: { production: Math.ceil(prod.requests / cfg.budget.production), test: Math.ceil(test.requests / cfg.budget.test) },
+    per_book_requests: books ? Math.round(scope.requests.filter((r) => r.book_id).length / books * 10) / 10 : 0,
+    groups: Object.fromEntries(Object.entries(groups).sort().map(([k, v]) => [k, { ...v, minutes: Math.round(v.seconds / 6) / 10 }])),
+    scope_sha: scopeSha(scope.requests.filter((r) => r.lane !== 'fix').map((r) => r.id)),
+  }
+}
+
+function load() {
+  const { cast, cfg } = loadConfig()
+  const directions = JSON.parse(fs.readFileSync(DIRECTIONS_FILE, 'utf8')).directions
+  return { cast, cfg, directions, guideLines: readJsonFile(GUIDE_FILE, { clips: [] }), index: readJsonFile(INDEX_FILE, {}), ledger: readJsonFile(LEDGER_FILE, emptyLedger()) }
+}
+
+function printPlan(s, scope) {
+  console.log(`음성 대기열 계획(실행 안 함) — 출발값: 요청 ≤${s.config.request_max_seconds}초 · 무음 ${s.config.silence_seconds}초 · 낱말 ${s.config.words_per_request} · 받아 적기 ${s.config.transcribe_batch} · 하루 몫 생산 ${s.config.budget.production}/고침 ${s.config.budget.fix}/시험 ${s.config.budget.test}`)
+  console.log(`  설정 출처: cast.quota [${s.config.sources.cast_quota.join(',') || '없음'}] · quota-defaults [${s.config.sources.quota_defaults.join(',') || '없음'}] · 나머지 설계 출발값`)
+  console.log(`  대상 조각 ${s.targets} · 글 검사 걸림 ${s.rejected} · 다시 씀(장부·중복) ${s.reused} · 새로 만들 조각 ${s.fresh}`)
+  for (const r of scope.rejected.slice(0, 10)) console.log(`    걸림 ${r.id}: ${r.why.join(', ')}`)
+  for (const [g, v] of Object.entries(s.groups)) console.log(`  ${g}: 요청 ${v.requests} · 조각 ${v.segments} · ${v.minutes}분`)
+  console.log(`  합계: 요청 ${s.all.requests}(생산 ${s.production.requests} · 시험 ${s.test.requests}) · ${s.all.minutes}분 · 오디오 토큰 ${s.all.audioTokens} · $${s.all.dollars}`)
+  console.log(`  날: 생산 ${s.days.production}일 · 시험 ${s.days.test}일 · 책 한 권 요청 ${s.per_book_requests} · 고침은 하루 고침 몫(${s.config.budget.fix})으로 따로`)
+  console.log(`  범위 sha ${s.scope_sha}`)
+}
+
+async function main() {
+  const [cmd = 'plan', ...rest] = process.argv.slice(2)
+  const flag = (n) => rest.includes(`--${n}`)
+  const val = (n) => { const i = rest.indexOf(`--${n}`); return i >= 0 ? rest[i + 1] : null }
+  const ctx = load()
+  if (cmd === 'plan') {
+    const scope = buildScope(ctx)
+    const s = summarize(scope, ctx.cfg)
+    if (flag('json')) console.log(JSON.stringify(s, null, 1)); else printPlan(s, scope)
+    return
+  }
+  const q = readJsonFile(QUEUE_FILE, emptyQueue())
+  const at = new Date().toISOString()
+  if (cmd === 'enqueue') {
+    const inbox = readJsonFile(INBOX_FILE, { requests: [] })
+    const pending = inbox.requests.filter((r) => r.state === 'new')
+    let res = { added: 0, skipped: 0, blocked: 0 }
+    if (!flag('inbox-only')) res = enqueue(q, buildScope(ctx).requests, at)
+    for (const p of pending) {
+      const r = enqueue(q, buildScope({ ...ctx, bookIds: [p.book_id], sets: p.sets, include: { narration: true } }).requests, at)
+      res = { added: res.added + r.added, skipped: res.skipped + r.skipped, blocked: res.blocked + r.blocked }
+      p.state = 'queued'; p.queued_at = at
+    }
+    writeJsonFile(QUEUE_FILE, q)
+    if (pending.length) writeJsonFile(INBOX_FILE, inbox)
+    console.log(`대기열에 넣음 ${res.added} · 이미 있음 ${res.skipped} · 막힘 ${res.blocked} · inbox ${pending.length}`)
+    return
+  }
+  if (cmd === 'approve') {
+    const ids = scopeOf(q)
+    const sha = scopeSha(ids)
+    if (val('confirm-sha') !== sha) { console.error(`범위 sha 가 다르다 — 지금 대기 범위 ${ids.length}요청 sha ${sha}`); process.exit(2) }
+    for (const it of q.items) if (it.state === 'queued' && it.lane !== 'fix') it.approved = true
+    q.approved = { sha, requests: ids.length, at, by: val('by') ?? 'user-chat' }
+    writeJsonFile(QUEUE_FILE, q)
+    console.log(`승인 기록 ${ids.length}요청 · sha ${sha}`)
+    return
+  }
+  if (cmd === 'status') { console.log(dailyLine(q, quotaDay(new Date(), ctx.cfg.reset_hour_kst), ctx.cfg)); return }
+  if (cmd === 'run') {
+    const { runDay } = await import('./run.mjs')
+    const ledger = ctx.ledger
+    await runDay(q, ledger, ctx.cfg, { save: () => { writeJsonFile(QUEUE_FILE, q); writeJsonFile(LEDGER_FILE, ledger) } })
+    return
+  }
+  console.error(`모르는 명령 ${cmd}`); process.exit(1)
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(String(e.message ?? e).replace(/key=[^&\s]+/g, 'key=***')); process.exit(1) })

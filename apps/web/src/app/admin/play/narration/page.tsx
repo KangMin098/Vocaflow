@@ -47,7 +47,7 @@ export default async function PlayNarrationPage({ searchParams = {} }: { searchP
     </header>
 
     <section aria-label="생성 계획" className="rounded-xl border border-[var(--bd)] p-4 text-sm">
-      <p>시범 {plan.books}권 두 벌 낭독 계획(실행 안 함) — {plan.model} · 문장 {plan.sentences} · 클립 {plan.clips.total} · 글자 {plan.chars.toLocaleString()} · 예상 {plan.minutes}분 · 약 ${plan.dollars}</p>
+      <p>시범 {plan.books}권 두 벌 낭독 계획(실행 안 함) — 만들기는 <Link href="/admin/play/voice-queue" className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">음성 대기열</Link>에서 책마다 「대기열에 넣기」 — {plan.model} · 문장 {plan.sentences} · 클립 {plan.clips.total} · 글자 {plan.chars.toLocaleString()} · 예상 {plan.minutes}분 · 약 ${plan.dollars}</p>
     </section>
 
     <nav aria-label="책" className="flex flex-wrap gap-2">

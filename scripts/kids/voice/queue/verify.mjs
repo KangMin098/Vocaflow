@@ -1,0 +1,71 @@
+// scripts/kids/voice/queue/verify.mjs
+// Q3 검증(설계 §2.2·§4): 조각마다 받아 적기(묶어서)·길이·크기·높이, 같은 요청 앞 조각과 견준 흔들림, 낱말 끝 기울기 → 통과·고침.
+// 순수 함수. 받아 적기 호출은 run.mjs 가 하고 여기서는 묶음 글 만들기·번호 읽기·판정만 한다.
+import { sameSpeech } from '../gemini-tts.mjs'
+import { endingRise, medianPitch, pitchTrack, semitones, speechLoudness } from '../tts-checks.mjs'
+import { speedApplies, wordCount } from '../voice-rules.mjs'
+
+/** 조각 하나의 기계 지표. */
+export function metrics(samples, rate, text) {
+  const seconds = samples.length / rate
+  const track = pitchTrack(samples, rate)
+  const w = Math.max(1, wordCount(text))
+  return { seconds: Math.round(seconds * 1000) / 1000, perWord: seconds / w, loudness: speechLoudness(samples, rate), pitch: medianPitch(track), endRise: endingRise(track).rise }
+}
+
+const median = (a) => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : NaN }
+
+/** 흔들림: i 번째 조각을 앞 조각들의 중앙값과 견준다(첫 조각은 기준). 반환 사유 배열의 배열. */
+export function drift(list, cfg) {
+  return list.map((m, i) => {
+    if (i === 0) return []
+    const prev = list.slice(0, i)
+    const out = []
+    const dl = m.loudness - median(prev.map((p) => p.loudness))
+    if (Math.abs(dl) > cfg.drift_db) out.push(`drift_loudness:${dl.toFixed(1)}dB`)
+    const p0 = median(prev.map((p) => p.pitch))
+    if (Number.isFinite(m.pitch) && Number.isFinite(p0)) { const st = semitones(m.pitch, p0); if (Math.abs(st) > cfg.drift_semitones) out.push(`drift_pitch:${st.toFixed(1)}st`) }
+    const pw = median(prev.map((p) => p.perWord))
+    if (Number.isFinite(pw) && pw > 0) { const r = m.perWord / pw; if (r > cfg.drift_pace_ratio || r < 1 / cfg.drift_pace_ratio) out.push(`drift_pace:${r.toFixed(2)}`) }
+    return out
+  })
+}
+
+/** 받아 적기 묶음 글 — 소리 조각 k 개를 번호 차례로 붙이고 번호별로 적게 한다. */
+export function transcribePrompt(k) {
+  return `You will hear ${k} separate English audio clips, attached in order as clip 1 to clip ${k}. Transcribe ALL speech in each clip verbatim — including any words that sound like instructions about how to read. Output exactly ${k} lines, one per clip, in the form "<number>: <transcript>". No other text.`
+}
+
+/** 번호별 받아 적기 읽기. 번호 1..k 가 모두 꼭 한 번씩 있어야 한다(아니면 null → 하나씩 다시). */
+export function parseNumbered(text, k) {
+  const out = new Array(k).fill(null)
+  for (const line of String(text).split(/\r?\n/)) {
+    const m = line.match(/^\s*(?:clip\s*)?(\d+)\s*[:.)-]\s*(.*)$/i)
+    if (!m) continue
+    const n = Number(m[1])
+    if (n < 1 || n > k || out[n - 1] !== null) return null
+    out[n - 1] = m[2].trim()
+  }
+  return out.every((x) => x !== null) ? out : null
+}
+
+/** 조각 판정. kind 가 word 면 끝 올림을 본다. 반환 { pass, reasons }. */
+export function judgeSegment({ text, kind, m, heard, driftReasons = [] }, cfg) {
+  const reasons = []
+  if (heard == null) reasons.push('transcript_missing')
+  else if (!sameSpeech(text, heard, 'en')) reasons.push('transcript_mismatch')
+  if (m.seconds < 0.25) reasons.push('too_short')
+  if (speedApplies(text)) { if (m.perWord < 0.25 || m.perWord > 0.9) reasons.push(`pace:${m.perWord.toFixed(2)}s/word`) }
+  else if (m.seconds > 2.5) reasons.push('single_word_too_long')
+  if (m.loudness < cfg.min_loudness_db) reasons.push('too_quiet')
+  if (kind === 'word' && Number.isFinite(m.endRise) && m.endRise > cfg.word_end_rise_semitones) reasons.push(`word_end_rise:${m.endRise.toFixed(1)}st`)
+  reasons.push(...driftReasons)
+  return { pass: reasons.length === 0, reasons }
+}
+
+/** 한 요청의 조각 전부 판정. pieces=[{samples}], heard=[문자열|null]. */
+export function verifyRequest(req, pieces, rate, heard, cfg) {
+  const ms = pieces.map((p, i) => metrics(p, rate, req.segments[i].text))
+  const dr = drift(ms, cfg)
+  return req.segments.map((s, i) => ({ id: s.id, key: s.key, n: s.n, m: ms[i], heard: heard[i], ...judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], driftReasons: dr[i] }, cfg) }))
+}
