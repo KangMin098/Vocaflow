@@ -43,7 +43,7 @@ export function VsPreviousLine({
         {c.tone === 'same' && <span className="text-[var(--t2)]">그대로 유지</span>}
       </figcaption>
       <div aria-hidden className="flex flex-col gap-1.5">
-        <Bar label="지난번" value={c.previous} color="var(--t3)" />
+        <Bar label="지난번" value={c.previous} color="color-mix(in srgb, var(--t2) 30%, var(--bg3))" />
         <Bar label="이번" value={c.current} color={nowColor} strong />
       </div>
       <p className="sr-only">
