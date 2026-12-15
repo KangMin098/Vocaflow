@@ -2,6 +2,7 @@
 
 'use client'
 
+import { completionHeadline } from '@/lib/flashcard/completion-headline'
 import { Clock, RefreshCw } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -115,7 +116,7 @@ export function CompletionState({
           tabIndex={-1}
           className="mb-2 rounded-[var(--r-md)] font-editorial text-[32px] font-[800] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
         >
-          오늘의 학습이 완료됐어요
+          {completionHeadline(stats.ratingCounts)}
         </h1>
         <p className="mb-8 font-editorial text-[17px] text-[var(--t2)] [word-break:keep-all]">
           {totalRated}개의 단어와 함께한 {totalMinutes}분의 깊은 시간

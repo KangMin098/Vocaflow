@@ -148,7 +148,7 @@ async function rateLastCard() {
 describe('완료 화면으로 바뀌어도 키보드 초점을 잃지 않는다', () => {
   it('(a) 마지막 평가 뒤 초점이 완료 제목(h1)', async () => {
     await rateLastCard()
-    expect(await active()).toMatchObject({ tag: 'H1', text: '오늘의 학습이 완료됐어요', inComplete: true })
+    expect(await active()).toMatchObject({ tag: 'H1', text: '어려운 단어와 끝까지 씨름했어요', inComplete: true })
     expect(pageErrors).toEqual([])
   })
 
