@@ -61,7 +61,7 @@ export async function saveGuideMoments(childId: string, bookId: string, readAt: 
   if (patch.handedToPip === true) m.handedToPip = true
   if (typeof patch.estimate === 'string' && patch.estimate.length <= 40 && m.estimate === null) m.estimate = patch.estimate
   if (patch.sayOne && ['heard', 'tried', 'skipped'].includes(patch.sayOne)) m.sayOne = patch.sayOne
-  if (patch.readMode && ['listen', 'together', 'echo', 'alone'].includes(patch.readMode)) m.readMode = patch.readMode
+  if (patch.readMode && ['listen', 'together', 'echo', 'alone', 'walk'].includes(patch.readMode)) m.readMode = patch.readMode
   if (patch.ended && m.estimate !== null && m.check) {
     const { data } = await db.from('kids_child_profiles').select('display_name').eq('id', childId).eq('guardian_id', guardianId).maybeSingle()
     const name = (data as { display_name?: unknown } | null)?.display_name

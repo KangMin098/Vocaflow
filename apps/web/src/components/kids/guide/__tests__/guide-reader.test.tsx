@@ -58,4 +58,16 @@ describe('GuideBookReader', () => {
     await act(async () => button('다 읽었어요').click())
     expect(onFinish).toHaveBeenCalledTimes(1)
   })
+
+  it('picture walk hides the text, plays nothing and records the walk mode', async () => {
+    const play = vi.fn(), onMode = vi.fn()
+    await act(async () => root.render(<GuideBookReader book={book('/a')} island={5} play={play} stop={vi.fn()} onFinish={vi.fn()} onMode={onMode} />))
+    play.mockClear()
+    await act(async () => button('그림 산책').click())
+    expect(host.querySelector('.guide-reader-text')).toBeNull()
+    expect(host.textContent).toContain('그림에서 무엇이 보여')
+    await act(async () => button('다음 쪽').click())
+    expect(play).not.toHaveBeenCalled()
+    expect(onMode).toHaveBeenLastCalledWith('walk')
+  })
 })

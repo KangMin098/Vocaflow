@@ -20,3 +20,4 @@
 .guide-reader-count{text-align:center;color:#7a6a52;font-size:15px;margin:0}
 @keyframes guide-reader-pulse{50%{box-shadow:0 0 0 10px #ffe08a88}}
 @media (prefers-reduced-motion:reduce){.guide-reader-tool[data-echo="speak"]{animation:none}.guide-reader-text{transition:none}}
+.guide-reader-walk{margin:0;text-align:center;font:700 22px/1.4 Hahmlet,serif;color:#183e60}

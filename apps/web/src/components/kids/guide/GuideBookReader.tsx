@@ -4,7 +4,7 @@
 // 정본: PLAY_TTS_DESIGN §12·§15·§16. 낭독이 없는 쪽은 소리를 내지 않는다 — 기기 내장 음성으로 대신 읽지 않는다.
 // 두 벌(이야기·또렷한 낭독)이 아직 없어 한 벌(쪽 소리)로 두 자리를 채운다 → data-single-voice 로 표시(계약 판 2에서 또렷한 낭독 자리를 채운다).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeftRight, BookOpen, ChevronLeft, ChevronRight, Ear, Mic, Play, Repeat, Snail, Square, Users } from 'lucide-react'
+import { ArrowLeftRight, BookOpen, ChevronLeft, ChevronRight, Ear, Image, Mic, Play, Repeat, Snail, Square, Users } from 'lucide-react'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
 import { activeSentence, defaultReadMode, echoPauseMs, sentenceWords, splitSentences, type SentenceTiming } from '@/lib/play-content/sentences'
 import { useVoiceRecorder } from '../useVoiceRecorder'
@@ -18,6 +18,7 @@ const MODES: { mode: BookReadMode; label: string; icon: (size: number) => React.
   { mode: 'together', label: '같이 읽기', icon: size => <Users size={size} aria-hidden />, needsAudio: false },
   { mode: 'echo', label: '따라 읽기', icon: size => <Mic size={size} aria-hidden />, needsAudio: true },
   { mode: 'alone', label: '혼자 읽기', icon: size => <BookOpen size={size} aria-hidden />, needsAudio: false },
+  { mode: 'walk', label: '그림 산책', icon: size => <Image size={size} aria-hidden />, needsAudio: false },
 ]
 
 /** 추가 props: 지금 재생 중인 소리(불빛·이어 듣기용), 문장 시각(계약 판 2 자리), 도움 기록. */
@@ -126,7 +127,8 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     </div>
     <figure className="guide-reader-page">
       <img src={current.image} alt={current.imageAlt} className="guide-reader-picture" />
-      {!(mode === 'listen' && hideText) && <figcaption className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined}>
+      {mode === 'walk' && <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>}
+      {!(mode === 'listen' && hideText) && mode !== 'walk' && <figcaption className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined}>
         {sentences.map((sentence, s) => <span key={s} className="guide-reader-sentence" data-lit={lit === s || undefined}>
           {sentenceWords(sentence).map((word, w) => <button key={w} type="button" className="guide-reader-word" onClick={() => tapText(word)} disabled={!audio && mode !== 'alone'} aria-label={audio ? `${word} 다시 듣기` : word}>{word}</button>)}{' '}
         </span>)}

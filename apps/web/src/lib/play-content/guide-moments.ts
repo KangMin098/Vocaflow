@@ -4,7 +4,8 @@ import type { GrowthReceipt } from './growth'
 // 순간 기록 — play_book_reads 에 더할 jsonb 한 칸(승인 ① 전에는 메모리 구현). 정본: PLAY_GUIDE_LEARNER_DESIGN §6.
 import type { GuideLead } from './guide-flow'
 
-export type BookReadMode = 'listen' | 'together' | 'echo' | 'alone'
+/** walk = 그림 산책(STEM L6 — 글 없이 그림만 넘기며 말해 보기, 채점 없음) */
+export type BookReadMode = 'listen' | 'together' | 'echo' | 'alone' | 'walk'
 
 export interface GuideMomentsRecord {
   version: 1
