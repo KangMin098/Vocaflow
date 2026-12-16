@@ -1,0 +1,1069 @@
+[
+  {
+    "version": 1,
+    "id": "stem-unit-2ba486c7",
+    "topicKey": "gravity",
+    "island": 6,
+    "loop": {
+      "kind": "investigate",
+      "question_en": "Which page says why things fall down?",
+      "options": [
+        8,
+        5,
+        15
+      ],
+      "evidence_page": 15,
+      "check": {
+        "method": "page_turn",
+        "answer": 15
+      },
+      "estimate_scored": false,
+      "reason": "15쪽 지구가 우리를 아주 세게 끌어당겨 위로 떨어질 수 없다"
+    },
+    "centerBook": {
+      "id": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+      "title": "Sister, Sister, Why Don't Things Fall Up?",
+      "source": "lets_read"
+    },
+    "steps": {
+      "wonder": {
+        "en": "You let go of a toy. It falls down. Why does it not fall up? Pick a picture.",
+        "options": [
+          2,
+          5,
+          8
+        ]
+      },
+      "story": {
+        "en": "Listen to Sister, Sister, Why Don't Things Fall Up? Brother has many ideas.",
+        "pages": [
+          1,
+          2,
+          5,
+          8,
+          12,
+          14,
+          15,
+          16
+        ],
+        "options": [
+          14,
+          8
+        ],
+        "answer": 14
+      },
+      "find_out": {
+        "en": "Which page tells us what pulls us down?",
+        "pages": [
+          14,
+          15
+        ],
+        "options": [
+          8,
+          14,
+          15
+        ],
+        "answer": 15
+      },
+      "really": {
+        "en": "Is it true? The earth pulls things toward itself.",
+        "pages": [
+          12,
+          15,
+          16
+        ],
+        "options": [
+          15,
+          8
+        ],
+        "answer": 15
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "The toy falls down.",
+          "The earth pulls it down.",
+          "Things do not fall up."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "물건이 왜 위가 아니라 아래로 떨어지는지, 지구가 끌어당긴다는 생각을 이야기로 따라가 봐요.",
+      "questionsKo": [
+        "공을 놓으면 왜 위로 올라가지 않고 떨어질까?",
+        "가벼운 종이와 공은 떨어지는 모습이 어떻게 다를까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 방석 위에 작은 공과 구겨진 종이를 같은 높이에서 가만히 놓아 보고, 어느 쪽으로 떨어지는지 살펴봐요.",
+      "materialsKo": "작은 공, 구겨진 종이, 방석",
+      "findAtHomeKo": "집 안에서 어른과 함께 손에 든 장난감을 놓았을 때 늘 바닥 쪽으로 떨어지는지 찾아봐요.",
+      "misconceptionKo": "떨어지는 건 물건이 무거워서만이라고 생각하기 쉬워요 — 지구가 모든 물건을 끌어당겨요.",
+      "abilities": [
+        "observe",
+        "predict"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-46c1c1b6",
+    "topicKey": "simple-machines",
+    "island": 5,
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Which two pictures show something being cracked or cut?",
+      "options": [
+        7,
+        11,
+        10
+      ],
+      "evidence_page": 11,
+      "check": {
+        "method": "table_place",
+        "answer": [
+          7,
+          11
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "7쪽 코코넛 껍질을 깨고 11쪽 조각으로 자르는 장면 — 쐐기 쓰임 견주기"
+    },
+    "centerBook": {
+      "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+      "title": "Ammachi's Amazing Machines",
+      "source": "storyweaver"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Ammachi makes coconut barfi. What tools help her work? Pick a picture.",
+        "options": [
+          5,
+          7,
+          11
+        ]
+      },
+      "story": {
+        "en": "Listen to Ammachi's Amazing Machines. Sooraj helps make barfi.",
+        "pages": [
+          1,
+          4,
+          5,
+          7,
+          8,
+          11,
+          12,
+          13
+        ],
+        "options": [
+          7,
+          10
+        ],
+        "answer": 7
+      },
+      "find_out": {
+        "en": "Put two pictures in the same group: something is cracked or cut.",
+        "pages": [
+          7,
+          11
+        ],
+        "options": [
+          7,
+          11,
+          10
+        ],
+        "answer": [
+          7,
+          11
+        ]
+      },
+      "really": {
+        "en": "Is it true? Simple machines make work easier.",
+        "pages": [
+          13
+        ],
+        "options": [
+          13,
+          2
+        ],
+        "answer": 13
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "Ammachi cracks the shell.",
+          "Then she cuts the barfi.",
+          "Simple machines help us work."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "코코넛 바피를 만드는 과정에서 일을 쉽게 해 주는 간단한 도구들을 찾아 비교해 봐요.",
+      "questionsKo": [
+        "부엌에서 일을 쉽게 해 주는 도구에는 무엇이 있을까?",
+        "기울어진 판과 평평한 바닥에서 물건을 움직이면 어떻게 다를까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 두꺼운 책 위에 쟁반을 비스듬히 놓고 작은 장난감 자동차를 굴려 보고, 평평한 바닥에서 손으로 밀 때와 견줘 봐요.",
+      "materialsKo": "쟁반, 두꺼운 책, 작은 장난감 자동차",
+      "findAtHomeKo": "집 안에서 어른과 함께 문손잡이나 병뚜껑처럼 돌리거나 눌러서 쓰는 물건을 찾아봐요.",
+      "misconceptionKo": "기계는 모터가 있어야 한다고 생각하기 쉬워요 — 손으로 쓰는 간단한 도구도 기계예요.",
+      "abilities": [
+        "classify",
+        "compare"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-3f4b342b",
+    "topicKey": "wind-energy",
+    "island": 5,
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Which two pictures show what wind can do?",
+      "options": [
+        2,
+        7,
+        3
+      ],
+      "evidence_page": 7,
+      "check": {
+        "method": "table_place",
+        "answer": [
+          2,
+          7
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "2쪽 바람이 연을 띄우고 7쪽 터빈의 날개가 돌아 전기를 만든다"
+    },
+    "centerBook": {
+      "id": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+      "title": "How to Catch the Wind",
+      "source": "storyweaver"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Wind moves a kite. What else can wind do? Pick a picture.",
+        "options": [
+          2,
+          6,
+          8
+        ]
+      },
+      "story": {
+        "en": "Listen to How to Catch the Wind. Wind has energy.",
+        "pages": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8
+        ],
+        "options": [
+          2,
+          6
+        ],
+        "answer": 6
+      },
+      "find_out": {
+        "en": "Wind can lift a kite. Wind can make electricity. Which two pages show this?",
+        "pages": [
+          2,
+          7
+        ],
+        "options": [
+          2,
+          7,
+          3
+        ],
+        "answer": [
+          2,
+          7
+        ]
+      },
+      "really": {
+        "en": "Is it true? We can use the wind to make electricity.",
+        "pages": [
+          6,
+          7
+        ],
+        "options": [
+          7,
+          3
+        ],
+        "answer": 7
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "Wind can lift a kite.",
+          "Wind can spin the blades.",
+          "The blades make electricity."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "움직이는 공기인 바람에 에너지가 있고, 바람개비 같은 터빈이 그 힘으로 전기를 만든다는 것을 알아봐요.",
+      "questionsKo": [
+        "바람이 불면 어떤 물건이 움직일까?",
+        "바람이 멈추면 어떤 일이 달라질까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 휴지 한 장을 손에 들고 입으로 후 하고 바람을 내 보고, 종이 부채로 부칠 때와 어떻게 다르게 움직이는지 견줘 봐요.",
+      "materialsKo": "휴지 한 장, 종이 부채",
+      "findAtHomeKo": "집 안에서 어른과 함께 창가 커튼이나 가벼운 종이가 바람에 흔들리는지 살펴봐요.",
+      "misconceptionKo": "바람은 보이지 않으니 힘이 없다고 생각하기 쉬워요 — 바람은 물건을 움직이는 힘이 있어요.",
+      "abilities": [
+        "observe",
+        "compare"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-3b459e9f",
+    "topicKey": "plants",
+    "island": 5,
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Which page shows the parts of a plant above and below the soil?",
+      "options": [
+        7,
+        8
+      ],
+      "evidence_page": 7,
+      "check": {
+        "method": "table_place",
+        "answer": 7
+      },
+      "estimate_scored": false,
+      "reason": "7쪽 뿌리는 흙 아래, 잎·꽃·열매는 줄기 위 흙 위에 있다"
+    },
+    "centerBook": {
+      "id": "3b459e9f-78f6-47ac-94fc-933ec2a8427f",
+      "title": "The Little Plant",
+      "source": "storyweaver"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Look at a plant. What parts can you see? Pick a picture.",
+        "options": [
+          7,
+          8
+        ]
+      },
+      "story": {
+        "en": "Listen to The Little Plant. Plants have many parts.",
+        "pages": [
+          7,
+          8
+        ],
+        "options": [
+          7,
+          8
+        ],
+        "answer": 7
+      },
+      "find_out": {
+        "en": "Which page tells us the roots are below the soil?",
+        "pages": [
+          7
+        ],
+        "options": [
+          7,
+          8
+        ],
+        "answer": 7
+      },
+      "really": {
+        "en": "Is it true? Many small animals live on plants.",
+        "pages": [
+          8
+        ],
+        "options": [
+          8,
+          7
+        ],
+        "answer": 8
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "The roots are below the soil.",
+          "The leaves are above the soil.",
+          "A plant has a stem."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "식물에는 뿌리, 줄기, 잎, 꽃, 열매가 있고 위치가 다르다는 것을 견주어 봐요.",
+      "questionsKo": [
+        "식물의 뿌리는 왜 흙 속에 있을까?",
+        "잎과 꽃은 식물의 어느 쪽에 있을까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 식탁 위에 대파나 화분 식물을 놓고 뿌리, 줄기, 잎을 하나씩 손가락으로 가리켜 말해 봐요.",
+      "materialsKo": "대파 또는 작은 화분 식물",
+      "findAtHomeKo": "집 안에서 어른과 함께 채소와 화분을 보고 뿌리, 줄기, 잎 중 보이는 것을 찾아봐요.",
+      "misconceptionKo": "식물은 잎만 있다고 생각하기 쉬워요 — 흙 속의 뿌리도 식물의 중요한 부분이에요.",
+      "abilities": [
+        "observe",
+        "classify"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-5ab8286f",
+    "topicKey": "size-comparison",
+    "island": 4,
+    "loop": {
+      "kind": "why",
+      "question_en": "Why does Elephant say, \"All of us are small\"?",
+      "options": [
+        1,
+        6,
+        7
+      ],
+      "evidence_page": 7,
+      "check": {
+        "method": "rechoose",
+        "answer": 7
+      },
+      "estimate_scored": false,
+      "reason": "7쪽 코끼리가 별이 가득한 크고 넓은 하늘을 보고 모두 작다고 한다"
+    },
+    "centerBook": {
+      "id": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+      "title": "Who is big?",
+      "source": "african_storybook"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Ant says, \"I am big!\" Is Ant big? Pick a picture.",
+        "options": [
+          1,
+          6,
+          7
+        ]
+      },
+      "story": {
+        "en": "Listen to Who is big? Many animals say, \"I am big!\"",
+        "pages": [
+          1,
+          2,
+          3,
+          6,
+          7
+        ],
+        "options": [
+          6,
+          7
+        ],
+        "answer": 7
+      },
+      "find_out": {
+        "en": "Why does Elephant say he is not big? Pick the page.",
+        "pages": [
+          6,
+          7
+        ],
+        "options": [
+          6,
+          7
+        ],
+        "answer": 7
+      },
+      "really": {
+        "en": "Is it true? The sky is big and wide.",
+        "pages": [
+          7
+        ],
+        "options": [
+          7,
+          1
+        ],
+        "answer": 7
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "Ant looks at little plants.",
+          "Elephant looks at the sky.",
+          "The sky is bigger."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "크다와 작다는 무엇과 견주느냐에 따라 달라진다는 것을 이야기로 알아봐요.",
+      "questionsKo": [
+        "개미에게는 풀이 크고 코끼리에게는 풀이 어떻게 보일까?",
+        "하늘과 견주면 우리는 어떻게 보일까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 컵, 책, 의자를 가까이 놓고 어느 것이 더 큰지 비교해 말해 봐요. 그다음 창밖 하늘과 견줘 보세요.",
+      "materialsKo": "컵, 책, 의자",
+      "findAtHomeKo": "집 안에서 어른과 함께 가장 작은 물건과 가장 큰 물건을 하나씩 찾아봐요.",
+      "misconceptionKo": "큰 것은 언제나 큰 것이라고 생각하기 쉬워요 — 무엇과 견주느냐에 따라 달라져요.",
+      "abilities": [
+        "compare",
+        "observe"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-68763f98",
+    "topicKey": "counting",
+    "island": 4,
+    "loop": {
+      "kind": "why",
+      "question_en": "Why does the number get bigger on each page?",
+      "options": [
+        1,
+        5,
+        10
+      ],
+      "evidence_page": 10,
+      "check": {
+        "method": "rechoose",
+        "answer": 10
+      },
+      "estimate_scored": false,
+      "reason": "1쪽 1마리부터 10쪽 10마리까지 한 쪽마다 하나씩 늘어난다"
+    },
+    "centerBook": {
+      "id": "68763f98-394f-43eb-bff6-3b5c1387e806",
+      "title": "My Aunt Sells Fish",
+      "source": "lets_read"
+    },
+    "steps": {
+      "wonder": {
+        "en": "My aunt sells fish. How many fish will she sell next? Pick a picture.",
+        "options": [
+          1,
+          5,
+          10
+        ]
+      },
+      "story": {
+        "en": "Listen to My Aunt Sells Fish. Count along with the book.",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "options": [
+          1,
+          10
+        ],
+        "answer": 10
+      },
+      "find_out": {
+        "en": "The number gets bigger. Which page has the most fish?",
+        "pages": [
+          9,
+          10
+        ],
+        "options": [
+          1,
+          5,
+          10
+        ],
+        "answer": 10
+      },
+      "really": {
+        "en": "Is it true? My aunt sells 10 fish on the last number page.",
+        "pages": [
+          10
+        ],
+        "options": [
+          10,
+          1
+        ],
+        "answer": 10
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "My aunt sells one fish.",
+          "Then she sells two fish.",
+          "She sells ten fish."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "한 쪽마다 물고기가 하나씩 늘어나는 모습을 보며 1부터 10까지 세어 봐요.",
+      "questionsKo": [
+        "한 개 더 생기면 수는 어떻게 될까?",
+        "10보다 하나 더 많으면 몇일까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 양말이나 블록을 한 개씩 늘려 가며 1부터 10까지 소리 내어 세어 봐요.",
+      "materialsKo": "양말 또는 블록 10개",
+      "findAtHomeKo": "집 안에서 어른과 함께 같은 물건이 몇 개 있는지 세어 봐요.",
+      "misconceptionKo": "수는 눈으로 대충 보면 된다고 생각하기 쉬워요 — 하나씩 짚으며 세어야 정확해요.",
+      "abilities": [
+        "count",
+        "sequence"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-58ea5bac",
+    "topicKey": "animal-roles",
+    "island": 4,
+    "loop": {
+      "kind": "why",
+      "question_en": "Why do hippos keep the grass short?",
+      "options": [
+        2,
+        4,
+        12
+      ],
+      "evidence_page": 4,
+      "check": {
+        "method": "rechoose",
+        "answer": 4
+      },
+      "estimate_scored": false,
+      "reason": "4쪽 하마가 풀을 먹어 강가의 풀이 짧아져 물에 닿기 쉽다"
+    },
+    "centerBook": {
+      "id": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+      "title": "Monkey business",
+      "source": "book_dash"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Every animal has a job. What is a hippo's job? Pick a picture.",
+        "options": [
+          2,
+          4,
+          12
+        ]
+      },
+      "story": {
+        "en": "Listen to Monkey business. Animals have jobs in the wild.",
+        "pages": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          12
+        ],
+        "options": [
+          2,
+          4
+        ],
+        "answer": 4
+      },
+      "find_out": {
+        "en": "Why does short grass help? Pick the page.",
+        "pages": [
+          4
+        ],
+        "options": [
+          2,
+          4
+        ],
+        "answer": 4
+      },
+      "really": {
+        "en": "Is it true? Elephants can find water with their trunks.",
+        "pages": [
+          2
+        ],
+        "options": [
+          2,
+          4
+        ],
+        "answer": 2
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "Elephants find water.",
+          "Hippos keep the grass short.",
+          "Every animal has a job."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "동물마다 자연에서 맡은 일이 다르고 서로에게 도움이 된다는 것을 알아봐요.",
+      "questionsKo": [
+        "코끼리와 하마는 각각 어떤 일을 할까?",
+        "동물마다 하는 일이 다르면 좋은 점은 무엇일까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 동물 인형이나 그림을 놓고 이 동물은 어떤 일을 하는지 한 문장씩 이야기해 봐요.",
+      "materialsKo": "동물 인형 또는 동물 그림",
+      "findAtHomeKo": "집 안에서 어른과 함께 동물 그림책을 보며 동물이 하는 일을 찾아봐요.",
+      "misconceptionKo": "동물은 그냥 산다고 생각하기 쉬워요 — 동물들은 숲과 물을 돌보는 일도 해요.",
+      "abilities": [
+        "infer",
+        "classify"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-ad27fc90",
+    "topicKey": "engineering-design",
+    "island": 5,
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Which page shows Esuuk fixing the bridge after the test?",
+      "options": [
+        5,
+        6,
+        7
+      ],
+      "evidence_page": 7,
+      "check": {
+        "method": "table_place",
+        "answer": 7
+      },
+      "estimate_scored": false,
+      "reason": "6쪽 시험에서 울퉁불퉁함이 드러나고 7쪽 길을 매끄럽게 고쳐 다시 시험한다"
+    },
+    "centerBook": {
+      "id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+      "title": "Esuuk Builds a Bridge",
+      "source": "african_storybook"
+    },
+    "steps": {
+      "wonder": {
+        "en": "The bridge is bumpy. How can the friends make it better? Pick a picture.",
+        "options": [
+          5,
+          6,
+          7
+        ]
+      },
+      "story": {
+        "en": "Listen to Esuuk Builds a Bridge. The friends plan, test, and fix.",
+        "pages": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "options": [
+          6,
+          7
+        ],
+        "answer": 6
+      },
+      "find_out": {
+        "en": "Plan, test, fix. Which page shows the fix?",
+        "pages": [
+          5,
+          6,
+          7
+        ],
+        "options": [
+          5,
+          6,
+          7
+        ],
+        "answer": 7
+      },
+      "really": {
+        "en": "Is it true? The bridge must be strong.",
+        "pages": [
+          4
+        ],
+        "options": [
+          4,
+          5
+        ],
+        "answer": 4
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "First, we plan.",
+          "Then we test the bridge.",
+          "Then we fix it."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "문제를 만나면 계획하고 시험하고 고치는 과정을 이야기에서 찾아 견줘 봐요.",
+      "questionsKo": [
+        "처음 만든 다리와 고친 다리는 무엇이 다를까?",
+        "다리를 더 튼튼하게 하려면 어떻게 하면 좋을까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 책 두 권 사이에 두꺼운 종이를 걸쳐 다리를 만들고, 작은 장난감을 건너게 한 뒤 튼튼하게 고쳐 봐요.",
+      "materialsKo": "책 두 권, 두꺼운 종이, 작은 장난감",
+      "findAtHomeKo": "집 안에서 어른과 함께 튼튼해 보이는 물건과 쉽게 휘는 물건을 하나씩 찾아봐요.",
+      "misconceptionKo": "처음부터 완벽하게 만들어야 한다고 생각하기 쉬워요 — 시험하고 고치며 나아져요.",
+      "abilities": [
+        "compare",
+        "sequence",
+        "predict"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-d026c878",
+    "topicKey": "flight",
+    "island": 6,
+    "loop": {
+      "kind": "investigate",
+      "question_en": "Put the steps in order: how does a plane take off?",
+      "options": [
+        8,
+        6,
+        7
+      ],
+      "evidence_page": 7,
+      "check": {
+        "method": "order_scenes",
+        "answer": [
+          8,
+          6,
+          7
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "8쪽 활주로에서 속도를 올리고 6쪽 엔진이 앞으로 밀며 7쪽 바람이 날개를 들어 올린다"
+    },
+    "centerBook": {
+      "id": "d026c878-88b5-4215-9085-68fdd1982dcb",
+      "title": "How Do Aeroplanes Fly?",
+      "source": "gdl"
+    },
+    "steps": {
+      "wonder": {
+        "en": "A plane is big and heavy. How can it fly? Pick a picture.",
+        "options": [
+          4,
+          6,
+          8
+        ]
+      },
+      "story": {
+        "en": "Listen to How Do Aeroplanes Fly? Sarla learns about planes.",
+        "pages": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "options": [
+          4,
+          7
+        ],
+        "answer": 4
+      },
+      "find_out": {
+        "en": "Put the pictures in order: speed up, engine pushes, wind lifts.",
+        "pages": [
+          6,
+          7,
+          8
+        ],
+        "options": [
+          7,
+          8,
+          6
+        ],
+        "answer": [
+          8,
+          6,
+          7
+        ]
+      },
+      "really": {
+        "en": "Is it true? A plane needs speed to take off.",
+        "pages": [
+          8
+        ],
+        "options": [
+          8,
+          3
+        ],
+        "answer": 8
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "A plane speeds up on the runway.",
+          "The engine pushes it forward.",
+          "The wind lifts the wings."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "비행기가 활주로에서 속도를 내고, 엔진이 밀며, 날개 위아래 공기가 떠오르게 하는 순서를 알아봐요.",
+      "questionsKo": [
+        "비행기는 왜 날기 전에 빨리 달려야 할까?",
+        "새와 비행기의 날개는 어떤 점이 비슷할까?"
+      ],
+      "homeTryKo": "집 안 넓은 곳에서 어른과 함께 종이비행기를 접어 가볍게 날려 보고, 접는 모양을 바꾸면 어떻게 달라지는지 견줘 봐요. 사람 얼굴 쪽으로는 날리지 않아요.",
+      "materialsKo": "종이 두 장",
+      "findAtHomeKo": "집 안에서 어른과 함께 책이나 그림에서 새와 비행기의 날개를 찾아 비교해 봐요.",
+      "misconceptionKo": "비행기는 날개를 퍼덕여 난다고 생각하기 쉬워요 — 비행기는 엔진 힘과 날개 위아래의 바람으로 떠올라요.",
+      "abilities": [
+        "predict",
+        "sequence",
+        "compare"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-e7a3aba6",
+    "topicKey": "skeleton",
+    "island": 6,
+    "loop": {
+      "kind": "investigate",
+      "question_en": "Which page shows hand bones are shorter than foot bones?",
+      "options": [
+        6,
+        9,
+        10
+      ],
+      "evidence_page": 10,
+      "check": {
+        "method": "page_turn",
+        "answer": 10
+      },
+      "estimate_scored": false,
+      "reason": "10쪽 손뼈가 발뼈보다 짧다는 단서로 팔과 다리를 구분한다"
+    },
+    "centerBook": {
+      "id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+      "title": "The Bone Puzzle",
+      "source": "storyweaver"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Bones come apart. How can you put them back? Pick a picture.",
+        "options": [
+          5,
+          6,
+          10
+        ]
+      },
+      "story": {
+        "en": "Listen to The Bone Puzzle. Zoya and Armaan fix a skeleton.",
+        "pages": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13
+        ],
+        "options": [
+          6,
+          10
+        ],
+        "answer": 6
+      },
+      "find_out": {
+        "en": "Which page gives a clue: hand bones are shorter than foot bones?",
+        "pages": [
+          9,
+          10
+        ],
+        "options": [
+          6,
+          9,
+          10
+        ],
+        "answer": 10
+      },
+      "really": {
+        "en": "Is it true? The head bone has holes for the eyes and the nose.",
+        "pages": [
+          6
+        ],
+        "options": [
+          6,
+          10
+        ],
+        "answer": 6
+      },
+      "say_write": {
+        "en": "Say and write three sentences.",
+        "options": [
+          "This is the head bone.",
+          "These are arm bones.",
+          "The hand bones are shorter than the foot bones."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "뼈의 모양과 길이 같은 단서로 몸의 어느 부분 뼈인지 추리해 봐요.",
+      "questionsKo": [
+        "손과 발을 나란히 대면 어느 쪽이 더 길까?",
+        "머리뼈에는 어떤 구멍이 있을까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 바닥에 앉아 내 손과 발을 나란히 대어 길이를 견주고, 어느 쪽이 더 긴지 말해 봐요.",
+      "materialsKo": "없음(내 손과 발)",
+      "findAtHomeKo": "집 안에서 어른과 함께 손가락과 팔을 만져 보며 뼈가 느껴지는 곳을 찾아봐요.",
+      "misconceptionKo": "뼈는 모두 비슷하게 생겼다고 생각하기 쉬워요 — 부분마다 모양과 길이가 달라요.",
+      "abilities": [
+        "infer",
+        "compare"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  }
+]

@@ -1,0 +1,407 @@
+[
+ {
+  "id": "3bc9bf8f-3eaf-4ca5-98c1-84b11b188021",
+  "verdict": "kids",
+  "reasons": "동물 민담으로 춤추는 염소가 늑대를 피하는 가벼운 이야기다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "49114885-94d2-467a-806e-a28d846d81ce",
+  "verdict": "kids",
+  "reasons": "바다 생물을 소개하는 아동용 논픽션이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "458dd71c-7055-493d-bc08-16905004d333",
+  "verdict": "kids",
+  "reasons": "재채기가 소동을 일으키다 도움이 되는 유쾌한 그림책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "03c8ab1a-1c26-4b24-93fb-0f22effeaf0b",
+  "verdict": "kids",
+  "reasons": "홍수 속에서 물 거르개를 만드는 아동용 이야기다.",
+  "flag_pages": [
+   3
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "11b79b03-08cb-4343-9306-d1367e051a48",
+  "verdict": "kids",
+  "reasons": "고양이와 개의 아주 쉬운 초급 읽기책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+  "verdict": "kids",
+  "reasons": "장애를 딛고 패럴림픽 금메달을 딴 실화 아동 전기다(결핵 언급은 순화됨).",
+  "flag_pages": [
+   3
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+  "verdict": "kids",
+  "reasons": "고양이와 개의 아주 쉬운 초급 읽기책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "482b9330-12a2-421b-b938-b81b9272caa9",
+  "verdict": "kids",
+  "reasons": "소음 새를 찾는 왕의 유머 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "4922e16a-0030-4027-afeb-4843e414758a",
+  "verdict": "kids",
+  "reasons": "인터넷과 웹을 어린이에게 설명하는 정보 그림책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+  "verdict": "kids",
+  "reasons": "떼쓰는 아이의 감정을 다룬 쉬운 그림책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+  "verdict": "kids",
+  "reasons": "옷 고르기를 운율로 풀어낸 아동 그림책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "295504f6-bf1a-4be7-8af7-63ff1db09f54",
+  "verdict": "kids",
+  "reasons": "토끼가 당근을 익혀 먹는 방법을 찾는 쉬운 이야기다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+  "verdict": "kids",
+  "reasons": "개구리 피부가 끓는 물에 데는 설화로 잔혹 묘사는 약하다.",
+  "flag_pages": [
+   7,
+   8
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0face907-f523-410c-8404-418a678bbe58",
+  "verdict": "all",
+  "reasons": "꼬리를 잘라 먹이는 민담으로 구타·절단이 나와 어린이 전용으로는 부담이 있다.",
+  "flag_pages": [
+   8,
+   10,
+   11
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0a567106-bcbe-483a-b62e-4a923ff87783",
+  "verdict": "hold",
+  "reasons": "본문이 비어 있고 제목 쪽수만 있어 판정할 재료가 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+  "verdict": "kids",
+  "reasons": "시골 아이가 시장에서 길을 잃었다 찾는 아동 이야기다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "42f3b6eb-931a-44c9-901f-d4066b8d8098",
+  "verdict": "hold",
+  "reasons": "'I want to' 반복뿐이라 그림 없이는 내용을 알 수 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+  "verdict": "kids",
+  "reasons": "옷 입기와 반대말을 익히는 쉬운 초급 읽기책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+  "verdict": "kids",
+  "reasons": "까마귀의 하루를 일인칭으로 그린 쉬운 동물 책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "59654648-761a-4d26-b9c4-b1a053b2749d",
+  "verdict": "kids",
+  "reasons": "코끼리 코가 길어진 유래담으로 아동용 동화다.",
+  "flag_pages": [
+   14
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "63da0bb6-8d1b-4401-ba91-cdf57f18776d",
+  "verdict": "kids",
+  "reasons": "크리켓 배트 공장의 가벼운 수수께끼 이야기다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "5f21e71c-8555-4c88-9dc5-4781f569b964",
+  "verdict": "kids",
+  "reasons": "직업 놀이 의상을 고르는 쉬운 그림책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "9596ecf5-efe0-4044-9519-f08e1e5b8ad6",
+  "verdict": "kids",
+  "reasons": "운율 할아버지의 부재를 부드럽게 다룬 아동 그림책이다.",
+  "flag_pages": [
+   15
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a3f51da8-8d50-4b22-a311-ac996c5f448c",
+  "verdict": "kids",
+  "reasons": "도토리 도둑을 찾는 다람쥐 이야기로 걸림이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+  "verdict": "all",
+  "reasons": "아동 대상이나 공공장소 배변·침뱉기 언급이 있어 어린이 전용으로는 애매하다.",
+  "flag_pages": [
+   12,
+   19
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+  "verdict": "kids",
+  "reasons": "고아 동물을 돌보는 보호소 이야기로 새끼 한 마리의 죽음이 순하게 언급된다.",
+  "flag_pages": [
+   15
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+  "verdict": "kids",
+  "reasons": "동물 빠르기를 비교하는 쉬운 반복 책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "9d7e925c-62ea-4f62-995e-147a074582a7",
+  "verdict": "kids",
+  "reasons": "뱀을 피해 달아나는 유머 이야기와 뱀 물림 응급처치 안내다.",
+  "flag_pages": [
+   9
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a307dc4e-b92d-44e1-bea1-0c6cb298294e",
+  "verdict": "kids",
+  "reasons": "신발 주인을 찾는 악어의 반복 유머 이야기다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "98f28883-74ec-4356-8666-dc444f22f4ab",
+  "verdict": "kids",
+  "reasons": "토끼의 복수로 하마 털이 탄 유래담으로 순한 편이다.",
+  "flag_pages": [
+   5,
+   6
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a490d67e-8d62-44ea-920c-add2b80afb33",
+  "verdict": "all",
+  "reasons": "토끼가 친구를 삶아 먹는 민담이라 어린이 전용으로는 부담이 있다.",
+  "flag_pages": [
+   8,
+   10
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+  "verdict": "kids",
+  "reasons": "낙타가 산으로 오해받는 재미있는 동물 이야기다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+  "verdict": "kids",
+  "reasons": "나무를 심어 숲을 만든 실화 아동 그림책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e4887731-f54e-4a29-9bf3-a0cca32e7301",
+  "verdict": "kids",
+  "reasons": "그림 설명뿐이지만 망고와 뱀의 가벼운 그림책이다.",
+  "flag_pages": [
+   6
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+  "verdict": "kids",
+  "reasons": "사자의 이를 쥐가 닦아 주는 위생 교훈 동화다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f7c7c354-2908-411c-ac2e-d67f99f8dc89",
+  "verdict": "all",
+  "reasons": "풀 인형·토끼 요리 설정 등 민담 특유의 어두운 요소가 있다.",
+  "flag_pages": [
+   7,
+   8
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e7439829-20fa-44d8-8938-88d67b4beffe",
+  "verdict": "kids",
+  "reasons": "머리카락이 빠지는 황당 유머 이야기다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+  "verdict": "kids",
+  "reasons": "탐정 놀이를 하는 아이와 작은 요정의 다정한 이야기다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
+  "verdict": "kids",
+  "reasons": "까마귀의 꼬리가 타는 민담으로 아동용이다.",
+  "flag_pages": [
+   6,
+   13
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+  "verdict": "kids",
+  "reasons": "푸리가 부푸는 이유를 설명하는 아동 과학 책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+  "verdict": "kids",
+  "reasons": "별자리·행성·로켓을 센 수와 함께 소개하는 아동 과학 책이다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ }
+]

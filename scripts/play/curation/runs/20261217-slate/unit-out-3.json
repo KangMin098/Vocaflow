@@ -1,0 +1,1074 @@
+[
+  {
+    "version": 1,
+    "id": "stem-unit-08997361",
+    "topicKey": "patterns",
+    "island": 6,
+    "centerBook": {
+      "id": "08997361-f0ff-4379-abff-4be5d28953e7",
+      "title": "Pranav the Pattern Detective",
+      "source": "gdl"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "Where does Pranav find shapes that repeat?",
+      "options": [
+        4,
+        7,
+        11
+      ],
+      "evidence_page": 11,
+      "check": {
+        "method": "order_scenes",
+        "answer": [
+          4,
+          7,
+          11
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "4쪽 벌집 구멍 → 7쪽 시장 과일 → 11쪽 집 안 카펫·책장 무늬"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Pranav sees holes that are all the same shape. Where can you find shapes that repeat? Pick a picture.",
+        "options": [
+          4,
+          7,
+          11
+        ]
+      },
+      "story": {
+        "en": "Listen to Pranav the Pattern Detective. Where does he see the beehive?",
+        "pages": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          11
+        ],
+        "options": [
+          4,
+          12
+        ],
+        "answer": 4
+      },
+      "find_out": {
+        "en": "Put the pictures in order: the beehive, the market, the home.",
+        "pages": [
+          4,
+          7,
+          11
+        ],
+        "options": [
+          11,
+          4,
+          7
+        ],
+        "answer": [
+          4,
+          7,
+          11
+        ]
+      },
+      "really": {
+        "en": "Is it true? Hexagons fit together with no gaps.",
+        "pages": [
+          6,
+          13
+        ],
+        "options": [
+          6,
+          5
+        ],
+        "answer": 6
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the patterns.",
+        "options": [
+          "Pranav saw a beehive.",
+          "The holes were the same shape.",
+          "I can see patterns, too."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "같은 모양이 반복되는 무늬를 벌집, 시장, 집 안에서 찾아보며 빈틈 없이 맞는 모양을 알아봐요.",
+      "questionsKo": [
+        "벌집 구멍은 왜 동그라미가 아니라 육각형일까?",
+        "우리 집에서 같은 모양이 계속 이어지는 곳은 어디일까?"
+      ],
+      "homeTryKo": "종이에 사각형이나 삼각형을 크레용으로 반복해서 그리며 빈틈 없이 채워 보고, 동그라미로 채우면 어디가 비는지 비교해 봐요.",
+      "materialsKo": "종이, 크레용",
+      "findAtHomeKo": "집 안 타일, 카펫, 책장, 창문에서 같은 모양이 반복되는 곳을 함께 찾아봐요.",
+      "misconceptionKo": "동그라미도 빈틈 없이 이어진다고 생각하기 쉬워요 — 동그라미 사이에는 빈틈이 생겨요.",
+      "abilities": [
+        "observe",
+        "classify"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-0d6f3491",
+    "topicKey": "tongues",
+    "island": 5,
+    "centerBook": {
+      "id": "0d6f3491-56cc-4553-b223-b70ee5488561",
+      "title": "Stick Your Tongue Out",
+      "source": "lets_read"
+    },
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "How are a frog tongue and a cat tongue different?",
+      "options": [
+        9,
+        10
+      ],
+      "evidence_page": 9,
+      "check": {
+        "method": "table_place",
+        "answer": [
+          "catch food: frog",
+          "clean fur: cat"
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "9쪽 개구리는 끈적한 혀로 파리를 잡고 10쪽 고양이는 거친 혀로 털을 빗는다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Animals have different tongues. Which tongue do you want to see? Pick a picture.",
+        "options": [
+          9,
+          10,
+          11
+        ]
+      },
+      "story": {
+        "en": "Listen to Stick Your Tongue Out. Which animal has a sticky tongue?",
+        "pages": [
+          3,
+          9,
+          10
+        ],
+        "options": [
+          3,
+          10
+        ],
+        "answer": 3
+      },
+      "find_out": {
+        "en": "Match the tongue to the job: the frog catches food, the cat cleans its fur.",
+        "pages": [
+          9,
+          10
+        ],
+        "options": [
+          9,
+          10
+        ],
+        "answer": [
+          9,
+          10
+        ]
+      },
+      "really": {
+        "en": "Is it true? A dog sticks out its tongue when it is hot.",
+        "pages": [
+          10
+        ],
+        "options": [
+          10,
+          9
+        ],
+        "answer": 10
+      },
+      "say_write": {
+        "en": "Say and write three sentences about tongues.",
+        "options": [
+          "A frog has a sticky tongue.",
+          "A cat has a rough tongue.",
+          "The two tongues do different jobs."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "동물마다 혀의 모양이 달라서 하는 일도 다르다는 것을 견주어 봐요.",
+      "questionsKo": [
+        "개구리 혀와 고양이 혀는 무엇이 다를까?",
+        "내 혀는 어떤 일을 할까?"
+      ],
+      "homeTryKo": "거울 앞에서 어른과 함께 내 혀를 내밀어 보고, 말할 때와 맛볼 때 혀가 어떻게 움직이는지 살펴봐요.",
+      "materialsKo": "작은 거울",
+      "findAtHomeKo": "집에서 키우는 동물이나 그림책 속 동물의 혀 모양을 찾아봐요.",
+      "misconceptionKo": "모든 동물의 혀가 같은 일을 한다고 생각하기 쉬워요 — 혀 모양에 따라 하는 일이 달라요.",
+      "abilities": [
+        "compare",
+        "classify"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-117cec0b",
+    "topicKey": "partners",
+    "island": 5,
+    "centerBook": {
+      "id": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+      "title": "Goby's Noisy Best Friend",
+      "source": "lets_read"
+    },
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "How does each friend help the other?",
+      "options": [
+        2,
+        4,
+        9
+      ],
+      "evidence_page": 4,
+      "check": {
+        "method": "table_place",
+        "answer": [
+          "Goby: eyes to see",
+          "Snap: claws to clean and scare"
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "2·4쪽 고비는 눈이 좋고 스냅은 앞이 잘 안 보이며 5·9쪽 스냅은 집을 치우고 위험을 쫓는다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Goby and Snap are best friends, but they look different. Which picture shows their home? Pick a picture.",
+        "options": [
+          2,
+          5,
+          9
+        ]
+      },
+      "story": {
+        "en": "Listen to Goby and Snap. Who helps Snap get home?",
+        "pages": [
+          2,
+          4,
+          5,
+          8,
+          9
+        ],
+        "options": [
+          4,
+          9
+        ],
+        "answer": 4
+      },
+      "find_out": {
+        "en": "Match the friend to the help: Goby sees well, Snap uses her claws.",
+        "pages": [
+          2,
+          4,
+          5
+        ],
+        "options": [
+          4,
+          5
+        ],
+        "answer": [
+          4,
+          5
+        ]
+      },
+      "really": {
+        "en": "Is it true? Snap and Goby help each other.",
+        "pages": [
+          4,
+          9,
+          10
+        ],
+        "options": [
+          9,
+          3
+        ],
+        "answer": 9
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the two friends.",
+        "options": [
+          "Goby has good eyes.",
+          "Snap has noisy claws.",
+          "They help each other."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "모습이 다른 두 동물이 서로 어떻게 도우며 사는지 견주어 말해 봐요.",
+      "questionsKo": [
+        "고비와 스냅은 각자 무엇을 잘할까?",
+        "나와 친구는 서로 어떻게 도울 수 있을까?"
+      ],
+      "homeTryKo": "가족과 서로 잘하는 일 한 가지씩 말해 보고, 둘이 함께하면 더 쉬운 일을 하나 골라 같이 해 봐요.",
+      "materialsKo": "종이, 크레용",
+      "findAtHomeKo": "그림책에서 서로 도우며 사는 동물 짝을 찾아봐요.",
+      "misconceptionKo": "동물은 모두 혼자 산다고 생각하기 쉬워요 — 서로 돕는 짝도 있어요.",
+      "abilities": [
+        "compare",
+        "observe"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-915bceb9",
+    "topicKey": "moving",
+    "island": 4,
+    "centerBook": {
+      "id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+      "title": "Can Duck Jump?",
+      "source": "lets_read"
+    },
+    "loop": {
+      "kind": "why",
+      "question_en": "What can the frog do that the duck cannot?",
+      "options": [
+        1,
+        2,
+        3
+      ],
+      "evidence_page": 2,
+      "check": {
+        "method": "rechoose",
+        "answer": 2
+      },
+      "estimate_scored": false,
+      "reason": "1쪽 오리는 뛸 수 없고 2쪽 개구리는 뛸 수 있다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Some animals swim. Some animals jump. Which animal can jump? Pick a picture.",
+        "options": [
+          1,
+          2,
+          3
+        ]
+      },
+      "story": {
+        "en": "Listen to Can Duck Jump? Which animal cannot jump?",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "options": [
+          1,
+          2
+        ],
+        "answer": 1
+      },
+      "find_out": {
+        "en": "Look at the pictures. Which animal can jump?",
+        "pages": [
+          1,
+          2
+        ],
+        "options": [
+          1,
+          2
+        ],
+        "answer": 2
+      },
+      "really": {
+        "en": "Is it true? The frog can jump.",
+        "pages": [
+          2
+        ],
+        "options": [
+          2,
+          1
+        ],
+        "answer": 2
+      },
+      "say_write": {
+        "en": "Say and write three sentences about how animals move.",
+        "options": [
+          "The duck can swim.",
+          "The frog can jump.",
+          "Which animal can you be?"
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "동물마다 움직이는 방법이 다르다는 것을 책을 보며 알아봐요.",
+      "questionsKo": [
+        "오리와 개구리는 움직임이 어떻게 다를까?",
+        "우리는 어떻게 움직일 수 있을까?"
+      ],
+      "homeTryKo": "어른과 함께 거실 카펫 위에서 개구리처럼 뛰고, 아기처럼 기어 보며 어떤 동물이 되어 움직이는지 말해 봐요.",
+      "materialsKo": "넓은 거실 바닥",
+      "findAtHomeKo": "그림책에서 걷고, 날고, 헤엄치는 동물을 찾아 어떻게 움직이는지 말해 봐요.",
+      "misconceptionKo": "모든 동물이 같은 방법으로 움직인다고 생각하기 쉬워요 — 몸에 따라 움직임이 달라요.",
+      "abilities": [
+        "observe",
+        "compare"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-49e08a80",
+    "topicKey": "growing",
+    "island": 5,
+    "centerBook": {
+      "id": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+      "title": "An A-maize-ing Story",
+      "source": "lets_read"
+    },
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "What does Green Top need, and what is too much?",
+      "options": [
+        4,
+        9,
+        13
+      ],
+      "evidence_page": 13,
+      "check": {
+        "method": "table_place",
+        "answer": [
+          "needs: some water",
+          "too much: water around the roots"
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "4쪽 목마를 때 물을 주고 13쪽 물이 너무 많아 도랑을 판다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Green Top is a corn plant. It needs help to grow. Pick a picture of how Bongie helps.",
+        "options": [
+          4,
+          6,
+          13
+        ]
+      },
+      "story": {
+        "en": "Listen to An A-maize-ing Story. Why is Green Top sad?",
+        "pages": [
+          9,
+          12,
+          13
+        ],
+        "options": [
+          13,
+          2
+        ],
+        "answer": 13
+      },
+      "find_out": {
+        "en": "Compare the pages. Green Top is thirsty, then there is too much water.",
+        "pages": [
+          4,
+          13
+        ],
+        "options": [
+          4,
+          13
+        ],
+        "answer": [
+          4,
+          13
+        ]
+      },
+      "really": {
+        "en": "Is it true? Green Top grows every day.",
+        "pages": [
+          7,
+          16,
+          17
+        ],
+        "options": [
+          7,
+          9
+        ],
+        "answer": 7
+      },
+      "say_write": {
+        "en": "Say and write three sentences about Green Top.",
+        "options": [
+          "Green Top needs water.",
+          "Too much water is not good.",
+          "Bongie dug a trench."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "식물이 자라려면 물이 필요하지만 너무 많아도 안 된다는 것을 견주어 알아봐요.",
+      "questionsKo": [
+        "식물에게 물이 너무 많으면 어떻게 될까?",
+        "우리 집 식물은 물이 얼마나 필요할까?"
+      ],
+      "homeTryKo": "어른과 함께 작은 컵 두 개에 같은 흙을 담고 같은 씨앗을 심어, 한쪽은 물을 조금 다른 쪽은 알맞게 주며 며칠 동안 비교해 봐요. 씨앗은 입에 넣지 않아요.",
+      "materialsKo": "작은 컵 두 개, 화분 흙, 씨앗, 물 한 컵",
+      "findAtHomeKo": "집 안 화분의 잎 모양과 색을 어른과 함께 살펴봐요.",
+      "misconceptionKo": "물을 많이 줄수록 식물이 잘 자란다고 생각하기 쉬워요 — 알맞은 양이 필요해요.",
+      "abilities": [
+        "compare",
+        "observe"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-5139e2e2",
+    "topicKey": "sleep",
+    "island": 5,
+    "centerBook": {
+      "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+      "title": "How Do You Sleep?",
+      "source": "lets_read"
+    },
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Which animals sleep together, and which sleep alone?",
+      "options": [
+        5,
+        7,
+        10
+      ],
+      "evidence_page": 7,
+      "check": {
+        "method": "table_place",
+        "answer": [
+          "together: duck, otter, giraffe, meerkat",
+          "alone: bat, bullfrog"
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "5·7·9·10쪽 함께 자는 동물과 2·3쪽 혼자 자는 동물"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Animals sleep in many ways. How do you sleep? Pick a picture.",
+        "options": [
+          1,
+          2,
+          7
+        ]
+      },
+      "story": {
+        "en": "Listen to How Do You Sleep? Which animal sleeps upside down?",
+        "pages": [
+          1,
+          2,
+          7
+        ],
+        "options": [
+          2,
+          7
+        ],
+        "answer": 2
+      },
+      "find_out": {
+        "en": "Sort the animals: sleep together or sleep alone.",
+        "pages": [
+          2,
+          3,
+          7,
+          10
+        ],
+        "options": [
+          7,
+          10
+        ],
+        "answer": [
+          7,
+          10
+        ]
+      },
+      "really": {
+        "en": "Is it true? Otters sleep holding hands.",
+        "pages": [
+          7
+        ],
+        "options": [
+          7,
+          3
+        ],
+        "answer": 7
+      },
+      "say_write": {
+        "en": "Say and write three sentences about how animals sleep.",
+        "options": [
+          "The bat sleeps upside down.",
+          "Otters sleep holding hands.",
+          "I sleep in my bed."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "동물마다 자는 방법이 다르다는 것을 견주어 알아봐요.",
+      "questionsKo": [
+        "함께 자는 동물과 혼자 자는 동물은 누구일까?",
+        "나는 어떻게 자면 편할까?"
+      ],
+      "homeTryKo": "가족과 둘러앉아 각자 어떻게 자는지 말하고, 그림으로 그려서 같은 점과 다른 점을 비교해 봐요.",
+      "materialsKo": "종이, 크레용",
+      "findAtHomeKo": "그림책이나 사진에서 자고 있는 동물을 찾아 어떻게 자는지 살펴봐요.",
+      "misconceptionKo": "모든 동물이 사람처럼 침대에서 잔다고 생각하기 쉬워요 — 자는 방법이 다양해요.",
+      "abilities": [
+        "compare",
+        "classify"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-a44f15fe",
+    "topicKey": "body",
+    "island": 4,
+    "centerBook": {
+      "id": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+      "title": "Listen to my body",
+      "source": "african_storybook"
+    },
+    "loop": {
+      "kind": "why",
+      "question_en": "Why does the heart beat faster?",
+      "options": [
+        8,
+        5,
+        14
+      ],
+      "evidence_page": 9,
+      "check": {
+        "method": "rechoose",
+        "answer": 8
+      },
+      "estimate_scored": false,
+      "reason": "8쪽 스무 번 뛰면 심장이 빨라지고 9쪽에서 빨라진 것을 느낀다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Can you hear your body? Listen. Pick a picture.",
+        "options": [
+          5,
+          7,
+          14
+        ]
+      },
+      "story": {
+        "en": "Listen to Listen to my body. What does the girl hear first?",
+        "pages": [
+          4,
+          5,
+          7,
+          14
+        ],
+        "options": [
+          5,
+          7
+        ],
+        "answer": 5
+      },
+      "find_out": {
+        "en": "Look at the pages. What makes the heart go faster?",
+        "pages": [
+          8,
+          9
+        ],
+        "options": [
+          8,
+          5
+        ],
+        "answer": 8
+      },
+      "really": {
+        "en": "Is it true? My heart beats faster after I jump.",
+        "pages": [
+          8,
+          9
+        ],
+        "options": [
+          9,
+          5
+        ],
+        "answer": 9
+      },
+      "say_write": {
+        "en": "Say and write three sentences about your heart.",
+        "options": [
+          "I can hear my heart.",
+          "I jumped up and down.",
+          "My heart is beating faster."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "몸을 움직이면 심장이 빨리 뛰는 까닭을 직접 느끼며 알아봐요.",
+      "questionsKo": [
+        "뛰고 나면 심장이 왜 더 빨리 뛸까?",
+        "가만히 있을 때는 심장 소리가 어떨까?"
+      ],
+      "homeTryKo": "어른과 함께 거실에서 제자리 뛰기를 열 번 하기 전과 후에, 손가락을 손목에 대고 맥박이 어떻게 달라지는지 느껴 봐요.",
+      "materialsKo": "시계",
+      "findAtHomeKo": "조용한 방에서 내 숨소리와 배 속 소리를 들어 봐요.",
+      "misconceptionKo": "심장은 늘 같은 속도로 뛴다고 생각하기 쉬워요 — 움직임에 따라 빨라져요.",
+      "abilities": [
+        "observe",
+        "predict"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-cd37c73c",
+    "topicKey": "machines",
+    "island": 6,
+    "centerBook": {
+      "id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+      "title": "How Does the Toothpaste Get into the Tube?",
+      "source": "gdl"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "How did toothpaste change from jars to tubes?",
+      "options": [
+        3,
+        6,
+        9
+      ],
+      "evidence_page": 9,
+      "check": {
+        "method": "order_scenes",
+        "answer": [
+          3,
+          6,
+          9
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "3쪽 항아리 치약 → 6쪽 튜브 아이디어 → 9쪽 기계로 튜브 채우기"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Toothpaste comes in a tube today. How did it get there? Pick a picture.",
+        "options": [
+          3,
+          6,
+          9
+        ]
+      },
+      "story": {
+        "en": "Listen to the story. What did people use before tubes?",
+        "pages": [
+          2,
+          3,
+          6
+        ],
+        "options": [
+          3,
+          9
+        ],
+        "answer": 3
+      },
+      "find_out": {
+        "en": "Put the pictures in order: the jar, the tube idea, the machine.",
+        "pages": [
+          3,
+          6,
+          9
+        ],
+        "options": [
+          9,
+          3,
+          6
+        ],
+        "answer": [
+          3,
+          6,
+          9
+        ]
+      },
+      "really": {
+        "en": "Is it true? Machines fill toothpaste tubes today.",
+        "pages": [
+          9,
+          10
+        ],
+        "options": [
+          9,
+          3
+        ],
+        "answer": 9
+      },
+      "say_write": {
+        "en": "Say and write three sentences about toothpaste.",
+        "options": [
+          "Long ago, toothpaste was in a jar.",
+          "Then someone had an idea.",
+          "Now machines fill the tubes."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "치약이 항아리에서 튜브로 바뀐 순서와 지금 기계가 튜브를 채우는 과정을 알아봐요.",
+      "questionsKo": [
+        "왜 치약을 튜브에 담게 되었을까?",
+        "튜브를 누르면 내용물이 왜 입구로 나올까?"
+      ],
+      "homeTryKo": "어른과 함께 짜서 쓰는 요거트 파우치를 접시 위에서 눌러 보며 내용물이 어느 쪽으로 나오는지 봐요.",
+      "materialsKo": "요거트 파우치, 접시, 휴지",
+      "findAtHomeKo": "집에서 짜서 쓰는 용기를 찾아 입구와 막힌 쪽이 어디인지 살펴봐요.",
+      "misconceptionKo": "치약은 처음부터 튜브에 담겼다고 생각하기 쉬워요 — 먼저 항아리를 썼어요.",
+      "abilities": [
+        "sequence",
+        "observe"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-bd2bb788",
+    "topicKey": "habitats",
+    "island": 6,
+    "centerBook": {
+      "id": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+      "title": "The Magical Glasses",
+      "source": "storyweaver"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "Which animal lives in icy Arctic waters?",
+      "options": [
+        "narwhal",
+        "okapi",
+        "orangutan"
+      ],
+      "evidence_page": 4,
+      "check": {
+        "method": "page_turn",
+        "answer": "narwhal"
+      },
+      "estimate_scored": false,
+      "reason": "4쪽 일각고래는 북극의 차가운 바다에 산다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Mirium has magic glasses. Where does each animal live? Pick a picture.",
+        "options": [
+          1,
+          4,
+          5
+        ]
+      },
+      "story": {
+        "en": "Listen to The Magical Glasses. Which animal lives in the snow?",
+        "pages": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "options": [
+          1,
+          4
+        ],
+        "answer": 1
+      },
+      "find_out": {
+        "en": "Look at the pages. Which animal lives in icy waters?",
+        "pages": [
+          4,
+          12
+        ],
+        "options": [
+          4,
+          5
+        ],
+        "answer": 4
+      },
+      "really": {
+        "en": "Is it true? The Siberian tiger lives in one part of the world.",
+        "pages": [
+          2,
+          12
+        ],
+        "options": [
+          2,
+          5
+        ],
+        "answer": 2
+      },
+      "say_write": {
+        "en": "Say and write three sentences about where animals live.",
+        "options": [
+          "The narwhal lives in cold water.",
+          "The orangutan lives in a rainforest.",
+          "Each animal has its own home."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "동물마다 사는 곳이 다르다는 것을 지도와 이야기에서 찾아 알아봐요.",
+      "questionsKo": [
+        "북극에 사는 동물은 어떤 몸을 가졌을까?",
+        "열대 숲에 사는 동물은 무엇이 다를까?"
+      ],
+      "homeTryKo": "어른과 함께 지구본이나 세계지도에서 이야기 속 동물이 사는 나라를 찾아 손가락으로 짚어 봐요.",
+      "materialsKo": "지구본 또는 세계지도",
+      "findAtHomeKo": "동물 그림책이나 사진에서 추운 곳과 더운 곳에 사는 동물을 나누어 찾아봐요.",
+      "misconceptionKo": "동물은 아무 곳에서나 산다고 생각하기 쉬워요 — 각자 알맞은 집이 있어요.",
+      "abilities": [
+        "classify",
+        "infer"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-faa7bd67",
+    "topicKey": "rockets",
+    "island": 6,
+    "centerBook": {
+      "id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+      "title": "3…2…1… Blast Off",
+      "source": "lets_read"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "What happens before the rocket blasts off?",
+      "options": [
+        17,
+        19,
+        22
+      ],
+      "evidence_page": 22,
+      "check": {
+        "method": "order_scenes",
+        "answer": [
+          17,
+          19,
+          22
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "17쪽 연료 넣기 → 19쪽 우주복 입기 → 22쪽 로켓 출발 준비"
+    },
+    "steps": {
+      "wonder": {
+        "en": "A rocket is ready to go up. What happens first? Pick a picture.",
+        "options": [
+          17,
+          19,
+          22
+        ]
+      },
+      "story": {
+        "en": "Listen to 3…2…1… Blast Off. What do astronauts wear in space?",
+        "pages": [
+          18,
+          19,
+          21,
+          22
+        ],
+        "options": [
+          19,
+          17
+        ],
+        "answer": 19
+      },
+      "find_out": {
+        "en": "Put the pictures in order: fuel the rocket, put on spacesuits, get ready to go.",
+        "pages": [
+          17,
+          19,
+          22
+        ],
+        "options": [
+          22,
+          17,
+          19
+        ],
+        "answer": [
+          17,
+          19,
+          22
+        ]
+      },
+      "really": {
+        "en": "Is it true? A rocket needs fuel to take off.",
+        "pages": [
+          17
+        ],
+        "options": [
+          17,
+          19
+        ],
+        "answer": 17
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the rocket.",
+        "options": [
+          "The workers put fuel in the rocket.",
+          "The astronauts put on spacesuits.",
+          "The rocket goes up."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "로켓이 출발하기 전에 어떤 준비를 순서대로 하는지 알아봐요.",
+      "questionsKo": [
+        "로켓은 왜 연료가 필요할까?",
+        "우주복은 왜 입을까?"
+      ],
+      "homeTryKo": "어른과 함께 종이를 접어 종이비행기를 만들고, 사람이 없는 쪽으로 가볍게 날려 어떻게 나는지 관찰해 봐요.",
+      "materialsKo": "종이",
+      "findAtHomeKo": "어른과 함께 맑은 밤에 창가에서 달과 별을 올려다보고 모양을 말해 봐요.",
+      "misconceptionKo": "로켓은 연료 없이도 날 수 있다고 생각하기 쉬워요 — 연료의 힘으로 올라가요.",
+      "abilities": [
+        "sequence",
+        "infer"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  }
+]

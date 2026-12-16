@@ -1,0 +1,357 @@
+[
+ {
+  "id": "01f46367-a8e3-4351-a171-cfa3546cda97",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "01fed43b-8b0f-4ca3-9132-ba3a80994b4c",
+  "verdict": "kids",
+  "reasons": "방귀·화장실 농담이 나오지만 아이 눈높이의 유머와 웃음 과학 설명이라 어린이 구간에 무리가 없다.",
+  "flag_pages": [
+   9,
+   11
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0577ded8-8838-44d3-a652-fea86a0cd7af",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0f7b5b0c-cf1c-42fc-b1bd-dd326b2eba59",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "11906e36-17fd-4611-85d3-e1c1f87420a8",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "257ee571-37ca-4fe7-8a66-0fa9e0901e15",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "3778cc04-957e-4514-a562-091e1571ca13",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "3ceacdef-a465-4cff-9ad7-7fc1204320ad",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "60f45448-03d3-46d5-bdd9-56cb14f55798",
+  "verdict": "kids",
+  "reasons": "쓰레기 악몽에서 비닐봉지에 숨이 막히는 장면이 있으나 교훈 중심의 가벼운 수준이다.",
+  "flag_pages": [
+   10
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "7e992739-0bd6-4482-8e56-597f9b279442",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "82a84042-1839-456e-b7cd-1c21f38b4536",
+  "verdict": "hold",
+  "reasons": "어린이 대상 성교육 책이지만 성교 과정·오르가슴·강간 등을 구체적 서술해 연령 구간 배정은 사람의 판단이 필요하다.",
+  "flag_pages": [
+   6,
+   7,
+   11,
+   12
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "89e1a2e9-04a5-4a3d-8988-9ca971c906fd",
+  "verdict": "all",
+  "reasons": "미얀마 여성 의사의 전기로 출산 언급 외에 걸리는 내용이 없어 누구에게나 괜찮다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "967a834a-01d8-4cff-9514-86f30837df5e",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "98856c27-de2a-4e66-8e05-c178d87ba375",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+  "verdict": "kids",
+  "reasons": "코끼리에게 쫓기고 던져지는 꿈 장면이 있으나 악몽으로 끝나는 동화 수준이다.",
+  "flag_pages": [
+   7,
+   12
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "c528362f-d6e7-4fd8-8a2e-a54b274b5a42",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "c7232226-1e71-44fd-96ea-c6f72e323683",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "eb4de847-d555-4ec9-a0fc-a4fdacc9edb1",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f5d27c64-3be8-4b19-8c6e-5c22f5461728",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+  "verdict": "kids",
+  "reasons": "아이를 겨냥한 쉬운 아동 이야기로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ }
+]

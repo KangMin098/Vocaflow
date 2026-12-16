@@ -1,0 +1,778 @@
+[
+ {
+  "id": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "1d3a80f9-86fa-40b9-9c3b-e12dbbdc42ec",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "0793464b-8211-455e-963f-045fc98ce301",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "08997361-f0ff-4379-abff-4be5d28953e7",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "3cecc35e-16fb-42bf-ad5f-b50a4a2e9e60",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "49114885-94d2-467a-806e-a28d846d81ce",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "1b061424-e11b-4b1b-955c-c09efff60681",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "0d6f3491-56cc-4553-b223-b70ee5488561",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "18a72f75-a6f7-48ad-bb28-1d8e1a417cdd",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "1e2448ba-a5b6-432c-8439-04d098209c8b",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "06d57882-16fb-4000-8e44-db64d79e5eba",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "2a531db8-c4d7-4f2c-81b5-efcfe58608eb",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "3b459e9f-78f6-47ac-94fc-933ec2a8427f",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "6069c13f-8217-4e71-9218-1710c2c9c229",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "5c146c63-ae43-4283-a107-d102a0d080e3",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "72e4f5b5-e8ae-4bdb-a70a-7d03d7ed5bcc",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "5da8a331-3d97-4230-a567-313aa257f382",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "4b200f47-8aa1-493a-af10-f2a8d793c79c",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "4d83e570-9438-44c7-8904-5c189bcea7cc",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "64cadb30-5c3c-48f1-9809-a28ce8a54c63",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "84ec641d-6266-4a10-853a-2b2608da2d21",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "52e4a5cb-f0b2-4b8a-a8aa-d75f44c9b8ef",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "7599d2a0-2404-4cad-8826-da6ee0288391",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "68763f98-394f-43eb-bff6-3b5c1387e806",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "8eac6478-452e-48ab-8373-567159745c22",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "50b0d840-42a3-40e3-9e54-d92c167367a4",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "6485f1e5-3c3f-409e-9a22-67caabaac3cb",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "77ac1259-9c45-4cdc-a2cc-2c9ff2fcfb3d",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "80bd46bd-8071-477f-b051-0295c1e1a014",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "88e1b262-12cf-439e-a051-f388be3c40d8",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "a6811909-b026-4dc1-9369-02ec2988f750",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "e09451b5-9d35-4b54-9481-694b2cac9951",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "c743fed4-e178-4628-b229-803bf6fce769",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "becf49ab-e277-42ce-a3b0-c29453997c31",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "d4637211-1f34-4978-a734-4f6c9faead69",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "a8d094fe-f44c-481b-aa70-d0bddce6214b",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "b6ae1a1e-56a1-413f-989f-7c58a655a356",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "d026c878-88b5-4215-9085-68fdd1982dcb",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "d11b9e75-0b2a-4382-a400-92f0a7634d54",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "cfafc275-8cd3-4032-8f23-26cd21f31f59",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "cdfd2b46-6ed5-4bbb-befc-017b99bee502",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "dc6ec1fd-1cc1-4546-bc8c-10be2f9d56ed",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "fc83a0f0-33db-482c-ae76-5f8da9beb2dd",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "ec01da46-45ac-4907-ab42-f4bbf4ae59c7",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "ef7302a3-bc1f-4ea7-a090-78f1ac683132",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "ecf67ca5-42a2-4097-a154-627ef8640738",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+  "fit": true,
+  "reasons": "본문이 과학·수 개념을 직접 다룸",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ },
+ {
+  "id": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+  "fit": false,
+  "reasons": "이야기 중심 — 과학·수 개념이 탐험 유닛을 받칠 만큼 본문에 없음",
+  "review": "ai_review",
+  "actor": "ai:claude-lead:stem-fit",
+  "ai_model": "claude-opus-5.5"
+ }
+]

@@ -1,0 +1,948 @@
+[
+  {
+    "version": 1,
+    "id": "stem-unit-128ac0d4",
+    "topicKey": "trees",
+    "island": 6,
+    "centerBook": {
+      "id": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+      "title": "Have You Ever Climbed a Tree?",
+      "source": "storyweaver"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "Which tree is hard to climb because its trunk is thin?",
+      "options": [
+        2,
+        4,
+        5
+      ],
+      "evidence_page": 5,
+      "check": {
+        "method": "page_turn",
+        "answer": 5
+      },
+      "estimate_scored": false
+    },
+    "steps": {
+      "wonder": {
+        "en": "Some trees are thick and some are thin. Which trunk is thin? Pick a picture.",
+        "options": [
+          2,
+          4,
+          5
+        ]
+      },
+      "story": {
+        "en": "Listen to the child who loves to climb trees. Find the tree with a thick trunk.",
+        "pages": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "options": [
+          2,
+          5
+        ],
+        "answer": 2
+      },
+      "find_out": {
+        "en": "Find the tree with a thin trunk that bends.",
+        "pages": [
+          2,
+          4,
+          5
+        ],
+        "options": [
+          2,
+          4,
+          5
+        ],
+        "answer": 5
+      },
+      "really": {
+        "en": "Is it true? A thin trunk bends more when you climb higher.",
+        "pages": [
+          5
+        ],
+        "options": [
+          5,
+          2
+        ],
+        "answer": 5
+      },
+      "say_write": {
+        "en": "Say and write three sentences about trees.",
+        "options": [
+          "A jackfruit tree has a thick trunk.",
+          "A moringa tree has a thin trunk.",
+          "A thin trunk bends."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "나무마다 줄기의 굵기와 가지의 모양이 달라서 오르기 쉬운 정도도 다르다는 것을 책을 보며 비교해 봐요.",
+      "questionsKo": [
+        "굵은 줄기와 가는 줄기 중 어느 쪽이 더 튼튼해 보일까?",
+        "가지가 없는 나무는 왜 오르기 어려울까?"
+      ],
+      "homeTryKo": "어른과 함께 길에서 떨어진 안전한 공원이나 마당에서 나무 두 그루를 골라, 두 손으로 줄기를 감싸 보며 어느 쪽이 더 굵은지 말해 봐요. 나무에는 오르지 않고 보기만 해요.",
+      "materialsKo": "종이, 크레용",
+      "findAtHomeKo": "어른과 함께 산책하면서 굵은 줄기 나무와 가는 줄기 나무를 하나씩 찾아 그림으로 그려 봐요.",
+      "misconceptionKo": "키가 큰 나무는 모두 똑같이 오르기 쉽다고 생각하기 쉬워요 — 줄기 굵기와 가지 모양에 따라 달라요.",
+      "abilities": [
+        "observe",
+        "compare"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-168bd317",
+    "topicKey": "colour",
+    "island": 4,
+    "centerBook": {
+      "id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+      "title": "Colours",
+      "source": "african_storybook"
+    },
+    "loop": {
+      "kind": "why",
+      "question_en": "Why is a banana yellow?",
+      "options": [
+        5,
+        6,
+        8
+      ],
+      "evidence_page": 6,
+      "check": {
+        "method": "rechoose",
+        "answer": 6
+      },
+      "estimate_scored": false
+    },
+    "steps": {
+      "wonder": {
+        "en": "Is a banana always yellow? Pick a picture.",
+        "options": [
+          5,
+          6
+        ]
+      },
+      "story": {
+        "en": "Listen to the questions about colours. Is the sky always blue?",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "options": [
+          2,
+          6
+        ],
+        "answer": 2
+      },
+      "find_out": {
+        "en": "Find the page that says why bananas are yellow.",
+        "pages": [
+          5,
+          6
+        ],
+        "options": [
+          5,
+          6,
+          8
+        ],
+        "answer": 6
+      },
+      "really": {
+        "en": "Is it true? Ripe bananas are yellow and unripe bananas are green.",
+        "pages": [
+          6
+        ],
+        "options": [
+          6,
+          5
+        ],
+        "answer": 6
+      },
+      "say_write": {
+        "en": "Say and write three sentences about a banana.",
+        "options": [
+          "A ripe banana is yellow.",
+          "An unripe banana is green.",
+          "A banana can change its colour."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "같은 물건도 때에 따라 색이 달라질 수 있다는 것을 바나나 이야기로 알아봐요.",
+      "questionsKo": [
+        "바나나는 처음에 무슨 색이었을까?",
+        "다른 과일도 익으면 색이 변할까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 덜 익은 바나나와 익은 바나나(또는 다른 과일)를 나란히 놓고 색과 만져 본 느낌이 어떻게 다른지 말해 봐요.",
+      "materialsKo": "덜 익은 바나나와 익은 바나나(또는 다른 과일 두 개), 접시",
+      "findAtHomeKo": "집 안에서 초록색 물건과 노란색 물건을 하나씩 찾아 이름을 영어로 말해 봐요.",
+      "misconceptionKo": "물건은 늘 한 가지 색이라고 생각하기 쉬워요 — 익거나 계절이 바뀌면 색이 변하기도 해요.",
+      "abilities": [
+        "observe",
+        "compare",
+        "infer"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-06d57882",
+    "topicKey": "gravity",
+    "island": 5,
+    "centerBook": {
+      "id": "06d57882-16fb-4000-8e44-db64d79e5eba",
+      "title": "Tig’s World",
+      "source": "book_dash"
+    },
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Which answer is real science, Mom or Dad?",
+      "options": [
+        "Mom",
+        "Dad"
+      ],
+      "evidence_page": 4,
+      "check": {
+        "method": "table_place",
+        "answer": "Mom"
+      },
+      "estimate_scored": false
+    },
+    "steps": {
+      "wonder": {
+        "en": "The world is round. Why do people on the bottom not fall off? Pick a picture.",
+        "options": [
+          4,
+          8
+        ]
+      },
+      "story": {
+        "en": "Listen to Tig and his parents. Find the page that tells how gravity works.",
+        "pages": [
+          3,
+          4,
+          5,
+          8,
+          11
+        ],
+        "options": [
+          4,
+          8
+        ],
+        "answer": 4
+      },
+      "find_out": {
+        "en": "Compare Mom and Dad. Pick the real answer.",
+        "pages": [
+          4,
+          8
+        ],
+        "options": [
+          4,
+          8
+        ],
+        "answer": 4
+      },
+      "really": {
+        "en": "Is it true? Gravity pulls everyone towards the middle of the Earth.",
+        "pages": [
+          4,
+          5
+        ],
+        "options": [
+          4,
+          10
+        ],
+        "answer": 4
+      },
+      "say_write": {
+        "en": "Say and write three sentences about gravity.",
+        "options": [
+          "Gravity pulls us down.",
+          "Mom tells real science.",
+          "Dad makes things up."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "엄마의 과학 설명과 아빠의 지어낸 이야기를 견주며 중력이 무엇인지 알아봐요.",
+      "questionsKo": [
+        "물건을 놓으면 왜 아래로 떨어질까?",
+        "엄마의 이야기와 아빠의 이야기는 어떻게 다를까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 푹신한 카펫 위에서 종이 한 장과 헝겊 인형을 같은 높이에서 놓아 보고, 둘 다 아래로 떨어지는지 봐요.",
+      "materialsKo": "종이 한 장, 헝겊 인형, 푹신한 카펫이나 이불",
+      "findAtHomeKo": "집 안에서 아래로 떨어지는 것을 찾아 보고, 위로 올라가는 것이 있는지 함께 생각해 봐요.",
+      "misconceptionKo": "지구 아래쪽 사람은 떨어진다고 생각하기 쉬워요 — 어디에서나 지구 가운데 쪽이 아래이고 모두 그쪽으로 당겨져요.",
+      "abilities": [
+        "compare",
+        "predict",
+        "infer"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-72e4f5b5",
+    "topicKey": "water cycle",
+    "island": 6,
+    "centerBook": {
+      "id": "72e4f5b5-e8ae-4bdb-a70a-7d03d7ed5bcc",
+      "title": "Let's Ride on Raindrops",
+      "source": "african_storybook"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "How does water go up to the sky and come down again?",
+      "options": [
+        10,
+        8,
+        9
+      ],
+      "evidence_page": 9,
+      "check": {
+        "method": "order_scenes",
+        "answer": [
+          8,
+          9,
+          10
+        ]
+      },
+      "estimate_scored": false
+    },
+    "steps": {
+      "wonder": {
+        "en": "Where does rain come from? Pick a picture.",
+        "options": [
+          8,
+          9,
+          10
+        ]
+      },
+      "story": {
+        "en": "Ride with the raindrops. Find the page where the water comes down from the clouds.",
+        "pages": [
+          1,
+          2,
+          8,
+          9,
+          10,
+          11
+        ],
+        "options": [
+          8,
+          10
+        ],
+        "answer": 10
+      },
+      "find_out": {
+        "en": "Put the pictures in order: the sun heats the water, the clouds fill up, the rain falls.",
+        "pages": [
+          8,
+          9,
+          10
+        ],
+        "options": [
+          10,
+          8,
+          9
+        ],
+        "answer": [
+          8,
+          9,
+          10
+        ]
+      },
+      "really": {
+        "en": "Is it true? Water vapour goes up into the sky and turns back into drops.",
+        "pages": [
+          8,
+          9
+        ],
+        "options": [
+          9,
+          5
+        ],
+        "answer": 9
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the water cycle.",
+        "options": [
+          "The sun heats the water.",
+          "The clouds fill up with drops.",
+          "Then the rain falls."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "물이 하늘로 올라갔다가 비로 내려오며 돌고 도는 순서를 알아봐요.",
+      "questionsKo": [
+        "비가 내리기 전에 구름 속에서는 무슨 일이 생길까?",
+        "땅에 내린 물은 그다음에 어디로 갈까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 투명한 컵에 찬물과 얼음을 담고, 컵 겉에 물방울이 맺히는지 잠시 지켜봐요. 뜨거운 물은 쓰지 않아요.",
+      "materialsKo": "투명한 컵, 찬물, 얼음, 행주",
+      "findAtHomeKo": "집 안 창가에서 어른과 함께 비 오는 날 유리창에 맺힌 물방울을 살펴봐요.",
+      "misconceptionKo": "비는 구름에 담긴 물이 쏟아지는 것뿐이라고 생각하기 쉬워요 — 물이 올라갔다 내려오며 계속 돌아요.",
+      "abilities": [
+        "sequence",
+        "predict",
+        "infer"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-4d83e570",
+    "topicKey": "seeds",
+    "island": 6,
+    "centerBook": {
+      "id": "4d83e570-9438-44c7-8904-5c189bcea7cc",
+      "title": "Let's Go Seed Collecting!",
+      "source": "storyweaver"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "What is inside a seed?",
+      "options": [
+        10,
+        11,
+        12
+      ],
+      "evidence_page": 12,
+      "check": {
+        "method": "page_turn",
+        "answer": 12
+      },
+      "estimate_scored": false
+    },
+    "steps": {
+      "wonder": {
+        "en": "Look at an apple seed. What is inside a seed? Pick a picture.",
+        "options": [
+          11,
+          12
+        ]
+      },
+      "story": {
+        "en": "Listen to Pacha the tree. Find the page that says seeds are tree babies.",
+        "pages": [
+          5,
+          7,
+          10,
+          11,
+          12
+        ],
+        "options": [
+          7,
+          10
+        ],
+        "answer": 10
+      },
+      "find_out": {
+        "en": "Find the page where the banana has seeds.",
+        "pages": [
+          11,
+          12
+        ],
+        "options": [
+          10,
+          11,
+          12
+        ],
+        "answer": 12
+      },
+      "really": {
+        "en": "Is it true? Every seed has a little plant inside.",
+        "pages": [
+          12
+        ],
+        "options": [
+          12,
+          2
+        ],
+        "answer": 12
+      },
+      "say_write": {
+        "en": "Say and write three sentences about seeds.",
+        "options": [
+          "An apple has seeds.",
+          "A seed has a little plant inside.",
+          "A seed can grow into a tree."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "씨앗 속에 작은 식물이 들어 있다는 것을 이야기를 따라가며 알아봐요.",
+      "questionsKo": [
+        "씨앗을 땅에 심으면 어떻게 될까?",
+        "과일마다 씨앗의 모양은 어떻게 다를까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 사과나 귤의 씨를 찾아 접시에 놓고 모양과 크기를 견주어 봐요. 씨는 입에 넣지 않아요.",
+      "materialsKo": "사과 또는 귤, 접시, 종이",
+      "findAtHomeKo": "먹고 남은 과일에서 씨를 찾아 어떤 모양인지 그려 봐요.",
+      "misconceptionKo": "씨앗은 그냥 작은 알갱이라고 생각하기 쉬워요 — 안에 자라날 작은 식물이 들어 있어요.",
+      "abilities": [
+        "observe",
+        "classify",
+        "infer"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-8eac6478",
+    "topicKey": "animal feeding",
+    "island": 5,
+    "centerBook": {
+      "id": "8eac6478-452e-48ab-8373-567159745c22",
+      "title": "How Do You Eat?",
+      "source": "book_dash"
+    },
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Who licks up ants, the pangolin or the flamingo?",
+      "options": [
+        "pangolin",
+        "flamingo"
+      ],
+      "evidence_page": 4,
+      "check": {
+        "method": "table_place",
+        "answer": "pangolin"
+      },
+      "estimate_scored": false
+    },
+    "steps": {
+      "wonder": {
+        "en": "How does a giraffe eat? Pick a picture.",
+        "options": [
+          10,
+          8
+        ]
+      },
+      "story": {
+        "en": "Listen to how animals eat. Find the animal that stretches its neck.",
+        "pages": [
+          2,
+          4,
+          7,
+          10
+        ],
+        "options": [
+          4,
+          10
+        ],
+        "answer": 10
+      },
+      "find_out": {
+        "en": "Compare the flamingo and the pangolin. Who licks ants?",
+        "pages": [
+          2,
+          4
+        ],
+        "options": [
+          2,
+          4,
+          7
+        ],
+        "answer": 4
+      },
+      "really": {
+        "en": "Is it true? An earthworm does not have teeth.",
+        "pages": [
+          5
+        ],
+        "options": [
+          5,
+          6
+        ],
+        "answer": 5
+      },
+      "say_write": {
+        "en": "Say and write three sentences about how animals eat.",
+        "options": [
+          "A pangolin licks ants.",
+          "A flamingo eats upside down.",
+          "A giraffe eats high leaves."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "동물마다 먹는 방법이 다르다는 것을 견주어 보며 알아봐요.",
+      "questionsKo": [
+        "사람과 먹는 방법이 가장 다른 동물은 무엇일까?",
+        "입 모양이 다르면 먹는 음식도 달라질까?"
+      ],
+      "homeTryKo": "식탁에서 어른과 함께 숟가락, 젓가락, 손으로 먹는 음식을 쟁반 위에서 나누어 보고 왜 그 도구가 맞는지 말해 봐요.",
+      "materialsKo": "숟가락, 젓가락, 쟁반",
+      "findAtHomeKo": "집 안에서 동물 그림책이나 사진을 찾아 어떻게 먹는 동물인지 어른과 이야기해 봐요.",
+      "misconceptionKo": "모든 동물이 사람처럼 이로 씹어 먹는다고 생각하기 쉬워요 — 동물마다 먹는 방법이 달라요.",
+      "abilities": [
+        "compare",
+        "classify",
+        "observe"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-99fcd964",
+    "topicKey": "counting",
+    "island": 4,
+    "centerBook": {
+      "id": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+      "title": "Tlotlego’s Tea Party",
+      "source": "book_dash"
+    },
+    "loop": {
+      "kind": "why",
+      "question_en": "Why are there only four cups on the table?",
+      "options": [
+        3,
+        10,
+        11
+      ],
+      "evidence_page": 11,
+      "check": {
+        "method": "rechoose",
+        "answer": 11
+      },
+      "estimate_scored": false
+    },
+    "steps": {
+      "wonder": {
+        "en": "Five people come to tea. Why do we see only four cups? Pick a picture.",
+        "options": [
+          3,
+          11
+        ]
+      },
+      "story": {
+        "en": "Listen to the tea party. Find the page that shows only four cups.",
+        "pages": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          10,
+          11
+        ],
+        "options": [
+          3,
+          11
+        ],
+        "answer": 3
+      },
+      "find_out": {
+        "en": "Find where the fifth cup is.",
+        "pages": [
+          10,
+          11
+        ],
+        "options": [
+          3,
+          10,
+          11
+        ],
+        "answer": 11
+      },
+      "really": {
+        "en": "Is it true? There are five people at the tea party.",
+        "pages": [
+          1,
+          12
+        ],
+        "options": [
+          1,
+          12
+        ],
+        "answer": 1
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the tea party.",
+        "options": [
+          "Tlotlego counts five cups.",
+          "The table has four cups.",
+          "The fifth cup is under the table."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "수를 세어 보고 모자란 이유를 찾는 이야기로 개수와 까닭을 알아봐요.",
+      "questionsKo": [
+        "다섯 명이 마시려면 컵이 몇 개 필요할까?",
+        "빠진 컵은 어디에 있었을까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 식구 수를 세고, 그 수만큼 종이컵을 하나씩 나누어 놓아 개수가 맞는지 확인해 봐요.",
+      "materialsKo": "종이컵, 종이 접시",
+      "findAtHomeKo": "집 안에서 신발이나 숟가락이 식구 수만큼 있는지 세어 봐요.",
+      "misconceptionKo": "세는 중에 물건이 사라진다고 생각하기 쉬워요 — 개수는 그대로이고 빠진 것은 어딘가 있어요.",
+      "abilities": [
+        "count",
+        "infer",
+        "observe"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-ca06ef75",
+    "topicKey": "forest",
+    "island": 6,
+    "centerBook": {
+      "id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+      "title": "Jadav and The Tree-Place",
+      "source": "lets_read"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "What happens to empty sand when Jadav plants trees?",
+      "options": [
+        10,
+        2,
+        7
+      ],
+      "evidence_page": 7,
+      "check": {
+        "method": "order_scenes",
+        "answer": [
+          2,
+          7,
+          10
+        ]
+      },
+      "estimate_scored": false
+    },
+    "steps": {
+      "wonder": {
+        "en": "The sand is dry and empty. What will happen if Jadav plants trees? Pick a picture.",
+        "options": [
+          2,
+          7,
+          10
+        ]
+      },
+      "story": {
+        "en": "Listen to Jadav. Find the page where the snakes come to the shade.",
+        "pages": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          13
+        ],
+        "options": [
+          2,
+          13
+        ],
+        "answer": 13
+      },
+      "find_out": {
+        "en": "Put the pictures in order: empty sand, bamboo grows, a green forest.",
+        "pages": [
+          2,
+          7,
+          10
+        ],
+        "options": [
+          10,
+          2,
+          7
+        ],
+        "answer": [
+          2,
+          7,
+          10
+        ]
+      },
+      "really": {
+        "en": "Is it true? Shade and insects helped the sand become soil.",
+        "pages": [
+          7
+        ],
+        "options": [
+          7,
+          2
+        ],
+        "answer": 7
+      },
+      "say_write": {
+        "en": "Say and write three sentences about Jadav.",
+        "options": [
+          "The sand was dry and empty.",
+          "Jadav planted bamboo.",
+          "Now it is a green forest."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "빈 모래땅이 나무 덕분에 숲으로 바뀌는 순서를 따라가 봐요.",
+      "questionsKo": [
+        "나무가 없는 땅에는 어떤 동물이 살기 어려울까?",
+        "나무 그늘은 땅을 어떻게 바꿔 줄까?"
+      ],
+      "homeTryKo": "어른과 함께 길에서 떨어진 공원이나 화단에서 햇볕이 드는 마른 땅과 나무 그늘 아래 땅을 만져 보고 색과 촉촉한 정도를 견주어 봐요. 만진 뒤에는 손을 씻어요.",
+      "materialsKo": "종이, 크레용",
+      "findAtHomeKo": "어른과 함께 산책하며 나무 그늘 아래에서 볼 수 있는 곤충이나 새를 멀리서 찾아봐요.",
+      "misconceptionKo": "빈 땅은 저절로 그대로 있다고 생각하기 쉬워요 — 식물이 자라면 흙과 그곳에 사는 동물도 바뀌어요.",
+      "abilities": [
+        "sequence",
+        "observe",
+        "predict"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-dc6ec1fd",
+    "topicKey": "insects",
+    "island": 6,
+    "centerBook": {
+      "id": "dc6ec1fd-1cc1-4546-bc8c-10be2f9d56ed",
+      "title": "Big-Eyed Bee",
+      "source": "lets_read"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "What helps the bees find the way home in the dark?",
+      "options": [
+        18,
+        19,
+        20
+      ],
+      "evidence_page": 20,
+      "check": {
+        "method": "page_turn",
+        "answer": 20
+      },
+      "estimate_scored": false
+    },
+    "steps": {
+      "wonder": {
+        "en": "It is dark. What can help the bees go home? Pick a picture.",
+        "options": [
+          18,
+          19,
+          20
+        ]
+      },
+      "story": {
+        "en": "Listen to Sophy the bee. Find the page where the firefly helps her.",
+        "pages": [
+          1,
+          3,
+          10,
+          13,
+          15,
+          19,
+          20
+        ],
+        "options": [
+          10,
+          15
+        ],
+        "answer": 15
+      },
+      "find_out": {
+        "en": "Find the page where the fireflies light the way.",
+        "pages": [
+          18,
+          20
+        ],
+        "options": [
+          18,
+          19,
+          20
+        ],
+        "answer": 20
+      },
+      "really": {
+        "en": "Is it true? A spider web can trap a small insect.",
+        "pages": [
+          10
+        ],
+        "options": [
+          10,
+          3
+        ],
+        "answer": 10
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the bees.",
+        "options": [
+          "Sophy got stuck in a web.",
+          "A firefly helped Sophy.",
+          "The fireflies light the way home."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "작은 곤충들의 이야기를 보며 어두운 곳에서 빛이 길을 알려 준다는 것을 알아봐요.",
+      "questionsKo": [
+        "어두운 곳에서는 작은 빛이 왜 도움이 될까?",
+        "벌은 왜 무리 지어 함께 다닐까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 어두운 방을 안전하게 정리한 뒤 손전등으로 바닥의 길을 비춰 천천히 걸어 보고, 빛이 없을 때와 어떻게 다른지 말해 봐요.",
+      "materialsKo": "손전등, 쿠션",
+      "findAtHomeKo": "낮에 어른과 함께 꽃밭에서 곤충을 멀리서 관찰해요. 벌은 만지지 않아요.",
+      "misconceptionKo": "어두우면 아무것도 볼 수 없다고 생각하기 쉬워요 — 작은 빛 하나로도 길을 찾을 수 있어요.",
+      "abilities": [
+        "observe",
+        "infer",
+        "predict"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  }
+]

@@ -1,0 +1,1114 @@
+[
+  {
+    "version": 1,
+    "id": "stem-unit-30bb63a7",
+    "topicKey": "time",
+    "island": 6,
+    "centerBook": {
+      "id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+      "title": "Every Minute Counts",
+      "source": "storyweaver"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "Why is Adil late? Put the pages in order.",
+      "options": [
+        3,
+        4,
+        10
+      ],
+      "evidence_page": 10,
+      "check": {
+        "method": "order_scenes",
+        "answer": [
+          3,
+          4,
+          10
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "3쪽 아침 8시에 일어남 → 4쪽 준비·아침·걷기 1시간 → 10쪽 작은 시간이 더해져 1시간 15분"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Adil is late again. Where do his minutes go? Pick a picture.",
+        "options": [
+          4,
+          10,
+          7
+        ]
+      },
+      "story": {
+        "en": "Listen to Every Minute Counts in three parts. Pick the page that shows the answer.",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          9,
+          10
+        ],
+        "options": [
+          10,
+          2
+        ],
+        "answer": 10
+      },
+      "find_out": {
+        "en": "Put the pictures in order: Adil wakes up, one hour, one hour and fifteen minutes.",
+        "pages": [
+          3,
+          4,
+          10
+        ],
+        "options": [
+          10,
+          3,
+          4
+        ],
+        "answer": [
+          3,
+          4,
+          10
+        ]
+      },
+      "really": {
+        "en": "Is it true? Small minutes add up to a big time.",
+        "pages": [
+          9,
+          10
+        ],
+        "options": [
+          10,
+          4
+        ],
+        "answer": 10
+      },
+      "say_write": {
+        "en": "Say and write three sentences about Adil.",
+        "options": [
+          "Adil wakes up at eight.",
+          "He needs one hour to get to school.",
+          "Small minutes make him late."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "작은 시간도 모이면 큰 시간이 된다는 것을 이야기 속 아딜을 따라 알아봐요.",
+      "questionsKo": [
+        "아침에 준비하는 데 시간이 제일 오래 걸리는 일은 뭘까?",
+        "작은 시간이 여러 번 모이면 어떻게 될까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 타이머를 켜고 신발 신기, 가방 싸기, 물 마시기에 각각 몇 분 걸리는지 재어 종이에 적어 봐요.",
+      "materialsKo": "타이머나 시계, 종이, 연필",
+      "findAtHomeKo": "아침에 일어나서 학교 갈 때까지 하는 일을 순서대로 말하고, 어른과 함께 각 일에 걸리는 시간을 어림해 봐요.",
+      "misconceptionKo": "잠깐 하는 일은 시간이 안 든다고 생각하기 쉬워요 — 작은 시간도 더하면 꽤 커져요.",
+      "abilities": [
+        "measure",
+        "sequence",
+        "predict"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-1b061424",
+    "topicKey": "fruit",
+    "island": 4,
+    "centerBook": {
+      "id": "1b061424-e11b-4b1b-955c-c09efff60681",
+      "title": "Eat Fruit of All Colours!",
+      "source": "african_storybook"
+    },
+    "loop": {
+      "kind": "why",
+      "question_en": "Why is a pepper a fruit?",
+      "options": [
+        8,
+        2,
+        5
+      ],
+      "evidence_page": 8,
+      "check": {
+        "method": "rechoose",
+        "answer": 8
+      },
+      "estimate_scored": false,
+      "reason": "8쪽 열매는 꽃에서 자라고 씨가 있다 — 고추도 그래서 열매"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Fruits have many colours. Why is a pepper a fruit? Pick a picture.",
+        "options": [
+          5,
+          7,
+          8
+        ]
+      },
+      "story": {
+        "en": "Listen to Eat Fruit of All Colours! Pick the page with the pink fruit.",
+        "pages": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "options": [
+          5,
+          2
+        ],
+        "answer": 5
+      },
+      "find_out": {
+        "en": "Find the page that tells why a pepper is a fruit.",
+        "pages": [
+          7,
+          8
+        ],
+        "options": [
+          7,
+          8,
+          2
+        ],
+        "answer": 8
+      },
+      "really": {
+        "en": "Is it true? Fruits have seeds.",
+        "pages": [
+          6,
+          8
+        ],
+        "options": [
+          8,
+          2
+        ],
+        "answer": 8
+      },
+      "say_write": {
+        "en": "Say and write three sentences about fruit.",
+        "options": [
+          "Fruits grow from flowers.",
+          "Fruits have seeds.",
+          "I eat colours when I eat fruit."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "과일은 꽃에서 자라고 씨가 있다는 것과 과일마다 색이 다르다는 것을 알아봐요.",
+      "questionsKo": [
+        "이 과일은 무슨 색일까? 안에 씨가 있을까?",
+        "왜 고추도 과일이라고 할까?"
+      ],
+      "homeTryKo": "어른이 미리 씻어 잘라 준 과일 조각을 접시에 색깔별로 모아 놓고, 어른과 함께 씨가 있는 조각을 찾아봐요. 씨는 입에 넣지 않아요.",
+      "materialsKo": "접시, 어른이 잘라 준 과일 조각 몇 가지, 수건",
+      "findAtHomeKo": "집에 있는 과일을 색깔별로 나눠 말해 보고, 어른과 함께 이름과 색을 영어로 말해 봐요.",
+      "misconceptionKo": "씨가 있어도 채소라고 생각하기 쉬워요 — 꽃에서 자라고 씨가 있으면 열매예요.",
+      "abilities": [
+        "classify",
+        "observe"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-30ccd09b",
+    "topicKey": "rainbow",
+    "island": 4,
+    "centerBook": {
+      "id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+      "title": "Seven Colours in a Rainbow",
+      "source": "african_storybook"
+    },
+    "loop": {
+      "kind": "why",
+      "question_en": "Why do we say seven colours in a rainbow?",
+      "options": [
+        1,
+        15,
+        16
+      ],
+      "evidence_page": 1,
+      "check": {
+        "method": "rechoose",
+        "answer": 1
+      },
+      "estimate_scored": false,
+      "reason": "1쪽 무지개의 일곱 색을 하나씩 세어 보면 빨강부터 보라까지 일곱"
+    },
+    "steps": {
+      "wonder": {
+        "en": "A rainbow has many colours. How many? Pick a picture.",
+        "options": [
+          1,
+          2,
+          14
+        ]
+      },
+      "story": {
+        "en": "Listen to Seven Colours in a Rainbow. Pick the page with the last colour.",
+        "pages": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14
+        ],
+        "options": [
+          14,
+          2
+        ],
+        "answer": 14
+      },
+      "find_out": {
+        "en": "Put the colours in order: red, green, violet.",
+        "pages": [
+          2,
+          8,
+          14
+        ],
+        "options": [
+          14,
+          2,
+          8
+        ],
+        "answer": [
+          2,
+          8,
+          14
+        ]
+      },
+      "really": {
+        "en": "Is it true? A rainbow has seven colours.",
+        "pages": [
+          1,
+          16
+        ],
+        "options": [
+          1,
+          15
+        ],
+        "answer": 1
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the rainbow.",
+        "options": [
+          "A rainbow has seven colours.",
+          "Red is first.",
+          "Violet is last."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "무지개의 일곱 색과 그 순서를 알아봐요.",
+      "questionsKo": [
+        "무지개에서 제일 먼저 나오는 색은 뭘까?",
+        "일곱 색을 순서대로 말해 볼 수 있을까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 색연필 일곱 색을 순서대로 한 줄씩 그려 무지개를 만들어 봐요.",
+      "materialsKo": "색연필(빨주노초파남보), 종이",
+      "findAtHomeKo": "비 온 뒤 하늘에 무지개가 보이면 어른과 함께 창문 안쪽에서 색을 세어 봐요. 밖으로 나갈 때도 어른과 함께해요.",
+      "misconceptionKo": "무지개 색이 아무렇게나 섞여 있다고 생각하기 쉬워요 — 늘 같은 순서로 이어져 있어요.",
+      "abilities": [
+        "observe",
+        "sequence",
+        "count"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-5a487be3",
+    "topicKey": "addition",
+    "island": 4,
+    "centerBook": {
+      "id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+      "title": "How Many?",
+      "source": "storyweaver"
+    },
+    "loop": {
+      "kind": "why",
+      "question_en": "Why are there 5 fish?",
+      "options": [
+        5,
+        3,
+        7
+      ],
+      "evidence_page": 5,
+      "check": {
+        "method": "rechoose",
+        "answer": 5
+      },
+      "estimate_scored": false,
+      "reason": "4~5쪽 2마리에 3마리가 더 와서 2+3=5"
+    },
+    "steps": {
+      "wonder": {
+        "en": "2 fish are in the pool. 3 more fish come. How many fish? Pick a picture.",
+        "options": [
+          3,
+          5,
+          7
+        ]
+      },
+      "story": {
+        "en": "Listen to How Many? Pick the page with 5 fish.",
+        "pages": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "options": [
+          5,
+          7
+        ],
+        "answer": 5
+      },
+      "find_out": {
+        "en": "Put the pictures in order: snails, fish, pigs.",
+        "pages": [
+          3,
+          5,
+          7
+        ],
+        "options": [
+          7,
+          3,
+          5
+        ],
+        "answer": [
+          3,
+          5,
+          7
+        ]
+      },
+      "really": {
+        "en": "Is it true? 2 fish and 3 more fish make 5 fish.",
+        "pages": [
+          4,
+          5
+        ],
+        "options": [
+          5,
+          3
+        ],
+        "answer": 5
+      },
+      "say_write": {
+        "en": "Say and write three sentences about adding.",
+        "options": [
+          "Two fish and three fish make five fish.",
+          "Three pigs and four pigs make seven pigs.",
+          "I can add."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "물건이 더 오면 모두 몇 개가 되는지 더하기를 이야기로 알아봐요.",
+      "questionsKo": [
+        "2개에 3개가 더 오면 모두 몇 개일까?",
+        "어떻게 세면 틀리지 않을까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 큰 블록이나 양말 2개 옆에 3개를 더 놓고 모두 몇 개인지 하나씩 짚어 세어 봐요.",
+      "materialsKo": "큰 블록이나 양말 여러 개, 매트",
+      "findAtHomeKo": "집에서 같은 물건 두 묶음을 찾아 합쳐서 몇 개인지 세어 봐요.",
+      "misconceptionKo": "더하면 숫자가 그냥 커진다고만 생각하기 쉬워요 — 하나씩 세어도 같은 수가 나와요.",
+      "abilities": [
+        "count",
+        "compare"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-5da8a331",
+    "topicKey": "time clock",
+    "island": 5,
+    "centerBook": {
+      "id": "5da8a331-3d97-4230-a567-313aa257f382",
+      "title": "When Will Amma Be Back?",
+      "source": "storyweaver"
+    },
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Is 8 o'clock in the morning or at night?",
+      "options": [
+        "morning",
+        "night"
+      ],
+      "evidence_page": 3,
+      "check": {
+        "method": "table_place",
+        "answer": "morning"
+      },
+      "estimate_scored": false,
+      "reason": "3쪽 아침 8시 우유와 아침 — 낮과 밤을 견주어 표에 놓는다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Roja waits for Amma all day. What time is it now? Pick a picture.",
+        "options": [
+          3,
+          5,
+          8
+        ]
+      },
+      "story": {
+        "en": "Listen to When Will Amma Be Back? Pick the page with the morning.",
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "options": [
+          3,
+          8
+        ],
+        "answer": 3
+      },
+      "find_out": {
+        "en": "Put the pictures in order: morning, afternoon, night.",
+        "pages": [
+          3,
+          5,
+          8
+        ],
+        "options": [
+          8,
+          3,
+          5
+        ],
+        "answer": [
+          3,
+          5,
+          8
+        ]
+      },
+      "really": {
+        "en": "Is it true? Amma comes back at 9 o'clock at night.",
+        "pages": [
+          2,
+          13
+        ],
+        "options": [
+          13,
+          3
+        ],
+        "answer": 13
+      },
+      "say_write": {
+        "en": "Say and write three sentences about Roja's day.",
+        "options": [
+          "Roja eats breakfast in the morning.",
+          "She eats lunch in the afternoon.",
+          "Amma comes home at night."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "하루 중 아침, 낮, 밤을 시계 시각과 함께 견주어 알아봐요.",
+      "questionsKo": [
+        "아침 8시와 밤 9시는 어떻게 다를까?",
+        "어제 오후 3시에 뭘 했는지 기억나니?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 종이에 하루 세 칸(아침, 낮, 밤)을 그리고 어제 한 일을 그림으로 한 칸씩 채워 봐요.",
+      "materialsKo": "종이, 색연필",
+      "findAtHomeKo": "집 시계로 지금이 몇 시인지 읽고, 그 시각에 보통 하는 일을 말해 봐요.",
+      "misconceptionKo": "같은 숫자 시각이면 아침이든 밤이든 똑같다고 생각하기 쉬워요 — 하루에 같은 숫자가 두 번 와요.",
+      "abilities": [
+        "compare",
+        "sequence",
+        "classify"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-824b1201",
+    "topicKey": "water cycle",
+    "island": 5,
+    "centerBook": {
+      "id": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+      "title": "Tone’s Big Drop",
+      "source": "book_dash"
+    },
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Where does Tone start, in a cloud or on an umbrella?",
+      "options": [
+        "cloud",
+        "umbrella"
+      ],
+      "evidence_page": 1,
+      "check": {
+        "method": "table_place",
+        "answer": "cloud"
+      },
+      "estimate_scored": false,
+      "reason": "1쪽 톤은 구름 위 물방울에서 시작해 12쪽 우산에 떨어진다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Tone is a tiny drop in a cloud. Where will she go? Pick a picture.",
+        "options": [
+          1,
+          6,
+          12
+        ]
+      },
+      "story": {
+        "en": "Listen to Tone's Big Drop. Pick the page where Tone lands.",
+        "pages": [
+          1,
+          3,
+          5,
+          6,
+          7,
+          12
+        ],
+        "options": [
+          12,
+          1
+        ],
+        "answer": 12
+      },
+      "find_out": {
+        "en": "Put the pictures in order: cloud, wind, umbrella.",
+        "pages": [
+          1,
+          5,
+          12
+        ],
+        "options": [
+          12,
+          1,
+          5
+        ],
+        "answer": [
+          1,
+          5,
+          12
+        ]
+      },
+      "really": {
+        "en": "Is it true? Tone falls down from the cloud.",
+        "pages": [
+          6,
+          7
+        ],
+        "options": [
+          6,
+          4
+        ],
+        "answer": 6
+      },
+      "say_write": {
+        "en": "Say and write three sentences about Tone.",
+        "options": [
+          "Tone starts in a cloud.",
+          "The wind blows her down.",
+          "She lands on an umbrella."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "구름 속 작은 물방울이 바람에 밀려 아래로 떨어지는 이야기를 따라가며 비가 오는 모습을 알아봐요.",
+      "questionsKo": [
+        "빗방울은 어디에서 와서 어디로 갈까?",
+        "구름이 높이 있을 때와 땅에 닿았을 때는 뭐가 다를까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 투명한 컵에 찬물을 담고 컵 바깥에 작은 물방울이 맺히는지 지켜본 뒤 수건으로 닦아 봐요. 물은 마시지 않아요.",
+      "materialsKo": "투명한 컵, 찬물, 쟁반, 수건",
+      "findAtHomeKo": "비 오는 날 어른과 함께 창가에서 빗방울이 유리창을 타고 내려가는 것을 지켜봐요.",
+      "misconceptionKo": "빗방울이 하늘에서 새로 만들어진다고 생각하기 쉬워요 — 구름 속 아주 작은 물방울이 모여 떨어져요.",
+      "abilities": [
+        "observe",
+        "sequence"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-88e1b262",
+    "topicKey": "seed germination",
+    "island": 5,
+    "centerBook": {
+      "id": "88e1b262-12cf-439e-a051-f388be3c40d8",
+      "title": "Avani and the Pea Plant",
+      "source": "lets_read"
+    },
+    "loop": {
+      "kind": "compare_explain",
+      "question_en": "Is the pea in the mud a seed or a plant?",
+      "options": [
+        "seed",
+        "plant"
+      ],
+      "evidence_page": 6,
+      "check": {
+        "method": "table_place",
+        "answer": "seed"
+      },
+      "estimate_scored": false,
+      "reason": "6쪽 흙 속 완두는 아직 씨, 9쪽에서 식물이 된다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "A pea fell on the floor. What will it become? Pick a picture.",
+        "options": [
+          2,
+          6,
+          9
+        ]
+      },
+      "story": {
+        "en": "Listen to Avani and the Pea Plant. Pick the page with the pea plant.",
+        "pages": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "options": [
+          9,
+          2
+        ],
+        "answer": 9
+      },
+      "find_out": {
+        "en": "Put the pictures in order: the pea falls, the pea in the mud, the pea plant.",
+        "pages": [
+          2,
+          6,
+          9
+        ],
+        "options": [
+          9,
+          2,
+          6
+        ],
+        "answer": [
+          2,
+          6,
+          9
+        ]
+      },
+      "really": {
+        "en": "Is it true? The pea gets wet and grows in the rain.",
+        "pages": [
+          7
+        ],
+        "options": [
+          7,
+          2
+        ],
+        "answer": 7
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the pea.",
+        "options": [
+          "A pea fell on the floor.",
+          "The rain came and the pea grew.",
+          "Now it is a pea plant."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "씨가 흙 속에서 비를 만나 싹이 트고 자라 식물이 되는 과정을 알아봐요.",
+      "questionsKo": [
+        "씨앗이 자라려면 무엇이 필요할까?",
+        "씨앗과 식물은 어떻게 다를까?"
+      ],
+      "homeTryKo": "어른과 함께 작은 화분에 흙을 담고 어른이 골라 준 씨앗을 심어 창가에 둔 뒤, 하루 한 번 물을 한 숟가락만 주고 변화를 그림으로 그려요. 씨앗은 입에 넣지 않아요.",
+      "materialsKo": "작은 화분, 흙, 씨앗, 숟가락, 쟁반, 수건",
+      "findAtHomeKo": "어른과 함께 집 안 화분이나 채소에서 싹이나 씨가 있는 곳을 찾아봐요.",
+      "misconceptionKo": "씨앗은 땅에 떨어지기만 하면 바로 자란다고 생각하기 쉬워요 — 물과 따뜻함과 시간이 필요해요.",
+      "abilities": [
+        "observe",
+        "sequence",
+        "compare"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-9cd66f38",
+    "topicKey": "counting",
+    "island": 4,
+    "centerBook": {
+      "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+      "title": "Can We Count Our Cats?",
+      "source": "african_storybook"
+    },
+    "loop": {
+      "kind": "why",
+      "question_en": "Why does Mama say too many cats?",
+      "options": [
+        11,
+        2,
+        1
+      ],
+      "evidence_page": 11,
+      "check": {
+        "method": "rechoose",
+        "answer": 11
+      },
+      "estimate_scored": false,
+      "reason": "11쪽 고양이가 아홉 마리가 되어 엄마가 너무 많다고 말한다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Paul sees many cats. Why does Mama say too many? Pick a picture.",
+        "options": [
+          2,
+          9,
+          11
+        ]
+      },
+      "story": {
+        "en": "Listen to Can We Count Our Cats? Pick the page with the most cats.",
+        "pages": [
+          1,
+          2,
+          3,
+          9,
+          10,
+          11
+        ],
+        "options": [
+          11,
+          1
+        ],
+        "answer": 11
+      },
+      "find_out": {
+        "en": "Put the pictures in order: one cat, five cats, nine cats.",
+        "pages": [
+          2,
+          6,
+          11
+        ],
+        "options": [
+          11,
+          2,
+          6
+        ],
+        "answer": [
+          2,
+          6,
+          11
+        ]
+      },
+      "really": {
+        "en": "Is it true? Nine cats are more than eight cats.",
+        "pages": [
+          9,
+          11
+        ],
+        "options": [
+          11,
+          9
+        ],
+        "answer": 11
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the cats.",
+        "options": [
+          "I see one cat.",
+          "Then I see five cats.",
+          "Then I see nine cats."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "0부터 9까지 수를 세고 어느 쪽이 더 많은지 견주어 봐요.",
+      "questionsKo": [
+        "고양이가 다섯 마리일 때와 아홉 마리일 때 어느 쪽이 더 많을까?",
+        "하나도 없을 때는 숫자로 뭐라고 할까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 인형이나 양말을 1개부터 9개까지 차례로 늘려 놓으며 하나씩 짚어 세어 봐요.",
+      "materialsKo": "인형이나 양말 여러 개, 매트",
+      "findAtHomeKo": "집에서 같은 물건이 몇 개씩 있는지 세어 가장 많은 것과 적은 것을 말해 봐요.",
+      "misconceptionKo": "세다 보면 하나를 빼먹거나 두 번 세기 쉬워요 — 손으로 하나씩 짚으며 세면 정확해요.",
+      "abilities": [
+        "count",
+        "compare"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-b2c0bb07",
+    "topicKey": "water filter",
+    "island": 6,
+    "centerBook": {
+      "id": "b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2",
+      "title": "How to Solve a Problem like Himani",
+      "source": "storyweaver"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "What did the class do first, next, and last to get clean water?",
+      "options": [
+        3,
+        15,
+        16
+      ],
+      "evidence_page": 16,
+      "check": {
+        "method": "order_scenes",
+        "answer": [
+          3,
+          15,
+          16
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "3쪽 물 구하기 어려움 → 15쪽 문제를 찾고 의논해 정수기를 정함 → 16쪽 정수기를 만들어 맑은 물"
+    },
+    "steps": {
+      "wonder": {
+        "en": "Himani's school has no clean water. How can the class fix it? Pick a picture.",
+        "options": [
+          3,
+          15,
+          16
+        ]
+      },
+      "story": {
+        "en": "Listen to How to Solve a Problem like Himani. Pick the page where the class makes a filter.",
+        "pages": [
+          3,
+          6,
+          7,
+          10,
+          15,
+          16
+        ],
+        "options": [
+          16,
+          3
+        ],
+        "answer": 16
+      },
+      "find_out": {
+        "en": "Put the pictures in order: the problem, the plan, the filter.",
+        "pages": [
+          3,
+          15,
+          16
+        ],
+        "options": [
+          16,
+          3,
+          15
+        ],
+        "answer": [
+          3,
+          15,
+          16
+        ]
+      },
+      "really": {
+        "en": "Is it true? A cloth stops big bits but not all germs.",
+        "pages": [
+          15
+        ],
+        "options": [
+          15,
+          3
+        ],
+        "answer": 15
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the school.",
+        "options": [
+          "The school has no clean water.",
+          "The class makes a plan.",
+          "They make a water filter."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "문제를 찾고 의논해 해결해 보는 과정을 이야기에서 따라가며 물이 어떻게 맑아지는지 알아봐요.",
+      "questionsKo": [
+        "문제를 풀 때 제일 먼저 뭘 하면 좋을까?",
+        "천으로 거르면 모든 것이 걸러질까?"
+      ],
+      "homeTryKo": "집 안에서 어른과 함께 컵의 물에 흙을 한 숟가락 섞은 뒤, 다른 컵 위에 키친타월을 얹고 부어 걸러지는 모습을 봐요. 이 물은 마시지 않아요. 쟁반과 수건을 옆에 둬요.",
+      "materialsKo": "투명한 컵 2개, 키친타월, 흙 한 숟가락, 숟가락, 쟁반, 수건",
+      "findAtHomeKo": "어른과 함께 집에서 물이 깨끗한지 확인하는 방법을 이야기해 보고, 맑아 보여도 안전한지는 어른에게 물어봐요.",
+      "misconceptionKo": "맑아 보이면 마셔도 된다고 생각하기 쉬워요 — 눈에 안 보이는 작은 것은 천으로 걸러지지 않아요.",
+      "abilities": [
+        "infer",
+        "sequence",
+        "predict"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  },
+  {
+    "version": 1,
+    "id": "stem-unit-ee8c8337",
+    "topicKey": "steam",
+    "island": 6,
+    "centerBook": {
+      "id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+      "title": "Why Does A Poori Puff Up?",
+      "source": "gdl"
+    },
+    "loop": {
+      "kind": "investigate",
+      "question_en": "Why does a poori puff up? Put the pages in order.",
+      "options": [
+        8,
+        6,
+        7
+      ],
+      "evidence_page": 8,
+      "check": {
+        "method": "order_scenes",
+        "answer": [
+          6,
+          7,
+          8
+        ]
+      },
+      "estimate_scored": false,
+      "reason": "6쪽 글루텐 반죽 → 7쪽 뜨거운 기름에 넣음 → 8쪽 수증기가 반죽을 밀어 올려 부푼다"
+    },
+    "steps": {
+      "wonder": {
+        "en": "A poori puffs up in hot oil. What is inside? Pick a picture.",
+        "options": [
+          3,
+          8,
+          9
+        ]
+      },
+      "story": {
+        "en": "Listen to Why Does A Poori Puff Up? Pick the page that tells why it puffs.",
+        "pages": [
+          1,
+          3,
+          6,
+          7,
+          8,
+          9
+        ],
+        "options": [
+          8,
+          3
+        ],
+        "answer": 8
+      },
+      "find_out": {
+        "en": "Put the pictures in order: the dough, the hot oil, the steam.",
+        "pages": [
+          6,
+          7,
+          8
+        ],
+        "options": [
+          8,
+          6,
+          7
+        ],
+        "answer": [
+          6,
+          7,
+          8
+        ]
+      },
+      "really": {
+        "en": "Is it true? A puffed poori has steam inside, not air.",
+        "pages": [
+          8,
+          9
+        ],
+        "options": [
+          9,
+          3
+        ],
+        "answer": 9
+      },
+      "say_write": {
+        "en": "Say and write three sentences about the poori.",
+        "options": [
+          "The dough is stretchy.",
+          "The oil is hot.",
+          "The steam makes the poori puff."
+        ]
+      }
+    },
+    "parent": {
+      "learnKo": "물이 열을 받으면 수증기가 되어 반죽을 밀어 올려 부풀게 한다는 것을 이야기로 알아봐요.",
+      "questionsKo": [
+        "푸리(인도의 튀긴 빵)가 부풀 때 안에는 무엇이 들어 있을까?",
+        "반죽을 오래 치대면 어떻게 될까?"
+      ],
+      "homeTryKo": "열을 쓰지 않고 어른과 함께 밀가루 두 숟가락에 물 한 숟가락을 섞어 반죽을 만들고, 손으로 천천히 늘려 보며 끊기지 않고 늘어나는지 봐요. 밀가루 알레르기가 있으면 하지 않아요.",
+      "materialsKo": "밀가루, 물, 그릇, 숟가락, 쟁반, 수건",
+      "findAtHomeKo": "어른이 사 온 빵을 손으로 반으로 쪼개어 안에 빈 구멍이 있는지 살펴봐요.",
+      "misconceptionKo": "부푼 빵 안에는 공기만 들어 있다고 생각하기 쉬워요 — 푸리는 안의 물이 수증기가 되어 밀어 올려요.",
+      "abilities": [
+        "observe",
+        "infer",
+        "sequence"
+      ]
+    },
+    "status": "draft",
+    "producer": "ai:claude-subagent:stem-unit",
+    "reviews": [],
+    "contentRevision": 1
+  }
+]

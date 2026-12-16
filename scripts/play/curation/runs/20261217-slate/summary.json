@@ -1,0 +1,20 @@
+{
+ "books": 345,
+ "agree_kids": 25,
+ "agree_other": 0,
+ "disagree_or_hold": 320,
+ "loop": {
+  "none": 197,
+  "find_count": 93,
+  "sort_pattern": 33,
+  "why": 8,
+  "compare_order": 14
+ },
+ "stage": {
+  "1": 79,
+  "2": 97,
+  "3": 68,
+  "4": 28,
+  "null": 73
+ }
+}

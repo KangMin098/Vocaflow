@@ -1,0 +1,1038 @@
+[
+ {
+  "id": "004d08b1-6b07-418c-b040-5d1a9d3e473c",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "03cb7789-291d-4e62-864a-68e653d7d1ac",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [
+   5
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "03ddf053-e972-4518-a73f-9f164dbde336",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "08997361-f0ff-4379-abff-4be5d28953e7",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0943db90-c939-4fd7-9935-b9b4abaa9de5",
+  "verdict": "all",
+  "reasons": "사자의 사냥과 표범의 폭력성 언급이 있으나 관찰 위주의 자연 기록이라 일반 자료 수준.",
+  "flag_pages": [
+   8,
+   10
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0a36bf90-2883-4ed8-906a-98f0e36cab79",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0e408708-a6a2-4fe4-8adb-d3d2bbc6a5a7",
+  "verdict": "hold",
+  "reasons": "본문이 전부 비어 있어 내용을 판정할 수 없다.",
+  "flag_pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "1bf0e555-feb2-407b-b625-b9184e580fca",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "1ce5152a-ead4-4d06-8591-b5ca3be32842",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "1d3a80f9-86fa-40b9-9c3b-e12dbbdc42ec",
+  "verdict": "all",
+  "reasons": "독사 정보와 연간 사망자 수 언급이 있으나 안전 교육 목적의 아동 대상 논픽션.",
+  "flag_pages": [
+   11
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "2a531db8-c4d7-4f2c-81b5-efcfe58608eb",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "2ec1e781-a6be-458a-9615-25f330039358",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "3487bfc6-2afd-427e-a84e-3eec4d0cf887",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [
+   12,
+   13
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "3b459e9f-78f6-47ac-94fc-933ec2a8427f",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "3cecc35e-16fb-42bf-ad5f-b50a4a2e9e60",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "416602f2-dedd-45af-9269-b917f83817fc",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "45664c07-d4a6-4d91-af5b-be1ee4ffc621",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "4b200f47-8aa1-493a-af10-f2a8d793c79c",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "4cd652fa-d087-4bfa-9169-36f58ab38957",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "4d83e570-9438-44c7-8904-5c189bcea7cc",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "54aa8425-c9fc-41a5-aa49-e3389723522c",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "579fd9ec-0e4b-4121-8092-df0180caa841",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "5d893a79-698c-4b0e-abd2-fc7bd301c4c3",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "6069c13f-8217-4e71-9218-1710c2c9c229",
+  "verdict": "all",
+  "reasons": "동물의 착취·사냥에 대한 환경 메시지 위주로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "6158b723-82ae-464e-afd2-7ffbc479ea1d",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "6c2bc602-31d9-4cf3-b45d-7895dabd2ba8",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "6e6c6cad-6877-4570-9412-64458bfddba3",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "73f7a0c5-a99e-4792-ab4c-ed2eaac9c3a1",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "77ac1259-9c45-4cdc-a2cc-2c9ff2fcfb3d",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "785b82a2-93bc-46e1-8b26-158411b3c29a",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "78e1b240-246b-44f0-b461-3dce8708eac6",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "80bd46bd-8071-477f-b051-0295c1e1a014",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "81f89d13-c1cb-41e1-a392-8875b9d94950",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "87c3c351-dbc1-49b4-aa78-5ee0613bfcda",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "88e1b262-12cf-439e-a051-f388be3c40d8",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "8930eb45-b561-4949-8eef-d5e89f31137a",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "8bff431a-7376-4213-82af-94bba46c3020",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "8d3528ac-193a-455b-a9e5-ce759074d289",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "8fc3c188-0c24-479d-a560-c551c6aa93ca",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a0879b4f-810c-470f-ac7d-037d25b54206",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "a95a8569-cf54-4828-b4ad-d1297a36dd14",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ad41a3ae-05e5-4069-8d56-63500541b120",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "adac154e-ecad-4785-b932-da4571da49aa",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "b1ec858e-4816-4271-9d09-ff726b6f72ae",
+  "verdict": "all",
+  "reasons": "식인 도깨비가 사람을 삶아 먹으려는 장면이 있으나 용서와 보은의 민담 결말.",
+  "flag_pages": [
+   3,
+   8,
+   9
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "b1f9c641-444c-4a05-8f15-bb9b6e94693b",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2",
+  "verdict": "all",
+  "reasons": "술 취한 이웃의 폭력이 문제 목록에 한 줄 언급되나 문제 해결 학습 이야기.",
+  "flag_pages": [
+   13
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "b6ae1a1e-56a1-413f-989f-7c58a655a356",
+  "verdict": "all",
+  "reasons": "교사의 체벌과 아이의 학교 거부·괴롭힘이 나오지만 회복과 학습 동기를 다룬 이야기.",
+  "flag_pages": [
+   6,
+   8,
+   9,
+   13
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "b9ef7bdf-6fb9-4262-a104-174222254081",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "bda74984-362f-4b35-8606-b662f6de703f",
+  "verdict": "hold",
+  "reasons": "피 빠는 귀신·뼈·잘린 머리 등 괴담이 주된 분위기라 어린이 적합 여부를 사람이 판단해야 한다.",
+  "flag_pages": [
+   6,
+   7,
+   9
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "c30e21db-b9ee-4e45-935b-8cabd703118f",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "c69560be-3f08-453e-a744-0dbfe422e108",
+  "verdict": "teen",
+  "reasons": "아내의 부정을 의심해 죽이려 했다는 장면과 강도·살해 위협이 나와 어린이 대상으로는 부적합.",
+  "flag_pages": [
+   7,
+   10
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "c7bd71c5-a3a1-4308-864c-78d7b4825ffd",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "cdfd2b46-6ed5-4bbb-befc-017b99bee502",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "cfafc275-8cd3-4032-8f23-26cd21f31f59",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [
+   18
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "cfb98590-fca4-455b-9b44-6835ac25c706",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "d026c878-88b5-4215-9085-68fdd1982dcb",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "d11b9e75-0b2a-4382-a400-92f0a7634d54",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "d4637211-1f34-4978-a734-4f6c9faead69",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [
+   6,
+   7
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "dc6ec1fd-1cc1-4546-bc8c-10be2f9d56ed",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [
+   11,
+   13,
+   15,
+   16
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e4caa924-c01e-4acf-8111-b989d546b359",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e8d7609a-b683-4da4-a38e-a7ecea393683",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f690c5eb-95f8-4432-affc-53d2256a442d",
+  "verdict": "all",
+  "reasons": "계모의 학대와 두 아이가 강에 휩쓸려 사라지는 암시적 비극이 있으나 묘사는 절제됨.",
+  "flag_pages": [
+   7,
+   11
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "fc83a0f0-33db-482c-ae76-5f8da9beb2dd",
+  "verdict": "kids",
+  "reasons": "처음부터 어린이를 겨냥한 동화·학습 그림책으로 걸리는 내용이 없다.",
+  "flag_pages": [],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+  "verdict": "all",
+  "reasons": "코로나 봉쇄와 투병 언급이 있으나 이웃과 음식을 나누는 따뜻한 이야기.",
+  "flag_pages": [
+   1,
+   13
+  ],
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ }
+]
