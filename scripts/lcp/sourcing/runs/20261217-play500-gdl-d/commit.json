@@ -1,0 +1,53 @@
+{
+  "committed_at": "2026-12-16T15:48:33.105Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 5,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "nawawala si pluto|",
+      "title": "Nawawala si Pluto",
+      "source": "gdl",
+      "source_id": "nawawala-si-pluto",
+      "book_id": "6e4a4372-56a7-4f62-ab57-484d89e06254",
+      "state": "신규"
+    },
+    {
+      "key": "is this my home|",
+      "title": "Is This My Home?",
+      "source": "gdl",
+      "source_id": "is-this-my-home",
+      "book_id": "b0041690-5994-46aa-b46f-eff9bf36173b",
+      "state": "신규"
+    },
+    {
+      "key": "muttu and the big peanut|",
+      "title": "Muttu and the Big Peanut",
+      "source": "gdl",
+      "source_id": "muttu-and-the-big-peanut",
+      "book_id": "cc3ce532-5e4b-4739-aaa7-147a8647ac0b",
+      "state": "신규"
+    },
+    {
+      "key": "garden of medicines|",
+      "title": "Garden of Medicines",
+      "source": "gdl",
+      "source_id": "garden-of-medicines",
+      "book_id": "3bdb1eb4-4b4d-4bb1-9bc9-e20804970e7e",
+      "state": "신규"
+    },
+    {
+      "key": "devi and bonda|",
+      "title": "Devi and Bonda",
+      "source": "gdl",
+      "source_id": "devi-and-bonda",
+      "book_id": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+      "state": "신규"
+    }
+  ]
+}

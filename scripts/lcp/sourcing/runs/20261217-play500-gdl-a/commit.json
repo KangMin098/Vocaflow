@@ -1,0 +1,101 @@
+{
+  "committed_at": "2026-12-16T15:41:07.562Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 11,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "i am not afraid|",
+      "title": "I Am Not Afraid!",
+      "source": "gdl",
+      "source_id": "i-am-not-afraid",
+      "book_id": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+      "state": "신규"
+    },
+    {
+      "key": "peter s peanuts|",
+      "title": "Peter's Peanuts",
+      "source": "gdl",
+      "source_id": "peters-peanuts",
+      "book_id": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+      "state": "신규"
+    },
+    {
+      "key": "keeping clean|",
+      "title": "Keeping Clean",
+      "source": "gdl",
+      "source_id": "keeping-clean",
+      "book_id": "54a620df-93ad-4c2b-98cf-d27e5c389407",
+      "state": "신규"
+    },
+    {
+      "key": "leaves|",
+      "title": "Leaves",
+      "source": "gdl",
+      "source_id": "leaves",
+      "book_id": "bbb8d231-b95a-4bc0-9b22-d57edb48b14c",
+      "state": "신규"
+    },
+    {
+      "key": "we are all nepali|",
+      "title": "We Are All Nepali",
+      "source": "gdl",
+      "source_id": "we-are-all-nepali",
+      "book_id": "3cb06b50-ca61-47ae-9b84-f3f7a4a1ac8e",
+      "state": "신규"
+    },
+    {
+      "key": "coding is everywhere|",
+      "title": "Coding Is Everywhere",
+      "source": "gdl",
+      "source_id": "coding-is-everywhere",
+      "book_id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+      "state": "신규"
+    },
+    {
+      "key": "creatures of old|",
+      "title": "Creatures of Old",
+      "source": "gdl",
+      "source_id": "creatures-of-old",
+      "book_id": "e2a18ad0-fc00-459d-80b9-2ba62e69a5b7",
+      "state": "신규"
+    },
+    {
+      "key": "kakapo wants to fly|",
+      "title": "Kakapo Wants to Fly",
+      "source": "gdl",
+      "source_id": "kakapo-wants-to-fly",
+      "book_id": "3216423e-4671-416e-9c9b-d513f95f7787",
+      "state": "신규"
+    },
+    {
+      "key": "lost in the internet|",
+      "title": "Lost in the Internet",
+      "source": "gdl",
+      "source_id": "lost-in-the-internet",
+      "book_id": "6c3687fb-67cb-4760-99bf-0bb9bea36959",
+      "state": "신규"
+    },
+    {
+      "key": "journalist|",
+      "title": "The Journalist",
+      "source": "gdl",
+      "source_id": "the-journalist",
+      "book_id": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+      "state": "신규"
+    },
+    {
+      "key": "under the invisibility cloak|",
+      "title": "Under the Invisibility Cloak",
+      "source": "gdl",
+      "source_id": "under-the-invisibility-cloak",
+      "book_id": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+      "state": "신규"
+    }
+  ]
+}

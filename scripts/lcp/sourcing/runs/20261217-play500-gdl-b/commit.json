@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-16T15:46:59.845Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "sister sister why is the sky so blue|",
+      "title": "Sister! Sister! Why is the Sky So Blue?",
+      "source": "gdl",
+      "source_id": "sister-sister-why-is-the-sky-so-blue",
+      "book_id": "1a291673-8770-4f1b-9447-f68c167d83fd",
+      "state": "신규"
+    },
+    {
+      "key": "how hen got her cluck|",
+      "title": "How Hen Got Her Cluck",
+      "source": "gdl",
+      "source_id": "how-hen-got-her-cluck",
+      "book_id": "73115851-7307-4b76-9c04-0e69cc3fc740",
+      "state": "신규"
+    },
+    {
+      "key": "gul in space|",
+      "title": "Gul in Space",
+      "source": "gdl",
+      "source_id": "gul-in-space",
+      "book_id": "4b63c1a6-1e6a-438a-a2e7-0bcd64f3209d",
+      "state": "신규"
+    },
+    {
+      "key": "sister sister where does the sun go at night|",
+      "title": "Sister! Sister! Where Does the Sun Go at Night?",
+      "source": "gdl",
+      "source_id": "sister-sister-where-does-the-sun-go-at-night",
+      "book_id": "50e1932d-f34a-4347-a90e-1e455b791e43",
+      "state": "신규"
+    },
+    {
+      "key": "golden bird|",
+      "title": "The Golden Bird",
+      "source": "gdl",
+      "source_id": "the-golden-bird",
+      "book_id": "d74daf84-0582-4c06-917d-c2587ae6dd7e",
+      "state": "신규"
+    },
+    {
+      "key": "animal hide and seek|",
+      "title": "Animal Hide-and-Seek",
+      "source": "gdl",
+      "source_id": "animal-hide-and-seek",
+      "book_id": "86363cda-37a2-492b-9208-7e507513f2f9",
+      "state": "신규"
+    },
+    {
+      "key": "walk among trees|",
+      "title": "A Walk Among Trees",
+      "source": "gdl",
+      "source_id": "a-walk-among-trees",
+      "book_id": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+      "state": "신규"
+    },
+    {
+      "key": "quest to find the sun|",
+      "title": "A Quest to Find the Sun",
+      "source": "gdl",
+      "source_id": "a-quest-to-find-the-sun",
+      "book_id": "ede8f47e-fd2d-4f32-b8d3-535d7d93195f",
+      "state": "신규"
+    },
+    {
+      "key": "big eyed bee|",
+      "title": "Big-Eyed Bee",
+      "source": "gdl",
+      "source_id": "big-eyed-bee",
+      "book_id": "2e33da2d-0eda-48f5-a269-78acaf9ccf1e",
+      "state": "신규"
+    },
+    {
+      "key": "jealous cloud|",
+      "title": "The Jealous Cloud",
+      "source": "gdl",
+      "source_id": "the-jealous-cloud",
+      "book_id": "c7d630ec-9cf5-4af9-a41f-6ff717b782fb",
+      "state": "신규"
+    },
+    {
+      "key": "brave bird|",
+      "title": "Brave Bird",
+      "source": "gdl",
+      "source_id": "brave-bird",
+      "book_id": "ac8c82bb-acd6-49e1-b4ef-e0a0e1528829",
+      "state": "신규"
+    },
+    {
+      "key": "why won t it come loose|",
+      "title": "Why Won’t It Come Loose?",
+      "source": "gdl",
+      "source_id": "why-wont-it-come-loose",
+      "book_id": "e7009a1e-c07d-4387-acb1-b6202ec095a7",
+      "state": "신규"
+    },
+    {
+      "key": "sister where does the sun go at night|",
+      "title": "Sister Where Does the Sun Go at Night?",
+      "source": "gdl",
+      "source_id": "sister-where-does-the-sun-go-at-night",
+      "book_id": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+      "state": "신규"
+    },
+    {
+      "key": "counting on moru|",
+      "title": "Counting on Moru",
+      "source": "gdl",
+      "source_id": "counting-on-moru",
+      "book_id": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+      "state": "신규"
+    },
+    {
+      "key": "why hippos have no hair|",
+      "title": "Why Hippos Have No Hair",
+      "source": "gdl",
+      "source_id": "why-hippos-have-no-hair",
+      "book_id": "4a565cd9-9418-45c9-a483-d295bba3213d",
+      "state": "신규"
+    },
+    {
+      "key": "we are all animals|",
+      "title": "We Are All Animals",
+      "source": "gdl",
+      "source_id": "we-are-all-animals",
+      "book_id": "6d51abae-3339-4dfd-bd6e-e13ac12c2ce6",
+      "state": "신규"
+    },
+    {
+      "key": "count your chickens|",
+      "title": "Count your Chickens",
+      "source": "gdl",
+      "source_id": "count-your-chickens",
+      "book_id": "712215ce-ad0c-483a-af8c-02684686b117",
+      "state": "신규"
+    },
+    {
+      "key": "3 earth tales|",
+      "title": "3 Earth Tales",
+      "source": "gdl",
+      "source_id": "3-earth-tales",
+      "book_id": "d17a87f6-6b08-4fa1-8365-21d8a0bf1449",
+      "state": "신규"
+    },
+    {
+      "key": "how heavy is heavy|",
+      "title": "How Heavy is Heavy",
+      "source": "gdl",
+      "source_id": "how-heavy-is-heavy",
+      "book_id": "6aab24e8-62cb-4f61-b3a3-18fb8756d829",
+      "state": "신규"
+    },
+    {
+      "key": "white elephant|",
+      "title": "The White Elephant",
+      "source": "gdl",
+      "source_id": "the-white-elephant",
+      "book_id": "98dcde28-60e2-437c-8a17-5054d4add413",
+      "state": "신규"
+    }
+  ]
+}

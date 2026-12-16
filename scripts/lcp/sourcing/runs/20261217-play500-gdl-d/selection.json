@@ -1,0 +1,93 @@
+{
+  "picks": [
+    {
+      "key": "nawawala si pluto|",
+      "why": "[이야기 · GDL Level 3 → Play stage 3] 행성들이 사라진 명왕성을 찾아 나선다. 명왕성은 왜 태양계 가족에서 빠졌을까?(필리핀어 그림책) · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/nawawala-si-pluto/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "GDL 카탈로그 인기 신호 없음 — 인기 순위가 아닌 slate·STEM 우선 선정"
+      ]
+    },
+    {
+      "key": "is this my home|",
+      "why": "[이야기 · GDL Level 3 → Play stage 3] 멀리멀리 여행하며 자기 집을 찾는 소녀, 어디가 진짜 집일까? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/is-this-my-home/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "GDL 카탈로그 인기 신호 없음 — 인기 순위가 아닌 slate·STEM 우선 선정"
+      ]
+    },
+    {
+      "key": "muttu and the big peanut|",
+      "why": "[이야기 · GDL Level 3 → Play stage 3] 처음 먹이를 구하러 나선 무투, 커다란 땅콩을 옮길 수 있을까? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/muttu-and-the-big-peanut/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "GDL 카탈로그 인기 신호 없음 — 인기 순위가 아닌 slate·STEM 우선 선정"
+      ]
+    },
+    {
+      "key": "garden of medicines|",
+      "why": "[이야기 · GDL Level 3 → Play stage 3] 우리 텃밭의 채소들이 어떻게 몸을 튼튼하게 해 줄까? 초록 채소의 힘을 알아보자. · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/garden-of-medicines/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "GDL 카탈로그 인기 신호 없음 — 인기 순위가 아닌 slate·STEM 우선 선정"
+      ]
+    },
+    {
+      "key": "devi and bonda|",
+      "why": "[이야기 · GDL Level 3 → Play stage 3] 단짝은 꼭 닮아야 할까요? 데비와 본다는 서로 조금 달라요. · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/devi-and-bonda/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "GDL 카탈로그 인기 신호 없음 — 인기 순위가 아닌 slate·STEM 우선 선정"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "singing the truth|",
+      "title": "Singing the Truth: The Story of Miriam Makeba",
+      "reason": "대표 판본이 book_dash(다른 담당 소스) — GDL 판(primary=false)은 넣지 않는다"
+    },
+    {
+      "key": "gdl:level-1-2",
+      "title": "GDL Level 1–2 적격 행",
+      "reason": "조정자 지시 — slate 뒤에는 stage 3–4 만, 60권 상한"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "GDL 카탈로그에 인기 신호가 없어(popularity 0행) 점수가 동률 — 조정자 slate(GDL 미보유 12) 먼저, 이어 Level 3–4 STEM·정보 우선 이야기 순으로 60권 상한까지 묶음으로 나눴다."
+}
