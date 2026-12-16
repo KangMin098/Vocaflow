@@ -74,12 +74,8 @@ export default async function LandingPage() {
       <SiteHeader />
 
       <main className="flex-1">
-        {/* ── 커리큘럼 첫 장면(구간 설계 ⑥-4) — 지도 정지 장면 · 「나는 누구인가요」 다섯 카드 · 실측 숫자 띠.
-               기존 섹션은 그대로 아래에 남는다. ── */}
-        <LandingCurriculumIntro />
-
         {/* ── 히어로 — 왼쪽 정렬 · 64px 두 줄 · 세리프 부제 ── */}
-        <section className="home-reference mx-auto max-w-[1360px] px-4 pb-10 pt-6 lg:px-10 lg:pt-4">
+        <section className="home-reference mx-auto max-w-[1360px] px-4 pb-10 pt-6 lg:px-10 lg:pt-12">
           <div className="home-reference__hero">
           <div>
           <Link
@@ -124,6 +120,10 @@ export default async function LandingPage() {
             </ul>
           )}
         </section>
+
+        {/* ── 커리큘럼(구간 설계 ⑥-4) — 2026-12-16 사용자 결정(A)으로 히어로 바로 아래로. 첫 화면은 그림 + 주 행동 하나로 시작한다.
+               지도 정지 장면 · 「나는 누구인가요」 다섯 카드 · 실측 숫자 띠. ── */}
+        <LandingCurriculumIntro />
 
         {/* ── 폭 전체 삽화 + 겹치는 제품 액자(조작 가능한 증명) ── */}
         <section aria-label="직접 재 보기" className="relative">
