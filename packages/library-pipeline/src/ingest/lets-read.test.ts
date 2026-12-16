@@ -28,6 +28,33 @@ function assertAligned(raw: ReturnType<typeof letsReadRawBook>) {
 }
 
 describe("Let's Read", () => {
+  it('글 없는 그림책(stage 0) — 본문 글이 없고 그림 쪽이 2쪽 이상이면 그림 쪽만으로 적재한다', () => {
+    const b = book(MY_FISH)
+    for (const p of b.pages!) p.extractedLongContentValue = ''
+    const raw = letsReadRawBook(b, NOW)
+    expect(raw.wordless).toBe(true)
+    const paras = assertAligned(raw)
+    expect(paras.every((p) => p === ' ')).toBe(true)
+    expect(raw.illustrations).toHaveLength(paras.length)
+    expect(paras.length).toBeGreaterThanOrEqual(2)
+    expect(letsReadRawBook(book(MY_FISH), NOW).wordless).toBeUndefined()
+  })
+
+  it('글도 없고 그림 쪽도 2쪽 미만이면 계속 「본문 쪽 없음」으로 멈춘다', () => {
+    const b = book(MY_FISH)
+    b.pages = b.pages!.slice(0, 1).map((p) => ({ ...p, extractedLongContentValue: '' }))
+    expect(() => letsReadRawBook(b, NOW)).toThrow(/본문 쪽 없음/)
+    const noImg = book(MY_FISH)
+    for (const p of noImg.pages!) { p.extractedLongContentValue = ''; p.imageUrl = null }
+    expect(() => letsReadRawBook(noImg, NOW)).toThrow(/본문 쪽 없음/)
+  })
+
+  it('글 없는 그림책도 NC 라이선스는 거부한다', () => {
+    const b = book(KABUGWASON)
+    for (const p of b.pages!) p.extractedLongContentValue = ''
+    expect(() => letsReadRawBook(b, NOW)).toThrow(/CC BY·CC0 만/)
+  })
+
   it('쪽마다 한 문단 + 삽화 하나 — idx 가 문단 순서와 맞는다', () => {
     const raw = letsReadRawBook(book(MY_FISH), NOW)
     expect(raw.source).toBe('lets_read')

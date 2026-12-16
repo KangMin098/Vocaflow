@@ -84,6 +84,11 @@ export interface RawBook {
    * 키 하나로 보관(mergeAttributionMetadata). 화면은 apps/web/src/lib/library/book-attribution.ts 가 읽는다.
    */
   publication_attribution?: BookPublicationAttribution
+  /**
+   * 글 없는 그림책(stage 0) — 본문 글이 한 쪽도 없고 그림 쪽만 있다. 쪽마다 ' ' 자리표시 문단 + 삽화.
+   * 원천이 글 없는 그림 쪽을 2쪽 이상 줄 때만 ingester 가 켠다. 그 밖의 「본문 없음」은 계속 멈춘다.
+   */
+  wordless?: boolean
 }
 
 /** 책 끝·보호자 화면의 출처 표기. credit 은 CC BY 표기 문장, 나머지는 검색·검수용 구조 값. */

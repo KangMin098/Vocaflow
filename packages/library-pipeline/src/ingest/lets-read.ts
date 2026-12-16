@@ -99,6 +99,9 @@ const inTail = (i: number, n: number) => i >= n - Math.max(5, Math.ceil(n / 4))
 const BACK_MATTER =
   /^(?:Questions?\b|Discussion\b|Activit(?:y|ies)\b|Wonderful Words|Glossary|Let['’]s explore|About the (?:author|illustrator|story|book)|Book \d+\b.*\bLevel\b|Focus sounds|Notes? (?:to|for) )|This book was (?:developed|made|produced|created|published|written)|Creative Commons|licen[cs]ed under|released under|letsreadasia\.org/i
 
+/** 글 없는 그림책으로 받는 최소 그림 쪽 수. */
+export const MIN_WORDLESS_PAGES = 2
+
 const isBackCoverImage = (p: LetsReadPage) => /(?:^|\/)back\.(?:jpe?g|png|gif|webp)$/i.test(p.imageUrl ?? '') || /^back\./i.test(p.imageName ?? '')
 
 const httpUrl = (u: string | null | undefined) => (typeof u === 'string' && /^https?:\/\//.test(u.trim()) ? u.trim() : null)
@@ -135,12 +138,15 @@ export function letsReadRawBook(detail: LetsReadDetail, fetchedAt: Date): RawBoo
       isBackCoverImage(p) || BACK_MATTER.test(text) || (inTail(i, pages.length) && TAIL_BACK_MATTER.test(text))
     return { page: p, text, img: httpUrl(p.imageUrl), back }
   })
-  const start = rows.findIndex((r) => r.text && !r.back)
+  let start = rows.findIndex((r) => r.text && !r.back)
+  // 글 없는 그림책(stage 0): 본문 글이 한 쪽도 없을 때만 — 뒷부분이 아닌 그림 쪽이 2쪽 이상이면 그림 쪽만으로 적재한다.
+  const wordless = start < 0 && rows.filter((r) => r.img && !r.back && !r.text).length >= MIN_WORDLESS_PAGES
+  if (wordless) start = rows.findIndex((r) => r.img && !r.back)
   if (start < 0) throw new Error(`lets_read: 본문 쪽 없음 — ${id}`)
   const firstBack = rows.findIndex((r, i) => i > start && r.back)
   let end = firstBack < 0 ? rows.length : firstBack
   // 끝쪽의 설명 없는 빈 그림 쪽(판권·면지)은 뺀다 — 설명(alttext)이 있는 그림 쪽은 이야기 장면으로 남긴다.
-  while (end > start && !rows[end - 1]!.text && !rows[end - 1]!.page.alttext?.trim()) end--
+  if (!wordless) while (end > start && !rows[end - 1]!.text && !rows[end - 1]!.page.alttext?.trim()) end--
 
   const outside = [...rows.slice(0, start), ...rows.slice(end)].map((r) => r.text)
   const backText = [...outside, letsReadPageText(detail.notes)].join(' ')
@@ -214,6 +220,7 @@ export function letsReadRawBook(detail: LetsReadDetail, fetchedAt: Date): RawBoo
     attribution: credit,
     publication_attribution,
     ...(description ? { description } : {}),
+    ...(wordless ? { wordless: true } : {}),
   }
 }
 

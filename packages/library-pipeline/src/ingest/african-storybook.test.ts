@@ -173,4 +173,18 @@ describe('ingestFromAfricanStorybook', () => {
   it('숫자가 아닌 id 는 받기 전에 멈춘다', async () => {
     await expect(ingestFromAfricanStorybook('abc', { fetchHtml: async () => ndalo })).rejects.toThrow(/숫자 id/)
   })
+
+  it('글 없는 그림책(stage 0) — 글 쪽이 하나도 없고 그림 쪽이 2쪽 이상이면 그림 쪽만으로 적재한다', () => {
+    const blank = ndalo.replace(/(<div[^>]*class="[^"]*\bpage-text-story\b[^"]*"[^>]*>)[\s\S]*?(<\/div>)/gi, '$1$2')
+    const b = asbRawBook(blank, '20299', NOW)
+    expect(b.wordless).toBe(true)
+    expect(b.license).toBe('CC BY 4.0')
+    const paras = b.raw_content.split('\n\n')
+    expect(paras.every((p) => p === ' ')).toBe(true)
+    expect(b.illustrations!.length).toBeGreaterThanOrEqual(2)
+    expect(b.illustrations!.map((i) => i.idx)).toEqual(paras.map((_, i) => i))
+    expect(b.illustrations!.every((i) => i.alt === undefined)).toBe(true)
+    // 글 있는 책은 wordless 표시가 없다
+    expect(asbRawBook(ndalo, '20299', NOW).wordless).toBeUndefined()
+  })
 })

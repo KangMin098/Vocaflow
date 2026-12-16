@@ -252,7 +252,9 @@ export function asbRawBook(html: string, id: string, fetchedAt: Date): RawBook {
     paragraphs.push(text || ' ') // 그림만 있는 쪽 — idx 정합 유지
     if (img) illustrations.push({ idx, url: img, ...(text ? { alt: text } : {}) })
   }
-  if (paragraphs.every((p) => !p.trim())) throw new Error(`african_storybook: 본문 글이 있는 쪽이 없다 — ${id}`)
+  // 글 없는 그림책(stage 0): 글은 한 쪽도 없지만 그림 쪽이 2쪽 이상이면 그림 쪽만으로 적재한다. 그 밖엔 멈춘다.
+  const wordless = paragraphs.every((p) => !p.trim()) && illustrations.length >= 2
+  if (!wordless && paragraphs.every((p) => !p.trim())) throw new Error(`african_storybook: 본문 글이 있는 쪽이 없다 — ${id}`)
 
   const cover_image_url = cover ? imageOf(cover.html) ?? undefined : undefined
   const source_url = `${ASB_READBOOK_URL}?id=${encodeURIComponent(id)}`
@@ -303,6 +305,7 @@ export function asbRawBook(html: string, id: string, fetchedAt: Date): RawBook {
     ...(description ? { description } : {}),
     attribution: credit,
     publication_attribution,
+    ...(wordless ? { wordless: true } : {}),
   }
 }
 
