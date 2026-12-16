@@ -278,6 +278,15 @@ function stripTags(html: string): string {
 }
 
 /**
+ * 책 본문 URL. 2026-12-16 실측: 로그인 세션이 있으면 `?embed=true` 가 오히려 401 이고 붙이지 않아야 200 이다.
+ * 세션이 없을 때는 예전 길(`?embed=true`, 2026-09-24 실측)을 그대로 쓴다. 응답 모양은 같다.
+ */
+export function storyReadUrl(key: string, hasSession: boolean): string {
+  const base = `${API}/stories/${encodeURIComponent(key)}/read`
+  return hasSession ? base : `${base}?embed=true`
+}
+
+/**
  * StoryWeaver story 1권 ingest.
  * @param sourceId story id (예: '2') 또는 slug (예: '2-smile-please')
  */
@@ -285,8 +294,7 @@ export async function ingestFromStoryWeaver(sourceId: string): Promise<RawBook> 
   const key = sourceId.trim().replace(/^storyweaver:/, '')
   if (!key) throw new Error('StoryWeaver: empty source_id')
 
-  // `?embed=true` 필수 — 없으면 401(상류 로그인 게이팅, 기사 적재기 2026-09-24 실측과 같다). 응답 모양은 같다.
-  const url = `${API}/stories/${encodeURIComponent(key)}/read?embed=true`
+  const url = storyReadUrl(key, swCookie() !== null)
   const json = (await swFetchJson(url)) as SWRead
   const d = json?.data
   if (!d || !Array.isArray(d.pages) || d.pages.length === 0) {
