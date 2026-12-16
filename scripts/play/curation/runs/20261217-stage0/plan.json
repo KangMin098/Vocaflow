@@ -1,0 +1,1437 @@
+[
+ {
+  "id": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+  "title": "Josias goes shopping",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "7c663ee1-8754-41a1-8a19-8d8465e0ae88",
+  "age_band": null,
+  "stage": 0,
+  "tokens": 0,
+  "newWords": null,
+  "rule": {
+   "band": null,
+   "flags": [],
+   "reason": "쪽 글이 거의 없음 — 그림으로 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 0,
+    "wordCount": 0,
+    "newWords": null,
+    "pictureOnly": false,
+    "tokens": 0
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 이해되지 않는 글 없는 책"
+   },
+   "flags": [
+    "new_words_unknown"
+   ]
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 0,
+    "wordCount": 0
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+  "title": "Rain",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "55e5c351-7390-446c-8220-639e29328579",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 45,
+  "newWords": 2,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "frame:i enjoy playingx3"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 45,
+    "newWords": 2,
+    "pictureOnly": false,
+    "tokens": 45
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 45
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+  "title": "Turtle Dove",
+  "source": "lets_read",
+  "license": "CC BY 4.0",
+  "catalog_id": "34f8b011-4001-479c-93f1-a4fa14c4203a",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 46,
+  "newWords": 1,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "frame:but turtle dovex4"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 46,
+    "newWords": 1,
+    "pictureOnly": false,
+    "tokens": 46
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 46
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+  "title": "Water",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "bba921e0-f545-4e32-945b-63d84f243e3e",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 36,
+  "newWords": 1,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 36,
+    "newWords": 1,
+    "pictureOnly": false,
+    "tokens": 36
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 36
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "41147272-6773-4441-99dd-b742efded9d9",
+  "title": "Farm animals",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "50b4d501-bc46-4be5-8fce-7655bd570316",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 10,
+  "newWords": 1,
+  "rule": {
+   "band": null,
+   "flags": [],
+   "reason": "쪽 글이 거의 없음 — 그림으로 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 10,
+    "newWords": 1,
+    "pictureOnly": false,
+    "tokens": 10
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 10
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+  "title": "Everyone is Different",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "22341d52-8cb0-4bfe-abcb-237239d26dea",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 10,
+  "newWords": 0,
+  "rule": {
+   "band": null,
+   "flags": [],
+   "reason": "쪽 글이 거의 없음 — 그림으로 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "shape_same:1",
+    "size_order:2",
+    "compare_pages:2"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 10,
+    "newWords": 0,
+    "pictureOnly": false,
+    "tokens": 10
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 10
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+  "title": "What Are They Doing?",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "e50c0340-0b8a-4d36-821f-05d38bbf4535",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 18,
+  "newWords": 0,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 18,
+    "newWords": 0,
+    "pictureOnly": false,
+    "tokens": 18
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 18
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+  "title": "I love forests",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "dec40a0f-d6a3-40e4-b48f-31ac4d897a1d",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 60,
+  "newWords": 9,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "shape_same:2",
+    "size_order:2",
+    "compare_pages:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 60,
+    "newWords": 9,
+    "pictureOnly": false,
+    "tokens": 60
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 60
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+  "title": "What are you doing?",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "66bedffe-d903-4681-9144-f5c186e81efb",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 21,
+  "newWords": 0,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 21,
+    "newWords": 0,
+    "pictureOnly": false,
+    "tokens": 21
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 21
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+  "title": "Palm tree",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "671e41af-743e-46d6-8c7c-13d1bd3cd4bf",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 64,
+  "newWords": 6,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "why:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 64,
+    "newWords": 6,
+    "pictureOnly": false,
+    "tokens": 64
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 64
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+  "title": "The Rainbow",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "e81baf98-b566-44d5-b362-476f1e394d37",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 61,
+  "newWords": 2,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "frame:it could havex6"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 61,
+    "newWords": 2,
+    "pictureOnly": false,
+    "tokens": 61
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 61
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+  "title": "What type of teeth?",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "1b84efd1-1d5b-47de-91f2-4f0dcc8a2da3",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 51,
+  "newWords": 2,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "size_order:1",
+    "compare_pages:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 51,
+    "newWords": 2,
+    "pictureOnly": false,
+    "tokens": 51
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 51
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "9589104e-9e44-4bf8-b0ac-cb9da038b524",
+  "title": "Nothing must happen",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "0b035538-f96f-4924-8a33-6604110e7198",
+  "age_band": null,
+  "stage": 0,
+  "tokens": 0,
+  "newWords": null,
+  "rule": {
+   "band": null,
+   "flags": [],
+   "reason": "쪽 글이 거의 없음 — 그림으로 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 0,
+    "wordCount": 0,
+    "newWords": null,
+    "pictureOnly": false,
+    "tokens": 0
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 이해되지 않는 글 없는 책"
+   },
+   "flags": [
+    "new_words_unknown"
+   ]
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 0,
+    "wordCount": 0
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
+  "title": "My parents",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "316925aa-d42d-4de5-81b6-1a08740a6093",
+  "age_band": null,
+  "stage": 0,
+  "tokens": 0,
+  "newWords": null,
+  "rule": {
+   "band": null,
+   "flags": [],
+   "reason": "쪽 글이 거의 없음 — 그림으로 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 0,
+    "wordCount": 0,
+    "newWords": null,
+    "pictureOnly": false,
+    "tokens": 0
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 이해되지 않는 글 없는 책"
+   },
+   "flags": [
+    "new_words_unknown"
+   ]
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 0,
+    "wordCount": 0
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "b610a058-76d0-46f2-af07-064fd7e37a90",
+  "title": "One fruit, two fruits",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "8a8213ad-e0ef-4a9d-9d0d-2b4d94f9b784",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 72,
+  "newWords": 9,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:18",
+    "how_many:1",
+    "countable:18"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 72,
+    "newWords": 9,
+    "pictureOnly": false,
+    "tokens": 72
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 72
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "bafd3447-4b64-46a1-a924-13d8ff3049bc",
+  "title": "Fruits and Vegetables",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "e224977f-c576-4b4c-9b93-6346f061a90d",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 38,
+  "newWords": 14,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 38,
+    "newWords": 14,
+    "pictureOnly": false,
+    "tokens": 38
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   },
+   "flags": [
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 38
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+  "title": "I Am a Girl",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "3fe23437-7f3e-46c9-9457-862ac292367b",
+  "age_band": null,
+  "stage": 0,
+  "tokens": 0,
+  "newWords": null,
+  "rule": {
+   "band": null,
+   "flags": [],
+   "reason": "쪽 글이 거의 없음 — 그림으로 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 0,
+    "wordCount": 0,
+    "newWords": null,
+    "pictureOnly": false,
+    "tokens": 0
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 이해되지 않는 글 없는 책"
+   },
+   "flags": [
+    "new_words_unknown"
+   ]
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 0,
+    "wordCount": 0
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+  "title": "Small and Big",
+  "source": "lets_read",
+  "license": "CC BY 4.0",
+  "catalog_id": "23116d56-5144-4248-80cf-c0d1d5e9919f",
+  "age_band": null,
+  "stage": 2,
+  "tokens": 64,
+  "newWords": 2,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "compare_order",
+   "lowest_island": 3,
+   "signals": [
+    "size_order:18",
+    "compare_pages:8"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 2,
+    "wordCount": 99,
+    "newWords": 2,
+    "pictureOnly": false,
+    "tokens": 64
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+   }
+  },
+  "content_age": {
+   "value": "lower_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 2,
+    "wordCount": 99
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+  "title": "Our home",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "ddbc7207-d402-42be-a8b9-d2f61803a6ba",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 22,
+  "newWords": 3,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 22,
+    "newWords": 3,
+    "pictureOnly": false,
+    "tokens": 22
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 22
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+  "title": "Fire",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "e0fd8097-d5c2-4085-b91d-4dc062e77ff7",
+  "age_band": null,
+  "stage": 1,
+  "tokens": 21,
+  "newWords": 1,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "size_order:1",
+    "compare_pages:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 21,
+    "newWords": 1,
+    "pictureOnly": false,
+    "tokens": 21
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 21
+   },
+   "drafted_at": "2026-12-16T22:18:20.126Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ }
+]

@@ -1,0 +1,37 @@
+{
+  "utterance": "Play 500 stage-0(글 없는·낱말 표지) 그림책 보강 — STEM·자연·개념 우선 — 2026-12-17",
+  "kind": "picture_book",
+  "genres": [],
+  "originBranch": null,
+  "audience": "any",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "fit",
+  "count": 20,
+  "sources": [
+    "african_storybook",
+    "lets_read"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

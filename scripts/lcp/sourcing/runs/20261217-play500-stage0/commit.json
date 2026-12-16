@@ -1,0 +1,179 @@
+{
+  "committed_at": "2026-12-16T22:08:58.872Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 18,
+      "insertedIds": []
+    },
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 2,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "nothing must happen|t",
+      "title": "Nothing must happen",
+      "source": "african_storybook",
+      "source_id": "33742",
+      "book_id": "9589104e-9e44-4bf8-b0ac-cb9da038b524",
+      "state": "신규"
+    },
+    {
+      "key": "josias goes shopping|m",
+      "title": "Josias goes shopping",
+      "source": "african_storybook",
+      "source_id": "33739",
+      "book_id": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+      "state": "신규"
+    },
+    {
+      "key": "i am a girl|nafula",
+      "title": "I Am a Girl",
+      "source": "african_storybook",
+      "source_id": "10485",
+      "book_id": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+      "state": "신규"
+    },
+    {
+      "key": "my parents|m",
+      "title": "My parents",
+      "source": "african_storybook",
+      "source_id": "33741",
+      "book_id": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
+      "state": "신규"
+    },
+    {
+      "key": "farm animals|books",
+      "title": "Farm animals",
+      "source": "african_storybook",
+      "source_id": "22679",
+      "book_id": "41147272-6773-4441-99dd-b742efded9d9",
+      "state": "신규"
+    },
+    {
+      "key": "everyone is different|books",
+      "title": "Everyone is Different",
+      "source": "african_storybook",
+      "source_id": "33144",
+      "book_id": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+      "state": "신규"
+    },
+    {
+      "key": "what are they doing|books",
+      "title": "What Are They Doing?",
+      "source": "african_storybook",
+      "source_id": "33587",
+      "book_id": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+      "state": "신규"
+    },
+    {
+      "key": "fire|namugosa",
+      "title": "Fire",
+      "source": "african_storybook",
+      "source_id": "8565",
+      "book_id": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+      "state": "신규"
+    },
+    {
+      "key": "our home|kamiya",
+      "title": "Our home",
+      "source": "african_storybook",
+      "source_id": "48942",
+      "book_id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+      "state": "신규"
+    },
+    {
+      "key": "water|barasa",
+      "title": "Water",
+      "source": "african_storybook",
+      "source_id": "18966",
+      "book_id": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+      "state": "신규"
+    },
+    {
+      "key": "fruits and vegetables|books",
+      "title": "Fruits and Vegetables",
+      "source": "african_storybook",
+      "source_id": "32358",
+      "book_id": "bafd3447-4b64-46a1-a924-13d8ff3049bc",
+      "state": "신규"
+    },
+    {
+      "key": "rain|trok",
+      "title": "Rain",
+      "source": "african_storybook",
+      "source_id": "9828",
+      "book_id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+      "state": "신규"
+    },
+    {
+      "key": "turtle dove|cheh",
+      "title": "Turtle Dove",
+      "source": "lets_read",
+      "source_id": "e1cf6af5-fa71-464f-b979-04a7ae7e2aae",
+      "book_id": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+      "state": "신규"
+    },
+    {
+      "key": "what type of teeth|verbeek",
+      "title": "What type of teeth?",
+      "source": "african_storybook",
+      "source_id": "9653",
+      "book_id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+      "state": "신규"
+    },
+    {
+      "key": "small and big|cambodia",
+      "title": "Small and Big",
+      "source": "lets_read",
+      "source_id": "190a62f6-1cf6-492d-8751-696ce8818d36",
+      "book_id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+      "state": "신규"
+    },
+    {
+      "key": "one fruit two fruits|storybook",
+      "title": "One fruit, two fruits",
+      "source": "african_storybook",
+      "source_id": "32403",
+      "book_id": "b610a058-76d0-46f2-af07-064fd7e37a90",
+      "state": "신규"
+    },
+    {
+      "key": "rainbow|tsharane",
+      "title": "The Rainbow",
+      "source": "african_storybook",
+      "source_id": "10179",
+      "book_id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+      "state": "신규"
+    },
+    {
+      "key": "palm tree|ipoo",
+      "title": "Palm tree",
+      "source": "african_storybook",
+      "source_id": "13626",
+      "book_id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+      "state": "신규"
+    },
+    {
+      "key": "i love forests|kobusinge",
+      "title": "I love forests",
+      "source": "african_storybook",
+      "source_id": "16578",
+      "book_id": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+      "state": "신규"
+    },
+    {
+      "key": "what are you doing|orange",
+      "title": "What are you doing?",
+      "source": "african_storybook",
+      "source_id": "7292",
+      "book_id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+      "state": "신규"
+    }
+  ]
+}
