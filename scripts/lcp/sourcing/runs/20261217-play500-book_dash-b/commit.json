@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-16T15:37:06.503Z",
+  "seed": [
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "brave bora|",
+      "title": "Brave Bora",
+      "source": "book_dash",
+      "source_id": "brave-bora",
+      "book_id": "97e546ff-c82b-4da0-8bce-675718f87812",
+      "state": "신규"
+    },
+    {
+      "key": "circles|",
+      "title": "Circles",
+      "source": "book_dash",
+      "source_id": "circles",
+      "book_id": "50d06c38-8a96-44c3-9199-f9a828f0e548",
+      "state": "신규"
+    },
+    {
+      "key": "clever pig|",
+      "title": "Clever Pig",
+      "source": "book_dash",
+      "source_id": "clever-pig",
+      "book_id": "ba9c8f31-9939-45fb-b766-a6448f316163",
+      "state": "신규"
+    },
+    {
+      "key": "come back cat|",
+      "title": "Come back, cat!",
+      "source": "book_dash",
+      "source_id": "come-back-cat",
+      "book_id": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+      "state": "신규"
+    },
+    {
+      "key": "come stay with me|",
+      "title": "Come stay with me",
+      "source": "book_dash",
+      "source_id": "come-stay-with-me",
+      "book_id": "469c59e5-a452-4d51-ae6f-398794bade2b",
+      "state": "신규"
+    },
+    {
+      "key": "cottonwool doctor|",
+      "title": "The Cottonwool Doctor",
+      "source": "book_dash",
+      "source_id": "the-cottonwool-doctor",
+      "book_id": "fb67ff70-19c9-4a2b-900b-33c209ef2e12",
+      "state": "신규"
+    },
+    {
+      "key": "dance khuzwayo dance|",
+      "title": "Dance, Khuzwayo, dance!",
+      "source": "book_dash",
+      "source_id": "dance-khuzwayo-dance",
+      "book_id": "0ef16b81-746b-4b52-b9e8-34fee9114538",
+      "state": "신규"
+    },
+    {
+      "key": "dance mihlali|",
+      "title": "Dance, Mihlali!",
+      "source": "book_dash",
+      "source_id": "dance-mihlali",
+      "book_id": "5edb2f85-d159-4c82-8f39-ce2e61e00136",
+      "state": "신규"
+    },
+    {
+      "key": "dancer s tale|",
+      "title": "A Dancer’s Tale",
+      "source": "book_dash",
+      "source_id": "a-dancers-tale",
+      "book_id": "5d8c292f-2cdf-414c-acab-90716d09f4ce",
+      "state": "신규"
+    },
+    {
+      "key": "day out|",
+      "title": "A Day Out",
+      "source": "book_dash",
+      "source_id": "a-day-out",
+      "book_id": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+      "state": "신규"
+    },
+    {
+      "key": "dream pillow|",
+      "title": "The Dream Pillow",
+      "source": "book_dash",
+      "source_id": "the-dream-pillow",
+      "book_id": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+      "state": "신규"
+    },
+    {
+      "key": "feathered friends|",
+      "title": "Feathered Friends",
+      "source": "book_dash",
+      "source_id": "feathered-friends",
+      "book_id": "1cf94b85-9db1-4e5d-8a81-270657698e5b",
+      "state": "신규"
+    },
+    {
+      "key": "fish and a gift|",
+      "title": "A Fish and a Gift",
+      "source": "book_dash",
+      "source_id": "a-fish-and-a-gift",
+      "book_id": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+      "state": "신규"
+    },
+    {
+      "key": "fish and chicken s wedding|",
+      "title": "The fish and chicken’s wedding",
+      "source": "book_dash",
+      "source_id": "the-fish-and-chickens-wedding",
+      "book_id": "67fa7124-e200-4f1e-8c86-7f574a2cb124",
+      "state": "신규"
+    },
+    {
+      "key": "fish that couldn t swim|",
+      "title": "The fish that couldn’t swim",
+      "source": "book_dash",
+      "source_id": "the-fish-that-couldnt-swim",
+      "book_id": "1ce1b505-7d8e-47e7-a05a-802a4ff154a3",
+      "state": "신규"
+    },
+    {
+      "key": "foxy joxy plays a trick|",
+      "title": "Foxy Joxy Plays a Trick",
+      "source": "book_dash",
+      "source_id": "foxy-joxy-plays-a-trick",
+      "book_id": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+      "state": "신규"
+    },
+    {
+      "key": "ga mohana|",
+      "title": "Ga-Mohana – The Hill of Wonders",
+      "source": "book_dash",
+      "source_id": "ga-mohana-the-hill-of-wonders",
+      "book_id": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+      "state": "신규"
+    },
+    {
+      "key": "going places|",
+      "title": "Going Places",
+      "source": "book_dash",
+      "source_id": "going-places",
+      "book_id": "b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024",
+      "state": "신규"
+    },
+    {
+      "key": "graca s dream|",
+      "title": "Graca’s Dream",
+      "source": "book_dash",
+      "source_id": "gracas-dream",
+      "book_id": "c7685ea7-6764-482c-ba30-95dc6ce99c15",
+      "state": "신규"
+    },
+    {
+      "key": "grandpa farouk s garden|",
+      "title": "Grandpa Farouk’s Garden",
+      "source": "book_dash",
+      "source_id": "grandpa-farouks-garden",
+      "book_id": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+      "state": "신규"
+    }
+  ]
+}

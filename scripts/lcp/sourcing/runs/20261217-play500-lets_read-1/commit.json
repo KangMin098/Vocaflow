@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-16T15:39:16.407Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "i can dress myself|krone",
+      "title": "I Can Dress Myself!",
+      "source": "lets_read",
+      "source_id": "fa918224-5361-43ba-a036-42fee687fab6",
+      "book_id": "76d2bd7b-c064-4601-990c-827b716647a5",
+      "state": "신규"
+    },
+    {
+      "key": "my street|siddique",
+      "title": "My Street",
+      "source": "lets_read",
+      "source_id": "842ed883-318e-4e89-ba28-f57305e84f5c",
+      "book_id": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+      "state": "신규"
+    },
+    {
+      "key": "lost toy|beckbessinger",
+      "title": "Lost Toy",
+      "source": "lets_read",
+      "source_id": "b5acf17c-2140-44ca-aee8-8170679f4c00",
+      "book_id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+      "state": "신규"
+    },
+    {
+      "key": "my little garden|krone",
+      "title": "My Little Garden",
+      "source": "lets_read",
+      "source_id": "19fbaaa8-8263-4763-8ca1-58655dca0862",
+      "book_id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+      "state": "신규"
+    },
+    {
+      "key": "i like|nafula",
+      "title": "I Like",
+      "source": "lets_read",
+      "source_id": "aad7b0a1-bb09-45fc-a378-d509969c33f8",
+      "book_id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+      "state": "신규"
+    },
+    {
+      "key": "i like to read|machogo",
+      "title": "I Like to Read",
+      "source": "lets_read",
+      "source_id": "2046ae09-7cf1-406e-90e2-9de9cd7b8c6e",
+      "book_id": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+      "state": "신규"
+    },
+    {
+      "key": "little red string|srivastava",
+      "title": "The Little Red String",
+      "source": "lets_read",
+      "source_id": "2f10a4b0-3f14-4904-a316-c028a9d8899f",
+      "book_id": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+      "state": "신규"
+    },
+    {
+      "key": "birthday party|storyweaver",
+      "title": "The Birthday Party",
+      "source": "lets_read",
+      "source_id": "5282337e-952d-4c8e-9ce1-5f00cfbfb48b",
+      "book_id": "6fb266bc-10fe-427c-8eac-66d8802d97de",
+      "state": "신규"
+    },
+    {
+      "key": "abcd|ghosh",
+      "title": "ABCD - A Nature Alphabet Book",
+      "source": "lets_read",
+      "source_id": "122d6035-0d32-4899-8203-5866f29ed348",
+      "book_id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+      "state": "신규"
+    },
+    {
+      "key": "when mama is away|jackson",
+      "title": "When Mama is Away",
+      "source": "lets_read",
+      "source_id": "4ce4076e-6f3a-4528-88d8-dad94c5f2738",
+      "book_id": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+      "state": "신규"
+    },
+    {
+      "key": "tools for rice farming|khaminsou",
+      "title": "Tools for Rice Farming",
+      "source": "lets_read",
+      "source_id": "459277bb-07e9-435c-8df7-0515ca2f7ab4",
+      "book_id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+      "state": "신규"
+    },
+    {
+      "key": "trees|jackson",
+      "title": "Trees",
+      "source": "lets_read",
+      "source_id": "3bdbc0fe-43cf-44a4-9a0e-2785af001caa",
+      "book_id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+      "state": "신규"
+    },
+    {
+      "key": "transport|jackson",
+      "title": "Transport",
+      "source": "lets_read",
+      "source_id": "400289b9-0215-4b31-86ae-1d0f28dcc111",
+      "book_id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+      "state": "신규"
+    },
+    {
+      "key": "keeping clean|phengphavanh",
+      "title": "Keeping Clean",
+      "source": "lets_read",
+      "source_id": "ac0a8004-6955-406a-a8b3-bb7ee558f596",
+      "book_id": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+      "state": "신규"
+    },
+    {
+      "key": "safety|read",
+      "title": "Safety",
+      "source": "lets_read",
+      "source_id": "180821c2-420c-4cfd-a07c-bb3c2d0b68f3",
+      "book_id": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+      "state": "신규"
+    },
+    {
+      "key": "we are all nepali|anuradha",
+      "title": "We Are All Nepali",
+      "source": "lets_read",
+      "source_id": "27ba0bcb-51f2-48ea-84c9-b289bf25264f",
+      "book_id": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+      "state": "신규"
+    },
+    {
+      "key": "do and don t|hs",
+      "title": "Do and don't",
+      "source": "lets_read",
+      "source_id": "8d5cd5b8-3449-4f40-b6bc-c87a9d74b313",
+      "book_id": "6471807e-d008-4d99-85f2-37687f8c49a7",
+      "state": "신규"
+    },
+    {
+      "key": "i can see clearly|cambodia",
+      "title": "I Can See Clearly",
+      "source": "lets_read",
+      "source_id": "069f7745-6802-4f52-8851-14f5a811718b",
+      "book_id": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+      "state": "신규"
+    },
+    {
+      "key": "grandson wants to draw|cambodia",
+      "title": "Grandson Wants to Draw",
+      "source": "lets_read",
+      "source_id": "50baae94-4302-4da2-9879-83f3f5113515",
+      "book_id": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+      "state": "신규"
+    },
+    {
+      "key": "tiny seed|rijsdijk",
+      "title": "A Tiny Seed",
+      "source": "lets_read",
+      "source_id": "db780a75-5787-4a09-847f-cefd5c48ba90",
+      "book_id": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+      "state": "신규"
+    }
+  ]
+}

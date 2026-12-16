@@ -1,0 +1,133 @@
+{
+  "committed_at": "2026-12-16T15:18:15.419Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 15,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "aaloo maaloo kaaloo|krishna",
+      "title": "Aaloo-Maaloo-Kaaloo",
+      "source": "lets_read",
+      "source_id": "77f26cac-f5ce-4cca-812e-5c3279622d44",
+      "book_id": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+      "state": "신규"
+    },
+    {
+      "key": "adventure of the three mice|phongsila",
+      "title": "The Adventure of the Three Mice",
+      "source": "lets_read",
+      "source_id": "5335886e-1b8a-4b06-8e1d-5f1b970d89a1",
+      "book_id": "98856c27-de2a-4e66-8e05-c178d87ba375",
+      "state": "신규"
+    },
+    {
+      "key": "ali s little star|read",
+      "title": "Ali’s Little Star",
+      "source": "lets_read",
+      "source_id": "2dae7d26-9113-4a7d-a9e2-7101755eec57",
+      "book_id": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+      "state": "신규"
+    },
+    {
+      "key": "baci ceremony for grandma|panyavong",
+      "title": "Baci Ceremony for Grandma",
+      "source": "lets_read",
+      "source_id": "bc3634c4-cea0-4378-9a09-f1ddd39338e0",
+      "book_id": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+      "state": "신규"
+    },
+    {
+      "key": "bath time for chunnu and munnu|nilekani",
+      "title": "Bath Time for Chunnu and Munnu",
+      "source": "lets_read",
+      "source_id": "279a93c3-3f79-4904-a5c2-7b96f9a75f1e",
+      "book_id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+      "state": "신규"
+    },
+    {
+      "key": "bicycle race|sayasane",
+      "title": "Bicycle Race",
+      "source": "lets_read",
+      "source_id": "6b129b0e-d3ff-4350-858d-880cdaeabaf5",
+      "book_id": "01f46367-a8e3-4351-a171-cfa3546cda97",
+      "state": "신규"
+    },
+    {
+      "key": "biggest pumpkin|mwanza",
+      "title": "The Biggest Pumpkin",
+      "source": "lets_read",
+      "source_id": "42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5",
+      "book_id": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+      "state": "신규"
+    },
+    {
+      "key": "birthday chocolate|manzoor",
+      "title": "The Birthday Chocolate",
+      "source": "lets_read",
+      "source_id": "3002cadd-afde-4346-8ef4-a3f4b095a75e",
+      "book_id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+      "state": "신규"
+    },
+    {
+      "key": "bo s treasure|phuc",
+      "title": "Bo's Treasure",
+      "source": "lets_read",
+      "source_id": "d8769209-f2d9-4dd0-9749-1f0e790bb722",
+      "book_id": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+      "state": "신규"
+    },
+    {
+      "key": "bon and butter|trang",
+      "title": "Bon and Butter",
+      "source": "lets_read",
+      "source_id": "231a39a9-41b3-4e3b-a77b-5fcb15c1fa18",
+      "book_id": "7e992739-0bd6-4482-8e56-597f9b279442",
+      "state": "신규"
+    },
+    {
+      "key": "day and night|mavongsa",
+      "title": "Day and Night",
+      "source": "lets_read",
+      "source_id": "a11b1118-f463-43f6-b758-b07086af8aff",
+      "book_id": "0f7b5b0c-cf1c-42fc-b1bd-dd326b2eba59",
+      "state": "신규"
+    },
+    {
+      "key": "day the vegetables came to school|gowda",
+      "title": "The Day the Vegetables Came to School",
+      "source": "lets_read",
+      "source_id": "cf552701-55ef-49b7-a9ca-dddc7bf1a9ef",
+      "book_id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+      "state": "신규"
+    },
+    {
+      "key": "devi and bonda|leashaver",
+      "title": "Devi and Bonda",
+      "source": "lets_read",
+      "source_id": "b75daa98-657d-4167-925b-407abd8f88c9",
+      "book_id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+      "state": "신규"
+    },
+    {
+      "key": "dira and chaku|kimaro",
+      "title": "Dira and Chaku",
+      "source": "lets_read",
+      "source_id": "29b227e2-4b81-4f78-941f-e1bb216a6a40",
+      "book_id": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+      "state": "신규"
+    },
+    {
+      "key": "doctor|curro",
+      "title": "The Doctor",
+      "source": "lets_read",
+      "source_id": "1c9c6352-cdd1-494c-ad5d-4d18b5a376d4",
+      "book_id": "89e1a2e9-04a5-4a3d-8988-9ca971c906fd",
+      "state": "신규"
+    }
+  ]
+}

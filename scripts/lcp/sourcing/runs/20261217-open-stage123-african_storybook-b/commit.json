@@ -1,0 +1,133 @@
+{
+  "committed_at": "2026-12-16T15:17:22.730Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 15,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "animals compete|odondo",
+      "title": "Animals compete",
+      "source": "african_storybook",
+      "source_id": "46661",
+      "book_id": "54aa8425-c9fc-41a5-aa49-e3389723522c",
+      "state": "신규"
+    },
+    {
+      "key": "animals of uganda|parry",
+      "title": "Animals of Uganda",
+      "source": "african_storybook",
+      "source_id": "9988",
+      "book_id": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+      "state": "신규"
+    },
+    {
+      "key": "animals we saw|k",
+      "title": "Animals we saw",
+      "source": "african_storybook",
+      "source_id": "33720",
+      "book_id": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+      "state": "신규"
+    },
+    {
+      "key": "ape and crocodile|daba",
+      "title": "Ape and Crocodile",
+      "source": "african_storybook",
+      "source_id": "19147",
+      "book_id": "0a36bf90-2883-4ed8-906a-98f0e36cab79",
+      "state": "신규"
+    },
+    {
+      "key": "ariana wants to visit kenya|storybook",
+      "title": "Ariana wants to visit Kenya",
+      "source": "african_storybook",
+      "source_id": "34291",
+      "book_id": "6e6c6cad-6877-4570-9412-64458bfddba3",
+      "state": "신규"
+    },
+    {
+      "key": "aruta and the golden ring|godwin",
+      "title": "Aruta and the golden ring",
+      "source": "african_storybook",
+      "source_id": "47101",
+      "book_id": "004d08b1-6b07-418c-b040-5d1a9d3e473c",
+      "state": "신규"
+    },
+    {
+      "key": "azizi the doll|konjuro",
+      "title": "Azizi the doll",
+      "source": "african_storybook",
+      "source_id": "9748",
+      "book_id": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+      "state": "신규"
+    },
+    {
+      "key": "baby mosquito|boase",
+      "title": "Baby Mosquito",
+      "source": "african_storybook",
+      "source_id": "34542",
+      "book_id": "81f89d13-c1cb-41e1-a392-8875b9d94950",
+      "state": "신규"
+    },
+    {
+      "key": "bako goes hunting|habu",
+      "title": "Bako goes hunting",
+      "source": "african_storybook",
+      "source_id": "52540",
+      "book_id": "03ddf053-e972-4518-a73f-9f164dbde336",
+      "state": "신규"
+    },
+    {
+      "key": "beam s break from brushing|werna",
+      "title": "Beam\\'s break from brushing",
+      "source": "african_storybook",
+      "source_id": "35482",
+      "book_id": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+      "state": "신규"
+    },
+    {
+      "key": "big 5 safari|kilaghai",
+      "title": "Big 5 Safari",
+      "source": "african_storybook",
+      "source_id": "49412",
+      "book_id": "0943db90-c939-4fd7-9935-b9b4abaa9de5",
+      "state": "신규"
+    },
+    {
+      "key": "big city|korleteytene",
+      "title": "The Big City",
+      "source": "african_storybook",
+      "source_id": "50245",
+      "book_id": "8fc3c188-0c24-479d-a560-c551c6aa93ca",
+      "state": "신규"
+    },
+    {
+      "key": "big game|amoabil",
+      "title": "The Big Game: Friendship and Football",
+      "source": "african_storybook",
+      "source_id": "50056",
+      "book_id": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+      "state": "신규"
+    },
+    {
+      "key": "blacksmith s dilemma|folktale",
+      "title": "The blacksmith\\'s dilemma",
+      "source": "african_storybook",
+      "source_id": "1045",
+      "book_id": "b9ef7bdf-6fb9-4262-a104-174222254081",
+      "state": "신규"
+    },
+    {
+      "key": "bohlale s adventure|ambrosano",
+      "title": "Bohlale\\'s adventure",
+      "source": "african_storybook",
+      "source_id": "37033",
+      "book_id": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+      "state": "신규"
+    }
+  ]
+}

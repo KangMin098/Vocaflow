@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-16T14:57:52.615Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "a maize ing story|loc",
+      "title": "An A-maize-ing Story",
+      "source": "lets_read",
+      "source_id": "5c8e0d67-a418-4f91-ae45-c47ef18667a8",
+      "book_id": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+      "state": "신규"
+    },
+    {
+      "key": "about birds|jackson",
+      "title": "About Birds",
+      "source": "lets_read",
+      "source_id": "829a8341-2eb2-4d50-8b6f-bd079e089495",
+      "book_id": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+      "state": "신규"
+    },
+    {
+      "key": "adventures of mboza and her rooster|maria",
+      "title": "The Adventures of Mboza and her Rooster",
+      "source": "lets_read",
+      "source_id": "225460bc-50c0-4238-9e70-6d4426967449",
+      "book_id": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
+      "state": "신규"
+    },
+    {
+      "key": "all about nepal|khanal",
+      "title": "All About Nepal",
+      "source": "lets_read",
+      "source_id": "f48b1fb8-0b94-426e-b020-80db3be0a090",
+      "book_id": "b1f9c641-444c-4a05-8f15-bb9b6e94693b",
+      "state": "신규"
+    },
+    {
+      "key": "amazing adventure|kimanarun",
+      "title": "The Amazing Adventure",
+      "source": "lets_read",
+      "source_id": "f86c1504-8b53-4ca0-8cc8-ffa861e2986c",
+      "book_id": "cfafc275-8cd3-4032-8f23-26cd21f31f59",
+      "state": "신규"
+    },
+    {
+      "key": "amazing daisy|leonaingram",
+      "title": "Amazing Daisy",
+      "source": "lets_read",
+      "source_id": "de0bf701-982a-4b60-971d-30fe6ad82fd0",
+      "book_id": "785b82a2-93bc-46e1-8b26-158411b3c29a",
+      "state": "신규"
+    },
+    {
+      "key": "anaya s thumb|sharma",
+      "title": "Anaya's Thumb",
+      "source": "lets_read",
+      "source_id": "df645ad9-1a63-4675-b3f4-a6be2f5d4336",
+      "book_id": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+      "state": "신규"
+    },
+    {
+      "key": "animals meeting|gnawali",
+      "title": "The Animals Meeting",
+      "source": "lets_read",
+      "source_id": "6a297bbc-c87e-4643-84ee-494948787fcb",
+      "book_id": "6069c13f-8217-4e71-9218-1710c2c9c229",
+      "state": "신규"
+    },
+    {
+      "key": "archer|curro",
+      "title": "The Archer",
+      "source": "lets_read",
+      "source_id": "d871089e-c918-42f6-be7d-cb0579dfe96b",
+      "book_id": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+      "state": "신규"
+    },
+    {
+      "key": "avani and the pea plant|rao",
+      "title": "Avani and the Pea Plant",
+      "source": "lets_read",
+      "source_id": "3768919d-f491-49d7-bce5-3acbcdcb4b17",
+      "book_id": "88e1b262-12cf-439e-a051-f388be3c40d8",
+      "state": "신규"
+    },
+    {
+      "key": "baby giraffe and the sun|thuy",
+      "title": "Baby Giraffe and the Sun",
+      "source": "lets_read",
+      "source_id": "ce27f895-b20a-4fd2-b3e6-a9e725ba2da9",
+      "book_id": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+      "state": "신규"
+    },
+    {
+      "key": "best nest|warren",
+      "title": "The Best Nest",
+      "source": "lets_read",
+      "source_id": "e57a745a-5538-4161-bc31-2a2d7e5625c2",
+      "book_id": "1bf0e555-feb2-407b-b625-b9184e580fca",
+      "state": "신규"
+    },
+    {
+      "key": "bhabho the buffalo|sharma",
+      "title": "Bhabho the Buffalo",
+      "source": "lets_read",
+      "source_id": "bb4dd88d-233e-4f6b-8f9f-7b85cd0dacb1",
+      "book_id": "fc83a0f0-33db-482c-ae76-5f8da9beb2dd",
+      "state": "신규"
+    },
+    {
+      "key": "bheema the sleepyhead|kasturia",
+      "title": "Bheema, the Sleepyhead",
+      "source": "lets_read",
+      "source_id": "084ecbad-3ec0-4378-8bea-6831abfa8a33",
+      "book_id": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+      "state": "신규"
+    },
+    {
+      "key": "big eyed bee|tithseiha",
+      "title": "Big-Eyed Bee",
+      "source": "lets_read",
+      "source_id": "7152351f-6b84-4366-9b33-df12d95f3592",
+      "book_id": "dc6ec1fd-1cc1-4546-bc8c-10be2f9d56ed",
+      "state": "신규"
+    },
+    {
+      "key": "birthday present|kasju",
+      "title": "The Birthday Present",
+      "source": "lets_read",
+      "source_id": "42c330f2-0f0d-4d3d-b76b-8de696994863",
+      "book_id": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+      "state": "신규"
+    },
+    {
+      "key": "book for puchku|pal",
+      "title": "A Book for Puchku",
+      "source": "lets_read",
+      "source_id": "1f24c12b-4873-4aa1-b17c-d5495d268930",
+      "book_id": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+      "state": "신규"
+    },
+    {
+      "key": "city of stories|banerji",
+      "title": "City of Stories",
+      "source": "lets_read",
+      "source_id": "f15d6c7b-06ef-4991-80fa-5b13f0e07e76",
+      "book_id": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+      "state": "신규"
+    },
+    {
+      "key": "clever rabbit|simba",
+      "title": "Clever Rabbit",
+      "source": "lets_read",
+      "source_id": "d4ff5216-c992-4e8f-97d2-dd2c6cbb382c",
+      "book_id": "3487bfc6-2afd-427e-a84e-3eec4d0cf887",
+      "state": "신규"
+    },
+    {
+      "key": "counting on moru|banerji",
+      "title": "Counting on Moru",
+      "source": "lets_read",
+      "source_id": "328dfb1a-c95c-4a60-88c4-96dcb61d8ca3",
+      "book_id": "b6ae1a1e-56a1-413f-989f-7c58a655a356",
+      "state": "신규"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "utterance": "Play 인기 그림책 500 큐레이션(난이도·유형) — book_dash 인기순 영어 CC BY 20권 — 2026-12-17",
+  "kind": "picture_book", "genres": [], "originBranch": null, "audience": "any",
+  "level": {"vLevelMin": null, "vLevelMax": null}, "length": {"minWords": null, "maxWords": null},
+  "rank": "popularity", "count": 20, "sources": ["book_dash"],
+  "rights": {"market": ["KR","US"], "commercial": true, "derivatives": true, "allowShareAlike": true, "allowKrOnly": true},
+  "exclude": {"alreadyInLibrary": true, "authors": [], "titles": []}, "after": "enqueue"
+}

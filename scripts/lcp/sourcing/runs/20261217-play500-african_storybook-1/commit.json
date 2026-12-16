@@ -1,0 +1,117 @@
+{
+  "committed_at": "2026-12-16T15:39:36.805Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 13,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "baby who cried|nafula",
+      "title": "Baby who cried",
+      "source": "african_storybook",
+      "source_id": "10529",
+      "book_id": "398d3c9a-3ee8-4d0d-85af-5735b761512e",
+      "state": "신규"
+    },
+    {
+      "key": "day with my doll|orange",
+      "title": "Day with my doll",
+      "source": "african_storybook",
+      "source_id": "10428",
+      "book_id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+      "state": "신규"
+    },
+    {
+      "key": "i know colours|orange",
+      "title": "I know colours",
+      "source": "african_storybook",
+      "source_id": "10473",
+      "book_id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+      "state": "신규"
+    },
+    {
+      "key": "i like|odondi",
+      "title": "I like",
+      "source": "african_storybook",
+      "source_id": "10430",
+      "book_id": "7011bac6-5e8e-4c22-914b-707a8174a3b9",
+      "state": "신규"
+    },
+    {
+      "key": "what do you see|orange",
+      "title": "What do you see?",
+      "source": "african_storybook",
+      "source_id": "10427",
+      "book_id": "05865f46-5005-4b9f-bac0-d21c9779fcc7",
+      "state": "신규"
+    },
+    {
+      "key": "granddad is sick|books",
+      "title": "Granddad is Sick",
+      "source": "african_storybook",
+      "source_id": "35249",
+      "book_id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+      "state": "신규"
+    },
+    {
+      "key": "maggy and doris the cat|karia",
+      "title": "Maggy and Doris the Cat",
+      "source": "african_storybook",
+      "source_id": "13979",
+      "book_id": "88fc47ae-f153-421b-a823-87ddef9b3117",
+      "state": "신규"
+    },
+    {
+      "key": "senses|kamiya",
+      "title": "Senses",
+      "source": "african_storybook",
+      "source_id": "48914",
+      "book_id": "631d996a-2584-4b27-ab8a-3d721da35368",
+      "state": "신규"
+    },
+    {
+      "key": "this is mara s family|storybook",
+      "title": "This is Mara\\'s family",
+      "source": "african_storybook",
+      "source_id": "32409",
+      "book_id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+      "state": "신규"
+    },
+    {
+      "key": "drum|ogot",
+      "title": "Drum",
+      "source": "african_storybook",
+      "source_id": "22191",
+      "book_id": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+      "state": "신규"
+    },
+    {
+      "key": "elders|modesto",
+      "title": "Elders",
+      "source": "african_storybook",
+      "source_id": "13934",
+      "book_id": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
+      "state": "신규"
+    },
+    {
+      "key": "how to help someone in water|verster",
+      "title": "How to help someone in water",
+      "source": "african_storybook",
+      "source_id": "34548",
+      "book_id": "7f38a7db-b3d9-495c-bd5c-e3490b52d908",
+      "state": "신규"
+    },
+    {
+      "key": "why are flamingos pink|storybook",
+      "title": "Why are flamingos pink?",
+      "source": "african_storybook",
+      "source_id": "36036",
+      "book_id": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+      "state": "신규"
+    }
+  ]
+}

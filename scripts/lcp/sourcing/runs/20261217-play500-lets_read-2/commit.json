@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-16T15:39:24.448Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "village leader|curro",
+      "title": "The Village Leader",
+      "source": "lets_read",
+      "source_id": "ab814435-0828-48f8-b331-4f6f88e4eab4",
+      "book_id": "1effbe88-337f-4151-ac5c-614c31ad0968",
+      "state": "신규"
+    },
+    {
+      "key": "what if|nair",
+      "title": "What If?",
+      "source": "lets_read",
+      "source_id": "4edb56ac-3c0f-4456-b42d-f70eb7d396cb",
+      "book_id": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+      "state": "신규"
+    },
+    {
+      "key": "satya watch out|vijayan",
+      "title": "Satya, Watch Out!",
+      "source": "lets_read",
+      "source_id": "1de64e60-1553-44a0-b460-2389ac4eb3c1",
+      "book_id": "863d9314-232a-4915-b9ce-b845bfc83eba",
+      "state": "신규"
+    },
+    {
+      "key": "how heavy is heavy|sinha",
+      "title": "How Heavy is Heavy",
+      "source": "lets_read",
+      "source_id": "9338072e-661b-4327-a69d-c456b4940ae1",
+      "book_id": "6e008663-b074-453e-ab01-475ec2012b84",
+      "state": "신규"
+    },
+    {
+      "key": "tara finds her stars|malakumar",
+      "title": "Tara Finds Her Stars",
+      "source": "lets_read",
+      "source_id": "0b803965-3564-4d07-9dfe-5af5bdc58670",
+      "book_id": "d46b3d1c-9ca8-4007-926b-f2e47d10ca3d",
+      "state": "신규"
+    },
+    {
+      "key": "prach and sathae|sarith",
+      "title": "Prach and Sathae",
+      "source": "lets_read",
+      "source_id": "49ae1a04-2c25-447f-8de9-ccef7a5b9f8a",
+      "book_id": "5ee9e949-a241-43e0-afb9-acc2ad9ace03",
+      "state": "신규"
+    },
+    {
+      "key": "how do airplanes fly|sarawagi",
+      "title": "How do Airplanes Fly?",
+      "source": "lets_read",
+      "source_id": "986d4159-3e06-409d-b987-7663bc97f1ef",
+      "book_id": "d618616f-429a-4f55-8dea-3a00b0cdd3e1",
+      "state": "신규"
+    },
+    {
+      "key": "how ant saved dove|wiehandejager",
+      "title": "How Ant Saved Dove",
+      "source": "lets_read",
+      "source_id": "eea95c19-7613-41d5-9871-5ee35e43fbd2",
+      "book_id": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+      "state": "신규"
+    },
+    {
+      "key": "message in the sand|aserappa",
+      "title": "Message in the Sand",
+      "source": "lets_read",
+      "source_id": "b5e4cff4-7cf5-477f-ba74-3fc57b272cc4",
+      "book_id": "b11f28f9-baa9-4312-84bd-c652bd979eeb",
+      "state": "신규"
+    },
+    {
+      "key": "moon and the cap|nilekani",
+      "title": "The Moon and the Cap",
+      "source": "lets_read",
+      "source_id": "2356ddb9-4072-4207-82e2-7faa3c0009da",
+      "book_id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+      "state": "신규"
+    },
+    {
+      "key": "storybook princess|kunthearo",
+      "title": "The Storybook Princess",
+      "source": "lets_read",
+      "source_id": "a9c25ead-57b1-40bb-a994-e86a97df456a",
+      "book_id": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+      "state": "신규"
+    },
+    {
+      "key": "tree|rane",
+      "title": "The Tree",
+      "source": "lets_read",
+      "source_id": "8eca608c-0ace-4f4e-9980-a574f6e7719e",
+      "book_id": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+      "state": "신규"
+    },
+    {
+      "key": "may searches for the sea|nhat",
+      "title": "May Searches for the Sea",
+      "source": "lets_read",
+      "source_id": "760381a9-9811-4d14-935a-16d76f79de68",
+      "book_id": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+      "state": "신규"
+    },
+    {
+      "key": "what does the firefly have|rumpa",
+      "title": "What Does The Firefly Have?",
+      "source": "lets_read",
+      "source_id": "a20ccabf-f6d0-4e7f-bbfb-0d441c9b5996",
+      "book_id": "97722ec6-3c7f-41b3-a5d8-11c6d2e54c92",
+      "state": "신규"
+    },
+    {
+      "key": "we are all animals|meeratendolkar",
+      "title": "We Are All Animals",
+      "source": "lets_read",
+      "source_id": "c2596cf9-dda9-4531-8ec6-c6706e9ff5b5",
+      "book_id": "9c2a5650-e605-45dc-bf2a-ca84b0d17732",
+      "state": "신규"
+    },
+    {
+      "key": "sniffles|chakraborty",
+      "title": "Sniffles",
+      "source": "lets_read",
+      "source_id": "7b491bb0-45ab-4aae-b709-6ffd5e3bbd0f",
+      "book_id": "ada23d92-0008-4d36-817d-d9b263a6dc96",
+      "state": "신규"
+    },
+    {
+      "key": "why do bees buzz|deshmukh",
+      "title": "Why Do Bees Buzz?",
+      "source": "lets_read",
+      "source_id": "e171c8c0-970d-4486-9036-9c926026100f",
+      "book_id": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+      "state": "신규"
+    },
+    {
+      "key": "humanitarian|curro",
+      "title": "The Humanitarian",
+      "source": "lets_read",
+      "source_id": "8b632cfb-5ab7-4aec-b9b3-9259002475ee",
+      "book_id": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+      "state": "신규"
+    },
+    {
+      "key": "creatures of old|prasad",
+      "title": "Creatures of Old",
+      "source": "lets_read",
+      "source_id": "b5f27263-441a-457f-9ec8-334d45c9e6b0",
+      "book_id": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+      "state": "신규"
+    },
+    {
+      "key": "queen|curro",
+      "title": "The Queen",
+      "source": "lets_read",
+      "source_id": "c008e01f-4f7b-4598-b7b6-a9d115440168",
+      "book_id": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+      "state": "신규"
+    }
+  ]
+}

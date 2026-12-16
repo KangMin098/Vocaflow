@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-16T15:35:39.861Z",
+  "seed": [
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "aaaaahhh mmawe|",
+      "title": "AAAAAHHH!!!! Mmawe!",
+      "source": "book_dash",
+      "source_id": "aaaaahhh-mmawe",
+      "book_id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+      "state": "신규"
+    },
+    {
+      "key": "alex s super medicine|",
+      "title": "Alex’s Super Medicine",
+      "source": "book_dash",
+      "source_id": "alexs-super-medicine",
+      "book_id": "257ee571-37ca-4fe7-8a66-0fa9e0901e15",
+      "state": "신규"
+    },
+    {
+      "key": "amahle wants to help|",
+      "title": "Amahle wants to help!",
+      "source": "book_dash",
+      "source_id": "amahle-wants-to-help",
+      "book_id": "f5d27c64-3be8-4b19-8c6e-5c22f5461728",
+      "state": "신규"
+    },
+    {
+      "key": "amazing daisy|",
+      "title": "Amazing Daisy!",
+      "source": "book_dash",
+      "source_id": "amazing-daisy",
+      "book_id": "c528362f-d6e7-4fd8-8a2e-a54b274b5a42",
+      "state": "신규"
+    },
+    {
+      "key": "and also|",
+      "title": "And Also!",
+      "source": "book_dash",
+      "source_id": "and-also",
+      "book_id": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+      "state": "신규"
+    },
+    {
+      "key": "ann nem oh nee finds adventure|",
+      "title": "Ann-Nem-Oh-Nee finds Adventure",
+      "source": "book_dash",
+      "source_id": "ann-nem-oh-nee-finds-adventure",
+      "book_id": "3778cc04-957e-4514-a562-091e1571ca13",
+      "state": "신규"
+    },
+    {
+      "key": "baby book|",
+      "title": "The Baby Book",
+      "source": "book_dash",
+      "source_id": "the-baby-book",
+      "book_id": "82a84042-1839-456e-b7cd-1c21f38b4536",
+      "state": "신규"
+    },
+    {
+      "key": "baby s first family photo|",
+      "title": "Baby’s First Family Photo",
+      "source": "book_dash",
+      "source_id": "babys-first-family-photo",
+      "book_id": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+      "state": "신규"
+    },
+    {
+      "key": "baby talk|",
+      "title": "Baby Talk",
+      "source": "book_dash",
+      "source_id": "baby-talk",
+      "book_id": "e94651f3-ed43-46c3-a581-8acded2a547c",
+      "state": "신규"
+    },
+    {
+      "key": "banzi s busy bees|",
+      "title": "Banzi’s Busy Bees",
+      "source": "book_dash",
+      "source_id": "banzis-busy-bees",
+      "book_id": "582d036f-0dcf-4823-a569-aad0235345fa",
+      "state": "신규"
+    },
+    {
+      "key": "bathtub safari|",
+      "title": "Bathtub Safari",
+      "source": "book_dash",
+      "source_id": "bathtub-safari",
+      "book_id": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+      "state": "신규"
+    },
+    {
+      "key": "beautiful day|",
+      "title": "A Beautiful Day",
+      "source": "book_dash",
+      "source_id": "a-beautiful-day",
+      "book_id": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+      "state": "신규"
+    },
+    {
+      "key": "best friends|",
+      "title": "Best Friends",
+      "source": "book_dash",
+      "source_id": "best-friends",
+      "book_id": "f9a848e5-64a9-4c32-b8ae-db06d29a4033",
+      "state": "신규"
+    },
+    {
+      "key": "best gift|",
+      "title": "The Best Gift",
+      "source": "book_dash",
+      "source_id": "the-best-gift",
+      "book_id": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+      "state": "신규"
+    },
+    {
+      "key": "best nest|",
+      "title": "The Best Nest",
+      "source": "book_dash",
+      "source_id": "the-best-nest",
+      "book_id": "a82f1382-7d33-4c79-a735-c68630444cc6",
+      "state": "신규"
+    },
+    {
+      "key": "best thing ever|",
+      "title": "The best thing ever",
+      "source": "book_dash",
+      "source_id": "the-best-thing-ever",
+      "book_id": "69985581-b57e-4f1a-ac58-04895ecb524d",
+      "state": "신규"
+    },
+    {
+      "key": "biscuit jar must fall|",
+      "title": "The Biscuit Jar Must Fall",
+      "source": "book_dash",
+      "source_id": "the-biscuit-jar-must-fall",
+      "book_id": "211f2b73-3f44-48c0-b5ac-d9430319e362",
+      "state": "신규"
+    },
+    {
+      "key": "bounce|",
+      "title": "The Bounce",
+      "source": "book_dash",
+      "source_id": "the-bounce",
+      "book_id": "1e608cea-13ac-4a16-ad77-a5b918f9dd91",
+      "state": "신규"
+    },
+    {
+      "key": "box|",
+      "title": "The Box",
+      "source": "book_dash",
+      "source_id": "the-box",
+      "book_id": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+      "state": "신규"
+    },
+    {
+      "key": "boy who only ate pancakes|",
+      "title": "The boy who only ate pancakes",
+      "source": "book_dash",
+      "source_id": "the-boy-who-only-ate-pancakes",
+      "book_id": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+      "state": "신규"
+    }
+  ]
+}

@@ -1,0 +1,5814 @@
+{
+  "version": 1,
+  "created_at": "2026-12-17",
+  "review": "ai_review",
+  "note": "열린 바다 stage 1–3 보강·Play 500 슬레이트 적재분 등 2026-12-16 이후 ready·age_band 미판정 235권을 두 AI 가 따로 판정(사람 판정 아님). 쓰기는 두 AI 모두 kids 인 age_band NULL 행만.",
+  "criteria": "docs/curriculum/AGE_BAND_CRITERIA.md",
+  "population": "library_books ready · created_at>=2026-12-16 · source ASB/LR/GDL/SW/Book Dash · age_band NULL (3회 export)",
+  "reviewers": [
+    {
+      "actor": "ai:claude-subagent:kid-judge",
+      "ai_model": "claude-sonnet",
+      "input": "쪽 글 전부"
+    },
+    {
+      "actor": "ai:codex-cli:kid-judge",
+      "ai_model": "gpt-6-luna",
+      "input": "쪽 글 전부 · codex exec --sandbox read-only"
+    }
+  ],
+  "tally": {
+    "kids/hold": 2,
+    "kids/kids": 209,
+    "hold/hold": 2,
+    "kids/teen": 4,
+    "all/teen": 9,
+    "hold/teen": 2,
+    "all/kids": 5,
+    "hold/adult": 1,
+    "all/hold": 1
+  },
+  "both_kids": 209,
+  "books": [
+    {
+      "id": "03cb7789-291d-4e62-864a-68e653d7d1ac",
+      "title": "Akatope",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "진흙으로 빚은 아이가 말을 어기고 나가 다리가 녹았다 돌아와 낫는 아프리카 민담으로, 약간 슬프지만 아동용 수위다.",
+        "flag_pages": [
+          5
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "hold",
+        "reasons": "진흙 소녀의 다리가 녹고 어머니가 다른 아이로 빈자리를 채우는 장면은 저학년에게 줄 공포와 상실감의 정도를 사람이 확인할 필요가 있다.",
+        "flag_pages": [
+          5,
+          6,
+          7
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+      "title": "Aku and her ice cream",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "막내 아쿠가 더 큰 고기와 아이스크림을 탐내다 상한 것을 받는 욕심 교훈의 가정 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "음식과 아이스크림을 더 많이 가지려는 아쿠를 통해 욕심을 다루는 아동용 생활동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "08997361-f0ff-4379-abff-4be5d28953e7",
+      "title": "Pranav the Pattern Detective",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "벌집 육각형에서 시작해 주변의 무늬와 테셀레이션을 찾는 수학 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "프라나브가 벌집과 생활 속 도형에서 반복 무늬와 타일링을 발견하는 어린이 수학 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+      "title": "26 Letter Sign Language Alphabet",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "수어 알파벳 A부터 Z까지 손모양을 한 쪽씩 소개하는 단순한 학습 책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "알파벳 A부터 Z까지의 수어 손 모양을 소개하는 어린이 기초 학습 자료다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0e408708-a6a2-4fe4-8adb-d3d2bbc6a5a7",
+      "title": "Going to Market",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "hold",
+        "reasons": "스토리위버 아동 출판물이지만 본문 페이지가 비어 있어 내용을 확인할 수 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "hold",
+        "reasons": "제목과 출처만 있고 페이지 본문이 없어 시장 방문 이야기의 실제 내용을 판정할 수 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "hold"
+    },
+    {
+      "id": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+      "title": "Why Can't We Glow Like Fireflies?",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "반딧불이가 빛을 내는 원리와 재미있는 사실을 어린이 눈높이로 설명한 과학 읽기 자료다(짝짓기 언급은 순화됨).",
+        "flag_pages": [
+          7
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "반딧불이의 발광과 짝 찾기를 어린이 눈높이의 비유와 만들기 활동으로 설명하며 구체적인 생식 과정은 다루지 않는다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+      "title": "Have You Ever Climbed a Tree?",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "여러 나무를 오르고 싶어 하는 아이의 상상으로 인도의 나무를 소개하는 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "여러 나무의 특징을 나무 타기 상상과 연결하는 어린이 자연 그림책으로 악어와 가시의 위험도 짧게 언급한다.",
+        "flag_pages": [
+          6,
+          7
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "1bf0e555-feb2-407b-b625-b9184e580fca",
+      "title": "The Best Nest",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "파랑새가 가장 좋은 둥지를 찾는 반복 구조의 쉬운 초급 읽기 책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "두 새가 여러 보금자리를 비교하며 가장 좋은 둥지를 찾는 반복형 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "1ce5152a-ead4-4d06-8591-b5ca3be32842",
+      "title": "Abebech, the female bajaj driver",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "여성 바자지 운전사가 편견을 넘어 임산부와 아이를 무료로 태워 주는 긍정적 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "여성 운전사가 성별 고정관념을 넘어 운전을 배우고 어려운 이웃을 돕는 어린이용 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "1d3a80f9-86fa-40b9-9c3b-e12dbbdc42ec",
+      "title": "Making Friends with Snakes (But from a Distance)",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "뱀 두 마리가 화자가 되어 인도 독사 4종과 피하는 법·응급 대처를 알려 주는 안전 교육 그림책이다(사망자 수 언급은 사실 전달 수준).",
+        "flag_pages": [
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "독사에 의한 사망을 언급하지만 피해 묘사 없이 뱀과 거리 두기와 병원 치료를 가르치는 어린이 안전교육 책이다.",
+        "flag_pages": [
+          11,
+          14,
+          18,
+          20,
+          28
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+      "title": "Anaya's Thumb",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "동물원에서 아기 동물들을 보며 엄지 빨기를 그만두는 아이의 유쾌한 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아나야가 동물원에서 아기 동물들을 보며 엄지 빨기 대신 놀이와 가족의 손잡기를 선택하는 유아 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "2a531db8-c4d7-4f2c-81b5-efcfe58608eb",
+      "title": "Many Mangoes to Share",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "망고를 나누며 곱셈과 나눗셈을 배우는 수학 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "친구들이 수확한 망고를 나누며 곱셈과 나눗셈을 배우는 어린이 수학 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "2ec1e781-a6be-458a-9615-25f330039358",
+      "title": "The Girl Who Could Not Stop Laughing",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "웃음이 멈추지 않는 소녀가 웃음의 원리를 배우는 이야기로, 방귀 농담 정도의 가벼운 유머만 있다.",
+        "flag_pages": [
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "웃음을 참기 힘든 순다리가 방귀 농담과 과학 설명을 통해 자신의 웃음을 긍정하는 어린이 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+      "title": "Every Minute Counts",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "지각하는 아이가 덧셈과 시간 단위로 늦는 이유를 찾는 수학 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "지각하는 아딜과 친구가 하루의 분과 초를 계산하며 시간 관리를 배우는 어린이 생활 수학 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3487bfc6-2afd-427e-a84e-3eec4d0cf887",
+      "title": "Clever Rabbit",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "토끼가 농장 밖에서 개와 사자에게 쫓기다 돌아와 교훈을 얻는 동물 이야기이며 위협은 있으나 해를 입지 않는다.",
+        "flag_pages": [
+          12,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "농장을 나간 토끼가 개와 사자에게 쫓기지만 다치지 않고 돌아오는 전형적인 아동 동물 모험담이다.",
+        "flag_pages": [
+          8,
+          9,
+          12,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3b459e9f-78f6-47ac-94fc-933ec2a8427f",
+      "title": "The Little Plant",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "식물의 각 부분과 그곳에 사는 생물을 소개하는 짧은 과학 책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "식물의 뿌리와 줄기 등 기본 구조와 주변 곤충을 소개하는 어린이 자연 관찰 자료다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3cecc35e-16fb-42bf-ad5f-b50a4a2e9e60",
+      "title": "The Little Bird in the Big Mountains",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "산골 소녀가 다친 새를 돌보다 놓아 주는 따뜻한 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "산골 소녀와 가족이 다친 새를 돌보고 다시 날아가는 모습을 지켜보는 따뜻한 어린이 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+      "title": "Ah! Football!",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "심부름 대신 축구를 하다 돈을 잃고 할머니께 혼나는 순종 교훈의 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "심부름보다 축구를 먼저 하다 돈을 잃은 아이가 할머니에게 사실을 말하는 어린이 생활동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+      "title": "How to Catch the Wind",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "바람 에너지가 풍력 터빈으로 전기가 되는 과정을 쉽게 설명한 과학 책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "연과 풍력 터빈을 통해 바람의 에너지가 전기로 바뀌는 과정을 간단히 설명하는 어린이 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "416602f2-dedd-45af-9269-b917f83817fc",
+      "title": "Adun, the Beautiful",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "빌린 몸으로 변장한 머리만 남은 구혼자에게서 아두가 도망치는 요루바 민담으로 기괴하지만 코믹한 수위다.",
+        "flag_pages": [
+          2,
+          4,
+          5
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "결혼 상대를 따라간 아둔이 몸을 잃은 머리에게 감금되고 탈출하는 괴기와 위협이 줄거리의 중심이다.",
+        "flag_pages": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "45664c07-d4a6-4d91-af5b-be1ee4ffc621",
+      "title": "Welcome to the Forest",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "시각장애 아이들이 칸하 호랑이 보호구역을 소리와 촉감으로 탐험한 실화 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "시각장애 학생들이 안내자와 함께 소리와 냄새와 촉감으로 숲을 경험하는 어린이 자연 탐방 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+      "title": "An A-maize-ing Story",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "아이가 옥수수 싹 그린탑을 키우며 식물 돌보기를 배우는 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "봉기가 옥수수 싹을 돌보고 물 빠짐을 개선하며 수확을 맞이하는 어린이 식물 성장 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "4b200f47-8aa1-493a-af10-f2a8d793c79c",
+      "title": "The Magic Letter",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "레몬즙 투명 잉크 편지로 친구의 깜짝 방문을 맞는 우정과 과학 활동 이야기다(촛불 사용은 보호자 동반 장면).",
+        "flag_pages": [
+          10
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "친구의 비밀 편지를 어머니와 함께 해독하는 이야기로 촛불 사용 시 종이가 탈 수 있다는 주의도 제시한다.",
+        "flag_pages": [
+          10,
+          15
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "4cd652fa-d087-4bfa-9169-36f58ab38957",
+      "title": "Amara and animals",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "강아지를 박대하던 엄마가 마음을 바꾸는 동물 존중 이야기이며 아버지의 죽음은 한 줄 배경으로만 언급된다.",
+        "flag_pages": [
+          2
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아버지의 죽음과 개를 향한 위협이 짧게 나오지만 동물을 아끼는 아이에게 어른들이 배우고 사과하는 아동 이야기다.",
+        "flag_pages": [
+          2,
+          4
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "4d83e570-9438-44c7-8904-5c189bcea7cc",
+      "title": "Let's Go Seed Collecting!",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "말하는 타마린드 나무에게 씨앗이 나무 아기라는 것을 배우는 그림책이며 부록에 커피·고추 등 식물 소개가 있다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "두 아이와 개가 말하는 타마린드 나무에게 씨앗과 여러 식물의 쓰임을 배우는 어린이 자연 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+      "title": "Abel and his sister\\'s doll",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "인형 팔을 뜯은 오빠가 의사 차를 닦아 고쳐 주며 배우는 형제 교훈 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "여동생의 인형을 망가뜨린 아벨이 수리 비용 대신 세차를 하고 사과하며 책임을 배우는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "579fd9ec-0e4b-4121-8092-df0180caa841",
+      "title": "Abebe and the English boys",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "영어 알파벳만 아는 소년이 알파벳을 외쳐 외국 소년들을 멈추게 하는 유머러스한 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아베베가 아는 알파벳으로 농작물 피해를 알리고 언어 공부의 가치를 발견하는 어린이 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "5d893a79-698c-4b0e-abd2-fc7bd301c4c3",
+      "title": "Ama and the Golden River",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "불법 금광으로 더럽혀진 강을 아이들이 알려 되살리는 환경 이야기이며 질병은 간단히만 언급된다.",
+        "flag_pages": [
+          4
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "불법 금 채굴로 강이 오염되자 아마와 친구들이 마을의 도움을 모아 환경을 회복하는 어린이 이야기다.",
+        "flag_pages": [
+          4
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6069c13f-8217-4e71-9218-1710c2c9c229",
+      "title": "The Animals Meeting",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "동물 대표들이 인간과 회의해 환경 책임을 말하는 우화이며 사냥·착취 언급은 교훈 수준이다.",
+        "flag_pages": [
+          11,
+          14
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "동물과 인간의 회의를 통해 사냥과 자연 이용을 돌아보고 공존을 약속하는 아동 환경 우화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+      "title": "Let's Play Cricket",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "크리켓 팀 11명을 덧셈으로 채우는 수학 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "크리켓 팀의 열한 선수를 모으는 상황으로 덧셈을 익히는 어린이 수학 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6c2bc602-31d9-4cf3-b45d-7895dabd2ba8",
+      "title": "Aliko the Farmer",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "농부 알리코의 하루와 작물을 소개하는 단순한 읽기 책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "농부 알리코의 작물 재배와 휴식과 수확을 쉬운 문장으로 소개하는 어린이 읽기 자료다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+      "title": "I Can Smell...",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "냄새를 따라 엄마가 만드는 키르(쌀푸딩)를 찾는 아주 짧은 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "우유와 향신료 등 주변 냄새를 따라 어머니가 만드는 키르를 발견하는 유아 감각 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "73f7a0c5-a99e-4792-ab4c-ed2eaac9c3a1",
+      "title": "Adventure around South Africa",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "두 친구가 기차로 남아공 9개 주를 도는 지리 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "두 친구의 기차 여행으로 남아프리카공화국의 지역과 도시와 자연을 소개하는 어린이 지리 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "77ac1259-9c45-4cdc-a2cc-2c9ff2fcfb3d",
+      "title": "Best Foot Forward",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "다리가 많은 지네가 어느 발을 먼저 내딛는지 혼란에 빠지는 유머 동화와 지네의 딜레마 설명이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "걸음 순서를 고민하던 지네가 새가 온다는 장난에 달려가는 모습을 통해 과도한 의식의 영향을 설명하는 아동 우화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "785b82a2-93bc-46e1-8b26-158411b3c29a",
+      "title": "Amazing Daisy",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "놀림받아도 포기하지 않고 나는 데 성공하는 병아리 데이지의 격려 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "다른 닭들의 놀림에도 데이지가 연습과 어머니의 격려로 날기에 성공하는 어린이 동물 이야기다.",
+        "flag_pages": [
+          4,
+          5,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "78e1b240-246b-44f0-b461-3dce8708eac6",
+      "title": "Alidu\\'s family visits the zoo",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "가나의 한 가족이 쿠마시 동물원을 방문하는 단순한 일상 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "알리두 가족이 동물원을 방문해 학교에서 배운 동물들을 만나는 어린이 가족 나들이 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "80bd46bd-8071-477f-b051-0295c1e1a014",
+      "title": "The Drawing Game",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "할머니와 도형으로 그림을 그리는 놀이를 통해 도형을 배우는 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "지누가 할머니와 원과 삼각형과 사각형을 그림으로 바꾸며 노는 어린이 도형 활동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+      "title": "City of Stories",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "이야기가 온 도시를 멈추게 하는 상상 동화로 해로운 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "소녀와 디디가 퍼뜨린 이야기에 도시 전체가 빠져드는 과장된 상상으로 이야기 나눔의 즐거움을 전하는 아동 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+      "title": "The Archer",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "미얀마 양궁 선수 아웅 응에인이 노력으로 금메달을 따는 실화 전기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "미얀마 양궁 선수가 좌절을 극복하고 꾸준히 훈련해 메달을 얻는 과정을 어린이에게 소개하는 인물 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "87c3c351-dbc1-49b4-aa78-5ee0613bfcda",
+      "title": "Goplu's Train Ride",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "기차 창살 너머 낯선 아이와 미소와 토피를 나누는 따뜻한 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "할머니와 기차를 탄 아이가 칸막이 너머의 새 친구와 미소와 간식을 나누는 어린이 일상 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
+      "title": "The Adventures of Mboza and her Rooster",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "할머니의 선물인 수탉을 잡으려 애쓰다 놓아 주는 유쾌한 이야기이며 잡아먹자는 말은 한 줄 지나간다.",
+        "flag_pages": [
+          16
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "음보자가 수탉을 쫓아 잡는 익살스러운 아동 모험담으로 잡아먹자는 제안은 나오지만 실제 도살은 이루어지지 않는다.",
+        "flag_pages": [
+          9,
+          12,
+          14,
+          16
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "88e1b262-12cf-439e-a051-f388be3c40d8",
+      "title": "Avani and the Pea Plant",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "떨어진 완두콩이 싹을 틔워 자라는 과정을 보여주는 식물 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "떨어진 완두콩이 고양이와 새와 지렁이를 거쳐 싹트는 과정을 보여 주는 어린이 식물 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "8930eb45-b561-4949-8eef-d5e89f31137a",
+      "title": "Adjoa and the Magic Bubble",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "낯선 사람이 주는 음식을 받지 않고 개인 공간을 지키는 안전 규칙을 가르치는 아동용 이야기라 걸림이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아조아가 이모와 함께 개인 공간을 존중하고 낯선 사람의 음식을 받지 않는 규칙을 배우는 어린이 안전 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "8bff431a-7376-4213-82af-94bba46c3020",
+      "title": "Amahi gets a Library",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "가나 마을에 스토리북 앱으로 도서관을 만든다는 순한 공동체 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "도서관이 없던 마을에 전자책 앱과 태블릿이 보급되어 아이들과 부모가 함께 읽게 되는 어린이 교육 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+      "title": "Africa Unity Race",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "두 친구가 아프리카 대륙을 통일의 횃불을 들고 달리는 모험담으로 모래폭풍 정도의 위험만 있다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "친구들이 아프리카 여러 나라를 달리며 주자들과 협력하는 상상 여행으로 지리와 연대를 전하는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+      "title": "A Book for Puchku",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "책을 사랑하는 소녀와 사서 선생님의 따뜻한 그림책으로 문제 요소가 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "높은 책장의 책을 읽고 싶은 푸치쿠가 위험한 시도 끝에 사서에게 도움을 청하는 법을 배우는 어린이 이야기다.",
+        "flag_pages": [
+          11,
+          13,
+          14,
+          15,
+          16
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+      "title": "About Birds",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "새의 특징을 질문과 답으로 설명하는 아동용 과학 읽기 자료다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "새의 날개와 부리와 깃털을 다른 동물의 특징과 비교하고 질문과 그리기를 제시하는 초등 자연 학습책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "adac154e-ecad-4785-b932-da4571da49aa",
+      "title": "Adiza\\'s Journey",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "시골 소녀가 학업과 사업으로 성장하는 교훈적 이야기로 어려움은 추상적으로만 언급된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아디자가 학업과 창업의 어려움을 극복해 고향의 여성과 아이들을 돕는 과정을 어린이의 진로 본보기로 제시한다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+      "title": "Akai\\'s special mat",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "특별한 돗자리와 파랑새 덕에 길 잃은 아이가 집에 돌아오는 이야기이며 염소 도축은 축하 장면의 사실 서술이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "길을 잃은 아카이가 특별한 돗자리와 새의 도움으로 귀가하는 아동 설화로 귀환 축하의 염소 도살은 묘사 없이 언급된다.",
+        "flag_pages": [
+          14
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+      "title": "Akadeli\\'s Lucky Day",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "거짓말한 친구들과 정직한 아카델리의 행운을 그린 민담형 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "친구들에게 속은 아카델리가 과일과 물고기를 잃고도 깃털을 황소와 바꾸는 행운을 얻는 어린이 설화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "b1f9c641-444c-4a05-8f15-bb9b6e94693b",
+      "title": "All About Nepal",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "네팔 문화 공연을 보는 아이의 이야기로 군인 장면도 평화롭게 해소된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "소누가 가족과 공연을 보며 네팔의 악기와 국기와 국가를 접하는 어린이 문화 이야기로 실제 전투는 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2",
+      "title": "How to Solve a Problem like Himani",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "히말라야 소녀의 일기로 문제 해결 방법을 배우는 이야기이며, 술 취한 이웃의 폭력이 문제 목록에 한 줄 언급될 뿐이다.",
+        "flag_pages": [
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "학생들의 정수기 만들기가 중심이지만 이웃의 음주 후 폭력을 지역의 사회 문제로 명시해 기준상 청소년 단계에 해당한다.",
+        "flag_pages": [
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "b6ae1a1e-56a1-413f-989f-7c58a655a356",
+      "title": "Counting on Moru",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "교사의 체벌과 따돌림·학교 중퇴가 줄거리의 중심이지만 새 교사 덕에 회복되는 교육 이야기라 보호자 확인 없이도 읽힐 수준이다.",
+        "flag_pages": [
+          6,
+          8,
+          9,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "교사의 모욕과 매질과 뺨 때리기로 아이가 장기간 학교를 떠나는 학대와 회복의 서사를 구체적으로 다룬다.",
+        "flag_pages": [
+          6,
+          8,
+          9,
+          10,
+          12,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+      "title": "Abby and Layla",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "강아지 두 마리의 일상을 그린 아주 쉬운 아동용 글이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "두 개 애비와 레일라가 공원에서 달리고 놀다가 집에서 잠드는 모습을 담은 유아 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+      "title": "The Magical Glasses",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "마법 안경으로 세계 곳곳의 동물 서식지를 배우는 아동용 과학 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아이들이 마법 안경 놀이로 호랑이와 일각고래 등 세계 동물의 서식지를 알아보는 어린이 자연 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "bda74984-362f-4b35-8606-b662f6de703f",
+      "title": "Book of Bhoots",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "인도 각지의 유령을 소개하는 장난스러운 그림책이지만 피 빨기·뼈·머리 잃은 귀신 묘사가 있어 어린이 구간 노출 전 확인이 필요한 수준의 공포다.",
+        "flag_pages": [
+          6,
+          7,
+          9,
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "흡혈하는 새와 희생자의 뼈와 잘린 머리를 반복해서 소개하며 공포와 괴기가 책 전체의 주된 분위기다.",
+        "flag_pages": [
+          6,
+          7,
+          9,
+          10,
+          12,
+          14,
+          17,
+          18
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "c30e21db-b9ee-4e45-935b-8cabd703118f",
+      "title": "Unni's Wish",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "숲속 소년의 집에 전기가 들어오는 이야기로 전기 상식 퀴즈가 곁들여진 순한 아동 읽기물이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "전기가 없던 숲속 집에 전기가 들어오면서 운니의 생활이 달라지는 과정을 설명하는 어린이 과학 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "c69560be-3f08-453e-a744-0dbfe422e108",
+      "title": "Advice from an old man",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "hold",
+        "reasons": "노인의 충고를 지켜 부자가 되는 민담이나 아내가 두 청년과 자는 것으로 오해하는 장면과 살의가 있어 사람 확인이 필요하다.",
+        "flag_pages": [
+          7,
+          10
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "왕의 집에서 사람들이 살아 나오지 못한다는 위협과 아내의 동침을 오해한 남편의 살해 충동이 줄거리에 포함된다.",
+        "flag_pages": [
+          7,
+          10,
+          12
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "cfafc275-8cd3-4032-8f23-26cd21f31f59",
+      "title": "The Amazing Adventure",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "휴대폰을 둘러싼 아이들이 외계인과 우주 모험을 하는 이야기로 운석 위기는 가볍게 해소된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아이들이 외계인과 우주여행 중 운석과 고장 위기를 협력으로 해결하고 가족에게 돌아오는 아동 공상 모험담이다.",
+        "flag_pages": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "cfb98590-fca4-455b-9b44-6835ac25c706",
+      "title": "Aki finds a kitten",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "아이가 길고양이 새끼를 돌보는 아주 짧은 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아키가 어미를 찾지 못한 새끼 고양이를 부모의 허락 아래 먹이고 돌보는 어린이 반려동물 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "d026c878-88b5-4215-9085-68fdd1982dcb",
+      "title": "How Do Aeroplanes Fly?",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "비행기가 나는 원리를 새와 비교해 설명하는 아동용 과학 읽기물이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "조종사를 꿈꾸는 사를라의 호기심을 통해 비행기 날개와 엔진과 활주로를 소개하는 어린이 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "d11b9e75-0b2a-4382-a400-92f0a7634d54",
+      "title": "Lazy Mama",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "게으른 외삼촌과 가상현실 안경으로 노는 아이들의 가벼운 이야기와 VR 상식이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아이들이 외삼촌의 가상현실 안경으로 바다와 숲을 체험하고 현실의 즐거움도 발견하는 어린이 기술 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "d4637211-1f34-4978-a734-4f6c9faead69",
+      "title": "Fire! Fire!",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "화재경보와 스프링클러를 배우는 이야기로 작은 불이 나지만 안전하게 대피한다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아나가 아버지와 함께 작은 화재에서 대피하며 경보기와 스프링클러와 소방 구조를 배우는 어린이 안전 이야기다.",
+        "flag_pages": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "dc6ec1fd-1cc1-4546-bc8c-10be2f9d56ed",
+      "title": "Big-Eyed Bee",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "잘난 척하던 꿀벌이 거미줄과 독꽃 위기에서 친구들 도움으로 구출되는 교훈 이야기로 위험은 곤충 세계 수준이다.",
+        "flag_pages": [
+          11,
+          13,
+          16
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "자만하던 벌이 거미와 식충식물의 위기를 겪고 동료와 반딧불이의 도움으로 돌아오는 아동 동물 모험담이다.",
+        "flag_pages": [
+          10,
+          11,
+          13,
+          15,
+          16,
+          18
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+      "title": "26 Letter Alphabet",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "알파벳 26자를 낱말과 짧은 상식으로 소개하는 아동용 글이며 전갈 독침 언급은 사실 서술이다.",
+        "flag_pages": [
+          19
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "알파벳마다 친숙한 사물과 동물의 간단한 특징을 연결하는 어린이 기초 읽기 자료다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "e4caa924-c01e-4acf-8111-b989d546b359",
+      "title": "How I Feel",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "여러 감정을 아이의 몸짓으로 묻는 운율 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "무서움과 기쁨과 죄책감 등 일상의 감정을 표정과 몸의 반응으로 알아보게 하는 어린이 정서 학습책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+      "title": "Bheema, the Sleepyhead",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "늦잠꾸러기 소를 깨우려는 동물들의 반복 구조 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "늦잠꾸러기 비마가 여러 동물에게 도움을 구하다 파리의 간질임에 깨어나는 익살스러운 어린이 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+      "title": "The Bone Puzzle",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "남매가 해골 모형을 다시 맞추며 뼈 이름을 배우는 이야기로 가벼운 말다툼만 있다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "남매의 놀림과 가벼운 다툼이 해골 모형을 함께 조립하는 협력과 인체 뼈 학습으로 이어지는 어린이 이야기다.",
+        "flag_pages": [
+          1,
+          3,
+          4
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "e8d7609a-b683-4da4-a38e-a7ecea393683",
+      "title": "In My Garden",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "정원에서 무리 이름과 무늬를 관찰하는 수학형 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "정원의 꽃과 애벌레와 새와 구름을 관찰하며 여러 무늬를 발견하는 어린이 자연 수학 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+      "title": "Baby Giraffe and the Sun",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "아기 기린이 해를 삼켰다는 환상 동화로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "엄마를 돕고 싶은 아기 기린이 해를 먹는 환상적 소동을 겪고 우산을 선물하는 유아 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+      "title": "The Grand Patch Up",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "다툰 친구에게 대나무 다리를 만들어 화해하는 이야기와 다리 상식이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "친구의 마음을 상하게 한 메리가 오빠와 다리를 만들어 다가가 화해하는 어린이 우정과 공학 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+      "title": "A Friend for Little Goat",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "학교에서 놀림받던 아기 염소가 새 친구를 사귀는 이야기로 가벼운 꾸중과 웃음거리만 나온다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "학교에서 꾸중과 놀림으로 외로웠던 아기 염소가 어머니의 지지와 새 친구를 통해 자신감을 얻는 아동 이야기다.",
+        "flag_pages": [
+          5,
+          6,
+          7,
+          10
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+      "title": "The Birthday Present",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "학교에 늦는 거북이 마야가 친구들 선물로 바퀴 신발을 받는 따뜻한 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "늦는다고 놀림받던 거북이 마야의 통학 어려움을 선생님과 친구들이 생일 선물로 함께 해결하는 어린이 이야기다.",
+        "flag_pages": [
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+      "title": "Little Ant's Big Plan",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "책을 좋아하는 개미가 식당을 찾아 먹이를 구하는 운율 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "책 읽기를 좋아해 놀림받던 작은 개미가 독서로 얻은 지식으로 먹이를 찾아 공동체에 기여하는 아동 우화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "f690c5eb-95f8-4432-affc-53d2256a442d",
+      "title": "Adie and Adhoch",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "hold",
+        "reasons": "계모가 의붓딸을 강물에 보내 익사 위기에 빠뜨리고 두 자매가 모두 휩쓸려 가는 민담이라 아동 노출 전 사람 확인이 필요하다.",
+        "flag_pages": [
+          4,
+          7,
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "계모의 시기와 가사노동 강요에 이어 아이를 위험한 강에 버리고 두 딸을 잃는 비극적 전개가 중심이다.",
+        "flag_pages": [
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+      "title": "Achiodem\\'s School Tour: A Day of Discovery",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "소년이 학교 교실과 도서관 등을 둘러보는 순한 학교 소개 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아치오뎀이 교실과 도서관과 미술실 등을 둘러보며 학교의 즐거움을 발견하는 어린이 학교생활 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+      "title": "Alake loves visitors",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "손님을 정중히 맞이하는 아이를 그린 아주 짧은 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "알라케가 어머니의 안내에 따라 아는 손님을 맞이하고 음료를 권하는 어린이 예절 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "fc83a0f0-33db-482c-ae76-5f8da9beb2dd",
+      "title": "Bhabho the Buffalo",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "뿔에 나무가 자란 물소 이야기를 그린 엉뚱하고 순한 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "뿔에 나무가 자란 물소가 그늘과 새들의 먹이 제공을 누리는 엉뚱하고 평화로운 아동 동물 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+      "title": "The Birthday Menu",
+      "source": "storyweaver",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "코로나 봉쇄 중 이웃들이 음식을 나눠 생일을 축하하는 이야기로 질병은 배경으로만 언급된다.",
+        "flag_pages": [
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "봉쇄로 외식하지 못하는 칸치를 이웃들이 다양한 음식으로 축하하는 아동 이야기로 코로나19의 사망이나 심한 피해 묘사는 없다.",
+        "flag_pages": [
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "01f46367-a8e3-4351-a171-cfa3546cda97",
+      "title": "Bicycle Race",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "자전거를 빌려주고 함께 연습하는 우정과 끈기를 다룬 쉬운 아동 이야기로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "자전거를 나누고 넘어진 친구의 회복을 응원하는 아동 이야기로 부상 묘사는 가볍다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "01fed43b-8b0f-4ca3-9132-ba3a80994b4c",
+      "title": "The Girl Who Could Not Stop Laughing",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "웃음이 멈추지 않는 소녀의 유머러스한 이야기로 방귀·화장실 농담이 나오지만 아동 수준의 가벼운 웃음이다.",
+        "flag_pages": [
+          9,
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "웃음 많은 아이가 웃음의 원리를 배우는 이야기로 방귀와 화장실 농담은 어린이 수준의 유머다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+      "title": "AAAAAHHH!!!! Mmawe!",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "무서워하는 아기에게 괜찮다고 달래 주는 반복 구조의 유아 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "낯선 소리와 어둠에 놀란 아이를 가족이 안심시키는 그림책으로 공포가 일상적인 수준에서 해소된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0577ded8-8838-44d3-a652-fea86a0cd7af",
+      "title": "A Beautiful Day",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "소풍과 달리기를 즐기는 가족과 동물 친구의 단순한 일상 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "가족과 친구가 강가에서 소풍과 놀이를 즐기는 평온한 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0943db90-c939-4fd7-9935-b9b4abaa9de5",
+      "title": "Big 5 Safari",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "사파리 기행문으로 사자의 사냥 장면과 표범의 폭력성이 짧게 나오나 자연 관찰 수준이라 누구에게나 무리가 없다.",
+        "flag_pages": [
+          8,
+          10
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "어린이에게 사파리 동물을 소개하며 사자의 사냥과 먹잇감 운반이 나오지만 피나 신체 훼손 묘사는 없다.",
+        "flag_pages": [
+          8,
+          10
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "0f7b5b0c-cf1c-42fc-b1bd-dd326b2eba59",
+      "title": "Day and Night",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "게으른 해가 낮과 밤을 나누게 된 유래를 설명하는 쉬운 아동 설화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "해와 달과 별이 시간을 나누는 의인화 동화로 협력과 성실함을 어린이에게 전한다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "11906e36-17fd-4611-85d3-e1c1f87420a8",
+      "title": "A Friend for Little Goat",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "학교에서 놀림받던 아기 염소가 새 친구를 사귀는 이야기로 따돌림이 가볍게 다뤄지고 따뜻하게 마무리된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "학교에서 꾸중과 놀림으로 외로워진 아기 염소가 가족의 위로와 새 친구를 통해 자신감을 되찾는 아동 동화다.",
+        "flag_pages": [
+          5,
+          6,
+          7,
+          10
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+      "title": "Bath Time for Chunnu and Munnu",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "목욕·저녁·잠자리 루틴을 리듬감 있게 그린 영유아용 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아이들의 목욕과 식사와 잠자리 일상을 가족의 돌봄 속에 담은 비성적인 생활 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "257ee571-37ca-4fe7-8a66-0fa9e0901e15",
+      "title": "Alex’s Super Medicine",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "약 먹기 싫어하는 아이가 결국 약을 먹고 칭찬받는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "처방약을 먹기 싫어하던 아이가 결국 복용하는 그림책이며 친구에게 대신 먹이려는 제안은 나오지만 실행되지는 않는다.",
+        "flag_pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3778cc04-957e-4514-a562-091e1571ca13",
+      "title": "Ann-Nem-Oh-Nee finds Adventure",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "외로운 말미잘이 소라게와 친구가 되어 모험하는 따뜻한 동물 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "말미잘과 소라게가 서로의 장점을 나누며 친구가 되는 동화로 큰 물고기의 위협은 상처 없이 끝난다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+      "title": "And Also!",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "상상 놀이를 함께 키워 가는 남매의 즐거운 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "남매가 상상 놀이에서 서로의 아이디어를 받아들이며 함께 노는 즐거움을 배우는 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3ceacdef-a465-4cff-9ad7-7fc1204320ad",
+      "title": "Brushing Is No Fun!",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "이 닦기·손 씻기 등 위생 습관을 노래로 재미있게 가르치는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "남매가 노래와 놀이로 양치와 손 씻기와 목욕을 익히는 어린이 위생 교육 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+      "title": "Drake the Magical Dragon",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "게으른 용이 고추 훈련으로 불꽃을 얻어 배를 안내한다는 가벼운 판타지다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "용이 연습을 통해 불을 내뿜고 배들을 안내하는 환상 동화로 폭력이나 피해 묘사는 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+      "title": "The Biggest Pumpkin",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "고양이가 도둑을 쫓아내고 마을 잔치를 여는 쉬운 아동 이야기로 도둑이 놀라 떨어지는 정도뿐이다.",
+        "flag_pages": [
+          12,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "고양이가 호박을 지키고 마을이 잔치를 여는 동화로 도둑의 추락은 부상 묘사 없는 익살스러운 사건이다.",
+        "flag_pages": [
+          12,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+      "title": "The Big Mess",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "누룩을 연못에 던져 혼난 쌍둥이가 도우려 하는 짧은 교훈 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "효모를 낭비한 아이들이 잘못을 깨닫고 새로 만드는 일을 돕는 이야기로 염소의 물집 치료는 짧은 언급에 그친다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "60f45448-03d3-46d5-bdd9-56cb14f55798",
+      "title": "Bounmy Has Changed",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "쓰레기를 버리던 아이가 악몽으로 반성하는 환경 교훈 이야기로 비닐이 입을 막는 장면이 있으나 꿈이고 순하게 끝난다.",
+        "flag_pages": [
+          10
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "쓰레기 때문에 숨이 막히는 악몽을 꾼 아이가 쓰레기를 버리지 않기로 결심하는 동화로 위협은 꿈에서 끝난다.",
+        "flag_pages": [
+          10,
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+      "title": "Billy to the Rescue",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "씻기 싫어하던 소방차가 사람들을 돕는 쉬운 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "더러워지기 싫어하던 소방차가 사람과 동식물을 돕는 역할을 받아들이며 화재 피해의 자극적인 묘사는 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "7e992739-0bd6-4482-8e56-597f9b279442",
+      "title": "Bon and Butter",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "가족이 바빠도 앵무새 생일 파티를 준비하는 따뜻한 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "혼자 놀던 아이가 앵무새의 생일잔치를 준비해 가족과 함께 시간을 보내는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "82a84042-1839-456e-b7cd-1c21f38b4536",
+      "title": "The Baby Book",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "hold",
+        "reasons": "어린이 성교육 책이지만 성교, 발기, 사정, 오르가슴, 성폭력과 HIV 등을 명시적으로 서술하여 사람이 직접 연령 구간을 정해야 한다.",
+        "flag_pages": [
+          6,
+          7,
+          11,
+          12,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "adult",
+        "reasons": "아동 성교육 목적이지만 성기 삽입과 마찰 및 오르가슴과 사정을 구체적으로 서술하여 기준상 성행위 묘사에 해당한다.",
+        "flag_pages": [
+          6,
+          7
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "89e1a2e9-04a5-4a3d-8988-9ca971c906fd",
+      "title": "The Doctor",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "미얀마 여성 의사의 봉사 이야기로 출산과 종교 다양성이 언급되나 걸릴 내용은 없고 아동 전용은 아니다.",
+        "flag_pages": [
+          3
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "가난한 환자를 종교와 민족에 관계없이 돕는 의사의 삶을 어린이에게 소개하며 임신과 출산은 비묘사적으로 언급된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+      "title": "The Day the Vegetables Came to School",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "채소들이 학교에 오는 꿈을 꾸는 환상 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "채소들이 책가방을 메고 등교하는 꿈을 통해 학교생활의 즐거움을 그린 무해한 아동 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+      "title": "The Birthday Chocolate",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "엄마·아빠·할아버지 흉내로 초콜릿을 사려는 아이의 유머러스한 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "친구의 생일 초콜릿을 구하려 가족을 흉내 내는 아이와 이를 알아채고 웃는 가게 주인의 가벼운 익살 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "967a834a-01d8-4cff-9514-86f30837df5e",
+      "title": "The Big Juicy Apple",
+      "source": "lets_read",
+      "license": "CC BY 3.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "사과 나무가 자라 열매를 맺기까지를 운율로 그린 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "사과나무의 성장과 수확 및 사과를 먹는 즐거움을 운율로 전하는 어린이 자연 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "98856c27-de2a-4e66-8e05-c178d87ba375",
+      "title": "The Adventure of the Three Mice",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "병든 아버지를 위해 힘을 모아 망고를 얻는 쥐 삼형제 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아픈 아버지에게 줄 망고를 구하려는 생쥐 형제들이 다툼을 멈추고 협력하는 아동 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+      "title": "Devi and Bonda",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "로봇과 휠체어를 쓰는 소녀의 우정을 그린 미래 이야기로 AI와 감정 주제가 있어 고학년까지 넓게 읽히지만 걸림은 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "휠체어를 사용하는 아이와 로봇의 우정을 다루며 로봇의 과열과 재시작에 따른 불안은 안전한 회복으로 해소된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+      "title": "Dira and Chaku",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "형제가 장난감을 두고 다투다 꿈에서 코끼리에게 쫓기는 이야기로 다소 긴장되나 꿈으로 끝나며 화해한다.",
+        "flag_pages": [
+          7,
+          12
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "형제가 코끼리에게 쫓기고 내던져지는 장면은 상처 묘사 없는 악몽이며 가족의 위로와 장난감 나누기로 끝나는 아동 동화다.",
+        "flag_pages": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+      "title": "Busy Mother Hen",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "알이 부화하기를 기다리다 여섯 병아리와 장터에 가는 쉬운 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "어미 닭이 알 여섯 개의 부화를 기다린 뒤 병아리들과 축제에 가는 이야기로 돌봄과 수 세기를 다룬다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+      "title": "Dum Dum-a-Dum Biryani!",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "비리야니 요리로 곱셈·비례를 배우는 이야기로 레시피와 수학 문제가 포함되어 아동 전용보다 일반 자료에 가깝다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "남매가 비리야니를 만들며 곱셈과 분수를 배우는 아동 이야기로 조리 활동에는 어른 동반 안내가 있다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+      "title": "Bountong's New Hat",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "직접 만든 모자를 잃고 되찾는 아이와 물소의 따뜻한 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "물소를 닮은 모자를 잃었다 되찾는 이야기로 넘어짐과 비바람 속 슬픔은 심각한 부상 없이 해소된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "c528362f-d6e7-4fd8-8a2e-a54b274b5a42",
+      "title": "Amazing Daisy!",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "날고 싶은 병아리가 놀림에도 포기하지 않는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "다른 닭들의 놀림에도 엄마의 격려를 받아 날기 연습을 이어가는 데이지의 도전을 그린 아동 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "c7232226-1e71-44fd-96ea-c6f72e323683",
+      "title": "The Bee and the Elephant",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "길 잃은 꿀벌이 코끼리 도움으로 집을 찾는 아주 짧은 유아 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "코끼리가 길 잃은 벌의 집을 찾아주며 동물들의 보금자리를 소개하는 어린이 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+      "title": "Bo's Treasure",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "자랑 때문에 가족 물건을 모아 오는 소동과 강아지가 향수를 찾아 주는 가벼운 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "가족 물건을 자랑하려 가져온 아이가 잘못을 인정하고 강아지의 소중함을 깨닫는 이야기로 다툼과 꾸중은 일상 수준이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
+      "title": "Brave Rima",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "장터에서 삼촌을 잃고 찾다가 길 잃은 아이를 돕는 용감한 소녀 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "축제에서 삼촌을 놓친 아이가 안내 방송으로 다른 미아를 돕고 가족과 재회하는 이야기로 불안이 안전하게 해소된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+      "title": "Ali’s Little Star",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "누나가 별 만드는 법을 가르쳐 주는 단순하고 따뜻한 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "별을 갖고 싶어 하는 아이가 누나에게 별 모양 만들기를 배우는 따뜻한 가족 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "eb4de847-d555-4ec9-a0fc-a4fdacc9edb1",
+      "title": "Dolly and Her Little Red Umbrella",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "우산을 잃어버린 오리가 할머니를 만나는 운율 있는 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "할머니에게 받은 우산을 찾는 오리가 친구들의 친절을 만나고 할머니와 재회하는 아동 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+      "title": "Baci Ceremony for Grandma",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "할머니의 70세 바시 의식을 소개하는 라오스 문화 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "할머니의 생일 선물과 바시 의식을 가족의 문화로 소개하는 그림책으로 교리나 설교는 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "f5d27c64-3be8-4b19-8c6e-5c22f5461728",
+      "title": "Amahle wants to help!",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "어리다고 거절당하던 아이가 결국 인형에게 책을 읽어 주는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "가족을 돕고 싶은 어린아이가 운전과 물 끓이기는 제지받고 인형에게 책 읽어주기는 허락받는 생활 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "03b46439-cbee-4386-805c-9493300e6719",
+      "title": "Ghum-Ghum Gharial’s Glorious Adventure",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "악어 새끼가 가족을 찾아 헤엄치는 아동 그림책으로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "어린 가비알이 강에서 가족을 찾아 재회하는 모험을 따뜻하게 그린 아동 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+      "title": "Why are flamingos pink?",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "홍학이 분홍색인 이유를 설명하는 아동용 자연 논픽션이며 포식자 언급도 사실 수준이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "홍학의 깃털 색과 먹이·서식지·비행을 어린이에게 설명하는 자연 학습책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+      "title": "Why Do Bees Buzz?",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "꿀벌이 윙윙거리는 이유를 쉽게 설명하는 아동용 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "벌의 날갯짓과 수분 작용을 설명하고 춤과 벌집 그리기 활동을 제안하는 아동 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+      "title": "Why Do Bees Buzz?",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "같은 꿀벌 책의 GDL 판본으로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "벌이 윙윙거리는 이유와 꽃가루를 옮기는 과정을 어린이 눈높이로 소개한다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+      "title": "The Moon and the Cap",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "바람에 날아간 모자를 달이 쓰는 짧은 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "바람에 잃어버린 모자를 달이 쓴다고 상상하며 위로받는 아이의 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0dbd25b2-1b28-4f7a-8149-7ee655de1a30",
+      "title": "Thembi and the Singing Tree",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "안경을 쓰게 된 소녀의 따뜻한 이야기로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "시력이 나빠 친구들과 어울리기 어려웠던 템비가 안경을 얻고 자신감을 되찾는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "0ef16b81-746b-4b52-b9e8-34fee9114538",
+      "title": "Dance, Khuzwayo, dance!",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "무대가 두려운 소년이 친구 도움으로 전통 춤을 추는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "쿠즈와요가 친구들과 전통춤을 연습하며 무대에 대한 두려움을 이겨내는 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "12167955-503d-45ca-a5b3-3293b16369b9",
+      "title": "The Boy Who Always Hears \"Don't!\"",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "장애가 있는 소년이 꿈과 시로 위로받는 아동 이야기이며 놀림은 짧게 언급될 뿐이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "몸이 약해 활동에 제약을 받는 소년이 가족의 지지와 시·상상 여행에서 기쁨을 찾는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+      "title": "Counting on Moru",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "교사의 체벌(때림·뺨)이 나오지만 교훈 중심의 아동 이야기라 어린이도 읽을 수 있는 수준이다.",
+        "flag_pages": [
+          6,
+          8,
+          9
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "교사의 반복적인 체벌과 모욕에 이어 막대기로 때리고 뺨을 때리는 장면이 등교 거부의 핵심 원인으로 구체적으로 제시된다.",
+        "flag_pages": [
+          6,
+          8,
+          9
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "1405cec3-121e-4249-928e-24eda19ef1fe",
+      "title": "Stage Fright",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "무대 공포를 이겨내는 소녀의 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "노래를 좋아하는 참파가 친구의 응원과 연습으로 공연 불안을 극복하는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+      "title": "Granddad is Sick",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "할아버지의 병과 손 씻기·마스크를 다룬 쉬운 위생 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아픈 할아버지를 방문하며 기침 예절·마스크·손 씻기를 배우고 회복 소식을 듣는 어린이 위생 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+      "title": "Creatures of Old",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "화석과 공룡을 소개하는 아동 과학책이며 포식 묘사는 가볍다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "공룡의 뼈와 발자국·알 화석을 통해 고생물학의 추론 과정을 알려 주는 아동 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "1a291673-8770-4f1b-9447-f68c167d83fd",
+      "title": "Sister! Sister! Why is the Sky So Blue?",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "하늘이 파란 이유를 남매의 시로 풀어낸 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "남매의 상상 놀이와 대화를 통해 하늘이 파란 이유를 설명하는 어린이 과학 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "1cf94b85-9db1-4e5d-8a81-270657698e5b",
+      "title": "Feathered Friends",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "펭귄을 소개하는 한 쪽짜리 아동 그림책 서문으로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "남극의 여러 펭귄과 각 개체의 특별함을 소개하며 어린이의 동물 보호 관심을 북돋운다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "1e608cea-13ac-4a16-ad77-a5b918f9dd91",
+      "title": "The Bounce",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "바운스하는 개의 이야기로 꼬리 잡아당김 정도 외에 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "이웃집을 찾아다닌 개가 꼬리와 귀를 잡아당기는 행동을 싫어하며 자기 보호자와의 사랑을 깨닫는 동화다.",
+        "flag_pages": [
+          5
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "1effbe88-337f-4151-ac5c-614c31ad0968",
+      "title": "The Village Leader",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "미얀마 여성 마을 이장의 짧은 전기로 과거 분쟁은 한 줄 배경으로만 나온다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "분쟁 뒤 가난했던 마을에서 여성 지도자가 주민을 돕고 생활환경을 개선하는 과정을 아동용 전기로 소개한다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "211f2b73-3f44-48c0-b5ac-d9430319e362",
+      "title": "The Biscuit Jar Must Fall",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "과자 병을 꺼내려 협동하는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아이들이 높은 선반의 과자통을 꺼내려 협력하는 그림책으로 위험한 시도에는 다칠 수 있다는 경고가 함께 나온다.",
+        "flag_pages": [
+          6,
+          7,
+          8,
+          10,
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+      "title": "The Queen",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "미얀마 여왕의 짧은 전기이며 남편의 전사는 한 줄 언급에 그친다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "남편인 왕의 전사와 왕비의 탈출이 생애 이야기의 일부로 제시되어 전쟁 속 죽음에 관한 기준에 해당한다.",
+        "flag_pages": [
+          1
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+      "title": "Sister! Sister! Where Does the Sun Go at Night?",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "해가 밤에 어디 가는지 상상하는 아동 시 그림책이며 악마 이야기는 동화적 수준이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "해를 삼키는 괴물과 피 묻은 노을은 아이의 짧은 상상이며 결말은 지구 자전으로 낮과 밤을 설명하는 아동 과학책이다.",
+        "flag_pages": [
+          2,
+          3
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+      "title": "Bathtub Safari",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "욕조에서 상상 놀이를 하는 아주 짧은 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "목욕 시간을 사파리 모험으로 상상하는 유아용 놀이 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "2b4b8bc9-c7a1-499f-a2e3-23561f118e5a",
+      "title": "Tara Finds Her Stars",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "야생동물 사진가 소녀의 짧은 여행 이야기로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "야생동물 사진가 타라가 조상의 마을로 여행하며 숲과 별을 즐기는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+      "title": "How Hen Got Her Cluck",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "닭이 우는 이유를 설명하는 아동 민담이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "암탉이 다른 새들의 알 크기를 비교하다 자신의 울음소리를 얻게 되는 유쾌한 동물 설화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "2e33da2d-0eda-48f5-a269-78acaf9ccf1e",
+      "title": "Big-Eyed Bee",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "거만한 꿀벌이 거미줄과 독 꽃에서 위험을 겪고 교훈을 얻는 우화이며 위협은 동화 수준이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "벌이 거미줄과 식충식물의 위험에서 구조되며 협동을 배우는 동화로 위협은 있으나 잔혹한 피해 묘사는 없다.",
+        "flag_pages": [
+          10,
+          11,
+          13,
+          15,
+          16,
+          18
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+      "title": "The boy who only ate pancakes",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "호박·채소를 몰래 먹이는 팬케이크 이야기로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "팬케이크만 먹던 아이가 채소와 과일을 넣은 팬케이크를 즐기게 되는 식생활 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+      "title": "The Storybook Princess",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "질문 많은 아이와 저주받은 공주 이야기로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "질문을 좋아하는 아이가 이야기 속 공주의 마법을 풀고 직접 이야기를 읽어 주는 독서 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+      "title": "A Walk Among Trees",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "과일나무를 소개하는 인도 아동 논픽션이며 나무에 귀신이 산다는 미신은 가볍게 언급된다.",
+        "flag_pages": [
+          22
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "왕과 왕자의 과수원 산책을 틀로 과일나무의 생김새·이용·생태를 소개하며 감옥 위협은 짧은 동화적 표현에 그친다.",
+        "flag_pages": [
+          1
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "38155502-537b-4a7f-89fa-56e63a849363",
+      "title": "Mother Nature's Bad Hair Day",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "새집 왕관으로 끝나는 자연의 여왕 동화이며 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아이들이 새집 왕관으로 자연의 여왕과 새들을 함께 돕는 환경 판타지 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+      "title": "Transport",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "탈것 이름을 익히는 아주 쉬운 아동 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "가족의 결혼식 방문을 배경으로 배·버스·비행기 등 교통수단을 익히는 초등 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3bdb1eb4-4b4d-4bb1-9bc9-e20804970e7e",
+      "title": "Garden of Medicines",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "채소의 효능을 소개하는 정보책이며 기생충·설사 등 건강 언급과 살충제 제조법(소변·담배잎)이 있어 아이 대상이라기보다 일반 자료에 가깝다.",
+        "flag_pages": [
+          8,
+          16
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "hold",
+        "reasons": "채소의 질병 치료 효능을 단정하고 담뱃잎과 가축 소변을 끓이는 살충제 제조법까지 제시하여 어린이용 적합성의 사람 검토가 필요하다.",
+        "flag_pages": [
+          3,
+          4,
+          7,
+          8,
+          13,
+          15,
+          16,
+          17
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "3cb06b50-ca61-47ae-9b84-f3f7a4a1ac8e",
+      "title": "We Are All Nepali",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "네팔의 다양한 민족 문화를 소개하는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "네팔 여러 공동체의 인사말과 축제를 소개하며 문화적 다양성을 존중하도록 돕는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+      "title": "Safety",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "교통안전을 가르치는 아주 쉬운 아동 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "친구들과 학교에 가는 상황에서 횡단보도·헬멧·안전벨트 사용을 알려 주는 어린이 안전책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "469c59e5-a452-4d51-ae6f-398794bade2b",
+      "title": "Come stay with me",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "거북이와 토끼의 우정을 그린 짧은 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "다친 할머니를 돌보러 간 부모를 기다리는 동안 친구 집에 머물고 회복한 할머니와 재회하는 따뜻한 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+      "title": "Foxy Joxy Plays a Trick",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "수박에 물을 채워 속인 여우가 벌 받는 우화이며 폭력 묘사는 가볍다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "수박 장사로 속임수를 쓰던 여우가 수박 속에 들어가 공처럼 굴러다니는 과장된 벌을 받고 정직을 배우는 동물 우화다.",
+        "flag_pages": [
+          11,
+          12
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "4a565cd9-9418-45c9-a483-d295bba3213d",
+      "title": "Why Hippos Have No Hair",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "토끼가 불에게 부탁해 하마 털이 사라졌다는 아프리카 민담으로 동화적 수준이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "토끼의 보복으로 하마의 털이 타 없어지는 장면은 있으나 상처를 잔혹하게 묘사하지 않는 동물 유래 설화다.",
+        "flag_pages": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "4b63c1a6-1e6a-438a-a2e7-0bcd64f3209d",
+      "title": "Gul in Space",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "우주정거장에서 생활하는 소녀를 그린 운문 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "굴과 고양이의 상상 우주여행을 통해 무중력·우주식·우주정거장 생활을 소개하는 아동 과학 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+      "title": "We Are All Nepali",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "네팔의 다양한 민족을 소개하는 같은 책의 Let's Read 판본이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "학교 축제에서 만난 네팔 여러 민족의 언어와 문화를 통해 다양성의 가치를 배우는 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+      "title": "Tools for Rice Farming",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "벼농사 도구를 소개하는 쉬운 아동 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "가족의 벼농사를 통해 쟁기·갈퀴·삽·낫 등을 농기구의 용도로 소개하는 어린이 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "50d06c38-8a96-44c3-9199-f9a828f0e548",
+      "title": "Circles",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "독수리 모자가 죽음과 순환을 보여 주는 그림책으로 사체 묘사는 절제되어 있다.",
+        "flag_pages": [
+          2,
+          3
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "영양의 자연사와 남은 뼈 사이에 자라는 생명을 통해 죽음과 생태 순환을 차분하게 설명하는 아동 그림책이다.",
+        "flag_pages": [
+          3,
+          4,
+          5
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "50e1932d-f34a-4347-a90e-1e455b791e43",
+      "title": "Sister! Sister! Where Does the Sun Go at Night?",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "해가 밤에 어디 가는지 상상하는 아동 시 그림책이며 악마 이야기는 동화적 수준이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "괴물이 해를 먹는다는 상상은 짧은 동화적 비유이고 남매의 대화는 지구 자전과 밤낮의 원리를 설명한다.",
+        "flag_pages": [
+          2,
+          3
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+      "title": "The Journalist",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "미얀마 여성 언론인의 전기로 군사 쿠데타와 투옥이 언급되어 어린이보다 일반 독자에게 적합하다.",
+        "flag_pages": [
+          4
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "민주주의와 독립을 위해 활동한 언론인 부부가 군사 쿠데타 이후 반복적으로 탄압·투옥되는 정치적 박해를 다룬다.",
+        "flag_pages": [
+          3,
+          4,
+          5
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "54a620df-93ad-4c2b-98cf-d27e5c389407",
+      "title": "Keeping Clean",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "손 씻기와 마스크를 알려 주는 쉬운 위생 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "집 청소·손 씻기·마스크·음식 덜어 먹기를 통해 감염 예방 습관을 가르치는 아동 위생책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+      "title": "The Tree",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "나무의 구조를 누적 반복으로 보여 주는 쉬운 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "반복되는 문장으로 나무의 뿌리·줄기·잎·꽃·열매와 씨앗의 성장을 익히는 어린이 자연책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "582d036f-0dcf-4823-a569-aad0235345fa",
+      "title": "Banzi’s Busy Bees",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "꿀벌을 정원으로 다시 부르는 할머니와 손자의 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "반지와 할머니가 꽃을 심고 물을 마련해 정원으로 벌을 다시 불러오는 환경 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+      "title": "Under the Invisibility Cloak",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "스마트 섬유와 투명 망토를 소개하는 아동 과학 이야기이며 군인 사용 언급은 한 줄이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "숨바꼭질에서 출발해 천연섬유·스마트 섬유·투명 망토 기술을 탐구하는 어린이 과학 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+      "title": "Dolly and Her Little Red Umbrella",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "잃어버린 우산을 찾는 오리의 운문 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "오리 돌리가 잃어버린 빨간 우산을 찾으며 친구들의 친절을 만나고 할머니와 재회하는 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "5d8c292f-2cdf-414c-acab-90716d09f4ce",
+      "title": "A Dancer’s Tale",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "남아공 발레리나의 일생을 쉬운 운문으로 쓴 아동 전기이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "필리스의 발레 경력과 어린이 무용교육 활동을 중심으로 노력과 꿈을 소개하며 결혼은 생애 배경에 그친다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "5edb2f85-d159-4c82-8f39-ce2e61e00136",
+      "title": "Dance, Mihlali!",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "공연이 두려운 소녀를 할머니 선물이 돕는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "공연을 걱정하던 미흘랄리가 할머니의 선물과 연습으로 무대에서 즐겁게 춤추는 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "5ee9e949-a241-43e0-afb9-acc2ad9ace03",
+      "title": "Prach and Sathae",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "괴롭힘과 금품 갈취를 해결하는 학교 이야기로 교훈 중심이며 주먹 위협은 가볍다.",
+        "flag_pages": [
+          2,
+          8
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "상급생의 협박과 금품 갈취를 교사·보호자에게 알리고 사과와 반환으로 해결하는 초등학생 대상 학교폭력 예방 이야기다.",
+        "flag_pages": [
+          2,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "60f94026-43b7-48ec-90ef-d9ea07a5c975",
+      "title": "The Auto That Flew",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "하늘을 나는 오토릭샤의 판타지 동화이며 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "마법으로 하늘을 날게 된 삼륜차와 승객들이 가족과 익숙한 일상의 소중함을 깨닫는 아동 판타지다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "631d996a-2584-4b27-ab8a-3d721da35368",
+      "title": "Senses",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "오감을 소개하는 아주 쉬운 아동 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "고양이·자동차·꽃·음식·담요 같은 친숙한 예로 오감을 배우는 어린이 기초 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6471807e-d008-4d99-85f2-37687f8c49a7",
+      "title": "Do and don't",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "하기 싫은 일과 좋아하는 일을 대비하는 아주 쉬운 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "등교 준비를 거부하던 아이가 소풍 소식에 마음을 바꾸는 모습을 일상적인 배변 유머와 함께 그린다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+      "title": "Peter's Peanuts",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "땅콩을 요리해 파는 아이의 쉬운 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "피터가 친척과 땅콩을 수확·요리하고 직접 길러 판매하는 과정을 담은 어린이 생활 학습책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "67fa7124-e200-4f1e-8c86-7f574a2cb124",
+      "title": "The fish and chicken’s wedding",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "오해와 놀림을 극복하는 닭과 물고기의 결혼 동화이며 코끼리의 놀림은 순화되어 있다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "고아인 닭이 놀림과 홍수의 어려움 속에서도 친절을 실천하고 물고기와 가족을 이루는 동물 동화다.",
+        "flag_pages": [
+          5,
+          7,
+          8
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+      "title": "Come back, cat!",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "고양이를 부르는 아주 쉬운 반복 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "장난꾸러기 고양이를 부르며 함께 놀고 잠드는 일상을 짧고 반복적인 문장으로 그린 유아 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "69985581-b57e-4f1a-ac58-04895ecb524d",
+      "title": "The best thing ever",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "장난감 대신 주변 사물로 집을 짓는 아이의 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "무지가 할머니 집으로 가는 길에 발견한 물건들로 멋진 집을 만드는 창의 놀이 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+      "title": "Three Gifts",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "지식의 집을 고른 막내딸 우화로 아동에게 적합하다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "세 딸이 물려받은 쌀·금·책의 집을 대비해 독서와 배움의 가치를 전하며 아버지의 죽음은 묘사 없이 언급한다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6aab24e8-62cb-4f61-b3a3-18fb8756d829",
+      "title": "How Heavy is Heavy",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "무게 개념을 설명하는 아동 수학·과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "깃털·돌·코끼리·물병을 비교하며 무게와 킬로그램을 배우도록 구성한 어린이 수학·과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6c3687fb-67cb-4760-99bf-0bb9bea36959",
+      "title": "Lost in the Internet",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "인터넷 구조를 동화로 설명하는 아동 정보책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "인터넷에 들어간 아이의 모험으로 패킷·주소·암호화를 설명하며 몸을 조각낸다는 말도 실행되지 않는 데이터 전송 비유다.",
+        "flag_pages": [
+          8,
+          9
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6d51abae-3339-4dfd-bd6e-e13ac12c2ce6",
+      "title": "We Are All Animals",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "사람도 동물이라는 연극형 아동 그림책이며 가벼운 말장난만 있다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아이와 동물들이 눈·귀·발·꼬리 등을 비교하며 인간도 동물임을 배우는 유쾌한 아동 대화극이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6e008663-b074-453e-ab01-475ec2012b84",
+      "title": "How Heavy is Heavy",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "같은 무게 설명 책의 Let's Read 판본으로 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "동물과 생활 속 물건을 기준으로 무게의 비교와 킬로그램 개념을 설명하는 어린이 학습책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "6fb266bc-10fe-427c-8eac-66d8802d97de",
+      "title": "The Birthday Party",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "쪽수가 교사용 활용 안내뿐이지만 아동 출판사의 글 없는 그림책이며 걸리는 내용이 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "hold",
+        "reasons": "글 없는 그림책의 활용 안내만 제공되고 실제 생일 이야기의 그림이나 장면 설명이 없어 본문 적합성을 확인할 수 없다.",
+        "flag_pages": [
+          1
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+      "title": "Sister Where Does the Sun Go at Night?",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "남매가 해가 어디로 가는지 상상하는 동화시로, 어둠 악마가 해를 먹는다는 상상 장면이 있으나 동화 수준이다.",
+        "flag_pages": [
+          2
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "괴물과 해의 싸움은 밤을 설명하려는 아이의 짧은 상상이며 실제 설명은 지구 자전에 초점을 맞춘다.",
+        "flag_pages": [
+          2,
+          3
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+      "title": "Grandson Wants to Draw",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "할아버지와 손자가 그림을 그리는 아주 짧은 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "손자가 할아버지의 망치·식물·소를 그리는 모습을 반복 문장으로 제시하는 유아 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "73115851-7307-4b76-9c04-0e69cc3fc740",
+      "title": "How Hen Got Her Cluck",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "암탉이 알 크기를 견주다 울음소리를 얻는 아동 유래담이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "자기 알을 자랑하던 암탉이 오리·거위·칠면조·타조의 알을 차례로 비교하는 아동 동물 설화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+      "title": "A Fish and a Gift",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "어부 아빠가 선물을 가져오는 아동 그림책이며 어부와 서퍼의 다툼과 작은 상어도 순하게 다뤄진다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "어부 아버지의 하루와 아들에게 줄 선물을 그리며 과거의 다툼과 상어 구조도 잔혹한 묘사 없이 다룬다.",
+        "flag_pages": [
+          9,
+          10,
+          11
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "7a251404-9fc9-4787-99e7-195dc3560675",
+      "title": "Tine and the Faraway Mountain",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "에베레스트에 오른 여성 등반가의 위인 이야기로 위험 언급이 있으나 아동 독자용으로 절제돼 있다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "악천후와 물자 손실을 이기고 에베레스트에 오른 여성 산악인의 꿈과 도전을 어린이용 전기로 소개한다.",
+        "flag_pages": [
+          14,
+          15
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+      "title": "The Nun",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "미얀마 여성 승려의 성평등 이야기로 종교 설명이 있으나 아동용으로 순하다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "여성 출입 제한을 경험한 소녀가 수녀가 되어 평등을 실천하는 생애를 소개하며 교리나 설교를 중심에 두지 않는다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "7f38a7db-b3d9-495c-bd5c-e3490b52d908",
+      "title": "How to help someone in water",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "물에 빠진 사람을 돕는 안전 수칙을 알려 주는 아동용 정보 책이며 익사와 심폐소생술 언급이 안전 목적이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "물에 직접 들어가지 말고 도구와 성인의 도움을 이용하도록 가르치는 어린이 수상안전 교육책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+      "title": "Trees",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "나무의 쓰임을 알려 주는 쉬운 아동 낱말책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "나무의 각 부분과 음식·종이·그늘 등 생활 속 쓰임을 익히는 초등 자연 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "863d9314-232a-4915-b9ce-b845bfc83eba",
+      "title": "Satya, Watch Out!",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "움직임이 많은 아이 사티아와 엄마의 농장 나들이를 그린 따뜻한 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "활동적인 사티야가 어머니와 자연을 탐험하고 가족의 돌봄을 받으며 동물의 움직임을 배우는 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+      "title": "The Best Gift",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "여러 재능을 시도하며 친절이 가장 큰 재능임을 배우는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "여러 재능을 탐색하던 아이가 넘어진 동생을 보살피며 친절이 가장 좋은 재능임을 깨닫는 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "88fc47ae-f153-421b-a823-87ddef9b3117",
+      "title": "Maggy and Doris the Cat",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "마기와 고양이 도리스를 다룬 아주 쉬운 아동 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "매기와 고양이 도리스의 놀이·휴식·방문객을 통해 반려동물과의 일상을 소개한다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+      "title": "Tortoise Finds His Home",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "거북이가 자기 집을 찾다 폭풍에서 껍데기가 집임을 깨닫는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "동물 친구들과 집을 찾던 거북이가 폭풍 속에서 자신의 등딱지가 집임을 발견하는 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "8ae9af8f-0299-4af5-a55f-5759c70f2710",
+      "title": "Gul in Space",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "소녀 우주비행사 굴의 우주정거장 생활을 그린 아동 운문 그림책으로 과학 해설이 붙는다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "굴과 고양이가 우주정거장에서 먹고 씻고 잠자는 상상 모험으로 우주생활을 소개하는 어린이 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "97722ec6-3c7f-41b3-a5d8-11c6d2e54c92",
+      "title": "What Does The Firefly Have?",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "자기가 특별한지 고민하던 반딧불이가 자기 빛을 깨닫는 아동 운문 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "다른 곤충들과 자신을 비교하던 반딧불이가 자신의 빛을 발견하고 자신감을 얻는 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "97e546ff-c82b-4da0-8bce-675718f87812",
+      "title": "Brave Bora",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "주사가 무서운 보라가 용기를 내는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "주사를 무서워하던 보라가 보호자와 의사의 도움으로 진료를 마치는 유아용 병원 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "9c2a5650-e605-45dc-bf2a-ca84b0d17732",
+      "title": "We Are All Animals",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "사람도 동물임을 유쾌하게 말하는 아동 대화극이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "인간 아이와 동물들이 신체와 능력을 익살스럽게 비교하며 함께 살아가는 존재임을 확인하는 아동 대화극이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "9d091cab-b07c-4b25-bda5-25271c079df0",
+      "title": "The Moon and the Cap",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "바람에 날아간 모자를 달이 써 보는 짧은 아동 이야기이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "나무에 걸린 모자를 달이 가져갔다고 상상하며 새 모자를 받고 기뻐하는 아이의 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+      "title": "Drum",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "북 문화와 쓰임을 설명하는 정보글로 장례와 가축 도난 언급이 짧게 있으나 걸리는 묘사는 없다.",
+        "flag_pages": [
+          4,
+          5
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "축제·마을 모임·장례·예배에서 북을 사용하는 문화를 설명하며 죽음이나 종교를 자극적으로 다루지 않는다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+      "title": "The Box",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "상자 하나로 노는 아주 짧은 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "아이들이 빈 과일·채소 상자를 새로운 놀잇감으로 활용하는 유아용 상상 놀이 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+      "title": "The Dream Pillow",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "악몽을 이야기 베개로 바꾸는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "무서운 꿈을 꾸는 아이가 부모와 꿈을 이해하고 좋아하는 이야기를 베개에 넣어 안심하는 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+      "title": "Devi and Bonda",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "로봇 친구 본다와 소녀 데비의 우정을 그린 아동 SF 이야기이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "휠체어를 사용하는 소녀와 로봇 친구의 놀이·돌봄·감정 발견을 다룬 따뜻한 아동 과학 판타지다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "a5108dec-b1e6-4a17-b27a-2e50fee8dcb4",
+      "title": "Sister! Sister! Where Does Thunder Come From?",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "천둥이 어디서 오는지 상상하고 과학 설명을 듣는 아동 운문 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "천둥에 대한 괴물·오토바이·주사위 상상을 거쳐 과학 원리를 설명하며 체벌은 짧은 가정적 언급에 그친다.",
+        "flag_pages": [
+          3
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+      "title": "My Big Sister Can See Dragons",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "언니가 용을 본다고 속이는 동생의 아동 그림책으로 나쁜 용 공포는 가볍다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "언니가 지어낸 용 놀이 때문에 동생이 잠시 겁을 먹지만 상상임이 밝혀지는 자매 이야기다.",
+        "flag_pages": [
+          13,
+          15
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+      "title": "The Generous Crow",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "노래도 춤도 못하지만 나눔을 잘하는 까마귀 아동 우화이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "노래와 춤을 배우려다 실망한 까마귀가 먹이를 나누는 자신의 장점을 발견하는 아동 우화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "a82f1382-7d33-4c79-a735-c68630444cc6",
+      "title": "The Best Nest",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "새 둥지를 고르는 아주 짧은 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "파랑새가 더 좋은 둥지를 찾아 여러 집을 비교하는 짧은 동물 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+      "title": "A Tiny Seed",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "왕가리 마타이의 나무 심기를 그린 아동용 위인 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "왕가리 마타이가 나무 심기로 여성과 지역사회를 돕는 생애를 소개하며 사망은 간단히 언급하는 아동 전기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ada23d92-0008-4d36-817d-d9b263a6dc96",
+      "title": "Sniffles",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "감기 전염과 예방을 알려 주는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "축구를 좋아하는 디비야와 친구들의 감기를 통해 바이러스 전파와 위생 습관을 배우는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "b0041690-5994-46aa-b46f-eff9bf36173b",
+      "title": "Is This My Home?",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "소녀가 집이 어디까지인지 찾아 지구를 사랑하게 되는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "소녀가 여러 자연환경을 여행하며 지구 전체가 모두의 집임을 깨닫는 환경 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+      "title": "This is Mara\\'s family",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "마라의 가족을 소개하는 매우 쉬운 아동 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "마라의 형제자매·부모·할머니와 각자의 일상을 소개하는 유아 가족 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "b11f28f9-baa9-4312-84bd-c652bd979eeb",
+      "title": "Message in the Sand",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "광산 폐수에 맞서 모래에 SOS를 쓰는 소년의 환경 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "죽어 가는 물고기를 본 소년이 모래 위 메시지로 광산 회사의 오염 배출을 멈추게 하는 환경 동화다.",
+        "flag_pages": [
+          3
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "b28326dd-a4e3-4098-987f-2dc209dda889",
+      "title": "Sister! Sister! Why is the Sky So Blue?",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "하늘이 왜 푸른지 상상과 과학으로 풀어 주는 아동 운문 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "하늘을 바다나 푸른 옷으로 상상하는 남매의 대화에서 출발해 빛의 산란을 설명하는 아동 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+      "title": "Together We're Strong",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "알베르티나 시술루의 일대기로 아동 출판사 그림책이지만 한밤 경찰 수색, 남편의 종신형, 본인 투옥 등 아파르트헤이트 시대 내용이 있다.",
+        "flag_pages": [
+          12,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "알베르티나 시술루의 성장과 함께 인종분리 통행증 반대운동·경찰 급습·부부의 장기 투옥을 다룬다.",
+        "flag_pages": [
+          12,
+          13
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+      "title": "A Day Out",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "바닷가 하루를 그린 글이 거의 없는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "바닷가에서 보고 놀고 먹으며 보낸 즐거운 하루를 짧은 말로 표현하는 유아 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ba9c8f31-9939-45fb-b766-a6448f316163",
+      "title": "Clever Pig",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "돼지와 숨바꼭질하고 친구를 기다리는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "사라진 돼지를 그리워하던 아이가 새끼들과 돌아온 돼지를 맞아 함께 노는 유아 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+      "title": "The Humanitarian",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "미얀마 여성 인도주의 활동가 전기로 분쟁과 피난 언급이 짧게 있어 아동용이지만 all로 둔다.",
+        "flag_pages": [
+          3
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "미얀마 카친 지역의 지속된 분쟁과 폭력에 따른 피란·교육 및 의료의 어려움을 구호활동의 핵심 배경으로 다룬다.",
+        "flag_pages": [
+          3,
+          4
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+      "title": "How Ant Saved Dove",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "개미가 비둘기를 구하는 이솝식 우화이며 아이들이 새를 잡으려는 장면도 순하게 해결된다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "비둘기에게 구조된 개미가 사냥하려는 소년을 물어 은혜를 갚는 동물 우화로 죽음이나 상해가 실제로 묘사되지는 않는다.",
+        "flag_pages": [
+          17,
+          18,
+          19,
+          22
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+      "title": "Keeping Clean",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "손 씻기와 마스크 등 위생을 알려 주는 아동 책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "손 씻기·마스크 착용·청소·공용 수저 사용으로 질병을 예방하는 습관을 가르치는 어린이 위생책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+      "title": "A Beautiful Day",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "소풍 가는 가족과 동물 친구를 그린 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "니컬러스가 가족·친구·동물들과 강가에서 소풍과 놀이를 즐기는 밝은 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "cb763542-a8dd-4233-9798-9220589cc919",
+      "title": "I Love My Planet",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "환경 보호 실천을 알려 주는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "어린이들이 재활용·절수·나눔·걷기·식물 기르기로 지구를 돌보는 실천을 소개한다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "cc836a33-e9ea-473c-a232-9a65862c4126",
+      "title": "I Will Help You",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "왜가리와 소년이 서로 돕는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "다친 왜가리를 도운 아이가 잃어버린 동전을 찾을 때 도움을 돌려받는 상호 배려 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+      "title": "May Searches for the Sea",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "선생님의 책으로 바다를 만나는 소녀의 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "바다를 보고 싶어 하는 메이가 선생님과 책을 통해 새로운 풍경과 자기 마을의 아름다움을 발견한다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "d46b3d1c-9ca8-4007-926b-f2e47d10ca3d",
+      "title": "Tara Finds Her Stars",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "야생동물 사진가 소녀가 고향으로 가는 여정을 그린 아동 이야기이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "사진가 타라의 기차·배·숲 여행을 통해 자연과 고향을 향한 설렘을 전하는 아동 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "d618616f-429a-4f55-8dea-3a00b0cdd3e1",
+      "title": "How do Airplanes Fly?",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "비행기가 나는 원리를 새에 빗대 설명하는 아동 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "새를 관찰하는 사를라의 호기심에서 출발해 비행기의 날개·엔진·활주로·조종사를 소개하는 어린이 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "d74daf84-0582-4c06-917d-c2587ae6dd7e",
+      "title": "The Golden Bird",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "황금새가 가난한 이들에게 깃털을 나눠 주는 아동 민담으로 새의 희생 장면이 있으나 부활로 끝난다.",
+        "flag_pages": [
+          26,
+          28
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "황금새를 쫓다 사람들이 죽고 공주가 고통스러워하는 새의 깃털을 뽑아 죽음에 이르게 하는 희생 장면이 줄거리의 핵심이다.",
+        "flag_pages": [
+          7,
+          8,
+          23,
+          26,
+          28
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
+      "title": "Elders",
+      "source": "african_storybook",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "자녀에게 고기를 적게 주던 부모가 반성하는 짧은 아동 민담이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "음식을 불공평하게 나누던 부모가 자녀의 행동을 통해 잘못을 깨닫고 용서를 구하는 가족 우화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "dd9df88b-0f1f-455c-8ea8-49061548ab79",
+      "title": "The Hare's Story",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "hold",
+        "reasons": "본문 쪽이 0개라 판정할 재료가 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "hold",
+        "reasons": "토끼 이야기라는 제목 외에 본문 페이지가 전혀 없어 내용과 연령 적합성을 판정할 수 없다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "hold"
+    },
+    {
+      "id": "e18f8c0b-3a16-4012-ae6b-b00fc76c4036",
+      "title": "One Summer Afternoon",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "소년들이 어린 두루미를 쫓다 죽게 하고 부모 새가 애도하는 슬픈 장면이 있으나 묘사가 절제되고 교훈 중심이다.",
+        "flag_pages": [
+          8,
+          9
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "아이들이 새끼 두루미를 쫓다 막대기로 죽이고 부모 새의 오랜 애도를 지켜보는 현실적인 동물 가해와 죽음이 중심이다.",
+        "flag_pages": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+      "title": "What If?",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "상상 놀이를 하는 소년을 그린 아동 운문 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "양치하던 열 살 아이가 목·다리·팔·귀가 특별해지는 모습을 상상하는 익살스러운 아동 시 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "e2a18ad0-fc00-459d-80b9-2ba62e69a5b7",
+      "title": "Creatures of Old",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "화석과 공룡을 소개하는 아동 과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "공룡과 옛 생물의 뼈·알·발자국 화석을 탐정 놀이처럼 살펴보도록 이끄는 아동 자연과학책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+      "title": "I Am Not Afraid!",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "어둠 속 소리를 확인하며 두려움을 이기는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "어둠 속 정체 모를 모양과 소리가 고양이·우물·가족임을 알아가며 두려움을 덜어 내는 유아 이야기다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "e68631eb-7731-4772-9d0c-2aa09d275e3e",
+      "title": "The Humanitarian",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "미얀마 여성 인도주의 활동가 전기로 분쟁과 피난 언급이 짧게 있어 아동용이지만 all로 둔다.",
+        "flag_pages": [
+          3
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "카친 지역 분쟁으로 주민들이 폭력을 피해 집을 떠나고 학교와 의료 이용에 어려움을 겪는 상황을 구호활동의 배경으로 다룬다.",
+        "flag_pages": [
+          3,
+          4
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "e94651f3-ed43-46c3-a581-8acded2a547c",
+      "title": "Baby Talk",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "갓 태어난 동생과 적응하는 오빠를 그린 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "타요가 갓 태어난 여동생의 울음과 배고픔·낯가림·이앓이를 이해하며 정을 쌓는 가족 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+      "title": "Coding Is Everywhere",
+      "source": "gdl",
+      "license": "CC-BY-4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "코딩이 무엇인지 쉽게 알려 주는 아동 책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "영화·게임·건물·로봇의 예로 코딩을 소개하고 어린이의 호기심과 도전을 격려하는 입문 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "ec67c339-60b2-426f-b6ad-38baa97eb238",
+      "title": "The Auto That Flew",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "하늘을 나는 오토릭샤 이야기이며 걸리는 내용이 없는 아동 동화이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "하늘을 나는 꿈을 이룬 삼륜차가 가족과 일상의 목적을 소중히 여기게 되는 아동 판타지 동화다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "f9a848e5-64a9-4c32-b8ae-db06d29a4033",
+      "title": "Best Friends",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "절친과 새 친구를 함께 사귀는 아동 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "단짝의 결석을 계기로 여러 친구와 어울리며 우정을 넓혀 가는 학교생활 그림책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+      "title": "I Can See Clearly",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "잘 보이는지 묻고 답하는 아주 쉬운 아동 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "글씨·노래·할머니·새·나비를 보고 듣는 문답을 반복하고 고양이를 호랑이로 착각하는 유머로 끝나는 어린이 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    },
+    {
+      "id": "fb67ff70-19c9-4a2b-900b-33c209ef2e12",
+      "title": "The Cottonwool Doctor",
+      "source": "book_dash",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "all",
+        "reasons": "여성으로서 남장을 하고 의사가 된 제임스 배리의 전기로 권총 결투와 전쟁 병원 언급이 짧게 있다.",
+        "flag_pages": [
+          8,
+          9
+        ],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "teen",
+        "reasons": "여성의 의사 진출을 다룬 전기지만 귀를 자르겠다는 위협과 실제 권총 결투 및 전쟁 부상병이 등장한다.",
+        "flag_pages": [
+          8,
+          10
+        ],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": null
+    },
+    {
+      "id": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+      "title": "When Mama is Away",
+      "source": "lets_read",
+      "license": "CC BY 4.0",
+      "claude": {
+        "verdict": "kids",
+        "reasons": "엄마가 없을 때 가족이 집안일을 나누는 아동 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:claude-subagent:kid-judge",
+        "ai_model": "claude-sonnet"
+      },
+      "codex": {
+        "verdict": "kids",
+        "reasons": "엄마가 아픈 사람을 돌보러 떠난 동안 가족이 집안일과 아기 돌봄을 나누는 초등 생활 읽기책이다.",
+        "flag_pages": [],
+        "review": "ai_review",
+        "actor": "ai:codex-cli:kid-judge",
+        "ai_model": "gpt-6-luna"
+      },
+      "agree": "kids"
+    }
+  ]
+}

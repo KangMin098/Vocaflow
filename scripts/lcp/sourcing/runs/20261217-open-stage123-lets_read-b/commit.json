@@ -1,0 +1,133 @@
+{
+  "committed_at": "2026-12-16T15:19:05.234Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 15,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "beautiful day|bregin",
+      "title": "A Beautiful Day",
+      "source": "lets_read",
+      "source_id": "4f793981-7e0b-467c-aad3-860e4d1a116b",
+      "book_id": "0577ded8-8838-44d3-a652-fea86a0cd7af",
+      "state": "신규"
+    },
+    {
+      "key": "bee and the elephant|ravy",
+      "title": "The Bee and the Elephant",
+      "source": "lets_read",
+      "source_id": "d03803e1-dc56-4fec-a23f-965eaf61dc22",
+      "book_id": "c7232226-1e71-44fd-96ea-c6f72e323683",
+      "state": "신규"
+    },
+    {
+      "key": "big juicy apple|mostert",
+      "title": "The Big Juicy Apple",
+      "source": "lets_read",
+      "source_id": "6188fde6-c565-4ac8-83cb-60a469617503",
+      "book_id": "967a834a-01d8-4cff-9514-86f30837df5e",
+      "state": "신규"
+    },
+    {
+      "key": "big mess|tamang",
+      "title": "The Big Mess",
+      "source": "lets_read",
+      "source_id": "dc8fc95d-4fcd-4b68-90f4-703b101c198d",
+      "book_id": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+      "state": "신규"
+    },
+    {
+      "key": "billy to the rescue|selepe",
+      "title": "Billy to the Rescue",
+      "source": "lets_read",
+      "source_id": "891e78b5-e9e1-4c54-8776-76d9783a4922",
+      "book_id": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+      "state": "신규"
+    },
+    {
+      "key": "bounmy has changed|phongsila",
+      "title": "Bounmy Has Changed",
+      "source": "lets_read",
+      "source_id": "970bd8d4-76ca-45a0-82b1-56b64674ed15",
+      "book_id": "60f45448-03d3-46d5-bdd9-56cb14f55798",
+      "state": "신규"
+    },
+    {
+      "key": "bountong s new hat|fengsavanh",
+      "title": "Bountong's New Hat",
+      "source": "lets_read",
+      "source_id": "9656e991-681e-4896-8321-9a99a338601d",
+      "book_id": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+      "state": "신규"
+    },
+    {
+      "key": "brave rima|islam",
+      "title": "Brave Rima",
+      "source": "lets_read",
+      "source_id": "b14e6674-3bfb-4096-981c-94d2d0a5dd71",
+      "book_id": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
+      "state": "신규"
+    },
+    {
+      "key": "brushing is no fun|venkat",
+      "title": "Brushing Is No Fun!",
+      "source": "lets_read",
+      "source_id": "9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a",
+      "book_id": "3ceacdef-a465-4cff-9ad7-7fc1204320ad",
+      "state": "신규"
+    },
+    {
+      "key": "busy mother hen|phetsavong",
+      "title": "Busy Mother Hen",
+      "source": "lets_read",
+      "source_id": "3e25034c-3d43-4274-b585-f276905e122e",
+      "book_id": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+      "state": "신규"
+    },
+    {
+      "key": "dolly and her little red umbrella|wee",
+      "title": "Dolly and Her Little Red Umbrella",
+      "source": "lets_read",
+      "source_id": "d9c7ff37-77af-42aa-93f0-c11e005ec92d",
+      "book_id": "eb4de847-d555-4ec9-a0fc-a4fdacc9edb1",
+      "state": "신규"
+    },
+    {
+      "key": "drake the magical dragon|alliance",
+      "title": "Drake the Magical Dragon",
+      "source": "lets_read",
+      "source_id": "0f67f88d-9c15-4819-a313-a38567ff95ec",
+      "book_id": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+      "state": "신규"
+    },
+    {
+      "key": "dum dum a dum biryani|tirthapura",
+      "title": "Dum Dum-a-Dum Biryani!",
+      "source": "lets_read",
+      "source_id": "f45e17ea-9bfb-4515-a4ca-b73892d94bc6",
+      "book_id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+      "state": "신규"
+    },
+    {
+      "key": "friend for little goat|ghosh",
+      "title": "A Friend for Little Goat",
+      "source": "lets_read",
+      "source_id": "3ffccea3-b48d-46f8-99a7-a93169471800",
+      "book_id": "11906e36-17fd-4611-85d3-e1c1f87420a8",
+      "state": "신규"
+    },
+    {
+      "key": "girl who could not stop laughing|ganapathi",
+      "title": "The Girl Who Could Not Stop Laughing",
+      "source": "lets_read",
+      "source_id": "300a341f-b5d5-4f6a-ad8b-044ac0c87910",
+      "book_id": "01fed43b-8b0f-4ca3-9132-ba3a80994b4c",
+      "state": "신규"
+    }
+  ]
+}

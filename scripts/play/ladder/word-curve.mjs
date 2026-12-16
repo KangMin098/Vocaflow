@@ -147,7 +147,7 @@ function openSea(stages) {
   const firstBridge = bridge.indexOf(true)
   return { ...base, bridgeFreeRun: firstBridge < 0 ? set.length : firstBridge, bridgeFreeTotal: bridge.filter((b) => !b).length, byStage: Object.fromEntries(stages.map((st) => [st, set.filter((b) => b.stage === st).length])), bySource: Object.fromEntries(Object.entries(Object.groupBy(set, (b) => b.source)).map(([k, v]) => [k, v.length])) }
 }
-const openSeaOut = { sw2: openSea([2]), sw3: openSea([3]), sw2and3: openSea([2, 3]) }
+const openSeaOut = { sw1: openSea([1]), sw2: openSea([2]), sw3: openSea([3]), sw2and3: openSea([2, 3]) }
 if (process.argv.includes('--open-sea-only')) {
   console.log(JSON.stringify({ measuredAt: new Date().toISOString(), dictionaryKidCoreRows: kidCore.size, openSea: openSeaOut }, null, 2))
   process.exit(0)

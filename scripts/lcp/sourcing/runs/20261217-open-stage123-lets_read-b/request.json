@@ -1,0 +1,36 @@
+{
+  "utterance": "열린 바다 stage 1–3 보강(lets_read 자체 수준 → Play 단계) 영어 CC BY 그림책 — 2026-12-17",
+  "kind": "picture_book",
+  "genres": [],
+  "originBranch": null,
+  "audience": "any",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "fit",
+  "count": 15,
+  "sources": [
+    "lets_read"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

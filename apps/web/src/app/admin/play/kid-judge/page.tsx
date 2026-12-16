@@ -12,6 +12,7 @@ import { kidAiSuggestionMap, kidInventory, levelLabel, rightsOk, suggestKidBand 
 import kidAiFile from '@/lib/play-factory/kid-judge-ai-20261216.json'
 import kidAiIsland2File from '@/lib/play-factory/kid-judge-ai-island2-20261216.json'
 import kidAiIsland2bFile from '@/lib/play-factory/kid-judge-ai-island2b-20261216.json'
+import kidAiOpenFile from '@/lib/play-factory/kid-judge-ai-open-20261217.json'
 import { loadKidJudgeBooks } from '@/lib/play-factory/kid-judge-server'
 import { OPEN_SEA_LOOPS, openSeaReady, openSeaStock } from '@/lib/play-factory/open-sea'
 import { loadOpenSeaCatalogCounts } from '@/lib/play-factory/open-sea-server'
@@ -31,7 +32,7 @@ export default async function AdminPlayKidJudgePage() {
 
   // 대기열 순서: 권리 통과 → 모으기·잇기(섬 2, 가장 모자람) → 나머지 고리 → 판정 보류 → 레벨.
   const rank = (loop: string | null) => (loop === 'sort_pattern' ? 0 : loop ? 1 : 2)
-  const ai = kidAiSuggestionMap({ books: [...kidAiFile.books, ...kidAiIsland2File.books, ...kidAiIsland2bFile.books] })
+  const ai = kidAiSuggestionMap({ books: [...kidAiFile.books, ...kidAiIsland2File.books, ...kidAiIsland2bFile.books, ...kidAiOpenFile.books] })
   const items: KidQueueItem[] = books
     .filter((b) => b.ageBand === null)
     .sort((a, b) => Number(rightsOk(b.license)) - Number(rightsOk(a.license)) || rank(a.loop) - rank(b.loop) || levelLabel(a).localeCompare(levelLabel(b)) || a.title.localeCompare(b.title))

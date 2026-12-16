@@ -1,0 +1,149 @@
+{
+  "committed_at": "2026-12-16T15:39:31.664Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 17,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "together we re strong|jobson",
+      "title": "Together We're Strong",
+      "source": "lets_read",
+      "source_id": "582addf7-bdad-4da4-8dcd-e38f02b8ac57",
+      "book_id": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+      "state": "신규"
+    },
+    {
+      "key": "gul in space|jha",
+      "title": "Gul in Space",
+      "source": "lets_read",
+      "source_id": "e8412b75-67ca-4770-bc0f-ac5d2a2a6d63",
+      "book_id": "8ae9af8f-0299-4af5-a55f-5759c70f2710",
+      "state": "신규"
+    },
+    {
+      "key": "nun|curro",
+      "title": "The Nun",
+      "source": "lets_read",
+      "source_id": "98e75187-1775-46a2-a459-0af6689b6cf9",
+      "book_id": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+      "state": "신규"
+    },
+    {
+      "key": "tortoise finds his home|damiangibbs",
+      "title": "Tortoise Finds His Home",
+      "source": "lets_read",
+      "source_id": "d65ebef2-d283-4e3b-9581-73a87a693693",
+      "book_id": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+      "state": "신규"
+    },
+    {
+      "key": "i will help you|abbott",
+      "title": "I Will Help You",
+      "source": "lets_read",
+      "source_id": "420a834b-d8f9-4660-80d4-eae7f810ce44",
+      "book_id": "cc836a33-e9ea-473c-a232-9a65862c4126",
+      "state": "신규"
+    },
+    {
+      "key": "generous crow|gowda",
+      "title": "The Generous Crow",
+      "source": "lets_read",
+      "source_id": "0df15b56-e6b9-4f89-b4c5-ae11511d3ded",
+      "book_id": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+      "state": "신규"
+    },
+    {
+      "key": "ghum ghum gharial s glorious adventure|kapur",
+      "title": "Ghum-Ghum Gharial’s Glorious Adventure",
+      "source": "lets_read",
+      "source_id": "547f4252-15b8-4b10-87b8-573dd836ca78",
+      "book_id": "03b46439-cbee-4386-805c-9493300e6719",
+      "state": "신규"
+    },
+    {
+      "key": "sister sister why is the sky so blue|pai",
+      "title": "Sister! Sister! Why is the Sky So Blue?",
+      "source": "lets_read",
+      "source_id": "4515fa66-6616-4d36-b717-949bda550a74",
+      "book_id": "b28326dd-a4e3-4098-987f-2dc209dda889",
+      "state": "신규"
+    },
+    {
+      "key": "sister sister where does the sun go at night|pai",
+      "title": "Sister! Sister! Where Does the Sun Go at Night?",
+      "source": "lets_read",
+      "source_id": "e6b330ab-0658-4b8e-b8e3-0efa7e71d125",
+      "book_id": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+      "state": "신규"
+    },
+    {
+      "key": "three gifts|wee",
+      "title": "Three Gifts",
+      "source": "lets_read",
+      "source_id": "f5045539-3782-4189-94ca-e6d37dcc9e27",
+      "book_id": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+      "state": "신규"
+    },
+    {
+      "key": "my big sister can see dragons|tirona",
+      "title": "My Big Sister Can See Dragons",
+      "source": "lets_read",
+      "source_id": "9aaeed0b-bda9-4b3c-bfd7-f3c14210928c",
+      "book_id": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+      "state": "신규"
+    },
+    {
+      "key": "auto that flew|spillman",
+      "title": "The Auto That Flew",
+      "source": "lets_read",
+      "source_id": "fabc324d-b3a8-4682-ad57-9718f70796bc",
+      "book_id": "ec67c339-60b2-426f-b6ad-38baa97eb238",
+      "state": "신규"
+    },
+    {
+      "key": "sister sister where does thunder come from|pai",
+      "title": "Sister! Sister! Where Does Thunder Come From?",
+      "source": "lets_read",
+      "source_id": "55ab48ca-d171-4747-b311-82632f6d259e",
+      "book_id": "a5108dec-b1e6-4a17-b27a-2e50fee8dcb4",
+      "state": "신규"
+    },
+    {
+      "key": "boy who always hears don t|gonzalez",
+      "title": "The Boy Who Always Hears \"Don't!\"",
+      "source": "lets_read",
+      "source_id": "6ca8890c-4716-4345-8936-4a012f80f100",
+      "book_id": "12167955-503d-45ca-a5b3-3293b16369b9",
+      "state": "신규"
+    },
+    {
+      "key": "one summer afternoon|mahipal",
+      "title": "One Summer Afternoon",
+      "source": "lets_read",
+      "source_id": "bb8dd81c-abb8-47a8-93db-aa9890f0ddd0",
+      "book_id": "e18f8c0b-3a16-4012-ae6b-b00fc76c4036",
+      "state": "신규"
+    },
+    {
+      "key": "how hen got her cluck|nee",
+      "title": "How Hen Got Her Cluck",
+      "source": "lets_read",
+      "source_id": "ffd1e501-9b5a-4654-bf68-02f0fffd0497",
+      "book_id": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+      "state": "신규"
+    },
+    {
+      "key": "mother nature s bad hair day|vibal",
+      "title": "Mother Nature's Bad Hair Day",
+      "source": "lets_read",
+      "source_id": "9db7ca55-ddb6-49bb-9a21-35327feaf886",
+      "book_id": "38155502-537b-4a7f-89fa-56e63a849363",
+      "state": "신규"
+    }
+  ]
+}

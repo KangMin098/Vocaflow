@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-16T15:38:21.150Z",
+  "seed": [
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "grandpa s gold|",
+      "title": "Grandpa’s Gold",
+      "source": "book_dash",
+      "source_id": "grandpas-gold",
+      "book_id": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+      "state": "신규"
+    },
+    {
+      "key": "great cake contest|",
+      "title": "The Great Cake Contest",
+      "source": "book_dash",
+      "source_id": "the-great-cake-contest",
+      "book_id": "a2b6ac8f-e963-4452-8bae-c62e89db96be",
+      "state": "신규"
+    },
+    {
+      "key": "great tidy up|",
+      "title": "The Great Tidy Up",
+      "source": "book_dash",
+      "source_id": "the-great-tidy-up",
+      "book_id": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+      "state": "신규"
+    },
+    {
+      "key": "grumpy cloud|",
+      "title": "Grumpy Cloud",
+      "source": "book_dash",
+      "source_id": "grumpy-cloud",
+      "book_id": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+      "state": "신규"
+    },
+    {
+      "key": "hippo wants to dance|",
+      "title": "Hippo Wants to Dance",
+      "source": "book_dash",
+      "source_id": "hippo-wants-to-dance",
+      "book_id": "5a009eb2-ce38-42fc-bb87-98d8e8c00a53",
+      "state": "신규"
+    },
+    {
+      "key": "how about you|",
+      "title": "How About You?",
+      "source": "book_dash",
+      "source_id": "how-about-you",
+      "book_id": "d6370f32-4637-4849-ab77-7e2dd885b9fa",
+      "state": "신규"
+    },
+    {
+      "key": "how do you sleep|",
+      "title": "How do you sleep?",
+      "source": "book_dash",
+      "source_id": "how-do-you-sleep",
+      "book_id": "059ebcf9-758d-4dc5-99dc-debb44774d56",
+      "state": "신규"
+    },
+    {
+      "key": "how to tame a monster|",
+      "title": "How to Tame a Monster",
+      "source": "book_dash",
+      "source_id": "how-to-tame-a-monster",
+      "book_id": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+      "state": "신규"
+    },
+    {
+      "key": "i can do it|",
+      "title": "I can do it!",
+      "source": "book_dash",
+      "source_id": "i-can-do-it",
+      "book_id": "0f22bcdf-f5b4-46c7-95de-9cf76d9ce52b",
+      "state": "신규"
+    },
+    {
+      "key": "i don t want to go to sleep|",
+      "title": "I don’t want to go to sleep!",
+      "source": "book_dash",
+      "source_id": "i-dont-want-to-go-to-sleep",
+      "book_id": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+      "state": "신규"
+    },
+    {
+      "key": "i hate winter|",
+      "title": "I Hate Winter",
+      "source": "book_dash",
+      "source_id": "i-hate-winter",
+      "book_id": "af176340-f002-487a-bd62-8d0fcc6c52e7",
+      "state": "신규"
+    },
+    {
+      "key": "i m the colour of honey|",
+      "title": "I’m the Colour of Honey",
+      "source": "book_dash",
+      "source_id": "im-the-colour-of-honey",
+      "book_id": "294f4ba2-305b-46ae-9965-7421250583a3",
+      "state": "신규"
+    },
+    {
+      "key": "i will help you|",
+      "title": "I Will Help You",
+      "source": "book_dash",
+      "source_id": "i-will-help-you",
+      "book_id": "0d664487-90c8-4b56-83f9-fc0b13255547",
+      "state": "신규"
+    },
+    {
+      "key": "is there anyone like me|",
+      "title": "Is There Anyone Like Me?",
+      "source": "book_dash",
+      "source_id": "is-there-anyone-like-me",
+      "book_id": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+      "state": "신규"
+    },
+    {
+      "key": "it s my birthday|",
+      "title": "It’s my birthday!",
+      "source": "book_dash",
+      "source_id": "its-my-birthday",
+      "book_id": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+      "state": "신규"
+    },
+    {
+      "key": "it s my book|",
+      "title": "It’s MY book!",
+      "source": "book_dash",
+      "source_id": "its-my-book",
+      "book_id": "0cf29784-ccba-4392-a6f9-a713e44da64c",
+      "state": "신규"
+    },
+    {
+      "key": "joanna s grannies|",
+      "title": "Joanna’s Grannies",
+      "source": "book_dash",
+      "source_id": "joannas-grannies",
+      "book_id": "6d28e2d2-6f21-4112-bab1-fc530c664a09",
+      "state": "신규"
+    },
+    {
+      "key": "jock and me|",
+      "title": "Jock and Me",
+      "source": "book_dash",
+      "source_id": "jock-and-me",
+      "book_id": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+      "state": "신규"
+    },
+    {
+      "key": "julia loves books|",
+      "title": "Julia Loves Books",
+      "source": "book_dash",
+      "source_id": "julia-loves-books",
+      "book_id": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+      "state": "신규"
+    },
+    {
+      "key": "just like me|",
+      "title": "Just Like Me",
+      "source": "book_dash",
+      "source_id": "just-like-me",
+      "book_id": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+      "state": "신규"
+    }
+  ]
+}
