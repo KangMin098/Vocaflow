@@ -471,8 +471,19 @@ function FlashcardSessionBody({
       <SessionRatingsRail counts={stats.ratingCounts} />
       </div>
 
+      {/* xl 미만(노트북·태블릿): 왼쪽 진행 레일 대신 카드 아래 얇은 진행 막대 — 숫자만으로는 남은 양이 안 보인다 */}
+      <div
+        aria-hidden="true"
+        data-slot="progress-bar"
+        className="mt-6 h-1.5 w-full max-w-[540px] overflow-hidden rounded-full bg-[var(--bg3)] lg:max-w-[680px] xl:hidden"
+      >
+        <div
+          className="h-full rounded-full bg-[var(--p)] motion-safe:transition-[width] motion-safe:duration-[var(--dur-base,240ms)]"
+          style={{ width: `${queue.length > 0 ? Math.round(((currentIdx + 1) / queue.length) * 100) : 0}%` }}
+        />
+      </div>
       <p
-        className="mt-6 font-mono text-[12px] text-[var(--t2)]"
+        className="mt-2 xl:mt-6 font-mono text-[12px] text-[var(--t2)]"
         aria-label={`${currentIdx + 1}번째 카드, 총 ${queue.length}개`}
       >
         <strong className="font-[700] text-[var(--t1)]">{currentIdx + 1}</strong>
