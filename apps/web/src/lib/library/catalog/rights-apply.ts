@@ -114,7 +114,10 @@ export function computeCatalogRights(
   }
   const notEnglish = nonEnglishHoldReason(row.language)
   if (notEnglish && base.verdict === 'pass') return { ...base, verdict: 'hold', reasons: [...base.reasons, notEnglish] }
-  const blocked = accessHold[row.source]
+  // StoryWeaver: 로그인 세션으로 그 책의 /read 뒷장 라이선스·출처를 직접 읽어 검증한 행만 접근 보류에서 뺀다
+  // (scripts/lcp/sourcing/tools/verify-storyweaver-licenses.mjs 가 item_license_verified 를 쓴다).
+  const swVerified = row.source === 'storyweaver' && row.curation_meta?.['item_license_verified'] === true
+  const blocked = swVerified ? undefined : accessHold[row.source]
   if (blocked && base.verdict === 'pass') return { ...base, verdict: 'hold', reasons: [...base.reasons, blocked] }
   return base
 }

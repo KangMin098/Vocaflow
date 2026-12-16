@@ -1,7 +1,7 @@
 // scripts/lcp/sourcing/catalog/rights.mjs
 //
 // catalog rights — library_seed_catalog 행마다 권리 사전 판정 → curation_meta.rights (키 계약: catalog/contract.ts).
-//   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs rights [--commit] [--source <s>]
+//   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs rights [--commit] [--source <s>] [--ids <source_id 배열 json>]
 // 판정 로직(순수): apps/web/src/lib/library/catalog/rights-apply.ts
 // 전제: 저자·번역자 사망연도는 드레인이 먼저 채운다 —
 //   node scripts/lcp/death-year/export.mjs --table seed_catalog → resolve.mjs --table seed_catalog → import.mjs --table seed_catalog --commit
@@ -20,6 +20,9 @@ export async function run(argv, ctx) {
   const { client, commit, runsDir, now } = ctx
   const si = argv.indexOf('--source')
   const onlySource = si >= 0 ? argv[si + 1] : null
+  // --ids <file.json>: source_id 배열 — 그 행만 판정·기록(책별 검증 직후 좁게 다시 판정할 때)
+  const ii = argv.indexOf('--ids')
+  const onlyIds = ii >= 0 ? new Set(JSON.parse(fs.readFileSync(argv[ii + 1], 'utf8'))) : null
 
   const rows = []
   for (let from = 0; ; from += 1000) {
@@ -27,7 +30,7 @@ export async function run(argv, ctx) {
     if (onlySource) q = q.eq('source', onlySource)
     const { data, error } = await q
     if (error) throw new Error(error.message)
-    rows.push(...data)
+    rows.push(...(onlyIds ? data.filter((r) => onlyIds.has(r.source_id)) : data))
     if (data.length < 1000) break
   }
 

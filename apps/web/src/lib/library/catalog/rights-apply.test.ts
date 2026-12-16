@@ -67,6 +67,12 @@ describe('computeCatalogRights', () => {
     expect(computeCatalogRights(sw, NOW_2026, {}).verdict).toBe('pass')
     expect(computeCatalogRights(row({}), NOW_2026).verdict).toBe('pass')
   })
+  it('StoryWeaver — 책별 /read 라이선스 검증 행만 접근 보류 해제, NC 라이선스는 검증돼도 pass 아님', () => {
+    const verified = row({ source: 'storyweaver', source_id: '9', author: 'Pratham Books', author_death_year: null, curation_meta: { license: 'CC BY 4.0', item_license_verified: true } })
+    expect(computeCatalogRights(verified, NOW_2026).verdict).toBe('pass')
+    expect(computeCatalogRights({ ...verified, curation_meta: { license: 'CC BY 4.0', item_license_verified: false } }, NOW_2026).verdict).toBe('hold')
+    expect(computeCatalogRights({ ...verified, curation_meta: { license: 'CC BY-NC 4.0', item_license_verified: true } }, NOW_2026).verdict).not.toBe('pass')
+  })
   it('PD 원작 · 저자 1962 이전 사망 → pass', () => {
     const r = computeCatalogRights(row({}), NOW_2026)
     expect(r).toMatchObject({ us: 'free', kr: 'free', verdict: 'pass', author_death_year: 1817 })
