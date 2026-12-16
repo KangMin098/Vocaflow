@@ -6,7 +6,11 @@
 //   African Storybook(level 1–5): 1 ≈ 73 · 2 ≈ 126 · 3 「First paragraphs」 ≈ 196 · 4 「Longer paragraphs」 ≈ 503
 //   Let's Read(readingLevel 0–5): 1 ≈ 65 · 2 ≈ 193 · 3 ≈ 485 · 4 ≈ 410(1권)
 // 그래서 ASB 3 → 2단계 · ASB 4 → 3단계, Let's Read 2 → 2단계 · 3 → 3단계. 그 아래는 1단계, 그 위는 4단계.
-// GDL · Book Dash 는 카탈로그에 원천 수준이 없어 단계 없음(null) — 추정하지 않는다(GDL 이 StoryWeaver 판본이면 storyweaver.level 경로로 잡힌다).
+// GDL · Book Dash 는 카탈로그에 원천 수준이 없다(GDL 이 StoryWeaver 판본이면 storyweaver.level 경로로 잡힌다).
+// 그런 책은 본문 낱말 수 대체 규칙(openSeaStageFromWordCount)으로 단계를 정해 카탈로그 curation_meta.open_sea_stage 에 적는다.
+//   2026-12-17 수준 있는 ready/published 361권의 단계별 중앙값: 1단계 ≈ 65–125 · 2단계 ≈ 203–210 · 3단계 ≈ 409–640 · 4단계 ≈ 1,107(SW).
+//   경계 = 이웃 중앙값의 기하 평균(≈100·205·500·1,100) → 145 · 320 · 740. 같은 361권 재현: 정확 61% · ±1단계 95%.
+//   book_v_level 은 단계 2·3 모두 중앙값 3–4 라 변별력이 없어 쓰지 않는다. 낱말 0(글 없는 책)·미상은 null.
 
 export type OpenSeaStage = 1 | 2 | 3 | 4
 
@@ -23,8 +27,23 @@ export function openSeaStageFromSourceLevel(source: string, level: unknown): Ope
   return TABLE[source]?.[n] ?? null
 }
 
-/** 책 하나의 단계 — StoryWeaver level(책 curation_metadata)이 있으면 우선, 없으면 원천 수준(카탈로그) 매핑. */
-export function openSeaStage(book: { source: string; swLevel: number | null; sourceLevel: unknown }): OpenSeaStage | null {
+/** 낱말 수 경계(미만) — 위 주석의 근거. */
+export const OPEN_SEA_WORD_BOUNDS = [145, 320, 740] as const
+export const OPEN_SEA_WORD_BASIS = 'word_count_v1'
+
+/** 원천 수준이 없는 책의 대체 단계 — 본문 낱말 수(library_books.word_count). */
+export function openSeaStageFromWordCount(wordCount: unknown): OpenSeaStage | null {
+  if (typeof wordCount !== 'number' || !Number.isFinite(wordCount) || wordCount <= 0) return null
+  const i = OPEN_SEA_WORD_BOUNDS.findIndex((b) => wordCount < b)
+  return (i < 0 ? 4 : i + 1) as OpenSeaStage
+}
+
+/** 책 하나의 단계 — StoryWeaver level → 원천 수준(카탈로그) → 저장된 대체 단계(open_sea_stage) → 낱말 수 대체 순. */
+export function openSeaStage(book: { source: string; swLevel: number | null; sourceLevel: unknown; storedStage?: unknown; wordCount?: unknown }): OpenSeaStage | null {
   if (book.swLevel != null) return openSeaStageFromSourceLevel('storyweaver', book.swLevel)
-  return openSeaStageFromSourceLevel(book.source, book.sourceLevel)
+  const fromSource = openSeaStageFromSourceLevel(book.source, book.sourceLevel)
+  if (fromSource != null) return fromSource
+  const stored = openSeaStageFromSourceLevel('storyweaver', book.storedStage)
+  if (stored != null) return stored
+  return openSeaStageFromWordCount(book.wordCount)
 }

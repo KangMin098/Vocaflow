@@ -51,16 +51,17 @@ const rows = await pageAll(() =>
   db.from('library_books').select('id,title,source,status,illustrations,sw_level:curation_metadata->storyweaver->>level').in('status', ['published', 'ready']).order('id'),
 )
 const levelRows = await pageAll(() =>
-  db.from('library_seed_catalog').select('imported_book_id,source,rl:curation_meta->>reading_level').not('imported_book_id', 'is', null).not('curation_meta->>reading_level', 'is', null).order('id'),
+  db.from('library_seed_catalog').select('imported_book_id,source,rl:curation_meta->>reading_level,os:curation_meta->>open_sea_stage').not('imported_book_id', 'is', null).or('curation_meta->>reading_level.not.is.null,curation_meta->>open_sea_stage.not.is.null').order('id'),
 )
 const sourceLevel = new Map(levelRows.map((r) => [r.imported_book_id, r.rl]))
+const storedStage = new Map(levelRows.filter((r) => r.os != null).map((r) => [r.imported_book_id, Number(r.os)]))
 const books = []
 for (const r of rows) {
   if (!Array.isArray(r.illustrations)) continue
   const text = r.illustrations.map((i) => (typeof i?.alt === 'string' ? i.alt : '')).join(' ')
   const tokens = tokenizeText(text)
   if (tokens.length === 0) continue
-  books.push({ id: r.id, title: r.title, source: r.source, status: r.status, swLevel: r.sw_level == null ? null : Number(r.sw_level), stage: openSeaStage({ source: r.source, swLevel: r.sw_level == null ? null : Number(r.sw_level), sourceLevel: sourceLevel.get(r.id) }), tokens })
+  books.push({ id: r.id, title: r.title, source: r.source, status: r.status, swLevel: r.sw_level == null ? null : Number(r.sw_level), stage: openSeaStage({ source: r.source, swLevel: r.sw_level == null ? null : Number(r.sw_level), sourceLevel: sourceLevel.get(r.id), storedStage: storedStage.get(r.id) }), tokens })
 }
 
 const dict = await pageAll(() => db.from('shared_dictionary').select('word,kid_safe,archived').order('word'))
