@@ -49,10 +49,10 @@ export function Ribbon({ children, tone = 'green', className = '' }: { children:
  * 흐름을 멈추고 한 벌만 줄바꿈해 보여 준다. 이름마다 서체를 돌려 로고 줄의 리듬을 낸다.
  */
 export function SourceMarquee({ label, names }: { label: string; names: readonly string[] }) {
-  const faces = ['font-display font-[700] tracking-[-0.02em]', 'font-serif font-[600]', 'font-mono font-[700] uppercase tracking-[0.02em] text-[20px]', 'font-display font-[500] italic']
+  const faces = ['font-display font-[700] tracking-[-0.02em]'] // 출처 이름은 한 서체·회색 한 톤(2026-12-17 채점: 서체 혼용이 산만)
   const row = (dup: boolean) =>
     names.map((n, i) => (
-      <li key={`${dup ? 'b' : 'a'}-${n}`} aria-hidden={dup || undefined} className={`shrink-0 whitespace-nowrap text-[24px] text-[var(--ju)] ${faces[i % faces.length]} ${dup ? 'motion-reduce:hidden' : ''}`}>
+      <li key={`${dup ? 'b' : 'a'}-${n}`} aria-hidden={dup || undefined} className={`shrink-0 whitespace-nowrap text-[22px] text-[var(--t3)] ${faces[i % faces.length]} ${dup ? 'motion-reduce:hidden' : ''}`}>
         {n}
       </li>
     ))

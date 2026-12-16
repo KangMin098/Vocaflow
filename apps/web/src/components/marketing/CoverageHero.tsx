@@ -140,10 +140,10 @@ export function CoverageHero({ demo }: { demo: HeroDemo }) {
             {BAND_COPY[reading.band].verdict}
           </p>
           <p className="shrink-0 text-right">
-            <span className="font-display text-[30px] font-[800] tabular-nums leading-none tracking-tight text-[var(--t1)] md:text-[36px]">
+            <span className="font-display text-[40px] font-[800] tabular-nums leading-none tracking-tight text-[var(--ju)] md:text-[56px]">
               {pct(reading.coverage)}
             </span>
-            <span className="mt-1 block font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
+            <span className="mt-2 block font-display text-[13px] font-[600] text-[var(--t2)]">
               어휘 커버리지
             </span>
           </p>
