@@ -1,0 +1,272 @@
+{
+ "note": "stage-0/1 STEM·info 보강 12 ↔ stage 1–2 story 과밀 칸 12 (총 500 유지). 제외 규칙: ①중복 판 ②판정 불일치/hold ③미발행 ready 중 play_loop 신호 최약. 발행본 제외 금지. stage-4 info 는 다른 소싱 후속. review: ai_review",
+ "approval": "play-curation-20261217-rebalance",
+ "adds": [
+  {
+   "id": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+   "title": "Turtle Dove",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "compare_explain"
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info·STEM, stage 1)"
+  },
+  {
+   "id": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+   "title": "Water",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "investigate"
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info·STEM, stage 1)"
+  },
+  {
+   "id": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+   "title": "Fire",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "why"
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info·STEM, stage 1) · 주의 쪽 1,2,8(두 판정 모두 kids)"
+  },
+  {
+   "id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+   "title": "Palm tree",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "why"
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info·STEM, stage 1)"
+  },
+  {
+   "id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+   "title": "What type of teeth?",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "compare_explain"
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info·STEM, stage 1)"
+  },
+  {
+   "id": "b610a058-76d0-46f2-af07-064fd7e37a90",
+   "title": "One fruit, two fruits",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "investigate"
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info·STEM, stage 1)"
+  },
+  {
+   "id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+   "title": "Rain",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "why"
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (story·STEM, stage 1)"
+  },
+  {
+   "id": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+   "title": "Everyone is Different",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info, stage 1)"
+  },
+  {
+   "id": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+   "title": "What Are They Doing?",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info, stage 1)"
+  },
+  {
+   "id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info, stage 1)"
+  },
+  {
+   "id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+   "title": "Our home",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info, stage 1)"
+  },
+  {
+   "id": "bafd3447-4b64-46a1-a924-13d8ff3049bc",
+   "title": "Fruits and Vegetables",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "reason": "두 판정 kids·유형/STEM 일치 (info, stage 1)"
+  }
+ ],
+ "removes": [
+  {
+   "id": "bf99600f-a344-422c-80e1-cbbcf966ecae",
+   "title": "Come Back, Cat! (lets_read)",
+   "cell": "2·story",
+   "rule": "1 duplicate",
+   "reason": "book_dash 판(682671ec, 두 판정 kids) 유지 · 이 판은 판정 없음"
+  },
+  {
+   "id": "ed596b9b-ff98-44fa-8edc-c71ae592e0a4",
+   "title": "Foxy Joxy Plays a Trick (lets_read)",
+   "cell": "2·story",
+   "rule": "1 duplicate",
+   "reason": "book_dash 판(490fd9f3, 두 판정 kids) 유지 · 이 판은 판정 없음"
+  },
+  {
+   "id": "5a009eb2-ce38-42fc-bb87-98d8e8c00a53",
+   "title": "Hippo Wants to Dance (book_dash)",
+   "cell": "2·story",
+   "rule": "1 duplicate",
+   "reason": "lets_read 판(4a41bf84, stage 3) 유지 · 과밀 칸 쪽 판 제외"
+  },
+  {
+   "id": "0d664487-90c8-4b56-83f9-fc0b13255547",
+   "title": "I Will Help You (book_dash)",
+   "cell": "1·story",
+   "rule": "1 duplicate",
+   "reason": "lets_read 판(cc836a33, stage 4) 유지 · 과밀 칸 쪽 판 제외"
+  },
+  {
+   "id": "a82f1382-7d33-4c79-a735-c68630444cc6",
+   "title": "The Best Nest (book_dash)",
+   "cell": "2·story",
+   "rule": "1 duplicate",
+   "reason": "lets_read 판(1bf0e555, play_loop sort_pattern) 유지 · 이 판은 loop 없음·신호 1"
+  },
+  {
+   "id": "9d091cab-b07c-4b25-bda5-25271c079df0",
+   "title": "The Moon and the Cap (gdl)",
+   "cell": "1·story",
+   "rule": "1 duplicate",
+   "reason": "lets_read 판(0d3ab38b, stage 3) 유지 · 과밀 칸 쪽 판 제외"
+  },
+  {
+   "id": "6d51abae-3339-4dfd-bd6e-e13ac12c2ce6",
+   "title": "We Are All Animals (gdl)",
+   "cell": "2·story·STEM",
+   "rule": "1 duplicate",
+   "reason": "lets_read 판(9c2a5650, stage 3) 유지 · 과밀 칸 쪽 판 제외"
+  },
+  {
+   "id": "3cb06b50-ca61-47ae-9b84-f3f7a4a1ac8e",
+   "title": "We Are All Nepali (gdl)",
+   "cell": "2·story",
+   "rule": "1 duplicate",
+   "reason": "lets_read 판(4c1e764d, stage 1, 동일 신호) 유지 · 120권 칸 쪽 판 제외"
+  },
+  {
+   "id": "4a565cd9-9418-45c9-a483-d295bba3213d",
+   "title": "Why Hippos Have No Hair (gdl)",
+   "cell": "2·story",
+   "rule": "1 duplicate",
+   "reason": "lets_read 판(98f28883, 두 판정 kids) 유지 · 이 판은 판정 불일치(kids/teen)"
+  },
+  {
+   "id": "0e408708-a6a2-4fe4-8adb-d3d2bbc6a5a7",
+   "title": "Going to Market",
+   "cell": "2·story",
+   "rule": "2 hold",
+   "reason": "두 판정 모두 hold · play_loop 신호 0"
+  },
+  {
+   "id": "6fb266bc-10fe-427c-8eac-66d8802d97de",
+   "title": "The Birthday Party",
+   "cell": "1·story",
+   "rule": "2 hold",
+   "reason": "두 판정 모두 hold · 유형 불일치(story/info)"
+  },
+  {
+   "id": "42f3b6eb-931a-44c9-901f-d4066b8d8098",
+   "title": "I want to!",
+   "cell": "1·story",
+   "rule": "2 disagreement/hold",
+   "reason": "판정 kids/hold · loop 없음·신호 1 (My Red Skirt 와 동률 → 제목순)"
+  }
+ ]
+}
