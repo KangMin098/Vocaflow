@@ -154,8 +154,8 @@ export default async function LandingPage() {
         {/* ── 보라 통판 — 흰 제목 · 오른쪽 항목 · 아래 꽃밭 ── */}
         <section aria-label="다른 점" className="mx-auto max-w-[1360px] px-4 lg:px-10">
           <SectionBeacon section="differentiators" />
-          <div className="relative overflow-hidden rounded-[var(--r-2xl)] bg-[var(--ju)] text-[var(--on-ju)] lg:min-h-[800px]">
-            <div className="relative z-10 grid gap-12 px-6 pb-[34vw] pt-12 md:px-14 md:pt-14 lg:grid-cols-[1fr_1.1fr] lg:pb-16">
+          <div className="relative overflow-hidden rounded-[var(--r-2xl)] bg-[var(--ju)] text-[var(--on-ju)]">
+            <div className="relative z-10 grid gap-12 px-6 pb-12 pt-12 md:px-14 md:py-14 lg:grid-cols-[1fr_1.1fr] lg:py-20">
               <div>
                 <p className="font-display text-[14px] font-[700] tracking-[0.04em]">everyEn이 재는 것</p>
                 <h2 className="mt-8 break-keep font-display text-[36px] font-[400] leading-[1.1] tracking-[-0.03em] md:text-[52px]">
@@ -179,14 +179,6 @@ export default async function LandingPage() {
                 </div>
               </div>
             </div>
-            <Image
-              src={`${ILLO}/bed-flowers.webp`}
-              alt=""
-              width={1664}
-              height={928}
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              className="pointer-events-none absolute bottom-0 left-0 w-full select-none [mask-image:linear-gradient(to_right,black_78%,transparent)] lg:w-[52%]"
-            />
           </div>
         </section>
 
