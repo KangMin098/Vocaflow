@@ -107,7 +107,7 @@ export function SiteHeader() {
                   href={b.href}
                   onMouseEnter={close}
                   aria-current={pathname === b.href ? 'page' : undefined}
-                  className={`flex min-h-[44px] items-center justify-center break-keep rounded-full px-3 font-display text-[14px] font-[600] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg)] aria-[current=page]:bg-[var(--bg)] aria-[current=page]:font-[700] ${FOCUS}`}
+                  className={`flex min-h-[44px] items-center justify-center break-keep rounded-full px-3 font-display text-[14px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg)] aria-[current=page]:bg-[var(--bg)] aria-[current=page]:font-[700] ${FOCUS}`}
                 >
                   {b.label}
                 </Link>
@@ -125,7 +125,7 @@ export function SiteHeader() {
                 aria-controls={`${baseId}-${m.id}`}
                 onClick={() => setOpen((o) => (o === m.id ? null : m.id))}
                 onMouseEnter={() => hoverOpen(m.id)}
-                className={`inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 font-display text-[14px] font-[600] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg3)] aria-expanded:bg-[var(--bg3)] ${FOCUS}`}
+                className={`inline-flex min-h-[44px] items-center gap-1 rounded-full px-3 font-display text-[14px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg3)] aria-expanded:bg-[var(--bg3)] ${FOCUS}`}
               >
                 {m.label}
                 <ChevronDown size={13} aria-hidden className={`transition-transform duration-[var(--dur-quick)] ${open === m.id ? 'rotate-180' : ''}`} />
@@ -377,7 +377,7 @@ export function NavPill({ href, children, onEnter }: { href: string; children: R
     <Link
       href={href}
       onMouseEnter={onEnter}
-      className={`inline-flex min-h-[44px] items-center rounded-full px-3 font-display text-[14px] font-[600] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg3)] ${FOCUS}`}
+      className={`inline-flex min-h-[44px] items-center rounded-full px-3 font-display text-[14px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg3)] ${FOCUS}`}
     >
       {children}
     </Link>
