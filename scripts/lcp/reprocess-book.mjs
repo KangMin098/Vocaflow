@@ -133,7 +133,7 @@ if (!commit) {
 }
 
 console.log('\n[analyze] skipLlm=true (어휘 로컬 추출 + 사전 lookup, CEFR heuristic)…')
-const result = await analyzeBook(bookId, norm, chapters, { skipLlm: true })
+const result = await analyzeBook(bookId, norm, chapters, { skipLlm: true, wordless: raw.wordless === true })
 console.log(`[analyze] stored: chapters=${result.chapter_count} words=${result.word_count} vocab=${result.words.length}`)
 
 // meta 갱신 — cefr_level/confidence 는 보존 (skipLlm heuristic 으로 덮어쓰지 않음)

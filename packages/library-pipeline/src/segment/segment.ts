@@ -75,6 +75,18 @@ export function segmentBook(
   const options = { ...DEFAULT_OPTIONS, ...opts }
   const body = book.body
 
+  // 글 없는 그림책(stage 0) — 본문이 그림 쪽 자리 문단(' ')뿐이면 trim 하지 않고 한 장으로 둔다.
+  // trim 하면 빈 문자열이 되어 illustrations[].idx 자리가 사라진다(저장은 store_content_chunk p_allow_blank).
+  if (body.length > 0 && body.trim() === '') {
+    return [{
+      chapter_idx: 1,
+      content: body,
+      word_count: 0,
+      paragraph_offsets: computeParagraphOffsets(body),
+      sentence_offsets: computeSentenceOffsets(body),
+    }]
+  }
+
   const boundaries = findChapterBoundaries(body)
 
   if (boundaries.length === 0) {

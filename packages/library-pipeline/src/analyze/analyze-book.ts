@@ -17,6 +17,8 @@ import { storeChapterChunks } from './content-store'
 export interface AnalyzeBookOptions {
   /** OPENAI_API_KEY 미설정/테스트 환경 — LLM 단계 skip */
   skipLlm?: boolean
+  /** 글 없는 그림책(RawBook.wordless) — 장 본문이 ' ' 자리 문단뿐이어도 저장한다. */
+  wordless?: boolean
 }
 
 export interface AnalyzeBookStats {
@@ -51,6 +53,7 @@ export async function analyzeBook(
   const chapterHashes = await storeChapterChunks(
     client,
     chapters.map((ch) => ch.content),
+    { allowBlank: options.wordless === true },
   )
 
   // 2. lemma 추출
