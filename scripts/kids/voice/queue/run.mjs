@@ -130,8 +130,70 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
   item.verdicts = verdicts.map((v) => ({ id: v.id, pass: v.pass, reasons: v.reasons }))
   item.state = failed.length ? 'fix' : 'done'
   if (failed.length) { enqueueFixes(q, failed, cfg, now().toISOString()); markApproved(q, item) }
-  // 이야기 낭독은 인물 목소리로 요청이 갈릴 수 있어 쪽 잇기는 또렷한 낭독(한 목소리·책 차례 그대로)만 여기서 한다.
+  // 또렷한 낭독은 한 요청이 책 차례 그대로라 바로 잇는다. 이야기 낭독은 인물 목소리로 요청이 갈리므로
+  // 그 쪽의 모든 문장이 (어느 요청에서든) 통과해 장부에 들었을 때 클립 파일을 문장 차례대로 잇는다.
   if (!failed.length && item.group === 'narration' && item.set === 'clear') writePages(ledger, item, pieces, rate, cfg)
+  else if (item.group === 'narration' && item.set === 'story') writeStoryPages(q, ledger, item, cfg)
+}
+
+const pageOf = (sentence) => Number(String(sentence).slice(1, 3))
+
+/**
+ * 이야기 낭독 쪽 중 문장이 다 모인 것(순수). 대기열 전체에서 같은 책·벌·쪽 문장을 모아 order 차례로 놓고,
+ * 모든 문장이 장부 clips 에 있을 때만 돌려준다(요청이 여럿으로 갈려도 된다). 반환 [{ page, clips }].
+ */
+export function readyStoryPages(q, ledger, book_id, set = 'story', pages = null) {
+  const want = new Map()
+  for (const it of q.items) for (const s of it.segments ?? []) {
+    if (s.book_id !== book_id || s.set !== set || !s.sentence) continue
+    const p = pageOf(s.sentence)
+    if (pages && !pages.has(p)) continue
+    if (!want.has(p)) want.set(p, new Map())
+    want.get(p).set(s.sentence, s.order ?? 0)
+  }
+  const clips = Object.values(ledger?.clips ?? {}).filter((c) => c.book_id === book_id && c.set === set)
+  const out = []
+  for (const [page, sentences] of [...want].sort((a, b) => a[0] - b[0])) {
+    const order = [...sentences].sort((a, b) => a[1] - b[1] || String(a[0]).localeCompare(String(b[0])))
+    const got = order.map(([sentence]) => clips.find((c) => c.sentence === sentence))
+    if (got.every(Boolean)) out.push({ page, clips: got })
+  }
+  return out
+}
+
+/** WAV(PCM16 모노) 버퍼 → { samples, rate }. */
+export function readWav(buf) {
+  let at = 12, rate = 24000
+  while (at + 8 <= buf.length) {
+    const id = buf.toString('ascii', at, at + 4), size = buf.readUInt32LE(at + 4)
+    if (id === 'fmt ') rate = buf.readUInt32LE(at + 12)
+    if (id === 'data') return { samples: pcmToFloat(Buffer.from(buf.subarray(at + 8, at + 8 + size))), rate }
+    at += 8 + size + (size % 2)
+  }
+  throw new Error('wav_data_missing')
+}
+
+/** 이야기 낭독 쪽 소리(순수에 가깝게 — 읽기만 주입). 반환 [{ key, record, wav }]. */
+export function storyPageRecords(q, ledger, item, cfg, read) {
+  const touched = new Set(item.segments.map((s) => pageOf(s.sentence)))
+  return readyStoryPages(q, ledger, item.book_id, 'story', touched).map(({ page, clips }) => {
+    let rate = 24000
+    const pieces = clips.map((c) => { const w = readWav(read(c.out)); rate = w.rate; return w.samples })
+    const joined = joinPage(pieces, rate, cfg.page_gap_seconds)
+    const { wav } = toWav(floatToPcm(joined.samples), rate)
+    const out = `/kids/media/narr/${item.book_id}/page-${String(page).padStart(2, '0')}-story.wav`
+    const record = { out, sha256: sha(wav), seconds: Math.round(joined.seconds * 100) / 100, sentences: clips.map((c) => c.sentence), starts: joined.starts, requests: clips.map((c) => c.request), request: item.id, model: cfg.model, style: clips[0].style }
+    return { key: `${item.book_id}/story/${page}`, record, wav }
+  })
+}
+
+function writeStoryPages(q, ledger, item, cfg) {
+  for (const { key, record, wav } of storyPageRecords(q, ledger, item, cfg, (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)))) {
+    const file = path.join(ROOT, 'apps/web/public', record.out)
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, wav)
+    ;(ledger.pages ??= {})[key] = record
+  }
 }
 
 /** 고침 묶음 새 항목은 승인된 항목에서 나왔으면 승인을 이어받는다(조각 모두 승인 항목 출신). */

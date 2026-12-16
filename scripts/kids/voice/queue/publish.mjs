@@ -40,12 +40,12 @@ export function selectPages(ledger, queue, { set = 'clear', bookIds = null, file
     const [book_id, pset, pageNo] = key.split('/')
     if (pset !== set || (bookIds && !bookIds.includes(book_id))) continue
     const why = []
-    if (fail.requests.has(p.request)) why.push('request_failed')
-    for (const sentence of p.sentences ?? []) {
-      const c = clips.find((x) => x.request === p.request && x.book_id === book_id && x.set === pset && x.sentence === sentence)
+    if ([p.request, ...(p.requests ?? [])].some((r) => fail.requests.has(r))) why.push('request_failed')
+    ;(p.sentences ?? []).forEach((sentence, i) => {
+      const c = clips.find((x) => x.request === (p.requests?.[i] ?? p.request) && x.book_id === book_id && x.set === pset && x.sentence === sentence)
       if (!c) why.push(`clip_missing:${sentence}`)
       else if (fail.ids.has(c.id)) why.push(`clip_failed:${sentence}`)
-    }
+    })
     if (!(p.sentences ?? []).length || (p.starts ?? []).length !== p.sentences.length) why.push('sentence_times_mismatch')
     if (fileSha) { const got = fileSha(p.out); if (got !== p.sha256) why.push(got ? 'file_sha_mismatch' : 'file_missing') }
     if (why.length) { skipped.push({ key, why }); continue }
