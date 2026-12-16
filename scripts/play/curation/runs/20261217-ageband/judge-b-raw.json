@@ -1,0 +1,17 @@
+[
+{"id":"b6ae1a1e-56a1-413f-989f-7c58a655a356","verdict":"kids","reasons":"학교 거부 소년이 새 교사를 만나 수 사랑을 되찾는 성장담. 교사의 체벌(때림·뺨) 묘사가 있으나 부정적으로 그려지고 회복으로 끝남","flag_pages":[6,8,9]},
+{"id":"03c8ab1a-1c26-4b24-93fb-0f22effeaf0b","verdict":"kids","reasons":"홍수 피난 중 할아버지와 물 정화기를 만드는 아이 대상 과학 이야기, 걸림 없음","flag_pages":[]},
+{"id":"e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1","verdict":"kids","reasons":"고아 동물 보육원 이야기. 새끼 영양 한 마리의 죽음이 짧게 언급될 뿐 아이 대상","flag_pages":[15]},
+{"id":"ce7fe65c-ca85-444d-ba99-61c9dab36354","verdict":"kids","reasons":"외계 친구와 공중위생을 배우는 유머 동화. 코 파기·노상 배변·침 뱉기 언급은 교육적 맥락의 화장실 유머 수준","flag_pages":[12,18,20]},
+{"id":"b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2","verdict":"kids","reasons":"산골 아이의 문제 해결 워크숍 일기. 문제 목록에 '술 마시고 폭력적인 이웃' 한 줄 언급만 있음","flag_pages":[12]},
+{"id":"17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e","verdict":"kids","reasons":"척추 결핵으로 장애를 얻은 패럴림픽 금메달리스트의 1인칭 전기, 아이 대상 격려 메시지","flag_pages":[]},
+{"id":"0a567106-bcbe-483a-b62e-4a923ff87783","verdict":"hold","reasons":"본문이 제목·저자 외 전부 빈 쪽이라 판단 근거 없음","flag_pages":[]},
+{"id":"0943db90-c939-4fd7-9935-b9b4abaa9de5","verdict":"kids","reasons":"사파리 관찰 이야기와 독후 질문. 사자가 누를 덮치는 장면이 있으나 자연 다큐 수준","flag_pages":[8,10]},
+{"id":"3bdb1eb4-4b4d-4bb1-9bc9-e20804970e7e","verdict":"all","reasons":"채소들이 약효를 소개하는 정보책. 아이도 무방하나 질병·민간요법 위주이고 담배잎·소 오줌 농약 제조법, 근거 불명 건강 주장 포함","flag_pages":[8,13]},
+{"id":"49114885-94d2-467a-806e-a28d846d81ce","verdict":"kids","reasons":"산호초 다이빙 관찰과 해양생물 설명, 걸림 없음","flag_pages":[]},
+{"id":"bda74984-362f-4b35-8606-b662f6de703f","verdict":"all","reasons":"인도 지역 귀신 소개 그림책. 장난스러운 어조지만 피를 빠는 귀신·나무 밑 뼈·끔찍하게 머리 잃은 귀신·돌아오지 못함 등 공포 요소가 있어 어린 아이에겐 무서울 수 있음","flag_pages":[6,7,9,12]},
+{"id":"4922e16a-0030-4027-afeb-4843e414758a","verdict":"kids","reasons":"캐릭터가 아이들에게 인터넷과 월드와이드웹을 설명하는 아이 대상 정보책, 걸림 없음","flag_pages":[]},
+{"id":"482b9330-12a2-421b-b938-b81b9272caa9","verdict":"kids","reasons":"소음을 내는 새를 찾는 왕궁 유머 동화. '소를 반으로 자르라'·'새로 커틀릿' 같은 농담은 신하가 즉시 막는 우스개 수준","flag_pages":[11,15]},
+{"id":"ca06ef75-0bec-40db-ab6e-1bc8a59389ed","verdict":"kids","reasons":"죽어가는 뱀을 보고 숲을 일군 실존 인물 이야기와 나무 심기 활동, 아이 대상","flag_pages":[]},
+{"id":"e7c9dfa6-f464-4b6e-abaa-fcca26418a9d","verdict":"kids","reasons":"알을 먹으려는 까마귀 누적 민담. 사슴을 죽이자는 대사와 꼬리가 타는 결말은 전래동화 수준","flag_pages":[7,14]}
+]

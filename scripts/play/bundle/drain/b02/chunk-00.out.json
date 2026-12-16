@@ -1,0 +1,154 @@
+{
+ "items": [
+  {
+   "bookId": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+   "opening": { "illustration": 3, "word": "rain" },
+   "words": ["rain", "water", "love", "enjoy", "outside"],
+   "questions": [
+    { "prompt_ko": "비가 오고 있다고 말하는 장면은 어느 것일까요?", "choices": [2, 0], "answer": 0 },
+    { "prompt_ko": "아빠가 머리를 만져 주는 장면은 어느 것일까요?", "choices": [7, 4], "answer": 0 },
+    { "prompt_ko": "물을 좋아한다고 말하는 첫 장면은 어느 것일까요?", "choices": [0, 3], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "비가 오기 전과 후의 장면을 순서대로 놓아 봅니다." },
+   "home_mission_ko": "비 오는 날 창밖을 보며 물 이야기를 해 보세요.",
+   "talk_card": { "question_ko": "비가 오면 무엇이 보일까요?", "answer_en": "I love the rain." },
+   "taught": ["love", "enjoy", "rain", "water", "outside", "father", "hair", "but"],
+   "names": []
+  },
+  {
+   "bookId": "02b2a7e2-1ecd-4f38-8ea5-d242e93e7d9c",
+   "opening": { "illustration": 0, "word": "big" },
+   "words": ["big", "house", "little", "long", "short"],
+   "questions": [
+    { "prompt_ko": "끈이 너무 짧았던 장면은 어느 것일까요?", "choices": [5, 6], "answer": 0 },
+    { "prompt_ko": "생쥐가 집 안에 들어가지 못한 장면은 어느 것일까요?", "choices": [8, 9], "answer": 1 },
+    { "prompt_ko": "빵을 조금씩 먹어 점점 작아진 장면은 어느 것일까요?", "choices": [3, 7], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "빵을 밀고 끈으로 당기고 먹는 순서를 맞춰 봅니다." },
+   "home_mission_ko": "큰 것과 작은 것을 집 안에서 하나씩 찾아보세요.",
+   "talk_card": { "question_ko": "생쥐의 집은 어떤 모습이었나요?", "answer_en": "I see a big house." },
+   "taught": ["bun", "pull", "string", "tie", "stomach", "little", "much", "should"],
+   "names": ["Mouse"]
+  },
+  {
+   "bookId": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+   "opening": { "illustration": 0, "word": "man" },
+   "words": ["man", "woman", "old", "young", "short"],
+   "questions": [
+    { "prompt_ko": "나이 든 사람이 나오는 장면은 어느 것일까요?", "choices": [8, 9], "answer": 1 },
+    { "prompt_ko": "키가 작은 모습이 나오는 장면은 어느 것일까요?", "choices": [4, 5], "answer": 1 },
+    { "prompt_ko": "여자가 나오는 장면은 어느 것일까요?", "choices": [0, 1], "answer": 1 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "짝을 이루는 반대말 낱말을 따라 말해 봅니다." },
+   "home_mission_ko": "가족의 모습을 보며 반대되는 낱말을 말해 보세요.",
+   "talk_card": { "question_ko": "그림 속 사람은 누구인가요?", "answer_en": "I see a man." },
+   "taught": ["man", "woman", "young", "old", "fast", "slow", "thin", "fat"],
+   "names": []
+  },
+  {
+   "bookId": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+   "opening": { "illustration": 2, "word": "blue" },
+   "words": ["blue", "red", "yellow", "green", "orange"],
+   "questions": [
+    { "prompt_ko": "파란색이라고 말하는 곤충이 나오는 장면은 어느 것일까요?", "choices": [2, 3, 4], "answer": 0 },
+    { "prompt_ko": "파랑과 노랑을 섞어 초록이 되는 장면은 어느 것일까요?", "choices": [5, 6, 7], "answer": 1 },
+    { "prompt_ko": "애벌레가 일곱 가지 색이 된 장면은 어느 것일까요?", "choices": [8, 10], "answer": 1 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "색 낱말을 하나씩 따라 말하며 해당 곤충을 찾아봅니다." },
+   "home_mission_ko": "집 안에서 빨강·파랑·노랑 물건을 하나씩 찾아보세요.",
+   "talk_card": { "question_ko": "어떤 색이 좋은가요?", "answer_en": "I like blue and red." },
+   "taught": ["butterfly", "caterpillar", "cicada", "grasshopper", "colors", "mix", "beautiful", "flowers"],
+   "names": []
+  },
+  {
+   "bookId": "0cf29784-ccba-4392-a6f9-a713e44da64c",
+   "opening": { "illustration": 0, "word": "read" },
+   "words": ["read", "book", "love", "dog", "share"],
+   "questions": [
+    { "prompt_ko": "개는 책을 읽을 수 없다고 말하는 장면은 어느 것일까요?", "choices": [3, 5], "answer": 1 },
+    { "prompt_ko": "높은 곳에 올라가 아무도 못 찾을 거라고 하는 장면은 어느 것일까요?", "choices": [6, 8], "answer": 0 },
+    { "prompt_ko": "책 모임을 시작하자고 하는 장면은 어느 것일까요?", "choices": [10, 8], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "동물들이 차례로 나오는 장면을 순서대로 놓아 봅니다." },
+   "home_mission_ko": "좋아하는 책을 가족에게 소리 내어 읽어 주세요.",
+   "talk_card": { "question_ko": "무엇을 좋아하나요?", "answer_en": "I love to read a book." },
+   "taught": ["loves", "read", "book", "share", "silly", "crazy", "funny", "quiet"],
+   "names": ["Susu"]
+  },
+  {
+   "bookId": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+   "opening": { "illustration": 1, "word": "cow" },
+   "words": ["cow", "horse", "bird", "run", "walk"],
+   "questions": [
+    { "prompt_ko": "소가 걷는 장면은 어느 것일까요?", "choices": [0, 1], "answer": 1 },
+    { "prompt_ko": "새가 하늘을 나는 장면은 어느 것일까요?", "choices": [5, 7], "answer": 1 },
+    { "prompt_ko": "오리가 헤엄치는 장면은 어느 것일까요?", "choices": [2, 6], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "동물마다 움직임을 몸으로 흉내 내며 따라 말해 봅니다." },
+   "home_mission_ko": "동물 움직임을 흉내 내며 낱말을 말해 보세요.",
+   "talk_card": { "question_ko": "어떤 동물이 보이나요?", "answer_en": "I see the cow." },
+   "taught": ["runs", "walks", "swims", "crawls", "slithers", "flies"],
+   "names": []
+  },
+  {
+   "bookId": "0d6f3491-56cc-4553-b223-b70ee5488561",
+   "opening": { "illustration": 0, "word": "blue" },
+   "words": ["blue", "black", "long", "strong", "dark"],
+   "questions": [
+    { "prompt_ko": "파란 혀와 검은 혀가 나오는 장면은 어느 것일까요?", "choices": [0, 1], "answer": 0 },
+    { "prompt_ko": "내 혀는 어떤지 묻는 장면은 어느 것일까요?", "choices": [6, 5], "answer": 0 },
+    { "prompt_ko": "거친 혀와 매끈한 혀를 비교하는 장면은 어느 것일까요?", "choices": [3, 4], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "혀를 설명하는 낱말을 짝지어 따라 말해 봅니다." },
+   "home_mission_ko": "거울 앞에서 내 혀의 모양을 살펴보며 이야기해 보세요.",
+   "talk_card": { "question_ko": "어떤 동물이 보이나요?", "answer_en": "I see a blue cat." },
+   "taught": ["tongue", "rough", "smooth", "hairy", "heavy", "fast", "strong", "chameleon"],
+   "names": []
+  },
+  {
+   "bookId": "0374a2d8-1260-4198-b510-78abe4c318aa",
+   "opening": { "illustration": 0, "word": "birthday" },
+   "words": ["birthday", "egg", "help", "happy", "window"],
+   "questions": [
+    { "prompt_ko": "탄 케이크를 창밖으로 던지는 장면은 어느 것일까요?", "choices": [1, 2], "answer": 1 },
+    { "prompt_ko": "달걀 깨기를 어려워하는 장면은 어느 것일까요?", "choices": [5, 6], "answer": 0 },
+    { "prompt_ko": "케이크가 완성돼 모두 기뻐하는 장면은 어느 것일까요?", "choices": [3, 6], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "케이크를 만드는 과정을 순서대로 놓아 봅니다." },
+   "home_mission_ko": "친구 생일을 떠올리며 어떤 선물을 줄지 이야기해 보세요.",
+   "talk_card": { "question_ko": "생일 파티에서 누가 보이나요?", "answer_en": "I see a happy friend." },
+   "taught": ["bake", "cake", "birthday", "egg", "crack", "measure", "scream", "throws"],
+   "names": ["Bandile", "Akani", "Gogo Thandi"]
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "opening": { "illustration": 0, "word": "summer" },
+   "words": ["school", "hospital", "sport", "train", "dream"],
+   "questions": [
+    { "prompt_ko": "병원에 오래 머무는 장면은 어느 것일까요?", "choices": [2, 3], "answer": 0 },
+    { "prompt_ko": "금메달을 따고 세계 기록을 깬 장면은 어느 것일까요?", "choices": [9, 10], "answer": 1 },
+    { "prompt_ko": "비행기를 타고 시드니로 가는 장면은 어느 것일까요?", "choices": [8, 6], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "어린 시절부터 경기에 나가기까지 순서대로 놓아 봅니다." },
+   "home_mission_ko": "포기하지 않고 해낸 일을 가족과 이야기해 보세요.",
+   "talk_card": { "question_ko": "무엇을 좋아하나요?", "answer_en": "I love sport." },
+   "taught": ["born", "hospital", "doctor", "dream", "medal", "proud", "plane", "ocean"],
+   "names": ["Zanele", "Azamazi"]
+  },
+  {
+   "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+   "opening": { "illustration": 1, "word": "fish" },
+   "words": ["fish", "friend", "sea", "noisy", "best"],
+   "questions": [
+    { "prompt_ko": "시끄러운 소리에 농어가 도망가는 장면은 어느 것일까요?", "choices": [7, 8], "answer": 1 },
+    { "prompt_ko": "고비가 혼자 헤엄치러 간 장면은 어느 것일까요?", "choices": [5, 4], "answer": 0 },
+    { "prompt_ko": "눈이 약한 스냅이 길을 잃는 장면은 어느 것일까요?", "choices": [3, 2], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "고비와 스냅이 만나고 위기를 넘기는 순서를 맞춰 봅니다." },
+   "home_mission_ko": "서로 돕는 친구 모습을 하나 찾아 이야기해 보세요.",
+   "talk_card": { "question_ko": "바다에서 무엇이 보이나요?", "answer_en": "I see a big fish." },
+   "taught": ["ocean", "noisy", "claws", "burrow", "shrimp", "friends", "noise", "powerful"],
+   "names": ["Goby", "Snap"]
+  }
+ ]
+}

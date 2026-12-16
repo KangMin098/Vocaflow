@@ -95,7 +95,7 @@ async function exportChunks() {
   const SIZE = Number(arg('size') ?? 6)
   const books = await slateBooks()
   const bundles = await latestBundles()
-  const ok = books.filter((b) => b.status === 'ready' && b.age_band === 'kids' && !bundles.has(b.id)).filter((b) => {
+  const ok = books.filter((b) => ['ready', 'published'].includes(b.status) && b.age_band === 'kids' && !bundles.has(b.id)).filter((b) => {
     const p = pagesOf(b)
     return p.length >= 4 && p.length <= 40 && p.filter((t) => t.length > 0).length >= Math.ceil(p.length * 0.6)
   }).sort((a, c) => a.id.localeCompare(c.id))
@@ -115,7 +115,7 @@ async function exportChunks() {
     pick.push(...order.slice(0, per))
   }
   // 글 있는 책이 모자란 단계(0단계는 대부분 글 없는 그림책)는 다른 단계에서 채운다.
-  for (let st = 1; pick.length < N && st <= 4; st = st === 4 ? 1 : st + 1) {
+  for (let st = 0; pick.length < N && st <= 4; st = st === 4 ? 0 : st + 1) {
     const next = ok.find((b) => b.curation_metadata.play_slate_p500!.stage === st && !pick.includes(b))
     if (next) pick.push(next)
     else if (!ok.some((b) => !pick.includes(b))) break

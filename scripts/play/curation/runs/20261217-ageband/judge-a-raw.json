@@ -1,0 +1,17 @@
+[
+ {"id": "b6ae1a1e-56a1-413f-989f-7c58a655a356", "verdict": "all", "reasons": "초등도 읽을 수 있으나 교사가 막대로 치고 뺨을 때리는 체벌 장면과 아이들 괴롭힘이 나와 아이 대상 글은 아님", "flag_pages": [6, 8, 9, 13]},
+ {"id": "03c8ab1a-1c26-4b24-93fb-0f22effeaf0b", "verdict": "kids", "reasons": "홍수 속에서 정수 필터를 만드는 아이 주인공 이야기, 만들기 안내까지 있어 걸림 없음", "flag_pages": []},
+ {"id": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1", "verdict": "kids", "reasons": "고아 동물 보호소 이야기, 새끼 영양 한 마리의 죽음이 한 줄 나오나 순함", "flag_pages": [14]},
+ {"id": "ce7fe65c-ca85-444d-ba99-61c9dab36354", "verdict": "all", "reasons": "청결 교훈의 유머 이야기이나 공공장소 대소변, 은밀한 부위 긁기, 침 뱉기 언급이 있어 아이 대상 글로는 애매", "flag_pages": [11, 19, 21]},
+ {"id": "b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2", "verdict": "all", "reasons": "문제 해결 일기체로 무해하나 술 마신 이웃의 폭력이 한 줄 언급되고 글 양이 많아 아이 대상은 아님", "flag_pages": [13]},
+ {"id": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e", "verdict": "kids", "reasons": "장애를 딛고 패럴림픽 금메달을 딴 실존 인물 이야기, 결핵 언급은 순함", "flag_pages": []},
+ {"id": "0a567106-bcbe-483a-b62e-4a923ff87783", "verdict": "hold", "reasons": "본문이 제목과 저자 줄뿐이고 나머지 쪽은 모두 비어 있어 판단 근거 없음", "flag_pages": []},
+ {"id": "0943db90-c939-4fd7-9935-b9b4abaa9de5", "verdict": "all", "reasons": "사파리 견학 글이며 사자가 영양을 사냥하고 표범이 폭력적이라는 설명이 있으나 순함, 아이 대상 글은 아님", "flag_pages": [8, 10]},
+ {"id": "3bdb1eb4-4b4d-4bb1-9bc9-e20804970e7e", "verdict": "all", "reasons": "채소 의인화 정보글이나 약효 설명, 가축 소변 살충제 만들기 등 의학 정보 위주라 아이 대상은 아님", "flag_pages": [8]},
+ {"id": "49114885-94d2-467a-806e-a28d846d81ce", "verdict": "kids", "reasons": "바다 생물 다이빙 그림책과 설명, 걸림 없음", "flag_pages": []},
+ {"id": "bda74984-362f-4b35-8606-b662f6de703f", "verdict": "all", "reasons": "유머러스한 인도 유령 소개이나 피 빨기, 희생자 뼈, 머리 잃은 유령 등 으스스한 요소가 있어 아이 대상은 아님", "flag_pages": [6, 7, 9, 12]},
+ {"id": "4922e16a-0030-4027-afeb-4843e414758a", "verdict": "all", "reasons": "인터넷과 웹을 설명하는 정보글, 걸림 없으나 어휘와 길이가 아이 대상 글 수준은 아님", "flag_pages": []},
+ {"id": "482b9330-12a2-421b-b938-b81b9272caa9", "verdict": "all", "reasons": "왕 풍자 유머 이야기, 새를 커틀릿으로 먹을까 생각하는 가벼운 농담 정도로 걸림 없음", "flag_pages": [14]},
+ {"id": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed", "verdict": "kids", "reasons": "나무 심는 실존 인물 그림책, 죽어가는 뱀 장면도 순하게 처리됨", "flag_pages": []},
+ {"id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d", "verdict": "kids", "reasons": "펀자브 누적형 민담, 알 먹으려는 까마귀와 사슴을 죽이자는 말이 있으나 민담 수준으로 순함", "flag_pages": [6]}
+]
