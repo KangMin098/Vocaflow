@@ -154,18 +154,18 @@
         },
         "loop": {
           "kind": "investigate",
-          "question_en": "Bees learned that white flowers have sugar water. Then the white flowers have only water. What will the bees do?",
+          "question_en": "Bees learned that white flowers have no food. Now there is a white flower and a purple flower. Which flower will the bees visit?",
           "options": [
-            "keep visiting white",
-            "try other colors"
+            "the white flower",
+            "the purple flower"
           ],
           "evidence_page": 31,
           "check": {
             "method": "rechoose",
-            "answer": "try other colors"
+            "answer": "the purple flower"
           },
           "estimate_scored": false,
-          "reason": "29줄 훈련 → 31줄 흰 꽃을 물만 든 꽃으로 바꿈 → 결과"
+          "reason": "29줄 흰색=먹이 없음 학습 → 31줄 흰·보라 시험에서 새 색(보라)을 고름"
         },
         "steps": {
           "wonder": {
@@ -192,7 +192,7 @@
             "answer": 29
           },
           "find_out": {
-            "en": "Put the steps in order: train the bees, change the flowers, watch the bees.",
+            "en": "Put the tests in order: teach the bees, test with two flowers, test one color against two colors.",
             "pages": [
               29,
               31,
@@ -247,7 +247,7 @@
         },
         "status": "draft",
         "producer": "ai:claude:stem-frym",
-        "contentRevision": 1,
+        "contentRevision": 2,
         "reviews": [
           {
             "role": "english",
@@ -279,6 +279,47 @@
             "reviewer_kind": "ai_review",
             "ai_model": "claude-sonnet",
             "safetyChecklist": true
+          },
+          {
+            "role": "english",
+            "actor": "ai:claude-subagent:stem-frym-rereview",
+            "at": "2026-12-17T15:00:00.000Z",
+            "decision": "approved",
+            "revision": 2,
+            "note": "자연스럽고 loop 정답(purple) 일관.",
+            "reviewer_kind": "ai_review",
+            "ai_model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "fact",
+            "actor": "ai:claude-subagent:stem-frym-rereview",
+            "at": "2026-12-17T15:00:00.000Z",
+            "decision": "changes_requested",
+            "revision": 2,
+            "note": "loop 29·31줄 부합. find_out 35줄은 많은 꽃이 아니라 한 색 vs 두 색 비교 — 문구 수정 요청(제작자가 \"test one color against two colors\"로 반영, 재검수 전).",
+            "reviewer_kind": "ai_review",
+            "ai_model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "tone_safety",
+            "actor": "ai:claude-subagent:stem-frym-rereview",
+            "at": "2026-12-17T15:00:00.000Z",
+            "decision": "approved",
+            "revision": 2,
+            "note": "집 안 놀이 안전, 야외는 어른과·멀리서·잡지 않기.",
+            "reviewer_kind": "ai_review",
+            "ai_model": "claude-sonnet-5-5",
+            "safetyChecklist": true
+          },
+          {
+            "role": "fact",
+            "actor": "ai:claude-subagent:stem-frym-rereview-2",
+            "at": "2026-12-17T15:30:00.000Z",
+            "decision": "approved",
+            "revision": 2,
+            "note": "loop 29·31줄, story 29줄, find_out 29→31→35(한 색 대 두 색 비교), really 19·23줄, parent 5·9·13줄 모두 부합.",
+            "reviewer_kind": "ai_review",
+            "ai_model": "claude-sonnet"
           }
         ]
       }
@@ -436,7 +477,7 @@
         },
         "loop": {
           "kind": "investigate",
-          "question_en": "You spin a nut in a balloon faster. Will the sound go higher or lower?",
+          "question_en": "You spin a small metal nut inside a balloon faster. Will the sound go higher or lower?",
           "options": [
             "higher",
             "lower"
@@ -473,7 +514,7 @@
             "answer": 7
           },
           "find_out": {
-            "en": "Find the part that says sound moves faster in water and wood.",
+            "en": "Find the part that says sound moves faster in water than in air.",
             "pages": [
               31
             ],
@@ -506,9 +547,9 @@
           "learnKo": "소리가 떨림이고, 빠른 떨림은 높은 소리가 된다는 것을 몸과 간단한 실험으로 확인해요.",
           "questionsKo": [
             "목에 손을 대고 흥얼거리면 무엇이 느껴질까?",
-            "소리는 공기와 나무 중 어디서 더 빨리 갈까?"
+            "소리는 공기와 물 중 어디서 더 빨리 갈까?"
           ],
-          "homeTryKo": "어른과 함께 집 안에서 고무줄을 빈 상자에 걸어 팽팽하게·느슨하게 튕겨 보고 소리 높이를 견줘 봐요.",
+          "homeTryKo": "어른과 함께 집 안에서 고무줄을 빈 상자에 걸어 팽팽하게·느슨하게 튕겨 보고 소리 높이를 견줘 봐요(고무줄은 얼굴에서 멀리 두고 튕겨요).",
           "materialsKo": "빈 상자, 고무줄 2개",
           "findAtHomeKo": "집 안 물건(컵·냄비 뚜껑)을 숟가락으로 살짝 두드려 소리가 높은 것과 낮은 것을 찾아봐요.",
           "misconceptionKo": "소리가 공기 자체가 날아가는 것이라 생각하기 쉬워요 — 공기는 제자리에서 떨고, 떨림이 전해져요.",
@@ -520,7 +561,7 @@
         },
         "status": "draft",
         "producer": "ai:claude:stem-frym",
-        "contentRevision": 1,
+        "contentRevision": 2,
         "reviews": [
           {
             "role": "english",
@@ -551,6 +592,37 @@
             "note": "어른과 함께 명시, 고무줄 튕기기는 얼굴에서 멀리 하도록 한 줄 안내를 권장하나 필수 아님.",
             "reviewer_kind": "ai_review",
             "ai_model": "claude-sonnet",
+            "safetyChecklist": true
+          },
+          {
+            "role": "english",
+            "actor": "ai:claude-subagent:stem-frym-rereview",
+            "at": "2026-12-17T15:00:00.000Z",
+            "decision": "approved",
+            "revision": 2,
+            "note": "자연스럽고 정답 일관, small metal nut 은 93·103줄과 맞음.",
+            "reviewer_kind": "ai_review",
+            "ai_model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "fact",
+            "actor": "ai:claude-subagent:stem-frym-rereview",
+            "at": "2026-12-17T15:00:00.000Z",
+            "decision": "approved",
+            "revision": 2,
+            "note": "loop 103줄, find_out 31줄(물 1,500 vs 공기 340m/s), really 67줄 부합. 나무 문제 해소.",
+            "reviewer_kind": "ai_review",
+            "ai_model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "tone_safety",
+            "actor": "ai:claude-subagent:stem-frym-rereview",
+            "at": "2026-12-17T15:00:00.000Z",
+            "decision": "approved",
+            "revision": 2,
+            "note": "어른과 함께·고무줄 얼굴에서 멀리 명시.",
+            "reviewer_kind": "ai_review",
+            "ai_model": "claude-sonnet-5-5",
             "safetyChecklist": true
           }
         ]
@@ -755,7 +827,7 @@
             "answer": 9
           },
           "find_out": {
-            "en": "Find the part that says how people make insect homes smaller.",
+            "en": "Find the part that says why insects are losing their homes.",
             "pages": [
               17
             ],
@@ -802,7 +874,7 @@
         },
         "status": "draft",
         "producer": "ai:claude:stem-frym",
-        "contentRevision": 1,
+        "contentRevision": 2,
         "reviews": [
           {
             "role": "english",
@@ -1060,9 +1132,9 @@
           "learnKo": "사라질지 모를 식물을 지키려고 씨앗을 춥고 어둡고 마른 곳에 모아 두는 씨앗 은행을 알아봐요.",
           "questionsKo": [
             "씨앗을 왜 춥고 마른 곳에 둘까?",
-            "씨앗 은행은 왜 사람이 적은 먼 곳에 있을까?"
+            "씨앗 은행은 식물이 자라는 곳과 가까울까, 멀까?"
           ],
-          "homeTryKo": "과일에서 나온 씨앗을 말려 봉투에 이름과 날짜를 적어 나만의 씨앗 은행을 만들어요.",
+          "homeTryKo": "과일에서 나온 씨앗을 말려 봉투에 이름과 날짜를 적어 나만의 씨앗 은행을 만들어요(작은 씨앗은 입에 넣지 않게 어른이 지켜봐요).",
           "materialsKo": "종이봉투, 연필, 과일 씨앗",
           "findAtHomeKo": "집 부엌에서 씨앗이 든 음식(콩·쌀·참깨)을 찾아 어떻게 보관하는지 살펴봐요.",
           "misconceptionKo": "씨앗은 죽은 알갱이라고 생각하기 쉬워요 — 조건이 맞으면 다시 싹트는 살아 있는 것이에요.",
@@ -1073,7 +1145,7 @@
         },
         "status": "draft",
         "producer": "ai:claude:stem-frym",
-        "contentRevision": 1,
+        "contentRevision": 2,
         "reviews": [
           {
             "role": "english",

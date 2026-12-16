@@ -63,6 +63,47 @@
       "reviewer_kind": "ai_review",
       "ai_model": "claude-sonnet",
       "safetyChecklist": true
+    },
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-rereview",
+      "at": "2026-12-17T15:00:00.000Z",
+      "decision": "approved",
+      "revision": 2,
+      "note": "자연스럽고 loop 정답(purple) 일관.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet-5-5"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-rereview",
+      "at": "2026-12-17T15:00:00.000Z",
+      "decision": "changes_requested",
+      "revision": 2,
+      "note": "loop 29·31줄 부합. find_out 35줄은 많은 꽃이 아니라 한 색 vs 두 색 비교 — 문구 수정 요청(제작자가 \"test one color against two colors\"로 반영, 재검수 전).",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet-5-5"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-rereview",
+      "at": "2026-12-17T15:00:00.000Z",
+      "decision": "approved",
+      "revision": 2,
+      "note": "집 안 놀이 안전, 야외는 어른과·멀리서·잡지 않기.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet-5-5",
+      "safetyChecklist": true
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-rereview-2",
+      "at": "2026-12-17T15:30:00.000Z",
+      "decision": "approved",
+      "revision": 2,
+      "note": "loop 29·31줄, story 29줄, find_out 29→31→35(한 색 대 두 색 비교), really 19·23줄, parent 5·9·13줄 모두 부합.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
     }
   ],
   "stem-frym-tree-tea": [
@@ -128,6 +169,37 @@
       "note": "어른과 함께 명시, 고무줄 튕기기는 얼굴에서 멀리 하도록 한 줄 안내를 권장하나 필수 아님.",
       "reviewer_kind": "ai_review",
       "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    },
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-rereview",
+      "at": "2026-12-17T15:00:00.000Z",
+      "decision": "approved",
+      "revision": 2,
+      "note": "자연스럽고 정답 일관, small metal nut 은 93·103줄과 맞음.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet-5-5"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-rereview",
+      "at": "2026-12-17T15:00:00.000Z",
+      "decision": "approved",
+      "revision": 2,
+      "note": "loop 103줄, find_out 31줄(물 1,500 vs 공기 340m/s), really 67줄 부합. 나무 문제 해소.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet-5-5"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-rereview",
+      "at": "2026-12-17T15:00:00.000Z",
+      "decision": "approved",
+      "revision": 2,
+      "note": "어른과 함께·고무줄 얼굴에서 멀리 명시.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet-5-5",
       "safetyChecklist": true
     }
   ],
