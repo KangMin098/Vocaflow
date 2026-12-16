@@ -147,3 +147,51 @@ for (const viewport of [{ width: 1180, height: 820, name: 'landscape' }, { width
     expect(errors2).toEqual([])
   })
 }
+
+// S3 — 실제 낭독 v2 클립(공개 저장소)으로 두 목소리: 처음 듣기는 story, 낱말 짚기는 그 문장의 clear 만. 소리가 실제로 끝까지 재생됐는지(ended) 센다.
+test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.setViewportSize({ width: 1180, height: 820 })
+  await page.addInitScript(() => {
+    const log: string[] = []
+    ;(window as unknown as { __audio: string[] }).__audio = log
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      log.push('play'); this.addEventListener('ended', () => log.push(`ended:${this.duration.toFixed(2)}`), { once: true })
+      return play.call(this).catch(error => { log.push(`fail:${(error as Error).name}`); throw error })
+    }
+  })
+  const fetched: string[] = []
+  page.on('requestfinished', async r => { const u = r.url(); if (u.includes('play-book-audio')) { const res = await r.response(); fetched.push(`${res?.status()} ${u.split('/').slice(-2).join('/')}`) } })
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url())
+    if (url.hostname.endsWith('supabase.co')) return route.continue()
+    if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${css}</style></head><body><div id="root"></div></body></html>` })
+    const file = path.join(web, 'public', decodeURIComponent(url.pathname))
+    if (existsSync(file)) return route.fulfill({ contentType: MIME[path.extname(file)] ?? 'application/octet-stream', body: readFileSync(file) })
+    return route.fulfill({ status: 404, body: '' })
+  })
+  await page.goto('/?fixture=voice')
+  await page.addScriptTag({ content: script })
+  const flow = page.locator('.play-guide-flow')
+  for (let guard = 0; guard < 6 && (await step(page)) !== 'read'; guard++) {
+    const go = flow.getByRole('button', { name: '책 읽으러 가기' })
+    if (await go.count()) await go.click(); else await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click()
+  }
+  await expect(page.locator('.guide-reader')).not.toHaveAttribute('data-single-voice', 'true')
+  await page.getByRole('button', { name: '이 쪽 다시 듣기' }).click()
+  await expect.poll(() => fetched.filter(f => f.includes('story/')).length, { timeout: 20_000 }).toBeGreaterThanOrEqual(2)
+  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).filter(x => x.startsWith('ended')).length, { timeout: 20_000 }).toBeGreaterThanOrEqual(2)
+  const before = (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).length
+  const storyFetches = fetched.length
+  await page.getByRole('button', { name: 'cats 다시 듣기' }).first().click()
+  // 「cats」는 둘째 문장 No cats here! 의 낱말(첫 문장은 「cats?」) — 그 문장 clear(1.49초)가 재생돼 끝난다. story(1.15초)가 아니다
+  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).slice(before).filter(x => x.startsWith('ended')), { timeout: 20_000 }).toEqual([expect.stringMatching(/^ended:1\.49$/)])
+  expect(fetched.slice(storyFetches).filter(f => f.includes('story/')), '짚기는 story 를 받지 않는다').toEqual([])
+  const audio = await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)
+  expect(audio.filter(x => x.startsWith('fail') && x !== 'fail:AbortError'), '재생 실패 없음(새 소리가 앞 소리를 멈춘 AbortError 제외)').toEqual([])
+  expect(fetched.filter(f => !/^20[06] /.test(f)), '클립 응답 200·206(소리 요소의 부분 요청)').toEqual([])
+  expect(errors).toEqual([])
+})

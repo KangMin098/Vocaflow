@@ -7,7 +7,15 @@ import { GuideBookFlow, type GuideFlowActions } from '../src/components/kids/gui
 import type { GuideBook } from '../src/components/kids/guide/guide-types'
 import type { GuideView } from '../src/lib/play-content/guide-view'
 
-const reread = new URLSearchParams(window.location.search).get('fixture') === 'reread'
+const fixture = new URLSearchParams(window.location.search).get('fixture')
+const reread = fixture === 'reread'
+// /?fixture=voice — 실제 낭독 v2 클립(공개 저장소 · 《Can We Count Our Cats?》 두 문장)으로 두 목소리 재생을 확인한다(S3).
+const A = 'https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/'
+const clip = (set: 'story' | 'clear', sha: string, seconds: number) => ({ url: `${A}${set}/${sha}.wav`, sha256: sha, seconds })
+const VOICE = [
+  { text: 'How many cats?', story: clip('story', '792286e0690d11250204ea4f483cfcfb10ebe22484462a4ea279b61ded164c79', 1.36), clear: clip('clear', '0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633', 1.54) },
+  { text: 'No cats here!', story: clip('story', 'b43bc808bc6d8e2246e282cb5bc2cc4e9431bfb327f1b754353eb6207e1a75cb', 1.15), clear: clip('clear', '6c64abbd0a2bcceb8329d084e65f90f8851f1c5c1953980fba619037f783aefb', 1.49) },
+]
 const childId = 'e2e-walk-child'
 // 첫 책이면 누구랑 읽을지 묻는다 — 핍을 기본으로 둬 묻지 않고 핍이 이끈다(테스트 자녀의 기본 설정과 같게)
 try { localStorage.setItem(`everyen-play-guide-lead:${childId}`, 'pip') } catch { /* 없으면 묻는 화면에서 핍을 고른다 */ }
@@ -27,6 +35,7 @@ const book: GuideBook = {
     { image: '/kids/ara-3.webp', imageAlt: 'Birds fly', text: 'The birds fly away.', audio: '/fixture-audio/p3.wav' },
   ],
 } as GuideBook
+if (fixture === 'voice') { book.twoVoice = true; book.pages[0] = { ...book.pages[0], text: 'How many cats? No cats here!', voice: VOICE } as never }
 
 type Walk = { checks: { response: string[]; assisted: boolean }[]; saves: unknown[]; dictations: { kind: string; response: string[] }[]; closed: boolean }
 const walk: Walk = { checks: [], saves: [], dictations: [], closed: false }
