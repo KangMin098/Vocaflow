@@ -19,3 +19,5 @@
 @keyframes guide-meet-pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.guide-meet-word,.guide-meet-picture{animation-name:guide-meet-fade}.guide-meet-scene{transition:none}}
 @keyframes guide-meet-fade{from{opacity:0}to{opacity:1}}
+.guide-meet-names{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0;padding:0;list-style:none}
+.guide-meet-names li{min-height:64px;display:grid;place-items:center;padding:0 24px;border-radius:999px;background:#fff;box-shadow:0 5px 0 #0b213326;font:800 clamp(26px,3vw,34px)/1 Lora,serif}

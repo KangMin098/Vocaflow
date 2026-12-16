@@ -28,6 +28,8 @@ export interface GuideBook {
   guide: GuideView | null
   /** 책 앞 미리 만나기(계약 판 3 elements.premeet). 장면 그림은 낱말이 처음 나오는 쪽 그림. 없으면 빈 목록. */
   meet: StoryMeetWord[]
+  /** 책 앞에 따로 소개하는 사람·장소 이름(판 3 premeet.names) — 낱말 수에 넣지 않는다. 없으면 빈 목록. */
+  names: string[]
 }
 
 /** 개발 발행 가지가 열려 있는가 — 운영 빌드·운영 배포에서는 늘 거짓(테스트로 고정). */
@@ -67,7 +69,7 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
   // 쪽 글: 꾸러미의 쪽 글이 있으면 그것, 없으면 원작 쪽 글(StoryWeaver 삽화 alt = 그 쪽 본문).
   const pages = ills.map((ill, i) => ({ image: ill.url!, imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text: words.get(i + 1) ?? ill.alt?.trim() ?? '', audio: narration.get(i + 1) ?? null }))
   const guide = row.elements.guide ? toGuideView(row.book_id, row.revision, row.elements.guide, pages.length) : null
-  return { id: row.book_id, title: book.title, revision: row.revision, level, pages, narrationMissing: pages.some(page => !page.audio), devOnly, guide, meet: premeetWords(row.elements, pages, guide?.island ?? 3) }
+  return { id: row.book_id, title: book.title, revision: row.revision, level, pages, narrationMissing: pages.some(page => !page.audio), devOnly, guide, meet: premeetWords(row.elements, pages, guide?.island ?? 3), names: readPremeet(row.elements).names.slice(0, 6) }
 }
 
 /**

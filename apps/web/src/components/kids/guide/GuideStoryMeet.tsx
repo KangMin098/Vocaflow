@@ -11,19 +11,29 @@ import './guide-story-meet.css'
 
 export interface GuideStoryMeetProps {
   words: readonly StoryMeetWord[]
+  /** 이 책의 사람·장소 이름 — 낱말 앞에 한 번 소개, 수에 넣지 않는다 */
+  names?: readonly string[]
   pages: readonly { image: string; imageAlt: string }[]
   play: PlayClip
   onDone: () => void
 }
 
-export function GuideStoryMeet({ words, pages, play, onDone }: GuideStoryMeetProps) {
+export function GuideStoryMeet({ words, names = [], pages, play, onDone }: GuideStoryMeetProps) {
+  const [namesShown, setNamesShown] = useState(names.length === 0)
   const [at, setAt] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const word = words[at]
   const scene = word?.abstract && word.scenePage != null ? sceneChoices(word.scenePage, pages.length) : null
 
-  useEffect(() => { setPicked(null); if (word?.sound) play(word.sound) }, [at]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (!words.length) onDone() }, [words.length]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!namesShown) return; setPicked(null); if (word?.sound) play(word.sound) }, [at, namesShown]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (namesShown && !words.length) onDone() }, [namesShown, words.length]) // eslint-disable-line react-hooks/exhaustive-deps
+  if (!namesShown) {
+    return <section className="guide-meet" aria-label="책에 나오는 이름">
+      <p className="guide-meet-ask break-keep">이 책에서 만날 이름이야</p>
+      <ul className="guide-meet-names" lang="en">{names.map(name => <li key={name}>{name}</li>)}</ul>
+      <button type="button" className="guide-next" onClick={() => setNamesShown(true)}>{words.length ? '낱말 만나러 가기' : '책 읽으러 가기'} <ArrowRight size={24} aria-hidden /></button>
+    </section>
+  }
   if (!word) return null
 
   const next = () => (at + 1 < words.length ? setAt(at + 1) : onDone())
