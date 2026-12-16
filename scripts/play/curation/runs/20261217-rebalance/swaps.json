@@ -268,5 +268,149 @@
    "rule": "2 disagreement/hold",
    "reason": "판정 kids/hold · loop 없음·신호 1 (My Red Skirt 와 동률 → 제목순)"
   }
- ]
+ ],
+ "round2": {
+  "note": "조정자 추가 지시: 20261217-s4info stage-4 info 중 두 판정 kids·info 일치 6권 ↔ stage 1–2 story 6권",
+  "skipped": {
+   "1e4549a2": "Turtle Story — 2,077낱말 상한 경계(조정자 지시)",
+   "9345746f": "Drones — 판정 age 불일치",
+   "ff645f6e": "Reitumetse — STEM 판정 불일치"
+  },
+  "adds": [
+   {
+    "id": "475d9b8c-d563-4cca-a37f-599f51363613",
+    "title": "Why do we need bees?",
+    "slate": {
+     "at": "2026-12-17T00:00:00.000Z",
+     "stem": true,
+     "type": "info",
+     "shelf": "과학·자연",
+     "stage": 4,
+     "review": "ai_review",
+     "approval": "play-curation-20261217-rebalance",
+     "stem_loop": "why"
+    },
+    "reason": "stage-4 info 보강 · 두 판정 kids·info 일치 · STEM"
+   },
+   {
+    "id": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+    "title": "Sentence Street",
+    "slate": {
+     "at": "2026-12-17T00:00:00.000Z",
+     "stem": false,
+     "type": "info",
+     "shelf": "생활",
+     "stage": 4,
+     "review": "ai_review",
+     "approval": "play-curation-20261217-rebalance",
+     "stem_loop": null
+    },
+    "reason": "stage-4 info 보강 · 두 판정 kids·info 일치"
+   },
+   {
+    "id": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+    "title": "The Fascinating Fibonaccis",
+    "slate": {
+     "at": "2026-12-17T00:00:00.000Z",
+     "stem": true,
+     "type": "info",
+     "shelf": "과학·자연",
+     "stage": 4,
+     "review": "ai_review",
+     "approval": "play-curation-20261217-rebalance",
+     "stem_loop": "investigate"
+    },
+    "reason": "stage-4 info 보강 · 두 판정 kids·info 일치 · STEM"
+   },
+   {
+    "id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+    "title": "Ann interviews AI",
+    "slate": {
+     "at": "2026-12-17T00:00:00.000Z",
+     "stem": true,
+     "type": "info",
+     "shelf": "과학·자연",
+     "stage": 4,
+     "review": "ai_review",
+     "approval": "play-curation-20261217-rebalance",
+     "stem_loop": "compare_explain"
+    },
+    "reason": "stage-4 info 보강 · 두 판정 kids·info 일치 · STEM"
+   },
+   {
+    "id": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
+    "title": "Polygon family",
+    "slate": {
+     "at": "2026-12-17T00:00:00.000Z",
+     "stem": true,
+     "type": "info",
+     "shelf": "과학·자연",
+     "stage": 4,
+     "review": "ai_review",
+     "approval": "play-curation-20261217-rebalance",
+     "stem_loop": "compare_explain"
+    },
+    "reason": "stage-4 info 보강 · 두 판정 kids·info 일치 · STEM"
+   },
+   {
+    "id": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+    "title": "Let\\'s fly!",
+    "slate": {
+     "at": "2026-12-17T00:00:00.000Z",
+     "stem": true,
+     "type": "info",
+     "shelf": "과학·자연",
+     "stage": 4,
+     "review": "ai_review",
+     "approval": "play-curation-20261217-rebalance",
+     "stem_loop": "why"
+    },
+    "reason": "stage-4 info 보강 · 두 판정 kids·info 일치 · STEM"
+   }
+  ],
+  "removes": [
+   {
+    "id": "5f21e71c-8555-4c88-9dc5-4781f569b964",
+    "title": "My Red Skirt",
+    "cell": "1·story",
+    "rule": "2 hold",
+    "reason": "판정 hold/kids · loop 없음·신호 1"
+   },
+   {
+    "id": "3bc9bf8f-3eaf-4ca5-98c1-84b11b188021",
+    "title": "The dancing goat",
+    "cell": "1·story",
+    "rule": "2 hold",
+    "reason": "판정 hold/kids · loop 없음·신호 2"
+   },
+   {
+    "id": "a490d67e-8d62-44ea-920c-add2b80afb33",
+    "title": "The cooking game",
+    "cell": "1·story",
+    "rule": "2 hold",
+    "reason": "판정 hold/all · loop 없음·신호 2"
+   },
+   {
+    "id": "f7c7c354-2908-411c-ac2e-d67f99f8dc89",
+    "title": "The sticky doll",
+    "cell": "2·story",
+    "rule": "2 hold",
+    "reason": "판정 hold/all · loop 없음·신호 2"
+   },
+   {
+    "id": "0face907-f523-410c-8404-418a678bbe58",
+    "title": "Monkey eats his own tail",
+    "cell": "1·story",
+    "rule": "2 disagreement",
+    "reason": "판정 kids/all · loop 없음·신호 2"
+   },
+   {
+    "id": "6d28e2d2-6f21-4112-bab1-fc530c664a09",
+    "title": "Joanna’s Grannies",
+    "cell": "1·story",
+    "rule": "2 disagreement",
+    "reason": "유형 불일치 story/info · loop 없음·신호 2"
+   }
+  ]
+ }
 }
