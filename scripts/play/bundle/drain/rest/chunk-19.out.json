@@ -1,0 +1,681 @@
+{
+ "items": [
+  {
+   "bookId": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+   "opening": {
+    "illustration": 2,
+    "word": "baby"
+   },
+   "words": [
+    "baby",
+    "river",
+    "long",
+    "short",
+    "eat",
+    "water"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아기 코끼리가 까마귀를 따라 강으로 가는 장면은?",
+     "choices": [
+      7,
+      0,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "악어가 아기 코끼리의 코를 콱 문 장면은?",
+     "choices": [
+      13,
+      11,
+      15
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "길어진 코로 높은 가지의 과일을 따는 장면은?",
+     "choices": [
+      1,
+      15
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림을 이야기 순서대로 놓으며 코가 어떻게 길어졌는지 말해 보세요."
+   },
+   "home_mission_ko": "오늘 본 동물 하나를 골라 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "코끼리가 강에서 본 것을 영어로 말해 볼까요?",
+    "answer_en": "I see the river."
+   },
+   "taught": [
+    "curious",
+    "crocodile",
+    "nose",
+    "river",
+    "baby",
+    "eat",
+    "strong",
+    "suddenly"
+   ],
+   "names": [
+    "Giraffe",
+    "Rhino",
+    "Crocodile",
+    "Crow"
+   ]
+  },
+  {
+   "bookId": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+   "opening": {
+    "illustration": 1,
+    "word": "go"
+   },
+   "words": [
+    "go",
+    "water",
+    "out",
+    "put",
+    "drink",
+    "bed"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "농부가 미스 피기에게 우리에 들어가라고 말하는 장면은?",
+     "choices": [
+      6,
+      1,
+      11
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "밀키 무가 맑은 물을 마시겠다고 하는 장면은?",
+     "choices": [
+      6,
+      10,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "미스 피기가 우리에 들어가 잘 준비를 마친 장면은?",
+     "choices": [
+      1,
+      5,
+      11
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "\"안 할 거야\"가 이어지는 순서를 따라가며 마지막에 누가 마음을 바꿨는지 말해 보세요."
+   },
+   "home_mission_ko": "잠자리에 들기 전 \"I go to bed.\" 한 번 말하기",
+   "talk_card": {
+    "question_ko": "잠자리에 들 때 하는 말을 영어로 해 볼까요?",
+    "answer_en": "I will go to bed."
+   },
+   "taught": [
+    "bed",
+    "pen",
+    "fire",
+    "burn",
+    "water",
+    "drink",
+    "listen",
+    "farmer"
+   ],
+   "names": [
+    "Miss Piggy",
+    "Trusty Whip",
+    "Fiery Fire",
+    "Clear Water",
+    "Milky Moo"
+   ]
+  },
+  {
+   "bookId": "cfb98590-fca4-455b-9b44-6835ac25c706",
+   "opening": {
+    "illustration": 0,
+    "word": "school"
+   },
+   "words": [
+    "home",
+    "school",
+    "mother",
+    "sleep",
+    "friend",
+    "happy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아키가 학교에서 오는 길에 아기 고양이를 발견한 장면은?",
+     "choices": [
+      3,
+      0,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "잠에서 깬 아기 고양이가 울기 시작한 장면은?",
+     "choices": [
+      4,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아키와 고양이가 함께 행복해 보이는 마지막 장면은?",
+     "choices": [
+      2,
+      5,
+      7
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "고양이가 우는 소리를 같이 따라 말해 보세요."
+   },
+   "home_mission_ko": "오늘 만난 동물이나 인형에게 영어로 인사하기",
+   "talk_card": {
+    "question_ko": "아키의 고양이는 어떤 친구일까요?",
+    "answer_en": "I see a happy friend."
+   },
+   "taught": [
+    "kitten",
+    "mother",
+    "school",
+    "home",
+    "keep",
+    "evening",
+    "friends",
+    "parents"
+   ],
+   "names": [
+    "Aki"
+   ]
+  },
+  {
+   "bookId": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
+   "opening": {
+    "illustration": 0,
+    "word": "house"
+   },
+   "words": [
+    "house",
+    "friend",
+    "step",
+    "wall",
+    "closer",
+    "ready"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "\"외계인\"을 막으려고 요새를 짓는 장면은?",
+     "choices": [
+      3,
+      6,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "다가가 보니 작은 그것이 나를 닮은 걸 알아챈 장면은?",
+     "choices": [
+      7,
+      9,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "이제 둘이 한 팀이 되는 마지막 장면은?",
+     "choices": [
+      5,
+      8,
+      11
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "\"외계인\"의 정체가 드러나는 쪽을 찾아보세요."
+   },
+   "home_mission_ko": "집에서 \"step\" 하며 한 걸음씩 걸어 보기",
+   "talk_card": {
+    "question_ko": "주인공이 마지막에 만난 친구를 영어로 말해 볼까요?",
+    "answer_en": "I see a friend."
+   },
+   "taught": [
+    "alien",
+    "build",
+    "invisible",
+    "friend",
+    "closer",
+    "tiny",
+    "walls",
+    "maybe"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "d7fbca52-f443-4171-8950-f715744cf912",
+   "opening": {
+    "illustration": 0,
+    "word": "dark"
+   },
+   "words": [
+    "dark",
+    "feet",
+    "high",
+    "hand",
+    "dance",
+    "light"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "오록이 높이 뛰자 그림자도 같이 뛰는 장면은?",
+     "choices": [
+      4,
+      5,
+      2
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "빗자루를 휘둘렀는데 땅만 친 장면은?",
+     "choices": [
+      4,
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 그림자 때문이라고 알려 주는 장면은?",
+     "choices": [
+      5,
+      6,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "오록을 따라 하는 그림자를 쪽마다 찾아보세요."
+   },
+   "home_mission_ko": "불빛 아래에서 내 그림자와 같이 춤추기",
+   "talk_card": {
+    "question_ko": "오록이 그림자와 한 일을 영어로 말해 볼까요?",
+    "answer_en": "I dance in the light."
+   },
+   "taught": [
+    "dark",
+    "thing",
+    "follow",
+    "light",
+    "dance",
+    "hand",
+    "ground",
+    "circles"
+   ],
+   "names": [
+    "Orok"
+   ]
+  },
+  {
+   "bookId": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+   "opening": {
+    "illustration": 1,
+    "word": "hi"
+   },
+   "words": [
+    "book",
+    "door",
+    "open",
+    "turn",
+    "say",
+    "ready"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "책을 흔들어 원숭이를 떨어뜨리는 장면은?",
+     "choices": [
+      4,
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "문을 두드려 동굴을 여는 장면은?",
+     "choices": [
+      4,
+      5,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "책을 거꾸로 돌려 지붕 위를 걷는 장면은?",
+     "choices": [
+      6,
+      4,
+      5
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "책을 흔들고 돌리며 이야기 속 행동을 따라 해 보세요."
+   },
+   "home_mission_ko": "책을 열고 \"Open the book.\" 말하기",
+   "talk_card": {
+    "question_ko": "이 이야기에서 열어 본 것을 영어로 말해 볼까요?",
+    "answer_en": "Open the book."
+   },
+   "taught": [
+    "book",
+    "shake",
+    "knock",
+    "open",
+    "turn",
+    "door",
+    "cave",
+    "chase"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+   "opening": {
+    "illustration": 3,
+    "word": "dance"
+   },
+   "words": [
+    "birthday",
+    "friend",
+    "dance",
+    "pink",
+    "school",
+    "music"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "라하가 생일 파티에 부르고 싶은 친구를 떠올리는 첫 장면은?",
+     "choices": [
+      5,
+      9,
+      0
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "분홍 컵케이크를 만든다는 이야기가 나오는 장면은?",
+     "choices": [
+      9,
+      3,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "책을 좋아하는 독자를 파티에 초대하는 마지막 장면은?",
+     "choices": [
+      2,
+      11,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "\"just like me\"가 나오는 쪽을 차례대로 찾아보세요."
+   },
+   "home_mission_ko": "친구와 닮은 점 하나를 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "음악이 나오면 무엇을 하고 싶은가요?",
+    "answer_en": "I like to dance."
+   },
+   "taught": [
+    "birthday",
+    "party",
+    "invite",
+    "friends",
+    "dance",
+    "music",
+    "special",
+    "kittens"
+   ],
+   "names": [
+    "Rahah",
+    "Zerina",
+    "Sikelele",
+    "Susheela",
+    "Yongnam"
+   ]
+  },
+  {
+   "bookId": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+   "opening": {
+    "illustration": 2,
+    "word": "green"
+   },
+   "words": [
+    "green",
+    "red",
+    "baby",
+    "small",
+    "sick",
+    "friend"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "초록 트럭을 타고 음카이트가 도착한 장면은?",
+     "choices": [
+      5,
+      8,
+      2
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "헬리콥터가 보육원에 내려앉는 장면은?",
+     "choices": [
+      5,
+      2,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "긴 목 때문에 병을 높이 들어 먹이는 장면은?",
+     "choices": [
+      7,
+      12,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "새끼 동물들이 도착한 순서를 떠올려 말해 보세요."
+   },
+   "home_mission_ko": "좋아하는 아기 동물을 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "보육원의 아기 동물을 영어로 말해 볼까요?",
+    "answer_en": "I see a small baby."
+   },
+   "taught": [
+    "arrive",
+    "baby",
+    "bottle",
+    "helicopter",
+    "tractor",
+    "rhinoceros",
+    "buffalo",
+    "wild"
+   ],
+   "names": [
+    "Keeper",
+    "Mkite",
+    "Ndiwa",
+    "Malea",
+    "Enkare",
+    "Ambia",
+    "Abei",
+    "Moit",
+    "Kopi",
+    "Kepi",
+    "Keji",
+    "Lobolia"
+   ]
+  },
+  {
+   "bookId": "e4caa924-c01e-4acf-8111-b989d546b359",
+   "opening": {
+    "illustration": 4,
+    "word": "special"
+   },
+   "words": [
+    "heart",
+    "feel",
+    "special",
+    "hear",
+    "red",
+    "open"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "니니가 온다고 신나서 \"만세\" 하는 장면은?",
+     "choices": [
+      9,
+      4,
+      10
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "신발이 지저분해서 얼굴을 찡그리는 장면은?",
+     "choices": [
+      5,
+      4,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마의 포근한 포옹에 웃는 장면은?",
+     "choices": [
+      8,
+      10,
+      11
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "쪽마다 나오는 기분을 표정과 몸짓으로 따라 해 보세요."
+   },
+   "home_mission_ko": "오늘 기분을 표정으로 보여 주고 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "오늘 기분을 영어로 말해 볼까요?",
+    "answer_en": "I feel special today."
+   },
+   "taught": [
+    "feel",
+    "heart",
+    "hugs",
+    "gift",
+    "library",
+    "mistake",
+    "special",
+    "goodbye"
+   ],
+   "names": [
+    "Nani",
+    "Mamma"
+   ]
+  },
+  {
+   "bookId": "e7439829-20fa-44d8-8938-88d67b4beffe",
+   "opening": {
+    "illustration": 1,
+    "word": "home"
+   },
+   "words": [
+    "hair",
+    "cut",
+    "home",
+    "friend",
+    "cave",
+    "village"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "이발사가 오늘은 시간이 없다고 말하는 장면은?",
+     "choices": [
+      16,
+      2,
+      18
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "동굴 가까이에서 큰 소리로 우는 장면은?",
+     "choices": [
+      11,
+      17,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "머리카락이 몽땅 떨어져 나가는 장면은?",
+     "choices": [
+      13,
+      10,
+      16
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "도움을 청한 순서대로 누구를 찾아갔는지 말해 보세요."
+   },
+   "home_mission_ko": "오늘 만난 사람에게 영어로 \"Hi.\" 하기",
+   "talk_card": {
+    "question_ko": "이야기에서 자른 것을 영어로 말해 볼까요?",
+    "answer_en": "I cut the hair."
+   },
+   "taught": [
+    "carpenter",
+    "tailor",
+    "cave",
+    "forest",
+    "giant",
+    "paws",
+    "tears",
+    "angry"
+   ],
+   "names": [
+    "Sringeri Srinivas"
+   ]
+  }
+ ]
+}

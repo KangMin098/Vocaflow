@@ -1,0 +1,657 @@
+{
+ "items": [
+  {
+   "bookId": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+   "opening": {
+    "illustration": 0,
+    "word": "village"
+   },
+   "words": [
+    "money",
+    "rain",
+    "tree",
+    "poor"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아난시가 비를 피해 나무 아래에 서 있는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "독수리가 바구니 위에 날개를 덮고 앉은 장면을 찾아 보세요.",
+     "choices": [
+      3,
+      6,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "아난시가 눈물을 터뜨린 장면은 어디일까요?",
+     "choices": [
+      0,
+      10,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림 열두 장을 이야기가 흘러간 순서대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "내 것이 아닌 것을 내 것이라고 하면 어떻게 되는지 이야기해 보기",
+   "talk_card": {
+    "question_ko": "이야기에서 하늘에서 내린 것은 무엇일까요?",
+    "answer_en": "I see the rain."
+   },
+   "taught": [
+    "basket",
+    "money",
+    "thief",
+    "hole",
+    "farm",
+    "market",
+    "clever",
+    "vegetables"
+   ],
+   "names": [
+    "Anansi",
+    "Rabbit",
+    "Vulture"
+   ]
+  },
+  {
+   "bookId": "3487bfc6-2afd-427e-a84e-3eec4d0cf887",
+   "opening": {
+    "illustration": 0,
+    "word": "evening"
+   },
+   "words": [
+    "dog",
+    "food",
+    "door",
+    "night",
+    "morning"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "토끼를 쫓아와 짖은 개가 나오는 장면은 어디일까요?",
+     "choices": [
+      3,
+      8,
+      14
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "사자의 큰 울음소리에 토끼가 깬 장면을 찾아 보세요.",
+     "choices": [
+      11,
+      5,
+      16
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "토끼가 바구니 안으로 폴짝 뛰어든 장면은 어디일까요?",
+     "choices": [
+      12,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "토끼가 농장을 빠져나갔다가 돌아오기까지 장면을 순서대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "저녁에 먹은 음식 이름을 영어로 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "토끼를 처음 쫓아온 동물은 무엇일까요?",
+    "answer_en": "I see a dog."
+   },
+   "taught": [
+    "clever",
+    "farmer",
+    "basket",
+    "sneak",
+    "escape",
+    "forest",
+    "explore",
+    "hungry"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "49114885-94d2-467a-806e-a28d846d81ce",
+   "opening": {
+    "illustration": 0,
+    "word": "boat"
+   },
+   "words": [
+    "boat",
+    "sea",
+    "fish",
+    "water",
+    "swim"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "바다거북을 따라가며 구경한 장면은 어디일까요?",
+     "choices": [
+      2,
+      11
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "문어가 숨바꼭질에서 이긴 장면을 찾아 보세요.",
+     "choices": [
+      9,
+      6,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "만타가오리가 물속을 날듯이 헤엄치는 장면은 어디일까요?",
+     "choices": [
+      4,
+      8,
+      12
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에 숨은 유령실고기 두 마리를 찾아 보게 해 주세요."
+   },
+   "home_mission_ko": "바다에 사는 동물 하나를 골라 영어로 이름 말해 보기",
+   "talk_card": {
+    "question_ko": "다이빙하러 갈 때 무엇을 타고 갔을까요?",
+    "answer_en": "We go in a boat."
+   },
+   "taught": [
+    "adventure",
+    "underwater",
+    "creatures",
+    "octopus",
+    "turtle",
+    "ocean",
+    "hide",
+    "calm"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+   "opening": {
+    "illustration": 0,
+    "word": "village"
+   },
+   "words": [
+    "bus",
+    "aunt",
+    "mother",
+    "village",
+    "orange"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "에타보가 버스에서 엄마 무릎에 앉아 잠든 장면은 어디일까요?",
+     "choices": [
+      6,
+      3,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "에타보가 엄마를 잃어버린 걸 알게 된 장면을 찾아 보세요.",
+     "choices": [
+      8,
+      4,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마와 이모가 방으로 달려온 장면은 어디일까요?",
+     "choices": [
+      11,
+      12
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "에타보의 하루를 장면 순서대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "시장이나 마트에서 가족 곁에서 함께 다니기로 약속해 보기",
+   "talk_card": {
+    "question_ko": "에타보가 시장에 갈 때 탄 것은 무엇일까요?",
+    "answer_en": "I see a bus."
+   },
+   "taught": [
+    "market",
+    "helicopter",
+    "aunt",
+    "apple",
+    "bus",
+    "city",
+    "stall",
+    "fruit"
+   ],
+   "names": [
+    "Etabo"
+   ]
+  },
+  {
+   "bookId": "4b200f47-8aa1-493a-af10-f2a8d793c79c",
+   "opening": {
+    "illustration": 0,
+    "word": "far"
+   },
+   "words": [
+    "letter",
+    "paper",
+    "heat",
+    "surprise",
+    "kitchen"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "이야스가 빈 종이를 촛불 가까이 가져간 장면은 어디일까요?",
+     "choices": [
+      5,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "종이에 갈색 글씨가 나타난 장면을 찾아 보세요.",
+     "choices": [
+      10,
+      4,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "비크람이 짠 하고 나타난 장면은 어디일까요?",
+     "choices": [
+      3,
+      8,
+      12
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "비밀 편지가 나타나기까지 장면을 순서대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "친구에게 짧은 편지를 써서 건네 보기",
+   "talk_card": {
+    "question_ko": "이야기에서 친구가 보낸 것은 무엇일까요?",
+    "answer_en": "I read a letter."
+   },
+   "taught": [
+    "candle",
+    "clue",
+    "invisible",
+    "puzzle",
+    "secret",
+    "letter",
+    "heat",
+    "surprise"
+   ],
+   "names": [
+    "Ijas",
+    "Vikram",
+    "Ammi"
+   ]
+  },
+  {
+   "bookId": "416602f2-dedd-45af-9269-b917f83817fc",
+   "opening": {
+    "illustration": 0,
+    "word": "beautiful"
+   },
+   "words": [
+    "beautiful",
+    "man",
+    "head",
+    "house",
+    "leg"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "몸 주인들이 다 가져가고 머리만 남은 장면은 어디일까요?",
+     "choices": [
+      9,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "아둔이 점쟁이에게 물어보는 장면을 찾아 보세요.",
+     "choices": [
+      2,
+      6,
+      9
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "거북의 입에 콩 케이크가 떨어진 장면은 어디일까요?",
+     "choices": [
+      11,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "아둔이 도망치기까지 장면을 순서대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "사람은 겉모습만으로 알 수 없다는 점을 가족과 이야기해 보기",
+   "talk_card": {
+    "question_ko": "아둔 곁에 남은 것은 몸의 어느 부분이었을까요?",
+    "answer_en": "I see a head."
+   },
+   "taught": [
+    "tortoise",
+    "horn",
+    "escape",
+    "beautiful",
+    "cakes",
+    "delicious",
+    "owner",
+    "soak"
+   ],
+   "names": [
+    "Adun",
+    "Tortoise"
+   ]
+  },
+  {
+   "bookId": "4d83e570-9438-44c7-8904-5c189bcea7cc",
+   "opening": {
+    "illustration": 0,
+    "word": "river"
+   },
+   "words": [
+    "tree",
+    "dog",
+    "river",
+    "friend",
+    "seed"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "나무가 말을 걸어 아이들이 깜짝 놀란 장면은 어디일까요?",
+     "choices": [
+      2,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "사과 속 작은 씨앗을 찾은 장면을 찾아 보세요.",
+     "choices": [
+      10,
+      3,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "씨앗을 심으려고 낡은 신발과 병을 모은 장면은 어디일까요?",
+     "choices": [
+      4,
+      9,
+      13
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 숨은 씨앗이 어디 있는지 찾아 보게 해 주세요."
+   },
+   "home_mission_ko": "먹는 과일 속 씨앗을 찾아 가족에게 보여 주기",
+   "talk_card": {
+    "question_ko": "파차는 어떤 나무일까요?",
+    "answer_en": "It is a tree."
+   },
+   "taught": [
+    "seeds",
+    "collect",
+    "plant",
+    "grow",
+    "tree",
+    "fruit",
+    "pots",
+    "coconut"
+   ],
+   "names": [
+    "Tooka",
+    "Poi",
+    "Inji",
+    "Pacha"
+   ]
+  },
+  {
+   "bookId": "45664c07-d4a6-4d91-af5b-be1ee4ffc621",
+   "opening": {
+    "illustration": 0,
+    "word": "teacher"
+   },
+   "words": [
+    "bus",
+    "river",
+    "tree",
+    "bird",
+    "hear"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "강 가까이에서 새 소리를 들은 장면은 어디일까요?",
+     "choices": [
+      2,
+      8,
+      15
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "코끼리 타라가 틸사 손에 코를 올린 장면을 찾아 보세요.",
+     "choices": [
+      15,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아기 원숭이들이 잎을 뿌려 준 장면은 어디일까요?",
+     "choices": [
+      4,
+      10,
+      13
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "동물 소리를 소리 내어 따라 해 보게 해 주세요."
+   },
+   "home_mission_ko": "밖에서 들리는 소리 세 가지를 찾아 가족에게 말해 보기",
+   "talk_card": {
+    "question_ko": "아이들은 숲에 어떻게 갔을까요?",
+    "answer_en": "We go in a bus."
+   },
+   "taught": [
+    "forest",
+    "tigers",
+    "deer",
+    "elephants",
+    "trunk",
+    "monkeys",
+    "jungle",
+    "trail"
+   ],
+   "names": [
+    "Tulsa",
+    "Khare Chacha",
+    "Rani",
+    "Mithu",
+    "Dipti",
+    "Ranveer",
+    "Rashmi",
+    "Tara"
+   ]
+  },
+  {
+   "bookId": "50d06c38-8a96-44c3-9199-f9a828f0e548",
+   "opening": {
+    "illustration": 0,
+    "word": "mother"
+   },
+   "words": [
+    "mother",
+    "young",
+    "life",
+    "beautiful",
+    "family"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "어린 독수리가 죽은 영양을 보고 끔찍하다고 한 장면은 어디일까요?",
+     "choices": [
+      5,
+      2,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "뼈 사이에서 작은 풀이 자라기 시작한 장면을 찾아 보세요.",
+     "choices": [
+      4,
+      8,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "어린 영양이 새싹을 먹는 장면은 어디일까요?",
+     "choices": [
+      6,
+      7,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "죽은 영양 곁에서 생명이 자라는 순서를 장면으로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "가족과 함께 소중한 기억 하나를 이야기해 보기",
+   "talk_card": {
+    "question_ko": "그림에서 어린 독수리 옆에 누가 있을까요?",
+    "answer_en": "I see the mother."
+   },
+   "taught": [
+    "nest",
+    "bones",
+    "butterfly",
+    "plants",
+    "life",
+    "lessons",
+    "forever",
+    "grow"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "4a41bf84-47de-4ea5-a0d5-311d1293eaaa",
+   "opening": {
+    "illustration": 0,
+    "word": "dance"
+   },
+   "words": [
+    "dance",
+    "sad",
+    "river",
+    "big",
+    "nice"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "하마가 슬퍼서 바위에 앉아 우는 장면은 어디일까요?",
+     "choices": [
+      4,
+      8,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "하마가 강에 굴러 들어가 물을 튀기는 장면을 찾아 보세요.",
+     "choices": [
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "메뚜기가 발치에서 춤추기 시작한 장면은 어디일까요?",
+     "choices": [
+      1,
+      5,
+      9
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "Thump, Splash 같은 소리 흉내를 따라 해 보게 해 주세요."
+   },
+   "home_mission_ko": "좋아하는 노래에 맞춰 가족과 함께 춤춰 보기",
+   "talk_card": {
+    "question_ko": "하마가 하고 싶은 것은 무엇일까요?",
+    "answer_en": "I want to dance."
+   },
+   "taught": [
+    "hippo",
+    "dance",
+    "donkey",
+    "grasshopper",
+    "mud",
+    "puddle",
+    "tears",
+    "splash"
+   ],
+   "names": [
+    "Hippo",
+    "Shongololo",
+    "Kingfisher",
+    "Meerkat",
+    "Donkey",
+    "Grasshopper"
+   ]
+  }
+ ]
+}

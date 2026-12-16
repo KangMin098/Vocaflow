@@ -1,0 +1,661 @@
+{
+ "items": [
+  {
+   "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+   "opening": {
+    "illustration": 1,
+    "word": "tree"
+   },
+   "words": [
+    "dream",
+    "story",
+    "sleep",
+    "night",
+    "moon"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "담요 동굴에 숨거나 부모님 침대로 뛰어드는 장면은 어디일까요?",
+     "choices": [
+      0,
+      2,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "꿈은 베개 속에서 찾는 이야기라고 말하는 장면은?",
+     "choices": [
+      6,
+      3,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "달, 방, 침대, 베개 장면을 밤 순서대로 늘어놓아 보게 해요."
+   },
+   "home_mission_ko": "오늘 밤 꾸고 싶은 꿈 이야기를 한 줄 말해 보기",
+   "talk_card": {
+    "question_ko": "꿈과 이야기가 어떻게 닮았는지 아이와 말해 볼까요?",
+    "answer_en": "I can write a story."
+   },
+   "taught": [
+    "dream",
+    "pillow",
+    "story",
+    "sleep",
+    "cave",
+    "blankets",
+    "fold",
+    "paper"
+   ],
+   "names": [
+    "Mama"
+   ]
+  },
+  {
+   "bookId": "a2b6ac8f-e963-4452-8bae-c62e89db96be",
+   "opening": {
+    "illustration": 0,
+    "word": "happy"
+   },
+   "words": [
+    "happy",
+    "house",
+    "help",
+    "family",
+    "share"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "가족이 머리를 모아 럭키를 돕는 장면은 어디일까요?",
+     "choices": [
+      8,
+      7,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "케이크가 커져서 흔들리다 떨어지는 장면은?",
+     "choices": [
+      9,
+      0,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아이디어가 떨어져 럭키가 슬퍼하는 장면은?",
+     "choices": [
+      7,
+      2,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "케이크가 흔들리는 장면의 wobble 소리를 따라 말해 보게 해요."
+   },
+   "home_mission_ko": "가족과 함께 만들고 싶은 케이크를 한 줄로 말해 보기",
+   "talk_card": {
+    "question_ko": "가족이 도와줄 때 어떤 기분이 들었는지 물어볼까요?",
+    "answer_en": "I can help."
+   },
+   "taught": [
+    "cake",
+    "bake",
+    "idea",
+    "happy",
+    "family",
+    "help",
+    "share",
+    "great"
+   ],
+   "names": [
+    "Lucky",
+    "Pontsho",
+    "Nini",
+    "Kima",
+    "Nthabi",
+    "Linda",
+    "Zola",
+    "Musa",
+    "Mama",
+    "Papa"
+   ]
+  },
+  {
+   "bookId": "a307dc4e-b92d-44e1-bea1-0c6cb298294e",
+   "opening": {
+    "illustration": 0,
+    "word": "shoe"
+   },
+   "words": [
+    "shoe",
+    "head",
+    "find",
+    "foot",
+    "see"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "악어가 개구리에게 신발이 네 것이냐고 묻는 장면은?",
+     "choices": [
+      2,
+      4,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "뱀이 발이 없다고 말하는 장면은 어디일까요?",
+     "choices": [
+      8,
+      10,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "사자가 신발을 찾는다고 말하는 장면은?",
+     "choices": [
+      11,
+      12,
+      14
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "동물마다 발 크기가 달라 신발이 맞는지 살펴보게 해요."
+   },
+   "home_mission_ko": "집에 있는 신발 한 켤레를 찾아 누구 것인지 말해 보기",
+   "talk_card": {
+    "question_ko": "신발이 누구 것인지 알아내는 순서를 말해 볼까요?",
+    "answer_en": "I see a big shoe."
+   },
+   "taught": [
+    "shoe",
+    "crocodile",
+    "foot",
+    "idea",
+    "perhaps",
+    "fit",
+    "find",
+    "mind"
+   ],
+   "names": [
+    "Crocodile",
+    "Frog",
+    "Ostrich",
+    "Snake",
+    "Lion",
+    "Bear"
+   ]
+  },
+  {
+   "bookId": "a3f51da8-8d50-4b22-a311-ac996c5f448c",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "home",
+    "spring",
+    "summer",
+    "winter"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "다람쥐가 벌집을 만나 도토리 도둑을 묻는 장면은?",
+     "choices": [
+      3,
+      5,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "나무에 구멍이 있어 밤이 떨어진 걸 깨닫는 장면은?",
+     "choices": [
+      10,
+      9,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "다람쥐가 원숭이를 만나 따지는 장면은?",
+     "choices": [
+      7,
+      6,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "다람쥐가 만난 동물들을 만난 순서대로 늘어놓게 해요."
+   },
+   "home_mission_ko": "오늘 만난 동물이나 물건 이름을 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "다람쥐가 도둑을 잘못 의심했을 때 어땠을지 물어볼까요?",
+    "answer_en": "I see a big tree."
+   },
+   "taught": [
+    "squirrel",
+    "store",
+    "steal",
+    "hide",
+    "nest",
+    "hole",
+    "trunk",
+    "thief"
+   ],
+   "names": [
+    "Squirrel",
+    "Bird",
+    "Cicada",
+    "Monkey",
+    "Chameleon",
+    "Mole"
+   ]
+  },
+  {
+   "bookId": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
+   "opening": {
+    "illustration": 0,
+    "word": "school"
+   },
+   "words": [
+    "school",
+    "day",
+    "friend",
+    "wear",
+    "blue"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "삼촌이라 부르는 재단사를 찾아간 장면은 어디일까요?",
+     "choices": [
+      1,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "파란색 대시키를 입는 친구가 나오는 장면은?",
+     "choices": [
+      4,
+      5,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "친구마다 옷 색과 무늬가 어떻게 다른지 찾아보게 해요."
+   },
+   "home_mission_ko": "오늘 입은 옷 색깔을 영어로 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "어떤 옷이 가장 마음에 들었는지 물어볼까요?",
+    "answer_en": "I like the blue one."
+   },
+   "taught": [
+    "tailor",
+    "shirt",
+    "shorts",
+    "suit",
+    "patterns",
+    "wear",
+    "celebrate",
+    "proud"
+   ],
+   "names": [
+    "Malume",
+    "Sekani",
+    "Yamikani",
+    "Mayeso",
+    "Pilirani",
+    "Siyeni",
+    "Majoni"
+   ]
+  },
+  {
+   "bookId": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+   "opening": {
+    "illustration": 7,
+    "word": "tree"
+   },
+   "words": [
+    "bird",
+    "dream",
+    "family",
+    "grandmother",
+    "special"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아카이가 할머니 집에 가다 길을 잃은 장면은?",
+     "choices": [
+      6,
+      4,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "작은 파란 새를 처음 본 장면은 어디일까요?",
+     "choices": [
+      9,
+      3,
+      14
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "가족이 노래하며 아카이를 반기는 장면은?",
+     "choices": [
+      13,
+      12,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "길을 잃고 새를 따라 집에 돌아오는 순서를 늘어놓게 해요."
+   },
+   "home_mission_ko": "가족에게 오늘 본 새나 동물 이야기를 해 주기",
+   "talk_card": {
+    "question_ko": "새를 따라가며 아카이는 어떤 마음이었을까요?",
+    "answer_en": "I see a small blue bird."
+   },
+   "taught": [
+    "grandmother",
+    "dream",
+    "bowl",
+    "branch",
+    "clever",
+    "afraid",
+    "aunt",
+    "family"
+   ],
+   "names": [
+    "Akai"
+   ]
+  },
+  {
+   "bookId": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+   "opening": {
+    "illustration": 7,
+    "word": "fish"
+   },
+   "words": [
+    "river",
+    "fish",
+    "fell",
+    "home",
+    "happy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아카데리의 열매가 강물에 떨어진 장면은 어디일까요?",
+     "choices": [
+      6,
+      5,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아카데리가 큰 물고기를 잡은 장면은?",
+     "choices": [
+      7,
+      8,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "깃털을 주고 큰 황소를 받은 장면은?",
+     "choices": [
+      10,
+      4,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "열매, 물고기, 깃털, 황소로 이어지는 순서를 늘어놓게 해요."
+   },
+   "home_mission_ko": "오늘 있었던 좋은 일을 가족에게 한 줄 말해 보기",
+   "talk_card": {
+    "question_ko": "왜 아카데리에게 운 좋은 날이었는지 말해 볼까요?",
+    "answer_en": "I see a big fish."
+   },
+   "taught": [
+    "fruits",
+    "ripe",
+    "basket",
+    "feather",
+    "river",
+    "cry",
+    "alone",
+    "lucky"
+   ],
+   "names": [
+    "Akadeli",
+    "Lucy",
+    "Acharait",
+    "Mary"
+   ]
+  },
+  {
+   "bookId": "b3faaf04-b3c3-45d7-be61-9850a3de9479",
+   "opening": {
+    "illustration": 1,
+    "word": "big"
+   },
+   "words": [
+    "brother",
+    "school",
+    "house",
+    "love",
+    "world"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "코끼리를 타고 학교에 가고 싶어 하는 장면은 어디일까요?",
+     "choices": [
+      1,
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "스컹크를 반려동물로 떠올리는 장면은?",
+     "choices": [
+      4,
+      5,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "마지막에 강아지 반디트를 고르는 장면은?",
+     "choices": [
+      11,
+      3,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "But... what if 하는 말 장면을 소리 내어 따라 해 보게 해요."
+   },
+   "home_mission_ko": "갖고 싶은 동물 하나와 이유를 가족에게 말해 보기",
+   "talk_card": {
+    "question_ko": "어떤 동물을 키우고 싶은지 이유와 함께 물어볼까요?",
+    "answer_en": "I want a big animal."
+   },
+   "taught": [
+    "perfect",
+    "pet",
+    "crocodile",
+    "giraffe",
+    "rhino",
+    "idea",
+    "plan",
+    "huge"
+   ],
+   "names": [
+    "Maddy Moona",
+    "Billy",
+    "Tut",
+    "Brutus",
+    "Bandit",
+    "Ellie",
+    "Skunky",
+    "Snakey"
+   ]
+  },
+  {
+   "bookId": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+   "opening": {
+    "illustration": 3,
+    "word": "mountain"
+   },
+   "words": [
+    "mountain",
+    "sun",
+    "night",
+    "morning",
+    "run"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "모래폭풍 속에서 낙타가 잠든 장면은 어디일까요?",
+     "choices": [
+      1,
+      4,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "개구리들이 낙타 등에서 소풍을 즐기는 장면은?",
+     "choices": [
+      4,
+      2,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "낙타가 눈 덮인 산을 보게 되는 장면은?",
+     "choices": [
+      11,
+      6,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "낙타 혹이 산처럼 보이는 장면을 찾아보게 해요."
+   },
+   "home_mission_ko": "내가 본 큰 것 하나를 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "동물들은 왜 낙타를 산이라고 생각했을까요?",
+    "answer_en": "I see the mountain."
+   },
+   "taught": [
+    "desert",
+    "sand",
+    "storm",
+    "lake",
+    "snow",
+    "tortoises",
+    "frogs",
+    "mountain"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+   "opening": {
+    "illustration": 1,
+    "word": "run"
+   },
+   "words": [
+    "happy",
+    "play",
+    "sad",
+    "run",
+    "day"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "투덜이 구름이 하루 종일 파파를 따라다니는 장면은?",
+     "choices": [
+      3,
+      1,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "마마가 간지럽히자 구름이 사라진 장면은 어디일까요?",
+     "choices": [
+      9,
+      7,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "구름이 따라다니는 장면의 말을 표정과 함께 따라 해 보게 해요."
+   },
+   "home_mission_ko": "오늘 기분을 얼굴 표정으로 가족에게 보여 주기",
+   "talk_card": {
+    "question_ko": "기분이 안 좋을 때 어떻게 하면 좋을지 물어볼까요?",
+    "answer_en": "I can play."
+   },
+   "taught": [
+    "grumpy",
+    "cloud",
+    "tickle",
+    "giggle",
+    "joy",
+    "smile",
+    "frown",
+    "cheerful"
+   ],
+   "names": [
+    "Fafa",
+    "Mama"
+   ]
+  }
+ ]
+}

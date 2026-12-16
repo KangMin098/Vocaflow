@@ -1,0 +1,656 @@
+{
+ "items": [
+  {
+   "bookId": "dc6ec1fd-1cc1-4546-bc8c-10be2f9d56ed",
+   "opening": {
+    "illustration": 0,
+    "word": "big"
+   },
+   "words": [
+    "see",
+    "friend",
+    "help",
+    "home",
+    "far"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "소피가 보라색 꽃의 꿀을 마시고 어지러워진 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      12,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "소피가 거미줄에 다리가 걸려 버둥대는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      2,
+      17
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "반딧불이가 쓰러진 소피를 깨우는 장면은 어느 쪽일까요?",
+     "choices": [
+      19,
+      14,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "소피가 겪은 일을 차례대로 놓아 보게 해요."
+   },
+   "home_mission_ko": "오늘 있었던 일을 순서대로 한 가지 말해 보기",
+   "talk_card": {
+    "question_ko": "소피는 무엇이 크다고 자랑했나요?",
+    "answer_en": "I see a big eye."
+   },
+   "taught": [
+    "flower",
+    "firefly",
+    "web",
+    "escape",
+    "alone",
+    "jar",
+    "wings",
+    "forest"
+   ],
+   "names": [
+    "Sophy",
+    "Hector"
+   ]
+  },
+  {
+   "bookId": "8bff431a-7376-4213-82af-94bba46c3020",
+   "opening": {
+    "illustration": 0,
+    "word": "small"
+   },
+   "words": [
+    "school",
+    "library",
+    "reading",
+    "children",
+    "group"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "봉사단이 학교에 도서관이 없다는 것을 알게 된 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      1,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "부모와 아이가 함께 책을 읽는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      0,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "학교에 태블릿이 생긴 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      5
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "library 같은 낱말을 소리 내어 따라 말해 보게 해요."
+   },
+   "home_mission_ko": "가족과 함께 책 한 쪽을 소리 내어 읽어 보기",
+   "talk_card": {
+    "question_ko": "아이들은 어디에서 무엇을 하나요?",
+    "answer_en": "I read in the library."
+   },
+   "taught": [
+    "library",
+    "phone",
+    "school",
+    "reader",
+    "smart",
+    "stories",
+    "support",
+    "language"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+   "opening": {
+    "illustration": 5,
+    "word": "head"
+   },
+   "words": [
+    "arm",
+    "leg",
+    "hand",
+    "foot",
+    "eye"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "뼈가 바닥에 와르르 쏟아져 있는 것을 본 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      4,
+      12
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "조야가 의자에 올라가 머리뼈를 맨 위에 놓는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      8,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 아이스크림을 먹으러 가자고 하는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      11,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "뼈를 알맞은 자리에 맞춰 보게 해요."
+   },
+   "home_mission_ko": "내 몸의 head, arm, leg를 짚으며 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "몸에는 어떤 부분이 있나요?",
+    "answer_en": "I have a head and an arm."
+   },
+   "taught": [
+    "bone",
+    "bones",
+    "puzzle",
+    "chest",
+    "finger",
+    "model",
+    "leg",
+    "head"
+   ],
+   "names": [
+    "Zoya",
+    "Armaan"
+   ]
+  },
+  {
+   "bookId": "8d3528ac-193a-455b-a9e5-ce759074d289",
+   "opening": {
+    "illustration": 0,
+    "word": "make"
+   },
+   "words": [
+    "book",
+    "library",
+    "kitchen",
+    "mother",
+    "day"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아니나가 여러 재료를 섞어 레몬에이드를 만드는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      1,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "아니나가 학교 도서관에서 요리법을 찾은 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      2,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 주스를 마시고 맛있다고 하는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      5
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "레몬에이드를 만든 순서를 맞춰 보게 해요."
+   },
+   "home_mission_ko": "오늘 먹은 것 한 가지를 가족에게 소개해 보기",
+   "talk_card": {
+    "question_ko": "아니나는 어디에서 무엇을 만들까요?",
+    "answer_en": "I make it in the kitchen."
+   },
+   "taught": [
+    "juice",
+    "sugar",
+    "sweet",
+    "tasty",
+    "yummy",
+    "kitchen",
+    "library",
+    "steps"
+   ],
+   "names": [
+    "Anina"
+   ]
+  },
+  {
+   "bookId": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+   "opening": {
+    "illustration": 0,
+    "word": "love"
+   },
+   "words": [
+    "water",
+    "fill",
+    "drink",
+    "strong",
+    "hand"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아빠가 밀가루에 물을 넣고 섞는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      6,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 반죽을 치대는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      5,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "푸리가 뜨거운 기름에서 부풀어 오르는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      6,
+      9
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "푸리가 부풀기까지 순서를 맞춰 보게 해요."
+   },
+   "home_mission_ko": "부엌에서 요리하는 모습을 보고 궁금한 점 한 가지 묻기",
+   "talk_card": {
+    "question_ko": "푸리를 만들 때 무엇이 필요한가요?",
+    "answer_en": "I need water."
+   },
+   "taught": [
+    "dough",
+    "flour",
+    "puff",
+    "puffs",
+    "fork",
+    "hole",
+    "pan",
+    "thirsty"
+   ],
+   "names": [
+    "Aditi",
+    "Aarav"
+   ]
+  },
+  {
+   "bookId": "8fc3c188-0c24-479d-a560-c551c6aa93ca",
+   "opening": {
+    "illustration": 0,
+    "word": "big"
+   },
+   "words": [
+    "city",
+    "mother",
+    "family",
+    "shoe",
+    "teacher"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "콰베나가 엄마와 큰 시장에서 물건을 산 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      4,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "쇼핑몰에서 새 신발을 사 주는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      4,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "집에 돌아와 동생들에게 본 것을 이야기하는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      6,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "city, mother 같은 낱말을 따라 말해 보게 해요."
+   },
+   "home_mission_ko": "다녀온 곳 이야기를 가족에게 한 문장으로 말해 보기",
+   "talk_card": {
+    "question_ko": "콰베나는 어디에 갔나요?",
+    "answer_en": "I go to the big city."
+   },
+   "taught": [
+    "city",
+    "market",
+    "bank",
+    "park",
+    "shoes",
+    "siblings",
+    "teacher",
+    "trip"
+   ],
+   "names": [
+    "Kwabena",
+    "Anita",
+    "Daniella"
+   ]
+  },
+  {
+   "bookId": "ef7302a3-bc1f-4ea7-a090-78f1ac683132",
+   "opening": {
+    "illustration": 0,
+    "word": "birthday"
+   },
+   "words": [
+    "book",
+    "library",
+    "scientist",
+    "sun",
+    "machine"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "안나가 상자 속에서 반짝이는 선물을 보고 놀란 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      3,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "문 앞에 큰 상자가 놓여 있던 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      3,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "안나가 만든 기구가 높이 날아가는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      9,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "안나가 자라 온 순서를 맞춰 보게 해요."
+   },
+   "home_mission_ko": "좋아하는 책 이름을 가족에게 한 번 소개하기",
+   "talk_card": {
+    "question_ko": "안나는 무엇을 좋아했나요?",
+    "answer_en": "I like the book."
+   },
+   "taught": [
+    "laboratory",
+    "scientist",
+    "weather",
+    "machine",
+    "measure",
+    "factory",
+    "shine",
+    "gift"
+   ],
+   "names": [
+    "Anna Mani"
+   ]
+  },
+  {
+   "bookId": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+   "opening": {
+    "illustration": 0,
+    "word": "running"
+   },
+   "words": [
+    "run",
+    "friend",
+    "together",
+    "river",
+    "swim"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "친구들이 학교에서 지도를 보며 함께 달리기로 약속한 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      5,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "바닷가에 앉아 코코넛 밥과 생선을 먹은 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      10,
+      15
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "주마가 지쳐서 쓰러진 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      3,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "달려간 곳을 차례대로 놓아 보게 해요."
+   },
+   "home_mission_ko": "가족과 함께 짧게 뛰며 함께 달리는 놀이 해 보기",
+   "talk_card": {
+    "question_ko": "친구들은 무엇을 했나요?",
+    "answer_en": "They run together."
+   },
+   "taught": [
+    "race",
+    "journey",
+    "countries",
+    "country",
+    "heroes",
+    "crowds",
+    "pyramids",
+    "coconut"
+   ],
+   "names": [
+    "Kadogo",
+    "Juma"
+   ]
+  },
+  {
+   "bookId": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+   "opening": {
+    "illustration": 3,
+    "word": "moon"
+   },
+   "words": [
+    "star",
+    "sun",
+    "earth",
+    "water",
+    "room"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "별이 모여 모양을 이루는 별자리를 설명하는 쪽은 어느 쪽일까요?",
+     "choices": [
+      1,
+      3,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "우주복이 우주비행사를 지켜 주는 설명은 어느 쪽일까요?",
+     "choices": [
+      16,
+      18,
+      20
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "인도가 한 번에 많은 위성을 쏘아 올린 이야기는 어느 쪽일까요?",
+     "choices": [
+      12,
+      23,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "발사까지 숫자를 거꾸로 세며 순서를 맞춰 보게 해요."
+   },
+   "home_mission_ko": "밤하늘의 달이나 별을 찾아 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "밤하늘에서 무엇을 볼 수 있나요?",
+    "answer_en": "I see the moon and a star."
+   },
+   "taught": [
+    "planets",
+    "planet",
+    "engineers",
+    "scientists",
+    "space",
+    "stars",
+    "path",
+    "suits"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "9596ecf5-efe0-4044-9519-f08e1e5b8ad6",
+   "opening": {
+    "illustration": 0,
+    "word": "long"
+   },
+   "words": [
+    "song",
+    "sing",
+    "friend",
+    "morning",
+    "laugh"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "할아버지가 아침에 풀에게 말을 거는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      7,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "할아버지가 고래를 타고 바다에서 노래하는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      7,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "학교가 끝나고 아이들이 운동장에서 노래하는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      13,
+      14
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "할아버지의 운율 한 줄을 따라 말해 보게 해요."
+   },
+   "home_mission_ko": "좋아하는 노래 한 줄을 가족과 함께 불러 보기",
+   "talk_card": {
+    "question_ko": "할아버지는 무엇을 하나요?",
+    "answer_en": "He can sing a song."
+   },
+   "taught": [
+    "adventure",
+    "rainbow",
+    "owl",
+    "grass",
+    "village",
+    "magic",
+    "cricket",
+    "music"
+   ],
+   "names": [
+    "Rhyming Grandpa",
+    "Owl",
+    "Baby Elephant"
+   ]
+  }
+ ]
+}

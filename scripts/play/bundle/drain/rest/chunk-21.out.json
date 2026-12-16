@@ -1,0 +1,662 @@
+{
+ "items": [
+  {
+   "bookId": "52e4a5cb-f0b2-4b8a-a8aa-d75f44c9b8ef",
+   "opening": {
+    "illustration": 0,
+    "word": "night"
+   },
+   "words": [
+    "moon",
+    "night",
+    "beach",
+    "sea",
+    "light"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "우치가 달이 없어졌다고 걱정하는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      0,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "마이샤가 반짝이는 작은 생물들을 처음 보고 놀라는 장면은?",
+     "choices": [
+      14,
+      7,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "바위 밑에 끼어 있던 달을 찾아내는 장면은?",
+     "choices": [
+      12,
+      17,
+      14
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "빛나는 것들이 가득한 바다 장면에서 달을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "밤하늘에서 달을 찾아보고 어떤 모양인지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "달은 어디에 있었을까요?",
+    "answer_en": "The moon is under the sea."
+   },
+   "taught": [
+    "moon",
+    "light",
+    "glow",
+    "dark",
+    "find",
+    "swim",
+    "help",
+    "share"
+   ],
+   "names": [
+    "Maisha",
+    "Uchli",
+    "Amma",
+    "Achan"
+   ]
+  },
+  {
+   "bookId": "4cd652fa-d087-4bfa-9169-36f58ab38957",
+   "opening": {
+    "illustration": 8,
+    "word": "dog"
+   },
+   "words": [
+    "dog",
+    "mother",
+    "school",
+    "happy",
+    "sad"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "손님들이 놀러 와서 아마라가 기뻐하는 장면은?",
+     "choices": [
+      3,
+      4,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마가 심바에게 소리쳐서 아마라가 슬퍼하는 장면은?",
+     "choices": [
+      3,
+      4,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 마침내 심바를 받아들이는 장면은?",
+     "choices": [
+      2,
+      3,
+      8
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "엄마가 심바를 대하는 마음이 바뀌는 순서를 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "가족이나 반려동물에게 따뜻한 말 한마디를 건네 보세요.",
+   "talk_card": {
+    "question_ko": "아마라는 누구를 좋아할까요?",
+    "answer_en": "I like the dog."
+   },
+   "taught": [
+    "animals",
+    "dogs",
+    "mother",
+    "happy",
+    "sad",
+    "keep",
+    "food",
+    "school"
+   ],
+   "names": [
+    "Amara",
+    "Margy",
+    "Mbisa",
+    "Simba",
+    "Kerema"
+   ]
+  },
+  {
+   "bookId": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "green",
+    "little",
+    "inside",
+    "above"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "뿌리가 흙에 덮여 있다는 말이 처음 나오는 장면은?",
+     "choices": [
+      1,
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "열매 속에 씨앗이 있다고 말하는 장면은?",
+     "choices": [
+      8,
+      4,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "작은 식물이 씨앗에서 나올 거라고 말하는 장면은?",
+     "choices": [
+      5,
+      9,
+      1
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "나무가 자라는 차례를 순서대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "집 근처에서 나무 한 그루를 찾아 뿌리와 잎을 살펴보세요.",
+   "talk_card": {
+    "question_ko": "나무는 어떤 색일까요?",
+    "answer_en": "I see a green tree."
+   },
+   "taught": [
+    "seed",
+    "soil",
+    "trunk",
+    "branches",
+    "leaves",
+    "flowers",
+    "fruit",
+    "grass"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+   "opening": {
+    "illustration": 9,
+    "word": "river"
+   },
+   "words": [
+    "river",
+    "together",
+    "carry",
+    "friend",
+    "ready"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "왕이 토끼와 거북이를 이웃 왕국에 보내기로 하는 장면은?",
+     "choices": [
+      6,
+      3,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "토끼가 거북이를 업고 가시밭길을 달리는 장면은?",
+     "choices": [
+      9,
+      7,
+      8
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "거북이가 토끼를 태우고 강을 헤엄치는 장면은?",
+     "choices": [
+      9,
+      8,
+      11
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "길과 강을 건너는 순서를 따라가 보게 해 주세요."
+   },
+   "home_mission_ko": "친구와 함께 무언가를 나눠 들어 보고 어땠는지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "토끼와 거북이는 어떻게 갔을까요?",
+    "answer_en": "They go together."
+   },
+   "taught": [
+    "carry",
+    "river",
+    "together",
+    "travel",
+    "task",
+    "plan",
+    "ready",
+    "important"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "6069c13f-8217-4e71-9218-1710c2c9c229",
+   "opening": {
+    "illustration": 0,
+    "word": "green"
+   },
+   "words": [
+    "animal",
+    "bird",
+    "song",
+    "dance",
+    "meeting"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "동물들이 노래와 춤 공연을 하자고 제안하는 장면은?",
+     "choices": [
+      0,
+      4,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "나비가 날개를 펄럭이며 말하는 장면은?",
+     "choices": [
+      8,
+      9,
+      7
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "사람 대표가 강과 바다에서 물과 전기를 얻는다고 말하는 장면은?",
+     "choices": [
+      15,
+      16,
+      20
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "숲속 모임에 모인 동물들을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 본 동물이나 새를 하나 골라 어떤 소리를 내는지 흉내 내 보세요.",
+   "talk_card": {
+    "question_ko": "동물들은 무엇을 좋아할까요?",
+    "answer_en": "I like the song and dance."
+   },
+   "taught": [
+    "song",
+    "dance",
+    "group",
+    "planet",
+    "nature",
+    "share",
+    "listen",
+    "speak"
+   ],
+   "names": [
+    "Sundarijal",
+    "Nepal"
+   ]
+  },
+  {
+   "bookId": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+   "opening": {
+    "illustration": 0,
+    "word": "sister"
+   },
+   "words": [
+    "sister",
+    "doctor",
+    "car",
+    "arm",
+    "clean"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아벨이 인형 팔을 잡아당겨 팔이 떨어지는 장면은?",
+     "choices": [
+      2,
+      1,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "아벨이 의사의 큰 차를 닦는 장면은?",
+     "choices": [
+      9,
+      7,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아벨이 동생에게 인형을 돌려주고 사과하는 장면은?",
+     "choices": [
+      7,
+      10,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "인형이 고쳐지기까지의 순서를 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "속상하게 한 사람에게 미안하다고 말해 보세요.",
+   "talk_card": {
+    "question_ko": "아벨은 무엇을 닦았을까요?",
+    "answer_en": "I can clean the car."
+   },
+   "taught": [
+    "arm",
+    "doctor",
+    "car",
+    "clean",
+    "pay",
+    "sorry",
+    "angry",
+    "sister"
+   ],
+   "names": [
+    "Abel",
+    "Meri"
+   ]
+  },
+  {
+   "bookId": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+   "opening": {
+    "illustration": 7,
+    "word": "home"
+   },
+   "words": [
+    "garden",
+    "cook",
+    "bag",
+    "home",
+    "mouth"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "피터가 삼촌의 정원에서 땅콩을 캐는 장면은?",
+     "choices": [
+      3,
+      0,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "피터가 땅콩을 심고 물을 주는 장면은?",
+     "choices": [
+      8,
+      10,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "피터가 어머니의 가게에서 땅콩을 파는 장면은?",
+     "choices": [
+      0,
+      10,
+      9
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "땅콩이 밥상에 오르기까지의 순서를 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "집에서 먹는 음식이 어디서 왔는지 한 가지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "피터는 무엇을 했을까요?",
+    "answer_en": "I like to cook."
+   },
+   "taught": [
+    "cook",
+    "garden",
+    "grow",
+    "fire",
+    "salt",
+    "dig",
+    "pot",
+    "shells"
+   ],
+   "names": [
+    "Peter",
+    "Joe",
+    "Kila"
+   ]
+  },
+  {
+   "bookId": "5d893a79-698c-4b0e-abd2-fc7bd301c4c3",
+   "opening": {
+    "illustration": 0,
+    "word": "village"
+   },
+   "words": [
+    "river",
+    "water",
+    "village",
+    "fish",
+    "children"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "강이 흙탕물이 된 것을 보고 아마가 놀라는 장면은?",
+     "choices": [
+      2,
+      0,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아마가 친구들을 큰 나무 아래 모으는 장면은?",
+     "choices": [
+      1,
+      4,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "물고기가 돌아오고 강이 맑아지는 장면은?",
+     "choices": [
+      7,
+      3,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "맑은 강과 흙탕물 강 장면의 다른 점을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 쓴 물을 떠올리고 아껴 쓸 방법을 하나 말해 보세요.",
+   "talk_card": {
+    "question_ko": "아마는 무엇을 지키고 싶을까요?",
+    "answer_en": "We can help the river."
+   },
+   "taught": [
+    "village",
+    "river",
+    "water",
+    "listen",
+    "speak",
+    "together",
+    "help",
+    "clear"
+   ],
+   "names": [
+    "Ama"
+   ]
+  },
+  {
+   "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+   "opening": {
+    "illustration": 0,
+    "word": "light"
+   },
+   "words": [
+    "light",
+    "earth",
+    "water",
+    "cow",
+    "side"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "코끼리와 같은 돌을 놓고 어느 쪽이 무거운지 묻는 장면은?",
+     "choices": [
+      0,
+      1,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "물 한 병이 정확히 1킬로그램이라고 말하는 장면은?",
+     "choices": [
+      6,
+      3,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "지구가 얼마나 무거운지 묻는 장면은?",
+     "choices": [
+      2,
+      8,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "무거워요, 가벼워요를 두 물건에 견주어 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "집에 있는 물건 두 개를 들어 보고 어느 쪽이 더 무거운지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "지구는 어떤 모양일까요?",
+    "answer_en": "The earth is big."
+   },
+   "taught": [
+    "heavy",
+    "light",
+    "stone",
+    "feather",
+    "bottle",
+    "earth",
+    "exactly",
+    "count"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "5d8c292f-2cdf-414c-acab-90716d09f4ce",
+   "opening": {
+    "illustration": 10,
+    "word": "dance"
+   },
+   "words": [
+    "dance",
+    "dream",
+    "love",
+    "school",
+    "best"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "어린 필리스가 발레를 가장 좋아한다고 나오는 장면은?",
+     "choices": [
+      1,
+      2,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "런던으로 가서 꿈을 이루려 하는 장면은?",
+     "choices": [
+      5,
+      2,
+      11
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "부부가 모든 아이들을 위해 학교를 여는 장면은?",
+     "choices": [
+      10,
+      9,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "필리스의 삶이 이어지는 순서를 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "좋아하는 노래에 맞춰 짧게 춤을 춰 보세요.",
+   "talk_card": {
+    "question_ko": "필리스는 무엇을 좋아했을까요?",
+    "answer_en": "I love to dance."
+   },
+   "taught": [
+    "dance",
+    "dream",
+    "love",
+    "school",
+    "home",
+    "return",
+    "test",
+    "magic"
+   ],
+   "names": [
+    "Phyllis",
+    "Gary Burne",
+    "Eduard Greyling",
+    "Philip Boyd"
+   ]
+  }
+ ]
+}

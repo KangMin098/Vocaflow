@@ -1,0 +1,676 @@
+{
+ "items": [
+  {
+   "bookId": "cfafc275-8cd3-4032-8f23-26cd21f31f59",
+   "opening": {
+    "illustration": 2,
+    "word": "green"
+   },
+   "words": [
+    "phone",
+    "green",
+    "light",
+    "dark",
+    "tree"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "낯선 초록 생명체가 우주선에서 나온 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      0,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아이들이 우주에서 파란 지구를 내려다본 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      5,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "반딧불이 빛으로 조종 장치를 고치도록 돕는 장면은 어느 쪽일까요?",
+     "choices": [
+      18,
+      15,
+      21
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "폭풍 속 우주선 탑승부터 지구 귀환까지 장면을 순서대로 놓아 보세요."
+   },
+   "home_mission_ko": "오늘 있었던 일을 그림 세 장면으로 순서대로 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "그림 속에서 보이는 것을 영어로 말해 볼까요?",
+    "answer_en": "I see a green light."
+   },
+   "taught": [
+    "creature",
+    "phone",
+    "firefly",
+    "controls",
+    "puppy",
+    "planet",
+    "button",
+    "light"
+   ],
+   "names": [
+    "Tito",
+    "Rika",
+    "Alien"
+   ]
+  },
+  {
+   "bookId": "863d9314-232a-4915-b9ce-b845bfc83eba",
+   "opening": {
+    "illustration": 0,
+    "word": "stay"
+   },
+   "words": [
+    "stay",
+    "still",
+    "run",
+    "swim",
+    "sit"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "사티아가 개구리처럼 헤엄치고 오리처럼 노를 젓는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      10,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "사티아가 도마뱀처럼 오르고 염소처럼 뛰는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      9,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "지친 사티아가 엄마 등에 업혀 집으로 돌아오는 장면은 어느 쪽일까요?",
+     "choices": [
+      12,
+      4,
+      15
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "동물 움직임이 나오는 쪽에서 사티아처럼 몸으로 따라 해 보세요."
+   },
+   "home_mission_ko": "아이와 동물 하나를 골라 움직임을 흉내 내고 맞혀 보세요.",
+   "talk_card": {
+    "question_ko": "여러분은 무엇을 할 수 있는지 영어로 말해 볼까요?",
+    "answer_en": "I can run."
+   },
+   "taught": [
+    "farm",
+    "crawl",
+    "jump",
+    "swims",
+    "fly",
+    "animals",
+    "legs",
+    "hops"
+   ],
+   "names": [
+    "Satya",
+    "Appa",
+    "Akka",
+    "Thaatha",
+    "Amma"
+   ]
+  },
+  {
+   "bookId": "d026c878-88b5-4215-9085-68fdd1982dcb",
+   "opening": {
+    "illustration": 3,
+    "word": "plane"
+   },
+   "words": [
+    "plane",
+    "bird",
+    "flying",
+    "land",
+    "machine"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "비행기가 이륙하려고 긴 길을 빠르게 달린다고 설명하는 쪽은 어디일까요?",
+     "choices": [
+      7,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "조종사가 조종석에서 비행기를 조종한다는 내용이 나오는 쪽은?",
+     "choices": [
+      8,
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "친구들과 종이비행기를 날려 보는 활동이 나오는 쪽은 어디일까요?",
+     "choices": [
+      11,
+      3,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 날개가 있는 것을 찾아 새와 비행기를 비교해 보세요."
+   },
+   "home_mission_ko": "종이로 비행기를 접어 함께 날려 보세요.",
+   "talk_card": {
+    "question_ko": "그림 속에서 하늘을 나는 것을 영어로 말해 볼까요?",
+    "answer_en": "I see a plane."
+   },
+   "taught": [
+    "wings",
+    "wind",
+    "pilot",
+    "sky",
+    "roads",
+    "tails",
+    "body",
+    "force"
+   ],
+   "names": [
+    "Sarla",
+    "Hamsa"
+   ]
+  },
+  {
+   "bookId": "87c3c351-dbc1-49b4-aa78-5ee0613bfcda",
+   "opening": {
+    "illustration": 3,
+    "word": "train"
+   },
+   "words": [
+    "train",
+    "friend",
+    "give",
+    "share",
+    "school"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "선우 아저씨가 철창 사이로 토피를 주는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      4,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "기차 안에서 아주머니들이 채소를 썰고 뜨개질하는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      3,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "주인공이 새 친구에게 토피를 건네는 장면은 어느 쪽일까요?",
+     "choices": [
+      13,
+      10,
+      12
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "미소를 보내고 받는 장면을 읽으며 함께 웃는 표정을 따라 해 보세요."
+   },
+   "home_mission_ko": "오늘 만난 사람에게 먼저 웃어 보고 어땠는지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "새 친구에게 무엇을 줄지 영어로 말해 볼까요?",
+    "answer_en": "I give it to a friend."
+   },
+   "taught": [
+    "finger",
+    "smile",
+    "snack",
+    "uncle",
+    "travel",
+    "tiny",
+    "chip",
+    "piece"
+   ],
+   "names": [
+    "Thammi",
+    "Sunil"
+   ]
+  },
+  {
+   "bookId": "d11b9e75-0b2a-4382-a400-92f0a7634d54",
+   "opening": {
+    "illustration": 0,
+    "word": "door"
+   },
+   "words": [
+    "door",
+    "brother",
+    "favourite",
+    "story",
+    "summer"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아미시와 소니가 라구 삼촌을 껴안으며 반긴 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "삼촌이 검은 고글을 쓰고 의자에 앉아 있는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      0,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "소니가 고글을 쓰자 바다 장면이 펼쳐지는 쪽은 어디일까요?",
+     "choices": [
+      7,
+      6,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "장면 그림에서 고글을 쓴 사람과 놀란 아이를 찾아보세요."
+   },
+   "home_mission_ko": "가고 싶은 곳을 하나 골라 그곳에서 하고 싶은 일을 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "그림 속에서 보이는 것을 영어로 말해 볼까요?",
+    "answer_en": "I see a big fish."
+   },
+   "taught": [
+    "adventure",
+    "explore",
+    "lazy",
+    "imagine",
+    "ocean",
+    "caves",
+    "jungle",
+    "button"
+   ],
+   "names": [
+    "Raghu",
+    "Amish",
+    "Soni",
+    "Amma"
+   ]
+  },
+  {
+   "bookId": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+   "opening": {
+    "illustration": 0,
+    "word": "building"
+   },
+   "words": [
+    "building",
+    "try",
+    "music",
+    "kind",
+    "play"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "지브란이 장난감 벽돌로 쌓기를 좋아한다는 내용이 나오는 쪽은 어디일까요?",
+     "choices": [
+      0,
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "냄비와 양동이로 북을 만드는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      2,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "동생이 의자에서 떨어지자 지브란이 도와주는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      8,
+      4
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "북 소리 리듬을 손뼉으로 따라 쳐 보세요."
+   },
+   "home_mission_ko": "집에 있는 물건으로 북을 만들어 아이와 함께 리듬을 쳐 보세요.",
+   "talk_card": {
+    "question_ko": "무엇을 좋아하는지 영어로 말해 볼까요?",
+    "answer_en": "I like to play music."
+   },
+   "taught": [
+    "gift",
+    "cricket",
+    "drum",
+    "bricks",
+    "spoons",
+    "pots",
+    "bat",
+    "hug"
+   ],
+   "names": [
+    "Jibraan",
+    "Dad",
+    "Laith",
+    "Sumeya",
+    "Uno",
+    "Shaukat"
+   ]
+  },
+  {
+   "bookId": "d4637211-1f34-4978-a734-4f6c9faead69",
+   "opening": {
+    "illustration": 3,
+    "word": "floor"
+   },
+   "words": [
+    "floor",
+    "red",
+    "water",
+    "ride",
+    "village"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아나가 엘리베이터 버튼을 모두 눌러 층마다 문이 열린 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      1,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "새끼 고양이가 불과 물이 무서워 구석에 있던 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      4,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "커다란 하얀 사다리가 눈앞에 올라오는 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      10,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "경보가 울린 뒤 사람들이 대피하고 구조되는 순서를 놓아 보세요."
+   },
+   "home_mission_ko": "집이나 건물에서 비상구가 어디 있는지 아이와 함께 찾아보세요.",
+   "talk_card": {
+    "question_ko": "그림 속에서 보이는 것을 영어로 말해 볼까요?",
+    "answer_en": "I see a red door."
+   },
+   "taught": [
+    "fire",
+    "kitten",
+    "lift",
+    "shower",
+    "tap",
+    "systems",
+    "escape",
+    "brave"
+   ],
+   "names": [
+    "Ana",
+    "Mando",
+    "Manju Aaji",
+    "Papa"
+   ]
+  },
+  {
+   "bookId": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
+   "opening": {
+    "illustration": 7,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "catch",
+    "bus",
+    "family",
+    "special"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "할머니가 버스 정류장에서 가족을 맞이한 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      0,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "수탉이 망고나무 위로 날아오른 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      4,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "음보자가 스카프 두 개를 묶어 나무를 오르는 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      9,
+      14
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "수탉 울음소리를 따라 하며 쫓고 쫓기는 장면을 읽어 보세요."
+   },
+   "home_mission_ko": "오늘 포기하지 않고 해 본 일을 아이와 하나 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "수탉을 어떻게 할지 영어로 말해 볼까요?",
+    "answer_en": "I can catch it."
+   },
+   "taught": [
+    "rooster",
+    "mango",
+    "chase",
+    "climb",
+    "stick",
+    "branch",
+    "rope",
+    "bush"
+   ],
+   "names": [
+    "Mboza",
+    "Grandma"
+   ]
+  },
+  {
+   "bookId": "d618616f-429a-4f55-8dea-3a00b0cdd3e1",
+   "opening": {
+    "illustration": 3,
+    "word": "plane"
+   },
+   "words": [
+    "plane",
+    "bird",
+    "flying",
+    "land",
+    "machine"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "비행기가 이륙하려고 긴 길을 빠르게 달린다고 설명하는 쪽은 어디일까요?",
+     "choices": [
+      7,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "조종사가 조종석에서 비행기를 조종한다는 내용이 나오는 쪽은?",
+     "choices": [
+      8,
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "친구들과 종이비행기를 날려 보는 활동이 나오는 쪽은 어디일까요?",
+     "choices": [
+      11,
+      3,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 날개가 있는 것을 찾아 새와 비행기를 비교해 보세요."
+   },
+   "home_mission_ko": "종이로 비행기를 접어 함께 날려 보세요.",
+   "talk_card": {
+    "question_ko": "그림 속에서 하늘을 나는 것을 영어로 말해 볼까요?",
+    "answer_en": "I see a plane."
+   },
+   "taught": [
+    "wings",
+    "wind",
+    "pilot",
+    "sky",
+    "roads",
+    "tails",
+    "body",
+    "force"
+   ],
+   "names": [
+    "Sarla",
+    "Hamsa"
+   ]
+  },
+  {
+   "bookId": "8930eb45-b561-4949-8eef-d5e89f31137a",
+   "opening": {
+    "illustration": 0,
+    "word": "girl"
+   },
+   "words": [
+    "girl",
+    "dance",
+    "sing",
+    "kind",
+    "friend"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "이모가 비눗방울을 불어 보여 준 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      0,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "공원 벤치의 아주머니가 과자를 내민 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      3,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "집에서 가져온 달콤한 포도를 먹는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      6,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 비눗방울과 아조아를 찾아 둘 사이의 거리를 살펴보세요."
+   },
+   "home_mission_ko": "아이와 팔을 벌려 나만의 공간 크기를 느껴 보고 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "아조아가 방울 안에서 할 수 있는 일을 영어로 말해 볼까요?",
+    "answer_en": "I can dance and sing."
+   },
+   "taught": [
+    "butterfly",
+    "cookie",
+    "grapes",
+    "rule",
+    "safe",
+    "snack",
+    "wave",
+    "hug"
+   ],
+   "names": [
+    "Adjoa",
+    "Aunty Comfort"
+   ]
+  }
+ ]
+}

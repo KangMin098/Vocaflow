@@ -1,0 +1,648 @@
+{
+ "items": [
+  {
+   "bookId": "72e4f5b5-e8ae-4bdb-a70a-7d03d7ed5bcc",
+   "opening": {
+    "illustration": 0,
+    "word": "rain"
+   },
+   "words": [
+    "rain",
+    "water",
+    "children",
+    "ride"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아이들이 물방울을 타고 구름을 따라가는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물 펌프가 물을 끌어올려 수도꼭지로 보내는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      3,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물방울이 모여 시내와 강이 되어 바다로 흐르는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "비가 내리고, 모이고, 하늘로 오르는 물의 순환 장면을 순서대로 놓아 봐요."
+   },
+   "home_mission_ko": "비 오는 날 창밖을 보며 물이 어디로 가는지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "물은 우리에게 왜 필요할까요?",
+    "answer_en": "We need water."
+   },
+   "taught": [
+    "rain",
+    "water",
+    "drops",
+    "clouds",
+    "ride",
+    "cycle",
+    "rises",
+    "sun"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "5ee9e949-a241-43e0-afb9-acc2ad9ace03",
+   "opening": {
+    "illustration": 0,
+    "word": "school"
+   },
+   "words": [
+    "school",
+    "teacher",
+    "money",
+    "mother",
+    "sorry"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "프라치가 선생님께 사실을 말하지 못하고 거짓말을 하는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "사타에가 편지와 함께 돈을 돌려주는 장면은 어느 쪽일까요?",
+     "choices": [
+      20,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "프라치가 어머니와 함께 교장실에 간 아침 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      2,
+      20
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "장면 속에서 편지와 돈이 어디에 있는지 찾아봐요."
+   },
+   "home_mission_ko": "힘든 일이 있을 때 어른에게 말하는 방법을 함께 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "친구에게 미안할 때 뭐라고 말할까요?",
+    "answer_en": "I am sorry."
+   },
+   "taught": [
+    "afraid",
+    "bully",
+    "confess",
+    "truth",
+    "sorry",
+    "teacher",
+    "money",
+    "letter"
+   ],
+   "names": [
+    "Prach",
+    "Sathae",
+    "Biramo",
+    "Vety"
+   ]
+  },
+  {
+   "bookId": "84ec641d-6266-4a10-853a-2b2608da2d21",
+   "opening": {
+    "illustration": 5,
+    "word": "blue"
+   },
+   "words": [
+    "blue",
+    "yellow",
+    "orange",
+    "colour",
+    "river"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "카비아가 손을 들고 애벌레 이야기를 대답하는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "공원이 온통 나비로 뒤덮인 것을 발견하는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      9,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "강이 말라서 가족이 도시로 이사 온 까닭이 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "나비 그림에서 파랑, 노랑, 주황 나비를 찾아봐요."
+   },
+   "home_mission_ko": "나비가 쉬어 갈 수 있는 쉼터 만드는 방법을 가족과 함께 읽어 보세요.",
+   "talk_card": {
+    "question_ko": "나비는 어떤 색일까요?",
+    "answer_en": "I see blue and yellow."
+   },
+   "taught": [
+    "butterflies",
+    "caterpillar",
+    "change",
+    "colours",
+    "journey",
+    "brave",
+    "flowers",
+    "healthy"
+   ],
+   "names": [
+    "Kavya",
+    "Laila",
+    "Mary"
+   ]
+  },
+  {
+   "bookId": "6158b723-82ae-464e-afd2-7ffbc479ea1d",
+   "opening": {
+    "illustration": 0,
+    "word": "boy"
+   },
+   "words": [
+    "boy",
+    "home",
+    "play",
+    "friend",
+    "school"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "안톤이 호수에서 배를 띄우고 모래성을 만드는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "안톤이 버스에서 내려 높은 건물을 보고 놀라는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      5,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "루쿤도가 안톤에게 같이 놀자고 말을 거는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "안톤의 하루를 집, 학교, 놀이터 순서로 놓아 봐요."
+   },
+   "home_mission_ko": "새로운 곳에서 친구를 사귀었던 경험을 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "안톤은 새 학교에서 어땠을까요?",
+    "answer_en": "He is happy at school."
+   },
+   "taught": [
+    "farm",
+    "lake",
+    "forest",
+    "friend",
+    "city",
+    "school",
+    "smile",
+    "kind"
+   ],
+   "names": [
+    "Anton",
+    "Lukundo"
+   ]
+  },
+  {
+   "bookId": "97722ec6-3c7f-41b3-a5d8-11c6d2e54c92",
+   "opening": {
+    "illustration": 0,
+    "word": "small"
+   },
+   "words": [
+    "small",
+    "beautiful",
+    "night",
+    "star",
+    "river",
+    "tree"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "반딧불이가 물 쪽으로 날아가고 강이 웃어 주는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "베짜기새가 둥지를 짓고 흔들리는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      4,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "반딧불이가 물에 비친 모습을 별처럼 보는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "숲 그림에서 거미, 벌, 나비를 찾아봐요."
+   },
+   "home_mission_ko": "밤하늘을 보며 내가 잘하는 것을 하나씩 말해 보세요.",
+   "talk_card": {
+    "question_ko": "반딧불이는 무엇을 보았을까요?",
+    "answer_en": "I see a star."
+   },
+   "taught": [
+    "firefly",
+    "beautiful",
+    "everywhere",
+    "glows",
+    "special",
+    "stars",
+    "river",
+    "purpose"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "63da0bb6-8d1b-4401-ba91-cdf57f18776d",
+   "opening": {
+    "illustration": 2,
+    "word": "old"
+   },
+   "words": [
+    "old",
+    "man",
+    "angry",
+    "laugh",
+    "moon"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아이가 달을 보며 쌓인 방망이 더미를 올려다보는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      6,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "방망이가 하나 없어진 것을 발견하는 아침 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "모두가 웃으며 사라진 방망이를 찾은 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "공장 그림에서 지팡이처럼 숨어 있는 방망이를 찾아봐요."
+   },
+   "home_mission_ko": "잃어버린 물건이 가까이에 있었던 경험을 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "누구를 볼 수 있을까요?",
+    "answer_en": "I see an old man."
+   },
+   "taught": [
+    "cricket",
+    "factory",
+    "count",
+    "detective",
+    "disappear",
+    "laugh",
+    "stick",
+    "workers"
+   ],
+   "names": [
+    "Rehman",
+    "Aamir",
+    "Ahmed",
+    "Sachin Tendulkar"
+   ]
+  },
+  {
+   "bookId": "9c2a5650-e605-45dc-bf2a-ca84b0d17732",
+   "opening": {
+    "illustration": 1,
+    "word": "human"
+   },
+   "words": [
+    "human",
+    "animal",
+    "eye",
+    "hair",
+    "dance",
+    "hear"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "사람이 눈으로 모든 것을 볼 수 있다고 자랑하는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "동물들이 네 발로 뛰고 춤출 수 있다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      12,
+      20
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "머리카락을 땋을 수 있다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      12,
+      14
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "동물과 나의 같은 점을 말하며 몸짓을 따라 해 봐요."
+   },
+   "home_mission_ko": "사람과 동물이 닮은 점을 가족과 세 가지 찾아보세요.",
+   "talk_card": {
+    "question_ko": "동물은 무엇을 할 수 있을까요?",
+    "answer_en": "I can dance and run."
+   },
+   "taught": [
+    "animals",
+    "human",
+    "humans",
+    "hear",
+    "dance",
+    "ears",
+    "eyes",
+    "claws"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "67fa7124-e200-4f1e-8c86-7f574a2cb124",
+   "opening": {
+    "illustration": 0,
+    "word": "food"
+   },
+   "words": [
+    "fish",
+    "friend",
+    "river",
+    "rain",
+    "swim",
+    "music"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "치키즈와가 두더지 앞에서 눈물을 흘리는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "코끼리가 다쳐서 구급차를 부르게 되는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물고기와 닭의 결혼식에서 동물들이 노래하는 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      6,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "비가 오고, 코끼리를 돕고, 결혼식을 하는 순서로 놓아 봐요."
+   },
+   "home_mission_ko": "서로 다른 친구와 친해진 이야기를 함께 나눠 보세요.",
+   "talk_card": {
+    "question_ko": "강에서 무엇을 할 수 있을까요?",
+    "answer_en": "I can swim in the river."
+   },
+   "taught": [
+    "chicken",
+    "friends",
+    "kind",
+    "rain",
+    "river",
+    "wonderful",
+    "music",
+    "animals"
+   ],
+   "names": [
+    "Cikizwa",
+    "Gusha",
+    "Gumbi"
+   ]
+  },
+  {
+   "bookId": "b0041690-5994-46aa-b46f-eff9bf36173b",
+   "opening": {
+    "illustration": 1,
+    "word": "home"
+   },
+   "words": [
+    "home",
+    "girl",
+    "house",
+    "garden",
+    "mountain",
+    "world"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "소녀가 부엌에서 고양이에게 여기가 집인지 묻는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "소녀가 산에 올라가 눈표범을 만나는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      11,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "소녀가 사막에서 도마뱀과 이야기하는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "소녀가 집을 찾아다니며 만난 동물들을 그림에서 찾아봐요."
+   },
+   "home_mission_ko": "우리 집, 동네, 지구까지 우리의 집이 어디까지인지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "소녀의 집은 어디까지일까요?",
+    "answer_en": "The world is a big home."
+   },
+   "taught": [
+    "garden",
+    "mountain",
+    "desert",
+    "ocean",
+    "country",
+    "creatures",
+    "hope",
+    "journey"
+   ],
+   "names": [
+    "Nat"
+   ]
+  },
+  {
+   "bookId": "73115851-7307-4b76-9c04-0e69cc3fc740",
+   "opening": {
+    "illustration": 0,
+    "word": "egg"
+   },
+   "words": [
+    "egg",
+    "big",
+    "bigger",
+    "biggest",
+    "hello",
+    "look"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "암탉이 염소에게 자기 알이 가장 크다고 자랑하는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "타조의 알을 보고 암탉이 자기 알이 가장 작다고 한숨 쉬는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "거위를 찾아가 알을 비교해 보는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "점점 더 커지는 느낌으로 크게, 더 크게 하며 소리를 따라 해 봐요."
+   },
+   "home_mission_ko": "크기가 다른 물건 두 개를 비교해 어느 쪽이 더 큰지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "누구의 알이 더 클까요?",
+    "answer_en": "I see a big egg."
+   },
+   "taught": [
+    "bigger",
+    "biggest",
+    "egg",
+    "eggs",
+    "proud",
+    "group",
+    "friends",
+    "always"
+   ],
+   "names": [
+    "Hen",
+    "Goat",
+    "Duck",
+    "Goose",
+    "Turkey",
+    "Ostrich"
+   ]
+  }
+ ]
+}

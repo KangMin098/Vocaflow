@@ -1,0 +1,655 @@
+{
+ "items": [
+  {
+   "bookId": "b11f28f9-baa9-4312-84bd-c652bd979eeb",
+   "opening": {
+    "illustration": 1,
+    "word": "beach"
+   },
+   "words": [
+    "beach",
+    "fish",
+    "river",
+    "sea",
+    "stop",
+    "sad"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "미겔이 막대로 모래에 글자를 쓰는 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      5,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "아름다운 물고기가 해변에서 죽어 가는 장면을 찾아 보세요.",
+     "choices": [
+      2,
+      10,
+      16
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "검은 자동차가 집 앞에 선 장면을 찾아 보세요.",
+     "choices": [
+      6,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "사건이 일어난 순서대로 장면을 늘어놓아 보게 하세요."
+   },
+   "home_mission_ko": "오늘 본 이야기를 한 문장으로 말해 보기",
+   "talk_card": {
+    "question_ko": "바다를 지키려면 어떻게 해야 할까요?",
+    "answer_en": "I see a fish."
+   },
+   "taught": [
+    "river",
+    "sea",
+    "stop",
+    "save",
+    "sad",
+    "sick",
+    "water",
+    "newspaper"
+   ],
+   "names": [
+    "Miguel"
+   ]
+  },
+  {
+   "bookId": "73f7a0c5-a99e-4792-ab4c-ed2eaac9c3a1",
+   "opening": {
+    "illustration": 4,
+    "word": "train"
+   },
+   "words": [
+    "train",
+    "city",
+    "friend",
+    "people",
+    "visit",
+    "fun"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "포도를 따는 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      3,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "코뿔소를 만나려고 기차가 속도를 줄이는 장면을 찾아 보세요.",
+     "choices": [
+      4,
+      6,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "기차에서 바쁜 큰 도시를 내다보는 장면을 찾아 보세요.",
+     "choices": [
+      0,
+      5
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "기차가 지나간 곳을 차례대로 짚어 보게 하세요."
+   },
+   "home_mission_ko": "오늘 본 곳 중 가 보고 싶은 곳 말해 보기",
+   "talk_card": {
+    "question_ko": "기차에서 무엇이 보였나요?",
+    "answer_en": "I see a train."
+   },
+   "taught": [
+    "train",
+    "city",
+    "people",
+    "visit",
+    "share",
+    "travel",
+    "meet",
+    "pick"
+   ],
+   "names": [
+    "Chanri",
+    "Boipelo",
+    "Rina"
+   ]
+  },
+  {
+   "bookId": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+   "opening": {
+    "illustration": 7,
+    "word": "blue"
+   },
+   "words": [
+    "animal",
+    "bird",
+    "home",
+    "blue",
+    "map",
+    "sea"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "바닷속 물속에서 뿔 같은 것이 보이는 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      6,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "파란 발을 가진 새가 나오는 장면을 찾아 보세요.",
+     "choices": [
+      7,
+      6,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "동물이 사는 곳을 지도로 보여 주는 장면을 찾아 보세요.",
+     "choices": [
+      10,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "지도에서 동물이 사는 곳을 찾아 보게 하세요."
+   },
+   "home_mission_ko": "오늘 본 동물 하나의 집 말해 보기",
+   "talk_card": {
+    "question_ko": "어떤 동물을 보았나요?",
+    "answer_en": "I see a bird."
+   },
+   "taught": [
+    "animals",
+    "birds",
+    "home",
+    "map",
+    "forest",
+    "world",
+    "sea",
+    "around"
+   ],
+   "names": [
+    "Tejas",
+    "Mirium",
+    "Durgesh",
+    "Mahima"
+   ]
+  },
+  {
+   "bookId": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+   "opening": {
+    "illustration": 3,
+    "word": "boat"
+   },
+   "words": [
+    "fish",
+    "boat",
+    "sea",
+    "song",
+    "beach",
+    "father"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아빠가 자전거를 타고 해변으로 가는 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      0,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "작은 상어가 그물에 걸려 파도 속에서 몸부림치는 장면을 찾아 보세요.",
+     "choices": [
+      11,
+      10,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "배가 파도 속으로 나아가는 장면을 찾아 보세요.",
+     "choices": [
+      3,
+      9,
+      0
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "아빠가 부르는 노래를 따라 리듬 있게 말해 보게 하세요."
+   },
+   "home_mission_ko": "오늘 이야기에서 좋았던 장면 말해 보기",
+   "talk_card": {
+    "question_ko": "바다에서 무엇을 좋아하나요?",
+    "answer_en": "I like the sea."
+   },
+   "taught": [
+    "boat",
+    "sea",
+    "catch",
+    "gift",
+    "ocean",
+    "song",
+    "sand",
+    "help"
+   ],
+   "names": [
+    "Yusuf",
+    "Papa",
+    "Ouma Safiya",
+    "Oupa Salie"
+   ]
+  },
+  {
+   "bookId": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+   "opening": {
+    "illustration": 1,
+    "word": "river"
+   },
+   "words": [
+    "tree",
+    "river",
+    "bird",
+    "animal",
+    "green",
+    "rain"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "새들이 나무 숲으로 날아드는 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      11,
+      10
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "동물들이 숲에 찾아오는 장면을 찾아 보세요.",
+     "choices": [
+      11,
+      3,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "뱀들이 더위에 지쳐 누워 있는 장면을 찾아 보세요.",
+     "choices": [
+      6,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "모래땅이 숲으로 바뀌는 순서를 늘어놓아 보게 하세요."
+   },
+   "home_mission_ko": "오늘 본 나무나 숲 이야기 말해 보기",
+   "talk_card": {
+    "question_ko": "이야기에서 무엇이 자랐나요?",
+    "answer_en": "I see a tree."
+   },
+   "taught": [
+    "trees",
+    "bamboo",
+    "river",
+    "sand",
+    "snakes",
+    "birds",
+    "shade",
+    "forest"
+   ],
+   "names": [
+    "Jadav"
+   ]
+  },
+  {
+   "bookId": "785b82a2-93bc-46e1-8b26-158411b3c29a",
+   "opening": {
+    "illustration": 2,
+    "word": "high"
+   },
+   "words": [
+    "bird",
+    "high",
+    "flying",
+    "little",
+    "village",
+    "top"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "다른 닭들이 데이지를 보고 웃는 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      15,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "데이지가 지붕 꼭대기까지 올라가 날개를 퍼덕이는 장면을 찾아 보세요.",
+     "choices": [
+      5,
+      13
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "참새와 제비가 놀라워하는 장면을 찾아 보세요.",
+     "choices": [
+      10,
+      15,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "데이지처럼 팔을 퍼덕이며 다시 해 보게 하세요."
+   },
+   "home_mission_ko": "오늘 포기하지 않은 일 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "하늘에서 무엇을 보았나요?",
+    "answer_en": "I see a bird."
+   },
+   "taught": [
+    "chicken",
+    "chickens",
+    "sparrows",
+    "wings",
+    "sky",
+    "high",
+    "lift",
+    "wind"
+   ],
+   "names": [
+    "Daisy"
+   ]
+  },
+  {
+   "bookId": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+   "opening": {
+    "illustration": 12,
+    "word": "book"
+   },
+   "words": [
+    "sea",
+    "teacher",
+    "book",
+    "boat",
+    "village",
+    "river"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "선생님이 책을 건네며 바다를 보여 주는 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      14,
+      12
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "가장 높은 나무에 오르겠다고 말하는 장면을 찾아 보세요.",
+     "choices": [
+      9,
+      7,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "배와 돛 그림을 보며 이야기하는 장면을 찾아 보세요.",
+     "choices": [
+      4,
+      14,
+      13
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "책 그림 속에서 바다와 배를 찾아 보게 하세요."
+   },
+   "home_mission_ko": "오늘 책에서 본 것 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "책에서 무엇을 보았나요?",
+    "answer_en": "I see the sea."
+   },
+   "taught": [
+    "sea",
+    "teacher",
+    "book",
+    "boat",
+    "river",
+    "village",
+    "hill",
+    "rock"
+   ],
+   "names": [
+    "May"
+   ]
+  },
+  {
+   "bookId": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+   "opening": {
+    "illustration": 0,
+    "word": "world"
+   },
+   "words": [
+    "city",
+    "story",
+    "girl",
+    "school",
+    "bus",
+    "listen"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "버스 기사가 버스를 두고 이야기를 들으러 오는 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      20,
+      18
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "디디가 작은 사자 이야기를 들려주는 장면을 찾아 보세요.",
+     "choices": [
+      6,
+      4,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "시장이 바닷가 큰 방에서 걱정하는 장면을 찾아 보세요.",
+     "choices": [
+      21,
+      22
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "도시가 이야기로 가득해지는 순서를 늘어놓아 보게 하세요."
+   },
+   "home_mission_ko": "가족에게 짧은 이야기 하나 들려주기",
+   "talk_card": {
+    "question_ko": "어떤 이야기를 좋아하나요?",
+    "answer_en": "I like a story."
+   },
+   "taught": [
+    "city",
+    "school",
+    "listen",
+    "tell",
+    "busy",
+    "bus",
+    "sea",
+    "story"
+   ],
+   "names": [
+    "Didi"
+   ]
+  },
+  {
+   "bookId": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+   "opening": {
+    "illustration": 0,
+    "word": "clean"
+   },
+   "words": [
+    "clean",
+    "family",
+    "machine",
+    "paint",
+    "father",
+    "science"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "공장에서 튜브에 치약을 채우는 기계 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      1,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "화가들이 금속 튜브에서 물감을 짜는 것을 본 장면을 찾아 보세요.",
+     "choices": [
+      5,
+      4,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "컨베이어 벨트 위 튜브에 치약을 넣는 장면을 찾아 보세요.",
+     "choices": [
+      9,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "치약이 튜브에 채워지는 차례를 말해 보게 하세요."
+   },
+   "home_mission_ko": "오늘 이를 닦으며 이야기 떠올려 보기",
+   "talk_card": {
+    "question_ko": "무엇을 하는 것을 좋아하나요?",
+    "answer_en": "I like to clean."
+   },
+   "taught": [
+    "clean",
+    "jar",
+    "jars",
+    "kids",
+    "machines",
+    "metal",
+    "paint",
+    "family"
+   ],
+   "names": [
+    "Lucius",
+    "Sheffield"
+   ]
+  },
+  {
+   "bookId": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+   "opening": {
+    "illustration": 0,
+    "word": "sport"
+   },
+   "words": [
+    "sport",
+    "target",
+    "train",
+    "strong",
+    "win",
+    "dream"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "처음으로 금메달을 따는 장면은 어느 쪽 삽화일까요?",
+     "choices": [
+      3,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "양곤으로 옮겨 가 훈련하는 장면을 찾아 보세요.",
+     "choices": [
+      1,
+      0,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "자기 이야기를 종이에 써 보라고 하는 장면을 찾아 보세요.",
+     "choices": [
+      2,
+      5
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "활쏘기 순서를 몸짓으로 따라 해 보게 하세요."
+   },
+   "home_mission_ko": "내가 하고 싶은 일 한 가지 말해 보기",
+   "talk_card": {
+    "question_ko": "무엇을 하는 것을 좋아하나요?",
+    "answer_en": "I like to play."
+   },
+   "taught": [
+    "sport",
+    "sports",
+    "train",
+    "win",
+    "gold",
+    "medal",
+    "dream",
+    "strong"
+   ],
+   "names": [
+    "Aung Ngeain"
+   ]
+  }
+ ]
+}
