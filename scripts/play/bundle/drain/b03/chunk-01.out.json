@@ -1,0 +1,154 @@
+{
+  "items": [
+    {
+      "bookId": "0d655f86-599e-4073-bf94-a6b5c6857d76",
+      "opening": { "illustration": 0, "word": "once" },
+      "words": ["day", "sick", "sleep", "run", "night"],
+      "questions": [
+        { "prompt_ko": "유령이 사자를 놀라게 한 장면은 어느 그림일까요?", "choices": [2, 3, 4], "answer": 0 },
+        { "prompt_ko": "유령이 병이 나서 누운 장면은 어느 그림일까요?", "choices": [6, 8, 15], "answer": 1 },
+        { "prompt_ko": "생쥐가 담요를 덮고 다시 잠든 장면은 어느 그림일까요?", "choices": [10, 15], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "그림을 이야기가 흘러간 차례대로 놓아 보세요." },
+      "home_mission_ko": "집에서 무서운 척하는 목소리를 내 보고 누가 놀라는지 봐요.",
+      "talk_card": { "question_ko": "생쥐는 유령이 무엇인 줄 알았나요?", "answer_en": "It is a big cat." },
+      "taught": ["scare", "someone", "thought", "sleep", "sick", "night", "fear", "blanket"],
+      "names": []
+    },
+    {
+      "bookId": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+      "opening": { "illustration": 0, "word": "morning" },
+      "words": ["morning", "family", "food", "green", "special", "village"],
+      "questions": [
+        { "prompt_ko": "엄마가 푸른 쌀을 만든다고 생각하는 장면은 어느 그림일까요?", "choices": [1, 3, 5], "answer": 0 },
+        { "prompt_ko": "할머니가 바구니 속 특별한 음식을 보여 주는 장면은?", "choices": [2, 4, 7], "answer": 1 },
+        { "prompt_ko": "마을 문에 달 꽃을 가져오겠다고 말하는 장면은?", "choices": [7, 15, 9], "answer": 0 }
+      ],
+      "try": { "kind": "order", "note_ko": "푸른 쌀을 만드는 순서를 그림으로 차례대로 놓아 보세요." },
+      "home_mission_ko": "가족과 함께 먹는 특별한 음식 이야기를 나눠 봐요.",
+      "talk_card": { "question_ko": "푸른 쌀 요리를 보며 영어로 말해 볼까요?", "answer_en": "I like the green food." },
+      "taught": ["festival", "rice", "mum", "grandmother", "village", "flowers", "remember", "special"],
+      "names": ["Nhây"]
+    },
+    {
+      "bookId": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+      "opening": { "illustration": 0, "word": "think" },
+      "words": ["fall", "earth", "moon", "star", "brother"],
+      "questions": [
+        { "prompt_ko": "달이 깨진 유리 조각에 발을 베었다고 상상하는 장면은?", "choices": [1, 4, 8], "answer": 0 },
+        { "prompt_ko": "땅속의 욕심 많은 도깨비가 빨아들인다고 생각하는 장면은?", "choices": [2, 7, 13], "answer": 1 },
+        { "prompt_ko": "지구가 아주 큰 것이라고 말하는 장면은 어느 그림일까요?", "choices": [5, 13, 9], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "누나와 동생이 주고받는 말을 소리 내어 따라 읽어 보세요." },
+      "home_mission_ko": "물건을 살짝 떨어뜨려 보고 왜 아래로 떨어지는지 이야기해 봐요.",
+      "talk_card": { "question_ko": "밤하늘에 높이 떠 있는 것은 무엇일까요?", "answer_en": "The moon is up." },
+      "taught": ["earth", "moon", "fall", "sister", "brother", "sky", "stars", "think"],
+      "names": []
+    },
+    {
+      "bookId": "1e608cea-13ac-4a16-ad77-a5b918f9dd91",
+      "opening": { "illustration": 0, "word": "house" },
+      "words": ["dog", "house", "garden", "girl", "play", "home"],
+      "questions": [
+        { "prompt_ko": "검은 개가 이웃 소녀의 정원에 내려앉은 장면은?", "choices": [1, 3, 6], "answer": 1 },
+        { "prompt_ko": "할머니가 개의 배를 쓰다듬어 주는 장면은?", "choices": [4, 7, 11], "answer": 1 },
+        { "prompt_ko": "주인과 개가 좋아하는 놀이를 함께하는 장면은?", "choices": [10, 2], "answer": 0 }
+      ],
+      "try": { "kind": "order", "note_ko": "검은 개가 간 곳을 차례대로 그림으로 놓아 보세요." },
+      "home_mission_ko": "가족이나 반려동물과 함께 좋아하는 놀이를 해 봐요.",
+      "talk_card": { "question_ko": "검은 개는 누구와 놀고 싶어 했나요? 영어로 말해 봐요.", "answer_en": "I like to play with a dog." },
+      "taught": ["bounce", "garden", "girl", "lady", "house", "human", "game", "lucky"],
+      "names": ["Black Dog"]
+    },
+    {
+      "bookId": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+      "opening": { "illustration": 0, "word": "late" },
+      "words": ["late", "class", "school", "friend", "time", "minute"],
+      "questions": [
+        { "prompt_ko": "아딜이 5분 더 침대에 누워 있는다고 말하는 장면은?", "choices": [0, 2, 4], "answer": 1 },
+        { "prompt_ko": "연필을 깎고 우유가 뜨겁다고 말하는 장면은?", "choices": [4, 6, 9], "answer": 0 },
+        { "prompt_ko": "15분 일찍 일어나야 한다고 말하는 마지막 장면은?", "choices": [8, 10], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "아딜의 아침 일을 시간 순서대로 그림으로 놓아 보세요." },
+      "home_mission_ko": "아침에 준비하는 데 몇 분이 걸리는지 함께 재 봐요.",
+      "talk_card": { "question_ko": "아딜은 학교에 어땠나요? 영어로 말해 봐요.", "answer_en": "I am late for school." },
+      "taught": ["late", "minute", "school", "teacher", "friend", "hour", "ready", "time"],
+      "names": ["Adil", "Paro", "Rupal"]
+    },
+    {
+      "bookId": "1effbe88-337f-4151-ac5c-614c31ad0968",
+      "opening": { "illustration": 0, "word": "dream" },
+      "words": ["dream", "village", "food", "store", "children", "school"],
+      "questions": [
+        { "prompt_ko": "소녀가 큰 식료품 가게를 꿈꾸는 장면은 어느 그림일까요?", "choices": [0, 3, 4], "answer": 0 },
+        { "prompt_ko": "마을 사람들이 탄 키를 지도자로 원하는 장면은?", "choices": [1, 2, 4], "answer": 1 },
+        { "prompt_ko": "정부에 길과 시장이 필요하다고 말하는 장면은?", "choices": [3, 5, 6], "answer": 0 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "탄 키의 말 '나는 증거예요'를 영어로 따라 읽어 보세요." },
+      "home_mission_ko": "내가 꿈꾸는 일을 가족에게 한 줄로 말해 봐요.",
+      "talk_card": { "question_ko": "탄 키는 어떤 가게를 꿈꾸었나요? 영어로 말해 봐요.", "answer_en": "I dream of a big store." },
+      "taught": ["dream", "village", "food", "store", "support", "job", "problems", "roads"],
+      "names": ["Than Kyi"]
+    },
+    {
+      "bookId": "3cecc35e-16fb-42bf-ad5f-b50a4a2e9e60",
+      "opening": { "illustration": 0, "word": "mountain" },
+      "words": ["bird", "mountain", "bus", "shoe", "village", "spring"],
+      "questions": [
+        { "prompt_ko": "작은 새가 양치식물 속에 누워 있는 것을 발견하는 장면은?", "choices": [1, 6, 8], "answer": 1 },
+        { "prompt_ko": "버스 안에서 가방 속 새가 움직이는 걸 느끼는 장면은?", "choices": [2, 8, 13], "answer": 1 },
+        { "prompt_ko": "짚으로 새의 부드러운 잠자리를 만들어 주는 장면은?", "choices": [11, 13, 14], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "메라가 새를 만나고 돌보는 순서를 그림으로 놓아 보세요." },
+      "home_mission_ko": "산책하며 보이는 새나 작은 동물을 찾아 이야기해 봐요.",
+      "talk_card": { "question_ko": "메라가 발견한 작은 친구는 누구일까요?", "answer_en": "I see a little bird." },
+      "taught": ["mountain", "bus", "market", "shoes", "spring", "wing", "sleep", "gently"],
+      "names": ["Meera", "Rajesh"]
+    },
+    {
+      "bookId": "2b4b8bc9-c7a1-499f-a2e3-23561f118e5a",
+      "opening": { "illustration": 0, "word": "train" },
+      "words": ["train", "home", "river", "bus", "village", "star"],
+      "questions": [
+        { "prompt_ko": "타라가 기차 창밖을 내다보는 장면은 어느 그림일까요?", "choices": [0, 2, 5], "answer": 0 },
+        { "prompt_ko": "숲에서 사슴을 카메라로 찍는 장면은?", "choices": [1, 2, 3], "answer": 1 },
+        { "prompt_ko": "밧줄 다리를 건너기 시작하는 장면은?", "choices": [3, 4, 6], "answer": 0 }
+      ],
+      "try": { "kind": "order", "note_ko": "타라가 집으로 가는 길을 차례대로 그림으로 놓아 보세요." },
+      "home_mission_ko": "밤하늘을 보며 별이 몇 개 보이는지 세어 봐요.",
+      "talk_card": { "question_ko": "타라가 밤하늘에서 보는 것은 무엇일까요?", "answer_en": "I see a star." },
+      "taught": ["train", "river", "bridge", "forest", "camera", "stars", "home", "dream"],
+      "names": ["Tara", "Prakash"]
+    },
+    {
+      "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+      "opening": { "illustration": 0, "word": "night" },
+      "words": ["sun", "night", "sea", "light", "earth", "day"],
+      "questions": [
+        { "prompt_ko": "검은 괴물이 밤마다 해를 삼킨다고 상상하는 장면은?", "choices": [1, 4, 7], "answer": 0 },
+        { "prompt_ko": "저녁에 해가 바다로 미끄러져 들어간다고 기억하는 장면은?", "choices": [4, 5, 9], "answer": 1 },
+        { "prompt_ko": "지구가 공처럼 해 주위를 돈다고 말하는 장면은?", "choices": [7, 11, 13], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'I think'로 시작하는 동생의 생각을 소리 내어 따라 읽어 보세요." },
+      "home_mission_ko": "밤에 해가 어디로 갈지 내 생각을 가족에게 말해 봐요.",
+      "talk_card": { "question_ko": "밤이 되면 해는 어디로 갈까요?", "answer_en": "The sun goes to bed." },
+      "taught": ["earth", "night", "sky", "dark", "light", "sea", "morning", "evening"],
+      "names": []
+    },
+    {
+      "bookId": "289b569d-c728-493b-96f1-7b3d04c87243",
+      "opening": { "illustration": 0, "word": "morning" },
+      "words": ["morning", "village", "children", "school", "summer", "people"],
+      "questions": [
+        { "prompt_ko": "아이들이 먼저 광장에 모이는 장면은 어느 그림일까요?", "choices": [0, 2, 3], "answer": 0 },
+        { "prompt_ko": "보비가 호주머니에 돌을 가득 채우고 돌무더기를 만드는 장면은?", "choices": [2, 1], "answer": 1 },
+        { "prompt_ko": "서머스 씨가 검은 상자를 들고 광장에 도착하는 장면은?", "choices": [0, 3], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "광장에 사람들이 모이는 차례대로 그림을 놓아 보세요." },
+      "home_mission_ko": "우리 동네 광장이나 공원에 누가 모이는지 이야기해 봐요.",
+      "talk_card": { "question_ko": "아이들은 마을에서 무엇을 할까요?", "answer_en": "The children play in the village." },
+      "taught": ["morning", "village", "school", "summer", "stones", "square", "people", "teacher"],
+      "names": ["Bobby Martin", "Harry Jones", "Dickie Delacroix", "Mr. Summers", "Mr. Graves"]
+    }
+  ]
+}

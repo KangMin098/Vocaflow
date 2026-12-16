@@ -1,0 +1,647 @@
+{
+ "items": [
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "orange",
+    "green",
+    "walk",
+    "red"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "어린 석류 묘목을 심는 정원사가 나오는 장면은?",
+     "choices": [
+      0,
+      26
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "코코넛 나무가 바닷가 바람에 휘는 장면은?",
+     "choices": [
+      13,
+      23,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "왕이 새 나무가 망고가 될 거라고 말하는 장면은?",
+     "choices": [
+      1,
+      22
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "나무마다 어떤 열매가 열리는지 그림에서 찾아보세요."
+   },
+   "home_mission_ko": "오늘 먹은 과일이 어떤 나무에서 자라는지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "어떤 과일 나무를 좋아하나요?",
+    "answer_en": "I like the orange tree."
+   },
+   "taught": [
+    "mango",
+    "fruit",
+    "trees",
+    "king",
+    "coconut",
+    "banana",
+    "flowers",
+    "leaves"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+   "opening": {
+    "illustration": 0,
+    "word": "egg"
+   },
+   "words": [
+    "egg",
+    "big",
+    "bigger",
+    "biggest",
+    "see"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "암탉이 염소에게 자기 알이 가장 크다고 자랑하는 장면은?",
+     "choices": [
+      3,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "암탉이 타조의 알을 보고 자기 알이 가장 작다고 한숨 쉬는 장면은?",
+     "choices": [
+      4,
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "암탉이 \"더 크게!\" 하며 꼬꼬댁 울게 된 마지막 장면은?",
+     "choices": [
+      5,
+      2,
+      0
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "\"크게, 크게, 더 크게!\" 하며 암탉처럼 소리 내어 따라 해 보세요."
+   },
+   "home_mission_ko": "집에 있는 크고 작은 물건을 찾아 서로 비교해 보세요.",
+   "talk_card": {
+    "question_ko": "누구의 알이 가장 컸나요?",
+    "answer_en": "I see a big egg."
+   },
+   "taught": [
+    "egg",
+    "biggest",
+    "bigger",
+    "proud",
+    "grow",
+    "eggs",
+    "hens",
+    "wow"
+   ],
+   "names": [
+    "Hen",
+    "Goat",
+    "Duck",
+    "Goose",
+    "Turkey",
+    "Ostrich"
+   ]
+  },
+  {
+   "bookId": "38155502-537b-4a7f-89fa-56e63a849363",
+   "opening": {
+    "illustration": 17,
+    "word": "bird"
+   },
+   "words": [
+    "bird",
+    "head",
+    "hair",
+    "sun",
+    "children"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "해가 모자를 써 보라고 말하는 장면은?",
+     "choices": [
+      12,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "마야가 직접 만든 새집을 보여 주는 장면은?",
+     "choices": [
+      16,
+      13,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "모두 춤추고 웃으며 파티가 끝나 가는 마지막 장면은?",
+     "choices": [
+      8,
+      21
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "여러 왕관이 나온 차례대로 그림을 놓아 보세요."
+   },
+   "home_mission_ko": "새가 어디에 집을 짓는지 찾아보고 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "새집 왕관에서 무엇이 보이나요?",
+    "answer_en": "I see a bird."
+   },
+   "taught": [
+    "birds",
+    "hair",
+    "nests",
+    "queen",
+    "branches",
+    "gifts",
+    "mirror",
+    "party"
+   ],
+   "names": [
+    "Inang Kalikasan",
+    "Maya"
+   ]
+  },
+  {
+   "bookId": "2e33da2d-0eda-48f5-a269-78acaf9ccf1e",
+   "opening": {
+    "illustration": 0,
+    "word": "big"
+   },
+   "words": [
+    "big",
+    "garden",
+    "friend",
+    "light",
+    "night"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "소피가 거미줄에 걸려 다리가 붙어 버리는 장면은?",
+     "choices": [
+      9,
+      3,
+      14
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "반딧불이가 독이 있는 꽃이라고 알려 주는 장면은?",
+     "choices": [
+      5,
+      14
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "반딧불이 떼가 어두운 길을 밝혀 주는 장면은?",
+     "choices": [
+      17,
+      19,
+      0
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "보라색 꽃과 거미줄이 어느 장면에 있는지 찾아보세요."
+   },
+   "home_mission_ko": "친구와 함께하면 좋은 점을 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "소피가 아침에 처음 도착한 곳은 어디인가요?",
+    "answer_en": "She is in the garden."
+   },
+   "taught": [
+    "firefly",
+    "flower",
+    "web",
+    "wings",
+    "escape",
+    "jar",
+    "creatures",
+    "proud"
+   ],
+   "names": [
+    "Sophy",
+    "Hector"
+   ]
+  },
+  {
+   "bookId": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+   "opening": {
+    "illustration": 0,
+    "word": "school"
+   },
+   "words": [
+    "school",
+    "brother",
+    "tree",
+    "ride",
+    "swim"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "원숭이가 나무 아래에 자전거를 두고 가는 장면은?",
+     "choices": [
+      1,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "원숭이가 호수의 섬으로 헤엄쳐 가는 장면은?",
+     "choices": [
+      6,
+      2,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아이들이 원숭이를 쫓아가는 장면은?",
+     "choices": [
+      0,
+      4,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "원숭이가 자전거를 가져간 차례대로 그림을 놓아 보세요."
+   },
+   "home_mission_ko": "자전거를 탈 때 지킬 약속을 함께 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "자전거를 타 본 적 있나요?",
+    "answer_en": "I like to ride."
+   },
+   "taught": [
+    "bicycle",
+    "brother",
+    "chase",
+    "island",
+    "lake",
+    "climbs",
+    "swims",
+    "waves"
+   ],
+   "names": [
+    "Namu"
+   ]
+  },
+  {
+   "bookId": "0ef16b81-746b-4b52-b9e8-34fee9114538",
+   "opening": {
+    "illustration": 0,
+    "word": "dance"
+   },
+   "words": [
+    "dance",
+    "friend",
+    "family",
+    "village",
+    "special"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "너무 무섭다며 쿠즈와요가 달아나는 장면은?",
+     "choices": [
+      3,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "친구들이 함께 연습하자고 말하는 장면은?",
+     "choices": [
+      8,
+      1,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "다리를 구르고 팔을 흔들며 춤추는 마지막 장면은?",
+     "choices": [
+      2,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "발을 구르고 팔을 흔드는 동작을 따라 해 보세요."
+   },
+   "home_mission_ko": "가족 앞에서 좋아하는 춤을 한 번 보여 주세요.",
+   "talk_card": {
+    "question_ko": "쿠즈와요는 무엇을 잘하나요?",
+    "answer_en": "He can dance."
+   },
+   "taught": [
+    "dance",
+    "village",
+    "celebrate",
+    "crops",
+    "performs",
+    "friends",
+    "family"
+   ],
+   "names": [
+    "Khuzwayo"
+   ]
+  },
+  {
+   "bookId": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+   "opening": {
+    "illustration": 0,
+    "word": "story"
+   },
+   "words": [
+    "story",
+    "book",
+    "father",
+    "night",
+    "question"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "초남이가 아빠의 이야기를 자꾸 끊고 질문하는 장면은?",
+     "choices": [
+      16,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "책 속 소녀가 \"손가락\"이라고만 대답하는 장면은?",
+     "choices": [
+      10,
+      20,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "초남이가 공주에게 이야기를 읽어 주는 장면은?",
+     "choices": [
+      3,
+      17,
+      21
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "이야기 속 일이 일어난 차례대로 그림을 놓아 보세요."
+   },
+   "home_mission_ko": "잠자리에서 오늘 들은 이야기를 한 줄로 말해 보세요.",
+   "talk_card": {
+    "question_ko": "좋아하는 이야기가 있나요?",
+    "answer_en": "I like the story."
+   },
+   "taught": [
+    "story",
+    "stories",
+    "book",
+    "question",
+    "questions",
+    "father",
+    "curious",
+    "strange"
+   ],
+   "names": [
+    "Chomnan",
+    "Little Finger"
+   ]
+  },
+  {
+   "bookId": "328f98f6-fa75-4dc7-a73a-2eaeab02a857",
+   "opening": {
+    "illustration": 0,
+    "word": "red"
+   },
+   "words": [
+    "red",
+    "earth",
+    "water",
+    "rain",
+    "house"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "커다란 빨간 용을 처음 만나는 장면은?",
+     "choices": [
+      3,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "하늘에 떠 있는 섬에서 공기 용과 싸우는 장면은?",
+     "choices": [
+      2,
+      1,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "부모님과 함께 악당을 물리칠 계획을 세우는 장면은?",
+     "choices": [
+      1,
+      4,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "용과 보석이 나오는 곳을 그림에서 찾아보세요."
+   },
+   "home_mission_ko": "물, 불, 땅, 공기 중 좋아하는 힘을 골라 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "어떤 색 용을 처음 만났나요?",
+    "answer_en": "I see the red one."
+   },
+   "taught": [
+    "element",
+    "elements",
+    "fire",
+    "powers",
+    "castle",
+    "cave",
+    "ocean",
+    "island"
+   ],
+   "names": [
+    "Steve",
+    "Death Angel"
+   ]
+  },
+  {
+   "bookId": "19e020eb-4813-47cd-b602-a54854dcc72f",
+   "opening": {
+    "illustration": 0,
+    "word": "home"
+   },
+   "words": [
+    "home",
+    "mother",
+    "eye",
+    "light",
+    "time"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "동물원에서 집으로 돌아오는 장면은?",
+     "choices": [
+      5,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마가 불을 끄고 나가는 장면은?",
+     "choices": [
+      5,
+      2,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "코끼리 흉내를 내는 장면은?",
+     "choices": [
+      1,
+      2,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "동물 흉내를 내며 소리와 몸짓을 따라 해 보세요."
+   },
+   "home_mission_ko": "자기 전에 좋아하는 동물 흉내를 한 번 내 보세요.",
+   "talk_card": {
+    "question_ko": "잘 시간이 되면 뭐라고 말하나요?",
+    "answer_en": "It is time for bed."
+   },
+   "taught": [
+    "zoo",
+    "turtle",
+    "rhino",
+    "owl",
+    "bed",
+    "lights",
+    "return",
+    "wide"
+   ],
+   "names": [
+    "Muna",
+    "Milan"
+   ]
+  },
+  {
+   "bookId": "0f22bcdf-f5b4-46c7-95de-9cf76d9ce52b",
+   "opening": {
+    "illustration": 0,
+    "word": "garden"
+   },
+   "words": [
+    "garden",
+    "friend",
+    "happy",
+    "people",
+    "game"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "리부가 휠체어로 언덕을 내려가는 장면은?",
+     "choices": [
+      0,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "공원에서 아이들과 줄다리기를 하는 장면은?",
+     "choices": [
+      8,
+      7,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "가게 줄에서 사람들과 이야기하며 새 친구를 사귀는 장면은?",
+     "choices": [
+      3,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "휠체어와 밧줄이 나오는 장면을 찾아보세요."
+   },
+   "home_mission_ko": "스스로 해 보고 싶은 일을 하나 말해 보세요.",
+   "talk_card": {
+    "question_ko": "리부는 어떤 기분인가요?",
+    "answer_en": "She is happy."
+   },
+   "taught": [
+    "enjoys",
+    "friends",
+    "happy",
+    "people",
+    "game",
+    "garden",
+    "help",
+    "helps"
+   ],
+   "names": [
+    "Livhu"
+   ]
+  }
+ ]
+}

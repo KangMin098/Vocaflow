@@ -1,0 +1,3100 @@
+{
+ "items": [
+  {
+   "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "title": "Eat Fruit of All Colours!",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Did you know, when you eat fruits you are eating colours?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "What colour is an apple? Eat all types of apples. Eat green, red, yellow and pink apples!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "What colour is a coconut? Eat every type of coconut. Eat fresh coconut and dried coconut."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "What fruits are the colour orange? When is an orange the colour green?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Watermelon is pink. Pink is my favourite fruit! You eat colours, when you eat fruits."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "An avocado is a fruit with only one large seed. What colour are you eating when you eat an avocado?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "What colours are these peppers? Every kind of pepper is a fruit. Fruits are different to vegetables."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Fruits grow from flowers on a plant. Fruits have seeds. Which fruits do you like to eat?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "an",
+    "and",
+    "are",
+    "colour",
+    "did",
+    "different",
+    "do",
+    "eat",
+    "eating",
+    "every",
+    "favourite",
+    "from",
+    "green",
+    "have",
+    "i",
+    "is",
+    "kind",
+    "know",
+    "large",
+    "like",
+    "of",
+    "on",
+    "one",
+    "only",
+    "orange",
+    "pink",
+    "red",
+    "the",
+    "to",
+    "type",
+    "what",
+    "when",
+    "which",
+    "with",
+    "yellow",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "an",
+    "and",
+    "apple",
+    "apples",
+    "coconut",
+    "colour",
+    "colours",
+    "different",
+    "do",
+    "eat",
+    "every",
+    "favourite",
+    "flowers",
+    "fresh",
+    "from",
+    "fruit",
+    "fruits",
+    "green",
+    "grow",
+    "have",
+    "kind",
+    "know",
+    "large",
+    "like",
+    "of",
+    "on",
+    "one",
+    "only",
+    "orange",
+    "pepper",
+    "peppers",
+    "pink",
+    "plant",
+    "red",
+    "seed",
+    "seeds",
+    "the",
+    "to",
+    "type",
+    "types",
+    "vegetables",
+    "watermelon",
+    "what",
+    "when",
+    "which",
+    "with",
+    "yellow",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 2
+    },
+    {
+     "word": "an",
+     "page": 2
+    },
+    {
+     "word": "apple",
+     "page": 2
+    },
+    {
+     "word": "apples",
+     "page": 2
+    },
+    {
+     "word": "coconut",
+     "page": 3
+    },
+    {
+     "word": "colour",
+     "page": 1
+    },
+    {
+     "word": "colours",
+     "page": 1
+    },
+    {
+     "word": "do",
+     "page": 8
+    },
+    {
+     "word": "eat",
+     "page": 1
+    },
+    {
+     "word": "every",
+     "page": 3
+    },
+    {
+     "word": "favourite",
+     "page": 5
+    },
+    {
+     "word": "flowers",
+     "page": 8
+    },
+    {
+     "word": "fresh",
+     "page": 3
+    },
+    {
+     "word": "from",
+     "page": 8
+    },
+    {
+     "word": "fruit",
+     "page": 1
+    },
+    {
+     "word": "fruits",
+     "page": 1
+    },
+    {
+     "word": "grow",
+     "page": 8
+    },
+    {
+     "word": "have",
+     "page": 8
+    },
+    {
+     "word": "kind",
+     "page": 7
+    },
+    {
+     "word": "know",
+     "page": 1
+    },
+    {
+     "word": "large",
+     "page": 6
+    },
+    {
+     "word": "like",
+     "page": 8
+    },
+    {
+     "word": "of",
+     "page": 2
+    },
+    {
+     "word": "on",
+     "page": 8
+    },
+    {
+     "word": "only",
+     "page": 6
+    },
+    {
+     "word": "pepper",
+     "page": 7
+    },
+    {
+     "word": "peppers",
+     "page": 7
+    },
+    {
+     "word": "plant",
+     "page": 8
+    },
+    {
+     "word": "seed",
+     "page": 6
+    },
+    {
+     "word": "seeds",
+     "page": 8
+    },
+    {
+     "word": "to",
+     "page": 7
+    },
+    {
+     "word": "type",
+     "page": 2
+    },
+    {
+     "word": "types",
+     "page": 2
+    },
+    {
+     "word": "vegetables",
+     "page": 7
+    },
+    {
+     "word": "watermelon",
+     "page": 5
+    },
+    {
+     "word": "what",
+     "page": 2
+    },
+    {
+     "word": "when",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
+   "title": "Gagan Visits Kamal",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Kamal is on his way home. He walks through the streets with long strides."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The city is crowded and very noisy."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "So much confusion, Kamal. Do not get into trouble."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Kamal looks around before crossing the street."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Once it's clear, Kamal goes ahead."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Motorcycles rush by! Vroom! Vroom!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Kamal sees a horse pulling a buggy."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Thundering hooves!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Kamal sees his friend Gagan through the crowd."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Wow, Gagan! Hello, Gagan!"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Now, Kamal and Gagan walk home together."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "around",
+    "before",
+    "by",
+    "city",
+    "clear",
+    "do",
+    "friend",
+    "get",
+    "go",
+    "goes",
+    "he",
+    "hello",
+    "hi",
+    "home",
+    "horse",
+    "i",
+    "into",
+    "is",
+    "it",
+    "long",
+    "look",
+    "much",
+    "noisy",
+    "not",
+    "now",
+    "on",
+    "once",
+    "see",
+    "so",
+    "street",
+    "the",
+    "through",
+    "together",
+    "very",
+    "walk",
+    "way",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "ahead",
+    "and",
+    "around",
+    "before",
+    "by",
+    "city",
+    "clear",
+    "crowd",
+    "do",
+    "friend",
+    "get",
+    "he",
+    "hello",
+    "home",
+    "horse",
+    "into",
+    "long",
+    "looks",
+    "much",
+    "noisy",
+    "not",
+    "now",
+    "on",
+    "once",
+    "rush",
+    "sees",
+    "so",
+    "street",
+    "streets",
+    "the",
+    "through",
+    "together",
+    "trouble",
+    "very",
+    "walk",
+    "walks",
+    "way",
+    "with",
+    "wow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "ahead",
+     "page": 5
+    },
+    {
+     "word": "around",
+     "page": 4
+    },
+    {
+     "word": "before",
+     "page": 4
+    },
+    {
+     "word": "by",
+     "page": 6
+    },
+    {
+     "word": "city",
+     "page": 2
+    },
+    {
+     "word": "clear",
+     "page": 5
+    },
+    {
+     "word": "crowd",
+     "page": 9
+    },
+    {
+     "word": "do",
+     "page": 3
+    },
+    {
+     "word": "friend",
+     "page": 9
+    },
+    {
+     "word": "get",
+     "page": 3
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "hello",
+     "page": 10
+    },
+    {
+     "word": "home",
+     "page": 1
+    },
+    {
+     "word": "into",
+     "page": 3
+    },
+    {
+     "word": "looks",
+     "page": 4
+    },
+    {
+     "word": "much",
+     "page": 3
+    },
+    {
+     "word": "noisy",
+     "page": 2
+    },
+    {
+     "word": "not",
+     "page": 3
+    },
+    {
+     "word": "now",
+     "page": 11
+    },
+    {
+     "word": "on",
+     "page": 1
+    },
+    {
+     "word": "once",
+     "page": 5
+    },
+    {
+     "word": "rush",
+     "page": 6
+    },
+    {
+     "word": "sees",
+     "page": 7
+    },
+    {
+     "word": "so",
+     "page": 3
+    },
+    {
+     "word": "street",
+     "page": 1
+    },
+    {
+     "word": "streets",
+     "page": 1
+    },
+    {
+     "word": "through",
+     "page": 1
+    },
+    {
+     "word": "together",
+     "page": 11
+    },
+    {
+     "word": "trouble",
+     "page": 3
+    },
+    {
+     "word": "very",
+     "page": 2
+    },
+    {
+     "word": "walk",
+     "page": 1
+    },
+    {
+     "word": "walks",
+     "page": 1
+    },
+    {
+     "word": "way",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 1
+    },
+    {
+     "word": "wow",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "bookId": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+   "title": "What Are They Doing?",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Driving"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Throwing and catching"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Rolling"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Running and chasing"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Spinning"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Jumping and twirling"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Kicking"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Playing and watching"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Carrying"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Dancing"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "and",
+    "dancing",
+    "driving",
+    "running"
+   ],
+   "storyWordsInBook": [
+    "and"
+   ],
+   "premeetCandidates": []
+  },
+  {
+   "bookId": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+   "title": "Turtle Dove",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Turtle Dove can fly."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "But Turtle Dove cannot swim."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Turtle Dove can eat food."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "But Turtle Dove cannot chew food."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Turtle Dove can walk."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "But Turtle Dove cannot crawl."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Turtle Dove can sit on a tree branch."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "But Turtle Dove cannot hold onto a tree branch."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "but",
+    "can",
+    "cannot",
+    "eat",
+    "food",
+    "hold",
+    "on",
+    "sit",
+    "swim",
+    "tree",
+    "walk"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "branch",
+    "but",
+    "can",
+    "cannot",
+    "chew",
+    "crawl",
+    "eat",
+    "fly",
+    "food",
+    "hold",
+    "on",
+    "onto",
+    "sit",
+    "swim",
+    "tree",
+    "turtle",
+    "walk"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "branch",
+     "page": 7
+    },
+    {
+     "word": "but",
+     "page": 2
+    },
+    {
+     "word": "cannot",
+     "page": 2
+    },
+    {
+     "word": "chew",
+     "page": 4
+    },
+    {
+     "word": "crawl",
+     "page": 6
+    },
+    {
+     "word": "eat",
+     "page": 3
+    },
+    {
+     "word": "fly",
+     "page": 1
+    },
+    {
+     "word": "food",
+     "page": 3
+    },
+    {
+     "word": "hold",
+     "page": 8
+    },
+    {
+     "word": "on",
+     "page": 7
+    },
+    {
+     "word": "onto",
+     "page": 8
+    },
+    {
+     "word": "sit",
+     "page": 7
+    },
+    {
+     "word": "swim",
+     "page": 2
+    },
+    {
+     "word": "tree",
+     "page": 7
+    },
+    {
+     "word": "turtle",
+     "page": 1
+    },
+    {
+     "word": "walk",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+   "title": "Shhhhh!",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Baby is sleeping."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Shh, Sister! Baby is sleeping!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Shh, Brother! Baby is sleeping!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Shhh, dog! Baby is sleeping!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Beepity Beep! Shhh, phone! Baby is sleeping!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Shhhh, radio! Baby is sleeping!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Shhhhh, truck! Baby is sleeping!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Shhhhhh, train! Baby is sleeping!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Shhhhhhhhh, helicopter! Baby is sleeping!"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": ""
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": ""
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Baby is noisy!"
+    }
+   ],
+   "playWordsInBook": [
+    "baby",
+    "brother",
+    "dog",
+    "i",
+    "is",
+    "noisy",
+    "phone",
+    "sister",
+    "train"
+   ],
+   "storyWordsInBook": [
+    "baby",
+    "brother",
+    "dog",
+    "helicopter",
+    "noisy",
+    "phone",
+    "radio",
+    "sister",
+    "train",
+    "truck"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "baby",
+     "page": 1
+    },
+    {
+     "word": "brother",
+     "page": 3
+    },
+    {
+     "word": "helicopter",
+     "page": 9
+    },
+    {
+     "word": "noisy",
+     "page": 12
+    },
+    {
+     "word": "phone",
+     "page": 5
+    },
+    {
+     "word": "radio",
+     "page": 6
+    },
+    {
+     "word": "sister",
+     "page": 2
+    },
+    {
+     "word": "train",
+     "page": 8
+    },
+    {
+     "word": "truck",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I am singing."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "She is waving."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I am clapping."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "She is stretching."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "He is calling."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I am answering."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "She is listening."
+    }
+   ],
+   "playWordsInBook": [
+    "am",
+    "he",
+    "i",
+    "is",
+    "listening",
+    "she"
+   ],
+   "storyWordsInBook": [
+    "he",
+    "i",
+    "she"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "he",
+     "page": 5
+    },
+    {
+     "word": "she",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "1e2448ba-a5b6-432c-8439-04d098209c8b",
+   "title": "The Day It Rained Fish",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Avanti was the zookeeper of Pitara zoo. There were many, many animals in Pitara, but Avanti's best friend was Ballu, the bear. Ballu was big, brown and strong. On his fourth birthday, Avanti organised a little party for Ballu."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "\"Ballu, can you blow out all the candles at once?\" Avanti asked. \"Of course!\" said Ballu. He filled his chest with air. He huffed and puffed and puffed and huffed and went \"WHOOSH!\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The blast of air blew the candles out. Then rising up, it crashed into the clouds in the sky. And all of a sudden, there was was a roar of thunder and it started to rain."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "\"Hey, it’s raining fish,\" Avanti shouted. Ballu looked around with wonder. Then he picked up a huge basket and ran around collecting fish as they fell from the sky. Every time the basket filled, he dropped the fish in a little pond and ran back for more."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Then, as he was rushing for the tenth time to the pond, he turned back. The water level had risen and he could see that Avanti was scared."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Ballu came back quickly, picked Avanti up and placed her on his shoulders. Avanti put her arms around Ballu's neck and thanked him. Soon, the clouds disappeared and the sun came out. It was bright and cheerful once again."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "\"I will never again ask you to blow the candles out,\" said Avanti. \"Why?\"asked Ballu. \"Who knows? Next time it might start raining frogs,\" Avanti said and the two friends started laughing."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "again",
+    "all",
+    "and",
+    "animal",
+    "arm",
+    "around",
+    "ask",
+    "at",
+    "back",
+    "bear",
+    "best",
+    "big",
+    "birthday",
+    "brown",
+    "but",
+    "came",
+    "can",
+    "could",
+    "course",
+    "every",
+    "fell",
+    "fish",
+    "for",
+    "fourth",
+    "friend",
+    "from",
+    "had",
+    "he",
+    "hey",
+    "hi",
+    "i",
+    "in",
+    "into",
+    "it",
+    "know",
+    "little",
+    "many",
+    "might",
+    "more",
+    "never",
+    "next",
+    "of",
+    "on",
+    "once",
+    "out",
+    "put",
+    "quickly",
+    "rain",
+    "said",
+    "see",
+    "soon",
+    "start",
+    "strong",
+    "sun",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "time",
+    "to",
+    "two",
+    "up",
+    "was",
+    "water",
+    "went",
+    "were",
+    "who",
+    "why",
+    "will",
+    "with",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "again",
+    "air",
+    "all",
+    "and",
+    "animals",
+    "arms",
+    "around",
+    "as",
+    "ask",
+    "at",
+    "back",
+    "basket",
+    "bear",
+    "big",
+    "birthday",
+    "blast",
+    "blow",
+    "bright",
+    "brown",
+    "but",
+    "can",
+    "candles",
+    "cheerful",
+    "chest",
+    "clouds",
+    "could",
+    "course",
+    "every",
+    "fish",
+    "for",
+    "fourth",
+    "friend",
+    "friends",
+    "frogs",
+    "from",
+    "he",
+    "hey",
+    "huge",
+    "i",
+    "in",
+    "into",
+    "it",
+    "knows",
+    "little",
+    "many",
+    "might",
+    "more",
+    "neck",
+    "never",
+    "next",
+    "of",
+    "on",
+    "once",
+    "out",
+    "party",
+    "pond",
+    "put",
+    "quickly",
+    "rain",
+    "roar",
+    "see",
+    "shoulders",
+    "sky",
+    "soon",
+    "start",
+    "strong",
+    "sudden",
+    "sun",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "thunder",
+    "time",
+    "to",
+    "two",
+    "up",
+    "water",
+    "who",
+    "whoosh",
+    "why",
+    "will",
+    "with",
+    "wonder",
+    "you",
+    "zoo"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "again",
+     "page": 6
+    },
+    {
+     "word": "air",
+     "page": 2
+    },
+    {
+     "word": "all",
+     "page": 2
+    },
+    {
+     "word": "animals",
+     "page": 1
+    },
+    {
+     "word": "arms",
+     "page": 6
+    },
+    {
+     "word": "around",
+     "page": 4
+    },
+    {
+     "word": "as",
+     "page": 4
+    },
+    {
+     "word": "ask",
+     "page": 7
+    },
+    {
+     "word": "at",
+     "page": 2
+    },
+    {
+     "word": "back",
+     "page": 4
+    },
+    {
+     "word": "basket",
+     "page": 4
+    },
+    {
+     "word": "birthday",
+     "page": 1
+    },
+    {
+     "word": "blast",
+     "page": 3
+    },
+    {
+     "word": "blow",
+     "page": 2
+    },
+    {
+     "word": "bright",
+     "page": 6
+    },
+    {
+     "word": "but",
+     "page": 1
+    },
+    {
+     "word": "candles",
+     "page": 2
+    },
+    {
+     "word": "cheerful",
+     "page": 6
+    },
+    {
+     "word": "chest",
+     "page": 2
+    },
+    {
+     "word": "clouds",
+     "page": 3
+    },
+    {
+     "word": "could",
+     "page": 5
+    },
+    {
+     "word": "course",
+     "page": 2
+    },
+    {
+     "word": "every",
+     "page": 4
+    },
+    {
+     "word": "for",
+     "page": 1
+    },
+    {
+     "word": "fourth",
+     "page": 1
+    },
+    {
+     "word": "friend",
+     "page": 1
+    },
+    {
+     "word": "friends",
+     "page": 7
+    },
+    {
+     "word": "frogs",
+     "page": 7
+    },
+    {
+     "word": "from",
+     "page": 4
+    },
+    {
+     "word": "he",
+     "page": 2
+    },
+    {
+     "word": "hey",
+     "page": 4
+    },
+    {
+     "word": "huge",
+     "page": 4
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "into",
+     "page": 3
+    },
+    {
+     "word": "knows",
+     "page": 7
+    },
+    {
+     "word": "little",
+     "page": 1
+    },
+    {
+     "word": "might",
+     "page": 7
+    },
+    {
+     "word": "neck",
+     "page": 6
+    },
+    {
+     "word": "never",
+     "page": 7
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 1
+    },
+    {
+     "word": "once",
+     "page": 2
+    },
+    {
+     "word": "out",
+     "page": 2
+    },
+    {
+     "word": "party",
+     "page": 1
+    },
+    {
+     "word": "pond",
+     "page": 4
+    },
+    {
+     "word": "put",
+     "page": 6
+    },
+    {
+     "word": "quickly",
+     "page": 6
+    },
+    {
+     "word": "rain",
+     "page": 3
+    },
+    {
+     "word": "roar",
+     "page": 3
+    },
+    {
+     "word": "shoulders",
+     "page": 6
+    },
+    {
+     "word": "sky",
+     "page": 3
+    },
+    {
+     "word": "soon",
+     "page": 6
+    },
+    {
+     "word": "start",
+     "page": 7
+    },
+    {
+     "word": "strong",
+     "page": 1
+    },
+    {
+     "word": "sudden",
+     "page": 3
+    },
+    {
+     "word": "sun",
+     "page": 6
+    },
+    {
+     "word": "that",
+     "page": 5
+    },
+    {
+     "word": "then",
+     "page": 3
+    },
+    {
+     "word": "there",
+     "page": 1
+    },
+    {
+     "word": "they",
+     "page": 4
+    },
+    {
+     "word": "thunder",
+     "page": 3
+    },
+    {
+     "word": "time",
+     "page": 4
+    },
+    {
+     "word": "to",
+     "page": 3
+    },
+    {
+     "word": "up",
+     "page": 3
+    },
+    {
+     "word": "water",
+     "page": 5
+    },
+    {
+     "word": "who",
+     "page": 7
+    },
+    {
+     "word": "whoosh",
+     "page": 2
+    },
+    {
+     "word": "why",
+     "page": 7
+    },
+    {
+     "word": "will",
+     "page": 7
+    },
+    {
+     "word": "with",
+     "page": 2
+    },
+    {
+     "word": "wonder",
+     "page": 4
+    },
+    {
+     "word": "zoo",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+   "title": "26 Letter Sign Language Alphabet",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 26,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is the handshape for letter A."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This is the handshape for letter B."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "This is the handshape for letter C."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "This is the handshape for letter D."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "This is the handshape for letter E."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "This is the handshape for letter F."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "This is the handshape for letter G."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "This is the handshape for letter H."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "This is the handshape for letter I."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "This is the handshape for letter J."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "This is the handshape for letter K."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "This is the handshape for letter L."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "This is the handshape for letter M."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "This is the handshape for letter N."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "This is the handshape for letter O."
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "This is the handshape for letter P."
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "This is the handshape for letter Q."
+    },
+    {
+     "illustration": 17,
+     "page": 18,
+     "text": "This is the handshape for letter R."
+    },
+    {
+     "illustration": 18,
+     "page": 19,
+     "text": "This is the handshape for letter S."
+    },
+    {
+     "illustration": 19,
+     "page": 20,
+     "text": "This is the handshape for letter T."
+    },
+    {
+     "illustration": 20,
+     "page": 21,
+     "text": "This is the handshape for letter U."
+    },
+    {
+     "illustration": 21,
+     "page": 22,
+     "text": "This is the handshape for letter V."
+    },
+    {
+     "illustration": 22,
+     "page": 23,
+     "text": "This is the handshape for letter W."
+    },
+    {
+     "illustration": 23,
+     "page": 24,
+     "text": "This is the handshape for letter X."
+    },
+    {
+     "illustration": 24,
+     "page": 25,
+     "text": "This is the handshape for letter Y."
+    },
+    {
+     "illustration": 25,
+     "page": 26,
+     "text": "This is the handshape for letter Z."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "d",
+    "for",
+    "i",
+    "is",
+    "letter",
+    "m",
+    "the",
+    "this"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "for",
+    "i",
+    "letter",
+    "the",
+    "this"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "for",
+     "page": 1
+    },
+    {
+     "word": "letter",
+     "page": 1
+    },
+    {
+     "word": "this",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+   "title": "26 Letter Alphabet",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 26,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "A a A is for arm, apple, and ant. Ants are tiny and strong insects. An ant can carry something that is much heavier than itself."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "B b B is for banana, ball, and bird. Birds have wings and beaks, and lay eggs. Some birds are beautiful, some birds are boring!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "C c C is for car, cut, and cat. Cats are clean and quiet animals. They catch rats and other pests."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "D d D is for door, drum, and duck. Ducks waddle and ducks quack. They have webbed feet and a beak."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "E e E is for elephant, eagle, and egg. Eggs can be found in nests, and kitchens. Eggs are nutritious and good to eat."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "F f F is for fan, food, and fish. Fishes only live in water. Their fins help them to swim and their gills help them to breathe."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "G g G is for gate, girl, and goat. Goats eat grass and hay. They have large stomachs that are made of four parts."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "H h H is for house, horse, and honey. Bees make honey from flowers. We use honey in food, and in medicine."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I i I is for ink, ice, and island. An island is a piece of land with water all around it, in a lake, river or sea."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "J j J is for jump, jug, and juice. We get juice from fruits and vegetables. Juice tastes sweet, sour, bitter or bland."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "K k K is for kettle, kite, and knee. The thigh bone and the lower leg bones join together at the knee."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "L l L is for lorry, lion, and lemon. Lemons are from the citrus family of fruit. You can make lemonade with lemons."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "M m M is for money, mango, and monkey. Monkeys live in trees and on the ground."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "N n N is for nest, nose, and night. Night is the time of darkness from sunset to sunrise."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "O o O is for oven, oval, and orange. Orange is the name of a colour, and it is a nutritious fruit."
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "P p P is for pet, pan, and peanut. Peanuts are packed with protein and healthy fat."
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "Q q Q is for quail, queen, and quack. In English, the letter 'q' is always with her friend, the letter 'u'."
+    },
+    {
+     "illustration": 17,
+     "page": 18,
+     "text": "R r R is for rat, road, and rabbit. A rabbit's teeth grow all the time, but wear down as it chews food."
+    },
+    {
+     "illustration": 18,
+     "page": 19,
+     "text": "S s S is for sand, see, and scorpion. All scorpions have a sting with poison in it. Some scorpions have a deadly sting."
+    },
+    {
+     "illustration": 19,
+     "page": 20,
+     "text": "T t T is for top, toy, and tea. Tea is an important crop in Africa. Kenya grows the most tea."
+    },
+    {
+     "illustration": 20,
+     "page": 21,
+     "text": "U u U is for unicorn, uniform, and umbrella. Have you ever seen a unicorn wearing a uniform, with an umbrella?"
+    },
+    {
+     "illustration": 21,
+     "page": 22,
+     "text": "V v V is for violin, van, and violet. Violet is one of the colours of the rainbow."
+    },
+    {
+     "illustration": 22,
+     "page": 23,
+     "text": "W w W is for wax, wind, and water. Water has three forms. Liquid in a river. Solid in a block of ice. A gas in a cloud."
+    },
+    {
+     "illustration": 23,
+     "page": 24,
+     "text": "X x Words that begin with x are rare. X is for ox, axe, and x-ray. An x-ray is a picture of parts inside our bodies."
+    },
+    {
+     "illustration": 24,
+     "page": 25,
+     "text": "Y y Y is for yam, yellow, and YOU! You are a star for reading this far."
+    },
+    {
+     "illustration": 25,
+     "page": 26,
+     "text": "Z z Z is for zoo, zebra and zip or zippers. Zips come in many colours and sizes. Does your uniform have a zip in it?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "always",
+    "an",
+    "and",
+    "animal",
+    "are",
+    "arm",
+    "around",
+    "at",
+    "be",
+    "beautiful",
+    "bird",
+    "boring",
+    "but",
+    "can",
+    "car",
+    "carry",
+    "cat",
+    "catch",
+    "clean",
+    "colour",
+    "come",
+    "cut",
+    "d",
+    "do",
+    "does",
+    "door",
+    "down",
+    "eat",
+    "egg",
+    "english",
+    "ever",
+    "family",
+    "far",
+    "feet",
+    "fish",
+    "food",
+    "for",
+    "four",
+    "friend",
+    "from",
+    "get",
+    "girl",
+    "good",
+    "has",
+    "have",
+    "healthy",
+    "help",
+    "horse",
+    "house",
+    "i",
+    "ice",
+    "important",
+    "in",
+    "inside",
+    "is",
+    "it",
+    "itself",
+    "join",
+    "kitchen",
+    "land",
+    "large",
+    "leg",
+    "letter",
+    "live",
+    "lower",
+    "m",
+    "make",
+    "many",
+    "money",
+    "most",
+    "much",
+    "name",
+    "night",
+    "of",
+    "on",
+    "one",
+    "only",
+    "or",
+    "orange",
+    "other",
+    "part",
+    "picture",
+    "quiet",
+    "reading",
+    "river",
+    "sea",
+    "see",
+    "seen",
+    "size",
+    "some",
+    "something",
+    "star",
+    "strong",
+    "swim",
+    "tea",
+    "than",
+    "that",
+    "the",
+    "they",
+    "this",
+    "three",
+    "time",
+    "to",
+    "together",
+    "top",
+    "tree",
+    "use",
+    "water",
+    "we",
+    "wear",
+    "with",
+    "word",
+    "yellow",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "always",
+    "an",
+    "and",
+    "animals",
+    "ant",
+    "ants",
+    "apple",
+    "arm",
+    "around",
+    "as",
+    "at",
+    "ball",
+    "banana",
+    "be",
+    "beak",
+    "beaks",
+    "beautiful",
+    "bees",
+    "begin",
+    "bird",
+    "birds",
+    "block",
+    "bodies",
+    "bone",
+    "bones",
+    "breathe",
+    "but",
+    "can",
+    "car",
+    "carry",
+    "cat",
+    "catch",
+    "cats",
+    "chews",
+    "clean",
+    "cloud",
+    "colour",
+    "colours",
+    "come",
+    "crop",
+    "cut",
+    "darkness",
+    "does",
+    "door",
+    "down",
+    "drum",
+    "duck",
+    "ducks",
+    "eat",
+    "egg",
+    "eggs",
+    "elephant",
+    "ever",
+    "family",
+    "fan",
+    "far",
+    "fat",
+    "fish",
+    "fishes",
+    "flowers",
+    "food",
+    "for",
+    "forms",
+    "four",
+    "friend",
+    "from",
+    "fruit",
+    "fruits",
+    "gas",
+    "gate",
+    "get",
+    "girl",
+    "goat",
+    "goats",
+    "good",
+    "grass",
+    "ground",
+    "grow",
+    "grows",
+    "have",
+    "healthy",
+    "help",
+    "horse",
+    "house",
+    "i",
+    "ice",
+    "important",
+    "in",
+    "insects",
+    "inside",
+    "island",
+    "it",
+    "itself",
+    "join",
+    "juice",
+    "jump",
+    "kitchens",
+    "kite",
+    "lake",
+    "land",
+    "large",
+    "lay",
+    "leg",
+    "letter",
+    "lion",
+    "liquid",
+    "live",
+    "lower",
+    "make",
+    "mango",
+    "many",
+    "medicine",
+    "money",
+    "monkey",
+    "monkeys",
+    "most",
+    "much",
+    "name",
+    "nest",
+    "nests",
+    "night",
+    "nose",
+    "of",
+    "on",
+    "one",
+    "only",
+    "or",
+    "orange",
+    "other",
+    "pan",
+    "parts",
+    "pet",
+    "picture",
+    "piece",
+    "queen",
+    "quiet",
+    "rabbit",
+    "rainbow",
+    "rare",
+    "rat",
+    "rats",
+    "river",
+    "road",
+    "sand",
+    "sea",
+    "see",
+    "sizes",
+    "some",
+    "something",
+    "star",
+    "stomachs",
+    "strong",
+    "sunrise",
+    "sweet",
+    "swim",
+    "tastes",
+    "tea",
+    "than",
+    "that",
+    "the",
+    "they",
+    "this",
+    "three",
+    "time",
+    "tiny",
+    "to",
+    "together",
+    "top",
+    "toy",
+    "trees",
+    "umbrella",
+    "use",
+    "van",
+    "vegetables",
+    "violin",
+    "water",
+    "we",
+    "wear",
+    "wind",
+    "wings",
+    "with",
+    "words",
+    "yellow",
+    "you",
+    "zoo"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 9
+    },
+    {
+     "word": "always",
+     "page": 17
+    },
+    {
+     "word": "an",
+     "page": 1
+    },
+    {
+     "word": "animals",
+     "page": 3
+    },
+    {
+     "word": "ants",
+     "page": 1
+    },
+    {
+     "word": "apple",
+     "page": 1
+    },
+    {
+     "word": "arm",
+     "page": 1
+    },
+    {
+     "word": "around",
+     "page": 9
+    },
+    {
+     "word": "as",
+     "page": 18
+    },
+    {
+     "word": "at",
+     "page": 11
+    },
+    {
+     "word": "ball",
+     "page": 2
+    },
+    {
+     "word": "banana",
+     "page": 2
+    },
+    {
+     "word": "be",
+     "page": 5
+    },
+    {
+     "word": "beak",
+     "page": 2
+    },
+    {
+     "word": "beaks",
+     "page": 2
+    },
+    {
+     "word": "beautiful",
+     "page": 2
+    },
+    {
+     "word": "bees",
+     "page": 8
+    },
+    {
+     "word": "begin",
+     "page": 24
+    },
+    {
+     "word": "birds",
+     "page": 2
+    },
+    {
+     "word": "block",
+     "page": 23
+    },
+    {
+     "word": "bodies",
+     "page": 24
+    },
+    {
+     "word": "bone",
+     "page": 11
+    },
+    {
+     "word": "bones",
+     "page": 11
+    },
+    {
+     "word": "breathe",
+     "page": 6
+    },
+    {
+     "word": "but",
+     "page": 18
+    },
+    {
+     "word": "car",
+     "page": 3
+    },
+    {
+     "word": "carry",
+     "page": 1
+    },
+    {
+     "word": "catch",
+     "page": 3
+    },
+    {
+     "word": "cats",
+     "page": 3
+    },
+    {
+     "word": "chews",
+     "page": 18
+    },
+    {
+     "word": "clean",
+     "page": 3
+    },
+    {
+     "word": "cloud",
+     "page": 23
+    },
+    {
+     "word": "colour",
+     "page": 15
+    },
+    {
+     "word": "colours",
+     "page": 22
+    },
+    {
+     "word": "come",
+     "page": 26
+    },
+    {
+     "word": "crop",
+     "page": 20
+    },
+    {
+     "word": "cut",
+     "page": 3
+    },
+    {
+     "word": "darkness",
+     "page": 14
+    },
+    {
+     "word": "does",
+     "page": 26
+    },
+    {
+     "word": "door",
+     "page": 4
+    },
+    {
+     "word": "down",
+     "page": 18
+    },
+    {
+     "word": "drum",
+     "page": 4
+    },
+    {
+     "word": "ducks",
+     "page": 4
+    },
+    {
+     "word": "eat",
+     "page": 5
+    },
+    {
+     "word": "egg",
+     "page": 2
+    },
+    {
+     "word": "eggs",
+     "page": 2
+    },
+    {
+     "word": "ever",
+     "page": 21
+    },
+    {
+     "word": "family",
+     "page": 12
+    },
+    {
+     "word": "fan",
+     "page": 6
+    },
+    {
+     "word": "far",
+     "page": 25
+    },
+    {
+     "word": "fat",
+     "page": 16
+    },
+    {
+     "word": "fishes",
+     "page": 6
+    },
+    {
+     "word": "flowers",
+     "page": 8
+    },
+    {
+     "word": "food",
+     "page": 6
+    },
+    {
+     "word": "for",
+     "page": 1
+    },
+    {
+     "word": "forms",
+     "page": 23
+    },
+    {
+     "word": "friend",
+     "page": 17
+    },
+    {
+     "word": "from",
+     "page": 8
+    },
+    {
+     "word": "fruit",
+     "page": 10
+    },
+    {
+     "word": "fruits",
+     "page": 10
+    },
+    {
+     "word": "gas",
+     "page": 23
+    },
+    {
+     "word": "gate",
+     "page": 7
+    },
+    {
+     "word": "get",
+     "page": 10
+    },
+    {
+     "word": "girl",
+     "page": 7
+    },
+    {
+     "word": "goats",
+     "page": 7
+    },
+    {
+     "word": "good",
+     "page": 5
+    },
+    {
+     "word": "grass",
+     "page": 7
+    },
+    {
+     "word": "ground",
+     "page": 13
+    },
+    {
+     "word": "grow",
+     "page": 18
+    },
+    {
+     "word": "grows",
+     "page": 20
+    },
+    {
+     "word": "have",
+     "page": 2
+    },
+    {
+     "word": "healthy",
+     "page": 16
+    },
+    {
+     "word": "help",
+     "page": 6
+    },
+    {
+     "word": "house",
+     "page": 8
+    },
+    {
+     "word": "ice",
+     "page": 9
+    },
+    {
+     "word": "important",
+     "page": 20
+    },
+    {
+     "word": "in",
+     "page": 5
+    },
+    {
+     "word": "insects",
+     "page": 1
+    },
+    {
+     "word": "inside",
+     "page": 24
+    },
+    {
+     "word": "island",
+     "page": 9
+    },
+    {
+     "word": "itself",
+     "page": 1
+    },
+    {
+     "word": "join",
+     "page": 11
+    },
+    {
+     "word": "juice",
+     "page": 10
+    },
+    {
+     "word": "jump",
+     "page": 10
+    },
+    {
+     "word": "kitchens",
+     "page": 5
+    },
+    {
+     "word": "kite",
+     "page": 11
+    },
+    {
+     "word": "lake",
+     "page": 9
+    },
+    {
+     "word": "land",
+     "page": 9
+    },
+    {
+     "word": "large",
+     "page": 7
+    },
+    {
+     "word": "lay",
+     "page": 2
+    },
+    {
+     "word": "leg",
+     "page": 11
+    },
+    {
+     "word": "letter",
+     "page": 17
+    },
+    {
+     "word": "liquid",
+     "page": 23
+    },
+    {
+     "word": "live",
+     "page": 6
+    },
+    {
+     "word": "lower",
+     "page": 11
+    },
+    {
+     "word": "make",
+     "page": 8
+    },
+    {
+     "word": "mango",
+     "page": 13
+    },
+    {
+     "word": "medicine",
+     "page": 8
+    },
+    {
+     "word": "money",
+     "page": 13
+    },
+    {
+     "word": "monkeys",
+     "page": 13
+    },
+    {
+     "word": "most",
+     "page": 20
+    },
+    {
+     "word": "much",
+     "page": 1
+    },
+    {
+     "word": "name",
+     "page": 15
+    },
+    {
+     "word": "nest",
+     "page": 5
+    },
+    {
+     "word": "nests",
+     "page": 5
+    },
+    {
+     "word": "night",
+     "page": 14
+    },
+    {
+     "word": "nose",
+     "page": 14
+    },
+    {
+     "word": "of",
+     "page": 7
+    },
+    {
+     "word": "on",
+     "page": 13
+    },
+    {
+     "word": "only",
+     "page": 6
+    },
+    {
+     "word": "other",
+     "page": 3
+    },
+    {
+     "word": "pan",
+     "page": 16
+    },
+    {
+     "word": "parts",
+     "page": 7
+    },
+    {
+     "word": "pet",
+     "page": 16
+    },
+    {
+     "word": "picture",
+     "page": 24
+    },
+    {
+     "word": "piece",
+     "page": 9
+    },
+    {
+     "word": "queen",
+     "page": 17
+    },
+    {
+     "word": "quiet",
+     "page": 3
+    },
+    {
+     "word": "rainbow",
+     "page": 22
+    },
+    {
+     "word": "rare",
+     "page": 24
+    },
+    {
+     "word": "rat",
+     "page": 3
+    },
+    {
+     "word": "rats",
+     "page": 3
+    },
+    {
+     "word": "river",
+     "page": 9
+    },
+    {
+     "word": "road",
+     "page": 18
+    },
+    {
+     "word": "sand",
+     "page": 19
+    },
+    {
+     "word": "sea",
+     "page": 9
+    },
+    {
+     "word": "sizes",
+     "page": 26
+    },
+    {
+     "word": "some",
+     "page": 2
+    },
+    {
+     "word": "something",
+     "page": 1
+    },
+    {
+     "word": "star",
+     "page": 25
+    },
+    {
+     "word": "stomachs",
+     "page": 7
+    },
+    {
+     "word": "strong",
+     "page": 1
+    },
+    {
+     "word": "sunrise",
+     "page": 14
+    },
+    {
+     "word": "sweet",
+     "page": 10
+    },
+    {
+     "word": "swim",
+     "page": 6
+    },
+    {
+     "word": "tastes",
+     "page": 10
+    },
+    {
+     "word": "tea",
+     "page": 20
+    },
+    {
+     "word": "than",
+     "page": 1
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "they",
+     "page": 3
+    },
+    {
+     "word": "this",
+     "page": 25
+    },
+    {
+     "word": "time",
+     "page": 14
+    },
+    {
+     "word": "tiny",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 5
+    },
+    {
+     "word": "together",
+     "page": 11
+    },
+    {
+     "word": "top",
+     "page": 20
+    },
+    {
+     "word": "toy",
+     "page": 20
+    },
+    {
+     "word": "trees",
+     "page": 13
+    },
+    {
+     "word": "umbrella",
+     "page": 21
+    },
+    {
+     "word": "use",
+     "page": 8
+    },
+    {
+     "word": "van",
+     "page": 22
+    },
+    {
+     "word": "vegetables",
+     "page": 10
+    },
+    {
+     "word": "violin",
+     "page": 22
+    },
+    {
+     "word": "water",
+     "page": 6
+    },
+    {
+     "word": "we",
+     "page": 8
+    },
+    {
+     "word": "wear",
+     "page": 18
+    },
+    {
+     "word": "wind",
+     "page": 23
+    },
+    {
+     "word": "wings",
+     "page": 2
+    },
+    {
+     "word": "with",
+     "page": 9
+    },
+    {
+     "word": "words",
+     "page": 24
+    },
+    {
+     "word": "zoo",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "bookId": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+   "title": "How to Catch the Wind",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Air is always around us. Moving air is called wind. When wind blows, it carries energy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The wind’s energy can lift kites into the sky."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "When something resists the wind’s movement, its energy can build up..."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "before releasing in a violent burst."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "But we can also capture the wind’s energy and change it into energy that we can use."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Turbines help us transform wind energy into electrical energy. The energy of moving air makes the blades of a wind turbine spin."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "And the spinning blades change wind energy into electricity."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "We can use this electricity long after the wind stops blowing."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "after",
+    "also",
+    "always",
+    "and",
+    "around",
+    "before",
+    "but",
+    "can",
+    "help",
+    "i",
+    "in",
+    "into",
+    "is",
+    "it",
+    "long",
+    "make",
+    "moving",
+    "of",
+    "something",
+    "stop",
+    "that",
+    "the",
+    "this",
+    "up",
+    "use",
+    "we",
+    "when"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "after",
+    "air",
+    "also",
+    "always",
+    "and",
+    "around",
+    "before",
+    "blows",
+    "build",
+    "burst",
+    "but",
+    "can",
+    "carries",
+    "change",
+    "energy",
+    "help",
+    "in",
+    "into",
+    "it",
+    "kites",
+    "lift",
+    "long",
+    "makes",
+    "of",
+    "sky",
+    "something",
+    "spin",
+    "stops",
+    "that",
+    "the",
+    "this",
+    "up",
+    "use",
+    "we",
+    "when",
+    "wind"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "after",
+     "page": 8
+    },
+    {
+     "word": "air",
+     "page": 1
+    },
+    {
+     "word": "also",
+     "page": 5
+    },
+    {
+     "word": "always",
+     "page": 1
+    },
+    {
+     "word": "around",
+     "page": 1
+    },
+    {
+     "word": "before",
+     "page": 4
+    },
+    {
+     "word": "blows",
+     "page": 1
+    },
+    {
+     "word": "build",
+     "page": 3
+    },
+    {
+     "word": "burst",
+     "page": 4
+    },
+    {
+     "word": "but",
+     "page": 5
+    },
+    {
+     "word": "carries",
+     "page": 1
+    },
+    {
+     "word": "change",
+     "page": 5
+    },
+    {
+     "word": "energy",
+     "page": 1
+    },
+    {
+     "word": "help",
+     "page": 6
+    },
+    {
+     "word": "in",
+     "page": 4
+    },
+    {
+     "word": "into",
+     "page": 2
+    },
+    {
+     "word": "kites",
+     "page": 2
+    },
+    {
+     "word": "lift",
+     "page": 2
+    },
+    {
+     "word": "makes",
+     "page": 6
+    },
+    {
+     "word": "of",
+     "page": 6
+    },
+    {
+     "word": "sky",
+     "page": 2
+    },
+    {
+     "word": "something",
+     "page": 3
+    },
+    {
+     "word": "spin",
+     "page": 6
+    },
+    {
+     "word": "stops",
+     "page": 8
+    },
+    {
+     "word": "that",
+     "page": 5
+    },
+    {
+     "word": "this",
+     "page": 8
+    },
+    {
+     "word": "up",
+     "page": 3
+    },
+    {
+     "word": "use",
+     "page": 5
+    },
+    {
+     "word": "we",
+     "page": 5
+    },
+    {
+     "word": "when",
+     "page": 1
+    },
+    {
+     "word": "wind",
+     "page": 1
+    }
+   ]
+  }
+ ]
+}
