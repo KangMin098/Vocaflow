@@ -1,6 +1,6 @@
 -- supabase/migrations/20261205270000_funnel_events_segment_events.sql
 --
--- 승인 대기 — 적용하지 않았다. SQL 을 보고 사용자가 대화에서 승인한 뒤 apply_migration 으로 적용한다.
+-- ⛔ 적용 금지 — 20261216120000_funnel_events_allow_registry_gap.sql 이 대체(2026-12-16 적용). 이 원문은 12-05 기준이라 이후 허용값(kids_* 등)을 지운다.
 --
 -- 무엇: funnel_events_event_check 를 다시 만들어 events.ts EVENT_REGISTRY(112종) 중
 --       DB 허용 목록에 없던 18종을 더한다. 기존 허용값 130종은 정의문 그대로 보존한다
