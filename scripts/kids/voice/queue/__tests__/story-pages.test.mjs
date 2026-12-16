@@ -3,7 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 
 import { toWav } from '../../gemini-tts.mjs'
-import { readWav, readyStoryPages, storyPageRecords } from '../run.mjs'
+import { readWav, readyStoryPages, storyPageRecords, wavSeconds } from '../run.mjs'
 import { selectPages } from '../publish.mjs'
 
 const cfg = { page_gap_seconds: 0.35, model: 'm' }
@@ -44,4 +44,13 @@ test('이야기 쪽 장부: 문장·시각·요청이 같은 길이 · publish -
   assert.deepEqual(skipped, [])
   assert.equal(pages.length, 1)
   assert.equal(pages[0].sentence_starts.length, 3)
+})
+
+test('쪽 seconds = 쓴 WAV 실제 길이(쪽 사이 무음·끝 무음을 toWav 가 깎아도 어긋나지 않음)', () => {
+  // 소리 뒤에 긴 무음이 붙은 조각 — 이어 붙인 뒤 toWav 가 끝 무음을 깎는다
+  const withTail = () => { const n = 2400, z = 24000; const pcm = Buffer.alloc((n + z) * 2); for (let i = 0; i < n; i++) pcm.writeInt16LE(i % 2 ? 8000 : -8000, i * 2); const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVE', 8); h.write('fmt ', 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(24000, 24); h.writeUInt32LE(48000, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40); return Buffer.concat([h, pcm]) }
+  const [{ record, wav }] = storyPageRecords(q, ledger, { id: 'r2', book_id: 'b1', segments: q.items[1].segments }, cfg, withTail)
+  assert.equal(record.seconds, Math.round(wavSeconds(wav) * 100) / 100)
+  assert.equal(wavSeconds(wav), (wav.length - 44) / 48000)
+  assert.ok(record.seconds < 3 * 1.1 + 0.7) // 이어 붙인 길이(무음 포함 ≈3.9초)보다 짧다
 })

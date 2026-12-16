@@ -200,6 +200,18 @@ export function readWav(buf) {
   throw new Error('wav_data_missing')
 }
 
+/** WAV 바이트에서 실제 길이(초) — data 크기 / byte rate. 쓴 파일과 장부 seconds 가 어긋나지 않게(toWav 가 앞뒤 무음을 깎는다). */
+export function wavSeconds(buf) {
+  let at = 12, byteRate = 0
+  while (at + 8 <= buf.length) {
+    const id = buf.toString('ascii', at, at + 4), size = buf.readUInt32LE(at + 4)
+    if (id === 'fmt ') byteRate = buf.readUInt32LE(at + 16)
+    if (id === 'data') { if (!byteRate) break; return size / byteRate }
+    at += 8 + size + (size % 2)
+  }
+  throw new Error('wav_data_missing')
+}
+
 /** 낭독 쪽 소리(순수에 가깝게 — 읽기만 주입). set 은 item.set(없으면 story). 반환 [{ key, record, wav }]. */
 export function storyPageRecords(q, ledger, item, cfg, read) {
   const set = item.set ?? 'story'
@@ -210,7 +222,7 @@ export function storyPageRecords(q, ledger, item, cfg, read) {
     const joined = joinPage(pieces, rate, cfg.page_gap_seconds)
     const { wav } = toWav(floatToPcm(joined.samples), rate)
     const out = `/kids/media/narr/${item.book_id}/page-${String(page).padStart(2, '0')}-${set}.wav`
-    const record = { out, sha256: sha(wav), seconds: Math.round(joined.seconds * 100) / 100, sentences: clips.map((c) => c.sentence), starts: joined.starts, requests: clips.map((c) => c.request), request: item.id, model: cfg.model, style: clips[0].style }
+    const record = { out, sha256: sha(wav), seconds: Math.round(wavSeconds(wav) * 100) / 100, sentences: clips.map((c) => c.sentence), starts: joined.starts, requests: clips.map((c) => c.request), request: item.id, model: cfg.model, style: clips[0].style }
     return { key: `${item.book_id}/${set}/${page}`, record, wav }
   })
 }
