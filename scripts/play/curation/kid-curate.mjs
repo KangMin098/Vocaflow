@@ -34,6 +34,18 @@ function loadEnv() {
   }
 }
 
+/** 그림 순서대로 alt 쪽 글. */
+export function altPages(illustrations) {
+  return [...(illustrations ?? [])].sort((x, y) => (x.idx ?? 0) - (y.idx ?? 0)).map((i) => (typeof i.alt === 'string' ? i.alt : ''))
+}
+
+/** 판정용 쪽 글 — alt 에 글이 있으면 alt, 없고 저장 본문이 있으면 본문 문단(빈 줄 기준). 둘 다 없으면 빈 alt 그대로(글 없는 책). */
+export function bookPages(illustrations, chapterTexts) {
+  const alt = altPages(illustrations)
+  if (alt.some((t) => t.trim()) || !chapterTexts?.length) return alt
+  return chapterTexts.flatMap((t) => String(t).split(/\n\s*\n/)).map((t) => t.trim()).filter(Boolean)
+}
+
 async function exportBatch() {
   loadEnv()
   const { createClient } = await import('@supabase/supabase-js')
@@ -74,9 +86,22 @@ async function exportBatch() {
     kidCore.push(...data.map((r) => String(r.word)))
     if (data.length < 1000) break
   }
+  // 옛 정적 GDL EPUB 처럼 그림 alt 가 비어 있는데 본문 낱말이 있는 책은 저장 본문(library_chapters_master → content_chunks)을 읽는다.
+  const bodies = new Map()
+  for (const b of todo.filter((x) => (x.word_count ?? 0) > 0 && !altPages(x.illustrations).some((t) => t.trim()))) {
+    const { data: ch, error: e1 } = await db.from('library_chapters_master').select('content_hash').eq('library_book_id', b.id).order('chapter_idx')
+    if (e1) throw new Error(e1.message)
+    const texts = []
+    for (const c of ch) {
+      const { data: cc, error: e2 } = await db.from('content_chunks').select('content').eq('hash', c.content_hash).single()
+      if (e2) throw new Error(e2.message)
+      texts.push(cc.content)
+    }
+    bodies.set(b.id, texts)
+  }
   const now = new Date().toISOString()
   const rows = todo.map((b) => {
-    const pages = [...b.illustrations].sort((x, y) => (x.idx ?? 0) - (y.idx ?? 0)).map((i) => (typeof i.alt === 'string' ? i.alt : ''))
+    const pages = bookPages(b.illustrations, bodies.get(b.id))
     const c = cat.get(b.id) ?? null
     const cm = c?.curation_meta ?? {}
     const swRaw = b.curation_metadata?.storyweaver?.level ?? cm.storyweaver?.level ?? null
@@ -181,7 +206,9 @@ async function applyBatch() {
   console.log(JSON.stringify(tally))
 }
 
-if (mode === 'export') await exportBatch()
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))
+if (!isMain) { /* 모듈로 불러올 때(테스트)는 실행하지 않는다 */ }
+else if (mode === 'export') await exportBatch()
 else if (mode === 'apply') await applyBatch()
 else if (mode === 'sql') buildSql()
 else { console.error('mode: export | sql'); process.exit(2) }
