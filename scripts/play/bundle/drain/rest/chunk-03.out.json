@@ -1,0 +1,555 @@
+{
+ "items": [
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "opening": {
+    "illustration": 0,
+    "word": "aunt"
+   },
+   "words": [
+    "aunt",
+    "fish",
+    "sell",
+    "book"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "이모가 물고기를 3마리 파는 장면은 어디일까요?",
+     "choices": [
+      5,
+      2,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "이모가 물고기를 8마리 파는 장면은 어디일까요?",
+     "choices": [
+      7,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림을 1마리부터 10마리까지 물고기 수가 늘어나는 차례로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 집에서 물건 1개부터 5개까지 함께 세어 보세요.",
+   "talk_card": {
+    "question_ko": "이모는 무엇을 파나요?",
+    "answer_en": "I see a fish."
+   },
+   "taught": [
+    "aunt",
+    "sells"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "opening": {
+    "illustration": 0,
+    "word": "hat"
+   },
+   "words": [
+    "hat",
+    "window",
+    "wall",
+    "laugh",
+    "help"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "모자가 코뿔소 머리 위에 떨어진 장면은 어디일까요?",
+     "choices": [
+      3,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "모자가 창문을 날아 통과한 장면은 어디일까요?",
+     "choices": [
+      2,
+      8,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "두들의 모자 던지기를 따라 하며 \"One, two, three!\" 하고 함께 세어 보세요."
+   },
+   "home_mission_ko": "종이 모자나 공을 바구니에 던져 넣으며 하나, 둘, 셋 세어 보세요.",
+   "talk_card": {
+    "question_ko": "두들은 무엇을 던졌나요?",
+    "answer_en": "I see a hat."
+   },
+   "taught": [
+    "hat",
+    "window",
+    "throw",
+    "rhino",
+    "shelf",
+    "laugh",
+    "hold",
+    "classroom"
+   ],
+   "names": [
+    "Dudu",
+    "Dumisani",
+    "Lethabo"
+   ]
+  },
+  {
+   "bookId": "fe881492-7c15-4aaa-8670-4f6d3d79952d",
+   "opening": {
+    "illustration": 0,
+    "word": "eye"
+   },
+   "words": [
+    "eye",
+    "hair",
+    "mouth"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "입이 나오는 쪽은 어디일까요?",
+     "choices": [
+      0,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "머리카락이 나오는 쪽은 어디일까요?",
+     "choices": [
+      9,
+      3,
+      0
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "얼굴 그림에서 눈, 입, 머리카락을 하나씩 찾아 짚어 보게 해 주세요."
+   },
+   "home_mission_ko": "거울을 보며 눈, 코, 입을 하나씩 손가락으로 가리켜 보세요.",
+   "talk_card": {
+    "question_ko": "얼굴에서 무엇이 보이나요?",
+    "answer_en": "I see an eye."
+   },
+   "taught": [
+    "eyes",
+    "ears",
+    "mouth",
+    "nose",
+    "hair",
+    "tongue",
+    "cheeks"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "opening": {
+    "illustration": 1,
+    "word": "why"
+   },
+   "words": [
+    "look",
+    "behind",
+    "save",
+    "thank",
+    "why"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "말벌이 독수리를 쏘는 장면은 어디일까요?",
+     "choices": [
+      9,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "뱀이 개구리에게 \"이제 잡았다\"고 말하는 장면은 어디일까요?",
+     "choices": [
+      0,
+      2,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "동물들이 서로 잡고 놓아주는 차례를 그림으로 이어 보게 해 주세요."
+   },
+   "home_mission_ko": "\"왜?\" 하고 물어보고 싶은 것을 하나 찾아 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "뒤를 보라고 말할 때 뭐라고 할까요?",
+    "answer_en": "Look behind you."
+   },
+   "taught": [
+    "behind",
+    "look",
+    "save",
+    "thought",
+    "thank",
+    "splash",
+    "neck",
+    "hard"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+   "opening": {
+    "illustration": 0,
+    "word": "dog"
+   },
+   "words": [
+    "dog",
+    "old",
+    "run",
+    "sleep",
+    "love"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "늙은 개가 빠르게 달리는 장면은 어디일까요?",
+     "choices": [
+      0,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "비가 오면 차 밑에서 자는 장면은 어디일까요?",
+     "choices": [
+      8,
+      6,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "할아버지와 개가 울타리를 따라 걷는 하루의 순서를 따라 말해 보세요."
+   },
+   "home_mission_ko": "오늘 만난 동물이나 인형에게 좋아한다고 말해 보세요.",
+   "talk_card": {
+    "question_ko": "이 책에는 어떤 개가 나오나요?",
+    "answer_en": "I see an old dog."
+   },
+   "taught": [
+    "old",
+    "ears",
+    "eyes",
+    "legs",
+    "fast",
+    "runs",
+    "sleeps",
+    "loves"
+   ],
+   "names": [
+    "Jock",
+    "Tatomkhulu"
+   ]
+  },
+  {
+   "bookId": "7599d2a0-2404-4cad-8826-da6ee0288391",
+   "opening": {
+    "illustration": 0,
+    "word": "red"
+   },
+   "words": [
+    "rain",
+    "red",
+    "soon",
+    "think",
+    "wear"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "천둥소리가 나는 장면은 어디일까요?",
+     "choices": [
+      6,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "마침내 비가 내리기 시작한 장면은 어디일까요?",
+     "choices": [
+      7,
+      5,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "월요일부터 토요일까지 하늘이 어떻게 바뀌는지 차례로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "창밖 하늘을 보고 오늘 비가 올지 함께 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "비가 올 것 같을 때 뭐라고 할까요?",
+    "answer_en": "It will rain."
+   },
+   "taught": [
+    "rain",
+    "sky",
+    "clouds",
+    "thunder",
+    "wear",
+    "hot",
+    "sunny",
+    "dark"
+   ],
+   "names": [
+    "Manu",
+    "Ma"
+   ]
+  },
+  {
+   "bookId": "3c9e9117-850c-4218-9c85-11d08aa7fef2",
+   "opening": {
+    "illustration": 0,
+    "word": "friend"
+   },
+   "words": [
+    "friend",
+    "animal",
+    "game",
+    "tired",
+    "win",
+    "eye"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "뱀이 지쳐서 허물만 남은 장면은 어디일까요?",
+     "choices": [
+      4,
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "토끼가 눈을 뜬 채 자는 이유가 나오는 장면은 어디일까요?",
+     "choices": [
+      6,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "토끼와 뱀 그림에서 허물만 남은 곳을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "가족과 눈을 깜빡이지 않고 오래 쳐다보기 놀이를 해 보세요.",
+   "talk_card": {
+    "question_ko": "토끼와 뱀은 무엇을 했나요?",
+    "answer_en": "It is a game."
+   },
+   "taught": [
+    "game",
+    "stare",
+    "skin",
+    "eyes",
+    "sleeps",
+    "friends",
+    "hours",
+    "minutes"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "run",
+    "dog",
+    "cat",
+    "cow",
+    "horse",
+    "boy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "토끼가 나무 아래에서 목소리를 듣는 장면은 어디일까요?",
+     "choices": [
+      1,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "말이 함께 달리기 시작한 장면은 어디일까요?",
+     "choices": [
+      7,
+      5,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "소년이 웃으며 말한 장면은 어디일까요?",
+     "choices": [
+      15,
+      14,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "동물들이 차례로 달리기 시작한 순서를 그림으로 이어 보게 해 주세요."
+   },
+   "home_mission_ko": "들은 이야기를 그대로 옮기면 어떻게 변하는지 가족과 전달 놀이를 해 보세요.",
+   "talk_card": {
+    "question_ko": "개가 무엇을 하나요?",
+    "answer_en": "I see a dog run."
+   },
+   "taught": [
+    "run",
+    "voice",
+    "tree",
+    "apple",
+    "animals",
+    "boy",
+    "donkey",
+    "chicken"
+   ],
+   "names": [
+    "Rabbit",
+    "Chicken",
+    "Dog",
+    "Horse",
+    "Donkey",
+    "Cow",
+    "Cat"
+   ]
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "opening": {
+    "illustration": 11,
+    "word": "happy"
+   },
+   "words": [
+    "happy",
+    "know",
+    "learn",
+    "like",
+    "how"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "할아버지가 토마토를 심는 장면은 어디일까요?",
+     "choices": [
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "토토가 옥수수 심는 법을 배우는 장면은 어디일까요?",
+     "choices": [
+      9,
+      1,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "할아버지가 심으면 토토가 따라 심는 순서를 몸짓으로 따라 해 보세요."
+   },
+   "home_mission_ko": "작은 화분에 씨앗을 함께 심고 매일 물을 주며 지켜보세요.",
+   "talk_card": {
+    "question_ko": "토토는 무엇을 배우나요?",
+    "answer_en": "I like to learn."
+   },
+   "taught": [
+    "plant",
+    "grandpa",
+    "learns",
+    "herbs",
+    "tomatoes",
+    "potatoes",
+    "happy",
+    "knows"
+   ],
+   "names": [
+    "Toto"
+   ]
+  },
+  {
+   "bookId": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "eat",
+    "make",
+    "use",
+    "live"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "야자나무 열매를 먹는 장면은 어디일까요?",
+     "choices": [
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "야자나무 잎으로 집 지붕을 이는 장면은 어디일까요?",
+     "choices": [
+      6,
+      4,
+      2
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "야자나무에서 얻는 것들을 그림에서 하나씩 찾아 짚어 보게 해 주세요."
+   },
+   "home_mission_ko": "집에 있는 나무로 만든 물건을 찾아 이름을 말해 보세요.",
+   "talk_card": {
+    "question_ko": "야자나무에서 무엇을 먹나요?",
+    "answer_en": "We eat from the tree."
+   },
+   "taught": [
+    "shade",
+    "fruit",
+    "leaves",
+    "seeds",
+    "dry",
+    "cool",
+    "important",
+    "houses"
+   ],
+   "names": []
+  }
+ ]
+}

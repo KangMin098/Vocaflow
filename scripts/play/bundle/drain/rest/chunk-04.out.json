@@ -1,0 +1,663 @@
+{
+ "items": [
+  {
+   "bookId": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+   "opening": {
+    "illustration": 0,
+    "word": "friend"
+   },
+   "words": [
+    "friend",
+    "play",
+    "shop",
+    "grandmother",
+    "money",
+    "dirty"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "친구들이 축구를 하고 있는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      0,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "할머니의 돈이 없어진 것을 안 장면은 어디일까요?",
+     "choices": [
+      11,
+      8,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "골키퍼가 되어 공을 막는 장면은 어디일까요?",
+     "choices": [
+      9,
+      12,
+      14
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "아이와 번갈아 '먼저 할 일'과 '나중에 놀기'를 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "심부름을 먼저 하고 노는 순서를 아이와 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "심부름 전에 놀았더니 어떻게 됐나요?",
+    "answer_en": "I like to play with a friend."
+   },
+   "taught": [
+    "play",
+    "friend",
+    "shop",
+    "grandmother",
+    "money",
+    "dirty",
+    "ask",
+    "ball"
+   ],
+   "names": [
+    "Chuma"
+   ]
+  },
+  {
+   "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "opening": {
+    "illustration": 6,
+    "word": "food"
+   },
+   "words": [
+    "tree",
+    "food",
+    "paper",
+    "eat",
+    "home",
+    "make"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "나무로 종이를 만드는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      6,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "나무에서 열매를 먹는 장면은 어디일까요?",
+     "choices": [
+      4,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "그늘과 놀이를 위해 나무가 필요한 장면은 어디일까요?",
+     "choices": [
+      9,
+      2,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 나무가 주는 것을 하나씩 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "집 주변 나무를 보고 나무가 주는 것을 하나 말해 보세요.",
+   "talk_card": {
+    "question_ko": "나무는 우리에게 무엇을 줄까요?",
+    "answer_en": "We need a tree."
+   },
+   "taught": [
+    "tree",
+    "food",
+    "paper",
+    "eat",
+    "home",
+    "make",
+    "need",
+    "trunk"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "469c59e5-a452-4d51-ae6f-398794bade2b",
+   "opening": {
+    "illustration": 3,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "water",
+    "friend",
+    "play",
+    "sleep",
+    "stay"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "둘이 밤새 잠을 자는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      4,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "하루 종일 노는 장면은 어디일까요?",
+     "choices": [
+      4,
+      6,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마와 아빠가 할머니와 함께 돌아오는 장면은 어디일까요?",
+     "choices": [
+      7,
+      2,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "이야기 장면을 순서대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "친구 집에서 지낸다면 무엇을 하고 싶은지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "친구 집에서 하루 종일 무엇을 했나요?",
+    "answer_en": "I play all day."
+   },
+   "taught": [
+    "tree",
+    "water",
+    "friend",
+    "play",
+    "sleep",
+    "stay",
+    "night",
+    "help"
+   ],
+   "names": [
+    "Tendai",
+    "Busi"
+   ]
+  },
+  {
+   "bookId": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+   "opening": {
+    "illustration": 3,
+    "word": "cow"
+   },
+   "words": [
+    "cow",
+    "bird",
+    "eat",
+    "food",
+    "strong",
+    "long"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "소가 튼튼한 이로 음식을 가는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      4,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "새는 이가 없다고 말하는 장면은 어디일까요?",
+     "choices": [
+      4,
+      0,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "쥐의 긴 앞니가 나오는 장면은 어디일까요?",
+     "choices": [
+      5,
+      1,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "동물마다 이 모양이 어떻게 다른지 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 먹은 음식을 어떤 이로 씹었는지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "이가 없는 동물은 어떻게 먹을까요?",
+    "answer_en": "A cow can eat food."
+   },
+   "taught": [
+    "strong",
+    "eat",
+    "food",
+    "front",
+    "sharp",
+    "crocodile",
+    "rats",
+    "very"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+   "opening": {
+    "illustration": 0,
+    "word": "cow"
+   },
+   "words": [
+    "cow",
+    "beautiful",
+    "big",
+    "home",
+    "eat",
+    "love"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "뿔이 하나이고 꼬리가 없는 소가 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      2,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "배가 크고 뚱뚱한 소가 나오는 장면은 어디일까요?",
+     "choices": [
+      2,
+      1,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "양치기가 이 소를 가장 사랑하는 장면은 어디일까요?",
+     "choices": [
+      4,
+      5,
+      0
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "소의 특징을 하나씩 따라 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "좋아하는 동물의 특징을 한 가지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "이 소는 어떤 모습인가요?",
+    "answer_en": "I love a big cow."
+   },
+   "taught": [
+    "beautiful",
+    "home",
+    "horn",
+    "tail",
+    "fat",
+    "stomach",
+    "powerful",
+    "loves"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "98c15dac-6d2c-4081-bc58-0072dd474453",
+   "opening": {
+    "illustration": 1,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "dog",
+    "tree",
+    "black",
+    "house",
+    "sad"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이가 나무에 올라가 내려오지 못하는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      4,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "개가 친구가 없어서 슬퍼하는 장면은 어디일까요?",
+     "choices": [
+      7,
+      5,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "게으른 고양이들이 햇볕 아래 누워 있는 장면은 어디일까요?",
+     "choices": [
+      5,
+      6,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 고양이와 개를 각각 몇 마리 찾을 수 있는지 세어 보게 해 주세요."
+   },
+   "home_mission_ko": "우리 집이나 동네 동물을 보고 이름을 붙여 보세요.",
+   "talk_card": {
+    "question_ko": "개는 왜 슬펐을까요?",
+    "answer_en": "I see a cat and a dog."
+   },
+   "taught": [
+    "cats",
+    "lazy",
+    "kitchen",
+    "house",
+    "sad",
+    "happy",
+    "tree",
+    "climbs"
+   ],
+   "names": [
+    "Selemeng",
+    "Lirafi"
+   ]
+  },
+  {
+   "bookId": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+   "opening": {
+    "illustration": 3,
+    "word": "bed"
+   },
+   "words": [
+    "bed",
+    "door",
+    "find",
+    "lost",
+    "under",
+    "behind"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "문 뒤를 살펴보는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "침대 아래를 살펴보는 장면은 어디일까요?",
+     "choices": [
+      3,
+      1,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "상자 안을 찾아보는 장면은 어디일까요?",
+     "choices": [
+      4,
+      2,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 물건이 숨을 만한 곳을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "집에서 물건 하나를 숨기고 어디에 있는지 찾아보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "잃어버린 물건을 어디에서 찾았나요?",
+    "answer_en": "I find it under the bed."
+   },
+   "taught": [
+    "bat",
+    "bed",
+    "door",
+    "behind",
+    "box",
+    "shelf",
+    "find",
+    "under"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+   "opening": {
+    "illustration": 1,
+    "word": "kitchen"
+   },
+   "words": [
+    "tea",
+    "cup",
+    "table",
+    "kitchen",
+    "five",
+    "family"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "부엌에서 찻잔을 세는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      2,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "찬장에서 접시를 꺼내는 장면은 어디일까요?",
+     "choices": [
+      3,
+      4,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "식탁 아래에서 차려진 자리를 발견하는 장면은 어디일까요?",
+     "choices": [
+      10,
+      9,
+      11
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "하나씩 소리 내어 세며 몇 개인지 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "가족이 몇 명인지 세어 보고 컵을 몇 개 놓을지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "가족과 무엇을 마시나요?",
+    "answer_en": "We have tea at the table."
+   },
+   "taught": [
+    "family",
+    "party",
+    "tea",
+    "kitchen",
+    "table",
+    "plate",
+    "sugar",
+    "giggle"
+   ],
+   "names": [
+    "Tlotlego",
+    "Koko",
+    "Tshiamo",
+    "Mama",
+    "Papa"
+   ]
+  },
+  {
+   "bookId": "48fec0bc-6451-4e6e-b8c3-991843cd37ef",
+   "opening": {
+    "illustration": 2,
+    "word": "near"
+   },
+   "words": [
+    "animal",
+    "far",
+    "near",
+    "fell",
+    "try",
+    "meeting"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "창이 가까운 곳에 떨어지는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "임금이 동물들을 모아 회의를 하는 장면은 어디일까요?",
+     "choices": [
+      0,
+      7,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "창을 가장 멀리 던지는 장면은 어디일까요?",
+     "choices": [
+      7,
+      4,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "멀리 던진 순서대로 장면을 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "공을 던져 가까운 곳과 먼 곳을 비교해 보세요.",
+   "talk_card": {
+    "question_ko": "누가 가장 멀리 던졌나요?",
+    "answer_en": "I will try."
+   },
+   "taught": [
+    "animals",
+    "king",
+    "leopard",
+    "throw",
+    "far",
+    "near",
+    "try",
+    "warthog"
+   ],
+   "names": [
+    "Leopard",
+    "Elephant",
+    "Warthog",
+    "Baboon",
+    "Antelope"
+   ]
+  },
+  {
+   "bookId": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+   "opening": {
+    "illustration": 6,
+    "word": "heart"
+   },
+   "words": [
+    "body",
+    "heart",
+    "hear",
+    "listen",
+    "quiet",
+    "faster"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "심장 뛰는 소리를 듣는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      5,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "손목에 손가락을 대고 맥박을 느끼는 장면은 어디일까요?",
+     "choices": [
+      9,
+      8,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "배에서 꼬르륵 소리가 나는 장면은 어디일까요?",
+     "choices": [
+      13,
+      12,
+      15
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "조용히 한 뒤 폴짝 뛰고 소리가 어떻게 달라지는지 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "조용히 앉아 내 몸 소리를 하나 찾아 말해 보세요.",
+   "talk_card": {
+    "question_ko": "뛰고 나면 심장은 어떻게 될까요?",
+    "answer_en": "I can listen to the body."
+   },
+   "taught": [
+    "body",
+    "listen",
+    "quiet",
+    "heart",
+    "faster",
+    "holiday",
+    "breath",
+    "stomach"
+   ],
+   "names": []
+  }
+ ]
+}

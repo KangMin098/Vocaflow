@@ -1,0 +1,663 @@
+{
+ "items": [
+  {
+   "bookId": "9409cb46-cce8-4572-abbb-d423daa5a7de",
+   "opening": {
+    "illustration": 0,
+    "word": "bed"
+   },
+   "words": [
+    "kitchen",
+    "garden",
+    "house",
+    "swimming",
+    "big"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "Thabi가 부엌에서 아침을 먹는다고 말하는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      4,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "Lucy가 진짜 Thabi를 찾아 간지럼을 태운 장면은?",
+     "choices": [
+      0,
+      9,
+      11
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "Thabi가 하마 안은 지루하다고 말하는 장면은?",
+     "choices": [
+      10,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에 숨은 하마를 찾아보게 해요."
+   },
+   "home_mission_ko": "집 안에 숨은 물건 하나를 찾아 보며 Where? 하고 물어봐요.",
+   "talk_card": {
+    "question_ko": "집에서 가장 좋아하는 곳은 어디인가요?",
+    "answer_en": "I like the kitchen."
+   },
+   "taught": [
+    "kitchen",
+    "sister",
+    "house",
+    "garden",
+    "bed",
+    "inside",
+    "tickle",
+    "noise"
+   ],
+   "names": [
+    "Lucy",
+    "Thabi"
+   ]
+  },
+  {
+   "bookId": "97fe6567-83e1-497e-9531-205a10f40e58",
+   "opening": {
+    "illustration": 0,
+    "word": "dog"
+   },
+   "words": [
+    "dog",
+    "big",
+    "fell",
+    "running",
+    "happy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "Bobby가 바위 위의 토끼를 본 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "Bobby가 깊은 구멍에 빠진 장면은?",
+     "choices": [
+      4,
+      5,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "두 소년이 Bobby를 구멍에서 끌어낸 장면은?",
+     "choices": [
+      6,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "이야기 장면을 일어난 차례대로 놓아 보게 해요."
+   },
+   "home_mission_ko": "오늘 본 동물 하나를 가족에게 이야기해 줘요.",
+   "talk_card": {
+    "question_ko": "좋아하는 동물은 무엇인가요?",
+    "answer_en": "I like the dog."
+   },
+   "taught": [
+    "hole",
+    "deep",
+    "pull",
+    "hunt",
+    "heavy",
+    "rock",
+    "grass",
+    "alone"
+   ],
+   "names": [
+    "Bobby"
+   ]
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "opening": {
+    "illustration": 0,
+    "word": "what"
+   },
+   "words": [
+    "what",
+    "not",
+    "look",
+    "feet",
+    "careful"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "꼬리가 없다고 말하는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      1,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "작은 발을 보라고 말하는 장면은?",
+     "choices": [
+      1,
+      3,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "조심하고 돌아오라고 말하는 장면은?",
+     "choices": [
+      4,
+      9,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "What is it? 를 소리 내어 따라 말해 보게 해요."
+   },
+   "home_mission_ko": "집 안 물건 하나를 가리키며 What is it? 하고 물어봐요.",
+   "talk_card": {
+    "question_ko": "이게 뭐예요?",
+    "answer_en": "What is it?"
+   },
+   "taught": [
+    "trunk",
+    "tail",
+    "feathers",
+    "tiny",
+    "careful",
+    "look",
+    "eat",
+    "wants"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "9d7e925c-62ea-4f62-995e-147a074582a7",
+   "opening": {
+    "illustration": 0,
+    "word": "help"
+   },
+   "words": [
+    "help",
+    "table",
+    "car",
+    "tree",
+    "house"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아빠가 탁자 위에 올라간 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      1,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "아빠가 나무에 올라간 장면은?",
+     "choices": [
+      4,
+      6,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "뱀이 여기서 나가겠다고 말한 장면은?",
+     "choices": [
+      8,
+      9
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "아빠와 뱀이 한 일을 차례대로 놓아 보게 해요."
+   },
+   "home_mission_ko": "뱀을 만나면 어떻게 할지 가족과 이야기해 봐요.",
+   "talk_card": {
+    "question_ko": "그림에서 무엇이 보이나요?",
+    "answer_en": "I see a car."
+   },
+   "taught": [
+    "table",
+    "car",
+    "tree",
+    "down",
+    "help",
+    "house",
+    "into",
+    "top"
+   ],
+   "names": [
+    "Papa"
+   ]
+  },
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "opening": {
+    "illustration": 1,
+    "word": "dad"
+   },
+   "words": [
+    "dad",
+    "play",
+    "bored",
+    "come",
+    "want"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "Andi와 Max가 심심해하는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      2,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "상자 안에 과일과 채소만 있다고 말하는 장면은?",
+     "choices": [
+      2,
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "Asanda가 놀러 오는 장면은?",
+     "choices": [
+      5,
+      7,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "What a cool box! 를 소리 내어 따라 말해 보게 해요."
+   },
+   "home_mission_ko": "빈 상자로 무엇을 할지 아이와 함께 생각해 봐요.",
+   "talk_card": {
+    "question_ko": "같이 놀고 싶나요?",
+    "answer_en": "I want to play."
+   },
+   "taught": [
+    "box",
+    "cool",
+    "fruit",
+    "vegetables",
+    "play",
+    "want",
+    "wow",
+    "dad"
+   ],
+   "names": [
+    "Andi",
+    "Max",
+    "Asanda",
+    "Paul",
+    "Niki"
+   ]
+  },
+  {
+   "bookId": "a2b28136-e43a-44f0-bba5-a86c5c6f0eb1",
+   "opening": {
+    "illustration": 0,
+    "word": "quiet"
+   },
+   "words": [
+    "quiet",
+    "still",
+    "happy",
+    "hear",
+    "look",
+    "world"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "참새가 짹짹 부르는 소리가 나오는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      4,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "수도꼭지에서 똑똑 소리가 나는 장면은?",
+     "choices": [
+      3,
+      4,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마를 올려다보며 놀라는 장면은?",
+     "choices": [
+      7,
+      9,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "Cheep, drip 같은 소리를 따라 해 보게 해요."
+   },
+   "home_mission_ko": "집 안에서 들리는 소리 세 가지를 찾아봐요.",
+   "talk_card": {
+    "question_ko": "무슨 소리가 들리나요?",
+    "answer_en": "I hear a car."
+   },
+   "taught": [
+    "sounds",
+    "sparrows",
+    "quiet",
+    "tap",
+    "crunch",
+    "wiggle",
+    "toes",
+    "world"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "ad41a3ae-05e5-4069-8d56-63500541b120",
+   "opening": {
+    "illustration": 0,
+    "word": "home"
+   },
+   "words": [
+    "home",
+    "dog",
+    "cow",
+    "horse",
+    "cat",
+    "keep"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "소가 우유를 준다고 나오는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "말이 히힝 하고 우는 장면은?",
+     "choices": [
+      3,
+      5,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "개가 집을 지켜 준다고 나오는 장면은?",
+     "choices": [
+      2,
+      6,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속 집 동물을 하나씩 찾아보게 해요."
+   },
+   "home_mission_ko": "집이나 동네에서 본 동물 이름을 말해 봐요.",
+   "talk_card": {
+    "question_ko": "좋아하는 동물은 무엇인가요?",
+    "answer_en": "I like the horse."
+   },
+   "taught": [
+    "animals",
+    "cats",
+    "chicken",
+    "cows",
+    "farmer",
+    "goats",
+    "milk",
+    "rabbits"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+   "opening": {
+    "illustration": 1,
+    "word": "bird"
+   },
+   "words": [
+    "bird",
+    "friend",
+    "eat",
+    "clean",
+    "head"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "Bird가 벼룩을 먹어 주는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      3,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "Bird가 악어의 이를 깨끗이 해 주는 장면은?",
+     "choices": [
+      4,
+      5,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "Bird가 눈이 좋아서 얼룩말이 안전한 장면은?",
+     "choices": [
+      8,
+      9,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "Bird가 친구들을 도운 차례대로 놓아 보게 해요."
+   },
+   "home_mission_ko": "친구가 나를 도와준 일을 하나 이야기해 봐요.",
+   "talk_card": {
+    "question_ko": "나는 어떤 사람인가요?",
+    "answer_en": "I am a friend."
+   },
+   "taught": [
+    "friend",
+    "guess",
+    "rhino",
+    "crocodile",
+    "giraffe",
+    "brush",
+    "scratch",
+    "safe"
+   ],
+   "names": [
+    "Bird",
+    "Rhino",
+    "Crocodile",
+    "Giraffe",
+    "Zebra"
+   ]
+  },
+  {
+   "bookId": "af176340-f002-487a-bd62-8d0fcc6c52e7",
+   "opening": {
+    "illustration": 0,
+    "word": "morning"
+   },
+   "words": [
+    "winter",
+    "summer",
+    "boots",
+    "swim",
+    "spring"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "Thembeka가 장화를 신으며 투덜대는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "바람이 얼어붙듯 차가운 바깥 장면은?",
+     "choices": [
+      3,
+      5,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "따뜻한 수프를 맛보고 맛있어하는 장면은?",
+     "choices": [
+      9,
+      10,
+      11
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "날씨와 기분이 바뀌는 차례대로 장면을 놓아 보게 해요."
+   },
+   "home_mission_ko": "추운 날 먹으면 따뜻한 음식을 가족과 이야기해 봐요.",
+   "talk_card": {
+    "question_ko": "겨울에 무엇을 하고 싶나요?",
+    "answer_en": "I want to swim."
+   },
+   "taught": [
+    "winter",
+    "summer",
+    "spring",
+    "soup",
+    "cold",
+    "delicious",
+    "bicycle",
+    "pool"
+   ],
+   "names": [
+    "Thembeka",
+    "uBaba",
+    "uGogo"
+   ]
+  },
+  {
+   "bookId": "b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024",
+   "opening": {
+    "illustration": 0,
+    "word": "car"
+   },
+   "words": [
+    "car",
+    "bear",
+    "tree",
+    "kitchen",
+    "book",
+    "bedroom"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "Thandi가 침실에 앉아 있는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      1,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "Ndalo가 나무 밑에 누워 있는 장면은?",
+     "choices": [
+      2,
+      3,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "선생님이 다음에 읽을 책을 묻는 장면은?",
+     "choices": [
+      8,
+      9,
+      10
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "상상 속 장면과 진짜 장면을 짝지어 놓아 보게 해요."
+   },
+   "home_mission_ko": "책을 읽고 가 보고 싶은 곳을 하나 말해 봐요.",
+   "talk_card": {
+    "question_ko": "어떤 책을 읽고 싶나요?",
+    "answer_en": "I want to read a book."
+   },
+   "taught": [
+    "space",
+    "special",
+    "giant",
+    "forests",
+    "kitchen",
+    "tree",
+    "book",
+    "class"
+   ],
+   "names": [
+    "Thandi",
+    "Ndalo",
+    "Yohluka",
+    "Faith",
+    "Kani"
+   ]
+  }
+ ]
+}

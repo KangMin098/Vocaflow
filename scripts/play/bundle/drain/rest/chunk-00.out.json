@@ -1,0 +1,633 @@
+{
+ "items": [
+  {
+   "bookId": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+   "opening": {
+    "illustration": 1,
+    "word": "drink"
+   },
+   "words": [
+    "water",
+    "drink",
+    "swim",
+    "animal",
+    "life"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "물을 마시는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물에서 헤엄치는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      6,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물로 옷을 빠는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "쪽마다 물로 하는 일을 소리 내어 따라 말해 봐요."
+   },
+   "home_mission_ko": "오늘 물을 마신 순간을 한 번 말해 보기",
+   "talk_card": {
+    "question_ko": "우리는 물로 무엇을 할까요?",
+    "answer_en": "We drink water."
+   },
+   "taught": [
+    "drink",
+    "animals",
+    "plants",
+    "crocodiles",
+    "swim",
+    "clothes",
+    "hands",
+    "life"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
+   "opening": {
+    "illustration": 6,
+    "word": "horse"
+   },
+   "words": [
+    "city",
+    "street",
+    "horse",
+    "friend",
+    "walk",
+    "home"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "말이 마차를 끄는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "친구를 만나는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "시끄럽고 붐비는 도시 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 말과 오토바이를 찾아보며 거리 풍경을 살펴봐요."
+   },
+   "home_mission_ko": "집에 가는 길에서 본 것 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "길에서 무엇을 봤나요?",
+    "answer_en": "I see a horse."
+   },
+   "taught": [
+    "city",
+    "crowd",
+    "friend",
+    "noisy",
+    "street",
+    "trouble",
+    "together",
+    "ahead"
+   ],
+   "names": [
+    "Kamal",
+    "Gagan"
+   ]
+  },
+  {
+   "bookId": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "opening": {
+    "illustration": 3,
+    "word": "add"
+   },
+   "words": [
+    "father",
+    "add",
+    "eat",
+    "problem",
+    "think"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아빠가 설탕을 넣는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아침을 만들기 시작하는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "짜다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      2,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "설탕을 넣기 전과 후의 장면을 순서대로 놓아 봐요."
+   },
+   "home_mission_ko": "맛이 이상했던 음식 이야기를 나누기",
+   "talk_card": {
+    "question_ko": "누가 있을까요?",
+    "answer_en": "I see the father."
+   },
+   "taught": [
+    "breakfast",
+    "father",
+    "adds",
+    "eats",
+    "salt",
+    "salty",
+    "sugar",
+    "problem"
+   ],
+   "names": [
+    "Shokoyagi"
+   ]
+  },
+  {
+   "bookId": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "opening": {
+    "illustration": 1,
+    "word": "red"
+   },
+   "words": [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "blue"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "빨강을 보여 주는 쪽은 어느 쪽일까요?",
+     "choices": [
+      1,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "초록을 보여 주는 쪽은 어느 쪽일까요?",
+     "choices": [
+      7,
+      5,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "파랑을 보여 주는 쪽은 어느 쪽일까요?",
+     "choices": [
+      9,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 같은 색 물건을 찾아봐요."
+   },
+   "home_mission_ko": "집 안에서 파란색 물건 하나 찾기",
+   "talk_card": {
+    "question_ko": "어떤 색을 좋아하나요?",
+    "answer_en": "I like blue."
+   },
+   "taught": [
+    "colour",
+    "colours",
+    "rainbow",
+    "picture",
+    "like",
+    "what",
+    "this",
+    "of"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+   "opening": {
+    "illustration": 1,
+    "word": "paint"
+   },
+   "words": [
+    "paint",
+    "blue",
+    "house",
+    "quiet",
+    "newspaper"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "파란 물감이 사라진 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "신문이 사라진 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "집이 너무 조용하다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "사라진 물건이 나온 차례대로 장면을 놓아 봐요."
+   },
+   "home_mission_ko": "집에서 없어진 물건 찾기 놀이 해 보기",
+   "talk_card": {
+    "question_ko": "무엇이 보이나요?",
+    "answer_en": "I see a blue house."
+   },
+   "taught": [
+    "alien",
+    "buttons",
+    "coconut",
+    "magic",
+    "needle",
+    "newspaper",
+    "puzzle",
+    "quiet"
+   ],
+   "names": [
+    "Baba",
+    "Aapa",
+    "Ammi",
+    "Daadi",
+    "Ameena"
+   ]
+  },
+  {
+   "bookId": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+   "opening": {
+    "illustration": 0,
+    "word": "animal"
+   },
+   "words": [
+    "animal",
+    "cat",
+    "horse",
+    "faster",
+    "world",
+    "know"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이가 나오는 쪽은 어느 쪽일까요?",
+     "choices": [
+      11,
+      19
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "말이 나오는 쪽은 어느 쪽일까요?",
+     "choices": [
+      19,
+      17,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "뱀이 나오는 쪽은 어느 쪽일까요?",
+     "choices": [
+      3,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "동물이 나올 때마다 이름을 함께 따라 말해 봐요."
+   },
+   "home_mission_ko": "가장 빠를 것 같은 동물 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "누가 더 빠를까요?",
+    "answer_en": "The cat is faster."
+   },
+   "taught": [
+    "faster",
+    "know",
+    "leopard",
+    "lizard",
+    "tortoise",
+    "than",
+    "who",
+    "world"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "opening": {
+    "illustration": 3,
+    "word": "boat"
+   },
+   "words": [
+    "boat",
+    "bus",
+    "car",
+    "plane",
+    "fish",
+    "ride"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "비행기가 나오는 쪽은 어느 쪽일까요?",
+     "choices": [
+      1,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "버스를 타는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "배에서 낚시하는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      9,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "탈것 그림을 보고 이름을 하나씩 찾아봐요."
+   },
+   "home_mission_ko": "오늘 본 탈것 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "무엇을 타나요?",
+    "answer_en": "I ride in a bus."
+   },
+   "taught": [
+    "transport",
+    "helicopter",
+    "plane",
+    "boat",
+    "car",
+    "bus",
+    "fly",
+    "ride"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+   "opening": {
+    "illustration": 0,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "dog",
+    "hat",
+    "water",
+    "drink",
+    "happy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "바람이 모자를 물에 날리는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "코끼리가 물을 마시는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "모자를 되찾아 행복한 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "모자가 물에 빠지고 되찾기까지 차례대로 놓아 봐요."
+   },
+   "home_mission_ko": "모자를 쓰고 이야기 속 동물 흉내 내 보기",
+   "talk_card": {
+    "question_ko": "무엇이 보이나요?",
+    "answer_en": "I see a cat and a dog."
+   },
+   "taught": [
+    "hat",
+    "hats",
+    "wind",
+    "blows",
+    "cry",
+    "drinks",
+    "happy",
+    "smile"
+   ],
+   "names": [
+    "Cat",
+    "Dog",
+    "Elephant"
+   ]
+  },
+  {
+   "bookId": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+   "opening": {
+    "illustration": 2,
+    "word": "brother"
+   },
+   "words": [
+    "brother",
+    "sister",
+    "mother",
+    "father",
+    "house",
+    "tree"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아빠가 집을 짓는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "할머니가 나무 아래 앉은 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 음식을 만드는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      3,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "가족을 가리키며 이름을 따라 말해 봐요."
+   },
+   "home_mission_ko": "우리 가족이 지금 하는 일 말해 보기",
+   "talk_card": {
+    "question_ko": "무엇이 보이나요?",
+    "answer_en": "This is a house."
+   },
+   "taught": [
+    "brother",
+    "sister",
+    "mother",
+    "father",
+    "family",
+    "food",
+    "house",
+    "tree"
+   ],
+   "names": [
+    "Mara"
+   ]
+  },
+  {
+   "bookId": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+   "opening": {
+    "illustration": 4,
+    "word": "watch"
+   },
+   "words": [
+    "dance",
+    "garden",
+    "love",
+    "watch",
+    "see"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "춤추는 모습을 보라는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "정원에서 만나는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "나비가 된 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      0
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "꿈틀꿈틀 몸짓을 따라 하며 문장을 말해 봐요."
+   },
+   "home_mission_ko": "정원이나 화분에서 작은 벌레 찾아보기",
+   "talk_card": {
+    "question_ko": "무엇이 보이나요?",
+    "answer_en": "I see a garden."
+   },
+   "taught": [
+    "butterfly",
+    "dance",
+    "garden",
+    "grow",
+    "love",
+    "magic",
+    "plants",
+    "worm"
+   ],
+   "names": []
+  }
+ ]
+}

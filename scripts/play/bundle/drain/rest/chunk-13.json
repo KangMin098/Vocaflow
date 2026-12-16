@@ -1,0 +1,5062 @@
+{
+ "items": [
+  {
+   "bookId": "88e1b262-12cf-439e-a051-f388be3c40d8",
+   "title": "Avani and the Pea Plant",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "One day, Avani was sitting at the kitchen table, watching her mother cook. Amma got the cooker ready. \"Avani, please give me the peas,\" Amma said."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Avani took a bowl of dried peas from the kitchen table and gave it to Amma. One pea fell out of the bowl. Avani and Amma did not see it!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The pea bounced on the table, onto the floor... ... and rolled under the table. Chikki the cat found it. She pushed it. She pawed at it. She tried to lick it."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The pea rolled to the kitchen door. Chikki pushed it again. It rolled out... ... into the garden."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "A mynah saw the pea. She pecked at it with her beak. But it was too hard. She pecked at it again. With a jump, the pea landed on the soil, near a tomato plant."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "An earthworm popped out of the ground. It looked at the pea, but did not find it interesting. It popped back into the ground. Now there was a hole in the ground! The pea slipped into the hole, and got covered by loose mud. It rested in the cool, dark mud."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "The days passed. The rains came. The pea got wet. It swelled, and it swelled a little more. It grew a tail... ... and a crown."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The crown shot out of the ground, and tried to reach for the sun. It grew taller... and taller ... and taller !"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Avani saw it when she was playing in the garden. \"Amma! Look here!\" she said. \"A pea plant!\" said Amma. Both of them looked at the pea plant. They were surprised."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "\"Did you plant it?\" Amma asked Avani. \"No Amma, did you not sow it?\" asked Avani. \"Then, who did it?\" they wondered. \"Who planted it?\" You and I know, don’t we?"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Try it yourself! 1. Plant a seed in a small pot and water it every day. 2. Does it grow if you keep the pot in a dark and cool place? 3. Many sprouted seeds and grains are very good for our health. Which sprouts do you like to eat?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "again",
+    "an",
+    "and",
+    "are",
+    "at",
+    "back",
+    "both",
+    "but",
+    "by",
+    "came",
+    "cat",
+    "cook",
+    "dark",
+    "day",
+    "did",
+    "do",
+    "does",
+    "door",
+    "eat",
+    "every",
+    "fell",
+    "find",
+    "floor",
+    "for",
+    "from",
+    "garden",
+    "gave",
+    "give",
+    "good",
+    "hard",
+    "here",
+    "i",
+    "if",
+    "in",
+    "interesting",
+    "into",
+    "it",
+    "keep",
+    "kitchen",
+    "know",
+    "like",
+    "little",
+    "look",
+    "many",
+    "more",
+    "mother",
+    "near",
+    "no",
+    "not",
+    "now",
+    "of",
+    "on",
+    "one",
+    "out",
+    "place",
+    "please",
+    "rain",
+    "ready",
+    "said",
+    "saw",
+    "see",
+    "she",
+    "sitting",
+    "small",
+    "sun",
+    "surprised",
+    "table",
+    "the",
+    "then",
+    "there",
+    "they",
+    "to",
+    "too",
+    "took",
+    "try",
+    "under",
+    "very",
+    "was",
+    "water",
+    "we",
+    "were",
+    "when",
+    "which",
+    "who",
+    "with",
+    "you",
+    "yourself"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "again",
+    "an",
+    "and",
+    "at",
+    "back",
+    "beak",
+    "both",
+    "bowl",
+    "but",
+    "by",
+    "cat",
+    "cook",
+    "cool",
+    "dark",
+    "day",
+    "days",
+    "do",
+    "does",
+    "door",
+    "earthworm",
+    "eat",
+    "every",
+    "find",
+    "floor",
+    "for",
+    "from",
+    "garden",
+    "give",
+    "good",
+    "ground",
+    "grow",
+    "hard",
+    "here",
+    "hole",
+    "i",
+    "if",
+    "in",
+    "into",
+    "it",
+    "jump",
+    "keep",
+    "kitchen",
+    "know",
+    "lick",
+    "like",
+    "little",
+    "look",
+    "many",
+    "more",
+    "mother",
+    "mud",
+    "near",
+    "no",
+    "not",
+    "now",
+    "of",
+    "on",
+    "one",
+    "onto",
+    "out",
+    "place",
+    "plant",
+    "please",
+    "pot",
+    "rains",
+    "reach",
+    "ready",
+    "see",
+    "seed",
+    "seeds",
+    "she",
+    "small",
+    "soil",
+    "sun",
+    "table",
+    "tail",
+    "the",
+    "then",
+    "there",
+    "they",
+    "to",
+    "tomato",
+    "too",
+    "try",
+    "under",
+    "very",
+    "water",
+    "we",
+    "wet",
+    "when",
+    "which",
+    "who",
+    "with",
+    "you",
+    "yourself"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "again",
+     "page": 4
+    },
+    {
+     "word": "an",
+     "page": 6
+    },
+    {
+     "word": "at",
+     "page": 1
+    },
+    {
+     "word": "back",
+     "page": 6
+    },
+    {
+     "word": "beak",
+     "page": 5
+    },
+    {
+     "word": "both",
+     "page": 9
+    },
+    {
+     "word": "bowl",
+     "page": 2
+    },
+    {
+     "word": "but",
+     "page": 5
+    },
+    {
+     "word": "by",
+     "page": 6
+    },
+    {
+     "word": "cook",
+     "page": 1
+    },
+    {
+     "word": "cool",
+     "page": 6
+    },
+    {
+     "word": "dark",
+     "page": 6
+    },
+    {
+     "word": "day",
+     "page": 1
+    },
+    {
+     "word": "days",
+     "page": 7
+    },
+    {
+     "word": "do",
+     "page": 11
+    },
+    {
+     "word": "does",
+     "page": 11
+    },
+    {
+     "word": "door",
+     "page": 4
+    },
+    {
+     "word": "earthworm",
+     "page": 6
+    },
+    {
+     "word": "eat",
+     "page": 11
+    },
+    {
+     "word": "every",
+     "page": 11
+    },
+    {
+     "word": "find",
+     "page": 6
+    },
+    {
+     "word": "floor",
+     "page": 3
+    },
+    {
+     "word": "for",
+     "page": 8
+    },
+    {
+     "word": "from",
+     "page": 2
+    },
+    {
+     "word": "garden",
+     "page": 4
+    },
+    {
+     "word": "give",
+     "page": 1
+    },
+    {
+     "word": "good",
+     "page": 11
+    },
+    {
+     "word": "ground",
+     "page": 6
+    },
+    {
+     "word": "grow",
+     "page": 11
+    },
+    {
+     "word": "hard",
+     "page": 5
+    },
+    {
+     "word": "hole",
+     "page": 6
+    },
+    {
+     "word": "if",
+     "page": 11
+    },
+    {
+     "word": "in",
+     "page": 6
+    },
+    {
+     "word": "into",
+     "page": 4
+    },
+    {
+     "word": "jump",
+     "page": 5
+    },
+    {
+     "word": "keep",
+     "page": 11
+    },
+    {
+     "word": "kitchen",
+     "page": 1
+    },
+    {
+     "word": "know",
+     "page": 10
+    },
+    {
+     "word": "lick",
+     "page": 3
+    },
+    {
+     "word": "like",
+     "page": 11
+    },
+    {
+     "word": "little",
+     "page": 7
+    },
+    {
+     "word": "look",
+     "page": 9
+    },
+    {
+     "word": "mother",
+     "page": 1
+    },
+    {
+     "word": "mud",
+     "page": 6
+    },
+    {
+     "word": "near",
+     "page": 5
+    },
+    {
+     "word": "not",
+     "page": 2
+    },
+    {
+     "word": "now",
+     "page": 6
+    },
+    {
+     "word": "of",
+     "page": 2
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "onto",
+     "page": 3
+    },
+    {
+     "word": "out",
+     "page": 2
+    },
+    {
+     "word": "place",
+     "page": 11
+    },
+    {
+     "word": "plant",
+     "page": 5
+    },
+    {
+     "word": "please",
+     "page": 1
+    },
+    {
+     "word": "pot",
+     "page": 11
+    },
+    {
+     "word": "rains",
+     "page": 7
+    },
+    {
+     "word": "reach",
+     "page": 8
+    },
+    {
+     "word": "ready",
+     "page": 1
+    },
+    {
+     "word": "seed",
+     "page": 11
+    },
+    {
+     "word": "seeds",
+     "page": 11
+    },
+    {
+     "word": "she",
+     "page": 3
+    },
+    {
+     "word": "soil",
+     "page": 5
+    },
+    {
+     "word": "sun",
+     "page": 8
+    },
+    {
+     "word": "table",
+     "page": 1
+    },
+    {
+     "word": "tail",
+     "page": 7
+    },
+    {
+     "word": "then",
+     "page": 10
+    },
+    {
+     "word": "there",
+     "page": 6
+    },
+    {
+     "word": "they",
+     "page": 9
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "tomato",
+     "page": 5
+    },
+    {
+     "word": "too",
+     "page": 5
+    },
+    {
+     "word": "try",
+     "page": 11
+    },
+    {
+     "word": "under",
+     "page": 3
+    },
+    {
+     "word": "very",
+     "page": 11
+    },
+    {
+     "word": "water",
+     "page": 11
+    },
+    {
+     "word": "we",
+     "page": 10
+    },
+    {
+     "word": "wet",
+     "page": 7
+    },
+    {
+     "word": "when",
+     "page": 9
+    },
+    {
+     "word": "who",
+     "page": 10
+    },
+    {
+     "word": "with",
+     "page": 5
+    },
+    {
+     "word": "yourself",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "bookId": "3cb09564-f895-4872-b195-bf4208076210",
+   "title": "Snail Speeds Up!",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 16,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Little Snail is in a hurry. He doesn't want to miss his cousin's birthday party!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "\"I must hurry to my uncle's house,\" he tells frog. \"But I am so slow!\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The frog puts the snail on his back and off they go!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Whooooshh… who rushes past them?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "It's rat! The snail climbs on her back and says, \"Can you please go faster than frog?\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Brrrrmmmm... Who is that? He is faster than rat!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "It's rabbit! She hops the snail towards home."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Paladam Paladam Paladam! Another animal rushes past the rabbit."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "It's buffalo calf! Now, she carries the snail."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Look! Who is that?"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Now who is... carrying snail?"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "It's deer! \"Your pace is perfect!\" cheers the snail."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "The deer has to leave. \"Good bye, Snail.\""
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "The snail finds one last quick friend. She waves to deer."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "\"Horse, thank you for helping me reach home!\" says snail."
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "\"I'm so happy to see you,\" snail's cousin says. \"You are just in time for cake.\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "animal",
+    "another",
+    "are",
+    "back",
+    "birthday",
+    "but",
+    "bye",
+    "can",
+    "faster",
+    "find",
+    "for",
+    "friend",
+    "go",
+    "good",
+    "happy",
+    "has",
+    "he",
+    "helping",
+    "hi",
+    "home",
+    "horse",
+    "house",
+    "i",
+    "in",
+    "is",
+    "it",
+    "just",
+    "last",
+    "leave",
+    "little",
+    "look",
+    "miss",
+    "must",
+    "now",
+    "off",
+    "on",
+    "one",
+    "please",
+    "put",
+    "quick",
+    "say",
+    "see",
+    "she",
+    "so",
+    "tell",
+    "tells",
+    "than",
+    "thank",
+    "that",
+    "the",
+    "they",
+    "time",
+    "to",
+    "want",
+    "who",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "animal",
+    "another",
+    "back",
+    "birthday",
+    "buffalo",
+    "but",
+    "bye",
+    "cake",
+    "can",
+    "carries",
+    "cheers",
+    "climbs",
+    "cousin",
+    "deer",
+    "faster",
+    "finds",
+    "for",
+    "friend",
+    "frog",
+    "go",
+    "good",
+    "happy",
+    "he",
+    "home",
+    "hops",
+    "horse",
+    "house",
+    "hurry",
+    "i",
+    "in",
+    "just",
+    "last",
+    "leave",
+    "little",
+    "look",
+    "miss",
+    "must",
+    "now",
+    "off",
+    "on",
+    "one",
+    "party",
+    "past",
+    "perfect",
+    "please",
+    "puts",
+    "quick",
+    "rabbit",
+    "rat",
+    "reach",
+    "rushes",
+    "says",
+    "see",
+    "she",
+    "slow",
+    "snail",
+    "so",
+    "tells",
+    "than",
+    "thank",
+    "that",
+    "the",
+    "they",
+    "time",
+    "to",
+    "towards",
+    "want",
+    "waves",
+    "who",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "another",
+     "page": 8
+    },
+    {
+     "word": "back",
+     "page": 3
+    },
+    {
+     "word": "birthday",
+     "page": 1
+    },
+    {
+     "word": "buffalo",
+     "page": 9
+    },
+    {
+     "word": "but",
+     "page": 2
+    },
+    {
+     "word": "bye",
+     "page": 13
+    },
+    {
+     "word": "cake",
+     "page": 16
+    },
+    {
+     "word": "carries",
+     "page": 9
+    },
+    {
+     "word": "cheers",
+     "page": 12
+    },
+    {
+     "word": "climbs",
+     "page": 5
+    },
+    {
+     "word": "cousin",
+     "page": 1
+    },
+    {
+     "word": "deer",
+     "page": 12
+    },
+    {
+     "word": "faster",
+     "page": 5
+    },
+    {
+     "word": "finds",
+     "page": 14
+    },
+    {
+     "word": "for",
+     "page": 15
+    },
+    {
+     "word": "friend",
+     "page": 14
+    },
+    {
+     "word": "go",
+     "page": 3
+    },
+    {
+     "word": "good",
+     "page": 13
+    },
+    {
+     "word": "happy",
+     "page": 16
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "home",
+     "page": 7
+    },
+    {
+     "word": "hops",
+     "page": 7
+    },
+    {
+     "word": "house",
+     "page": 2
+    },
+    {
+     "word": "hurry",
+     "page": 1
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "just",
+     "page": 16
+    },
+    {
+     "word": "last",
+     "page": 14
+    },
+    {
+     "word": "leave",
+     "page": 13
+    },
+    {
+     "word": "little",
+     "page": 1
+    },
+    {
+     "word": "look",
+     "page": 10
+    },
+    {
+     "word": "miss",
+     "page": 1
+    },
+    {
+     "word": "must",
+     "page": 2
+    },
+    {
+     "word": "now",
+     "page": 9
+    },
+    {
+     "word": "off",
+     "page": 3
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "party",
+     "page": 1
+    },
+    {
+     "word": "past",
+     "page": 4
+    },
+    {
+     "word": "perfect",
+     "page": 12
+    },
+    {
+     "word": "please",
+     "page": 5
+    },
+    {
+     "word": "puts",
+     "page": 3
+    },
+    {
+     "word": "quick",
+     "page": 14
+    },
+    {
+     "word": "rat",
+     "page": 5
+    },
+    {
+     "word": "reach",
+     "page": 15
+    },
+    {
+     "word": "rushes",
+     "page": 4
+    },
+    {
+     "word": "says",
+     "page": 5
+    },
+    {
+     "word": "she",
+     "page": 7
+    },
+    {
+     "word": "slow",
+     "page": 2
+    },
+    {
+     "word": "snail",
+     "page": 1
+    },
+    {
+     "word": "so",
+     "page": 2
+    },
+    {
+     "word": "tells",
+     "page": 2
+    },
+    {
+     "word": "than",
+     "page": 5
+    },
+    {
+     "word": "thank",
+     "page": 15
+    },
+    {
+     "word": "that",
+     "page": 6
+    },
+    {
+     "word": "they",
+     "page": 3
+    },
+    {
+     "word": "time",
+     "page": 16
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "towards",
+     "page": 7
+    },
+    {
+     "word": "want",
+     "page": 1
+    },
+    {
+     "word": "waves",
+     "page": 14
+    },
+    {
+     "word": "who",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "title": "Busy Ants",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Hello, I am the fourth one in the line. Can you see me?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Left, right, left, right. We walk silently in a line."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I just got an idea. I am going to get a set of WHEELS to move faster!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "We are not noisy like other animals. Ours is a language of smells."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "One kind of smell says, \"Follow me this way for a feast.\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Another smell says, \"Danger! Do not go there.\""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I love cakes and all kinds of sweets, just like you."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Want to see my muscles at work? I may look very tiny to you, but I am very strong."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Never mind if the door is shut. I can slip through the smallest crack."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Believe it or not, hundreds of us live happily in a colony."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "LET US LEARN SOME NEW WORDS. Small - Big Slow - Fast Short - Tall Thin - Fat Hard - Soft Noisy - Quiet Here are some words with their opposites. Can you make a sentence for each pair of opposite words? For example, ‘An ant is small; an elephant is big’. \"As busy as an ant\" is a nice way to describe someone who is very hard working."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "am",
+    "an",
+    "and",
+    "animal",
+    "another",
+    "are",
+    "at",
+    "big",
+    "busy",
+    "but",
+    "can",
+    "do",
+    "door",
+    "each",
+    "faster",
+    "follow",
+    "for",
+    "fourth",
+    "get",
+    "go",
+    "going",
+    "happily",
+    "hard",
+    "hello",
+    "here",
+    "hundred",
+    "i",
+    "if",
+    "in",
+    "is",
+    "it",
+    "just",
+    "kind",
+    "language",
+    "learn",
+    "let",
+    "like",
+    "line",
+    "live",
+    "look",
+    "love",
+    "make",
+    "mind",
+    "move",
+    "never",
+    "new",
+    "nice",
+    "noisy",
+    "not",
+    "of",
+    "one",
+    "or",
+    "other",
+    "quiet",
+    "right",
+    "say",
+    "see",
+    "set",
+    "short",
+    "small",
+    "some",
+    "someone",
+    "strong",
+    "the",
+    "there",
+    "this",
+    "through",
+    "to",
+    "very",
+    "walk",
+    "want",
+    "way",
+    "we",
+    "who",
+    "with",
+    "word",
+    "work",
+    "working",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "an",
+    "and",
+    "animals",
+    "another",
+    "ant",
+    "as",
+    "at",
+    "believe",
+    "big",
+    "busy",
+    "but",
+    "cakes",
+    "can",
+    "crack",
+    "do",
+    "door",
+    "each",
+    "elephant",
+    "fast",
+    "faster",
+    "fat",
+    "feast",
+    "follow",
+    "for",
+    "fourth",
+    "get",
+    "go",
+    "going",
+    "happily",
+    "hard",
+    "hello",
+    "here",
+    "hundreds",
+    "i",
+    "idea",
+    "if",
+    "in",
+    "it",
+    "just",
+    "kind",
+    "kinds",
+    "language",
+    "learn",
+    "let",
+    "like",
+    "line",
+    "live",
+    "look",
+    "love",
+    "make",
+    "may",
+    "mind",
+    "move",
+    "never",
+    "new",
+    "nice",
+    "noisy",
+    "not",
+    "of",
+    "one",
+    "or",
+    "other",
+    "pair",
+    "quiet",
+    "right",
+    "says",
+    "see",
+    "set",
+    "short",
+    "shut",
+    "silently",
+    "slip",
+    "slow",
+    "small",
+    "smell",
+    "smells",
+    "soft",
+    "some",
+    "someone",
+    "strong",
+    "sweets",
+    "tall",
+    "the",
+    "there",
+    "thin",
+    "this",
+    "through",
+    "tiny",
+    "to",
+    "very",
+    "walk",
+    "want",
+    "way",
+    "we",
+    "wheels",
+    "who",
+    "with",
+    "words",
+    "work",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 7
+    },
+    {
+     "word": "an",
+     "page": 3
+    },
+    {
+     "word": "animals",
+     "page": 4
+    },
+    {
+     "word": "another",
+     "page": 6
+    },
+    {
+     "word": "as",
+     "page": 11
+    },
+    {
+     "word": "at",
+     "page": 8
+    },
+    {
+     "word": "believe",
+     "page": 10
+    },
+    {
+     "word": "busy",
+     "page": 11
+    },
+    {
+     "word": "but",
+     "page": 8
+    },
+    {
+     "word": "cakes",
+     "page": 7
+    },
+    {
+     "word": "crack",
+     "page": 9
+    },
+    {
+     "word": "do",
+     "page": 6
+    },
+    {
+     "word": "door",
+     "page": 9
+    },
+    {
+     "word": "each",
+     "page": 11
+    },
+    {
+     "word": "fast",
+     "page": 11
+    },
+    {
+     "word": "faster",
+     "page": 3
+    },
+    {
+     "word": "fat",
+     "page": 11
+    },
+    {
+     "word": "feast",
+     "page": 5
+    },
+    {
+     "word": "follow",
+     "page": 5
+    },
+    {
+     "word": "for",
+     "page": 5
+    },
+    {
+     "word": "fourth",
+     "page": 1
+    },
+    {
+     "word": "get",
+     "page": 3
+    },
+    {
+     "word": "go",
+     "page": 6
+    },
+    {
+     "word": "going",
+     "page": 3
+    },
+    {
+     "word": "happily",
+     "page": 10
+    },
+    {
+     "word": "hard",
+     "page": 11
+    },
+    {
+     "word": "hello",
+     "page": 1
+    },
+    {
+     "word": "hundreds",
+     "page": 10
+    },
+    {
+     "word": "idea",
+     "page": 3
+    },
+    {
+     "word": "if",
+     "page": 9
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "just",
+     "page": 3
+    },
+    {
+     "word": "kind",
+     "page": 5
+    },
+    {
+     "word": "kinds",
+     "page": 7
+    },
+    {
+     "word": "language",
+     "page": 4
+    },
+    {
+     "word": "learn",
+     "page": 11
+    },
+    {
+     "word": "let",
+     "page": 11
+    },
+    {
+     "word": "like",
+     "page": 4
+    },
+    {
+     "word": "line",
+     "page": 1
+    },
+    {
+     "word": "live",
+     "page": 10
+    },
+    {
+     "word": "look",
+     "page": 8
+    },
+    {
+     "word": "love",
+     "page": 7
+    },
+    {
+     "word": "make",
+     "page": 11
+    },
+    {
+     "word": "may",
+     "page": 8
+    },
+    {
+     "word": "mind",
+     "page": 9
+    },
+    {
+     "word": "move",
+     "page": 3
+    },
+    {
+     "word": "never",
+     "page": 9
+    },
+    {
+     "word": "new",
+     "page": 11
+    },
+    {
+     "word": "nice",
+     "page": 11
+    },
+    {
+     "word": "noisy",
+     "page": 4
+    },
+    {
+     "word": "not",
+     "page": 4
+    },
+    {
+     "word": "of",
+     "page": 3
+    },
+    {
+     "word": "other",
+     "page": 4
+    },
+    {
+     "word": "pair",
+     "page": 11
+    },
+    {
+     "word": "quiet",
+     "page": 11
+    },
+    {
+     "word": "right",
+     "page": 2
+    },
+    {
+     "word": "says",
+     "page": 5
+    },
+    {
+     "word": "set",
+     "page": 3
+    },
+    {
+     "word": "shut",
+     "page": 9
+    },
+    {
+     "word": "silently",
+     "page": 2
+    },
+    {
+     "word": "slip",
+     "page": 9
+    },
+    {
+     "word": "slow",
+     "page": 11
+    },
+    {
+     "word": "smell",
+     "page": 4
+    },
+    {
+     "word": "smells",
+     "page": 4
+    },
+    {
+     "word": "soft",
+     "page": 11
+    },
+    {
+     "word": "some",
+     "page": 11
+    },
+    {
+     "word": "someone",
+     "page": 11
+    },
+    {
+     "word": "strong",
+     "page": 8
+    },
+    {
+     "word": "sweets",
+     "page": 7
+    },
+    {
+     "word": "there",
+     "page": 6
+    },
+    {
+     "word": "thin",
+     "page": 11
+    },
+    {
+     "word": "this",
+     "page": 5
+    },
+    {
+     "word": "through",
+     "page": 9
+    },
+    {
+     "word": "tiny",
+     "page": 8
+    },
+    {
+     "word": "to",
+     "page": 3
+    },
+    {
+     "word": "very",
+     "page": 8
+    },
+    {
+     "word": "walk",
+     "page": 2
+    },
+    {
+     "word": "want",
+     "page": 8
+    },
+    {
+     "word": "way",
+     "page": 5
+    },
+    {
+     "word": "we",
+     "page": 2
+    },
+    {
+     "word": "wheels",
+     "page": 3
+    },
+    {
+     "word": "who",
+     "page": 11
+    },
+    {
+     "word": "with",
+     "page": 11
+    },
+    {
+     "word": "words",
+     "page": 11
+    },
+    {
+     "word": "work",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "bookId": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+   "title": "What Shall I Wear Today?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Do you get the feeling sometimes that none of your clothes are just right? I do!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The shirt buttons trouble me. The pants feel too tight on me."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The lehenga seems to trip me. The choli does not fit me."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "My salwar keeps slipping. The golden zari keeps itching."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The churidaar pulls and tugs everywhere. Nothing perfect seems to be there."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "This frock is too bright. Brother's T-shirt? What a funny sight!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Papa's kurta is rather long. Mummy's sari is wrapped all wrong. Some things are well out of my reach. Oh, it really makes me want to screech!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "These clothes seem to say, ‘We shall trouble you all day.’ But I have made up my mind today..."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "... to mix and match these clothes in a way that I have my very own style today!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "are",
+    "be",
+    "brother",
+    "but",
+    "clothes",
+    "day",
+    "do",
+    "does",
+    "feel",
+    "feeling",
+    "fit",
+    "get",
+    "have",
+    "i",
+    "in",
+    "is",
+    "it",
+    "just",
+    "keep",
+    "long",
+    "make",
+    "mind",
+    "not",
+    "nothing",
+    "of",
+    "oh",
+    "on",
+    "out",
+    "own",
+    "rather",
+    "really",
+    "right",
+    "say",
+    "seem",
+    "some",
+    "sometimes",
+    "that",
+    "the",
+    "there",
+    "thing",
+    "this",
+    "to",
+    "today",
+    "too",
+    "trip",
+    "up",
+    "very",
+    "want",
+    "way",
+    "we",
+    "well",
+    "what",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "be",
+    "bright",
+    "but",
+    "buttons",
+    "clothes",
+    "day",
+    "do",
+    "does",
+    "everywhere",
+    "feel",
+    "fit",
+    "funny",
+    "get",
+    "golden",
+    "have",
+    "i",
+    "in",
+    "it",
+    "just",
+    "keeps",
+    "long",
+    "makes",
+    "match",
+    "mind",
+    "mix",
+    "none",
+    "not",
+    "nothing",
+    "of",
+    "oh",
+    "on",
+    "out",
+    "own",
+    "pants",
+    "perfect",
+    "pulls",
+    "rather",
+    "reach",
+    "really",
+    "right",
+    "say",
+    "seem",
+    "seems",
+    "shall",
+    "shirt",
+    "sight",
+    "some",
+    "sometimes",
+    "that",
+    "the",
+    "there",
+    "things",
+    "this",
+    "tight",
+    "to",
+    "today",
+    "too",
+    "trip",
+    "trouble",
+    "up",
+    "very",
+    "want",
+    "way",
+    "we",
+    "well",
+    "what",
+    "wrong",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 7
+    },
+    {
+     "word": "be",
+     "page": 5
+    },
+    {
+     "word": "bright",
+     "page": 6
+    },
+    {
+     "word": "but",
+     "page": 8
+    },
+    {
+     "word": "buttons",
+     "page": 2
+    },
+    {
+     "word": "clothes",
+     "page": 1
+    },
+    {
+     "word": "day",
+     "page": 8
+    },
+    {
+     "word": "do",
+     "page": 1
+    },
+    {
+     "word": "does",
+     "page": 3
+    },
+    {
+     "word": "everywhere",
+     "page": 5
+    },
+    {
+     "word": "feel",
+     "page": 2
+    },
+    {
+     "word": "fit",
+     "page": 3
+    },
+    {
+     "word": "funny",
+     "page": 6
+    },
+    {
+     "word": "get",
+     "page": 1
+    },
+    {
+     "word": "golden",
+     "page": 4
+    },
+    {
+     "word": "have",
+     "page": 8
+    },
+    {
+     "word": "in",
+     "page": 9
+    },
+    {
+     "word": "just",
+     "page": 1
+    },
+    {
+     "word": "keeps",
+     "page": 4
+    },
+    {
+     "word": "makes",
+     "page": 7
+    },
+    {
+     "word": "match",
+     "page": 9
+    },
+    {
+     "word": "mind",
+     "page": 8
+    },
+    {
+     "word": "mix",
+     "page": 9
+    },
+    {
+     "word": "none",
+     "page": 1
+    },
+    {
+     "word": "not",
+     "page": 3
+    },
+    {
+     "word": "nothing",
+     "page": 5
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "oh",
+     "page": 7
+    },
+    {
+     "word": "on",
+     "page": 2
+    },
+    {
+     "word": "out",
+     "page": 7
+    },
+    {
+     "word": "own",
+     "page": 9
+    },
+    {
+     "word": "pants",
+     "page": 2
+    },
+    {
+     "word": "perfect",
+     "page": 5
+    },
+    {
+     "word": "pulls",
+     "page": 5
+    },
+    {
+     "word": "rather",
+     "page": 7
+    },
+    {
+     "word": "reach",
+     "page": 7
+    },
+    {
+     "word": "really",
+     "page": 7
+    },
+    {
+     "word": "right",
+     "page": 1
+    },
+    {
+     "word": "say",
+     "page": 8
+    },
+    {
+     "word": "seem",
+     "page": 3
+    },
+    {
+     "word": "seems",
+     "page": 3
+    },
+    {
+     "word": "shall",
+     "page": 8
+    },
+    {
+     "word": "shirt",
+     "page": 2
+    },
+    {
+     "word": "sight",
+     "page": 6
+    },
+    {
+     "word": "some",
+     "page": 7
+    },
+    {
+     "word": "sometimes",
+     "page": 1
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "there",
+     "page": 5
+    },
+    {
+     "word": "things",
+     "page": 7
+    },
+    {
+     "word": "this",
+     "page": 6
+    },
+    {
+     "word": "tight",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 3
+    },
+    {
+     "word": "today",
+     "page": 8
+    },
+    {
+     "word": "too",
+     "page": 2
+    },
+    {
+     "word": "trip",
+     "page": 3
+    },
+    {
+     "word": "trouble",
+     "page": 2
+    },
+    {
+     "word": "up",
+     "page": 8
+    },
+    {
+     "word": "very",
+     "page": 9
+    },
+    {
+     "word": "want",
+     "page": 7
+    },
+    {
+     "word": "way",
+     "page": 9
+    },
+    {
+     "word": "we",
+     "page": 8
+    },
+    {
+     "word": "well",
+     "page": 7
+    },
+    {
+     "word": "what",
+     "page": 6
+    },
+    {
+     "word": "wrong",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "a6811909-b026-4dc1-9369-02ec2988f750",
+   "title": "A trip to the tap",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Oluhle wakes up early. She is excited to get water. “Come Mama, we have to be first today,” she calls."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "On the way they meet Nathi and Unathi. They are going to the tap with their mother."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Oluhle and her friends play while the grown-ups get water. “Oluhle, your bucket is full,” says Mama."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "At home, Oluhle takes a bath. Mama goes to work and Oluhle stays with Makhulu."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "In the afternoon Makhulu starts to make supper. She needs more water. She calls Oluhle so they can go to the tap."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "“Makhulu, I can’t find my bucket. I searched everywhere,” says Oluhle. Makhulu helps her look, but the bucket is nowhere to be found."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Makhulu thinks of a plan. She gets a 2-litre bottle from the cupboard and fetches paints and paint brushes."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Makhulu makes a bucket from the water bottle. She paints it pink. “Here’s a recycled bucket, Oluhle!”"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "“Thank you, Makhulu,” says Oluhle. She is excited to go to the tap with her new recycled bucket."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "The next day Unathi and Nathi bring two bottles to Makhulu. “Makhulu, could you please make recycled buckets for us?”"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Makhulu paints their buckets yellow and blue, their favourite colours. Nathi and Unathi are happy. Oluhle is happy too."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "The friends can’t wait to show off with their new buckets. “Can we go to the tap now?” they ask."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "afternoon",
+    "and",
+    "are",
+    "ask",
+    "at",
+    "be",
+    "blue",
+    "bring",
+    "but",
+    "call",
+    "can",
+    "colour",
+    "come",
+    "could",
+    "day",
+    "early",
+    "favourite",
+    "find",
+    "first",
+    "for",
+    "friend",
+    "from",
+    "full",
+    "get",
+    "go",
+    "goes",
+    "going",
+    "happy",
+    "have",
+    "help",
+    "here",
+    "home",
+    "i",
+    "in",
+    "is",
+    "it",
+    "look",
+    "make",
+    "meet",
+    "more",
+    "mother",
+    "need",
+    "new",
+    "next",
+    "now",
+    "of",
+    "off",
+    "on",
+    "paint",
+    "pink",
+    "play",
+    "please",
+    "say",
+    "she",
+    "show",
+    "so",
+    "start",
+    "stay",
+    "take",
+    "thank",
+    "the",
+    "they",
+    "think",
+    "to",
+    "today",
+    "too",
+    "two",
+    "up",
+    "wait",
+    "water",
+    "way",
+    "we",
+    "while",
+    "with",
+    "work",
+    "yellow",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "afternoon",
+    "and",
+    "ask",
+    "at",
+    "bath",
+    "be",
+    "blue",
+    "bottle",
+    "bottles",
+    "bring",
+    "brushes",
+    "bucket",
+    "buckets",
+    "but",
+    "calls",
+    "can",
+    "colours",
+    "come",
+    "could",
+    "cupboard",
+    "day",
+    "early",
+    "everywhere",
+    "favourite",
+    "fetches",
+    "find",
+    "first",
+    "for",
+    "friends",
+    "from",
+    "full",
+    "get",
+    "gets",
+    "go",
+    "going",
+    "happy",
+    "have",
+    "helps",
+    "here",
+    "home",
+    "i",
+    "in",
+    "it",
+    "look",
+    "make",
+    "makes",
+    "mama",
+    "meet",
+    "more",
+    "mother",
+    "needs",
+    "new",
+    "next",
+    "now",
+    "nowhere",
+    "of",
+    "off",
+    "on",
+    "paint",
+    "paints",
+    "pink",
+    "plan",
+    "play",
+    "please",
+    "says",
+    "she",
+    "show",
+    "so",
+    "starts",
+    "stays",
+    "supper",
+    "takes",
+    "tap",
+    "thank",
+    "the",
+    "they",
+    "thinks",
+    "to",
+    "today",
+    "too",
+    "two",
+    "up",
+    "wait",
+    "wakes",
+    "water",
+    "way",
+    "we",
+    "while",
+    "with",
+    "work",
+    "yellow",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "afternoon",
+     "page": 5
+    },
+    {
+     "word": "ask",
+     "page": 12
+    },
+    {
+     "word": "at",
+     "page": 4
+    },
+    {
+     "word": "bath",
+     "page": 4
+    },
+    {
+     "word": "be",
+     "page": 1
+    },
+    {
+     "word": "bottle",
+     "page": 7
+    },
+    {
+     "word": "bottles",
+     "page": 10
+    },
+    {
+     "word": "bring",
+     "page": 10
+    },
+    {
+     "word": "brushes",
+     "page": 7
+    },
+    {
+     "word": "bucket",
+     "page": 3
+    },
+    {
+     "word": "buckets",
+     "page": 10
+    },
+    {
+     "word": "but",
+     "page": 6
+    },
+    {
+     "word": "calls",
+     "page": 1
+    },
+    {
+     "word": "colours",
+     "page": 11
+    },
+    {
+     "word": "come",
+     "page": 1
+    },
+    {
+     "word": "could",
+     "page": 10
+    },
+    {
+     "word": "cupboard",
+     "page": 7
+    },
+    {
+     "word": "day",
+     "page": 10
+    },
+    {
+     "word": "early",
+     "page": 1
+    },
+    {
+     "word": "everywhere",
+     "page": 6
+    },
+    {
+     "word": "favourite",
+     "page": 11
+    },
+    {
+     "word": "fetches",
+     "page": 7
+    },
+    {
+     "word": "find",
+     "page": 6
+    },
+    {
+     "word": "for",
+     "page": 10
+    },
+    {
+     "word": "friends",
+     "page": 3
+    },
+    {
+     "word": "from",
+     "page": 7
+    },
+    {
+     "word": "full",
+     "page": 3
+    },
+    {
+     "word": "get",
+     "page": 1
+    },
+    {
+     "word": "gets",
+     "page": 7
+    },
+    {
+     "word": "go",
+     "page": 4
+    },
+    {
+     "word": "going",
+     "page": 2
+    },
+    {
+     "word": "happy",
+     "page": 11
+    },
+    {
+     "word": "have",
+     "page": 1
+    },
+    {
+     "word": "helps",
+     "page": 6
+    },
+    {
+     "word": "home",
+     "page": 4
+    },
+    {
+     "word": "in",
+     "page": 5
+    },
+    {
+     "word": "look",
+     "page": 6
+    },
+    {
+     "word": "make",
+     "page": 5
+    },
+    {
+     "word": "makes",
+     "page": 8
+    },
+    {
+     "word": "mama",
+     "page": 1
+    },
+    {
+     "word": "meet",
+     "page": 2
+    },
+    {
+     "word": "mother",
+     "page": 2
+    },
+    {
+     "word": "needs",
+     "page": 5
+    },
+    {
+     "word": "new",
+     "page": 9
+    },
+    {
+     "word": "now",
+     "page": 12
+    },
+    {
+     "word": "nowhere",
+     "page": 6
+    },
+    {
+     "word": "of",
+     "page": 7
+    },
+    {
+     "word": "off",
+     "page": 12
+    },
+    {
+     "word": "on",
+     "page": 2
+    },
+    {
+     "word": "paint",
+     "page": 7
+    },
+    {
+     "word": "paints",
+     "page": 7
+    },
+    {
+     "word": "plan",
+     "page": 7
+    },
+    {
+     "word": "play",
+     "page": 3
+    },
+    {
+     "word": "please",
+     "page": 10
+    },
+    {
+     "word": "says",
+     "page": 3
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "show",
+     "page": 12
+    },
+    {
+     "word": "so",
+     "page": 5
+    },
+    {
+     "word": "starts",
+     "page": 5
+    },
+    {
+     "word": "stays",
+     "page": 4
+    },
+    {
+     "word": "supper",
+     "page": 5
+    },
+    {
+     "word": "takes",
+     "page": 4
+    },
+    {
+     "word": "tap",
+     "page": 2
+    },
+    {
+     "word": "thank",
+     "page": 9
+    },
+    {
+     "word": "they",
+     "page": 2
+    },
+    {
+     "word": "thinks",
+     "page": 7
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "today",
+     "page": 1
+    },
+    {
+     "word": "too",
+     "page": 11
+    },
+    {
+     "word": "up",
+     "page": 1
+    },
+    {
+     "word": "wait",
+     "page": 12
+    },
+    {
+     "word": "wakes",
+     "page": 1
+    },
+    {
+     "word": "water",
+     "page": 1
+    },
+    {
+     "word": "way",
+     "page": 2
+    },
+    {
+     "word": "we",
+     "page": 1
+    },
+    {
+     "word": "while",
+     "page": 3
+    },
+    {
+     "word": "with",
+     "page": 2
+    },
+    {
+     "word": "work",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "458dd71c-7055-493d-bc08-16905004d333",
+   "title": "ACHOO!",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 19,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "One day, as Kabir was holding a glass of milk..."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "“ AAA… CHHOOO! ” All the milk spilled on the floor."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "One day, as Kabir was riding his bicycle..."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "“ AAA… CHHOOO! ” He fell from his bike with a bang!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "One day, Mama wanted to make puri s. Kabir was taking some flour to her..."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "“ AAA… CHHOOO! ” Flour filled the air."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "One day, as Kabir was ready to take a catch... “ AAA… CHHOOO! ” He dropped it."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Everyone was upset with Kabir’s constant sneezing!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Kabir most of all. His sneezing was messing up everything !"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "One day, a mouse entered Mama’s wardrobe."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "“ AAA… CHHOOO! ” The frightened mouse ran out of Mama’s wardrobe. Mama said, “Dear Kabir! Your sneeze has saved my clothes!\""
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Little birds were pecking at the maize on Auntie’s farm. “ AAA… CHHOOO! ”"
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "Aunite said, “Dear Kabir! Thanks to your sneeze, all the birds flew away. They would have ruined my crop.”"
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "It was late at night. Everyone was asleep. A thief snuck into the house."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "“ AAA… CHHOO! ” The thief jumped in fear and ran away. Everyone woke up and said, “Dear Kabir! Thanks to your sneeze, the thief fled before stealing anything!”"
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "Now everyone was talking happily about Kabir’s sneezes."
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "\"Well done, Kabir!\" \"Way to sneeze!\" \"Good work!\""
+    },
+    {
+     "illustration": 17,
+     "page": 18,
+     "text": "“ AAA… CHHOOO! ” Kabir sneezed again."
+    },
+    {
+     "illustration": 18,
+     "page": 19,
+     "text": "And then he said, “Thank you, sneezes!”"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "again",
+    "all",
+    "and",
+    "anything",
+    "at",
+    "away",
+    "before",
+    "bike",
+    "bird",
+    "catch",
+    "clothes",
+    "day",
+    "done",
+    "everyone",
+    "everything",
+    "fell",
+    "floor",
+    "from",
+    "glass",
+    "good",
+    "happily",
+    "has",
+    "have",
+    "he",
+    "hi",
+    "house",
+    "in",
+    "into",
+    "it",
+    "late",
+    "little",
+    "make",
+    "most",
+    "night",
+    "now",
+    "of",
+    "on",
+    "one",
+    "out",
+    "ready",
+    "said",
+    "some",
+    "take",
+    "taking",
+    "talking",
+    "thank",
+    "thanks",
+    "the",
+    "then",
+    "they",
+    "to",
+    "up",
+    "wanted",
+    "was",
+    "way",
+    "well",
+    "were",
+    "with",
+    "work",
+    "would",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "again",
+    "air",
+    "all",
+    "and",
+    "anything",
+    "as",
+    "asleep",
+    "at",
+    "away",
+    "bang",
+    "before",
+    "bicycle",
+    "bike",
+    "birds",
+    "catch",
+    "clothes",
+    "crop",
+    "day",
+    "dear",
+    "everyone",
+    "everything",
+    "farm",
+    "fear",
+    "floor",
+    "flour",
+    "from",
+    "glass",
+    "good",
+    "happily",
+    "have",
+    "he",
+    "house",
+    "in",
+    "into",
+    "it",
+    "late",
+    "little",
+    "make",
+    "mama",
+    "milk",
+    "most",
+    "mouse",
+    "night",
+    "now",
+    "of",
+    "on",
+    "one",
+    "out",
+    "ready",
+    "sneeze",
+    "sneezes",
+    "some",
+    "take",
+    "thank",
+    "thanks",
+    "the",
+    "then",
+    "they",
+    "thief",
+    "to",
+    "up",
+    "upset",
+    "wardrobe",
+    "way",
+    "well",
+    "with",
+    "work",
+    "would",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 16
+    },
+    {
+     "word": "again",
+     "page": 18
+    },
+    {
+     "word": "air",
+     "page": 6
+    },
+    {
+     "word": "all",
+     "page": 2
+    },
+    {
+     "word": "anything",
+     "page": 15
+    },
+    {
+     "word": "as",
+     "page": 1
+    },
+    {
+     "word": "asleep",
+     "page": 14
+    },
+    {
+     "word": "at",
+     "page": 12
+    },
+    {
+     "word": "away",
+     "page": 13
+    },
+    {
+     "word": "bang",
+     "page": 4
+    },
+    {
+     "word": "before",
+     "page": 15
+    },
+    {
+     "word": "bicycle",
+     "page": 3
+    },
+    {
+     "word": "bike",
+     "page": 4
+    },
+    {
+     "word": "birds",
+     "page": 12
+    },
+    {
+     "word": "catch",
+     "page": 7
+    },
+    {
+     "word": "clothes",
+     "page": 11
+    },
+    {
+     "word": "crop",
+     "page": 13
+    },
+    {
+     "word": "day",
+     "page": 1
+    },
+    {
+     "word": "dear",
+     "page": 11
+    },
+    {
+     "word": "everyone",
+     "page": 8
+    },
+    {
+     "word": "everything",
+     "page": 9
+    },
+    {
+     "word": "farm",
+     "page": 12
+    },
+    {
+     "word": "fear",
+     "page": 15
+    },
+    {
+     "word": "floor",
+     "page": 2
+    },
+    {
+     "word": "flour",
+     "page": 5
+    },
+    {
+     "word": "from",
+     "page": 4
+    },
+    {
+     "word": "glass",
+     "page": 1
+    },
+    {
+     "word": "good",
+     "page": 17
+    },
+    {
+     "word": "happily",
+     "page": 16
+    },
+    {
+     "word": "have",
+     "page": 13
+    },
+    {
+     "word": "he",
+     "page": 4
+    },
+    {
+     "word": "house",
+     "page": 14
+    },
+    {
+     "word": "in",
+     "page": 15
+    },
+    {
+     "word": "into",
+     "page": 14
+    },
+    {
+     "word": "late",
+     "page": 14
+    },
+    {
+     "word": "little",
+     "page": 12
+    },
+    {
+     "word": "make",
+     "page": 5
+    },
+    {
+     "word": "mama",
+     "page": 5
+    },
+    {
+     "word": "milk",
+     "page": 1
+    },
+    {
+     "word": "most",
+     "page": 9
+    },
+    {
+     "word": "night",
+     "page": 14
+    },
+    {
+     "word": "now",
+     "page": 16
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 2
+    },
+    {
+     "word": "out",
+     "page": 11
+    },
+    {
+     "word": "ready",
+     "page": 7
+    },
+    {
+     "word": "sneeze",
+     "page": 11
+    },
+    {
+     "word": "sneezes",
+     "page": 16
+    },
+    {
+     "word": "some",
+     "page": 5
+    },
+    {
+     "word": "take",
+     "page": 7
+    },
+    {
+     "word": "thank",
+     "page": 13
+    },
+    {
+     "word": "thanks",
+     "page": 13
+    },
+    {
+     "word": "then",
+     "page": 19
+    },
+    {
+     "word": "they",
+     "page": 13
+    },
+    {
+     "word": "thief",
+     "page": 14
+    },
+    {
+     "word": "to",
+     "page": 5
+    },
+    {
+     "word": "up",
+     "page": 9
+    },
+    {
+     "word": "upset",
+     "page": 8
+    },
+    {
+     "word": "wardrobe",
+     "page": 10
+    },
+    {
+     "word": "way",
+     "page": 17
+    },
+    {
+     "word": "well",
+     "page": 17
+    },
+    {
+     "word": "with",
+     "page": 4
+    },
+    {
+     "word": "work",
+     "page": 17
+    },
+    {
+     "word": "would",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "bookId": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+   "title": "Khalai talks to plants",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is Khalai. She is seven years old. In her language, Lubukusu, her name means 'the good one.'"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Khalai wakes up and talks to the orange tree. \"Please orange tree, grow big and give us lots of ripe oranges.\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Khalai walks to school. On the way, she talks to the grass. \"Please grass, grow greener and don't dry up.\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Khalai sees flowers. \"Please flowers, keep blooming so I can put you in my hair.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Khalai talks to the tree at her school. \"Please tree, put out big branches so we can read under your shade.\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Khalai talks to the hedge round her school. \"Please, grow strong and protect us from bad people.\""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "When Khalai returns home, she visits the orange tree. \"Are your oranges ripe yet?\" Khalai asks the tree."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"The oranges are still green,\" sighs Khalai. \"I will see you tomorrow orange tree,\" says Khalai. \"Perhaps then, you will have a ripe orange for me!\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "ask",
+    "at",
+    "bad",
+    "big",
+    "can",
+    "for",
+    "from",
+    "give",
+    "good",
+    "green",
+    "hair",
+    "have",
+    "home",
+    "i",
+    "in",
+    "is",
+    "keep",
+    "language",
+    "lot",
+    "mean",
+    "name",
+    "of",
+    "old",
+    "on",
+    "one",
+    "orange",
+    "out",
+    "people",
+    "perhaps",
+    "please",
+    "put",
+    "read",
+    "say",
+    "school",
+    "see",
+    "seven",
+    "she",
+    "so",
+    "still",
+    "strong",
+    "talk",
+    "the",
+    "then",
+    "this",
+    "to",
+    "tomorrow",
+    "tree",
+    "under",
+    "up",
+    "visit",
+    "walk",
+    "way",
+    "we",
+    "when",
+    "will",
+    "year",
+    "yet",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "asks",
+    "at",
+    "bad",
+    "big",
+    "branches",
+    "can",
+    "dry",
+    "flowers",
+    "for",
+    "from",
+    "give",
+    "good",
+    "grass",
+    "green",
+    "grow",
+    "hair",
+    "have",
+    "home",
+    "i",
+    "in",
+    "keep",
+    "language",
+    "lots",
+    "means",
+    "name",
+    "of",
+    "old",
+    "on",
+    "one",
+    "orange",
+    "oranges",
+    "out",
+    "people",
+    "perhaps",
+    "please",
+    "protect",
+    "put",
+    "read",
+    "returns",
+    "ripe",
+    "round",
+    "says",
+    "school",
+    "see",
+    "sees",
+    "seven",
+    "shade",
+    "she",
+    "sighs",
+    "so",
+    "still",
+    "strong",
+    "talks",
+    "the",
+    "then",
+    "this",
+    "to",
+    "tomorrow",
+    "tree",
+    "under",
+    "up",
+    "visits",
+    "wakes",
+    "walks",
+    "way",
+    "we",
+    "when",
+    "will",
+    "years",
+    "yet",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "asks",
+     "page": 7
+    },
+    {
+     "word": "at",
+     "page": 5
+    },
+    {
+     "word": "bad",
+     "page": 6
+    },
+    {
+     "word": "branches",
+     "page": 5
+    },
+    {
+     "word": "dry",
+     "page": 3
+    },
+    {
+     "word": "flowers",
+     "page": 4
+    },
+    {
+     "word": "for",
+     "page": 8
+    },
+    {
+     "word": "from",
+     "page": 6
+    },
+    {
+     "word": "give",
+     "page": 2
+    },
+    {
+     "word": "good",
+     "page": 1
+    },
+    {
+     "word": "grass",
+     "page": 3
+    },
+    {
+     "word": "grow",
+     "page": 2
+    },
+    {
+     "word": "hair",
+     "page": 4
+    },
+    {
+     "word": "have",
+     "page": 8
+    },
+    {
+     "word": "home",
+     "page": 7
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "keep",
+     "page": 4
+    },
+    {
+     "word": "language",
+     "page": 1
+    },
+    {
+     "word": "lots",
+     "page": 2
+    },
+    {
+     "word": "means",
+     "page": 1
+    },
+    {
+     "word": "name",
+     "page": 1
+    },
+    {
+     "word": "of",
+     "page": 2
+    },
+    {
+     "word": "old",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "oranges",
+     "page": 2
+    },
+    {
+     "word": "out",
+     "page": 5
+    },
+    {
+     "word": "people",
+     "page": 6
+    },
+    {
+     "word": "perhaps",
+     "page": 8
+    },
+    {
+     "word": "please",
+     "page": 2
+    },
+    {
+     "word": "protect",
+     "page": 6
+    },
+    {
+     "word": "put",
+     "page": 4
+    },
+    {
+     "word": "read",
+     "page": 5
+    },
+    {
+     "word": "returns",
+     "page": 7
+    },
+    {
+     "word": "ripe",
+     "page": 2
+    },
+    {
+     "word": "round",
+     "page": 6
+    },
+    {
+     "word": "says",
+     "page": 8
+    },
+    {
+     "word": "school",
+     "page": 3
+    },
+    {
+     "word": "sees",
+     "page": 4
+    },
+    {
+     "word": "shade",
+     "page": 5
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "sighs",
+     "page": 8
+    },
+    {
+     "word": "so",
+     "page": 4
+    },
+    {
+     "word": "still",
+     "page": 8
+    },
+    {
+     "word": "strong",
+     "page": 6
+    },
+    {
+     "word": "talks",
+     "page": 2
+    },
+    {
+     "word": "then",
+     "page": 8
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "tomorrow",
+     "page": 8
+    },
+    {
+     "word": "tree",
+     "page": 2
+    },
+    {
+     "word": "under",
+     "page": 5
+    },
+    {
+     "word": "up",
+     "page": 2
+    },
+    {
+     "word": "visits",
+     "page": 7
+    },
+    {
+     "word": "wakes",
+     "page": 2
+    },
+    {
+     "word": "walks",
+     "page": 3
+    },
+    {
+     "word": "way",
+     "page": 3
+    },
+    {
+     "word": "we",
+     "page": 5
+    },
+    {
+     "word": "when",
+     "page": 7
+    },
+    {
+     "word": "will",
+     "page": 8
+    },
+    {
+     "word": "years",
+     "page": 1
+    },
+    {
+     "word": "yet",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+   "title": "Foxy Joxy Plays a Trick",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Foxy Joxy was a sly fox. He sold big, fresh watermelons."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "“Your price is too high,” said Rabbit Jabbit. “You are asking too much,” said Gia Giraffe."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Foxy Joxy had a clever idea."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "He slit open a big watermelon, scooped out the fruit, and gobbled it up."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Then he filled it with water! He took a needle and thread and sewed the watermelon back together."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "He sold his for a cheap price. Many animals bought from Foxy Joxy."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "“This watermelon has only water in it,” complained Funky Monkey."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "“Well, you got what you paid for,” said Foxy Joxy."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "“We need to teach Foxy Joxy a lesson,” said Ellie Elephant."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "The animals gathered around and came up with a plan. “I have an idea,” said Oliver Owl."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "They took an empty watermelon, stuffed Foxy Joxy into it and played a game of football with it."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Foxy Joxy was dizzy! He learnt his lesson and never cheated again."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "again",
+    "an",
+    "and",
+    "animal",
+    "are",
+    "around",
+    "back",
+    "big",
+    "came",
+    "for",
+    "from",
+    "game",
+    "had",
+    "has",
+    "have",
+    "he",
+    "hi",
+    "high",
+    "i",
+    "in",
+    "into",
+    "is",
+    "it",
+    "many",
+    "much",
+    "need",
+    "never",
+    "of",
+    "only",
+    "open",
+    "out",
+    "said",
+    "teach",
+    "the",
+    "then",
+    "they",
+    "this",
+    "to",
+    "together",
+    "too",
+    "took",
+    "up",
+    "was",
+    "water",
+    "we",
+    "well",
+    "what",
+    "with",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "again",
+    "an",
+    "and",
+    "animals",
+    "around",
+    "back",
+    "big",
+    "clever",
+    "elephant",
+    "empty",
+    "for",
+    "fox",
+    "fresh",
+    "from",
+    "fruit",
+    "game",
+    "giraffe",
+    "have",
+    "he",
+    "high",
+    "i",
+    "idea",
+    "in",
+    "into",
+    "it",
+    "lesson",
+    "many",
+    "monkey",
+    "much",
+    "need",
+    "needle",
+    "never",
+    "of",
+    "only",
+    "open",
+    "out",
+    "owl",
+    "plan",
+    "price",
+    "rabbit",
+    "teach",
+    "the",
+    "then",
+    "they",
+    "this",
+    "to",
+    "together",
+    "too",
+    "up",
+    "water",
+    "watermelon",
+    "watermelons",
+    "we",
+    "well",
+    "what",
+    "with",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "again",
+     "page": 12
+    },
+    {
+     "word": "an",
+     "page": 10
+    },
+    {
+     "word": "animals",
+     "page": 6
+    },
+    {
+     "word": "around",
+     "page": 10
+    },
+    {
+     "word": "back",
+     "page": 5
+    },
+    {
+     "word": "clever",
+     "page": 3
+    },
+    {
+     "word": "empty",
+     "page": 11
+    },
+    {
+     "word": "for",
+     "page": 6
+    },
+    {
+     "word": "fox",
+     "page": 1
+    },
+    {
+     "word": "fresh",
+     "page": 1
+    },
+    {
+     "word": "from",
+     "page": 6
+    },
+    {
+     "word": "fruit",
+     "page": 4
+    },
+    {
+     "word": "game",
+     "page": 11
+    },
+    {
+     "word": "giraffe",
+     "page": 2
+    },
+    {
+     "word": "have",
+     "page": 10
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "high",
+     "page": 2
+    },
+    {
+     "word": "idea",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 7
+    },
+    {
+     "word": "into",
+     "page": 11
+    },
+    {
+     "word": "lesson",
+     "page": 9
+    },
+    {
+     "word": "much",
+     "page": 2
+    },
+    {
+     "word": "need",
+     "page": 9
+    },
+    {
+     "word": "needle",
+     "page": 5
+    },
+    {
+     "word": "never",
+     "page": 12
+    },
+    {
+     "word": "of",
+     "page": 11
+    },
+    {
+     "word": "only",
+     "page": 7
+    },
+    {
+     "word": "open",
+     "page": 4
+    },
+    {
+     "word": "out",
+     "page": 4
+    },
+    {
+     "word": "owl",
+     "page": 10
+    },
+    {
+     "word": "plan",
+     "page": 10
+    },
+    {
+     "word": "price",
+     "page": 2
+    },
+    {
+     "word": "teach",
+     "page": 9
+    },
+    {
+     "word": "then",
+     "page": 5
+    },
+    {
+     "word": "they",
+     "page": 11
+    },
+    {
+     "word": "this",
+     "page": 7
+    },
+    {
+     "word": "to",
+     "page": 9
+    },
+    {
+     "word": "together",
+     "page": 5
+    },
+    {
+     "word": "too",
+     "page": 2
+    },
+    {
+     "word": "up",
+     "page": 4
+    },
+    {
+     "word": "water",
+     "page": 5
+    },
+    {
+     "word": "watermelon",
+     "page": 1
+    },
+    {
+     "word": "watermelons",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 9
+    },
+    {
+     "word": "well",
+     "page": 8
+    },
+    {
+     "word": "what",
+     "page": 8
+    },
+    {
+     "word": "with",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "a8d094fe-f44c-481b-aa70-d0bddce6214b",
+   "title": "Colorful Birds",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Once upon a time, all birds were white. \"Make me beautiful, Grandfather Magic,\" said Woodpecker. \"Come, I will paint you a beautiful colour,\" said Grandfather Magic."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Woodpecker was now red. A little bird looked at Woodpecker. She wanted to look beautiful, too."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "\"This is my favourite flower,\" said the little bird to Grandfather Magic. \"Will you paint me the same colour as this flower?\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Grandfather Magic painted the little bird a beautiful yellow."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The yellow bird went to Woodpecker. \"Look how beautiful I am, Woodpecker!\" said the yellow bird. \"No, no, I am more beautiful than you,\" argued Woodpecker."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Oriole tried to calm them down by holding them apart. During the fight, the yellow colour of the little bird mixed with the red colour of Woodpecker. Oriole became… orange!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "\"O-o-range, o-o-riole! O-o-range, o-o-riole!\" The parrots teased Oriole. Oriole chased after them angrily."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"Oh, Grandfather Magic!\" cried the parrots. \"Please save us!\" \"Come, let me paint you all green,\" he offered."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "The green parrots showed off their colour to Kingfisher. \"Where did you get this beautiful colour, dear parrots?\" \"Go to Grandfather Magic!\" they chirped. Kingfisher liked the colour of the sky. So Grandfather Magic turned her blue."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Kingfisher went to meet Woodpecker. As they were talking, Pigeon crashed into them. \"Oh no!"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "A little bit of red from Woodpecker mixed with a little bit of blue from Kingfisher. Pigeon looked at the smudge of purple on her. \"Purple looks good on me,\" she thought."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "While Grandfather Magic painted Pigeon purple, all the birds joined them. What a wonderful rainbow of colours!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "after",
+    "all",
+    "am",
+    "at",
+    "beautiful",
+    "bird",
+    "bit",
+    "blue",
+    "by",
+    "colour",
+    "come",
+    "did",
+    "down",
+    "favourite",
+    "from",
+    "get",
+    "go",
+    "good",
+    "green",
+    "he",
+    "how",
+    "i",
+    "into",
+    "is",
+    "let",
+    "liked",
+    "little",
+    "look",
+    "make",
+    "meet",
+    "more",
+    "no",
+    "now",
+    "of",
+    "off",
+    "oh",
+    "on",
+    "once",
+    "orange",
+    "paint",
+    "please",
+    "red",
+    "said",
+    "same",
+    "save",
+    "she",
+    "so",
+    "talking",
+    "than",
+    "the",
+    "they",
+    "this",
+    "thought",
+    "time",
+    "to",
+    "too",
+    "wanted",
+    "was",
+    "went",
+    "were",
+    "what",
+    "where",
+    "while",
+    "white",
+    "will",
+    "with",
+    "yellow",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "after",
+    "all",
+    "angrily",
+    "apart",
+    "as",
+    "at",
+    "beautiful",
+    "bird",
+    "birds",
+    "bit",
+    "blue",
+    "by",
+    "calm",
+    "colour",
+    "colours",
+    "come",
+    "dear",
+    "down",
+    "during",
+    "favourite",
+    "flower",
+    "from",
+    "get",
+    "go",
+    "good",
+    "grandfather",
+    "green",
+    "he",
+    "how",
+    "i",
+    "into",
+    "let",
+    "little",
+    "look",
+    "looks",
+    "magic",
+    "make",
+    "meet",
+    "more",
+    "no",
+    "now",
+    "of",
+    "off",
+    "oh",
+    "on",
+    "once",
+    "orange",
+    "paint",
+    "parrots",
+    "please",
+    "purple",
+    "rainbow",
+    "range",
+    "red",
+    "same",
+    "save",
+    "she",
+    "sky",
+    "so",
+    "than",
+    "the",
+    "they",
+    "this",
+    "thought",
+    "time",
+    "to",
+    "too",
+    "upon",
+    "what",
+    "where",
+    "while",
+    "white",
+    "will",
+    "with",
+    "wonderful",
+    "yellow",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "after",
+     "page": 7
+    },
+    {
+     "word": "all",
+     "page": 1
+    },
+    {
+     "word": "angrily",
+     "page": 7
+    },
+    {
+     "word": "apart",
+     "page": 6
+    },
+    {
+     "word": "as",
+     "page": 3
+    },
+    {
+     "word": "at",
+     "page": 2
+    },
+    {
+     "word": "beautiful",
+     "page": 1
+    },
+    {
+     "word": "birds",
+     "page": 1
+    },
+    {
+     "word": "bit",
+     "page": 11
+    },
+    {
+     "word": "by",
+     "page": 6
+    },
+    {
+     "word": "calm",
+     "page": 6
+    },
+    {
+     "word": "colour",
+     "page": 1
+    },
+    {
+     "word": "colours",
+     "page": 12
+    },
+    {
+     "word": "come",
+     "page": 1
+    },
+    {
+     "word": "dear",
+     "page": 9
+    },
+    {
+     "word": "down",
+     "page": 6
+    },
+    {
+     "word": "during",
+     "page": 6
+    },
+    {
+     "word": "favourite",
+     "page": 3
+    },
+    {
+     "word": "flower",
+     "page": 3
+    },
+    {
+     "word": "from",
+     "page": 11
+    },
+    {
+     "word": "get",
+     "page": 9
+    },
+    {
+     "word": "go",
+     "page": 9
+    },
+    {
+     "word": "good",
+     "page": 11
+    },
+    {
+     "word": "grandfather",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 8
+    },
+    {
+     "word": "into",
+     "page": 10
+    },
+    {
+     "word": "let",
+     "page": 8
+    },
+    {
+     "word": "little",
+     "page": 2
+    },
+    {
+     "word": "look",
+     "page": 2
+    },
+    {
+     "word": "looks",
+     "page": 11
+    },
+    {
+     "word": "magic",
+     "page": 1
+    },
+    {
+     "word": "make",
+     "page": 1
+    },
+    {
+     "word": "meet",
+     "page": 10
+    },
+    {
+     "word": "now",
+     "page": 2
+    },
+    {
+     "word": "of",
+     "page": 6
+    },
+    {
+     "word": "off",
+     "page": 9
+    },
+    {
+     "word": "oh",
+     "page": 8
+    },
+    {
+     "word": "on",
+     "page": 11
+    },
+    {
+     "word": "once",
+     "page": 1
+    },
+    {
+     "word": "paint",
+     "page": 1
+    },
+    {
+     "word": "parrots",
+     "page": 7
+    },
+    {
+     "word": "please",
+     "page": 8
+    },
+    {
+     "word": "rainbow",
+     "page": 12
+    },
+    {
+     "word": "range",
+     "page": 7
+    },
+    {
+     "word": "save",
+     "page": 8
+    },
+    {
+     "word": "she",
+     "page": 2
+    },
+    {
+     "word": "sky",
+     "page": 9
+    },
+    {
+     "word": "so",
+     "page": 9
+    },
+    {
+     "word": "than",
+     "page": 5
+    },
+    {
+     "word": "they",
+     "page": 9
+    },
+    {
+     "word": "this",
+     "page": 3
+    },
+    {
+     "word": "thought",
+     "page": 11
+    },
+    {
+     "word": "time",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "too",
+     "page": 2
+    },
+    {
+     "word": "upon",
+     "page": 1
+    },
+    {
+     "word": "what",
+     "page": 12
+    },
+    {
+     "word": "while",
+     "page": 12
+    },
+    {
+     "word": "will",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 6
+    },
+    {
+     "word": "wonderful",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "bookId": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+   "title": "The Journalist",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Once there was a girl from Mandalay named Amar. She was known for her stubbornness. Amar got her stubbornness from her family. She grew up beside strong women who worked hard. Her grandmother and later her mother owned a tobacco factory. It was very unusual for women to own businesses in that time."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Like the other women in her family, Amar liked to push boundaries. When she was 10 years old, she enjoyed jumping onto the backs of moving horse carts. When the driver waved his whip at her, little Amar laughed."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Amar was born a fighter, and she grew up to fight for democracy. Her weapon was her pen. She translated important books, and wrote news articles, short stories, and books about people’s lives, called biographies. She fought for democracy and workers’ and women’s rights."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Amar and her husband Hla, another journalist, worked hard and fought together for independence. They started a newspaper, Ludu Thadin-sa, which became popular because it was smart and unafraid to speak the truth. People began to call the couple Ludu Daw Amar and Ludu U Hla. In 1962,a military general named Ne Win seized power through a coup and took over the country. Ludu Daw Amar and Ludu U Hla bravely led the opposition. The military regime harassed and imprisoned them again and again, but they never stopped."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "When her husband died, Ludu Daw Amar did not stop. She continued to write until she was 90 years old. Throughout her life, the authorities tried to stop her from writing the truth. But Ludu Daw Amar persisted."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Use these prompts to write your own story on a piece of paper. When are you happiest? What do you love doing? Life can be tough sometimes. Describe a tough moment in your life that you overcame. Tell a story of you future. What do you dream of doing?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Draw your portrait."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "again",
+    "and",
+    "another",
+    "are",
+    "at",
+    "back",
+    "be",
+    "because",
+    "began",
+    "beside",
+    "book",
+    "born",
+    "but",
+    "call",
+    "can",
+    "country",
+    "couple",
+    "did",
+    "do",
+    "doing",
+    "draw",
+    "dream",
+    "driver",
+    "family",
+    "for",
+    "from",
+    "future",
+    "girl",
+    "grandmother",
+    "hard",
+    "hi",
+    "horse",
+    "husband",
+    "important",
+    "in",
+    "it",
+    "known",
+    "later",
+    "life",
+    "like",
+    "liked",
+    "little",
+    "live",
+    "love",
+    "mother",
+    "moving",
+    "never",
+    "new",
+    "newspaper",
+    "not",
+    "of",
+    "old",
+    "on",
+    "once",
+    "other",
+    "over",
+    "own",
+    "paper",
+    "people",
+    "power",
+    "right",
+    "she",
+    "short",
+    "sometimes",
+    "speak",
+    "stop",
+    "story",
+    "strong",
+    "tell",
+    "that",
+    "the",
+    "there",
+    "they",
+    "through",
+    "time",
+    "to",
+    "together",
+    "took",
+    "until",
+    "up",
+    "use",
+    "very",
+    "was",
+    "what",
+    "when",
+    "which",
+    "who",
+    "win",
+    "women",
+    "worker",
+    "write",
+    "writing",
+    "year",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "again",
+    "and",
+    "another",
+    "at",
+    "backs",
+    "be",
+    "because",
+    "books",
+    "born",
+    "but",
+    "call",
+    "can",
+    "country",
+    "do",
+    "draw",
+    "dream",
+    "factory",
+    "family",
+    "for",
+    "from",
+    "future",
+    "girl",
+    "grandmother",
+    "hard",
+    "horse",
+    "husband",
+    "important",
+    "in",
+    "it",
+    "later",
+    "life",
+    "like",
+    "little",
+    "lives",
+    "love",
+    "moment",
+    "mother",
+    "never",
+    "news",
+    "newspaper",
+    "not",
+    "of",
+    "old",
+    "on",
+    "once",
+    "onto",
+    "other",
+    "over",
+    "own",
+    "paper",
+    "pen",
+    "people",
+    "piece",
+    "popular",
+    "power",
+    "push",
+    "rights",
+    "she",
+    "short",
+    "smart",
+    "sometimes",
+    "speak",
+    "stop",
+    "stories",
+    "story",
+    "strong",
+    "tell",
+    "that",
+    "the",
+    "there",
+    "they",
+    "through",
+    "time",
+    "to",
+    "together",
+    "tough",
+    "truth",
+    "until",
+    "up",
+    "use",
+    "very",
+    "what",
+    "when",
+    "which",
+    "who",
+    "win",
+    "workers",
+    "write",
+    "years",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 3
+    },
+    {
+     "word": "again",
+     "page": 4
+    },
+    {
+     "word": "another",
+     "page": 4
+    },
+    {
+     "word": "at",
+     "page": 2
+    },
+    {
+     "word": "backs",
+     "page": 2
+    },
+    {
+     "word": "be",
+     "page": 6
+    },
+    {
+     "word": "because",
+     "page": 4
+    },
+    {
+     "word": "books",
+     "page": 3
+    },
+    {
+     "word": "born",
+     "page": 3
+    },
+    {
+     "word": "but",
+     "page": 4
+    },
+    {
+     "word": "call",
+     "page": 4
+    },
+    {
+     "word": "country",
+     "page": 4
+    },
+    {
+     "word": "do",
+     "page": 6
+    },
+    {
+     "word": "draw",
+     "page": 7
+    },
+    {
+     "word": "dream",
+     "page": 6
+    },
+    {
+     "word": "factory",
+     "page": 1
+    },
+    {
+     "word": "family",
+     "page": 1
+    },
+    {
+     "word": "for",
+     "page": 1
+    },
+    {
+     "word": "from",
+     "page": 1
+    },
+    {
+     "word": "future",
+     "page": 6
+    },
+    {
+     "word": "girl",
+     "page": 1
+    },
+    {
+     "word": "grandmother",
+     "page": 1
+    },
+    {
+     "word": "hard",
+     "page": 1
+    },
+    {
+     "word": "husband",
+     "page": 4
+    },
+    {
+     "word": "important",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "later",
+     "page": 1
+    },
+    {
+     "word": "life",
+     "page": 5
+    },
+    {
+     "word": "like",
+     "page": 2
+    },
+    {
+     "word": "little",
+     "page": 2
+    },
+    {
+     "word": "lives",
+     "page": 3
+    },
+    {
+     "word": "love",
+     "page": 6
+    },
+    {
+     "word": "moment",
+     "page": 6
+    },
+    {
+     "word": "mother",
+     "page": 1
+    },
+    {
+     "word": "never",
+     "page": 4
+    },
+    {
+     "word": "news",
+     "page": 3
+    },
+    {
+     "word": "newspaper",
+     "page": 4
+    },
+    {
+     "word": "not",
+     "page": 5
+    },
+    {
+     "word": "of",
+     "page": 2
+    },
+    {
+     "word": "old",
+     "page": 2
+    },
+    {
+     "word": "on",
+     "page": 6
+    },
+    {
+     "word": "once",
+     "page": 1
+    },
+    {
+     "word": "onto",
+     "page": 2
+    },
+    {
+     "word": "other",
+     "page": 2
+    },
+    {
+     "word": "over",
+     "page": 4
+    },
+    {
+     "word": "own",
+     "page": 1
+    },
+    {
+     "word": "paper",
+     "page": 6
+    },
+    {
+     "word": "pen",
+     "page": 3
+    },
+    {
+     "word": "people",
+     "page": 3
+    },
+    {
+     "word": "piece",
+     "page": 6
+    },
+    {
+     "word": "popular",
+     "page": 4
+    },
+    {
+     "word": "power",
+     "page": 4
+    },
+    {
+     "word": "push",
+     "page": 2
+    },
+    {
+     "word": "rights",
+     "page": 3
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "smart",
+     "page": 4
+    },
+    {
+     "word": "sometimes",
+     "page": 6
+    },
+    {
+     "word": "speak",
+     "page": 4
+    },
+    {
+     "word": "stop",
+     "page": 5
+    },
+    {
+     "word": "stories",
+     "page": 3
+    },
+    {
+     "word": "story",
+     "page": 6
+    },
+    {
+     "word": "strong",
+     "page": 1
+    },
+    {
+     "word": "tell",
+     "page": 6
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "there",
+     "page": 1
+    },
+    {
+     "word": "they",
+     "page": 4
+    },
+    {
+     "word": "through",
+     "page": 4
+    },
+    {
+     "word": "time",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "together",
+     "page": 4
+    },
+    {
+     "word": "tough",
+     "page": 6
+    },
+    {
+     "word": "truth",
+     "page": 4
+    },
+    {
+     "word": "until",
+     "page": 5
+    },
+    {
+     "word": "up",
+     "page": 1
+    },
+    {
+     "word": "use",
+     "page": 6
+    },
+    {
+     "word": "very",
+     "page": 1
+    },
+    {
+     "word": "what",
+     "page": 6
+    },
+    {
+     "word": "when",
+     "page": 2
+    },
+    {
+     "word": "who",
+     "page": 1
+    },
+    {
+     "word": "win",
+     "page": 4
+    },
+    {
+     "word": "workers",
+     "page": 3
+    },
+    {
+     "word": "write",
+     "page": 5
+    },
+    {
+     "word": "years",
+     "page": 2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,605 @@
+{
+ "items": [
+  {
+   "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "opening": {
+    "illustration": 1,
+    "word": "plane"
+   },
+   "words": [
+    "plane",
+    "train",
+    "bus",
+    "boat",
+    "far"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "비행기를 탈까 고민하는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      5,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "기차역이 아주 멀다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      8,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "마을에 버스가 한 대뿐이라고 하는 장면은?",
+     "choices": [
+      8,
+      11
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "탈것을 고민한 순서대로 장면을 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 본 탈것 중 하나를 집에서 찾아 말해 보기",
+   "talk_card": {
+    "question_ko": "여러분이라면 무엇을 타고 싶나요?",
+    "answer_en": "I see a bus."
+   },
+   "taught": [
+    "afraid",
+    "bicycle",
+    "boat",
+    "bus",
+    "helicopter",
+    "plane",
+    "train",
+    "tractor"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+   "opening": {
+    "illustration": 0,
+    "word": "little"
+   },
+   "words": [
+    "big",
+    "small",
+    "star",
+    "little",
+    "cat"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "개미가 자기가 크다고 말하는 장면은?",
+     "choices": [
+      0,
+      1,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "코끼리가 하늘을 올려다보는 마지막 장면은?",
+     "choices": [
+      3,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "고양이가 자기가 크다고 말하는 장면은?",
+     "choices": [
+      2,
+      4,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "작은 동물부터 큰 동물 순서로 장면을 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "집 안에서 큰 것과 작은 것을 하나씩 찾아보기",
+   "talk_card": {
+    "question_ko": "코끼리는 마지막에 뭐라고 했을까요?",
+    "answer_en": "I am small."
+   },
+   "taught": [
+    "squirrel",
+    "hyena",
+    "rhinoceros",
+    "sky",
+    "stars",
+    "plants",
+    "little",
+    "wide"
+   ],
+   "names": [
+    "Ant",
+    "Squirrel",
+    "Cat",
+    "Hyena",
+    "Rhinoceros",
+    "Elephant"
+   ]
+  },
+  {
+   "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "opening": {
+    "illustration": 5,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "dog",
+    "bird",
+    "where"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이를 찾는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      5,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "강아지를 찾는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "새를 찾는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      3,
+      9
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "숨은 동물을 찾아 어디에 있는지 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "집에서 장난감 하나를 숨기고 어디 있는지 물어보기",
+   "talk_card": {
+    "question_ko": "강아지는 어디에 있을까요?",
+    "answer_en": "Where is the dog?"
+   },
+   "taught": [
+    "chicken",
+    "lizard",
+    "snail"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+   "opening": {
+    "illustration": 7,
+    "word": "happy"
+   },
+   "words": [
+    "happy",
+    "going",
+    "all",
+    "very",
+    "we"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "모두 시엠립으로 간다고 하는 장면은?",
+     "choices": [
+      0,
+      3,
+      7
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "아주 행복하다고 말하는 장면은?",
+     "choices": [
+      6,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "We are all very happy. 를 따라 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "가족과 함께 가고 싶은 곳 이야기해 보기",
+   "talk_card": {
+    "question_ko": "친구들은 기분이 어땠을까요?",
+    "answer_en": "We are all very happy."
+   },
+   "taught": [
+    "going",
+    "happy",
+    "all",
+    "from",
+    "very",
+    "we",
+    "to"
+   ],
+   "names": [
+    "Sareoun",
+    "Senglang",
+    "Phuthorng",
+    "Sos",
+    "Rumdoul",
+    "Narat",
+    "Kola"
+   ]
+  },
+  {
+   "bookId": "631d996a-2584-4b27-ab8a-3d721da35368",
+   "opening": {
+    "illustration": 1,
+    "word": "see"
+   },
+   "words": [
+    "see",
+    "hear",
+    "touch",
+    "eye",
+    "food"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이와 쥐를 보는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      4,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "버스와 자동차 소리를 듣는 장면은?",
+     "choices": [
+      4,
+      6,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "딱딱한 책을 만지는 장면은?",
+     "choices": [
+      10,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "눈, 귀, 코, 혀, 손가락 중 어떤 감각을 쓰는지 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 보고 듣고 만진 것을 하나씩 말해 보기",
+   "talk_card": {
+    "question_ko": "눈으로 무엇을 볼 수 있나요?",
+    "answer_en": "I can see a cat."
+   },
+   "taught": [
+    "eyes",
+    "ears",
+    "nose",
+    "tongue",
+    "fingers",
+    "smell",
+    "taste",
+    "touch"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+   "opening": {
+    "illustration": 1,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "dog",
+    "horse",
+    "cow",
+    "car"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "할머니가 검은 냄비로 요리하는 장면은?",
+     "choices": [
+      0,
+      1,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "소가 발을 밟고 서 있는 장면은?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "개와 함께 차를 모는 장면은?",
+     "choices": [
+      3,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "동물들이 나온 순서대로 장면을 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "좋아하는 동물 소리를 흉내 내 보기",
+   "talk_card": {
+    "question_ko": "이야기에 나온 동물은 무엇인가요?",
+    "answer_en": "I see a dog and a cat."
+   },
+   "taught": [
+    "donkey",
+    "grandmother",
+    "bucket",
+    "grass",
+    "milk",
+    "pot",
+    "strong",
+    "sing"
+   ],
+   "names": [
+    "Khotso",
+    "Thabo",
+    "Neo",
+    "Ntate Phakane",
+    "Thabang"
+   ]
+  },
+  {
+   "bookId": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+   "opening": {
+    "illustration": 4,
+    "word": "kitchen"
+   },
+   "words": [
+    "kitchen",
+    "bedroom",
+    "bathroom",
+    "door",
+    "window",
+    "garden"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "부엌이 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      4,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "문이 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      5,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "집 안의 방과 물건 이름을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "집 안 방 이름을 영어로 하나씩 말해 보기",
+   "talk_card": {
+    "question_ko": "창문은 영어로 무엇일까요?",
+    "answer_en": "I see the door."
+   },
+   "taught": [
+    "room",
+    "kitchen",
+    "door",
+    "window",
+    "table",
+    "chair",
+    "garden"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "64cadb30-5c3c-48f1-9809-a28ce8a54c63",
+   "opening": {
+    "illustration": 0,
+    "word": "egg"
+   },
+   "words": [
+    "egg",
+    "not"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "'우리 알'이라고 하는 마지막 장면은?",
+     "choices": [
+      9,
+      10
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "'내 알이 아니야'라고 하는 장면은?",
+     "choices": [
+      1,
+      2
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "Not my egg. 를 따라 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "달걀을 보며 알이라는 말을 따라 해 보기",
+   "talk_card": {
+    "question_ko": "이 책에 나온 것은 무엇인가요?",
+    "answer_en": "I see the egg."
+   },
+   "taught": [
+    "egg",
+    "not"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+   "opening": {
+    "illustration": 1,
+    "word": "dog"
+   },
+   "words": [
+    "dog",
+    "bird",
+    "run",
+    "walk",
+    "catch"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "개가 새를 보고 쫓아가는 장면은?",
+     "choices": [
+      2,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "왕이 개를 붙잡는 장면은?",
+     "choices": [
+      3,
+      5,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "뚱뚱하던 왕이 날씬해진 마지막 장면은?",
+     "choices": [
+      0,
+      4,
+      6
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "왕과 개가 달린 순서대로 장면을 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "집에서 달리기 흉내를 내며 run 말해 보기",
+   "talk_card": {
+    "question_ko": "개는 무엇을 할 수 있나요?",
+    "answer_en": "The dog can run."
+   },
+   "taught": [
+    "fat",
+    "king",
+    "thin",
+    "runs",
+    "catches",
+    "sees",
+    "days",
+    "walk"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+   "opening": {
+    "illustration": 0,
+    "word": "door"
+   },
+   "words": [
+    "door",
+    "mother",
+    "friend",
+    "drink",
+    "visitor"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "문을 두드리는 소리가 나는 장면은?",
+     "choices": [
+      0,
+      2,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "알라케가 마실 것을 권하는 장면은?",
+     "choices": [
+      4,
+      5,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 알라케를 자랑스러워하는 장면은?",
+     "choices": [
+      3,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "손님이 오고 맞이하는 순서대로 장면을 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "손님이 오면 문 앞에서 인사하는 연습하기",
+   "talk_card": {
+    "question_ko": "문 앞에 누가 있을까요?",
+    "answer_en": "A friend is at the door."
+   },
+   "taught": [
+    "knock",
+    "loud",
+    "door",
+    "mummy",
+    "drink",
+    "welcome",
+    "proud",
+    "perfect"
+   ],
+   "names": [
+    "Alake",
+    "Hassan"
+   ]
+  }
+ ]
+}

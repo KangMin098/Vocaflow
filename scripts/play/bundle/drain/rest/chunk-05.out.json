@@ -1,0 +1,629 @@
+{
+ "items": [
+  {
+   "bookId": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+   "opening": {
+    "illustration": 0,
+    "word": "school"
+   },
+   "words": [
+    "brother",
+    "school",
+    "friend",
+    "different",
+    "language"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "알리자가 큰 장터를 본 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "알리자가 오빠 친구들에게 인사를 나눈 장면을 찾아요.",
+     "choices": [
+      10,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "꽃과 새가 모두 똑같다면 어떨지 말한 장면은?",
+     "choices": [
+      4,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "이야기 장면을 처음부터 끝까지 순서대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 만난 사람 중 나와 다른 점 하나를 찾아 말해 보기",
+   "talk_card": {
+    "question_ko": "우리는 서로 어떻게 다른가요?",
+    "answer_en": "We are different."
+   },
+   "taught": [
+    "brother",
+    "celebrate",
+    "festivals",
+    "languages",
+    "friends",
+    "important",
+    "understand",
+    "special"
+   ],
+   "names": [
+    "Aliza"
+   ]
+  },
+  {
+   "bookId": "b610a058-76d0-46f2-af07-064fd7e37a90",
+   "opening": {
+    "illustration": 7,
+    "word": "orange"
+   },
+   "words": [
+    "one",
+    "two",
+    "three",
+    "many",
+    "orange"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "오렌지가 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "바나나가 세 개 나오는 장면을 찾아요.",
+     "choices": [
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "포도가 많이 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      14,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "과일 이름을 소리 내어 따라 말하며 하나, 둘 세어 보게 해 주세요."
+   },
+   "home_mission_ko": "집에 있는 과일을 하나, 둘 세어 보기",
+   "talk_card": {
+    "question_ko": "오렌지가 몇 개 보이나요?",
+    "answer_en": "I can see one orange."
+   },
+   "taught": [
+    "fruit",
+    "apple",
+    "banana",
+    "grapes",
+    "mango",
+    "oranges",
+    "watermelon",
+    "grape"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+   "opening": {
+    "illustration": 0,
+    "word": "friend"
+   },
+   "words": [
+    "dress",
+    "birthday",
+    "fun",
+    "love",
+    "orange"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "생일 케이크 모습으로 꾸미는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아주 주황색 당근으로 꾸미는 장면을 찾아요.",
+     "choices": [
+      8,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "커다란 고래인 척하는 장면은?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "장면 속에서 주인공이 꾸민 모습을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "파티에 간다면 무엇으로 꾸밀지 이야기해 보기",
+   "talk_card": {
+    "question_ko": "파티에 무엇으로 꾸밀래요?",
+    "answer_en": "I like to dress up."
+   },
+   "taught": [
+    "birthday",
+    "cake",
+    "carrot",
+    "dress",
+    "party",
+    "whale",
+    "pretend",
+    "wear"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
+   "opening": {
+    "illustration": 1,
+    "word": "sun"
+   },
+   "words": [
+    "sun",
+    "moon",
+    "star",
+    "rain",
+    "tree",
+    "bird"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "달에게 인사하는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "비에게 인사하는 장면을 찾아요.",
+     "choices": [
+      10,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "하늘을 나는 새에게 인사하는 장면은?",
+     "choices": [
+      11,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "자연에게 Hello 하고 인사하며 낱말을 따라 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "밖에서 해, 나무, 새를 찾아 인사해 보기",
+   "talk_card": {
+    "question_ko": "해에게 뭐라고 인사할까요?",
+    "answer_en": "I see the sun."
+   },
+   "taught": [
+    "sun",
+    "moon",
+    "wind",
+    "rain",
+    "grass",
+    "thunder",
+    "lightning",
+    "star"
+   ],
+   "names": [
+    "Lolo"
+   ]
+  },
+  {
+   "bookId": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+   "opening": {
+    "illustration": 0,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "dog",
+    "hat",
+    "shoe",
+    "new",
+    "old"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "개가 모자를 받는 장면은 어느 쪽일까요?",
+     "choices": [
+      12,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "개가 새 신발을 신는 장면을 찾아요.",
+     "choices": [
+      13,
+      14
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "춥고 어두운 밤 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      16
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "옷을 고르는 순서를 떠올리며 장면을 차례로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 입은 옷이 크고 작은지 말해 보기",
+   "talk_card": {
+    "question_ko": "모자가 어떤가요?",
+    "answer_en": "The hat is big."
+   },
+   "taught": [
+    "clean",
+    "dirty",
+    "jacket",
+    "pants",
+    "shirt",
+    "shoes",
+    "warm",
+    "wet"
+   ],
+   "names": [
+    "Cat",
+    "Dog"
+   ]
+  },
+  {
+   "bookId": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+   "opening": {
+    "illustration": 0,
+    "word": "big"
+   },
+   "words": [
+    "big",
+    "surprise",
+    "water",
+    "table",
+    "red",
+    "green"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "엄마가 냄비에 물을 붓는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "둥글고 빨간 토마토가 나오는 장면을 찾아요.",
+     "choices": [
+      5,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "수박이 냄비에 너무 크다고 말하는 장면은?",
+     "choices": [
+      8,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "장면 속에서 냄비에 넣을 재료를 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 저녁에 먹을 음식 재료를 함께 찾아보기",
+   "talk_card": {
+    "question_ko": "어떤 색 음식을 먹을까요?",
+    "answer_en": "We can eat red and green."
+   },
+   "taught": [
+    "pot",
+    "supper",
+    "stove",
+    "tomatoes",
+    "potatoes",
+    "bread",
+    "watermelon",
+    "surprise"
+   ],
+   "names": [
+    "Sam",
+    "Mama"
+   ]
+  },
+  {
+   "bookId": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+   "opening": {
+    "illustration": 0,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "bed",
+    "window",
+    "room",
+    "behind",
+    "under"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이가 침대 아래에 있는지 묻는 장면은?",
+     "choices": [
+      1,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "고양이가 창문 밖으로 뛰어나가는 장면을 찾아요.",
+     "choices": [
+      2,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "고양이가 찬장 안에 숨어 있는 장면은?",
+     "choices": [
+      7,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "장면마다 고양이가 어디에 있는지 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "집에서 물건이 어디에 있는지 말해 보기",
+   "talk_card": {
+    "question_ko": "고양이는 어디에 있나요?",
+    "answer_en": "The cat is on the bed."
+   },
+   "taught": [
+    "cupboard",
+    "basket",
+    "box",
+    "curtain",
+    "bed",
+    "behind",
+    "window",
+    "under"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+   "opening": {
+    "illustration": 0,
+    "word": "dog"
+   },
+   "words": [
+    "dog",
+    "eat",
+    "green",
+    "red",
+    "orange",
+    "yellow"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "냄새나는 초록 양말을 찾는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "주황색 오렌지와 호박이 나오는 장면을 찾아요.",
+     "choices": [
+      8,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "무지개를 먹을 수 있다고 말하는 장면은?",
+     "choices": [
+      10,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "장면 속에서 같은 색 먹을거리를 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "먹을 수 있는 빨간색 음식 찾아 말해 보기",
+   "talk_card": {
+    "question_ko": "어떤 색을 먹을 수 있나요?",
+    "answer_en": "I can eat red and green."
+   },
+   "taught": [
+    "rainbow",
+    "nose",
+    "tomatoes",
+    "bananas",
+    "oranges",
+    "sweet",
+    "juicy",
+    "salty"
+   ],
+   "names": [
+    "Pabi",
+    "Boo"
+   ]
+  },
+  {
+   "bookId": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+   "opening": {
+    "illustration": 0,
+    "word": "morning"
+   },
+   "words": [
+    "morning",
+    "family",
+    "school",
+    "tea",
+    "late",
+    "ready"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "마마가 차를 쏟는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "진지가 시리얼을 허겁지겁 먹는 장면을 찾아요.",
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "학교에 늦는다고 서두르라고 하는 장면은?",
+     "choices": [
+      9,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "아침 장면을 순서대로 놓으며 누가 서두르는지 따라가 보게 해 주세요."
+   },
+   "home_mission_ko": "아침에 준비할 일을 순서대로 말해 보기",
+   "talk_card": {
+    "question_ko": "학교에 늦었나요?",
+    "answer_en": "It is late for school."
+   },
+   "taught": [
+    "hurry",
+    "slow",
+    "soccer",
+    "school",
+    "morning",
+    "tea",
+    "late",
+    "ready"
+   ],
+   "names": [
+    "Thabo",
+    "Mama",
+    "Baba",
+    "Zinzi"
+   ]
+  },
+  {
+   "bookId": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+   "opening": {
+    "illustration": 0,
+    "word": "house"
+   },
+   "words": [
+    "clean",
+    "house",
+    "hand",
+    "food",
+    "mouth",
+    "out"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "집을 깨끗이 하자고 하는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "더러운 것을 만진 뒤 손을 씻어야 하는 장면을 찾아요.",
+     "choices": [
+      3,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "음식을 나눌 때 국자를 쓰는 장면은?",
+     "choices": [
+      4,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "손 씻는 차례를 그림으로 따라가 보게 해 주세요."
+   },
+   "home_mission_ko": "밥 먹기 전에 비누로 손을 씻어 보기",
+   "talk_card": {
+    "question_ko": "우리는 무엇을 깨끗이 할까요?",
+    "answer_en": "I clean the house."
+   },
+   "taught": [
+    "clean",
+    "dirty",
+    "face",
+    "food",
+    "hands",
+    "house",
+    "lazy",
+    "wash"
+   ],
+   "names": []
+  }
+ ]
+}

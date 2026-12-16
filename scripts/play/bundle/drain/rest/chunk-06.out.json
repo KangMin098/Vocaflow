@@ -1,0 +1,652 @@
+{
+ "items": [
+  {
+   "bookId": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+   "opening": {
+    "illustration": 0,
+    "word": "come"
+   },
+   "words": [
+    "cat",
+    "come",
+    "back",
+    "play",
+    "sit",
+    "stay"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이에게 바구니에 앉으라고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "고양이가 너무 높은 곳에 올라간 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      0,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "인사하며 고양이가 돌아왔냐고 묻는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      3,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "같은 말이 계속 나와요. 함께 따라 말하며 읽어 보세요."
+   },
+   "home_mission_ko": "집에서 고양이 그림이나 인형을 보며 cat 하고 말해 보세요.",
+   "talk_card": {
+    "question_ko": "그림 속에 무엇이 보이나요?",
+    "answer_en": "I see a cat."
+   },
+   "taught": [
+    "come",
+    "back",
+    "play",
+    "stay",
+    "sit",
+    "basket",
+    "high",
+    "outside"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "opening": {
+    "illustration": 0,
+    "word": "story"
+   },
+   "words": [
+    "story",
+    "night",
+    "tell",
+    "listen",
+    "talk",
+    "save"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "말하는 개구리 이야기가 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "하늘을 나는 코끼리 이야기가 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      2,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "호랑이가 구덩이에 빠지는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      0,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "이야기가 나온 차례대로 장면을 놓아 보세요."
+   },
+   "home_mission_ko": "잠자기 전에 오늘 들은 이야기를 한 줄로 말해 보세요.",
+   "talk_card": {
+    "question_ko": "잠자기 전에 나는 무엇을 듣나요?",
+    "answer_en": "I listen to a story."
+   },
+   "taught": [
+    "story",
+    "night",
+    "tells",
+    "listen",
+    "fox",
+    "hole",
+    "king",
+    "clever"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "opening": {
+    "illustration": 0,
+    "word": "sister"
+   },
+   "words": [
+    "sister",
+    "little",
+    "quiet",
+    "dad",
+    "school",
+    "feel"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "동생이 가끔 괴물로 변한다고 소개되는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      5,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "괴물이 조용히 있고 싶어 하는 목요일 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      2,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아빠가 최고의 괴물 조련사라고 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      8,
+      0
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "월요일부터 금요일까지 장면을 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "가족이 화났을 때 어떻게 도울 수 있을지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "괴물로 변하는 아이는 누구일까요?",
+    "answer_en": "She is a little sister."
+   },
+   "taught": [
+    "because",
+    "bigger",
+    "cute",
+    "dad",
+    "feel",
+    "little",
+    "quiet",
+    "sister"
+   ],
+   "names": [
+    "Lwando",
+    "Oyiso"
+   ]
+  },
+  {
+   "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+   "opening": {
+    "illustration": 6,
+    "word": "look"
+   },
+   "words": [
+    "look",
+    "bird",
+    "tree",
+    "sun",
+    "see",
+    "live"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "키 큰 기린이 없다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      3,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "바위 언덕이 햇빛에 빛나는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      6,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "바위너구리를 발견하고 부르는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      4,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "언덕 그림에서 숨어 있는 동물을 찾아 보세요."
+   },
+   "home_mission_ko": "산책길에서 새나 나무를 하나 찾아 보세요.",
+   "talk_card": {
+    "question_ko": "언덕에서 무엇이 보이나요?",
+    "answer_en": "I see a bird."
+   },
+   "taught": [
+    "birds",
+    "giraffes",
+    "hill",
+    "leaves",
+    "lions",
+    "rocky",
+    "special",
+    "stone"
+   ],
+   "names": [
+    "Luvo",
+    "Makhulu"
+   ]
+  },
+  {
+   "bookId": "6e6c6cad-6877-4570-9412-64458bfddba3",
+   "opening": {
+    "illustration": 0,
+    "word": "mother"
+   },
+   "words": [
+    "mother",
+    "visit",
+    "animal",
+    "cat",
+    "swim",
+    "happy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "길에서 양과 오토바이 택시를 보는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      6,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "동물 공원에서 여러 동물을 보는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      10,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "바닷가에서 헤엄치는 장면은 어느 쪽일까요?",
+     "choices": [
+      12,
+      8,
+      13
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "아리아나가 보게 될 것들을 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "가 보고 싶은 나라와 거기서 하고 싶은 일을 말해 보세요.",
+   "talk_card": {
+    "question_ko": "아리아나는 미국 집에서 무엇을 키우나요?",
+    "answer_en": "She has a cat."
+   },
+   "taught": [
+    "born",
+    "celebrate",
+    "climb",
+    "crops",
+    "farmers",
+    "market",
+    "ocean",
+    "village"
+   ],
+   "names": [
+    "Ariana"
+   ]
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "opening": {
+    "illustration": 8,
+    "word": "computer"
+   },
+   "words": [
+    "computer",
+    "game",
+    "car",
+    "doctor",
+    "movie",
+    "machine"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "코딩을 비밀 언어에 비유하는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      8,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "코드를 컴퓨터에 쓴다고 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      4,
+      16
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "영화와 비디오 게임을 만드는 데 쓰인다고 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      12,
+      14
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "코딩으로 만든 물건이 어디에 있는지 그림에서 찾아 보세요."
+   },
+   "home_mission_ko": "집에서 컴퓨터로 만든 것을 하나 찾아 말해 보세요.",
+   "talk_card": {
+    "question_ko": "코딩할 때 꼭 필요한 기계는 무엇일까요?",
+    "answer_en": "It is a computer."
+   },
+   "taught": [
+    "bridges",
+    "buildings",
+    "create",
+    "design",
+    "doctors",
+    "games",
+    "language",
+    "robots"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "7d1d7aea-2e30-4ec5-9b06-52462948b18c",
+   "opening": {
+    "illustration": 7,
+    "word": "bear"
+   },
+   "words": [
+    "bear",
+    "baby",
+    "ice",
+    "nice",
+    "sleep",
+    "night"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "곰 인형이 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      5,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아기가 슬퍼하는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      9,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "잘 자라고 인사하는 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      10,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "소리 나는 말을 아기와 함께 따라 해 보세요."
+   },
+   "home_mission_ko": "밤에 잠자기 전에 Night night 하고 인사해 보세요.",
+   "talk_card": {
+    "question_ko": "인형을 잃어버린 아기는 기분이 어떤가요?",
+    "answer_en": "The baby is sad."
+   },
+   "taught": [
+    "baby",
+    "choose",
+    "ice",
+    "night",
+    "sad",
+    "shoes",
+    "sleep",
+    "teddy"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+   "opening": {
+    "illustration": 1,
+    "word": "ask"
+   },
+   "words": [
+    "ask",
+    "bed",
+    "light",
+    "name",
+    "search",
+    "look"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "졸린 목소리로 누구냐고 묻는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      5,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "모기가 귀를 무는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      6,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "침대에서 일어나 불을 켜는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      9,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "밤에 일어난 일을 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "모기 소리를 들은 적이 있는지 가족과 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "한밤중에 모기 때문에 일어난 나는 무엇을 하나요?",
+    "answer_en": "I get out of bed."
+   },
+   "taught": [
+    "ask",
+    "bed",
+    "bite",
+    "check",
+    "ear",
+    "feel",
+    "jump",
+    "light"
+   ],
+   "names": [
+    "Amos Quito"
+   ]
+  },
+  {
+   "bookId": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+   "opening": {
+    "illustration": 1,
+    "word": "see"
+   },
+   "words": [
+    "music",
+    "book",
+    "say",
+    "see",
+    "like",
+    "out"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "북을 보면 소리 내어 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "딸랑이를 보면 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      5,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "심벌즈를 보면 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      7,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "그림을 보고 알맞은 소리를 크게 말해 보세요."
+   },
+   "home_mission_ko": "집에서 두드릴 수 있는 물건으로 박자를 만들어 보세요.",
+   "talk_card": {
+    "question_ko": "이 책에는 무엇이 가득한가요?",
+    "answer_en": "It is full of music."
+   },
+   "taught": [
+    "book",
+    "boom",
+    "drum",
+    "full",
+    "like",
+    "loud",
+    "music",
+    "out"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+   "opening": {
+    "illustration": 0,
+    "word": "look"
+   },
+   "words": [
+    "look",
+    "cook",
+    "give",
+    "light"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "불이 요리를 하는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      1,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "불이 빛을 주는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      3,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "불이 따뜻함을 주는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      1,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "불이 하는 일을 그림에서 찾아 보세요."
+   },
+   "home_mission_ko": "집에서 불빛이 나오는 물건을 찾아 보세요.",
+   "talk_card": {
+    "question_ko": "불은 우리에게 무엇을 줄까요?",
+    "answer_en": "It can give light."
+   },
+   "taught": [
+    "burns",
+    "cooks",
+    "fire",
+    "gives",
+    "light",
+    "look",
+    "powerful",
+    "wonderful"
+   ],
+   "names": []
+  }
+ ]
+}

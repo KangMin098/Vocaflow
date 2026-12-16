@@ -1,0 +1,2779 @@
+{
+ "items": [
+  {
+   "bookId": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+   "title": "Come back, cat!",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Come back, cat! Play with me."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Sit in your basket. Stay right here!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Come back, cat! That’s way too high."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Come back, cat! Don’t go outside."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": ""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Come back, cat! That’s not yours."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Come back, cat! What have you got?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Come back, cat. That’s not your friend!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Hello, cat! Are you back?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Stay in your basket. It’s nap time now."
+    }
+   ],
+   "playWordsInBook": [
+    "are",
+    "back",
+    "cat",
+    "come",
+    "friend",
+    "go",
+    "have",
+    "hello",
+    "here",
+    "high",
+    "in",
+    "it",
+    "not",
+    "now",
+    "outside",
+    "play",
+    "right",
+    "sit",
+    "stay",
+    "that",
+    "time",
+    "too",
+    "way",
+    "what",
+    "with",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "back",
+    "basket",
+    "cat",
+    "come",
+    "friend",
+    "go",
+    "have",
+    "hello",
+    "here",
+    "high",
+    "in",
+    "it",
+    "not",
+    "now",
+    "outside",
+    "play",
+    "right",
+    "sit",
+    "stay",
+    "that",
+    "time",
+    "too",
+    "way",
+    "what",
+    "with",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "back",
+     "page": 1
+    },
+    {
+     "word": "basket",
+     "page": 2
+    },
+    {
+     "word": "come",
+     "page": 1
+    },
+    {
+     "word": "friend",
+     "page": 8
+    },
+    {
+     "word": "go",
+     "page": 4
+    },
+    {
+     "word": "have",
+     "page": 7
+    },
+    {
+     "word": "hello",
+     "page": 9
+    },
+    {
+     "word": "high",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "not",
+     "page": 6
+    },
+    {
+     "word": "now",
+     "page": 10
+    },
+    {
+     "word": "outside",
+     "page": 4
+    },
+    {
+     "word": "play",
+     "page": 1
+    },
+    {
+     "word": "right",
+     "page": 2
+    },
+    {
+     "word": "sit",
+     "page": 2
+    },
+    {
+     "word": "stay",
+     "page": 2
+    },
+    {
+     "word": "that",
+     "page": 3
+    },
+    {
+     "word": "time",
+     "page": 10
+    },
+    {
+     "word": "too",
+     "page": 3
+    },
+    {
+     "word": "way",
+     "page": 3
+    },
+    {
+     "word": "what",
+     "page": 7
+    },
+    {
+     "word": "with",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "title": "Bed-Time Stories",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "My Amma tells me a story every night."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "There is one story about a frog which talks."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "There is another story about a king with a long beard."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Sometimes it is about a flying elephant."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "In one story a fox and a tiger are friends. The tiger falls into a hole."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "How will the tiger get out?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Then the clever fox saves the tiger. This is the best story. I listen to the story and then fall asleep."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "and",
+    "another",
+    "are",
+    "best",
+    "every",
+    "fall",
+    "flying",
+    "friend",
+    "get",
+    "how",
+    "i",
+    "in",
+    "into",
+    "is",
+    "it",
+    "listen",
+    "long",
+    "night",
+    "one",
+    "out",
+    "save",
+    "sometimes",
+    "story",
+    "talk",
+    "tell",
+    "tells",
+    "the",
+    "then",
+    "there",
+    "this",
+    "to",
+    "which",
+    "will",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "and",
+    "another",
+    "asleep",
+    "beard",
+    "clever",
+    "elephant",
+    "every",
+    "fall",
+    "falls",
+    "fox",
+    "friends",
+    "frog",
+    "get",
+    "hole",
+    "how",
+    "i",
+    "in",
+    "into",
+    "it",
+    "king",
+    "listen",
+    "long",
+    "night",
+    "one",
+    "out",
+    "saves",
+    "sometimes",
+    "story",
+    "talks",
+    "tells",
+    "the",
+    "then",
+    "there",
+    "this",
+    "tiger",
+    "to",
+    "which",
+    "will",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 2
+    },
+    {
+     "word": "another",
+     "page": 3
+    },
+    {
+     "word": "asleep",
+     "page": 7
+    },
+    {
+     "word": "beard",
+     "page": 3
+    },
+    {
+     "word": "clever",
+     "page": 7
+    },
+    {
+     "word": "every",
+     "page": 1
+    },
+    {
+     "word": "fall",
+     "page": 5
+    },
+    {
+     "word": "falls",
+     "page": 5
+    },
+    {
+     "word": "fox",
+     "page": 5
+    },
+    {
+     "word": "friends",
+     "page": 5
+    },
+    {
+     "word": "get",
+     "page": 6
+    },
+    {
+     "word": "hole",
+     "page": 5
+    },
+    {
+     "word": "in",
+     "page": 5
+    },
+    {
+     "word": "into",
+     "page": 5
+    },
+    {
+     "word": "king",
+     "page": 3
+    },
+    {
+     "word": "listen",
+     "page": 7
+    },
+    {
+     "word": "night",
+     "page": 1
+    },
+    {
+     "word": "out",
+     "page": 6
+    },
+    {
+     "word": "saves",
+     "page": 7
+    },
+    {
+     "word": "sometimes",
+     "page": 4
+    },
+    {
+     "word": "story",
+     "page": 1
+    },
+    {
+     "word": "talks",
+     "page": 2
+    },
+    {
+     "word": "tells",
+     "page": 1
+    },
+    {
+     "word": "then",
+     "page": 7
+    },
+    {
+     "word": "there",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 7
+    },
+    {
+     "word": "to",
+     "page": 7
+    },
+    {
+     "word": "will",
+     "page": 6
+    },
+    {
+     "word": "with",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Lwando has a little sister named Oyiso. Sometimes she is very cute. But sometimes she turns into"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "That’s okay, because Lwando is a"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "On Monday, the monster looked But Lwando knew she was just"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "On Tuesday, the monster looked But Lwando knew she was just"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "On Wednesday, the monster looked But Lwando knew she was just SCHOOL"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "On Thursday, the monster looked furious. But Lwando knew she just needed some quiet."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "But on Friday,"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Then there were two monsters."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "The monsters got bigger. GRRRAWWWR!"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "GRRRAWWWR! And bi"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Luckily, Dad is the best monster tamer of all. He knows you can’t tame monsters by being bigger or angrier."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "You can only tame monsters by helping them feel"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "because",
+    "being",
+    "best",
+    "bigger",
+    "but",
+    "by",
+    "can",
+    "dad",
+    "feel",
+    "has",
+    "he",
+    "helping",
+    "i",
+    "into",
+    "is",
+    "just",
+    "knew",
+    "know",
+    "little",
+    "of",
+    "on",
+    "only",
+    "or",
+    "quiet",
+    "school",
+    "she",
+    "sister",
+    "some",
+    "sometimes",
+    "that",
+    "the",
+    "then",
+    "there",
+    "tuesday",
+    "turn",
+    "two",
+    "very",
+    "was",
+    "were",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "because",
+    "being",
+    "bigger",
+    "but",
+    "by",
+    "can",
+    "cute",
+    "dad",
+    "feel",
+    "friday",
+    "he",
+    "into",
+    "just",
+    "knows",
+    "little",
+    "monday",
+    "of",
+    "okay",
+    "on",
+    "only",
+    "or",
+    "quiet",
+    "school",
+    "she",
+    "sister",
+    "some",
+    "sometimes",
+    "that",
+    "the",
+    "then",
+    "there",
+    "turns",
+    "two",
+    "very",
+    "wednesday",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 11
+    },
+    {
+     "word": "because",
+     "page": 2
+    },
+    {
+     "word": "being",
+     "page": 11
+    },
+    {
+     "word": "bigger",
+     "page": 9
+    },
+    {
+     "word": "but",
+     "page": 1
+    },
+    {
+     "word": "by",
+     "page": 11
+    },
+    {
+     "word": "cute",
+     "page": 1
+    },
+    {
+     "word": "dad",
+     "page": 11
+    },
+    {
+     "word": "feel",
+     "page": 12
+    },
+    {
+     "word": "friday",
+     "page": 7
+    },
+    {
+     "word": "he",
+     "page": 11
+    },
+    {
+     "word": "into",
+     "page": 1
+    },
+    {
+     "word": "just",
+     "page": 3
+    },
+    {
+     "word": "knows",
+     "page": 11
+    },
+    {
+     "word": "little",
+     "page": 1
+    },
+    {
+     "word": "monday",
+     "page": 3
+    },
+    {
+     "word": "of",
+     "page": 11
+    },
+    {
+     "word": "okay",
+     "page": 2
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "only",
+     "page": 12
+    },
+    {
+     "word": "quiet",
+     "page": 6
+    },
+    {
+     "word": "school",
+     "page": 5
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "sister",
+     "page": 1
+    },
+    {
+     "word": "some",
+     "page": 6
+    },
+    {
+     "word": "sometimes",
+     "page": 1
+    },
+    {
+     "word": "that",
+     "page": 2
+    },
+    {
+     "word": "then",
+     "page": 8
+    },
+    {
+     "word": "there",
+     "page": 8
+    },
+    {
+     "word": "turns",
+     "page": 1
+    },
+    {
+     "word": "very",
+     "page": 1
+    },
+    {
+     "word": "wednesday",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+   "title": "Ga-Mohana – The Hill of Wonders",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "investigate"
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "When Luvo woke up on Sunday morning, he grabbed his storybook and went to sit next to Makhulu."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "“Do giraffes live on Ga-Mohana Hill?” he asked."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "“No tall giraffes, eating leaves from the thorn trees here,” she said gently."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "“Is a big lion hiding on Ga-Mohana Hill?” he wondered."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "“No lions here,” Makhulu said. “Let’s go and see.”"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Outside, Ga-Mohana Hill’s rocky slopes glowed in the sun."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "“Look, Makhulu! A dassie!” Luvo called."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": ""
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "“Many birds live here, too,” Makhulu said softly."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": ""
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Makhulu nodded. “T his stone is called a tiger’s eye. You see, this hill gives us special treasures, too.”"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "“Ga-Mohana really is a Hill of"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "bird",
+    "do",
+    "eating",
+    "eye",
+    "from",
+    "give",
+    "go",
+    "he",
+    "here",
+    "hi",
+    "i",
+    "in",
+    "is",
+    "leave",
+    "let",
+    "live",
+    "look",
+    "many",
+    "morning",
+    "next",
+    "no",
+    "of",
+    "on",
+    "outside",
+    "really",
+    "said",
+    "see",
+    "she",
+    "sit",
+    "special",
+    "sun",
+    "the",
+    "this",
+    "to",
+    "too",
+    "tree",
+    "up",
+    "went",
+    "when",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "big",
+    "birds",
+    "do",
+    "eye",
+    "from",
+    "gently",
+    "giraffes",
+    "gives",
+    "go",
+    "he",
+    "here",
+    "hill",
+    "in",
+    "leaves",
+    "let",
+    "lion",
+    "lions",
+    "live",
+    "look",
+    "many",
+    "morning",
+    "next",
+    "no",
+    "of",
+    "on",
+    "outside",
+    "really",
+    "rocky",
+    "see",
+    "she",
+    "sit",
+    "softly",
+    "special",
+    "stone",
+    "sun",
+    "tall",
+    "the",
+    "this",
+    "tiger",
+    "to",
+    "too",
+    "trees",
+    "up",
+    "when",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "birds",
+     "page": 9
+    },
+    {
+     "word": "do",
+     "page": 2
+    },
+    {
+     "word": "eye",
+     "page": 11
+    },
+    {
+     "word": "from",
+     "page": 3
+    },
+    {
+     "word": "gently",
+     "page": 3
+    },
+    {
+     "word": "giraffes",
+     "page": 2
+    },
+    {
+     "word": "gives",
+     "page": 11
+    },
+    {
+     "word": "go",
+     "page": 5
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "hill",
+     "page": 2
+    },
+    {
+     "word": "in",
+     "page": 6
+    },
+    {
+     "word": "leaves",
+     "page": 3
+    },
+    {
+     "word": "let",
+     "page": 5
+    },
+    {
+     "word": "lions",
+     "page": 5
+    },
+    {
+     "word": "live",
+     "page": 2
+    },
+    {
+     "word": "look",
+     "page": 7
+    },
+    {
+     "word": "morning",
+     "page": 1
+    },
+    {
+     "word": "of",
+     "page": 12
+    },
+    {
+     "word": "on",
+     "page": 1
+    },
+    {
+     "word": "outside",
+     "page": 6
+    },
+    {
+     "word": "really",
+     "page": 12
+    },
+    {
+     "word": "rocky",
+     "page": 6
+    },
+    {
+     "word": "she",
+     "page": 3
+    },
+    {
+     "word": "sit",
+     "page": 1
+    },
+    {
+     "word": "softly",
+     "page": 9
+    },
+    {
+     "word": "special",
+     "page": 11
+    },
+    {
+     "word": "stone",
+     "page": 11
+    },
+    {
+     "word": "sun",
+     "page": 6
+    },
+    {
+     "word": "this",
+     "page": 11
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "too",
+     "page": 9
+    },
+    {
+     "word": "trees",
+     "page": 3
+    },
+    {
+     "word": "up",
+     "page": 1
+    },
+    {
+     "word": "when",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "6e6c6cad-6877-4570-9412-64458bfddba3",
+   "title": "Ariana wants to visit Kenya",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 15,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Ariana was born in America. Her mother is from Kenya. When Ariana visits Kenya, what things will she see?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "On the road, she will see sheep. She will also see motorbike taxis called 'boda boda' and tuktuks."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "She will see her Kenyan relatives."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Her relatives will prepare a big celebration. Ariana will celebrate and be happy with them."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Ariana will play with other children."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "If she goes to the market, she will see many different things. She will also see people dressed differently."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "She will eat many fruit. She will eat oranges, bananas and pineapples."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Ariana will try to climb tall trees. She has never done that in America."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "She will see farms with different crops. Many Kenyans are farmers."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "She will visit animal parks. There, she will see lions, elephants, buffaloes, giraffes, warthogs, antelopes and zebras."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "She will see domestic animals like chicken, cats, goats and doves. In her home in America, she has two cats."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "She might witness a village wedding. She will see people singing and dancing in a traditional way."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "She will visit the Kenyan coast. There, she will swim in the Indian Ocean."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "On Sundays, Ariana will join her relatives and go to church. Many Christians in Kenya attend Church Service on Sunday."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Ariana will be so happy with her visit to Kenya. She might share some of her experiences with her friends in America."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "also",
+    "and",
+    "animal",
+    "are",
+    "be",
+    "big",
+    "born",
+    "cat",
+    "children",
+    "church",
+    "dancing",
+    "different",
+    "done",
+    "eat",
+    "friend",
+    "from",
+    "go",
+    "goes",
+    "happy",
+    "has",
+    "home",
+    "i",
+    "if",
+    "in",
+    "is",
+    "join",
+    "like",
+    "many",
+    "might",
+    "mother",
+    "never",
+    "of",
+    "on",
+    "orange",
+    "other",
+    "people",
+    "play",
+    "prepare",
+    "see",
+    "share",
+    "she",
+    "so",
+    "some",
+    "swim",
+    "that",
+    "the",
+    "there",
+    "thing",
+    "to",
+    "tree",
+    "try",
+    "two",
+    "village",
+    "visit",
+    "was",
+    "way",
+    "what",
+    "when",
+    "will",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "also",
+    "and",
+    "animal",
+    "animals",
+    "bananas",
+    "be",
+    "big",
+    "born",
+    "buffaloes",
+    "cats",
+    "celebrate",
+    "chicken",
+    "climb",
+    "crops",
+    "different",
+    "eat",
+    "elephants",
+    "farmers",
+    "farms",
+    "friends",
+    "from",
+    "fruit",
+    "giraffes",
+    "go",
+    "goats",
+    "happy",
+    "home",
+    "if",
+    "in",
+    "join",
+    "like",
+    "lions",
+    "many",
+    "market",
+    "might",
+    "mother",
+    "never",
+    "ocean",
+    "of",
+    "on",
+    "oranges",
+    "other",
+    "parks",
+    "people",
+    "play",
+    "prepare",
+    "road",
+    "see",
+    "share",
+    "she",
+    "so",
+    "some",
+    "swim",
+    "tall",
+    "taxis",
+    "that",
+    "the",
+    "there",
+    "things",
+    "to",
+    "trees",
+    "try",
+    "two",
+    "village",
+    "visit",
+    "visits",
+    "warthogs",
+    "way",
+    "what",
+    "when",
+    "will",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "also",
+     "page": 2
+    },
+    {
+     "word": "animals",
+     "page": 11
+    },
+    {
+     "word": "bananas",
+     "page": 7
+    },
+    {
+     "word": "be",
+     "page": 4
+    },
+    {
+     "word": "born",
+     "page": 1
+    },
+    {
+     "word": "buffaloes",
+     "page": 10
+    },
+    {
+     "word": "cats",
+     "page": 11
+    },
+    {
+     "word": "celebrate",
+     "page": 4
+    },
+    {
+     "word": "chicken",
+     "page": 11
+    },
+    {
+     "word": "climb",
+     "page": 8
+    },
+    {
+     "word": "crops",
+     "page": 9
+    },
+    {
+     "word": "eat",
+     "page": 7
+    },
+    {
+     "word": "elephants",
+     "page": 10
+    },
+    {
+     "word": "farmers",
+     "page": 9
+    },
+    {
+     "word": "farms",
+     "page": 9
+    },
+    {
+     "word": "friends",
+     "page": 15
+    },
+    {
+     "word": "from",
+     "page": 1
+    },
+    {
+     "word": "fruit",
+     "page": 7
+    },
+    {
+     "word": "giraffes",
+     "page": 10
+    },
+    {
+     "word": "go",
+     "page": 6
+    },
+    {
+     "word": "goats",
+     "page": 11
+    },
+    {
+     "word": "happy",
+     "page": 4
+    },
+    {
+     "word": "home",
+     "page": 11
+    },
+    {
+     "word": "if",
+     "page": 6
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "join",
+     "page": 14
+    },
+    {
+     "word": "like",
+     "page": 11
+    },
+    {
+     "word": "lions",
+     "page": 10
+    },
+    {
+     "word": "market",
+     "page": 6
+    },
+    {
+     "word": "might",
+     "page": 12
+    },
+    {
+     "word": "mother",
+     "page": 1
+    },
+    {
+     "word": "never",
+     "page": 8
+    },
+    {
+     "word": "ocean",
+     "page": 13
+    },
+    {
+     "word": "of",
+     "page": 15
+    },
+    {
+     "word": "on",
+     "page": 2
+    },
+    {
+     "word": "oranges",
+     "page": 7
+    },
+    {
+     "word": "other",
+     "page": 5
+    },
+    {
+     "word": "parks",
+     "page": 10
+    },
+    {
+     "word": "people",
+     "page": 6
+    },
+    {
+     "word": "play",
+     "page": 5
+    },
+    {
+     "word": "prepare",
+     "page": 4
+    },
+    {
+     "word": "road",
+     "page": 2
+    },
+    {
+     "word": "share",
+     "page": 15
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "so",
+     "page": 15
+    },
+    {
+     "word": "some",
+     "page": 15
+    },
+    {
+     "word": "swim",
+     "page": 13
+    },
+    {
+     "word": "taxis",
+     "page": 2
+    },
+    {
+     "word": "that",
+     "page": 8
+    },
+    {
+     "word": "there",
+     "page": 10
+    },
+    {
+     "word": "things",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 6
+    },
+    {
+     "word": "trees",
+     "page": 8
+    },
+    {
+     "word": "try",
+     "page": 8
+    },
+    {
+     "word": "village",
+     "page": 12
+    },
+    {
+     "word": "visit",
+     "page": 1
+    },
+    {
+     "word": "visits",
+     "page": 1
+    },
+    {
+     "word": "warthogs",
+     "page": 10
+    },
+    {
+     "word": "way",
+     "page": 12
+    },
+    {
+     "word": "what",
+     "page": 1
+    },
+    {
+     "word": "when",
+     "page": 1
+    },
+    {
+     "word": "will",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "title": "Coding Is Everywhere",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 18,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": ""
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Coding Is Everywhere Author: Maggie Johnson Illustrator: Ma'ayan Rosenzweig"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Everyone is talking about coding!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "So, what is it?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Coding is like a super secret language..."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "... but you don't have to be a superhero or a secret agent to use it."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Anyone can code!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Everyone can code!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Code is written on a computer."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "It helps make amazing things all around us."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Coding is used to create many of your favorite movies and video games."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "It helps design buildings, bridges, and amusement park rides."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "Coding is even used to make flying robots, self-driving cars, and machines that help doctors save lives!"
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Want to know the real secret about coding?"
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "It isn’t a secret at all!"
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "All you need to start coding is a computer and your curiosity!"
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "What will you code?"
+    },
+    {
+     "illustration": 17,
+     "page": 18,
+     "text": "Get started coding: www.hourofcode.com"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "all",
+    "and",
+    "anyone",
+    "around",
+    "at",
+    "be",
+    "building",
+    "but",
+    "can",
+    "car",
+    "computer",
+    "doctor",
+    "driving",
+    "even",
+    "everyone",
+    "favorite",
+    "flying",
+    "game",
+    "get",
+    "have",
+    "help",
+    "i",
+    "is",
+    "it",
+    "know",
+    "language",
+    "like",
+    "live",
+    "machine",
+    "make",
+    "many",
+    "movie",
+    "need",
+    "of",
+    "on",
+    "or",
+    "real",
+    "ride",
+    "save",
+    "so",
+    "start",
+    "talking",
+    "that",
+    "the",
+    "thing",
+    "to",
+    "use",
+    "used",
+    "video",
+    "want",
+    "what",
+    "will",
+    "written",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "all",
+    "and",
+    "anyone",
+    "around",
+    "at",
+    "be",
+    "bridges",
+    "buildings",
+    "but",
+    "can",
+    "cars",
+    "create",
+    "design",
+    "doctors",
+    "even",
+    "everyone",
+    "everywhere",
+    "games",
+    "get",
+    "have",
+    "help",
+    "helps",
+    "it",
+    "know",
+    "language",
+    "like",
+    "lives",
+    "machines",
+    "make",
+    "many",
+    "movies",
+    "need",
+    "of",
+    "on",
+    "or",
+    "park",
+    "real",
+    "rides",
+    "robots",
+    "save",
+    "secret",
+    "so",
+    "start",
+    "that",
+    "the",
+    "things",
+    "to",
+    "use",
+    "want",
+    "what",
+    "will",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 3
+    },
+    {
+     "word": "all",
+     "page": 10
+    },
+    {
+     "word": "anyone",
+     "page": 7
+    },
+    {
+     "word": "around",
+     "page": 10
+    },
+    {
+     "word": "at",
+     "page": 15
+    },
+    {
+     "word": "be",
+     "page": 6
+    },
+    {
+     "word": "bridges",
+     "page": 12
+    },
+    {
+     "word": "buildings",
+     "page": 12
+    },
+    {
+     "word": "but",
+     "page": 6
+    },
+    {
+     "word": "cars",
+     "page": 13
+    },
+    {
+     "word": "create",
+     "page": 11
+    },
+    {
+     "word": "design",
+     "page": 12
+    },
+    {
+     "word": "doctors",
+     "page": 13
+    },
+    {
+     "word": "even",
+     "page": 13
+    },
+    {
+     "word": "everyone",
+     "page": 3
+    },
+    {
+     "word": "everywhere",
+     "page": 2
+    },
+    {
+     "word": "games",
+     "page": 11
+    },
+    {
+     "word": "get",
+     "page": 18
+    },
+    {
+     "word": "have",
+     "page": 6
+    },
+    {
+     "word": "help",
+     "page": 10
+    },
+    {
+     "word": "helps",
+     "page": 10
+    },
+    {
+     "word": "know",
+     "page": 14
+    },
+    {
+     "word": "language",
+     "page": 5
+    },
+    {
+     "word": "like",
+     "page": 5
+    },
+    {
+     "word": "lives",
+     "page": 13
+    },
+    {
+     "word": "machines",
+     "page": 13
+    },
+    {
+     "word": "make",
+     "page": 10
+    },
+    {
+     "word": "movies",
+     "page": 11
+    },
+    {
+     "word": "need",
+     "page": 16
+    },
+    {
+     "word": "of",
+     "page": 11
+    },
+    {
+     "word": "on",
+     "page": 9
+    },
+    {
+     "word": "park",
+     "page": 12
+    },
+    {
+     "word": "real",
+     "page": 14
+    },
+    {
+     "word": "rides",
+     "page": 12
+    },
+    {
+     "word": "robots",
+     "page": 13
+    },
+    {
+     "word": "save",
+     "page": 13
+    },
+    {
+     "word": "secret",
+     "page": 5
+    },
+    {
+     "word": "so",
+     "page": 4
+    },
+    {
+     "word": "start",
+     "page": 16
+    },
+    {
+     "word": "that",
+     "page": 13
+    },
+    {
+     "word": "things",
+     "page": 10
+    },
+    {
+     "word": "to",
+     "page": 6
+    },
+    {
+     "word": "use",
+     "page": 6
+    },
+    {
+     "word": "want",
+     "page": 14
+    },
+    {
+     "word": "what",
+     "page": 4
+    },
+    {
+     "word": "will",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "bookId": "7d1d7aea-2e30-4ec5-9b06-52462948b18c",
+   "title": "Baby Babble",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Which shoes? You choose!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Please, please! More peas!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Num-num? Yum-yum!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "All gone! Full tum."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Sore, sore . . . Teeth are sore."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Nice, nice! Ice is nice."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Who’s there?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Teddy bear!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Where’s dum-dum? Baby sad."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "There’s dum-dum! Baby glad."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Splish, splosh! Time to wash."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Night night, sleep tight!"
+    }
+   ],
+   "playWordsInBook": [
+    "all",
+    "are",
+    "baby",
+    "bear",
+    "full",
+    "gone",
+    "i",
+    "ice",
+    "is",
+    "more",
+    "nice",
+    "night",
+    "please",
+    "sad",
+    "shoe",
+    "sleep",
+    "there",
+    "time",
+    "to",
+    "where",
+    "which",
+    "who",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "all",
+    "baby",
+    "bear",
+    "choose",
+    "full",
+    "ice",
+    "more",
+    "nice",
+    "night",
+    "please",
+    "sad",
+    "shoes",
+    "sleep",
+    "teddy",
+    "there",
+    "tight",
+    "time",
+    "to",
+    "wash",
+    "where",
+    "which",
+    "who",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 4
+    },
+    {
+     "word": "baby",
+     "page": 9
+    },
+    {
+     "word": "choose",
+     "page": 1
+    },
+    {
+     "word": "full",
+     "page": 4
+    },
+    {
+     "word": "ice",
+     "page": 6
+    },
+    {
+     "word": "nice",
+     "page": 6
+    },
+    {
+     "word": "night",
+     "page": 12
+    },
+    {
+     "word": "please",
+     "page": 2
+    },
+    {
+     "word": "sad",
+     "page": 9
+    },
+    {
+     "word": "shoes",
+     "page": 1
+    },
+    {
+     "word": "sleep",
+     "page": 12
+    },
+    {
+     "word": "teddy",
+     "page": 8
+    },
+    {
+     "word": "there",
+     "page": 7
+    },
+    {
+     "word": "tight",
+     "page": 12
+    },
+    {
+     "word": "time",
+     "page": 11
+    },
+    {
+     "word": "to",
+     "page": 11
+    },
+    {
+     "word": "wash",
+     "page": 11
+    },
+    {
+     "word": "who",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+   "title": "Annoying mosquito",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Knock! Knock!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "\"Who is there?\" I ask sleepily."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "\"It is me,\" a shrill voice says."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "\"Who is 'me'?\" I ask."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"I told you, it is o-n-l-y m-e,\" the same voice says."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "\"I don't know anyone called, 'o-n-l-y m-e',\" I reply. I check that my mosquito net is tucked in around my bed."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "\"Well, my name is Amos.\" The voice sounds more shrill than before. It is very close to my ear."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"Amos who?\" I ask as I look under the net."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "\"Amos Quito,\" the voice finally says. I feel a bite on my ear."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "\"Ouch!\" I jump up and begin to search. \"You will pay for this!\" I shout."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Angrily, I get out of bed and switch on the light."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "I declare war on the annoying Amos Quito!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "anyone",
+    "around",
+    "ask",
+    "bed",
+    "before",
+    "close",
+    "feel",
+    "finally",
+    "for",
+    "get",
+    "i",
+    "in",
+    "is",
+    "it",
+    "know",
+    "light",
+    "look",
+    "m",
+    "more",
+    "name",
+    "of",
+    "on",
+    "out",
+    "pay",
+    "same",
+    "say",
+    "search",
+    "than",
+    "that",
+    "the",
+    "there",
+    "this",
+    "to",
+    "told",
+    "under",
+    "up",
+    "very",
+    "well",
+    "who",
+    "will",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "angrily",
+    "anyone",
+    "around",
+    "as",
+    "ask",
+    "bed",
+    "before",
+    "begin",
+    "bite",
+    "check",
+    "close",
+    "ear",
+    "feel",
+    "finally",
+    "for",
+    "get",
+    "i",
+    "in",
+    "it",
+    "jump",
+    "knock",
+    "know",
+    "light",
+    "look",
+    "more",
+    "name",
+    "of",
+    "on",
+    "out",
+    "pay",
+    "reply",
+    "same",
+    "says",
+    "search",
+    "shout",
+    "sounds",
+    "switch",
+    "than",
+    "that",
+    "the",
+    "there",
+    "this",
+    "to",
+    "under",
+    "up",
+    "very",
+    "voice",
+    "well",
+    "who",
+    "will",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "angrily",
+     "page": 11
+    },
+    {
+     "word": "anyone",
+     "page": 6
+    },
+    {
+     "word": "around",
+     "page": 6
+    },
+    {
+     "word": "as",
+     "page": 8
+    },
+    {
+     "word": "ask",
+     "page": 2
+    },
+    {
+     "word": "bed",
+     "page": 6
+    },
+    {
+     "word": "before",
+     "page": 7
+    },
+    {
+     "word": "begin",
+     "page": 10
+    },
+    {
+     "word": "bite",
+     "page": 9
+    },
+    {
+     "word": "check",
+     "page": 6
+    },
+    {
+     "word": "close",
+     "page": 7
+    },
+    {
+     "word": "ear",
+     "page": 7
+    },
+    {
+     "word": "feel",
+     "page": 9
+    },
+    {
+     "word": "finally",
+     "page": 9
+    },
+    {
+     "word": "for",
+     "page": 10
+    },
+    {
+     "word": "get",
+     "page": 11
+    },
+    {
+     "word": "in",
+     "page": 6
+    },
+    {
+     "word": "jump",
+     "page": 10
+    },
+    {
+     "word": "knock",
+     "page": 1
+    },
+    {
+     "word": "know",
+     "page": 6
+    },
+    {
+     "word": "light",
+     "page": 11
+    },
+    {
+     "word": "look",
+     "page": 8
+    },
+    {
+     "word": "name",
+     "page": 7
+    },
+    {
+     "word": "of",
+     "page": 11
+    },
+    {
+     "word": "on",
+     "page": 9
+    },
+    {
+     "word": "out",
+     "page": 11
+    },
+    {
+     "word": "pay",
+     "page": 10
+    },
+    {
+     "word": "reply",
+     "page": 6
+    },
+    {
+     "word": "says",
+     "page": 3
+    },
+    {
+     "word": "search",
+     "page": 10
+    },
+    {
+     "word": "shout",
+     "page": 10
+    },
+    {
+     "word": "sounds",
+     "page": 7
+    },
+    {
+     "word": "switch",
+     "page": 11
+    },
+    {
+     "word": "than",
+     "page": 7
+    },
+    {
+     "word": "that",
+     "page": 6
+    },
+    {
+     "word": "there",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 10
+    },
+    {
+     "word": "to",
+     "page": 7
+    },
+    {
+     "word": "under",
+     "page": 8
+    },
+    {
+     "word": "up",
+     "page": 10
+    },
+    {
+     "word": "very",
+     "page": 7
+    },
+    {
+     "word": "voice",
+     "page": 3
+    },
+    {
+     "word": "well",
+     "page": 7
+    },
+    {
+     "word": "who",
+     "page": 2
+    },
+    {
+     "word": "will",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "bookId": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+   "title": "Tikky! Boom! Tish!",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This book is full of MUSIC!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "When you see a drum, like THIS, say “Boom!” out loud"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Boom! Boom!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "When you see a rattle, like THIS, say “Tikky!”"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Tikky Boom Tikky Boom Tikky Boom Tikky Boom!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "When you see a cymbal, like THIS, say “Tish!”"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Boom Tikky Tikky Tish! Boom Tikky Tikky Tish!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "When you see a keyboard, like THIS, say “Wubba!”"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Boom Wubba Boom Wubba Boom Wubba Boom!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "book",
+    "full",
+    "i",
+    "is",
+    "like",
+    "music",
+    "of",
+    "out",
+    "say",
+    "see",
+    "this",
+    "when",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "book",
+    "boom",
+    "drum",
+    "full",
+    "like",
+    "loud",
+    "music",
+    "of",
+    "out",
+    "say",
+    "see",
+    "this",
+    "when",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "book",
+     "page": 1
+    },
+    {
+     "word": "boom",
+     "page": 2
+    },
+    {
+     "word": "drum",
+     "page": 2
+    },
+    {
+     "word": "full",
+     "page": 1
+    },
+    {
+     "word": "like",
+     "page": 2
+    },
+    {
+     "word": "loud",
+     "page": 2
+    },
+    {
+     "word": "music",
+     "page": 1
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "out",
+     "page": 2
+    },
+    {
+     "word": "say",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "when",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+   "title": "Fire",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "why"
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Look, fire!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Fire burns."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Fire cooks."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Fire gives warmth."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Fire gives light."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Look, fire!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Fire is wonderful."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "And it is powerful."
+    }
+   ],
+   "playWordsInBook": [
+    "and",
+    "cook",
+    "give",
+    "i",
+    "is",
+    "it",
+    "light",
+    "look"
+   ],
+   "storyWordsInBook": [
+    "and",
+    "burns",
+    "cooks",
+    "fire",
+    "gives",
+    "it",
+    "light",
+    "look",
+    "powerful",
+    "wonderful"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "burns",
+     "page": 2
+    },
+    {
+     "word": "cooks",
+     "page": 3
+    },
+    {
+     "word": "fire",
+     "page": 1
+    },
+    {
+     "word": "gives",
+     "page": 4
+    },
+    {
+     "word": "light",
+     "page": 5
+    },
+    {
+     "word": "look",
+     "page": 1
+    },
+    {
+     "word": "powerful",
+     "page": 8
+    },
+    {
+     "word": "wonderful",
+     "page": 7
+    }
+   ]
+  }
+ ]
+}

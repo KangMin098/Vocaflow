@@ -1,0 +1,4474 @@
+{
+ "items": [
+  {
+   "bookId": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+   "title": "Different Occupations",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "세계·사람",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Uncle Som is a farmer. He is farming."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Aunt Sopha is a first grade teacher. She is teaching."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Uncle San is a car mechanic. He is checking the motor."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Aunt Channa is a police officer. She is coordinating the traffic."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Uncle Saroeun is a chef. He is cooking."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Sister Rany is a pediatrician. She is checking on a patient."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Uncle Bora is a tailor. He is sewing a pair of pants."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Sister Tepy is a Tae Kwon Do athlete. She is practicing for her competition."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Brother Khiev is an engineer. He is watching the workers as they build the bridge."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Sister Linda is a pilot. She is preparing for takeoff."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Uncle Socheat is an astronaut. He is preparing to board the spaceship to go to the moon."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "These sisters, brothers, uncles, and aunts have different jobs. They love their jobs."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "aunt",
+    "brother",
+    "car",
+    "cooking",
+    "different",
+    "do",
+    "first",
+    "for",
+    "go",
+    "have",
+    "he",
+    "i",
+    "is",
+    "job",
+    "love",
+    "moon",
+    "of",
+    "on",
+    "she",
+    "sister",
+    "teacher",
+    "teaching",
+    "the",
+    "they",
+    "to",
+    "traffic",
+    "worker"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "as",
+    "aunt",
+    "aunts",
+    "board",
+    "bridge",
+    "brother",
+    "brothers",
+    "build",
+    "car",
+    "different",
+    "do",
+    "engineer",
+    "farmer",
+    "first",
+    "for",
+    "go",
+    "grade",
+    "have",
+    "he",
+    "jobs",
+    "love",
+    "moon",
+    "of",
+    "officer",
+    "on",
+    "pair",
+    "pants",
+    "patient",
+    "pilot",
+    "police",
+    "she",
+    "sister",
+    "sisters",
+    "tailor",
+    "teacher",
+    "the",
+    "they",
+    "to",
+    "traffic",
+    "uncle",
+    "uncles",
+    "workers"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 9
+    },
+    {
+     "word": "as",
+     "page": 9
+    },
+    {
+     "word": "aunt",
+     "page": 2
+    },
+    {
+     "word": "aunts",
+     "page": 12
+    },
+    {
+     "word": "board",
+     "page": 11
+    },
+    {
+     "word": "bridge",
+     "page": 9
+    },
+    {
+     "word": "brother",
+     "page": 9
+    },
+    {
+     "word": "brothers",
+     "page": 12
+    },
+    {
+     "word": "build",
+     "page": 9
+    },
+    {
+     "word": "car",
+     "page": 3
+    },
+    {
+     "word": "do",
+     "page": 8
+    },
+    {
+     "word": "engineer",
+     "page": 9
+    },
+    {
+     "word": "farmer",
+     "page": 1
+    },
+    {
+     "word": "for",
+     "page": 8
+    },
+    {
+     "word": "go",
+     "page": 11
+    },
+    {
+     "word": "grade",
+     "page": 2
+    },
+    {
+     "word": "have",
+     "page": 12
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "jobs",
+     "page": 12
+    },
+    {
+     "word": "love",
+     "page": 12
+    },
+    {
+     "word": "moon",
+     "page": 11
+    },
+    {
+     "word": "of",
+     "page": 7
+    },
+    {
+     "word": "officer",
+     "page": 4
+    },
+    {
+     "word": "on",
+     "page": 6
+    },
+    {
+     "word": "pair",
+     "page": 7
+    },
+    {
+     "word": "pants",
+     "page": 7
+    },
+    {
+     "word": "patient",
+     "page": 6
+    },
+    {
+     "word": "pilot",
+     "page": 10
+    },
+    {
+     "word": "police",
+     "page": 4
+    },
+    {
+     "word": "she",
+     "page": 2
+    },
+    {
+     "word": "sister",
+     "page": 6
+    },
+    {
+     "word": "sisters",
+     "page": 12
+    },
+    {
+     "word": "tailor",
+     "page": 7
+    },
+    {
+     "word": "teacher",
+     "page": 2
+    },
+    {
+     "word": "they",
+     "page": 9
+    },
+    {
+     "word": "to",
+     "page": 11
+    },
+    {
+     "word": "traffic",
+     "page": 4
+    },
+    {
+     "word": "uncle",
+     "page": 1
+    },
+    {
+     "word": "uncles",
+     "page": 12
+    },
+    {
+     "word": "workers",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "bookId": "517afe70-3165-4256-9e04-651f4d7b8b32",
+   "title": "Puppy's Birthday Party",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Xongyee loves her puppy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "\"I want to give puppy a birthday party!\" Xongyee said to her mother. The puppy overhead. He was so happy!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Xongyee and her mother went to the market. They bought a birthday cake."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Meanwhile, the puppy left the house. She invited her friends to the party. \"Hello, my bird-friends! Please come to my birthday party.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"Hello, my rabbit-friends! Please come to my birthday party.\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Everyone went to find the cats. \"Hello, cat-friends! Please come to puppy's birthday party!\""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Everyone went to find the turtles. \"Hello turtle-friends! Please come to puppy's birthday party.\""
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Everyone went home to puppy's house."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Xongyee was going to open the door. She thought the party was a surprise!"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Instead, Xongyee was surprised! Everyone had come to puppy's birthday party."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Everyone loved the party! \"Happy Birthday, puppy!\" they sang."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "bird",
+    "birthday",
+    "cat",
+    "come",
+    "door",
+    "everyone",
+    "find",
+    "friend",
+    "give",
+    "going",
+    "had",
+    "happy",
+    "he",
+    "hello",
+    "home",
+    "house",
+    "i",
+    "love",
+    "mother",
+    "open",
+    "please",
+    "said",
+    "she",
+    "so",
+    "surprise",
+    "surprised",
+    "the",
+    "they",
+    "thought",
+    "to",
+    "want",
+    "was",
+    "went"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "bird",
+    "birthday",
+    "cake",
+    "cat",
+    "cats",
+    "come",
+    "door",
+    "everyone",
+    "find",
+    "friends",
+    "give",
+    "going",
+    "happy",
+    "he",
+    "hello",
+    "home",
+    "house",
+    "i",
+    "instead",
+    "loves",
+    "market",
+    "mother",
+    "open",
+    "party",
+    "please",
+    "puppy",
+    "rabbit",
+    "she",
+    "so",
+    "surprise",
+    "the",
+    "they",
+    "thought",
+    "to",
+    "turtle",
+    "turtles",
+    "want"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "birthday",
+     "page": 2
+    },
+    {
+     "word": "cake",
+     "page": 3
+    },
+    {
+     "word": "cats",
+     "page": 6
+    },
+    {
+     "word": "come",
+     "page": 4
+    },
+    {
+     "word": "door",
+     "page": 9
+    },
+    {
+     "word": "everyone",
+     "page": 6
+    },
+    {
+     "word": "find",
+     "page": 6
+    },
+    {
+     "word": "friends",
+     "page": 4
+    },
+    {
+     "word": "give",
+     "page": 2
+    },
+    {
+     "word": "going",
+     "page": 9
+    },
+    {
+     "word": "happy",
+     "page": 2
+    },
+    {
+     "word": "he",
+     "page": 2
+    },
+    {
+     "word": "hello",
+     "page": 4
+    },
+    {
+     "word": "home",
+     "page": 8
+    },
+    {
+     "word": "house",
+     "page": 4
+    },
+    {
+     "word": "instead",
+     "page": 10
+    },
+    {
+     "word": "loves",
+     "page": 1
+    },
+    {
+     "word": "market",
+     "page": 3
+    },
+    {
+     "word": "mother",
+     "page": 2
+    },
+    {
+     "word": "open",
+     "page": 9
+    },
+    {
+     "word": "party",
+     "page": 2
+    },
+    {
+     "word": "please",
+     "page": 4
+    },
+    {
+     "word": "puppy",
+     "page": 1
+    },
+    {
+     "word": "she",
+     "page": 4
+    },
+    {
+     "word": "so",
+     "page": 2
+    },
+    {
+     "word": "surprise",
+     "page": 9
+    },
+    {
+     "word": "they",
+     "page": 3
+    },
+    {
+     "word": "thought",
+     "page": 9
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "turtle",
+     "page": 7
+    },
+    {
+     "word": "turtles",
+     "page": 7
+    },
+    {
+     "word": "want",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+   "title": "Esuuk Builds a Bridge",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Esuuk, the Zebra loved solving problems. One day, Ataisi the Elephant said, \"Esuuk, crossing the river is too hard for me! I don't want to cross it anymore.\""
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Zuri had a great idea. \"Let's design a bridge!\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "She gathered her friends: Fubi the Tortoise, Boma the Baboon, and Firi the Frog. \"First, we need to plan!\" Esuuk said."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Esuuk asked, \"What kind of bridge do we need?\" Ataisi replied, \"It must be strong!\" Firi added, \"It should not be slippery.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Esuuk drew a picture of the bridge. \"Does this work?\" She asked. \"It's a good start, but add handrails,\" said Fubi."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "They used sticks, leaves, and mud to build the bridge. Boma tested it first. \"It is strong, but it's bumpy!\""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Esuuk smoothed the path, and Ataisi tried it next. \"This is perfect!\" He said, crossing happily."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"We did it!\" Esuuk cheered. \"Solving problems is about asking, testing, and fixing. Together we can fix anything.\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "add",
+    "and",
+    "anything",
+    "be",
+    "but",
+    "can",
+    "day",
+    "did",
+    "do",
+    "does",
+    "first",
+    "for",
+    "friend",
+    "good",
+    "great",
+    "had",
+    "happily",
+    "hard",
+    "he",
+    "i",
+    "is",
+    "it",
+    "kind",
+    "leave",
+    "let",
+    "must",
+    "need",
+    "next",
+    "not",
+    "of",
+    "one",
+    "picture",
+    "problem",
+    "river",
+    "said",
+    "she",
+    "should",
+    "start",
+    "strong",
+    "the",
+    "they",
+    "this",
+    "to",
+    "together",
+    "too",
+    "used",
+    "want",
+    "we",
+    "what",
+    "work"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "add",
+    "and",
+    "anymore",
+    "anything",
+    "be",
+    "bridge",
+    "build",
+    "but",
+    "can",
+    "cross",
+    "day",
+    "design",
+    "do",
+    "does",
+    "elephant",
+    "first",
+    "fix",
+    "for",
+    "friends",
+    "frog",
+    "good",
+    "great",
+    "happily",
+    "hard",
+    "he",
+    "i",
+    "idea",
+    "it",
+    "kind",
+    "leaves",
+    "mud",
+    "must",
+    "need",
+    "next",
+    "not",
+    "of",
+    "one",
+    "path",
+    "perfect",
+    "picture",
+    "plan",
+    "problems",
+    "river",
+    "she",
+    "should",
+    "start",
+    "sticks",
+    "strong",
+    "the",
+    "they",
+    "this",
+    "to",
+    "together",
+    "too",
+    "tortoise",
+    "want",
+    "we",
+    "what",
+    "work"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 8
+    },
+    {
+     "word": "add",
+     "page": 5
+    },
+    {
+     "word": "anymore",
+     "page": 1
+    },
+    {
+     "word": "anything",
+     "page": 8
+    },
+    {
+     "word": "be",
+     "page": 4
+    },
+    {
+     "word": "bridge",
+     "page": 2
+    },
+    {
+     "word": "build",
+     "page": 6
+    },
+    {
+     "word": "but",
+     "page": 5
+    },
+    {
+     "word": "cross",
+     "page": 1
+    },
+    {
+     "word": "day",
+     "page": 1
+    },
+    {
+     "word": "design",
+     "page": 2
+    },
+    {
+     "word": "do",
+     "page": 4
+    },
+    {
+     "word": "does",
+     "page": 5
+    },
+    {
+     "word": "fix",
+     "page": 8
+    },
+    {
+     "word": "for",
+     "page": 1
+    },
+    {
+     "word": "friends",
+     "page": 3
+    },
+    {
+     "word": "good",
+     "page": 5
+    },
+    {
+     "word": "great",
+     "page": 2
+    },
+    {
+     "word": "happily",
+     "page": 7
+    },
+    {
+     "word": "hard",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 7
+    },
+    {
+     "word": "idea",
+     "page": 2
+    },
+    {
+     "word": "kind",
+     "page": 4
+    },
+    {
+     "word": "leaves",
+     "page": 6
+    },
+    {
+     "word": "mud",
+     "page": 6
+    },
+    {
+     "word": "must",
+     "page": 4
+    },
+    {
+     "word": "need",
+     "page": 3
+    },
+    {
+     "word": "not",
+     "page": 4
+    },
+    {
+     "word": "of",
+     "page": 4
+    },
+    {
+     "word": "path",
+     "page": 7
+    },
+    {
+     "word": "perfect",
+     "page": 7
+    },
+    {
+     "word": "picture",
+     "page": 5
+    },
+    {
+     "word": "plan",
+     "page": 3
+    },
+    {
+     "word": "problems",
+     "page": 1
+    },
+    {
+     "word": "river",
+     "page": 1
+    },
+    {
+     "word": "she",
+     "page": 3
+    },
+    {
+     "word": "should",
+     "page": 4
+    },
+    {
+     "word": "start",
+     "page": 5
+    },
+    {
+     "word": "sticks",
+     "page": 6
+    },
+    {
+     "word": "strong",
+     "page": 4
+    },
+    {
+     "word": "they",
+     "page": 6
+    },
+    {
+     "word": "this",
+     "page": 5
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "together",
+     "page": 8
+    },
+    {
+     "word": "too",
+     "page": 1
+    },
+    {
+     "word": "tortoise",
+     "page": 3
+    },
+    {
+     "word": "want",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 3
+    },
+    {
+     "word": "what",
+     "page": 4
+    },
+    {
+     "word": "work",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+   "title": "Playtime",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "The little elephant's name was Golu. He was as round as a drum. The little rabbit was called Chhotu. He looked like a ball of cotton."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "They played together. One day, Golu said, “Let’s play a new game today.”"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "“You sit down. I’ll land on your back in one flying leap,” said Chhotu. Golu sat down. Chhotu took a mighty leap."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Thump! Chhotu landed on Golu’s back. “Wow!” laughed Golu. “My turn now. You sit down and I will leap on your back.”"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "“You?” asked Chhotu. “Yes, me,” said Golu. “How can you do that?” asked Chhotu."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "\"Like this!\" Golu showed him."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Thud… thud… thud… A shower of coconuts came down on Golu’s head."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Golu ran away scared."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "One small coconut fell on Chhotu."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "That’s better, thought Chhotu, Better a coconut than an elephant on my head!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "away",
+    "back",
+    "better",
+    "came",
+    "can",
+    "day",
+    "do",
+    "down",
+    "fell",
+    "flying",
+    "game",
+    "he",
+    "head",
+    "how",
+    "i",
+    "in",
+    "land",
+    "let",
+    "like",
+    "little",
+    "name",
+    "new",
+    "now",
+    "of",
+    "on",
+    "one",
+    "play",
+    "said",
+    "sit",
+    "small",
+    "than",
+    "that",
+    "the",
+    "they",
+    "this",
+    "thought",
+    "today",
+    "together",
+    "took",
+    "turn",
+    "was",
+    "will",
+    "yes",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "as",
+    "away",
+    "back",
+    "ball",
+    "can",
+    "coconut",
+    "coconuts",
+    "cotton",
+    "day",
+    "do",
+    "down",
+    "drum",
+    "elephant",
+    "game",
+    "he",
+    "head",
+    "how",
+    "i",
+    "in",
+    "land",
+    "leap",
+    "let",
+    "like",
+    "little",
+    "name",
+    "new",
+    "now",
+    "of",
+    "on",
+    "one",
+    "play",
+    "rabbit",
+    "round",
+    "shower",
+    "sit",
+    "small",
+    "than",
+    "that",
+    "the",
+    "they",
+    "this",
+    "thought",
+    "thud",
+    "thump",
+    "today",
+    "together",
+    "turn",
+    "will",
+    "wow",
+    "yes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 10
+    },
+    {
+     "word": "as",
+     "page": 1
+    },
+    {
+     "word": "away",
+     "page": 8
+    },
+    {
+     "word": "back",
+     "page": 3
+    },
+    {
+     "word": "ball",
+     "page": 1
+    },
+    {
+     "word": "coconut",
+     "page": 7
+    },
+    {
+     "word": "coconuts",
+     "page": 7
+    },
+    {
+     "word": "cotton",
+     "page": 1
+    },
+    {
+     "word": "day",
+     "page": 2
+    },
+    {
+     "word": "do",
+     "page": 5
+    },
+    {
+     "word": "down",
+     "page": 3
+    },
+    {
+     "word": "drum",
+     "page": 1
+    },
+    {
+     "word": "game",
+     "page": 2
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "head",
+     "page": 7
+    },
+    {
+     "word": "in",
+     "page": 3
+    },
+    {
+     "word": "land",
+     "page": 3
+    },
+    {
+     "word": "leap",
+     "page": 3
+    },
+    {
+     "word": "let",
+     "page": 2
+    },
+    {
+     "word": "like",
+     "page": 1
+    },
+    {
+     "word": "little",
+     "page": 1
+    },
+    {
+     "word": "name",
+     "page": 1
+    },
+    {
+     "word": "new",
+     "page": 2
+    },
+    {
+     "word": "now",
+     "page": 4
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "play",
+     "page": 2
+    },
+    {
+     "word": "round",
+     "page": 1
+    },
+    {
+     "word": "shower",
+     "page": 7
+    },
+    {
+     "word": "sit",
+     "page": 3
+    },
+    {
+     "word": "than",
+     "page": 10
+    },
+    {
+     "word": "that",
+     "page": 5
+    },
+    {
+     "word": "they",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 6
+    },
+    {
+     "word": "thought",
+     "page": 10
+    },
+    {
+     "word": "thud",
+     "page": 7
+    },
+    {
+     "word": "thump",
+     "page": 4
+    },
+    {
+     "word": "today",
+     "page": 2
+    },
+    {
+     "word": "together",
+     "page": 2
+    },
+    {
+     "word": "turn",
+     "page": 4
+    },
+    {
+     "word": "will",
+     "page": 4
+    },
+    {
+     "word": "wow",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+   "title": "Mina and the Birthday Dress",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Tomorrow is Mina’s birthday. She is having a party in the garden."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Mina is going to the shops with Mum to buy a birthday dress."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "“I want a blue dress,” Mina says. Mum finds a lovely blue dress."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Mina shakes her head. “I don’t want a blue dress.”"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "“I want a pink dress,” Mina says. Mum shows her a beautiful pink dress."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Mina folds her arms. “I don’t want a pink dress.”"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "“I want a green dress,” Mina says. Mum holds out a pretty green dress."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Mina frowns. “I don’t want a green dress.”"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Mum says, “You don’t want a blue dress, you don’t want a pink dress and you don’t want a green dress.”"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "“What about this dress?”"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Mina says, “Yes! I love yellow. I want the yellow dress.”"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "and",
+    "arm",
+    "beautiful",
+    "birthday",
+    "blue",
+    "buy",
+    "dress",
+    "find",
+    "garden",
+    "going",
+    "green",
+    "having",
+    "head",
+    "hold",
+    "i",
+    "in",
+    "is",
+    "love",
+    "mum",
+    "out",
+    "pink",
+    "pretty",
+    "say",
+    "she",
+    "shop",
+    "show",
+    "the",
+    "this",
+    "to",
+    "tomorrow",
+    "want",
+    "what",
+    "with",
+    "yellow",
+    "yes",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "and",
+    "arms",
+    "beautiful",
+    "birthday",
+    "blue",
+    "buy",
+    "dress",
+    "finds",
+    "folds",
+    "frowns",
+    "garden",
+    "going",
+    "green",
+    "head",
+    "holds",
+    "i",
+    "in",
+    "love",
+    "lovely",
+    "mum",
+    "out",
+    "party",
+    "pink",
+    "pretty",
+    "says",
+    "shakes",
+    "she",
+    "shops",
+    "shows",
+    "the",
+    "this",
+    "to",
+    "tomorrow",
+    "want",
+    "what",
+    "with",
+    "yellow",
+    "yes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 10
+    },
+    {
+     "word": "arms",
+     "page": 6
+    },
+    {
+     "word": "beautiful",
+     "page": 5
+    },
+    {
+     "word": "birthday",
+     "page": 1
+    },
+    {
+     "word": "buy",
+     "page": 2
+    },
+    {
+     "word": "dress",
+     "page": 2
+    },
+    {
+     "word": "finds",
+     "page": 3
+    },
+    {
+     "word": "folds",
+     "page": 6
+    },
+    {
+     "word": "frowns",
+     "page": 8
+    },
+    {
+     "word": "garden",
+     "page": 1
+    },
+    {
+     "word": "going",
+     "page": 2
+    },
+    {
+     "word": "head",
+     "page": 4
+    },
+    {
+     "word": "holds",
+     "page": 7
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "love",
+     "page": 11
+    },
+    {
+     "word": "lovely",
+     "page": 3
+    },
+    {
+     "word": "mum",
+     "page": 2
+    },
+    {
+     "word": "out",
+     "page": 7
+    },
+    {
+     "word": "party",
+     "page": 1
+    },
+    {
+     "word": "pretty",
+     "page": 7
+    },
+    {
+     "word": "says",
+     "page": 3
+    },
+    {
+     "word": "shakes",
+     "page": 4
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "shops",
+     "page": 2
+    },
+    {
+     "word": "shows",
+     "page": 5
+    },
+    {
+     "word": "this",
+     "page": 10
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "tomorrow",
+     "page": 1
+    },
+    {
+     "word": "want",
+     "page": 3
+    },
+    {
+     "word": "what",
+     "page": 10
+    },
+    {
+     "word": "with",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "54aa8425-c9fc-41a5-aa49-e3389723522c",
+   "title": "Animals compete",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "King Leopard called all the animals for a competition. This competition happened every year. Every year King Leopard would come up with a new game for the animals to participate in."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This year the animals were to throw the spear as high and as far as possible. Each animal practiced in their own ways. Some of the animals even betted against each other in terms of who would win."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The awaited day arrived. Animals belonged to the Elephant, Warthog or Baboon team. King Leopard said to each leader, \"I want you to throw this spear as high and as far as possible.\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Each team cheered aloud as Elephant, Warthog and Baboon approached the stage where the competition was happening."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The team members started making fun of each other. They also sang songs supporting and comparing Elephant, Warthog and Baboon. Baboon laughed, Warthog was scared, and Elephant made fun of them."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Elephant was the first to throw. He used all his might to throw the spear as high as he could. The spear landed very far. King Leopard congratulated Elephant, and Elephant's team cheered."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Then Warthog threw the spear very carefully. The spear landed very far past Elephant's mark. Elephant started crying!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Next, Baboon threw the spear so high, and so far. He beat both Elephant and Warthog. Baboon said, \"Yes! I beat them both.\" Baboon's team danced. Baboon was awarded the prize for winning the competition."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "also",
+    "and",
+    "animal",
+    "both",
+    "come",
+    "could",
+    "day",
+    "each",
+    "even",
+    "every",
+    "far",
+    "first",
+    "for",
+    "fun",
+    "game",
+    "he",
+    "hi",
+    "high",
+    "i",
+    "in",
+    "making",
+    "member",
+    "might",
+    "new",
+    "next",
+    "of",
+    "or",
+    "other",
+    "own",
+    "possible",
+    "said",
+    "so",
+    "some",
+    "song",
+    "terms",
+    "the",
+    "then",
+    "they",
+    "this",
+    "to",
+    "up",
+    "used",
+    "very",
+    "want",
+    "was",
+    "way",
+    "were",
+    "where",
+    "who",
+    "win",
+    "winning",
+    "with",
+    "would",
+    "year",
+    "yes",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "against",
+    "all",
+    "also",
+    "and",
+    "animal",
+    "animals",
+    "as",
+    "both",
+    "carefully",
+    "come",
+    "could",
+    "day",
+    "each",
+    "elephant",
+    "even",
+    "every",
+    "far",
+    "first",
+    "for",
+    "fun",
+    "game",
+    "he",
+    "high",
+    "i",
+    "in",
+    "king",
+    "leopard",
+    "mark",
+    "members",
+    "might",
+    "new",
+    "next",
+    "of",
+    "or",
+    "other",
+    "own",
+    "past",
+    "possible",
+    "prize",
+    "so",
+    "some",
+    "songs",
+    "team",
+    "the",
+    "then",
+    "they",
+    "this",
+    "throw",
+    "to",
+    "up",
+    "very",
+    "want",
+    "warthog",
+    "ways",
+    "where",
+    "who",
+    "win",
+    "with",
+    "would",
+    "year",
+    "yes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "against",
+     "page": 2
+    },
+    {
+     "word": "all",
+     "page": 1
+    },
+    {
+     "word": "also",
+     "page": 5
+    },
+    {
+     "word": "animals",
+     "page": 1
+    },
+    {
+     "word": "as",
+     "page": 2
+    },
+    {
+     "word": "both",
+     "page": 8
+    },
+    {
+     "word": "carefully",
+     "page": 7
+    },
+    {
+     "word": "come",
+     "page": 1
+    },
+    {
+     "word": "could",
+     "page": 6
+    },
+    {
+     "word": "day",
+     "page": 3
+    },
+    {
+     "word": "each",
+     "page": 2
+    },
+    {
+     "word": "even",
+     "page": 2
+    },
+    {
+     "word": "every",
+     "page": 1
+    },
+    {
+     "word": "far",
+     "page": 2
+    },
+    {
+     "word": "for",
+     "page": 1
+    },
+    {
+     "word": "fun",
+     "page": 5
+    },
+    {
+     "word": "game",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 6
+    },
+    {
+     "word": "high",
+     "page": 2
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "king",
+     "page": 1
+    },
+    {
+     "word": "leopard",
+     "page": 1
+    },
+    {
+     "word": "mark",
+     "page": 7
+    },
+    {
+     "word": "members",
+     "page": 5
+    },
+    {
+     "word": "might",
+     "page": 6
+    },
+    {
+     "word": "new",
+     "page": 1
+    },
+    {
+     "word": "of",
+     "page": 2
+    },
+    {
+     "word": "other",
+     "page": 2
+    },
+    {
+     "word": "own",
+     "page": 2
+    },
+    {
+     "word": "past",
+     "page": 7
+    },
+    {
+     "word": "possible",
+     "page": 2
+    },
+    {
+     "word": "prize",
+     "page": 8
+    },
+    {
+     "word": "so",
+     "page": 8
+    },
+    {
+     "word": "some",
+     "page": 2
+    },
+    {
+     "word": "songs",
+     "page": 5
+    },
+    {
+     "word": "team",
+     "page": 3
+    },
+    {
+     "word": "then",
+     "page": 7
+    },
+    {
+     "word": "they",
+     "page": 5
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "throw",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "up",
+     "page": 1
+    },
+    {
+     "word": "very",
+     "page": 6
+    },
+    {
+     "word": "want",
+     "page": 3
+    },
+    {
+     "word": "warthog",
+     "page": 3
+    },
+    {
+     "word": "ways",
+     "page": 2
+    },
+    {
+     "word": "who",
+     "page": 2
+    },
+    {
+     "word": "win",
+     "page": 2
+    },
+    {
+     "word": "with",
+     "page": 1
+    },
+    {
+     "word": "would",
+     "page": 1
+    },
+    {
+     "word": "year",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "becf49ab-e277-42ce-a3b0-c29453997c31",
+   "title": "Rain for Nomvula",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "\"No Nomvula, don't play with water. It is so scarce!\" \"But it's hot, Mama! I feel like getting into this water. I want to be cool.\""
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "\"No, Nomvula. Don't play with water. Water is scarce.\" \"But it's hot, Mama, I'm thirsty. I'd like to drink cold water.\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "It is raining. There is going to be a lot of water. Now I can't play, I wish it could be hot."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Look at the vegetables. They are growing and becoming green. Look! The bowls and buckets are overflowing with water."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "It has stopped raining. Now we can play! Look how beautiful everything is after the rain. The sky is clear and blue. Trees and grass are green, and the plants are flowering."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Oh no! There the rain is again! When are we going to play? Oh no, me! I'm going to play, even if it's raining!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Oh it's so lovely to play in the rain. Chapha chapha chapha! Imanz'ilokhwe yam! Imanz'ilokhwe yam! Chapha chapha chapha! Zimanz'iinwele zam! Zimanz'iinwele zam!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Nomvula, you don't want to listen, my child. Come closer, let me dry and comb your hair. Chapha chapha chapha! Zimanz'iinwele zakho! Zimanz'iinwele zakho!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "after",
+    "again",
+    "and",
+    "are",
+    "at",
+    "be",
+    "beautiful",
+    "becoming",
+    "blue",
+    "but",
+    "can",
+    "child",
+    "clear",
+    "closer",
+    "come",
+    "could",
+    "drink",
+    "even",
+    "everything",
+    "feel",
+    "getting",
+    "going",
+    "green",
+    "growing",
+    "hair",
+    "has",
+    "how",
+    "i",
+    "if",
+    "in",
+    "into",
+    "is",
+    "it",
+    "let",
+    "like",
+    "listen",
+    "look",
+    "lot",
+    "no",
+    "now",
+    "of",
+    "oh",
+    "play",
+    "rain",
+    "so",
+    "the",
+    "there",
+    "they",
+    "this",
+    "to",
+    "tree",
+    "want",
+    "water",
+    "we",
+    "when",
+    "with",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "after",
+    "again",
+    "and",
+    "at",
+    "be",
+    "beautiful",
+    "blue",
+    "bowls",
+    "buckets",
+    "but",
+    "can",
+    "child",
+    "clear",
+    "closer",
+    "cold",
+    "come",
+    "cool",
+    "could",
+    "drink",
+    "dry",
+    "even",
+    "everything",
+    "feel",
+    "going",
+    "grass",
+    "green",
+    "hair",
+    "hot",
+    "how",
+    "i",
+    "if",
+    "in",
+    "into",
+    "it",
+    "let",
+    "like",
+    "listen",
+    "look",
+    "lot",
+    "lovely",
+    "mama",
+    "no",
+    "now",
+    "of",
+    "oh",
+    "plants",
+    "play",
+    "rain",
+    "sky",
+    "so",
+    "the",
+    "there",
+    "they",
+    "thirsty",
+    "this",
+    "to",
+    "trees",
+    "vegetables",
+    "want",
+    "water",
+    "we",
+    "when",
+    "wish",
+    "with",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "after",
+     "page": 5
+    },
+    {
+     "word": "again",
+     "page": 6
+    },
+    {
+     "word": "at",
+     "page": 4
+    },
+    {
+     "word": "be",
+     "page": 1
+    },
+    {
+     "word": "beautiful",
+     "page": 5
+    },
+    {
+     "word": "bowls",
+     "page": 4
+    },
+    {
+     "word": "buckets",
+     "page": 4
+    },
+    {
+     "word": "but",
+     "page": 1
+    },
+    {
+     "word": "child",
+     "page": 8
+    },
+    {
+     "word": "clear",
+     "page": 5
+    },
+    {
+     "word": "closer",
+     "page": 8
+    },
+    {
+     "word": "cold",
+     "page": 2
+    },
+    {
+     "word": "come",
+     "page": 8
+    },
+    {
+     "word": "cool",
+     "page": 1
+    },
+    {
+     "word": "could",
+     "page": 3
+    },
+    {
+     "word": "drink",
+     "page": 2
+    },
+    {
+     "word": "dry",
+     "page": 8
+    },
+    {
+     "word": "even",
+     "page": 6
+    },
+    {
+     "word": "everything",
+     "page": 5
+    },
+    {
+     "word": "feel",
+     "page": 1
+    },
+    {
+     "word": "going",
+     "page": 3
+    },
+    {
+     "word": "grass",
+     "page": 5
+    },
+    {
+     "word": "hair",
+     "page": 8
+    },
+    {
+     "word": "hot",
+     "page": 1
+    },
+    {
+     "word": "if",
+     "page": 6
+    },
+    {
+     "word": "in",
+     "page": 7
+    },
+    {
+     "word": "into",
+     "page": 1
+    },
+    {
+     "word": "let",
+     "page": 8
+    },
+    {
+     "word": "like",
+     "page": 1
+    },
+    {
+     "word": "listen",
+     "page": 8
+    },
+    {
+     "word": "look",
+     "page": 4
+    },
+    {
+     "word": "lot",
+     "page": 3
+    },
+    {
+     "word": "lovely",
+     "page": 7
+    },
+    {
+     "word": "mama",
+     "page": 1
+    },
+    {
+     "word": "now",
+     "page": 3
+    },
+    {
+     "word": "of",
+     "page": 3
+    },
+    {
+     "word": "oh",
+     "page": 6
+    },
+    {
+     "word": "plants",
+     "page": 5
+    },
+    {
+     "word": "play",
+     "page": 1
+    },
+    {
+     "word": "rain",
+     "page": 5
+    },
+    {
+     "word": "sky",
+     "page": 5
+    },
+    {
+     "word": "so",
+     "page": 1
+    },
+    {
+     "word": "there",
+     "page": 3
+    },
+    {
+     "word": "they",
+     "page": 4
+    },
+    {
+     "word": "thirsty",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "trees",
+     "page": 5
+    },
+    {
+     "word": "vegetables",
+     "page": 4
+    },
+    {
+     "word": "want",
+     "page": 1
+    },
+    {
+     "word": "water",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 5
+    },
+    {
+     "word": "when",
+     "page": 6
+    },
+    {
+     "word": "wish",
+     "page": 3
+    },
+    {
+     "word": "with",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "579fd9ec-0e4b-4121-8092-df0180caa841",
+   "title": "Abebe and the English boys",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Abebe was in his first year of school. His father was a farmer. One year, Abebe's father planted teff in his field. Every day after school, Abebe went to the field to help his father."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Next to the teff field was a football field. One afternoon while Abebe was chasing birds, four English boys came to play soccer. The boys began to play. The ball bounced up and landed in the teff field."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The ball damaged some teff. One of the boys ran into the field to get the ball, and he damaged more teff! They continued to play. The ball bounced and landed on the crop again and again."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The boys kept running into the field to fetch the ball. Each time they damaged some of the teff. Abebe and his father became more and more angry about the destruction of their crop."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Abebe's father said, \"Son, use what you have learned in school. Tell them to stop kicking the ball into our field!\" At that time, Abebe had only learned the English letters A,B,C,D,E,F."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Abebe wanted to shout at the boys. But he did not know the words in English. The ball came bouncing into the teff field again. One of the boys came running after the ball, into the field."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Abebe ran towards the boy, waving his arms. He started shouting. He shouted as loudly and clearly as he could, \"A,B,C,D,E,F!\" He shouted three times, \"A,B,C,D,E,F!\""
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The English boy stopped running through the teff. His friends in the soccer field also stood still and watched Abebe. Then they spoke to each other in English and began to smile. They understood what Abebe was communicating."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "He said, \"Oh, my son, you're a brave and clever boy!\" He was proud of his son. Abebe was also surprised and pleased. He did not know what to say."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Abebe's father encouraged him to work hard at school, and after school. Abebe studied three languages and knew them very well. He became a successful translator and writer."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "after",
+    "afternoon",
+    "again",
+    "also",
+    "and",
+    "angry",
+    "arm",
+    "at",
+    "began",
+    "bird",
+    "boy",
+    "but",
+    "came",
+    "could",
+    "d",
+    "day",
+    "did",
+    "each",
+    "english",
+    "every",
+    "father",
+    "first",
+    "four",
+    "friend",
+    "get",
+    "had",
+    "hard",
+    "have",
+    "he",
+    "help",
+    "hi",
+    "in",
+    "into",
+    "knew",
+    "know",
+    "language",
+    "letter",
+    "letters",
+    "more",
+    "next",
+    "not",
+    "of",
+    "oh",
+    "on",
+    "one",
+    "only",
+    "other",
+    "play",
+    "running",
+    "said",
+    "say",
+    "school",
+    "some",
+    "son",
+    "spoke",
+    "still",
+    "stop",
+    "surprised",
+    "tell",
+    "that",
+    "the",
+    "then",
+    "they",
+    "three",
+    "through",
+    "time",
+    "times",
+    "to",
+    "understood",
+    "up",
+    "use",
+    "very",
+    "wanted",
+    "was",
+    "well",
+    "went",
+    "what",
+    "while",
+    "word",
+    "work",
+    "year",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "after",
+    "afternoon",
+    "again",
+    "also",
+    "and",
+    "angry",
+    "arms",
+    "as",
+    "at",
+    "ball",
+    "birds",
+    "boy",
+    "boys",
+    "brave",
+    "but",
+    "clearly",
+    "clever",
+    "could",
+    "crop",
+    "day",
+    "each",
+    "every",
+    "farmer",
+    "father",
+    "fetch",
+    "field",
+    "first",
+    "four",
+    "friends",
+    "get",
+    "hard",
+    "have",
+    "he",
+    "help",
+    "in",
+    "into",
+    "know",
+    "languages",
+    "letters",
+    "loudly",
+    "more",
+    "next",
+    "not",
+    "of",
+    "oh",
+    "on",
+    "one",
+    "only",
+    "other",
+    "play",
+    "proud",
+    "say",
+    "school",
+    "shout",
+    "smile",
+    "soccer",
+    "some",
+    "son",
+    "still",
+    "stop",
+    "tell",
+    "that",
+    "the",
+    "then",
+    "they",
+    "three",
+    "through",
+    "time",
+    "times",
+    "to",
+    "towards",
+    "up",
+    "use",
+    "very",
+    "well",
+    "what",
+    "while",
+    "words",
+    "work",
+    "writer",
+    "year",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 4
+    },
+    {
+     "word": "after",
+     "page": 1
+    },
+    {
+     "word": "afternoon",
+     "page": 2
+    },
+    {
+     "word": "again",
+     "page": 3
+    },
+    {
+     "word": "also",
+     "page": 8
+    },
+    {
+     "word": "angry",
+     "page": 4
+    },
+    {
+     "word": "arms",
+     "page": 7
+    },
+    {
+     "word": "as",
+     "page": 7
+    },
+    {
+     "word": "at",
+     "page": 5
+    },
+    {
+     "word": "ball",
+     "page": 2
+    },
+    {
+     "word": "birds",
+     "page": 2
+    },
+    {
+     "word": "boy",
+     "page": 2
+    },
+    {
+     "word": "boys",
+     "page": 2
+    },
+    {
+     "word": "brave",
+     "page": 9
+    },
+    {
+     "word": "but",
+     "page": 6
+    },
+    {
+     "word": "clearly",
+     "page": 7
+    },
+    {
+     "word": "clever",
+     "page": 9
+    },
+    {
+     "word": "could",
+     "page": 7
+    },
+    {
+     "word": "crop",
+     "page": 3
+    },
+    {
+     "word": "day",
+     "page": 1
+    },
+    {
+     "word": "each",
+     "page": 4
+    },
+    {
+     "word": "every",
+     "page": 1
+    },
+    {
+     "word": "farmer",
+     "page": 1
+    },
+    {
+     "word": "father",
+     "page": 1
+    },
+    {
+     "word": "fetch",
+     "page": 4
+    },
+    {
+     "word": "field",
+     "page": 1
+    },
+    {
+     "word": "friends",
+     "page": 8
+    },
+    {
+     "word": "get",
+     "page": 3
+    },
+    {
+     "word": "hard",
+     "page": 10
+    },
+    {
+     "word": "have",
+     "page": 5
+    },
+    {
+     "word": "he",
+     "page": 3
+    },
+    {
+     "word": "help",
+     "page": 1
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "into",
+     "page": 3
+    },
+    {
+     "word": "know",
+     "page": 6
+    },
+    {
+     "word": "languages",
+     "page": 10
+    },
+    {
+     "word": "letters",
+     "page": 5
+    },
+    {
+     "word": "loudly",
+     "page": 7
+    },
+    {
+     "word": "not",
+     "page": 6
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "oh",
+     "page": 9
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "only",
+     "page": 5
+    },
+    {
+     "word": "other",
+     "page": 8
+    },
+    {
+     "word": "play",
+     "page": 2
+    },
+    {
+     "word": "proud",
+     "page": 9
+    },
+    {
+     "word": "say",
+     "page": 9
+    },
+    {
+     "word": "school",
+     "page": 1
+    },
+    {
+     "word": "shout",
+     "page": 6
+    },
+    {
+     "word": "smile",
+     "page": 8
+    },
+    {
+     "word": "soccer",
+     "page": 2
+    },
+    {
+     "word": "some",
+     "page": 3
+    },
+    {
+     "word": "son",
+     "page": 5
+    },
+    {
+     "word": "still",
+     "page": 8
+    },
+    {
+     "word": "stop",
+     "page": 5
+    },
+    {
+     "word": "tell",
+     "page": 5
+    },
+    {
+     "word": "that",
+     "page": 5
+    },
+    {
+     "word": "then",
+     "page": 8
+    },
+    {
+     "word": "they",
+     "page": 3
+    },
+    {
+     "word": "through",
+     "page": 8
+    },
+    {
+     "word": "time",
+     "page": 4
+    },
+    {
+     "word": "times",
+     "page": 7
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "towards",
+     "page": 7
+    },
+    {
+     "word": "up",
+     "page": 2
+    },
+    {
+     "word": "use",
+     "page": 5
+    },
+    {
+     "word": "very",
+     "page": 10
+    },
+    {
+     "word": "well",
+     "page": 10
+    },
+    {
+     "word": "what",
+     "page": 5
+    },
+    {
+     "word": "while",
+     "page": 2
+    },
+    {
+     "word": "words",
+     "page": 6
+    },
+    {
+     "word": "work",
+     "page": 10
+    },
+    {
+     "word": "writer",
+     "page": 10
+    },
+    {
+     "word": "year",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+   "title": "The Magic Block",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 18,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Rinky loves her elder brother’s handwriting. He writes with a very special shiny ink pen."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "One day, when Bhaiya is not at home, Rinky looks for his pen. She slides open his drawer."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Out go his books! Out goes a stapler! Out goes a metal ruler!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "At the bottom of the drawer, Rinky finds his special pen. But what’s that? A strange black block is stuck to it."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Rinky pulls the pen and the block apart. But then… Plink, click! A bottle-cap jumps and sticks to the block! Rinky giggles with delight . Can things stick to this block like magic?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Does the stapler stick to this block? Plink, click! Yes, it sticks. Does the furry cat stick to it? No, it does not."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Does the metal ruler stick to this block? Plink, click! Yes, it sticks."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Does this hairy brown coconut stick to it? No, it does not."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "The hairy coconut tickles Rinky’s nose. AH-CHOO! She sneezes loudly. The pen flies out of her hand and disappears under the bed. Rinky is worried. Bhaiya will be back soon!"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "She sticks her hand under the bed. Oh no! She can’t reach the pen."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "She tries to reach the pen with the ruler. Oh no! The pen slides farther away. If only there was a way to bring the pen closer to her."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Suddenly, Rinky has an idea. The best idea ever!"
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "Rinky brings the black block near the ruler. Plink, click! It sticks! She then holds the ruler and stretches out her arm under the bed . Stretch, stretch, stretch..."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Plink, click! Guess what sticks to the block?"
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Quick! Quick! Bhaiya will be home soon. In go the pen and the black block. In go the books and stapler. In goes the metal ruler. Rinky slides the drawer shut."
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "Just in time! She hears the door slam, and Bhaiya walks into the room. “Rinky,” says Bhaiya, “Why is there a coconut on the floor?”"
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "The Secret of the Magic Block The magic block in the story is called a bar magnet. Magnets come in many shapes. They can be round, rectangular, square or U-shaped. A magnet cannot stick to all objects. It can only stick to objects that have special elements in them. These special elements that allow an object to stick to a magnet are iron, nickel and cobalt."
+    },
+    {
+     "illustration": 17,
+     "page": 18,
+     "text": "Which of these do you think will stick to a magnet?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "allow",
+    "an",
+    "and",
+    "are",
+    "arm",
+    "at",
+    "away",
+    "back",
+    "be",
+    "bed",
+    "best",
+    "black",
+    "book",
+    "bring",
+    "brother",
+    "brown",
+    "but",
+    "can",
+    "cannot",
+    "cat",
+    "closer",
+    "come",
+    "day",
+    "do",
+    "does",
+    "door",
+    "ever",
+    "find",
+    "floor",
+    "for",
+    "go",
+    "goes",
+    "guess",
+    "hand",
+    "has",
+    "have",
+    "he",
+    "hear",
+    "hi",
+    "hold",
+    "home",
+    "i",
+    "if",
+    "in",
+    "into",
+    "is",
+    "it",
+    "just",
+    "like",
+    "look",
+    "love",
+    "many",
+    "near",
+    "no",
+    "not",
+    "of",
+    "oh",
+    "on",
+    "one",
+    "only",
+    "open",
+    "or",
+    "out",
+    "quick",
+    "room",
+    "say",
+    "she",
+    "soon",
+    "special",
+    "story",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "thing",
+    "think",
+    "this",
+    "time",
+    "to",
+    "under",
+    "very",
+    "walk",
+    "was",
+    "way",
+    "what",
+    "when",
+    "which",
+    "why",
+    "will",
+    "with",
+    "worried",
+    "write",
+    "yes",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "ah",
+    "all",
+    "allow",
+    "an",
+    "and",
+    "apart",
+    "arm",
+    "at",
+    "away",
+    "back",
+    "be",
+    "bed",
+    "black",
+    "block",
+    "books",
+    "bottle",
+    "bottom",
+    "bring",
+    "brings",
+    "brother",
+    "brown",
+    "but",
+    "can",
+    "cannot",
+    "cap",
+    "cat",
+    "click",
+    "closer",
+    "coconut",
+    "come",
+    "day",
+    "delight",
+    "disappears",
+    "do",
+    "does",
+    "door",
+    "drawer",
+    "elder",
+    "elements",
+    "ever",
+    "finds",
+    "flies",
+    "floor",
+    "for",
+    "furry",
+    "giggles",
+    "go",
+    "guess",
+    "hairy",
+    "hand",
+    "have",
+    "he",
+    "hears",
+    "holds",
+    "home",
+    "idea",
+    "if",
+    "in",
+    "into",
+    "iron",
+    "it",
+    "jumps",
+    "just",
+    "like",
+    "looks",
+    "loudly",
+    "loves",
+    "magic",
+    "magnet",
+    "magnets",
+    "many",
+    "metal",
+    "near",
+    "no",
+    "nose",
+    "not",
+    "object",
+    "objects",
+    "of",
+    "oh",
+    "on",
+    "one",
+    "only",
+    "open",
+    "or",
+    "out",
+    "pen",
+    "pulls",
+    "quick",
+    "reach",
+    "room",
+    "round",
+    "ruler",
+    "says",
+    "secret",
+    "shapes",
+    "she",
+    "shiny",
+    "shut",
+    "slam",
+    "slides",
+    "sneezes",
+    "soon",
+    "special",
+    "square",
+    "stick",
+    "sticks",
+    "story",
+    "strange",
+    "stretch",
+    "stretches",
+    "suddenly",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "things",
+    "think",
+    "this",
+    "tickles",
+    "time",
+    "to",
+    "tries",
+    "under",
+    "very",
+    "walks",
+    "way",
+    "what",
+    "when",
+    "which",
+    "why",
+    "will",
+    "with",
+    "writes",
+    "yes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "ah",
+     "page": 9
+    },
+    {
+     "word": "all",
+     "page": 17
+    },
+    {
+     "word": "allow",
+     "page": 17
+    },
+    {
+     "word": "an",
+     "page": 12
+    },
+    {
+     "word": "apart",
+     "page": 5
+    },
+    {
+     "word": "arm",
+     "page": 13
+    },
+    {
+     "word": "at",
+     "page": 2
+    },
+    {
+     "word": "away",
+     "page": 11
+    },
+    {
+     "word": "back",
+     "page": 9
+    },
+    {
+     "word": "be",
+     "page": 9
+    },
+    {
+     "word": "bed",
+     "page": 9
+    },
+    {
+     "word": "block",
+     "page": 4
+    },
+    {
+     "word": "books",
+     "page": 3
+    },
+    {
+     "word": "bottle",
+     "page": 5
+    },
+    {
+     "word": "bottom",
+     "page": 4
+    },
+    {
+     "word": "bring",
+     "page": 11
+    },
+    {
+     "word": "brings",
+     "page": 13
+    },
+    {
+     "word": "brother",
+     "page": 1
+    },
+    {
+     "word": "but",
+     "page": 4
+    },
+    {
+     "word": "cannot",
+     "page": 17
+    },
+    {
+     "word": "cap",
+     "page": 5
+    },
+    {
+     "word": "click",
+     "page": 5
+    },
+    {
+     "word": "closer",
+     "page": 11
+    },
+    {
+     "word": "coconut",
+     "page": 8
+    },
+    {
+     "word": "come",
+     "page": 17
+    },
+    {
+     "word": "day",
+     "page": 2
+    },
+    {
+     "word": "delight",
+     "page": 5
+    },
+    {
+     "word": "disappears",
+     "page": 9
+    },
+    {
+     "word": "do",
+     "page": 6
+    },
+    {
+     "word": "does",
+     "page": 6
+    },
+    {
+     "word": "door",
+     "page": 16
+    },
+    {
+     "word": "drawer",
+     "page": 2
+    },
+    {
+     "word": "elder",
+     "page": 1
+    },
+    {
+     "word": "elements",
+     "page": 17
+    },
+    {
+     "word": "ever",
+     "page": 12
+    },
+    {
+     "word": "finds",
+     "page": 4
+    },
+    {
+     "word": "flies",
+     "page": 9
+    },
+    {
+     "word": "floor",
+     "page": 16
+    },
+    {
+     "word": "for",
+     "page": 2
+    },
+    {
+     "word": "furry",
+     "page": 6
+    },
+    {
+     "word": "giggles",
+     "page": 5
+    },
+    {
+     "word": "go",
+     "page": 3
+    },
+    {
+     "word": "guess",
+     "page": 14
+    },
+    {
+     "word": "hairy",
+     "page": 8
+    },
+    {
+     "word": "hand",
+     "page": 9
+    },
+    {
+     "word": "have",
+     "page": 17
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "hears",
+     "page": 16
+    },
+    {
+     "word": "holds",
+     "page": 13
+    },
+    {
+     "word": "home",
+     "page": 2
+    },
+    {
+     "word": "idea",
+     "page": 12
+    },
+    {
+     "word": "if",
+     "page": 11
+    },
+    {
+     "word": "in",
+     "page": 15
+    },
+    {
+     "word": "into",
+     "page": 16
+    },
+    {
+     "word": "iron",
+     "page": 17
+    },
+    {
+     "word": "jumps",
+     "page": 5
+    },
+    {
+     "word": "just",
+     "page": 16
+    },
+    {
+     "word": "like",
+     "page": 5
+    },
+    {
+     "word": "looks",
+     "page": 2
+    },
+    {
+     "word": "loudly",
+     "page": 9
+    },
+    {
+     "word": "loves",
+     "page": 1
+    },
+    {
+     "word": "magic",
+     "page": 5
+    },
+    {
+     "word": "magnet",
+     "page": 17
+    },
+    {
+     "word": "magnets",
+     "page": 17
+    },
+    {
+     "word": "metal",
+     "page": 3
+    },
+    {
+     "word": "near",
+     "page": 13
+    },
+    {
+     "word": "nose",
+     "page": 9
+    },
+    {
+     "word": "not",
+     "page": 2
+    },
+    {
+     "word": "object",
+     "page": 17
+    },
+    {
+     "word": "objects",
+     "page": 17
+    },
+    {
+     "word": "of",
+     "page": 4
+    },
+    {
+     "word": "oh",
+     "page": 10
+    },
+    {
+     "word": "on",
+     "page": 16
+    },
+    {
+     "word": "only",
+     "page": 11
+    },
+    {
+     "word": "open",
+     "page": 2
+    },
+    {
+     "word": "out",
+     "page": 3
+    },
+    {
+     "word": "pen",
+     "page": 1
+    },
+    {
+     "word": "pulls",
+     "page": 5
+    },
+    {
+     "word": "quick",
+     "page": 15
+    },
+    {
+     "word": "reach",
+     "page": 10
+    },
+    {
+     "word": "room",
+     "page": 16
+    },
+    {
+     "word": "round",
+     "page": 17
+    },
+    {
+     "word": "ruler",
+     "page": 3
+    },
+    {
+     "word": "says",
+     "page": 16
+    },
+    {
+     "word": "secret",
+     "page": 17
+    },
+    {
+     "word": "shapes",
+     "page": 17
+    },
+    {
+     "word": "she",
+     "page": 2
+    },
+    {
+     "word": "shiny",
+     "page": 1
+    },
+    {
+     "word": "shut",
+     "page": 15
+    },
+    {
+     "word": "slam",
+     "page": 16
+    },
+    {
+     "word": "slides",
+     "page": 2
+    },
+    {
+     "word": "sneezes",
+     "page": 9
+    },
+    {
+     "word": "soon",
+     "page": 9
+    },
+    {
+     "word": "special",
+     "page": 1
+    },
+    {
+     "word": "square",
+     "page": 17
+    },
+    {
+     "word": "stick",
+     "page": 5
+    },
+    {
+     "word": "sticks",
+     "page": 5
+    },
+    {
+     "word": "story",
+     "page": 17
+    },
+    {
+     "word": "strange",
+     "page": 4
+    },
+    {
+     "word": "stretch",
+     "page": 13
+    },
+    {
+     "word": "stretches",
+     "page": 13
+    },
+    {
+     "word": "suddenly",
+     "page": 12
+    },
+    {
+     "word": "that",
+     "page": 4
+    },
+    {
+     "word": "then",
+     "page": 5
+    },
+    {
+     "word": "there",
+     "page": 11
+    },
+    {
+     "word": "they",
+     "page": 17
+    },
+    {
+     "word": "things",
+     "page": 5
+    },
+    {
+     "word": "think",
+     "page": 18
+    },
+    {
+     "word": "this",
+     "page": 5
+    },
+    {
+     "word": "tickles",
+     "page": 9
+    },
+    {
+     "word": "time",
+     "page": 16
+    },
+    {
+     "word": "to",
+     "page": 4
+    },
+    {
+     "word": "tries",
+     "page": 11
+    },
+    {
+     "word": "under",
+     "page": 9
+    },
+    {
+     "word": "very",
+     "page": 1
+    },
+    {
+     "word": "walks",
+     "page": 16
+    },
+    {
+     "word": "way",
+     "page": 11
+    },
+    {
+     "word": "what",
+     "page": 4
+    },
+    {
+     "word": "when",
+     "page": 2
+    },
+    {
+     "word": "why",
+     "page": 16
+    },
+    {
+     "word": "will",
+     "page": 9
+    },
+    {
+     "word": "with",
+     "page": 1
+    },
+    {
+     "word": "writes",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "59654648-761a-4d26-b9c4-b1a053b2749d",
+   "title": "Curious baby elephant",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 20,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Everyone knows that the elephant has a very long nose."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "But a long time ago, the elephant's nose was short and fat. Like a shoe in the middle of its face."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "One day a baby elephant was born. She was curious about everything. She had a question for every animal."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "She was curious about Giraffe. \"Why do you have a long neck?\" she asked."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "She was curious about Rhino. \"Why does your horn have a sharp point?\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "She was curious about Hippo. \"Why do you have red eyes?\" she asked."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "And she was VERY curious about Crocodile. \"What does Crocodile eat for dinner?\" she asked."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"Never ask a question like that!\" said her mother. Then she walked off, frowning."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Quickly Crow flew down to Baby Elephant. \"Follow me to the river. There you will see what Crocodile eats for dinner,\" squawked Crow."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "So the baby elephant followed Crow down to the river."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "She pushed through the reeds and stood on the bank. She looked into the water. Where was Crocodile?"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "\"Hello,\" said a stone near the river bank. \"Hello,\" said Baby Elephant. \"Can you tell me what Crocodile eats for dinner?\" she asked."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "\"Bend down and I will tell you,\" said the stone. \"Lower, lower,\" said the stone. So Baby Elephant bent down lower, and lower."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Then suddenly, \"Snap!\" Baby Elephant's nose was caught in Crocodile's jaws. \"Crocodile will eat you for dinner!\" squawked Crow, and flew away."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Baby Elephant sat back on her strong legs and pulled. She pulled, and pulled. But Crocodile did not let go of her nose."
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "Baby Elephant's nose stretched, and stretched, and stretched. Then, \"Thud!\" she fell on her back."
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "Crocodile sunk back into the water. He was cross about losing his dinner."
+    },
+    {
+     "illustration": 17,
+     "page": 18,
+     "text": "Baby Elephant looked at her nose. It was stretched very long. She could not see where it ended!"
+    },
+    {
+     "illustration": 18,
+     "page": 19,
+     "text": "Her nose was so long she could pick fruit from high branches."
+    },
+    {
+     "illustration": 19,
+     "page": 20,
+     "text": "Her nose was so long she could shower her back with water. From that day, all elephants had long and useful trunks."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "ago",
+    "all",
+    "and",
+    "animal",
+    "ask",
+    "at",
+    "away",
+    "baby",
+    "back",
+    "born",
+    "but",
+    "can",
+    "could",
+    "day",
+    "did",
+    "dinner",
+    "do",
+    "does",
+    "down",
+    "eat",
+    "every",
+    "everyone",
+    "everything",
+    "eye",
+    "fell",
+    "follow",
+    "for",
+    "from",
+    "go",
+    "had",
+    "has",
+    "have",
+    "he",
+    "hello",
+    "hi",
+    "high",
+    "i",
+    "in",
+    "into",
+    "it",
+    "know",
+    "leg",
+    "let",
+    "like",
+    "long",
+    "lower",
+    "middle",
+    "mother",
+    "near",
+    "never",
+    "not",
+    "of",
+    "off",
+    "on",
+    "one",
+    "pick",
+    "point",
+    "question",
+    "quickly",
+    "red",
+    "river",
+    "said",
+    "see",
+    "she",
+    "shoe",
+    "short",
+    "so",
+    "strong",
+    "tell",
+    "that",
+    "the",
+    "then",
+    "there",
+    "through",
+    "time",
+    "to",
+    "useful",
+    "very",
+    "was",
+    "water",
+    "what",
+    "where",
+    "why",
+    "will",
+    "with",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "ago",
+    "all",
+    "and",
+    "animal",
+    "ask",
+    "at",
+    "away",
+    "baby",
+    "back",
+    "bank",
+    "bend",
+    "born",
+    "branches",
+    "but",
+    "can",
+    "could",
+    "crocodile",
+    "cross",
+    "crow",
+    "curious",
+    "day",
+    "dinner",
+    "do",
+    "does",
+    "down",
+    "eat",
+    "eats",
+    "elephant",
+    "elephants",
+    "every",
+    "everyone",
+    "everything",
+    "eyes",
+    "face",
+    "fat",
+    "follow",
+    "for",
+    "from",
+    "fruit",
+    "giraffe",
+    "go",
+    "have",
+    "he",
+    "hello",
+    "high",
+    "hippo",
+    "horn",
+    "i",
+    "in",
+    "into",
+    "it",
+    "jaws",
+    "knows",
+    "legs",
+    "let",
+    "like",
+    "long",
+    "lower",
+    "middle",
+    "mother",
+    "near",
+    "neck",
+    "never",
+    "nose",
+    "not",
+    "of",
+    "off",
+    "on",
+    "one",
+    "pick",
+    "point",
+    "question",
+    "quickly",
+    "red",
+    "reeds",
+    "rhino",
+    "river",
+    "see",
+    "sharp",
+    "she",
+    "shoe",
+    "short",
+    "shower",
+    "snap",
+    "so",
+    "stone",
+    "strong",
+    "suddenly",
+    "tell",
+    "that",
+    "the",
+    "then",
+    "there",
+    "through",
+    "thud",
+    "time",
+    "to",
+    "trunks",
+    "useful",
+    "very",
+    "water",
+    "what",
+    "where",
+    "why",
+    "will",
+    "with",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 3
+    },
+    {
+     "word": "ago",
+     "page": 2
+    },
+    {
+     "word": "all",
+     "page": 20
+    },
+    {
+     "word": "ask",
+     "page": 8
+    },
+    {
+     "word": "at",
+     "page": 18
+    },
+    {
+     "word": "away",
+     "page": 14
+    },
+    {
+     "word": "baby",
+     "page": 3
+    },
+    {
+     "word": "back",
+     "page": 15
+    },
+    {
+     "word": "bank",
+     "page": 11
+    },
+    {
+     "word": "bend",
+     "page": 13
+    },
+    {
+     "word": "born",
+     "page": 3
+    },
+    {
+     "word": "branches",
+     "page": 19
+    },
+    {
+     "word": "but",
+     "page": 2
+    },
+    {
+     "word": "could",
+     "page": 18
+    },
+    {
+     "word": "crocodile",
+     "page": 7
+    },
+    {
+     "word": "cross",
+     "page": 17
+    },
+    {
+     "word": "crow",
+     "page": 9
+    },
+    {
+     "word": "curious",
+     "page": 3
+    },
+    {
+     "word": "day",
+     "page": 3
+    },
+    {
+     "word": "dinner",
+     "page": 7
+    },
+    {
+     "word": "do",
+     "page": 4
+    },
+    {
+     "word": "does",
+     "page": 5
+    },
+    {
+     "word": "down",
+     "page": 9
+    },
+    {
+     "word": "eat",
+     "page": 7
+    },
+    {
+     "word": "eats",
+     "page": 9
+    },
+    {
+     "word": "elephants",
+     "page": 20
+    },
+    {
+     "word": "every",
+     "page": 3
+    },
+    {
+     "word": "everyone",
+     "page": 1
+    },
+    {
+     "word": "everything",
+     "page": 3
+    },
+    {
+     "word": "eyes",
+     "page": 6
+    },
+    {
+     "word": "face",
+     "page": 2
+    },
+    {
+     "word": "fat",
+     "page": 2
+    },
+    {
+     "word": "follow",
+     "page": 9
+    },
+    {
+     "word": "for",
+     "page": 3
+    },
+    {
+     "word": "from",
+     "page": 19
+    },
+    {
+     "word": "fruit",
+     "page": 19
+    },
+    {
+     "word": "giraffe",
+     "page": 4
+    },
+    {
+     "word": "go",
+     "page": 15
+    },
+    {
+     "word": "have",
+     "page": 4
+    },
+    {
+     "word": "he",
+     "page": 17
+    },
+    {
+     "word": "hello",
+     "page": 12
+    },
+    {
+     "word": "high",
+     "page": 19
+    },
+    {
+     "word": "hippo",
+     "page": 6
+    },
+    {
+     "word": "horn",
+     "page": 5
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "into",
+     "page": 11
+    },
+    {
+     "word": "jaws",
+     "page": 14
+    },
+    {
+     "word": "knows",
+     "page": 1
+    },
+    {
+     "word": "legs",
+     "page": 15
+    },
+    {
+     "word": "let",
+     "page": 15
+    },
+    {
+     "word": "like",
+     "page": 2
+    },
+    {
+     "word": "lower",
+     "page": 13
+    },
+    {
+     "word": "middle",
+     "page": 2
+    },
+    {
+     "word": "mother",
+     "page": 8
+    },
+    {
+     "word": "near",
+     "page": 12
+    },
+    {
+     "word": "neck",
+     "page": 4
+    },
+    {
+     "word": "never",
+     "page": 8
+    },
+    {
+     "word": "nose",
+     "page": 1
+    },
+    {
+     "word": "not",
+     "page": 15
+    },
+    {
+     "word": "of",
+     "page": 2
+    },
+    {
+     "word": "off",
+     "page": 8
+    },
+    {
+     "word": "on",
+     "page": 11
+    },
+    {
+     "word": "pick",
+     "page": 19
+    },
+    {
+     "word": "point",
+     "page": 5
+    },
+    {
+     "word": "question",
+     "page": 3
+    },
+    {
+     "word": "quickly",
+     "page": 9
+    },
+    {
+     "word": "reeds",
+     "page": 11
+    },
+    {
+     "word": "rhino",
+     "page": 5
+    },
+    {
+     "word": "river",
+     "page": 9
+    },
+    {
+     "word": "sharp",
+     "page": 5
+    },
+    {
+     "word": "she",
+     "page": 3
+    },
+    {
+     "word": "shoe",
+     "page": 2
+    },
+    {
+     "word": "shower",
+     "page": 20
+    },
+    {
+     "word": "snap",
+     "page": 14
+    },
+    {
+     "word": "so",
+     "page": 10
+    },
+    {
+     "word": "stone",
+     "page": 12
+    },
+    {
+     "word": "strong",
+     "page": 15
+    },
+    {
+     "word": "suddenly",
+     "page": 14
+    },
+    {
+     "word": "tell",
+     "page": 12
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "then",
+     "page": 8
+    },
+    {
+     "word": "there",
+     "page": 9
+    },
+    {
+     "word": "through",
+     "page": 11
+    },
+    {
+     "word": "thud",
+     "page": 16
+    },
+    {
+     "word": "time",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 9
+    },
+    {
+     "word": "trunks",
+     "page": 20
+    },
+    {
+     "word": "useful",
+     "page": 20
+    },
+    {
+     "word": "very",
+     "page": 1
+    },
+    {
+     "word": "water",
+     "page": 11
+    },
+    {
+     "word": "what",
+     "page": 7
+    },
+    {
+     "word": "why",
+     "page": 4
+    },
+    {
+     "word": "will",
+     "page": 9
+    },
+    {
+     "word": "with",
+     "page": 20
+    }
+   ]
+  }
+ ]
+}

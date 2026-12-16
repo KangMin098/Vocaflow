@@ -1,0 +1,642 @@
+{
+ "items": [
+  {
+   "bookId": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "opening": {
+    "illustration": 0,
+    "word": "morning"
+   },
+   "words": [
+    "good",
+    "morning",
+    "egg",
+    "want",
+    "like"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아침 인사를 하는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "삶은 달걀을 좋아한다고 말하는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      6,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "죽 한 그릇이 먹고 싶다고 하는 장면은 어느 그림일까요?",
+     "choices": [
+      11,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "달걀 요리 장면을 이야기 차례대로 놓아 봐요."
+   },
+   "home_mission_ko": "아침에 먹고 싶은 달걀 요리를 하나 골라 말해 보세요.",
+   "talk_card": {
+    "question_ko": "달걀을 어떻게 먹고 싶은지 물어보세요.",
+    "answer_en": "I want a good egg."
+   },
+   "taught": [
+    "breakfast",
+    "eggs",
+    "want",
+    "like",
+    "morning",
+    "bowl",
+    "today",
+    "good"
+   ],
+   "names": [
+    "Luzuko"
+   ]
+  },
+  {
+   "bookId": "81f89d13-c1cb-41e1-a392-8875b9d94950",
+   "opening": {
+    "illustration": 0,
+    "word": "mother"
+   },
+   "words": [
+    "baby",
+    "mother",
+    "house",
+    "happy",
+    "home"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아기 모기가 밖에 나가고 싶어 한 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마 모기가 아기가 나간 걸 알게 된 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "사람들이 아기를 잡으려 했다고 알려 주는 장면은 어느 그림일까요?",
+     "choices": [
+      7,
+      6,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "엄마 모기가 한 말을 따라 읽어 봐요."
+   },
+   "home_mission_ko": "엄마가 걱정한 이유를 아이와 한 줄로 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "엄마 모기와 아기 모기는 어디에 있었나요?",
+    "answer_en": "A mother and a baby are in a house."
+   },
+   "taught": [
+    "baby",
+    "mother",
+    "house",
+    "home",
+    "happy",
+    "humans",
+    "outside",
+    "never"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+   "opening": {
+    "illustration": 0,
+    "word": "gone"
+   },
+   "words": [
+    "look",
+    "bag",
+    "book",
+    "room",
+    "play"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "책 밑을 찾아보는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "할머니가 공원에서 찾은 것을 가져온 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "할머니가 장난감을 가지고 신나게 노는 마지막 장면은 어느 그림일까요?",
+     "choices": [
+      10,
+      3,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 잃어버린 장난감을 찾아 봐요."
+   },
+   "home_mission_ko": "집에서 잃어버린 물건을 함께 찾아보며 어디를 보았는지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "가방 안을 찾을 때 뭐라고 말할까요?",
+    "answer_en": "I look in a bag."
+   },
+   "taught": [
+    "bag",
+    "book",
+    "box",
+    "chair",
+    "toy",
+    "look",
+    "under",
+    "play"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a",
+   "opening": {
+    "illustration": 4,
+    "word": "man"
+   },
+   "words": [
+    "man",
+    "bed",
+    "door",
+    "high",
+    "long",
+    "short"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "문이 너무 낮았던 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아주 긴 침대를 만든 장면은 어느 그림일까요?",
+     "choices": [
+      7,
+      2,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "큰 숲에서 오래 산 장면은 어느 그림일까요?",
+     "choices": [
+      10,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "키 큰 사람이 한 일을 차례대로 놓아 봐요."
+   },
+   "home_mission_ko": "집 안에서 높은 것과 낮은 것을 하나씩 찾아 말해 보세요.",
+   "talk_card": {
+    "question_ko": "그림 속 키 큰 사람을 뭐라고 말할까요?",
+    "answer_en": "I see a big man."
+   },
+   "taught": [
+    "bed",
+    "bicycle",
+    "chair",
+    "door",
+    "forest",
+    "high",
+    "man",
+    "low"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "88fc47ae-f153-421b-a823-87ddef9b3117",
+   "opening": {
+    "illustration": 1,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "friend",
+    "family",
+    "happy",
+    "present"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "도리스가 엄마 고양이와 쉬는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "친구 가족이 선물을 가져온 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "모두가 도리스와 함께 노는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      1,
+      4
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "고양이 이야기를 따라 읽어 봐요."
+   },
+   "home_mission_ko": "좋아하는 동물이 무엇인지 아이에게 물어보세요.",
+   "talk_card": {
+    "question_ko": "고양이를 좋아한다고 말해 보세요.",
+    "answer_en": "I like the cat."
+   },
+   "taught": [
+    "cats",
+    "family",
+    "friend",
+    "happy",
+    "present",
+    "visit",
+    "naughty",
+    "enjoys"
+   ],
+   "names": [
+    "Maggy",
+    "Doris"
+   ]
+  },
+  {
+   "bookId": "89029426-c127-407f-ba7d-ab1cce075831",
+   "opening": {
+    "illustration": 0,
+    "word": "shoe"
+   },
+   "words": [
+    "shoe",
+    "sister",
+    "dog",
+    "bird",
+    "school",
+    "tree"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "침대 밑에서 신발을 찾는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "강아지에게 신발을 가져갔는지 묻는 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "새가 신발을 물고 날아갔을지도 모른다고 하는 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      7,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 사라진 신발이 어디 있는지 찾아 봐요."
+   },
+   "home_mission_ko": "오늘 신을 신발이 어디 있는지 아이와 함께 찾아보세요.",
+   "talk_card": {
+    "question_ko": "그림 속 신발을 가리키며 말해 보세요.",
+    "answer_en": "I see a shoe."
+   },
+   "taught": [
+    "shoe",
+    "school",
+    "bed",
+    "sister",
+    "wardrobe",
+    "find",
+    "kitchen",
+    "tree"
+   ],
+   "names": [
+    "Jabulani",
+    "Lungi",
+    "Fruit Juice"
+   ]
+  },
+  {
+   "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+   "opening": {
+    "illustration": 0,
+    "word": "house"
+   },
+   "words": [
+    "house",
+    "sleep",
+    "night",
+    "dream",
+    "nice",
+    "new"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "생쥐가 새 집을 찾고 있는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물고기가 같이 자자고 하는 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      2,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "책장에서 따뜻하고 포근한 꿈을 꾸는 장면은 어느 그림일까요?",
+     "choices": [
+      11,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "생쥐가 잠잘 곳을 찾아다닌 순서대로 놓아 봐요."
+   },
+   "home_mission_ko": "아이가 가장 편하게 잠드는 곳이 어디인지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "예쁜 집을 보고 뭐라고 말할까요?",
+    "answer_en": "I like a nice house."
+   },
+   "taught": [
+    "house",
+    "new",
+    "nice",
+    "sleep",
+    "night",
+    "warm",
+    "dry",
+    "cosy"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
+   "opening": {
+    "illustration": 0,
+    "word": "food"
+   },
+   "words": [
+    "food",
+    "cook",
+    "help",
+    "share",
+    "leg",
+    "long"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "음식은 좋아하지만 요리가 귀찮은 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "거미줄로 다리를 냄비에 묶는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "거미 다리가 길고 가늘어진 마지막 장면은 어느 그림일까요?",
+     "choices": [
+      7,
+      4,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "거미가 한 일을 차례대로 놓아 봐요."
+   },
+   "home_mission_ko": "집안일을 함께 나누어 하는 모습을 아이와 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "음식을 좋아한다고 말해 보세요.",
+    "answer_en": "I love food."
+   },
+   "taught": [
+    "cook",
+    "food",
+    "help",
+    "share",
+    "lazy",
+    "legs",
+    "pot",
+    "web"
+   ],
+   "names": [
+    "Anansi"
+   ]
+  },
+  {
+   "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "opening": {
+    "illustration": 6,
+    "word": "shop"
+   },
+   "words": [
+    "who",
+    "he",
+    "she",
+    "shop",
+    "school",
+    "village"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "가게 주인이 나오는 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "자전거 수리하는 사람이 나오는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      0,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "모두가 결혼식 잔치에 가는 장면은 어느 그림일까요?",
+     "choices": [
+      10,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "문을 두드리는 말을 따라 읽어 봐요."
+   },
+   "home_mission_ko": "우리 동네에서 일하는 사람을 한 명 떠올려 말해 보세요.",
+   "talk_card": {
+    "question_ko": "문을 두드린 사람이 누구인지 물어보세요.",
+    "answer_en": "Who is this?"
+   },
+   "taught": [
+    "bike",
+    "carpenter",
+    "daughter",
+    "knock",
+    "officer",
+    "police",
+    "tailor",
+    "village"
+   ],
+   "names": [
+    "Sokha",
+    "Dany",
+    "Saroeun",
+    "San",
+    "Dina",
+    "Pan",
+    "Rany",
+    "Socheata",
+    "Channa",
+    "Dary"
+   ]
+  },
+  {
+   "bookId": "9068c946-3273-4d20-9850-ea5a2e941174",
+   "opening": {
+    "illustration": 2,
+    "word": "red"
+   },
+   "words": [
+    "red",
+    "big",
+    "hard",
+    "high",
+    "up",
+    "moon"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "크고 빨간 공이 나오는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      0,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "공이 하늘 높이 올라간 장면은 어느 그림일까요?",
+     "choices": [
+      14,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "공이 달 위로 가 버린 마지막 장면은 어느 그림일까요?",
+     "choices": [
+      15,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "공이 어디 있는지 짧은 말을 따라 읽어 봐요."
+   },
+   "home_mission_ko": "공을 던져 보며 높이 올라가는지 함께 살펴보세요.",
+   "talk_card": {
+    "question_ko": "공이 높이 올라갔다고 말해 보세요.",
+    "answer_en": "It is high up."
+   },
+   "taught": [
+    "ball",
+    "kick",
+    "hard",
+    "high",
+    "sky",
+    "moon",
+    "up",
+    "now"
+   ],
+   "names": []
+  }
+ ]
+}

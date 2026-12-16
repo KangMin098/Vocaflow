@@ -1,0 +1,2634 @@
+{
+ "items": [
+  {
+   "bookId": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+   "title": "Water",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "investigate"
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Water is life."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "We drink water."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Animals drink water."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Plants use water to grow."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Crocodiles live in water."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "We swim in water."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "We wash our hands with water."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "We wash clothes with water."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Water is life."
+    }
+   ],
+   "playWordsInBook": [
+    "animal",
+    "clothes",
+    "drink",
+    "hand",
+    "i",
+    "in",
+    "is",
+    "life",
+    "live",
+    "swim",
+    "to",
+    "use",
+    "water",
+    "we",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "animals",
+    "clothes",
+    "crocodiles",
+    "drink",
+    "grow",
+    "hands",
+    "in",
+    "life",
+    "live",
+    "plants",
+    "swim",
+    "to",
+    "use",
+    "wash",
+    "water",
+    "we",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "animals",
+     "page": 3
+    },
+    {
+     "word": "clothes",
+     "page": 8
+    },
+    {
+     "word": "crocodiles",
+     "page": 5
+    },
+    {
+     "word": "drink",
+     "page": 2
+    },
+    {
+     "word": "grow",
+     "page": 4
+    },
+    {
+     "word": "hands",
+     "page": 7
+    },
+    {
+     "word": "in",
+     "page": 5
+    },
+    {
+     "word": "life",
+     "page": 1
+    },
+    {
+     "word": "live",
+     "page": 5
+    },
+    {
+     "word": "plants",
+     "page": 4
+    },
+    {
+     "word": "swim",
+     "page": 6
+    },
+    {
+     "word": "to",
+     "page": 4
+    },
+    {
+     "word": "use",
+     "page": 4
+    },
+    {
+     "word": "wash",
+     "page": 7
+    },
+    {
+     "word": "water",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 2
+    },
+    {
+     "word": "with",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
+   "title": "Gagan Visits Kamal",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Kamal is on his way home. He walks through the streets with long strides."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The city is crowded and very noisy."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "So much confusion, Kamal. Do not get into trouble."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Kamal looks around before crossing the street."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Once it's clear, Kamal goes ahead."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Motorcycles rush by! Vroom! Vroom!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Kamal sees a horse pulling a buggy."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Thundering hooves!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Kamal sees his friend Gagan through the crowd."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Wow, Gagan! Hello, Gagan!"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Now, Kamal and Gagan walk home together."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "around",
+    "before",
+    "by",
+    "city",
+    "clear",
+    "do",
+    "friend",
+    "get",
+    "go",
+    "goes",
+    "he",
+    "hello",
+    "hi",
+    "home",
+    "horse",
+    "i",
+    "into",
+    "is",
+    "it",
+    "long",
+    "look",
+    "much",
+    "noisy",
+    "not",
+    "now",
+    "on",
+    "once",
+    "see",
+    "so",
+    "street",
+    "the",
+    "through",
+    "together",
+    "very",
+    "walk",
+    "way",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "ahead",
+    "and",
+    "around",
+    "before",
+    "by",
+    "city",
+    "clear",
+    "crowd",
+    "do",
+    "friend",
+    "get",
+    "he",
+    "hello",
+    "home",
+    "horse",
+    "into",
+    "long",
+    "looks",
+    "much",
+    "noisy",
+    "not",
+    "now",
+    "on",
+    "once",
+    "rush",
+    "sees",
+    "so",
+    "street",
+    "streets",
+    "the",
+    "through",
+    "together",
+    "trouble",
+    "very",
+    "walk",
+    "walks",
+    "way",
+    "with",
+    "wow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "ahead",
+     "page": 5
+    },
+    {
+     "word": "around",
+     "page": 4
+    },
+    {
+     "word": "before",
+     "page": 4
+    },
+    {
+     "word": "by",
+     "page": 6
+    },
+    {
+     "word": "city",
+     "page": 2
+    },
+    {
+     "word": "clear",
+     "page": 5
+    },
+    {
+     "word": "crowd",
+     "page": 9
+    },
+    {
+     "word": "do",
+     "page": 3
+    },
+    {
+     "word": "friend",
+     "page": 9
+    },
+    {
+     "word": "get",
+     "page": 3
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "hello",
+     "page": 10
+    },
+    {
+     "word": "home",
+     "page": 1
+    },
+    {
+     "word": "into",
+     "page": 3
+    },
+    {
+     "word": "looks",
+     "page": 4
+    },
+    {
+     "word": "much",
+     "page": 3
+    },
+    {
+     "word": "noisy",
+     "page": 2
+    },
+    {
+     "word": "not",
+     "page": 3
+    },
+    {
+     "word": "now",
+     "page": 11
+    },
+    {
+     "word": "on",
+     "page": 1
+    },
+    {
+     "word": "once",
+     "page": 5
+    },
+    {
+     "word": "rush",
+     "page": 6
+    },
+    {
+     "word": "sees",
+     "page": 7
+    },
+    {
+     "word": "so",
+     "page": 3
+    },
+    {
+     "word": "street",
+     "page": 1
+    },
+    {
+     "word": "streets",
+     "page": 1
+    },
+    {
+     "word": "through",
+     "page": 1
+    },
+    {
+     "word": "together",
+     "page": 11
+    },
+    {
+     "word": "trouble",
+     "page": 3
+    },
+    {
+     "word": "very",
+     "page": 2
+    },
+    {
+     "word": "walk",
+     "page": 1
+    },
+    {
+     "word": "walks",
+     "page": 1
+    },
+    {
+     "word": "way",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 1
+    },
+    {
+     "word": "wow",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "bookId": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "title": "Is it salt or sugar",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Shokoyagi and father are making breakfast."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Shokoyagi eats a spoonful."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "This needs sugar!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Father adds sugar."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Yuck! This is salty!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "What could be the problem? 'S' for Sugar. 'S' for Salt."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "What do you think happened?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "add",
+    "and",
+    "are",
+    "be",
+    "could",
+    "do",
+    "eat",
+    "father",
+    "for",
+    "i",
+    "is",
+    "making",
+    "need",
+    "problem",
+    "the",
+    "think",
+    "this",
+    "what",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "adds",
+    "and",
+    "be",
+    "breakfast",
+    "could",
+    "do",
+    "eats",
+    "father",
+    "for",
+    "needs",
+    "problem",
+    "salt",
+    "salty",
+    "sugar",
+    "the",
+    "think",
+    "this",
+    "what",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "adds",
+     "page": 4
+    },
+    {
+     "word": "be",
+     "page": 6
+    },
+    {
+     "word": "breakfast",
+     "page": 1
+    },
+    {
+     "word": "could",
+     "page": 6
+    },
+    {
+     "word": "do",
+     "page": 7
+    },
+    {
+     "word": "eats",
+     "page": 2
+    },
+    {
+     "word": "father",
+     "page": 1
+    },
+    {
+     "word": "for",
+     "page": 6
+    },
+    {
+     "word": "needs",
+     "page": 3
+    },
+    {
+     "word": "problem",
+     "page": 6
+    },
+    {
+     "word": "salt",
+     "page": 6
+    },
+    {
+     "word": "salty",
+     "page": 5
+    },
+    {
+     "word": "sugar",
+     "page": 3
+    },
+    {
+     "word": "think",
+     "page": 7
+    },
+    {
+     "word": "this",
+     "page": 3
+    },
+    {
+     "word": "what",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "title": "Seven Colours in a Rainbow",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "pageCount": 16,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "7 colours in a rainbow."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "1 red."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "What is red in this picture?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "2 orange."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "What is orange in this picture?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "3 yellow."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "What is yellow in this picture?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "4 green."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "What is green in this picture?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "5 blue."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "What is blue in this picture?"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "6 indigo."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "What is indigo in this picture?"
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "7 violet."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Violet is the best colour! What colour do you like?"
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "What are the 7 colours of a rainbow?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "are",
+    "best",
+    "blue",
+    "colour",
+    "do",
+    "green",
+    "i",
+    "in",
+    "is",
+    "like",
+    "of",
+    "orange",
+    "picture",
+    "red",
+    "the",
+    "this",
+    "what",
+    "yellow",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "blue",
+    "colour",
+    "colours",
+    "do",
+    "green",
+    "in",
+    "like",
+    "of",
+    "orange",
+    "picture",
+    "rainbow",
+    "red",
+    "the",
+    "this",
+    "what",
+    "yellow",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "colour",
+     "page": 1
+    },
+    {
+     "word": "colours",
+     "page": 1
+    },
+    {
+     "word": "do",
+     "page": 15
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "like",
+     "page": 15
+    },
+    {
+     "word": "of",
+     "page": 16
+    },
+    {
+     "word": "picture",
+     "page": 3
+    },
+    {
+     "word": "rainbow",
+     "page": 1
+    },
+    {
+     "word": "this",
+     "page": 3
+    },
+    {
+     "word": "what",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+   "title": "What's Ameena Up To?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Baba is making coconut chutney. \"Huh! Where did the coconut shell go?\""
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Aapa wants to paint the sky. \"Oh! Where did the blue paint go?\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Ammi is going to solve the crossword puzzle. \"Huh! Where did the newspaper go?\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Daadi’s needle moves like magic through the clothes. \"Oh! Where did the buttons go?\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"The house is too quiet,\" says Baba. \"Ameena must be up to something.\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "\"Where is Ameena? Have you seen Ameena?\" asks Ammi. \"Ameena must be up to something,\" says Daadi."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "\"I am making an alien!\" Ameena smiles. \"Oh! So that is what Ameena was up to!\" says Aapa."
+    }
+   ],
+   "playWordsInBook": [
+    "am",
+    "an",
+    "ask",
+    "be",
+    "blue",
+    "clothes",
+    "did",
+    "go",
+    "going",
+    "have",
+    "house",
+    "i",
+    "is",
+    "like",
+    "making",
+    "move",
+    "must",
+    "newspaper",
+    "oh",
+    "paint",
+    "quiet",
+    "say",
+    "seen",
+    "so",
+    "something",
+    "that",
+    "the",
+    "through",
+    "to",
+    "too",
+    "up",
+    "want",
+    "was",
+    "what",
+    "where",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "alien",
+    "an",
+    "asks",
+    "be",
+    "blue",
+    "buttons",
+    "clothes",
+    "coconut",
+    "go",
+    "going",
+    "have",
+    "house",
+    "huh",
+    "i",
+    "like",
+    "magic",
+    "moves",
+    "must",
+    "needle",
+    "newspaper",
+    "oh",
+    "paint",
+    "puzzle",
+    "quiet",
+    "says",
+    "shell",
+    "sky",
+    "smiles",
+    "so",
+    "solve",
+    "something",
+    "that",
+    "the",
+    "through",
+    "to",
+    "too",
+    "up",
+    "wants",
+    "what",
+    "where",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "alien",
+     "page": 7
+    },
+    {
+     "word": "an",
+     "page": 7
+    },
+    {
+     "word": "asks",
+     "page": 6
+    },
+    {
+     "word": "be",
+     "page": 5
+    },
+    {
+     "word": "buttons",
+     "page": 4
+    },
+    {
+     "word": "clothes",
+     "page": 4
+    },
+    {
+     "word": "coconut",
+     "page": 1
+    },
+    {
+     "word": "go",
+     "page": 1
+    },
+    {
+     "word": "going",
+     "page": 3
+    },
+    {
+     "word": "have",
+     "page": 6
+    },
+    {
+     "word": "house",
+     "page": 5
+    },
+    {
+     "word": "huh",
+     "page": 1
+    },
+    {
+     "word": "like",
+     "page": 4
+    },
+    {
+     "word": "magic",
+     "page": 4
+    },
+    {
+     "word": "moves",
+     "page": 4
+    },
+    {
+     "word": "must",
+     "page": 5
+    },
+    {
+     "word": "needle",
+     "page": 4
+    },
+    {
+     "word": "newspaper",
+     "page": 3
+    },
+    {
+     "word": "oh",
+     "page": 2
+    },
+    {
+     "word": "paint",
+     "page": 2
+    },
+    {
+     "word": "puzzle",
+     "page": 3
+    },
+    {
+     "word": "quiet",
+     "page": 5
+    },
+    {
+     "word": "says",
+     "page": 5
+    },
+    {
+     "word": "shell",
+     "page": 1
+    },
+    {
+     "word": "sky",
+     "page": 2
+    },
+    {
+     "word": "smiles",
+     "page": 7
+    },
+    {
+     "word": "so",
+     "page": 7
+    },
+    {
+     "word": "solve",
+     "page": 3
+    },
+    {
+     "word": "something",
+     "page": 5
+    },
+    {
+     "word": "that",
+     "page": 7
+    },
+    {
+     "word": "through",
+     "page": 4
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "too",
+     "page": 5
+    },
+    {
+     "word": "up",
+     "page": 5
+    },
+    {
+     "word": "wants",
+     "page": 2
+    },
+    {
+     "word": "what",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+   "title": "Who is Faster?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 23,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Do you know which animal is the slowest in the world?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The tortoise."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Who is faster than the tortoise?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The snake."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Who is faster than the tortoise and the snake?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "The mouse."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Who is faster than the tortoise, the snake, and the mouse?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The lizard."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Who is faster than the tortoise, the snake, the mouse, and the lizard?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "The elephant."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Who is faster than the tortoise, the snake, the mouse, the lizard, and the elephant?"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "The cat."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "Who is faster than the tortoise, the snake, the mouse, the lizard, the elephant, and the cat?"
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "The jackal."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Who is faster than the tortoise, the snake, the mouse,"
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "the lizard, the elephant, the cat, and the jackal?"
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "The rabbit."
+    },
+    {
+     "illustration": 17,
+     "page": 18,
+     "text": "Who is faster than the tortoise, the snake, the mouse, the lizard,"
+    },
+    {
+     "illustration": 18,
+     "page": 19,
+     "text": "the elephant, the cat, the jackal, and the rabbit?"
+    },
+    {
+     "illustration": 19,
+     "page": 20,
+     "text": "The horse."
+    },
+    {
+     "illustration": 20,
+     "page": 21,
+     "text": "Who is faster than the tortoise, the snake, the mouse, the lizard, the elephant,"
+    },
+    {
+     "illustration": 21,
+     "page": 22,
+     "text": "the cat, the jackal, the rabbit, and the horse?"
+    },
+    {
+     "illustration": 22,
+     "page": 23,
+     "text": "The leopard."
+    }
+   ],
+   "playWordsInBook": [
+    "and",
+    "animal",
+    "cat",
+    "do",
+    "faster",
+    "horse",
+    "i",
+    "in",
+    "is",
+    "know",
+    "than",
+    "the",
+    "which",
+    "who",
+    "world",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "and",
+    "animal",
+    "cat",
+    "do",
+    "elephant",
+    "faster",
+    "horse",
+    "in",
+    "know",
+    "leopard",
+    "lizard",
+    "mouse",
+    "rabbit",
+    "snake",
+    "than",
+    "the",
+    "tortoise",
+    "which",
+    "who",
+    "world",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "do",
+     "page": 1
+    },
+    {
+     "word": "faster",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "know",
+     "page": 1
+    },
+    {
+     "word": "leopard",
+     "page": 23
+    },
+    {
+     "word": "lizard",
+     "page": 8
+    },
+    {
+     "word": "than",
+     "page": 3
+    },
+    {
+     "word": "tortoise",
+     "page": 2
+    },
+    {
+     "word": "who",
+     "page": 3
+    },
+    {
+     "word": "world",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "slate": {
+    "at": "2026-12-16T21:27:39.502Z",
+    "stem": true,
+    "type": "info",
+    "basis": "three_ai_majority",
+    "shelf": "생활",
+    "stage": 1,
+    "votes": {
+     "a": [
+      "info",
+      false
+     ],
+     "b": [
+      "info",
+      true
+     ],
+     "c": [
+      "info",
+      true
+     ]
+    },
+    "review": "ai_review",
+    "judge_c": {
+     "ai_model": "claude-opus-5.5-subagent",
+     "evidence": "헬리콥터·비행기·카누·배·차·버스와 이해 질문",
+     "images_viewed": false
+    },
+    "approval": "play-curation-20261217-c3",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 17,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Transport This is a helicopter."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This is a plane."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "This is a canoe."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "This is a boat."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "This is a car."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "This is a bus."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I ride in a bus."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I fly in a plane."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I fish in a boat."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "I walk to school."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Where are we going? Who is in the boat? We are all in the boat."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Who is in the plane? We are all in the plane."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "Who is in the bus? We are all in the bus."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "We are going to see Aunty in the village. She is getting married."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Comprehension Questions 1. What different types of transport can you see? 2. What transport do we use on a river? 3. What transport do we use on a road? 4. What transport do we use in the air? 5. How does the girl get to school? Does she use transport? 6. How do you get to school? Do you use transport? 7. What different transport does the family use to travel to the village? 8. Why are they travelling to the village? 9. Is the village close or far away? How do you know? 10. What is your favorite type of transport? Why? Activity Draw a picture of yourself using transport you have never been on before (e.g. a rocket, a helicopter, a hot-air balloon…). Use your imagination."
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "Bilum Books publishes quality educational resources for schools in Papua New Guinea. Our publishing priority is literacy. Our commitment is to help raise the standards by producing quality books at reasonable prices and in line with the PNG Department of Education Syllabus. Bilum Books runs teacher-training workshops to assist the professional development of Elementary teachers, in particular. Visit our website: www.bilumbooks.com or Facebook."
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "This product is made possible through the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in collaboration with the Global Book Alliance. It was prepared by The Asia Foundation and does not necessarily reflect the views of the ACR GCD Founding Partners or the Global Book Alliance. Any adaptation or translation of this work should not be considered an official ACR GCD translation, and ACR GCD shall not be liable for any content or errors in this translation."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "an",
+    "and",
+    "any",
+    "are",
+    "at",
+    "away",
+    "be",
+    "been",
+    "before",
+    "boat",
+    "book",
+    "bus",
+    "by",
+    "can",
+    "car",
+    "children",
+    "close",
+    "department",
+    "different",
+    "do",
+    "does",
+    "draw",
+    "education",
+    "family",
+    "far",
+    "favorite",
+    "fish",
+    "for",
+    "get",
+    "getting",
+    "girl",
+    "going",
+    "have",
+    "help",
+    "how",
+    "i",
+    "in",
+    "is",
+    "it",
+    "know",
+    "line",
+    "married",
+    "never",
+    "new",
+    "not",
+    "of",
+    "on",
+    "or",
+    "picture",
+    "plane",
+    "possible",
+    "question",
+    "reading",
+    "ride",
+    "river",
+    "run",
+    "school",
+    "see",
+    "she",
+    "should",
+    "state",
+    "support",
+    "teacher",
+    "the",
+    "they",
+    "this",
+    "through",
+    "to",
+    "training",
+    "type",
+    "use",
+    "view",
+    "village",
+    "visit",
+    "walk",
+    "was",
+    "we",
+    "what",
+    "where",
+    "who",
+    "why",
+    "with",
+    "work",
+    "world",
+    "you",
+    "yourself"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "activity",
+    "air",
+    "all",
+    "an",
+    "and",
+    "any",
+    "at",
+    "away",
+    "be",
+    "before",
+    "boat",
+    "book",
+    "books",
+    "bus",
+    "by",
+    "can",
+    "car",
+    "challenge",
+    "close",
+    "different",
+    "do",
+    "does",
+    "draw",
+    "education",
+    "family",
+    "far",
+    "fish",
+    "fly",
+    "for",
+    "get",
+    "girl",
+    "going",
+    "grand",
+    "have",
+    "helicopter",
+    "help",
+    "hot",
+    "how",
+    "i",
+    "imagination",
+    "in",
+    "it",
+    "know",
+    "line",
+    "never",
+    "new",
+    "not",
+    "of",
+    "on",
+    "or",
+    "picture",
+    "plane",
+    "possible",
+    "prices",
+    "questions",
+    "raise",
+    "ride",
+    "river",
+    "road",
+    "runs",
+    "school",
+    "schools",
+    "see",
+    "shall",
+    "she",
+    "should",
+    "states",
+    "support",
+    "teacher",
+    "teachers",
+    "the",
+    "they",
+    "this",
+    "through",
+    "to",
+    "transport",
+    "travel",
+    "type",
+    "types",
+    "use",
+    "village",
+    "visit",
+    "walk",
+    "we",
+    "what",
+    "where",
+    "who",
+    "why",
+    "with",
+    "work",
+    "world",
+    "you",
+    "yourself"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "activity",
+     "page": 15
+    },
+    {
+     "word": "air",
+     "page": 15
+    },
+    {
+     "word": "all",
+     "page": 11
+    },
+    {
+     "word": "an",
+     "page": 17
+    },
+    {
+     "word": "any",
+     "page": 17
+    },
+    {
+     "word": "at",
+     "page": 16
+    },
+    {
+     "word": "away",
+     "page": 15
+    },
+    {
+     "word": "be",
+     "page": 17
+    },
+    {
+     "word": "before",
+     "page": 15
+    },
+    {
+     "word": "boat",
+     "page": 4
+    },
+    {
+     "word": "book",
+     "page": 16
+    },
+    {
+     "word": "books",
+     "page": 16
+    },
+    {
+     "word": "bus",
+     "page": 6
+    },
+    {
+     "word": "by",
+     "page": 16
+    },
+    {
+     "word": "car",
+     "page": 5
+    },
+    {
+     "word": "challenge",
+     "page": 17
+    },
+    {
+     "word": "close",
+     "page": 15
+    },
+    {
+     "word": "do",
+     "page": 15
+    },
+    {
+     "word": "does",
+     "page": 15
+    },
+    {
+     "word": "draw",
+     "page": 15
+    },
+    {
+     "word": "education",
+     "page": 16
+    },
+    {
+     "word": "family",
+     "page": 15
+    },
+    {
+     "word": "far",
+     "page": 15
+    },
+    {
+     "word": "fly",
+     "page": 8
+    },
+    {
+     "word": "for",
+     "page": 16
+    },
+    {
+     "word": "get",
+     "page": 15
+    },
+    {
+     "word": "girl",
+     "page": 15
+    },
+    {
+     "word": "going",
+     "page": 11
+    },
+    {
+     "word": "grand",
+     "page": 17
+    },
+    {
+     "word": "have",
+     "page": 15
+    },
+    {
+     "word": "helicopter",
+     "page": 1
+    },
+    {
+     "word": "help",
+     "page": 16
+    },
+    {
+     "word": "hot",
+     "page": 15
+    },
+    {
+     "word": "imagination",
+     "page": 15
+    },
+    {
+     "word": "in",
+     "page": 7
+    },
+    {
+     "word": "know",
+     "page": 15
+    },
+    {
+     "word": "line",
+     "page": 16
+    },
+    {
+     "word": "never",
+     "page": 15
+    },
+    {
+     "word": "new",
+     "page": 16
+    },
+    {
+     "word": "not",
+     "page": 17
+    },
+    {
+     "word": "of",
+     "page": 15
+    },
+    {
+     "word": "on",
+     "page": 15
+    },
+    {
+     "word": "picture",
+     "page": 15
+    },
+    {
+     "word": "plane",
+     "page": 2
+    },
+    {
+     "word": "possible",
+     "page": 17
+    },
+    {
+     "word": "prices",
+     "page": 16
+    },
+    {
+     "word": "questions",
+     "page": 15
+    },
+    {
+     "word": "raise",
+     "page": 16
+    },
+    {
+     "word": "ride",
+     "page": 7
+    },
+    {
+     "word": "river",
+     "page": 15
+    },
+    {
+     "word": "road",
+     "page": 15
+    },
+    {
+     "word": "runs",
+     "page": 16
+    },
+    {
+     "word": "school",
+     "page": 10
+    },
+    {
+     "word": "schools",
+     "page": 16
+    },
+    {
+     "word": "shall",
+     "page": 17
+    },
+    {
+     "word": "she",
+     "page": 14
+    },
+    {
+     "word": "should",
+     "page": 17
+    },
+    {
+     "word": "states",
+     "page": 17
+    },
+    {
+     "word": "support",
+     "page": 17
+    },
+    {
+     "word": "teacher",
+     "page": 16
+    },
+    {
+     "word": "teachers",
+     "page": 16
+    },
+    {
+     "word": "they",
+     "page": 15
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "through",
+     "page": 17
+    },
+    {
+     "word": "to",
+     "page": 10
+    },
+    {
+     "word": "transport",
+     "page": 1
+    },
+    {
+     "word": "travel",
+     "page": 15
+    },
+    {
+     "word": "type",
+     "page": 15
+    },
+    {
+     "word": "types",
+     "page": 15
+    },
+    {
+     "word": "use",
+     "page": 15
+    },
+    {
+     "word": "village",
+     "page": 14
+    },
+    {
+     "word": "visit",
+     "page": 16
+    },
+    {
+     "word": "walk",
+     "page": 10
+    },
+    {
+     "word": "we",
+     "page": 11
+    },
+    {
+     "word": "what",
+     "page": 15
+    },
+    {
+     "word": "who",
+     "page": 11
+    },
+    {
+     "word": "why",
+     "page": 15
+    },
+    {
+     "word": "with",
+     "page": 16
+    },
+    {
+     "word": "work",
+     "page": 17
+    },
+    {
+     "word": "world",
+     "page": 17
+    },
+    {
+     "word": "yourself",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "bookId": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+   "title": "Cat & Dog and the Hat",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 14,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is Cat."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This is Dog."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Cat and Dog have a hat. It is a new hat. It is a green hat."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Cat puts the hat on her head. Dog puts the hat on his head."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Cat and Dog go out. Cat and Dog go out for a walk. Cat and Dog walk to the water. They walk to the water with the hat on their head."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Cat and Dog sit down at the water. Cat and Dog look at the water. They look at the water with the hat on their head."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Then, the wind comes. The wind blows very hard. Oh! Oh! The wind blows the hats in the water!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Cat and Dog cry. Then, Elephant comes by."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Elephant hears Cat and Dog cry. Elephant sees two hats in the water. Then, Elephant walks to the water, and Elephant drinks the water."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "He drinks and drinks and drinks. Elephant drinks all the water!"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Now Cat and Dog can get their hats."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Cat puts her hat on her hair. Dog puts his hat on his hair. Cat and Dog are happy. They smile."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "And Elephant... Elephant has to go to the toilet!"
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Bye-bye, Cat. Bye-bye, Dog. Bye-bye, Elephant."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "are",
+    "at",
+    "by",
+    "bye",
+    "can",
+    "cat",
+    "come",
+    "comes",
+    "dog",
+    "down",
+    "drink",
+    "for",
+    "get",
+    "go",
+    "green",
+    "hair",
+    "happy",
+    "hard",
+    "has",
+    "hat",
+    "have",
+    "he",
+    "head",
+    "hear",
+    "hi",
+    "i",
+    "in",
+    "is",
+    "it",
+    "look",
+    "new",
+    "now",
+    "oh",
+    "on",
+    "out",
+    "put",
+    "see",
+    "sit",
+    "the",
+    "then",
+    "they",
+    "this",
+    "to",
+    "two",
+    "very",
+    "walk",
+    "water",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "at",
+    "blows",
+    "by",
+    "bye",
+    "can",
+    "cat",
+    "comes",
+    "cry",
+    "dog",
+    "down",
+    "drinks",
+    "elephant",
+    "for",
+    "get",
+    "go",
+    "green",
+    "hair",
+    "happy",
+    "hard",
+    "hat",
+    "hats",
+    "have",
+    "he",
+    "head",
+    "hears",
+    "in",
+    "it",
+    "look",
+    "new",
+    "now",
+    "oh",
+    "on",
+    "out",
+    "puts",
+    "sees",
+    "sit",
+    "smile",
+    "the",
+    "then",
+    "they",
+    "this",
+    "to",
+    "two",
+    "very",
+    "walk",
+    "walks",
+    "water",
+    "wind",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 10
+    },
+    {
+     "word": "at",
+     "page": 6
+    },
+    {
+     "word": "blows",
+     "page": 7
+    },
+    {
+     "word": "by",
+     "page": 8
+    },
+    {
+     "word": "bye",
+     "page": 14
+    },
+    {
+     "word": "comes",
+     "page": 7
+    },
+    {
+     "word": "cry",
+     "page": 8
+    },
+    {
+     "word": "down",
+     "page": 6
+    },
+    {
+     "word": "drinks",
+     "page": 9
+    },
+    {
+     "word": "for",
+     "page": 5
+    },
+    {
+     "word": "get",
+     "page": 11
+    },
+    {
+     "word": "go",
+     "page": 5
+    },
+    {
+     "word": "hair",
+     "page": 12
+    },
+    {
+     "word": "happy",
+     "page": 12
+    },
+    {
+     "word": "hard",
+     "page": 7
+    },
+    {
+     "word": "hat",
+     "page": 3
+    },
+    {
+     "word": "hats",
+     "page": 7
+    },
+    {
+     "word": "have",
+     "page": 3
+    },
+    {
+     "word": "he",
+     "page": 10
+    },
+    {
+     "word": "head",
+     "page": 4
+    },
+    {
+     "word": "hears",
+     "page": 9
+    },
+    {
+     "word": "in",
+     "page": 7
+    },
+    {
+     "word": "look",
+     "page": 6
+    },
+    {
+     "word": "new",
+     "page": 3
+    },
+    {
+     "word": "now",
+     "page": 11
+    },
+    {
+     "word": "oh",
+     "page": 7
+    },
+    {
+     "word": "on",
+     "page": 4
+    },
+    {
+     "word": "out",
+     "page": 5
+    },
+    {
+     "word": "puts",
+     "page": 4
+    },
+    {
+     "word": "sees",
+     "page": 9
+    },
+    {
+     "word": "sit",
+     "page": 6
+    },
+    {
+     "word": "smile",
+     "page": 12
+    },
+    {
+     "word": "then",
+     "page": 7
+    },
+    {
+     "word": "they",
+     "page": 5
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 5
+    },
+    {
+     "word": "very",
+     "page": 7
+    },
+    {
+     "word": "walk",
+     "page": 5
+    },
+    {
+     "word": "walks",
+     "page": 9
+    },
+    {
+     "word": "water",
+     "page": 5
+    },
+    {
+     "word": "wind",
+     "page": 7
+    },
+    {
+     "word": "with",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+   "title": "This is Mara\\'s family",
+   "slate": {
+    "at": "2026-12-16T21:27:39.502Z",
+    "stem": false,
+    "type": "info",
+    "basis": "three_ai_majority",
+    "shelf": "생활",
+    "stage": 1,
+    "votes": {
+     "a": [
+      "story",
+      false
+     ],
+     "b": [
+      "info",
+      false
+     ],
+     "c": [
+      "info",
+      false
+     ]
+    },
+    "review": "ai_review",
+    "judge_c": {
+     "ai_model": "claude-opus-5.5-subagent",
+     "evidence": "마라의 가족 구성원과 하는 일",
+     "images_viewed": false
+    },
+    "approval": "play-curation-20261217-c3",
+    "stem_loop": null
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is Mara."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This is Mara's family."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "This is Mara's brother. Her brother is playing football."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "This is Mara's sister. Her sister is sleeping."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "This is Mara's mother. Her mother is cooking food."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "This is Mara's father. He is building a house."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "This is Mara's grandma. Her grandma is sitting under a tree."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "brother",
+    "building",
+    "cooking",
+    "family",
+    "father",
+    "food",
+    "he",
+    "house",
+    "i",
+    "is",
+    "mother",
+    "sister",
+    "sitting",
+    "this",
+    "tree",
+    "under"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "brother",
+    "building",
+    "family",
+    "father",
+    "food",
+    "he",
+    "house",
+    "mother",
+    "sister",
+    "this",
+    "tree",
+    "under"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "brother",
+     "page": 3
+    },
+    {
+     "word": "building",
+     "page": 6
+    },
+    {
+     "word": "family",
+     "page": 2
+    },
+    {
+     "word": "father",
+     "page": 6
+    },
+    {
+     "word": "food",
+     "page": 5
+    },
+    {
+     "word": "he",
+     "page": 6
+    },
+    {
+     "word": "house",
+     "page": 6
+    },
+    {
+     "word": "mother",
+     "page": 5
+    },
+    {
+     "word": "sister",
+     "page": 4
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "tree",
+     "page": 7
+    },
+    {
+     "word": "under",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+   "title": "Wiggle Jiggle",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I am a wiggly worm."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": ""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I am a wiggly worm."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": ""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Watch me wiggle and dance."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "My magic poo makes plants"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I love to see my plants grow."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I am a wiggly worm."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Wiggle when you see me in the garden."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": ""
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": ""
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "I am a butterfly!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "dance",
+    "garden",
+    "i",
+    "in",
+    "love",
+    "make",
+    "see",
+    "the",
+    "to",
+    "watch",
+    "when",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "butterfly",
+    "dance",
+    "garden",
+    "grow",
+    "i",
+    "in",
+    "love",
+    "magic",
+    "makes",
+    "plants",
+    "see",
+    "the",
+    "to",
+    "watch",
+    "when",
+    "wiggle",
+    "worm",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "butterfly",
+     "page": 12
+    },
+    {
+     "word": "dance",
+     "page": 5
+    },
+    {
+     "word": "garden",
+     "page": 9
+    },
+    {
+     "word": "grow",
+     "page": 7
+    },
+    {
+     "word": "in",
+     "page": 9
+    },
+    {
+     "word": "love",
+     "page": 7
+    },
+    {
+     "word": "magic",
+     "page": 6
+    },
+    {
+     "word": "makes",
+     "page": 6
+    },
+    {
+     "word": "plants",
+     "page": 6
+    },
+    {
+     "word": "to",
+     "page": 7
+    },
+    {
+     "word": "watch",
+     "page": 5
+    },
+    {
+     "word": "when",
+     "page": 9
+    },
+    {
+     "word": "wiggle",
+     "page": 5
+    },
+    {
+     "word": "worm",
+     "page": 1
+    }
+   ]
+  }
+ ]
+}

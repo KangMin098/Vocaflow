@@ -1,0 +1,2115 @@
+{
+ "items": [
+  {
+   "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "title": "What shall I use to travel?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 16,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "There are many ways to travel. Which shall I choose?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Should I use a plane?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Planes fly very high. I am afraid of flying!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Perhaps I should use a helicopter?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "But helicopters and planes are the same!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Should I perhaps use a train?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "But the train station is very far."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Or, perhaps, I should use a bus?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Our village has only one bus!"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Perhaps I shall use a lorry to travel."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "But lorries are used for carrying heavy luggage."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Should I use a bicycle to travel?"
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "But will my father give me his bicycle?"
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Perhaps I will try to use a boat?"
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "But I do not trust boats very much!"
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "Aah! I know what I shall use! I shall use a tractor to travel."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "am",
+    "and",
+    "are",
+    "boat",
+    "bus",
+    "but",
+    "do",
+    "far",
+    "father",
+    "flying",
+    "for",
+    "give",
+    "has",
+    "hi",
+    "high",
+    "i",
+    "is",
+    "know",
+    "many",
+    "much",
+    "not",
+    "of",
+    "one",
+    "only",
+    "or",
+    "perhaps",
+    "plane",
+    "same",
+    "should",
+    "station",
+    "the",
+    "there",
+    "to",
+    "train",
+    "try",
+    "use",
+    "used",
+    "very",
+    "village",
+    "way",
+    "what",
+    "which",
+    "will"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "afraid",
+    "and",
+    "bicycle",
+    "boat",
+    "boats",
+    "bus",
+    "but",
+    "choose",
+    "do",
+    "far",
+    "father",
+    "fly",
+    "for",
+    "give",
+    "heavy",
+    "helicopter",
+    "helicopters",
+    "high",
+    "i",
+    "know",
+    "many",
+    "much",
+    "not",
+    "of",
+    "one",
+    "only",
+    "or",
+    "perhaps",
+    "plane",
+    "planes",
+    "same",
+    "shall",
+    "should",
+    "the",
+    "there",
+    "to",
+    "tractor",
+    "train",
+    "travel",
+    "trust",
+    "try",
+    "use",
+    "very",
+    "village",
+    "ways",
+    "what",
+    "which",
+    "will"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "afraid",
+     "page": 3
+    },
+    {
+     "word": "bicycle",
+     "page": 12
+    },
+    {
+     "word": "boat",
+     "page": 14
+    },
+    {
+     "word": "boats",
+     "page": 15
+    },
+    {
+     "word": "bus",
+     "page": 8
+    },
+    {
+     "word": "but",
+     "page": 5
+    },
+    {
+     "word": "choose",
+     "page": 1
+    },
+    {
+     "word": "do",
+     "page": 15
+    },
+    {
+     "word": "far",
+     "page": 7
+    },
+    {
+     "word": "father",
+     "page": 13
+    },
+    {
+     "word": "fly",
+     "page": 3
+    },
+    {
+     "word": "for",
+     "page": 11
+    },
+    {
+     "word": "give",
+     "page": 13
+    },
+    {
+     "word": "heavy",
+     "page": 11
+    },
+    {
+     "word": "helicopter",
+     "page": 4
+    },
+    {
+     "word": "helicopters",
+     "page": 5
+    },
+    {
+     "word": "high",
+     "page": 3
+    },
+    {
+     "word": "know",
+     "page": 16
+    },
+    {
+     "word": "much",
+     "page": 15
+    },
+    {
+     "word": "not",
+     "page": 15
+    },
+    {
+     "word": "of",
+     "page": 3
+    },
+    {
+     "word": "only",
+     "page": 9
+    },
+    {
+     "word": "perhaps",
+     "page": 4
+    },
+    {
+     "word": "plane",
+     "page": 2
+    },
+    {
+     "word": "planes",
+     "page": 3
+    },
+    {
+     "word": "shall",
+     "page": 1
+    },
+    {
+     "word": "should",
+     "page": 2
+    },
+    {
+     "word": "there",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "tractor",
+     "page": 16
+    },
+    {
+     "word": "train",
+     "page": 6
+    },
+    {
+     "word": "travel",
+     "page": 1
+    },
+    {
+     "word": "trust",
+     "page": 15
+    },
+    {
+     "word": "try",
+     "page": 14
+    },
+    {
+     "word": "use",
+     "page": 2
+    },
+    {
+     "word": "very",
+     "page": 3
+    },
+    {
+     "word": "village",
+     "page": 9
+    },
+    {
+     "word": "ways",
+     "page": 1
+    },
+    {
+     "word": "what",
+     "page": 16
+    },
+    {
+     "word": "will",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "bookId": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+   "title": "Who is big?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Ant looked at the little plants and pebbles around him. \"I am big!\" he said."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "\"No, Ant. You are not big,\" said Squirrel. \"I am big!\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "\"No, Squirrel. You are not big,\" said Cat. \"I am big!\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "\"No, Cat. You are not big,\" said Hyena, \"I am big!\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"No, Hyena. You are not big,\" said Rhinoceros, \"I am big!\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "\"No, Rhinoceros. You are not big,\" said Elephant, \"I am big!\""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Then Elephant looked up at the sky. The sky was full of stars. The sky was big and wide. It stretched forever in every direction. \"No, I am not big, either! All of us are small!\" smiled Elephant."
+    }
+   ],
+   "playWordsInBook": [
+    "all",
+    "am",
+    "and",
+    "are",
+    "around",
+    "at",
+    "big",
+    "cat",
+    "either",
+    "every",
+    "full",
+    "he",
+    "i",
+    "in",
+    "it",
+    "little",
+    "no",
+    "not",
+    "of",
+    "said",
+    "small",
+    "star",
+    "the",
+    "then",
+    "up",
+    "was",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "all",
+    "and",
+    "ant",
+    "around",
+    "at",
+    "big",
+    "cat",
+    "direction",
+    "either",
+    "elephant",
+    "every",
+    "forever",
+    "full",
+    "he",
+    "hyena",
+    "i",
+    "in",
+    "it",
+    "little",
+    "no",
+    "not",
+    "of",
+    "plants",
+    "rhinoceros",
+    "sky",
+    "small",
+    "squirrel",
+    "stars",
+    "the",
+    "then",
+    "up",
+    "wide",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 7
+    },
+    {
+     "word": "around",
+     "page": 1
+    },
+    {
+     "word": "at",
+     "page": 1
+    },
+    {
+     "word": "direction",
+     "page": 7
+    },
+    {
+     "word": "either",
+     "page": 7
+    },
+    {
+     "word": "every",
+     "page": 7
+    },
+    {
+     "word": "forever",
+     "page": 7
+    },
+    {
+     "word": "full",
+     "page": 7
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "hyena",
+     "page": 4
+    },
+    {
+     "word": "in",
+     "page": 7
+    },
+    {
+     "word": "little",
+     "page": 1
+    },
+    {
+     "word": "not",
+     "page": 2
+    },
+    {
+     "word": "of",
+     "page": 7
+    },
+    {
+     "word": "plants",
+     "page": 1
+    },
+    {
+     "word": "rhinoceros",
+     "page": 5
+    },
+    {
+     "word": "sky",
+     "page": 7
+    },
+    {
+     "word": "squirrel",
+     "page": 2
+    },
+    {
+     "word": "stars",
+     "page": 7
+    },
+    {
+     "word": "then",
+     "page": 7
+    },
+    {
+     "word": "up",
+     "page": 7
+    },
+    {
+     "word": "wide",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "title": "Where Is...?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Where is the ant?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Where is the snail?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Where is the mouse?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Where is the bird?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Where is the lizard?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Where is the cat?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Where is the chicken?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Where is the dog?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Where is the pig?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Where is the goat?"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "bird",
+    "cat",
+    "dog",
+    "i",
+    "is",
+    "the",
+    "where"
+   ],
+   "storyWordsInBook": [
+    "ant",
+    "bird",
+    "cat",
+    "chicken",
+    "dog",
+    "goat",
+    "lizard",
+    "mouse",
+    "pig",
+    "snail",
+    "the",
+    "where"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "chicken",
+     "page": 7
+    },
+    {
+     "word": "lizard",
+     "page": 5
+    },
+    {
+     "word": "snail",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+   "title": "We Visit Siem Reap",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I am Sareoun. I am from Takeo."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I am Senglang. I am from Kampot."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I am Phuthorng. I am from Koh Kong."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I am Sos. I am from Kampong Cham."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I am Rumdoul. I am from Kampong Thom."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I am Narat. I am from Battambang."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I am Kola. I am from Pailin."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "We are all going to Siem Reap. We are very happy."
+    }
+   ],
+   "playWordsInBook": [
+    "all",
+    "am",
+    "are",
+    "from",
+    "going",
+    "happy",
+    "i",
+    "so",
+    "to",
+    "very",
+    "we"
+   ],
+   "storyWordsInBook": [
+    "all",
+    "from",
+    "going",
+    "happy",
+    "i",
+    "to",
+    "very",
+    "we"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 8
+    },
+    {
+     "word": "from",
+     "page": 1
+    },
+    {
+     "word": "going",
+     "page": 8
+    },
+    {
+     "word": "happy",
+     "page": 8
+    },
+    {
+     "word": "to",
+     "page": 8
+    },
+    {
+     "word": "very",
+     "page": 8
+    },
+    {
+     "word": "we",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "bookId": "631d996a-2584-4b27-ab8a-3d721da35368",
+   "title": "Senses",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "investigate"
+   },
+   "pageCount": 14,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Seeing, hearing, smelling, tasting and touching. How the human body receives sensory information."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I use my eyes to see."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I can see a cat. I can see a mouse."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I use my ears to hear."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I can hear the sound of the bus. Beep! Beep! I can hear the sound of the car. Vroom! Vroom!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I use my nose to smell."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I can smell the flowers. I can smell food."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I use my tongue to taste."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I can taste the sweet banana. I can taste the salty soup."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "I use my fingers to touch."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "I can touch a soft blanket."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "I can touch a hard book."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "There are five gates of consciousness: eyes, ears, nose, tongue and fingers."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "The five gates of consciousness help me understand my surroundings."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "body",
+    "book",
+    "bus",
+    "can",
+    "car",
+    "cat",
+    "eye",
+    "five",
+    "food",
+    "hard",
+    "hear",
+    "help",
+    "how",
+    "human",
+    "i",
+    "information",
+    "of",
+    "receive",
+    "see",
+    "the",
+    "there",
+    "to",
+    "touch",
+    "understand",
+    "use"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "banana",
+    "blanket",
+    "body",
+    "book",
+    "bus",
+    "can",
+    "car",
+    "cat",
+    "ears",
+    "eyes",
+    "fingers",
+    "five",
+    "flowers",
+    "food",
+    "gates",
+    "hard",
+    "hear",
+    "help",
+    "how",
+    "human",
+    "i",
+    "information",
+    "mouse",
+    "nose",
+    "of",
+    "receives",
+    "salty",
+    "see",
+    "smell",
+    "soft",
+    "sound",
+    "soup",
+    "surroundings",
+    "sweet",
+    "taste",
+    "the",
+    "there",
+    "to",
+    "tongue",
+    "touch",
+    "understand",
+    "use"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "banana",
+     "page": 9
+    },
+    {
+     "word": "blanket",
+     "page": 11
+    },
+    {
+     "word": "body",
+     "page": 1
+    },
+    {
+     "word": "book",
+     "page": 12
+    },
+    {
+     "word": "bus",
+     "page": 5
+    },
+    {
+     "word": "car",
+     "page": 5
+    },
+    {
+     "word": "ears",
+     "page": 4
+    },
+    {
+     "word": "eyes",
+     "page": 2
+    },
+    {
+     "word": "fingers",
+     "page": 10
+    },
+    {
+     "word": "flowers",
+     "page": 7
+    },
+    {
+     "word": "food",
+     "page": 7
+    },
+    {
+     "word": "gates",
+     "page": 13
+    },
+    {
+     "word": "hard",
+     "page": 12
+    },
+    {
+     "word": "hear",
+     "page": 4
+    },
+    {
+     "word": "help",
+     "page": 14
+    },
+    {
+     "word": "human",
+     "page": 1
+    },
+    {
+     "word": "information",
+     "page": 1
+    },
+    {
+     "word": "nose",
+     "page": 6
+    },
+    {
+     "word": "of",
+     "page": 5
+    },
+    {
+     "word": "receives",
+     "page": 1
+    },
+    {
+     "word": "salty",
+     "page": 9
+    },
+    {
+     "word": "smell",
+     "page": 6
+    },
+    {
+     "word": "soft",
+     "page": 11
+    },
+    {
+     "word": "sound",
+     "page": 5
+    },
+    {
+     "word": "soup",
+     "page": 9
+    },
+    {
+     "word": "surroundings",
+     "page": 14
+    },
+    {
+     "word": "sweet",
+     "page": 9
+    },
+    {
+     "word": "taste",
+     "page": 8
+    },
+    {
+     "word": "there",
+     "page": 13
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "tongue",
+     "page": 8
+    },
+    {
+     "word": "touch",
+     "page": 10
+    },
+    {
+     "word": "understand",
+     "page": 14
+    },
+    {
+     "word": "use",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+   "title": "Funny story",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Khotso rides a donkey. His donkey is blue. Khotso and his donkey eat together."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Grandmother Thabo is cooking. She is cooking in a black pot. Grandmother Thabo and her cat eat together."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Neo's cow is as green as grass. The cow stands on Neo's foot. She drops her bucket of milk."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Ntate Phakane has a black horse. His horse is very strong. The horse pulls the plough all by itself."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Thabang drives his car. He travels with his dog. Thabang's dog poops in the car!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "The blue donkey, the green cow, the black horse, and grandmother's cat got into Thabang's car. They started to sing. Who has the sweetest voice?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "black",
+    "blue",
+    "by",
+    "car",
+    "cat",
+    "cooking",
+    "cow",
+    "dog",
+    "drive",
+    "eat",
+    "foot",
+    "grandmother",
+    "green",
+    "has",
+    "he",
+    "hi",
+    "horse",
+    "i",
+    "in",
+    "into",
+    "is",
+    "itself",
+    "of",
+    "on",
+    "ride",
+    "she",
+    "sing",
+    "stand",
+    "strong",
+    "the",
+    "they",
+    "to",
+    "together",
+    "very",
+    "who",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "as",
+    "black",
+    "blue",
+    "bucket",
+    "by",
+    "car",
+    "cat",
+    "cow",
+    "dog",
+    "donkey",
+    "drives",
+    "drops",
+    "eat",
+    "foot",
+    "grandmother",
+    "grass",
+    "green",
+    "he",
+    "horse",
+    "in",
+    "into",
+    "itself",
+    "milk",
+    "of",
+    "on",
+    "pot",
+    "pulls",
+    "rides",
+    "she",
+    "sing",
+    "stands",
+    "strong",
+    "the",
+    "they",
+    "to",
+    "together",
+    "travels",
+    "very",
+    "voice",
+    "who",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 4
+    },
+    {
+     "word": "as",
+     "page": 3
+    },
+    {
+     "word": "bucket",
+     "page": 3
+    },
+    {
+     "word": "by",
+     "page": 4
+    },
+    {
+     "word": "car",
+     "page": 5
+    },
+    {
+     "word": "donkey",
+     "page": 1
+    },
+    {
+     "word": "drives",
+     "page": 5
+    },
+    {
+     "word": "drops",
+     "page": 3
+    },
+    {
+     "word": "eat",
+     "page": 1
+    },
+    {
+     "word": "foot",
+     "page": 3
+    },
+    {
+     "word": "grandmother",
+     "page": 2
+    },
+    {
+     "word": "grass",
+     "page": 3
+    },
+    {
+     "word": "he",
+     "page": 5
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "into",
+     "page": 6
+    },
+    {
+     "word": "itself",
+     "page": 4
+    },
+    {
+     "word": "milk",
+     "page": 3
+    },
+    {
+     "word": "of",
+     "page": 3
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "pot",
+     "page": 2
+    },
+    {
+     "word": "pulls",
+     "page": 4
+    },
+    {
+     "word": "rides",
+     "page": 1
+    },
+    {
+     "word": "she",
+     "page": 2
+    },
+    {
+     "word": "sing",
+     "page": 6
+    },
+    {
+     "word": "stands",
+     "page": 3
+    },
+    {
+     "word": "strong",
+     "page": 4
+    },
+    {
+     "word": "they",
+     "page": 6
+    },
+    {
+     "word": "to",
+     "page": 6
+    },
+    {
+     "word": "together",
+     "page": 1
+    },
+    {
+     "word": "travels",
+     "page": 5
+    },
+    {
+     "word": "very",
+     "page": 4
+    },
+    {
+     "word": "voice",
+     "page": 6
+    },
+    {
+     "word": "who",
+     "page": 6
+    },
+    {
+     "word": "with",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+   "title": "Our home",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "The living room"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The dining room"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The bedroom"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The bathroom"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The kitchen"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "The window"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "The door"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The table"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "The chair"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "The garden"
+    }
+   ],
+   "playWordsInBook": [
+    "bathroom",
+    "bedroom",
+    "door",
+    "garden",
+    "kitchen",
+    "living",
+    "room",
+    "table",
+    "the",
+    "window"
+   ],
+   "storyWordsInBook": [
+    "chair",
+    "door",
+    "garden",
+    "kitchen",
+    "room",
+    "table",
+    "the",
+    "window"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "chair",
+     "page": 9
+    },
+    {
+     "word": "door",
+     "page": 7
+    },
+    {
+     "word": "garden",
+     "page": 10
+    },
+    {
+     "word": "kitchen",
+     "page": 5
+    },
+    {
+     "word": "room",
+     "page": 1
+    },
+    {
+     "word": "table",
+     "page": 8
+    },
+    {
+     "word": "window",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "64cadb30-5c3c-48f1-9809-a28ce8a54c63",
+   "title": "Egg",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Egg"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "My egg?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Not my egg."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "My egg?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Not my egg."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "My egg?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Not my egg."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "My egg?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Not my egg."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "My egg."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Our egg."
+    }
+   ],
+   "playWordsInBook": [
+    "egg",
+    "not"
+   ],
+   "storyWordsInBook": [
+    "egg",
+    "not"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "egg",
+     "page": 1
+    },
+    {
+     "word": "not",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+   "title": "Fat King Thin Dog",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is a fat king."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The fat king has a thin dog. The fat king and his thin dog go for a walk."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The dog sees a bird. The dog runs after the bird."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The king runs after the dog."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "They run and run. They run and run for many days."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "The king catches the dog."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Now the fat king is thin."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "after",
+    "and",
+    "bird",
+    "catch",
+    "day",
+    "dog",
+    "for",
+    "go",
+    "has",
+    "hi",
+    "i",
+    "is",
+    "many",
+    "now",
+    "run",
+    "see",
+    "the",
+    "they",
+    "this",
+    "walk"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "after",
+    "and",
+    "bird",
+    "catches",
+    "days",
+    "dog",
+    "fat",
+    "for",
+    "go",
+    "king",
+    "many",
+    "now",
+    "run",
+    "runs",
+    "sees",
+    "the",
+    "they",
+    "thin",
+    "this",
+    "walk"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "after",
+     "page": 3
+    },
+    {
+     "word": "catches",
+     "page": 6
+    },
+    {
+     "word": "days",
+     "page": 5
+    },
+    {
+     "word": "fat",
+     "page": 1
+    },
+    {
+     "word": "for",
+     "page": 2
+    },
+    {
+     "word": "go",
+     "page": 2
+    },
+    {
+     "word": "king",
+     "page": 1
+    },
+    {
+     "word": "now",
+     "page": 7
+    },
+    {
+     "word": "run",
+     "page": 3
+    },
+    {
+     "word": "runs",
+     "page": 3
+    },
+    {
+     "word": "sees",
+     "page": 3
+    },
+    {
+     "word": "they",
+     "page": 5
+    },
+    {
+     "word": "thin",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "walk",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+   "title": "Alake loves visitors",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Knock, knock! There is a loud rap on the front door."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Alake is very excited. \"Who is there?\" she asks. \"Mummy, we have a visitor!\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "\"Okay,\" her mum replies. \"That would be Mrs Hassan. Please open the door for her.\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Alake opens the door with a smile. \"Welcome ma, please come in. My mother will be with you soon.\" Mrs Hassan grins back at Alake."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"Can I get you anything to drink?\" asks Alake. \"I am fine, dear Alake, thank you,\" responds Mrs Hassan."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "\"Good day, Mrs Hassan,\" says Alake's mum. \"Sorry I kept you waiting.\" \"No problem my friend, Alake looked after me.\""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Alake's mum beams a smile. \"Yes, Alake is a perfect little hostess and I am so proud of her,\" she says to Mrs Hassan."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "after",
+    "am",
+    "and",
+    "anything",
+    "ask",
+    "at",
+    "back",
+    "be",
+    "can",
+    "come",
+    "day",
+    "door",
+    "drink",
+    "for",
+    "friend",
+    "front",
+    "get",
+    "good",
+    "have",
+    "i",
+    "in",
+    "is",
+    "little",
+    "mother",
+    "mrs",
+    "mum",
+    "no",
+    "of",
+    "on",
+    "open",
+    "please",
+    "problem",
+    "say",
+    "she",
+    "so",
+    "soon",
+    "sorry",
+    "thank",
+    "that",
+    "the",
+    "there",
+    "to",
+    "very",
+    "visitor",
+    "we",
+    "who",
+    "will",
+    "with",
+    "would",
+    "yes",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "after",
+    "and",
+    "anything",
+    "asks",
+    "at",
+    "back",
+    "be",
+    "can",
+    "come",
+    "day",
+    "dear",
+    "door",
+    "drink",
+    "fine",
+    "for",
+    "friend",
+    "front",
+    "get",
+    "good",
+    "grins",
+    "have",
+    "i",
+    "in",
+    "knock",
+    "little",
+    "loud",
+    "mother",
+    "mum",
+    "mummy",
+    "no",
+    "of",
+    "okay",
+    "on",
+    "open",
+    "opens",
+    "perfect",
+    "please",
+    "problem",
+    "proud",
+    "replies",
+    "says",
+    "she",
+    "smile",
+    "so",
+    "soon",
+    "sorry",
+    "thank",
+    "that",
+    "the",
+    "there",
+    "to",
+    "very",
+    "we",
+    "welcome",
+    "who",
+    "will",
+    "with",
+    "would",
+    "yes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "after",
+     "page": 6
+    },
+    {
+     "word": "anything",
+     "page": 5
+    },
+    {
+     "word": "asks",
+     "page": 2
+    },
+    {
+     "word": "at",
+     "page": 4
+    },
+    {
+     "word": "back",
+     "page": 4
+    },
+    {
+     "word": "be",
+     "page": 3
+    },
+    {
+     "word": "come",
+     "page": 4
+    },
+    {
+     "word": "day",
+     "page": 6
+    },
+    {
+     "word": "dear",
+     "page": 5
+    },
+    {
+     "word": "door",
+     "page": 1
+    },
+    {
+     "word": "drink",
+     "page": 5
+    },
+    {
+     "word": "fine",
+     "page": 5
+    },
+    {
+     "word": "for",
+     "page": 3
+    },
+    {
+     "word": "friend",
+     "page": 6
+    },
+    {
+     "word": "front",
+     "page": 1
+    },
+    {
+     "word": "get",
+     "page": 5
+    },
+    {
+     "word": "good",
+     "page": 6
+    },
+    {
+     "word": "grins",
+     "page": 4
+    },
+    {
+     "word": "have",
+     "page": 2
+    },
+    {
+     "word": "in",
+     "page": 4
+    },
+    {
+     "word": "knock",
+     "page": 1
+    },
+    {
+     "word": "little",
+     "page": 7
+    },
+    {
+     "word": "loud",
+     "page": 1
+    },
+    {
+     "word": "mother",
+     "page": 4
+    },
+    {
+     "word": "mum",
+     "page": 3
+    },
+    {
+     "word": "mummy",
+     "page": 2
+    },
+    {
+     "word": "of",
+     "page": 7
+    },
+    {
+     "word": "okay",
+     "page": 3
+    },
+    {
+     "word": "on",
+     "page": 1
+    },
+    {
+     "word": "open",
+     "page": 3
+    },
+    {
+     "word": "opens",
+     "page": 4
+    },
+    {
+     "word": "perfect",
+     "page": 7
+    },
+    {
+     "word": "please",
+     "page": 3
+    },
+    {
+     "word": "problem",
+     "page": 6
+    },
+    {
+     "word": "proud",
+     "page": 7
+    },
+    {
+     "word": "replies",
+     "page": 3
+    },
+    {
+     "word": "says",
+     "page": 6
+    },
+    {
+     "word": "she",
+     "page": 2
+    },
+    {
+     "word": "smile",
+     "page": 4
+    },
+    {
+     "word": "so",
+     "page": 7
+    },
+    {
+     "word": "soon",
+     "page": 4
+    },
+    {
+     "word": "sorry",
+     "page": 6
+    },
+    {
+     "word": "thank",
+     "page": 5
+    },
+    {
+     "word": "that",
+     "page": 3
+    },
+    {
+     "word": "there",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 5
+    },
+    {
+     "word": "very",
+     "page": 2
+    },
+    {
+     "word": "we",
+     "page": 2
+    },
+    {
+     "word": "welcome",
+     "page": 4
+    },
+    {
+     "word": "who",
+     "page": 2
+    },
+    {
+     "word": "will",
+     "page": 4
+    },
+    {
+     "word": "with",
+     "page": 4
+    },
+    {
+     "word": "would",
+     "page": 3
+    }
+   ]
+  }
+ ]
+}
