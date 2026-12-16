@@ -5,6 +5,8 @@
 //   node scripts/kids/voice/queue/cli.mjs approve --confirm-sha <sha>  사용자 승인 범위 기록(대기 중 생산·시험 요청 id 목록의 sha). 범위가 바뀌면 sha 가 달라 거부.
 //   node scripts/kids/voice/queue/cli.mjs status                   오늘 한 줄 기록.
 //   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs run  승인 항목만 그날 몫만 보낸다(한국 17시 뒤).
+//   node scripts/kids/voice/queue/cli.mjs publish [--set clear] [--book <id>]   통과 쪽 소리 올리기·꾸러미 낭독 칸 쓰기 계획(DRY-RUN).
+//     실제 쓰기는 --commit 과 VOICE_PUBLISH_APPROVED=1 둘 다 있어야 한다(publish.mjs).
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -48,7 +50,7 @@ function summarize(scope, cfg) {
   for (const r of scope.requests) { const g = `${r.priority}·${r.group}${r.set ? `/${r.set}` : ''}`; const t = (groups[g] ??= { requests: 0, segments: 0, seconds: 0 }); t.requests++; t.segments += r.segments.length; t.seconds += r.seconds }
   const books = new Set(scope.requests.filter((r) => r.book_id).map((r) => r.book_id)).size
   return {
-    config: { request_max_seconds: cfg.request_max_seconds, silence_seconds: cfg.silence_seconds, words_per_request: cfg.words_per_request, transcribe_batch: cfg.transcribe_batch, budget: cfg.budget, per_segment_style: cfg.per_segment_style, sources: cfg.sources },
+    config: { request_max_seconds: cfg.request_max_seconds, sentences_per_request_max: cfg.sentences_per_request_max, silence_seconds: cfg.silence_seconds, silence_fallback_seconds: cfg.silence_fallback_seconds, words_per_request: cfg.words_per_request, transcribe_batch: cfg.transcribe_batch, budget: cfg.budget, per_segment_style: cfg.per_segment_style, sources: cfg.sources },
     targets: scope.all.length, rejected: scope.rejected.length, reused: scope.reused.length, fresh: scope.fresh.length,
     all: totals(scope.requests, cfg), production: prod, test,
     days: { production: Math.ceil(prod.requests / cfg.budget.production), test: Math.ceil(test.requests / cfg.budget.test) },
@@ -65,7 +67,7 @@ function load() {
 }
 
 function printPlan(s, scope) {
-  console.log(`음성 대기열 계획(실행 안 함) — 출발값: 요청 ≤${s.config.request_max_seconds}초 · 무음 ${s.config.silence_seconds}초 · 낱말 ${s.config.words_per_request} · 받아 적기 ${s.config.transcribe_batch} · 하루 몫 생산 ${s.config.budget.production}/고침 ${s.config.budget.fix}/시험 ${s.config.budget.test}`)
+  console.log(`음성 대기열 계획(실행 안 함) — 출발값: 요청 ≤${s.config.request_max_seconds}초·문장 ${s.config.sentences_per_request_max} · 무음 ${s.config.silence_seconds}초(다시 ${s.config.silence_fallback_seconds.join('/')}) · 낱말 ${s.config.words_per_request} · 받아 적기 ${s.config.transcribe_batch} · 하루 몫 생산 ${s.config.budget.production}/고침 ${s.config.budget.fix}/시험 ${s.config.budget.test}`)
   console.log(`  설정 출처: cast.quota [${s.config.sources.cast_quota.join(',') || '없음'}] · quota-defaults [${s.config.sources.quota_defaults.join(',') || '없음'}] · 나머지 설계 출발값`)
   console.log(`  대상 조각 ${s.targets} · 글 검사 걸림 ${s.rejected} · 다시 씀(장부·중복) ${s.reused} · 새로 만들 조각 ${s.fresh}`)
   for (const r of scope.rejected.slice(0, 10)) console.log(`    걸림 ${r.id}: ${r.why.join(', ')}`)
@@ -114,6 +116,11 @@ async function main() {
     return
   }
   if (cmd === 'status') { console.log(dailyLine(q, quotaDay(new Date(), ctx.cfg.reset_hour_kst), ctx.cfg)); return }
+  if (cmd === 'publish') {
+    const { publish } = await import('./publish.mjs')
+    await publish({ ledger: ctx.ledger, queue: q, cfg: ctx.cfg, set: val('set') ?? 'clear', bookIds: val('book') ? [val('book')] : null, commit: flag('commit') })
+    return
+  }
   if (cmd === 'run') {
     const { runDay } = await import('./run.mjs')
     const ledger = ctx.ledger

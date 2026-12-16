@@ -33,6 +33,16 @@ export function cutOnSilence(samples, rate, n, minSilence) {
 }
 
 /**
+ * 무음 길이를 차례로 바꿔 자르기(첫 값 = cfg.silence_seconds, 다음 = cfg.silence_fallback_seconds).
+ * 무음 수가 꼭 n-1 인 첫 값을 고르고, 없으면 ok 인 첫 값(가장 긴 무음에서 자름), 그것도 없으면 마지막 실패. 반환에 쓴 값 silence.
+ */
+export function cutWithFallback(samples, rate, n, silences) {
+  const list = [...new Set(silences.filter((x) => Number.isFinite(x) && x > 0))]
+  const tries = list.map((sec) => ({ ...cutOnSilence(samples, rate, n, sec), silence: sec }))
+  return tries.find((t) => t.ok && t.extra === 0) ?? tries.find((t) => t.ok) ?? tries[tries.length - 1] ?? { ok: false, ranges: [], gaps: [], extra: 0, why: '무음 값 없음' }
+}
+
+/**
  * 받아 적기 시각으로 경계 다시 찾기. times = [{n, start, end}](조각 번호별, 초). 번호가 1..n 모두 있고 차례대로일 때만 ok.
  * 경계는 앞 조각 끝과 다음 조각 시작의 가운데.
  */

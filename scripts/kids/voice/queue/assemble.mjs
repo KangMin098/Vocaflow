@@ -32,12 +32,13 @@ export function estimateSeconds(seg, cfg) {
   return words(seg.text) * (PER_WORD[seg.kind] ?? 0.55) + 0.6 + cfg.silence_seconds + 0.4
 }
 
-/** 한 요청에 담을 조각 수 상한(종류별). */
+/** 한 요청에 담을 조각 수 상한(종류별). 낱말이 아닌 문장 조각은 모두 sentences_per_request_max 이하(첫날 확인 — 문장이 많으면 긴 쉼이 줄어 자르기가 깨진다). */
 export function capFor(kind, cfg, lane) {
   if (kind === 'word') return lane === 'fix' ? cfg.words_per_request_fix : cfg.words_per_request
-  if (kind === 'guide_line') return cfg.guide_lines_per_request
-  if (kind === 'number_count') return 20
-  return Infinity
+  const sentences = cfg.sentences_per_request_max ?? Infinity
+  if (kind === 'guide_line') return Math.min(cfg.guide_lines_per_request, sentences)
+  if (kind === 'number_count') return Math.min(20, sentences)
+  return sentences
 }
 
 /** 목소리를 둘씩 가른다 — 낭독자가 있으면 첫 무리에(낭독자+인물1, 인물2+인물3). */
@@ -96,18 +97,18 @@ export function assemble(segments, cfg) {
 }
 
 /**
- * Interactions API 몸통(gemini-tts.mjs interactionBody 의 여러 조각판). 조각마다 글 한 칸 + 말투·화자 주석, 사이에 긴 쉼 표시.
- * 화자가 둘이면 speech_config 에 둘을 화자 이름과 함께 넣는다. 첫날 확인 1~3 결과로 모양을 고칠 곳은 여기 한 곳이다.
+ * Interactions API 몸통 — 첫날 확인(checks/20261216-quota, quota-probe.mjs body·part)에서 맞은 모양.
+ * 문장 하나 = 글 칸 하나(마지막 빼고 끝에 긴 쉼 표시) + speech_metadata 주석(말투, 목소리 둘이면 화자 이름).
+ * 칸마다 말투를 달리해도 소리는 하나로 온다(c2). 목소리 둘은 speech_config 에 {speaker, voice} 둘(c3, 공식 예시 모양).
  */
 export function requestBody(req, cfg) {
-  const speakers = req.voices.map((voice, i) => ({ voice, speaker: `S${i + 1}` }))
+  const speakers = req.voices.map((voice, i) => ({ speaker: `S${i + 1}`, voice }))
   const speakerOf = (v) => speakers.find((s) => s.voice === v).speaker
-  const content = []
-  req.segments.forEach((s, i) => {
-    if (i) content.push({ type: 'text', text: ` ${cfg.pause_mark} ` })
+  const last = req.segments.length - 1
+  const content = req.segments.map((s, i) => {
     const ann = { type: 'speech_metadata', style: s.style }
     if (speakers.length > 1) ann.speaker = speakerOf(s.voice)
-    content.push({ type: 'text', text: s.text, annotations: [ann] })
+    return { type: 'text', text: i < last ? `${s.text} ${cfg.pause_mark}` : s.text, annotations: [ann] }
   })
   return {
     model: cfg.model,

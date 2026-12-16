@@ -20,6 +20,8 @@ export const FALLBACK = Object.freeze({
   guide_lines_per_request: 20, // 이끎 영어 문장 한 요청에
   transcribe_batch: 10, // 받아 적기 한 번에 조각 수
   max_voices_per_request: 2,
+  sentences_per_request_max: 20, // 첫날 확인: 문장 10 은 10/10, 49 이상은 긴 쉼이 줄어 무음 자르기 실패
+  silence_fallback_seconds: [0.5, 0.8], // 무음 조각 수가 문장 수와 안 맞으면 차례로 다시 자른다
   per_segment_style: true, // 첫날 확인 2가 「조각 수만큼 센다」면 false — 이야기 낭독도 책 한 줄 연출 하나로
   pause_mark: '<long pause>',
   budget: { production: 70, fix: 20, test: 10 },
@@ -40,9 +42,24 @@ function readJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return null }
 }
 
+/** quota-defaults.json(첫날 확인) 이름 → 이 파일 이름. 값 바꿈이 필요한 것은 함수. */
+export const ALIASES = Object.freeze({
+  request_minutes_max: ['request_max_seconds', (v) => Number(v) * 60],
+  silence_split_sec: ['silence_seconds', Number],
+  silence_split_fallback_sec: ['silence_fallback_seconds', (v) => (Array.isArray(v) ? v.map(Number).filter(Number.isFinite) : [Number(v)])],
+  voices_per_request_max: ['max_voices_per_request', Number],
+  per_part_style_in_one_request: ['per_segment_style', Boolean],
+  rpm_gap_ms: ['spacing_ms', Number],
+  daily_split: ['budget', (v) => v],
+  listen_batch: ['transcribe_batch', Number],
+  word_end_rise_semitones_fix: ['word_end_rise_semitones', Number],
+})
+
 const pickKnown = (obj) => {
   if (!obj || typeof obj !== 'object') return {}
-  const src = obj.defaults && typeof obj.defaults === 'object' ? obj.defaults : obj
+  const raw = obj.defaults && typeof obj.defaults === 'object' ? obj.defaults : obj
+  const src = { ...raw }
+  for (const [from, [to, conv]] of Object.entries(ALIASES)) if (raw[from] != null && raw[to] == null) src[to] = conv(raw[from])
   const out = {}
   for (const k of Object.keys(FALLBACK)) if (k in src && src[k] != null) out[k] = k === 'budget' ? { ...FALLBACK.budget, ...src[k] } : src[k]
   return out

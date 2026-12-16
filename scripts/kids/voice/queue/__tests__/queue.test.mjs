@@ -1,4 +1,6 @@
 // scripts/kids/voice/queue/__tests__/queue.test.mjs
+import { createHash } from 'node:crypto'
+import fs from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
@@ -16,6 +18,13 @@ const seg = (id, o = {}) => ({ id, out: `/x/${id}.wav`, group: 'guide', kind: 'g
 
 test('설정: quota-defaults 가 출발값을 고치고 cast.quota 가 그 위에 온다', () => {
   assert.equal(cfg.request_max_seconds, 360)
+  const real = mergeConfig(null, JSON.parse(fs.readFileSync(new URL('../../quota-defaults.json', import.meta.url), 'utf8')))
+  assert.equal(real.request_max_seconds, 180)
+  assert.equal(real.sentences_per_request_max, 20)
+  assert.deepEqual(real.silence_fallback_seconds, [0.5, 0.8])
+  assert.equal(real.max_voices_per_request, 2)
+  assert.equal(real.spacing_ms, 7000)
+  assert.ok(real.sources.quota_defaults.includes('request_max_seconds'))
   const c = mergeConfig({ quota: { silence_seconds: 0.5 } }, { defaults: { silence_seconds: 0.7, words_per_request: 20, budget: { test: 5 } } })
   assert.equal(c.silence_seconds, 0.5)
   assert.equal(c.words_per_request, 20)
@@ -160,4 +169,91 @@ test('계획: 시범 12권 범위가 생산 하루 몫 안에 들고 막힌 것�
   assert.equal(numberTargets(cast, { model: 'm' })[19].text.endsWith('twenty.'), true)
   assert.ok(!scope.all.some((s) => s.lang !== 'en'))
   assert.deepEqual([...new Set(scope.requests.map((r) => r.group))].sort(), ['check', 'guide', 'narration', 'number'])
+})
+
+import { cutWithFallback } from '../split.mjs'
+import { selectPages, planPublish, bundleSha256, publish } from '../publish.mjs'
+
+test('담기: 문장 조각은 sentences_per_request_max 이하', () => {
+  const c = { ...cfg, sentences_per_request_max: 20, request_max_seconds: 9999 }
+  const long = Array.from({ length: 49 }, (_, i) => seg(`n${i}`, { group: 'narration', kind: 'narration_clear', set: 'clear', book_id: 'B', text: `Line number ${i} here.`, order: i }))
+  const reqs = assemble(dedupe(long).fresh, c)
+  assert.deepEqual(reqs.map((r) => r.segments.length).sort((a, b) => b - a), [20, 20, 9])
+})
+
+test('몸통: 문장 하나 = 글 칸 하나(끝 빼고 긴 쉼), 목소리 둘은 speaker·voice', () => {
+  const r = { voices: ['Sulafat', 'Puck'], segments: [seg('a', { voice: 'Sulafat' }), seg('b', { voice: 'Puck', style: 'T' })] }
+  const b = requestBody(r, cfg)
+  const c = b.input[0].content
+  assert.equal(c.length, 2)
+  assert.ok(c[0].text.endsWith(cfg.pause_mark))
+  assert.ok(!c[1].text.includes(cfg.pause_mark))
+  assert.deepEqual(c[1].annotations[0], { type: 'speech_metadata', style: 'T', speaker: 'S2' })
+  assert.deepEqual(b.generation_config.speech_config, [{ speaker: 'S1', voice: 'Sulafat' }, { speaker: 'S2', voice: 'Puck' }])
+  assert.deepEqual(requestBody({ voices: ['Sulafat'], segments: [seg('a')] }, cfg).generation_config.speech_config, [{ voice: 'Sulafat' }])
+})
+
+test('자르기: 무음 값을 차례로 바꿔 조각 수가 맞는 값을 고른다', () => {
+  const rate = 8000, sil = (s) => new Float32Array(Math.round(s * rate))
+  const a = concat([tone(1), sil(0.55), tone(1), sil(0.55), tone(1)])
+  const r = cutWithFallback(a, rate, 3, [0.6, 0.5, 0.8])
+  assert.equal(r.ok, true)
+  assert.equal(r.silence, 0.5)
+  assert.equal(r.ranges.length, 3)
+})
+
+const ledgerOf = () => ({
+  clips: {
+    k1: { id: 'c1', request: 'R1', book_id: 'B', set: 'clear', sentence: 'p01s01' },
+    k2: { id: 'c2', request: 'R1', book_id: 'B', set: 'clear', sentence: 'p01s02' },
+    k3: { id: 'c3', request: 'R2', book_id: 'B', set: 'clear', sentence: 'p02s01' },
+  },
+  pages: {
+    'B/clear/1': { out: '/p1.wav', sha256: 'a'.repeat(64), seconds: 3, sentences: ['p01s01', 'p01s02'], starts: [0, 1.5], request: 'R1', model: 'm', style: 'S' },
+    'B/clear/2': { out: '/p2.wav', sha256: 'b'.repeat(64), seconds: 2, sentences: ['p02s01', 'p02s02'], starts: [0, 1], request: 'R2', model: 'm', style: 'S' },
+  },
+})
+
+test('올리기: 실패 조각이 섞인 쪽·장부에 없는 조각의 쪽은 올리지 않는다', () => {
+  const ok = selectPages(ledgerOf(), { items: [] })
+  assert.deepEqual(ok.pages.map((p) => p.page), [1])
+  assert.ok(ok.skipped[0].why.includes('clip_missing:p02s02'))
+  const failed = selectPages(ledgerOf(), { items: [{ id: 'R1', lane: 'production', state: 'fix', segments: [{ id: 'c2' }], verdicts: [{ id: 'c1', pass: true }, { id: 'c2', pass: false }] }] })
+  assert.equal(failed.pages.length, 0)
+  const badFile = selectPages(ledgerOf(), { items: [] }, { fileSha: () => 'x' })
+  assert.equal(badFile.pages.length, 0)
+})
+
+test('올리기: 꾸러미 낭독 칸 계획 — 저장 해시 조건·다른 쪽 보존', () => {
+  const { pages } = selectPages(ledgerOf(), { items: [] })
+  const elements = { level: 1, narration: [{ page: 1, audio: '/old.wav' }, { page: 3, audio: '/keep.wav' }] }
+  const row = { id: 'X', book_id: 'B', revision: 2, status: 'draft', elements, elements_sha256: bundleSha256(elements) }
+  const [p] = planPublish(pages, [row], 'https://h.example')
+  assert.equal(p.expected_sha, row.elements_sha256)
+  assert.equal(p.sha, bundleSha256(p.elements))
+  assert.deepEqual(p.elements.narration.map((n) => n.audio), ['https://h.example/storage/v1/object/public/play-book-audio/B/clear/page-01-aaaaaaaaaaaa.wav', '/keep.wav'])
+  assert.deepEqual(p.elements.narration[0].sentence_starts, [{ sentence: 'p01s01', start: 0 }, { sentence: 'p01s02', start: 1.5 }])
+  assert.equal(planPublish(pages, [{ ...row, elements_sha256: 'f'.repeat(64) }], 'o')[0].skip, 'stored_sha_mismatch')
+})
+
+test('올리기: 기본 DRY-RUN 은 쓰지 않고, --commit 은 승인 변수 없으면 거부, 쓰기는 해시 조건', async () => {
+  const elements = { level: 1 }
+  const calls = []
+  const q = { eq: (k, v) => { calls.push([k, v]); return q }, select: async () => ({ data: [{ id: 'X' }], error: null }) }
+  const db = {
+    from: () => ({ select: () => ({ in: () => ({ in: () => ({ order: async () => ({ data: [{ id: 'X', book_id: 'B', revision: 1, status: 'draft', elements, elements_sha256: bundleSha256(elements) }], error: null }) }) }) }), update: (v) => { calls.push(['update', v.elements_sha256]); return q } }),
+    storage: { from: () => ({ upload: async (p) => { calls.push(['upload', p]); return { error: null } } }) },
+  }
+  const deps = { log: () => {}, connect: async () => ({ origin: 'o', db }), fileSha: (out) => (out === '/p1.wav' ? 'a'.repeat(64) : 'b'.repeat(64)), env: {} }
+  const dry = await publish({ ledger: ledgerOf(), queue: { items: [] } }, deps)
+  assert.equal(dry.written, 0)
+  assert.equal(calls.length, 0)
+  await assert.rejects(publish({ ledger: ledgerOf(), queue: { items: [] }, commit: true }, deps), /VOICE_PUBLISH_APPROVED/)
+  const bytes = Buffer.from('wav')
+  const sha = createHash('sha256').update(bytes).digest('hex')
+  const L = ledgerOf(); L.pages['B/clear/1'].sha256 = sha
+  const res = await publish({ ledger: L, queue: { items: [] }, commit: true }, { ...deps, env: { VOICE_PUBLISH_APPROVED: '1' }, fileSha: () => sha, readFile: () => bytes })
+  assert.equal(res.written, 1)
+  assert.deepEqual(calls.filter((c) => c[0] === 'upload').map((c) => c[1]), [`B/clear/page-01-${sha.slice(0, 12)}.wav`])
+  assert.ok(calls.some((c) => c[0] === 'elements_sha256' && c[1] === bundleSha256(elements)))
 })

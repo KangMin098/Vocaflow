@@ -61,7 +61,7 @@ export const countsAsIndependent = (flags: MottoFlags) => flags.independent === 
 export type BookQuestion = { promptAudio: string; prompt?: string; choices: { image: string; imageAlt: string }[]; answer: string }
 export type BookMaterials = {
   /** 낭독 소리(자체 음성) — 쪽마다. StoryWeaver Readalong 음성 금지. */
-  narration?: { page: number; audio: string }[]
+  narration?: { page: number; audio: string; set?: 'clear' | 'story'; sha256?: string; seconds?: number; sentence_starts?: { sentence: string; start: number }[]; model?: string | null; style?: string | null }[]
   /** 쪽별 글과 낱말. */
   page_words?: { page: number; text: string; words: string[] }[]
   /** 내용 질문 3개(사람 검수 뒤). */

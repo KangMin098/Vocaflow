@@ -10,7 +10,7 @@ import { listen, loadKey, toWav } from '../gemini-tts.mjs'
 import { requestBody } from './assemble.mjs'
 import { ROOT } from './config.mjs'
 import { canSend, dailyLine, day, enqueueFixes, halve, pickToday, quotaDay, recordCall, stopFor429 } from './queue.mjs'
-import { cutOnSilence, floatToPcm, joinPage, parseTimes, pcmToFloat, rangesFromTimes, slice, timesPrompt } from './split.mjs'
+import { cutWithFallback, floatToPcm, joinPage, parseTimes, pcmToFloat, rangesFromTimes, slice, timesPrompt } from './split.mjs'
 import { parseNumbered, transcribePrompt, verifyRequest } from './verify.mjs'
 
 const API = 'https://generativelanguage.googleapis.com/v1beta'
@@ -86,7 +86,7 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
   const samples = pcmToFloat(pcm)
   d.made_seconds += samples.length / rate
   const n = item.segments.length
-  let cut = cutOnSilence(samples, rate, n, cfg.silence_seconds)
+  let cut = cutWithFallback(samples, rate, n, [cfg.silence_seconds, ...(cfg.silence_fallback_seconds ?? [])])
   if (!cut.ok && n > 1) {
     d.listen_calls++
     const heardTimes = parseTimes(await generate(listenName, [{ inlineData: { mimeType: 'audio/wav', data: toWav(pcm, rate).wav.toString('base64') } }, { text: timesPrompt(item.segments.map((s) => s.text)) }], key).catch(() => ''))
@@ -123,7 +123,7 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
     const file = path.join(seg.out.startsWith('/') ? path.join(ROOT, 'apps/web/public') : ROOT, seg.out)
     fs.mkdirSync(path.dirname(file), { recursive: true })
     fs.writeFileSync(file, wav)
-    ledger.clips[seg.key] = { id: seg.id, aliases: seg.aliases ?? [], out: seg.out, sha256: sha(wav), seconds: Math.round(seconds * 100) / 100, model: cfg.model, voice: seg.voice, style: seg.style, made, request: item.id, n: seg.n }
+    ledger.clips[seg.key] = { id: seg.id, aliases: seg.aliases ?? [], out: seg.out, sha256: sha(wav), seconds: Math.round(seconds * 100) / 100, model: cfg.model, voice: seg.voice, style: seg.style, made, request: item.id, n: seg.n, ...(seg.book_id ? { book_id: seg.book_id, set: seg.set, sentence: seg.sentence } : {}) }
   })
   d.passed += verdicts.length - failed.length
   d.failed += failed.length
@@ -152,6 +152,6 @@ function writePages(ledger, item, pieces, rate, cfg) {
     const file = path.join(ROOT, 'apps/web/public', out)
     fs.mkdirSync(path.dirname(file), { recursive: true })
     fs.writeFileSync(file, wav)
-    ;(ledger.pages ??= {})[`${item.book_id}/${item.set}/${page}`] = { out, sha256: sha(wav), seconds: Math.round(joined.seconds * 100) / 100, sentences: list.map((x) => x.s.sentence), starts: joined.starts, request: item.id }
+    ;(ledger.pages ??= {})[`${item.book_id}/${item.set}/${page}`] = { out, sha256: sha(wav), seconds: Math.round(joined.seconds * 100) / 100, sentences: list.map((x) => x.s.sentence), starts: joined.starts, request: item.id, model: cfg.model, style: list[0].s.style }
   }
 }
