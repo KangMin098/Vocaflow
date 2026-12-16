@@ -1,0 +1,628 @@
+{
+ "items": [
+  {
+   "bookId": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+   "opening": {
+    "illustration": 0,
+    "word": "strong"
+   },
+   "words": [
+    "strong",
+    "boring",
+    "red",
+    "sea"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "스파이크가 케이크를 베어 무는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "스폿이 빨간 젤 튜브를 꺼내는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "스폿이 상어가 온다고 외치는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 빨간 점과 뾰족한 이빨을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "집에서 동그란 것과 뾰족한 것을 하나씩 찾아 말해 보기",
+   "talk_card": {
+    "question_ko": "스폿과 스파이크가 바라본 곳에는 무엇이 있나요?",
+    "answer_en": "I can see the sea."
+   },
+   "taught": [
+    "strong",
+    "sharp",
+    "cake",
+    "circle",
+    "bite",
+    "cry",
+    "quickly",
+    "sea"
+   ],
+   "names": [
+    "Spot",
+    "Spike"
+   ]
+  },
+  {
+   "bookId": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+   "opening": {
+    "illustration": 0,
+    "word": "this"
+   },
+   "words": [
+    "hair",
+    "red",
+    "eat",
+    "sleep",
+    "love"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아이가 인형의 머리를 빗겨 주는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아이가 인형에게 빨간 옷을 입히는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아이가 인형을 옆에 두고 잠드는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "아침부터 밤까지 아이가 인형과 한 일을 순서대로 놓아 보세요."
+   },
+   "home_mission_ko": "하루 중 좋아하는 인형이나 물건과 한 일을 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "아이가 좋아하는 색깔은 무엇인가요?",
+    "answer_en": "I love red."
+   },
+   "taught": [
+    "always",
+    "because",
+    "breakfast",
+    "brush",
+    "clean",
+    "colour",
+    "doll",
+    "dress"
+   ],
+   "names": [
+    "Azizi"
+   ]
+  },
+  {
+   "bookId": "f9a848e5-64a9-4c32-b8ae-db06d29a4033",
+   "opening": {
+    "illustration": 0,
+    "word": "together"
+   },
+   "words": [
+    "best",
+    "friend",
+    "play",
+    "card",
+    "school"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "오스윈이 친구에게 줄 카드를 만드는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "팀탐이 학교에 오지 않은 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "지느지가 퍼즐 같이 하자는 말을 거절하는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      11
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "지느지가 거절할 때 한 말 \"No thank you\"를 따라 말해 보세요."
+   },
+   "home_mission_ko": "친구와 함께 한 놀이를 하나 이야기해 보기",
+   "talk_card": {
+    "question_ko": "친구와 무엇을 하고 싶나요?",
+    "answer_en": "I like to play together."
+   },
+   "taught": [
+    "everything",
+    "together",
+    "card",
+    "friend",
+    "puzzle",
+    "race",
+    "sick",
+    "teacher"
+   ],
+   "names": [
+    "Zindzi",
+    "Tim Tam",
+    "Oswin",
+    "Kaya"
+   ]
+  },
+  {
+   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "opening": {
+    "illustration": 3,
+    "word": "sleep"
+   },
+   "words": [
+    "sleep",
+    "boat",
+    "dream",
+    "draw",
+    "time"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "엄마가 모험을 해 보겠느냐고 묻는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "나만의 모험 배를 보여 주는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "꿈을 그려 보라고 하는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "\"Goodnight, Nandi.\"를 함께 소리 내어 따라 말해 보세요."
+   },
+   "home_mission_ko": "자기 전에 가고 싶은 모험이나 오늘 꾼 꿈을 말해 보기",
+   "talk_card": {
+    "question_ko": "밤이 되면 무엇을 할 시간인가요?",
+    "answer_en": "It is time to sleep."
+   },
+   "taught": [
+    "adventure",
+    "boat",
+    "draw",
+    "dreams",
+    "enough",
+    "head",
+    "jungle",
+    "sleep"
+   ],
+   "names": [
+    "Nandi"
+   ]
+  },
+  {
+   "bookId": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+   "opening": {
+    "illustration": 0,
+    "word": "birthday"
+   },
+   "words": [
+    "birthday",
+    "happy",
+    "food",
+    "school",
+    "five"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아침에 생일 죽을 먹는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "유치원에서 생일 노래를 불러 주는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마가 차린 음식을 바라보는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      8
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 생일 음식인 닭고기와 빵을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "내 생일에 먹고 싶은 음식을 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "생일은 어떤 날인가요?",
+    "answer_en": "It is a happy day."
+   },
+   "taught": [
+    "birthday",
+    "bread",
+    "chicken",
+    "cook",
+    "cousin",
+    "favourite",
+    "garden",
+    "happy"
+   ],
+   "names": [
+    "Zingisile",
+    "Sisipho",
+    "Luhambo",
+    "Mrs Mkombe"
+   ]
+  },
+  {
+   "bookId": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
+   "opening": {
+    "illustration": 0,
+    "word": "catch"
+   },
+   "words": [
+    "fish",
+    "water",
+    "catch",
+    "morning",
+    "friend"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아침 일찍 물고기를 잡으러 가자고 하는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "가장 큰 세 번째 물고기가 나타나는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "낚싯대가 부러지고 물에 빠지는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      4
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "물고기를 잡으러 가서 일어난 일을 순서대로 놓아 보세요."
+   },
+   "home_mission_ko": "물가에서 본 동물이나 물고기 이야기를 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "연못에서 무엇이 보이나요?",
+    "answer_en": "I see the fish in the water."
+   },
+   "taught": [
+    "catch",
+    "early",
+    "pond",
+    "bigger",
+    "biggest",
+    "thin",
+    "round",
+    "strings"
+   ],
+   "names": [
+    "Kicchu",
+    "Choru",
+    "Munia"
+   ]
+  },
+  {
+   "bookId": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+   "opening": {
+    "illustration": 0,
+    "word": "egg"
+   },
+   "words": [
+    "egg",
+    "water",
+    "feet",
+    "mouth",
+    "play"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "오리가 알에서 나왔다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "물갈퀴 발로 뒤뚱뒤뚱 걷는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "부리로 꽥 하고 물을 마시는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      5
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "오리의 동작 낱말 dabble, waddle, wiggle, quack을 따라 말해 보세요."
+   },
+   "home_mission_ko": "오리처럼 뒤뚱뒤뚱 걸으며 오리 흉내 내 보기",
+   "talk_card": {
+    "question_ko": "오리는 어디에서 노나요?",
+    "answer_en": "I play in the water."
+   },
+   "taught": [
+    "egg",
+    "drink",
+    "grass",
+    "mouth",
+    "nest",
+    "tail",
+    "wet",
+    "wiggle"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+   "opening": {
+    "illustration": 0,
+    "word": "teacher"
+   },
+   "words": [
+    "teacher",
+    "colour",
+    "red",
+    "blue",
+    "letters"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "선생님과 색깔 이름을 배우는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "낮잠 시간에 자장가를 불러 주는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "크면 선생님처럼 되고 싶다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      9
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 빨강, 파랑, 초록, 노랑 색을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "좋아하는 색깔 이름을 영어로 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "선생님께 배운 색깔은 무엇인가요?",
+    "answer_en": "I like red and blue."
+   },
+   "taught": [
+    "colours",
+    "letters",
+    "class",
+    "great",
+    "stories",
+    "teaches",
+    "tells",
+    "world"
+   ],
+   "names": [
+    "Akinyi"
+   ]
+  },
+  {
+   "bookId": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+   "opening": {
+    "illustration": 0,
+    "word": "play"
+   },
+   "words": [
+    "mom",
+    "find",
+    "hand",
+    "play"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "도도가 두 손을 찾는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "도도가 마침내 엄마를 찾는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "악기 세 개를 찾는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "일곱에서 하나까지 숫자 순서대로 장면을 놓아 보세요."
+   },
+   "home_mission_ko": "집에서 숨은 물건 두 개를 찾아 개수를 세어 보기",
+   "talk_card": {
+    "question_ko": "도도는 누구와 숨바꼭질을 하나요?",
+    "answer_en": "He can play with mom."
+   },
+   "taught": [
+    "baskets",
+    "hide",
+    "seek",
+    "pants",
+    "pairs",
+    "hands",
+    "mom",
+    "plays"
+   ],
+   "names": [
+    "Dodo"
+   ]
+  },
+  {
+   "bookId": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+   "opening": {
+    "illustration": 0,
+    "word": "village"
+   },
+   "words": [
+    "clean",
+    "garden",
+    "food",
+    "baby"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "정원에서 일하겠다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "음식을 만들겠다고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "모두 함께 아기를 돌보자고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      8
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "\"I will work in the garden.\"처럼 \"I will\" 문장을 따라 말해 보세요."
+   },
+   "home_mission_ko": "집에서 내가 도울 수 있는 일을 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "엄마가 없을 때 집을 어떻게 도울까요?",
+    "answer_en": "I will clean the house."
+   },
+   "taught": [
+    "clean",
+    "clothes",
+    "cook",
+    "food",
+    "garden",
+    "house",
+    "sick",
+    "village"
+   ],
+   "names": [
+    "Bubu"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,625 @@
+{
+ "items": [
+  {
+   "bookId": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+   "opening": {
+    "illustration": 0,
+    "word": "morning"
+   },
+   "words": [
+    "morning",
+    "new",
+    "glass",
+    "red",
+    "girl"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "작은 소녀를 처음 발견한 장면은 어느 것인가요?",
+     "choices": [
+      4,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "새 손전등과 돋보기를 손에 넣은 장면은 어느 것인가요?",
+     "choices": [
+      0,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "소녀가 카우시크의 모자 위에 올라간 장면은 어느 것인가요?",
+     "choices": [
+      2,
+      8,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 빨간 버섯처럼 보이는 우산을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 본 이야기에서 나온 낱말 하나를 집에서 찾아 말해 보기",
+   "talk_card": {
+    "question_ko": "이야기 속 소녀는 어떤 모습이었나요?",
+    "answer_en": "I see a red hat."
+   },
+   "taught": [
+    "detective",
+    "clue",
+    "forest",
+    "mushrooms",
+    "tiny",
+    "umbrella",
+    "build",
+    "brave"
+   ],
+   "names": [
+    "Kaushik",
+    "Lalitha"
+   ]
+  },
+  {
+   "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "opening": {
+    "illustration": 0,
+    "word": "girl"
+   },
+   "words": [
+    "girl",
+    "house",
+    "dark",
+    "cat",
+    "well"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이였다는 것을 알게 된 장면은 어느 것인가요?",
+     "choices": [
+      2,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "커다랗고 어두운 것이 우물이었던 장면은 어느 것인가요?",
+     "choices": [
+      2,
+      4,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마가 들판에서 집으로 돌아온 장면은 어느 것인가요?",
+     "choices": [
+      8,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "무서웠던 소리와 모습이 차례로 무엇이었는지 순서대로 짚어 보게 해 주세요."
+   },
+   "home_mission_ko": "집 안에서 어두운 곳을 하나 찾아 용기 내어 말해 보기",
+   "talk_card": {
+    "question_ko": "이야기 속 아이는 무엇이 무섭지 않았나요?",
+    "answer_en": "I am a big girl."
+   },
+   "taught": [
+    "afraid",
+    "alone",
+    "dark",
+    "mother",
+    "sister",
+    "well",
+    "sound",
+    "hear"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "eede8127-0c75-4323-bba4-1f18cacc260c",
+   "opening": {
+    "illustration": 0,
+    "word": "hat"
+   },
+   "words": [
+    "hat",
+    "tree",
+    "bag",
+    "village",
+    "sell"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "모자 장수가 나무 아래에서 쉬려고 앉은 장면은 어느 것인가요?",
+     "choices": [
+      2,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "원숭이들이 모자를 쓰고 춤춘 장면은 어느 것인가요?",
+     "choices": [
+      8,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "모자 장수가 빈 가방을 보고 슬퍼한 장면은 어느 것인가요?",
+     "choices": [
+      3,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "모자가 사라지고 돌아오기까지의 순서를 그림으로 이어 보게 해 주세요."
+   },
+   "home_mission_ko": "집에 있는 모자나 가방을 보며 색깔 낱말 말해 보기",
+   "talk_card": {
+    "question_ko": "원숭이들은 모자를 어떻게 했나요?",
+    "answer_en": "I see a red hat."
+   },
+   "taught": [
+    "seller",
+    "hats",
+    "monkeys",
+    "bag",
+    "village",
+    "asleep",
+    "empty",
+    "merrily"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
+   "opening": {
+    "illustration": 0,
+    "word": "bus"
+   },
+   "words": [
+    "bus",
+    "city",
+    "window",
+    "mother",
+    "money"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "창가에 남자 옆에 앉은 장면은 어느 것인가요?",
+     "choices": [
+      4,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "운전사가 경적을 울린 장면은 어느 것인가요?",
+     "choices": [
+      1,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "삼촌의 집을 찾아야 하는 장면은 어느 것인가요?",
+     "choices": [
+      15,
+      13,
+      11
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "버스를 타고 가는 동안 일어난 일을 순서대로 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "버스나 차를 탈 때 창밖에서 본 것 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "아이는 무엇을 타고 어디로 가나요?",
+    "answer_en": "I see a big bus."
+   },
+   "taught": [
+    "bus",
+    "city",
+    "journey",
+    "window",
+    "money",
+    "brother",
+    "uncle",
+    "asleep"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+   "opening": {
+    "illustration": 3,
+    "word": "saw"
+   },
+   "words": [
+    "saw",
+    "bus",
+    "family",
+    "animal",
+    "tree"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "코끼리가 나무에 똥을 눈 장면은 어느 것인가요?",
+     "choices": [
+      7,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "가족이 버스를 타고 동물을 보러 가는 장면은 어느 것인가요?",
+     "choices": [
+      5,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "사자를 본 장면은 어느 것인가요?",
+     "choices": [
+      3,
+      5,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "본 동물을 차례대로 떠올려 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 본 동물 중 하나를 흉내 내며 말해 보기",
+   "talk_card": {
+    "question_ko": "가족은 무엇을 보았나요?",
+    "answer_en": "We saw an animal."
+   },
+   "taught": [
+    "giraffe",
+    "animals",
+    "bus",
+    "cousin",
+    "family",
+    "uncle",
+    "sisters",
+    "dress"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+   "opening": {
+    "illustration": 0,
+    "word": "hat"
+   },
+   "words": [
+    "hat",
+    "love",
+    "new",
+    "eat",
+    "make",
+    "sorry"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "모자를 찾아 내 모자라고 말하는 장면은 어느 것인가요?",
+     "choices": [
+      6,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "미안하다며 새 모자를 만들자고 하는 장면은 어느 것인가요?",
+     "choices": [
+      3,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "새 모자를 서로 좋아하는 장면은 어느 것인가요?",
+     "choices": [
+      10,
+      1,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "반복되는 문장을 함께 따라 말하며 읽게 해 주세요."
+   },
+   "home_mission_ko": "좋아하는 물건을 가리키며 love 낱말 말해 보기",
+   "talk_card": {
+    "question_ko": "새 모자를 보고 어떻게 말했나요?",
+    "answer_en": "I love a new hat."
+   },
+   "taught": [
+    "carrots",
+    "crunch",
+    "eat",
+    "feast",
+    "flowers",
+    "hat",
+    "love",
+    "mangoes"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+   "opening": {
+    "illustration": 0,
+    "word": "house"
+   },
+   "words": [
+    "house",
+    "village",
+    "earth",
+    "people",
+    "water",
+    "top"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "도마뱀이 집 꼭대기에 앉아 있는 장면은 어느 것인가요?",
+     "choices": [
+      8,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "집에 눈 두 개와 입이 있는 장면은 어느 것인가요?",
+     "choices": [
+      2,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "흰개미가 집을 만들었다는 것을 알려 주는 장면은 어느 것인가요?",
+     "choices": [
+      11,
+      9,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 집 위에 숨은 도마뱀을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "동네에서 모양이 특별한 집이나 건물 찾아 말해 보기",
+   "talk_card": {
+    "question_ko": "그림에서 무엇이 보이나요?",
+    "answer_en": "I see a house."
+   },
+   "taught": [
+    "earth",
+    "field",
+    "mushrooms",
+    "roofs",
+    "lizard",
+    "tunnels",
+    "soil",
+    "strange"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+   "opening": {
+    "illustration": 0,
+    "word": "baby"
+   },
+   "words": [
+    "baby",
+    "walk",
+    "play",
+    "hand",
+    "make"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아기가 걷는 모습을 말하는 장면은 어느 것인가요?",
+     "choices": [
+      1,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "같이 놀자고 말하는 장면은 어느 것인가요?",
+     "choices": [
+      3,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "그 아기가 바로 나라는 것을 알게 된 장면은 어느 것인가요?",
+     "choices": [
+      11,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "반복되는 문장을 몸짓과 함께 따라 하며 읽게 해 주세요."
+   },
+   "home_mission_ko": "거울 앞에서 손이나 코를 가리키며 따라 말해 보기",
+   "talk_card": {
+    "question_ko": "아기는 무엇을 할 수 있나요?",
+    "answer_en": "I can walk."
+   },
+   "taught": [
+    "baby",
+    "cute",
+    "face",
+    "funny",
+    "hands",
+    "nose",
+    "toes",
+    "walk"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "long",
+    "eat",
+    "river",
+    "fish",
+    "white"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "강과 호수에 사는 동물이 나온 장면은 어느 것인가요?",
+     "choices": [
+      2,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "검은색과 흰색 줄무늬 동물이 나온 장면은 어느 것인가요?",
+     "choices": [
+      0,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "긴 코로 나뭇잎을 따는 동물이 나온 장면은 어느 것인가요?",
+     "choices": [
+      1,
+      3,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속 동물을 찾아 어떤 색인지 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "좋아하는 동물 하나를 골라 어떻게 생겼는지 말해 보기",
+   "talk_card": {
+    "question_ko": "그림에서 무엇이 보이나요?",
+    "answer_en": "I see a big animal."
+   },
+   "taught": [
+    "giraffe",
+    "elephants",
+    "crocodile",
+    "lions",
+    "legs",
+    "warthog",
+    "grasses",
+    "trunks"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "e71836df-f36a-4724-b618-a8806812fa04",
+   "opening": {
+    "illustration": 1,
+    "word": "go"
+   },
+   "words": [
+    "go",
+    "water",
+    "sleep",
+    "bed",
+    "ready",
+    "drink"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "밀키 무가 물을 마시겠다고 말하는 장면은 어느 것인가요?",
+     "choices": [
+      6,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "피기가 우리에 들어가 잘 준비를 마친 장면은 어느 것인가요?",
+     "choices": [
+      4,
+      11
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "불이 채찍을 태우기를 거부한 장면은 어느 것인가요?",
+     "choices": [
+      3,
+      0,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "거부가 이어지다 마지막에 어떻게 풀렸는지 순서대로 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "자기 전에 해야 할 일을 하나 말해 보기",
+   "talk_card": {
+    "question_ko": "피기는 마지막에 어디로 갔나요?",
+    "answer_en": "I go to bed."
+   },
+   "taught": [
+    "farmer",
+    "fire",
+    "burn",
+    "drink",
+    "pen",
+    "sleep",
+    "thirsty",
+    "ready"
+   ],
+   "names": [
+    "Piggy",
+    "Trusty Whip",
+    "Fiery Fire",
+    "Clear Water",
+    "Milky Moo"
+   ]
+  }
+ ]
+}

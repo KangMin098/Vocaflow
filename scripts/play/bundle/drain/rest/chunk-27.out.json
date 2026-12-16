@@ -1,0 +1,675 @@
+{
+ "items": [
+  {
+   "bookId": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
+   "opening": {
+    "illustration": 0,
+    "word": "family"
+   },
+   "words": [
+    "father",
+    "mother",
+    "children",
+    "food",
+    "old",
+    "table"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아버지가 아이들에게 고기를 나누어 주는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "큰딸이 부모님께 고기를 아주 조금만 주는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      5,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "부모님이 잘못을 깨닫고 용서를 구하는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림 8장을 이야기 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "오늘 가족과 음식을 골고루 나누어 먹어 보세요.",
+   "talk_card": {
+    "question_ko": "그림에서 누가 보이나요?",
+    "answer_en": "I see the mother and the father."
+   },
+   "taught": [
+    "meat",
+    "father",
+    "mother",
+    "family",
+    "food",
+    "old",
+    "child",
+    "piece"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+   "opening": {
+    "illustration": 0,
+    "word": "school"
+   },
+   "words": [
+    "school",
+    "leg",
+    "arm",
+    "tree",
+    "eat",
+    "hear"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "다리가 나무만큼 길면 어떨까 상상하는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      2,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "이빨이 아주 튼튼하면 무엇이든 먹을 수 있다고 상상하는 장면은?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 늦겠다며 소리치는 장면은 어느 그림일까요?",
+     "choices": [
+      8,
+      7,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "What if 문장을 아이와 번갈아 따라 읽어 보세요."
+   },
+   "home_mission_ko": "내 몸이 이렇다면 어떨까 하고 함께 상상해 말해 보세요.",
+   "talk_card": {
+    "question_ko": "그림 속에서 무엇이 보이나요?",
+    "answer_en": "I can see the tree."
+   },
+   "taught": [
+    "arms",
+    "legs",
+    "trees",
+    "ears",
+    "belly",
+    "neck",
+    "brush",
+    "bounce"
+   ],
+   "names": [
+    "Shyam",
+    "Amma"
+   ]
+  },
+  {
+   "bookId": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+   "opening": {
+    "illustration": 0,
+    "word": "sleep"
+   },
+   "words": [
+    "sleep",
+    "morning",
+    "cow",
+    "dog",
+    "up",
+    "sad"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "소가 아침에 소리 내어 깨우려 한 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      2,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "개가 짖으며 깨우려 한 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      2,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "파리가 코에 앉아 재채기와 함께 깨어난 장면은?",
+     "choices": [
+      4,
+      5,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림 7장을 이야기 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "내일 아침 일어나는 시간을 아이와 함께 정해 보세요.",
+   "talk_card": {
+    "question_ko": "Bheema는 무엇을 좋아하나요?",
+    "answer_en": "I like to sleep."
+   },
+   "taught": [
+    "sleep",
+    "early",
+    "morning",
+    "wake",
+    "fly",
+    "crow",
+    "rooster",
+    "nose"
+   ],
+   "names": [
+    "Bheema",
+    "Ramu",
+    "Gauri",
+    "Moti",
+    "Cheenu",
+    "Kalu"
+   ]
+  },
+  {
+   "bookId": "e68631eb-7731-4772-9d0c-2aa09d275e3e",
+   "opening": {
+    "illustration": 0,
+    "word": "university"
+   },
+   "words": [
+    "university",
+    "room",
+    "family",
+    "children",
+    "school",
+    "people"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "대학 첫날 기숙사 문 앞에서 소년들이 쳐다보는 장면은?",
+     "choices": [
+      0,
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "길이 나쁘고 병원이 적어 사람들이 힘들었던 장면은?",
+     "choices": [
+      2,
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아이들 교육과 농사를 돕는 단체를 만든 장면은?",
+     "choices": [
+      3,
+      4,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림을 이야기 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "내가 꿈꾸는 일을 종이에 한 줄 써 보세요.",
+   "talk_card": {
+    "question_ko": "그림에서 무엇이 보이나요?",
+    "answer_en": "I see a school."
+   },
+   "taught": [
+    "classes",
+    "classmates",
+    "education",
+    "farmers",
+    "peace",
+    "trust",
+    "country",
+    "hospitals"
+   ],
+   "names": [
+    "Lahpai Seng Raw"
+   ]
+  },
+  {
+   "bookId": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+   "opening": {
+    "illustration": 0,
+    "word": "people"
+   },
+   "words": [
+    "game",
+    "goal",
+    "play",
+    "village",
+    "friend",
+    "together"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "관중이 환호하며 첫 골을 넣은 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      4,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "경기장에 사람들이 가득 모인 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      3,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "두 마을이 함께 음식을 먹으며 축하하는 장면은?",
+     "choices": [
+      6,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림 8장을 이야기 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "가족과 함께 공놀이를 하며 서로 응원해 보세요.",
+   "talk_card": {
+    "question_ko": "이 이야기는 무엇을 하는 이야기일까요?",
+    "answer_en": "I like the game."
+   },
+   "taught": [
+    "match",
+    "ball",
+    "kick",
+    "score",
+    "crowd",
+    "field",
+    "celebrate",
+    "delicious"
+   ],
+   "names": [
+    "Mandeiya",
+    "Suhuyini",
+    "Danaa"
+   ]
+  },
+  {
+   "bookId": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+   "opening": {
+    "illustration": 0,
+    "word": "school"
+   },
+   "words": [
+    "school",
+    "birthday",
+    "teacher",
+    "shoe",
+    "class",
+    "mother"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "마야가 엄마에게 자전거를 사 달라고 조르는 장면은?",
+     "choices": [
+      0,
+      5,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "선생님이 지각한 마야를 반 앞에 세운 장면은?",
+     "choices": [
+      5,
+      6,
+      10
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "상자 속에서 바퀴 달린 신발이 나온 장면은?",
+     "choices": [
+      23,
+      24,
+      25
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림을 이야기 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "친구에게 받고 싶은 선물을 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "선물로 받은 것은 무엇인가요?",
+    "answer_en": "I can see the shoe."
+   },
+   "taught": [
+    "tortoise",
+    "bicycle",
+    "birthday",
+    "teacher",
+    "late",
+    "school",
+    "wheels",
+    "shoes"
+   ],
+   "names": [
+    "Maya"
+   ]
+  },
+  {
+   "bookId": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+   "opening": {
+    "illustration": 0,
+    "word": "once"
+   },
+   "words": [
+    "school",
+    "library",
+    "music",
+    "friend",
+    "lunch",
+    "science"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "책이 가득한 도서관을 찾아간 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      2,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "음악실에서 친구들과 북을 친 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      6,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "식당에서 맛있는 점심을 먹은 마지막 장면은?",
+     "choices": [
+      3,
+      5,
+      7
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "학교를 둘러본 순서대로 그림을 놓아 보세요."
+   },
+   "home_mission_ko": "우리 집에서 가장 좋아하는 방을 아이와 소개해 보세요.",
+   "talk_card": {
+    "question_ko": "Achiodem이 좋아한 곳은 어디였을까요?",
+    "answer_en": "I like music."
+   },
+   "taught": [
+    "adventure",
+    "classroom",
+    "library",
+    "art",
+    "music",
+    "lunch",
+    "colours",
+    "friends"
+   ],
+   "names": [
+    "Achiodem"
+   ]
+  },
+  {
+   "bookId": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+   "opening": {
+    "illustration": 0,
+    "word": "birthday"
+   },
+   "words": [
+    "birthday",
+    "food",
+    "cook",
+    "house",
+    "village",
+    "fish"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "식당에 못 가서 울음을 터뜨린 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "이웃들이 줄로 음식을 서로 건네는 장면은?",
+     "choices": [
+      10,
+      11,
+      13
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "음악을 틀고 함께 춤추는 장면은 어느 그림일까요?",
+     "choices": [
+      12,
+      13,
+      14
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림을 이야기 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "오늘 가족이 좋아하는 음식 이름을 함께 말해 보세요.",
+   "talk_card": {
+    "question_ko": "잔치에 무엇이 많았나요?",
+    "answer_en": "I like the food."
+   },
+   "taught": [
+    "birthday",
+    "dish",
+    "feast",
+    "party",
+    "neighbours",
+    "rice",
+    "potatoes",
+    "chicken"
+   ],
+   "names": [
+    "Kanchi",
+    "Janaki Ajji",
+    "Bhosale Uncle",
+    "Partho",
+    "Bhima Aunty",
+    "Bijju Akka",
+    "Prema Didi",
+    "Xavier Uncle"
+   ]
+  },
+  {
+   "bookId": "475d9b8c-d563-4cca-a37f-599f51363613",
+   "opening": {
+    "illustration": 0,
+    "word": "father"
+   },
+   "words": [
+    "garden",
+    "brother",
+    "sister",
+    "food",
+    "dance",
+    "hospital"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "벌이 춤으로 소통한다고 말하는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "꽃가루가 벌 다리에 붙어 옮겨진다고 설명하는 장면은?",
+     "choices": [
+      3,
+      4,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "남매가 함께 꿀과 밀랍을 외치는 마지막 장면은?",
+     "choices": [
+      6,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림 8장을 이야기 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "꽃이나 벌레를 발견하면 아이와 이름을 말해 보세요.",
+   "talk_card": {
+    "question_ko": "그림에서 무엇이 보이나요?",
+    "answer_en": "I see the garden."
+   },
+   "taught": [
+    "bees",
+    "flowers",
+    "plants",
+    "seeds",
+    "food",
+    "dance",
+    "wings",
+    "insects"
+   ],
+   "names": [
+    "Reabetswe",
+    "Rebone"
+   ]
+  },
+  {
+   "bookId": "3688f9f0-057a-418b-abba-831a265f6f0e",
+   "opening": {
+    "illustration": 0,
+    "word": "night"
+   },
+   "words": [
+    "night",
+    "friend",
+    "sleep",
+    "room",
+    "dream",
+    "water"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "밤에 호숫가에서 발소리를 듣는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      2,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "친구가 괜찮은지 물어보며 다가온 장면은?",
+     "choices": [
+      1,
+      2,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "도움을 받아 마음이 나아진 마지막 장면은?",
+     "choices": [
+      7,
+      8
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림을 이야기 차례대로 놓아 보세요."
+   },
+   "home_mission_ko": "마음이 편해지는 일을 아이와 함께 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "곁에 누가 있나요?",
+    "answer_en": "I see a friend."
+   },
+   "taught": [
+    "night",
+    "friend",
+    "lake",
+    "sleep",
+    "sound",
+    "hope",
+    "life",
+    "dreams"
+   ],
+   "names": [
+    "Aria",
+    "Amelia",
+    "James",
+    "Vincent"
+   ]
+  }
+ ]
+}

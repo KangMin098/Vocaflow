@@ -1,0 +1,651 @@
+{
+ "items": [
+  {
+   "bookId": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
+   "opening": {
+    "illustration": 0,
+    "word": "family"
+   },
+   "words": [
+    "family",
+    "game",
+    "friend",
+    "sad",
+    "play",
+    "special"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "삼각형 가족은 세 변, 사각형 가족은 네 변이라고 설명하는 장면은?",
+     "choices": [
+      1,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "사각형 가족이 제일 먼저 도착해 인사를 나누는 장면은?",
+     "choices": [
+      8,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "원이 슬퍼하자 모두 함께 놀기로 한 장면은?",
+     "choices": [
+      12,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "손님들이 도착한 차례를 떠올리며 순서대로 놓아 보세요."
+   },
+   "home_mission_ko": "집에서 삼각형과 사각형 모양을 찾아 변이 몇 개인지 세어 보기",
+   "talk_card": {
+    "question_ko": "친구와 어떤 놀이를 하고 싶나요?",
+    "answer_en": "I like the game."
+   },
+   "taught": [
+    "family",
+    "cousin",
+    "shapes",
+    "sides",
+    "game",
+    "friend",
+    "sad",
+    "welcome"
+   ],
+   "names": [
+    "Khosi",
+    "Vusi"
+   ]
+  },
+  {
+   "bookId": "7a251404-9fc9-4787-99e7-195dc3560675",
+   "opening": {
+    "illustration": 2,
+    "word": "call"
+   },
+   "words": [
+    "mountain",
+    "dream",
+    "top",
+    "strong",
+    "sister",
+    "call"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "티네가 동생과 숲에서 과일을 먹으며 지내는 장면은?",
+     "choices": [
+      4,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "티네가 남자아이처럼 입고 짐꾼 일을 하는 장면은?",
+     "choices": [
+      12,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "티네가 세계에서 가장 높은 산 꼭대기에 오른 장면은?",
+     "choices": [
+      14,
+      16
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "티네의 이야기를 일어난 차례대로 떠올려 보세요."
+   },
+   "home_mission_ko": "내가 이루고 싶은 꿈을 그림으로 그려 가족에게 들려주기",
+   "talk_card": {
+    "question_ko": "높은 산을 보면 어떤 기분이 드나요?",
+    "answer_en": "I see the mountain."
+   },
+   "taught": [
+    "mountain",
+    "mountains",
+    "dream",
+    "strong",
+    "sister",
+    "journey",
+    "climb",
+    "sound"
+   ],
+   "names": [
+    "Tine",
+    "Sony",
+    "Naaya",
+    "Naaba",
+    "Cherring",
+    "Meitei"
+   ]
+  },
+  {
+   "bookId": "ada23d92-0008-4d36-817d-d9b263a6dc96",
+   "opening": {
+    "illustration": 1,
+    "word": "play"
+   },
+   "words": [
+    "play",
+    "game",
+    "friend",
+    "sick",
+    "water",
+    "healthy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "디비야네 팀이 컵 결승에서 이겨 기뻐하는 장면은?",
+     "choices": [
+      3,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "감기가 나은 디비야가 친구를 만날 날을 기다리는 장면은?",
+     "choices": [
+      9,
+      12
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "친구들이 모두 감기에 걸렸다는 걸 알게 된 장면은?",
+     "choices": [
+      6,
+      12
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "‘Sniffle, sniffle’ 소리를 따라 말하며 이야기를 이어 보세요."
+   },
+   "home_mission_ko": "손을 깨끗이 씻고 물을 마시는 건강 습관을 가족과 함께 해 보기",
+   "talk_card": {
+    "question_ko": "친구와 무엇을 하며 놀고 싶나요?",
+    "answer_en": "I like the game."
+   },
+   "taught": [
+    "cold",
+    "cough",
+    "sneeze",
+    "wash",
+    "water",
+    "healthy",
+    "friends",
+    "share"
+   ],
+   "names": [
+    "Divya",
+    "Rustam",
+    "Gurmeet",
+    "Mohit",
+    "Pooja"
+   ]
+  },
+  {
+   "bookId": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+   "opening": {
+    "illustration": 0,
+    "word": "family"
+   },
+   "words": [
+    "family",
+    "boy",
+    "different",
+    "women",
+    "dream",
+    "story"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "소녀가 가족과 함께 사원 앞에서 기다리는 장면은?",
+     "choices": [
+      0,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "‘여자는 들어갈 수 없다’는 표지판을 본 장면은?",
+     "choices": [
+      3,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "어른이 된 케투 말라가 수도원에서 지내는 장면은?",
+     "choices": [
+      4,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "표지판을 본 뒤 케투 말라의 생각이 어떻게 자랐는지 차례로 떠올려 보세요."
+   },
+   "home_mission_ko": "내가 가장 행복한 순간을 떠올려 가족에게 이야기하기",
+   "talk_card": {
+    "question_ko": "나의 꿈은 무엇인가요?",
+    "answer_en": "I like to dream."
+   },
+   "taught": [
+    "family",
+    "cousin",
+    "sign",
+    "understand",
+    "smart",
+    "dreams",
+    "world",
+    "everyone"
+   ],
+   "names": [
+    "Ketu Mala"
+   ]
+  },
+  {
+   "bookId": "b28326dd-a4e3-4098-987f-2dc209dda889",
+   "opening": {
+    "illustration": 0,
+    "word": "think"
+   },
+   "words": [
+    "think",
+    "blue",
+    "sister",
+    "brother",
+    "sea",
+    "light"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "동생이 하늘을 뒤집힌 바다라고 상상하는 장면은?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "하늘의 할머니가 푸른 사리를 널어 말린다고 상상하는 장면은?",
+     "choices": [
+      7,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "분자가 파란빛을 튕겨 하늘이 파랗게 된다는 장면은?",
+     "choices": [
+      12,
+      16
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "‘I think’ 노래를 동생과 누나처럼 번갈아 따라 불러 보세요."
+   },
+   "home_mission_ko": "하늘이 왜 파란지 나만의 생각을 가족에게 들려주기",
+   "talk_card": {
+    "question_ko": "하늘은 무슨 색일까요?",
+    "answer_en": "It is blue."
+   },
+   "taught": [
+    "sky",
+    "blanket",
+    "clever",
+    "rainbow",
+    "light",
+    "sunlight",
+    "sea",
+    "wonder"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "85a09f29-f626-488b-8bcf-a8536156989f",
+   "opening": {
+    "illustration": 1,
+    "word": "first"
+   },
+   "words": [
+    "first",
+    "next",
+    "pink",
+    "red",
+    "white",
+    "yellow"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "노랗고 둥근 라두가 7표를 받은 장면은?",
+     "choices": [
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "케이크가 18표로 가장 많은 표를 받은 장면은?",
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "원숭이가 친구들과 와서 롤리팝이 8점을 받은 장면은?",
+     "choices": [
+      6,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "단 간식들이 나온 차례를 떠올려 보세요."
+   },
+   "home_mission_ko": "좋아하는 간식의 색과 모양을 그려서 가족에게 소개하기",
+   "talk_card": {
+    "question_ko": "어떤 색이 좋아요?",
+    "answer_en": "I like pink."
+   },
+   "taught": [
+    "cake",
+    "candy",
+    "cotton",
+    "cream",
+    "cute",
+    "award",
+    "points",
+    "sweets"
+   ],
+   "names": [
+    "Molu"
+   ]
+  },
+  {
+   "bookId": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+   "opening": {
+    "illustration": 0,
+    "word": "big"
+   },
+   "words": [
+    "bird",
+    "big",
+    "brown",
+    "flying",
+    "window",
+    "teacher"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "창밖으로 큰 갈색 독수리가 날아가는 것을 본 장면은?",
+     "choices": [
+      0,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "제트 엔진이 날개 위 공기를 빠르게 흐르게 한다고 설명하는 장면은?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "내가 조종사가 되어 이륙을 준비하는 상상 장면은?",
+     "choices": [
+      5,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 날개가 있는 것을 찾아보세요."
+   },
+   "home_mission_ko": "종이비행기를 접어 날리며 왜 날아가는지 이야기해 보기",
+   "talk_card": {
+    "question_ko": "무엇을 타고 하늘을 날고 싶나요?",
+    "answer_en": "I like to see the bird."
+   },
+   "taught": [
+    "birds",
+    "wings",
+    "pilot",
+    "library",
+    "imagination",
+    "machines",
+    "force",
+    "helicopter"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+   "opening": {
+    "illustration": 1,
+    "word": "day"
+   },
+   "words": [
+    "home",
+    "house",
+    "rain",
+    "sign",
+    "look",
+    "help"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "달팽이가 거북이 등에 올라타 함께 집을 찾는 장면은?",
+     "choices": [
+      3,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "바람과 비가 몰아쳐 등 위 친구들이 떨어지는 장면은?",
+     "choices": [
+      9,
+      11
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "거북이가 껍질 속에서 자기 집을 찾은 장면은?",
+     "choices": [
+      12,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "‘Have you seen it?’ 반복되는 말을 따라 해 보세요."
+   },
+   "home_mission_ko": "집에 돌아와 우리 집이 좋은 이유를 가족에게 말해 보기",
+   "talk_card": {
+    "question_ko": "내 집은 어디에 있나요?",
+    "answer_en": "Here is the house."
+   },
+   "taught": [
+    "tortoise",
+    "shell",
+    "snail",
+    "sparrow",
+    "home",
+    "house",
+    "rain",
+    "thunder"
+   ],
+   "names": [
+    "Tortoise",
+    "Snail",
+    "Sparrow",
+    "Ladybird",
+    "Mouse"
+   ]
+  },
+  {
+   "bookId": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
+   "opening": {
+    "illustration": 1,
+    "word": "pencil"
+   },
+   "words": [
+    "water",
+    "rain",
+    "village",
+    "school",
+    "friend",
+    "map"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "랑지가 마른 연못 바닥을 살피며 물이 어디 갔는지 궁금해하는 장면은?",
+     "choices": [
+      1,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물이 가득한 곳에서 물탱크 차와 펌프를 발견한 장면은?",
+     "choices": [
+      11,
+      13
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "드디어 비가 쏟아져 모두 기뻐하는 장면은?",
+     "choices": [
+      9,
+      16
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "랑지가 물을 찾아다닌 곳을 차례로 떠올려 보세요."
+   },
+   "home_mission_ko": "가족과 물을 아껴 쓰는 방법을 한 가지 정해 실천하기",
+   "talk_card": {
+    "question_ko": "물이 없으면 어떨까요?",
+    "answer_en": "I need water."
+   },
+   "taught": [
+    "tank",
+    "stream",
+    "pump",
+    "rain",
+    "water",
+    "dry",
+    "village",
+    "detective"
+   ],
+   "names": [
+    "Ranj",
+    "Ajji",
+    "Amma",
+    "Appa",
+    "Sapna",
+    "Manju"
+   ]
+  },
+  {
+   "bookId": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+   "opening": {
+    "illustration": 0,
+    "word": "morning"
+   },
+   "words": [
+    "morning",
+    "boy",
+    "house",
+    "father",
+    "summer",
+    "eye"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "여름 아침 들판에서 아이들이 크리켓을 하는 장면은?",
+     "choices": [
+      0,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "군인이 되어 북쪽 전선에 도착한 장면은?",
+     "choices": [
+      1,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "아드리안의 집에서 군복 입은 사람이 그를 데려가는 장면은?",
+     "choices": [
+      2,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "어린 시절에서 군인이 되기까지 이야기의 차례를 떠올려 보세요."
+   },
+   "home_mission_ko": "여름 아침에 하고 싶은 운동 놀이를 가족과 이야기해 보기",
+   "talk_card": {
+    "question_ko": "여름 아침에 무엇을 하고 싶나요?",
+    "answer_en": "I like the morning."
+   },
+   "taught": [
+    "cricket",
+    "team",
+    "wind",
+    "smile",
+    "sunny",
+    "summer",
+    "parents",
+    "mates"
+   ],
+   "names": [
+    "Conner",
+    "Adrian Drake",
+    "Lilya"
+   ]
+  }
+ ]
+}

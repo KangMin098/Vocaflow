@@ -1,0 +1,666 @@
+{
+ "items": [
+  {
+   "bookId": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+   "opening": {
+    "illustration": 1,
+    "word": "baby"
+   },
+   "words": [
+    "baby",
+    "horse",
+    "school",
+    "mother",
+    "sing",
+    "strong"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아기가 태어나던 밤, 달이 크고 분홍빛이던 장면은 어느 것일까요?",
+     "choices": [
+      4,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "주인공이 말을 타고 아버지를 마중 나간 장면은 어느 것일까요?",
+     "choices": [
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "주인공이 기차를 타고 큰 도시로 간 장면은 어느 것일까요?",
+     "choices": [
+      9,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "주인공이 자라는 순서대로 장면을 나란히 놓아 보세요."
+   },
+   "home_mission_ko": "아이와 함께 가족이 불러 주던 노래를 흥얼거려 보세요.",
+   "talk_card": {
+    "question_ko": "함께 부르던 노래는 어떤 느낌이었는지 영어로 말해 볼까요?",
+    "answer_en": "We sing. We are strong."
+   },
+   "taught": [
+    "strong",
+    "baby",
+    "together",
+    "winter",
+    "school",
+    "sing",
+    "mother",
+    "name"
+   ],
+   "names": [
+    "Monikazi",
+    "Nontsikelelo",
+    "Mcengi",
+    "Albertina",
+    "Shishi",
+    "Walter",
+    "Betty",
+    "Max",
+    "Velaphi",
+    "Qudalele",
+    "Nomyaleko",
+    "Bonilizwe",
+    "Qingqiwe"
+   ]
+  },
+  {
+   "bookId": "bb0bd7fd-f2d4-4aa4-a8be-de720d5b1ba0",
+   "opening": {
+    "illustration": 2,
+    "word": "daughter"
+   },
+   "words": [
+    "daughter",
+    "father",
+    "mother",
+    "life",
+    "night",
+    "mountain"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "왕의 딸이 갑자기 아파 눈을 뜨지 못하던 장면은 어느 것일까요?",
+     "choices": [
+      0,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "의사 한 명이 약 없이 빈손으로 나선 장면은 어느 것일까요?",
+     "choices": [
+      5,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "왕이 자기 피를 딸의 입에 떨어뜨려 주던 장면은 어느 것일까요?",
+     "choices": [
+      4,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "딸이 아프기 시작해서 나을 때까지 장면의 차례를 맞혀 보세요."
+   },
+   "home_mission_ko": "가족을 위해 대신 해 준 일이 있었는지 한 가지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "아버지는 딸을 위해 무엇을 할 수 있었을까요?",
+    "answer_en": "The father can save the daughter."
+   },
+   "taught": [
+    "king",
+    "daughter",
+    "father",
+    "mushroom",
+    "life",
+    "medicine",
+    "night",
+    "mouth"
+   ],
+   "names": [
+    "Jack",
+    "Jake",
+    "Lina",
+    "Ezina",
+    "Toby",
+    "Onuma"
+   ]
+  },
+  {
+   "bookId": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+   "opening": {
+    "illustration": 0,
+    "word": "room"
+   },
+   "words": [
+    "room",
+    "door",
+    "school",
+    "family",
+    "children",
+    "help"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "새 대학생이 기숙사 문 앞에서 남학생들과 마주친 장면은 어느 것일까요?",
+     "choices": [
+      0,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "단체를 세워 아이들과 마을을 돕기 시작한 장면은 어느 것일까요?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "이야기에서 도움을 준 장면을 떠올려 말로 다시 들려주세요."
+   },
+   "home_mission_ko": "오늘 누군가를 도운 일을 아이와 한 가지 나눠 보세요.",
+   "talk_card": {
+    "question_ko": "주인공은 아이들에게 무엇을 했을까요?",
+    "answer_en": "I help the children."
+   },
+   "taught": [
+    "help",
+    "school",
+    "family",
+    "country",
+    "future",
+    "education",
+    "dream",
+    "mother"
+   ],
+   "names": [
+    "Lahpai Seng Raw",
+    "Myitkyina",
+    "Kachin",
+    "Myanmar"
+   ]
+  },
+  {
+   "bookId": "cc836a33-e9ea-473c-a232-9a65862c4126",
+   "opening": {
+    "illustration": 7,
+    "word": "river"
+   },
+   "words": [
+    "help",
+    "home",
+    "river",
+    "money",
+    "water",
+    "friend"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "왜가리가 철조망에 다쳐 도움을 청하던 장면은 어느 것일까요?",
+     "choices": [
+      6,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "돈이 사라져 버린 장면은 어느 것일까요?",
+     "choices": [
+      3,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "왜가리가 물속에서 동전을 찾아낸 장면은 어느 것일까요?",
+     "choices": [
+      14,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "누가 누구를 먼저 도왔는지 장면 차례로 맞혀 보세요."
+   },
+   "home_mission_ko": "서로 도와줘서 고마웠던 일을 이야기하며 고맙다고 말해 보세요.",
+   "talk_card": {
+    "question_ko": "도와주고 싶을 때 영어로 뭐라고 말할까요?",
+    "answer_en": "I can help you."
+   },
+   "taught": [
+    "help",
+    "home",
+    "river",
+    "money",
+    "water",
+    "play",
+    "shop",
+    "thank"
+   ],
+   "names": [
+    "Lungile",
+    "Gogo"
+   ]
+  },
+  {
+   "bookId": "d0fd637b-c836-45db-a33a-8c7ce232f06a",
+   "opening": {
+    "illustration": 3,
+    "word": "door"
+   },
+   "words": [
+    "door",
+    "house",
+    "hair",
+    "hand",
+    "aunt",
+    "village"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "시장이 갑자기 조용해진 장면은 어느 것일까요?",
+     "choices": [
+      1,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "폴이 손을 잡고 계단으로 이끈 장면은 어느 것일까요?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "영국 마을에서 숙모와 살았던 이야기가 나오는 장면은 어느 것일까요?",
+     "choices": [
+      0,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "시장에서 저택까지 이야기가 이어진 순서를 맞혀 보세요."
+   },
+   "home_mission_ko": "오늘 본 장면 중 가장 기억에 남는 쪽을 한 줄로 말해 보세요.",
+   "talk_card": {
+    "question_ko": "큰 집 앞에서 무엇이 보였을까요?",
+    "answer_en": "I see the house."
+   },
+   "taught": [
+    "door",
+    "house",
+    "market",
+    "hair",
+    "hand",
+    "aunt",
+    "village",
+    "silent"
+   ],
+   "names": [
+    "Irina",
+    "Paul",
+    "Jibril",
+    "Gwana",
+    "Tom"
+   ]
+  },
+  {
+   "bookId": "d74daf84-0582-4c06-917d-c2587ae6dd7e",
+   "opening": {
+    "illustration": 8,
+    "word": "moon"
+   },
+   "words": [
+    "bird",
+    "moon",
+    "star",
+    "night",
+    "window",
+    "music"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "공주가 먹을 것을 묻자 새가 달빛을 먹고 산다고 답한 장면은 어느 것일까요?",
+     "choices": [
+      9,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "새가 바이올린을 켜는데 깃털이 반이나 빠진 장면은 어느 것일까요?",
+     "choices": [
+      11,
+      13
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "아이들이 새 옷을 입고 책을 들고 학교에 가는 장면은 어느 것일까요?",
+     "choices": [
+      4,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "새가 사람들을 도운 뒤에 마을이 어떻게 달라졌는지 차례로 맞혀 보세요."
+   },
+   "home_mission_ko": "밤하늘을 함께 보며 보이는 것을 영어로 한 단어씩 말해 보세요.",
+   "talk_card": {
+    "question_ko": "창가에서 무엇이 보였을까요?",
+    "answer_en": "I see a bird in the window."
+   },
+   "taught": [
+    "golden",
+    "feather",
+    "palace",
+    "stars",
+    "tears",
+    "sky",
+    "moon",
+    "music"
+   ],
+   "names": [
+    "Rajabahadur",
+    "Swarnadwip",
+    "Neelgiri"
+   ]
+  },
+  {
+   "bookId": "dc8d4101-6bb5-43ba-84ed-dccfec0c9d22",
+   "opening": {
+    "illustration": 3,
+    "word": "desk"
+   },
+   "words": [
+    "desk",
+    "paper",
+    "school",
+    "money",
+    "study",
+    "father"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "시험 날 두 아이가 같은 책상에 앉아 시험을 본 장면은 어느 것일까요?",
+     "choices": [
+      3,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아르나의 어머니가 힘들게 일하며 학교에 보내던 이야기가 나오는 장면은 어느 것일까요?",
+     "choices": [
+      0,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아버지가 벌로 교통비를 대라고 한 장면은 어느 것일까요?",
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "시험 전부터 벌을 받기까지 이야기의 차례를 맞혀 보세요."
+   },
+   "home_mission_ko": "잘못했을 때 어떻게 바로잡았는지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "학교에서 무엇을 할까요?",
+    "answer_en": "I study at school."
+   },
+   "taught": [
+    "school",
+    "money",
+    "father",
+    "mother",
+    "study",
+    "desk",
+    "paper",
+    "table"
+   ],
+   "names": [
+    "Vera",
+    "Arna"
+   ]
+  },
+  {
+   "bookId": "e4a0f22b-7744-4dfd-8b00-697322eca512",
+   "opening": {
+    "illustration": 1,
+    "word": "night"
+   },
+   "words": [
+    "school",
+    "night",
+    "door",
+    "game",
+    "bag",
+    "sister"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "친구들이 한밤에 학교 지하로 가서 게임을 시작하려던 장면은 어느 것일까요?",
+     "choices": [
+      15,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "피터가 교실 문을 잠그고 커튼을 친 장면은 어느 것일까요?",
+     "choices": [
+      3,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "가방을 찾아야 한다고 이야기하던 장면은 어느 것일까요?",
+     "choices": [
+      5,
+      15
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "게임을 시작한 뒤 인물들이 움직인 순서를 맞혀 보세요."
+   },
+   "home_mission_ko": "무서웠던 이야기를 읽은 뒤에는 기분을 한마디로 말해 보세요.",
+   "talk_card": {
+    "question_ko": "학교에서 무엇이 보였을까요?",
+    "answer_en": "I see a bag at school."
+   },
+   "taught": [
+    "school",
+    "night",
+    "door",
+    "game",
+    "bag",
+    "brother",
+    "sister",
+    "light"
+   ],
+   "names": [
+    "Nick",
+    "Peter",
+    "Ryan",
+    "Justin",
+    "Samantha",
+    "Ashley",
+    "Anna",
+    "Sia"
+   ]
+  },
+  {
+   "bookId": "eb4feef0-0bb3-44d9-b196-e2834430764d",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "bed",
+    "food",
+    "doctor",
+    "birthday",
+    "friend"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "치루와 바이야가 망고나무에서 신나게 놀던 장면은 어느 것일까요?",
+     "choices": [
+      0,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "바이야가 침대에서 일어나기 힘들어하던 장면은 어느 것일까요?",
+     "choices": [
+      14,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "치루가 생일 케이크를 구워 준 장면은 어느 것일까요?",
+     "choices": [
+      18,
+      14
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "바이야의 기분이 달라지는 순서대로 장면을 놓아 보세요."
+   },
+   "home_mission_ko": "기분이 좋지 않은 날에는 서로 어떻게 도울지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "친구와 무엇을 하면 좋을까요?",
+    "answer_en": "We play and we are happy."
+   },
+   "taught": [
+    "tree",
+    "bed",
+    "food",
+    "doctor",
+    "birthday",
+    "friend",
+    "happy",
+    "sad"
+   ],
+   "names": [
+    "Chiru",
+    "Bhaiya",
+    "Dukduk",
+    "Mangasura"
+   ]
+  },
+  {
+   "bookId": "ec67c339-60b2-426f-b6ad-38baa97eb238",
+   "opening": {
+    "illustration": 3,
+    "word": "night"
+   },
+   "words": [
+    "night",
+    "city",
+    "car",
+    "water",
+    "family",
+    "window"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아르준이 하늘을 나는 꿈을 몰래 꾼 장면은 어느 것일까요?",
+     "choices": [
+      0,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "소년이 물병을 팔던 장면은 어느 것일까요?",
+     "choices": [
+      12,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "바퀴가 땅에서 떠올라 하늘로 올라간 장면은 어느 것일까요?",
+     "choices": [
+      22,
+      12
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "아르준이 날아오르고 다시 내려오는 순서를 맞혀 보세요."
+   },
+   "home_mission_ko": "오늘 하루 중 마법 같았던 순간을 한 가지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "도시에서 무엇이 보였을까요?",
+    "answer_en": "I see the car in the city."
+   },
+   "taught": [
+    "city",
+    "family",
+    "night",
+    "water",
+    "magic",
+    "bright",
+    "dream",
+    "traffic"
+   ],
+   "names": [
+    "Arjun",
+    "Sirish",
+    "Delhi"
+   ]
+  }
+ ]
+}
