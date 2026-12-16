@@ -28,7 +28,7 @@ for (const { book, slug, total, pending, cuts } of books) {
     expect(reviewedIllustratedChapterEdges(book.bookId)).toHaveLength(book.chapters.length)
     expect(resolveReviewedBookIllustrations(book.bookId, pending, 'Unillustrated original chapter.', '0'.repeat(64), [])).toEqual([])
   })
-  it.each(book.chapters)(`${slug} chapter $chapter preserves every narrative character and sentence ID`, chapter => {
+  for (const chapter of book.chapters) it(`${slug} chapter ${chapter.chapter} preserves every narrative character and sentence ID`, () => {
     const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/${slug}-ch${chapter.chapter}.json`), 'utf8'))
     const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
     expect(createHash('sha256').update(source.content).digest('hex')).toBe(chapter.sourceHash)

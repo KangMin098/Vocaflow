@@ -36,7 +36,7 @@ describe('premeetWords (contract v3 §6)', () => {
 
 describe('orderGuideBooks (D3·D4)', () => {
   const book = (id: string, island: number, text: string, meet: string[] = []) => ({
-    id, title: id, revision: 1, level: island, devOnly: false, narrationMissing: false,
+    id, title: id, revision: 1, level: island, devOnly: false, narrationMissing: false, names: [],
     pages: [{ image: 'p.png', imageAlt: '', text, audio: null }],
     guide: { island } as never,
     meet: meet.map(word => ({ word, gatePassed: true, abstract: false, bookCount: 1, sound: null, picture: 'p.png' })),
