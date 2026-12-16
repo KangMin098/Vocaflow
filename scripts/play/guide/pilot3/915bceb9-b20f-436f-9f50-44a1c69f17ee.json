@@ -6,7 +6,7 @@
     "schema": "vocaflow/play-book-bundle@1",
     "opening": {
       "illustration": 7,
-      "word": "duck"
+      "word": "horse"
     },
     "story": {
       "source": "original"
@@ -17,6 +17,35 @@
       "horse"
     ],
     "level": 2,
+    "questions": [
+      {
+        "prompt_ko": "개구리가 뛰어오르는 그림은?",
+        "choices": [
+          1,
+          0,
+          4
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "뱀이 스르르 기어가는 그림은?",
+        "choices": [
+          3,
+          4,
+          6
+        ],
+        "answer": 1
+      }
+    ],
+    "try": {
+      "kind": "repeat",
+      "note_ko": "동물을 가리키며 swim, jump, run 을 몸으로 따라 해요"
+    },
+    "home_mission_ko": "집에서 jump, run, walk 를 몸으로 해 보며 영어로 말해요",
+    "talk_card": {
+      "question_ko": "오리는 무엇을 할 수 있어?",
+      "answer_en": "It can swim."
+    },
     "guide": {
       "version": 1,
       "grade": "B",
@@ -32,7 +61,7 @@
         "evidence_page": 7,
         "check": {
           "method": "drag_group",
-          "answer": "wings"
+          "answer": "fly"
         },
         "estimate_scored": false,
         "signals": [
@@ -49,37 +78,37 @@
             "label": "butterfly",
             "x": 31,
             "y": 55,
-            "group": "wings"
+            "group": "fly"
           },
           {
             "label": "hen",
             "x": 74,
             "y": 59,
-            "group": "wings"
+            "group": "fly"
           },
           {
             "label": "duck",
             "x": 54,
             "y": 80,
-            "group": "wings"
+            "group": "fly"
           },
           {
             "label": "horse",
             "x": 44,
             "y": 30,
-            "group": "no wings"
+            "group": "no fly"
           },
           {
             "label": "frog",
             "x": 17,
             "y": 66,
-            "group": "no wings"
+            "group": "no fly"
           },
           {
             "label": "snake",
             "x": 77,
             "y": 44,
-            "group": "no wings"
+            "group": "no fly"
           }
         ]
       },
@@ -105,7 +134,7 @@
         "point": {
           "parentKo": "7쪽을 봐. 날개가 있는 동물만 골라 한쪽으로 모아 보자. 울타리 뒤 아기는 빼고.",
           "parentTipKo": "꽃 사이 작은 나비도 날개가 있어요.",
-          "en": "Duck and hen are the same.",
+          "en": "Three animals can fly.",
           "pipKo": "날개 있는 친구들을 모아 줘!",
           "replies": [
             "모아 보니 알겠지?",

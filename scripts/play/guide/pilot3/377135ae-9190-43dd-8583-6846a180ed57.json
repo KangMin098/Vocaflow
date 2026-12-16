@@ -4,10 +4,48 @@
   "pageCount": 14,
   "elements": {
     "schema": "vocaflow/play-book-bundle@1",
-    "opening": { "illustration": 6, "word": "samoosa" },
-    "story": { "source": "original" },
-    "words": ["samoosa", "triangle", "shape"],
+    "opening": {
+      "illustration": 6,
+      "word": "same"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "kitchen",
+      "same",
+      "special"
+    ],
     "level": 2,
+    "questions": [
+      {
+        "prompt_ko": "아미르가 할머니를 따라 반죽을 접는 그림은?",
+        "choices": [
+          4,
+          9,
+          1
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "할아버지가 특별한 모양 사모사를 집어 드는 그림은?",
+        "choices": [
+          2,
+          7,
+          10
+        ],
+        "answer": 1
+      }
+    ],
+    "try": {
+      "kind": "repeat",
+      "note_ko": "두 그릇을 번갈아 가리키며 same, different 를 따라 말해요"
+    },
+    "home_mission_ko": "집에 있는 과자나 빵을 모양이 같은 것끼리 모아 봐요",
+    "talk_card": {
+      "question_ko": "아미르의 사모사는 할머니 것과 같았어?",
+      "answer_en": "No, they are different."
+    },
     "guide": {
       "version": 1,
       "grade": "B",
@@ -15,10 +53,16 @@
       "learnKo": "세모 사모사와 울퉁불퉁 사모사를 모양대로 나눠 모아 봐요",
       "loop": {
         "kind": "sort_pattern",
-        "question_en": "Are the samoosas the same?",
-        "options": ["same", "different"],
+        "question_en": "Are the two the same?",
+        "options": [
+          "same",
+          "different"
+        ],
         "evidence_page": 6,
-        "check": { "method": "drag_group", "answer": "triangle" },
+        "check": {
+          "method": "drag_group",
+          "answer": "same"
+        },
         "estimate_scored": false,
         "signals": [
           "p6 「They're not triangles!」 「But they're not the same!」",
@@ -30,44 +74,101 @@
       "page_notes": {
         "page": 6,
         "items": [
-          { "label": "triangle samoosa 1", "x": 22, "y": 10, "group": "triangle" },
-          { "label": "triangle samoosa 2", "x": 29, "y": 18, "group": "triangle" },
-          { "label": "triangle samoosa 3", "x": 17, "y": 20, "group": "triangle" },
-          { "label": "triangle samoosa 4", "x": 20, "y": 26, "group": "triangle" },
-          { "label": "lumpy samoosa 1", "x": 18, "y": 70, "group": "lumpy" },
-          { "label": "lumpy samoosa 2", "x": 26, "y": 69, "group": "lumpy" },
-          { "label": "lumpy samoosa 3", "x": 17, "y": 80, "group": "lumpy" },
-          { "label": "lumpy samoosa 4", "x": 29, "y": 76, "group": "lumpy" }
+          {
+            "label": "triangle samoosa 1",
+            "x": 22,
+            "y": 10,
+            "group": "same"
+          },
+          {
+            "label": "triangle samoosa 2",
+            "x": 29,
+            "y": 18,
+            "group": "same"
+          },
+          {
+            "label": "triangle samoosa 3",
+            "x": 17,
+            "y": 20,
+            "group": "same"
+          },
+          {
+            "label": "triangle samoosa 4",
+            "x": 20,
+            "y": 26,
+            "group": "same"
+          },
+          {
+            "label": "lumpy samoosa 1",
+            "x": 18,
+            "y": 70,
+            "group": "different"
+          },
+          {
+            "label": "lumpy samoosa 2",
+            "x": 26,
+            "y": 69,
+            "group": "different"
+          },
+          {
+            "label": "lumpy samoosa 3",
+            "x": 17,
+            "y": 80,
+            "group": "different"
+          },
+          {
+            "label": "lumpy samoosa 4",
+            "x": 29,
+            "y": 76,
+            "group": "different"
+          }
         ]
       },
       "linkKind": "find",
-      "abilities": ["observe", "classify"],
+      "abilities": [
+        "observe",
+        "classify"
+      ],
       "hasFacts": false,
       "moments": {
         "open": {
           "parentKo": "아미르가 만든 사모사가 할머니 것과 같을까, 다를까? 먼저 골라 봐.",
           "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
           "pipKo": "사모사가 다 같은 모양일까? 너는 어떻게 생각해?",
-          "replies": ["재밌는 생각이다!", "같이 모아 보자.", "잘 골랐어."],
-          "en": "Are the samoosas the same?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
+          "en": "Are the two the same?",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "point": {
           "parentKo": "6쪽 두 그릇을 봐. 세모 사모사만 골라 한쪽으로 모아 보자.",
           "parentTipKo": "아래 그릇 사모사는 모양이 제각각이에요. 다른 것도 괜찮다는 게 이 책 이야기예요.",
-          "en": "Triangles are the same.",
+          "en": "Same? No. The two are different.",
           "pipKo": "세모 사모사를 모아 줘!",
-          "replies": ["모아 보니 알겠지?", "모양을 잘 봤네!", "눈이 좋다!"],
+          "replies": [
+            "모아 보니 알겠지?",
+            "모양을 잘 봤네!",
+            "눈이 좋다!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "link": {
           "parentKo": "집에서 세모 모양을 찾아 같은 모양끼리 모아 보자.",
           "parentTipKo": "과자·블록·접은 종이도 충분해요.",
-          "en": "Where is a triangle?",
+          "en": "Which one is different?",
           "pipKo": "세모를 찾으면 알려 줘!",
-          "replies": ["우와, 거기에도 있구나!", "하나 더 찾아볼까?", "모양 탐정이네!"],
+          "replies": [
+            "우와, 거기에도 있구나!",
+            "하나 더 찾아볼까?",
+            "모양 탐정이네!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
-          "answer": { "kind": "did_it" }
+          "answer": {
+            "kind": "did_it"
+          }
         }
       }
     }

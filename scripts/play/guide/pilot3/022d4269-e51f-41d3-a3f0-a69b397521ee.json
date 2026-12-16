@@ -4,10 +4,57 @@
   "pageCount": 19,
   "elements": {
     "schema": "vocaflow/play-book-bundle@1",
-    "opening": { "illustration": 7, "word": "bird" },
-    "story": { "source": "original" },
-    "words": ["bird", "butterfly", "tree"],
+    "opening": {
+      "illustration": 7,
+      "word": "bird"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "bird",
+      "butterflies",
+      "tree"
+    ],
     "level": 2,
+    "questions": [
+      {
+        "prompt_ko": "할머니가 나무 아래에서 쉬고 있는 그림은?",
+        "choices": [
+          4,
+          8,
+          12
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "아이들이 호수 물에서 첨벙첨벙 노는 그림은?",
+        "choices": [
+          5,
+          8,
+          13
+        ],
+        "answer": 1
+      },
+      {
+        "prompt_ko": "아이들이 할머니를 안고 작별 인사하는 그림은?",
+        "choices": [
+          17,
+          10,
+          2
+        ],
+        "answer": 0
+      }
+    ],
+    "try": {
+      "kind": "hidden_picture",
+      "note_ko": "7쪽에서 새와 나비를 하나씩 찾아 짚으며 bird, butterfly 라고 말해요"
+    },
+    "home_mission_ko": "창밖이나 어른과 함께 간 공원에서 새를 찾아 영어로 bird 라고 말해 봐요",
+    "talk_card": {
+      "question_ko": "아이들은 할머니 댁 나무 곁에서 무엇을 봤어?",
+      "answer_en": "I see a bird."
+    },
     "guide": {
       "version": 1,
       "grade": "B",
@@ -16,9 +63,15 @@
       "loop": {
         "kind": "sort_pattern",
         "question_en": "Are the birds and butterflies the same?",
-        "options": ["same", "different"],
+        "options": [
+          "same",
+          "different"
+        ],
         "evidence_page": 7,
-        "check": { "method": "drag_group", "answer": "bird" },
+        "check": {
+          "method": "drag_group",
+          "answer": "bird"
+        },
         "estimate_scored": false,
         "signals": [
           "p7 「Odongo and Apiyo played with butterflies and birds.」",
@@ -30,30 +83,102 @@
       "page_notes": {
         "page": 7,
         "items": [
-          { "label": "bird 1", "x": 26, "y": 10, "group": "bird" },
-          { "label": "bird 2", "x": 17, "y": 23, "group": "bird" },
-          { "label": "bird 3", "x": 11, "y": 36, "group": "bird" },
-          { "label": "bird 4", "x": 45, "y": 19, "group": "bird" },
-          { "label": "butterfly 1", "x": 90, "y": 11, "group": "butterfly" },
-          { "label": "butterfly 2", "x": 81, "y": 18, "group": "butterfly" },
-          { "label": "butterfly 3", "x": 95, "y": 33, "group": "butterfly" },
-          { "label": "butterfly 4", "x": 75, "y": 34, "group": "butterfly" },
-          { "label": "butterfly 5", "x": 77, "y": 59, "group": "butterfly" },
-          { "label": "butterfly 6", "x": 66, "y": 72, "group": "butterfly" },
-          { "label": "butterfly 7", "x": 92, "y": 71, "group": "butterfly" },
-          { "label": "butterfly 8", "x": 80, "y": 87, "group": "butterfly" },
-          { "label": "butterfly 9", "x": 64, "y": 95, "group": "butterfly" }
+          {
+            "label": "bird 1",
+            "x": 26,
+            "y": 10,
+            "group": "bird"
+          },
+          {
+            "label": "bird 2",
+            "x": 17,
+            "y": 23,
+            "group": "bird"
+          },
+          {
+            "label": "bird 3",
+            "x": 11,
+            "y": 36,
+            "group": "bird"
+          },
+          {
+            "label": "bird 4",
+            "x": 45,
+            "y": 19,
+            "group": "bird"
+          },
+          {
+            "label": "butterfly 1",
+            "x": 90,
+            "y": 11,
+            "group": "butterfly"
+          },
+          {
+            "label": "butterfly 2",
+            "x": 81,
+            "y": 18,
+            "group": "butterfly"
+          },
+          {
+            "label": "butterfly 3",
+            "x": 95,
+            "y": 33,
+            "group": "butterfly"
+          },
+          {
+            "label": "butterfly 4",
+            "x": 75,
+            "y": 34,
+            "group": "butterfly"
+          },
+          {
+            "label": "butterfly 5",
+            "x": 77,
+            "y": 59,
+            "group": "butterfly"
+          },
+          {
+            "label": "butterfly 6",
+            "x": 66,
+            "y": 72,
+            "group": "butterfly"
+          },
+          {
+            "label": "butterfly 7",
+            "x": 92,
+            "y": 71,
+            "group": "butterfly"
+          },
+          {
+            "label": "butterfly 8",
+            "x": 80,
+            "y": 87,
+            "group": "butterfly"
+          },
+          {
+            "label": "butterfly 9",
+            "x": 64,
+            "y": 95,
+            "group": "butterfly"
+          }
         ]
       },
       "linkKind": "find",
-      "abilities": ["observe", "classify"],
+      "abilities": [
+        "observe",
+        "classify"
+      ],
       "hasFacts": false,
       "moments": {
         "open": {
           "parentKo": "오동고와 아피요 곁에 날아온 새와 나비가 같을까, 다를까? 먼저 골라 봐.",
           "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
           "pipKo": "새랑 나비, 같아 보여? 너는 어떻게 생각해?",
-          "replies": ["재밌는 생각이다!", "같이 모아 보자.", "잘 골랐어."],
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
           "en": "Are the birds and butterflies the same?",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
@@ -62,17 +187,27 @@
           "parentTipKo": "가운데 위에 혼자 나는 새도 있어요.",
           "en": "Birds and butterflies are different.",
           "pipKo": "새 친구들을 모아 줘!",
-          "replies": ["모아 보니 알겠지?", "혼자 나는 새도 찾았네!", "눈이 좋다!"],
+          "replies": [
+            "모아 보니 알겠지?",
+            "혼자 나는 새도 찾았네!",
+            "눈이 좋다!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "link": {
-          "parentKo": "밖이나 그림책에서 새와 나비를 찾아 같은 것끼리 나눠 보자.",
+          "parentKo": "어른과 함께 밖에서, 또는 그림책에서 새와 나비를 찾아 같은 것끼리 나눠 보자.",
           "parentTipKo": "사진이나 그림 속 새·나비여도 충분해요.",
           "en": "Where is a butterfly?",
           "pipKo": "새나 나비를 찾으면 알려 줘!",
-          "replies": ["우와, 찾았구나!", "하나 더 찾아볼까?", "탐정이네!"],
+          "replies": [
+            "우와, 찾았구나!",
+            "하나 더 찾아볼까?",
+            "탐정이네!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
-          "answer": { "kind": "did_it" }
+          "answer": {
+            "kind": "did_it"
+          }
         }
       }
     }

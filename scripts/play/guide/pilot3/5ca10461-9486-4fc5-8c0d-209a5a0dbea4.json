@@ -6,17 +6,55 @@
     "schema": "vocaflow/play-book-bundle@1",
     "opening": {
       "illustration": 11,
-      "word": "duck"
+      "word": "horse"
     },
     "story": {
       "source": "original"
     },
     "words": [
-      "voice",
-      "chicken",
-      "gecko"
+      "duck",
+      "cow",
+      "horse"
     ],
     "level": 2,
+    "questions": [
+      {
+        "prompt_ko": "음매 하고 우는 소 그림은?",
+        "choices": [
+          4,
+          2,
+          6
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "꽥꽥 우는 오리 그림은?",
+        "choices": [
+          5,
+          3,
+          9
+        ],
+        "answer": 1
+      },
+      {
+        "prompt_ko": "착착 우는 도마뱀붙이 그림은?",
+        "choices": [
+          9,
+          1,
+          7
+        ],
+        "answer": 0
+      }
+    ],
+    "try": {
+      "kind": "repeat",
+      "note_ko": "동물 울음소리를 따라 해요: moo, quack, baa"
+    },
+    "home_mission_ko": "집에서 동물 울음소리를 내고 어떤 동물인지 영어로 맞혀 봐요",
+    "talk_card": {
+      "question_ko": "음매 하고 우는 동물은 누구야?",
+      "answer_en": "It is a cow."
+    },
     "guide": {
       "version": 1,
       "grade": "B",
@@ -32,12 +70,12 @@
         "evidence_page": 11,
         "check": {
           "method": "drag_group",
-          "answer": "bird"
+          "answer": "four"
         },
         "estimate_scored": false,
         "signals": [
           "p11 「Their voice is beautiful.」",
-          "새 2(오리·병아리) · 네 발 동물 4(말·소·양·도마뱀붙이)"
+          "새 1(오리) · 네 발 동물 3(말·소·도마뱀붙이) — 흰 동물·갈색 뿔 동물은 그림만으로 이름이 갈려 뺌"
         ],
         "reason": "11쪽 한 마당에 책에 나온 동물 여섯이 함께 노래하고 있어 다리 둘인 새와 네 발 동물로 나눠 모으는 확인이 된다 — 섬 2 모으기(종류)."
       },
@@ -48,36 +86,24 @@
             "label": "horse",
             "x": 26,
             "y": 62,
-            "group": "four_legs"
+            "group": "four"
           },
           {
             "label": "cow",
             "x": 63,
             "y": 58,
-            "group": "four_legs"
-          },
-          {
-            "label": "sheep",
-            "x": 23,
-            "y": 79,
-            "group": "four_legs"
+            "group": "four"
           },
           {
             "label": "gecko",
             "x": 87,
             "y": 82,
-            "group": "four_legs"
+            "group": "four"
           },
           {
             "label": "duck",
             "x": 43,
             "y": 87,
-            "group": "bird"
-          },
-          {
-            "label": "chicken",
-            "x": 70,
-            "y": 85,
             "group": "bird"
           }
         ]
@@ -102,10 +128,10 @@
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "point": {
-          "parentKo": "11쪽을 봐. 다리가 둘인 새만 골라 한쪽으로 모아 보자. 오른쪽 아래 도마뱀붙이는 다리가 넷이야.",
-          "parentTipKo": "아래쪽 노란 오리와 하얀 병아리를 찾아보세요.",
-          "en": "The duck and the chicken are the same animals.",
-          "pipKo": "새 친구들을 모아 줘!",
+          "parentKo": "11쪽을 봐. 다리가 넷인 동물만 골라 한쪽으로 모아 보자. 오리는 다리가 둘이야.",
+          "parentTipKo": "오른쪽 아래 작은 보라색 도마뱀붙이도 다리가 넷이에요.",
+          "en": "The duck and the horse are different animals.",
+          "pipKo": "다리가 넷인 친구들을 모아 줘!",
           "replies": [
             "모아 보니 알겠지?",
             "작은 새도 찾았네!",
@@ -114,7 +140,7 @@
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "link": {
-          "parentKo": "그림책이나 밖에서 동물을 찾아 새와 네 발 동물로 나눠 보자.",
+          "parentKo": "그림책에서, 또는 어른과 함께 밖에서 동물을 찾아 새와 네 발 동물로 나눠 보자.",
           "parentTipKo": "사진이나 그림 속 동물이어도 충분해요.",
           "en": "Where is a bird?",
           "pipKo": "동물을 찾으면 다리가 몇 개인지 알려 줘!",

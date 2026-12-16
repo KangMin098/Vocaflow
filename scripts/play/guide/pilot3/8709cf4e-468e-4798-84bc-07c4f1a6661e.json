@@ -6,7 +6,7 @@
     "schema": "vocaflow/play-book-bundle@1",
     "opening": {
       "illustration": 11,
-      "word": "lion"
+      "word": "cow"
     },
     "story": {
       "source": "original"
@@ -17,6 +17,44 @@
       "plants"
     ],
     "level": 2,
+    "questions": [
+      {
+        "prompt_ko": "소가 풀을 먹는 그림은?",
+        "choices": [
+          1,
+          3,
+          5
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "코끼리가 사탕수수를 먹는 그림은?",
+        "choices": [
+          9,
+          7,
+          5
+        ],
+        "answer": 1
+      },
+      {
+        "prompt_ko": "사자가 고기를 먹는 그림은?",
+        "choices": [
+          9,
+          1,
+          3
+        ],
+        "answer": 0
+      }
+    ],
+    "try": {
+      "kind": "repeat",
+      "note_ko": "그림 속 동물을 가리키며 cow, horse, lion 을 따라 말해요"
+    },
+    "home_mission_ko": "오늘 먹은 음식을 채소와 고기로 나눠 말해 봐요",
+    "talk_card": {
+      "question_ko": "풀을 먹는 동물 하나를 말해 볼까?",
+      "answer_en": "A cow."
+    },
     "guide": {
       "version": 1,
       "grade": "B",
@@ -98,7 +136,7 @@
         "point": {
           "parentKo": "11쪽을 봐. 풀을 먹는 동물만 골라 한쪽으로 모아 보자. 사자는 고기를 먹어.",
           "parentTipKo": "뒤쪽 소 옆에 작은 닭도 숨어 있어요.",
-          "en": "These animals eat plants.",
+          "en": "Four animals eat plants. The lion is different.",
           "pipKo": "풀 먹는 친구들을 모아 줘!",
           "replies": [
             "모아 보니 알겠지?",
