@@ -26,7 +26,7 @@ import { LandingCurriculumIntro } from '@/components/curriculum/LandingCurriculu
 import { CoverageHero } from '@/components/marketing/CoverageHero'
 import { LandingCta } from '@/components/marketing/LandingCta'
 import { PILL } from '@/components/marketing/pill'
-import { FrameBar, MonitorCluster, PatternWord, Ribbon, SourceMarquee } from '@/components/marketing/signature'
+import { FrameBar, SourceMarquee } from '@/components/marketing/signature'
 import { BTN } from '@/components/ui/tines-kit'
 import { ToneTabs } from '@/components/ui/ToneTabs'
 import { DEEP_CLASS, MATERIAL_TONE, MODULE_TONE } from '@/lib/design/tone'
@@ -118,17 +118,9 @@ export default async function LandingPage() {
         {/* ── 폭 전체 삽화 + 겹치는 제품 액자(조작 가능한 증명) ── */}
         <section aria-label="직접 재 보기" className="relative">
           <SectionBeacon section="demo" />
-          {/* 참조 「100×」 — 꽃무늬로 채운 거대한 글자 + 걸친 리본. 글자는 제목이 아니라 장식이라 aria-hidden */}
-          <div aria-hidden className="relative mx-auto max-w-[1360px] overflow-hidden px-2 pt-6 text-center">
-            <PatternWord image="hero-book-field" className="block select-none font-display text-[26vw] font-[800] leading-[0.82] tracking-[-0.06em] lg:text-[300px]">
-              아는 비율
-            </PatternWord>
-            <Ribbon tone="green" className="absolute left-[12%] top-[26%] -rotate-[5deg]">로그인 없이</Ribbon>
-            <Ribbon tone="orange" className="absolute right-[14%] top-[14%] rotate-[4deg]">문맥 그대로</Ribbon>
-            <Ribbon tone="magenta" className="absolute right-[6%] top-[52%] rotate-[6deg]">간격 복습 FSRS</Ribbon>
-          </div>
+          {/* 화풍 통일(2026-12-16) — 꽃무늬 대형 글자·리본 장식 제거. 데모 액자가 곧 이 섹션의 그림이다. */}
           {demo && (
-            <div className="relative z-10 mx-auto -mt-[5vw] max-w-[1360px] px-4 lg:-mt-[70px] lg:px-10">
+            <div className="relative z-10 mx-auto max-w-[1360px] px-4 pt-10 lg:px-10 lg:pt-16">
               <FrameBar tab="이 글, 지금 재 보는 중" />
               <div className="rounded-[var(--r-2xl)] border-2 border-[var(--bd)] bg-[var(--bg2)] p-2 md:p-3">
                 <div className="rounded-[18px] border border-[var(--bd)] bg-[var(--bg)] px-4 py-6 md:px-10 md:py-8">
@@ -141,8 +133,6 @@ export default async function LandingPage() {
 
         {/* ── 선언문 — 모노 눈썹 · 굵은 세리프 · 가운데 ── */}
         <section className="relative mx-auto max-w-[1360px] px-4 py-24 lg:px-10 lg:py-36">
-          <MonitorCluster side="left" />
-          <MonitorCluster side="right" />
           <div className="mx-auto max-w-[36rem] text-center">
             <p className="font-mono text-[13px] font-[700] uppercase tracking-[0.06em] text-[var(--ju)]">읽기가 막히는 진짜 이유</p>
             {/* 참조 선언 제목 — 같은 세리프로 앞 문장은 가늘게, 뒷 문장은 굵게 */}
@@ -262,9 +252,8 @@ export default async function LandingPage() {
         {/* ── 마지막 CTA ── */}
         <section className="mx-auto max-w-[1360px] px-4 pb-28 lg:px-10">
           <div className="flex flex-col items-center text-center">
-            {/* 참조 「Start today」 — 보라 모자이크로 채운 거대 글자 */}
-            <h2 className="break-keep font-display text-[64px] font-[800] leading-[0.95] tracking-[-0.05em] md:text-[150px]">
-              <PatternWord image="pattern-kaleido-1">오늘 읽을 글부터.</PatternWord>
+            <h2 className="break-keep font-display text-[64px] font-[800] text-[var(--t1)] leading-[0.95] tracking-[-0.05em] md:text-[150px]">
+              오늘 읽을 글부터.
             </h2>
             <div className="mt-10">
               <LandingCta align="center" trackView={false} />
