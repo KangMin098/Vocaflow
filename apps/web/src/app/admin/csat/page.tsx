@@ -38,6 +38,9 @@ export default async function AdminCsatPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Link href="/admin/csat/new" className={linkCls}>교재 만들기</Link>
+          <Link href="/admin/csat/new/fast" className={linkCls}>제작 팩 이어하기</Link>
+          <Link href="/admin/csat/review" className={linkCls}>내용 검수</Link>
           <Link href="/admin/csat/help" className={linkCls}>
             <BookOpenText size={15} strokeWidth={1.9} aria-hidden />
             용어집

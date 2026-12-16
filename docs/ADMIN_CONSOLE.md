@@ -1,5 +1,9 @@
 # Admin Console
 
+2026-12-17 교재 로컬 시제품: 공장 지도에서 새 기획·기존 1B 제작 팩·내용 검수로 바로 이동한다. `/admin/csat/new`는 시리즈/권과 함께 `wizard_step`·`units`를 주소에 보존한다(주문 등록·실행 영수증 아님). 1B import는 학생용 `sheet.html`과 별도 `teacher.html`을 출력한다. `factory-production-local.mts retry-export --packet <file> --output <base> --failed-ids <JSON 배열> --out <새파일>` 및 `retry-import --packet <file> --output <base> --retry <요청> --replacement <결과> --out <새파일>`는 반려 ID만 교체한다. 교체 결과는 `{retry_hash,items,author:{agent:<실제 세션 ID>,model,method}}`이며, 합친 `output`에 기존 검수를 재사용할 수 없다. 성공 활동 해시는 유지하고 재작성 세션은 `author.sessions`에 보존한다. 기록된 제작·편집 세션의 자기 검수는 1C/FAST에서 거절한다. 문자열 결속은 UID 인증이나 이름 위조 방지의 대체가 아니다.
+
+`tsx --tsconfig apps/web/tsconfig.json scripts/textbook/everyen-samples.mts --out <새디렉터리>`는 실제 활성 카탈로그를 확인해 직접 작성한 합성 원문의 A(독해 2활동)·B(어휘 두 단계 각 3활동)·C(지도 연습 3활동)·D(구조 대조 2활동)를 비공개 HTML/JSON으로 만든다. C는 기존 1A/1B/FAST와 재고 해결기를 실행하지만 수요 reader·정책·자격/승인 입력은 명시적인 합성값이다. `synthetic_original`은 합성 수요에만 패킷을 만들며 1C 실등록을 차단한다. 새 디렉터리만 허용하고 기존 출력 덮어쓰기 없이 거절하므로 중단 후에는 원래 부분 산출물을 보존하고 새 경로로 재실행한다. `node scripts/textbook/everyen-sample-qa.mjs <디렉터리>`는 로컬 HTML의 키보드·좁은 화면·인쇄 영역을 검사한다. 이 샘플은 정규 권·실제 학습 실행기·수준 적합성·권리·발행·납품·교육 효과 승인이 아니다. 원문 전처리는 원본 해시와 UTF-16 좌표를 보존하며 줄바꿈만 정규화하고 중복/결함을 표시한다. 자동 삭제·공유 DB 변경은 없다.
+
 2026-10-31 학습지도 관리: `/admin/csat/learning-map`은 학습자·진단 영역의 교육체계 / 학습 구성 / 개정·적용 / 운영 확인 네 탭이다. 현재 정의를 복사해 초안을 저장하고, 연결·기존 기록 대응 검사를 거쳐 관리자 검수 기록 후 적용한다. 저장은 검수를 해제하며 수정·적용·복귀는 낙관적 버전과 기준 적용판을 확인한다. 검수 기록은 독립 검수나 교육 효과 입증이 아니다. 영역·TASK·관계·학습자 설명·자료·묶음은 개정할 수 있고, 새 관계는 설명용이며 새 채점·추천 엔진은 코드·평가 검증이 필요하다. 기존 제작·검수·진단 화면을 재사용한다. 도움말은 `lib/admin/help/learning-map.ts`다.
 
 학습자에게는 서버의 허용 필드 투영만 제공한다. 적용판이 있으면 단일 지도의 현재 판으로 읽고, 기존 확인·계획은 `map_legacy=1` 경로로 당시 엔진을 유지한다. `/csat/map-plan`은 새 묶음의 설명·연습 자료 계획을 기존 추가 전용 계획 저장소의 `ws.managed-*` 이름공간과 `map-<release UUID>` 기준으로 저장한다. 방문·계획 저장을 성취로 세지 않는다. 새 판 복귀 후에도 이전 계획과 판본이 남고 동일 성공 요청 재시도는 현재판 검증보다 먼저 원래 영수증을 반환한다. 학습자 화면에는 연구 검수 원장·내부 커버리지·관리 출처를 보내지 않는다. 실제 학습 효과는 미검증이다.

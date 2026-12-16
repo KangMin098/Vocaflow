@@ -85,6 +85,8 @@ export interface ReviewExpect {
   role: string
   task: string
   items: Map<string, string>
+  /** Known producer/editor session identities. This detects self-review, not identity forgery. */
+  producer_sessions?: string[]
 }
 
 /**
@@ -118,6 +120,8 @@ export function checkReview(value: unknown, expect: ReviewExpect & { source_id: 
   const r = value as unknown as AiReview
   if (!isObj(r.reviewer) || !['claude', 'codex'].includes(r.reviewer.model) || typeof r.reviewer.session !== 'string' || !r.reviewer.session.trim())
     throw new LocalProductionError('review_reviewer')
+  if (expect.producer_sessions?.some((s) => s.trim().toLowerCase() === r.reviewer.session.trim().toLowerCase()))
+    throw new LocalProductionError('review_self_review')
   const t = r.target
   if (!isObj(t)) throw new LocalProductionError('review_target_shape')
   const err = [
@@ -265,9 +269,11 @@ export function planAdmission(input: AdmissionInput): AdmissionPlan {
     role: b.request.role,
     task: b.request.task,
     items: itemHashes,
+    producer_sessions: [output.author.agent, ...(output.author.sessions ?? [])],
   })
 
   const blockers = [
+    ...(current.limits.includes('synthetic_original_not_database_observation') ? ['synthetic_source_isolated_only'] : []),
     ...(b.synthetic_demand ? ['synthetic_demand_isolated_only'] : []),
     ...(b.limits.includes('synthetic_policy_hash_not_policy_approval') ? ['synthetic_policy_hash'] : []),
   ]

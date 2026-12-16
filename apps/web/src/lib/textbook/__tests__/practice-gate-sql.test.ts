@@ -13,19 +13,25 @@ const fn = sql.slice(sql.indexOf('create or replace function public.textbook_pra
 
 // 2026-12-05 브랜드 포트폴리오 28 시리즈는 아직 낸 권이 없어 이 보류 SQL(DB 승인 대상 생성물)에 없다.
 // SQL 을 다시 생성하면 승인 SHA 가 바뀌므로 별도 DB 결정으로 넘기고, 여기서는 그 SQL 이 덮는
-// Vocaflow 브랜드(기존 세 시리즈)와의 일치를 잠근다.
-const GATED = SERIES_CATALOG.filter((s) => s.brandId === 'vocaflow')
+// 기존 세 시리즈와의 일치를 잠근다. everyen-play도 같은 브랜드지만 이 보류 SQL의 범위는 아니다.
+const PENDING_SQL_SERIES = ['reading', 'vocab', 'syntax']
+const GATED = SERIES_CATALOG.filter((s) => PENDING_SQL_SERIES.includes(s.id))
 
 describe('연습 RPC 발행 결속 보류 SQL(2판)', () => {
   it('권 → V레벨 대응 행 = 카탈로그(생성물 · 손으로 고치지 않음)', () => {
     const want = GATED.flatMap((s) => s.rungs.flatMap((r) => r.vLevels.map((v) => `('${s.id}', ${r.step}, ${v})`))).sort()
-    const got = [...sql.matchAll(/^\('([a-z]+)', (\d+), (\d+)\)/gm)].map((m) => `('${m[1]}', ${m[2]}, ${m[3]})`).sort()
+    const got = [...sql.matchAll(/^\('([a-z-]+)', (\d+), (\d+)\)/gm)].map((m) => `('${m[1]}', ${m[2]}, ${m[3]})`).sort()
     expect(got).toEqual(want)
   })
   it('권 → 유형 대응 행 = 카탈로그', () => {
     const want = GATED.flatMap((s) => s.rungs.flatMap((r) => r.types.map((t) => `${s.id}/${r.step}/${t}`))).sort()
-    const got = [...sql.matchAll(/^\('([a-z]+)', (\d+), '([a-z_]+)'\)/gm)].map((m) => `${m[1]}/${m[2]}/${m[3]}`).sort()
+    const got = [...sql.matchAll(/^\('([a-z-]+)', (\d+), '([a-z_]+)'\)/gm)].map((m) => `${m[1]}/${m[2]}/${m[3]}`).sort()
     expect(got).toEqual(want)
+  })
+  it('a later series in the same brand does not expand the frozen pending SQL scope', () => {
+    expect(GATED.map((s) => s.id).sort()).toEqual([...PENDING_SQL_SERIES].sort())
+    expect(SERIES_CATALOG.some((s) => s.id === 'everyen-play' && s.brandId === 'vocaflow')).toBe(true)
+    expect(sql).not.toMatch(/^\('everyen-play',/m)
   })
   it('새 함수는 (series, step, limit) 만 받는다 — 호출자 V레벨 매개변수 없음(이전 제안의 위조 경로 제거)', () => {
     const sig = sql.match(/function public\.textbook_practice_items_for\(([^)]*)\)/)![1]

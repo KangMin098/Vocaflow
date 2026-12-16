@@ -32772,3 +32772,4 @@ score = recency(0.40) + sourceWeight(0.30) + lengthFit(0.20) + levelBonus(0.10)
 **`/admin/curation/preview/[bookId]` `ChapterWordSetsAdminSection`** Client 전환 — 표 행 `role="button"` + Enter/Space 키보드 + `ChapterWordSetPreviewModal` 신규 (구독 CTA 없는 admin 전용 modal · 단어 전수 fetch + sort_order DESC + 발음 듣기 + 추출 메타 JSONB details).
 
 **결정** — 학습 진행 % 표시 보류. 사용자 0명 단계라 `vocabularies × learning_records` JOIN 비용 vs 정보 가치 비효율 — 구독 카운트만 표시 (Phase 2 사용자 학습 데이터 누적 후 확장 예정).
+- **2026-12-17** 교재 기획의 걸음·단원 수 복원, 1B 교사용 분리 출력·반려 활동만 재시도·기록된 제작 세션 자기 검수 차단, 원문 좌표 보존 검사와 A~D 로컬 비공개 시제품 13활동 경로를 추가했다. DB 등록·발행·납품은 하지 않는다.

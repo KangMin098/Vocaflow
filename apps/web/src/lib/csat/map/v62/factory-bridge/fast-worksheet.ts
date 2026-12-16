@@ -183,12 +183,12 @@ export type FastReviewState =
   | { status: 'review_not_pass'; conclusion: string; model: string; session: string }
   | { status: 'reviewed'; review: CheckedReview; held_axes: string[] }
 
-function judgeReview(review: unknown, target: FastReviewTarget, sourceId: string): FastReviewState {
+function judgeReview(review: unknown, target: FastReviewTarget, sourceId: string, producerSessions: string[]): FastReviewState {
   if (review == null) return { status: 'review_required', reason: 'no_review' }
   if (!isObj(review) || review.schema !== AI_REVIEW_SCHEMA) return { status: 'review_rejected', code: 'review_schema_not_fast', detail: [] }
   let r: CheckedReview
   try {
-    r = checkReview(review, { ...target, items: new Map(target.items.map((i) => [i.item_id, i.item_sha256])), source_id: sourceId })
+    r = checkReview(review, { ...target, items: new Map(target.items.map((i) => [i.item_id, i.item_sha256])), source_id: sourceId, producer_sessions: producerSessions })
   } catch (e) {
     if (e instanceof LocalProductionError) return { status: 'review_rejected', code: e.code, detail: e.detail }
     throw e
@@ -242,7 +242,7 @@ export function evaluateFast(bundleValue: unknown, currentSource: unknown): Fast
     task: b.request.task,
     items: output.items.map((it) => ({ item_id: it.id, item_sha256: itemDigest(it) })),
   }
-  return { packet, base_output: base, output, output_bytes, output_sha256: sha, base_output_sha256: outputSha256(base), diff, edit: bundle.edit, source, target, review: judgeReview(bundle.review, target, b.source.id) }
+  return { packet, base_output: base, output, output_bytes, output_sha256: sha, base_output_sha256: outputSha256(base), diff, edit: bundle.edit, source, target, review: judgeReview(bundle.review, target, b.source.id, [base.author.agent, ...(base.author.sessions ?? []), ...(bundle.edit?.editor.session ? [bundle.edit.editor.session] : [])]) }
 }
 
 // ── 신규 세션 검수 요청 ───────────────────────────────────────────────────

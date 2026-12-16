@@ -19,7 +19,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { renderToString } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
   CSAT_BACKING,
@@ -34,6 +34,10 @@ import {
 
 import { measure } from './density-scan'
 import { OrderWizard } from '../new/OrderWizard'
+
+const savedUrl = vi.hoisted(() => ({ search: null as URLSearchParams | null }))
+vi.mock('next/navigation', () => ({ useSearchParams: () => savedUrl.search }))
+afterEach(() => { savedUrl.search = null })
 
 const ITEMS = 60
 const UNITS = 10
@@ -231,6 +235,16 @@ describe('새 교재 만들기 — 화면', () => {
     expect(html).toContain('Vocaflow Vocab')
     expect(html).not.toContain('render-volume.mjs')
     expect(html).not.toContain('관문')
+  })
+
+  it('saved URL restores the final step and custom unit count on a fresh render', () => {
+    savedUrl.search = new URLSearchParams('series=vocab&band=6&wizard_step=3&units=25')
+    const html = renderToString(<OrderWizard {...view} />)
+    expect(html).toContain('render-volume.mjs')
+    expect(html).toContain('--units 25')
+    expect(renderToString(<OrderWizard {...view} />)).toContain('--units 25')
+    savedUrl.search = new URLSearchParams('series=missing&band=6&wizard_step=3&units=25')
+    expect(renderToString(<OrderWizard {...view} />)).not.toContain('render-volume.mjs')
   })
 
   it('한 걸음만 편다 — 첫 화면 밀집도가 공정 화면 예산 안에 든다', () => {

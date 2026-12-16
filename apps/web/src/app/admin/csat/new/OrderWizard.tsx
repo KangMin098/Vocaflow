@@ -36,6 +36,7 @@ import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { StepHeader } from '@/components/admin/factory/StepHeader'
 import { stepByKey } from '@/lib/csat/factory-plain'
 import { groupByBrand, levelColumns } from '@/lib/csat/series-model'
+import { restoreOrderProgress } from '@/lib/csat/order-progress'
 import { levelAudienceLabel } from '@vocaflow/library-pipeline/textbook-level-scale'
 import {
   claudeAsk,
@@ -206,10 +207,27 @@ export function OrderWizard({
     updateAdminUrl(url)
     setPick(v.seriesId + '|' + v.step)
   }
-  const [at, setAt] = useState(0)
+  const progress = restoreOrderProgress(search, { min: unitsRange.min, max: unitsRange.max, defaultUnits: unitsPerBook })
+  const [at, setAtState] = useState(selectedVolume ? progress.at : 0)
   // ③ 규격의 단원 수 — 기본은 시중 실측 중앙값. 2026-09-24 전에는 이 값을 고를 수 없어서
   //   「왜 고정인가」가 됐다(조판기 `--units` 는 처음부터 받았다). 문제 수는 따라 바뀐다.
-  const [units, setUnits] = useState(unitsPerBook)
+  const [units, setUnitsState] = useState(progress.units)
+  useEffect(() => {
+    setAtState(selectedVolume ? progress.at : 0)
+    setUnitsState(progress.units)
+  }, [progress.at, progress.units, selectedVolume])
+  function setAt(next: number) {
+    const url = new URL(window.location.href)
+    url.searchParams.set('wizard_step', String(next))
+    updateAdminUrl(url)
+    setAtState(next)
+  }
+  function setUnits(next: number) {
+    const url = new URL(window.location.href)
+    url.searchParams.set('units', String(next))
+    updateAdminUrl(url)
+    setUnitsState(next)
+  }
   const itemsNeeded = units * itemsPerUnit
 
   const chosen = volumes.find((v) => `${v.seriesId}|${v.step}` === pick) ?? null

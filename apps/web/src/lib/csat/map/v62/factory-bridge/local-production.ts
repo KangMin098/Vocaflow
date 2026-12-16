@@ -151,7 +151,7 @@ export function sourceBindingFacts(row: Record<string, unknown>) {
 
 /** 원천 결속 — 본문 · 상태 · 권리 · 게이트 · 분석 값에 묶인 digest. 원문 literal `\n` 은 원본 hash 를 유지하고 정규화 hash 를 따로 둔다 */
 export function checkSource(snapshot: unknown) {
-  if (!isObj(snapshot) || snapshot.snapshot_kind !== 'read_only_database_export' || !isObj(snapshot.row) || !str(snapshot.current_time))
+  if (!isObj(snapshot) || !['read_only_database_export', 'synthetic_original'].includes(String(snapshot.snapshot_kind)) || !isObj(snapshot.row) || !str(snapshot.current_time))
     throw new LocalProductionError('source_snapshot_shape')
   const row = snapshot.row
   if (!str(row.id) || !str(row.content, 20) || !str(row.title)) throw new LocalProductionError('source_row_shape')
@@ -175,6 +175,7 @@ export function checkSource(snapshot: unknown) {
     observed_at: snapshot.current_time as string,
     eligibility: { status: eligibility.status, grade: eligibility.grade, reasons: [...eligibility.reasons], warnings: [...eligibility.warnings], spec_version: eligibility.specVersion, source_quality: eligibility.sourceQuality },
     limits: [
+      ...(snapshot.snapshot_kind === 'synthetic_original' ? ['synthetic_original_not_database_observation'] : []),
       'source_metadata_is_observation_not_rights_grant',
       'no_import_time_live_requery',
       ...(snapshot.limitation ? [`snapshot:${String(snapshot.limitation)}`] : []),
@@ -270,6 +271,8 @@ export function buildPacket(input: { prepared: PreparedDraftInput; snapshot: unk
   if (!isObj(input.prepared) || typeof input.prepared.synthetic_demand !== 'boolean') throw new LocalProductionError('prepared_wrapper')
   const prepared = checkPrepared(input.prepared.prepared)
   const source = checkSource(input.snapshot)
+  if (source.limits.includes('synthetic_original_not_database_observation') && !input.prepared.synthetic_demand)
+    throw new LocalProductionError('synthetic_source_requires_synthetic_demand')
   const request = checkRequest(input.request, prepared)
   const req = factoryRequestFor(prepared)
   const limits = [
@@ -327,7 +330,7 @@ export interface ProductionOutput {
   role: string
   task: string
   quantity: number
-  author: { agent: string; model: string; method: string }
+  author: { agent: string; model: string; method: string; sessions?: string[] }
   items: AuthoredItem[]
 }
 
@@ -350,6 +353,7 @@ export function validateOutput(packet: ProductionPacket, output: unknown): strin
   if (o.task !== b.request.task) e.push('task_mismatch')
   if (o.quantity !== b.request.quantity) e.push('quantity_mismatch')
   if (!isObj(o.author) || !str(o.author.agent) || !str(o.author.model) || !str(o.author.method)) e.push('author_missing')
+  if (isObj(o.author) && o.author.sessions !== undefined && (!Array.isArray(o.author.sessions) || !o.author.sessions.length || o.author.sessions.some((s) => !str(s)) || new Set(o.author.sessions).size !== o.author.sessions.length)) e.push('author_sessions_invalid')
   if (!Array.isArray(o.items)) return [...e, 'items_shape']
   if (o.items.length !== b.request.quantity) e.push('item_count_mismatch')
   const ids = new Set<string>()

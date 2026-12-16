@@ -150,6 +150,11 @@ export const CSAT_HELP: HelpRegistry = {
       ],
       steps: [
         {
+          title: '중단한 기획 이어가기',
+          detail: '선택한 시리즈·권, 현재 걸음, 단원 수는 주소에 보존돼요. 같은 주소를 다시 열면 기획을 이어가요. 주소는 주문 저장이나 발주 영수증이 아니며, 현재 재고와 관문은 다시 확인해야 해요.',
+          done: '새로고침 후 선택한 권·걸음·단원 수가 유지돼요.',
+        },
+        {
           title: '① 무엇을',
           detail:
             '구간(미취학 · 초등 · 중등 · 고등 · 수능 · 전 학령) → 브랜드 → 시리즈 순으로 찾아 권 칸을 고른다(2026-12-05 · 31 시리즈). 칸에는 권 번호와 수준(V 단 · 실제 대상 · 선행 대상 — 「V3 · 초4~5 · 선행 초1~2」)이 있다. ⚠️ 권 번호는 시리즈 안 번호라 시리즈끼리 같은 번호가 같은 수준이 아니다 — 수준은 V 단으로 읽는다. 칸의 수는 그 권이 쓰는 유형들의 **재고 합**이지 전체 재고가 아니다.',
@@ -216,7 +221,7 @@ export const CSAT_HELP: HelpRegistry = {
         { title: '묶음 만들기', detail: 'CLI `fast-worksheet.mts bundle --packet --output --source-snapshot [--edit] [--review] --out <새 파일>`. 기존 파일이 있으면 덮어쓰지 않고 거절한다.' },
         { title: '묶음 열기', detail: '「묶음 열기」로 파일을 고르면 서버가 원천 현재 행을 다시 읽어 판정한다(쓰기 없음).' },
         { title: '편집', detail: '↑↓로 순서, 발문 · 선지 칸에서 글자를 고친다(칸을 떠나면 다시 판정). 정답 번호 · 근거 · 해설 · 원문 · 수량은 고칠 수 없다.' },
-        { title: '검수 요청 내려받기', detail: '검수 전에는 edited-output.json · review-request.json 만 나온다. 요청을 **새 Claude/Codex 세션**에 넣어 vf.dcp-ai-review/1 JSON 을 받는다.' },
+        { title: '검수 요청 내려받기', detail: '검수 전에는 edited-output.json · review-request.json 만 나온다. 요청을 제작·재작성·편집에 참여하지 않은 **새 Claude/Codex 세션**에 넣어 vf.dcp-ai-review/1 JSON 을 받는다. 출력 author.agent에는 실제 제작 세션 ID를 기록한다. 기록된 제작 세션과 같으면 거절하며, 세션 문자열은 UID 인증이나 이름 위조 검증을 대신하지 않는다.' },
         { title: '검수 결과 가져오기', detail: '가져온 검수가 지금 출력 sha256 · 문항 hash 에 묶여 있고 결론이 pass 면 미리보기와 내려받기가 열린다.', done: '학생용 · 교사용 미리보기가 보이면 끝' },
         { title: '내려받기', detail: 'student.html · teacher.html · edited-output.json · review-request.json · review-binding.json · manifest.json.' },
       ],
@@ -360,6 +365,10 @@ export const CSAT_HELP: HelpRegistry = {
         },
       ],
       steps: [
+        {
+          title: '새 기획 또는 기존 제작 팩으로 시작해요',
+          detail: '「교재 만들기」는 브랜드·시리즈·권 기획으로, 「제작 팩 이어하기」는 로컬 1B 묶음 가져오기로 가요. 파일을 고르기 전에는 실행·복원 완료가 아니에요. 「내용 검수」는 기존 검수 화면이며, 독립 검수와 권리·출시 승인을 대신하지 않아요.',
+        },
         {
           title: '맨 위 카드부터 읽어요',
           detail:

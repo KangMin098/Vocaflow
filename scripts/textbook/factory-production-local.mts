@@ -37,6 +37,8 @@ import {
   type ProductionOutput,
 } from '../../apps/web/src/lib/csat/map/v62/factory-bridge/local-production'
 import { planAdmission } from '../../apps/web/src/lib/csat/map/v62/factory-bridge/dcp-admission'
+import { evaluateFast, FAST_BUNDLE_SCHEMA, renderTeacher } from '../../apps/web/src/lib/csat/map/v62/factory-bridge/fast-worksheet'
+import { buildLocalRetry, mergeLocalRetry } from '../../apps/web/src/lib/csat/map/v62/factory-bridge/local-retry'
 
 function args(argv: string[]) {
   const [command, ...rest] = argv
@@ -50,7 +52,7 @@ function args(argv: string[]) {
   return { command, opts }
 }
 function usage(msg: string): never {
-  console.error(`${msg}\nusage: factory-production-local.mts prepare-synthetic|export|import|admission-plan --flag value ...`)
+  console.error(`${msg}\nusage: factory-production-local.mts prepare-synthetic|export|import|admission-plan|retry-export|retry-import --flag value ...`)
   process.exit(2)
 }
 const need = (opts: Record<string, string>, ...keys: string[]) => {
@@ -129,9 +131,11 @@ function importCmd(opts: Record<string, string>, argv: string[]) {
 
   const enc = new TextEncoder()
   const sheet = enc.encode(renderSheet(packet, o))
+  const sourceSnapshot = readJson(resolve(opts.source!))
+  const teacher = enc.encode(renderTeacher(evaluateFast({ schema: FAST_BUNDLE_SCHEMA, packet, base_output: o, source_snapshot: sourceSnapshot, edit: null, review: null }, sourceSnapshot)))
   const materials = enc.encode(pretty(buildMaterials(packet, o)))
   const execution = { runId, startedAt, command: ['factory-production-local.mts', ...argv], node: process.version }
-  const record = buildManifestRecord(packet, o, [{ name: 'sheet.html', bytes: sheet }, { name: 'materials.json', bytes: materials }], execution)
+  const record = buildManifestRecord(packet, o, [{ name: 'sheet.html', bytes: sheet }, { name: 'teacher.html', bytes: teacher }, { name: 'materials.json', bytes: materials }], execution)
   const manifestBytes = enc.encode(pretty(record))
 
   // 새 경로에만 — 디렉터리가 있으면 EEXIST 로 거절된다(덮어쓰지 않는다)
@@ -143,7 +147,7 @@ function importCmd(opts: Record<string, string>, argv: string[]) {
   }
   const files = newFileSet()
   try {
-    for (const [name, bytes] of [['sheet.html', sheet], ['materials.json', materials], ['manifest.json', manifestBytes]] as const) {
+    for (const [name, bytes] of [['sheet.html', sheet], ['teacher.html', teacher], ['materials.json', materials], ['manifest.json', manifestBytes]] as const) {
       const p = join(outDir, name)
       files.write(p, bytes)
       if (sha256Hex(readFileSync(p)) !== sha256Hex(bytes)) throw new Error(`readback_mismatch:${name}`)
@@ -184,6 +188,29 @@ function importCmd(opts: Record<string, string>, argv: string[]) {
   }
 }
 
+// Semantic rejection retry: failed-ids.json is an array of IDs. All successful items stay unchanged.
+// retry-export --packet <file> --output <base> --failed-ids <file> --out <new-file>
+// retry-import --packet <file> --output <base> --retry <request> --replacement <reply> --out <new-file>
+// reply = { retry_hash, items: [replacement items with the same rejected IDs], author: {agent: session ID, model, method} }. A fresh review is mandatory.
+function retryCmd(opts: Record<string, string>, command: string) {
+  const [packetPath, basePath, out] = need(opts, 'packet', 'output', 'out')
+  const packet = checkPacketIntegrity(readJson(packetPath))
+  const base = readJson(basePath) as ProductionOutput
+  let result: unknown
+  if (command === 'retry-export') {
+    const [ids] = need(opts, 'failed-ids')
+    const failed = readJson(ids)
+    if (!Array.isArray(failed) || failed.some((id) => typeof id !== 'string')) throw new LocalProductionError('retry_ids_invalid')
+    result = buildLocalRetry(packet, base, failed)
+  } else {
+    const [request, replacement] = need(opts, 'retry', 'replacement')
+    result = mergeLocalRetry(packet, base, readJson(request) as ReturnType<typeof buildLocalRetry>, readJson(replacement) as Parameters<typeof mergeLocalRetry>[3])
+  }
+  mkdirSync(dirname(out), { recursive: true })
+  writeNewFile(out, pretty(result))
+  console.log(`OK ${command} ${out} (local only; no admission or review inherited)`)
+}
+
 /**
  * 1C 등록 계획(읽기 · 파일만, DB 쓰기 없음). 원천은 --current-source(지금 DB 에서 읽은 행 snapshot)로 다시 판정한다.
  * 계획은 등록 · 자격 · 출시 · 납품이 아니다. 실제 등록은 관리자 세션 서비스(dcp-supply.admitCandidates)와 승인된 SQL 적용 뒤에만.
@@ -212,6 +239,7 @@ try {
   else if (command === 'export') exportCmd(opts)
   else if (command === 'import') importCmd(opts, argv)
   else if (command === 'admission-plan') admissionPlanCmd(opts)
+  else if (command === 'retry-export' || command === 'retry-import') retryCmd(opts, command)
   else usage(`unknown command: ${command ?? ''}`)
 } catch (error) {
   rejected(error)
