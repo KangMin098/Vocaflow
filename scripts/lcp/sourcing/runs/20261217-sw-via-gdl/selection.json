@@ -1,0 +1,138 @@
+{
+  "picks": [
+    {
+      "key": "thato s birthday surprise|",
+      "why": "[StoryWeaver 24770-thato-s-birthday-surprise queued(API 429)의 원 출판사 Book Dash 판] 같은 작품(GDL 에도 재게시) · SW 24770-thato-s-birthday-surprise 저자 Corinne  Lamoral-Rosmarin, Jodi  Houareau · Book Dash 판 저자 Corinne Lamoral Rosmarin · 라이선스 CC BY 4.0",
+      "rights_basis": {
+        "author": "Corinne Lamoral Rosmarin",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/thatos-birthday-surprise/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "StoryWeaver 판 https://storyweaver.org.in/stories/24770-thato-s-birthday-surprise — 표기는 Book Dash 판 attribution 을 따른다"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "storyweaver:An Umbrella for Druvi",
+      "title": "An Umbrella for Druvi",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:More or Less? Need to Guess!",
+      "title": "More or Less? Need to Guess!",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Nani's Walk to the Park",
+      "title": "Nani's Walk to the Park",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:One, Three, Five, HELP!",
+      "title": "One, Three, Five, HELP!",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Paint Day, Plant Day",
+      "title": "Paint Day, Plant Day",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Picnic on Grass",
+      "title": "Picnic on Grass",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Piku's Little World",
+      "title": "Piku's Little World",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Rainbow Girls",
+      "title": "Rainbow Girls",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Savio Finds the Right Angle",
+      "title": "Savio Finds the Right Angle",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Teaching Pa",
+      "title": "Teaching Pa",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:The Novel Coronavirus: We Can Stay Safe",
+      "title": "The Novel Coronavirus: We Can Stay Safe",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:The Pig With The Runaway Tail",
+      "title": "The Pig With The Runaway Tail",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:The Power of One",
+      "title": "The Power of One",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:The Time-Travelling River",
+      "title": "The Time-Travelling River",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:The Very Wiggly Tooth",
+      "title": "The Very Wiggly Tooth",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:The Will",
+      "title": "The Will",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:This is How You Count Eggs",
+      "title": "This is How You Count Eggs",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Tiger, Tiger, Where Are You?",
+      "title": "Tiger, Tiger, Where Are You?",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Whale in the Sky",
+      "title": "Whale in the Sky",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:What Would You Like to Drink?",
+      "title": "What Would You Like to Drink?",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:When We Are Home",
+      "title": "When We Are Home",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:Why Don't Birds Comb Their Hair?",
+      "title": "Why Don't Birds Comb Their Hair?",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    },
+    {
+      "key": "storyweaver:With You, Ma",
+      "title": "With You, Ma",
+      "reason": "제외 — GDL 영어 목록(1,313권)·library_seed_catalog 전 소스에 같은 제목 판 없음 · StoryWeaver 는 API 429 로 보류(재시도 안 함)"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "StoryWeaver queued 24권 중 지원 CC BY 미러에 같은 저자로 있는 판만 골랐다 — 적합도 순위가 아니다."
+}

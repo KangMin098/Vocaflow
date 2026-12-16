@@ -1,0 +1,21 @@
+{
+  "committed_at": "2026-12-16T21:20:10.560Z",
+  "seed": [
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 1,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "thato s birthday surprise|",
+      "title": "Thato’s Birthday Surprise",
+      "source": "book_dash",
+      "source_id": "thatos-birthday-surprise",
+      "book_id": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+      "state": "신규"
+    }
+  ]
+}
