@@ -1,0 +1,284 @@
+{
+ "note": "Play 500 stage 4 정보·STEM 보강 후보 — 2026-12-17 적재 20권(ready). 두 AI 판정(Claude 서브에이전트·Codex CLI, ai_review). play_slate_p500 은 바꾸지 않았다. 선정은 조정자 몫.",
+ "stage4_info": [
+  {
+   "id": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "source": "gdl",
+   "stage": 4,
+   "words": 1720,
+   "verdict": "kids",
+   "type": "info",
+   "stem": true,
+   "stem_loop": "compare_explain",
+   "shelf": "과학·자연"
+  },
+  {
+   "id": "475d9b8c-d563-4cca-a37f-599f51363613",
+   "title": "Why do we need bees?",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 515,
+   "verdict": "kids",
+   "type": "info",
+   "stem": true,
+   "stem_loop": "why",
+   "shelf": "과학·자연"
+  },
+  {
+   "id": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+   "title": "Sentence Street",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 417,
+   "verdict": "kids",
+   "type": "info",
+   "stem": false,
+   "stem_loop": null,
+   "shelf": "생활"
+  },
+  {
+   "id": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "title": "The Fascinating Fibonaccis",
+   "source": "lets_read",
+   "stage": 4,
+   "words": 1152,
+   "verdict": "kids",
+   "type": "info",
+   "stem": true,
+   "stem_loop": "investigate",
+   "shelf": "과학·자연"
+  },
+  {
+   "id": "9345746f-d83d-4463-93f5-b1de1c5b8e60",
+   "title": "Drones in our Modern World",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 643,
+   "verdict": "disagree",
+   "type": "info",
+   "stem": true,
+   "stem_loop": "compare_explain",
+   "shelf": "과학·자연"
+  },
+  {
+   "id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+   "title": "Ann interviews AI",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 667,
+   "verdict": "kids",
+   "type": "info",
+   "stem": true,
+   "stem_loop": "compare_explain",
+   "shelf": "과학·자연"
+  },
+  {
+   "id": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
+   "title": "Polygon family",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 757,
+   "verdict": "kids",
+   "type": "info",
+   "stem": true,
+   "stem_loop": "compare_explain",
+   "shelf": "과학·자연"
+  },
+  {
+   "id": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+   "title": "Let\\'s fly!",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 337,
+   "verdict": "kids",
+   "type": "info",
+   "stem": true,
+   "stem_loop": "why",
+   "shelf": "과학·자연"
+  },
+  {
+   "id": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
+   "title": "Reitumetse teaches her mother about AI",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 338,
+   "verdict": "kids",
+   "type": "info",
+   "stem": "disagree(false/true)",
+   "stem_loop": [
+    null,
+    "compare_explain"
+   ],
+   "shelf": "생활"
+  }
+ ],
+ "stage4_type_disagree": [],
+ "stage4_story_stem": [
+  {
+   "id": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+   "title": "Waiting for baby",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 652,
+   "verdict": "kids",
+   "type": "story",
+   "stem": true,
+   "stem_loop": "investigate",
+   "shelf": "생활"
+  },
+  {
+   "id": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+   "title": "Mr Mkhize\\'s quarters",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 679,
+   "verdict": "kids",
+   "type": "story",
+   "stem": true,
+   "stem_loop": [
+    "why",
+    "compare_explain"
+   ],
+   "shelf": "생활"
+  },
+  {
+   "id": "df514a71-9a30-4d25-be06-91000b96c385",
+   "title": "Abike\\'s day",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 583,
+   "verdict": "kids",
+   "type": "story",
+   "stem": true,
+   "stem_loop": "investigate",
+   "shelf": "생활"
+  }
+ ],
+ "stage4_story_other": [
+  {
+   "id": "3819a121-ff22-47af-a52a-60585a61b52f",
+   "title": "Our environment, our responsibility!",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 339,
+   "verdict": "kids",
+   "type": "story",
+   "stem": "disagree(false/true)",
+   "stem_loop": [
+    null,
+    "why"
+   ],
+   "shelf": "과학·자연"
+  },
+  {
+   "id": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+   "title": "Skillful musicians",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 487,
+   "verdict": "kids",
+   "type": "story",
+   "stem": "disagree(false/true)",
+   "stem_loop": [
+    null,
+    "compare_explain"
+   ],
+   "shelf": "이야기"
+  },
+  {
+   "id": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+   "title": "Little mouse with fur",
+   "source": "african_storybook",
+   "stage": 4,
+   "words": 480,
+   "verdict": "kids",
+   "type": "story",
+   "stem": "disagree(false/true)",
+   "stem_loop": [
+    null,
+    "compare_explain"
+   ],
+   "shelf": "이야기"
+  },
+  {
+   "id": "9dda6f2a-ae40-4136-9aae-823e056b3df7",
+   "title": "The Cat in the Ghat!",
+   "source": "lets_read",
+   "stage": 4,
+   "words": 1214,
+   "verdict": "kids",
+   "type": "story",
+   "stem": "disagree(false/true)",
+   "stem_loop": [
+    null,
+    "investigate"
+   ],
+   "shelf": "과학·자연"
+  },
+  {
+   "id": "ec67e1c7-3f8a-4a15-b9c4-1911846b25ba",
+   "title": "Together We’re Strong",
+   "source": "book_dash",
+   "stage": 4,
+   "words": 1659,
+   "verdict": "kids",
+   "type": "story",
+   "stem": false,
+   "stem_loop": null,
+   "shelf": "세계·사람"
+  }
+ ],
+ "not_stage4": [
+  {
+   "id": "14864840-f6f9-4b15-9e8e-f139c4354967",
+   "title": "Singing the Truth",
+   "source": "book_dash",
+   "stage": 3,
+   "words": 469,
+   "verdict": "kids",
+   "type": "story",
+   "stem": false,
+   "stem_loop": null,
+   "shelf": "세계·사람"
+  },
+  {
+   "id": "94b26c7e-7435-4632-a0ab-aa8284525545",
+   "title": "Miss Helen’s Magical World",
+   "source": "book_dash",
+   "stage": 3,
+   "words": 701,
+   "verdict": "kids",
+   "type": "story",
+   "stem": "disagree(false/true)",
+   "stem_loop": [
+    null,
+    "why"
+   ],
+   "shelf": "세계·사람"
+  },
+  {
+   "id": "df9fd7ef-7540-4466-a47f-81b4e333d948",
+   "title": "What’s happened to our water?",
+   "source": "book_dash",
+   "stage": 2,
+   "words": 199,
+   "verdict": "kids",
+   "type": "story",
+   "stem": true,
+   "stem_loop": [
+    "why",
+    "investigate"
+   ],
+   "shelf": "과학·자연"
+  }
+ ],
+ "excluded": [
+  {
+   "title": "The Dollhouse",
+   "source": "gdl",
+   "book_id": "0a76089c-ccb2-4e84-b7dc-939a2b7b06d5",
+   "reason": "책 안 NC·ND 표기 — ingest 거부, queued 유지"
+  }
+ ]
+}
