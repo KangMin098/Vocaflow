@@ -1,4 +1,6 @@
 # Routes Map
+
+교재 로컬 샘플(2026-12-17): `POST /api/admin/csat/local-sample`은 활성 admin/curator·같은 Origin·JSON 600KB 이하에서 `preview`(교재 한 권의 유형/근거 검사·학생용/교사용 HTML·정답 없는 연습 데이터)와 `feedback`(정확한 교재 SHA-256·활동 ID·응답에 대한 해당 문항 해설)을 제공한다. 관리자 전용 로컬 비교 연습이며 DB 쓰기·권리/검수 승인·앱 공급·숙달 반영은 없다. `/admin/csat/new/fast`에서 열고 내려받는다. 기존 FAST API의 `local_preview`는 명시적인 합성 원저작 묶음의 화면 미리보기만 허용하며(`local_export`는 거절) 일반 원천 조회 경로를 대체하지 않는다.
 Play 화면 갤러리(2026-12-13): `/admin/play/gallery`는 실제 Play 컴포넌트(동료 11명 1~5단계·진화 연출·핍 포즈·성장 나무·집·정원·시장·박물관·탐험·계절 이벤트·상점/보상/돌봄·아이템 전체·모션(@keyframes) 목록·글자 섬 낱말 그림)를 성장 예시 5단계(`lib/play-content/gallery-presets.ts`, 고정 값)로 그려 패드 세로/가로 틀에서 검토한다. 활성 admin/curator 전용이며 API·DB·학습 기록 쓰기가 없다. 기기 저장은 `gallery-preview-<예시>` 이름으로만 쓰고 화면의 「기기 저장 비우기」로 지운다.
 
 

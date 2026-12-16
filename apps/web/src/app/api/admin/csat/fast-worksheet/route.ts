@@ -28,22 +28,32 @@ export async function POST(req: NextRequest) {
     return json({ error: '묶음 JSON 을 읽지 못했습니다.' }, 400)
   }
   // 닫힌 본문 — { action, bundle } 만. 사용자 · 원천 행 · 검수 결론을 따로 받지 않는다
-  if (!isObj(parsed) || Object.keys(parsed).sort().join() !== 'action,bundle' || (parsed.action !== 'preview' && parsed.action !== 'export') || !isObj(parsed.bundle))
+  if (!isObj(parsed) || Object.keys(parsed).sort().join() !== 'action,bundle' || !['preview', 'export', 'local_preview', 'local_export'].includes(String(parsed.action)) || !isObj(parsed.bundle))
     return json({ error: '요청은 { action: preview|export, bundle } 모양이어야 합니다.' }, 400)
   const bundle = parsed.bundle
   const packet = isObj(bundle.packet) && isObj(bundle.packet.body) && isObj(bundle.packet.body.source) ? bundle.packet.body.source : null
   if (!packet || typeof packet.id !== 'string') return json({ status: 'rejected', code: 'bundle_shape' }, 409)
 
   let current: unknown
-  try {
-    current = await currentSourceReader(createAdminClient(), new Date())(packet.id)
-  } catch {
-    return json({ status: 'source_unavailable', error: '원천 현재 행을 읽지 못했습니다. 같은 묶음으로 다시 시도해 주세요(쓰기는 없었습니다).' }, 503)
+  const local = parsed.action === 'local_preview' || parsed.action === 'local_export'
+  if (local) {
+    if (parsed.action === 'local_export') return json({ status: 'rejected', code: 'local_preview_only', local_private_only: true, writes: 'not_performed' }, 409)
+    const snapshot = bundle.source_snapshot
+    const packetBody = isObj(bundle.packet) ? bundle.packet.body : null
+    if (!isObj(snapshot) || snapshot.snapshot_kind !== 'synthetic_original' || !isObj(packetBody) || packetBody.synthetic_demand !== true)
+      return json({ status: 'rejected', code: 'local_requires_synthetic_original' }, 409)
+    current = snapshot
+  } else {
+    try {
+      current = await currentSourceReader(createAdminClient(), new Date())(packet.id)
+    } catch {
+      return json({ status: 'source_unavailable', error: '원천 현재 행을 읽지 못했습니다. 같은 묶음으로 다시 시도해 주세요(쓰기는 없었습니다).' }, 503)
+    }
+    if (current == null) return json({ status: 'rejected', code: 'source_current_missing' }, 409)
   }
-  if (current == null) return json({ status: 'rejected', code: 'source_current_missing' }, 409)
   try {
     const state = evaluateFast(bundle, current)
-    if (parsed.action === 'preview') return json({ status: 'ok', view: fastView(state), writes: 'not_performed' })
+    if (parsed.action === 'preview' || parsed.action === 'local_preview') return json({ status: 'ok', view: fastView(state), writes: 'not_performed', local_private_only: local })
     return json({ status: 'ok', files: fastFiles(state, null), review: state.review.status, writes: 'not_performed' })
   } catch (e) {
     if (e instanceof LocalProductionError) return json({ status: 'rejected', code: e.code, detail: e.detail }, 409)

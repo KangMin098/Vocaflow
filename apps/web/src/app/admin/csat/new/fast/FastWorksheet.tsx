@@ -3,10 +3,12 @@
 // FAST 빠른 학습지 — 묶음 하나를 열어 순서 · 발문 · 선지를 고치고, 새 바이트의 신규 검수를 가져와 문제지 · 해설지를 내려받는다.
 // 판정은 전부 서버(/api/admin/csat/fast-worksheet)가 한다. 이 화면은 Node crypto · Gold helper 를 import 하지 않는다.
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import type { FastView } from '@/lib/csat/map/v62/factory-bridge/fast-worksheet'
+
+import { LocalSamplePreview } from './LocalSamplePreview'
 
 type Bundle = Record<string, unknown> & { edit: Edit | null; review: unknown }
 interface Edit {
@@ -38,9 +40,12 @@ function download(name: string, content: string, type = 'application/json') {
 const readFile = (f: File) => f.text().then((t) => JSON.parse(t) as unknown)
 
 export function FastWorksheet() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
   const [bundle, setBundle] = useState<Bundle | null>(null)
   const [reply, setReply] = useState<Reply | null>(null)
   const [busy, setBusy] = useState(false)
+  const [localOnly, setLocalOnly] = useState(false)
   const [netError, setNetError] = useState<string | null>(null)
   const view = reply?.status === 'ok' ? reply.view ?? null : null
   const [lastView, setLastView] = useState<FastView | null>(null)
@@ -50,7 +55,7 @@ export function FastWorksheet() {
     setBusy(true)
     setNetError(null)
     try {
-      const res = await fetch('/api/admin/csat/fast-worksheet', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, bundle: b }) })
+      const res = await fetch('/api/admin/csat/fast-worksheet', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: localOnly ? `local_${action}` : action, bundle: b }) })
       const r = (await res.json()) as Reply
       setReply(r)
       if (r.view) setLastView(r.view)
@@ -121,14 +126,18 @@ export function FastWorksheet() {
         <AdminScreenHelp screen="csat-fast" />
       </header>
 
+      <LocalSamplePreview />
+
       <section className={`${box} flex flex-wrap items-center gap-2`} aria-label="묶음">
+        <label className="flex min-h-[44px] items-center gap-2 font-body text-[13px]"><input type="checkbox" checked={localOnly} disabled={!ready || busy || !!bundle} onChange={(e) => setLocalOnly(e.target.checked)} />합성 원저작 로컬 묶음(DB 원천 판정 없음)</label>
         <label className={`${btn} inline-flex cursor-pointer items-center`}>
           묶음 열기
-          <input type="file" accept="application/json" className="sr-only" onChange={(e) => void open(e.target.files?.[0])} />
+          <input type="file" accept="application/json" className="sr-only" disabled={!ready} onChange={(e) => void open(e.target.files?.[0])} />
         </label>
         <button type="button" className={btn} disabled={!bundle} onClick={() => bundle && download('fast-bundle.json', `${JSON.stringify(bundle, null, 2)}\n`)}>
           묶음 저장
         </button>
+        <button type="button" className={btn} disabled={!bundle || busy} onClick={() => { setBundle(null); setLastView(null); setReply(null); setNetError(null) }}>묶음 닫기</button>
         <button type="button" className={btn} disabled={!bundle || busy} onClick={() => bundle && void call('preview', bundle)}>
           다시 판정
         </button>
@@ -213,9 +222,10 @@ export function FastWorksheet() {
               편집 {shown.diff.fields.length}곳 · 순서 {shown.diff.reordered ? '바뀜' : '그대로'} · 출력 sha256 {shown.output_sha256.slice(0, 16)}… (편집 전 {shown.base_output_sha256.slice(0, 16)}…). 편집하면 이전 검수는 상속되지 않아요.
             </p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={btn} disabled={busy} onClick={() => void exportFiles()}>
-                {shown.review.status === 'reviewed' ? '문제지 · 해설지 · manifest 내려받기' : '검수 요청 내려받기(새 세션용)'}
+              <button type="button" className={btn} disabled={busy || localOnly} onClick={() => void exportFiles()}>
+                {localOnly ? '합성 묶음 내보내기 미지원' : shown.review.status === 'reviewed' ? '문제지 · 해설지 · manifest 내려받기' : '검수 요청 내려받기(새 세션용)'}
               </button>
+              {localOnly ? <p className="font-body text-[13px] text-[var(--t2)]">합성 묶음은 화면 미리보기 전용입니다. 파일 내보내기는 로컬 CLI를 사용하세요(DB 현재 원천 검증 없음).</p> : null}
               <label className={`${btn} inline-flex cursor-pointer items-center`}>
                 검수 결과 가져오기
                 <input type="file" accept="application/json" className="sr-only" onChange={(e) => void importReview(e.target.files?.[0])} />

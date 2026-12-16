@@ -31,6 +31,25 @@ beforeEach(() => {
 })
 
 describe('fast-worksheet route', () => {
+  it('explicit local action requires synthetic provenance and never queries DB or changes real-source behavior', async () => {
+    const real = await bundle()
+    expect((await POST(post({ action: 'local_preview', bundle: real }))).status).toBe(409)
+    expect(mocks.read).not.toHaveBeenCalled()
+    const source = { ...snapshot(), snapshot_kind: 'synthetic_original' }
+    const packet = await packetOf(true, source as never)
+    const local = { ...real, packet, base_output: outputOf(packet), source_snapshot: source }
+    const ok = await POST(post({ action: 'local_preview', bundle: local }))
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toMatchObject({ local_private_only: true, writes: 'not_performed' })
+    expect(mocks.read).not.toHaveBeenCalled()
+    const exported = await POST(post({ action: 'local_export', bundle: local }))
+    expect(exported.status).toBe(409)
+    expect(await exported.json()).toMatchObject({ code: 'local_preview_only', local_private_only: true })
+    expect(mocks.read).not.toHaveBeenCalled()
+    mocks.read.mockResolvedValueOnce(null)
+    expect((await POST(post({ action: 'preview', bundle: local }))).status).toBe(409)
+    expect(mocks.read).toHaveBeenCalledOnce()
+  })
   it('guard 응답을 그대로 돌려주고 원천을 읽지 않는다', async () => {
     mocks.guard.mockResolvedValue(NextResponse.json({}, { status: 401 }))
     expect((await POST(post({ action: 'preview', bundle: await bundle() }))).status).toBe(401)
