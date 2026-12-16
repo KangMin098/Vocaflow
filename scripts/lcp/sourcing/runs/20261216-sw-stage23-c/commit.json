@@ -1,0 +1,85 @@
+{
+  "committed_at": "2026-12-16T14:32:32.694Z",
+  "seed": [
+    {
+      "source": "storyweaver",
+      "inserted": 0,
+      "skipped": 9,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "time travelling river|shetty",
+      "title": "The Time-Travelling River",
+      "source": "storyweaver",
+      "source_id": "119223-the-time-travelling-river",
+      "book_id": "530d524a-f26b-4a7f-b87d-4013b18a2d0c",
+      "state": "신규"
+    },
+    {
+      "key": "umbrella for druvi|minwalla",
+      "title": "An Umbrella for Druvi",
+      "source": "storyweaver",
+      "source_id": "27388-an-umbrella-for-druvi",
+      "book_id": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+      "state": "신규"
+    },
+    {
+      "key": "very wiggly tooth|gurung",
+      "title": "The Very Wiggly Tooth",
+      "source": "storyweaver",
+      "source_id": "26702-the-very-wiggly-tooth",
+      "book_id": "691ed90c-7435-4d5c-bb06-af0e515c459d",
+      "state": "신규"
+    },
+    {
+      "key": "whale in the sky|chakravarty",
+      "title": "Whale in the Sky",
+      "source": "storyweaver",
+      "source_id": "39842-whale-in-the-sky",
+      "book_id": "27cddfa9-3aa9-426c-9810-bb310d0f05dd",
+      "state": "신규"
+    },
+    {
+      "key": "what would you like to drink|janardhan",
+      "title": "What Would You Like to Drink?",
+      "source": "storyweaver",
+      "source_id": "371579-what-would-you-like-to-drink",
+      "book_id": "c26f1a09-080c-41e4-bb03-b70107a11703",
+      "state": "신규"
+    },
+    {
+      "key": "when we are home|gogoi",
+      "title": "When We Are Home",
+      "source": "storyweaver",
+      "source_id": "329920-when-we-are-home",
+      "book_id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+      "state": "신규"
+    },
+    {
+      "key": "why don t birds comb their hair|govindarajan",
+      "title": "Why Don't Birds Comb Their Hair?",
+      "source": "storyweaver",
+      "source_id": "59533-why-don-t-birds-comb-their-hair",
+      "book_id": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1",
+      "state": "신규"
+    },
+    {
+      "key": "will|gopinath",
+      "title": "The Will",
+      "source": "storyweaver",
+      "source_id": "10727-the-will",
+      "book_id": "c57e314c-6fe8-41b3-8e7b-564afb8c73ac",
+      "state": "신규"
+    },
+    {
+      "key": "with you ma|ak",
+      "title": "With You, Ma",
+      "source": "storyweaver",
+      "source_id": "113404-with-you-ma",
+      "book_id": "03c0e34e-b61c-4ecc-b7d8-aa4d2015d5c3",
+      "state": "신규"
+    }
+  ]
+}

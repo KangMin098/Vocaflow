@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-16T14:32:30.396Z",
+  "seed": [
+    {
+      "source": "storyweaver",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "little plant|rangarajan",
+      "title": "The Little Plant",
+      "source": "storyweaver",
+      "source_id": "223330-the-little-plant",
+      "book_id": "3b459e9f-78f6-47ac-94fc-933ec2a8427f",
+      "state": "신규"
+    },
+    {
+      "key": "magic letter|jaleel",
+      "title": "The Magic Letter",
+      "source": "storyweaver",
+      "source_id": "61680-the-magic-letter",
+      "book_id": "4b200f47-8aa1-493a-af10-f2a8d793c79c",
+      "state": "신규"
+    },
+    {
+      "key": "magical glasses|ghosh",
+      "title": "The Magical Glasses",
+      "source": "storyweaver",
+      "source_id": "37099-the-magical-glasses",
+      "book_id": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+      "state": "신규"
+    },
+    {
+      "key": "making friends with snakes|chakravarty",
+      "title": "Making Friends with Snakes (But from a Distance)",
+      "source": "storyweaver",
+      "source_id": "93901-making-friends-with-snakes-but-from-a-distance",
+      "book_id": "1d3a80f9-86fa-40b9-9c3b-e12dbbdc42ec",
+      "state": "신규"
+    },
+    {
+      "key": "many mangoes to share|pai",
+      "title": "Many Mangoes to Share",
+      "source": "storyweaver",
+      "source_id": "329224-many-mangoes-to-share",
+      "book_id": "2a531db8-c4d7-4f2c-81b5-efcfe58608eb",
+      "state": "신규"
+    },
+    {
+      "key": "more or less need to guess|tirthapura",
+      "title": "More or Less? Need to Guess!",
+      "source": "storyweaver",
+      "source_id": "10730-more-or-less-need-to-guess",
+      "book_id": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+      "state": "신규"
+    },
+    {
+      "key": "nani s walk to the park|balsavar",
+      "title": "Nani's Walk to the Park",
+      "source": "storyweaver",
+      "source_id": "46999-nani-s-walk-to-the-park",
+      "book_id": "3e431ab7-f913-4ba6-b7cd-3ef371e124b8",
+      "state": "신규"
+    },
+    {
+      "key": "novel coronavirus|vachharajani",
+      "title": "The Novel Coronavirus: We Can Stay Safe",
+      "source": "storyweaver",
+      "source_id": "128586-the-novel-coronavirus-we-can-stay-safe",
+      "book_id": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+      "state": "신규"
+    },
+    {
+      "key": "one three five help|manickavel",
+      "title": "One, Three, Five, HELP!",
+      "source": "storyweaver",
+      "source_id": "51422-one-three-five-help",
+      "book_id": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+      "state": "신규"
+    },
+    {
+      "key": "paint day plant day|kapur",
+      "title": "Paint Day, Plant Day",
+      "source": "storyweaver",
+      "source_id": "374691-paint-day-plant-day",
+      "book_id": "26f6cedc-8cd2-471b-ad56-12eb510e83e7",
+      "state": "신규"
+    },
+    {
+      "key": "picnic on grass|srinivasan",
+      "title": "Picnic on Grass",
+      "source": "storyweaver",
+      "source_id": "336656-picnic-on-grass",
+      "book_id": "d14bb838-b9d7-4758-afb3-e756fc2495c9",
+      "state": "신규"
+    },
+    {
+      "key": "pig with the runaway tail|shetty",
+      "title": "The Pig With The Runaway Tail",
+      "source": "storyweaver",
+      "source_id": "56272-the-pig-with-the-runaway-tail",
+      "book_id": "317ba182-4ea9-4d94-ae85-348673881866",
+      "state": "신규"
+    },
+    {
+      "key": "piku s little world|ghoshal",
+      "title": "Piku's Little World",
+      "source": "storyweaver",
+      "source_id": "104751-piku-s-little-world",
+      "book_id": "59b96736-5194-464d-9ed8-a5ccb62dc5ff",
+      "state": "신규"
+    },
+    {
+      "key": "power of one|saraf",
+      "title": "The Power of One",
+      "source": "storyweaver",
+      "source_id": "130189-the-power-of-one",
+      "book_id": "87491e78-c6e6-4540-ab28-654fc1e7dfa4",
+      "state": "신규"
+    },
+    {
+      "key": "rainbow girls|bhasin",
+      "title": "Rainbow Girls",
+      "source": "storyweaver",
+      "source_id": "111755-rainbow-girls",
+      "book_id": "f574c499-6fe4-4e14-9d11-f3ca760f1b21",
+      "state": "신규"
+    },
+    {
+      "key": "savio finds the right angle|pai",
+      "title": "Savio Finds the Right Angle",
+      "source": "storyweaver",
+      "source_id": "56813-savio-finds-the-right-angle",
+      "book_id": "ae63eefb-5a91-49f9-843e-5e2396c8a0fd",
+      "state": "신규"
+    },
+    {
+      "key": "teaching pa|misra",
+      "title": "Teaching Pa",
+      "source": "storyweaver",
+      "source_id": "29919-teaching-pa",
+      "book_id": "51359b7a-99ef-4efc-98da-42971f07caa6",
+      "state": "신규"
+    },
+    {
+      "key": "thato s birthday surprise|lamoralrosmarin",
+      "title": "Thato's Birthday Surprise",
+      "source": "storyweaver",
+      "source_id": "24770-thato-s-birthday-surprise",
+      "book_id": "c355d92c-d30e-4692-a2ef-3be3f460a6ae",
+      "state": "신규"
+    },
+    {
+      "key": "this is how you count eggs|athreya",
+      "title": "This is How You Count Eggs",
+      "source": "storyweaver",
+      "source_id": "58665-this-is-how-you-count-eggs",
+      "book_id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+      "state": "신규"
+    },
+    {
+      "key": "tiger tiger where are you|khan",
+      "title": "Tiger, Tiger, Where Are You?",
+      "source": "storyweaver",
+      "source_id": "103863-tiger-tiger-where-are-you",
+      "book_id": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+      "state": "신규"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-16T14:32:27.735Z",
+  "seed": [
+    {
+      "source": "storyweaver",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "best foot forward|dadachanji",
+      "title": "Best Foot Forward",
+      "source": "storyweaver",
+      "source_id": "26371-best-foot-forward",
+      "book_id": "77ac1259-9c45-4cdc-a2cc-2c9ff2fcfb3d",
+      "state": "신규"
+    },
+    {
+      "key": "birthday menu|thomas",
+      "title": "The Birthday Menu",
+      "source": "storyweaver",
+      "source_id": "353206-the-birthday-menu",
+      "book_id": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+      "state": "신규"
+    },
+    {
+      "key": "bone puzzle|mahbubani",
+      "title": "The Bone Puzzle",
+      "source": "storyweaver",
+      "source_id": "32723-the-bone-puzzle",
+      "book_id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+      "state": "신규"
+    },
+    {
+      "key": "book of bhoots|minwalla",
+      "title": "Book of Bhoots",
+      "source": "storyweaver",
+      "source_id": "103458-book-of-bhoots",
+      "book_id": "bda74984-362f-4b35-8606-b662f6de703f",
+      "state": "신규"
+    },
+    {
+      "key": "drawing game|murthy",
+      "title": "The Drawing Game",
+      "source": "storyweaver",
+      "source_id": "31958-the-drawing-game",
+      "book_id": "80bd46bd-8071-477f-b051-0295c1e1a014",
+      "state": "신규"
+    },
+    {
+      "key": "every minute counts|minwalla",
+      "title": "Every Minute Counts",
+      "source": "storyweaver",
+      "source_id": "363202-every-minute-counts",
+      "book_id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+      "state": "신규"
+    },
+    {
+      "key": "fire fire|ghosh",
+      "title": "Fire! Fire!",
+      "source": "storyweaver",
+      "source_id": "33603-fire-fire",
+      "book_id": "d4637211-1f34-4978-a734-4f6c9faead69",
+      "state": "신규"
+    },
+    {
+      "key": "going to market|chavan",
+      "title": "Going to Market",
+      "source": "storyweaver",
+      "source_id": "60805-going-to-market",
+      "book_id": "0e408708-a6a2-4fe4-8adb-d3d2bbc6a5a7",
+      "state": "신규"
+    },
+    {
+      "key": "goplu s train ride|gupta",
+      "title": "Goplu's Train Ride",
+      "source": "storyweaver",
+      "source_id": "273822-goplu-s-train-ride",
+      "book_id": "87c3c351-dbc1-49b4-aa78-5ee0613bfcda",
+      "state": "신규"
+    },
+    {
+      "key": "have you ever climbed a tree|gogoi",
+      "title": "Have You Ever Climbed a Tree?",
+      "source": "storyweaver",
+      "source_id": "339149-have-you-ever-climbed-a-tree",
+      "book_id": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+      "state": "신규"
+    },
+    {
+      "key": "how i feel|seshan",
+      "title": "How I Feel",
+      "source": "storyweaver",
+      "source_id": "118183-how-i-feel",
+      "book_id": "e4caa924-c01e-4acf-8111-b989d546b359",
+      "state": "신규"
+    },
+    {
+      "key": "how to catch the wind|vaidya",
+      "title": "How to Catch the Wind",
+      "source": "storyweaver",
+      "source_id": "122938-how-to-catch-the-wind",
+      "book_id": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+      "state": "신규"
+    },
+    {
+      "key": "how to solve a problem like himani|kumar",
+      "title": "How to Solve a Problem like Himani",
+      "source": "storyweaver",
+      "source_id": "52584-how-to-solve-a-problem-like-himani",
+      "book_id": "b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2",
+      "state": "신규"
+    },
+    {
+      "key": "i can smell|roy",
+      "title": "I Can Smell...",
+      "source": "storyweaver",
+      "source_id": "380940-i-can-smell",
+      "book_id": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+      "state": "신규"
+    },
+    {
+      "key": "in my garden|chander",
+      "title": "In My Garden",
+      "source": "storyweaver",
+      "source_id": "324045-in-my-garden",
+      "book_id": "e8d7609a-b683-4da4-a38e-a7ecea393683",
+      "state": "신규"
+    },
+    {
+      "key": "lazy mama|pradhan",
+      "title": "Lazy Mama",
+      "source": "storyweaver",
+      "source_id": "27124-lazy-mama",
+      "book_id": "d11b9e75-0b2a-4382-a400-92f0a7634d54",
+      "state": "신규"
+    },
+    {
+      "key": "let s go seed collecting|sumitran",
+      "title": "Let's Go Seed Collecting!",
+      "source": "storyweaver",
+      "source_id": "4407-let-s-go-seed-collecting",
+      "book_id": "4d83e570-9438-44c7-8904-5c189bcea7cc",
+      "state": "신규"
+    },
+    {
+      "key": "let s play cricket|minwalla",
+      "title": "Let's Play Cricket",
+      "source": "storyweaver",
+      "source_id": "368749-let-s-play-cricket",
+      "book_id": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+      "state": "신규"
+    },
+    {
+      "key": "little ant s big plan|dingwall",
+      "title": "Little Ant's Big Plan",
+      "source": "storyweaver",
+      "source_id": "24355-little-ant-s-big-plan",
+      "book_id": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+      "state": "신규"
+    },
+    {
+      "key": "little bird in the big mountains|sharma",
+      "title": "The Little Bird in the Big Mountains",
+      "source": "storyweaver",
+      "source_id": "26810-the-little-bird-in-the-big-mountains",
+      "book_id": "3cecc35e-16fb-42bf-ad5f-b50a4a2e9e60",
+      "state": "신규"
+    }
+  ]
+}
