@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-factory/__tests__/dev-release.test.ts
 import { describe, expect, it } from 'vitest'
 import { guidePublishGate, type GuideMoment, type GuideReview, type PlayGuidePack } from '../guide-pack'
-import { bundleRelease, currentReleaseEnv, devReleaseGate, isReadableRelease } from '../dev-release'
+import { bundleRelease, currentReleaseEnv, devReleaseGate, isReadableRelease, modelFamily, pageNotesSha } from '../dev-release'
 
 const moment = (pick: boolean): GuideMoment => ({
   parentKo: '이 고양이는 무엇을 할까?', parentTipKo: '틀리게 골라도 고쳐 주지 마세요.', en: 'I can see the cat.', pipKo: '고양이가 뭘 할까?',
@@ -13,10 +13,12 @@ const ai = (role: GuideReview['role'], actor: string, over: Partial<GuideReview>
   ...(role === 'english' ? { similarityOk: true } : {}), ...(role === 'tone_safety' ? { safetyChecklist: true } : {}), ...over,
 })
 const aiReviews = () => [ai('english', 'ai-en'), ai('fact', 'ai-fact'), ai('tone_safety', 'ai-tone')]
+const NOTES_BODY = { page: 4, items: [1, 2, 3, 4, 5].map((i) => ({ label: 'cat', x: i * 10, y: 50 })), count: 5 }
+const NOTES_SHA = pageNotesSha(NOTES_BODY)
 const pack = (over: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
   version: 1, grade: 'B', island: 3, learnKo: '이 책으로 세는 법을 만나요', producer: 'p1',
   loop: { kind: 'find_count', question_en: 'How many cats?', options: [3, 5, 7], evidence_page: 4, check: { method: 'tap_count', answer: 5 }, estimate_scored: false },
-  page_notes: { page: 4, items: [1, 2, 3, 4, 5].map((i) => ({ label: 'cat', x: i * 10, y: 50 })), count: 5, confirmed_by: 'ai-notes', confirmed_at: 't', confirmed_kind: 'ai_review', confirmations: [{ actor: 'ai:codex:notes', kind: 'ai_review', ai_model: 'codex', at: 't', verdict: 'confirmed' }] },
+  page_notes: { ...NOTES_BODY, confirmed_by: 'ai-notes', confirmed_at: 't', confirmed_kind: 'ai_review', confirmed_model: 'claude-opus', confirmed_sha: NOTES_SHA, confirmations: [{ actor: 'ai:codex:notes', kind: 'ai_review', ai_model: 'codex', at: 't', verdict: 'confirmed', notes_sha: NOTES_SHA }] },
   linkKind: 'find', moments: { open: { ...moment(true), en: 'How many cats?' }, point: { ...moment(true), parentKo: '4쪽 고양이를 세어 보자.', en: 'How many cats here?' }, link: moment(false) },
   voice: { open: 'a', point: 'b', link: 'c', pipOpen: 'd', pipPoint: 'e', pipLink: 'f' },
   reviews: aiReviews(),
@@ -37,9 +39,44 @@ describe('production gate unchanged', () => {
 describe('two independent AI note confirmers', () => {
   const notes = pack().page_notes!
   it('blocks dev release with only one AI confirmer', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [] } })).reasons).toContain('dev.page_notes.second_ai_missing'))
-  it('does not count the same actor twice', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [{ actor: 'ai-notes', kind: 'ai_review', ai_model: 'm', at: 't', verdict: 'confirmed' }] } })).reasons).toContain('dev.page_notes.second_ai_missing'))
-  it('needs ai_model on the second confirmer', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [{ actor: 'ai:codex:notes', kind: 'ai_review', at: 't', verdict: 'confirmed' }] } })).reasons).toContain('dev.page_notes.second_ai_missing'))
-  it('blocks on a rejecting AI confirmer', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [...notes.confirmations!, { actor: 'ai:x', kind: 'ai_review', ai_model: 'x', at: 't', verdict: 'rejected' }] } })).reasons).toContain('dev.page_notes.ai_rejected'))
+  it('does not count the same actor twice', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [{ actor: 'ai-notes', kind: 'ai_review', ai_model: 'gpt-5', at: 't', verdict: 'confirmed', notes_sha: NOTES_SHA }] } })).reasons).toContain('dev.page_notes.second_ai_missing'))
+  it('needs ai_model on the second confirmer', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [{ actor: 'ai:codex:notes', kind: 'ai_review', at: 't', verdict: 'confirmed', notes_sha: NOTES_SHA }] } })).reasons).toContain('dev.page_notes.second_ai_missing'))
+  it('blocks on a rejecting AI confirmer', () => expect(dev(pack({ page_notes: { ...notes, confirmations: [...notes.confirmations!, { actor: 'ai:x', kind: 'ai_review', ai_model: 'x', at: 't', verdict: 'rejected', notes_sha: NOTES_SHA }] } })).reasons).toContain('dev.page_notes.ai_rejected'))
+  it('needs a different model family on the second confirmer', () => {
+    const r = dev(pack({ page_notes: { ...notes, confirmations: [{ actor: 'ai:claude-subagent:notes', kind: 'ai_review', ai_model: 'claude-sonnet', at: 't', verdict: 'confirmed', notes_sha: NOTES_SHA }] } }))
+    expect(r.reasons).toContain('dev.page_notes.second_ai_missing')
+  })
+  it('falls back to the first confirmer actor for its family', () => {
+    expect(dev(pack({ page_notes: { ...notes, confirmed_model: undefined, confirmed_by: 'ai:claude-subagent:notes' } })).ok).toBe(true)
+    expect(dev(pack({ page_notes: { ...notes, confirmed_model: undefined, confirmed_by: 'ai:codex:first' } })).reasons).toContain('dev.page_notes.second_ai_missing')
+  })
+  it('ignores confirmations without or with a stale notes hash', () => {
+    const c = notes.confirmations![0]!
+    expect(dev(pack({ page_notes: { ...notes, confirmations: [{ ...c, notes_sha: undefined }] } })).reasons).toContain('dev.page_notes.second_ai_missing')
+    expect(dev(pack({ page_notes: { ...notes, confirmations: [{ ...c, notes_sha: 'old' }] } })).reasons).toContain('dev.page_notes.second_ai_missing')
+  })
+  it('blocks when the first confirmation is stale (notes edited or no hash)', () => {
+    expect(dev(pack({ page_notes: { ...notes, confirmed_sha: undefined } })).reasons).toContain('dev.page_notes.first_stale')
+    const edited = { ...notes, items: notes.items.map((i, k) => (k === 0 ? { ...i, x: 11 } : i)) }
+    expect(dev(pack({ page_notes: edited })).reasons).toEqual(expect.arrayContaining(['dev.page_notes.first_stale', 'dev.page_notes.second_ai_missing']))
+  })
+  it('a rejection on older or unhashed notes does not block', () => {
+    const rej = { actor: 'ai:x', kind: 'ai_review' as const, ai_model: 'gemini', at: 't', verdict: 'rejected' as const }
+    expect(dev(pack({ page_notes: { ...notes, confirmations: [...notes.confirmations!, { ...rej, notes_sha: 'old' }] } })).ok).toBe(true)
+    expect(dev(pack({ page_notes: { ...notes, confirmations: [...notes.confirmations!, rej] } })).ok).toBe(true)
+  })
+  it('notes hash ignores key order and confirmation records', () => {
+    expect(pageNotesSha({ count: 5, items: NOTES_BODY.items, page: 4 })).toBe(NOTES_SHA)
+    expect(pageNotesSha(notes)).toBe(NOTES_SHA)
+  })
+  it('model families', () => {
+    expect(modelFamily('claude-opus-4-1')).toBe('claude')
+    expect(modelFamily('gpt-5-codex')).toBe('openai')
+    expect(modelFamily('codex')).toBe('openai')
+    expect(modelFamily('o3')).toBe('openai')
+    expect(modelFamily('gemini-2.5')).toBe('google')
+    expect(modelFamily(undefined)).toBe('')
+  })
   it('production gate still blocks two AI confirmers (human required)', () => {
     const r = guidePublishGate({ guide: pack(), ...base })
     expect(r.ok).toBe(false)

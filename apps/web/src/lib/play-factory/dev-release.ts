@@ -3,7 +3,7 @@
  * 개발 발행(PLAY_ADMIN_MASTER_DESIGN §4) — 운영 관문(guidePublishGate)은 그대로 두고,
  * 개발 환경에서만 읽히는 `release: 'dev'` 표시를 판정한다. 순수 함수.
  *
- * 개발 발행 = AI 쪽 주석 확정(서로 다른 AI 확정자 둘) + AI 역할 검수(영어·사실·말투안전, 서로 다른 AI) + 소리 완비
+ * 개발 발행 = AI 쪽 주석 확정(모델 계열이 다른 AI 확정자 둘 · 현재 주석 해시에 묶임) + AI 역할 검수(영어·사실·말투안전, 서로 다른 AI) + 소리 완비
  *           + 운영 관문의 나머지 조건 전부.
  * 우회하는 것은 아래 HUMAN_ONLY_CHECKS 로 열거한 사람 전용 조건뿐이다 — AI 기록을 그 자리에
  * 「사람 자리」로 올려 운영 관문을 그대로 다시 돌린다(정답↔주석 대조·계정 분리·안전·금지 문구 등은 그대로 검사).
@@ -11,7 +11,8 @@
  * 저장: DB 스키마를 바꾸지 않는다. 표시는 꾸러미 elements JSON 의 `release` 키(더하기만).
  * 없으면 'prod' 로 읽는다(기존 승인 꾸러미 = 운영). 질의 필터가 필요해지면 SQL 열이 더 낫다(만들지 않음).
  */
-import { guidePublishGate, type GateInput, type GateResult, type GuideReview, type PlayGuidePack, type ReviewRole } from './guide-pack'
+import { createHash } from 'node:crypto'
+import { guidePublishGate, type GateInput, type GateResult, type GuideReview, type PageNotes, type PlayGuidePack, type ReviewRole } from './guide-pack'
 
 export type PlayRelease = 'dev' | 'prod'
 export type ReleaseEnv = 'development' | 'test' | 'production'
@@ -51,6 +52,30 @@ export function releaseEnvFromProcess(): ReleaseEnv {
   return currentReleaseEnv(process.env.NODE_ENV)
 }
 
+/** 키 순서 무관 정규화(jsonb 가 키 순서를 바꾼다). */
+function canon(v: unknown): unknown {
+  return Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v as object).sort().map((k) => [k, canon((v as Record<string, unknown>)[k])])) : v
+}
+
+/**
+ * 쪽 주석 내용 해시 — 판정이 묶이는 대상(page·items·count·pairs·order). 확정 기록(confirmed_*·confirmations)은 제외.
+ * AI 확정·확인은 이 값을 confirmed_sha / notes_sha 로 남겨야 개발 발행이 센다(주석을 고치면 낡은 판정이 된다).
+ */
+export function pageNotesSha(n: PageNotes): string {
+  const body = { page: n.page, items: n.items, count: n.count ?? null, pairs: n.pairs ?? null, order: n.order ?? null }
+  return createHash('sha256').update(JSON.stringify(canon(body))).digest('hex')
+}
+
+/** 모델 계열 — 'claude-opus-4' → claude · 'gpt-5-codex'/'codex'/'o3' → openai · 'gemini-…' → google · 그 밖은 첫 토막. 모르면 ''. */
+export function modelFamily(model: string | undefined): string {
+  const m = (model ?? '').trim().toLowerCase()
+  if (!m) return ''
+  if (m.includes('claude') || m.includes('anthropic')) return 'claude'
+  if (/(^|[^a-z])(gpt|codex|openai|o\d)/.test(m)) return 'openai'
+  if (m.includes('gemini') || m.includes('google')) return 'google'
+  return m.split(/[^a-z0-9]+/).find(Boolean) ?? ''
+}
+
 export interface DevReleaseInput extends GateInput {
   requiredClipIds: readonly string[]
   availableClipIds: readonly string[]
@@ -82,13 +107,18 @@ export function devReleaseGate(input: DevReleaseInput): GateResult {
   if (new Set(actors).size !== actors.length) reasons.push('dev.ai_review.same_actor')
 
   // AI 쪽 주석 확정(주석이 있는 꾸러미) — 없으면 운영 관문이 page_notes.* 로 잡는다.
-  // 서로 다른 AI 확정자 둘(첫 확정 + confirmations 의 독립 AI 확인, 모델 기록)이 있어야 한다. 거부가 하나라도 있으면 막는다.
+  // 첫 AI 확정 + confirmations 의 독립 AI 확인 — 둘째는 다른 actor 이고 **모델 계열도 달라야** 한다(claude ↔ codex/gpt).
+  // 모든 판정은 현재 주석 해시(pageNotesSha)에 묶인다 — 해시가 없거나 다르면 낡은 판정으로 세지 않는다(거부도 같은 규칙).
   const notes = g.page_notes
   if (notes && !(notes.confirmed_kind === 'ai_review' && notes.confirmed_by && notes.confirmed_at)) reasons.push('dev.page_notes.ai_unconfirmed')
   else if (notes) {
-    const extra = (notes.confirmations ?? []).filter((c) => c.kind === 'ai_review')
+    const sha = pageNotesSha(notes)
+    if (notes.confirmed_sha !== sha) reasons.push('dev.page_notes.first_stale')
+    const firstFamily = modelFamily(notes.confirmed_model ?? notes.confirmed_by)
+    if (!firstFamily) reasons.push('dev.page_notes.first_model_missing')
+    const extra = (notes.confirmations ?? []).filter((c) => c.kind === 'ai_review' && c.notes_sha === sha)
     if (extra.some((c) => c.verdict === 'rejected')) reasons.push('dev.page_notes.ai_rejected')
-    const second = extra.filter((c) => c.verdict === 'confirmed' && c.ai_model && c.at && c.actor !== notes.confirmed_by)
+    const second = extra.filter((c) => c.verdict === 'confirmed' && c.ai_model && c.at && c.actor !== notes.confirmed_by && modelFamily(c.ai_model) !== firstFamily)
     if (!second.length) reasons.push('dev.page_notes.second_ai_missing')
   }
 

@@ -139,8 +139,8 @@ export function appendGuideReview(
 
 /** confirmed_by·confirmed_at 을 뺀 쪽 주석(클라이언트 값은 믿지 않는다). */
 export function stripNotesConfirmation(n: PageNotes): PageNotes {
-  const { confirmed_by: _b, confirmed_at: _a, confirmed_kind: _k, ...rest } = n
-  void _b; void _a; void _k
+  const { confirmed_by: _b, confirmed_at: _a, confirmed_kind: _k, confirmed_model: _m, confirmed_sha: _s, ...rest } = n
+  void _b; void _a; void _k; void _m; void _s
   return rest
 }
 

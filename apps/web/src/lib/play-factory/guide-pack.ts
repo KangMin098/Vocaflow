@@ -102,6 +102,10 @@ export interface PageNotes {
   confirmed_at?: string
   /** 'ai_review' 면 AI 가 그림을 보고 확정한 것 — 기록은 남기되 사람 확정으로 세지 않는다. */
   confirmed_kind?: 'human' | 'ai_review'
+  /** AI 첫 확정의 모델(예 claude-opus-4-1) — 개발 발행이 둘째 확인과 모델 계열이 다른지 본다. */
+  confirmed_model?: string
+  /** 첫 확정 때의 주석 해시(dev-release pageNotesSha) — 현재 주석과 같을 때만 개발 발행이 센다. */
+  confirmed_sha?: string
   /** 추가 독립 확인(AI 역할 등) — 개발 발행만 읽는다. 운영 관문은 사람 확정(confirmed_kind 'human')만 센다. */
   confirmations?: PageNoteConfirmation[]
 }
@@ -113,6 +117,8 @@ export interface PageNoteConfirmation {
   at: string
   verdict: 'confirmed' | 'rejected'
   note?: string
+  /** 판정한 주석의 해시(dev-release pageNotesSha) — 없거나 다르면 낡은 판정으로 세지 않는다. */
+  notes_sha?: string
 }
 
 /** 정답이 쪽 주석과 맞는가(사유 문자열 또는 null). */
