@@ -1,5 +1,7 @@
 # Admin Console
 
+2026-12-17 교재 품질·소개 설계: [TEXTBOOK_QUALITY](./TEXTBOOK_QUALITY.md)를 적용한다. 시중의 같은 대상·목적·매체와 디자인/구성/설명/품질/학습자 가치/장점/교재·시리즈 PR을 비교하며, 기존 A1–A7 구조 지수와 교육 효과를 구분한다. 현재 A–D 시제품은 시장 비교 미실시다. 기획→샘플→독립 검수→부분 수정→상세 설명·PR의 근거를 같은 주문·개정에 연결하고, Remotion/Motion 설명은 실제 지원 기능의 시연으로 검토한다. 화면·점수 계산기·영상 구현 및 실제 비교는 이 설계 반영과 별도다.
+
 2026-12-17 인증 로컬 연습: `/admin/csat/new/fast`의 「A–D 로컬 교재 샘플」은 `POST /api/admin/csat/local-sample`로 닫힌 교재 JSON을 검사하고 학생용·교사용 인쇄 HTML을 분리한다. 선택·원문 낱말 인출 후 해당 문항의 사전작성 해설을 비교한다. 내용 해시가 달라지면 피드백 요청을 거절한다. 활성 admin/curator·같은 Origin·JSON·600KB 제한을 유지하며 업로더의 원저작 진술을 권리·독립 검수 승인으로 승격하지 않는다. DB 쓰기·학습자 공급·숙달 기록은 없다. 기존 FAST의 명시적 `local_preview`만 `synthetic_original`과 `synthetic_demand=true` 묶음을 화면 미리보기로 처리하며(`local_export`는 거절, 파일 내보내기는 로컬 CLI), 일반 `preview|export`의 DB 현재 원천 재조회는 유지한다.
 
 2026-12-17 교재 로컬 시제품: 공장 지도에서 새 기획·기존 1B 제작 팩·내용 검수로 바로 이동한다. `/admin/csat/new`는 시리즈/권과 함께 `wizard_step`·`units`를 주소에 보존한다(주문 등록·실행 영수증 아님). 1B import는 학생용 `sheet.html`과 별도 `teacher.html`을 출력한다. `factory-production-local.mts retry-export --packet <file> --output <base> --failed-ids <JSON 배열> --out <새파일>` 및 `retry-import --packet <file> --output <base> --retry <요청> --replacement <결과> --out <새파일>`는 반려 ID만 교체한다. 교체 결과는 `{retry_hash,items,author:{agent:<실제 세션 ID>,model,method}}`이며, 합친 `output`에 기존 검수를 재사용할 수 없다. 성공 활동 해시는 유지하고 재작성 세션은 `author.sessions`에 보존한다. 기록된 제작·편집 세션의 자기 검수는 1C/FAST에서 거절한다. 문자열 결속은 UID 인증이나 이름 위조 방지의 대체가 아니다.

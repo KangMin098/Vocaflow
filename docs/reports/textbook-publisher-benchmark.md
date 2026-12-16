@@ -1,5 +1,7 @@
 # 출판사별 우위 지수 — 합본 평균이 감추고 있던 것
 
+> 2026-12-17 적용 범위: 아래는 과거 구조 지표의 실측 기록이며 현재 A–D 교재의 디자인·학습자 가치·교육 효과·시중 종합 우위를 입증하지 않는다. 새 교재·시리즈의 비교·설명·PR은 [TEXTBOOK_QUALITY](../TEXTBOOK_QUALITY.md)를 함께 적용한다. 생성 블록과 과거 판정은 보존한다.
+
 **실측 2026-09-01** (최초 2026-08-31 · 자 수정 후 재측정) · 생성: `npx tsx --tsconfig apps/web/tsconfig.json scripts/textbook/market-benchmark.mjs --per-publisher`
 원자료: [`textbook-publisher-benchmark.json`](./textbook-publisher-benchmark.json)
 
