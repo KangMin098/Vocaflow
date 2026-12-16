@@ -94,3 +94,16 @@ describe('P4 잇기 카드 — 섬 4부터만 한국어 한 줄', () => {
     expect(host.textContent).toContain('집에서 찾아봐!')
   })
 })
+
+describe('검토 후속 — 섬 1~3 받아쓰기는 한국어 글 없이', () => {
+  it('korean=false 면 다시 듣기·다음이 아이콘과 aria 로만', async () => {
+    const { GuideDictation } = await import('../GuideDictation')
+    const host = document.createElement('div'); document.body.append(host)
+    const { createRoot } = await import('react-dom/client'); const { act } = await import('react')
+    const root = createRoot(host)
+    await act(async () => root.render(<GuideDictation pages={[{ text: 'The cat sat on the mat.', audio: null }]} page={0} seed="s" play={() => undefined} onAnswer={async () => null} onDone={() => undefined} />))
+    expect(host.textContent ?? '').not.toMatch(/[가-힣]/)
+    expect(host.querySelector('[aria-label="듣고 빈칸 채우기"]')).not.toBeNull()
+    act(() => root.unmount()); host.remove()
+  })
+})

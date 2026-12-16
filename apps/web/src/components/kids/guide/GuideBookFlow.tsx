@@ -3,7 +3,8 @@
 // 이끎이 붙은 책 한 권의 흐름(PLAY_GUIDE_LEARNER_DESIGN §3): 누구랑 → 열기 → 읽기 → 짚기 → 끝 → 잇기.
 // 갈래 화면(A1~A5·B1~B4)을 guide-flow 상태 기계로 잇는다. 기록·채점은 서버 액션(GuideFlowActions).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
+import { koreanChildText } from '@/lib/play-content/scope'
 import { guideSteps, nextGuideStep, resumeGuideStep, shouldSkipWho, type GuideLead, type GuideLeadDefault, type GuideStep } from '@/lib/play-content/guide-flow'
 import type { BookReadMode } from '@/lib/play-content/guide-moments'
 import { useKidsAudio } from '../useKidsAudio'
@@ -141,8 +142,8 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
         catch { keep({ kind: 'check', bookId: book.id, readAt: at, response, assisted }); checkedRef.current = ''; return { correct: true, checked: '' } }
       }} onDone={() => { if (checkedRef.current) setChecked(checkedRef.current); else go('check') /* 연결 없음: 판정은 나중에 — 나란히 보기를 건너뛴다 */ }} />}
     {step === 'check' && checked && <GuideCompare estimate={estimate} checked={checked.trim()} kind={guide.kind} island={guide.island} play={play} onSay={result => save({ sayOne: result })} onDone={() => go('check')} />}
-    {step === 'end' && !dictating && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" onClick={() => { save({ ended: true }); if (dictationAt >= 0 && actions.dictation) setDictating(true); else go('end') }}>다음</button></div>}
-    {step === 'end' && dictating && <GuideDictation pages={book.pages} page={dictationAt} seed={book.id} play={play}
+    {step === 'end' && !dictating && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" aria-label="다음" onClick={() => { save({ ended: true }); if (dictationAt >= 0 && actions.dictation) setDictating(true); else go('end') }}>{koreanChildText(guide.island) ? '다음' : <ArrowRight size={36} aria-hidden />}</button></div>}
+    {step === 'end' && dictating && <GuideDictation korean={koreanChildText(guide.island)} pages={book.pages} page={dictationAt} seed={book.id} play={play}
       onAnswer={(kind, response, replays) => { const at = readAt.current; return inLine(() => actions.dictation!(book.id, at, kind, response, replays)).catch(() => { keep({ kind: 'dictation', bookId: book.id, readAt: at, dictation: kind, response, replays }); return null }) }} onDone={() => go('end')} />}
     {step === 'link' && <GuideLinkCard guide={guide} lead={lead} play={play} onClose={() => go('link')} />}
     {lead === 'adult' && moment && <AdultBand moment={moment} play={play} onHandToPip={handToPip} korean={korean} />}

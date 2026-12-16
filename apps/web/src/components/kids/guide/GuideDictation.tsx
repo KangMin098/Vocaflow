@@ -4,7 +4,7 @@
 // 처음 한 번은 저절로 들려주고, 다시 듣기는 몇 번이든 되지만 허용 횟수를 넘기면 도움으로 센다(서버가 같은 규칙으로 판정).
 // 맞고 틀림은 서버가 책 본문으로 다시 판정한다. 틀려도 꾸짖지 않고 들은 문장을 함께 보여 준다.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Ear, PenLine, Puzzle, Rows3, Undo2, Volume2 } from 'lucide-react'
+import { ArrowRight, Ear, PenLine, Puzzle, Rows3, Sparkles, Undo2, Volume2 } from 'lucide-react'
 import { dictationTask, wordsOf, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import type { PlayClip } from './guide-types'
 import './guide-dictation.css'
@@ -16,6 +16,8 @@ export interface GuideDictationProps {
   play: PlayClip
   onAnswer: (kind: GuideDictationKind, response: string[], replays: number) => Promise<{ correct: boolean } | null>
   onDone: () => void
+  /** 아이 화면 한국어 글을 보일지(섬 4부터, koreanChildText). 아니면 아이콘·aria 로만. */
+  korean?: boolean
 }
 
 const CHOICES: { kind: GuideDictationKind; label: string; Icon: typeof PenLine }[] = [
@@ -24,7 +26,7 @@ const CHOICES: { kind: GuideDictationKind; label: string; Icon: typeof PenLine }
   { kind: 'build-sentence', label: '듣고 문장 만들기', Icon: Rows3 },
 ]
 
-export function GuideDictation({ pages, page, seed, play, onAnswer, onDone }: GuideDictationProps) {
+export function GuideDictation({ pages, page, seed, play, onAnswer, onDone, korean = false }: GuideDictationProps) {
   const [kind, setKind] = useState<GuideDictationKind | null>(null)
   const task = useMemo(() => (kind ? dictationTask(kind, pages, page, seed) : null), [kind, pages, page, seed])
   const audio = pages[page]?.audio ?? null
@@ -37,11 +39,11 @@ export function GuideDictation({ pages, page, seed, play, onAnswer, onDone }: Gu
 
   if (!kind) {
     return <section className="guide-dictation" aria-label="받아쓰기 고르기">
-      <p className="guide-dictation-ask break-keep"><Ear size={28} aria-hidden /> 한 쪽을 다시 듣고 받아써 볼까?</p>
+      <p className="guide-dictation-ask break-keep" aria-label="한 쪽을 다시 듣고 받아써 볼까?"><Ear size={28} aria-hidden />{korean && ' 한 쪽을 다시 듣고 받아써 볼까?'}</p>
       <div className="guide-dictation-choices">
-        {CHOICES.map(({ kind: k, label, Icon }) => <button key={k} type="button" className="guide-dictation-choice break-keep" onClick={() => setKind(k)}><Icon size={32} aria-hidden />{label}</button>)}
+        {CHOICES.map(({ kind: k, label, Icon }) => <button key={k} type="button" className="guide-dictation-choice break-keep" onClick={() => setKind(k)} aria-label={label}><Icon size={32} aria-hidden />{korean && label}</button>)}
       </div>
-      <button type="button" className="guide-skip" onClick={onDone}>이번엔 그냥 갈래</button>
+      <button type="button" className="guide-skip" onClick={onDone} aria-label="이번엔 그냥 갈래">{korean ? '이번엔 그냥 갈래' : <ArrowRight size={32} aria-hidden />}</button>
     </section>
   }
   if (!task) { queueMicrotask(onDone); return null }
@@ -67,7 +69,7 @@ export function GuideDictation({ pages, page, seed, play, onAnswer, onDone }: Gu
 
   return <section className="guide-dictation" aria-label={CHOICES.find(c => c.kind === task.kind)!.label} data-kind={task.kind}>
     <div className="guide-dictation-tools">
-      <button type="button" className="guide-dictation-tool" aria-label="다시 듣기" disabled={!audio} onClick={() => { if (audio) { setReplays(n => n + 1); play(audio) } }}><Volume2 size={30} aria-hidden /> 다시 듣기</button>
+      <button type="button" className="guide-dictation-tool" aria-label="다시 듣기" disabled={!audio} onClick={() => { if (audio) { setReplays(n => n + 1); play(audio) } }}><Volume2 size={30} aria-hidden />{korean && ' 다시 듣기'}</button>
       <button type="button" className="guide-dictation-tool" aria-label="하나 지우기" disabled={!placed.length || !!result || sent.current} onClick={() => setPlaced(list => list.slice(0, -1))}><Undo2 size={30} aria-hidden /></button>
     </div>
     <p className="guide-dictation-line" lang="en" aria-live="polite">
@@ -79,9 +81,10 @@ export function GuideDictation({ pages, page, seed, play, onAnswer, onDone }: Gu
       {task.tiles.map((tile, i) => <button key={i} type="button" className="guide-dictation-tile" disabled={placed.includes(i) || full} onClick={() => put(i)}>{tile}</button>)}
     </div>}
     {result && <div className="guide-dictation-after" role="status">
-      <p className="break-keep">{result === 'right' ? '귀가 잘 들었네!' : '들은 문장은 이거였어. 같이 한 번 더 들어 보자.'}</p>
+      {korean ? <p className="break-keep">{result === 'right' ? '귀가 잘 들었네!' : '들은 문장은 이거였어. 같이 한 번 더 들어 보자.'}</p>
+        : <p className="guide-dictation-mark" data-result={result} aria-label={result === 'right' ? '귀가 잘 들었네' : '들은 문장'}>{result === 'right' ? <Sparkles size={40} aria-hidden /> : <Ear size={40} aria-hidden />}</p>}
       <p className="guide-dictation-heard" lang="en">{pages[page].text}</p>
-      <button type="button" className="guide-next" onClick={onDone}>다음</button>
+      <button type="button" className="guide-next" onClick={onDone} aria-label="다음">{korean ? '다음' : <ArrowRight size={36} aria-hidden />}</button>
     </div>}
   </section>
 }

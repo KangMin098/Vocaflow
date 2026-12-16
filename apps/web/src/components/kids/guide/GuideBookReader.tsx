@@ -6,6 +6,7 @@
 // 그 자리는 문장 불빛과 「낱말마다 짚어 읽기」(낱말 클립 차례 재생 — 그 쪽 낱말 클립이 하나라도 있을 때만 단추)가 맡는다.
 // 두 벌(이야기·또렷한 낭독)이 아직 없어 한 벌(쪽 소리)로 두 자리를 채운다 → data-single-voice 로 표시(계약 판 2에서 또렷한 낭독 자리를 채운다).
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { koreanChildText } from '@/lib/play-content/scope'
 import { ArrowLeftRight, BookOpen, ChevronLeft, ChevronRight, Ear, Image, Mic, Play, Pointer, Repeat, Snail, Square, Users } from 'lucide-react'
 import { wordClipSrc } from '@/lib/play-content/voice'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
@@ -170,7 +171,8 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     </div>
     <figure className="guide-reader-page">
       <img src={current.image} alt={current.imageAlt} className="guide-reader-picture" />
-      {mode === 'walk' && <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>}
+      {mode === 'walk' && (koreanChildText(island) ? <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>
+        : <p className="guide-reader-walk" role="note" aria-label="그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐."><Pointer size={40} aria-hidden /></p>)}
       {!(mode === 'listen' && hideText) && mode !== 'walk' && <figcaption className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined}>
         {sentences.map((sentence, s) => <span key={s} className="guide-reader-sentence" data-lit={lit === s || undefined}>
           {sentenceWords(sentence).map((word, w) => <button key={w} type="button" data-word-lit={wordAt !== null && sentences.slice(0, s).reduce((n, x) => n + sentenceWords(x).length, 0) + w === wordAt || undefined} className="guide-reader-word" onClick={() => tapText(word)} disabled={!audio && mode !== 'alone'} aria-label={audio ? `${word} 다시 듣기` : word}>{word}</button>)}{' '}

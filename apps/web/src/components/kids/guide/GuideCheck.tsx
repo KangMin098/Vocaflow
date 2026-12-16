@@ -82,9 +82,11 @@ function TapCount({ guide, image, imageAlt, disabled, onSend, marks, play }: Gui
   const [taps, setTaps] = useState<{ x: number; y: number }[]>([])
   const mark = (event: ReactMouseEvent<HTMLButtonElement>) => {
     if (disabled) return
+    // 키보드(Enter·Space, detail 0)는 위치가 없다 — 가운데 한 곳에 겹치지 않게 차례로 둘레에 놓는다.
+    const keyed = event.detail === 0, i = taps.length, angle = i * 2.4, r = 12 + 6 * Math.floor(i / 6)
     const box = event.currentTarget.getBoundingClientRect()
-    const x = box.width ? ((event.clientX - box.left) / box.width) * 100 : 50
-    const y = box.height ? ((event.clientY - box.top) / box.height) * 100 : 50
+    const x = keyed ? Math.min(92, Math.max(8, 50 + r * Math.cos(angle))) : box.width ? ((event.clientX - box.left) / box.width) * 100 : 50
+    const y = keyed ? Math.min(92, Math.max(8, 50 + r * Math.sin(angle))) : box.height ? ((event.clientY - box.top) / box.height) * 100 : 50
     if (taps.length >= 30) return
     const clip = countClipSrc(taps.length + 1)
     if (clip) play(clip)

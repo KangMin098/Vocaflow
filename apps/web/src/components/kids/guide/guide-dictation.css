@@ -18,3 +18,7 @@
 .guide-dictation-after p{margin:0}
 .guide-dictation-heard{font:700 28px/1.4 Lora,serif}
 .guide-dictation button:focus-visible{outline:4px solid #2f7de1;outline-offset:3px}
+
+/* 섬 1~3: 결과는 글 대신 아이콘(koreanChildText) */
+.guide-dictation-mark{margin:0;display:flex;justify-content:center;color:#183e60}
+.guide-dictation-mark[data-result="right"]{color:#b5803a}
