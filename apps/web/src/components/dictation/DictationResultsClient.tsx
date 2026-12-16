@@ -297,7 +297,7 @@ export function DictationResultsClient() {
         <Link
           href="/dictate"
           className="inline-flex h-11 items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+          style={{ background: DICTATION_ACCENT }}
         >
           받아쓰기로 돌아가기
           <ArrowRight size={14} />
@@ -990,7 +990,7 @@ export function DictationResultActions({
         <Link
           href="/dashboard"
           className="flex items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
-          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+          style={{ background: DICTATION_ACCENT }}
         >
           <BarChart3 size={14} />
           통계
