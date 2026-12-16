@@ -212,6 +212,11 @@ export function wavSeconds(buf) {
   throw new Error('wav_data_missing')
 }
 
+/** 이어 붙인 쪽의 문장 시작(초)을 앞에서 깎인 길이만큼 당긴다 — 0 미만은 0, ms 반올림. */
+export function shiftStarts(starts, lead = 0) {
+  return starts.map((s) => Math.max(0, Math.round((s - (lead || 0)) * 1000) / 1000))
+}
+
 /** 낭독 쪽 소리(순수에 가깝게 — 읽기만 주입). set 은 item.set(없으면 story). 반환 [{ key, record, wav }]. */
 export function storyPageRecords(q, ledger, item, cfg, read) {
   const set = item.set ?? 'story'
@@ -220,9 +225,11 @@ export function storyPageRecords(q, ledger, item, cfg, read) {
     let rate = 24000
     const pieces = clips.map((c) => { const w = readWav(read(c.out)); rate = w.rate; return w.samples })
     const joined = joinPage(pieces, rate, cfg.page_gap_seconds)
-    const { wav } = toWav(floatToPcm(joined.samples), rate)
+    const { wav, lead } = toWav(floatToPcm(joined.samples), rate)
+    // toWav 가 앞 무음을 깎으면 문장 시작도 그만큼 당긴다(쓴 파일 기준 · 0 미만은 0).
+    const starts = shiftStarts(joined.starts, lead)
     const out = `/kids/media/narr/${item.book_id}/page-${String(page).padStart(2, '0')}-${set}.wav`
-    const record = { out, sha256: sha(wav), seconds: Math.round(wavSeconds(wav) * 100) / 100, sentences: clips.map((c) => c.sentence), starts: joined.starts, requests: clips.map((c) => c.request), request: item.id, model: cfg.model, style: clips[0].style }
+    const record = { out, sha256: sha(wav), seconds: Math.round(wavSeconds(wav) * 100) / 100, sentences: clips.map((c) => c.sentence), starts, requests: clips.map((c) => c.request), request: item.id, model: cfg.model, style: clips[0].style }
     return { key: `${item.book_id}/${set}/${page}`, record, wav }
   })
 }

@@ -128,7 +128,8 @@ export function toWav(pcm, rate = 24000) {
   header.write('RIFF', 0); header.writeUInt32LE(36 + data.length, 4); header.write('WAVE', 8); header.write('fmt ', 12)
   header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 20); header.writeUInt16LE(1, 22); header.writeUInt32LE(rate, 24)
   header.writeUInt32LE(rate * 2, 28); header.writeUInt16LE(2, 32); header.writeUInt16LE(16, 34); header.write('data', 36); header.writeUInt32LE(data.length, 40)
-  return { wav: Buffer.concat([header, data]), seconds: body.length / rate }
+  // lead = 앞에서 깎아 낸 길이(초) — 이어 붙인 쪽의 문장 시작 시각을 쓴 파일에 맞춰 당길 때 쓴다.
+  return { wav: Buffer.concat([header, data]), seconds: body.length / rate, lead: start / rate }
 }
 
 // 영·미 철자 차이(grey/gray 등)와 숫자 표기(three/3)는 같은 발음이라 일치로 본다.
