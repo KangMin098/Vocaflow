@@ -5,7 +5,9 @@
 
 import { Flame, Target, Timer } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+
+import { VsPreviousLine } from '@/components/learner/VsPreviousLine'
 
 import { saveLearningRecords } from '@/lib/pairflip/learning-records'
 
@@ -25,6 +27,8 @@ export function PairFlipResultScreen({ result }: ResultScreenProps) {
   const accuracy = Math.round((result.matchedPairs / result.totalPairs) * 100)
   const copy = getResultCopy(accuracy)
   const levelMeta = PAIRFLIP_LEVELS.find((l) => l.id === result.level)
+  // 이 판 시작 시각 — 결과가 열리기 전에 이 판 점수가 먼저 저장될 수 있어, 그보다 앞선 기록과만 비교한다
+  const [since] = useState(() => new Date(Date.now() - result.durationMs - 1000))
   const mascotMood = accuracy >= 90 ? 'clap' : accuracy >= 70 ? 'happy' : 'cheer'
 
   const minutes = Math.floor(result.durationMs / 60000)
@@ -79,6 +83,9 @@ export function PairFlipResultScreen({ result }: ResultScreenProps) {
             value={`×${result.maxCombo}`}
           />
         </section>
+
+        {/* 지난번 대비 — 이 판 전 마지막 PairFlip 정확도(실측). 첫 판 · 비로그인에는 숨긴다. */}
+        <VsPreviousLine module="pairflip" accuracy={result.totalPairs > 0 ? accuracy : null} since={since} downHint="놓친 짝을 아래에서 한 번 더 보면 다음 판에 남아요" />
 
         </div>
 
