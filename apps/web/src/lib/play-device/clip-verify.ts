@@ -15,6 +15,14 @@ export function clipIdOf(src: string): string | null {
   return src.slice(VOICE_PREFIX.length).replace(/\.[a-z0-9]+$/i, '')
 }
 
+/** 기록용 닫힌 종류(id 는 밖으로 보내지 않는다). */
+export function clipKindOf(src: string): 'guide' | 'word' | 'narration' | 'other' {
+  const id = clipIdOf(src)
+  if (!id) return 'other'
+  const head = id.split('/')[0]
+  return head === 'guide' || head === 'word' || head === 'narration' ? head : 'other'
+}
+
 export function expectedClipHash(id: string | null, index: HashIndex): string | null {
   if (!id) return null
   const value = index.sha256?.[id] ?? index.clips?.[id]?.sha256

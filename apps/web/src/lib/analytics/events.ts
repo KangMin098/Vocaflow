@@ -668,6 +668,8 @@ export type PublicEvent =
         act: 'listen' | 'right' | 'retry' | 'line_done' | 'board'
       }
     }
+  /** Play 소리 해시 대조 실패(B5) — 이유 · 클립 종류만. 클립 id·책 id 는 보내지 않는다. */
+  | { name: 'play_clip_check'; props: { result: 'mismatch' | 'fetch'; kind: 'guide' | 'word' | 'narration' | 'other' } }
   /**
    * 파닉스(`/phonics`, 초등 V1~V2) — 단원 표 진입. `units` 는 낱말이 한 개 이상인 단원 수(사전 실측).
    */
@@ -939,6 +941,7 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   curriculum_band_clicked: true,
   play_kid_viewed: true,
   play_kid_action: true,
+  play_clip_check: true,
   phonics_viewed: true,
   phonics_board_action: true,
   start_viewed: true,

@@ -98,6 +98,7 @@ describe('허용 이벤트 목록', () => {
     'curriculum_band_clicked',
     'play_kid_viewed',
     'play_kid_action',
+    'play_clip_check',
     'phonics_viewed',
     'phonics_board_action',
     'start_viewed',

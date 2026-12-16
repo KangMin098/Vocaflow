@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-device/__tests__/clip-verify.test.ts
 import { describe, expect, it, vi } from 'vitest'
-import { clipIdOf, expectedClipHash, prefetchClips, sha256Hex, verifyClip } from '../clip-verify'
+import { clipIdOf, clipKindOf, expectedClipHash, prefetchClips, sha256Hex, verifyClip } from '../clip-verify'
 
 const bytes = (text: string) => new TextEncoder().encode(text).buffer as ArrayBuffer
 const deps = (body: Record<string, string | null>) => ({
@@ -14,6 +14,9 @@ describe('clip-verify (B5)', () => {
   it('maps voice-g1 paths to index ids', () => {
     expect(clipIdOf(SRC)).toBe('guide/b-open')
     expect(clipIdOf('/other/a.mp3')).toBeNull()
+    expect(clipKindOf(SRC)).toBe('guide')
+    expect(clipKindOf('/kids/media/voice-g1/word/cat.wav')).toBe('word')
+    expect(clipKindOf('/other/a.mp3')).toBe('other')
   })
   it('reads the v3 top-level map first, then clips[id].sha256, ignoring malformed values', () => {
     const h = 'a'.repeat(64)

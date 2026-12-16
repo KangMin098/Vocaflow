@@ -22,6 +22,7 @@ export const SKILL_OF: Readonly<Record<string, Skill>> = {
 
 /** 낱말 사다리: 교육과정 권장 어휘 기준의 이정표. 600 = 초등 누계 권장 어휘. */
 export const WORD_MILESTONES = [10, 30, 60, 100, 150, 200, 300, 450, 600] as const
+const WORD_MILESTONES_LADDER = [...WORD_MILESTONES, 800, 1000, 1300, 1600] as const
 
 export interface GrowthReceipt { kind: string; correct: boolean | null; assisted: boolean; at: Date; activityId?: string; courseId?: string; revision?: string; independent?: boolean; unseen?: boolean; stair?: number; heard?: boolean }
 /** everKnown 이 없으면(기기 계산 등) 지금 기억 기준만 본다. */
@@ -143,12 +144,18 @@ export function applyGrowthFloor<T extends PlayGrowth>(growth: T, floor: GrowthF
   }
 }
 
-/** learned 기준 낱말 사다리 칸. */
+/**
+ * 낱말 사다리 칸(끝 없음): 모토 칸(…600, 800, 1,000, 1,300, 1,600) 뒤로는 500씩(STEM §3.3 사다리 · story-meet ladderNext).
+ * 예전에는 600에서 멈춰 그 뒤로 「다음 칸」이 자라지 않았다. 배지·나무 칸(WORD_MILESTONES)은 그대로 둔다.
+ */
+export const LADDER_MARKS: readonly number[] = WORD_MILESTONES_LADDER
 export function ladder(learned: number): { next: number; previous: number } {
-  return {
-    next: WORD_MILESTONES.find(mark => mark > learned) ?? WORD_MILESTONES[WORD_MILESTONES.length - 1],
-    previous: [...WORD_MILESTONES].reverse().find(mark => mark <= learned) ?? 0,
-  }
+  const n = Math.max(0, learned)
+  const last = LADDER_MARKS[LADDER_MARKS.length - 1]
+  if (n < last) return { next: LADDER_MARKS.find(mark => mark > n)!, previous: [...LADDER_MARKS].reverse().find(mark => mark <= n) ?? 0 }
+  const step = 500
+  const previous = last + Math.floor((n - last) / step) * step
+  return { next: previous + step, previous }
 }
 
 export const TREND_WEEKS = 4

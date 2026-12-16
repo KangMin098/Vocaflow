@@ -16,6 +16,12 @@ const byText = (selector: string, text: RegExp) => [...host!.querySelectorAll<HT
 const line = (over: Partial<GuardianGuideLineView> = {}): GuardianGuideLineView => ({ bookId: 'b', readAt: '2026-12-15T01:00:00.000Z', line: '오늘 《X》에서 하나는 4라고 어림했고, 세어 보니 5였어요.', replies: ['직접 세어 봤구나!', '끝까지 알아냈네!', '다음 책도 같이 알아보자!'], materialsKo: null, reply: null, ...over })
 
 describe('GuardianGuideToday', () => {
+  it('shows the words met before the book with their layer (guardian only)', async () => {
+    await mount(<GuardianGuideToday childId="c3" actions={{ lines: async () => ({ today: [line({ met: [{ word: 'loom', layer: 'story' }, { word: 'cat', layer: 'curriculum' }] })], week: [] }), reply: vi.fn() }} />)
+    const text = host!.querySelector('.guide-guardian-met')!.textContent
+    expect(text).toContain('loom(이야기 낱말)')
+    expect(text).toContain('cat(교육과정)')
+  })
   it('shows today\'s line and sends only a fixed choice index', async () => {
     const reply = vi.fn(async () => ({ reply: '끝까지 알아냈네!' }))
     await mount(<GuardianGuideToday childId="c" actions={{ lines: async () => ({ today: [line()], week: [line()] }), reply }} />)

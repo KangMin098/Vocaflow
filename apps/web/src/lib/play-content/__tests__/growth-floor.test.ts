@@ -70,3 +70,14 @@ describe('growth floor', () => {
     expect(wordsSinceYesterday(seen, learnedCount(growth(7, 7)), 101).gain).toBe(0) // 바닥값 없이도 음수는 만들지 않는다
   })
 })
+
+describe('낱말 사다리(끝 없음)', () => {
+  it('600 뒤로 800·1,000·1,300·1,600, 그 뒤 500씩', async () => {
+    const { ladder } = await import('../growth')
+    expect(ladder(5)).toEqual({ next: 10, previous: 0 })
+    expect(ladder(600)).toEqual({ next: 800, previous: 600 })
+    expect(ladder(1599)).toEqual({ next: 1600, previous: 1300 })
+    expect(ladder(1600)).toEqual({ next: 2100, previous: 1600 })
+    expect(ladder(2350)).toEqual({ next: 2600, previous: 2100 })
+  })
+})

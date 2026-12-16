@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { Heart, Mic, Sparkles } from 'lucide-react'
 import './guide-moments.css'
 
-export interface GuardianGuideLineView { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null; reply: string | null }
+export interface GuardianGuideLineView { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null; reply: string | null; met?: { word: string; layer: 'curriculum' | 'story' }[] }
 export interface GuardianGuideActions {
   lines: () => Promise<{ today: GuardianGuideLineView[]; week: GuardianGuideLineView[] }>
   reply: (bookId: string, readAt: string, choice: number) => Promise<{ reply: string }>
@@ -20,6 +20,7 @@ function LineCard({ item, onReply }: { item: GuardianGuideLineView; onReply: (ch
   const [busy, setBusy] = useState(false)
   return <article className="guide-guardian-line">
     <p className="guide-guardian-text break-keep">{item.line}</p>
+    {!!item.met?.length && <p className="guide-guardian-met break-keep">책 앞에서 만난 낱말: {item.met.map((m, i) => <span key={m.word}>{i ? ' · ' : ''}<span lang="en">{m.word}</span>({m.layer === 'curriculum' ? '교육과정' : '이야기 낱말'})</span>)}</p>}
     {item.materialsKo && <p className="guide-guardian-materials break-keep">같이 해 보기 준비물: {item.materialsKo}</p>}
     <div className="guide-guardian-replies" role="group" aria-label="아이에게 돌려주기">
       {item.replies.map((text, i) => <button key={text} type="button" className="guide-guardian-reply break-keep" aria-pressed={picked === text} disabled={busy}

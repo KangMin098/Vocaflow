@@ -7,6 +7,7 @@ import { X } from 'lucide-react'
 import { guideSteps, nextGuideStep, resumeGuideStep, shouldSkipWho, type GuideLead, type GuideLeadDefault, type GuideStep } from '@/lib/play-content/guide-flow'
 import type { BookReadMode } from '@/lib/play-content/guide-moments'
 import { useKidsAudio } from '../useKidsAudio'
+import { track } from '@/lib/analytics/client'
 import { AdultBand } from './AdultBand'
 import { GuideWho } from './GuideWho'
 import { GuideStoryMeet } from './GuideStoryMeet'
@@ -17,7 +18,7 @@ import { GuideCompare } from './GuideCompare'
 import { GuideLinkCard } from './GuideLinkCard'
 import { GuideDictation } from './GuideDictation'
 import { dictationPage, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
-import { expectedClipHash, clipIdOf, prefetchClips, verifyClip, type ClipCheck, type ClipVerifyDeps } from '@/lib/play-device/clip-verify'
+import { clipKindOf, expectedClipHash, clipIdOf, prefetchClips, verifyClip, type ClipCheck, type ClipVerifyDeps } from '@/lib/play-device/clip-verify'
 import { voiceHashIndex } from '@/lib/play-content/voice'
 import { pushOutbox, type GuideOutboxItem } from '@/lib/play-content/guide-outbox'
 import type { GuideBook, PlayClip } from './guide-types'
@@ -58,7 +59,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
   // 해시가 있는 클립은 대조가 끝나야 튼다(덜 받았으면 기다림). 튼 주소는 원래 주소 그대로 — 읽기 불빛이 주소로 쪽을 맞춘다.
   const checks = useRef(new Map<string, ClipCheck>())
   const hashIndex = useMemo(() => voiceHashIndex(), [])
-  const verifyDeps = useMemo<ClipVerifyDeps>(() => ({ fetch: src => fetch(src), toUrl: () => '', report: (src, reason) => console.warn('[play-clip]', reason, clipIdOf(src) ?? src) }), [])
+  const verifyDeps = useMemo<ClipVerifyDeps>(() => ({ fetch: src => fetch(src), toUrl: () => '', report: (src, reason) => { console.warn('[play-clip]', reason, clipIdOf(src) ?? src); track({ name: 'play_clip_check', props: { result: reason, kind: clipKindOf(src) } }) } }), [])
   useEffect(() => {
     const m = book.guide?.moments
     const srcs = [...book.pages.map(p => p.audio), ...book.meet.map(w => w.sound), ...(m ? [m.open, m.point, m.link].flatMap(x => [x.clip, x.pipClip]) : [])]
