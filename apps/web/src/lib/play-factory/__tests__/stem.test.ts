@@ -103,11 +103,11 @@ describe('탐험 유닛 관문', () => {
   it('제작자는 검수 못 하고, 영어와 사실은 다른 계정', () => {
     const u = reviewed(STEM_PILOT_UNITS[1]!)
     expect('error' in appendUnitReview(u, human('fact', 'maker'))).toBe(true)
-    expect('error' in appendUnitReview({ ...STEM_PILOT_UNITS[1]!, producer: 'maker', reviews: [{ ...human('english', 'r1'), revision: 1 }] }, human('fact', 'r1'))).toBe(true)
+    expect('error' in appendUnitReview({ ...STEM_PILOT_UNITS[1]!, producer: 'maker', reviews: [{ ...human('english', 'r1'), revision: STEM_PILOT_UNITS[1]!.contentRevision }] }, human('fact', 'r1'))).toBe(true)
   })
   it('유사도가 넘으면 막힌다(수업안 문장은 검수 때만 호출자가 넣는다)', () => {
     const u = reviewed(STEM_PILOT_UNITS[0]!)
-    const sim = similarityToTeacherNotes([u.steps.find_out!.en], ['The tree has many big leaves and they hide her well.'])
+    const sim = similarityToTeacherNotes([u.steps.find_out!.en], ['She hides in the big mango tree. No one can see her there at all.'])
     expect(sim.ok).toBe(false)
     expect(unitPublishGate({ unit: u, rightsOk: true, similarity: sim }).reasons).toContain('similarity')
   })
@@ -163,10 +163,42 @@ describe('탐험 유닛 저장(play_stem_unit)·편집', () => {
   it('시범 3권 검수 기록은 모두 ai_review(사람 검수 없음) · 유사도 기록 0.3 미만', async () => {
     const { STEM_PILOT_UNITS: P } = await import('../stem-pilots')
     for (const u of P) {
-      expect(u.reviews?.length).toBe(3)
+      expect(u.reviews?.length).toBe(6)
       expect(u.reviews!.every(r => r.reviewer_kind === 'ai_review' && !!r.ai_model)).toBe(true)
       expect(u.similarityCheck!.score).toBeLessThan(0.3)
     }
-    expect(P.find(u => u.id.includes('busy'))!.evidenceChecks).toHaveLength(2)
+    expect(P.find(u => u.id.includes('busy'))!.evidenceChecks).toHaveLength(3)
+  })
+  it('개정 2: applyUnitEdit 로 만든 개정이고, 그 개정의 AI 검수 셋이 모두 승인·유사도도 그 개정 값', async () => {
+    const { STEM_PILOT_UNITS: P, STEM_PILOT_UNITS_R1: R1, REVISION_2_EDITS } = await import('../stem-pilots')
+    const { unitTexts } = await import('../stem')
+    for (const u of P) {
+      expect(u.contentRevision).toBe(2)
+      expect(R1.find(r => r.id === u.id)!.contentRevision).toBe(1)
+      expect(u.similarityCheck!.revision).toBe(2)
+      const cur = u.reviews!.filter(r => r.revision === 2)
+      expect(cur.map(r => r.role).sort()).toEqual(['english', 'fact', 'tone_safety'])
+      expect(cur.every(r => r.decision === 'approved' && r.reviewer_kind === 'ai_review')).toBe(true)
+      expect(cur.find(r => r.role === 'tone_safety')!.safetyChecklist).toBe(true)
+      expect(REVISION_2_EDITS[u.id]).toBeDefined()
+    }
+    const [mango, ants, water] = P
+    expect(unitTexts(mango!).join(' ')).not.toMatch(/leaves hide|with its nose/)
+    expect(mango!.parent.homeTryKo).toContain('어른과 함께')
+    expect(ants!.loop.evidence_page).toBe(8)
+    expect(ants!.steps.find_out!.pages).toEqual([8])
+    expect(unitTexts(ants!).join(' ')).not.toMatch(/legs/)
+    expect(ants!.evidenceChecks!.find(e => e.revision === 2)).toMatchObject({ page: 8, decision: 'confirmed' })
+    expect(water!.parent.findAtHomeKo).toMatch(/어른과 함께.*가까이 가지 않/)
+  })
+  it('applyUnitEdit 은 근거 쪽·보기·정답·고리·능력도 바꾸고 개정 +1', async () => {
+    const { applyUnitEdit } = await import('../stem')
+    const { STEM_PILOT_UNITS_R1: R1 } = await import('../stem-pilots')
+    const u = R1[1]!
+    const { unit, changed } = applyUnitEdit(u, { stepFields: { find_out: { pages: [8], answer: ['ant', 'ball'] } }, loop: { evidence_page: 8 }, abilities: ['observe'] }, 'ed')
+    expect(changed).toEqual(['steps.find_out.pages', 'steps.find_out.answer', 'loop.evidence_page', 'parent.abilities'])
+    expect(unit.contentRevision).toBe(2)
+    expect(unit.steps.find_out!.en).toBe(u.steps.find_out!.en)
+    expect(applyUnitEdit(u, { loop: { evidence_page: u.loop.evidence_page } }, 'ed').changed).toEqual([])
   })
 })

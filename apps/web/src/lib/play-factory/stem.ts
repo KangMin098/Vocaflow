@@ -280,11 +280,15 @@ export function withStemUnit(meta: unknown, unit: ExplorationUnit): Record<strin
   return { ...(isObj(meta) ? meta : {}), [STEM_UNIT_KEY]: unit }
 }
 
-/** 작업대에서 고칠 수 있는 칸 — 걸음 영어와 보호자 한국어. */
+/** 작업대에서 고칠 수 있는 칸 — 걸음 영어와 보호자 한국어. 근거 쪽·보기·정답·고리·능력은 검수 수정용(작업대 요청 본문 parseUnitEdit 로는 받지 않는다). */
 export interface UnitEdit {
   steps?: Partial<Record<ExplorationStepKey, string>>
   parent?: Partial<Pick<ExplorationParent, 'learnKo' | 'homeTryKo' | 'materialsKo' | 'findAtHomeKo' | 'misconceptionKo'>> & { questionsKo?: string[] }
+  stepFields?: Partial<Record<ExplorationStepKey, Pick<ExplorationStep, 'pages' | 'options' | 'answer'>>>
+  loop?: Partial<Pick<GuideLoop, 'question_en' | 'options' | 'evidence_page' | 'check' | 'reason'>>
+  abilities?: AbilityTag[]
 }
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const PARENT_EDIT_KEYS = ['learnKo', 'homeTryKo', 'materialsKo', 'findAtHomeKo', 'misconceptionKo'] as const
 
 /** 편집을 적용한다. 내용이 바뀌면 contentRevision +1(앞 개정의 검수·유사도는 그 개정에만 묶여 관문에서 다시 요구된다), 편집자 기록. */
@@ -306,14 +310,31 @@ export function applyUnitEdit(u: ExplorationUnit, edit: UnitEdit, editor: string
     parent[k] = v.trim()
     changed.push(`parent.${k}`)
   }
+  for (const k of EXPLORATION_STEPS) {
+    const f = edit.stepFields?.[k]
+    if (!f) continue
+    for (const key of ['pages', 'options', 'answer'] as const) {
+      if (f[key] === undefined || same(f[key], steps[k]?.[key])) continue
+      steps[k] = { ...(steps[k] ?? { en: '' }), [key]: f[key] }
+      changed.push(`steps.${k}.${key}`)
+    }
+  }
+  let loop = u.loop
+  for (const key of ['question_en', 'options', 'evidence_page', 'check', 'reason'] as const) {
+    const v = edit.loop?.[key]
+    if (v === undefined || same(v, loop[key])) continue
+    loop = { ...loop, [key]: v }
+    changed.push(`loop.${key}`)
+  }
   const q = edit.parent?.questionsKo
   if (Array.isArray(q)) {
     const nq = q.filter((x): x is string => typeof x === 'string').map((x) => x.trim()).filter(Boolean).slice(0, 2)
     if (JSON.stringify(nq) !== JSON.stringify(u.parent.questionsKo ?? [])) { parent.questionsKo = nq; changed.push('parent.questionsKo') }
   }
+  if (edit.abilities && !same(edit.abilities, u.parent.abilities ?? [])) { parent.abilities = [...edit.abilities]; changed.push('parent.abilities') }
   if (!changed.length) return { unit: u, changed }
   const editors = u.editors?.includes(editor) ? u.editors : [...(u.editors ?? []), editor]
-  return { unit: { ...u, steps, parent, editors, contentRevision: u.contentRevision + 1, status: 'draft' }, changed }
+  return { unit: { ...u, loop, steps, parent, editors, contentRevision: u.contentRevision + 1, status: 'draft' }, changed }
 }
 
 /** 요청 본문 → UnitEdit(문자열 칸만, 길이 제한). */
