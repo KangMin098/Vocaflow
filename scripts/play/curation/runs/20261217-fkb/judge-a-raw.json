@@ -1,0 +1,9 @@
+[
+ {"id": "0c18d023-8b4f-4c24-91f6-0c37e902198e", "verdict": "kids", "reasons": "잠자리가 우산 잎을 찾는 순한 이야기, 걸리는 내용 없음", "flag_pages": [], "type": "story", "stem": true, "stem_loop": "compare_explain", "shelf": "이야기"},
+ {"id": "26a80bc5-3d73-41ec-a9f2-623f781364e4", "verdict": "kids", "reasons": "곤충들이 모여 짝수·홀수를 세는 순한 수학 이야기", "flag_pages": [], "type": "story", "stem": true, "stem_loop": "investigate", "shelf": "이야기"},
+ {"id": "2b53bb21-ab0c-4555-8aee-51284c568f0e", "verdict": "kids", "reasons": "코로나 예방 수칙을 아이 눈높이로 다룬 모음, 공포 표현 없음", "flag_pages": [], "type": "info", "stem": true, "stem_loop": "why", "shelf": "생활"},
+ {"id": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1", "verdict": "kids", "reasons": "새의 깃털 볏을 머리카락에 빗댄 유쾌한 그림책과 설명", "flag_pages": [], "type": "info", "stem": true, "stem_loop": "compare_explain", "shelf": "과학·자연"},
+ {"id": "530d524a-f26b-4a7f-b87d-4013b18a2d0c", "verdict": "all", "reasons": "강의 역사와 환경 문제를 다룬 설명, 전쟁·오염 언급은 있으나 아이에게 무리 없음", "flag_pages": [], "type": "info", "stem": true, "stem_loop": "why", "shelf": "과학·자연"},
+ {"id": "6ef152b5-db3f-4246-a28c-83298b1328c7", "verdict": "kids", "reasons": "남매가 어림셈으로 100개를 가져오는 순한 수학 이야기", "flag_pages": [], "type": "story", "stem": true, "stem_loop": "investigate", "shelf": "이야기"},
+ {"id": "cfc32ab4-0405-4397-9fa7-2d59c52b4491", "verdict": "kids", "reasons": "호랑이 흔적을 단서로 찾는 숨바꼭질형 설명, 걸림 없음", "flag_pages": [], "type": "info", "stem": true, "stem_loop": "investigate", "shelf": "과학·자연"}
+]

@@ -1,0 +1,93 @@
+{
+ "note": "FreeKidsBooks 경유 StoryWeaver 8권 — play_slate_p500 밖 보강 후보(선정표 미변경). 두 AI(claude 서브에이전트·codex CLI) 판정. review: ai_review",
+ "books": [
+  {
+   "id": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+   "title": "An Umbrella for Druvi",
+   "stage": 2,
+   "type": "story",
+   "stem": true,
+   "stem_loop": "compare_explain",
+   "play_loop": "find_count",
+   "kids_agree": "kids",
+   "run": "20261217-fkb"
+  },
+  {
+   "id": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "stage": 2,
+   "type": "story",
+   "stem": true,
+   "stem_loop": "investigate",
+   "play_loop": "find_count",
+   "kids_agree": "kids",
+   "run": "20261217-fkb"
+  },
+  {
+   "id": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+   "title": "The Novel Coronavirus: We Can Stay Safe",
+   "stage": 3,
+   "type": "info",
+   "stem": true,
+   "stem_loop": "why",
+   "play_loop": "find_count",
+   "kids_agree": "kids",
+   "run": "20261217-fkb"
+  },
+  {
+   "id": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1",
+   "title": "Why Don't Birds Comb Their Hair?",
+   "stage": 3,
+   "type": "info",
+   "stem": true,
+   "stem_loop": "compare_explain",
+   "play_loop": "why",
+   "kids_agree": "kids",
+   "run": "20261217-fkb"
+  },
+  {
+   "id": "530d524a-f26b-4a7f-b87d-4013b18a2d0c",
+   "title": "The Time-Travelling River",
+   "stage": 3,
+   "type": "info",
+   "stem": true,
+   "stem_loop": "why",
+   "play_loop": "find_count",
+   "kids_agree": "all",
+   "run": "20261217-fkb"
+  },
+  {
+   "id": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+   "title": "More or Less? Need to Guess!",
+   "stage": 3,
+   "type": "story",
+   "stem": true,
+   "stem_loop": "investigate",
+   "play_loop": "find_count",
+   "kids_agree": "kids",
+   "run": "20261217-fkb"
+  },
+  {
+   "id": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+   "title": "Tiger, Tiger, Where Are You?",
+   "stage": 2,
+   "type": "info",
+   "stem": true,
+   "stem_loop": "investigate",
+   "play_loop": null,
+   "kids_agree": "kids",
+   "run": "20261217-fkb"
+  },
+  {
+   "id": "317ba182-4ea9-4d94-ae85-348673881866",
+   "title": "The Pig With The Runaway Tail",
+   "stage": 2,
+   "type": "story",
+   "stem": false,
+   "stem_loop": null,
+   "play_loop": "why",
+   "kids_agree": "kids",
+   "run": "20261217-d"
+  }
+ ]
+}

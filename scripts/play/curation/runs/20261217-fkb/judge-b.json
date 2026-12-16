@@ -1,0 +1,97 @@
+[
+ {
+  "id": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+  "verdict": "kids",
+  "reasons": "잠자리가 비를 피할 잎을 찾으며 여러 식물의 잎 모양과 크기를 비교하는 어린이 자연 이야기다.",
+  "flag_pages": [],
+  "type": "story",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ },
+ {
+  "id": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+  "verdict": "kids",
+  "reasons": "뒤집힌 딱정벌레를 돕는 친구들의 수를 세고 더하면서 홀수와 짝수의 규칙을 탐구한다.",
+  "flag_pages": [],
+  "type": "story",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "과학·자연",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ },
+ {
+  "id": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+  "verdict": "kids",
+  "reasons": "어린이 눈높이에서 바이러스 전파와 손 씻기, 기침 예절의 이유를 설명하지만 거리 두기와 외출 자제는 유행 당시의 지침이다.",
+  "flag_pages": [
+   7,
+   8,
+   9
+  ],
+  "type": "info",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "생활",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ },
+ {
+  "id": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1",
+  "verdict": "kids",
+  "reasons": "새들의 머리 모양을 친숙한 사물에 빗대어 비교하고 볏과 귀깃 등의 구조와 기능을 설명한다.",
+  "flag_pages": [],
+  "type": "info",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ },
+ {
+  "id": "530d524a-f26b-4a7f-b87d-4013b18a2d0c",
+  "verdict": "all",
+  "reasons": "강의 자연적 변화와 문명의 관계, 환경 보호를 폭넓게 설명하며 홍수 피해와 물 부족에 따른 전쟁 가능성을 비극적 묘사 없이 다룬다.",
+  "flag_pages": [],
+  "type": "info",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ },
+ {
+  "id": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+  "verdict": "kids",
+  "reasons": "남매가 결혼식 손님에게 나눠 줄 간식 상자 수를 어림하며 표본을 세고 부족할 가능성까지 고려한다.",
+  "flag_pages": [],
+  "type": "story",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "생활",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ },
+ {
+  "id": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+  "verdict": "kids",
+  "reasons": "호랑이의 발자국과 나무에 남긴 흔적, 동물의 경고 소리를 단서로 삼아 야생동물의 행동을 탐구한다.",
+  "flag_pages": [],
+  "type": "info",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "과학·자연",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ }
+]

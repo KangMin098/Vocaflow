@@ -1,0 +1,685 @@
+[
+ {
+  "id": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+  "title": "An Umbrella for Druvi",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "f132dc57-4609-4b8f-8933-cb080aa0523c",
+  "age_band": null,
+  "stage": 2,
+  "tokens": 362,
+  "newWords": 26,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:23",
+    "countable:4",
+    "size_order:10",
+    "compare_pages:4"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 2,
+    "wordCount": 362,
+    "newWords": 26,
+    "pictureOnly": false,
+    "tokens": 352
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "3-4"
+    ],
+    "status": "draft",
+    "mode": "split"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "split.read:3-4",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "lower_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 2,
+    "wordCount": 362,
+    "categories": [
+     "Adventure & Mystery",
+     "Animal Stories",
+     "Lifeskills",
+     "Science & Nature"
+    ]
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Adventure & Mystery",
+   "Animal Stories",
+   "Lifeskills",
+   "Science & Nature"
+  ],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+  "title": "One, Three, Five, HELP!",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "9e6f50e4-0cf0-4f61-8ad4-aaf55e94bc18",
+  "age_band": null,
+  "stage": 2,
+  "tokens": 293,
+  "newWords": 19,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:61",
+    "how_many:6",
+    "countable:13",
+    "size_order:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 2,
+    "wordCount": 293,
+    "newWords": 19,
+    "pictureOnly": false,
+    "tokens": 266
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 2,
+    "wordCount": 293,
+    "categories": [
+     "Adventure & Mystery",
+     "Animal Stories",
+     "Family & Friends",
+     "Fiction",
+     "Funny",
+     "Math",
+     "Read-Aloud Stories",
+     "STEM",
+     "School Stories",
+     "Science & Nature"
+    ]
+   },
+   "flags": [
+    "young_topic"
+   ],
+   "drafted_at": "2026-12-16T22:33:21.689Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Adventure & Mystery",
+   "Animal Stories",
+   "Family & Friends",
+   "Fiction",
+   "Funny",
+   "Math",
+   "Read-Aloud Stories",
+   "STEM",
+   "School Stories",
+   "Science & Nature"
+  ],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+  "title": "The Novel Coronavirus: We Can Stay Safe",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "db698b9c-85bc-4571-9511-1677ff72dce0",
+  "age_band": null,
+  "stage": 3,
+  "tokens": 679,
+  "newWords": 111,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "sick",
+     "topic": "질병"
+    },
+    {
+     "word": "monster",
+     "topic": "공포"
+    }
+   ],
+   "reason": "걸림 낱말 2개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:7",
+    "countable:4",
+    "size_order:9",
+    "why:2"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 3,
+    "wordCount": 679,
+    "newWords": 111,
+    "pictureOnly": false,
+    "tokens": 689
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z",
+   "aloud": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 3~4 나눠서"
+   },
+   "read": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "split.aloud:5-6",
+    "split.read:5-6",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 3,
+    "wordCount": 679,
+    "categories": [
+     "Family & Friends",
+     "Lifeskills",
+     "Non-fiction",
+     "Science & Nature"
+    ]
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Family & Friends",
+   "Lifeskills",
+   "Non-fiction",
+   "Science & Nature"
+  ],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1",
+  "title": "Why Don't Birds Comb Their Hair?",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "c5e1c471-ba87-4fff-ac92-5ed1ec0f9d9e",
+  "age_band": null,
+  "stage": 3,
+  "tokens": 400,
+  "newWords": 45,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "why",
+   "lowest_island": 4,
+   "signals": [
+    "number_words:2",
+    "countable:2",
+    "size_order:3",
+    "compare_pages:1",
+    "why:9",
+    "frame:why don tx5"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 3,
+    "wordCount": 400,
+    "newWords": 45,
+    "pictureOnly": false,
+    "tokens": 407
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z",
+   "aloud": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 3~4 나눠서"
+   },
+   "read": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 3,
+    "wordCount": 400,
+    "categories": [
+     "Animal Stories",
+     "Funny",
+     "Read-Aloud Stories",
+     "STEM",
+     "Science & Nature"
+    ]
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Animal Stories",
+   "Funny",
+   "Read-Aloud Stories",
+   "STEM",
+   "Science & Nature"
+  ],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "530d524a-f26b-4a7f-b87d-4013b18a2d0c",
+  "title": "The Time-Travelling River",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "c4e9d122-2eeb-42db-9b26-201b677c382c",
+  "age_band": null,
+  "stage": 3,
+  "tokens": 826,
+  "newWords": 88,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "die",
+     "topic": "죽음"
+    },
+    {
+     "word": "war",
+     "topic": "폭력"
+    },
+    {
+     "word": "dead",
+     "topic": "죽음"
+    }
+   ],
+   "reason": "걸림 낱말 3개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:3",
+    "countable:1",
+    "shape_same:4",
+    "size_order:7"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 3,
+    "wordCount": 826,
+    "newWords": 88,
+    "pictureOnly": false,
+    "tokens": 826
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z",
+   "aloud": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 3~4 나눠서"
+   },
+   "read": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "split.aloud:5-6",
+    "split.read:5-6",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 3,
+    "wordCount": 826,
+    "categories": [
+     "Non-fiction",
+     "Place & Culture",
+     "STEM",
+     "Science & Nature"
+    ]
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Non-fiction",
+   "Place & Culture",
+   "STEM",
+   "Science & Nature"
+  ],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+  "title": "More or Less? Need to Guess!",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "69fbae61-5208-442c-96de-76c12235c7f3",
+  "age_band": null,
+  "stage": 3,
+  "tokens": 731,
+  "newWords": 65,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:24",
+    "how_many:6",
+    "countable:11",
+    "shape_same:1",
+    "size_order:27",
+    "compare_pages:1",
+    "why:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 3,
+    "wordCount": 731,
+    "newWords": 65,
+    "pictureOnly": false,
+    "tokens": 702
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z",
+   "aloud": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 3~4 나눠서"
+   },
+   "read": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "split.aloud:5-6",
+    "split.read:5-6",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 3,
+    "wordCount": 731,
+    "categories": [
+     "Family & Friends",
+     "Lifeskills",
+     "Math",
+     "STEM"
+    ]
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Family & Friends",
+   "Lifeskills",
+   "Math",
+   "STEM"
+  ],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+  "title": "Tiger, Tiger, Where Are You?",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "87e2ac21-9777-4679-bf2c-58d98bb2641d",
+  "age_band": null,
+  "stage": 2,
+  "tokens": 292,
+  "newWords": 45,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "why:1",
+    "frame:tiger tiger wherex9"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 2,
+    "wordCount": 292,
+    "newWords": 45,
+    "pictureOnly": false,
+    "tokens": 291
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+   },
+   "flags": [
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "lower_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 2,
+    "wordCount": 292,
+    "categories": [
+     "Adventure & Mystery",
+     "Animal Stories",
+     "Award Winning",
+     "Non-fiction",
+     "Place & Culture",
+     "STEM",
+     "Science & Nature"
+    ]
+   },
+   "drafted_at": "2026-12-16T22:33:21.689Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Adventure & Mystery",
+   "Animal Stories",
+   "Award Winning",
+   "Non-fiction",
+   "Place & Culture",
+   "STEM",
+   "Science & Nature"
+  ],
+  "needs_judge": true,
+  "slate": null
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "books": 7,
+ "agree_kids": 6,
+ "agree_other": 1,
+ "disagree_or_hold": 0,
+ "loop": {
+  "find_count": 5,
+  "why": 1,
+  "none": 1
+ },
+ "stage": {
+  "2": 3,
+  "3": 4
+ }
+}
