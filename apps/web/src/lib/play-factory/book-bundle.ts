@@ -51,6 +51,21 @@ export interface PlayBookBundleElements {
   guide?: PlayGuidePack
   /** 계약 판 3 — 미리 만날 낱말·이름·층 표시(story-words.ts readPremeet) — 선택. bundleTemplate 에 넣지 않는다. */
   premeet?: PremeetMaterial
+  /**
+   * 계약 판 4 — 「다음 앱 층」 자리(PLAY_SCOPE_KR_DESIGN §6.3). 겹치는 2~3단계 책은 꾸러미를 한 번 만들어 Play 층과
+   * 다음 앱 층을 같이 둔다. 내용(다시 읽기·줄여 쓰기 모범·낱말)은 다음 앱 설계가 정한다 — 지금은 빈 자리만. Play 는 읽지 않는다.
+   * bundleTemplate 에 넣지 않는다(옛 해시 보존).
+   */
+  next_app?: NextAppLayer | null
+}
+
+/** 다음 앱 층 — 모양은 아직 정하지 않았다. 판(schema)만 두고 나머지 키는 다음 앱 설계가 더한다. */
+export interface NextAppLayer { schema?: string; [key: string]: unknown }
+
+/** elements 에서 다음 앱 층을 읽는다 — 없거나 객체가 아니면 null(빈 자리). Play 화면·관문은 이 값을 보지 않는다. */
+export function readNextAppLayer(e: unknown): NextAppLayer | null {
+  const v = e && typeof e === 'object' && !Array.isArray(e) ? (e as Record<string, unknown>).next_app : null
+  return v && typeof v === 'object' && !Array.isArray(v) ? (v as NextAppLayer) : null
 }
 
 /** 꾸러미 → 공용 계약 BookMaterials(materialReadiness 입력). 이해 질문 칸은 motto_questions 를 쓴다. */

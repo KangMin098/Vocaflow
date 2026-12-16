@@ -8,23 +8,25 @@ const NOW = '2026-12-15T00:00:00.000Z'
 const d = (stage: number | null, wordCount: number | null = 100, newWords: number | null = 3, pictureOnly = true, ccBy = false) => draftPlayUsage({ stage, wordCount, newWords, pictureOnly, ccBy }, NOW)
 
 describe('draftPlayUsage — §3.2 table', () => {
-  it('stage 1: walk 1-2, aloud 1-4, read 3-6', () => {
+  it('stage 1: walk 1-2, aloud 1-4, read 3-6 + open sea', () => {
     const u = d(1)
     expect(u.walk?.bands).toEqual(['1-2'])
     expect(u.aloud?.bands).toEqual(['1-2', '3-4'])
-    expect(u.read).toMatchObject({ bands: ['3-4', '5-6'], mode: 'together_to_alone', status: 'draft' })
+    expect(u.read).toMatchObject({ bands: ['3-4', '5-6', 'open'], mode: 'together_to_alone', status: 'draft' })
     expect(u.flags).toBeUndefined()
   })
-  it('stage 3 skips islands 1-2, stage 4 only aloud 5-6 split', () => {
+  it('stage 3 skips islands 1-2 and reads in open sea; stage 4 aloud 5-6 + open, read together only in open sea', () => {
     expect(d(3).walk).toBeUndefined()
     expect(d(3).aloud?.bands).toEqual(['3-4', '5-6'])
+    expect(d(3).read).toMatchObject({ bands: ['5-6', 'open'], mode: 'together_to_alone' })
+    expect(d(2).read?.bands).toEqual(['3-4', '5-6', 'open'])
     const u4 = d(4)
-    expect(u4.aloud).toMatchObject({ bands: ['5-6'], mode: 'split' })
-    expect(u4.read).toBeUndefined()
+    expect(u4.aloud).toMatchObject({ bands: ['5-6', 'open'], mode: 'split' })
+    expect(u4.read).toMatchObject({ bands: ['open'], mode: 'together' })
     expect(u4.flags).toContain('alone_next_app')
   })
   it('wordless book: picture walk only when pictures carry meaning', () => {
-    expect(d(0).walk?.bands).toEqual(['1-2', '3-4', '5-6'])
+    expect(d(0).walk?.bands).toEqual(['1-2', '3-4', '5-6', 'open'])
     expect(d(0, null, null, false).walk?.status).toBe('rejected')
   })
   it('length rule splits over band limit; >1000 offers abridged only for CC BY', () => {
@@ -122,7 +124,7 @@ describe('buildUsageCoverage', () => {
     expect(cov.total).toEqual({ total: 3, judged: 1, withUse: 1, published: 1 })
     expect(cov.byStage['1']).toEqual({ total: 2, judged: 1, withUse: 1, published: 1 })
     expect(cov.byStage.none.total).toBe(1)
-    expect(cov.byBand).toEqual({ '1-2': 1, '3-4': 1, '5-6': 1 })
+    expect(cov.byBand).toEqual({ '1-2': 1, '3-4': 1, '5-6': 1, open: 1 })
     expect(cov.words).toEqual({ used: 3, gated: 2, pending: 1, ratio: 2 / 3 })
   })
 })

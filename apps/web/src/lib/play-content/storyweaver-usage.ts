@@ -10,9 +10,10 @@ export type UsageKind = (typeof USAGE_KINDS)[number]
 export const USAGE_KIND_KO: Record<UsageKind, string> = { walk: '그림 산책', aloud: '읽어 주기', read: '같이·혼자 읽기', play_edition: '줄인 판' }
 
 export type UsageStatus = 'draft' | 'confirmed' | 'rejected'
-/** 섬 구간 — 판정표의 세 칸(섬 1~2 · 3~4 · 5~6). */
-export type IslandBand = '1-2' | '3-4' | '5-6'
-export const ISLAND_BANDS: readonly IslandBand[] = ['1-2', '3-4', '5-6']
+/** 섬 구간 — 판정표의 네 칸(섬 1~2 · 3~4 · 5~6 · 열린 바다). 열린 바다(open)는 섬 6 뒤 코스 없는 구역(PLAY_SCOPE_KR_DESIGN §4.2). */
+export type IslandBand = '1-2' | '3-4' | '5-6' | 'open'
+export const ISLAND_BANDS: readonly IslandBand[] = ['1-2', '3-4', '5-6', 'open']
+export const ISLAND_BAND_KO: Record<IslandBand, string> = { '1-2': '섬 1~2', '3-4': '섬 3~4', '5-6': '섬 5~6', open: '열린 바다' }
 
 /** 판정표 한 칸에서의 방식 — 나눠서·같이→혼자 같은 꼬리표. */
 export type UsageMode = 'plain' | 'split' | 'together' | 'together_to_alone' | 'alone' | 'speak' | 'write'
@@ -40,7 +41,7 @@ export interface PlayUsage {
 /** 출발값(§3.2·§3.4·§3.6). */
 export const USAGE_DEFAULTS = {
   /** 한 번에 듣거나 읽는 양 — 넘으면 나눈다. */
-  lengthLimit: { '1-2': 150, '3-4': 350, '5-6': 650 } as Record<IslandBand, number>,
+  lengthLimit: { '1-2': 150, '3-4': 350, '5-6': 650, open: 1000 } as Record<IslandBand, number>,
   /** 이 길이를 넘으면 나눠 읽어 주거나 줄인 판. */
   abridgeOver: 1000,
   /** 미리 만나기 상한 — 책당 가르치는 낱말(미리 만나기) 최대 수. 나머지 새 낱말은 문맥으로 만난다. */
@@ -118,3 +119,32 @@ export function storyWordGateMissing(w: StoryWordGateInput): string[] {
   return m
 }
 export const storyWordGatePassed = (w: StoryWordGateInput) => storyWordGateMissing(w).length === 0
+
+// ── 내용 나이(PLAY_SCOPE_KR_DESIGN §3.3·§7) ─────────────────────────────────
+// 저장 자리: library_seed_catalog.curation_meta.content_age(선택 키, 마이그레이션 없음). 자동 초안 + 큐레이터 확정.
+// 같은 수준 안에서 나이에 맞는 책을 고르는 표시다 — 아이 화면에 등급처럼 보이지 않는다(보호자·어드민용).
+export const CONTENT_AGES = ['preschool', 'lower_primary', 'middle_primary'] as const
+export type ContentAge = (typeof CONTENT_AGES)[number]
+export const CONTENT_AGE_KO: Record<ContentAge, string> = { preschool: '유아', lower_primary: '초등 저학년', middle_primary: '초등 중학년' }
+
+export interface ContentAgeMeta {
+  /** 확정 전에는 초안 값, 확정 뒤에는 큐레이터가 고른 값. null = 판단할 근거 없음(단계 모름). */
+  value: ContentAge | null
+  status: 'draft' | 'confirmed'
+  basis?: { stage: number | null; wordCount: number | null; categories?: string[] }
+  flags?: string[]
+  drafted_at?: string
+  confirmed_by?: string
+  confirmed_at?: string
+}
+
+export function readContentAge(meta: unknown): ContentAgeMeta | null {
+  const a = isObj(meta) ? meta.content_age : null
+  if (!isObj(a) || (a.status !== 'draft' && a.status !== 'confirmed')) return null
+  const value = CONTENT_AGES.includes(a.value as ContentAge) ? (a.value as ContentAge) : null
+  const out: ContentAgeMeta = { value, status: a.status }
+  if (isObj(a.basis)) out.basis = a.basis as ContentAgeMeta['basis']
+  if (Array.isArray(a.flags)) out.flags = a.flags.filter((f): f is string => typeof f === 'string')
+  for (const k of ['drafted_at', 'confirmed_by', 'confirmed_at'] as const) if (typeof a[k] === 'string') out[k] = a[k] as string
+  return out
+}

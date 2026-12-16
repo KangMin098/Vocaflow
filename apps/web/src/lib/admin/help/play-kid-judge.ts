@@ -21,6 +21,7 @@ export const PLAY_KID_JUDGE_HELP: HelpRegistry = {
         { label: 'AI 제안 Claude·Codex(ai_review)', detail: '2026-12-16 미판정 CC BY 157권에 대해 Claude 서브에이전트와 Codex CLI 가 쪽 글 전부를 읽고 따로 낸 제안입니다(lib/play-factory/kid-judge-ai-20261216.json). 판정이 아니며 저장되지 않습니다. 「두 AI 같음: 아이용」인 142권만 age_band 쓰기 SQL 이 사용자 승인 대기로 준비돼 있습니다. 다르면 본문을 직접 보세요. 섬 2 후보 중 남았던 1권(Toothpaste)은 같은 방법으로 kid-judge-ai-island2-20261216.json 에 더해 승인 kid-ai-island2-20261216 으로 적용됐습니다. 카탈로그에서 새로 적재한 섬 2 후보 6권(Buttons 등)은 kid-judge-ai-island2b-20261216.json · 승인 kid-ai-island2b-20261216 으로 적용됐습니다.' },
         { label: '제안 채우기', detail: '제안이 있는 책의 고르기만 채웁니다. 저장하지 않습니다 — 사람이 보고 고친 뒤 저장해야 기록됩니다.' },
         { label: '재고 표', detail: 'age_band=kids 이고 CC BY 인 책을 레벨(StoryWeaver 레벨, 없으면 V-Level) × 고리 유형(curation_metadata.play_loop, 초안 포함)으로 셉니다.' },
+        { label: '열린 바다 재고', detail: '섬 6 뒤 코스 없는 구역(PLAY_SCOPE_KR_DESIGN §4·§7)의 재고입니다. 레벨이 없어 StoryWeaver 단계 2·3·4 × 고리 유형으로 셉니다. 「쓸 수 있음」= 아이용 + CC BY, 「부족」= 단계마다 최소 90권(출발값 · 석 달 분)과의 차이, 「판정 전 CC BY」= 아이용 판정을 하면 늘 수 있는 몫, 「입고 전(카탈로그)」= library_seed_catalog 에 있으나 아직 들어오지 않은 StoryWeaver 영어 책. 까닭·견주어 말하기·알아보기가 열린 바다 고리라 앞에 둡니다. 세 단계가 모두 90권을 넘으면 「열 수 있음」. 출처에 단계가 없는 책(African Storybook 등)은 세지 않습니다.' },
         { label: '권리 관문 밖', detail: 'CC BY 가 아닌 책(주로 GDL)은 판정해도 꾸러미를 만들 수 없습니다. 목록 뒤쪽에 놓입니다.' },
       ],
       cautions: [

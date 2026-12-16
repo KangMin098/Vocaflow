@@ -16,11 +16,13 @@ type Rows = { data: Record<string, unknown>[] | null; error: { message: string }
 const PAGE = 1000
 const MAX_PAGES = 40
 
-export interface UsageBoardBook { id: string; title: string; stage: number | null; wordCount: number | null; meta: unknown; published: boolean }
+export interface UsageBoardBook { id: string; title: string; stage: number | null; wordCount: number | null; categories: string[]; meta: unknown; published: boolean }
 
-const stageOf = (v: unknown): number | null => {
-  const n = Number(v)
-  return Number.isInteger(n) && n >= 1 && n <= 4 ? n : null
+/** 카탈로그 단계 — StoryWeaver 레벨 1~4, 레벨이 없고 글 없는 책·그림 찾기 주제면 0(판정표 첫 줄). */
+export const catalogStage = (level: unknown, categories: unknown): number | null => {
+  const n = Number(level)
+  if (level !== null && level !== undefined && level !== '' && Number.isInteger(n) && n >= 1 && n <= 4) return n
+  return Array.isArray(categories) && categories.some((c) => c === 'Wordless Stories' || c === 'Spotting Books') ? 0 : null
 }
 
 async function paged(q: (from: number, to: number) => Promise<Rows>, label: string): Promise<Record<string, unknown>[]> {
@@ -38,7 +40,7 @@ export type LadderCounts = ReturnType<typeof ladderNewWords>
 
 export async function loadUsageBoard(client: SupabaseClient = createAdminClient() as unknown as SupabaseClient): Promise<{ books: UsageBoardBook[]; publishedWords: string[]; gatedWords: string[]; ladder: LadderCounts }> {
   const [catalog, bundles, gated] = await Promise.all([
-    paged((a, b) => client.from('library_seed_catalog').select('id,title,word_count,imported_book_id,level:curation_meta->storyweaver->>level,play_usage:curation_meta->play_usage').ilike('source', '%storyweaver%').eq('language', 'en').order('id').range(a, b) as unknown as Promise<Rows>, 'StoryWeaver 카탈로그'),
+    paged((a, b) => client.from('library_seed_catalog').select('id,title,word_count,imported_book_id,level:curation_meta->storyweaver->>level,categories:curation_meta->storyweaver->categories,play_usage:curation_meta->play_usage,content_age:curation_meta->content_age').ilike('source', '%storyweaver%').eq('language', 'en').order('id').range(a, b) as unknown as Promise<Rows>, 'StoryWeaver 카탈로그'),
     client.from('play_book_bundles').select('book_id,status').in('status', ['approved', 'published']).limit(1000) as unknown as Promise<Rows>,
     paged((a, b) => client.from('dictionary_kid_core').select('word').order('word').range(a, b) as unknown as Promise<Rows>, '관문 통과 낱말'),
   ])
@@ -47,9 +49,10 @@ export async function loadUsageBoard(client: SupabaseClient = createAdminClient(
   const books = catalog.map((r) => ({
     id: String(r.id),
     title: String(r.title ?? ''),
-    stage: stageOf(r.level),
+    stage: catalogStage(r.level, r.categories),
     wordCount: typeof r.word_count === 'number' ? r.word_count : null,
-    meta: { play_usage: r.play_usage },
+    categories: Array.isArray(r.categories) ? r.categories.filter((c): c is string => typeof c === 'string') : [],
+    meta: { play_usage: r.play_usage, content_age: r.content_age },
     published: typeof r.imported_book_id === 'string' && pubIds.has(r.imported_book_id),
   }))
   let publishedWords: string[] = []

@@ -13,6 +13,9 @@ import kidAiFile from '@/lib/play-factory/kid-judge-ai-20261216.json'
 import kidAiIsland2File from '@/lib/play-factory/kid-judge-ai-island2-20261216.json'
 import kidAiIsland2bFile from '@/lib/play-factory/kid-judge-ai-island2b-20261216.json'
 import { loadKidJudgeBooks } from '@/lib/play-factory/kid-judge-server'
+import { OPEN_SEA_LOOPS, openSeaReady, openSeaStock } from '@/lib/play-factory/open-sea'
+import { loadOpenSeaCatalogCounts } from '@/lib/play-factory/open-sea-server'
+import { LOOP_KINDS } from '@/lib/play-factory/guide-pack'
 
 import { KidJudgeQueue, type KidQueueItem } from './KidJudgeQueue'
 
@@ -23,7 +26,8 @@ export default async function AdminPlayKidJudgePage() {
   await requireAdmin('/admin/play/kid-judge')
   let books: Awaited<ReturnType<typeof loadKidJudgeBooks>> = []
   let failed: string | null = null
-  try { books = await loadKidJudgeBooks() } catch (e) { failed = e instanceof Error ? e.message : '조회 실패' }
+  let catalogCounts: Awaited<ReturnType<typeof loadOpenSeaCatalogCounts>> = {}
+  try { [books, catalogCounts] = await Promise.all([loadKidJudgeBooks(), loadOpenSeaCatalogCounts()]) } catch (e) { failed = e instanceof Error ? e.message : '조회 실패' }
 
   // 대기열 순서: 권리 통과 → 모으기·잇기(섬 2, 가장 모자람) → 나머지 고리 → 판정 보류 → 레벨.
   const rank = (loop: string | null) => (loop === 'sort_pattern' ? 0 : loop ? 1 : 2)
@@ -34,6 +38,8 @@ export default async function AdminPlayKidJudgePage() {
     .map((b) => ({ id: b.id, title: b.title, source: b.source, status: b.status, level: levelLabel(b), loop: b.loop ? LOOP_KIND_KO[b.loop] : '판정 보류', rights: rightsOk(b.license), pages: b.pages, suggestion: suggestKidBand(b), ai: ai.get(b.id) ?? null }))
   const inv = kidInventory(books)
   const kidsTotal = inv.reduce((s, c) => s + c.count, 0)
+  const sea = openSeaStock(books, catalogCounts)
+  const loopCols = [...OPEN_SEA_LOOPS, ...LOOP_KINDS.filter((k) => !OPEN_SEA_LOOPS.includes(k))]
 
   return (
     <>
@@ -47,6 +53,15 @@ export default async function AdminPlayKidJudgePage() {
               <thead><tr><th scope="col" className="pr-4 text-left">레벨</th><th scope="col" className="pr-4 text-left">고리</th><th scope="col" className="text-right">권</th></tr></thead>
               <tbody>{inv.map((c) => <tr key={`${c.level}|${c.loop}`}><td className="pr-4">{c.level}</td><td className="pr-4">{c.loop}</td><td className="text-right">{c.count}</td></tr>)}</tbody>
             </table>
+          </section>
+          <section aria-label="열린 바다 재고" className="mb-6">
+            <h2 className="mb-2 font-display text-[15px] font-[600]">열린 바다 재고 (책 단계 × 고리 유형 · 최소 {sea.min}권/단계) — {openSeaReady(sea.stages) ? '열 수 있음' : '아직 열 수 없음'}</h2>
+            <div className="overflow-x-auto">
+              <table className="text-[13px]">
+                <thead><tr><th scope="col" className="pr-4 text-left">단계</th><th scope="col" className="pr-3 text-right">쓸 수 있음</th><th scope="col" className="pr-3 text-right">부족</th>{loopCols.map((k) => <th key={k} scope="col" className="pr-3 text-right">{LOOP_KIND_KO[k]}</th>)}<th scope="col" className="pr-3 text-right">고리 전</th><th scope="col" className="pr-3 text-right">판정 전 CC BY</th><th scope="col" className="pr-3 text-right">입고</th><th scope="col" className="text-right">입고 전(카탈로그)</th></tr></thead>
+                <tbody>{[...sea.stages.map((r) => ({ key: `${r.stage}단계`, r })), { key: '계', r: sea.total }].map(({ key, r }) => <tr key={key}><td className="pr-4">{key}</td><td className="pr-3 text-right">{r.usable}</td><td className="pr-3 text-right">{r.shortfall}</td>{loopCols.map((k) => <td key={k} className="pr-3 text-right">{r.byLoop[k]}</td>)}<td className="pr-3 text-right">{r.byLoop.none}</td><td className="pr-3 text-right">{r.unjudged}</td><td className="pr-3 text-right">{r.imported}</td><td className="text-right">{r.catalogOnly}</td></tr>)}</tbody>
+              </table>
+            </div>
           </section>
           <KidJudgeQueue items={items} />
         </>

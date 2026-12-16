@@ -5,12 +5,16 @@
 // 저장(curation_meta.play_usage)은 DB 쓰기라 usageUpdateSql 로 SQL 만 만든다 — 승인 뒤 적용.
 
 import {
+  CONTENT_AGES,
   ISLAND_BANDS,
   USAGE_DEFAULTS,
   USAGE_KINDS,
+  readContentAge,
   readPlayUsage,
   usageHasUse,
   usageJudged,
+  type ContentAge,
+  type ContentAgeMeta,
   type IslandBand,
   type PlayUsage,
   type UsageEntry,
@@ -56,20 +60,21 @@ export function draftPlayUsage(input: UsageDraftInput, now: string): PlayUsage {
     return u
   }
   if (stage === 0) {
-    u.walk = pictureOnly ? e(['1-2', '3-4', '5-6'], 'plain', '섬 3~4 그림 보고 말하기 · 섬 5~6 그림 보고 쓰기') : { bands: [], status: 'rejected', reason: '그림만으로 이해되지 않는 글 없는 책' }
+    u.walk = pictureOnly ? e(['1-2', '3-4', '5-6', 'open'], 'plain', '섬 3~4 그림 보고 말하기 · 섬 5~6 그림 보고 쓰기 · 열린 바다 이야기 지어 말하고 쓰기') : { bands: [], status: 'rejected', reason: '그림만으로 이해되지 않는 글 없는 책' }
   } else if (stage === 1) {
     u.walk = e(['1-2'])
     u.aloud = e(['1-2', '3-4'])
-    u.read = e(['3-4', '5-6'], 'together_to_alone', '섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기')
+    u.read = e(['3-4', '5-6', 'open'], 'together_to_alone', '섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)')
   } else if (stage === 2) {
     u.walk = e(['1-2'])
     u.aloud = e(['3-4'])
-    u.read = e(['3-4', '5-6'], 'together_to_alone', '섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기')
+    u.read = e(['3-4', '5-6', 'open'], 'together_to_alone', '섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기')
   } else if (stage === 3) {
     u.aloud = e(['3-4', '5-6'], 'split', '섬 3~4 나눠서')
-    u.read = e(['5-6'], 'together')
+    u.read = e(['5-6', 'open'], 'together_to_alone', '섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기')
   } else {
-    u.aloud = e(['5-6'], 'split')
+    u.aloud = e(['5-6', 'open'], 'split', '섬 5~6 나눠서 · 열린 바다 읽어 주기')
+    u.read = e(['open'], 'together', '열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫')
     flags.push('alone_next_app')
   }
   if (stage > 0 && u.walk && !pictureOnly) u.walk = { bands: [], status: 'rejected', reason: '그림만으로 장면이 이해되지 않음' }
@@ -174,7 +179,7 @@ const cell = (): CoverageCell => ({ total: 0, judged: 0, withUse: 0, published: 
 export function buildUsageCoverage(rows: readonly CoverageRow[], publishedWords: readonly string[] = [], gatedWords: readonly string[] = []): UsageCoverage {
   const total = cell()
   const byStage: Record<string, CoverageCell> = {}
-  const byBand: Record<IslandBand, number> = { '1-2': 0, '3-4': 0, '5-6': 0 }
+  const byBand: Record<IslandBand, number> = { '1-2': 0, '3-4': 0, '5-6': 0, open: 0 }
   for (const r of rows) {
     const key = r.stage === null ? 'none' : String(r.stage)
     const c = (byStage[key] ??= cell())
@@ -193,4 +198,81 @@ export function buildUsageCoverage(rows: readonly CoverageRow[], publishedWords:
   const gated = new Set(gatedWords.map((w) => w.toLowerCase()))
   const passed = [...used].filter((w) => gated.has(w)).length
   return { total, byStage, byBand, words: { used: used.size, gated: passed, pending: used.size - passed, ratio: used.size ? passed / used.size : null } }
+}
+
+// ── 열린 바다 다시 계산(S2) ────────────────────────────────────────────────
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+
+/**
+ * 이미 저장된 play_usage 초안에 새 판정표(열린 바다 열)를 합친다 — 모르는 키(ai_review 등)와 확정·불가 칸은 그대로 둔다.
+ * 초안 칸은 새 초안의 섬 구간을 더한다(뺄 칸은 없다 — 열린 바다만 늘었다). 없던 칸은 새 초안 칸을 넣는다.
+ * 확정된 판정(confirmed_at 있음)은 건드리지 않는다. 바뀐 것이 없으면 null.
+ */
+export function mergeUsageRecompute(existing: unknown, draft: PlayUsage): Record<string, unknown> | null {
+  if (!isObj(existing)) return { ...draft }
+  if (typeof existing.confirmed_at === 'string') return null
+  const out: Record<string, unknown> = { ...existing }
+  let changed = false
+  for (const k of USAGE_KINDS) {
+    const d = draft[k]
+    if (!d || d.status !== 'draft') continue
+    const cur = existing[k]
+    if (!isObj(cur)) { out[k] = d; changed = true; continue }
+    if (cur.status !== 'draft' || !Array.isArray(cur.bands)) continue
+    const add = d.bands.filter((b) => !(cur.bands as unknown[]).includes(b))
+    if (!add.length) continue
+    const bands = ISLAND_BANDS.filter((b) => (cur.bands as unknown[]).includes(b) || add.includes(b))
+    out[k] = { ...cur, bands, ...(d.reason && add.includes('open') ? { reason: d.reason } : {}) }
+    changed = true
+  }
+  if (!changed) return null
+  out.open_sea_recomputed = true
+  return out
+}
+
+// ── 내용 나이 초안(S1) ────────────────────────────────────────────────────
+/** 나이를 올리는 주제(무거운 내용) — 1단계라도 유아 책으로 두지 않는다. */
+const OLDER_CATEGORIES = ['Biographies', 'History', 'History and Culture', 'Classics', 'Scary', 'Plays']
+/** 유아 쪽으로 두는 주제 — 그림이 이끄는 책. */
+const YOUNG_CATEGORIES = ['Wordless Stories', 'Spotting Books', 'Flashcards', 'Read-Aloud Stories']
+
+export interface ContentAgeInput { stage: number | null; wordCount: number | null; categories?: readonly string[] }
+
+/** 자동 초안: 단계가 바탕(0·1 유아 · 2 초등 저학년 · 3·4 초등 중학년), 무거운 주제·긴 글은 한 칸 올린다. now 주입. */
+export function draftContentAge(input: ContentAgeInput, now: string): ContentAgeMeta {
+  const cats = [...(input.categories ?? [])]
+  const flags: string[] = []
+  const basis = { stage: input.stage, wordCount: input.wordCount, ...(cats.length ? { categories: cats } : {}) }
+  if (input.stage === null || !Number.isInteger(input.stage) || input.stage < 0 || input.stage > 4) return { value: null, status: 'draft', basis, flags: ['stage_unknown'], drafted_at: now }
+  let i = input.stage <= 1 ? 0 : input.stage === 2 ? 1 : 2
+  if (cats.some((c) => OLDER_CATEGORIES.includes(c)) && i < 2) { i++; flags.push('older_topic') }
+  else if (input.wordCount !== null && input.wordCount > 600 && i < 2) { i++; flags.push('long_text') }
+  if (i === 1 && input.stage! <= 2 && cats.some((c) => YOUNG_CATEGORIES.includes(c)) && !flags.length) { i--; flags.push('young_topic') }
+  return { value: CONTENT_AGES[i] as ContentAge, status: 'draft', basis, ...(flags.length ? { flags } : {}), drafted_at: now }
+}
+
+/** 큐레이터 확정 — 값을 고르고 계정을 남긴다. */
+export function confirmContentAge(cur: ContentAgeMeta | null, value: ContentAge, actor: string, now: string): { ok: true; meta: ContentAgeMeta } | { ok: false; error: string } {
+  if (!actor.trim()) return { ok: false, error: '확정한 계정이 필요합니다' }
+  if (!CONTENT_AGES.includes(value)) return { ok: false, error: '내용 나이 값이 틀렸습니다' }
+  return { ok: true, meta: { ...(cur ?? {}), value, status: 'confirmed', confirmed_by: actor, confirmed_at: now } }
+}
+
+/** 내용 나이 분포 — 키 'none' = 표시 없음(또는 판단 불가). */
+export function contentAgeCounts(metas: readonly unknown[]): Record<ContentAge | 'none', { draft: number; confirmed: number }> {
+  const out = { preschool: { draft: 0, confirmed: 0 }, lower_primary: { draft: 0, confirmed: 0 }, middle_primary: { draft: 0, confirmed: 0 }, none: { draft: 0, confirmed: 0 } }
+  for (const m of metas) {
+    const a = readContentAge(m)
+    const k = a?.value ?? 'none'
+    out[k][a?.status === 'confirmed' ? 'confirmed' : 'draft']++
+  }
+  return out
+}
+
+/** 승인 대상 SQL — content_age 키 하나만 바꾼다(다른 curation_meta 키 보존). */
+export function contentAgeUpdateSql(rows: readonly { id: string; meta: ContentAgeMeta }[]): string {
+  return rows
+    .filter((r) => /^[0-9a-f-]{36}$/i.test(r.id))
+    .map((r) => `update library_seed_catalog set curation_meta = jsonb_set(coalesce(curation_meta, '{}'::jsonb), '{content_age}', ${sqlStr(JSON.stringify(r.meta))}::jsonb, true) where id = ${sqlStr(r.id)};`)
+    .join('\n')
 }
