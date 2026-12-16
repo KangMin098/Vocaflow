@@ -50,3 +50,16 @@ describe('섬 1~3 읽기 화면 한국어 글', () => {
     expect(visible).not.toMatch(/[가-힣]/)
   })
 })
+
+describe('섬 1~3 우편 카드', () => {
+  it('pipKo 가 비면(섬 1~3) 버튼·완료 표시에 글자 없이 aria 만', async () => {
+    const { PlayGuideMailCard } = await import('../PlayGuideMailCard')
+    const done = vi.fn()
+    await act(async () => root.render(<PlayGuideMailCard title="Fish" en="Count the fish at home." pipKo="" done={false} onDidIt={done} />))
+    const visible = [...host.querySelectorAll('*')].flatMap(el => [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent ?? '')).join('')
+    expect(visible).not.toMatch(/[가-힣]/)
+    await act(async () => host.querySelector<HTMLButtonElement>('button[aria-label="해 봤어요"]')!.click())
+    expect(done).toHaveBeenCalledOnce()
+    expect(host.querySelector('[aria-label="한 일"]')).not.toBeNull()
+  })
+})

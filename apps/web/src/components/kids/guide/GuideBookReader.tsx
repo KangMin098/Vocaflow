@@ -125,6 +125,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
 
   function go(next: number) {
     stop()
+    setWordAt(null) // 쉬어 가기·끝으로 빠질 때도 낱말 짚기 타이머를 멈춘다(독립 검토)
     if (timer.current) clearTimeout(timer.current)
     if (next >= book.pages.length) { onFinish(); return }
     // 나눠 읽기: 앞으로 넘겨 새 부분에 들어서면 쉬어 가는 자리를 한 번 보여 준다

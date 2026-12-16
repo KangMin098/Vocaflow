@@ -28,7 +28,7 @@ export function PlayGuardianScope({ load, exportCarry, saveGrade }: { load: () =
     try {
       const data = await exportCarry()
       const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
-      const a = document.createElement('a'); a.href = url; a.download = 'play-carry.json'; a.click(); URL.revokeObjectURL(url)
+      const a = document.createElement('a'); a.href = url; a.download = 'play-carry.json'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000)
       setSaving('idle')
     } catch { setSaving('failed') }
   }
