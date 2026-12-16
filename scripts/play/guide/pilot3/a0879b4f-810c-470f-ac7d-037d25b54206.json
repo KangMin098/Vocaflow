@@ -4,18 +4,57 @@
   "pageCount": 8,
   "elements": {
     "schema": "vocaflow/play-book-bundle@1",
-    "opening": { "illustration": 0, "word": "shoes" },
-    "story": { "source": "original" },
-    "words": ["shoes", "sun", "hug"],
+    "opening": {
+      "illustration": 5,
+      "word": "boots"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "shoes",
+      "sun",
+      "hug"
+    ],
     "level": 2,
     "questions": [
-      { "prompt_ko": "물웅덩이에 서 있는 흙 묻은 장화 그림은?", "choices": [4, 5, 2], "answer": 1 },
-      { "prompt_ko": "토끼 귀가 달린 분홍 슬리퍼 그림은?", "choices": [7, 6, 3], "answer": 0 },
-      { "prompt_ko": "파란 바닥에 빨간 끈이 달린 신발 그림은?", "choices": [3, 2, 1], "answer": 2 }
+      {
+        "prompt_ko": "물웅덩이에 서 있는 흙 묻은 장화 그림은?",
+        "choices": [
+          4,
+          5,
+          2
+        ],
+        "answer": 1
+      },
+      {
+        "prompt_ko": "토끼 귀가 달린 분홍 슬리퍼 그림은?",
+        "choices": [
+          7,
+          6,
+          3
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "파란 바닥에 빨간 끈이 달린 신발 그림은?",
+        "choices": [
+          3,
+          2,
+          1
+        ],
+        "answer": 2
+      }
     ],
-    "try": { "kind": "hidden_picture", "note_ko": "첫 쪽 신발 모음에서 토끼 얼굴이 있는 슬리퍼를 찾아 짚어요" },
+    "try": {
+      "kind": "hidden_picture",
+      "note_ko": "첫 쪽 신발 모음에서 토끼 얼굴이 있는 슬리퍼를 찾아 짚어요"
+    },
     "home_mission_ko": "현관 신발을 색깔별로 모아 영어로 색을 말해 봐요",
-    "talk_card": { "question_ko": "초록 신발이 있었어?", "answer_en": "Yes, I see green shoes." },
+    "talk_card": {
+      "question_ko": "초록 신발이 있었어?",
+      "answer_en": "Yes, they are green."
+    },
     "guide": {
       "version": 1,
       "grade": "B",
@@ -24,9 +63,15 @@
       "loop": {
         "kind": "sort_pattern",
         "question_en": "Are the shoes the same?",
-        "options": ["same", "different"],
+        "options": [
+          "same",
+          "different"
+        ],
         "evidence_page": 0,
-        "check": { "method": "drag_group", "answer": "green" },
+        "check": {
+          "method": "drag_group",
+          "answer": "green"
+        },
         "estimate_scored": false,
         "signals": [
           "p1(idx 0) 「There are shoes for all occasions」 — 일곱 켤레가 한 그림에",
@@ -38,23 +83,60 @@
       "page_notes": {
         "page": 0,
         "items": [
-          { "label": "black 1", "x": 16, "y": 59, "group": "black" },
-          { "label": "black 2", "x": 27, "y": 61, "group": "black" },
-          { "label": "brown 1", "x": 47, "y": 54, "group": "brown" },
-          { "label": "brown 2", "x": 58, "y": 55, "group": "brown" },
-          { "label": "green 1", "x": 73, "y": 72, "group": "green" },
-          { "label": "green 2", "x": 63, "y": 80, "group": "green" }
+          {
+            "label": "black 1",
+            "x": 16,
+            "y": 59,
+            "group": "black"
+          },
+          {
+            "label": "black 2",
+            "x": 27,
+            "y": 61,
+            "group": "black"
+          },
+          {
+            "label": "brown 1",
+            "x": 47,
+            "y": 54,
+            "group": "brown"
+          },
+          {
+            "label": "brown 2",
+            "x": 58,
+            "y": 55,
+            "group": "brown"
+          },
+          {
+            "label": "green 1",
+            "x": 73,
+            "y": 72,
+            "group": "green"
+          },
+          {
+            "label": "green 2",
+            "x": 63,
+            "y": 80,
+            "group": "green"
+          }
         ]
       },
       "linkKind": "find",
-      "abilities": ["observe", "classify"],
+      "abilities": [
+        "observe",
+        "classify"
+      ],
       "hasFacts": false,
       "moments": {
         "open": {
           "parentKo": "신발들이 다 같은 색일까, 다를까? 먼저 골라 봐.",
           "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
           "pipKo": "신발 색이 다 같아 보여? 너는 어떻게 생각해?",
-          "replies": ["재밌는 생각이다!", "같이 모아 보자.", "잘 골랐어."],
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
           "en": "Are the shoes the same?",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
@@ -63,7 +145,11 @@
           "parentTipKo": "검정 장화와 갈색 장화는 모양이 비슷해도 색이 달라요.",
           "en": "Green shoes are the same.",
           "pipKo": "초록 신발을 모아 줘!",
-          "replies": ["모아 보니 알겠지?", "초록 신발 다 찾았네!", "눈이 좋다!"],
+          "replies": [
+            "모아 보니 알겠지?",
+            "초록 신발 다 찾았네!",
+            "눈이 좋다!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "link": {
@@ -71,9 +157,15 @@
           "parentTipKo": "그림이나 사진 속 신발이어도 충분해요.",
           "en": "Where are the green shoes?",
           "pipKo": "신발을 찾으면 무슨 색인지 알려 줘!",
-          "replies": ["우와, 그런 색도 있구나!", "하나 더 찾아볼까?", "신발 탐정이네!"],
+          "replies": [
+            "우와, 그런 색도 있구나!",
+            "하나 더 찾아볼까?",
+            "신발 탐정이네!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
-          "answer": { "kind": "did_it" }
+          "answer": {
+            "kind": "did_it"
+          }
         }
       }
     }

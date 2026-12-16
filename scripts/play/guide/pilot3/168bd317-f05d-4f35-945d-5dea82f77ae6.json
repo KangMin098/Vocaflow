@@ -4,18 +4,58 @@
   "pageCount": 12,
   "elements": {
     "schema": "vocaflow/play-book-bundle@1",
-    "opening": { "illustration": 0, "word": "sky" },
-    "story": { "source": "original" },
-    "words": ["sky", "blue", "black", "white"],
+    "opening": {
+      "illustration": 0,
+      "word": "blue"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "sky",
+      "blue",
+      "black",
+      "white"
+    ],
     "level": 2,
     "questions": [
-      { "prompt_ko": "노란 바나나 껍질을 까며 웃는 그림은?", "choices": [5, 4, 2], "answer": 1 },
-      { "prompt_ko": "할아버지가 까만 우산을 쓴 그림은?", "choices": [6, 7, 1], "answer": 0 },
-      { "prompt_ko": "엄마가 병에 하얀 소금을 붓는 그림은?", "choices": [8, 3, 10], "answer": 2 }
+      {
+        "prompt_ko": "노란 바나나 껍질을 까며 웃는 그림은?",
+        "choices": [
+          5,
+          4,
+          2
+        ],
+        "answer": 1
+      },
+      {
+        "prompt_ko": "할아버지가 까만 우산을 쓴 그림은?",
+        "choices": [
+          6,
+          7,
+          1
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "엄마가 병에 하얀 소금을 붓는 그림은?",
+        "choices": [
+          8,
+          3,
+          10
+        ],
+        "answer": 2
+      }
     ],
-    "try": { "kind": "hidden_picture", "note_ko": "1쪽 노을 하늘에서 날아가는 새를 모두 찾아 짚어요" },
+    "try": {
+      "kind": "hidden_picture",
+      "note_ko": "1쪽 노을 하늘에서 날아가는 새를 모두 찾아 짚어요"
+    },
     "home_mission_ko": "창밖 하늘을 보고 무슨 색인지, 구름이 있는지 영어로 말해 봐요",
-    "talk_card": { "question_ko": "첫 그림의 하늘은 무슨 색이었어?", "answer_en": "It is blue." },
+    "talk_card": {
+      "question_ko": "첫 그림의 하늘은 무슨 색이었어?",
+      "answer_en": "It is blue."
+    },
     "guide": {
       "version": 1,
       "grade": "B",
@@ -24,9 +64,15 @@
       "loop": {
         "kind": "sort_pattern",
         "question_en": "Are the black birds the same?",
-        "options": ["same", "different"],
+        "options": [
+          "same",
+          "different"
+        ],
         "evidence_page": 1,
-        "check": { "method": "drag_group", "answer": "black" },
+        "check": {
+          "method": "drag_group",
+          "answer": "black"
+        },
         "estimate_scored": false,
         "signals": [
           "p2(idx 1) 「It is not always blue. Is it?」",
@@ -38,25 +84,72 @@
       "page_notes": {
         "page": 1,
         "items": [
-          { "label": "black 1", "x": 55, "y": 24, "group": "black" },
-          { "label": "black 2", "x": 67, "y": 38, "group": "black" },
-          { "label": "black 3", "x": 81, "y": 41, "group": "black" },
-          { "label": "black 4", "x": 88, "y": 42, "group": "black" },
-          { "label": "black 5", "x": 40, "y": 55, "group": "black" },
-          { "label": "black 6", "x": 47, "y": 55, "group": "black" },
-          { "label": "white 1", "x": 26, "y": 38, "group": "white" },
-          { "label": "white 2", "x": 91, "y": 23, "group": "white" }
+          {
+            "label": "black 1",
+            "x": 55,
+            "y": 24,
+            "group": "black"
+          },
+          {
+            "label": "black 2",
+            "x": 67,
+            "y": 38,
+            "group": "black"
+          },
+          {
+            "label": "black 3",
+            "x": 81,
+            "y": 41,
+            "group": "black"
+          },
+          {
+            "label": "black 4",
+            "x": 88,
+            "y": 42,
+            "group": "black"
+          },
+          {
+            "label": "black 5",
+            "x": 40,
+            "y": 55,
+            "group": "black"
+          },
+          {
+            "label": "black 6",
+            "x": 47,
+            "y": 55,
+            "group": "black"
+          },
+          {
+            "label": "white 1",
+            "x": 26,
+            "y": 38,
+            "group": "white"
+          },
+          {
+            "label": "white 2",
+            "x": 91,
+            "y": 23,
+            "group": "white"
+          }
         ]
       },
       "linkKind": "find",
-      "abilities": ["observe", "classify"],
+      "abilities": [
+        "observe",
+        "classify"
+      ],
       "hasFacts": false,
       "moments": {
         "open": {
           "parentKo": "노을 하늘의 까만 새들이 다 같을까, 다를까? 먼저 골라 봐.",
           "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
           "pipKo": "까만 새가 다 같아 보여? 너는 어떻게 생각해?",
-          "replies": ["재밌는 생각이다!", "같이 모아 보자.", "잘 골랐어."],
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
           "en": "Are the black birds the same?",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
@@ -65,7 +158,11 @@
           "parentTipKo": "언덕 바로 위에도 작은 새 두 마리가 숨어 있어요.",
           "en": "Black birds are the same.",
           "pipKo": "까만 새를 모아 줘!",
-          "replies": ["모아 보니 알겠지?", "숨은 새도 찾았네!", "눈이 좋다!"],
+          "replies": [
+            "모아 보니 알겠지?",
+            "숨은 새도 찾았네!",
+            "눈이 좋다!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "link": {
@@ -73,9 +170,15 @@
           "parentTipKo": "그림이나 사진 속 새여도 충분해요.",
           "en": "Where is a black bird?",
           "pipKo": "새를 찾으면 무슨 색인지 알려 줘!",
-          "replies": ["우와, 그런 새도 있구나!", "하나 더 찾아볼까?", "새 탐정이네!"],
+          "replies": [
+            "우와, 그런 새도 있구나!",
+            "하나 더 찾아볼까?",
+            "새 탐정이네!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
-          "answer": { "kind": "did_it" }
+          "answer": {
+            "kind": "did_it"
+          }
         }
       }
     }

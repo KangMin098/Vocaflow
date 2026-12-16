@@ -4,18 +4,57 @@
   "pageCount": 12,
   "elements": {
     "schema": "vocaflow/play-book-bundle@1",
-    "opening": { "illustration": 5, "word": "shoes" },
-    "story": { "source": "original" },
-    "words": ["shoes", "black", "bed"],
+    "opening": {
+      "illustration": 9,
+      "word": "bed"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "shoes",
+      "black",
+      "bed"
+    ],
     "level": 2,
     "questions": [
-      { "prompt_ko": "신발이 선반에 줄줄이 놓인 가게 그림은?", "choices": [4, 5, 9], "answer": 1 },
-      { "prompt_ko": "새 신발을 신고 촛불 옆에서 폴짝 뛰는 그림은?", "choices": [9, 3, 11], "answer": 0 },
-      { "prompt_ko": "이불 속에서 신발 바닥이 보이는 그림은?", "choices": [6, 4, 11], "answer": 2 }
+      {
+        "prompt_ko": "신발이 선반에 줄줄이 놓인 가게 그림은?",
+        "choices": [
+          4,
+          5,
+          9
+        ],
+        "answer": 1
+      },
+      {
+        "prompt_ko": "새 신발을 신고 촛불 옆에서 폴짝 뛰는 그림은?",
+        "choices": [
+          9,
+          3,
+          11
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "이불 속에서 신발 바닥이 보이는 그림은?",
+        "choices": [
+          6,
+          4,
+          11
+        ],
+        "answer": 2
+      }
     ],
-    "try": { "kind": "hidden_picture", "note_ko": "5쪽 신발 가게 아래 선반에서 빨간 장화를 모두 찾아 짚어요" },
+    "try": {
+      "kind": "hidden_picture",
+      "note_ko": "5쪽 신발 가게 아래 선반에서 빨간 장화를 모두 찾아 짚어요"
+    },
     "home_mission_ko": "현관의 신발을 색깔이 같은 것끼리 모아 영어로 말해 봐요",
-    "talk_card": { "question_ko": "신발 가게에 빨간 신발이 있었어?", "answer_en": "Yes, red shoes." },
+    "talk_card": {
+      "question_ko": "신발 가게에 빨간 신발이 있었어?",
+      "answer_en": "Yes, they are red."
+    },
     "guide": {
       "version": 1,
       "grade": "B",
@@ -24,9 +63,15 @@
       "loop": {
         "kind": "sort_pattern",
         "question_en": "Are the shoes the same?",
-        "options": ["same", "different"],
+        "options": [
+          "same",
+          "different"
+        ],
         "evidence_page": 5,
-        "check": { "method": "drag_group", "answer": "red" },
+        "check": {
+          "method": "drag_group",
+          "answer": "red"
+        },
         "estimate_scored": false,
         "signals": [
           "p6(idx 5) 「many different types of shoes」",
@@ -38,25 +83,72 @@
       "page_notes": {
         "page": 5,
         "items": [
-          { "label": "red 1", "x": 37, "y": 49, "group": "red" },
-          { "label": "red 2", "x": 55, "y": 51, "group": "red" },
-          { "label": "red 3", "x": 60, "y": 52, "group": "red" },
-          { "label": "brown 1", "x": 43, "y": 49, "group": "brown" },
-          { "label": "brown 2", "x": 48, "y": 50, "group": "brown" },
-          { "label": "brown 3", "x": 66, "y": 52, "group": "brown" },
-          { "label": "brown 4", "x": 73, "y": 52, "group": "brown" },
-          { "label": "brown 5", "x": 78, "y": 53, "group": "brown" }
+          {
+            "label": "red 1",
+            "x": 37,
+            "y": 49,
+            "group": "red"
+          },
+          {
+            "label": "red 2",
+            "x": 55,
+            "y": 51,
+            "group": "red"
+          },
+          {
+            "label": "red 3",
+            "x": 60,
+            "y": 52,
+            "group": "red"
+          },
+          {
+            "label": "brown 1",
+            "x": 43,
+            "y": 49,
+            "group": "brown"
+          },
+          {
+            "label": "brown 2",
+            "x": 48,
+            "y": 50,
+            "group": "brown"
+          },
+          {
+            "label": "brown 3",
+            "x": 66,
+            "y": 52,
+            "group": "brown"
+          },
+          {
+            "label": "brown 4",
+            "x": 73,
+            "y": 52,
+            "group": "brown"
+          },
+          {
+            "label": "brown 5",
+            "x": 78,
+            "y": 53,
+            "group": "brown"
+          }
         ]
       },
       "linkKind": "find",
-      "abilities": ["observe", "classify"],
+      "abilities": [
+        "observe",
+        "classify"
+      ],
       "hasFacts": false,
       "moments": {
         "open": {
           "parentKo": "신발 가게 아래 선반의 장화들이 다 같을까, 다를까? 먼저 골라 봐.",
           "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
           "pipKo": "장화가 다 같아 보여? 너는 어떻게 생각해?",
-          "replies": ["재밌는 생각이다!", "같이 모아 보자.", "잘 골랐어."],
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
           "en": "Are the shoes the same?",
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
@@ -65,7 +157,11 @@
           "parentTipKo": "갈색 장화 사이에 빨간 장화가 떨어져 서 있어요.",
           "en": "Red shoes are the same.",
           "pipKo": "빨간 장화를 모아 줘!",
-          "replies": ["모아 보니 알겠지?", "떨어진 빨간 장화도 찾았네!", "눈이 좋다!"],
+          "replies": [
+            "모아 보니 알겠지?",
+            "떨어진 빨간 장화도 찾았네!",
+            "눈이 좋다!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "link": {
@@ -73,9 +169,15 @@
           "parentTipKo": "그림이나 사진 속 신발이어도 충분해요.",
           "en": "Where are red shoes?",
           "pipKo": "신발을 찾으면 무슨 색인지 알려 줘!",
-          "replies": ["우와, 그런 색도 있구나!", "하나 더 찾아볼까?", "신발 탐정이네!"],
+          "replies": [
+            "우와, 그런 색도 있구나!",
+            "하나 더 찾아볼까?",
+            "신발 탐정이네!"
+          ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
-          "answer": { "kind": "did_it" }
+          "answer": {
+            "kind": "did_it"
+          }
         }
       }
     }

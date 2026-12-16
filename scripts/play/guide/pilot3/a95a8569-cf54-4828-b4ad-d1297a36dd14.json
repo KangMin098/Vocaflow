@@ -5,8 +5,8 @@
   "elements": {
     "schema": "vocaflow/play-book-bundle@1",
     "opening": {
-      "illustration": 9,
-      "word": "buttons"
+      "illustration": 5,
+      "word": "red"
     },
     "story": {
       "source": "original"
@@ -53,7 +53,7 @@
     "home_mission_ko": "양말이나 큰 장난감을 같은 색끼리 모아 영어로 색을 말해 봐요",
     "talk_card": {
       "question_ko": "하트 그림에 파란 단추가 있었어?",
-      "answer_en": "Yes, I see blue buttons."
+      "answer_en": "Yes, they are blue."
     },
     "guide": {
       "version": 1,

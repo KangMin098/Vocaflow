@@ -66,6 +66,27 @@
    "new": true
   },
   {
+   "id": "168bd317-f05d-4f35-945d-5dea82f77ae6-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is a black bird?",
+   "new": true
+  },
+  {
+   "id": "168bd317-f05d-4f35-945d-5dea82f77ae6-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the black birds the same?",
+   "new": true
+  },
+  {
+   "id": "168bd317-f05d-4f35-945d-5dea82f77ae6-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Black birds are the same.",
+   "new": true
+  },
+  {
    "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-link",
    "role": "model",
    "lang": "en",
@@ -276,6 +297,27 @@
    "new": true
   },
   {
+   "id": "5dbc7ccc-673d-4329-907c-99f15dd0ad69-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where are red shoes?",
+   "new": true
+  },
+  {
+   "id": "5dbc7ccc-673d-4329-907c-99f15dd0ad69-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the shoes the same?",
+   "new": true
+  },
+  {
+   "id": "5dbc7ccc-673d-4329-907c-99f15dd0ad69-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Red shoes are the same.",
+   "new": true
+  },
+  {
    "id": "8709cf4e-468e-4798-84bc-07c4f1a6661e-link",
    "role": "model",
    "lang": "en",
@@ -339,6 +381,27 @@
    "new": true
   },
   {
+   "id": "915bceb9-b20f-436f-9f50-44a1c69f17ee-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is a bird?",
+   "new": true
+  },
+  {
+   "id": "915bceb9-b20f-436f-9f50-44a1c69f17ee-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the animals the same?",
+   "new": true
+  },
+  {
+   "id": "915bceb9-b20f-436f-9f50-44a1c69f17ee-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Three animals can fly.",
+   "new": true
+  },
+  {
    "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-link",
    "role": "model",
    "lang": "en",
@@ -378,6 +441,48 @@
    "role": "model",
    "lang": "en",
    "text": "How many cats here?",
+   "new": true
+  },
+  {
+   "id": "a0879b4f-810c-470f-ac7d-037d25b54206-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where are the green shoes?",
+   "new": true
+  },
+  {
+   "id": "a0879b4f-810c-470f-ac7d-037d25b54206-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the shoes the same?",
+   "new": true
+  },
+  {
+   "id": "a0879b4f-810c-470f-ac7d-037d25b54206-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Green shoes are the same.",
+   "new": true
+  },
+  {
+   "id": "a95a8569-cf54-4828-b4ad-d1297a36dd14-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is a blue one?",
+   "new": true
+  },
+  {
+   "id": "a95a8569-cf54-4828-b4ad-d1297a36dd14-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the buttons the same?",
+   "new": true
+  },
+  {
+   "id": "a95a8569-cf54-4828-b4ad-d1297a36dd14-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Blue buttons are the same.",
    "new": true
   },
   {
@@ -567,6 +672,27 @@
    "role": "model",
    "lang": "en",
    "text": "Green ones are the same.",
+   "new": true
+  },
+  {
+   "id": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is a bird?",
+   "new": true
+  },
+  {
+   "id": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the birds the same?",
+   "new": true
+  },
+  {
+   "id": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Which birds are different?",
    "new": true
   },
   {
