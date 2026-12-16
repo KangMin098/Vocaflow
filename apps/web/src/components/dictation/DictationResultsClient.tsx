@@ -327,25 +327,25 @@ export function DictationResultsClient() {
       <div data-slot="summary" className="flex flex-col gap-4 lg:sticky lg:top-20">
       {/* ─── Hero ─── */}
       <header
-        className="relative overflow-hidden rounded-[var(--r-2xl)] p-7 text-[var(--ti)] shadow-[var(--sh-md)]"
-        style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, var(--p-dark))` }}
+        // 다른 결과 화면(플래시카드·SpellForge·PairFlip)과 같은 밝은 면 — 강조색은 정확도 숫자에만
+        className="relative overflow-hidden rounded-[var(--r-2xl)] border border-[var(--bd)] bg-[var(--bg)] p-7 text-[var(--t1)] shadow-[var(--sh-md)]"
       >
         <div className="flex flex-col items-center text-center">
-          <span className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--ti)_15%,transparent)]">
+          <span className="mb-2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--tint-lavender)] text-[var(--p)]">
             <BandIcon size={22} strokeWidth={2} aria-hidden="true" />
           </span>
           {/* 히어로 최상단이 이 화면의 이름이다 — `p` 로 두면 결과 화면 전체에 h1 이 없다
               (실측 2026-09-06: 전 화면 정체 검사에서 `/dictate/results` 만 h1=0 이었다).
               보이는 모습은 그대로 두고 의미만 바로잡는다. */}
-          <h1 ref={resultHeadRef} tabIndex={-1} className="font-editorial text-[12px] font-[700] uppercase tracking-[0.10em] opacity-80 rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ti)]">
+          <h1 ref={resultHeadRef} tabIndex={-1} className="font-editorial text-[12px] font-[700] uppercase tracking-[0.10em] text-[var(--t2)] rounded-[4px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
             받아쓰기 완료
           </h1>
-          <p data-testid="results-accuracy" className="mt-2 font-display text-[60px] font-[800] leading-none tabular-nums">
+          <p data-testid="results-accuracy" className="mt-2 font-display text-[60px] font-[800] leading-none tabular-nums" style={{ color: DICTATION_ACCENT }}>
             {Math.round(totalAccuracy)}
             <span className="ml-1 text-[26px] opacity-80">%</span>
           </p>
           <p className="mt-2 font-body text-[14px] opacity-90">{s.title}</p>
-          <p className="mt-3 max-w-md font-body text-[13px] italic opacity-90">{band.message}</p>
+          <p className="mt-3 max-w-md font-body text-[13px] italic text-[var(--t2)]">{band.message}</p>
 
           <div className="mt-6 grid grid-cols-3 gap-4 text-left md:gap-8">
             <HeroStat label="정확히" value={`${agg.solid} / ${s.completedItems}`} />
@@ -1004,7 +1004,7 @@ export function DictationResultActions({
 function HeroStat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="font-display text-[10px] font-[700] uppercase tracking-wider opacity-70">
+      <p className="font-display text-[10px] font-[700] uppercase tracking-wider text-[var(--t2)]">
         {label}
       </p>
       <p className="font-display text-[22px] font-[800] tabular-nums">{value}</p>
