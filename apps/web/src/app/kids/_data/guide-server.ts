@@ -86,11 +86,19 @@ export function premeetWords(elements: unknown, pages: readonly { image: string 
   return planStoryMeet(words, known, newToday, island).meet
 }
 
+const BUNDLE_PAGE = 1000
+const BUNDLE_PAGES = 20
+
 async function readRows(db: SupabaseClient, statuses: string[]): Promise<{ bundles: BundleRow[]; books: Map<string, BookRow> }> {
-  const bundles = await db.from('play_book_bundles').select('book_id,status,revision,elements').in('status', statuses).order('book_id').order('revision', { ascending: false }).limit(2000)
-  if (bundles.error || !Array.isArray(bundles.data)) return { bundles: [], books: new Map() }
+  // 판(revision)이 쌓여도 책이 빠지지 않게 1000행씩 끝까지 읽는다(최대 BUNDLE_PAGES 쪽 — 넘으면 경고).
   const latest = new Map<string, BundleRow>()
-  for (const row of bundles.data as BundleRow[]) if (!latest.has(row.book_id)) latest.set(row.book_id, row)
+  for (let page = 0; ; page++) {
+    if (page >= BUNDLE_PAGES) { console.warn('[guide] play_book_bundles 행이 읽기 한도를 넘었다', BUNDLE_PAGES * BUNDLE_PAGE); break }
+    const bundles = await db.from('play_book_bundles').select('book_id,status,revision,elements').in('status', statuses).order('book_id').order('revision', { ascending: false }).range(page * BUNDLE_PAGE, page * BUNDLE_PAGE + BUNDLE_PAGE - 1)
+    if (bundles.error || !Array.isArray(bundles.data)) return { bundles: [], books: new Map() }
+    for (const row of bundles.data as BundleRow[]) if (!latest.has(row.book_id)) latest.set(row.book_id, row)
+    if (bundles.data.length < BUNDLE_PAGE) break
+  }
   const ids = [...latest.keys()]
   if (!ids.length) return { bundles: [], books: new Map() }
   const books = await db.from('library_books').select('id,title,illustrations').in('id', ids)

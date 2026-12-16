@@ -6,7 +6,8 @@ import { BookOpen } from 'lucide-react'
 import { GuideBookFlow, type GuideFlowActions } from './GuideBookFlow'
 import { PlayGuideMailCard } from './PlayGuideMailCard'
 import type { GuideBook } from './guide-types'
-import { keepBook } from '@/lib/play-device/book-store'
+import { verifyAndKeep } from '@/lib/play-device/book-store'
+import { voiceHashIndex } from '@/lib/play-content/voice'
 import { guideBookClips, upcomingGuideBooks } from './guide-clips'
 import { flushOutbox } from '@/lib/play-content/guide-outbox'
 
@@ -45,11 +46,13 @@ export function GuideHomeShelf({ childId, actions }: { childId: string; actions:
     window.addEventListener('online', refresh)
     return () => window.removeEventListener('online', refresh)
   }, [refresh])
-  // B5 내일 책: 오늘 책과 그다음 책의 클립을 미리 기기에 보관한다(연결이 있을 때만 · 대조는 책을 열 때).
+  // B5 내일 책: 오늘 책과 그다음 책의 클립을 받아 해시 대조한 바이트만 기기에 보관한다(연결이 있을 때만 · 이미 보관한 책은 건너뜀).
   useEffect(() => {
     if (typeof caches === 'undefined' || (typeof navigator !== 'undefined' && navigator.onLine === false)) return
     const read = new Set(mail.map(item => item.bookId))
-    for (const book of upcomingGuideBooks(books, read)) void keepBook(book.id, guideBookClips(book)).catch(() => undefined)
+    const hashIndex = voiceHashIndex()
+    const verify = { fetch: (src: string) => fetch(src, { credentials: 'omit' }), toUrl: () => '' }
+    for (const book of upcomingGuideBooks(books, read)) void verifyAndKeep(book.id, guideBookClips(book), hashIndex, verify, { skipIfStored: true }).catch(() => undefined)
   }, [books, mail])
   const next = nextGuideBook(books, mail)
   if (!next && !mail.length) return null

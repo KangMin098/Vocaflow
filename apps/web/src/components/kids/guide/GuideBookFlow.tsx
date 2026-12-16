@@ -8,7 +8,7 @@ import { guideSteps, nextGuideStep, resumeGuideStep, shouldSkipWho, type GuideLe
 import type { BookReadMode } from '@/lib/play-content/guide-moments'
 import { useKidsAudio } from '../useKidsAudio'
 import { track } from '@/lib/analytics/client'
-import { keepBook } from '@/lib/play-device/book-store'
+import { verifyAndKeep } from '@/lib/play-device/book-store'
 import { guideBookClips } from './guide-clips'
 import { AdultBand } from './AdultBand'
 import { GuideWho } from './GuideWho'
@@ -20,7 +20,7 @@ import { GuideCompare } from './GuideCompare'
 import { GuideLinkCard } from './GuideLinkCard'
 import { GuideDictation } from './GuideDictation'
 import { dictationPage, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
-import { clipKindOf, expectedClipHash, clipIdOf, prefetchClips, verifyClip, type ClipCheck, type ClipVerifyDeps } from '@/lib/play-device/clip-verify'
+import { clipKindOf, expectedClipHash, clipIdOf, verifyClip, type ClipCheck, type ClipVerifyDeps } from '@/lib/play-device/clip-verify'
 import { voiceHashIndex } from '@/lib/play-content/voice'
 import { pushOutbox, type GuideOutboxItem } from '@/lib/play-content/guide-outbox'
 import type { GuideBook, PlayClip } from './guide-types'
@@ -64,11 +64,8 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
   const verifyDeps = useMemo<ClipVerifyDeps>(() => ({ fetch: src => fetch(src), toUrl: () => '', report: (src, reason) => { console.warn('[play-clip]', reason, clipIdOf(src) ?? src); track({ name: 'play_clip_check', props: { result: reason, kind: clipKindOf(src) } }) } }), [])
   useEffect(() => {
     const srcs = guideBookClips(book)
-    // 대조를 통과한(bad 아님) 클립만 기기에 보관(최근 20권).
-    void prefetchClips(srcs, hashIndex, verifyDeps).then(map => {
-      map.forEach((value, key) => checks.current.set(key, value))
-      if (typeof caches !== 'undefined') void keepBook(book.id, srcs.filter(src => map.get(src)?.state !== 'bad')).catch(() => undefined)
-    }).catch(() => undefined)
+    // 대조한 그 바이트만 기기에 보관(최근 20권), 어긋난 클립은 캐시에서 지운다.
+    void verifyAndKeep(book.id, srcs, hashIndex, verifyDeps).then(result => { result?.checks.forEach((value, key) => checks.current.set(key, value)) }).catch(() => undefined)
   }, [book, hashIndex, verifyDeps])
   const play: PlayClip = (src, options) => {
     if (!src) return

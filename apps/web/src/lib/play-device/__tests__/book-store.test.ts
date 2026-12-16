@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-device/__tests__/book-store.test.ts
 import { describe, expect, it, vi } from 'vitest'
-import { keepBook, storedBooks, touchIndex } from '../book-store'
+import { hasBook, keepBook, storedBooks, touchIndex, verifyAndKeep } from '../book-store'
+import { sha256Hex } from '../clip-verify'
 
 function fakeCaches() {
   const store = new Map<string, Response>()
@@ -11,7 +12,7 @@ function fakeCaches() {
   }
   return { store, caches: { open: async () => cache } as unknown as CacheStorage }
 }
-const fetchOf = (sizes: Record<string, number>) => vi.fn(async (src: string) => sizes[src] ? new Response(new Uint8Array(sizes[src])) : new Response(null, { status: 404 }))
+const buf = (n: number) => new Uint8Array(n).buffer as ArrayBuffer
 
 describe('book-store (B5 보관 20권)', () => {
   it('touchIndex keeps the newest N and evicts clips no kept book uses', () => {
@@ -20,21 +21,33 @@ describe('book-store (B5 보관 20권)', () => {
     expect(index.books.map(b => b.bookId)).toEqual(['c', 'b'])
     expect(evicted).toEqual(['/a'])
   })
-  it('stores verified clips once, measures bytes, and skips failures', async () => {
-    const { caches } = fakeCaches()
-    const fetch = fetchOf({ '/x.wav': 10, '/y.wav': 5 })
-    const entry = await keepBook('b1', ['/x.wav', '/x.wav', '/y.wav', '/missing.wav', null], { caches, fetch })
-    expect(entry).toEqual({ bookId: 'b1', srcs: ['/x.wav', '/y.wav'], bytes: 15 })
-    await keepBook('b1', ['/x.wav'], { caches, fetch })
-    expect(fetch).toHaveBeenCalledTimes(3)
-    expect(await storedBooks({ caches })).toEqual({ books: 1, bytes: 10 })
-  })
-  it('evicts the oldest book past the limit', async () => {
+  it('stores the given verified bytes, measures size, and deletes bad clips', async () => {
     const { caches, store } = fakeCaches()
-    const fetch = fetchOf({ '/a': 1, '/b': 1, '/c': 1 })
-    for (const id of ['a', 'b', 'c']) await keepBook(id, [`/${id}`], { caches, fetch, limit: 2 })
+    store.set('/bad.wav', new Response('old'))
+    const entry = await keepBook('b1', [{ src: '/x.wav', bytes: buf(10) }, { src: '/x.wav', bytes: buf(10) }, { src: '/y.wav', bytes: buf(5) }], ['/bad.wav'], { caches })
+    expect(entry).toEqual({ bookId: 'b1', srcs: ['/x.wav', '/y.wav'], bytes: 15 })
+    expect(store.has('/bad.wav')).toBe(false)
+    expect(await storedBooks({ caches })).toEqual({ books: 1, bytes: 15 })
+    expect(await hasBook('b1', ['/x.wav'], { caches })).toBe(true)
+  })
+  it('concurrent keeps do not drop each other from the index; oldest past limit is evicted', async () => {
+    const { caches, store } = fakeCaches()
+    await Promise.all(['a', 'b', 'c'].map(id => keepBook(id, [{ src: `/${id}`, bytes: buf(1) }], [], { caches, limit: 2 })))
+    expect((await storedBooks({ caches })).books).toBe(2)
     expect(store.has('/a')).toBe(false)
     expect(store.has('/c')).toBe(true)
-    expect((await storedBooks({ caches })).books).toBe(2)
+  })
+  it('verifyAndKeep caches only hash-matching bytes, removes mismatches, and skips a stored book', async () => {
+    const { caches, store } = fakeCaches()
+    const good = new TextEncoder().encode('ok').buffer as ArrayBuffer
+    const index = { sha256: { 'guide/g': await sha256Hex(good), 'guide/m': 'f'.repeat(64) } }
+    const fetch = vi.fn(async () => ({ ok: true, arrayBuffer: async () => good }))
+    const srcs = ['/kids/media/voice-g1/guide/g.wav', '/kids/media/voice-g1/guide/m.wav']
+    const result = await verifyAndKeep('b', srcs, index, { fetch, toUrl: () => '' }, { caches })
+    expect(result?.checks.get(srcs[1])?.state).toBe('bad')
+    expect(result?.entry.srcs).toEqual([srcs[0]])
+    expect(store.has(srcs[1])).toBe(false)
+    expect(await verifyAndKeep('b', [srcs[0]], index, { fetch, toUrl: () => '' }, { caches, skipIfStored: true })).toBeNull()
+    expect(fetch).toHaveBeenCalledTimes(2)
   })
 })
