@@ -118,6 +118,18 @@ export function metReviewDue(metReview: ReadonlyMap<string, Date>, evidence: rea
     .sort((a, b) => a[1].getTime() - b[1].getTime() || a[0].localeCompare(b[0])).slice(0, room).map(([word]) => word)
 }
 
+/**
+ * 장면으로 다시 만날 낱말(S5): 그림 낱말이 없는(pool 밖) 미리 만난 낱말 중
+ * 처음(장면 증거 없음 · 오늘 전에 만남)이거나 장면 증거로 계산한 복습 차례가 온 것. 먼저 만난 순, room 개까지.
+ */
+export function sceneReviewDue(metReview: ReadonlyMap<string, Date>, sceneEvidence: readonly WordEvidence[], pool: ReadonlySet<string>, now: Date, room: number): string[] {
+  if (room <= 0) return []
+  const outside = new Map([...metReview].filter(([word]) => !pool.has(word)))
+  const first = metReviewDue(outside, sceneEvidence, new Set(outside.keys()), now, room)
+  const again = reviewWords(sceneEvidence.filter(item => outside.has(item.word)), now, room).map(memory => memory.word)
+  return [...new Set([...again, ...first])].slice(0, room)
+}
+
 /** 보기 수 조절: 잊어 가는 낱말은 2개(성공 경험), 자리 잡은 낱말은 4개(더 어려운 인출), 그 사이는 3개. */
 export function reviewChoiceCount(memory: Pick<WordMemory, 'retrievability' | 'reviews' | 'lapses'>): 2 | 3 | 4 {
   if (memory.retrievability < 0.6 || memory.lapses > 0) return 2

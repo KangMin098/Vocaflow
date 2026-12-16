@@ -8,7 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
 import { toGuideView, type GuideView } from '@/lib/play-content/guide-view'
 import { readPremeet } from '@/lib/play-factory/story-words'
-import { planStoryMeet, STORY_MEET, type StoryMeetWord } from '@/lib/play-content/story-meet'
+import { planStoryMeet, sceneChoices, STORY_MEET, type StoryMeetWord } from '@/lib/play-content/story-meet'
 import { bookCoverage } from '@/lib/play-content/book-reads'
 import { wordClipSrc } from '@/lib/play-content/voice'
 import { readNarrationV2 } from '@/lib/play-content/narration'
@@ -139,6 +139,30 @@ export async function loadGuidePack(bookId: string, childId: string): Promise<{ 
   if (!row?.elements.guide) return null
   if (!guideReadable(row, childId).ok) return null
   return { pack: row.elements.guide, revision: row.revision, title: books.get(bookId)?.title ?? '', premeet: readPremeet(row.elements).words.map(word => word.word), layers: Object.fromEntries(readPremeet(row.elements).words.map(word => [word.word, word.layer])), bookCounts: Object.fromEntries(readPremeet(row.elements).words.flatMap(word => typeof word.book_count === 'number' ? [[word.word, word.book_count]] : [])) }
+}
+
+/** 장면으로 다시 만나기(S5) — 그림 낱말이 없는 미리 만난 낱말. 아이에게 가는 값(정답 없음). */
+export interface MetScene { word: string; bookId: string; sound: string | null; images: [string, string] }
+
+/**
+ * 서버 전용: 낱말 → 책 의 장면 고르기 재료와 정답 자리(answer). 미리 만나기와 같은 보기(sceneChoices — 낱말이 처음 나오는 쪽 + 이웃 쪽).
+ * 읽을 수 없는 책·쪽이 하나뿐인 책·꾸러미에 없는 낱말은 뺀다.
+ */
+export async function loadMetScenes(childId: string, wanted: ReadonlyMap<string, string>): Promise<(MetScene & { answer: 0 | 1 })[]> {
+  if (!wanted.size) return []
+  const db = createAdminClient() as unknown as SupabaseClient
+  const { bundles, books } = await readRows(db, devGuideBranchOpen(childId) ? ['approved', 'draft'] : ['approved'])
+  return [...wanted].flatMap(([word, bookId]) => {
+    const row = bundles.find(item => item.book_id === bookId), book = books.get(bookId)
+    if (!row || !book || !guideReadable(row, childId).ok) return []
+    const view = bundleToGuideBook(row, book, false)
+    const w = readPremeet(row.elements).words.find(item => item.word === word)
+    if (!view || !w) return []
+    const page = w.page - 1, choices = sceneChoices(page, view.pages.length)
+    if (!choices) return []
+    const sound = w.read_as ? wordClipSrc(w.clips?.[1]) : (wordClipSrc(w.clips?.[0]) ?? wordClipSrc(w.clips?.[1]))
+    return [{ word, bookId, sound, images: [view.pages[choices[0]].image, view.pages[choices[1]].image] as [string, string], answer: (choices[0] === page ? 0 : 1) as 0 | 1 }]
+  })
 }
 
 /** 이끎이 붙은 책 목록(아이 화면 값 — 정답 없음). */

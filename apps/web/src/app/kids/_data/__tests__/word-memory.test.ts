@@ -126,3 +126,18 @@ describe('S5 미리 만난 낱말 다시 만나기', () => {
   })
 })
 
+describe('S5 장면으로 다시 만나기', () => {
+  it('그림 낱말 밖의 미리 만난 낱말 — 처음은 오늘 전 만난 것, 다음은 장면 증거의 복습 차례', async () => {
+    const { sceneReviewDue } = await import('../word-memory')
+    const now = new Date('2026-12-16T03:00:00Z')
+    const met = new Map([['only', new Date('2026-12-14T01:00:00Z')], ['asked', new Date('2026-12-13T01:00:00Z')], ['bed', new Date('2026-12-12T01:00:00Z')], ['today', new Date('2026-12-15T16:00:00Z')]])
+    const pool = new Set(['bed'])
+    expect(sceneReviewDue(met, [], pool, now, 5)).toEqual(['asked', 'only']) // bed 는 그림 낱말 · today 는 오늘 만남
+    // asked 를 어제 틀렸다 → 다시 차례(먼저), only 는 처음
+    const ev = [{ word: 'asked', correct: false, at: new Date('2026-12-15T01:00:00Z') }]
+    expect(sceneReviewDue(met, ev, pool, now, 5)).toEqual(['asked', 'only'])
+    expect(sceneReviewDue(met, ev, pool, now, 1)).toEqual(['asked'])
+    expect(sceneReviewDue(met, ev, pool, now, 0)).toEqual([])
+  })
+})
+

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Check, Ear, Home, Leaf, Moon, Play, RotateCcw, Sprout, Star, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import { BRAND_NAME, PLAY_APP_NAME, PLAY_APP_PATH } from '@/lib/brand'
+import type { MetScene } from './PlayReview'
 import { PlayReview } from './PlayReview'
 import { PlayOnceMore, onceMoreWords } from './PlayOnceMore'
 import { activityWords, type KidsAvailability, type KidsAttempt, type KidsCourse, type KidsProfile, type KidsWord } from './contracts'
@@ -125,7 +126,7 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }
   </dialog>
 }
 
-export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library, originals, expansion, review, onReview, growth, recallCorrect = null }: { growth?: PlayGrowth | null; recallCorrect?: number | null; review?: { due: KidsWord[]; pool: KidsWord[]; choices?: Record<string, 2 | 3 | 4> }; onReview?: (childId: string, word: string, choice: string) => Promise<{ correct: boolean }>; availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<unknown>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[]; originals?: PlayOriginalBook[]; expansion?: PlayExpansionBindings }) {
+export function KidsHome({ availability, curriculum, profiles = [], selectedProfileId, onSelectProfile, onCreateProfile, initialProgress, rewards, library, originals, expansion, review, onReview, growth, recallCorrect = null }: { growth?: PlayGrowth | null; recallCorrect?: number | null; review?: { due: KidsWord[]; pool: KidsWord[]; choices?: Record<string, 2 | 3 | 4>; scenes?: MetScene[] }; onReview?: (childId: string, word: string, choice: string, scene?: number) => Promise<{ correct: boolean }>; availability: KidsAvailability; curriculum?: KidsCurriculumState; profiles?: KidsProfile[]; selectedProfileId?: string | null; onSelectProfile?: (profile: KidsProfile) => void; onCreateProfile?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<unknown>; initialProgress?: number; rewards?: KidsRewardBindings; library?: PlayLibraryBook[]; originals?: PlayOriginalBook[]; expansion?: PlayExpansionBindings }) {
   const [adult, setAdult] = useState(false)
   const [gate, setGate] = useState(false)
   const [bookOpen, setBookOpen] = useState(false)
@@ -166,7 +167,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     <section className="kids-island" aria-label="소리 섬 지도">
       <Image className="kids-island-art" src="/kids/media/island/map-v2.webp" alt="" width={1536} height={1024} priority aria-hidden="true" />
       {expansion && (boardSpot || boardDay) && <div className="play-board-band"><span className="play-board-level">{boardSpot ? `${boardSpot.island.title} · 레벨 ${boardSpot.level.order}` : ''}{boardUnit && <small>{boardUnit.title}</small>}</span>{boardDay && <b className="play-board-day">{boardDay}</b>}</div>}
-      {expansion && review && onReview && <PlayReview due={review.due} pool={review.pool} choices={review.choices} play={src => void play(src)} stop={stop} onSubmit={(word, choice) => onReview(expansion.childId, word, choice)} />}
+      {expansion && review && onReview && <PlayReview due={review.due} pool={review.pool} choices={review.choices} scenes={review.scenes} play={src => void play(src)} stop={stop} onSubmit={(word, choice, scene) => onReview(expansion.childId, word, choice, scene)} />}
       {growth && <PlayHubSync childId={expansion?.childId ?? selectedProfileId ?? undefined} onApplied={() => setHubEpoch(epoch => epoch + 1)} />}
       {growth && <PlayGrowthTree key={hubEpoch} growth={growth} recallCorrect={recallCorrect} childId={expansion?.childId ?? selectedProfileId ?? undefined} levelOrder={boardSpot?.level.order ?? null} levelProgress={boardSpot && expansion?.units ? levelProgress(boardSpot.level.unitIds, expansion.units, curriculum?.completedCourseIds ?? []) : null} onNextPlay={() => document.querySelector('.kids-home-footer')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
       {course && (expansion ? <KidsCourseCards course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} /> : <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />)}

@@ -1,23 +1,26 @@
 // apps/web/src/app/kids/_data/word-memory-server.ts
 import { guideMomentsStore } from './guide-moments-store'
-import { guideGrowthReceipts, guideMetReview, guideMetWords } from '@/lib/play-content/guide-moments'
+import { guideGrowthReceipts, guideMetReview, guideMetReviewBooks, guideMetWords, type GuideMomentsRow } from '@/lib/play-content/guide-moments'
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { KidsActivity, KidsWord } from '@/components/kids/contracts'
 import { activityWords, expectedActivityResponse } from '@/components/kids/contracts'
 import { guardianClient, ownedChild } from './profiles'
+import type { MetScene } from './guide-server'
 import { loadKidsCourse } from './load-course'
 import { confirmationKey } from '@/lib/play-content/output-confirmations'
 import { createSupabaseOutputConfirmations } from './play-motto-db'
-import { kstDayStartOf, metReviewDue, newWordsToday, REVIEW_DAILY_MIN, receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
+import { kstDayStartOf, metReviewDue, sceneReviewDue, newWordsToday, REVIEW_DAILY_MIN, receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
 import { computeGrowth, independentStair, independentWeekGain, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
 type ReceiptRow = { course_id: string; revision: string; activity_id: string; response: ReceiptResponse | null; created_at: string }
 type GrowthRow = { course_id?: string; revision?: string;  response: { kind?: unknown; correct?: unknown; assisted?: unknown; activityId?: unknown; independent?: unknown; unseen?: unknown; stair?: unknown; heard?: unknown } | null; created_at: string }
-export type ReviewRow = { word: string; correct: boolean; created_at: string }
+export type ReviewRow = { word: string; correct: boolean; created_at: string; choice?: string }
+/** 장면으로 다시 만나기 응답의 choice(낱말 자리에 남긴다 — 그림 낱말 증거와 섞지 않는다). */
+export const SCENE_CHOICE = { yes: 'scene-yes', no: 'scene-no' } as const
 export type PlayReviewWeekItem = { word: string; ko: string; correct: boolean; at: string }
-export type PlayReviewState = { due: KidsWord[]; pool: KidsWord[]; week: PlayReviewWeekItem[]; choices?: Record<string, 2 | 3 | 4> }
+export type PlayReviewState = { due: KidsWord[]; pool: KidsWord[]; week: PlayReviewWeekItem[]; choices?: Record<string, 2 | 3 | 4>; scenes?: MetScene[] }
 
 /** 한 번에 읽는 기록 수 — Supabase(PostgREST) 기본 max-rows 와 같게 둔다(더 크게 요청해도 잘려 오므로 짧은 쪽을 끝으로 오해하지 않는다). */
 export const RECEIPT_PAGE = 1000
@@ -57,12 +60,12 @@ export function reviewWeek(rows: ReviewRow[], words: Map<string, KidsWord>, now:
  * missing: 코스·판을 못 읽었거나 활동을 찾지 못해(최신 판으로도 살리지 못해) 증거에 넣지 못한 영수증 수(다시 만나기 영수증 포함).
  * 0 이 아니면 낱말 수가 실제보다 작게 계산됐을 수 있다 — 나무가 degraded 로 알린다.
  */
-export async function readPlayWordEvidence(db: SupabaseClient, guardianId: string, childId: string): Promise<{ evidence: WordEvidence[]; words: Map<string, KidsWord>; reviews: ReviewRow[]; missing: number }> {
+export async function readPlayWordEvidence(db: SupabaseClient, guardianId: string, childId: string): Promise<{ evidence: WordEvidence[]; sceneEvidence: WordEvidence[]; words: Map<string, KidsWord>; reviews: ReviewRow[]; missing: number }> {
   const [{ rows }, { rows: reviewRows }] = await Promise.all([
     // 같은 시각의 기록도 쪽 경계에서 빠지거나 겹치지 않게 기본 키로 순서를 고정한다
     readNewestRows<ReceiptRow>((from, to) => db.from('play_activity_receipts').select('course_id,revision,activity_id,response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
       .order('created_at', { ascending: false }).order('course_id', { ascending: false }).order('revision', { ascending: false }).order('activity_id', { ascending: false }).range(from, to)),
-    readNewestRows<ReviewRow>((from, to) => db.from('play_review_receipts').select('word,correct,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
+    readNewestRows<ReviewRow>((from, to) => db.from('play_review_receipts').select('word,correct,created_at,choice').eq('child_id', childId).eq('guardian_id', guardianId)
       .order('created_at', { ascending: false }).order('id', { ascending: false }).range(from, to)),
   ]).catch(() => { throw new Error('word evidence unavailable') })
   // 코스 하나를 못 읽어도(던짐·null) 그 코스만 건너뛴다 — 나머지 기록으로 계산한다.
@@ -87,11 +90,13 @@ export async function readPlayWordEvidence(db: SupabaseClient, guardianId: strin
     for (const word of activityWords(activity)) if (!words.has(word.word)) words.set(word.word, word)
     evidence.push(...receiptEvidence(activity, row.response, new Date(row.created_at)))
   }
+  const sceneEvidence: WordEvidence[] = []
   for (const row of reviewRows) {
+    if (row.choice === SCENE_CHOICE.yes || row.choice === SCENE_CHOICE.no) { sceneEvidence.push({ word: row.word, correct: row.correct, at: new Date(row.created_at) }); continue }
     if (words.has(row.word)) evidence.push({ word: row.word, correct: row.correct, at: new Date(row.created_at) })
     else missing++ // 받을 때는 만난 낱말이었다 — 지금 그 낱말의 코스를 못 읽어 빠진 증거다
   }
-  return { evidence, words, reviews: reviewRows, missing }
+  return { evidence, sceneEvidence, words, reviews: reviewRows.filter(row => !row.choice?.startsWith('scene-')), missing }
 }
 
 type KidsCourse = NonNullable<Awaited<ReturnType<typeof loadKidsCourse>>['course']>
@@ -118,6 +123,20 @@ export function rescuedActivity(activity: KidsActivity | undefined, response: Re
   return regraded === response.correct ? activity : null
 }
 
+/** 장면으로 다시 만날 낱말의 하루 수 */
+export const SCENE_REVIEW_DAILY = 2
+
+/** 서버 전용: 오늘 장면으로 다시 만날 낱말 → 처음 만난 책. 화면과 응답 판정이 같은 계산을 쓴다. */
+export function sceneDueBooks(guideRows: readonly GuideMomentsRow[], sceneEvidence: readonly WordEvidence[], words: ReadonlyMap<string, KidsWord>, now: Date): Map<string, string> {
+  const books = guideMetReviewBooks(guideRows)
+  return new Map(sceneReviewDue(guideMetReview(guideRows), sceneEvidence, new Set(words.keys()), now, SCENE_REVIEW_DAILY).flatMap(word => books.has(word) ? [[word, books.get(word)!] as const] : []))
+}
+
+async function sceneItems(childId: string, guideRows: readonly GuideMomentsRow[], sceneEvidence: readonly WordEvidence[], words: ReadonlyMap<string, KidsWord>, now: Date): Promise<MetScene[]> {
+  const { loadMetScenes } = await import('./guide-server')
+  return (await loadMetScenes(childId, sceneDueBooks(guideRows, sceneEvidence, words, now))).map(item => ({ word: item.word, bookId: item.bookId, sound: item.sound, images: item.images }))
+}
+
 /**
  * 오늘 다시 만날 낱말(보호자 RLS 읽기, 읽기 전용). 고를 그림이 3개 이상 모일 때만 보인다.
  * 실패하면 다시 만나기를 숨긴다.
@@ -126,19 +145,18 @@ export async function loadPlayReview(childId: string, now: Date, limit?: number)
   try {
     const { db, guardianId } = await guardianClient()
     await ownedChild(db, guardianId, childId)
-    const { evidence, words, reviews } = await readPlayWordEvidence(db, guardianId, childId)
+    const { evidence, sceneEvidence, words, reviews } = await readPlayWordEvidence(db, guardianId, childId)
     const week = reviewWeek(reviews, words, now)
-    if (words.size < 3) return { due: [], pool: [], week }
+    const guideRows = await guideMomentsStore(db, guardianId).list(childId).catch(() => [] as GuideMomentsRow[])
+    const scenes = await sceneItems(childId, guideRows, sceneEvidence, words, now).catch(() => [] as MetScene[])
+    if (words.size < 3) return { due: [], pool: [], week, scenes }
     const memories = reviewWords(evidence, now, limit).filter(memory => words.has(memory.word))
     const due = memories.map(memory => words.get(memory.word)!)
     const choices: Record<string, 2 | 3 | 4> = Object.fromEntries(memories.map(memory => [memory.word, reviewChoiceCount(memory)]))
-    // 미리 만난 낱말(3권 이상) — 하루 묶음에 남은 자리만큼 첫 다시 만나기로 올린다(보기 2개, 성공 경험). 못 읽으면 더하지 않는다.
+    // 미리 만난 낱말(3권 이상) — 하루 묶음에 남은 자리만큼 첫 다시 만나기로 올린다(보기 2개, 성공 경험).
     const room = (limit ?? REVIEW_DAILY_MIN) - due.length
-    if (room > 0) {
-      const met = guideMetReview(await guideMomentsStore(db, guardianId).list(childId).catch(() => []))
-      for (const word of metReviewDue(met, evidence, new Set(words.keys()), now, room)) { due.push(words.get(word)!); choices[word] = 2 }
-    }
-    return { due, pool: [...words.values()], week, choices }
+    if (room > 0) for (const word of metReviewDue(guideMetReview(guideRows), evidence, new Set(words.keys()), now, room)) { due.push(words.get(word)!); choices[word] = 2 }
+    return { due, pool: [...words.values()], week, choices, scenes }
   } catch {
     return { due: [], pool: [], week: [] }
   }
@@ -205,7 +223,7 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
     // 이끎 책 짚기 첫 응답(A7) — 못 읽으면 더하지 않는다(나무·계단은 나머지 기록으로 그대로).
     guideMomentsStore(db, guardianId).list(childId).catch(() => []),
   ]).then(([evidenceResult, receiptRows, confirmed, guideRows]) => [evidenceResult, receiptRows, confirmed, guideGrowthReceipts(guideRows), guideMetWords(guideRows), guideMetWords(guideRows.filter(row => new Date(row.readAt).getTime() >= kstDayStartOf(now).getTime()))] as const)
-  const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap(row => typeof row.response?.kind === 'string'
+  const growthReceipts: GrowthReceipt[] = receipts.rows.flatMap<GrowthReceipt>(row => typeof row.response?.kind === 'string'
     ? [{ kind: row.response.kind, correct: typeof row.response.correct === 'boolean' ? row.response.correct : null, assisted: row.response.assisted === true, at: new Date(row.created_at),
       ...(typeof row.response.activityId === 'string' ? { activityId: row.response.activityId } : {}), ...(row.course_id && row.revision ? { courseId: row.course_id, revision: row.revision } : {}), independent: row.response.independent === true, unseen: row.response.unseen === true, heard: row.response.heard === true, ...(typeof row.response.stair === 'number' ? { stair: row.response.stair } : {}) }]
     : []).concat(guideReceipts)

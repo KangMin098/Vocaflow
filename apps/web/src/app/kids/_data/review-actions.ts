@@ -3,7 +3,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { guardianClient, ownedChild } from './profiles'
-import { readPlayWordEvidence } from './word-memory-server'
+import { readPlayWordEvidence, sceneDueBooks, SCENE_CHOICE } from './word-memory-server'
+import { loadMetScenes } from './guide-server'
 import { metReviewDue, REVIEW_DAILY_MAX, reviewChoiceCount, reviewWords } from './word-memory'
 import { guideMomentsStore } from './guide-moments-store'
 import { guideMetReview } from '@/lib/play-content/guide-moments'
@@ -15,27 +16,38 @@ const WORD = /^[a-z][a-z' -]{0,39}$/
  * 다시 만나기 첫 응답 하나를 기록한다. 정답은 서버가 판정한다.
  * 보기 수(choice_count)는 클라이언트 값이 아니라 같은 기억 상태로 서버가 다시 계산해 남긴다(증거 판정에는 쓰지 않는다).
  * 받는 조건: 보호자 로그인 + 소유 아이 + 지금 다시 만날 낱말 + 이 아이가 만난 낱말 중 선택 + 같은 날 같은 낱말 1회.
+ * scene(0|1)이 있으면 장면으로 다시 만나기(S5): 그림 낱말이 없는 미리 만난 낱말을 두 장면 중 하나로 고른다.
+ * 정답 자리는 서버가 꾸러미 쪽으로 다시 계산한다(loadMetScenes). choice 는 무시하고 scene-yes/scene-no 로 남긴다.
  */
-export async function submitPlayReview(childId: string, word: string, choice: string): Promise<{ correct: boolean }> {
+export async function submitPlayReview(childId: string, word: string, choice: string, scene?: number): Promise<{ correct: boolean }> {
   if (!playBundlesEnabled()) throw new Error('다시 만나기를 쓸 수 없습니다.')
-  if (!WORD.test(word) || !WORD.test(choice)) throw new Error('응답을 확인하지 못했습니다.')
+  if (!WORD.test(word) || (scene === undefined && !WORD.test(choice)) || (scene !== undefined && scene !== 0 && scene !== 1)) throw new Error('응답을 확인하지 못했습니다.')
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
   const now = new Date()
-  const { evidence, words } = await readPlayWordEvidence(db, guardianId, childId)
+  const { evidence, sceneEvidence, words } = await readPlayWordEvidence(db, guardianId, childId)
+  if (scene !== undefined) {
+    const rows = await guideMomentsStore(db, guardianId).list(childId)
+    const bookId = sceneDueBooks(rows, sceneEvidence, words, now).get(word)
+    const item = bookId ? (await loadMetScenes(childId, new Map([[word, bookId]])))[0] : undefined
+    if (!item) throw new Error('지금 다시 만날 낱말이 아닙니다.')
+    return recordReview(db, guardianId, childId, word, scene === item.answer ? SCENE_CHOICE.yes : SCENE_CHOICE.no, scene === item.answer, 2, now)
+  }
   // 화면과 같은 묶음(밀린 수에 따라 2~8개)으로 판정한다 — 고정 2개면 3번째 낱말부터 거절된다.
   const memory = reviewWords(evidence, now).find(item => item.word === word)
   // 미리 만난 낱말(3권 이상, S5)의 첫 다시 만나기 — 아직 기억 증거가 없어 reviewWords 에 없다. 화면과 같은 조건(metReviewDue)으로 받는다.
   const metFirst = !memory && metReviewDue(guideMetReview(await guideMomentsStore(db, guardianId).list(childId).catch(() => [])), evidence, new Set(words.keys()), now, REVIEW_DAILY_MAX).includes(word)
   if ((!memory && !metFirst) || !words.has(choice)) throw new Error('지금 다시 만날 낱말이 아닙니다.')
-  const dayStart = kstDayStart(now)
-  const today = await db.from('play_review_receipts').select('id').eq('child_id', childId).eq('guardian_id', guardianId).eq('word', word).gte('created_at', dayStart.toISOString()).limit(1)
+  return recordReview(db, guardianId, childId, word, choice, choice === word, memory ? reviewChoiceCount(memory) : 2, now)
+}
+
+/** 같은 한국 날짜 같은 낱말 1회 확인 뒤 기록(보호자 인증·소유·대상 검증을 마친 뒤의 제한된 쓰기 — authenticated 에는 INSERT 권한이 없다). */
+async function recordReview(db: SupabaseClient, guardianId: string, childId: string, word: string, choice: string, correct: boolean, choiceCount: number, now: Date): Promise<{ correct: boolean }> {
+  const today = await db.from('play_review_receipts').select('id').eq('child_id', childId).eq('guardian_id', guardianId).eq('word', word).gte('created_at', kstDayStart(now).toISOString()).limit(1)
   if (today.error) throw new Error('응답을 저장하지 못했습니다.')
   if (today.data?.length) throw new Error('오늘은 이미 만났어요.')
-  const correct = choice === word
-  // 보호자 인증·소유·대상 검증을 마친 뒤의 제한된 쓰기(authenticated 에는 INSERT 권한이 없다).
   const service = createAdminClient() as unknown as SupabaseClient
-  const { error } = await service.from('play_review_receipts').insert({ child_id: childId, guardian_id: guardianId, word, choice, correct, choice_count: memory ? reviewChoiceCount(memory) : 2 })
+  const { error } = await service.from('play_review_receipts').insert({ child_id: childId, guardian_id: guardianId, word, choice, correct, choice_count: choiceCount })
   if (error) throw new Error('응답을 저장하지 못했습니다.')
   return { correct }
 }

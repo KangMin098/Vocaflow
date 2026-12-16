@@ -56,3 +56,17 @@ describe('PlayReview', () => {
     expect(mocks.refresh).toHaveBeenCalledOnce()
   })
 })
+
+describe('PlayReview — 장면으로 다시 만나기(S5)', () => {
+  it('그림 낱말이 없어도 장면 낱말을 보이고, 고른 자리만 보낸다(정답은 화면에 없다)', async () => {
+    const onSubmit = vi.fn(async () => ({ correct: true })), play = vi.fn()
+    const scenes = [{ word: 'only', bookId: 'b1', sound: '/s/only.wav', images: ['/p1.webp', '/p2.webp'] as [string, string] }]
+    await act(async () => root.render(<PlayReview due={[]} pool={[]} scenes={scenes} play={play} stop={vi.fn()} onSubmit={onSubmit} />))
+    expect(JSON.stringify(scenes)).not.toMatch(/answer/)
+    await click('only — 장면으로 다시 만나기')
+    expect(play).toHaveBeenCalledWith('/s/only.wav')
+    await click('장면 2')
+    expect(onSubmit).toHaveBeenCalledWith('only', 'only', 1)
+    expect(mocks.refresh).toHaveBeenCalled()
+  })
+})

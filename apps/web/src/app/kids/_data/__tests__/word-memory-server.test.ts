@@ -94,7 +94,7 @@ describe('readPlayWordEvidence', () => {
     expect(activity[0].orders[0]).toEqual(['created_at', false])
     const review = calls.filter(call => call.table === 'play_review_receipts')
     expect(review.map(call => call.range)).toEqual([[0, 999], [1000, 1999]])
-    expect(review[0].select).toBe('word,correct,created_at')
+    expect(review[0].select).toBe('word,correct,created_at,choice')
     expect(reviews).toHaveLength(1200)
     expect(reviews.at(-1)?.created_at).toBe(at(1199)) // 오래된 → 최근 순, 가장 최근 기록이 남는다
     expect([...words.keys()]).toEqual(['sun', 'moon'])

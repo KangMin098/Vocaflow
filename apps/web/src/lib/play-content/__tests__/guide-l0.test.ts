@@ -186,4 +186,10 @@ describe('미리 만난 낱말 기록(D1)', () => {
     expect([...m.keys()]).toEqual(['loom', 'cat'])
     expect(m.get('loom')!.toISOString()).toBe('2026-12-08T00:00:00.000Z')
   })
+  it('S5: 복습 후보 낱말의 처음 만난 책', async () => {
+    const { guideMetReviewBooks } = await import('../guide-moments')
+    const row = (bookId: string, readAt: string, metReview?: string[]) => ({ childId: 'c', bookId, readAt, moments: { metReview } }) as never
+    expect([...guideMetReviewBooks([row('b2', '2026-12-10T00:00:00Z', ['loom']), row('b1', '2026-12-08T00:00:00Z', ['loom', 'cat'])])]).toEqual([['loom', 'b1'], ['cat', 'b1']])
+  })
 })
+

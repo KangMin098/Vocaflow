@@ -117,6 +117,16 @@ export function guideMetReview(rows: readonly GuideMomentsRow[]): Map<string, Da
   return out
 }
 
+/** 다시 만나기 후보 낱말 → 처음 만난 책(가장 이른 읽기의 책). */
+export function guideMetReviewBooks(rows: readonly GuideMomentsRow[]): Map<string, string> {
+  const at = guideMetReview(rows), out = new Map<string, string>()
+  for (const row of rows) for (const word of row.moments.metReview ?? []) {
+    const key = word.toLowerCase()
+    if (at.get(key)?.getTime() === new Date(row.readAt).getTime() && !out.has(key)) out.set(key, row.bookId)
+  }
+  return out
+}
+
 /** 미리 만난 낱말 전부(소문자·중복 없음) — 간격 복습 근거가 아니다(정답·오답이 없다). */
 export function guideMetWords(rows: readonly GuideMomentsRow[]): string[] {
   return [...new Set(rows.flatMap(row => row.moments.met ?? []).map(word => word.toLowerCase()))]

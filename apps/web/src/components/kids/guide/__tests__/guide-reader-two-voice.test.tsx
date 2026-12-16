@@ -46,7 +46,7 @@ describe('두 벌 낭독', () => {
   })
   it('a sentence without clear makes no sound on tap (story is never a stand-in)', async () => {
     const play = vi.fn()
-    const b = book({ clearMissing: true }, [{ text: 'How do you sleep, bird?', story: c('https://x/s1'), clear: null }, { text: 'I fly in my sleep.', story: c('https://x/s2'), clear: c('https://x/c2') }])
+    const b = book({ clearMissing: true }, [{ text: 'How do you sleep, bird?', story: c('https://x/s1'), clear: null as never }, { text: 'I fly in my sleep.', story: c('https://x/s2'), clear: c('https://x/c2') }])
     await act(async () => root.render(<GuideBookReader book={b} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
     play.mockClear()
     await act(async () => btn('bird').click())

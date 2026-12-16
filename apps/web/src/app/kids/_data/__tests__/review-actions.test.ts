@@ -15,8 +15,11 @@ vi.mock('@/app/kids/_data/profiles', () => ({
   ownedChild: async () => undefined,
 }))
 vi.mock('@/app/kids/_data/word-memory-server', () => ({
-  readPlayWordEvidence: async () => ({ evidence: [{ word: 'milk', correct: true, at: new Date('2026-12-01') }], words: new Map([['milk', {}], ['horse', {}]]), reviews: [], missing: 0 }),
+  readPlayWordEvidence: async () => ({ evidence: [{ word: 'milk', correct: true, at: new Date('2026-12-01') }], sceneEvidence: [], words: new Map([['milk', {}], ['horse', {}]]), reviews: [], missing: 0 }),
+  SCENE_CHOICE: { yes: 'scene-yes', no: 'scene-no' },
+  sceneDueBooks: () => new Map([['only', 'b1']]),
 }))
+vi.mock('@/app/kids/_data/guide-server', () => ({ loadMetScenes: async (_c: string, wanted: Map<string, string>) => [...wanted].map(([word, bookId]) => ({ word, bookId, sound: null, images: ['a', 'b'], answer: 1 })) }))
 vi.mock('@/app/kids/_data/guide-moments-store', () => ({ guideMomentsStore: () => ({ list: async () => [{ childId: 'c1', bookId: 'b', readAt: '2026-12-10T00:00:00Z', moments: { metReview: ['horse'] } }] }) }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({ from: () => ({ insert: async (row: Record<string, unknown>) => { inserted.push(row); return { error: null } } }) }) }))
 
@@ -57,5 +60,18 @@ describe('submitPlayReview — 미리 만난 낱말 첫 다시 만나기(S5)', (
   })
   it('미리 만나기 후보가 아니고 복습 차례도 아닌 낱말은 거절한다', async () => {
     await expect(submitPlayReview('c1', 'apple', 'milk')).rejects.toThrow('지금 다시 만날 낱말이 아닙니다.')
+  })
+})
+
+describe('submitPlayReview — 장면으로 다시 만나기(S5)', () => {
+  it('서버가 정답 자리를 다시 계산해 scene-yes/scene-no 로 남긴다', async () => {
+    await expect(submitPlayReview('c1', 'only', 'only', 1)).resolves.toEqual({ correct: true })
+    await expect(submitPlayReview('c1', 'only', 'only', 0)).resolves.toEqual({ correct: false })
+    expect(inserted).toEqual([expect.objectContaining({ word: 'only', choice: 'scene-yes', correct: true, choice_count: 2 }), expect.objectContaining({ word: 'only', choice: 'scene-no', correct: false })])
+  })
+  it('차례가 아닌 낱말·0/1 밖의 자리는 거절', async () => {
+    await expect(submitPlayReview('c1', 'asked', 'asked', 1)).rejects.toThrow('지금 다시 만날 낱말이 아닙니다.')
+    await expect(submitPlayReview('c1', 'only', 'only', 2)).rejects.toThrow()
+    expect(inserted).toHaveLength(0)
   })
 })
