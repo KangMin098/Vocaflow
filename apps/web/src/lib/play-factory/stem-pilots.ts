@@ -354,7 +354,76 @@ export const REVISION_2_EDITS: Record<string, UnitEdit> = {
 /** 개정 2 본문(검수 기록 제외) — 개정 1 에 applyUnitEdit. */
 export const STEM_PILOT_UNITS_R2_DRAFT: readonly ExplorationUnit[] = STEM_PILOT_UNITS_R1.map((u) => applyUnitEdit(u, REVISION_2_EDITS[u.id] ?? {}, REVISION_2_EDITOR).unit)
 
-export const STEM_PILOT_UNITS: readonly ExplorationUnit[] = STEM_PILOT_UNITS_R2_DRAFT.map((u) => {
+export const STEM_PILOT_UNITS_R2: readonly ExplorationUnit[] = STEM_PILOT_UNITS_R2_DRAFT.map((u) => {
   const r = AI_RECORDS_R2[u.id]
+  return r ? { ...u, reviews: [...(u.reviews ?? []), ...r.reviews], similarityCheck: r.similarityCheck, evidenceChecks: r.evidenceChecks ? [...(u.evidenceChecks ?? []), ...r.evidenceChecks] : u.evidenceChecks } : u
+})
+
+// ── 개정 3(2026-12-16) — 라운드 2 지시 §4: 밖 활동은 「어른과 함께」·물가 빼기, Busy Ants 근거 쪽은 셀 수 있는 대상(개미 1·공 1, 겹치지 않음)만. ──
+// 8쪽 그림 확인: 개미 한 마리가 초록 공 하나를 들고 있다(대상 2개 · 서로 겹치지 않음). 고리는 개정 2의 견주기 그대로.
+export const REVISION_3_EDITOR = 'ai:claude:stem-revision'
+export const REVISION_3_EDITS: Record<string, UnitEdit> = {
+  'stem-pilot-i4-mango-tree': {
+    parent: {
+      homeTryKo: '어른과 함께 집 앞 길이나 공원 풀밭에서 떨어진 잎 세 장을 주워 와서, 집에서 크기대로 놓아 봐요. 연못이나 개울 같은 물가에는 가지 않아요.',
+    },
+  },
+  'stem-pilot-i5-busy-ants': {
+    steps: {
+      find_out: 'Look at page 8. There is one ant and one ball. Which is small? Which is big? Put them in the table.',
+    },
+    // Codex fact(개정 3 중간본): 글은 「strong」만 말하고 공을 든다는 것은 그림 — 그림과 글을 잇는 추론임을 밝힌다.
+    loop: { reason: '8쪽 그림 — 개미 한 마리가 제 몸보다 큰 초록 공 하나를 들고 있다(대상 2개, 겹치지 않음). 글은 「I may look very tiny to you, but I am very strong」 → 그림과 글을 이어 「작아도 힘이 세다」를 추론' },
+    parent: {
+      learnKo: '책 8쪽 그림에서 작은 개미와 개미가 든 공의 크기를 견주어 보고, 글(「작아 보여도 힘이 세다」)과 이어 작아도 힘이 셀 수 있는지 이야기해요.',
+      misconceptionKo: '몸이 작으면 힘이 약하다고 생각하기 쉬워요 — 책 그림 속 개미는 작아도 제 몸보다 큰 공을 들고 있고, 글에서도 힘이 세다고 말해요.',
+    },
+  },
+  // 물가 빼기 — 밖에서 물 흐름 찾기를 집 안 창가 관찰로 바꾼다.
+  'stem-pilot-i6-missing-water': {
+    parent: {
+      homeTryKo: '집 안 식탁 위에서 어른과 함께 쟁반 한쪽만 살짝 들고, 수건을 옆에 둔 채 물을 한 숟가락만 부어 어느 쪽으로 흐르는지 봐요.',
+      findAtHomeKo: '비 오는 날 집 안 창가에서, 유리창에 맺힌 빗방울이 어느 쪽으로 흘러내리는지 함께 살펴봐요.',
+    },
+  },
+}
+
+/** 개정 3 본문(검수 기록 제외) — 개정 2 에 applyUnitEdit. */
+export const STEM_PILOT_UNITS_R3_DRAFT: readonly ExplorationUnit[] = STEM_PILOT_UNITS_R2.map((u) => applyUnitEdit(u, REVISION_3_EDITS[u.id] ?? {}, REVISION_3_EDITOR).unit)
+
+const AT_R3 = '2026-12-16T11:00:00.000Z'
+// 개정 3 재검수(ai_review — 사람 검수로 세지 않음) · 세 검수자 모두 다름(영어 ≠ 사실):
+//   english = 별도 Claude 서브에이전트(opus) · fact = Codex CLI(gpt-6-luna, 근거 쪽 그림 7장 첨부, 입력 JSON 을 UTF-8 프롬프트 안에 넣어 stdin 으로 — 첫 줄 한국어 되읽기 일치 확인) · tone_safety = 별도 Claude 서브에이전트(sonnet).
+//   Codex 가 파일을 셸로 읽으면 한국어가 깨진다(중간 시도 2회 기각 — 「깨져 확인 불가」) → 파일 읽기 금지·프롬프트 안 JSON 만으로 받은 판정만 남긴다. 유사도는 개정 3 unitTexts 로 다시 잼(0.25 이하).
+const AI_RECORDS_R3: Record<string, { reviews: GuideReview[]; similarityCheck: StemSimilarityCheck; evidenceChecks?: StemEvidenceCheck[] }> = {
+  'stem-pilot-i4-mango-tree': {
+    reviews: [
+      { role: 'english', actor: 'ai:claude-subagent:stem-english', at: AT_R3, decision: 'approved', revision: 3, note: '영어 문장이 모두 문법적으로 맞고 아이 수준에 맞습니다. 정답 3쪽(숨기), 5쪽(개가 찾음), say_write 문장이 책 본문(3·5쪽)과 맞습니다.', reviewer_kind: 'ai_review', ai_model: 'claude-opus' },
+      { role: 'fact', actor: 'ai:codex-cli:stem-fact', at: AT_R3, decision: 'approved', revision: 3, note: '3쪽에서 아이가 망고나무에 숨고 아무도 보지 못한다고 하며, 5쪽에서 개가 아이를 찾는다는 내용이 글과 그림에 맞아요. 집 앞이나 공원에서 하는 활동은 어른과 함께하고 물가를 피하도록 안내되어 있어요.', reviewer_kind: 'ai_review', ai_model: 'gpt-6-luna' },
+      { role: 'tone_safety', actor: 'ai:claude-subagent:tone-safety', at: AT_R3, decision: 'approved', revision: 3, note: '어조가 따뜻하고 부담이 없으며, 낙인이나 학습 효과 단정도 없어요. 야외 활동에 「어른과 함께」가 있고 장소는 길이나 공원 풀밭입니다. 연못·개울 같은 물가에는 가지 않는다고 분명히 적었고, 준비물은 떨어진 잎뿐이라 안전합니다.', safetyChecklist: true, reviewer_kind: 'ai_review', ai_model: 'claude-sonnet' },
+    ],
+    similarityCheck: { revision: 3, score: 0, ok: true, flagged: 0, plans: [9,  20,  30], at: AT_R3, by: 'ai:claude:stem-similarity' },
+  },
+  'stem-pilot-i5-busy-ants': {
+    reviews: [
+      { role: 'english', actor: 'ai:claude-subagent:stem-english', at: AT_R3, decision: 'approved', revision: 3, note: '8쪽 그림에서 개미가 제 몸보다 큰 초록 공을 들고 있어 정답 ball과 「small/strong」 추론이 그림·글(「tiny... very strong」)과 맞습니다. 「Is it true? Small animals are always weak.」를 8쪽으로 반박하는 구성도 자연스럽습니다.', reviewer_kind: 'ai_review', ai_model: 'claude-opus' },
+      { role: 'fact', actor: 'ai:codex-cli:stem-fact', at: AT_R3, decision: 'approved', revision: 3, note: '8쪽 그림에는 서로 겹치지 않는 개미 1마리와 큰 초록 공 1개, 총 2개의 비교 대상이 보여요. 그림의 크기 비교와 글의 ‘작아 보여도 강하다’는 내용으로 추론하는 설명이 적절해요.', reviewer_kind: 'ai_review', ai_model: 'gpt-6-luna' },
+      { role: 'tone_safety', actor: 'ai:claude-subagent:tone-safety', at: AT_R3, decision: 'approved', revision: 3, note: '「작아도 힘이 셀 수 있다」는 메시지가 격려하는 어조이고 부담이 없어요. 집 안 활동은 종이, 크레파스, 빈 상자만 쓰므로 불, 칼·가위, 작은 부품, 화학물질이 없습니다. 야외 활동과 물가 활동도 없어요.', safetyChecklist: true, reviewer_kind: 'ai_review', ai_model: 'claude-sonnet' },
+    ],
+    similarityCheck: { revision: 3, score: 0, ok: true, flagged: 0, plans: [8,  11,  65], at: AT_R3, by: 'ai:claude:stem-similarity' },
+    evidenceChecks: [{ page: 8, decision: 'confirmed', actor: 'ai:codex-cli:evidence', review: 'ai_review', ai_model: 'gpt-6-luna', at: AT_R3, revision: 3, note: '8쪽 그림 — 셀 대상 개미 1마리·초록 공 1개(모두 2개, 서로 겹치지 않음). 크기 견주기 근거로 맞다.' }],
+  },
+  'stem-pilot-i6-missing-water': {
+    reviews: [
+      { role: 'english', actor: 'ai:claude-subagent:stem-english', at: AT_R3, decision: 'approved', revision: 3, note: '13쪽(물 찬 저수지)→17쪽(비)→18쪽(둑이 넘쳐 물이 흘러내림) 순서와 영어 문장이 본문과 맞고 문법도 맞습니다. 보완 제안: wonder 의 「The tank is dry」는 1쪽 마을 저수지, 13쪽은 언덕 위 다른 저수지이므로 화면에서 두 저수지를 구분해 주면 좋습니다.', reviewer_kind: 'ai_review', ai_model: 'claude-opus' },
+      { role: 'fact', actor: 'ai:codex-cli:stem-fact', at: AT_R3, decision: 'approved', revision: 3, note: '13쪽의 찬 저수지, 17쪽의 비, 18쪽의 둑 넘침과 아래로 흐르는 개울 순서가 글과 그림에 맞아요. 활동과 집에서 찾기는 모두 실내에서 하도록 안내되어 있어 물가에 가는 활동이 없어요.', reviewer_kind: 'ai_review', ai_model: 'gpt-6-luna' },
+      { role: 'tone_safety', actor: 'ai:claude-subagent:tone-safety', at: AT_R3, decision: 'approved', revision: 3, note: '어조는 차분하고 불안을 부추기는 표현이 없습니다. 물 활동은 집 안 식탁에서 어른과 함께 숟가락 한 숟갈만 쓰고 수건을 옆에 두는 방식이라 물가 활동이 아닙니다. 빗방울 관찰도 집 안 창가에서 하고, 불·칼·작은 부품·화학물질도 없어요.', safetyChecklist: true, reviewer_kind: 'ai_review', ai_model: 'claude-sonnet' },
+    ],
+    similarityCheck: { revision: 3, score: 0.2, ok: true, flagged: 0, plans: [372,  373,  375], at: AT_R3, by: 'ai:claude:stem-similarity' },
+  },
+}
+
+export const STEM_PILOT_UNITS: readonly ExplorationUnit[] = STEM_PILOT_UNITS_R3_DRAFT.map((u) => {
+  const r = AI_RECORDS_R3[u.id]
   return r ? { ...u, reviews: [...(u.reviews ?? []), ...r.reviews], similarityCheck: r.similarityCheck, evidenceChecks: r.evidenceChecks ? [...(u.evidenceChecks ?? []), ...r.evidenceChecks] : u.evidenceChecks } : u
 })

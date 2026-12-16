@@ -163,33 +163,50 @@ describe('탐험 유닛 저장(play_stem_unit)·편집', () => {
   it('시범 3권 검수 기록은 모두 ai_review(사람 검수 없음) · 유사도 기록 0.3 미만', async () => {
     const { STEM_PILOT_UNITS: P } = await import('../stem-pilots')
     for (const u of P) {
-      expect(u.reviews?.length).toBe(6)
+      expect(u.reviews?.length).toBe(9)
       expect(u.reviews!.every(r => r.reviewer_kind === 'ai_review' && !!r.ai_model)).toBe(true)
       expect(u.similarityCheck!.score).toBeLessThan(0.3)
     }
-    expect(P.find(u => u.id.includes('busy'))!.evidenceChecks).toHaveLength(3)
+    expect(P.find(u => u.id.includes('busy'))!.evidenceChecks).toHaveLength(4)
   })
-  it('개정 2: applyUnitEdit 로 만든 개정이고, 그 개정의 AI 검수 셋이 모두 승인·유사도도 그 개정 값', async () => {
-    const { STEM_PILOT_UNITS: P, STEM_PILOT_UNITS_R1: R1, REVISION_2_EDITS } = await import('../stem-pilots')
+  it('개정 2: 개정 1 에 applyUnitEdit — 다리 세기 근거를 8쪽 견주기로', async () => {
+    const { STEM_PILOT_UNITS_R2: R2, STEM_PILOT_UNITS_R1: R1, REVISION_2_EDITS } = await import('../stem-pilots')
     const { unitTexts } = await import('../stem')
-    for (const u of P) {
+    for (const u of R2) {
       expect(u.contentRevision).toBe(2)
       expect(R1.find(r => r.id === u.id)!.contentRevision).toBe(1)
-      expect(u.similarityCheck!.revision).toBe(2)
-      const cur = u.reviews!.filter(r => r.revision === 2)
-      expect(cur.map(r => r.role).sort()).toEqual(['english', 'fact', 'tone_safety'])
-      expect(cur.every(r => r.decision === 'approved' && r.reviewer_kind === 'ai_review')).toBe(true)
-      expect(cur.find(r => r.role === 'tone_safety')!.safetyChecklist).toBe(true)
       expect(REVISION_2_EDITS[u.id]).toBeDefined()
     }
-    const [mango, ants, water] = P
+    const [mango, ants] = R2
     expect(unitTexts(mango!).join(' ')).not.toMatch(/leaves hide|with its nose/)
-    expect(mango!.parent.homeTryKo).toContain('어른과 함께')
     expect(ants!.loop.evidence_page).toBe(8)
-    expect(ants!.steps.find_out!.pages).toEqual([8])
     expect(unitTexts(ants!).join(' ')).not.toMatch(/legs/)
-    expect(ants!.evidenceChecks!.find(e => e.revision === 2)).toMatchObject({ page: 8, decision: 'confirmed' })
-    expect(water!.parent.findAtHomeKo).toMatch(/어른과 함께.*가까이 가지 않/)
+  })
+  it('개정 3: 그 개정의 AI 검수 셋이 모두 승인(검수자 셋 모두 다름)·유사도 0.25 이하·밖 활동 어른과 함께·물가 없음', async () => {
+    const { STEM_PILOT_UNITS: P, REVISION_3_EDITS } = await import('../stem-pilots')
+    const { unitPublishGate } = await import('../stem')
+    for (const u of P) {
+      expect(u.contentRevision).toBe(3)
+      expect(REVISION_3_EDITS[u.id]).toBeDefined()
+      expect(u.similarityCheck!.revision).toBe(3)
+      expect(u.similarityCheck!.score).toBeLessThanOrEqual(0.25)
+      const cur = u.reviews!.filter(r => r.revision === 3)
+      expect(cur.map(r => r.role).sort()).toEqual(['english', 'fact', 'tone_safety'])
+      expect(new Set(cur.map(r => r.actor)).size).toBe(3)
+      expect(cur.every(r => r.decision === 'approved' && r.reviewer_kind === 'ai_review' && !!r.ai_model)).toBe(true)
+      expect(cur.find(r => r.role === 'tone_safety')!.safetyChecklist).toBe(true)
+      // AI 검수는 관문의 사람 검수로 세지 않는다.
+      expect(unitPublishGate({ unit: u, rightsOk: true, similarity: { score: 0, ok: true, flagged: [] } }).reasons).toContain('review.english')
+      const ko = [u.parent.homeTryKo, u.parent.findAtHomeKo].join(' ')
+      expect(ko).not.toMatch(/물웅덩이|배수구 근처|개울에서|연못에서/)
+      if (/공원|집 앞|밖에서/.test(ko)) expect(ko).toContain('어른과 함께')
+    }
+    const [, ants, water] = P
+    expect(ants!.steps.find_out!.pages).toEqual([8])
+    expect(ants!.steps.find_out!.en).toContain('one ant and one ball')
+    expect(ants!.evidenceChecks!.find(e => e.revision === 3)).toMatchObject({ page: 8, decision: 'confirmed' })
+    expect(water!.parent.findAtHomeKo).toContain('집 안 창가')
+    expect(water!.parent.homeTryKo).toContain('어른과 함께')
   })
   it('applyUnitEdit 은 근거 쪽·보기·정답·고리·능력도 바꾸고 개정 +1', async () => {
     const { applyUnitEdit } = await import('../stem')

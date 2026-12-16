@@ -1,0 +1,230 @@
+{
+  "_handoff": "계약 판 6 견본 — 개발 DB library_books.curation_metadata.play_stem_unit(개정 3, draft)에서 뽑음. editors 는 뺐다. 검수 기록은 모두 ai_review 라 운영 관문(unitPublishGate)은 통과하지 못한다 — 개발 확인 전용.",
+  "bookId": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
+  "curation_metadata": {
+    "play_stem_unit": {
+      "version": 1,
+      "id": "stem-pilot-i6-missing-water",
+      "topicKey": "water",
+      "island": 6,
+      "centerBook": {
+        "id": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
+        "title": "The Case of the Missing Water",
+        "source": "storyweaver"
+      },
+      "loop": {
+        "kind": "investigate",
+        "question_en": "What will happen if the rain comes?",
+        "options": [
+          17,
+          18,
+          9
+        ],
+        "evidence_page": 18,
+        "check": {
+          "method": "order_scenes",
+          "answer": [
+            13,
+            17,
+            18
+          ]
+        },
+        "estimate_scored": false,
+        "reason": "13쪽 물이 찬 저수지 → 17쪽 비 → 18쪽 둑이 넘쳐 개울이 흐른다"
+      },
+      "steps": {
+        "wonder": {
+          "en": "The tank is dry. What will happen if the rain comes? Pick a picture.",
+          "options": [
+            17,
+            18,
+            9
+          ]
+        },
+        "story": {
+          "en": "Listen to The Case of the Missing Water in three parts.",
+          "pages": [
+            1,
+            2,
+            4,
+            5,
+            8,
+            12,
+            13,
+            14,
+            17,
+            18
+          ],
+          "options": [
+            13,
+            2
+          ],
+          "answer": 13
+        },
+        "find_out": {
+          "en": "Put the pictures in order: the full tank, the rain, the water runs down.",
+          "pages": [
+            13,
+            17,
+            18
+          ],
+          "options": [
+            17,
+            13,
+            18
+          ],
+          "answer": [
+            13,
+            17,
+            18
+          ]
+        },
+        "really": {
+          "en": "Is it true? Water comes down from the top of the hill.",
+          "pages": [
+            5,
+            18
+          ],
+          "options": [
+            18,
+            9
+          ],
+          "answer": 18
+        },
+        "say_write": {
+          "en": "Say and write three sentences about where the water went.",
+          "options": [
+            "The water was in a tank up the hill.",
+            "Then the rain came.",
+            "The water ran down the stream."
+          ]
+        }
+      },
+      "parent": {
+        "learnKo": "물이 어디에서 와서 어디로 흐르는지 이야기를 따라가며 알아봐요.",
+        "questionsKo": [
+          "비가 오지 않으면 마을의 물은 어떻게 될까?",
+          "물은 왜 위에서 아래로 흐를까?"
+        ],
+        "homeTryKo": "집 안 식탁 위에서 어른과 함께 쟁반 한쪽만 살짝 들고, 수건을 옆에 둔 채 물을 한 숟가락만 부어 어느 쪽으로 흐르는지 봐요.",
+        "materialsKo": "쟁반, 물 한 컵, 숟가락, 수건",
+        "findAtHomeKo": "비 오는 날 집 안 창가에서, 유리창에 맺힌 빗방울이 어느 쪽으로 흘러내리는지 함께 살펴봐요.",
+        "misconceptionKo": "물은 아무 데로나 흐른다고 생각하기 쉬워요 — 낮은 쪽으로 흘러요.",
+        "abilities": [
+          "predict",
+          "sequence"
+        ]
+      },
+      "status": "draft",
+      "contentRevision": 3,
+      "reviews": [
+        {
+          "role": "english",
+          "actor": "ai:codex-cli:stem-review",
+          "at": "2026-12-16T08:30:00.000Z",
+          "decision": "approved",
+          "revision": 1,
+          "note": "문장과 답·순서는 초급 아동에게 이해 가능하며, 13쪽의 가득 찬 탱크, 17쪽의 비, 18쪽의 아래로 흐르는 물 순서와 맞습니다.",
+          "reviewer_kind": "ai_review",
+          "ai_model": "gpt-6-luna"
+        },
+        {
+          "role": "fact",
+          "actor": "ai:codex-cli:stem-review",
+          "at": "2026-12-16T08:30:00.000Z",
+          "decision": "approved",
+          "revision": 1,
+          "note": "13·17·18쪽이 탱크의 물, 비, 개울로 흘러내리는 물의 순서를 뒷받침하고, 5·18쪽은 물이 언덕 위에서 아래로 흐른다는 설명을 지지합니다. 부모 문구는 인코딩 오류로 확인할 수 없습니다. (Codex 입력에서 한국어 보호자 칸이 깨져 읽혀 보호자 칸 사실 검수는 빠짐)",
+          "reviewer_kind": "ai_review",
+          "ai_model": "gpt-6-luna"
+        },
+        {
+          "role": "tone_safety",
+          "actor": "ai:claude-subagent:tone-safety",
+          "at": "2026-12-16T08:30:00.000Z",
+          "decision": "changes_requested",
+          "revision": 1,
+          "note": "findAtHomeKo '비 온 뒤 물이 모이는 곳을 집 주변에서 찾아봐요' 는 어른 동행 없이 밖에서 물웅덩이·배수구 근처로 가게 할 수 있어 '어른과 함께, 물가에 가까이 가지 말고' 추가 필요. 쟁반 실험(물 한 컵·숟가락·수건)은 안전하나 '물 한 숟가락만, 수건 옆에서' 정도 안내 권장. 이야기 쪽(14쪽 분노, 가뭄으로 떠난 가족)은 사용 쪽 범위에서는 수위 낮아 수용 가능.",
+          "safetyChecklist": false,
+          "reviewer_kind": "ai_review",
+          "ai_model": "claude-sonnet"
+        },
+        {
+          "role": "english",
+          "actor": "ai:codex-cli:stem-review",
+          "at": "2026-12-16T06:00:00.000Z",
+          "decision": "approved",
+          "revision": 2,
+          "note": "질문과 지시문은 초급 아동이 이해하기 쉬운 자연스러운 영어입니다. 그림 고르기와 순서 배열의 정답도 찬 저수지→비→물이 흘러내림의 흐름과 맞습니다.",
+          "reviewer_kind": "ai_review",
+          "ai_model": "gpt-6-luna"
+        },
+        {
+          "role": "fact",
+          "actor": "ai:codex-cli:stem-review",
+          "at": "2026-12-16T06:00:00.000Z",
+          "decision": "approved",
+          "revision": 2,
+          "note": "본문과 그림은 위쪽 저수지가 차 있고 비가 온 뒤 둑을 넘은 물이 개울을 따라 내려가는 내용을 뒷받침합니다. 보호자 칸도 물이 낮은 쪽으로 흐른다는 설명과 안전 주의가 타당하며, 쟁반 실험은 어른과 함께 소량의 물로 하도록 안내합니다.",
+          "reviewer_kind": "ai_review",
+          "ai_model": "gpt-6-luna"
+        },
+        {
+          "role": "tone_safety",
+          "actor": "ai:claude-subagent:tone-safety",
+          "at": "2026-12-16T06:00:00.000Z",
+          "decision": "approved",
+          "revision": 2,
+          "note": "homeTryKo 는 어른과 함께 쟁반·수건·물 한 숟가락으로 실내에서 하도록 바뀌었고, findAtHomeKo 는 「어른과 함께」와 「물웅덩이와 배수구에는 가까이 가지 않아요」를 넣어 1차 반려 사유가 해소됐습니다. 어투도 부담 없이 따뜻합니다.",
+          "safetyChecklist": true,
+          "reviewer_kind": "ai_review",
+          "ai_model": "claude-sonnet"
+        },
+        {
+          "role": "english",
+          "actor": "ai:claude-subagent:stem-english",
+          "at": "2026-12-16T11:00:00.000Z",
+          "decision": "approved",
+          "revision": 3,
+          "note": "13쪽(물 찬 저수지)→17쪽(비)→18쪽(둑이 넘쳐 물이 흘러내림) 순서와 영어 문장이 본문과 맞고 문법도 맞습니다. 보완 제안: wonder 의 「The tank is dry」는 1쪽 마을 저수지, 13쪽은 언덕 위 다른 저수지이므로 화면에서 두 저수지를 구분해 주면 좋습니다.",
+          "reviewer_kind": "ai_review",
+          "ai_model": "claude-opus"
+        },
+        {
+          "role": "fact",
+          "actor": "ai:codex-cli:stem-fact",
+          "at": "2026-12-16T11:00:00.000Z",
+          "decision": "approved",
+          "revision": 3,
+          "note": "13쪽의 찬 저수지, 17쪽의 비, 18쪽의 둑 넘침과 아래로 흐르는 개울 순서가 글과 그림에 맞아요. 활동과 집에서 찾기는 모두 실내에서 하도록 안내되어 있어 물가에 가는 활동이 없어요.",
+          "reviewer_kind": "ai_review",
+          "ai_model": "gpt-6-luna"
+        },
+        {
+          "role": "tone_safety",
+          "actor": "ai:claude-subagent:tone-safety",
+          "at": "2026-12-16T11:00:00.000Z",
+          "decision": "approved",
+          "revision": 3,
+          "note": "어조는 차분하고 불안을 부추기는 표현이 없습니다. 물 활동은 집 안 식탁에서 어른과 함께 숟가락 한 숟갈만 쓰고 수건을 옆에 두는 방식이라 물가 활동이 아닙니다. 빗방울 관찰도 집 안 창가에서 하고, 불·칼·작은 부품·화학물질도 없어요.",
+          "safetyChecklist": true,
+          "reviewer_kind": "ai_review",
+          "ai_model": "claude-sonnet"
+        }
+      ],
+      "similarityCheck": {
+        "revision": 3,
+        "score": 0.2,
+        "ok": true,
+        "flagged": 0,
+        "plans": [
+          372,
+          373,
+          375
+        ],
+        "at": "2026-12-16T11:00:00.000Z",
+        "by": "ai:claude:stem-similarity"
+      }
+    }
+  }
+}

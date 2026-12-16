@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **3** (판 2 = 2026-12-16 차례 3 낭독 계약으로 채움 · 판 1·3 칸은 그대로)
+현재 판: **6** (판 6 = 2026-12-16 탐험 유닛 모양 · 판 1~5 칸은 그대로)
 
 ## 판 1
 
@@ -189,6 +189,23 @@ elements.premeet?
 - `PremeetWord.book_count?: number`(정수 0 이상) — 그 낱말이 나오는 **발행 책** 권수(`bookFrequencyOf` 모집단 = 발행 꾸러미의 책 낱말). 채우기 `withBookCounts(premeet, freq)`(`lib/play-factory/story-words.ts`), 모집단에 없으면 0.
 - 읽기 `readPremeet` — 정수 0 이상이 아니면 버린다(칸 없음 = 모름). 앱은 `book_count ≥ 3` 낱말만 복습에 올린다(`planStoryMeet` · STEM §3.4). 칸이 없으면 지금처럼 복습에 올리지 않는다.
 
+## 판 6 (2026-12-16 · 탐험 유닛 — 앱 보호자 칸)
+
+판 1~5 칸은 하나도 바꾸지 않았다. 꾸러미(`play_book_bundles.elements`)에는 아무 칸도 더하지 않는다 — 탐험 유닛은 **중심 책의 `library_books.curation_metadata.play_stem_unit`** 에 따로 있다(회귀: `stem-unit-handoff.test.ts` 「앞 판 견본은 그대로 읽힌다」).
+
+### 18. 탐험 유닛 모양 — `play_stem_unit`
+
+- 타입 `ExplorationUnit`(`lib/play-factory/stem.ts`) · 읽기 `readStemUnit(curation_metadata)` — `version !== 1` 이거나 `id`·`steps`·`parent`·`loop`·`contentRevision` 모양이 아니면 `null`(앱은 유닛 없음으로 다룬다).
+- 섬 4~6 만(`island`). `loop` = 판 1 꾸러미의 `GuideLoop` 와 같은 모양(`why` · `compare_explain` · `investigate`), `estimate_scored` 는 늘 `false`(짐작은 점수에 넣지 않는다).
+- `steps` 다섯 걸음 `wonder · story · find_out · really · say_write` — 각 `{ en, pages?, options?, answer? }`. `pages`·쪽 번호 보기는 중심 책의 1부터 센 쪽.
+- **보호자 칸** `parent` — `learnKo` · `questionsKo`(2개) · `homeTryKo` · `materialsKo` · `findAtHomeKo` · `misconceptionKo` · `abilities`. 밖 활동은 「어른과 함께」, 물가 활동 없음(개정 3 검수 기준).
+- `contentRevision` 이 바뀌면 그 앞 개정의 검수는 관문에서 세지 않는다. `reviews`·`similarityCheck`·`evidenceChecks` 는 기록 — 앱은 보이지 않아도 된다.
+- 운영 표시 조건: `status === 'published'` 이고 `unitPublishGate(...).ok`. 지금 시범 3권은 `draft` + AI 검수(`reviewer_kind: 'ai_review'`)뿐이라 **개발 확인 전용**이다(사람 검수·권리 확인 전).
+
+### 19. 견본
+
+`apps/web/src/lib/play-factory/__fixtures__/handoff/exploration-unit.json` — The Case of the Missing Water(`d0f4b721-…`) 개정 3, 개발 DB 값 그대로(`editors` 계정 id 만 뺌). 최상위 `_handoff` 는 견본 설명. 시범 3권(The Mango Tree · Busy Ants · Missing Water)이 같은 모양으로 개발 DB 에 있다.
+
 ## 요청 (앱 세션이 적는다)
 
 | 날짜 | 요청 | 이유 | 상태 |
@@ -209,3 +226,4 @@ elements.premeet?
 | 2 | 2026-12-16 | 책 낭독 두 벌 `elements.narration_v2`(story·clear, 연출표 direction), 소리 주소·sha256·길이·모델, 내려받기 규칙, pickClip(다시 듣기·따라 읽기·받아쓰기 = clear), 견본 narration-two-voice.json — 선택 칸, 판 1·3 견본 그대로 읽힘 |
 | 3 | 2026-12-15 | 미리 만날 낱말 `elements.premeet`(readPremeet), 낱말 클립 id `word/<w>`·`word/<w>@<bookId>`, 색인 `sha256` 맵(선택), 층 표시 curriculum·story, `guide.names` 인물 이름 — 모두 선택 칸, 판 1 견본 그대로 읽힘 |
 | 5 | 2026-12-16 | 수 이어 세기 클립 `count/1-<n>`(1~20) 색인 항목, 색인 `sha256` 맵·`narration_v2` 해시 채우기 도구, `premeet.words[].book_count`(발행 책 권수) — 모두 선택 칸, 앞 판 견본 그대로 읽힘 |
+| 6 | 2026-12-16 | 탐험 유닛 `library_books.curation_metadata.play_stem_unit`(`ExplorationUnit` v1 · `readStemUnit`) — 다섯 걸음·보호자 칸·개정·관문, 견본 exploration-unit.json. 꾸러미 칸 변경 없음, 판 1~5 견본 그대로 읽힘 |
