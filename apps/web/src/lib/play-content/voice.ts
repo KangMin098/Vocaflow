@@ -26,6 +26,17 @@ export function wordClipSrc(id: string | undefined, voice: VoiceIndex = VOICE): 
   return (id && voice.word?.[id]) || null
 }
 
+/**
+ * 수 이어 세기 클립(계약 판 5 §15): 색인 clips['count/1-<n>'] 이 있으면 /kids/media/<revision>/count/1-<n>.wav, 없으면 null(글자만).
+ * n 번째를 누르면 1부터 n 까지 이어 센 소리를 튼다.
+ */
+export function countClipSrc(n: number, voice: VoiceIndex = VOICE): string | null {
+  if (!Number.isInteger(n) || n < 1 || n > 20) return null
+  const v = voice as VoiceIndex & { revision?: string; clips?: Record<string, unknown> }
+  const id = `count/1-${n}`
+  return v.clips?.[id] && v.revision ? `/kids/media/${v.revision}/${id}.wav` : null
+}
+
 /** 해시 대조용 색인(계약 판 3 §7 sha256 맵 · 생성 기록 clips[id].sha256) */
 export function voiceHashIndex(voice: VoiceIndex = VOICE): { sha256?: Record<string, string>; clips?: Record<string, { sha256?: string }> } {
   const v = voice as VoiceIndex & { sha256?: Record<string, string>; clips?: Record<string, { sha256?: string }> }

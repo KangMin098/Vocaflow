@@ -81,7 +81,10 @@ export function premeetWords(elements: unknown, pages: readonly { image: string 
     const picture = pages[w.page - 1]?.image ?? null
     if (!picture) return []
     const sound = w.read_as ? wordClipSrc(w.clips?.[1]) : (wordClipSrc(w.clips?.[0]) ?? wordClipSrc(w.clips?.[1]))
-    return [{ word: w.word, gatePassed: true, abstract: false, bookCount: 1, sound, picture, scenePage: w.page - 1 }]
+    // 계약 판 5 §17 book_count(발행 책 권수, 선택) — 정수 0 이상만. 없으면 0(모름 → 복습에 올리지 않는다, STEM §3.4)
+    const count = (w as { book_count?: unknown }).book_count
+    const bookCount = typeof count === 'number' && Number.isInteger(count) && count >= 0 ? count : 0
+    return [{ word: w.word, gatePassed: true, abstract: false, bookCount, sound, picture, scenePage: w.page - 1 }]
   })
   return planStoryMeet(words, known, newToday, island).meet
 }

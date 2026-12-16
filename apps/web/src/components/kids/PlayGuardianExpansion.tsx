@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/PlayGuardianExpansion.tsx
 'use client'
+import { zoneAgeLine } from '@/lib/play-content/scope'
 import { useRef, useState } from 'react'
 import { usePlayNav } from '@/lib/play-port/nav'
 import { Heart, Sparkles, Sun } from 'lucide-react'
@@ -55,7 +56,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
     <section aria-label="영어가 처음이에요"><h3>영어가 처음이에요</h3><p>시작 위치 찾기를 건너뛰고 섬 1 첫 묶음부터 시작합니다. 첫날에는 스스로 한 수 대신 오늘 만난 낱말을 보여 줍니다.</p>{freshAsk
       ? <div role="group" aria-label="처음부터 시작 확인"><p>섬 1 첫 묶음으로 옮길까요? 지금까지의 응답과 완료 기록은 그대로 남습니다.</p><button disabled={busy} onClick={()=>{setFreshAsk(false);const first=bindings.islands[0]?.levels[0]?.id;if(first)void save(`level-${first}`,id=>bindings.onLevel(first,id))}}>네, 처음부터</button><button disabled={busy} onClick={()=>setFreshAsk(false)}>그대로 둘게요</button></div>
       : <button disabled={busy||!bindings.islands[0]?.levels[0]} onClick={()=>setFreshAsk(true)}>처음부터 시작하기</button>}</section>
-    <section><h3>여행 위치 조정</h3><p>학습 난이도는 V-Level을 따릅니다. 소리 섬 안의 다섯 묶음은 코스 위치입니다. 위치를 옮겨도 이전 응답을 지우거나 완료 기록을 만들지 않습니다.</p><label>시작할 코스 묶음<select value={level} onChange={event=>setLevel(event.target.value)} disabled={busy}><option value="">선택하세요</option>{bindings.islands.flatMap(i=>i.levels).map(item=><option key={item.id} value={item.id}>{item.title} · V{item.vLevel}</option>)}</select></label><button disabled={busy||!level} onClick={()=>void save(`level-${level}`,id=>bindings.onLevel(level,id))}>이 위치에서 이어가기</button><button disabled={busy} onClick={()=>router.push(`${PLAY_APP_PATH}/assessment?kind=placement`)}>배치 소리 찾기 다시 하기</button></section>
+    <section><h3>여행 위치 조정</h3><p>학습 난이도는 V-Level을 따릅니다. 소리 섬 안의 다섯 묶음은 코스 위치입니다. 위치를 옮겨도 이전 응답을 지우거나 완료 기록을 만들지 않습니다.</p><label>시작할 코스 묶음<select value={level} onChange={event=>setLevel(event.target.value)} disabled={busy}><option value="">선택하세요</option>{bindings.islands.flatMap((i,index)=>i.levels.map(item=><option key={item.id} value={item.id}>{item.title} · V{item.vLevel} · {zoneAgeLine(Math.min(6,index+1) as 1)}</option>))}</select></label><button disabled={busy||!level} onClick={()=>void save(`level-${level}`,id=>bindings.onLevel(level,id))}>이 위치에서 이어가기</button><button disabled={busy} onClick={()=>router.push(`${PLAY_APP_PATH}/assessment?kind=placement`)}>배치 소리 찾기 다시 하기</button></section>
     <PlayHomeGuardianAlbum childId={bindings.childId}/>
     <PlayLocalRecordingPanel/>
     <PlayPraiseRecorder childId={bindings.childId}/>

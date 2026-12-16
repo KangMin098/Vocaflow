@@ -6,7 +6,8 @@ import { guardianClient, ownedChild, UUID } from './profiles'
 import { loadGuideBooks, loadGuidePack } from './guide-server'
 import { guideMomentsStore } from './guide-moments-store'
 import { checkedValue, judgeGuideCheck, laterLine, replyChoices } from '@/lib/play-content/guide-view'
-import { emptyMoments, weekMoments, type GuideMomentsRecord, type GuideMomentsRow, acceptMet } from '@/lib/play-content/guide-moments'
+import { emptyMoments, weekMoments, finishedBookIds, isReread, type GuideMomentsPort, type GuideMomentsRecord, type GuideMomentsRow, acceptMet } from '@/lib/play-content/guide-moments'
+import { koreanChildText } from '@/lib/play-content/scope'
 import { dictationAssisted, dictationPage, judgeDictation, GUIDE_DICTATION_KINDS, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
 import type { GuideBook } from './guide-server'
@@ -21,6 +22,21 @@ async function owned(childId: string) {
   return { db, guardianId, store: guideMomentsStore(db, guardianId) }
 }
 
+/** 이 읽기의 행 — 같은 읽기(readAt)가 있으면 그것, 없으면 새 행. 새 행은 앞선 끝까지 읽은 기록으로 다시 읽기를 판정한다(클라이언트 값을 믿지 않는다). */
+async function rowFor(store: GuideMomentsPort, childId: string, bookId: string, readAt: string, revision: number): Promise<GuideMomentsRow> {
+  const latest = await store.latest(childId, bookId)
+  if (latest && latest.readAt === readAt) return latest
+  const moments = emptyMoments(revision)
+  if (isReread(await store.list(childId), bookId, readAt)) moments.reread = true
+  return { childId, bookId, readAt, moments }
+}
+
+/** 내 책장(N2): 끝까지 읽은 책 id — 책 읽기 기록에서, 최근부터. */
+export async function loadGuideReadBooks(childId: string): Promise<string[]> {
+  const { store } = await owned(childId)
+  return finishedBookIds(await store.list(childId))
+}
+
 export async function loadGuideBooksFor(childId: string): Promise<GuideBook[]> {
   await owned(childId)
   return loadGuideBooks(childId)
@@ -32,15 +48,15 @@ export async function checkGuideFirstResponse(childId: string, bookId: string, r
   const { store } = await owned(childId)
   const found = await loadGuidePack(bookId, childId)
   if (!found) throw bad()
-  const row = (await store.latest(childId, bookId))
-  const current: GuideMomentsRow = row && row.readAt === readAt ? row : { childId, bookId, readAt, moments: emptyMoments(found.revision) }
+  const current = await rowFor(store, childId, bookId, readAt, found.revision)
   const checked = checkedValue(found.pack)
   if (current.moments.check) return { correct: current.moments.check.correct, checked }
   const correct = judgeGuideCheck(found.pack, response)
   const firstAssisted = assisted === true
   // 처음 보는 책의 확인이므로 처음 만나는 과제(unseen). 도움 없이 한 번에 하면 스스로 근거(PLAY_MOTTO_DESIGN §1.1).
   const previous = (await store.list(childId)).some(r => r.bookId === bookId && r.readAt !== readAt && r.moments.check)
-  current.moments.check = { method: found.pack.loop!.check.method, firstResponse: response.slice(0, 40), correct, assisted: firstAssisted, independent: !firstAssisted, unseen: !previous, island: found.pack.island }
+  const unseen = !previous && !current.moments.reread
+  current.moments.check = { method: found.pack.loop!.check.method, firstResponse: response.slice(0, 40), correct, assisted: firstAssisted, independent: !firstAssisted && unseen, unseen, island: found.pack.island }
   current.moments.matched = current.moments.estimate === null ? null : current.moments.estimate.trim().toLowerCase() === checked.trim().toLowerCase()
   await store.save(current)
   return { correct, checked }
@@ -54,8 +70,7 @@ export async function saveGuideMoments(childId: string, bookId: string, readAt: 
   const { db, guardianId, store } = await owned(childId)
   const found = await loadGuidePack(bookId, childId)
   if (!found) throw bad()
-  const latest = await store.latest(childId, bookId)
-  const row: GuideMomentsRow = latest && latest.readAt === readAt ? latest : { childId, bookId, readAt, moments: emptyMoments(found.revision) }
+  const row = await rowFor(store, childId, bookId, readAt, found.revision)
   const m = row.moments
   if (patch.lead === 'adult' || patch.lead === 'pip') m.lead = patch.lead
   if (patch.handedToPip === true) m.handedToPip = true
@@ -66,7 +81,7 @@ export async function saveGuideMoments(childId: string, bookId: string, readAt: 
   if (met) m.met = met
   if (patch.readMode && ['listen', 'together', 'echo', 'alone', 'walk'].includes(patch.readMode)) m.readMode = patch.readMode
   if (patch.ended === true && !m.endedAt) m.endedAt = new Date().toISOString()
-  if (patch.ended && m.estimate !== null && m.check) {
+  if (patch.ended && m.estimate !== null && m.check && !m.reread) {
     const { data } = await db.from('kids_child_profiles').select('display_name').eq('id', childId).eq('guardian_id', guardianId).maybeSingle()
     const name = (data as { display_name?: unknown } | null)?.display_name
     m.laterLine = `오늘 《${found.title}》에서 ` + laterLine(found.pack, typeof name === 'string' && name ? name : '아이', m.estimate, checkedValue(found.pack))
@@ -79,12 +94,13 @@ export async function saveGuideMoments(childId: string, bookId: string, readAt: 
 export async function resumeGuide(childId: string, bookId: string): Promise<{ readAt: string; openAnswered: boolean; checkDone: boolean; ended: boolean } | null> {
   const { store } = await owned(childId)
   const row = await store.latest(childId, bookId)
-  if (!row || row.moments.laterLine || row.moments.endedAt) return null
+  if (!row || row.moments.laterLine || row.moments.endedAt || row.moments.reread) return null
   return { readAt: row.readAt, openAnswered: row.moments.estimate !== null, checkDone: !!row.moments.check, ended: false }
 }
 
 const GUIDE_MAIL_MAX = 200
 
+/** pipKo 는 섬 4부터만 채운다(섬 1~3 아이 화면은 한국어 글 없음 — koreanChildText). */
 export interface GuideMail { bookId: string; readAt: string; title: string; en: string; pipKo: string; done: boolean; reply: string | null }
 
 /** 홈 우편 자리의 잇기 카드(최근 것부터, 최대 GUIDE_MAIL_MAX). 화면은 7개만 보이고, 나머지는 「다음 책」이 읽은 책을 다시 고르지 않게 쓴다. */
@@ -95,7 +111,7 @@ export async function loadGuideMail(childId: string): Promise<GuideMail[]> {
   return rows.flatMap(row => {
     const book = books.get(row.bookId)
     const link = book?.guide?.moments.link
-    return book && link ? [{ bookId: row.bookId, readAt: row.readAt, title: book.title, en: link.en, pipKo: link.pipKo, done: !!row.moments.linkDoneAt, reply: row.moments.reply ?? null }] : []
+    return book && link ? [{ bookId: row.bookId, readAt: row.readAt, title: book.title, en: link.en, pipKo: koreanChildText(book.guide!.island) ? link.pipKo : '', done: !!row.moments.linkDoneAt, reply: row.moments.reply ?? null }] : []
   })
 }
 
@@ -155,8 +171,7 @@ export async function checkGuideDictation(childId: string, bookId: string, readA
   if (!book || !found) throw bad()
   const page = dictationPage(book.pages)
   if (page < 0) throw bad()
-  const latest = await store.latest(childId, bookId)
-  const row: GuideMomentsRow = latest && latest.readAt === readAt ? latest : { childId, bookId, readAt, moments: emptyMoments(found.revision) }
+  const row = await rowFor(store, childId, bookId, readAt, found.revision)
   if (row.moments.dictation) return { correct: row.moments.dictation.correct }
   const correct = judgeDictation(kind, book.pages[page].text, response)
   row.moments.dictation = { kind, page, firstResponse: response.slice(0, 40), correct, assisted: dictationAssisted(replays), replays }

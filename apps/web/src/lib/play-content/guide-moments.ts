@@ -35,6 +35,8 @@ export interface GuideMomentsRecord {
   met?: string[]
   /** 책 끝 화면을 지난 시각(ISO, 서버 시계) — 되먹임 `finishedShare`. 옛 행에는 없다. */
   endedAt?: string | null
+  /** 이미 끝까지 읽은 책을 내 책장에서 다시 연 읽기(서버가 앞선 기록으로 판정). 처음 만나는 것이 아니므로 스스로 근거·계단에 넣지 않는다. 옛 행에는 없다. */
+  reread?: boolean
 }
 
 export const emptyMoments = (revision: number): GuideMomentsRecord => ({
@@ -103,8 +105,24 @@ export function guideMetWords(rows: readonly GuideMomentsRow[]): string[] {
   return [...new Set(rows.flatMap(row => row.moments.met ?? []).map(word => word.toLowerCase()))]
 }
 
+/** 끝까지 읽은 읽기인가 — 끝 화면을 지났거나(endedAt) 부모에게 갈 한 줄이 생겼다(endedAt 전의 옛 행). */
+export const finishedRead = (moments: GuideMomentsRecord): boolean => !!moments.endedAt || !!moments.laterLine
+
+/** 읽은 책(N2) — 우편 목록이 아니라 책 읽기 기록에서. 최근 읽은 책부터, 중복 없음. rows 는 최근부터. */
+export function finishedBookIds(rows: readonly GuideMomentsRow[]): string[] {
+  return [...new Set(rows.filter(row => finishedRead(row.moments)).map(row => row.bookId))]
+}
+
+/** 이 읽기(readAt) 앞에 같은 책을 끝까지 읽은 기록이 있는가 — 있으면 다시 읽기 */
+// 시각 비교를 하지 않는다 — readAt 은 클라이언트가 보내므로 과거 시각으로 판정을 피할 수 없게, 다른 읽기의 완독이 하나라도 있으면 다시 읽기다.
+export function isReread(rows: readonly GuideMomentsRow[], bookId: string, readAt: string): boolean {
+  return rows.some(row => row.bookId === bookId && row.readAt !== readAt && finishedRead(row.moments))
+}
+
 export function guideGrowthReceipts(rows: readonly GuideMomentsRow[]): GrowthReceipt[] {
   return rows.flatMap(row => {
+    // 다시 읽기는 처음 만나는 과제가 아니다 — 스스로 근거·계단에 넣지 않는다(학습자 보완 「걷기에서 나온 고침」)
+    if (row.moments.reread) return []
     const check = row.moments.check
     const island = check?.island
     if (!check || !Number.isInteger(island) || island! < 1 || island! > 6) return []

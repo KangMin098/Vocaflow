@@ -12,7 +12,7 @@ export function PlayGuideMailCard({ title, en, pipKo, done, reply, onDidIt }: Pl
   const isDone = done || sent
   return <article className="guide-mail-card" data-done={isDone || undefined} aria-label={`${title} 집에서 해 볼 일${isDone ? ', 한 일' : ''}`}>
     <Mail size={36} aria-hidden className="guide-mail-icon" />
-    <p className="guide-mail-pip break-keep">{pipKo}</p>
+    {pipKo && <p className="guide-mail-pip break-keep">{pipKo}</p>}
     <p className="guide-mail-en" lang="en">{en}</p>
     {reply && <p className="guide-mail-reply break-keep" aria-label="보호자의 한마디"><Heart size={20} aria-hidden /> {reply}</p>}
     {isDone

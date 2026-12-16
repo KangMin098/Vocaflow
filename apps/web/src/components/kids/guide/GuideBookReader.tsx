@@ -2,9 +2,12 @@
 'use client'
 // 책 재생(B1~B4) — 네 방식(듣기·같이 읽기·따라 읽기·혼자 읽기), 문장 불빛, 문장·낱말 눌러 다시 듣기, 느리게, 따라 읽기 멈춤.
 // 정본: PLAY_TTS_DESIGN §12·§15·§16. 낭독이 없는 쪽은 소리를 내지 않는다 — 기기 내장 음성으로 대신 읽지 않는다.
+// 지금 꺼 두는 것(학습자 보완 「지금 꺼 두는 것」): 낱말 불빛·덩이 끊기·인물 목소리는 값이 올 때까지 단추를 그리지 않는다.
+// 그 자리는 문장 불빛과 「낱말마다 짚어 읽기」(낱말 클립 차례 재생 — 그 쪽 낱말 클립이 하나라도 있을 때만 단추)가 맡는다.
 // 두 벌(이야기·또렷한 낭독)이 아직 없어 한 벌(쪽 소리)로 두 자리를 채운다 → data-single-voice 로 표시(계약 판 2에서 또렷한 낭독 자리를 채운다).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeftRight, BookOpen, ChevronLeft, ChevronRight, Ear, Image, Mic, Play, Repeat, Snail, Square, Users } from 'lucide-react'
+import { ArrowLeftRight, BookOpen, ChevronLeft, ChevronRight, Ear, Image, Mic, Play, Pointer, Repeat, Snail, Square, Users } from 'lucide-react'
+import { wordClipSrc } from '@/lib/play-content/voice'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
 import { activeSentence, defaultReadMode, echoPauseMs, sentenceWords, splitSentences, type SentenceTiming } from '@/lib/play-content/sentences'
 import { useVoiceRecorder } from '../useVoiceRecorder'
@@ -73,6 +76,31 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const rate = slow ? GUIDE_FLOW.slowRate : undefined
   const playPage = () => { if (audio) play(audio, rate ? { rate } : undefined) }
+  // 낱말마다 짚어 읽기: 쪽 낱말을 차례로 낱말 클립으로 들려주고 그 낱말에 불을 켠다. 클립 없는 낱말은 건너뛴다.
+  const pageWords = useMemo(() => sentences.flatMap(sentence => sentenceWords(sentence)), [sentences])
+  const wordClips = useMemo(() => pageWords.map(word => wordClipSrc(`word/${word.toLowerCase().replace(/[^a-z']/g, '')}`)), [pageWords])
+  const canWalkWords = wordClips.some(Boolean)
+  const [wordAt, setWordAt] = useState<number | null>(null)
+  const wordHeard = useRef(false)
+  const nextWord = (from: number) => { const i = wordClips.findIndex((src, j) => j > from && !!src); setWordAt(i < 0 ? null : i) }
+  useEffect(() => {
+    if (wordAt === null) return
+    wordHeard.current = false
+    const src = wordClips[wordAt]
+    if (src) play(src)
+    // 클립이 실패하거나 같은 낱말이 이어져 소리 상태가 바뀌지 않아도 멈추지 않게, 일정 시간 뒤 다음 낱말로 넘어간다.
+    const at = wordAt
+    const timer = setTimeout(() => nextWord(at), 4000)
+    return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wordAt])
+  useEffect(() => {
+    if (wordAt === null) return
+    if (playingAudio === wordClips[wordAt]) wordHeard.current = true
+    else if (wordHeard.current) nextWord(wordAt)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playingAudio])
+  useEffect(() => { setWordAt(null) }, [page, mode])
 
   useEffect(() => { onMode?.(mode) }, [mode, onMode])
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
@@ -145,13 +173,14 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
       {mode === 'walk' && <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>}
       {!(mode === 'listen' && hideText) && mode !== 'walk' && <figcaption className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined}>
         {sentences.map((sentence, s) => <span key={s} className="guide-reader-sentence" data-lit={lit === s || undefined}>
-          {sentenceWords(sentence).map((word, w) => <button key={w} type="button" className="guide-reader-word" onClick={() => tapText(word)} disabled={!audio && mode !== 'alone'} aria-label={audio ? `${word} 다시 듣기` : word}>{word}</button>)}{' '}
+          {sentenceWords(sentence).map((word, w) => <button key={w} type="button" data-word-lit={wordAt !== null && sentences.slice(0, s).reduce((n, x) => n + sentenceWords(x).length, 0) + w === wordAt || undefined} className="guide-reader-word" onClick={() => tapText(word)} disabled={!audio && mode !== 'alone'} aria-label={audio ? `${word} 다시 듣기` : word}>{word}</button>)}{' '}
         </span>)}
       </figcaption>}
     </figure>
     <div className="guide-reader-tools">
       <button type="button" className="guide-reader-tool" onClick={() => go(page - 1)} disabled={page === 0} aria-label="앞 쪽"><ChevronLeft size={40} aria-hidden /></button>
       {audio && mode !== 'alone' && mode !== 'echo' && <button type="button" className="guide-reader-tool" onClick={playPage} aria-label="이 쪽 다시 듣기"><Repeat size={36} aria-hidden /></button>}
+      {canWalkWords && mode !== 'walk' && <button type="button" className="guide-reader-tool" aria-pressed={wordAt !== null} onClick={() => { stop(); if (wordAt !== null) setWordAt(null); else nextWord(-1) }} aria-label="낱말마다 짚어 읽기"><Pointer size={36} aria-hidden /></button>}
       {audio && <button type="button" className="guide-reader-tool" aria-pressed={slow} onClick={() => setSlow(value => !value)} aria-label="느리게"><Snail size={36} aria-hidden /></button>}
       {mode === 'listen' && <button type="button" className="guide-reader-tool" aria-pressed={hideText} onClick={() => setHideText(value => !value)} aria-label="글 가리기">{hideText ? <BookOpen size={36} aria-hidden /> : <Square size={36} aria-hidden />}</button>}
       {mode === 'echo' && audio && <>

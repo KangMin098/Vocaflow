@@ -61,7 +61,7 @@ describe('expansion home routes and world content', () => {
   it('shows six islands, a live unit path and only its real words without advancing progress', async () => {
     const b = bindings()
     await render(<PlayExpansionHub bindings={b} books={[]} play={play} stop={stop} onBook={vi.fn()} onRoom={vi.fn()} onAdult={vi.fn()} canFree />)
-    await click('세계 지도 열기'); expect(host.querySelectorAll('.play-map-island')).toHaveLength(6)
+    await click('세계 지도 열기'); expect(host.querySelectorAll('.play-map-island:not(.play-map-sea)')).toHaveLength(6); expect(host.querySelector('[data-zone="open-sea"]')?.getAttribute('aria-label')).toBe('열린 바다 곧 열려요')
     await click('글자 섬 준비 소식 듣기'); expect(play).toHaveBeenLastCalledWith('/kids/media/expansion/map.wav')
     await click('소리 섬 길 보기'); expect(button('unit-one 유닛 소리 듣기').getAttribute('aria-current')).toBe('step')
     await click('unit-one 유닛 소리 듣기'); expect(host.querySelectorAll('.play-unit-preview [data-word]')).toHaveLength(1)

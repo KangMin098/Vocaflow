@@ -31,6 +31,8 @@ export interface GuideCheckProps {
   /** 서버 채점 — 결과로 확인 값(나란히 보기용)을 받는다 */
   onFirstResponse: (response: string[], assisted: boolean) => Promise<{ correct: boolean; checked: string }>
   onDone: () => void
+  /** 첫 책에서만: 손가락이 셀 것 하나를 한 번 눌러 보인다(핍 판) */
+  demo?: boolean
 }
 
 /** A4 나란히 보기 + 그 섬의 말 한마디 */

@@ -1,0 +1,56 @@
+// apps/web/src/app/kids/_data/scope-actions.ts
+'use server'
+// 보호자 화면의 범위 안내(PLAY_SCOPE_KR_DESIGN §3.3 · §6 · §8) — 읽는 책의 단계·학교 낱말 덮음·열린 바다·「다음 앱을 해 볼 때」·들고 갈 것.
+// 모두 실제 기록에서만 계산한다. 근거가 모자라면 null(「아직 재지 않음」). 나이·학년을 아이에게 묻지 않는다.
+import { guardianClient, ownedChild, UUID } from './profiles'
+import { guideMomentsStore } from './guide-moments-store'
+import { finishedBookIds, finishedRead } from '@/lib/play-content/guide-moments'
+import { carryOver, nextAppVerdict, openSeaState, readingStages, schoolWordCoverage, SCHOOL_WORDS, type CarryOver, type NextAppVerdict, type OpenSeaState, type ReadingStage } from '@/lib/play-content/scope'
+
+export interface GuardianScopeReport {
+  /** 읽는 책의 단계 — 끝까지 읽은 책 읽기 기록에서(근거 모자라면 null). 책 단계(StoryWeaver)는 계약에 칸이 오기 전까지 null. */
+  reading: { stage: ReadingStage; storyLevel: number | null }[] | null
+  /** 학교 낱말 덮음 — 지금 기억하는 낱말에서(근거 모자라면 null) */
+  school: { known: number; total: number; share: number } | null
+  openSea: OpenSeaState
+  nextApp: NextAppVerdict
+}
+
+async function owned(childId: string) {
+  if (!UUID.test(childId)) throw new Error('잘못된 요청이에요.')
+  const { db, guardianId } = await guardianClient()
+  await ownedChild(db, guardianId, childId)
+  return { store: guideMomentsStore(db, guardianId) }
+}
+
+export async function loadGuardianScope(childId: string, now = new Date()): Promise<GuardianScopeReport> {
+  const { store } = await owned(childId)
+  const rows = await store.list(childId)
+  const finished = rows.filter(row => finishedRead(row.moments)).map(row => ({ bookId: row.bookId, readMode: row.moments.readMode, storyLevel: null }))
+  const stages = readingStages(finished)
+  const { loadPlayGrowth } = await import('./word-memory-server')
+  const growth = await loadPlayGrowth(childId, now).catch(() => null)
+  const school = growth ? schoolWordCoverage(SCHOOL_WORDS, growth.knownWords ?? []) : null
+  return {
+    reading: stages ? stages.map(item => ({ stage: item.stage, storyLevel: null })) : null,
+    school,
+    // 열린 바다 책은 어드민 계약(쓰임 판정 열린 바다 열)이 오기 전까지 0 — 닫힌 표시
+    openSea: openSeaState(0),
+    // 학년은 보호자가 넣는 칸이 아직 없다(DB 칸은 승인 대상) — 판정하지 않는다
+    nextApp: nextAppVerdict({ schoolGrade: null, finishedIsland6: false, readingSuggestPassed: false }),
+  }
+}
+
+/** 들고 갈 것(§6.2) — 다음 앱이 시작 수준을 정할 재료. 지금은 내보내기만(받는 곳 없음). */
+export async function exportPlayCarryOver(childId: string, now = new Date()): Promise<CarryOver> {
+  const { store } = await owned(childId)
+  const rows = await store.list(childId)
+  const { loadPlayGrowth } = await import('./word-memory-server')
+  const growth = await loadPlayGrowth(childId, now).catch(() => null)
+  const stairs = growth?.stairs
+  return carryOver({
+    words: (growth?.learnedWords ?? []).map(word => ({ word, stability: null, lastAt: null })),
+    finishedBookIds: finishedBookIds(rows),
+    stairs: { listen: stairs?.listen.stair ?? 0, read: stairs?.read.stair ?? 0, speak: stairs?.speak.stair ?? 0, write: stairs?.write.stair ?? 0 },
+  })
+}

@@ -1,0 +1,36 @@
+// apps/web/src/components/kids/PlayGuardianScope.tsx
+'use client'
+// 보호자 화면의 범위 안내(PLAY_SCOPE_KR_DESIGN): 섬의 나이대(현실선) · 읽는 책의 단계 · 학교 낱말 덮음 · 열린 바다 · 「다음 앱을 해 볼 때」.
+// 나이대는 보호자 안내 문구다 — 아이 화면에 등급처럼 보이지 않는다. 근거가 모자라면 수 대신 「아직 재지 않음」.
+// 「다음 앱」은 아직 없으므로 문구와 판정만 — 눌러서 가는 곳이 없다.
+import { useEffect, useState } from 'react'
+import { PLAY_AGE_KO, READING_STAGE_KO, SCHOOL_LIST_DONE_ISLAND, ZONES, zoneAgeLine } from '@/lib/play-content/scope'
+import type { GuardianScopeReport } from '@/app/kids/_data/scope-actions'
+
+const NOT_YET = '아직 재지 않음'
+
+export function PlayGuardianScope({ load }: { load: () => Promise<GuardianScopeReport> }) {
+  const [report, setReport] = useState<GuardianScopeReport | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => { let live = true; load().then(r => { if (live) setReport(r) }).catch(() => { if (live) setFailed(true) }); return () => { live = false } }, [load])
+  return <section className="kids-guardian-scope" aria-labelledby="kids-scope-heading" data-testid="guardian-scope">
+    <h3 id="kids-scope-heading" className="break-keep">어디까지 가나요</h3>
+    <p className="break-keep">Play는 {PLAY_AGE_KO} 아이가 그림책으로 영어를 만나는 곳이에요. 나이는 보통 아이의 때이고, 일찍 시작한 아이는 더 빨리 가요.</p>
+    <table className="kids-guardian-scope-zones">
+      <thead><tr><th scope="col">구역</th><th scope="col">수준</th><th scope="col">나이대</th></tr></thead>
+      <tbody>{ZONES.map(zone => <tr key={String(zone.zone)} data-zone={zone.zone}><th scope="row" className="break-keep">{zone.nameKo}</th><td>{zone.level}</td><td className="break-keep">{zoneAgeLine(zone.zone)}</td></tr>)}</tbody>
+    </table>
+    <p className="break-keep">섬 {SCHOOL_LIST_DONE_ISLAND}를 마치면 초등 영어 교과서의 낱말을 모두 만난 거예요.</p>
+    {failed && <p role="status">기록을 불러오지 못했어요.</p>}
+    {!failed && <dl className="kids-guardian-scope-facts">
+      <dt>읽는 책의 단계</dt>
+      <dd data-testid="scope-reading">{report === null ? '…' : report.reading ? report.reading.map(item => READING_STAGE_KO[item.stage]).join(' · ') : NOT_YET}</dd>
+      <dt>학교 낱말 덮음</dt>
+      <dd data-testid="scope-school">{report === null ? '…' : report.school ? `초등 목록 ${report.school.total}개 가운데 ${report.school.known}개(${report.school.share}%)를 기억해요` : NOT_YET}</dd>
+      <dt>열린 바다</dt>
+      <dd data-testid="scope-sea">{report === null ? '…' : report.openSea.open ? `책 ${report.openSea.books}권이 기다려요` : '곧 열려요 — 섬 6 너머, 책이 이끄는 구역이에요'}</dd>
+      <dt>다음 앱을 해 볼 때</dt>
+      <dd data-testid="scope-next">{report === null ? '…' : report.nextApp.show ? '이제 다음 앱을 함께 써 봐도 좋아요(권유예요 — 지금 앱을 그만둘 필요는 없어요)' : report.nextApp.because === 'grade-unknown' ? '아직 판정하지 않아요(학년 정보를 받으면 알려 드려요)' : '아직은 Play가 잘 맞아요'}</dd>
+    </dl>}
+  </section>
+}

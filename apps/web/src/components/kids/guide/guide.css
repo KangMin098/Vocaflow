@@ -26,3 +26,15 @@
 .guide-band-pip{position:absolute;top:-80px;right:12px;border-radius:999px !important;box-shadow:0 4px 0 #0b213326}
 .guide-band-pip img{width:44px;height:44px}
 @media (prefers-reduced-motion: reduce){.guide-who-button:active{transform:none}}
+/* N1 핍 판 열기: 보기 단추가 차례로 반짝이고 핍이 가리킨다(소리 없이 할 일을 보인다) */
+.guide-pip { width: 72px; height: 72px; flex: none; }
+.guide-pip[data-pose='point'] { animation: guide-pip-point 1.4s ease-in-out infinite; }
+.guide-pip[data-pose='open-book'] { animation: guide-pip-open .6s ease-out 1; }
+.guide-open[data-cue='options'] .guide-option { animation: guide-option-cue 3.2s ease-in-out infinite; animation-delay: calc(var(--cue-i, 0) * .8s); }
+@keyframes guide-pip-point { 50% { transform: translateX(10px) rotate(-6deg); } }
+@keyframes guide-pip-open { from { transform: scale(.8); } to { transform: scale(1); } }
+@keyframes guide-option-cue { 0%, 20%, 100% { box-shadow: none; } 10% { box-shadow: 0 0 0 8px rgba(255, 201, 60, .75); } }
+@media (prefers-reduced-motion: reduce) { .guide-pip { animation: none !important; } .guide-open[data-cue='options'] .guide-option { animation-name: guide-option-fade; } }
+@keyframes guide-option-fade { 0%, 20%, 100% { opacity: 1; } 10% { opacity: .55; } }
+.guide-band-say{margin:0;font-size:16px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12)}
+.guide-band-say b{display:block;font-size:13px;opacity:.75;margin-bottom:2px}

@@ -12,7 +12,8 @@ export const APP_LOOP_KINDS: readonly LoopKind[] = ['find_count', 'sort_pattern'
 /** 앱이 그리는 확인 방법(학습자 §4.2 여섯). rechoose·table_place 는 섬 4~6 — 단계 H. */
 export const APP_CHECK_METHODS: readonly CheckMethod[] = ['tap_count', 'tap_find', 'drag_group', 'page_turn', 'side_by_side', 'order_scenes']
 
-export interface GuideMomentView { parentKo: string; parentTipKo: string; en: string; pipKo: string; clip: string | null; pipClip: string | null }
+/** pipKo 는 아이에게 들려주지 않는다(핍 한국어 음성 없음 · 2026-12-15 사용자 결정) — 어른 띠의 「이렇게 말해 주세요」 보기로만 쓴다. */
+export interface GuideMomentView { parentKo: string; parentTipKo: string; en: string; pipKo: string; clip: string | null }
 export interface GuideCheckItemView { id: string; label: string; x: number; y: number }
 
 export interface GuideView {
@@ -28,11 +29,14 @@ export interface GuideView {
   openPage: number
   evidencePage: number
   method: CheckMethod
-  /** 근거 쪽 그림 위의 자리(라벨·좌표만, 묶음 이름·차례는 뺌). 대어 보기·차례 놓기는 라벨만 쓴다. */
+  /** 근거 쪽 그림 위의 자리(라벨·좌표만, 묶음 이름·차례는 뺌). 대어 보기·차례 놓기는 라벨만 쓴다.
+   *  세기(tap_count)는 비운다 — 자리 수가 곧 정답이다(N3). 아이는 그림 아무 데나 눌러 센다. */
   items: GuideCheckItemView[]
+  /** 핍이 깜박여 보일 「셀 것·모을 것 하나」의 자리 — 하나뿐이라 수를 드러내지 않는다 */
+  cue: { x: number; y: number } | null
   /** 끌어 모으기의 바구니 이름 — 정답 묶음이 무엇인지는 알리지 않는다(보기로 섞어 둠) */
   groups: string[]
-  /** 세기 마무리 수 단추 */
+  /** 세기 마무리 수 단추 — 미리 답할 보기(loop.options)의 수만. 쪽 주석에서 만들지 않는다(정답 누출 방지). */
   countChoices: number[]
   moments: { open: GuideMomentView | null; point: GuideMomentView | null; link: GuideMomentView | null }
   linkKind: LinkKind | null
@@ -42,8 +46,8 @@ export interface GuideView {
   silent: boolean
 }
 
-const momentView = (moment: GuideMoment | undefined, clip: string | null, pipClip: string | null): GuideMomentView | null => moment
-  ? { parentKo: moment.parentKo, parentTipKo: moment.parentTipKo, en: moment.en, pipKo: moment.pipKo, clip, pipClip }
+const momentView = (moment: GuideMoment | undefined, clip: string | null): GuideMomentView | null => moment
+  ? { parentKo: moment.parentKo, parentTipKo: moment.parentTipKo, en: moment.en, pipKo: moment.pipKo, clip }
   : null
 
 /** 섞되 결정적으로(같은 책은 같은 차례) — 순서로 답이 새지 않게 라벨 기준 정렬 */
@@ -60,31 +64,30 @@ export function toGuideView(bookId: string, revision: number, pack: PlayGuidePac
   const notes: PageNotes | undefined = pack.page_notes && pack.page_notes.page === loop.evidence_page ? pack.page_notes : undefined
   const items = (notes?.items ?? []).map((item, i) => ({ id: `i${i}`, label: item.label, x: item.x, y: item.y }))
   const groups = [...new Set((notes?.items ?? []).map(item => item.group).filter((g): g is string => typeof g === 'string' && g.length > 0))]
-  const countMax = Math.max(10, items.length + 2)
-  const numeric = loop.options.filter((v): v is number => typeof v === 'number')
-  const countChoices = loop.check.method === 'tap_count'
-    ? [...new Set([...numeric, items.length, Math.max(1, items.length - 1), Math.min(countMax, items.length + 1)])].sort((a, b) => a - b).slice(0, 4)
-    : []
+  const counting = loop.check.method === 'tap_count'
+  const numeric = loop.options.filter((v): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0)
+  const countChoices = counting ? [...new Set(numeric)].sort((a, b) => a - b) : []
+  // 깜박임은 세기에만 — 찾기·모으기에서 첫 항목을 깜박이면 정답 자리를 알려 줄 수 있다.
+  const cue = counting && items[0] ? { x: items[0].x, y: items[0].y } : null
   const openPage = [0, 1, 2].find(page => page !== loop.evidence_page && page < pageCount) ?? 0
   // 이끎 소리: 계약 판 1 §3 — voice 칸이 비어 있으면 id 규칙(guide/<bookId>-<순간>)으로 색인에서 찾는다. 없으면 null(글자만).
+  // 영어 한 문장만 찾는다. 핍 한국어 클립(pipOpen…)은 만들지 않으므로 찾지 않는다(색인에 없는 주소로 404 가 나지 않게).
   const clip = (filled: string | undefined, moment: string) => guideClipSrc(filled) ?? guideClipSrc(`guide/${bookId}-${moment}`)
-  const voice = {
-    open: clip(pack.voice?.open, 'open'), point: clip(pack.voice?.point, 'point'), link: clip(pack.voice?.link, 'link'),
-    pipOpen: clip(pack.voice?.pipOpen, 'pip-open'), pipPoint: clip(pack.voice?.pipPoint, 'pip-point'), pipLink: clip(pack.voice?.pipLink, 'pip-link'),
-  }
+  const voice = { open: clip(pack.voice?.open, 'open'), point: clip(pack.voice?.point, 'point'), link: clip(pack.voice?.link, 'link') }
   return {
     bookId, revision, island: pack.island, kind: loop.kind, learnKo: pack.learnKo, questionEn: loop.question_en,
     options: loop.options, openPage, evidencePage: loop.evidence_page, method: loop.check.method,
-    items: loop.check.method === 'order_scenes' ? stable(items, item => item.label) : items,
+    items: counting ? [] : loop.check.method === 'order_scenes' ? stable(items, item => item.label) : items,
+    cue,
     groups: stable(groups, g => g), countChoices,
     moments: {
-      open: momentView(pack.moments?.open, voice.open, voice.pipOpen),
-      point: momentView(pack.moments?.point, voice.point, voice.pipPoint),
-      link: momentView(pack.moments?.link, voice.link, voice.pipLink),
+      open: momentView(pack.moments?.open, voice.open),
+      point: momentView(pack.moments?.point, voice.point),
+      link: momentView(pack.moments?.link, voice.link),
     },
     linkKind: pack.linkKind ?? null,
     materialsKo: pack.materialsKo ?? null,
-    silent: !voice.open && !voice.pipOpen && !voice.point && !voice.pipPoint,
+    silent: !voice.open && !voice.point,
   }
 }
 
