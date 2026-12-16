@@ -3,6 +3,27 @@
  "media": "/kids/media/guide",
  "clips": [
   {
+   "id": "022d4269-e51f-41d3-a3f0-a69b397521ee-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is a butterfly?",
+   "new": true
+  },
+  {
+   "id": "022d4269-e51f-41d3-a3f0-a69b397521ee-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the birds and butterflies the same?",
+   "new": true
+  },
+  {
+   "id": "022d4269-e51f-41d3-a3f0-a69b397521ee-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Birds and butterflies are different.",
+   "new": true
+  },
+  {
    "id": "0793464b-8211-455e-963f-045fc98ce301-link",
    "role": "model",
    "lang": "en",
@@ -84,6 +105,27 @@
    "role": "model",
    "lang": "en",
    "text": "Cone, pyramid. Same!",
+   "new": true
+  },
+  {
+   "id": "377135ae-9190-43dd-8583-6846a180ed57-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Which one is different?",
+   "new": true
+  },
+  {
+   "id": "377135ae-9190-43dd-8583-6846a180ed57-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the two the same?",
+   "new": true
+  },
+  {
+   "id": "377135ae-9190-43dd-8583-6846a180ed57-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Same? No. The two are different.",
    "new": true
   },
   {
@@ -210,6 +252,48 @@
    "role": "model",
    "lang": "en",
    "text": "How many fish here?",
+   "new": true
+  },
+  {
+   "id": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is a bird?",
+   "new": true
+  },
+  {
+   "id": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the animals the same?",
+   "new": true
+  },
+  {
+   "id": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4-point",
+   "role": "model",
+   "lang": "en",
+   "text": "The duck and the horse are different animals.",
+   "new": true
+  },
+  {
+   "id": "8709cf4e-468e-4798-84bc-07c4f1a6661e-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal eats meat?",
+   "new": true
+  },
+  {
+   "id": "8709cf4e-468e-4798-84bc-07c4f1a6661e-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the animals the same?",
+   "new": true
+  },
+  {
+   "id": "8709cf4e-468e-4798-84bc-07c4f1a6661e-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Four animals eat plants. The lion is different.",
    "new": true
   },
   {
@@ -462,6 +546,27 @@
    "role": "model",
    "lang": "en",
    "text": "Blue birds are the same.",
+   "new": true
+  },
+  {
+   "id": "e80f3e14-cf74-468b-b099-71b92a52f2e2-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Which ones are different?",
+   "new": true
+  },
+  {
+   "id": "e80f3e14-cf74-468b-b099-71b92a52f2e2-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Which ones are the same?",
+   "new": true
+  },
+  {
+   "id": "e80f3e14-cf74-468b-b099-71b92a52f2e2-point",
+   "role": "model",
+   "lang": "en",
+   "text": "Green ones are the same.",
    "new": true
   },
   {
