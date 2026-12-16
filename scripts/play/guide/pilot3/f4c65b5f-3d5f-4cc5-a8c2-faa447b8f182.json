@@ -1,0 +1,74 @@
+{
+  "bookId": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182",
+  "title": "Look Up",
+  "pageCount": 11,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": { "illustration": 6, "word": "bird" },
+    "story": { "source": "original" },
+    "words": ["bird", "sky", "sun"],
+    "level": 2,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "전깃줄 위 새들을 몸 색깔로 나눠 같은 새끼리 모아 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Are the birds the same?",
+        "options": ["same", "different"],
+        "evidence_page": 6,
+        "check": { "method": "drag_group", "answer": "white" },
+        "estimate_scored": false,
+        "signals": [
+          "p6 「A line of chattering birds, Are sitting above」",
+          "흰 몸 새 3 · 주황 새 2 · 파란 새 2",
+          "분홍 새 1 · 붉은갈색 새 1(모으기 밖)"
+        ],
+        "reason": "6쪽 전깃줄에 몸 색이 다른 새 아홉 마리가 한 줄로 앉아 있어 흰 새끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(색)."
+      },
+      "page_notes": {
+        "page": 6,
+        "items": [
+          { "label": "white bird 1", "x": 22, "y": 49, "group": "white" },
+          { "label": "white bird 2", "x": 28, "y": 49, "group": "white" },
+          { "label": "white bird 3", "x": 67, "y": 49, "group": "white" },
+          { "label": "orange bird 1", "x": 14, "y": 49, "group": "orange" },
+          { "label": "orange bird 2", "x": 57, "y": 49, "group": "orange" },
+          { "label": "blue bird 1", "x": 49, "y": 49, "group": "blue" },
+          { "label": "blue bird 2", "x": 75, "y": 49, "group": "blue" }
+        ]
+      },
+      "linkKind": "find",
+      "abilities": ["observe", "classify"],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "전깃줄에 앉은 새들이 다 같을까, 다를까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "새들이 다 같아 보여? 너는 어떻게 생각해?",
+          "replies": ["재밌는 생각이다!", "같이 모아 보자.", "잘 골랐어."],
+          "en": "Are the birds the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "6쪽 전깃줄을 봐. 몸이 하얀 새만 골라 한쪽으로 모아 보자.",
+          "parentTipKo": "해 앞에 앉은 새 중에도 하얀 새가 있어요.",
+          "en": "White birds are the same.",
+          "pipKo": "하얀 새 친구들을 모아 줘!",
+          "replies": ["모아 보니 알겠지?", "해 앞의 새도 찾았네!", "눈이 좋다!"],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "창밖이나 그림책에서 새를 찾아 색이 같은 새끼리 나눠 보자.",
+          "parentTipKo": "사진이나 그림 속 새여도 충분해요.",
+          "en": "Where is a bird?",
+          "pipKo": "새를 찾으면 무슨 색인지 알려 줘!",
+          "replies": ["우와, 그런 새도 있구나!", "하나 더 찾아볼까?", "새 탐정이네!"],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": { "kind": "did_it" }
+        }
+      }
+    }
+  }
+}

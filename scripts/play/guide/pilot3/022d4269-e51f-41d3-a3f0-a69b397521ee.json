@@ -1,0 +1,80 @@
+{
+  "bookId": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+  "title": "Visiting grandmother",
+  "pageCount": 19,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": { "illustration": 7, "word": "bird" },
+    "story": { "source": "original" },
+    "words": ["bird", "butterfly", "tree"],
+    "level": 2,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "하늘을 나는 새와 나비를 종류대로 나눠 같은 것끼리 모아 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Are the birds and butterflies the same?",
+        "options": ["same", "different"],
+        "evidence_page": 7,
+        "check": { "method": "drag_group", "answer": "bird" },
+        "estimate_scored": false,
+        "signals": [
+          "p7 「Odongo and Apiyo played with butterflies and birds.」",
+          "새 4(왼쪽 위) · 나비 9(오른쪽)",
+          "아이 둘은 모으기 대상 아님"
+        ],
+        "reason": "7쪽에 날개 달린 새 네 마리와 주황 나비 아홉 마리가 양쪽에 흩어져 있어 새끼리·나비끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(종류)."
+      },
+      "page_notes": {
+        "page": 7,
+        "items": [
+          { "label": "bird 1", "x": 26, "y": 10, "group": "bird" },
+          { "label": "bird 2", "x": 17, "y": 23, "group": "bird" },
+          { "label": "bird 3", "x": 11, "y": 36, "group": "bird" },
+          { "label": "bird 4", "x": 45, "y": 19, "group": "bird" },
+          { "label": "butterfly 1", "x": 90, "y": 11, "group": "butterfly" },
+          { "label": "butterfly 2", "x": 81, "y": 18, "group": "butterfly" },
+          { "label": "butterfly 3", "x": 95, "y": 33, "group": "butterfly" },
+          { "label": "butterfly 4", "x": 75, "y": 34, "group": "butterfly" },
+          { "label": "butterfly 5", "x": 77, "y": 59, "group": "butterfly" },
+          { "label": "butterfly 6", "x": 66, "y": 72, "group": "butterfly" },
+          { "label": "butterfly 7", "x": 92, "y": 71, "group": "butterfly" },
+          { "label": "butterfly 8", "x": 80, "y": 87, "group": "butterfly" },
+          { "label": "butterfly 9", "x": 64, "y": 95, "group": "butterfly" }
+        ]
+      },
+      "linkKind": "find",
+      "abilities": ["observe", "classify"],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "오동고와 아피요 곁에 날아온 새와 나비가 같을까, 다를까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "새랑 나비, 같아 보여? 너는 어떻게 생각해?",
+          "replies": ["재밌는 생각이다!", "같이 모아 보자.", "잘 골랐어."],
+          "en": "Are the birds and butterflies the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "7쪽을 봐. 새만 골라 한쪽으로 모아 보자. 주황 나비는 다른 쪽이야.",
+          "parentTipKo": "가운데 위에 혼자 나는 새도 있어요.",
+          "en": "Birds and butterflies are different.",
+          "pipKo": "새 친구들을 모아 줘!",
+          "replies": ["모아 보니 알겠지?", "혼자 나는 새도 찾았네!", "눈이 좋다!"],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "밖이나 그림책에서 새와 나비를 찾아 같은 것끼리 나눠 보자.",
+          "parentTipKo": "사진이나 그림 속 새·나비여도 충분해요.",
+          "en": "Where is a butterfly?",
+          "pipKo": "새나 나비를 찾으면 알려 줘!",
+          "replies": ["우와, 찾았구나!", "하나 더 찾아볼까?", "탐정이네!"],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": { "kind": "did_it" }
+        }
+      }
+    }
+  }
+}

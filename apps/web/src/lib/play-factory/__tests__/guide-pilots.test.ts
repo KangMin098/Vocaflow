@@ -11,14 +11,20 @@ const load = (sub: string) => { const dir = join(__dirname, '../../../../../../s
   .filter((p) => p.elements?.guide?.loop) }
 const pilots = load('pilot')
 /** 2차 초안(섬 2 모으기 4 · 섬 3 견주기 2) — 같은 점검·자동 검수 길을 돈다. */
-const drafts = [...pilots, ...load('pilot2')]
+const drafts = [...pilots, ...load('pilot2'), ...load('pilot3')]
+/** 3차 초안(2026-12-16 섬 2 후보 — 쪽 그림을 보고 모으기 고리가 서는 책만). */
+const island2Batch = load('pilot3')
 
 describe('pilot guide packs', () => {
   it('finds the six pilots', () => expect(pilots.length).toBe(6))
   it('covers all three island 1~3 loop kinds', () => {
     expect(new Set(pilots.map((p) => p.elements!.guide!.loop!.kind))).toEqual(new Set(['find_count', 'sort_pattern', 'compare_order']))
   })
-  it('second batch adds island 2·3 drafts', () => expect(drafts.length).toBe(12))
+  it('second batch adds island 2·3 drafts', () => expect(drafts.length - island2Batch.length).toBe(12))
+  it('third batch: island 2 sort_pattern drafts only', () => {
+    expect(island2Batch.length).toBe(7)
+    for (const p of island2Batch) expect([p.elements!.guide!.island, p.elements!.guide!.loop!.kind]).toEqual([2, 'sort_pattern'])
+  })
   for (const p of drafts) it(`${p.title}: three moments ask the same loop`, () => expect(loopCoherence(p.elements!.guide!)).toEqual([]))
 })
 

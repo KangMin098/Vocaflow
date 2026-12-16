@@ -80,4 +80,11 @@ describe('kidAiSuggestionMap — 두 AI 제안(ai_review)', () => {
     expect(file.books).toHaveLength(157)
     expect(JSON.stringify(file)).not.toContain('human_review')
   })
+  it('섬 2 제안 파일: ai_review · 두 AI 모두 판정 · 사람 판정 기록 없음', async () => {
+    const file = (await import('../kid-judge-ai-island2-20261216.json')).default as { review: string; books: { id: string; agree: string; claude: { review: string } | null; codex: { review: string } | null }[] }
+    expect(file.review).toBe('ai_review')
+    const { kidAiSuggestionMap } = await import('../kid-judge')
+    expect(kidAiSuggestionMap(file).get('cd37c73c-2b79-4eaf-9bbc-5c7f506ee832')?.agree).toBe('kids')
+    expect(JSON.stringify(file)).not.toContain('human_review')
+  })
 })

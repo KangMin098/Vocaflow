@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "created_at": "2026-12-16",
+ "review": "ai_review",
+ "note": "섬 2 후보 중 age_band 미판정 책의 두 AI 독립 제안(사람 판정 아님). 섬 2 후보 15권 중 14권은 kid-ai-20261216 승인으로 이미 kids — 남은 1권만 판정했다. 쓰기는 사용자 승인 SQL(kid-ai-island2-20261216)로만.",
+ "criteria": "docs/curriculum/AGE_BAND_CRITERIA.md",
+ "population": "scripts/play/sourcing/island2-candidates-20261216.json 의 imported 15권 중 age_band NULL",
+ "reviewers": [
+  { "actor": "ai:claude-subagent:kid-judge", "ai_model": "claude-sonnet", "input": "쪽 글 전부" },
+  { "actor": "ai:codex-cli:kid-judge", "ai_model": "gpt-6-luna", "input": "쪽 글 전부 · codex exec --sandbox read-only" }
+ ],
+ "tally": { "kids/kids": 1 },
+ "both_kids": 1,
+ "books": [
+  {
+   "id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+   "title": "How Does the Toothpaste Get into the Tube?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "claude": { "verdict": "kids", "reasons": "치약 튜브의 발명 과정을 쉬운 문장과 유머로 풀어 쓴 안전한 역사·과학 이야기로, 걸리는 내용이 없어 초등 저학년에게 맞는다.", "flag_pages": [], "review": "ai_review", "actor": "ai:claude-subagent:kid-judge", "ai_model": "claude-sonnet" },
+   "codex": { "verdict": "kids", "reasons": "치약 튜브의 역사와 제조 과정을 설명하고 치아 관리 정보를 전하는 어린이용 글이며, 불쾌한 치아 묘사는 가볍고 맥락상 유머로 다뤄집니다.", "flag_pages": [], "review": "ai_review", "actor": "ai:codex-cli:kid-judge", "ai_model": "gpt-6-luna" },
+   "agree": "kids"
+  }
+ ]
+}

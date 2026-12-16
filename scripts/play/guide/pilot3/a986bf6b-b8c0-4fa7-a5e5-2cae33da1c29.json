@@ -1,0 +1,165 @@
+{
+  "bookId": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+  "title": "Different Occupations",
+  "pageCount": 12,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 11,
+      "word": "chef"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "farmer",
+      "chef",
+      "teacher"
+    ],
+    "level": 2,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "여러 직업 사람들을 모자를 쓴 사람과 안 쓴 사람으로 나눠 모아 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Is the chef the same?",
+        "options": [
+          "same",
+          "different"
+        ],
+        "evidence_page": 11,
+        "check": {
+          "method": "drag_group",
+          "answer": "hat"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p11 「These sisters, brothers, uncles, and aunts have different jobs.」",
+          "모자 씀 4(경찰·안전모·농부 밀짚모자·요리사 모자)",
+          "모자 안 씀 7"
+        ],
+        "reason": "11쪽 단체 그림에 열한 명이 모여 있어 모자를 쓴 사람끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(종류)."
+      },
+      "page_notes": {
+        "page": 11,
+        "items": [
+          {
+            "label": "police officer",
+            "x": 8,
+            "y": 45,
+            "group": "hat"
+          },
+          {
+            "label": "engineer",
+            "x": 36,
+            "y": 56,
+            "group": "hat"
+          },
+          {
+            "label": "farmer",
+            "x": 83,
+            "y": 43,
+            "group": "hat"
+          },
+          {
+            "label": "chef",
+            "x": 89,
+            "y": 63,
+            "group": "hat"
+          },
+          {
+            "label": "blue shirt man",
+            "x": 38,
+            "y": 45,
+            "group": "no hat"
+          },
+          {
+            "label": "woman in white",
+            "x": 62,
+            "y": 48,
+            "group": "no hat"
+          },
+          {
+            "label": "pilot",
+            "x": 54,
+            "y": 58,
+            "group": "no hat"
+          },
+          {
+            "label": "mechanic",
+            "x": 10,
+            "y": 64,
+            "group": "no hat"
+          },
+          {
+            "label": "teacher",
+            "x": 25,
+            "y": 76,
+            "group": "no hat"
+          },
+          {
+            "label": "astronaut",
+            "x": 50,
+            "y": 82,
+            "group": "no hat"
+          },
+          {
+            "label": "pediatrician",
+            "x": 75,
+            "y": 79,
+            "group": "no hat"
+          }
+        ]
+      },
+      "linkKind": "find",
+      "abilities": [
+        "observe",
+        "classify"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "이 사람들 머리 위가 다 같을까, 다를까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "다 같아 보여? 너는 어떻게 생각해?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
+          "en": "Is the chef the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "11쪽을 봐. 모자를 쓴 사람만 골라 한쪽으로 모아 보자.",
+          "parentTipKo": "흰 안전모와 요리사 모자도 모자예요.",
+          "en": "The chef and the farmer are the same.",
+          "pipKo": "모자 쓴 사람을 모아 줘!",
+          "replies": [
+            "모아 보니 알겠지?",
+            "잘 찾았네!",
+            "눈이 좋다!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "집에 있는 모자를 찾아 누가 쓰는 모자인지 이야기해 보자.",
+          "parentTipKo": "그림책 속 모자여도 충분해요.",
+          "en": "Where is a chef?",
+          "pipKo": "모자를 찾으면 알려 줘!",
+          "replies": [
+            "우와, 그런 것도 있구나!",
+            "하나 더 찾아볼까?",
+            "탐정이네!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      }
+    }
+  }
+}

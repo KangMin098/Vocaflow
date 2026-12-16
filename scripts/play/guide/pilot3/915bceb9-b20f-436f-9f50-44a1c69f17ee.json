@@ -1,0 +1,135 @@
+{
+  "bookId": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+  "title": "Can Duck Jump?",
+  "pageCount": 8,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 7,
+      "word": "duck"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "duck",
+      "frog",
+      "horse"
+    ],
+    "level": 2,
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "연못가 동물들을 날개가 있는 동물과 없는 동물로 나눠 모아 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Are the animals the same?",
+        "options": [
+          "same",
+          "different"
+        ],
+        "evidence_page": 7,
+        "check": {
+          "method": "drag_group",
+          "answer": "wings"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p7 「Between them all, these animals can swim, jump, fly, run, slither, walk, and crawl.」",
+          "날개 있음 3(나비·닭·오리) · 날개 없음 3(말·개구리·뱀)",
+          "오른쪽 울타리 뒤 아기 1(동물 아님 — 제외)"
+        ],
+        "reason": "7쪽 한 장면에 책의 동물 여섯이 모두 나와 날개 있는 동물끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(종류)."
+      },
+      "page_notes": {
+        "page": 7,
+        "items": [
+          {
+            "label": "butterfly",
+            "x": 31,
+            "y": 55,
+            "group": "wings"
+          },
+          {
+            "label": "hen",
+            "x": 74,
+            "y": 59,
+            "group": "wings"
+          },
+          {
+            "label": "duck",
+            "x": 54,
+            "y": 80,
+            "group": "wings"
+          },
+          {
+            "label": "horse",
+            "x": 44,
+            "y": 30,
+            "group": "no wings"
+          },
+          {
+            "label": "frog",
+            "x": 17,
+            "y": 66,
+            "group": "no wings"
+          },
+          {
+            "label": "snake",
+            "x": 77,
+            "y": 44,
+            "group": "no wings"
+          }
+        ]
+      },
+      "linkKind": "find",
+      "abilities": [
+        "observe",
+        "classify"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "연못가 동물들이 다 같을까, 다를까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "동물 친구들이 다 같아 보여? 너는 어떻게 생각해?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
+          "en": "Are the animals the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "7쪽을 봐. 날개가 있는 동물만 골라 한쪽으로 모아 보자. 울타리 뒤 아기는 빼고.",
+          "parentTipKo": "꽃 사이 작은 나비도 날개가 있어요.",
+          "en": "Duck and hen are the same.",
+          "pipKo": "날개 있는 친구들을 모아 줘!",
+          "replies": [
+            "모아 보니 알겠지?",
+            "잘 찾았네!",
+            "눈이 좋다!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "집이나 그림책에서 날개 있는 동물을 찾아 보자.",
+          "parentTipKo": "사진이나 그림 속 동물이어도 충분해요.",
+          "en": "Where is a bird?",
+          "pipKo": "날개 있는 동물을 찾으면 알려 줘!",
+          "replies": [
+            "우와, 그런 것도 있구나!",
+            "하나 더 찾아볼까?",
+            "탐정이네!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      }
+    }
+  }
+}
