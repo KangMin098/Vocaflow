@@ -29,8 +29,6 @@ import { PILL } from '@/components/marketing/pill'
 import { FrameBar, SourceMarquee } from '@/components/marketing/signature'
 import { BTN } from '@/components/ui/tines-kit'
 import { ToneTabs } from '@/components/ui/ToneTabs'
-import { MODULE_TONE } from '@/lib/design/tone'
-import { editorialModuleArtwork } from '@/lib/design/editorial-art'
 import { SiteFooter } from '@/components/marketing/site/SiteFooter'
 import { SiteHeader } from '@/components/marketing/site/SiteHeader'
 import { SectionBeacon } from '@/components/marketing/SectionBeacon'
@@ -53,18 +51,19 @@ export const metadata: Metadata = {
 export const revalidate = 86400
 
 const ILLO = '/illustrations/tines'
+const ISO = '/illustrations/iso'
 /** 두 문 카드는 같은 중립 면 — 섹션마다 큰 면 색이 바뀌어 보라 축이 흐려지던 격차(2026-12-17 채점) 대응. */const DOOR_NEUTRAL = 'border border-[var(--bd)] bg-[var(--bg2)]'
 
 /**
- * 학습 모듈 다섯 — 참조 홈 「팀 탭」(`HomeUseCasesSection`) 자리. 탭마다 모듈 범주 색(`MODULE_TONE`)의 진한 면이고,
+ * 학습 모듈 다섯 — 참조 홈 「팀 탭」(`HomeUseCasesSection`) 자리. 패널은 한 가지 보라 면 + 같은 화풍의 아이소메트릭 삽화(`/illustrations/iso`)이고,
  * 고른 탭의 색이 아래 패널로 이어진다(`ToneTabs`). 패널은 그 모듈 타일 + 설명 + 들어가는 길.
  */
 const MODULES = [
-  { id: 'read', name: '읽기', body: '지문을 읽다가 모르는 단어를 그 자리에서 담습니다. 뜻은 문맥과 함께 남아요.', tone: MODULE_TONE.read.deep, spot: 'spot-reading', tile: 'tile-read', href: '/library/books', cta: '서가 둘러보기' },
-  { id: 'vault', name: '단어 보관함', body: '담은 단어를 기억 상태 네 색으로 봅니다. 지금 흔들리는 단어가 먼저 보여요.', tone: MODULE_TONE.wordvault.deep, spot: 'spot-vault', tile: 'tile-vault', href: '/wordvault', cta: '보관함 열기' },
-  { id: 'review', name: '간격 복습', body: '잊을 때쯤 다시 꺼냅니다. 복습 간격은 FSRS 가 단어마다 계산해요.', tone: MODULE_TONE.flashcard.deep, spot: 'spot-memory', tile: 'tile-flashcard', href: '/flashcard', cta: '복습 시작' },
-  { id: 'listen', name: '듣기 · 따라 말하기', body: '받아쓰기로 소리를 잡고, 따라 말한 억양을 원문과 겹쳐 비교합니다.', tone: MODULE_TONE.dictation.deep, spot: 'spot-listening', tile: 'tile-dictation', href: '/dictate', cta: '받아쓰기' },
-  { id: 'quiz', name: '지문 퀴즈', body: '읽은 글을 문항으로 다시 확인합니다. 틀린 자리는 다음 복습으로 이어져요.', tone: MODULE_TONE.scriptquiz.deep, spot: 'spot-quiz', tile: 'tile-quiz', href: '/scriptquiz', cta: '퀴즈 풀기' },
+  { id: 'read', name: '읽기', body: '지문을 읽다가 모르는 단어를 그 자리에서 담습니다. 뜻은 문맥과 함께 남아요.', href: '/library/books', cta: '서가 둘러보기' },
+  { id: 'vault', name: '단어 보관함', body: '담은 단어를 기억 상태 네 색으로 봅니다. 지금 흔들리는 단어가 먼저 보여요.', href: '/wordvault', cta: '보관함 열기' },
+  { id: 'review', name: '간격 복습', body: '잊을 때쯤 다시 꺼냅니다. 복습 간격은 FSRS 가 단어마다 계산해요.', href: '/flashcard', cta: '복습 시작' },
+  { id: 'listen', name: '듣기 · 따라 말하기', body: '받아쓰기로 소리를 잡고, 따라 말한 억양을 원문과 겹쳐 비교합니다.', href: '/dictate', cta: '받아쓰기' },
+  { id: 'quiz', name: '지문 퀴즈', body: '읽은 글을 문항으로 다시 확인합니다. 틀린 자리는 다음 복습으로 이어져요.', href: '/scriptquiz', cta: '퀴즈 풀기' },
 ] as const
 
 export default async function LandingPage() {
@@ -156,7 +155,6 @@ export default async function LandingPage() {
               <br />
               <span className="font-[800]">글은 여전히 어렵다.</span>
             </h2>
-            <Image src={`${ILLO}/spot-topic-talk.webp`} alt="" width={1328} height={1328} className="mx-auto mt-8 w-[96px] select-none" />
             <p className="mt-8 break-keep font-serif text-[18px] leading-[1.6] text-[var(--t2)] md:text-[20px]">
               같은 글도 읽는 사람마다 모르는 단어가 다릅니다. 그래서 글의 &lsquo;난이도&rsquo;는 한 숫자로 정해지지 않아요.
             </p>
@@ -214,8 +212,7 @@ export default async function LandingPage() {
                 id: m.id,
                 label: m.name,
                 summary: m.body.split('.')[0] + '.',
-                tone: m.tone,
-                spot: m.spot,
+                tone: 'purple' as const,
                 panel: (
                   <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
                     <div>
@@ -225,8 +222,7 @@ export default async function LandingPage() {
                         {m.cta}
                       </Link>
                     </div>
-                    <Image src={`${ILLO}/${m.tile}.webp`} alt="" width={1328} height={1328} className="w-[220px] select-none justify-self-center rounded-[14px] md:w-[300px] lg:hidden" />
-                    <Image src={editorialModuleArtwork(m.tile) ?? `${ILLO}/${m.tile}.webp`} alt="" width={1536} height={1024} sizes="380px" className="hidden h-auto w-[380px] select-none justify-self-center object-contain lg:block" />
+                    <Image src={`${ISO}/${m.id}.webp`} alt="" width={960} height={640} sizes="(min-width: 1024px) 420px, 300px" className="h-auto w-[300px] select-none justify-self-center rounded-[var(--r-xl)] md:w-[360px] lg:w-[420px]" />
                   </div>
                 ),
               }))}
@@ -243,7 +239,7 @@ export default async function LandingPage() {
               title="무엇을 읽나요."
               body="퍼블릭 도메인 고전과 복원 만화를 챕터별 어휘와 함께 읽습니다. 로그인 없이 둘러볼 수 있어요."
               cta="서가 둘러보기"
-              illo="tile-books"
+              illo="library"
               tone={DOOR_NEUTRAL}
             />
             <DoorCard
@@ -251,7 +247,7 @@ export default async function LandingPage() {
               title="가르치시나요."
               body="학급을 만들고 초대코드를 나눠 주면 학생들의 어휘 진행을 한 화면에서 봅니다."
               cta="교사 허브"
-              illo="tile-teacher"
+              illo="classroom"
               tone={DOOR_NEUTRAL}
             />
           </div>
@@ -277,7 +273,6 @@ export default async function LandingPage() {
 
 /** 문 카드 — 참조 사례 카드처럼 범주 색의 진한 면(도서 초록 · 교사 청록), 구석에 타일. */
 function DoorCard({ href, title, body, cta, illo, tone }: { href: string; title: string; body: string; cta: string; illo: string; tone: string }) {
-  const desktopArt = editorialModuleArtwork(illo)
   return (
     <Link
       href={href}
@@ -288,8 +283,7 @@ function DoorCard({ href, title, body, cta, illo, tone }: { href: string; title:
       <span className="mt-auto inline-flex items-center gap-1.5 font-display text-[14px] font-[700] tracking-[0.02em]">
         {cta} <ArrowRight size={14} aria-hidden />
       </span>
-      <Image src={`/illustrations/tines/${illo}.webp`} alt="" width={1328} height={1328} className={`absolute bottom-6 right-6 w-[170px] rounded-[14px] ${desktopArt ? 'lg:hidden' : ''}`} />
-      {desktopArt && <Image src={desktopArt} alt="" width={1536} height={1024} sizes="220px" className="absolute bottom-6 right-6 hidden h-auto w-[220px] object-contain lg:block" />}
+      <Image src={`${ISO}/${illo}.webp`} alt="" width={960} height={640} sizes="240px" className="absolute bottom-0 right-0 h-auto w-[200px] select-none mix-blend-multiply md:w-[240px]" />
     </Link>
   )
 }
