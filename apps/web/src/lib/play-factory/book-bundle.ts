@@ -6,6 +6,7 @@ import type { BookMaterials, BookQuestion } from '@/lib/play-content/motto'
 import type { PlayGuidePack } from './guide-pack'
 import type { PremeetMaterial } from './story-words'
 import { stems } from './guide-words'
+import { checkPremeetSplit } from './premeet-split'
 
 export const BUNDLE_SCHEMA = 'vocaflow/play-book-bundle@1'
 export const TRY_KINDS = ['hidden_picture', 'order', 'repeat'] as const
@@ -106,6 +107,8 @@ export function checkBookMaterials(e: Partial<PlayBookBundleElements>, pageCount
       if (!pages.every(page)) issues.push('이끎: 그림·근거 쪽 번호가 책 범위 밖')
     }
   }
+  // 미리 만날 낱말(가르치는 낱말 최대 8 · 만나는 낱말 met 형식·겹침) — 없으면 통과
+  issues.push(...checkPremeetSplit(e))
   return issues
 }
 
