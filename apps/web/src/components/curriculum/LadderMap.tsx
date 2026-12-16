@@ -115,7 +115,7 @@ export function LadderMap({
                 )}
                 <span className="flex shrink-0 gap-1" aria-hidden="true">
                   {bands.map((b) => (
-                    <span key={b.slug} className={`h-9 w-7 shrink-0 rounded-[6px] sm:w-9 ${isTypical(b, r.level) ? 'bg-[var(--ju)]' : ''}`} />
+                    <span key={b.slug} className={`h-9 w-7 shrink-0 rounded-[6px] sm:w-9 ${isTypical(b, r.level) ? 'bg-[var(--ju)]' : 'bg-[var(--bg2)]'}`} />
                   ))}
                 </span>
                 {typicalFor.length > 0 && (

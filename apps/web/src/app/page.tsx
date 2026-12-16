@@ -164,32 +164,32 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* ── 먹색 통판(채도 높은 보라 → 먹, 2026-12-17 채점 격차) — 흰 제목 · 오른쪽 항목 · 아래 꽃밭 ── */}
+        {/* ── 먹색 통판(채도 높은 보라 → 먹, 2026-12-17 채점 격차) — 왼쪽 제목+행동 · 오른쪽 세 항목 줄 쌓기 ── */}
         <section aria-label="다른 점" className="mx-auto max-w-[1360px] px-4 lg:px-10">
           <SectionBeacon section="differentiators" />
           <div className="relative overflow-hidden rounded-[var(--r-2xl)] bg-[var(--t1)] text-[var(--bg)]">
             <div className="relative z-10 grid gap-12 px-6 pb-12 pt-12 md:px-14 md:py-14 lg:grid-cols-[1fr_1.1fr] lg:py-20">
-              <div>
+              <div className="flex flex-col">
                 <p className="font-display text-[14px] font-[700] tracking-[0.04em]">everyEn이 재는 것</p>
                 <h2 className="mt-8 break-keep font-display text-[36px] font-[400] leading-[1.1] tracking-[-0.03em] md:text-[52px]">
                   모르는 단어가 아니라,
                   <br />
                   아는 비율을 잽니다.
                 </h2>
+                <div className="mt-10 lg:mt-auto lg:pt-10">
+                  <Link href="/library/books" className={`${PILL} bg-[var(--on-ju)] text-[var(--ju)] hover:bg-[var(--bg3)]`}>
+                    서가 둘러보기
+                  </Link>
+                </div>
               </div>
-              <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+              <div className="divide-y divide-[color-mix(in_srgb,var(--bg)_18%,transparent)]">
                 {DIFFERENTIATORS.map((d) => (
-                  <article key={d.title}>
+                  <article key={d.title} className="py-6 first:pt-0 last:pb-0">
                     <h3 className="break-keep font-serif text-[24px] font-[700] leading-[1.15] tracking-[-0.01em]">{d.title}</h3>
                     <p className="mt-3 break-keep font-body text-[15px] leading-[1.6]">{d.body}</p>
                     <p className="mt-3 font-body text-[12.5px] leading-snug opacity-90">{d.basis}</p>
                   </article>
                 ))}
-                <div className="flex items-end">
-                  <Link href="/library/books" className={`${PILL} bg-[var(--on-ju)] text-[var(--ju)] hover:bg-[var(--bg3)]`}>
-                    서가 둘러보기
-                  </Link>
-                </div>
               </div>
             </div>
           </div>
