@@ -1,0 +1,149 @@
+// apps/web/e2e/play-guide-walk.spec.ts
+// UI FIXTURE ONLY — 앱 지시 2 끝 기준의 아이 걷기를 패드(1180×820 · 820×1180)에서 실제 GuideBookFlow 로 지난다:
+// 핍이랑(한국어 소리 없이) 열기 → 듣기로 읽기 → 짚기(세기) → 나란히 보기 → 잇기 → 끝 → 받아쓰기, 그리고 내 책장 다시 읽기.
+// 계정·DB·서버 없음(모든 요청을 route 로 채운다). 실제 로그인·DB 기록은 이 시험의 범위가 아니다.
+// 실행: pnpm exec playwright test -c e2e/play-guide-walk.config.ts
+import { test, expect, type Page } from '@playwright/test'
+import { createRequire } from 'node:module'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+
+const web = path.resolve(__dirname, '..'), root = path.resolve(web, '../..')
+const requireTool = createRequire(path.join(web, 'package.json'))
+const shotDir = path.join(root, 'output/play-guide-walk')
+const MIME: Record<string, string> = { '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' }
+let script: string, css: string
+
+test.use({ trace: 'off', video: 'off', screenshot: 'off' })
+test.beforeAll(async () => {
+  const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] })) as { build: (options: Record<string, unknown>) => Promise<{ outputFiles: { text: string; path: string }[] }> }
+  const shim = path.join(web, 'tests/e2e/fixtures/kids-curriculum-shims.tsx')
+  // 클라이언트가 묶어 가는 서버 전용 모듈(node:*)은 브라우저에서 쓰이지 않는다 — 빈 대역으로 채운다
+  const nodeStub = { name: 'node-stub', setup(b: { onResolve: (o: { filter: RegExp }, f: (a: { path: string }) => unknown) => void; onLoad: (o: { filter: RegExp; namespace: string }, f: () => unknown) => void }) {
+    b.onResolve({ filter: /^node:/ }, args => ({ path: args.path, namespace: 'node-stub' }))
+    b.onLoad({ filter: /.*/, namespace: 'node-stub' }, () => ({ contents: 'export class AsyncLocalStorage { run(_s, f) { return f() } getStore() { return undefined } }; export default {}', loader: 'js' }))
+  } }
+  const result = await build({ plugins: [nodeStub], entryPoints: [path.join(__dirname, 'play-guide-walk-entry.tsx')], outfile: 'play-guide-walk.js', bundle: true, write: false, format: 'iife', jsx: 'automatic', loader: { '.webp': 'file', '.png': 'file' }, alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim, 'server-only': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
+  css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}.kids-sr,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
+    + ['kids.css', 'kids-tablet.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
+    + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
+  mkdirSync(shotDir, { recursive: true })
+})
+
+async function open(page: Page, errors: string[], fixture: '' | 'reread') {
+  page.on('pageerror', error => errors.push(error.message))
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url())
+    if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div></body></html>` })
+    const file = path.join(web, 'public', decodeURIComponent(url.pathname))
+    if (existsSync(file)) return route.fulfill({ contentType: MIME[path.extname(file)] ?? 'application/octet-stream', body: readFileSync(file) })
+    return route.fulfill({ status: 404, body: '' })
+  })
+  await page.goto(fixture ? `/?fixture=${fixture}` : '/')
+  await page.addScriptTag({ content: script })
+  await expect(page.locator('.play-guide-flow')).toBeVisible()
+}
+
+/** 아이에게 보이는 글(화면 낭독 전용·aria-hidden·어른 띠 제외)에 한글이 있으면 그 글 */
+async function visibleHangul(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const out: string[] = []
+    const walker = document.createTreeWalker(document.querySelector('.play-guide-flow')!, NodeFilter.SHOW_TEXT)
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const el = n.parentElement!
+      if (el.closest('.kids-sr,[aria-hidden="true"],.guide-band')) continue
+      const style = getComputedStyle(el)
+      if (style.display === 'none' || style.visibility === 'hidden' || !el.getClientRects().length) continue
+      if (/[가-힣]/.test(n.textContent ?? '')) out.push((n.textContent ?? '').trim())
+    }
+    return out
+  })
+}
+
+/** 보이는 단추 중 64px 미만(가로나 세로) */
+async function smallTargets(page: Page): Promise<string[]> {
+  return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.play-guide-flow button')].filter(b => b.getClientRects().length && getComputedStyle(b).visibility !== 'hidden')
+    .map(b => ({ b, r: b.getBoundingClientRect() })).filter(({ r }) => r.width > 0 && (r.width < 64 || r.height < 64))
+    .map(({ b, r }) => `${b.getAttribute('aria-label') ?? b.textContent?.trim()} ${Math.round(r.width)}×${Math.round(r.height)}`))
+}
+
+const step = (page: Page) => page.locator('.play-guide-flow').getAttribute('data-step')
+
+for (const viewport of [{ width: 1180, height: 820, name: 'landscape' }, { width: 820, height: 1180, name: 'portrait' }]) {
+  test(`핍 판 한 권 걷기 · 내 책장 다시 읽기 — ${viewport.name}`, async ({ page }) => {
+    test.setTimeout(120_000)
+    await page.setViewportSize({ width: viewport.width, height: viewport.height })
+    const errors: string[] = [], hangul: string[] = [], small: string[] = [], seen: string[] = []
+    await open(page, errors, '')
+    // 핍 판 — 한국어 소리 클립을 찾지 않는다(요청된 소리 주소 기록)
+    const requested: string[] = []
+    page.on('request', r => requested.push(new URL(r.url()).pathname))
+
+    for (let guard = 0; guard < 40; guard++) {
+      if (await page.locator('#root[data-closed="true"]').count()) break
+      const now = await step(page)
+      if (!now) break
+      if (seen.at(-1) !== now) {
+        seen.push(now)
+        await page.waitForTimeout(300)
+        await page.screenshot({ path: path.join(shotDir, `${viewport.name}-${seen.length}-${now}.png`) })
+      }
+      hangul.push(...(await visibleHangul(page)).map(t => `${now}: ${t}`))
+      small.push(...(await smallTargets(page)).map(t => `${now}: ${t}`))
+      const flow = page.locator('.play-guide-flow')
+      if (now === 'who') { await flow.locator('[data-lead="pip"]').click(); continue }
+      if (now === 'open') {
+        const go = flow.getByRole('button', { name: '책 읽으러 가기' })
+        if (await go.count()) { await go.click(); continue }
+        await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click(); continue
+      }
+      if (now === 'read') {
+        const next = flow.locator('button[aria-label^="다음 쪽"], button[aria-label="이어 읽기"]').first()
+        if (await next.count() && await next.isEnabled()) { await next.click(); continue }
+        await flow.locator('button[aria-label*="다 읽었"], button[aria-label*="끝"]').first().click(); continue
+      }
+      if (now === 'check') {
+        const tap = flow.locator('.guide-check-tap-area')
+        if (await tap.count() && await tap.isEnabled()) {
+          for (const [x, y] of [[30, 30], [60, 40], [45, 70]]) { const box = (await tap.boundingBox())!; await page.mouse.click(box.x + box.width * x / 100, box.y + box.height * y / 100) }
+          await flow.locator('.guide-check-choice').filter({ hasText: /^3$/ }).click()
+          await page.waitForTimeout(400)
+          continue
+        }
+        await page.waitForTimeout(300)
+        for (const name of ['다음', '말해 봤어요', '건너뛰기']) { const b = flow.getByRole('button', { name, exact: true }); if (await b.count()) { await b.first().click(); break } }
+        continue
+      }
+      if (now === 'link') { await flow.locator('.guide-close').click(); continue }
+      if (now === 'end') {
+        const choice = flow.locator('.guide-dictation-choice')
+        if (await choice.count()) { await choice.first().click(); continue }
+        const tile = flow.locator('.guide-dictation-tile:enabled')
+        if (await tile.count()) { await tile.first().click(); continue }
+        await flow.locator('.play-guide-end button, .guide-dictation-after .guide-next').first().click(); continue
+      }
+      throw new Error(`알 수 없는 단계 ${now}`)
+    }
+
+    const walk = await page.evaluate(() => (window as unknown as { __walk: { checks: { response: string[]; assisted: boolean }[]; dictations: unknown[]; closed: boolean } }).__walk)
+    expect(seen, '처음 읽기 단계').toEqual(expect.arrayContaining(['open', 'read', 'check', 'link', 'end']))
+    expect(walk.closed, '책을 끝까지 지나 닫힘').toBe(true)
+    expect(walk.checks.length, '짚기 첫 응답 한 번').toBe(1)
+    expect(walk.dictations.length, '받아쓰기 응답 한 번').toBe(1)
+    expect(requested.filter(p => /guide\/.*pip|pip-?ko/i.test(p)), '핍 한국어 클립 요청 없음').toEqual([])
+    expect(hangul, '섬 1 아이 화면에 보이는 한글 없음').toEqual([])
+    expect(small, '64px 미만 단추 없음').toEqual([])
+    expect(errors).toEqual([])
+
+    // 내 책장에서 다시 열기 — 열기·짚기·잇기 없이 읽기와 받아쓰기만
+    const again = await page.context().newPage()
+    await again.setViewportSize({ width: viewport.width, height: viewport.height })
+    const errors2: string[] = []
+    await open(again, errors2, 'reread')
+    await expect(again.locator('.play-guide-flow')).toHaveAttribute('data-reread', 'true')
+    expect(await step(again)).toBe('read')
+    await again.screenshot({ path: path.join(shotDir, `${viewport.name}-reread.png`) })
+    expect(errors2).toEqual([])
+  })
+}
