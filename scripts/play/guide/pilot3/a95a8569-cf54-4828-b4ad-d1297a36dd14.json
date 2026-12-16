@@ -1,0 +1,203 @@
+{
+  "bookId": "a95a8569-cf54-4828-b4ad-d1297a36dd14",
+  "title": "Buttons",
+  "pageCount": 10,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+      "illustration": 9,
+      "word": "buttons"
+    },
+    "story": {
+      "source": "original"
+    },
+    "words": [
+      "buttons",
+      "red",
+      "blue"
+    ],
+    "level": 2,
+    "questions": [
+      {
+        "prompt_ko": "파란 천 위에 파란 단추 세 개가 나란히 있는 그림은?",
+        "choices": [
+          1,
+          7,
+          5
+        ],
+        "answer": 1
+      },
+      {
+        "prompt_ko": "하트 무늬 천 위에 빨간 실과 빨간 단추가 있는 그림은?",
+        "choices": [
+          5,
+          3,
+          9
+        ],
+        "answer": 0
+      },
+      {
+        "prompt_ko": "단추를 모아 커다란 하트 모양을 만든 그림은?",
+        "choices": [
+          8,
+          1,
+          9
+        ],
+        "answer": 2
+      }
+    ],
+    "try": {
+      "kind": "hidden_picture",
+      "note_ko": "9쪽 하트 모양 단추들 속에서 파란 단추를 모두 찾아 짚어요"
+    },
+    "home_mission_ko": "양말이나 큰 장난감을 같은 색끼리 모아 영어로 색을 말해 봐요",
+    "talk_card": {
+      "question_ko": "하트 그림에 파란 단추가 있었어?",
+      "answer_en": "Yes, I see blue buttons."
+    },
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "하트 모양으로 놓인 단추들을 색깔별로 나눠 같은 색끼리 모아 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Are the buttons the same?",
+        "options": [
+          "same",
+          "different"
+        ],
+        "evidence_page": 9,
+        "check": {
+          "method": "drag_group",
+          "answer": "blue"
+        },
+        "estimate_scored": false,
+        "signals": [
+          "p10(idx 9) 「I like all my buttons.」",
+          "빨강 4 · 파랑 4 · 노랑 3 (뚜렷한 것만)",
+          "분홍·초록·갈색·하늘색 단추는 모으기 밖"
+        ],
+        "reason": "9쪽(idx) 하트 모양에 여러 색 단추가 섞여 있어 파란 단추끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(색). 앞쪽 색깔 쪽(1·3·5·7)은 한 쪽에 한 색만 있어 나눌 무리가 없고, 0쪽 구슬은 표지쪽이라 피했다."
+      },
+      "page_notes": {
+        "page": 9,
+        "items": [
+          {
+            "label": "blue 1",
+            "x": 5,
+            "y": 29,
+            "group": "blue"
+          },
+          {
+            "label": "blue 2",
+            "x": 60,
+            "y": 14,
+            "group": "blue"
+          },
+          {
+            "label": "blue 3",
+            "x": 83,
+            "y": 30,
+            "group": "blue"
+          },
+          {
+            "label": "blue 4",
+            "x": 65,
+            "y": 83,
+            "group": "blue"
+          },
+          {
+            "label": "red 1",
+            "x": 34,
+            "y": 31,
+            "group": "red"
+          },
+          {
+            "label": "red 2",
+            "x": 16,
+            "y": 56,
+            "group": "red"
+          },
+          {
+            "label": "red 3",
+            "x": 75,
+            "y": 22,
+            "group": "red"
+          },
+          {
+            "label": "red 4",
+            "x": 59,
+            "y": 91,
+            "group": "red"
+          },
+          {
+            "label": "yellow 1",
+            "x": 30,
+            "y": 16,
+            "group": "yellow"
+          },
+          {
+            "label": "yellow 2",
+            "x": 8,
+            "y": 41,
+            "group": "yellow"
+          },
+          {
+            "label": "yellow 3",
+            "x": 91,
+            "y": 47,
+            "group": "yellow"
+          }
+        ]
+      },
+      "linkKind": "find",
+      "abilities": [
+        "observe",
+        "classify"
+      ],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "하트 모양 단추들이 다 같을까, 다를까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "단추가 다 같아 보여? 너는 어떻게 생각해?",
+          "replies": [
+            "재밌는 생각이다!",
+            "같이 모아 보자.",
+            "잘 골랐어."
+          ],
+          "en": "Are the buttons the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "9쪽 하트 단추를 봐. 파란 단추만 골라 한쪽으로 모아 보자.",
+          "parentTipKo": "하트 맨 아래와 왼쪽 끝에도 파란 단추가 있어요.",
+          "en": "Blue buttons are the same.",
+          "pipKo": "파란 단추를 모아 줘!",
+          "replies": [
+            "모아 보니 알겠지?",
+            "숨은 파란 단추도 찾았네!",
+            "눈이 좋다!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "집에 있는 양말이나 큰 장난감을 찾아 같은 색끼리 나눠 보자.",
+          "parentTipKo": "그림이나 사진 속 물건이어도 충분해요.",
+          "en": "Where is a blue one?",
+          "pipKo": "물건을 찾으면 무슨 색인지 알려 줘!",
+          "replies": [
+            "우와, 그런 색도 있구나!",
+            "하나 더 찾아볼까?",
+            "색깔 탐정이네!"
+          ],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": {
+            "kind": "did_it"
+          }
+        }
+      }
+    }
+  }
+}

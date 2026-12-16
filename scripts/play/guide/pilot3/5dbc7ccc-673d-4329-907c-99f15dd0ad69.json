@@ -1,0 +1,83 @@
+{
+  "bookId": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+  "title": "My first pair of shoes",
+  "pageCount": 12,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": { "illustration": 5, "word": "shoes" },
+    "story": { "source": "original" },
+    "words": ["shoes", "black", "bed"],
+    "level": 2,
+    "questions": [
+      { "prompt_ko": "신발이 선반에 줄줄이 놓인 가게 그림은?", "choices": [4, 5, 9], "answer": 1 },
+      { "prompt_ko": "새 신발을 신고 촛불 옆에서 폴짝 뛰는 그림은?", "choices": [9, 3, 11], "answer": 0 },
+      { "prompt_ko": "이불 속에서 신발 바닥이 보이는 그림은?", "choices": [6, 4, 11], "answer": 2 }
+    ],
+    "try": { "kind": "hidden_picture", "note_ko": "5쪽 신발 가게 아래 선반에서 빨간 장화를 모두 찾아 짚어요" },
+    "home_mission_ko": "현관의 신발을 색깔이 같은 것끼리 모아 영어로 말해 봐요",
+    "talk_card": { "question_ko": "신발 가게에 빨간 신발이 있었어?", "answer_en": "Yes, red shoes." },
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "신발 가게 아래 선반의 장화를 색깔별로 나눠 같은 색끼리 모아 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Are the shoes the same?",
+        "options": ["same", "different"],
+        "evidence_page": 5,
+        "check": { "method": "drag_group", "answer": "red" },
+        "estimate_scored": false,
+        "signals": [
+          "p6(idx 5) 「many different types of shoes」",
+          "아래 선반 장화 빨강 3 · 갈색 5",
+          "위 선반 운동화·구두는 작고 색이 섞여 모으기 밖"
+        ],
+        "reason": "5쪽(idx) 신발 가게 아래 선반에 빨간 장화와 갈색 장화가 섞여 서 있어 빨간 장화끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(색깔). 본문 '여러 종류의 신발'과 바로 이어진다."
+      },
+      "page_notes": {
+        "page": 5,
+        "items": [
+          { "label": "red 1", "x": 37, "y": 49, "group": "red" },
+          { "label": "red 2", "x": 55, "y": 51, "group": "red" },
+          { "label": "red 3", "x": 60, "y": 52, "group": "red" },
+          { "label": "brown 1", "x": 43, "y": 49, "group": "brown" },
+          { "label": "brown 2", "x": 48, "y": 50, "group": "brown" },
+          { "label": "brown 3", "x": 66, "y": 52, "group": "brown" },
+          { "label": "brown 4", "x": 73, "y": 52, "group": "brown" },
+          { "label": "brown 5", "x": 78, "y": 53, "group": "brown" }
+        ]
+      },
+      "linkKind": "find",
+      "abilities": ["observe", "classify"],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "신발 가게 아래 선반의 장화들이 다 같을까, 다를까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "장화가 다 같아 보여? 너는 어떻게 생각해?",
+          "replies": ["재밌는 생각이다!", "같이 모아 보자.", "잘 골랐어."],
+          "en": "Are the shoes the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "5쪽 신발 가게를 봐. 빨간 장화만 골라 한쪽으로 모아 보자.",
+          "parentTipKo": "갈색 장화 사이에 빨간 장화가 떨어져 서 있어요.",
+          "en": "Red shoes are the same.",
+          "pipKo": "빨간 장화를 모아 줘!",
+          "replies": ["모아 보니 알겠지?", "떨어진 빨간 장화도 찾았네!", "눈이 좋다!"],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "현관에 있는 신발을 찾아 같은 색끼리 나눠 보자.",
+          "parentTipKo": "그림이나 사진 속 신발이어도 충분해요.",
+          "en": "Where are red shoes?",
+          "pipKo": "신발을 찾으면 무슨 색인지 알려 줘!",
+          "replies": ["우와, 그런 색도 있구나!", "하나 더 찾아볼까?", "신발 탐정이네!"],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": { "kind": "did_it" }
+        }
+      }
+    }
+  }
+}

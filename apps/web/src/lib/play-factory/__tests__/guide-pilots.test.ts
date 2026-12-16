@@ -22,7 +22,7 @@ describe('pilot guide packs', () => {
   })
   it('second batch adds island 2·3 drafts', () => expect(drafts.length - island2Batch.length).toBe(12))
   it('third batch: island 2 sort_pattern drafts only', () => {
-    expect(island2Batch.length).toBe(8)
+    expect(island2Batch.length).toBe(14)
     for (const p of island2Batch) expect([p.elements!.guide!.island, p.elements!.guide!.loop!.kind]).toEqual([2, 'sort_pattern'])
   })
   for (const p of drafts) it(`${p.title}: three moments ask the same loop`, () => expect(loopCoherence(p.elements!.guide!)).toEqual([]))
