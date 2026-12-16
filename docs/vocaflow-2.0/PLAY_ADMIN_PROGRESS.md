@@ -305,3 +305,13 @@
 - 읽어서 확인(호출 없음, 공식 문서 aistudio.google.com/docs): 3.8 Flash-Lite 음성 하루 한도 **모름**(한도 문서에 TTS 표 없음) · 묶음(Batch): 3.8 음성 모델 페이지는 「Batch 지원」, 묶음 문서는 generateContent 형식만 — Interactions 말투 칸(speech_metadata)이 묶음에서 되는지 **모름**, 3.8 음성의 대기 토큰 한도 **모름**(2.5 Flash TTS는 Tier1 10만), 값 절반($4.50/1M) · Tier 2 음성 한도 **모름**(조건: 선결제 누적 $100 즉시 또는 후불 $100+3일) · 429가 한도에 세어지는지 **모름** · 남은 한도는 AI Studio `rate-limit` 화면에서만. 3.8 음성 값은 2027-01-01부터 두 배($18/1M).
 - **고친 출발값**(`scripts/kids/voice/quota-defaults.json`, cast.json 반영은 소리 도구 세션): 요청 길이 6분 → **3분·문장 20개 이하**(문장당 글 조각 하나 + 긴 쉼), 무음 0.6초 유지(어긋나면 0.5/0.8 다시 → 받아 적기 재정렬 → 고침 묶음), 낱말 25 유지(끝 올라간 낱말만 고침), 받아 적기 10 유지, 조각별 말투 한 요청 허용, 목소리 둘.
 - 남은 확인: 문장 20~40 사이 자르기 한계 · 조각별 글(c2 방식)로 긴 책을 담을 때 쉼 유지 · AI Studio 화면으로 요청당 1회 세기.
+
+## 2026-12-16 하루 정리 · 사용자 결정 거리
+
+- 섬 2 후보(`scripts/play/sourcing/island2-candidates-20261216.json`) 28권: 입고·아이용 판정 대기 9(1순위 Samoosas!) · 입고·잇기 맞음 6 · 카탈로그만 13(1순위 ASB Buttons). 쪽 그림 확인 전.
+- 음성 대기열 Q1~Q5: d3b75ebd5 · d75e0b100 + 이야기 쪽 잇기. 첫날 확인 출발값 **3분·문장 20개 이하**(`quota-defaults.json`).
+- 오늘 적용한 SQL: usage-pilot 12 · giraffe · stem-units 3 · kid-ai 142 · reconfirm 10 · mango 고침.
+- 개발 관문 11/12 통과 — Ammachi 대기.
+- 남은 사람(→AI 배정 가능) 일: 섬 2 아이용 판정 9권 · Busy Ants 근거 쪽 바꾸기 · 보호자 칸 사실 검수 · Ammachi 관문 · AI Studio 한도 화면으로 요청당 1회 세기 확인 · 대기열 범위 승인 후 17시 뒤 `run`.
+- 길 넓히기(§4, 공식 문서 읽기만 · API 호출 없음 · 등급/한도 신청 안 함): Batch — 3.8 Flash TTS 모델 페이지 「Batch 지원」, Batch 문서는 generateContent 형식만, Interactions 말투 칸(speech_metadata)이 Batch에서 되는지 **모름**, 값 $4.50/1M(표준의 절반), 3.8 음성 대기(enqueued) 토큰 한도 **모름**(2.5 Flash TTS Tier1 10만) · Flash-Lite TTS 값 $6/1M, 하루 한도 **모름** · Tier 2 조건: 선결제 누적 $100(즉시) 또는 후불 $100+3일, 음성 한도 **모름** · 2027-01-01부터 3.8 음성 값 2배.
+- **사용자 결정**: ① Tier 2 올리기 — $100 결제 필요, 음성 한도 증가폭 모름(품 적음) ② Batch 시험 — 또렷한 낭독 한 권, 비용 절반·처리 지연(최대 24시간)·말투 칸 지원 여부 직접 확인 필요(품 중간, 요청 형식을 generateContent로 바꿀 수 있음) ③ Flash-Lite 비교 — 낱말 20개×2 모델 = 시험 몫 약 2~4회, 값 1/3 싸짐 대신 품질 비교 필요(품 적음). 결정 전 실행 없음.
