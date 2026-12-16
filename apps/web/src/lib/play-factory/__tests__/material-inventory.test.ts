@@ -5,7 +5,7 @@ import { bundleMaterials, checkBookMaterials } from '../book-bundle'
 import { MIN_INVENTORY } from '@/lib/play-content/motto'
 
 const q = { promptAudio: '/q.wav', choices: [{ image: '/a.webp', imageAlt: 'a' }, { image: '/b.webp', imageAlt: 'b' }], answer: '/a.webp' }
-const today = { narration: [{ page: 0, audio: '/n.wav' }], page_words: [{ page: 0, text: 'A cat.', words: ['cat'] }], motto_questions: [q, q, q] }
+const today = { narration: [{ page: 1, audio: '/n.wav' }], page_words: [{ page: 1, text: 'A cat.', words: ['cat'] }], motto_questions: [q, q, q] }
 const central = { ...today, retell: [0, 1, 2].map(i => ({ image: `/r${i}.webp`, imageAlt: 'r', keywords: ['cat'] })), patterns: [{ frame: 'I see a ___.', slot: ['cat', 'dog'] }], allowed_sentences: ['I see a cat.', 'I see a dog.'], guardian: { talkKo: '무엇을 봤니?' } }
 
 describe('book materials check', () => {
@@ -14,12 +14,19 @@ describe('book materials check', () => {
     expect(checkBookMaterials({ ...central, level: 2 }, 3)).toEqual([])
   })
   it('rejects bad level, readalong narration, broken questions, patterns and retell', () => {
-    const issues = checkBookMaterials({ level: 9, narration: [{ page: 0, audio: 'https://storyweaver.org.in/readalong/1.mp3' }], motto_questions: [q, q, { ...q, answer: '/z.webp' }], patterns: [{ frame: 'no blank', slot: ['x'] }], retell: [] }, 3).join('|')
+    const issues = checkBookMaterials({ level: 9, narration: [{ page: 1, audio: 'https://storyweaver.org.in/readalong/1.mp3' }], motto_questions: [q, q, { ...q, answer: '/z.webp' }], patterns: [{ frame: 'no blank', slot: ['x'] }], retell: [] }, 3).join('|')
     expect(issues).toMatch(/level/)
     expect(issues).toMatch(/Readalong/)
     expect(issues).toMatch(/정답이 선택지에 없다/)
     expect(issues).toMatch(/문형/)
     expect(issues).toMatch(/다시 말하기/)
+  })
+  it('reads narration and page_words pages from 1 to pageCount (not illustration index)', () => {
+    expect(checkBookMaterials({ narration: [{ page: 3, audio: '/n.wav' }], page_words: [{ page: 3, text: 'A cat.', words: ['cat'] }] }, 3)).toEqual([])
+    const zero = checkBookMaterials({ narration: [{ page: 0, audio: '/n.wav' }], page_words: [{ page: 0, text: 'A cat.', words: ['cat'] }] }, 3).join('|')
+    expect(zero).toMatch(/낭독 소리/)
+    expect(zero).toMatch(/쪽별 글/)
+    expect(checkBookMaterials({ page_words: [{ page: 4, text: 'A cat.', words: ['cat'] }] }, 3)).toEqual(['쪽별 글: 쪽 번호·글·낱말 목록'])
   })
   it('maps motto_questions to the shared questions slot', () => {
     expect(bundleMaterials({ motto_questions: [q], level: 1 })).toMatchObject({ questions: [q], level: 1 })

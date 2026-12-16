@@ -79,12 +79,14 @@ export function checkBookMaterials(e: Partial<PlayBookBundleElements>, pageCount
   const issues: string[] = []
   const str = (v: unknown, max = 500) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
   const page = (n: unknown) => Number.isInteger(n) && (n as number) >= 0 && (n as number) < pageCount
+  // 낭독·쪽 글의 page 는 1부터(계약 판 2 · 오늘의 책 ills[page - 1] · 연출표 p + 1) — 삽화 번호(0부터)와 다르다.
+  const bookPage = (n: unknown) => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= pageCount
   if (e.level !== undefined && !(Number.isInteger(e.level) && e.level >= 1 && e.level <= 6)) issues.push('섬(level): 1~6 정수')
   if (e.narration !== undefined) {
-    if (!Array.isArray(e.narration) || e.narration.some(n => !page(n?.page) || !str(n?.audio))) issues.push('낭독 소리: 쪽 번호와 소리 주소')
+    if (!Array.isArray(e.narration) || e.narration.some(n => !bookPage(n?.page) || !str(n?.audio))) issues.push('낭독 소리: 쪽 번호와 소리 주소')
     else if (e.narration.some(n => /readalong|storyweaver/i.test(n.audio))) issues.push('낭독 소리: StoryWeaver Readalong 음성은 쓰지 않는다(자체 음성만)')
   }
-  if (e.page_words !== undefined && (!Array.isArray(e.page_words) || e.page_words.some(p => !page(p?.page) || !str(p?.text, 2000) || !Array.isArray(p?.words) || !p.words.every(w => str(w, 40))))) issues.push('쪽별 글: 쪽 번호·글·낱말 목록')
+  if (e.page_words !== undefined && (!Array.isArray(e.page_words) || e.page_words.some(p => !bookPage(p?.page) || !str(p?.text, 2000) || !Array.isArray(p?.words) || !p.words.every(w => str(w, 40))))) issues.push('쪽별 글: 쪽 번호·글·낱말 목록')
   if (e.motto_questions !== undefined) {
     if (!Array.isArray(e.motto_questions) || e.motto_questions.length !== 3) issues.push('내용 질문: 3개')
     else e.motto_questions.forEach((q, i) => {
