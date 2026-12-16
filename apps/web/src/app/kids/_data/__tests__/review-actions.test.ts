@@ -17,9 +17,10 @@ vi.mock('@/app/kids/_data/profiles', () => ({
 vi.mock('@/app/kids/_data/word-memory-server', () => ({
   readPlayWordEvidence: async () => ({ evidence: [{ word: 'milk', correct: true, at: new Date('2026-12-01') }], words: new Map([['milk', {}], ['horse', {}]]), reviews: [], missing: 0 }),
 }))
+vi.mock('@/app/kids/_data/guide-moments-store', () => ({ guideMomentsStore: () => ({ list: async () => [{ childId: 'c1', bookId: 'b', readAt: '2026-12-10T00:00:00Z', moments: { metReview: ['horse'] } }] }) }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({ from: () => ({ insert: async (row: Record<string, unknown>) => { inserted.push(row); return { error: null } } }) }) }))
 
-const { submitPlayRecall } = await import('../review-actions')
+const { submitPlayRecall, submitPlayReview } = await import('../review-actions')
 
 beforeEach(() => { inserted.length = 0; todayRows = []; since = null; vi.useRealTimers() })
 
@@ -45,5 +46,16 @@ describe('submitPlayRecall', () => {
     await expect(submitPlayRecall('c1', 'milk', 'milk', ['milk', 'horse'])).rejects.toThrow('오늘은 이미 만났어요.')
     expect(since).toBe('2026-12-12T15:00:00.000Z')
     expect(inserted).toHaveLength(0)
+  })
+})
+
+describe('submitPlayReview — 미리 만난 낱말 첫 다시 만나기(S5)', () => {
+  it('3권 이상으로 정해진 미리 만난 낱말은 증거가 없어도 받고 보기 2개로 남긴다', async () => {
+    todayRows = []
+    await expect(submitPlayReview('c1', 'horse', 'milk')).resolves.toEqual({ correct: false })
+    expect(inserted).toEqual([expect.objectContaining({ word: 'horse', choice: 'milk', correct: false, choice_count: 2 })])
+  })
+  it('미리 만나기 후보가 아니고 복습 차례도 아닌 낱말은 거절한다', async () => {
+    await expect(submitPlayReview('c1', 'apple', 'milk')).rejects.toThrow('지금 다시 만날 낱말이 아닙니다.')
   })
 })
