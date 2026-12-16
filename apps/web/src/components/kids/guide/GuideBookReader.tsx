@@ -156,8 +156,9 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   if (resting !== null) {
     const part = parts.indexOf(resting) + 1
     return <section className="guide-reader guide-reader-rest" aria-label="쉬어 가기" data-part={part}>
-      <p className="break-keep" role="status">{parts.length}부분 중 {part - 1}부분을 읽었어. 여기서 쉬었다 가도 돼.</p>
-      <button type="button" className="guide-next" onClick={() => { setPage(resting); setResting(null) }}>이어 읽기</button>
+      <p className={koreanChildText(island) ? 'break-keep' : 'kids-sr'} role="status">{parts.length}부분 중 {part - 1}부분을 읽었어. 여기서 쉬었다 가도 돼.</p>
+      {!koreanChildText(island) && <p className="guide-reader-parts" aria-hidden>{Array.from({ length: parts.length }, (_, i) => <span key={i} data-done={i < part - 1 || undefined} />)}</p>}
+      <button type="button" className="guide-next" aria-label="이어 읽기" onClick={() => { setPage(resting); setResting(null) }}>{koreanChildText(island) ? '이어 읽기' : <ChevronRight size={36} aria-hidden />}</button>
     </section>
   }
   return <section className="guide-reader" data-parts={parts.length > 1 ? parts.length : undefined} data-mode={mode} data-single-voice="true" data-narration-missing={book.narrationMissing || undefined} aria-label={`${book.title} 읽기`}>
@@ -165,7 +166,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
       {MODES.map(item => {
         const ok = audioMode(item.mode)
         return <button key={item.mode} type="button" role="radio" aria-checked={mode === item.mode} disabled={!ok} data-unavailable={!ok || undefined} className="guide-reader-mode" onClick={() => choose(item.mode)} aria-label={ok ? item.label : `${item.label} — 아직 소리가 없어요`}>
-          {item.icon(36)}<span aria-hidden>{item.label}</span>
+          {item.icon(36)}{koreanChildText(island) && <span aria-hidden>{item.label}</span>}
         </button>
       })}
     </div>

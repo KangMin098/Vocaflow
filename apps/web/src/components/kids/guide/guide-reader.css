@@ -23,3 +23,8 @@
 .guide-reader-walk{margin:0;text-align:center;font:700 22px/1.4 Hahmlet,serif;color:#183e60}
 .guide-reader-rest{display:grid;justify-items:center;gap:18px;padding:48px 16px;text-align:center;font:700 24px/1.4 Hahmlet,serif;color:#183e60}
 .guide-reader-word[data-word-lit]{background:#ffe48a;border-radius:8px}
+
+/* 섬 1~3 쉬어 가기: 글 대신 읽은 부분 점 */
+.guide-reader-parts{display:flex;gap:10px;justify-content:center;margin:0}
+.guide-reader-parts span{width:18px;height:18px;border-radius:50%;border:2px solid #183e60}
+.guide-reader-parts span[data-done]{background:#183e60}
