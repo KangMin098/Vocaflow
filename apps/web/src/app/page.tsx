@@ -90,7 +90,21 @@ export default async function LandingPage() {
             <LandingCta />
           </div>
           </div>
-          <Image src={`${ILLO}/scene-library-v5.png`} alt="" width={1200} height={800} priority sizes="(min-width: 1024px) 560px, 1px" className="home-reference__scene" />
+          {/* PC 히어로 오른쪽 = 실제 제품(조작 가능한 커버리지 데모). 데모를 못 만들면 삽화로 대신한다.
+               디자인 리더 비교 1순위 격차(2026-12-17): 첫 화면에 장식 삽화만 있고 제품이 없었다. */}
+          {demo ? (
+            <div className="home-reference__scene relative">
+              <SectionBeacon section="demo" />
+              <FrameBar tab="이 글, 지금 재 보는 중" />
+              <div className="rounded-[var(--r-2xl)] border-2 border-[var(--bd)] bg-[var(--bg2)] p-2 shadow-[var(--sh-md)]">
+                <div className="rounded-[18px] border border-[var(--bd)] bg-[var(--bg)] px-6 py-6">
+                  <CoverageHero demo={demo} />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <Image src={`${ILLO}/scene-library-v5.png`} alt="" width={1200} height={800} priority sizes="(min-width: 1024px) 560px, 1px" className="home-reference__scene" />
+          )}
           </div>
 
           {/* 이름 흐름 띠 — 참조 고객 로고 줄 자리. 로고를 지어내지 않고 **실제로 읽을거리를 가져오는 곳**의 이름만. */}
@@ -116,7 +130,7 @@ export default async function LandingPage() {
         <LandingCurriculumIntro />
 
         {/* ── 폭 전체 삽화 + 겹치는 제품 액자(조작 가능한 증명) ── */}
-        <section aria-label="직접 재 보기" className="relative">
+        <section aria-label="직접 재 보기" className={`relative ${demo ? 'lg:hidden' : ''}`}>
           <SectionBeacon section="demo" />
           {/* 화풍 통일(2026-12-16) — 꽃무늬 대형 글자·리본 장식 제거. 데모 액자가 곧 이 섹션의 그림이다. */}
           {demo && (
