@@ -169,16 +169,36 @@ elements.premeet?
 
 - `PlayGuidePack.names?: string[]` — 여기 **명시한 이름만** 섬 1~3 영어 검사(`islandEnglishCheck`)에서 뺀다(소유격 's 포함). 대문자 추측은 하지 않는다. 앱은 읽지 않아도 된다.
 
+## 판 5 (2026-12-16 · 요청 표 처리: 수 클립 · sha256 · book_count)
+
+판 1~4 칸은 하나도 바꾸지 않았다. 아래는 모두 **선택 칸**이다 — 없으면 앞 판 그대로 읽는다(회귀: `premeet-book-count.test.ts` 「옛 판 견본은 그대로 읽힌다」 · `handoff-fixtures.test.ts`).
+
+### 15. 수 이어 세기 클립 — 색인 `clips['count/1-<n>']`
+
+- n = 1~20(one~twenty). 한 클립 = 1부터 n까지 이어 센 소리(「One, two, three.」). 눌러 세기에서 n번째를 누르면 `count/1-<n>` 을 튼다(앞 수까지 다시 듣는 이어 세기 — 낱말 하나 클립 `word/<수>` 은 만들지 않는다).
+- 색인 항목 `{ text, role:'model', voice, seconds, sha256 }`(다른 색인 클립과 같은 모양), 파일 `/kids/media/<revision>/count/1-<n>.wav`. **색인에 없는 n 은 글자만**(소리 실패로 막지 않음).
+- 채우기: 대기열 장부의 통과 클립만 `cli.mjs publish --index --commit` 으로 색인에 넣는다(2026-12-16 현재 `count/1-18` 하나 생성, 판정·색인 기록은 run 이 끝난 뒤).
+
+### 16. 소리 해시 값 채우기 — 색인 `sha256` 맵 · `narration_v2`
+
+- 판 3 §7 의 색인 `sha256` 맵(키 = 클립 id)을 장부 통과 클립과 색인 clips 의 sha256 으로 채운다(`publish.mjs indexSha256`). 실패·고침 중인 클립은 넣지 않는다.
+- 책 낭독은 판 2 §10 그대로 — 문장 클립은 내용 해시 주소 `play-book-audio/<bookId>/<story|clear>/<sha256>.wav` 의 공개 주소가 `url`, 같은 바이트(되풀이 구절)는 같은 주소. 꾸러미 쓰기는 승인 뒤 `publish --commit`.
+
+### 17. 발행 책 등장 권수 — `premeet.words[].book_count`
+
+- `PremeetWord.book_count?: number`(정수 0 이상) — 그 낱말이 나오는 **발행 책** 권수(`bookFrequencyOf` 모집단 = 발행 꾸러미의 책 낱말). 채우기 `withBookCounts(premeet, freq)`(`lib/play-factory/story-words.ts`), 모집단에 없으면 0.
+- 읽기 `readPremeet` — 정수 0 이상이 아니면 버린다(칸 없음 = 모름). 앱은 `book_count ≥ 3` 낱말만 복습에 올린다(`planStoryMeet` · STEM §3.4). 칸이 없으면 지금처럼 복습에 올리지 않는다.
+
 ## 요청 (앱 세션이 적는다)
 
 | 날짜 | 요청 | 이유 | 상태 |
 | --- | --- | --- | --- |
 | 2026-12-15 | 이끎 소리 — 색인(id 규칙) 기준 Gappu Can't Dance 1·Let's Count Legs 2·Angry Akku 2·The Mango Tree 3·Hugs in the City 3클립 없음. 그리고 `guide.voice` 칸이 11권 모두 비어 있음 | 앱은 판 1 §3 id 규칙으로 색인에서 찾아 쓰는 중 — 없는 순간은 글자만 | 대기 — TTS 하루 한도(Tier 1 · 100회/일). 한도가 풀린 뒤 차례 3 남은 클립과 함께 · `guide.voice` 는 검증 통과 클립이 생길 때 채운다 |
 | 2026-12-15 | 이끎 책 낭독(`narration`)·쪽 글(`page_words`) — 11권 0 | 운영에서 섬 1~2 아이에게 열리지 않음(개발 발행은 「소리 없음」·삽화 alt 를 쪽 글로) | 계약 판 2 반영(2026-12-16, §10~§13 · 시범 12권 연출표 초안) — 소리 생성은 승인 ① 뒤 |
-| 2026-12-15 | 수 낱말 클립 one~ten | 눌러 세기에서 누를 때마다 수 소리(지금은 화면 수만) | 대기 — 소리 확인 5(수 클립 이어 세기) 판정 전에는 만들지 않음 · TTS 한도. id 는 판 3 §7 `word/<수>` |
-| 2026-12-15 | 낭독·이끎 소리 항목에 `sha256`(파일 바이트) 칸 | 앱이 받은 클립을 해시로 대조해 어긋나면 「소리 없음」으로 다룸(B5·독립 검토 5) — 지금 계약에 칸이 없어 대조 불가 | 계약 반영(판 3 §7 색인 `sha256` 맵) — 값 채우기는 다음 소리 생성 때 |
+| 2026-12-15 | 수 낱말 클립 one~ten | 눌러 세기에서 누를 때마다 수 소리(지금은 화면 수만) | 계약 판 5 §15 — one~twenty 이어 세기 클립 `count/1-<n>`(n 1~20, `word/<수>` 대신). 대기열에서 생성 중(12-16 `count/1-18`), 색인 기록은 run 뒤 `publish --index --commit` |
+| 2026-12-15 | 낭독·이끎 소리 항목에 `sha256`(파일 바이트) 칸 | 앱이 받은 클립을 해시로 대조해 어긋나면 「소리 없음」으로 다룸(B5·독립 검토 5) — 지금 계약에 칸이 없어 대조 불가 | 계약 반영(판 3 §7 색인 `sha256` 맵) · 값 채우기 도구 판 5 §16(`publish --index`, `narration_v2` 클립 sha256) — 실제 기록은 run 뒤 |
 | 2026-12-15 | (완료 알림) 요청-to-app `today-book-server` 개발 발행 거르기 | `readableBundleRows` 로 넣음 — 운영·테스트에서 release:'dev' 제외(테스트 포함) | 앱 완료 |
-| 2026-12-16 | `premeet.words[]` 에 발행 책 등장 권수(`book_count`, 선택) | STEM §3.4 「발행 책 3권 이상 낱말만 복습」(앱 D5) — 지금 칸이 없어 미리 만난 낱말은 복습에 하나도 올리지 않음. 칸이 오면 `planStoryMeet` review 로 연결 | |
+| 2026-12-16 | `premeet.words[]` 에 발행 책 등장 권수(`book_count`, 선택) | STEM §3.4 「발행 책 3권 이상 낱말만 복습」(앱 D5) — 지금 칸이 없어 미리 만난 낱말은 복습에 하나도 올리지 않음. 칸이 오면 `planStoryMeet` review 로 연결 | 계약 판 5 §17 반영(`book_count?`, `readPremeet`·`withBookCounts`) — 꾸러미 값 채우기는 premeet 를 쓸 때 |
 | | | | |
 
 ## 판 기록
@@ -188,3 +208,4 @@ elements.premeet?
 | 1 | 2026-12-15 | 꾸러미 모양(guide·loop·page_notes), 판정 함수 위치(loop-check.ts), 이끎 소리 id 규칙, 개발 발행 표시(release), 견본 3권 |
 | 2 | 2026-12-16 | 책 낭독 두 벌 `elements.narration_v2`(story·clear, 연출표 direction), 소리 주소·sha256·길이·모델, 내려받기 규칙, pickClip(다시 듣기·따라 읽기·받아쓰기 = clear), 견본 narration-two-voice.json — 선택 칸, 판 1·3 견본 그대로 읽힘 |
 | 3 | 2026-12-15 | 미리 만날 낱말 `elements.premeet`(readPremeet), 낱말 클립 id `word/<w>`·`word/<w>@<bookId>`, 색인 `sha256` 맵(선택), 층 표시 curriculum·story, `guide.names` 인물 이름 — 모두 선택 칸, 판 1 견본 그대로 읽힘 |
+| 5 | 2026-12-16 | 수 이어 세기 클립 `count/1-<n>`(1~20) 색인 항목, 색인 `sha256` 맵·`narration_v2` 해시 채우기 도구, `premeet.words[].book_count`(발행 책 권수) — 모두 선택 칸, 앞 판 견본 그대로 읽힘 |

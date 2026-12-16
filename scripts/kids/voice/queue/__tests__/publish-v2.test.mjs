@@ -4,7 +4,23 @@ import { createHash } from 'node:crypto'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { bundleSha256, clipPath, indexSha256, nextElementsV2, planPublish, publish, selectPages, selectSentenceClips } from '../publish.mjs'
+import { bundleSha256, clipPath, indexSha256, nextElementsV2, numberIndexClips, planPublish, publish, selectPages, selectSentenceClips } from '../publish.mjs'
+import { NUMBER_WORDS } from '../../voice-rules.mjs'
+
+test('V5 수 클립 색인: 통과 count/1-<n>(1~20)만 항목으로, 기존 차례 유지, 같은 sha 는 다시 안 씀', () => {
+  const L = { clips: {
+    x: { id: 'count/1-3', sha256: H('a'), seconds: 2.1, voice: 'Sulafat', request: 'N1' },
+    y: { id: 'count/1-21', sha256: H('b'), seconds: 9, voice: 'Sulafat', request: 'N1' },
+    z: { id: 'count/1-20', sha256: H('c'), seconds: 14, voice: 'Sulafat', request: 'N2' },
+  } }
+  const q = { items: [{ id: 'N2', state: 'fix', segments: [{ id: 'count/1-20' }], verdicts: [{ id: 'count/1-20', pass: false }] }] }
+  assert.equal(NUMBER_WORDS.length, 20)
+  const r = numberIndexClips({ clips: { 'expansion/blue': { sha256: H('2') } } }, L, q, NUMBER_WORDS)
+  assert.deepEqual(Object.keys(r.clips), ['expansion/blue', 'count/1-3'])
+  assert.deepEqual(r.clips['count/1-3'], { text: 'One, two, three.', role: 'model', voice: 'Sulafat', seconds: 2.1, sha256: H('a') })
+  assert.equal(numberIndexClips({ clips: r.clips }, L, q, NUMBER_WORDS).added, 0)
+  assert.equal(indexSha256({ clips: r.clips }, { clips: {} }, q).sha256['count/1-3'], H('a'))
+})
 
 const H = (c) => c.repeat(64)
 const direction = {

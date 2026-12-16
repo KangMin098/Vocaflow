@@ -194,6 +194,28 @@ export function indexSha256(index, ledger, queue) {
   return { sha256: sorted, added: Object.keys(sorted).length - before }
 }
 
+/**
+ * 수 이어 세기 클립 색인 항목(순수, 계약 판 5): 장부의 통과 `count/1-<n>`(n = 1~20)을 색인 clips 에 { text, role, voice, seconds, sha256 } 로.
+ * 파일은 장부 out(`/kids/media/<revision>/count/1-<n>.wav`). 이미 같은 sha 면 그대로. 반환 { clips(새 clips 맵), added }.
+ */
+export function numberIndexClips(index, ledger, queue, numberWords) {
+  const latest = latestBySegment(queue)
+  const clips = { ...(index?.clips ?? {}) }
+  let added = 0
+  for (const c of Object.values(ledger?.clips ?? {})) {
+    const m = /^count\/1-(\d+)$/.exec(c?.id ?? '')
+    const n = m ? Number(m[1]) : 0
+    if (!(n >= 1 && n <= numberWords.length) || !/^[0-9a-f]{64}$/.test(c.sha256 ?? '')) continue
+    const l = latest.get(c.id)
+    if (l && (l.request !== c.request || !l.pass)) continue
+    if (clips[c.id]?.sha256 === c.sha256) continue
+    const text = numberWords.slice(0, n).map((w, j) => (j === 0 ? w[0].toUpperCase() + w.slice(1) : w)).join(', ') + '.'
+    clips[c.id] = { text, role: 'model', voice: c.voice, seconds: c.seconds, sha256: c.sha256 }
+    added++
+  }
+  return { clips, added } // 기존 항목 차례는 그대로(뒤에 더한다)
+}
+
 const fileShaOf = (out) => { try { return crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'apps/web/public', out))).digest('hex') } catch { return null } }
 
 async function client() {

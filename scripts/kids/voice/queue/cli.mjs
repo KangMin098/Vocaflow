@@ -118,14 +118,16 @@ async function main() {
   }
   if (cmd === 'status') { console.log(dailyLine(q, quotaDay(new Date(), ctx.cfg.reset_hour_kst), ctx.cfg)); return }
   if (cmd === 'publish') {
-    const { publish, indexSha256 } = await import('./publish.mjs')
+    const { publish, indexSha256, numberIndexClips } = await import('./publish.mjs')
     if (flag('index')) {
-      // 색인 sha256 맵 채우기(파일만). 쓰기는 --commit + VOICE_PUBLISH_APPROVED=1, 기본은 개수만.
-      const { sha256, added } = indexSha256(ctx.index, ctx.ledger, q)
-      console.log(`색인 sha256 맵(${flag('commit') ? 'COMMIT' : 'DRY-RUN'}) — 모두 ${Object.keys(sha256).length} · 새로 ${added}`)
+      // 색인 채우기(파일만): 수 이어 세기 클립 항목 count/1-<n> + sha256 맵. 쓰기는 --commit + VOICE_PUBLISH_APPROVED=1, 기본은 개수만.
+      const { NUMBER_WORDS } = await import('../voice-rules.mjs')
+      const nums = numberIndexClips(ctx.index, ctx.ledger, q, NUMBER_WORDS)
+      const { sha256, added } = indexSha256({ ...ctx.index, clips: nums.clips }, ctx.ledger, q)
+      console.log(`색인(${flag('commit') ? 'COMMIT' : 'DRY-RUN'}) — 수 클립 새로 ${nums.added} · sha256 맵 모두 ${Object.keys(sha256).length} · 새로 ${added}`)
       if (flag('commit')) {
         if (process.env.VOICE_PUBLISH_APPROVED !== '1') throw new Error('색인 쓰기 잠김: --commit 에는 VOICE_PUBLISH_APPROVED=1 필요')
-        if (added > 0) writeJsonFile(INDEX_FILE, { ...readJsonFile(INDEX_FILE, {}), sha256 })
+        if (added > 0 || nums.added > 0) writeJsonFile(INDEX_FILE, { ...readJsonFile(INDEX_FILE, {}), clips: nums.clips, sha256 })
       }
       return
     }

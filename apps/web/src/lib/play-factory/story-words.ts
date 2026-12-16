@@ -121,6 +121,14 @@ export function buildStoryWordBench(input: StoryWordBenchInput): StoryWordBench 
   return { rows, names: [...seenNames].sort(), counts }
 }
 
+/**
+ * 계약 판 5: premeet.words[].book_count 채우기(순수). freq = 발행 책들의 bookFrequencyOf(낱말 → 나오는 권수).
+ * 모집단에 없는 낱말은 0(발행 책에 안 나옴). 다른 칸·met·names 는 그대로.
+ */
+export function withBookCounts(premeet: PremeetMaterial, freq: ReadonlyMap<string, number>): PremeetMaterial {
+  return { ...premeet, words: premeet.words.map((w) => ({ ...w, book_count: freq.get(w.word.toLowerCase()) ?? 0 })) }
+}
+
 /** 모집단 책들의 낱말 → 나오는 책 수. */
 export function bookFrequencyOf(books: readonly { tokens: readonly string[] }[]): Map<string, number> {
   const m = new Map<string, number>()
@@ -141,6 +149,8 @@ export interface PremeetWord {
   clips?: [string, string]
   /** 「이렇게 읽기」 — 같은 철자 다른 소리 낱말의 이 책 속 읽기(IPA 또는 한 줄) */
   read_as?: string
+  /** 계약 판 5 — 이 낱말이 나오는 발행 책 권수(선택). 앱 복습 기준(STEM §3.4 「3권 이상」). 없으면 모름. */
+  book_count?: number
 }
 export interface PremeetMaterial {
   /** 책 앞 미리 만나기(출발값 최대 8, 줄거리 핵심) */
@@ -163,6 +173,7 @@ export function readPremeet(elements: unknown): PremeetMaterial {
       page: Number.isInteger(x.page) && (x.page as number) >= 1 ? (x.page as number) : 1,
       ...(Array.isArray(x.clips) && x.clips.length === 2 && x.clips.every((c) => typeof c === 'string') ? { clips: x.clips as [string, string] } : {}),
       ...(typeof x.read_as === 'string' && x.read_as ? { read_as: x.read_as } : {}),
+      ...(Number.isInteger(x.book_count) && (x.book_count as number) >= 0 ? { book_count: x.book_count as number } : {}),
     }]
   })
   const names = (Array.isArray(raw.names) ? raw.names : []).filter((n): n is string => typeof n === 'string' && n.trim().length > 0)
