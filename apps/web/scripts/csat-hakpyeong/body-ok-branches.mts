@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-// @ts-expect-error — 형 선언이 없는 스크립트 모듈(순수 함수 · 상수만 쓴다)
+// 스크립트 모듈의 순수 함수 · 상수만 쓴다.
 import { BLANK_TYPES, SYMBOL_CHOICE_TYPES, TRUNCATED_TAIL, suspectBody } from '../../../../scripts/csat/lib-body-suspect.mjs'
 import { arg, serviceDb } from '../csat-lecture/env.mts'
 import { byIdChunks, keysetAll } from '../csat-lecture/keyset.mts'

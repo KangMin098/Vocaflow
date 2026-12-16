@@ -17,11 +17,10 @@ const out = path.resolve(arg('out') ?? '../../scripts/csat/trap-drain')
 const size = Number(arg('size', '1400'))
 const db = await serviceDb()
 
-async function all<T>(table: string, select: string, order: string[], filter?: (q: ReturnType<ReturnType<typeof db.from>['select']>) => unknown): Promise<T[]> {
+async function all<T>(table: string, select: string, order: string[]): Promise<T[]> {
   const rows: T[] = []
   for (let from = 0; ; from += 1000) {
     let q = db.from(table).select(select)
-    if (filter) q = filter(q) as typeof q
     for (const o of order) q = q.order(o)
     const { data, error } = await q.range(from, from + 999)
     if (error) throw new Error(`${table}: ${error.message}`)

@@ -15,7 +15,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-// @ts-expect-error — 형 선언이 없는 스크립트 모듈(순수 함수만 쓴다)
+// 스크립트 모듈의 순수 함수만 쓴다.
 import { locateChoice } from '../../../../scripts/csat/lib-fragments.mjs'
 import { buildSkeleton, splitSentences } from '../../src/lib/csat/passage-skeleton'
 import { findQuote } from '../../src/lib/csat/quote-match'

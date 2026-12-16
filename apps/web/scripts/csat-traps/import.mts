@@ -75,7 +75,7 @@ const final = rows.map((r) => {
   const top = Object.entries(c).sort((x, y) => y[1] - x[1])[0]
   return { ...r, family: top[1] >= 2 ? top[0] : null, agreement: top[1] === 3 ? '3of3' : top[1] === 2 ? '2of3' : 'none' }
 })
-const count = <T>(xs: T[], f: (x: T) => string) => xs.reduce<Record<string, number>>((m, x) => { const k = f(x); m[k] = (m[k] ?? 0) + 1; return m }, {})
+const count = <T,>(xs: T[], f: (x: T) => string) => xs.reduce<Record<string, number>>((m, x) => { const k = f(x); m[k] = (m[k] ?? 0) + 1; return m }, {})
 const confusion: Record<string, number> = {}
 for (const r of rows) for (const [x, y] of [[r.a, r.b], [r.a, r.c], [r.b, r.c]]) if (x !== y) { const k = [x, y].sort().join('~'); confusion[k] = (confusion[k] ?? 0) + 1 }
 const perFam: Record<string, { n: number; full: number }> = {}
