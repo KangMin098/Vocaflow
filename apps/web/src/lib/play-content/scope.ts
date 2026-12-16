@@ -83,18 +83,19 @@ export interface FinishedRead { bookId: string; readMode: string | null; storyLe
  * 읽는 책의 단계 — 끝까지 읽은 책 읽기 기록에서만. 책 단계(StoryWeaver 1~4)마다 가장 높은 방식(혼자 > 같이·따라 > 듣기)을 본다.
  * 근거가 모자라면(끝까지 읽은 책 < 3) null = 「아직 재지 않음」. 그림 산책은 읽기 방식으로 세지 않는다.
  */
-export function readingStages(reads: readonly FinishedRead[]): { stage: ReadingStage; storyLevel: number }[] | null {
+export function readingStages(reads: readonly FinishedRead[]): { stage: ReadingStage; storyLevel: number | null }[] | null {
   const counted = reads.filter(read => read.readMode && read.readMode !== 'walk')
   if (new Set(counted.map(read => read.bookId)).size < READING_STAGE_MIN_BOOKS) return null
   const rank = (mode: string): ReadingStage => mode === 'alone' ? 'alone' : mode === 'together' || mode === 'echo' ? 'together' : 'listen'
   const order: ReadingStage[] = ['listen', 'together', 'alone']
-  const best = new Map<ReadingStage, number>()
+  // 책 단계를 모르는 읽기는 단계만 세고, 수준은 지어내지 않는다(null)
+  const best = new Map<ReadingStage, number | null>()
   for (const read of counted) {
     const stage = rank(read.readMode!)
-    const level = read.storyLevel ?? 1
-    best.set(stage, Math.max(best.get(stage) ?? 0, level))
+    const prev = best.get(stage) ?? null, level = read.storyLevel ?? null
+    best.set(stage, level === null ? prev : Math.max(prev ?? 0, level))
   }
-  return order.filter(stage => best.has(stage)).reverse().map(stage => ({ stage, storyLevel: best.get(stage)! }))
+  return order.filter(stage => best.has(stage)).reverse().map(stage => ({ stage, storyLevel: best.get(stage) ?? null }))
 }
 
 /** 학교 낱말 덮음을 말하려면 기억 기록이 있는 초등 목록 낱말이 적어도 이만큼(출발값) */

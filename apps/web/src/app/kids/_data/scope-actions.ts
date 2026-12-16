@@ -14,6 +14,8 @@ export interface GuardianScopeReport {
   school: { known: number; total: number; share: number } | null
   openSea: OpenSeaState
   nextApp: NextAppVerdict
+  /** 내 책장에서 다시 읽은 횟수(끝까지 읽은 것만) — 스스로 근거와 따로 센다 */
+  rereads: number
 }
 
 async function owned(childId: string) {
@@ -26,13 +28,18 @@ async function owned(childId: string) {
 export async function loadGuardianScope(childId: string, now = new Date()): Promise<GuardianScopeReport> {
   const { store } = await owned(childId)
   const rows = await store.list(childId)
-  const finished = rows.filter(row => finishedRead(row.moments)).map(row => ({ bookId: row.bookId, readMode: row.moments.readMode, storyLevel: null }))
+  // 책 단계는 그 책 묶음의 level(1~6)에서 — 못 읽으면 null
+  const { loadGuideBooks } = await import('./guide-server')
+  const levels = new Map((await loadGuideBooks(childId, now).catch(() => [])).map(book => [book.id, book.level] as const))
+  const done = rows.filter(row => finishedRead(row.moments))
+  const finished = done.map(row => ({ bookId: row.bookId, readMode: row.moments.readMode, storyLevel: levels.get(row.bookId) ?? null }))
   const stages = readingStages(finished)
   const { loadPlayGrowth } = await import('./word-memory-server')
   const growth = await loadPlayGrowth(childId, now).catch(() => null)
   const school = growth ? schoolWordCoverage(SCHOOL_WORDS, growth.knownWords ?? []) : null
   return {
-    reading: stages ? stages.map(item => ({ stage: item.stage, storyLevel: null })) : null,
+    reading: stages,
+    rereads: done.filter(row => row.moments.reread).length,
     school,
     // 열린 바다 책은 어드민 계약(쓰임 판정 열린 바다 열)이 오기 전까지 0 — 닫힌 표시
     openSea: openSeaState(0),

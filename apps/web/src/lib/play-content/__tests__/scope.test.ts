@@ -32,6 +32,8 @@ describe('scope — PLAY_SCOPE_KR_DESIGN', () => {
     expect(readingStages([
       { bookId: 'a', readMode: 'alone', storyLevel: 1 }, { bookId: 'b', readMode: 'echo', storyLevel: 2 }, { bookId: 'c', readMode: 'listen', storyLevel: 3 },
     ])).toEqual([{ stage: 'alone', storyLevel: 1 }, { stage: 'together', storyLevel: 2 }, { stage: 'listen', storyLevel: 3 }])
+    // 책 단계를 모르면 수준을 지어내지 않는다
+    expect(readingStages([{ bookId: 'a', readMode: 'alone', storyLevel: null }, { bookId: 'b', readMode: 'alone', storyLevel: null }, { bookId: 'c', readMode: 'alone', storyLevel: null }])).toEqual([{ stage: 'alone', storyLevel: null }])
   })
   it('P2 school-word coverage only from remembered words, with a floor', () => {
     const list = Array.from({ length: 100 }, (_, i) => `w${i}`)

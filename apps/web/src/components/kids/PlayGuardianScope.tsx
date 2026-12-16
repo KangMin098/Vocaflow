@@ -6,10 +6,23 @@
 import { useEffect, useState } from 'react'
 import { PLAY_AGE_KO, READING_STAGE_KO, SCHOOL_LIST_DONE_ISLAND, ZONES, zoneAgeLine } from '@/lib/play-content/scope'
 import type { GuardianScopeReport } from '@/app/kids/_data/scope-actions'
+import type { CarryOver } from '@/lib/play-content/scope'
 
 const NOT_YET = '아직 재지 않음'
 
-export function PlayGuardianScope({ load }: { load: () => Promise<GuardianScopeReport> }) {
+export function PlayGuardianScope({ load, exportCarry }: { load: () => Promise<GuardianScopeReport>; exportCarry?: () => Promise<CarryOver> }) {
+  const [saving, setSaving] = useState<'idle' | 'busy' | 'failed'>('idle')
+  // 들고 갈 것(§6.2): 보호자 기기에 JSON 파일로 저장 — 다른 곳으로 보내지 않는다
+  const save = async () => {
+    if (!exportCarry) return
+    setSaving('busy')
+    try {
+      const data = await exportCarry()
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
+      const a = document.createElement('a'); a.href = url; a.download = 'play-carry.json'; a.click(); URL.revokeObjectURL(url)
+      setSaving('idle')
+    } catch { setSaving('failed') }
+  }
   const [report, setReport] = useState<GuardianScopeReport | null>(null)
   const [failed, setFailed] = useState(false)
   useEffect(() => { let live = true; load().then(r => { if (live) setReport(r) }).catch(() => { if (live) setFailed(true) }); return () => { live = false } }, [load])
@@ -24,13 +37,16 @@ export function PlayGuardianScope({ load }: { load: () => Promise<GuardianScopeR
     {failed && <p role="status">기록을 불러오지 못했어요.</p>}
     {!failed && <dl className="kids-guardian-scope-facts">
       <dt>읽는 책의 단계</dt>
-      <dd data-testid="scope-reading">{report === null ? '…' : report.reading ? report.reading.map(item => READING_STAGE_KO[item.stage]).join(' · ') : NOT_YET}</dd>
+      <dd data-testid="scope-reading">{report === null ? '…' : report.reading ? report.reading.map(item => item.storyLevel ? `${READING_STAGE_KO[item.stage]}(책 ${item.storyLevel}단계까지)` : READING_STAGE_KO[item.stage]).join(' · ') : NOT_YET}</dd>
       <dt>학교 낱말 덮음</dt>
       <dd data-testid="scope-school">{report === null ? '…' : report.school ? `초등 목록 ${report.school.total}개 가운데 ${report.school.known}개(${report.school.share}%)를 기억해요` : NOT_YET}</dd>
       <dt>열린 바다</dt>
       <dd data-testid="scope-sea">{report === null ? '…' : report.openSea.open ? `책 ${report.openSea.books}권이 기다려요` : '곧 열려요 — 섬 6 너머, 책이 이끄는 구역이에요'}</dd>
+      <dt>다시 읽은 책</dt>
+      <dd data-testid="scope-rereads">{report === null ? '…' : report.rereads > 0 ? `${report.rereads}번 — 스스로 푼 기록과 따로 세요` : '아직 없어요'}</dd>
       <dt>다음 앱을 해 볼 때</dt>
       <dd data-testid="scope-next">{report === null ? '…' : report.nextApp.show ? '이제 다음 앱을 함께 써 봐도 좋아요(권유예요 — 지금 앱을 그만둘 필요는 없어요)' : report.nextApp.because === 'grade-unknown' ? '아직 판정하지 않아요(학년 정보를 받으면 알려 드려요)' : '아직은 Play가 잘 맞아요'}</dd>
     </dl>}
+    {exportCarry && <p><button type="button" className="kids-guardian-scope-export" onClick={save} disabled={saving === 'busy'}>배운 기록 파일로 저장</button>{saving === 'failed' && <span role="status"> 저장하지 못했어요.</span>}</p>}
   </section>
 }
