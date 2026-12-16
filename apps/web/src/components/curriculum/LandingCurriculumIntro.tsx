@@ -38,7 +38,7 @@ export async function LandingCurriculumIntro() {
   return (
     <section aria-labelledby="landing-curriculum" className="mx-auto max-w-[1360px] px-4 pb-12 pt-8 lg:px-10">
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div>
+        <div className="lg:sticky lg:top-32">
           <p className="font-display text-[14px] font-[700] text-[var(--ju)]">커리큘럼</p>
           <h2 id="landing-curriculum" className="mt-3 break-keep font-display text-[32px] font-[500] leading-[1.12] text-[var(--t1)] md:text-[44px]">
             열두 칸, 나는 어디에 서 있나요
@@ -91,7 +91,7 @@ export async function LandingCurriculumIntro() {
           {numbers.map((n) => (
             <div key={n.label} className="flex flex-col-reverse">
               <dt className="break-keep font-body text-[13px] text-[var(--t2)]">{n.label}</dt>
-              <dd className="font-mono text-[24px] font-[700] text-[var(--t1)]">{n.value.toLocaleString('ko-KR')}</dd>
+              <dd className="font-display text-[28px] font-[700] tabular-nums tracking-[-0.01em] text-[var(--t1)]">{n.value.toLocaleString('ko-KR')}</dd>
             </div>
           ))}
         </dl>
