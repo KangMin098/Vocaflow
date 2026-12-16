@@ -17,7 +17,6 @@ import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 
 import { useUser } from '@/hooks/useAuth'
-import { track } from '@/lib/analytics/client'
 
 import { PILL } from '../pill'
 import { LogoMark } from './LogoMark'
@@ -76,15 +75,14 @@ export function SiteHeader() {
 
   return (
     <header ref={root} className="sticky top-0 z-40 bg-[var(--bg)]" onMouseLeave={hoverClose}>
-      {/* 공지 띠 — 참조 「NEW! … [Get the guide]」(짙은 보라 · 크림 글자 · 흰 알약). 띠 전체가 누르는 자리(44px). */}
-      <Link
+      {/* 공지 띠 — 중립 면(보라 세 가지가 겹치던 것을 하나로 — 2026-12-17 디자인 채점). 랜딩(/)은 히어로가 같은 진단 CTA 라 띠를 두지 않는다. 띠 전체가 누르는 자리(44px). */}
+      {pathname !== '/' && <Link
         href="/fit"
-        // 랜딩(/)의 띠 「진단 해보기」도 랜딩 CTA 다(E03 — 6번 눌러도 0건이었다). 다른 공개 화면의 띠는 랜딩 퍼널이 아니라 세지 않는다.
-        onClick={() => { if (pathname === '/') track({ name: 'landing_cta_clicked', props: { target: 'fit' } }) }}
-        className={`flex min-h-[44px] items-center justify-center gap-3 bg-[var(--deep-ink)] px-4 text-center font-display text-[13.5px] font-[500] text-[var(--on-deep)] ${FOCUS}`}>
+        data-site-banner
+        className={`flex min-h-[44px] items-center justify-center gap-3 border-b border-[var(--bd)] bg-[var(--bg2)] px-4 text-center font-display text-[13.5px] font-[500] text-[var(--t2)] ${FOCUS}`}>
         <span className="break-keep">새로 · 로그인 없이, 읽을 글에서 내가 아는 단어 비율을 재 보세요</span>
-        <span className="hidden shrink-0 rounded-full bg-[var(--on-deep)] px-3 py-1 text-[12.5px] font-[700] text-[var(--deep-ink)] sm:inline">진단 해보기</span>
-      </Link>
+        <span className="hidden shrink-0 rounded-full bg-[var(--t1)] px-3 py-1 text-[12.5px] font-[700] text-[var(--bg)] sm:inline">진단 해보기</span>
+      </Link>}
       <div className="mx-auto flex min-h-[72px] max-w-[1360px] flex-wrap items-center justify-between gap-y-1 px-4 lg:px-10">
         <div className="flex items-center gap-6">
           <Link href="/" className={`flex min-h-[44px] items-center gap-2 rounded-full ${FOCUS}`} aria-label="everyEn 홈">
@@ -100,7 +98,7 @@ export function SiteHeader() {
           aria-label="구간별 안내"
           className="order-last mb-2 flex w-full md:order-none md:mb-0 md:w-auto"
         >
-          <ul className="flex w-full items-stretch rounded-full bg-[var(--bg3)] p-1 md:w-auto">
+          <ul className="flex w-full items-stretch gap-1 md:w-auto">
             {BAND_STRIP.map((b) => (
               <li key={b.href} className="flex-1 md:flex-none">
                 <Link
