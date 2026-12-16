@@ -1,0 +1,287 @@
+[
+ {
+  "id": "51359b7a-99ef-4efc-98da-42971f07caa6",
+  "title": "Teaching Pa",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "b380e5ec-2579-40d5-803a-97b7e8735fc1",
+  "age_band": null,
+  "stage": 3,
+  "tokens": 624,
+  "newWords": 72,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:54",
+    "how_many:1",
+    "countable:16",
+    "size_order:5"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 3,
+    "wordCount": 624,
+    "newWords": 72,
+    "pictureOnly": false,
+    "tokens": 576
+   },
+   "drafted_at": "2026-12-16T22:58:46.330Z",
+   "aloud": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 3~4 나눠서"
+   },
+   "read": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 3,
+    "wordCount": 624,
+    "categories": [
+     "Family & Friends",
+     "Math",
+     "STEM"
+    ]
+   },
+   "drafted_at": "2026-12-16T22:58:46.330Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Family & Friends",
+   "Math",
+   "STEM"
+  ],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+  "title": "When We Are Home",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "f7559ab9-0f9b-4124-8097-0e4309e51e9b",
+  "age_band": null,
+  "stage": 2,
+  "tokens": 97,
+  "newWords": 20,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:10"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 2,
+    "wordCount": 97,
+    "newWords": 20,
+    "pictureOnly": false,
+    "tokens": 92
+   },
+   "drafted_at": "2026-12-16T22:58:46.330Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+   },
+   "flags": [
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "lower_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 2,
+    "wordCount": 97,
+    "categories": [
+     "Award Winning",
+     "Events in Life",
+     "Family & Friends",
+     "Me and My Daily Life",
+     "My Surroundings",
+     "Place & Culture",
+     "STEM"
+    ]
+   },
+   "drafted_at": "2026-12-16T22:58:46.330Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Award Winning",
+   "Events in Life",
+   "Family & Friends",
+   "Me and My Daily Life",
+   "My Surroundings",
+   "Place & Culture",
+   "STEM"
+  ],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+  "title": "This is How You Count Eggs",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "e9a53039-9429-4d49-8f1e-562ba8c93824",
+  "age_band": null,
+  "stage": 2,
+  "tokens": 390,
+  "newWords": 33,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:38",
+    "how_many:18",
+    "countable:23",
+    "size_order:4"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 2,
+    "wordCount": 390,
+    "newWords": 33,
+    "pictureOnly": false,
+    "tokens": 383
+   },
+   "drafted_at": "2026-12-16T22:58:46.330Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "3-4"
+    ],
+    "status": "draft",
+    "mode": "split"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "split.read:3-4",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "lower_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 2,
+    "wordCount": 390,
+    "categories": [
+     "Activity Books",
+     "Family & Friends",
+     "Fiction",
+     "Growing Up",
+     "Math",
+     "Place & Culture",
+     "STEM",
+     "School Stories",
+     "Science & Nature"
+    ]
+   },
+   "drafted_at": "2026-12-16T22:58:46.330Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Activity Books",
+   "Family & Friends",
+   "Fiction",
+   "Growing Up",
+   "Math",
+   "Place & Culture",
+   "STEM",
+   "School Stories",
+   "Science & Nature"
+  ],
+  "needs_judge": true,
+  "slate": null
+ }
+]

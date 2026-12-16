@@ -1,6 +1,6 @@
 // packages/library-pipeline/src/ingest/storyweaver-pdf.test.ts
 import { describe, expect, it } from 'vitest'
-import { storyweaverPdfImageKey, storyweaverPdfRawBook, type PdfPage } from './storyweaver-pdf'
+import { repairPdfLigatures, storyweaverMirrorVia, storyweaverPdfImageKey, storyweaverPdfRawBook, type PdfPage } from './storyweaver-pdf'
 
 const IMG = new Uint8Array([1, 2, 3])
 const BACK =
@@ -67,5 +67,24 @@ describe('storyweaverPdfRawBook', () => {
   it('rejects PDFs without Pratham/StoryWeaver back matter', () => {
     const ps = pages().filter((p) => !p.text.startsWith('This book was made'))
     expect(() => storyweaverPdfRawBook({ ...base, pages: ps })).toThrow(/뒷장 없음/)
+  })
+})
+
+describe('storyweaverMirrorVia', () => {
+  it('maps mirror hosts and rejects unknown ones', () => {
+    expect(storyweaverMirrorVia('https://archive.org/details/29919-teaching-pa')).toBe('internet_archive')
+    expect(storyweaverMirrorVia('https://ia800.us.archive.org/x.pdf')).toBe('internet_archive')
+    expect(storyweaverMirrorVia('https://freekidsbooks.org/a.pdf')).toBe('freekidsbooks')
+    expect(() => storyweaverMirrorVia('https://notarchive.org/x')).toThrow()
+  })
+})
+
+describe('repairPdfLigatures', () => {
+  it('restores NUL ligatures and leaves no control characters', () => {
+    const n = String.fromCharCode(0)
+    expect(repairPdfLigatures(`di${n}cult ${n}rst con${n}dently o${n}er ${n}ower ${n}sh`)).toBe(
+      'difficult first confidently offer flower fish',
+    )
+    expect(repairPdfLigatures(`a${String.fromCharCode(1)}b`)).toBe('ab')
   })
 })

@@ -111,6 +111,7 @@ let raw
 if (pdfPath) {
   if (book.source !== 'storyweaver') { console.error('--pdf 는 storyweaver 책만'); process.exit(1) }
   if (!mirrorUrl) { console.error('--pdf 에는 --mirror-url <PDF 원 주소> 가 필요하다'); process.exit(1) }
+  pipeline.storyweaverMirrorVia(mirrorUrl) // 모르는 미러 호스트는 적재 전에 거부
   console.log(`[ingest] PDF ${pdfPath}`)
   const { pdfPages } = await import('./lib/pdf-pages.mjs')
   raw = pipeline.storyweaverPdfRawBook({
@@ -200,7 +201,7 @@ if (pdfPath) {
   const { data: cm } = await db.from('library_books').select('curation_metadata').eq('id', bookId).single()
   const prev = cm?.curation_metadata && typeof cm.curation_metadata === 'object' ? cm.curation_metadata : {}
   const sw = prev.storyweaver && typeof prev.storyweaver === 'object' ? prev.storyweaver : {}
-  const next = { ...prev, storyweaver: { ...sw, via: 'freekidsbooks', mirror_url: mirrorUrl, mirror_loaded_at: new Date().toISOString() } }
+  const next = { ...prev, storyweaver: { ...sw, via: pipeline.storyweaverMirrorVia(mirrorUrl), mirror_url: mirrorUrl, mirror_loaded_at: new Date().toISOString() } }
   const { error } = await db.from('library_books').update({ curation_metadata: next }).eq('id', bookId)
   console.log(`[mirror] ${error ? 'ERR ' + error.message : 'ok'}`)
 }

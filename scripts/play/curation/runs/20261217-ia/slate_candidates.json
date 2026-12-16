@@ -1,0 +1,50 @@
+{
+ "note": "Internet Archive 경유 StoryWeaver 3권 — play_slate_p500 밖 보강 후보(선정표 미변경). 두 AI(claude 서브에이전트·codex CLI) 판정. review: ai_review",
+ "books": [
+  {
+   "id": "51359b7a-99ef-4efc-98da-42971f07caa6",
+   "title": "Teaching Pa",
+   "stage": 3,
+   "type": "story",
+   "stem": true,
+   "stem_loop": "disagree",
+   "stem_judges": {
+    "claude": "compare_explain",
+    "codex": "investigate"
+   },
+   "play_loop": "find_count",
+   "kids_agree": "kids",
+   "run": "20261217-ia"
+  },
+  {
+   "id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+   "title": "When We Are Home",
+   "stage": 2,
+   "type": "story",
+   "stem": false,
+   "stem_loop": null,
+   "stem_judges": {
+    "claude": false,
+    "codex": "compare_explain"
+   },
+   "play_loop": "find_count",
+   "kids_agree": "kids",
+   "run": "20261217-ia"
+  },
+  {
+   "id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+   "title": "This is How You Count Eggs",
+   "stage": 2,
+   "type": "story",
+   "stem": true,
+   "stem_loop": "investigate",
+   "stem_judges": {
+    "claude": "investigate",
+    "codex": "investigate"
+   },
+   "play_loop": "find_count",
+   "kids_agree": "kids",
+   "run": "20261217-ia"
+  }
+ ]
+}

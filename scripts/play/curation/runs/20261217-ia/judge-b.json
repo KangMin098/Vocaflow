@@ -1,0 +1,41 @@
+[
+ {
+  "id": "51359b7a-99ef-4efc-98da-42971f07caa6",
+  "verdict": "kids",
+  "reasons": "딸이 아빠에게 완두콩과 쌀, 시간을 똑같이 나누는 사례로 나눗셈을 가르치는 유쾌한 이야기다.",
+  "flag_pages": [],
+  "type": "story",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "과학·자연",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ },
+ {
+  "id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+  "verdict": "kids",
+  "reasons": "가족과 함께한 집의 모습을 오감으로 떠올리며 일상의 경험을 다섯 가지 감각으로 구분해 볼 수 있다.",
+  "flag_pages": [],
+  "type": "story",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "생활",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ },
+ {
+  "id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+  "verdict": "kids",
+  "reasons": "여섯 살 아이가 달걀을 열 개씩 묶어 세는 방법을 알려 주며 일의 자리와 십의 자리 개념을 익히는 이야기다.",
+  "flag_pages": [],
+  "type": "story",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "과학·자연",
+  "review": "ai_review",
+  "actor": "ai:codex-cli:kid-judge",
+  "ai_model": "codex-cli"
+ }
+]

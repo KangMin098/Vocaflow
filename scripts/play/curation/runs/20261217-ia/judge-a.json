@@ -1,0 +1,38 @@
+[
+ {
+  "id": "51359b7a-99ef-4efc-98da-42971f07caa6",
+  "verdict": "kids",
+  "reasons": "딸이 아빠에게 나눗셈을 부엌일로 가르치는 따뜻한 이야기로 아이에게 걸림 없음",
+  "flag_pages": [],
+  "type": "story",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+  "verdict": "kids",
+  "reasons": "집의 맛·소리·모습을 감각으로 그린 짧은 그림책, 걸림 없음",
+  "flag_pages": [],
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ },
+ {
+  "id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+  "verdict": "kids",
+  "reasons": "농장에서 달걀을 열 개씩 묶어 세는 아이 이야기로 걸림 없음",
+  "flag_pages": [],
+  "type": "story",
+  "stem": true,
+  "stem_loop": "investigate",
+  "review": "ai_review",
+  "actor": "ai:claude-subagent:kid-judge",
+  "ai_model": "claude-sonnet"
+ }
+]
