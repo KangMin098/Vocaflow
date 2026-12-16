@@ -48,18 +48,18 @@
     ],
     "try": {
       "kind": "hidden_picture",
-      "note_ko": "6쪽 전깃줄에서 혼자 조용한 새 한 마리를 찾아 짚어요"
+      "note_ko": "6쪽 전깃줄에서 눈이 굽은 선으로 그려진 새를 모두 찾아 짚어요"
     },
     "home_mission_ko": "하늘을 올려다보고 새나 구름을 찾아 영어로 말해 봐요",
     "talk_card": {
-      "question_ko": "전깃줄 위에 흰 새가 있었어?",
-      "answer_en": "Yes, it is white."
+      "question_ko": "눈이 굽은 선으로 그려진 새는 몇 마리였어?",
+      "answer_en": "Three birds."
     },
     "guide": {
       "version": 1,
       "grade": "B",
       "island": 2,
-      "learnKo": "전깃줄 위 새들을 몸 색깔로 나눠 같은 새끼리 모아 봐요",
+      "learnKo": "전깃줄 위 새 아홉 마리를 눈 모양(동그란 점 · 굽은 선)으로 나눠 모아 봐요",
       "loop": {
         "kind": "sort_pattern",
         "question_en": "Are the birds the same?",
@@ -70,71 +70,71 @@
         "evidence_page": 6,
         "check": {
           "method": "drag_group",
-          "answer": "white"
+          "answer": "different"
         },
         "estimate_scored": false,
         "signals": [
-          "p6 「A line of chattering birds, Are sitting above」",
-          "흰 몸 새 3 · 다른 색 새 6(주황 2 · 파랑 2 · 분홍 1 · 붉은 1)"
+          "p6 그림 — 전깃줄 위 새 9마리(눈 모양만으로 나눔, 글의 quiet 새와는 무관)",
+          "새 9마리 — 눈 뜸(점 눈) 6 · 눈 감음(곡선 눈) 3: 왼쪽부터 4·5·6번째"
         ],
-        "reason": "6쪽 전깃줄에 몸 색이 다른 새 아홉 마리가 한 줄로 앉아 있어 흰 새끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(색)."
+        "reason": "6쪽 전깃줄 새 아홉 마리는 몸 색이 섞여 색 묶음이 모호하다(Codex 반려). 그림에 그려진 눈 모양(점 6 · 감은 곡선 3)은 바로 갈리므로 그것으로 나눈다 — 섬 2 모으기. 정답 묶음 different = 눈이 곡선으로 그려진 새 3마리(왼쪽부터 4·5·6번째). 볼 수 있는지·조용한지 같은 추론은 하지 않는다."
       },
       "page_notes": {
         "page": 6,
         "items": [
           {
-            "label": "white bird 1",
-            "x": 22,
-            "y": 49,
-            "group": "white"
-          },
-          {
-            "label": "white bird 2",
-            "x": 28,
-            "y": 49,
-            "group": "white"
-          },
-          {
-            "label": "white bird 3",
-            "x": 67,
-            "y": 49,
-            "group": "white"
-          },
-          {
-            "label": "orange bird 1",
+            "label": "bird 1",
             "x": 14,
             "y": 49,
-            "group": "different"
+            "group": "same"
           },
           {
-            "label": "pink bird",
+            "label": "bird 2",
+            "x": 22,
+            "y": 49,
+            "group": "same"
+          },
+          {
+            "label": "bird 3",
+            "x": 28,
+            "y": 50,
+            "group": "same"
+          },
+          {
+            "label": "bird 4",
             "x": 38,
             "y": 49,
             "group": "different"
           },
           {
-            "label": "blue bird 1",
-            "x": 49,
-            "y": 49,
+            "label": "bird 5",
+            "x": 50,
+            "y": 50,
             "group": "different"
           },
           {
-            "label": "orange bird 2",
+            "label": "bird 6",
             "x": 57,
             "y": 49,
             "group": "different"
           },
           {
-            "label": "blue bird 2",
-            "x": 75,
-            "y": 49,
-            "group": "different"
+            "label": "bird 7",
+            "x": 66,
+            "y": 50,
+            "group": "same"
           },
           {
-            "label": "red bird",
+            "label": "bird 8",
+            "x": 75,
+            "y": 50,
+            "group": "same"
+          },
+          {
+            "label": "bird 9",
             "x": 84,
-            "y": 49,
-            "group": "different"
+            "y": 48,
+            "group": "same"
           }
         ]
       },
@@ -146,9 +146,9 @@
       "hasFacts": false,
       "moments": {
         "open": {
-          "parentKo": "전깃줄에 앉은 새들이 다 같을까, 다를까? 먼저 골라 봐.",
+          "parentKo": "전깃줄 새들의 눈이 다 같을까, 다를까? 먼저 골라 봐.",
           "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
-          "pipKo": "새들이 다 같아 보여? 너는 어떻게 생각해?",
+          "pipKo": "새들 눈이 다 같아 보여? 너는 어떻게 생각해?",
           "replies": [
             "재밌는 생각이다!",
             "같이 모아 보자.",
@@ -158,10 +158,10 @@
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "point": {
-          "parentKo": "6쪽 전깃줄을 봐. 몸이 하얀 새만 골라 한쪽으로 모아 보자.",
-          "parentTipKo": "해 앞에 앉은 새 중에도 하얀 새가 있어요.",
-          "en": "White birds are the same.",
-          "pipKo": "하얀 새 친구들을 모아 줘!",
+          "parentKo": "6쪽 전깃줄 새 아홉 마리를 눈 모양으로 나눠 보자. 굽은 선 눈인 새는 한쪽, 점 눈인 새는 다른 쪽으로.",
+          "parentTipKo": "해 앞에 앉은 새도 눈을 살펴보세요.",
+          "en": "Which birds are different?",
+          "pipKo": "눈이 굽은 선인 새를 모아 줘!",
           "replies": [
             "모아 보니 알겠지?",
             "해 앞의 새도 찾았네!",
@@ -170,14 +170,14 @@
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "link": {
-          "parentKo": "창밖이나 그림책에서 새를 찾아 색이 같은 새끼리 나눠 보자.",
-          "parentTipKo": "사진이나 그림 속 새여도 충분해요.",
+          "parentKo": "창밖이나 그림책에서 새를 찾아 짚어 보자.",
+          "parentTipKo": "그림 속 새여도 충분해요.",
           "en": "Where is a bird?",
-          "pipKo": "새를 찾으면 무슨 색인지 알려 줘!",
+          "pipKo": "새를 찾으면 알려 줘!",
           "replies": [
-            "우와, 그런 새도 있구나!",
+            "우와, 찾았구나!",
             "하나 더 찾아볼까?",
-            "새 탐정이네!"
+            "눈 탐정이네!"
           ],
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
           "answer": {
