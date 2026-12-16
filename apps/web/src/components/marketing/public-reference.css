@@ -9,8 +9,8 @@
   .about-reference [data-marketing-tone-cards] > li:nth-child(4n + 2) { --t1: var(--tint-pink-ink); --t2: var(--tint-pink-ink); background: var(--tint-pink); }
   .about-reference [data-marketing-tone-cards] > li:nth-child(4n) { --t1: var(--tint-yellow-ink); --t2: var(--tint-yellow-ink); background: var(--tint-yellow); }
   .home-reference, .legal-reference, .video-reference, .pricing-reference, .video-detail-reference { --ju: var(--ju-ink); }
-  .home-reference__hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: 40px; padding-block: 32px 20px; }
-  .home-reference__hero h1 { font-size: clamp(44px, 3.8vw, 54px); color: var(--ju-ink); line-height: 1.18; }
+  .home-reference__hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: 56px; padding-block: 8px 20px; }
+  .home-reference__hero h1 { font-size: clamp(48px, 4.6vw, 66px); color: var(--ju-ink); line-height: 1.12; letter-spacing: -0.035em; }
   .home-reference__hero > div > p { max-width: 30ch; font-family: var(--font-body); font-size: 19px; line-height: 1.6; color: var(--t2); }
   .home-reference__original { display: none; }
   .home-reference__short { display: inline; }

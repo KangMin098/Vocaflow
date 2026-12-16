@@ -95,8 +95,8 @@ export default async function LandingPage() {
           {demo ? (
             <div className="home-reference__scene relative">
               <SectionBeacon section="demo" />
-              {/* 액자는 한 겹 + 그림자 하나(탭·진행 알약·이중 테두리 겹침 제거 — 2026-12-17 채점 격차 3) */}
-              <div className="rounded-[var(--r-2xl)] border border-[var(--bd)] bg-[var(--bg)] px-7 py-7 shadow-[var(--sh-lg,var(--sh-md))]">
+              {/* 액자는 데모 자체 한 겹 + 그림자 하나(바깥 액자 제거 — 2026-12-17 채점: 이중 테두리)(탭·진행 알약·이중 테두리 겹침 제거 — 2026-12-17 채점 격차 3) */}
+              <div className="rounded-[var(--r-xl)] shadow-[0_30px_60px_-20px_rgba(35,32,43,0.22)]">
                 <div>
                   <CoverageHero demo={demo} />
                 </div>
@@ -164,10 +164,10 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* ── 보라 통판 — 흰 제목 · 오른쪽 항목 · 아래 꽃밭 ── */}
+        {/* ── 먹색 통판(채도 높은 보라 → 먹, 2026-12-17 채점 격차) — 흰 제목 · 오른쪽 항목 · 아래 꽃밭 ── */}
         <section aria-label="다른 점" className="mx-auto max-w-[1360px] px-4 lg:px-10">
           <SectionBeacon section="differentiators" />
-          <div className="relative overflow-hidden rounded-[var(--r-2xl)] bg-[var(--ju)] text-[var(--on-ju)]">
+          <div className="relative overflow-hidden rounded-[var(--r-2xl)] bg-[var(--t1)] text-[var(--bg)]">
             <div className="relative z-10 grid gap-12 px-6 pb-12 pt-12 md:px-14 md:py-14 lg:grid-cols-[1fr_1.1fr] lg:py-20">
               <div>
                 <p className="font-display text-[14px] font-[700] tracking-[0.04em]">everyEn이 재는 것</p>
@@ -213,6 +213,7 @@ export default async function LandingPage() {
                 label: m.name,
                 summary: m.body.split('.')[0] + '.',
                 tone: 'purple' as const,
+                spot: `${ISO}/${m.id}.webp`,
                 panel: (
                   <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
                     <div>
@@ -222,7 +223,7 @@ export default async function LandingPage() {
                         {m.cta}
                       </Link>
                     </div>
-                    <Image src={`${ISO}/${m.id}.webp`} alt="" width={960} height={640} sizes="(min-width: 1024px) 420px, 300px" className="h-auto w-[300px] select-none justify-self-center rounded-[var(--r-xl)] md:w-[360px] lg:w-[420px]" />
+                    <Image src={`${ISO}/${m.id}.webp`} alt="" width={960} height={640} sizes="(min-width: 1024px) 400px, 300px" className="h-auto w-[260px] select-none justify-self-center drop-shadow-[0_24px_32px_rgba(20,10,60,0.25)] md:w-[320px] lg:w-[400px]" />
                   </div>
                 ),
               }))}
@@ -283,7 +284,7 @@ function DoorCard({ href, title, body, cta, illo, tone }: { href: string; title:
       <span className="mt-auto inline-flex items-center gap-1.5 font-display text-[14px] font-[700] tracking-[0.02em]">
         {cta} <ArrowRight size={14} aria-hidden />
       </span>
-      <Image src={`${ISO}/${illo}.webp`} alt="" width={960} height={640} sizes="240px" className="absolute bottom-0 right-0 h-auto w-[200px] select-none mix-blend-multiply md:w-[240px]" />
+      <Image src={`${ISO}/${illo}.webp`} alt="" width={960} height={640} sizes="240px" className="absolute bottom-0 right-6 h-auto w-[180px] select-none md:bottom-8 md:right-8 md:w-[220px]" />
     </Link>
   )
 }

@@ -20,18 +20,18 @@ export function SiteFooter() {
               <LogoMark />
               <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">everyEn</span>
             </Link>
-            <p className="mt-3 max-w-[28ch] break-keep font-serif text-[18px] leading-[1.4] text-[var(--ju)]">
+            <p className="mt-3 max-w-[28ch] break-keep font-serif text-[18px] leading-[1.4] text-[var(--t2)]">
               내가 아는 비율로 읽기를 설계합니다.
             </p>
           </div>
           <nav aria-label="바닥글" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
-                <p className="font-display text-[13px] font-[700] tracking-[0.04em] text-[var(--ju)]">{col.title}</p>
+                <p className="font-display text-[13px] font-[700] tracking-[0.04em] text-[var(--t1)]">{col.title}</p>
                 <ul className="mt-2">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className={`inline-flex min-h-[44px] min-w-[44px] items-center rounded-[var(--r-sm)] break-keep font-body text-[14px] text-[var(--ju)] underline-offset-4 hover:underline ${FOCUS}`}>
+                      <Link href={l.href} className={`inline-flex min-h-[44px] min-w-[44px] items-center rounded-[var(--r-sm)] break-keep font-body text-[14px] text-[var(--t2)] hover:text-[var(--t1)] underline-offset-4 hover:underline ${FOCUS}`}>
                         {l.label}
                       </Link>
                     </li>
@@ -41,7 +41,7 @@ export function SiteFooter() {
             ))}
           </nav>
         </div>
-        <p className="mt-10 border-t border-[var(--bd)] pt-6 font-body text-[13px] text-[var(--ju)]">
+        <p className="mt-10 border-t border-[var(--bd)] pt-6 font-body text-[13px] text-[var(--t3)]">
           © {new Date().getFullYear()} everyEn — 영어 스크립트 기반 어휘 학습
         </p>
       </div>

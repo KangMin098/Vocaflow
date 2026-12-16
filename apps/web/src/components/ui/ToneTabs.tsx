@@ -20,7 +20,7 @@ export type ToneTab = {
   /** 탭 카드 안 한 줄 */
   summary: string
   tone: Deep
-  /** 탭 카드 구석 소품(`public/illustrations/tines/<spot>.webp`) */
+  /** 탭 카드 구석 소품 — 슬러그면 `public/illustrations/tines/<spot>.webp`, `/`로 시작하면 그 경로 그대로 */
   spot?: string
   /** 패널 — 서버에서 만든 노드를 그대로 받는다 */
   panel: React.ReactNode
@@ -73,7 +73,7 @@ export function ToneTabs({ items, label, quiet = false }: { items: ToneTab[]; la
               <span className={`font-serif text-[22px] leading-[1.15] ${on ? 'underline decoration-2 underline-offset-[6px]' : ''}`}>{t.label}</span>
               <span className="mt-2 max-w-[22ch] break-keep font-body text-[14px] leading-[1.45]">{t.summary}</span>
               {t.spot && (
-                <Image src={`/illustrations/tines/${t.spot}.webp`} alt="" width={1328} height={1328} className="pointer-events-none mt-auto w-[72px] self-end select-none" />
+                <Image src={t.spot.startsWith('/') ? t.spot : `/illustrations/tines/${t.spot}.webp`} alt="" width={1328} height={1328} className="pointer-events-none mt-auto h-auto w-[84px] self-end select-none" />
               )}
             </button>
           )
