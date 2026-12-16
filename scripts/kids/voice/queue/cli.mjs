@@ -6,7 +6,8 @@
 //   node scripts/kids/voice/queue/cli.mjs status                   오늘 한 줄 기록.
 //   VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs run  승인 항목만 그날 몫만 보낸다(한국 17시 뒤).
 //   node scripts/kids/voice/queue/cli.mjs publish [--set clear] [--book <id>]   통과 쪽 소리 올리기·꾸러미 낭독 칸 쓰기 계획(DRY-RUN).
-//     실제 쓰기는 --commit 과 VOICE_PUBLISH_APPROVED=1 둘 다 있어야 한다(publish.mjs).
+//     실제 쓰기는 --commit 과 VOICE_PUBLISH_APPROVED=1 둘 다 있어야 한다(publish.mjs). 연출표가 있는 책은 문장 클립·narration_v2·page_words 도.
+//   node scripts/kids/voice/queue/cli.mjs publish --index [--commit]   색인 voice-g1.json 의 sha256 맵 채우기(장부 통과 클립).
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -117,8 +118,18 @@ async function main() {
   }
   if (cmd === 'status') { console.log(dailyLine(q, quotaDay(new Date(), ctx.cfg.reset_hour_kst), ctx.cfg)); return }
   if (cmd === 'publish') {
-    const { publish } = await import('./publish.mjs')
-    await publish({ ledger: ctx.ledger, queue: q, cfg: ctx.cfg, set: val('set') ?? 'clear', bookIds: val('book') ? [val('book')] : null, commit: flag('commit') })
+    const { publish, indexSha256 } = await import('./publish.mjs')
+    if (flag('index')) {
+      // 색인 sha256 맵 채우기(파일만). 쓰기는 --commit + VOICE_PUBLISH_APPROVED=1, 기본은 개수만.
+      const { sha256, added } = indexSha256(ctx.index, ctx.ledger, q)
+      console.log(`색인 sha256 맵(${flag('commit') ? 'COMMIT' : 'DRY-RUN'}) — 모두 ${Object.keys(sha256).length} · 새로 ${added}`)
+      if (flag('commit')) {
+        if (process.env.VOICE_PUBLISH_APPROVED !== '1') throw new Error('색인 쓰기 잠김: --commit 에는 VOICE_PUBLISH_APPROVED=1 필요')
+        if (added > 0) writeJsonFile(INDEX_FILE, { ...readJsonFile(INDEX_FILE, {}), sha256 })
+      }
+      return
+    }
+    await publish({ ledger: ctx.ledger, queue: q, cfg: ctx.cfg, set: val('set') ?? 'clear', bookIds: val('book') ? [val('book')] : null, commit: flag('commit'), directions: ctx.directions })
     return
   }
   if (cmd === 'run') {

@@ -3,6 +3,9 @@
 // 쪽별 낭독 칸(주소·sha256·길이·문장 시각·모델·말투)을 쓴다. 기본은 DRY-RUN(계획·차이만 출력).
 // 실제 쓰기 = --commit + VOICE_PUBLISH_APPROVED=1. 꾸러미 갱신은 읽은 elements_sha256 조건(dev-release-server.ts 와 같은 방식) — 그 사이 바뀌면 0행 → 거부.
 // 실패 조각이 하나라도 섞인 쪽은 계획에서 빠진다(올리지 않는다). 키는 출력하지 않는다.
+// V2(계약 판 2 §10~§12): 연출표가 있으면 문장 클립(두 벌)도 내용 해시 주소 <책>/<벌>/<sha256>.wav 로 올리고
+// elements.narration_v2(연출표·문장별 url·sha256·길이·시작 시각)와 page_words(쪽 글)를 쓴다. 장부만 읽어 다시 돌려도 같은 결과.
+// 색인 voice-g1.json 의 sha256 맵(클립 id → 파일 sha256)은 indexSha256 으로 채운다(cli publish --index).
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -80,19 +83,115 @@ export function nextElements(elements, pages, origin) {
 }
 
 /** 책별 계획(순수). bundles = 책마다 고칠 수 있는 최신 꾸러미 행 {id,book_id,revision,status,elements,elements_sha256}. */
-export function planPublish(pages, bundles, origin) {
+export function planPublish(pages, bundles, origin, { v2 = new Map() } = {}) {
   const byBook = new Map()
   for (const p of pages) { if (!byBook.has(p.book_id)) byBook.set(p.book_id, []); byBook.get(p.book_id).push(p) }
+  for (const b of v2.keys()) if (!byBook.has(b)) byBook.set(b, [])
   const plans = []
   for (const [book_id, list] of byBook) {
+    const v = v2.get(book_id)
+    const clipUploads = v ? uniqueClipUploads(v.clips) : []
     const row = bundles.find((b) => b.book_id === book_id)
-    if (!row) { plans.push({ book_id, skip: 'no_editable_bundle', uploads: list }); continue }
-    if (bundleSha256(row.elements) !== row.elements_sha256) { plans.push({ book_id, skip: 'stored_sha_mismatch', uploads: list }); continue }
-    const elements = nextElements(row.elements, list, origin)
+    if (!row) { plans.push({ book_id, skip: 'no_editable_bundle', uploads: list, clipUploads }); continue }
+    if (bundleSha256(row.elements) !== row.elements_sha256) { plans.push({ book_id, skip: 'stored_sha_mismatch', uploads: list, clipUploads }); continue }
+    let elements = list.length ? nextElements(row.elements, list, origin) : { ...row.elements }
+    if (v) elements = nextElementsV2(elements, v.direction, v.clips, list, origin)
     const before = row.elements.narration ?? []
-    plans.push({ book_id, bundle_id: row.id, revision: row.revision, expected_sha: row.elements_sha256, uploads: list, elements, sha: bundleSha256(elements), diff: { before: before.length, after: elements.narration.length, pages: list.map((p) => p.page) }, unchanged: bundleSha256(elements) === row.elements_sha256 })
+    const v2Count = (e) => (e?.narration_v2?.sentences ?? []).reduce((n, x) => n + (x.story ? 1 : 0) + (x.clear ? 1 : 0), 0)
+    plans.push({ book_id, bundle_id: row.id, revision: row.revision, expected_sha: row.elements_sha256, uploads: list, clipUploads, elements, sha: bundleSha256(elements), diff: { before: before.length, after: (elements.narration ?? []).length, pages: list.map((p) => p.page), v2_before: v2Count(row.elements), v2_after: v2Count(elements) }, unchanged: bundleSha256(elements) === row.elements_sha256 })
   }
   return plans
+}
+
+// ---------- V2: 문장 클립 · narration_v2 · page_words · 색인 sha256 ----------
+
+const V2_SCHEMA = 'vocaflow/play-narration@2' // apps/web/src/lib/play-content/narration.ts NARRATION_SCHEMA
+const SETS = ['story', 'clear']
+/** 내용 해시 주소 — 같은 바이트는 같은 주소(되풀이 구절·재실행이 같은 파일을 가리킨다). */
+export const clipPath = (book_id, set, sha256) => `${book_id}/${set}/${sha256}.wav`
+
+/**
+ * 책 하나의 문장 클립 고르기(순수). 반환 { clips: Map<문장 id, { story?, clear? }>, skipped }.
+ * 들어가려면: 장부에 그 클립 id(또는 별칭)가 있고, 대기열 최신 시도가 그 장부 요청이며 통과, 파일 sha 가 장부와 같다.
+ * 되풀이 구절(refrain_of)은 첫 문장의 클립을 그대로 쓴다(없으면 자기 클립).
+ */
+export function selectSentenceClips(ledger, queue, direction, { fileSha = null, latest = latestBySegment(queue) } = {}) {
+  const byId = new Map()
+  for (const c of Object.values(ledger?.clips ?? {})) for (const id of [c.id, ...(c.aliases ?? [])]) if (!byId.has(id)) byId.set(id, c)
+  const clips = new Map(), skipped = []
+  const book = direction.book_id
+  const pick = (sid, set) => {
+    const id = `narr/${book}/${sid}-${set}`
+    const c = byId.get(id)
+    if (!c) return null
+    const l = latest.get(c.id)
+    if (l && (l.request !== c.request || !l.pass)) { skipped.push({ id, why: 'clip_failed' }); return null }
+    if (!/^[0-9a-f]{64}$/.test(c.sha256 ?? '') || !(c.seconds > 0)) { skipped.push({ id, why: 'clip_incomplete' }); return null }
+    if (fileSha) { const got = fileSha(c.out); if (got !== c.sha256) { skipped.push({ id, why: got ? 'file_sha_mismatch' : 'file_missing' }); return null } }
+    return { id, out: c.out, sha256: c.sha256, seconds: c.seconds, model: c.model ?? null, voice: c.voice ?? null, style: c.style ?? null, made: c.made ?? null, path: clipPath(book, set, c.sha256) }
+  }
+  for (const s of direction.sentences ?? []) {
+    const src = s.refrain_of ?? s.id
+    const got = {}
+    for (const set of SETS) { const c = pick(src, set) ?? (src !== s.id ? pick(s.id, set) : null); if (c) got[set] = c }
+    if (Object.keys(got).length) clips.set(s.id, got)
+  }
+  return { clips, skipped }
+}
+
+function uniqueClipUploads(clips) {
+  const seen = new Map()
+  for (const v of clips.values()) for (const set of SETS) if (v[set] && !seen.has(v[set].path)) seen.set(v[set].path, { ...v[set], set })
+  return [...seen.values()].sort((a, b) => a.path.localeCompare(b.path))
+}
+
+const asClip = (c, origin) => ({ url: publicUrl(origin, c.path), sha256: c.sha256, seconds: c.seconds, model: c.model, voice: c.voice, style: c.style, made_at: c.made })
+const pageWords = (text) => [...new Set(text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [])]
+
+/**
+ * 꾸러미 narration_v2 · page_words 새 값(순수). 이번에 없는 벌의 클립은 이전 값을 그대로 둔다(한 벌씩 올려도 다른 벌이 지워지지 않는다).
+ * start = 이번에 올리는 clear 쪽 이어 붙임 안의 시작 초(없으면 이전 값). page_words 는 쪽 글을 연출표 text 로 쓰고 낱말 목록은 이전 값을 지킨다.
+ */
+export function nextElementsV2(elements, direction, clips, pages = [], origin = '') {
+  const prev = new Map((elements?.narration_v2?.schema === V2_SCHEMA ? elements.narration_v2.sentences ?? [] : []).map((s) => [s.id, s]))
+  const starts = new Map()
+  for (const p of pages) if (p.set === 'clear') for (const x of p.sentence_starts ?? []) starts.set(x.sentence, x.start)
+  const { island: _island, bundle_revision: _rev, ...dir } = direction
+  const sentences = (direction.sentences ?? []).map((s) => {
+    const old = prev.get(s.id) ?? {}
+    const got = clips.get(s.id) ?? {}
+    const out = { id: s.id, page: s.page, text: s.text, speaker: s.speaker ?? 'narrator' }
+    for (const set of SETS) { const c = got[set] ? asClip(got[set], origin) : old[set]; if (c) out[set] = c }
+    const start = starts.has(s.id) ? starts.get(s.id) : old.start
+    if (typeof start === 'number') out.start = start
+    return out
+  })
+  const byPage = new Map()
+  for (const s of direction.sentences ?? []) byPage.set(s.page, [...(byPage.get(s.page) ?? []), s.text])
+  const oldPw = new Map((Array.isArray(elements?.page_words) ? elements.page_words : []).map((p) => [p.page, p]))
+  const pw = [...byPage].map(([page, texts]) => { const text = texts.join(' '); const o = oldPw.get(page); return { page, text, words: Array.isArray(o?.words) && o.words.length ? o.words : pageWords(text) } })
+  for (const [page, p] of oldPw) if (!byPage.has(page)) pw.push(p)
+  pw.sort((a, b) => a.page - b.page)
+  return { ...elements, narration_v2: { schema: V2_SCHEMA, direction: dir, sentences }, page_words: pw }
+}
+
+/**
+ * 색인 sha256 맵(순수, 계약 판 3 §7): 키 = 클립 id, 값 = 파일 바이트 sha256. 이미 있는 맵 + 색인 clips 의 sha256 + 장부의 통과 클립(별칭 포함).
+ * 대기열에서 실패·고침 중인 클립은 넣지 않는다. 반환 { sha256, added }.
+ */
+export function indexSha256(index, ledger, queue) {
+  const latest = latestBySegment(queue)
+  const map = { ...(index?.sha256 ?? {}) }
+  const before = Object.keys(map).length
+  for (const [id, c] of Object.entries(index?.clips ?? {})) if (/^[0-9a-f]{64}$/.test(c?.sha256 ?? '') && !map[id]) map[id] = c.sha256
+  for (const c of Object.values(ledger?.clips ?? {})) {
+    if (!/^[0-9a-f]{64}$/.test(c?.sha256 ?? '')) continue
+    const l = latest.get(c.id)
+    if (l && (l.request !== c.request || !l.pass)) continue
+    for (const id of [c.id, ...(c.aliases ?? [])]) map[id] = c.sha256
+  }
+  const sorted = Object.fromEntries(Object.keys(map).sort().map((k) => [k, map[k]]))
+  return { sha256: sorted, added: Object.keys(sorted).length - before }
 }
 
 const fileShaOf = (out) => { try { return crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'apps/web/public', out))).digest('hex') } catch { return null } }
@@ -113,24 +212,34 @@ async function loadBundles(db, bookIds) {
 }
 
 /** cli.mjs publish. deps 로 클라이언트·파일 해시·로그를 바꿔 끼운다(시험). */
-export async function publish({ ledger, queue, set = 'clear', bookIds = null, commit = false }, { env = process.env, log = console.log, connect = client, fileSha = fileShaOf, readFile = (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)) } = {}) {
+export async function publish({ ledger, queue, set = 'clear', bookIds = null, commit = false, directions = [] }, { env = process.env, log = console.log, connect = client, fileSha = fileShaOf, readFile = (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)) } = {}) {
   const { pages, skipped } = selectPages(ledger, queue, { set, bookIds, fileSha })
-  log(`올리기 계획(${commit ? 'COMMIT' : 'DRY-RUN'}) — 벌 ${set} · 올릴 쪽 ${pages.length} · 빠진 쪽 ${skipped.length}`)
+  const latest = latestBySegment(queue)
+  const v2 = new Map(), clipSkipped = []
+  for (const d of directions ?? []) {
+    if (bookIds && !bookIds.includes(d.book_id)) continue
+    const r = selectSentenceClips(ledger, queue, d, { fileSha, latest })
+    clipSkipped.push(...r.skipped)
+    if (r.clips.size) v2.set(d.book_id, { direction: d, clips: r.clips })
+  }
+  log(`올리기 계획(${commit ? 'COMMIT' : 'DRY-RUN'}) — 벌 ${set} · 올릴 쪽 ${pages.length} · 빠진 쪽 ${skipped.length} · 문장 클립 책 ${v2.size} · 빠진 클립 ${clipSkipped.length}`)
   for (const s of skipped.slice(0, 20)) log(`  빠짐 ${s.key}: ${s.why.join(', ')}`)
-  if (!pages.length) return { plans: [], skipped, written: 0 }
+  for (const s of clipSkipped.slice(0, 20)) log(`  빠진 클립 ${s.id}: ${s.why}`)
+  if (!pages.length && !v2.size) return { plans: [], skipped, written: 0 }
   if (commit && env.VOICE_PUBLISH_APPROVED !== '1') throw new Error('올리기 잠김: --commit 에는 VOICE_PUBLISH_APPROVED=1 필요')
   const { origin, db } = await connect()
-  const plans = planPublish(pages, await loadBundles(db, [...new Set(pages.map((p) => p.book_id))]), origin)
+  const plans = planPublish(pages, await loadBundles(db, [...new Set([...pages.map((p) => p.book_id), ...v2.keys()])]), origin, { v2 })
   for (const p of plans) {
     if (p.skip) { log(`  책 ${p.book_id}: 건너뜀 ${p.skip} (쪽 ${p.uploads.length})`); continue }
-    log(`  책 ${p.book_id} 꾸러미 ${p.bundle_id} r${p.revision}: 낭독 칸 ${p.diff.before} → ${p.diff.after} · 쪽 [${p.diff.pages.join(',')}] · sha ${p.expected_sha.slice(0, 12)} → ${p.sha.slice(0, 12)}${p.unchanged ? ' (변화 없음)' : ''}`)
+    log(`  책 ${p.book_id} 꾸러미 ${p.bundle_id} r${p.revision}: 낭독 칸 ${p.diff.before} → ${p.diff.after} · 쪽 [${p.diff.pages.join(',')}] · narration_v2 클립 ${p.diff.v2_before} → ${p.diff.v2_after} · sha ${p.expected_sha.slice(0, 12)} → ${p.sha.slice(0, 12)}${p.unchanged ? ' (변화 없음)' : ''}`)
     for (const u of p.uploads) log(`    올림 ${BUCKET}/${u.path} ← ${u.out} (${u.seconds}초 · 문장 ${u.sentence_starts.length})`)
+    if (p.clipUploads.length) log(`    문장 클립 올림 ${p.clipUploads.length}개(내용 해시 주소 ${BUCKET}/${p.book_id}/<벌>/<sha256>.wav)`)
   }
   if (!commit) return { plans, skipped, written: 0 }
   let written = 0
   for (const p of plans) {
     if (p.skip || p.unchanged) continue
-    for (const u of p.uploads) {
+    for (const u of [...p.uploads, ...p.clipUploads]) {
       const bytes = readFile(u.out)
       if (crypto.createHash('sha256').update(bytes).digest('hex') !== u.sha256) throw new Error(`파일 sha 가 장부와 다르다: ${u.out}`)
       const { error } = await db.storage.from(BUCKET).upload(u.path, bytes, { contentType: 'audio/wav', upsert: false, cacheControl: '31536000' })
