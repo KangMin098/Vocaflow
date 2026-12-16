@@ -16,6 +16,7 @@ export const FALLBACK = Object.freeze({
   request_max_seconds: 360, // 요청 하나 6분 이하
   silence_seconds: 0.6, // 이보다 긴 무음에서 자른다
   words_per_request: 25, // 낱말 클립 한 요청에
+  word_daily_max: null, // 낱말 요청 하루 상한(생산 몫 안). null = 상한 없음 — quota-defaults/cast 에서 준다
   words_per_request_fix: 10, // 끝 올라간 낱말 고침은 10개로 줄인다(§4)
   guide_lines_per_request: 20, // 이끎 영어 문장 한 요청에
   transcribe_batch: 10, // 받아 적기 한 번에 조각 수
@@ -72,6 +73,7 @@ export function mergeConfig(cast, defaults) {
   const cfg = { ...FALLBACK, budget: { ...FALLBACK.budget }, ...fromDefaults, ...fromCast }
   if (cast?.model && !fromCast.model && !fromDefaults.model) cfg.model = cast.model
   const b = cfg.budget
+  if (cfg.word_daily_max != null && !(Number.isInteger(cfg.word_daily_max) && cfg.word_daily_max >= 0 && cfg.word_daily_max <= b.production)) throw new Error(`낱말 하루 상한 ${cfg.word_daily_max} 은 0~생산 몫 ${b.production} 정수여야 한다`)
   if (b.production + b.fix + b.test > cfg.daily_limit) throw new Error(`하루 몫 합(${b.production + b.fix + b.test})이 하루 한도 ${cfg.daily_limit} 를 넘는다`)
   cfg.sources = { cast_quota: Object.keys(fromCast), quota_defaults: Object.keys(fromDefaults) }
   return cfg

@@ -68,10 +68,10 @@ export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log
   if (day(q, qd).listen_stopped) { log(`받아 적기 429 로 ${qd} 멈춘 날 — 검증할 수 없어 보내지 않는다`); todo.length = 0 }
   let first = true
   for (const item of todo) {
-    if (!canSend(q, qd, item.lane, cfg)) continue
+    if (!canSend(q, qd, item.lane, cfg, item.group)) continue
     if (!first) await sleep(cfg.spacing_ms)
     first = false
-    recordCall(q, qd, item.lane, cfg) // 실제 호출 직전에 한 번 — 요청 수 = 실제 호출 수
+    recordCall(q, qd, item.lane, cfg, item.group) // 실제 호출 직전에 한 번 — 요청 수 = 실제 호출 수
     item.state = 'sent'
     item.history.push({ at: now().toISOString(), event: 'sent', day: qd })
     let res

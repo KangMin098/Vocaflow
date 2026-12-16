@@ -1077,16 +1077,16 @@
     {
      "id": "p12s1",
      "page": 12,
-     "text": "And Akku drew her teacher… \"This is my teacher, Amala Miss,\" said Akku.\"",
-     "say_text": "And Akku drew her teacher… \"This is my teacher, Amala Miss,\" said Akku.\"",
+     "text": "And Akku drew her teacher… \"This is my teacher, Amala Miss,\" said Akku.",
+     "say_text": "And Akku drew her teacher… \"This is my teacher, Amala Miss,\" said Akku.",
      "kind": "statement",
      "speaker": "narrator"
     },
     {
      "id": "p12s2",
      "page": 12,
-     "text": "She helped me up when I fell down.",
-     "say_text": "She helped me up when I fell down.",
+     "text": "\"She helped me up when I fell down.",
+     "say_text": "\"She helped me up when I fell down.",
      "kind": "statement",
      "speaker": "narrator"
     },

@@ -8,6 +8,7 @@
  "silence_split_fallback_sec": [0.5, 0.8],
  "on_segment_count_mismatch": "transcription_realign_then_fix_batch",
  "words_per_request": 25,
+ "word_daily_max": 6,
  "word_end_rise_semitones_fix": 1,
  "listen_batch": 10,
  "per_part_style_in_one_request": true,
@@ -18,6 +19,7 @@
   "request_minutes_max": "9분을 요청한 글이 5.9분으로 왔고 흔들림은 작았으나(높이 +0.6반음·크기 +3dB), 문장 49개 이상 한 글에서는 긴 쉼이 0.2~0.6초로 줄어 무음 자르기가 30/49·70/93·107/128만 맞았다. 짧은 쪽(문장 10)은 쉼 0.82초 이상으로 10/10.",
   "sentences_per_request_max": "10에서 완벽, 49에서 실패 — 사이 값은 재지 않았다. 20은 첫 생산 날 재는 출발값.",
   "words_per_request": "25/25 잘림 없음·받아 적기 25/25. 끝 기울기 잰 15개 중 올라감(>1반음) 2 → 그 낱말만 고침 묶음.",
+  "word_daily_max": "낱말 요청은 생산 몫(70) 안에서 하루 6요청까지(2026-12-16 18요청을 사흘로 나눈 값을 설정으로). 하루 합 100·고침 20 은 그대로.",
   "listen_batch": "번호 묶음 10개 — 짧은 조각(c1·c3·c5)에서 번호별 전부 일치."
  }
 }
