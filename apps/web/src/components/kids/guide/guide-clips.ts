@@ -4,7 +4,7 @@ import type { GuideBook } from './guide-types'
 
 export function guideBookClips(book: GuideBook): string[] {
   const m = book.guide?.moments
-  const srcs = [...book.pages.map(p => p.audio), ...book.meet.map(w => w.sound), ...(m ? [m.open, m.point, m.link].map(x => x?.clip) : [])]
+  const srcs = [...book.pages.map(p => p.audio), ...book.pages.flatMap(p => (p.voice ?? []).flatMap(s => [s.story?.url, s.clear?.url])), ...book.meet.map(w => w.sound), ...(m ? [m.open, m.point, m.link].map(x => x?.clip) : [])]
   return [...new Set(srcs.filter((s): s is string => typeof s === 'string' && s.length > 0))]
 }
 

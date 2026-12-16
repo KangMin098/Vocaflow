@@ -5,7 +5,8 @@
 
 export type ClipCheck = { state: 'ok'; url: string } | { state: 'unchecked'; url: string } | { state: 'bad'; reason: 'mismatch' | 'fetch' }
 
-interface HashIndex { sha256?: Record<string, string>; clips?: Record<string, { sha256?: string }> }
+/** urls: 주소 → sha256(두 벌 낭독처럼 voice-g1 밖 주소의 기대값을 꾸러미가 함께 줄 때) */
+interface HashIndex { sha256?: Record<string, string>; clips?: Record<string, { sha256?: string }>; urls?: Record<string, string> }
 
 const VOICE_PREFIX = '/kids/media/voice-g1/'
 
@@ -23,9 +24,8 @@ export function clipKindOf(src: string): 'guide' | 'word' | 'narration' | 'other
   return head === 'guide' || head === 'word' || head === 'narration' ? head : 'other'
 }
 
-export function expectedClipHash(id: string | null, index: HashIndex): string | null {
-  if (!id) return null
-  const value = index.sha256?.[id] ?? index.clips?.[id]?.sha256
+export function expectedClipHash(id: string | null, index: HashIndex, src?: string): string | null {
+  const value = (src ? index.urls?.[src] : undefined) ?? (id ? index.sha256?.[id] ?? index.clips?.[id]?.sha256 : undefined)
   return typeof value === 'string' && /^[0-9a-f]{64}$/i.test(value) ? value.toLowerCase() : null
 }
 
@@ -43,7 +43,7 @@ export interface ClipVerifyDeps {
 
 /** 한 클립을 받아 대조한다. 기대값이 없으면 받은 그대로 'unchecked'. */
 export async function verifyClip(src: string, index: HashIndex, deps: ClipVerifyDeps): Promise<ClipCheck> {
-  const expected = expectedClipHash(clipIdOf(src), index)
+  const expected = expectedClipHash(clipIdOf(src), index, src)
   let bytes: ArrayBuffer
   try {
     const res = await deps.fetch(src)

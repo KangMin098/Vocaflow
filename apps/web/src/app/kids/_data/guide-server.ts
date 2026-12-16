@@ -11,10 +11,15 @@ import { readPremeet } from '@/lib/play-factory/story-words'
 import { planStoryMeet, STORY_MEET, type StoryMeetWord } from '@/lib/play-content/story-meet'
 import { bookCoverage } from '@/lib/play-content/book-reads'
 import { wordClipSrc } from '@/lib/play-content/voice'
+import { readNarrationV2 } from '@/lib/play-content/narration'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { bundleRelease, currentReleaseEnv, isReadableRelease } from '@/lib/play-factory/dev-release'
 
-export interface GuideBookPage { image: string; imageAlt: string; text: string; audio: string | null }
+/** 두 벌 낭독의 한 클립(계약 판 2 §10) — 주소·해시·길이만 아이 쪽으로 */
+export interface GuideVoiceClip { url: string; sha256: string; seconds: number }
+/** 한 쪽의 한 문장: 처음 듣기 = story(없으면 clear), 눌러 다시 듣기·따라 읽기·받아쓰기 = clear 만 */
+export interface GuideVoiceSentence { text: string; story: GuideVoiceClip | null; clear: GuideVoiceClip | null }
+export interface GuideBookPage { image: string; imageAlt: string; text: string; audio: string | null; voice?: GuideVoiceSentence[] }
 export interface GuideBook {
   id: string
   title: string
@@ -23,6 +28,10 @@ export interface GuideBook {
   pages: GuideBookPage[]
   /** 낭독이 한 쪽이라도 없으면 참 — 듣기·따라 읽기 방식은 막는다(기기 음성으로 대신 읽지 않는다) */
   narrationMissing: boolean
+  /** 두 벌 낭독(narration_v2)이 실린 책 */
+  twoVoice?: boolean
+  /** 두 벌 낭독에서 clear 가 없는 문장이 하나라도 있으면 참 — 섬 1~2 아이에게 「듣기」로 열지 않는다(계약 §12) */
+  clearMissing?: boolean
   /** 개발 발행으로만 읽힌 책 */
   devOnly: boolean
   guide: GuideView | null
@@ -67,9 +76,21 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
   const narration = new Map((row.elements.narration ?? []).map(item => [item.page, item.audio]))
   const words = new Map((row.elements.page_words ?? []).map(item => [item.page, item.text]))
   // 쪽 글: 꾸러미의 쪽 글이 있으면 그것, 없으면 원작 쪽 글(StoryWeaver 삽화 alt = 그 쪽 본문).
-  const pages = ills.map((ill, i) => ({ image: ill.url!, imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text: words.get(i + 1) ?? ill.alt?.trim() ?? '', audio: narration.get(i + 1) ?? null }))
+  // 두 벌 낭독: 쪽마다 문장 목록. 해시·길이가 없는 클립은 readNarrationV2 가 버린다.
+  const v2 = readNarrationV2(row.elements)
+  const clip = (c: { url: string; sha256: string; seconds: number } | undefined): GuideVoiceClip | null => c && /^https?:\/\//.test(c.url) ? { url: c.url, sha256: c.sha256.toLowerCase(), seconds: c.seconds } : null
+  const voiceOf = (page: number): GuideVoiceSentence[] | undefined => {
+    const list = v2?.sentences.filter(s => s.page === page).map(s => ({ text: s.text, story: clip(s.story), clear: clip(s.clear) }))
+    return list && list.length ? list : undefined
+  }
+  const pages = ills.map((ill, i) => {
+    const voice = voiceOf(i + 1)
+    return { image: ill.url!, imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text: words.get(i + 1) ?? ill.alt?.trim() ?? '', audio: narration.get(i + 1) ?? null, ...(voice ? { voice } : {}) }
+  })
+  const voiced = (page: GuideBookPage) => !!page.audio || (!!page.voice && page.voice.every(s => s.story || s.clear))
+  const twoVoice = pages.some(page => page.voice)
   const guide = row.elements.guide ? toGuideView(row.book_id, row.revision, row.elements.guide, pages.length) : null
-  return { id: row.book_id, title: book.title, revision: row.revision, level, pages, narrationMissing: pages.some(page => !page.audio), devOnly, guide, meet: premeetWords(row.elements, pages, guide?.island ?? 3), names: readPremeet(row.elements).names.slice(0, 6) }
+  return { id: row.book_id, title: book.title, revision: row.revision, level, pages, narrationMissing: !pages.every(voiced), ...(twoVoice ? { twoVoice, clearMissing: pages.some(page => !page.voice || page.voice.some(s => !s.clear)) } : {}), devOnly, guide, meet: premeetWords(row.elements, pages, guide?.island ?? 3), names: readPremeet(row.elements).names.slice(0, 6) }
 }
 
 /**

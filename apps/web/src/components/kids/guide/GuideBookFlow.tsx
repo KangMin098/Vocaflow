@@ -66,7 +66,12 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
   // B5 해시 대조: 책을 열 때 이끎·낱말·낭독 클립을 미리 받아 대조한다. 어긋나거나 못 받은 클립은 틀지 않는다(기기 음성 없음).
   // 해시가 있는 클립은 대조가 끝나야 튼다(덜 받았으면 기다림). 튼 주소는 원래 주소 그대로 — 읽기 불빛이 주소로 쪽을 맞춘다.
   const checks = useRef(new Map<string, ClipCheck>())
-  const hashIndex = useMemo(() => voiceHashIndex(), [])
+  // 두 벌 낭독 클립은 꾸러미가 준 sha256 으로 대조한다(계약 §12 — 어긋나면 그 클립은 없는 것)
+  const hashIndex = useMemo(() => {
+    const urls: Record<string, string> = {}
+    for (const page of book.pages) for (const s of page.voice ?? []) for (const c of [s.story, s.clear]) if (c) urls[c.url] = c.sha256
+    return { ...voiceHashIndex(), urls }
+  }, [book.pages])
   const verifyDeps = useMemo<ClipVerifyDeps>(() => ({ fetch: src => fetch(src), toUrl: () => '', report: (src, reason) => { console.warn('[play-clip]', reason, clipIdOf(src) ?? src); track({ name: 'play_clip_check', props: { result: reason, kind: clipKindOf(src) } }) } }), [])
   useEffect(() => {
     const srcs = guideBookClips(book)
@@ -80,7 +85,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
     if (!src) return
     const known = checks.current.get(src)
     if (known) { if (known.state !== 'bad') void rawPlay(src, options); return }
-    if (!expectedClipHash(clipIdOf(src), hashIndex)) { void rawPlay(src, options); return }
+    if (!expectedClipHash(clipIdOf(src), hashIndex, src)) { void rawPlay(src, options); return }
     void verifyClip(src, hashIndex, verifyDeps).then(result => { checks.current.set(src, result); if (result.state !== 'bad') void rawPlay(src, options) })
   }
   const leadDefault = useMemo(() => readLeadDefault(childId), [childId])
@@ -95,7 +100,9 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
   const checkedRef = useRef('')
   const [dictating, setDictating] = useState(false)
   // 받아쓰기 쪽: 낭독 있는 짧은 한 문장 쪽(없으면 권하지 않는다)
-  const dictationAt = useMemo(() => dictationPage(book.pages), [book.pages])
+  // 받아쓰기는 또렷한 낭독(clear)만 — 두 벌이 있는 쪽은 한 문장 clear 가 있을 때만 소리, story 로 대신하지 않는다(계약 §10)
+  const dictationPages = useMemo(() => book.pages.map(p => ({ text: p.text, audio: p.voice ? (p.voice.length === 1 ? p.voice[0].clear?.url ?? null : null) : p.audio })), [book.pages])
+  const dictationAt = useMemo(() => dictationPage(dictationPages), [dictationPages])
   const acted = useRef(false)
   // 순간 기록은 읽고-고쳐-쓰기라 한 줄로 세운다(겹치면 앞선 기록이 지워진다)
   const queue = useRef<Promise<unknown>>(Promise.resolve())
@@ -143,7 +150,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
       }} onDone={() => { if (checkedRef.current) setChecked(checkedRef.current); else go('check') /* 연결 없음: 판정은 나중에 — 나란히 보기를 건너뛴다 */ }} />}
     {step === 'check' && checked && <GuideCompare estimate={estimate} checked={checked.trim()} kind={guide.kind} island={guide.island} play={play} onSay={result => save({ sayOne: result })} onDone={() => go('check')} />}
     {step === 'end' && !dictating && <div className="play-guide-end" role="status"><p lang="en">The End</p><button type="button" className="kids-button" aria-label="다음" onClick={() => { save({ ended: true }); if (dictationAt >= 0 && actions.dictation) setDictating(true); else go('end') }}>{koreanChildText(guide.island) ? '다음' : <ArrowRight size={36} aria-hidden />}</button></div>}
-    {step === 'end' && dictating && <GuideDictation korean={koreanChildText(guide.island)} pages={book.pages} page={dictationAt} seed={book.id} play={play}
+    {step === 'end' && dictating && <GuideDictation korean={koreanChildText(guide.island)} pages={dictationPages} page={dictationAt} seed={book.id} play={play}
       onAnswer={(kind, response, replays) => { const at = readAt.current; return inLine(() => actions.dictation!(book.id, at, kind, response, replays)).catch(() => { keep({ kind: 'dictation', bookId: book.id, readAt: at, dictation: kind, response, replays }); return null }) }} onDone={() => go('end')} />}
     {step === 'link' && <GuideLinkCard guide={guide} lead={lead} play={play} onClose={() => go('link')} />}
     {lead === 'adult' && moment && <AdultBand moment={moment} play={play} onHandToPip={handToPip} korean={korean} />}
