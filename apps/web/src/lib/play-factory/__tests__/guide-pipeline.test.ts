@@ -25,7 +25,7 @@ const guide = (o: Partial<PlayGuidePack> = {}): PlayGuidePack => ({
 const q = { promptAudio: 'q.mp3', choices: [{ image: 'a', imageAlt: 'a' }, { image: 'b', imageAlt: 'b' }], answer: 'a' }
 const bundle = (g: PlayGuidePack | undefined = guide(), o: Partial<GuidePipelineBundle> = {}): GuidePipelineBundle => ({
   status: 'approved', revision: 1,
-  elements: { words: ['cat', 'dog', 'sun'], narration: [{ page: 0, audio: 'n.mp3' }], page_words: [{ page: 0, text: 'x', words: ['cat'] }], motto_questions: [q, q, q], guide: g } as GuidePipelineBundle['elements'],
+  elements: { words: ['cat', 'dog', 'sun'], narration: [{ page: 1, audio: 'n.mp3' }], page_words: [{ page: 1, text: 'x', words: ['cat'] }], motto_questions: [q, q, q], guide: g } as GuidePipelineBundle['elements'],
   ...o,
 })
 

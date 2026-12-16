@@ -71,8 +71,8 @@ export function guidePipelineStage(book: GuidePipelineBook, bundle: GuidePipelin
   const rd = guideReadiness(guide, { pageCount: book.pageCount, bookWords: book.bookWords, storyWords: book.storyWords })
   const loopFirst = (m: string) => (m.startsWith('loop') || m.startsWith('page_notes') ? 0 : 1)
   // 주석 확정은 사람 단계 — 초안이 아니라 검수(7)에 둔다. AI 확정만 있으면 그렇다고 밝힌다.
-  const notesHuman = rd.missing.filter((m) => m === 'page_notes.unconfirmed' || m === 'page_notes.ai_confirmed_only')
-  const draftMissing = rd.missing.filter((m) => !isVoice(m) && !notesHuman.includes(m)).sort((a, b) => loopFirst(a) - loopFirst(b))
+  const notesHuman = rd.missing.filter((m): m is 'page_notes.unconfirmed' | 'page_notes.ai_confirmed_only' => m === 'page_notes.unconfirmed' || m === 'page_notes.ai_confirmed_only')
+  const draftMissing = rd.missing.filter((m) => !isVoice(m) && !(notesHuman as string[]).includes(m)).sort((a, b) => loopFirst(a) - loopFirst(b))
   if (draftMissing.length) return { stage: 6, why: `초안 부족: ${draftMissing.slice(0, 3).join(', ')}${draftMissing.length > 3 ? ' 외' : ''}` }
   if (notesHuman.length) return { stage: 7, why: notesHuman.includes('page_notes.ai_confirmed_only') ? '사람 쪽 주석 확정 대기 — AI 확정만 있음' : '사람 쪽 주석 확정 대기' }
   const gate = guidePublishGate({ guide, revision: bundle.revision, pageCount: book.pageCount, bookWords: book.bookWords, storyWords: book.storyWords, rightsOk: true, usageOk: true, wordsOk: true })

@@ -4,8 +4,8 @@ import { COVERAGE, MIN_INVENTORY, MOTTO_SKILLS, STAIR_CAN_DO, STAIRS, countsAsIn
 
 const q = { promptAudio: '/a.mp3', choices: [{ image: '/x.webp', imageAlt: 'x' }, { image: '/y.webp', imageAlt: 'y' }], answer: '/x.webp' }
 const full: BookMaterials = {
-  narration: [{ page: 0, audio: '/n.mp3' }],
-  page_words: [{ page: 0, text: 'A cat.', words: ['a', 'cat'] }],
+  narration: [{ page: 1, audio: '/n.mp3' }],
+  page_words: [{ page: 1, text: 'A cat.', words: ['a', 'cat'] }],
   questions: [q, q, q],
   retell: [1, 2, 3].map(n => ({ image: `/r${n}.webp`, imageAlt: 'r', keywords: ['cat'] })),
   patterns: [{ frame: 'I like ___.', slot: ['cats'] }],

@@ -13,7 +13,9 @@ function fakeClient(result: { data: unknown; error: { message: string } | null }
   return { from: () => q } as unknown as SupabaseClient
 }
 
-afterEach(() => vi.restoreAllMocks())
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 describe('loadStoryWords', () => {
   it('통과한 낱말(굴절 원형)을 돌려준다', async () => {
