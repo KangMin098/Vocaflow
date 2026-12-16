@@ -27,3 +27,9 @@
 - 책 내용과 사실을 지어내지 않는다.
 
 다 쓰면 `node -e "JSON.parse(require('fs').readFileSync('<out 경로>','utf8'))"` 로 JSON 이 맞는지 확인한다.
+
+추가 규칙(묶음 2~ 경험):
+- `questions` 는 **정확히 2~3개**(4개 이상 금지).
+- `talk_card.answer_en` 은 그 책 `playWordsInBook` + i, a, an, the, is, are, it, can, see, like, to, and, in, on 만. "my" 금지.
+- 글이 빈 쪽 삽화는 질문 선택지로 쓰지 않는다.
+- premeetCandidates 가 비면 `taught: []`.

@@ -2,153 +2,598 @@
  "items": [
   {
    "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
-   "opening": { "illustration": 0, "word": "eat" },
-   "words": ["eat", "colour", "green", "pink", "red"],
-   "questions": [
-    { "prompt_ko": "분홍색 수박이 나오는 장면은 어디일까요?", "choices": [1, 4], "answer": 1 },
-    { "prompt_ko": "씨가 하나뿐인 큰 과일이 나오는 장면을 찾아요.", "choices": [5, 2, 7], "answer": 0 },
-    { "prompt_ko": "코코넛을 이야기하는 장면은 어디일까요?", "choices": [2, 3], "answer": 0 }
+   "opening": {
+    "illustration": 0,
+    "word": "eat"
+   },
+   "words": [
+    "eat",
+    "colour",
+    "green",
+    "pink",
+    "red"
    ],
-   "try": { "kind": "hidden_picture", "note_ko": "그림 속에서 초록, 분홍, 노랑 과일을 하나씩 찾아봐요." },
+   "questions": [
+    {
+     "prompt_ko": "분홍색 수박이 나오는 장면은 어디일까요?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "씨가 하나뿐인 큰 과일이 나오는 장면을 찾아요.",
+     "choices": [
+      5,
+      2,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "코코넛을 이야기하는 장면은 어디일까요?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 초록, 분홍, 노랑 과일을 하나씩 찾아봐요."
+   },
    "home_mission_ko": "오늘 먹는 과일은 무슨 색인지 말해 봐요.",
-   "talk_card": { "question_ko": "어떤 색 과일을 좋아하나요?", "answer_en": "I like to eat pink." },
-   "taught": ["apple", "coconut", "colour", "eat", "fruit", "watermelon", "seed", "favourite"],
+   "talk_card": {
+    "question_ko": "어떤 색 과일을 좋아하나요?",
+    "answer_en": "I like to eat pink."
+   },
+   "taught": [
+    "apple",
+    "coconut",
+    "colour",
+    "eat",
+    "fruit",
+    "watermelon",
+    "seed",
+    "favourite"
+   ],
    "names": []
   },
   {
    "bookId": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
-   "opening": { "illustration": 6, "word": "horse" },
-   "words": ["horse", "city", "street", "friend", "walk"],
-   "questions": [
-    { "prompt_ko": "말이 마차를 끄는 장면은 어디일까요?", "choices": [6, 5], "answer": 0 },
-    { "prompt_ko": "카말이 친구를 사람들 사이에서 발견하는 장면을 찾아요.", "choices": [8, 4, 1], "answer": 0 },
-    { "prompt_ko": "오토바이가 빠르게 지나가는 장면은 어디일까요?", "choices": [5, 6], "answer": 0 },
-    { "prompt_ko": "도시가 붐비고 시끄럽다고 말하는 장면을 찾아요.", "choices": [1, 3], "answer": 0 }
+   "opening": {
+    "illustration": 6,
+    "word": "horse"
+   },
+   "words": [
+    "horse",
+    "city",
+    "street",
+    "friend",
+    "walk"
    ],
-   "try": { "kind": "order", "note_ko": "카말이 집으로 걸어가는 길의 장면을 순서대로 놓아 봐요." },
+   "questions": [
+    {
+     "prompt_ko": "말이 마차를 끄는 장면은 어디일까요?",
+     "choices": [
+      6,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "카말이 친구를 사람들 사이에서 발견하는 장면을 찾아요.",
+     "choices": [
+      8,
+      4,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "오토바이가 빠르게 지나가는 장면은 어디일까요?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "카말이 집으로 걸어가는 길의 장면을 순서대로 놓아 봐요."
+   },
    "home_mission_ko": "길에서 본 것을 하나 말해 봐요.",
-   "talk_card": { "question_ko": "길에서 무엇을 봤나요?", "answer_en": "I see a horse." },
-   "taught": ["city", "street", "friend", "noisy", "together", "hello", "crowd", "home"],
-   "names": ["Kamal", "Gagan"]
+   "talk_card": {
+    "question_ko": "길에서 무엇을 봤나요?",
+    "answer_en": "I see a horse."
+   },
+   "taught": [
+    "city",
+    "street",
+    "friend",
+    "noisy",
+    "together",
+    "hello",
+    "crowd",
+    "home"
+   ],
+   "names": [
+    "Kamal",
+    "Gagan"
+   ]
   },
   {
    "bookId": "68ddeac1-3709-48f6-a962-cb94a571cf64",
-   "opening": { "illustration": 0, "word": "driving" },
-   "words": ["driving", "dancing", "running"],
-   "questions": [
-    { "prompt_ko": "춤추는 장면은 어디일까요?", "choices": [9, 0], "answer": 0 },
-    { "prompt_ko": "운전하는 장면을 찾아요.", "choices": [0, 3], "answer": 0 },
-    { "prompt_ko": "달리고 쫓는 장면은 어디일까요?", "choices": [3, 2, 6], "answer": 0 }
+   "opening": {
+    "illustration": 0,
+    "word": "driving"
+   },
+   "words": [
+    "driving",
+    "dancing",
+    "running"
    ],
-   "try": { "kind": "repeat", "note_ko": "그림을 보며 낱말을 따라 말하고 몸으로 흉내 내 봐요." },
+   "questions": [
+    {
+     "prompt_ko": "춤추는 장면은 어디일까요?",
+     "choices": [
+      9,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "운전하는 장면을 찾아요.",
+     "choices": [
+      0,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "달리고 쫓는 장면은 어디일까요?",
+     "choices": [
+      3,
+      2,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "그림을 보며 낱말을 따라 말하고 몸으로 흉내 내 봐요."
+   },
    "home_mission_ko": "오늘 몸으로 하는 동작을 하나 흉내 내 봐요.",
-   "talk_card": { "question_ko": "어떤 동작을 좋아하나요?", "answer_en": "I like dancing." },
+   "talk_card": {
+    "question_ko": "어떤 동작을 좋아하나요?",
+    "answer_en": "I like dancing."
+   },
    "taught": [],
    "names": []
   },
   {
    "bookId": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
-   "opening": { "illustration": 1, "word": "swim" },
-   "words": ["swim", "eat", "food", "walk", "sit", "tree"],
-   "questions": [
-    { "prompt_ko": "수영하지 못한다고 나오는 장면은 어디일까요?", "choices": [0, 1], "answer": 1 },
-    { "prompt_ko": "나뭇가지에 앉을 수 있는 장면을 찾아요.", "choices": [6, 4, 2], "answer": 0 },
-    { "prompt_ko": "먹이를 먹을 수 있다는 장면은 어디일까요?", "choices": [2, 3], "answer": 0 }
+   "opening": {
+    "illustration": 1,
+    "word": "swim"
+   },
+   "words": [
+    "swim",
+    "eat",
+    "food",
+    "walk",
+    "sit",
+    "tree"
    ],
-   "try": { "kind": "repeat", "note_ko": "할 수 있는 것과 못 하는 것을 번갈아 따라 말해 봐요." },
+   "questions": [
+    {
+     "prompt_ko": "수영하지 못한다고 나오는 장면은 어디일까요?",
+     "choices": [
+      0,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "나뭇가지에 앉을 수 있는 장면을 찾아요.",
+     "choices": [
+      6,
+      4,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "먹이를 먹을 수 있다는 장면은 어디일까요?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "할 수 있는 것과 못 하는 것을 번갈아 따라 말해 봐요."
+   },
    "home_mission_ko": "내가 할 수 있는 것을 한 가지 말해 봐요.",
-   "talk_card": { "question_ko": "내가 할 수 있는 것은 무엇일까요?", "answer_en": "I can walk." },
-   "taught": ["fly", "swim", "eat", "food", "sit", "tree", "crawl", "branch"],
+   "talk_card": {
+    "question_ko": "내가 할 수 있는 것은 무엇일까요?",
+    "answer_en": "I can walk."
+   },
+   "taught": [
+    "fly",
+    "swim",
+    "eat",
+    "food",
+    "sit",
+    "tree",
+    "crawl",
+    "branch"
+   ],
    "names": []
   },
   {
    "bookId": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
-   "opening": { "illustration": 0, "word": "baby" },
-   "words": ["baby", "dog", "phone", "train", "sister", "brother"],
-   "questions": [
-    { "prompt_ko": "전화기가 울리는 장면은 어디일까요?", "choices": [4, 3], "answer": 0 },
-    { "prompt_ko": "강아지에게 조용히 하라고 하는 장면을 찾아요.", "choices": [3, 7], "answer": 0 },
-    { "prompt_ko": "기차가 나오는 장면은 어디일까요?", "choices": [7, 6, 2], "answer": 0 }
+   "opening": {
+    "illustration": 0,
+    "word": "baby"
+   },
+   "words": [
+    "baby",
+    "dog",
+    "phone",
+    "train",
+    "sister",
+    "brother"
    ],
-   "try": { "kind": "hidden_picture", "note_ko": "소리 나는 것들을 그림 속에서 찾아 아기에게 조용히 시켜요." },
+   "questions": [
+    {
+     "prompt_ko": "전화기가 울리는 장면은 어디일까요?",
+     "choices": [
+      4,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "강아지에게 조용히 하라고 하는 장면을 찾아요.",
+     "choices": [
+      3,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "기차가 나오는 장면은 어디일까요?",
+     "choices": [
+      7,
+      6,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "소리 나는 것들을 그림 속에서 찾아 아기에게 조용히 시켜요."
+   },
    "home_mission_ko": "집에서 들리는 소리를 하나 찾아 말해 봐요.",
-   "talk_card": { "question_ko": "마지막에 아기는 어떤가요?", "answer_en": "The baby is noisy." },
-   "taught": ["baby", "brother", "sister", "noisy", "phone", "train", "radio", "truck"],
+   "talk_card": {
+    "question_ko": "마지막에 아기는 어떤가요?",
+    "answer_en": "The baby is noisy."
+   },
+   "taught": [
+    "baby",
+    "brother",
+    "sister",
+    "noisy",
+    "phone",
+    "train",
+    "radio",
+    "truck"
+   ],
    "names": []
   },
   {
    "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
-   "opening": { "illustration": 6, "word": "listening" },
-   "words": ["listening", "she", "he", "am"],
-   "questions": [
-    { "prompt_ko": "듣고 있는 장면은 어디일까요?", "choices": [6, 0], "answer": 0 },
-    { "prompt_ko": "남자가 전화를 거는 장면을 찾아요.", "choices": [4, 1], "answer": 0 },
-    { "prompt_ko": "내가 노래하는 장면은 어디일까요?", "choices": [0, 5, 3], "answer": 0 }
+   "opening": {
+    "illustration": 6,
+    "word": "listening"
+   },
+   "words": [
+    "listening",
+    "she",
+    "he",
+    "am"
    ],
-   "try": { "kind": "repeat", "note_ko": "그림을 보고 같은 동작을 하며 문장을 따라 말해 봐요." },
+   "questions": [
+    {
+     "prompt_ko": "듣고 있는 장면은 어디일까요?",
+     "choices": [
+      6,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "남자가 전화를 거는 장면을 찾아요.",
+     "choices": [
+      4,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "내가 노래하는 장면은 어디일까요?",
+     "choices": [
+      0,
+      5,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "그림을 보고 같은 동작을 하며 문장을 따라 말해 봐요."
+   },
    "home_mission_ko": "지금 하고 있는 동작을 한 가지 말해 봐요.",
-   "talk_card": { "question_ko": "지금 무엇을 하고 있나요?", "answer_en": "I am listening." },
-   "taught": ["he", "she"],
+   "talk_card": {
+    "question_ko": "지금 무엇을 하고 있나요?",
+    "answer_en": "I am listening."
+   },
+   "taught": [
+    "he",
+    "she"
+   ],
    "names": []
   },
   {
    "bookId": "1e2448ba-a5b6-432c-8439-04d098209c8b",
-   "opening": { "illustration": 3, "word": "fish" },
-   "words": ["fish", "bear", "rain", "sun", "water", "friend"],
-   "questions": [
-    { "prompt_ko": "곰이 촛불을 후 불어 끄는 장면은 어디일까요?", "choices": [1, 4], "answer": 0 },
-    { "prompt_ko": "하늘에서 물고기가 비처럼 떨어지는 장면을 찾아요.", "choices": [3, 5, 6], "answer": 0 },
-    { "prompt_ko": "곰이 친구를 어깨에 태우는 장면은 어디일까요?", "choices": [5, 2], "answer": 0 }
+   "opening": {
+    "illustration": 3,
+    "word": "fish"
+   },
+   "words": [
+    "fish",
+    "bear",
+    "rain",
+    "sun",
+    "water",
+    "friend"
    ],
-   "try": { "kind": "order", "note_ko": "촛불을 불고 비가 내리고 해가 뜨는 순서로 놓아 봐요." },
+   "questions": [
+    {
+     "prompt_ko": "곰이 촛불을 후 불어 끄는 장면은 어디일까요?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "하늘에서 물고기가 비처럼 떨어지는 장면을 찾아요.",
+     "choices": [
+      3,
+      5,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "곰이 친구를 어깨에 태우는 장면은 어디일까요?",
+     "choices": [
+      5,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "촛불을 불고 비가 내리고 해가 뜨는 순서로 놓아 봐요."
+   },
    "home_mission_ko": "오늘 하늘이 어땠는지 한마디로 말해 봐요.",
-   "talk_card": { "question_ko": "이야기에서 누구를 볼 수 있나요?", "answer_en": "I see a big bear." },
-   "taught": ["birthday", "party", "candles", "blow", "thunder", "rain", "pond", "basket"],
-   "names": ["Avanti", "Ballu", "Pitara"]
+   "talk_card": {
+    "question_ko": "이야기에서 누구를 볼 수 있나요?",
+    "answer_en": "I see a big bear."
+   },
+   "taught": [
+    "birthday",
+    "party",
+    "candles",
+    "blow",
+    "thunder",
+    "rain",
+    "pond",
+    "basket"
+   ],
+   "names": [
+    "Avanti",
+    "Ballu",
+    "Pitara"
+   ]
   },
   {
    "bookId": "0c805b4b-b109-4376-9e83-42bc04ca6439",
-   "opening": { "illustration": 3, "word": "letter" },
-   "words": ["letter", "this", "for"],
-   "questions": [
-    { "prompt_ko": "글자 A의 손 모양이 나오는 장면은 어디일까요?", "choices": [0, 1], "answer": 0 },
-    { "prompt_ko": "마지막 글자 Z의 손 모양을 찾아요.", "choices": [25, 3, 10], "answer": 0 },
-    { "prompt_ko": "글자 M의 손 모양이 나오는 장면은 어디일까요?", "choices": [12, 3], "answer": 0 }
+   "opening": {
+    "illustration": 3,
+    "word": "letter"
+   },
+   "words": [
+    "letter",
+    "this",
+    "for"
    ],
-   "try": { "kind": "repeat", "note_ko": "손 모양을 따라 하며 알파벳 글자를 말해 봐요." },
+   "questions": [
+    {
+     "prompt_ko": "글자 A의 손 모양이 나오는 장면은 어디일까요?",
+     "choices": [
+      0,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "마지막 글자 Z의 손 모양을 찾아요.",
+     "choices": [
+      25,
+      3,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "글자 M의 손 모양이 나오는 장면은 어디일까요?",
+     "choices": [
+      12,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "손 모양을 따라 하며 알파벳 글자를 말해 봐요."
+   },
    "home_mission_ko": "내 이름의 첫 글자를 손 모양으로 만들어 봐요.",
-   "talk_card": { "question_ko": "이 손 모양은 무엇일까요?", "answer_en": "This is a letter." },
-   "taught": ["letter", "this", "for"],
+   "talk_card": {
+    "question_ko": "이 손 모양은 무엇일까요?",
+    "answer_en": "This is a letter."
+   },
+   "taught": [
+    "letter",
+    "this",
+    "for"
+   ],
    "names": []
   },
   {
    "bookId": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
-   "opening": { "illustration": 0, "word": "arm" },
-   "words": ["arm", "bird", "cat", "egg", "fish", "horse"],
-   "questions": [
-    { "prompt_ko": "날개와 부리가 있는 새가 나오는 장면은 어디일까요?", "choices": [1, 2], "answer": 0 },
-    { "prompt_ko": "고양이가 쥐를 잡는다는 장면을 찾아요.", "choices": [2, 3, 0], "answer": 0 },
-    { "prompt_ko": "물에서만 사는 물고기 장면은 어디일까요?", "choices": [5, 4], "answer": 0 }
+   "opening": {
+    "illustration": 0,
+    "word": "arm"
+   },
+   "words": [
+    "arm",
+    "bird",
+    "cat",
+    "egg",
+    "fish",
+    "horse"
    ],
-   "try": { "kind": "hidden_picture", "note_ko": "알파벳 쪽마다 그림 속 낱말을 찾아 첫 글자를 말해 봐요." },
+   "questions": [
+    {
+     "prompt_ko": "날개와 부리가 있는 새가 나오는 장면은 어디일까요?",
+     "choices": [
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "고양이가 쥐를 잡는다는 장면을 찾아요.",
+     "choices": [
+      2,
+      3,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물에서만 사는 물고기 장면은 어디일까요?",
+     "choices": [
+      5,
+      4
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "알파벳 쪽마다 그림 속 낱말을 찾아 첫 글자를 말해 봐요."
+   },
    "home_mission_ko": "집 안에서 A로 시작하는 것을 하나 찾아봐요.",
-   "talk_card": { "question_ko": "그림에서 무엇이 보이나요?", "answer_en": "I see a cat." },
-   "taught": ["apple", "arm", "ants", "banana", "beak", "birds", "car", "catch"],
+   "talk_card": {
+    "question_ko": "그림에서 무엇이 보이나요?",
+    "answer_en": "I see a cat."
+   },
+   "taught": [
+    "apple",
+    "arm",
+    "ants",
+    "banana",
+    "beak",
+    "birds",
+    "car",
+    "catch"
+   ],
    "names": []
   },
   {
    "bookId": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
-   "opening": { "illustration": 0, "word": "moving" },
-   "words": ["moving", "help", "use", "make", "stop"],
-   "questions": [
-    { "prompt_ko": "바람이 연을 하늘로 띄우는 장면은 어디일까요?", "choices": [1, 5], "answer": 0 },
-    { "prompt_ko": "터빈 날개가 도는 장면을 찾아요.", "choices": [5, 3, 0], "answer": 0 },
-    { "prompt_ko": "바람이 멈춘 뒤에도 전기를 쓸 수 있다는 장면은 어디일까요?", "choices": [7, 6], "answer": 0 }
+   "opening": {
+    "illustration": 0,
+    "word": "moving"
+   },
+   "words": [
+    "moving",
+    "help",
+    "use",
+    "make",
+    "stop"
    ],
-   "try": { "kind": "order", "note_ko": "바람이 불어 날개가 돌고 전기가 되는 순서로 놓아 봐요." },
+   "questions": [
+    {
+     "prompt_ko": "바람이 연을 하늘로 띄우는 장면은 어디일까요?",
+     "choices": [
+      1,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "터빈 날개가 도는 장면을 찾아요.",
+     "choices": [
+      5,
+      3,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "바람이 멈춘 뒤에도 전기를 쓸 수 있다는 장면은 어디일까요?",
+     "choices": [
+      7,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "바람이 불어 날개가 돌고 전기가 되는 순서로 놓아 봐요."
+   },
    "home_mission_ko": "바람이 부는 날 움직이는 것을 하나 찾아봐요.",
-   "talk_card": { "question_ko": "우리는 바람의 힘으로 무엇을 할 수 있나요?", "answer_en": "We can use it." },
-   "taught": ["air", "wind", "energy", "kites", "lift", "spin", "sky", "build"],
+   "talk_card": {
+    "question_ko": "우리는 바람의 힘으로 무엇을 할 수 있나요?",
+    "answer_en": "We can use it."
+   },
+   "taught": [
+    "air",
+    "wind",
+    "energy",
+    "kites",
+    "lift",
+    "spin",
+    "sky",
+    "build"
+   ],
    "names": []
   }
  ]
