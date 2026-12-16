@@ -26,10 +26,14 @@ const WHY_RE = /\b(?:why|because)\b/gi
 /**
  * 견주기·차례 점수(W4 2026-12-16): 낱말 수를 세면 then·more·last·big 같은 이야기 연결어가 긴 책에서 쌓여 부풀었다
  * (표본 20권 그림 확인 일치 4/20). 대신 짧은 쪽(낱말 ≤ COMPARE_PAGE_MAX_WORDS)에 크기·길이·무게·서수 낱말이 있는 **쪽 수**를 센다.
- * then·more·less·fewer·last 는 뺀다(서사 연결어). 같은 표본 일치 16/20(규칙을 그 표본으로 골랐다 — 새 표본 재확인 필요).
+ * then·more·less·fewer·last 는 뺀다(서사 연결어). 같은 표본 일치 16/20(규칙을 그 표본으로 골랐다).
+ * 새 표본 20권 재확인(2026-12-16, 두 AI 쪽 그림 판정 19/20 일치): 일치 14/20 — 오탐 6권은 first·second 서사(요리 놀이)와
+ * 큰 구멍·긴 풀 같은 지나가는 형용사가 3쪽에 걸린 책이었다. 서수를 빼고 쪽 수 문턱을 COMPARE_MIN_PAGES 로 올려
+ * 두 표본 합 35/40(옛 표본 17 · 새 표본 18). 차례 낱말은 그림 근거가 약해 이 신호에서 뺀다.
  */
-const COMPARE_PAGE_RE = /\b(?:long(?:er|est)?|short(?:er|est)?|big(?:ger|gest)?|small(?:er|est)?|tall(?:er|est)?|tiny|huge|first|second|third|heav(?:y|ier|iest)|light(?:er|est)?)\b/i
+const COMPARE_PAGE_RE = /\b(?:long(?:er|est)?|short(?:er|est)?|big(?:ger|gest)?|small(?:er|est)?|tall(?:er|est)?|tiny|huge|heav(?:y|ier|iest)|light(?:er|est)?)\b/i
 export const COMPARE_PAGE_MAX_WORDS = 35
+export const COMPARE_MIN_PAGES = 4
 
 const count = (text: string, re: RegExp) => (text.match(re) ?? []).length
 
@@ -75,7 +79,7 @@ export function classifyBookLoop(input: LoopClassifyInput): PlayLoopMeta {
   const score: Partial<Record<LoopKind, number>> = {
     find_count: numbers + 2 * howMany + countable,
     sort_pattern: shapeSame + (frame ? 2 : 0),
-    compare_order: comparePages,
+    compare_order: comparePages >= COMPARE_MIN_PAGES ? comparePages : 0,
     why: why,
   }
   // 동점은 낮은 섬(LOOP_KINDS 순서)을 고른다.

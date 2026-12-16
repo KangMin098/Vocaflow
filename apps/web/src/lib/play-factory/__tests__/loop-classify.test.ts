@@ -20,8 +20,13 @@ describe('classifyBookLoop', () => {
     expect(r.signals.some((s) => s.startsWith('frame:i am a'))).toBe(true)
   })
   it('크기·길이·차례 → compare_order, 섬 3', () => {
-    const r = classifyBookLoop({ title: 'Long and Short', pages: pages('The snake is long.', 'The worm is short.', 'The giraffe is tall.', 'First the egg, last the bird.') })
+    const r = classifyBookLoop({ title: 'Long and Short', pages: pages('The snake is long.', 'The worm is short.', 'The giraffe is tall.', 'The mouse is small.') })
     expect(r).toMatchObject({ kind: 'compare_order', lowest_island: 3 })
+  })
+  it('견주기 — 서수 서사·세 쪽뿐인 형용사는 판정하지 않는다(W4 새 표본)', () => {
+    const r = classifyBookLoop({ title: 'The cooking game', pages: pages('First, we make a fire.', 'I will get in first.', 'Rabbit got in the pot first.', 'A big pot.', 'The long grass.', 'A small hole.') })
+    expect(r.kind).toBeNull()
+    expect(r.signals).toContain('compare_pages:3')
   })
   it('신호가 모자라면 kind null', () => {
     const r = classifyBookLoop({ title: 'A Day', pages: pages('The sun is up.', 'We play.') })
