@@ -961,14 +961,16 @@ export function DictationResultActions({
           하던 학습으로 돌아가기
         </Link>
       )}
+      {/* 주 행동 하나(한 번 더 · 주색) + 보조 셋(테두리) — 다섯 버튼이 같은 무게로 쌓이던 위계 정리 */}
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {/* "한 번 더" 는 **같은 자료로** 돌아가야 한다 — 허브로 보내면 자료를 다시 찾아야 하고,
             그 마찰이 재도전을 막는다. 출처 좌표가 없으면(붙여넣기·오늘) 허브로 폴백. */}
         <Link
           href={dictationRetryHref(retry, from)}
-          className="flex items-center justify-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] py-3 font-display text-[13px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+          className="flex items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+          style={{ background: DICTATION_ACCENT }}
         >
-          <RotateCw size={14} />
+          <RotateCw size={14} aria-hidden />
           한 번 더
         </Link>
         <Link
@@ -989,12 +991,10 @@ export function DictationResultActions({
         </Link>
         <Link
           href="/dashboard"
-          className="flex items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
-          style={{ background: DICTATION_ACCENT }}
+          className="flex items-center justify-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] py-3 font-display text-[13px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
         >
-          <BarChart3 size={14} />
+          <BarChart3 size={14} aria-hidden />
           통계
-          <ArrowRight size={14} />
         </Link>
       </div>
     </>

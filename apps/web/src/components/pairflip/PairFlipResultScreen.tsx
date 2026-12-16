@@ -40,13 +40,8 @@ export function PairFlipResultScreen({ result }: ResultScreenProps) {
   }, [result])
 
   return (
-    <div
-      className="relative min-h-screen"
-      style={{
-        background:
-          'linear-gradient(180deg, var(--bg2) 0%, color-mix(in srgb, var(--warning-light) 60%, var(--bg2)) 55%, var(--warning-light) 100%)',
-      }}
-    >
+    // 다른 결과 화면(플래시카드·SpellForge·받아쓰기)과 같은 단색 바탕 — 노란 그라디언트 제거
+    <div className="relative min-h-screen bg-[var(--bg2)]">
       <div className="mx-auto flex max-w-2xl flex-col gap-5 px-4 py-10 md:px-6 md:py-14 lg:grid lg:max-w-[1120px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-10">
         {/* PC: 왼쪽 기둥 = 결과(히어로·통계), 오른쪽 = 낱말·다음 행동 */}
         <div data-slot="summary" className="flex flex-col gap-5 lg:sticky lg:top-20">
