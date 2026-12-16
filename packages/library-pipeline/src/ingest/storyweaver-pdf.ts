@@ -63,7 +63,7 @@ export function storyweaverPdfRawBook(input: StoryweaverPdfInput): RawBook {
   }
 
   // 제목 — Story Attribution 의 「This story: <제목> is written by」
-  const storyTitle = backText.match(/This story:\s*(.+?)\s+is (?:written|retold|adapted|translated) by/)?.[1] ?? ''
+  const storyTitle = backText.match(/This story:\s*(.+?)\s*\bis (?:written|retold|adapted|translated) by/)?.[1] ?? ''
   if (!storyTitle || norm(storyTitle) !== norm(input.expected.title)) {
     throw new Error(`storyweaver-pdf: 제목 불일치(PDF「${storyTitle}」≠ DB「${input.expected.title}」) — ${sourceId}`)
   }
@@ -78,14 +78,15 @@ export function storyweaverPdfRawBook(input: StoryweaverPdfInput): RawBook {
     throw new Error(`storyweaver-pdf: 작가 불일치(PDF ${pdfAuthors.join('/')} ≠ DB ${expectedAuthors.join('/')}) — ${sourceId}`)
   }
 
-  // 본문 — 「n/N」 쪽 표시가 있는 쪽만(표지·뒷장·미러 안내 쪽 제외)
-  const image_bytes = new Map<string, Uint8Array>()
+    const image_bytes = new Map<string, Uint8Array>()
   const paragraphs: string[] = []
   const illustrations: BookIllustration[] = []
+  // 본문 = 표지(1쪽) 다음부터 첫 StoryWeaver 뒷장 앞까지. 판에 따라 「n/N」 쪽 표시가 있거나, 쪽 번호만 있거나, 없다.
+  const firstBack = pages.findIndex((p) => BACK_MARK.test(p.text))
   pages.forEach((p, i) => {
+    if (i === 0 || i >= firstBack) return
     const t = clean(p.text)
-    if (!PAGE_MARK.test(t) || BACK_MARK.test(t)) return
-    const text = clean(t.replace(PAGE_MARK, ''))
+    const text = clean(t.replace(PAGE_MARK, '').replace(/^\d{1,3}$/, ''))
     if (!text && !p.image) return
     const idx = paragraphs.length
     paragraphs.push(text || ' ')

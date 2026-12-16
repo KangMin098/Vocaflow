@@ -37,6 +37,20 @@ describe('storyweaverPdfRawBook', () => {
     expect(raw.source_url).toBe('https://storyweaver.org.in/stories/56272-the-pig-with-the-runaway-tail')
   })
 
+  it('reads titles ending in punctuation glued to "is written by"', () => {
+    const back = BACK.replace('The Pig With The Runaway Tail is written', 'Why Not?is written')
+    const raw = storyweaverPdfRawBook({ ...base, pages: pages(back), expected: { ...expected, title: 'Why Not?' } })
+    expect(raw.title).toBe('Why Not?')
+  })
+
+  it('handles older layouts without n/N marks (bare page numbers)', () => {
+    const ps = pages()
+    ps[1] = { text: 'Pongal the pig loves sleeping.', image: IMG }
+    ps[3] = { text: '4', image: IMG }
+    const raw = storyweaverPdfRawBook({ ...base, pages: ps })
+    expect(raw.raw_content.split('\n\n')).toEqual(['Pongal the pig loves sleeping.', 'She looks for her tail.', ' '])
+  })
+
   it('rejects NC licenses', () => {
     const nc = BACK.replace(/CC BY 4\.0 license/g, 'CC BY-NC 4.0 license')
     expect(() => storyweaverPdfRawBook({ ...base, pages: pages(nc) })).toThrow()
