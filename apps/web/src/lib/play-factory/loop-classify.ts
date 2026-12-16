@@ -23,6 +23,14 @@ const SHAPE_SAME_RE = /\b(?:same|different|alike|match(?:es)?|pattern|shapes?|ci
 const SIZE_ORDER_RE = /\b(?:long(?:er|est)?|short(?:er|est)?|big(?:ger|gest)?|small(?:er|est)?|tall(?:er|est)?|tiny|huge|first|second|third|last|then|heav(?:y|ier|iest)|light(?:er|est)?|more|less|fewer)\b/gi
 const WHY_RE = /\b(?:why|because)\b/gi
 
+/**
+ * 견주기·차례 점수(W4 2026-12-16): 낱말 수를 세면 then·more·last·big 같은 이야기 연결어가 긴 책에서 쌓여 부풀었다
+ * (표본 20권 그림 확인 일치 4/20). 대신 짧은 쪽(낱말 ≤ COMPARE_PAGE_MAX_WORDS)에 크기·길이·무게·서수 낱말이 있는 **쪽 수**를 센다.
+ * then·more·less·fewer·last 는 뺀다(서사 연결어). 같은 표본 일치 16/20(규칙을 그 표본으로 골랐다 — 새 표본 재확인 필요).
+ */
+const COMPARE_PAGE_RE = /\b(?:long(?:er|est)?|short(?:er|est)?|big(?:ger|gest)?|small(?:er|est)?|tall(?:er|est)?|tiny|huge|first|second|third|heav(?:y|ier|iest)|light(?:er|est)?)\b/i
+export const COMPARE_PAGE_MAX_WORDS = 35
+
 const count = (text: string, re: RegExp) => (text.match(re) ?? []).length
 
 /** 쪽 머리말 반복(같은 첫 세 낱말로 시작하는 쪽 수의 최댓값과 그 머리말). */
@@ -52,6 +60,7 @@ export function classifyBookLoop(input: LoopClassifyInput): PlayLoopMeta {
   const sizeOrder = count(all, SIZE_ORDER_RE)
   const why = count(all, WHY_RE)
   const frame = repeatedFrame(input.pages.map((p) => p.text ?? ''))
+  const comparePages = pageTexts.filter((t) => t.split(/\s+/).filter(Boolean).length <= COMPARE_PAGE_MAX_WORDS && COMPARE_PAGE_RE.test(t)).length
 
   const signals: string[] = []
   if (numbers) signals.push(`number_words:${numbers}`)
@@ -59,13 +68,14 @@ export function classifyBookLoop(input: LoopClassifyInput): PlayLoopMeta {
   if (countable) signals.push(`countable:${countable}`)
   if (shapeSame) signals.push(`shape_same:${shapeSame}`)
   if (sizeOrder) signals.push(`size_order:${sizeOrder}`)
+  if (comparePages) signals.push(`compare_pages:${comparePages}`)
   if (why) signals.push(`why:${why}`)
   if (frame) signals.push(`frame:${frame.frame}x${frame.pages}`)
 
   const score: Partial<Record<LoopKind, number>> = {
     find_count: numbers + 2 * howMany + countable,
     sort_pattern: shapeSame + (frame ? 2 : 0),
-    compare_order: sizeOrder,
+    compare_order: comparePages,
     why: why,
   }
   // 동점은 낮은 섬(LOOP_KINDS 순서)을 고른다.
