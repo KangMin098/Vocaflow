@@ -1,0 +1,45 @@
+{
+  "committed_at": "2026-12-16T22:03:04.324Z",
+  "seed": [
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 4,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "together we re strong|",
+      "title": "Together We’re Strong",
+      "source": "book_dash",
+      "source_id": "together-were-strong",
+      "book_id": "ec67e1c7-3f8a-4a15-b9c4-1911846b25ba",
+      "state": "신규"
+    },
+    {
+      "key": "singing the truth|",
+      "title": "Singing the Truth",
+      "source": "book_dash",
+      "source_id": "singing-the-truth",
+      "book_id": "14864840-f6f9-4b15-9e8e-f139c4354967",
+      "state": "신규"
+    },
+    {
+      "key": "miss helen s magical world|",
+      "title": "Miss Helen’s Magical World",
+      "source": "book_dash",
+      "source_id": "miss-helens-magical-world",
+      "book_id": "94b26c7e-7435-4632-a0ab-aa8284525545",
+      "state": "신규"
+    },
+    {
+      "key": "what s happened to our water|",
+      "title": "What’s happened to our water?",
+      "source": "book_dash",
+      "source_id": "whats-happened-to-our-water",
+      "book_id": "df9fd7ef-7540-4466-a47f-81b4e333d948",
+      "state": "신규"
+    }
+  ]
+}

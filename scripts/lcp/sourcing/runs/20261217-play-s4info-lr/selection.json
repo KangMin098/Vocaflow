@@ -1,0 +1,43 @@
+{
+  "picks": [
+    {
+      "key": "fascinating fibonaccis|chinniah",
+      "why": "[정보·STEM · Let's Read Level 4/5 → Play stage 4] 자연과 이야기 속에서 피보나치 수열의 규칙을 찾아보자. · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "Shonali Chinniah",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.letsreadasia.org/book/a501558d-e131-40e8-b422-41a3689dd138?bookLang=4846240843956224"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "Play 500 stage 4 정보책 9권 보강 — 이야기·민담 제외"
+      ]
+    },
+    {
+      "key": "cat in the ghat|rao",
+      "why": "[정보·STEM · Let's Read Level 4/5 → Play stage 4] 서고츠 정글 깊숙이 들어간 야생 사진가, 그는 숨은 고양잇과 동물을 찾아낼 수 있을까? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "Ambika Rao",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.letsreadasia.org/book/b99d9212-a223-454f-9ebc-5a1a1b1b986e?bookLang=4846240843956224"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "Play 500 stage 4 정보책 9권 보강 — 이야기·민담 제외"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "stage4-story",
+      "title": "같은 원천 stage 4 이야기·민담",
+      "reason": "정보·STEM 보강 목적 — 이야기·민담·2,000단어 초과 판은 제외"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "Play 500 선정표의 stage 4 정보책이 9권뿐 — 인기 순위 대신 원천 수준 stage 4 · 정보·STEM 내용만 골랐다(이야기·민담·2,000단어 초과 제외)."
+}

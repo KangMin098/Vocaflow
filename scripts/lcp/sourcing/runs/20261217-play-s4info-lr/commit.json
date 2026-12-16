@@ -1,0 +1,29 @@
+{
+  "committed_at": "2026-12-16T22:03:00.814Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 2,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "fascinating fibonaccis|chinniah",
+      "title": "The Fascinating Fibonaccis",
+      "source": "lets_read",
+      "source_id": "a501558d-e131-40e8-b422-41a3689dd138",
+      "book_id": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+      "state": "신규"
+    },
+    {
+      "key": "cat in the ghat|rao",
+      "title": "The Cat in the Ghat!",
+      "source": "lets_read",
+      "source_id": "b99d9212-a223-454f-9ebc-5a1a1b1b986e",
+      "book_id": "9dda6f2a-ae40-4136-9aae-823e056b3df7",
+      "state": "신규"
+    }
+  ]
+}

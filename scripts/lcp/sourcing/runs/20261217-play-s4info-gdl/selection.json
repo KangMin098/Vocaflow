@@ -1,0 +1,43 @@
+{
+  "picks": [
+    {
+      "key": "turtle story|",
+      "why": "[정보·STEM · GDL Level 4 → Play stage 4] 어두운 밤, 모래 속에서 태어난 아기 올리브바다거북들이 바다를 향해 달려가요. 무사히 닿을 수 있을까요? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "gdl contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/turtle-story/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "Play 500 stage 4 정보책 9권 보강 — 이야기·민담 제외"
+      ]
+    },
+    {
+      "key": "dollhouse|",
+      "why": "[정보·STEM · GDL Level 4 → Play stage 4] 인형의 집 게이블스는 자기가 어떻게 생겼는지 몰라요. 자와 연필이 도와주기로 해요. · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "gdl contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/the-dollhouse/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "Play 500 stage 4 정보책 9권 보강 — 이야기·민담 제외"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "stage4-story",
+      "title": "같은 원천 stage 4 이야기·민담",
+      "reason": "정보·STEM 보강 목적 — 이야기·민담·2,000단어 초과 판은 제외"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "Play 500 선정표의 stage 4 정보책이 9권뿐 — 인기 순위 대신 원천 수준 stage 4 · 정보·STEM 내용만 골랐다(이야기·민담·2,000단어 초과 제외)."
+}

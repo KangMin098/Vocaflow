@@ -1,0 +1,73 @@
+{
+  "picks": [
+    {
+      "key": "together we re strong|",
+      "why": "[정보·STEM · Book Dash 인물·환경 정보책 — 단계는 적재 뒤 낱말 수] 흑인 차별에 맞서 평생을 바친 남아프리카의 알베르티나 시술루. 용감한 소녀가 어떻게 모두의 어머니가 되었을까? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "book_dash contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/together-were-strong/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "Play 500 stage 4 정보책 9권 보강 — 이야기·민담 제외"
+      ]
+    },
+    {
+      "key": "singing the truth|",
+      "why": "[정보·STEM · Book Dash 인물·환경 정보책 — 단계는 적재 뒤 낱말 수] 노래하는 재능으로 세상에 진실을 알린 소녀. 목소리 하나로 어떻게 사람들을 도울 수 있었을까요? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "book_dash contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/singing-the-truth/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "Play 500 stage 4 정보책 9권 보강 — 이야기·민담 제외"
+      ]
+    },
+    {
+      "key": "miss helen s magical world|",
+      "why": "[정보·STEM · Book Dash 인물·환경 정보책 — 단계는 적재 뒤 낱말 수] 어둠과 싸운 예술가 헬렌 마틴스. 그녀가 만든 마법 같은 세상을 들여다보자. · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "book_dash contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/miss-helens-magical-world/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "Play 500 stage 4 정보책 9권 보강 — 이야기·민담 제외"
+      ]
+    },
+    {
+      "key": "what s happened to our water|",
+      "why": "[정보·STEM · Book Dash 인물·환경 정보책 — 단계는 적재 뒤 낱말 수] 음푸부와 친구들의 수영장이 더러워졌다. 물에 무슨 일이 생긴 걸까? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "book_dash contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/whats-happened-to-our-water/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "Play 500 stage 4 정보책 9권 보강 — 이야기·민담 제외"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "stage4-story",
+      "title": "같은 원천 stage 4 이야기·민담",
+      "reason": "정보·STEM 보강 목적 — 이야기·민담·2,000단어 초과 판은 제외"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "Play 500 선정표의 stage 4 정보책이 9권뿐 — 인기 순위 대신 원천 수준 stage 4 · 정보·STEM 내용만 골랐다(이야기·민담·2,000단어 초과 제외)."
+}

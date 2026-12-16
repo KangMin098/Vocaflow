@@ -1,0 +1,29 @@
+{
+  "committed_at": "2026-12-16T22:02:58.930Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 2,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "turtle story|",
+      "title": "Turtle Story",
+      "source": "gdl",
+      "source_id": "turtle-story",
+      "book_id": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+      "state": "신규"
+    },
+    {
+      "key": "dollhouse|",
+      "title": "The Dollhouse",
+      "source": "gdl",
+      "source_id": "the-dollhouse",
+      "book_id": "0a76089c-ccb2-4e84-b7dc-939a2b7b06d5",
+      "state": "신규"
+    }
+  ]
+}

@@ -1,0 +1,1674 @@
+[
+ {
+  "id": "14864840-f6f9-4b15-9e8e-f139c4354967",
+  "title": "Singing the Truth",
+  "source": "book_dash",
+  "license": "CC BY 4.0",
+  "catalog_id": "96eb89b7-c36f-4697-9a65-16ddbd426c17",
+  "age_band": null,
+  "stage": 3,
+  "tokens": 469,
+  "newWords": 43,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "beer",
+     "topic": "술·약물"
+    }
+   ],
+   "reason": "걸림 낱말 1개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:2",
+    "countable:2",
+    "shape_same:1",
+    "size_order:4",
+    "compare_pages:1",
+    "why:2"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 3,
+    "wordCount": 469,
+    "newWords": 43,
+    "pictureOnly": false,
+    "tokens": 468
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 3~4 나눠서"
+   },
+   "read": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 3,
+    "wordCount": 469
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+  "title": "Turtle Story",
+  "source": "gdl",
+  "license": "CC-BY-4.0",
+  "catalog_id": "77110c9a-4ada-4ef7-a25f-f43b7de423f0",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 1720,
+  "newWords": 110,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "killed",
+     "topic": "폭력"
+    },
+    {
+     "word": "die",
+     "topic": "죽음"
+    }
+   ],
+   "reason": "걸림 낱말 2개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:11",
+    "countable:3",
+    "shape_same:7",
+    "size_order:26",
+    "compare_pages:1",
+    "why:4"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 1720,
+    "newWords": 110,
+    "pictureOnly": false,
+    "tokens": 1695
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "play_edition": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "plain",
+    "reason": "1,000낱말 넘는 CC BY 책 — 줄인 판(개작 표시·출처)"
+   },
+   "flags": [
+    "alone_next_app",
+    "split.aloud:5-6",
+    "split.aloud:open",
+    "split.read:open",
+    "over_1000",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 1720
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "3819a121-ff22-47af-a52a-60585a61b52f",
+  "title": "Our environment, our responsibility!",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "01801a31-cbad-4f65-ab83-cd4efce5d2d8",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 339,
+  "newWords": 36,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "size_order:12",
+    "compare_pages:1",
+    "why:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 339,
+    "newWords": 36,
+    "pictureOnly": false,
+    "tokens": 339
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 339
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "475d9b8c-d563-4cca-a37f-599f51363613",
+  "title": "Why do we need bees?",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "cbabca35-7b85-46ea-bcca-69517fa55fd0",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 515,
+  "newWords": 41,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "hospital",
+     "topic": "질병"
+    }
+   ],
+   "reason": "걸림 낱말 1개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:3",
+    "countable:2",
+    "shape_same:3",
+    "size_order:4",
+    "why:2"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 515,
+    "newWords": 41,
+    "pictureOnly": false,
+    "tokens": 520
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 515
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+  "title": "Skillful musicians",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "31ead583-0414-4437-a16a-1f964f57b7cd",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 487,
+  "newWords": 46,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "dead",
+     "topic": "죽음"
+    }
+   ],
+   "reason": "걸림 낱말 1개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "shape_same:2",
+    "size_order:4",
+    "why:2"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 487,
+    "newWords": 46,
+    "pictureOnly": false,
+    "tokens": 487
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 487
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+  "title": "Sentence Street",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "00b1c16e-e586-47fc-b0cd-d2bfb8b58a4c",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 417,
+  "newWords": 44,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:4",
+    "countable:3",
+    "shape_same:1",
+    "size_order:3"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 417,
+    "newWords": 44,
+    "pictureOnly": false,
+    "tokens": 415
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 417
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+  "title": "Little mouse with fur",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "cd62e612-5d61-4316-ad93-4453901af798",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 480,
+  "newWords": 22,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "size_order:3",
+    "frame:the naughty littlex4"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 480,
+    "newWords": 22,
+    "pictureOnly": false,
+    "tokens": 480
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 480
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+  "title": "The Fascinating Fibonaccis",
+  "source": "lets_read",
+  "license": "CC BY 4.0",
+  "catalog_id": "519706be-d873-4f32-8f1a-3c24ae5bc3e6",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 1152,
+  "newWords": 59,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:136",
+    "how_many:2",
+    "countable:25",
+    "shape_same:48",
+    "size_order:10",
+    "why:2"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 1068,
+    "newWords": 59,
+    "pictureOnly": false,
+    "tokens": 908
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "play_edition": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "plain",
+    "reason": "1,000낱말 넘는 CC BY 책 — 줄인 판(개작 표시·출처)"
+   },
+   "flags": [
+    "alone_next_app",
+    "split.aloud:5-6",
+    "split.aloud:open",
+    "split.read:open",
+    "over_1000",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 1068
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "9345746f-d83d-4463-93f5-b1de1c5b8e60",
+  "title": "Drones in our Modern World",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "905794a1-1316-4dc5-b274-c2c75d513dab",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 643,
+  "newWords": 103,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "sick",
+     "topic": "질병"
+    }
+   ],
+   "reason": "걸림 낱말 1개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:4",
+    "how_many:1",
+    "shape_same:3",
+    "size_order:9",
+    "compare_pages:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 643,
+    "newWords": 103,
+    "pictureOnly": false,
+    "tokens": 647
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 643
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "94b26c7e-7435-4632-a0ab-aa8284525545",
+  "title": "Miss Helen’s Magical World",
+  "source": "book_dash",
+  "license": "CC BY 4.0",
+  "catalog_id": "2a15cf48-1f06-4c24-885e-c71176626e14",
+  "age_band": null,
+  "stage": 3,
+  "tokens": 701,
+  "newWords": 65,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "married",
+     "topic": "연애"
+    },
+    {
+     "word": "sick",
+     "topic": "질병"
+    },
+    {
+     "word": "died",
+     "topic": "죽음"
+    }
+   ],
+   "reason": "걸림 낱말 3개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:2",
+    "countable:1",
+    "shape_same:2",
+    "size_order:10"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 3,
+    "wordCount": 701,
+    "newWords": 65,
+    "pictureOnly": false,
+    "tokens": 701
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 3~4 나눠서"
+   },
+   "read": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "split.aloud:5-6",
+    "split.read:5-6",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 3,
+    "wordCount": 701
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "9dda6f2a-ae40-4136-9aae-823e056b3df7",
+  "title": "The Cat in the Ghat!",
+  "source": "lets_read",
+  "license": "CC BY 4.0",
+  "catalog_id": "b076d4d0-0185-4b6d-992a-08eb8edd03ee",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 1214,
+  "newWords": 110,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:4",
+    "countable:2",
+    "shape_same:2",
+    "size_order:14",
+    "compare_pages:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 1213,
+    "newWords": 110,
+    "pictureOnly": false,
+    "tokens": 1222
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "play_edition": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "plain",
+    "reason": "1,000낱말 넘는 CC BY 책 — 줄인 판(개작 표시·출처)"
+   },
+   "flags": [
+    "alone_next_app",
+    "split.aloud:5-6",
+    "split.aloud:open",
+    "split.read:open",
+    "over_1000",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 1213
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+  "title": "Ann interviews AI",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "dbafe977-fdda-46d6-8276-012b990b86f5",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 667,
+  "newWords": 44,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "sort_pattern",
+   "lowest_island": 2,
+   "signals": [
+    "shape_same:5",
+    "size_order:10"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 667,
+    "newWords": 44,
+    "pictureOnly": false,
+    "tokens": 668
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "split.aloud:5-6",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 667
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+  "title": "Waiting for baby",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "d11a6ebf-3976-42c9-a132-456c0a41b3fd",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 652,
+  "newWords": 25,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "hospital",
+     "topic": "질병"
+    }
+   ],
+   "reason": "걸림 낱말 1개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:9",
+    "how_many:3",
+    "countable:8",
+    "shape_same:2",
+    "size_order:17",
+    "why:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 652,
+    "newWords": 25,
+    "pictureOnly": false,
+    "tokens": 636
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "split.aloud:5-6"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 652
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
+  "title": "Polygon family",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "19eebf85-6cc3-4d61-bcc0-c25ba5d04043",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 757,
+  "newWords": 36,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:19",
+    "how_many:1",
+    "countable:10",
+    "shape_same:24",
+    "size_order:6",
+    "compare_pages:1",
+    "why:7"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 757,
+    "newWords": 36,
+    "pictureOnly": false,
+    "tokens": 757
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "split.aloud:5-6"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 757
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+  "title": "Mr Mkhize\\'s quarters",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "d83c5b40-4ccd-4082-be0c-0f4537c91631",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 679,
+  "newWords": 39,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:7",
+    "countable:5",
+    "size_order:15",
+    "compare_pages:2",
+    "why:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 679,
+    "newWords": 39,
+    "pictureOnly": false,
+    "tokens": 679
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "split.aloud:5-6"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 679
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+  "title": "Let\\'s fly!",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "7ef9ac64-1ffd-414f-9aa0-ba93fb490cda",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 337,
+  "newWords": 29,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "shape_same:1",
+    "size_order:3"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 337,
+    "newWords": 29,
+    "pictureOnly": false,
+    "tokens": 337
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 337
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "df514a71-9a30-4d25-be06-91000b96c385",
+  "title": "Abike\\'s day",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "b77e73d2-1b38-43f0-888d-9e7e79d19a90",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 583,
+  "newWords": 22,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "find_count",
+   "lowest_island": 1,
+   "signals": [
+    "number_words:1",
+    "how_many:11",
+    "countable:1",
+    "shape_same:22",
+    "size_order:6"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 583,
+    "newWords": 22,
+    "pictureOnly": false,
+    "tokens": 584
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 583
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "df9fd7ef-7540-4466-a47f-81b4e333d948",
+  "title": "What’s happened to our water?",
+  "source": "book_dash",
+  "license": "CC BY 4.0",
+  "catalog_id": "298fa420-cba2-4d4f-b180-9c90a5fb9008",
+  "age_band": null,
+  "stage": 2,
+  "tokens": 199,
+  "newWords": 19,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "sick",
+     "topic": "질병"
+    }
+   ],
+   "reason": "걸림 낱말 1개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "size_order:3",
+    "compare_pages:2",
+    "why:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 2,
+    "wordCount": 199,
+    "newWords": 19,
+    "pictureOnly": false,
+    "tokens": 198
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+   },
+   "flags": [
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "lower_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 2,
+    "wordCount": 199
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "ec67e1c7-3f8a-4a15-b9c4-1911846b25ba",
+  "title": "Together We’re Strong",
+  "source": "book_dash",
+  "license": "CC BY 4.0",
+  "catalog_id": "5f9c843f-2f25-4d32-b014-f06007e6ce10",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 1659,
+  "newWords": 161,
+  "rule": {
+   "band": null,
+   "flags": [
+    {
+     "word": "sick",
+     "topic": "질병"
+    },
+    {
+     "word": "married",
+     "topic": "연애"
+    },
+    {
+     "word": "beer",
+     "topic": "술·약물"
+    },
+    {
+     "word": "hospital",
+     "topic": "질병"
+    }
+   ],
+   "reason": "걸림 낱말 4개 — 그 쪽을 읽고 판단",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "number_words:1",
+    "countable:1",
+    "shape_same:1",
+    "size_order:17",
+    "why:1"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 1659,
+    "newWords": 161,
+    "pictureOnly": false,
+    "tokens": 1665
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "play_edition": {
+    "bands": [
+     "3-4",
+     "5-6"
+    ],
+    "status": "draft",
+    "mode": "plain",
+    "reason": "1,000낱말 넘는 CC BY 책 — 줄인 판(개작 표시·출처)"
+   },
+   "flags": [
+    "alone_next_app",
+    "split.aloud:5-6",
+    "split.aloud:open",
+    "split.read:open",
+    "over_1000",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 1659
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
+  "title": "Reitumetse teaches her mother about AI",
+  "source": "african_storybook",
+  "license": "CC BY 4.0",
+  "catalog_id": "73f83880-7d58-4ee4-9afd-b397df3f93c2",
+  "age_band": null,
+  "stage": 4,
+  "tokens": 338,
+  "newWords": 44,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [
+    "size_order:3"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 4,
+    "wordCount": 338,
+    "newWords": 44,
+    "pictureOnly": false,
+    "tokens": 339
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z",
+   "aloud": {
+    "bands": [
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "split",
+    "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+   },
+   "read": {
+    "bands": [
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together",
+    "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+   },
+   "flags": [
+    "alone_next_app",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "middle_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 4,
+    "wordCount": 338
+   },
+   "drafted_at": "2026-12-16T22:16:19.852Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ }
+]
