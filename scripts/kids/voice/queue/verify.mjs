@@ -15,17 +15,23 @@ export function metrics(samples, rate, text) {
 
 const median = (a) => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : NaN }
 
-/** 흔들림: i 번째 조각을 앞 조각들의 중앙값과 견준다(첫 조각은 기준). 반환 사유 배열의 배열. */
-export function drift(list, cfg) {
+/**
+ * 흔들림: 조각을 기준 조각들의 중앙값과 견준다. ok[i] 가 주어지면 기준은 다른 검사(받아 적기·속도)를 통과한
+ * 조각만이고, ok 가 아닌 조각은 흔들림을 보지 않는다 — 자르기가 어긋난 조각(남의 문장)이 기준을 흐리거나
+ * 뒤 조각 모두에 흔들림을 퍼뜨리지 않게 한다. 기준이 자기 말고 없으면 보지 않는다. 반환 사유 배열의 배열.
+ */
+export function drift(list, cfg, ok = null) {
+  const good = list.map((_, i) => (ok ? !!ok[i] : true))
   return list.map((m, i) => {
-    if (i === 0) return []
-    const prev = list.slice(0, i)
+    if (!good[i]) return []
+    const base = ok ? list.filter((_, j) => j !== i && good[j]) : list.slice(0, i)
+    if (!base.length) return []
     const out = []
-    const dl = m.loudness - median(prev.map((p) => p.loudness))
+    const dl = m.loudness - median(base.map((p) => p.loudness))
     if (Math.abs(dl) > cfg.drift_db) out.push(`drift_loudness:${dl.toFixed(1)}dB`)
-    const p0 = median(prev.map((p) => p.pitch))
+    const p0 = median(base.map((p) => p.pitch))
     if (Number.isFinite(m.pitch) && Number.isFinite(p0)) { const st = semitones(m.pitch, p0); if (Math.abs(st) > cfg.drift_semitones) out.push(`drift_pitch:${st.toFixed(1)}st`) }
-    const pw = median(prev.map((p) => p.perWord))
+    const pw = median(base.map((p) => p.perWord))
     if (Number.isFinite(pw) && pw > 0) { const r = m.perWord / pw; if (r > cfg.drift_pace_ratio || r < 1 / cfg.drift_pace_ratio) out.push(`drift_pace:${r.toFixed(2)}`) }
     return out
   })
@@ -66,6 +72,7 @@ export function judgeSegment({ text, kind, m, heard, driftReasons = [] }, cfg) {
 /** 한 요청의 조각 전부 판정. pieces=[{samples}], heard=[문자열|null]. */
 export function verifyRequest(req, pieces, rate, heard, cfg) {
   const ms = pieces.map((p, i) => metrics(p, rate, req.segments[i].text))
-  const dr = drift(ms, cfg)
+  const base = req.segments.map((s, i) => judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i] }, cfg).pass)
+  const dr = drift(ms, cfg, base)
   return req.segments.map((s, i) => ({ id: s.id, key: s.key, n: s.n, m: ms[i], heard: heard[i], ...judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], driftReasons: dr[i] }, cfg) }))
 }

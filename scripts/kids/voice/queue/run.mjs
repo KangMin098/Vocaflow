@@ -8,9 +8,9 @@ import path from 'node:path'
 
 import { loadKey, toWav } from '../gemini-tts.mjs'
 import { requestBody } from './assemble.mjs'
-import { ROOT } from './config.mjs'
+import { HERE, ROOT } from './config.mjs'
 import { canSend, dailyLine, day, enqueueFixes, halve, pickToday, quotaDay, recordCall, stopFor429 } from './queue.mjs'
-import { cutWithFallback, floatToPcm, joinPage, parseTimes, pcmToFloat, rangesFromTimes, slice, timesPrompt } from './split.mjs'
+import { cutForTexts, floatToPcm, joinPage, parseTimes, pcmToFloat, rangesFromTimes, slice, timesPrompt } from './split.mjs'
 import { parseNumbered, transcribePrompt, verifyRequest } from './verify.mjs'
 
 const API = 'https://generativelanguage.googleapis.com/v1beta'
@@ -104,8 +104,9 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
   const d = day(q, qd)
   const samples = pcmToFloat(pcm)
   d.made_seconds += samples.length / rate
+  saveRaw(item, pcm, rate)
   const n = item.segments.length
-  let cut = cutWithFallback(samples, rate, n, [cfg.silence_seconds, ...(cfg.silence_fallback_seconds ?? [])])
+  let cut = cutForTexts(samples, rate, item.segments.map((s) => s.text), [cfg.silence_seconds, ...(cfg.silence_fallback_seconds ?? [])])
   if (!cut.ok && n > 1) {
     d.listen_calls++
     const heardTimes = parseTimes(await heardOrEmpty(generate(listenName, [{ inlineData: { mimeType: 'audio/wav', data: toWav(pcm, rate).wav.toString('base64') } }, { text: timesPrompt(item.segments.map((s) => s.text)) }], key)))
@@ -118,6 +119,7 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
     markApproved(q, item)
     return
   }
+  item.split = { how: cut.how ?? 'times', silence: cut.silence ?? null, gaps: cut.gaps?.length ?? null, n }
   const pieces = slice(samples, rate, cut.ranges)
   const heard = new Array(n).fill(null)
   for (let at = 0; at < n; at += cfg.transcribe_batch) {
@@ -147,12 +149,18 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
   })
   d.passed += verdicts.length - failed.length
   d.failed += failed.length
-  item.verdicts = verdicts.map((v) => ({ id: v.id, pass: v.pass, reasons: v.reasons }))
+  item.verdicts = verdicts.map((v) => ({ id: v.id, pass: v.pass, reasons: v.reasons, heard: v.heard ?? null }))
   item.state = failed.length ? 'fix' : 'done'
   if (failed.length) { enqueueFixes(q, failed, cfg, now().toISOString()); markApproved(q, item) }
   // 쪽 소리: 한 쪽의 문장이 여러 요청(문장 상한으로 잘림·인물 목소리·고침 요청)에 갈릴 수 있으므로 두 벌 모두
   // 그 쪽의 모든 문장이 (어느 요청에서든) 통과해 장부에 들었을 때만 클립 파일을 문장 차례대로 잇는다(빠진 문장 있는 쪽 금지).
   if (item.group === 'narration' && (item.set === 'clear' || item.set === 'story')) writeSetPages(q, ledger, item, cfg)
+}
+
+/** 받은 요청 소리 원본 보관(오프라인 다시 자르기·검증용, git 밖). 실패해도 진행은 막지 않는다. */
+export const RAW_DIR = path.join(HERE, 'raw')
+function saveRaw(item, pcm, rate) {
+  try { fs.mkdirSync(RAW_DIR, { recursive: true }); fs.writeFileSync(path.join(RAW_DIR, `${item.id}.wav`), toWav(pcm, rate).wav) } catch { /* 보관 실패는 무시 */ }
 }
 
 const pageOf = (sentence) => Number(String(sentence).slice(1, 3))
