@@ -57,6 +57,10 @@ describe('drag_group', () => {
     expect(judgeDragGroup(items, 'red', [0, 1, 2]).ok).toBe(false)
   })
   it('없는 묶음은 늘 틀림', () => expect(judgeDragGroup(items, 'green', []).ok).toBe(false))
+  it('묶음 이름은 앞뒤 공백·대소문자 무시', () => {
+    expect(dragGroupTargets(items, ' RED ')).toEqual([0, 2])
+    expect(judgeDragGroup(items, 'Red', [0, 2]).ok).toBe(true)
+  })
 })
 
 describe('page_turn', () => {

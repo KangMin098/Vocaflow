@@ -264,7 +264,7 @@ const altTexts = (ills: unknown): string[] => (Array.isArray(ills) ? (ills as { 
 /**
  * 책 쪽 글 낱말 중 이야기 낱말 관문(dictionary_kid_core)을 통과한 낱말 — 굴절(-s/-es/-ies)을 걷어 원형으로 찾는다.
  * 관문·편집기·개발 발행이 모두 이것을 쓴다(storyWords 를 빼면 coconuts 처럼 관문 통과 낱말도 story_word_ungated 로 막힌다).
- * 못 읽으면 빈 목록(더 엄격하게 막힌다).
+ * 못 읽은 조각은 console.error 로 남기고 빈 채로 둔다(더 엄격하게 막힌다).
  */
 export async function loadStoryWords(texts: readonly string[], client = createAdminClient() as unknown as SupabaseClient): Promise<string[]> {
   const tokens = texts.flatMap((t) => englishTokens(t))
@@ -272,7 +272,12 @@ export async function loadStoryWords(texts: readonly string[], client = createAd
   const gated = new Set<string>()
   for (let i = 0; i < lookups.length; i += 500) {
     const r = await client.from('dictionary_kid_core').select('word').in('word', lookups.slice(i, i + 500))
-    if (!r.error) for (const x of (r.data ?? []) as { word: unknown }[]) gated.add(String(x.word))
+    if (r.error) {
+      // 삼키지 않는다 — 기록하고 이 조각은 빈 채로(더 엄격하게 막힌다) 계속한다.
+      console.error(`[loadStoryWords] dictionary_kid_core 조회 실패(조각 ${i / 500 + 1}, 낱말 ${Math.min(500, lookups.length - i)}개): ${r.error.message}`)
+      continue
+    }
+    for (const x of (r.data ?? []) as { word: unknown }[]) gated.add(String(x.word))
   }
   return gatedStoryWords(tokens, gated)
 }

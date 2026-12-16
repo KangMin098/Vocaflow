@@ -30,8 +30,8 @@ export function judgeTapFind(answer: CheckAnswer, items: readonly PageNoteItem[]
 
 /** drag_group — 정답 묶음 이름에 속한 점 번호들. */
 export function dragGroupTargets(items: readonly PageNoteItem[], answer: CheckAnswer): number[] {
-  const target = String(answer)
-  return items.map((it, i) => (it.group === target ? i : -1)).filter((i) => i >= 0)
+  const target = String(answer).trim().toLowerCase()
+  return items.map((it, i) => (it.group !== undefined && String(it.group).trim().toLowerCase() === target ? i : -1)).filter((i) => i >= 0)
 }
 
 /** drag_group — 바구니가 정답 묶음과 정확히 같은가(빈 묶음은 늘 오답). */

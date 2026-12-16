@@ -87,7 +87,7 @@ describe('SeriesShelf', () => {
     const h = html()
     // 기존 세 시리즈는 브랜드 vocaflow(전 학령) 아래에 선다.
     expect(h).toContain('aria-label="전 학령"')
-    expect(h).toContain('보카플로')
+    expect(h).toContain('everyEn')
     const groups = groupByBrand(
       [
         { id: 'a', b: 'compass' },
