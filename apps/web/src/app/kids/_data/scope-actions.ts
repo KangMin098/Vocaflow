@@ -14,6 +14,8 @@ export interface GuardianScopeReport {
   school: { known: number; total: number; share: number } | null
   openSea: OpenSeaState
   nextApp: NextAppVerdict
+  /** 보호자가 넣은 학년(0=미취학) — 없으면 null */
+  schoolGrade: number | null
   /** 내 책장에서 다시 읽은 횟수(끝까지 읽은 것만) — 스스로 근거와 따로 센다 */
   rereads: number
 }
@@ -42,6 +44,7 @@ export async function loadGuardianScope(childId: string, now = new Date()): Prom
   const school = growth ? schoolWordCoverage(SCHOOL_WORDS, growth.knownWords ?? []) : null
   return {
     reading: stages,
+    schoolGrade: grade,
     rereads: done.filter(row => row.moments.reread).length,
     school,
     // 열린 바다 책은 어드민 계약(쓰임 판정 열린 바다 열)이 오기 전까지 0 — 닫힌 표시
@@ -63,4 +66,12 @@ export async function exportPlayCarryOver(childId: string, now = new Date()): Pr
     finishedBookIds: finishedBookIds(rows),
     stairs: { listen: stairs?.listen.stair ?? 0, read: stairs?.read.stair ?? 0, speak: stairs?.speak.stair ?? 0, write: stairs?.write.stair ?? 0 },
   })
+}
+
+/** 보호자가 학년을 넣거나 지운다(null). 자기 아이만 — DB 함수가 소유를 다시 확인한다. */
+export async function saveChildGrade(childId: string, grade: number | null): Promise<void> {
+  if (grade !== null && (!Number.isInteger(grade) || grade < 0 || grade > 12)) throw new Error('잘못된 요청이에요.')
+  const { db } = await owned(childId)
+  const { error } = await db.rpc('set_kids_child_grade', { p_child: childId, p_grade: grade })
+  if (error) throw new Error('학년을 저장하지 못했어요.')
 }

@@ -14,21 +14,22 @@ const text = (id: string) => host.querySelector(`[data-testid="${id}"]`)?.textCo
 
 describe('PlayGuardianScope (P1·P2·P3·P5)', () => {
   it('without enough evidence shows 「아직 재지 않음」, a closed open sea, and no next-app verdict', async () => {
-    const report: GuardianScopeReport = { reading: null, school: null, openSea: { open: false, reason: 'no-books' }, nextApp: { show: false, because: 'grade-unknown' }, rereads: 0 }
+    const report: GuardianScopeReport = { reading: null, school: null, openSea: { open: false, reason: 'no-books' }, nextApp: { show: false, because: 'grade-unknown' }, rereads: 0, schoolGrade: null }
     await act(async () => root.render(<PlayGuardianScope load={async () => report} />))
     expect(text('scope-reading')).toBe('아직 재지 않음')
     expect(text('scope-school')).toBe('아직 재지 않음')
     expect(text('scope-rereads')).toBe('아직 없어요')
     expect(text('scope-sea')).toContain('곧 열려요')
     expect(text('scope-next')).toContain('아직 판정하지 않아요')
-    expect(host.querySelector('a[href], button')).toBeNull() // exportCarry 없으면 버튼 없음
+    expect(host.querySelector('a[href], button')).toBeNull()
+    expect((host.querySelector('#kids-scope-grade') as HTMLSelectElement).disabled).toBe(true) // saveGrade 없으면 고를 수 없음 // exportCarry 없으면 버튼 없음
     // P1 현실선 나이대: 일곱 구역(섬 1~6 + 열린 바다)
     expect(host.querySelectorAll('tbody tr')).toHaveLength(7)
     expect(host.textContent).toContain('보통 5~6세')
     expect(host.textContent).not.toMatch(/초6|공교육/)
   })
   it('with records shows stage names and the measured share only', async () => {
-    const report: GuardianScopeReport = { reading: [{ stage: 'alone', storyLevel: 2 }, { stage: 'listen', storyLevel: null }], school: { known: 120, total: 789, share: 15.2 }, openSea: { open: true, books: 4 }, nextApp: { show: true, because: 'island6' }, rereads: 2 }
+    const report: GuardianScopeReport = { reading: [{ stage: 'alone', storyLevel: 2 }, { stage: 'listen', storyLevel: null }], school: { known: 120, total: 789, share: 15.2 }, openSea: { open: true, books: 4 }, nextApp: { show: true, because: 'island6' }, rereads: 2, schoolGrade: 3 }
     await act(async () => root.render(<PlayGuardianScope load={async () => report} />))
     expect(text('scope-reading')).toBe('혼자 읽는 단계(책 2단계까지) · 듣는 단계')
     expect(text('scope-rereads')).toContain('2번')
@@ -40,12 +41,25 @@ describe('PlayGuardianScope (P1·P2·P3·P5)', () => {
 
 describe('PlayGuardianScope 들고 갈 것 저장', () => {
   it('누르면 내보내기를 한 번 부르고 실패하면 알린다', async () => {
-    const report: GuardianScopeReport = { reading: null, school: null, openSea: { open: false, reason: 'no-books' }, nextApp: { show: false, because: 'grade-unknown' }, rereads: 0 }
+    const report: GuardianScopeReport = { reading: null, school: null, openSea: { open: false, reason: 'no-books' }, nextApp: { show: false, because: 'grade-unknown' }, rereads: 0, schoolGrade: null }
     let calls = 0
     await act(async () => root.render(<PlayGuardianScope load={async () => report} exportCarry={async () => { calls++; throw new Error('x') }} />))
     const button = [...host.querySelectorAll('button')].find(b => b.textContent === '배운 기록 파일로 저장')!
     await act(async () => { button.click() })
     expect(calls).toBe(1)
     expect(host.textContent).toContain('저장하지 못했어요')
+  })
+})
+
+describe('PlayGuardianScope 학년 고르기', () => {
+  it('고르면 저장을 부르고, 빈 값은 null 로 지운다', async () => {
+    const report: GuardianScopeReport = { reading: null, school: null, openSea: { open: false, reason: 'no-books' }, nextApp: { show: false, because: 'grade-unknown' }, rereads: 0, schoolGrade: null }
+    const saved: (number | null)[] = []
+    await act(async () => root.render(<PlayGuardianScope load={async () => report} saveGrade={async g => { saved.push(g) }} />))
+    const select = host.querySelector('#kids-scope-grade') as HTMLSelectElement
+    await act(async () => { select.value = '2'; select.dispatchEvent(new Event('change', { bubbles: true })) })
+    await act(async () => { select.value = ''; select.dispatchEvent(new Event('change', { bubbles: true })) })
+    expect(saved).toEqual([2, null])
+    expect(host.textContent).toContain('저장했어요')
   })
 })

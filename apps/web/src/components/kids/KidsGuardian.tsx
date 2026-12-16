@@ -2,7 +2,7 @@
 'use client'
 import { GuardianGuideToday, type GuardianGuideActions } from './guide/GuardianGuideToday'
 import { loadGuardianGuideLines, sendGuideReply } from '@/app/kids/_data/guide-actions'
-import { loadGuardianScope, exportPlayCarryOver, type GuardianScopeReport } from '@/app/kids/_data/scope-actions'
+import { loadGuardianScope, exportPlayCarryOver, saveChildGrade, type GuardianScopeReport } from '@/app/kids/_data/scope-actions'
 import { PlayGuardianScope } from './PlayGuardianScope'
 import { useEffect, useRef, useState } from 'react'
 import { BookOpen, Check, Clock3, Ear, RefreshCw, Settings2 } from 'lucide-react'
@@ -87,7 +87,7 @@ function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, on
     <header className="kids-guardian-heading"><span className="kids-guardian-symbol"><Ear aria-hidden="true" /></span><div><h3>{profileName}의 소리 발자국</h3><p>스스로 고른 낱말과 함께 만난 낱말</p></div></header>
     <PlayGuardianMission mission={snapshot.mission} />
     <GuardianGuideToday childId={profileId} actions={guardianGuideActions(profileId)} />
-    <PlayGuardianScope load={scopeLoader(profileId)} exportCarry={() => exportPlayCarryOver(profileId)} />
+    <PlayGuardianScope load={scopeLoader(profileId)} exportCarry={() => exportPlayCarryOver(profileId)} saveGrade={grade => saveChildGrade(profileId, grade)} />
     <SelfWeekLine selfWeek={selfWeek} />
     <PlayGuardianNotifications feed={snapshot.notifications} refreshing={busy} onReload={onReload ? async () => {
       const next = await update('reload')

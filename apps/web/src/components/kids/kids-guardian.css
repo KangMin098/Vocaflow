@@ -120,3 +120,5 @@
 
 .kids-guardian-scope-export{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid currentColor;background:transparent;font:inherit;cursor:pointer}
 .kids-guardian-scope-export:focus-visible{outline:3px solid #183e60;outline-offset:2px}
+.kids-guardian-scope-grade{min-height:48px;padding:0 12px;border-radius:12px;font:inherit}
+.kids-guardian-scope-grade:focus-visible{outline:3px solid #183e60;outline-offset:2px}

@@ -10,7 +10,16 @@ import type { CarryOver } from '@/lib/play-content/scope'
 
 const NOT_YET = '아직 재지 않음'
 
-export function PlayGuardianScope({ load, exportCarry }: { load: () => Promise<GuardianScopeReport>; exportCarry?: () => Promise<CarryOver> }) {
+const GRADES: { value: number; label: string }[] = [{ value: 0, label: '아직 학교에 안 다녀요' }, ...[1, 2, 3, 4, 5, 6].map(g => ({ value: g, label: `초등 ${g}학년` }))]
+
+export function PlayGuardianScope({ load, exportCarry, saveGrade }: { load: () => Promise<GuardianScopeReport>; exportCarry?: () => Promise<CarryOver>; saveGrade?: (grade: number | null) => Promise<void> }) {
+  const [gradeState, setGradeState] = useState<'idle' | 'busy' | 'saved' | 'failed'>('idle')
+  const changeGrade = async (raw: string) => {
+    if (!saveGrade) return
+    const grade = raw === '' ? null : Number(raw)
+    setGradeState('busy')
+    try { await saveGrade(grade); setReport(r => r ? { ...r, schoolGrade: grade } : r); setGradeState('saved') } catch { setGradeState('failed') }
+  }
   const [saving, setSaving] = useState<'idle' | 'busy' | 'failed'>('idle')
   // 들고 갈 것(§6.2): 보호자 기기에 JSON 파일로 저장 — 다른 곳으로 보내지 않는다
   const save = async () => {
@@ -44,6 +53,10 @@ export function PlayGuardianScope({ load, exportCarry }: { load: () => Promise<G
       <dd data-testid="scope-sea">{report === null ? '…' : report.openSea.open ? `책 ${report.openSea.books}권이 기다려요` : '곧 열려요 — 섬 6 너머, 책이 이끄는 구역이에요'}</dd>
       <dt>다시 읽은 책</dt>
       <dd data-testid="scope-rereads">{report === null ? '…' : report.rereads > 0 ? `${report.rereads}번 — 스스로 푼 기록과 따로 세요` : '아직 없어요'}</dd>
+      <dt><label htmlFor="kids-scope-grade">학년</label></dt>
+      <dd>{report === null ? '…' : <><select id="kids-scope-grade" className="kids-guardian-scope-grade" value={report.schoolGrade ?? ''} disabled={!saveGrade || gradeState === 'busy'} onChange={event => void changeGrade(event.target.value)}>
+        <option value="">고르지 않음</option>{GRADES.map(g => <option key={g.value} value={g.value}>{g.label}</option>)}
+      </select>{gradeState === 'saved' && <span role="status"> 저장했어요. 다음에 열 때 판정에 반영돼요.</span>}{gradeState === 'failed' && <span role="status"> 저장하지 못했어요.</span>}</>}</dd>
       <dt>다음 앱을 해 볼 때</dt>
       <dd data-testid="scope-next">{report === null ? '…' : report.nextApp.show ? '이제 다음 앱을 함께 써 봐도 좋아요(권유예요 — 지금 앱을 그만둘 필요는 없어요)' : report.nextApp.because === 'grade-unknown' ? '아직 판정하지 않아요(학년 정보를 받으면 알려 드려요)' : '아직은 Play가 잘 맞아요'}</dd>
     </dl>}
