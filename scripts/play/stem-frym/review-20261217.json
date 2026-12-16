@@ -1,0 +1,332 @@
+{
+  "stem-frym-moths": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "영어 자연스럽고 정답 일관.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "15줄 카펫·커튼 흡음, 17줄 털·비늘 흡음, 9줄 반향정위, 11줄 대부분 나방은 귀가 없음 모두 부합.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "집 안 활동, 어른과 함께 명시, 위험 요소 없음.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ],
+  "stem-frym-bees": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "영어 무난.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "changes_requested",
+      "revision": 1,
+      "note": "loop 질문 전제가 31줄과 반대: 31줄에서 벌은 흰색이 '먹이 없음'이라고 학습함(질문은 흰 꽃에 설탕물이 있었다고 서술). 또 find_out 순서의 35줄은 '관찰'이 아니라 별도 두 번째 실험이므로 '벌 관찰' 단계와 맞지 않음. 질문을 '흰 꽃에 먹이가 없다고 배운 벌은 흰색·보라색 중 무엇을 고를까'로 고치고 순서 항목을 재정의할 것.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "야외 관찰은 어른과 함께·멀리서·만지지 않기 명시. 집 안 놀이는 안전.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ],
+  "stem-frym-tree-tea": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "영어 무난, 정답 일관.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "15줄 throughfall이 가장 큰 흐름, 19줄 나무마다 다른 차, 23줄 마시면 안 됨, 7·11줄 부합.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "마시지 않아요 명시, 집 안 활동, 불안 요소 없음.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ],
+  "stem-frym-sound-note": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "'a nut in a balloon'이 유닛 안에서 설명되지 않아 어린이가 볼트 너트를 떠올리기 쉬움. 'a small nut'/그림 보조 권장(필수 아님).",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "changes_requested",
+      "revision": 1,
+      "note": "find_out '소리는 물과 나무에서 더 빠르다'의 근거 31줄은 액체·고체와 물(약 1,500m/s)만 언급하고 '나무(wood)'는 없음. 문구를 'water and solids'로 고치거나 나무를 언급한 줄로 교체. 103줄(빨리 돌릴수록 높은 소리)과 67줄은 부합.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "어른과 함께 명시, 고무줄 튕기기는 얼굴에서 멀리 하도록 한 줄 안내를 권장하나 필수 아님.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ],
+  "stem-frym-weather": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "영어 자연스럽고 순서 정답 일관.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "15줄 물방울 합쳐져 무거워지면 비, 27→31→35줄 측정→모델→예보 순서, 39줄 항상 맞지는 않음 모두 부합.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "집 안 창가 관찰, 불안 요소 없음.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ],
+  "stem-frym-insects": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "find_out 문장 'how people make insect homes smaller'는 어색함. 'why insects are losing their homes'로 권장(필수 아님).",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "9줄 벌의 꽃가루받이로 열매, 17줄 서식지 파괴, 33줄 곤충 집 만들기 부합.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "야외는 어른과 함께·멀리서·만지지 않기 명시, 베란다 활동도 어른과 함께.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ],
+  "stem-frym-solar-life": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "영어 무난.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "3줄 사람은 먹어서·식물은 스스로 당 생성, 9줄 햇빛·물·이산화탄소, 5줄 식물 외 광합성 생물 존재 모두 부합.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "집 안 화분 활동, 위험 요소 없음.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ],
+  "stem-frym-seed-banks": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "영어 무난.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "23줄 빛·습기 차단 밀폐 용기와 약 2°C 보관 부합, 25줄 북극해 섬 부합. 사소: 부모 질문 '사람이 적은 먼 곳'은 21줄의 '식물이 있는 곳에서 멀다'와 다르니 문구 수정 권장.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "집 안 활동. 작은 씨앗은 어른이 지켜보도록 한 줄 권장(필수 아님).",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ],
+  "stem-frym-light-pollution": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "영어 무난.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "33줄 새끼 거북이 도시 불빛에 혼란, 27줄 곤충과 야외 조명, 11줄 수면 감소 부합. 질문의 'brightest light'는 달빛 반사를 따른다는 33줄을 단순화한 표현이나 허용 범위.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "집 안 활동, 어른과 함께 명시, 불안 유발 표현 없음.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ],
+  "stem-frym-tick-tock": [
+    {
+      "role": "english",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "영어 무난.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "fact",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "3·5줄 24시간 시계와 어둠 신호, 15·17줄 화면 빛이 멜라토닌을 막아 뇌가 낮으로 착각, 21줄 배터리 비유 부합.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet"
+    },
+    {
+      "role": "tone_safety",
+      "actor": "ai:claude-subagent:stem-frym-review",
+      "at": "2026-12-17T12:00:00.000Z",
+      "decision": "approved",
+      "revision": 1,
+      "note": "집 안 활동, 차분한 어조.",
+      "reviewer_kind": "ai_review",
+      "ai_model": "claude-sonnet",
+      "safetyChecklist": true
+    }
+  ]
+}
