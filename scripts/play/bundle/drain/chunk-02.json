@@ -1,0 +1,4169 @@
+{
+ "items": [
+  {
+   "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 17,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "What is different about birds? This eagle has wings that are long and wide. Are birds the only animals with wings?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "No. Some insects have wings. This dragonfly has wings. Flying fish have fins that look like wings."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "This parrot and hornbill have a bill. A bill can also be called a beak. Are birds the only animals with a bill?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "No. A platypus has a bill."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Are birds the only animals that lay eggs?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "No. Fish, frogs, snakes and turtles lay eggs."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "The male bird of paradise has bright colours. Are birds the only animals with bright colours?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "No. Beetles, ladybugs, butterflies and fish have bright colours."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "This eagle and seagull have sharp eyes. Are birds the only animals with sharp eyes?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "No. Many animals, such as cats and crocodiles, have sharp eyes."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "This cassowary and owl have sharp claws. Are birds the only animals with sharp claws?"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "No. Cuscus, kangaroos and many other animals have sharp claws."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "What makes birds different from other animals? Birds are the only animals with feathers."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Feathers are very useful. • They keep the bird warm. • They help the bird fly. • Tail feathers help the bird to steer. • The colour of their feathers helps birds to hide. • The colour of their feathers also helps birds to find a mate."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Comprehension Questions 1. Are birds the only animals that have wings? 2. What other animals have wings? 3. Are birds the only animals what lay eggs? 4. What other animals lay eggs? 5. Which PNG birds and insects are brightly coloured? 6. Why do animals need sharp eyes? 7. Why do birds and some other animals need sharp claws? 8. What makes birds different from other animals? 9. In what ways are feathers useful? 10 .Would you like to be a bird? Why? Activity Draw your favourite bird."
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "Bilum Books publishes quality educational resources for schools in Papua New Guinea. Our publishing priority is literacy. Our commitment is to help raise the standards by producing quality books at reasonable prices and in line with the PNG Department of Education Syllabus. Bilum Books runs teacher-training workshops to assist the professional development of Elementary teachers, in particular. Visit our website: www.bilumbooks.com or Facebook."
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "This product is made possible through the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in collaboration with the Global Book Alliance. It was prepared by The Asia Foundation and does not necessarily reflect the views of the ACR GCD Founding Partners or the Global Book Alliance. Any adaptation or translation of this work should not be considered an official ACR GCD translation, and ACR GCD shall not be liable for any content or errors in this translation."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "all",
+    "also",
+    "an",
+    "and",
+    "animal",
+    "any",
+    "are",
+    "at",
+    "be",
+    "bird",
+    "book",
+    "by",
+    "can",
+    "cat",
+    "children",
+    "colour",
+    "department",
+    "different",
+    "do",
+    "does",
+    "draw",
+    "education",
+    "egg",
+    "eye",
+    "favourite",
+    "find",
+    "fish",
+    "flying",
+    "for",
+    "from",
+    "has",
+    "have",
+    "help",
+    "i",
+    "in",
+    "is",
+    "it",
+    "keep",
+    "like",
+    "line",
+    "long",
+    "look",
+    "make",
+    "many",
+    "need",
+    "new",
+    "no",
+    "not",
+    "of",
+    "only",
+    "or",
+    "other",
+    "possible",
+    "question",
+    "reading",
+    "run",
+    "school",
+    "should",
+    "some",
+    "state",
+    "such",
+    "support",
+    "teacher",
+    "that",
+    "the",
+    "they",
+    "this",
+    "through",
+    "to",
+    "training",
+    "useful",
+    "very",
+    "view",
+    "visit",
+    "was",
+    "way",
+    "what",
+    "which",
+    "why",
+    "with",
+    "work",
+    "world",
+    "would",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "activity",
+    "all",
+    "also",
+    "an",
+    "and",
+    "animals",
+    "any",
+    "as",
+    "at",
+    "be",
+    "beak",
+    "bird",
+    "birds",
+    "book",
+    "books",
+    "bright",
+    "butterflies",
+    "by",
+    "can",
+    "cats",
+    "challenge",
+    "claws",
+    "colour",
+    "colours",
+    "crocodiles",
+    "different",
+    "do",
+    "does",
+    "draw",
+    "education",
+    "eggs",
+    "eyes",
+    "favourite",
+    "feathers",
+    "find",
+    "fish",
+    "fly",
+    "for",
+    "frogs",
+    "from",
+    "grand",
+    "have",
+    "help",
+    "helps",
+    "hide",
+    "in",
+    "insects",
+    "it",
+    "keep",
+    "lay",
+    "like",
+    "line",
+    "long",
+    "look",
+    "makes",
+    "many",
+    "mate",
+    "need",
+    "new",
+    "no",
+    "not",
+    "of",
+    "only",
+    "or",
+    "other",
+    "owl",
+    "parrot",
+    "possible",
+    "prices",
+    "questions",
+    "raise",
+    "runs",
+    "schools",
+    "shall",
+    "sharp",
+    "should",
+    "snakes",
+    "some",
+    "states",
+    "such",
+    "support",
+    "tail",
+    "teacher",
+    "teachers",
+    "that",
+    "the",
+    "they",
+    "this",
+    "through",
+    "to",
+    "turtles",
+    "useful",
+    "very",
+    "visit",
+    "warm",
+    "ways",
+    "what",
+    "which",
+    "why",
+    "wide",
+    "wings",
+    "with",
+    "work",
+    "world",
+    "would",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 1
+    },
+    {
+     "word": "activity",
+     "page": 15
+    },
+    {
+     "word": "all",
+     "page": 17
+    },
+    {
+     "word": "also",
+     "page": 3
+    },
+    {
+     "word": "an",
+     "page": 17
+    },
+    {
+     "word": "animals",
+     "page": 1
+    },
+    {
+     "word": "any",
+     "page": 17
+    },
+    {
+     "word": "as",
+     "page": 10
+    },
+    {
+     "word": "at",
+     "page": 16
+    },
+    {
+     "word": "be",
+     "page": 3
+    },
+    {
+     "word": "beak",
+     "page": 3
+    },
+    {
+     "word": "birds",
+     "page": 1
+    },
+    {
+     "word": "book",
+     "page": 16
+    },
+    {
+     "word": "books",
+     "page": 16
+    },
+    {
+     "word": "bright",
+     "page": 7
+    },
+    {
+     "word": "butterflies",
+     "page": 8
+    },
+    {
+     "word": "by",
+     "page": 16
+    },
+    {
+     "word": "cats",
+     "page": 10
+    },
+    {
+     "word": "challenge",
+     "page": 17
+    },
+    {
+     "word": "claws",
+     "page": 11
+    },
+    {
+     "word": "colour",
+     "page": 7
+    },
+    {
+     "word": "colours",
+     "page": 7
+    },
+    {
+     "word": "crocodiles",
+     "page": 10
+    },
+    {
+     "word": "do",
+     "page": 15
+    },
+    {
+     "word": "does",
+     "page": 17
+    },
+    {
+     "word": "draw",
+     "page": 15
+    },
+    {
+     "word": "education",
+     "page": 16
+    },
+    {
+     "word": "eggs",
+     "page": 5
+    },
+    {
+     "word": "eyes",
+     "page": 9
+    },
+    {
+     "word": "favourite",
+     "page": 15
+    },
+    {
+     "word": "feathers",
+     "page": 13
+    },
+    {
+     "word": "find",
+     "page": 14
+    },
+    {
+     "word": "fly",
+     "page": 14
+    },
+    {
+     "word": "for",
+     "page": 16
+    },
+    {
+     "word": "frogs",
+     "page": 6
+    },
+    {
+     "word": "from",
+     "page": 13
+    },
+    {
+     "word": "grand",
+     "page": 17
+    },
+    {
+     "word": "have",
+     "page": 2
+    },
+    {
+     "word": "help",
+     "page": 14
+    },
+    {
+     "word": "helps",
+     "page": 14
+    },
+    {
+     "word": "hide",
+     "page": 14
+    },
+    {
+     "word": "in",
+     "page": 15
+    },
+    {
+     "word": "insects",
+     "page": 2
+    },
+    {
+     "word": "keep",
+     "page": 14
+    },
+    {
+     "word": "lay",
+     "page": 5
+    },
+    {
+     "word": "like",
+     "page": 2
+    },
+    {
+     "word": "line",
+     "page": 16
+    },
+    {
+     "word": "look",
+     "page": 2
+    },
+    {
+     "word": "makes",
+     "page": 13
+    },
+    {
+     "word": "mate",
+     "page": 14
+    },
+    {
+     "word": "need",
+     "page": 15
+    },
+    {
+     "word": "new",
+     "page": 16
+    },
+    {
+     "word": "not",
+     "page": 17
+    },
+    {
+     "word": "of",
+     "page": 7
+    },
+    {
+     "word": "only",
+     "page": 1
+    },
+    {
+     "word": "other",
+     "page": 12
+    },
+    {
+     "word": "owl",
+     "page": 11
+    },
+    {
+     "word": "parrot",
+     "page": 3
+    },
+    {
+     "word": "possible",
+     "page": 17
+    },
+    {
+     "word": "prices",
+     "page": 16
+    },
+    {
+     "word": "questions",
+     "page": 15
+    },
+    {
+     "word": "raise",
+     "page": 16
+    },
+    {
+     "word": "runs",
+     "page": 16
+    },
+    {
+     "word": "schools",
+     "page": 16
+    },
+    {
+     "word": "shall",
+     "page": 17
+    },
+    {
+     "word": "sharp",
+     "page": 9
+    },
+    {
+     "word": "should",
+     "page": 17
+    },
+    {
+     "word": "snakes",
+     "page": 6
+    },
+    {
+     "word": "some",
+     "page": 2
+    },
+    {
+     "word": "states",
+     "page": 17
+    },
+    {
+     "word": "such",
+     "page": 10
+    },
+    {
+     "word": "support",
+     "page": 17
+    },
+    {
+     "word": "tail",
+     "page": 14
+    },
+    {
+     "word": "teacher",
+     "page": 16
+    },
+    {
+     "word": "teachers",
+     "page": 16
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "they",
+     "page": 14
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "through",
+     "page": 17
+    },
+    {
+     "word": "to",
+     "page": 14
+    },
+    {
+     "word": "turtles",
+     "page": 6
+    },
+    {
+     "word": "useful",
+     "page": 14
+    },
+    {
+     "word": "very",
+     "page": 14
+    },
+    {
+     "word": "visit",
+     "page": 16
+    },
+    {
+     "word": "warm",
+     "page": 14
+    },
+    {
+     "word": "ways",
+     "page": 15
+    },
+    {
+     "word": "what",
+     "page": 1
+    },
+    {
+     "word": "why",
+     "page": 15
+    },
+    {
+     "word": "wide",
+     "page": 1
+    },
+    {
+     "word": "wings",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 1
+    },
+    {
+     "word": "work",
+     "page": 17
+    },
+    {
+     "word": "world",
+     "page": 17
+    },
+    {
+     "word": "would",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "bookId": "08997361-f0ff-4379-abff-4be5d28953e7",
+   "title": "Pranav the Pattern Detective",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "investigate"
+   },
+   "pageCount": 13,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": ""
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Pranav the Pattern Detective Author: Aditya Swaminathan Illustrator: Jemma Jose"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "“You climb the tree. It’s your turn!” says Arjun. Pranav looks up at the tree, and says, “Okay. I will go.” “Can you see the ball?” Maansa shouts from below. But something else catches Pranav’s eye."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "“Look! It’s a beehive!” Pranav cries. Maansa looks worried. “What about all the bees?” “Don’t worry, it’s empty,” says Pranav, peering at it. “There are so many holes! And they’re all the same shape…”"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "“Why did the bees choose this shape? Why not a circle?” Pranav wonders. He imagines the hive in circles. “That would not work.”"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "“Bees are very clever,” Pranav tells his friends the next day. He has been reading all about them. “They have discovered the best shape for their home. Hexagons come together with no holes or gaps, just like a jigsaw puzzle.” Their maths teacher, Mr Das, overhears them. “The six sides of the hexagon provide more room for the bees,” he adds. “Where did they learn how to do that?” asks Pranav. Mr Das says, with a smile, “Patterns are everywhere!”"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "At the market the next day, Pranav looks carefully at the fruits and vegetables. He looks at the pineapples, ridge gourds and the insides of oranges. So many sizes, colours, shapes... but Pranav can see the patterns! “Are patterns really everywhere?” he wonders."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Pranav becomes a pattern detective!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "“There are so many things in nature that are created using repeating patterns,” Pranav tells his class the next day. “We use repeating patterns in our man-made world as well,” says Mr Das. “Why don’t you try to create something using a pattern? That can be your homework.” “What shapes shall we use to make the pattern?” Pranav asks. Mr Das writes the answer on the blackboard. Use any shape you want."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "At home, Pranav thinks about his homework. He imagines making his own hive, perhaps with squares. Or triangles. He thinks about what Mr Das said. “Patterns are everywhere.” Then, he starts seeing the patterns."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Carpet. Bookshelf. Windows. Patterns everywhere! Wherever he looks, he sees shapes coming together. “Bees are not the only clever ones,” Pranav thinks. “We use shapes and patterns for so many things!”"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "And so Pranav gets busy drawing his dream house. Red rectangular bricks. Black and white square tiles at the entrance, like in his grandmother’s house. Who knew simple shapes could make a home—for bees, for me and for you!"
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "Spot the Patterns Nature has clever ways of taking shapes and putting them together. Pranav sees this in the world around him: the outside of a pineapple,the inside of an orange, the hexagons of a beehive. Some shapes, like hexagons and squares, fit together perfectly, leaving no gaps. But others, like circles, don’t. When shapes in nature fit together in repeating patterns,leaving no gaps or holes, it is called tessellation. Pranav sees that humans also use tessellation. We repeat shapes to form patterns, and usethese patterns to design bookshelves, build castles and create works of art.A simpler word for tessellation is tiling."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "add",
+    "all",
+    "also",
+    "an",
+    "and",
+    "any",
+    "are",
+    "around",
+    "ask",
+    "at",
+    "be",
+    "been",
+    "below",
+    "best",
+    "black",
+    "busy",
+    "but",
+    "can",
+    "catch",
+    "class",
+    "colour",
+    "come",
+    "coming",
+    "could",
+    "day",
+    "did",
+    "do",
+    "dream",
+    "else",
+    "eye",
+    "fit",
+    "for",
+    "friend",
+    "from",
+    "get",
+    "go",
+    "grandmother",
+    "has",
+    "have",
+    "he",
+    "hi",
+    "home",
+    "house",
+    "how",
+    "human",
+    "i",
+    "in",
+    "inside",
+    "is",
+    "it",
+    "just",
+    "knew",
+    "learn",
+    "like",
+    "look",
+    "make",
+    "making",
+    "man",
+    "many",
+    "more",
+    "next",
+    "no",
+    "not",
+    "of",
+    "on",
+    "one",
+    "only",
+    "or",
+    "orange",
+    "other",
+    "others",
+    "outside",
+    "own",
+    "perhaps",
+    "re",
+    "reading",
+    "really",
+    "red",
+    "room",
+    "said",
+    "same",
+    "say",
+    "see",
+    "side",
+    "simple",
+    "six",
+    "size",
+    "so",
+    "some",
+    "something",
+    "start",
+    "taking",
+    "teacher",
+    "tell",
+    "tells",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "thing",
+    "think",
+    "this",
+    "to",
+    "together",
+    "tree",
+    "try",
+    "turn",
+    "up",
+    "use",
+    "very",
+    "want",
+    "way",
+    "we",
+    "well",
+    "what",
+    "when",
+    "where",
+    "white",
+    "who",
+    "why",
+    "will",
+    "window",
+    "with",
+    "word",
+    "work",
+    "world",
+    "worried",
+    "worry",
+    "would",
+    "write",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "adds",
+    "all",
+    "also",
+    "an",
+    "and",
+    "answer",
+    "any",
+    "around",
+    "art",
+    "as",
+    "asks",
+    "at",
+    "ball",
+    "be",
+    "becomes",
+    "bees",
+    "below",
+    "black",
+    "bricks",
+    "build",
+    "busy",
+    "but",
+    "can",
+    "carefully",
+    "castles",
+    "catches",
+    "choose",
+    "circle",
+    "circles",
+    "class",
+    "clever",
+    "climb",
+    "colours",
+    "come",
+    "could",
+    "create",
+    "cries",
+    "day",
+    "design",
+    "detective",
+    "do",
+    "dream",
+    "else",
+    "empty",
+    "entrance",
+    "everywhere",
+    "eye",
+    "fit",
+    "for",
+    "form",
+    "friends",
+    "from",
+    "fruits",
+    "gaps",
+    "gets",
+    "go",
+    "grandmother",
+    "have",
+    "he",
+    "holes",
+    "home",
+    "house",
+    "how",
+    "humans",
+    "i",
+    "imagines",
+    "in",
+    "inside",
+    "insides",
+    "it",
+    "just",
+    "learn",
+    "like",
+    "look",
+    "looks",
+    "make",
+    "man",
+    "many",
+    "market",
+    "more",
+    "nature",
+    "next",
+    "no",
+    "not",
+    "of",
+    "okay",
+    "on",
+    "ones",
+    "only",
+    "or",
+    "orange",
+    "oranges",
+    "others",
+    "outside",
+    "own",
+    "pattern",
+    "patterns",
+    "perhaps",
+    "provide",
+    "puzzle",
+    "really",
+    "red",
+    "room",
+    "same",
+    "says",
+    "see",
+    "sees",
+    "shall",
+    "shape",
+    "shapes",
+    "shouts",
+    "sides",
+    "six",
+    "sizes",
+    "smile",
+    "so",
+    "some",
+    "something",
+    "spot",
+    "square",
+    "squares",
+    "starts",
+    "teacher",
+    "tells",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "things",
+    "thinks",
+    "this",
+    "to",
+    "together",
+    "tree",
+    "try",
+    "turn",
+    "up",
+    "use",
+    "vegetables",
+    "very",
+    "want",
+    "ways",
+    "we",
+    "well",
+    "what",
+    "when",
+    "where",
+    "wherever",
+    "white",
+    "who",
+    "why",
+    "will",
+    "windows",
+    "with",
+    "wonders",
+    "word",
+    "work",
+    "works",
+    "world",
+    "worry",
+    "would",
+    "writes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 4
+    },
+    {
+     "word": "adds",
+     "page": 6
+    },
+    {
+     "word": "all",
+     "page": 4
+    },
+    {
+     "word": "also",
+     "page": 13
+    },
+    {
+     "word": "an",
+     "page": 13
+    },
+    {
+     "word": "answer",
+     "page": 9
+    },
+    {
+     "word": "any",
+     "page": 9
+    },
+    {
+     "word": "around",
+     "page": 13
+    },
+    {
+     "word": "art",
+     "page": 13
+    },
+    {
+     "word": "as",
+     "page": 9
+    },
+    {
+     "word": "asks",
+     "page": 6
+    },
+    {
+     "word": "at",
+     "page": 3
+    },
+    {
+     "word": "ball",
+     "page": 3
+    },
+    {
+     "word": "be",
+     "page": 4
+    },
+    {
+     "word": "becomes",
+     "page": 8
+    },
+    {
+     "word": "bees",
+     "page": 4
+    },
+    {
+     "word": "below",
+     "page": 3
+    },
+    {
+     "word": "bricks",
+     "page": 12
+    },
+    {
+     "word": "build",
+     "page": 13
+    },
+    {
+     "word": "busy",
+     "page": 12
+    },
+    {
+     "word": "but",
+     "page": 3
+    },
+    {
+     "word": "carefully",
+     "page": 7
+    },
+    {
+     "word": "castles",
+     "page": 13
+    },
+    {
+     "word": "catches",
+     "page": 3
+    },
+    {
+     "word": "choose",
+     "page": 5
+    },
+    {
+     "word": "circle",
+     "page": 5
+    },
+    {
+     "word": "circles",
+     "page": 5
+    },
+    {
+     "word": "class",
+     "page": 9
+    },
+    {
+     "word": "clever",
+     "page": 6
+    },
+    {
+     "word": "climb",
+     "page": 3
+    },
+    {
+     "word": "colours",
+     "page": 7
+    },
+    {
+     "word": "come",
+     "page": 6
+    },
+    {
+     "word": "could",
+     "page": 12
+    },
+    {
+     "word": "create",
+     "page": 9
+    },
+    {
+     "word": "cries",
+     "page": 4
+    },
+    {
+     "word": "day",
+     "page": 6
+    },
+    {
+     "word": "design",
+     "page": 13
+    },
+    {
+     "word": "detective",
+     "page": 2
+    },
+    {
+     "word": "do",
+     "page": 6
+    },
+    {
+     "word": "dream",
+     "page": 12
+    },
+    {
+     "word": "else",
+     "page": 3
+    },
+    {
+     "word": "empty",
+     "page": 4
+    },
+    {
+     "word": "entrance",
+     "page": 12
+    },
+    {
+     "word": "everywhere",
+     "page": 6
+    },
+    {
+     "word": "eye",
+     "page": 3
+    },
+    {
+     "word": "fit",
+     "page": 13
+    },
+    {
+     "word": "for",
+     "page": 6
+    },
+    {
+     "word": "form",
+     "page": 13
+    },
+    {
+     "word": "friends",
+     "page": 6
+    },
+    {
+     "word": "from",
+     "page": 3
+    },
+    {
+     "word": "fruits",
+     "page": 7
+    },
+    {
+     "word": "gaps",
+     "page": 6
+    },
+    {
+     "word": "gets",
+     "page": 12
+    },
+    {
+     "word": "go",
+     "page": 3
+    },
+    {
+     "word": "grandmother",
+     "page": 12
+    },
+    {
+     "word": "have",
+     "page": 6
+    },
+    {
+     "word": "he",
+     "page": 5
+    },
+    {
+     "word": "holes",
+     "page": 4
+    },
+    {
+     "word": "home",
+     "page": 6
+    },
+    {
+     "word": "house",
+     "page": 12
+    },
+    {
+     "word": "humans",
+     "page": 13
+    },
+    {
+     "word": "imagines",
+     "page": 5
+    },
+    {
+     "word": "in",
+     "page": 5
+    },
+    {
+     "word": "inside",
+     "page": 7
+    },
+    {
+     "word": "insides",
+     "page": 7
+    },
+    {
+     "word": "just",
+     "page": 6
+    },
+    {
+     "word": "learn",
+     "page": 6
+    },
+    {
+     "word": "like",
+     "page": 6
+    },
+    {
+     "word": "look",
+     "page": 3
+    },
+    {
+     "word": "looks",
+     "page": 3
+    },
+    {
+     "word": "make",
+     "page": 9
+    },
+    {
+     "word": "man",
+     "page": 9
+    },
+    {
+     "word": "market",
+     "page": 7
+    },
+    {
+     "word": "nature",
+     "page": 9
+    },
+    {
+     "word": "not",
+     "page": 5
+    },
+    {
+     "word": "of",
+     "page": 6
+    },
+    {
+     "word": "okay",
+     "page": 3
+    },
+    {
+     "word": "on",
+     "page": 9
+    },
+    {
+     "word": "ones",
+     "page": 11
+    },
+    {
+     "word": "only",
+     "page": 11
+    },
+    {
+     "word": "oranges",
+     "page": 7
+    },
+    {
+     "word": "others",
+     "page": 13
+    },
+    {
+     "word": "outside",
+     "page": 13
+    },
+    {
+     "word": "own",
+     "page": 10
+    },
+    {
+     "word": "pattern",
+     "page": 2
+    },
+    {
+     "word": "patterns",
+     "page": 6
+    },
+    {
+     "word": "perhaps",
+     "page": 10
+    },
+    {
+     "word": "provide",
+     "page": 6
+    },
+    {
+     "word": "puzzle",
+     "page": 6
+    },
+    {
+     "word": "really",
+     "page": 7
+    },
+    {
+     "word": "room",
+     "page": 6
+    },
+    {
+     "word": "says",
+     "page": 3
+    },
+    {
+     "word": "sees",
+     "page": 11
+    },
+    {
+     "word": "shall",
+     "page": 9
+    },
+    {
+     "word": "shape",
+     "page": 4
+    },
+    {
+     "word": "shapes",
+     "page": 7
+    },
+    {
+     "word": "shouts",
+     "page": 3
+    },
+    {
+     "word": "sides",
+     "page": 6
+    },
+    {
+     "word": "sizes",
+     "page": 7
+    },
+    {
+     "word": "smile",
+     "page": 6
+    },
+    {
+     "word": "so",
+     "page": 4
+    },
+    {
+     "word": "some",
+     "page": 13
+    },
+    {
+     "word": "something",
+     "page": 3
+    },
+    {
+     "word": "spot",
+     "page": 13
+    },
+    {
+     "word": "square",
+     "page": 10
+    },
+    {
+     "word": "squares",
+     "page": 10
+    },
+    {
+     "word": "starts",
+     "page": 10
+    },
+    {
+     "word": "teacher",
+     "page": 6
+    },
+    {
+     "word": "tells",
+     "page": 6
+    },
+    {
+     "word": "that",
+     "page": 5
+    },
+    {
+     "word": "then",
+     "page": 10
+    },
+    {
+     "word": "there",
+     "page": 4
+    },
+    {
+     "word": "they",
+     "page": 4
+    },
+    {
+     "word": "things",
+     "page": 9
+    },
+    {
+     "word": "thinks",
+     "page": 10
+    },
+    {
+     "word": "this",
+     "page": 5
+    },
+    {
+     "word": "to",
+     "page": 6
+    },
+    {
+     "word": "together",
+     "page": 6
+    },
+    {
+     "word": "tree",
+     "page": 3
+    },
+    {
+     "word": "try",
+     "page": 9
+    },
+    {
+     "word": "turn",
+     "page": 3
+    },
+    {
+     "word": "up",
+     "page": 3
+    },
+    {
+     "word": "use",
+     "page": 9
+    },
+    {
+     "word": "vegetables",
+     "page": 7
+    },
+    {
+     "word": "very",
+     "page": 6
+    },
+    {
+     "word": "want",
+     "page": 9
+    },
+    {
+     "word": "ways",
+     "page": 13
+    },
+    {
+     "word": "we",
+     "page": 9
+    },
+    {
+     "word": "well",
+     "page": 9
+    },
+    {
+     "word": "what",
+     "page": 4
+    },
+    {
+     "word": "when",
+     "page": 13
+    },
+    {
+     "word": "wherever",
+     "page": 11
+    },
+    {
+     "word": "who",
+     "page": 12
+    },
+    {
+     "word": "why",
+     "page": 5
+    },
+    {
+     "word": "will",
+     "page": 3
+    },
+    {
+     "word": "windows",
+     "page": 11
+    },
+    {
+     "word": "with",
+     "page": 6
+    },
+    {
+     "word": "wonders",
+     "page": 5
+    },
+    {
+     "word": "word",
+     "page": 13
+    },
+    {
+     "word": "work",
+     "page": 5
+    },
+    {
+     "word": "works",
+     "page": 13
+    },
+    {
+     "word": "world",
+     "page": 9
+    },
+    {
+     "word": "worry",
+     "page": 4
+    },
+    {
+     "word": "would",
+     "page": 5
+    },
+    {
+     "word": "writes",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "title": "Aku and her ice cream",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "One day, mother was cooking. She called, \"Abena, Ajua, Akwasi, Aku, food is ready! Bring your plates!\" Mother gave each of them some fufu. She gave them some soup. Then she gave them some meat. She said to them, \"Go and sit down and eat.\""
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Aku looked at her fufu. She looked at her soup. Then she looked at her meat. She put her plate down angrily and cried. Mother asked, \"Aku, what is wrong with you?\" \"My meat is the smallest,\" Aku cried. \"But you are the youngest,\" mother said."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Aku cried harder. She threw herself on the ground. Mother did not want Aku to cry. She called loudly, \"Abena, Ajua, Akwasi, bring your food quickly!\" The children brought their food. \"Now Aku, pick the meat you like,\" mother said."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Aku smiled happily. She looked hard at Akwasi's meat and thought, \"Akwasi's meat is big.\" She looked hard at Ajua's meat, and thought, \"Ajua's meat is bigger.\" She looked hard at Abena's meat. Abena's meat was the biggest. She said to mother, \"I want Abena's meat.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"Abena, give your meat to Aku and take hers,\" mother said. Abena was unhappy. But she did not want to disobey mother. So she gave her meat to Aku. \"Mmmm, this meat will be sweet,\" Aku said. She sat on a stool and ate happily."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Pii! Pii! It was the ice cream man outside. He rode a big bicycle with a small horn. Aku loved ice cream. \"Abena, get my bag,\" mother said. \"I want to buy ice cream for all of you.\" Abena brought mother's bag."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "\"Four ice creams, please,\" mother said to the ice cream man. She paid and gave each child an ice cream. \"One, two, three, four,\" counted Aku. She looked at her ice cream. It was small. She looked hard at Akwasi's ice cream. It was smaller than hers."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "She looked harder at Ajua's ice cream. It was the smallest of all. She was happy. \"My ice cream is the biggest,\" she thought. \"Wait,\" she thought. \"I must see Abena's ice cream too.\" She moved closer to Abena. Then she opened her mouth wide and cried."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "\"What is the matter, Aku?\" mother asked. \"Abena's ice cream is bigger than mine,\" she cried. Mother said, \"Aku you are a greedy girl!\" Aku cried harder. She threw herself on the ground. Mother was unhappy. She did not want Aku to cry."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Mother said to Abena, \"Please give your ice cream to Aku and take hers.\" Abena was unhappy, but she did not want to disobey mother. She gave the ice cream to Aku. Aku's eyes shone with happiness. She looked at the big ice cream and smiled."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "\"Mmmm, this ice cream looks good,\" said Aku. She opened her mouth wide and took a big bite. \"Ajiish!\" she shouted suddenly and spat out the ice cream. \"What is the matter now?\" mother asked. \"This ice cream is bitter,\" wailed Aku."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Mother took Aku's ice cream and bit into it. She frowned. \"There is something wrong with this. It is spoilt,\" she said. Then mother added, \"Sorry Aku, you cannot have another one. Now do you see that it is bad to be greedy?\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "an",
+    "and",
+    "another",
+    "are",
+    "at",
+    "bad",
+    "bag",
+    "be",
+    "big",
+    "bigger",
+    "biggest",
+    "bit",
+    "bring",
+    "brought",
+    "but",
+    "buy",
+    "cannot",
+    "child",
+    "children",
+    "closer",
+    "cooking",
+    "day",
+    "did",
+    "do",
+    "down",
+    "each",
+    "eat",
+    "eye",
+    "food",
+    "for",
+    "four",
+    "gave",
+    "get",
+    "girl",
+    "give",
+    "go",
+    "good",
+    "happily",
+    "happy",
+    "hard",
+    "have",
+    "he",
+    "herself",
+    "i",
+    "ice",
+    "into",
+    "is",
+    "it",
+    "like",
+    "look",
+    "man",
+    "matter",
+    "mine",
+    "mother",
+    "mouth",
+    "must",
+    "not",
+    "now",
+    "of",
+    "on",
+    "one",
+    "out",
+    "outside",
+    "pick",
+    "please",
+    "put",
+    "quickly",
+    "ready",
+    "said",
+    "see",
+    "she",
+    "sit",
+    "small",
+    "so",
+    "some",
+    "something",
+    "sorry",
+    "take",
+    "than",
+    "that",
+    "the",
+    "then",
+    "there",
+    "this",
+    "thought",
+    "three",
+    "to",
+    "too",
+    "took",
+    "two",
+    "wait",
+    "want",
+    "was",
+    "what",
+    "will",
+    "with",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "an",
+    "and",
+    "angrily",
+    "another",
+    "at",
+    "bad",
+    "bag",
+    "be",
+    "bicycle",
+    "big",
+    "bigger",
+    "biggest",
+    "bit",
+    "bite",
+    "bring",
+    "but",
+    "buy",
+    "cannot",
+    "child",
+    "closer",
+    "cream",
+    "creams",
+    "cry",
+    "day",
+    "do",
+    "down",
+    "each",
+    "eat",
+    "eyes",
+    "food",
+    "for",
+    "four",
+    "get",
+    "girl",
+    "give",
+    "go",
+    "good",
+    "greedy",
+    "ground",
+    "happily",
+    "happy",
+    "hard",
+    "have",
+    "he",
+    "herself",
+    "horn",
+    "i",
+    "ice",
+    "into",
+    "it",
+    "like",
+    "looks",
+    "loudly",
+    "man",
+    "matter",
+    "meat",
+    "mine",
+    "mother",
+    "mouth",
+    "must",
+    "not",
+    "now",
+    "of",
+    "on",
+    "one",
+    "out",
+    "outside",
+    "pick",
+    "plate",
+    "plates",
+    "please",
+    "put",
+    "quickly",
+    "ready",
+    "see",
+    "she",
+    "sit",
+    "small",
+    "so",
+    "some",
+    "something",
+    "sorry",
+    "soup",
+    "stool",
+    "suddenly",
+    "sweet",
+    "take",
+    "than",
+    "that",
+    "the",
+    "then",
+    "there",
+    "this",
+    "thought",
+    "three",
+    "to",
+    "too",
+    "two",
+    "wait",
+    "want",
+    "what",
+    "wide",
+    "will",
+    "with",
+    "wrong",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 6
+    },
+    {
+     "word": "an",
+     "page": 7
+    },
+    {
+     "word": "angrily",
+     "page": 2
+    },
+    {
+     "word": "another",
+     "page": 12
+    },
+    {
+     "word": "at",
+     "page": 2
+    },
+    {
+     "word": "bad",
+     "page": 12
+    },
+    {
+     "word": "bag",
+     "page": 6
+    },
+    {
+     "word": "be",
+     "page": 5
+    },
+    {
+     "word": "bicycle",
+     "page": 6
+    },
+    {
+     "word": "bigger",
+     "page": 4
+    },
+    {
+     "word": "biggest",
+     "page": 4
+    },
+    {
+     "word": "bit",
+     "page": 12
+    },
+    {
+     "word": "bite",
+     "page": 11
+    },
+    {
+     "word": "bring",
+     "page": 1
+    },
+    {
+     "word": "but",
+     "page": 2
+    },
+    {
+     "word": "buy",
+     "page": 6
+    },
+    {
+     "word": "cannot",
+     "page": 12
+    },
+    {
+     "word": "child",
+     "page": 7
+    },
+    {
+     "word": "closer",
+     "page": 8
+    },
+    {
+     "word": "cream",
+     "page": 6
+    },
+    {
+     "word": "creams",
+     "page": 7
+    },
+    {
+     "word": "cry",
+     "page": 3
+    },
+    {
+     "word": "day",
+     "page": 1
+    },
+    {
+     "word": "do",
+     "page": 12
+    },
+    {
+     "word": "down",
+     "page": 1
+    },
+    {
+     "word": "each",
+     "page": 1
+    },
+    {
+     "word": "eat",
+     "page": 1
+    },
+    {
+     "word": "eyes",
+     "page": 10
+    },
+    {
+     "word": "food",
+     "page": 1
+    },
+    {
+     "word": "for",
+     "page": 6
+    },
+    {
+     "word": "get",
+     "page": 6
+    },
+    {
+     "word": "girl",
+     "page": 9
+    },
+    {
+     "word": "give",
+     "page": 5
+    },
+    {
+     "word": "go",
+     "page": 1
+    },
+    {
+     "word": "good",
+     "page": 11
+    },
+    {
+     "word": "greedy",
+     "page": 9
+    },
+    {
+     "word": "ground",
+     "page": 3
+    },
+    {
+     "word": "happily",
+     "page": 4
+    },
+    {
+     "word": "happy",
+     "page": 8
+    },
+    {
+     "word": "hard",
+     "page": 4
+    },
+    {
+     "word": "have",
+     "page": 12
+    },
+    {
+     "word": "he",
+     "page": 6
+    },
+    {
+     "word": "herself",
+     "page": 3
+    },
+    {
+     "word": "horn",
+     "page": 6
+    },
+    {
+     "word": "ice",
+     "page": 6
+    },
+    {
+     "word": "into",
+     "page": 12
+    },
+    {
+     "word": "like",
+     "page": 3
+    },
+    {
+     "word": "looks",
+     "page": 11
+    },
+    {
+     "word": "loudly",
+     "page": 3
+    },
+    {
+     "word": "man",
+     "page": 6
+    },
+    {
+     "word": "matter",
+     "page": 9
+    },
+    {
+     "word": "meat",
+     "page": 1
+    },
+    {
+     "word": "mine",
+     "page": 9
+    },
+    {
+     "word": "mother",
+     "page": 1
+    },
+    {
+     "word": "mouth",
+     "page": 8
+    },
+    {
+     "word": "must",
+     "page": 8
+    },
+    {
+     "word": "not",
+     "page": 3
+    },
+    {
+     "word": "now",
+     "page": 3
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "out",
+     "page": 11
+    },
+    {
+     "word": "outside",
+     "page": 6
+    },
+    {
+     "word": "pick",
+     "page": 3
+    },
+    {
+     "word": "plate",
+     "page": 1
+    },
+    {
+     "word": "plates",
+     "page": 1
+    },
+    {
+     "word": "please",
+     "page": 7
+    },
+    {
+     "word": "put",
+     "page": 2
+    },
+    {
+     "word": "quickly",
+     "page": 3
+    },
+    {
+     "word": "ready",
+     "page": 1
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "sit",
+     "page": 1
+    },
+    {
+     "word": "so",
+     "page": 5
+    },
+    {
+     "word": "some",
+     "page": 1
+    },
+    {
+     "word": "something",
+     "page": 12
+    },
+    {
+     "word": "sorry",
+     "page": 12
+    },
+    {
+     "word": "soup",
+     "page": 1
+    },
+    {
+     "word": "stool",
+     "page": 5
+    },
+    {
+     "word": "suddenly",
+     "page": 11
+    },
+    {
+     "word": "sweet",
+     "page": 5
+    },
+    {
+     "word": "take",
+     "page": 5
+    },
+    {
+     "word": "than",
+     "page": 7
+    },
+    {
+     "word": "that",
+     "page": 12
+    },
+    {
+     "word": "then",
+     "page": 1
+    },
+    {
+     "word": "there",
+     "page": 12
+    },
+    {
+     "word": "this",
+     "page": 5
+    },
+    {
+     "word": "thought",
+     "page": 4
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "too",
+     "page": 8
+    },
+    {
+     "word": "wait",
+     "page": 8
+    },
+    {
+     "word": "want",
+     "page": 3
+    },
+    {
+     "word": "what",
+     "page": 2
+    },
+    {
+     "word": "wide",
+     "page": 8
+    },
+    {
+     "word": "will",
+     "page": 5
+    },
+    {
+     "word": "with",
+     "page": 2
+    },
+    {
+     "word": "wrong",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+   "title": "Drum",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "세계·사람",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "The drum has always been an important musical instrument in our community. We love drums! We have drums of different sizes: big, medium-sized and small."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "We play drums using beaters, or with our fingers. We play drums for various reasons. We play drums with songs and dances, for feasts and in bad times."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Drums enrich songs and make people want to dance. Drums make ceremonies colourful. We play drums during ceremonies for marriage and child naming. We play drums when celebrating a new harvest or a twin birth."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "We sound drums to announce grief and call people when death occurs."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "We sound drums to call people to clean wells, clear roads, or to build a hut for a needy old person. We sound drums to call people when cattle are stolen in our village."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "We sound drums to gather people for meetings at our chief's palace."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Drums call people to go to church for prayers on Sundays, and other prayer days. We also play drums to enrich songs when singing in churches."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The big drum sounds, \"An a bul mba, an a bul mba-mba-mba-mba bul.\" The small drums sing in their high pitches, \"Tindiri, tindiri tindiri ti.\" Together they chorus, \"Tindiri mba, tindiri mba-mba-mba-mba, tindiri ti!\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "also",
+    "always",
+    "an",
+    "and",
+    "are",
+    "at",
+    "bad",
+    "been",
+    "big",
+    "call",
+    "child",
+    "church",
+    "clean",
+    "clear",
+    "dance",
+    "day",
+    "different",
+    "for",
+    "go",
+    "has",
+    "have",
+    "high",
+    "important",
+    "in",
+    "love",
+    "make",
+    "meeting",
+    "new",
+    "of",
+    "old",
+    "on",
+    "or",
+    "other",
+    "people",
+    "person",
+    "play",
+    "sing",
+    "size",
+    "small",
+    "song",
+    "the",
+    "they",
+    "time",
+    "times",
+    "to",
+    "together",
+    "village",
+    "want",
+    "we",
+    "well",
+    "when",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "also",
+    "always",
+    "an",
+    "and",
+    "announce",
+    "at",
+    "bad",
+    "big",
+    "build",
+    "call",
+    "child",
+    "clean",
+    "clear",
+    "colourful",
+    "dance",
+    "dances",
+    "days",
+    "different",
+    "drum",
+    "drums",
+    "during",
+    "feasts",
+    "fingers",
+    "for",
+    "gather",
+    "go",
+    "have",
+    "high",
+    "important",
+    "in",
+    "love",
+    "make",
+    "new",
+    "of",
+    "old",
+    "on",
+    "or",
+    "other",
+    "palace",
+    "people",
+    "person",
+    "play",
+    "reasons",
+    "roads",
+    "sing",
+    "sizes",
+    "small",
+    "songs",
+    "sound",
+    "sounds",
+    "the",
+    "they",
+    "times",
+    "to",
+    "together",
+    "village",
+    "want",
+    "we",
+    "wells",
+    "when",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "also",
+     "page": 7
+    },
+    {
+     "word": "always",
+     "page": 1
+    },
+    {
+     "word": "an",
+     "page": 1
+    },
+    {
+     "word": "announce",
+     "page": 4
+    },
+    {
+     "word": "at",
+     "page": 6
+    },
+    {
+     "word": "bad",
+     "page": 2
+    },
+    {
+     "word": "build",
+     "page": 5
+    },
+    {
+     "word": "call",
+     "page": 4
+    },
+    {
+     "word": "child",
+     "page": 3
+    },
+    {
+     "word": "clean",
+     "page": 5
+    },
+    {
+     "word": "clear",
+     "page": 5
+    },
+    {
+     "word": "colourful",
+     "page": 3
+    },
+    {
+     "word": "dance",
+     "page": 2
+    },
+    {
+     "word": "dances",
+     "page": 2
+    },
+    {
+     "word": "days",
+     "page": 7
+    },
+    {
+     "word": "drum",
+     "page": 1
+    },
+    {
+     "word": "drums",
+     "page": 1
+    },
+    {
+     "word": "during",
+     "page": 3
+    },
+    {
+     "word": "feasts",
+     "page": 2
+    },
+    {
+     "word": "fingers",
+     "page": 2
+    },
+    {
+     "word": "for",
+     "page": 2
+    },
+    {
+     "word": "gather",
+     "page": 6
+    },
+    {
+     "word": "go",
+     "page": 7
+    },
+    {
+     "word": "have",
+     "page": 1
+    },
+    {
+     "word": "high",
+     "page": 8
+    },
+    {
+     "word": "important",
+     "page": 1
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "love",
+     "page": 1
+    },
+    {
+     "word": "make",
+     "page": 3
+    },
+    {
+     "word": "new",
+     "page": 3
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "old",
+     "page": 5
+    },
+    {
+     "word": "on",
+     "page": 7
+    },
+    {
+     "word": "other",
+     "page": 7
+    },
+    {
+     "word": "palace",
+     "page": 6
+    },
+    {
+     "word": "people",
+     "page": 3
+    },
+    {
+     "word": "person",
+     "page": 5
+    },
+    {
+     "word": "play",
+     "page": 2
+    },
+    {
+     "word": "reasons",
+     "page": 2
+    },
+    {
+     "word": "roads",
+     "page": 5
+    },
+    {
+     "word": "sing",
+     "page": 8
+    },
+    {
+     "word": "sizes",
+     "page": 1
+    },
+    {
+     "word": "songs",
+     "page": 2
+    },
+    {
+     "word": "sound",
+     "page": 4
+    },
+    {
+     "word": "sounds",
+     "page": 8
+    },
+    {
+     "word": "they",
+     "page": 8
+    },
+    {
+     "word": "times",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 3
+    },
+    {
+     "word": "together",
+     "page": 8
+    },
+    {
+     "word": "village",
+     "page": 5
+    },
+    {
+     "word": "want",
+     "page": 3
+    },
+    {
+     "word": "we",
+     "page": 1
+    },
+    {
+     "word": "wells",
+     "page": 5
+    },
+    {
+     "word": "when",
+     "page": 3
+    },
+    {
+     "word": "with",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+   "title": "Have You Ever Climbed a Tree?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "investigate"
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I love trees. I love eating their fruits and smelling their flowers. And most of all, I love climbing them. I want to climb every different kind of tree in the world."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I want to climb a jackfruit tree. It has a thick trunk for a good footing, and strong, sturdy branches to hold my weight. But I will need to watch out for falling fruit!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I want to climb a chinar tree. In autumn, it glows with bright, red leaves, and becomes the best hiding place. But, in the winter, there are no leaves left to hide in."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I want to climb a betelnut tree. Climbing would be easier if there were branches on the trunk. But I will take it as a challenge and hop, hop, hop to the top!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I want to climb a moringa tree. It looks easy to climb, at least to me. But the trunk is so thin that the higher I climb, the more it will bend downwards."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I want to climb a mangrove tree, with its spindly branches and giant, exposed roots. But to climb a mangrove tree, I will have to splash through muddy, crocodile-filled water first."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I want to climb a khejri tree. It would be tricky to climb the many thin, thorny branches. But I will twist and dodge and avoid getting pricked."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I can’t wait to climb trees all across the country. Can you name the different trees in the pictures and mark them on the map?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "across",
+    "all",
+    "and",
+    "are",
+    "at",
+    "autumn",
+    "be",
+    "best",
+    "but",
+    "can",
+    "country",
+    "different",
+    "easy",
+    "eating",
+    "every",
+    "first",
+    "for",
+    "getting",
+    "good",
+    "has",
+    "have",
+    "hold",
+    "i",
+    "if",
+    "in",
+    "is",
+    "it",
+    "kind",
+    "least",
+    "leave",
+    "look",
+    "love",
+    "many",
+    "map",
+    "more",
+    "most",
+    "name",
+    "need",
+    "no",
+    "of",
+    "on",
+    "out",
+    "picture",
+    "place",
+    "red",
+    "so",
+    "strong",
+    "take",
+    "that",
+    "the",
+    "there",
+    "through",
+    "to",
+    "top",
+    "tree",
+    "wait",
+    "want",
+    "watch",
+    "water",
+    "were",
+    "will",
+    "winter",
+    "with",
+    "world",
+    "would",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "across",
+    "all",
+    "and",
+    "as",
+    "at",
+    "be",
+    "becomes",
+    "bend",
+    "branches",
+    "bright",
+    "but",
+    "can",
+    "challenge",
+    "climb",
+    "country",
+    "crocodile",
+    "different",
+    "easy",
+    "every",
+    "first",
+    "flowers",
+    "for",
+    "fruit",
+    "fruits",
+    "giant",
+    "glows",
+    "good",
+    "have",
+    "hide",
+    "hold",
+    "hop",
+    "i",
+    "if",
+    "in",
+    "it",
+    "kind",
+    "least",
+    "leaves",
+    "looks",
+    "love",
+    "many",
+    "map",
+    "mark",
+    "more",
+    "most",
+    "muddy",
+    "name",
+    "need",
+    "no",
+    "of",
+    "on",
+    "out",
+    "pictures",
+    "place",
+    "red",
+    "so",
+    "splash",
+    "strong",
+    "take",
+    "that",
+    "the",
+    "there",
+    "thick",
+    "thin",
+    "thorny",
+    "through",
+    "to",
+    "top",
+    "tree",
+    "trees",
+    "trunk",
+    "twist",
+    "wait",
+    "want",
+    "watch",
+    "water",
+    "will",
+    "winter",
+    "with",
+    "world",
+    "would",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "across",
+     "page": 8
+    },
+    {
+     "word": "all",
+     "page": 1
+    },
+    {
+     "word": "as",
+     "page": 4
+    },
+    {
+     "word": "at",
+     "page": 5
+    },
+    {
+     "word": "be",
+     "page": 4
+    },
+    {
+     "word": "becomes",
+     "page": 3
+    },
+    {
+     "word": "bend",
+     "page": 5
+    },
+    {
+     "word": "branches",
+     "page": 2
+    },
+    {
+     "word": "bright",
+     "page": 3
+    },
+    {
+     "word": "but",
+     "page": 2
+    },
+    {
+     "word": "challenge",
+     "page": 4
+    },
+    {
+     "word": "climb",
+     "page": 1
+    },
+    {
+     "word": "country",
+     "page": 8
+    },
+    {
+     "word": "crocodile",
+     "page": 6
+    },
+    {
+     "word": "easy",
+     "page": 5
+    },
+    {
+     "word": "every",
+     "page": 1
+    },
+    {
+     "word": "flowers",
+     "page": 1
+    },
+    {
+     "word": "for",
+     "page": 2
+    },
+    {
+     "word": "fruit",
+     "page": 1
+    },
+    {
+     "word": "fruits",
+     "page": 1
+    },
+    {
+     "word": "giant",
+     "page": 6
+    },
+    {
+     "word": "glows",
+     "page": 3
+    },
+    {
+     "word": "good",
+     "page": 2
+    },
+    {
+     "word": "have",
+     "page": 6
+    },
+    {
+     "word": "hide",
+     "page": 3
+    },
+    {
+     "word": "hold",
+     "page": 2
+    },
+    {
+     "word": "hop",
+     "page": 4
+    },
+    {
+     "word": "if",
+     "page": 4
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "kind",
+     "page": 1
+    },
+    {
+     "word": "least",
+     "page": 5
+    },
+    {
+     "word": "leaves",
+     "page": 3
+    },
+    {
+     "word": "looks",
+     "page": 5
+    },
+    {
+     "word": "love",
+     "page": 1
+    },
+    {
+     "word": "map",
+     "page": 8
+    },
+    {
+     "word": "mark",
+     "page": 8
+    },
+    {
+     "word": "most",
+     "page": 1
+    },
+    {
+     "word": "muddy",
+     "page": 6
+    },
+    {
+     "word": "name",
+     "page": 8
+    },
+    {
+     "word": "need",
+     "page": 2
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 4
+    },
+    {
+     "word": "out",
+     "page": 2
+    },
+    {
+     "word": "pictures",
+     "page": 8
+    },
+    {
+     "word": "place",
+     "page": 3
+    },
+    {
+     "word": "so",
+     "page": 5
+    },
+    {
+     "word": "splash",
+     "page": 6
+    },
+    {
+     "word": "strong",
+     "page": 2
+    },
+    {
+     "word": "take",
+     "page": 4
+    },
+    {
+     "word": "that",
+     "page": 5
+    },
+    {
+     "word": "there",
+     "page": 3
+    },
+    {
+     "word": "thick",
+     "page": 2
+    },
+    {
+     "word": "thin",
+     "page": 5
+    },
+    {
+     "word": "thorny",
+     "page": 7
+    },
+    {
+     "word": "through",
+     "page": 6
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "top",
+     "page": 4
+    },
+    {
+     "word": "tree",
+     "page": 1
+    },
+    {
+     "word": "trees",
+     "page": 1
+    },
+    {
+     "word": "trunk",
+     "page": 2
+    },
+    {
+     "word": "twist",
+     "page": 7
+    },
+    {
+     "word": "wait",
+     "page": 8
+    },
+    {
+     "word": "want",
+     "page": 1
+    },
+    {
+     "word": "watch",
+     "page": 2
+    },
+    {
+     "word": "water",
+     "page": 6
+    },
+    {
+     "word": "will",
+     "page": 2
+    },
+    {
+     "word": "winter",
+     "page": 3
+    },
+    {
+     "word": "with",
+     "page": 3
+    },
+    {
+     "word": "world",
+     "page": 1
+    },
+    {
+     "word": "would",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "0943db90-c939-4fd7-9935-b9b4abaa9de5",
+   "title": "Big 5 Safari",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 14,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Our safari started in the afternoon with a 3pm train ride to the tourist town of Voi in Taita-Taveta County. The train station was magnificent with several restaurants where we could have a snack. There was a big lounge where everyone sat and relaxed."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The train traversed through the beautiful landscapes of Tsavo National Park. We saw warthogs, gazelle, dik-dik, guinea fowl, baboons, zebras and a pack of wild dogs. It was very exciting. We knew there was more to come as we settled in the hotel for the night."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "We woke up early to beautiful views of the hills surrounding the town. A tour van picked us up from our hotel and off we went. We could even see Mt. Kilimanjaro as we went into the dry and dusty savannah wilderness."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Our first stop was at an open field where we came across a lone rhinoceros. When we moved closer, he was alert. He looked at us keenly. Then, slowly, he turned around and walked towards a mud pit."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Our guide explained that the rhinos like to cover themselves in mud. This way, they get rid of pests on their skin and keep themselves cool from the scorching sun. The huge rhino dipped himself in a mud pond and sank in slowly. It looked so refreshing for him."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "We moved on, coming across several other small animals. And then, there was a huge herd of buffaloes. The buffalo calves were standing under their mothers. Our guide told us that is how they get protection from the hot sun and stay hidden from predators."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "The buffalos were grazing on the beautiful brown grass, chewing lazily in what seemed to be slow motion. They seemed to be enjoying themselves. Buffalo horns can be as wide as the height of a grown man."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A huge roar was heard and, suddenly, commotion ensued from the herd. On the far end, we saw dust and animals running in all directions. What a spectacular sight it was! A huge male lion was chasing after a wildebeest and it soon pounced on it. Our guide told us this was rare as the lionesses hunt for the pride."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "The wildlife service was conducting a census of all the animals. They passed overhead in green helicopters with rangers and scientists collecting data. The census is conducted every three years to establish the wildlife population."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "The lion dragged its kill to a nearby acacia tree. A leopard sat inconspicuously on a branch of the tree. He had a menacing look in his eyes. \"The leopard is a solitary predator and encounters with its kind are always violent,\" said our guide."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "It was now late afternoon and many animals had gathered near the watering holes to drink and play. Big elephants drank and sprayed water on themselves to cool down. They were magnificent. We spent over an hour looking at them without getting bored."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "The sun was fading behind the hills as we drove towards the park gate to make it before it got dark. Visitors are not allowed in the park after dark. We left the animals behind and what a beautiful day it was!"
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "We were soon at the Sala Park gate, near the coastal town of Malindi. We were spending our night in Malindi before travelling back home."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "1. What animals are the Big 5? 2. Name the parks in your country. 3. Which is your favourite animal? 4. What is a census? 5. Why do you think visitors are not allowed in the park after dark?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "across",
+    "after",
+    "afternoon",
+    "all",
+    "always",
+    "an",
+    "and",
+    "animal",
+    "are",
+    "around",
+    "at",
+    "back",
+    "be",
+    "beautiful",
+    "before",
+    "behind",
+    "big",
+    "bored",
+    "brown",
+    "came",
+    "can",
+    "closer",
+    "come",
+    "coming",
+    "could",
+    "country",
+    "dark",
+    "data",
+    "day",
+    "do",
+    "dog",
+    "down",
+    "drink",
+    "drove",
+    "early",
+    "even",
+    "every",
+    "everyone",
+    "exciting",
+    "eye",
+    "far",
+    "favourite",
+    "first",
+    "for",
+    "from",
+    "get",
+    "getting",
+    "green",
+    "had",
+    "have",
+    "he",
+    "hi",
+    "himself",
+    "home",
+    "hotel",
+    "hour",
+    "how",
+    "i",
+    "in",
+    "into",
+    "is",
+    "it",
+    "keep",
+    "kind",
+    "knew",
+    "late",
+    "like",
+    "look",
+    "looking",
+    "make",
+    "man",
+    "many",
+    "more",
+    "mother",
+    "name",
+    "near",
+    "night",
+    "not",
+    "now",
+    "of",
+    "off",
+    "on",
+    "open",
+    "other",
+    "over",
+    "play",
+    "restaurant",
+    "ride",
+    "running",
+    "said",
+    "saw",
+    "scientist",
+    "see",
+    "slowly",
+    "small",
+    "so",
+    "soon",
+    "spending",
+    "spent",
+    "standing",
+    "station",
+    "stay",
+    "stop",
+    "sun",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "think",
+    "this",
+    "three",
+    "through",
+    "to",
+    "told",
+    "tour",
+    "tourist",
+    "train",
+    "tree",
+    "under",
+    "up",
+    "very",
+    "view",
+    "visitor",
+    "was",
+    "water",
+    "way",
+    "we",
+    "went",
+    "were",
+    "what",
+    "when",
+    "where",
+    "which",
+    "why",
+    "with",
+    "without",
+    "year",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "across",
+    "after",
+    "afternoon",
+    "alert",
+    "all",
+    "always",
+    "an",
+    "and",
+    "animal",
+    "animals",
+    "around",
+    "as",
+    "at",
+    "back",
+    "be",
+    "beautiful",
+    "before",
+    "behind",
+    "big",
+    "branch",
+    "brown",
+    "buffalo",
+    "buffaloes",
+    "buffalos",
+    "can",
+    "closer",
+    "come",
+    "cool",
+    "could",
+    "country",
+    "cover",
+    "dark",
+    "day",
+    "directions",
+    "do",
+    "dogs",
+    "down",
+    "drink",
+    "dry",
+    "dust",
+    "dusty",
+    "early",
+    "elephants",
+    "end",
+    "even",
+    "every",
+    "everyone",
+    "eyes",
+    "far",
+    "favourite",
+    "field",
+    "first",
+    "for",
+    "from",
+    "gate",
+    "get",
+    "grass",
+    "green",
+    "have",
+    "he",
+    "helicopters",
+    "hills",
+    "himself",
+    "holes",
+    "home",
+    "horns",
+    "hot",
+    "hour",
+    "how",
+    "huge",
+    "hunt",
+    "in",
+    "into",
+    "it",
+    "keep",
+    "kind",
+    "late",
+    "leopard",
+    "like",
+    "lion",
+    "look",
+    "make",
+    "man",
+    "many",
+    "more",
+    "mothers",
+    "mud",
+    "name",
+    "near",
+    "nearby",
+    "night",
+    "not",
+    "now",
+    "of",
+    "off",
+    "on",
+    "open",
+    "other",
+    "over",
+    "pack",
+    "park",
+    "parks",
+    "play",
+    "pond",
+    "rare",
+    "rhino",
+    "rhinoceros",
+    "rhinos",
+    "rid",
+    "ride",
+    "roar",
+    "scientists",
+    "see",
+    "several",
+    "sight",
+    "skin",
+    "slow",
+    "slowly",
+    "small",
+    "snack",
+    "so",
+    "soon",
+    "stay",
+    "stop",
+    "suddenly",
+    "sun",
+    "that",
+    "the",
+    "themselves",
+    "then",
+    "there",
+    "they",
+    "think",
+    "this",
+    "three",
+    "through",
+    "to",
+    "towards",
+    "town",
+    "train",
+    "tree",
+    "under",
+    "up",
+    "van",
+    "very",
+    "warthogs",
+    "water",
+    "way",
+    "we",
+    "what",
+    "when",
+    "where",
+    "which",
+    "why",
+    "wide",
+    "wild",
+    "with",
+    "without",
+    "years",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "across",
+     "page": 4
+    },
+    {
+     "word": "after",
+     "page": 8
+    },
+    {
+     "word": "afternoon",
+     "page": 1
+    },
+    {
+     "word": "alert",
+     "page": 4
+    },
+    {
+     "word": "all",
+     "page": 8
+    },
+    {
+     "word": "always",
+     "page": 10
+    },
+    {
+     "word": "an",
+     "page": 4
+    },
+    {
+     "word": "animals",
+     "page": 6
+    },
+    {
+     "word": "around",
+     "page": 4
+    },
+    {
+     "word": "as",
+     "page": 2
+    },
+    {
+     "word": "at",
+     "page": 4
+    },
+    {
+     "word": "back",
+     "page": 13
+    },
+    {
+     "word": "be",
+     "page": 7
+    },
+    {
+     "word": "beautiful",
+     "page": 2
+    },
+    {
+     "word": "before",
+     "page": 12
+    },
+    {
+     "word": "behind",
+     "page": 12
+    },
+    {
+     "word": "branch",
+     "page": 10
+    },
+    {
+     "word": "buffalo",
+     "page": 6
+    },
+    {
+     "word": "buffaloes",
+     "page": 6
+    },
+    {
+     "word": "buffalos",
+     "page": 7
+    },
+    {
+     "word": "closer",
+     "page": 4
+    },
+    {
+     "word": "come",
+     "page": 2
+    },
+    {
+     "word": "cool",
+     "page": 5
+    },
+    {
+     "word": "could",
+     "page": 1
+    },
+    {
+     "word": "country",
+     "page": 14
+    },
+    {
+     "word": "cover",
+     "page": 5
+    },
+    {
+     "word": "dark",
+     "page": 12
+    },
+    {
+     "word": "day",
+     "page": 12
+    },
+    {
+     "word": "directions",
+     "page": 8
+    },
+    {
+     "word": "do",
+     "page": 14
+    },
+    {
+     "word": "dogs",
+     "page": 2
+    },
+    {
+     "word": "down",
+     "page": 11
+    },
+    {
+     "word": "drink",
+     "page": 11
+    },
+    {
+     "word": "dry",
+     "page": 3
+    },
+    {
+     "word": "dust",
+     "page": 8
+    },
+    {
+     "word": "dusty",
+     "page": 3
+    },
+    {
+     "word": "early",
+     "page": 3
+    },
+    {
+     "word": "elephants",
+     "page": 11
+    },
+    {
+     "word": "end",
+     "page": 8
+    },
+    {
+     "word": "even",
+     "page": 3
+    },
+    {
+     "word": "every",
+     "page": 9
+    },
+    {
+     "word": "everyone",
+     "page": 1
+    },
+    {
+     "word": "eyes",
+     "page": 10
+    },
+    {
+     "word": "far",
+     "page": 8
+    },
+    {
+     "word": "favourite",
+     "page": 14
+    },
+    {
+     "word": "field",
+     "page": 4
+    },
+    {
+     "word": "for",
+     "page": 2
+    },
+    {
+     "word": "from",
+     "page": 3
+    },
+    {
+     "word": "gate",
+     "page": 12
+    },
+    {
+     "word": "get",
+     "page": 5
+    },
+    {
+     "word": "grass",
+     "page": 7
+    },
+    {
+     "word": "have",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 4
+    },
+    {
+     "word": "helicopters",
+     "page": 9
+    },
+    {
+     "word": "hills",
+     "page": 3
+    },
+    {
+     "word": "himself",
+     "page": 5
+    },
+    {
+     "word": "holes",
+     "page": 11
+    },
+    {
+     "word": "home",
+     "page": 13
+    },
+    {
+     "word": "horns",
+     "page": 7
+    },
+    {
+     "word": "hot",
+     "page": 6
+    },
+    {
+     "word": "hour",
+     "page": 11
+    },
+    {
+     "word": "huge",
+     "page": 5
+    },
+    {
+     "word": "hunt",
+     "page": 8
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "into",
+     "page": 3
+    },
+    {
+     "word": "keep",
+     "page": 5
+    },
+    {
+     "word": "kind",
+     "page": 10
+    },
+    {
+     "word": "late",
+     "page": 11
+    },
+    {
+     "word": "leopard",
+     "page": 10
+    },
+    {
+     "word": "like",
+     "page": 5
+    },
+    {
+     "word": "look",
+     "page": 10
+    },
+    {
+     "word": "make",
+     "page": 12
+    },
+    {
+     "word": "man",
+     "page": 7
+    },
+    {
+     "word": "mothers",
+     "page": 6
+    },
+    {
+     "word": "mud",
+     "page": 4
+    },
+    {
+     "word": "name",
+     "page": 14
+    },
+    {
+     "word": "near",
+     "page": 11
+    },
+    {
+     "word": "nearby",
+     "page": 10
+    },
+    {
+     "word": "night",
+     "page": 2
+    },
+    {
+     "word": "not",
+     "page": 12
+    },
+    {
+     "word": "now",
+     "page": 11
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "off",
+     "page": 3
+    },
+    {
+     "word": "on",
+     "page": 5
+    },
+    {
+     "word": "open",
+     "page": 4
+    },
+    {
+     "word": "other",
+     "page": 6
+    },
+    {
+     "word": "over",
+     "page": 11
+    },
+    {
+     "word": "pack",
+     "page": 2
+    },
+    {
+     "word": "park",
+     "page": 2
+    },
+    {
+     "word": "parks",
+     "page": 14
+    },
+    {
+     "word": "play",
+     "page": 11
+    },
+    {
+     "word": "pond",
+     "page": 5
+    },
+    {
+     "word": "rare",
+     "page": 8
+    },
+    {
+     "word": "rhino",
+     "page": 5
+    },
+    {
+     "word": "rhinoceros",
+     "page": 4
+    },
+    {
+     "word": "rhinos",
+     "page": 5
+    },
+    {
+     "word": "rid",
+     "page": 5
+    },
+    {
+     "word": "ride",
+     "page": 1
+    },
+    {
+     "word": "roar",
+     "page": 8
+    },
+    {
+     "word": "scientists",
+     "page": 9
+    },
+    {
+     "word": "several",
+     "page": 1
+    },
+    {
+     "word": "sight",
+     "page": 8
+    },
+    {
+     "word": "skin",
+     "page": 5
+    },
+    {
+     "word": "slow",
+     "page": 7
+    },
+    {
+     "word": "slowly",
+     "page": 4
+    },
+    {
+     "word": "snack",
+     "page": 1
+    },
+    {
+     "word": "so",
+     "page": 5
+    },
+    {
+     "word": "soon",
+     "page": 8
+    },
+    {
+     "word": "stay",
+     "page": 6
+    },
+    {
+     "word": "stop",
+     "page": 4
+    },
+    {
+     "word": "suddenly",
+     "page": 8
+    },
+    {
+     "word": "sun",
+     "page": 5
+    },
+    {
+     "word": "that",
+     "page": 5
+    },
+    {
+     "word": "themselves",
+     "page": 5
+    },
+    {
+     "word": "then",
+     "page": 4
+    },
+    {
+     "word": "there",
+     "page": 1
+    },
+    {
+     "word": "they",
+     "page": 5
+    },
+    {
+     "word": "think",
+     "page": 14
+    },
+    {
+     "word": "this",
+     "page": 5
+    },
+    {
+     "word": "through",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "towards",
+     "page": 4
+    },
+    {
+     "word": "town",
+     "page": 1
+    },
+    {
+     "word": "train",
+     "page": 1
+    },
+    {
+     "word": "tree",
+     "page": 10
+    },
+    {
+     "word": "under",
+     "page": 6
+    },
+    {
+     "word": "up",
+     "page": 3
+    },
+    {
+     "word": "van",
+     "page": 3
+    },
+    {
+     "word": "very",
+     "page": 2
+    },
+    {
+     "word": "warthogs",
+     "page": 2
+    },
+    {
+     "word": "water",
+     "page": 11
+    },
+    {
+     "word": "way",
+     "page": 5
+    },
+    {
+     "word": "we",
+     "page": 1
+    },
+    {
+     "word": "what",
+     "page": 7
+    },
+    {
+     "word": "when",
+     "page": 4
+    },
+    {
+     "word": "why",
+     "page": 14
+    },
+    {
+     "word": "wide",
+     "page": 7
+    },
+    {
+     "word": "wild",
+     "page": 2
+    },
+    {
+     "word": "with",
+     "page": 1
+    },
+    {
+     "word": "without",
+     "page": 11
+    },
+    {
+     "word": "years",
+     "page": 9
+    }
+   ]
+  }
+ ]
+}

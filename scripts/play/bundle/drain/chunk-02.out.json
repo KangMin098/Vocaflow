@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+      "opening": { "illustration": 0, "word": "different" },
+      "words": ["bird", "egg", "eye", "colour", "fish", "different"],
+      "questions": [
+        { "prompt_ko": "새가 아닌데도 날개가 있는 잠자리가 나오는 장면은 어디인가요?", "choices": [0, 1, 5], "answer": 1 },
+        { "prompt_ko": "물고기, 개구리, 뱀, 거북이도 알을 낳는다고 알려 주는 장면은?", "choices": [4, 5, 7], "answer": 1 },
+        { "prompt_ko": "새만 깃털이 있다고 말하는 장면은 어디인가요?", "choices": [12, 3, 9], "answer": 0 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "그림에서 날개, 부리, 깃털이 있는 곳을 하나씩 찾아보게 해 주세요." },
+      "home_mission_ko": "집에서 새 그림을 그리고 새의 몸에서 특별한 곳을 말해 보기",
+      "talk_card": { "question_ko": "이 책에서 가장 마음에 드는 새는 무엇인가요?", "answer_en": "I like the bird." },
+      "taught": ["wings", "feathers", "eggs", "beak", "claws", "sharp", "bright", "colours"],
+      "names": []
+    },
+    {
+      "bookId": "08997361-f0ff-4379-abff-4be5d28953e7",
+      "opening": { "illustration": 3, "word": "same" },
+      "words": ["tree", "home", "same", "together", "window", "colour"],
+      "questions": [
+        { "prompt_ko": "프라나브가 나무에서 구멍이 많은 벌집을 발견하는 장면은?", "choices": [2, 3, 6], "answer": 1 },
+        { "prompt_ko": "시장에서 과일과 채소의 모양을 자세히 살펴보는 장면은 어디인가요?", "choices": [6, 8, 11], "answer": 0 },
+        { "prompt_ko": "프라나브가 꿈의 집을 그리는 장면은 어디인가요?", "choices": [4, 10, 11], "answer": 2 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "방 안에서 같은 모양이 반복되는 곳을 함께 찾아보세요." },
+      "home_mission_ko": "집 안에서 반복되는 모양 세 가지를 찾아 말해 보기",
+      "talk_card": { "question_ko": "집에서 같은 모양이 반복되는 것을 찾았나요?", "answer_en": "I see the same tree." },
+      "taught": ["bees", "circle", "clever", "patterns", "shapes", "squares", "detective", "tree"],
+      "names": ["Pranav", "Arjun", "Maansa", "Mr Das"]
+    },
+    {
+      "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+      "opening": { "illustration": 5, "word": "man" },
+      "words": ["man", "ice", "big", "bigger", "small", "mother"],
+      "questions": [
+        { "prompt_ko": "아쿠가 속상해서 땅에 몸을 던지고 우는 장면은 어디인가요?", "choices": [0, 2, 5], "answer": 1 },
+        { "prompt_ko": "엄마가 아이스크림 네 개를 사서 아이들에게 주는 장면은?", "choices": [4, 6, 10], "answer": 1 },
+        { "prompt_ko": "아쿠가 한입 먹고 아이스크림이 쓰다며 뱉는 장면은 어디인가요?", "choices": [3, 10, 11], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "아쿠의 고기와 아이스크림 이야기를 일어난 차례대로 놓아 보게 해 주세요." },
+      "home_mission_ko": "내 것과 다른 사람 것을 비교하지 않고 감사한 일 하나 말하기",
+      "talk_card": { "question_ko": "이야기에서 자전거를 탄 사람은 어떤 모습이었나요?", "answer_en": "The man is big." },
+      "taught": ["bigger", "biggest", "greedy", "cream", "bicycle", "horn", "soup", "stool"],
+      "names": ["Aku", "Abena", "Ajua", "Akwasi"]
+    },
+    {
+      "bookId": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+      "opening": { "illustration": 0, "word": "big" },
+      "words": ["big", "dance", "song", "sing", "people", "village"],
+      "questions": [
+        { "prompt_ko": "북채나 손가락으로 북을 치는 이야기가 나오는 장면은 어디인가요?", "choices": [0, 1, 5], "answer": 1 },
+        { "prompt_ko": "북을 쳐서 사람들을 불러 우물을 치우고 오두막을 짓는 장면은?", "choices": [4, 6, 7], "answer": 0 },
+        { "prompt_ko": "일요일 기도와 교회 노래에 북을 치는 장면은 어디인가요?", "choices": [3, 6, 7], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "마지막 쪽의 북소리 흉내를 아이와 번갈아 따라 해 보세요." },
+      "home_mission_ko": "손뼉이나 상자로 북소리를 내며 짧은 노래 따라 하기",
+      "talk_card": { "question_ko": "마을 사람들은 북소리와 함께 무엇을 하나요?", "answer_en": "We sing a song." },
+      "taught": ["drums", "dance", "songs", "sound", "village", "palace", "gather", "roads"],
+      "names": []
+    },
+    {
+      "bookId": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+      "opening": { "illustration": 0, "word": "love" },
+      "words": ["tree", "love", "red", "strong", "top", "winter"],
+      "questions": [
+        { "prompt_ko": "가을에 붉은 잎이 빛나는 차이나르 나무가 나오는 장면은?", "choices": [1, 2, 5], "answer": 1 },
+        { "prompt_ko": "진흙탕 악어 물을 건너야 하는 맹그로브 나무 장면은 어디인가요?", "choices": [3, 5, 6], "answer": 1 },
+        { "prompt_ko": "나무 이름을 지도에 표시해 보자고 묻는 마지막 장면은?", "choices": [0, 4, 7], "answer": 2 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "그림에서 나무줄기와 가지, 잎이 있는 곳을 찾아 짚어 보게 해 주세요." },
+      "home_mission_ko": "동네에서 나무 한 그루를 골라 가지와 잎을 관찰해 보기",
+      "talk_card": { "question_ko": "가장 올라가 보고 싶은 나무는 어떤 나무인가요?", "answer_en": "I love the tree." },
+      "taught": ["climb", "branches", "trunk", "leaves", "thin", "thorny", "hop", "bend"],
+      "names": []
+    },
+    {
+      "bookId": "0943db90-c939-4fd7-9935-b9b4abaa9de5",
+      "opening": { "illustration": 0, "word": "train" },
+      "words": ["train", "sun", "tree", "water", "animal", "dark"],
+      "questions": [
+        { "prompt_ko": "코뿔소가 진흙을 덮어 해충과 뜨거운 햇볕을 피한다고 듣는 장면은?", "choices": [3, 4, 6], "answer": 1 },
+        { "prompt_ko": "사자가 와일드비스트를 쫓아가는 장면은 어디인가요?", "choices": [5, 7, 10], "answer": 1 },
+        { "prompt_ko": "코끼리들이 물을 마시고 몸에 뿌리는 장면은 어디인가요?", "choices": [9, 10, 11], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "기차 출발부터 공원 문에 도착하기까지 장면을 차례대로 놓아 보세요." },
+      "home_mission_ko": "좋아하는 동물 하나를 그리고 사는 곳과 먹이를 말해 보기",
+      "talk_card": { "question_ko": "사파리에서 하루 종일 무엇이 보였나요?", "answer_en": "I see the sun." },
+      "taught": ["rhinoceros", "buffalo", "leopard", "elephants", "warthogs", "snack", "helicopters", "pond"],
+      "names": []
+    }
+  ]
+}

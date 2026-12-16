@@ -1,0 +1,1784 @@
+{
+ "items": [
+  {
+   "bookId": "e4887731-f54e-4a29-9bf3-a0cca32e7301",
+   "title": "Mango Lick!",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 0,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "A mango is sleeping on a snake. Illustration."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Mango is sitting on a snake reading a map. Illustration."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Mango is wearing a hat, walking on a snake, sweating out in the desert. Illustration."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Mango is swimming with fish and a snake in the ocean. Illustration."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Mango is scared and runs through the forrest. The snake is there. Illustration."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "A snake is eating the mango. Illustration."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "eating",
+    "fish",
+    "hat",
+    "i",
+    "in",
+    "is",
+    "map",
+    "on",
+    "out",
+    "reading",
+    "run",
+    "sitting",
+    "swimming",
+    "the",
+    "there",
+    "through",
+    "walking",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "desert",
+    "fish",
+    "hat",
+    "in",
+    "mango",
+    "map",
+    "ocean",
+    "on",
+    "out",
+    "runs",
+    "snake",
+    "the",
+    "there",
+    "through",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "desert",
+     "page": 3
+    },
+    {
+     "word": "hat",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 3
+    },
+    {
+     "word": "mango",
+     "page": 1
+    },
+    {
+     "word": "map",
+     "page": 2
+    },
+    {
+     "word": "ocean",
+     "page": 4
+    },
+    {
+     "word": "on",
+     "page": 1
+    },
+    {
+     "word": "out",
+     "page": 3
+    },
+    {
+     "word": "runs",
+     "page": 5
+    },
+    {
+     "word": "there",
+     "page": 5
+    },
+    {
+     "word": "through",
+     "page": 5
+    },
+    {
+     "word": "with",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "059ebcf9-758d-4dc5-99dc-debb44774d56",
+   "title": "How do you sleep?",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "compare_explain"
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "How do you sleep, bird?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "How do you sleep, bat?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "How do you sleep, bullfrog?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "How do you sleep, octopus?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "How do you sleep, duck?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "How do you sleep, baby owl?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "How do you sleep, otter?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "How do you sleep, walrus? I sleep on the land and under the water."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "How do you sleep, giraffe?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "How do you sleep, meerkat?"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "How do you sleep, Pula?"
+    }
+   ],
+   "playWordsInBook": [
+    "and",
+    "baby",
+    "bird",
+    "do",
+    "how",
+    "i",
+    "land",
+    "on",
+    "sleep",
+    "the",
+    "under",
+    "water",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "and",
+    "baby",
+    "bat",
+    "bird",
+    "do",
+    "duck",
+    "giraffe",
+    "how",
+    "i",
+    "land",
+    "octopus",
+    "on",
+    "owl",
+    "sleep",
+    "the",
+    "under",
+    "water",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "baby",
+     "page": 6
+    },
+    {
+     "word": "bat",
+     "page": 2
+    },
+    {
+     "word": "do",
+     "page": 1
+    },
+    {
+     "word": "giraffe",
+     "page": 9
+    },
+    {
+     "word": "land",
+     "page": 8
+    },
+    {
+     "word": "octopus",
+     "page": 4
+    },
+    {
+     "word": "on",
+     "page": 8
+    },
+    {
+     "word": "owl",
+     "page": 6
+    },
+    {
+     "word": "sleep",
+     "page": 1
+    },
+    {
+     "word": "under",
+     "page": 8
+    },
+    {
+     "word": "water",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "bookId": "03ddf053-e972-4518-a73f-9f164dbde336",
+   "title": "Bako goes hunting",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "There lived a hunter called Bako. He was tall, handsome and full of life. It was not easy to grow crops where Bako lived."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "One morning, his wife and son woke up really hungry. Bako was worried and decided to go hunting."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "He whispered to himself, \"I will capture the biggest animal in the forest today.\" He walked towards the forest hoping to be lucky."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Bako spotted a giraffe lying down. He was excited. \"But, how will I get hold of this giraffe? I only have a spear.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "He walked closer and noticed that the giraffe was tied to a tree. He wondered if the giraffe belonged to someone."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Bako threw his spear at the giraffe. The spear hit the rope and the giraffe was set free. Bako ran after the giraffe, but the giraffe ran away."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Bako looked at the giraffe running away. He was angry with himself. He had no food for his family."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Bako returned home sad and disappointed. He thought to himself, \"Tomorrow is another day.\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "after",
+    "and",
+    "angry",
+    "animal",
+    "another",
+    "at",
+    "away",
+    "be",
+    "biggest",
+    "but",
+    "closer",
+    "day",
+    "decided",
+    "down",
+    "easy",
+    "family",
+    "food",
+    "for",
+    "free",
+    "full",
+    "get",
+    "go",
+    "had",
+    "have",
+    "he",
+    "hi",
+    "himself",
+    "hit",
+    "hold",
+    "home",
+    "how",
+    "i",
+    "if",
+    "in",
+    "is",
+    "it",
+    "life",
+    "morning",
+    "no",
+    "not",
+    "of",
+    "one",
+    "only",
+    "really",
+    "running",
+    "sad",
+    "set",
+    "someone",
+    "son",
+    "that",
+    "the",
+    "there",
+    "this",
+    "thought",
+    "to",
+    "today",
+    "tomorrow",
+    "tree",
+    "up",
+    "was",
+    "where",
+    "wife",
+    "will",
+    "with",
+    "worried"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "after",
+    "and",
+    "angry",
+    "animal",
+    "another",
+    "at",
+    "away",
+    "be",
+    "biggest",
+    "but",
+    "closer",
+    "crops",
+    "day",
+    "down",
+    "easy",
+    "family",
+    "food",
+    "for",
+    "forest",
+    "free",
+    "full",
+    "get",
+    "giraffe",
+    "go",
+    "grow",
+    "have",
+    "he",
+    "himself",
+    "hit",
+    "hold",
+    "home",
+    "how",
+    "hungry",
+    "i",
+    "if",
+    "in",
+    "it",
+    "life",
+    "lucky",
+    "morning",
+    "no",
+    "not",
+    "of",
+    "one",
+    "only",
+    "really",
+    "rope",
+    "sad",
+    "set",
+    "someone",
+    "son",
+    "tall",
+    "that",
+    "the",
+    "there",
+    "this",
+    "thought",
+    "to",
+    "today",
+    "tomorrow",
+    "towards",
+    "tree",
+    "up",
+    "where",
+    "wife",
+    "will",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "after",
+     "page": 6
+    },
+    {
+     "word": "angry",
+     "page": 7
+    },
+    {
+     "word": "another",
+     "page": 8
+    },
+    {
+     "word": "at",
+     "page": 6
+    },
+    {
+     "word": "away",
+     "page": 6
+    },
+    {
+     "word": "be",
+     "page": 3
+    },
+    {
+     "word": "biggest",
+     "page": 3
+    },
+    {
+     "word": "but",
+     "page": 4
+    },
+    {
+     "word": "closer",
+     "page": 5
+    },
+    {
+     "word": "crops",
+     "page": 1
+    },
+    {
+     "word": "day",
+     "page": 8
+    },
+    {
+     "word": "down",
+     "page": 4
+    },
+    {
+     "word": "easy",
+     "page": 1
+    },
+    {
+     "word": "family",
+     "page": 7
+    },
+    {
+     "word": "food",
+     "page": 7
+    },
+    {
+     "word": "for",
+     "page": 7
+    },
+    {
+     "word": "forest",
+     "page": 3
+    },
+    {
+     "word": "free",
+     "page": 6
+    },
+    {
+     "word": "full",
+     "page": 1
+    },
+    {
+     "word": "get",
+     "page": 4
+    },
+    {
+     "word": "giraffe",
+     "page": 4
+    },
+    {
+     "word": "go",
+     "page": 2
+    },
+    {
+     "word": "grow",
+     "page": 1
+    },
+    {
+     "word": "have",
+     "page": 4
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "himself",
+     "page": 3
+    },
+    {
+     "word": "hit",
+     "page": 6
+    },
+    {
+     "word": "hold",
+     "page": 4
+    },
+    {
+     "word": "home",
+     "page": 8
+    },
+    {
+     "word": "hungry",
+     "page": 2
+    },
+    {
+     "word": "if",
+     "page": 5
+    },
+    {
+     "word": "in",
+     "page": 3
+    },
+    {
+     "word": "life",
+     "page": 1
+    },
+    {
+     "word": "lucky",
+     "page": 3
+    },
+    {
+     "word": "morning",
+     "page": 2
+    },
+    {
+     "word": "not",
+     "page": 1
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "only",
+     "page": 4
+    },
+    {
+     "word": "really",
+     "page": 2
+    },
+    {
+     "word": "rope",
+     "page": 6
+    },
+    {
+     "word": "sad",
+     "page": 8
+    },
+    {
+     "word": "set",
+     "page": 6
+    },
+    {
+     "word": "someone",
+     "page": 5
+    },
+    {
+     "word": "son",
+     "page": 2
+    },
+    {
+     "word": "that",
+     "page": 5
+    },
+    {
+     "word": "there",
+     "page": 1
+    },
+    {
+     "word": "this",
+     "page": 4
+    },
+    {
+     "word": "thought",
+     "page": 8
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "today",
+     "page": 3
+    },
+    {
+     "word": "tomorrow",
+     "page": 8
+    },
+    {
+     "word": "towards",
+     "page": 3
+    },
+    {
+     "word": "tree",
+     "page": 5
+    },
+    {
+     "word": "up",
+     "page": 2
+    },
+    {
+     "word": "wife",
+     "page": 2
+    },
+    {
+     "word": "will",
+     "page": 3
+    },
+    {
+     "word": "with",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "161650de-9cbc-4c32-a96b-98768c7badf7",
+   "title": "Granddad is Sick",
+   "slate": {
+    "at": "2026-12-16T21:27:39.502Z",
+    "stem": false,
+    "type": "info",
+    "basis": "three_ai_majority",
+    "shelf": "생활",
+    "stage": 1,
+    "votes": {
+     "a": [
+      "info",
+      false
+     ],
+     "b": [
+      "story",
+      false
+     ],
+     "c": [
+      "info",
+      true
+     ]
+    },
+    "review": "ai_review",
+    "judge_c": {
+     "ai_model": "claude-opus-5.5-subagent",
+     "evidence": "할아버지 병문안, 팔꿈치 기침, 손 씻기, 마스크",
+     "images_viewed": false
+    },
+    "approval": "play-curation-20261217-c3",
+    "stem_loop": null
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I heard that Granddad is sick. Now my brother is coughing, too."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Grandmother shows him how to cough into his elbow."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "We call the hospital to talk to Granddad."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I pray that he gets better soon."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Mom buys masks so we can visit Granddad."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Brother stays at home just in case."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I wash my hands with soap before I leave."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I keep my hands clean when I greet my friend."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "We take a taxi to the hospital."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Granddad feels better already."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "at",
+    "before",
+    "better",
+    "brother",
+    "buy",
+    "call",
+    "can",
+    "case",
+    "clean",
+    "feel",
+    "friend",
+    "get",
+    "grandmother",
+    "hand",
+    "he",
+    "hi",
+    "home",
+    "hospital",
+    "how",
+    "i",
+    "in",
+    "into",
+    "is",
+    "just",
+    "keep",
+    "leave",
+    "mom",
+    "now",
+    "show",
+    "sick",
+    "so",
+    "soon",
+    "stay",
+    "take",
+    "talk",
+    "that",
+    "the",
+    "to",
+    "too",
+    "visit",
+    "we",
+    "when",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "already",
+    "at",
+    "before",
+    "brother",
+    "buys",
+    "call",
+    "can",
+    "case",
+    "clean",
+    "cough",
+    "feels",
+    "friend",
+    "gets",
+    "grandmother",
+    "greet",
+    "hands",
+    "he",
+    "home",
+    "hospital",
+    "how",
+    "i",
+    "in",
+    "into",
+    "just",
+    "keep",
+    "leave",
+    "mom",
+    "now",
+    "shows",
+    "sick",
+    "so",
+    "soon",
+    "stays",
+    "take",
+    "talk",
+    "taxi",
+    "that",
+    "the",
+    "to",
+    "too",
+    "visit",
+    "wash",
+    "we",
+    "when",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "already",
+     "page": 10
+    },
+    {
+     "word": "at",
+     "page": 6
+    },
+    {
+     "word": "before",
+     "page": 7
+    },
+    {
+     "word": "brother",
+     "page": 1
+    },
+    {
+     "word": "buys",
+     "page": 5
+    },
+    {
+     "word": "call",
+     "page": 3
+    },
+    {
+     "word": "case",
+     "page": 6
+    },
+    {
+     "word": "clean",
+     "page": 8
+    },
+    {
+     "word": "cough",
+     "page": 2
+    },
+    {
+     "word": "feels",
+     "page": 10
+    },
+    {
+     "word": "friend",
+     "page": 8
+    },
+    {
+     "word": "gets",
+     "page": 4
+    },
+    {
+     "word": "grandmother",
+     "page": 2
+    },
+    {
+     "word": "greet",
+     "page": 8
+    },
+    {
+     "word": "hands",
+     "page": 7
+    },
+    {
+     "word": "he",
+     "page": 4
+    },
+    {
+     "word": "home",
+     "page": 6
+    },
+    {
+     "word": "hospital",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 6
+    },
+    {
+     "word": "into",
+     "page": 2
+    },
+    {
+     "word": "just",
+     "page": 6
+    },
+    {
+     "word": "keep",
+     "page": 8
+    },
+    {
+     "word": "leave",
+     "page": 7
+    },
+    {
+     "word": "mom",
+     "page": 5
+    },
+    {
+     "word": "now",
+     "page": 1
+    },
+    {
+     "word": "shows",
+     "page": 2
+    },
+    {
+     "word": "sick",
+     "page": 1
+    },
+    {
+     "word": "so",
+     "page": 5
+    },
+    {
+     "word": "soon",
+     "page": 4
+    },
+    {
+     "word": "stays",
+     "page": 6
+    },
+    {
+     "word": "take",
+     "page": 9
+    },
+    {
+     "word": "talk",
+     "page": 3
+    },
+    {
+     "word": "taxi",
+     "page": 9
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "too",
+     "page": 1
+    },
+    {
+     "word": "visit",
+     "page": 5
+    },
+    {
+     "word": "wash",
+     "page": 7
+    },
+    {
+     "word": "we",
+     "page": 3
+    },
+    {
+     "word": "when",
+     "page": 8
+    },
+    {
+     "word": "with",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+   "title": "Why Frog is so ugly",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Many years ago, the Lizard and the Frog were friends. One day they decided to look for girlfriends in the city."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The Frog was jealous of the Lizard's shining and brilliant skin."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "He said, \"What did you do to look so beautiful? Look at me, I am so ugly. What can I do about my skin?\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The Lizard said, \"Listen! Put some water in a pot and put it on the fire. Next, you......\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "But the Frog said, \"I know already, I know. Shut up, my friend.\" And he left in a hurry."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "So he arrived home and put some water in a pot."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "When the water began to boil, he threw himself into it."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "His skin was burnt and his tail came off!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "And instead of being brilliant and beautiful like the Lizard, he was even more ugly!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "ago",
+    "am",
+    "and",
+    "at",
+    "beautiful",
+    "began",
+    "being",
+    "but",
+    "came",
+    "can",
+    "city",
+    "day",
+    "decided",
+    "did",
+    "do",
+    "even",
+    "for",
+    "friend",
+    "he",
+    "hi",
+    "himself",
+    "home",
+    "i",
+    "in",
+    "into",
+    "it",
+    "know",
+    "like",
+    "listen",
+    "look",
+    "many",
+    "more",
+    "next",
+    "of",
+    "off",
+    "on",
+    "one",
+    "put",
+    "said",
+    "so",
+    "some",
+    "the",
+    "they",
+    "to",
+    "up",
+    "was",
+    "water",
+    "were",
+    "what",
+    "when",
+    "year",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "ago",
+    "already",
+    "and",
+    "at",
+    "beautiful",
+    "being",
+    "boil",
+    "but",
+    "can",
+    "city",
+    "day",
+    "do",
+    "even",
+    "fire",
+    "for",
+    "friend",
+    "friends",
+    "frog",
+    "he",
+    "himself",
+    "home",
+    "hurry",
+    "i",
+    "in",
+    "instead",
+    "into",
+    "it",
+    "know",
+    "like",
+    "listen",
+    "lizard",
+    "look",
+    "many",
+    "more",
+    "next",
+    "of",
+    "off",
+    "on",
+    "one",
+    "pot",
+    "put",
+    "shut",
+    "skin",
+    "so",
+    "some",
+    "tail",
+    "the",
+    "they",
+    "to",
+    "up",
+    "water",
+    "what",
+    "when",
+    "years",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 3
+    },
+    {
+     "word": "ago",
+     "page": 1
+    },
+    {
+     "word": "already",
+     "page": 5
+    },
+    {
+     "word": "at",
+     "page": 3
+    },
+    {
+     "word": "beautiful",
+     "page": 3
+    },
+    {
+     "word": "being",
+     "page": 9
+    },
+    {
+     "word": "boil",
+     "page": 7
+    },
+    {
+     "word": "but",
+     "page": 5
+    },
+    {
+     "word": "city",
+     "page": 1
+    },
+    {
+     "word": "day",
+     "page": 1
+    },
+    {
+     "word": "do",
+     "page": 3
+    },
+    {
+     "word": "even",
+     "page": 9
+    },
+    {
+     "word": "fire",
+     "page": 4
+    },
+    {
+     "word": "for",
+     "page": 1
+    },
+    {
+     "word": "friend",
+     "page": 1
+    },
+    {
+     "word": "friends",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 3
+    },
+    {
+     "word": "himself",
+     "page": 7
+    },
+    {
+     "word": "home",
+     "page": 6
+    },
+    {
+     "word": "hurry",
+     "page": 5
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "instead",
+     "page": 9
+    },
+    {
+     "word": "into",
+     "page": 7
+    },
+    {
+     "word": "know",
+     "page": 5
+    },
+    {
+     "word": "like",
+     "page": 9
+    },
+    {
+     "word": "listen",
+     "page": 4
+    },
+    {
+     "word": "lizard",
+     "page": 1
+    },
+    {
+     "word": "look",
+     "page": 1
+    },
+    {
+     "word": "of",
+     "page": 2
+    },
+    {
+     "word": "off",
+     "page": 8
+    },
+    {
+     "word": "on",
+     "page": 4
+    },
+    {
+     "word": "pot",
+     "page": 4
+    },
+    {
+     "word": "put",
+     "page": 4
+    },
+    {
+     "word": "shut",
+     "page": 5
+    },
+    {
+     "word": "skin",
+     "page": 2
+    },
+    {
+     "word": "so",
+     "page": 3
+    },
+    {
+     "word": "some",
+     "page": 4
+    },
+    {
+     "word": "tail",
+     "page": 8
+    },
+    {
+     "word": "they",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "up",
+     "page": 5
+    },
+    {
+     "word": "water",
+     "page": 4
+    },
+    {
+     "word": "what",
+     "page": 3
+    },
+    {
+     "word": "when",
+     "page": 7
+    },
+    {
+     "word": "years",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+   "title": "The Great Tidy Up",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "‘We are going to have so much fun while Gogo is having a nap,’ says big sister Khwezi. ‘Ooh yes!’ says little brother Mzamo. ‘What will we do?’"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "‘We will clean the house for Papa and Mama while they are out.’ ‘That’s no fun,’ says Mzamo. ‘Uh uh, no. Not me. I don’t want to clean up!’"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "‘But Papa and Mama will be so proud. Let me show you how much fun we will have!’ says Khwezi."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "‘First we will put the toys away!’"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "‘Now we will sweep the stoep!’"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "‘Now we will wash the dishes!’"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "‘Now we will wash the windows!’"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "z z ‘Now we will polish the floor!’"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "‘Now we will wash the clothes!’"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "‘Now we will hang the clothes up!’"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": ""
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "‘I have been watching them the whole time and they have been little angels!’ says Gogo."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "away",
+    "be",
+    "been",
+    "big",
+    "brother",
+    "but",
+    "clean",
+    "clothes",
+    "do",
+    "first",
+    "floor",
+    "for",
+    "fun",
+    "going",
+    "have",
+    "having",
+    "house",
+    "how",
+    "i",
+    "is",
+    "let",
+    "little",
+    "much",
+    "no",
+    "not",
+    "now",
+    "out",
+    "put",
+    "say",
+    "show",
+    "sister",
+    "so",
+    "that",
+    "the",
+    "they",
+    "time",
+    "to",
+    "up",
+    "want",
+    "we",
+    "what",
+    "while",
+    "whole",
+    "will",
+    "window",
+    "yes",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "away",
+    "be",
+    "big",
+    "brother",
+    "but",
+    "clean",
+    "clothes",
+    "dishes",
+    "do",
+    "first",
+    "floor",
+    "for",
+    "fun",
+    "going",
+    "hang",
+    "have",
+    "house",
+    "how",
+    "i",
+    "let",
+    "little",
+    "mama",
+    "much",
+    "no",
+    "not",
+    "now",
+    "out",
+    "papa",
+    "proud",
+    "put",
+    "says",
+    "show",
+    "sister",
+    "so",
+    "that",
+    "the",
+    "they",
+    "time",
+    "to",
+    "toys",
+    "up",
+    "want",
+    "wash",
+    "we",
+    "what",
+    "while",
+    "whole",
+    "will",
+    "windows",
+    "yes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "away",
+     "page": 4
+    },
+    {
+     "word": "be",
+     "page": 3
+    },
+    {
+     "word": "brother",
+     "page": 1
+    },
+    {
+     "word": "but",
+     "page": 3
+    },
+    {
+     "word": "clean",
+     "page": 2
+    },
+    {
+     "word": "clothes",
+     "page": 9
+    },
+    {
+     "word": "dishes",
+     "page": 6
+    },
+    {
+     "word": "do",
+     "page": 1
+    },
+    {
+     "word": "floor",
+     "page": 8
+    },
+    {
+     "word": "for",
+     "page": 2
+    },
+    {
+     "word": "fun",
+     "page": 1
+    },
+    {
+     "word": "going",
+     "page": 1
+    },
+    {
+     "word": "hang",
+     "page": 10
+    },
+    {
+     "word": "have",
+     "page": 1
+    },
+    {
+     "word": "house",
+     "page": 2
+    },
+    {
+     "word": "let",
+     "page": 3
+    },
+    {
+     "word": "little",
+     "page": 1
+    },
+    {
+     "word": "mama",
+     "page": 2
+    },
+    {
+     "word": "much",
+     "page": 1
+    },
+    {
+     "word": "not",
+     "page": 2
+    },
+    {
+     "word": "now",
+     "page": 5
+    },
+    {
+     "word": "out",
+     "page": 2
+    },
+    {
+     "word": "papa",
+     "page": 2
+    },
+    {
+     "word": "proud",
+     "page": 3
+    },
+    {
+     "word": "put",
+     "page": 4
+    },
+    {
+     "word": "says",
+     "page": 1
+    },
+    {
+     "word": "show",
+     "page": 3
+    },
+    {
+     "word": "sister",
+     "page": 1
+    },
+    {
+     "word": "so",
+     "page": 1
+    },
+    {
+     "word": "that",
+     "page": 2
+    },
+    {
+     "word": "they",
+     "page": 2
+    },
+    {
+     "word": "time",
+     "page": 12
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "toys",
+     "page": 4
+    },
+    {
+     "word": "up",
+     "page": 2
+    },
+    {
+     "word": "want",
+     "page": 2
+    },
+    {
+     "word": "wash",
+     "page": 6
+    },
+    {
+     "word": "we",
+     "page": 1
+    },
+    {
+     "word": "what",
+     "page": 1
+    },
+    {
+     "word": "while",
+     "page": 1
+    },
+    {
+     "word": "whole",
+     "page": 12
+    },
+    {
+     "word": "will",
+     "page": 1
+    },
+    {
+     "word": "windows",
+     "page": 7
+    }
+   ]
+  }
+ ]
+}

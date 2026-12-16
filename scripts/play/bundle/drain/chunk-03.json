@@ -1,0 +1,5242 @@
+{
+ "items": [
+  {
+   "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+   "title": "The Grand Patch Up",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 15,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Mary Sangma and Josana Marak are next-door neighbours and best friends. One day Josana showed Mary a waistband that she had spent days making."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "\"I made it for my mother. What do you think?\" Josana asked excitedly. \"I don’t think she’ll ever wear it. I would never wear it,\" Mary replied. Josana got up and left."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The next morning, Mary waited for Josana. They walked to school together every day. But Josana had left without her."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "For lunch, Mary had brought the dried fish curry that Josana loved. But Josana ate with Caroline instead."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "That evening, Mary waited for Josana at home. She wanted to play with the toy cars that the two of them had built with her father. But Josana didn’t come. Mary looked at all the things she had built with Josana in the yard: the flute, the bird house, and the train track."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "She kept her car aside. She pulled two thick bamboo poles and lay them side by side. She lay a thinner pole across the two and tied it with cane, like she had seen her father do. She tied another pole in the same way, in the opposite direction. She placed many smaller poles one after the other and tied each of these down. Then she dusted her hands, and looked at what she had built. A long messy rectangle! Josana would have enjoyed building this, Mary thought."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Mary tried lifting the rectangle and placing it on her shoulders. She stumbled. She tried again. This time it was easier."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"Where to?\" Samuel, her elder brother, asked. \"To Josana’s,\" Mary replied."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": ""
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "There was Josana, in her usual spot. Mary scrambled up a tree near Josana. \"Go away!\" said Josana, frowning."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Samuel climbed up and sat next to Mary. He gave her a rope to hold, and held one himself."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Samuel and Mary took a deep breath, and pulled the rectangle up with all their might. KIRRRRICK-KIRRRRICK. PHEW! They then made it lie flat between them."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": ""
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "When Mary reached the other side, Josana was still frowning. Her eyes moved from Mary to the rectangle, and then back to Mary. \"Do you think we can build a train to run on this?\" Josana asked, breaking into a smile."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "From Here to There Mary builds a small bridge to reach her friend Josana. If their bridge is fixed onto the trees on both sides, this becomes a beam bridge. A beam bridge is the simplest type of bridge to build. These bridges may be big, made of steel and concrete, or they could be small, made of wood and stones. Have you ever spotted a beam bridge?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "across",
+    "after",
+    "again",
+    "all",
+    "and",
+    "another",
+    "are",
+    "at",
+    "away",
+    "back",
+    "be",
+    "best",
+    "between",
+    "big",
+    "bird",
+    "both",
+    "brother",
+    "brought",
+    "building",
+    "but",
+    "by",
+    "can",
+    "car",
+    "come",
+    "could",
+    "day",
+    "do",
+    "door",
+    "down",
+    "each",
+    "evening",
+    "ever",
+    "every",
+    "eye",
+    "father",
+    "fish",
+    "for",
+    "friend",
+    "from",
+    "gave",
+    "go",
+    "had",
+    "hand",
+    "have",
+    "he",
+    "here",
+    "himself",
+    "hold",
+    "home",
+    "house",
+    "i",
+    "if",
+    "in",
+    "into",
+    "is",
+    "it",
+    "like",
+    "long",
+    "lunch",
+    "making",
+    "many",
+    "might",
+    "morning",
+    "mother",
+    "near",
+    "neighbour",
+    "never",
+    "next",
+    "of",
+    "on",
+    "one",
+    "or",
+    "other",
+    "play",
+    "run",
+    "said",
+    "same",
+    "school",
+    "seen",
+    "she",
+    "side",
+    "small",
+    "spent",
+    "still",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "thing",
+    "think",
+    "this",
+    "thought",
+    "time",
+    "to",
+    "together",
+    "took",
+    "train",
+    "tree",
+    "two",
+    "type",
+    "up",
+    "wanted",
+    "was",
+    "way",
+    "we",
+    "wear",
+    "what",
+    "when",
+    "where",
+    "with",
+    "without",
+    "would",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "across",
+    "after",
+    "again",
+    "all",
+    "and",
+    "another",
+    "aside",
+    "at",
+    "away",
+    "back",
+    "bamboo",
+    "be",
+    "becomes",
+    "between",
+    "big",
+    "bird",
+    "both",
+    "breath",
+    "bridge",
+    "bridges",
+    "brother",
+    "build",
+    "building",
+    "builds",
+    "but",
+    "by",
+    "can",
+    "car",
+    "cars",
+    "come",
+    "could",
+    "day",
+    "days",
+    "deep",
+    "direction",
+    "do",
+    "door",
+    "down",
+    "each",
+    "elder",
+    "evening",
+    "ever",
+    "every",
+    "eyes",
+    "father",
+    "fish",
+    "flat",
+    "for",
+    "friend",
+    "friends",
+    "from",
+    "go",
+    "hands",
+    "have",
+    "he",
+    "here",
+    "himself",
+    "hold",
+    "home",
+    "house",
+    "i",
+    "if",
+    "in",
+    "instead",
+    "into",
+    "it",
+    "lay",
+    "lie",
+    "like",
+    "long",
+    "lunch",
+    "many",
+    "may",
+    "might",
+    "morning",
+    "mother",
+    "near",
+    "neighbours",
+    "never",
+    "next",
+    "of",
+    "on",
+    "one",
+    "onto",
+    "or",
+    "other",
+    "play",
+    "reach",
+    "rope",
+    "run",
+    "same",
+    "school",
+    "she",
+    "shoulders",
+    "side",
+    "sides",
+    "small",
+    "smile",
+    "spot",
+    "still",
+    "stones",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "thick",
+    "things",
+    "think",
+    "this",
+    "thought",
+    "time",
+    "to",
+    "together",
+    "toy",
+    "track",
+    "train",
+    "tree",
+    "trees",
+    "two",
+    "type",
+    "up",
+    "usual",
+    "way",
+    "we",
+    "wear",
+    "what",
+    "when",
+    "where",
+    "with",
+    "without",
+    "wood",
+    "would",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "across",
+     "page": 6
+    },
+    {
+     "word": "after",
+     "page": 6
+    },
+    {
+     "word": "again",
+     "page": 7
+    },
+    {
+     "word": "all",
+     "page": 5
+    },
+    {
+     "word": "another",
+     "page": 6
+    },
+    {
+     "word": "aside",
+     "page": 6
+    },
+    {
+     "word": "at",
+     "page": 5
+    },
+    {
+     "word": "away",
+     "page": 10
+    },
+    {
+     "word": "back",
+     "page": 14
+    },
+    {
+     "word": "bamboo",
+     "page": 6
+    },
+    {
+     "word": "be",
+     "page": 15
+    },
+    {
+     "word": "becomes",
+     "page": 15
+    },
+    {
+     "word": "between",
+     "page": 12
+    },
+    {
+     "word": "both",
+     "page": 15
+    },
+    {
+     "word": "breath",
+     "page": 12
+    },
+    {
+     "word": "bridge",
+     "page": 15
+    },
+    {
+     "word": "bridges",
+     "page": 15
+    },
+    {
+     "word": "brother",
+     "page": 8
+    },
+    {
+     "word": "build",
+     "page": 14
+    },
+    {
+     "word": "building",
+     "page": 6
+    },
+    {
+     "word": "builds",
+     "page": 15
+    },
+    {
+     "word": "but",
+     "page": 3
+    },
+    {
+     "word": "by",
+     "page": 6
+    },
+    {
+     "word": "car",
+     "page": 5
+    },
+    {
+     "word": "cars",
+     "page": 5
+    },
+    {
+     "word": "come",
+     "page": 5
+    },
+    {
+     "word": "could",
+     "page": 15
+    },
+    {
+     "word": "day",
+     "page": 1
+    },
+    {
+     "word": "days",
+     "page": 1
+    },
+    {
+     "word": "deep",
+     "page": 12
+    },
+    {
+     "word": "direction",
+     "page": 6
+    },
+    {
+     "word": "do",
+     "page": 2
+    },
+    {
+     "word": "door",
+     "page": 1
+    },
+    {
+     "word": "down",
+     "page": 6
+    },
+    {
+     "word": "each",
+     "page": 6
+    },
+    {
+     "word": "elder",
+     "page": 8
+    },
+    {
+     "word": "evening",
+     "page": 5
+    },
+    {
+     "word": "ever",
+     "page": 2
+    },
+    {
+     "word": "every",
+     "page": 3
+    },
+    {
+     "word": "eyes",
+     "page": 14
+    },
+    {
+     "word": "father",
+     "page": 5
+    },
+    {
+     "word": "flat",
+     "page": 12
+    },
+    {
+     "word": "for",
+     "page": 2
+    },
+    {
+     "word": "friend",
+     "page": 1
+    },
+    {
+     "word": "friends",
+     "page": 1
+    },
+    {
+     "word": "from",
+     "page": 14
+    },
+    {
+     "word": "go",
+     "page": 10
+    },
+    {
+     "word": "hands",
+     "page": 6
+    },
+    {
+     "word": "have",
+     "page": 6
+    },
+    {
+     "word": "he",
+     "page": 11
+    },
+    {
+     "word": "himself",
+     "page": 11
+    },
+    {
+     "word": "hold",
+     "page": 11
+    },
+    {
+     "word": "home",
+     "page": 5
+    },
+    {
+     "word": "house",
+     "page": 5
+    },
+    {
+     "word": "if",
+     "page": 15
+    },
+    {
+     "word": "in",
+     "page": 5
+    },
+    {
+     "word": "instead",
+     "page": 4
+    },
+    {
+     "word": "into",
+     "page": 14
+    },
+    {
+     "word": "lay",
+     "page": 6
+    },
+    {
+     "word": "lie",
+     "page": 12
+    },
+    {
+     "word": "like",
+     "page": 6
+    },
+    {
+     "word": "lunch",
+     "page": 4
+    },
+    {
+     "word": "may",
+     "page": 15
+    },
+    {
+     "word": "might",
+     "page": 12
+    },
+    {
+     "word": "morning",
+     "page": 3
+    },
+    {
+     "word": "mother",
+     "page": 2
+    },
+    {
+     "word": "near",
+     "page": 10
+    },
+    {
+     "word": "neighbours",
+     "page": 1
+    },
+    {
+     "word": "never",
+     "page": 2
+    },
+    {
+     "word": "of",
+     "page": 5
+    },
+    {
+     "word": "on",
+     "page": 7
+    },
+    {
+     "word": "onto",
+     "page": 15
+    },
+    {
+     "word": "other",
+     "page": 6
+    },
+    {
+     "word": "play",
+     "page": 5
+    },
+    {
+     "word": "reach",
+     "page": 15
+    },
+    {
+     "word": "rope",
+     "page": 11
+    },
+    {
+     "word": "run",
+     "page": 14
+    },
+    {
+     "word": "school",
+     "page": 3
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "shoulders",
+     "page": 7
+    },
+    {
+     "word": "side",
+     "page": 6
+    },
+    {
+     "word": "sides",
+     "page": 15
+    },
+    {
+     "word": "smile",
+     "page": 14
+    },
+    {
+     "word": "spot",
+     "page": 10
+    },
+    {
+     "word": "still",
+     "page": 14
+    },
+    {
+     "word": "stones",
+     "page": 15
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "then",
+     "page": 6
+    },
+    {
+     "word": "there",
+     "page": 10
+    },
+    {
+     "word": "they",
+     "page": 3
+    },
+    {
+     "word": "thick",
+     "page": 6
+    },
+    {
+     "word": "things",
+     "page": 5
+    },
+    {
+     "word": "think",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 6
+    },
+    {
+     "word": "thought",
+     "page": 6
+    },
+    {
+     "word": "time",
+     "page": 7
+    },
+    {
+     "word": "to",
+     "page": 3
+    },
+    {
+     "word": "together",
+     "page": 3
+    },
+    {
+     "word": "toy",
+     "page": 5
+    },
+    {
+     "word": "track",
+     "page": 5
+    },
+    {
+     "word": "train",
+     "page": 5
+    },
+    {
+     "word": "tree",
+     "page": 10
+    },
+    {
+     "word": "trees",
+     "page": 15
+    },
+    {
+     "word": "type",
+     "page": 15
+    },
+    {
+     "word": "up",
+     "page": 2
+    },
+    {
+     "word": "usual",
+     "page": 10
+    },
+    {
+     "word": "way",
+     "page": 6
+    },
+    {
+     "word": "we",
+     "page": 14
+    },
+    {
+     "word": "wear",
+     "page": 2
+    },
+    {
+     "word": "what",
+     "page": 2
+    },
+    {
+     "word": "when",
+     "page": 14
+    },
+    {
+     "word": "with",
+     "page": 4
+    },
+    {
+     "word": "without",
+     "page": 3
+    },
+    {
+     "word": "wood",
+     "page": 15
+    },
+    {
+     "word": "would",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+   "title": "Why are flamingos pink?",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "why"
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Flamingos are large birds that usually have pink, red or orange feathers. Flamingos get their colour from their food, which contains a natural dye. They eat food such as shrimps, crabs and tiny water plants. If they can't get this food, they become white."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "There are many flamingos living in Africa, especially near coastal areas in lakes and lagoons. Flamingos can live in places where the water is very salty or toxic to humans. Look at the pink on the map to see where flamingos live across the world."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Flamingos have long thin legs that enable them to walk in water. They have webbed feet, which enable them to walk on mud and to swim. Their long flexible necks and big curved bills help them to catch food under water."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Flamingos are sociable birds that live in groups. These groups are called colonies. A colony can be quite small – less than one hundred birds. A colony can be huge. The Great Rift Valley in East Africa has flamingo colonies of over a million birds!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "When hunting, flamingos spend a lot of time with their heads down in the water or mud. Flamingos outside the water will warn birds that are hunting if there is danger. Animals such as hyenas, foxes and baboons prey on flamingos."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Flamingos have powerful wings and can fly for long distances. They fly in flocks and can travel up to 500 kilometres in one journey! They can also fly up to 50 kilometres an hour. How long could it take a flamingo to fly 500 kilometres?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "To start flying, flamingos flap their wings and run on top of the water to pick up speed. A flamingo's body and legs do not weigh much. When the wings are flapping fast enough, the bird lifts up above the water and takes off."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Flamingos play an important role in wetlands as they eat tiny water plants (called algae). This helps to control the growth of algae, and make sure there isn't too much algae in the water. We need flamingos to look after our salty lakes and wetlands."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "above",
+    "across",
+    "after",
+    "also",
+    "an",
+    "and",
+    "animal",
+    "are",
+    "area",
+    "at",
+    "be",
+    "big",
+    "bird",
+    "body",
+    "can",
+    "catch",
+    "colour",
+    "could",
+    "do",
+    "down",
+    "eat",
+    "enough",
+    "feet",
+    "flying",
+    "food",
+    "for",
+    "from",
+    "get",
+    "great",
+    "group",
+    "has",
+    "have",
+    "head",
+    "help",
+    "hour",
+    "how",
+    "human",
+    "hundred",
+    "i",
+    "if",
+    "important",
+    "in",
+    "is",
+    "it",
+    "large",
+    "leg",
+    "less",
+    "live",
+    "living",
+    "long",
+    "look",
+    "lot",
+    "make",
+    "many",
+    "map",
+    "million",
+    "much",
+    "natural",
+    "near",
+    "need",
+    "not",
+    "of",
+    "off",
+    "on",
+    "one",
+    "or",
+    "orange",
+    "outside",
+    "over",
+    "pick",
+    "pink",
+    "place",
+    "play",
+    "quite",
+    "red",
+    "run",
+    "see",
+    "small",
+    "spend",
+    "start",
+    "such",
+    "sure",
+    "swim",
+    "take",
+    "than",
+    "that",
+    "the",
+    "there",
+    "they",
+    "this",
+    "time",
+    "to",
+    "too",
+    "top",
+    "under",
+    "up",
+    "usually",
+    "very",
+    "walk",
+    "water",
+    "we",
+    "when",
+    "where",
+    "which",
+    "white",
+    "will",
+    "with",
+    "world"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "above",
+    "across",
+    "after",
+    "also",
+    "an",
+    "and",
+    "animals",
+    "areas",
+    "as",
+    "at",
+    "be",
+    "become",
+    "big",
+    "bird",
+    "birds",
+    "body",
+    "can",
+    "catch",
+    "colour",
+    "contains",
+    "control",
+    "could",
+    "distances",
+    "do",
+    "down",
+    "eat",
+    "enough",
+    "especially",
+    "fast",
+    "feathers",
+    "fly",
+    "food",
+    "for",
+    "foxes",
+    "from",
+    "get",
+    "great",
+    "groups",
+    "have",
+    "heads",
+    "help",
+    "helps",
+    "hour",
+    "how",
+    "huge",
+    "humans",
+    "hundred",
+    "hyenas",
+    "if",
+    "important",
+    "in",
+    "it",
+    "journey",
+    "lakes",
+    "large",
+    "legs",
+    "less",
+    "lifts",
+    "live",
+    "long",
+    "look",
+    "lot",
+    "make",
+    "many",
+    "map",
+    "million",
+    "much",
+    "mud",
+    "near",
+    "necks",
+    "need",
+    "not",
+    "of",
+    "off",
+    "on",
+    "one",
+    "or",
+    "orange",
+    "outside",
+    "over",
+    "pick",
+    "pink",
+    "places",
+    "plants",
+    "play",
+    "powerful",
+    "quite",
+    "red",
+    "run",
+    "salty",
+    "see",
+    "shrimps",
+    "small",
+    "spend",
+    "start",
+    "such",
+    "sure",
+    "swim",
+    "take",
+    "takes",
+    "than",
+    "that",
+    "the",
+    "there",
+    "they",
+    "thin",
+    "this",
+    "time",
+    "tiny",
+    "to",
+    "too",
+    "top",
+    "travel",
+    "under",
+    "up",
+    "usually",
+    "very",
+    "walk",
+    "warn",
+    "water",
+    "we",
+    "when",
+    "where",
+    "which",
+    "white",
+    "will",
+    "wings",
+    "with",
+    "world"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "above",
+     "page": 7
+    },
+    {
+     "word": "across",
+     "page": 2
+    },
+    {
+     "word": "after",
+     "page": 8
+    },
+    {
+     "word": "also",
+     "page": 6
+    },
+    {
+     "word": "an",
+     "page": 6
+    },
+    {
+     "word": "animals",
+     "page": 5
+    },
+    {
+     "word": "areas",
+     "page": 2
+    },
+    {
+     "word": "as",
+     "page": 1
+    },
+    {
+     "word": "at",
+     "page": 2
+    },
+    {
+     "word": "be",
+     "page": 4
+    },
+    {
+     "word": "become",
+     "page": 1
+    },
+    {
+     "word": "birds",
+     "page": 1
+    },
+    {
+     "word": "body",
+     "page": 7
+    },
+    {
+     "word": "catch",
+     "page": 3
+    },
+    {
+     "word": "colour",
+     "page": 1
+    },
+    {
+     "word": "contains",
+     "page": 1
+    },
+    {
+     "word": "control",
+     "page": 8
+    },
+    {
+     "word": "could",
+     "page": 6
+    },
+    {
+     "word": "distances",
+     "page": 6
+    },
+    {
+     "word": "do",
+     "page": 7
+    },
+    {
+     "word": "down",
+     "page": 5
+    },
+    {
+     "word": "eat",
+     "page": 1
+    },
+    {
+     "word": "enough",
+     "page": 7
+    },
+    {
+     "word": "especially",
+     "page": 2
+    },
+    {
+     "word": "fast",
+     "page": 7
+    },
+    {
+     "word": "feathers",
+     "page": 1
+    },
+    {
+     "word": "fly",
+     "page": 6
+    },
+    {
+     "word": "food",
+     "page": 1
+    },
+    {
+     "word": "for",
+     "page": 6
+    },
+    {
+     "word": "foxes",
+     "page": 5
+    },
+    {
+     "word": "from",
+     "page": 1
+    },
+    {
+     "word": "get",
+     "page": 1
+    },
+    {
+     "word": "great",
+     "page": 4
+    },
+    {
+     "word": "groups",
+     "page": 4
+    },
+    {
+     "word": "have",
+     "page": 1
+    },
+    {
+     "word": "heads",
+     "page": 5
+    },
+    {
+     "word": "help",
+     "page": 3
+    },
+    {
+     "word": "helps",
+     "page": 8
+    },
+    {
+     "word": "hour",
+     "page": 6
+    },
+    {
+     "word": "huge",
+     "page": 4
+    },
+    {
+     "word": "humans",
+     "page": 2
+    },
+    {
+     "word": "hundred",
+     "page": 4
+    },
+    {
+     "word": "hyenas",
+     "page": 5
+    },
+    {
+     "word": "if",
+     "page": 1
+    },
+    {
+     "word": "important",
+     "page": 8
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "journey",
+     "page": 6
+    },
+    {
+     "word": "lakes",
+     "page": 2
+    },
+    {
+     "word": "large",
+     "page": 1
+    },
+    {
+     "word": "legs",
+     "page": 3
+    },
+    {
+     "word": "less",
+     "page": 4
+    },
+    {
+     "word": "lifts",
+     "page": 7
+    },
+    {
+     "word": "live",
+     "page": 2
+    },
+    {
+     "word": "look",
+     "page": 2
+    },
+    {
+     "word": "lot",
+     "page": 5
+    },
+    {
+     "word": "make",
+     "page": 8
+    },
+    {
+     "word": "map",
+     "page": 2
+    },
+    {
+     "word": "million",
+     "page": 4
+    },
+    {
+     "word": "much",
+     "page": 7
+    },
+    {
+     "word": "mud",
+     "page": 3
+    },
+    {
+     "word": "near",
+     "page": 2
+    },
+    {
+     "word": "necks",
+     "page": 3
+    },
+    {
+     "word": "need",
+     "page": 8
+    },
+    {
+     "word": "not",
+     "page": 7
+    },
+    {
+     "word": "of",
+     "page": 4
+    },
+    {
+     "word": "off",
+     "page": 7
+    },
+    {
+     "word": "on",
+     "page": 2
+    },
+    {
+     "word": "outside",
+     "page": 5
+    },
+    {
+     "word": "over",
+     "page": 4
+    },
+    {
+     "word": "pick",
+     "page": 7
+    },
+    {
+     "word": "places",
+     "page": 2
+    },
+    {
+     "word": "plants",
+     "page": 1
+    },
+    {
+     "word": "play",
+     "page": 8
+    },
+    {
+     "word": "powerful",
+     "page": 6
+    },
+    {
+     "word": "quite",
+     "page": 4
+    },
+    {
+     "word": "run",
+     "page": 7
+    },
+    {
+     "word": "salty",
+     "page": 2
+    },
+    {
+     "word": "shrimps",
+     "page": 1
+    },
+    {
+     "word": "spend",
+     "page": 5
+    },
+    {
+     "word": "start",
+     "page": 7
+    },
+    {
+     "word": "such",
+     "page": 1
+    },
+    {
+     "word": "sure",
+     "page": 8
+    },
+    {
+     "word": "swim",
+     "page": 3
+    },
+    {
+     "word": "take",
+     "page": 6
+    },
+    {
+     "word": "takes",
+     "page": 7
+    },
+    {
+     "word": "than",
+     "page": 4
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "there",
+     "page": 2
+    },
+    {
+     "word": "they",
+     "page": 1
+    },
+    {
+     "word": "thin",
+     "page": 3
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "time",
+     "page": 5
+    },
+    {
+     "word": "tiny",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "too",
+     "page": 8
+    },
+    {
+     "word": "top",
+     "page": 7
+    },
+    {
+     "word": "travel",
+     "page": 6
+    },
+    {
+     "word": "under",
+     "page": 3
+    },
+    {
+     "word": "up",
+     "page": 6
+    },
+    {
+     "word": "usually",
+     "page": 1
+    },
+    {
+     "word": "very",
+     "page": 2
+    },
+    {
+     "word": "walk",
+     "page": 3
+    },
+    {
+     "word": "warn",
+     "page": 5
+    },
+    {
+     "word": "water",
+     "page": 1
+    },
+    {
+     "word": "we",
+     "page": 8
+    },
+    {
+     "word": "when",
+     "page": 5
+    },
+    {
+     "word": "will",
+     "page": 5
+    },
+    {
+     "word": "wings",
+     "page": 6
+    },
+    {
+     "word": "with",
+     "page": 5
+    },
+    {
+     "word": "world",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "03b46439-cbee-4386-805c-9493300e6719",
+   "title": "Ghum-Ghum Gharial’s Glorious Adventure",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pageCount": 18,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Ghum-Ghum was excited. She was going for her first swim. \"BBRRRAAAP! GHRRUMB!\" said her family, who were excited too."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Ghum-Ghum’s snout touched the water and… WHOOOSH! The river rushed all around her. Ghum-Ghum paddled her feet and swished her tail. \"Look, Papa! I’m swimming! Look…!\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "\"… Papa?\" Ghum-Ghum looked in front and looked behind. She looked to the right, and then to the left. \"Papa?\" She was alone. Her family had swum off without her."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "An otter floated past. \"Have you seen my family, Mr. Otter?\" asked Ghum-Ghum. \"No, but I’ve seen a lot of stars,\" said the otter. \"Would you like to see some?\" \"Maybe next time. Thanks!\" said Ghum-Ghum."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Just then – \"BRROFFTT! RRRAAPP!\" It was her family! Ghum-Ghum giggled happily, and swam towards the sound."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Suddenly, a dolphin leapt up in front of her. \"Do you know where my family is, Miss Dolphin?\" asked Ghum-Ghum. \"No, but I do know where the yummiest fish are,\" said the dolphin. \"Would you like to eat one?\" \"Maybe next time. Thanks!\" said Ghum-Ghum."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Just then – \"DRRUPHH! GHRAAAP!\" It was her family! Ghum-Ghum giggled happily, and swam towards the sound."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A snail lay on a rock by the river bank. \"Can you help me find my family, Sister Snail?\" asked Ghum-Ghum. \"I can help you find a nice flat rock to sit on, if you want,\" said the snail. \"Maybe next time. Thanks!\" said Ghum-Ghum."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Just then – \"PHBTHRR! FFRAFFFT!\" It was her family! Ghum-Ghum giggled happily, and swam towards the sound."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Ghum-Ghum saw a big old gharial. Many little gharials swam around him. \"Have you seen my family, Grandpa Gharial?\" Ghum-Ghum asked."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": ""
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "\"Is your name Ghum-Ghum?\" asked the old gharial. \"Yes, I’m Ghum-Ghum,\" she said. \"Then I HAVE seen your family! They’ve been looking everywhere for you, little one. Listen! There, down the river! Can you hear them?\""
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": ""
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Ghum-Ghum listened. All the other little gharials listened too. Just then, from up the river – \"GHRAPP! GHUM! BRRAFFTT! GHUM! GHUUUM! GHOOOOOOM!\" It was her family, and they weren’t very far off! Ghum-Ghum giggled, and swam towards the sound."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Soon, Ghum-Ghum reached a sand bank. She crawled onto it, tired from all her swimming. \"Ghum-Ghum?\" said a voice. \"Papa?\""
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "A large, dark shape came towards her. \"Papa!\" Papa bent down and lovingly nudged Ghum-Ghum. \"Welcome home, Ghum-Ghum!\" said Papa. \"Where did you go off to?\" \"I went on a glorious adventure!\" said Ghum-Ghum, giggling. \"And tomorrow, I want to go again!\""
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": ""
+    },
+    {
+     "illustration": 17,
+     "page": 18,
+     "text": "Ghum-Ghum lives by the great river Ganga with her big, noisy family of gharials. She goes swimming every day, to catch insects and fish for her lunch. Ghum-Ghum meets all kinds of creatures on her daily swims: dolphins, otters, snails, water birds, fishermen in boats, buffaloes, snakes, and many others. How many of Ghum-Ghum's river friends can you spot in this page and the next?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "again",
+    "all",
+    "an",
+    "and",
+    "are",
+    "around",
+    "been",
+    "behind",
+    "big",
+    "bird",
+    "boat",
+    "but",
+    "by",
+    "came",
+    "can",
+    "catch",
+    "dark",
+    "day",
+    "did",
+    "do",
+    "down",
+    "eat",
+    "every",
+    "family",
+    "far",
+    "feet",
+    "find",
+    "first",
+    "fish",
+    "for",
+    "friend",
+    "from",
+    "front",
+    "go",
+    "goes",
+    "going",
+    "great",
+    "had",
+    "happily",
+    "have",
+    "hear",
+    "help",
+    "home",
+    "how",
+    "i",
+    "if",
+    "in",
+    "is",
+    "it",
+    "just",
+    "kind",
+    "know",
+    "large",
+    "like",
+    "listen",
+    "little",
+    "live",
+    "look",
+    "looking",
+    "lot",
+    "lunch",
+    "m",
+    "many",
+    "maybe",
+    "meet",
+    "miss",
+    "name",
+    "next",
+    "nice",
+    "no",
+    "noisy",
+    "of",
+    "off",
+    "old",
+    "on",
+    "one",
+    "other",
+    "others",
+    "right",
+    "river",
+    "said",
+    "saw",
+    "see",
+    "seen",
+    "she",
+    "sister",
+    "sit",
+    "some",
+    "soon",
+    "star",
+    "swim",
+    "swimming",
+    "thank",
+    "thanks",
+    "the",
+    "then",
+    "there",
+    "they",
+    "this",
+    "time",
+    "tired",
+    "to",
+    "tomorrow",
+    "too",
+    "up",
+    "very",
+    "want",
+    "was",
+    "water",
+    "went",
+    "were",
+    "where",
+    "who",
+    "with",
+    "without",
+    "would",
+    "yes",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "adventure",
+    "again",
+    "all",
+    "alone",
+    "an",
+    "and",
+    "around",
+    "bank",
+    "behind",
+    "big",
+    "birds",
+    "boats",
+    "buffaloes",
+    "but",
+    "by",
+    "can",
+    "catch",
+    "creatures",
+    "daily",
+    "dark",
+    "day",
+    "do",
+    "down",
+    "eat",
+    "every",
+    "everywhere",
+    "family",
+    "far",
+    "find",
+    "first",
+    "fish",
+    "flat",
+    "for",
+    "friends",
+    "from",
+    "front",
+    "go",
+    "going",
+    "grandpa",
+    "great",
+    "happily",
+    "have",
+    "hear",
+    "help",
+    "home",
+    "how",
+    "i",
+    "if",
+    "in",
+    "insects",
+    "it",
+    "just",
+    "kinds",
+    "know",
+    "large",
+    "lay",
+    "like",
+    "listen",
+    "little",
+    "lives",
+    "look",
+    "lot",
+    "lunch",
+    "many",
+    "maybe",
+    "meets",
+    "miss",
+    "name",
+    "next",
+    "nice",
+    "no",
+    "noisy",
+    "of",
+    "off",
+    "old",
+    "on",
+    "one",
+    "onto",
+    "other",
+    "others",
+    "page",
+    "papa",
+    "past",
+    "right",
+    "river",
+    "rock",
+    "sand",
+    "see",
+    "shape",
+    "she",
+    "sister",
+    "sit",
+    "snail",
+    "snails",
+    "snakes",
+    "some",
+    "soon",
+    "sound",
+    "spot",
+    "stars",
+    "suddenly",
+    "swim",
+    "swims",
+    "tail",
+    "thanks",
+    "the",
+    "then",
+    "there",
+    "they",
+    "this",
+    "time",
+    "to",
+    "tomorrow",
+    "too",
+    "towards",
+    "up",
+    "very",
+    "voice",
+    "want",
+    "water",
+    "welcome",
+    "where",
+    "who",
+    "with",
+    "without",
+    "would",
+    "yes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "adventure",
+     "page": 16
+    },
+    {
+     "word": "again",
+     "page": 16
+    },
+    {
+     "word": "all",
+     "page": 2
+    },
+    {
+     "word": "alone",
+     "page": 3
+    },
+    {
+     "word": "an",
+     "page": 4
+    },
+    {
+     "word": "around",
+     "page": 2
+    },
+    {
+     "word": "bank",
+     "page": 8
+    },
+    {
+     "word": "behind",
+     "page": 3
+    },
+    {
+     "word": "birds",
+     "page": 18
+    },
+    {
+     "word": "boats",
+     "page": 18
+    },
+    {
+     "word": "buffaloes",
+     "page": 18
+    },
+    {
+     "word": "but",
+     "page": 4
+    },
+    {
+     "word": "by",
+     "page": 8
+    },
+    {
+     "word": "catch",
+     "page": 18
+    },
+    {
+     "word": "creatures",
+     "page": 18
+    },
+    {
+     "word": "daily",
+     "page": 18
+    },
+    {
+     "word": "dark",
+     "page": 16
+    },
+    {
+     "word": "day",
+     "page": 18
+    },
+    {
+     "word": "do",
+     "page": 6
+    },
+    {
+     "word": "down",
+     "page": 12
+    },
+    {
+     "word": "eat",
+     "page": 6
+    },
+    {
+     "word": "every",
+     "page": 18
+    },
+    {
+     "word": "everywhere",
+     "page": 12
+    },
+    {
+     "word": "family",
+     "page": 1
+    },
+    {
+     "word": "far",
+     "page": 14
+    },
+    {
+     "word": "find",
+     "page": 8
+    },
+    {
+     "word": "flat",
+     "page": 8
+    },
+    {
+     "word": "for",
+     "page": 1
+    },
+    {
+     "word": "friends",
+     "page": 18
+    },
+    {
+     "word": "from",
+     "page": 14
+    },
+    {
+     "word": "front",
+     "page": 3
+    },
+    {
+     "word": "go",
+     "page": 16
+    },
+    {
+     "word": "going",
+     "page": 1
+    },
+    {
+     "word": "grandpa",
+     "page": 10
+    },
+    {
+     "word": "great",
+     "page": 18
+    },
+    {
+     "word": "happily",
+     "page": 5
+    },
+    {
+     "word": "have",
+     "page": 4
+    },
+    {
+     "word": "hear",
+     "page": 12
+    },
+    {
+     "word": "help",
+     "page": 8
+    },
+    {
+     "word": "home",
+     "page": 16
+    },
+    {
+     "word": "if",
+     "page": 8
+    },
+    {
+     "word": "in",
+     "page": 3
+    },
+    {
+     "word": "insects",
+     "page": 18
+    },
+    {
+     "word": "just",
+     "page": 5
+    },
+    {
+     "word": "kinds",
+     "page": 18
+    },
+    {
+     "word": "know",
+     "page": 6
+    },
+    {
+     "word": "large",
+     "page": 16
+    },
+    {
+     "word": "lay",
+     "page": 8
+    },
+    {
+     "word": "like",
+     "page": 4
+    },
+    {
+     "word": "listen",
+     "page": 12
+    },
+    {
+     "word": "little",
+     "page": 10
+    },
+    {
+     "word": "lives",
+     "page": 18
+    },
+    {
+     "word": "look",
+     "page": 2
+    },
+    {
+     "word": "lot",
+     "page": 4
+    },
+    {
+     "word": "lunch",
+     "page": 18
+    },
+    {
+     "word": "maybe",
+     "page": 4
+    },
+    {
+     "word": "meets",
+     "page": 18
+    },
+    {
+     "word": "miss",
+     "page": 6
+    },
+    {
+     "word": "name",
+     "page": 12
+    },
+    {
+     "word": "nice",
+     "page": 8
+    },
+    {
+     "word": "noisy",
+     "page": 18
+    },
+    {
+     "word": "of",
+     "page": 4
+    },
+    {
+     "word": "off",
+     "page": 3
+    },
+    {
+     "word": "old",
+     "page": 10
+    },
+    {
+     "word": "on",
+     "page": 8
+    },
+    {
+     "word": "onto",
+     "page": 15
+    },
+    {
+     "word": "other",
+     "page": 14
+    },
+    {
+     "word": "others",
+     "page": 18
+    },
+    {
+     "word": "page",
+     "page": 18
+    },
+    {
+     "word": "papa",
+     "page": 2
+    },
+    {
+     "word": "past",
+     "page": 4
+    },
+    {
+     "word": "right",
+     "page": 3
+    },
+    {
+     "word": "river",
+     "page": 2
+    },
+    {
+     "word": "rock",
+     "page": 8
+    },
+    {
+     "word": "sand",
+     "page": 15
+    },
+    {
+     "word": "shape",
+     "page": 16
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "sister",
+     "page": 8
+    },
+    {
+     "word": "sit",
+     "page": 8
+    },
+    {
+     "word": "snail",
+     "page": 8
+    },
+    {
+     "word": "snails",
+     "page": 18
+    },
+    {
+     "word": "snakes",
+     "page": 18
+    },
+    {
+     "word": "some",
+     "page": 4
+    },
+    {
+     "word": "soon",
+     "page": 15
+    },
+    {
+     "word": "sound",
+     "page": 5
+    },
+    {
+     "word": "spot",
+     "page": 18
+    },
+    {
+     "word": "stars",
+     "page": 4
+    },
+    {
+     "word": "suddenly",
+     "page": 6
+    },
+    {
+     "word": "swim",
+     "page": 1
+    },
+    {
+     "word": "swims",
+     "page": 18
+    },
+    {
+     "word": "tail",
+     "page": 2
+    },
+    {
+     "word": "thanks",
+     "page": 4
+    },
+    {
+     "word": "then",
+     "page": 3
+    },
+    {
+     "word": "there",
+     "page": 12
+    },
+    {
+     "word": "they",
+     "page": 12
+    },
+    {
+     "word": "this",
+     "page": 18
+    },
+    {
+     "word": "time",
+     "page": 4
+    },
+    {
+     "word": "to",
+     "page": 3
+    },
+    {
+     "word": "tomorrow",
+     "page": 16
+    },
+    {
+     "word": "too",
+     "page": 1
+    },
+    {
+     "word": "towards",
+     "page": 5
+    },
+    {
+     "word": "up",
+     "page": 6
+    },
+    {
+     "word": "very",
+     "page": 14
+    },
+    {
+     "word": "voice",
+     "page": 15
+    },
+    {
+     "word": "want",
+     "page": 8
+    },
+    {
+     "word": "water",
+     "page": 2
+    },
+    {
+     "word": "welcome",
+     "page": 16
+    },
+    {
+     "word": "who",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 18
+    },
+    {
+     "word": "without",
+     "page": 3
+    },
+    {
+     "word": "would",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+   "title": "Sentence Street",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "We are punctuation marks. We are the superheroes found on Sentence Street! We will show you how and where to use punctuation in sentences. Let us guide you in reading and writing. We will help you to write clear and meaningful sentences, and to read punctuation with understanding."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "We are nine punctuation marks who will introduce ourselves today. There are more of us, but you can meet them later. We hope you will ask us for help when making sentences."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "You will find me at the start of: a list, or a title, or an explanation, or to introduce something. Call me: Colon."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "My name is Comma. I help you to pause between thoughts, and I also separate items in a list. I love exercising, reading and playing. Would you tell me about the things you love doing?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Curiosity is my super power! My mission is to ask questions and find answers! Please call me Question Mark, would you?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I am Semicolon; I am a guard on Sentence Street. I'm a longer pause than a comma, but I'm not a full stop. I sometimes play Cupid by helping lonely clauses connect and become friends instead of strangers. I can also separate items in a long list to avoid confusion."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "When a letter or two is missing from a word, I'll stand in for the letters. I also show possession or that something belongs to someone. Call me Apostrophe."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"I am Quotation Mark and my super power is direct speech!\" When you see me wrapped around the words someone says, it means those are the exact words that the person spoke (or thought). I open and close quotations. Sometimes I show sarcasm."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Hey there! I am Exclamation Mark, the emotion mark! I express strong emotions. I express surprise and excitement! I shout, scream, laugh hysterically and wail! I am always willing to help you express your strong feelings."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "We are three. ... 3 dots that represent missing or unsaid words. This happens when people are unsure of what to say next and don't complete their sentence. We are called ellipsis."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "I end sentences. I am the stop indicator. Without me, everyone on Sentence Street will run out of breath and need to visit a doctor often. My name is Period, or Full Stop."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "People like to say that Ellipsis and Period are cousins. Others say Question Mark, Exclamation Mark and Quotation Mark are siblings. There are those who say Comma and Apostrophe are twins. What do you think?"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "also",
+    "always",
+    "am",
+    "an",
+    "and",
+    "are",
+    "around",
+    "ask",
+    "at",
+    "between",
+    "but",
+    "by",
+    "call",
+    "can",
+    "clear",
+    "close",
+    "do",
+    "doctor",
+    "doing",
+    "everyone",
+    "feeling",
+    "find",
+    "for",
+    "friend",
+    "from",
+    "full",
+    "happen",
+    "help",
+    "helping",
+    "hey",
+    "hope",
+    "how",
+    "i",
+    "in",
+    "is",
+    "it",
+    "item",
+    "later",
+    "laugh",
+    "let",
+    "letter",
+    "letters",
+    "like",
+    "long",
+    "longer",
+    "love",
+    "making",
+    "mean",
+    "meet",
+    "missing",
+    "more",
+    "name",
+    "need",
+    "next",
+    "nine",
+    "not",
+    "of",
+    "often",
+    "on",
+    "open",
+    "or",
+    "other",
+    "others",
+    "out",
+    "people",
+    "person",
+    "play",
+    "please",
+    "power",
+    "question",
+    "read",
+    "reading",
+    "run",
+    "say",
+    "see",
+    "show",
+    "someone",
+    "something",
+    "sometimes",
+    "spoke",
+    "stand",
+    "start",
+    "stop",
+    "street",
+    "strong",
+    "surprise",
+    "tell",
+    "than",
+    "that",
+    "the",
+    "there",
+    "thing",
+    "think",
+    "this",
+    "thought",
+    "three",
+    "to",
+    "today",
+    "two",
+    "understanding",
+    "use",
+    "visit",
+    "we",
+    "what",
+    "when",
+    "where",
+    "who",
+    "will",
+    "with",
+    "without",
+    "word",
+    "would",
+    "write",
+    "writing",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "also",
+    "always",
+    "an",
+    "and",
+    "answers",
+    "around",
+    "ask",
+    "at",
+    "become",
+    "between",
+    "breath",
+    "but",
+    "by",
+    "call",
+    "can",
+    "clear",
+    "close",
+    "complete",
+    "cousins",
+    "do",
+    "doctor",
+    "end",
+    "everyone",
+    "excitement",
+    "find",
+    "for",
+    "friends",
+    "from",
+    "full",
+    "guard",
+    "happens",
+    "help",
+    "hey",
+    "hope",
+    "how",
+    "i",
+    "in",
+    "instead",
+    "it",
+    "later",
+    "laugh",
+    "let",
+    "letter",
+    "letters",
+    "like",
+    "lonely",
+    "long",
+    "longer",
+    "love",
+    "mark",
+    "marks",
+    "means",
+    "meet",
+    "more",
+    "name",
+    "need",
+    "next",
+    "nine",
+    "not",
+    "of",
+    "often",
+    "on",
+    "open",
+    "or",
+    "others",
+    "out",
+    "people",
+    "person",
+    "play",
+    "please",
+    "power",
+    "question",
+    "questions",
+    "read",
+    "run",
+    "say",
+    "says",
+    "scream",
+    "see",
+    "shout",
+    "show",
+    "siblings",
+    "someone",
+    "something",
+    "sometimes",
+    "stand",
+    "start",
+    "stop",
+    "street",
+    "strong",
+    "surprise",
+    "tell",
+    "than",
+    "that",
+    "the",
+    "there",
+    "things",
+    "think",
+    "this",
+    "thought",
+    "thoughts",
+    "three",
+    "to",
+    "today",
+    "two",
+    "use",
+    "visit",
+    "we",
+    "what",
+    "when",
+    "where",
+    "who",
+    "will",
+    "with",
+    "without",
+    "word",
+    "words",
+    "would",
+    "write",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 4
+    },
+    {
+     "word": "also",
+     "page": 4
+    },
+    {
+     "word": "always",
+     "page": 9
+    },
+    {
+     "word": "an",
+     "page": 3
+    },
+    {
+     "word": "answers",
+     "page": 5
+    },
+    {
+     "word": "around",
+     "page": 8
+    },
+    {
+     "word": "ask",
+     "page": 2
+    },
+    {
+     "word": "at",
+     "page": 3
+    },
+    {
+     "word": "become",
+     "page": 6
+    },
+    {
+     "word": "between",
+     "page": 4
+    },
+    {
+     "word": "breath",
+     "page": 11
+    },
+    {
+     "word": "but",
+     "page": 2
+    },
+    {
+     "word": "by",
+     "page": 6
+    },
+    {
+     "word": "call",
+     "page": 3
+    },
+    {
+     "word": "clear",
+     "page": 1
+    },
+    {
+     "word": "close",
+     "page": 8
+    },
+    {
+     "word": "complete",
+     "page": 10
+    },
+    {
+     "word": "cousins",
+     "page": 12
+    },
+    {
+     "word": "do",
+     "page": 12
+    },
+    {
+     "word": "doctor",
+     "page": 11
+    },
+    {
+     "word": "end",
+     "page": 11
+    },
+    {
+     "word": "everyone",
+     "page": 11
+    },
+    {
+     "word": "excitement",
+     "page": 9
+    },
+    {
+     "word": "find",
+     "page": 3
+    },
+    {
+     "word": "for",
+     "page": 2
+    },
+    {
+     "word": "friends",
+     "page": 6
+    },
+    {
+     "word": "from",
+     "page": 7
+    },
+    {
+     "word": "full",
+     "page": 6
+    },
+    {
+     "word": "guard",
+     "page": 6
+    },
+    {
+     "word": "happens",
+     "page": 10
+    },
+    {
+     "word": "help",
+     "page": 1
+    },
+    {
+     "word": "hey",
+     "page": 9
+    },
+    {
+     "word": "hope",
+     "page": 2
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "instead",
+     "page": 6
+    },
+    {
+     "word": "later",
+     "page": 2
+    },
+    {
+     "word": "laugh",
+     "page": 9
+    },
+    {
+     "word": "let",
+     "page": 1
+    },
+    {
+     "word": "letter",
+     "page": 7
+    },
+    {
+     "word": "letters",
+     "page": 7
+    },
+    {
+     "word": "like",
+     "page": 12
+    },
+    {
+     "word": "lonely",
+     "page": 6
+    },
+    {
+     "word": "longer",
+     "page": 6
+    },
+    {
+     "word": "love",
+     "page": 4
+    },
+    {
+     "word": "mark",
+     "page": 1
+    },
+    {
+     "word": "marks",
+     "page": 1
+    },
+    {
+     "word": "means",
+     "page": 8
+    },
+    {
+     "word": "meet",
+     "page": 2
+    },
+    {
+     "word": "name",
+     "page": 4
+    },
+    {
+     "word": "need",
+     "page": 11
+    },
+    {
+     "word": "not",
+     "page": 6
+    },
+    {
+     "word": "of",
+     "page": 2
+    },
+    {
+     "word": "often",
+     "page": 11
+    },
+    {
+     "word": "on",
+     "page": 1
+    },
+    {
+     "word": "open",
+     "page": 8
+    },
+    {
+     "word": "others",
+     "page": 12
+    },
+    {
+     "word": "out",
+     "page": 11
+    },
+    {
+     "word": "people",
+     "page": 10
+    },
+    {
+     "word": "person",
+     "page": 8
+    },
+    {
+     "word": "play",
+     "page": 6
+    },
+    {
+     "word": "please",
+     "page": 5
+    },
+    {
+     "word": "power",
+     "page": 5
+    },
+    {
+     "word": "question",
+     "page": 5
+    },
+    {
+     "word": "questions",
+     "page": 5
+    },
+    {
+     "word": "read",
+     "page": 1
+    },
+    {
+     "word": "run",
+     "page": 11
+    },
+    {
+     "word": "say",
+     "page": 8
+    },
+    {
+     "word": "says",
+     "page": 8
+    },
+    {
+     "word": "scream",
+     "page": 9
+    },
+    {
+     "word": "shout",
+     "page": 9
+    },
+    {
+     "word": "show",
+     "page": 1
+    },
+    {
+     "word": "siblings",
+     "page": 12
+    },
+    {
+     "word": "someone",
+     "page": 7
+    },
+    {
+     "word": "something",
+     "page": 3
+    },
+    {
+     "word": "sometimes",
+     "page": 6
+    },
+    {
+     "word": "stand",
+     "page": 7
+    },
+    {
+     "word": "start",
+     "page": 3
+    },
+    {
+     "word": "stop",
+     "page": 6
+    },
+    {
+     "word": "street",
+     "page": 1
+    },
+    {
+     "word": "strong",
+     "page": 9
+    },
+    {
+     "word": "surprise",
+     "page": 9
+    },
+    {
+     "word": "tell",
+     "page": 4
+    },
+    {
+     "word": "than",
+     "page": 6
+    },
+    {
+     "word": "that",
+     "page": 7
+    },
+    {
+     "word": "there",
+     "page": 2
+    },
+    {
+     "word": "things",
+     "page": 4
+    },
+    {
+     "word": "think",
+     "page": 12
+    },
+    {
+     "word": "this",
+     "page": 10
+    },
+    {
+     "word": "thought",
+     "page": 4
+    },
+    {
+     "word": "thoughts",
+     "page": 4
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "today",
+     "page": 2
+    },
+    {
+     "word": "use",
+     "page": 1
+    },
+    {
+     "word": "visit",
+     "page": 11
+    },
+    {
+     "word": "we",
+     "page": 1
+    },
+    {
+     "word": "what",
+     "page": 10
+    },
+    {
+     "word": "when",
+     "page": 2
+    },
+    {
+     "word": "who",
+     "page": 2
+    },
+    {
+     "word": "will",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 1
+    },
+    {
+     "word": "without",
+     "page": 11
+    },
+    {
+     "word": "word",
+     "page": 7
+    },
+    {
+     "word": "words",
+     "page": 8
+    },
+    {
+     "word": "would",
+     "page": 4
+    },
+    {
+     "word": "write",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+   "title": "Why Do Bees Buzz?",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "why"
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Bzzz…Hey, what’s all that buzz about? Is it a code word used by bees to call their friends? Or a hum of excitement when honey is spotted?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Bees, particularly bumble bees, make a loud buzzing sound as they fly. The sound is made when the wings beat up and down. The smaller the wings, the faster the bees have to beat them in order to fly. And the quicker they beat, the louder the buzz."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Bees also buzz to do something very useful; they carry pollen from one flower to the other like a postman delivering letters."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Pollen is the powdery grain on flowers. Pollen helps plants to make seeds. Bees are excellent pollinators. Thanks to them, many new plants grow and sprout all around."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "How do those tiny grains of pollen stick to the bees' feet? When bees sit on a flower to suck honey, the grains of pollen stick to their feet and bodies."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Then when the same bees buzz near a flower and perform a lively dance, the quivering shakes the pollen off on other flowers. The bees then fly to other flowers where they leave the pollen behind to pick up new ones and this process continues."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Bees are the buzzing godfathers of many new plants that grow away from the parent-tree."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": ""
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "DID YOU KNOW? 1. Bees are hard workers. In winter, they can live up to nine months and in summer only up to two months. All work and no play does not make them dull. 2. A curious case of the bees is that when they do the work of a younger bee, their brain stops ageing. It starts working like a younger bees’ brain. Do you now wish you were a bee? 3. Bees recognize faces just like human beings do. Each part of the face is first taken separately, then put together to make up the face. Remember not to anger a bee!"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "4. Caffeine, a chemical used by plants to keep away harmful insects, helps bees remember the location of the flower. It welcomes the bees for a second visit. 5. Bumble bees are larger than honey bees and other types of bees. They live in hives and love to socialise. Many bumble bees do not have a sting. They may not produce much honey but are excellent pollinators."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Be a bee! 1. A honey bee performs a dance that tells the rest of the hive where to find nectar. Now try to express some information through dance moves, and see if your friends are able to understand what you are communicating! 2. Try buzzing like a bee... flap your arms and see if you can hear a buzz."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "3. A honeycomb, the house of the bees, is known to be a masterpiece of engineering. Why do you think? Try and draw perfect hexagons as in a honeycomb. Or make models using ordinary cartons. Maybe you’ll guess the answer then! 4. Try to carefully smell different flowers. You could then imagine how honey made from the nectar of different flowers can also taste different."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "able",
+    "about",
+    "all",
+    "also",
+    "and",
+    "are",
+    "arm",
+    "around",
+    "away",
+    "be",
+    "behind",
+    "being",
+    "but",
+    "by",
+    "call",
+    "can",
+    "carry",
+    "case",
+    "could",
+    "dance",
+    "did",
+    "different",
+    "do",
+    "does",
+    "down",
+    "draw",
+    "each",
+    "faster",
+    "feet",
+    "find",
+    "first",
+    "for",
+    "friend",
+    "from",
+    "guess",
+    "hard",
+    "have",
+    "hear",
+    "help",
+    "hey",
+    "house",
+    "how",
+    "human",
+    "i",
+    "if",
+    "in",
+    "information",
+    "is",
+    "it",
+    "just",
+    "keep",
+    "know",
+    "known",
+    "leave",
+    "letter",
+    "letters",
+    "like",
+    "live",
+    "love",
+    "make",
+    "many",
+    "maybe",
+    "month",
+    "move",
+    "much",
+    "near",
+    "new",
+    "nine",
+    "no",
+    "not",
+    "now",
+    "of",
+    "off",
+    "on",
+    "one",
+    "only",
+    "or",
+    "order",
+    "other",
+    "part",
+    "pick",
+    "play",
+    "put",
+    "remember",
+    "rest",
+    "same",
+    "second",
+    "see",
+    "sit",
+    "some",
+    "something",
+    "start",
+    "stop",
+    "summer",
+    "taken",
+    "tell",
+    "tells",
+    "than",
+    "thank",
+    "thanks",
+    "that",
+    "the",
+    "then",
+    "they",
+    "think",
+    "this",
+    "through",
+    "to",
+    "together",
+    "tree",
+    "try",
+    "two",
+    "type",
+    "understand",
+    "up",
+    "used",
+    "useful",
+    "very",
+    "visit",
+    "were",
+    "what",
+    "when",
+    "where",
+    "why",
+    "winter",
+    "word",
+    "work",
+    "worker",
+    "working",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "able",
+    "about",
+    "all",
+    "also",
+    "and",
+    "anger",
+    "answer",
+    "arms",
+    "around",
+    "as",
+    "away",
+    "be",
+    "bee",
+    "bees",
+    "behind",
+    "beings",
+    "bodies",
+    "but",
+    "by",
+    "call",
+    "can",
+    "carefully",
+    "carry",
+    "case",
+    "chemical",
+    "continues",
+    "could",
+    "curious",
+    "dance",
+    "different",
+    "do",
+    "does",
+    "down",
+    "draw",
+    "each",
+    "excitement",
+    "face",
+    "faces",
+    "faster",
+    "find",
+    "first",
+    "flower",
+    "flowers",
+    "fly",
+    "for",
+    "friends",
+    "from",
+    "grow",
+    "guess",
+    "hard",
+    "have",
+    "hear",
+    "helps",
+    "hey",
+    "house",
+    "how",
+    "human",
+    "if",
+    "imagine",
+    "in",
+    "information",
+    "insects",
+    "it",
+    "just",
+    "keep",
+    "know",
+    "leave",
+    "letters",
+    "like",
+    "live",
+    "loud",
+    "love",
+    "make",
+    "many",
+    "may",
+    "maybe",
+    "models",
+    "months",
+    "moves",
+    "much",
+    "near",
+    "new",
+    "nine",
+    "no",
+    "not",
+    "now",
+    "of",
+    "off",
+    "on",
+    "one",
+    "ones",
+    "only",
+    "or",
+    "order",
+    "other",
+    "parent",
+    "part",
+    "perfect",
+    "perform",
+    "performs",
+    "pick",
+    "plants",
+    "play",
+    "put",
+    "recognize",
+    "remember",
+    "rest",
+    "same",
+    "second",
+    "see",
+    "seeds",
+    "shakes",
+    "sit",
+    "smell",
+    "some",
+    "something",
+    "sound",
+    "starts",
+    "stick",
+    "stops",
+    "summer",
+    "taste",
+    "tells",
+    "than",
+    "thanks",
+    "that",
+    "the",
+    "then",
+    "they",
+    "think",
+    "this",
+    "through",
+    "tiny",
+    "to",
+    "together",
+    "tree",
+    "try",
+    "two",
+    "types",
+    "understand",
+    "up",
+    "useful",
+    "very",
+    "visit",
+    "welcomes",
+    "what",
+    "when",
+    "where",
+    "why",
+    "wings",
+    "winter",
+    "wish",
+    "word",
+    "work",
+    "workers",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "able",
+     "page": 11
+    },
+    {
+     "word": "about",
+     "page": 1
+    },
+    {
+     "word": "all",
+     "page": 1
+    },
+    {
+     "word": "also",
+     "page": 3
+    },
+    {
+     "word": "anger",
+     "page": 9
+    },
+    {
+     "word": "answer",
+     "page": 12
+    },
+    {
+     "word": "arms",
+     "page": 11
+    },
+    {
+     "word": "around",
+     "page": 4
+    },
+    {
+     "word": "as",
+     "page": 2
+    },
+    {
+     "word": "away",
+     "page": 7
+    },
+    {
+     "word": "be",
+     "page": 1
+    },
+    {
+     "word": "bees",
+     "page": 1
+    },
+    {
+     "word": "behind",
+     "page": 6
+    },
+    {
+     "word": "beings",
+     "page": 9
+    },
+    {
+     "word": "bodies",
+     "page": 5
+    },
+    {
+     "word": "but",
+     "page": 10
+    },
+    {
+     "word": "by",
+     "page": 1
+    },
+    {
+     "word": "call",
+     "page": 1
+    },
+    {
+     "word": "carefully",
+     "page": 12
+    },
+    {
+     "word": "carry",
+     "page": 3
+    },
+    {
+     "word": "case",
+     "page": 9
+    },
+    {
+     "word": "chemical",
+     "page": 10
+    },
+    {
+     "word": "continues",
+     "page": 6
+    },
+    {
+     "word": "could",
+     "page": 12
+    },
+    {
+     "word": "curious",
+     "page": 9
+    },
+    {
+     "word": "dance",
+     "page": 6
+    },
+    {
+     "word": "do",
+     "page": 3
+    },
+    {
+     "word": "does",
+     "page": 9
+    },
+    {
+     "word": "down",
+     "page": 2
+    },
+    {
+     "word": "draw",
+     "page": 12
+    },
+    {
+     "word": "each",
+     "page": 9
+    },
+    {
+     "word": "excitement",
+     "page": 1
+    },
+    {
+     "word": "face",
+     "page": 9
+    },
+    {
+     "word": "faces",
+     "page": 9
+    },
+    {
+     "word": "faster",
+     "page": 2
+    },
+    {
+     "word": "find",
+     "page": 11
+    },
+    {
+     "word": "flower",
+     "page": 3
+    },
+    {
+     "word": "flowers",
+     "page": 4
+    },
+    {
+     "word": "fly",
+     "page": 2
+    },
+    {
+     "word": "for",
+     "page": 10
+    },
+    {
+     "word": "friends",
+     "page": 1
+    },
+    {
+     "word": "from",
+     "page": 3
+    },
+    {
+     "word": "grow",
+     "page": 4
+    },
+    {
+     "word": "guess",
+     "page": 12
+    },
+    {
+     "word": "hard",
+     "page": 9
+    },
+    {
+     "word": "have",
+     "page": 2
+    },
+    {
+     "word": "hear",
+     "page": 11
+    },
+    {
+     "word": "helps",
+     "page": 4
+    },
+    {
+     "word": "hey",
+     "page": 1
+    },
+    {
+     "word": "house",
+     "page": 12
+    },
+    {
+     "word": "human",
+     "page": 9
+    },
+    {
+     "word": "if",
+     "page": 11
+    },
+    {
+     "word": "imagine",
+     "page": 12
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "information",
+     "page": 11
+    },
+    {
+     "word": "insects",
+     "page": 10
+    },
+    {
+     "word": "just",
+     "page": 9
+    },
+    {
+     "word": "keep",
+     "page": 10
+    },
+    {
+     "word": "know",
+     "page": 9
+    },
+    {
+     "word": "leave",
+     "page": 6
+    },
+    {
+     "word": "letters",
+     "page": 3
+    },
+    {
+     "word": "like",
+     "page": 3
+    },
+    {
+     "word": "live",
+     "page": 9
+    },
+    {
+     "word": "loud",
+     "page": 2
+    },
+    {
+     "word": "love",
+     "page": 10
+    },
+    {
+     "word": "make",
+     "page": 2
+    },
+    {
+     "word": "may",
+     "page": 10
+    },
+    {
+     "word": "maybe",
+     "page": 12
+    },
+    {
+     "word": "models",
+     "page": 12
+    },
+    {
+     "word": "months",
+     "page": 9
+    },
+    {
+     "word": "moves",
+     "page": 11
+    },
+    {
+     "word": "much",
+     "page": 10
+    },
+    {
+     "word": "near",
+     "page": 6
+    },
+    {
+     "word": "new",
+     "page": 4
+    },
+    {
+     "word": "not",
+     "page": 9
+    },
+    {
+     "word": "now",
+     "page": 9
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "off",
+     "page": 6
+    },
+    {
+     "word": "on",
+     "page": 4
+    },
+    {
+     "word": "ones",
+     "page": 6
+    },
+    {
+     "word": "only",
+     "page": 9
+    },
+    {
+     "word": "order",
+     "page": 2
+    },
+    {
+     "word": "other",
+     "page": 3
+    },
+    {
+     "word": "parent",
+     "page": 7
+    },
+    {
+     "word": "part",
+     "page": 9
+    },
+    {
+     "word": "perfect",
+     "page": 12
+    },
+    {
+     "word": "perform",
+     "page": 6
+    },
+    {
+     "word": "performs",
+     "page": 11
+    },
+    {
+     "word": "pick",
+     "page": 6
+    },
+    {
+     "word": "plants",
+     "page": 4
+    },
+    {
+     "word": "play",
+     "page": 9
+    },
+    {
+     "word": "put",
+     "page": 9
+    },
+    {
+     "word": "recognize",
+     "page": 9
+    },
+    {
+     "word": "remember",
+     "page": 9
+    },
+    {
+     "word": "rest",
+     "page": 11
+    },
+    {
+     "word": "second",
+     "page": 10
+    },
+    {
+     "word": "seeds",
+     "page": 4
+    },
+    {
+     "word": "shakes",
+     "page": 6
+    },
+    {
+     "word": "sit",
+     "page": 5
+    },
+    {
+     "word": "smell",
+     "page": 12
+    },
+    {
+     "word": "some",
+     "page": 11
+    },
+    {
+     "word": "something",
+     "page": 3
+    },
+    {
+     "word": "sound",
+     "page": 2
+    },
+    {
+     "word": "starts",
+     "page": 9
+    },
+    {
+     "word": "stick",
+     "page": 5
+    },
+    {
+     "word": "stops",
+     "page": 9
+    },
+    {
+     "word": "summer",
+     "page": 9
+    },
+    {
+     "word": "taste",
+     "page": 12
+    },
+    {
+     "word": "tells",
+     "page": 11
+    },
+    {
+     "word": "than",
+     "page": 10
+    },
+    {
+     "word": "thanks",
+     "page": 4
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "then",
+     "page": 6
+    },
+    {
+     "word": "they",
+     "page": 2
+    },
+    {
+     "word": "think",
+     "page": 12
+    },
+    {
+     "word": "this",
+     "page": 6
+    },
+    {
+     "word": "through",
+     "page": 11
+    },
+    {
+     "word": "tiny",
+     "page": 5
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "together",
+     "page": 9
+    },
+    {
+     "word": "tree",
+     "page": 7
+    },
+    {
+     "word": "try",
+     "page": 11
+    },
+    {
+     "word": "types",
+     "page": 10
+    },
+    {
+     "word": "understand",
+     "page": 11
+    },
+    {
+     "word": "up",
+     "page": 2
+    },
+    {
+     "word": "useful",
+     "page": 3
+    },
+    {
+     "word": "very",
+     "page": 3
+    },
+    {
+     "word": "visit",
+     "page": 10
+    },
+    {
+     "word": "welcomes",
+     "page": 10
+    },
+    {
+     "word": "what",
+     "page": 1
+    },
+    {
+     "word": "when",
+     "page": 1
+    },
+    {
+     "word": "why",
+     "page": 12
+    },
+    {
+     "word": "wings",
+     "page": 2
+    },
+    {
+     "word": "winter",
+     "page": 9
+    },
+    {
+     "word": "wish",
+     "page": 9
+    },
+    {
+     "word": "word",
+     "page": 1
+    },
+    {
+     "word": "work",
+     "page": 9
+    },
+    {
+     "word": "workers",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "bookId": "03c8ab1a-1c26-4b24-93fb-0f22effeaf0b",
+   "title": "The Scavenger Hunt",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pageCount": 18,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Lajjo lives in a village on the banks of the River Kosi. She loves the rain. But this year, the rains have been especially heavy."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Lajjo is happy when the rain finally stops. Then all of a sudden, the banks of the river break. In just a few minutes, the village is flooded with muddy water from the river. Lajjo is scared."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "“We have to leave at once!” cries Babu. “Hurry, Lajjo! We need to get to higher ground where we’ll be safer.” Lajjo and her family wade through the water with great difficulty. With the help of some army men, they reach a hill where their neighbours have moved to."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "“Oh, no! I left Gudiya behind,” cries Lajjo. She never goes anywhere without her doll! But Babu says that they can’t go back until things are better."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The next morning, Lajjo asks if she can go find Gudiya. This time, Mai yells at her. “Lajjo, our home is under five feet of water. We are running out of drinking water, and all you care about is a doll.” “Don’t worry, Lajjo. Gudiya will be fine,” says Daadu. “Shall we play a game?”"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "“A game!” says Lajjo, brightening up. “Yes! It’s a scavenger hunt. You have to find all the items on this list. As soon as you do, I will show you something amazing.”"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Lajjo looks at Daadu’s list. “I’ll start searching right away,” she says, jumping with excitement. 1. One bucket 2. One cotton cloth 3. Gravel 4. Sand 5. One hammer 6. One hole punch"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Lajjo runs first to Mai. “What is it, Lajjo?” asks Mai, sounding tired. “If you are thirsty, I don’t have any drinking water.” “No Mai, Babu gave me a sip of water. I need a cotton cloth. Do you have one?” Mai doesn’t have a spare cloth. So she cuts a piece from her cotton sari. “Here! Take this.” Lajjo gives Mai a big hug."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Babu helps Lajjo find a bucket. She fills it with sand. “Yay! Three things off my list!”"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "“Lajjo, I’m thirsty. Do you have some water?” asks her friend Prateek. “Sorry, Prateek. We finished all our water.” “That’s okay,” he says. “Are you looking for something?” “ I’m looking for gravel,” says Lajjo. “There! You can use that.” Only two more things for Lajjo to find!"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Then Lajjo goes to find the village carpenter. “Fixer Baba, may I borrow your hammer and hole punch?” “What is it for, Lajjo?” “It’s for a game I’m playing with Daadu,” she says. “A game! Who has time for games when the whole village is thirsty?” Though he grumbles a little, he gives the tools to Lajjo."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Lajjo lays out all the items in front of Daadu. “Done!” she says proudly. Daadu smiles and turns the bucket over. He makes a hole in it with the hammer and punch. Lajjo watches eagerly as he places the cotton cloth at the bottom of the bucket. Then, he pours fine sand over the cloth into the bucket."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "“Lajjo, will you help me fill the bucket with gravel?” asks Daadu. Lajjo helps Daadu pick out all the tiny stones, and put them in the bucket. They then fill the bucket with larger stones."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Daadu takes a bottle filled with muddy river water and pours it into the bucket. “Why did you do that?” Lajjo asks, puzzled. Daadu just smiles. Not long after, clear water starts dripping down from the hole in the bucket. Daadu collects it in a glass."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "“Lajjo, we made a filter that changes muddy water into clean water,” says Daadu. “Go give this glass of water to your Mai and Babu.” Mai and Babu are overjoyed! They boil the water and drink it. Soon Prateek, Fixer Baba, Mai and Babu surround the bucket. “Great work, Lajjo!” they cheer."
+    },
+    {
+     "illustration": 15,
+     "page": 16,
+     "text": "The next day, the army comes in boats laden with supplies for the flood survivors. Lajjo’s family is relieved. And in their boat is a special surprise for Lajjo!"
+    },
+    {
+     "illustration": 16,
+     "page": 17,
+     "text": "Make Your Own Water Filter. Materials Needed: - 1 plastic bottle - 1 pair of scissors - 1 clean cotton cloth - Sand - Gravel (fine and coarse)"
+    },
+    {
+     "illustration": 17,
+     "page": 18,
+     "text": "What to Do *Use a pair of scissors to cut off the bottom of the water bottle. *Punch a small hole in the bottle cap with the pair of scissors. *Stuff the bottom of the bottle with a cotton cloth. *Pour fine sand into the bottle till the 1/4 mark. *Fill the bottle with fine gravel till the 1/2 mark, followed by coarse gravel till the 3/4 mark. *Pour water slowly from the top. You will find clean water dripping down from the bottom. Note: Boil the water before drinking it in order to kill harmful germs."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "after",
+    "all",
+    "and",
+    "any",
+    "are",
+    "ask",
+    "at",
+    "away",
+    "back",
+    "be",
+    "been",
+    "before",
+    "behind",
+    "better",
+    "big",
+    "boat",
+    "but",
+    "by",
+    "can",
+    "care",
+    "clean",
+    "clear",
+    "come",
+    "comes",
+    "cut",
+    "day",
+    "did",
+    "do",
+    "done",
+    "down",
+    "drink",
+    "family",
+    "feet",
+    "few",
+    "fill",
+    "finally",
+    "find",
+    "first",
+    "five",
+    "for",
+    "friend",
+    "from",
+    "front",
+    "game",
+    "gave",
+    "get",
+    "give",
+    "glass",
+    "go",
+    "goes",
+    "great",
+    "happy",
+    "has",
+    "have",
+    "he",
+    "help",
+    "here",
+    "home",
+    "i",
+    "if",
+    "in",
+    "into",
+    "is",
+    "it",
+    "item",
+    "just",
+    "leave",
+    "little",
+    "live",
+    "long",
+    "look",
+    "looking",
+    "love",
+    "m",
+    "make",
+    "men",
+    "minute",
+    "more",
+    "morning",
+    "need",
+    "neighbour",
+    "never",
+    "next",
+    "no",
+    "not",
+    "of",
+    "off",
+    "oh",
+    "on",
+    "once",
+    "one",
+    "only",
+    "order",
+    "out",
+    "over",
+    "own",
+    "pick",
+    "place",
+    "play",
+    "put",
+    "rain",
+    "right",
+    "river",
+    "run",
+    "running",
+    "say",
+    "she",
+    "show",
+    "slowly",
+    "small",
+    "so",
+    "some",
+    "something",
+    "soon",
+    "sorry",
+    "special",
+    "start",
+    "stop",
+    "surprise",
+    "take",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "thing",
+    "this",
+    "three",
+    "through",
+    "time",
+    "tired",
+    "to",
+    "top",
+    "turn",
+    "two",
+    "under",
+    "until",
+    "up",
+    "use",
+    "village",
+    "watch",
+    "water",
+    "we",
+    "what",
+    "when",
+    "where",
+    "who",
+    "whole",
+    "why",
+    "will",
+    "with",
+    "without",
+    "work",
+    "worry",
+    "year",
+    "yes",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "after",
+    "all",
+    "and",
+    "any",
+    "anywhere",
+    "as",
+    "asks",
+    "at",
+    "away",
+    "back",
+    "banks",
+    "be",
+    "before",
+    "behind",
+    "big",
+    "boat",
+    "boats",
+    "boil",
+    "bottle",
+    "bottom",
+    "break",
+    "bucket",
+    "but",
+    "by",
+    "can",
+    "cap",
+    "care",
+    "carpenter",
+    "changes",
+    "cheer",
+    "clean",
+    "clear",
+    "cloth",
+    "collects",
+    "comes",
+    "cotton",
+    "cries",
+    "cut",
+    "cuts",
+    "day",
+    "do",
+    "doll",
+    "down",
+    "drink",
+    "eagerly",
+    "especially",
+    "excitement",
+    "family",
+    "few",
+    "fill",
+    "fills",
+    "finally",
+    "find",
+    "fine",
+    "first",
+    "five",
+    "for",
+    "friend",
+    "from",
+    "front",
+    "game",
+    "games",
+    "get",
+    "give",
+    "gives",
+    "glass",
+    "go",
+    "great",
+    "ground",
+    "grumbles",
+    "happy",
+    "have",
+    "he",
+    "heavy",
+    "help",
+    "helps",
+    "here",
+    "hill",
+    "hole",
+    "home",
+    "hug",
+    "hunt",
+    "hurry",
+    "i",
+    "if",
+    "in",
+    "into",
+    "it",
+    "just",
+    "lays",
+    "leave",
+    "little",
+    "lives",
+    "long",
+    "looks",
+    "loves",
+    "make",
+    "makes",
+    "mark",
+    "materials",
+    "may",
+    "minutes",
+    "more",
+    "morning",
+    "muddy",
+    "need",
+    "neighbours",
+    "never",
+    "next",
+    "no",
+    "not",
+    "note",
+    "of",
+    "off",
+    "oh",
+    "okay",
+    "on",
+    "once",
+    "one",
+    "only",
+    "order",
+    "out",
+    "over",
+    "own",
+    "pair",
+    "pick",
+    "piece",
+    "places",
+    "play",
+    "pour",
+    "pours",
+    "put",
+    "rain",
+    "rains",
+    "reach",
+    "right",
+    "river",
+    "runs",
+    "sand",
+    "says",
+    "shall",
+    "she",
+    "show",
+    "sip",
+    "slowly",
+    "small",
+    "smiles",
+    "so",
+    "some",
+    "something",
+    "soon",
+    "sorry",
+    "special",
+    "start",
+    "starts",
+    "stones",
+    "stops",
+    "stuff",
+    "sudden",
+    "surprise",
+    "surround",
+    "take",
+    "takes",
+    "that",
+    "the",
+    "then",
+    "there",
+    "they",
+    "things",
+    "thirsty",
+    "this",
+    "though",
+    "three",
+    "through",
+    "till",
+    "time",
+    "tiny",
+    "to",
+    "top",
+    "turns",
+    "two",
+    "under",
+    "until",
+    "up",
+    "use",
+    "village",
+    "watches",
+    "water",
+    "we",
+    "what",
+    "when",
+    "where",
+    "who",
+    "whole",
+    "why",
+    "will",
+    "with",
+    "without",
+    "work",
+    "worry",
+    "year",
+    "yells",
+    "yes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 5
+    },
+    {
+     "word": "after",
+     "page": 14
+    },
+    {
+     "word": "all",
+     "page": 2
+    },
+    {
+     "word": "any",
+     "page": 8
+    },
+    {
+     "word": "anywhere",
+     "page": 4
+    },
+    {
+     "word": "as",
+     "page": 6
+    },
+    {
+     "word": "asks",
+     "page": 5
+    },
+    {
+     "word": "at",
+     "page": 3
+    },
+    {
+     "word": "away",
+     "page": 7
+    },
+    {
+     "word": "back",
+     "page": 4
+    },
+    {
+     "word": "banks",
+     "page": 1
+    },
+    {
+     "word": "be",
+     "page": 3
+    },
+    {
+     "word": "before",
+     "page": 18
+    },
+    {
+     "word": "behind",
+     "page": 4
+    },
+    {
+     "word": "boat",
+     "page": 16
+    },
+    {
+     "word": "boats",
+     "page": 16
+    },
+    {
+     "word": "boil",
+     "page": 15
+    },
+    {
+     "word": "bottle",
+     "page": 14
+    },
+    {
+     "word": "bottom",
+     "page": 12
+    },
+    {
+     "word": "break",
+     "page": 2
+    },
+    {
+     "word": "bucket",
+     "page": 7
+    },
+    {
+     "word": "but",
+     "page": 1
+    },
+    {
+     "word": "by",
+     "page": 18
+    },
+    {
+     "word": "cap",
+     "page": 18
+    },
+    {
+     "word": "care",
+     "page": 5
+    },
+    {
+     "word": "carpenter",
+     "page": 11
+    },
+    {
+     "word": "changes",
+     "page": 15
+    },
+    {
+     "word": "cheer",
+     "page": 15
+    },
+    {
+     "word": "clean",
+     "page": 15
+    },
+    {
+     "word": "clear",
+     "page": 14
+    },
+    {
+     "word": "cloth",
+     "page": 7
+    },
+    {
+     "word": "collects",
+     "page": 14
+    },
+    {
+     "word": "comes",
+     "page": 16
+    },
+    {
+     "word": "cotton",
+     "page": 7
+    },
+    {
+     "word": "cries",
+     "page": 3
+    },
+    {
+     "word": "cut",
+     "page": 8
+    },
+    {
+     "word": "cuts",
+     "page": 8
+    },
+    {
+     "word": "day",
+     "page": 16
+    },
+    {
+     "word": "do",
+     "page": 6
+    },
+    {
+     "word": "doll",
+     "page": 4
+    },
+    {
+     "word": "down",
+     "page": 14
+    },
+    {
+     "word": "drink",
+     "page": 15
+    },
+    {
+     "word": "eagerly",
+     "page": 12
+    },
+    {
+     "word": "especially",
+     "page": 1
+    },
+    {
+     "word": "excitement",
+     "page": 7
+    },
+    {
+     "word": "family",
+     "page": 3
+    },
+    {
+     "word": "few",
+     "page": 2
+    },
+    {
+     "word": "fill",
+     "page": 9
+    },
+    {
+     "word": "fills",
+     "page": 9
+    },
+    {
+     "word": "finally",
+     "page": 2
+    },
+    {
+     "word": "find",
+     "page": 5
+    },
+    {
+     "word": "fine",
+     "page": 5
+    },
+    {
+     "word": "for",
+     "page": 10
+    },
+    {
+     "word": "friend",
+     "page": 10
+    },
+    {
+     "word": "from",
+     "page": 2
+    },
+    {
+     "word": "front",
+     "page": 12
+    },
+    {
+     "word": "game",
+     "page": 5
+    },
+    {
+     "word": "games",
+     "page": 11
+    },
+    {
+     "word": "get",
+     "page": 3
+    },
+    {
+     "word": "give",
+     "page": 8
+    },
+    {
+     "word": "gives",
+     "page": 8
+    },
+    {
+     "word": "glass",
+     "page": 14
+    },
+    {
+     "word": "go",
+     "page": 4
+    },
+    {
+     "word": "great",
+     "page": 3
+    },
+    {
+     "word": "ground",
+     "page": 3
+    },
+    {
+     "word": "grumbles",
+     "page": 11
+    },
+    {
+     "word": "happy",
+     "page": 2
+    },
+    {
+     "word": "have",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 10
+    },
+    {
+     "word": "heavy",
+     "page": 1
+    },
+    {
+     "word": "help",
+     "page": 3
+    },
+    {
+     "word": "helps",
+     "page": 9
+    },
+    {
+     "word": "hill",
+     "page": 3
+    },
+    {
+     "word": "hole",
+     "page": 7
+    },
+    {
+     "word": "home",
+     "page": 5
+    },
+    {
+     "word": "hug",
+     "page": 8
+    },
+    {
+     "word": "hunt",
+     "page": 6
+    },
+    {
+     "word": "hurry",
+     "page": 3
+    },
+    {
+     "word": "if",
+     "page": 5
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "into",
+     "page": 12
+    },
+    {
+     "word": "just",
+     "page": 2
+    },
+    {
+     "word": "lays",
+     "page": 12
+    },
+    {
+     "word": "leave",
+     "page": 3
+    },
+    {
+     "word": "little",
+     "page": 11
+    },
+    {
+     "word": "lives",
+     "page": 1
+    },
+    {
+     "word": "looks",
+     "page": 7
+    },
+    {
+     "word": "loves",
+     "page": 1
+    },
+    {
+     "word": "make",
+     "page": 12
+    },
+    {
+     "word": "makes",
+     "page": 12
+    },
+    {
+     "word": "mark",
+     "page": 18
+    },
+    {
+     "word": "materials",
+     "page": 17
+    },
+    {
+     "word": "may",
+     "page": 11
+    },
+    {
+     "word": "minutes",
+     "page": 2
+    },
+    {
+     "word": "morning",
+     "page": 5
+    },
+    {
+     "word": "muddy",
+     "page": 2
+    },
+    {
+     "word": "need",
+     "page": 3
+    },
+    {
+     "word": "neighbours",
+     "page": 3
+    },
+    {
+     "word": "never",
+     "page": 4
+    },
+    {
+     "word": "not",
+     "page": 14
+    },
+    {
+     "word": "note",
+     "page": 18
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "off",
+     "page": 9
+    },
+    {
+     "word": "oh",
+     "page": 4
+    },
+    {
+     "word": "okay",
+     "page": 10
+    },
+    {
+     "word": "on",
+     "page": 1
+    },
+    {
+     "word": "once",
+     "page": 3
+    },
+    {
+     "word": "only",
+     "page": 10
+    },
+    {
+     "word": "order",
+     "page": 18
+    },
+    {
+     "word": "out",
+     "page": 5
+    },
+    {
+     "word": "over",
+     "page": 12
+    },
+    {
+     "word": "own",
+     "page": 17
+    },
+    {
+     "word": "pair",
+     "page": 17
+    },
+    {
+     "word": "pick",
+     "page": 13
+    },
+    {
+     "word": "piece",
+     "page": 8
+    },
+    {
+     "word": "places",
+     "page": 12
+    },
+    {
+     "word": "play",
+     "page": 5
+    },
+    {
+     "word": "pour",
+     "page": 12
+    },
+    {
+     "word": "pours",
+     "page": 12
+    },
+    {
+     "word": "put",
+     "page": 13
+    },
+    {
+     "word": "rain",
+     "page": 1
+    },
+    {
+     "word": "rains",
+     "page": 1
+    },
+    {
+     "word": "reach",
+     "page": 3
+    },
+    {
+     "word": "right",
+     "page": 7
+    },
+    {
+     "word": "river",
+     "page": 1
+    },
+    {
+     "word": "runs",
+     "page": 8
+    },
+    {
+     "word": "sand",
+     "page": 7
+    },
+    {
+     "word": "says",
+     "page": 4
+    },
+    {
+     "word": "shall",
+     "page": 5
+    },
+    {
+     "word": "she",
+     "page": 1
+    },
+    {
+     "word": "show",
+     "page": 6
+    },
+    {
+     "word": "sip",
+     "page": 8
+    },
+    {
+     "word": "slowly",
+     "page": 18
+    },
+    {
+     "word": "smiles",
+     "page": 12
+    },
+    {
+     "word": "so",
+     "page": 8
+    },
+    {
+     "word": "some",
+     "page": 3
+    },
+    {
+     "word": "something",
+     "page": 6
+    },
+    {
+     "word": "soon",
+     "page": 6
+    },
+    {
+     "word": "sorry",
+     "page": 10
+    },
+    {
+     "word": "special",
+     "page": 16
+    },
+    {
+     "word": "start",
+     "page": 7
+    },
+    {
+     "word": "starts",
+     "page": 14
+    },
+    {
+     "word": "stones",
+     "page": 13
+    },
+    {
+     "word": "stops",
+     "page": 2
+    },
+    {
+     "word": "stuff",
+     "page": 18
+    },
+    {
+     "word": "sudden",
+     "page": 2
+    },
+    {
+     "word": "surprise",
+     "page": 16
+    },
+    {
+     "word": "surround",
+     "page": 15
+    },
+    {
+     "word": "take",
+     "page": 8
+    },
+    {
+     "word": "takes",
+     "page": 14
+    },
+    {
+     "word": "that",
+     "page": 4
+    },
+    {
+     "word": "then",
+     "page": 2
+    },
+    {
+     "word": "there",
+     "page": 10
+    },
+    {
+     "word": "they",
+     "page": 3
+    },
+    {
+     "word": "things",
+     "page": 4
+    },
+    {
+     "word": "thirsty",
+     "page": 8
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "though",
+     "page": 11
+    },
+    {
+     "word": "through",
+     "page": 3
+    },
+    {
+     "word": "till",
+     "page": 18
+    },
+    {
+     "word": "time",
+     "page": 5
+    },
+    {
+     "word": "tiny",
+     "page": 13
+    },
+    {
+     "word": "to",
+     "page": 3
+    },
+    {
+     "word": "top",
+     "page": 18
+    },
+    {
+     "word": "turns",
+     "page": 12
+    },
+    {
+     "word": "under",
+     "page": 5
+    },
+    {
+     "word": "until",
+     "page": 4
+    },
+    {
+     "word": "up",
+     "page": 6
+    },
+    {
+     "word": "use",
+     "page": 10
+    },
+    {
+     "word": "village",
+     "page": 1
+    },
+    {
+     "word": "watches",
+     "page": 12
+    },
+    {
+     "word": "water",
+     "page": 2
+    },
+    {
+     "word": "we",
+     "page": 3
+    },
+    {
+     "word": "what",
+     "page": 8
+    },
+    {
+     "word": "when",
+     "page": 2
+    },
+    {
+     "word": "who",
+     "page": 11
+    },
+    {
+     "word": "whole",
+     "page": 11
+    },
+    {
+     "word": "why",
+     "page": 14
+    },
+    {
+     "word": "will",
+     "page": 5
+    },
+    {
+     "word": "with",
+     "page": 2
+    },
+    {
+     "word": "without",
+     "page": 4
+    },
+    {
+     "word": "work",
+     "page": 15
+    },
+    {
+     "word": "worry",
+     "page": 5
+    },
+    {
+     "word": "year",
+     "page": 1
+    },
+    {
+     "word": "yells",
+     "page": 5
+    }
+   ]
+  }
+ ]
+}

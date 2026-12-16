@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "bookId": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+      "opening": { "illustration": 0, "word": "play" },
+      "words": ["car", "look", "street", "school", "play"],
+      "questions": [
+        { "prompt_ko": "헬멧을 쓴 사람이 오토바이를 타고 있는 장면은 어디일까요?", "choices": [1, 3, 6], "answer": 1 },
+        { "prompt_ko": "길을 건너기 전에 왼쪽과 오른쪽을 살펴보라고 하는 장면은?", "choices": [5, 2, 10], "answer": 0 },
+        { "prompt_ko": "차에서 안전벨트를 풀고 있는 장면은 어디일까요?", "choices": [0, 4, 7], "answer": 2 }
+      ],
+      "try": { "kind": "order", "note_ko": "길을 건너기 전부터 학교에 도착할 때까지 장면을 차례대로 놓아 보게 해 주세요." },
+      "home_mission_ko": "길을 건너기 전에 아이와 함께 왼쪽, 오른쪽을 보고 건너 보세요.",
+      "talk_card": { "question_ko": "길을 건너기 전에 우리는 무엇을 해야 할까요?", "answer_en": "I look before I go." },
+      "taught": ["look", "street", "before", "car", "helmet", "right", "school", "play"],
+      "names": ["Thongdy", "Saeng"]
+    },
+    {
+      "bookId": "06d57882-16fb-4000-8e44-db64d79e5eba",
+      "opening": { "illustration": 2, "word": "world" },
+      "words": ["world", "earth", "fall", "people", "scientist", "mom"],
+      "questions": [
+        { "prompt_ko": "Tig의 엄마가 과학자라고 소개되는 장면은 어디일까요?", "choices": [1, 7, 0], "answer": 2 },
+        { "prompt_ko": "지구 반대편 사람들은 자기가 바로 서 있다고 생각한다는 장면은?", "choices": [3, 5, 9], "answer": 1 },
+        { "prompt_ko": "나무 가지에 걸린 사람들이 땅으로 올라와 터널을 판다는 장면은?", "choices": [8, 4, 10], "answer": 0 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "엄마의 설명과 아빠의 이야기를 번갈아 떠올리며 어느 쪽이 지어낸 이야기인지 말해 보게 해 주세요." },
+      "home_mission_ko": "공을 놓으면 아래로 떨어지는 것을 보며 왜 그럴까 이야기해 보세요.",
+      "talk_card": { "question_ko": "Tig는 둥근 지구 모형을 보며 무엇을 궁금해했을까요?", "answer_en": "I like the world." },
+      "taught": ["scientist", "earth", "people", "round", "space", "float", "pulls", "world"],
+      "names": ["Tig"]
+    },
+    {
+      "bookId": "004d08b1-6b07-418c-b040-5d1a9d3e473c",
+      "opening": { "illustration": 2, "word": "river" },
+      "words": ["ring", "river", "water", "aunt", "school"],
+      "questions": [
+        { "prompt_ko": "강물 속에서 반짝이는 금반지를 발견하는 장면은 어디일까요?", "choices": [0, 2, 7], "answer": 1 },
+        { "prompt_ko": "반지가 집안일을 대신 해 주는 장면은 어디일까요?", "choices": [5, 3, 7], "answer": 0 },
+        { "prompt_ko": "목동에게 반지를 건네는 장면은 어디일까요?", "choices": [6, 1, 3], "answer": 2 }
+      ],
+      "try": { "kind": "order", "note_ko": "반지를 줍는 장면부터 아루타가 행복해지는 장면까지 차례대로 놓아 보게 해 주세요." },
+      "home_mission_ko": "오늘 집에서 도울 수 있는 일을 하나 정해 아이와 함께 해 보세요.",
+      "talk_card": { "question_ko": "아루타가 강에서 발견한 것은 무엇일까요?", "answer_en": "I see a ring." },
+      "taught": ["ring", "river", "water", "aunt", "gift", "golden", "school", "happy"],
+      "names": ["Aruta"]
+    },
+    {
+      "bookId": "6b7c1520-0214-45be-ae87-86c928e77e50",
+      "opening": { "illustration": 0, "word": "dog" },
+      "words": ["dog", "fish", "green", "colour", "laugh"],
+      "questions": [
+        { "prompt_ko": "웃고 있는 앵무새가 나오는 장면은 어디일까요?", "choices": [1, 4, 9], "answer": 1 },
+        { "prompt_ko": "초록 개구리가 잎 위에 앉아 있는 장면은 어디일까요?", "choices": [2, 11, 10], "answer": 2 },
+        { "prompt_ko": "목욕을 하는 개가 나오는 장면은 어디일까요?", "choices": [5, 8, 0], "answer": 2 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "그림 속 동물과 색깔을 찾아보며 아이에게 같은 질문을 해 보게 해 주세요." },
+      "home_mission_ko": "집 안에서 초록색 물건을 찾아 색깔 이름을 말해 보세요.",
+      "talk_card": { "question_ko": "그림에서 초록색 동물은 무엇을 보았을까요?", "answer_en": "I see a green fish." },
+      "taught": ["bath", "cold", "colours", "cute", "laugh", "parrot", "rainbow", "roar"],
+      "names": []
+    },
+    {
+      "bookId": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+      "opening": { "illustration": 0, "word": "call" },
+      "words": ["dance", "carry", "letter", "tree", "feet", "help"],
+      "questions": [
+        { "prompt_ko": "날개를 위아래로 쳐서 붕붕 소리가 난다고 설명하는 장면은?", "choices": [3, 1, 6], "answer": 1 },
+        { "prompt_ko": "꽃가루가 꿀벌의 발에 붙는 장면은 어디일까요?", "choices": [2, 6, 4], "answer": 2 },
+        { "prompt_ko": "꿀벌이 춤을 추며 다른 꽃에 꽃가루를 떨어뜨리는 장면은?", "choices": [5, 0, 3], "answer": 0 }
+      ],
+      "try": { "kind": "order", "note_ko": "꿀을 빨 때부터 꽃가루가 다른 꽃으로 옮겨지기까지 순서를 놓아 보게 해 주세요." },
+      "home_mission_ko": "산책할 때 꽃을 찾아 벌이 앉아 있는지 아이와 함께 살펴보세요.",
+      "talk_card": { "question_ko": "꿀벌처럼 신나게 하고 싶은 것은 무엇일까요?", "answer_en": "I like to dance." },
+      "taught": ["bees", "flower", "flowers", "carry", "dance", "seeds", "plants", "wings"],
+      "names": []
+    },
+    {
+      "bookId": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
+      "opening": { "illustration": 0, "word": "tree" },
+      "words": ["bag", "tree", "cut", "catch", "teach", "took"],
+      "questions": [
+        { "prompt_ko": "가방을 나무에 숨기고 숲으로 들어가는 장면은 어디일까요?", "choices": [6, 9, 0], "answer": 2 },
+        { "prompt_ko": "가방을 둘로 자르자고 말하는 장면은 어디일까요?", "choices": [3, 5, 10], "answer": 1 },
+        { "prompt_ko": "수탉이 가방에서 굴러 나오는 장면은 어디일까요?", "choices": [8, 4, 11], "answer": 2 }
+      ],
+      "try": { "kind": "order", "note_ko": "가방을 숨기는 장면부터 수탉이 나오는 장면까지 순서대로 놓아 보게 해 주세요." },
+      "home_mission_ko": "작은 가방에 물건을 하나 숨기고 아이가 무엇인지 맞혀 보게 해 보세요.",
+      "talk_card": { "question_ko": "이야기 속 물건은 무엇이었을까요?", "answer_en": "I take the bag." },
+      "taught": ["bag", "rooster", "tree", "stream", "cut", "catch", "trick", "lesson"],
+      "names": ["Abaron", "Aaron", "Baaron", "Arachchi"]
+    }
+  ]
+}

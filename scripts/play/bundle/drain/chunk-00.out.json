@@ -1,0 +1,93 @@
+{
+ "items": [
+  {
+   "bookId": "e4887731-f54e-4a29-9bf3-a0cca32e7301",
+   "opening": { "illustration": 1, "word": "map" },
+   "words": ["map", "hat", "fish", "swimming", "eating"],
+   "questions": [
+    { "prompt_ko": "모자를 쓰고 걷고 있는 장면은 어느 쪽일까요?", "choices": [1, 2, 5], "answer": 1 },
+    { "prompt_ko": "물고기와 함께 헤엄치는 장면은 어느 쪽일까요?", "choices": [3, 4, 0], "answer": 0 },
+    { "prompt_ko": "뱀이 망고를 먹는 장면은 어느 쪽일까요?", "choices": [5, 0, 4], "answer": 0 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "그림 속에서 모자와 지도를 찾아 보게 해 주세요." },
+   "home_mission_ko": "오늘 본 그림에서 물고기를 찾아 가리켜 보기",
+   "talk_card": { "question_ko": "그림에서 무엇이 보이나요?", "answer_en": "I see a hat." },
+   "taught": ["desert", "hat", "map", "ocean", "runs"],
+   "names": ["Mango"]
+  },
+  {
+   "bookId": "059ebcf9-758d-4dc5-99dc-debb44774d56",
+   "opening": { "illustration": 0, "word": "bird" },
+   "words": ["bird", "baby", "sleep", "land", "water"],
+   "questions": [
+    { "prompt_ko": "땅과 물속에서 잔다고 말하는 장면은 어느 쪽일까요?", "choices": [7, 0, 4], "answer": 0 },
+    { "prompt_ko": "아기 올빼미가 나오는 장면은 어느 쪽일까요?", "choices": [5, 6, 8], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "동물이 나온 차례대로 그림을 놓아 보게 해 주세요." },
+   "home_mission_ko": "가족에게 동물이 어떻게 자는지 물어보기",
+   "talk_card": { "question_ko": "너는 어디에서 자나요?", "answer_en": "I sleep on the land." },
+   "taught": ["sleep", "do", "land", "under", "water", "baby", "owl", "bat"],
+   "names": ["Pula"]
+  },
+  {
+   "bookId": "03ddf053-e972-4518-a73f-9f164dbde336",
+   "opening": { "illustration": 4, "word": "tree" },
+   "words": ["animal", "tree", "family", "food", "sad", "angry"],
+   "questions": [
+    { "prompt_ko": "창이 밧줄을 맞혀 기린이 풀려난 장면은 어느 쪽일까요?", "choices": [3, 5, 7], "answer": 1 },
+    { "prompt_ko": "기린이 나무에 묶여 있는 것을 알아챈 장면은 어느 쪽일까요?", "choices": [4, 2, 6], "answer": 0 },
+    { "prompt_ko": "슬프고 실망해서 집으로 돌아온 장면은 어느 쪽일까요?", "choices": [6, 7, 0], "answer": 1 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "Bako의 마음을 말해 보며 낱말을 따라 말하게 해 주세요." },
+   "home_mission_ko": "슬프거나 화났을 때 어떻게 하는지 이야기해 보기",
+   "talk_card": { "question_ko": "Bako의 마음은 어떤가요?", "answer_en": "He is sad." },
+   "taught": ["hungry", "forest", "giraffe", "rope", "free", "angry", "sad", "home"],
+   "names": ["Bako"]
+  },
+  {
+   "bookId": "161650de-9cbc-4c32-a96b-98768c7badf7",
+   "opening": { "illustration": 2, "word": "call" },
+   "words": ["sick", "hand", "hospital", "mom", "clean", "brother"],
+   "questions": [
+    { "prompt_ko": "병원에 전화해서 할아버지와 이야기하는 장면은 어느 쪽일까요?", "choices": [2, 6, 9], "answer": 0 },
+    { "prompt_ko": "비누로 손을 씻는 장면은 어느 쪽일까요?", "choices": [4, 6, 8], "answer": 1 },
+    { "prompt_ko": "택시를 타고 병원에 가는 장면은 어느 쪽일까요?", "choices": [8, 5, 9], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "병문안 가기 전과 후의 장면을 차례대로 놓아 보게 해 주세요." },
+   "home_mission_ko": "집에 오면 비누로 손을 씻는 습관 함께 해 보기",
+   "talk_card": { "question_ko": "손을 어떻게 하면 좋을까요?", "answer_en": "Keep hands clean." },
+   "taught": ["sick", "cough", "wash", "hospital", "clean", "keep", "brother", "greet"],
+   "names": []
+  },
+  {
+   "bookId": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+   "opening": { "illustration": 5, "word": "water" },
+   "words": ["water", "friend", "city", "beautiful", "home", "look"],
+   "questions": [
+    { "prompt_ko": "개구리의 꼬리가 떨어진 장면은 어느 쪽일까요?", "choices": [7, 2, 0], "answer": 0 },
+    { "prompt_ko": "개구리가 도마뱀의 반짝이는 피부를 부러워하는 장면은 어느 쪽일까요?", "choices": [0, 1, 8], "answer": 1 },
+    { "prompt_ko": "두 친구가 도시에서 여자친구를 찾기로 한 장면은 어느 쪽일까요?", "choices": [0, 4, 7], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "이야기 속 대사를 한 줄씩 따라 말해 보게 해 주세요." },
+   "home_mission_ko": "친구의 말을 끝까지 듣는 것이 왜 중요한지 이야기해 보기",
+   "talk_card": { "question_ko": "그림에서 누가 보이나요?", "answer_en": "I see a friend." },
+   "taught": ["city", "lizard", "skin", "pot", "boil", "tail", "hurry", "fire"],
+   "names": []
+  },
+  {
+   "bookId": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+   "opening": { "illustration": 1, "word": "house" },
+   "words": ["clean", "house", "clothes", "floor", "window", "fun"],
+   "questions": [
+    { "prompt_ko": "옷을 널어 걸어 두는 장면은 어느 쪽일까요?", "choices": [8, 9, 6], "answer": 1 },
+    { "prompt_ko": "장난감을 치우는 장면은 어느 쪽일까요?", "choices": [3, 5, 7], "answer": 0 },
+    { "prompt_ko": "바닥을 반짝이게 닦는 장면은 어느 쪽일까요?", "choices": [7, 4, 11], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "청소하는 순서대로 그림을 놓아 보게 해 주세요." },
+   "home_mission_ko": "집에서 작은 정리 한 가지를 함께 해 보기",
+   "talk_card": { "question_ko": "무엇을 깨끗이 하나요?", "answer_en": "I clean the floor." },
+   "taught": ["clean", "clothes", "floor", "house", "toys", "wash", "windows", "dishes"],
+   "names": ["Khwezi", "Mzamo", "Gogo", "Papa", "Mama"]
+  }
+ ]
+}

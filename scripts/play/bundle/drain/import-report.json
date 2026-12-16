@@ -1,0 +1,86 @@
+[
+ {
+  "bookId": "0943db90-c939-4fd7-9935-b9b4abaa9de5",
+  "passed": true,
+  "issues": [
+   "저장 거절: 꾸러미를 저장하지 못했다: Book is not reviewed for kids"
+  ],
+  "saved": false
+ },
+ {
+  "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ },
+ {
+  "bookId": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ },
+ {
+  "bookId": "03b46439-cbee-4386-805c-9493300e6719",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ },
+ {
+  "bookId": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ },
+ {
+  "bookId": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ },
+ {
+  "bookId": "03c8ab1a-1c26-4b24-93fb-0f22effeaf0b",
+  "passed": true,
+  "issues": [
+   "저장 거절: 꾸러미를 저장하지 못했다: Book is not reviewed for kids"
+  ],
+  "saved": false
+ },
+ {
+  "bookId": "7f38a7db-b3d9-495c-bd5c-e3490b52d908",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ },
+ {
+  "bookId": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ },
+ {
+  "bookId": "03cb7789-291d-4e62-864a-68e653d7d1ac",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ },
+ {
+  "bookId": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ },
+ {
+  "bookId": "12167955-503d-45ca-a5b3-3293b16369b9",
+  "passed": true,
+  "issues": [
+   "(참고) premeet 후보 아님: painting"
+  ],
+  "saved": true
+ },
+ {
+  "bookId": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+  "passed": true,
+  "issues": [],
+  "saved": true
+ }
+]

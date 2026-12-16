@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+      "opening": { "illustration": 2, "word": "school" },
+      "words": ["friend", "train", "tree", "brother", "school"],
+      "questions": [
+        { "prompt_ko": "메리가 대나무 막대를 묶어 긴 직사각형을 만드는 장면은 어느 것일까요?", "choices": [3, 5], "answer": 1 },
+        { "prompt_ko": "메리가 오빠 새뮤얼에게 조사나네 간다고 말하는 장면은 어느 것일까요?", "choices": [7, 2, 4], "answer": 0 },
+        { "prompt_ko": "메리가 나무에 올라 조사나 곁으로 가는 장면은 어느 것일까요?", "choices": [9, 0, 13], "answer": 0 }
+      ],
+      "try": { "kind": "order", "note_ko": "메리가 다리를 만들어 친구에게 가는 차례대로 장면을 놓아 보게 해 주세요." },
+      "home_mission_ko": "친구와 다툰 뒤 먼저 다가가 본 경험을 이야기해 보세요.",
+      "talk_card": { "question_ko": "메리는 어디로 친구를 만나러 갔나요?", "answer_en": "She can go to the tree." },
+      "taught": ["bridge", "bamboo", "rope", "friend", "train", "track", "smile", "shoulders"],
+      "names": ["Mary", "Josana", "Samuel", "Caroline"]
+    },
+    {
+      "bookId": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+      "opening": { "illustration": 0, "word": "pink" },
+      "words": ["pink", "bird", "water", "swim", "food", "walk"],
+      "questions": [
+        { "prompt_ko": "플라밍고가 날아오르려고 물 위를 달리는 장면은 어느 것일까요?", "choices": [2, 6, 1], "answer": 1 },
+        { "prompt_ko": "플라밍고가 길고 가는 다리로 물속을 걷는 장면은 어느 것일까요?", "choices": [2, 5], "answer": 0 },
+        { "prompt_ko": "지도에서 플라밍고가 사는 곳을 살펴보는 장면은 어느 것일까요?", "choices": [4, 1, 7], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "그림 속에서 분홍색 플라밍고를 찾아 보게 해 주세요." },
+      "home_mission_ko": "오늘 본 동물이 무엇을 먹고 사는지 함께 이야기해 보세요.",
+      "talk_card": { "question_ko": "플라밍고는 어떤 색인가요?", "answer_en": "It is pink." },
+      "taught": ["colour", "feathers", "shrimps", "swim", "legs", "wings", "groups", "travel"],
+      "names": []
+    },
+    {
+      "bookId": "03b46439-cbee-4386-805c-9493300e6719",
+      "opening": { "illustration": 0, "word": "swim" },
+      "words": ["swim", "family", "river", "fish", "home"],
+      "questions": [
+        { "prompt_ko": "수달이 별을 보여 주겠다고 말하는 장면은 어느 것일까요?", "choices": [7, 3], "answer": 1 },
+        { "prompt_ko": "돌고래가 맛있는 물고기를 먹겠느냐고 묻는 장면은 어느 것일까요?", "choices": [5, 1, 9], "answer": 0 },
+        { "prompt_ko": "아빠가 집에 온 걸 환영해 주는 장면은 어느 것일까요?", "choices": [2, 15], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "가족이 부르는 소리를 따라 소리 내 보게 해 주세요." },
+      "home_mission_ko": "가족과 떨어졌을 때 어떻게 하면 좋을지 이야기해 보세요.",
+      "talk_card": { "question_ko": "굼굼은 누구를 만나고 싶어 했나요?", "answer_en": "I want a family." },
+      "taught": ["family", "river", "alone", "sound", "snail", "tail", "adventure", "welcome"],
+      "names": ["Ghum-Ghum", "Papa", "Ganga"]
+    },
+    {
+      "bookId": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+      "opening": { "illustration": 0, "word": "street" },
+      "words": ["street", "question", "stop", "letter", "read", "write"],
+      "questions": [
+        { "prompt_ko": "물음표가 호기심이 자기 초능력이라고 말하는 장면은 어느 것일까요?", "choices": [8, 4], "answer": 1 },
+        { "prompt_ko": "느낌표가 놀람과 신남을 표현하는 장면은 어느 것일까요?", "choices": [8, 10, 2], "answer": 0 },
+        { "prompt_ko": "마침표가 문장을 끝낸다고 말하는 장면은 어느 것일까요?", "choices": [3, 10], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "그림 속에서 물음표 친구를 찾아 보게 해 주세요." },
+      "home_mission_ko": "오늘 만난 부호를 넣어 짧은 문장을 한 줄 써 보세요.",
+      "talk_card": { "question_ko": "문장 부호를 알면 무엇을 할 수 있나요?", "answer_en": "I can read and write." },
+      "taught": ["marks", "question", "stop", "street", "letters", "surprise", "shout", "laugh"],
+      "names": ["Colon", "Comma", "Semicolon", "Apostrophe", "Ellipsis", "Period"]
+    },
+    {
+      "bookId": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+      "opening": { "illustration": 0, "word": "word" },
+      "words": ["dance", "work", "hear", "different", "new", "useful"],
+      "questions": [
+        { "prompt_ko": "꽃가루가 벌의 발과 몸에 붙는 장면은 어느 것일까요?", "choices": [2, 4], "answer": 1 },
+        { "prompt_ko": "벌이 춤을 추며 꽃가루를 다른 꽃에 떨어뜨리는 장면은 어느 것일까요?", "choices": [5, 3, 1], "answer": 0 },
+        { "prompt_ko": "꽃가루가 식물이 씨앗을 만들도록 돕는 장면은 어느 것일까요?", "choices": [1, 3], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "벌처럼 팔을 펄럭이며 붕붕 소리를 내 보게 해 주세요." },
+      "home_mission_ko": "꽃을 찾아 벌이 앉아 있는지 살펴보세요.",
+      "talk_card": { "question_ko": "벌은 어떻게 일하나요?", "answer_en": "They work and dance." },
+      "taught": ["flowers", "plants", "seeds", "wings", "sound", "dance", "grow", "stick"],
+      "names": []
+    },
+    {
+      "bookId": "03c8ab1a-1c26-4b24-93fb-0f22effeaf0b",
+      "opening": { "illustration": 0, "word": "rain" },
+      "words": ["rain", "river", "village", "water", "game", "find"],
+      "questions": [
+        { "prompt_ko": "강둑이 터져 마을이 흙탕물에 잠기는 장면은 어느 것일까요?", "choices": [1, 5, 9], "answer": 0 },
+        { "prompt_ko": "다두가 양동이에 구멍을 내고 천을 넣는 장면은 어느 것일까요?", "choices": [3, 10], "answer": 1 },
+        { "prompt_ko": "다두가 흙탕물을 양동이에 붓는 장면은 어느 것일까요?", "choices": [8, 12, 15], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "물을 맑게 거르는 순서대로 장면을 놓아 보게 해 주세요." },
+      "home_mission_ko": "집에 있는 병과 모래로 물이 어떻게 맑아지는지 함께 살펴보세요.",
+      "talk_card": { "question_ko": "라조네는 무엇을 만들어 마셨나요?", "answer_en": "I find clean water." },
+      "taught": ["bucket", "sand", "cloth", "bottle", "muddy", "hole", "boil", "doll"],
+      "names": ["Lajjo", "Babu", "Mai", "Daadu", "Gudiya", "Prateek", "Fixer Baba"]
+    }
+  ]
+}

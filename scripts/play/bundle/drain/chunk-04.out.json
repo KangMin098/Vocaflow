@@ -1,0 +1,94 @@
+{
+ "items": [
+  {
+   "bookId": "7f38a7db-b3d9-495c-bd5c-e3490b52d908",
+   "opening": { "illustration": 0, "word": "water" },
+   "words": ["water", "help", "stick", "throw", "phone"],
+   "questions": [
+    { "prompt_ko": "막대기로 물에 빠진 사람을 끌어당기는 장면은 어느 쪽일까요?", "choices": [0, 1, 2], "answer": 0 },
+    { "prompt_ko": "물에 뜨는 공을 던져 주는 장면은 어느 쪽일까요?", "choices": [3, 1, 0], "answer": 1 },
+    { "prompt_ko": "어른이나 전화로 도움을 구하는 장면은 어느 쪽일까요?", "choices": [2, 3], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "막대기, 던지기, 도움 부르기 순서로 장면을 놓아 보게 해 주세요." },
+   "home_mission_ko": "물가에서는 어른에게 먼저 알리기로 함께 약속해 보세요.",
+   "talk_card": { "question_ko": "물에 빠진 사람을 보면 혼자 들어가도 될까요?", "answer_en": "Never go into the water." },
+   "taught": ["water", "stick", "throw", "help", "call", "phone", "floats", "pull"],
+   "names": []
+  },
+  {
+   "bookId": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+   "opening": { "illustration": 1, "word": "red" },
+   "words": ["red", "morning", "friend", "three", "week"],
+   "questions": [
+    { "prompt_ko": "빨간 칫솔로 이를 닦는 장면은 어느 쪽일까요?", "choices": [0, 1, 4], "answer": 1 },
+    { "prompt_ko": "이가 갈색으로 변하기 시작한 장면은 어느 쪽일까요?", "choices": [1, 4, 6], "answer": 1 },
+    { "prompt_ko": "친구가 쉬는 걸 멈추라고 말하는 장면은 어느 쪽일까요?", "choices": [3, 5], "answer": 1 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "빨간 칫솔 장면을 보며 낱말을 소리 내어 따라 말해 보게 해 주세요." },
+   "home_mission_ko": "오늘 아침 양치를 했는지 아이와 함께 이야기해 보세요.",
+   "talk_card": { "question_ko": "베임의 칫솔은 무슨 색이었나요?", "answer_en": "I need the red one." },
+   "taught": ["brush", "break", "fresh", "smile", "breath", "bright", "secret", "friend"],
+   "names": ["Beam"]
+  },
+  {
+   "bookId": "03cb7789-291d-4e62-864a-68e653d7d1ac",
+   "opening": { "illustration": 1, "word": "girl" },
+   "words": ["girl", "woman", "mother", "home", "sad"],
+   "questions": [
+    { "prompt_ko": "밤에 문을 두드리는 소리가 난 장면은 어느 쪽일까요?", "choices": [7, 5, 2], "answer": 0 },
+    { "prompt_ko": "다른 아이들과 뛰다가 다리가 녹기 시작한 장면은 어느 쪽일까요?", "choices": [4, 2, 9], "answer": 0 },
+    { "prompt_ko": "아카토페가 아프고 지친 채 집에 돌아온 장면은 어느 쪽일까요?", "choices": [6, 9], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "집을 나선 장면부터 다시 돌아온 장면까지 순서대로 놓아 보게 해 주세요." },
+   "home_mission_ko": "엄마가 해 준 당부를 아이가 기억하는지 가볍게 물어봐 주세요.",
+   "talk_card": { "question_ko": "엄마와 함께 있을 때 아카토페는 어땠나요?", "answer_en": "The girl is happy." },
+   "taught": ["girl", "mother", "happy", "home", "door", "night", "sick", "village"],
+   "names": ["Akatope"]
+  },
+  {
+   "bookId": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+   "opening": { "illustration": 0, "word": "hello" },
+   "words": ["family", "river", "mountain", "tree", "drink"],
+   "questions": [
+    { "prompt_ko": "강 앞에서 건널 방법을 고민하는 장면은 어느 쪽일까요?", "choices": [2, 6, 9], "answer": 1 },
+    { "prompt_ko": "나무에 올라 산이 얼마나 먼지 보는 장면은 어느 쪽일까요?", "choices": [4, 9, 12], "answer": 1 },
+    { "prompt_ko": "산꼭대기에서 특별한 음료를 보는 장면은 어느 쪽일까요?", "choices": [10, 12], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "강, 나무, 동굴, 산꼭대기 순서로 장면을 놓아 보게 해 주세요." },
+   "home_mission_ko": "아이가 용기를 냈던 순간을 하나 떠올려 이야기해 보세요.",
+   "talk_card": { "question_ko": "산꼭대기에서 무엇이 보이나요?", "answer_en": "I can see the mountain." },
+   "taught": ["mountain", "river", "tree", "drink", "cave", "map", "brave", "climb"],
+   "names": ["Bohlale", "Gogo"]
+  },
+  {
+   "bookId": "12167955-503d-45ca-a5b3-3293b16369b9",
+   "opening": { "illustration": 13, "word": "painting" },
+   "words": ["painting", "birthday", "father", "dream", "doctor"],
+   "questions": [
+    { "prompt_ko": "아버지가 생일 선물로 그림을 그려 준 장면은 어느 쪽일까요?", "choices": [3, 13, 20], "answer": 1 },
+    { "prompt_ko": "어머니가 시를 보고 시인이라며 안아 주는 장면은 어느 쪽일까요?", "choices": [11, 13, 18], "answer": 0 },
+    { "prompt_ko": "병원에 가자고 하는 마지막 장면은 어느 쪽일까요?", "choices": [18, 20], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "그림 속 하늘을 나는 것들을 찾으며 낱말과 연결해 보게 해 주세요." },
+   "home_mission_ko": "아이의 꿈 이야기를 하나 들어 주고 그림으로 남겨 보세요.",
+   "talk_card": { "question_ko": "로메오가 가장 좋아한 선물은 무엇이었나요?", "answer_en": "I like the painting." },
+   "taught": ["painting", "birthday", "father", "mother", "dream", "doctor", "school", "happy"],
+   "names": ["Romeo"]
+  },
+  {
+   "bookId": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+   "opening": { "illustration": 6, "word": "shoe" },
+   "words": ["big", "small", "hat", "bag", "shoe"],
+   "questions": [
+    { "prompt_ko": "가방이 크지만 너무 크지는 않은 장면은 어느 쪽일까요?", "choices": [0, 2, 3], "answer": 1 },
+    { "prompt_ko": "허리띠가 너무 작은 장면은 어느 쪽일까요?", "choices": [3, 5, 7], "answer": 0 },
+    { "prompt_ko": "새 신발이 잘 맞는 장면은 어느 쪽일까요?", "choices": [4, 7], "answer": 1 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "옷과 물건 그림을 가리키며 낱말을 소리 내어 따라 말해 보게 해 주세요." },
+   "home_mission_ko": "집에서 큰 물건과 작은 물건을 하나씩 찾아 비교해 보세요.",
+   "talk_card": { "question_ko": "이 가방은 어떤가요?", "answer_en": "This is a big bag." },
+   "taught": ["bag", "belt", "dress", "hat", "shoes", "socks", "size", "fit"],
+   "names": []
+  }
+ ]
+}
