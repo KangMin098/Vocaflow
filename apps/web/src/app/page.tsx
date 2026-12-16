@@ -79,7 +79,7 @@ export default async function LandingPage() {
         <section className="home-reference mx-auto max-w-[1360px] px-4 pb-10 pt-6 lg:px-10 lg:pt-12">
           <div className="home-reference__hero">
           <div>
-          <h1 className="max-w-[20ch] break-keep font-display text-[40px] font-[400] leading-[1.08] tracking-[-0.03em] text-[var(--t1)] md:text-[64px]">
+          <h1 className="max-w-[20ch] break-keep font-display text-[40px] font-[600] leading-[1.08] tracking-[-0.03em] text-[var(--t1)] md:text-[64px]">
             <span className="home-reference__original">글이 어려운 게 아니라<br />내가 아는 비율이 다른 겁니다.</span>
             <span className="home-reference__short">내가 아는 비율로<br />읽기를 시작합니다.</span>
           </h1>
@@ -96,9 +96,9 @@ export default async function LandingPage() {
           {demo ? (
             <div className="home-reference__scene relative">
               <SectionBeacon section="demo" />
-              <FrameBar tab="이 글, 지금 재 보는 중" />
-              <div className="rounded-[var(--r-2xl)] border-2 border-[var(--bd)] bg-[var(--bg2)] p-2 shadow-[var(--sh-md)]">
-                <div className="rounded-[18px] border border-[var(--bd)] bg-[var(--bg)] px-6 py-6">
+              {/* 액자는 한 겹 + 그림자 하나(탭·진행 알약·이중 테두리 겹침 제거 — 2026-12-17 채점 격차 3) */}
+              <div className="rounded-[var(--r-2xl)] border border-[var(--bd)] bg-[var(--bg)] px-7 py-7 shadow-[var(--sh-lg,var(--sh-md))]">
+                <div>
                   <CoverageHero demo={demo} />
                 </div>
               </div>
