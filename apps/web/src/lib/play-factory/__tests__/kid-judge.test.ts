@@ -87,4 +87,12 @@ describe('kidAiSuggestionMap — 두 AI 제안(ai_review)', () => {
     expect(kidAiSuggestionMap(file).get('cd37c73c-2b79-4eaf-9bbc-5c7f506ee832')?.agree).toBe('kids')
     expect(JSON.stringify(file)).not.toContain('human_review')
   })
+  it('섬 2 카탈로그 적재분 제안 파일: 6권 두 AI 모두 kids · ai_review', async () => {
+    const file = (await import('../kid-judge-ai-island2b-20261216.json')).default as { review: string; books: { id: string; agree: string }[] }
+    expect(file.review).toBe('ai_review')
+    expect(file.books).toHaveLength(6)
+    const { kidAiSuggestionMap } = await import('../kid-judge')
+    for (const b of file.books) expect(kidAiSuggestionMap(file).get(b.id)?.agree).toBe('kids')
+    expect(JSON.stringify(file)).not.toContain('human_review')
+  })
 })

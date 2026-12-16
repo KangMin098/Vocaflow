@@ -1,0 +1,45 @@
+{
+  "committed_at": "2026-12-16T06:39:02.125Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 4,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "buttons|storybook",
+      "title": "Buttons",
+      "source": "african_storybook",
+      "source_id": "24702",
+      "book_id": "a95a8569-cf54-4828-b4ad-d1297a36dd14",
+      "state": "신규"
+    },
+    {
+      "key": "types of shoes|ndlovu",
+      "title": "Types of shoes",
+      "source": "african_storybook",
+      "source_id": "34359",
+      "book_id": "a0879b4f-810c-470f-ac7d-037d25b54206",
+      "state": "신규"
+    },
+    {
+      "key": "colours|chavan",
+      "title": "Colours",
+      "source": "african_storybook",
+      "source_id": "1927",
+      "book_id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+      "state": "신규"
+    },
+    {
+      "key": "my first pair of shoes|nafula",
+      "title": "My first pair of shoes",
+      "source": "african_storybook",
+      "source_id": "10446",
+      "book_id": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+      "state": "신규"
+    }
+  ]
+}

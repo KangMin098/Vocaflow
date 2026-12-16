@@ -1,0 +1,36 @@
+{
+  "utterance": "Play 섬 2(모으기·잇기) 공급 — 카탈로그 전용 비-StoryWeaver 후보(island2-candidates-20261216 tier C)",
+  "kind": "picture_book",
+  "genres": [],
+  "originBranch": null,
+  "audience": "any",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "fit",
+  "count": 1,
+  "sources": [
+    "lets_read"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": false,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

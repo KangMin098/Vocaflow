@@ -1,0 +1,28 @@
+{
+  "picks": [
+    {
+      "key": "same same or different|pai",
+      "why": "[섬 2 모으기·잇기] 제목 자체가 같다/다르다 — 그림 속 두 친구 비교(쪽 확인 필요).",
+      "rights_basis": {
+        "author": "Roopa Pai",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.letsreadasia.org/book/0219f8bc-05de-4065-a207-3373211d1efe?bookLang=4846240843956224"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "그림이 모을 수 있는 묶음을 보여 주는지 쪽 단위 확인 전"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "lets_read:7de6c39a-59a9-4cd2-8ef6-464ae487561d",
+      "title": "How the Insects Got Their Colors",
+      "reason": "같은 작품의 대체 판본 — 대표 판본 GDL 로 적재"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "섬 2 공급 — 적합도 점수가 아니라 island2-candidates-20261216.json 의 모으기·잇기 주제 신호로 골랐다."
+}

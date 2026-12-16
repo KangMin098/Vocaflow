@@ -1,0 +1,21 @@
+{
+  "committed_at": "2026-12-16T06:39:07.388Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 1,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "how the insects got their colors|",
+      "title": "How the Insects Got Their Colors",
+      "source": "gdl",
+      "source_id": "how-the-insects-got-their-colors",
+      "book_id": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+      "state": "신규"
+    }
+  ]
+}

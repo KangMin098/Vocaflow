@@ -1,0 +1,21 @@
+{
+  "committed_at": "2026-12-16T06:39:05.461Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 1,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "same same or different|pai",
+      "title": "Same Same or Different",
+      "source": "lets_read",
+      "source_id": "0219f8bc-05de-4065-a207-3373211d1efe",
+      "book_id": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+      "state": "신규"
+    }
+  ]
+}

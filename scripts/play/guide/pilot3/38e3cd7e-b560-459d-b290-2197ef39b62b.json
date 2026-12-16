@@ -1,0 +1,86 @@
+{
+  "bookId": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+  "title": "Different Houses",
+  "pageCount": 8,
+  "elements": {
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": { "illustration": 3, "word": "fruit" },
+    "story": { "source": "original" },
+    "words": ["house", "fruit", "banana"],
+    "level": 2,
+    "questions": [
+      { "prompt_ko": "물 위에 떠 있는 집 그림은?", "choices": [0, 6, 3], "answer": 1 },
+      { "prompt_ko": "나무 옆 높은 곳에 있는 대나무 집 그림은?", "choices": [5, 2, 0], "answer": 2 },
+      { "prompt_ko": "이모가 집 앞에서 과일을 파는 그림은?", "choices": [3, 1, 7], "answer": 0 }
+    ],
+    "try": { "kind": "hidden_picture", "note_ko": "3쪽 과일 가게에서 바나나 송이를 모두 찾아 짚어요" },
+    "home_mission_ko": "부엌이나 장바구니의 과일을 같은 것끼리 모아 영어로 말해 봐요",
+    "talk_card": { "question_ko": "과일 가게에 바나나가 있었어?", "answer_en": "Yes, there are bananas." },
+    "guide": {
+      "version": 1,
+      "grade": "B",
+      "island": 2,
+      "learnKo": "집 앞 과일 가게의 과일을 종류별로 나눠 같은 과일끼리 모아 봐요",
+      "loop": {
+        "kind": "sort_pattern",
+        "question_en": "Are the fruits the same?",
+        "options": ["same", "different"],
+        "evidence_page": 3,
+        "check": { "method": "drag_group", "answer": "banana" },
+        "estimate_scored": false,
+        "signals": [
+          "p4(idx 3) 「My aunt sells fruit at my house」",
+          "바나나 송이 4 · 수박 3 · 파인애플 2 · 파파야 2",
+          "귤·망고 더미(작아서 모으기 밖)"
+        ],
+        "reason": "3쪽(idx) 과일 가게 탁자에 바나나·수박·파인애플·파파야가 섞여 놓여 있어 바나나끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(종류). 본문 '집 재료'는 쪽마다 한 채라 한 쪽 모으기가 안 서서 과일 쪽을 근거로 삼았다."
+      },
+      "page_notes": {
+        "page": 3,
+        "items": [
+          { "label": "banana 1", "x": 82, "y": 69, "group": "banana" },
+          { "label": "banana 2", "x": 90, "y": 73, "group": "banana" },
+          { "label": "banana 3", "x": 78, "y": 74, "group": "banana" },
+          { "label": "banana 4", "x": 85, "y": 75, "group": "banana" },
+          { "label": "watermelon 1", "x": 89, "y": 62, "group": "watermelon" },
+          { "label": "watermelon 2", "x": 84, "y": 65, "group": "watermelon" },
+          { "label": "watermelon 3", "x": 92, "y": 67, "group": "watermelon" },
+          { "label": "pineapple 1", "x": 79, "y": 66, "group": "pineapple" },
+          { "label": "pineapple 2", "x": 71, "y": 66, "group": "pineapple" },
+          { "label": "papaya 1", "x": 67, "y": 69, "group": "papaya" },
+          { "label": "papaya 2", "x": 70, "y": 72, "group": "papaya" }
+        ]
+      },
+      "linkKind": "find",
+      "abilities": ["observe", "classify"],
+      "hasFacts": false,
+      "moments": {
+        "open": {
+          "parentKo": "과일 가게에 놓인 과일들이 다 같을까, 다를까? 먼저 골라 봐.",
+          "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요.",
+          "pipKo": "과일이 다 같아 보여? 너는 어떻게 생각해?",
+          "replies": ["재밌는 생각이다!", "같이 모아 보자.", "잘 골랐어."],
+          "en": "Are the fruits the same?",
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "point": {
+          "parentKo": "3쪽 과일 가게를 봐. 노란 바나나 송이만 골라 한쪽으로 모아 보자.",
+          "parentTipKo": "수박 바구니 아래에도 바나나가 숨어 있어요.",
+          "en": "Bananas are the same.",
+          "pipKo": "바나나 송이를 모아 줘!",
+          "replies": ["모아 보니 알겠지?", "숨은 바나나도 찾았네!", "눈이 좋다!"],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
+        },
+        "link": {
+          "parentKo": "집에 있는 과일을 찾아 같은 과일끼리 나눠 보자.",
+          "parentTipKo": "그림이나 사진 속 과일이어도 충분해요.",
+          "en": "Where is a banana?",
+          "pipKo": "과일을 찾으면 무슨 과일인지 알려 줘!",
+          "replies": ["우와, 그런 과일도 있구나!", "하나 더 찾아볼까?", "과일 탐정이네!"],
+          "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+          "answer": { "kind": "did_it" }
+        }
+      }
+    }
+  }
+}

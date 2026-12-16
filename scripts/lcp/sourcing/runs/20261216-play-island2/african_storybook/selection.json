@@ -1,0 +1,73 @@
+{
+  "picks": [
+    {
+      "key": "buttons|storybook",
+      "why": "[섬 2 모으기·잇기] 단추의 여러 색·모양·크기 — 색/크기로 모으기(drag_group) 고리의 교과서적 재료.",
+      "rights_basis": {
+        "author": "African Storybook",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=24702"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "그림이 모을 수 있는 묶음을 보여 주는지 쪽 단위 확인 전"
+      ]
+    },
+    {
+      "key": "types of shoes|ndlovu",
+      "why": "[섬 2 모으기·잇기] 여러 종류의 신발과 짝 — 종류별 모으기·짝 맞추기.",
+      "rights_basis": {
+        "author": "Siphatisiwe Patricia Ndlovu",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=34359"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "그림이 모을 수 있는 묶음을 보여 주는지 쪽 단위 확인 전"
+      ]
+    },
+    {
+      "key": "colours|chavan",
+      "why": "[섬 2 모으기·잇기] 색깔별로 물건을 묶는 책 — 색 모으기.",
+      "rights_basis": {
+        "author": "Madhav Chavan",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=1927"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "그림이 모을 수 있는 묶음을 보여 주는지 쪽 단위 확인 전"
+      ]
+    },
+    {
+      "key": "my first pair of shoes|nafula",
+      "why": "[섬 2 모으기·잇기] 신발 한 켤레(짝) 이야기 — 짝 잇기.",
+      "rights_basis": {
+        "author": "Ursula Nafula",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.africanstorybook.org/read/readbook.php?id=10446"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "그림이 모을 수 있는 묶음을 보여 주는지 쪽 단위 확인 전"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "african_storybook:32142",
+      "title": "A very tall man (Colour-in)",
+      "reason": "색칠본 — 같은 작품(ASB 918)이 이미 적재됨(86ce7c31, 섬 3 초안)"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "섬 2 공급 — 적합도 점수가 아니라 island2-candidates-20261216.json 의 모으기·잇기 주제 신호로 골랐다."
+}

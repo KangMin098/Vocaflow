@@ -1,0 +1,28 @@
+{
+  "picks": [
+    {
+      "key": "how the insects got their colors|",
+      "why": "[섬 2 모으기·잇기] 곤충들이 고른 색으로 모으기.",
+      "rights_basis": {
+        "author": "(원천 표기)",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/how-the-insects-got-their-colors/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "그림이 모을 수 있는 묶음을 보여 주는지 쪽 단위 확인 전"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "storyweaver:623719-same-or-different",
+      "title": "Same or Different?",
+      "reason": "StoryWeaver 본문 접근 401 — 보류"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "섬 2 공급 — 적합도 점수가 아니라 island2-candidates-20261216.json 의 모으기·잇기 주제 신호로 골랐다."
+}
