@@ -29,7 +29,7 @@ import { PILL } from '@/components/marketing/pill'
 import { FrameBar, SourceMarquee } from '@/components/marketing/signature'
 import { BTN } from '@/components/ui/tines-kit'
 import { ToneTabs } from '@/components/ui/ToneTabs'
-import { DEEP_CLASS, MATERIAL_TONE, MODULE_TONE } from '@/lib/design/tone'
+import { MODULE_TONE } from '@/lib/design/tone'
 import { editorialModuleArtwork } from '@/lib/design/editorial-art'
 import { SiteFooter } from '@/components/marketing/site/SiteFooter'
 import { SiteHeader } from '@/components/marketing/site/SiteHeader'
@@ -53,6 +53,7 @@ export const metadata: Metadata = {
 export const revalidate = 86400
 
 const ILLO = '/illustrations/tines'
+/** 두 문 카드는 같은 중립 면 — 섹션마다 큰 면 색이 바뀌어 보라 축이 흐려지던 격차(2026-12-17 채점) 대응. */const DOOR_NEUTRAL = 'border border-[var(--bd)] bg-[var(--bg2)]'
 
 /**
  * 학습 모듈 다섯 — 참조 홈 「팀 탭」(`HomeUseCasesSection`) 자리. 탭마다 모듈 범주 색(`MODULE_TONE`)의 진한 면이고,
@@ -243,7 +244,7 @@ export default async function LandingPage() {
               body="퍼블릭 도메인 고전과 복원 만화를 챕터별 어휘와 함께 읽습니다. 로그인 없이 둘러볼 수 있어요."
               cta="서가 둘러보기"
               illo="tile-books"
-              tone={DEEP_CLASS[MATERIAL_TONE.book.deep]}
+              tone={DOOR_NEUTRAL}
             />
             <DoorCard
               href="/teacher"
@@ -251,7 +252,7 @@ export default async function LandingPage() {
               body="학급을 만들고 초대코드를 나눠 주면 학생들의 어휘 진행을 한 화면에서 봅니다."
               cta="교사 허브"
               illo="tile-teacher"
-              tone={DEEP_CLASS.charcoal}
+              tone={DOOR_NEUTRAL}
             />
           </div>
         </section>
@@ -259,7 +260,7 @@ export default async function LandingPage() {
         {/* ── 마지막 CTA ── */}
         <section className="mx-auto max-w-[1360px] px-4 pb-28 lg:px-10">
           <div className="flex flex-col items-center text-center">
-            <h2 className="break-keep font-display text-[64px] font-[800] text-[var(--t1)] leading-[0.95] tracking-[-0.05em] md:text-[150px]">
+            <h2 className="break-keep font-display text-[64px] font-[800] text-[var(--t1)] leading-[0.95] tracking-[-0.05em] md:text-[96px]">
               오늘 읽을 글부터.
             </h2>
             <div className="mt-10">
