@@ -7,13 +7,14 @@
 // 사전(shared_dictionary) 또는 본문 낱말에 있을 때만 묶는다(run/runs/ran → run).
 // 다리 판정 보정용으로 책별 「문맥 노출 낱말」 = 새 낱말 − 미리 만나기 8 의 분포와 본문 대비 비율도 낸다.
 // S4(범위 재설계 §4.1·§7): 열린 바다 사다리 — StoryWeaver 2~3단계 책(curation_metadata.storyweaver.level)만 원형으로 묶어
-// 한 사다리로 세운다(아는 낱말 = dictionary_kid_core). 다리 없이 이어지는 권수(문맥 낱말 ≤ 본문 5% · 출발값 contextMaxPct)와 책당 새 낱말.
+// 한 사다리로 세운다. StoryWeaver 가 아닌 책은 카탈로그의 원천 수준(ASB·Let's Read reading_level)을 open-sea-stage.ts 로 단계에 옮긴다(아는 낱말 = dictionary_kid_core). 다리 없이 이어지는 권수(문맥 낱말 ≤ 본문 5% · 출발값 contextMaxPct)와 책당 새 낱말.
 // 실행: node --tls-max-v1.2 scripts/play/ladder/word-curve.mjs [--out <json>] [--open-sea-only]
 
 import fs from 'node:fs'
 import path from 'node:path'
 
 import { BOOK_LADDER_DEFAULTS, buildBookLadder, lemmatize, tokenizeText } from '../../../apps/web/src/lib/play-factory/book-ladder.ts'
+import { openSeaStage } from '../../../apps/web/src/lib/play-factory/open-sea-stage.ts'
 
 function loadEnv() {
   const f = path.resolve('apps/web/.env.local')
@@ -49,13 +50,17 @@ const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABA
 const rows = await pageAll(() =>
   db.from('library_books').select('id,title,source,status,illustrations,sw_level:curation_metadata->storyweaver->>level').in('status', ['published', 'ready']).order('id'),
 )
+const levelRows = await pageAll(() =>
+  db.from('library_seed_catalog').select('imported_book_id,source,rl:curation_meta->>reading_level').not('imported_book_id', 'is', null).not('curation_meta->>reading_level', 'is', null).order('id'),
+)
+const sourceLevel = new Map(levelRows.map((r) => [r.imported_book_id, r.rl]))
 const books = []
 for (const r of rows) {
   if (!Array.isArray(r.illustrations)) continue
   const text = r.illustrations.map((i) => (typeof i?.alt === 'string' ? i.alt : '')).join(' ')
   const tokens = tokenizeText(text)
   if (tokens.length === 0) continue
-  books.push({ id: r.id, title: r.title, source: r.source, status: r.status, swLevel: r.sw_level == null ? null : Number(r.sw_level), tokens })
+  books.push({ id: r.id, title: r.title, source: r.source, status: r.status, swLevel: r.sw_level == null ? null : Number(r.sw_level), stage: openSeaStage({ source: r.source, swLevel: r.sw_level == null ? null : Number(r.sw_level), sourceLevel: sourceLevel.get(r.id) }), tokens })
 }
 
 const dict = await pageAll(() => db.from('shared_dictionary').select('word,kid_safe,archived').order('word'))
@@ -133,14 +138,14 @@ const kidCoreLemma = new Set([...kidCore].map(lem))
 
 // 열린 바다(S4) — 2~3단계 한 사다리 + 단계별.
 function openSea(stages) {
-  const set = lemmaBooks.filter((b) => stages.includes(b.swLevel))
+  const set = lemmaBooks.filter((b) => stages.includes(b.stage))
   if (!set.length) return { stages, books: 0 }
   const base = summarize(`sw${stages.join('+')}+kidCore`, set, kidCoreLemma)
   const r = buildBookLadder(set, { known: kidCoreLemma })
   const len = new Map(set.map((b) => [b.id, b.tokens.length]))
   const bridge = r.steps.map((s) => { const ctx = Math.max(0, s.newWords.length - BOOK_LADDER_DEFAULTS.maxNewWords); return ctx > 0 && (100 * ctx) / Math.max(1, len.get(s.id)) > 5 })
   const firstBridge = bridge.indexOf(true)
-  return { ...base, bridgeFreeRun: firstBridge < 0 ? set.length : firstBridge, bridgeFreeTotal: bridge.filter((b) => !b).length, byStage: Object.fromEntries(stages.map((st) => [st, set.filter((b) => b.swLevel === st).length])) }
+  return { ...base, bridgeFreeRun: firstBridge < 0 ? set.length : firstBridge, bridgeFreeTotal: bridge.filter((b) => !b).length, byStage: Object.fromEntries(stages.map((st) => [st, set.filter((b) => b.stage === st).length])), bySource: Object.fromEntries(Object.entries(Object.groupBy(set, (b) => b.source)).map(([k, v]) => [k, v.length])) }
 }
 const openSeaOut = { sw2: openSea([2]), sw3: openSea([3]), sw2and3: openSea([2, 3]) }
 if (process.argv.includes('--open-sea-only')) {
