@@ -22,12 +22,15 @@ async function owned(childId: string) {
   if (!UUID.test(childId)) throw new Error('잘못된 요청이에요.')
   const { db, guardianId } = await guardianClient()
   await ownedChild(db, guardianId, childId)
-  return { store: guideMomentsStore(db, guardianId) }
+  return { db, guardianId, store: guideMomentsStore(db, guardianId) }
 }
 
 export async function loadGuardianScope(childId: string, now = new Date()): Promise<GuardianScopeReport> {
-  const { store } = await owned(childId)
+  const { db, guardianId, store } = await owned(childId)
   const rows = await store.list(childId)
+  // 학년은 보호자가 넣은 값만(없으면 판정하지 않음)
+  const { data: profile } = await db.from('kids_child_profiles').select('school_grade').eq('id', childId).eq('guardian_id', guardianId).maybeSingle()
+  const grade = Number.isInteger(profile?.school_grade) ? (profile!.school_grade as number) : null
   // 책 단계는 그 책 묶음의 level(1~6)에서 — 못 읽으면 null
   const { loadGuideBooks } = await import('./guide-server')
   const levels = new Map((await loadGuideBooks(childId, now).catch(() => [])).map(book => [book.id, book.level] as const))
@@ -43,8 +46,8 @@ export async function loadGuardianScope(childId: string, now = new Date()): Prom
     school,
     // 열린 바다 책은 어드민 계약(쓰임 판정 열린 바다 열)이 오기 전까지 0 — 닫힌 표시
     openSea: openSeaState(0),
-    // 학년은 보호자가 넣는 칸이 아직 없다(DB 칸은 승인 대상) — 판정하지 않는다
-    nextApp: nextAppVerdict({ schoolGrade: null, finishedIsland6: false, readingSuggestPassed: false }),
+    // 섬 6 완료·읽기 권유 통과는 아직 기록 원천이 없어 false — 학년만으로 「권유」가 나오지 않는다
+    nextApp: nextAppVerdict({ schoolGrade: grade, finishedIsland6: false, readingSuggestPassed: false }),
   }
 }
 
