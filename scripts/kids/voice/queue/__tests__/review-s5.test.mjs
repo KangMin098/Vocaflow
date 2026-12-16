@@ -1,0 +1,173 @@
+// scripts/kids/voice/queue/__tests__/review-s5.test.mjs
+// 독립 검토(CLAUDE_CODE_PLAY_TTS_QUOTA_INSTRUCTION §5 2~6) — runDay 를 가짜 fetch 로 끝까지 돌린다(네트워크·실제 TTS·올리기 없음).
+import fs from 'node:fs'
+import path from 'node:path'
+import test from 'node:test'
+import assert from 'node:assert/strict'
+
+import { segmentKey } from '../assemble.mjs'
+import { FALLBACK } from '../config.mjs'
+import { emptyQueue, enqueue, quotaDay } from '../queue.mjs'
+import { runDay } from '../run.mjs'
+import { selectPages } from '../publish.mjs'
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../../../../..')
+const TMP = `/__review_s5_${process.pid}`
+const TMP_DIR = path.join(ROOT, 'apps/web/public', TMP)
+test.after(() => fs.rmSync(TMP_DIR, { recursive: true, force: true }))
+test.beforeEach(() => fs.rmSync(TMP_DIR, { recursive: true, force: true }))
+
+const NOW = new Date('2026-12-16T08:30:00Z') // 한국 17:30 → 한도 날 2026-12-16
+const RATE = 24000
+const cfg = { ...FALLBACK, budget: { production: 2, fix: 1, test: 1 }, spacing_ms: 0, silence_fallback_seconds: [] }
+const env = { VOICE_GEN_APPROVED: '1', GEMINI_API_KEY: 'test-key' }
+
+const TEXTS = { p01s1: 'The cat sat on the mat today.', p01s2: 'The dog ran to the big red ball.', p01s3: 'They both went home to sleep now.', p02s1: 'The sun came up over the hill.' }
+function seg(sentence, order, o = {}) {
+  const s = { id: `narr/b1/${sentence}-clear`, out: `${TMP}/${sentence}.wav`, group: 'narration', kind: 'narration_clear', lane: 'production', priority: 1, lang: 'en', text: TEXTS[sentence], voice: 'Kore', style: 'calm', model: cfg.model, book_id: 'b1', set: 'clear', sentence, order, ...o }
+  return { ...s, key: segmentKey(s) }
+}
+const req = (id, segs, o = {}) => ({ id, lane: 'production', priority: 1, group: 'narration', kind: 'narration_clear', book_id: 'b1', set: 'clear', voices: ['Kore'], styles: ['calm'], seconds: 10, segments: segs.map((s, i) => ({ n: i + 1, ...s })), ...o })
+
+/** 문장마다 200Hz 소리(낱말당 0.4초) + 1초 무음. */
+function audioFor(texts) {
+  const parts = []
+  texts.forEach((t, i) => {
+    const n = Math.round(t.split(/\s+/).length * 0.4 * RATE)
+    const buf = Buffer.alloc(n * 2)
+    for (let j = 0; j < n; j++) buf.writeInt16LE(Math.round(Math.sin(2 * Math.PI * 200 * j / RATE) * 12000), j * 2)
+    parts.push(buf)
+    if (i < texts.length - 1) parts.push(Buffer.alloc(RATE * 2))
+  })
+  return Buffer.concat(parts)
+}
+
+/** 가짜 fetch: 호출을 세고, TTS 는 요청 글로 소리를 만든다. mishear = 받아 적기에서 틀리게 들을 글. */
+function fakeFetch({ status = 200, mishear = new Set() } = {}) {
+  const calls = { tts: 0, listen: 0, models: 0 }
+  const fn = async (url, init) => {
+    const u = String(url)
+    const reply = (code, obj) => ({ status: code, text: async () => JSON.stringify(obj), json: async () => obj })
+    if (u.includes('/models?')) { calls.models++; return reply(200, { models: [{ name: 'models/gemini-9.9-flash' }] }) }
+    if (u.endsWith('/interactions')) {
+      calls.tts++
+      if (status !== 200) return reply(status, { error: { code: status } })
+      const texts = JSON.parse(init.body).input[0].content.map((c) => c.text.replace(cfg.pause_mark, '').trim())
+      calls.lastTexts = texts
+      return reply(200, { steps: [{ content: [{ type: 'audio', data: audioFor(texts).toString('base64'), mime_type: `audio/pcm;rate=${RATE}` }] }] })
+    }
+    if (u.includes(':generateContent')) {
+      calls.listen++
+      const k = JSON.parse(init.body).contents[0].parts.filter((p) => p.inlineData).length
+      const said = calls.lastTexts.slice(calls.offset ?? 0, (calls.offset ?? 0) + k)
+      calls.offset = (calls.offset ?? 0) + k
+      const text = said.map((t, i) => `${i + 1}: ${mishear.has(t) ? 'something else entirely here' : t}`).join('\n')
+      return reply(200, { candidates: [{ content: { parts: [{ text }] } }] })
+    }
+    throw new Error(`예상 밖 fetch ${u}`)
+  }
+  return { fn, calls }
+}
+
+async function withFetch(fake, f) {
+  const real = globalThis.fetch
+  globalThis.fetch = async (u, i) => { const r = await fake.fn(u, i); if (String(u).endsWith('/interactions')) fake.calls.offset = 0; return r }
+  try { return await f() } finally { globalThis.fetch = real }
+}
+
+const run = (q, ledger) => runDay(q, ledger, cfg, { now: () => NOW, save: () => {}, log: () => {}, env })
+
+test('§5-5·4: 기록된 요청 수 = 실제 TTS 호출 수, 생산 몫을 넘겨 보내지 않는다', async () => {
+  const q = emptyQueue()
+  enqueue(q, [req('r1', [seg('p01s1', 0)]), req('r2', [seg('p01s2', 1)]), req('r3', [seg('p01s3', 2)])], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const ledger = { clips: {}, pages: {} }
+  const fake = fakeFetch()
+  await withFetch(fake, () => run(q, ledger))
+  const d = q.days[quotaDay(NOW, cfg.reset_hour_kst)]
+  assert.equal(fake.calls.tts, 2)
+  assert.equal(d.tts_calls.production + d.tts_calls.fix + d.tts_calls.test, fake.calls.tts)
+  assert.equal(q.items.filter((i) => i.state === 'queued').length, 1)
+  // 같은 날 다시 돌려도 더 보내지 않는다
+  await withFetch(fake, () => run(q, ledger))
+  assert.equal(fake.calls.tts, 2)
+})
+
+test('§5-4: 시험 길은 생산 몫을 쓰지 못한다', async () => {
+  const q = emptyQueue()
+  enqueue(q, [req('t1', [seg('p01s1', 0)], { lane: 'test' }), req('t2', [seg('p01s2', 1)], { lane: 'test' })], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const fake = fakeFetch()
+  await withFetch(fake, () => run(q, { clips: {}, pages: {} }))
+  const d = q.days[quotaDay(NOW, cfg.reset_hour_kst)]
+  assert.equal(fake.calls.tts, 1)
+  assert.deepEqual(d.tts_calls, { production: 0, fix: 0, test: 1 })
+})
+
+test('§5-4: 429 뒤에는 그날 더 두드리지 않는다(다시 돌려도)', async () => {
+  const q = emptyQueue()
+  enqueue(q, [req('r1', [seg('p01s1', 0)]), req('r2', [seg('p01s2', 1)])], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const fake = fakeFetch({ status: 429 })
+  await withFetch(fake, () => run(q, { clips: {}, pages: {} }))
+  await withFetch(fake, () => run(q, { clips: {}, pages: {} }))
+  assert.equal(fake.calls.tts, 1)
+  assert.equal(q.days[quotaDay(NOW, cfg.reset_hour_kst)].stopped, '429')
+})
+
+test('§5-2: 검증 실패 조각은 파일·장부·쪽·올리기 어디에도 없다', async () => {
+  const q = emptyQueue()
+  const s1 = seg('p01s1', 0), s2 = seg('p01s2', 1)
+  enqueue(q, [req('r1', [s1, s2])], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const ledger = { clips: {}, pages: {} }
+  const fake = fakeFetch({ mishear: new Set([TEXTS.p01s2]) })
+  await withFetch(fake, () => run(q, ledger))
+  assert.ok(ledger.clips[s1.key], '통과 조각은 장부에')
+  assert.equal(ledger.clips[s2.key], undefined)
+  assert.equal(fs.existsSync(path.join(TMP_DIR, 'p01s2.wav')), false)
+  assert.deepEqual(Object.keys(ledger.pages), [], '쪽 1 은 문장이 덜 모여 만들지 않는다')
+  assert.equal(selectPages(ledger, q, { set: 'clear' }).pages.length, 0)
+  const fix = q.items.find((i) => i.lane === 'fix')
+  assert.ok(fix && fix.state === 'queued' && fix.approved === true)
+  assert.deepEqual(fix.segments.map((s) => s.key), [s2.key])
+})
+
+test('§5-2 결함 회귀: 두 요청에 갈린 또렷한 낭독 쪽은 문장이 다 모일 때만, 빠짐없이 잇는다', async () => {
+  const q = emptyQueue()
+  enqueue(q, [req('rA', [seg('p01s1', 0), seg('p01s2', 1)]), req('rB', [seg('p01s3', 2), seg('p02s1', 3)])], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const ledger = { clips: {}, pages: {} }
+  const fake = fakeFetch()
+  await withFetch(fake, () => run(q, ledger))
+  assert.deepEqual(ledger.pages['b1/clear/1'].sentences, ['p01s1', 'p01s2', 'p01s3'])
+  assert.deepEqual(ledger.pages['b1/clear/2'].sentences, ['p02s1'])
+  const sel = selectPages(ledger, q, { set: 'clear' })
+  assert.deepEqual(sel.pages.map((p) => p.sentence_starts.length), [3, 1])
+})
+
+test('§5-3: 이미 대기 중인 열쇠는 다시 묶여 요청 id 가 달라져도 다시 넣지 않는다', () => {
+  const q = emptyQueue()
+  const a = seg('p01s1', 0), b = seg('p01s2', 1), c = seg('p01s3', 2)
+  enqueue(q, [req('r1', [a, b])], 't')
+  const res = enqueue(q, [req('r2', [a, b, c])], 't')
+  assert.equal(res.added, 1)
+  const keys = q.items.filter((i) => i.state === 'queued').flatMap((i) => i.segments.map((s) => s.key))
+  assert.equal(new Set(keys).size, keys.length)
+  assert.deepEqual(q.items[1].segments.map((s) => [s.n, s.key]), [[1, c.key]])
+  assert.equal(enqueue(q, [req('r3', [a])], 't').skipped, 1)
+})
+
+test('§5-6: 한국어·글자 낱소리·챈트 요청은 보내지지 않는다', async () => {
+  const q = emptyQueue()
+  enqueue(q, [
+    req('k1', [seg('p01s1', 0, { lang: 'ko' })]),
+    req('k2', [seg('p01s2', 1, { kind: 'letter_phoneme' })]),
+    req('k3', [seg('p01s3', 2, { kind: 'chant' })]),
+  ], 't')
+  q.items.forEach((i) => { i.approved = true })
+  assert.deepEqual(q.items.map((i) => i.state), ['blocked', 'blocked', 'blocked'])
+  const fake = fakeFetch()
+  await withFetch(fake, () => run(q, { clips: {}, pages: {} }))
+  assert.equal(fake.calls.tts, 0)
+})

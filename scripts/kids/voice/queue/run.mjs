@@ -130,10 +130,9 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
   item.verdicts = verdicts.map((v) => ({ id: v.id, pass: v.pass, reasons: v.reasons }))
   item.state = failed.length ? 'fix' : 'done'
   if (failed.length) { enqueueFixes(q, failed, cfg, now().toISOString()); markApproved(q, item) }
-  // 또렷한 낭독은 한 요청이 책 차례 그대로라 바로 잇는다. 이야기 낭독은 인물 목소리로 요청이 갈리므로
-  // 그 쪽의 모든 문장이 (어느 요청에서든) 통과해 장부에 들었을 때 클립 파일을 문장 차례대로 잇는다.
-  if (!failed.length && item.group === 'narration' && item.set === 'clear') writePages(ledger, item, pieces, rate, cfg)
-  else if (item.group === 'narration' && item.set === 'story') writeStoryPages(q, ledger, item, cfg)
+  // 쪽 소리: 한 쪽의 문장이 여러 요청(문장 상한으로 잘림·인물 목소리·고침 요청)에 갈릴 수 있으므로 두 벌 모두
+  // 그 쪽의 모든 문장이 (어느 요청에서든) 통과해 장부에 들었을 때만 클립 파일을 문장 차례대로 잇는다(빠진 문장 있는 쪽 금지).
+  if (item.group === 'narration' && (item.set === 'clear' || item.set === 'story')) writeSetPages(q, ledger, item, cfg)
 }
 
 const pageOf = (sentence) => Number(String(sentence).slice(1, 3))
@@ -173,21 +172,22 @@ export function readWav(buf) {
   throw new Error('wav_data_missing')
 }
 
-/** 이야기 낭독 쪽 소리(순수에 가깝게 — 읽기만 주입). 반환 [{ key, record, wav }]. */
+/** 낭독 쪽 소리(순수에 가깝게 — 읽기만 주입). set 은 item.set(없으면 story). 반환 [{ key, record, wav }]. */
 export function storyPageRecords(q, ledger, item, cfg, read) {
+  const set = item.set ?? 'story'
   const touched = new Set(item.segments.map((s) => pageOf(s.sentence)))
-  return readyStoryPages(q, ledger, item.book_id, 'story', touched).map(({ page, clips }) => {
+  return readyStoryPages(q, ledger, item.book_id, set, touched).map(({ page, clips }) => {
     let rate = 24000
     const pieces = clips.map((c) => { const w = readWav(read(c.out)); rate = w.rate; return w.samples })
     const joined = joinPage(pieces, rate, cfg.page_gap_seconds)
     const { wav } = toWav(floatToPcm(joined.samples), rate)
-    const out = `/kids/media/narr/${item.book_id}/page-${String(page).padStart(2, '0')}-story.wav`
+    const out = `/kids/media/narr/${item.book_id}/page-${String(page).padStart(2, '0')}-${set}.wav`
     const record = { out, sha256: sha(wav), seconds: Math.round(joined.seconds * 100) / 100, sentences: clips.map((c) => c.sentence), starts: joined.starts, requests: clips.map((c) => c.request), request: item.id, model: cfg.model, style: clips[0].style }
-    return { key: `${item.book_id}/story/${page}`, record, wav }
+    return { key: `${item.book_id}/${set}/${page}`, record, wav }
   })
 }
 
-function writeStoryPages(q, ledger, item, cfg) {
+function writeSetPages(q, ledger, item, cfg) {
   for (const { key, record, wav } of storyPageRecords(q, ledger, item, cfg, (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)))) {
     const file = path.join(ROOT, 'apps/web/public', record.out)
     fs.mkdirSync(path.dirname(file), { recursive: true })
@@ -201,19 +201,4 @@ function markApproved(q, item) {
   if (item.approved !== true) return
   const keys = new Set(item.segments.map((s) => s.key))
   for (const it of q.items) if (it.state === 'queued' && it.approved == null && it.segments.every((s) => keys.has(s.key))) it.approved = true
-}
-
-/** 쪽 소리로 다시 잇기 + 문장 시각(낭독 요청이 모두 통과했을 때). */
-function writePages(ledger, item, pieces, rate, cfg) {
-  const byPage = new Map()
-  item.segments.forEach((s, i) => { const p = Number(String(s.sentence).slice(1, 3)); if (!byPage.has(p)) byPage.set(p, []); byPage.get(p).push({ s, piece: pieces[i] }) })
-  for (const [page, list] of byPage) {
-    const joined = joinPage(list.map((x) => x.piece), rate, cfg.page_gap_seconds)
-    const { wav } = toWav(floatToPcm(joined.samples), rate)
-    const out = `/kids/media/narr/${item.book_id}/page-${String(page).padStart(2, '0')}-${item.set}.wav`
-    const file = path.join(ROOT, 'apps/web/public', out)
-    fs.mkdirSync(path.dirname(file), { recursive: true })
-    fs.writeFileSync(file, wav)
-    ;(ledger.pages ??= {})[`${item.book_id}/${item.set}/${page}`] = { out, sha256: sha(wav), seconds: Math.round(joined.seconds * 100) / 100, sentences: list.map((x) => x.s.sentence), starts: joined.starts, request: item.id, model: cfg.model, style: list[0].s.style }
-  }
 }

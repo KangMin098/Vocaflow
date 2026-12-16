@@ -38,12 +38,18 @@ export function day(q, key) {
   return (q.days[key] ??= { tts_calls: { production: 0, fix: 0, test: 0 }, listen_calls: 0, stopped: null, made_seconds: 0, passed: 0, failed: 0 })
 }
 
-/** 대기열에 넣기. 막힌 조각이 있는 요청은 blocked 상태로 남기고 보내지 않는다. 같은 id 는 다시 넣지 않는다. */
+/** 대기열에 넣기. 막힌 조각이 있는 요청은 blocked 상태로 남기고 보내지 않는다. 같은 id 는 다시 넣지 않는다.
+ * 이미 대기·전송 중인 항목에 든 열쇠(글+목소리+말투+모델)는 새 요청에서 뺀다 — 다시 묶여 요청 id 가 달라져도 같은 열쇠를 두 번 보내지 않는다. */
 export function enqueue(q, requests, at) {
   const have = new Set(q.items.map((i) => i.id))
+  const live = new Set(q.items.filter((i) => i.state === 'queued' || i.state === 'sent').flatMap((i) => i.segments.map((s) => s.key)).filter(Boolean))
   let added = 0, skipped = 0, blocked = 0
-  for (const r of requests) {
-    if (have.has(r.id)) { skipped++; continue }
+  for (const req of requests) {
+    if (have.has(req.id)) { skipped++; continue }
+    const segs = req.segments.filter((s) => !s.key || !live.has(s.key))
+    if (!segs.length) { skipped++; continue }
+    const r = segs.length === req.segments.length ? req : { ...req, segments: segs.map((s, j) => ({ ...s, n: j + 1 })), seconds: Math.round(req.seconds * segs.length / req.segments.length * 10) / 10, voices: [...new Set(segs.map((s) => s.voice))], styles: [...new Set(segs.map((s) => s.style))] }
+    for (const s of segs) if (s.key) live.add(s.key)
     const why = r.segments.map(blockedReason).find(Boolean)
     q.items.push({ ...r, state: why ? 'blocked' : 'queued', ...(why ? { blocked: why } : {}), tries: 0, added: at, history: [] })
     have.add(r.id)

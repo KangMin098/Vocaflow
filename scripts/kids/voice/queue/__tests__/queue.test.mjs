@@ -148,6 +148,7 @@ test('대기열: 실패 요청 반으로 쪼개기·고침 묶음은 fix 길', (
   assert.deepEqual(parts.map((p) => p.segments.length), [3, 2])
   assert.equal(q.items[0].state, 'split')
   assert.deepEqual(halve(q, { ...req('one', 'production', 1, 1), tries: 0, history: [] }, 'x', 't'), [])
+  q.items[1].state = 'fix' // run.mjs 처럼 원 항목을 fix 로 바꾼 뒤 고침을 넣는다(대기 중 열쇠는 다시 넣지 않는다)
   const r = enqueueFixes(q, q.items[1].segments, cfg, 't3')
   assert.equal(r.added, 1)
   assert.equal(q.items.at(-1).lane, 'fix')
