@@ -1200,3 +1200,5 @@ export {
   wordSetRunLineage,
 } from './lineage/forward'
 export type { WordSetRunLineage } from './lineage/forward'
+export { storyweaverPdfRawBook, storyweaverPdfImageKey } from './ingest/storyweaver-pdf'
+export type { PdfPage, StoryweaverPdfInput } from './ingest/storyweaver-pdf'

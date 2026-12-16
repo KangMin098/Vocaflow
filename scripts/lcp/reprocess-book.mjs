@@ -33,6 +33,10 @@ if (fs.existsSync(envPath)) {
 
 const bookId = process.argv[2]
 const commit = process.argv.includes('--commit')
+// --pdf <file> [--mirror-url <url>]: StoryWeaver 책을 미러 PDF(FreeKidsBooks 등)에서 적재 — API·리더가 막혔을 때.
+const argAfter = (flag) => { const i = process.argv.indexOf(flag); return i > 0 ? process.argv[i + 1] : undefined }
+const pdfPath = argAfter('--pdf')
+const mirrorUrl = argAfter('--mirror-url')
 if (!bookId) {
   console.error('usage: tsx scripts/lcp/reprocess-book.mjs <book_id> [--commit]')
   process.exit(1)
@@ -88,7 +92,7 @@ const INGEST = {
 
 const { data: book, error: bErr } = await db
   .from('library_books')
-  .select('id, source, source_id, title, status, cefr_level')
+  .select('id, source, source_id, title, author, status, cefr_level')
   .eq('id', bookId)
   .single()
 if (bErr || !book) {
@@ -103,8 +107,23 @@ if (!ingest) {
   process.exit(1)
 }
 
-console.log('[ingest] fetching…')
-const raw = await ingest(book.source_id)
+let raw
+if (pdfPath) {
+  if (book.source !== 'storyweaver') { console.error('--pdf 는 storyweaver 책만'); process.exit(1) }
+  if (!mirrorUrl) { console.error('--pdf 에는 --mirror-url <PDF 원 주소> 가 필요하다'); process.exit(1) }
+  console.log(`[ingest] PDF ${pdfPath}`)
+  const { pdfPages } = await import('./lib/pdf-pages.mjs')
+  raw = pipeline.storyweaverPdfRawBook({
+    sourceId: book.source_id,
+    mirrorUrl,
+    pages: await pdfPages(pdfPath),
+    expected: { title: book.title, author: book.author ?? '' },
+  })
+  console.log(`[ingest] pages=${raw.illustrations?.length ?? 0} license=${raw.license}`)
+} else {
+  console.log('[ingest] fetching…')
+  raw = await ingest(book.source_id)
+}
 console.log('[normalize]…')
 const norm = normalizeBook(raw)
 console.log('[segment]…')
@@ -174,6 +193,16 @@ if (raw.attribution || raw.publication_attribution) {
   const merged = mergeAttributionMetadata(cm?.curation_metadata, raw)
   const { error } = merged ? await db.from('library_books').update({ curation_metadata: merged }).eq('id', bookId) : { error: null }
   console.log(`[attribution] ${error ? 'ERR ' + error.message : 'ok'}`)
+}
+
+// 미러 출처 — curation_metadata.storyweaver 에 키를 더한다(기존 키 보존)
+if (pdfPath) {
+  const { data: cm } = await db.from('library_books').select('curation_metadata').eq('id', bookId).single()
+  const prev = cm?.curation_metadata && typeof cm.curation_metadata === 'object' ? cm.curation_metadata : {}
+  const sw = prev.storyweaver && typeof prev.storyweaver === 'object' ? prev.storyweaver : {}
+  const next = { ...prev, storyweaver: { ...sw, via: 'freekidsbooks', mirror_url: mirrorUrl, mirror_loaded_at: new Date().toISOString() } }
+  const { error } = await db.from('library_books').update({ curation_metadata: next }).eq('id', bookId)
+  console.log(`[mirror] ${error ? 'ERR ' + error.message : 'ok'}`)
 }
 
 // 난이도/커버리지 재산정 + lemma backfill (best-effort)

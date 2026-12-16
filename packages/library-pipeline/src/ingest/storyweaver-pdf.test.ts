@@ -1,0 +1,57 @@
+// packages/library-pipeline/src/ingest/storyweaver-pdf.test.ts
+import { describe, expect, it } from 'vitest'
+import { storyweaverPdfImageKey, storyweaverPdfRawBook, type PdfPage } from './storyweaver-pdf'
+
+const IMG = new Uint8Array([1, 2, 3])
+const BACK =
+  "This book was made possible by Pratham Books' StoryWeaver platform. Some rights reserved. This book is CC-BY-4.0 licensed. " +
+  'Story Attribution: This story: The Pig With The Runaway Tail is written by Parinita Shetty . © Pratham Books , 2019. ' +
+  'Some rights reserved. Released under CC BY 4.0 license. Other Credits: published on StoryWeaver by Pratham Books. ' +
+  'Images Attributions: Cover page: A piglet, by Parvati Pillai © Pratham Books, 2018. Some rights reserved. Released under CC BY 4.0 license.'
+
+function pages(back = BACK): PdfPage[] {
+  return [
+    { text: 'The Pig With The Runaway Tail Author: Parinita Shetty Illustrator: Parvati Pillai', image: IMG },
+    { text: '2/4 Pongal the pig loves sleeping.', image: IMG },
+    { text: '3/4 She looks for her tail.', image: IMG },
+    { text: '4/4', image: IMG },
+    { text: back },
+    { text: 'This is a Level 2 book for children. (English) The Pig With The Runaway Tail Pongal has a problem.' },
+    { text: 'Are you looking for more great free books like this one? FREE KIDS BOOKS', image: IMG },
+  ]
+}
+
+const expected = { title: 'The Pig With The Runaway Tail', author: 'Parinita Shetty' }
+const base = { sourceId: '56272-the-pig-with-the-runaway-tail', mirrorUrl: 'https://freekidsbooks.org/x.pdf', expected }
+
+describe('storyweaverPdfRawBook', () => {
+  it('builds a CC BY StoryWeaver book from story pages only', () => {
+    const raw = storyweaverPdfRawBook({ ...base, pages: pages(), now: new Date('2026-12-17T00:00:00Z') })
+    expect(raw.source).toBe('storyweaver')
+    expect(raw.license).toMatch(/CC BY 4\.0/i)
+    expect(raw.raw_content.split('\n\n')).toEqual(['Pongal the pig loves sleeping.', 'She looks for her tail.', ' '])
+    expect(raw.illustrations?.map((i) => i.idx)).toEqual([0, 1, 2])
+    expect(raw.cover_image_url).toBe(storyweaverPdfImageKey(base.sourceId, 1))
+    expect(raw.image_bytes?.size).toBe(4)
+    expect(raw.publication_attribution?.authors).toContain('Parinita Shetty')
+    expect(raw.source_url).toBe('https://storyweaver.org.in/stories/56272-the-pig-with-the-runaway-tail')
+  })
+
+  it('rejects NC licenses', () => {
+    const nc = BACK.replace(/CC BY 4\.0 license/g, 'CC BY-NC 4.0 license')
+    expect(() => storyweaverPdfRawBook({ ...base, pages: pages(nc) })).toThrow()
+  })
+
+  it('rejects title mismatch', () => {
+    expect(() => storyweaverPdfRawBook({ ...base, pages: pages(), expected: { ...expected, title: 'Another Book' } })).toThrow(/제목 불일치/)
+  })
+
+  it('rejects author mismatch', () => {
+    expect(() => storyweaverPdfRawBook({ ...base, pages: pages(), expected: { ...expected, author: 'Someone Else' } })).toThrow(/작가 불일치/)
+  })
+
+  it('rejects PDFs without Pratham/StoryWeaver back matter', () => {
+    const ps = pages().filter((p) => !p.text.startsWith('This book was made'))
+    expect(() => storyweaverPdfRawBook({ ...base, pages: ps })).toThrow(/뒷장 없음/)
+  })
+})
