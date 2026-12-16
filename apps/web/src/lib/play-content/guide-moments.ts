@@ -33,6 +33,8 @@ export interface GuideMomentsRecord {
   dictation?: DictationRecord | null
   /** 책 앞에서 미리 만난 낱말(STEM §3.4, 소문자). 채점 없음 — 「만난 낱말」 수와 그 책의 아는 낱말 계산에만 쓴다. 옛 행에는 없다. */
   met?: string[]
+  /** 책 끝 화면을 지난 시각(ISO, 서버 시계) — 되먹임 `finishedShare`. 옛 행에는 없다. */
+  endedAt?: string | null
 }
 
 export const emptyMoments = (revision: number): GuideMomentsRecord => ({

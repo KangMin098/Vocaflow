@@ -65,6 +65,7 @@ export async function saveGuideMoments(childId: string, bookId: string, readAt: 
   const met = acceptMet(patch.met, found.premeet, m.met)
   if (met) m.met = met
   if (patch.readMode && ['listen', 'together', 'echo', 'alone', 'walk'].includes(patch.readMode)) m.readMode = patch.readMode
+  if (patch.ended === true && !m.endedAt) m.endedAt = new Date().toISOString()
   if (patch.ended && m.estimate !== null && m.check) {
     const { data } = await db.from('kids_child_profiles').select('display_name').eq('id', childId).eq('guardian_id', guardianId).maybeSingle()
     const name = (data as { display_name?: unknown } | null)?.display_name
@@ -78,7 +79,7 @@ export async function saveGuideMoments(childId: string, bookId: string, readAt: 
 export async function resumeGuide(childId: string, bookId: string): Promise<{ readAt: string; openAnswered: boolean; checkDone: boolean; ended: boolean } | null> {
   const { store } = await owned(childId)
   const row = await store.latest(childId, bookId)
-  if (!row || row.moments.laterLine) return null
+  if (!row || row.moments.laterLine || row.moments.endedAt) return null
   return { readAt: row.readAt, openAnswered: row.moments.estimate !== null, checkDone: !!row.moments.check, ended: false }
 }
 

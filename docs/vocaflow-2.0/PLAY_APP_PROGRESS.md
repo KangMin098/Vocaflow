@@ -175,5 +175,11 @@
 | `pointChangedShare` | — | why 이상 유형만 — 앱에 답 바꿈 기록 없음 | **없음**(섬 4~6 탐험 단위가 범위 밖 — 단계 G 때 칸 추가) |
 | `linkDidItShare` | `moments.linkDoneAt` | linkDoneAt≠null / 행 | 있음 |
 | `parentReplyShare` | `moments.reply` | reply≠null / laterLine≠null | 있음 |
-| `finishedShare` | — | 끝 화면 도달 기록이 따로 없음. 대용: check≠null(짚기를 지남) | **대용**(정확한 끝 표시는 단계 G 에서 `finishedAt` 추가 요청) |
+| `finishedShare` | `moments.endedAt`(12-16 추가, 서버 시계) | endedAt≠null / 행 · 옛 행은 check≠null 대용 | 있음 |
 | `prelearnedFirstCorrect` | `moments.met` × 낱말 기억 증거(`word-memory` 첫 응답) | met 낱말의 첫 복습 응답 정답률 | 있음(두 기록 조인) |
+
+## 독립 검토 재실행 R1(2026-12-16, 별도 에이전트 · 12-15 이후 커밋 28건)
+
+1 PASS · 2 PASS(정답은 첫 응답 제출 뒤 서버 판정으로만) · 3 일부 확인(채점·비교 문구 없음) · 4 PASS(운영 환경 차단 + 테스트) · 5 PASS(이끎 코드에 기기 음성 없음, 불일치 클립 안 틂) · 7 PASS.
+6 **FAIL 지적** — `3b7e8de52`(play-voice 두 벌 연출표, play-factory 고정 파일)·`ca119064c`(쓰임 탭, storyweaver-usage.ts · play-factory/usage-*)가 소유 파일을 고침. 두 커밋은 이 앱 세션이 아닌 어드민·음성 세션 작업(메시지 범위가 어드민 쓰임 탭·음성 연출) — 이 세션 커밋에는 해당 경로 변경 없음. 어드민 쪽이 확인할 일로 넘긴다.
+추가 지적 처리: 오프라인 확인의 `{correct:true}` 는 GuideCheck 가 읽지 않음(나중 서버 판정만 기록) — 영향 없음 · 모든 책이 새 낱말 상한을 넘으면 첫 책이 나오는 것은 의도(오늘 책은 늘 하나) · 섬 1~2 원래 순서 유지는 설계대로 · `.limit(2000)` 판 수 누적은 지금 발행 수에서 여유(후속 관찰).
