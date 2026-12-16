@@ -1,0 +1,609 @@
+{
+ "items": [
+  {
+   "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "opening": {
+    "illustration": 0,
+    "word": "good"
+   },
+   "words": [
+    "be",
+    "good",
+    "long",
+    "oh",
+    "no"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "\"내가 안 했어요!\"라고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      11,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "쾅 소리가 나는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "장면이 이어지는 차례대로 그림을 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 \"Oh, no!\" 하고 놀란 일을 한 가지 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "이야기 속에서 \"Oh, no!\" 하는 때는 언제였을까요?",
+    "answer_en": "Oh, no! It is long."
+   },
+   "taught": [
+    "be",
+    "crash",
+    "good",
+    "hiss",
+    "oh"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+   "opening": {
+    "illustration": 0,
+    "word": "another"
+   },
+   "words": [
+    "another",
+    "only",
+    "special",
+    "find",
+    "world"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "공원에서 나무 뒤를 살펴보는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "세상에 나는 하나뿐이라고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      4,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 같은 모습의 또 다른 나를 찾아보는 놀이를 해 보세요."
+   },
+   "home_mission_ko": "내가 잘하는 것 한 가지를 가족에게 말해 보세요.",
+   "talk_card": {
+    "question_ko": "나만 가진 특별한 점은 무엇일까요?",
+    "answer_en": "There is only one you."
+   },
+   "taught": [
+    "another",
+    "find",
+    "only",
+    "special",
+    "world",
+    "everywhere",
+    "somewhere",
+    "laugh"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "opening": {
+    "illustration": 0,
+    "word": "sea"
+   },
+   "words": [
+    "sea",
+    "see",
+    "look",
+    "eat",
+    "go",
+    "day"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "바다를 처음 발견하는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "차갑다고 소리치는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      7,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "바다에서 보낸 하루를 차례대로 떠올려 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 하루 중 좋았던 일을 한 가지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "바다에서 무엇을 보았나요?",
+    "answer_en": "I can see the sea."
+   },
+   "taught": [
+    "sea",
+    "cold",
+    "come",
+    "eat",
+    "look",
+    "wait",
+    "day",
+    "good"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+   "opening": {
+    "illustration": 0,
+    "word": "dog"
+   },
+   "words": [
+    "dog",
+    "play",
+    "run",
+    "garden",
+    "home",
+    "tired"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "두 강아지가 정원에서 노는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "지쳐서 잠든 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "작은 시내를 뛰어넘는 장면은 어느 쪽일까요?",
+     "choices": [
+      3,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "강아지의 하루를 아침부터 잠들 때까지 차례대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "강아지나 동물이 하는 행동을 몸으로 흉내 내 보세요.",
+   "talk_card": {
+    "question_ko": "강아지들은 공원에서 무엇을 할까요?",
+    "answer_en": "The dog can run."
+   },
+   "taught": [
+    "garden",
+    "jump",
+    "play",
+    "run",
+    "hills",
+    "home",
+    "dogs",
+    "fast"
+   ],
+   "names": [
+    "Abby",
+    "Layla"
+   ]
+  },
+  {
+   "bookId": "ba9c8f31-9939-45fb-b766-a6448f316163",
+   "opening": {
+    "illustration": 0,
+    "word": "play"
+   },
+   "words": [
+    "play",
+    "find",
+    "friend",
+    "bed",
+    "sun",
+    "miss"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "돼지가 사라진 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "해가 뜨고 지는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "새 친구들이 생긴 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      6,
+      11
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 숨은 당근을 찾아보는 놀이를 해 보세요."
+   },
+   "home_mission_ko": "친구와 함께 놀았던 일을 한 가지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "잃어버린 친구를 찾으면 어떤 기분일까요?",
+    "answer_en": "I can find a friend."
+   },
+   "taught": [
+    "carrot",
+    "clever",
+    "find",
+    "friend",
+    "miss",
+    "new",
+    "sun",
+    "bed"
+   ],
+   "names": [
+    "Pig"
+   ]
+  },
+  {
+   "bookId": "baddfef6-9fd9-4c2f-826d-869d0b8069d9",
+   "opening": {
+    "illustration": 0,
+    "word": "around"
+   },
+   "words": [
+    "run",
+    "around",
+    "meet",
+    "away",
+    "horse",
+    "animal"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "오리가 처음 달리는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "모두 사자에게서 도망치는 장면은 어느 쪽일까요?",
+     "choices": [
+      7,
+      2,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "말이 코끼리를 만나는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "동물들이 만나는 차례대로 그림을 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "좋아하는 동물이 달리는 모습을 흉내 내 보세요.",
+   "talk_card": {
+    "question_ko": "동물들은 왜 달려서 도망갔을까요?",
+    "answer_en": "I can run to the horse."
+   },
+   "taught": [
+    "around",
+    "run",
+    "meet",
+    "away",
+    "animals",
+    "donkey",
+    "fast",
+    "from"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+   "opening": {
+    "illustration": 0,
+    "word": "garden"
+   },
+   "words": [
+    "garden",
+    "red",
+    "green",
+    "look",
+    "see",
+    "get"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "정원에서 채소를 모으는 장면은 어느 쪽일까요?",
+     "choices": [
+      0,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "흙을 파서 감자가 나오는 장면은 어느 쪽일까요?",
+     "choices": [
+      5,
+      3,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "다디가 감자도 가져오라고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "정원 그림에서 숨은 감자를 찾아보는 놀이를 해 보세요."
+   },
+   "home_mission_ko": "집에 있는 채소 이름을 한 가지 말해 보세요.",
+   "talk_card": {
+    "question_ko": "정원에는 무엇이 있었나요?",
+    "answer_en": "I see a big garden."
+   },
+   "taught": [
+    "garden",
+    "vegetables",
+    "tomatoes",
+    "potatoes",
+    "basket",
+    "mud",
+    "fresh",
+    "empty"
+   ],
+   "names": [
+    "Maaloo",
+    "Kaaloo",
+    "Dadi"
+   ]
+  },
+  {
+   "bookId": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+   "opening": {
+    "illustration": 0,
+    "word": "day"
+   },
+   "words": [
+    "day",
+    "beautiful",
+    "sun",
+    "river",
+    "eat",
+    "home"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "나무까지 달리기하자고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      4,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 먹으러 오라고 부르는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      7,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "집에 갈 시간이라 작별 인사하는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "소풍 하루를 아침부터 집에 갈 때까지 차례대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "가족과 함께 가고 싶은 소풍 장소를 말해 보세요.",
+   "talk_card": {
+    "question_ko": "소풍에서 누구를 만났나요?",
+    "answer_en": "I like the day."
+   },
+   "taught": [
+    "beautiful",
+    "birds",
+    "day",
+    "river",
+    "donkey",
+    "race",
+    "eat",
+    "home"
+   ],
+   "names": [
+    "Nicholas",
+    "Jacob"
+   ]
+  },
+  {
+   "bookId": "cecc5f26-cade-4f2a-9623-4c70db9330fe",
+   "opening": {
+    "illustration": 3,
+    "word": "look"
+   },
+   "words": [
+    "look",
+    "play",
+    "catch",
+    "out",
+    "want",
+    "now"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "공을 받으라고 하는 장면은 어느 쪽일까요?",
+     "choices": [
+      6,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "이제 네가 놀 차례라고 말하는 장면은 어느 쪽일까요?",
+     "choices": [
+      9,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아빠가 놀고 있는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      4,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "\"Catch!\" 하며 공을 주고받는 놀이를 해 보세요."
+   },
+   "home_mission_ko": "공을 던지고 받으며 \"Catch!\" 하고 말해 보세요.",
+   "talk_card": {
+    "question_ko": "강아지는 무엇을 하고 싶어 할까요?",
+    "answer_en": "I like to play."
+   },
+   "taught": [
+    "ball",
+    "catch",
+    "daddy",
+    "look",
+    "play",
+    "now",
+    "out",
+    "be"
+   ],
+   "names": [
+    "Woof-woof",
+    "Doggy"
+   ]
+  },
+  {
+   "bookId": "d21a7da3-4ae7-413b-bfbd-fd6659e502f1",
+   "opening": {
+    "illustration": 0,
+    "word": "help"
+   },
+   "words": [
+    "catch",
+    "cat",
+    "help",
+    "look",
+    "quick",
+    "tree"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이가 나무 위에 있는 장면은 어느 쪽일까요?",
+     "choices": [
+      2,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아기 고양이들을 만나는 장면은 어느 쪽일까요?",
+     "choices": [
+      10,
+      8,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "조용히 숨자고 하는 장면은 어느 쪽일까요?",
+     "choices": [
+      8,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 숨은 고양이를 찾아보는 놀이를 해 보세요."
+   },
+   "home_mission_ko": "집에서 양말 한 켤레를 찾아 짝을 맞춰 보세요.",
+   "talk_card": {
+    "question_ko": "고양이는 왜 양말을 가져갔을까요?",
+    "answer_en": "I can catch the cat."
+   },
+   "taught": [
+    "catch",
+    "help",
+    "climb",
+    "clever",
+    "hide",
+    "quiet",
+    "kittens",
+    "babies"
+   ],
+   "names": []
+  }
+ ]
+}

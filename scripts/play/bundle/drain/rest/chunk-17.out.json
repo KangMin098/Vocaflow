@@ -1,0 +1,630 @@
+{
+ "items": [
+  {
+   "bookId": "78e1b240-246b-44f0-b461-3dce8708eac6",
+   "opening": {
+    "illustration": 0,
+    "word": "family"
+   },
+   "words": [
+    "family",
+    "animal",
+    "school",
+    "happy",
+    "visit"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아이스크림을 사 주는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "코끼리와 사자를 본 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      5,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "차를 타고 집으로 돌아가는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 코끼리와 사자를 찾아 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 본 동물 하나를 흉내 내 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "동물원에서 무엇을 봤나요?",
+    "answer_en": "I see the animal."
+   },
+   "taught": [
+    "animals",
+    "zoo",
+    "family",
+    "visit",
+    "elephants",
+    "lions",
+    "school",
+    "teacher"
+   ],
+   "names": [
+    "Alidu",
+    "Mary",
+    "Alima",
+    "Abu"
+   ]
+  },
+  {
+   "bookId": "7af5ad7b-d782-4ecd-b955-d29e8d4a437a",
+   "opening": {
+    "illustration": 0,
+    "word": "run"
+   },
+   "words": [
+    "run",
+    "paper",
+    "friend",
+    "tired",
+    "win"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "달팽이가 종이를 나눠 주는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "토끼가 지쳐서 졌다고 말하는 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "덤불 뒤에서 달팽이가 대답하는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "달팽이가 꾸민 일을 차례대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "달팽이가 어떻게 이겼는지 한 줄로 말해 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "토끼는 무엇을 할 수 있나요?",
+    "answer_en": "I can run."
+   },
+   "taught": [
+    "snail",
+    "race",
+    "hide",
+    "clever",
+    "crawl",
+    "pieces",
+    "bushes",
+    "win"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "81d6bbec-84f2-4495-ae80-e98247108071",
+   "opening": {
+    "illustration": 1,
+    "word": "money"
+   },
+   "words": [
+    "money",
+    "buy",
+    "sell",
+    "tree",
+    "happy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "막대로 파파야를 따는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "남자가 파파야를 사고 돈을 주는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "네마가 실을 사는 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "네마가 실을 사기까지 차례를 맞춰 보게 해 주세요."
+   },
+   "home_mission_ko": "집에서 사고 싶은 물건 하나를 말해 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "네마는 무엇을 봤나요?",
+    "answer_en": "I see a tree."
+   },
+   "taught": [
+    "money",
+    "buy",
+    "sell",
+    "market",
+    "tree",
+    "happy",
+    "skirt",
+    "delicious"
+   ],
+   "names": [
+    "Nema"
+   ]
+  },
+  {
+   "bookId": "87dd160c-4b51-45f1-ba6c-ee1c8243eb51",
+   "opening": {
+    "illustration": 0,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "dog",
+    "baby",
+    "mother",
+    "kitchen"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이가 나무에 걸렸다고 말하는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아기를 깨웠다는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "개가 숙제를 먹었다는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "일이 이어진 차례를 그림으로 맞춰 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 있었던 일을 이어서 한 줄로 말해 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "누가 잘못했다고 했나요?",
+    "answer_en": "I like the cat."
+   },
+   "taught": [
+    "baby",
+    "kitchen",
+    "mother",
+    "father",
+    "food",
+    "climb",
+    "fix",
+    "chicken"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+   "opening": {
+    "illustration": 6,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "red",
+    "blue",
+    "big",
+    "room"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이가 의자에 앉아 있는 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "인형이 밥을 먹는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "방이 제자리로 돌아오는 장면은 어느 그림일까요?",
+     "choices": [
+      8,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "뒤죽박죽 그림에서 이상한 물건을 찾아 보게 해 주세요."
+   },
+   "home_mission_ko": "방에서 색깔 있는 물건 하나를 찾아 말해 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "방에서 무엇을 봤나요?",
+    "answer_en": "I see a big cat."
+   },
+   "taught": [
+    "clock",
+    "cap",
+    "umbrella",
+    "chair",
+    "doll",
+    "fan",
+    "octopus",
+    "mirror"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "8e39e46a-c228-4a3e-ae32-beea952019a8",
+   "opening": {
+    "illustration": 0,
+    "word": "going"
+   },
+   "words": [
+    "gift",
+    "girl",
+    "song",
+    "love",
+    "picture"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "키 큰 건물을 보는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "과일과 채소를 보는 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "마사이 인형을 보는 장면은 어느 그림일까요?",
+     "choices": [
+      9,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "소녀들이 따라 말하는 부분을 함께 읽어 보게 해 주세요."
+   },
+   "home_mission_ko": "받고 싶은 선물을 그려 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "선물은 무엇이었나요?",
+    "answer_en": "I love the song."
+   },
+   "taught": [
+    "gift",
+    "town",
+    "box",
+    "bridge",
+    "dolls",
+    "party",
+    "clothes",
+    "picture"
+   ],
+   "names": [
+    "Kopano",
+    "Rea",
+    "Boi"
+   ]
+  },
+  {
+   "bookId": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+   "opening": {
+    "illustration": 0,
+    "word": "outside"
+   },
+   "words": [
+    "house",
+    "bed",
+    "water",
+    "behind",
+    "inside"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "새끼 고양이가 침대 아래에 있는 장면은 어느 그림일까요?",
+     "choices": [
+      7,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "새끼 고양이가 집 뒤에 있는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "새끼 고양이가 울타리 안에 있는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      1
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "새끼 고양이가 어디에 숨었는지 찾아 보게 해 주세요."
+   },
+   "home_mission_ko": "집 안에서 물건의 위치를 말해 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "새끼 고양이는 어디에 있나요?",
+    "answer_en": "She is in the house."
+   },
+   "taught": [
+    "kitten",
+    "inside",
+    "outside",
+    "behind",
+    "under",
+    "wardrobe",
+    "blanket",
+    "jar"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "97e546ff-c82b-4da0-8bce-675718f87812",
+   "opening": {
+    "illustration": 0,
+    "word": "bag"
+   },
+   "words": [
+    "doctor",
+    "red",
+    "little",
+    "small",
+    "help"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "병원에 앉아 기다리는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "의사가 원숭이에게 주사를 놓는 장면은 어느 그림일까요?",
+     "choices": [
+      7,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "빨간 막대사탕을 받는 장면은 어느 그림일까요?",
+     "choices": [
+      10,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "병원에서 있었던 일을 차례대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "무서웠지만 해낸 일 하나를 이야기해 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "보라가 가진 것은 무엇인가요?",
+    "answer_en": "I like the red bag."
+   },
+   "taught": [
+    "doctor",
+    "brave",
+    "healthy",
+    "needles",
+    "hurt",
+    "tomorrow",
+    "voice",
+    "shirt"
+   ],
+   "names": [
+    "Bora",
+    "Baba",
+    "Jojo",
+    "Baraka"
+   ]
+  },
+  {
+   "bookId": "98f28883-74ec-4356-8666-dc444f22f4ab",
+   "opening": {
+    "illustration": 0,
+    "word": "day"
+   },
+   "words": [
+    "river",
+    "water",
+    "hair",
+    "friend",
+    "happy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "토끼가 하마에게 소리치는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "토끼가 불을 찾아가는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "하마가 울며 물로 달려가는 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "사건이 일어난 차례대로 그림을 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "하마가 왜 물 가까이에 사는지 말해 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "강가에서 무엇을 봤나요?",
+    "answer_en": "I see the green river."
+   },
+   "taught": [
+    "fire",
+    "hippo",
+    "grass",
+    "burn",
+    "river",
+    "hair",
+    "cry",
+    "fear"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "9940464d-4438-4ed5-bb1e-23a3f586c95e",
+   "opening": {
+    "illustration": 1,
+    "word": "down"
+   },
+   "words": [
+    "eat",
+    "down",
+    "church",
+    "better",
+    "careful"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "로키가 지붕 위에 올라가 있는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "로키가 바나나 잎을 먹고 싶어 하는 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "로키가 미끄럼판을 내려오는 장면은 어느 그림일까요?",
+     "choices": [
+      7,
+      8
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "로키를 내려오게 한 생각들을 차례대로 놓아 보게 해 주세요."
+   },
+   "home_mission_ko": "무엇이든 내려오게 할 방법을 하나 생각해 보게 해 주세요.",
+   "talk_card": {
+    "question_ko": "로키는 무엇을 했나요?",
+    "answer_en": "I can get down."
+   },
+   "taught": [
+    "roof",
+    "rooster",
+    "jump",
+    "banana",
+    "coconut",
+    "boxes",
+    "carpenter",
+    "idea"
+   ],
+   "names": [
+    "Rocky",
+    "Ramesh",
+    "Rose",
+    "Appa",
+    "Amma",
+    "Jaya",
+    "Mani",
+    "Peter"
+   ]
+  }
+ ]
+}

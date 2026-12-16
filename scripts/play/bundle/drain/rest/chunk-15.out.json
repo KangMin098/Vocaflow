@@ -1,0 +1,656 @@
+{
+ "items": [
+  {
+   "bookId": "cb763542-a8dd-4233-9798-9220589cc919",
+   "opening": {
+    "illustration": 2,
+    "word": "shopping"
+   },
+   "words": [
+    "bag",
+    "tree",
+    "water",
+    "paper",
+    "walk"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "천 가방을 쓰는 장면은 어디일까요?",
+     "choices": [
+      8,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "이를 닦을 때 물을 잠그는 장면은 어디일까요?",
+     "choices": [
+      17,
+      12,
+      19
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "걸어서 가는 장면은 어디일까요?",
+     "choices": [
+      15,
+      16,
+      17
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "그림을 순서대로 놓으며 지구를 아끼는 행동을 차례로 말해 봐요."
+   },
+   "home_mission_ko": "오늘 집에서 불을 끄거나 물을 잠그는 일을 하나 해 봐요.",
+   "talk_card": {
+    "question_ko": "물을 아끼려면 어떻게 할까요?",
+    "answer_en": "I turn off the water."
+   },
+   "taught": [
+    "planet",
+    "bags",
+    "cloth",
+    "litter",
+    "lights",
+    "water",
+    "trees",
+    "plants"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "59e51357-18a5-49e1-a6e5-020a5819c2a5",
+   "opening": {
+    "illustration": 0,
+    "word": "baby"
+   },
+   "words": [
+    "baby",
+    "bed",
+    "school",
+    "night",
+    "mom",
+    "morning"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "학교에서 돌아왔을 때 인형이 없는 장면은 어디일까요?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "아침에 인형을 침대에 두는 장면은 어디일까요?",
+     "choices": [
+      3,
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 무슨 일이냐고 묻는 장면은 어디일까요?",
+     "choices": [
+      7,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "이야기를 따라 읽으며 인형이 어디 있는지 함께 찾아 봐요."
+   },
+   "home_mission_ko": "아끼는 인형이나 물건에 대해 아이와 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "아침에는 어디에 갈까요?",
+    "answer_en": "I go to school."
+   },
+   "taught": [
+    "baby",
+    "bed",
+    "school",
+    "morning",
+    "night",
+    "bath",
+    "asks",
+    "together"
+   ],
+   "names": [
+    "Fifi",
+    "Teddy"
+   ]
+  },
+  {
+   "bookId": "cdfd2b46-6ed5-4bbb-befc-017b99bee502",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "water",
+    "green",
+    "brown",
+    "red",
+    "pink"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "나무에 물을 주는 장면은 어디일까요?",
+     "choices": [
+      0,
+      1,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "첫 번째 소원으로 자전거가 나타난 장면은 어디일까요?",
+     "choices": [
+      4,
+      3,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "라디오가 나타난 장면은 어디일까요?",
+     "choices": [
+      5,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "세 가지 소원이 나온 차례대로 그림을 놓아 봐요."
+   },
+   "home_mission_ko": "가족을 위해 해 주고 싶은 일을 하나 떠올려 이야기해 봐요.",
+   "talk_card": {
+    "question_ko": "나무는 어떤 색이었나요?",
+    "answer_en": "I see a green tree."
+   },
+   "taught": [
+    "bicycle",
+    "tree",
+    "water",
+    "wish",
+    "wishes",
+    "radio",
+    "magic",
+    "share"
+   ],
+   "names": [
+    "Amara"
+   ]
+  },
+  {
+   "bookId": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+   "opening": {
+    "illustration": 0,
+    "word": "red"
+   },
+   "words": [
+    "red",
+    "little",
+    "rain",
+    "river",
+    "find",
+    "house"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "다람쥐를 처음 만나는 장면은 어디일까요?",
+     "choices": [
+      1,
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "개구리를 만나는 장면은 어디일까요?",
+     "choices": [
+      5,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "비가 그치고 우산을 되찾는 장면은 어디일까요?",
+     "choices": [
+      4,
+      5,
+      2
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 빨간 우산을 찾아 보며 이야기를 따라가요."
+   },
+   "home_mission_ko": "잃어버렸다 찾은 물건이 있는지 아이와 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "비가 오면 무엇이 필요할까요?",
+    "answer_en": "I see the rain."
+   },
+   "taught": [
+    "umbrella",
+    "rain",
+    "river",
+    "squirrel",
+    "grandmother",
+    "tears",
+    "sunny",
+    "find"
+   ],
+   "names": [
+    "Dolly",
+    "Squeaky",
+    "Freckle",
+    "Mighty"
+   ]
+  },
+  {
+   "bookId": "e09451b5-9d35-4b54-9481-694b2cac9951",
+   "opening": {
+    "illustration": 0,
+    "word": "ready"
+   },
+   "words": [
+    "earth",
+    "sun",
+    "star",
+    "ring",
+    "ice",
+    "planet"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "가장 뜨거운 행성이 나오는 장면은 어디일까요?",
+     "choices": [
+      7,
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "반짝이는 고리가 있는 행성 장면은 어디일까요?",
+     "choices": [
+      6,
+      4,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "초록색과 파란색 지구가 나오는 장면은 어디일까요?",
+     "choices": [
+      4,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "행성을 만난 차례대로 그림을 놓아 보며 이름을 말해 봐요."
+   },
+   "home_mission_ko": "밤하늘의 별이나 달을 아이와 함께 올려다보세요.",
+   "talk_card": {
+    "question_ko": "태양에서 먼 행성은 어떨까요?",
+    "answer_en": "I see the sun."
+   },
+   "taught": [
+    "planet",
+    "earth",
+    "sun",
+    "stars",
+    "rings",
+    "ice",
+    "gas",
+    "space"
+   ],
+   "names": [
+    "Leo"
+   ]
+  },
+  {
+   "bookId": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
+   "opening": {
+    "illustration": 0,
+    "word": "dinner"
+   },
+   "words": [
+    "catch",
+    "dinner",
+    "tree",
+    "wall",
+    "away",
+    "down"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "호박파이가 사라져 우는 장면은 어디일까요?",
+     "choices": [
+      10,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "나무 둘레를 돌며 쫓는 장면은 어디일까요?",
+     "choices": [
+      6,
+      8,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "도둑이 벽에 쾅 부딪히는 장면은 어디일까요?",
+     "choices": [
+      9,
+      11,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "반복되는 말을 함께 따라 읽으며 도둑이 어디로 도망가는지 짚어 봐요."
+   },
+   "home_mission_ko": "술래잡기를 하며 쫓고 쫓기는 놀이를 해 보세요.",
+   "talk_card": {
+    "question_ko": "도둑은 마지막에 어디에 부딪혔나요?",
+    "answer_en": "We catch it."
+   },
+   "taught": [
+    "catch",
+    "dinner",
+    "bridge",
+    "tree",
+    "wall",
+    "thief",
+    "officer",
+    "fast"
+   ],
+   "names": [
+    "Miss Sunflower",
+    "Zig",
+    "Zag"
+   ]
+  },
+  {
+   "bookId": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+   "opening": {
+    "illustration": 8,
+    "word": "sun"
+   },
+   "words": [
+    "baby",
+    "bear",
+    "sun",
+    "orange",
+    "house",
+    "dark"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "의자와 탁자를 쌓아 올리는 장면은 어디일까요?",
+     "choices": [
+      0,
+      6,
+      12
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "해가 사라져 깜깜해진 장면은 어디일까요?",
+     "choices": [
+      2,
+      11,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "곰 아저씨와 빵을 굽는 장면은 어디일까요?",
+     "choices": [
+      15,
+      13,
+      16
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "아기 기린이 해를 향해 올라간 차례대로 그림을 놓아 봐요."
+   },
+   "home_mission_ko": "해가 없으면 어떻게 될지 아이와 상상해 보세요.",
+   "talk_card": {
+    "question_ko": "해는 무엇과 닮았나요?",
+    "answer_en": "I see the sun."
+   },
+   "taught": [
+    "baby",
+    "giraffe",
+    "sun",
+    "oranges",
+    "chairs",
+    "dark",
+    "bread",
+    "umbrella"
+   ],
+   "names": [
+    "Baby Giraffe",
+    "Mr. Bear",
+    "Uncle Bear"
+   ]
+  },
+  {
+   "bookId": "5edb2f85-d159-4c82-8f39-ce2e61e00136",
+   "opening": {
+    "illustration": 1,
+    "word": "dance"
+   },
+   "words": [
+    "dance",
+    "shoe",
+    "school",
+    "home",
+    "gift",
+    "dream"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "춤 신발을 열어 보는 장면은 어디일까요?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "꿈속에서도 춤을 연습하는 장면은 어디일까요?",
+     "choices": [
+      8,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "콘서트 날 춤을 추는 장면은 어디일까요?",
+     "choices": [
+      9,
+      10,
+      8
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "주인공의 마음이 어떻게 달라지는지 쪽마다 짚으며 읽어 봐요."
+   },
+   "home_mission_ko": "아이가 좋아하는 노래에 맞춰 함께 춤을 춰 보세요.",
+   "talk_card": {
+    "question_ko": "학교에서 무엇을 하나요?",
+    "answer_en": "I dance at school."
+   },
+   "taught": [
+    "dance",
+    "gift",
+    "shoes",
+    "steps",
+    "dreams",
+    "surprise",
+    "forget",
+    "rest"
+   ],
+   "names": [
+    "Mihlali",
+    "Granny"
+   ]
+  },
+  {
+   "bookId": "ec01da46-45ac-4907-ab42-f4bbf4ae59c7",
+   "opening": {
+    "illustration": 0,
+    "word": "garden"
+   },
+   "words": [
+    "garden",
+    "bird",
+    "sing",
+    "eat",
+    "lunch",
+    "sad"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "점심을 먹자고 부르는 장면은 어디일까요?",
+     "choices": [
+      0,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "플라스틱 병으로 옥수수를 지키는 장면은 어디일까요?",
+     "choices": [
+      11,
+      9,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "옥수수가 두 개 사라진 것을 아는 장면은 어디일까요?",
+     "choices": [
+      7,
+      9
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "정원 그림에서 새와 옥수수를 찾아 세어 봐요."
+   },
+   "home_mission_ko": "집 안 물건을 하나에서 다섯까지 함께 세어 보세요.",
+   "talk_card": {
+    "question_ko": "점심은 어디에서 먹을까요?",
+    "answer_en": "I eat lunch in the garden."
+   },
+   "taught": [
+    "garden",
+    "birds",
+    "bottles",
+    "count",
+    "lunch",
+    "chase",
+    "safe",
+    "sad"
+   ],
+   "names": [
+    "Amo",
+    "Koko"
+   ]
+  },
+  {
+   "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
+   "opening": {
+    "illustration": 3,
+    "word": "school"
+   },
+   "words": [
+    "school",
+    "morning",
+    "class",
+    "job",
+    "new",
+    "want"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "학교에 가기 싫다고 말하는 장면은 어디일까요?",
+     "choices": [
+      5,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "오늘은 동물원 소풍날이라고 알려 주는 장면은 어디일까요?",
+     "choices": [
+      4,
+      0,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "로켓처럼 달려가는 장면은 어디일까요?",
+     "choices": [
+      2,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "싫다와 좋다가 반복되는 말을 번갈아 읽으며 마음이 바뀌는 곳을 찾아 봐요."
+   },
+   "home_mission_ko": "아침에 일어나서 하기 싫은 일 하나를 아이와 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "소풍날 아침에는 어디에 가고 싶을까요?",
+    "answer_en": "I want to go to school."
+   },
+   "taught": [
+    "morning",
+    "wake",
+    "brush",
+    "bath",
+    "breakfast",
+    "school",
+    "class",
+    "zoo"
+   ],
+   "names": []
+  }
+ ]
+}

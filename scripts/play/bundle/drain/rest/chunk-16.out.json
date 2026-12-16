@@ -1,0 +1,668 @@
+{
+ "items": [
+  {
+   "bookId": "ecf67ca5-42a2-4097-a154-627ef8640738",
+   "opening": {
+    "illustration": 2,
+    "word": "bed"
+   },
+   "words": [
+    "bed",
+    "dad",
+    "game",
+    "run",
+    "eat"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "침대 위에서 뛰며 빙글빙글 도는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      5,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아빠처럼 옷을 입고 사진을 찍는 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      3,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "숨바꼭질을 하는 장면은 어느 그림일까요?",
+     "choices": [
+      11,
+      10,
+      5
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 집 안 놀이가 담긴 장면을 하나씩 찾아봐요."
+   },
+   "home_mission_ko": "오늘 집 안에서 아이가 하고 싶은 놀이를 하나 같이 해 보세요.",
+   "talk_card": {
+    "question_ko": "오늘 집 안에서 무엇을 하고 싶은지 물어보세요.",
+    "answer_en": "We run and eat."
+   },
+   "taught": [
+    "inside",
+    "bed",
+    "dress",
+    "hide",
+    "jump",
+    "tickle",
+    "whisper",
+    "busy"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "6c2bc602-31d9-4cf3-b45d-7895dabd2ba8",
+   "opening": {
+    "illustration": 1,
+    "word": "big"
+   },
+   "words": [
+    "big",
+    "village",
+    "tree",
+    "food",
+    "sun"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아침 일찍 집을 나서 농장으로 가는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      0,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "나무 그늘에서 쉬며 밥을 먹는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      5,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "수확한 작물을 시장에 파는 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      4,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "알리코의 하루가 어떤 차례로 흘러가는지 그림을 순서대로 놓아봐요."
+   },
+   "home_mission_ko": "아이와 하루 일과를 아침, 낮, 저녁 순서로 말해 보세요.",
+   "talk_card": {
+    "question_ko": "농장에서 무엇이 보이는지 물어보세요.",
+    "answer_en": "I see a big tree."
+   },
+   "taught": [
+    "farmer",
+    "farm",
+    "village",
+    "crops",
+    "grow",
+    "market",
+    "sells",
+    "rest"
+   ],
+   "names": [
+    "Aliko",
+    "Mempasem"
+   ]
+  },
+  {
+   "bookId": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+   "opening": {
+    "illustration": 0,
+    "word": "man"
+   },
+   "words": [
+    "man",
+    "big",
+    "dog",
+    "fish",
+    "tree",
+    "baby"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "개가 나무에 올라간 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      1,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물고기가 물 밖으로 뛰어오른 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      5,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "사람들이 귀를 막은 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      10,
+      8
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "하츄 소리가 나올 때마다 같이 큰 소리로 따라 해 봐요."
+   },
+   "home_mission_ko": "아이와 재채기 소리를 흉내 내며 누가 더 크게 하나 놀아 보세요.",
+   "talk_card": {
+    "question_ko": "누가 재채기에 놀랐는지 물어보세요.",
+    "answer_en": "I see a big dog."
+   },
+   "taught": [
+    "sneeze",
+    "sound",
+    "baby",
+    "boy",
+    "crow",
+    "coconut",
+    "earthworm",
+    "giant"
+   ],
+   "names": [
+    "Hatchuram",
+    "Ram",
+    "Malli",
+    "Jaggu",
+    "Shiva",
+    "Appan",
+    "Kaka",
+    "Nutty",
+    "Dorai",
+    "Wriggly",
+    "Musuka",
+    "Pihu",
+    "Matsya",
+    "Balwan",
+    "Kutti",
+    "Chakraa",
+    "Surya"
+   ]
+  },
+  {
+   "bookId": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "tree",
+    "eat",
+    "fish",
+    "bird",
+    "plane",
+    "food"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "비행기처럼 하늘 높이 나는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      4,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물고기를 발견하고 내려가 집어 올리는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      6,
+      9
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "친구들을 불러 함께 잔치를 하는 장면은 어느 그림일까요?",
+     "choices": [
+      8,
+      2,
+      7
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 까마귀가 먹는 것과 사는 곳을 찾아봐요."
+   },
+   "home_mission_ko": "아이와 동물이 내는 소리를 하나씩 흉내 내 보세요.",
+   "talk_card": {
+    "question_ko": "까마귀가 무엇을 좋아하는지 물어보세요.",
+    "answer_en": "I like to eat fish."
+   },
+   "taught": [
+    "nest",
+    "fox",
+    "fly",
+    "fruit",
+    "mango",
+    "sky",
+    "crow",
+    "feast"
+   ],
+   "names": [
+    "Fox"
+   ]
+  },
+  {
+   "bookId": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+   "opening": {
+    "illustration": 0,
+    "word": "read"
+   },
+   "words": [
+    "read",
+    "book",
+    "dad",
+    "food",
+    "little",
+    "store"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "꼬마 개미가 하루 종일 책을 읽는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      5,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "개미들이 줄지어 행진하는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      8,
+      12
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마 아빠에게 안기는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      12,
+      14
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "개미가 책에서 읽은 생각이 어떻게 이어지는지 순서대로 놓아봐요."
+   },
+   "home_mission_ko": "아이가 좋아하는 책을 한 쪽만 같이 읽어 보세요.",
+   "talk_card": {
+    "question_ko": "개미가 무엇을 좋아하는지 물어보세요.",
+    "answer_en": "I like to read a book."
+   },
+   "taught": [
+    "ants",
+    "collect",
+    "read",
+    "queen",
+    "store",
+    "march",
+    "underground",
+    "hugs"
+   ],
+   "names": [
+    "Ant"
+   ]
+  },
+  {
+   "bookId": "70744de7-e574-4399-b392-e3668bdeb9f5",
+   "opening": {
+    "illustration": 0,
+    "word": "room"
+   },
+   "words": [
+    "room",
+    "school",
+    "bed",
+    "water",
+    "house",
+    "window"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "학교에서 선생님이 칠판이 주름졌다고 말하는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      2,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "코끼리 등에 올라타고 거리를 가는 장면은 어느 그림일까요?",
+     "choices": [
+      8,
+      5,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "호수에서 코를 미끄럼틀처럼 타는 장면은 어느 그림일까요?",
+     "choices": [
+      7,
+      9,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "린디와 코끼리의 하루를 아침부터 밤까지 순서대로 놓아봐요."
+   },
+   "home_mission_ko": "아이와 오늘 가장 즐거웠던 순간을 하나 이야기해 보세요.",
+   "talk_card": {
+    "question_ko": "코끼리와 어디에서 놀았는지 물어보세요.",
+    "answer_en": "I see the water."
+   },
+   "taught": [
+    "elephants",
+    "breakfast",
+    "school",
+    "teacher",
+    "lonely",
+    "lake",
+    "slide",
+    "window"
+   ],
+   "names": [
+    "Lindi",
+    "Green"
+   ]
+  },
+  {
+   "bookId": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+   "opening": {
+    "illustration": 7,
+    "word": "cat"
+   },
+   "words": [
+    "see",
+    "hear",
+    "bird",
+    "cat",
+    "sing",
+    "many"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "노래하는 소리를 잘 들을 수 있는지 묻는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      4,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "날아가는 새들을 잘 볼 수 있는지 묻는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      4,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "호랑이처럼 보였지만 고양이였던 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      7,
+      5
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 멀리 있는 것과 가까이 있는 것을 찾아 비교해 봐요."
+   },
+   "home_mission_ko": "창밖에서 보이는 것을 하나 골라 아이와 서로 맞혀 보세요.",
+   "talk_card": {
+    "question_ko": "고양이가 보이는지 물어보세요.",
+    "answer_en": "I can see the cat."
+   },
+   "taught": [
+    "clearly",
+    "hear",
+    "voice",
+    "sing",
+    "island",
+    "birds",
+    "butterflies",
+    "loud"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+   "opening": {
+    "illustration": 9,
+    "word": "making"
+   },
+   "words": [
+    "making",
+    "coming",
+    "think",
+    "what",
+    "where",
+    "having"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "신선한 우유를 나르는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      6,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "고운 쌀을 파는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      6,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마가 키어를 만드는 장면은 어느 그림일까요?",
+     "choices": [
+      10,
+      7,
+      9
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 냄새가 날 것 같은 것을 하나씩 찾아봐요."
+   },
+   "home_mission_ko": "집에서 나는 냄새를 하나 맡고 무엇인지 아이와 맞혀 보세요.",
+   "talk_card": {
+    "question_ko": "무슨 냄새인지 아이에게 물어보세요.",
+    "answer_en": "I think it is that."
+   },
+   "taught": [
+    "smell",
+    "fresh",
+    "milk",
+    "fine",
+    "rice",
+    "slurp",
+    "think",
+    "what"
+   ],
+   "names": [
+    "Hari Kaka",
+    "Dida",
+    "Suku Da",
+    "Abu Jetha"
+   ]
+  },
+  {
+   "bookId": "fc83a0f0-33db-482c-ae76-5f8da9beb2dd",
+   "opening": {
+    "illustration": 1,
+    "word": "bird"
+   },
+   "words": [
+    "bird",
+    "tree",
+    "egg",
+    "rain",
+    "sun",
+    "food"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "뿔이 비에 젖고 먼지가 앉은 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "새가 떨어뜨린 씨앗이 뿔에 붙은 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      1,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "새가 뿔 위 나무에 둥지를 튼 장면은 어느 그림일까요?",
+     "choices": [
+      8,
+      9,
+      6
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "씨앗이 작은 싹을 거쳐 나무가 되는 차례를 놓아봐요."
+   },
+   "home_mission_ko": "아이와 씨앗이 자라서 나무가 되는 과정을 말로 이어 보세요.",
+   "talk_card": {
+    "question_ko": "바바가 머리 위에 무엇이 있는지 물어보세요.",
+    "answer_en": "I see a bird in the tree."
+   },
+   "taught": [
+    "horns",
+    "seed",
+    "plant",
+    "leaves",
+    "shade",
+    "umbrella",
+    "nest",
+    "eggs"
+   ],
+   "names": [
+    "Bhabho"
+   ]
+  },
+  {
+   "bookId": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+   "opening": {
+    "illustration": 4,
+    "word": "cow"
+   },
+   "words": [
+    "cow",
+    "draw",
+    "say",
+    "walk"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "손자가 할아버지의 소를 그리는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      5,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "할아버지가 시청으로 걸어가는 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      0,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "할아버지의 물건과 그 그림이 짝으로 나오는 것을 따라 말해 봐요."
+   },
+   "home_mission_ko": "아이가 좋아하는 물건을 하나 골라 같이 그려 보세요.",
+   "talk_card": {
+    "question_ko": "소가 보이는지 물어보세요.",
+    "answer_en": "I see the cow."
+   },
+   "taught": [
+    "draw",
+    "draws",
+    "grandpa",
+    "hall",
+    "town",
+    "walks",
+    "says"
+   ],
+   "names": [
+    "Ngee",
+    "Grandpa"
+   ]
+  }
+ ]
+}
