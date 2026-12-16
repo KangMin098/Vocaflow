@@ -35,7 +35,7 @@ describe('pilot automatic AI review path', () => {
     /^ready\.voice\./.test(r) || /^ready\.variant\.(parentKo|pip)$/.test(r) || /^english_outside_island:/.test(r)
   for (const p of drafts) it(`${p.title}: only human/voice steps remain`, () => {
     let g: PlayGuidePack = { ...p.elements!.guide!, producer: 'curator-1' }
-    const c = confirmPageNotes(g, { actor: AI, at: '2026-12-15T00:00:00Z', kind: 'ai_review' })
+    const c = confirmPageNotes(g, { actor: AI, at: '2026-12-15T00:00:00Z', kind: 'ai_review', model: 'claude-opus-5-5', notesSha: 'a'.repeat(64) })
     if ('error' in c) throw new Error(c.error)
     g = c.guide
     expect(g.page_notes?.confirmed_kind).toBe('ai_review')

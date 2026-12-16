@@ -9,6 +9,7 @@ import { bundleSha256 } from './book-bundle-hash'
 import { checkBookBundle, type BundleCheck, type PlayBookBundleElements } from './book-bundle'
 import { englishTokens, gatedStoryWords, storyWordLookups } from './guide-words'
 import { guidePublishGate, guideTexts, type GateResult, type GuideReview, type PlayGuidePack } from './guide-pack'
+import { pageNotesSha } from './dev-release'
 import { appendGuideReview, confirmPageNotes, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes, type GuideReviewInput } from './guide-review'
 import { PLAY_SHELF_LEVELS, PLAY_SHELF_TOPICS, measureBookFit, rankShelfCandidates, type BookFit, type ShelfCandidate, type ShelfCatalogRow } from './book-shelf'
 
@@ -329,7 +330,7 @@ export async function confirmPlayGuideNotes(actor: string, id: string, bundleRev
   if (row.status !== 'draft' && row.status !== 'in_review') throw new Error('초안·검수 대기 꾸러미만 쪽 주석을 확정합니다')
   const g = row.elements.guide
   if (!g) throw new Error('이끎 꾸러미가 없습니다')
-  const out = confirmPageNotes(g, { actor, at: new Date().toISOString() })
+  const out = g.page_notes ? confirmPageNotes(g, { actor, at: new Date().toISOString(), notesSha: pageNotesSha(g.page_notes) }) : { error: '쪽 주석이 비어 있습니다 — 점을 찍고 저장하세요' }
   if ('error' in out) throw new Error(out.error)
   const elements = withGuide(row.elements, out.guide)
   const { data, error } = await client.rpc('play_book_bundle_save', { p_actor: actor, p_book: row.book_id, p_edition: null, p_expected_revision: row.revision, p_elements: elements, p_hash: bundleSha256(elements), p_submit: row.status === 'in_review' })

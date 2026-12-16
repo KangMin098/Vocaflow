@@ -137,10 +137,10 @@ export function appendGuideReview(
 
 // ── 쪽 주석 확정(설계서 §2.2 · C5) — 확정자·시각은 서버만 적는다 ─────────────────────────
 
-/** confirmed_by·confirmed_at 을 뺀 쪽 주석(클라이언트 값은 믿지 않는다). */
+/** 확정 기록(confirmed_*·confirmations)을 뺀 쪽 주석(클라이언트 값은 믿지 않는다). */
 export function stripNotesConfirmation(n: PageNotes): PageNotes {
-  const { confirmed_by: _b, confirmed_at: _a, confirmed_kind: _k, confirmed_model: _m, confirmed_sha: _s, ...rest } = n
-  void _b; void _a; void _k; void _m; void _s
+  const { confirmed_by: _b, confirmed_at: _a, confirmed_kind: _k, confirmed_model: _m, confirmed_sha: _s, confirmations: _c, ...rest } = n
+  void _b; void _a; void _k; void _m; void _s; void _c
   return rest
 }
 
@@ -157,15 +157,31 @@ export function pageNotesKey(n: PageNotes | undefined): string {
 export function carryNotesConfirmation(stored: PageNotes | undefined, incoming: PageNotes | undefined): PageNotes | undefined {
   if (!incoming) return undefined
   const clean = stripNotesConfirmation(incoming)
+  // 추가 확인(confirmations)은 서버가 적은 저장값만 잇는다 — 각 판정은 notes_sha 에 묶여 내용이 바뀌면 저절로 낡는다(기록은 남긴다).
+  const withExtra: PageNotes = stored?.confirmations?.length ? { ...clean, confirmations: stored.confirmations } : clean
   if (stored?.confirmed_by && stored.confirmed_at && pageNotesKey(stored) === pageNotesKey(clean)) {
-    return { ...clean, confirmed_by: stored.confirmed_by, confirmed_at: stored.confirmed_at }
+    // 확정의 종류·모델·해시까지 함께 잇는다 — kind 를 빠뜨리면 AI 확정이 사람 확정으로 읽힌다.
+    return {
+      ...withExtra,
+      confirmed_by: stored.confirmed_by,
+      confirmed_at: stored.confirmed_at,
+      ...(stored.confirmed_kind ? { confirmed_kind: stored.confirmed_kind } : {}),
+      ...(stored.confirmed_model ? { confirmed_model: stored.confirmed_model } : {}),
+      ...(stored.confirmed_sha ? { confirmed_sha: stored.confirmed_sha } : {}),
+    }
   }
-  return clean
+  return withExtra
 }
 
-/** 쪽 주석을 확정한다 — actor 는 서버가 인증한 관리자 id, at 은 서버 시각. 확정할 수 없으면 사유. */
-export function confirmPageNotes(g: PlayGuidePack, ctx: { actor: string; at: string; kind?: 'human' | 'ai_review' }): { guide: PlayGuidePack } | { error: string } {
+/**
+ * 쪽 주석을 확정한다 — actor 는 서버가 인증한 관리자 id, at 은 서버 시각. 확정할 수 없으면 사유.
+ * notesSha = 서버가 계산한 현재 주석 해시(dev-release pageNotesSha — node:crypto 라 이 파일에서 부르지 않는다).
+ * AI 확정은 모델·해시가 있어야 한다(개발 발행이 모델 계열·낡음을 본다).
+ */
+export function confirmPageNotes(g: PlayGuidePack, ctx: { actor: string; at: string; notesSha: string; kind?: 'human' | 'ai_review'; model?: string }): { guide: PlayGuidePack } | { error: string } {
   if (!ctx.actor) return { error: '확정할 계정이 없습니다' }
+  if (!/^[0-9a-f]{64}$/.test(ctx.notesSha ?? '')) return { error: '쪽 주석 해시가 없습니다' }
+  if (ctx.kind === 'ai_review' && !ctx.model?.trim()) return { error: 'AI 확정은 모델 기록이 필요합니다' }
   const loop = g.loop
   if (!loop) return { error: '고리가 없습니다 — 고리를 먼저 저장하세요' }
   if (!LOOP_RULES[loop.kind]?.needsNotes) return { error: '이 고리 유형은 쪽 주석이 필요 없습니다' }
@@ -173,7 +189,9 @@ export function confirmPageNotes(g: PlayGuidePack, ctx: { actor: string; at: str
   if (!n || n.items.length === 0) return { error: '쪽 주석이 비어 있습니다 — 점을 찍고 저장하세요' }
   if (n.page !== loop.evidence_page) return { error: '쪽 주석의 쪽이 고리의 근거 쪽과 다릅니다' }
   if (!n.items.every((i) => i.label.trim() && Number.isFinite(i.x) && Number.isFinite(i.y) && i.x >= 0 && i.x <= 100 && i.y >= 0 && i.y <= 100)) return { error: '이름 없는 점이나 그림 밖 점이 있습니다' }
-  return { guide: { ...g, page_notes: { ...stripNotesConfirmation(n), confirmed_by: ctx.actor, confirmed_at: ctx.at, ...(ctx.kind === 'ai_review' ? { confirmed_kind: 'ai_review' as const } : {}) } } }
+  const keep = n.confirmations?.length ? { confirmations: n.confirmations } : {}
+  const kind = ctx.kind === 'ai_review' ? { confirmed_kind: 'ai_review' as const, confirmed_model: ctx.model!.trim() } : {}
+  return { guide: { ...g, page_notes: { ...stripNotesConfirmation(n), ...keep, confirmed_by: ctx.actor, confirmed_at: ctx.at, ...kind, confirmed_sha: ctx.notesSha } } }
 }
 
 /** 화면·검수에 쓰는 꾸러미 문장(유사도 검사 대상). */

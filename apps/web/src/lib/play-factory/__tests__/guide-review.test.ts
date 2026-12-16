@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-factory/__tests__/guide-review.test.ts
 import { describe, expect, it } from 'vitest'
-import type { PageNotes, PlayGuidePack } from '../guide-pack'
+import { guidePublishGate, type PageNotes, type PlayGuidePack } from '../guide-pack'
+import { pageNotesSha } from '../dev-release'
 import { SAFETY_CHECKS, SIMILARITY_THRESHOLD, appendGuideReview, carryNotesConfirmation, confirmPageNotes, pageNotesKey, stripNotesConfirmation, guideContentKey, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes } from '../guide-review'
 
 const base: PlayGuidePack = { version: 1, grade: 'B', island: 2, learnKo: '이 책으로 비를 만나요' }
@@ -106,17 +107,39 @@ describe('쪽 주석 확정(C5)', () => {
 
   it('서버가 확정자·시각을 적는다(보낸 confirmed_* 는 덮어씀)', () => {
     const forged = { ...loopG, page_notes: { ...notes, confirmed_by: 'forged', confirmed_at: 'x' } }
-    const out = confirmPageNotes(forged, { actor: 'admin-1', at: '2026-12-15T00:00:00Z' })
-    expect('guide' in out && out.guide.page_notes).toMatchObject({ confirmed_by: 'admin-1', confirmed_at: '2026-12-15T00:00:00Z', count: 2 })
+    const out = confirmPageNotes(forged, { actor: 'admin-1', at: '2026-12-15T00:00:00Z', notesSha: pageNotesSha(notes) })
+    expect('guide' in out && out.guide.page_notes).toMatchObject({ confirmed_by: 'admin-1', confirmed_at: '2026-12-15T00:00:00Z', count: 2, confirmed_sha: pageNotesSha(notes) })
+  })
+  it('AI 확정은 모델·해시를 적고, 모델·해시가 없으면 거부', () => {
+    const sha = pageNotesSha(notes)
+    const out = confirmPageNotes(loopG, { actor: 'ai:claude', at: 't', notesSha: sha, kind: 'ai_review', model: 'claude-opus-5-5' })
+    expect('guide' in out && out.guide.page_notes).toMatchObject({ confirmed_kind: 'ai_review', confirmed_model: 'claude-opus-5-5', confirmed_sha: sha })
+    expect(confirmPageNotes(loopG, { actor: 'ai:claude', at: 't', notesSha: sha, kind: 'ai_review' })).toHaveProperty('error')
+    expect(confirmPageNotes(loopG, { actor: 'admin-1', at: 't', notesSha: '' })).toHaveProperty('error')
   })
   it('고리 없음·주석 없음·쪽 불일치·좌표 밖·까닭 유형은 거부', () => {
-    const at = { actor: 'a', at: 't' }
+    const at = { actor: 'a', at: 't', notesSha: pageNotesSha(notes) }
     expect(confirmPageNotes({ ...loopG, loop: undefined }, at)).toHaveProperty('error')
     expect(confirmPageNotes({ ...loopG, page_notes: { page: 3, items: [] } }, at)).toHaveProperty('error')
     expect(confirmPageNotes({ ...loopG, page_notes: { ...notes, page: 4 } }, at)).toHaveProperty('error')
     expect(confirmPageNotes({ ...loopG, page_notes: { ...notes, items: [{ label: 'cat', x: 150, y: 50 }] } }, at)).toHaveProperty('error')
     expect(confirmPageNotes({ ...loopG, loop: { ...loopG.loop!, kind: 'why', check: { method: 'rechoose', answer: 2 } } }, at)).toHaveProperty('error')
-    expect(confirmPageNotes(loopG, { actor: '', at: 't' })).toHaveProperty('error')
+    expect(confirmPageNotes(loopG, { actor: '', at: 't', notesSha: pageNotesSha(notes) })).toHaveProperty('error')
+  })
+  it('저장 때 AI 확정의 kind·model·sha 를 함께 잇고, 운영 관문은 사람 확정으로 세지 않는다', () => {
+    const sha = pageNotesSha(notes)
+    const conf = [{ actor: 'ai:codex', kind: 'ai_review' as const, ai_model: 'gpt-5-codex', at: 't2', verdict: 'confirmed' as const, notes_sha: sha }]
+    const stored = { ...loopG, page_notes: { ...notes, confirmed_by: 'ai:claude', confirmed_at: 't1', confirmed_kind: 'ai_review' as const, confirmed_model: 'claude-opus-5-5', confirmed_sha: sha, confirmations: conf } }
+    const forged = [{ ...conf[0], actor: 'forged' }]
+    const kept = mergeGuideOnSave(stored, { ...loopG, page_notes: { ...notes, confirmed_kind: 'human', confirmations: forged } }, 'p2', 5)!
+    expect(kept.page_notes).toMatchObject({ confirmed_by: 'ai:claude', confirmed_kind: 'ai_review', confirmed_model: 'claude-opus-5-5', confirmed_sha: sha })
+    expect(kept.page_notes?.confirmations).toEqual(conf) // 클라이언트가 보낸 확인은 버린다
+    const gate = guidePublishGate({ guide: kept, revision: 1, rightsOk: true, usageOk: true, wordsOk: true })
+    expect(gate.reasons).toContain('ready.page_notes.ai_confirmed_only')
+    // 주석을 고치면 첫 확정은 풀리고 확인 기록은 남되(낡은 해시) 클라이언트 것은 여전히 버린다.
+    const edited = mergeGuideOnSave(stored, { ...loopG, page_notes: { ...notes, count: 3, confirmations: forged } }, 'p2', 6)!
+    expect(edited.page_notes?.confirmed_kind).toBeUndefined()
+    expect(edited.page_notes?.confirmations).toEqual(conf)
   })
   it('저장 때 클라이언트 confirmed_* 는 버리고, 같은 주석이면 저장된 확정을 잇는다', () => {
     const stored = { ...loopG, producer: 'p1', contentRevision: 2, page_notes: { ...notes, confirmed_by: 'admin-1', confirmed_at: 't1' } }
