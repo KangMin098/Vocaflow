@@ -42,7 +42,7 @@ async function exportBatch() {
   // --slate <json>: 500권 선정표(book_id·stage·type·stem·stem_loop) — 표에 든 ready/published 책 전부(원천·적재일 무관).
   const slateFile = arg('slate')
   const slate = slateFile ? new Map(JSON.parse(fs.readFileSync(path.resolve(slateFile), 'utf8')).filter((x) => x.book_id && ['ready', 'published'].includes(x.book_status)).map((x) => [x.book_id, x])) : null
-  const COLS = 'id,title,source,license,age_band,curation_metadata,illustrations'
+  const COLS = 'id,title,source,license,age_band,curation_metadata,illustrations,word_count'
   let books = []
   if (slate) {
     const ids = [...slate.keys()]
@@ -81,7 +81,8 @@ async function exportBatch() {
     const cm = c?.curation_meta ?? {}
     const swRaw = b.curation_metadata?.storyweaver?.level ?? cm.storyweaver?.level ?? null
     const swLevel = swRaw == null || swRaw === '' ? null : Number(swRaw)
-    const stage = openSeaStage({ source: b.source, swLevel: Number.isFinite(swLevel) ? swLevel : null, sourceLevel: cm.reading_level })
+    // 글 없는 그림책(본문 0단어) = 0단계. 그 밖은 SW level → 원천 수준 → 저장된 open_sea_stage → 낱말 수 대체.
+    const stage = b.word_count === 0 ? 0 : openSeaStage({ source: b.source, swLevel: Number.isFinite(swLevel) ? swLevel : null, sourceLevel: cm.reading_level, storedStage: cm.open_sea_stage, wordCount: b.word_count ?? c?.word_count })
     return { b, c, cm, pages, stage }
   })
   const nw = ladderNewWords(rows.map((r) => ({ id: r.b.id, group: r.stage, texts: r.pages })), kidCore)

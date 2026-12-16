@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "03b46439-cbee-4386-805c-9493300e6719",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "가족을 찾는 아기 악어 이야기, 걸림 없음"
+ },
+ {
+  "id": "05865f46-5005-4b9f-bac0-d21c9779fcc7",
+  "verdict": "hold",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "글 없는 그림책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "059ebcf9-758d-4dc5-99dc-debb44774d56",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "동물마다 잠자는 방식을 비교하는 반복 질문 구조"
+ },
+ {
+  "id": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "홍학이 분홍인 이유(먹이 색소)와 서식·생태 설명"
+ },
+ {
+  "id": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "남매가 집 청소를 하는 일상 이야기"
+ },
+ {
+  "id": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "벌 날갯짓 소리와 꽃가루 옮기기 원인 설명"
+ },
+ {
+  "id": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "벌 날갯짓 소리와 꽃가루 옮기기 원인 설명(gdl판)"
+ },
+ {
+  "id": "0cf29784-ccba-4392-a6f9-a713e44da64c",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "책 읽을 곳을 찾는 수수와 동물들, 유머"
+ },
+ {
+  "id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "바람에 날아간 모자와 달의 이야기"
+ },
+ {
+  "id": "0d664487-90c8-4b56-83f9-fc0b13255547",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "서로 돕는 왜가리와 소년 이야기"
+ },
+ {
+  "id": "0dbd25b2-1b28-4f7a-8149-7ee655de1a30",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "시력 문제를 가진 아이와 안경 이야기, 따뜻함"
+ },
+ {
+  "id": "0ef16b81-746b-4b52-b9e8-34fee9114538",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "무대 두려움을 이겨내는 전통춤 소년 이야기"
+ },
+ {
+  "id": "0f22bcdf-f5b4-46c7-95de-9cf76d9ce52b",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "휠체어를 쓰는 소녀의 자립적 일상"
+ },
+ {
+  "id": "12167955-503d-45ca-a5b3-3293b16369b9",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "장애 아동이 꿈을 이야기하는 내용, 아이에게 적합"
+ },
+ {
+  "id": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "숫자를 좋아하는 소년 이야기, 탐구보다 인물 묘사 중심"
+ },
+ {
+  "id": "1405cec3-121e-4249-928e-24eda19ef1fe",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "무대공포를 극복하는 소녀 이야기"
+ },
+ {
+  "id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+  "verdict": "kids",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "기침 예절·손 씻기 등 위생 습관 이야기"
+ },
+ {
+  "id": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "화석과 고대 생물이 보존된 이유 설명"
+ },
+ {
+  "id": "1a291673-8770-4f1b-9447-f68c167d83fd",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "이야기",
+  "reasons": "하늘이 푸른 이유를 상상하는 남매 시, 과학적 사실은 아님"
+ },
+ {
+  "id": "1ce1b505-7d8e-47e7-a05a-802a4ff154a3",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "수영 못하는 소년과 물고기 우정 이야기"
+ },
+ {
+  "id": "1cf94b85-9db1-4e5d-8a81-270657698e5b",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "펭귄 종을 비교하며 남극 환경과 생존 설명"
+ },
+ {
+  "id": "1e608cea-13ac-4a16-ad77-a5b918f9dd91",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "이웃과 놀고 싶은 개의 이야기"
+ },
+ {
+  "id": "1effbe88-337f-4151-ac5c-614c31ad0968",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "마을 이장 여성의 실제 이야기, 걸림 없음"
+ },
+ {
+  "id": "211f2b73-3f44-48c0-b5ac-d9430319e362",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "과자 단지를 꺼내려는 아이들의 유머 이야기"
+ },
+ {
+  "id": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "미얀마 여왕의 역사 인물 이야기, 전투 언급 가벼움"
+ },
+ {
+  "id": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "이야기",
+  "reasons": "해가 밤에 어디 가는지 상상하는 시, 과학적 사실 아님"
+ },
+ {
+  "id": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "목욕 시간 상상 놀이"
+ },
+ {
+  "id": "294f4ba2-305b-46ae-9965-7421250583a3",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "피부색이 다른 가족 속 정체성 이야기"
+ },
+ {
+  "id": "2b4b8bc9-c7a1-499f-a2e3-23561f118e5a",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "고향을 찾아가는 소녀 여행 이야기"
+ },
+ {
+  "id": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "동물 친구들의 할아버지 자랑 유머"
+ },
+ {
+  "id": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "암탉이 꼬꼬댁 소리를 갖게 된 유래담"
+ },
+ {
+  "id": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+  "verdict": "hold",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "2e33da2d-0eda-48f5-a269-78acaf9ccf1e",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "자만하는 꿀벌의 교훈 이야기"
+ },
+ {
+  "id": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "편식하는 아이와 팬케이크 이야기"
+ },
+ {
+  "id": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "이야기 중 계속 질문하는 아이의 일상"
+ },
+ {
+  "id": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "나무와 석류 등 식물 특징 설명"
+ },
+ {
+  "id": "38155502-537b-4a7f-89fa-56e63a849363",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "새 둥지로 곤란한 대자연 이야기"
+ },
+ {
+  "id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+  "verdict": "kids",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "교통수단 이름과 이해 질문"
+ },
+ {
+  "id": "398d3c9a-3ee8-4d0d-85af-5735b761512e",
+  "verdict": "hold",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+  "verdict": "hold",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "과학·자연",
+  "reasons": "글 없는 자연 알파벳 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "늙은 개와 할아버지의 하루"
+ },
+ {
+  "id": "3bdb1eb4-4b4d-4bb1-9bc9-e20804970e7e",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "채소·허브의 쓰임을 비교 소개, 건강 효능 서술은 전통 지식 수준"
+ },
+ {
+  "id": "3cb06b50-ca61-47ae-9b84-f3f7a4a1ac8e",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "네팔 여러 민족의 다양성을 소개하는 이야기"
+ },
+ {
+  "id": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+  "verdict": "kids",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "길 건너기 등 교통 안전 수칙"
+ },
+ {
+  "id": "469c59e5-a452-4d51-ae6f-398794bade2b",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "거북 친구와 토끼의 우정 이야기"
+ },
+ {
+  "id": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "속임수 여우가 교훈을 얻는 우화, 가벼운 장난"
+ },
+ {
+  "id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+  "verdict": "hold",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "4a565cd9-9418-45c9-a483-d295bba3213d",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "하마 털이 없는 유래담, 불 소재 가벼움"
+ },
+ {
+  "id": "4b63c1a6-1e6a-438a-a2e7-0bcd64f3209d",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "우주정거장에서 둥둥 뜨는 생활을 담은 시"
+ },
+ {
+  "id": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "네팔 여러 민족의 다양성을 소개하는 이야기(lets_read판)"
+ },
+ {
+  "id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "생활",
+  "reasons": "벼농사 도구와 쓰임을 짝지어 설명"
+ },
+ {
+  "id": "50d06c38-8a96-44c3-9199-f9a828f0e548",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "죽은 영양이 다른 생명을 살리는 순환 이야기, 죽음 서술 온건"
+ },
+ {
+  "id": "50e1932d-f34a-4347-a90e-1e455b791e43",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "이야기",
+  "reasons": "해가 밤에 어디 가는지 상상하는 시, 과학적 사실 아님(gdl판)"
+ },
+ {
+  "id": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "미얀마 여성 언론인 실제 전기, 정치 탄압 언급 온건"
+ },
+ {
+  "id": "54a620df-93ad-4c2b-98cf-d27e5c389407",
+  "verdict": "kids",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "손 씻기·마스크 등 위생 수칙"
+ },
+ {
+  "id": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "과학·자연",
+  "reasons": "나무의 뿌리·줄기·가지·잎 부위를 차례로 관찰"
+ },
+ {
+  "id": "582d036f-0dcf-4823-a569-aad0235345fa",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "이야기",
+  "reasons": "꽃과 물로 벌을 다시 부르는 정원 이야기"
+ },
+ {
+  "id": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "옷감 섬유와 직조 차이를 알아보는 남매 이야기"
+ },
+ {
+  "id": "5a009eb2-ce38-42fc-bb87-98d8e8c00a53",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "춤추고 싶은 하마 이야기"
+ },
+ {
+  "id": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "우산을 찾는 오리 이야기"
+ },
+ {
+  "id": "5d8c292f-2cdf-414c-acab-90716d09f4ce",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "발레리나 인물의 성장 이야기"
+ },
+ {
+  "id": "5edb2f85-d159-4c82-8f39-ce2e61e00136",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "발표 걱정을 이겨내는 춤 이야기"
+ },
+ {
+  "id": "5ee9e949-a241-43e0-afb9-acc2ad9ace03",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "괴롭힘을 겪고 교사에게 도움받는 이야기, 수위 온건"
+ },
+ {
+  "id": "60f94026-43b7-48ec-90ef-d9ea07a5c975",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "날고 싶은 삼륜 택시 이야기"
+ },
+ {
+  "id": "631d996a-2584-4b27-ab8a-3d721da35368",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "과학·자연",
+  "reasons": "오감 각각이 하는 일을 짝지어 관찰"
+ },
+ {
+  "id": "6471807e-d008-4d99-85f2-37687f8c49a7",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "아침 준비 하기 싫다가 마음이 바뀌는 유머"
+ },
+ {
+  "id": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "생활",
+  "reasons": "땅콩 심기·자라기·수확 과정을 따라가는 이야기"
+ },
+ {
+  "id": "67fa7124-e200-4f1e-8c86-7f574a2cb124",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "고아 닭의 우정과 친절 이야기, 무례한 코끼리 등장"
+ },
+ {
+  "id": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "고양이를 돌보는 반복 구조 이야기"
+ },
+ {
+  "id": "69985581-b57e-4f1a-ac58-04895ecb524d",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "물건을 모아 집을 짓는 아이 이야기"
+ },
+ {
+  "id": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "세 딸의 선물 우화"
+ },
+ {
+  "id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+  "verdict": "hold",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "동생의 짜증을 이해하는 남매 이야기"
+ },
+ {
+  "id": "6aab24e8-62cb-4f61-b3a3-18fb8756d829",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "무게를 비교하고 킬로그램 기준을 설명"
+ },
+ {
+  "id": "6c3687fb-67cb-4760-99bf-0bb9bea36959",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "인터넷에서 데이터가 이동하는 방식을 설명"
+ },
+ {
+  "id": "6d28e2d2-6f21-4112-bab1-fc530c664a09",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "두 할머니가 있는 아이의 일상"
+ },
+ {
+  "id": "6d51abae-3339-4dfd-bd6e-e13ac12c2ce6",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "사람과 동물의 신체 특징을 비교하는 대화극"
+ },
+ {
+  "id": "6e008663-b074-453e-ab01-475ec2012b84",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "무게를 비교하고 킬로그램 기준을 설명(lets_read판)"
+ },
+ {
+  "id": "6fb266bc-10fe-427c-8eac-66d8802d97de",
+  "verdict": "hold",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "글 없는 이야기 활용 안내문뿐이라 판단 근거 부족"
+ },
+ {
+  "id": "7011bac6-5e8e-4c22-914b-707a8174a3b9",
+  "verdict": "hold",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "이야기",
+  "reasons": "해가 밤에 어디 가는지 상상하는 시, 과학적 사실 아님(변형판)"
+ },
+ {
+  "id": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "할아버지 물건을 그리는 손자 이야기"
+ },
+ {
+  "id": "73115851-7307-4b76-9c04-0e69cc3fc740",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "암탉이 꼬꼬댁 소리를 갖게 된 유래담(gdl판)"
+ },
+ {
+  "id": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "어부 아빠와 선물을 기다리는 아들 이야기"
+ },
+ {
+  "id": "76d2bd7b-c064-4601-990c-827b716647a5",
+  "verdict": "hold",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+  "verdict": "hold",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "7a251404-9fc9-4787-99e7-195dc3560675",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "에베레스트에 오른 여성 등반가 실제 이야기"
+ },
+ {
+  "id": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "여성 승려 이야기, 성평등 주제, 걸림 없음"
+ },
+ {
+  "id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+  "verdict": "hold",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "7f38a7db-b3d9-495c-bd5c-e3490b52d908",
+  "verdict": "kids",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "물에 빠진 사람을 돕는 안전 수칙, 직접 뛰어들지 말 것 강조"
+ },
+ {
+  "id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "과학·자연",
+  "reasons": "나무 부위를 가리키며 쓰임을 알아봄"
+ },
+ {
+  "id": "863d9314-232a-4915-b9ce-b845bfc83eba",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "가만있지 못하는 아이의 농장 길 이야기"
+ },
+ {
+  "id": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "무당벌레가 해충을 먹어 정원을 살리는 이야기"
+ },
+ {
+  "id": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "여러 재능을 시도해 보는 아이 이야기"
+ },
+ {
+  "id": "88fc47ae-f153-421b-a823-87ddef9b3117",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "고양이를 키우는 아이의 일상"
+ },
+ {
+  "id": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "집을 찾는 거북과 도와주는 동물 친구들"
+ },
+ {
+  "id": "8ae9af8f-0299-4af5-a55f-5759c70f2710",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "우주정거장에서 둥둥 뜨는 생활을 담은 시(lets_read판)"
+ },
+ {
+  "id": "97722ec6-3c7f-41b3-a5d8-11c6d2e54c92",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "자신의 빛을 찾는 반딧불이 시"
+ },
+ {
+  "id": "97e546ff-c82b-4da0-8bce-675718f87812",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "주사를 무서워하는 아이가 용기 내는 이야기"
+ },
+ {
+  "id": "9c2a5650-e605-45dc-bf2a-ca84b0d17732",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "사람과 동물의 신체 특징을 비교하는 대화극(lets_read판)"
+ },
+ {
+  "id": "9d091cab-b07c-4b25-bda5-25271c079df0",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "바람에 날아간 모자와 달의 이야기(gdl판)"
+ },
+ {
+  "id": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+  "verdict": "kids",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "공동체에서 북을 쓰는 여러 상황 소개"
+ },
+ {
+  "id": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "상자로 노는 아이들 이야기"
+ },
+ {
+  "id": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "무서운 꿈을 이야기로 바꾸는 아이"
+ },
+ {
+  "id": "a2b6ac8f-e963-4452-8bae-c62e89db96be",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "케이크 아이디어를 찾는 아이 이야기"
+ },
+ {
+  "id": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "미래의 소녀와 휠체어 친구 이야기, 걸림 없음"
+ },
+ {
+  "id": "a5108dec-b1e6-4a17-b27a-2e50fee8dcb4",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "이야기",
+  "reasons": "천둥이 어디서 오는지 상상하는 시, 과학적 사실 아님"
+ },
+ {
+  "id": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "용을 본다는 언니와 동생 이야기"
+ },
+ {
+  "id": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "노래를 배우려는 까마귀 우화"
+ },
+ {
+  "id": "a82f1382-7d33-4c79-a735-c68630444cc6",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "가장 좋은 둥지를 찾는 새들"
+ },
+ {
+  "id": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "왕가리 마타이의 어린 시절 실제 이야기"
+ },
+ {
+  "id": "ada23d92-0008-4d36-817d-d9b263a6dc96",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "감기가 바이러스로 퍼지는 이유를 이야기와 설명으로 제시"
+ },
+ {
+  "id": "af176340-f002-487a-bd62-8d0fcc6c52e7",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "겨울을 싫어하다 수프에 마음이 풀리는 이야기"
+ },
+ {
+  "id": "b0041690-5994-46aa-b46f-eff9bf36173b",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "내 집이 얼마나 큰지 묻는 소녀 이야기"
+ },
+ {
+  "id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "가족 구성원의 일상 소개"
+ },
+ {
+  "id": "b11f28f9-baa9-4312-84bd-c652bd979eeb",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "바다 오염에 맞서 글을 쓰는 소년 이야기"
+ },
+ {
+  "id": "b28326dd-a4e3-4098-987f-2dc209dda889",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "이야기",
+  "reasons": "하늘이 푸른 이유를 상상하는 남매 시, 과학적 사실 아님(lets_read판)"
+ },
+ {
+  "id": "b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "책으로 모험하는 아이들 이야기"
+ },
+ {
+  "id": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "세상에 하나뿐인 나를 이야기하는 책"
+ },
+ {
+  "id": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "출산과 가족을 그린 따뜻한 이야기, 걸림 없음"
+ },
+ {
+  "id": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "바닷가 하루 나들이 이야기"
+ },
+ {
+  "id": "ba9c8f31-9939-45fb-b766-a6448f316163",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "사라진 돼지 친구를 기다리는 이야기"
+ },
+ {
+  "id": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "기분 구름 의인화로 감정을 다루는 이야기"
+ },
+ {
+  "id": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "분쟁 지역에서 교육·보건을 돕는 여성 실제 이야기, 폭력 서술 거의 없음"
+ },
+ {
+  "id": "c7685ea7-6764-482c-ba30-95dc6ce99c15",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "교육을 향한 그라사 마셸의 어린 시절 이야기"
+ },
+ {
+  "id": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "개미와 비둘기의 우화"
+ },
+ {
+  "id": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+  "verdict": "kids",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "손 씻기·마스크 등 위생 수칙(lets_read판)"
+ },
+ {
+  "id": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "가족 소풍 하루 이야기"
+ },
+ {
+  "id": "cb763542-a8dd-4233-9798-9220589cc919",
+  "verdict": "kids",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "쓰레기 줄이기·절약 등 환경 실천 습관"
+ },
+ {
+  "id": "cc836a33-e9ea-473c-a232-9a65862c4126",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "서로 돕는 왜가리와 소년 이야기(lets_read판)"
+ },
+ {
+  "id": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "바다를 보고 싶은 소녀와 선생님 이야기"
+ },
+ {
+  "id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+  "verdict": "hold",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "d46b3d1c-9ca8-4007-926b-f2e47d10ca3d",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "고향을 찾아가는 소녀 여행 이야기(lets_read판)"
+ },
+ {
+  "id": "d618616f-429a-4f55-8dea-3a00b0cdd3e1",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "새와 비행기가 나는 원리를 알아보는 이야기"
+ },
+ {
+  "id": "d74daf84-0582-4c06-917d-c2587ae6dd7e",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "황금새를 잡으려는 왕의 민담"
+ },
+ {
+  "id": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "고기를 독점한 부모가 반성하는 우화"
+ },
+ {
+  "id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+  "verdict": "hold",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ },
+ {
+  "id": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "책을 좋아하는 줄리아가 직접 책을 쓰는 이야기"
+ },
+ {
+  "id": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "과학·자연",
+  "reasons": "언덕에서 동물과 돌을 관찰하는 이야기"
+ },
+ {
+  "id": "dd9df88b-0f1f-455c-8ea8-49061548ab79",
+  "verdict": "hold",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "본문이 비어 판단 근거 부족"
+ },
+ {
+  "id": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "공통점으로 친구를 찾는 아이 이야기"
+ },
+ {
+  "id": "e18f8c0b-3a16-4012-ae6b-b00fc76c4036",
+  "verdict": "kids",
+  "type": "story",
+  "stem": true,
+  "stem_loop": "investigate",
+  "shelf": "과학·자연",
+  "reasons": "연못 두루미를 관찰한 회상 이야기"
+ },
+ {
+  "id": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "상상 속 만약에 놀이 시"
+ },
+ {
+  "id": "e2a18ad0-fc00-459d-80b9-2ba62e69a5b7",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "why",
+  "shelf": "과학·자연",
+  "reasons": "화석과 고대 생물이 보존된 이유 설명(gdl판)"
+ },
+ {
+  "id": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "밤을 무서워하다 안심하는 소녀 이야기"
+ },
+ {
+  "id": "e68631eb-7731-4772-9d0c-2aa09d275e3e",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "분쟁 지역에서 교육·보건을 돕는 여성 실제 이야기(gdl판)"
+ },
+ {
+  "id": "e94651f3-ed43-46c3-a581-8acded2a547c",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "아기 동생의 울음을 이해하는 형 이야기"
+ },
+ {
+  "id": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "잠들기 싫어하는 아이의 상상 모험"
+ },
+ {
+  "id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+  "verdict": "kids",
+  "type": "info",
+  "stem": true,
+  "stem_loop": "compare_explain",
+  "shelf": "과학·자연",
+  "reasons": "코딩이 쓰이는 여러 분야를 소개"
+ },
+ {
+  "id": "ec67c339-60b2-426f-b6ad-38baa97eb238",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "이야기",
+  "reasons": "날고 싶은 삼륜 택시 이야기(lets_read판)"
+ },
+ {
+  "id": "f9a848e5-64a9-4c32-b8ae-db06d29a4033",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "새 친구를 사귀는 아이 이야기"
+ },
+ {
+  "id": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "보고 듣는 것을 묻고 답하는 반복 대화"
+ },
+ {
+  "id": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "생일 하루를 그린 가족 이야기"
+ },
+ {
+  "id": "fb67ff70-19c9-4a2b-900b-33c209ef2e12",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "세계·사람",
+  "reasons": "남장하고 의사가 된 여성 실제 인물 이야기, 걸림 없음"
+ },
+ {
+  "id": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+  "verdict": "kids",
+  "type": "story",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "엄마가 없을 때 가족이 돕는 이야기"
+ },
+ {
+  "id": "ff21808b-2ecf-458a-8024-0f30b80d643e",
+  "verdict": "hold",
+  "type": "info",
+  "stem": false,
+  "stem_loop": null,
+  "shelf": "생활",
+  "reasons": "글 없는 책, 본문 없어 판단 근거 부족"
+ }
+]
