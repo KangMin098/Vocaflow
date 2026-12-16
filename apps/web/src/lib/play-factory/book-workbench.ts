@@ -10,7 +10,7 @@
 import type { PlayEditionArtifact, PlayEditionKind } from '@vocaflow/library-pipeline/story'
 
 /** 가리킬 수 없는 기능어 — 그림에서 짚을 물건·동작이 아니다. */
-const FUNCTION_WORDS = new Set(('a an the and or but so if of to in on at by for with from up down out off over under into onto is am are was were be been being do does did have has had ' +
+export const FUNCTION_WORDS: ReadonlySet<string> = new Set(('a an the and or but so if of to in on at by for with from up down out off over under into onto is am are was were be been being do does did have has had ' +
   'i you he she it we they me him her us them my your his its our their this that these those there here what who where when why how ' +
   'not no yes very too also just then than can could will would shall should may might must let lets oh ok okay all some any one two').split(' '))
 
