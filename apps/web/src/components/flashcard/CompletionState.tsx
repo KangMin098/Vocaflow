@@ -5,6 +5,8 @@
 import { completionArt, completionHeadline } from '@/lib/flashcard/completion-headline'
 import { Clock, RefreshCw } from 'lucide-react'
 import Image from 'next/image'
+
+import { streakMilestoneLabel } from '@/lib/learner/streak-milestone'
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 
@@ -132,6 +134,11 @@ export function CompletionState({
           >
             <span className="font-editorial text-[22px] leading-none text-[var(--p)]">{streakAfter}</span>
             일째 이어 가는 중
+            {streakMilestoneLabel(streakAfter) && (
+              <span data-streak-milestone className="ml-1 border-l border-[var(--bd)] pl-3 font-body text-[13px] font-[600] text-[var(--t2)]">
+                {streakMilestoneLabel(streakAfter)}
+              </span>
+            )}
           </p>
         )}
 
