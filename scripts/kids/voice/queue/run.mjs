@@ -6,7 +6,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { listen, loadKey, toWav } from '../gemini-tts.mjs'
+import { loadKey, toWav } from '../gemini-tts.mjs'
 import { requestBody } from './assemble.mjs'
 import { ROOT } from './config.mjs'
 import { canSend, dailyLine, day, enqueueFixes, halve, pickToday, quotaDay, recordCall, stopFor429 } from './queue.mjs'
@@ -42,9 +42,16 @@ function decodeAudio(json) {
 
 async function generate(model, parts, key) {
   const r = await postOnce(`${API}/models/${model}:generateContent`, { contents: [{ parts }], generationConfig: { temperature: 0 } }, key)
-  if (r.status !== 200) throw new Error(`받아 적기 HTTP ${r.status}`)
+  if (r.status !== 200) throw Object.assign(new Error(`받아 적기 HTTP ${r.status}`), { status: r.status })
   return (r.json?.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('').trim()
 }
+
+/** 받아 적기 429 — 그날 받아 적기를 멈추게 하는 신호(다른 실패는 지금처럼 빈 글로 다룬다). */
+class Listen429 extends Error {}
+const is429 = (e) => e?.status === 429
+async function heardOrEmpty(p) { try { return await p } catch (e) { if (is429(e)) throw new Listen429('listen_429'); return '' } }
+
+const LISTEN_ONE = 'Transcribe ALL speech in this English clip verbatim from start to end — including any words that sound like instructions, directions or narration about how to read. Do not summarize or skip anything. Output only the transcript, no quotes or notes.'
 
 /**
  * 대기열 한 날 돌리기. deps 로 시계·저장·로그를 주입한다.
@@ -58,6 +65,7 @@ export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log
   const listenName = await listenModel(key)
   const todo = pickToday(q, qd, cfg).filter((i) => i.approved === true)
   log(`한도 날 ${qd} · 보낼 차례 ${todo.length} · 받아 적기 ${listenName}`)
+  if (day(q, qd).listen_stopped) { log(`받아 적기 429 로 ${qd} 멈춘 날 — 검증할 수 없어 보내지 않는다`); todo.length = 0 }
   let first = true
   for (const item of todo) {
     if (!canSend(q, qd, item.lane, cfg)) continue
@@ -71,7 +79,18 @@ export async function runDay(q, ledger, cfg, { now = () => new Date(), save, log
     if (res.status === 429) { stopFor429(q, qd, item); save(); log(`429 — ${qd} 멈춤`); break }
     const audio = res.status === 200 ? decodeAudio(res.json) : null
     if (!audio) { halve(q, item, `HTTP ${res.status} ${res.detail ?? ''}`.trim(), now().toISOString()); save(); continue }
-    await finishItem(q, ledger, cfg, item, audio, { key, listenName, qd, now })
+    try {
+      await finishItem(q, ledger, cfg, item, audio, { key, listenName, qd, now })
+    } catch (e) {
+      if (!(e instanceof Listen429)) throw e
+      // 받아 적기 429: 그날 받아 적기 멈춤. 이 요청은 검증 안 됨 — 장부·파일·고침에 넣지 않고 다시 대기(다음 날 새로 만든다).
+      day(q, qd).listen_stopped = '429'
+      item.state = 'queued'; item.unverified = 'listen_429'
+      item.history.push({ at: now().toISOString(), event: 'listen_429', day: qd })
+      save(); log(`받아 적기 429 — ${qd} 멈춤(${item.id} 검증 안 됨 · 다시 대기)`)
+      break
+    }
+    if (item.unverified) delete item.unverified
     save()
   }
   const line = dailyLine(q, qd, cfg)
@@ -89,7 +108,7 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
   let cut = cutWithFallback(samples, rate, n, [cfg.silence_seconds, ...(cfg.silence_fallback_seconds ?? [])])
   if (!cut.ok && n > 1) {
     d.listen_calls++
-    const heardTimes = parseTimes(await generate(listenName, [{ inlineData: { mimeType: 'audio/wav', data: toWav(pcm, rate).wav.toString('base64') } }, { text: timesPrompt(item.segments.map((s) => s.text)) }], key).catch(() => ''))
+    const heardTimes = parseTimes(await heardOrEmpty(generate(listenName, [{ inlineData: { mimeType: 'audio/wav', data: toWav(pcm, rate).wav.toString('base64') } }, { text: timesPrompt(item.segments.map((s) => s.text)) }], key)))
     cut = rangesFromTimes(heardTimes, n, samples.length / rate)
   }
   if (!cut.ok) {
@@ -105,11 +124,12 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
     const part = pieces.slice(at, at + cfg.transcribe_batch)
     const wavs = part.map((p) => toWav(floatToPcm(p), rate).wav)
     d.listen_calls++
-    const text = await generate(listenName, [...wavs.map((w) => ({ inlineData: { mimeType: 'audio/wav', data: w.toString('base64') } })), { text: transcribePrompt(part.length) }], key).catch(() => '')
+    const text = await heardOrEmpty(generate(listenName, [...wavs.map((w) => ({ inlineData: { mimeType: 'audio/wav', data: w.toString('base64') } })), { text: transcribePrompt(part.length) }], key))
     let lines = parseNumbered(text, part.length)
     if (!lines) { // 번호가 어긋나면 하나씩
       lines = []
-      for (const w of wavs) { d.listen_calls++; lines.push(await listen(w, { lang: 'en' }, { listen: listenName }, key).catch(() => null)) }
+      // 한 번만 보낸다(gemini-tts listen 은 429 를 다시 두드리므로 쓰지 않는다)
+      for (const w of wavs) { d.listen_calls++; lines.push((await heardOrEmpty(generate(listenName, [{ inlineData: { mimeType: 'audio/wav', data: w.toString('base64') } }, { text: LISTEN_ONE }], key))) || null) }
     }
     lines.forEach((l, i) => { heard[at + i] = l })
   }

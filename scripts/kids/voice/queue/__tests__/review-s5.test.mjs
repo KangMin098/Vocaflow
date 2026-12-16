@@ -43,7 +43,7 @@ function audioFor(texts) {
 }
 
 /** 가짜 fetch: 호출을 세고, TTS 는 요청 글로 소리를 만든다. mishear = 받아 적기에서 틀리게 들을 글. */
-function fakeFetch({ status = 200, mishear = new Set() } = {}) {
+function fakeFetch({ status = 200, mishear = new Set(), listenStatus = 200 } = {}) {
   const calls = { tts: 0, listen: 0, models: 0 }
   const fn = async (url, init) => {
     const u = String(url)
@@ -58,6 +58,7 @@ function fakeFetch({ status = 200, mishear = new Set() } = {}) {
     }
     if (u.includes(':generateContent')) {
       calls.listen++
+      if (listenStatus !== 200) return reply(listenStatus, { error: { code: listenStatus } })
       const k = JSON.parse(init.body).contents[0].parts.filter((p) => p.inlineData).length
       const said = calls.lastTexts.slice(calls.offset ?? 0, (calls.offset ?? 0) + k)
       calls.offset = (calls.offset ?? 0) + k
@@ -170,4 +171,61 @@ test('§5-6: 한국어·글자 낱소리·챈트 요청은 보내지지 않는�
   const fake = fakeFetch()
   await withFetch(fake, () => run(q, { clips: {}, pages: {} }))
   assert.equal(fake.calls.tts, 0)
+})
+
+test('검토 1: 한 번 실패한 문장이 고침 요청에서 통과하면 그 쪽은 올릴 수 있다(문장별 최신 상태)', async () => {
+  const q = emptyQueue()
+  const s1 = seg('p01s1', 0), s2 = seg('p01s2', 1)
+  enqueue(q, [req('r1', [s1, s2])], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const ledger = { clips: {}, pages: {} }
+  await withFetch(fakeFetch({ mishear: new Set([TEXTS.p01s2]) }), () => run(q, ledger))
+  assert.equal(selectPages(ledger, q, { set: 'clear' }).pages.length, 0)
+  // 다음 한도 날 고침 요청이 통과
+  const NEXT = new Date(NOW.getTime() + 24 * 3600e3)
+  await withFetch(fakeFetch(), () => runDay(q, ledger, cfg, { now: () => NEXT, save: () => {}, log: () => {}, env }))
+  const fix = q.items.find((i) => i.lane === 'fix')
+  assert.equal(fix.state, 'done')
+  assert.equal(ledger.clips[s2.key].request, fix.id)
+  const sel = selectPages(ledger, q, { set: 'clear' })
+  assert.deepEqual(sel.pages.map((p) => p.page), [1], JSON.stringify(sel.skipped))
+})
+
+test('검토 1: 실패·검증 안 된 최신 조각은 여전히 올리지 않는다', () => {
+  const clip = (sentence, request) => ({ id: `narr/b1/${sentence}-clear`, book_id: 'b1', set: 'clear', sentence, request })
+  const ledger = { clips: { a: clip('p01s1', 'r1') }, pages: { 'b1/clear/1': { request: 'r1', requests: ['r1'], sentences: ['p01s1'], starts: [0], out: '/x.wav', sha256: 'f'.repeat(64) } } }
+  const item = (id, state, pass, o = {}) => ({ id, state, lane: 'production', segments: [{ id: 'narr/b1/p01s1-clear' }], verdicts: pass == null ? undefined : [{ id: 'narr/b1/p01s1-clear', pass }], history: [{ event: 'sent' }], ...o })
+  const pick = (items) => selectPages(ledger, { items }, { set: 'clear' }).pages.length
+  assert.equal(pick([item('r1', 'done', true)]), 1)
+  assert.equal(pick([item('r1', 'fix', false)]), 0, '그 요청 판정 실패')
+  assert.equal(pick([item('r1', 'done', true), item('f1', 'fix', false, { lane: 'fix' })]), 0, '나중 시도가 실패')
+  assert.equal(pick([item('r1', 'done', true), item('f2', 'queued', null, { lane: 'fix', unverified: 'listen_429' })]), 0, '나중 시도가 검증 안 됨')
+  assert.equal(pick([item('r1', 'done', true), item('f3', 'queued', null, { history: [] })]), 1, '아직 보내지 않은 대기 요청은 시도가 아니다')
+  assert.equal(pick([item('r1', 'sent', null)]), 0, '판정 없음')
+})
+
+test('검토 2: 받아 적기 429 → 그날 받아 적기·생성 멈춤, 요청은 검증 안 됨으로 다시 대기(고침·통과 아님)', async () => {
+  const q = emptyQueue()
+  const s1 = seg('p01s1', 0), s2 = seg('p01s2', 1)
+  enqueue(q, [req('r1', [s1]), req('r2', [s2])], 't')
+  q.items.forEach((i) => { i.approved = true })
+  const ledger = { clips: {}, pages: {} }
+  const fake = fakeFetch({ listenStatus: 429 })
+  await withFetch(fake, () => run(q, ledger))
+  assert.equal(fake.calls.tts, 1)
+  assert.equal(fake.calls.listen, 1, '429 뒤 더 받아 적지 않는다')
+  const d = q.days[quotaDay(NOW, cfg.reset_hour_kst)]
+  assert.equal(d.listen_stopped, '429')
+  const r1 = q.items.find((i) => i.id === 'r1')
+  assert.equal(r1.state, 'queued'); assert.equal(r1.unverified, 'listen_429'); assert.equal(r1.verdicts, undefined)
+  assert.equal(q.items.some((i) => i.lane === 'fix'), false)
+  assert.deepEqual(ledger.clips, {}); assert.equal(fs.existsSync(path.join(TMP_DIR, 'p01s1.wav')), false)
+  assert.equal(selectPages(ledger, q, { set: 'clear' }).pages.length, 0)
+  // 같은 날 다시 돌려도 보내지 않는다
+  await withFetch(fake, () => run(q, ledger))
+  assert.equal(fake.calls.tts, 1); assert.equal(fake.calls.listen, 1)
+  // 다음 날에는 다시 만들어 검증한다
+  const NEXT = new Date(NOW.getTime() + 24 * 3600e3)
+  await withFetch(fakeFetch(), () => runDay(q, ledger, cfg, { now: () => NEXT, save: () => {}, log: () => {}, env }))
+  assert.equal(r1.state, 'done'); assert.equal(r1.unverified, undefined); assert.ok(ledger.clips[s1.key])
 })

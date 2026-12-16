@@ -122,9 +122,15 @@ async function main() {
     return
   }
   if (cmd === 'run') {
-    const { runDay } = await import('./run.mjs')
-    const ledger = ctx.ledger
-    await runDay(q, ledger, ctx.cfg, { save: () => { writeJsonFile(QUEUE_FILE, q); writeJsonFile(LEDGER_FILE, ledger) } })
+    const { acquireLock } = await import('./lock.mjs')
+    const lock = acquireLock()
+    if (!lock.ok) { console.error(`다른 run 이 돌고 있다(pid ${lock.holder?.pid ?? '?'} · ${lock.holder?.at ?? '?'}) — 멈춤`); process.exit(5) }
+    try {
+      // 잠금을 잡은 뒤 대기열·장부를 다시 읽는다(앞선 run 이 쓴 것을 덮지 않게)
+      const fresh = readJsonFile(QUEUE_FILE, emptyQueue()), ledger = readJsonFile(LEDGER_FILE, ctx.ledger)
+      const { runDay } = await import('./run.mjs')
+      await runDay(fresh, ledger, ctx.cfg, { save: () => { writeJsonFile(QUEUE_FILE, fresh); writeJsonFile(LEDGER_FILE, ledger) } })
+    } finally { lock.release() }
     return
   }
   console.error(`모르는 명령 ${cmd}`); process.exit(1)

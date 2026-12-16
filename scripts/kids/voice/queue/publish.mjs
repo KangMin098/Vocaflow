@@ -18,33 +18,43 @@ export function bundleSha256(elements) {
   return crypto.createHash('sha256').update(JSON.stringify(canon(elements))).digest('hex')
 }
 
-/** 대기열에서 떨어진 조각 id·요청 id(판정 실패·고침 상태). */
-function failures(queue) {
-  const ids = new Set(), requests = new Set()
+/**
+ * 조각 id 의 최신 상태(대기열 차례 = 시도 차례). 시도된(queued·blocked 아닌) 마지막 요청과 그 요청에서의 판정.
+ * 반환 Map<id, { request, pass }> — pass 는 그 요청 판정이 통과(판정 기록이 없으면 done)일 때만 true(실패·고침·전송 중·검증 안 됨 = false).
+ * 대기열에 시도 기록이 없는 조각은 장부 기록(통과 조각만 쓰인다)을 그대로 믿는다.
+ */
+function latestBySegment(queue) {
+  const out = new Map()
   for (const it of queue?.items ?? []) {
-    for (const v of it.verdicts ?? []) if (v.pass === false) { ids.add(v.id); requests.add(it.id) }
-    if (it.state === 'fix' && it.lane !== 'fix') { requests.add(it.id); for (const s of it.segments ?? []) ids.add(s.id) }
+    if (it.state === 'queued' && !it.unverified && !(it.history ?? []).some((h) => h.event === 'sent')) continue
+    if (it.state === 'blocked' || it.state === 'split') continue
+    for (const s of it.segments ?? []) {
+      const v = (it.verdicts ?? []).find((x) => x.id === s.id)
+      out.set(s.id, { request: it.id, pass: it.state !== 'queued' && (v ? v.pass === true : it.state === 'done') })
+    }
   }
-  return { ids, requests }
+  return out
 }
-
 /**
  * 올릴 쪽 고르기(순수). 반환 { pages:[{book_id,set,page,out,sha256,seconds,sentence_starts,model,style,request,path}], skipped:[{key,why}] }.
- * 쪽이 들어가려면: 쪽 문장 모두에 같은 요청의 통과 조각 기록이 장부에 있고, 대기열에 그 요청·조각의 실패가 없고, 파일 sha 가 장부와 같다.
+ * 쪽이 들어가려면: 쪽 문장 모두에 쪽을 만든 요청의 장부 조각이 있고, 문장마다 대기열의 최신 시도(고침 요청 포함)가 그 요청이며 판정 통과이고, 파일 sha 가 장부와 같다.
  */
 export function selectPages(ledger, queue, { set = 'clear', bookIds = null, fileSha = null } = {}) {
-  const fail = failures(queue)
+  const latest = latestBySegment(queue)
   const clips = Object.values(ledger?.clips ?? {})
   const pages = [], skipped = []
   for (const [key, p] of Object.entries(ledger?.pages ?? {})) {
     const [book_id, pset, pageNo] = key.split('/')
     if (pset !== set || (bookIds && !bookIds.includes(book_id))) continue
     const why = []
-    if ([p.request, ...(p.requests ?? [])].some((r) => fail.requests.has(r))) why.push('request_failed')
     ;(p.sentences ?? []).forEach((sentence, i) => {
       const c = clips.find((x) => x.request === (p.requests?.[i] ?? p.request) && x.book_id === book_id && x.set === pset && x.sentence === sentence)
       if (!c) why.push(`clip_missing:${sentence}`)
-      else if (fail.ids.has(c.id)) why.push(`clip_failed:${sentence}`)
+      else {
+        // 문장별 최신 상태: 그 문장의 마지막 시도가 이 장부 조각을 만든 요청이고 그 판정이 통과여야 한다(고침 요청 통과 포함).
+        const l = latest.get(c.id)
+        if (l && (l.request !== c.request || !l.pass)) why.push(`clip_failed:${sentence}`)
+      }
     })
     if (!(p.sentences ?? []).length || (p.starts ?? []).length !== p.sentences.length) why.push('sentence_times_mismatch')
     if (fileSha) { const got = fileSha(p.out); if (got !== p.sha256) why.push(got ? 'file_sha_mismatch' : 'file_missing') }
