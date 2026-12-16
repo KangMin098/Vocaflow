@@ -3,8 +3,6 @@
 // 서버 컴포넌트다. 숫자는 DB 실측만(`curriculum_supply()` 합계 · `shared_dictionary` 표제어 수) —
 // 못 읽은 숫자는 띠에서 빠지고, 전부 못 읽으면 띠가 없다(낡은 숫자를 보여 주느니 안 보여 준다).
 
-import Image from 'next/image'
-
 import { BandLink } from '@/components/curriculum/CurriculumTrack'
 import { LandingFitCta } from '@/components/curriculum/LandingFitCta'
 import { LadderMap } from '@/components/curriculum/LadderMap'
@@ -81,10 +79,6 @@ export async function LandingCurriculumIntro() {
           >
             전체 지도 보기
           </BandLink>
-          {/* 정서 장면 — 지도(정보) 옆에 「읽는 사람」을 둔다. 장식이므로 대체 텍스트 없음. */}
-          <div className="relative mt-6 hidden aspect-[3/2] overflow-hidden rounded-[var(--r-lg,12px)] lg:block" aria-hidden>
-            <Image src="/art/journey-hero-v2.webp" alt="" fill sizes="(min-width: 1024px) 620px, 0px" className="object-cover object-right" />
-          </div>
         </div>
         {data.rungs.length > 0 && (
           <div aria-label="12칸 지도의 정지 장면" className="rounded-[var(--r-lg,12px)] border border-[var(--bd)] bg-[var(--bg)] p-4">

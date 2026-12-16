@@ -78,21 +78,11 @@ export default async function LandingPage() {
         <section className="home-reference mx-auto max-w-[1360px] px-4 pb-10 pt-6 lg:px-10 lg:pt-12">
           <div className="home-reference__hero">
           <div>
-          <Link
-            href="/fit"
-            className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--ju)] text-[14px] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
-          >
-            <span className="border-r border-[var(--ju)] px-3 font-mono text-[12px] font-[700] uppercase tracking-[0.05em]">New</span>
-            <span className="inline-flex items-center gap-1.5 px-3 font-[500]">
-              로그인 없이 지문 난이도 재기 <ArrowRight size={14} aria-hidden />
-            </span>
-          </Link>
-
-          <h1 className="mt-7 max-w-[20ch] break-keep font-display text-[40px] font-[400] leading-[1.08] tracking-[-0.03em] text-[var(--t1)] md:text-[64px]">
+          <h1 className="max-w-[20ch] break-keep font-display text-[40px] font-[400] leading-[1.08] tracking-[-0.03em] text-[var(--t1)] md:text-[64px]">
             <span className="home-reference__original">글이 어려운 게 아니라<br />내가 아는 비율이 다른 겁니다.</span>
             <span className="home-reference__short">내가 아는 비율로<br />읽기를 시작합니다.</span>
           </h1>
-          <p className="mt-6 max-w-[52ch] break-keep font-serif text-[20px] leading-[1.35] text-[var(--ju)] md:text-[26px]">
+          <p className="mt-6 max-w-[52ch] break-keep font-serif text-[20px] leading-[1.35] text-[var(--t2)] md:text-[26px]">
             이 글이 편하게 읽히기까지 몇 단어가 남았는지 계산해 드려요.
           </p>
 
@@ -162,10 +152,10 @@ export default async function LandingPage() {
               <span className="font-[800]">글은 여전히 어렵다.</span>
             </h2>
             <Image src={`${ILLO}/spot-topic-talk.webp`} alt="" width={1328} height={1328} className="mx-auto mt-8 w-[96px] select-none" />
-            <p className="mt-8 break-keep font-serif text-[18px] leading-[1.6] text-[var(--ju)] md:text-[20px]">
+            <p className="mt-8 break-keep font-serif text-[18px] leading-[1.6] text-[var(--t2)] md:text-[20px]">
               같은 글도 읽는 사람마다 모르는 단어가 다릅니다. 그래서 글의 &lsquo;난이도&rsquo;는 한 숫자로 정해지지 않아요.
             </p>
-            <p className="mt-4 break-keep font-serif text-[18px] leading-[1.6] text-[var(--ju)] md:text-[20px]">
+            <p className="mt-4 break-keep font-serif text-[18px] leading-[1.6] text-[var(--t2)] md:text-[20px]">
               everyEn은 이 글에서 내가 이미 아는 비율을 재고, 편하게 읽히기까지 남은 단어만 골라 줍니다.
             </p>
           </div>
@@ -216,7 +206,7 @@ export default async function LandingPage() {
           <h2 className="mt-6 max-w-[22ch] break-keep font-display text-[36px] font-[400] leading-[1.08] tracking-[-0.03em] text-[var(--t1)] md:text-[56px]">
             읽은 글이 그대로 단어장이 되고, 복습이 됩니다.
           </h2>
-          <p className="mt-6 max-w-[48ch] break-keep font-serif text-[20px] leading-[1.4] text-[var(--ju)] md:text-[26px]">
+          <p className="mt-6 max-w-[48ch] break-keep font-serif text-[20px] leading-[1.4] text-[var(--t2)] md:text-[26px]">
             지문에서 담은 단어가 다섯 가지 연습으로 이어집니다. 새 단어장을 따로 만들 필요가 없어요.
           </p>
           <div className="mt-12">
