@@ -1,0 +1,20 @@
+[
+    {
+        "id":  "317ba182-4ea9-4d94-ae85-348673881866",
+        "verdict":  "kids",
+        "type":  "story",
+        "stem":  true,
+        "stem_loop":  "compare_explain",
+        "shelf":  "이야기",
+        "reasons":  "도망간 꼬리를 찾는 돼지의 유쾌한 모험을 따라가며 더운 사막과 추운 산꼭대기를 비교하고, 동굴의 종유석과 바닷속 해초를 각각의 환경과 연결해 볼 수 있다."
+    },
+    {
+        "id":  "e0574227-4425-4d72-bd59-c9fe9359c81c",
+        "verdict":  "kids",
+        "type":  "story",
+        "stem":  true,
+        "stem_loop":  "investigate",
+        "shelf":  "이야기",
+        "reasons":  "생일 선물을 상상하다 형을 만나 기뻐하는 따뜻한 이야기로, 월요일부터 생일인 일요일까지 하루씩 세며 일주일이 이레임을 확인할 수 있다."
+    }
+]

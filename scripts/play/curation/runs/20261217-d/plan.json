@@ -1,0 +1,249 @@
+[
+ {
+  "id": "317ba182-4ea9-4d94-ae85-348673881866",
+  "title": "The Pig With The Runaway Tail",
+  "source": "storyweaver",
+  "license": "CC BY 4.0",
+  "catalog_id": "faa9beb7-b4d7-4d55-bad5-ec5043703768",
+  "age_band": null,
+  "stage": 2,
+  "tokens": 485,
+  "newWords": 42,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "why",
+   "lowest_island": 4,
+   "signals": [
+    "shape_same:2",
+    "size_order:1",
+    "compare_pages:1",
+    "why:6",
+    "frame:has anybody seenx3"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 2,
+    "wordCount": 485,
+    "newWords": 42,
+    "pictureOnly": false,
+    "tokens": 491
+   },
+   "drafted_at": "2026-12-16T21:42:19.376Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "3-4"
+    ],
+    "status": "draft",
+    "mode": "split"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+   },
+   "flags": [
+    "split.aloud:3-4",
+    "split.read:3-4",
+    "bridge_needed"
+   ]
+  },
+  "content_age": {
+   "value": "lower_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 2,
+    "wordCount": 485,
+    "categories": [
+     "Adventure & Mystery",
+     "Animal Stories",
+     "Fiction",
+     "Funny",
+     "Growing Up"
+    ]
+   },
+   "drafted_at": "2026-12-16T21:42:19.376Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": true,
+   "content_age": true
+  },
+  "categories": [
+   "Adventure & Mystery",
+   "Animal Stories",
+   "Fiction",
+   "Funny",
+   "Growing Up"
+  ],
+  "needs_judge": true,
+  "slate": null
+ },
+ {
+  "id": "ccf10fa6-3428-4225-a34d-ab6417b19199",
+  "title": "Colours",
+  "source": "lets_read",
+  "license": "CC BY 4.0",
+  "catalog_id": "f6434619-cdd2-4aa5-96d5-76b2e327b7f9",
+  "age_band": "kids",
+  "stage": 1,
+  "tokens": 45,
+  "newWords": 1,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": null,
+   "lowest_island": null,
+   "signals": [],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 1,
+    "wordCount": 45,
+    "newWords": 1,
+    "pictureOnly": false,
+    "tokens": 45
+   },
+   "drafted_at": "2026-12-16T21:42:19.376Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "1-2",
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+   }
+  },
+  "content_age": {
+   "value": "preschool",
+   "status": "draft",
+   "basis": {
+    "stage": 1,
+    "wordCount": 45
+   },
+   "drafted_at": "2026-12-16T21:42:19.376Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": false,
+  "slate": null
+ },
+ {
+  "id": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+  "title": "Thato’s Birthday Surprise",
+  "source": "book_dash",
+  "license": "CC BY 4.0",
+  "catalog_id": "c0d43f3b-2acd-4d62-bc9f-b0ee35931191",
+  "age_band": null,
+  "stage": 2,
+  "tokens": 212,
+  "newWords": 11,
+  "rule": {
+   "band": "kids",
+   "flags": [],
+   "reason": "아동 출판 그림책 · 걸림 낱말 없음(기준 §3)",
+   "review": "ai_review",
+   "ai_model": "rule:kid-judge@1"
+  },
+  "play_loop": {
+   "kind": "compare_order",
+   "lowest_island": 3,
+   "signals": [
+    "number_words:1",
+    "countable:1",
+    "size_order:6",
+    "compare_pages:5"
+   ],
+   "status": "draft"
+  },
+  "play_usage": {
+   "basis": {
+    "stage": 2,
+    "wordCount": 212,
+    "newWords": 11,
+    "pictureOnly": false,
+    "tokens": 212
+   },
+   "drafted_at": "2026-12-16T21:42:19.376Z",
+   "walk": {
+    "bands": [],
+    "status": "rejected",
+    "reason": "그림만으로 장면이 이해되지 않음"
+   },
+   "aloud": {
+    "bands": [
+     "3-4"
+    ],
+    "status": "draft"
+   },
+   "read": {
+    "bands": [
+     "3-4",
+     "5-6",
+     "open"
+    ],
+    "status": "draft",
+    "mode": "together_to_alone",
+    "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+   }
+  },
+  "content_age": {
+   "value": "lower_primary",
+   "status": "draft",
+   "basis": {
+    "stage": 2,
+    "wordCount": 212
+   },
+   "drafted_at": "2026-12-16T21:42:19.376Z"
+  },
+  "gate": [],
+  "catalog_has": {
+   "play_usage": false,
+   "content_age": false
+  },
+  "categories": [],
+  "needs_judge": true,
+  "slate": null
+ }
+]

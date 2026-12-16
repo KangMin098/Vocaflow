@@ -1,0 +1,20 @@
+{
+ "note": "500 선정표 밖 ready·아이용(kids/all/미정) 아동 원천 책 45권 중 보강 후보. 유형·STEM은 아직 두 AI 판정 전(제목·play_loop 기준 힌트) — 선정 전에 같은 두 판정 절차 필요. review: ai_review",
+ "pool_size": 45,
+ "stage4_info": [
+  {"id":"82a84042-1839-456e-b7cd-1c21f38b4536","title":"The Baby Book","source":"book_dash","stage":4,"hint":"info?(아기 성장) · age_band 미정"}
+ ],
+ "stage0_stem": [],
+ "info_stem_other": [
+  {"id":"0f7b5b0c-cf1c-42fc-b1bd-dd326b2eba59","title":"Day and Night","source":"lets_read","stage":3,"hint":"info·STEM(낮과 밤)"},
+  {"id":"45d22bb7-a34b-40c2-bb75-cf4ba0466dd1","title":"Why Don't Birds Comb Their Hair?","source":"storyweaver","stage":3,"hint":"STEM why · age_band 미정"},
+  {"id":"3ceacdef-a465-4cff-9ad7-7fc1204320ad","title":"Brushing Is No Fun!","source":"lets_read","stage":2,"hint":"STEM why(이 닦기)"},
+  {"id":"89e1a2e9-04a5-4a3d-8988-9ca971c906fd","title":"The Doctor","source":"lets_read","stage":3,"hint":"info? · age_band 미정"},
+  {"id":"8e2a74dc-ee58-4709-a5cd-e81b97e38da8","title":"The Day the Vegetables Came to School","source":"lets_read","stage":3,"hint":"STEM sort(채소)"},
+  {"id":"476e897b-0428-4e51-84ca-b9e0dc6404e0","title":"The Biggest Pumpkin","source":"lets_read","stage":2,"hint":"STEM(키우기)"},
+  {"id":"a88aa714-b35c-4dd2-a9e3-2c523d946d47","title":"Busy Mother Hen","source":"lets_read","stage":2,"hint":"STEM find_count"},
+  {"id":"ccf10fa6-3428-4225-a34d-ab6417b19199","title":"Colours","source":"lets_read","stage":1,"hint":"info(색)"},
+  {"id":"c7232226-1e71-44fd-96ea-c6f72e323683","title":"The Bee and the Elephant","source":"lets_read","stage":1,"hint":"STEM 비교?"}
+ ],
+ "duplicates_to_skip": ["The Girl Who Could Not Stop Laughing (lets_read·gdl 두 판)", "A Friend for Little Goat (gdl·lets_read 두 판)"]
+}
