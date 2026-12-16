@@ -1,0 +1,77 @@
+{
+  "committed_at": "2026-12-16T14:15:20.497Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 8,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "welcome to the forest|",
+      "title": "Welcome to the Forest",
+      "source": "gdl",
+      "source_id": "welcome-to-the-forest",
+      "book_id": "45664c07-d4a6-4d91-af5b-be1ee4ffc621",
+      "state": "신규"
+    },
+    {
+      "key": "friend for little goat|",
+      "title": "A Friend for Little Goat",
+      "source": "gdl",
+      "source_id": "a-friend-for-little-goat",
+      "book_id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+      "state": "신규"
+    },
+    {
+      "key": "pranav the pattern detective|",
+      "title": "Pranav the Pattern Detective",
+      "source": "gdl",
+      "source_id": "pranav-the-pattern-detective",
+      "book_id": "08997361-f0ff-4379-abff-4be5d28953e7",
+      "state": "신규"
+    },
+    {
+      "key": "how do aeroplanes fly|",
+      "title": "How Do Aeroplanes Fly?",
+      "source": "gdl",
+      "source_id": "how-do-aeroplanes-fly",
+      "book_id": "d026c878-88b5-4215-9085-68fdd1982dcb",
+      "state": "신규"
+    },
+    {
+      "key": "girl who could not stop laughing|",
+      "title": "The Girl Who Could Not Stop Laughing",
+      "source": "gdl",
+      "source_id": "the-girl-who-could-not-stop-laughing",
+      "book_id": "2ec1e781-a6be-458a-9615-25f330039358",
+      "state": "신규"
+    },
+    {
+      "key": "unni s wish|",
+      "title": "Unni's Wish",
+      "source": "gdl",
+      "source_id": "unnis-wish",
+      "book_id": "c30e21db-b9ee-4e45-935b-8cabd703118f",
+      "state": "신규"
+    },
+    {
+      "key": "grand patch up|",
+      "title": "The Grand Patch Up",
+      "source": "gdl",
+      "source_id": "the-grand-patch-up",
+      "book_id": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+      "state": "신규"
+    },
+    {
+      "key": "why can t we glow like fireflies|",
+      "title": "Why Can't We Glow Like Fireflies?",
+      "source": "gdl",
+      "source_id": "why-cant-we-glow-like-fireflies",
+      "book_id": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+      "state": "신규"
+    }
+  ]
+}

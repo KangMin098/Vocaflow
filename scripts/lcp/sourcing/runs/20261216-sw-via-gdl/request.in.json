@@ -1,0 +1,36 @@
+{
+  "utterance": "StoryWeaver stage 2–3 후보(본문 401 보류)의 GDL 재게시판(CC BY 4.0) 적재 — 2026-12-16",
+  "kind": "picture_book",
+  "genres": [],
+  "originBranch": null,
+  "audience": "any",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "fit",
+  "count": 8,
+  "sources": [
+    "gdl"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": false,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}
