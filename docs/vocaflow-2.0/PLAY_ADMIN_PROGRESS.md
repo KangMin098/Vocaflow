@@ -155,18 +155,6 @@
 - **남은 사람 일**: 승인 ④(storyweaver_stem 156행) · 시범 3권의 영어·사실·말투안전 사람 검수(계정 분리) · 《Busy Ants》 다리 세기 근거 쪽 주석 확정 · 책 권리 판정(Busy Ants는 Let's Read).
 - **남음(다음)**: 유닛 저장 자리(꾸러미 JSON 또는 표 — 저장 전까지 정적 초안) · 작업대 편집·초안 생성 실행 · 큐레이션 허브에서 STEM 링크(다른 세션 편집 중이라 미반영) · 탐험 유닛 아이 화면(앱 세션).
 
-## 차례 4 — W2·W3·이름 규칙·승인 ③ 준비·계약 판 3 (2026-12-15)
-
-- **W2 이야기 낱말 작업대 + W3 책 사다리**: 새 화면 `/admin/play/words`(읽기 전용, 화면도움말 `play-story-words`). 위 = 이끎 꾸러미 책을 `book-ladder.ts` 탐욕 순서로 세운 사다리(아는 낱말 = 섬 1~3 낱말 + dictionary_kid_core, `guide.names` 이름 뺌 · 8 넘으면 「다리 필요」 · 한 권에만 나오는 낱말 밑줄). 아래 = 고른 책의 새 낱말마다 처음 쪽(장면 자르기 자리)·이 책 횟수·다른 책 권수(published·ready 쪽 글 모집단)·사전·kid_safe·소리 클립 2(`word/<w>`·`word/<w>@<bookId>`)·관문(통과 / 승인 ③ 대기 / 아이 적합 표시 필요 / 안 맞음 / 사전 없음)·「이렇게 읽기 필요」(같은 철자 다른 소리 목록). 순수 함수 `lib/play-factory/story-words.ts`, 읽기 `story-words-server.ts`.
-- **소리 클립: TTS 하루 한도로 호출하지 않음** — 화면은 모두 「없음」. 장면 자르기도 저장소가 없어 모두 「없음」(자리 = 처음 나오는 쪽).
-- **인물 이름 규칙**: `PlayGuidePack.names?: string[]` + 이끎 편집기 「인물 이름」 칸. 여기 명시한 이름(소유격 's 포함)만 섬 1~3 영어 검사에서 뺀다 — 대문자 추측 없음. Gappu Can't Dance 는 꾸러미에 `names: ['Gappu']` 를 넣으면 W5 막음이 풀린다(꾸러미 저장은 이끎 편집기에서 — DB 쓰기 안 함).
-- **승인 ③ 준비(실행 안 함)**: 조회 — cone·pyramid·tongue 모두 shared_dictionary 에 있음(archived false) · kid_safe NULL · kid_core 없음. `dictionary_kid_core` 열 word·kid_v_level(0~2)·source(CHECK 8종)·added_at·evidence·split. SQL = kid_safe NULL→true(3) + kid_core 넣기(source `picture_book_audit`, kid_v_level 2, evidence.approval `play-admin-3-20261215`) + 되돌리기. 파일은 세션 scratchpad `approval3.sql`, sha256 `43090b7b8df740bf27be08cce3fe9d53f9c991db1dc0006af375306e2e02ddae`.
-  - Cube Cat Cone Cat 의 have·point·shape 는 책 밖 낱말(english_outside_island) — kid_core 로는 풀리지 않는다. 이끎 영어를 섬 낱말로 고치거나 섬 낱말 목록을 넓히는 결정이 필요(남은 일).
-- **계약 판 3**: `PLAY_CONTRACT_HANDOFF.md` — 미리 만날 낱말 `elements.premeet`(`readPremeet`), 낱말 클립 id, 색인 `sha256` 맵(선택), 층 표시 curriculum·story, `guide.names`. 모두 선택 칸 · 판 1 견본 그대로 읽힘(테스트). 판 2 번호는 차례 3 낭독 계약 자리로 비워 둠.
-- **「요청」 칸 처리**: 이끎 소리 누락·낭독/쪽 글 0·수 낱말 클립 = 대기(TTS 한도·확인 5 판정 전) · sha256 칸 = 계약 반영(값은 다음 소리 생성 때).
-- 남은 사람 일: 승인 ③ SQL 승인 · 「이렇게 읽기」 낱말의 읽기 적기·듣기.
-
-
 ### 차례 3 — 소리 확인 다시 채움 (2026-12-16, 한도 풀린 뒤)
 
 - 같은 명령으로 남은 45클립 생성 → 계획 91클립 전부 완료(시도 147 · 누적 오디오 6,375토큰 ≈ **$0.057**, 승인 ② 상한 $0.30 안).
@@ -276,18 +264,6 @@
 - **16 아이용 판정 AI 제안**: 미판정 CC BY 157권(쪽 글 전부)을 Claude 서브에이전트 2개(청크 4)와 Codex CLI 가 따로 판정 → `lib/play-factory/kid-judge-ai-20261216.json`. 둘 다 kids **142** · Claude all/Codex kids 3 · Claude kids/Codex hold 9 · Claude hold/Codex kids 1 · teen/hold 1(The cooking game) · kids/all 1. Codex 가 UUID 3개를 틀리게 적어 편집 거리로 맞춤, 빠진 7권은 다시 돌림. `/admin/play/kid-judge` 책마다 두 제안(ai_review)과 같음/다름 표시 — 저장·판정 아님. 142권 age_band 쓰기 SQL 은 scratchpad `approval-kid-ai.sql` — **승인 대기, 적용 안 함**. Claude 쪽 kids 이유는 대부분 공통 문장(책별 인용 아님).
 - **남은 일**: 승인 2건(아래 보고) · Mango·Missing Water 보호자 칸 「어른과 함께」 고친 뒤 개정 2 재검수 · Busy Ants 근거 쪽 바꾸기 · 보호자 칸 사실 검수(한국어 입력 인코딩 고쳐 다시).
 
-## 차례 5·6 이어서 — 13~16 (2026-12-16)
-
-- **13 링크**: `/admin/play/curation` 머리에 STEM(`/admin/play/stem`) · 아이용 판정(`/admin/play/kid-judge`) · 이야기 낱말(`/admin/play/words`) 링크(사이드바 작업 공간 수는 그대로). 도움말 `play-curation` 「머리 연결 링크」.
-- **14 유닛 저장 자리**: 새 표 없이 중심 책 `library_books.curation_metadata.play_stem_unit`(jsonb 키 하나). `stem.ts` `readStemUnit`·`withStemUnit`·`applyUnitEdit`(바뀐 칸만 · 개정 +1 · 편집자 기록)·`parseUnitEdit`·`stemUnitSeedSql`, 읽기·저장 `stem-units-server.ts`, API `POST /api/admin/play/stem-unit`(관리자 · 같은 사이트 · 개정 조건부 · 키 없으면 `dry_run` 쓰기 없음), 화면 편집기 `StemUnitEditor`. 승인 SQL(씨앗 3행 · 키 있으면 건너뜀 · 되돌리기 = 키 빼기)은 세션 scratchpad `approval-stem-units.sql` — **승인 대기, 적용 안 함**.
-- **15 시범 3권 AI 검수**(모두 `reviewer_kind:'ai_review'`, 사람 검수로 세지 않음 · `stem-pilots.ts` `AI_RECORDS`):
-  - english·fact = Codex CLI `codex exec --sandbox read-only`(gpt-6-luna, Busy Ants 2쪽 그림 첨부). Mango english 승인 · fact 고침 요청(「잎이 숨겨 준다」는 3쪽 글에 없음) · Busy Ants english·fact 고침 요청(2쪽 그림에서 다리를 셀 수 없음) · Missing Water english·fact 승인. Codex 입력에서 한국어 보호자 칸이 깨져 읽혀 보호자 칸 사실 검수는 빠짐 — 다시 받아야 함.
-  - tone_safety = 별도 Claude 서브에이전트(claude-sonnet). Busy Ants 승인 · Mango·Missing Water 고침 요청(밖 활동에 「어른과 함께」 없음, 물웅덩이 근처).
-  - 유사도 다시 잼(같은 주제 수업안 3개를 원천에서 읽어 계산 · 문장 저장 안 함): Mango 0.286(#9·#20·#30) · Busy Ants 0.182(#8·#11·#65) · Missing Water 0.200(#372·#373·#375) — 어제와 같은 값, 모두 0.3 미만. Mango 는 여유 0.014.
-  - Busy Ants 2쪽 근거 주석: Claude(약 50마리 줄, 다리 셀 수 없음)·Codex(약 27마리 줄, 다리 셀 수 없음) **둘 다 거부**. 8쪽(큰 공을 든 개미)은 「작은 동물도 힘세다」 근거로 맞음(Claude). → 다리 세기 근거를 다른 쪽·다른 책으로 바꾸거나 고리를 바꿔야 함.
-- **16 아이용 판정 AI 제안**: 미판정 CC BY 157권(쪽 글 전부)을 Claude 서브에이전트 2개(청크 4)와 Codex CLI 가 따로 판정 → `lib/play-factory/kid-judge-ai-20261216.json`. 둘 다 kids **142** · Claude all/Codex kids 3 · Claude kids/Codex hold 9 · Claude hold/Codex kids 1 · teen/hold 1(The cooking game) · kids/all 1. Codex 가 UUID 3개를 틀리게 적어 편집 거리로 맞춤, 빠진 7권은 다시 돌림. `/admin/play/kid-judge` 책마다 두 제안(ai_review)과 같음/다름 표시 — 저장·판정 아님. 142권 age_band 쓰기 SQL 은 scratchpad `approval-kid-ai.sql` — **승인 대기, 적용 안 함**. Claude 쪽 kids 이유는 대부분 공통 문장(책별 인용 아님).
-- **남은 일**: 승인 2건(아래 보고) · Mango·Missing Water 보호자 칸 「어른과 함께」 고친 뒤 개정 2 재검수 · Busy Ants 근거 쪽 바꾸기 · 보호자 칸 사실 검수(한국어 입력 인코딩 고쳐 다시).
-
 ## TTS 하루 한도 — 첫날 확인 (2026-12-16)
 
 - 도구 `node --tls-max-v1.2 scripts/kids/voice/quota-probe.mjs`(재실행 시 끝난 확인 건너뜀 · TTS 상한 10 · 7초 간격 · 429면 그날 멈춤 · 재시도 없음) · 결과 `scripts/kids/voice/checks/20261216-quota/results.json` + c1·c2·c3·c5 wav(c4 3·6·9분 wav 34MB는 커밋 안 함, 로컬만).
@@ -332,3 +308,22 @@
 - 실패 모양: 모델 시각은 클립 길이보다 짧게 눌림(마지막 끝이 실제 길이의 60~99%, 배율 1.05~1.80) · 앞 무음 무시(`clear-p02s2` 실제 첫 소리 0.40초, 모델 0.10초). 에너지 맞춤은 붙은 낱말(「I sleep」)을 못 가르고 무음 없는 경계는 음절 비례 추정에 그친다. 손 확인(ffmpeg silencedetect·틀 크기) 한 줄에서 에너지 쪽이 무음 경계 낱말은 맞고 모델이 0.3~0.5초 앞섬.
 - 정한 것: 줄 판정 `gateLine` = 모델 시각을 쓰되 낱말 수·오름차순·길이 안 + **에너지 맞춤과 기준 안 일치**, 한 낱말 줄 제외. 지금 도구로는 통과 0 → **낱말 불빛 끔, 문장 불빛만**(추정으로 채우지 않음). `cli.mjs ledger` 는 통과 줄(대기열 최신 시도=장부 요청·판정 통과·sha 일치)만 `scripts/kids/voice/queue/word-times.json` 에 쓰고 미달은 reasons 만. 장부가 아직 없어 이번 실행은 쓰지 않음.
 - 남은 사람 일: 강제 정렬 도구 설치 승인(후보 aeneas 또는 whisper-timestamped/MFA — 설치 시 `align.mjs` 에 같은 꼴 함수로 붙여 같은 기준으로 재측정) · 사람(→AI) 표시 낱말 50개 기준표.
+
+## 2026-12-16 어드민 지시 2 — 소리·책 공급·범위 (ROUND2)
+
+- **V1 대기열**: 60요청(생산 59·시험 1) · 3,223초 · 조각 통과 195 / 실패 570(25%). 원인 = 무음 수가 안 맞을 때 「가장 긴 무음」에서 잘라 문장 안 긴 쉼(말줄임·따옴표)에서 한 칸씩 밀림 + 흔들림 기준에 어긋난 조각 섞임. 고침 `4005b3c26`(글자 수 기대 경계 DP · 통과 조각만 흔들림 기준 · 요청 원본 `queue/raw/` 보관). 오늘 원본은 저장 안 돼 다시 자르기 불가 → 고침 길 58요청/567조각, 12-17~19(하루 26·26·24요청).
+- **V2 올리기**: `1784ecd9e` · 통과 조각만 `play-book-audio/<book>/<set>/<sha256>.wav` · 12권 `narration_v2`·`page_words` 씀(문장의 약 25%). 쪽 길이를 실제 WAV로 `5b785b89d`(장부 9쪽·꾸러미 6권 고침). 남음: 앞 무음 깎임만큼 `sentence_starts` 당기기.
+- **V3 한도 세기**: AI Studio 사용량(AI Simulation, 최근 1일) 총 요청 401 · 429 있음 — 모델·날짜별 숫자가 차트 안이라 「한 요청 = 1회」 **모름**.
+- **V4**: 수 클립 20조각 중 1 통과, 19조각 고침 길(12-17).
+- **V5 계약**: 판 5 `9703c455d`(수 클립 `count/1-<n>` — 앱 `word/<수>` 요청과 id 다름, 앱 확인 필요 · sha256 · `book_count`), 판 6 `1f4f7f705`(탐험 유닛), 판 4(다음 앱 층) 문서는 미커밋.
+- **W1**: 두 AI 일치 1,157낱말 `dictionary_kid_core` 적용(승인 ② · sha cc91b1e3) → 1,513행. 낱말 클립 450낱말/18요청 대기(`word_daily_max: 6`).
+- **W2·premeet**: `splitPremeet` `3beb7915d` · 12권 premeet(가르침 8 · 만남 4~184 · book_count). 다리 5%는 12권 모두 걸림 → 제안 `PLAY_BRIDGE_PROPOSAL.md`(`427435bc1`, 기준값 미변경).
+- **관문 버그**: 쪽 번호를 0부터 검사 → 1부터로 `0cfdcf2f9`. 12권 다시 12/12.
+- **W3 섬 2**: 개발 발행 5권(Visiting grandmother · Samoosas! · Whose Voice · Everyone Eats · Same Same or Different, 이끎 클립 15 `4339fc285`). 소리만 남은 초안 6권(Colours · Buttons · Types of shoes · My first pair · Can Duck Jump · Look Up, `f7624e1c3`, 줄 18개 미생성). Can Duck Jump 의 닭 「fly」 묶음은 책 글 근거 없음 — 발행 전 다시 볼 것. 막힘: Different Houses(고리 재설계) · Different Occupations(초안 미완·chef) · How the Insects(license 표기 `CC-BY-4.0`).
+- **W4**: 견주기 규칙 `784a698bd` → 새 표본 14/20 → 서수 빼고 4쪽 이상 `b0d8bea63`(옛 17/20 · 새 18/20, 문턱은 두 표본으로 고름). DB `play_loop` 재계산 안 함.
+- **W5 Ammachi**: 해시 결속으로 낡은 확정 → 두 AI 재확정, 통과.
+- **§4 STEM**: 개정 3 세 갈래 AI 검수 통과(Mango 유사도 0.286→0) · Missing Water 개정 4(물탱크 구분).
+- **§5 S1~S5**: `326301c3a` · 승인 ③ 카탈로그 19,835행(`play_usage` 19,823+12 · `content_age`). S4: 2~3단계 입고 10권 · 다리 없는 책 0. 입고 후보 StoryWeaver 2~3단계 130권 모두 권리 hold(/read 401).
+- **§6**: `/admin/play/review-sheet` `475d91978` — 브라우저 확인 못 함(3000 서버 꺼짐).
+- **§7 독립 검토**: 1~5 통과(파일 241 해시 일치 · 순서 · 1,157 집합 동일 · 영어만 · 견본 18/18). 앱 지적 두 커밋: `ca119064c` 어드민 소유(오탐), `3b7e8de52` 어드민 세션이 앱 소유 `lib/play-content` 고침 — 같은 유형 `3c5ffc141`·`2a762fa86`·`d75e0b100`. 이후 어드민은 `lib/play-content` 를 고치지 않는다.
+- **미커밋**: `voice-g1.json`(다른 세션 변경과 섞임 · 섬 2 이끎 15클립 색인 포함 · 한국어 핍 색인 2건 파일 없음) · 계약 문서 판 4 + 앱 요청 두 줄.
