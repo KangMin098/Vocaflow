@@ -202,6 +202,7 @@ export default async function LandingPage() {
           <div className="mt-12">
             <ToneTabs
               label="학습 모듈"
+              quiet
               items={MODULES.map((m) => ({
                 id: m.id,
                 label: m.name,

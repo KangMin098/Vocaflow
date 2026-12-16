@@ -26,7 +26,11 @@ export type ToneTab = {
   panel: React.ReactNode
 }
 
-export function ToneTabs({ items, label }: { items: ToneTab[]; label: string }) {
+/**
+ * `quiet` — 고르지 않은 탭은 중립 면(바탕 · 테두리), 고른 탭과 패널만 그 모듈 색.
+ * 여러 진한 색 블록이 한 줄에 늘어서 강조색이 흩어지는 것을 막는다(대문 · 2026-12-17).
+ */
+export function ToneTabs({ items, label, quiet = false }: { items: ToneTab[]; label: string; quiet?: boolean }) {
   const [active, setActive] = useState(0)
   const base = useId()
   const refs = useRef<(HTMLButtonElement | null)[]>([])
@@ -62,7 +66,7 @@ export function ToneTabs({ items, label }: { items: ToneTab[]; label: string }) 
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKey(e, i)}
               data-shape="keep"
-              className={`${DEEP_CLASS[t.tone]} relative flex min-h-[150px] flex-col overflow-hidden p-5 text-left text-[var(--t1)] transition-[filter] duration-[var(--dur-quick)] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] lg:min-h-[167px] ${
+              className={`${quiet && !on ? 'border border-[var(--bd)] bg-[var(--bg2)]' : DEEP_CLASS[t.tone]} relative flex min-h-[150px] flex-col overflow-hidden p-5 text-left text-[var(--t1)] transition-[filter] duration-[var(--dur-quick)] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] lg:min-h-[167px] ${
                 on ? 'rounded-t-[14px] rounded-b-none lg:-mb-2 lg:pb-7' : 'rounded-[14px]'
               }`}
             >
