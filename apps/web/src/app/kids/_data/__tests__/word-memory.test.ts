@@ -112,3 +112,17 @@ describe('newWordsToday (STEM §3.4 하루 새 낱말)', () => {
     expect(newWordsToday(ev, ['loom', 'sun', 'Moon'], now)).toBe(2) // moon, loom
   })
 })
+
+describe('S5 미리 만난 낱말 다시 만나기', () => {
+  it('그림 있고 증거 없고 오늘 전에 만난 낱말만, 먼저 만난 순으로 자리만큼', async () => {
+    const { metReviewDue } = await import('../word-memory')
+    const now = new Date('2026-12-16T03:00:00Z') // KST 12:00
+    const met = new Map([['loom', new Date('2026-12-14T01:00:00Z')], ['kite', new Date('2026-12-13T01:00:00Z')], ['cat', new Date('2026-12-12T01:00:00Z')], ['sun', new Date('2026-12-15T16:00:00Z')], ['zzz', new Date('2026-12-10T00:00:00Z')]])
+    const pool = new Set(['loom', 'kite', 'cat', 'sun'])
+    const evidence = [{ word: 'cat', correct: true, at: new Date('2026-12-12T02:00:00Z') }]
+    expect(metReviewDue(met, evidence, pool, now, 5)).toEqual(['kite', 'loom']) // cat 증거 있음 · sun 오늘(KST) · zzz 그림 없음
+    expect(metReviewDue(met, evidence, pool, now, 1)).toEqual(['kite'])
+    expect(metReviewDue(met, evidence, pool, now, 0)).toEqual([])
+  })
+})
+

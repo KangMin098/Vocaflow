@@ -33,6 +33,8 @@ export interface GuideMomentsRecord {
   dictation?: DictationRecord | null
   /** 책 앞에서 미리 만난 낱말(STEM §3.4, 소문자). 채점 없음 — 「만난 낱말」 수와 그 책의 아는 낱말 계산에만 쓴다. 옛 행에는 없다. */
   met?: string[]
+  /** 미리 만난 낱말 중 발행 책 3권 이상에 나오는 것(STEM §3.4) — 서버가 꾸러미 book_count 로 정한다. 다시 만나기 후보. 옛 행에는 없다. */
+  metReview?: string[]
   /** 책 끝 화면을 지난 시각(ISO, 서버 시계) — 되먹임 `finishedShare`. 옛 행에는 없다. */
   endedAt?: string | null
   /** 이미 끝까지 읽은 책을 내 책장에서 다시 연 읽기(서버가 앞선 기록으로 판정). 처음 만나는 것이 아니므로 스스로 근거·계단에 넣지 않는다. 옛 행에는 없다. */
@@ -98,6 +100,21 @@ export function acceptMet(sent: unknown, allowed: readonly string[], existing: r
   const ok = new Set(allowed.map(word => word.toLowerCase()))
   const met = sent.filter((word): word is string => typeof word === 'string').map(word => word.toLowerCase()).filter(word => ok.has(word))
   return met.length ? [...new Set([...(existing ?? []), ...met])] : null
+}
+
+/** 서버: 미리 만난 낱말 중 꾸러미 book_count 가 min 이상인 것만(모르는 수는 넣지 않는다). */
+export function metForReview(met: readonly string[], bookCounts: Readonly<Record<string, number>>, min: number): string[] {
+  return met.filter(word => (bookCounts[word] ?? 0) >= min)
+}
+
+/** 다시 만나기 후보로 정해진 미리 만난 낱말 → 처음 만난 시각(가장 이른 읽기). */
+export function guideMetReview(rows: readonly GuideMomentsRow[]): Map<string, Date> {
+  const out = new Map<string, Date>()
+  for (const row of rows) for (const word of row.moments.metReview ?? []) {
+    const at = new Date(row.readAt), key = word.toLowerCase()
+    if (Number.isFinite(at.getTime()) && (!out.has(key) || at < out.get(key)!)) out.set(key, at)
+  }
+  return out
 }
 
 /** 미리 만난 낱말 전부(소문자·중복 없음) — 간격 복습 근거가 아니다(정답·오답이 없다). */

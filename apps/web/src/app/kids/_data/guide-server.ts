@@ -131,14 +131,14 @@ async function readRows(db: SupabaseClient, statuses: string[]): Promise<{ bundl
 }
 
 /** 서버 전용: 정답이 든 원본 꾸러미(판정·한 줄용). 아이 화면으로 내보내지 않는다. */
-export async function loadGuidePack(bookId: string, childId: string): Promise<{ pack: PlayGuidePack; revision: number; title: string; premeet: string[]; layers: Record<string, 'curriculum' | 'story'> } | null> {
+export async function loadGuidePack(bookId: string, childId: string): Promise<{ pack: PlayGuidePack; revision: number; title: string; premeet: string[]; layers: Record<string, 'curriculum' | 'story'>; bookCounts: Record<string, number> } | null> {
   const db = createAdminClient() as unknown as SupabaseClient
   const dev = devGuideBranchOpen(childId)
   const { bundles, books } = await readRows(db, dev ? ['approved', 'draft'] : ['approved'])
   const row = bundles.find(item => item.book_id === bookId)
   if (!row?.elements.guide) return null
   if (!guideReadable(row, childId).ok) return null
-  return { pack: row.elements.guide, revision: row.revision, title: books.get(bookId)?.title ?? '', premeet: readPremeet(row.elements).words.map(word => word.word), layers: Object.fromEntries(readPremeet(row.elements).words.map(word => [word.word, word.layer])) }
+  return { pack: row.elements.guide, revision: row.revision, title: books.get(bookId)?.title ?? '', premeet: readPremeet(row.elements).words.map(word => word.word), layers: Object.fromEntries(readPremeet(row.elements).words.map(word => [word.word, word.layer])), bookCounts: Object.fromEntries(readPremeet(row.elements).words.flatMap(word => typeof word.book_count === 'number' ? [[word.word, word.book_count]] : [])) }
 }
 
 /** 이끎이 붙은 책 목록(아이 화면 값 — 정답 없음). */

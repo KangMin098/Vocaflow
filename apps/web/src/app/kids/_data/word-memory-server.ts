@@ -1,6 +1,6 @@
 // apps/web/src/app/kids/_data/word-memory-server.ts
 import { guideMomentsStore } from './guide-moments-store'
-import { guideGrowthReceipts, guideMetWords } from '@/lib/play-content/guide-moments'
+import { guideGrowthReceipts, guideMetReview, guideMetWords } from '@/lib/play-content/guide-moments'
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { KidsActivity, KidsWord } from '@/components/kids/contracts'
@@ -9,7 +9,7 @@ import { guardianClient, ownedChild } from './profiles'
 import { loadKidsCourse } from './load-course'
 import { confirmationKey } from '@/lib/play-content/output-confirmations'
 import { createSupabaseOutputConfirmations } from './play-motto-db'
-import { kstDayStartOf, newWordsToday, receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
+import { kstDayStartOf, metReviewDue, newWordsToday, REVIEW_DAILY_MIN, receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
 import { computeGrowth, independentStair, independentWeekGain, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
 type ReceiptResponse = { kind?: unknown; correct?: unknown; assisted?: unknown; firstResponse?: unknown }
@@ -131,7 +131,13 @@ export async function loadPlayReview(childId: string, now: Date, limit?: number)
     if (words.size < 3) return { due: [], pool: [], week }
     const memories = reviewWords(evidence, now, limit).filter(memory => words.has(memory.word))
     const due = memories.map(memory => words.get(memory.word)!)
-    const choices = Object.fromEntries(memories.map(memory => [memory.word, reviewChoiceCount(memory)]))
+    const choices: Record<string, 2 | 3 | 4> = Object.fromEntries(memories.map(memory => [memory.word, reviewChoiceCount(memory)]))
+    // 미리 만난 낱말(3권 이상) — 하루 묶음에 남은 자리만큼 첫 다시 만나기로 올린다(보기 2개, 성공 경험). 못 읽으면 더하지 않는다.
+    const room = (limit ?? REVIEW_DAILY_MIN) - due.length
+    if (room > 0) {
+      const met = guideMetReview(await guideMomentsStore(db, guardianId).list(childId).catch(() => []))
+      for (const word of metReviewDue(met, evidence, new Set(words.keys()), now, room)) { due.push(words.get(word)!); choices[word] = 2 }
+    }
     return { due, pool: [...words.values()], week, choices }
   } catch {
     return { due: [], pool: [], week: [] }

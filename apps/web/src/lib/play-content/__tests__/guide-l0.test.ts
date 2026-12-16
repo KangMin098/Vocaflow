@@ -178,4 +178,12 @@ describe('미리 만난 낱말 기록(D1)', () => {
     const row = (met?: string[]) => ({ childId: 'c', bookId: 'b', readAt: 'x', moments: { met } }) as never
     expect(guideMetWords([row(['loom']), row(['Loom', 'kite']), row()])).toEqual(['loom', 'kite'])
   })
+  it('S5: 3권 이상 낱말만 복습 후보, 가장 이른 읽기 시각', async () => {
+    const { metForReview, guideMetReview } = await import('../guide-moments')
+    expect(metForReview(['loom', 'kite', 'cat'], { loom: 3, kite: 2 }, 3)).toEqual(['loom'])
+    const row = (readAt: string, metReview?: string[]) => ({ childId: 'c', bookId: 'b', readAt, moments: { metReview } }) as never
+    const m = guideMetReview([row('2026-12-10T00:00:00Z', ['loom']), row('2026-12-08T00:00:00Z', ['Loom', 'cat']), row('bad', ['x']), row('2026-12-09T00:00:00Z')])
+    expect([...m.keys()]).toEqual(['loom', 'cat'])
+    expect(m.get('loom')!.toISOString()).toBe('2026-12-08T00:00:00.000Z')
+  })
 })

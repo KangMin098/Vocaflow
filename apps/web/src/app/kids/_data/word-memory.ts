@@ -106,6 +106,18 @@ export function reviewWords(evidence: readonly WordEvidence[], now: Date, limit?
   return due.slice(0, limit ?? reviewDailyLimit(due.length))
 }
 
+/**
+ * 미리 만난 낱말(발행 책 3권 이상 · STEM §3.4) 중 다시 만나기에 처음 올릴 것: 그림 보기가 있고(pool) 아직 기억 증거가 없으며
+ * 오늘(한국 날짜) 전에 만난 낱말 — 만난 날 바로 다시 묻지 않는다. 먼저 만난 순, room 개까지.
+ */
+export function metReviewDue(metReview: ReadonlyMap<string, Date>, evidence: readonly WordEvidence[], pool: ReadonlySet<string>, now: Date, room: number): string[] {
+  if (room <= 0) return []
+  const seen = new Set(evidence.map(item => item.word.toLowerCase()))
+  const start = kstDayStartOf(now).getTime()
+  return [...metReview].filter(([word, at]) => pool.has(word) && !seen.has(word) && at.getTime() < start)
+    .sort((a, b) => a[1].getTime() - b[1].getTime() || a[0].localeCompare(b[0])).slice(0, room).map(([word]) => word)
+}
+
 /** 보기 수 조절: 잊어 가는 낱말은 2개(성공 경험), 자리 잡은 낱말은 4개(더 어려운 인출), 그 사이는 3개. */
 export function reviewChoiceCount(memory: Pick<WordMemory, 'retrievability' | 'reviews' | 'lapses'>): 2 | 3 | 4 {
   if (memory.retrievability < 0.6 || memory.lapses > 0) return 2

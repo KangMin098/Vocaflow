@@ -6,7 +6,8 @@ import { guardianClient, ownedChild, UUID } from './profiles'
 import { loadGuideBooks, loadGuidePack } from './guide-server'
 import { guideMomentsStore } from './guide-moments-store'
 import { checkedValue, judgeGuideCheck, laterLine, replyChoices } from '@/lib/play-content/guide-view'
-import { emptyMoments, weekMoments, finishedBookIds, isReread, type GuideMomentsPort, type GuideMomentsRecord, type GuideMomentsRow, acceptMet } from '@/lib/play-content/guide-moments'
+import { emptyMoments, weekMoments, finishedBookIds, isReread, type GuideMomentsPort, type GuideMomentsRecord, type GuideMomentsRow, acceptMet, metForReview } from '@/lib/play-content/guide-moments'
+import { STORY_MEET } from '@/lib/play-content/story-meet'
 import { koreanChildText } from '@/lib/play-content/scope'
 import { dictationAssisted, dictationPage, judgeDictation, GUIDE_DICTATION_KINDS, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
@@ -78,7 +79,7 @@ export async function saveGuideMoments(childId: string, bookId: string, readAt: 
   if (patch.sayOne && ['heard', 'tried', 'skipped'].includes(patch.sayOne)) m.sayOne = patch.sayOne
   // 미리 만난 낱말: 그 꾸러미의 premeet 에 있는 낱말만(클라이언트 값은 거른다).
   const met = acceptMet(patch.met, found.premeet, m.met)
-  if (met) m.met = met
+  if (met) { m.met = met; m.metReview = metForReview(met, found.bookCounts, STORY_MEET.reviewMinBooks) }
   if (patch.readMode && ['listen', 'together', 'echo', 'alone', 'walk'].includes(patch.readMode)) m.readMode = patch.readMode
   if (patch.ended === true && !m.endedAt) m.endedAt = new Date().toISOString()
   if (patch.ended && m.estimate !== null && m.check && !m.reread) {
