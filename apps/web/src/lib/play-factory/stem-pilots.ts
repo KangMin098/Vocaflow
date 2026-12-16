@@ -423,7 +423,40 @@ const AI_RECORDS_R3: Record<string, { reviews: GuideReview[]; similarityCheck: S
   },
 }
 
-export const STEM_PILOT_UNITS: readonly ExplorationUnit[] = STEM_PILOT_UNITS_R3_DRAFT.map((u) => {
+export const STEM_PILOT_UNITS_R3: readonly ExplorationUnit[] = STEM_PILOT_UNITS_R3_DRAFT.map((u) => {
   const r = AI_RECORDS_R3[u.id]
   return r ? { ...u, reviews: [...(u.reviews ?? []), ...r.reviews], similarityCheck: r.similarityCheck, evidenceChecks: r.evidenceChecks ? [...(u.evidenceChecks ?? []), ...r.evidenceChecks] : u.evidenceChecks } : u
+})
+
+// ── 개정 4(2026-12-16) — 개정 3 english 검수의 보완 제안: 1쪽 「The tank」(마을 저수지, 말라 감)와 13쪽 언덕 위 저수지(가득 참)를 화면 글에서 구분한다.
+// 글 수준 편집만(steps.*.en) — 쪽·보기·정답·고리는 그대로. Missing Water 하나만 바뀐다(다른 두 유닛은 개정 3 유지).
+export const REVISION_4_EDITOR = 'ai:claude:stem-revision'
+export const REVISION_4_EDITS: Record<string, UnitEdit> = {
+  'stem-pilot-i6-missing-water': {
+    steps: {
+      wonder: 'The tank in the village is dry. What will happen if the rain comes? Pick a picture.',
+      find_out: 'Put the pictures in order: the full tank up the hill, the rain, the water runs down.',
+    },
+  },
+}
+
+/** 개정 4 본문(검수 기록 제외) — 개정 3 에 applyUnitEdit(편집 없는 유닛은 개정 그대로). */
+export const STEM_PILOT_UNITS_R4_DRAFT: readonly ExplorationUnit[] = STEM_PILOT_UNITS_R3.map((u) => (REVISION_4_EDITS[u.id] ? applyUnitEdit(u, REVISION_4_EDITS[u.id]!, REVISION_4_EDITOR).unit : u))
+
+const AT_R4 = '2026-12-16T13:00:00.000Z'
+// 개정 4 재검수(ai_review — 사람 검수로 세지 않음) · 검수자 셋 모두 다름: english = 별도 Claude 서브에이전트(opus) · fact = Codex CLI(gpt-6-luna, UTF-8 stdin 프롬프트 안 JSON · ECHO 한국어 일치) · tone_safety = 별도 Claude 서브에이전트(sonnet). 유사도는 개정 4 unitTexts 로 다시 잼.
+const AI_RECORDS_R4: Record<string, { reviews: GuideReview[]; similarityCheck: StemSimilarityCheck }> = {
+  'stem-pilot-i6-missing-water': {
+    reviews: [
+      { role: 'english', actor: 'ai:claude-subagent:stem-english', at: AT_R4, decision: 'approved', revision: 4, note: "wonder 의 'The tank in the village'와 find_out 의 'the full tank up the hill'로 1쪽 마을 저수지와 13쪽 언덕 위 저수지가 분명히 구분되고, 정답 순서 [13,17,18]·18쪽 근거·책 본문과 맞습니다. 1쪽 원문은 'almost dry'라 'dry'는 단순화지만 초급용으로 허용할 만합니다.", reviewer_kind: 'ai_review', ai_model: 'claude-opus' },
+      { role: 'fact', actor: 'ai:codex-cli:stem-fact', at: AT_R4, decision: 'approved', revision: 4, note: '영어 문장과 장면 순서는 책 쪽 글로 뒷받침됩니다. 근거 쪽 5·13·17·18은 언덕 위 저수지, 비, 물의 흐름에 맞고 evidence_page 18도 둑이 넘쳐 개울이 흐르는 주장에 맞습니다. 보호자 칸의 물이 낮은 쪽으로 흐른다는 설명과 쟁반 관찰 활동은 상식에 부합합니다.', reviewer_kind: 'ai_review', ai_model: 'gpt-6-luna' },
+      { role: 'tone_safety', actor: 'ai:claude-subagent:tone-safety', at: AT_R4, decision: 'approved', revision: 4, note: '어조가 따뜻하고 부담이 없으며 낙인·효과 단정이 없습니다. 활동은 집 안 식탁에서 어른과 함께 물 한 숟가락·수건, 창가에서 빗방울 보기뿐이라 불·칼·작은 부품·화학물질·물가 활동이 없습니다.', safetyChecklist: true, reviewer_kind: 'ai_review', ai_model: 'claude-sonnet' },
+    ],
+    similarityCheck: { revision: 4, score: 0.2, ok: true, flagged: 0, plans: [372, 373, 375], at: AT_R4, by: 'ai:claude:stem-similarity' },
+  },
+}
+
+export const STEM_PILOT_UNITS: readonly ExplorationUnit[] = STEM_PILOT_UNITS_R4_DRAFT.map((u) => {
+  const r = AI_RECORDS_R4[u.id]
+  return r ? { ...u, reviews: [...(u.reviews ?? []), ...r.reviews], similarityCheck: r.similarityCheck } : u
 })

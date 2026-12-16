@@ -163,7 +163,7 @@ describe('탐험 유닛 저장(play_stem_unit)·편집', () => {
   it('시범 3권 검수 기록은 모두 ai_review(사람 검수 없음) · 유사도 기록 0.3 미만', async () => {
     const { STEM_PILOT_UNITS: P } = await import('../stem-pilots')
     for (const u of P) {
-      expect(u.reviews?.length).toBe(9)
+      expect(u.reviews?.length).toBe(u.contentRevision === 4 ? 12 : 9)
       expect(u.reviews!.every(r => r.reviewer_kind === 'ai_review' && !!r.ai_model)).toBe(true)
       expect(u.similarityCheck!.score).toBeLessThan(0.3)
     }
@@ -183,7 +183,7 @@ describe('탐험 유닛 저장(play_stem_unit)·편집', () => {
     expect(unitTexts(ants!).join(' ')).not.toMatch(/legs/)
   })
   it('개정 3: 그 개정의 AI 검수 셋이 모두 승인(검수자 셋 모두 다름)·유사도 0.25 이하·밖 활동 어른과 함께·물가 없음', async () => {
-    const { STEM_PILOT_UNITS: P, REVISION_3_EDITS } = await import('../stem-pilots')
+    const { STEM_PILOT_UNITS_R3: P, REVISION_3_EDITS } = await import('../stem-pilots')
     const { unitPublishGate } = await import('../stem')
     for (const u of P) {
       expect(u.contentRevision).toBe(3)
@@ -207,6 +207,23 @@ describe('탐험 유닛 저장(play_stem_unit)·편집', () => {
     expect(ants!.evidenceChecks!.find(e => e.revision === 3)).toMatchObject({ page: 8, decision: 'confirmed' })
     expect(water!.parent.findAtHomeKo).toContain('집 안 창가')
     expect(water!.parent.homeTryKo).toContain('어른과 함께')
+  })
+  it('개정 4: Missing Water 만 글 수준 편집(두 저수지 구분)·개정 4 AI 검수 셋 승인·다른 유닛은 개정 3', async () => {
+    const { STEM_PILOT_UNITS: P, STEM_PILOT_UNITS_R3: R3 } = await import('../stem-pilots')
+    expect(P.map(u => u.contentRevision)).toEqual([3, 3, 4])
+    const water = P[2]!, before = R3[2]!
+    expect(water.steps.wonder!.en).toContain('The tank in the village is dry')
+    expect(water.steps.find_out!.en).toContain('the full tank up the hill')
+    expect(water.steps.find_out!.answer).toEqual(before.steps.find_out!.answer)
+    expect(water.steps.wonder!.options).toEqual(before.steps.wonder!.options)
+    expect(water.loop).toEqual(before.loop)
+    expect(water.parent).toEqual(before.parent)
+    const cur = water.reviews!.filter(r => r.revision === 4)
+    expect(cur.map(r => r.role).sort()).toEqual(['english', 'fact', 'tone_safety'])
+    expect(new Set(cur.map(r => r.actor)).size).toBe(3)
+    expect(cur.every(r => r.decision === 'approved' && r.reviewer_kind === 'ai_review')).toBe(true)
+    expect(water.similarityCheck!.revision).toBe(4)
+    expect(P[0]).toEqual(R3[0]); expect(P[1]).toEqual(R3[1])
   })
   it('applyUnitEdit 은 근거 쪽·보기·정답·고리·능력도 바꾸고 개정 +1', async () => {
     const { applyUnitEdit } = await import('../stem')
