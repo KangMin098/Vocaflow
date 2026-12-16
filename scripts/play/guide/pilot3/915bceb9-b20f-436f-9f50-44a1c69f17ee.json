@@ -41,7 +41,7 @@
       "kind": "repeat",
       "note_ko": "동물을 가리키며 swim, jump, run 을 몸으로 따라 해요"
     },
-    "home_mission_ko": "넓고 안전한 곳에서 jump, run, walk 를 몸으로 해 보며 영어로 말해요",
+    "home_mission_ko": "넓고 안전한 곳에서 어른과 함께 jump, walk 를 몸으로 해 보며 영어로 말해요",
     "talk_card": {
       "question_ko": "오리는 무엇을 할 수 있어?",
       "answer_en": "It can swim."
@@ -50,7 +50,7 @@
       "version": 1,
       "grade": "B",
       "island": 2,
-      "learnKo": "연못가 동물들을 날개가 있는 동물과 없는 동물로 나눠 모아 봐요",
+      "learnKo": "책에 나온 말대로 7쪽 친구들을 할 수 있는 일 자리로 옮겨 보고, 날 수 있다고 나온 친구를 찾아요",
       "loop": {
         "kind": "sort_pattern",
         "question_en": "Are the animals the same?",
@@ -65,11 +65,11 @@
         },
         "estimate_scored": false,
         "signals": [
-          "p7 「Between them all, these animals can swim, jump, fly, run, slither, walk, and crawl.」",
-          "날개 있음 3(나비·닭·오리) · 날개 없음 3(말·개구리·뱀)",
-          "오른쪽 울타리 뒤 아기 1(동물 아님 — 제외)"
+          "p0 「Duck can swim」 · p1 「Frog can jump, but it cannot fly」 · p2 「Butterfly can fly」 · p3 「Horse can run」 · p4 「Snake can slither」 · p5 「Chicken can walk」",
+          "본문이 날 수 있다고 말한 동물 = 나비 하나(오리·닭은 난다는 문장이 없다 — fly 모둠에 넣지 않는다)",
+          "7쪽 한 장면에 본문의 일곱(동물 여섯 + 울타리 뒤 아기 p6 crawl)이 모두 나온다 — 본문 7쪽이 이들을 함께 말하므로 아기도 crawl 자리로 넣는다"
         ],
-        "reason": "7쪽 한 장면에 책의 동물 여섯이 모두 나와 날개 있는 동물끼리 끌어 모으는 확인이 된다 — 섬 2 모으기(종류)."
+        "reason": "7쪽 한 장면의 일곱을 본문이 쪽마다 말한 「할 수 있는 일」 자리로 옮기면 모두 다른 일이고(어림 same/different 확인), 날 수 있다고 나온 것은 나비뿐임을 fly 자리로 확인한다 — 섬 2 모으기(종류). 날개 모양 같은 그림 추정은 근거로 쓰지 않는다."
       },
       "page_notes": {
         "page": 7,
@@ -81,34 +81,40 @@
             "group": "fly"
           },
           {
-            "label": "hen",
+            "label": "chicken",
             "x": 74,
             "y": 59,
-            "group": "fly"
+            "group": "walk"
           },
           {
             "label": "duck",
-            "x": 54,
-            "y": 80,
-            "group": "fly"
+            "x": 53,
+            "y": 84,
+            "group": "swim"
           },
           {
             "label": "horse",
-            "x": 44,
-            "y": 30,
-            "group": "no fly"
+            "x": 45,
+            "y": 28,
+            "group": "run"
           },
           {
             "label": "frog",
-            "x": 17,
-            "y": 66,
-            "group": "no fly"
+            "x": 18,
+            "y": 63,
+            "group": "jump"
           },
           {
             "label": "snake",
             "x": 77,
             "y": 44,
-            "group": "no fly"
+            "group": "slither"
+          },
+          {
+            "label": "baby",
+            "x": 91,
+            "y": 42,
+            "group": "crawl"
           }
         ]
       },
@@ -132,10 +138,10 @@
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "point": {
-          "parentKo": "7쪽을 봐. 날개가 있는 동물만 골라 한쪽으로 모아 보자. 울타리 뒤 아기는 빼고.",
-          "parentTipKo": "꽃 사이 작은 나비도 날개가 있어요.",
-          "en": "Three animals can fly.",
-          "pipKo": "날개 있는 친구들을 모아 줘!",
+          "parentKo": "7쪽을 봐. 책에서 저마다 할 수 있다고 한 일을 떠올리며 하나씩 그 자리로 옮겨 보자. 울타리 뒤 아기도 있어. 날 수 있다고 나온 친구는 누구일까?",
+          "parentTipKo": "2쪽 「Butterfly can fly」를 다시 펼쳐 봐도 돼요. 오리와 닭은 책에 난다는 말이 없어요.",
+          "en": "The animals cannot all fly.",
+          "pipKo": "책에서 날 수 있다고 한 친구를 찾아 줘!",
           "replies": [
             "모아 보니 알겠지?",
             "잘 찾았네!",
@@ -144,10 +150,10 @@
           "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요."
         },
         "link": {
-          "parentKo": "집이나 그림책에서 날개 있는 동물을 찾아 보자.",
+          "parentKo": "집이나 그림책에서 날 수 있는 동물을 찾아 보자.",
           "parentTipKo": "사진이나 그림 속 동물이어도 충분해요.",
-          "en": "Where is a bird?",
-          "pipKo": "날개 있는 동물을 찾으면 알려 줘!",
+          "en": "Can it fly?",
+          "pipKo": "날 수 있는 동물을 찾으면 알려 줘!",
           "replies": [
             "우와, 그런 것도 있구나!",
             "하나 더 찾아볼까?",

@@ -384,7 +384,7 @@
    "id": "915bceb9-b20f-436f-9f50-44a1c69f17ee-link",
    "role": "model",
    "lang": "en",
-   "text": "Where is a bird?",
+   "text": "Can it fly?",
    "new": true
   },
   {
@@ -398,7 +398,7 @@
    "id": "915bceb9-b20f-436f-9f50-44a1c69f17ee-point",
    "role": "model",
    "lang": "en",
-   "text": "Three animals can fly.",
+   "text": "The animals cannot all fly.",
    "new": true
   },
   {
@@ -735,6 +735,27 @@
    "role": "model",
    "lang": "en",
    "text": "The grey cat is long.",
+   "new": true
+  },
+  {
+   "id": "38e3cd7e-b560-459d-b290-2197ef39b62b-link",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is the wood?",
+   "new": true
+  },
+  {
+   "id": "38e3cd7e-b560-459d-b290-2197ef39b62b-open",
+   "role": "model",
+   "lang": "en",
+   "text": "Are the houses the same?",
+   "new": true
+  },
+  {
+   "id": "38e3cd7e-b560-459d-b290-2197ef39b62b-point",
+   "role": "model",
+   "lang": "en",
+   "text": "The houses are different.",
    "new": true
   }
  ]
