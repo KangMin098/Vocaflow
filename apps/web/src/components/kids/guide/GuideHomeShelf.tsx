@@ -6,6 +6,8 @@ import { BookOpen } from 'lucide-react'
 import { GuideBookFlow, type GuideFlowActions } from './GuideBookFlow'
 import { PlayGuideMailCard } from './PlayGuideMailCard'
 import type { GuideBook } from './guide-types'
+import { keepBook } from '@/lib/play-device/book-store'
+import { guideBookClips, upcomingGuideBooks } from './guide-clips'
 import { flushOutbox } from '@/lib/play-content/guide-outbox'
 
 /** 보낼 함 한 건이 응답 없이 멈추면 뒤가 영영 막힌다 — 10초를 넘기면 실패로 셈한다 */
@@ -43,6 +45,12 @@ export function GuideHomeShelf({ childId, actions }: { childId: string; actions:
     window.addEventListener('online', refresh)
     return () => window.removeEventListener('online', refresh)
   }, [refresh])
+  // B5 내일 책: 오늘 책과 그다음 책의 클립을 미리 기기에 보관한다(연결이 있을 때만 · 대조는 책을 열 때).
+  useEffect(() => {
+    if (typeof caches === 'undefined' || (typeof navigator !== 'undefined' && navigator.onLine === false)) return
+    const read = new Set(mail.map(item => item.bookId))
+    for (const book of upcomingGuideBooks(books, read)) void keepBook(book.id, guideBookClips(book)).catch(() => undefined)
+  }, [books, mail])
   const next = nextGuideBook(books, mail)
   if (!next && !mail.length) return null
   return <section className="play-guide-home" aria-label="오늘의 책과 우편">

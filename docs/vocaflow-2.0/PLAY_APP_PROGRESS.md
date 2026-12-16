@@ -153,5 +153,27 @@
 - 12-16 D7 낱말 사다리: 600 뒤 800·1000·1300·1600, 이어 500씩 끝없이(`WORD_MILESTONES_LADDER`) — 배지·나무는 기존 WORD_MILESTONES 그대로
 - 12-16 D8 보호자 칸 「책 앞에서 만난 낱말」: 낱말마다 층(교육과정/이야기 낱말) 표시(guide 행 `moments.met` × 팩 `premeet` 층)
 - 12-16 C3 해시 불일치 기록: `play_clip_check {result: mismatch|fetch, kind: guide|word|narration|other}` — id·책 id 는 보내지 않음. DB 허용 목록은 20261216120000 으로 적용(12-16 사용자 승인 · sha256 5ff79464… · 허용 158종 = 실측 138 + 누락 20, play_kid_action 포함)
+- 12-16 C1 기기 보관 20권(`lib/play-device/book-store.ts`): 책을 열면 대조를 통과한 클립만 캐시 `everyen-play-guide-books-v1` 에 책 단위로 보관, 최근 20권(GUIDE_FLOW.deviceBookLimit) 넘으면 가장 오래된 책의 클립을 지움(다른 보관 책이 쓰는 클립은 남김). 서비스 워커가 이 캐시에서도 미디어를 꺼냄(오프라인). 개인 정보 없음(공개 주소·책 id 순서만)
+- 12-16 C2 내일 책: 홈 선반이 오늘 책과 다음 책(안 읽은 이끎 책 앞 2권)의 클립을 연결 중일 때 미리 보관(`guide-clips.ts`). 대조는 책을 열 때
+- 12-16 C4 받은 크기 실측(저장소 파일): 이끎 클립 59개 8.1MB(책 10권 · 권당 약 0.8MB). 낭독은 꾸러미별로 따로 — 실기기 보관 크기는 `storedBooks()` 가 실측(걷기에서 기록)
 - 12-15 STEM L7 보호자 탐험 칸(`GuardianExploreCard`): 만나는 것·질문 2·집에서 해 보기(준비물)·찾아보기·헷갈리는 생각·이번 주에 한 생각(능력 표시), 빈 칸 생략. CODE_DONE(테스트 2). 마운트·데이터는 탐험 유닛 발행(어드민 L5) 뒤 — 지금 유닛 0. 탐험 유닛 다섯 걸음 아이 화면도 같은 이유로 대기(근거 규칙은 `exploreEvidence`).
 - 12-15 독립 검토 재실행(별도 에이전트, 220fc090b~1..HEAD): 1 PASS · 2 PASS(받아쓰기 정답은 원래 보이는 책 글 — 쓰기 스스로 근거로는 약함, 기록) · 3 PASS · 4 PASS · 5 PARTIAL(기기 음성 0, 클립 해시 대조 없음 → B5 미리 받기·해시와 함께, 낭독 파일 뒤) · 6 이 세션 커밋은 PASS(지적된 64bb54155·0300e73c8 은 다른 세션의 어드민 W4/W5·책 사다리 커밋) · 7 PASS. 지적 「오프라인 짚기가 맞음 연출」은 GuideCheck 가 correct 를 쓰지 않고(GuideCheck.tsx:25) 오프라인이면 나란히 보기를 건너뛰어 해당 없음. 오프라인 받아쓰기 응답도 보낼 함에 담도록 고침(같은 날).
+
+## 되먹임 값 대응표(V5 · 2026-12-16 · 보내기는 단계 G)
+
+`PLAY_GUIDE_FEEDBACK_CONTRACT.md` §2 의 각 값이 앱의 어느 기록에서 나오는지. 원천 행은 `play_guide_moments`(child_id · book_id · read_at · `moments` jsonb = `GuideMomentsRecord`). 집계는 책(book_id)별 · 서로 다른 child_id 기준.
+
+| 계약 값 | 앱 원천 | 계산 | 상태 |
+| --- | --- | --- | --- |
+| `bookId` | 행 `book_id` | 그대로 | 있음 |
+| `children` | 행 `child_id` | 책별 서로 다른 수 | 있음 |
+| `leadShare` | `moments.lead`('adult'·'pip') + `laterLine` | parent = lead='adult' · pip = lead='pip' 이고 laterLine 없음 · later = laterLine 있음 | 있음(「나중에」는 laterLine 으로 판별) |
+| `openChoiceShare` | `moments.estimate` | 보기(쪽 번호 문자열)별 비율 | 있음 |
+| `loopKind` | 꾸러미 `guide.loop.kind` | 책 단위 상수 | 판 2 꾸러미에만 |
+| `estimateDiffShare` | `moments.matched` | matched=false / matched≠null | 있음 |
+| `checkFirstTryShare` | `moments.check.correct` | correct / check≠null(첫 응답 · 서버 판정) | 있음 |
+| `pointChangedShare` | — | why 이상 유형만 — 앱에 답 바꿈 기록 없음 | **없음**(섬 4~6 탐험 단위가 범위 밖 — 단계 G 때 칸 추가) |
+| `linkDidItShare` | `moments.linkDoneAt` | linkDoneAt≠null / 행 | 있음 |
+| `parentReplyShare` | `moments.reply` | reply≠null / laterLine≠null | 있음 |
+| `finishedShare` | — | 끝 화면 도달 기록이 따로 없음. 대용: check≠null(짚기를 지남) | **대용**(정확한 끝 표시는 단계 G 에서 `finishedAt` 추가 요청) |
+| `prelearnedFirstCorrect` | `moments.met` × 낱말 기억 증거(`word-memory` 첫 응답) | met 낱말의 첫 복습 응답 정답률 | 있음(두 기록 조인) |

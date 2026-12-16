@@ -8,6 +8,8 @@ import { guideSteps, nextGuideStep, resumeGuideStep, shouldSkipWho, type GuideLe
 import type { BookReadMode } from '@/lib/play-content/guide-moments'
 import { useKidsAudio } from '../useKidsAudio'
 import { track } from '@/lib/analytics/client'
+import { keepBook } from '@/lib/play-device/book-store'
+import { guideBookClips } from './guide-clips'
 import { AdultBand } from './AdultBand'
 import { GuideWho } from './GuideWho'
 import { GuideStoryMeet } from './GuideStoryMeet'
@@ -61,9 +63,12 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, onC
   const hashIndex = useMemo(() => voiceHashIndex(), [])
   const verifyDeps = useMemo<ClipVerifyDeps>(() => ({ fetch: src => fetch(src), toUrl: () => '', report: (src, reason) => { console.warn('[play-clip]', reason, clipIdOf(src) ?? src); track({ name: 'play_clip_check', props: { result: reason, kind: clipKindOf(src) } }) } }), [])
   useEffect(() => {
-    const m = book.guide?.moments
-    const srcs = [...book.pages.map(p => p.audio), ...book.meet.map(w => w.sound), ...(m ? [m.open, m.point, m.link].flatMap(x => [x.clip, x.pipClip]) : [])]
-    void prefetchClips(srcs, hashIndex, verifyDeps).then(map => { map.forEach((value, key) => checks.current.set(key, value)) }).catch(() => undefined)
+    const srcs = guideBookClips(book)
+    // 대조를 통과한(bad 아님) 클립만 기기에 보관(최근 20권).
+    void prefetchClips(srcs, hashIndex, verifyDeps).then(map => {
+      map.forEach((value, key) => checks.current.set(key, value))
+      if (typeof caches !== 'undefined') void keepBook(book.id, srcs.filter(src => map.get(src)?.state !== 'bad')).catch(() => undefined)
+    }).catch(() => undefined)
   }, [book, hashIndex, verifyDeps])
   const play: PlayClip = (src, options) => {
     if (!src) return
