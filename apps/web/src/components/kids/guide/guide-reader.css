@@ -207,9 +207,26 @@
 @media(min-width:390px) and (max-width:422px){
   .play-guide-flow[data-dev-only]:has(.reader-transport)::before{font-size:10px;line-height:1.1;max-width:12px;word-break:break-all;top:6px}
 }
-@media(max-width:389px){
+@media(max-width:319px){
   .reader-transport .reader-rate{display:none}
 }
+@media(min-width:320px) and (max-width:389px){
+  .play-guide-flow:has(.reader-rate){--reader-gap:clamp(0px,(100vw - 320px)/6,8px)}
+  .play-guide-flow:not(.stem-flow):has(.reader-rate) .play-guide-close{right:var(--reader-gap);top:8px}
+  .play-guide-flow:not(.stem-flow)>.guide-reader:has(.reader-rate) .reader-settings>button{right:calc(64px + 2 * var(--reader-gap));top:8px}
+  .play-guide-flow:not(.stem-flow)>.guide-reader .reader-transport:has(.reader-rate){right:calc(128px + 3 * var(--reader-gap));padding-inline:0;gap:var(--reader-gap)}
+  .play-guide-flow[data-dev-only]:has(.reader-rate)::before{top:81px;left:2px;max-width:12px;font-size:10px;line-height:1.1;word-break:break-all;pointer-events:none}
+  .play-guide-flow.stem-flow .reader-transport:has(.reader-rate){left:auto;right:84px;transform:none}
+}
+.reader-options .reader-fine-rate{display:flex;align-items:center;gap:12px;width:min(100%,400px);box-sizing:border-box;padding:0 12px;border-radius:18px;background:#211f42;color:white}
+.reader-fine-rate input{flex:1;min-width:64px;height:64px;margin:0;accent-color:#57dfd1;cursor:pointer}
+.reader-fine-rate input:focus-visible{outline:3px solid #ffce43;outline-offset:2px;border-radius:14px}
+.reader-fine-rate output{min-width:5ch;text-align:right;font:800 19px system-ui;font-variant-numeric:tabular-nums}
+@media(max-height:600px){
+  .reader-options{max-height:98dvh}
+  .reader-options .reader-sample{padding:6px 10px}
+}
+.reader-transport .reader-rate{padding:0;font-size:17px}
 
 .guide-reader-sentence[data-marked] .guide-reader-word{text-decoration:underline;text-decoration-color:#b57400;text-decoration-thickness:.13em;text-underline-offset:.2em}
 .guide-reader[data-night] .guide-reader-sentence[data-marked] .guide-reader-word{text-decoration-color:#ffce43}

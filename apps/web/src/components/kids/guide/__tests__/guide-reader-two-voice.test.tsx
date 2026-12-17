@@ -207,6 +207,17 @@ describe('두 벌 낭독', () => {
     expect(play).not.toHaveBeenCalled()
     expect(host.querySelector('[role="status"]')?.textContent).toContain('재생하지 못했어요')
   })
+  it.each([[0.55, 0.55], [1.45, 1.45], [0.54, 1], [1.55, 1], [0, 1]])('restores the saved speed %s only on supported steps', async (speed, expected) => {
+    const play = vi.fn()
+    const controls = { childId: 'fine-speed', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }
+    const key = 'everyen-play-reader:v1:fine-speed'
+    localStorage.setItem(key, JSON.stringify({ speed }))
+    await act(async () => root.render(<GuideBookReader controls={controls} book={book()} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    expect(play.mock.calls[0][1].rate).toBe(expected)
+    await act(async () => btn('읽기 설정').click())
+    expect(host.querySelector<HTMLInputElement>('input[type=range]')?.valueAsNumber).toBe(expected)
+    localStorage.removeItem(key)
+  })
   it('follows narration, applies speed during playback and holds the last sentence', async () => {
     const play = vi.fn()
     const controls = { childId: 'speed-test', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }

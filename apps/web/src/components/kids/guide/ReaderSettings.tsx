@@ -5,6 +5,7 @@ import { Check, Focus, Moon, Settings2, WholeWord, X } from 'lucide-react'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
 
 const speeds = [GUIDE_FLOW.slowRate, 1, 1.2]
+const rates = Array.from({ length: 21 }, (_, index) => (10 + index) / 20)
 const sizes = [1, 1.2, 1.4]
 const papers = { white: '흰 바탕', cream: '크림색 바탕', mint: '민트색 바탕', night: '어두운 바탕' } as const
 const fonts = { rounded: '둥근 글꼴', serif: '명조 글꼴', mono: '고정폭 글꼴' } as const
@@ -21,7 +22,7 @@ function read(key: string | null): Preferences {
       focus: raw.focus === true, spaced: raw.spaced === true,
       paper: typeof raw.paper === 'string' && Object.hasOwn(papers, raw.paper) ? raw.paper : raw.night === true ? 'night' : 'white',
       font: typeof raw.font === 'string' && Object.hasOwn(fonts, raw.font) ? raw.font : 'rounded',
-      size: sizes.includes(raw.size) ? raw.size : 1, speed: speeds.includes(raw.speed) ? raw.speed : 1,
+      size: sizes.includes(raw.size) ? raw.size : 1, speed: rates.includes(raw.speed) ? raw.speed : 1,
     }
   } catch { return defaults }
 }
@@ -85,6 +86,12 @@ export function ReaderSettings({ prefs, change, audio, text, sentence }: {
       </div>
       {audio && <div role="group" aria-label="낭독 속도">{speeds.map(speed => <button key={speed} type="button" aria-pressed={prefs.speed === speed}
         aria-label={`낭독 속도 ${speed}배`} onClick={() => change({ speed })}>{speed}×</button>)}</div>}
+      {audio && <label className="reader-fine-rate">
+        <input type="range" min={rates[0]} max={rates[rates.length - 1]} step={0.05}
+          aria-label="낭독 속도 세밀하게 조절" aria-valuetext={`${prefs.speed}배`} value={prefs.speed}
+          onChange={event => change({ speed: event.currentTarget.valueAsNumber })} />
+        <output aria-hidden>{prefs.speed}×</output>
+      </label>}
     </dialog>}
   </div>
 }
