@@ -1,11 +1,12 @@
 // Isolated contract fixtures. Never read developer credentials, real reviews or production files.
 import { createHash, createHmac, randomBytes, randomUUID } from 'node:crypto'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { full, fullUnits, inspectVolume, verdict } from './full'
+import { mediaInventory } from './full-print'
 import type { Unit } from './types'
 
 const producer = randomUUID()
@@ -163,4 +164,24 @@ it('blocks complete practice passages copied into the model',()=>{
   units[0]!.steps[0]!.text = 'A complete practice sentence belongs in a separate exercise.'
   units[0]!.teach = '설명 ' + units[0]!.steps[0]!.text.toUpperCase()
   expect(inspectVolume(19, units, source).blockers).toContain('1단원 시범에 연습·평가 본문 노출')
+})
+
+it('binds listening variants to both script and original and rejects damaged outputs', async () => {
+  const dir = join(root, 'audio')
+  await mkdir(dir)
+  const units = fullUnits(3)
+  const line = units[0]!.steps[0]!.audio!
+  const original = join(dir, 'full-' + sha(line) + '.mp3')
+  const stem = join(dir, 'paced-v1-' + sha(line) + '-' + sha('first'))
+  await writeFile(original, 'first')
+  const base = mediaInventory(units, root)
+  await writeFile(stem + '.mp3', 'paced')
+  expect(mediaInventory(units, root)).toEqual(base)
+  await writeFile(stem + '.sha256', sha('paced'))
+  const edited = mediaInventory(units, root)
+  expect(edited.hash).not.toEqual(base.hash)
+  await writeFile(stem + '.mp3', 'broken')
+  expect(() => mediaInventory(units, root)).toThrow('studio_audio_integrity')
+  await writeFile(original, 'next')
+  expect(mediaInventory(units, root).hash).not.toEqual(edited.hash)
 })

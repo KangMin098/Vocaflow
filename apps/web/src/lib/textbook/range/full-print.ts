@@ -6,10 +6,21 @@ import type { Unit, Task } from './types'
 
 const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const hash=(s:Buffer|string)=>createHash('sha256').update(s).digest('hex')
-const clip=(root:string,line:string)=>join(root,'audio','full-'+hash(line)+'.mp3')
+function clip(root:string,line:string){
+ const key=hash(line), dir=join(root,'audio')
+ const original=join(dir,'full-'+key+'.mp3')
+ if(!existsSync(original))return null
+ const bytes=readFileSync(original)
+ const words=line.match(/[A-Za-z]+(?:['’][A-Za-z]+)*|[0-9]+/g)?.length
+ const stem=join(dir,(words===1?'paced-word-v2-':'paced-v1-')+key+'-'+hash(bytes))
+ if(!existsSync(stem+'.sha256'))return bytes
+ const adjusted=readFileSync(stem+'.mp3')
+ if(!adjusted.length||hash(adjusted)!==readFileSync(stem+'.sha256','utf8'))throw Error('studio_audio_integrity')
+ return adjusted
+}
 export function mediaInventory(units:Unit[],root:string){
  const lines=[...new Set(units.flatMap(u=>[...u.steps,u.a,u.b].flatMap(t=>t.audio?[t.audio]:[])))]
- const clips=lines.map(line=>{const file=clip(root,line);return existsSync(file)?hash(readFileSync(file)):null})
+ const clips=lines.map(line=>{const file=clip(root,line);return file?hash(file):null})
  return {hash:hash(JSON.stringify(clips)),scripts:lines.length,local:clips.filter(Boolean).length,missing:clips.filter(v=>!v).length}
 }
 const css=`@page{size:A4;margin:16mm 16mm 17mm;
@@ -41,7 +52,7 @@ export function fullPages(units:Unit[],id:number,digest:string,root:string){
   let sound=''
   if(t.audio){
    const file=clip(root,t.audio)
-   if(existsSync(file))sound='<audio controls preload="none" aria-label="'+n+' 듣기" src="data:audio/mpeg;base64,'+readFileSync(file).toString('base64')+'"></audio>'
+   if(file)sound='<audio controls preload="none" aria-label="'+n+' 듣기" src="data:audio/mpeg;base64,'+file.toString('base64')+'"></audio>'
    else sound='<small>지도안에 있는 지문을 읽어 주세요.</small>'
   }
   return '<article><h3>'+n+'</h3><div class="task">'+esc(t.text)+'</div>'+(t.art?'<p class="art">'+esc(t.art)+'</p>':'')+sound+'<p><b>'+esc(t.prompt)+'</b></p>'+
