@@ -212,7 +212,8 @@
 .reader-paragraph-play:disabled{opacity:.5;cursor:default}
 .reader-paragraph-play:focus-visible{outline:4px solid #1685bd;outline-offset:3px}
 
-.reader-speak-turn{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:#57dfd1;color:#192545}
+.reader-transport button.reader-speak-turn{display:flex;justify-content:center;align-items:center;gap:3px;padding:0}
+.reader-transport button.reader-speak-turn[aria-pressed=true]{background:#ffce43;color:#242541}
 
 .guide-reader[data-typeface=rounded],.reader-options [data-typeface=rounded]{--reader-font:ui-rounded,'Arial Rounded MT Bold','Trebuchet MS',sans-serif}
 .guide-reader[data-typeface=serif],.reader-options [data-typeface=serif]{--reader-font:Georgia,'Times New Roman',serif}
@@ -253,14 +254,15 @@
 }
 @media(max-width:319px){
   .reader-transport .reader-rate{display:none}
+  .reader-transport .reader-turn-done{position:absolute;top:76px;left:4px}
 }
 @media(min-width:320px) and (max-width:389px){
-  .play-guide-flow:has(.reader-rate){--reader-gap:clamp(0px,(100vw - 320px)/6,8px)}
-  .play-guide-flow:not(.stem-flow):has(.reader-rate) .play-guide-close{right:var(--reader-gap);top:8px}
-  .play-guide-flow:not(.stem-flow)>.guide-reader:has(.reader-rate) .reader-settings>button{right:calc(64px + 2 * var(--reader-gap));top:8px}
-  .play-guide-flow:not(.stem-flow)>.guide-reader .reader-transport:has(.reader-rate){right:calc(128px + 3 * var(--reader-gap));padding-inline:0;gap:var(--reader-gap)}
-  .play-guide-flow[data-dev-only]:has(.reader-rate)::before{top:81px;left:2px;max-width:12px;font-size:10px;line-height:1.1;word-break:break-all;pointer-events:none}
-  .play-guide-flow.stem-flow .reader-transport:has(.reader-rate){left:auto;right:84px;transform:none}
+  .play-guide-flow:has(:is(.reader-rate,.reader-turn-done)){--reader-gap:clamp(0px,(100vw - 320px)/6,8px)}
+  .play-guide-flow:not(.stem-flow):has(:is(.reader-rate,.reader-turn-done)) .play-guide-close{right:var(--reader-gap);top:8px}
+  .play-guide-flow:not(.stem-flow)>.guide-reader:has(:is(.reader-rate,.reader-turn-done)) .reader-settings>button{right:calc(64px + 2 * var(--reader-gap));top:8px}
+  .play-guide-flow:not(.stem-flow)>.guide-reader .reader-transport:has(:is(.reader-rate,.reader-turn-done)){right:calc(128px + 3 * var(--reader-gap));padding-inline:0;gap:var(--reader-gap)}
+  .play-guide-flow[data-dev-only]:has(:is(.reader-rate,.reader-turn-done))::before{top:81px;left:2px;max-width:12px;font-size:10px;line-height:1.1;word-break:break-all;pointer-events:none}
+  .play-guide-flow.stem-flow .reader-transport:has(:is(.reader-rate,.reader-turn-done)){left:auto;right:84px;transform:none}
 }
 .reader-options .reader-fine-rate{display:flex;align-items:center;gap:12px;width:min(100%,400px);box-sizing:border-box;padding:0 12px;border-radius:18px;background:#211f42;color:white}
 .reader-fine-rate input{flex:1;min-width:64px;height:64px;margin:0;accent-color:#57dfd1;cursor:pointer}

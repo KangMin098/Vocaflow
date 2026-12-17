@@ -18,7 +18,7 @@ import './guide-reader.css'
 import { ReaderArt } from './ReaderArt'
 import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
-import { CloudDownload, HardDrive, CircleCheck, CloudOff, AudioLines, Speech, ImageOff, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
+import { Check, CloudDownload, HardDrive, CircleCheck, CloudOff, AudioLines, Speech, ImageOff, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
 import { ReaderSettings, readingSpace, useReaderSettings } from './ReaderSettings'
 import { ReaderHighlights, useSentenceMarks } from './ReaderHighlights'
 import { History } from 'lucide-react'
@@ -170,7 +170,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const clipSeconds = voice ? clearSeconds : pageSeconds
   const recorder = useVoiceRecorder()
   const [comparing, setComparing] = useState<'model' | 'mine' | null>(null)
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [manualTurns, setManualTurns] = useState(false)
+  const [turn, setTurn] = useState<{ duration: number; finish: () => void } | null>(null)
+  useEffect(() => {
+    if (!turn || manualTurns) return
+    const timer = setTimeout(turn.finish, turn.duration)
+    return () => clearTimeout(timer)
+  }, [turn, manualTurns])
   const rate = prefs.speed
   const focusPractice = useRef(false)
   const [found, setFound] = useState<{ page: number; sentence: number } | null>(null)
@@ -196,7 +202,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     setFound(null)
     generation.current++
     stop()
-    if (timer.current) clearTimeout(timer.current)
+    setTurn(null)
     setQueue(null)
     setComparing(null)
     setTapped(null)
@@ -310,7 +316,6 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     return () => {
       document.removeEventListener('visibilitychange', hide)
       session.current++
-      if (timer.current) clearTimeout(timer.current)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -384,15 +389,18 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     sequence(list, 'voice', () => {
       const id = generation.current
       setEcho('speak')
-      timer.current = setTimeout(() => {
+      const finish = () => {
         if (generation.current !== id) return
+        generation.current++
+        setTurn(null)
         if (index + 1 < until) startEcho(index + 1, until, scope)
         else if (scope === 'book' && page + 1 < book.pages.length) {
           go(page + 1)
           setPractice({ page: page + 1, sentence: 0, throughBook: true })
         }
         else { setEchoScope(null); setEcho('done') }
-      }, echoPauseMs(duration, words, GUIDE_FLOW.echoPauseRatio))
+      }
+      setTurn({ duration: echoPauseMs(duration, words, GUIDE_FLOW.echoPauseRatio), finish })
     }, false, scope)
   }
 
@@ -564,12 +572,19 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       if (range && e.key === 'Escape' && !e.isPropagationStopped()) { e.stopPropagation(); toggleRange() }
     }}>
     {(queue !== null || wordAt !== null || (tapped !== null && playingAudio) || echo === 'speak') ? <div className="reader-transport" role="group" aria-label="낭독 조절">
-      {echo === 'speak' && <span className="reader-speak-turn" aria-hidden><Speech size={34} /></span>}
+      {turn && <button type="button" className="reader-speak-turn" aria-label="말할 때마다 기다리기"
+        aria-pressed={manualTurns} onClick={() => setManualTurns(value => !value)}>
+        <Speech size={28} aria-hidden />
+        {manualTurns ? <Play size={18} aria-hidden /> : <Pause size={18} aria-hidden />}
+      </button>}
       {controls && echo !== 'speak' && <button type="button" disabled={!playingAudio} aria-label={controls.paused ? '이어서 듣기' : '일시 정지'} onClick={() => void controls.togglePause()}>
         {playingAudio && controls.clipProgress && <ClipProgress read={controls.clipProgress} paused={controls.paused} time={controls.pausedClip?.time} />}
         {controls.paused ? <Play size={32} aria-hidden /> : <Pause size={32} aria-hidden />}
       </button>}
       <button type="button" aria-label="재생 멈추기" onClick={interrupt}><Square size={26} fill="currentColor" aria-hidden /></button>
+      {turn && <button type="button" className="reader-turn-done" aria-label="다 말했어요" onClick={turn.finish}>
+        <Check size={34} aria-hidden />
+      </button>}
       {controls && echo !== 'speak' && comparing !== 'mine' && <button type="button" className="reader-rate"
         aria-label={rate === 1 ? '낭독 속도 1배, 느리게 듣기' : `낭독 속도 ${rate}배, 기본 속도로 돌아가기`}
         data-adjusted={rate !== 1 || undefined} onClick={() => updateSettings({ speed: rate === 1 ? GUIDE_FLOW.slowRate : 1 })}>
@@ -737,7 +752,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     <p className="kids-sr" role="status">{failed ? '소리를 재생하지 못했어요. 다시 들어 보세요.'
       : comparing === 'model' ? '책 소리' : comparing === 'mine' ? '내 목소리'
       : recording ? '녹음하고 있어요.' : waiting ? '녹음을 준비하고 있어요.'
-      : echo === 'speak' ? '이제 따라 말해 봐요'
+      : echo === 'speak' ? (manualTurns ? '따라 말한 다음 다 말했어요를 눌러요' : '이제 따라 말해 봐요')
       : recorder.status === 'unavailable' ? '녹음 없이 따라 말해도 돼요.'
       : book.narrationMissing ? '이 책은 아직 소리가 없어요. 글을 보며 읽어요.' : ''}</p>
     <div className="reader-navigation">
