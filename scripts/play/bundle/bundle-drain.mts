@@ -214,7 +214,35 @@ async function importChunks() {
   console.log(`검사 통과 ${pass} · 실패 ${fail} · 건너뜀(꾸러미 있음) ${skipped} · 저장 ${saved}${COMMIT ? '' : ' (--commit 없음)'}`)
 }
 
-if (cmd === 'measure') await measure()
+/**
+ * relevel --ids a,b [--commit --actor <uid>] — 선정표 단계가 바뀐 책의 최신 꾸러미 level 을 단계+1 로 맞춘다.
+ * 다른 칸은 그대로 두고 새 revision 으로 저장한다(옛 revision 은 남는다 — 삭제 없음). 맞으면 건너뛴다.
+ */
+async function relevel() {
+  const COMMIT = args.includes('--commit')
+  const ACTOR = arg('actor')
+  if (COMMIT && !ACTOR) throw new Error('--commit 에는 --actor <제작자 uid>')
+  const ids = (arg('ids') ?? '').split(',').filter(Boolean)
+  const books = new Map((await slateBooks()).map((b) => [b.id, b]))
+  const bundles = await latestBundles()
+  for (const id of ids) {
+    const b = books.get(id)
+    const x = bundles.get(id)
+    if (!b || !x) { console.log(`${id.slice(0, 8)} 슬레이트 책 또는 꾸러미 없음`); continue }
+    const want = Math.max(1, Math.min(6, b.curation_metadata.play_slate_p500!.stage + 1))
+    if (x.elements.level === want) { console.log(`${id.slice(0, 8)} ${b.title}: level ${want} 맞음`); continue }
+    const elements = { ...x.elements, level: want }
+    const c = await checkBundleAgainstBook(id, elements, db)
+    console.log(`${id.slice(0, 8)} ${b.title}: level ${x.elements.level} → ${want} · 검사 ${c.passed ? '통과' : c.issues.join(' | ')} · ${x.status} r${x.revision}`)
+    if (COMMIT && c.passed) {
+      const r = await savePlayBundle(ACTOR!, id, x.revision, elements, x.status === 'in_review', db)
+      console.log(`  저장 ${r.bundle ? `r${r.bundle.revision}` : '실패'}`)
+    }
+  }
+}
+
+if (cmd === 'relevel') await relevel()
+else if (cmd === 'measure') await measure()
 else if (cmd === 'export') await exportChunks()
 else if (cmd === 'import') await importChunks()
 else throw new Error('measure | export | import')

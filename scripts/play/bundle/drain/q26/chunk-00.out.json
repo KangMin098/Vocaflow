@@ -1,0 +1,124 @@
+{
+ "items": [
+  {
+   "bookId": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "opening": { "illustration": 3, "word": "red" },
+   "words": ["red", "blue", "yellow", "orange", "green", "house"],
+   "questions": [
+    { "prompt_ko": "빨간 지붕이 나오는 장면은 어디일까요?", "choices": [3, 4, 9], "answer": 0 },
+    { "prompt_ko": "초록 정원이 나오는 장면을 찾아보세요.", "choices": [7, 9], "answer": 1 },
+    { "prompt_ko": "집을 노란색으로 칠하는 장면은 어디일까요?", "choices": [7, 5, 3], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "그림 속에서 빨강, 파랑, 노랑 물건을 하나씩 찾아보게 해 주세요." },
+   "home_mission_ko": "집 안에서 빨간 물건과 파란 물건을 하나씩 찾아보세요.",
+   "talk_card": { "question_ko": "무지개 집에 어떤 색을 쓰고 싶은지 물어보세요.", "answer_en": "I love the red house." },
+   "taught": ["rainbow", "colours", "house", "roof", "windows", "walls", "garden", "flowers"],
+   "names": []
+  },
+  {
+   "bookId": "41147272-6773-4441-99dd-b742efded9d9",
+   "opening": { "illustration": 0, "word": "dog" },
+   "words": ["dog", "cat", "cow"],
+   "questions": [
+    { "prompt_ko": "고양이가 나오는 장면은 어디일까요?", "choices": [5, 0, 2], "answer": 0 },
+    { "prompt_ko": "소가 나오는 장면을 찾아보세요.", "choices": [0, 2], "answer": 1 },
+    { "prompt_ko": "강아지가 나오는 장면은 어디일까요?", "choices": [2, 5, 0], "answer": 2 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "동물 이름을 한 장면씩 짚으며 아이와 같이 따라 말해 보세요." },
+   "home_mission_ko": "그림책 속 동물 중 하나를 골라 소리 흉내를 내 보세요.",
+   "talk_card": { "question_ko": "어떤 동물을 보았는지 물어보세요.", "answer_en": "I see a dog." },
+   "taught": ["chicken", "donkey"],
+   "names": []
+  },
+  {
+   "bookId": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+   "opening": { "illustration": 3, "word": "red" },
+   "words": ["red", "big", "small", "tree", "rain", "bird"],
+   "questions": [
+    { "prompt_ko": "빗방울이 처음 떨어지는 장면은 어디일까요?", "choices": [2, 0, 9], "answer": 0 },
+    { "prompt_ko": "빨갛고 튼튼한 우산처럼 보인 나무가 나오는 장면은?", "choices": [3, 5, 9], "answer": 0 },
+    { "prompt_ko": "드루비가 반얀 나무 잎 아래에 앉는 장면은 어디일까요?", "choices": [4, 9], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "드루비가 우산을 찾아가는 장면을 순서대로 놓아 보게 해 주세요." },
+   "home_mission_ko": "비 오는 날 우산 대신 쓸 수 있는 물건을 함께 찾아보세요.",
+   "talk_card": { "question_ko": "드루비가 우산으로 쓴 것이 무엇인지 물어보세요.", "answer_en": "I see a big tree." },
+   "taught": ["umbrella", "leaves", "jungle", "wings", "pond", "clouds", "wet", "tiny"],
+   "names": ["Druvi"]
+  },
+  {
+   "bookId": "317ba182-4ea9-4d94-ae85-348673881866",
+   "opening": { "illustration": 4, "word": "city" },
+   "words": ["city", "dark", "mountain", "fish", "dance", "world"],
+   "questions": [
+    { "prompt_ko": "너무 어두운 동굴이 나오는 장면은 어디일까요?", "choices": [6, 4, 10], "answer": 0 },
+    { "prompt_ko": "산꼭대기가 나오는 장면을 찾아보세요.", "choices": [12, 8, 10], "answer": 0 },
+    { "prompt_ko": "물고기들이 함께 춤추자고 하는 장면은 어디일까요?", "choices": [2, 8], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "포공이 간 곳마다 숨은 꼬리를 찾아보게 해 주세요." },
+   "home_mission_ko": "좋아하는 동물에게 어울리는 꼬리를 그려 보세요.",
+   "talk_card": { "question_ko": "바닷속에서 무엇을 보았는지 물어보세요.", "answer_en": "I see a fish." },
+   "taught": ["tail", "adventure", "forest", "cave", "desert", "ocean", "mountain", "sock"],
+   "names": ["Pongal"]
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "opening": { "illustration": 2, "word": "three" },
+   "words": ["three", "four", "five", "seven", "nine", "help"],
+   "questions": [
+    { "prompt_ko": "일곱 마리 깡충거미가 도와주러 오는 장면은?", "choices": [4, 2, 3], "answer": 0 },
+    { "prompt_ko": "아홉 마리 풀잠자리가 도와주러 오는 장면은?", "choices": [4, 6], "answer": 1 },
+    { "prompt_ko": "무당벌레가 혼자 뒤집어 보려다 못 하는 장면은?", "choices": [1, 2, 6], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "친구가 한 무리씩 올 때마다 숫자를 같이 세어 보세요." },
+   "home_mission_ko": "집 안의 물건을 홀수 개와 짝수 개로 나누어 세어 보세요.",
+   "talk_card": { "question_ko": "친구가 힘들어 보일 때 뭐라고 말할지 물어보세요.", "answer_en": "I can help." },
+   "taught": ["coconut", "cicadas", "insects", "flip", "count", "push", "numbers", "friends"],
+   "names": []
+  },
+  {
+   "bookId": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+   "opening": { "illustration": 0, "word": "kitchen" },
+   "words": ["kitchen", "bedroom", "bathroom", "tea", "home", "afternoon"],
+   "questions": [
+    { "prompt_ko": "아빠가 코 고는 침실이 나오는 장면은 어디일까요?", "choices": [1, 0, 3], "answer": 0 },
+    { "prompt_ko": "샤워를 하는 욕실이 나오는 장면을 찾아보세요.", "choices": [2, 3, 4], "answer": 1 },
+    { "prompt_ko": "마당에서 차를 마시는 장면은 어디일까요?", "choices": [4, 2], "answer": 0 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "각 장면에서 집의 방 이름에 맞는 물건을 찾아보게 해 주세요." },
+   "home_mission_ko": "우리 집 방마다 어떤 소리와 냄새가 나는지 이야기해 보세요.",
+   "talk_card": { "question_ko": "집에서 마시고 싶은 것을 물어보세요.", "answer_en": "I like tea." },
+   "taught": ["kitchen", "shower", "snores", "sweet", "tastes", "ripe", "flowers", "loud"],
+   "names": ["Anaideo", "Papa", "Ma", "Huntu"]
+  },
+  {
+   "bookId": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+   "opening": { "illustration": 4, "word": "cow" },
+   "words": ["small", "big", "cow", "horse", "like"],
+   "questions": [
+    { "prompt_ko": "작은 말과 큰 말이 나오는 장면은 어디일까요?", "choices": [5, 4, 6], "answer": 0 },
+    { "prompt_ko": "작은 소와 큰 소가 나오는 장면을 찾아보세요.", "choices": [5, 4], "answer": 1 },
+    { "prompt_ko": "작은 사자와 큰 사자가 나오는 장면은 어디일까요?", "choices": [6, 7, 4], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "작은 동물과 큰 동물을 짝지어 크기 순서로 놓아 보게 해 주세요." },
+   "home_mission_ko": "집 안에서 작은 물건과 큰 물건을 하나씩 찾아 비교해 보세요.",
+   "talk_card": { "question_ko": "작은 소와 큰 소는 어떻게 닮았는지 물어보세요.", "answer_en": "A big cow is like a small cow." },
+   "taught": ["butterfly", "parrot"],
+   "names": []
+  },
+  {
+   "bookId": "df9fd7ef-7540-4466-a47f-81b4e333d948",
+   "opening": { "illustration": 1, "word": "dirty" },
+   "words": ["water", "river", "dirty", "sad", "fish", "people"],
+   "questions": [
+    { "prompt_ko": "물이 너무 더러워서 앞이 안 보이는 장면은?", "choices": [1, 0, 10], "answer": 0 },
+    { "prompt_ko": "코끼리 잠보를 만나는 장면은 어디일까요?", "choices": [3, 5, 8], "answer": 1 },
+    { "prompt_ko": "사람들이 강을 더럽히는 것을 보는 장면은?", "choices": [7, 10], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "강물이 더러워졌다가 깨끗해지는 장면을 순서대로 놓아 보게 해 주세요." },
+   "home_mission_ko": "물을 아끼거나 깨끗하게 지키는 방법을 하나 이야기해 보세요.",
+   "talk_card": { "question_ko": "강에서 무엇이 보이는지 물어보세요.", "answer_en": "I see the river." },
+   "taught": ["hippo", "pool", "litter", "animals", "huge", "fix", "smelly", "tastes"],
+   "names": ["Mfubu", "Hoppy", "Jambo"]
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "items": [
+  {
+   "bookId": "3819a121-ff22-47af-a52a-60585a61b52f",
+   "opening": {
+    "illustration": 0,
+    "word": "river"
+   },
+   "words": [
+    "river",
+    "water",
+    "children",
+    "angry",
+    "green",
+    "play"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아이들이 언덕에 올라가 뛰놀며 불을 피우는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      5,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "샘물이 다시 흐르고 사슴이 신나게 달리는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "사람들이 새 우두머리 바라카를 뽑는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      1,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "언덕이 아팠다가 다시 웃게 되기까지 장면을 순서대로 놓아 봐요."
+   },
+   "home_mission_ko": "산이나 공원에서 자연을 아끼는 방법을 한 가지 이야기해 봐요.",
+   "talk_card": {
+    "question_ko": "그림 속에 무엇이 보이나요? 영어로 말해 봐요.",
+    "answer_en": "I see a river."
+   },
+   "taught": [
+    "hill",
+    "springs",
+    "river",
+    "deer",
+    "grass",
+    "angry",
+    "plant",
+    "flower"
+   ],
+   "names": [
+    "Matata",
+    "Baraka",
+    "Wango"
+   ]
+  },
+  {
+   "bookId": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
+   "opening": {
+    "illustration": 0,
+    "word": "phone"
+   },
+   "words": [
+    "mother",
+    "school",
+    "teacher",
+    "question",
+    "phone",
+    "read"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "엄마가 휴대폰으로 인공지능 챗봇을 여는 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      2,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "선생님이 질문을 여러 번 읽어 보라고 한 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      2,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마가 딸이 배운 것을 자랑스러워하는 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      3,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "모르는 낱말을 찾고 질문을 다시 읽는 순서를 따라 말해 봐요."
+   },
+   "home_mission_ko": "모르는 문제를 만나면 먼저 낱말을 찾고 두 번 읽어 봐요.",
+   "talk_card": {
+    "question_ko": "엄마는 무엇을 들고 있나요? 영어로 말해 봐요.",
+    "answer_en": "I see a phone."
+   },
+   "taught": [
+    "school",
+    "teacher",
+    "question",
+    "phone",
+    "read",
+    "understand",
+    "education",
+    "help"
+   ],
+   "names": [
+    "Reitumetse",
+    "'Mareitumetse"
+   ]
+  },
+  {
+   "bookId": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+   "opening": {
+    "illustration": 0,
+    "word": "baby"
+   },
+   "words": [
+    "baby",
+    "mother",
+    "father",
+    "hospital",
+    "letter",
+    "surprise"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아빠가 타비를 어깨 위에 올려 주는 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      3,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "타비가 엄마에게 편지를 쓰는 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      8,
+      11
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마가 쌍둥이와 함께 집에 돌아오는 장면은 어느 그림일까요?",
+     "choices": [
+      11,
+      0
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "엄마가 병원에 간 날부터 아기를 만나는 날까지 순서대로 놓아 봐요."
+   },
+   "home_mission_ko": "가족에게 보내는 짧은 편지를 한 줄 써 봐요.",
+   "talk_card": {
+    "question_ko": "그림 속에 아기가 있어요. 영어로 말해 봐요.",
+    "answer_en": "I see a baby."
+   },
+   "taught": [
+    "baby",
+    "hospital",
+    "letter",
+    "surprise",
+    "tummy",
+    "brave",
+    "chair",
+    "count"
+   ],
+   "names": [
+    "Thabi",
+    "Zodwa",
+    "Brenda"
+   ]
+  },
+  {
+   "bookId": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+   "opening": {
+    "illustration": 0,
+    "word": "music"
+   },
+   "words": [
+    "music",
+    "dance",
+    "sing",
+    "great",
+    "friend",
+    "high"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "퉁골리가 높은 소리와 낮은 소리로 노래한다고 자랑하는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "불이 자기는 가죽을 씌운 속 빈 통으로 만들었다고 말하는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      2,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "악사들이 불을 왕으로 뽑은 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "높은 소리와 낮은 소리를 번갈아 내며 따라 말해 봐요."
+   },
+   "home_mission_ko": "집에서 두드리면 소리 나는 물건을 찾아 소리를 비교해 봐요.",
+   "talk_card": {
+    "question_ko": "음악을 좋아하나요? 영어로 말해 봐요.",
+    "answer_en": "I like music."
+   },
+   "taught": [
+    "music",
+    "dance",
+    "sing",
+    "king",
+    "songs",
+    "sound",
+    "loud",
+    "perform"
+   ],
+   "names": [
+    "Bul",
+    "Fumbo",
+    "Teke",
+    "Tongoli",
+    "Milege",
+    "Sos",
+    "Gwara"
+   ]
+  },
+  {
+   "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+   "opening": {
+    "illustration": 0,
+    "word": "house"
+   },
+   "words": [
+    "house",
+    "cat",
+    "computer",
+    "table",
+    "dance",
+    "pencil"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "생쥐가 컴퓨터 케이블을 갉아 먹는 장면은 어느 그림일까요?",
+     "choices": [
+      1,
+      0,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "생쥐가 연필을 갉아 책상이 엉망이 되는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      6,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "고양이가 탁자 위로 뛰어오르는 장면은 어느 그림일까요?",
+     "choices": [
+      11,
+      9
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "장면 속에서 컴퓨터, 연필, 고양이를 찾아봐요."
+   },
+   "home_mission_ko": "집에서 컴퓨터 마우스와 진짜 쥐의 다른 점을 말해 봐요.",
+   "talk_card": {
+    "question_ko": "탁자 위로 뛰어오른 동물은 무엇일까요?",
+    "answer_en": "I see a cat."
+   },
+   "taught": [
+    "naughty",
+    "cake",
+    "click",
+    "desk",
+    "pencil",
+    "picture",
+    "table",
+    "tail"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "9dda6f2a-ae40-4136-9aae-823e056b3df7",
+   "opening": {
+    "illustration": 0,
+    "word": "boy"
+   },
+   "words": [
+    "cat",
+    "hat",
+    "tree",
+    "water",
+    "mountain",
+    "family"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "여름 햇볕에 모자가 필요해 물웅덩이를 찾으러 가는 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      2,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "코끼리 가족이 연못에서 목욕하는 장면은 어느 그림일까요?",
+     "choices": [
+      5,
+      8,
+      10
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "보라색 개구리를 만나는 장면은 어느 그림일까요?",
+     "choices": [
+      17,
+      14
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "장면마다 샌디 아저씨가 찾는 회색 고양이를 찾아봐요."
+   },
+   "home_mission_ko": "숲에 사는 동물과 숲을 지키는 방법을 한 가지 이야기해 봐요.",
+   "talk_card": {
+    "question_ko": "샌디 아저씨가 찾는 동물은 무엇일까요?",
+    "answer_en": "I see a cat."
+   },
+   "taught": [
+    "camera",
+    "jungle",
+    "forest",
+    "elephants",
+    "snakes",
+    "protect",
+    "trail",
+    "journey"
+   ],
+   "names": [
+    "Uncle Sandy",
+    "Pogeyan",
+    "Sandesh Kadur"
+   ]
+  }
+ ]
+}

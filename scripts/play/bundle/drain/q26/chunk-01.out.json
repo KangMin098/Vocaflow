@@ -1,0 +1,608 @@
+{
+ "items": [
+  {
+   "bookId": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+   "opening": {
+    "illustration": 0,
+    "word": "water"
+   },
+   "words": [
+    "water",
+    "tree",
+    "hair",
+    "eye",
+    "hear",
+    "find"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "호랑이가 나무에 발톱 자국을 남긴 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "호랑이가 시원한 물가에서 낮잠을 잔 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "호랑이가 이 숲은 내 땅이라고 으르렁거린 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에 숨은 호랑이의 흔적을 함께 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 본 동물의 흔적을 집에서 한 가지 찾아 이야기해 보기",
+   "talk_card": {
+    "question_ko": "숨바꼭질에서 술래는 어떻게 말할까요?",
+    "answer_en": "Where are you? I am here."
+   },
+   "taught": [
+    "claws",
+    "clue",
+    "forest",
+    "growl",
+    "lake",
+    "trail",
+    "scratch",
+    "smell"
+   ],
+   "names": [
+    "Mujahid"
+   ]
+  },
+  {
+   "bookId": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+   "opening": {
+    "illustration": 0,
+    "word": "bird"
+   },
+   "words": [
+    "egg",
+    "bird",
+    "cow",
+    "ten",
+    "five",
+    "group"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "할머니가 달걀을 모아서 세어 달라고 부탁한 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "달걀을 열 개씩 바구니에 담은 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "저녁에 밥과 달걀 삼바를 먹은 장면은 어느 그림일까요?",
+     "choices": [
+      9,
+      0,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "달걀을 열 개씩 묶어 세는 순서를 차례대로 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "집에 있는 작은 물건을 열 개씩 묶어 세어 보기",
+   "talk_card": {
+    "question_ko": "달걀을 보면 뭐라고 말할까요?",
+    "answer_en": "I see an egg."
+   },
+   "taught": [
+    "basket",
+    "baskets",
+    "collect",
+    "count",
+    "eggs",
+    "group",
+    "groups",
+    "chicken"
+   ],
+   "names": [
+    "Kavya",
+    "Raghu",
+    "Seena",
+    "Puneet",
+    "Ajji"
+   ]
+  },
+  {
+   "bookId": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+   "opening": {
+    "illustration": 1,
+    "word": "home"
+   },
+   "words": [
+    "home",
+    "hand",
+    "doctor",
+    "stay",
+    "mouth",
+    "boat"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "비누로 손을 씻으며 생일 노래를 부르는 장면은 어느 그림일까요?",
+     "choices": [
+      3,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "기침할 때 입과 코를 가리는 장면은 어느 그림일까요?",
+     "choices": [
+      8,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "종이배를 타고 멀리 떨어져 있자고 말하는 장면은 어느 그림일까요?",
+     "choices": [
+      7,
+      3,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "손 씻을 때 노래를 끝까지 따라 불러 보게 해 주세요."
+   },
+   "home_mission_ko": "집에서 손을 비누로 꼼꼼히 씻는 시간을 함께 재 보기",
+   "talk_card": {
+    "question_ko": "바이러스를 막으려면 집에서 어떻게 할까요?",
+    "answer_en": "I stay home."
+   },
+   "taught": [
+    "cough",
+    "sneeze",
+    "hands",
+    "doctors",
+    "distance",
+    "safe",
+    "cover",
+    "seconds"
+   ],
+   "names": [
+    "Neema",
+    "Farida",
+    "Meera",
+    "Ameera",
+    "Bhaiya",
+    "Nani",
+    "Sooraj",
+    "Dukduk",
+    "Ammachi",
+    "Uma",
+    "Chiru"
+   ]
+  },
+  {
+   "bookId": "14864840-f6f9-4b15-9e8e-f139c4354967",
+   "opening": {
+    "illustration": 0,
+    "word": "baby"
+   },
+   "words": [
+    "baby",
+    "girl",
+    "mom",
+    "music",
+    "sing",
+    "church"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아기 미리엄이 엄마와 함께 감옥에 간 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "교회에서 노래해 사람들을 기쁘게 한 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      3,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "만델라가 대통령이 되어 집으로 돌아간 장면은 어느 그림일까요?",
+     "choices": [
+      10,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "좋아하는 노래 한 소절을 큰 소리로 따라 불러 보게 해 주세요."
+   },
+   "home_mission_ko": "오늘 가장 힘이 나는 노래를 가족과 함께 불러 보기",
+   "talk_card": {
+    "question_ko": "좋아하는 것을 하면 뭐라고 말할까요?",
+    "answer_en": "I sing a song."
+   },
+   "taught": [
+    "awards",
+    "brave",
+    "charge",
+    "gift",
+    "truth",
+    "voice",
+    "rulers",
+    "fair"
+   ],
+   "names": [
+    "Miriam",
+    "Makeba",
+    "Nelson Mandela"
+   ]
+  },
+  {
+   "bookId": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1",
+   "opening": {
+    "illustration": 0,
+    "word": "hair"
+   },
+   "words": [
+    "hair",
+    "bird",
+    "head",
+    "tree",
+    "find",
+    "wear"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "머리가 작은 파도처럼 보이는 새는 어느 그림일까요?",
+     "choices": [
+      0,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "머리에 투구 같은 모양이 있는 새는 어느 그림일까요?",
+     "choices": [
+      6,
+      7,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "머리카락이 하나도 없어 보이는 새는 어느 그림일까요?",
+     "choices": [
+      5,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "새마다 머리 모양이 어떻게 다른지 그림에서 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "창밖이나 그림책에서 머리 모양이 특이한 새 찾아보기",
+   "talk_card": {
+    "question_ko": "새를 보면 뭐라고 말할까요?",
+    "answer_en": "I see a bird."
+   },
+   "taught": [
+    "beak",
+    "feather",
+    "feathers",
+    "helmet",
+    "owl",
+    "owls",
+    "signals",
+    "furry"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "51359b7a-99ef-4efc-98da-42971f07caa6",
+   "opening": {
+    "illustration": 1,
+    "word": "kitchen"
+   },
+   "words": [
+    "home",
+    "school",
+    "kitchen",
+    "teacher",
+    "map",
+    "dinner"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "디야가 학교에 못 가 본 아빠를 가르치기로 한 장면은 어느 그림일까요?",
+     "choices": [
+      2,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "디야가 완두콩 꼬투리를 반씩 나눠 받은 장면은 어느 그림일까요?",
+     "choices": [
+      7,
+      10,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "저녁 요리 세 가지를 나눠서 하기로 한 장면은 어느 그림일까요?",
+     "choices": [
+      13,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "똑같이 나누는 순서를 물건으로 직접 해 보게 해 주세요."
+   },
+   "home_mission_ko": "간식을 가족 수대로 똑같이 나눠 보기",
+   "talk_card": {
+    "question_ko": "저녁 준비를 할 때 뭐라고 말할까요?",
+    "answer_en": "I cook dinner."
+   },
+   "taught": [
+    "basket",
+    "cook",
+    "dinner",
+    "dishes",
+    "exercises",
+    "farm",
+    "rice",
+    "rivers"
+   ],
+   "names": [
+    "Diya",
+    "Pa",
+    "Ramu Kaka",
+    "Ma"
+   ]
+  },
+  {
+   "bookId": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+   "opening": {
+    "illustration": 0,
+    "word": "room"
+   },
+   "words": [
+    "bag",
+    "room",
+    "stairs",
+    "number",
+    "few",
+    "mean"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "랑지타가 코코넛 두 개를 가져온 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "옷감 가방 더미 속에서 과자 상자를 발견한 장면은 어느 그림일까요?",
+     "choices": [
+      4,
+      6,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "대략이라는 말의 뜻을 설명하는 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      12
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "대략 몇 개인지 눈대중으로 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "가방 속 물건이 대략 몇 개인지 먼저 맞혀 본 뒤 세어 보기",
+   "talk_card": {
+    "question_ko": "큰 가방을 보면 뭐라고 말할까요?",
+    "answer_en": "I see a big bag."
+   },
+   "taught": [
+    "boxes",
+    "bags",
+    "basket",
+    "coconuts",
+    "count",
+    "exactly",
+    "idea",
+    "hungry"
+   ],
+   "names": [
+    "Ranjita",
+    "Vikram",
+    "Mahesh",
+    "Amma",
+    "Vikky",
+    "Akka"
+   ]
+  },
+  {
+   "bookId": "94b26c7e-7435-4632-a0ab-aa8284525545",
+   "opening": {
+    "illustration": 0,
+    "word": "house"
+   },
+   "words": [
+    "house",
+    "garden",
+    "glass",
+    "light",
+    "moon",
+    "star"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "헬렌이 작은 마을에서 태어난 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "촛불 덕분에 어둠이 덜 무서웠던 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      8,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "유리와 거울로 빛을 잡아 방을 반짝이게 한 장면은 어느 그림일까요?",
+     "choices": [
+      8,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에서 빛나는 것들을 찾아보게 해 주세요."
+   },
+   "home_mission_ko": "밤에 불을 끄고 작은 불빛이 어떻게 비치는지 보기",
+   "talk_card": {
+    "question_ko": "밤하늘에서 무엇이 보이나요?",
+    "answer_en": "I see the moon."
+   },
+   "taught": [
+    "candles",
+    "creatures",
+    "darkness",
+    "glass",
+    "lonely",
+    "mirrors",
+    "owls",
+    "stars"
+   ],
+   "names": [
+    "Helen",
+    "Annie",
+    "Alida",
+    "Johannes Pienaar",
+    "Jonas Adams",
+    "Piet van der Merwe",
+    "Koos Malgas"
+   ]
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "opening": {
+    "illustration": 0,
+    "word": "sun"
+   },
+   "words": [
+    "sea",
+    "baby",
+    "beach",
+    "egg",
+    "fish",
+    "swim"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아기 바다거북이 햇살 속에서 깨어난 장면은 어느 그림일까요?",
+     "choices": [
+      0,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "큰 거북이 지느러미로 리프 가는 길을 가리킨 장면은 어느 그림일까요?",
+     "choices": [
+      6,
+      15
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "수많은 거북이 한꺼번에 해변으로 몰려오는 장면은 어느 그림일까요?",
+     "choices": [
+      21,
+      0
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "거북이 바다에서 해변까지 가는 순서를 차례대로 말해 보게 해 주세요."
+   },
+   "home_mission_ko": "바다 동물 그림책을 보며 헤엄치는 동물 이름 말해 보기",
+   "talk_card": {
+    "question_ko": "바다를 보면 뭐라고 말할까요?",
+    "answer_en": "I see the sea."
+   },
+   "taught": [
+    "crawl",
+    "eggs",
+    "nest",
+    "ocean",
+    "sand",
+    "shell",
+    "turtle",
+    "turtles"
+   ],
+   "names": [
+    "Hawksbill",
+    "Green Turtle"
+   ]
+  }
+ ]
+}
