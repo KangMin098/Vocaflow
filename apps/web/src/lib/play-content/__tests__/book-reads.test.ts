@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/book-reads.test.ts
 import { describe, expect, it } from 'vitest'
-import { bookCoverage, bookReadMottoEvents, createMemoryBookReads, defaultModeForIsland, easierModes, isIndependentRead, pickTodayBook, questionCountForIsland, storedBookMode, todayBookQuestions, todayBookSlot, type TodayBook } from '../book-reads'
+import { rereadBooks, bookCoverage, bookReadMottoEvents, createMemoryBookReads, defaultModeForIsland, easierModes, isIndependentRead, pickTodayBook, questionCountForIsland, storedBookMode, todayBookQuestions, todayBookSlot, type TodayBook } from '../book-reads'
 import { createMemoryOutputConfirmations } from '../output-confirmations'
 import { TODAY_BOOKS_FIXTURE } from '../today-books.fixture'
 import { materialReadiness } from '../motto'
@@ -10,6 +10,14 @@ const q = { promptAudio: '/a.wav', choices: [{ image: '/x.webp', imageAlt: 'x' }
 const book = (id: string, texts: string[], level = 5): TodayBook => ({ id, title: id, level, cover: '/c.webp', pages: texts.map(text => ({ image: '/p.webp', imageAlt: 'p', text, audio: '/p.wav' })), questions: [q, q, q] })
 const cats = book('cats', ['The cat is big.', 'The cat can run.'])
 const zoo = book('zoo', ['The zebra and the yak.', 'A big cat.'])
+
+it('returns only readable finished books, newest first, without answer or guardian data', () => {
+  const shelf = rereadBooks([cats, { ...zoo, guardian: TODAY_BOOKS_FIXTURE[0].guardian }, book('unread', ['Hi'])],
+    ['gone', 'zoo', 'cats', 'zoo'].map(bookId => ({ bookId })))
+  expect(shelf.map(item => item.id)).toEqual(['zoo', 'cats'])
+  expect(Object.keys(shelf[0]).sort()).toEqual(['cover', 'id', 'level', 'pages', 'title'])
+  expect(shelf[0].pages).toEqual(zoo.pages)
+})
 
 describe('today book picker', () => {
   it('measures coverage with learned words and function words as known', () => {

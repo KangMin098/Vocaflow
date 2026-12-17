@@ -31,7 +31,7 @@ test.beforeAll(async () => {
   mkdirSync(shotDir, { recursive: true })
 })
 
-async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone' | 'today-long') {
+async function open(page: Page, errors: string[], fixture: '' | 'shelf' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone' | 'today-long') {
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
@@ -42,6 +42,7 @@ async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem
   })
   await page.goto(fixture ? `/?fixture=${fixture}` : '/')
   await page.addScriptTag({ content: script })
+  if (fixture === 'shelf') await page.getByRole('button', { name: 'Birds 다시 읽기' }).click()
   if (fixture.startsWith('today')) await page.locator('[data-destination="today-book"]').click()
   await expect(page.locator('.play-guide-flow')).toBeVisible()
 }
@@ -459,5 +460,23 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   expect(fetched.filter(f => f.includes('clear/'))).toHaveLength(2)
   expect(audio.filter(x => x.startsWith('fail') && x !== 'fail:AbortError'), '재생 실패 없음(새 소리가 앞 소리를 멈춘 AbortError 제외)').toEqual([])
   expect(fetched.filter(f => !/^20[06] /.test(f)), '클립 응답 200·206(소리 요소의 부분 요청)').toEqual([])
+  expect(errors).toEqual([])
+})
+
+test('home shelf opens a finished today book with no new scores', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const errors: string[] = []
+  await open(page, errors, 'shelf')
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('radio', { name: '따라 읽기' }).click()
+  expect(await visibleHangul(page)).toEqual([])
+  for (const name of ['다음 쪽', '다 읽었어요']) await dialog.getByRole('button', { name, exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  const cover = page.getByRole('button', { name: 'Birds 다시 읽기' })
+  await expect(cover).toBeFocused()
+  await cover.click()
+  await page.keyboard.press('Escape')
+  await expect(cover).toBeFocused()
+  expect(await page.evaluate(() => (window as unknown as { __walk: unknown }).__walk)).toMatchObject({ saves: [], checks: [], dictations: [] })
   expect(errors).toEqual([])
 })

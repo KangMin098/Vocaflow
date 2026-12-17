@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/TodayBookReader.tsx
 'use client'
 import { useCallback, useMemo } from 'react'
-import type { TodayBook, TodayBookMode } from '@/lib/play-content/book-reads'
+import type { RereadBook, TodayBookMode } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
 import type { BookReadMode } from '@/lib/play-content/guide-moments'
 import { KidsFigure } from '../KidsFigure'
@@ -11,10 +11,10 @@ import type { GuideBook } from './guide-types'
 import './guide-flow.css'
 
 interface Props {
-  book: TodayBook
+  book: RereadBook
   childId: string | null
-  initial: TodayBookMode
-  onMode: (mode: TodayBookMode) => void
+  initial?: TodayBookMode
+  onMode?: (mode: TodayBookMode) => void
   onFinish: () => void
 }
 
@@ -32,13 +32,13 @@ export function TodayBookReader({ book, childId, initial, onMode, onFinish }: Pr
   }, [book])
   const audio = useBookAudio(reader, childId ?? '')
   const change = useCallback((mode: BookReadMode) => {
-    if (mode !== 'alone') onMode(mode === 'together' ? 'together' : 'aloud')
+    if (mode !== 'alone') onMode?.(mode === 'together' ? 'together' : 'aloud')
   }, [onMode])
   return <GuideBookReader book={reader} island={book.level} todayMode={initial === 'aloud' ? 'listen' : initial}
     controls={audio.readerControls} stop={audio.stop} playingAudio={audio.playing ? audio.activeSrc : null} position={audio.position}
     play={(src, options) => {
       // 혼자 읽기 중 낱말·문장·낱말 순차 듣기도 도움이다.
-      if (initial === 'alone') onMode('together')
+      if (initial === 'alone') onMode?.('together')
       audio.play(src, options)
     }}
     onMode={change} onFinish={onFinish}

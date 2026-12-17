@@ -3,6 +3,7 @@
 // 장면: 기본(/) = 처음 읽기(핍이 이끎) · /?fixture=reread = 내 책장에서 다시 열기.
 // 액션이 받은 값은 window.__walk 에 남겨 spec 이 확인한다(정답이 아이 쪽 데이터에 없는지 포함).
 import { createRoot } from 'react-dom/client'
+import { GuideHomeShelf } from '../src/components/kids/guide/GuideHomeShelf'
 import { PlayTodayBook } from '../src/components/kids/PlayTodayBook'
 import { GuideBookFlow, type GuideFlowActions } from '../src/components/kids/guide/GuideBookFlow'
 import type { GuideBook } from '../src/components/kids/guide/guide-types'
@@ -78,7 +79,10 @@ host.setAttribute('data-fixture-only', 'no-db')
 const today = fixture === 'today' || fixture === 'today-alone' || fixture === 'today-long'
 const story = fixture === 'today-long' ? Array.from({ length: 18 }, (_, i) => book.pages[i % book.pages.length]) : book.pages.slice(0, 2)
 const early = fixture === 'today'
-createRoot(host).render(today ? <PlayTodayBook childId={childId} pick={{
+createRoot(host).render(fixture === 'shelf' ? <GuideHomeShelf childId={childId} actions={{
+  ...actions, books: async () => [], mail: async () => [], readBooks: async () => [], linkDone: async () => null,
+  rereads: async () => [{ id: book.id, title: book.title, level: 1, cover: story[0].image, pages: story.map(p => ({ ...p, audio: p.audio! })) }],
+}} /> : today ? <PlayTodayBook childId={childId} pick={{
   book: {
     id: book.id, title: book.title, cover: book.pages[0].image, level: early ? 1 : 5,
     pages: story.map(p => ({ ...p, audio: p.audio! })),

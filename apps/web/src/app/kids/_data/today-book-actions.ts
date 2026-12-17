@@ -4,10 +4,16 @@
 // 정답 여부·적합도는 클라이언트 값을 믿지 않고 서버가 책 열쇠와 아이 낱말로 다시 판정한다.
 import { guardianClient, ownedChild, UUID } from './profiles'
 import { loadKidsCurriculum } from './curriculum-server'
-import { learnedWordsOf, loadTodayBookShelf } from './today-book-server'
-import { bookCoverage, questionCountForIsland, storedBookMode, type TodayBookMode } from '@/lib/play-content/book-reads'
+import { learnedWordsOf, loadBookReads, loadTodayBookShelf } from './today-book-server'
+import { bookCoverage, rereadBooks, questionCountForIsland, storedBookMode, type TodayBookMode } from '@/lib/play-content/book-reads'
 import { createSupabaseBookReads } from './play-motto-db'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
+
+export async function loadTodayRereads(childId: string) {
+  if (!UUID.test(childId)) throw new Error('잘못된 요청이에요.')
+  const reads = await loadBookReads(childId)
+  return reads.length ? rereadBooks(await loadTodayBookShelf(), reads) : []
+}
 
 /** 질문 하나를 고른 뒤 정답 그림을 돌려준다(화면 표시용). 기록은 recordTodayBookRead 가 첫 응답으로 따로 한다. */
 export async function checkTodayBookAnswer(childId: string, bookId: string, index: number, choice: string): Promise<{ correct: boolean; answer: string }> {

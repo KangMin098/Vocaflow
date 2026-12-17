@@ -64,6 +64,19 @@ export interface TodayBook {
   pictureLed?: boolean
 }
 
+export type RereadBook = Pick<TodayBook, 'id' | 'title' | 'level' | 'cover' | 'pages'>
+
+/** 최근 완독 순서로, 현재 읽을 수 있는 책의 재생 자료만 돌려준다. */
+export function rereadBooks(books: readonly TodayBook[], reads: readonly Pick<BookReadRecord, 'bookId'>[]): RereadBook[] {
+  const byId = new Map(books.map(book => [book.id, book]))
+  return Array.from(new Set(reads.map(read => read.bookId))).flatMap(id => {
+    const book = byId.get(id)
+    if (!book) return []
+    const { title, level, cover, pages } = book
+    return [{ id, title, level, cover, pages }]
+  })
+}
+
 /**
  * 아이 화면으로 보낼 오늘의 책 — 질문 정답(answer)을 빈 값으로 지운다. 정답은 서버만 안다(채점은 today-book-actions).
  * 화면은 고른 뒤 checkTodayBookAnswer 로 정답 그림을 받아 보여 준다.

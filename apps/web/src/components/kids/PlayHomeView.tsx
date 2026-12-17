@@ -1,11 +1,11 @@
 // apps/web/src/components/kids/PlayHomeView.tsx
 'use client'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { KidsHome } from './KidsApp'
 import { bindHome, type PlayHomeData } from '@/lib/play-port/home'
 import type { PlayCommands } from '@/lib/play-port/contract'
 import { PlayTodayBook } from './PlayTodayBook'
-import { checkTodayBookAnswer, recordTodayBookRead } from '@/app/kids/_data/today-book-actions'
+import { checkTodayBookAnswer, loadTodayRereads, recordTodayBookRead } from '@/app/kids/_data/today-book-actions'
 import { checkGuideDictation, checkGuideFirstResponse, loadGuideBooksFor, loadGuideMail, loadGuideReadBooks, markGuideLinkDone, resumeGuide, saveGuideMoments } from '@/app/kids/_data/guide-actions'
 import { GuideHomeShelf, type GuideHomeActions } from './guide/GuideHomeShelf'
 import { finishStemTrial } from '@/app/kids/_data/guide-actions'
@@ -13,6 +13,7 @@ import { finishStemTrial } from '@/app/kids/_data/guide-actions'
 /** 이끎 흐름의 서버 액션 묶음(웹). 패드 앱은 같은 모양을 HTTP 로 채운다. */
 function guideActions(childId: string): GuideHomeActions {
   return {
+    rereads: () => loadTodayRereads(childId),
     books: () => loadGuideBooksFor(childId),
     explore: (bookId, response) => finishStemTrial(childId, bookId, response),
     mail: () => loadGuideMail(childId),
@@ -31,12 +32,16 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
   // 예산 15분이라 어제 미룬 오늘의 책 — 오늘 홈의 첫 순서(§5.2).
   const todayBook = data.mode === 'curriculum' && data.todayBook ? data.todayBook : null
   const actions = useMemo(() => childId ? guideActions(childId) : null, [childId])
-  const guide = data.mode === 'curriculum' && childId && actions ? <GuideHomeShelf key={`guide-${childId}`} childId={childId} actions={actions} /> : null
+  const [readVersion, setReadVersion] = useState(0)
+  const guide = data.mode === 'curriculum' && childId && actions ? <GuideHomeShelf key={`guide-${childId}`} childId={childId} actions={actions} readVersion={readVersion} /> : null
   const home = <>{guide}<KidsHome key={childId ?? 'none'} {...bindHome(data, port)} /></>
   if (!todayBook) return home
   return <>
     <div className="kids-today-book-first" data-slot="next-day-first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
-      <PlayTodayBook key={childId} childId={childId} pick={todayBook} onRecord={childId ? (bookId, mode, responses) => recordTodayBookRead(childId, bookId, mode, responses) : undefined} onCheck={childId ? (bookId, index, choice) => checkTodayBookAnswer(childId, bookId, index, choice) : undefined} />
+      <PlayTodayBook key={childId} childId={childId} pick={todayBook} onRecord={childId ? (bookId, mode, responses) => recordTodayBookRead(childId, bookId, mode, responses).then(result => {
+        setReadVersion(n => n + 1)
+        return result
+      }) : undefined} onCheck={childId ? (bookId, index, choice) => checkTodayBookAnswer(childId, bookId, index, choice) : undefined} />
     </div>
     {home}
   </>
