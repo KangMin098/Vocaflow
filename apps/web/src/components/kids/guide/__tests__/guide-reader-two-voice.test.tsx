@@ -164,6 +164,7 @@ describe('두 벌 낭독', () => {
     await act(async () => choices[2].click())
     expect(btn('선택 구간 1회').disabled).toBe(true)
     expect(btn('선택 구간 3회').disabled).toBe(true)
+    expect(btn('선택 구간 듣고')).toBeNull()
   })
   it('stops comparison on interruption and never slows the child recording', async () => {
     const play = vi.fn()
@@ -301,6 +302,33 @@ describe('두 벌 낭독', () => {
     await act(async () => btn('문장 1').click())
     await act(async () => { vi.runAllTimers() })
     expect(btn('한 문장').dataset.echo).toBe('idle')
+  })
+
+  it('echoes a multi-sentence paragraph with speaking turns and stops before the next paragraph', async () => {
+    const b = book(), play = vi.fn(), finish = vi.fn()
+    b.pages[0].text += '\n\nGood night.'
+    b.pages[0].voice!.push({ text: 'Good night.', story: null, clear: c('https://x/c3') })
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={finish} />))
+    const click = (label: string) => act(async () => btn(label).click())
+    await click('따라 읽기')
+    play.mockClear()
+    await click('1번째 문단 듣고')
+    for (let i = 0; i < 2; ++i) {
+      expect(play).toHaveBeenCalledTimes(i + 1)
+      expect(play.mock.calls[i][0]).toBe('https://x/c' + (i + 1))
+      await act(async () => { play.mock.calls[i][1].onEnd(true) })
+      expect(btn('한 문장').dataset.echo).toBe('speak')
+      expect(host.querySelector('.reader-paragraph[data-active]')?.textContent).toContain('I fly')
+      await act(async () => { vi.advanceTimersByTime(5000) })
+    }
+    expect(btn('한 문장').dataset.echo).toBe('done')
+    expect(play).toHaveBeenCalledTimes(2)
+    expect(finish).not.toHaveBeenCalled()
+    await click('1번째 문단 듣고')
+    await act(async () => { play.mock.calls[2][1].onEnd(true) })
+    await click('재생 멈추기')
+    await act(async () => { vi.advanceTimersByTime(10000) })
+    expect(play).toHaveBeenCalledTimes(3)
   })
 
   it('stops at a paragraph boundary and ignores a superseded callback', async () => {
