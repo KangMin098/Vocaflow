@@ -54,3 +54,36 @@ it('discards late data after closing and lets the same component reopen', async 
   expect(await pool.load(src)).toMatch(/^blob:/)
   pool.clear()
 })
+
+it('aborts stalled response bodies, permits a new verified request and silently cancels on close', async () => {
+  const digest = await sha256Hex(bytes)
+  vi.useFakeTimers()
+  try {
+    const report = vi.fn()
+    const pool = bookAudioPool({ urls: { [src]: digest } }, report)
+    const stalled = (_url: string, { signal }: RequestInit) => Promise.resolve({
+      ok: true,
+      arrayBuffer: () => new Promise((_, reject) => signal!.addEventListener('abort', () => reject(new Error('aborted')))),
+    })
+    const fetch = vi.fn(stalled).mockResolvedValueOnce(response)
+    vi.stubGlobal('fetch', fetch)
+    expect(await pool.load(src)).toMatch(/^blob:/)
+    pool.clear()
+    const request = pool.load(src)
+    await vi.advanceTimersByTimeAsync(29_999)
+    expect(report).not.toHaveBeenCalled()
+    expect(pool.load(src)).toBe(request)
+    await vi.advanceTimersByTimeAsync(1)
+    expect(await request).toBeNull()
+    expect(report).toHaveBeenCalledWith(src, 'fetch')
+    fetch.mockResolvedValueOnce(response)
+    expect(await pool.load(src)).toMatch(/^blob:/)
+    pool.clear()
+    const closing = pool.load(src)
+    await vi.advanceTimersByTimeAsync(0)
+    pool.clear()
+    expect(await closing).toBeNull()
+    expect(report).toHaveBeenCalledTimes(1)
+    expect(vi.getTimerCount()).toBe(0)
+  } finally { vi.useRealTimers() }
+})

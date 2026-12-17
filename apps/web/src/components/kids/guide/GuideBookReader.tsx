@@ -168,6 +168,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const [continuous, setContinuous] = useState(!!direct)
   const generation = useRef(0)
   const [failed, setFailed] = useState(false)
+  const [retryClip, setRetryClip] = useState<{ index: number; run: () => void } | null>(null)
   function interrupt() {
     setFound(null)
     generation.current++
@@ -179,14 +180,15 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     setEchoPage(false)
     setEcho('idle')
     setFailed(false)
+    setRetryClip(null)
     setWordAt(null)
     setContinuous(false)
   }
 
   // 실제 종료만 다음 클립을 연다. 취소 뒤 늦게 온 재생 결과는 무시한다.
-  function sequence(items: { url: string; index: number; source?: 'mine' | 'model' }[], kind: 'word' | 'voice', done?: () => void, all = false, echoing = false) {
+  function sequence(items: { url: string; index: number; source?: 'mine' | 'model' }[], kind: 'word' | 'voice', done?: () => void, all = false, echoing = false, wholeEcho = false) {
     interrupt()
-    if (echoing) setEcho('listen')
+    if (echoing) { setEcho('listen'); setEchoPage(wholeEcho) }
     const id = generation.current
     setContinuous(all)
     function advance(i: number) {
@@ -210,7 +212,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       setComparing(item.source ?? null)
       play(item.url, { get rate() { return item.source === 'mine' ? 1 : speed.current }, onEnd(ok) {
         if (id !== generation.current) return
-        if (!ok && kind !== 'word') { interrupt(); setFailed(true); return }
+        if (!ok && kind !== 'word') {
+          interrupt()
+          setFailed(true)
+          // 녹음 비교에는 내 목소리의 임시 주소가 들어 있다. 기존 비교 버튼으로만 다시 듣는다.
+          if (!item.source) setRetryClip({ index: item.index, run: () => sequence(items.slice(i), kind, done, all, echoing, wholeEcho) })
+          return
+        }
         advance(i + 1)
       } })
     }
@@ -327,9 +335,19 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     if (mode === 'echo' && (capturing || (aligned && sentence !== selected))) recorder.cancel()
     if (aligned && voice) {
       select(sentence)
-      interrupt()
       const clip = voice[sentence].clear
-      if (clip) { setTapped(sentence); play(clip.url, { get rate() { return speed.current } }) }
+      if (!clip) { interrupt(); return }
+      const retry = () => {
+        interrupt()
+        const id = generation.current
+        setTapped(sentence)
+        play(clip.url, { get rate() { return speed.current }, onEnd(ok) {
+          if (generation.current !== id) return
+          setTapped(null)
+          if (!ok) { setFailed(true); setRetryClip({ index: sentence, run: retry }) }
+        } })
+      }
+      retry()
     } else sequence(clips(true), 'voice')
   }
   const target = aligned ? sentences[selected] ?? '' : current?.text ?? ''
@@ -348,8 +366,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         if (index + 1 < until) startEcho(index + 1, until, wholePage)
         else { setEchoPage(false); setEcho('done') }
       }, echoPauseMs(duration, words, GUIDE_FLOW.echoPauseRatio))
-    }, false, true)
-    setEchoPage(wholePage)
+    }, false, true, wholePage)
   }
 
   // 쪽을 옮긴 뒤 새 본문의 clear를 사용한다. 쉬어 가는 화면에서는 이어 읽기를 기다린다.
@@ -490,8 +507,9 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   function renderSentence(sentence: string, s: number) {
     const playable = voice ? (aligned ? !!voice[s].clear : !partialClear) : !!audio
     const match = found?.page === page && found.sentence === s
-    return <span key={s} className="guide-reader-sentence" data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
-      {partialClear && aligned && (playable ? <Volume2 className="reader-voice-hint" size={22} aria-hidden /> : <VolumeX className="reader-voice-hint" size={22} aria-hidden />)}
+    return <span key={s} className="guide-reader-sentence" data-interrupted={aligned && retryClip?.index === s || undefined} data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
+      {aligned && retryClip?.index === s && <VolumeX aria-hidden size={24} />}
+      {partialClear && aligned && retryClip?.index !== s && (playable ? <Volume2 className="reader-voice-hint" size={22} aria-hidden /> : <VolumeX className="reader-voice-hint" size={22} aria-hidden />)}
       {sentenceWords(sentence).map((word, w) => <Fragment key={w}>
         {w > 0 && ' '}
         <button type="button" data-word-lit={wordAt === starts[s] + w || undefined} className="guide-reader-word" onClick={() => tapText(word, s)} disabled={!playable} aria-label={playable ? `${word} 다시 듣기` : word}>{word}</button>
@@ -521,6 +539,12 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         data-adjusted={rate !== 1 || undefined} onClick={() => updateSettings({ speed: rate === 1 ? GUIDE_FLOW.slowRate : 1 })}>
         {rate}×
       </button>}
+    </div> :
+    retryClip ? <div className="reader-transport" role="group" aria-label="낭독 복구">
+      <button type="button" className="reader-retry" aria-label="끊긴 소리부터 다시 듣기" onClick={retryClip.run}>
+        <VolumeX size={22} aria-hidden /><RotateCcw size={24} aria-hidden />
+      </button>
+      <button type="button" aria-label="다시 듣기 닫기" onClick={interrupt}><X aria-hidden /></button>
     </div> :
     reread && place && resumable && !continuous && !range && (mode === 'listen' || mode === 'together') && audioMode(mode) ? <div className="reader-transport">
       <button type="button" className="reader-resume" aria-label={`듣던 곳부터 끝까지 듣기, ${place.page + 1}쪽 ${place.sentence + 1}번째 문장`}

@@ -379,3 +379,6 @@
 .guide-reader:not([data-night]) .reader-primary .reader-turn:disabled{background:#4c4975;color:#d2d1eb;opacity:1}
 .guide-reader:not([data-night]) .reader-primary .reader-turn:focus-visible,.guide-reader .reader-transport button:focus-visible,.guide-reader .reader-settings>button:focus-visible{outline-color:#fff}
 .play-guide-flow:has(>.guide-reader[data-mode])>.play-guide-close:focus-visible{outline-color:#57dfd1}
+.guide-reader .reader-transport button.reader-retry{display:flex;align-items:center;justify-content:center;gap:3px;background:#ffce43;color:#242541}
+.guide-reader-sentence[data-interrupted]{outline:3px dashed var(--reader-edge);outline-offset:-2px}
+.guide-reader-sentence[data-interrupted]>svg{display:inline-block;vertical-align:middle;color:var(--reader-edge)}

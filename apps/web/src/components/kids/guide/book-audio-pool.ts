@@ -4,6 +4,8 @@ import { clipIdOf, expectedClipHash, verifyClip, type ClipVerifyDeps } from '@/l
 
 /** 한 권을 열어 둔 동안 사전 받기와 재생이 같은 검증 작업을 기다린다. */
 export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: ClipVerifyDeps['report']) {
+  const downloads = new Set<AbortController>()
+  const mismatched = new Set<string>()
   const pending = new Map<string, Promise<string | null>>()
   const original = new Map<string, string>()
   const bodies = new Map<string, ArrayBuffer>()
@@ -14,9 +16,17 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
     const existing = pending.get(src)
     if (existing) return existing
     const current = generation
+    const controller = new AbortController()
+    downloads.add(controller)
+    // 파일 수신에만 제한을 둔다. 재생 길이나 일시 정지 시간은 세지 않는다.
+    const timeout = setTimeout(() => controller.abort(), 30_000)
     const job = verifyClip(src, index, {
-      fetch: url => fetch(url),
-      report,
+      fetch: url => fetch(url, { signal: controller.signal }),
+      report: (url, reason) => {
+        if (current !== generation) return
+        if (reason === 'mismatch') mismatched.add(url)
+        report?.(url, reason)
+      },
       toUrl: bytes => {
         if (current !== generation) return ''
         if (src.startsWith('/')) bodies.set(src, bytes)
@@ -33,6 +43,9 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
     }).catch(() => {
       if (current === generation) pending.delete(src)
       return null
+    }).finally(() => {
+      clearTimeout(timeout)
+      downloads.delete(controller)
     })
     pending.set(src, job)
     return job
@@ -46,14 +59,17 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
     srcs.forEach((src, i) => {
       const bytes = bodies.get(src)
       if (results[i] && bytes) good.push({ src, bytes })
-      else if (!results[i]) bad.push(src)
+      else if (mismatched.has(src)) bad.push(src)
       bodies.delete(src)
     })
-    if (typeof caches !== 'undefined') await keepBook(bookId, good, bad)
+    if (typeof caches !== 'undefined' && (good.length || bad.length)) await keepBook(bookId, good, bad)
   }
 
   function clear() {
     generation++
+    downloads.forEach(controller => controller.abort())
+    downloads.clear()
+    mismatched.clear()
     original.forEach((_, url) => URL.revokeObjectURL(url))
     original.clear()
     pending.clear()
