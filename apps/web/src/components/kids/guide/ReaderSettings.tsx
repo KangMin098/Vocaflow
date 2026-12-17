@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/ReaderSettings.tsx
 'use client'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { Check, Focus, Moon, Settings2, WholeWord, X } from 'lucide-react'
+import { Check, Focus, Maximize2, Minimize2, Moon, Settings2, WholeWord, X } from 'lucide-react'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
 
 const speeds = [GUIDE_FLOW.slowRate, 1, 1.2]
@@ -40,7 +40,8 @@ export function useReaderSettings(childId?: string) {
   return { prefs, change, speed }
 }
 
-export function ReaderSettings({ prefs, change, audio, text, sentence }: {
+export function ReaderSettings({ prefs, change, audio, text, sentence, expanded, expand }: {
+  expanded: boolean; expand?: (value: boolean) => void
   prefs: Preferences; change: (patch: Partial<Preferences>) => void; audio: boolean; text: boolean; sentence: string
 }) {
   const [open, setOpen] = useState(false)
@@ -54,12 +55,14 @@ export function ReaderSettings({ prefs, change, audio, text, sentence }: {
     trigger.current?.focus()
   }
   return <div className="reader-settings">
-    <button type="button" ref={trigger} aria-label="읽기 설정" aria-expanded={open} aria-controls={panel} aria-haspopup="dialog"
+    <button type="button" ref={trigger} aria-label={expanded ? '읽기 도구 다시 보기' : '읽기 설정'}
+      aria-expanded={expanded ? undefined : open} aria-controls={open ? panel : undefined} aria-haspopup={expanded ? undefined : 'dialog'}
       onClick={() => {
+        if (expanded) { expand?.(false); return }
         if (open) { close(); return }
         setOpen(true)
       }}>
-      {open ? <X aria-hidden size={32} /> : <Settings2 aria-hidden size={32} />}
+      {expanded ? <Minimize2 aria-hidden size={32} /> : open ? <X aria-hidden size={32} /> : <Settings2 aria-hidden size={32} />}
     </button>
     {open && <dialog ref={dialog} className="reader-options" aria-label="읽기 환경" id={panel}
       onCancel={event => { event.preventDefault(); event.stopPropagation(); close() }}
@@ -86,6 +89,9 @@ export function ReaderSettings({ prefs, change, audio, text, sentence }: {
       </div>
       {audio && <div role="group" aria-label="낭독 속도">{speeds.map(speed => <button key={speed} type="button" aria-pressed={prefs.speed === speed}
         aria-label={`낭독 속도 ${speed}배`} onClick={() => change({ speed })}>{speed}×</button>)}</div>}
+      {expand && <button type="button" aria-label="책 크게 보기" onClick={() => { close(); expand(true) }}>
+        <Maximize2 aria-hidden size={32} />
+      </button>}
       {audio && <label className="reader-fine-rate">
         <input type="range" min={rates[0]} max={rates[rates.length - 1]} step={0.05}
           aria-label="낭독 속도 세밀하게 조절" aria-valuetext={`${prefs.speed}배`} value={prefs.speed}

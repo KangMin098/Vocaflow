@@ -274,3 +274,20 @@
 .reader-seek button[aria-pressed]{display:flex;align-items:center;justify-content:center;gap:6px;font-variant-numeric:tabular-nums}
 .reader-seek button[aria-disabled=true]{opacity:.5;cursor:default}
 .guide-reader .reader-seek button[aria-pressed=true]{background:#ffce43;color:#30234c;box-shadow:0 4px #d58a18}
+
+/* 책 크게 보기에서도 재생 중단, 쪽 이동, 도구 복귀는 남긴다. */
+.guide-reader[data-expanded] :is(.guide-reader-modes,.reader-navigation,.reader-paragraph-play,.guide-reader-tools>:not(.reader-turn)){display:none}
+.guide-reader[data-expanded] .guide-reader-tools{flex-wrap:nowrap;padding:6px 8px 10px;gap:6px}
+.reader-page-position{color:#fff;min-width:52px;text-align:center;font:800 16px/1 system-ui;font-variant-numeric:tabular-nums}
+.guide-reader[data-expanded] .reader-settings>button{background:#57dfd1;color:#242541;box-shadow:0 4px #137a83}
+.play-guide-flow:not(.stem-flow)>.guide-reader[data-expanded]{max-width:1400px}
+.play-guide-flow:not(.stem-flow)>.guide-reader[data-expanded]:not(:has(.reader-transport)) .reader-settings>button{position:fixed;top:7px;left:auto;right:88px;transform:none;z-index:60}
+@media(min-width:601px){
+  .play-guide-flow:not(.stem-flow)>.guide-reader[data-expanded] .reader-settings>button{position:fixed;top:7px;right:88px;z-index:60}
+}
+@media(min-width:940px) and (orientation:landscape){
+  .guide-reader[data-expanded] .guide-reader-page:has(.guide-reader-text) .guide-reader-picture{height:clamp(200px,calc(100dvh - 280px),72dvh);max-height:none}
+}
+@media(max-width:600px){
+  .guide-reader[data-expanded]:not([data-focus]) .guide-reader-page .guide-reader-picture{height:min(48vh,92vw)}
+}
