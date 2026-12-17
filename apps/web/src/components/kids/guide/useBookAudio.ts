@@ -10,8 +10,8 @@ import { voiceHashIndex } from '@/lib/play-content/voice'
 import type { GuideBook, PlayClip } from './guide-types'
 
 export function useBookAudio(book: GuideBook, childId: string) {
-  const { play: rawPlay, stop: stopAudio, playing, activeSrc, position, paused, setSpeed, togglePause } = useKidsAudio()
-  const readerControls = { childId, paused, setSpeed, togglePause }
+  const { play: rawPlay, stop: stopAudio, playing, activeSrc, position, clipProgress, paused, setSpeed, togglePause } = useKidsAudio()
+  const readerControls = { childId, clipProgress, paused, setSpeed, togglePause }
   const request = useRef(0)
   const stop = useCallback(() => { request.current++; stopAudio() }, [stopAudio])
   // 두 벌 낭독 클립은 꾸러미가 준 sha256 으로 대조한다(계약 §12 — 어긋나면 그 클립은 없는 것)

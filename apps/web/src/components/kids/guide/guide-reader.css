@@ -138,8 +138,8 @@
   .play-guide-flow:not(.stem-flow)>.guide-reader{padding:4px 0;gap:10px}
   .play-guide-flow:not(.stem-flow)>.guide-reader .reader-settings{display:contents}
   .play-guide-flow:not(.stem-flow)>.guide-reader .reader-settings>button{position:absolute;top:-74px;left:50%;transform:translateX(-50%)}
-  .play-guide-flow:not(.stem-flow)>.guide-reader:has(.reader-transport) .reader-settings>button{position:fixed;top:6px;z-index:60;left:calc(50% + 110px)}
-  .play-guide-flow:not(.stem-flow)>.guide-reader .reader-transport{left:calc(50% - 34px)}
+  .play-guide-flow:not(.stem-flow)>.guide-reader:has(.reader-transport) .reader-settings>button{position:fixed;top:6px;z-index:60;left:auto;right:84px;transform:none}
+  .play-guide-flow:not(.stem-flow)>.guide-reader .reader-transport{left:auto;right:156px;transform:none}
   .play-guide-flow:not(.stem-flow)>.guide-reader .guide-reader-modes{gap:5px;padding:6px 6px 10px}
   .guide-reader[data-focus] .guide-reader-picture{max-height:26vh}
   .guide-reader-text{padding-inline:6px}
@@ -147,8 +147,6 @@
   .guide-reader-mode{padding-inline:0}
 }
 @media(max-width:451px){
-  .play-guide-flow:not(.stem-flow)>.guide-reader:has(.reader-transport) .reader-settings>button{left:auto;right:84px;transform:none}
-  .play-guide-flow:not(.stem-flow)>.guide-reader .reader-transport{left:auto;right:156px;transform:none}
   .play-guide-flow[data-dev-only]:has(.reader-transport)::before{left:3px;max-width:46px;padding:4px 2px;text-align:center;word-break:keep-all;font-size:12px}
 }
 @media(max-width:383px){
@@ -197,4 +195,15 @@
   .reader-options[open],.reader-options>div{gap:6px}
   .reader-options header{max-width:286px}
   .reader-options>div{max-width:100%;box-sizing:border-box}
+}
+
+.reader-transport button{position:relative}
+.reader-clip-progress{position:absolute;inset:2px;width:60px;height:60px;fill:none;stroke:currentColor;stroke-width:3;transform:rotate(-90deg);pointer-events:none}
+.reader-transport .reader-rate{font:800 18px/1 system-ui;font-variant-numeric:tabular-nums}
+.reader-transport .reader-rate[data-adjusted]{background:#ffce43;color:#242541}
+@media(min-width:390px) and (max-width:422px){
+  .play-guide-flow[data-dev-only]:has(.reader-transport)::before{font-size:10px;line-height:1.1;max-width:12px;word-break:break-all;top:6px}
+}
+@media(max-width:389px){
+  .reader-transport .reader-rate{display:none}
 }

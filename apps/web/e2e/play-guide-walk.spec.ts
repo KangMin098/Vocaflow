@@ -383,6 +383,7 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
       // 앱의 onended가 다음 play를 호출하기 전에 종료 이벤트를 관측한다.
+      ;(window as unknown as { __currentClip: HTMLMediaElement }).__currentClip = this
       log.push(verified.has(this.src) ? 'play' : this.src.startsWith('blob:') ? 'local' : 'remote')
       this.addEventListener('ended', () => log.push(`ended:${this.duration.toFixed(2)}`), { once: true, capture: true })
       return play.call(this).catch(error => { log.push(`fail:${(error as Error).name}`); throw error })
@@ -417,22 +418,34 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await flow.getByRole('button', { name: '이 쪽 다시 듣기' }).click()
   const pause = flow.getByRole('button', { name: '일시 정지' })
   await expect(pause).toBeInViewport({ ratio: 1 })
+  const ring = flow.locator('.reader-clip-progress circle').last()
+  await expect.poll(() => ring.evaluate(el => Number(el.getAttribute('stroke-dashoffset')))).toBeLessThan(95)
   await pause.click()
   const resume = flow.getByRole('button', { name: '이어서 듣기' })
   await expect(resume).toBeVisible()
   await expect(flow.locator('.guide-reader-sentence[data-lit] button').first()).toBeInViewport({ ratio: 1 })
   await expect.poll(() => flow.locator('.guide-reader-picture').evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(80)
+  const media = () => page.evaluate(() => {
+    const clip = (window as unknown as { __currentClip: HTMLMediaElement }).__currentClip
+    return { speed: clip.playbackRate, time: clip.currentTime, paused: clip.paused, offset: 100 - Math.round(clip.currentTime * 100 / clip.duration) }
+  })
+  const frozen = await media()
+  await flow.getByRole('button', { name: '낭독 속도 1배, 느리게 듣기' }).click()
+  expect(await media()).toEqual({ ...frozen, speed: 0.8, paused: true })
+  await expect(ring).toHaveAttribute('stroke-dashoffset', String(frozen.offset))
   await page.screenshot({ path: path.join(shotDir, 'transport-390.png') })
-  for (const width of [320, 390, 820]) {
+  await flow.getByRole('button', { name: '낭독 속도 0.8배, 기본 속도로 돌아가기' }).click()
+  expect(await media()).toEqual(frozen)
+  for (const width of [320, 390, 420, 452, 600, 820]) {
     await page.setViewportSize({ width, height: 640 })
     await flow.evaluate(el => { el.scrollTop = el.scrollHeight })
     await expect(resume).toBeInViewport({ ratio: 1 })
     await expect(flow.getByRole('button', { name: '재생 멈추기' })).toBeInViewport({ ratio: 1 })
-    if (width <= 390) {
+    if (width <= 600) {
       const covered = await flow.locator('.reader-transport button, .reader-settings>button, .play-guide-close').evaluateAll(buttons =>
         buttons.filter(button => {
           const rect = button.getBoundingClientRect()
-          return !button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
+          return rect.width > 0 && !button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
         }).map(button => button.getAttribute('aria-label')))
       expect(covered).toEqual([])
     }

@@ -24,8 +24,28 @@ import { ReaderPages } from './ReaderPages'
 export interface ReaderControls {
   childId: string
   setSpeed: (speed: number) => void
+  clipProgress?: () => number | null
   paused: boolean
   togglePause: () => Promise<void>
+}
+
+// 실제 미디어 위치만 반영한다. 재생이 멈추거나 길이를 모르면 진행을 추정하지 않는다.
+function ClipProgress({ read, paused }: { read: () => number | null; paused: boolean }) {
+  const ring = useRef<SVGCircleElement>(null)
+  useEffect(() => {
+    let frame = 0
+    function update() {
+      const value = read()
+      ring.current?.setAttribute('stroke-dashoffset', String(100 - Math.round((value ?? 0) * 100)))
+      if (!paused) frame = requestAnimationFrame(update)
+    }
+    update()
+    return () => cancelAnimationFrame(frame)
+  }, [read, paused])
+  return <svg className="reader-clip-progress" viewBox="0 0 60 60" aria-hidden>
+    <circle cx="30" cy="30" r="26" opacity=".15" />
+    <circle ref={ring} cx="30" cy="30" r="26" pathLength="100" strokeDasharray="100" strokeDashoffset="100" />
+  </svg>
 }
 
 const MODES: { mode: BookReadMode; label: string; icon: (size: number) => React.ReactNode; needsAudio: boolean }[] = [
@@ -396,9 +416,15 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     {(queue !== null || wordAt !== null || (tapped !== null && playingAudio) || echo === 'speak') && <div className="reader-transport" role="group" aria-label="낭독 조절">
       {echo === 'speak' && <span className="reader-speak-turn" aria-hidden><Speech size={34} /></span>}
       {controls && echo !== 'speak' && <button type="button" disabled={!playingAudio} aria-label={controls.paused ? '이어서 듣기' : '일시 정지'} onClick={() => void controls.togglePause()}>
+        {playingAudio && controls.clipProgress && <ClipProgress read={controls.clipProgress} paused={controls.paused} />}
         {controls.paused ? <Play size={32} aria-hidden /> : <Pause size={32} aria-hidden />}
       </button>}
       <button type="button" aria-label="재생 멈추기" onClick={interrupt}><Square size={26} fill="currentColor" aria-hidden /></button>
+      {controls && echo !== 'speak' && comparing !== 'mine' && <button type="button" className="reader-rate"
+        aria-label={rate === 1 ? '낭독 속도 1배, 느리게 듣기' : `낭독 속도 ${rate}배, 기본 속도로 돌아가기`}
+        data-adjusted={rate !== 1 || undefined} onClick={() => updateSettings({ speed: rate === 1 ? GUIDE_FLOW.slowRate : 1 })}>
+        {rate}×
+      </button>}
     </div>}
     <div className="reader-header">
     <div className="guide-reader-modes" role="radiogroup" aria-label="읽는 방식">

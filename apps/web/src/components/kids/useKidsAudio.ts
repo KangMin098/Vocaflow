@@ -65,6 +65,11 @@ export function useKidsAudio() {
   }, [play])
   /** 지금 재생 중인 소리의 위치(초). 따라 읽기 하이라이트에만 쓴다. */
   const position = useCallback(() => current.current?.currentTime ?? 0, [])
+  const clipProgress = useCallback(() => {
+    const audio = current.current
+    if (!audio || !Number.isFinite(audio.duration) || audio.duration <= 0 || !Number.isFinite(audio.currentTime)) return null
+    return Math.min(1, Math.max(0, audio.currentTime / audio.duration))
+  }, [])
   const setSpeed = useCallback((speed: number) => {
     if (current.current && speed > 0 && speed <= 2) {
       try { current.current.playbackRate = speed } catch { /* 속도 조절 미지원 */ }
@@ -81,5 +86,5 @@ export function useKidsAudio() {
       if (current.current === audio) setPaused(true)
     }
   }, [paused, playing])
-  return { play, retry, stop, failed, playing, activeSrc, position, paused, setSpeed, togglePause }
+  return { play, retry, stop, failed, playing, activeSrc, position, clipProgress, paused, setSpeed, togglePause }
 }
