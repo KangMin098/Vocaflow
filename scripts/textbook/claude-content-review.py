@@ -99,6 +99,9 @@ if __name__=='__main__':
         raise ValueError('content digest mismatch: use the unchanged resume download')
     if not isinstance(request.get('quality',{}).get('contentHolds'),list):
         raise ValueError('missing current rule results')
+    envelope=[request['content_sha256'], request['target'], request['quality']['contentHolds']]
+    if request.get('request_sha256') != sha(encode(envelope)):
+        raise ValueError('target or holds changed: download a new admin resume')
     out=Path(sys.argv[2])
     out.mkdir()
     with concurrent.futures.ThreadPoolExecutor(3) as pool:

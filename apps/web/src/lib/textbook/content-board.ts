@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto'
 
-import { contentCheck } from './content-check'
 import { samplePassage, studentSamplePassage, type LocalSampleVolume } from './local-sample'
 import { buildQuality } from './quality-package'
 
@@ -50,7 +49,7 @@ export function contentDecision(v:LocalSampleVolume, votes:Ballot[], binding:{pa
   const data=reviewInput(v,binding)
   const digest=inputHash(data)
   const findings=compareBallots(data.items,digest,votes)
-  const rules=contentCheck(v)
+  const rules=buildQuality(v).contentHolds
   const items=v.activities.map((a,i)=>{
     const issues=findings.filter(f=>f.id===String(i+1))
     const checks=rules.filter(f=>f.id===a.id)

@@ -1,9 +1,10 @@
 import type { LocalSampleActivity, LocalSampleVolume } from './local-sample'
 
+export type Coverage = ReturnType<typeof editorialPlan>['coverage']
 type Advice = { id: string; issue: string; action: string }
 
 function compact(text: string) {
-  return text.normalize('NFC').trim().replace(/\s+/g, ' ')
+  return text.normalize('NFC').replace(/[\u200b\u2060\ufeff]/g, '').trim().replace(/\s+/g, ' ')
 }
 
 function tokens(text: string) {
@@ -26,8 +27,8 @@ function target(activity: LocalSampleActivity, words: Set<string>) {
   return found.size === 1 ? [...found][0] : undefined
 }
 
-/** Editorial prompts only. No changes to validation, approval, supply or learner scores. */
-export function qualityPreflight(volume: LocalSampleVolume): Advice[] {
+export function editorialPlan(volume: LocalSampleVolume) {
+  const coverage: { word: string; choice: string[]; recall: string[]; contexts: number; transfer: string | null }[] = []
   const advice: Advice[] = []
   const words = new Set([...(volume.new_words ?? []), ...(volume.review_words ?? [])]
     .map((word) => word.trim().toLowerCase()).filter((word) => /^[a-z]+$/.test(word)))
@@ -35,6 +36,14 @@ export function qualityPreflight(volume: LocalSampleVolume): Advice[] {
   const practice = new Map<string, LocalSampleActivity[]>()
   const explanations = new Map<string, string>()
   const distractors = new Map<string, string>()
+  const firstId = volume.activities[0]?.id ?? 'volume'
+  if (volume.series === 'vocab') {
+    const declared = [...(volume.new_words ?? []), ...(volume.review_words ?? [])]
+    if (!words.size || words.size !== declared.length) {
+      advice.push({ id:firstId, issue:'학습 낱말 목록 누락·중복 또는 미지원 표기', action:'이 어휘 연습은 영문 단일 낱말을 지원합니다. 새 낱말과 복습 낱말을 중복 없이 지정하세요.' })
+    }
+    for (const word of words) practice.set(word, [])
+  }
   for (const a of volume.activities) {
     const { id } = a
     const choices = a.choices.map(compact)
@@ -49,7 +58,12 @@ export function qualityPreflight(volume: LocalSampleVolume): Advice[] {
 
     if (volume.series !== 'vocab') continue
     const word = target(a, words)
-    if (!word) continue
+    if (!word) {
+      if (a.type === 'vocab_choice' || a.type === 'blank_word') advice.push({
+        id, issue:'학습 낱말 연결 불명확', action:'선택 발문에는 목록의 표제어 하나만 명시하고, 빈칸 정답은 목록의 낱말과 맞추세요.',
+      })
+      continue
+    }
     const group = practice.get(word) ?? []
     group.push(a)
     practice.set(word, group)
@@ -63,7 +77,11 @@ export function qualityPreflight(volume: LocalSampleVolume): Advice[] {
   }
 
   for (const [word, group] of practice) {
-    const first = group[0]!
+    const id = group[0]?.id ?? firstId
+    const choice: string[] = []
+    const recall: string[] = []
+    const seenChoices = new Set<string>()
+    let transfer: string | null = null
     const contexts = new Set<string>()
     for (const a of group) {
       const text = a.passage ?? passages.get(a.passage_ref ?? '')
@@ -71,15 +89,32 @@ export function qualityPreflight(volume: LocalSampleVolume): Advice[] {
         const forms = tokens(s)
         return forms.has(word) || forms.has(word + 's')
       })
-      if (sentence) contexts.add(compact(sentence).toLowerCase())
+      const context = sentence ? [...sentence.toLowerCase().matchAll(/[a-z0-9]+/g)].map(m=>m[0]).join(' ') : ''
+      if (context) contexts.add(context)
+      if (a.type === 'vocab_choice') {
+        choice.push(a.id)
+        if (context) seenChoices.add(context)
+        else advice.push({id:a.id, issue:word+' 선택 문장에 표제어가 없음', action:'원문 속 표제어와 발문을 일치시키세요.'})
+      } else {
+        recall.push(a.id)
+        if (context && seenChoices.size && !seenChoices.has(context)) transfer ??= a.id
+      }
     }
+    coverage.push({word, choice, recall, contexts:contexts.size, transfer})
+    if (!choice.length) advice.push({ id, issue:word+' 선택 연습 없음', action:'이 낱말이 쓰인 문장에서 뜻을 판단하는 선택 활동을 인출보다 먼저 배치하세요.' })
     if (contexts.size === 1) {
-      advice.push({ id: first.id, issue: word + '의 연습 문맥이 한 가지임', action: '다른 장소나 인물이 등장하는 새 문장에서도 같은 낱말을 고르거나 떠올리게 하세요.' })
+      advice.push({ id, issue: word + '의 연습 문맥이 한 가지임', action: '다른 장소나 인물이 등장하는 새 문장에서도 같은 낱말을 고르거나 떠올리게 하세요.' })
     }
     const recognition = group.findIndex((a) => a.type === 'vocab_choice')
     if (recognition >= 0 && !group.slice(recognition + 1).some((a) => a.type === 'blank_word')) {
       advice.push({ id: group[recognition]!.id, issue: word + ' 선택 뒤 인출 활동 없음', action: '이 권에서 인출까지 연습하려면 뒤 단원에 보기 없이 낱말을 떠올리는 빈칸을 넣으세요.' })
+    } else if (recognition >= 0 && contexts.size > 1 && !transfer) {
+      advice.push({id, issue:word+' 새 문맥 인출 없음', action:'선택 활동에서 본 문장과 다른 상황에서 이 낱말을 직접 쓰게 하세요.'})
     }
   }
-  return advice
+  return { coverage, advice }
+}
+
+export function qualityPreflight(volume: LocalSampleVolume): Advice[] {
+  return editorialPlan(volume).advice
 }

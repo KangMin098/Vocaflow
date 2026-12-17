@@ -57,7 +57,7 @@ describe('contentCheck editorial holds', () => {
   })
   it('detects answer exposure, contradictory letter cues and a conflicting key in feedback', () => {
     const v = sample('B-vocab-3')
-    const a = v.activities[2]!
+    const a = v.activities.find(item=>item.id==='b3-reduce')!
     a.title = 'Reduced waste'
     expect(codes(v)).toEqual([])
     a.stem = "REDUCE를 떠올리세요. 첫 글자 c, 5글자. We ___ waste."

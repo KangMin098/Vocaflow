@@ -42,8 +42,11 @@ describe('private local sample boundary', () => {
         expect(studentActivity.passage).not.toMatch(new RegExp(`\\b${a.answer}\\b`, 'i'))
         const section = result.student_html.split(`data-activity="activity-${index + 1}"`)[1].split('</section>')[0]
         expect(section).not.toMatch(new RegExp(`\\b${a.answer}\\b`, 'i'))
-        // collect is deliberately taught in preceding activities; reduce has no prior exposure.
-        if (a.answer === 'reduce') expect(result.student_html).not.toMatch(/\breduce\b/i)
+        // Every retrieval follows instruction. Reveal the word only in its earlier teaching context.
+        const prior = result.activities.slice(0, index)
+        expect(prior.some((item: {choices:string[];stem:string}) =>
+          item.choices.length === 5 && new RegExp(`\\b${a.answer}s?\\b`, 'i').test(item.stem))).toBe(true)
+        expect(result.student_html.split('</section>').slice(index).join('')).not.toMatch(new RegExp(`\\b${a.answer}\\b`, 'i'))
         expect(result.teacher_html).toContain(a.answer)
       })
     }

@@ -11,7 +11,7 @@ export function LocalProductionPanel() {
   const [ready, setReady] = useState(false)
   const [ref, setRef] = useState<Ref | null>(null)
   const [quality,setQuality]=useState<QualityPack>()
-  const [preview, setPreview] = useState<Preview>()
+  const [preview, setPreview] = useState<Preview & {quality:QualityPack}>()
   const [status, setStatus] = useState('주문·원문 JSON으로 시작하세요. 공유 DB에는 쓰지 않습니다.')
   const [busy, setBusy] = useState(false)
   useEffect(() => { try { const saved = sessionStorage.getItem('everyen-local-production'); if (saved) setRef(JSON.parse(saved)) } catch { /* malformed local reference is ignored */ } }, [])
@@ -25,6 +25,7 @@ export function LocalProductionPanel() {
         content_board_required:'현재 판본의 Claude 독립 풀이 2건과 정답·해설 대조 1건이 필요합니다. 검수 요청을 다시 내려받으세요.',
         unresolved_objection:'같은 판본에 반려·보류 기록이 남아 있습니다. 반려된 검수 참조에서 수정안을 받으세요.',
         retry_requires_failed_review:'현재 판본의 반려·보류 검수가 필요합니다.',
+        vocab_requires_choice_and_new_context:'어휘는 뜻 선택과 새 문장 인출을 위해 서로 다른 원문 두 개와 활동 두 개 이상이 필요합니다.',
         retry_scope_changed:'반려·보류된 문항의 ID와 유형을 유지하세요.',
         retry_unchanged_item:'수정하지 않은 반려·보류 문항이 있습니다.',
         revision_superseded:'이 판본은 교체됐습니다. 제작자 계정에서 재개하세요.',
@@ -64,7 +65,8 @@ export function LocalProductionPanel() {
       <button className={button} disabled={busy || !ref?.import_id} onClick={() => void work(async () => { const result = await request({ action: 'resume', packet_id: ref!.packet_id, import_id: ref!.import_id }); if(result.status==='superseded'){remember({...ref!, import_id:result.import_id, review_id:undefined});setQuality(undefined);setStatus('교체된 다음 판본으로 이동했습니다. 다시 재개해 현재 상태를 확인하세요.');return} setQuality(result.quality); download(result, 'local-production-review-request.json'); setStatus('원본·문항 해시를 재검사하고 검수 요청을 내려받았습니다.') })}>3. 재개·검수 요청</button>
       <button className={button} disabled={busy || !ref?.review_id} onClick={() => void work(async () => { setPreview(await request({ action: 'preview', packet_id: ref!.packet_id, import_id: ref!.import_id, review_id: ref!.review_id })); setStatus('현재 해시에 결속된 별도 계정의 통과 검수로 연습을 열었습니다.') })}>5. 검수된 연습 열기</button>
     </div><p role="status">{busy ? '검사 중…' : status}</p>
-    {quality ? <QualityPanel key={quality.digest} pack={quality} download={download} /> : null}
+    {preview ? <QualityPanel key={preview.quality.digest} pack={{...preview.quality, reviewedDigest:preview.quality.digest}} download={download} />
+      : quality ? <QualityPanel key={quality.digest} pack={quality} download={download} /> : null}
     {ref?.review_id ? <button type="button" disabled={busy} className={button} onClick={()=>void work(async()=>{
       const result=await request({action:'repair-plan',packet_id:ref.packet_id,import_id:ref.import_id,review_id:ref.review_id})
       download({...result.repair,reasons:result.reasons},'edit-failed-activities.json')

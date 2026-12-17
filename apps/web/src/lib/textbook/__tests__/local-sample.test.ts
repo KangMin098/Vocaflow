@@ -10,7 +10,7 @@ const data = JSON.parse(readFileSync(resolve(process.cwd(), '../../scripts/textb
 describe('A-D private prototype type contracts', () => {
   it('validates every original sample against active catalog, type renderer, quotes and answer format', () => {
     expect(data.volumes.flatMap((v) => validateLocalSample(v))).toEqual([])
-    expect(data.volumes.reduce((n, v) => n + v.activities.length, 0)).toBe(13)
+    expect(data.volumes.reduce((n, v) => n + v.activities.length, 0)).toBe(18)
     for (const v of data.volumes) {
       const student = renderLocalSample(v, 'student')
       const teacher = renderLocalSample(v, 'teacher')

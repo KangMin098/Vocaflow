@@ -11,7 +11,7 @@ const producer = '11111111-1111-4111-8111-111111111111'
 const reviewer = '22222222-2222-4222-8222-222222222222'
 const volumes = JSON.parse(readFileSync(join(process.cwd(), '../../scripts/textbook/everyen-sample-content.json'), 'utf8')).volumes as LocalSampleVolume[]
 interface Result {
-  quality_brief: string[]; quality: unknown
+  quality_brief: string[]; quality: {contentHolds:unknown[]}; request_sha256:string; content_sha256:string
   repair: { volume_digest: string; failed_ids: string[]; replacements: LocalSampleVolume['activities'] }
   reasons: { id: string; why: string }[]
   packet_id: string; packet_digest: string; import_id: string; volume_digest: string; review_id: string
@@ -44,6 +44,8 @@ describe('private immutable production contracts', () => {
     await expect(service.execute(reviewer,{action:'review',...reference,review:{...review,board:[]}})).rejects.toMatchObject({code:'content_board_required'})
     const reviewed = await service.execute(reviewer, { action: 'review', ...reference, review }) as unknown as Result
     const shown = await service.execute(producer, { action: 'preview', ...reference, review_id: reviewed.review_id }) as unknown as Result
+    expect(resumed.request_sha256).toBe(inputHash([resumed.content_sha256,resumed.target,resumed.quality.contentHolds]))
+    expect(shown.quality).toEqual(resumed.quality)
     expect(shown.activities[0].answer).toBeUndefined()
     expect(shown.student_html).not.toContain(volume.activities[0]!.explanation.observation)
     const feedback = await service.execute(producer, { action: 'feedback', ...reference, review_id: reviewed.review_id, activity_id: 'activity-1', response: volume.activities[0]!.answer }) as unknown as Result

@@ -29,6 +29,7 @@ const data = JSON.parse(bytes.toString('utf8')) as { producer: ProductionOutput[
 // Validate every volume before creating output, so an unsupported extension cannot leave an apparent success.
 for (const v of data.volumes) {
   const errors = validateLocalSample(v)
+  if (!errors.length) errors.push(...buildQuality(v).contentHolds.map(h=>h.id+' '+h.detail))
   if (errors.length) throw new Error(`${v.id}:${errors.join(',')}`)
 }
 mkdirSync(dirname(out), { recursive: true })

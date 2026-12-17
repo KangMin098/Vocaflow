@@ -90,6 +90,9 @@ export class LocalSampleProduction {
           !['id', 'title', 'content'].every((key) => typeof s[key] === 'string' && (s[key] as string).trim().length > 0 && (s[key] as string).length < 30000))) throw new SampleProductionError('packet_input_invalid', 400)
       if (new Set(input.sources.map((s) => s.id)).size !== input.sources.length) throw new SampleProductionError('duplicate_source_id', 400)
       const order = input.order as unknown as Packet['order']
+      if (order.series==='vocab' && (order.quantity<2 || new Set(input.sources.map(s=>s.content.trim())).size<2)) {
+        throw new SampleProductionError('vocab_requires_choice_and_new_context',400)
+      }
       if (!SERIES_CATALOG.some((s) => s.intent === 'active' && s.id === order.series && s.rungs.some((r) => r.step === order.step))) throw new SampleProductionError('inactive_order_rung', 400)
       const packet: Packet = { schema: 'vf.local-sample-packet/1', id: randomUUID(), revision: 1, producer_uid: actorUid, issued_at: this.now(), order: input.order as unknown as Packet['order'], sources: input.sources, scope: 'local_synthetic_original_only' }
       await this.save(`packet-${packet.id}.json`, packet)
@@ -130,7 +133,10 @@ export class LocalSampleProduction {
     const target = { packet_digest: imported.packet_digest, volume_digest: imported.volume_digest, items: imported.volume.activities.map((a) => ({ id: a.id, digest: sampleDigest(a) })) }
     if (input.action === 'resume') {
       const content_input=reviewInput(imported.volume,{packet:imported.packet_digest,importId:imported.id})
-      return { status: 'ok', scope, content_input, content_sha256:inputHash(content_input), quality: buildQuality(imported.volume), packet_id: packet.id, import_id: imported.id, target, review_required: true, volume: imported.volume }
+      const quality=buildQuality(imported.volume)
+      const content_sha256=inputHash(content_input)
+      const request_sha256=inputHash([content_sha256,target,quality.contentHolds])
+      return { status: 'ok', scope, content_input, content_sha256, request_sha256, quality, packet_id: packet.id, import_id: imported.id, target, review_required: true, volume: imported.volume }
     }
     if (input.action === 'retry' || input.action === 'repair-plan') {
       if (actorUid !== packet.producer_uid) throw new SampleProductionError('producer_required', 403)
@@ -190,6 +196,7 @@ export class LocalSampleProduction {
     this.checkBoard(imported,record.review)
     if ((await this.objections(imported)).size) throw new SampleProductionError('unresolved_objection')
     if (input.action === 'preview') return { status: 'ok', scope, digest: imported.volume_digest, review: 'authenticated_operator_submitted_ai_review',
+      quality: buildQuality(imported.volume),
       introduction: sampleIntroduction(imported.volume),
       activities: imported.volume.activities.map((a, i) => ({ id: `activity-${i + 1}`, title: a.title, stem: a.stem, passage: studentSamplePassage(imported.volume, a), choices: a.choices })),
       student_html: renderLocalSample(imported.volume, 'student'), teacher_html: renderLocalSample(imported.volume, 'teacher') }

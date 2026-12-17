@@ -24,6 +24,8 @@ export function worksheet(digest: string) {
 }
 export type Worksheet = ReturnType<typeof worksheet>
 export interface QualityPack {
+  reviewedDigest?:string
+  coverage?:import('./quality-preflight').Coverage
   contentHolds?:{id:string;code:string;detail:string}[]
   digest:string
   brief:string[]
@@ -38,6 +40,8 @@ export function evaluate(pack: QualityPack, data: Worksheet) {
   const exact = (a:unknown,n:number) => Array.isArray(a) && a.length===n
   requireShape(exact(data.books,4) && exact(data.defects,6) && exact(data.reviews,3))
   for(const h of pack.contentHolds??[]) repair.add(h.id+' · '+h.detail)
+  for (const f of pack.findings) repair.add(f.id+' · '+f.issue+' · '+f.action)
+  if (pack.reviewedDigest!==pack.digest) missing.add('같은 판본의 검수 통과 확인 · 검수된 연습을 열어 주세요.')
   if (!valid(data.condition)) missing.add('동일 수준·목표·매체·시간·도움 조건')
   if (!hash(data.learnerStudy)) missing.add('실제 대상 학습자의 비교 과제 기록 SHA-256')
   data.defects.forEach(({name,count,evidence},i)=>{
@@ -81,12 +85,19 @@ export function evaluate(pack: QualityPack, data: Worksheet) {
   const own=results[0]!
   if (own.total!==null && own.total<85) repair.add('가중 합계 85점 미달 · 낮은 축부터 보완')
   const gaps=results.slice(1).map(r=>{
+    const priorities=axes.flatMap((axis,i)=>{
+      const a=own.median[i], b=r.median[i]
+      if (a==null || b==null) return []
+      const delta=a-b
+      return delta < 0.5 ? [{axis,delta,action:pack.brief[i]}] : []
+    }).sort((a,b)=>a.delta-b.delta)
+    for(const p of priorities) if(p.delta<0) repair.add(r.role+' 대비 '+p.axis+' 열세 '+(-p.delta)+'점 · '+p.action)
     if (own.total===null || r.total===null) return null
     const wins=axes.filter((_,i)=>own.median[i]!-r.median[i]!>=0.5)
     const lead=own.total-r.total
     if (lead<5) repair.add(r.role+' 대비 총점 차이 5점 미달')
     if (wins.length<2 || !wins.some(a=>axes.slice(2,5).includes(a))) repair.add(r.role+' 대비 2축 이상 0.5점 차이 필요 · 해설·문항·학습자 가치 중 하나 포함')
-    return {role:r.role,lead,wins}
+    return {role:r.role,lead,wins,priorities}
   })
   const status=dispute.size?'재검수':repair.size?'보완 필요':missing.size?'근거 대기':'입력값 기준 후보 · 검수 및 증빙 미확정'
   return {digest:pack.digest,status,results,gaps,repair:[...repair],missing:[...missing],dispute:[...dispute],

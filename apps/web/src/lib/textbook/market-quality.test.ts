@@ -5,7 +5,7 @@ import { evaluate, worksheet } from './market-quality'
 function fixture() {
   const digest='a'.repeat(64)
   const data=worksheet(digest)
-  const pack={digest,brief:Array(7).fill('보완'),findings:[],worksheet:worksheet(digest)}
+  const pack={digest,reviewedDigest:digest,brief:Array(7).fill('보완'),findings:[],worksheet:worksheet(digest)}
   data.producerSession='author'
   data.condition='same printed tasks'
   data.learnerStudy='e'.repeat(64)
@@ -21,6 +21,15 @@ function fixture() {
   return {data,pack,report:()=>evaluate(pack,data)}
 }
 describe('editorial comparison only',()=>{
+  it('withholds candidate status for unresolved edits or a weaker individual axis',()=>{
+    const {pack,data,report}=fixture()
+    expect(evaluate({...pack,reviewedDigest:'b'.repeat(64)},data).status).toBe('근거 대기')
+    const finding={id:'x',issue:'same options',action:'rewrite'}
+    expect(evaluate({...pack,findings:[finding]},data).status).toBe('보완 필요')
+    data.reviews.forEach(r=>{r.products[2]!.marks[2]!.score=4})
+    expect(report().gaps[1]?.priorities[0]?.delta).toBe(-0.5)
+    expect(report().status).toBe('보완 필요')
+  })
   it('calculates weighted medians against three actual competitors without approving claims',()=>{
     const {report}=fixture()
     expect(report()).toMatchObject({status:'입력값 기준 후보 · 검수 및 증빙 미확정',claimAuthorized:false,publication:false})
