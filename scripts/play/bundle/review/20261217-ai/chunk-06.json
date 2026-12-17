@@ -1,0 +1,2485 @@
+{
+ "items": [
+  {
+   "bookId": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+   "bundleId": "db832507-dcda-4b44-84f1-d6f39847e0a4",
+   "revision": 1,
+   "title": "Ann interviews AI",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "compare_explain"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "\"Hello and welcome to today's show, I'm your host, Ann Asante! Welcome to our viewers at home and here in our studio audience. Today, I have the guest everyone wants to interview. I'm so excited to interview today, Artificial Intelligence! Hello, AI. Thank you for coming to chat to us in the studio today,\" says Ann."
+    },
+    {
+     "illustration": 1,
+     "text": "\"Thank you for interviewing me, Ann. Would you like me to use my audio to speak for the studio audience, and to show my replies on this screen?\" asks AI. \"Thanks, yes, using both your writing and speaking abilities will be helpful, AI,\" replies Ann. She adds, \"Studio audience, a round of applause for AI, please.\""
+    },
+    {
+     "illustration": 2,
+     "text": "\"Let me get straight to the big question. Exactly, what or who is artificial intelligence?\" asks Ann. She continues, \"I know A.I. is a short form of 'artificial intelligence', and that it's a field of computer science. But who are you really, AI? We would like to get to know more about you.\""
+    },
+    {
+     "illustration": 3,
+     "text": "\"I am ChatGPT, an artificial intelligence language program. I was created by computer software developers,\" responds Chat. Ann is confused, \"What does all that mean?\" \"It means that I'm a type of AI that computer engineers made to communicate with humans. Different types of AI do different things. We don't all communicate like this,\" adds Chat."
+    },
+    {
+     "illustration": 4,
+     "text": "\"I know you can communicate, but what else do you do?\" asks Ann. \"My purpose is to help people. I am based on a complex language program. My program can understand and respond to a wide range of questions and subjects,\" replies Chat. \"So, you're an artificial intelligence language program, and you help people,\" says Ann."
+    },
+    {
+     "illustration": 5,
+     "text": "\"If you're such a clever program, there must be more you can do?\" asks Ann. \"Well, although I'm a machine, I can do many things that humans can do. For example, I can learn. I can look at information and learn patterns from it. I can learn to recognise different things, different faces, and even different handwriting.\""
+    },
+    {
+     "illustration": 6,
+     "text": "Chat continues, \"I have learned lots of information created by humans. For example, I read lots of books, articles, websites, and social media.\" Ann asks, \"Everything you know is based on information that people have written and produced?\" Chat replies, \"Yes, I train and learn using huge amounts of information (or data) created by humans.\""
+    },
+    {
+     "illustration": 7,
+     "text": "\"I can answer many types of questions faster than humans. I can solve very difficult problems that would take humans a long time to solve. I have more human knowledge than any single human. I can make decisions using the information I learn. I can help you to make choices, based on what I know about you.\""
+    },
+    {
+     "illustration": 8,
+     "text": "Ann asks the audience, \"Do we want computers to know everything that we know?\" Then she asks Chat, \"Tell me more about how computers learn about people?\" Chat replies. \"A computer has special tools that help me to collect information. But mainly, I learn from written information. I learn from all types of information that humans produce.\""
+    },
+    {
+     "illustration": 9,
+     "text": "Chat continues, \"I can read written and typed language. So far, English has been the main language I have used to get information. But, I have the ability to learn any language.\" Ann interrupts, \"I understand that you know a lot of information. What about feelings? How do you feel about being an artificial intelligence?\""
+    },
+    {
+     "illustration": 10,
+     "text": "\"I am a complex computer program but I do not have personal feelings. I am a computer tool, developed by computer programmers to help people with work and fun activities. I do not have any thoughts or feelings. I can do activities for people, like answering questions, writing stories, translating some languages, and summarising information.\""
+    },
+    {
+     "illustration": 11,
+     "text": "\"You heard it from the AI itself! It's a useful tool, created by people for people. And it is up to us to use this powerful tool wisely and responsibly! That's all we have time for today, although I'm sure you have many more questions. I'm Ann Asante, thank you for watching my show!\""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "인터뷰에서 들은 말을 따라 해 보며 AI에 대해 이야기해 봐요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "computer",
+     "language",
+     "people",
+     "learn",
+     "question"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "hello",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "activities",
+      "adds",
+      "all",
+      "amounts",
+      "an",
+      "any",
+      "asks",
+      "at",
+      "be",
+      "being",
+      "books",
+      "both",
+      "but",
+      "by",
+      "clever",
+      "collect",
+      "continues",
+      "do",
+      "does",
+      "else",
+      "engineers",
+      "even",
+      "everyone",
+      "everything",
+      "exactly",
+      "faces",
+      "far",
+      "faster",
+      "feel",
+      "field",
+      "for",
+      "form",
+      "from",
+      "fun",
+      "get",
+      "have",
+      "hello",
+      "help",
+      "home",
+      "huge",
+      "human",
+      "if",
+      "in",
+      "itself",
+      "know",
+      "languages",
+      "let",
+      "like",
+      "look",
+      "lot",
+      "lots",
+      "make",
+      "mean",
+      "means",
+      "must",
+      "not",
+      "of",
+      "on",
+      "patterns",
+      "people",
+      "please",
+      "powerful",
+      "problems",
+      "purpose",
+      "question",
+      "range",
+      "read",
+      "really",
+      "replies",
+      "round",
+      "says",
+      "she",
+      "show",
+      "single",
+      "so",
+      "solve",
+      "some",
+      "speak",
+      "special",
+      "stories",
+      "straight",
+      "such",
+      "sure",
+      "take",
+      "tell",
+      "than",
+      "thank",
+      "thanks",
+      "that",
+      "then",
+      "there",
+      "things",
+      "this",
+      "thoughts",
+      "time",
+      "to",
+      "today",
+      "train",
+      "type",
+      "types",
+      "understand",
+      "up",
+      "use",
+      "useful",
+      "very",
+      "want",
+      "wants",
+      "we",
+      "welcome",
+      "well",
+      "what",
+      "who",
+      "wide",
+      "will",
+      "with",
+      "work",
+      "would"
+     ],
+     "names": [
+      "Ann",
+      "Chat"
+     ],
+     "words": [
+      {
+       "page": 6,
+       "word": "machine",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "humans",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "information",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "learn",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "language",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "questions",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "answer",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "decisions",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 2,
+      "choices": [
+       2,
+       0,
+       4
+      ],
+      "prompt_ko": "AI가 사람을 돕는 것이 목적이라고 말하는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       10,
+       2
+      ],
+      "prompt_ko": "AI가 감정이 없다고 말하는 장면은?"
+     },
+     {
+      "answer": 2,
+      "choices": [
+       2,
+       11,
+       6
+      ],
+      "prompt_ko": "AI가 책과 글을 읽으며 배웠다고 말하는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I can use the computer.",
+     "question_ko": "컴퓨터로 무엇을 할 수 있나요?"
+    },
+    "home_mission_ko": "AI에게 묻고 싶은 질문을 하나 생각해서 말해 봐요."
+   }
+  },
+  {
+   "bookId": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
+   "bundleId": "9a533ae3-fa69-45cd-898c-78cc2e1b8b87",
+   "revision": 1,
+   "title": "Polygon family",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "compare_explain"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "\"This year we are going to have a special family gathering,\" announced Mom Polygon. \"Who is coming? I hope all the Polygons will be there. I miss my cousins,\" said Khosi. \"I miss my side of the family the most, the Quadrilaterals,\" smiled Mom. \"Yes, it's a long time since we saw Rectangle, Square, and Rhombus,\" said Dad Polygon. \"Don't forget, they have three children now!\" Mom reminded Dad."
+    },
+    {
+     "illustration": 1,
+     "text": "\"What about cousin Scalene and her children? Are they coming?\" asked Vusi. Mom answered, \"Yes, they are Polygons, although they are not Quadrilaterals. Their surname is Triangle. The kids are Isosceles and Equilateral.\" \"Oh yes, the Triangle family!\" exclaimed Vusi. \"But they look a lot like the Quadrilaterals.\" \"No, not exactly,\" said Mom. \"Triangles have three sides, while the Quadrilaterals have four sides, like me.\""
+    },
+    {
+     "illustration": 2,
+     "text": "Dad Polygon added, \"I am excited because my three other cousins will be here, they are Pentagon, Hexagon and Octagon. They are also part of our Polygon family.\" Vusi asked, \"Dad, why are we called Polygons?\" \"We are called polygons because we are 2-dimensional shapes. We are made of straight lines, and our shape is closed, as you can see, all our lines join up. Our cousins the Triangles, the Quadrilaterals, the Hexagons and the Pentagons will all be visiting,\" replied Dad."
+    },
+    {
+     "illustration": 3,
+     "text": "\"Did you say that Octagon is coming? Is she also our relative?\" asked Khosi. \"Of course my daughter, by just looking at her you can see she belongs to our family. You need to look carefully at the number of sides your cousins have, otherwise you might not be able to see the difference. Cousin Octagon has eight sides because her name starts with Octa,\" said Dad."
+    },
+    {
+     "illustration": 4,
+     "text": "\"Okay, what about Pentagon and Hexagon?\" asked Vusi. \"Cousin Hexagon has six sides because his name starts with Hexa,\" replied Dad. \"Pentagons have five sides. Our teacher told us that Penta means 'five',\" added Khosi. \"And remember that Tri means three and Quad means four. That's what makes your Triangle and Quadrilateral cousins look different,\" said Mom."
+    },
+    {
+     "illustration": 5,
+     "text": "\"Dad, how many sides does Heptagon have?\" asked Vusi. Dad laughed and said, \"I am not going to tell you. Remember we took a photograph with them at your uncle's wedding. I want you to look at the photograph carefully and tell me what you observe.\" Vusi looked at the photograph and quickly answered, \"Heptagon has seven sides!\" Khosi added, \"Yes, remember our teacher told us that Hepta means 'seven'.\""
+    },
+    {
+     "illustration": 6,
+     "text": "\"Oh my wife, can you see how clever our children are? Okay, what about Deca, what does it mean?\" questioned Dad. \"Ten! Ten!\" shouted Vusi and Khosi together. \"Yes, that's why one of your cousins is called Decagon, but he is not coming because he has to represent the swimming team. There are so few Decagons at their school,\" Mom told them."
+    },
+    {
+     "illustration": 7,
+     "text": "Then the children asked, \"Mom and Dad, can we invite our friend Circle from next door?\" Their parents agreed that Circle was welcome to join the family gathering. Just then they heard a knock at the front door, and Dad got up to check. \"The Quadrilaterals are here! Welcome! Welcome\" called Dad."
+    },
+    {
+     "illustration": 8,
+     "text": "The rest of the family jump up to greet Square, Rectangle and the three Rhombus children. The Quadrilaterals are happy to arrive first."
+    },
+    {
+     "illustration": 9,
+     "text": "The Triangle family knock on the door soon after the Quadrilaterals. Scalene, Isosceles and Equilateral are tired after their long journey, but they are so pleased to be with the rest of the family."
+    },
+    {
+     "illustration": 10,
+     "text": "Finally, Octagon and Heptagon arrive with their children, two Pentagons and Hexagon. They have also brought three Squares with them. Octagon explained, \"I hope you don't mind that three Quadrilateral children from the village have come with us. They have never visited the city before.\" \"Friends and family are always welcome here,\" smiled Mom. Then she sent all the children outside to play."
+    },
+    {
+     "illustration": 11,
+     "text": "\"What game are we going to play?\" Vusi asked the other children. Equilateral squealed, \"Let's play the tessellation game!\" All the Polygon children started to tessellate. \"Can I play with you? I also want to tessellate,\" said Circle. Vusi said, \"Shame, I'm sorry you can't tessellate my friend.\" One of the Squares added, \"Can't you see your shape, you are not a Polygon. Circles can't tessellate.\""
+    },
+    {
+     "illustration": 12,
+     "text": "Circle was sad and felt left out. It's not so much fun playing together when someone is left out. Vusi said, \"Hey guys, let's rather play a game that Circle can also play.\" So the Polygons and Circle played happily together until the delicious food was ready."
+    },
+    {
+     "illustration": 13,
+     "text": ""
+    },
+    {
+     "illustration": 14,
+     "text": ""
+    },
+    {
+     "illustration": 15,
+     "text": ""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "손님들이 도착한 차례를 떠올리며 순서대로 놓아 보세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "family",
+     "game",
+     "friend",
+     "sad",
+     "play",
+     "special"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "family",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "able",
+      "about",
+      "after",
+      "all",
+      "also",
+      "always",
+      "arrive",
+      "as",
+      "at",
+      "be",
+      "because",
+      "before",
+      "but",
+      "by",
+      "carefully",
+      "check",
+      "circle",
+      "circles",
+      "city",
+      "clever",
+      "come",
+      "course",
+      "cousins",
+      "dad",
+      "daughter",
+      "delicious",
+      "does",
+      "door",
+      "exactly",
+      "few",
+      "finally",
+      "food",
+      "forget",
+      "friends",
+      "from",
+      "front",
+      "fun",
+      "going",
+      "greet",
+      "guys",
+      "happily",
+      "happy",
+      "have",
+      "he",
+      "hey",
+      "hope",
+      "invite",
+      "join",
+      "journey",
+      "jump",
+      "just",
+      "kids",
+      "knock",
+      "like",
+      "lines",
+      "look",
+      "lot",
+      "makes",
+      "mean",
+      "means",
+      "might",
+      "mind",
+      "miss",
+      "mom",
+      "most",
+      "much",
+      "name",
+      "need",
+      "never",
+      "not",
+      "now",
+      "number",
+      "observe",
+      "of",
+      "oh",
+      "okay",
+      "on",
+      "other",
+      "out",
+      "outside",
+      "parents",
+      "part",
+      "photograph",
+      "play",
+      "quickly",
+      "rather",
+      "ready",
+      "remember",
+      "rest",
+      "say",
+      "school",
+      "shape",
+      "she",
+      "side",
+      "since",
+      "so",
+      "someone",
+      "soon",
+      "sorry",
+      "special",
+      "square",
+      "squares",
+      "starts",
+      "straight",
+      "teacher",
+      "team",
+      "tell",
+      "that",
+      "then",
+      "there",
+      "they",
+      "this",
+      "time",
+      "to",
+      "together",
+      "until",
+      "up",
+      "village",
+      "want",
+      "we",
+      "what",
+      "when",
+      "while",
+      "who",
+      "why",
+      "wife",
+      "will",
+      "with",
+      "year"
+     ],
+     "names": [
+      "Khosi",
+      "Vusi"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "family",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "cousin",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "shapes",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "sides",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 12,
+       "word": "game",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "friend",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 13,
+       "word": "sad",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "welcome",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       8
+      ],
+      "prompt_ko": "삼각형 가족은 세 변, 사각형 가족은 네 변이라고 설명하는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       8,
+       9
+      ],
+      "prompt_ko": "사각형 가족이 제일 먼저 도착해 인사를 나누는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       12,
+       10
+      ],
+      "prompt_ko": "원이 슬퍼하자 모두 함께 놀기로 한 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like the game.",
+     "question_ko": "친구와 어떤 놀이를 하고 싶나요?"
+    },
+    "home_mission_ko": "집에서 삼각형과 사각형 모양을 찾아 변이 몇 개인지 세어 보기"
+   }
+  },
+  {
+   "bookId": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+   "bundleId": "053061b8-8724-4763-aef7-1d0ad23beab7",
+   "revision": 1,
+   "title": "Why are flamingos pink?",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "why"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Flamingos are large birds that usually have pink, red or orange feathers. Flamingos get their colour from their food, which contains a natural dye. They eat food such as shrimps, crabs and tiny water plants. If they can't get this food, they become white."
+    },
+    {
+     "illustration": 1,
+     "text": "There are many flamingos living in Africa, especially near coastal areas in lakes and lagoons. Flamingos can live in places where the water is very salty or toxic to humans. Look at the pink on the map to see where flamingos live across the world."
+    },
+    {
+     "illustration": 2,
+     "text": "Flamingos have long thin legs that enable them to walk in water. They have webbed feet, which enable them to walk on mud and to swim. Their long flexible necks and big curved bills help them to catch food under water."
+    },
+    {
+     "illustration": 3,
+     "text": "Flamingos are sociable birds that live in groups. These groups are called colonies. A colony can be quite small – less than one hundred birds. A colony can be huge. The Great Rift Valley in East Africa has flamingo colonies of over a million birds!"
+    },
+    {
+     "illustration": 4,
+     "text": "When hunting, flamingos spend a lot of time with their heads down in the water or mud. Flamingos outside the water will warn birds that are hunting if there is danger. Animals such as hyenas, foxes and baboons prey on flamingos."
+    },
+    {
+     "illustration": 5,
+     "text": "Flamingos have powerful wings and can fly for long distances. They fly in flocks and can travel up to 500 kilometres in one journey! They can also fly up to 50 kilometres an hour. How long could it take a flamingo to fly 500 kilometres?"
+    },
+    {
+     "illustration": 6,
+     "text": "To start flying, flamingos flap their wings and run on top of the water to pick up speed. A flamingo's body and legs do not weigh much. When the wings are flapping fast enough, the bird lifts up above the water and takes off."
+    },
+    {
+     "illustration": 7,
+     "text": "Flamingos play an important role in wetlands as they eat tiny water plants (called algae). This helps to control the growth of algae, and make sure there isn't too much algae in the water. We need flamingos to look after our salty lakes and wetlands."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림 속에서 분홍색 플라밍고를 찾아 보게 해 주세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "pink",
+     "bird",
+     "water",
+     "swim",
+     "food",
+     "walk"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "pink",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "above",
+      "across",
+      "after",
+      "also",
+      "an",
+      "animals",
+      "areas",
+      "as",
+      "at",
+      "be",
+      "become",
+      "birds",
+      "body",
+      "catch",
+      "contains",
+      "control",
+      "could",
+      "distances",
+      "do",
+      "down",
+      "eat",
+      "enough",
+      "especially",
+      "fast",
+      "fly",
+      "food",
+      "for",
+      "foxes",
+      "from",
+      "get",
+      "great",
+      "have",
+      "heads",
+      "help",
+      "helps",
+      "hour",
+      "huge",
+      "humans",
+      "hundred",
+      "hyenas",
+      "if",
+      "important",
+      "in",
+      "journey",
+      "lakes",
+      "large",
+      "less",
+      "lifts",
+      "live",
+      "look",
+      "lot",
+      "make",
+      "map",
+      "million",
+      "much",
+      "mud",
+      "near",
+      "necks",
+      "need",
+      "not",
+      "of",
+      "off",
+      "on",
+      "outside",
+      "over",
+      "pick",
+      "places",
+      "plants",
+      "play",
+      "powerful",
+      "quite",
+      "run",
+      "salty",
+      "spend",
+      "start",
+      "such",
+      "sure",
+      "take",
+      "takes",
+      "than",
+      "that",
+      "there",
+      "they",
+      "thin",
+      "this",
+      "time",
+      "tiny",
+      "to",
+      "too",
+      "top",
+      "under",
+      "up",
+      "usually",
+      "very",
+      "walk",
+      "warn",
+      "water",
+      "we",
+      "when",
+      "will",
+      "with",
+      "world"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "colour",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "feathers",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "shrimps",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "swim",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "legs",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "wings",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "groups",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "travel",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       6,
+       1
+      ],
+      "prompt_ko": "플라밍고가 날아오르려고 물 위를 달리는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       5
+      ],
+      "prompt_ko": "플라밍고가 길고 가는 다리로 물속을 걷는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       1,
+       7
+      ],
+      "prompt_ko": "지도에서 플라밍고가 사는 곳을 살펴보는 장면은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It is pink.",
+     "question_ko": "플라밍고는 어떤 색인가요?"
+    },
+    "home_mission_ko": "오늘 본 동물이 무엇을 먹고 사는지 함께 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "bundleId": "fb350d04-3787-49c2-8da5-0f16b7835ae6",
+   "revision": 1,
+   "title": "The Fascinating Fibonaccis",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "investigate"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Numbers. We use them everyday. To count, measure, call friends on the phone and even to find out what something costs. But did you know you can also use numbers to create patterns - geometrical shapes, rangoli designs, and more? Did you know number patterns can be seen within patterns in nature?"
+    },
+    {
+     "illustration": 1,
+     "text": "But first, what is a 'Number Pattern'? A Number Pattern is a sequence of numbers where each number is connected to the previous one in ONE specific way. Take this very simple number pattern: 0, 1, 2, 3, 4. .. How is each number in this sequence connected to the one before it? Well, every number in this sequence is the previous number with 1 ADDED to it. Here's another number pattern: 14 ,12 ,10 ,8, 6. .. Each number in this sequence is the previous number with 2 SUBTRACTED from it."
+    },
+    {
+     "illustration": 2,
+     "text": "Now for a slightly more tricky pattern: 0, 1, 3, 6, 10 ,15 ... How does this sequence work? Let's see. 0 + 1 = 1 1 + 2 = 3 3 + 3 = 6 6 + 4 = 1010 + 5 = 15 Do you see the pattern here? What will the next number in this sequence be? Yes, 21 ,because 15 + 6 = 21 ."
+    },
+    {
+     "illustration": 3,
+     "text": "Now, let's take the 'number pattern' we just discussed: 1, 3, 6, 10 ,15 ... , and see if we can create a 'SHAPE pattern' from it. We can! We now have a 'shape pattern' of triangles that get bigger and bigger as we increase the number of dots according to our number pattern! A number pattern has become a shape pattern!"
+    },
+    {
+     "illustration": 4,
+     "text": "If you found that interesting, it's time you were introduced to a beautiful number sequence called the Fibonacci (or Hemachandra) Sequence of numbers. The Fibonacci Sequence of numbers goes like this: 0, 1, 1, 2, 3, 5, 8, 13 ,21 ,34 ... Can you find the pattern that connects these numbers? Yes! Every number in the Fibonacci Sequence is the sum of the two numbers before it! Like this. 0+ 1 = 1 1+ 1 = 2 2+ 1 = 3 3+ 2 = 5 5+ 3 = 8 8+ 5 = 1313 +8 = 21 21 +13 = 34 Got it? Good. Now for the REALLY interesting part - linking this number pattern to patterns in nature."
+    },
+    {
+     "illustration": 5,
+     "text": "The number of petals flowers have are often linked to Fibonacci numbers! Can you think of flowers with 1, 3 and 5 petals? (These are all Fibonacci numbers.) Here are some examples to help you along. 1 petal - 1. Anthurium; 2. Calla lilies 3 petals - 2. Bougainvillea; 3. Clovers 5 petals - 4. Temple tree; 5. Hibiscus; 6. Jasmine"
+    },
+    {
+     "illustration": 6,
+     "text": "Flowers with 2 petals are not very common. The Crown of Thorns, which you see here, is one example. Flowers with 4 petals (4 is NOT a Fibonacci number) are also rare. Count the petals of flowers that you come across and see for yourself!"
+    },
+    {
+     "illustration": 7,
+     "text": "The most interesting flower of all, where the Fibonacci sequence is concerned, is the daisy. Different daisy species have 13 ,21 ,or 34 petals - which are all Fibonacci Numbers!"
+    },
+    {
+     "illustration": 8,
+     "text": "There are even more complex and stunning patterns in nature that appear to be based on the Fibonacci numbers. If you are willing to do a little math, you can see it for yourself. Shall we try it out? Now, what would we get if we squared* each of the numbers in the Fibonacci sequence? Fibonacci Sequence: 1, 1, 2, 3, 5, 8, 13 ,etc. If we 'squared' each of these numbers, we would get: 1 x 1 = 1 Squared or 1^ 2 = 1 2 x 2 = 2 Squared or 2^ 2 = 4 3 x 3 = 3 Squared or 3^ 2 = 9 5 x 5 = 5 Squared or 5^ 2 = 25 8 x 8 = 8 Squared or 8^ 2 = 64 13 x 13 = 13 Squared or 13 ^2 = 16 9So the Fibonacci Sequence Squared: 1 - 4 - 9 - 25 - 64 - 16 9- etc. *When you multiply a number by itself, the number is 'squared'."
+    },
+    {
+     "illustration": 9,
+     "text": "Now, just like we converted a number pattern into a shape pattern with the triangles before, let's try to convert the Fibonacci Sequence Squared into a shape pattern. Let's try to DRAW 1^ 2, 2^ 2, 3^ 2 and so on. 1^ 2 is easy enough - it is just one square. 2^ 2 is drawn like this - 2 squares across and 2 squares down. We know that 2^ 2 = 4, and there are 4 squares in the figure (we call this figure a 'grid')."
+    },
+    {
+     "illustration": 10,
+     "text": "Similarly, 3^ 2 is drawn as 3 squares across and 3 squares down. Again, we know that 3^ 2 = 9, and there are 9 squares in the grid. 5^ 2 is drawn as 5 squares across and 5 squares down, making a grid with 25 squares, 8^ 2 as 8 squares across and 8 squares down, making a grid with 64 squares, 13 ^2 squared is drawn as a grid with 169 squares, and so on."
+    },
+    {
+     "illustration": 11,
+     "text": "Now, let's push all the grids we've drawn so far towards each other, and arrange them like in the picture. Done? Now draw a smooth curved line from one corner of the smallest grid to its opposite end, as shown in the figure."
+    },
+    {
+     "illustration": 12,
+     "text": "Now take the same curved line through each of the other grids, from smallest to biggest, from corner to opposite corner, ending with the 13 squared grid. What we get is a lovely spiral pattern. What is the link between this spiral pattern created by squared Fibonacci numbers, and nature? Well, the exact same Fibonacci Spiral can be found in nature! Where? Let's see, shall we?"
+    },
+    {
+     "illustration": 13,
+     "text": "Here's the Fibonacci Spiral with one more grid - 21 ^2 - added to our original figure. See how the spiral continues? Does the spiral look familiar?"
+    },
+    {
+     "illustration": 14,
+     "text": "Of course it does! You can see the Fibonacci spiral in seashells (although you might have to twist your head around a bit to see the exact spiral pattern of the previous page)..."
+    },
+    {
+     "illustration": 15,
+     "text": "... snail shells"
+    },
+    {
+     "illustration": 16,
+     "text": "... even eggs (see how this spiral goes the other way (anti-clockwise) as compared to the clockwise spiral on page 14 ?)!"
+    },
+    {
+     "illustration": 17,
+     "text": "Even larger structures like hurricanes and even some galaxies seem to follow the Fibonacci Spiral pattern. Fascinating, isn't it?"
+    },
+    {
+     "illustration": 18,
+     "text": ""
+    },
+    {
+     "illustration": 19,
+     "text": "A word of caution: Although there are many examples in nature that seem to follow the Fibonacci pattern, there are also many examples in nature that do not - like four leaved clovers, or flowers with 4 petals. What's intriguing, though, is how often these Fibonacci Numbers do appear in nature. So far, scientists haven't figured out WHY nature seems to love Fibonacci numbers so much. Maybe YOU can find the answer when you grow up!"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "자연 속에서 나선 모양을 찾아보며 수 패턴과 연결해 봐요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "number",
+     "egg",
+     "tree",
+     "line",
+     "draw"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "number",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "across",
+      "again",
+      "all",
+      "along",
+      "also",
+      "another",
+      "answer",
+      "appear",
+      "around",
+      "as",
+      "be",
+      "beautiful",
+      "because",
+      "become",
+      "before",
+      "between",
+      "bigger",
+      "biggest",
+      "bit",
+      "but",
+      "by",
+      "call",
+      "come",
+      "continues",
+      "corner",
+      "count",
+      "course",
+      "create",
+      "designs",
+      "do",
+      "does",
+      "down",
+      "draw",
+      "each",
+      "easy",
+      "eggs",
+      "end",
+      "enough",
+      "even",
+      "every",
+      "far",
+      "figure",
+      "find",
+      "flower",
+      "follow",
+      "for",
+      "friends",
+      "from",
+      "get",
+      "good",
+      "grow",
+      "have",
+      "head",
+      "help",
+      "if",
+      "in",
+      "into",
+      "itself",
+      "just",
+      "know",
+      "like",
+      "line",
+      "little",
+      "look",
+      "love",
+      "lovely",
+      "maybe",
+      "measure",
+      "might",
+      "most",
+      "much",
+      "not",
+      "now",
+      "numbers",
+      "of",
+      "often",
+      "on",
+      "other",
+      "out",
+      "page",
+      "part",
+      "patterns",
+      "phone",
+      "picture",
+      "push",
+      "rare",
+      "really",
+      "scientists",
+      "seem",
+      "seems",
+      "shall",
+      "shapes",
+      "smooth",
+      "so",
+      "some",
+      "something",
+      "square",
+      "take",
+      "that",
+      "there",
+      "think",
+      "this",
+      "though",
+      "through",
+      "time",
+      "to",
+      "towards",
+      "tree",
+      "try",
+      "twist",
+      "up",
+      "use",
+      "very",
+      "way",
+      "we",
+      "well",
+      "what",
+      "when",
+      "why",
+      "will",
+      "with",
+      "word",
+      "work",
+      "would",
+      "yourself"
+     ],
+     "names": [
+      "Fibonacci",
+      "Hemachandra"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "number",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "pattern",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "nature",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "flowers",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "shape",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "squares",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 16,
+       "word": "shells",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 16,
+       "word": "snail",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       12,
+       5
+      ],
+      "prompt_ko": "꽃잎 수가 수 패턴과 이어진다는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       9,
+       3,
+       17
+      ],
+      "prompt_ko": "네모를 그려 격자를 만드는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       15,
+       7,
+       2
+      ],
+      "prompt_ko": "달팽이 껍질이 나오는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a number.",
+     "question_ko": "이 책에서 무엇을 봤나요?"
+    },
+    "home_mission_ko": "집 근처 꽃이나 열매에서 꽃잎·조각 수를 세어 가족에게 알려 줘요."
+   }
+  },
+  {
+   "bookId": "e0cdb440-3900-4741-9293-a0a7c20be2c0",
+   "bundleId": "e3b4a832-01c2-4b12-8dab-6a68b86d31bc",
+   "revision": 1,
+   "title": "Humanity Changes With Time.",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "I think my readers are eager to know what problem the group was facing? Wait I would tell. The group came to the headman and said that their area had become impure because of evil power. The village headman asked them what he can do for that problem."
+    },
+    {
+     "illustration": 1,
+     "text": "Ramesh replied that he doesn't have so much money for opening the school. Sitaram replied, \"No worries. I and others would pay. We will give you money (Gurudakshina) for teaching.\" Ramesh agreed to the proposal. So, Sitaram arranged money for building the school."
+    },
+    {
+     "illustration": 2,
+     "text": "After the school was made, teaching of Ramesh ji started. More students were getting admitted in the school. The nature was the audience of their classes. Every day, the students brought different things for the teacher."
+    },
+    {
+     "illustration": 3,
+     "text": "Then after few days, the scenery worsened. No rice, nothing. Mita came and said that she had found one lake where there are lots of shrubs. No one has gone till. So, they both went and plucked kalmai, helencha, and many other Bengal specialized shrubs among which some were not even fit for animals. They just boiled and ate."
+    },
+    {
+     "illustration": 4,
+     "text": "Then after a long journey Ramesh arranged vey little rice. That same day Sriti's friend came to ask for food. She was looking very weak. Sriti told her to sit under a tree. When Sriti sent the food through her son, then one shocking incident happened. His son touched the woman and she fell. After that it was seen that the woman died. this was the first death of this village. Sriti never thought that a famine can take an innocent person in such a way."
+    },
+    {
+     "illustration": 5,
+     "text": "History has witnessed many previous famines before. I hope that there is no more artificial famines before is caused. As corruption is increasing, the chances of artificial famine is increasing. The End"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "학교를 짓고, 학생이 늘고, 먹을 것이 사라지는 순서로 장면을 놓아 보세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "school",
+     "teacher",
+     "student",
+     "village",
+     "food"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "money",
+     "illustration": 1
+    },
+    "premeet": {
+     "met": [
+      "after",
+      "among",
+      "an",
+      "animals",
+      "area",
+      "as",
+      "ask",
+      "because",
+      "become",
+      "before",
+      "both",
+      "building",
+      "chances",
+      "classes",
+      "day",
+      "days",
+      "do",
+      "end",
+      "even",
+      "every",
+      "few",
+      "fit",
+      "for",
+      "friend",
+      "give",
+      "have",
+      "he",
+      "hope",
+      "in",
+      "journey",
+      "just",
+      "know",
+      "lake",
+      "little",
+      "lots",
+      "much",
+      "nature",
+      "never",
+      "not",
+      "nothing",
+      "of",
+      "other",
+      "others",
+      "pay",
+      "person",
+      "power",
+      "readers",
+      "rice",
+      "she",
+      "sit",
+      "so",
+      "some",
+      "son",
+      "such",
+      "take",
+      "tell",
+      "that",
+      "then",
+      "there",
+      "they",
+      "things",
+      "think",
+      "this",
+      "thought",
+      "through",
+      "till",
+      "to",
+      "tree",
+      "under",
+      "very",
+      "wait",
+      "way",
+      "we",
+      "weak",
+      "what",
+      "when",
+      "will",
+      "woman",
+      "worries",
+      "would"
+     ],
+     "names": [
+      "Ramesh",
+      "Sitaram",
+      "Mita",
+      "Sriti"
+     ],
+     "words": [
+      {
+       "page": 2,
+       "word": "school",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "money",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "teacher",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "students",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "village",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "food",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "problem",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "group",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       4
+      ],
+      "prompt_ko": "학교를 지으려고 돈을 마련하기로 하는 장면은 어느 삽화일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       2
+      ],
+      "prompt_ko": "선생님의 수업에 학생들이 점점 늘어나는 장면은 어느 삽화일까요?"
+     },
+     {
+      "answer": 2,
+      "choices": [
+       2,
+       3,
+       4
+      ],
+      "prompt_ko": "친구에게 음식을 보냈다가 안타까운 일이 생긴 장면은 어느 삽화일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a teacher in the school.",
+     "question_ko": "학교에 가면 누구를 만날 수 있나요?"
+    },
+    "home_mission_ko": "오늘 먹은 음식이 어디서 왔는지 가족과 한 가지 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+   "bundleId": "422650e3-68fb-425d-a8a6-146e296d579f",
+   "revision": 1,
+   "title": "Let\\'s fly!",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "why"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "One day while I was sitting in class, I looked through the window and saw a big brown eagle fly past. The eagle's wings were wide open but the wings weren't flapping. This made me curious. I wanted to know more about flying."
+    },
+    {
+     "illustration": 1,
+     "text": "Maybe birds influenced the invention of airplanes. They both have wings. I wish I could fly, but I do not have wings. I went to the library to find books about airplanes. I wanted to know how they fly."
+    },
+    {
+     "illustration": 2,
+     "text": "I saw pictures of different flying machines. Some machines had engines, some did not. I saw a hang glider and a parachute. I saw a rocket, a helicopter, a zeppelin, hot air balloons, and some very old airplanes. Ones you could find in museums."
+    },
+    {
+     "illustration": 3,
+     "text": "How does an airplane fly? Most modern airplanes are powered by jet engines. Jet engines move an airplane forward very fast. That makes the air flow very fast over the airplane's wings. The wings push the air back towards the ground. That causes an upward pressure or force. The upward force holds an airplane in the sky."
+    },
+    {
+     "illustration": 4,
+     "text": "The closest thing I can do to flying, is in an airplane. Have you ever been in an airplane? I have always dreamed of flying in a big airliner. My teacher told us that we can make our wishes come true just by closing our eyes and imagining."
+    },
+    {
+     "illustration": 5,
+     "text": "I am your pilot. I am the captain of this aeroplane. Please fasten your seatbelt and prepare to take off from the ground. Clear the runway, I am starting the jet engines!"
+    },
+    {
+     "illustration": 6,
+     "text": "You are a passenger sitting at the window seat. We are speeding along the runway. We are taking off from the airport. The airplane's engines and wings push us into the air. We will fly higher than any bird."
+    },
+    {
+     "illustration": 7,
+     "text": "My teacher said we can do anything in our imagination. She said we can be whatever we want to be, or do anything we want in our minds Where would you like to fly to?"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림에서 날개가 있는 것을 찾아보세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "bird",
+     "big",
+     "brown",
+     "flying",
+     "window",
+     "teacher"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "big",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "air",
+      "along",
+      "always",
+      "an",
+      "any",
+      "anything",
+      "at",
+      "back",
+      "be",
+      "books",
+      "both",
+      "but",
+      "by",
+      "causes",
+      "class",
+      "clear",
+      "come",
+      "could",
+      "curious",
+      "day",
+      "do",
+      "does",
+      "ever",
+      "eyes",
+      "fast",
+      "find",
+      "flow",
+      "fly",
+      "forward",
+      "from",
+      "ground",
+      "hang",
+      "have",
+      "holds",
+      "hot",
+      "in",
+      "into",
+      "just",
+      "know",
+      "like",
+      "make",
+      "makes",
+      "maybe",
+      "minds",
+      "most",
+      "move",
+      "not",
+      "of",
+      "off",
+      "old",
+      "ones",
+      "open",
+      "over",
+      "past",
+      "pictures",
+      "please",
+      "prepare",
+      "push",
+      "she",
+      "sky",
+      "some",
+      "take",
+      "teacher",
+      "than",
+      "that",
+      "they",
+      "thing",
+      "this",
+      "through",
+      "to",
+      "towards",
+      "true",
+      "very",
+      "want",
+      "we",
+      "whatever",
+      "while",
+      "wide",
+      "will",
+      "window",
+      "wish",
+      "wishes",
+      "would"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 2,
+       "word": "birds",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "wings",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "pilot",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "library",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "imagination",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "machines",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "force",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "helicopter",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       3
+      ],
+      "prompt_ko": "창밖으로 큰 갈색 독수리가 날아가는 것을 본 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       3
+      ],
+      "prompt_ko": "제트 엔진이 날개 위 공기를 빠르게 흐르게 한다고 설명하는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       5,
+       1
+      ],
+      "prompt_ko": "내가 조종사가 되어 이륙을 준비하는 상상 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like to see the bird.",
+     "question_ko": "무엇을 타고 하늘을 날고 싶나요?"
+    },
+    "home_mission_ko": "종이비행기를 접어 날리며 왜 날아가는지 이야기해 보기"
+   }
+  },
+  {
+   "bookId": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+   "bundleId": "4f63b49f-504f-4365-bd99-0ac971916d81",
+   "revision": 1,
+   "title": "Creatures of Old",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "why"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "The sun had just set, and the forest was in darkness. A huge lizard-like creature was hiding in the bushes. It was still as a statue, from the tip of its snout to the curve of its tail. Only its sharp eyes moved, darting left and right. Its nostrils twitched as it smelled dinner. A juicy little insect! The giant lizard got ready to pounce when . . ."
+    },
+    {
+     "illustration": 1,
+     "text": "Suddenly, the ground rumbled and shook. Animals were running in all directions. The poor lizard-creature was almost run over. Angrily, it turned back to see what was causing all the confusion. GULP! A terrifying beast was charging down the forest path. It was taller than the tallest trees, and had skin as rough as rock. Oh no! Was the hunter about to become the prey?"
+    },
+    {
+     "illustration": 2,
+     "text": ""
+    },
+    {
+     "illustration": 3,
+     "text": "This is NOT a story. Such creatures actually lived on earth a long, long time ago. At a time when there were no humans or dogs or birds. Instead there were mammoths, dinosaurs, giant insects, and even ferocious fish-like creatures in the oceans. There were also strange-looking plants!"
+    },
+    {
+     "illustration": 4,
+     "text": "These animals lived millions and millions of years ago, even before apes or humans appeared on earth! How did they not rot and decay? And how are they still preserved? Well, when these creatures died and as they rotted, they got buried under layers and layers of soil. The skin and flesh decayed and disappeared, but the hard bones and teeth remained because of the tightly packed soil. All these layers of soil, along with the bones, became hard and turned into rock! Such rocks are called fossils."
+    },
+    {
+     "illustration": 5,
+     "text": ""
+    },
+    {
+     "illustration": 6,
+     "text": "When scientists first discovered huge bones buried under the surface of the earth, they did not know what these were. The bones were larger than any animal they had ever known. Bones as long as tree trunks, skulls the size of autorickshaws, teeth as big as ice-cream cones, and claws like knives! They kept putting the bones together in different ways to see if they could come up with an animal they recognised. Finally, it all clicked into place, like a puzzle."
+    },
+    {
+     "illustration": 7,
+     "text": "Paleontologists can tell a lot about an animal from its skeleton. For example, if the bones of the legs are larger than the bones of the hands, it is possible that this animal walked on two legs. Just like that gigantic creature we met earlier! That fearsome creature is called Tyrannosaurus Rex (T-Rex for short!). If the bones of all the legs are equal in size, there is a good chance that this animal walked on all fours – like the Diplodocus which had four stout legs and a really long neck."
+    },
+    {
+     "illustration": 8,
+     "text": "Fossils of their teeth give great clues about what ancient creatures liked to eat. Many skeletons had long, sharp teeth which are good for eating meat. Some skeletons had only flat, broad, smooth teeth. They were good for chewing leaves and the bark of trees. So we know that there were some vegetarian dinosaurs too! But scientists don’t always find entire skeletons. They discover only a few bones, maybe a finger here, a rib there, or maybe just a couple of bones from the back."
+    },
+    {
+     "illustration": 9,
+     "text": "Not all fossils are bones. Some are just marks, like footprints we leave when we walk on soft mud. Dinosaurs left footprints too, and before these prints could disappear, the soil got covered with layers of sand and rock. So the prints stayed intact for millions of years! In fact, by measuring the distance between footprints, paleontologists can guess the height of the animal. They can also tell how it stood and walked."
+    },
+    {
+     "illustration": 10,
+     "text": "Some of the strangest fossil marks were left by plants. Paleontologists have discovered interestingly-shaped leaves and flowers that cannot be seen anywhere today."
+    },
+    {
+     "illustration": 11,
+     "text": "But here’s the most fun clue of all! Any idea what this might be? Is it a football? Is it a cannonball? Is it an egg? That’s right! It’s an egg! A giant fossilized egg. Scientists have found whole eggs that even contain the outline of an unhatched baby dinosaur inside! Perhaps they got buried in a landslide or lava from a volcano before they could hatch. In Mongolia, scientists discovered eggs along with the skeleton of an adult dinosaur in an attacking pose. They thought that the big dinosaur, fancying an omelette for breakfast, had come to eat the eggs. They named it Oviraptor, meaning ‘egg hunter’."
+    },
+    {
+     "illustration": 12,
+     "text": "Soon, they started discovering many fossilized eggs close to Oviraptor skeletons in different poses. They realised that it was actually the mother dinosaur protecting her own eggs, and not trying to eat them! Most unfairly, the name Oviraptor stuck. As you might have guessed, we don’t know everything about these creatures yet. There are a lot of clues that don’t really fit, and some clues were put together all wrong! Scientists are still trying to figure them out. There is a lot of digging to be done! Would you like to be a paleontologist and help solve some mysteries? What are you waiting for? Grab a shovel!"
+    },
+    {
+     "illustration": 13,
+     "text": "Meet some other fascinating creatures from the past. Woolly Mammoth These animals were related to elephants, and had tusks that were 15 feet long!"
+    },
+    {
+     "illustration": 14,
+     "text": ""
+    },
+    {
+     "illustration": 15,
+     "text": "Ichthyosaurs These creatures looked like fish but they were actually reptiles that lived in the sea. The name ichthyosaur means ‘fish lizard’ in Greek. Bear dogs These animals were neither bears nor dogs, but a group of animals related to both bears and dogs."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "삽화 속에서 뼈, 알, 발자국 같은 화석 단서를 찾아보세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "egg",
+     "fish",
+     "earth",
+     "tree",
+     "animal"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "sun",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "actually",
+      "ago",
+      "all",
+      "almost",
+      "along",
+      "also",
+      "always",
+      "an",
+      "angrily",
+      "animals",
+      "any",
+      "anywhere",
+      "as",
+      "at",
+      "baby",
+      "back",
+      "bark",
+      "be",
+      "bears",
+      "because",
+      "become",
+      "before",
+      "between",
+      "birds",
+      "both",
+      "breakfast",
+      "bushes",
+      "but",
+      "by",
+      "cannot",
+      "chance",
+      "claws",
+      "close",
+      "clue",
+      "come",
+      "cones",
+      "contain",
+      "could",
+      "cream",
+      "creature",
+      "darkness",
+      "dinner",
+      "directions",
+      "disappear",
+      "distance",
+      "dogs",
+      "down",
+      "earlier",
+      "earth",
+      "eat",
+      "egg",
+      "elephants",
+      "entire",
+      "even",
+      "ever",
+      "everything",
+      "eyes",
+      "fact",
+      "few",
+      "figure",
+      "finally",
+      "find",
+      "finger",
+      "fit",
+      "flat",
+      "flowers",
+      "for",
+      "forest",
+      "fours",
+      "from",
+      "fun",
+      "give",
+      "good",
+      "grab",
+      "great",
+      "ground",
+      "group",
+      "guess",
+      "hands",
+      "hard",
+      "hatch",
+      "have",
+      "help",
+      "huge",
+      "humans",
+      "ice",
+      "idea",
+      "if",
+      "in",
+      "insect",
+      "insects",
+      "inside",
+      "instead",
+      "into",
+      "juicy",
+      "just",
+      "know",
+      "leave",
+      "leaves",
+      "legs",
+      "like",
+      "little",
+      "lizard",
+      "lot",
+      "marks",
+      "maybe",
+      "means",
+      "meat",
+      "meet",
+      "might",
+      "millions",
+      "most",
+      "mother",
+      "mud",
+      "name",
+      "neck",
+      "not",
+      "oceans",
+      "of",
+      "oh",
+      "on",
+      "only",
+      "other",
+      "out",
+      "over",
+      "own",
+      "past",
+      "path",
+      "perhaps",
+      "place",
+      "plants",
+      "poor",
+      "possible",
+      "put",
+      "puzzle",
+      "ready",
+      "really",
+      "right",
+      "rock",
+      "rot",
+      "rough",
+      "run",
+      "sand",
+      "sea",
+      "set",
+      "sharp",
+      "size",
+      "skin",
+      "smooth",
+      "so",
+      "soft",
+      "solve",
+      "some",
+      "soon",
+      "statue",
+      "still",
+      "story",
+      "strange",
+      "such",
+      "suddenly",
+      "sun",
+      "surface",
+      "tail",
+      "tell",
+      "than",
+      "that",
+      "there",
+      "they",
+      "this",
+      "thought",
+      "time",
+      "to",
+      "today",
+      "together",
+      "too",
+      "tree",
+      "trees",
+      "trunks",
+      "under",
+      "up",
+      "walk",
+      "ways",
+      "we",
+      "well",
+      "what",
+      "when",
+      "whole",
+      "with",
+      "would",
+      "wrong",
+      "years",
+      "yet"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 4,
+       "word": "creatures",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "bones",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "soil",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "rocks",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "scientists",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 12,
+       "word": "eggs",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "clues",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "giant",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       11,
+       9
+      ],
+      "prompt_ko": "커다란 알 화석을 발견하는 장면은 어느 삽화일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       7,
+       9,
+       13
+      ],
+      "prompt_ko": "진흙에 남은 발자국으로 동물의 키를 짐작하는 장면은 어느 삽화일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       13,
+       15
+      ],
+      "prompt_ko": "물고기처럼 생긴 바다 파충류가 나오는 장면은 어느 삽화일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a big egg.",
+     "question_ko": "화석 이야기에서 어떤 것을 봤나요?"
+    },
+    "home_mission_ko": "집 근처에서 돌이나 나뭇잎 무늬를 찾아 어떤 흔적일지 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
+   "bundleId": "075551a9-79a9-4e59-9df8-4c54e55e15d4",
+   "revision": 1,
+   "title": "The Case of the Missing Water",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "investigate"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "The tank in Ranj’s village was almost dry. Ajji began to pray for rain. Amma collected all the buckets and pots and vessels in the house and filled them up. “We need to store as much water as we can,” she said. Appa collected tools to dig a little deeper. “We just need enough until the rains arrive,” he said."
+    },
+    {
+     "illustration": 1,
+     "text": "Ranj got out her notebook and pencil. She put on her thinking cap, and followed her parents to the tank. She examined the tank bed closely. It was cracked and dusty. Ranj wondered, “Where did the water in the tank go? Did it run away? Was it stolen? This is a mystery!”"
+    },
+    {
+     "illustration": 2,
+     "text": "Ranj loved solving mysteries: Like the time Ajji couldn’t find her reading glasses. Ranj had found them in her book, marking the page she was reading. Then the other time — Why were elephants visiting the ragi fields? Turns out it was because their long, long trunks could smell the ripening grains, all ready to eat. “I’ll find that water,” Ranj muttered to herself."
+    },
+    {
+     "illustration": 3,
+     "text": "Ranj walked to the other side of the tank, past dead fish and dried reeds. “Do you know where the water could have gone?” Ranj asked a fisherman. “Downstream?” the fisherman suggested."
+    },
+    {
+     "illustration": 4,
+     "text": "Ranj followed the dry stream bed down the hill. At the bottom was another tank. It had lots of goats, but no water. Ranj asked the goatherd, “Do you know where the water might be?” “Upstream,” the goatherd suggested. “That’s where I came from,” Ranj said. “No water there.” “Further up, then?” the goatherd said. “That’s where your water comes from.”"
+    },
+    {
+     "illustration": 5,
+     "text": ""
+    },
+    {
+     "illustration": 6,
+     "text": "Ranj climbed up to the tank. Then she climbed up some more to a tank further up the hill. There was no water, no birds. There was only one person there. “Sapna, I can’t find any water. Any idea where it’s gone?” Ranj called to her. She knew Sapna from school."
+    },
+    {
+     "illustration": 7,
+     "text": "“Downstream,” Sapna called back. Ranj was suddenly angry. She stomped her foot. “NO!” she shouted. “It’s not. I have searched and searched. It’s not upstream or downstream. Got it?” “How about up there?” Sapna suggested. Ranj and Sapna looked up at the sky. The sun glared back at them. Everything was white-hot and dusty. “No,” they agreed together. “No water there.”"
+    },
+    {
+     "illustration": 8,
+     "text": "Ranj collapsed into the boat with Sapna and gnawed on a lotus stem. She was hot and tired. “Manju’s parents left the village,” Ranj said. “They went to the city where they have water. Maybe we should all go.”"
+    },
+    {
+     "illustration": 9,
+     "text": "“You go,” Sapna snapped. “No one asked you to be here.” “Fine,” Ranj said. And she stomped back home. But it wasn’t fine! There was still no water, still no rain. The next day, Ranj brushed her teeth with muddy tank water in a tiny glass. “Thooo!” she spat. In school, the class was half-empty. More families had left the area."
+    },
+    {
+     "illustration": 10,
+     "text": "Ranj just couldn’t bear it. She missed all her friends! In the middle of Environmental Studies class, she turned and ran out of school."
+    },
+    {
+     "illustration": 11,
+     "text": "Where could the water possibly have gone? Finally, they sat back and pored over the map. “We haven’t seen that tank yet,” Ranj pointed to one of the tanks they had drawn. “Let’s go,” Sapna agreed. Ranj and Sapna began climbing up the hill. The stream here was dry as well. “Maybe we shouldn’t have missed school. This tank is probably dry as well,” Sapna said sadly."
+    },
+    {
+     "illustration": 12,
+     "text": "When they reached the tank, Ranj and Sapna realised they were wrong. This tank was full!"
+    },
+    {
+     "illustration": 13,
+     "text": "Sapna pointed at a small pump at the end of the lake. There was a tanker just below the bund, collecting water as it flowed. A man stood by, guiding the tanker. “Mystery solved,” Ranj spat. She had never felt so angry after solving a mystery."
+    },
+    {
+     "illustration": 14,
+     "text": "“We’ll break your pump!” Ranj shouted, running at the pump with a stick. “Oho!” said the man. “Shouldn’t Sanitary Engineers be building pumps, not breaking them?” “Yes… no… not like this…” Sapna said, unhappily. But Ranj said, “I’m a detective! I can do what I want.”"
+    },
+    {
+     "illustration": 15,
+     "text": "Ranj had a better idea. She hugged the pump. “You can’t turn it on now!” Sapna ran up to hug the pump too. “Hey!” said the man. Now he was really angry. “Just go home,” he said."
+    },
+    {
+     "illustration": 16,
+     "text": "That was when the clouds broke. Thunder roared, lightning slashed, rain poured. Sapna started to laugh. “The monsoon is here!” Ranj shouted. “I’m going home, even if you aren’t,” the tanker man said. It rained and rained."
+    },
+    {
+     "illustration": 17,
+     "text": "WOOSH , the bund overflowed, and the stream rushed down, splashing them. “The water has been found! Mystery solved!” Ranj said. “WOOOOOO! ” They yowled with joy."
+    },
+    {
+     "illustration": 18,
+     "text": "Water Words Tank: A name for a man-made place to collect water. Tank sizes can vary from small pools to large lakes. Bund: A small wall – usually made of mud or stones – to stop and hold water in a tank."
+    },
+    {
+     "illustration": 19,
+     "text": "Stream: A small channel through which water flows. Spring: A place where underground water comes up to the surface. Water table: Level of water under the ground. Wells have to be dug deep enough to hit the water table to get water."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "랑지가 물을 찾아다닌 곳을 차례로 떠올려 보세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "water",
+     "rain",
+     "village",
+     "school",
+     "friend",
+     "map"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "pencil",
+     "illustration": 1
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "after",
+      "all",
+      "almost",
+      "angry",
+      "another",
+      "any",
+      "area",
+      "arrive",
+      "as",
+      "at",
+      "away",
+      "back",
+      "be",
+      "because",
+      "bed",
+      "below",
+      "birds",
+      "boat",
+      "book",
+      "bottom",
+      "break",
+      "buckets",
+      "building",
+      "but",
+      "by",
+      "cap",
+      "city",
+      "class",
+      "closely",
+      "clouds",
+      "collect",
+      "comes",
+      "could",
+      "day",
+      "deep",
+      "dig",
+      "do",
+      "down",
+      "dusty",
+      "eat",
+      "elephants",
+      "empty",
+      "end",
+      "engineers",
+      "enough",
+      "even",
+      "everything",
+      "families",
+      "fields",
+      "finally",
+      "find",
+      "fine",
+      "flows",
+      "foot",
+      "for",
+      "friends",
+      "from",
+      "full",
+      "further",
+      "get",
+      "glass",
+      "glasses",
+      "go",
+      "goats",
+      "going",
+      "ground",
+      "half",
+      "have",
+      "he",
+      "herself",
+      "hey",
+      "hill",
+      "hit",
+      "hold",
+      "home",
+      "hot",
+      "house",
+      "hug",
+      "idea",
+      "if",
+      "in",
+      "into",
+      "joy",
+      "just",
+      "know",
+      "lake",
+      "lakes",
+      "large",
+      "laugh",
+      "let",
+      "lightning",
+      "like",
+      "little",
+      "lots",
+      "man",
+      "map",
+      "maybe",
+      "middle",
+      "might",
+      "much",
+      "mud",
+      "muddy",
+      "name",
+      "need",
+      "never",
+      "not",
+      "notebook",
+      "now",
+      "of",
+      "on",
+      "only",
+      "other",
+      "out",
+      "over",
+      "page",
+      "parents",
+      "past",
+      "pencil",
+      "person",
+      "place",
+      "pools",
+      "possibly",
+      "pots",
+      "probably",
+      "pumps",
+      "put",
+      "rains",
+      "ready",
+      "really",
+      "reeds",
+      "run",
+      "school",
+      "she",
+      "should",
+      "side",
+      "sizes",
+      "sky",
+      "smell",
+      "so",
+      "some",
+      "spring",
+      "stick",
+      "still",
+      "stones",
+      "stop",
+      "store",
+      "studies",
+      "suddenly",
+      "sun",
+      "surface",
+      "table",
+      "tanks",
+      "that",
+      "then",
+      "there",
+      "they",
+      "this",
+      "through",
+      "thunder",
+      "time",
+      "tiny",
+      "to",
+      "together",
+      "too",
+      "trunks",
+      "turn",
+      "turns",
+      "under",
+      "underground",
+      "until",
+      "up",
+      "usually",
+      "wall",
+      "want",
+      "we",
+      "well",
+      "wells",
+      "what",
+      "when",
+      "why",
+      "with",
+      "words",
+      "wrong",
+      "yet"
+     ],
+     "names": [
+      "Ranj",
+      "Ajji",
+      "Amma",
+      "Appa",
+      "Sapna",
+      "Manju"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "tank",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "stream",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 14,
+       "word": "pump",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "rain",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "water",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "dry",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "village",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 15,
+       "word": "detective",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       8
+      ],
+      "prompt_ko": "랑지가 마른 연못 바닥을 살피며 물이 어디 갔는지 궁금해하는 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       11,
+       13
+      ],
+      "prompt_ko": "물이 가득한 곳에서 물탱크 차와 펌프를 발견한 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       9,
+       16
+      ],
+      "prompt_ko": "드디어 비가 쏟아져 모두 기뻐하는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I need water.",
+     "question_ko": "물이 없으면 어떨까요?"
+    },
+    "home_mission_ko": "가족과 물을 아껴 쓰는 방법을 한 가지 정해 실천하기"
+   }
+  }
+ ]
+}

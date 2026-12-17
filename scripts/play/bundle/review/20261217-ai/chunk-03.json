@@ -1,0 +1,2930 @@
+{
+ "items": [
+  {
+   "bookId": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+   "bundleId": "9322a773-d3fe-4606-95c6-295352de3542",
+   "revision": 1,
+   "title": "Naughty Dog",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "We are a family of four. I follow Chinku everywhere."
+    },
+    {
+     "illustration": 1,
+     "text": "I have to look after Chinku. You see, I am older than him."
+    },
+    {
+     "illustration": 2,
+     "text": "Sometimes Chinku is careless. It is my duty to guard the house."
+    },
+    {
+     "illustration": 3,
+     "text": "We do everything together. We work together."
+    },
+    {
+     "illustration": 4,
+     "text": "We play together."
+    },
+    {
+     "illustration": 5,
+     "text": "We even share Ma’s scolding."
+    },
+    {
+     "illustration": 6,
+     "text": "When Chinku is at school I help Ma. I keep the crows away from the papads."
+    },
+    {
+     "illustration": 7,
+     "text": "Today Chinku will be my teacher. At last, I will learn something new."
+    },
+    {
+     "illustration": 8,
+     "text": "I am a good doggy. I do not scare away cats."
+    },
+    {
+     "illustration": 9,
+     "text": "Are you Chinku’s friend? Then you are my friend too."
+    },
+    {
+     "illustration": 10,
+     "text": "Read the following action sentences. Which of these activities do you like to do? I like dancing. I like swimming. I like skipping. I like drawing."
+    },
+    {
+     "illustration": 11,
+     "text": "I like cycling. I like climbing. Sometimes we say, \"As faithful as a dog\". This is because a dog always stays close to its master. If it goes far away or is lost, a dog always finds its way back home."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "개가 말한 함께하는 일을 한 가지씩 따라 해 보게 해 주세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "family",
+     "dog",
+     "house",
+     "school",
+     "play",
+     "help"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "family",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "activities",
+      "after",
+      "always",
+      "as",
+      "at",
+      "away",
+      "back",
+      "be",
+      "because",
+      "cats",
+      "close",
+      "crows",
+      "do",
+      "even",
+      "everything",
+      "everywhere",
+      "far",
+      "finds",
+      "from",
+      "good",
+      "have",
+      "home",
+      "house",
+      "if",
+      "keep",
+      "last",
+      "like",
+      "look",
+      "master",
+      "new",
+      "not",
+      "of",
+      "play",
+      "read",
+      "say",
+      "scare",
+      "something",
+      "sometimes",
+      "stays",
+      "teacher",
+      "than",
+      "then",
+      "this",
+      "to",
+      "today",
+      "together",
+      "too",
+      "way",
+      "we",
+      "when",
+      "will",
+      "work"
+     ],
+     "names": [
+      "Chinku",
+      "Ma"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "family",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "guard",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "follow",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "help",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "school",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "learn",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "share",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "friend",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       1,
+       4
+      ],
+      "prompt_ko": "개가 집을 지키는 일이 자기 몫이라고 말하는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       3,
+       8
+      ],
+      "prompt_ko": "함께 논다고 말하는 장면을 골라 보세요."
+     },
+     {
+      "answer": 0,
+      "choices": [
+       6,
+       7
+      ],
+      "prompt_ko": "까마귀를 쫓으며 엄마를 돕는 장면은 어디일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like to play.",
+     "question_ko": "개는 무엇을 하는 것을 좋아할까요?"
+    },
+    "home_mission_ko": "오늘 가족과 함께한 일을 한 가지 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+   "bundleId": "d2e58785-7036-40b8-8378-9bd2fb203ed2",
+   "revision": 1,
+   "title": "Foxy Joxy Plays a Trick",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Foxy Joxy was a sly fox. He sold big, fresh watermelons."
+    },
+    {
+     "illustration": 1,
+     "text": "“Your price is too high,” said Rabbit Jabbit. “You are asking too much,” said Gia Giraffe."
+    },
+    {
+     "illustration": 2,
+     "text": "Foxy Joxy had a clever idea."
+    },
+    {
+     "illustration": 3,
+     "text": "He slit open a big watermelon, scooped out the fruit, and gobbled it up."
+    },
+    {
+     "illustration": 4,
+     "text": "Then he filled it with water! He took a needle and thread and sewed the watermelon back together."
+    },
+    {
+     "illustration": 5,
+     "text": "He sold his for a cheap price. Many animals bought from Foxy Joxy."
+    },
+    {
+     "illustration": 6,
+     "text": "“This watermelon has only water in it,” complained Funky Monkey."
+    },
+    {
+     "illustration": 7,
+     "text": "“Well, you got what you paid for,” said Foxy Joxy."
+    },
+    {
+     "illustration": 8,
+     "text": "“We need to teach Foxy Joxy a lesson,” said Ellie Elephant."
+    },
+    {
+     "illustration": 9,
+     "text": "The animals gathered around and came up with a plan. “I have an idea,” said Oliver Owl."
+    },
+    {
+     "illustration": 10,
+     "text": "They took an empty watermelon, stuffed Foxy Joxy into it and played a game of football with it."
+    },
+    {
+     "illustration": 11,
+     "text": "Foxy Joxy was dizzy! He learnt his lesson and never cheated again."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "여우의 꾀가 어떻게 이어졌는지 차례대로 놓아 보세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "big",
+     "water",
+     "game",
+     "open",
+     "teach",
+     "animal"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "big",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "again",
+      "an",
+      "animals",
+      "around",
+      "back",
+      "empty",
+      "for",
+      "from",
+      "fruit",
+      "game",
+      "giraffe",
+      "have",
+      "he",
+      "high",
+      "in",
+      "into",
+      "much",
+      "need",
+      "never",
+      "of",
+      "only",
+      "open",
+      "out",
+      "owl",
+      "plan",
+      "teach",
+      "then",
+      "they",
+      "this",
+      "to",
+      "together",
+      "too",
+      "up",
+      "water",
+      "watermelons",
+      "we",
+      "well",
+      "what",
+      "with"
+     ],
+     "names": [
+      "Foxy Joxy",
+      "Rabbit Jabbit",
+      "Gia Giraffe",
+      "Funky Monkey",
+      "Ellie Elephant",
+      "Oliver Owl"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "fox",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "fresh",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "clever",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "needle",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "lesson",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "watermelon",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "idea",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "price",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       4,
+       5
+      ],
+      "prompt_ko": "수박에 물을 채우고 꿰매는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       9,
+       10
+      ],
+      "prompt_ko": "동물들이 수박에 여우를 넣고 공놀이를 하는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       3
+      ],
+      "prompt_ko": "여우가 수박 속을 파먹는 장면은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I can see a big animal.",
+     "question_ko": "여우가 판 수박은 어떤 수박이었을까요?"
+    },
+    "home_mission_ko": "속임수를 쓰면 어떻게 되는지 가족과 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "cfb98590-fca4-455b-9b44-6835ac25c706",
+   "bundleId": "7aa1549c-d860-4ae8-b9e3-991f8bdfc204",
+   "revision": 1,
+   "title": "Aki finds a kitten",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Aki found a little kitten on his way from school. He looked for the kitten's mother but could not find her. He decided to take the kitten home."
+    },
+    {
+     "illustration": 1,
+     "text": "Aki's parents allowed him to keep the kitten because he could not find the mother."
+    },
+    {
+     "illustration": 2,
+     "text": "Aki's friends liked the kitten. They played with the kitten."
+    },
+    {
+     "illustration": 3,
+     "text": "Aki carried the kitten to the mat to sleep."
+    },
+    {
+     "illustration": 4,
+     "text": "When the kitten woke up it started crying, \"Meaw, Meaw.\""
+    },
+    {
+     "illustration": 5,
+     "text": "Aki carried the kitten and it stopped crying."
+    },
+    {
+     "illustration": 6,
+     "text": "In the evening, Aki fed the kitten. When the kitten was satisfied, he placed it on the mat."
+    },
+    {
+     "illustration": 7,
+     "text": "Aki was always seen with the kitten. They were happy together."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "고양이가 우는 소리를 같이 따라 말해 보세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "home",
+     "school",
+     "mother",
+     "sleep",
+     "friend",
+     "happy"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "school",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "always",
+      "because",
+      "but",
+      "could",
+      "find",
+      "for",
+      "from",
+      "happy",
+      "he",
+      "in",
+      "little",
+      "not",
+      "on",
+      "sleep",
+      "take",
+      "they",
+      "to",
+      "together",
+      "up",
+      "way",
+      "when",
+      "with"
+     ],
+     "names": [
+      "Aki"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "kitten",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "mother",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "school",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "home",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "keep",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "evening",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "friends",
+       "layer": "story",
+       "book_count": 1
+      },
+      {
+       "page": 2,
+       "word": "parents",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       0,
+       6
+      ],
+      "prompt_ko": "아키가 학교에서 오는 길에 아기 고양이를 발견한 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       3
+      ],
+      "prompt_ko": "잠에서 깬 아기 고양이가 울기 시작한 장면은?"
+     },
+     {
+      "answer": 2,
+      "choices": [
+       2,
+       5,
+       7
+      ],
+      "prompt_ko": "아키와 고양이가 함께 행복해 보이는 마지막 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a happy friend.",
+     "question_ko": "아키의 고양이는 어떤 친구일까요?"
+    },
+    "home_mission_ko": "오늘 만난 동물이나 인형에게 영어로 인사하기"
+   }
+  },
+  {
+   "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundleId": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "revision": 2,
+   "title": "Hugs in the City",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "My name is Jilly. Today, I hugged most of the cats in town!"
+    },
+    {
+     "illustration": 1,
+     "text": "I hugged the neighbor’s cat, Ben. Ben said, “Meow?”"
+    },
+    {
+     "illustration": 2,
+     "text": "I hugged the old cat who lives under the park bench. He squiggled and he wriggled."
+    },
+    {
+     "illustration": 3,
+     "text": "I hugged Mrs Lilly’s tubby, ginger cat. He licked my face. “Slurp, slurp, slurp.”"
+    },
+    {
+     "illustration": 4,
+     "text": "I hugged the cat who eats outside the fish and chips shop. He went,"
+    },
+    {
+     "illustration": 5,
+     "text": "I even hugged the grumpy cat who doesn’t like hugs! He yowled and yowled!"
+    },
+    {
+     "illustration": 6,
+     "text": "I hugged a long cat. I hugged a short cat. I hugged an old cat. I hugged a young cat."
+    },
+    {
+     "illustration": 7,
+     "text": "I hugged a Mommy cat, and every kitten she had."
+    },
+    {
+     "illustration": 8,
+     "text": "I tried to hug the big cats at the zoo, but the zookeeper said,"
+    },
+    {
+     "illustration": 9,
+     "text": "I climbed on the bus and hugged the cat that was hiding in an old lady’s bag. The old lady shrieked!"
+    },
+    {
+     "illustration": 10,
+     "text": "I went home and got into bed."
+    },
+    {
+     "illustration": 11,
+     "text": "Some furry things snuck in... and hugged me."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림 속에 숨은 고양이를 찾아 cat 이라고 말해요"
+    },
+    "guide": {
+     "loop": {
+      "kind": "compare_order",
+      "check": {
+       "answer": "grey cat",
+       "method": "side_by_side"
+      },
+      "reason": "6쪽 왼쪽 면에 긴 고양이와 짧은 고양이를 안은 장면이 나란히 있어 두 고양이를 대어 보기로 확인할 수 있다 — 섬 3 견주기(책 낱말 long·short).",
+      "options": [
+       "grey cat",
+       "black cat"
+      ],
+      "signals": [
+       "p6 「I hugged a long cat.」·「I hugged a short cat.」",
+       "회색 점박이 고양이는 질리 발목까지 늘어짐",
+       "검은 고양이는 품 안에 쏙"
+      ],
+      "question_en": "Which cat is long?",
+      "evidence_page": 6,
+      "estimate_scored": false
+     },
+     "grade": "B",
+     "names": [
+      "Mrs Lilly"
+     ],
+     "voice": {
+      "link": "guide/fbb32fc8-6c70-44a6-937b-1d249740b39e-link",
+      "open": "guide/fbb32fc8-6c70-44a6-937b-1d249740b39e-open",
+      "point": "guide/fbb32fc8-6c70-44a6-937b-1d249740b39e-point"
+     },
+     "island": 3,
+     "editors": [
+      "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8"
+     ],
+     "learnKo": "고양이 두 마리를 나란히 견주어 어느 쪽이 긴지 알아봐요",
+     "moments": {
+      "link": {
+       "en": "Long cat, short cat!",
+       "pipKo": "길게 쭉 해 봤어? 알려 줘!",
+       "answer": {
+        "kind": "did_it"
+       },
+       "replies": [
+        "우와, 진짜 긴 고양이다!",
+        "한 번 더 해 볼까?",
+        "고양이 같아!"
+       ],
+       "parentKo": "바닥에 누워 몸을 길게 쭉, 다시 동그랗게 짧게 웅크려 보자.",
+       "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
+       "parentTipKo": "넓은 바닥이나 이불 위에서 해요."
+      },
+      "open": {
+       "en": "Which cat is long?",
+       "pipKo": "어느 고양이가 길까? 너는 뭐라고 생각해?",
+       "replies": [
+        "재밌는 생각이다!",
+        "같이 대어 보자.",
+        "잘 골랐어."
+       ],
+       "parentKo": "회색 고양이랑 검은 고양이 중에 누가 더 길까? 먼저 골라 봐.",
+       "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
+       "parentTipKo": "어떤 걸 골라도 괜찮아요. 짚기에서 나란히 대어 봐요."
+      },
+      "point": {
+       "en": "The grey cat is long.",
+       "pipKo": "꼬리 끝까지 따라가 봐!",
+       "replies": [
+        "대어 보니 알겠지?",
+        "꼬리까지 잘 봤네!",
+        "눈이 좋다!"
+       ],
+       "parentKo": "6쪽 왼쪽 그림 봐. 고양이 머리에서 꼬리 끝까지 손가락으로 따라가 길이를 대어 보자.",
+       "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
+       "parentTipKo": "두 고양이를 손가락 한 뼘으로 재어 견주면 쉬워요."
+      }
+     },
+     "reviews": [
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "English lines are short, grammatical, aligned with the Korean prompts, and meet the stated question/answer checks.",
+       "role": "english",
+       "actor": "ai:codex:english",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "Page references, supplied counts, and factual claims are consistent with the provided evidence.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 1,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "넓은 바닥·이불 위 몸 늘이기/웅크리기 — 안전 안내 있음. 말투 좋음.",
+       "role": "tone_safety",
+       "actor": "ai:claude-subagent:tone_safety",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      }
+     ],
+     "version": 1,
+     "hasFacts": false,
+     "linkKind": "move",
+     "producer": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+     "abilities": [
+      "observe",
+      "compare"
+     ],
+     "page_notes": {
+      "page": 6,
+      "items": [
+       {
+        "x": 37,
+        "y": 33,
+        "label": "grey cat"
+       },
+       {
+        "x": 15,
+        "y": 63,
+        "label": "black cat"
+       }
+      ],
+      "pairs": [
+       [
+        "grey cat",
+        "black cat"
+       ]
+      ],
+      "confirmed_at": "2026-12-16T10:00:00.000Z",
+      "confirmed_by": "ai:claude-subagent:notes",
+      "confirmations": [
+       {
+        "at": "2026-12-16T00:00:00.000Z",
+        "kind": "ai_review",
+        "note": "Four girls hugging cats: a long grey cat, a short black cat, an old orange cat, and a young orange cat.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169 / gpt-6-luna"
+       },
+       {
+        "at": "2026-12-16T10:00:00.000Z",
+        "kind": "ai_review",
+        "note": "Both points are near the labeled cats, and the grey cat is clearly the long cat, so the expected answer and pair are supported. No important item is missing for this comparison.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169 / gpt-6-luna",
+        "notes_sha": "06aa78540c38078ec90336294f3bb38106994f7cc1d575331ea863f0e2a16f45"
+       }
+      ],
+      "confirmed_sha": "06aa78540c38078ec90336294f3bb38106994f7cc1d575331ea863f0e2a16f45",
+      "confirmed_kind": "ai_review",
+      "confirmed_model": "claude-opus-5-5"
+     },
+     "contentRevision": 1
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "cat",
+     "long",
+     "short",
+     "old",
+     "young"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "cat",
+     "illustration": 6
+    },
+    "premeet": {
+     "met": [
+      "an",
+      "at",
+      "bag",
+      "bed",
+      "ben",
+      "bench",
+      "bus",
+      "but",
+      "chips",
+      "climbed",
+      "doesn't",
+      "eats",
+      "even",
+      "every",
+      "furry",
+      "ginger",
+      "got",
+      "grumpy",
+      "had",
+      "he",
+      "hiding",
+      "home",
+      "hug",
+      "hugged",
+      "hugs",
+      "in",
+      "into",
+      "jilly",
+      "kitten",
+      "lady",
+      "licked",
+      "like",
+      "lilly",
+      "me",
+      "meow",
+      "mommy",
+      "mrs",
+      "my",
+      "neighbor",
+      "of",
+      "on",
+      "outside",
+      "said",
+      "she",
+      "shop",
+      "shrieked",
+      "slurp",
+      "snuck",
+      "some",
+      "squiggled",
+      "that",
+      "things",
+      "to",
+      "tried",
+      "tubby",
+      "under",
+      "was",
+      "went",
+      "who",
+      "wriggled",
+      "young",
+      "yowled",
+      "zoo",
+      "zookeeper"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "most",
+       "layer": "story",
+       "book_count": 2
+      },
+      {
+       "page": 1,
+       "word": "name",
+       "layer": "story",
+       "book_count": 5
+      },
+      {
+       "page": 1,
+       "word": "today",
+       "layer": "story",
+       "book_count": 7
+      },
+      {
+       "page": 1,
+       "word": "town",
+       "layer": "story",
+       "book_count": 1
+      },
+      {
+       "page": 3,
+       "word": "lives",
+       "layer": "story",
+       "book_count": 4
+      },
+      {
+       "page": 3,
+       "word": "old",
+       "layer": "story",
+       "book_count": 5
+      },
+      {
+       "page": 3,
+       "word": "park",
+       "layer": "story",
+       "book_count": 5
+      },
+      {
+       "page": 4,
+       "word": "face",
+       "layer": "story",
+       "book_count": 3
+      }
+     ],
+     "bridge": {
+      "pct": 14.4,
+      "over": 7,
+      "basis": "bridge-proposal-20261216",
+      "stage": 1,
+      "words": [
+       "climbed",
+       "eats",
+       "furry",
+       "ginger",
+       "grumpy",
+       "hiding",
+       "home",
+       "hug",
+       "hugged",
+       "hugs",
+       "licked",
+       "like",
+       "mommy",
+       "neighbor",
+       "outside",
+       "shrieked",
+       "snuck",
+       "squiggled",
+       "tried",
+       "tubby",
+       "wriggled",
+       "young",
+       "yowled"
+      ],
+      "needed": true,
+      "tokens": 160,
+      "limit_pct": 10
+     }
+    },
+    "release": "dev",
+    "narration": [
+     {
+      "set": "story",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/page-01-0941d7c185fb.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "sha256": "0941d7c185fbf4863618e193f48c0f525c2caf2a8132a291bc3fb01d8da42418",
+      "seconds": 5.63,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       },
+       {
+        "start": 1.983,
+        "sentence": "p01s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/page-02-e384e82fde96.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "e384e82fde96bfd9aed254db040736dd360e6a7aaf5220dd0ad207eddc077305",
+      "seconds": 4.84,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       },
+       {
+        "start": 3.219,
+        "sentence": "p02s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 8,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/page-08-5223f9bbe407.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "5223f9bbe4072e017a30e47fad929d8f7aea3c2d1eef2ec971cd94ab4a2f274a",
+      "seconds": 5.11,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p08s1"
+       }
+      ]
+     },
+     {
+      "set": "story",
+      "page": 8,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/page-08-6cd0c4de88ef.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "sha256": "6cd0c4de88ef769035bd1b5026fbc004c76f59752b88d2ea3e04634546270949",
+      "seconds": 4.02,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p08s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 9,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/page-09-22ce246dfe66.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "22ce246dfe66b82413e3919333faf15c4cf65f6dc061decda7b2aa4206791daf",
+      "seconds": 6.44,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p09s1"
+       }
+      ]
+     },
+     {
+      "set": "story",
+      "page": 9,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/page-09-dde656f135dd.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "sha256": "dde656f135ddf3b35439080a85e93e7b63f6aa5eee8e401f901d40aa8951daf0",
+      "seconds": 4.28,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p09s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 10,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/page-10-9890cf723a19.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "9890cf723a194c950d387a5f0d080efc3c22df89b833704f62f203595348daec",
+      "seconds": 11.44,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p10s1"
+       },
+       {
+        "start": 8.585,
+        "sentence": "p10s2"
+       }
+      ]
+     },
+     {
+      "set": "story",
+      "page": 10,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/page-10-a1dfe3dca588.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "sha256": "a1dfe3dca588ae03754b020edae9ffe23040a42c20d31a656807916ed0afd35c",
+      "seconds": 8.01,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p10s1"
+       },
+       {
+        "start": 6.13,
+        "sentence": "p10s2"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       6,
+       1,
+       3
+      ],
+      "prompt_ko": "질리가 긴 고양이와 짧은 고양이를 안은 그림은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       5,
+       3
+      ],
+      "prompt_ko": "고양이가 질리의 얼굴을 핥은 그림은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       9,
+       2
+      ],
+      "prompt_ko": "버스에서 할머니 가방 속 고양이를 안은 그림은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a long cat.",
+     "question_ko": "질리는 어떤 고양이를 안았어?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "My name is Jilly. Today, I hugged most of the cats in town!",
+      "words": [
+       "my",
+       "name",
+       "is",
+       "jilly",
+       "today",
+       "i",
+       "hugged",
+       "most",
+       "of",
+       "the",
+       "cats",
+       "in",
+       "town"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I hugged the neighbor’s cat, Ben. Ben said, “Meow?”",
+      "words": [
+       "i",
+       "hugged",
+       "the",
+       "neighbor",
+       "s",
+       "cat",
+       "ben",
+       "said",
+       "meow"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "I hugged the old cat who lives under the park bench. He squiggled and he wriggled.",
+      "words": [
+       "i",
+       "hugged",
+       "the",
+       "old",
+       "cat",
+       "who",
+       "lives",
+       "under",
+       "park",
+       "bench",
+       "he",
+       "squiggled",
+       "and",
+       "wriggled"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "I hugged Mrs Lilly’s tubby, ginger cat. He licked my face. “Slurp, slurp, slurp.”",
+      "words": [
+       "i",
+       "hugged",
+       "mrs",
+       "lilly",
+       "s",
+       "tubby",
+       "ginger",
+       "cat",
+       "he",
+       "licked",
+       "my",
+       "face",
+       "slurp"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "I hugged the cat who eats outside the fish and chips shop. He went,",
+      "words": [
+       "i",
+       "hugged",
+       "the",
+       "cat",
+       "who",
+       "eats",
+       "outside",
+       "fish",
+       "and",
+       "chips",
+       "shop",
+       "he",
+       "went"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "I even hugged the grumpy cat who doesn’t like hugs! He yowled and yowled!",
+      "words": [
+       "i",
+       "even",
+       "hugged",
+       "the",
+       "grumpy",
+       "cat",
+       "who",
+       "doesn",
+       "t",
+       "like",
+       "hugs",
+       "he",
+       "yowled",
+       "and"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "I hugged a long cat. I hugged a short cat. I hugged an old cat. I hugged a young cat.",
+      "words": [
+       "i",
+       "hugged",
+       "a",
+       "long",
+       "cat",
+       "short",
+       "an",
+       "old",
+       "young"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "I hugged a Mommy cat, and every kitten she had.",
+      "words": [
+       "i",
+       "hugged",
+       "a",
+       "mommy",
+       "cat",
+       "and",
+       "every",
+       "kitten",
+       "she",
+       "had"
+      ]
+     },
+     {
+      "page": 9,
+      "text": "I tried to hug the big cats at the zoo, but the zookeeper said,",
+      "words": [
+       "i",
+       "tried",
+       "to",
+       "hug",
+       "the",
+       "big",
+       "cats",
+       "at",
+       "zoo",
+       "but",
+       "zookeeper",
+       "said"
+      ]
+     },
+     {
+      "page": 10,
+      "text": "I climbed on the bus and hugged the cat that was hiding in an old lady’s bag. The old lady shrieked!",
+      "words": [
+       "i",
+       "climbed",
+       "on",
+       "the",
+       "bus",
+       "and",
+       "hugged",
+       "cat",
+       "that",
+       "was",
+       "hiding",
+       "in",
+       "an",
+       "old",
+       "lady",
+       "s",
+       "bag",
+       "shrieked"
+      ]
+     },
+     {
+      "page": 11,
+      "text": "I went home and got into bed.",
+      "words": [
+       "i",
+       "went",
+       "home",
+       "and",
+       "got",
+       "into",
+       "bed"
+      ]
+     },
+     {
+      "page": 12,
+      "text": "Some furry things snuck in... and hugged me.",
+      "words": [
+       "some",
+       "furry",
+       "things",
+       "snuck",
+       "in",
+       "and",
+       "hugged",
+       "me"
+      ]
+     }
+    ],
+    "bundle_core": {
+     "at": "2026-12-15T22:57:49.248Z",
+     "fields": [
+      "words",
+      "questions",
+      "try",
+      "home_mission_ko",
+      "talk_card"
+     ],
+     "reviews": [
+      {
+       "at": "2026-12-15T22:57:49.248Z",
+       "note": "“I see a long cat” is short, grammatical, child-friendly, and consistent with the question; “cat,” “long,” and “short” are used appropriately.",
+       "role": "english",
+       "actor": "ai:codex:english",
+       "ai_model": "gpt-6-luna",
+       "decision": "approved",
+       "revision": 2,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-15T22:57:49.248Z",
+       "note": "Each keyed page matches the cat’s length, Mrs Lilly’s licking cat, or the cat in the old lady’s bag, and the alternate choices do not; the try and home claims fit the story.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "ai_model": "gpt-6-luna",
+       "decision": "approved",
+       "revision": 2,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-15T22:57:49.248Z",
+       "note": "Prompts only recall the book's pictures and the home mission is finding long and short objects, so nothing tells the child to hug strange cats.",
+       "role": "tone_safety",
+       "actor": "ai:claude:tone_safety",
+       "ai_model": "claude-sonnet",
+       "decision": "approved",
+       "revision": 2,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      }
+     ],
+     "ai_model": "claude-opus-5-5",
+     "producer": "ai:claude:bundle-writer"
+    },
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "normal",
+      "grade": "B",
+      "title": "Hugs in the City",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+      "narrator": "warm",
+      "refrains": [],
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "My name is Jilly.",
+        "speaker": "narrator",
+        "say_text": "My name is Jilly."
+       },
+       {
+        "id": "p01s2",
+        "kind": "exclaim",
+        "page": 1,
+        "text": "Today, I hugged most of the cats in town!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Today, I hugged most of the cats in town!"
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I hugged the neighbor’s cat, Ben.",
+        "speaker": "narrator",
+        "say_text": "I hugged the neighbor’s cat, Ben."
+       },
+       {
+        "id": "p02s2",
+        "kind": "yesno",
+        "page": 2,
+        "text": "Ben said, “Meow?”",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Ben said, “Meow?”"
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "I hugged the old cat who lives under the park bench.",
+        "speaker": "narrator",
+        "say_text": "I hugged the old cat who lives under the park bench."
+       },
+       {
+        "id": "p03s2",
+        "kind": "statement",
+        "page": 3,
+        "text": "He squiggled and he wriggled.",
+        "speaker": "narrator",
+        "say_text": "He squiggled and he wriggled."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "I hugged Mrs Lilly’s tubby, ginger cat.",
+        "speaker": "narrator",
+        "say_text": "I hugged Mrs Lilly’s tubby, ginger cat."
+       },
+       {
+        "id": "p04s2",
+        "kind": "statement",
+        "page": 4,
+        "text": "He licked my face.",
+        "speaker": "narrator",
+        "say_text": "He licked my face."
+       },
+       {
+        "id": "p04s3",
+        "kind": "statement",
+        "page": 4,
+        "text": "“Slurp, slurp, slurp.”",
+        "speaker": "narrator",
+        "say_text": "“Slurp, slurp, slurp.”"
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "I hugged the cat who eats outside the fish and chips shop.",
+        "speaker": "narrator",
+        "say_text": "I hugged the cat who eats outside the fish and chips shop."
+       },
+       {
+        "id": "p05s2",
+        "kind": "statement",
+        "page": 5,
+        "text": "He went,",
+        "speaker": "narrator",
+        "say_text": "He went,"
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "I even hugged the grumpy cat who doesn’t like hugs!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "I even hugged the grumpy cat who doesn’t like hugs!"
+       },
+       {
+        "id": "p06s2",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "He yowled and yowled!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "He yowled and yowled!"
+       },
+       {
+        "id": "p07s1",
+        "kind": "statement",
+        "page": 7,
+        "text": "I hugged a long cat.",
+        "speaker": "narrator",
+        "say_text": "I hugged a long cat."
+       },
+       {
+        "id": "p07s2",
+        "kind": "statement",
+        "page": 7,
+        "text": "I hugged a short cat.",
+        "speaker": "narrator",
+        "say_text": "I hugged a short cat."
+       },
+       {
+        "id": "p07s3",
+        "kind": "statement",
+        "page": 7,
+        "text": "I hugged an old cat.",
+        "speaker": "narrator",
+        "say_text": "I hugged an old cat."
+       },
+       {
+        "id": "p07s4",
+        "kind": "statement",
+        "page": 7,
+        "text": "I hugged a young cat.",
+        "speaker": "narrator",
+        "say_text": "I hugged a young cat."
+       },
+       {
+        "id": "p08s1",
+        "kind": "statement",
+        "page": 8,
+        "text": "I hugged a Mommy cat, and every kitten she had.",
+        "speaker": "narrator",
+        "say_text": "I hugged a Mommy cat, and every kitten she had."
+       },
+       {
+        "id": "p09s1",
+        "kind": "statement",
+        "page": 9,
+        "text": "I tried to hug the big cats at the zoo, but the zookeeper said,",
+        "speaker": "narrator",
+        "say_text": "I tried to hug the big cats at the zoo, but the zookeeper said,"
+       },
+       {
+        "id": "p10s1",
+        "kind": "statement",
+        "page": 10,
+        "text": "I climbed on the bus and hugged the cat that was hiding in an old lady’s bag.",
+        "speaker": "narrator",
+        "say_text": "I climbed on the bus and hugged the cat that was hiding in an old lady’s bag."
+       },
+       {
+        "id": "p10s2",
+        "kind": "exclaim",
+        "page": 10,
+        "text": "The old lady shrieked!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "The old lady shrieked!"
+       },
+       {
+        "id": "p11s1",
+        "kind": "statement",
+        "page": 11,
+        "text": "I went home and got into bed.",
+        "speaker": "narrator",
+        "say_text": "I went home and got into bed."
+       },
+       {
+        "id": "p12s1",
+        "kind": "statement",
+        "page": 12,
+        "text": "Some furry things snuck in...",
+        "speaker": "narrator",
+        "say_text": "Some furry things snuck in..."
+       },
+       {
+        "id": "p12s2",
+        "kind": "statement",
+        "page": 12,
+        "text": "and hugged me.",
+        "speaker": "narrator",
+        "say_text": "and hugged me."
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "My name is Jilly.",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/3d2c246d66be5117024c63d20b9963c3e02af027e04afc11191e69aa17183bf3.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "3d2c246d66be5117024c63d20b9963c3e02af027e04afc11191e69aa17183bf3",
+        "made_at": "2026-12-16",
+        "seconds": 1.63
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p01s2",
+       "page": 1,
+       "text": "Today, I hugged most of the cats in town!",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/b092927105f8206177a383036194ad9b13a6e08cfd2d3edc6c2ad9f8b7137b88.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear. A happy little exclamation, bright but gentle.",
+        "voice": "Sulafat",
+        "sha256": "b092927105f8206177a383036194ad9b13a6e08cfd2d3edc6c2ad9f8b7137b88",
+        "made_at": "2026-12-16",
+        "seconds": 3.65
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I hugged the neighbor’s cat, Ben.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/9ba5c935c370fb791b82f49b5c741dc644bef25cc66d4d8945225c060653315b.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "9ba5c935c370fb791b82f49b5c741dc644bef25cc66d4d8945225c060653315b",
+        "made_at": "2026-12-16",
+        "seconds": 2.87
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/a8cec77520b7ec342a94ce235b54e949a87009a21d7d5dd3f8ab5a8334d6f523.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "a8cec77520b7ec342a94ce235b54e949a87009a21d7d5dd3f8ab5a8334d6f523",
+        "made_at": "2026-12-16",
+        "seconds": 2.3
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s2",
+       "page": 2,
+       "text": "Ben said, “Meow?”",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/07bc26f4570c74e918883047e917734bd769d1390c88236ec6e5acb46e0f79a6.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "07bc26f4570c74e918883047e917734bd769d1390c88236ec6e5acb46e0f79a6",
+        "made_at": "2026-12-16",
+        "seconds": 1.62
+       },
+       "start": 3.219,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "I hugged the old cat who lives under the park bench.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s2",
+       "page": 3,
+       "text": "He squiggled and he wriggled.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "I hugged Mrs Lilly’s tubby, ginger cat.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s2",
+       "page": 4,
+       "text": "He licked my face.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/2fc7392d17f414fa29902a9c90c42340b11bcc0f4d80c36b9438d4f2ea3d0c12.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "2fc7392d17f414fa29902a9c90c42340b11bcc0f4d80c36b9438d4f2ea3d0c12",
+        "made_at": "2026-12-16",
+        "seconds": 2.01
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s3",
+       "page": 4,
+       "text": "“Slurp, slurp, slurp.”",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "I hugged the cat who eats outside the fish and chips shop.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/bab0a5fb4b011177e4c73f90c6d19186476ab796e4f9594b55b527ad7e156231.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "bab0a5fb4b011177e4c73f90c6d19186476ab796e4f9594b55b527ad7e156231",
+        "made_at": "2026-12-16",
+        "seconds": 4.84
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s2",
+       "page": 5,
+       "text": "He went,",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "I even hugged the grumpy cat who doesn’t like hugs!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/70abb9b536ca3a125bdda6f92d33970ceb390bfb51b50b5bb357a8fb449299ef.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "70abb9b536ca3a125bdda6f92d33970ceb390bfb51b50b5bb357a8fb449299ef",
+        "made_at": "2026-12-16",
+        "seconds": 5.24
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s2",
+       "page": 6,
+       "text": "He yowled and yowled!",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "I hugged a long cat.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/c47790ba4df0452051c4b2417783edc15585ac83c3f1dc9ad47831b3e8a8b38d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "c47790ba4df0452051c4b2417783edc15585ac83c3f1dc9ad47831b3e8a8b38d",
+        "made_at": "2026-12-16",
+        "seconds": 2.4
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s2",
+       "page": 7,
+       "text": "I hugged a short cat.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s3",
+       "page": 7,
+       "text": "I hugged an old cat.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/bda196275fe5479575325e79af320b7a949c47f7cbfede76e62fc8bcc4a48a9a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "bda196275fe5479575325e79af320b7a949c47f7cbfede76e62fc8bcc4a48a9a",
+        "made_at": "2026-12-16",
+        "seconds": 2.34
+       },
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/b17230ff7a22c992d040abd5ca1953519f69089bd8bd298103deb0396aedbde5.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "b17230ff7a22c992d040abd5ca1953519f69089bd8bd298103deb0396aedbde5",
+        "made_at": "2026-12-16",
+        "seconds": 2.24
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s4",
+       "page": 7,
+       "text": "I hugged a young cat.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s1",
+       "page": 8,
+       "text": "I hugged a Mommy cat, and every kitten she had.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/46b81591822debae7001a9ba5a851565a52a902dec289901a17775370e3dd07c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "46b81591822debae7001a9ba5a851565a52a902dec289901a17775370e3dd07c",
+        "made_at": "2026-12-16",
+        "seconds": 5.12
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/e50e9dbcc905493d0310930516b9ab3ef05bbc199f9116417fefe4883f6bb56b.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "e50e9dbcc905493d0310930516b9ab3ef05bbc199f9116417fefe4883f6bb56b",
+        "made_at": "2026-12-16",
+        "seconds": 4.02
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s1",
+       "page": 9,
+       "text": "I tried to hug the big cats at the zoo, but the zookeeper said,",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/18078c0328e1f5ec830ffaae2a95b6d70158cc3aa7da70c653e788bd5720db7b.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "18078c0328e1f5ec830ffaae2a95b6d70158cc3aa7da70c653e788bd5720db7b",
+        "made_at": "2026-12-16",
+        "seconds": 6.44
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/764664b693a03202eda4f201146fce401c90fd0f1d209fe678392ace094d297c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "764664b693a03202eda4f201146fce401c90fd0f1d209fe678392ace094d297c",
+        "made_at": "2026-12-16",
+        "seconds": 4.28
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p10s1",
+       "page": 10,
+       "text": "I climbed on the bus and hugged the cat that was hiding in an old lady’s bag.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/d17f6ad5fa67b982fe2f3ac02b549d52c5bb8e7e4255aec88ab597a3b1875882.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "d17f6ad5fa67b982fe2f3ac02b549d52c5bb8e7e4255aec88ab597a3b1875882",
+        "made_at": "2026-12-16",
+        "seconds": 8.31
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/e20e2a97d588ac6df3518acb8172df25986099c7842bddd1c5b4c7db4db1c59d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "e20e2a97d588ac6df3518acb8172df25986099c7842bddd1c5b4c7db4db1c59d",
+        "made_at": "2026-12-16",
+        "seconds": 5.78
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p10s2",
+       "page": 10,
+       "text": "The old lady shrieked!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/ec8075ede744a8a6602b03b5e8fcbb0b7f2d26294ed5927d2ea745ae427c5554.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "ec8075ede744a8a6602b03b5e8fcbb0b7f2d26294ed5927d2ea745ae427c5554",
+        "made_at": "2026-12-16",
+        "seconds": 2.92
+       },
+       "start": 8.585,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/story/99388812ad5e908c4add8a946265d4f65c8fa4563e5e664a993fac05e17e879f.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear. A happy little exclamation, bright but gentle.",
+        "voice": "Sulafat",
+        "sha256": "99388812ad5e908c4add8a946265d4f65c8fa4563e5e664a993fac05e17e879f",
+        "made_at": "2026-12-16",
+        "seconds": 1.88
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p11s1",
+       "page": 11,
+       "text": "I went home and got into bed.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p12s1",
+       "page": 12,
+       "text": "Some furry things snuck in...",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/fbb32fc8-6c70-44a6-937b-1d249740b39e/clear/f7196b4c4fee99087b55a29993da4832aa241e7ff76ad2853848c5fee85201dd.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "f7196b4c4fee99087b55a29993da4832aa241e7ff76ad2853848c5fee85201dd",
+        "made_at": "2026-12-16",
+        "seconds": 2.89
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p12s2",
+       "page": 12,
+       "text": "and hugged me.",
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "home_mission_ko": "집에서 긴 것과 짧은 것을 하나씩 찾아 long, short 라고 말해 봐요"
+   }
+  },
+  {
+   "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
+   "bundleId": "1eb947eb-766e-41c5-b09e-5e14b02db05d",
+   "revision": 1,
+   "title": "The Best Nest",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Blue Bird is bored. “I am tried of this nest,” he says. We need a new home."
+    },
+    {
+     "illustration": 1,
+     "text": "“If you insist,” says Brown Bird. “But I am not moving unless the new nest is better than the one that we have now.” “Oh, yes,” says Blue Bird. “It will be a great nest. I will find the best nest ever.”"
+    },
+    {
+     "illustration": 2,
+     "text": "“Look at this lovely next! It is soft and cozy. And we can each have our own bed. “This is the best next for us.”"
+    },
+    {
+     "illustration": 3,
+     "text": "But it isn’t!"
+    },
+    {
+     "illustration": 4,
+     "text": "“Look at this beautiful next. It is so bright and colorful. This is the very best nest.”"
+    },
+    {
+     "illustration": 5,
+     "text": "But it isn’t!"
+    },
+    {
+     "illustration": 6,
+     "text": "“Look at this shiny nest. See how it sparkles. This is the best nest yet.”"
+    },
+    {
+     "illustration": 7,
+     "text": "But it isn’t!"
+    },
+    {
+     "illustration": 8,
+     "text": "“Look at this large next! It even has its own door. This is the best nest of all.”"
+    },
+    {
+     "illustration": 9,
+     "text": "But it isn’t!"
+    },
+    {
+     "illustration": 10,
+     "text": "“Look at this next. See how well it has been built. This is the best nest ever.”"
+    },
+    {
+     "illustration": 11,
+     "text": "“Yes, it is,” says Brown Bird."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "「이게 제일 좋은 둥지야」를 함께 따라 말해 봐요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "bird",
+     "blue",
+     "brown",
+     "home",
+     "door"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "new",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "all",
+      "at",
+      "be",
+      "bed",
+      "but",
+      "each",
+      "even",
+      "ever",
+      "find",
+      "for",
+      "have",
+      "he",
+      "home",
+      "if",
+      "large",
+      "look",
+      "need",
+      "new",
+      "not",
+      "now",
+      "of",
+      "oh",
+      "own",
+      "says",
+      "so",
+      "than",
+      "that",
+      "this",
+      "very",
+      "we",
+      "well",
+      "will",
+      "yet"
+     ],
+     "names": [
+      "Blue Bird",
+      "Brown Bird"
+     ],
+     "words": [
+      {
+       "page": 5,
+       "word": "beautiful",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "bright",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "door",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "great",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "lovely",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "shiny",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "soft",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "nest",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       8,
+       10
+      ],
+      "prompt_ko": "문이 있는 큰 둥지를 보여 주는 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       6
+      ],
+      "prompt_ko": "반짝이는 둥지를 보여 주는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       4,
+       8
+      ],
+      "prompt_ko": "포근하고 침대가 각자 있는 둥지 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a blue bird.",
+     "question_ko": "새는 어떤 색인가요?"
+    },
+    "home_mission_ko": "내가 좋아하는 집의 모습을 한 가지 그려 봐요."
+   }
+  },
+  {
+   "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+   "bundleId": "1e95f6a8-1f10-4779-af67-eb7b38496b40",
+   "revision": 1,
+   "title": "The Dream Pillow",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "When the stars are out and the moon swings in the sky, and the light in my room is low, things are different."
+    },
+    {
+     "illustration": 1,
+     "text": "The pirate puppet waves his sword. The mango tree bends its branches. Even my teddy becomes a different sort of bear."
+    },
+    {
+     "illustration": 2,
+     "text": "I keep very still in my cave of blankets or I call, “Maaamaaa! Daaaddyyy!” or I jump into their bed."
+    },
+    {
+     "illustration": 3,
+     "text": "I tell Mama about Pirate and Tree and Bear."
+    },
+    {
+     "illustration": 4,
+     "text": "“You had a really bad dream.” “What’s a dream?” “When we sleep we think about our day, but everything gets mixed up. It feels real, but it’s not real.”"
+    },
+    {
+     "illustration": 5,
+     "text": "“It is real!” “You know when we read a story together, it’s made up, but we laugh, or get scared or excited? A dream is the same.”"
+    },
+    {
+     "illustration": 6,
+     "text": "“You mean a dream is a story?” “Yes! But it happens at night. You put your head on the pillow, you fall asleep and then the story happens.” “So a dream is a story you find in your pillow?”"
+    },
+    {
+     "illustration": 7,
+     "text": "“Yes!” “Can I put the stories in my pillow?” “You can.” “How?”"
+    },
+    {
+     "illustration": 8,
+     "text": "“Let’s write down all your best stories, fold up the paper and tuck it inside the pillow.”"
+    },
+    {
+     "illustration": 9,
+     "text": ""
+    },
+    {
+     "illustration": 10,
+     "text": ""
+    },
+    {
+     "illustration": 11,
+     "text": "When the stars are out and the moon swings in the sky, and the light in my room is low, things are different."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "달, 방, 침대, 베개 장면을 밤 순서대로 늘어놓아 보게 해요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "dream",
+     "story",
+     "sleep",
+     "night",
+     "moon"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "tree",
+     "illustration": 1
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "all",
+      "asleep",
+      "at",
+      "bad",
+      "becomes",
+      "bed",
+      "bends",
+      "branches",
+      "but",
+      "call",
+      "day",
+      "down",
+      "even",
+      "everything",
+      "fall",
+      "feels",
+      "find",
+      "get",
+      "gets",
+      "happens",
+      "head",
+      "in",
+      "inside",
+      "into",
+      "jump",
+      "keep",
+      "know",
+      "laugh",
+      "let",
+      "light",
+      "low",
+      "mango",
+      "mean",
+      "moon",
+      "night",
+      "not",
+      "of",
+      "on",
+      "out",
+      "put",
+      "read",
+      "real",
+      "really",
+      "room",
+      "sky",
+      "so",
+      "stars",
+      "still",
+      "stories",
+      "swings",
+      "teddy",
+      "tell",
+      "then",
+      "things",
+      "think",
+      "together",
+      "tree",
+      "up",
+      "very",
+      "waves",
+      "we",
+      "what",
+      "when",
+      "write"
+     ],
+     "names": [
+      "Mama"
+     ],
+     "words": [
+      {
+       "page": 5,
+       "word": "dream",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "pillow",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "story",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "sleep",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "cave",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "blankets",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "fold",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "paper",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       2,
+       5
+      ],
+      "prompt_ko": "담요 동굴에 숨거나 부모님 침대로 뛰어드는 장면은 어디일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       6,
+       3,
+       8
+      ],
+      "prompt_ko": "꿈은 베개 속에서 찾는 이야기라고 말하는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I can write a story.",
+     "question_ko": "꿈과 이야기가 어떻게 닮았는지 아이와 말해 볼까요?"
+    },
+    "home_mission_ko": "오늘 밤 꾸고 싶은 꿈 이야기를 한 줄 말해 보기"
+   }
+  },
+  {
+   "bookId": "f9a848e5-64a9-4c32-b8ae-db06d29a4033",
+   "bundleId": "990fb932-557b-4f3b-a802-221f774606a2",
+   "revision": 1,
+   "title": "Best Friends",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Zindzi and Tim Tam were They did everything together."
+    },
+    {
+     "illustration": 1,
+     "text": "‘Do you want to play dress-up?’ asked Oswin. ‘No thank you,’ said Zindzi. ‘I’ll play dress-up with Tim Tam.’"
+    },
+    {
+     "illustration": 2,
+     "text": "‘Do you want to do a puzzle with me?’ asked Kaya. ‘No thank you,’ said Zindzi. ‘I like doing puzzles with Tim Tam.’"
+    },
+    {
+     "illustration": 3,
+     "text": "‘Do you want to join our scooter race?’ asked The Twins. ‘No thank you,’ said Zindzi. ‘I’ll race with Tim Tam.’"
+    },
+    {
+     "illustration": 4,
+     "text": "One day, Tim Tam didn’t come to school. ‘Tim Tam is sick,’ said Teacher. ‘Why don’t you play with your other friends, Zindzi?’"
+    },
+    {
+     "illustration": 5,
+     "text": "Oswin was making a Get Well Soon card for Tim Tam. ‘But… Tim Tam is my best friend,’ said Zindzi."
+    },
+    {
+     "illustration": 6,
+     "text": "‘You can help me,’ said Oswin. said Zindzi."
+    },
+    {
+     "illustration": 7,
+     "text": "When the card was done, Oswin and Zindzi played dress-up. The next day, they played hopscotch with Kaya. The day after that, the three of them rode scooters with The Twins."
+    },
+    {
+     "illustration": 8,
+     "text": "On Monday, Tim Tam came back to school. ‘Let’s go read a book with Oswin!’ said Zindzi."
+    },
+    {
+     "illustration": 9,
+     "text": "‘Is Oswin your best friend now?’ asked Tim Tam. ‘He’s my new friend,’ said Zindzi. ‘He’s your friend too! Look, we made you a card.’"
+    },
+    {
+     "illustration": 10,
+     "text": "‘Should we all play together?’"
+    },
+    {
+     "illustration": 11,
+     "text": "‘Okay,’ said Tim Tam."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "지느지가 거절할 때 한 말 \"No thank you\"를 따라 말해 보세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "best",
+     "friend",
+     "play",
+     "card",
+     "school"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "together",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "after",
+      "all",
+      "back",
+      "book",
+      "but",
+      "come",
+      "day",
+      "do",
+      "dress",
+      "for",
+      "friends",
+      "get",
+      "go",
+      "he",
+      "help",
+      "join",
+      "let",
+      "like",
+      "look",
+      "monday",
+      "new",
+      "now",
+      "of",
+      "okay",
+      "on",
+      "other",
+      "play",
+      "puzzles",
+      "read",
+      "school",
+      "should",
+      "soon",
+      "thank",
+      "that",
+      "they",
+      "to",
+      "too",
+      "up",
+      "want",
+      "we",
+      "well",
+      "when",
+      "why",
+      "with"
+     ],
+     "names": [
+      "Zindzi",
+      "Tim Tam",
+      "Oswin",
+      "Kaya"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "everything",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "together",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "card",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "friend",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "puzzle",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "race",
+       "layer": "story",
+       "book_count": 1
+      },
+      {
+       "page": 5,
+       "word": "sick",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "teacher",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       5,
+       2
+      ],
+      "prompt_ko": "오스윈이 친구에게 줄 카드를 만드는 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       8,
+       4
+      ],
+      "prompt_ko": "팀탐이 학교에 오지 않은 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       11
+      ],
+      "prompt_ko": "지느지가 퍼즐 같이 하자는 말을 거절하는 장면은 어느 쪽일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like to play together.",
+     "question_ko": "친구와 무엇을 하고 싶나요?"
+    },
+    "home_mission_ko": "친구와 함께 한 놀이를 하나 이야기해 보기"
+   }
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "bundleId": "ec5f6d7c-80ce-4614-8ba1-ad63afd33f3b",
+   "revision": 1,
+   "title": "Under My Bed",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Under My Bed Written by Anupa Lal Illustrated by: Suvidha Mistry"
+    },
+    {
+     "illustration": 1,
+     "text": "I wake up at night feeling thirsty. I want to get some water. I start looking for my slippers under the bed."
+    },
+    {
+     "illustration": 2,
+     "text": "Oh my God! There is a tiger under my bed."
+    },
+    {
+     "illustration": 3,
+     "text": "Now what should I do?"
+    },
+    {
+     "illustration": 4,
+     "text": "Should I call Ma? What if the tiger roars?"
+    },
+    {
+     "illustration": 5,
+     "text": "Should I just go back to sleep? But I am not sleepy any more."
+    },
+    {
+     "illustration": 6,
+     "text": "Then someone turns on the light. Ma is standing at the door."
+    },
+    {
+     "illustration": 7,
+     "text": "\"What happened darling? Did you call me?\" asks Ma."
+    },
+    {
+     "illustration": 8,
+     "text": "I point towards the tiger. Ma bends and pulls the tiger out from under the bed!"
+    },
+    {
+     "illustration": 9,
+     "text": "Hey, this is no tiger. This is my thick yellow and black sweater. Its buttons shine like a tiger's eyes."
+    },
+    {
+     "illustration": 10,
+     "text": "I got scared for nothing! Ma gets me some water."
+    },
+    {
+     "illustration": 11,
+     "text": "Now I will sleep. And dream about real tigers in a jungle!"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "침대 밑에 숨은 것이 무엇인지 그림에서 찾아보세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "bed",
+     "night",
+     "light",
+     "water",
+     "sleep",
+     "door"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "bed",
+     "illustration": 2
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "any",
+      "asks",
+      "at",
+      "back",
+      "bends",
+      "but",
+      "buttons",
+      "by",
+      "call",
+      "darling",
+      "do",
+      "door",
+      "eyes",
+      "for",
+      "from",
+      "get",
+      "gets",
+      "go",
+      "hey",
+      "if",
+      "in",
+      "jungle",
+      "just",
+      "like",
+      "not",
+      "nothing",
+      "now",
+      "oh",
+      "on",
+      "out",
+      "point",
+      "pulls",
+      "real",
+      "roars",
+      "shine",
+      "should",
+      "sleepy",
+      "some",
+      "someone",
+      "start",
+      "sweater",
+      "then",
+      "there",
+      "thick",
+      "thirsty",
+      "this",
+      "to",
+      "towards",
+      "turns",
+      "up",
+      "wake",
+      "want",
+      "what",
+      "will"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "bed",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "night",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "under",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "light",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "sleep",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "water",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 12,
+       "word": "tigers",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 12,
+       "word": "dream",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       2,
+       3
+      ],
+      "prompt_ko": "침대 밑에서 호랑이를 발견한 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       6,
+       8
+      ],
+      "prompt_ko": "엄마가 문가에서 불을 켠 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       9
+      ],
+      "prompt_ko": "호랑이가 사실은 스웨터였던 장면은 어느 그림일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like the light.",
+     "question_ko": "무서운 밤에는 무엇을 켜면 좋을까요?"
+    },
+    "home_mission_ko": "잠들기 전 무서웠던 그림자 이야기를 아이와 나눠 보세요."
+   }
+  }
+ ]
+}

@@ -1,0 +1,1765 @@
+{
+ "items": [
+  {
+   "bookId": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+   "bundleId": "f89e0669-e0ad-4e31-a8b3-1c930d4a3c06",
+   "revision": 1,
+   "title": "Palm tree",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "why"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Let me tell you about the palm tree."
+    },
+    {
+     "illustration": 1,
+     "text": "This tree lives when everything else is dry."
+    },
+    {
+     "illustration": 2,
+     "text": "The shade from a palm tree is always cool."
+    },
+    {
+     "illustration": 3,
+     "text": "We eat fruit from the palm tree."
+    },
+    {
+     "illustration": 4,
+     "text": "We use palm leaves to thatch our houses."
+    },
+    {
+     "illustration": 5,
+     "text": "We make brooms and mats from palm leaves."
+    },
+    {
+     "illustration": 6,
+     "text": "We use palm tree seeds for fuel."
+    },
+    {
+     "illustration": 7,
+     "text": "Do you see why the palm tree is important?"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "야자나무에서 얻는 것들을 그림에서 하나씩 찾아 짚어 보게 해 주세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "tree",
+     "eat",
+     "make",
+     "use",
+     "live"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "tree",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "always",
+      "do",
+      "eat",
+      "else",
+      "everything",
+      "for",
+      "from",
+      "let",
+      "lives",
+      "make",
+      "tell",
+      "this",
+      "to",
+      "tree",
+      "use",
+      "we",
+      "when",
+      "why"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 3,
+       "word": "shade",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "fruit",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "leaves",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "seeds",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "dry",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "cool",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "important",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "houses",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       5
+      ],
+      "prompt_ko": "야자나무 열매를 먹는 장면은 어디일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       6,
+       4,
+       2
+      ],
+      "prompt_ko": "야자나무 잎으로 집 지붕을 이는 장면은 어디일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "We eat from the tree.",
+     "question_ko": "야자나무에서 무엇을 먹나요?"
+    },
+    "home_mission_ko": "집에 있는 나무로 만든 물건을 찾아 이름을 말해 보세요."
+   }
+  },
+  {
+   "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "bundleId": "63623a23-5a4c-4160-9062-8945c48d9e71",
+   "revision": 1,
+   "title": "Whose Voice is This?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Cheep Cheep Cheep Whose voice is this?"
+    },
+    {
+     "illustration": 1,
+     "text": "This is the chicken’s voice."
+    },
+    {
+     "illustration": 2,
+     "text": "Quack Quack Quack Whose voice is this?"
+    },
+    {
+     "illustration": 3,
+     "text": "This is the duck’s voice."
+    },
+    {
+     "illustration": 4,
+     "text": "Moo Moo Moo Whose voice is this?"
+    },
+    {
+     "illustration": 5,
+     "text": "This is the cow’s voice."
+    },
+    {
+     "illustration": 6,
+     "text": "Neigh Neigh Neigh Whose voice is this?"
+    },
+    {
+     "illustration": 7,
+     "text": "This is the horse’s voice."
+    },
+    {
+     "illustration": 8,
+     "text": "Chuk Chuk Chuk Whose voice is this?"
+    },
+    {
+     "illustration": 9,
+     "text": "This is gecko’s voice."
+    },
+    {
+     "illustration": 10,
+     "text": "How about the sheep’s voice? Baa Baa Baa"
+    },
+    {
+     "illustration": 11,
+     "text": "Their voice is beautiful."
+    },
+    {
+     "illustration": 12,
+     "text": ""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "동물 울음소리를 따라 해요: moo, quack, baa"
+    },
+    "guide": {
+     "loop": {
+      "kind": "sort_pattern",
+      "check": {
+       "answer": "four",
+       "method": "drag_group"
+      },
+      "reason": "11쪽 한 마당에 책에 나온 동물 여섯이 함께 노래하고 있어 다리 둘인 새와 네 발 동물로 나눠 모으는 확인이 된다 — 섬 2 모으기(종류).",
+      "options": [
+       "same",
+       "different"
+      ],
+      "signals": [
+       "p11 「Their voice is beautiful.」",
+       "새 1(오리) · 네 발 동물 3(말·소·도마뱀붙이) — 흰 동물·갈색 뿔 동물은 그림만으로 이름이 갈려 뺌"
+      ],
+      "question_en": "Are the animals the same?",
+      "evidence_page": 11,
+      "estimate_scored": false
+     },
+     "grade": "B",
+     "voice": {
+      "link": "guide/5ca10461-9486-4fc5-8c0d-209a5a0dbea4-link",
+      "open": "guide/5ca10461-9486-4fc5-8c0d-209a5a0dbea4-open",
+      "point": "guide/5ca10461-9486-4fc5-8c0d-209a5a0dbea4-point"
+     },
+     "island": 2,
+     "editors": [
+      "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8"
+     ],
+     "learnKo": "노래하는 동물들을 새와 네 발 동물로 나눠 모아 봐요",
+     "moments": {
+      "link": {
+       "en": "Where is a bird?",
+       "pipKo": "동물을 찾으면 다리가 몇 개인지 알려 줘!",
+       "answer": {
+        "kind": "did_it"
+       },
+       "replies": [
+        "우와, 그런 동물도 있구나!",
+        "하나 더 찾아볼까?",
+        "동물 탐정이네!"
+       ],
+       "parentKo": "그림책에서, 또는 어른과 함께 밖에서 동물을 찾아 새와 네 발 동물로 나눠 보자.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "사진이나 그림 속 동물이어도 충분해요."
+      },
+      "open": {
+       "en": "Are the animals the same?",
+       "pipKo": "동물들이 다 같아 보여? 너는 어떻게 생각해?",
+       "replies": [
+        "재밌는 생각이다!",
+        "같이 모아 보자.",
+        "잘 골랐어."
+       ],
+       "parentKo": "노래하는 동물들이 다 같을까, 다를까? 먼저 골라 봐.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요."
+      },
+      "point": {
+       "en": "The duck and the horse are different animals.",
+       "pipKo": "다리가 넷인 친구들을 모아 줘!",
+       "replies": [
+        "모아 보니 알겠지?",
+        "작은 새도 찾았네!",
+        "눈이 좋다!"
+       ],
+       "parentKo": "11쪽을 봐. 다리가 넷인 동물만 골라 한쪽으로 모아 보자. 오리는 다리가 둘이야.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "오른쪽 아래 작은 보라색 도마뱀붙이도 다리가 넷이에요."
+      }
+     },
+     "reviews": [
+      {
+       "at": "2026-12-16T12:00:00.000Z",
+       "note": "The English lines are natural, correct, very simple, and fit the pictured animals and sorting activity.",
+       "role": "english",
+       "actor": "ai:codex:english",
+       "ai_model": "codex-cli 0.169.0 / gpt-6-luna",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-16T12:00:00.000Z",
+       "note": "The Korean guidance, question answers, repeat task, talk card, and home mission match the book text and evidence image.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "ai_model": "codex-cli 0.169.0 / gpt-6-luna",
+       "decision": "approved",
+       "revision": 1,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-16T12:00:00.000Z",
+       "note": "울음소리 흉내·그림 속 동물 나누기. 밖 활동에 「어른과 함께」를 넣었다. 위험 요소 없음.",
+       "role": "tone_safety",
+       "actor": "ai:claude-opus-5-5:tone_safety",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      },
+      {
+       "at": "2026-12-16T12:20:46.972Z",
+       "note": "Re-review after 「어른과 함께」 added: The outdoor activity clearly calls for adult company, the animal groupings are consistent, and the English is correct and simple. (guide_content_sha256=5af45539d47306a8849f38d1df7da3ff257219da42991e7bfad204dd113622ef)",
+       "role": "tone_safety",
+       "actor": "ai:codex:tone_safety_rereview",
+       "ai_model": "codex-cli 0.169.0 / gpt-6-luna",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      }
+     ],
+     "version": 1,
+     "hasFacts": false,
+     "linkKind": "find",
+     "producer": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+     "abilities": [
+      "observe",
+      "classify"
+     ],
+     "page_notes": {
+      "page": 11,
+      "items": [
+       {
+        "x": 26,
+        "y": 62,
+        "group": "four",
+        "label": "horse"
+       },
+       {
+        "x": 63,
+        "y": 58,
+        "group": "four",
+        "label": "cow"
+       },
+       {
+        "x": 87,
+        "y": 82,
+        "group": "four",
+        "label": "gecko"
+       },
+       {
+        "x": 43,
+        "y": 87,
+        "group": "bird",
+        "label": "duck"
+       }
+      ],
+      "confirmed_at": "2026-12-16T12:00:00.000Z",
+      "confirmed_by": "ai:claude-opus-5-5:notes",
+      "confirmations": [
+       {
+        "at": "2026-12-16T12:00:00.000Z",
+        "kind": "ai_review",
+        "note": "All four points land on the named animals, and the bird/four-legged groups fit the picture and book naming. The groups are visually sortable.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169.0 / gpt-6-luna",
+        "notes_sha": "74148a93246439f86756c708d27edfe7c738f3a0782d69ca59b6d1a593746907"
+       }
+      ],
+      "confirmed_sha": "74148a93246439f86756c708d27edfe7c738f3a0782d69ca59b6d1a593746907",
+      "confirmed_kind": "ai_review",
+      "confirmed_model": "claude-opus-5-5"
+     }
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "duck",
+     "cow",
+     "horse"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "horse",
+     "illustration": 11
+    },
+    "release": "dev",
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       2,
+       6
+      ],
+      "prompt_ko": "음매 하고 우는 소 그림은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       5,
+       3,
+       9
+      ],
+      "prompt_ko": "꽥꽥 우는 오리 그림은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       9,
+       1,
+       7
+      ],
+      "prompt_ko": "착착 우는 도마뱀붙이 그림은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It is a cow.",
+     "question_ko": "음매 하고 우는 동물은 누구야?"
+    },
+    "home_mission_ko": "집에서 동물 울음소리를 내고 어떤 동물인지 영어로 맞혀 봐요"
+   }
+  },
+  {
+   "bookId": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+   "bundleId": "637315ce-081a-4a10-8295-31f3d538646a",
+   "revision": 1,
+   "title": "Everyone is Different",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Man"
+    },
+    {
+     "illustration": 1,
+     "text": "Woman"
+    },
+    {
+     "illustration": 2,
+     "text": "Slow"
+    },
+    {
+     "illustration": 3,
+     "text": "Fast"
+    },
+    {
+     "illustration": 4,
+     "text": "Tall"
+    },
+    {
+     "illustration": 5,
+     "text": "Short"
+    },
+    {
+     "illustration": 6,
+     "text": "Thin"
+    },
+    {
+     "illustration": 7,
+     "text": "Fat"
+    },
+    {
+     "illustration": 8,
+     "text": "Young"
+    },
+    {
+     "illustration": 9,
+     "text": "Old"
+    },
+    {
+     "illustration": 10,
+     "text": ""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "짝을 이루는 반대말 낱말을 따라 말해 봅니다."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "man",
+     "woman",
+     "old",
+     "young",
+     "short"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "man",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "man",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "woman",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "young",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "old",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "fast",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "slow",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "thin",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "fat",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       8,
+       9
+      ],
+      "prompt_ko": "나이 든 사람이 나오는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       5
+      ],
+      "prompt_ko": "키가 작은 모습이 나오는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       1
+      ],
+      "prompt_ko": "여자가 나오는 장면은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a man.",
+     "question_ko": "그림 속 사람은 누구인가요?"
+    },
+    "home_mission_ko": "가족의 모습을 보며 반대되는 낱말을 말해 보세요."
+   }
+  },
+  {
+   "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "bundleId": "97b93b5f-2d08-4769-81da-0dbafcb0f1af",
+   "revision": 1,
+   "title": "Trees",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Look at the tree. Point to these parts of the tree. trunk roots bark branch twigs leaves fruit"
+    },
+    {
+     "illustration": 1,
+     "text": "We need trees. We use the trunk of a tree."
+    },
+    {
+     "illustration": 2,
+     "text": "We use the leaves of a tree."
+    },
+    {
+     "illustration": 3,
+     "text": "We use the bark from a tree."
+    },
+    {
+     "illustration": 4,
+     "text": "We eat the fruit from a tree."
+    },
+    {
+     "illustration": 5,
+     "text": "Trees give us homes."
+    },
+    {
+     "illustration": 6,
+     "text": "Trees give us food."
+    },
+    {
+     "illustration": 7,
+     "text": "We make medicine from trees."
+    },
+    {
+     "illustration": 8,
+     "text": "We make paper from trees."
+    },
+    {
+     "illustration": 9,
+     "text": "We need trees for shade and play."
+    },
+    {
+     "illustration": 10,
+     "text": "We need trees to keep our planet healthy."
+    },
+    {
+     "illustration": 11,
+     "text": "Comprehension Questions 1. Can you name the different parts of a tree? 2. What can we make using the trunk of a tree? 3. What can we make using the leaves of a tree? 4. What can we make using the bark from a tree? 5. What part of a tree can we eat? 6. What other things can we make using a tree? 7. Why is the family sitting under the tree? 8. What are the children doing in the tree? 9. Why do we need trees? 10. Do you have a favorite tree near your home? Activity Draw your favorite tree."
+    },
+    {
+     "illustration": 12,
+     "text": "Bilum Books publishes quality educational resources for schools in Papua New Guinea. Our publishing priority is literacy. Our commitment is to help raise the standards by producing quality books at reasonable prices and in line with the PNG Department of Education Syllabus. Bilum Books runs teacher-training workshops to assist the professional development of Elementary teachers, in particular. Visit our website: www.bilumbooks.com or Facebook."
+    },
+    {
+     "illustration": 13,
+     "text": "This product is made possible through the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in collaboration with the Global Book Alliance. It was prepared by The Asia Foundation and does not necessarily reflect the views of the ACR GCD Founding Partners or the Global Book Alliance. Any adaptation or translation of this work should not be considered an official ACR GCD translation, and ACR GCD shall not be liable for any content or errors in this translation."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림 속에서 나무가 주는 것을 하나씩 찾아보게 해 주세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "tree",
+     "food",
+     "paper",
+     "eat",
+     "home",
+     "make"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "food",
+     "illustration": 6
+    },
+    "premeet": {
+     "met": [
+      "activity",
+      "all",
+      "an",
+      "any",
+      "at",
+      "bark",
+      "be",
+      "book",
+      "books",
+      "branch",
+      "by",
+      "challenge",
+      "do",
+      "does",
+      "draw",
+      "education",
+      "family",
+      "for",
+      "from",
+      "fruit",
+      "give",
+      "grand",
+      "have",
+      "healthy",
+      "help",
+      "homes",
+      "in",
+      "keep",
+      "leaves",
+      "line",
+      "look",
+      "medicine",
+      "name",
+      "near",
+      "new",
+      "not",
+      "of",
+      "other",
+      "part",
+      "parts",
+      "planet",
+      "play",
+      "point",
+      "possible",
+      "prices",
+      "questions",
+      "raise",
+      "runs",
+      "schools",
+      "shade",
+      "shall",
+      "should",
+      "states",
+      "support",
+      "teacher",
+      "teachers",
+      "things",
+      "this",
+      "through",
+      "to",
+      "trees",
+      "under",
+      "use",
+      "visit",
+      "we",
+      "what",
+      "why",
+      "with",
+      "work",
+      "world"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "tree",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "food",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "paper",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "eat",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "home",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "make",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "need",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "trunk",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       8,
+       6,
+       4
+      ],
+      "prompt_ko": "나무로 종이를 만드는 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       7
+      ],
+      "prompt_ko": "나무에서 열매를 먹는 장면은 어디일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       9,
+       2,
+       3
+      ],
+      "prompt_ko": "그늘과 놀이를 위해 나무가 필요한 장면은 어디일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "We need a tree.",
+     "question_ko": "나무는 우리에게 무엇을 줄까요?"
+    },
+    "home_mission_ko": "집 주변 나무를 보고 나무가 주는 것을 하나 말해 보세요."
+   }
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "bundleId": "7df3c6ce-fdfe-40cc-ad79-36faf8ccac36",
+   "revision": 1,
+   "title": "Coding Is Everywhere",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "compare_explain"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": ""
+    },
+    {
+     "illustration": 1,
+     "text": "Coding Is Everywhere Author: Maggie Johnson Illustrator: Ma'ayan Rosenzweig"
+    },
+    {
+     "illustration": 2,
+     "text": "Everyone is talking about coding!"
+    },
+    {
+     "illustration": 3,
+     "text": "So, what is it?"
+    },
+    {
+     "illustration": 4,
+     "text": "Coding is like a super secret language..."
+    },
+    {
+     "illustration": 5,
+     "text": "... but you don't have to be a superhero or a secret agent to use it."
+    },
+    {
+     "illustration": 6,
+     "text": "Anyone can code!"
+    },
+    {
+     "illustration": 7,
+     "text": "Everyone can code!"
+    },
+    {
+     "illustration": 8,
+     "text": "Code is written on a computer."
+    },
+    {
+     "illustration": 9,
+     "text": "It helps make amazing things all around us."
+    },
+    {
+     "illustration": 10,
+     "text": "Coding is used to create many of your favorite movies and video games."
+    },
+    {
+     "illustration": 11,
+     "text": "It helps design buildings, bridges, and amusement park rides."
+    },
+    {
+     "illustration": 12,
+     "text": "Coding is even used to make flying robots, self-driving cars, and machines that help doctors save lives!"
+    },
+    {
+     "illustration": 13,
+     "text": "Want to know the real secret about coding?"
+    },
+    {
+     "illustration": 14,
+     "text": "It isn’t a secret at all!"
+    },
+    {
+     "illustration": 15,
+     "text": "All you need to start coding is a computer and your curiosity!"
+    },
+    {
+     "illustration": 16,
+     "text": "What will you code?"
+    },
+    {
+     "illustration": 17,
+     "text": "Get started coding: www.hourofcode.com"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "코딩으로 만든 물건이 어디에 있는지 그림에서 찾아 보세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "computer",
+     "game",
+     "car",
+     "doctor",
+     "movie",
+     "machine"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "computer",
+     "illustration": 8
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "all",
+      "anyone",
+      "around",
+      "at",
+      "be",
+      "but",
+      "cars",
+      "even",
+      "everyone",
+      "everywhere",
+      "get",
+      "have",
+      "help",
+      "helps",
+      "know",
+      "like",
+      "lives",
+      "machines",
+      "make",
+      "movies",
+      "need",
+      "of",
+      "on",
+      "park",
+      "real",
+      "rides",
+      "save",
+      "secret",
+      "so",
+      "start",
+      "that",
+      "things",
+      "to",
+      "use",
+      "want",
+      "what",
+      "will"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 12,
+       "word": "bridges",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 12,
+       "word": "buildings",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "create",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 12,
+       "word": "design",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 13,
+       "word": "doctors",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "games",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "language",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 13,
+       "word": "robots",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       8,
+       12
+      ],
+      "prompt_ko": "코딩을 비밀 언어에 비유하는 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       8,
+       4,
+       16
+      ],
+      "prompt_ko": "코드를 컴퓨터에 쓴다고 나오는 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       10,
+       12,
+       14
+      ],
+      "prompt_ko": "영화와 비디오 게임을 만드는 데 쓰인다고 나오는 장면은 어느 쪽일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It is a computer.",
+     "question_ko": "코딩할 때 꼭 필요한 기계는 무엇일까요?"
+    },
+    "home_mission_ko": "집에서 컴퓨터로 만든 것을 하나 찾아 말해 보세요."
+   }
+  },
+  {
+   "bookId": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+   "bundleId": "4a061fdd-a661-4df8-9ddd-281eac8ac584",
+   "revision": 1,
+   "title": "Everyone Eats",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "This is Cow."
+    },
+    {
+     "illustration": 1,
+     "text": "Cow eats grass."
+    },
+    {
+     "illustration": 2,
+     "text": "This is Chicken."
+    },
+    {
+     "illustration": 3,
+     "text": "Chicken eats corn."
+    },
+    {
+     "illustration": 4,
+     "text": "This is Horse."
+    },
+    {
+     "illustration": 5,
+     "text": "Horse eats banana trees."
+    },
+    {
+     "illustration": 6,
+     "text": "This is Elephant."
+    },
+    {
+     "illustration": 7,
+     "text": "Elephant eats sugarcane."
+    },
+    {
+     "illustration": 8,
+     "text": "This is Lion."
+    },
+    {
+     "illustration": 9,
+     "text": "Lion eats raw meat."
+    },
+    {
+     "illustration": 10,
+     "text": "They all live by eating food."
+    },
+    {
+     "illustration": 11,
+     "text": "But Lion’s food is different. Lion eats meat while the other animals eat plants."
+    },
+    {
+     "illustration": 12,
+     "text": ""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "그림 속 동물을 가리키며 cow, horse, lion 을 따라 말해요"
+    },
+    "guide": {
+     "loop": {
+      "kind": "sort_pattern",
+      "check": {
+       "answer": "plants",
+       "method": "drag_group"
+      },
+      "reason": "11쪽 한 장면에 고기를 문 사자와 풀·옥수수·사탕수수를 먹는 동물 넷이 함께 있어 먹이로 나눠 모으는 확인이 된다 — 섬 2 모으기(종류).",
+      "options": [
+       "same",
+       "different"
+      ],
+      "signals": [
+       "p11 「Lion eats meat while the other animals eat plants.」",
+       "고기 먹는 사자 1 · 풀 먹는 동물 4(소·닭·코끼리·말)"
+      ],
+      "question_en": "Are the animals the same?",
+      "evidence_page": 11,
+      "estimate_scored": false
+     },
+     "grade": "B",
+     "voice": {
+      "link": "guide/8709cf4e-468e-4798-84bc-07c4f1a6661e-link",
+      "open": "guide/8709cf4e-468e-4798-84bc-07c4f1a6661e-open",
+      "point": "guide/8709cf4e-468e-4798-84bc-07c4f1a6661e-point"
+     },
+     "island": 2,
+     "editors": [
+      "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8"
+     ],
+     "learnKo": "고기를 먹는 동물과 풀을 먹는 동물로 나눠 모아 봐요",
+     "moments": {
+      "link": {
+       "en": "Which animal eats meat?",
+       "pipKo": "고기 먹는 동물을 찾으면 알려 줘!",
+       "answer": {
+        "kind": "did_it"
+       },
+       "replies": [
+        "우와, 그런 동물도 있구나!",
+        "하나 더 찾아볼까?",
+        "동물 탐정이네!"
+       ],
+       "parentKo": "집에 있는 동물 그림책이나 냉장고 속 음식을 보고, 고기와 채소로 나눠 보자.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "그림이나 사진이어도 충분해요."
+      },
+      "open": {
+       "en": "Are the animals the same?",
+       "pipKo": "모두 같은 걸 먹을까? 너는 어떻게 생각해?",
+       "replies": [
+        "재밌는 생각이다!",
+        "같이 모아 보자.",
+        "잘 골랐어."
+       ],
+       "parentKo": "동물들이 먹는 게 다 같을까, 다를까? 먼저 골라 봐.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요."
+      },
+      "point": {
+       "en": "Four animals eat plants. The lion is different.",
+       "pipKo": "풀 먹는 친구들을 모아 줘!",
+       "replies": [
+        "모아 보니 알겠지?",
+        "숨은 닭도 찾았네!",
+        "눈이 좋다!"
+       ],
+       "parentKo": "11쪽을 봐. 풀을 먹는 동물만 골라 한쪽으로 모아 보자. 사자는 고기를 먹어.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "뒤쪽 소 옆에 작은 닭도 숨어 있어요."
+      }
+     },
+     "reviews": [
+      {
+       "at": "2026-12-16T12:00:00.000Z",
+       "note": "All English lines are simple and grammatical, and fit the food-based grouping.",
+       "role": "english",
+       "actor": "ai:codex:english",
+       "ai_model": "codex-cli 0.169.0 / gpt-6-luna",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-16T12:00:00.000Z",
+       "note": "Korean guidance, indexed answers, home activity, and cow answer align with the book and evidence page.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "ai_model": "codex-cli 0.169.0 / gpt-6-luna",
+       "decision": "approved",
+       "revision": 1,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-16T12:00:00.000Z",
+       "note": "음식 나누기는 말로만(냉장고 보기 포함, 조리·칼 없음). 사자가 고기를 먹는 장면은 사실 서술 수준.",
+       "role": "tone_safety",
+       "actor": "ai:claude-opus-5-5:tone_safety",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      }
+     ],
+     "version": 1,
+     "hasFacts": false,
+     "linkKind": "find",
+     "producer": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+     "abilities": [
+      "observe",
+      "classify"
+     ],
+     "page_notes": {
+      "page": 11,
+      "items": [
+       {
+        "x": 33,
+        "y": 55,
+        "group": "meat",
+        "label": "lion"
+       },
+       {
+        "x": 59,
+        "y": 51,
+        "group": "plants",
+        "label": "cow"
+       },
+       {
+        "x": 57,
+        "y": 59,
+        "group": "plants",
+        "label": "chicken"
+       },
+       {
+        "x": 85,
+        "y": 48,
+        "group": "plants",
+        "label": "elephant"
+       },
+       {
+        "x": 86,
+        "y": 59,
+        "group": "plants",
+        "label": "horse"
+       }
+      ],
+      "confirmed_at": "2026-12-16T12:00:00.000Z",
+      "confirmed_by": "ai:claude-opus-5-5:notes",
+      "confirmations": [
+       {
+        "at": "2026-12-16T12:00:00.000Z",
+        "kind": "ai_review",
+        "note": "All five points land on the pictured animals; the meat/plant groups match the book's stated food categories.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169.0 / gpt-6-luna",
+        "notes_sha": "c9581dfd5f9a1e17a9e6f47c4be1deefc2a2be6f15cd67187dcd7ab9acfe49bd"
+       }
+      ],
+      "confirmed_sha": "c9581dfd5f9a1e17a9e6f47c4be1deefc2a2be6f15cd67187dcd7ab9acfe49bd",
+      "confirmed_kind": "ai_review",
+      "confirmed_model": "claude-opus-5-5"
+     }
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "eats",
+     "meat",
+     "plants"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "cow",
+     "illustration": 11
+    },
+    "release": "dev",
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       3,
+       5
+      ],
+      "prompt_ko": "소가 풀을 먹는 그림은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       9,
+       7,
+       5
+      ],
+      "prompt_ko": "코끼리가 사탕수수를 먹는 그림은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       9,
+       1,
+       3
+      ],
+      "prompt_ko": "사자가 고기를 먹는 그림은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "A cow.",
+     "question_ko": "풀을 먹는 동물 하나를 말해 볼까?"
+    },
+    "home_mission_ko": "오늘 먹은 음식을 채소와 고기로 나눠 말해 봐요"
+   }
+  },
+  {
+   "bookId": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+   "bundleId": "b6cfb404-6387-4c3b-8975-6f6561cdc554",
+   "revision": 1,
+   "title": "Soccer skills",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Once upon a time, there lived a boy called Joseph. Joseph liked football. He could kick the ball using either of his feet."
+    },
+    {
+     "illustration": 1,
+     "text": "Joseph plays the ball using his head."
+    },
+    {
+     "illustration": 2,
+     "text": "Joseph controls the ball using his chest."
+    },
+    {
+     "illustration": 3,
+     "text": "Joseph dribbles the ball using the outside of his foot."
+    },
+    {
+     "illustration": 4,
+     "text": "Joseph controls the ball using his thigh."
+    },
+    {
+     "illustration": 5,
+     "text": "He dribbles the ball using the inside of his foot."
+    },
+    {
+     "illustration": 6,
+     "text": "He traps the ball using his instep."
+    },
+    {
+     "illustration": 7,
+     "text": "Joseph volleys the ball using his instep."
+    },
+    {
+     "illustration": 8,
+     "text": "The keeper stops the ball using his hands."
+    },
+    {
+     "illustration": 9,
+     "text": "Joseph does not score!"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "각 장면의 몸 부분을 따라 말하며 가리켜 보게 해 주세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "head",
+     "foot",
+     "hand",
+     "inside",
+     "outside"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "head",
+     "illustration": 1
+    },
+    "premeet": {
+     "met": [
+      "boy",
+      "controls",
+      "could",
+      "does",
+      "either",
+      "he",
+      "kick",
+      "not",
+      "of",
+      "once",
+      "plays",
+      "score",
+      "stops",
+      "there",
+      "time",
+      "traps",
+      "upon"
+     ],
+     "names": [
+      "Joseph"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "ball",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "head",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "foot",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "hands",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "chest",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "keeper",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "inside",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "outside",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       4,
+       8
+      ],
+      "prompt_ko": "머리로 공을 다루는 장면은 어디일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       8
+      ],
+      "prompt_ko": "골키퍼가 손으로 공을 막는 장면은 어디일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like to play.",
+     "question_ko": "어떤 몸 부분으로 공을 다룰 수 있을까요?"
+    },
+    "home_mission_ko": "공을 보면 몸의 어느 부분으로 다룰지 말해 보기"
+   }
+  },
+  {
+   "bookId": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+   "bundleId": "8b75c212-3b8e-47d8-bf19-83246284d3fb",
+   "revision": 1,
+   "title": "Fire",
+   "slate": {
+    "at": "2026-12-17T00:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-rebalance",
+    "stem_loop": "why"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Look, fire!"
+    },
+    {
+     "illustration": 1,
+     "text": "Fire burns."
+    },
+    {
+     "illustration": 2,
+     "text": "Fire cooks."
+    },
+    {
+     "illustration": 3,
+     "text": "Fire gives warmth."
+    },
+    {
+     "illustration": 4,
+     "text": "Fire gives light."
+    },
+    {
+     "illustration": 5,
+     "text": "Look, fire!"
+    },
+    {
+     "illustration": 6,
+     "text": "Fire is wonderful."
+    },
+    {
+     "illustration": 7,
+     "text": "And it is powerful."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "불이 하는 일을 그림에서 찾아 보세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "look",
+     "cook",
+     "give",
+     "light"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "look",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": [
+      {
+       "page": 2,
+       "word": "burns",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "cooks",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "fire",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "gives",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "light",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "look",
+       "layer": "story",
+       "book_count": 1
+      },
+      {
+       "page": 8,
+       "word": "powerful",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "wonderful",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       1,
+       3
+      ],
+      "prompt_ko": "불이 요리를 하는 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       3,
+       6
+      ],
+      "prompt_ko": "불이 빛을 주는 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       1,
+       7
+      ],
+      "prompt_ko": "불이 따뜻함을 주는 장면은 어느 쪽일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It can give light.",
+     "question_ko": "불은 우리에게 무엇을 줄까요?"
+    },
+    "home_mission_ko": "집에서 불빛이 나오는 물건을 찾아 보세요."
+   }
+  }
+ ]
+}

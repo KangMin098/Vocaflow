@@ -1,0 +1,25 @@
+[
+ {"bookId":"2c9b5aff-c44b-4dfb-8758-8f9992ceec3d","bundleId":"9322a773-d3fe-4606-95c6-295352de3542","revision":1,"verdict":"pass","defects":[]},
+ {"bookId":"490fd9f3-d18c-4234-a7bb-988fbfa50bec","bundleId":"d2e58785-7036-40b8-8378-9bd2fb203ed2","revision":1,"verdict":"minor","defects":[
+  {"field":"talk_card","type":"other","severity":"minor","detail":"질문은 '여우가 판 수박은 어떤 수박?'인데 answer_en 'I can see a big animal.'은 수박이 아니라 동물을 말해 질문과 맞지 않음(삽화 0쪽 big, fresh watermelons)."},
+  {"field":"words","type":"words_fit","severity":"minor","detail":"핵심 낱말 watermelon·fox 대신 big·game 같은 일반어가 익힐 낱말에 들어 있음(미리 만날 낱말에는 있음)."}
+ ]},
+ {"bookId":"cfb98590-fca4-455b-9b44-6835ac25c706","bundleId":"7aa1549c-d860-4ae8-b9e3-991f8bdfc204","revision":1,"verdict":"pass","defects":[]},
+ {"bookId":"fbb32fc8-6c70-44a6-937b-1d249740b39e","bundleId":"0dd15a6d-2cc1-451a-995f-880198c38cd7","revision":2,"verdict":"minor","defects":[
+  {"field":"book","type":"other","severity":"minor","detail":"guide의 '6쪽 왼쪽 면'·p6 인용은 삽화 번호(0부터) 기준이라, 1부터 세는 쪽(page_words 7쪽 'long cat')·premeet 쪽 번호와 어긋나 부모 안내가 헷갈릴 수 있음."},
+  {"field":"premeet","type":"premeet","severity":"minor","detail":"미리 만날 낱말 most·name이 이야기 이해에 도움이 적은 일반어(1쪽)."}
+ ]},
+ {"bookId":"1bf0e555-feb2-407b-b625-b9184e580fca","bundleId":"1eb947eb-766e-41c5-b09e-5e14b02db05d","revision":1,"verdict":"minor","defects":[
+  {"field":"words","type":"words_fit","severity":"minor","detail":"제목이자 핵심 낱말 nest 가 익힐 낱말에 없고 opening.word 도 new 라 핵심 낱말과 어긋남(nest는 premeet에만)."},
+  {"field":"talk_card","type":"other","severity":"minor","detail":"'새는 어떤 색인가요?'에 'I see a blue bird.' 한 가지만 답하는데 책에는 Blue Bird와 Brown Bird 두 마리가 나옴."}
+ ]},
+ {"bookId":"a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6","bundleId":"1e95f6a8-1f10-4779-af67-eb7b38496b40","revision":1,"verdict":"minor","defects":[
+  {"field":"talk_card","type":"other","severity":"minor","detail":"질문은 꿈과 이야기가 어떻게 닮았는지인데 answer_en 'I can write a story.'는 그 질문에 대한 답이 아님(5~6쪽 설명과 무관)."},
+  {"field":"words","type":"words_fit","severity":"minor","detail":"핵심 낱말 pillow 가 익힐 낱말에 없고 moon 이 들어 있음(pillow는 premeet에만)."}
+ ]},
+ {"bookId":"f9a848e5-64a9-4c32-b8ae-db06d29a4033","bundleId":"990fb932-557b-4f3b-a802-221f774606a2","revision":1,"verdict":"pass","defects":[]},
+ {"bookId":"24021eb1-fe4f-4e06-8515-9a7ba7cdda74","bundleId":"ec5f6d7c-80ce-4614-8ba1-ad63afd33f3b","revision":1,"verdict":"minor","defects":[
+  {"field":"book","type":"inappropriate","severity":"minor","detail":"삽화 2쪽 본문 'Oh my God!' 표현이 초등 대상 자료에 다소 부적절."},
+  {"field":"home_mission_ko","type":"other","severity":"minor","detail":"'무서웠던 그림자 이야기'는 책에 그림자 소재가 없어 책 내용(침대 밑 호랑이 스웨터)과 약간 어긋남."}
+ ]}
+]

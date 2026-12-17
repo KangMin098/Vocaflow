@@ -1,0 +1,18 @@
+[
+{"bookId":"822d01d2-f987-43d7-a8c9-82f59f163ea5","bundleId":"a27ff575-3390-42e7-a720-59b4f72f4800","revision":1,"verdict":"pass","defects":[]},
+{"bookId":"8930eb45-b561-4949-8eef-d5e89f31137a","bundleId":"d6d4be32-9f3c-476a-8ca7-bc99d01acaac","revision":1,"verdict":"pass","defects":[]},
+{"bookId":"6ef152b5-db3f-4246-a28c-83298b1328c7","bundleId":"e109409b-a1c2-4baf-8458-ad469dc7a76e","revision":1,"verdict":"minor","defects":[
+{"field":"words","type":"words_fit","severity":"minor","detail":"핵심 개념인 approximately/estimate가 익힐 낱말에 없고 room·stairs는 이야기 핵심과 거리가 있음(삽화 6·9가 핵심)."},
+{"field":"talk_card","type":"other","severity":"minor","detail":"큰 가방 질문/답(I see a big bag.)이 어림하기 주제와 무관하고 본문에 big bag 표현도 없음."}]},
+{"bookId":"4cd652fa-d087-4bfa-9169-36f58ab38957","bundleId":"be458846-0c32-4cbb-968d-56bb1ba905ac","revision":1,"verdict":"pass","defects":[]},
+{"bookId":"06886f0b-787c-42bc-a09a-58b5b04cc72f","bundleId":"98984472-d5c8-4db3-9ef0-8b27925f5048","revision":1,"verdict":"major","defects":[
+{"field":"talk_card","type":"answerable","severity":"major","detail":"질문은 자전거 탄 사람의 모습인데 본문(삽화 5)은 큰 것이 자전거이고 사람이 big이라는 근거가 없어 답 The man is big.은 사실과 다름."},
+{"field":"words","type":"words_fit","severity":"minor","detail":"man·ice 낱말이 단독으로는 약함(ice cream 한 덩어리가 핵심), 이야기 핵심인 greedy 등이 words에 없음."}]},
+{"bookId":"416602f2-dedd-45af-9269-b917f83817fc","bundleId":"eb2e3c1d-d447-47bc-b507-0f926e9dbf2e","revision":1,"verdict":"pass","defects":[]},
+{"bookId":"56fbded6-1baf-4848-a3d9-ca38975e43ee","bundleId":"5cd5cdb1-adda-4ac7-be2c-a071fb9c9a74","revision":1,"verdict":"minor","defects":[
+{"field":"book","type":"other","severity":"minor","detail":"제목에 이스케이프 문자가 남음(sister 뒤 역슬래시)."},
+{"field":"questions[0]","type":"answerable","severity":"minor","detail":"선택지 삽화 2에서도 엄마에게 팔이 떨어진 일을 다시 말하지만 실제 당기는 장면은 삽화 1이라 정답은 1로 유일."}]},
+{"bookId":"40a33d8e-85bd-4f5c-9867-a3b1afcfd890","bundleId":"a641cd4c-ccab-4c53-b042-f1618eb4f875","revision":1,"verdict":"minor","defects":[
+{"field":"book","type":"other","severity":"minor","detail":"민담인데 shelf가 과학·자연, stem=true(investigate)로 분류됨."},
+{"field":"opening","type":"premeet","severity":"minor","detail":"opening.word village가 익힐 낱말 words(money, rain, tree, poor)에 없음."}]}
+]

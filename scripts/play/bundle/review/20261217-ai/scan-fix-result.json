@@ -1,0 +1,143 @@
+{
+ "summary": {
+  "scanned": 482,
+  "A_opening_word_not_on_page": 5,
+  "B_answer_page_empty": 0,
+  "B_choice_page_empty": 1,
+  "C_talk_card_fact": 2,
+  "fix_candidates": 7,
+  "fix_passed": 7,
+  "saved": 7,
+  "commit": true
+ },
+ "findings": [
+  {
+   "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "title": "Whose Voice is This?",
+   "revision": 1,
+   "check": "A_opening_word_not_on_page",
+   "detail": "\"horse\" 삽화 11 → 7",
+   "fixed": true
+  },
+  {
+   "bookId": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+   "title": "Everyone Eats",
+   "revision": 1,
+   "check": "A_opening_word_not_on_page",
+   "detail": "\"cow\" 삽화 11 → 0",
+   "fixed": true
+  },
+  {
+   "bookId": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+   "title": "Same Same or Different",
+   "revision": 1,
+   "check": "A_opening_word_not_on_page",
+   "detail": "\"green\" 삽화 17 → 6",
+   "fixed": true
+  },
+  {
+   "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
+   "title": "My Egg",
+   "revision": 1,
+   "check": "C_talk_card_fact",
+   "detail": "I see a tree. → I see a tree.",
+   "fixed": true
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "title": "Aku and her ice cream",
+   "revision": 1,
+   "check": "C_talk_card_fact",
+   "detail": "The man is big. → It is bad.",
+   "fixed": true
+  },
+  {
+   "bookId": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+   "title": "Can Duck Jump?",
+   "revision": 2,
+   "check": "A_opening_word_not_on_page",
+   "detail": "\"horse\" 삽화 7 → 3",
+   "fixed": true
+  },
+  {
+   "bookId": "becf49ab-e277-42ce-a3b0-c29453997c31",
+   "title": "Rain for Nomvula",
+   "revision": 1,
+   "check": "A_opening_word_not_on_page",
+   "detail": "\"rain\" 삽화 2 → 4",
+   "fixed": true
+  },
+  {
+   "bookId": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+   "title": "Safety",
+   "revision": 1,
+   "check": "B_choice_page_empty",
+   "detail": "questions[2] 빈 쪽 4"
+  }
+ ],
+ "results": [
+  {
+   "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "title": "Whose Voice is This?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true
+  },
+  {
+   "bookId": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+   "title": "Everyone Eats",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true
+  },
+  {
+   "bookId": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+   "title": "Same Same or Different",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true
+  },
+  {
+   "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
+   "title": "My Egg",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "title": "Aku and her ice cream",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true
+  },
+  {
+   "bookId": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+   "title": "Can Duck Jump?",
+   "from": 2,
+   "to": 3,
+   "passed": true,
+   "issues": [],
+   "saved": true
+  },
+  {
+   "bookId": "becf49ab-e277-42ce-a3b0-c29453997c31",
+   "title": "Rain for Nomvula",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true
+  }
+ ]
+}

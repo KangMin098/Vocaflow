@@ -1,0 +1,2147 @@
+{
+ "items": [
+  {
+   "bookId": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+   "bundleId": "a27ff575-3390-42e7-a720-59b4f72f4800",
+   "revision": 1,
+   "title": "The Archer",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Once there was a girl from Chin State in Myanmar. Her name was Aung Ngeain, and she loved to play sports. Her favorite sport was archery, the sport of shooting arrows from a bow at a target. With the bow and arrow in her hands, Aung Ngeain felt strong."
+    },
+    {
+     "illustration": 1,
+     "text": "When Aung Ngeain was 17 years old, she moved to Yangon to train with the Myanmar Archery Federation. She worked hard and learned a lot. She learned to slow down and focus on one step at a time: draw the bow, aim at the target, and release the arrow. She tested many different bows until she found the perfect fit—the compound bow, with its many wheels and pulleys."
+    },
+    {
+     "illustration": 2,
+     "text": "Two years later, Aung Ngeain began to compete internationally. This was a big deal—Aung Ngeain was from a small village in Myanmar. Now she was representing her country to the whole world. But Aung Ngeain did not win right away. She grew frustrated. At times, she wanted to quit."
+    },
+    {
+     "illustration": 3,
+     "text": "Her family and trainers encouraged her not to give up. So Aung Ngeain kept going to the archery range. She practiced five hours every day."
+    },
+    {
+     "illustration": 4,
+     "text": "Four years later, Aung Ngeain’s hard work finally paid off. She won her first gold medal at the Asia Grand Prix 2008! And she didn't stop there. By the time she turned 28 years old, Aung Ngeain had won dozens of international medals. In 2013, she won the President’s State Excellence award for sport. Aung Ngeain did not start out as a champion. She lost many times. But with hard work and a lot of patience, she became one of the best archers in Myanmar and the world."
+    },
+    {
+     "illustration": 5,
+     "text": "Use these prompts to write your own story on a piece of paper. What makes you happiest? What do you love doing? Life can be tough sometimes. Describe a tough moment in your life that you overcame. Tell a story of your future. What do you dream of doing?"
+    },
+    {
+     "illustration": 6,
+     "text": "Draw your portrait."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "활쏘기 순서를 몸짓으로 따라 해 보게 하세요."
+    },
+    "level": 4,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "sport",
+     "target",
+     "train",
+     "strong",
+     "win",
+     "dream"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "sport",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "as",
+      "at",
+      "award",
+      "away",
+      "be",
+      "bow",
+      "bows",
+      "but",
+      "by",
+      "country",
+      "day",
+      "do",
+      "down",
+      "draw",
+      "every",
+      "family",
+      "finally",
+      "fit",
+      "for",
+      "from",
+      "future",
+      "girl",
+      "give",
+      "going",
+      "grand",
+      "hands",
+      "hard",
+      "hours",
+      "in",
+      "later",
+      "life",
+      "lot",
+      "love",
+      "makes",
+      "medals",
+      "moment",
+      "name",
+      "not",
+      "now",
+      "of",
+      "off",
+      "old",
+      "on",
+      "once",
+      "out",
+      "own",
+      "paper",
+      "perfect",
+      "piece",
+      "play",
+      "range",
+      "right",
+      "she",
+      "slow",
+      "so",
+      "sometimes",
+      "start",
+      "state",
+      "step",
+      "stop",
+      "story",
+      "tell",
+      "that",
+      "there",
+      "this",
+      "time",
+      "times",
+      "to",
+      "tough",
+      "until",
+      "up",
+      "use",
+      "village",
+      "what",
+      "wheels",
+      "when",
+      "whole",
+      "with",
+      "work",
+      "world",
+      "write",
+      "years"
+     ],
+     "names": [
+      "Aung Ngeain"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "sport",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "sports",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "train",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "win",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "gold",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "medal",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "dream",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "strong",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       4
+      ],
+      "prompt_ko": "처음으로 금메달을 따는 장면은 어느 쪽 삽화일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       0,
+       2
+      ],
+      "prompt_ko": "양곤으로 옮겨 가 훈련하는 장면을 찾아 보세요."
+     },
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       5
+      ],
+      "prompt_ko": "자기 이야기를 종이에 써 보라고 하는 장면을 찾아 보세요."
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like to play.",
+     "question_ko": "무엇을 하는 것을 좋아하나요?"
+    },
+    "home_mission_ko": "내가 하고 싶은 일 한 가지 말해 보기"
+   }
+  },
+  {
+   "bookId": "8930eb45-b561-4949-8eef-d5e89f31137a",
+   "bundleId": "d6d4be32-9f3c-476a-8ca7-bc99d01acaac",
+   "revision": 1,
+   "title": "Adjoa and the Magic Bubble",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Adjoa was a little girl with a very big smile. Her hair was full of colorful butterfly clips. She loved her bright blue dress with its white collar and her shiny black shoes. Most of all, she loved making new friends."
+    },
+    {
+     "illustration": 1,
+     "text": "Adjoa often got so excited that she would run very, very close to people she didn't know. \"Adjoa,\" her Aunty, Comfort, would say gently, guiding her back. \"Everyone needs a little bit of room to feel happy and safe. We call that a personal bubble.\""
+    },
+    {
+     "illustration": 2,
+     "text": "To show her what she meant, Aunty Comfort took out a wand and blew soap bubble. It floated in the air. \"See this bubble, Adjoa? Imagine you have one all around you. It's your own special space where you feel just right.\""
+    },
+    {
+     "illustration": 3,
+     "text": "Adjoa closed her eyes and imagined her very own bubble. It was soft just like her butterflies. \"In my bubble, I can sing and dance!\" Adjoa said. \"That's right! And other people have bubbles too,\" Aunty Comfort said."
+    },
+    {
+     "illustration": 4,
+     "text": "Later that day, Adjoa and Aunty Comfort went to the park. Adjoa saw a lady sitting on a bench. She started to run over quickly to say hi, but then she remembered her bubble. She slowed down and stayed close to Aunty Comfort."
+    },
+    {
+     "illustration": 5,
+     "text": "The lady smiled and held out a cookie. \"Would you like a treat, little girl?\" she asked. The cookie looked very yummy. She held the cookie out with a kind smile, waiting to see if Adjoa would get closer to take it."
+    },
+    {
+     "illustration": 6,
+     "text": "Adjoa started to reach out her hand, but then she stopped. She looked at the cookie, then she remembered her bubble rules. She knew that her bubble was for keeping her safe, and she shouldn't go into a stranger's space for food."
+    },
+    {
+     "illustration": 7,
+     "text": "Adjoa ran back to Aunty Comfort. \"Aunty, that lady has a cookie. Can I have it?\" Aunty Comfort knelt down and hugged her. \"It is kind of her to offer, Adjoa. But we have a special safety rule: we only eat food given to us by our family.\""
+    },
+    {
+     "illustration": 8,
+     "text": "Aunty Comfort reached into her bag and pulled out a small container of sweet grapes from home. \"This is a safe snack because it came from our kitchen,\" she explained. Adjoa took a big bite. Aunty Comfort always knew what was best for her."
+    },
+    {
+     "illustration": 9,
+     "text": "\"If you want to be friendly, you can give a big wave from inside your bubble,\" Aunty Comfort suggested. Adjoa gave the lady a wave and said, \"Thank you, but I have my own!\" Then she gave Aunty Comfort a giant hug. \"I'm a Bubble Boss!\""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림에서 비눗방울과 아조아를 찾아 둘 사이의 거리를 살펴보세요."
+    },
+    "level": 4,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "girl",
+     "dance",
+     "sing",
+     "kind",
+     "friend"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "girl",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "air",
+      "all",
+      "always",
+      "around",
+      "at",
+      "back",
+      "bag",
+      "be",
+      "because",
+      "bit",
+      "bite",
+      "bright",
+      "but",
+      "butterflies",
+      "by",
+      "call",
+      "close",
+      "closer",
+      "dance",
+      "day",
+      "down",
+      "dress",
+      "eat",
+      "everyone",
+      "eyes",
+      "family",
+      "feel",
+      "food",
+      "for",
+      "friends",
+      "from",
+      "full",
+      "gently",
+      "get",
+      "giant",
+      "girl",
+      "give",
+      "go",
+      "hair",
+      "hand",
+      "happy",
+      "have",
+      "hi",
+      "home",
+      "if",
+      "imagine",
+      "in",
+      "inside",
+      "into",
+      "just",
+      "kind",
+      "kitchen",
+      "know",
+      "lady",
+      "later",
+      "like",
+      "little",
+      "most",
+      "needs",
+      "new",
+      "of",
+      "offer",
+      "often",
+      "on",
+      "only",
+      "other",
+      "out",
+      "over",
+      "own",
+      "park",
+      "people",
+      "quickly",
+      "reach",
+      "right",
+      "room",
+      "rules",
+      "run",
+      "say",
+      "she",
+      "shiny",
+      "shoes",
+      "show",
+      "sing",
+      "smile",
+      "so",
+      "soft",
+      "space",
+      "special",
+      "sweet",
+      "take",
+      "thank",
+      "that",
+      "then",
+      "this",
+      "to",
+      "too",
+      "very",
+      "want",
+      "we",
+      "what",
+      "with",
+      "would",
+      "yummy"
+     ],
+     "names": [
+      "Adjoa",
+      "Aunty Comfort"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "butterfly",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "cookie",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "grapes",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "rule",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "safe",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "snack",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "wave",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "hug",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       0,
+       4
+      ],
+      "prompt_ko": "이모가 비눗방울을 불어 보여 준 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       5,
+       3,
+       8
+      ],
+      "prompt_ko": "공원 벤치의 아주머니가 과자를 내민 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       8,
+       6,
+       9
+      ],
+      "prompt_ko": "집에서 가져온 달콤한 포도를 먹는 장면은 어느 쪽일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I can dance and sing.",
+     "question_ko": "아조아가 방울 안에서 할 수 있는 일을 영어로 말해 볼까요?"
+    },
+    "home_mission_ko": "아이와 팔을 벌려 나만의 공간 크기를 느껴 보고 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+   "bundleId": "e109409b-a1c2-4baf-8458-ad469dc7a76e",
+   "revision": 1,
+   "title": "More or Less? Need to Guess!",
+   "slate": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "basis": "candidates:20261217-fkb",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "investigate"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "\"Ranju, can you get me two coconuts from that basket?\" Ranjita raced to the other side of the room. She returned in an instant with the two coconuts. Amma was pleased. \"Thank you, darling! You are such a help.\" Ranjita glowed with pride. It was a BIG day today - her uncle Mahesh Chikkappa's wedding! And she had a BIG responsibility - to hand over mithai boxes to the 100 guests after lunch. 2"
+    },
+    {
+     "illustration": 1,
+     "text": ""
+    },
+    {
+     "illustration": 2,
+     "text": "\"You have to listen to me and do exactly as I say, Vikky!\" she warned him, making her eyes big and stern. Vikram nodded. \"I will, Akka! Promise!\" 5"
+    },
+    {
+     "illustration": 3,
+     "text": ""
+    },
+    {
+     "illustration": 4,
+     "text": "Upstairs, in a corner, were a pile of cloth bags. Ranjita pulled open a bag. There were several small mithai boxes inside. \"It will take too long to empty all the bags and count out 100 boxes, Akka!\" Vikram was very worried. \"And I'm very hungry.\" \"Shhhh!\" said Ranjita fiercely. \"Let me think!\" 7"
+    },
+    {
+     "illustration": 5,
+     "text": "Ranjita thought hard. Vikram was right. It would take too long to actually count out 100 boxes. They couldn't take all the bags down either. There were too many of them. Vikram looked longingly at the mithai boxes. \"Can I open one? I'm VERY hungry.\" 8"
+    },
+    {
+     "illustration": 6,
+     "text": "\"NO!\" said Ranjita. Then she smiled. \"Idea! We don’t need to take EXACTLY 100 mithai boxes! We can take APPROXIMATELY 100. That will be much quicker.\" \"Approximately?\" Vikram looked puzzled. \"What does that mean, Akka?\" \"It means a few MORE than, or a few LESS than, the exact number,\" said Ranjita. \"Bu-ut,\" Vikram said slowly, \"If we take less than 100, there won't be enough for everyone.\" 9"
+    },
+    {
+     "illustration": 7,
+     "text": "\"So we take more!\" said Ranjita. \"Ok, let’s do it!\" Vikram grabbed a few bags. \"Quick! I'm very, VERY hungry!\" \"Wait, silly! Let me tell you HOW to approximate first!\" said Ranjita. She poured out all the boxes from one bag onto the floor and counted them. \"See, Vikky,\" she said. \"There are 10 mithai boxes in this bag.\" Vikram nodded. 10"
+    },
+    {
+     "illustration": 8,
+     "text": ""
+    },
+    {
+     "illustration": 9,
+     "text": "Ranjita pointed to the other bags. \"All the bags are approximately, more or less, the same size. What does that tell you?\" Vikram shrugged. \"It tells you that each bag has approximately, more or less, 10 mithai boxes!\" said Ranjita. \"Oh THAT!\" said Vikram airily. \"I knew THAT.\" 12"
+    },
+    {
+     "illustration": 10,
+     "text": "\"That's very good, Vikky!\" said Ranju admiringly. Vikram turned red with delight. He loved it when his Akka praised him. \"Now can I open a mithai...\" Ranjita glared. \"I mean,\" Vikram said quickly, \"I will take 5 bags with approximately- more-or-less 50 boxes, and you take 5. Okay?\" 14"
+    },
+    {
+     "illustration": 11,
+     "text": "\"Not so fast!\" said Ranjita. \"We haven't counted the boxes in every bag. What if one or two bags have only 8 boxes? We won't have enough for everyone then.\" 15"
+    },
+    {
+     "illustration": 12,
+     "text": "Vikram paused. As usual, Akka was right. \"So we take 11 bags, then?\" he asked slowly. \"With approximately-more- or-less 110 mithai boxes?\" \"Exactly!\" said Ranjita. \"You take 5 bags, and I will take 6. Come on!\" The children ran down the stairs with the bags. Amma was waiting anxiously. She was very relieved to see them. \"That was quick!\" said Amma. \"Are you sure we have enough for everyone?\" \"Yes, Amma,\" said Vikky. \"I am very, very sure. AND... I'm very, very, VERY hungry.\" 16"
+    },
+    {
+     "illustration": 13,
+     "text": "When all the guests had left, Amma hugged Ranjita and Vikram. \"You both saved the day!\" she said. Then she narrowed her eyes. \"I've never seen you both work so well together,\" she said. \"Does that mean you finally like each other?\" Ranjita and Vikram laughed. \"Approximately-more-or-less!\" they said, as they ran to lunch. 17"
+    },
+    {
+     "illustration": 14,
+     "text": ""
+    },
+    {
+     "illustration": 15,
+     "text": "Estimation helps alert you to real-life errors. When the shopkeeper totals your bill, you can tell instantly if it is wrong because you have estimated approximately how much it should be. Estimation helps you calculate distances. If you know that you cover 30 cm with each step, and that you take 1800 steps to walk from home to the library, you can estimate the distance between the two (1800 x 30 cm = 54000 cms = 540 m, which is about half a kilometre). Estimation is fun. How many peas inside half a kilo of unshelled pods? How many elephants should you stand on top of each other to make the height of your flagpole? You can find out answers to all kinds of wacky questions using estimation! 20"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "대략 몇 개인지 눈대중으로 말해 보게 해 주세요."
+    },
+    "level": 4,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "bag",
+     "room",
+     "stairs",
+     "number",
+     "few",
+     "mean"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "room",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "actually",
+      "after",
+      "alert",
+      "all",
+      "an",
+      "answers",
+      "as",
+      "at",
+      "bag",
+      "be",
+      "because",
+      "between",
+      "both",
+      "cloth",
+      "come",
+      "corner",
+      "cover",
+      "darling",
+      "day",
+      "delight",
+      "distance",
+      "distances",
+      "do",
+      "does",
+      "down",
+      "each",
+      "either",
+      "elephants",
+      "empty",
+      "enough",
+      "every",
+      "everyone",
+      "eyes",
+      "fast",
+      "few",
+      "finally",
+      "find",
+      "floor",
+      "for",
+      "from",
+      "fun",
+      "get",
+      "good",
+      "half",
+      "hand",
+      "hard",
+      "have",
+      "he",
+      "help",
+      "helps",
+      "home",
+      "if",
+      "in",
+      "inside",
+      "kinds",
+      "know",
+      "less",
+      "let",
+      "library",
+      "life",
+      "like",
+      "listen",
+      "lunch",
+      "make",
+      "mean",
+      "means",
+      "much",
+      "need",
+      "never",
+      "not",
+      "now",
+      "number",
+      "of",
+      "oh",
+      "ok",
+      "okay",
+      "on",
+      "only",
+      "onto",
+      "open",
+      "other",
+      "out",
+      "over",
+      "pile",
+      "questions",
+      "quick",
+      "quickly",
+      "real",
+      "right",
+      "room",
+      "say",
+      "several",
+      "she",
+      "should",
+      "side",
+      "silly",
+      "size",
+      "slowly",
+      "so",
+      "stairs",
+      "stand",
+      "step",
+      "steps",
+      "such",
+      "sure",
+      "take",
+      "tell",
+      "tells",
+      "than",
+      "thank",
+      "that",
+      "then",
+      "there",
+      "they",
+      "think",
+      "this",
+      "thought",
+      "to",
+      "today",
+      "together",
+      "too",
+      "top",
+      "uncle",
+      "usual",
+      "very",
+      "wait",
+      "walk",
+      "we",
+      "well",
+      "what",
+      "when",
+      "will",
+      "with",
+      "work",
+      "would",
+      "wrong"
+     ],
+     "names": [
+      "Ranjita",
+      "Vikram",
+      "Mahesh",
+      "Amma",
+      "Vikky",
+      "Akka"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "boxes",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "bags",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "basket",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "coconuts",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "count",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "exactly",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "idea",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "hungry",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       4
+      ],
+      "prompt_ko": "랑지타가 코코넛 두 개를 가져온 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       6,
+       9
+      ],
+      "prompt_ko": "옷감 가방 더미 속에서 과자 상자를 발견한 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       6,
+       12
+      ],
+      "prompt_ko": "대략이라는 말의 뜻을 설명하는 장면은 어느 그림일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a big bag.",
+     "question_ko": "큰 가방을 보면 뭐라고 말할까요?"
+    },
+    "home_mission_ko": "가방 속 물건이 대략 몇 개인지 먼저 맞혀 본 뒤 세어 보기"
+   }
+  },
+  {
+   "bookId": "4cd652fa-d087-4bfa-9169-36f58ab38957",
+   "bundleId": "be458846-0c32-4cbb-968d-56bb1ba905ac",
+   "revision": 1,
+   "title": "Amara and animals",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Amara was nine years old. She went to Kerema primary school. Her favorite subjects were English, Science and Social Studies. She wanted to be a lawyer when she grew up. Amara loved animals very much."
+    },
+    {
+     "illustration": 1,
+     "text": "Amara lived with her mother, Margy. She was a very hardworking farmer. Amara's father died when she was 5 years old."
+    },
+    {
+     "illustration": 2,
+     "text": "When Amara was not at school, she spent her time with Mbisa, the goat. She cleaned and fed it."
+    },
+    {
+     "illustration": 3,
+     "text": "Amara also had her pet, Simba. Her mother did not like dogs very much, but she let Amara keep Simba. Whenever Simba disturbed her, she would shout, \"Go away before I kick you out.\" Amara felt sad."
+    },
+    {
+     "illustration": 4,
+     "text": "One Saturday, they had visitors from the women's group. Amara was happy that her mother's friends had come with their children. They could play football."
+    },
+    {
+     "illustration": 5,
+     "text": "Her mother had prepared the food that the group liked. Amara was reminded by her mother to keep Simba locked up. It barked at strangers."
+    },
+    {
+     "illustration": 6,
+     "text": "Amara did not hear her mother calling because they were busy playing."
+    },
+    {
+     "illustration": 7,
+     "text": "When Amara went to the house, she called Simba out. Simba was very obedient to Amara. After the meal, the visitors said, \"We'll also treat our dogs well like Amara. We mistreat them and yet they are so helpful.\""
+    },
+    {
+     "illustration": 8,
+     "text": "Afterwards, Amara's mother apologised for being mean and cruel to Simba. Amara was happy that her mother accepted her dog at last. When Amara is in school her mother feeds Simba. Her mother's friends have learned to be good to their dogs."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "엄마가 심바를 대하는 마음이 바뀌는 순서를 놓아 보게 해 주세요."
+    },
+    "level": 4,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "dog",
+     "mother",
+     "school",
+     "happy",
+     "sad"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "dog",
+     "illustration": 8
+    },
+    "premeet": {
+     "met": [
+      "after",
+      "also",
+      "at",
+      "away",
+      "be",
+      "because",
+      "before",
+      "being",
+      "busy",
+      "but",
+      "by",
+      "come",
+      "could",
+      "farmer",
+      "father",
+      "feeds",
+      "for",
+      "friends",
+      "from",
+      "go",
+      "good",
+      "group",
+      "have",
+      "hear",
+      "house",
+      "in",
+      "kick",
+      "last",
+      "let",
+      "like",
+      "meal",
+      "mean",
+      "much",
+      "not",
+      "old",
+      "out",
+      "pet",
+      "play",
+      "saturday",
+      "she",
+      "shout",
+      "so",
+      "studies",
+      "that",
+      "they",
+      "time",
+      "to",
+      "up",
+      "very",
+      "we",
+      "well",
+      "when",
+      "whenever",
+      "with",
+      "would",
+      "years",
+      "yet"
+     ],
+     "names": [
+      "Amara",
+      "Margy",
+      "Mbisa",
+      "Simba",
+      "Kerema"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "animals",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "dogs",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "mother",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "happy",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "sad",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "keep",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "food",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "school",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       4,
+       8
+      ],
+      "prompt_ko": "손님들이 놀러 와서 아마라가 기뻐하는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       4,
+       8
+      ],
+      "prompt_ko": "엄마가 심바에게 소리쳐서 아마라가 슬퍼하는 장면은?"
+     },
+     {
+      "answer": 2,
+      "choices": [
+       2,
+       3,
+       8
+      ],
+      "prompt_ko": "엄마가 마침내 심바를 받아들이는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like the dog.",
+     "question_ko": "아마라는 누구를 좋아할까요?"
+    },
+    "home_mission_ko": "가족이나 반려동물에게 따뜻한 말 한마디를 건네 보세요."
+   }
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "bundleId": "98984472-d5c8-4db3-9ef0-8b27925f5048",
+   "revision": 1,
+   "title": "Aku and her ice cream",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "One day, mother was cooking. She called, \"Abena, Ajua, Akwasi, Aku, food is ready! Bring your plates!\" Mother gave each of them some fufu. She gave them some soup. Then she gave them some meat. She said to them, \"Go and sit down and eat.\""
+    },
+    {
+     "illustration": 1,
+     "text": "Aku looked at her fufu. She looked at her soup. Then she looked at her meat. She put her plate down angrily and cried. Mother asked, \"Aku, what is wrong with you?\" \"My meat is the smallest,\" Aku cried. \"But you are the youngest,\" mother said."
+    },
+    {
+     "illustration": 2,
+     "text": "Aku cried harder. She threw herself on the ground. Mother did not want Aku to cry. She called loudly, \"Abena, Ajua, Akwasi, bring your food quickly!\" The children brought their food. \"Now Aku, pick the meat you like,\" mother said."
+    },
+    {
+     "illustration": 3,
+     "text": "Aku smiled happily. She looked hard at Akwasi's meat and thought, \"Akwasi's meat is big.\" She looked hard at Ajua's meat, and thought, \"Ajua's meat is bigger.\" She looked hard at Abena's meat. Abena's meat was the biggest. She said to mother, \"I want Abena's meat.\""
+    },
+    {
+     "illustration": 4,
+     "text": "\"Abena, give your meat to Aku and take hers,\" mother said. Abena was unhappy. But she did not want to disobey mother. So she gave her meat to Aku. \"Mmmm, this meat will be sweet,\" Aku said. She sat on a stool and ate happily."
+    },
+    {
+     "illustration": 5,
+     "text": "Pii! Pii! It was the ice cream man outside. He rode a big bicycle with a small horn. Aku loved ice cream. \"Abena, get my bag,\" mother said. \"I want to buy ice cream for all of you.\" Abena brought mother's bag."
+    },
+    {
+     "illustration": 6,
+     "text": "\"Four ice creams, please,\" mother said to the ice cream man. She paid and gave each child an ice cream. \"One, two, three, four,\" counted Aku. She looked at her ice cream. It was small. She looked hard at Akwasi's ice cream. It was smaller than hers."
+    },
+    {
+     "illustration": 7,
+     "text": "She looked harder at Ajua's ice cream. It was the smallest of all. She was happy. \"My ice cream is the biggest,\" she thought. \"Wait,\" she thought. \"I must see Abena's ice cream too.\" She moved closer to Abena. Then she opened her mouth wide and cried."
+    },
+    {
+     "illustration": 8,
+     "text": "\"What is the matter, Aku?\" mother asked. \"Abena's ice cream is bigger than mine,\" she cried. Mother said, \"Aku you are a greedy girl!\" Aku cried harder. She threw herself on the ground. Mother was unhappy. She did not want Aku to cry."
+    },
+    {
+     "illustration": 9,
+     "text": "Mother said to Abena, \"Please give your ice cream to Aku and take hers.\" Abena was unhappy, but she did not want to disobey mother. She gave the ice cream to Aku. Aku's eyes shone with happiness. She looked at the big ice cream and smiled."
+    },
+    {
+     "illustration": 10,
+     "text": "\"Mmmm, this ice cream looks good,\" said Aku. She opened her mouth wide and took a big bite. \"Ajiish!\" she shouted suddenly and spat out the ice cream. \"What is the matter now?\" mother asked. \"This ice cream is bitter,\" wailed Aku."
+    },
+    {
+     "illustration": 11,
+     "text": "Mother took Aku's ice cream and bit into it. She frowned. \"There is something wrong with this. It is spoilt,\" she said. Then mother added, \"Sorry Aku, you cannot have another one. Now do you see that it is bad to be greedy?\""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "아쿠의 고기와 아이스크림 이야기를 일어난 차례대로 놓아 보게 해 주세요."
+    },
+    "level": 4,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "man",
+     "ice",
+     "big",
+     "bigger",
+     "small",
+     "mother"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "man",
+     "illustration": 5
+    },
+    "premeet": {
+     "met": [
+      "all",
+      "an",
+      "angrily",
+      "another",
+      "at",
+      "bad",
+      "bag",
+      "be",
+      "bit",
+      "bite",
+      "bring",
+      "but",
+      "buy",
+      "cannot",
+      "child",
+      "closer",
+      "creams",
+      "cry",
+      "day",
+      "do",
+      "down",
+      "each",
+      "eat",
+      "eyes",
+      "food",
+      "for",
+      "get",
+      "girl",
+      "give",
+      "go",
+      "good",
+      "ground",
+      "happily",
+      "happy",
+      "hard",
+      "have",
+      "he",
+      "herself",
+      "ice",
+      "into",
+      "like",
+      "looks",
+      "loudly",
+      "man",
+      "matter",
+      "meat",
+      "mine",
+      "mother",
+      "mouth",
+      "must",
+      "not",
+      "now",
+      "of",
+      "on",
+      "out",
+      "outside",
+      "pick",
+      "plate",
+      "plates",
+      "please",
+      "put",
+      "quickly",
+      "ready",
+      "she",
+      "sit",
+      "so",
+      "some",
+      "something",
+      "sorry",
+      "suddenly",
+      "sweet",
+      "take",
+      "than",
+      "that",
+      "then",
+      "there",
+      "this",
+      "thought",
+      "to",
+      "too",
+      "wait",
+      "want",
+      "what",
+      "wide",
+      "will",
+      "with",
+      "wrong"
+     ],
+     "names": [
+      "Aku",
+      "Abena",
+      "Ajua",
+      "Akwasi"
+     ],
+     "words": [
+      {
+       "page": 4,
+       "word": "bigger",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "biggest",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "greedy",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "cream",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "bicycle",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "horn",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "soup",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "stool",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       2,
+       5
+      ],
+      "prompt_ko": "아쿠가 속상해서 땅에 몸을 던지고 우는 장면은 어디인가요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       6,
+       10
+      ],
+      "prompt_ko": "엄마가 아이스크림 네 개를 사서 아이들에게 주는 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       10,
+       11
+      ],
+      "prompt_ko": "아쿠가 한입 먹고 아이스크림이 쓰다며 뱉는 장면은 어디인가요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "The man is big.",
+     "question_ko": "이야기에서 자전거를 탄 사람은 어떤 모습이었나요?"
+    },
+    "home_mission_ko": "내 것과 다른 사람 것을 비교하지 않고 감사한 일 하나 말하기"
+   }
+  },
+  {
+   "bookId": "416602f2-dedd-45af-9269-b917f83817fc",
+   "bundleId": "eb2e3c1d-d447-47bc-b507-0f926e9dbf2e",
+   "revision": 1,
+   "title": "Adun, the Beautiful",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Adun was very beautiful. All the men in her village wanted to marry her. But Adun refused them all."
+    },
+    {
+     "illustration": 1,
+     "text": "One market day, a man borrowed legs from another man, and arms from another, and a body from a third man. Then this man joined all the parts together. He put his head on top and went to the market."
+    },
+    {
+     "illustration": 2,
+     "text": "This man wanted Adun and was determined to marry her. Adun was pleased by his appearance. She wanted to be with him. The man came from a far town, and Adun decided to return with him."
+    },
+    {
+     "illustration": 3,
+     "text": "As Adun and the man journeyed to his place, the owner of the legs took the legs back. Then the owner of the arms took his arms back. And finally the owner of the body took that back."
+    },
+    {
+     "illustration": 4,
+     "text": "Only the head was left, and the head went on. Adun was scared but she did not run away. They arrived at the house of the head."
+    },
+    {
+     "illustration": 5,
+     "text": "The following morning, before the head went to his farm, he spoke to Tortoise. \"If Adun tries to escape, blow this horn to tell me,\" said the head."
+    },
+    {
+     "illustration": 6,
+     "text": "After the head left, Adun packed her things. Then she began to run away."
+    },
+    {
+     "illustration": 7,
+     "text": "Seeing her, Tortoise blew the horn, \"Head, head, Adun is about to run away,\" puffed Tortoise."
+    },
+    {
+     "illustration": 8,
+     "text": "The head went up to Adun and said, \"Where do you think you are going?\" Adun went back to the head's house."
+    },
+    {
+     "illustration": 9,
+     "text": "Eventually Adun consulted a diviner about what to do. The diviner advised, \"Go and buy some bean cakes. Soak them in palm oil and put them in Tortoise's horn.\""
+    },
+    {
+     "illustration": 10,
+     "text": "Adun followed the diviner's instructions. She put the oily cakes into the horn."
+    },
+    {
+     "illustration": 11,
+     "text": "The following day, she took her things and began to run away again. When Tortoise took the horn to blow it, the delicious bean cakes fell into his mouth."
+    },
+    {
+     "illustration": 12,
+     "text": "Tortoise ate, ate and ate. And Adun ran away."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "아둔이 도망치기까지 장면을 순서대로 놓아 보게 해 주세요."
+    },
+    "level": 4,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "beautiful",
+     "man",
+     "head",
+     "house",
+     "leg"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "beautiful",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "after",
+      "again",
+      "all",
+      "another",
+      "arms",
+      "as",
+      "at",
+      "away",
+      "back",
+      "be",
+      "before",
+      "blow",
+      "body",
+      "but",
+      "buy",
+      "by",
+      "day",
+      "do",
+      "far",
+      "farm",
+      "finally",
+      "from",
+      "go",
+      "going",
+      "he",
+      "head",
+      "house",
+      "if",
+      "in",
+      "into",
+      "legs",
+      "man",
+      "market",
+      "morning",
+      "mouth",
+      "not",
+      "of",
+      "on",
+      "only",
+      "parts",
+      "place",
+      "put",
+      "return",
+      "run",
+      "she",
+      "some",
+      "tell",
+      "that",
+      "then",
+      "they",
+      "things",
+      "think",
+      "third",
+      "this",
+      "to",
+      "together",
+      "top",
+      "town",
+      "tries",
+      "up",
+      "very",
+      "village",
+      "what",
+      "when",
+      "with"
+     ],
+     "names": [
+      "Adun",
+      "Tortoise"
+     ],
+     "words": [
+      {
+       "page": 6,
+       "word": "horn",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "escape",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "beautiful",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "cakes",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 12,
+       "word": "delicious",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "owner",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "soak",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       9,
+       4
+      ],
+      "prompt_ko": "몸 주인들이 다 가져가고 머리만 남은 장면은 어디일까요?"
+     },
+     {
+      "answer": 2,
+      "choices": [
+       2,
+       6,
+       9
+      ],
+      "prompt_ko": "아둔이 점쟁이에게 물어보는 장면을 찾아 보세요."
+     },
+     {
+      "answer": 0,
+      "choices": [
+       11,
+       5
+      ],
+      "prompt_ko": "거북의 입에 콩 케이크가 떨어진 장면은 어디일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a head.",
+     "question_ko": "아둔 곁에 남은 것은 몸의 어느 부분이었을까요?"
+    },
+    "home_mission_ko": "사람은 겉모습만으로 알 수 없다는 점을 가족과 이야기해 보기"
+   }
+  },
+  {
+   "bookId": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+   "bundleId": "5cd5cdb1-adda-4ac7-be2c-a071fb9c9a74",
+   "revision": 1,
+   "title": "Abel and his sister\\'s doll",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "There was a boy whose name was Abel. He made himself a cart. Abel had no driver for his new cart. He said to his sister Meri, \"I want a driver for my cart. Please give me your doll. She can sit in the cart.\""
+    },
+    {
+     "illustration": 1,
+     "text": "But Meri said, \"No, I want my doll.\" When Meri would not let him take the doll, Abel was very angry. He grabbed the doll and pulled her. Meri pulled the doll's other arm. Abel pulled and Meri pulled. The doll's arm came off!"
+    },
+    {
+     "illustration": 2,
+     "text": "Meri cried and ran to her mother. \"Look Mother,\" she said, \"Abel pulled my doll's arm and it came off. He wanted my doll to sit in his new cart but I wanted to play with her.\" Her mother said, \"Abel did not behave well.\""
+    },
+    {
+     "illustration": 3,
+     "text": "Mother thought about how to teach her son not to touch his sister's toys. She had an idea. She went to her friend who was a doctor and she asked, \"I want you to help me please.\" The doctor replied, \"How can I help, my friend?\""
+    },
+    {
+     "illustration": 4,
+     "text": "Mother answered, \"My son Abel is behaving badly these days. He pulled the arm off his sister's doll. He must not do that. Tomorrow I will tell him to bring the doll to you to put the doll's arm on again.\""
+    },
+    {
+     "illustration": 5,
+     "text": "\"Please tell Abel that he must pay you for your work. He doesn't have any money, so you will tell him to clean your big old car that is always dusty,\" said mother. Her friend laughed and said, \"Ee–ee! That will be good.\""
+    },
+    {
+     "illustration": 6,
+     "text": "Abel's mother went back to her house. She asked Abel, \"When you are ill or hurt where do you go?\" Abel answered, \"When I am ill or hurt, I must go to the doctor.\" Abel's mother said, \"You hurt the doll, now you must take her to the doctor.\""
+    },
+    {
+     "illustration": 7,
+     "text": "So Abel took the doll to the doctor. \"This doll is hurt very badly. My mother told me to bring the doll to you. Doctor, can you give her a new arm?\" The doctor agreed to look after the doll. She was able to make a new arm."
+    },
+    {
+     "illustration": 8,
+     "text": "The doctor said to Abel, \"The doll has a new arm. You must pay me. How much money do you have?\" Abel answered, \"Please doctor, I don't have any money. I can't pay you for your work.\""
+    },
+    {
+     "illustration": 9,
+     "text": "The doctor said, \"Well! You don't have any money? My big car is very dirty! Clean my car and that is how you will pay me.\" Abel got a bucket of water and a clean cloth. It took a long time to wash that dirty car."
+    },
+    {
+     "illustration": 10,
+     "text": "Then Abel took the doll back to Meri. She was delighted and she said to Abel, \"You are a good brother. Thank you for fixing my doll.\" \"My sister, I'm sorry for getting angry and making you sad,\" said Abel."
+    },
+    {
+     "illustration": 11,
+     "text": "From that day, Abel never took his sister's things again. He tried his best not to get angry with her. Abel remembered how long it took him to wash the doctor's big, dirty car. He decided not to get angry or break things."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "인형이 고쳐지기까지의 순서를 놓아 보게 해 주세요."
+    },
+    "level": 4,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "sister",
+     "doctor",
+     "car",
+     "arm",
+     "clean"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "sister",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "able",
+      "about",
+      "after",
+      "again",
+      "always",
+      "an",
+      "any",
+      "back",
+      "be",
+      "boy",
+      "break",
+      "bring",
+      "brother",
+      "bucket",
+      "but",
+      "cloth",
+      "day",
+      "days",
+      "dirty",
+      "do",
+      "doll",
+      "dusty",
+      "for",
+      "friend",
+      "from",
+      "get",
+      "give",
+      "go",
+      "good",
+      "have",
+      "he",
+      "help",
+      "himself",
+      "house",
+      "hurt",
+      "idea",
+      "in",
+      "let",
+      "look",
+      "make",
+      "money",
+      "mother",
+      "much",
+      "must",
+      "name",
+      "never",
+      "new",
+      "not",
+      "now",
+      "of",
+      "off",
+      "old",
+      "on",
+      "other",
+      "play",
+      "please",
+      "put",
+      "sad",
+      "she",
+      "sit",
+      "so",
+      "son",
+      "take",
+      "teach",
+      "tell",
+      "thank",
+      "that",
+      "then",
+      "there",
+      "things",
+      "this",
+      "thought",
+      "time",
+      "to",
+      "tomorrow",
+      "touch",
+      "toys",
+      "very",
+      "want",
+      "wash",
+      "water",
+      "well",
+      "when",
+      "who",
+      "will",
+      "with",
+      "work",
+      "would"
+     ],
+     "names": [
+      "Abel",
+      "Meri"
+     ],
+     "words": [
+      {
+       "page": 2,
+       "word": "arm",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "doctor",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "car",
+       "layer": "story",
+       "book_count": 1
+      },
+      {
+       "page": 6,
+       "word": "clean",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "pay",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "sorry",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "angry",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "sister",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       1,
+       9
+      ],
+      "prompt_ko": "아벨이 인형 팔을 잡아당겨 팔이 떨어지는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       9,
+       7,
+       10
+      ],
+      "prompt_ko": "아벨이 의사의 큰 차를 닦는 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       7,
+       10,
+       11
+      ],
+      "prompt_ko": "아벨이 동생에게 인형을 돌려주고 사과하는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I can clean the car.",
+     "question_ko": "아벨은 무엇을 닦았을까요?"
+    },
+    "home_mission_ko": "속상하게 한 사람에게 미안하다고 말해 보세요."
+   }
+  },
+  {
+   "bookId": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+   "bundleId": "a641cd4c-ccab-4c53-b042-f1618eb4f875",
+   "revision": 1,
+   "title": "Anansi and Vulture",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "investigate"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Anansi the Spider, and Rabbit were friends. They lived in a peaceful village in the mountains. Rabbit owned a big farm with lots of vegetables and fruit. Even though Rabbit shared generously with his friend, Anansi was unhappy and jealous."
+    },
+    {
+     "illustration": 1,
+     "text": "So Anansi thought of a clever plan to take over Rabbit's farm. Soon Rabbit was left poor and homeless. Anansi was the proud owner of all Rabbit's land, vegetables, and fruit."
+    },
+    {
+     "illustration": 2,
+     "text": "Anansi went to the market to sell his fruit and vegetables. He made so much money that he filled a big basket with it! With some of the money, he bought maize for his family, and put it on top of the money in the basket."
+    },
+    {
+     "illustration": 3,
+     "text": "Anansi happily headed home with his basket on his head, singing. He was thinking about all the things he was going to buy with his money."
+    },
+    {
+     "illustration": 4,
+     "text": "On the way, it started to drizzle. Soon the drizzle turned into a heavy downpour. Anansi the Spider left his basket on the side of the road to shelter under a tree. But from there he kept a close watch on his precious basket."
+    },
+    {
+     "illustration": 5,
+     "text": "It started to rain even more heavily, and Anansi was getting cold and wet. So he ran into a hole. \"I will stay in this hole until the rain stops,\" said Anansi to himself. \"At least my money is protected by the maize I put on top of it.\""
+    },
+    {
+     "illustration": 6,
+     "text": "A little while later, Vulture was flying around and spotted the basket on the side of the road. He saw that there was money and maize in the basket. So he covered the basket with his wings and waited for the rain to stop."
+    },
+    {
+     "illustration": 7,
+     "text": "Anansi saw Vulture sitting on his basket. \"Oh thank you, my friend, for protecting my basket,\" he said to the Vulture. \"Excuse me, Anansi, did I hear you right?\" asked Vulture. \"Your basket? This basket is mine! I found it here on the road side!\" Anansi could not believe his ears! \"It's mine, I tell you!\""
+    },
+    {
+     "illustration": 8,
+     "text": "Furious, Anansi reported the theft to the chief. But Vulture said to the chief and his elders, \"How could anyone leave a basket full of money and maize unguarded on the road?\" \"But I was watching my basket. It's my money and my maize!\" said Anansi. \"I was looking after the basket when you came and said it was yours!\" replied Vulture."
+    },
+    {
+     "illustration": 9,
+     "text": "When the chief and his elders had listened carefully to both sides, they sent Anansi and Vulture away. They discussed the story for a long time. Eventually they reached a decision."
+    },
+    {
+     "illustration": 10,
+     "text": "They summoned Anansi and the Vulture again. \"We believe Vulture's story,\" they said. \"He is not the thief. You were trying to claim something that was not yours.\" Anansi could not believe his ears! He burst into tears."
+    },
+    {
+     "illustration": 11,
+     "text": "The news soon spread that the judgement had gone against Anansi. As he walked away, he heard Rabbit laughing and laughing. Rabbit went back to his farm and grew fruit and vegetables. But Anansi was poor again, with no friends."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "그림 열두 장을 이야기가 흘러간 순서대로 놓아 보게 해 주세요."
+    },
+    "level": 4,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "money",
+     "rain",
+     "tree",
+     "poor"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "village",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "after",
+      "again",
+      "against",
+      "all",
+      "anyone",
+      "around",
+      "as",
+      "at",
+      "away",
+      "back",
+      "believe",
+      "both",
+      "burst",
+      "but",
+      "buy",
+      "by",
+      "carefully",
+      "close",
+      "cold",
+      "could",
+      "decision",
+      "ears",
+      "elders",
+      "even",
+      "family",
+      "for",
+      "friend",
+      "friends",
+      "from",
+      "fruit",
+      "full",
+      "going",
+      "happily",
+      "he",
+      "head",
+      "hear",
+      "heavy",
+      "himself",
+      "home",
+      "in",
+      "into",
+      "land",
+      "later",
+      "least",
+      "leave",
+      "little",
+      "lots",
+      "mine",
+      "mountains",
+      "much",
+      "news",
+      "not",
+      "of",
+      "oh",
+      "on",
+      "over",
+      "owner",
+      "plan",
+      "poor",
+      "proud",
+      "put",
+      "rain",
+      "right",
+      "road",
+      "sell",
+      "side",
+      "sides",
+      "so",
+      "some",
+      "something",
+      "soon",
+      "spread",
+      "stay",
+      "stop",
+      "stops",
+      "story",
+      "take",
+      "tears",
+      "tell",
+      "thank",
+      "that",
+      "there",
+      "they",
+      "things",
+      "this",
+      "though",
+      "thought",
+      "time",
+      "to",
+      "top",
+      "tree",
+      "under",
+      "until",
+      "village",
+      "watch",
+      "way",
+      "we",
+      "wet",
+      "when",
+      "while",
+      "will",
+      "wings",
+      "with"
+     ],
+     "names": [
+      "Anansi",
+      "Rabbit",
+      "Vulture"
+     ],
+     "words": [
+      {
+       "page": 3,
+       "word": "basket",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "money",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "thief",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "hole",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "farm",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "market",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "clever",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "vegetables",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       4
+      ],
+      "prompt_ko": "아난시가 비를 피해 나무 아래에 서 있는 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       6,
+       9
+      ],
+      "prompt_ko": "독수리가 바구니 위에 날개를 덮고 앉은 장면을 찾아 보세요."
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       10,
+       7
+      ],
+      "prompt_ko": "아난시가 눈물을 터뜨린 장면은 어디일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see the rain.",
+     "question_ko": "이야기에서 하늘에서 내린 것은 무엇일까요?"
+    },
+    "home_mission_ko": "내 것이 아닌 것을 내 것이라고 하면 어떻게 되는지 이야기해 보기"
+   }
+  }
+ ]
+}

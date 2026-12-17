@@ -1,0 +1,3200 @@
+{
+ "items": [
+  {
+   "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "bundleId": "8f39bb3a-16d1-40bf-86ea-7daccfbfc8a8",
+   "revision": 1,
+   "title": "Counting on Moru",
+   "slate": {
+    "at": "2026-12-16T21:27:39.502Z",
+    "stem": true,
+    "type": "story",
+    "basis": "three_ai_majority",
+    "shelf": "이야기",
+    "stage": 4,
+    "votes": {
+     "a": [
+      "story",
+      false
+     ],
+     "b": [
+      "story",
+      true
+     ],
+     "c": [
+      "story",
+      true
+     ]
+    },
+    "review": "ai_review",
+    "judge_c": {
+     "ai_model": "claude-opus-5.5-subagent",
+     "evidence": "모루가 나무 타기·곤충 잡기(파리·메뚜기·나비)·연날리기를 좋아함",
+     "images_viewed": false
+    },
+    "approval": "play-curation-20261217-c3",
+    "stem_loop": "investigate"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Moru had strong likes and dislikes. When he liked something, he loved it. And when he did not like something, he absolutely hated it. No one could make him do things that he did not want to do and no one could stop him from doing what he wanted to do."
+    },
+    {
+     "illustration": 1,
+     "text": "Moru liked to climb trees and steal raw mangoes. He would creep along the branch pretending to be a cheetah in a deep dark jungle. He enjoyed catching insects - the blue green bottle fly with the big shiny head, the thin and crisp grasshopper, and the yellow butterfly whose colour came off like powder on his fingers. Moru loved flying kites, the higher the better. He would climb to the tallest terrace to get his kite to soar far above the clouds like a brilliant eagle trying to reach the sun."
+    },
+    {
+     "illustration": 2,
+     "text": "Moru liked numbers. Number 1 looked thin and lonely; 10 0w as fat and wealthy. How graceful 9 was, even more so when she stood next to 1 and became 19 . Numbers were like an unending staircase. Moru imagined climbing them one by one by one, racing up, sometimes two, sometimes three or four or more steps at a time."
+    },
+    {
+     "illustration": 3,
+     "text": "When he was tired, he saw himself sliding down the banister with the numbers waving at him. Unlike rice at lunchtime, which often finished before anyone was even half full, unlike friends who had to go home just as soon as the game was starting to be fun, numbers were always there. Unending and infinitely fun, to be juggled, sorted, matched, shared, laid out in a row, thrown away, put together and taken apart."
+    },
+    {
+     "illustration": 4,
+     "text": "Moru liked going to school because many of his friends went too. He liked getting up in the morning and having somewhere to go. He liked the big playground but he did not like going to class. He did not like the teacher. He felt trapped in the room. The children could not ask questions, they could not move around and they could not speak when they wanted to say things. The teacher was bad-tempered. Moru felt that the teacher did not like the children at all. Maybe he did not even like being a teacher or coming to a school. In any case, children did not like the teacher either."
+    },
+    {
+     "illustration": 5,
+     "text": "Every morning, the teacher wrote things on the blackboard. In a loud voice, he told the children to copy it down on their slates. Then he would go outside. If the boys could copy his things from the blackboard nicely, the teacher looked at it. If they could not do it, the teacher got angry. When he was angry, he would call the children names and if he got very angry he would hit them hard."
+    },
+    {
+     "illustration": 6,
+     "text": "One day, the teacher wrote some sums on the board. The sums were easy but they were boring. Moru did not feel like doing them and he did not have a slate. His slate had broken and his mother did not have the money to buy a new one. Instead he counted the hundreds of ants that were climbing the wall. He looked at the tree outside and noticed that the leaves were perfect. Perfect leaves had perfect shadows. In his mind, Moru counted how many broken bricks there were along the school’s compound wall. He calculated that if each brick costed five rupees it would take more than one thousand rupees to fill in all the gaps and broken spaces in the wall."
+    },
+    {
+     "illustration": 7,
+     "text": "\"Moru!\" scolded the teacher. \"Why are you not doing anything?\" Moru looked blank. \"Where is your slate? Why haven’t you brought one to school?\" shouted the teacher. Moru could see that the teacher was angry with him. Moru replied, \"My old slate broke and I don’t have the money to buy a new one.\" The teacher was angry and gave Moru a sharp tap with the stick in his hand."
+    },
+    {
+     "illustration": 8,
+     "text": "Moru continued softly, \"Even if I had a slate I won't do the sums because I don't want to.\" The teacher was furious. He slapped Moru. Moru's cheek burned bright red. Sudden hot tears sprang into his eyes. He stood up and ran out of the room, down the verandah, across the dusty playground, through the broken gate and away."
+    },
+    {
+     "illustration": 9,
+     "text": "The next morning, Moru's mother woke him up in time for school. But Moru would not get up. He lay on the narrow bed with his eyes tightly shut. Next day it was the same story, and the next day and the next. No one could persuade Moru to go back to school. One week passed and then one month. Moru sat on the wall in front of his house."
+    },
+    {
+     "illustration": 10,
+     "text": "Sometimes he would disappear into the market for hours. He would try to fly his kite from the terrace but it was no fun because the sky was empty. His mother scolded him, his brother teased him, his grandmother begged him, his uncle bribed him and his friends coaxed him. But nobody could persuade him to return to school."
+    },
+    {
+     "illustration": 11,
+     "text": "The rains came and school opened after the summer vacation. Every one thought Moru would go back to school with all the children. \"No,\" said Moru very firmly. A year passed. Every one gave up on Moru. Perhaps Moru gave up on himself too. Instead, he began to do other things."
+    },
+    {
+     "illustration": 12,
+     "text": "He would go to the market and give the vegetable sellers a hard time. He would gang up with other children like him who had left school and tease and taunt the children who were going to school. He would make paper airplanes out of the school notebooks of his friends. He would go up on the terrace and hit unsuspecting people who were passing by with pellets from his sling."
+    },
+    {
+     "illustration": 13,
+     "text": "One day, the old teacher left. A new young teacher came in his place. That day Moru was sitting on the wall watching the children go to school. No one asked him anymore why he did not go with them. Instead, children avoided him because they were afraid that he would bother them."
+    },
+    {
+     "illustration": 14,
+     "text": "The teacher was passing by. Moru looked at the teacher. The teacher looked at Moru Neither smiled and neither frowned. The next day, at the same time and the same place, Moru looked down from the wall. The teacher looked up at him and smiled. It was a small smile. Moru jumped from the wall and ran away."
+    },
+    {
+     "illustration": 15,
+     "text": "A few days later, the teacher was passing by. He was carrying a huge bag. The bag was very heavy. The teacher was having a difficult time. Moru scratched his head. The teacher passed him by slowly. Moru thought and then he ran behind the teacher. Without saying anything, he took hold of one end of the bag. The teacher was relieved and together they were able to get the heavy load to the school quickly."
+    },
+    {
+     "illustration": 16,
+     "text": "Inside the school , the bag was carefully put on the teacher’s table. The teacher opened the bag and let Moru look inside. There were many many books, colourful books of all sizes and shapes. They felt shiny and smelt new. \"Can you help me to take them out?\" asked the teacher."
+    },
+    {
+     "illustration": 17,
+     "text": "Moru began bringing out the books. There were books with stories in them, with pictures on the cover. Some were written in large letters. Some books had so much in them that the words had to be squeezed into the pages. Moru felt his excitement rising. He had not touched a book in two years."
+    },
+    {
+     "illustration": 18,
+     "text": "The next day, Moru waited till school was over and all the children had left. The teacher was alone. Moru went in quietly and stood by the door. The school seemed ghostly when all the noise and laughter and shouting was gone. The teacher looked up and said, \"Good you have come. I need your help.\" Moru was curious. What kind of help could the teacher need? He had many, many children in his school to help him. In a very matter of fact kind of voice the teacher said, \"Can you help me sort out the books?\""
+    },
+    {
+     "illustration": 19,
+     "text": "Moru sat on the floor. The books were all around him. There were so many storybooks. He put the animal ones together. The leopard storybook would feel more comfortable with the elephants and camels. The fairytales could sit with the stories about gods and goddesses. The adventure stories sat on their own. Or maybe they should go with the heroes and famous people?"
+    },
+    {
+     "illustration": 20,
+     "text": "Then came the books with numbers. Moru's eyes and fingers slowed down. The fat numbers danced with the thin ones. Two digits balanced one on top of the other like an unsteady building still waiting for the base to be filled. The multiplication sums looked short and squat and got fatter and fatter at the bottom as the numbers got bigger. Division was just the opposite. You began with a lot and then if you were careful, you worked it down to create a long thin graceful tail. If you were lucky there would be nothing left. One by one all the numbers and their tricks came back to Moru."
+    },
+    {
+     "illustration": 21,
+     "text": "It was dark and the school had no lights. \"You have to go home now, Moru, but you can come back tomorrow,\" said the teacher. \"But can you come when the children are here please?\" Next day, soon after school started, Moru came. The children were surprised to see him and a little scared. By now Moru was famous as a ‘dada’ of the neighbourhood. \"I have someone to help me now,\" said the teacher. He put Moru with the younger children. There were books in which the children were supposed to write. \"Please, can you help the children arrange these numbers in ascending and descending order?\" The little kids scrambled around Moru; they were amazed that a tough fellow like Moru knew so much."
+    },
+    {
+     "illustration": 22,
+     "text": "Moru made the children stand in a line - the smallest children at one end and the tallest ones at the other end. He gave them numbers to hold. Now it was easy. Just like with short children and tall children, it is easy to know who to put where, it was the same with the numbers. Every day Moru would come for a little while and every day the teacher would give him a bigger and bigger task to do. Every day he found his love for numbers was getting stronger and every day his excitement and skill was being absorbed by the little children."
+    },
+    {
+     "illustration": 23,
+     "text": "One month later, Moru's mother was looking for him in the middle of the morning. He was nowhere to be found. She looked on the terrace but he was not there. She looked on the wall where he normally sat dangling his feet, but only his kites were resting there."
+    },
+    {
+     "illustration": 24,
+     "text": "She looked up on the mango tree, the leaves rustled in the breeze but there was no Moru on the branches. She went to the market but all the vegetable sellers were selling their vegetables without being bothered by the usual gang of boys. Finally, she walked down the lane and happened to look into the window of the school."
+    },
+    {
+     "illustration": 25,
+     "text": "There was Moru. His head was down, and he was looking carefully into his notebook. There was a frown of concentration on his forehead and a deep look of absorption in his eyes. He was busy solving complicated mathematics problems along with all the other children of his age. The teacher looked out too, and he smiled his soft warm smile at Moru's mother. She smiled back happily. Moru was in school again. This time he was learning more and more. And most importantly, this time he was loving it."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "모루가 학교로 돌아오기까지 그림을 차례대로 놓아 보게 해 주세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "number",
+     "school",
+     "teacher",
+     "book"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "day",
+     "illustration": 6
+    },
+    "premeet": {
+     "met": [
+      "able",
+      "about",
+      "above",
+      "across",
+      "adventure",
+      "afraid",
+      "after",
+      "again",
+      "age",
+      "all",
+      "alone",
+      "along",
+      "always",
+      "an",
+      "ants",
+      "any",
+      "anymore",
+      "anyone",
+      "anything",
+      "apart",
+      "around",
+      "as",
+      "ask",
+      "at",
+      "away",
+      "back",
+      "bad",
+      "bag",
+      "be",
+      "because",
+      "bed",
+      "before",
+      "behind",
+      "being",
+      "bigger",
+      "board",
+      "book",
+      "books",
+      "bottle",
+      "bottom",
+      "boys",
+      "branch",
+      "branches",
+      "brick",
+      "bricks",
+      "bright",
+      "brother",
+      "building",
+      "but",
+      "butterfly",
+      "buy",
+      "by",
+      "call",
+      "careful",
+      "carefully",
+      "case",
+      "cheek",
+      "class",
+      "climb",
+      "clouds",
+      "colour",
+      "colourful",
+      "come",
+      "could",
+      "cover",
+      "create",
+      "dark",
+      "day",
+      "days",
+      "deep",
+      "disappear",
+      "do",
+      "door",
+      "down",
+      "dusty",
+      "each",
+      "easy",
+      "either",
+      "elephants",
+      "empty",
+      "end",
+      "even",
+      "every",
+      "eyes",
+      "fact",
+      "far",
+      "fat",
+      "feel",
+      "few",
+      "fill",
+      "finally",
+      "fingers",
+      "floor",
+      "fly",
+      "for",
+      "friends",
+      "from",
+      "front",
+      "frown",
+      "full",
+      "fun",
+      "game",
+      "gaps",
+      "gate",
+      "get",
+      "give",
+      "go",
+      "going",
+      "good",
+      "grandmother",
+      "grasshopper",
+      "half",
+      "hand",
+      "happily",
+      "hard",
+      "have",
+      "he",
+      "head",
+      "heavy",
+      "help",
+      "heroes",
+      "himself",
+      "hit",
+      "hold",
+      "home",
+      "hot",
+      "hours",
+      "house",
+      "huge",
+      "hundreds",
+      "if",
+      "in",
+      "insects",
+      "inside",
+      "instead",
+      "into",
+      "jungle",
+      "just",
+      "kids",
+      "kind",
+      "kite",
+      "kites",
+      "know",
+      "large",
+      "later",
+      "lay",
+      "leaves",
+      "leopard",
+      "let",
+      "letters",
+      "lights",
+      "like",
+      "likes",
+      "line",
+      "little",
+      "lonely",
+      "look",
+      "lot",
+      "loud",
+      "love",
+      "lucky",
+      "make",
+      "mango",
+      "mangoes",
+      "market",
+      "matter",
+      "maybe",
+      "middle",
+      "mind",
+      "money",
+      "month",
+      "morning",
+      "most",
+      "mother",
+      "move",
+      "much",
+      "names",
+      "need",
+      "new",
+      "nobody",
+      "noise",
+      "not",
+      "notebooks",
+      "nothing",
+      "now",
+      "nowhere",
+      "number",
+      "of",
+      "off",
+      "often",
+      "old",
+      "on",
+      "ones",
+      "only",
+      "order",
+      "other",
+      "out",
+      "outside",
+      "over",
+      "own",
+      "pages",
+      "paper",
+      "people",
+      "perfect",
+      "perhaps",
+      "pictures",
+      "place",
+      "please",
+      "problems",
+      "put",
+      "questions",
+      "quickly",
+      "quietly",
+      "rains",
+      "reach",
+      "return",
+      "rice",
+      "room",
+      "row",
+      "say",
+      "sellers",
+      "shapes",
+      "sharp",
+      "she",
+      "shiny",
+      "should",
+      "shut",
+      "sit",
+      "sizes",
+      "sky",
+      "slowly",
+      "smile",
+      "so",
+      "soft",
+      "softly",
+      "some",
+      "someone",
+      "something",
+      "sometimes",
+      "somewhere",
+      "soon",
+      "spaces",
+      "speak",
+      "stand",
+      "steal",
+      "steps",
+      "stick",
+      "still",
+      "stop",
+      "stories",
+      "story",
+      "strong",
+      "sudden",
+      "summer",
+      "sun",
+      "table",
+      "tail",
+      "take",
+      "tap",
+      "task",
+      "teacher",
+      "tears",
+      "tease",
+      "than",
+      "that",
+      "then",
+      "there",
+      "they",
+      "thin",
+      "things",
+      "this",
+      "thought",
+      "thousand",
+      "through",
+      "till",
+      "time",
+      "to",
+      "together",
+      "tomorrow",
+      "too",
+      "top",
+      "tough",
+      "tree",
+      "trees",
+      "tricks",
+      "try",
+      "uncle",
+      "up",
+      "usual",
+      "vegetable",
+      "vegetables",
+      "very",
+      "voice",
+      "wall",
+      "want",
+      "warm",
+      "week",
+      "what",
+      "when",
+      "while",
+      "who",
+      "why",
+      "window",
+      "with",
+      "without",
+      "words",
+      "would",
+      "write",
+      "year",
+      "years",
+      "young"
+     ],
+     "names": [
+      "Moru"
+     ],
+     "words": [
+      {
+       "page": 3,
+       "word": "numbers",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "school",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 13,
+       "word": "notebook",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 19,
+       "word": "curious",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 20,
+       "word": "famous",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 26,
+       "word": "busy",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 18,
+       "word": "excitement",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "angry",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       7,
+       2,
+       4
+      ],
+      "prompt_ko": "선생님이 석판이 어디 있느냐고 모루를 꾸짖는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       14,
+       15
+      ],
+      "prompt_ko": "모루가 선생님의 무거운 가방을 함께 드는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 2,
+      "choices": [
+       25,
+       20,
+       22
+      ],
+      "prompt_ko": "아이들을 키 순서로 세우고 숫자를 나눠 주는 장면은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like a tree.",
+     "question_ko": "나무를 좋아하던 모루처럼 여러분은 무엇이 좋은지 말해 보게 해 주세요."
+    },
+    "home_mission_ko": "모루처럼 숫자 카드를 줄 세워 보며 이야기를 이어 말해 보세요."
+   }
+  },
+  {
+   "bookId": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+   "bundleId": "1014174d-7c0e-45ae-a518-4f47bfe2114d",
+   "revision": 1,
+   "title": "THE TRAITOR",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "It was a sunny summer morning, a group of boys were playing cricket in an open field. The wind was blowing softly. The environment was tense, Conner, a boy of age twelve with green eyes, blond hair and a slim body, and his team needed six runs out of two balls. Even the birds had stopped chirping and the leaves stopped rustling, even they were enjoying the match. Conner"
+    },
+    {
+     "illustration": 1,
+     "text": "My life was going great. I had great parents, cool mates and of course cricket. But what fancied me the most was he. He was a ten years blonde, with blue eyes and a beautiful smile. He was Adrian Drake. He"
+    },
+    {
+     "illustration": 2,
+     "text": "I called \"Lilya.\" I pedaled Lilya as fast as I could. I reached his house in about 10 minutes. I saw a man in green uniform taking Adrian away, another one beating his father and another one pulling his"
+    },
+    {
+     "illustration": 3,
+     "text": "By then I had joined Army and was at captain's rank. My battalion had been chosen to fight on the northern front. I leading my battalion reached the northern front in about five days. The Trixa's army had already reached there. At once the war started, we weren't even to take our position properly. Our army was at great disadvantage. On the first day we were at a"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "어린 시절에서 군인이 되기까지 이야기의 차례를 떠올려 보세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "morning",
+     "boy",
+     "house",
+     "father",
+     "summer",
+     "eye"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "morning",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "age",
+      "already",
+      "an",
+      "another",
+      "as",
+      "at",
+      "away",
+      "balls",
+      "beautiful",
+      "birds",
+      "body",
+      "boy",
+      "boys",
+      "but",
+      "by",
+      "cool",
+      "could",
+      "course",
+      "day",
+      "days",
+      "even",
+      "eyes",
+      "fast",
+      "father",
+      "field",
+      "front",
+      "going",
+      "great",
+      "group",
+      "hair",
+      "he",
+      "house",
+      "in",
+      "leaves",
+      "life",
+      "man",
+      "match",
+      "minutes",
+      "morning",
+      "most",
+      "of",
+      "on",
+      "once",
+      "open",
+      "out",
+      "position",
+      "runs",
+      "softly",
+      "take",
+      "then",
+      "there",
+      "they",
+      "to",
+      "we",
+      "what",
+      "with",
+      "years"
+     ],
+     "names": [
+      "Conner",
+      "Adrian Drake",
+      "Lilya"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "cricket",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "team",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "wind",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "smile",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "sunny",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "summer",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "parents",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "mates",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       3
+      ],
+      "prompt_ko": "여름 아침 들판에서 아이들이 크리켓을 하는 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       3
+      ],
+      "prompt_ko": "군인이 되어 북쪽 전선에 도착한 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       1
+      ],
+      "prompt_ko": "아드리안의 집에서 군복 입은 사람이 그를 데려가는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like the morning.",
+     "question_ko": "여름 아침에 무엇을 하고 싶나요?"
+    },
+    "home_mission_ko": "여름 아침에 하고 싶은 운동 놀이를 가족과 이야기해 보기"
+   }
+  },
+  {
+   "bookId": "eb4feef0-0bb3-44d9-b196-e2834430764d",
+   "bundleId": "cf6e8730-ed23-497b-8c75-87f5fba6905e",
+   "revision": 1,
+   "title": "Who Stole Bhaiya's Smile?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Chiru and Bhaiya used to play all the time. They’d explore caves under the staircase and fight the aliens on the mango tree in the backyard."
+    },
+    {
+     "illustration": 1,
+     "text": "Bhaiya always made Chiru laugh. “Mangasura is from Mars and she is here to destroy your house! Ha-ha!” Bhaiya roared. “Aaaah! I will trap and gobble up Mangasura. Bahahahaha!” Chiru said."
+    },
+    {
+     "illustration": 2,
+     "text": "But it’s been a long time since Chiru and Bhaiya have played together. Bhaiya doesn’t like playing with anyone these days! “Why don’t you feel like playing?” Chiru yells at Bhaiya. “I don’t want to,\" Bhaiya says. \"I am stuck with this big monster on my back.”"
+    },
+    {
+     "illustration": 3,
+     "text": "Chiru names the monster Dukduk. “Dukduk must be mean and grumpy,” Chiru thinks. “It feels like he's swallowed up Bhaiya’s smile.” Dukduk always seems to be with Bhaiya. “Tell your monster to go away! I don’t like him,” Chiru says."
+    },
+    {
+     "illustration": 4,
+     "text": "Sometimes, Dukduk grows bigger than a truck. Bhaiya gets angry about everything on those days. He even chews his food angrily!"
+    },
+    {
+     "illustration": 5,
+     "text": "Mama thinks she knows how to make Bhaiya feel better. “You should go out for a walk. The fresh air will do you good,” Mama says."
+    },
+    {
+     "illustration": 6,
+     "text": "On other days Dukduk seems to be holding on to Bhaiya. He doesn’t even let Bhaiya get out of bed."
+    },
+    {
+     "illustration": 7,
+     "text": "Papa keeps asking Bhaiya about his mood and telling him how to fix it. “What’s wrong, why aren’t you eating your food?” Papa says. “Eat well and your problem will go away.”"
+    },
+    {
+     "illustration": 8,
+     "text": "There are days when Dukduk is small and floats around like a kite. Then Bhaiya gets out of bed and plays with Chiru. But he gets tired very fast."
+    },
+    {
+     "illustration": 9,
+     "text": "Nani and Nana tell Bhaiya what is wrong with him. “Arre, you kids and your problems. In my day, we were tougher!” Nani says. “You are just too distracted,” Nana says."
+    },
+    {
+     "illustration": 10,
+     "text": "“It’s all in your head. You just have to put your mind to it and you will snap out of it,” everyone says. “I will try,” Bhaiya says. “It isn’t that easy.”"
+    },
+    {
+     "illustration": 11,
+     "text": "Chiru tries distracting Bhaiya. “Look at this new book, Bhaiya! Aren’t the pictures pretty?\" Chiru says. “They are okay, Chiru.” Bhaiya says."
+    },
+    {
+     "illustration": 12,
+     "text": "“Bhaiya, have you seen the new train set?” Chiru squeals. “Hmm, nice,” Bhaiya says. “Mangasura is here! Run, Bhaiya,” Chiru yells. “Not now, Chiru. I don’t want to play,” Bhaiya says."
+    },
+    {
+     "illustration": 13,
+     "text": "“Dukduk is making him sad and angry,” Chiru thinks. She throws a pillow at Dukduk. “Take that, you horrible thing! Get away from Bhaiya. G ive back his smile.”"
+    },
+    {
+     "illustration": 14,
+     "text": "It is Bhaiya’s birthday today. Chiru has baked a cake. “Thank you, Chiru,” Bhaiya smiles. Chiru frowns. Bhaiya’s smile is very different these days."
+    },
+    {
+     "illustration": 15,
+     "text": "Chiru sits next to Bhaiya. “Is your new friend making you unhappy?” Bhaiya nods."
+    },
+    {
+     "illustration": 16,
+     "text": "“I feel like being happy, but it’s hard work on most days,” Bhaiya explains. “How long do you think your friend will stay?” Chiru asks. “I don’t know,” says Bhaiya."
+    },
+    {
+     "illustration": 17,
+     "text": "“It’s okay,” Chiru says. “We can play whenever you feel like.” Bhaiya smiles his old smile. Dukduk becomes smaller."
+    },
+    {
+     "illustration": 18,
+     "text": "Now Bhaiya is even getting help from Doctor Aunty."
+    },
+    {
+     "illustration": 19,
+     "text": "Dukduk is still there. On some rare days, he is big. Chiru waits for them to pass. M ostly, Dukduk is small, and on those days Bhaiya likes to play."
+    },
+    {
+     "illustration": 20,
+     "text": "Dukduk = Depression When you break your arm or have a cough, you take medicine to feel better. The brain, like any other organ, can get hurt and may need help to heal. Sometimes we feel sad. We cry, we sulk and we get angry, but the mood passes and we feel better. It is normal to feel sad. Some of us have a sadness that stays for a long time. The brain helps us think, act and feel. When we are sad all the time, it changes our behaviour. We don’t feel like doing anything. It makes us feel unwanted. It may feel like a big monster is sitting on you. It even feels like the monster will never go away. This monster is called depression. When you see someone who is sad for no reason, talk to them. Tell them that you may not understand how it feels, but you can see it is hard and you would like to help. If you feel that way, tell your family and friends. It also helps to talk to someone like a psychologist or psychiatrist."
+    },
+    {
+     "illustration": 21,
+     "text": ""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "바이야의 기분이 달라지는 순서대로 장면을 놓아 보세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "tree",
+     "bed",
+     "food",
+     "doctor",
+     "birthday",
+     "friend"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "tree",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "air",
+      "aliens",
+      "all",
+      "also",
+      "always",
+      "angrily",
+      "angry",
+      "any",
+      "anyone",
+      "anything",
+      "arm",
+      "around",
+      "asks",
+      "at",
+      "away",
+      "back",
+      "be",
+      "becomes",
+      "behaviour",
+      "being",
+      "bigger",
+      "book",
+      "break",
+      "but",
+      "cake",
+      "caves",
+      "changes",
+      "chews",
+      "cough",
+      "cry",
+      "day",
+      "days",
+      "destroy",
+      "do",
+      "easy",
+      "eat",
+      "even",
+      "everyone",
+      "everything",
+      "explains",
+      "explore",
+      "family",
+      "fast",
+      "feel",
+      "feels",
+      "fix",
+      "floats",
+      "for",
+      "fresh",
+      "friends",
+      "from",
+      "frowns",
+      "get",
+      "gets",
+      "go",
+      "gobble",
+      "good",
+      "grows",
+      "grumpy",
+      "ha",
+      "hard",
+      "have",
+      "he",
+      "head",
+      "help",
+      "helps",
+      "hmm",
+      "house",
+      "hurt",
+      "if",
+      "in",
+      "just",
+      "keeps",
+      "kids",
+      "kite",
+      "know",
+      "knows",
+      "laugh",
+      "let",
+      "like",
+      "likes",
+      "look",
+      "make",
+      "makes",
+      "mama",
+      "mango",
+      "may",
+      "mean",
+      "medicine",
+      "mind",
+      "mood",
+      "most",
+      "must",
+      "names",
+      "need",
+      "never",
+      "new",
+      "nice",
+      "nods",
+      "not",
+      "now",
+      "of",
+      "okay",
+      "old",
+      "on",
+      "other",
+      "out",
+      "papa",
+      "pass",
+      "passes",
+      "pictures",
+      "pillow",
+      "play",
+      "plays",
+      "pretty",
+      "problem",
+      "problems",
+      "put",
+      "rare",
+      "reason",
+      "run",
+      "says",
+      "seems",
+      "set",
+      "she",
+      "should",
+      "since",
+      "sits",
+      "smile",
+      "smiles",
+      "snap",
+      "some",
+      "someone",
+      "sometimes",
+      "stay",
+      "stays",
+      "still",
+      "take",
+      "talk",
+      "tell",
+      "than",
+      "thank",
+      "that",
+      "then",
+      "there",
+      "they",
+      "thing",
+      "think",
+      "thinks",
+      "this",
+      "throws",
+      "time",
+      "to",
+      "today",
+      "together",
+      "too",
+      "train",
+      "trap",
+      "tries",
+      "truck",
+      "try",
+      "under",
+      "understand",
+      "up",
+      "very",
+      "waits",
+      "walk",
+      "want",
+      "way",
+      "we",
+      "well",
+      "what",
+      "when",
+      "whenever",
+      "who",
+      "why",
+      "will",
+      "with",
+      "work",
+      "would",
+      "wrong",
+      "yells"
+     ],
+     "names": [
+      "Chiru",
+      "Bhaiya",
+      "Dukduk",
+      "Mangasura"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "tree",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "bed",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "food",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 19,
+       "word": "doctor",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 15,
+       "word": "birthday",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 16,
+       "word": "friend",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 17,
+       "word": "happy",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 14,
+       "word": "sad",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       6
+      ],
+      "prompt_ko": "치루와 바이야가 망고나무에서 신나게 놀던 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       14,
+       6
+      ],
+      "prompt_ko": "바이야가 침대에서 일어나기 힘들어하던 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       18,
+       14
+      ],
+      "prompt_ko": "치루가 생일 케이크를 구워 준 장면은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "We play and we are happy.",
+     "question_ko": "친구와 무엇을 하면 좋을까요?"
+    },
+    "home_mission_ko": "기분이 좋지 않은 날에는 서로 어떻게 도울지 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+   "bundleId": "81207261-1760-4201-9d82-dfdf7c1f8c92",
+   "revision": 1,
+   "title": "The Last Hope",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "People have different dreams, however, sometimes the society will not allow to chase them. But, if the person is determined to achieve its dreams, then life will take it to its destiny..."
+    },
+    {
+     "illustration": 1,
+     "text": "In the kingdom of Karissa, lived a wise young man named Adrien. He was the son of an actor but wanted to become a knight. His parents forced him to practice acting and become a well-known actor. On his parents request, he was going to the acting school. His younger brother, Cameron wrote dramas, anthologies and fantasy stories and he was to become a movie writer. In the palace, lived a beautiful princess, Hannah. She was rich and had all the luxuries of life. She was happy with that but she never felt that she had freedom to go out and see the real world. She decided to leave her home for good."
+    },
+    {
+     "illustration": 2,
+     "text": "Together, Adrien and Hannah spent a whole week with adventures and freedom. But, one fateful day, a huge tornado came and trapped Hannah and with that the tornado disappeared. This news went to the king and he thought it was Adrien's fault and ordered the guards to throw him in the dungeon. Adrien kept saying, that it wasn't his fault! It was a huge storm and he was trying to save her. But, no one listened to him."
+    },
+    {
+     "illustration": 3,
+     "text": "Adrien escaped the guards and ran as fast as he can to his brother, Cameron. Once Cameron wrote a play, it went like this- \"The kingdom with princesses had to suffer from a sorcerer named Hornet. He created large and huge tornadoes and trapped the princesses. The reason was, his power came from people's fear, and princesses weren't brave enough to face him. His magic was stored in his beard and he used it to turn them into stone statues.\""
+    },
+    {
+     "illustration": 4,
+     "text": "Adrien had to save Hannah. But, if Hornet is real, then that play wasn't written by Cameron. He had to admit that he stole the book from a sorcerer who looked like a cat. He had real-life stories in his own library. He even knew some sort of chanting spells. They went to the sorcerer and pleased him to show the way to Hornet. He lived on a magical island in his castle. But it wasn't easy to reach there. They had to pass several challenges, fight against evil monsters and who knows what else they had to do."
+    },
+    {
+     "illustration": 5,
+     "text": "It was a leopard, a unique one! The leopard's name is Jig, who knew all the ways through the Magical World. Adrien asked, \"Can you tell me where to find The Magical shield?\" \"Yes, why not!\" replied Jig. \"I'm the keeper of the magical shield. If you're going to use it wisely, I shall give it to you. But, remember, you do something wrong with it, there'll be a price to pay.\" \"Thank you Jig.\" Adrien took the sword and decided to continue with their journey but before that, he asked one last thing. \"Where is Hornet's palace?\" Jig gave them a map leading to his castle. They thanked the leopard for his generosity and started there journey to Hornet's palace."
+    },
+    {
+     "illustration": 6,
+     "text": "It was a leopard, a unique one! The leopard's name is Jig, who knew all the ways through the Magical World. Adrien asked, \"Can you tell me where to find The Magical shield?\" \" Yes, why not!\" replied Jig. I'm the keeper of the magical shield. If you're going to use it wisely, I shall give it to you. But, remember, you do something wrong with it, there'll be a price to pay.\" \"Thank you Jig.\" Adrien took the sword and decided to continue with their journey but before that, he asked one last thing. \"Where is Hornet's palace?\" Jig gave them a map leading to his castle. They thanked the leopard for his generosity and started there journey to Hornet's palace."
+    },
+    {
+     "illustration": 7,
+     "text": "Finally, they reached the castle, and it was about time, that Hornet has created a magical potion to turn Hannah into a stone statue. But Adrien stopped him and started quarreling and fought for long. But, neither Adrien was able to cut his beard nor Hornet took Adrien's shield off. Also, Hannah was about to turn into a statue."
+    },
+    {
+     "illustration": 8,
+     "text": "The Last hope, was to Adrien sacrifice himself, to save Hannah. Cameron didn't accepted it but, Adrien gave the shield to him. Adrien kept himself undefended, and when Hornet attacked him, Adrien used his sword to cut Hornet's beard and all his magic spells were reverted. Hornet was caught off guard! Unfortunately, Adrien died because he was not wearing the shield. The king arrived too, with the help of the sorcerer, but was directly teleported to exact same place where Adrien was lying dead! Hannah and Cameron burst into tears. The king said,\" He was an honorable man! A big funeral procession will be held for saving my daughter's life.\""
+    },
+    {
+     "illustration": 9,
+     "text": "THE END"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "꿈을 쫓는 아드리앵의 모험을 일어난 차례대로 맞춰 봐요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "save",
+     "brother",
+     "shield",
+     "leopard",
+     "castle"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "people",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "able",
+      "about",
+      "admit",
+      "adventures",
+      "against",
+      "all",
+      "allow",
+      "also",
+      "an",
+      "as",
+      "be",
+      "beard",
+      "beautiful",
+      "because",
+      "become",
+      "before",
+      "book",
+      "brave",
+      "burst",
+      "but",
+      "by",
+      "challenges",
+      "chase",
+      "continue",
+      "cut",
+      "day",
+      "do",
+      "dreams",
+      "easy",
+      "else",
+      "end",
+      "enough",
+      "even",
+      "face",
+      "fast",
+      "fear",
+      "finally",
+      "find",
+      "for",
+      "freedom",
+      "from",
+      "give",
+      "go",
+      "going",
+      "good",
+      "guard",
+      "guards",
+      "happy",
+      "have",
+      "he",
+      "help",
+      "himself",
+      "home",
+      "hope",
+      "huge",
+      "if",
+      "in",
+      "into",
+      "island",
+      "journey",
+      "keeper",
+      "knows",
+      "large",
+      "last",
+      "leave",
+      "library",
+      "life",
+      "like",
+      "magical",
+      "man",
+      "map",
+      "movie",
+      "name",
+      "never",
+      "news",
+      "not",
+      "of",
+      "off",
+      "on",
+      "once",
+      "out",
+      "own",
+      "palace",
+      "parents",
+      "pass",
+      "pay",
+      "people",
+      "person",
+      "place",
+      "play",
+      "power",
+      "price",
+      "reach",
+      "real",
+      "reason",
+      "remember",
+      "request",
+      "rich",
+      "school",
+      "several",
+      "shall",
+      "she",
+      "show",
+      "some",
+      "something",
+      "sometimes",
+      "son",
+      "statue",
+      "statues",
+      "stone",
+      "stories",
+      "storm",
+      "take",
+      "tears",
+      "tell",
+      "thank",
+      "that",
+      "then",
+      "there",
+      "they",
+      "thing",
+      "this",
+      "thought",
+      "through",
+      "throw",
+      "time",
+      "to",
+      "together",
+      "too",
+      "turn",
+      "unique",
+      "use",
+      "way",
+      "ways",
+      "week",
+      "well",
+      "what",
+      "when",
+      "who",
+      "whole",
+      "why",
+      "will",
+      "wise",
+      "with",
+      "world",
+      "writer",
+      "wrong",
+      "young"
+     ],
+     "names": [
+      "Adrien",
+      "Cameron",
+      "Hannah",
+      "Hornet",
+      "Jig",
+      "Karissa"
+     ],
+     "words": [
+      {
+       "page": 3,
+       "word": "save",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "brother",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "kingdom",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "king",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "shield",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "leopard",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "castle",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "magic",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       7,
+       2,
+       8
+      ],
+      "prompt_ko": "거대한 토네이도가 공주를 데려간 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       5,
+       8
+      ],
+      "prompt_ko": "표범 지그가 방패와 지도를 건네는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       7,
+       1
+      ],
+      "prompt_ko": "성에서 마법사 호넷과 맞서 싸우는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "They find the way.",
+     "question_ko": "아드리앵과 동생은 무엇을 찾아 길을 떠났나요?"
+    },
+    "home_mission_ko": "꿈을 쫓는 아드리앵 이야기를 듣고 내 꿈을 하나 말해 봐요."
+   }
+  },
+  {
+   "bookId": "12167955-503d-45ca-a5b3-3293b16369b9",
+   "bundleId": "b3e73492-f70a-4fdc-9c26-57f8082c4d9e",
+   "revision": 1,
+   "title": "The Boy Who Always Hears \"Don't!\"",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "The author, illustrator, and CANVAS encourage the sharing of this book and translation of the text, but we request that the images themselves not be altered. Thank you."
+    },
+    {
+     "illustration": 1,
+     "text": "Other children might dread hospital visits, but I, among them, would find it odd if a month passed without seeing the doctor."
+    },
+    {
+     "illustration": 2,
+     "text": "We are the children born with certain disabilities. Some say that children like us never grow old. They call me Romeo the Day Dreamer. And, as an infant, I was observed pointing to and reaching out for things beyond my grasp."
+    },
+    {
+     "illustration": 3,
+     "text": "From our rooftop, I found it a joy to watch a balloon here or there fly off from the occasional birthday celebrations of our neighbors. I also delighted in spotting birds among the clouds, butterflies hopping from flower to flower, and even rainbows."
+    },
+    {
+     "illustration": 4,
+     "text": "In my dreams, I am always in flight. My father is moved to smile each time I tell him my dreams. \"That’s the effect of watching your favorite superheroes too much on TV,\" he says. \"You always think of flying like them, even in your sleep.\""
+    },
+    {
+     "illustration": 5,
+     "text": "But as I wake up to the real world, an overpowering sadness comes over me, as I feel so alone – far from other children, far from fun and games. \"Never leave the house, Romeo.\" \"Don’t run around, or you will trip on rocks.\" \"Don’t injure yourself.\" \"Don’t get bruised.\" \"Don’t play ball as you could be hurt by your playmates, or get hit with the ball...\""
+    },
+    {
+     "illustration": 6,
+     "text": "And so, given the many things that I am forbidden to do, I prefer to go back and dwell in my dream world. In such a world, I am free to do what I wish, things I am unable to do in the real world."
+    },
+    {
+     "illustration": 7,
+     "text": "One day, a thought came to me: \"Is the world only for the strong, the talented, the quick, the brilliant, the agile?\""
+    },
+    {
+     "illustration": 8,
+     "text": "I was lucky that Father was there to console me. \"Son, remember that even if you are unable to do some things, this should not stop you from doing what you can. Your mother and I will always be here to provide support.\""
+    },
+    {
+     "illustration": 9,
+     "text": "My teachers in school were delighted to find that I could compose poems. Where does the wind move But in music? Leaves will fall But the tree stands marvelous. \"Where did those verses come from, Romeo?\" my Mother once asked. \"I’m only pretending to be Balagtas!\" I kidded in reply."
+    },
+    {
+     "illustration": 10,
+     "text": "I frequently found company in books and reading. And I wrote poem after poem in my notebooks for school. I wish to keep company with you That I might not have to remain alone. And I wonder, why would the maya fly all over And yet still find its way back to its Mother?"
+    },
+    {
+     "illustration": 11,
+     "text": "\"You are truly a poet, Son!\" Mother exclaimed when I showed her my work. She enveloped me in a tight embrace, and I had to wriggle free. \"Mother, don’t hug me too tightly, or I might get bruised!\""
+    },
+    {
+     "illustration": 12,
+     "text": "One night I wrote a poem for my parents. Why You Two are Dear to Me, by Romeo the Daydreamer You are sugar to bland coffee Salt for my favorite kare-kare Ice cubes for juice and jelly A colorful feast for a bowl of rice that’s me!"
+    },
+    {
+     "illustration": 13,
+     "text": "\"What would you like for your birthday?\" my Father asked. \"Objects that fly, Father – balloons, clouds, birds, rainbows…\" My father is an able artist. He smiled, then began work on a painting. For my birthday, he gave me the painting, alive with and full of my favorite images: balloons, clouds, birds, and other flying objects."
+    },
+    {
+     "illustration": 14,
+     "text": "That night, I was so happy that I dreamt that I was riding in a parachute kept aloft by the wind, and unable to land on the ground. \"What if I could explore the whole Philippines in one day?\" I wondered to myself. \"No playmates to bully me. No one to laugh at me. And best of all, no more things that I am forbidden to do.\""
+    },
+    {
+     "illustration": 15,
+     "text": "Someone must have heard my wish to go around the Philippines in one day. I made it to so many places that night. From the skies I saw the Banaue Rice Terraces, Mt. Mayon, and also the gentle Hundred Islands of Pangasinan."
+    },
+    {
+     "illustration": 16,
+     "text": "My eyes gladly scoured the ricefields of central Luzon, the historic churches of Ilocos, and the whales in Donsol."
+    },
+    {
+     "illustration": 17,
+     "text": "I was awed by the snaking San Juanico Bridge that connects Samar and Leyte! Mt. Apo was a majestic sight, and the Pagsanjan Falls were lovely!"
+    },
+    {
+     "illustration": 18,
+     "text": "I woke up hugging the painting to myself. I was so thirsty that I gulped down a glass of water quickly. It felt as if I had traveled far and wide! My father said I looked so happy, grinning ear to ear, in my sleep."
+    },
+    {
+     "illustration": 19,
+     "text": "\"Father, the Philippines is such a beautiful country.\" \"Really? How can you say that? We have not been around much.\" \"Oh, but in my dreams, I saw how beautiful our country is.\""
+    },
+    {
+     "illustration": 20,
+     "text": "\"Go, get dressed,\" my father said. \"We’re going somewhere.\" In a while, I was to be taken to the doctor for my regular check-up. I couldn’t wait to see my doctor and my fellow patients. I couldn’t wait to tell them about what happened in my dreams."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림 속 하늘을 나는 것들을 찾으며 낱말과 연결해 보게 해 주세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "painting",
+     "birthday",
+     "father",
+     "dream",
+     "doctor"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "painting",
+     "illustration": 13
+    },
+    "premeet": {
+     "met": [
+      "able",
+      "about",
+      "after",
+      "alive",
+      "all",
+      "alone",
+      "also",
+      "always",
+      "among",
+      "an",
+      "around",
+      "as",
+      "at",
+      "back",
+      "ball",
+      "be",
+      "beautiful",
+      "birds",
+      "book",
+      "books",
+      "born",
+      "bowl",
+      "bridge",
+      "bully",
+      "but",
+      "butterflies",
+      "by",
+      "call",
+      "check",
+      "clouds",
+      "come",
+      "comes",
+      "could",
+      "country",
+      "day",
+      "dear",
+      "do",
+      "does",
+      "down",
+      "dreams",
+      "each",
+      "ear",
+      "even",
+      "explore",
+      "eyes",
+      "fall",
+      "falls",
+      "far",
+      "feast",
+      "feel",
+      "find",
+      "flower",
+      "fly",
+      "for",
+      "free",
+      "from",
+      "full",
+      "fun",
+      "games",
+      "get",
+      "glass",
+      "go",
+      "going",
+      "ground",
+      "grow",
+      "have",
+      "he",
+      "hit",
+      "hospital",
+      "house",
+      "hug",
+      "hundred",
+      "hurt",
+      "ice",
+      "if",
+      "in",
+      "islands",
+      "joy",
+      "juice",
+      "keep",
+      "land",
+      "laugh",
+      "leave",
+      "leaves",
+      "like",
+      "lovely",
+      "lucky",
+      "might",
+      "month",
+      "move",
+      "much",
+      "music",
+      "must",
+      "myself",
+      "never",
+      "night",
+      "not",
+      "notebooks",
+      "objects",
+      "of",
+      "off",
+      "oh",
+      "old",
+      "on",
+      "once",
+      "only",
+      "other",
+      "out",
+      "over",
+      "parents",
+      "patients",
+      "places",
+      "play",
+      "provide",
+      "quick",
+      "quickly",
+      "rainbows",
+      "real",
+      "really",
+      "remain",
+      "remember",
+      "reply",
+      "request",
+      "rice",
+      "rocks",
+      "run",
+      "salt",
+      "say",
+      "says",
+      "she",
+      "should",
+      "sight",
+      "skies",
+      "sleep",
+      "smile",
+      "so",
+      "some",
+      "someone",
+      "somewhere",
+      "son",
+      "stands",
+      "still",
+      "stop",
+      "strong",
+      "such",
+      "sugar",
+      "support",
+      "teachers",
+      "tell",
+      "thank",
+      "that",
+      "themselves",
+      "then",
+      "there",
+      "they",
+      "things",
+      "think",
+      "thirsty",
+      "this",
+      "thought",
+      "tight",
+      "time",
+      "to",
+      "too",
+      "tree",
+      "trip",
+      "truly",
+      "up",
+      "visits",
+      "wait",
+      "wake",
+      "watch",
+      "water",
+      "way",
+      "we",
+      "whales",
+      "what",
+      "when",
+      "while",
+      "whole",
+      "why",
+      "wide",
+      "will",
+      "wind",
+      "wish",
+      "with",
+      "without",
+      "wonder",
+      "work",
+      "world",
+      "would",
+      "yet",
+      "yourself"
+     ],
+     "names": [
+      "Romeo"
+     ],
+     "words": [
+      {
+       "page": 4,
+       "word": "birthday",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "father",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "mother",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "dream",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "doctor",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "school",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 15,
+       "word": "happy",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       13,
+       20
+      ],
+      "prompt_ko": "아버지가 생일 선물로 그림을 그려 준 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       11,
+       13,
+       18
+      ],
+      "prompt_ko": "어머니가 시를 보고 시인이라며 안아 주는 장면은 어느 쪽일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       18,
+       20
+      ],
+      "prompt_ko": "병원에 가자고 하는 마지막 장면은 어느 쪽일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like the painting.",
+     "question_ko": "로메오가 가장 좋아한 선물은 무엇이었나요?"
+    },
+    "home_mission_ko": "아이의 꿈 이야기를 하나 들어 주고 그림으로 남겨 보세요."
+   }
+  },
+  {
+   "bookId": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+   "bundleId": "138903ae-e086-40d2-8aa4-e9cf4357fda9",
+   "revision": 1,
+   "title": "Waiting for baby",
+   "slate": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "basis": "candidates:20261217-s4info",
+    "shelf": "생활",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "investigate"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Today is the big day! After 9 months of waiting, Thabi's mother is going to hospital to have her baby. She will be back in 3 days. Can you read the date and day of the week on the calendar? What will the date be when Thabi's mother comes home?"
+    },
+    {
+     "illustration": 1,
+     "text": "\"Bye bye sweetheart!\" Thabi's mother says. \"Please help Dad. I'll be home very soon, with a big surprise for all of us!\" The baby has grown so big inside her mother's tummy that Thabi can't get her arms around her like she could before."
+    },
+    {
+     "illustration": 2,
+     "text": "The taxi is hooting. It is time for her mother to leave. Thabi starts to cry. Her father lifts her up on his shoulders. She loves being so high up off the ground like this. She is now at least a whole head taller than her father! If Thabi's father is 1,6 metres or 160 centimetres tall. About how far off the ground is Thabi now?"
+    },
+    {
+     "illustration": 3,
+     "text": "Soon Thabi is sad again and starts to cry. This is the first time in her life that she and her mother have spent a night apart. Thabi's father puts her down on a chair in front of him. He wipes her tears and speaks softly to comfort her."
+    },
+    {
+     "illustration": 4,
+     "text": "Thabi feels brave again, standing tall on her chair. \"I am 6! I am a big girl!\" she tells him. When she stands straight on the chair like this, Thabi is about the same height as her father. Do you remember how tall he is? How tall do you think Thabi is, when she stands on the floor not the chair?"
+    },
+    {
+     "illustration": 5,
+     "text": "Thabi only has to wait for three days from Wednesday to Saturday, but to her it feels like years. Thabi tries to work out how many hours she has to wait. She knows there are 24 hours in one day, so she says to herself, \"24 + 24 + 24 is_____.\" Do you know what the answer is?"
+    },
+    {
+     "illustration": 6,
+     "text": "\"Dad,\" Thabi says. \"I thought I was your baby! That is what you always call me. What will happen now? Will I stop being your baby?\" \"You will always be our special first born child, Thabi,\" her father tells her."
+    },
+    {
+     "illustration": 7,
+     "text": "Dad answers many questions about the new baby. Then he has an idea. \"Why don't you write Mom a letter? You can tell her how much you miss her and ask her more questions about the baby.\" \"I would love to, Dad. Please will you help me?\""
+    },
+    {
+     "illustration": 8,
+     "text": "After lunch, Thabi's father helps her to write the letter to her mother. Read Thabi's letter: Dear Mom, I love and miss you! Daddy says you will be home on Saturday. I can't wait to see you and the new baby. I have so many questions. Is our baby a boy or a girl? Will it look like me? When will our baby start to walk or talk? Love from Thabi, your big baby."
+    },
+    {
+     "illustration": 9,
+     "text": "When she has finished writing her letter, Thabi starts to daydream. \"Maybe there are two babies.\" Thabi thinks to herself. \"Twins like some of my friends.\" Thabi thinks of Zodwa and Brenda, twin sisters who look exactly alike. \"What kind of twins could ours be?\" her mind wanders off."
+    },
+    {
+     "illustration": 10,
+     "text": "The big day has come and Thabi is so excited. She has waited 3 days (or, 72 hours), but it feels like many months since her mother went to hospital. They have waited 9 months for the baby to grow inside her mother's tummy. Thabi counts back in months, \"April to March is 1 month, to February is 2 months…\" Count back to find what month the baby first started growing inside Mom's tummy."
+    },
+    {
+     "illustration": 11,
+     "text": "Thabi hears her parents at the front door. Thabi keeps very quiet. She wants to surprise them. But Thabi is in for a much bigger surprise. Her mother has come home with twins! Thabi has a sister and a brother!"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "엄마가 병원에 간 날부터 아기를 만나는 날까지 순서대로 놓아 봐요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "baby",
+     "mother",
+     "father",
+     "hospital",
+     "letter",
+     "surprise"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "baby",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "after",
+      "again",
+      "all",
+      "always",
+      "an",
+      "answer",
+      "answers",
+      "apart",
+      "arms",
+      "around",
+      "as",
+      "ask",
+      "at",
+      "babies",
+      "back",
+      "be",
+      "before",
+      "being",
+      "bigger",
+      "born",
+      "boy",
+      "brother",
+      "but",
+      "bye",
+      "call",
+      "child",
+      "come",
+      "comes",
+      "could",
+      "counts",
+      "cry",
+      "dad",
+      "daddy",
+      "day",
+      "days",
+      "dear",
+      "do",
+      "door",
+      "down",
+      "exactly",
+      "far",
+      "father",
+      "feels",
+      "find",
+      "floor",
+      "for",
+      "friends",
+      "from",
+      "front",
+      "get",
+      "girl",
+      "going",
+      "ground",
+      "grow",
+      "happen",
+      "have",
+      "he",
+      "head",
+      "hears",
+      "help",
+      "helps",
+      "herself",
+      "high",
+      "home",
+      "hours",
+      "idea",
+      "if",
+      "in",
+      "inside",
+      "keeps",
+      "kind",
+      "know",
+      "knows",
+      "least",
+      "leave",
+      "life",
+      "lifts",
+      "like",
+      "look",
+      "love",
+      "loves",
+      "lunch",
+      "march",
+      "maybe",
+      "mind",
+      "miss",
+      "mom",
+      "month",
+      "months",
+      "mother",
+      "much",
+      "new",
+      "night",
+      "not",
+      "now",
+      "of",
+      "off",
+      "on",
+      "only",
+      "out",
+      "parents",
+      "please",
+      "puts",
+      "questions",
+      "quiet",
+      "read",
+      "remember",
+      "sad",
+      "saturday",
+      "says",
+      "she",
+      "shoulders",
+      "since",
+      "sister",
+      "sisters",
+      "so",
+      "softly",
+      "some",
+      "soon",
+      "speaks",
+      "special",
+      "stands",
+      "start",
+      "starts",
+      "stop",
+      "straight",
+      "talk",
+      "taxi",
+      "tears",
+      "tell",
+      "tells",
+      "than",
+      "that",
+      "then",
+      "there",
+      "they",
+      "think",
+      "thinks",
+      "this",
+      "thought",
+      "time",
+      "to",
+      "today",
+      "tries",
+      "up",
+      "very",
+      "wait",
+      "walk",
+      "wanders",
+      "wants",
+      "wednesday",
+      "week",
+      "what",
+      "when",
+      "who",
+      "whole",
+      "why",
+      "will",
+      "wipes",
+      "with",
+      "work",
+      "would",
+      "write",
+      "years"
+     ],
+     "names": [
+      "Thabi",
+      "Zodwa",
+      "Brenda"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "baby",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "hospital",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "letter",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "surprise",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "tummy",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "brave",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "chair",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "count",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       3,
+       8
+      ],
+      "prompt_ko": "아빠가 타비를 어깨 위에 올려 주는 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       5,
+       8,
+       11
+      ],
+      "prompt_ko": "타비가 엄마에게 편지를 쓰는 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       11,
+       0
+      ],
+      "prompt_ko": "엄마가 쌍둥이와 함께 집에 돌아오는 장면은 어느 그림일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a baby.",
+     "question_ko": "그림 속에 아기가 있어요. 영어로 말해 봐요."
+    },
+    "home_mission_ko": "가족에게 보내는 짧은 편지를 한 줄 써 봐요."
+   }
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "bundleId": "39a0a2e4-881e-4a1a-9302-f8d2004a313b",
+   "revision": 1,
+   "title": "A Walk Among Trees",
+   "slate": {
+    "at": "2026-12-16T21:27:39.502Z",
+    "stem": true,
+    "type": "story",
+    "basis": "three_ai_majority",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "votes": {
+     "a": [
+      "info",
+      true
+     ],
+     "b": [
+      "story",
+      true
+     ],
+     "c": [
+      "story",
+      true
+     ]
+    },
+    "review": "ai_review",
+    "judge_c": {
+     "ai_model": "claude-opus-5.5-subagent",
+     "evidence": "왕실 과수원에 새 나무를 심고 살리려는 정원사",
+     "images_viewed": false
+    },
+    "approval": "play-curation-20261217-c3",
+    "stem_loop": "compare_explain"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "The royal orchard looked lush after the rains. The earth was soft and wet and had a delightful fragrance. The trees looked like they had been washed and each leaf looked like it had been polished by hand. The head gardener was getting a new tree planted. He directed his helpers to a pit that had been prepared just that morning. The young tree was carefully lowered. All along, the head gardener kept saying, \"I will lose my job and all of you will rot in the darkest chambers of the palace if this tree does not survive. And if it blooms, you won’t have to work another day in your life. You will all be handsomely rewarded.\" As an offering to Mother Earth, he threw in sugar cane juice, before the roots of the young tree were patted with mud. Just then the King and his young prince stepped into the orchard. This was to be the first walk among the trees for the prince with his father. \"Father, what is this sapling?\" asked the prince, pointing to a plant. \"It is a pomegranate sapling. The tree that will have the most beautiful flowers...\" The prince watched his father admiring the trees around them with love and care."
+    },
+    {
+     "illustration": 1,
+     "text": "Pomegranate It is hard to say which is more beautiful - a pomegranate fruit or the brilliant red flower. The fruit has a deep red colour and is the size of a cricket ball. It has leathery skin and when it is opened, you find many red, juicy seeds, which look as though they are made of glass. Each seed has a woody, crunchy centre. Some fruits are yellowish pink and have pink seeds. These are also very tasty. The pomegranate tree grows to about three metres. The long and narrow leaves are shiny and the branches have a few thorns. In the spring, the tree is covered with scarlet flowers. The petals look as though they are made of crinkly paper. These flowers have no smell. The petals grow out of a red part called the calyx. After the petals fall, the calyx begins to grow bigger and bigger till it becomes a pomegranate with a crown."
+    },
+    {
+     "illustration": 2,
+     "text": "Pomegranate juice is very tasty and is taken to bring down fever. Pomegranates contain plenty of natural sugars and vitamin C. The dried seeds are made into sour anardana, which is a spice used to flavour pakoras and aloo paranthas. The rind of the pomegranate is dried and powdered and taken to cure an upset stomach. Pomegranates are called anar in Hindi. One of the most renowned dancers in the court of Mughal emperor Akbar was called Anarkali — bud of the anar — because she was so beautiful. Some pomegranates are called kandhari, as once they were only grown in a place called Kandahar, in Afghanistan."
+    },
+    {
+     "illustration": 3,
+     "text": "Jackfruit The jackfruit grows on a tall tree with a thick foliage of dark green leaves. The jackfruit does not grow just on the branches like other fruit, but also on the tree trunk. Another amazing fact is that when the jackfruit tree turns very old, the fruit can also grow on those roots which come out above the ground. The large, oblong fruits can sometimes weigh as much as 40 kilograms. Their rough skins are covered with conical studs. When jackfruits are young they are green and eaten as a vegetable, but when they are ripe and turn yellowish-brown they are eaten as a fruit. The ripe fruit has a strong characteristic smell and not everyone likes it."
+    },
+    {
+     "illustration": 4,
+     "text": "The seeds of the jackfruit are also very tasty. They can be roasted and eaten. Fried jackfruit makes delicious chips. When sugared and dried, the fruits make excellent candy. The leaves are warmed and used to foment wounds and stop swellings. The wood of this tree is not attacked by termites. An orange dye is made by boiling the wood. This is used to colour the robes of Buddhist monks. When two sticks of the jackfruit tree are rubbed together, fire can be produced. The tree is very ancient and it is mentioned in Sanskrit texts as the panas. It is the largest tree-borne fruit in the world. This tree has its origin in India. The fruit is very nutritious, as it has carbohydrates, proteins, some fats and vitamins."
+    },
+    {
+     "illustration": 5,
+     "text": "Papaya When we cut open a golden orange papaya, we find a lot of shiny, black seeds that look like whole black pepper. Can you imagine how many trees can grow from each fruit — at least 50 0! But not all the trees that grow from the seeds will give us fruit. This is because some trees have flowers that are male and other trees have flowers that are female. When we plant many papaya trees together, it ensures that cross-pollination takes place and the ‘female’ trees bear fruit. The fragrance of papaya flowers is very sweet. Insects and birds help in pollination and little papaya fruits begin to form."
+    },
+    {
+     "illustration": 6,
+     "text": "The tree has big leaves that are thickly veined. When they dry, they fall off leaving a scar on the trunk. The wood of the trunk is not hard. It is soft inside, rather like the stem of a big plant. Papayas are very nutritious, with lots of vitamin C and A, and calcium too. Raw papayas are used as a tasty vegetable. Papayas have an enzyme called papain, which is useful for digestion. Raw papaya helps in tenderizing meat. Ripe papaya pulp is good for skin problems and is used to get rid of spots and blemishes on the skin. Papayas came from Mexico and Central America. But they are seen almost everywhere in India!"
+    },
+    {
+     "illustration": 7,
+     "text": "Banana Some banana trees are as tall as a single-storeyed house while others are only as tall as a person. The leaves are sometimes one-and-a-half metres long and over half a metre broad, with a thick rib running through the centre. The new leaves have a fresh green colour but as they grow older, they become darker and get torn at the edges. The trunk of the banana has no bark. It is actually a thick stem made of the stems of the leaves that are tightly wound around each other. The flowers of the banana tree grow inside a reddish cone. Hundreds of tiny white flowers can be found inside each cone. As many as a hundred bananas can grow together in a bunch. When the bananas are almost ripe, the bunch is cut down and left to ripen."
+    },
+    {
+     "illustration": 8,
+     "text": "Raw bananas are eaten as a vegetable. Delicious chips can be made from raw bananas. Banana flowers are used to make tasty curries. Monkeys and elephants love bananas. An elephant can eat many bunches by himself! Bananas are nutritious as they have many vitamins such as A, B and C, as well as calcium, which is needed for our bones to grow strong. It is also a good source of minerals like potassium and magnesium. Bananas are considered auspicious by Hindus and are offered during a puja. When there is a wedding or a puja, the trees or bunches of bananas are used to decorate both sides of the entrance to the house. The leaves make wonderful, natural plates. The leaves are also used to make cups."
+    },
+    {
+     "illustration": 9,
+     "text": "Jamun The jamun tree is tall and graceful, with a grey-brown bark and deep green, long oval pointed leaves. The trees always have dense foliage. They grow about 12 metres tall. Children love to play beneath their deep shade. The bark is smooth but the wood is weak so the trees are not very safe to climb. From March to May, the tree is full of bunches of tiny creamy flowers, which bees and other insects love for their nectar. We all wait for the rains, when the jamun gives delicious, deep purple fruit with a stone in the centre. The ripe fruit is sweet-sour and good to eat. Ask any parrot or squirrel, or even fruit bats that come to eat the juicy berries at night! Jamun trees often grow wild in forests and according to Hindu legend, Krishna loved to eat the fruit when he grazed his cows. The dark purple colour of the fruit is supposed to be the same colour as Krishna's complexion. Lord Ganesh is supposed to love this fruit too. The tree is also sacred to Shiva and Vishnu."
+    },
+    {
+     "illustration": 10,
+     "text": "This tree is originally from India. The name jamun, comes from the word Jambu Dweep, as India was once known in the olden days, since it was supposed to be full of jamun trees! Ripe jamuns are very tasty when they are eaten with rock salt. In the forests when wild jamuns fall from the tree they are eaten by bears, deer, monkeys and other small animals. The bark and seeds of the jamun are dried and powdered and then used as a medicine for diabetes. The fruit is rich in fruit sugar, iron and vitamin C."
+    },
+    {
+     "illustration": 11,
+     "text": "Guava Guavas are really delicious! Ripe yellow ones are tasty, but the crunchy green ones are mouth-watering too, especially when sprinkled with salt and masala. Have you seen a guava tree? It is not very tall, possibly as tall as a single storeyed house. The trunk is slender with a grey-ochre bark that peels off in strips. The leaves are oval and rough to touch. The tree is full of beautiful, five-petalled white flowers, towards the end of winter and then again at the time of the rains. When these flowers fall, small green guavas begin to appear. At first, the fruit is green and hard. As it ripens, it becomes softer and the colour becomes a creamy gold. The flesh is white and in the centre, there are lots of woody seeds. Some guavas have pink flesh. These are also very tasty. Another type of guava is deep red on the outside."
+    },
+    {
+     "illustration": 12,
+     "text": "Guavas that ripen in the winter are always tastier than those found during the rest of the year. In India, Allahabadi guavas are famous for their taste. There are so many guava trees in India that it is hard to believe that they came from Brazil in South America. Sailors travelling from those parts, brought the seeds of guavas with them. Parrots and monkeys love guavas. It is believed that a guava pecked by a parrot will be sweet! Guavas are very good for us as they are full of vitamin A and C. The tree has other uses too. The leaves are mashed and used to relieve toothache. The bark is used to make a dye for colouring silk."
+    },
+    {
+     "illustration": 13,
+     "text": "Coconut Graceful coconut trees grow in sandy soil, in the tropics where the weather is warm and wet. Coastal areas have the largest number of coconut trees. This tall tree has a slim trunk, which bends with the strong breeze that blows in coastal areas. Because it bends, it does not break. The water inside green coconuts is very tasty and nutritious. It has sugar, protein, amino acids, and minerals like calcium, iron and copper, and vitamins. As the fruit becomes ripe, it turns brown and hard and the water inside becomes sweeter, until it is quite dry. Coconut oil is extracted from the flesh when the nut turns brown and woody. Each coconut leaf has a long central rib with smaller hard leaves growing on either side. Waving in the breeze, coconut leaves resemble the feathers of some giant bird. The leaves are plaited to make baskets and mats, and also to make thatched roofs. The hollowed out trunk is used as boats."
+    },
+    {
+     "illustration": 14,
+     "text": "It is amazing that even the husk, that encloses the shell of the coconut, is used for making ropes, mats, brushes and to stuff mattresses. All over the world, the coconut tree is prized for its different uses. Sometimes it is known as the tree of heaven. It is supposed to have come from the Melanesian islands in the Pacific Ocean. If you had no other tree but the coconut, you could build a house, have a meal and a cool drink, make clothes from leaves, make a broom and even have a soft mattress to sleep on! Can you think of any other uses? The coconut is a symbol of prosperity."
+    },
+    {
+     "illustration": 15,
+     "text": "\"Father, why are these trees so special to you?\" asked the prince. \"Son, these trees grow in different parts of India and during my travels to different states, I have chosen the most delicious fruit trees of those regions. They all need different kinds of climate to survive. But, here, our soil is so rich and our gardeners so dedicated, that they have been able to raise all these trees. Look at this one. It is a ber tree.\""
+    },
+    {
+     "illustration": 16,
+     "text": "Ber Sometimes on the way to school or walking around the edges of fields, we come across ber bushes. They are thorny, but the little red fruit with a stone in the centre is worth plucking because it is very tasty. There are many different types of bers, some grow on trees with graceful, drooping branches whereas others grow on bushes. Some are round and others have a longish shape, but they all have a wonderful flavour. Ber trees can be about six metres tall and the bushes are only about one metre high. The ber tree and the ber bush are both thorny. The trees have longer thorns and that is why when bers are ripe, people take a long stick with a sharp knife at the end of it, to cut down ripe bers. Sometimes, if the branch is shaken hard, the ripe fruit drops down and can be collected. Ber trees grow in dry places where it does not rain too much. The leaves are eaten by goats, camels and cattle. Silkworms also eat the leaves of the ber. Another very interesting insect called the lac insect lives on the branches of the ber. The insect sucks the juice and secretes a red substance called lac, from which paints, varnishes and dyes are made."
+    },
+    {
+     "illustration": 17,
+     "text": "Orange We all wait for juicy oranges in the beginning of winter. The tangy smell of a peeled orange is unmistakable. It comes from the oil in the rind. The orange is easy to eat because it can be peeled and each section eaten separately. It is also a great thirst quencher on a hot day. Oranges are full of vitamin C, which keeps colds and coughs away. They also have calcium which is good for strong bones. Orange juice is a popular drink and the flavour of oranges is used in many food products. The best oranges in India come from Nagpur. The trees are about six metres tall, and somewhat thorny."
+    },
+    {
+     "illustration": 18,
+     "text": "The leaves are dark green and glossy. If you crush a leaf between your fingers, it has a strong tangy smell. If you sit near flowering orange trees, the perfume is very soothing. That is why the flowers are dried and then stuffed into pillows for a good beauty sleep. The rind of the orange is dried and mixed with gram flour to make a scrub for the skin. This can be used instead of soap. In the olden days, ladies in China carried oranges in their hands to keep them smelling sweet. It is thought that the orange tree came from the southern parts of China. Some people think that its origin lies in the foothills of the Himalayas."
+    },
+    {
+     "illustration": 19,
+     "text": "Chikoo When round, brown chikoos grow on trees, they remind us of soft, brown balls. The skin is a bit fuzzy, and the brownish flesh within is very sweet and has a grainy texture. The chikoo has shiny, long, black seeds inside. The leaves of the tree are longish and glossy. The tree can reach a height of about 10 metres. This tree was brought from South America many years ago where the Aztec Indians called the tree Chicle. They tapped the bark for the rubbery gum that oozes out of it and made an ancient chewing gum from it. This is how the idea of making chewing gum came to people's minds in modern times. The word chikoo comes from chicle. Chikoos grow best in warm and humid places. The best chikoos come from Maharashtra and central India. In some parts of the world, the chikoo is known as the Sapodilla. This fruit has a very high sugar content. It also has a good amount of vitamin C. In some places, the seeds are made into a paste to cure insect bites and stings. Chikoo ice cream is delicious. Have you tried it?"
+    },
+    {
+     "illustration": 20,
+     "text": "Tamarind The tamarind tree grows to a height of over 20 metres. It has a long straight trunk with dark brown bark. The branches are strong and supple and droop downwards. The tiny leaves are of a fresh green colour and form graceful, feathery foliage. They are also sour like the tamarind and are nice to eat. The tamarind has beautiful yellow flowers with thin streaks of red. When the flower dries up, its place is taken by a tamarind pod. The pod is green and gradually turns a light brown as it ripens. It is like suede to touch. When it ripens in winter, it becomes a deep brown and the pulp inside is sour with a hint of sweetness. Tamarind seeds are dark brown and enclosed inside the pulp. Squirrels and birds love to eat ripe tamarind. Children also love raw tamarind dipped in rock salt, though it can give them a sore throat sometimes. Tamarind is used to make delicious curries, pickles, chutneys and tangy jal jeera, which is not only cooling in Summer, but also delicious with gol gappas."
+    },
+    {
+     "illustration": 21,
+     "text": "Tamarind is very rich in iron and vitamin C. The seeds are dried and powdered and can be used as a flour. Tender tamarind leaves and tamarind flowers are also used in cooking. The tree gives very dense shade in summer. There are many superstitions in India about the tamarind tree. People believe that ghosts live on its branches and that one must not sleep under it at night. If you look closely at the leaves of a tamarind tree at night, you will notice that they fold up. Of course, the truth is that, because the big tree breathes out carbon dioxide, it is not healthy to sleep under it at night. It is thought that many, many years ago, the tree was brought from Africa. It began to grow very well in this country and now it is very hard to believe that it came from another country."
+    },
+    {
+     "illustration": 22,
+     "text": "\"Father, what will this new tree grow up to be?\" asked the prince excitedly. The King looked at the young tree and then at his son. \"Just as you will be king some day, this young tree will grow to bear the king of fruits — the mango! Wait for some time and you will get to taste a fruit like none other.\""
+    },
+    {
+     "illustration": 23,
+     "text": "Mango Who doesn't love delicious mangoes! They are equally tasty, whether they are ripe and golden or green and sour when they are raw and eaten with a bit of salt. We all wait eagerly for the summer season when the mango fruit ripens. It has been rightly called the king of fruits in India. There are many types of mangoes. Some are big and yellow and can weigh almost a kilogram; others are tiny, green and juicy and have to be sucked to be really enjoyed. You can throw a whole lot of mangoes in a bucket of ice water and when they are cool, sit under a tree and enjoy them. It is a good practice to wear old clothes and eat mangoes because their juice can ruin clothes. In India, we have more than a thousand different varieties of mangoes. Wild mango trees originally grew in the Himalayan foothills and spread from there to the rest of the world. The mango tree is about 15 metres tall. Old trees can sometimes grow up to 30 metres. Some mango trees in orchards are just about three metres tall."
+    },
+    {
+     "illustration": 24,
+     "text": "The trunk is a dark brown and the long leaves are pointed at the tips. The crushed leaves have a sharp scent. The mango flowers at the end of the cold weather. The bunches of the little pale yellow flowers have a sweet smell. Honey bees gather nectar from them. Mango leaves are strung on a thread and hung over a doorway, when there is a wedding or any other ceremonial celebration in Hindu households. The motif of a mango can also be found in Indian textiles, saris and various Indian handicrafts. Mango leaves, seeds and flowers are all used for medicine. Mango has lots of vitamin C, which helps us to fight off colds, coughs and gives us healthy gums. Vitamins A and B are also found in this fruit. After admiring the trees for a while the King and his son headed back to the palace. The prince turned back. He smiled and thought to himself, 'Yes, I like our orchard and all its trees, just like father. I will soon grow to be a king and you will too,' and waved to the young swaying mango tree."
+    },
+    {
+     "illustration": 25,
+     "text": "Green Gyan Trees are the tallest of all plants in the world and they were present on the earth much before human beings appeared. Trees grow on mountains, along seashores and in hot deserts. We find them growing along the edges of roads, in fields and in our homes and gardens. All plants and trees are necessary for life on earth as they provide oxygen that living beings need to survive. Most plants have a green colouring matter in their leaves called chlorophyll. During the day, when sunlight falls on the leaves, the leaves prepare food for the plants by a process called photosynthesis. They do this with the help of the water absorbed by the roots, the carbon dioxide from the air that enters the leaves through tiny pores on the surface of the leaf, and sunlight. Oxygen is let out into the air as a result of photosynthesis."
+    },
+    {
+     "illustration": 26,
+     "text": "There are thousands of different types of trees but the ones that give us delicious fruit are the best of them all. All trees bear fruit. However, all fruits are not edible. Some may even be poisonous! But trees are our special friends. They give us shade on a hot day; they provide us with food, timber and medicines. When trees grow over a large area, they form forests. Forests affect the climate of a place, prevent soil erosion and provide a habitat for a variety of animals. We must look after trees and plant trees if we can, so that we have a healthy environment."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "나무마다 어떤 열매가 열리는지 그림에서 찾아보세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "tree",
+     "orange",
+     "green",
+     "walk",
+     "red"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "tree",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "able",
+      "about",
+      "above",
+      "across",
+      "actually",
+      "after",
+      "again",
+      "ago",
+      "air",
+      "all",
+      "almost",
+      "along",
+      "also",
+      "always",
+      "among",
+      "amount",
+      "an",
+      "animals",
+      "another",
+      "any",
+      "appear",
+      "area",
+      "areas",
+      "around",
+      "as",
+      "ask",
+      "at",
+      "away",
+      "back",
+      "ball",
+      "balls",
+      "bananas",
+      "bark",
+      "baskets",
+      "bats",
+      "be",
+      "bears",
+      "beautiful",
+      "because",
+      "become",
+      "becomes",
+      "bees",
+      "before",
+      "begin",
+      "begins",
+      "beings",
+      "believe",
+      "bends",
+      "beneath",
+      "between",
+      "bigger",
+      "birds",
+      "bit",
+      "bites",
+      "blows",
+      "boats",
+      "bones",
+      "both",
+      "branch",
+      "branches",
+      "break",
+      "breathes",
+      "bring",
+      "brushes",
+      "bucket",
+      "build",
+      "bunch",
+      "bunches",
+      "bush",
+      "bushes",
+      "but",
+      "by",
+      "candy",
+      "care",
+      "carefully",
+      "chips",
+      "climb",
+      "closely",
+      "clothes",
+      "coconuts",
+      "cold",
+      "colds",
+      "colour",
+      "come",
+      "comes",
+      "cone",
+      "contain",
+      "cool",
+      "coughs",
+      "could",
+      "country",
+      "course",
+      "cows",
+      "cream",
+      "cricket",
+      "cross",
+      "cups",
+      "cut",
+      "dark",
+      "day",
+      "days",
+      "deep",
+      "deer",
+      "delicious",
+      "deserts",
+      "do",
+      "does",
+      "down",
+      "dries",
+      "drink",
+      "drops",
+      "dry",
+      "during",
+      "each",
+      "eagerly",
+      "earth",
+      "easy",
+      "eat",
+      "edges",
+      "either",
+      "elephants",
+      "end",
+      "enjoy",
+      "enters",
+      "entrance",
+      "especially",
+      "even",
+      "everyone",
+      "everywhere",
+      "fact",
+      "fall",
+      "falls",
+      "famous",
+      "father",
+      "fats",
+      "feathers",
+      "few",
+      "fields",
+      "find",
+      "fingers",
+      "fire",
+      "flour",
+      "flower",
+      "fold",
+      "food",
+      "for",
+      "forests",
+      "form",
+      "fresh",
+      "friends",
+      "from",
+      "fruits",
+      "full",
+      "gardens",
+      "gather",
+      "get",
+      "giant",
+      "give",
+      "gives",
+      "glass",
+      "goats",
+      "gold",
+      "golden",
+      "good",
+      "great",
+      "ground",
+      "grow",
+      "grows",
+      "gum",
+      "gums",
+      "half",
+      "hand",
+      "hands",
+      "hard",
+      "have",
+      "he",
+      "head",
+      "healthy",
+      "help",
+      "helps",
+      "high",
+      "himself",
+      "homes",
+      "hot",
+      "house",
+      "human",
+      "hundred",
+      "hundreds",
+      "ice",
+      "idea",
+      "if",
+      "imagine",
+      "in",
+      "insect",
+      "insects",
+      "inside",
+      "instead",
+      "into",
+      "iron",
+      "islands",
+      "job",
+      "juice",
+      "juicy",
+      "just",
+      "keep",
+      "keeps",
+      "kinds",
+      "ladies",
+      "large",
+      "leaf",
+      "least",
+      "let",
+      "lies",
+      "life",
+      "light",
+      "like",
+      "likes",
+      "little",
+      "live",
+      "lives",
+      "longer",
+      "look",
+      "lose",
+      "lot",
+      "lots",
+      "love",
+      "make",
+      "makes",
+      "mangoes",
+      "march",
+      "matter",
+      "may",
+      "meal",
+      "meat",
+      "medicine",
+      "medicines",
+      "minds",
+      "monkeys",
+      "morning",
+      "most",
+      "mother",
+      "mountains",
+      "mouth",
+      "much",
+      "mud",
+      "must",
+      "name",
+      "near",
+      "need",
+      "new",
+      "nice",
+      "night",
+      "none",
+      "not",
+      "notice",
+      "now",
+      "number",
+      "ocean",
+      "of",
+      "off",
+      "often",
+      "old",
+      "on",
+      "once",
+      "ones",
+      "only",
+      "open",
+      "oranges",
+      "other",
+      "others",
+      "out",
+      "outside",
+      "over",
+      "paints",
+      "palace",
+      "paper",
+      "parrot",
+      "parrots",
+      "part",
+      "parts",
+      "people",
+      "pepper",
+      "person",
+      "pillows",
+      "place",
+      "places",
+      "plant",
+      "plants",
+      "plates",
+      "play",
+      "popular",
+      "possibly",
+      "prepare",
+      "present",
+      "problems",
+      "provide",
+      "quite",
+      "rain",
+      "rains",
+      "raise",
+      "rather",
+      "reach",
+      "really",
+      "rest",
+      "rich",
+      "rid",
+      "ripe",
+      "roads",
+      "robes",
+      "rock",
+      "roofs",
+      "ropes",
+      "rot",
+      "rough",
+      "round",
+      "safe",
+      "salt",
+      "say",
+      "school",
+      "secretes",
+      "seed",
+      "seeds",
+      "shade",
+      "shape",
+      "sharp",
+      "she",
+      "shell",
+      "shiny",
+      "side",
+      "sides",
+      "since",
+      "single",
+      "sit",
+      "size",
+      "skin",
+      "skins",
+      "sleep",
+      "smell",
+      "smooth",
+      "so",
+      "soft",
+      "soil",
+      "some",
+      "sometimes",
+      "son",
+      "soon",
+      "special",
+      "spice",
+      "spots",
+      "spread",
+      "spring",
+      "squirrel",
+      "squirrels",
+      "states",
+      "stick",
+      "sticks",
+      "stomach",
+      "stone",
+      "stop",
+      "straight",
+      "strong",
+      "stuff",
+      "such",
+      "sugar",
+      "sugars",
+      "summer",
+      "sunlight",
+      "surface",
+      "survive",
+      "sweet",
+      "take",
+      "takes",
+      "taste",
+      "tasty",
+      "than",
+      "that",
+      "then",
+      "there",
+      "they",
+      "thick",
+      "thin",
+      "think",
+      "this",
+      "thorny",
+      "though",
+      "thought",
+      "thousand",
+      "thousands",
+      "through",
+      "throw",
+      "till",
+      "time",
+      "times",
+      "tiny",
+      "to",
+      "together",
+      "too",
+      "touch",
+      "towards",
+      "travels",
+      "tree",
+      "trunk",
+      "truth",
+      "turn",
+      "turns",
+      "type",
+      "types",
+      "under",
+      "until",
+      "up",
+      "upset",
+      "useful",
+      "uses",
+      "vegetable",
+      "very",
+      "wait",
+      "walk",
+      "warm",
+      "water",
+      "way",
+      "we",
+      "weak",
+      "wear",
+      "weather",
+      "well",
+      "wet",
+      "what",
+      "when",
+      "while",
+      "who",
+      "whole",
+      "why",
+      "wild",
+      "will",
+      "winter",
+      "with",
+      "wonderful",
+      "wood",
+      "word",
+      "work",
+      "world",
+      "year",
+      "years",
+      "young"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 23,
+       "word": "mango",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "fruit",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "trees",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "king",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 14,
+       "word": "coconut",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "banana",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "flowers",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "leaves",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       26
+      ],
+      "prompt_ko": "어린 석류 묘목을 심는 정원사가 나오는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       13,
+       23,
+       8
+      ],
+      "prompt_ko": "코코넛 나무가 바닷가 바람에 휘는 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       22
+      ],
+      "prompt_ko": "왕이 새 나무가 망고가 될 거라고 말하는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like the orange tree.",
+     "question_ko": "어떤 과일 나무를 좋아하나요?"
+    },
+    "home_mission_ko": "오늘 먹은 과일이 어떤 나무에서 자라는지 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+   "bundleId": "89dd9fec-b054-4cb4-86a5-5508365e3553",
+   "revision": 1,
+   "title": "Tortoise Finds His Home",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Hi boys and girls. I hope you’re ready for an amazing adventure. So make sure your seat belt is fastened. Sit back and let’s travel together, while I tell you the story of Tortoise Finds His Way Home written by Maya Fowler."
+    },
+    {
+     "illustration": 1,
+     "text": "One day Tortoise was walking through the veld. He was searching and searching. He gazed into the distance and squinted at the grass."
+    },
+    {
+     "illustration": 2,
+     "text": "\"Are you looking for something?\" Snail asked. \"Yes, I’m looking for my house. Have you seen it?\""
+    },
+    {
+     "illustration": 3,
+     "text": "\"No, I haven’t, but I’ll help you look!\" Snail climbed onto Tortoise’s shell. Tortoise walked on with Snail on his back. They looked and looked, but there was no sign of a house."
+    },
+    {
+     "illustration": 4,
+     "text": "\"Are you looking for something?\" asked Sparrow. \"Yes, we’re looking for Tortoise’s house. Have you seen it?\" \"No, I haven’t, but I’ll help you look!\""
+    },
+    {
+     "illustration": 5,
+     "text": "Sparrow flapped his wings and whizzed away. \"You’re going too fast!\" called Tortoise. \"Alright, then I’ll hop on too.\" Tortoise walked on with Snail and Sparrow perched on his shell. They looked and looked, but there was no sign of a house."
+    },
+    {
+     "illustration": 6,
+     "text": "\"Are you looking for something?\" asked Ladybird. \"Yes, we’re looking for Tortoise’s house. Have you seen it?\""
+    },
+    {
+     "illustration": 7,
+     "text": "\"No, I haven’t, but I’ll help you look!\" Ladybird hopped onto Tortoise’s shell. Tortoise walked on with Snail and Sparrow and Ladybird sitting on his back. They looked and looked, but there was no sign of a house. A breeze started to blow."
+    },
+    {
+     "illustration": 8,
+     "text": "\"Are you looking for something?\" asked Mouse. \"Yes, Mouse, I’m looking for my house. Have you seen it?\" \"No, I haven’t, but I’ll help you look!\""
+    },
+    {
+     "illustration": 9,
+     "text": "Mouse jumped onto Tortoise’s back. Tortoise walked on with Snail and Sparrow and Ladybird and Mouse on his back. They looked and looked, but there was no sign of a house. The wind swept the leaves off the ground and swirled them around Tortoise."
+    },
+    {
+     "illustration": 10,
+     "text": "The wind got stronger and stronger. The sky turned dark. \"Oh, where is my house?\" Tortoise sighed. Thunder roared in the hills. Lightning flashed in the distance. Drip, drip came the rain. \"Oh, where is Tortoise’s house?\" asked Snail and Sparrow and Ladybird and Mouse."
+    },
+    {
+     "illustration": 11,
+     "text": "The wind whirled and whipped and blew Snail and Sparrow and Ladybird and Mouse right off Tortoise’s back."
+    },
+    {
+     "illustration": 12,
+     "text": "\"Eek!\" squeaked Tortoise with a fright, and he shrank back into his shell. It was warm and cosy inside. \"Oh, here is my house!\" shouted Tortoise."
+    },
+    {
+     "illustration": 13,
+     "text": "\"Oh, here is Tortoise’s house!\" shouted Snail, Sparrow, Ladybird and Mouse as they safely sheltered under Tortoise's house, his shell."
+    },
+    {
+     "illustration": 14,
+     "text": ""
+    },
+    {
+     "illustration": 15,
+     "text": "We thank the staff and volunteers of Book Dash who created and published this storybook and the team at Dunlop for their audio recording."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "‘Have you seen it?’ 반복되는 말을 따라 해 보세요."
+    },
+    "level": 5,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "home",
+     "house",
+     "rain",
+     "sign",
+     "look",
+     "help"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "day",
+     "illustration": 1
+    },
+    "premeet": {
+     "met": [
+      "adventure",
+      "alright",
+      "an",
+      "around",
+      "as",
+      "at",
+      "away",
+      "back",
+      "belt",
+      "blow",
+      "book",
+      "boys",
+      "but",
+      "by",
+      "cosy",
+      "dark",
+      "day",
+      "distance",
+      "fast",
+      "finds",
+      "for",
+      "girls",
+      "going",
+      "grass",
+      "ground",
+      "have",
+      "he",
+      "help",
+      "hi",
+      "hills",
+      "hop",
+      "hope",
+      "in",
+      "inside",
+      "into",
+      "leaves",
+      "let",
+      "lightning",
+      "look",
+      "make",
+      "of",
+      "off",
+      "oh",
+      "on",
+      "onto",
+      "ready",
+      "right",
+      "sign",
+      "sit",
+      "sky",
+      "so",
+      "something",
+      "story",
+      "sure",
+      "team",
+      "tell",
+      "thank",
+      "then",
+      "there",
+      "they",
+      "this",
+      "through",
+      "to",
+      "together",
+      "too",
+      "travel",
+      "under",
+      "warm",
+      "way",
+      "we",
+      "while",
+      "who",
+      "wind",
+      "wings",
+      "with"
+     ],
+     "names": [
+      "Tortoise",
+      "Snail",
+      "Sparrow",
+      "Ladybird",
+      "Mouse"
+     ],
+     "words": [
+      {
+       "page": 4,
+       "word": "shell",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "home",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "house",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "rain",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "thunder",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       10
+      ],
+      "prompt_ko": "달팽이가 거북이 등에 올라타 함께 집을 찾는 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       9,
+       11
+      ],
+      "prompt_ko": "바람과 비가 몰아쳐 등 위 친구들이 떨어지는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       12,
+       2
+      ],
+      "prompt_ko": "거북이가 껍질 속에서 자기 집을 찾은 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "Here is the house.",
+     "question_ko": "내 집은 어디에 있나요?"
+    },
+    "home_mission_ko": "집에 돌아와 우리 집이 좋은 이유를 가족에게 말해 보기"
+   }
+  }
+ ]
+}

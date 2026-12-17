@@ -1,0 +1,1550 @@
+{
+ "items": [
+  {
+   "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "bundleId": "9c7290c0-862f-434b-a09d-f4300ec8701b",
+   "revision": 1,
+   "title": "Knock! Knock! Knock!",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Knock! Knock! Knock! Who is this? She is Sokha, the tailor."
+    },
+    {
+     "illustration": 1,
+     "text": "Knock! Knock! Knock! Who is this? She is Dany, the hairdresser."
+    },
+    {
+     "illustration": 2,
+     "text": "Knock! Knock! Knock! Who is this? He is Saroeun, the chef."
+    },
+    {
+     "illustration": 3,
+     "text": "Knock! Knock! Knock! Who is this? He is San, the bike repairer."
+    },
+    {
+     "illustration": 4,
+     "text": "Knock! Knock! Knock! Who is this? He is Dina, the carpenter."
+    },
+    {
+     "illustration": 5,
+     "text": "Knock! Knock! Knock! Who is this? He is Pan, the construction worker."
+    },
+    {
+     "illustration": 6,
+     "text": "Knock! Knock! Knock! Who is this? She is Rany, the shop owner."
+    },
+    {
+     "illustration": 7,
+     "text": "Knock! Knock! Knock! Who is this? She is Socheata, the watchmaker."
+    },
+    {
+     "illustration": 8,
+     "text": "Knock! Knock! Knock! Who is this? He is Channa, the police officer."
+    },
+    {
+     "illustration": 9,
+     "text": "Knock! Knock! Knock! Who is this? She is Dary, the village chief."
+    },
+    {
+     "illustration": 10,
+     "text": "They are going to the wedding reception for the school principal's daughter."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "문을 두드리는 말을 따라 읽어 봐요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "who",
+     "he",
+     "she",
+     "shop",
+     "school",
+     "village"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "shop",
+     "illustration": 6
+    },
+    "premeet": {
+     "met": [
+      "for",
+      "going",
+      "he",
+      "owner",
+      "school",
+      "she",
+      "shop",
+      "they",
+      "this",
+      "to",
+      "who",
+      "worker"
+     ],
+     "names": [
+      "Sokha",
+      "Dany",
+      "Saroeun",
+      "San",
+      "Dina",
+      "Pan",
+      "Rany",
+      "Socheata",
+      "Channa",
+      "Dary"
+     ],
+     "words": [
+      {
+       "page": 4,
+       "word": "bike",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "carpenter",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "daughter",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "knock",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "officer",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "police",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "tailor",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "village",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       6,
+       3
+      ],
+      "prompt_ko": "가게 주인이 나오는 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       0,
+       5
+      ],
+      "prompt_ko": "자전거 수리하는 사람이 나오는 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       10,
+       9
+      ],
+      "prompt_ko": "모두가 결혼식 잔치에 가는 장면은 어느 그림일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "Who is this?",
+     "question_ko": "문을 두드린 사람이 누구인지 물어보세요."
+    },
+    "home_mission_ko": "우리 동네에서 일하는 사람을 한 명 떠올려 말해 보세요."
+   }
+  },
+  {
+   "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
+   "bundleId": "47254014-064a-4a0b-93fb-364aa976b8bf",
+   "revision": 1,
+   "title": "My Egg",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Where can I lay my egg? Can I lay it in a tree? Cluck! Cluck! Cluck! It will fall and break!"
+    },
+    {
+     "illustration": 1,
+     "text": "Where can I lay my egg? Can I lay it on the roof? Cluck! Cluck! Cluck! It will fall and break!"
+    },
+    {
+     "illustration": 2,
+     "text": "Where can I lay my egg? Can I lay it in the garden? Cluck! Cluck! Cluck! It will get wet when they water the plants!"
+    },
+    {
+     "illustration": 3,
+     "text": "Where can I lay my egg? Can I lay it in the pool? Cluck! Cluck! Cluck! It will rot!"
+    },
+    {
+     "illustration": 4,
+     "text": "Where can I lay my egg? Can I lay it in the yard? Cluck! Cluck! Cluck! They will take it and eat it!"
+    },
+    {
+     "illustration": 5,
+     "text": "I have been looking for a place to lay my eggs. I am tired. I see a nest there. I will lay all my eggs in it!"
+    },
+    {
+     "illustration": 6,
+     "text": "This place is safe. I will nurse the eggs right here until they hatch!"
+    },
+    {
+     "illustration": 7,
+     "text": "Now, I have six beautiful chicks. I am very happy. I count them every day!"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "알을 어디에 낳았는지 순서대로 말하며 그림을 놓아 봐요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "egg",
+     "tree",
+     "garden",
+     "water",
+     "place",
+     "day"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "tree",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "all",
+      "beautiful",
+      "break",
+      "count",
+      "day",
+      "eat",
+      "every",
+      "fall",
+      "for",
+      "get",
+      "happy",
+      "have",
+      "in",
+      "now",
+      "nurse",
+      "on",
+      "place",
+      "plants",
+      "pool",
+      "right",
+      "roof",
+      "rot",
+      "take",
+      "there",
+      "they",
+      "this",
+      "to",
+      "until",
+      "very",
+      "water",
+      "wet",
+      "when",
+      "will"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "egg",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "eggs",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "nest",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "hatch",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "lay",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "safe",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "garden",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "tree",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       1
+      ],
+      "prompt_ko": "정원에 알을 낳으면 젖는다고 한 장면을 찾아 보세요."
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       5
+      ],
+      "prompt_ko": "둥지를 찾아 알을 모두 낳기로 한 장면은 어디일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       7,
+       4
+      ],
+      "prompt_ko": "병아리 여섯 마리가 태어난 장면은 어느 쪽일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a tree.",
+     "question_ko": "암탉은 어디에 알을 낳았을까요?"
+    },
+    "home_mission_ko": "알을 안전하게 지킬 곳은 어디일지 함께 생각해 보세요."
+   }
+  },
+  {
+   "bookId": "19e020eb-4813-47cd-b602-a54854dcc72f",
+   "bundleId": "a315ba1f-3d38-4108-9969-c69387c81d64",
+   "revision": 1,
+   "title": "Muna and Milan's Game",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Muna and Milan return home from the zoo."
+    },
+    {
+     "illustration": 1,
+     "text": "I am a monkey now. I am a turtle now."
+    },
+    {
+     "illustration": 2,
+     "text": "I am an elephant now."
+    },
+    {
+     "illustration": 3,
+     "text": "I am a lophophorus now. I am a rhino now."
+    },
+    {
+     "illustration": 4,
+     "text": "I am a rabbit now. I am a tiger now."
+    },
+    {
+     "illustration": 5,
+     "text": "It's time for bed. Mother turned off the lights and went. Muna opened her eye wide and said \"Now, am I an owl.\""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "동물 흉내를 내며 소리와 몸짓을 따라 해 보세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "home",
+     "mother",
+     "eye",
+     "light",
+     "time"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "home",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "an",
+      "eye",
+      "for",
+      "from",
+      "home",
+      "mother",
+      "now",
+      "off",
+      "time"
+     ],
+     "names": [
+      "Muna",
+      "Milan"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "zoo",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "turtle",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "rhino",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "owl",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "bed",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "lights",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "return",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "wide",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       5,
+       0
+      ],
+      "prompt_ko": "동물원에서 집으로 돌아오는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       5,
+       2,
+       0
+      ],
+      "prompt_ko": "엄마가 불을 끄고 나가는 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       2,
+       4
+      ],
+      "prompt_ko": "코끼리 흉내를 내는 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It is time for bed.",
+     "question_ko": "잘 시간이 되면 뭐라고 말하나요?"
+    },
+    "home_mission_ko": "자기 전에 좋아하는 동물 흉내를 한 번 내 보세요."
+   }
+  },
+  {
+   "bookId": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+   "bundleId": "5ca50364-6d5f-433b-9209-25bfaa611ee8",
+   "revision": 1,
+   "title": "Fat King Thin Dog",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "This is a fat king."
+    },
+    {
+     "illustration": 1,
+     "text": "The fat king has a thin dog. The fat king and his thin dog go for a walk."
+    },
+    {
+     "illustration": 2,
+     "text": "The dog sees a bird. The dog runs after the bird."
+    },
+    {
+     "illustration": 3,
+     "text": "The king runs after the dog."
+    },
+    {
+     "illustration": 4,
+     "text": "They run and run. They run and run for many days."
+    },
+    {
+     "illustration": 5,
+     "text": "The king catches the dog."
+    },
+    {
+     "illustration": 6,
+     "text": "Now the fat king is thin."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "왕과 개가 달린 순서대로 장면을 놓아 보게 해 주세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "dog",
+     "bird",
+     "run",
+     "walk",
+     "catch"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "dog",
+     "illustration": 1
+    },
+    "premeet": {
+     "met": [
+      "after",
+      "for",
+      "go",
+      "now",
+      "run",
+      "they",
+      "this"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "fat",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "king",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "thin",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "runs",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "catches",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "sees",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "days",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "walk",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       3,
+       5
+      ],
+      "prompt_ko": "개가 새를 보고 쫓아가는 장면은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       5,
+       6
+      ],
+      "prompt_ko": "왕이 개를 붙잡는 장면은?"
+     },
+     {
+      "answer": 2,
+      "choices": [
+       0,
+       4,
+       6
+      ],
+      "prompt_ko": "뚱뚱하던 왕이 날씬해진 마지막 장면은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "The dog can run.",
+     "question_ko": "개는 무엇을 할 수 있나요?"
+    },
+    "home_mission_ko": "집에서 달리기 흉내를 내며 run 말해 보기"
+   }
+  },
+  {
+   "bookId": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "bundleId": "a0923d27-1e02-4309-bddf-18f89c1fb33f",
+   "revision": 1,
+   "title": "The Rainbow",
+   "slate": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "basis": "candidates:20261217-stage0",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "I love the rainbow."
+    },
+    {
+     "illustration": 1,
+     "text": "I love all the colours of the rainbow."
+    },
+    {
+     "illustration": 2,
+     "text": "I wish I could have a rainbow house."
+    },
+    {
+     "illustration": 3,
+     "text": "It could have a red roof."
+    },
+    {
+     "illustration": 4,
+     "text": "It could have blue windows."
+    },
+    {
+     "illustration": 5,
+     "text": "I could have it painted yellow outside."
+    },
+    {
+     "illustration": 6,
+     "text": "It could have violet walls inside."
+    },
+    {
+     "illustration": 7,
+     "text": "It could have orange flowers."
+    },
+    {
+     "illustration": 8,
+     "text": "It could have an indigo bed."
+    },
+    {
+     "illustration": 9,
+     "text": "It could have a green garden."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림 속에서 빨강, 파랑, 노랑 물건을 하나씩 찾아보게 해 주세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "red",
+     "blue",
+     "yellow",
+     "orange",
+     "green",
+     "house"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "red",
+     "illustration": 3
+    },
+    "premeet": {
+     "met": [
+      "all",
+      "an",
+      "bed",
+      "could",
+      "have",
+      "inside",
+      "love",
+      "of",
+      "outside",
+      "wish"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "rainbow",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "colours",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "house",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "roof",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "windows",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "walls",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "garden",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "flowers",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       4,
+       9
+      ],
+      "prompt_ko": "빨간 지붕이 나오는 장면은 어디일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       7,
+       9
+      ],
+      "prompt_ko": "초록 정원이 나오는 장면을 찾아보세요."
+     },
+     {
+      "answer": 1,
+      "choices": [
+       7,
+       5,
+       3
+      ],
+      "prompt_ko": "집을 노란색으로 칠하는 장면은 어디일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I love the red house.",
+     "question_ko": "무지개 집에 어떤 색을 쓰고 싶은지 물어보세요."
+    },
+    "home_mission_ko": "집 안에서 빨간 물건과 파란 물건을 하나씩 찾아보세요."
+   }
+  },
+  {
+   "bookId": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+   "bundleId": "5b5a1a8c-07d8-44fe-bd23-0c01088e000d",
+   "revision": 1,
+   "title": "My Special Hair",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "I have a very special head, a special head of hair. My special hair is quite unique. My special hair is rare."
+    },
+    {
+     "illustration": 1,
+     "text": "It grows not just on any head, but mine, my own, just me! My special hair does special things – it’s magic hair, you see."
+    },
+    {
+     "illustration": 2,
+     "text": "In summer when the sun is hot, with no shade anywhere, I do not sweat, I do not burn. I grow a hat of hair."
+    },
+    {
+     "illustration": 3,
+     "text": "In winter when my nose turns red, and when the cold wind blows, my special hair grows very long. I’m wrapped from top to toes."
+    },
+    {
+     "illustration": 4,
+     "text": "In spring when all the birds come out, and each one builds a nest, my head is full of songs because my special hair is best."
+    },
+    {
+     "illustration": 5,
+     "text": "In autumn when the leaves fall down, no flowers to be found, my special head begins to bloom bright blossoms all around."
+    },
+    {
+     "illustration": 6,
+     "text": "My special hair is stiff and strong. It does not hang or drape. I never look the same because my hair can change its shape."
+    },
+    {
+     "illustration": 7,
+     "text": "My special hair is full of curls. It’s twisted, tangled, tough. My special hair grows hairy hands – a place to store my stuff."
+    },
+    {
+     "illustration": 8,
+     "text": "My special hair grows special wings – so smooth, so soft, so light. They float around my face, until my hair and I take flight."
+    },
+    {
+     "illustration": 9,
+     "text": "My special hair is colourful, a rainbow all in one! It brightens up the darkest day. My hair is full of fun."
+    },
+    {
+     "illustration": 10,
+     "text": "My special hair is full of love. With love my head is crowned. It grows and grows and grows until I spread it all around."
+    },
+    {
+     "illustration": 11,
+     "text": "So many types of special heads, so many types of hair. Be proud of what you have on top, your magic grows up there!"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림 속에서 머리카락이 바뀐 곳을 찾아 보며 계절을 말해 봐요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "hair",
+     "head",
+     "hat",
+     "sun",
+     "bird",
+     "love"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "hair",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "all",
+      "any",
+      "anywhere",
+      "around",
+      "be",
+      "because",
+      "begins",
+      "birds",
+      "blows",
+      "bright",
+      "builds",
+      "burn",
+      "but",
+      "change",
+      "cold",
+      "colourful",
+      "come",
+      "curls",
+      "day",
+      "do",
+      "does",
+      "down",
+      "each",
+      "face",
+      "fall",
+      "float",
+      "flowers",
+      "from",
+      "full",
+      "fun",
+      "grow",
+      "grows",
+      "hairy",
+      "hands",
+      "hang",
+      "have",
+      "head",
+      "heads",
+      "hot",
+      "in",
+      "just",
+      "leaves",
+      "light",
+      "look",
+      "love",
+      "magic",
+      "mine",
+      "never",
+      "nose",
+      "not",
+      "of",
+      "on",
+      "out",
+      "own",
+      "place",
+      "proud",
+      "quite",
+      "rare",
+      "shade",
+      "shape",
+      "smooth",
+      "so",
+      "soft",
+      "songs",
+      "special",
+      "spread",
+      "store",
+      "strong",
+      "stuff",
+      "sweat",
+      "take",
+      "there",
+      "they",
+      "things",
+      "to",
+      "toes",
+      "top",
+      "tough",
+      "turns",
+      "types",
+      "unique",
+      "until",
+      "up",
+      "very",
+      "what",
+      "when",
+      "wind",
+      "winter",
+      "with"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "hair",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "hat",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "sun",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "summer",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "spring",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "nest",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "wings",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "rainbow",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       3
+      ],
+      "prompt_ko": "여름에 머리카락이 모자가 되는 장면을 찾아 보세요."
+     },
+     {
+      "answer": 1,
+      "choices": [
+       5,
+       3
+      ],
+      "prompt_ko": "겨울에 머리카락이 길게 자라 몸을 감싸는 장면은 어디일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       2,
+       9
+      ],
+      "prompt_ko": "봄에 새들이 모여드는 장면은 어느 쪽일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a hat of hair.",
+     "question_ko": "여름에 머리카락은 무엇이 될까요?"
+    },
+    "home_mission_ko": "내 머리카락이 마법이라면 무엇이 되면 좋을지 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "bundleId": "677c8dbc-98b5-4f73-a963-7c3138c27cfa",
+   "revision": 1,
+   "title": "Toto Imitates Grandpa",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Grandpa plants herbs."
+    },
+    {
+     "illustration": 1,
+     "text": "Toto learns to plant herbs, too."
+    },
+    {
+     "illustration": 2,
+     "text": "Grandpa plants tomatoes."
+    },
+    {
+     "illustration": 3,
+     "text": "Toto learns to plant tomatoes, too."
+    },
+    {
+     "illustration": 4,
+     "text": "Grandpa plants luffa-gourds."
+    },
+    {
+     "illustration": 5,
+     "text": "Toto learns to plant luffa-gourds, too."
+    },
+    {
+     "illustration": 6,
+     "text": "Grandpa plants potatoes."
+    },
+    {
+     "illustration": 7,
+     "text": "Toto learns to plant potatoes, too."
+    },
+    {
+     "illustration": 8,
+     "text": "Grandpa plants corns."
+    },
+    {
+     "illustration": 9,
+     "text": "Toto learns to plant corns, too."
+    },
+    {
+     "illustration": 10,
+     "text": "Toto knows how to plant like her grandpa."
+    },
+    {
+     "illustration": 11,
+     "text": "Toto is happy. Grandpa is happy, too."
+    },
+    {
+     "illustration": 12,
+     "text": "Toto is happy. Grandpa is happy, too."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "할아버지가 심으면 토토가 따라 심는 순서를 몸짓으로 따라 해 보세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "happy",
+     "know",
+     "learn",
+     "like",
+     "how"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "happy",
+     "illustration": 11
+    },
+    "premeet": {
+     "met": [
+      "corns",
+      "like",
+      "plants",
+      "to",
+      "too"
+     ],
+     "names": [
+      "Toto"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "plant",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "grandpa",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "learns",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "herbs",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "tomatoes",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "potatoes",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 12,
+       "word": "happy",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "knows",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       6
+      ],
+      "prompt_ko": "할아버지가 토마토를 심는 장면은 어디일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       9,
+       1,
+       3
+      ],
+      "prompt_ko": "토토가 옥수수 심는 법을 배우는 장면은 어디일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like to learn.",
+     "question_ko": "토토는 무엇을 배우나요?"
+    },
+    "home_mission_ko": "작은 화분에 씨앗을 함께 심고 매일 물을 주며 지켜보세요."
+   }
+  },
+  {
+   "bookId": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+   "bundleId": "0a912d82-def7-4958-ae04-67d062a200e4",
+   "revision": 1,
+   "title": "Run Rabbit run!",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "An apple fell from a tree under which Rabbit was sleeping."
+    },
+    {
+     "illustration": 1,
+     "text": "Rabbit heard a voice say, “Run Rabbit run!”"
+    },
+    {
+     "illustration": 2,
+     "text": "Rabbit told Chicken, “Something fell and I heard, ‘Run Rabbit run!'”"
+    },
+    {
+     "illustration": 3,
+     "text": "Chicken started running when she heard what Rabbit said."
+    },
+    {
+     "illustration": 4,
+     "text": "They told Dog, “Rabbit heard something falling and she ran.”"
+    },
+    {
+     "illustration": 5,
+     "text": "Dog started running with Rabbit and Chicken."
+    },
+    {
+     "illustration": 6,
+     "text": "Dog told Horse, “Rabbit heard something falling and she ran.”"
+    },
+    {
+     "illustration": 7,
+     "text": "Horse started to run with the others."
+    },
+    {
+     "illustration": 8,
+     "text": "Donkey asked, “Why are you running?” Horse replied, “I don’t know.”"
+    },
+    {
+     "illustration": 9,
+     "text": "Donkey started running with them."
+    },
+    {
+     "illustration": 10,
+     "text": "Donkey told Cow, “Rabbit heard something falling and she ran.”"
+    },
+    {
+     "illustration": 11,
+     "text": "Cow was worried and started to run as well."
+    },
+    {
+     "illustration": 12,
+     "text": "Cow told Cat, “Rabbit heard something falling and she ran.”"
+    },
+    {
+     "illustration": 13,
+     "text": "Cat started running with the other animals."
+    },
+    {
+     "illustration": 14,
+     "text": "They met a boy. “Don’t you know what happened?” he asked."
+    },
+    {
+     "illustration": 15,
+     "text": "“It was me who said, ‘Run Rabbit run!’” laughed the boy."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "동물들이 차례로 달리기 시작한 순서를 그림으로 이어 보게 해 주세요."
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "run",
+     "dog",
+     "cat",
+     "cow",
+     "horse",
+     "boy"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "tree",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "an",
+      "as",
+      "from",
+      "he",
+      "know",
+      "other",
+      "others",
+      "say",
+      "she",
+      "something",
+      "they",
+      "to",
+      "under",
+      "well",
+      "what",
+      "when",
+      "who",
+      "why",
+      "with"
+     ],
+     "names": [
+      "Rabbit",
+      "Chicken",
+      "Dog",
+      "Horse",
+      "Donkey",
+      "Cow",
+      "Cat"
+     ],
+     "words": [
+      {
+       "page": 2,
+       "word": "run",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "voice",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "tree",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "apple",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 14,
+       "word": "animals",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 15,
+       "word": "boy",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       3
+      ],
+      "prompt_ko": "토끼가 나무 아래에서 목소리를 듣는 장면은 어디일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       7,
+       5,
+       13
+      ],
+      "prompt_ko": "말이 함께 달리기 시작한 장면은 어디일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       15,
+       14,
+       8
+      ],
+      "prompt_ko": "소년이 웃으며 말한 장면은 어디일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a dog run.",
+     "question_ko": "개가 무엇을 하나요?"
+    },
+    "home_mission_ko": "들은 이야기를 그대로 옮기면 어떻게 변하는지 가족과 전달 놀이를 해 보세요."
+   }
+  }
+ ]
+}

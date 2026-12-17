@@ -1,0 +1,98 @@
+[
+ {
+  "bookId": "1d3a80f9-86fa-40b9-9c3b-e12dbbdc42ec",
+  "bundleId": "eb841b4b-a6cd-448d-8580-2933762d86e0",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "premeet",
+    "type": "premeet",
+    "severity": "minor",
+    "detail": "hide 는 18쪽(삽화 17)에서 \"검은 가죽(hide)\"이라는 명사 뜻이라 숨다 뜻 낱말로는 이야기 이해에 엉뚱함"
+   },
+   {
+    "field": "talk_card",
+    "type": "other",
+    "severity": "minor",
+    "detail": "답 \"Stop and watch.\"는 본문의 안전 수칙(keep away, 손발 조심)과 달라 뱀을 마주쳤을 때 행동으로 어색함"
+   }
+  ]
+ },
+ {
+  "bookId": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+  "bundleId": "c6106fd6-ebe1-45c2-b594-67f06fdb354b",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+  "bundleId": "2550099d-08dd-440b-a1bc-50f272e92103",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "talk_card",
+    "type": "other",
+    "severity": "minor",
+    "detail": "\"She can go to the tree.\"는 과거 질문(갔나요)과 시제가 안 맞고 어색함"
+   }
+  ]
+ },
+ {
+  "bookId": "49114885-94d2-467a-806e-a28d846d81ce",
+  "bundleId": "039b0f3c-3c43-4d32-bb6d-6599a04d1018",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+  "bundleId": "21a80522-de7c-475f-b90e-00855ee4e3ca",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+  "bundleId": "d4686730-5ce2-4b09-a933-62f772b9d4c0",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "words",
+    "type": "words_fit",
+    "severity": "minor",
+    "detail": "boat 는 7번 삽화 종이배에서 한 번만 나와 이 책 핵심 낱말로 약함"
+   }
+  ]
+ },
+ {
+  "bookId": "52e4a5cb-f0b2-4b8a-a8aa-d75f44c9b8ef",
+  "bundleId": "bbd12fc9-ce6b-4d06-8b5f-44b8e77860a2",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+  "bundleId": "4b884d55-3ca5-4877-af53-d18b22387ad4",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "talk_card",
+    "type": "answerable",
+    "severity": "minor",
+    "detail": "질문은 지구의 모양인데 본문(8~9쪽)은 무게만 다루고 모양 근거가 없으며 답 \"big\"과도 맞지 않음"
+   },
+   {
+    "field": "words",
+    "type": "words_fit",
+    "severity": "minor",
+    "detail": "cow 는 6번 삽화 한 번 나오는 예시 낱말이라 핵심에서 벗어남"
+   }
+  ]
+ }
+]

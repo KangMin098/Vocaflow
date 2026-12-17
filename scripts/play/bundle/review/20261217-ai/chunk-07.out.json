@@ -1,0 +1,129 @@
+[
+ {
+  "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+  "bundleId": "8f39bb3a-16d1-40bf-86ea-7daccfbfc8a8",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "opening",
+    "type": "words_fit",
+    "severity": "minor",
+    "detail": "opening 낱말 day 는 기능어에 가까운 약한 낱말(삽화 6 'One day'에는 있음)"
+   },
+   {
+    "field": "premeet",
+    "type": "premeet",
+    "severity": "minor",
+    "detail": "famous 의 page 20(삽화 19)에는 famous 가 없고 삽화 21 쪽에 있음 — 쪽 번호 불일치"
+   }
+  ]
+ },
+ {
+  "bookId": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+  "bundleId": "1014174d-7c0e-45ae-a518-4f47bfe2114d",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "book",
+    "type": "other",
+    "severity": "minor",
+    "detail": "본문 4쪽이 모두 문장 중간에서 끊기는 조각글이라 이야기 이해가 어려움"
+   },
+   {
+    "field": "book",
+    "type": "inappropriate",
+    "severity": "minor",
+    "detail": "삽화 2·3 에 군인이 아이를 끌고 가고 아버지를 때리며 전쟁이 나는 내용, 초등에게 다소 무거움"
+   },
+   {
+    "field": "talk_card",
+    "type": "other",
+    "severity": "minor",
+    "detail": "질문 '무엇을 하고 싶나요?' 에 답 'I like the morning.' 이 맞지 않음"
+   }
+  ]
+ },
+ {
+  "bookId": "eb4feef0-0bb3-44d9-b196-e2834430764d",
+  "bundleId": "cf6e8730-ed23-497b-8c75-87f5fba6905e",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+  "bundleId": "81207261-1760-4201-9d82-dfdf7c1f8c92",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "book",
+    "type": "inappropriate",
+    "severity": "minor",
+    "detail": "삽화 8 에서 주인공이 죽고 삽화 3·7 에 석상 변신 등 어두운 내용"
+   },
+   {
+    "field": "talk_card",
+    "type": "other",
+    "severity": "minor",
+    "detail": "answer_en 'They find the way.' 가 질문(무엇을 찾아 떠났나)에 어색, 본문 근거는 호넷 찾기·한나 구하기"
+   }
+  ]
+ },
+ {
+  "bookId": "12167955-503d-45ca-a5b3-3293b16369b9",
+  "bundleId": "b3e73492-f70a-4fdc-9c26-57f8082c4d9e",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+  "bundleId": "138903ae-e086-40d2-8aa4-e9cf4357fda9",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+  "bundleId": "39a0a2e4-881e-4a1a-9302-f8d2004a313b",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "words",
+    "type": "words_fit",
+    "severity": "minor",
+    "detail": "orange·green·red·walk 는 책 핵심(과일 나무 종류·쓰임)과 거리가 있는 흔한 낱말"
+   },
+   {
+    "field": "questions[0]",
+    "type": "meaning",
+    "severity": "minor",
+    "detail": "삽화 0 에서 심는 새 나무는 삽화 22 에서 망고로 밝혀지는데 질문은 '어린 석류 묘목'이라 함 — 석류는 왕자가 가리킨 다른 묘목일 수 있음"
+   }
+  ]
+ },
+ {
+  "bookId": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+  "bundleId": "89dd9fec-b054-4cb4-86a5-5508365e3553",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "opening",
+    "type": "words_fit",
+    "severity": "minor",
+    "detail": "opening 낱말 day 는 기능어에 가까운 약한 낱말(삽화 1)"
+   },
+   {
+    "field": "questions[0]",
+    "type": "answerable",
+    "severity": "minor",
+    "detail": "삽화 10 에도 달팽이 등 모든 친구가 함께 집을 찾는 장면이 있어 '함께 찾는' 표현은 겹칠 수 있으나 '올라타는' 장면은 삽화 3 뿐"
+   }
+  ]
+ }
+]

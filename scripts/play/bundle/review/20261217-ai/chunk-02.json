@@ -1,0 +1,4510 @@
+{
+ "items": [
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "bundleId": "2cd235ff-ccce-4241-8189-5d0b6621ce28",
+   "revision": 1,
+   "title": "Zanele Situ: My Story",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "세계·사람",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "I was born in summer, in a town called Matatiele in the Eastern Cape. Matatiele is near Lesotho where there are many mountains. In the winter they are covered with snow."
+    },
+    {
+     "illustration": 1,
+     "text": "My father was a builder and he moved from place to place to find work. We moved to Lesotho and that's where I started school. I was very happy. But when I was eleven years old, I grew tired and weak, and then I couldn't walk. My parents took me to the hospital. I don't know. We must do some special tests to find out. What is wrong, doctor?"
+    },
+    {
+     "illustration": 2,
+     "text": "I had to stay in hospital for three years. I was very tired and I slept many hours every day. After three years the doctors told me I would not be able to walk again. I was very sad because I love sports. We think Zanele has got TB in her spine. It has attacked her nerves. I am very sorry, but she will be in a wheelchair for the rest of her life."
+    },
+    {
+     "illustration": 3,
+     "text": "I went to a special school in Umtata, and my teachers encouraged me. It was a very busy school, with lots of activities like sport and sewing. On weekends we had tasks to do. We had to clean our rooms, polish our shoes and clean our wheelchairs. Zanele, how far can you throw this javelin?"
+    },
+    {
+     "illustration": 4,
+     "text": "I decided to keep trying, and never give up. If you have a disability, you can still do something you love. I love to see how far I can go, so I entered a competition. I won a bronze medal for shot putt, a silver medal for discus and a gold medal for javelin."
+    },
+    {
+     "illustration": 5,
+     "text": "Well done, Zanele – you are really improving! I wanted to get better and better at my sports, so I trained very hard. When I rested, I loved to sew and listen to gospel music."
+    },
+    {
+     "illustration": 6,
+     "text": "I entered more competitions and I got many medals and prizes. I started to dream about maybe competing in the Paralympics one day."
+    },
+    {
+     "illustration": 7,
+     "text": "The Paralympics are just like the Olympics, where the best athletes in the world compete for gold, silver and bronze medals. But in the Paralympics, the athletes are disabled in different ways, so they have to try even harder to train and win!"
+    },
+    {
+     "illustration": 8,
+     "text": "Then I heard that I was going to Sydney in Australia, to take part in the 2000 Paralympics. At last we were in the plane, flying over the Indian Ocean! I am so excited!"
+    },
+    {
+     "illustration": 9,
+     "text": "But when I got there, I suddenly felt very scared of all the people watching me. I just wanted to go home again."
+    },
+    {
+     "illustration": 10,
+     "text": "Then, when I threw my javelin it landed far in front of everyone's. I broke the world record and I got a gold medal! I was the first African woman to win a gold medal in the Paralympics. I was so happy and very proud."
+    },
+    {
+     "illustration": 11,
+     "text": "My motto is: Keep going, follow your dreams and never give up. Even if something happens to make you sad or scared. That is what I teach my little girl, Azamazi. She is eight years old and she also loves to do athletics and gymnastics. I am still training and going to competitions, and in 2016 I hope to go to the Paralympics in Rio de Janeiro."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "어린 시절부터 경기에 나가기까지 순서대로 놓아 봅니다."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "school",
+     "hospital",
+     "sport",
+     "train",
+     "dream"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "summer",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "able",
+      "about",
+      "activities",
+      "after",
+      "again",
+      "all",
+      "also",
+      "at",
+      "be",
+      "because",
+      "busy",
+      "but",
+      "clean",
+      "day",
+      "do",
+      "doctors",
+      "dreams",
+      "even",
+      "every",
+      "far",
+      "father",
+      "find",
+      "follow",
+      "for",
+      "from",
+      "front",
+      "get",
+      "girl",
+      "give",
+      "go",
+      "going",
+      "gold",
+      "happens",
+      "happy",
+      "hard",
+      "have",
+      "he",
+      "home",
+      "hope",
+      "hours",
+      "if",
+      "in",
+      "just",
+      "keep",
+      "know",
+      "last",
+      "life",
+      "like",
+      "listen",
+      "little",
+      "lots",
+      "love",
+      "loves",
+      "make",
+      "maybe",
+      "medals",
+      "mountains",
+      "music",
+      "must",
+      "near",
+      "never",
+      "not",
+      "of",
+      "old",
+      "on",
+      "out",
+      "over",
+      "parents",
+      "part",
+      "people",
+      "place",
+      "prizes",
+      "really",
+      "rest",
+      "rooms",
+      "sad",
+      "school",
+      "sew",
+      "she",
+      "shoes",
+      "silver",
+      "snow",
+      "so",
+      "some",
+      "something",
+      "sorry",
+      "special",
+      "spine",
+      "sport",
+      "sports",
+      "stay",
+      "still",
+      "suddenly",
+      "summer",
+      "take",
+      "tasks",
+      "teach",
+      "teachers",
+      "tests",
+      "that",
+      "then",
+      "there",
+      "they",
+      "think",
+      "this",
+      "throw",
+      "to",
+      "town",
+      "train",
+      "try",
+      "up",
+      "very",
+      "walk",
+      "ways",
+      "we",
+      "weak",
+      "well",
+      "what",
+      "when",
+      "will",
+      "win",
+      "winter",
+      "with",
+      "woman",
+      "work",
+      "world",
+      "would",
+      "wrong",
+      "years"
+     ],
+     "names": [
+      "Zanele",
+      "Azamazi"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "born",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "hospital",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "doctor",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "dream",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "medal",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "proud",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "plane",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "ocean",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       3
+      ],
+      "prompt_ko": "병원에 오래 머무는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       9,
+       10
+      ],
+      "prompt_ko": "금메달을 따고 세계 기록을 깬 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       8,
+       6
+      ],
+      "prompt_ko": "비행기를 타고 시드니로 가는 장면은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I love sport.",
+     "question_ko": "무엇을 좋아하나요?"
+    },
+    "home_mission_ko": "포기하지 않고 해낸 일을 가족과 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "bundleId": "1860be98-05b0-4f97-9d5c-d4ba8cff50e6",
+   "revision": 1,
+   "title": "About Birds",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "What is different about birds? This eagle has wings that are long and wide. Are birds the only animals with wings?"
+    },
+    {
+     "illustration": 1,
+     "text": "No. Some insects have wings. This dragonfly has wings. Flying fish have fins that look like wings."
+    },
+    {
+     "illustration": 2,
+     "text": "This parrot and hornbill have a bill. A bill can also be called a beak. Are birds the only animals with a bill?"
+    },
+    {
+     "illustration": 3,
+     "text": "No. A platypus has a bill."
+    },
+    {
+     "illustration": 4,
+     "text": "Are birds the only animals that lay eggs?"
+    },
+    {
+     "illustration": 5,
+     "text": "No. Fish, frogs, snakes and turtles lay eggs."
+    },
+    {
+     "illustration": 6,
+     "text": "The male bird of paradise has bright colours. Are birds the only animals with bright colours?"
+    },
+    {
+     "illustration": 7,
+     "text": "No. Beetles, ladybugs, butterflies and fish have bright colours."
+    },
+    {
+     "illustration": 8,
+     "text": "This eagle and seagull have sharp eyes. Are birds the only animals with sharp eyes?"
+    },
+    {
+     "illustration": 9,
+     "text": "No. Many animals, such as cats and crocodiles, have sharp eyes."
+    },
+    {
+     "illustration": 10,
+     "text": "This cassowary and owl have sharp claws. Are birds the only animals with sharp claws?"
+    },
+    {
+     "illustration": 11,
+     "text": "No. Cuscus, kangaroos and many other animals have sharp claws."
+    },
+    {
+     "illustration": 12,
+     "text": "What makes birds different from other animals? Birds are the only animals with feathers."
+    },
+    {
+     "illustration": 13,
+     "text": "Feathers are very useful. • They keep the bird warm. • They help the bird fly. • Tail feathers help the bird to steer. • The colour of their feathers helps birds to hide. • The colour of their feathers also helps birds to find a mate."
+    },
+    {
+     "illustration": 14,
+     "text": "Comprehension Questions 1. Are birds the only animals that have wings? 2. What other animals have wings? 3. Are birds the only animals what lay eggs? 4. What other animals lay eggs? 5. Which PNG birds and insects are brightly coloured? 6. Why do animals need sharp eyes? 7. Why do birds and some other animals need sharp claws? 8. What makes birds different from other animals? 9. In what ways are feathers useful? 10 .Would you like to be a bird? Why? Activity Draw your favourite bird."
+    },
+    {
+     "illustration": 15,
+     "text": "Bilum Books publishes quality educational resources for schools in Papua New Guinea. Our publishing priority is literacy. Our commitment is to help raise the standards by producing quality books at reasonable prices and in line with the PNG Department of Education Syllabus. Bilum Books runs teacher-training workshops to assist the professional development of Elementary teachers, in particular. Visit our website: www.bilumbooks.com or Facebook."
+    },
+    {
+     "illustration": 16,
+     "text": "This product is made possible through the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in collaboration with the Global Book Alliance. It was prepared by The Asia Foundation and does not necessarily reflect the views of the ACR GCD Founding Partners or the Global Book Alliance. Any adaptation or translation of this work should not be considered an official ACR GCD translation, and ACR GCD shall not be liable for any content or errors in this translation."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림에서 날개, 부리, 깃털이 있는 곳을 하나씩 찾아보게 해 주세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "bird",
+     "egg",
+     "eye",
+     "colour",
+     "fish",
+     "different"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "different",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "activity",
+      "all",
+      "also",
+      "an",
+      "animals",
+      "any",
+      "as",
+      "at",
+      "be",
+      "birds",
+      "book",
+      "books",
+      "butterflies",
+      "by",
+      "cats",
+      "challenge",
+      "colour",
+      "crocodiles",
+      "do",
+      "does",
+      "draw",
+      "education",
+      "eyes",
+      "favourite",
+      "find",
+      "fly",
+      "for",
+      "frogs",
+      "from",
+      "grand",
+      "have",
+      "help",
+      "helps",
+      "hide",
+      "in",
+      "insects",
+      "keep",
+      "lay",
+      "like",
+      "line",
+      "look",
+      "makes",
+      "mate",
+      "need",
+      "new",
+      "not",
+      "of",
+      "only",
+      "other",
+      "owl",
+      "parrot",
+      "possible",
+      "prices",
+      "questions",
+      "raise",
+      "runs",
+      "schools",
+      "shall",
+      "should",
+      "snakes",
+      "some",
+      "states",
+      "such",
+      "support",
+      "tail",
+      "teacher",
+      "teachers",
+      "that",
+      "they",
+      "this",
+      "through",
+      "to",
+      "turtles",
+      "useful",
+      "very",
+      "visit",
+      "warm",
+      "ways",
+      "what",
+      "why",
+      "wide",
+      "with",
+      "work",
+      "world",
+      "would"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "wings",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 13,
+       "word": "feathers",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "eggs",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "beak",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 11,
+       "word": "claws",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "sharp",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "bright",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "colours",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       1,
+       5
+      ],
+      "prompt_ko": "새가 아닌데도 날개가 있는 잠자리가 나오는 장면은 어디인가요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       5,
+       7
+      ],
+      "prompt_ko": "물고기, 개구리, 뱀, 거북이도 알을 낳는다고 알려 주는 장면은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       12,
+       3,
+       9
+      ],
+      "prompt_ko": "새만 깃털이 있다고 말하는 장면은 어디인가요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I like the bird.",
+     "question_ko": "이 책에서 가장 마음에 드는 새는 무엇인가요?"
+    },
+    "home_mission_ko": "집에서 새 그림을 그리고 새의 몸에서 특별한 곳을 말해 보기"
+   }
+  },
+  {
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundleId": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "revision": 2,
+   "title": "Ammachi's Amazing Machines",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "\"Ammachi! Ammachi! Could we make coconut barfi today?\" Sooraj asked his grandmother. \"PLEEEEEAASE?\""
+    },
+    {
+     "illustration": 1,
+     "text": "\"Hee hee hee! Only if you help me make it, eh?\" replied Ammachi. \"YAY!\""
+    },
+    {
+     "illustration": 2,
+     "text": "\"Ready?\" shouted Sooraj. \"Ready!\" said Ammachi."
+    },
+    {
+     "illustration": 3,
+     "text": "\"We’ll only pick the ripe ones, okay? The ones that are brown all over... Watch out! Here they come!\" WHOOOSH... WHUMP!"
+    },
+    {
+     "illustration": 4,
+     "text": "\"Now to get the husk off…\" POTCH! CRAANKK!"
+    },
+    {
+     "illustration": 5,
+     "text": "Sooraj’s stomach went: \"GRRRRRR!\" Ammachi giggled."
+    },
+    {
+     "illustration": 6,
+     "text": "\"Then we crACK the shell… like THIS!\" KHATAK!"
+    },
+    {
+     "illustration": 7,
+     "text": "\"And grrrrrraaaaate the frrrrrrrruuuit!\""
+    },
+    {
+     "illustration": 8,
+     "text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\""
+    },
+    {
+     "illustration": 9,
+     "text": "\"Then we pour it all out on to a tray… Wait for it to cool, baba!\""
+    },
+    {
+     "illustration": 10,
+     "text": "\"Now cut it into neat little slices…\" SQUEAK SQUEAK"
+    },
+    {
+     "illustration": 11,
+     "text": "\"YIPPEE! Our coconut barfi is r eady to be eaten!\" \" YUM YUM YUM!\""
+    },
+    {
+     "illustration": 12,
+     "text": "Ammachi's barfi was made using SIMPLE MACHINES! Simple machines make it easier to do work. There are six kinds of simple machines: 1. Inclined plane 2. Lever 3. Wheel and Axle"
+    },
+    {
+     "illustration": 13,
+     "text": "4. Wedge 5. Pulley 6. Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "코코넛 따기·껍질 벗기기·바르피 먹기 그림을 일어난 차례대로 놓아요"
+    },
+    "guide": {
+     "loop": {
+      "kind": "sort_pattern",
+      "check": {
+       "answer": "same",
+       "method": "drag_group"
+      },
+      "reason": "3쪽에 야자나무에 달린 초록 코코넛(다르다)과 딴 갈색 코코넛(떨어지는·천 위·그물·바구니, 같다)이 함께 있다. 같은 갈색끼리 끌어 모으면 어림(같다/다르다)을 확인한다 — 섬 2 모으기(색).",
+      "options": [
+       "same",
+       "different"
+      ],
+      "signals": [
+       "p3 「The ones that are brown all over」",
+       "야자나무 위 초록 코코넛",
+       "떨어지는·천 위·그물·바구니 코코넛은 갈색"
+      ],
+      "question_en": "Are the coconuts the same?",
+      "evidence_page": 3,
+      "estimate_scored": false
+     },
+     "grade": "B",
+     "voice": {
+      "link": "guide/46c1c1b6-29bf-4771-bc12-d2250acac9d2-link",
+      "open": "guide/46c1c1b6-29bf-4771-bc12-d2250acac9d2-open",
+      "point": "guide/46c1c1b6-29bf-4771-bc12-d2250acac9d2-point"
+     },
+     "island": 2,
+     "editors": [
+      "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8"
+     ],
+     "learnKo": "갈색 코코넛과 초록 코코넛을 색깔로 나눠 같은 것을 알아봐요",
+     "moments": {
+      "link": {
+       "en": "Where is brown?",
+       "pipKo": "갈색 친구를 찾으면 나한테 알려 줘!",
+       "answer": {
+        "kind": "did_it"
+       },
+       "replies": [
+        "우와, 그런 것도 있구나!",
+        "하나 더 찾아볼까?",
+        "색깔 탐정이네!"
+       ],
+       "parentKo": "집에서 갈색 물건과 초록 물건을 찾아 색깔끼리 나눠 보자.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "양말·컵처럼 손에 잡히는 물건이면 충분해요."
+      },
+      "open": {
+       "en": "Are the coconuts the same?",
+       "pipKo": "코코넛 색, 다 같을까? 너는 뭐라고 생각해?",
+       "replies": [
+        "재밌는 생각이다!",
+        "같이 모아 보자.",
+        "잘 골랐어."
+       ],
+       "parentKo": "코코넛들이 다 같은 색일까, 다른 색도 있을까? 먼저 골라 봐.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "어떤 걸 골라도 괜찮아요. 짚기에서 직접 모아 봐요."
+      },
+      "point": {
+       "en": "Brown coconuts are the same.",
+       "pipKo": "갈색 코코넛만 모아 줘!",
+       "replies": [
+        "모아 보니 알겠지?",
+        "갈색을 잘 찾았네!",
+        "눈이 좋다!"
+       ],
+       "parentKo": "3쪽 그림 봐. 갈색 코코넛끼리 바구니 쪽으로 모으고, 나무에 달린 초록 코코넛은 따로 두자.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "색 이름을 같이 말하며 하나씩 옮기면 좋아요."
+      }
+     },
+     "reviews": [
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "English lines are short, grammatical, aligned with the Korean prompts, and meet the stated question/answer checks.",
+       "role": "english",
+       "actor": "ai:codex:english",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "Page references, supplied counts, and factual claims are consistent with the provided evidence.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 1,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "양말·컵 등 손에 잡히는 큰 물건으로 색 나누기 — 안전. 말투 따뜻함.",
+       "role": "tone_safety",
+       "actor": "ai:claude-subagent:tone_safety",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      },
+      {
+       "at": "2026-12-16T15:30:00.000Z",
+       "note": "check.answer same→different: Review criterion (this book): each marked point is on a coconut and its group is correct — not all coconuts marked (ambiguous basket-middle omitted on purpose). All seven marked points are on coconuts within the stated tolerance. The two green coconuts on the palm are correctly grouped as “different” from the brown picked coconuts, so the expected answer is correct.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "changed": [
+        "loop.check.answer"
+       ],
+       "ai_model": "codex-cli 0.169 / gpt-6-luna",
+       "decision": "approved",
+       "revision": 1,
+       "reviewer_kind": "ai_review"
+      }
+     ],
+     "version": 1,
+     "hasFacts": false,
+     "linkKind": "find",
+     "producer": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+     "abilities": [
+      "observe",
+      "classify"
+     ],
+     "page_notes": {
+      "page": 3,
+      "items": [
+       {
+        "x": 17,
+        "y": 28,
+        "group": "different",
+        "label": "green coconuts"
+       },
+       {
+        "x": 23,
+        "y": 45,
+        "group": "same",
+        "label": "falling coconut"
+       },
+       {
+        "x": 52,
+        "y": 71,
+        "group": "same",
+        "label": "hammock coconut"
+       },
+       {
+        "x": 88,
+        "y": 57,
+        "group": "same",
+        "label": "net coconut"
+       },
+       {
+        "x": 82,
+        "y": 82,
+        "group": "same",
+        "label": "basket coconut 1"
+       },
+       {
+        "x": 93,
+        "y": 82,
+        "group": "same",
+        "label": "basket coconut 2"
+       }
+      ],
+      "confirmed_at": "2026-12-16T12:30:00.000Z",
+      "confirmed_by": "ai:claude-opus-5-5:notes",
+      "confirmations": [
+       {
+        "at": "2026-12-16T09:30:00.000Z",
+        "kind": "ai_review",
+        "note": "Green coconuts hang in the palm crown; brown coconuts are falling, on the hammock, in the net, and in the basket.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli / gpt-6-luna"
+       },
+       {
+        "at": "2026-12-16T12:30:00.000Z",
+        "kind": "ai_review",
+        "note": "All marked points are on or near the named coconuts, and the group assignments are correct.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169.0 / gpt-6-luna",
+        "notes_sha": "157785fe8b41b26022a55f67ffc95bc6ebedb95f71bc6ac5b19629b07d13d02a"
+       }
+      ],
+      "confirmed_sha": "157785fe8b41b26022a55f67ffc95bc6ebedb95f71bc6ac5b19629b07d13d02a",
+      "confirmed_kind": "ai_review",
+      "confirmed_model": "claude-opus-5-5",
+      "review_criterion": "Review criterion (this book): each marked point is on a coconut and its group is correct — not all coconuts marked (ambiguous basket-middle omitted on purpose)."
+     },
+     "contentRevision": 1
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "brown",
+     "ready",
+     "good"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "brown",
+     "illustration": 3
+    },
+    "premeet": {
+     "met": [
+      "all",
+      "ammachi",
+      "axle",
+      "baba",
+      "barfi",
+      "be",
+      "come",
+      "cool",
+      "could",
+      "craankk",
+      "crack",
+      "cut",
+      "do",
+      "eady",
+      "easier",
+      "eaten",
+      "eh",
+      "for",
+      "frrrrrrrruuuit",
+      "get",
+      "giggled",
+      "good",
+      "grrrrrr",
+      "grrrrrraaaaate",
+      "hee",
+      "his",
+      "husk",
+      "identify",
+      "if",
+      "in",
+      "inclined",
+      "ingredients",
+      "into",
+      "khatak",
+      "kinds",
+      "lever",
+      "like",
+      "little",
+      "machines",
+      "made",
+      "making",
+      "me",
+      "neat",
+      "now",
+      "of",
+      "off",
+      "okay",
+      "on",
+      "other",
+      "our",
+      "out",
+      "over",
+      "pan",
+      "pick",
+      "plane",
+      "pleeeeeaase",
+      "potch",
+      "pour",
+      "process",
+      "pulley",
+      "r",
+      "replied",
+      "ripe",
+      "said",
+      "screw",
+      "shell",
+      "shouted",
+      "simple",
+      "slices",
+      "smells",
+      "so",
+      "sooraj",
+      "squeak",
+      "stomach",
+      "that",
+      "then",
+      "there",
+      "they",
+      "this",
+      "to",
+      "toss",
+      "tray",
+      "used",
+      "using",
+      "wait",
+      "was",
+      "watch",
+      "we",
+      "we'll",
+      "wedge",
+      "went",
+      "wheel",
+      "whooosh",
+      "whump",
+      "with",
+      "work",
+      "yay",
+      "yippee",
+      "yum"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "asked",
+       "layer": "story",
+       "book_count": 9
+      },
+      {
+       "page": 1,
+       "word": "coconut",
+       "layer": "story",
+       "book_count": 5
+      },
+      {
+       "page": 1,
+       "word": "grandmother",
+       "layer": "story",
+       "book_count": 1
+      },
+      {
+       "page": 1,
+       "word": "make",
+       "layer": "story",
+       "book_count": 13
+      },
+      {
+       "page": 1,
+       "word": "today",
+       "layer": "story",
+       "book_count": 7
+      },
+      {
+       "page": 2,
+       "word": "help",
+       "layer": "story",
+       "book_count": 8
+      },
+      {
+       "page": 2,
+       "word": "only",
+       "layer": "story",
+       "book_count": 10
+      },
+      {
+       "page": 3,
+       "word": "ready",
+       "layer": "story",
+       "book_count": 7
+      }
+     ],
+     "bridge": {
+      "pct": 18.1,
+      "over": 6,
+      "basis": "bridge-proposal-20261216",
+      "stage": 2,
+      "words": [
+       "baba",
+       "cool",
+       "crack",
+       "cut",
+       "easier",
+       "eaten",
+       "giggled",
+       "husk",
+       "identify",
+       "inclined",
+       "ingredients",
+       "kinds",
+       "like",
+       "machines",
+       "making",
+       "neat",
+       "pick",
+       "pour",
+       "process",
+       "replied",
+       "ripe",
+       "shouted",
+       "simple",
+       "slices",
+       "smells",
+       "squeak",
+       "toss",
+       "used",
+       "using",
+       "wait",
+       "watch",
+       "wedge",
+       "work"
+      ],
+      "needed": true,
+      "tokens": 182,
+      "limit_pct": 15
+     }
+    },
+    "release": "dev",
+    "narration": [
+     {
+      "set": "story",
+      "page": 11,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/story/page-11-1831b1f82746.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear. Answering happily in its own voice.",
+      "sha256": "1831b1f82746c9ee3f71917a3415f1515e3a2b39d6037813e2a7ebd953824433",
+      "seconds": 4.36,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p11s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       11
+      ],
+      "prompt_ko": "코코넛을 따는 장면은 어디야?"
+     },
+     {
+      "answer": 2,
+      "choices": [
+       2,
+       6,
+       11
+      ],
+      "prompt_ko": "바르피를 다 만들어 먹는 장면은 어디야?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It is brown.",
+     "question_ko": "잘 익은 코코넛은 무슨 색이야?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "\"Ammachi! Ammachi! Could we make coconut barfi today?\" Sooraj asked his grandmother. \"PLEEEEEAASE?\"",
+      "words": [
+       "ammachi",
+       "could",
+       "we",
+       "make",
+       "coconut",
+       "barfi",
+       "today",
+       "sooraj",
+       "asked",
+       "his",
+       "grandmother",
+       "pleeeeeaase"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "\"Hee hee hee! Only if you help me make it, eh?\" replied Ammachi. \"YAY!\"",
+      "words": [
+       "hee",
+       "only",
+       "if",
+       "you",
+       "help",
+       "me",
+       "make",
+       "it",
+       "eh",
+       "replied",
+       "ammachi",
+       "yay"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "\"Ready?\" shouted Sooraj. \"Ready!\" said Ammachi.",
+      "words": [
+       "ready",
+       "shouted",
+       "sooraj",
+       "said",
+       "ammachi"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "\"We’ll only pick the ripe ones, okay? The ones that are brown all over... Watch out! Here they come!\" WHOOOSH... WHUMP!",
+      "words": [
+       "we",
+       "ll",
+       "only",
+       "pick",
+       "the",
+       "ripe",
+       "ones",
+       "okay",
+       "that",
+       "are",
+       "brown",
+       "all",
+       "over",
+       "watch",
+       "out",
+       "here",
+       "they",
+       "come",
+       "whooosh",
+       "whump"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "\"Now to get the husk off…\" POTCH! CRAANKK!",
+      "words": [
+       "now",
+       "to",
+       "get",
+       "the",
+       "husk",
+       "off",
+       "potch",
+       "craankk"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Sooraj’s stomach went: \"GRRRRRR!\" Ammachi giggled.",
+      "words": [
+       "sooraj",
+       "s",
+       "stomach",
+       "went",
+       "grrrrrr",
+       "ammachi",
+       "giggled"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "\"Then we crACK the shell… like THIS!\" KHATAK!",
+      "words": [
+       "then",
+       "we",
+       "crack",
+       "the",
+       "shell",
+       "like",
+       "this",
+       "khatak"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "\"And grrrrrraaaaate the frrrrrrrruuuit!\"",
+      "words": [
+       "and",
+       "grrrrrraaaaate",
+       "the",
+       "frrrrrrrruuuit"
+      ]
+     },
+     {
+      "page": 9,
+      "text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\"",
+      "words": [
+       "toss",
+       "it",
+       "into",
+       "the",
+       "pan",
+       "with",
+       "all",
+       "other",
+       "ingredients",
+       "smells",
+       "so",
+       "good",
+       "ammachi"
+      ]
+     },
+     {
+      "page": 10,
+      "text": "\"Then we pour it all out on to a tray… Wait for it to cool, baba!\"",
+      "words": [
+       "then",
+       "we",
+       "pour",
+       "it",
+       "all",
+       "out",
+       "on",
+       "to",
+       "a",
+       "tray",
+       "wait",
+       "for",
+       "cool",
+       "baba"
+      ]
+     },
+     {
+      "page": 11,
+      "text": "\"Now cut it into neat little slices…\" SQUEAK SQUEAK",
+      "words": [
+       "now",
+       "cut",
+       "it",
+       "into",
+       "neat",
+       "little",
+       "slices",
+       "squeak"
+      ]
+     },
+     {
+      "page": 12,
+      "text": "\"YIPPEE! Our coconut barfi is r eady to be eaten!\" \" YUM YUM YUM!\"",
+      "words": [
+       "yippee",
+       "our",
+       "coconut",
+       "barfi",
+       "is",
+       "r",
+       "eady",
+       "to",
+       "be",
+       "eaten",
+       "yum"
+      ]
+     },
+     {
+      "page": 13,
+      "text": "Ammachi's barfi was made using SIMPLE MACHINES! Simple machines make it easier to do work. There are six kinds of simple machines: 1. Inclined plane 2. Lever 3. Wheel and Axle",
+      "words": [
+       "ammachi's",
+       "barfi",
+       "was",
+       "made",
+       "using",
+       "simple",
+       "machines",
+       "make",
+       "it",
+       "easier",
+       "to",
+       "do",
+       "work",
+       "there",
+       "are",
+       "six",
+       "kinds",
+       "of",
+       "inclined",
+       "plane",
+       "lever",
+       "wheel",
+       "and",
+       "axle"
+      ]
+     },
+     {
+      "page": 14,
+      "text": "4. Wedge 5. Pulley 6. Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?",
+      "words": [
+       "wedge",
+       "pulley",
+       "screw",
+       "can",
+       "you",
+       "identify",
+       "the",
+       "simple",
+       "machines",
+       "that",
+       "sooraj",
+       "and",
+       "ammachi",
+       "used",
+       "in",
+       "process",
+       "of",
+       "making",
+       "coconut",
+       "barfi"
+      ]
+     }
+    ],
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "Ammachi's Amazing Machines",
+      "flavor": "call_response",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+      "narrator": "warm",
+      "refrains": [],
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "exclaim",
+        "page": 1,
+        "text": "\"Ammachi!",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c1",
+        "say_text": "\"Ammachi!"
+       },
+       {
+        "id": "p01s2",
+        "kind": "exclaim",
+        "page": 1,
+        "text": "Ammachi!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Ammachi!"
+       },
+       {
+        "id": "p01s3",
+        "kind": "yesno",
+        "page": 1,
+        "text": "Could we make coconut barfi today?\"",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Could we make coconut barfi today?\""
+       },
+       {
+        "id": "p01s4",
+        "kind": "statement",
+        "page": 1,
+        "text": "Sooraj asked his grandmother.",
+        "speaker": "narrator",
+        "say_text": "Sooraj asked his grandmother."
+       },
+       {
+        "id": "p01s5",
+        "kind": "yesno",
+        "page": 1,
+        "text": "\"PLEEEEEAASE?\"",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c2",
+        "say_text": "\"PLEEEEEAASE?\""
+       },
+       {
+        "id": "p02s1",
+        "kind": "exclaim",
+        "page": 2,
+        "text": "\"Hee hee hee!",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c3",
+        "say_text": "\"Hee hee hee!"
+       },
+       {
+        "id": "p02s2",
+        "kind": "yesno",
+        "page": 2,
+        "text": "Only if you help me make it, eh?\"",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Only if you help me make it, eh?\""
+       },
+       {
+        "id": "p02s3",
+        "kind": "statement",
+        "page": 2,
+        "text": "replied Ammachi.",
+        "speaker": "narrator",
+        "say_text": "replied Ammachi."
+       },
+       {
+        "id": "p02s4",
+        "kind": "exclaim",
+        "page": 2,
+        "text": "\"YAY!\"",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c1",
+        "say_text": "\"YAY!\""
+       },
+       {
+        "id": "p03s1",
+        "kind": "yesno",
+        "page": 3,
+        "text": "\"Ready?\"",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c2",
+        "say_text": "\"Ready?\""
+       },
+       {
+        "id": "p03s2",
+        "kind": "statement",
+        "page": 3,
+        "text": "shouted Sooraj.",
+        "speaker": "narrator",
+        "say_text": "shouted Sooraj."
+       },
+       {
+        "id": "p03s3",
+        "kind": "exclaim",
+        "page": 3,
+        "text": "\"Ready!\"",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c3",
+        "say_text": "\"Ready!\""
+       },
+       {
+        "id": "p03s4",
+        "kind": "statement",
+        "page": 3,
+        "text": "said Ammachi.",
+        "speaker": "narrator",
+        "say_text": "said Ammachi."
+       },
+       {
+        "id": "p04s1",
+        "kind": "yesno",
+        "page": 4,
+        "text": "\"We’ll only pick the ripe ones, okay?",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c1",
+        "say_text": "\"We’ll only pick the ripe ones, okay?"
+       },
+       {
+        "id": "p04s2",
+        "kind": "statement",
+        "page": 4,
+        "text": "The ones that are brown all over...",
+        "speaker": "narrator",
+        "say_text": "The ones that are brown all over..."
+       },
+       {
+        "id": "p04s3",
+        "kind": "exclaim",
+        "page": 4,
+        "text": "Watch out!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Watch out!"
+       },
+       {
+        "id": "p04s4",
+        "kind": "exclaim",
+        "page": 4,
+        "text": "Here they come!\"",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Here they come!\""
+       },
+       {
+        "id": "p04s5",
+        "kind": "statement",
+        "page": 4,
+        "text": "WHOOOSH...",
+        "speaker": "narrator",
+        "say_text": "WHOOOSH..."
+       },
+       {
+        "id": "p04s6",
+        "kind": "exclaim",
+        "page": 4,
+        "text": "WHUMP!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "WHUMP!"
+       },
+       {
+        "id": "p05s1",
+        "kind": "exclaim",
+        "page": 5,
+        "text": "\"Now to get the husk off…\" POTCH!",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c2",
+        "say_text": "\"Now to get the husk off…\" POTCH!"
+       },
+       {
+        "id": "p05s2",
+        "kind": "exclaim",
+        "page": 5,
+        "text": "CRAANKK!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "CRAANKK!"
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "Sooraj’s stomach went: \"GRRRRRR!\"",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Sooraj’s stomach went: \"GRRRRRR!\""
+       },
+       {
+        "id": "p06s2",
+        "kind": "statement",
+        "page": 6,
+        "text": "Ammachi giggled.",
+        "speaker": "narrator",
+        "say_text": "Ammachi giggled."
+       },
+       {
+        "id": "p07s1",
+        "kind": "exclaim",
+        "page": 7,
+        "text": "\"Then we crACK the shell… like THIS!\"",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c3",
+        "say_text": "\"Then we crACK the shell… like THIS!\""
+       },
+       {
+        "id": "p07s2",
+        "kind": "exclaim",
+        "page": 7,
+        "text": "KHATAK!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "KHATAK!"
+       },
+       {
+        "id": "p08s1",
+        "kind": "exclaim",
+        "page": 8,
+        "text": "\"And grrrrrraaaaate the frrrrrrrruuuit!\"",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c1",
+        "say_text": "\"And grrrrrraaaaate the frrrrrrrruuuit!\""
+       },
+       {
+        "id": "p09s1",
+        "kind": "exclaim",
+        "page": 9,
+        "text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\"",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c2",
+        "say_text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\""
+       },
+       {
+        "id": "p10s1",
+        "kind": "exclaim",
+        "page": 10,
+        "text": "\"Then we pour it all out on to a tray… Wait for it to cool, baba!\"",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c3",
+        "say_text": "\"Then we pour it all out on to a tray… Wait for it to cool, baba!\""
+       },
+       {
+        "id": "p11s1",
+        "kind": "statement",
+        "page": 11,
+        "text": "\"Now cut it into neat little slices…\" SQUEAK SQUEAK",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c1",
+        "say_text": "\"Now cut it into neat little slices…\" SQUEAK SQUEAK"
+       },
+       {
+        "id": "p12s1",
+        "kind": "exclaim",
+        "page": 12,
+        "text": "\"YIPPEE!",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c2",
+        "say_text": "\"YIPPEE!"
+       },
+       {
+        "id": "p12s2",
+        "kind": "exclaim",
+        "page": 12,
+        "text": "Our coconut barfi is r eady to be eaten!\"",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Our coconut barfi is r eady to be eaten!\""
+       },
+       {
+        "id": "p12s3",
+        "kind": "exclaim",
+        "page": 12,
+        "text": "\" YUM YUM YUM!\"",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c3",
+        "say_text": "\" YUM YUM YUM!\""
+       },
+       {
+        "id": "p13s1",
+        "kind": "exclaim",
+        "page": 13,
+        "text": "Ammachi's barfi was made using SIMPLE MACHINES!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Ammachi's barfi was made using SIMPLE MACHINES!"
+       },
+       {
+        "id": "p13s2",
+        "kind": "statement",
+        "page": 13,
+        "text": "Simple machines make it easier to do work.",
+        "speaker": "narrator",
+        "say_text": "Simple machines make it easier to do work."
+       },
+       {
+        "id": "p13s3",
+        "kind": "statement",
+        "page": 13,
+        "text": "There are six kinds of simple machines: 1.",
+        "speaker": "narrator",
+        "say_text": "There are six kinds of simple machines: 1."
+       },
+       {
+        "id": "p13s4",
+        "kind": "statement",
+        "page": 13,
+        "text": "Inclined plane 2.",
+        "speaker": "narrator",
+        "say_text": "Inclined plane 2."
+       },
+       {
+        "id": "p13s5",
+        "kind": "statement",
+        "page": 13,
+        "text": "Lever 3.",
+        "speaker": "narrator",
+        "say_text": "Lever 3."
+       },
+       {
+        "id": "p13s6",
+        "kind": "statement",
+        "page": 13,
+        "text": "Wheel and Axle",
+        "speaker": "narrator",
+        "say_text": "Wheel and Axle"
+       },
+       {
+        "id": "p14s1",
+        "kind": "statement",
+        "page": 14,
+        "text": "4.",
+        "speaker": "narrator",
+        "say_text": "4."
+       },
+       {
+        "id": "p14s2",
+        "kind": "statement",
+        "page": 14,
+        "text": "Wedge 5.",
+        "speaker": "narrator",
+        "say_text": "Wedge 5."
+       },
+       {
+        "id": "p14s3",
+        "kind": "statement",
+        "page": 14,
+        "text": "Pulley 6.",
+        "speaker": "narrator",
+        "say_text": "Pulley 6."
+       },
+       {
+        "id": "p14s4",
+        "kind": "yesno",
+        "page": 14,
+        "text": "Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?"
+       }
+      ],
+      "characters": [
+       {
+        "id": "c1",
+        "name": "인물 1",
+        "voice": "Puck"
+       },
+       {
+        "id": "c2",
+        "name": "인물 2",
+        "voice": "Leda"
+       },
+       {
+        "id": "c3",
+        "name": "인물 3",
+        "voice": "Zephyr"
+       }
+      ],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "\"Ammachi!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/clear/90e035de2e561eab73de5745b26d1b80fe5cf52fe5d253c3a0f60be0011aa132.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "90e035de2e561eab73de5745b26d1b80fe5cf52fe5d253c3a0f60be0011aa132",
+        "made_at": "2026-12-16",
+        "seconds": 0.93
+       },
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/story/02646ce2c4f6af756bd97b94ba0ec243ff2738a1b45f7838a56a3e4f01bc754f.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear. Answering happily in its own voice.",
+        "voice": "Puck",
+        "sha256": "02646ce2c4f6af756bd97b94ba0ec243ff2738a1b45f7838a56a3e4f01bc754f",
+        "made_at": "2026-12-16",
+        "seconds": 0.62
+       },
+       "speaker": "c1"
+      },
+      {
+       "id": "p01s2",
+       "page": 1,
+       "text": "Ammachi!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/clear/d2b068ab1925a3a1823914bbf83fe608b992a88d6a3a0c977c44e999e3ca12bb.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "d2b068ab1925a3a1823914bbf83fe608b992a88d6a3a0c977c44e999e3ca12bb",
+        "made_at": "2026-12-16",
+        "seconds": 0.98
+       },
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/story/1bfb43c956f29a56cb83856f41dfcff6c434b470ec821fd08605e6af35f74c84.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear. A happy little exclamation, bright but gentle.",
+        "voice": "Sulafat",
+        "sha256": "1bfb43c956f29a56cb83856f41dfcff6c434b470ec821fd08605e6af35f74c84",
+        "made_at": "2026-12-16",
+        "seconds": 0.78
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p01s3",
+       "page": 1,
+       "text": "Could we make coconut barfi today?\"",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p01s4",
+       "page": 1,
+       "text": "Sooraj asked his grandmother.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p01s5",
+       "page": 1,
+       "text": "\"PLEEEEEAASE?\"",
+       "speaker": "c2"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "\"Hee hee hee!",
+       "speaker": "c3"
+      },
+      {
+       "id": "p02s2",
+       "page": 2,
+       "text": "Only if you help me make it, eh?\"",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/clear/639380720ff8cab79eac99f15123a29a45c6c6e471dd49bc7011f1d25d89212a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "639380720ff8cab79eac99f15123a29a45c6c6e471dd49bc7011f1d25d89212a",
+        "made_at": "2026-12-16",
+        "seconds": 4.12
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s3",
+       "page": 2,
+       "text": "replied Ammachi.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s4",
+       "page": 2,
+       "text": "\"YAY!\"",
+       "speaker": "c1"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "\"Ready?\"",
+       "speaker": "c2"
+      },
+      {
+       "id": "p03s2",
+       "page": 3,
+       "text": "shouted Sooraj.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s3",
+       "page": 3,
+       "text": "\"Ready!\"",
+       "speaker": "c3"
+      },
+      {
+       "id": "p03s4",
+       "page": 3,
+       "text": "said Ammachi.",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/story/dbd1c4a1d6aa241203bc5c37c393f130aee0b0229644ed86fd7a41c4288af7c6.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "dbd1c4a1d6aa241203bc5c37c393f130aee0b0229644ed86fd7a41c4288af7c6",
+        "made_at": "2026-12-16",
+        "seconds": 0.97
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "\"We’ll only pick the ripe ones, okay?",
+       "speaker": "c1"
+      },
+      {
+       "id": "p04s2",
+       "page": 4,
+       "text": "The ones that are brown all over...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s3",
+       "page": 4,
+       "text": "Watch out!",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s4",
+       "page": 4,
+       "text": "Here they come!\"",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s5",
+       "page": 4,
+       "text": "WHOOOSH...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s6",
+       "page": 4,
+       "text": "WHUMP!",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "\"Now to get the husk off…\" POTCH!",
+       "speaker": "c2"
+      },
+      {
+       "id": "p05s2",
+       "page": 5,
+       "text": "CRAANKK!",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Sooraj’s stomach went: \"GRRRRRR!\"",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s2",
+       "page": 6,
+       "text": "Ammachi giggled.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/clear/bb2f9e1159a5385c63a540acb37e02643e67b031a415b1ce6086de8afe7984cd.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "bb2f9e1159a5385c63a540acb37e02643e67b031a415b1ce6086de8afe7984cd",
+        "made_at": "2026-12-16",
+        "seconds": 1.48
+       },
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/story/7c26e1d955576a2de2242196b22eb575ba77758e029a2a37c726b432dfeb3583.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "7c26e1d955576a2de2242196b22eb575ba77758e029a2a37c726b432dfeb3583",
+        "made_at": "2026-12-16",
+        "seconds": 1.14
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "\"Then we crACK the shell… like THIS!\"",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/clear/ca5118e5e94062e9a13fd88340d8f2e55d76f52d361ef033edd5deb673b7e49a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "ca5118e5e94062e9a13fd88340d8f2e55d76f52d361ef033edd5deb673b7e49a",
+        "made_at": "2026-12-16",
+        "seconds": 5.34
+       },
+       "speaker": "c3"
+      },
+      {
+       "id": "p07s2",
+       "page": 7,
+       "text": "KHATAK!",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s1",
+       "page": 8,
+       "text": "\"And grrrrrraaaaate the frrrrrrrruuuit!\"",
+       "speaker": "c1"
+      },
+      {
+       "id": "p09s1",
+       "page": 9,
+       "text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\"",
+       "speaker": "c2"
+      },
+      {
+       "id": "p10s1",
+       "page": 10,
+       "text": "\"Then we pour it all out on to a tray… Wait for it to cool, baba!\"",
+       "speaker": "c3"
+      },
+      {
+       "id": "p11s1",
+       "page": 11,
+       "text": "\"Now cut it into neat little slices…\" SQUEAK SQUEAK",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/story/1831b1f82746c9ee3f71917a3415f1515e3a2b39d6037813e2a7ebd953824433.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear. Answering happily in its own voice.",
+        "voice": "Puck",
+        "sha256": "1831b1f82746c9ee3f71917a3415f1515e3a2b39d6037813e2a7ebd953824433",
+        "made_at": "2026-12-16",
+        "seconds": 4.36
+       },
+       "speaker": "c1"
+      },
+      {
+       "id": "p12s1",
+       "page": 12,
+       "text": "\"YIPPEE!",
+       "speaker": "c2"
+      },
+      {
+       "id": "p12s2",
+       "page": 12,
+       "text": "Our coconut barfi is r eady to be eaten!\"",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p12s3",
+       "page": 12,
+       "text": "\" YUM YUM YUM!\"",
+       "speaker": "c3"
+      },
+      {
+       "id": "p13s1",
+       "page": 13,
+       "text": "Ammachi's barfi was made using SIMPLE MACHINES!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/46c1c1b6-29bf-4771-bc12-d2250acac9d2/clear/a57a3fe56aeac4f6cd0470c387d57c7c68a31775a4b0e02df1c9ae77768fed17.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "a57a3fe56aeac4f6cd0470c387d57c7c68a31775a4b0e02df1c9ae77768fed17",
+        "made_at": "2026-12-16",
+        "seconds": 4.95
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s2",
+       "page": 13,
+       "text": "Simple machines make it easier to do work.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s3",
+       "page": 13,
+       "text": "There are six kinds of simple machines: 1.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s4",
+       "page": 13,
+       "text": "Inclined plane 2.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s5",
+       "page": 13,
+       "text": "Lever 3.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s6",
+       "page": 13,
+       "text": "Wheel and Axle",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s1",
+       "page": 14,
+       "text": "4.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s2",
+       "page": 14,
+       "text": "Wedge 5.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s3",
+       "page": 14,
+       "text": "Pulley 6.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s4",
+       "page": 14,
+       "text": "Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?",
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "home_mission_ko": "집에서 갈색 물건과 초록 물건을 찾아 색깔끼리 나눠 봐요"
+   }
+  },
+  {
+   "bookId": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "bundleId": "f600de16-8489-4a52-9f40-d0c9c1194d23",
+   "revision": 1,
+   "title": "Busy Ants",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Hello, I am the fourth one in the line. Can you see me?"
+    },
+    {
+     "illustration": 1,
+     "text": "Left, right, left, right. We walk silently in a line."
+    },
+    {
+     "illustration": 2,
+     "text": "I just got an idea. I am going to get a set of WHEELS to move faster!"
+    },
+    {
+     "illustration": 3,
+     "text": "We are not noisy like other animals. Ours is a language of smells."
+    },
+    {
+     "illustration": 4,
+     "text": "One kind of smell says, \"Follow me this way for a feast.\""
+    },
+    {
+     "illustration": 5,
+     "text": "Another smell says, \"Danger! Do not go there.\""
+    },
+    {
+     "illustration": 6,
+     "text": "I love cakes and all kinds of sweets, just like you."
+    },
+    {
+     "illustration": 7,
+     "text": "Want to see my muscles at work? I may look very tiny to you, but I am very strong."
+    },
+    {
+     "illustration": 8,
+     "text": "Never mind if the door is shut. I can slip through the smallest crack."
+    },
+    {
+     "illustration": 9,
+     "text": "Believe it or not, hundreds of us live happily in a colony."
+    },
+    {
+     "illustration": 10,
+     "text": "LET US LEARN SOME NEW WORDS. Small - Big Slow - Fast Short - Tall Thin - Fat Hard - Soft Noisy - Quiet Here are some words with their opposites. Can you make a sentence for each pair of opposite words? For example, ‘An ant is small; an elephant is big’. \"As busy as an ant\" is a nice way to describe someone who is very hard working."
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "반대말 짝을 소리 내어 따라 말해 보세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "line",
+     "small",
+     "strong",
+     "door",
+     "walk",
+     "noisy"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "line",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "all",
+      "an",
+      "animals",
+      "another",
+      "as",
+      "at",
+      "believe",
+      "busy",
+      "but",
+      "cakes",
+      "do",
+      "door",
+      "each",
+      "fast",
+      "faster",
+      "fat",
+      "follow",
+      "for",
+      "fourth",
+      "get",
+      "go",
+      "going",
+      "happily",
+      "hard",
+      "hello",
+      "idea",
+      "if",
+      "in",
+      "just",
+      "kind",
+      "kinds",
+      "learn",
+      "let",
+      "like",
+      "line",
+      "live",
+      "look",
+      "love",
+      "make",
+      "may",
+      "mind",
+      "move",
+      "never",
+      "new",
+      "nice",
+      "noisy",
+      "not",
+      "of",
+      "other",
+      "pair",
+      "quiet",
+      "right",
+      "says",
+      "set",
+      "shut",
+      "silently",
+      "slip",
+      "slow",
+      "smell",
+      "soft",
+      "some",
+      "someone",
+      "sweets",
+      "there",
+      "thin",
+      "this",
+      "through",
+      "to",
+      "very",
+      "walk",
+      "want",
+      "way",
+      "we",
+      "who",
+      "with",
+      "words",
+      "work"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 4,
+       "word": "language",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "smells",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "feast",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "wheels",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 9,
+       "word": "crack",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 10,
+       "word": "hundreds",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "strong",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 8,
+       "word": "tiny",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       3,
+       6
+      ],
+      "prompt_ko": "개미가 냄새로 말을 한다고 알려 주는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       8,
+       9
+      ],
+      "prompt_ko": "아주 작은 틈으로 빠져나가는 장면은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       6,
+       2,
+       9
+      ],
+      "prompt_ko": "케이크와 단것을 좋아한다고 말하는 장면은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I am small and strong.",
+     "question_ko": "개미는 어떤 모습일까요?"
+    },
+    "home_mission_ko": "크다와 작다처럼 반대말 짝을 하나 찾아 말해 보세요."
+   }
+  },
+  {
+   "bookId": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+   "bundleId": "42d505c2-bc46-4e73-8e27-763ecf1f8850",
+   "revision": 1,
+   "title": "Tiger, Tiger, Where Are You?",
+   "slate": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "basis": "candidates:20261217-fkb",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "investigate"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Tiger, Tiger, where are you? I was just here. Didn’t you see my watery trail by the lake? I took a nap in the cool water."
+    },
+    {
+     "illustration": 1,
+     "text": "Tiger, Tiger, where are you? I was just here. Didn’t you see my footprints on the soft soil? Look hard, I could be coming or going!"
+    },
+    {
+     "illustration": 2,
+     "text": "Tiger, Tiger, where are you? I was just here. Didn’t you see my scratch marks on the tree? I was sharpening my claws."
+    },
+    {
+     "illustration": 3,
+     "text": "Tiger, Tiger, where are you? I was just here. Didn’t you smell my scent on the rock? The spray helps a tigress find me!"
+    },
+    {
+     "illustration": 4,
+     "text": "Tiger, Tiger, where are you? I was just here. Didn’t you see what I ate yesterday? The hair and nails should give you a clue."
+    },
+    {
+     "illustration": 5,
+     "text": "Tiger, Tiger, where are you? I was just here. Didn’t you hear that loudmouth langur’s warning? He told the entire forest that I was on the move!"
+    },
+    {
+     "illustration": 6,
+     "text": "Tiger, Tiger, where are you? I was just here. Didn’t you hear my growl? I want other tigers to know that this part of the forest is mine."
+    },
+    {
+     "illustration": 7,
+     "text": "Tiger, Tiger, where are you? I was just here. Didn’t you see my false eyes? I tricked you."
+    },
+    {
+     "illustration": 8,
+     "text": "Tiger, Tiger, where are you? Here I am. You found me."
+    },
+    {
+     "illustration": 9,
+     "text": "Meet Mujahid and his Team Members Researchers at the National Centre for Biological Sciences, Tata Institute of Fundamental Research, attempt to understand living systems. Mujahid is a part of the Ranthambore Tiger project, where Uma Ramakrishnan (Senior Fellow, DBT Wellcome India Alliance, NCBS) and her group (Anubhab Khan and Kaushal Patel) are trying to understand the genetic impacts of isolation and inbreeding on endangered species. This is why he spends a lot of time tracking tigers - through their pugmarks, claw marks, and scat!"
+    },
+    {
+     "illustration": 10,
+     "text": ""
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림 속에 숨은 호랑이의 흔적을 함께 찾아보게 해 주세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "water",
+     "tree",
+     "hair",
+     "eye",
+     "hear",
+     "find"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "water",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "at",
+      "be",
+      "by",
+      "claw",
+      "cool",
+      "could",
+      "entire",
+      "eyes",
+      "find",
+      "for",
+      "give",
+      "going",
+      "group",
+      "hair",
+      "hard",
+      "he",
+      "hear",
+      "helps",
+      "in",
+      "just",
+      "know",
+      "look",
+      "lot",
+      "marks",
+      "meet",
+      "members",
+      "mine",
+      "move",
+      "of",
+      "on",
+      "other",
+      "part",
+      "research",
+      "rock",
+      "should",
+      "soft",
+      "soil",
+      "spends",
+      "spray",
+      "systems",
+      "team",
+      "that",
+      "this",
+      "through",
+      "tigers",
+      "time",
+      "to",
+      "tree",
+      "understand",
+      "want",
+      "water",
+      "what",
+      "why"
+     ],
+     "names": [
+      "Mujahid"
+     ],
+     "words": [
+      {
+       "page": 3,
+       "word": "claws",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "clue",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "forest",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "growl",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "lake",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "trail",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "scratch",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "smell",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       2
+      ],
+      "prompt_ko": "호랑이가 나무에 발톱 자국을 남긴 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       1,
+       2
+      ],
+      "prompt_ko": "호랑이가 시원한 물가에서 낮잠을 잔 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       6,
+       3
+      ],
+      "prompt_ko": "호랑이가 이 숲은 내 땅이라고 으르렁거린 장면은 어느 그림일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "Where are you? I am here.",
+     "question_ko": "숨바꼭질에서 술래는 어떻게 말할까요?"
+    },
+    "home_mission_ko": "오늘 본 동물의 흔적을 집에서 한 가지 찾아 이야기해 보기"
+   }
+  },
+  {
+   "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+   "bundleId": "5b558296-6334-400a-8a5f-826939677054",
+   "revision": 1,
+   "title": "When Will Amma Be Back?",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Roja is sad. Amma is going to work. “I will be back before bedtime, kannamma,” says Amma."
+    },
+    {
+     "illustration": 1,
+     "text": "“But at what time?” asks Roja. “At exactly 9 o’clock tonight,” replies Amma. Tick tock! Tick tock! It is 6 o’clock in the morning."
+    },
+    {
+     "illustration": 2,
+     "text": "“I want Amma to give me milk. Not you!” says Roja to Appa. Tick tock! Tick tock! It is 8 o’clock in the morning."
+    },
+    {
+     "illustration": 3,
+     "text": "“Let’s buy potatoes, Thaatha!” says Roja. “But we had potatoes just yesterday. How about brinjal today?” Thaatha asks. Tick tock! Tick tock! It is 10 o’clock in the morning."
+    },
+    {
+     "illustration": 4,
+     "text": "“Paati, let’s eat. Thaatha is making pappadam!” Roja yells. Tick tock! Tick tock! It is 1 o’clock in the afternoon."
+    },
+    {
+     "illustration": 5,
+     "text": "Honk! Honk! Roja’s Akka is back from school. “Paati says I will go to school with you after this summer. Won’t that be fun, Akka?” says Roja, excitedly. Tick tock! Tick tock! It is 3 o’clock in the afternoon."
+    },
+    {
+     "illustration": 6,
+     "text": "“It’s time to go home, Roja,” Appa calls out. “Just one last time!” shouts Roja. Tick tock! Tick tock! It is 5 o’clock in the evening."
+    },
+    {
+     "illustration": 7,
+     "text": "“Selvi, eat your dosai quickly! Only then will you become big and strong,” says Roja. Tick tock! Tick tock! It is 7 o’clock at night."
+    },
+    {
+     "illustration": 8,
+     "text": "“And so, when the cap-seller threw down his cap, the monkeys threw their caps down too… ”"
+    },
+    {
+     "illustration": 9,
+     "text": "“AMMMAAAA!” Roja shouts. “What did you do all day, Roja?” Amma asks. Tick tock! Tick tock! It is almost 9 o’clock at night."
+    },
+    {
+     "illustration": 10,
+     "text": "“I had a lot of fun today, Amma! Appa fed me breakfast. I bought brinjal with Thaatha. He made pappadam for lunch."
+    },
+    {
+     "illustration": 11,
+     "text": "I picked up Akka from the school van. I played in the park. I fed Selvi dinner. Appa told me a story and now you are back!” Roja says, with a wide smile."
+    },
+    {
+     "illustration": 12,
+     "text": "Tick tock! Tick tock! It is 9 o’clock at night!"
+    },
+    {
+     "illustration": 13,
+     "text": "My Day Here are some things that Roja does at different times of the day. What did you do at the same time yesterday? Draw pictures of yourself doing these different things on a piece of paper. 1. Roja eats breakfast at 8 o’clock. What did you do at 8 o’clock yesterday? 2. Roja goes shopping at 10 o’clock. What did you do at 10 o’clock yesterday? 3. Roja eats lunch at 1 o’clock. What did you do at 1 o’clock yesterday?"
+    },
+    {
+     "illustration": 14,
+     "text": "4. Roja picks up Akka from the school van at 3 o’clock. What did you do at 3 o’clock yesterday? 5. Roja plays in the park at 5 o’clock. What did you do at 5 o’clock yesterday? 6. Roja feeds Selvi at 7 o’clock. What did you do at 7 o’clock yesterday?"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "하루 동안 시계가 가리킨 시각 순서대로 장면을 늘어놓아 보세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "sad",
+     "school",
+     "summer",
+     "morning",
+     "lunch"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "sad",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "about",
+      "after",
+      "afternoon",
+      "all",
+      "almost",
+      "asks",
+      "at",
+      "be",
+      "become",
+      "bedtime",
+      "before",
+      "breakfast",
+      "but",
+      "calls",
+      "cap",
+      "caps",
+      "clock",
+      "day",
+      "dinner",
+      "do",
+      "does",
+      "down",
+      "draw",
+      "eat",
+      "eats",
+      "exactly",
+      "feeds",
+      "for",
+      "from",
+      "fun",
+      "give",
+      "go",
+      "going",
+      "he",
+      "home",
+      "in",
+      "just",
+      "last",
+      "let",
+      "lot",
+      "lunch",
+      "monkeys",
+      "night",
+      "not",
+      "now",
+      "of",
+      "on",
+      "only",
+      "out",
+      "paper",
+      "park",
+      "picks",
+      "pictures",
+      "piece",
+      "plays",
+      "potatoes",
+      "quickly",
+      "replies",
+      "says",
+      "seller",
+      "shouts",
+      "smile",
+      "so",
+      "some",
+      "story",
+      "strong",
+      "summer",
+      "that",
+      "then",
+      "things",
+      "this",
+      "tick",
+      "times",
+      "to",
+      "today",
+      "too",
+      "up",
+      "van",
+      "want",
+      "we",
+      "what",
+      "when",
+      "wide",
+      "will",
+      "with",
+      "work",
+      "yells",
+      "yourself"
+     ],
+     "names": [
+      "Roja",
+      "Amma",
+      "Appa",
+      "Thaatha",
+      "Paati",
+      "Akka",
+      "Selvi"
+     ],
+     "words": [
+      {
+       "page": 1,
+       "word": "back",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "time",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "morning",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "sad",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 6,
+       "word": "school",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 4,
+       "word": "buy",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "milk",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 7,
+       "word": "evening",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       5
+      ],
+      "prompt_ko": "로자가 아빠에게 우유를 달라고 한 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       7,
+       5
+      ],
+      "prompt_ko": "학교에서 돌아온 언니를 로자가 맞이한 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       3,
+       6
+      ],
+      "prompt_ko": "로자가 할아버지와 장보기를 이야기한 장면은 어느 그림일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It is a sad day.",
+     "question_ko": "엄마가 일하러 가면 어떤 기분이 들까요?"
+    },
+    "home_mission_ko": "어제 아침 8시에 무엇을 했는지 아이와 이야기해 보세요."
+   }
+  },
+  {
+   "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundleId": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "revision": 2,
+   "title": "Cube Cat, Cone Cat",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Cat on a TRIANGLE roof"
+    },
+    {
+     "illustration": 1,
+     "text": "Cat in a RECTANGLE window"
+    },
+    {
+     "illustration": 2,
+     "text": "Ice CUBE on a shi-ver-ing cat Meoww... brrr... brrr"
+    },
+    {
+     "illustration": 3,
+     "text": "Cat with a RHOMBUS kite"
+    },
+    {
+     "illustration": 4,
+     "text": "Cat on a SQUARE board"
+    },
+    {
+     "illustration": 5,
+     "text": "Meoww... scratch... scratch A tree trunk CYLINDER for a H-A-P-P-Y cat"
+    },
+    {
+     "illustration": 6,
+     "text": "Cat on a CIRCLE mat"
+    },
+    {
+     "illustration": 7,
+     "text": "Cat in an OVAL mirror"
+    },
+    {
+     "illustration": 8,
+     "text": "Meoww... slurp... slurp An ice cream CONE for a S-U-N-N-Y cat"
+    },
+    {
+     "illustration": 9,
+     "text": "Cat near a HEXAGON honeycomb"
+    },
+    {
+     "illustration": 10,
+     "text": "Cat on a CRESCENT moon"
+    },
+    {
+     "illustration": 11,
+     "text": "A samosa PYRAMID for a hun-gry cat Meoww... crunch... munch"
+    },
+    {
+     "illustration": 12,
+     "text": "1. TRIANGLE 2. SQUARE 3. RECTANGLE 4. OVAL 5. CIRCLE"
+    },
+    {
+     "illustration": 13,
+     "text": "1. CUBE 2. CYLINDER 3. CONE 4. PYRAMID 5. SPHERE"
+    },
+    {
+     "illustration": 14,
+     "text": "Can you look around and find any more SHAPES and CATS ?"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "그림 속 고양이 옆에 숨은 모양을 손가락으로 따라 그려요"
+    },
+    "guide": {
+     "loop": {
+      "kind": "sort_pattern",
+      "check": {
+       "answer": "point",
+       "method": "drag_group"
+      },
+      "reason": "책 끝 쪽(13)에 입체가 한데 있어 뾰족한 것끼리 끌어 모으기로 「같다」를 확인할 수 있다. 섬 2 모으기·잇기.",
+      "options": [
+       "pyramid",
+       "cube",
+       "sphere"
+      ],
+      "signals": [
+       "p13 입체 다섯 가지가 한 쪽에 모임",
+       "CONE·PYRAMID 둘 다 뾰족한 끝",
+       "지구(공 모양)도 같은 쪽"
+      ],
+      "question_en": "Which is the same?",
+      "evidence_page": 13,
+      "estimate_scored": false
+     },
+     "grade": "B",
+     "voice": {
+      "link": "guide/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-link",
+      "open": "guide/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-open",
+      "point": "guide/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-point"
+     },
+     "island": 2,
+     "editors": [
+      "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8"
+     ],
+     "learnKo": "뾰족한 꼭짓점이 있는 모양끼리 모아 같은 모양을 알아봐요",
+     "moments": {
+      "link": {
+       "en": "Where is a cone?",
+       "pipKo": "집에서 뾰족한 친구를 찾으면 나한테 알려 줘!",
+       "answer": {
+        "kind": "did_it"
+       },
+       "replies": [
+        "우와, 그런 것도 있구나!",
+        "하나 더 찾아볼까?",
+        "모양 탐정이네!"
+       ],
+       "parentKo": "집에서 고깔모자처럼 위가 콕 솟은 모양의 장난감을 찾아서 같은 것끼리 모아 보자.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "고깔모자·장난감 블록처럼 손에 쥐어도 안전한 물건만 골라요."
+      },
+      "open": {
+       "en": "Which is the same?",
+       "pipKo": "콘이랑 같은 편 찾기! 너는 뭐라고 생각해?",
+       "replies": [
+        "재밌는 생각이다!",
+        "같이 모아 보자.",
+        "잘 골랐어."
+       ],
+       "parentKo": "아이스크림 콘 모양이랑 같은 편은 누굴까? 피라미드, 상자, 공 중에 골라 봐.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "어떤 걸 골라도 맞다 틀리다 말하지 마세요. 짚기에서 직접 모아 봐요."
+      },
+      "point": {
+       "en": "Cone, pyramid. Same!",
+       "pipKo": "뾰족한 친구끼리 모아 줘! 누가 콘이랑 같아?",
+       "replies": [
+        "모아 보니 알겠지?",
+        "뾰족한 걸 잘 찾았네!",
+        "눈이 좋다!"
+       ],
+       "parentKo": "13쪽 모양들 봐. 콘처럼 끝이 뾰족한 것만 콘 옆으로 끌어 모아 보자.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "손가락으로 끝을 콕 눌러 보면 뾰족한지 알 수 있어요."
+      }
+     },
+     "reviews": [
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "영어 문장은 짧고 자연스럽습니다. 시작 질문과 일치하며, point 문장에 질문의 핵심어 same이 있습니다. 옵션은 page_notes의 도형 라벨입니다.",
+       "role": "english",
+       "actor": "ai:codex:english",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 2,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "page 13의 항목 6개와 page_notes.count 누락은 문제없습니다. 점이 있는 도형으로 분류된 cone·pyramid에 관한 설명 및 page 13 언급이 제공된 데이터와 맞습니다.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 2,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "연필 끝 예시가 빠지고 고깔모자·장난감 블록 등 손에 쥐어도 안전한 물건만 고르라는 안내로 바뀜. 안전 문제 해소, 말투 따뜻함.",
+       "role": "tone_safety",
+       "actor": "ai:claude-subagent:tone_safety",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 2,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      },
+      {
+       "at": "2026-12-15T22:11:34.747Z",
+       "note": "point \"Cone, pyramid. Same!\"은 짧고 아이 말투로 자연스럽고 시작 질문 \"Which is the same?\"의 핵심어 same을 공유(loopCoherence 0건). link \"Where is a cone?\"는 잇기(find)와 맞는 자연스러운 질문. cone·pyramid는 dictionary_kid_core 이야기 낱말, islandEnglishCheck blocking 0.",
+       "role": "english",
+       "actor": "ai:claude-subagent:english",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 3,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-15T22:11:34.747Z",
+       "note": "page_notes(13쪽) group point = cone·pyramid와 point 문장이 일치. 13쪽 본문 \"CUBE CYLINDER CONE PYRAMID SPHERE\"와 맞고, options(pyramid·cube·sphere)는 모두 주석 라벨. parentKo의 13쪽 지칭도 정확.",
+       "role": "fact",
+       "actor": "ai:claude-subagent:fact",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 3,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-15T22:11:34.747Z",
+       "note": "pip·부모 문장 따뜻하고 정답 강요 없음. 잇기는 고깔모자·장난감 블록 등 손에 쥐어도 안전한 물건만 안내, 위험물·작은 물건 언급 없음. 영어 변경이 한국어 안내와 충돌하지 않음.",
+       "role": "tone_safety",
+       "actor": "ai:claude-subagent:tone_safety",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 3,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      }
+     ],
+     "version": 1,
+     "hasFacts": true,
+     "linkKind": "find",
+     "producer": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+     "abilities": [
+      "observe",
+      "classify"
+     ],
+     "page_notes": {
+      "page": 13,
+      "items": [
+       {
+        "x": 53,
+        "y": 15,
+        "group": "point",
+        "label": "cone"
+       },
+       {
+        "x": 81,
+        "y": 22,
+        "group": "point",
+        "label": "pyramid"
+       },
+       {
+        "x": 25,
+        "y": 20,
+        "group": "no_point",
+        "label": "cylinder"
+       },
+       {
+        "x": 11,
+        "y": 48,
+        "group": "no_point",
+        "label": "cube"
+       },
+       {
+        "x": 89,
+        "y": 47,
+        "group": "no_point",
+        "label": "sphere"
+       },
+       {
+        "x": 52,
+        "y": 68,
+        "group": "no_point",
+        "label": "globe"
+       }
+      ],
+      "confirmed_at": "2026-12-16T10:00:00.000Z",
+      "confirmed_by": "ai:claude-subagent:notes",
+      "confirmations": [
+       {
+        "at": "2026-12-16T00:00:00.000Z",
+        "kind": "ai_review",
+        "note": "A cube, cylinder, cone, pyramid, sphere, and a globe with a cat and mouse are visible; the cone and pyramid share a point.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169 / gpt-6-luna"
+       },
+       {
+        "at": "2026-12-16T10:00:00.000Z",
+        "kind": "ai_review",
+        "note": "The cone and pyramid are both marked as “point,” while the cylinder, cube, sphere, and globe are correctly marked “no_point.” The points are near their labeled objects, and no matching shape is missing.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169 / gpt-6-luna",
+        "notes_sha": "23a26f4ebebccb2baed13c0aa86990396e02bfedd7d7df7df92db533ada167c0"
+       }
+      ],
+      "confirmed_sha": "23a26f4ebebccb2baed13c0aa86990396e02bfedd7d7df7df92db533ada167c0",
+      "confirmed_kind": "ai_review",
+      "confirmed_model": "claude-opus-5-5"
+     },
+     "contentRevision": 3
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "cat",
+     "window",
+     "tree",
+     "ice"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "cat",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "an",
+      "any",
+      "around",
+      "brrr",
+      "circle",
+      "cone",
+      "cream",
+      "crescent",
+      "crunch",
+      "cube",
+      "cylinder",
+      "find",
+      "for",
+      "gry",
+      "h",
+      "hexagon",
+      "honeycomb",
+      "hun",
+      "in",
+      "ing",
+      "look",
+      "mat",
+      "meoww",
+      "mirror",
+      "moon",
+      "munch",
+      "n",
+      "near",
+      "on",
+      "oval",
+      "p",
+      "pyramid",
+      "rectangle",
+      "rhombus",
+      "s",
+      "samosa",
+      "shapes",
+      "shi",
+      "slurp",
+      "sphere",
+      "triangle",
+      "trunk",
+      "u",
+      "ver",
+      "with",
+      "y"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "roof",
+       "layer": "story",
+       "book_count": 5
+      },
+      {
+       "page": 2,
+       "word": "window",
+       "layer": "story",
+       "book_count": 3
+      },
+      {
+       "page": 3,
+       "word": "ice",
+       "layer": "story",
+       "book_count": 3
+      },
+      {
+       "page": 4,
+       "word": "kite",
+       "layer": "story",
+       "book_count": 2
+      },
+      {
+       "page": 5,
+       "word": "board",
+       "layer": "story",
+       "book_count": 2
+      },
+      {
+       "page": 5,
+       "word": "square",
+       "layer": "story",
+       "book_count": 3
+      },
+      {
+       "page": 6,
+       "word": "scratch",
+       "layer": "story",
+       "book_count": 1
+      },
+      {
+       "page": 6,
+       "word": "tree",
+       "layer": "story",
+       "book_count": 11
+      }
+     ],
+     "bridge": {
+      "pct": 6.2,
+      "over": 0,
+      "basis": "bridge-proposal-20261216",
+      "stage": 2,
+      "words": [
+       "cream",
+       "crescent",
+       "crunch",
+       "find",
+       "look",
+       "munch",
+       "shapes"
+      ],
+      "needed": false,
+      "tokens": 113,
+      "limit_pct": 15
+     }
+    },
+    "release": "dev",
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/clear/page-01-e77ca7a82a4f.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "e77ca7a82a4fe16be1c1991b484387ad0f10b21e2108aca48121729762804e4f",
+      "seconds": 3.21,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       }
+      ]
+     },
+     {
+      "set": "story",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/page-01-14e935afe95d.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "sha256": "14e935afe95deb2865aa777bc48bcf50d2789fde14517423bca331d6378d3047",
+      "seconds": 2.73,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/clear/page-02-e8c96067cd88.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "e8c96067cd882bfd12973e6b0c0b6b534736f98b79c9d9682a828eff39aeb388",
+      "seconds": 2.8,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "story",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/page-04-08d008e16821.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "sha256": "08d008e168214601fe99b5e7a6a0c781d345a67837e688deb975d603da4cbd51",
+      "seconds": 2.2,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       6,
+       10
+      ],
+      "prompt_ko": "고양이가 네모난 창문 안에 있는 그림은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       11,
+       8
+      ],
+      "prompt_ko": "고양이가 아이스크림 콘을 먹는 그림은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a cat in the window.",
+     "question_ko": "그림에서 고양이 어디 있었어?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "Cat on a TRIANGLE roof",
+      "words": [
+       "cat",
+       "on",
+       "a",
+       "triangle",
+       "roof"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "Cat in a RECTANGLE window",
+      "words": [
+       "cat",
+       "in",
+       "a",
+       "rectangle",
+       "window"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "Ice CUBE on a shi-ver-ing cat Meoww... brrr... brrr",
+      "words": [
+       "ice",
+       "cube",
+       "on",
+       "a",
+       "shi",
+       "ver",
+       "ing",
+       "cat",
+       "meoww",
+       "brrr"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Cat with a RHOMBUS kite",
+      "words": [
+       "cat",
+       "with",
+       "a",
+       "rhombus",
+       "kite"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "Cat on a SQUARE board",
+      "words": [
+       "cat",
+       "on",
+       "a",
+       "square",
+       "board"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Meoww... scratch... scratch A tree trunk CYLINDER for a H-A-P-P-Y cat",
+      "words": [
+       "meoww",
+       "scratch",
+       "a",
+       "tree",
+       "trunk",
+       "cylinder",
+       "for",
+       "h",
+       "p",
+       "y",
+       "cat"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "Cat on a CIRCLE mat",
+      "words": [
+       "cat",
+       "on",
+       "a",
+       "circle",
+       "mat"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "Cat in an OVAL mirror",
+      "words": [
+       "cat",
+       "in",
+       "an",
+       "oval",
+       "mirror"
+      ]
+     },
+     {
+      "page": 9,
+      "text": "Meoww... slurp... slurp An ice cream CONE for a S-U-N-N-Y cat",
+      "words": [
+       "meoww",
+       "slurp",
+       "an",
+       "ice",
+       "cream",
+       "cone",
+       "for",
+       "a",
+       "s",
+       "u",
+       "n",
+       "y",
+       "cat"
+      ]
+     },
+     {
+      "page": 10,
+      "text": "Cat near a HEXAGON honeycomb",
+      "words": [
+       "cat",
+       "near",
+       "a",
+       "hexagon",
+       "honeycomb"
+      ]
+     },
+     {
+      "page": 11,
+      "text": "Cat on a CRESCENT moon",
+      "words": [
+       "cat",
+       "on",
+       "a",
+       "crescent",
+       "moon"
+      ]
+     },
+     {
+      "page": 12,
+      "text": "A samosa PYRAMID for a hun-gry cat Meoww... crunch... munch",
+      "words": [
+       "a",
+       "samosa",
+       "pyramid",
+       "for",
+       "hun",
+       "gry",
+       "cat",
+       "meoww",
+       "crunch",
+       "munch"
+      ]
+     },
+     {
+      "page": 13,
+      "text": "1. TRIANGLE 2. SQUARE 3. RECTANGLE 4. OVAL 5. CIRCLE",
+      "words": [
+       "triangle",
+       "square",
+       "rectangle",
+       "oval",
+       "circle"
+      ]
+     },
+     {
+      "page": 14,
+      "text": "1. CUBE 2. CYLINDER 3. CONE 4. PYRAMID 5. SPHERE",
+      "words": [
+       "cube",
+       "cylinder",
+       "cone",
+       "pyramid",
+       "sphere"
+      ]
+     },
+     {
+      "page": 15,
+      "text": "Can you look around and find any more SHAPES and CATS ?",
+      "words": [
+       "can",
+       "you",
+       "look",
+       "around",
+       "and",
+       "find",
+       "any",
+       "more",
+       "shapes",
+       "cats"
+      ]
+     }
+    ],
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "Cube Cat, Cone Cat",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+      "narrator": "warm",
+      "refrains": [
+       "p03s2",
+       "p06s1",
+       "p13s1"
+      ],
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "Cat on a TRIANGLE roof",
+        "speaker": "narrator",
+        "say_text": "Cat on a TRIANGLE roof"
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "Cat in a RECTANGLE window",
+        "speaker": "narrator",
+        "say_text": "Cat in a RECTANGLE window"
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "Ice CUBE on a shi-ver-ing cat Meoww...",
+        "speaker": "narrator",
+        "say_text": "Ice CUBE on a shi-ver-ing cat Meoww..."
+       },
+       {
+        "id": "p03s2",
+        "kind": "statement",
+        "page": 3,
+        "text": "brrr...",
+        "speaker": "narrator",
+        "say_text": "brrr..."
+       },
+       {
+        "id": "p03s3",
+        "kind": "statement",
+        "page": 3,
+        "text": "brrr",
+        "speaker": "narrator",
+        "say_text": "brrr",
+        "refrain_of": "p03s2"
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "Cat with a RHOMBUS kite",
+        "speaker": "narrator",
+        "say_text": "Cat with a RHOMBUS kite"
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "Cat on a SQUARE board",
+        "speaker": "narrator",
+        "say_text": "Cat on a SQUARE board"
+       },
+       {
+        "id": "p06s1",
+        "kind": "statement",
+        "page": 6,
+        "text": "Meoww...",
+        "speaker": "narrator",
+        "say_text": "Meoww..."
+       },
+       {
+        "id": "p06s2",
+        "kind": "statement",
+        "page": 6,
+        "text": "scratch...",
+        "speaker": "narrator",
+        "say_text": "scratch..."
+       },
+       {
+        "id": "p06s3",
+        "kind": "statement",
+        "page": 6,
+        "text": "scratch A tree trunk CYLINDER for a H-A-P-P-Y cat",
+        "speaker": "narrator",
+        "say_text": "scratch A tree trunk CYLINDER for a H-A-P-P-Y cat"
+       },
+       {
+        "id": "p07s1",
+        "kind": "statement",
+        "page": 7,
+        "text": "Cat on a CIRCLE mat",
+        "speaker": "narrator",
+        "say_text": "Cat on a CIRCLE mat"
+       },
+       {
+        "id": "p08s1",
+        "kind": "statement",
+        "page": 8,
+        "text": "Cat in an OVAL mirror",
+        "speaker": "narrator",
+        "say_text": "Cat in an OVAL mirror"
+       },
+       {
+        "id": "p09s1",
+        "kind": "statement",
+        "page": 9,
+        "text": "Meoww...",
+        "speaker": "narrator",
+        "say_text": "Meoww...",
+        "refrain_of": "p06s1"
+       },
+       {
+        "id": "p09s2",
+        "kind": "statement",
+        "page": 9,
+        "text": "slurp...",
+        "speaker": "narrator",
+        "say_text": "slurp..."
+       },
+       {
+        "id": "p09s3",
+        "kind": "statement",
+        "page": 9,
+        "text": "slurp An ice cream CONE for a S-U-N-N-Y cat",
+        "speaker": "narrator",
+        "say_text": "slurp An ice cream CONE for a S-U-N-N-Y cat"
+       },
+       {
+        "id": "p10s1",
+        "kind": "statement",
+        "page": 10,
+        "text": "Cat near a HEXAGON honeycomb",
+        "speaker": "narrator",
+        "say_text": "Cat near a HEXAGON honeycomb"
+       },
+       {
+        "id": "p11s1",
+        "kind": "statement",
+        "page": 11,
+        "text": "Cat on a CRESCENT moon",
+        "speaker": "narrator",
+        "say_text": "Cat on a CRESCENT moon"
+       },
+       {
+        "id": "p12s1",
+        "kind": "statement",
+        "page": 12,
+        "text": "A samosa PYRAMID for a hun-gry cat Meoww...",
+        "speaker": "narrator",
+        "say_text": "A samosa PYRAMID for a hun-gry cat Meoww..."
+       },
+       {
+        "id": "p12s2",
+        "kind": "statement",
+        "page": 12,
+        "text": "crunch...",
+        "speaker": "narrator",
+        "say_text": "crunch..."
+       },
+       {
+        "id": "p12s3",
+        "kind": "statement",
+        "page": 12,
+        "text": "munch",
+        "speaker": "narrator",
+        "say_text": "munch"
+       },
+       {
+        "id": "p13s1",
+        "kind": "statement",
+        "page": 13,
+        "text": "1.",
+        "speaker": "narrator",
+        "say_text": "1."
+       },
+       {
+        "id": "p13s2",
+        "kind": "statement",
+        "page": 13,
+        "text": "TRIANGLE 2.",
+        "speaker": "narrator",
+        "say_text": "TRIANGLE 2."
+       },
+       {
+        "id": "p13s3",
+        "kind": "statement",
+        "page": 13,
+        "text": "SQUARE 3.",
+        "speaker": "narrator",
+        "say_text": "SQUARE 3."
+       },
+       {
+        "id": "p13s4",
+        "kind": "statement",
+        "page": 13,
+        "text": "RECTANGLE 4.",
+        "speaker": "narrator",
+        "say_text": "RECTANGLE 4."
+       },
+       {
+        "id": "p13s5",
+        "kind": "statement",
+        "page": 13,
+        "text": "OVAL 5.",
+        "speaker": "narrator",
+        "say_text": "OVAL 5."
+       },
+       {
+        "id": "p13s6",
+        "kind": "statement",
+        "page": 13,
+        "text": "CIRCLE",
+        "speaker": "narrator",
+        "say_text": "CIRCLE"
+       },
+       {
+        "id": "p14s1",
+        "kind": "statement",
+        "page": 14,
+        "text": "1.",
+        "speaker": "narrator",
+        "say_text": "1.",
+        "refrain_of": "p13s1"
+       },
+       {
+        "id": "p14s2",
+        "kind": "statement",
+        "page": 14,
+        "text": "CUBE 2.",
+        "speaker": "narrator",
+        "say_text": "CUBE 2."
+       },
+       {
+        "id": "p14s3",
+        "kind": "statement",
+        "page": 14,
+        "text": "CYLINDER 3.",
+        "speaker": "narrator",
+        "say_text": "CYLINDER 3."
+       },
+       {
+        "id": "p14s4",
+        "kind": "statement",
+        "page": 14,
+        "text": "CONE 4.",
+        "speaker": "narrator",
+        "say_text": "CONE 4."
+       },
+       {
+        "id": "p14s5",
+        "kind": "statement",
+        "page": 14,
+        "text": "PYRAMID 5.",
+        "speaker": "narrator",
+        "say_text": "PYRAMID 5."
+       },
+       {
+        "id": "p14s6",
+        "kind": "statement",
+        "page": 14,
+        "text": "SPHERE",
+        "speaker": "narrator",
+        "say_text": "SPHERE"
+       },
+       {
+        "id": "p15s1",
+        "kind": "yesno",
+        "page": 15,
+        "text": "Can you look around and find any more SHAPES and CATS ?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Can you look around and find any more SHAPES and CATS ?"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "Cat on a TRIANGLE roof",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/clear/19ed6bdff124690b2702c95409b46ab7b6d92d22bfb4a8107854dca7a1cc6fc7.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "19ed6bdff124690b2702c95409b46ab7b6d92d22bfb4a8107854dca7a1cc6fc7",
+        "made_at": "2026-12-16",
+        "seconds": 3.22
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/01d9b9fdfe137808b33a89c78f0bdaf62573cea223f0e5fffe7e266f12b903e6.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "01d9b9fdfe137808b33a89c78f0bdaf62573cea223f0e5fffe7e266f12b903e6",
+        "made_at": "2026-12-16",
+        "seconds": 2.73
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "Cat in a RECTANGLE window",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/clear/95aed4baa23e1de8bad92b0603a348283243f6c124d2faec61bdd24b9c85ccfe.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "95aed4baa23e1de8bad92b0603a348283243f6c124d2faec61bdd24b9c85ccfe",
+        "made_at": "2026-12-16",
+        "seconds": 2.82
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "Ice CUBE on a shi-ver-ing cat Meoww...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s2",
+       "page": 3,
+       "text": "brrr...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s3",
+       "page": 3,
+       "text": "brrr",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "Cat with a RHOMBUS kite",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/5acd6fbe749533798c07bf3f5d4f9cb80a39eaf17fa6a6ee14f76578546aa71a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "5acd6fbe749533798c07bf3f5d4f9cb80a39eaf17fa6a6ee14f76578546aa71a",
+        "made_at": "2026-12-16",
+        "seconds": 2.2
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "Cat on a SQUARE board",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Meoww...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s2",
+       "page": 6,
+       "text": "scratch...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s3",
+       "page": 6,
+       "text": "scratch A tree trunk CYLINDER for a H-A-P-P-Y cat",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "Cat on a CIRCLE mat",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s1",
+       "page": 8,
+       "text": "Cat in an OVAL mirror",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s1",
+       "page": 9,
+       "text": "Meoww...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s2",
+       "page": 9,
+       "text": "slurp...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s3",
+       "page": 9,
+       "text": "slurp An ice cream CONE for a S-U-N-N-Y cat",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p10s1",
+       "page": 10,
+       "text": "Cat near a HEXAGON honeycomb",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p11s1",
+       "page": 11,
+       "text": "Cat on a CRESCENT moon",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p12s1",
+       "page": 12,
+       "text": "A samosa PYRAMID for a hun-gry cat Meoww...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p12s2",
+       "page": 12,
+       "text": "crunch...",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p12s3",
+       "page": 12,
+       "text": "munch",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s1",
+       "page": 13,
+       "text": "1.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s2",
+       "page": 13,
+       "text": "TRIANGLE 2.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s3",
+       "page": 13,
+       "text": "SQUARE 3.",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/1e0ce12a0c08753b2207408263ceca9515dd8ea3fbef7a7651831b30b850651a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "1e0ce12a0c08753b2207408263ceca9515dd8ea3fbef7a7651831b30b850651a",
+        "made_at": "2026-12-16",
+        "seconds": 1.38
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s4",
+       "page": 13,
+       "text": "RECTANGLE 4.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s5",
+       "page": 13,
+       "text": "OVAL 5.",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/ab6f4c7a4b1084dcc0476aa41e8e1555975ac5515b9af7a833578df48489da2e.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "ab6f4c7a4b1084dcc0476aa41e8e1555975ac5515b9af7a833578df48489da2e",
+        "made_at": "2026-12-16",
+        "seconds": 1.42
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p13s6",
+       "page": 13,
+       "text": "CIRCLE",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/b9900be9f7a5fe7b5b57684804dc6e1fbbd46f244dd3be1e883a8a43229ad4f6.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "b9900be9f7a5fe7b5b57684804dc6e1fbbd46f244dd3be1e883a8a43229ad4f6",
+        "made_at": "2026-12-16",
+        "seconds": 0.8
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s1",
+       "page": 14,
+       "text": "1.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s2",
+       "page": 14,
+       "text": "CUBE 2.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s3",
+       "page": 14,
+       "text": "CYLINDER 3.",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/fc21bab1827f7d422531ce59cfa731aa0a6f61076f6a19db10f70e143065c258.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "fc21bab1827f7d422531ce59cfa731aa0a6f61076f6a19db10f70e143065c258",
+        "made_at": "2026-12-16",
+        "seconds": 1.54
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s4",
+       "page": 14,
+       "text": "CONE 4.",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/ae3f04b7d7ec6f7d4279364e68660c46681715d3fccc58e99f6eeef871e20465.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "ae3f04b7d7ec6f7d4279364e68660c46681715d3fccc58e99f6eeef871e20465",
+        "made_at": "2026-12-16",
+        "seconds": 1.74
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s5",
+       "page": 14,
+       "text": "PYRAMID 5.",
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/story/3055de0a248beef0d454be9d2736756ab24b77d831f537a360b29949addfa873.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "3055de0a248beef0d454be9d2736756ab24b77d831f537a360b29949addfa873",
+        "made_at": "2026-12-16",
+        "seconds": 1.49
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p14s6",
+       "page": 14,
+       "text": "SPHERE",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p15s1",
+       "page": 15,
+       "text": "Can you look around and find any more SHAPES and CATS ?",
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "home_mission_ko": "집에서 동그라미와 네모 모양을 하나씩 찾아봐요"
+   }
+  },
+  {
+   "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+   "bundleId": "847c3a17-4af6-43ba-9e14-6a5e762023b6",
+   "revision": 1,
+   "title": "The Magic Block",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Rinky loves her elder brother’s handwriting. He writes with a very special shiny ink pen."
+    },
+    {
+     "illustration": 1,
+     "text": "One day, when Bhaiya is not at home, Rinky looks for his pen. She slides open his drawer."
+    },
+    {
+     "illustration": 2,
+     "text": "Out go his books! Out goes a stapler! Out goes a metal ruler!"
+    },
+    {
+     "illustration": 3,
+     "text": "At the bottom of the drawer, Rinky finds his special pen. But what’s that? A strange black block is stuck to it."
+    },
+    {
+     "illustration": 4,
+     "text": "Rinky pulls the pen and the block apart. But then… Plink, click! A bottle-cap jumps and sticks to the block! Rinky giggles with delight . Can things stick to this block like magic?"
+    },
+    {
+     "illustration": 5,
+     "text": "Does the stapler stick to this block? Plink, click! Yes, it sticks. Does the furry cat stick to it? No, it does not."
+    },
+    {
+     "illustration": 6,
+     "text": "Does the metal ruler stick to this block? Plink, click! Yes, it sticks."
+    },
+    {
+     "illustration": 7,
+     "text": "Does this hairy brown coconut stick to it? No, it does not."
+    },
+    {
+     "illustration": 8,
+     "text": "The hairy coconut tickles Rinky’s nose. AH-CHOO! She sneezes loudly. The pen flies out of her hand and disappears under the bed. Rinky is worried. Bhaiya will be back soon!"
+    },
+    {
+     "illustration": 9,
+     "text": "She sticks her hand under the bed. Oh no! She can’t reach the pen."
+    },
+    {
+     "illustration": 10,
+     "text": "She tries to reach the pen with the ruler. Oh no! The pen slides farther away. If only there was a way to bring the pen closer to her."
+    },
+    {
+     "illustration": 11,
+     "text": "Suddenly, Rinky has an idea. The best idea ever!"
+    },
+    {
+     "illustration": 12,
+     "text": "Rinky brings the black block near the ruler. Plink, click! It sticks! She then holds the ruler and stretches out her arm under the bed . Stretch, stretch, stretch..."
+    },
+    {
+     "illustration": 13,
+     "text": "Plink, click! Guess what sticks to the block?"
+    },
+    {
+     "illustration": 14,
+     "text": "Quick! Quick! Bhaiya will be home soon. In go the pen and the black block. In go the books and stapler. In goes the metal ruler. Rinky slides the drawer shut."
+    },
+    {
+     "illustration": 15,
+     "text": "Just in time! She hears the door slam, and Bhaiya walks into the room. “Rinky,” says Bhaiya, “Why is there a coconut on the floor?”"
+    },
+    {
+     "illustration": 16,
+     "text": "The Secret of the Magic Block The magic block in the story is called a bar magnet. Magnets come in many shapes. They can be round, rectangular, square or U-shaped. A magnet cannot stick to all objects. It can only stick to objects that have special elements in them. These special elements that allow an object to stick to a magnet are iron, nickel and cobalt."
+    },
+    {
+     "illustration": 17,
+     "text": "Which of these do you think will stick to a magnet?"
+    }
+   ],
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "자석에 붙는 물건과 붙지 않는 물건을 그림에서 찾아보게 해 주세요."
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "bed",
+     "book",
+     "cat",
+     "black",
+     "door",
+     "brother"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "cat",
+     "illustration": 5
+    },
+    "premeet": {
+     "met": [
+      "ah",
+      "all",
+      "allow",
+      "an",
+      "apart",
+      "arm",
+      "at",
+      "away",
+      "back",
+      "be",
+      "bed",
+      "books",
+      "bottle",
+      "bottom",
+      "bring",
+      "brings",
+      "brother",
+      "but",
+      "cannot",
+      "cap",
+      "click",
+      "closer",
+      "coconut",
+      "come",
+      "day",
+      "delight",
+      "disappears",
+      "do",
+      "does",
+      "door",
+      "elder",
+      "elements",
+      "ever",
+      "finds",
+      "flies",
+      "floor",
+      "for",
+      "furry",
+      "giggles",
+      "go",
+      "guess",
+      "hairy",
+      "hand",
+      "have",
+      "he",
+      "hears",
+      "holds",
+      "home",
+      "idea",
+      "if",
+      "in",
+      "into",
+      "jumps",
+      "just",
+      "like",
+      "looks",
+      "loudly",
+      "loves",
+      "magic",
+      "magnets",
+      "near",
+      "nose",
+      "not",
+      "object",
+      "objects",
+      "of",
+      "oh",
+      "on",
+      "only",
+      "open",
+      "out",
+      "pulls",
+      "quick",
+      "reach",
+      "room",
+      "round",
+      "says",
+      "secret",
+      "shapes",
+      "she",
+      "shiny",
+      "shut",
+      "slam",
+      "slides",
+      "sneezes",
+      "soon",
+      "special",
+      "square",
+      "sticks",
+      "story",
+      "strange",
+      "stretch",
+      "stretches",
+      "suddenly",
+      "that",
+      "then",
+      "there",
+      "they",
+      "things",
+      "think",
+      "this",
+      "tickles",
+      "time",
+      "to",
+      "tries",
+      "under",
+      "very",
+      "walks",
+      "way",
+      "what",
+      "when",
+      "why",
+      "will",
+      "with",
+      "writes"
+     ],
+     "names": [
+      "Rinky",
+      "Bhaiya"
+     ],
+     "words": [
+      {
+       "page": 4,
+       "word": "block",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 17,
+       "word": "magnet",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "metal",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 3,
+       "word": "ruler",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 2,
+       "word": "drawer",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 1,
+       "word": "pen",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 5,
+       "word": "stick",
+       "layer": "story",
+       "book_count": 0
+      },
+      {
+       "page": 17,
+       "word": "iron",
+       "layer": "story",
+       "book_count": 0
+      }
+     ]
+    },
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       3
+      ],
+      "prompt_ko": "책과 도구가 서랍에서 쏟아져 나오는 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       9,
+       10
+      ],
+      "prompt_ko": "펜이 침대 밑으로 들어가 손이 닿지 않는 장면은 어느 그림일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       12,
+       11
+      ],
+      "prompt_ko": "자에 자석을 붙여 팔을 뻗는 장면은 어느 그림일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a black cat.",
+     "question_ko": "자석에 붙지 않은 것은 무엇이었나요?"
+    },
+    "home_mission_ko": "집에서 자석에 붙는 물건을 하나 찾아보기"
+   }
+  }
+ ]
+}

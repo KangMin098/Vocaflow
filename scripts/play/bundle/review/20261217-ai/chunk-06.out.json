@@ -1,0 +1,91 @@
+[
+ {
+  "bookId": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+  "bundleId": "db832507-dcda-4b44-84f1-d6f39847e0a4",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
+  "bundleId": "9a533ae3-fa69-45cd-898c-78cc2e1b8b87",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+  "bundleId": "053061b8-8724-4763-aef7-1d0ad23beab7",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+  "bundleId": "fb350d04-3787-49c2-8da5-0f16b7835ae6",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "words",
+    "type": "words_fit",
+    "severity": "minor",
+    "detail": "egg·tree는 책 핵심(수열·꽃잎·나선)과 거리가 멂: tree는 5쪽 'Temple tree' 꽃 이름뿐, egg는 16쪽 한 번"
+   }
+  ]
+ },
+ {
+  "bookId": "e0cdb440-3900-4741-9293-a0a7c20be2c0",
+  "bundleId": "e3b4a832-01c2-4b12-8dab-6a68b86d31bc",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "book",
+    "type": "inappropriate",
+    "severity": "minor",
+    "detail": "삽화 4: 기근으로 마을 첫 사망(여성이 쓰러져 죽음)과 부패 언급 — 초등 대상으로 무거운 내용"
+   },
+   {
+    "field": "book",
+    "type": "other",
+    "severity": "minor",
+    "detail": "삽화 0이 앞 맥락 없이 시작하고 오탈자(vey 등)가 있어 이야기 흐름이 어색함"
+   }
+  ]
+ },
+ {
+  "bookId": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+  "bundleId": "422650e3-68fb-425d-a8a6-146e296d579f",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "talk_card",
+    "type": "other",
+    "severity": "minor",
+    "detail": "질문은 '무엇을 타고 날고 싶나요?'인데 답 'I like to see the bird.'는 질문과 맞지 않음"
+   },
+   {
+    "field": "book",
+    "type": "other",
+    "severity": "minor",
+    "detail": "제목에 역슬래시가 섞여 'Let's fly!'로 표시됨"
+   }
+  ]
+ },
+ {
+  "bookId": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+  "bundleId": "4f63b49f-504f-4365-bd99-0ac971916d81",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
+  "bundleId": "075551a9-79a9-4e59-9df8-4c54e55e15d4",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ }
+]

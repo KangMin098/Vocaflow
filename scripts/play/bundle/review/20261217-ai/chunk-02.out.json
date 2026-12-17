@@ -1,0 +1,105 @@
+[
+ {
+  "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+  "bundleId": "2cd235ff-ccce-4241-8189-5d0b6621ce28",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+  "bundleId": "1860be98-05b0-4f97-9d5c-d4ba8cff50e6",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "talk_card",
+    "type": "other",
+    "severity": "minor",
+    "detail": "질문은 '가장 마음에 드는 새'인데 답 'I like the bird.'는 어떤 새인지 말하지 않아 어색함"
+   }
+  ]
+ },
+ {
+  "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+  "bundleId": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+  "revision": 2,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "words",
+    "type": "words_fit",
+    "severity": "minor",
+    "detail": "ready·good은 3쪽·9쪽의 일상 낱말로 책 핵심(coconut·husk·shell·machine 등)과 거리가 있어 아쉬움"
+   }
+  ]
+ },
+ {
+  "bookId": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+  "bundleId": "f600de16-8489-4a52-9f40-d0c9c1194d23",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+  "bundleId": "42d505c2-bc46-4e73-8e27-763ecf1f8850",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "talk_card",
+    "type": "other",
+    "severity": "minor",
+    "detail": "질문은 술래가 하는 말인데 답 'Where are you? I am here.'는 숨는 쪽 말(I am here)이 섞여 어색함(8쪽 Here I am)"
+   }
+  ]
+ },
+ {
+  "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+  "bundleId": "5b558296-6334-400a-8a5f-826939677054",
+  "revision": 1,
+  "verdict": "pass",
+  "defects": []
+ },
+ {
+  "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+  "bundleId": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+  "revision": 2,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "words",
+    "type": "words_fit",
+    "severity": "minor",
+    "detail": "책의 핵심인 모양 낱말(triangle·square·circle 등)이 words에 없고 tree·ice가 들어감"
+   }
+  ]
+ },
+ {
+  "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+  "bundleId": "847c3a17-4af6-43ba-9e14-6a5e762023b6",
+  "revision": 1,
+  "verdict": "minor",
+  "defects": [
+   {
+    "field": "questions[1]",
+    "type": "answerable",
+    "severity": "minor",
+    "detail": "삽화 9(손이 안 닿음)와 10(자로도 펜이 멀어짐) 모두 손이 닿지 않는 장면이라 정답이 모호할 수 있음"
+   },
+   {
+    "field": "talk_card",
+    "type": "other",
+    "severity": "minor",
+    "detail": "자석에 붙지 않은 것을 묻는데 답 'I see a black cat.'은 질문에 직접 답하지 않고 본문(5쪽 furry cat)에 없는 'black'이 들어감"
+   },
+   {
+    "field": "words",
+    "type": "words_fit",
+    "severity": "minor",
+    "detail": "black·door는 곁가지이고 핵심 낱말 magnet·stick 등은 words에 없음"
+   }
+  ]
+ }
+]

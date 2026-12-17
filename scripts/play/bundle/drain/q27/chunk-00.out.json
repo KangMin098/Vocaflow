@@ -1,0 +1,28 @@
+{ "items": [
+ { "bookId": "4922e16a-0030-4027-afeb-4843e414758a",
+   "opening": { "illustration": 4, "word": "computer" },
+   "words": ["computer", "email", "search", "share", "world"],
+   "questions": [
+     { "prompt_ko": "편지를 1분 안에 세계로 보내는 이메일 이야기가 나온 장면은?", "choices": [5, 8], "answer": 1 },
+     { "prompt_ko": "팀 버너스리가 하이퍼텍스트를 생각해 낸 장면은?", "choices": [16, 3, 9], "answer": 0 },
+     { "prompt_ko": "검색으로 궁금한 것을 찾는 이야기가 나온 장면은?", "choices": [9, 4], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "마지막 쪽의 'Hip Hip Hurray!'를 함께 크게 외쳐 보세요." },
+   "home_mission_ko": "집에 있는 컴퓨터나 휴대폰을 가리키며 영어 이름을 말해 보세요.",
+   "talk_card": { "question_ko": "인터넷으로 무엇을 할 수 있나요?", "answer_en": "I can send an email." },
+   "taught": ["information", "share", "search", "world", "letter", "idea", "page", "people"],
+   "names": ["Nettikutti", "Tim Berners-Lee"] },
+ { "bookId": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+   "opening": { "illustration": 3, "word": "blue" },
+   "words": ["clean", "dirty", "stop", "friend", "bus", "water"],
+   "questions": [
+     { "prompt_ko": "버스에 더러운 물이 끼얹어진 장면은?", "choices": [13, 2], "answer": 0 },
+     { "prompt_ko": "라지아가 과자 봉지를 운전기사에게 던진 장면은?", "choices": [16, 8, 0], "answer": 0 },
+     { "prompt_ko": "아만이 파란 물건을 잡으려고 뛰어오른 장면은?", "choices": [4, 10], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "'BOINK BOINK BOINK!' 소리를 함께 흉내 내 보세요." },
+   "home_mission_ko": "집 안에서 깨끗한 곳을 하나 찾아 'clean' 이라고 말해 보세요.",
+   "talk_card": { "question_ko": "어떤 도시가 좋아요?", "answer_en": "I like a clean city." },
+   "taught": ["clean", "dirty", "planet", "litter", "friend", "bus", "water", "school"],
+   "names": ["Aman", "Razia", "Pema", "Yontrik", "Ranveer"] }
+] }

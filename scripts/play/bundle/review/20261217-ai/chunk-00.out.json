@@ -1,0 +1,10 @@
+[
+{"bookId":"7a97ce8d-a651-4fc8-855d-47fc68edcc43","bundleId":"f89e0669-e0ad-4e31-a8b3-1c930d4a3c06","revision":1,"verdict":"pass","defects":[]},
+{"bookId":"5ca10461-9486-4fc5-8c0d-209a5a0dbea4","bundleId":"63623a23-5a4c-4160-9062-8945c48d9e71","revision":1,"verdict":"minor","defects":[{"field":"opening","type":"premeet","severity":"minor","detail":"opening.word horse 는 삽화 11 쪽 글(Their voice is beautiful.)에 없음; horse 는 삽화 7 쪽 글에 있음"}]},
+{"bookId":"5548ad13-3b0e-49b8-af66-2757e63dd028","bundleId":"637315ce-081a-4a10-8295-31f3d538646a","revision":1,"verdict":"minor","defects":[{"field":"talk_card","type":"other","severity":"minor","detail":"질문 '그림 속 사람은 누구인가요?'는 장면마다 답이 달라(삽화 1은 Woman) 'I see a man.'이 고정 정답으로 어색함"}]},
+{"bookId":"822f3a3f-79ea-4115-a9ac-f272e7f5e9e9","bundleId":"97b93b5f-2d08-4769-81da-0dbafcb0f1af","revision":1,"verdict":"minor","defects":[{"field":"talk_card","type":"other","severity":"minor","detail":"질문 '나무는 우리에게 무엇을 줄까요?'에 'We need a tree.'는 답이 어긋남(본문은 Trees give us homes/food)"},{"field":"book","type":"other","severity":"minor","detail":"삽화 11~13 쪽은 이해 질문·출판사 안내·저작권 문구로 이야기 본문이 아님"}]},
+{"bookId":"eaadd220-9a0d-4784-b103-b8de5e12dbe9","bundleId":"7df3c6ce-fdfe-40cc-ad79-36faf8ccac36","revision":1,"verdict":"pass","defects":[]},
+{"bookId":"8709cf4e-468e-4798-84bc-07c4f1a6661e","bundleId":"4a061fdd-a661-4df8-9ddd-281eac8ac584","revision":1,"verdict":"minor","defects":[{"field":"opening","type":"premeet","severity":"minor","detail":"opening.word cow 는 삽화 11 쪽 글에 없음(Lion eats meat while the other animals eat plants.); cow 는 삽화 0·1 쪽"}]},
+{"bookId":"b5366dbb-5e51-446c-80cd-0466948b0f62","bundleId":"b6cfb404-6387-4c3b-8975-6f6561cdc554","revision":1,"verdict":"minor","defects":[{"field":"talk_card","type":"other","severity":"minor","detail":"질문 '어떤 몸 부분으로 공을 다룰 수 있을까요?'에 'I like to play.'는 답이 되지 않음(본문은 head/chest/thigh 등)"}]},
+{"bookId":"f99d2ef1-2430-42b7-8f2b-f0331a136e51","bundleId":"8b75c212-3b8e-47d8-bf19-83246284d3fb","revision":1,"verdict":"pass","defects":[]}
+]
