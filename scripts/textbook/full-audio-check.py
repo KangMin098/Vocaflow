@@ -28,7 +28,7 @@ REASONS = {
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
-def articles(source):
+def articles(source,reading=False):
     chapter = ""
     for section in re.findall(r"<article\b[^>]*>(.*?)</article>", source, re.S):
         if "<audio" not in section and "낭독 대본　" not in section:
@@ -37,6 +37,12 @@ def articles(source):
         if match:=re.match(r"\d+단원", label): chapter=match[0]
         if label in ("확인 A","확인 B"): label=chapter+" 독립 "+label
         script = re.search(r"낭독 대본　(.*?)</p>", section, re.S)
+        if reading:
+            # The entire passage above the choices doubles as the reading script.
+            task=re.search(r'<div class="task">([^<]*)</div>',section)
+            if not task or script or not re.fullmatch(r'[^\r\n]+\r?\nA\. [^\r\n]+\r?\nB\. [^\r\n]+\r?\nC\. [^\r\n]+',task[1]):
+                raise ValueError("reading passage or choices missing")
+            script=re.match(r'([^\r\n]+)',task[1])
         sound = re.search(r'data:audio/mpeg;base64,([^"]*)"', section)
         label = re.sub(r"^(\d+단원) · 확인 ([AB])$",r"\1 독립 확인 \2",label)
         yield label, html.unescape(script[1]).replace("\r\n","\n") if script else "", base64.b64decode(sound[1],validate=True) if sound else b""
@@ -95,14 +101,17 @@ def main():
             data=source.read_bytes()
             files[source.name]=sha(data)
             body=data.decode("utf-8-sig")
-            parts=list(articles(body))
+            parts=list(articles(body,ident==22))
             assert sum(bool(blob) for _,_,blob in parts)==body.count("<audio"), source
             if source.stem=="teacher":
-                assert len(parts)==body.count("낭독 대본　"), source
+                if ident==22:
+                    assert len(parts)==body.count("<article>") and all(t and b for _,t,b in parts),source
+                else:
+                    assert len(parts)==body.count("낭독 대본　"), source
                 teacher=parts
             else:
-                for label,_,blob in parts:
-                    learner[label].append((source.stem,sha(blob)))
+                for label,copy_text,blob in parts:
+                    learner[label].append((source.stem,sha(blob),copy_text))
         for label,text,blob in teacher:
             reasons=[]
             text_hash=sha(text.encode())
@@ -120,10 +129,10 @@ def main():
             if not text: reasons.append("no_script")
             if not path.is_file(): reasons.append("missing_source")
             elif sha(path.read_bytes())!=audio_hash: reasons.append("source_mismatch")
-            if len(copies)!=1 or copies[0][1]!=audio_hash: reasons.append("copy_mismatch")
+            if len(copies)!=1 or copies[0][1]!=audio_hash or (ident==22 and copies[0][2]!=text): reasons.append("copy_mismatch")
             n=len(re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)*|\d+",text))
             signal=analyze(blob,path if path.is_file() and "source_mismatch" not in reasons else None,n,reasons)
-            row=dict(book=ident,task=label,edition=book.name,learner_file="|".join(x for x,_ in copies),
+            row=dict(book=ident,task=label,edition=book.name,learner_file="|".join(x for x,_,_ in copies),
                      original_sha256=original_hash,adjusted=stamp.exists(),script=text,words=n,script_sha256=text_hash,mp3_sha256=audio_hash,**signal,reasons=reasons)
             rows.append(row)
             if signal:

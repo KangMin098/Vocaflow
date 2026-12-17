@@ -1,3 +1,4 @@
+import { readingAudit } from './reading-course'
 import { listeningAudit } from './listening-audit'
 import { createHmac, randomUUID } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -26,6 +27,34 @@ export function fullUnits(id:number):Unit[]{
 function validateTask(t:Task){
  required(t&&fields(t,'text prompt answer why audio art')&&[t.text,t.prompt,t.answer,t.why].every(text)&&
   (t.audio===undefined||text(t.audio))&&(t.art===undefined||text(t.art)),'studio_fields')
+}
+// Count the English stimulus, not separate instructions or the solution.
+export function passageAudit(id:27|28|29,units:Unit[]){
+ const from={27:8,28:10,29:0}[id]
+ const minimum={27:16,28:18,29:14}[id]
+ const phrases=new Map<string,string>()
+ const blockers=new Set<string>()
+ const lengths:number[]=[]
+ if(units.length<minimum)blockers.add('실전 독해 단원 부족')
+ for(const [i,u] of units.entries()){
+  if(i>=from&&u.steps.length!==2)blockers.add((i+1)+'단원 실전 연습 2편 확인')
+  const floor=id!==29?55:i<3?105:i<6?120:i<10?125:145
+  for(const [j,t] of all(u).entries()){
+   const label=(i+1)+'단원 '+(['연습 1','연습 2','평가 A','평가 B'][j]??String(j+1))
+   const words=t.text.toLowerCase().match(/[a-z]+(?:['’-][a-z]+)*/g)??[]
+   if(i>=from){
+    lengths.push(words.length)
+    if(words.length<floor)blockers.add(label+' 본문 '+floor+'단어 미만')
+   }
+   for(let k=0;k+12<=words.length;k++){
+    const key=words.slice(k,k+12).join(' ')
+    const prior=phrases.get(key)
+    if(prior&&prior!==label)blockers.add(label+'에서 '+prior+'의 연속 12단어 재사용')
+    phrases.set(key,label)
+   }
+  }
+ }
+ return {start:from+1,passages:lengths.length,lengths,blockers:[...blockers]}
 }
 export function inspectVolume(id:number,units:Unit[],source:string){
  const profile=catalog[id-1]
@@ -77,13 +106,17 @@ export function inspectVolume(id:number,units:Unit[],source:string){
   }
   return {...u,editorialEvidence:{family:origin,sourceRef:source,headwords:u.headwords}}
  })
+ const extended=id===27||id===28||id===29?passageAudit(id,units):undefined
+ if(extended)blockers.push(...extended.blockers)
+ const reading=id===22?readingAudit(units):undefined
+ if(reading)blockers.push(...reading.blockers)
  const listening=id===23?listeningAudit(units):undefined
  if(listening)blockers.push(...listening.blockers)
  const comparison=id===37?mockAudit(units):undefined
  if(comparison)blockers.push(...comparison.blockers)
  const gate=volumeGate(id,enriched)
  if(units.length<gate.minimum)blockers.push('최소 단원 수 미달')
- return {id,name:profile.name,comparison,listening,minimum:gate.minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
+ return {id,name:profile.name,comparison,extended,reading,listening,minimum:gate.minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
   headwords:targets.size,sourceFamilies:family.size,source,blockers:[...new Set(blockers)],requirements:gate.requirements,
   gaps:gate.gaps.filter(g=>!(id===37&&g==='듣기 대본 누락'&&!blockers.length)),scope}
 }

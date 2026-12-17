@@ -1,8 +1,10 @@
+import {passageAudit} from './full'
+import {readingAudit} from './reading-course'
 import {listeningAudit} from './listening-audit'
 import {describe,expect,it} from 'vitest'
 import {fullMiddle} from './full-middle'
 describe('middle volumes',()=>{
- for(const [index,min] of [10,12,36,10,35,8,10,8,8,10,10,8,12,8].entries())it('checks '+(index+19),()=>{
+ for(const [index,min] of [10,12,36,20,35,8,10,8,16,18,14,8,12,8].entries())it('checks '+(index+19),()=>{
   const id=index+19, units=fullMiddle(id)
   expect(units.length).toBeGreaterThanOrEqual(min)
   const texts=new Set(), words=new Set()
@@ -47,4 +49,47 @@ describe('listening course',()=>{
   expect(errors).toContain('출제 범위')
   expect(errors).toContain('빈칸')
  })
+})
+
+describe('independent evidence reading',()=>{
+ it('balances titles independently in each paper and checks the source of every quote',()=>{
+  const units=fullMiddle(22)
+  expect(readingAudit(units)).toMatchObject({passages:80,balance:[[7,7,6],[6,7,7],[7,6,7],[6,7,7]],blockers:[]})
+  units[0]!.a=units[1]!.b
+  units[3]!.b.audio='different'
+  units[7]!.a.answer+=' invented.'
+  units[9]!.b.answer='X · missing'
+  const error=readingAudit(units).blockers.join(' ')
+  for(const cause of ['지문 중복','낭독 대본','근거 문장','보기·정답'])expect(error).toContain(cause)
+ })
+})
+
+describe('advanced reading transfer',()=>{
+ for(const [kind,start,size,min] of [[27,8,8,55],[28,10,8,55],[29,10,4,145]] as const){
+  it('uses unseen sustained contexts in volume '+kind,()=>{
+   const entire=fullMiddle(kind)
+   expect(passageAudit(kind,entire).blockers).toEqual([])
+   const units=entire.slice(start)
+   expect(units).toHaveLength(size)
+   const distinct=new Set<string>()
+   for(const u of units){
+    expect(u.steps).toHaveLength(2)
+    for(const item of [...u.steps,u.a,u.b]){
+     const tokens=item.text.toLowerCase().match(/[a-z]+(?:['’-][a-z]+)*/g)??[]
+     expect(tokens.length).toBeGreaterThanOrEqual(min)
+     const passage=tokens.join(' ')
+     expect(distinct.has(passage)).toBe(false)
+     distinct.add(passage)
+    }
+   }
+  })
+ }
+})
+
+it('rejects padded passages sharing twelve consecutive words and short transfer texts',()=>{
+ const u=fullMiddle(29)
+ u[0]!.a.text='Intro '+u[3]!.b.text
+ u[1]!.b.text='A sentence.'
+ expect(passageAudit(29,u).blockers.join(' ')).toMatch(/연속 12단어/)
+ expect(passageAudit(29,u).blockers.join(' ')).toMatch(/단어 미만/)
 })

@@ -69,6 +69,17 @@ export function FullPanel(){
   </details>
   <p role="status" className="whitespace-pre-wrap">{msg}</p>
   {report&&<><p>{report.name} · {report.count}단원 / 편집 목표 {report.minimum} · {report.activities}문항 · 원문 묶음 {report.sourceFamilies}개</p>
+   {report.extended&&report.extended.lengths.length>0&&<details open>
+    <summary>실전 지문 범위</summary>
+    <p>{report.extended.start}~{report.count}단원 · 연습과 평가 합계 {report.extended.passages}편 · 지문당 {Math.min(...report.extended.lengths)}~{Math.max(...report.extended.lengths)}단어</p>
+    <p>서로 다른 지문에서 연속 12단어가 겹치면 제작을 보류합니다. 문항 지시문과 해설은 지문 길이에서 제외합니다.</p>
+   </details>}
+   {report.reading&&<details open>
+    <summary>독해 구성과 채점 기준</summary>
+    <p>독립 지문 {report.reading.passages}편 · 총 {report.reading.words.toLocaleString('ko-KR')}단어 · 지문당 {Math.min(...report.reading.lengths)}~{Math.max(...report.reading.lengths)}단어</p>
+    <p>연습 {report.count*2}편과 평가 A·B 각 {report.count}편을 구분합니다. 제목 선택과 본문 근거에 각각 1점을 주고, 두 기준을 모두 충족한 글만 성공으로 기록하세요.</p>
+    <p>먼저 낭독 없이 읽게 하세요. 제목만 맞으면 관련 문장 찾기를, 근거만 맞으면 글 전체를 포괄하는 제목 고르기를 다시 지도하세요.</p>
+   </details>}
    {report.listening&&<details open><summary>듣기 실전 구성</summary>
     <p>모의 {report.listening.rounds}회 · {report.listening.items}문항 · 누적 단어 시험 {report.listening.tests}회</p>
     <p>누적 시험과 별도 확인에서 총 {report.listening.words}개 낱말을 이전 회차의 대본과 대조했습니다. 모의 점수에는 별도 확인 A/B를 합산하지 않습니다.</p>

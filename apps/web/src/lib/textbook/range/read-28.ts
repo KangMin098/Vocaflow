@@ -1,0 +1,121 @@
+import type {Unit} from './types'
+
+type Item=[text:string,prompt:string,answer:string,translation:string,why:string]
+type Section=[title:string,goal:string,teach:string,follow:string,practice1:Item,practice2:Item,a:Item,b:Item]
+const sections:Section[]=[
+[
+ '중심 명사를 따라가는 긴 주어','긴 주어에서 주절 동사를 결정하는 명사를 찾아 수를 맞춘다.',
+ 'The cost / of replacing the windows / exceeds our budget. 창문을 교체하는 비용이 예산을 넘는다. 창문은 여러 개지만 비용이 주어이므로 exceeds를 쓴다.',
+ '동사 바로 앞 명사를 고르면 전치사구와 관계절에 괄호를 치고 남은 주어와 동사를 다시 읽게 한다.',
+ ["The collection of handwritten menus that local families donated to the museum reveals how quickly imported fruit became familiar. The earliest surviving menus describe the taste of each unusual variety in considerable detail. Later ones simply list the fruit beside bread and butter, as though every guest could already imagine what would arrive on the plate.",
+ '첫 문장의 주어 전체가 끝나는 단어와 핵심 명사, 주절 동사를 순서대로 쓰세요.','museum / collection / reveals','지역 가정들이 박물관에 기증한 손글씨 메뉴 모음은 수입 과일이 얼마나 빨리 친숙해졌는지 보여 준다.','기증한 주체인 families는 관계절 안의 주어다. 모음 전체가 변화를 보여 주므로 단수 동사가 맞다.'],
+ ["The tiny gaps between the boards of a wooden floor allow more than dust to pass through. In a theater scheduled for repairs, workers discovered several tickets beneath the seats, each bearing the name of a different traveling company. Taken together, those scraps offered a richer account of the building's early years than the official calendar preserved upstairs.",
+ '첫 문장에서 between으로 시작하는 수식어를 통째로 뺀 영어 문장을 쓰고 allow에 s가 없는 이유를 밝히세요.','The tiny gaps allow more than dust to pass through. / 핵심어 gaps가 복수다.','나무 바닥의 판자들 사이에 있는 작은 틈으로는 먼지 외의 것도 통과한다.','floor는 전치사의 목적어다. 뒤에서 발견된 입장권이 먼지 외의 것에 해당한다.'],
+ ["The speed at which a rumor travels through a network of close friends depends partly on how interesting the first few readers find it. Consider a message that everyone regards as reliable but hardly worth mentioning. It might be accepted immediately by those who receive it and yet remain almost unknown outside that small circle.",
+ '첫 문장의 핵심 주어와 주절 동사를 짝지은 뒤 depends를 depend로 바꿀 수 없는 이유를 쓰세요.','speed — depends / 속도를 뜻하는 단수 명사가 주어의 중심이다.','친한 친구들의 관계망을 통해 소문이 퍼지는 속도는 처음 몇몇 독자가 그 소문을 얼마나 흥미롭게 느끼는지에 부분적으로 달려 있다.','friends는 관계망을 설명하고 readers는 how절 안에서 판단을 내리는 주체다. 둘 다 주절의 수를 결정하지 않는다.'],
+ ["The instructions printed on the back of a packet of vegetable seeds assume that the gardener knows when the last frost is likely to occur. For someone who has recently moved from a warmer region, that assumption can be a considerable obstacle. A calendar prepared by a local gardening club might supply precisely the information the packet leaves out.",
+ '첫 문장에서 instructions를 꾸미는 분사구의 시작과 끝을 쓰고 assume과 assumes 중 맞는 형태의 근거를 쓰세요.','printed ~ seeds / instructions가 복수이므로 assume','채소 씨앗 봉지 뒷면에 인쇄된 안내문은 재배자가 마지막 서리가 언제 내릴지 대략 안다고 가정한다.','printed는 안내문이 인쇄된 상태를 나타낸다. packet은 단수여도 긴 수식어 안에만 들어 있다.'],
+],
+[
+ '분사구문 속 행위자','생략된 주체를 복원하고 능동·수동과 사건의 순서를 판단한다.',
+ 'Surrounded by fog, the island disappeared from view. 안개에 둘러싸인 섬이 시야에서 사라졌다. 섬이 둘러싸인 대상이므로 When the island was surrounded by fog로 풀 수 있다.',
+ '분사구문만 따로 번역했다면 주절의 주어를 분사 앞에 옮겨 능동인지 수동인지 확인하게 한다.',
+ ["Sorting through a drawer of old receipts, the architect came across a sketch of a staircase she had abandoned years earlier. Its narrow steps had made it unsuitable for a public library. In the private studio she was now designing, however, a staircase of just that width would leave enough space for a generous window overlooking the garden.",
+ '첫 문장 도입부를 While로 시작하는 과거진행형 절로 복원하세요.','While the architect was sorting through a drawer of old receipts','건축가는 오래된 영수증이 든 서랍을 정리하다가 수년 전 포기했던 계단 설계 스케치를 우연히 발견했다.','정리한 사람은 건축가다. 뒤의 she had abandoned는 포기했던 계단 설계를 설명한다.'],
+ ["Viewed from the opposite bank, the painted panels form a continuous image of a bird in flight. A pedestrian walking beside the panels sees only scattered patches of blue and gold. The artist deliberately left generous spaces between them, allowing the moving river to supply the background that a conventional painting would have fixed in place.",
+ '첫 문장의 Viewed를 Viewing으로 바꾸면 왜 시점 관계가 깨지는지 설명하고 When절로 복원하세요.','패널은 보이는 대상이다. / When the painted panels are viewed from the opposite bank','맞은편 강둑에서 보면 채색된 패널들이 날아가는 새의 모습으로 끊김 없이 이어진다.','Viewing은 패널이 관찰하는 주체인 것처럼 읽힌다. 수동태에서 복수 주어에 맞는 are를 쓴다.'],
+ ["Having examined the original letters, the editor withdrew her claim that the poet had never visited the coast. Several letters contained detailed sketches of fishing boats, and one included a receipt from a seaside inn. What had seemed like a remarkable feat of imagination could now be explained, at least in part, by direct experience.",
+ '첫 문장의 완료분사구를 After와 과거완료를 사용한 절로 바꾸고 먼저 일어난 행동을 쓰세요.','After the editor had examined the original letters / 편지 원본 검토','편지 원본을 검토한 편집자는 시인이 해안을 방문한 적이 없다는 자신의 주장을 철회했다.','검토가 철회보다 앞선다. 해안을 찾지 않았다는 내용은 철회된 주장이므로 현재 결론으로 해석하지 않는다.'],
+ ["Designed for visitors who have never handled a microscope, the guide begins with a drawing of the instrument rather than a list of technical terms. Readers can point to a part they recognize and follow an arrow to its name. Only after this brief visual introduction does the author explain how the various parts work together.",
+ '첫 문장의 분사구를 Since로 시작하는 현재 수동태 절로 바꾸고 who절이 꾸미는 말을 쓰세요.','Since the guide is designed for visitors who have never handled a microscope / visitors','현미경을 다뤄 본 적 없는 방문객을 위해 만들어진 안내서는 전문 용어 목록 대신 기기 그림으로 시작한다.','설계된 대상은 안내서이고 현미경을 써 본 적 없는 사람들은 방문객이다. 두 주체의 역할을 구분한다.'],
+],
+[
+ '명사절이 차지하는 자리','의문사절을 한 덩어리로 읽고 문장 안에서 맡는 역할을 밝힌다.',
+ 'Where the trail ends / remains unclear. 오솔길이 어디에서 끝나는지는 여전히 분명하지 않다. Where절 전체가 주어이므로 ends 뒤에서 잠시 끊는다.',
+ '의문사가 보이면 직접 질문으로 바꾸기 전에 절 전체를 something으로 바꿔 보고 자리를 표시하게 한다.',
+ ["What the volunteers found beneath the city square surprised even the historian who had suggested digging there. Instead of the remains of a fountain, they uncovered a line of shallow stone bowls. Each bowl had a small opening facing the next one, suggesting that water had once passed from one to another along the edge of the square.",
+ '첫 문장에서 surprised의 주어가 되는 절 전체와 그 절 안에서 What이 맡는 역할을 쓰세요.','What the volunteers found beneath the city square / found의 목적어','자원봉사자들이 도시 광장 아래에서 발견한 것은 그곳을 파 보자고 제안했던 역사학자조차 놀라게 했다.','발견한 사람들이 아니라 발견물이 놀라움을 일으켰다. 뒤의 who절은 역사학자를 수식한다.'],
+ ["Whether a translation deserves to be called faithful depends on what the reader expects it to preserve. A musician might object to a version that ignores the rhythm of a song, whereas a historian might welcome the same version for its careful treatment of names and dates. Neither judgment makes much sense until the purpose of the translation is clear.",
+ '첫 문장의 Whether절과 what절을 각각 발췌하고 두 절의 문장 성분을 밝히세요.','Whether a translation deserves to be called faithful — 주어 / what the reader expects it to preserve — 전치사 on의 목적어','번역이 충실하다고 불릴 만한지는 독자가 그 번역이 무엇을 보존하기를 기대하는지에 달려 있다.','depends가 두 절을 잇는 주절 동사다. on 뒤의 what은 보존할 내용을 이끈다.'],
+ ["The committee could not explain why the most popular design had received so few votes in the final round. During the exhibition, visitors had been encouraged to praise as many entries as they wished. On the ballot, however, each person was allowed to select a single design, forcing admirers of several projects to make a difficult choice.",
+ '첫 문장의 explain 뒤 절을 독립된 과거완료 의문문으로 재구성하고 원문에서 그 절의 역할을 쓰세요.','Why had the most popular design received so few votes in the final round? / explain의 목적어','위원회는 가장 인기 있던 디자인이 최종 투표에서 왜 그렇게 적은 표를 받았는지 설명하지 못했다.','직접 질문에서는 had가 주어 앞에 오지만 원문의 간접의문문에서는 주어 뒤에 온다.'],
+ ["How much of the original landscape a visitor can see from the tower varies with the season. In winter, the bare branches reveal the line of an ancient road running toward the hills. By midsummer, a thick cover of leaves hides even the nearest section of that road, although the viewing platform itself has remained exactly where it was.",
+ '첫 문장에서 주어절의 마지막 단어와 varies의 수 일치 근거를 쓰고 주어절을 직접 질문으로 바꾸세요.','tower / 절 전체가 단수 주어다. / How much of the original landscape can a visitor see from the tower?','방문객이 탑에서 원래 경관을 얼마나 볼 수 있는지는 계절에 따라 다르다.','can see의 주어는 a visitor다. 보는 범위 전체가 계절에 따라 달라진다는 구조다.'],
+],
+[
+ '쉼표 뒤에서 받는 정보','계속적 관계절이 앞 명사와 앞 절 전체 중 무엇을 설명하는지 문맥으로 판별한다.',
+ 'The train arrived early, which surprised us. 기차가 일찍 도착해서 우리는 놀랐다. 놀라움의 원인은 기차 자체보다 일찍 도착한 사건이다.',
+ '관계절을 두 번째 문장으로 분리하고 첫 단어를 그 물건 또는 그 사실로 바꿔 어느 쪽이 자연스러운지 묻는다.',
+ ["The orchestra performed the final movement twice, which delayed the departure of the audience until nearly midnight. Several listeners had already put on their coats when the conductor lifted her arms again. By the time the last note faded, the musicians could see a row of empty buses waiting under the lamps across the street.",
+ '첫 문장의 which가 받는 사건을 영어 완전문으로 쓰고 지연된 일이 무엇인지 설명하세요.','The orchestra performed the final movement twice. / 관객의 귀가가 늦어졌다.','오케스트라가 마지막 악장을 두 번 연주해서 관객들은 거의 자정이 되어서야 떠났다.','악장이라는 명사만으로는 지연의 원인이 드러나지 않는다. 두 번 연주한 사건 전체가 선행 내용이다.'],
+ ["The reporter borrowed a portable printer, which fitted neatly inside the side pocket of her travel bag. She wanted to leave a copy of every interview with the person who had given it. In villages where a reliable internet connection was difficult to obtain, the little machine proved considerably more useful than her expensive wireless equipment.",
+ '첫 문장의 which를 선행 명사구로 바꾸어 관계절만 독립된 문장으로 쓰세요.','The portable printer fitted neatly inside the side pocket of her travel bag.','기자는 휴대용 프린터를 빌렸는데 그것은 여행 가방 옆 주머니에 꼭 맞게 들어갔다.','주머니에 들어간 것은 빌리는 행위가 아니라 기기다. a portable printer를 도입한 뒤에는 정관사로 다시 받을 수 있다.'],
+ ["The restaurant began printing the names of nearby farms on its menu, which it had never done before. The change encouraged customers to ask where individual ingredients came from. One regular guest wanted to know whether the apples in her pie came from the same orchard as the juice. Soon the staff were learning enough about local agriculture to answer surprisingly detailed questions.",
+ '첫 문장의 which절이 설명하는 변화 전체를 한국어로 쓰고 세 번째 문장의 구체적 사례를 요약하세요.','메뉴에 인근 농장 이름을 인쇄하기 시작한 변화 / 단골이 파이용 사과와 주스용 사과의 과수원이 같은지 물었다.','식당은 메뉴에 인근 농장 이름을 인쇄하기 시작했는데, 이는 전에 한 번도 해 본 적이 없는 일이었다.','메뉴의 존재 자체보다 농장 이름을 공개한 변화가 질문으로 이어졌다. 단골의 질문은 원산지를 구체화한 사례다.'],
+ ["For the evening tour we followed a narrow canal, which had once carried grain from the surrounding farms to the harbor. Our guide pointed out the remains of a wooden platform where workers had loaded the boats. The warehouses beyond it now contain apartments, but several doors still open toward the water rather than toward the road.",
+ '첫 문장에서 which가 받는 명사를 쓰고 관계절을 과거완료를 유지한 독립 문장으로 바꾸세요.','canal / The narrow canal had once carried grain from the surrounding farms to the harbor.','저녁 투어에서 우리는 좁은 운하를 따라갔는데 그 운하는 한때 주변 농장에서 항구까지 곡물을 실어 나르는 데 쓰였다.','과거에 곡물 운송로였던 대상은 운하다. 투어보다 앞선 시기를 표현한 had carried를 보존한다.'],
+],
+[
+ '가정의 시간과 실제 사건','if가 생략된 가정절을 복원해 가정과 실제 결과를 구별한다.',
+ 'Had I seen the sign, I would have stopped. If I had seen the sign으로 복원한다. 표지판을 봤더라면 멈췄을 것이라는 과거의 가정이다.',
+ '가정절과 결과절을 서로 다른 색으로 표시하고 실제 사건을 확인할 때는 뒤 문장에서 별도 근거를 찾게 한다.',
+ ["Had the curator accepted the first offer, the collection would have been divided among several private buyers. Instead, she persuaded a local foundation to purchase the entire set of drawings. Visitors can now trace the development of a single idea across dozens of pages, from an uncertain pencil line to a carefully measured plan for a public garden.",
+ '첫 문장의 도입부를 If절로 바꾸고 실제로 그림을 한꺼번에 구입한 주체를 영어로 쓰세요.','If the curator had accepted the first offer / a local foundation','큐레이터가 첫 제안을 받아들였더라면 소장품은 여러 개인 구매자에게 나뉘어 넘어갔을 것이다.','Had를 주어 뒤로 옮긴다. Instead 뒤에서 그림 전체를 산 곳이 지역 재단으로 밝혀진다.'],
+ ["Were the entrance a little wider, visitors could bring their bicycles directly into the courtyard. At present, even a narrow bicycle must be turned sideways to fit through the opening. The owners are considering an alternative route through the old kitchen, although that would require removing a staircase that several residents are determined to preserve.",
+ '첫 문장을 If로 시작하는 가정문으로 바꾸고 현재 제약을 우리말로 적으세요.','If the entrance were a little wider, visitors could bring their bicycles directly into the courtyard. / 자전거를 옆으로 돌려야 통과한다.','입구가 조금 더 넓다면 방문객들은 자전거를 곧바로 안뜰로 가져올 수 있을 것이다.','현재의 폭을 달리 가정하는 were다. could를 과거에 실제로 가능했다는 뜻으로 옮기지 않는다.'],
+ ["Had the translators followed the order of the original jokes, the audience would have heard the answer before the question was clear. In the new language, a clue hidden in the final word of a sentence had to appear near the beginning. The translators therefore moved the entire exchange to a later scene and introduced the necessary background earlier.",
+ '첫 문장의 가정절만 If로 복원하고 실제로 번역자들이 문답을 옮긴 방향을 쓰세요.','If the translators had followed the order of the original jokes / 더 뒤의 장면으로 옮겼다.','번역자들이 원래 농담의 순서를 따랐더라면 관객들은 질문이 분명해지기 전에 답을 들었을 것이다.','배경 설명은 앞당겼지만 문답 자체는 뒤로 옮겼다. 두 조치의 방향을 구분한다.'],
+ ["Were the library to close its small branches, the central building could accommodate all their books but hardly any of their evening activities. The shelves upstairs are nearly empty, whereas the meeting rooms are already reserved for months. A proposal based entirely on the amount of shelf space would therefore overlook the very service many readers depend on.",
+ '첫 문장의 Were로 시작하는 부분을 If절로 바꾸고 중앙 건물에서 부족한 공간을 우리말로 적으세요.','If the library were to close its small branches / 저녁 활동을 위한 모임 공간','도서관이 작은 분관들을 폐쇄한다면 중앙 건물은 그곳의 책을 모두 수용할 수 있겠지만 저녁 활동은 거의 수용하지 못할 것이다.','were to는 가상 상황을 설정한다. 남아 있는 서가와 예약이 찬 회의실의 대조가 핵심이다.'],
+],
+[
+ '문두 제한 표현 뒤의 도치','제한이나 부정을 앞세운 문장에서 실제 도치가 일어나는 절을 찾아 평서 어순으로 되돌린다.',
+ 'Only after midnight did it rain. It rained only after midnight. 자정이 지나서야 비가 왔다. did가 맡았던 과거 시제를 본동사에 돌려준다.',
+ '도치된 조동사와 주어를 짝짓고 앞의 부사절까지 의문문 어순으로 바꾸지 않았는지 확인한다.',
+ ["Only when the dancers removed their shoes did the choreographer notice how uneven the stage had become. A loose board near the entrance rose slightly whenever someone stepped on its opposite end. The thick soles of their dancing shoes had hidden this movement during rehearsal, leaving the director confident that the floor required no further attention.",
+ '첫 문장의 did가 속한 절의 주어를 쓰고 Only when 부분을 뒤로 보내 평서 어순으로 복원하세요.','the choreographer / The choreographer noticed how uneven the stage had become only when the dancers removed their shoes.','무용수들이 신발을 벗고 나서야 안무가는 무대가 얼마나 울퉁불퉁해졌는지 알아차렸다.','when절의 removed는 그대로 두고 주절의 did notice를 noticed로 합친다. 알아차린 시점을 제한해야 한다.'],
+ ["Rarely do the first drawings of a new building reveal where its occupants will actually spend their time. A broad staircase intended for movement may become a favorite place for conversation, while a lounge furnished with comfortable chairs remains empty. An architect returning a year later can learn a great deal by looking for worn patches on the floor.",
+ '첫 문장의 Rarely를 본동사 바로 앞으로 옮겨 완전한 문장을 쓰세요.','The first drawings of a new building rarely reveal where its occupants will actually spend their time.','새 건물의 최초 도면이 사용자들이 실제로 어디에서 시간을 보낼지 드러내는 경우는 드물다.','주어의 핵심어 drawings는 복수다. 도치를 풀 때 do를 없애고 reveal을 쓰며 rarely의 빈도 의미를 보존한다.'],
+ ["Not until the singer paused for breath did I realize that the sound of waves was coming from the audience. Each person in the front row held a small box of dry seeds and tilted it gently whenever the melody rose. From my seat in the balcony, I had mistaken their careful movements for nervous attempts to find a comfortable position.",
+ '첫 문장을 I did not으로 시작하고 until절을 맨 뒤에 두어 다시 쓰세요.','I did not realize that the sound of waves was coming from the audience until the singer paused for breath.','가수가 숨을 쉬려고 잠시 멈추고 나서야 나는 파도 소리가 관객에게서 나오고 있다는 것을 알아차렸다.','not은 깨달음의 시점을 제한한다. 파도 소리가 나지 않았다고 부정하면 내용이 달라진다.'],
+ ["Never before had the village council received as many letters about a single tree as it did in the week after the new road plans were published. Some writers described climbing its branches as children, while others included photographs of family gatherings beneath it. The proposed road occupied only a thin line on a map, yet it crossed an extraordinary number of personal histories.",
+ '첫 문장을 The village council로 시작하고 never before를 had 뒤에 놓아 재구성하세요.','The village council had never before received as many letters about a single tree as it did in the week after the new road plans were published.','마을 의회는 새 도로 계획이 발표된 직후 일주일 동안만큼 나무 한 그루에 관한 편지를 많이 받아 본 적이 그전에는 없었다.','had와 주어의 순서를 되돌려도 과거완료는 유지한다. as many ... as로 발표 직후 일주일의 편지 수가 이전 기록을 넘어섰음을 나타낸다.'],
+],
+[
+ '비교에서 되살리는 생략 성분','비교절의 대동사나 대명사가 대신하는 내용을 복원하고 비교 대상을 평행하게 놓는다.',
+ 'Mira reads more slowly than I do. 끝의 do는 read를 대신한다. 미라는 나보다 천천히 읽는다는 뜻이므로 두 사람의 읽는 속도를 비교한다.',
+ '비교 기준을 양쪽에 똑같이 써 보게 한다. 사람과 비용, 물건과 길이처럼 서로 다른 종류가 짝지어지지 않도록 한다.',
+ ["People who repair their own bicycles often notice a change in the sound of a wheel sooner than occasional riders do. Familiarity with an ordinary sound gives the listener a starting point from which even a slight difference becomes significant. A mechanic hearing the bicycle for the first time may have to ask what it usually sounds like.",
+ '첫 문장의 마지막 do가 대신하는 동사와 목적어를 원문 표현으로 쓰고 비교 기준을 밝히세요.','notice a change in the sound of a wheel / 변화를 알아차리는 시점','자전거를 직접 수리하는 사람들은 가끔 자전거를 타는 사람들보다 바퀴 소리의 변화를 더 일찍 알아차리는 경우가 많다.','do는 repair가 아니라 주절의 notice 이하를 받는다. 비교급 sooner가 시점을 나타낸다.'],
+ ["The price of a ticket bought at the station was considerably higher than that of a ticket purchased through the village shop. The shopkeeper had arranged a group discount for residents who traveled to the city on market days. Travelers unaware of the arrangement sometimes blamed the railway clerk for a difference over which she had no control.",
+ '첫 문장의 than 뒤에서 that을 원래의 명사구로 바꿔 비교 부분 전체를 쓰세요.','than the price of a ticket purchased through the village shop','역에서 구입한 표의 가격은 마을 가게를 통해 구입한 표의 가격보다 상당히 높았다.','that은 표 자체가 아니라 가격을 대신한다. 역무원은 할인 약정을 결정한 사람이 아니다.'],
+ ["The windows of the original workshop were much narrower than those of the gallery that now occupies the same site. A visitor looking at photographs of both buildings might assume that the workers preferred darkness. Yet letters asking the owner to provide additional lamps suggest that limited daylight was a difficulty they had repeatedly tried to overcome.",
+ '첫 문장에서 those가 받는 명사를 쓰고 than 뒤를 대명사 없이 재구성하세요.','windows / than the windows of the gallery that now occupies the same site','원래 작업장의 창문은 지금 같은 자리에 있는 미술관의 창문보다 훨씬 좁았다.','창문끼리 폭을 비교한다. that now occupies는 단수 명사 gallery를 설명하며 those의 선행사가 아니다.'],
+ ["During the final rehearsal, the students spent more time arranging the chairs than they did practicing their speeches. They had discovered that listeners seated behind the pillars could hear every word but could barely see the speakers. Moving the chairs into a wide curve solved the problem without requiring anyone to abandon a carefully prepared demonstration.",
+ '첫 문장에서 did를 실제 과거형 동사로 바꾸어 than 이하를 쓰고 비교하는 두 활동을 밝히세요.','than they spent practicing their speeches / 의자 배치와 연설 연습','마지막 리허설에서 학생들은 연설을 연습하는 것보다 의자를 배치하는 데 더 많은 시간을 썼다.','did는 시간이 든다는 뜻의 spent를 대신한다. arranging과 practicing은 모두 시간을 쓴 활동이다. 더 오래 걸린 쪽은 의자를 배치한 일이다.'],
+],
+[
+ '강조한 정보와 원래 문장','강조구문을 기본 어순으로 재구성하고 초점과 배제되는 해석을 문맥으로 판별한다.',
+ 'It was the clerk who noticed the error. The clerk noticed the error. 오류를 알아본 사람은 바로 직원이었다. it과 강조용 be동사 및 연결어를 걷어 내면 사건의 뼈대가 남는다.',
+ '기본문을 먼저 완성하고 누가, 무엇을, 어디서, 왜 중 무엇을 강조했는지 한 가지 질문으로 되묻게 한다.',
+ ["It was the apprentice who noticed that the two halves of the wooden pattern failed to match. The master had spent the morning examining the painted surface for flaws and had barely looked at the edges. When the workshop closed, the youngest member of the team quietly placed the pieces together and pointed out a narrow strip of uncovered wood.",
+ '첫 문장을 강조구문이 아닌 평서문으로 쓰고 강조된 인물의 역할을 한국어로 쓰세요.','The apprentice noticed that the two halves of the wooden pattern failed to match. / 견습생','나무 무늬의 두 반쪽이 맞지 않는다는 것을 알아차린 사람은 바로 견습생이었다.','who는 강조된 주어를 연결한다. noticed 뒤의 that은 발견한 내용을 이끄므로 지우지 않는다.'],
+ ["It was in the margins of a borrowed cookbook that I first encountered my grandmother's handwriting. The printed recipes meant little to me, but the small notes beside them recorded which guests disliked onions and which children preferred their apples peeled. Returning the book to its owner suddenly seemed like giving away a piece of my own family history.",
+ '첫 문장을 I로 시작하는 기본문으로 바꾸고 강조한 장소를 영어로 발췌하세요.','I first encountered my grandmother’s handwriting in the margins of a borrowed cookbook. / in the margins of a borrowed cookbook','내가 할머니의 필체를 처음 접한 곳은 바로 빌린 요리책의 여백이었다.','장소를 나타내는 전치사구 전체가 초점이다. 본문에 인쇄된 조리법과 손으로 적은 메모를 구별한다.'],
+ ["It was because the harbor froze unusually early that the merchants agreed to share a warehouse. Until then, each trader had kept a separate supply of goods near the water. Faced with the prospect of waiting several months for the next ship, even the fiercest rivals saw an advantage in dividing the cost of a heated building.",
+ '첫 문장을 The merchants로 시작하는 기본문으로 바꾸고 강조된 이유를 쓰세요.','The merchants agreed to share a warehouse because the harbor froze unusually early. / 항구가 이례적으로 일찍 얼었기 때문','상인들이 창고를 함께 쓰기로 합의한 것은 바로 항구가 이례적으로 일찍 얼었기 때문이다.','이유를 이끄는 because는 기본문에도 남는다. 비용 분담은 공동 사용의 이점으로 뒤에서 설명한다.'],
+ ["It was the silence between the final two notes that the composer asked the orchestra to extend. The musicians had expected a request for a louder ending and had prepared several versions of the closing passage. During the next rehearsal they discovered that a longer pause left the audience waiting for a resolution that the last note could finally provide.",
+ '첫 문장을 The composer로 시작하는 평서문으로 바꾸고 실제 요청과 연주자들이 예상했던 요청의 차이를 설명하세요.','The composer asked the orchestra to extend the silence between the final two notes. / 실제로는 쉼을 늘려 달라고 했고 연주자들은 더 큰 소리를 예상했다.','작곡가가 오케스트라에 늘려 달라고 요청한 것은 바로 마지막 두 음 사이의 침묵이었다.','강조된 명사구는 extend의 목적어다. 연주를 더 크게 해 달라는 예상과 시간 간격을 늘려 달라는 실제 요청을 구분한다.'],
+],
+]
+
+export function read28():Unit[]{
+ return sections.map(([title,goal,teach,follow,x,y,a,b])=>{
+  const task=([text,prompt,answer,translation,why]:Item)=>({
+   text,prompt:prompt+' 첫 문장 전체의 뜻도 한국어로 옮기세요.',
+   answer:answer+'\n해석 예시 · '+translation,
+   why:why+' 구문 답과 해석은 나누어 확인하고, 원문의 시점과 의미 관계를 보존한 다른 자연스러운 번역도 인정한다.'
+  })
+  return {id:28,title:'실전 · '+title,goal,teach,follow,steps:[task(x),task(y)],a:task(a),b:task(b)}
+ })
+}

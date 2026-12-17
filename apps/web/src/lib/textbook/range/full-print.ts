@@ -56,8 +56,9 @@ export function fullPages(units:Unit[],id:number,digest:string,root:string){
    if(file)sound='<audio controls preload="none" aria-label="'+n+' 듣기" src="data:audio/mpeg;base64,'+file.toString('base64')+'"></audio>'
    else sound='<small>지도안에 있는 지문을 읽어 주세요.</small>'
   }
+  if(id===22&&sound)sound='<details><summary>답을 기록한 뒤 낭독으로 확인</summary>'+sound+'</details>'
   return '<article><h3>'+n+'</h3><div class="task">'+esc(t.text)+'</div>'+(t.art?'<p class="art">'+esc(t.art)+'</p>':'')+sound+'<p><b>'+esc(t.prompt)+'</b></p>'+
-    (teacher?'<aside>'+(t.audio?'<p>낭독 대본　'+esc(t.audio)+'</p>':'')+'<p>답안·관찰 예　'+esc(t.answer)+'</p>'+esc(t.why)+'</aside>':'<textarea aria-label="'+n+' 응답" placeholder="응답 또는 관찰 기록"></textarea>')+'</article>'
+    (teacher?'<aside>'+(t.audio&&id!==22?'<p>낭독 대본　'+esc(t.audio)+'</p>':'')+'<p>답안·관찰 예　'+esc(t.answer)+'</p>'+esc(t.why)+'</aside>':'<textarea aria-label="'+n+' 응답" placeholder="응답 또는 관찰 기록"></textarea>')+'</article>'
  }
  function sheet(mode:'student'|'teacher'|'a'|'b'){
   const teacher=mode==='teacher',exam=mode==='a'||mode==='b'
@@ -78,7 +79,7 @@ export function fullPages(units:Unit[],id:number,digest:string,root:string){
     teacher?'먼저 혼자 답하게 한 뒤 도움과 근거를 구분해 기록하세요. 확인 A와 B는 다른 날에 배정합니다. 같은 문항의 재시도를 첫 성취로 기록하지 마세요.':
     '먼저 예시를 보고 스스로 풀어 보세요. 어려웠던 단원에 표시하고 새로운 자료로 다시 확인하세요.'
   const local='<p>입력은 자동 저장되지 않습니다. 개인 정보를 쓰지 마세요. 보관하려면 새로고침 전에 인쇄에서 PDF 저장을 선택하고 마지막 줄까지 확인하세요.</p>'
-  const schedule=id===23&&units.length===35?'<p>1~8단원은 기본 훈련입니다. 9~28단원은 모의 20회로, 회차당 20점입니다. 29~35단원 누적 단어 시험은 모의 3·6·9·12·15·18·20회 직후에 풉니다. 각 시험은 8점입니다. 평가 A·B는 모두 별도 과제입니다.</p>':''
+  const schedule=id===22?'<p>1~4단원은 75~95단어, 5~8단원은 90~110단어, 9~12단원은 105~125단어, 13~20단원은 110~130단어입니다. 먼저 소리 없이 읽고 답한 뒤 낭독으로 다시 확인하세요. 독립 평가에서는 낭독을 사용하지 않습니다.</p>'+(teacher?'<p>글마다 제목 1점과 근거 1점을 따로 기록하세요. 근거는 핵심을 뒷받침하는 본문 한 문장으로, 예시 외의 타당한 인용도 인정합니다. 두 기준을 모두 충족해야 성공입니다. A와 B는 서로 다른 날 보세요.</p>':''):id===23&&units.length===35?'<p>1~8단원은 기본 훈련입니다. 9~28단원은 모의 20회로, 회차당 20점입니다. 29~35단원 누적 단어 시험은 모의 3·6·9·12·15·18·20회 직후에 풉니다. 각 시험은 8점입니다. 평가 A·B는 모두 별도 과제입니다.</p>':''
   const warning=schedule+local+(id===37?'<p>자체 실전 연습용입니다. 마지막 두 문항은 회차 내 문제이며 별도 성취 검사에 재사용하지 않습니다. 공식 시험의 난도·시간과 일치한다는 근거는 없습니다.</p>':'')
   const review=teacher?'<section><h2>누적 확인 기록표</h2><p>일주일 뒤와 한 달 뒤에 새 문맥에서 확인합니다. 이미 푼 경우 새 문제를 준비하세요.</p><table><tr><th>단원</th><th>근거와 도움</th><th>7일</th><th>30일</th></tr>'+units.map((u,i)=>'<tr><td>'+(i+1)+' '+esc(u.title)+'</td>'+['근거와 도움','7일','30일'].map(t=>'<td><input type="checkbox" aria-label="'+(i+1)+'단원 '+t+' 확인"></td>').join('')+'</tr>').join('')+'</table></section>':''
   return '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · '+role+'</title><style>'+css+(id===37?'@media print{@supports (field-sizing:content){.mock textarea{height:auto;min-height:11mm;overflow:visible}}}':'')+'@page{@top-right{content:"everyEN  /  '+id+'  /  '+role+'  /  원고 '+digest.slice(0,12)+'";font:9pt system-ui;color:#365262}}</style><body class="'+(id===37?'mock':exam?'assessment':'lesson')+'"><header><small>everyEN　/　'+profile.age+'　·　'+profile.level+'　·　'+role+'</small><h1>'+title+'</h1><p>'+intro+'</p>'+warning+'<p>자체 제작 원고 · 외부 출판물·학교·공인시험과 무관 · 인쇄 시 듣기는 별도 대본 활용</p></header><nav>'+navigation+'</nav>'+pages.join('')+review+'</body></html>'

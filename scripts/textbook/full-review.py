@@ -98,12 +98,17 @@ def main():
     cache=base/'full-checks'
     cache.mkdir(exist_ok=True)
     blocks=[]
+    # Separate longer transfer texts from the initial guided practice.
+    foundation={27:8,28:10,29:0}.get(PROFILE['id'])
     for i,u in enumerate(req['units'],1):
         tasks=[(str(j+1),t) for j,t in enumerate(u['steps'])]+[('A',u['a']),('B',u['b'])]
-        if not blocks or len(blocks[-1])+len(tasks)>48 or (PROFILE['id']==23 and i in (27,28,29)):blocks.append({})
+        transfer=foundation is not None and i>foundation
+        limit=8 if PROFILE['id']==22 or transfer else 48
+        split=(PROFILE['id']==23 and i in (27,28,29)) or (transfer and i==foundation+1)
+        if not blocks or len(blocks[-1])+len(tasks)>limit or split:blocks.append({})
         for k,t in tasks:
             blocks[-1][str(i)+'-'+k]=dict(t,goal=u['goal'],teach=u['teach'],follow=u['follow'],target=u.get('headwords',[]))
-    if PROFILE['id']==23:
+    if PROFILE['id'] in (22,23,27,28,29):
         # Independent blocks may finish out of order. The proof always follows manuscript order.
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             result=list(pool.map(lambda b: review(b,cache,secret),blocks))

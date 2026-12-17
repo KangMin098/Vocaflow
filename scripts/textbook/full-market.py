@@ -38,7 +38,7 @@ def stats(tokens,n,targets):
 def measure(db,request):
     p=request['profile']
     kind=p['id']
-    tokens=words(' '.join(t['text'] for u in request['units'] for t in u['steps']))
+    tokens=words(' '.join((t['text'].splitlines()[0] if request['profile']['id']==22 and t.get('audio') else t['text']) for u in request['units'] for t in u['steps']))
     targets=set(w.lower() for u in request['units'] for w in u.get('headwords',[]))
     pairs=[]
     for key in CANDIDATES.get(kind,[]):

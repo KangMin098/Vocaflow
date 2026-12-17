@@ -1,3 +1,16 @@
+import { long01 } from './long-01'
+import { long04 } from './long-04'
+import { long07 } from './long-07'
+import { read29 } from './read-29'
+import { read28 } from './read-28'
+import { read27 } from './read-27'
+import { read13 } from './read-13'
+import { read16 } from './read-16'
+import { read19 } from './read-19'
+import { readingCourse } from './reading-course'
+import { read01 } from './read-01'
+import { read05 } from './read-05'
+import { read09 } from './read-09'
 import {firstForms} from './listen-01'
 import {middleForms} from './listen-08'
 import {lastForms} from './listen-15'
@@ -102,82 +115,6 @@ function academic():Unit[]{
  q(x!,'이 문장의 핵심 동사와 뜻을 적으세요.',v+' · '+m,'주어가 하는 행동 또는 관계를 나타낸다. '+x),
  q(y!,'앞의 동사와 같은 어족인 단어를 찾아 품사를 쓰세요.',d+' · '+derived,rule!),
  i%2?B:A,i%2?A:B,'두 형태의 결합어를 실제 자료에서 찾아 문맥과 분야를 적는다. 이 단원의 예문 수로 분야별 사용 빈도를 단정하지 않는다. '+review(i),[v!,d!])
- })
-}
-// Each case has its own measured change, intervention and competing explanation.
-const stories=[
- ['Visitors kept missing the exit.','The museum put arrows on the floor.','More visitors found the exit without help.','Finding the Way Out','How the Museum Chose Its Paint'],
- ['Young trees often dried out during holidays.','The class set up a watering rota.','More trees stayed green through August.','Keeping Trees Alive in Summer','A List of Holiday Destinations'],
- ['Readers returned books late.','The library sent reminders two days before each due date.','Late returns became less common.','A Nudge to Return Books','The Cost of New Books'],
- ['The same three students spoke in every meeting.','The group collected ideas on unsigned cards.','It heard suggestions from many more members.','Giving More Members a Voice','Choosing a Club President'],
- ['There was a long wait for lunch.','The kitchen opened a second serving line.','The average wait fell by six minutes.','A Shorter Lunch Queue','A More Varied Menu'],
- ['Several cyclists missed a sharp turn after dark.','The town added reflective signs.','Fewer riders went the wrong way at night.','Guiding Cyclists After Dark','The Price of Bicycles'],
- ['Students left fruit on their trays.','The school began offering smaller portions with free refills.','Less fruit ended up in the bin.','Reducing Fruit Waste','Growing Fruit at School'],
- ['Many neighbors could not attend evening classes.','The center added weekend sessions.','Some of those neighbors joined the Saturday group.','Making Classes Easier to Attend','A School Without Teachers'],
- ['New members often damaged the tools.','A mechanic demonstrated safe handling before each shift.','The workshop reported fewer broken tools.','Learning to Protect Tools','How to Buy a New Hammer'],
- ['Shoppers forgot to bring reusable bags.','The store added a reminder to its shopping app.','More shoppers arrived with their own bags.','Remembering Reusable Bags','Comparing Grocery Prices'],
- ['Passengers left small personal items behind at the station every day.','Staff opened a desk for lost property.','More owners recovered their belongings.','Reuniting People with Lost Items','The History of Railways'],
- ['The concert hall had many empty seats.','Students were offered half-price tickets.','More seats were filled at the next concert.','Changes in Concert Attendance','The Origins of the Orchestra'],
- ['Buses often ran late near the bridge.','The city created a bus lane.','Morning delays became shorter.','Less Waiting on the Bus Route','Why a Bridge Was Built'],
- ['Players frequently forgot practice times.','The captain posted a shared calendar.','More players arrived on time.','Helping a Team Be On Time','Winning the Championship'],
- ['Empty rooms stayed brightly lit for hours.','The office installed motion sensors.','The lights went off when nobody was there.','Lighting Rooms Only When Needed','A Guide to Choosing Wall Colors'],
- ['Children avoided long science articles.','Teachers split the texts into short sections with questions.','More children finished each article.','Helping Readers Finish Science Articles','How to Build a Telescope'],
- ['Student artwork was hard to see in a narrow corridor.','The school moved the display to the entrance.','More families stopped to look.','Giving Art a More Visible Home','Teaching Parents to Paint'],
- ['Water leaked from pipes under the garden.','Workers replaced the damaged sections.','Water use dropped even though planting continued.','Cutting Water Loss','Using Fewer Plants'],
- ['New arrivals struggled with bus maps.','Volunteers added route numbers in large print.','More newcomers chose the correct bus.','A Clearer Map for New Riders','Why Bus Fares Rose'],
- ['Few families knew when the clinic was open.','A pharmacy displayed the opening hours.','Fewer people arrived after closing time.','Sharing Information About Clinic Hours','Training New Doctors'],
- ['Beach visitors often stepped on fragile plants.','Rangers marked a walking path.','Fewer plants were crushed.','A Path That Protects Plants','A List of Ocean Animals'],
- ['Young players missed instructions in a noisy gym.','Coaches added simple hand signals.','Fewer players started the wrong drill.','Communicating Above the Noise','Where to Buy Sports Shoes'],
- ['Customers ordered the wrong size.','The shop added a measuring guide.','It received fewer returns for size problems.','Finding the Right Fit','Why Clothes Cost More'],
- ['Rain made the outdoor steps slippery.','Workers attached rough strips to the steps.','Fewer slips were reported on rainy days.','Safer Steps in the Rain','The Color of Rain Clouds'],
- ['Quiet students rarely asked questions aloud.','The teacher opened a private question box.','She received questions from students who seldom spoke.','Another Way to Ask Questions','A Competition for Loud Voices'],
- ['People frequently mixed paper with plastic waste.','The city put pictures on recycling bins.','More items went into the correct bins.','Showing Where Waste Belongs','Making Paper by Hand'],
- ['The old timetable left no time to change trains.','The railway delayed the second departure by ten minutes.','Fewer passengers missed their connection.','More Time to Change Trains','What Makes Trains Faster'],
- ['A small theater lacked space for a full orchestra.','The director invited a string quartet instead.','The musicians fit beside the stage.','Live Music in a Small Space','The Largest Concert Ever'],
- ['Customers waited outside in the cold.','The bakery introduced numbered tickets.','People could wait indoors nearby until their turn.','A Warmer Way to Wait','A New Recipe for Bread'],
- ['A hill blocked the radio signal in one village.','Engineers put a relay on the ridge.','Residents could hear the local news clearly.','Restoring a Radio Signal','How News Reports Are Written'],
-]
-function meaning():Unit[]{
- const models=[
-  ['Fans could not find their seats. Ushers displayed row numbers. Fewer fans needed directions.','좌석 찾기 어려움 → 줄 번호 표시 → 길 안내 요청 감소'],
-  ['Few children spoke during story time. The librarian tried pair work. More children shared an idea.','발표 저조 → 짝 활동 → 의견을 말한 아이 증가'],
-  ['Soup often went cold. The cook covered the pots. The soup stayed hot longer.','국이 식음 → 뚜껑 덮기 → 보온 시간 증가'],
-  ['Visitors often forgot their umbrellas. A clerk posted a note by the door. Fewer umbrellas were left behind.','우산을 두고 감 → 안내문 게시 → 남은 우산 감소'],
-  ['Traffic slowed near the school. Drivers were given a second drop-off point. The line of cars grew shorter.','등교 정체 → 하차 지점 추가 → 대기 차량 감소'],
-  ['Beginners struggled with long songs. The tutor taught one verse at a time. More beginners learned a whole song.','긴 노래 학습의 어려움 → 한 절씩 지도 → 완곡 습득자 증가'],
-  ['Tourists confused two trails. Guides marked each trail with a different symbol. Fewer tourists took the wrong path.','등산로 혼동 → 서로 다른 표식 → 경로 착오 감소'],
-  ['Dancers missed cues backstage. The director added a flashing light. More dancers entered on time.','신호를 놓침 → 점멸등 설치 → 제때 등장한 무용수 증가'],
-  ['Few residents attended the vote. The town offered voting by mail. More residents voted.','저조한 참여 → 우편 투표 도입 → 투표자 증가'],
-  ['The club could not afford a studio. Members borrowed a classroom. They held their first rehearsal there.','연습실 비용 부담 → 교실 대여 → 첫 연습 성사'],
- ]
- const summaries=[
-  '출구 찾기 어려움 → 바닥에 화살표 표시 → 혼자 출구를 찾은 방문객 증가',
-  '같은 세 명만 발언 → 무기명 의견 수집 → 더 많은 회원의 의견 접수',
-  '과일을 남김 → 소량 배식과 무료 추가 제공 → 버린 과일 감소',
-  '장바구니를 잊음 → 쇼핑 앱 알림 추가 → 장바구니 지참 고객 증가',
-  '다리 근처 버스 지연 → 버스 전용 차로 설치 → 아침 지연 시간 단축',
-  '긴 과학 글 기피 → 질문을 넣어 짧은 단락으로 나눔 → 끝까지 읽은 아이 증가',
-  '버스 노선도 이해 어려움 → 노선 번호를 크게 표시 → 맞는 버스를 탄 이주민 증가',
-  '체육관 소음으로 지시를 놓침 → 손 신호 도입 → 훈련을 잘못 시작한 선수 감소',
-  '조용한 학생의 질문이 드묾 → 비공개 질문함 설치 → 평소 말이 적은 학생의 질문 접수',
-  '극장 공간 부족 → 현악 사중주단 초청 → 무대 옆에 연주자 수용',
- ]
- function task(i:number,phase:number) {
-  const [x,y,z,t,w]=stories[i]!
-  const first=i%4<2
-  const passage='① '+x+' ② '+y+' ③ '+z
-  if(phase===0)return q(passage,'문제·조치·결과를 각각 한국어로 짧게 요약하고 해당 문장을 인용하세요.',summaries[i/3]+' / '+[x,y,z].join(' → '),'처음 상황에서 ②의 조치를 거쳐 ③의 변화가 나타난다. 세 단계의 의미와 영어 근거가 각각 맞으면 다른 표현도 인정한다.')
-  return q(passage+'\nA. '+(first?t:w)+'  B. '+(first?w:t),phase===1?'핵심을 담은 제목을 고르고 다른 제목에서 본문 밖으로 나간 내용을 찾으세요.':'제목과 근거를 함께 제출하세요. 문제와 결과에 해당하는 두 문장을 인용하고 다른 제목을 배제하세요.',
-  (first?'A':'B')+' · '+t+' / '+x+' / '+z,
-  '연결 고리는 '+y+' 본문의 문제와 결과 모두에 맞는 제목을 고른다. '+w+'에 관한 설명은 없다. 선택과 근거를 따로 기록한다.')
- }
- return Array.from({length:10},(_,i)=>{
-  const [,,z,t]=stories[3*i]!
-  const [example,summary]=models[i]!
-  return unit(22,at(i)+' · '+t,'세부 사실과 글 전체가 뒷받침하는 변화를 구별한다.',
-   '시범 “'+example+'” 각 문장에서 문제·조치·결과를 차례로 찾으면 다음과 같다. '+summary+'. 시간 순서만으로 유일한 원인까지 입증되지는 않는다.',
-   task(3*i,0),q('Main idea: '+t+'\nClaim: The change worked for everyone in every situation.','첫 연습 지문으로 이 주장을 확정할 수 있나요? 범위가 지나친 영어 표현을 하나 찾으세요.','확정 불가 · everyone 또는 every situation','사례가 다룬 범위는 '+z+' 보편적으로 언제나 통한다는 자료는 없다.'),
-   task(3*i+1,2),task(3*i+2,2),'사례의 결론을 한 문장으로 적고 글에 없는 단정을 지운다. '+review(i))
  })
 }
 const links=[
@@ -500,65 +437,19 @@ function press():Unit[]{
     test(3*i+1),test(3*i+2),'청중에게 다른 가능한 설명 하나를 부탁하고 확실한 진술과 가정을 나눠 다시 발표한다. '+review(i))
  })
 }
-function extended():Unit[]{
- const features=[
- ['a fee was removed','lower prices'],
- ['The app began sending daily reminders','the new reminders'],
- ['a local school joined the project','school involvement'],
- ['a free trial was offered','a free trial'],
- ['The festival organizers added evening performances','the evening performances'],
- ['a new website went live','the new website'],
- ['a second language was added','language support'],
- ['a weekend event was held','the weekend event'],
- ['a volunteer campaign began','the campaign'],
- ['new equipment arrived','new equipment'],
- ]
- const orders=[[1,2,0],[2,0,1],[1,0,2],[2,1,0],[0,2,1],[0,1,2]]
- function task(j:number){
-  const [name,count,people]=media[24+j]!
-  const n=20+2*j,month=j%2===0?'January':'March',next=j%2===0?'February':'April'
-  const up=(j%4===0||j%4===3),f=n*6,s=up?n*8:n*4,uf=n*2,us=up?n*2:n
-  const article=/^[aeiou]/i.test(name!)?'an':'a'
-  const intro='A new report on '+article+' '+name+' described a change between '+month+' and '+next+'. The total number of '+count+' went from '+f+' to '+s+'. A manager argued that the number of '+people+' must have '+(up?'increased':'decreased')+' as well. A colleague decided to test this claim before anyone used it to make a decision.'
-  const seq=[
-   'First, the colleague checked how the records were created. Each of the '+people+' had exactly one private code, and the code remained the same throughout the study.',
-   'After counting those codes separately for each month, the colleague found '+uf+' distinct '+people+' in '+month+' and '+us+' in '+next+'. These figures made it possible to calculate two averages.',
-   'The two averages showed that each of the '+people+' accounted for three records in the first month and four in the second, on average. The manager had overlooked this difference in frequency.',
-  ]
-  const perm=orders[j%6]!
-  const label=(i:number)=>'PQR'[perm.indexOf(i)]!
-  const inserted='A single code could appear many times in the records.'
-  const correct=up?'the number of '+people+' did not change':'the number of '+people+' fell, but the average per code rose'
-  const wrong=up?'the number of '+people+' rose by one third':'the average per code fell along with the total'
-  const first=j%3!==0
-  const text=intro+'\n'+perm.map((k,i)=>'PQR'[i]+'. '+seq[k]).join('\n')+'\nConclusion: In this case, ___.\nA. '+(first?correct:wrong)+'  B. '+(first?wrong:correct)+'\n삽입문: '+inserted
-  return q(text,'도입 다음의 P·Q·R 순서를 정하세요. 삽입문은 코드 소개 직후이자 개수 집계 전의 문단 경계에 넣으세요. 결론 A/B를 골라 두 평균으로 설명하세요.',
-   [0,1,2].map(label).join(' → ')+' / '+label(0)+' 뒤 / '+(first?'A':'B')+' · '+f+'÷'+uf+'=3, '+s+'÷'+us+'=4',
-   '코드 정의 뒤에 반복 가능성을 밝히고 those codes로 집계를 잇는다. 두 평균은 집계 다음이다. 서로 다른 코드 수는 첫 달에 '+uf+'개, 다음 달에 '+us+'개였다. 오답 선택지 “'+wrong+'”는 이 수치나 평균과 맞지 않는다.')
- }
- return features.map(([event,factor],i)=>{
-   const [name,count,people]=media[4+i]!
-   return unit(29,at(i)+' · '+name+' 기록의 함정','장문에서 단락의 의존 관계를 찾고 빈칸 결론을 수치로 검산한다.',
-    '먼저 집계 단위를 확인하고 전체 건수를 고유 대상 수로 나눈다. 고유 대상 5개에서 총 20건이면 평균 4건이다. 순서와 삽입을 정한 뒤 마지막 결론을 검산한다.',
-    q((i===1||i===4?'':'At the '+name+', ')+event+'. Later, the number of '+count+' rose. The report credits '+factor+' alone.','시간상 앞선 일이 유일한 원인이라는 주장을 확인할 수 있나요?','확정할 수 없다.','먼저 일어난 변화('+factor+') 외에 다른 요인이 통제되지 않았다. 사건의 순서가 인과를 보장하지 않는다.'),
-    q('The '+name+' recorded '+(i+2)*30+' '+count+' from '+(i+2)*10+' distinct '+people+'.','대상 하나당 평균과 모두 같은 횟수였는지 판단하세요.','평균 3건 · 개별 횟수는 미확인',(i+2)*30+'÷'+(i+2)*10+'=3이다. 평균만으로 개인별 분포는 복원되지 않는다.'),
-    task(2*i),task(2*i+1),'두 지문은 순서를 바꿔 다른 회차에 사용한다. 순서·삽입·결론을 나눠 기록하고 풀이 시간을 따로 잰다. '+review(i))
- })
-}
-
 export function fullMiddle(id:number):Unit[]{
  switch(id){
  case 19:return fullVerbs()
  case 20:return phrases()
  case 21:return [...grammar(),...grammarExtra()]
- case 22:return meaning()
+ case 22:return readingCourse([read01,read05,read09,read13,read16,read19])
  case 23:return [...listening(),...listeningCourse([...firstForms,...middleForms,...lastForms])]
  case 24:return school()
  case 25:return insertion()
  case 26:return debate()
- case 27:return passive()
- case 28:return parsing()
- case 29:return extended()
+ case 27:return [...passive(),...read27()]
+ case 28:return [...parsing(),...read28()]
+ case 29:return [...long01(),...long04(),...long07(),...read29()]
  case 30:return mix()
  case 31:return academic()
  case 32:return press()
