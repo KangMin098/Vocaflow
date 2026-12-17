@@ -347,3 +347,14 @@
 .reader-found-page img{width:54px;height:54px;border-radius:14px;background:white;object-fit:contain}
 .reader-highlights mark{background:#ffce43;color:#242541;border-bottom:2px solid #974a09}
 .guide-reader-sentence[data-found]{outline:3px solid var(--reader-echo);outline-offset:2px;background:var(--reader-playing)}
+@media(max-width:939px),(orientation:portrait){
+  .guide-reader:not([data-expanded]) .guide-reader-page:has(.guide-reader-text) .reader-art .guide-reader-picture{
+    height:auto;min-height:108px;max-height:min(52dvh,var(--reader-art-space,40dvh));border-radius:18px;
+  }
+  .guide-reader:not([data-expanded])[data-focus] .guide-reader-page:has(.guide-reader-text) .reader-art .guide-reader-picture{max-height:min(35dvh,var(--reader-art-space,26dvh))}
+}
+@media(max-width:600px) and (max-height:640px){
+  .play-guide-flow:not(.stem-flow)>.guide-reader:not([data-expanded]){gap:5px}
+  .play-guide-flow:not(.stem-flow)>.guide-reader .guide-reader-modes,.guide-reader .reader-primary{padding:4px 6px 8px}
+  .guide-reader-page{gap:5px}
+}

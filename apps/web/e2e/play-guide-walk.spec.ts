@@ -97,6 +97,29 @@ test('긴 책 · 읽은 범위에서 쪽을 오가고 다시 열어도 책갈피
   expect(errors).toEqual([])
 })
 
+test('첫 화면에서 읽는 방식과 본문, 쪽 이동이 가려지지 않는다', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page, errors, 'today')
+  const reader = page.locator('.guide-reader')
+  await reader.locator('.guide-reader-picture').evaluate(el => (el as HTMLImageElement).decode())
+  for (const [width, height] of [[390, 844], [320, 568], [820, 820], [360, 740]]) {
+    await page.setViewportSize({ width, height })
+    await expect.poll(() => reader.evaluate(el => {
+      const rect = (selector: string) => el.querySelector(selector)!.getBoundingClientRect()
+      const art = rect('.guide-reader-picture')
+      const text = rect('.guide-reader-text')
+      const primary = rect('.reader-primary')
+      const modes = rect('.guide-reader-modes')
+      return modes.top >= 80 && modes.bottom <= art.top && art.height >= 108 && art.bottom <= text.top
+        && text.bottom <= primary.top && primary.bottom <= innerHeight
+        && el.closest('.play-guide-flow')!.scrollWidth <= innerWidth
+    })).toBe(true)
+    expect(await smallTargets(page)).toEqual([])
+  }
+  expect(errors).toEqual([])
+})
+
 test('그림 쪽 목록 · 돌아보기와 책갈피는 질문이나 완료를 열지 않는다', async ({ page }) => {
   const errors: string[] = []
   await page.setViewportSize({ width: 390, height: 844 })

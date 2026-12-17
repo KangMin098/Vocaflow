@@ -5,7 +5,7 @@
 // 지금 꺼 두는 것(학습자 보완 「지금 꺼 두는 것」): 낱말 불빛·덩이 끊기·인물 목소리는 값이 올 때까지 단추를 그리지 않는다.
 // 그 자리는 문장 불빛과 「낱말마다 짚어 읽기」(낱말 클립 차례 재생 — 그 쪽 낱말 클립이 하나라도 있을 때만 단추)가 맡는다.
 // 두 벌(이야기·또렷한 낭독, narration_v2)이 있으면 처음 듣기 = story, 눌러 다시 듣기·따라 읽기 = clear. 없으면 한 벌(쪽 소리)로 두 자리를 채우고 data-single-voice 로 표시.
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { koreanChildText } from '@/lib/play-content/scope'
 import { ArrowLeftRight, BookOpen, ChevronLeft, ChevronRight, Ear, ListMusic, Pilcrow, Image as PictureIcon, EyeOff, Mic, Play, Pointer, Repeat, Snail, Square, Users } from 'lucide-react'
 import { wordClipSrc } from '@/lib/play-content/voice'
@@ -385,6 +385,31 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     target?.focus({ preventScroll: true })
     target?.scrollIntoView?.({ block: 'center' })
   }, [found, page, resting, focusAt])
+  // 세로 배치에서는 본문과 기본 재생 버튼이 쓸 공간을 먼저 남긴다.
+  useLayoutEffect(() => {
+    const text = rangeText.current
+    const reader = text?.closest<HTMLElement>('.guide-reader')
+    const flow = reader?.closest<HTMLElement>('.play-guide-flow')
+    const primary = reader?.querySelector<HTMLElement>('.reader-primary')
+    const art = reader?.querySelector<HTMLElement>('.guide-reader-page > .reader-art')
+    if (!text || !flow || !reader || !primary || !art || expanded || picking || typeof ResizeObserver === 'undefined') return
+    const fit = () => {
+      const top = art.getBoundingClientRect().top - flow.getBoundingClientRect().top + flow.scrollTop
+      const below = primary.getBoundingClientRect().bottom - art.getBoundingClientRect().bottom
+      const available = Math.floor(flow.clientHeight - top - below - 8)
+      // 긴 글은 스크롤해 읽고 그림과 확대 버튼은 알아볼 수 있게 유지한다.
+      art.style.setProperty('--reader-art-space', Math.max(108, available) + 'px')
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    for (const element of [flow, primary, text]) observer.observe(element)
+    const header = reader.querySelector('.reader-header')
+    if (header) observer.observe(header)
+    return () => {
+      observer.disconnect()
+      art.style.removeProperty('--reader-art-space')
+    }
+  }, [page, mode, resting, visibleText, textOnly, picking, expanded])
   // 연속 듣기 중 긴 본문과 늦게 뜨는 삽화가 현재 문장을 밀어낼 때만 읽기 영역을 옮긴다.
   useEffect(() => {
     const text = rangeText.current
