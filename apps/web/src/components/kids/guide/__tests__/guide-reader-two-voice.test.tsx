@@ -122,6 +122,21 @@ describe('두 벌 낭독', () => {
     expect(host.querySelectorAll('.reader-paragraph')).toHaveLength(0)
     expect(finish).not.toHaveBeenCalled()
   })
+  it('extends the current page narration without replaying the first or current sentence', async () => {
+    const b = book(), play = vi.fn(), stop = vi.fn()
+    b.pages.push({ ...b.pages[0], voice: undefined, audio: '/next-page' })
+    const controls = { childId: 'extend', paused: true, setSpeed: vi.fn(), togglePause: vi.fn() }
+    await act(async () => root.render(<GuideBookReader book={b} island={1} controls={controls} play={play} stop={stop} onFinish={vi.fn()} />))
+    await act(async () => play.mock.calls[0][1].onEnd(true))
+    stop.mockClear()
+    await act(async () => btn('여기서 끝까지').click())
+    expect(stop).not.toHaveBeenCalled()
+    expect(controls.togglePause).toHaveBeenCalledOnce()
+    expect(play).toHaveBeenCalledTimes(2)
+    await act(async () => play.mock.calls[1][1].onEnd(true))
+    expect(play.mock.calls.map(call => call[0])).toEqual(['https://x/s1', 'https://x/c2', '/next-page'])
+    await act(async () => play.mock.calls[2][1].onEnd(true))
+  })
   it('seeks across pages without accepting a late end or advancing past the final sentence', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages.push({ ...b.pages[0], voice: b.pages[0].voice!.map((v, i) => ({ ...v, story: c('https://x/page2-' + i) })) })

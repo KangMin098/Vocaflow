@@ -396,3 +396,10 @@
 .reader-storage[data-phase=ready]{color:#74efda}
 .reader-storage button{border:none;border-radius:16px;background:#ffce43;color:#242541;min-height:64px;min-width:64px;cursor:pointer}
 .reader-storage button:focus-visible{outline:3px solid white;outline-offset:3px}
+
+.reader-primary button.reader-through{align-content:center;gap:3px;min-width:64px;padding:2px 6px;border-radius:18px;background:#4c4975;color:white;box-shadow:none}
+.reader-primary button.reader-through[aria-pressed=true]{background:#57dfd1;color:#192545}
+.reader-through .reader-page-position{gap:4px;color:inherit;font-size:14px}
+.reader-through .reader-page-position span{background:#211f42}
+.reader-through[aria-pressed=true] .reader-page-position span{background:#c2faf4}
+.reader-through[aria-pressed=true] .reader-page-position i{background:#192545}

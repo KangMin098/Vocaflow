@@ -194,6 +194,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const canWalkWords = wordClips.some(Boolean)
   const [wordAt, setWordAt] = useState<number | null>(null)
   const [queue, setQueue] = useState<number | null>(null)
+  const pageRun = useRef<{ through: boolean } | null>(null)
   const [continuous, setContinuous] = useState(!!direct)
   const generation = useRef(0)
   const [failed, setFailed] = useState(false)
@@ -211,15 +212,17 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     setFailed(false)
     setRetryClip(null)
     setWordAt(null)
+    pageRun.current = null
     setContinuous(false)
   }
 
   // 실제 종료만 다음 클립을 연다. 취소 뒤 늦게 온 재생 결과는 무시한다.
-  function sequence(items: { url: string; index: number; source?: 'mine' | 'model' }[], kind: 'word' | 'voice', done?: () => void, all = false, scope?: EchoScope) {
+  function sequence(items: { url: string; index: number; source?: 'mine' | 'model' }[], kind: 'word' | 'voice', done?: () => void, run?: { through: boolean }, scope?: EchoScope) {
     interrupt()
     if (scope) { setEcho('listen'); setEchoScope(scope) }
     const id = generation.current
-    setContinuous(all)
+    pageRun.current = run ?? null
+    setContinuous(!!run?.through)
     function advance(i: number) {
       if (id !== generation.current) return
       const item = items[i]
@@ -228,6 +231,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         setQueue(null)
         setWordAt(null)
         setContinuous(false)
+        pageRun.current = null
         if (items.length) done?.()
         return
       }
@@ -237,7 +241,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         // 듣던 문장을 따라 읽기·구간 선택으로 가져간다. 녹음 비교 중에는 대상을 바꾸지 않는다.
         if (aligned && mode !== 'echo' && item.index >= 0) select(item.index)
       }
-      if (all) remember({ page, sentence: Math.max(0, item.index) })
+      if (run?.through) remember({ page, sentence: Math.max(0, item.index) })
       setComparing(item.source ?? null)
       play(item.url, { get rate() { return item.source === 'mine' ? 1 : speed.current }, onEnd(ok) {
         if (id !== generation.current) return
@@ -245,7 +249,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
           interrupt()
           setFailed(true)
           // 녹음 비교에는 내 목소리의 임시 주소가 들어 있다. 기존 비교 버튼으로만 다시 듣는다.
-          if (!item.source) setRetryClip({ index: item.index, run: () => sequence(items.slice(i), kind, done, all, scope) })
+          if (!item.source) setRetryClip({ index: item.index, run: () => sequence(items.slice(i), kind, done, run, scope) })
           return
         }
         advance(i + 1)
@@ -266,13 +270,24 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     waitForChoice.current = false
     const list = clips(false, start)
     if (!list.length) { interrupt(); setFailed(true); return }
+    const run = { through: all }
     sequence(list, 'voice', () => {
-      if (!all) return
+      if (!run.through) return
       if (page + 1 < book.pages.length) {
         remember({ page: page + 1, sentence: 0 })
         go(page + 1, true)
       } else remember(null)
-    }, all)
+    }, run)
+  }
+  function toggleContinuous() {
+    if (continuous) { interrupt(); return }
+    // 쪽 낭독의 다음 동작만 바꾼다. 낱말·구간·비교 재생은 책 낭독에 섞지 않는다.
+    if (pageRun.current && queue !== null) {
+      pageRun.current.through = true
+      setContinuous(true)
+      remember({ page, sentence: Math.max(0, queue) })
+      if (controls?.paused) void controls.togglePause()
+    } else playPage(true)
   }
   function playClear() {
     sequence(aligned ? clips(true, selected, selected + 1) : clips(true), 'voice')
@@ -401,7 +416,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         else { setEchoScope(null); setEcho('done') }
       }
       setTurn({ seconds: duration, words, finish })
-    }, false, scope)
+    }, undefined, scope)
   }
 
   // 쪽을 옮긴 뒤 새 본문의 clear를 사용한다. 쉬어 가는 화면에서는 이어 읽기를 기다린다.
@@ -548,6 +563,9 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   }
   const canPlayParagraph = aligned && hasSound && (mode === 'listen' || mode === 'together' || mode === 'alone')
   const selectedBlock = paragraphs.find(({ from, to }) => selected >= from && selected < to)
+  const positionLabel = <>{page + 1} / {book.pages.length}
+    <span aria-hidden><i style={{ width: ((page + 1) / book.pages.length * 100) + '%' }} /></span>
+  </>
   function renderSentence(sentence: string, s: number) {
     const playable = voice ? (aligned ? !!voice[s].clear : !partialClear) : !!audio
     const match = found?.page === page && found.sentence === s
@@ -704,10 +722,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
             {waiting ? <X size={36} aria-hidden /> : recording ? <Square size={36} aria-hidden /> : recorder.status === 'unavailable' ? <MicOff size={36} aria-hidden /> : <Mic size={36} aria-hidden />}
           </button>
         </>}
-        <output className="reader-turn reader-page-position" aria-label="현재 쪽" aria-live="off">
-          {page + 1} / {book.pages.length}
-          <span aria-hidden><i style={{ width: ((page + 1) / book.pages.length * 100) + '%' }} /></span>
-        </output>
+        {(mode === 'listen' || mode === 'together') && canContinue && !range && page + 1 < book.pages.length
+          ? <button type="button" className="guide-reader-tool reader-turn reader-through" aria-pressed={continuous}
+            aria-label={`여기서 끝까지 듣기, 전체 ${book.pages.length}쪽 중 ${page + 1}쪽`} onClick={toggleContinuous}>
+            {continuous ? <Square size={21} fill="currentColor" aria-hidden /> : <ListMusic size={24} aria-hidden />}
+            <span className="reader-page-position">{positionLabel}</span>
+          </button>
+          : <output className="reader-turn reader-page-position" aria-label="현재 쪽" aria-live="off">{positionLabel}</output>}
         <button type="button" className="guide-reader-tool guide-reader-next reader-turn" onClick={() => go(page + 1)} aria-label={page === book.pages.length - 1 ? (todayMode ? '질문으로' : '다 읽었어요') : '다음 쪽'}><ChevronRight size={40} aria-hidden /></button>
       </div>
       <div className="reader-secondary" role="group" aria-label="읽기 연습 도구">
@@ -727,7 +748,6 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
           </button>}
         </div>}
         {single && canPlayParagraph && selectedBlock && <button type="button" className="guide-reader-tool" aria-label={`선택한 ${segments.unit} 듣기`} disabled={!clips(mode === 'alone', selectedBlock.from, selectedBlock.to).length} onClick={() => playParagraph(selectedBlock.from, selectedBlock.to)}><Pilcrow size={34} aria-hidden /></button>}
-        {(mode === 'listen' || mode === 'together') && canContinue && !range && page + 1 < book.pages.length && <button type="button" className="guide-reader-tool" aria-label="여기서 끝까지 듣기" aria-pressed={continuous} onClick={() => continuous ? interrupt() : playPage(true)}><ListMusic size={36} aria-hidden /></button>}
         {!range && canWalkWords && !capturing && mode !== 'walk' && <button type="button" className="guide-reader-tool" aria-pressed={wordAt !== null} onClick={() => { if (wordAt !== null) interrupt(); else sequence(wordClips.flatMap((url, index) => url ? [{ url, index }] : []), 'word') }} aria-label="낱말마다 짚어 읽기"><Pointer size={36} aria-hidden /></button>}
         {hasSound && <button type="button" className="guide-reader-tool" aria-pressed={rate === GUIDE_FLOW.slowRate} onClick={() => updateSettings({ speed: rate === GUIDE_FLOW.slowRate ? 1 : GUIDE_FLOW.slowRate })} aria-label="느리게"><Snail size={36} aria-hidden /></button>}
         {!range && mode === 'listen' && sentences.length > 0 && <button type="button" className="guide-reader-tool" aria-pressed={hideText} onClick={() => setView(hideText ? 'both' : 'picture')} aria-label="글 가리기">{hideText ? <BookOpen size={36} aria-hidden /> : <EyeOff size={36} aria-hidden />}</button>}
