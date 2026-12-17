@@ -149,11 +149,11 @@ export default async function LandingPage() {
         <section className="relative mx-auto max-w-[1360px] px-4 py-24 lg:px-10 lg:py-36">
           <div className="mx-auto max-w-[36rem] text-center">
             <p className="font-mono text-[13px] font-[700] uppercase tracking-[0.06em] text-[var(--ju)]">읽기가 막히는 진짜 이유</p>
-            {/* 참조 선언 제목 — 같은 세리프로 앞 문장은 가늘게, 뒷 문장은 굵게 */}
-            <h2 className="mt-6 break-keep font-serif text-[36px] leading-[1.12] tracking-[-0.02em] text-[var(--t1)] md:text-[56px]">
-              <span className="font-[300]">단어장은 길어지는데</span>
+            {/* 선언 제목 — 제목 굵기 규칙(600 하나), 앞 문장은 색(t2)으로만 낮춘다 */}
+            <h2 className="mt-6 break-keep font-display text-[36px] font-[600] leading-[1.12] tracking-[-0.03em] text-[var(--t1)] md:text-[56px]">
+              <span className="text-[var(--t2)]">단어장은 길어지는데</span>
               <br />
-              <span className="font-[800]">글은 여전히 어렵다.</span>
+              <span>글은 여전히 어렵다.</span>
             </h2>
             <p className="mt-8 break-keep font-serif text-[18px] leading-[1.6] text-[var(--t2)] md:text-[20px]">
               같은 글도 읽는 사람마다 모르는 단어가 다릅니다. 그래서 글의 &lsquo;난이도&rsquo;는 한 숫자로 정해지지 않아요.
@@ -171,7 +171,7 @@ export default async function LandingPage() {
             <div className="relative z-10 grid gap-12 px-6 pb-12 pt-12 md:px-14 md:py-14 lg:grid-cols-[1fr_1.1fr] lg:py-20">
               <div className="flex flex-col">
                 <p className="font-display text-[14px] font-[700] tracking-[0.04em]">everyEn이 재는 것</p>
-                <h2 className="mt-8 break-keep font-display text-[36px] font-[400] leading-[1.1] tracking-[-0.03em] md:text-[52px]">
+                <h2 className="mt-8 break-keep font-display text-[36px] font-[600] leading-[1.1] tracking-[-0.03em] md:text-[52px]">
                   모르는 단어가 아니라,
                   <br />
                   아는 비율을 잽니다.
@@ -198,7 +198,7 @@ export default async function LandingPage() {
         {/* ── 모듈 다섯 — 참조의 색면 탭 자리 ── */}
         <section className="mx-auto max-w-[1360px] px-4 py-24 lg:px-10 lg:py-32">
           <p className="font-display text-[14px] font-[700] tracking-[0.04em] text-[var(--ju)]">한 글로 이어지는 학습</p>
-          <h2 className="mt-6 max-w-[22ch] break-keep font-display text-[36px] font-[400] leading-[1.08] tracking-[-0.03em] text-[var(--t1)] md:text-[56px]">
+          <h2 className="mt-6 max-w-[22ch] break-keep font-display text-[36px] font-[600] leading-[1.08] tracking-[-0.03em] text-[var(--t1)] md:text-[56px]">
             읽은 글이 그대로 단어장이 되고, 복습이 됩니다.
           </h2>
           <p className="mt-6 max-w-[48ch] break-keep font-serif text-[20px] leading-[1.4] text-[var(--t2)] md:text-[26px]">
@@ -217,7 +217,7 @@ export default async function LandingPage() {
                 panel: (
                   <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
                     <div>
-                      <h3 className="break-keep font-display text-[30px] font-[400] leading-[1.1] tracking-[-0.02em] md:text-[40px]">{m.name}</h3>
+                      <h3 className="break-keep font-display text-[30px] font-[600] leading-[1.1] tracking-[-0.02em] md:text-[40px]">{m.name}</h3>
                       <p className="mt-4 max-w-[46ch] break-keep font-serif text-[19px] leading-[1.5] md:text-[22px]">{m.body}</p>
                       <Link href={m.href} className={`${BTN.onDeep} mt-8`}>
                         {m.cta}
@@ -257,7 +257,7 @@ export default async function LandingPage() {
         {/* ── 마지막 CTA ── */}
         <section className="mx-auto max-w-[1360px] px-4 pb-28 lg:px-10">
           <div className="flex flex-col items-center text-center">
-            <h2 className="break-keep font-display text-[64px] font-[800] text-[var(--t1)] leading-[0.95] tracking-[-0.05em] md:text-[96px]">
+            <h2 className="break-keep font-display text-[64px] font-[700] text-[var(--t1)] leading-[0.95] tracking-[-0.05em] md:text-[96px]">
               오늘 읽을 글부터.
             </h2>
             <div className="mt-10">
@@ -279,7 +279,7 @@ function DoorCard({ href, title, body, cta, illo, tone }: { href: string; title:
       href={href}
       className={`${tone} group relative flex min-h-[380px] flex-col overflow-hidden rounded-[var(--r-2xl)] p-8 text-[var(--t1)] transition-[filter] duration-[var(--dur-quick)] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] md:p-10`}
     >
-      <h2 className="break-keep font-serif text-[30px] font-[700] leading-[1.15]">{title}</h2>
+      <h2 className="break-keep font-display text-[30px] font-[600] leading-[1.15] tracking-[-0.02em]">{title}</h2>
       <p className="mt-3 max-w-[30ch] break-keep font-serif text-[20px] leading-[1.45]">{body}</p>
       <span className="mt-auto inline-flex items-center gap-1.5 font-display text-[14px] font-[700] tracking-[0.02em]">
         {cta} <ArrowRight size={14} aria-hidden />

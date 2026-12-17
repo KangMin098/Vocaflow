@@ -73,7 +73,7 @@ export function ToneTabs({ items, label, quiet = false }: { items: ToneTab[]; la
               <span className={`font-serif text-[22px] leading-[1.15] ${on ? 'underline decoration-2 underline-offset-[6px]' : ''}`}>{t.label}</span>
               <span className="mt-2 max-w-[22ch] break-keep font-body text-[14px] leading-[1.45]">{t.summary}</span>
               {t.spot && (
-                <Image src={t.spot.startsWith('/') ? t.spot : `/illustrations/tines/${t.spot}.webp`} alt="" width={1328} height={1328} className="pointer-events-none mt-auto h-auto w-[84px] self-end select-none" />
+                <Image src={t.spot.startsWith('/') ? t.spot : `/illustrations/tines/${t.spot}.webp`} alt="" width={1328} height={1328} className="pointer-events-none mt-auto h-auto w-[112px] self-end select-none" />
               )}
             </button>
           )

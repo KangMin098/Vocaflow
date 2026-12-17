@@ -27,14 +27,14 @@ export function LandingCta({ align = 'start', trackView = true }: { align?: 'sta
         <Link
           href="/fit"
           onClick={() => track({ name: 'landing_cta_clicked', props: { target: 'fit' } })}
-          className={`${PILL} bg-[var(--ju)] text-[var(--on-ju)] hover:bg-[var(--p)]`}
+          className={`${PILL} bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--p-hover)]`}
         >
           지문 난이도 재 보기
         </Link>
         <Link
           href="/signup"
           onClick={() => track({ name: 'landing_cta_clicked', props: { target: 'signup' } })}
-          className={`${PILL} border border-[var(--ju)] text-[var(--ju)] hover:bg-[var(--bg3)]`}
+          className={`${PILL} border border-[var(--bd-strong)] text-[var(--t1)] hover:bg-[var(--bg3)]`}
         >
           무료로 시작하기
         </Link>
