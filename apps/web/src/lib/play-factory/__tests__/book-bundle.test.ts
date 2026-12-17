@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { bundleTemplate, checkBookBundle, type PlayBookBundleElements } from '../book-bundle'
 import { bundleSha256 } from '../book-bundle-hash'
 
-const ctx = { pageCount: 5, bookTexts: ['The sun is up.', 'Red rain and a big cat.', 'The cats run.'], allowed: new Set(['sun', 'red', 'rain', 'cat', 'big', 'the', 'is', 'a', 'i', 'see', 'up']), hasApprovedEdition: false }
+const ctx = { pageCount: 5, bookTexts: ['The sun is up.', 'Red rain and a big cat.', 'The cats run.', 'A big red sun.', 'The rain is up.'], allowed: new Set(['sun', 'red', 'rain', 'cat', 'big', 'the', 'is', 'a', 'i', 'see', 'up']), hasApprovedEdition: false }
 const good: PlayBookBundleElements = {
   ...bundleTemplate(),
-  opening: { illustration: 1, word: 'sun' },
+  opening: { illustration: 0, word: 'sun' },
   words: ['sun', 'rain', 'cat'],
   questions: [{ prompt_ko: '누가 달렸나요?', choices: [2, 3], answer: 0 }, { prompt_ko: '무엇이 내렸나요?', choices: [1, 4, 0], answer: 1 }],
   try: { kind: 'repeat', note_ko: '그림을 보며 따라 말해요' },
@@ -28,6 +28,15 @@ describe('checkBookBundle', () => {
     expect(r.issues.join()).toMatch(/2~3개/)
     expect(r.issues.join()).toMatch(/승인된 판/)
     expect(r.issues.join()).toMatch(/정답 위치/)
+  })
+  it('flags an opening word missing from its own page', () => {
+    const r = checkBookBundle({ ...good, opening: { illustration: 2, word: 'sun' } }, ctx)
+    expect(r.issues).toEqual(['여는 장면: "sun" 는 삽화 2 쪽 글에 없다'])
+  })
+  it('flags question choices on pages without text', () => {
+    const c = { ...ctx, bookTexts: ['The sun is up.', 'Red rain and a big cat.', 'The cats run.', '  ', ''] }
+    const r = checkBookBundle(good, c)
+    expect(r.issues).toEqual(['이해 질문 1: 글 빈 쪽 삽화 3', '이해 질문 2: 글 빈 쪽 삽화 4'])
   })
   it('flags talk card words outside the range', () => {
     expect(checkBookBundle({ ...good, talk_card: { question_ko: '무엇을 보았니?', answer_en: 'I see an elephant.' } }, ctx).issues.join()).toContain('elephant')

@@ -1,0 +1,2026 @@
+{
+ "review": "ai_review",
+ "summary": {
+  "scanned": 482,
+  "G_choice_page_empty": 1,
+  "M_manual": 30,
+  "M_words": 25,
+  "R1_weak_word": 50,
+  "R1_weak_word_unfixed": 6,
+  "R2_weak_opening": 15,
+  "R3_choice_unfixed": 2,
+  "R3_similar_choice": 15,
+  "R5_title_backslash": 14,
+  "titles_saved": 14,
+  "fix_candidates": 84,
+  "fix_passed": 84,
+  "saved": 84,
+  "commit": true
+ },
+ "log": [
+  {
+   "bookId": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+   "title": "The Hare & the Tortoise (Again!)",
+   "rule": "R1_weak_word",
+   "detail": "ready → travel"
+  },
+  {
+   "bookId": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+   "title": "Tlotlego’s Tea Party",
+   "rule": "R3_similar_choice",
+   "detail": "questions[1] 삽화 4 → 1"
+  },
+  {
+   "bookId": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
+   "title": "African Day at my School",
+   "rule": "R1_weak_word",
+   "detail": "day → tailor"
+  },
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "rule": "R3_similar_choice",
+   "detail": "questions[2] 삽화 7 → 4"
+  },
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "rule": "R3_similar_choice",
+   "detail": "questions[2] 삽화 9 → 11"
+  },
+  {
+   "bookId": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+   "title": "Grumpy Cloud",
+   "rule": "R1_weak_word",
+   "detail": "day → grumpy"
+  },
+  {
+   "bookId": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "title": "How do you want your eggs?",
+   "rule": "R1_weak_word",
+   "detail": "good → breakfast"
+  },
+  {
+   "bookId": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "title": "How do you want your eggs?",
+   "rule": "R1_weak_word",
+   "detail": "like → bowl"
+  },
+  {
+   "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "rule": "M_manual",
+   "detail": "talk_card: 고를 수 없는 「가장 좋은 새」 → 날개·깃털 가진 동물(삽화 12)"
+  },
+  {
+   "bookId": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+   "title": "Where is Thabo?",
+   "rule": "R1_weak_word",
+   "detail": "ready → hurry"
+  },
+  {
+   "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "title": "Can We Count Our Cats?",
+   "rule": "R1_weak_word",
+   "detail": "one → meat"
+  },
+  {
+   "bookId": "8d3528ac-193a-455b-a9e5-ce759074d289",
+   "title": "Anina makes lemonade juice",
+   "rule": "R1_weak_word",
+   "detail": "day → juice"
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "rule": "M_manual",
+   "detail": "home_mission_ko: 책에 없는 그림자 → 알고 보니 스웨터"
+  },
+  {
+   "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+   "title": "We Visit Siem Reap",
+   "rule": "R1_weak_word",
+   "detail": "all 뺌"
+  },
+  {
+   "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+   "title": "We Visit Siem Reap",
+   "rule": "R1_weak_word",
+   "detail": "very 뺌"
+  },
+  {
+   "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+   "title": "We Visit Siem Reap",
+   "rule": "R1_weak_word_unfixed",
+   "detail": "we"
+  },
+  {
+   "bookId": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+   "title": "26 Letter Sign Language Alphabet",
+   "rule": "R1_weak_word_unfixed",
+   "detail": "this"
+  },
+  {
+   "bookId": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+   "title": "26 Letter Sign Language Alphabet",
+   "rule": "R1_weak_word_unfixed",
+   "detail": "for"
+  },
+  {
+   "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "title": "It Wasn’t Me!",
+   "rule": "R1_weak_word",
+   "detail": "be → crash"
+  },
+  {
+   "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "title": "It Wasn’t Me!",
+   "rule": "R1_weak_word",
+   "detail": "good → hiss"
+  },
+  {
+   "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "title": "It Wasn’t Me!",
+   "rule": "R1_weak_word",
+   "detail": "no 뺌"
+  },
+  {
+   "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "title": "It Wasn’t Me!",
+   "rule": "R2_weak_opening",
+   "detail": "good → long(삽화 0)"
+  },
+  {
+   "bookId": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+   "title": "Run Rabbit run!",
+   "rule": "M_manual",
+   "detail": "questions[0]: 정답 쪽(삽화 1)에 나무가 없어 목소리 듣기로"
+  },
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "rule": "R3_similar_choice",
+   "detail": "questions[0] 삽화 5 → 10"
+  },
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "rule": "R3_choice_unfixed",
+   "detail": "questions[0] 삽화 7"
+  },
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "rule": "R3_similar_choice",
+   "detail": "questions[1] 삽화 3 → 10"
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "rule": "R1_weak_word_unfixed",
+   "detail": "same"
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "rule": "R2_weak_opening",
+   "detail": "same → kitchen(삽화 0)"
+  },
+  {
+   "bookId": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+   "title": "Put it Here",
+   "rule": "R1_weak_word",
+   "detail": "here → wash"
+  },
+  {
+   "bookId": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+   "title": "Why Do Bees Buzz?",
+   "rule": "R1_weak_word",
+   "detail": "new → flower"
+  },
+  {
+   "bookId": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+   "title": "Who is Faster?",
+   "rule": "R1_weak_word",
+   "detail": "know → leopard"
+  },
+  {
+   "bookId": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+   "title": "An A-maize-ing Story",
+   "rule": "R2_weak_opening",
+   "detail": "new → bird(삽화 1)"
+  },
+  {
+   "bookId": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "title": "The Rainbow",
+   "rule": "M_manual",
+   "detail": "talk_card: 책에 없는 문장 → 빨간 지붕(삽화 3)"
+  },
+  {
+   "bookId": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+   "title": "Small and Big",
+   "rule": "R1_weak_word",
+   "detail": "like → parrot"
+  },
+  {
+   "bookId": "b610a058-76d0-46f2-af07-064fd7e37a90",
+   "title": "One fruit, two fruits",
+   "rule": "R1_weak_word",
+   "detail": "one → fruit"
+  },
+  {
+   "bookId": "b610a058-76d0-46f2-af07-064fd7e37a90",
+   "title": "One fruit, two fruits",
+   "rule": "R1_weak_word",
+   "detail": "many → apple"
+  },
+  {
+   "bookId": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+   "title": "Let\\'s fly!",
+   "rule": "M_manual",
+   "detail": "talk_card: 창밖 큰 새(삽화 0) · 제목은 R5"
+  },
+  {
+   "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+   "title": "The Grand Patch Up",
+   "rule": "M_manual",
+   "detail": "talk_card: 시제·사실(삽화 9 나무에 오름)"
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "rule": "R1_weak_word",
+   "detail": "what → trunk"
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "rule": "R1_weak_word",
+   "detail": "not → tail"
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "rule": "R2_weak_opening",
+   "detail": "what → look(삽화 3)"
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "rule": "R3_similar_choice",
+   "detail": "questions[0] 삽화 0 → 2"
+  },
+  {
+   "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "rule": "M_words",
+   "detail": "tree → square"
+  },
+  {
+   "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "rule": "M_words",
+   "detail": "ice → circle"
+  },
+  {
+   "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "rule": "M_manual",
+   "detail": "words: tree·ice → 모양 낱말"
+  },
+  {
+   "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "title": "Trees",
+   "rule": "M_manual",
+   "detail": "talk_card: 질문·답 맞춤(삽화 6 Trees give us food)"
+  },
+  {
+   "bookId": "e71836df-f36a-4724-b618-a8806812fa04",
+   "title": "Disobedience!",
+   "rule": "R1_weak_word",
+   "detail": "ready → farmer"
+  },
+  {
+   "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "rule": "R1_weak_word",
+   "detail": "she 뺌"
+  },
+  {
+   "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "rule": "R1_weak_word_unfixed",
+   "detail": "he"
+  },
+  {
+   "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "rule": "R1_weak_word_unfixed",
+   "detail": "am"
+  },
+  {
+   "bookId": "98f28883-74ec-4356-8666-dc444f22f4ab",
+   "title": "Why Hippos Have No Hair",
+   "rule": "R2_weak_opening",
+   "detail": "day → river(삽화 5)"
+  },
+  {
+   "bookId": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+   "title": "The Novel Coronavirus: We Can Stay Safe",
+   "rule": "M_words",
+   "detail": "boat → cough"
+  },
+  {
+   "bookId": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+   "title": "The Novel Coronavirus: We Can Stay Safe",
+   "rule": "M_manual",
+   "detail": "words: boat(한 번) → 핵심"
+  },
+  {
+   "bookId": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+   "title": "More or Less? Need to Guess!",
+   "rule": "M_words",
+   "detail": "room → count"
+  },
+  {
+   "bookId": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+   "title": "More or Less? Need to Guess!",
+   "rule": "M_words",
+   "detail": "stairs → box"
+  },
+  {
+   "bookId": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+   "title": "More or Less? Need to Guess!",
+   "rule": "M_manual",
+   "detail": "talk_card: 어림하기 주제 · words: room·stairs → 핵심"
+  },
+  {
+   "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "title": "The Fascinating Fibonaccis",
+   "rule": "M_words",
+   "detail": "egg → pattern"
+  },
+  {
+   "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "title": "The Fascinating Fibonaccis",
+   "rule": "M_words",
+   "detail": "tree → flower"
+  },
+  {
+   "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "title": "The Fascinating Fibonaccis",
+   "rule": "M_manual",
+   "detail": "words: egg·tree → 수열·꽃잎 핵심"
+  },
+  {
+   "bookId": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+   "title": "Tiger, Tiger, Where Are You?",
+   "rule": "M_manual",
+   "detail": "talk_card: 술래가 하는 말만"
+  },
+  {
+   "bookId": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
+   "title": "There’s an alien in my house!",
+   "rule": "R1_weak_word",
+   "detail": "ready → alien"
+  },
+  {
+   "bookId": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+   "title": "A Beautiful Day",
+   "rule": "R1_weak_word",
+   "detail": "day → bird"
+  },
+  {
+   "bookId": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+   "title": "A Beautiful Day",
+   "rule": "R2_weak_opening",
+   "detail": "day → bird(삽화 0)"
+  },
+  {
+   "bookId": "1d3a80f9-86fa-40b9-9c3b-e12dbbdc42ec",
+   "title": "Making Friends with Snakes (But from a Distance)",
+   "rule": "M_manual",
+   "detail": "premeet: hide(명사 가죽 뜻) 뺌 · talk_card: 멀리 떨어지기(본문 stay away)"
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "rule": "M_manual",
+   "detail": "talk_card: 본문과 어긋난 답 → 둘 다 기뻐함(삽화 11) · words 기능어는 R1"
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "rule": "R1_weak_word",
+   "detail": "know → plant"
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "rule": "R1_weak_word",
+   "detail": "like → grandpa"
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "rule": "R1_weak_word",
+   "detail": "how → herb"
+  },
+  {
+   "bookId": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+   "title": "Aaloo-Maaloo-Kaaloo",
+   "rule": "R1_weak_word",
+   "detail": "get → vegetable"
+  },
+  {
+   "bookId": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+   "title": "Achiodem\\'s School Tour: A Day of Discovery",
+   "rule": "R2_weak_opening",
+   "detail": "once → school(삽화 0)"
+  },
+  {
+   "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "rule": "R1_weak_word",
+   "detail": "day → sky"
+  },
+  {
+   "bookId": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+   "title": "Tortoise Finds His Home",
+   "rule": "M_manual",
+   "detail": "questions[0]: 겹치는 「함께 찾는」 → 올라타는(삽화 3) · opening day 는 R2"
+  },
+  {
+   "bookId": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+   "title": "Tortoise Finds His Home",
+   "rule": "R2_weak_opening",
+   "detail": "day → home(삽화 0)"
+  },
+  {
+   "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
+   "title": "My Egg",
+   "rule": "R1_weak_word",
+   "detail": "day → nest"
+  },
+  {
+   "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+   "title": "Foxy Joxy Plays a Trick",
+   "rule": "M_words",
+   "detail": "big → watermelon"
+  },
+  {
+   "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+   "title": "Foxy Joxy Plays a Trick",
+   "rule": "M_words",
+   "detail": "game → fox"
+  },
+  {
+   "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+   "title": "Foxy Joxy Plays a Trick",
+   "rule": "M_manual",
+   "detail": "talk_card: 큰 수박(삽화 0) · words: big·game → watermelon·fox"
+  },
+  {
+   "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+   "title": "How Hen Got Her Cluck",
+   "rule": "R3_similar_choice",
+   "detail": "questions[1] 삽화 1 → 0"
+  },
+  {
+   "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+   "title": "The boy who only ate pancakes",
+   "rule": "R1_weak_word",
+   "detail": "good → healthy"
+  },
+  {
+   "bookId": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+   "title": "Everyone is Different",
+   "rule": "M_manual",
+   "detail": "talk_card: 고정 정답이 되게 첫 그림(Man)으로 질문을 좁힘"
+  },
+  {
+   "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+   "title": "How Heavy is Heavy",
+   "rule": "M_words",
+   "detail": "cow → heavy"
+  },
+  {
+   "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+   "title": "How Heavy is Heavy",
+   "rule": "M_manual",
+   "detail": "talk_card: 모양 질문(근거 없음) → 크기 질문 · words: cow → heavy·stone"
+  },
+  {
+   "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "title": "Hugs in the City",
+   "rule": "M_manual",
+   "detail": "premeet: most·name(도움 적은 일반어) 뺌"
+  },
+  {
+   "bookId": "11d3c43c-25fe-494b-b1f7-78cb4ac10dce",
+   "title": "Festival Food: Aalum",
+   "rule": "R1_weak_word",
+   "detail": "ready → festival"
+  },
+  {
+   "bookId": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+   "title": "I Can Smell...",
+   "rule": "R1_weak_word",
+   "detail": "what → smell"
+  },
+  {
+   "bookId": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+   "title": "I Can Smell...",
+   "rule": "R1_weak_word",
+   "detail": "where → fresh"
+  },
+  {
+   "bookId": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+   "title": "Azizi the doll",
+   "rule": "R2_weak_opening",
+   "detail": "this → hair(삽화 3)"
+  },
+  {
+   "bookId": "2a531db8-c4d7-4f2c-81b5-efcfe58608eb",
+   "title": "Many Mangoes to Share",
+   "rule": "R2_weak_opening",
+   "detail": "day → share(삽화 5)"
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "title": "Aku and her ice cream",
+   "rule": "M_words",
+   "detail": "man → greedy"
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "title": "Aku and her ice cream",
+   "rule": "M_words",
+   "detail": "ice → cream"
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "title": "Aku and her ice cream",
+   "rule": "M_manual",
+   "detail": "words: man·ice → 이야기 핵심"
+  },
+  {
+   "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+   "title": "The Dream Pillow",
+   "rule": "M_words",
+   "detail": "moon → pillow"
+  },
+  {
+   "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+   "title": "The Dream Pillow",
+   "rule": "M_manual",
+   "detail": "talk_card: 이야기를 써 베개에(삽화 8) · words: moon → pillow"
+  },
+  {
+   "bookId": "08997361-f0ff-4379-abff-4be5d28953e7",
+   "title": "Pranav the Pattern Detective",
+   "rule": "R1_weak_word",
+   "detail": "same → bee"
+  },
+  {
+   "bookId": "08997361-f0ff-4379-abff-4be5d28953e7",
+   "title": "Pranav the Pattern Detective",
+   "rule": "R2_weak_opening",
+   "detail": "same → tree(삽화 2)"
+  },
+  {
+   "bookId": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+   "title": "Who Ate My Hat?",
+   "rule": "R1_weak_word",
+   "detail": "new → carrot"
+  },
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "rule": "R1_weak_word",
+   "detail": "day → cold"
+  },
+  {
+   "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "rule": "R2_weak_opening",
+   "detail": "day → school(삽화 6)"
+  },
+  {
+   "bookId": "0d655f86-599e-4073-bf94-a6b5c6857d76",
+   "title": "It's a Ghost!",
+   "rule": "R1_weak_word",
+   "detail": "day → scare"
+  },
+  {
+   "bookId": "0d655f86-599e-4073-bf94-a6b5c6857d76",
+   "title": "It's a Ghost!",
+   "rule": "R2_weak_opening",
+   "detail": "once → sick(삽화 8)"
+  },
+  {
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "rule": "M_words",
+   "detail": "ready → coconut"
+  },
+  {
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "rule": "M_words",
+   "detail": "good → shell"
+  },
+  {
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "rule": "M_manual",
+   "detail": "words: ready·good → 핵심(R1 과 같음)"
+  },
+  {
+   "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "title": "Where Is...?",
+   "rule": "R1_weak_word",
+   "detail": "where → chicken"
+  },
+  {
+   "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "title": "Now I've Got You!",
+   "rule": "R1_weak_word",
+   "detail": "why → thought"
+  },
+  {
+   "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "title": "Now I've Got You!",
+   "rule": "R2_weak_opening",
+   "detail": "why → look(삽화 1)"
+  },
+  {
+   "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "title": "Now I've Got You!",
+   "rule": "R3_similar_choice",
+   "detail": "questions[1] 삽화 0 → 1"
+  },
+  {
+   "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "title": "Now I've Got You!",
+   "rule": "R3_similar_choice",
+   "detail": "questions[1] 삽화 4 → 7"
+  },
+  {
+   "bookId": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+   "title": "Fat King Thin Dog",
+   "rule": "M_manual",
+   "detail": "home_mission_ko: 명사형 종결 → 문장"
+  },
+  {
+   "bookId": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+   "title": "THE TRAITOR",
+   "rule": "M_manual",
+   "detail": "talk_card: 질문·답 맞춤(삽화 0 크리켓)"
+  },
+  {
+   "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
+   "title": "The Best Nest",
+   "rule": "M_words",
+   "detail": "home → nest"
+  },
+  {
+   "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
+   "title": "The Best Nest",
+   "rule": "M_manual",
+   "detail": "words: home → nest · opening new → bird(nest 는 Play 범위 밖) · talk_card: 두 새"
+  },
+  {
+   "bookId": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+   "title": "Cat & Dog: Dog Is Cold",
+   "rule": "R1_weak_word",
+   "detail": "new → clean"
+  },
+  {
+   "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "title": "Knock! Knock! Knock!",
+   "rule": "M_words",
+   "detail": "who → police"
+  },
+  {
+   "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "title": "Knock! Knock! Knock!",
+   "rule": "M_words",
+   "detail": "he → bike"
+  },
+  {
+   "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "title": "Knock! Knock! Knock!",
+   "rule": "M_words",
+   "detail": "she → tailor"
+  },
+  {
+   "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "title": "Knock! Knock! Knock!",
+   "rule": "M_manual",
+   "detail": "words: who·he·she → 직업 낱말(R1 과 같음)"
+  },
+  {
+   "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+   "title": "A house for Mouse",
+   "rule": "R1_weak_word",
+   "detail": "new → warm"
+  },
+  {
+   "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+   "title": "A house for Mouse",
+   "rule": "R3_similar_choice",
+   "detail": "questions[1] 삽화 2 → 1"
+  },
+  {
+   "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+   "title": "A house for Mouse",
+   "rule": "R3_similar_choice",
+   "detail": "questions[1] 삽화 4 → 3"
+  },
+  {
+   "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "rule": "R1_weak_word",
+   "detail": "more → hear"
+  },
+  {
+   "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "rule": "R1_weak_word",
+   "detail": "many → snail"
+  },
+  {
+   "bookId": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+   "title": "Tikky! Boom! Tish!",
+   "rule": "R1_weak_word",
+   "detail": "like → boom"
+  },
+  {
+   "bookId": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+   "title": "The Last Hope",
+   "rule": "M_manual",
+   "detail": "talk_card: 한나를 구하러(삽화 4)"
+  },
+  {
+   "bookId": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+   "title": "Kaushik, the Kind Detective",
+   "rule": "R1_weak_word",
+   "detail": "new → detective"
+  },
+  {
+   "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+   "title": "The Magic Block",
+   "rule": "M_words",
+   "detail": "black → magnet"
+  },
+  {
+   "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+   "title": "The Magic Block",
+   "rule": "M_words",
+   "detail": "door → stick"
+  },
+  {
+   "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+   "title": "The Magic Block",
+   "rule": "M_manual",
+   "detail": "questions[1]: 삽화 10(자로도 손 안 닿음)과 겹쳐 오답을 삽화 6으로 · talk_card: 붙지 않은 고양이(삽화 5) · words: black·door → 핵심"
+  },
+  {
+   "bookId": "e09451b5-9d35-4b54-9481-694b2cac9951",
+   "title": "Leo's Planetary Parade",
+   "rule": "R2_weak_opening",
+   "detail": "ready → earth(삽화 3)"
+  },
+  {
+   "bookId": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+   "title": "Soccer skills",
+   "rule": "M_manual",
+   "detail": "talk_card: 본문 using his head(삽화 1)"
+  },
+  {
+   "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
+   "title": "Do and don't",
+   "rule": "R1_weak_word",
+   "detail": "new → wake"
+  },
+  {
+   "bookId": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+   "title": "You! Yes You!",
+   "rule": "R1_weak_word",
+   "detail": "ready → shake"
+  },
+  {
+   "bookId": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+   "title": "Safety",
+   "rule": "G_choice_page_empty",
+   "detail": "questions[2] 삽화 4 → 3"
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "rule": "M_words",
+   "detail": "orange → mango"
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "rule": "M_words",
+   "detail": "green → fruit"
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "rule": "M_words",
+   "detail": "red → coconut"
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "rule": "M_words",
+   "detail": "walk → banana"
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "rule": "M_manual",
+   "detail": "questions[0]: 석류 단정 → 어린 나무 · words: 색·walk → 과일 나무"
+  },
+  {
+   "bookId": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+   "title": "The Tree",
+   "rule": "R3_similar_choice",
+   "detail": "questions[0] 삽화 1 → 9"
+  },
+  {
+   "bookId": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+   "title": "The Tree",
+   "rule": "R3_choice_unfixed",
+   "detail": "questions[0] 삽화 3"
+  },
+  {
+   "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "title": "I Am Not Afraid!",
+   "rule": "R3_similar_choice",
+   "detail": "questions[0] 삽화 4 → 3"
+  },
+  {
+   "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "title": "I Am Not Afraid!",
+   "rule": "R3_similar_choice",
+   "detail": "questions[1] 삽화 2 → 1"
+  },
+  {
+   "bookId": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+   "title": "I Can See Clearly",
+   "rule": "R1_weak_word",
+   "detail": "many → voice"
+  },
+  {
+   "bookId": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+   "title": "I Can See Clearly",
+   "rule": "R3_similar_choice",
+   "detail": "questions[1] 삽화 6 → 5"
+  }
+ ],
+ "results": [
+  {
+   "bookId": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+   "title": "The Hare & the Tortoise (Again!)",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+   "title": "Tlotlego’s Tea Party",
+   "from": 2,
+   "to": 3,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R3_similar_choice"
+   ]
+  },
+  {
+   "bookId": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
+   "title": "African Day at my School",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R3_similar_choice",
+    "R3_similar_choice"
+   ]
+  },
+  {
+   "bookId": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+   "title": "Grumpy Cloud",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "title": "How do you want your eggs?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+   "title": "Where is Thabo?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "title": "Can We Count Our Cats?",
+   "from": 2,
+   "to": 3,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "8d3528ac-193a-455b-a9e5-ce759074d289",
+   "title": "Anina makes lemonade juice",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+   "title": "We Visit Siem Reap",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R1_weak_word",
+    "R1_weak_word_unfixed"
+   ]
+  },
+  {
+   "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "title": "It Wasn’t Me!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R1_weak_word",
+    "R1_weak_word",
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+   "title": "Run Rabbit run!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R3_similar_choice",
+    "R3_choice_unfixed",
+    "R3_similar_choice"
+   ]
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word_unfixed",
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+   "title": "Put it Here",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+   "title": "Why Do Bees Buzz?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+   "title": "Who is Faster?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+   "title": "An A-maize-ing Story",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "title": "The Rainbow",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+   "title": "Small and Big",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "b610a058-76d0-46f2-af07-064fd7e37a90",
+   "title": "One fruit, two fruits",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+   "title": "Let\\'s fly!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+   "title": "The Grand Patch Up",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R1_weak_word",
+    "R2_weak_opening",
+    "R3_similar_choice"
+   ]
+  },
+  {
+   "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "from": 2,
+   "to": 3,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "title": "Trees",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "e71836df-f36a-4724-b618-a8806812fa04",
+   "title": "Disobedience!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R1_weak_word_unfixed",
+    "R1_weak_word_unfixed"
+   ]
+  },
+  {
+   "bookId": "98f28883-74ec-4356-8666-dc444f22f4ab",
+   "title": "Why Hippos Have No Hair",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+   "title": "The Novel Coronavirus: We Can Stay Safe",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+   "title": "More or Less? Need to Guess!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "title": "The Fascinating Fibonaccis",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+   "title": "Tiger, Tiger, Where Are You?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
+   "title": "There’s an alien in my house!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+   "title": "A Beautiful Day",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "1d3a80f9-86fa-40b9-9c3b-e12dbbdc42ec",
+   "title": "Making Friends with Snakes (But from a Distance)",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual",
+    "R1_weak_word",
+    "R1_weak_word",
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+   "title": "Aaloo-Maaloo-Kaaloo",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+   "title": "Achiodem\\'s School Tour: A Day of Discovery",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+   "title": "Tortoise Finds His Home",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual",
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
+   "title": "My Egg",
+   "from": 2,
+   "to": 3,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+   "title": "Foxy Joxy Plays a Trick",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+   "title": "How Hen Got Her Cluck",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R3_similar_choice"
+   ]
+  },
+  {
+   "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+   "title": "The boy who only ate pancakes",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+   "title": "Everyone is Different",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+   "title": "How Heavy is Heavy",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "title": "Hugs in the City",
+   "from": 2,
+   "to": 3,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "11d3c43c-25fe-494b-b1f7-78cb4ac10dce",
+   "title": "Festival Food: Aalum",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+   "title": "I Can Smell...",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+   "title": "Azizi the doll",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "2a531db8-c4d7-4f2c-81b5-efcfe58608eb",
+   "title": "Many Mangoes to Share",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "title": "Aku and her ice cream",
+   "from": 2,
+   "to": 3,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+   "title": "The Dream Pillow",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "08997361-f0ff-4379-abff-4be5d28953e7",
+   "title": "Pranav the Pattern Detective",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+   "title": "Who Ate My Hat?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "0d655f86-599e-4073-bf94-a6b5c6857d76",
+   "title": "It's a Ghost!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "from": 2,
+   "to": 3,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "title": "Where Is...?",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "title": "Now I've Got You!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R2_weak_opening",
+    "R3_similar_choice",
+    "R3_similar_choice"
+   ]
+  },
+  {
+   "bookId": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+   "title": "Fat King Thin Dog",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+   "title": "THE TRAITOR",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
+   "title": "The Best Nest",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+   "title": "Cat & Dog: Dog Is Cold",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "title": "Knock! Knock! Knock!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_words",
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+   "title": "A house for Mouse",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R3_similar_choice",
+    "R3_similar_choice"
+   ]
+  },
+  {
+   "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "from": 2,
+   "to": 3,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+   "title": "Tikky! Boom! Tish!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+   "title": "The Last Hope",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+   "title": "Kaushik, the Kind Detective",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+   "title": "The Magic Block",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "e09451b5-9d35-4b54-9481-694b2cac9951",
+   "title": "Leo's Planetary Parade",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R2_weak_opening"
+   ]
+  },
+  {
+   "bookId": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+   "title": "Soccer skills",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
+   "title": "Do and don't",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+   "title": "You! Yes You!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word"
+   ]
+  },
+  {
+   "bookId": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+   "title": "Safety",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "G_choice_page_empty"
+   ]
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "M_words",
+    "M_words",
+    "M_words",
+    "M_words",
+    "M_manual"
+   ]
+  },
+  {
+   "bookId": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+   "title": "The Tree",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R3_similar_choice",
+    "R3_choice_unfixed"
+   ]
+  },
+  {
+   "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "title": "I Am Not Afraid!",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R3_similar_choice",
+    "R3_similar_choice"
+   ]
+  },
+  {
+   "bookId": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+   "title": "I Can See Clearly",
+   "from": 1,
+   "to": 2,
+   "passed": true,
+   "issues": [],
+   "saved": true,
+   "rules": [
+    "R1_weak_word",
+    "R3_similar_choice"
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "id": "78e1b240-246b-44f0-b461-3dce8708eac6",
+   "from": "Alidu\\'s family visits the zoo",
+   "to": "Alidu's family visits the zoo"
+  },
+  {
+   "id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+   "from": "This is Mara\\'s family",
+   "to": "This is Mara's family"
+  },
+  {
+   "id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+   "from": "Selemeng\\'s cats",
+   "to": "Selemeng's cats"
+  },
+  {
+   "id": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+   "from": "Let\\'s fly!",
+   "to": "Let's fly!"
+  },
+  {
+   "id": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+   "from": "Akadeli\\'s Lucky Day",
+   "to": "Akadeli's Lucky Day"
+  },
+  {
+   "id": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+   "from": "Achiodem\\'s School Tour: A Day of Discovery",
+   "to": "Achiodem's School Tour: A Day of Discovery"
+  },
+  {
+   "id": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+   "from": "Bohlale\\'s adventure",
+   "to": "Bohlale's adventure"
+  },
+  {
+   "id": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+   "from": "Beam\\'s break from brushing",
+   "to": "Beam's break from brushing"
+  },
+  {
+   "id": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+   "from": "Akai\\'s special mat",
+   "to": "Akai's special mat"
+  },
+  {
+   "id": "adac154e-ecad-4785-b932-da4571da49aa",
+   "from": "Adiza\\'s Journey",
+   "to": "Adiza's Journey"
+  },
+  {
+   "id": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+   "from": "Abel and his sister\\'s doll",
+   "to": "Abel and his sister's doll"
+  },
+  {
+   "id": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+   "from": "Elephant\\'s nose",
+   "to": "Elephant's nose"
+  },
+  {
+   "id": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+   "from": "Pig that wouldn\\'t listen",
+   "to": "Pig that wouldn't listen"
+  },
+  {
+   "id": "b9ef7bdf-6fb9-4262-a104-174222254081",
+   "from": "The blacksmith\\'s dilemma",
+   "to": "The blacksmith's dilemma"
+  }
+ ]
+}

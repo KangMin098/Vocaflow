@@ -154,6 +154,8 @@ export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): 
   else {
     const w = e.opening.word.trim().toLowerCase()
     if (!inBook.has(w)) issues.push(`여는 장면: "${w}" 는 책에 없는 낱말`)
+    // 가렸다 보여 줄 낱말은 그 삽화 쪽 글에 있어야 한다(책 어딘가에 있는 것만으로는 장면과 어긋난다)
+    else if (inPages(e.opening.illustration) && !bookWordSet([ctx.bookTexts[e.opening.illustration] ?? '']).has(w)) issues.push(`여는 장면: "${w}" 는 삽화 ${e.opening.illustration} 쪽 글에 없다`)
     if (!ctx.allowed.has(w)) issues.push(`여는 장면: "${w}" 는 Play 범위 밖`)
   }
   if (e?.story?.source !== 'original' && e?.story?.source !== 'edition') issues.push('이야기: original 또는 edition')
@@ -174,6 +176,9 @@ export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): 
     const c = Array.isArray(q?.choices) ? q.choices : []
     if (c.length < 2 || c.length > 3 || !c.every(inPages) || new Set(c).size !== c.length) issues.push(`이해 질문 ${i + 1}: 서로 다른 삽화 2~3개`)
     if (!Number.isInteger(q?.answer) || q.answer < 0 || q.answer >= c.length) issues.push(`이해 질문 ${i + 1}: 정답 위치`)
+    // 고를 그림(정답 포함)은 글이 있는 쪽이어야 한다 — 글 빈 쪽(표지·뒤표지·빈 그림)은 질문 근거가 못 된다
+    const blank = c.filter((n) => inPages(n) && !(ctx.bookTexts[n] ?? '').trim())
+    if (blank.length) issues.push(`이해 질문 ${i + 1}: 글 빈 쪽 삽화 ${blank.join(',')}`)
   })
   if (!TRY_KINDS.includes(e?.try?.kind as TryKind)) issues.push(`해 보기: ${TRY_KINDS.join('·')}`)
   if (!len(e?.try?.note_ko, 4, 120)) issues.push('해 보기: 설명 4~120자')
