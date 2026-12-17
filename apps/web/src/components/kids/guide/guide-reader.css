@@ -172,3 +172,5 @@
 .guide-reader[data-night] .reader-paragraph-play,.reader-paragraph-play:enabled:hover{background:#46d9dc;color:#242541}
 .reader-paragraph-play:disabled{opacity:.5;cursor:default}
 .reader-paragraph-play:focus-visible{outline:4px solid #1685bd;outline-offset:3px}
+
+.reader-speak-turn{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:#57dfd1;color:#192545}

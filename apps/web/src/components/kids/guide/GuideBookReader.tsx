@@ -17,7 +17,7 @@ import type { BookReadMode, GuideReaderProps } from './guide-types'
 import './guide-reader.css'
 import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
-import { AudioLines, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
+import { AudioLines, Speech, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
 import { ReaderSettings, useReaderSettings } from './ReaderSettings'
 import { ReaderPages } from './ReaderPages'
 
@@ -93,6 +93,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     if (patch.speed && comparing !== 'mine' && (queue !== null || tapped !== null || wordAt !== null)) controls?.setSpeed(patch.speed)
   }
   const [hideText, setHideText] = useState(false)
+  const [echoPage, setEchoPage] = useState(false)
   const [echo, setEcho] = useState<'idle' | 'listen' | 'speak' | 'done'>('idle')
   const [lit, setLit] = useState<number | null>(null)
   // 두 벌: 낱말을 짚어 한 문장 clear 를 다시 들을 때 그 문장에 불
@@ -146,6 +147,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     setQueue(null)
     setComparing(null)
     setTapped(null)
+    setEchoPage(false)
     setEcho('idle')
     setFailed(false)
     setWordAt(null)
@@ -170,7 +172,11 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
         return
       }
       if (kind === 'word') setWordAt(item.index)
-      else setQueue(item.index)
+      else {
+        setQueue(item.index)
+        // 듣던 문장을 따라 읽기·구간 선택으로 가져간다. 녹음 비교 중에는 대상을 바꾸지 않는다.
+        if (aligned && mode !== 'echo' && item.index >= 0) select(item.index)
+      }
       setComparing(item.source ?? null)
       play(item.url, { get rate() { return item.source === 'mine' ? 1 : speed.current }, onEnd(ok) {
         if (id !== generation.current) return
@@ -241,9 +247,11 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   useEffect(() => {
-    onPage?.(page)
     setThrough(prev => Math.max(prev, page))
     select(0)
+  }, [page])
+  useEffect(() => { onPage?.(page) }, [page, onPage])
+  useEffect(() => {
     if (mode === 'listen' || (mode === 'together' && (!todayMode || continuous))) playPage(continuous)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, mode])
@@ -285,14 +293,22 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
   }
   const target = aligned ? sentences[selected] ?? '' : current?.text ?? ''
   const model = aligned ? voice?.[selected]?.clear?.url : voice ? null : audio
-  function startEcho() {
-    const list = aligned ? clips(true, selected, selected + 1) : clips(true)
+  function startEcho(index: number, wholePage = false) {
+    const list = aligned ? clips(true, index, index + 1) : clips(true)
     if (!list.length) return
-    const duration = aligned ? voice?.[selected]?.clear?.seconds ?? null : clipSeconds
+    if (aligned) select(index)
+    const duration = aligned ? voice?.[index]?.clear?.seconds ?? null : clipSeconds
+    const words = sentenceWords(aligned ? sentences[index] : target).length
     sequence(list, 'voice', () => {
+      const id = generation.current
       setEcho('speak')
-      timer.current = setTimeout(() => setEcho('done'), echoPauseMs(duration, sentenceWords(target).length, GUIDE_FLOW.echoPauseRatio))
+      timer.current = setTimeout(() => {
+        if (generation.current !== id) return
+        if (wholePage && index + 1 < sentences.length) startEcho(index + 1, true)
+        else { setEchoPage(false); setEcho('done') }
+      }, echoPauseMs(duration, words, GUIDE_FLOW.echoPauseRatio))
     }, false, true)
+    setEchoPage(wholePage)
   }
 
   const visibleText = !(mode === 'listen' && hideText) && mode !== 'walk' && sentences.length > 0
@@ -378,6 +394,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       if (range && e.key === 'Escape' && !e.isPropagationStopped()) { e.stopPropagation(); toggleRange() }
     }}>
     {(queue !== null || wordAt !== null || (tapped !== null && playingAudio) || echo === 'speak') && <div className="reader-transport" role="group" aria-label="낭독 조절">
+      {echo === 'speak' && <span className="reader-speak-turn" aria-hidden><Speech size={34} /></span>}
       {controls && echo !== 'speak' && <button type="button" disabled={!playingAudio} aria-label={controls.paused ? '이어서 듣기' : '일시 정지'} onClick={() => void controls.togglePause()}>
         {controls.paused ? <Play size={32} aria-hidden /> : <Pause size={32} aria-hidden />}
       </button>}
@@ -454,7 +471,12 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       {hasSound && <button type="button" className="guide-reader-tool" aria-pressed={rate === GUIDE_FLOW.slowRate} onClick={() => updateSettings({ speed: rate === GUIDE_FLOW.slowRate ? 1 : GUIDE_FLOW.slowRate })} aria-label="느리게"><Snail size={36} aria-hidden /></button>}
       {!range && mode === 'listen' && <button type="button" className="guide-reader-tool" aria-pressed={hideText} onClick={() => setHideText(value => !value)} aria-label="글 가리기">{hideText ? <BookOpen size={36} aria-hidden /> : <EyeOff size={36} aria-hidden />}</button>}
       {mode === 'echo' && hasSound && <>
-        <button type="button" className="guide-reader-tool" data-echo={echo} onClick={startEcho} disabled={capturing || echo === 'listen' || echo === 'speak'} aria-label={aligned || sentences.length === 1 ? '한 문장 듣고 따라 말하기' : '이 쪽 듣고 따라 말하기'}><Play size={36} aria-hidden /></button>
+        <button type="button" className="guide-reader-tool" data-echo={echo} onClick={() => startEcho(selected)} disabled={capturing || echo === 'listen' || echo === 'speak'} aria-label={aligned || sentences.length === 1 ? '한 문장 듣고 따라 말하기' : '이 쪽 듣고 따라 말하기'}><Play size={36} aria-hidden /></button>
+        {aligned && sentences.length > 1 && voice?.every(line => line.clear) &&
+          <button type="button" className="guide-reader-tool" aria-label="이 쪽 문장마다 듣고 따라 말하기" aria-pressed={echoPage}
+            disabled={capturing || !!take} onClick={() => echoPage ? interrupt() : startEcho(0, true)}>
+            <ListMusic size={36} aria-hidden />
+          </button>}
         <button type="button" className="guide-reader-tool" data-recording={recording || undefined} onClick={() => {
           interrupt()
           if (waiting) recorder.cancel()
@@ -463,7 +485,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
         }} aria-label={waiting ? '녹음 취소' : recording ? '녹음 끝내기' : '내 목소리 녹음'}>
           {waiting ? <X size={36} aria-hidden /> : recording ? <Square size={36} aria-hidden /> : recorder.status === 'unavailable' ? <MicOff size={36} aria-hidden /> : <Mic size={36} aria-hidden />}
         </button>
-        {!capturing && checkWord && <SpeakCheck key={`${page}-${selected}`} word={checkWord} replay={playClear} disabled={queue !== null} />}
+        {!capturing && checkWord && <SpeakCheck key={`${page}-${selected}`} word={checkWord} replay={playClear} disabled={queue !== null || echo === 'speak'} />}
       </>}
       <button type="button" className="guide-reader-tool guide-reader-next" onClick={() => go(page + 1)} aria-label={page === book.pages.length - 1 ? (todayMode ? '질문으로' : '다 읽었어요') : '다음 쪽'}><ChevronRight size={40} aria-hidden /></button>
     </div>
