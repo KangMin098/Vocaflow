@@ -283,6 +283,12 @@
 .reader-highlights p{text-align:center}
 
 .reader-navigation{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.reader-text-only{display:grid;place-items:center;width:64px;height:64px;border:0;border-radius:18px;background:#e8e5f6;color:#302d52;cursor:pointer}
+.guide-reader[data-night] .reader-text-only{background:#48456d;color:#fffae6}
+.guide-reader .reader-text-only[aria-pressed=true]{background:#ffce43;color:#302d52;box-shadow:0 4px #d58a18}
+.reader-text-only:focus-visible{outline:4px solid #1685bd;outline-offset:2px}
+.guide-reader .guide-reader-page[data-text-only]{grid-template-columns:minmax(0,1fr);align-content:center;min-height:clamp(160px,30dvh,360px);padding:clamp(8px,2vw,28px)}
+.guide-reader-page[data-text-only] .guide-reader-text{width:min(100%,36em);text-align:center;text-wrap:balance}
 .reader-mark small{display:grid;justify-items:center;gap:4px;font:700 14px system-ui}
 
 .reader-highlights .reader-mark-echo{background:#a6efe6}

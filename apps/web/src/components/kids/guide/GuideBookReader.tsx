@@ -18,7 +18,7 @@ import './guide-reader.css'
 import { ReaderArt } from './ReaderArt'
 import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
-import { AudioLines, Speech, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
+import { AudioLines, Speech, ImageOff, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
 import { ReaderSettings, useReaderSettings } from './ReaderSettings'
 import { ReaderHighlights, useSentenceMarks } from './ReaderHighlights'
 import { History } from 'lucide-react'
@@ -123,7 +123,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     change(patch)
     if (patch.speed && comparing !== 'mine' && (queue !== null || tapped !== null || wordAt !== null)) controls?.setSpeed(patch.speed)
   }
-  const [hideText, setHideText] = useState(false)
+  const [view, setView] = useState<'both' | 'picture' | 'text'>('both')
   const [echoPage, setEchoPage] = useState(false)
   const [echo, setEcho] = useState<'idle' | 'listen' | 'speak' | 'done'>('idle')
   const [lit, setLit] = useState<number | null>(null)
@@ -358,7 +358,9 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       rangeText.current?.querySelector<HTMLButtonElement>('[data-selected] button')?.focus({ preventScroll: true })
     }
   }, [mode, echo, selected])
-  const visibleText = !(mode === 'listen' && hideText) && mode !== 'walk' && sentences.length > 0
+  const hideText = mode === 'listen' && view === 'picture'
+  const visibleText = !hideText && mode !== 'walk' && sentences.length > 0
+  const textOnly = visibleText && view === 'text'
   const focused = !picking && prefs.focus && visibleText && sentences.length > 1
   let offset = 0
   const starts = sentences.map(sentence => { const start = offset; offset += sentenceWords(sentence).length; return start })
@@ -394,7 +396,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     observer.observe(text.parentElement ?? text)
     observer.observe(flow)
     return () => observer.disconnect()
-  }, [page, lit, queue, wordAt, picking, visibleText, prefs.size, prefs.spaced, expanded])
+  }, [page, lit, queue, wordAt, picking, visibleText, textOnly, prefs.size, prefs.spaced, expanded])
   if (!current) return null
   // 쪽 단위 음성에는 문장 경계가 없다. 전체 글을 보여 주고, 정지 후 문장 탐색을 다시 연다.
   const single = focused && !(queue !== null && !aligned && !sentenceTimings?.[page]?.length)
@@ -494,13 +496,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       pausedClip={playingAudio && (queue !== null || tapped !== null) && mode !== 'echo' ? controls?.pausedClip : undefined}
       prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} />
     </div>
-    <figure className="guide-reader-page">
-      {pageArt?.(page) ?? <ReaderArt key={page} src={current.image} alt={current.imageAlt} className="guide-reader-picture"
+    <figure className="guide-reader-page" data-text-only={textOnly || undefined}>
+      {!textOnly && (pageArt?.(page) ?? <ReaderArt key={page} src={current.image} alt={current.imageAlt} className="guide-reader-picture"
         disabled={capturing} onOpen={() => {
           if (controls && playingAudio && (queue !== null || tapped !== null) && mode !== 'echo') {
             if (!controls.paused) void controls.togglePause()
           } else interrupt()
-        }} />}
+        }} />)}
       {mode === 'walk' && (koreanChildText(island) ? <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>
         : <p className="guide-reader-walk" role="note" aria-label="그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐."><Pointer size={40} aria-hidden /></p>)}
       {visibleText && <figcaption ref={rangeText} className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined} style={{ fontSize: `calc(clamp(24px, 3vw, 34px) * ${prefs.size})` }}>
@@ -595,7 +597,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
         </>}
         {!range && canWalkWords && !capturing && mode !== 'walk' && <button type="button" className="guide-reader-tool" aria-pressed={wordAt !== null} onClick={() => { if (wordAt !== null) interrupt(); else sequence(wordClips.flatMap((url, index) => url ? [{ url, index }] : []), 'word') }} aria-label="낱말마다 짚어 읽기"><Pointer size={36} aria-hidden /></button>}
         {hasSound && <button type="button" className="guide-reader-tool" aria-pressed={rate === GUIDE_FLOW.slowRate} onClick={() => updateSettings({ speed: rate === GUIDE_FLOW.slowRate ? 1 : GUIDE_FLOW.slowRate })} aria-label="느리게"><Snail size={36} aria-hidden /></button>}
-        {!range && mode === 'listen' && <button type="button" className="guide-reader-tool" aria-pressed={hideText} onClick={() => setHideText(value => !value)} aria-label="글 가리기">{hideText ? <BookOpen size={36} aria-hidden /> : <EyeOff size={36} aria-hidden />}</button>}
+        {!range && mode === 'listen' && sentences.length > 0 && <button type="button" className="guide-reader-tool" aria-pressed={hideText} onClick={() => setView(hideText ? 'both' : 'picture')} aria-label="글 가리기">{hideText ? <BookOpen size={36} aria-hidden /> : <EyeOff size={36} aria-hidden />}</button>}
         {mode === 'echo' && hasSound && <>
           {single && canEcho && selectedBlock && <button type="button" className="guide-reader-tool"
             aria-label="선택한 문단 듣고 따라 말하기" disabled={capturing || !!take || !clips(true, selectedBlock.from, selectedBlock.to).length}
@@ -616,6 +618,10 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       : recorder.status === 'unavailable' ? '녹음 없이 따라 말해도 돼요.'
       : book.narrationMissing ? '이 책은 아직 소리가 없어요. 글을 보며 읽어요.' : ''}</p>
     <div className="reader-navigation">
+    {mode !== 'walk' && sentences.length > 0 && !picking && <button type="button" className="reader-text-only"
+      aria-label="그림 가리기" aria-pressed={textOnly} disabled={capturing} onClick={() => setView(textOnly ? 'both' : 'text')}>
+      {textOnly ? <PictureIcon size={28} aria-hidden /> : <ImageOff size={28} aria-hidden />}
+    </button>}
     {visibleText && !picking && <ReaderHighlights book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
       practice={audioMode('echo') && !take ? (next, sentence) => {
         setMode('echo')

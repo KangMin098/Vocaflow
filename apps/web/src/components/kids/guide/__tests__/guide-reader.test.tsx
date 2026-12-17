@@ -23,6 +23,32 @@ afterEach(() => { act(() => root.unmount()); host.remove() })
 const button = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('GuideBookReader', () => {
+  it('keeps picture-only pages visible during text practice and restores the text on return', async () => {
+    const story = book('/voice')
+    story.pages[1].text = ''
+    const play = vi.fn(), stop = vi.fn()
+    await act(async () => root.render(<GuideBookReader book={story} island={1} play={play} stop={stop} onFinish={vi.fn()} />))
+    const click = async (label: string) => act(async () => button(label).click())
+    const art = () => host.querySelector('.guide-reader-picture')
+    const text = () => host.querySelector('.guide-reader-text')
+    const before = [play.mock.calls.length, stop.mock.calls.length]
+    await click('그림 가리기')
+    expect(art()).toBeNull()
+    expect(text()?.textContent).toContain('fish')
+    await click('글 가리기')
+    expect(art()).toBeTruthy()
+    expect(text()).toBeNull()
+    await click('그림 가리기')
+    expect([play.mock.calls.length, stop.mock.calls.length]).toEqual(before)
+    await click('다음 쪽')
+    expect(art()?.getAttribute('alt')).toBe('p2')
+    expect(button('그림 가리기')).toBeNull()
+    await click('앞 쪽')
+    expect(art()).toBeNull()
+    expect(text()).toBeTruthy()
+    await click('그림 가리기')
+    expect(art()).toBeTruthy()
+  })
   it('saves focus, type, spacing and night mode separately for each child', async () => {
     const mount = async (childId: string) => act(async () => root.render(<GuideBookReader key={childId} book={book(null)}
       controls={{ childId, setSpeed: vi.fn(), togglePause: vi.fn(), paused: false }} island={5} play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
