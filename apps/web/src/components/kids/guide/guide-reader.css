@@ -270,3 +270,7 @@
 .reader-repeat .reader-passage-echo,.guide-reader[data-mode=echo] .reader-paragraph-play{background:#57dfd1;color:#242541;box-shadow:0 4px #167e8a}
 .guide-reader[data-mode=echo] .reader-paragraph-play:disabled{opacity:.55;box-shadow:none}
 @media(max-width:420px){.reader-repeat:has(.reader-passage-echo) output{flex-basis:100%}}
+
+.reader-seek button[aria-pressed]{display:flex;align-items:center;justify-content:center;gap:6px;font-variant-numeric:tabular-nums}
+.reader-seek button[aria-disabled=true]{opacity:.5;cursor:default}
+.guide-reader .reader-seek button[aria-pressed=true]{background:#ffce43;color:#30234c;box-shadow:0 4px #d58a18}

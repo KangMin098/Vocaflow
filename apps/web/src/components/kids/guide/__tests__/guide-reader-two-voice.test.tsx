@@ -30,6 +30,47 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('seeks across pages without accepting a late end or advancing past the final sentence', async () => {
+    const b = book(), play = vi.fn(), finish = vi.fn()
+    b.pages.push({ ...b.pages[0], voice: b.pages[0].voice!.map((v, i) => ({ ...v, story: c('https://x/page2-' + i) })) })
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={finish} />))
+    const click = (label: string) => act(async () => btn(label).click())
+    await click('여기서 끝까지')
+    const late = play.mock.calls.at(-1)![1].onEnd
+    play.mockClear()
+    await click('이전 문장부터')
+    expect(play).not.toHaveBeenCalled()
+    await click('다음 문장부터')
+    await click('다음 문장부터')
+    await act(async () => { late(true) })
+    await click('이전 문장부터')
+    expect(play.mock.calls.map(c => c[0])).toEqual(['https://x/c2', 'https://x/page2-0', 'https://x/c2'])
+    await act(async () => { play.mock.calls.at(-1)![1].onEnd(true) })
+    await click('다음 문장부터')
+    await click('다음 문장부터')
+    expect(play.mock.calls.slice(3).map(c => c[0])).toEqual(['https://x/page2-0', 'https://x/page2-1'])
+    await act(async () => { play.mock.calls.at(-1)![1].onEnd(true) })
+    expect(btn('다음 문장부터')).toBeNull()
+    expect(finish).not.toHaveBeenCalled()
+  })
+  it('uses the original paragraph starts and falls back to page jumps for legacy narration', async () => {
+    const b = book(), play = vi.fn()
+    b.pages[0].text += '\n\nGood night.'
+    b.pages[0].voice!.push({ text: 'Good night.', story: c('/third'), clear: null })
+    b.pages.push({ ...b.pages[0], voice: undefined, audio: '/legacy' })
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    const click = (label: string) => act(async () => btn(label).click())
+    await click('여기서 끝까지')
+    play.mockClear()
+    await click('문단 단위로 이동')
+    await click('다음 문단부터')
+    await click('이전 문단부터')
+    await click('다음 문단부터')
+    await click('다음 문단부터')
+    expect(btn('다음 문장부터')).toBeNull()
+    await click('이전 쪽부터')
+    expect(play.mock.calls.map(c => c[0])).toEqual(['/third', 'https://x/s1', '/third', '/legacy', 'https://x/s1'])
+  })
   it('resumes the interrupted story across pages and removes the position only after the last clip ends', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages.push({ ...b.pages[0], image: '/p2.jpg' })

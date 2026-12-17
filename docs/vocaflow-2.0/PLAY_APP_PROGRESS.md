@@ -412,3 +412,9 @@ Chromium의 계산된 색상에서 상대 휘도 대비를 구했다. 같은 문
 | 따라 읽기 선과 낭독 배경 | 1.64 | 7.75 |
 
 390px 화면에서 [Storybooks Canada의 School clothes](https://www.storybookscanada.ca/stories/en/0003/) 네 번째 부분 재생 중 본문은 흰색 바탕에 짙은 회색 글자로 대비가 12.63이었다. Play 흰 바탕에서 일반 본문은 14.85, 낭독 강조 본문은 12.53이었다. [Microsoft Edge 몰입형 리더](https://support.microsoft.com/en-us/education/learning-accelerators/use-immersive-reader-in-microsoft-edge-1)의 테마와 줄 집중 기능도 비교 기준으로 삼았다. 색상 대비 측정만으로 학습 효과나 선호도는 판단할 수 없다.
+
+### 2026-12-18 · 연속 재생 중 앞뒤 이동
+
+[Microsoft Edge 몰입형 리더](https://support.microsoft.com/en-us/education/learning-accelerators/use-immersive-reader-in-microsoft-edge-1)의 앞뒤 문단 이동을 비교 기준으로 삼았다. Play는 끝까지 듣기 중 본문 아래의 앞뒤 단추로 이동한 위치부터 계속 재생한다. 이동 영역에 초점이 있을 때 왼쪽·오른쪽 방향키도 같은 역할을 한다. 일시 정지 중 이동하면 새 위치에서 재생을 시작한다.
+
+원문과 문장별 녹음이 일치하면 문장 단위로 이동한다. 한 쪽에 문단이 여럿이면 가운데 번호 단추로 이동 단위를 바꾼다. 문장 경계를 확인할 수 없는 음성은 쪽 단위로 이동한다. 책의 첫 위치와 마지막 위치에서는 범위 밖으로 이동할 수 없다. 다음 부분에 들어설 때 쉬어 가기와 완독 확인은 유지한다.
