@@ -478,6 +478,35 @@ describe('두 벌 낭독', () => {
     await act(async () => btn('한 문장').click())
     expect(host.scrollTop).toBe(expected)
   })
+  it('restores each child’s speaking time across books and keeps the last automatic ratio', async () => {
+    const play = vi.fn()
+    const show = async (childId: string, id: string) => {
+      const controls = { childId, paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }
+      await act(async () => root.render(<GuideBookReader key={id} controls={controls} book={book({ id })} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+      await act(async () => btn('읽기 설정').click())
+    }
+    const key = 'everyen-play-reader:v1:turn-b'
+    localStorage.setItem(key, '{"manualTurns":"true","extraTime":1}')
+    await show('turn-a', 'one')
+    await act(async () => btn('말할 시간은 낭독 길이의 2배').click())
+    await act(async () => btn('말한 뒤 직접').click())
+    await show('turn-b', 'two')
+    expect(btn('말할 시간은 낭독 길이의 1.3배').getAttribute('aria-pressed')).toBe('true')
+    await show('turn-a', 'three')
+    expect(btn('말한 뒤 직접').getAttribute('aria-pressed')).toBe('true')
+    await act(async () => btn('설정 닫기').click())
+    await act(async () => btn('따라 읽기').click())
+    await act(async () => btn('한 문장').click())
+    await act(async () => play.mock.calls.at(-1)![1].onEnd(true))
+    await act(async () => { vi.advanceTimersByTime(30000) })
+    await act(async () => btn('말할 때마다').click())
+    await act(async () => { vi.advanceTimersByTime(3999) })
+    expect(btn('한 문장').dataset.echo).toBe('speak')
+    await act(async () => { vi.advanceTimersByTime(1) })
+    expect(btn('한 문장').dataset.echo).toBe('done')
+    localStorage.removeItem(key)
+    localStorage.removeItem('everyen-play-reader:v1:turn-a')
+  })
   it('waits across sentences until the child finishes and restores automatic pacing on request', async () => {
     const play = vi.fn()
     await act(async () => root.render(<GuideBookReader book={book()} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))

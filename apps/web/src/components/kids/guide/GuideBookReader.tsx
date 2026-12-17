@@ -19,7 +19,7 @@ import { ReaderArt } from './ReaderArt'
 import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
 import { Check, CloudDownload, HardDrive, CircleCheck, CloudOff, AudioLines, Speech, ImageOff, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
-import { ReaderSettings, readingSpace, useReaderSettings } from './ReaderSettings'
+import { ReaderSettings, readingSpace, speakingRatio, useReaderSettings } from './ReaderSettings'
 import { ReaderHighlights, useSentenceMarks } from './ReaderHighlights'
 import { History } from 'lucide-react'
 import { narrationSteps, pageSegments } from './reader-seek'
@@ -170,13 +170,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const clipSeconds = voice ? clearSeconds : pageSeconds
   const recorder = useVoiceRecorder()
   const [comparing, setComparing] = useState<'model' | 'mine' | null>(null)
-  const [manualTurns, setManualTurns] = useState(false)
-  const [turn, setTurn] = useState<{ duration: number; finish: () => void } | null>(null)
+  const { manualTurns, extraTime } = prefs
+  const [turn, setTurn] = useState<{ seconds: number | null; words: number; finish: () => void } | null>(null)
   useEffect(() => {
     if (!turn || manualTurns) return
-    const timer = setTimeout(turn.finish, turn.duration)
+    const timer = setTimeout(turn.finish, echoPauseMs(turn.seconds, turn.words, speakingRatio(extraTime)))
     return () => clearTimeout(timer)
-  }, [turn, manualTurns])
+  }, [turn, manualTurns, extraTime])
   const rate = prefs.speed
   const focusPractice = useRef(false)
   const [found, setFound] = useState<{ page: number; sentence: number } | null>(null)
@@ -400,7 +400,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         }
         else { setEchoScope(null); setEcho('done') }
       }
-      setTurn({ duration: echoPauseMs(duration, words, GUIDE_FLOW.echoPauseRatio), finish })
+      setTurn({ seconds: duration, words, finish })
     }, false, scope)
   }
 
@@ -573,7 +573,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     }}>
     {(queue !== null || wordAt !== null || (tapped !== null && playingAudio) || echo === 'speak') ? <div className="reader-transport" role="group" aria-label="낭독 조절">
       {turn && <button type="button" className="reader-speak-turn" aria-label="말할 때마다 기다리기"
-        aria-pressed={manualTurns} onClick={() => setManualTurns(value => !value)}>
+        aria-pressed={manualTurns} onClick={() => updateSettings({ manualTurns: !manualTurns })}>
         <Speech size={28} aria-hidden />
         {manualTurns ? <Play size={18} aria-hidden /> : <Pause size={18} aria-hidden />}
       </button>}
@@ -613,7 +613,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     </div>
     <ReaderSettings expanded={expanded} expand={expanded || (!picking && visibleText && mode !== 'echo') ? setExpanded : undefined}
       pausedClip={playingAudio && (queue !== null || tapped !== null) && mode !== 'echo' ? controls?.pausedClip : undefined}
-      prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} />
+      prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} echo={audioMode('echo')} />
     </div>
     <figure className="guide-reader-page" data-text-only={textOnly || undefined}>
       {!textOnly && (pageArt?.(page) ?? <ReaderArt key={page} src={current.image} alt={current.imageAlt} className="guide-reader-picture"

@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/ReaderSettings.tsx
 'use client'
 import { type CSSProperties, useId, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, MoveHorizontal, MoveVertical, RotateCcw, Check, Focus, Maximize2, Minimize2, Moon, Settings2, WholeWord, X } from 'lucide-react'
+import { Speech, Hand, ArrowLeft, MoveHorizontal, MoveVertical, RotateCcw, Check, Focus, Maximize2, Minimize2, Moon, Settings2, WholeWord, X } from 'lucide-react'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
 
 const speeds = [GUIDE_FLOW.slowRate, 1, 1.2]
@@ -37,14 +37,19 @@ export function readingSpace({ letters, words, lines }: Spacing) {
   } as CSSProperties
 }
 
-interface Preferences extends Spacing { focus: boolean; paper: Paper; font: Font; size: number; speed: number }
-const defaults: Preferences = { focus: false, paper: 'white', font: 'rounded', ...normal, size: 1, speed: 1 }
+export function speakingRatio(extraTime: boolean) {
+  return extraTime ? 2 : GUIDE_FLOW.echoPauseRatio
+}
+
+interface Preferences extends Spacing { manualTurns: boolean; extraTime: boolean; focus: boolean; paper: Paper; font: Font; size: number; speed: number }
+const defaults: Preferences = { manualTurns: false, extraTime: false, focus: false, paper: 'white', font: 'rounded', ...normal, size: 1, speed: 1 }
 
 function read(key: string | null): Preferences {
   if (!key) return defaults
   try {
     const raw = JSON.parse(localStorage.getItem(key) ?? '{}')
     return {
+      manualTurns: raw.manualTurns === true, extraTime: raw.extraTime === true,
       focus: raw.focus === true, ...readSpacing(raw),
       paper: typeof raw.paper === 'string' && Object.hasOwn(papers, raw.paper) ? raw.paper : raw.night === true ? 'night' : 'white',
       font: typeof raw.font === 'string' && Object.hasOwn(fonts, raw.font) ? raw.font : 'rounded',
@@ -75,10 +80,10 @@ export function useReaderSettings(childId?: string, reviewing = false) {
   return { prefs, change, speed }
 }
 
-export function ReaderSettings({ prefs, change, audio, text, sentence, expanded, expand, pausedClip }: {
+export function ReaderSettings({ prefs, change, audio, echo, text, sentence, expanded, expand, pausedClip }: {
   pausedClip?: { time: number; duration: number; seek: (seconds: number) => void }
   expanded: boolean; expand?: (value: boolean) => void
-  prefs: Preferences; change: (patch: Partial<Preferences>) => void; audio: boolean; text: boolean; sentence: string
+  prefs: Preferences; change: (patch: Partial<Preferences>) => void; audio: boolean; echo: boolean; text: boolean; sentence: string
 }) {
   const [open, setOpen] = useState(false)
   const [adjust, setAdjust] = useState(false)
@@ -123,6 +128,17 @@ export function ReaderSettings({ prefs, change, audio, text, sentence, expanded,
         </label>)}
         <button type="button" aria-label="간격 초기화" onClick={() => change(normal)}><RotateCcw aria-hidden /></button>
       </> : <>
+      {echo && <div className="reader-turn-options" role="group" aria-label="따라 말할 시간">
+        <Speech aria-hidden size={26} color="white" />
+        {[false, true].map(extraTime => {
+          const ratio = speakingRatio(extraTime)
+          return <button type="button" key={ratio} aria-label={`말할 시간은 낭독 길이의 ${ratio}배`}
+            aria-pressed={!prefs.manualTurns && prefs.extraTime === extraTime}
+            onClick={() => change({ manualTurns: false, extraTime })}>{ratio}×</button>
+        })}
+        <button type="button" aria-label="말한 뒤 직접 넘기기" aria-pressed={prefs.manualTurns}
+          onClick={() => change({ manualTurns: true })}><Hand size={28} aria-hidden /></button>
+      </div>}
       {pausedClip && <label className="reader-fine-rate reader-clip-seek">
         <input type="range" min={0} max={pausedClip.duration - 0.05} step={0.05}
           aria-label="멈춘 낭독 위치" aria-valuetext={`${pausedClip.duration.toFixed(2)}초 중 ${pausedClip.time.toFixed(2)}초`}
