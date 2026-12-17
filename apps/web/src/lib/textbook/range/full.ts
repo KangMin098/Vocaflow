@@ -1,0 +1,154 @@
+import { createHmac, randomUUID } from 'node:crypto'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { fingerprint, uuid } from '../studio-receipt'
+import { catalog } from './catalog'
+import { fullEarly } from './full-early'
+import { fullMiddle } from './full-middle'
+import { fullUpper } from './full-upper'
+import { volumeGate } from './volume'
+import { fullPages, mediaInventory } from './full-print'
+import type { Unit, Task } from './types'
+
+function required(v:unknown,message='studio_receipt'): asserts v {if(!v)throw Error(message)}
+const hash=(value:unknown)=>fingerprint(JSON.stringify(value))
+const text=(s:unknown):s is string=>typeof s==='string'&&!!s.trim()&&s.length<12000
+const norm=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+const scope={claimAuthorized:false,publication:false,productionRights:false,liveSupply:false,mastery:false}
+const fields=(obj:object,keys:string)=>Object.keys(obj).every(k=>keys.split(' ').includes(k))
+const all=(u:Unit)=>[...u.steps,u.a,u.b]
+export function fullUnits(id:number):Unit[]{
+ required(Number.isInteger(id)&&id>=1&&id<=44,'studio_kinds')
+ return id<=18?fullEarly(id):id<=32?fullMiddle(id):fullUpper(id)
+}
+function validateTask(t:Task){
+ required(t&&fields(t,'text prompt answer why audio art')&&[t.text,t.prompt,t.answer,t.why].every(text)&&
+  (t.audio===undefined||text(t.audio))&&(t.art===undefined||text(t.art)),'studio_fields')
+}
+export function inspectVolume(id:number,units:Unit[],source:string){
+ const profile=catalog[id-1]
+ required(profile&&profile.id===id&&text(source)&&Array.isArray(units)&&units.length&&units.length<=80,'studio_volume')
+ const blockers:string[]=[]
+ const family=new Set<string>(), seen=new Set<string>(), audio=new Set<string>()
+ const targets=new Set<string>()
+ const enriched=units.map((u,i)=>{
+  required(u&&u.id===id&&fields(u,'id title goal teach steps a b follow headwords')&&
+    [u.title,u.goal,u.teach,u.follow].every(text)&&Array.isArray(u.steps)&&u.steps.length>=2&&u.steps.length<=60&&
+    (u.headwords===undefined||(Array.isArray(u.headwords)&&u.headwords.every(text))),'studio_fields')
+  const items=all(u)
+  items.forEach(validateTask)
+  const origin=hash(u.steps.map(t=>[norm(t.text),norm(t.audio||''),t.art||'']))
+  if(family.has(origin))blockers.push((i+1)+'단원 원문군 중복')
+  family.add(origin)
+  for(const t of items){
+   const key=norm(t.text)
+   if(!key||seen.has(key))blockers.push((i+1)+'단원 본문 중복 또는 누락')
+   if(key.length>=15&&norm(u.teach).includes(key))blockers.push((i+1)+'단원 시범에 연습·평가 본문 노출')
+   seen.add(key)
+   if(t.audio){
+    const line=norm(t.audio)
+    if(audio.has(line))blockers.push((i+1)+'단원 대본 중복')
+    audio.add(line)
+   }
+  }
+  if([1,3,7,8,10,23].includes(id)&&(!u.steps.some(t=>t.audio)||!u.a.audio||!u.b.audio))blockers.push((i+1)+'단원 듣기 누락')
+  if([2,4,11].includes(id)&&(!u.steps.some(t=>t.art)||!u.a.art||!u.b.art))blockers.push((i+1)+'단원 그림 누락')
+  if(id===37&&(items.length!==45||items.filter(t=>t.audio).length!==17))blockers.push((i+1)+'회 듣기 17·독해 28 구성 불일치')
+  if([7,11,19,20,31].includes(id)){
+   const words=new Set(items.flatMap(t=>(t.text+' '+(t.audio||'')).toLowerCase().match(/[a-z]+/g)||[]))
+   const fresh=new Set((u.headwords||[]).map(w=>w.toLowerCase()).filter(w=>words.has(w)&&!targets.has(w)))
+   if(fresh.size<2)blockers.push((i+1)+'단원 새 표제어 근거 부족')
+   for(const w of fresh)targets.add(w)
+  }
+  return {...u,editorialEvidence:{family:origin,sourceRef:source,headwords:u.headwords}}
+ })
+ const gate=volumeGate(id,enriched)
+ if(units.length<gate.minimum)blockers.push('최소 단원 수 미달')
+ return {id,name:profile.name,minimum:gate.minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
+  headwords:targets.size,sourceFamilies:family.size,source,blockers:[...new Set(blockers)],requirements:gate.requirements,
+  gaps:gate.gaps.filter(g=>!(id===37&&g==='듣기 대본 누락'&&!blockers.length)),scope}
+}
+
+type Vote={session:string;models:string[];promptHash:string;result:Record<string,unknown>}
+type Block={ids:string[];votes:Vote[]}
+export function verdict(units:Unit[],blocks:Block[]){
+ const expected=units.flatMap((u,i)=>[...u.steps.map((_,j)=>String(j+1)),'A','B'].map(k=>(i+1)+'-'+k))
+ required(Array.isArray(blocks)&&hash(blocks.flatMap(b=>b.ids))===hash(expected))
+ const sessions=new Set<string>()
+ const checks=blocks.map(b=>{
+  required(b.ids.length&&b.votes.length===3)
+  for(const [i,v] of b.votes.entries()){
+   required(uuid(v.session)&&!sessions.has(v.session.toLowerCase())&&Array.isArray(v.models)&&v.models.length&&v.models.every(m=>/^claude[-.]/i.test(m))&&/^[a-f0-9]{64}$/.test(v.promptHash))
+   sessions.add(v.session.toLowerCase())
+   if(i<2)required(Object.keys(v.result).length===b.ids.length&&b.ids.every(k=>text(v.result[k])))
+  }
+  const key=b.votes[2]!.result
+  const status=key.checks as Record<string,string>
+  required(status&&Object.keys(status).length===b.ids.length&&b.ids.every(k=>status[k]==='pass'||(text(status[k])&&/^hold:\s*\S/u.test(status[k]!)))&&
+   ['partial','direct','absent'].includes(String(key.match))&&text(key.reason)&&text(key.gap))
+  return {checks:status,reason:key.reason,gap:key.gap,match:key.match}
+ })
+ const holds=checks.flatMap(c=>Object.entries(c.checks).filter(([,v])=>v!=='pass'))
+ return {status:holds.length?'hold':'pass',holds,checks,activities:expected.length,sessions:sessions.size,proof:hash(blocks)}
+}
+
+type Request={schema:string;producer:string;id:string;units:Unit[];source:string;profile:typeof catalog[number];digest:string;transfer:string}
+const makeDigest=(r:Pick<Request,'units'|'source'|'profile'>)=>hash(['full/1',r.profile,r.source,r.units])
+const save=(path:string,obj:unknown)=>writeFile(path,JSON.stringify(obj),{flag:'wx',mode:0o600})
+export async function full(root:string,uid:string,input:Record<string,unknown>){
+ const action=input.action,actor=fingerprint(uid)
+ if(action==='studio.full.inventory'){
+  return {scope,rows:catalog.map(p=>inspectVolume(p.id,fullUnits(p.id),'everyEN · 자체 개발 원고'))}
+ }
+ if(action==='studio.full.create'){
+  const kind=input.kind
+  required(typeof kind==='number'&&Number.isInteger(kind)&&catalog[kind-1]?.id===kind,'studio_kinds')
+  const profile=catalog[kind-1]!
+  const custom=input.units!==undefined
+  if(custom)required(input.original===true&&input.transfer==='claude-review-only'&&text(input.source)&&input.source.length>=6&&input.source.length<=180,'studio_originals')
+  const source=custom?String(input.source):'everyEN · 자체 개발 원고'
+  const units=custom?input.units as Unit[]:fullUnits(kind)
+  const report=inspectVolume(kind,units,source)
+  if(report.blockers.length)return {status:'blocked',report,scope}
+  const digest=makeDigest({profile,source,units})
+  const id=randomUUID()
+  await mkdir(join(root,id),{recursive:true})
+  await save(join(root,id,'volume.json'),{schema:'everyen.full/1',producer:actor,id,digest,units,source,profile,transfer:'claude-review-only'})
+  return {status:'review_required',id,digest,report,scope}
+ }
+ required(uuid(input.id),'studio_id')
+ const id=input.id,folder=join(root,id)
+ const raw=await readFile(join(folder,'volume.json'),'utf8')
+ const req=JSON.parse(raw) as Request
+ required(req.schema==='everyen.full/1'&&req.transfer==='claude-review-only'&&req.id===id&&makeDigest(req)===req.digest,'studio_stale')
+ const {profile,source,units,digest}=req
+ const report=inspectVolume(profile.id,units,source)
+ required(!report.blockers.length,'studio_volume')
+ if(action==='studio.full.draft'){
+  required(actor===req.producer,'studio_self')
+  return {id,digest,scope,report,units,source,original:false,transfer:'',kind:profile.id,status:'draft'}
+ }
+ const secret=await readFile(join(root,'.review-key'))
+ const envelope=JSON.parse(await readFile(join(folder,'volume-proof.json'),'utf8'))
+ required(secret.length===32&&typeof envelope.payload==='string'&&envelope.signature===createHmac('sha256',secret).update(envelope.payload).digest('hex'))
+ const payload=JSON.parse(envelope.payload)
+ required(payload.request===fingerprint(raw))
+ const result=verdict(units,payload.blocks)
+ const file=join(folder,'volume-operator.json')
+ if(action==='studio.full.accept'){
+  required(req.producer!==actor,'studio_self')
+  if(result.status==='pass'){
+   try{await save(file,{actor,digest,proof:result.proof})}
+   catch(e){if((e as NodeJS.ErrnoException).code!=='EEXIST')throw e}
+  }
+  return {id,digest,scope,report,...result}
+ }
+ required(result.status==='pass','studio_not_passed')
+ const acceptance=JSON.parse(await readFile(file,'utf8'))
+ required(acceptance.actor!==req.producer&&/^[a-f0-9]{64}$/.test(acceptance.actor)&&acceptance.digest===digest&&result.proof===acceptance.proof)
+ const media=mediaInventory(units,root)
+ const edition=hash([digest,media.hash])
+ if(action==='studio.full.study')return {digest:edition,status:result.status,proof:result.proof,scope}
+ required(action==='studio.full.preview','studio_action')
+ return {id,digest,edition,report,scope,...result,profile,media,units,files:fullPages(units,profile.id,edition,root)}
+}

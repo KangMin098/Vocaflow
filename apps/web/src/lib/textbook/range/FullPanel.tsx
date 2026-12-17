@@ -1,0 +1,82 @@
+'use client'
+import { useState } from 'react'
+import { StudioStudy } from '../StudioStudy'
+import { catalog } from './catalog'
+import { RangePlan } from './RangePlan'
+import type { Unit } from './types'
+import type { inspectVolume, verdict } from './full'
+
+type Report=ReturnType<typeof inspectVolume>
+type Book=ReturnType<typeof verdict>&{report:Report;edition:string;units:Unit[];files:Record<string,string>;media:{local:number;missing:number}}
+const button='rounded-md border border-[var(--bd)] min-h-11 px-3 py-2 disabled:opacity-50'
+function save(file:string,data:unknown){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([typeof data==='string'?data:JSON.stringify(data,null,2)],{type:file.endsWith('.html')?'text/html;charset=utf-8':'application/json'}))
+ a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+export function FullPanel(){
+ const [id,setId]=useState(''),[kind,setKind]=useState(19),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
+ const [report,setReport]=useState<Report>(),[rows,setRows]=useState<Report[]>([])
+ const [book,setBook]=useState<Book>(),[mode,setMode]=useState('student'),[index,setIndex]=useState(0)
+ async function request(action:string,input:Record<string,unknown>={}){
+  const r=await fetch('/api/admin/csat/local-production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,id,kind,action:'studio.full.'+action})})
+  const data=await r.json()
+  if(!r.ok)throw Error(data.error==='studio_self'?'제작자와 다른 관리자 계정이 필요합니다.':'판본과 검수 상태를 확인하세요. '+data.error)
+  return data
+ }
+ async function run(action:string,input?:Record<string,unknown>){
+  setBusy(true);setMsg('처리 중…');setBook(undefined);setIndex(0);setMode('student');setReport(undefined)
+  try{
+   const d=await request(action,input)
+   if(d.report)setReport(d.report)
+   if(d.status==='blocked'){setMsg(d.report.blockers.join(' · '));return}
+   if(action==='inventory'){setRows(d.rows);setMsg('44개 유형의 구조 검사 결과입니다. 내용 검수·발행과 별개입니다.')}
+   if(action==='create'){setId(d.id);setMsg('원고 생성 완료. 아래 명령은 원고와 답안을 Claude Code에 전송합니다.')}
+   if(action==='draft'){save('volume-'+d.kind+'.json',{source:d.source,original:false,transfer:'',units:d.units});setMsg('검수 전 원고 · 수정용이며 외부 배포 금지')}
+   if(action==='accept')setMsg(d.status==='pass'?'내용 검수 통과':d.holds.map((v:string[])=>v.join(' ')).join('\n'))
+   if(action==='preview'){setBook(d);setMsg('내용 검수 통과 · 정규권 출고 및 학습효과는 별도 확인')}
+  }catch(e){setMsg(String(e))}finally{setBusy(false)}
+ }
+ const profile=catalog[(report?.id??kind)-1]!
+ return <section aria-label="정규권 제작" className="grid min-w-0 gap-3 rounded-xl border border-[var(--bd)] p-4">
+  <h3 className="font-bold text-lg">정규권 제작 · 44개 유형</h3>
+  <p>한 권의 목차와 학습지·지도안·평가지를 함께 제작합니다. 모든 내장 원고는 자체 개발용이며 동일 원고 재생성 시 문항이 반복됩니다.</p>
+  <div className="flex flex-wrap gap-2">
+   <select className={button+' max-w-full'} aria-label="정규권 유형" value={kind} disabled={busy} onChange={e=>{setKind(Number(e.target.value));setId('');setBook(undefined);setReport(undefined);setMsg('')}}>
+    {catalog.map(p=><option value={p.id} key={p.id}>{p.id} · {p.age} {p.name}</option>)}
+   </select>
+   <button className={button} type="button" disabled={busy} onClick={()=>run('create')}>한 권 제작</button>
+   <button className={button} type="button" disabled={busy} onClick={()=>run('inventory')}>44종 구조 검사</button>
+  </div>
+  {!!rows.length&&<details><summary>유형별 단원·문항 수</summary>{rows.map(r=><p key={r.id}>{r.id} {r.name} · {r.count}단원 · {r.activities}문항 · {r.blockers.join(' / ')||'구조 확인'}</p>)}</details>}
+  <div className="flex flex-wrap gap-2">
+   <input aria-label="정규권 판본 ID" className={button+' min-w-0 grow'} disabled={busy} placeholder="정규권 판본 ID" value={id} onChange={e=>{setId(e.target.value.trim());setBook(undefined);setReport(undefined);setMsg('')}}/>
+   {(['draft','accept','preview'] as const).map((a,i)=><button type="button" className={button} disabled={busy||!id} key={a} onClick={()=>run(a)}>{['수정용 원고 받기','정규권 검수 반영','정규권 열기'][i]}</button>)}
+  </div>
+  {/^[a-f0-9-]{36}$/.test(id)&&<code className="break-all">python scripts/textbook/full-review.py {id} --authorized-originals</code>}
+  <details><summary>교정한 자체 원고로 새 판본 제작</summary>
+   <p>선택한 유형의 자체 원고만 허용합니다. source에 관리번호와 버전을 쓰고 개인정보·제3자 원문이 없음을 확인한 뒤 original을 true, transfer를 claude-review-only로 지정하세요.</p>
+   <input aria-label="정규권 원고" type="file" accept=".json" disabled={busy} onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{
+    if(file.size>550000)throw Error()
+    const {units,source,original,transfer}=JSON.parse(await file.text())
+    if(!Array.isArray(units))throw Error()
+    await run('create',{units,source,original,transfer})
+   }catch{setMsg('원고 형식 또는 용량을 확인하세요.')}}}/>
+  </details>
+  <p role="status" className="whitespace-pre-wrap">{msg}</p>
+  {report&&<><p>{report.name} · {report.count}단원 / 편집 목표 {report.minimum} · {report.activities}문항 · 원문 묶음 {report.sourceFamilies}개</p>
+   <details><summary>편집 기준과 출고 보류 사유</summary>{[...report.requirements,...report.gaps].map((s,i)=><p key={i}>{s}</p>)}</details></>}
+  {book&&<>
+   <div className="flex flex-wrap gap-2">{Object.keys(book.files).map(k=><button type="button" key={k} className={button} onClick={()=>setMode(k)} aria-pressed={mode===k}>{{student:'학습용',teacher:'지도안',a:'평가 A',b:'평가 B'}[k as 'student'|'teacher'|'a'|'b']}</button>)}
+    <button type="button" className={button} onClick={()=>save(profile.id+'-'+mode+'.html',book.files[mode])}>현재 권 저장</button></div>
+   <p>음원 {book.media.local}개 · 대본 대체 {book.media.missing}개</p>
+   <iframe title="정규권 미리보기" sandbox="" className="w-full h-[560px]" srcDoc={book.files[mode]}/>
+   {profile.id!==37&&<><select aria-label="복습 단원" className={button+' max-w-full'} value={index} onChange={e=>setIndex(Number(e.target.value))}>{book.units.map((u,i)=><option key={i} value={i}>{i+1} {u.title}</option>)}</select>
+   <RangePlan key={index} unit={book.units[index]!} digest={book.edition}/></>}
+   <h4 className="font-bold">같은 범위에서 비교하기</h4><p>{profile.measure}</p>
+   {book.checks.map((v,i)=><p key={i}>{v.reason} {v.gap}</p>)}
+   {profile.refs.map(([label,type,,url])=><a key={url} className="underline" target="_blank" rel="noreferrer" href={url}>{label} · {type}</a>)}
+   <StudioStudy key={book.edition} digest={book.edition} verify={()=>request('study')}/>
+  </>}
+ </section>
+}

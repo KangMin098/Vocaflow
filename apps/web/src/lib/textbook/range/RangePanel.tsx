@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { FullPanel } from './FullPanel'
 import { RangePlan } from './RangePlan'
 import { StudioStudy } from '../StudioStudy'
 import { catalog } from './catalog'
@@ -31,6 +32,7 @@ export function RangePanel(){
   }catch(e){setMsg(String(e))}finally{setBusy(false)}
  }
  return <section aria-label="44종 제작실" className="grid min-w-0 gap-3 rounded-xl border border-[var(--bd)] p-4">
+  <FullPanel />
   <h3 className="font-bold text-lg">44종 제작실 · 학습과 평가 분리</h3>
   <p>유아부터 대입까지 자체 모의 단원을 제작합니다. 같은 원고를 다시 만들면 같은 문항이 나옵니다. 별도 관리자가 Claude Code 검수를 반영한 뒤 학습지·지도안·A/B형과 비교 결과를 열 수 있습니다.</p>
   <div className="flex flex-wrap gap-2">

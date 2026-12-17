@@ -1,3 +1,4 @@
+import { full } from './range/full'
 import { range } from './range/range'
 import { readFileSync, existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile, stat } from 'node:fs/promises'
@@ -41,6 +42,7 @@ export class Studio {
   constructor(private root:string){}
   async execute(uid:string,input:unknown){
     if(!uuid(uid)||!object(input)) throw Error('studio_identity')
+    if(typeof input.action==='string'&&input.action.startsWith('studio.full.')) return full(this.root,uid,input)
     if(typeof input.action==='string'&&input.action.startsWith('studio.range.')) return range(this.root,uid,input)
     if(input.action==='studio.catalog') return {profiles,routes:routeMatrix(),scope}
     const actor=fingerprint(uid)

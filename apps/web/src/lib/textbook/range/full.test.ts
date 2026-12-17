@@ -1,0 +1,162 @@
+// Isolated contract fixtures. Never read developer credentials, real reviews or production files.
+import { createHash, createHmac, randomBytes, randomUUID } from 'node:crypto'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+
+import { full, fullUnits, inspectVolume, verdict } from './full'
+import type { Unit } from './types'
+
+const producer = randomUUID()
+const reviewer = randomUUID()
+const sha = (value: string) => createHash('sha256').update(value).digest('hex')
+const source = 'TEST ONLY · simulated private original'
+const scope = { claimAuthorized: false, publication: false, liveSupply: false, mastery: false }
+let root: string
+beforeEach(async () => { root = await mkdtemp(join(tmpdir(), 'everyen-test-only-')) })
+afterEach(async () => { if (root) await rm(root, { recursive: true, force: true }) })
+
+function run(action: string, id: string, user: string = producer) {
+  return full(root, user, { action: 'studio.full.' + action, id })
+}
+function create(units: Unit[]) {
+  return full(root, producer, { action: 'studio.full.create', kind: 19, units,
+    original: true, source, transfer: 'claude-review-only' })
+}
+function syntheticVotes(units: Unit[], hold = false): Parameters<typeof verdict>[1] {
+  const ids = units.flatMap((u,i) => [...u.steps.map((_,j) => String(j + 1)), 'A', 'B'].map(k => (i + 1) + '-' + k))
+  const checks = Object.fromEntries(ids.map((id,i) => [id, hold && !i ? 'hold: fixture blocker' : 'pass']))
+  return [{ ids, votes: [0,1,2].map(i => ({
+    session: randomUUID(), models: ['claude-test-only'], promptHash: sha('synthetic-test-' + i),
+    result: i === 2 ? { checks, match: 'absent', reason: 'simulated', gap: 'no real review' }
+      : Object.fromEntries(ids.map(id => [id, 'simulated response ' + i])),
+  })) }]
+}
+async function fixture(hold = false) {
+  const units = fullUnits(19)
+  const first = units[0]!
+  first.a.text = 'PRIVATE_A_MARKER ' + first.a.text
+  first.b.text = 'PRIVATE_B_MARKER ' + first.b.text
+  first.a.why = 'PRIVATE_TEACHER_MARKER ' + first.a.why
+  first.steps[0]!.text += ' <script>unsafeExample()</script>'
+  const created = await create(units)
+  if (!('id' in created) || !created.id) throw Error('fixture creation failed')
+  const id = created.id
+  const folder = join(root, id)
+  const volume = join(folder, 'volume.json')
+  const proof = join(folder, 'volume-proof.json')
+  const operator = join(folder, 'volume-operator.json')
+  const original = await readFile(volume, 'utf8')
+  const key = randomBytes(32)
+  await writeFile(join(root, '.review-key'), key, { flag: 'wx' })
+  const payload = JSON.stringify({ request: sha(original), blocks: syntheticVotes(units, hold) })
+  const signature = createHmac('sha256', key).update(payload).digest('hex')
+  await writeFile(proof, JSON.stringify({ payload, signature }), { flag: 'wx' })
+  return { id, operator, volume, original, proof, payload, signature }
+}
+
+describe('private full-volume contracts · simulated only', () => {
+  it('inventories all 44 profiles in order and reports structural gaps without authorizing delivery', async () => {
+    const result = await full(root, producer, { action: 'studio.full.inventory' })
+    if (!('rows' in result) || !result.rows) throw Error('inventory unavailable')
+    expect(result.scope).toMatchObject(scope)
+    expect(result.rows.map(row => row.id)).toEqual(Array.from({ length: 44 }, (_, i) => i + 1))
+    for (const row of result.rows) {
+      expect(row.count).toBeGreaterThanOrEqual(row.minimum)
+      expect(row.activities).toBeGreaterThanOrEqual(row.count * 4)
+      expect(row.sourceFamilies).toBe(row.count)
+      expect(row.blockers, 'profile ' + row.id).toEqual([])
+      expect(row.scope).toMatchObject(scope)
+    }
+  }, 60000)
+
+  it('rejects missing fields, insufficient units, reuse after normalization and unapproved import', async () => {
+    expect(() => fullUnits(45)).toThrow('studio_kinds')
+    const units = fullUnits(19)
+    await expect(full(root, producer, { action: 'studio.full.create', kind: 19, units })).rejects.toThrow('studio_originals')
+    await expect(create(units.slice(0,1))).resolves.toMatchObject({ status: 'blocked' })
+    const repeated = structuredClone(units)
+    repeated[1]!.steps = structuredClone(repeated[0]!.steps)
+    repeated[1]!.a.text = '  ' + repeated[0]!.b.text.toUpperCase() + '!?'
+    repeated[1]!.headwords = []
+    const { blockers } = inspectVolume(19, repeated, source)
+    expect(blockers).toEqual(expect.arrayContaining(['2단원 원문군 중복','2단원 본문 중복 또는 누락','2단원 새 표제어 근거 부족']))
+    await expect(create(repeated)).resolves.toMatchObject({ status: 'blocked' })
+    units[0]!.a.why = ' '
+    await expect(create(units)).rejects.toThrow('studio_fields')
+    const listening = fullUnits(23)
+    delete listening[0]!.b.audio
+    expect(inspectVolume(23, listening, source).blockers).toContain('1단원 듣기 누락')
+  })
+
+  it('requires complete ballots for unique sessions and disallows repeated task IDs', () => {
+    const units = fullUnits(19)
+    const block = syntheticVotes(units)[0]!
+    const duplicate = structuredClone(block)
+    duplicate.ids[1] = duplicate.ids[0]!
+    expect(() => verdict(units, [duplicate])).toThrow()
+    const incomplete = structuredClone(block)
+    delete incomplete.votes[0]!.result['1-A']
+    expect(() => verdict(units, [incomplete])).toThrow()
+    block.votes[2]!.session = block.votes[0]!.session
+    expect(() => verdict(units, [block])).toThrow()
+  })
+
+  it('separates roles, requires acceptance and keeps A, B and teacher rationale apart', async () => {
+    const { id } = await fixture()
+    await expect(run('draft', id)).resolves.toMatchObject({ status: 'draft', original: false })
+    await expect(run('draft', id, reviewer)).rejects.toThrow('studio_self')
+    await expect(run('accept', id)).rejects.toThrow('studio_self')
+    await expect(run('study', id)).rejects.toThrow()
+    await expect(run('accept', id, reviewer)).resolves.toMatchObject({ status: 'pass', scope })
+    const preview = await run('preview', id)
+    if (!('files' in preview) || !preview.files) throw Error('missing export')
+    const { student, teacher, a, b } = preview.files
+    expect(student).not.toContain('PRIVATE_')
+    expect(student).not.toContain('<script>unsafeExample()')
+    expect(teacher).toContain('PRIVATE_TEACHER_MARKER')
+    expect(a).toContain('PRIVATE_A_MARKER')
+    expect(b).toContain('PRIVATE_B_MARKER')
+    expect(a).not.toMatch(/PRIVATE_(B|TEACHER)_MARKER/)
+    expect(b).not.toMatch(/PRIVATE_(A|TEACHER)_MARKER/)
+    await expect(run('study', id)).resolves.toMatchObject({ digest: preview.edition, status: 'pass', scope })
+  })
+
+  it('blocks study and preview for a held item even after reviewer submission', async () => {
+    const { id, operator } = await fixture(true)
+    await expect(run('accept', id, reviewer)).resolves.toMatchObject({ status: 'hold' })
+    await expect(readFile(operator)).rejects.toMatchObject({ code: 'ENOENT' })
+    for (const action of ['preview','study']) await expect(run(action, id)).rejects.toThrow('studio_not_passed')
+  })
+
+  it('blocks a changed manuscript, same JSON with changed bytes and forged signature', async () => {
+    const { id, volume, original, payload, proof, signature } = await fixture()
+    const body = JSON.parse(original)
+    body.units[0].a.answer = 'altered'
+    await writeFile(volume, JSON.stringify(body))
+    await expect(run('accept', id, reviewer)).rejects.toThrow('studio_stale')
+    await writeFile(volume, original + ' ')
+    await expect(run('accept', id, reviewer)).rejects.toThrow('studio_receipt')
+    await writeFile(volume, original)
+    await writeFile(proof, JSON.stringify({ payload: payload + ' ', signature }))
+    await expect(run('study', id)).rejects.toThrow('studio_receipt')
+  })
+
+  it('denies study after acceptance is rebound to the producer or the wrong proof', async () => {
+    const { id, operator, original } = await fixture()
+    await run('accept', id, reviewer)
+    const approved = JSON.parse(await readFile(operator, 'utf8'))
+    for (const patch of [{ actor: JSON.parse(original).producer }, { proof: sha('different') }]) {
+      await writeFile(operator, JSON.stringify({ ...approved, ...patch }))
+      await expect(run('study', id)).rejects.toThrow('studio_receipt')
+    }
+  })
+})
+
+it('blocks complete practice passages copied into the model',()=>{
+  const units = fullUnits(19)
+  units[0]!.steps[0]!.text = 'A complete practice sentence belongs in a separate exercise.'
+  units[0]!.teach = '설명 ' + units[0]!.steps[0]!.text.toUpperCase()
+  expect(inspectVolume(19, units, source).blockers).toContain('1단원 시범에 연습·평가 본문 노출')
+})
