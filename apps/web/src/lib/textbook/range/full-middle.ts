@@ -64,9 +64,9 @@ function grammar():Unit[]{
  ['수식어 너머의 일치','주절 be동사는 가장 가까운 명사 대신 주어의 핵심 명사와 수를 맞춘다.','The key to the doors (is / are) here.','is','The top of the hills are white.','The top of the hills is white.','The boxes on the shelf is heavy.','The boxes on the shelf are heavy.','The owner of the stores are away.','The owner of the stores is away.'],
  ]
  return rows.map(([title,rule,x,y,c,d,a,k,b,l],i)=>{
- const fix=(text:string,answer:string)=>q(text,'뜻과 시제는 유지하고 잘못된 표현 한 곳만 고쳐 영어 문장 전체를 다시 쓰세요.',answer,rule+' 수정하지 않아도 되는 어휘는 보존한다. 축약과 비축약은 모두 인정한다.')
+ const fix=(text:string,answer:string)=>q(text,i===3?'시간 표현이 가리키는 과거 시점에 맞게 동사 한 곳만 고쳐 영어 문장 전체를 다시 쓰세요.':'뜻과 시제는 유지하고 잘못된 표현 한 곳만 고쳐 영어 문장 전체를 다시 쓰세요.',answer,rule+' 수정하지 않아도 되는 어휘는 보존한다. 축약과 비축약은 모두 인정한다.')
  return unit(21,at(i)+' · '+title,'오류의 원인을 말하고 문장으로 고친다.',rule+' 시범 예문 · '+examples[i],
- q(x!,'두 형태 중 하나를 고르고 근거를 말하세요.',y!,rule!),q(c!,'원래 주어와 그 수, 시제 및 뜻을 유지하세요. 잘못된 표현 한 곳만 고쳐 영어 문장 전체를 쓰고 수정 이유를 한국어로 설명하세요.',d+' / '+rule,'원래 문장의 뜻을 유지하고 다음 규칙에 맞춰 수정해야 한다. '+rule),
+ q(x!,'두 형태 중 하나를 고르고 근거를 말하세요.',y!,rule!),q(c!,i===3?'Last week가 가리키는 과거 시점에 맞게 동사 한 곳만 고쳐 영어 문장 전체를 쓰고 수정 이유를 한국어로 설명하세요.':'원래 주어와 그 수, 시제 및 뜻을 유지하세요. 잘못된 표현 한 곳만 고쳐 영어 문장 전체를 쓰고 수정 이유를 한국어로 설명하세요.',d+' / '+rule,'원래 문장의 뜻을 유지하고 다음 규칙에 맞춰 수정해야 한다. '+rule),
  fix(a!,k!),fix(b!,l!),'같은 규칙으로 자신의 하루에 관한 문장을 써 본다. 형태와 내용 전달을 나눠 확인한다. '+review(i))
  })
 }
@@ -80,7 +80,7 @@ function academic():Unit[]{
  ['reduce','reduction','줄이다','감소','Trees reduce noise.','The reduction was significant.','A sharp ___ in waste followed.','Better seals can ___ heat loss.','reduce의 끝부분이 reduction에서 -ction으로 바뀐다.'],
  ['adapt','adaptation','적응하다','적응','Species adapt to new climates.','This adaptation takes time.','Successful ___ to the cold took months.','Some plants can ___ to dry soil.','-ation은 적응이라는 과정이나 결과를 가리킨다.'],
  ['detect','detectable','감지하다','감지 가능한','Sensors detect motion.','The sound is detectable.','The gas was barely ___ at this level.','These cameras can ___ tiny changes.','-able은 감지될 수 있는 성질을 말한다.'],
- ['compare','comparable','비교하다','비교할 만한','We compare two surveys.','Their samples are comparable.','The two groups are ___ in size.','We need to ___ the two reports.','-able은 여기서 나란히 비교할 수 있음을 나타낸다.'],
+ ['compare','comparable','비교하다','비슷한(비교할 만한)','We compare two surveys.','Their samples are comparable.','The two groups are ___ in size.','We need to ___ the two reports.','-able은 여기서 나란히 비교할 수 있음을 나타낸다.'],
  ['rely','reliable','의존하다','신뢰할 만한','We rely on this sensor.','The source is reliable.','These figures seem ___ after repeated checks.','You cannot ___ on one interview.','rely의 y가 i로 바뀌고 -able이 붙는다.'],
  ['justify','justification','정당화하다','정당화 근거','These data justify the decision.','The justification was weak.','The proposal lacks a clear ___ for the expense.','The benefits must ___ the cost.','-ify와 -ification의 교체로 행위에서 근거를 나타내는 명사가 된다.'],
  ['reverse','reversible','되돌리다','되돌릴 수 있는','Cooling can reverse the change.','The process is reversible.','The damage is ___ if treated early.','A temporary measure might ___ the trend.','-ible은 가능한 성질을 나타낸다.'],
@@ -90,7 +90,9 @@ function academic():Unit[]{
  const derived=adj?'형용사':'명사'
  const task=(s:string,w:string,sense:string,reason:string)=>q(s,'이 단원의 어족에서 한 단어를 골라 빈칸을 채우고 품사와 뜻을 쓰세요.',w+' · '+sense,reason+' '+rule)
  const A=task(a!,d!,derived+' · '+n,adj?'상태를 설명하는 보어 자리다.':'명사구의 핵심 자리다.')
- const B=task(b!,v!,'동사 · '+m,'조동사 또는 부정사 to 다음에 나오는 원형 자리다.')
+ const syntax=b!.includes('help us ___')?'help 뒤의 목적어 us에 이어 동사원형을 넣는다. help us to predict도 가능하지만 이 문항은 제시한 낱말 하나만 고른다.':
+  b!.includes('to ___')?'부정사 to 뒤에 동사원형이 온다.':'조동사 뒤에 동사원형을 쓴다. 부정문에서는 not 뒤에 놓인다.'
+ const B=task(b!,v!,'동사 · '+m,syntax)
  return unit(31,at(i)+' · '+v+' 어족','문장 구조와 학술적 의미를 함께 추론한다.',v+'는 ‘'+m+'’, '+d+'는 ‘'+n+'’이다. '+rule,
  q(x!,'이 문장의 핵심 동사와 뜻을 적으세요.',v+' · '+m,'주어가 하는 행동 또는 관계를 나타낸다. '+x),
  q(y!,'앞의 동사와 같은 어족인 단어를 찾아 품사를 쓰세요.',d+' · '+derived,rule!),
@@ -322,6 +324,18 @@ function passive():Unit[]{
  })
 }
 function parsing():Unit[]{
+ const models=[
+  ['The clock / that shows two time zones / is on the wall.','The clock is on the wall.','두 시간대를 보여 주는 시계가 벽에 있다.'],
+  ['The coach / that trains our team / is in the gym.','The coach is in the gym.','우리 팀을 지도하는 코치가 체육관에 있다.'],
+  ['The birds / that eat these berries / are in the garden.','The birds are in the garden.','이 열매를 먹는 새들이 정원에 있다.'],
+  ['The singer / that won the contest / is on stage.','The singer is on stage.','대회에서 우승한 가수가 무대에 있다.'],
+  ['The cakes / that were baked this morning / are on display.','The cakes are on display.','오늘 아침에 구운 케이크들이 진열되어 있다.'],
+  ['The guitar / that I play every day / is in the car.','The guitar is in the car.','내가 매일 연주하는 기타가 차 안에 있다.'],
+  ['The apples / that we picked / are in the fridge.','The apples are in the fridge.','우리가 딴 사과들이 냉장고에 있다.'],
+  ['The jar / that holds the coins / is on the shelf.','The jar is on the shelf.','동전이 든 병이 선반 위에 있다.'],
+  ['The actors / that play the twins / are backstage.','The actors are backstage.','쌍둥이를 연기하는 배우들이 무대 뒤에 있다.'],
+  ['The printer / that makes the posters / is in the office.','The printer is in the office.','포스터를 찍는 프린터가 사무실에 있다.'],
+ ]
  const rows=[
  ['key','opens the gate','문을 여는 열쇠','key to the lockers','열쇠','map','shows the islands','섬들을 보여 주는 지도','sign','marks the exits','출구를 표시하는 표지판'],
  ['nurse','works at night','밤에 일하는 간호사','nurse with two bags','간호사','chef','prepares school meals','급식을 만드는 요리사','artist','paints animals','동물을 그리는 화가'],
@@ -338,13 +352,14 @@ function parsing():Unit[]{
   const be=n!.endsWith('s')?'are':'is',end=['here','outside','nearby','inside','upstairs','downstairs','here','nearby','outside','inside'][i]!
   const place=['여기에','밖에','근처에','안에','위층에','아래층에','여기에','근처에','밖에','안에'][i]!
   const line=(name:string,mod:string)=>'The '+name+' that '+mod+' (is / are) '+end+'.'
+  const [example,main,translation]=models[i]!
   const test=(name:string,mod:string,meaning:string)=>q(line(name,mod),'동사를 고른 뒤 수식절 경계에 /를 넣고 자연스럽게 번역하세요.',
-    'The '+name+' / that '+mod+' / '+be+' '+end+'. / '+meaning+' · '+place+' 있다.',
-    '주어의 핵심은 '+name+'다. that '+mod+'를 잠시 빼면 '+be+'가 남는다. 같은 수식 관계를 살린 다른 자연스러운 번역과 추가 끊기도 인정한다.')
+    'The '+name+' / that '+mod+' / '+be+' '+end+'. / '+meaning+((meaning.charCodeAt(meaning.length-1)-0xac00)%28?'이':'가')+' '+place+' 있다.',
+    '주어의 핵심 명사('+name+')에 맞춰 주절 동사('+be+')를 고른다. 관계절(that '+mod+')은 그 명사를 꾸민다. 같은 수식 관계를 살린 다른 자연스러운 번역과 추가 끊기도 인정한다.')
   return unit(28,at(i)+' · '+ko+'의 수식 범위','주절의 핵심 명사를 찾고 관계절과 주절을 순서대로 해석한다.',
-   'The '+n+' / that '+m+' / '+be+' '+end+'. 앞에서부터 '+ko+' → '+k+' → '+place+' 있다로 읽는다.',
+   '시범 “'+example+'” 두 빗금 사이의 관계절을 잠시 가리면 주절이 보인다. “'+main+'” 관계절을 다시 넣어 앞의 명사를 꾸미도록 읽는다. '+translation,
    q('The '+noun+' (is / are) '+end+'.','주어의 핵심과 적절한 동사를 고르세요.',n+' · '+be,'전치사구가 주어의 수를 결정하지 않는다.'),
-   q(line(n!,m!),'관계절을 빼고 주절만 쓰세요.','The '+n+' '+be+' '+end+'.','수식절을 빼도 주절 구조는 남지만 어느 '+ko+'인지 알려 주는 정보는 줄어든다.'),
+   q(line(n!,m!),'관계절을 빼고 주절만 쓰세요.','The '+n+' '+be+' '+end+'.','관계절까지 포함한 주어의 뜻은 “'+k+'”이다. 관계절을 빼면 어떤 대상을 가리키는지 좁혀 주는 정보가 사라진다.'),
    test(a!,b!,c!),test(d!,e!,f!),'관계절을 가렸다가 다시 붙인다. 주절의 위치 정보와 관계절 속 사건이 뒤섞이지 않았는지 확인한다. '+review(i))
  })
 }
@@ -483,10 +498,10 @@ function press():Unit[]{
 function extended():Unit[]{
  const features=[
  ['a fee was removed','lower prices'],
- ['a second location opened','greater access'],
+ ['The app began sending daily reminders','the new reminders'],
  ['a local school joined the project','school involvement'],
  ['a free trial was offered','a free trial'],
- ['the service added evening hours','longer opening hours'],
+ ['The festival organizers added evening performances','the evening performances'],
  ['a new website went live','the new website'],
  ['a second language was added','language support'],
  ['a weekend event was held','the weekend event'],
@@ -498,7 +513,8 @@ function extended():Unit[]{
   const [name,count,people]=media[24+j]!
   const n=20+2*j,month=j%2===0?'January':'March',next=j%2===0?'February':'April'
   const up=(j%4===0||j%4===3),f=n*6,s=up?n*8:n*4,uf=n*2,us=up?n*2:n
-  const intro='A new report on a '+name+' described a change between '+month+' and '+next+'. The total number of '+count+' went from '+f+' to '+s+'. A manager argued that the number of '+people+' must have '+(up?'increased':'decreased')+' as well. A colleague decided to test this claim before anyone used it to make a decision.'
+  const article=/^[aeiou]/i.test(name!)?'an':'a'
+  const intro='A new report on '+article+' '+name+' described a change between '+month+' and '+next+'. The total number of '+count+' went from '+f+' to '+s+'. A manager argued that the number of '+people+' must have '+(up?'increased':'decreased')+' as well. A colleague decided to test this claim before anyone used it to make a decision.'
   const seq=[
    'First, the colleague checked how the records were created. Each of the '+people+' had exactly one private code, and the code remained the same throughout the study.',
    'After counting those codes separately for each month, the colleague found '+uf+' distinct '+people+' in '+month+' and '+us+' in '+next+'. These figures made it possible to calculate two averages.',
@@ -513,13 +529,13 @@ function extended():Unit[]{
   const text=intro+'\n'+perm.map((k,i)=>'PQR'[i]+'. '+seq[k]).join('\n')+'\nConclusion: In this case, ___.\nA. '+(first?correct:wrong)+'  B. '+(first?wrong:correct)+'\n삽입문: '+inserted
   return q(text,'도입 다음의 P·Q·R 순서를 정하세요. 삽입문은 코드 소개 직후이자 개수 집계 전의 문단 경계에 넣으세요. 결론 A/B를 골라 두 평균으로 설명하세요.',
    [0,1,2].map(label).join(' → ')+' / '+label(0)+' 뒤 / '+(first?'A':'B')+' · '+f+'÷'+uf+'=3, '+s+'÷'+us+'=4',
-   '코드 정의 뒤에 반복 가능성을 밝히고 those codes로 집계를 잇는다. 두 평균은 집계 다음이다. 고유 수는 '+uf+'에서 '+us+'로 집계됐다. '+wrong+'라는 결론은 이 수치나 평균과 맞지 않는다.')
+   '코드 정의 뒤에 반복 가능성을 밝히고 those codes로 집계를 잇는다. 두 평균은 집계 다음이다. 서로 다른 코드 수는 첫 달에 '+uf+'개, 다음 달에 '+us+'개였다. 오답 선택지 “'+wrong+'”는 이 수치나 평균과 맞지 않는다.')
  }
  return features.map(([event,factor],i)=>{
    const [name,count,people]=media[4+i]!
    return unit(29,at(i)+' · '+name+' 기록의 함정','장문에서 단락의 의존 관계를 찾고 빈칸 결론을 수치로 검산한다.',
     '먼저 집계 단위를 확인하고 전체 건수를 고유 대상 수로 나눈다. 고유 대상 5개에서 총 20건이면 평균 4건이다. 순서와 삽입을 정한 뒤 마지막 결론을 검산한다.',
-    q('At the '+name+', '+event+'. Later, the number of '+count+' rose. The report credits '+factor+' alone.','시간상 앞선 일이 유일한 원인이라는 주장을 확인할 수 있나요?','확정할 수 없다.','먼저 일어난 '+factor+' 외의 변화가 통제되지 않았다. 사건의 순서가 인과를 보장하지 않는다.'),
+    q((i===1||i===4?'':'At the '+name+', ')+event+'. Later, the number of '+count+' rose. The report credits '+factor+' alone.','시간상 앞선 일이 유일한 원인이라는 주장을 확인할 수 있나요?','확정할 수 없다.','먼저 일어난 변화('+factor+') 외에 다른 요인이 통제되지 않았다. 사건의 순서가 인과를 보장하지 않는다.'),
     q('The '+name+' recorded '+(i+2)*30+' '+count+' from '+(i+2)*10+' distinct '+people+'.','대상 하나당 평균과 모두 같은 횟수였는지 판단하세요.','평균 3건 · 개별 횟수는 미확인',(i+2)*30+'÷'+(i+2)*10+'=3이다. 평균만으로 개인별 분포는 복원되지 않는다.'),
     task(2*i),task(2*i+1),'두 지문은 순서를 바꿔 다른 회차에 사용한다. 순서·삽입·결론을 나눠 기록하고 풀이 시간을 따로 잰다. '+review(i))
  })

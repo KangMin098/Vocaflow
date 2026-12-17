@@ -30,9 +30,9 @@ The campsite charges per tent. The guide fee is charged per person.|안내비를
 You may bring two bags at most. Each must weigh less than five kilos.|정확히 5kg인 가방 한 개는 허용되는가?|허용되지 않는다|less than은 경계값을 제외한다.|A five-kilo bag is acceptable.
 Each group must include at least three students and no more than six.|학생 세 명인 조는 허용되는가?|허용된다|at least는 하한값을 포함한다.|Three students are too few.
 Choose exactly two workshops. You may attend up to three talks as well.|워크숍을 한 개만 신청해도 되는가?|안 된다|exactly two는 반드시 두 개라는 뜻이다.|One workshop is enough.
-A free delivery requires an order over thirty dollars. Orders of thirty dollars pay the standard fee.|30달러 주문의 배송료는?|일반 배송료|over는 초과이므로 30달러는 대상 밖이다.|An order of thirty dollars ships free.
+Free delivery is available only on orders over thirty dollars. All other orders incur the standard shipping fee.|30달러 주문의 배송료는?|일반 배송료|over는 초과이므로 30달러는 대상 밖이다.|An order of thirty dollars ships free.
 The field trip will go ahead unless the river rises above the red mark.|강물이 표시선보다 낮게 유지되면 답사는 진행되는가?|진행된다|unless 뒤 취소 조건이 성립하지 않는다.|The trip is cancelled while the river stays below the mark.
-If the lift breaks down, call reception before using the service stairs.|승강기 고장 시 비상용 계단 이용 전에 할 일은?|안내 데스크에 전화하기|before가 연락을 앞 순서에 둔다.|Use the stairs first and call later.
+If the lift breaks down, call reception before using the service stairs.|승강기 고장 시 업무용 계단 이용 전에 할 일은?|안내 데스크에 전화하기|before가 연락을 앞 순서에 둔다.|Use the stairs first and call later.
 Students who miss the rehearsal may perform only if the director gives written consent.|연습을 빠진 학생이 출연하려면 누구의 서면 동의가 필요한가?|연출자|only if 뒤의 조건은 구두 동의로 대체되지 않는다.|Verbal permission alone is sufficient.
 The tent will be removed after the market closes, provided the wind has died down.|시장이 닫힌 뒤 천막 철거를 위해 확인할 기상 조건은?|바람이 잦아들었는지|provided가 추가 조건을 붙인다.|The tent comes down regardless of the wind.
 The school plans to extend library hours, but no change has been approved yet.|연장 계획이 이미 승인되었는가?|아니다|plans와 실제 승인을 구분한다.|Longer hours have already been approved.
@@ -59,14 +59,32 @@ function assemble(id:number,k:number,title:string,goal:string,teachText:string,t
 function info(id:number,k:number):Unit{
  const tasks=notices.slice(k*4,k*4+4).map(([s,p,a,w,bad],j)=>{
    const label=String.fromCharCode(65+j)
-   if(id===33)return q(s!,p!+' '+(j===0?'시간 제한 없이 근거를 찾으세요.':(25-k)+'초 안의 첫 답을 남긴 뒤 제한 없이 다시 풀고 단서를 인용하세요.'),a!,w!+' 처음과 두 번째 답을 따로 기록한다. 첫 시도에 정답과 근거를 모두 잡았는지 확인한다.')
-   if(id===38)return q('Own '+(k+1)+label+' v1 · '+s+'\nDraft v2 · '+bad,'변형문이 원문과 어긋나는 부분을 설명하고 다음 질문에 맞춰 원문 정보를 복원하세요. '+p,a!,w!+' 초안과 원문을 구분한 뒤 원문 근거를 인용해야 한다.')
+   if(id===33){
+    if(j===0)return q(s!,p!+' 시간 제한 없이 한 번만 풀고 답과 근거 표현을 적으세요.',a!,w!+' 기준 문항은 한 번만 채점한다. 답과 그 근거를 각각 확인하고 풀이 시간은 평가하지 않는다.')
+    const shipping=k===5&&j===3
+    return q(s!,
+     p!+' '+(25-k)+'초 안에 첫 답과 근거 표현을 적으세요. 이후 시간 제한 없이 다시 풀고 답과 근거를 별도로 적으세요.',
+     a!,(shipping?'over thirty dollars는 30달러를 초과해야 한다는 뜻이다. 정확히 30달러는 all other orders에 해당하므로 일반 배송료를 낸다.':w!)+' 두 시도의 답과 근거를 각각 확인한다. 첫 답을 덮어쓰지 않는다.')
+   }
+   if(id===38){
+    return q('Own '+(k+1)+label+' v1 · '+s+'\nDraft v2 · '+bad,'변형문이 원문과 어긋나는 부분을 설명하고 다음 질문에 맞춰 원문 정보를 복원하세요. '+p,a!,w!+' 초안과 원문을 구분한 뒤 원문 근거를 인용해야 한다.')
+   }
    if(id===40)return q('Reading '+label+'\n'+s,p!+' 처음 읽고 답한 뒤 근거를 원문에서 찾으세요.',a!,w!+' 첫 답과 인용에 각각 1점. 단서 제공 후의 정답은 독립 결과에서 제외한다.')
    if(id===42)return q('Class note '+label+'\n'+s+'\nStudent claim · '+bad,p!+' 기초반은 근거를 표시하고 심화반은 학생의 해석을 영어 원문으로 반박하세요.',a!,w!+' 반박 예시 “'+s+'” 정확한 답과 반박 근거를 각각 확인한다.')
+   if(id===44&&k===3&&j===3)return q(
+    'Campus mail · Our filing cabinets were full. The principal gave us one requirement for the new system: next year’s forms had to fit in the same office without adding a single cabinet. We switched to online forms in March. In June, the accountant reported an unexpected drop in postage costs.\nYour classmate wrote, “'+bad+'”',
+    '양식 변경 당시의 목적과 변경 후 발생한 결과를 구별해 친구의 해석을 정중하게 바로잡으세요. 영어 두 문장 이상으로 쓰고 근거를 포함하세요.',
+    'Thanks for checking. The school wanted to save storage space because the cabinets were full and no more could be added. Lower postage costs were an unexpected benefit reported in June.',
+    '가득 찬 서류장과 추가 설치 제한에서 보관 공간 절약이라는 목적을 추론한다. 우편료 감소는 변경 뒤 확인된 예상 밖의 결과다. 목적과 결과의 구별, 원문 근거, 정중한 표현에 각각 1점을 준다.')
+   if(id===44&&k===5&&j===3)return q(
+    'Campus mail · The campus shop charges a standard delivery fee of $4. We waive this fee only for orders over $30.\nYour classmate wrote, “'+bad+'”',
+    '주문 금액이 정확히 30달러일 때 배송료가 얼마인지 친구에게 알려 주세요. 면제 기준을 근거로 친구의 해석을 바로잡는 정중한 영어 회신을 두 문장 이상 쓰세요.',
+    'Thanks for asking. The shop waives the fee only for orders over $30. Exactly $30 does not exceed that amount, so the $4 delivery fee still applies.',
+    'over는 초과를 뜻하므로 경계값인 30달러는 면제 대상이 아니다. 배송료 4달러, 초과 조건을 정확히 적용한 근거, 정중한 표현에 각각 1점을 준다.')
    return q('Campus mail · '+s+'\nYour classmate wrote, “'+bad+'”',p!+' 잘못된 해석을 바로잡는 정중한 영어 회신을 두 문장 이상 쓰세요.','Thanks for checking. '+s,w!+' 상대의 질문을 존중하고 핵심 사실을 바로잡은 영어 회신을 인정한다.')
  })
  const topic=cues[k]!,tip=teach[k]!
- if(id===33)return assemble(id,k,'Apex · '+topic,topic+' 단서를 제한 시간 내에 구별한다.','자체 모의 연습. '+tip+' 제한 종료 시 무응답도 그대로 두고 다른 색으로 재시도한다.',tasks,'두 번째에만 맞힌 경우 '+topic+' 단서를 찾는 순서부터 연습한다. 두 번 모두 틀리면 어휘와 해석을 먼저 확인한다.')
+ if(id===33)return assemble(id,k,'Apex · '+topic,topic+' 단서를 먼저 시간 제한 없이 찾고 이후 제한 시간 안에도 구별한다.','자체 모의 연습. '+tip+' 첫 문항은 시간 제한 없이 한 번만 푼다. 나머지 세 문항은 각각 '+(25-k)+'초가 지나면 무응답도 그대로 남기고 시간 제한 없이 다른 색으로 다시 푼다.',tasks,'첫 문항에서는 근거를 정확히 찾았는지 확인한다. 나머지 문항에서 두 번째에만 맞혔다면 '+topic+' 단서를 찾는 순서부터 연습한다. 두 번 모두 틀리면 어휘와 해석을 먼저 확인한다.')
  if(id===38)return assemble(id,k,'두 판본의 '+topic,'원문의 '+topic+' 정보를 훼손한 변형을 찾는다.','기출 분석법 자체 모의. 실제 기출이나 연계 교재가 아니다. 외부 판본과 허가는 미확인이라 사용을 보류한다. '+tip,tasks,'자체 원전 코드와 v1을 보존한다. 다음 글에서 '+topic+' 정보만 바꾼 변형을 만들고 짝에게 반증을 요청한다.')
  if(id===40)return assemble(id,k,'첫 판단 기록 · '+topic,topic+' 판단과 근거 추적을 분리한다.','배치 참고용 자체 과제. A를 먼저 별지로 실시한다. 이후 진단과 형성 연습에서 다음 원리를 익힌다. '+tip+' B는 새 자료로 성취를 다시 확인한다.',tasks,'A와 B의 도움 여부 및 근거 점수를 대조한다. '+topic+' 하나의 성적으로 등급을 확정하지 않는다.')
  if(id===42)return assemble(id,k,'두 분반 수업 · '+topic,topic+' 판단이 엇갈린 위치를 서로 설명한다.','도입 2분, 짝 연습 5분, 확인 3분. 교사 “What is the key detail?” 학생은 해당 구절을 인용한다. '+tip,tasks,'A와 B를 서로 다른 짝에 배부하고 '+topic+' 오독과 영어 표현 문제를 분리한다. 두 시험의 난도 동등성은 미검증이다.')
@@ -105,7 +123,7 @@ The bank will ___ us money to buy a van.|lend|borrow|돈을 제공하는 은행
 We need to ___ a ladder from our neighbor.|borrow|lend|from 뒤가 빌려주는 이웃
 I am here by the door. Come here and ___ your ticket with you.|bring|take|화자에게 다가오는 이동
 Please ___ these boxes away from me to the garage.|take|bring|화자에게서 멀어지는 이동
-Stay at the beach. I will ___ your towel to you when I come over.|bring|take|도착지에 있는 청자에게 가는 움직임
+I am waiting here at the beach. Can you ___ my towel when you come here?|bring|take|come here가 보여 주는 화자 쪽으로의 이동
 I am staying here. Please ___ the rubbish away from here to the bin outside.|take|bring|화자가 남은 곳에서 밖으로 이동
 I ___ the key on the shelf yesterday.|put|putting|과거 서술의 본동사
 The boy is ___ his coat on a hook right now.|putting|put|is와 결합하는 진행형
@@ -248,10 +266,18 @@ function interview(k:number){
   ['Every class has equal access to the tablets.', 'Having enough tablets does not guarantee equal access because most are stored in a building that closes early.'],
  ][k]!
  const tasks=argumentsBank.slice(k*4,k*4+4).map(([s,m,c,key,w],j)=>{
-  if(k===1&&j===3)return q('Source A · '+s+'\nSource B · '+m,
-   '수입이 늘었으니 관객 수도 늘었다는 주장에 반박하세요. A의 관찰, B에 근거한 다른 설명, 관객 수에 대한 결론을 영어로 각각 한 문장씩 쓰세요.',
-   'The box office earned more money even though it sold fewer tickets. Since ticket prices varied across performances, a larger share of sales may have come from expensive shows. Higher revenue alone does not prove that more people attended.',
-   '판매량 감소와 수입 증가를 함께 제시하면 1점, 공연별 가격 차이로 수입이 늘 수 있음을 설명하면 1점, 수입 증가만으로 관객 증가를 단정할 수 없다고 결론 내리면 1점이다. 비싼 표의 판매 비중이 실제로 늘었다고 단정하지 않는다.')
+  if(k===0&&j===3)return q('Source A · An editor interviewed all the prize winners in a writing contest. Each said the entry form was easy to complete.\nSource B · The editor did not interview any of the 80 entrants who won no prize.',
+   '참가자 모두가 신청서 작성을 쉽게 느꼈다는 주장에 답하세요. 수상자의 응답, 조사에서 빠진 집단, 전체 참가자에 대해 내릴 수 있는 결론을 영어로 각각 한 문장씩 쓰세요.',
+   'All the prize winners said the entry form was easy to complete. The editor did not interview the 80 entrants who won no prize. The interviews therefore cannot establish that every entrant found the form easy to complete.',
+   '수상자 전원이 신청서 작성을 쉽게 느꼈다는 응답, 비수상자가 빠진 표본, 참가자 전원에게 같은 응답을 일반화할 수 없다는 결론에 각각 1점을 준다. 비수상자가 어렵게 느꼈다고 단정하면 결론 점수를 주지 않는다.')
+  if(k===1&&j===3)return q('Source A · A theater collected $1,000 in admission fees on Friday and $1,200 on Saturday.\nSource B · Each audience member paid exactly $10 at the door on Friday or $12 on Saturday. There were no free admissions, and nobody paid more than once per day.',
+   '토요일 입장료 수입이 늘어 관객 수도 증가했다는 주장에 답하세요. 수입 변화, 두 날의 관객 수 계산, 관객 수 변화에 대한 결론을 영어로 각각 한 문장씩 쓰세요.',
+   'Admission revenue rose from $1,000 on Friday to $1,200 on Saturday. Dividing $1,000 by $10 and $1,200 by $12 gives 100 people each day. Attendance stayed the same despite the rise in revenue.',
+   '수입 증가, 금요일 1,000 ÷ 10과 토요일 1,200 ÷ 12의 계산, 두 날 모두 관객이 100명으로 같다는 결론에 각각 1점을 준다. 두 날의 인당 요금이 주어져 있어 관객 수를 확정할 수 있다.')
+  if(k===5&&j===2)return q('Source A · The town installed 20 public drinking fountains in two parks. The town council said both parks now had the same number of fountains.\nSource B · A site map shows 16 fountains in North Park and four in South Park.',
+   '두 공원에 식수대가 똑같이 배치됐다는 주장에 답하세요. 전체 설치 수, 위치별 분포, 두 공원의 설치 수를 비교한 결론을 영어로 각각 한 문장씩 쓰세요.',
+   'The town installed 20 drinking fountains across two parks. The map shows 16 in North Park and four in South Park. North Park has four times as many fountains as South Park, so the distribution is unequal.',
+   '전체 20개, 북쪽 공원 16개와 남쪽 공원 4개의 위치별 분포, 두 공원의 설치 수가 같지 않다는 결론에 각각 1점을 준다. 배수 표현은 필수가 아니다. 이용자 수나 접근성은 자료로 판단할 수 없다.')
   if(k===2&&j===0)return q('Source A · A cafe attracted more customers after it changed its menu.\nSource B · A nearby office reopened that same week, bringing new customers to the cafe.',
    '손님이 늘어난 이유가 메뉴 변경뿐이라는 주장에 어떤 한계가 있는지 B를 근거로 한국어로 설명하세요.',
    '같은 주에 인근 사무실이 다시 문을 열면서 새 손님이 유입됐으므로 메뉴 변경만으로 손님이 늘었다고 단정할 수 없다.',
@@ -362,7 +388,9 @@ function exam(k:number){
  tasks,'듣기 17점과 독해 28점을 분리한다. 재생 중단 문항은 미측정 처리하고 전체 음원의 실제 길이와 방송 간격을 확인하기 전 실전 회차 적용을 보류한다.')
 }
 function mini(k:number){
- const tasks=[info(33,k).steps[0]!,dataTask(k,1),reasoning(k,2,3),reasoning(k,3,3)]
+ const [text,prompt,answer,why]=notices[k*4]!
+ const first=q(text!,prompt!,answer!,why!+' 처음과 두 번째 답을 따로 기록한다. 첫 시도에 정답과 근거를 모두 잡았는지 확인한다.')
+ const tasks=[first,dataTask(k,1),reasoning(k,2,3),reasoning(k,3,3)]
  return assemble(34,k,'Sprint 미니 모의 · '+logic[k],'시간 안에 안내·자료·함축 유형을 나눠 해결한다.',
  '자체 모의 4문항. 1번은 30초 이내 안내문 확인, 2번은 60초 자료 계산, 3·4번은 각각 90초 추론이다. 전체 4분 30초 중 남은 시간을 번호 검산에 쓴다. 3·4번은 확인지 A와 B다.',
  tasks.map((t,i)=>numbered({...t,prompt:i===0?notices[k*4]![1]!:t.prompt},i+1)),

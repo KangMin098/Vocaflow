@@ -19,3 +19,14 @@ describe('upper originals',()=>{
  }
  })
 })
+
+it('keeps shared notices consistent across book variants',()=>{
+ for(const id of [33,38,40,42]){
+  const tasks=fullUpper(id).flatMap(u=>[...u.steps,u.a,u.b])
+  for(const task of tasks){
+   if(task.text.includes('service stairs'))expect(task.prompt).not.toContain('비상용 계단')
+   expect(task.text).not.toContain('A free delivery requires')
+   expect(task.why).not.toContain('A free delivery requires')
+  }
+ }
+})

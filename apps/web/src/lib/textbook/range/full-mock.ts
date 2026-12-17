@@ -9,6 +9,10 @@ const seq=['A → B → C','B → C → A','C → A → B','B → A → C','C �
 export function fullMock(seed:Unit,k:number):Unit{
  if(seed.id!==37||!Number.isInteger(k)||k<0||k>3)throw Error('mock_round')
  const items=seed.steps.slice(0,17).map((a,i)=>({...a,prompt:a.prompt+' ['+weight(i+1)+'점]'}))
+ if(k===3){
+  items[8]!.prompt='9번  공연 중 정전이 일어난 직접 원인을 손상된 물체와 함께 한국어로 적으세요. ['+weight(9)+'점]'
+  items[8]!.why='폭풍이 전선을 손상시키고 그 결과 불이 꺼졌다. 전선 손상이나 케이블이 망가졌다는 뜻이면 인정한다. 폭풍만 쓴 답은 직접 원인인 전선 손상이 빠져 오답이다.'
+ }
  if(k===1){
   items[12]!.prompt='13번  방송에서 언급한 세 무리 중 가장 먼저 오는 무리를 한국어로 적으세요. ['+weight(13)+'점]'
   items[12]!.why='말은 마지막이고 무용수는 악대 뒤를 따른다. 따라서 언급된 세 무리 중 악대가 가장 먼저 온다.'
@@ -68,7 +72,7 @@ export function fullMock(seed:Unit,k:number):Unit{
  '표와 설명에 일치하는 것은?','West의 등록 인원이 다섯 곳 중 가장 많다.',['Central의 등록 수가 East보다 크다.','North의 등록 수가 South보다 많다.','대기자가 등록 통계에 포함되었다.','센터를 바꾼 학생은 두 번 집계했다.'],'West는 '+vals[3]+'명으로 최댓값이다. 등록과 실제 출석은 구분한다.')
  const profession=v('a radio producer','a laboratory technician','a wildlife photographer','a weather reporter')
  ask(`${person} Vale, a fictional pioneer in community science, grew up in a small farming village and moved to ${city} at the age of nineteen. She first worked as ${profession}. While helping at a youth center on weekends, she discovered how difficult it was for young people to borrow equipment for ${project}. At thirty, she used her savings to open a lending room above a bakery. The room was open only on Saturdays during its first year. Later, a donation from a local foundation allowed her to hire an assistant and extend the opening hours. She retired from daily management at fifty but continued to run a free summer course for new volunteers. Her first book was published three years after she retired.`,
- '가상 인물에 대한 내용과 일치하지 않는 것은?','첫 책을 일상 운영에서 은퇴하기 전에 출간했다.',['열아홉 살에 도시로 이사했다.','주말에 청소년 시설에서 봉사했다.','서른 살에 대여 공간을 열었다.','첫해에는 토요일에만 대여 공간을 열었다.'],'첫 책은 은퇴 3년 후 출간됐다.')
+ '가상 인물에 대한 내용과 일치하지 않는 것은?','첫 책을 일상 운영에서 은퇴하기 전에 출간했다.',['열아홉 살에 '+city+'로 이사했다.','주말에 청소년 시설에서 봉사했다.','서른 살에 대여 공간을 열었다.','첫해에는 토요일에만 대여 공간을 열었다.'],'첫 책은 은퇴 3년 후 출간됐다.')
  ask(`Community Workshop · ${city}\nJoin us for ${event} on ${month} ${date}. The doors at ${site} open at nine in the morning. The first session begins thirty minutes later. Participants must be at least fifteen years old. All equipment is supplied, but you must bring your own lunch. To register, send an email with your name and a contact number. Applications by telephone will not be accepted. If you need to cancel, please let us know at least two days before the event so that we can offer your place to someone else.`,
  '참가 안내와 일치하는 것은?','첫 수업은 오전 9시 30분에 시작한다.',['14세도 참가할 수 있다.','참가자가 장비를 준비해야 한다.','점심이 제공된다.','전화로도 신청할 수 있다.'],'오전 9시 개장 후 30분 뒤에 시작한다.')
  ask(`Young Researchers Exhibition · Call for Entries\nOur annual exhibition will be held at ${site2}. We welcome projects on ${project} from teams of two to four students. Each team may submit one entry. A description of no more than two hundred words must accompany the work. Please upload both files by noon on ${month} ${date}. Do not include the name of your school in the description. Selected teams will be notified by email within a week. Although entry is free, travel expenses must be covered by the teams themselves.`,
@@ -117,7 +121,9 @@ export function fullMock(seed:Unit,k:number):Unit{
  function order(start:string,paragraphs:string[],turn:number,why:string){
   const label=seq[turn]!.split(' → ')
   const pieces=['A','B','C'].map(s=>'('+s+') '+paragraphs[label.indexOf(s)])
-  locate([start,...pieces].join('\n'),items.length===42&&k===1?'각 문단의 요일과 사건을 근거로 도입 뒤의 세 부분을 시간 순서대로 배열한 것은?':'도입 문단 뒤에 이어질 세 부분의 순서는?',turn,seq,seq[turn]+' · '+why)
+  const displayed=[start,...pieces].join('\n')
+  locate(displayed,items.length===42&&k===1?'각 문단의 요일과 사건을 근거로 도입 뒤의 세 부분을 시간 순서대로 배열한 것은?':'도입 문단 뒤에 이어질 세 부분의 순서는?',turn,seq,seq[turn]+' · '+why)
+  return displayed
  }
  order(`When classes first visited ${site}, they were handed a single sheet of instructions explaining how to use ${object}. A beginner often spent half the session looking for the right line.`,
  [`To solve this problem, an instructor cut the sheet into a set of small cards. Each card contained just one action and a drawing of the part of the device involved in that action.`,
@@ -153,11 +159,11 @@ export function fullMock(seed:Unit,k:number):Unit{
    `On Wednesday afternoon, ${friend} called each contributor. The last person he reached was an elderly neighbor who had worked on the project from the beginning. During the call the neighbor mentioned a small wooden box of early notes that had never been shown in public. He invited the two students to come and look at it the following morning.`,
    `On Thursday morning, the students visited the neighbor and opened the wooden box. Among the papers was a sketch of ${object}. A handwritten note explained how a simple adjustment had made the device easier to use. The students asked if they could borrow the sketch for the festival. The neighbor agreed on condition that it be protected from direct sunlight.`,
    `On Friday evening, the students placed the sketch inside a covered case and mounted a copy on the wall. When the doors opened the following morning, the elderly neighbor was the first visitor. He smiled at the copy and then bent down to read the label on the case. It thanked all the people whose early experiments had made the project possible.`]
- order(first,
+ const displayedStory=order(first,
   story,(k+1)%5,'수요일 통화에서 초대받고, 목요일에 자료를 빌린 다음 금요일에 전시를 준비한다.'+(k===1?' C의 초대가 A의 방문으로 이어지고, A에서 대여를 허락받은 스케치가 B에서 전시된다.':''))
  const pronoun=v('he reached','He invited','it be protected','He smiled')
  const referent=v(friend,'the elderly neighbor','the sketch','the elderly neighbor')
- const full=first+'\n'+story.join('\n')
+ const full='43번과 같은 문단 기호 순서로 제시합니다.\n'+displayedStory
  ask(full.replace(pronoun,'【'+pronoun+'】'),'표시한 구절의 첫 대명사가 가리키는 대상은?',referent,
   [person,friend,'the elderly neighbor','the sketch','the case','the festival'].filter(s=>s!==referent).slice(0,4),
   ['전화를 건 학생이 연락한 마지막 사람이 이웃이다.','학생들을 집으로 초대한 사람은 노트를 소장한 이웃이다.','직사광선으로부터 보호해야 빌릴 수 있는 것은 스케치다.','첫 방문객인 이웃이 복사본을 보고 웃는다.'][k]!)

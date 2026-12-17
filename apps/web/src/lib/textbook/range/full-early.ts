@@ -14,11 +14,30 @@ function rhythm(){
  const chant=(seq:string)=>[...seq].map(k=>moves[k]![0]+'!').join(' ')
  return ['손뼉과 쉼|cf|tf|ccf|ttf','인사|wf|sf|wsf|swf','고개로 대답|nf|cnf|ntf|tnf','위를 가리켜요|pf|ptf|ppf|pttf','어디를 짚을까|hf|hcf|hpf|phf','가운데 동작|wtwf|wcwf|wnwf|whwf','한 번 더|ccwf|wwcf|nncf|ccnf','네 동작 이어가기|cnwtf|hcnwf|pwntf|tnwpf'].map(row=>{
    const [name,...sets]=split(row)
+   const criteria:Record<string,string>={
+     c:'손뼉은 두 손을 맞댔다 떼면 한 번입니다.',
+     t:'무릎을 가볍게 두드리고 손을 떼면 한 번입니다.',
+     w:'손을 옆으로 흔들었다가 제자리로 돌리면 한 번입니다.',
+     n:'고개를 숙였다가 들면 한 번입니다.',
+     p:'위를 한 번 가리킨 뒤 손을 내립니다. 다시 가리키려면 손을 내렸다가 새로 올려야 합니다.',
+     h:'머리를 가볍게 짚었다 손을 떼면 한 번입니다.',
+     s:'Smile에 입꼬리를 올리고 다음 구호에서 편안히 내립니다. 다음 구호가 Wave이면 입꼬리를 내리며 손을 흔들고, Freeze이면 입꼬리를 내리고 멈춥니다. 표정 변화가 보이지 않으면 미확인으로 기록합니다.'
+   }
+   const observe=(seq:string)=>[...new Set(seq.replace(/f/g,''))].map(k=>criteria[k]).join(' ')
+   const repeat='같은 구호가 이어지면 매번 제자리로 돌아온 뒤 다시 합니다. 한 자세를 유지하면 한 번만 셉니다.'
+   const repeated=(seq:string)=>[...seq].some((k,i)=>i>0&&k===seq[i-1])
+   const four=name==='네 동작 이어가기'
    return unit(1,name!,'앉아서 한 구호에 한 동작씩 맞추고 마지막 박자에 쉽니다.',
-    '보호자가 첫 구호를 천천히 따라 말하며 동작을 보여 주세요. 손뼉으로 먼저 박을 잡고, 긴 구호는 두 박에 걸쳐 한 동작만 합니다.'+(name==='인사'?' Smile에 입꼬리를 올리고 Freeze에 입꼬리를 다시 편안히 내리는 모습을 먼저 보여 주세요.':'')+(name==='네 동작 이어가기'?' 첫 연습 음원에 맞춰 네 동작을 순서대로 보여 주세요. '+chant(sets[0]!)+' 마지막 Freeze는 동작 수에 넣지 않습니다. 둘째 연습은 시범 없이 새 음원만 들려주세요.':''),
-    sets.map((seq,i)=>t(labels(name!,i),i<2&&name==='네 동작 이어가기'?(i===0?'첫 음원을 들으며 어른을 따라 네 동작을 차례로 하고 마지막 구호에 멈춰요.':'둘째 음원만 듣고 혼자 네 동작을 차례로 한 뒤 마지막 구호에 멈춰요.'):i===0?'따라 하며 구호를 말해요.':i===1?'마지막 동작에서 몸을 멈춰요.':'어른이 손을 내린 뒤 소리만 듣고 움직여요.',
-      [...seq!].map(k=>moves[k]![1]).join(' → '),(seq!.endsWith('sf')?'미소 뒤 Freeze에서 입꼬리를 편안히 내리면 멈춤입니다. 미소를 그대로 유지하면 멈춤은 미확인입니다. ':'')+'음원의 첫 구호는 '+moves[seq![0]!]![0]+'입니다. 멈춤 전에 '+(seq!.length-1)+'번 움직이는지 봅니다. 동작이 어려우면 손가락 신호로 바꿉니다.',
-      {audio:chant(seq!)})),
+    '함께 하는 첫 장면에서는 어른이 음원에 맞춰 시범을 보입니다. '+(four?chant(sets[0]!)+' ':'')+
+    '도움 줄이기에서는 어른이 시작 신호만 주고 동작은 보여 주지 않습니다. Freeze에 멈추고 한 박자 쉽니다. '+observe(sets.join(''))+(sets.some(repeated)?' '+repeat:''),
+    sets.map((seq,i)=>{
+      const action=four?'네 동작을 차례로 해요.':'구호마다 한 번씩 움직여요.'
+      const prompt=i===0?'이 음원을 들으며 어른을 따라 '+action:i===1?'어른이 시작을 알려 주면 이 음원을 듣고 '+action:'이 음원만 듣고 '+action
+      return t(labels(name!,i),prompt+(repeated(seq!)?' 같은 말이 또 들리면 제자리로 돌아왔다가 한 번 더 해요.':'')+' 마지막 구호에 멈춰요.',
+       [...seq!].map(k=>moves[k]![1]).join(' → '),
+       observe(seq!)+' '+(repeated(seq!)?repeat+' ':'')+'순서대로 '+(seq!.length-1)+'번 움직인 뒤 Freeze에 한 박자 멈추는지 봅니다. 멈춤은 동작 수에서 뺍니다. 동작 대신 미리 정한 손가락 신호를 쓰면 별도로 기록합니다.',
+       {audio:chant(seq!)})
+    }),
     '한 번 쉬고 소리를 끈 뒤 아이가 기억하는 순서를 보여 줍니다. 다음 시간에는 앞 단원의 짧은 구호를 하나 섞습니다.')
  })
 }
@@ -69,20 +88,20 @@ function soundPairs(){
  't|top tap pig|ten tea men|tip ship toy|tail dog tin',
  'b|ball bus sun|bat bag hat|boat goat bed|bug rug big',
  'at|cat hat cup|mat bat map|rat run sat|flat flag chat',
- 'ig|pig big pin|dig wig duck|fig fan rig|big bag twig',
+ 'ig|pig big pin|big wig duck|fig fan dig|big bag twig',
  'en|hen ten hot|pen men pan|ten toy den|men milk then',
- 'un|sun run sit|fun bun fan|run red spun|bun bat stun',
+ 'un|sun run sit|run fun fan|run red spun|fun bat bun',
  'op|mop top man|hop pop hat|top tea shop|pop pin stop',
  'ake|cake lake can|make bake moon|lake lip snake|bake ball take']
  return rows.map((row,n)=>{
   const [focus,...sets]=split(row), onset=n<6
   return unit(3,focus+' 소리 탐정',onset?'같은 첫 자음을 찾아 소리와 철자 이름을 구분합니다.':'첫소리가 달라도 모음부터 끝까지 닮은 낱말을 찾습니다.',
-   onset?'어른은 '+focus+'의 이름과 '+sets[0]!.split(' ')[0]+'의 첫 자음 소리를 구별해 보여 줍니다. 모음을 덧붙이지 마세요.':'어른은 '+sets[0]!.split(' ')[0]+'을 첫 자음과 뒤의 운율로 나누고 다시 붙입니다. 아이에게 글자를 읽게 하지 마세요.',
+   onset?'어른은 '+focus+'의 이름과 '+sets[0]!.split(' ')[0]+'의 첫 자음 소리를 구별해 보여 줍니다. 모음을 덧붙이지 마세요.':'어른은 첫 낱말('+sets[0]!.split(' ')[0]+')을 첫 자음과 뒤의 운율로 나누고 다시 붙입니다. 아이에게 글자를 읽게 하지 마세요.',
    sets.map((x,i)=>{
     const [base,yes,no]=x!.split(' '),pick=i<2?yes:no,other=i<2?no:yes
     const audio=[base,yes,no].join('. ')+'.'
-    return t(labels(onset?'처음 듣는 소리':'끝까지 닮은 소리',i)+' · '+(n+1)+'번째 놀이',onset?'첫 낱말과 첫소리가 같은 말을 골라 따라 하세요.':'첫 낱말과 끝 운율이 같은 말을 골라 따라 하세요.',
-      pick!,'첫 낱말 '+base+'와 '+pick+'에서 '+focus+'에 해당하는 소리가 같습니다. '+other+'은 해당 소리가 다릅니다. 소리로 짚어도 됩니다.',{audio})
+    return t(labels(onset?'처음 듣는 소리':'끝까지 닮은 소리',i)+' · '+(n+1)+'번째 놀이',onset?'첫 낱말은 듣기만 해요. 두 번째와 세 번째 중 첫 낱말과 첫소리가 같은 하나만 골라 따라 말해요.':'첫 낱말은 듣기만 해요. 두 번째와 세 번째 중 첫 낱말과 끝소리 묶음이 같은 하나만 골라 따라 말해요.',
+      pick!,'첫 낱말은 비교 기준이므로 답에서 제외합니다. 기준 낱말 ‘'+base+'’에 맞는 답은 '+(i<2?'두':'세')+' 번째 낱말 ‘'+pick+'’입니다. 공통점은 '+(onset?'첫 자음':'모음부터 끝까지의 소리')+'입니다. 다른 후보 ‘'+other+'’에서는 그 소리가 다릅니다.',{audio})
    }),'고른 말을 첫 자음 묶음과 남은 소리로 나누어 아이가 다시 합치게 합니다. 이전 시간의 기준과 오늘 기준을 섞지 않도록 먼저 알려 주세요.')
  })
 }
@@ -123,25 +142,25 @@ function patterns(){
 }
 function decoding(){
  const rows=[
- 'a|Sam sat.|Pat sat.|Dan sat.|Pam sat.',
- 'i|Tim hid.|Kim sat.|Pip hid.|Sid ran.',
- 'o|Tom ran.|Bob hid.|Rob sat.|Dot ran.',
- 'u|Gus dug.|Mum dug.|Bud ran.|Pup hid.',
- 'e|Ben met Sam.|Meg met Tim.|Ted met Pam.|Jen met Bob.',
- 'ck|Rick had jam.|Jack had ham.|Nick met Ben.|Mack met Gus.',
- 'sh|Fish dash.|Ships rock.|Shops shut.|Josh had fish.',
- 'ch|Chad can hop.|Chip can run.|Chet can dig.|Chuck can fish.',
- 'st|Stan can rest.|Stan can stop.|Vic got stuck.|Tim can step.',
- 'nd|Ben can mend.|Kim can bend.|Dan can send.|Gus can stand.',
- 'ee|Bees hum.|Feet tap.|Seeds rot.|Sheep run.',
- 'ai|Gail can sail.|Rain hit Sam.|Gail met Tim.|Tails wag.']
+ 'a|Dan sat.|Pam sat.|Tap Dad.|Pat Sam.',
+ 'i|Tim hid.|Kim sat.|Sit, Sid!|Dig, Pip!',
+ 'o|Tom ran.|Bob hid.|Hop, Rob!|Jog, Dot!',
+ 'u|Gus dug.|Pup dug.|Run, Bud!|Hug Mum.',
+ 'e|Ben met Dan.|Jen met Tim.|Get wet.|Pet Meg.',
+ 'ck|Rick had jam.|Jack had gum.|Pick Nick.|Pack ham.',
+ 'sh|Fish rush.|Ships rock.|Shut it.|Dash, Josh!',
+ 'ch|Chad can nod.|Chip can hum.|Chat, Chet!|Chin up!',
+ 'st|Stan can rest.|Stan can stack.|Step back.|Stop, Deb!',
+ 'nd|Ben can mend.|Kim can bend.|Lend cash.|Stand, Ken!',
+ 'ee|Bees hum.|Feet kick.|Feed sheep.|See Lee.',
+ 'ai|Jan can sail.|Rain hit Dan.|Wait, Gail!|Tails wag.']
  return rows.map((row,n)=>{
   const [focus,...sets]=split(row)
   return unit(6,focus+' 소리로 읽기','한 낱말을 소리로 나누고 붙인 뒤 표시 없이 한 줄을 읽습니다.',
-   '진도표 · 기본 자음과 짧은 모음에서 시작해 '+rows.slice(0,n+1).map(x=>x.split('|')[0]).join(' → ')+' 순으로 복습합니다. 이름은 첫 글자만 크게 적습니다. 아직 배우지 않은 조합과 과거형은 어른이 먼저 읽고 도움으로 표시합니다.'+(focus==='st'?' st는 /s/와 /t/가 이어진 두 소리입니다. 어른이 /s/와 /t/를 따로 낸 뒤 모음을 끼우지 않고 이어 내는 모습을 보여 주세요.':''),
+   '진도표 · 기본 자음과 짧은 모음에서 시작해 '+rows.slice(0,n+1).map(x=>x.split('|')[0]).join(' → ')+' 순으로 복습합니다. 쉼표 뒤의 이름은 부르는 말입니다. 연습에서만 어른이 먼저 읽어 줍니다. 평가에서는 힌트 없이 첫 낭독부터 기록합니다.'+(n>=6?' 여러 대상을 나타내는 끝 글자 s는 무성음 뒤에서 /s/, 유성음 뒤에서 /z/로 읽습니다.':'')+(focus==='st'?' st는 /s/와 /t/가 이어진 두 소리입니다. 어른이 /s/와 /t/를 따로 낸 뒤 모음을 끼우지 않고 이어 내는 모습을 보여 주세요.':''),
    sets.map((x,i)=>{
-    const words=x!.replace('.','').split(' ')
-    return t(x!,i<2&&focus==='st'?'첫 낱말 맨 앞의 두 글자를 손가락으로 짚고, 문장 전체를 한 번 소리 내어 읽으세요.':i<2?'첫 소리를 짚고 문장을 이어 읽으세요. 마지막 낱말을 다시 읽어 보세요.':'그림 없이 문장 전체를 읽고 첫 낱말과 끝 낱말을 따로 읽으세요.',
+    const words=x!.replace(/[.,!]/g,'').split(' ')
+    return t(x!,i>=2?'첫 낭독에서 두 낱말을 순서대로 읽었는지 각각 기록합니다. 목표 철자 '+focus+' 부분의 소리를 따로 확인합니다. 도움을 받거나 다시 읽은 결과는 첫 낭독 점수에 넣지 않습니다. 문장 부호는 읽지 않습니다.':focus==='st'?'첫 낱말 맨 앞의 두 글자를 손가락으로 짚고, 문장 전체를 한 번 소리 내어 읽으세요.':i<2?'첫 소리를 짚고 문장을 이어 읽으세요. 마지막 낱말을 다시 읽어 보세요.':'처음 보는 한 줄을 그림 없이 혼자 소리 내어 한 번 읽으세요.',
       x!,i<2&&focus==='st'?'채점 대상은 문장 전체의 낭독입니다. Stan의 /s/와 /t/를 둘 다 살려 모음 없이 이어 읽는지 확인합니다. 첫 음소 /s/ 또는 자음군 /st/만 말하면 전체 문장을 다시 읽게 합니다.':'첫 낱말 '+words[0]+'부터 마지막 '+words[words.length-1]+'까지 빠뜨린 소리와 도움을 받은 낱말을 따로 셉니다. 속도만으로 통과시키지 않습니다.')
    }),'어려웠던 낱말의 모음과 끝 자음을 짚어 다시 읽습니다. 다음 첫 읽기에서는 연습한 문장을 그대로 쓰지 않습니다.')
  })
