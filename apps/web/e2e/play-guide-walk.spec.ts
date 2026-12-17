@@ -51,7 +51,12 @@ async function open(page: Page, errors: string[], fixture: '' | 'shelf-long' | '
 async function visibleHangul(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const out: string[] = []
-    const walker = document.createTreeWalker(document.querySelector('.play-guide-flow')!, NodeFilter.SHOW_TEXT)
+    const flow = document.querySelector('.play-guide-flow')!
+    for (const pseudo of ['::before', '::after']) {
+      const label = getComputedStyle(flow, pseudo).content
+      if (/[가-힣]/.test(label)) out.push(label)
+    }
+    const walker = document.createTreeWalker(flow, NodeFilter.SHOW_TEXT)
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const el = n.parentElement!
       if (el.closest('.kids-sr,[aria-hidden="true"],.guide-band')) continue
@@ -399,6 +404,12 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await flow.getByRole('button', { name: '글자 크기 100%' }).click()
   await flow.getByRole('button', { name: '낱말 간격 넓히기' }).click()
   await page.keyboard.press('Escape')
+  const paragraphStart = await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio.length)
+  await flow.getByRole('button', { name: '2번째 문단 듣기' }).click()
+  await expect(flow.locator('.reader-paragraph[data-active]')).toContainText('No cats here!')
+  expect(await flow.evaluate(el => getComputedStyle(el, '::before').content)).toBe('"DEV"')
+  await page.screenshot({ path: path.join(shotDir, 'paragraph-1180.png') })
+  await expect.poll(() => page.evaluate(n => (window as unknown as { __audio: string[] }).__audio.slice(n), paragraphStart)).toEqual(['play', 'ended:1.15'])
   const before = (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).length
   const storyFetches = fetched.length
   await page.getByRole('button', { name: 'cats 다시 듣기' }).first().click()

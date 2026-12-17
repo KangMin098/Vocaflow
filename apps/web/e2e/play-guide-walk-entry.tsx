@@ -37,7 +37,7 @@ const book: GuideBook = {
     { image: '/kids/ara-3.webp', imageAlt: 'Birds fly', text: 'The birds fly away.', audio: '/fixture-audio/p3.wav' },
   ],
 } as GuideBook
-if (fixture === 'voice') { book.twoVoice = true; book.pages[0] = { ...book.pages[0], text: 'How many cats? No cats here!', voice: VOICE } as never }
+if (fixture === 'voice') { book.twoVoice = true; book.pages[0] = { ...book.pages[0], text: 'How many cats?\n\nNo cats here!', voice: VOICE } as never }
 if (fixture === 'focus') {
   book.title = 'The Map'
   book.narrationMissing = true

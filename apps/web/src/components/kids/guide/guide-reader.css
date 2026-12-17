@@ -163,3 +163,12 @@
 @media(min-width:940px) and (orientation:landscape){
   .guide-reader[data-focus] .guide-reader-page .guide-reader-picture{max-height:36vh}
 }
+
+.reader-paragraph{margin:0;padding:6px 8px;border-inline-start:5px solid transparent;text-align:start;border-radius:12px}
+.reader-paragraph+.reader-paragraph{margin-top:16px}
+.reader-paragraph[data-active]{background:#def7f3;border-color:#12807e}
+.guide-reader[data-night] .reader-paragraph[data-active]{background:#253e50;border-color:#46d9dc}
+.reader-paragraph-play{display:inline-flex;align-items:center;justify-content:center;gap:4px;vertical-align:middle;margin-right:8px;min-width:64px;min-height:64px;border:0;border-radius:18px;background:#302d52;color:#fff;font:800 18px/1 system-ui;cursor:pointer}
+.guide-reader[data-night] .reader-paragraph-play,.reader-paragraph-play:enabled:hover{background:#46d9dc;color:#242541}
+.reader-paragraph-play:disabled{opacity:.5;cursor:default}
+.reader-paragraph-play:focus-visible{outline:4px solid #1685bd;outline-offset:3px}

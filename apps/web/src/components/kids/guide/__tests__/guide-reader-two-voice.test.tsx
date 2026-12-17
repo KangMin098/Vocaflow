@@ -147,12 +147,28 @@ describe('두 벌 낭독', () => {
     const play = vi.fn(), b = book()
     b.pages[0].text = 'How do you sleep, bird?\n\nI fly in my sleep.'
     await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
-    await act(async () => btn('선택한 문단').click())
+    await act(async () => btn('1번째 문단').click())
     await act(async () => { play.mock.calls[0][1].onEnd(true); play.mock.calls[1][1].onEnd(true) })
     expect(play.mock.calls.map(call => call[0])).toEqual(['https://x/s1', 'https://x/s1'])
     await act(async () => btn('fly').click())
-    await act(async () => btn('선택한 문단').click())
+    await act(async () => btn('2번째 문단').click())
     expect(play.mock.calls.at(-1)?.[0]).toBe('https://x/c2')
+  })
+
+  it('keeps paragraph boundaries visible without audio and never skips gaps inside one block', async () => {
+    const play = vi.fn(), b = book()
+    b.pages[0].text += '\n\nGood night.'
+    b.pages[0].voice![1].clear = null
+    b.pages[0].voice!.push({ text: 'Good night.', story: null, clear: c('https://x/c3') })
+    await act(async () => root.render(<GuideBookReader book={b} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    expect(btn('1번째 문단').disabled).toBe(true)
+    await act(async () => btn('2번째 문단').click())
+    expect(play.mock.calls.at(-1)?.[0]).toBe('https://x/c3')
+    expect(host.querySelector('.reader-paragraph[data-active]')?.textContent).toContain('Good night.')
+    const silent = { ...b, twoVoice: false, pages: [{ ...b.pages[0], voice: undefined }] }
+    await act(async () => root.render(<GuideBookReader key="silent" book={silent} island={5} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    expect(host.querySelectorAll('.reader-paragraph')).toHaveLength(2)
+    expect(btn('1번째 문단')).toBeNull()
   })
 
   it('continues across pages but never submits completion or advances on a failed clip', async () => {
