@@ -16,8 +16,8 @@ function lines(page: Page) {
 }
 
 /** 제출 뒤에만 보여 주는 근거. 듣기는 응답이나 읽기 기록을 만들지 않는다. */
-export function StemEvidence({ book, pages, play, stop, childId }: {
-  book: GuideBook; pages: number[]; play: PlayClip; stop: () => void; childId: string
+export function StemEvidence({ book, pages, play, stop, childId, onOpen }: {
+  book: GuideBook; pages: number[]; play: PlayClip; stop: () => void; childId: string; onOpen?: (page: number) => void
 }) {
   const { prefs } = useReaderSettings(childId)
   const [active, setActive] = useState<string | null>(null)
@@ -58,7 +58,12 @@ export function StemEvidence({ book, pages, play, stop, childId }: {
       return <figure key={n} data-speaking={active?.startsWith(n + '-') || undefined}>
         <img src={page.image} alt={page.imageAlt} />
         <figcaption style={{ fontSize: `${prefs.size}em` }}>
-          <b>{n}쪽</b>
+          {onOpen ? <button type="button" className="stem-open-page" onClick={() => {
+            ticket.current++
+            setActive(null)
+            setFailed(false)
+            onOpen(n)
+          }}><BookOpen aria-hidden /> {n}쪽 펼치기</button> : <b>{n}쪽</b>}
           {lines(page).map(({ text, audio }, i) => {
             const id = n + '-' + i
             const selected = active === id

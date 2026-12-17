@@ -35,3 +35,11 @@
 .stem-desk label{display:block;text-align:left;margin:10px 0}
 .stem-desk input{display:block;box-sizing:border-box;width:100%;min-height:64px;padding:10px;border:2px solid #645c88;border-radius:14px;background:white;color:#232042;font:500 22px/1.3 Lora,Georgia,serif}
 @media(max-width:640px){.stem-desk{grid-template-columns:1fr}.stem-top ol{margin:auto}.stem-top{justify-content:center}.play-guide-flow.stem-flow{padding-inline:10px}}
+
+.play-guide-flow.stem-review{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;box-sizing:border-box}
+.stem-revisit,.stem-revisit button,.stem-open-page{display:flex;align-items:center;justify-content:center;gap:10px}
+.stem-revisit{flex-wrap:wrap;margin:12px 0}
+.stem-revisit button,.stem-open-page{background:#302d52;color:#fff;border:0;border-radius:18px;padding:8px 14px;font:750 17px/1.4 system-ui;word-break:keep-all}
+.stem-revisit button:first-child:not(:only-child){background:#e8e5f6;color:#302d52}
+.stem-open-page{justify-self:center}
+.stem-revisit button:enabled:hover,.stem-open-page:hover{background:#57dfd1;color:#242541}
