@@ -150,6 +150,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const rate = prefs.speed
   const focusPractice = useRef(false)
+  const [found, setFound] = useState<{ page: number; sentence: number } | null>(null)
   const [practice, setPractice] = useState<{ page: number; sentence: number; until?: number } | null>(null)
   const [selected, select] = useState(0)
   const [range, setRange] = useState<{ from: number; to: number; pending: boolean } | null>(null)
@@ -168,6 +169,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const generation = useRef(0)
   const [failed, setFailed] = useState(false)
   function interrupt() {
+    setFound(null)
     generation.current++
     stop()
     if (timer.current) clearTimeout(timer.current)
@@ -287,7 +289,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   }, [page])
   useEffect(() => { onPage?.(page) }, [page, onPage])
   useEffect(() => {
-    if (waitForChoice.current) return
+    if (waitForChoice.current || found?.page === page) return
     const start = resumeAt
     setResumeAt(0)
     if (mode === 'listen' || (mode === 'together' && (wholePageAudio || continuous) && (!todayMode || continuous))) playPage(continuous, start)
@@ -376,6 +378,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   useEffect(() => {
     if (mode !== 'echo' && focused && focusAt >= 0 && (wordSentence >= 0 || (lit !== null && lit >= 0))) select(focusAt)
   }, [mode, focused, focusAt, wordSentence, lit])
+  useEffect(() => {
+    if (!found || found.page !== page || resting !== null) return
+    select(found.sentence)
+    const target = rangeText.current?.querySelector<HTMLElement>('[data-found]')
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView?.({ block: 'center' })
+  }, [found, page, resting, focusAt])
   // 연속 듣기 중 긴 본문과 늦게 뜨는 삽화가 현재 문장을 밀어낼 때만 읽기 영역을 옮긴다.
   useEffect(() => {
     const text = rangeText.current
@@ -455,7 +464,8 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const selectedBlock = paragraphs.find(({ from, to }) => selected >= from && selected < to)
   function renderSentence(sentence: string, s: number) {
     const playable = voice ? (aligned ? !!voice[s].clear : !partialClear) : !!audio
-    return <span key={s} className="guide-reader-sentence" data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
+    const match = found?.page === page && found.sentence === s
+    return <span key={s} className="guide-reader-sentence" data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
       {partialClear && aligned && (playable ? <Volume2 className="reader-voice-hint" size={22} aria-hidden /> : <VolumeX className="reader-voice-hint" size={22} aria-hidden />)}
       {sentenceWords(sentence).map((word, w) => <Fragment key={w}>
         {w > 0 && ' '}
@@ -643,6 +653,10 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       {textOnly ? <PictureIcon size={28} aria-hidden /> : <ImageOff size={28} aria-hidden />}
     </button>}
     {visibleText && !picking && <ReaderHighlights book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
+      locate={!take ? (next, sentence) => {
+        go(next)
+        setFound({ page: next, sentence })
+      } : undefined}
       practice={audioMode('echo') && !take ? (next, sentence) => {
         setMode('echo')
         setPractice({ page: next, sentence })
