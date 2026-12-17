@@ -31,7 +31,7 @@ test.beforeAll(async () => {
   mkdirSync(shotDir, { recursive: true })
 })
 
-async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem') {
+async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem' | 'focus') {
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
@@ -60,6 +60,41 @@ async function visibleHangul(page: Page): Promise<string[]> {
     return out
   })
 }
+
+test('집중 읽기 · 큰 글자와 밤 테마 · 소리 없는 책', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 1180, height: 820 })
+  await open(page, errors, 'focus')
+  const flow = page.locator('.play-guide-flow')
+  await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click()
+  await expect(flow).toHaveAttribute('data-step', 'read')
+  const button = (name: string) => flow.getByRole('button', { name, exact: true })
+  await flow.getByRole('radio', { name: '혼자 읽기' }).click()
+  await button('읽기 설정').click()
+  await button('글자 크기 140%').click()
+  await button('한 문장에 집중').click()
+  await button('낱말 간격 넓히기').click()
+  await button('어두운 바탕').click()
+  expect(await smallTargets(page)).toEqual([])
+  expect(await visibleHangul(page)).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(button('읽기 설정')).toBeFocused()
+  await button('다음 문장').click()
+  await expect(flow.locator('.guide-reader-text')).toContainText('river')
+  await expect(flow.locator('.guide-reader-text')).not.toContainText('bridge')
+  for (const [width, height] of [[1180, 820], [820, 1180], [390, 844]]) {
+    await page.setViewportSize({ width, height })
+    await expect(flow.locator('.reader-focus-nav')).toBeVisible()
+    await expect(flow.locator('.guide-reader-next')).toBeInViewport({ ratio: 1 })
+    await expect(flow.locator('.reader-focus-nav')).toBeInViewport({ ratio: 1 })
+    expect(await flow.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    expect(await smallTargets(page)).toEqual([])
+    await page.screenshot({ path: path.join(shotDir, `focus-${width}.png`) })
+  }
+  await button('이전 문장').click()
+  await expect(flow.locator('.guide-reader-text')).toContainText('map')
+  expect(errors).toEqual([])
+})
 
 test('STEM 예측 → 읽기 → 장면 순서 → 근거 → 말하고 쓰기', async ({ page }) => {
   const errors: string[] = []
@@ -130,9 +165,10 @@ for (const viewport of [{ width: 1180, height: 820, name: 'landscape' }, { width
       const flow = page.locator('.play-guide-flow')
       if (now === 'who') { await flow.locator('[data-lead="pip"]').click(); continue }
       if (now === 'open') {
-        const go = flow.getByRole('button', { name: '책 읽으러 가기' })
-        if (await go.count()) { await go.click(); continue }
-        await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click(); continue
+        // 예측 뒤 1.2초면 자동 전환한다. 사라지는 단추와 경합하지 않고 실제 도착을 확인한다.
+        await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click()
+        await expect(flow).toHaveAttribute('data-step', 'read')
+        continue
       }
       if (now === 'read') {
         const next = flow.locator('button[aria-label^="다음 쪽"], button[aria-label="이어 읽기"]').first()
@@ -212,10 +248,8 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await page.goto('/?fixture=voice')
   await page.addScriptTag({ content: script })
   const flow = page.locator('.play-guide-flow')
-  for (let guard = 0; guard < 6 && (await step(page)) !== 'read'; guard++) {
-    const go = flow.getByRole('button', { name: '책 읽으러 가기' })
-    if (await go.count()) await go.click(); else await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click()
-  }
+  await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click()
+  await expect(flow).toHaveAttribute('data-step', 'read')
   await expect(page.locator('.guide-reader')).not.toHaveAttribute('data-single-voice', 'true')
   await page.getByRole('button', { name: '이 쪽 다시 듣기' }).click()
   await expect.poll(() => fetched.filter(f => f.includes('story/')).length, { timeout: 20_000 }).toBeGreaterThanOrEqual(2)

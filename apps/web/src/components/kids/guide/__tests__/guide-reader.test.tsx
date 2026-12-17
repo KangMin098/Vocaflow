@@ -23,6 +23,25 @@ afterEach(() => { act(() => root.unmount()); host.remove() })
 const button = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('GuideBookReader', () => {
+  it('saves focus, type, spacing and night mode separately for each child', async () => {
+    const mount = async (childId: string) => act(async () => root.render(<GuideBookReader key={childId} book={book(null)}
+      controls={{ childId, setSpeed: vi.fn(), togglePause: vi.fn(), paused: false }} island={5} play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
+    await mount('reader-one')
+    for (const label of ['읽기 설정', '글자 크기 140', '낱말 간격', '한 문장에 집중', '어두운 바탕', '읽기 설정']) {
+      await act(async () => button(label).click())
+    }
+    expect(host.querySelectorAll('.guide-reader-sentence')).toHaveLength(1)
+    await act(async () => button('다음 문장').click())
+    expect(host.querySelector('.guide-reader-text')!.textContent).toContain('Two')
+    await mount('reader-two')
+    expect(host.querySelectorAll('.guide-reader-sentence')).toHaveLength(2)
+    expect(host.querySelector('[data-night]')).toBeNull()
+    await mount('reader-one')
+    expect(host.querySelector('[data-night][data-spaced][data-focus]')).toBeTruthy()
+    await act(async () => button('읽기 설정').click())
+    expect(button('글자 크기 140').getAttribute('aria-pressed')).toBe('true')
+    localStorage.removeItem('everyen-play-reader:v1:reader-one')
+  })
   it('without narration: listen and echo are unavailable and device speech is never used', async () => {
     const speak = vi.fn()
     ;(globalThis as { speechSynthesis?: unknown }).speechSynthesis = { speak, cancel: vi.fn() }

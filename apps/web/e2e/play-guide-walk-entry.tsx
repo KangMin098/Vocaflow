@@ -36,6 +36,11 @@ const book: GuideBook = {
   ],
 } as GuideBook
 if (fixture === 'voice') { book.twoVoice = true; book.pages[0] = { ...book.pages[0], text: 'How many cats? No cats here!', voice: VOICE } as never }
+if (fixture === 'focus') {
+  book.title = 'The Map'
+  book.narrationMissing = true
+  book.pages = [{ ...book.pages[2], audio: null, text: 'Ara opens her map. The river bends around the hill. Can you find the bridge?' }]
+}
 
 type Walk = { checks: { response: string[]; assisted: boolean }[]; saves: unknown[]; dictations: { kind: string; response: string[] }[]; closed: boolean }
 const walk: Walk = { checks: [], saves: [], dictations: [], closed: false }

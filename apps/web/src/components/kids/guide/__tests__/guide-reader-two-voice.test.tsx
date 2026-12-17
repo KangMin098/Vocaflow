@@ -26,6 +26,24 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('follows narration, applies speed during playback and holds the last sentence', async () => {
+    const play = vi.fn()
+    const controls = { childId: 'speed-test', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }
+    await act(async () => root.render(<GuideBookReader book={book()} controls={controls} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    await act(async () => btn('읽기 설정').click())
+    await act(async () => btn('한 문장에 집중').click())
+    await act(async () => btn('낭독 속도 1.2').click())
+    expect(controls.setSpeed).toHaveBeenCalledWith(1.2)
+    expect(host.querySelector('.guide-reader-text')!.textContent).not.toContain('fly')
+    await act(async () => { play.mock.calls[0][1].onEnd(true) })
+    expect(play.mock.calls[1][1].rate).toBe(1.2)
+    expect(host.querySelector('.guide-reader-text')!.textContent).toContain('fly')
+    await act(async () => { play.mock.calls[1][1].onEnd(true) })
+    expect(host.querySelector('.guide-reader-text')!.textContent).toContain('fly')
+    await act(async () => btn('이전 문장').click())
+    expect(host.querySelector('.guide-reader-text')!.textContent).toContain('bird')
+    localStorage.removeItem('everyen-play-reader:v1:speed-test')
+  })
   it('waits for the selected clear sentence to end before inviting speech', async () => {
     const play = vi.fn()
     await act(async () => root.render(<GuideBookReader book={book()} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
@@ -85,7 +103,7 @@ describe('두 벌 낭독', () => {
     await act(async () => root.render(<GuideBookReader book={book()} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
     play.mockClear()
     await act(async () => btn('bird').click())
-    expect(play).toHaveBeenCalledWith('https://x/c1', undefined)
+    expect(play).toHaveBeenCalledWith('https://x/c1', expect.objectContaining({ rate: 1 }))
     expect(play).not.toHaveBeenCalledWith('https://x/s1', expect.anything())
   })
   it('a sentence without clear makes no sound on tap (story is never a stand-in)', async () => {

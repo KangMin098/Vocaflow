@@ -5,12 +5,13 @@ import { ArrowRight, BookOpen, Check, Compass, Mic, Play, Square, X } from 'luci
 import { track } from '@/lib/analytics/client'
 import type { StemPick, StemResult, StemSubmit, StemView } from '@/lib/play-content/stem-view'
 import type { GuideBook, PlayClip } from './guide-types'
-import { GuideBookReader } from './GuideBookReader'
+import { GuideBookReader, type ReaderControls } from './GuideBookReader'
 import { useVoiceRecorder } from '../useVoiceRecorder'
 import './stem-journey.css'
 
 const labels = ['궁금해요', '이야기', '알아봐요', '정말일까?', '말하고 써요']
 interface Props {
+  controls: ReaderControls
   book: GuideBook
   unit: StemView
   submit: StemSubmit
@@ -20,7 +21,7 @@ interface Props {
   onClose: () => void
 }
 
-export function StemJourney({ book, unit, submit, play, stop, playingAudio, onClose }: Props) {
+export function StemJourney({ book, unit, submit, play, stop, playingAudio, onClose, controls }: Props) {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<StemPick[][]>([[], [], [], []])
   const [writing, setWriting] = useState<string[]>(() => Array(unit.lines).fill(''))
@@ -80,7 +81,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
       </>}
       {step === 1 && <>
         <p className="stem-prompt" lang="en">{unit.story}</p>
-        <GuideBookReader book={book} island={unit.island} play={play} stop={stop} playingAudio={playingAudio} onFinish={() => setStep(2)} />
+        <GuideBookReader key={controls.childId} controls={controls} book={book} island={unit.island} play={play} stop={stop} playingAudio={playingAudio} onFinish={() => setStep(2)} />
       </>}
       {step === 4 && <>
         <p className="stem-prompt" lang="en">{unit.write}</p>

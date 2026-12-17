@@ -13,6 +13,7 @@ export function useKidsAudio() {
   const retryPending = useRef<Promise<void> | null>(null)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const [paused, setPaused] = useState(false)
   const [activeSrc, setActiveSrc] = useState<string | null>(null)
   const stop = useCallback(() => {
     const audio = current.current
@@ -20,7 +21,7 @@ export function useKidsAudio() {
     retryPending.current = null
     failedSrc.current = null
     if (audio) { audio.onended = null; audio.onerror = null; audio.pause() }
-    setPlaying(false); setActiveSrc(null); setFailed(false)
+    setPlaying(false); setPaused(false); setActiveSrc(null); setFailed(false)
   }, [])
   useEffect(() => {
     mounted.current = true
@@ -64,5 +65,21 @@ export function useKidsAudio() {
   }, [play])
   /** 지금 재생 중인 소리의 위치(초). 따라 읽기 하이라이트에만 쓴다. */
   const position = useCallback(() => current.current?.currentTime ?? 0, [])
-  return { play, retry, stop, failed, playing, activeSrc, position }
+  const setSpeed = useCallback((speed: number) => {
+    if (current.current && speed > 0 && speed <= 2) {
+      try { current.current.playbackRate = speed } catch { /* 속도 조절 미지원 */ }
+    }
+  }, [])
+  const togglePause = useCallback(async () => {
+    const audio = current.current
+    if (!audio || !playing || document.visibilityState === 'hidden') return
+    if (!paused) { audio.pause(); setPaused(true); return }
+    try {
+      await audio.play()
+      if (current.current === audio) setPaused(false)
+    } catch {
+      if (current.current === audio) setPaused(true)
+    }
+  }, [paused, playing])
+  return { play, retry, stop, failed, playing, activeSrc, position, paused, setSpeed, togglePause }
 }

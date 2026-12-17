@@ -23,6 +23,21 @@ beforeEach(() => { FakeAudio.instances = []; visible = 'visible'; vi.stubGlobal(
 afterEach(async () => { if (root) await act(async () => root!.unmount()); root = null; host?.remove(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('Kids audio lifecycle', () => {
+  it('pauses and resumes the same element without triggering a second clip', async () => {
+    await mount()
+    const { audio, result } = await start('/story.wav')
+    await act(async () => { audio.result.resolve(); await result })
+    await act(async () => { await api.togglePause() })
+    expect(api.paused).toBe(true)
+    expect(audio.pause).toHaveBeenCalledTimes(1)
+    await act(async () => { api.setSpeed(1.2); await api.togglePause() })
+    expect(api.paused).toBe(false)
+    expect(audio).toMatchObject({ playbackRate: 1.2 })
+    expect(audio.play).toHaveBeenCalledTimes(2)
+    expect(FakeAudio.instances).toHaveLength(1)
+    await act(async () => { audio.onended?.() })
+    expect(api.activeSrc).toBeNull()
+  })
   it('reports natural end and failure once, never a replaced clip', async () => {
     await mount()
     const onEnd = vi.fn()

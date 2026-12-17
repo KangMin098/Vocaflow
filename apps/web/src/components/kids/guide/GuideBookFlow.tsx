@@ -64,7 +64,8 @@ function readLeadDefault(childId: string): GuideLeadDefault | null {
 /** reread = 내 책장에서 다시 연 책: 열기·짚기·잇기 없이 읽기(네 방식)와 받아쓰기만. 스스로 근거 판정은 서버가 기록으로 한다. */
 export function GuideBookFlow({ book, childId, actions, shortOnTime = false, reread = false, explore = false, onClose, now = () => new Date() }: { book: GuideBook; childId: string; actions: GuideFlowActions; shortOnTime?: boolean; reread?: boolean; explore?: boolean; onClose: () => void; now?: () => Date }) {
   const guide = book.guide!
-  const { play: rawPlay, stop: stopAudio, playing, activeSrc, position } = useKidsAudio()
+  const { play: rawPlay, stop: stopAudio, playing, activeSrc, position, paused, setSpeed, togglePause } = useKidsAudio()
+  const readerControls = { childId, paused, setSpeed, togglePause }
   const request = useRef(0)
   const stop = useCallback(() => { request.current++; stopAudio() }, [stopAudio])
   useEffect(() => () => { request.current++ }, [])
@@ -145,7 +146,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
   const openPage = book.pages[guide.openPage] ?? book.pages[0]
   const evidence = book.pages[guide.evidencePage] ?? book.pages[0]
 
-  if (explore && !reread && actions.explore && book.exploration) return <StemJourney book={book} unit={book.exploration} submit={actions.explore}
+  if (explore && !reread && actions.explore && book.exploration) return <StemJourney book={book} controls={readerControls} unit={book.exploration} submit={actions.explore}
     play={play} stop={stop} playingAudio={playing ? activeSrc : null} onClose={onClose} />
   if (step === 'closed') { queueMicrotask(onClose); return null }
   return <div className="play-guide-flow" role="dialog" aria-modal="true" aria-label={book.title} data-step={step} data-reread={reread || undefined} data-lead={lead} data-dev-only={book.devOnly || undefined}>
@@ -153,7 +154,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
     {step === 'who' && <GuideWho onPick={picked => { setLead(picked); rememberWho(childId, picked, now()); save({ lead: picked }); go('who') }} />}
     {step === 'meet' && <GuideStoryMeet words={book.meet} names={book.names} pages={book.pages} play={play} onDone={() => { save({ met: book.meet.map(word => word.word) }); go('meet') }} />}
     {step === 'open' && <GuideOpen guide={guide} image={openPage.image} imageAlt={openPage.imageAlt} lead={lead} play={play} onEstimate={value => { setEstimate(value); save({ estimate: value }); go('open') }} />}
-    {step === 'read' && <GuideBookReader book={book} island={guide.island} play={play} stop={stop} startPage={page} onPage={setPage} onMode={mode => save({ readMode: mode })} onFinish={() => go('read')}
+    {step === 'read' && <GuideBookReader key={childId} controls={readerControls} book={book} island={guide.island} play={play} stop={stop} startPage={page} onPage={setPage} onMode={mode => save({ readMode: mode })} onFinish={() => go('read')}
       playingAudio={playing ? activeSrc : null} position={position} />}
     {step === 'check' && !checked && <GuideCheck guide={guide} image={evidence.image} imageAlt={evidence.imageAlt} pages={book.pages.map(p => ({ image: p.image, imageAlt: p.imageAlt }))} lead={lead} play={play} demo={demo}
       onFirstResponse={async (response, assisted) => {
