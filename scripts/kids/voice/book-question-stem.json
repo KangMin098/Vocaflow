@@ -1,0 +1,456 @@
+{
+ "source": "play-book-questions",
+ "media": "/kids/media/book-questions",
+ "clips": [
+  {
+   "id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which colour comes after yellow in the rainbow?",
+   "bookId": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "title": "Seven Colours in a Rainbow",
+   "pages": [
+    2,
+    8,
+    10
+   ],
+   "answerPage": 8,
+   "evidence": "green"
+  },
+  {
+   "id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which colour comes between red and yellow?",
+   "bookId": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "title": "Seven Colours in a Rainbow",
+   "pages": [
+    4,
+    6,
+    14
+   ],
+   "answerPage": 4,
+   "evidence": "orange"
+  },
+  {
+   "id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which colour comes after indigo?",
+   "bookId": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "title": "Seven Colours in a Rainbow",
+   "pages": [
+    10,
+    2,
+    14
+   ],
+   "answerPage": 14,
+   "evidence": "violet"
+  },
+  {
+   "id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal talks in one of the stories?",
+   "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "title": "Bed-Time Stories",
+   "pages": [
+    3,
+    2,
+    4
+   ],
+   "answerPage": 2,
+   "evidence": "frog"
+  },
+  {
+   "id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal flies in the story?",
+   "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "title": "Bed-Time Stories",
+   "pages": [
+    4,
+    5,
+    2
+   ],
+   "answerPage": 4,
+   "evidence": "flying elephant"
+  },
+  {
+   "id": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Who has a long beard?",
+   "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "title": "Bed-Time Stories",
+   "pages": [
+    2,
+    4,
+    3
+   ],
+   "answerPage": 3,
+   "evidence": "beard"
+  },
+  {
+   "id": "ecf67ca5-42a2-4097-a154-627ef8640738-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows breakfast with berries?",
+   "bookId": "ecf67ca5-42a2-4097-a154-627ef8640738",
+   "title": "Let’s have an inside day!",
+   "pages": [
+    2,
+    6,
+    4
+   ],
+   "answerPage": 2,
+   "evidence": "pancake"
+  },
+  {
+   "id": "ecf67ca5-42a2-4097-a154-627ef8640738-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the children dressed like Dad?",
+   "bookId": "ecf67ca5-42a2-4097-a154-627ef8640738",
+   "title": "Let’s have an inside day!",
+   "pages": [
+    7,
+    4,
+    9
+   ],
+   "answerPage": 4,
+   "evidence": "dress up"
+  },
+  {
+   "id": "ecf67ca5-42a2-4097-a154-627ef8640738-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "When do the children snuggle up for stories?",
+   "bookId": "ecf67ca5-42a2-4097-a154-627ef8640738",
+   "title": "Let’s have an inside day!",
+   "pages": [
+    3,
+    2,
+    11
+   ],
+   "answerPage": 11,
+   "evidence": "stories"
+  },
+  {
+   "id": "1b061424-e11b-4b1b-955c-c09efff60681-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which fruit has one large seed in the story?",
+   "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "title": "Eat Fruit of All Colours!",
+   "pages": [
+    3,
+    6,
+    2
+   ],
+   "answerPage": 6,
+   "evidence": "avocado"
+  },
+  {
+   "id": "1b061424-e11b-4b1b-955c-c09efff60681-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which fruit can we eat fresh or dried in the book?",
+   "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "title": "Eat Fruit of All Colours!",
+   "pages": [
+    5,
+    4,
+    3
+   ],
+   "answerPage": 3,
+   "evidence": "dried"
+  },
+  {
+   "id": "1b061424-e11b-4b1b-955c-c09efff60681-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which fruit does the book call pink?",
+   "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "title": "Eat Fruit of All Colours!",
+   "pages": [
+    3,
+    6,
+    5
+   ],
+   "answerPage": 5,
+   "evidence": "Watermelon"
+  },
+  {
+   "id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Who checks the car engine?",
+   "bookId": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+   "title": "Different Occupations",
+   "pages": [
+    3,
+    1,
+    5
+   ],
+   "answerPage": 3,
+   "evidence": "motor"
+  },
+  {
+   "id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Who makes a pair of pants?",
+   "bookId": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+   "title": "Different Occupations",
+   "pages": [
+    2,
+    10,
+    7
+   ],
+   "answerPage": 7,
+   "evidence": "sewing"
+  },
+  {
+   "id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Who watches the workers build a bridge?",
+   "bookId": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+   "title": "Different Occupations",
+   "pages": [
+    9,
+    5,
+    1
+   ],
+   "answerPage": 9,
+   "evidence": "bridge"
+  },
+  {
+   "id": "ad27fc90-c32e-44bd-b496-09755c5901d3-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the plan for the bridge?",
+   "bookId": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+   "title": "Esuuk Builds a Bridge",
+   "pages": [
+    1,
+    5,
+    7
+   ],
+   "answerPage": 5,
+   "evidence": "drew"
+  },
+  {
+   "id": "ad27fc90-c32e-44bd-b496-09755c5901d3-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "When do the friends find out the bridge is bumpy?",
+   "bookId": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+   "title": "Esuuk Builds a Bridge",
+   "pages": [
+    6,
+    3,
+    1
+   ],
+   "answerPage": 6,
+   "evidence": "bumpy"
+  },
+  {
+   "id": "ad27fc90-c32e-44bd-b496-09755c5901d3-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "When does the elephant cross happily?",
+   "bookId": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+   "title": "Esuuk Builds a Bridge",
+   "pages": [
+    3,
+    5,
+    7
+   ],
+   "answerPage": 7,
+   "evidence": "crossing happily"
+  },
+  {
+   "id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "What does the ant want to use to move faster?",
+   "bookId": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "title": "Busy Ants",
+   "pages": [
+    7,
+    3,
+    9
+   ],
+   "answerPage": 3,
+   "evidence": "WHEELS"
+  },
+  {
+   "id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the sweet food the ant likes?",
+   "bookId": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "title": "Busy Ants",
+   "pages": [
+    7,
+    2,
+    6
+   ],
+   "answerPage": 7,
+   "evidence": "cakes"
+  },
+  {
+   "id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the ant slipping through a tiny crack?",
+   "bookId": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "title": "Busy Ants",
+   "pages": [
+    3,
+    7,
+    9
+   ],
+   "answerPage": 9,
+   "evidence": "crack"
+  },
+  {
+   "id": "54a314dd-6261-40cf-996c-ffd9b65dc22c-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the best chair in the house?",
+   "bookId": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "pages": [
+    3,
+    7,
+    2
+   ],
+   "answerPage": 2,
+   "evidence": "chair"
+  },
+  {
+   "id": "54a314dd-6261-40cf-996c-ffd9b65dc22c-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows how the cat gets up a tree?",
+   "bookId": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "pages": [
+    7,
+    2,
+    8
+   ],
+   "answerPage": 7,
+   "evidence": "climb trees"
+  },
+  {
+   "id": "54a314dd-6261-40cf-996c-ffd9b65dc22c-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which big animal belongs to the cat family?",
+   "bookId": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "pages": [
+    4,
+    9,
+    2
+   ],
+   "answerPage": 9,
+   "evidence": "tiger"
+  },
+  {
+   "id": "6e8b3442-1404-4172-865b-3dcd6c5848d9-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the drone flying from roof to roof?",
+   "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "pages": [
+    3,
+    2,
+    8
+   ],
+   "answerPage": 2,
+   "evidence": "roof"
+  },
+  {
+   "id": "6e8b3442-1404-4172-865b-3dcd6c5848d9-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows what can go wrong when a drone flies?",
+   "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "pages": [
+    5,
+    8,
+    3
+   ],
+   "answerPage": 8,
+   "evidence": "crash"
+  },
+  {
+   "id": "6e8b3442-1404-4172-865b-3dcd6c5848d9-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows a delivery from a library?",
+   "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "pages": [
+    10,
+    3,
+    8
+   ],
+   "answerPage": 10,
+   "evidence": "library"
+  },
+  {
+   "id": "5c146c63-ae43-4283-a107-d102a0d080e3-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal keeps its chicks warm under a wing?",
+   "bookId": "5c146c63-ae43-4283-a107-d102a0d080e3",
+   "title": "Walking Together",
+   "pages": [
+    3,
+    4,
+    8
+   ],
+   "answerPage": 3,
+   "evidence": "chicks"
+  },
+  {
+   "id": "5c146c63-ae43-4283-a107-d102a0d080e3-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows an armband being used to check blood pressure?",
+   "bookId": "5c146c63-ae43-4283-a107-d102a0d080e3",
+   "title": "Walking Together",
+   "pages": [
+    5,
+    10,
+    12
+   ],
+   "answerPage": 10,
+   "evidence": "armband"
+  },
+  {
+   "id": "5c146c63-ae43-4283-a107-d102a0d080e3-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the end of the day?",
+   "bookId": "5c146c63-ae43-4283-a107-d102a0d080e3",
+   "title": "Walking Together",
+   "pages": [
+    8,
+    4,
+    12
+   ],
+   "answerPage": 12,
+   "evidence": "bedtime"
+  }
+ ]
+}

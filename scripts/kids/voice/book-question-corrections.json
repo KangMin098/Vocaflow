@@ -1,0 +1,66 @@
+{
+ "source": "play-book-questions",
+ "media": "/kids/media/book-questions",
+ "clips": [
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal has eight legs?",
+   "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "title": "Let's Count Legs",
+   "pages": [
+    6,
+    3,
+    7
+   ],
+   "answerPage": 7,
+   "evidence": "Spider"
+  },
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-q3-v2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows a snake instead of a branch?",
+   "bookId": "0793464b-8211-455e-963f-045fc98ce301",
+   "title": "Sleepy Mr Sloth",
+   "pages": [
+    8,
+    6,
+    4
+   ],
+   "answerPage": 8,
+   "evidence": "snake"
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-q2-v2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the dog finding the child?",
+   "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+   "title": "The Mango Tree",
+   "pages": [
+    4,
+    5,
+    3
+   ],
+   "answerPage": 5,
+   "evidence": "dog"
+  },
+  {
+   "id": "6e8b3442-1404-4172-865b-3dcd6c5848d9-q1-v2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows three drones above the rooftops?",
+   "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "pages": [
+    3,
+    10,
+    8
+   ],
+   "answerPage": 10,
+   "evidence": "library"
+  }
+ ]
+}

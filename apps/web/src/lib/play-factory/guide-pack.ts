@@ -259,6 +259,11 @@ export function islandEnglishCheck(g: PlayGuidePack, bookWords: readonly string[
   return { blocking, warnings: [] }
 }
 
+// 기존 초안은 내부 삽화 번호를 썼다. 안내에서는 1부터 세는 쪽수로 맞춘다.
+export function pointPageText(text: string, index: number): string {
+  return text.replace(/\d+쪽/g, token => token === String(index) + '쪽' ? String(index + 1) + '쪽' : token)
+}
+
 const STOP = new Set(['a', 'an', 'the', 'is', 'are', 'do', 'does', 'you', 'which', 'what', 'where', 'who', 'how', 'many', 'and', 'or', 'here', 'there', 'it', 'this', 'that', 'i', 'can', 'see', 'one', 'two', 'three'])
 const keyWords = (s: string | undefined) => new Set((s ?? '').toLowerCase().match(/[a-z]+/g)?.filter((w) => !STOP.has(w)).map((w) => w.replace(/s$/, '')) ?? [])
 
@@ -280,7 +285,7 @@ export function loopCoherence(g: PlayGuidePack): string[] {
     const q = keyWords(loop.question_en)
     const p = keyWords(point.en)
     if (q.size && ![...p].some((w) => q.has(w))) out.push('coherence.point_not_loop')
-    if (LOOP_RULES[loop.kind]?.needsNotes && !(point.parentKo ?? '').includes(String(loop.evidence_page) + '쪽')) out.push('coherence.point_page')
+    if (LOOP_RULES[loop.kind]?.needsNotes && !pointPageText(point.parentKo ?? '', loop.evidence_page).match(/\d+쪽/g)?.includes(String(loop.evidence_page + 1) + '쪽')) out.push('coherence.point_page')
   }
   const opts = (loop.options ?? []).map((o) => String(o).toLowerCase())
   const ans = loop.check?.answer

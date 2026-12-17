@@ -3,7 +3,7 @@
 // 정답(check.answer·쪽 주석의 group·order)은 화면 값에 싣지 않는다 — 판정은 서버(judgeGuideCheck)에서만.
 // 계약 판 0 기준. 「계약 판 N에서 없앨 것」 주석이 붙은 부분은 어드민 판이 오면 지운다(PLAY_CONTRACT_HANDOFF 요청 칸).
 import type { CheckMethod, GuideLoop, GuideMoment, LinkKind, LoopKind, LoopValue, PageNotes, PlayGuidePack } from '@/lib/play-factory/guide-pack'
-import { LATER_LINE_TEMPLATES } from '@/lib/play-factory/guide-pack'
+import { LATER_LINE_TEMPLATES, pointPageText } from '@/lib/play-factory/guide-pack'
 import { judgeDragGroup, judgeOrderScenes, judgePick, judgeTapCount, judgeTapFind } from '@/lib/play-factory/loop-check'
 import { guideClipSrc } from './voice'
 
@@ -61,6 +61,7 @@ export function guideUsable(pack: PlayGuidePack | null | undefined): pack is Pla
 export function toGuideView(bookId: string, revision: number, pack: PlayGuidePack, pageCount: number): GuideView | null {
   if (!guideUsable(pack)) return null
   const loop = pack.loop
+  const point = pack.moments?.point
   const notes: PageNotes | undefined = pack.page_notes && pack.page_notes.page === loop.evidence_page ? pack.page_notes : undefined
   const items = (notes?.items ?? []).map((item, i) => ({ id: `i${i}`, label: item.label, x: item.x, y: item.y }))
   const groups = [...new Set((notes?.items ?? []).map(item => item.group).filter((g): g is string => typeof g === 'string' && g.length > 0))]
@@ -82,7 +83,7 @@ export function toGuideView(bookId: string, revision: number, pack: PlayGuidePac
     groups: stable(groups, g => g), countChoices,
     moments: {
       open: momentView(pack.moments?.open, voice.open),
-      point: momentView(pack.moments?.point, voice.point),
+      point: momentView(point && { ...point, parentKo: pointPageText(point.parentKo, loop.evidence_page) }, voice.point),
       link: momentView(pack.moments?.link, voice.link),
     },
     linkKind: pack.linkKind ?? null,

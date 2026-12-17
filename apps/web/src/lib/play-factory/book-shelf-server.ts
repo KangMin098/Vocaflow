@@ -10,6 +10,7 @@ import { checkBookBundle, wordlessTexts, type BundleCheck, type PlayBookBundleEl
 import { englishTokens, gatedStoryWords, storyWordLookups } from './guide-words'
 import { guidePublishGate, guideTexts, type GateResult, type GuideReview, type PlayGuidePack } from './guide-pack'
 import { pageNotesSha } from './dev-release'
+import { hasSupersededAudio } from './book-question-pilot'
 import { appendGuideReview, confirmPageNotes, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes, type GuideReviewInput } from './guide-review'
 import { PLAY_SHELF_LEVELS, PLAY_SHELF_TOPICS, measureBookFit, rankShelfCandidates, type BookFit, type ShelfCandidate, type ShelfCatalogRow } from './book-shelf'
 
@@ -228,6 +229,7 @@ export async function listPlayBundles(client = createAdminClient() as unknown as
 export async function reviewPlayBundle(actor: string, id: string, revision: number, decision: 'approved' | 'rejected', note: string, client = createAdminClient() as unknown as SupabaseClient): Promise<BundleRow> {
   if (decision === 'approved') {
     const row = await bundleById(id, client)
+    if (hasSupersededAudio(row.book_id, row.elements.motto_questions)) throw new Error('독립 검수에서 반려된 질문 음성을 교체한 뒤 다시 검수해 주세요.')
     if (row.elements.guide) {
       const gate = await guideGateFor(row.book_id, row.elements, row.revision, client)
       if (!gate.ok) throw new Error(`이끎 발행 관문을 통과하지 못해 승인할 수 없습니다: ${gate.reasons.join(', ')}`)

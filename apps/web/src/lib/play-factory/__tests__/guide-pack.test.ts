@@ -121,6 +121,12 @@ describe('loop coherence (2판 C2-2 · 독립 검토 V2-1)', () => {
     const bad = { ...g, moments: { ...g.moments!, open: { ...g.moments!.open!, en: 'Where is the dog?' }, point: { ...g.moments!.point!, en: 'Is the bird red?' } } }
     expect(gate(bad).reasons).toEqual(expect.arrayContaining(['ready.coherence.open_not_loop', 'ready.coherence.point_not_loop']))
   })
+  it('accepts displayed page 5 for illustration index 4 but never a suffix of page 14', () => {
+    const g = coherent()
+    const issues = (parentKo: string) => guideReadiness({ ...g, moments: { ...g.moments!, point: { ...g.moments!.point!, parentKo } } }).missing
+    expect(issues('5쪽 고양이를 세어 보자.')).not.toContain('coherence.point_page')
+    expect(issues('14쪽 고양이를 세어 보자.')).toContain('coherence.point_page')
+  })
   it('blocks a point that does not name the evidence page, an answer outside options, and a leftover v1 question', () => {
     const g = coherent()
     expect(guideReadiness({ ...g, moments: { ...g.moments!, point: { ...g.moments!.point!, parentKo: '고양이를 세어 보자.' } } }).missing).toContain('coherence.point_page')

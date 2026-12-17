@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-factory/slate-progress.ts
 import { bundleToTodayBook, type ShelfBook, type ShelfBundleRow } from '../play-content/today-book-shelf'
 import { bundleRelease } from './release-marker'
+import { hasSupersededAudio } from './book-question-pilot'
 import { checkBookMaterials } from './book-bundle'
 
 export type SlateBook = ShelfBook & {
@@ -18,7 +19,7 @@ export function slateProgress(books: SlateBook[]) {
     const pages = e.page_words ?? []
     const voiced = new Set(e.narration?.filter(n => n.audio?.trim()).map(n => n.page))
     const recorded = pages.filter(p => voiced.has(p.page)).length
-    const questions = !!e.motto_questions && checkBookMaterials({ motto_questions: e.motto_questions }, 0).length === 0
+    const questions = !!e.motto_questions && !hasSupersededAudio(book.id, e.motto_questions) && checkBookMaterials({ motto_questions: e.motto_questions }, 0).length === 0
     const dev = bundleRelease(e) === 'dev'
     return [{
       id: book.id, title: book.title, stem: book.slate.stem, published: book.status === 'published',

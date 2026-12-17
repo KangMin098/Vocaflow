@@ -1,0 +1,45 @@
+// scripts/kids/voice/__tests__/slate-directions.test.mjs
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { prepareDirections } from '../slate-directions.mjs'
+
+const book = {
+  id: 'frog', title: 'Frog', age_band: 'kids', license: 'CC BY 4.0', slate: { stem: true },
+  illustrations: [{ idx: 2, alt: 'A frog jumps.' }, { idx: 0, alt: 'Hello!' }, { idx: 1 }],
+  bundles: [{ status: 'draft', revision: 2, elements: { level: 2, story: { source: 'original' } } }],
+}
+
+test('only active, unvoiced original drafts are prepared in narration order', () => {
+  const rows = [book, { ...book, id: 'old' }, { ...book, id: 'out', slate: { excluded: false } },
+    { ...book, id: 'other', bundles: [{ ...book.bundles[0], edition_id: 'other' }] },
+    { ...book, id: 'approved', bundles: [...book.bundles, { ...book.bundles[0], revision: 3, status: 'approved' }] },
+    { ...book, id: 'nc', license: 'CC BY-NC 4.0' }]
+  const result = prepareDirections(rows, new Set(['old']))
+  assert.deepEqual(result.directions.map(d => d.book_id), ['frog'])
+  assert.deepEqual(result.directions[0].sentences.map(s => s.text), ['Hello!', 'A frog jumps.'])
+  assert.deepEqual(result.holds.map(h => h.reason), ['revision', 'revision', 'rights_review'])
+  assert.equal(prepareDirections(rows, new Set(), new Set(['old'])).directions[0].book_id, 'old')
+})
+
+const read = name => JSON.parse(readFileSync(new URL('../' + name, import.meta.url), 'utf8'))
+test('new STEM questions and corrected prompts preserve distinct choices and original audio paths', () => {
+  const clips = read('book-question-stem.json').clips
+  const changes = read('book-question-corrections.json').clips
+  assert.equal(clips.length, 30)
+  assert.equal(changes.length, 4)
+  assert.equal(new Set(clips.map(c => c.bookId)).size, 10)
+  for (const c of [...clips, ...changes]) {
+    assert.ok(c.pages.includes(c.answerPage))
+    assert.equal(new Set(c.pages).size, c.pages.length)
+    assert.ok(c.lang === 'en' && c.text.endsWith('?') && c.evidence)
+    if (clips.includes(c)) assert.equal(clips.filter(x => x.bookId === c.bookId).length, 3)
+  }
+  const originals = [...read('book-question-lines.json').clips, ...clips]
+  for (const c of changes) {
+    const old = originals.find(x => x.id === c.id.replace(/-v2$/, ''))
+    assert.ok(old)
+    assert.equal(c.text === old.text, c.id === old.id)
+  }
+  assert.equal(changes.find(c => c.evidence === 'Spider').answerPage, 7)
+})
