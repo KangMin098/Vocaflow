@@ -357,6 +357,43 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await page.getByRole('button', { name: '이 쪽 다시 듣기' }).click()
   await expect.poll(() => fetched.filter(f => f.includes('story/')).length, { timeout: 20_000 }).toBeGreaterThanOrEqual(2)
   await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).filter(x => x.startsWith('ended')).length, { timeout: 20_000 }).toBeGreaterThanOrEqual(2)
+  await page.setViewportSize({ width: 390, height: 640 })
+  await flow.getByRole('button', { name: '읽기 설정' }).click()
+  await flow.getByRole('button', { name: '글자 크기 140%' }).click()
+  await flow.getByRole('button', { name: '낱말 간격 넓히기' }).click()
+  await page.keyboard.press('Escape')
+  await flow.getByRole('button', { name: '이 쪽 다시 듣기' }).click()
+  const pause = flow.getByRole('button', { name: '일시 정지' })
+  await expect(pause).toBeInViewport({ ratio: 1 })
+  await pause.click()
+  const resume = flow.getByRole('button', { name: '이어서 듣기' })
+  await expect(resume).toBeVisible()
+  await expect(flow.locator('.guide-reader-sentence[data-lit] button').first()).toBeInViewport({ ratio: 1 })
+  await expect.poll(() => flow.locator('.guide-reader-picture').evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(80)
+  await page.screenshot({ path: path.join(shotDir, 'transport-390.png') })
+  for (const width of [320, 390, 820]) {
+    await page.setViewportSize({ width, height: 640 })
+    await flow.evaluate(el => { el.scrollTop = el.scrollHeight })
+    await expect(resume).toBeInViewport({ ratio: 1 })
+    await expect(flow.getByRole('button', { name: '재생 멈추기' })).toBeInViewport({ ratio: 1 })
+    if (width <= 390) {
+      const covered = await flow.locator('.reader-transport button, .reader-settings>button, .play-guide-close').evaluateAll(buttons =>
+        buttons.filter(button => {
+          const rect = button.getBoundingClientRect()
+          return !button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
+        }).map(button => button.getAttribute('aria-label')))
+      expect(covered).toEqual([])
+    }
+    expect(await smallTargets(page)).toEqual([])
+  }
+  await resume.click()
+  await flow.getByRole('button', { name: '재생 멈추기' }).click()
+  await expect(flow.locator('.reader-transport')).toHaveCount(0)
+  await page.setViewportSize({ width: 1180, height: 820 })
+  await flow.getByRole('button', { name: '읽기 설정' }).click()
+  await flow.getByRole('button', { name: '글자 크기 100%' }).click()
+  await flow.getByRole('button', { name: '낱말 간격 넓히기' }).click()
+  await page.keyboard.press('Escape')
   const before = (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).length
   const storyFetches = fetched.length
   await page.getByRole('button', { name: 'cats 다시 듣기' }).first().click()

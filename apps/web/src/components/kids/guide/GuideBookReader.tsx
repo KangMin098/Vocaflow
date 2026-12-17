@@ -300,6 +300,33 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   useEffect(() => {
     if (mode !== 'echo' && focused && focusAt >= 0 && (wordSentence >= 0 || (lit !== null && lit >= 0))) select(focusAt)
   }, [mode, focused, focusAt, wordSentence, lit])
+  // 연속 듣기 중 긴 본문과 늦게 뜨는 삽화가 현재 문장을 밀어낼 때만 읽기 영역을 옮긴다.
+  useEffect(() => {
+    const text = rangeText.current
+    const flow = text?.closest<HTMLElement>('.play-guide-flow')
+    if (!text || !flow || (lit === null && wordAt === null && !(picking && queue !== null))) return
+    const reveal = () => {
+      const line = text.querySelector<HTMLElement>('[data-word-lit], [data-lit]') ?? (lit === -1 ? text : null)
+      if (!line) return
+      const words = Array.from(line.querySelectorAll('button'))
+      const first = (words[0] ?? line).getBoundingClientRect()
+      const last = (words.at(-1) ?? line).getBoundingClientRect()
+      const bounds = flow.getBoundingClientRect()
+      const top = bounds.top + 84, bottom = bounds.bottom - 12
+      if (bottom <= top) return
+      const pictureTop = text.parentElement?.getBoundingClientRect().top
+      // 아래쪽에서 재생을 눌러 삽화가 가려졌다면, 그림과 문장이 함께 들어갈 때만 둘 다 보인다.
+      if (pictureTop !== undefined && pictureTop < top && last.bottom - pictureTop <= bottom - top) flow.scrollTop += pictureTop - top
+      else if (first.top < top || last.bottom - first.top > bottom - top) flow.scrollTop += first.top - top
+      else if (last.bottom > bottom) flow.scrollTop += last.bottom - bottom
+    }
+    reveal()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(reveal)
+    observer.observe(text.parentElement ?? text)
+    observer.observe(flow)
+    return () => observer.disconnect()
+  }, [page, lit, queue, wordAt, picking, visibleText, prefs.size, prefs.spaced])
   if (!current) return null
   // 쪽 단위 음성에는 문장 경계가 없다. 전체 글을 보여 주고, 정지 후 문장 탐색을 다시 연다.
   const single = focused && !(queue !== null && !aligned && !sentenceTimings?.[page]?.length)
@@ -335,6 +362,12 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     onKeyDown={e => {
       if (range && e.key === 'Escape' && !e.isPropagationStopped()) { e.stopPropagation(); toggleRange() }
     }}>
+    {(queue !== null || wordAt !== null || (tapped !== null && playingAudio) || echo === 'speak') && <div className="reader-transport" role="group" aria-label="낭독 조절">
+      {controls && echo !== 'speak' && <button type="button" disabled={!playingAudio} aria-label={controls.paused ? '이어서 듣기' : '일시 정지'} onClick={() => void controls.togglePause()}>
+        {controls.paused ? <Play size={32} aria-hidden /> : <Pause size={32} aria-hidden />}
+      </button>}
+      <button type="button" aria-label="재생 멈추기" onClick={interrupt}><Square size={26} fill="currentColor" aria-hidden /></button>
+    </div>}
     <div className="reader-header">
     <div className="guide-reader-modes" role="radiogroup" aria-label="읽는 방식">
       {modes.map(item => {
@@ -395,10 +428,6 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
         {!range && paragraphs.length > 1 && <button type="button" className="guide-reader-tool" aria-label="선택한 문단 듣기" onClick={paragraph}><Pilcrow size={34} aria-hidden /></button>}
         {!range && page + 1 < book.pages.length && <button type="button" className="guide-reader-tool" aria-label="여기서 끝까지 듣기" aria-pressed={continuous} onClick={() => continuous ? interrupt() : playPage(true)}><ListMusic size={36} aria-hidden /></button>}
       </>}
-      {controls && playingAudio && (queue !== null || wordAt !== null || tapped !== null) && <button type="button" className="guide-reader-tool" aria-label={controls.paused ? '이어서 듣기' : '일시 정지'} onClick={() => void controls.togglePause()}>
-        {controls.paused ? <Play size={32} aria-hidden /> : <Pause size={32} aria-hidden />}
-      </button>}
-      {(queue !== null || echo === 'speak') && <button type="button" className="guide-reader-tool" aria-label="재생 멈추기" onClick={interrupt}><Square size={30} fill="currentColor" aria-hidden /></button>}
       <button type="button" className="guide-reader-tool" onClick={() => go(page - 1)} disabled={page === 0} aria-label="앞 쪽"><ChevronLeft size={40} aria-hidden /></button>
       {!range && hasSound && mode !== 'alone' && mode !== 'echo' && <button type="button" className="guide-reader-tool" onClick={() => playPage()} aria-label="이 쪽 다시 듣기"><RotateCcw size={36} aria-hidden /></button>}
       {!range && canWalkWords && !capturing && mode !== 'walk' && <button type="button" className="guide-reader-tool" aria-pressed={wordAt !== null} onClick={() => { if (wordAt !== null) interrupt(); else sequence(wordClips.flatMap((url, index) => url ? [{ url, index }] : []), 'word') }} aria-label="낱말마다 짚어 읽기"><Pointer size={36} aria-hidden /></button>}
