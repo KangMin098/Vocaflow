@@ -13,12 +13,13 @@ import './guide-flow.css'
 interface Props {
   book: RereadBook
   childId: string | null
+  reread?: boolean
   initial?: TodayBookMode
   onMode?: (mode: TodayBookMode) => void
   onFinish: () => void
 }
 
-export function TodayBookReader({ book, childId, initial, onMode, onFinish }: Props) {
+export function TodayBookReader({ book, childId, reread, initial, onMode, onFinish }: Props) {
   // 질문과 보호자 자료는 재생기·음성 보관함에 넘기지 않는다.
   const reader = useMemo<GuideBook>(() => {
     const pages = book.pages.map(({ image, imageAlt, text, audio, voice }) => ({ image: flatArt(image), imageAlt, text, audio, voice }))
@@ -34,7 +35,7 @@ export function TodayBookReader({ book, childId, initial, onMode, onFinish }: Pr
   const change = useCallback((mode: BookReadMode) => {
     if (mode !== 'alone') onMode?.(mode === 'together' ? 'together' : 'aloud')
   }, [onMode])
-  return <GuideBookReader book={reader} island={book.level} todayMode={initial === 'aloud' ? 'listen' : initial}
+  return <GuideBookReader book={reader} reread={reread} island={book.level} todayMode={initial === 'aloud' ? 'listen' : initial}
     controls={audio.readerControls} stop={audio.stop} playingAudio={audio.playing ? audio.activeSrc : null} position={audio.position}
     play={(src, options) => {
       // 혼자 읽기 중 낱말·문장·낱말 순차 듣기도 도움이다.

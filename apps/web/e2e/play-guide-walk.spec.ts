@@ -31,7 +31,7 @@ test.beforeAll(async () => {
   mkdirSync(shotDir, { recursive: true })
 })
 
-async function open(page: Page, errors: string[], fixture: '' | 'shelf' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone' | 'today-long') {
+async function open(page: Page, errors: string[], fixture: '' | 'shelf-long' | 'shelf' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone' | 'today-long') {
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
@@ -42,7 +42,7 @@ async function open(page: Page, errors: string[], fixture: '' | 'shelf' | 'rerea
   })
   await page.goto(fixture ? `/?fixture=${fixture}` : '/')
   await page.addScriptTag({ content: script })
-  if (fixture === 'shelf') await page.getByRole('button', { name: 'Birds 다시 읽기' }).click()
+  if (fixture.startsWith('shelf')) await page.getByRole('button', { name: 'Birds 다시 읽기' }).click()
   if (fixture.startsWith('today')) await page.locator('[data-destination="today-book"]').click()
   await expect(page.locator('.play-guide-flow')).toBeVisible()
 }
@@ -311,6 +311,10 @@ for (const viewport of [{ width: 1180, height: 820, name: 'landscape' }, { width
     await expect(again.locator('.play-guide-flow')).toHaveAttribute('data-reread', 'true')
     expect(await step(again)).toBe('read')
     await again.screenshot({ path: path.join(shotDir, `${viewport.name}-reread.png`) })
+    await again.getByRole('button', { name: /^그림으로 쪽 찾기/ }).click()
+    await again.getByRole('button', { name: '3쪽', exact: true }).click()
+    await expect(again.getByRole('button', { name: '다 읽었어요', exact: true })).toBeVisible()
+    expect(await step(again)).toBe('read')
     expect(errors2).toEqual([])
   })
 }
@@ -477,6 +481,35 @@ test('home shelf opens a finished today book with no new scores', async ({ page 
   await cover.click()
   await page.keyboard.press('Escape')
   await expect(cover).toBeFocused()
+  expect(await page.evaluate(() => (window as unknown as { __walk: unknown }).__walk)).toMatchObject({ saves: [], checks: [], dictations: [] })
+  expect(errors).toEqual([])
+})
+
+test('shelf bookmarks jump directly to saved scenes without finishing the book', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const errors: string[] = []
+  await open(page, errors, 'shelf-long')
+  const trigger = page.getByRole('button', { name: /^그림으로 쪽 찾기/ })
+  const panel = page.getByRole('dialog', { name: '그림으로 쪽 찾기' })
+  for (const n of [7, 18]) {
+    await trigger.click()
+    await panel.getByRole('button', { name: `${n}쪽`, exact: true }).click()
+    await page.getByRole('button', { name: '이 쪽 책갈피' }).click()
+  }
+  await page.getByRole('button', { name: '책 닫기', exact: true }).click()
+  await page.getByRole('button', { name: 'Birds 다시 읽기' }).click()
+  await trigger.click()
+  await panel.getByRole('button', { name: '책갈피만 보기, 2개' }).click()
+  await expect(panel.locator('.reader-pages-grid button')).toHaveCount(2)
+  expect(await smallTargets(page)).toEqual([])
+  expect(await visibleHangul(page)).toEqual([])
+  await page.screenshot({ path: path.join(shotDir, 'saved-scenes-390.png') })
+  await panel.getByRole('button', { name: '18쪽, 책갈피' }).click()
+  await expect(trigger).toHaveAccessibleName('그림으로 쪽 찾기, 18쪽 중 18쪽')
+  await trigger.click()
+  await expect(panel.locator('.reader-pages-grid button')).toHaveCount(18)
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
   expect(await page.evaluate(() => (window as unknown as { __walk: unknown }).__walk)).toMatchObject({ saves: [], checks: [], dictations: [] })
   expect(errors).toEqual([])
 })

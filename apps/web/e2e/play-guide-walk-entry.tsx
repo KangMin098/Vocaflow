@@ -77,9 +77,9 @@ if (fixture === 'stem') {
 const host = document.getElementById('root')!
 host.setAttribute('data-fixture-only', 'no-db')
 const today = fixture === 'today' || fixture === 'today-alone' || fixture === 'today-long'
-const story = fixture === 'today-long' ? Array.from({ length: 18 }, (_, i) => book.pages[i % book.pages.length]) : book.pages.slice(0, 2)
+const story = fixture === 'today-long' || fixture === 'shelf-long' ? Array.from({ length: 18 }, (_, i) => book.pages[i % book.pages.length]) : book.pages.slice(0, 2)
 const early = fixture === 'today'
-createRoot(host).render(fixture === 'shelf' ? <GuideHomeShelf childId={childId} actions={{
+createRoot(host).render(fixture === 'shelf' || fixture === 'shelf-long' ? <GuideHomeShelf childId={childId} actions={{
   ...actions, books: async () => [], mail: async () => [], readBooks: async () => [], linkDone: async () => null,
   rereads: async () => [{ id: book.id, title: book.title, level: 1, cover: story[0].image, pages: story.map(p => ({ ...p, audio: p.audio! })) }],
 }} /> : today ? <PlayTodayBook childId={childId} pick={{

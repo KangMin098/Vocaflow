@@ -55,7 +55,7 @@ function RereadDialog({ book, childId, close }: { book: RereadBook; childId: str
   return <dialog ref={dialog} className="kids-today-book play-guide-flow" aria-label={book.title} onCancel={close}
     style={{ width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none', border: 0, margin: 0 }}>
     <button type="button" className="play-guide-close" aria-label="책 닫기" onClick={close}><X size={32} /></button>
-    <TodayBookReader book={book} childId={childId} onFinish={close} />
+    <TodayBookReader reread book={book} childId={childId} onFinish={close} />
   </dialog>
 }
 

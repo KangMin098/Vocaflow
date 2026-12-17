@@ -38,6 +38,7 @@ const MODES: { mode: BookReadMode; label: string; icon: (size: number) => React.
 
 /** 추가 props: 지금 재생 중인 소리(불빛·이어 듣기용), 문장 시각(계약 판 2 자리), 도움 기록. */
 export type GuideBookReaderProps = GuideReaderProps & {
+  reread?: boolean
   controls?: ReaderControls
   todayMode?: 'listen' | 'together' | 'alone'
   pageArt?: (page: number) => React.ReactNode
@@ -66,7 +67,7 @@ function useClipSeconds(src: string | null): number | null {
   return seconds
 }
 
-export function GuideBookReader({ book, island, play, stop, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt }: GuideBookReaderProps) {
+export function GuideBookReader({ book, island, play, stop, reread = false, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt }: GuideBookReaderProps) {
   const anyAudio = book.pages.some(page => page.audio || page.voice?.length)
   // 두 벌 낭독: clear 가 빠진 문장이 있으면 섬 1~2 에서 듣기를 열지 않고(계약 §12), 따라 읽기는 clear 만 쓰므로 어느 섬이든 닫는다
   const clearShort = !!book.twoVoice && !!book.clearMissing
@@ -454,7 +455,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
       : recorder.status === 'unavailable' ? '녹음 없이 따라 말해도 돼요.'
       : book.narrationMissing ? '이 책은 아직 소리가 없어요. 글을 보며 읽어요.' : ''}</p>
     <ReaderPages key={JSON.stringify([controls?.childId, book.id, book.revision])} book={book} page={page}
-      through={through} childId={controls?.childId} disabled={capturing} stop={interrupt} go={go} />
+      through={reread ? book.pages.length - 1 : through} childId={controls?.childId} disabled={capturing} stop={interrupt} go={go} />
     </div>
   </section>
 }

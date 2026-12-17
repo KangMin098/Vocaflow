@@ -112,7 +112,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
     {step === 'who' && <GuideWho onPick={picked => { setLead(picked); rememberWho(childId, picked, now()); save({ lead: picked }); go('who') }} />}
     {step === 'meet' && <GuideStoryMeet words={book.meet} names={book.names} pages={book.pages} play={play} onDone={() => { save({ met: book.meet.map(word => word.word) }); go('meet') }} />}
     {step === 'open' && <GuideOpen guide={guide} image={openPage.image} imageAlt={openPage.imageAlt} lead={lead} play={play} onEstimate={value => { setEstimate(value); save({ estimate: value }); go('open') }} />}
-    {step === 'read' && <GuideBookReader key={childId} controls={readerControls} book={book} island={guide.island} play={play} stop={stop} startPage={page} onPage={setPage} onMode={mode => save({ readMode: mode })} onFinish={() => go('read')}
+    {step === 'read' && <GuideBookReader key={childId} reread={reread} controls={readerControls} book={book} island={guide.island} play={play} stop={stop} startPage={page} onPage={setPage} onMode={mode => save({ readMode: mode })} onFinish={() => go('read')}
       playingAudio={playing ? activeSrc : null} position={position} />}
     {step === 'check' && !checked && <GuideCheck guide={guide} image={evidence.image} imageAlt={evidence.imageAlt} pages={book.pages.map(p => ({ image: p.image, imageAlt: p.imageAlt }))} lead={lead} play={play} demo={demo}
       onFirstResponse={async (response, assisted) => {

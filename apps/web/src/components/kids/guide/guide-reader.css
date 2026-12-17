@@ -28,7 +28,12 @@
 .reader-pages dialog[open]{display:flex;flex-direction:column}
 .reader-pages dialog::backdrop{background:#171531ad}
 .reader-pages-bar{padding:10px 14px 10px 24px;font:800 20px/1 system-ui;background:#302d52;color:#fff}
-.reader-pages-bar button{margin-left:auto;background:#504b73}
+.reader-pages-bar button{background:#504b73}
+.reader-pages-bar button:first-of-type{margin-left:auto}
+.reader-pages-bar:has([aria-pressed]){padding-inline:10px;gap:6px;font-size:clamp(15px,4vw,20px)}
+.reader-pages-bar:has([aria-pressed])>svg{display:none}
+.reader-pages-bar button[aria-pressed]{padding-inline:10px;gap:5px}
+.reader-pages-grid:has(>button:only-child){width:min(100%,240px);box-sizing:border-box;align-self:center}
 .reader-pages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(96px,100%),1fr));gap:12px;overflow-y:auto;overscroll-behavior:contain;padding:18px}
 .reader-pages-grid:has(>button:nth-child(2):last-child){width:min(100%,410px);box-sizing:border-box;align-self:center}
 .reader-pages-grid button{flex-direction:column;position:relative;padding:6px 6px 9px;min-width:0;gap:6px;background:#fff;color:#302d52;box-shadow:0 3px #cec6b8}
