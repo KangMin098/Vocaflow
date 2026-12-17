@@ -113,14 +113,24 @@ export function premeetWords(elements: unknown, pages: readonly { image: string 
 const BUNDLE_PAGE = 1000
 const BUNDLE_PAGES = 20
 
-async function readRows(db: SupabaseClient, statuses: string[]): Promise<{ bundles: BundleRow[]; books: Map<string, BookRow> }> {
-  // 판(revision)이 쌓여도 책이 빠지지 않게 1000행씩 끝까지 읽는다(최대 BUNDLE_PAGES 쪽 — 넘으면 경고).
-  const latest = new Map<string, BundleRow>()
+export async function readGuideRows(db: SupabaseClient, statuses: string[]): Promise<{ bundles: BundleRow[]; books: Map<string, BookRow> }> {
+  // 꾸러미가 수백 권으로 늘어도 이끎(guide)이 붙은 것만 본문을 읽는다(2026-12-17: 496권 중 24권).
+  // 1) 판 번호만 가볍게 끝까지 읽어 책마다 최신 판을 정하고 2) guide 가 있는 행의 본문을 읽어 최신 판과 같은 것만 남긴다
+  //    — 최신 판에 guide 가 없으면 옛 판의 guide 로 되살리지 않는다(전과 같은 뜻).
+  const newest = new Map<string, number>()
   for (let page = 0; ; page++) {
     if (page >= BUNDLE_PAGES) { console.warn('[guide] play_book_bundles 행이 읽기 한도를 넘었다', BUNDLE_PAGES * BUNDLE_PAGE); break }
-    const bundles = await db.from('play_book_bundles').select('book_id,status,revision,elements').in('status', statuses).order('book_id').order('revision', { ascending: false }).range(page * BUNDLE_PAGE, page * BUNDLE_PAGE + BUNDLE_PAGE - 1)
+    const heads = await db.from('play_book_bundles').select('book_id,revision').in('status', statuses).order('book_id').order('revision', { ascending: false }).range(page * BUNDLE_PAGE, page * BUNDLE_PAGE + BUNDLE_PAGE - 1)
+    if (heads.error || !Array.isArray(heads.data)) return { bundles: [], books: new Map() }
+    for (const row of heads.data as { book_id: string; revision: number }[]) if (!newest.has(row.book_id)) newest.set(row.book_id, row.revision)
+    if (heads.data.length < BUNDLE_PAGE) break
+  }
+  const latest = new Map<string, BundleRow>()
+  for (let page = 0; ; page++) {
+    if (page >= BUNDLE_PAGES) break
+    const bundles = await db.from('play_book_bundles').select('book_id,status,revision,elements').in('status', statuses).not('elements->guide', 'is', null).order('book_id').order('revision', { ascending: false }).range(page * BUNDLE_PAGE, page * BUNDLE_PAGE + BUNDLE_PAGE - 1)
     if (bundles.error || !Array.isArray(bundles.data)) return { bundles: [], books: new Map() }
-    for (const row of bundles.data as BundleRow[]) if (!latest.has(row.book_id)) latest.set(row.book_id, row)
+    for (const row of bundles.data as BundleRow[]) if (newest.get(row.book_id) === row.revision && !latest.has(row.book_id)) latest.set(row.book_id, row)
     if (bundles.data.length < BUNDLE_PAGE) break
   }
   const ids = [...latest.keys()]
@@ -134,7 +144,7 @@ async function readRows(db: SupabaseClient, statuses: string[]): Promise<{ bundl
 export async function loadGuidePack(bookId: string, childId: string): Promise<{ pack: PlayGuidePack; revision: number; title: string; premeet: string[]; layers: Record<string, 'curriculum' | 'story'>; bookCounts: Record<string, number> } | null> {
   const db = createAdminClient() as unknown as SupabaseClient
   const dev = devGuideBranchOpen(childId)
-  const { bundles, books } = await readRows(db, dev ? ['approved', 'draft'] : ['approved'])
+  const { bundles, books } = await readGuideRows(db, dev ? ['approved', 'draft'] : ['approved'])
   const row = bundles.find(item => item.book_id === bookId)
   if (!row?.elements.guide) return null
   if (!guideReadable(row, childId).ok) return null
@@ -151,7 +161,7 @@ export interface MetScene { word: string; bookId: string; sound: string | null; 
 export async function loadMetScenes(childId: string, wanted: ReadonlyMap<string, string>): Promise<(MetScene & { answer: 0 | 1 })[]> {
   if (!wanted.size) return []
   const db = createAdminClient() as unknown as SupabaseClient
-  const { bundles, books } = await readRows(db, devGuideBranchOpen(childId) ? ['approved', 'draft'] : ['approved'])
+  const { bundles, books } = await readGuideRows(db, devGuideBranchOpen(childId) ? ['approved', 'draft'] : ['approved'])
   return [...wanted].flatMap(([word, bookId]) => {
     const row = bundles.find(item => item.book_id === bookId), book = books.get(bookId)
     if (!row || !book || !guideReadable(row, childId).ok) return []
@@ -170,7 +180,7 @@ export async function loadGuideBooks(childId: string, now: Date = new Date()): P
   try {
     const db = createAdminClient() as unknown as SupabaseClient
     const dev = devGuideBranchOpen(childId)
-    const { bundles, books } = await readRows(db, dev ? ['approved', 'draft'] : ['approved'])
+    const { bundles, books } = await readGuideRows(db, dev ? ['approved', 'draft'] : ['approved'])
     const rawByBook = new Map<string, BundleRow>()
     const result = bundles.flatMap(row => {
       const book = books.get(row.book_id)
