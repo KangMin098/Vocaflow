@@ -127,7 +127,11 @@ function patterns(){
  '몸으로 말해요|I can|swim 🏊|run 🏃|dance 💃|clap 👏',
  '부탁해요|May I have|a cookie 🍪|a sandwich 🥪|a carrot 🥕|an orange 🍊',
  '무엇이 있을까|There is|a tree 🌳|a house 🏠|a boat ⛵|a bird 🐦',
- '같이 하자|Let\'s|play soccer ⚽|read a book 📖|ride a bike 🚲|fly a kite 🪁']
+ '같이 하자|Let\'s|play soccer ⚽|read a book 📖|ride a bike 🚲|fly a kite 🪁',
+ '마음 전하기|I feel|happy 😊|sad 😢|angry 😠|scared 😨',
+ '내 물건 찾기|Where is my|cap 🧢|shoe 👟|bag 🎒|watch ⌚',
+ '필요한 것 말하기|I need|a spoon 🥄|soap 🧼|a brush 🖌️|a scarf 🧣',
+ '부드럽게 부탁하기|Please|sit down 🪑|open the door 🚪|wash your hands 🧼|turn off the light 💡']
  const cues=[
    ['사과의 빨간색','바나나의 노란색','초록색','파란색'],
    ['별 두 개','고양이 세 마리','물고기 두 마리','자동차 세 대'],
@@ -136,21 +140,40 @@ function patterns(){
    ['헤엄치기','달리기','춤추기','손뼉 치기'],
    ['쿠키 한 개','샌드위치 한 개','당근 한 개','오렌지 한 개'],
    ['나무 한 그루','집 한 채','배 한 척','새 한 마리'],
-   ['같이 축구하기','같이 책 읽기','같이 자전거 타기','같이 연 날리기']]
+   ['같이 축구하기','같이 책 읽기','같이 자전거 타기','같이 연 날리기'],
+   ['기쁜 마음','슬픈 마음','화난 마음','무서운 마음'],
+   ['내 챙 모자 찾기','내 신발 한 짝 찾기','내 가방 찾기','내 손목시계 찾기'],
+   ['수프를 먹을 숟가락이 필요함','손을 씻을 비누가 필요함','그림을 그릴 붓이 필요함','추울 때 목에 두를 목도리가 필요함'],
+   ['앉아 달라고 하기','문을 열어 달라고 하기','손을 씻어 달라고 하기','불을 꺼 달라고 하기']]
+ const demos=[
+  ['보라색 종이를 들고 색을 알려 줍니다','It is purple.'],
+  ['손가락 네 개를 펴고 보이는 개수를 말합니다','I see four fingers.'],
+  ['컵을 손에 쥐고 무엇을 가졌는지 말합니다','I have a cup.'],
+  ['사과 그림을 가슴에 안고 좋아하는 과일을 말합니다','I like apples.'],
+  ['제자리에서 뛰는 흉내를 내며 할 수 있는 일을 말합니다','I can jump.'],
+  ['가게 놀이에서 빵 한 덩이를 달라고 묻습니다','May I have a loaf of bread?'],
+  ['장난감 상자를 열고 안에 있는 공룡을 소개합니다','There is a dinosaur.'],
+  ['친구에게 손을 내밀며 함께 노래하자고 합니다',"Let's sing."],
+  ['인형이 선물을 받고 신이 난 기분을 대신 말합니다','I feel excited.'],
+  ['외출 전에 내 외투가 어디 있는지 묻습니다','Where is my coat?'],
+  ['비가 올 때 필요한 비옷을 말합니다','I need a raincoat.'],
+  ['뒤따라가는 인형이 앞 친구에게 기다려 달라고 합니다','Please wait for me.']]
   return rows.map((row,n)=>{
-   const [name,frame,...sets]=split(row),end=frame==='May I have'?'?':'.'
+   const [name,frame,...sets]=split(row),end=frame==='May I have'||frame==='Where is my'?'?':'.'
+   const [scene,model]=demos[n]!
    return unit(5,name!,'그림이 바뀔 때마다 같은 말틀을 사용해 한 문장을 끝까지 말합니다.',
-    '교사가 '+frame+' 부분을 말하면 아이가 나머지를 채운 뒤 처음부터 한 문장을 말합니다. 다음 그림부터는 어른이 그림만 들고 아이가 혼자 문장 전체를 말합니다. 한국어 안내는 보호자가 읽어 주세요.',
+    '도입 · '+scene+'. 교사가 “'+model+'”라고 한 번 시범을 보입니다. '+frame+'까지 말하고 잠시 멈춰 뒤에 오는 말에 귀 기울이게 합니다. 한국어 상황은 어른이 읽고 그림을 짚어 주세요. 가림 · 시범과 정답을 가리고 연습마다 해당 그림만 남깁니다. 평가 전에는 연습 그림도 치워 주세요.',
     sets.map((x,i)=>{
      const k=x!.lastIndexOf(' '), what=x!.slice(0,k)
      const cue=cues[n]![i]!
      const guide=i===0?'어른이 '+frame+' 부분을 먼저 말해요. 아이는 이어 말한 뒤 첫말부터 한 문장 전체를 다시 말해요.':
-       i===1?'이번에는 어른이 그림만 보여 주세요. 아이가 첫말부터 끝까지 영어 한 문장을 말해요.':
-       '그림과 상황에 맞춰 배운 말틀로 영어 한 문장 전체를 혼자 말해요.'
-     const alternatives=what==='play soccer'?'play football도 인정합니다. ':what==='ride a bike'?'ride bikes, ride bicycles, ride a bicycle도 인정합니다. ':what==='a boat'?'a sailboat도 인정합니다. ':what==='clap'?'clap my hands도 인정합니다. ':''
+       i===1?'첫말도 가리고 그림을 보여 주세요. 상황을 듣고 아이가 첫말부터 끝까지 영어 한 문장을 말해요.':
+       i===2?'새 그림으로 바꿔요. 어른은 상황만 우리말로 읽고 기다려요. 배운 말틀로 영어 한 문장을 혼자 말해요.':
+       '다음 만남에 앞선 그림 없이 이 장면만 보여 주세요. 우리말 상황을 듣고 배운 말틀로 영어 한 문장을 혼자 말해요.'
+     const alternatives=what==='cap'?'챙 모자를 가리키는 hat도 인정합니다. ':what==='bag'?'backpack도 인정합니다. ':what==='soap'?'some soap, a bar of soap도 인정합니다. ':what==='a brush'?'a paintbrush도 인정합니다. ':what==='play soccer'?'play football도 인정합니다. ':what==='ride a bike'?'ride bikes, ride bicycles, ride a bicycle도 인정합니다. ':what==='a boat'?'a sailboat도 인정합니다. ':what==='clap'?'clap my hands도 인정합니다. ':''
      return t(labels(name!,i)+' · '+cue,guide,frame+' '+what+end,
-       '아이가 말한 전체 문장에서 첫 부분 '+frame+' 및 '+cue+'에 해당하는 표현을 각각 확인합니다. '+alternatives+'뜻이 같은 자연스러운 표현도 인정합니다. 낱말만 말하면 문장 구성은 다시 연습합니다.',{art:x!.slice(k+1)})
-    }),'한 번 더 말해 준 경우 도움으로 표시합니다. 마무리 놀이에서는 아이가 새 그림을 들고 어른이 문장을 말하도록 역할을 바꿉니다.')
+       '첫 부분 '+frame+'와 '+cue+'에 해당하는 표현을 각각 확인합니다. '+alternatives+'말틀을 유지한 채 같은 뜻으로 바꾸어도 인정합니다. 다른 말틀로 뜻을 전했다면 의사소통 성공과 목표 말틀 재연습을 함께 기록합니다. 낱말만 말하면 문장 구성은 다시 연습합니다.',{art:x!.slice(k+1)})
+    }),'교사 관찰 · 첫 응답에서 말틀과 상황 표현을 따로 확인하고 혼자 완성, 도움 후 완성, 아직 어려움으로 구분합니다. 첫말이나 영어 낱말을 알려 주었다면 도움으로 남기세요. 평가 두 장면을 마친 뒤에만 틀린 부분을 다시 들려주세요. 전이 · 아이가 새 그림을 고르고 교사와 역할을 바꾼 뒤 그 그림으로 아이도 한 문장을 만듭니다. 재연습은 첫 기록과 분리합니다.')
   })
 }
 function decoding(){

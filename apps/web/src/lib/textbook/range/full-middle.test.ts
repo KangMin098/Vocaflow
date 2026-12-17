@@ -4,7 +4,7 @@ import {listeningAudit} from './listening-audit'
 import {describe,expect,it} from 'vitest'
 import {fullMiddle} from './full-middle'
 describe('middle volumes',()=>{
- for(const [index,min] of [10,12,36,20,35,8,10,8,16,18,14,8,12,8].entries())it('checks '+(index+19),()=>{
+ for(const [index,min] of [10,12,36,20,35,8,10,8,16,22,14,8,12,8].entries())it('checks '+(index+19),()=>{
   const id=index+19, units=fullMiddle(id)
   expect(units.length).toBeGreaterThanOrEqual(min)
   const texts=new Set(), words=new Set()
@@ -65,7 +65,7 @@ describe('independent evidence reading',()=>{
 })
 
 describe('advanced reading transfer',()=>{
- for(const [kind,start,size,min] of [[27,8,8,55],[28,10,8,55],[29,10,4,145]] as const){
+ for(const [kind,start,size,min] of [[27,8,8,55],[28,10,12,55],[29,10,4,145]] as const){
   it('uses unseen sustained contexts in volume '+kind,()=>{
    const entire=fullMiddle(kind)
    expect(passageAudit(kind,entire).blockers).toEqual([])

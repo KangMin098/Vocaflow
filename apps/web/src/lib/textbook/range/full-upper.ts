@@ -1,4 +1,5 @@
 import {fullMock} from './full-mock'
+import {apex33} from './apex33'
 import type { Unit } from './types'
 
 type T = Unit['a']
@@ -398,6 +399,7 @@ function mini(k:number){
 }
 export function fullUpper(id:number):Unit[]{
  if(!Number.isInteger(id)||!count[id])throw Error('upper_profile')
+ if(id===33)return [...Array.from({length:count[33]!},(_,k)=>info(33,k)),...apex33()]
  return Array.from({length:count[id]!},(_,k)=>{
   if(id===37)return exam(k)
   if(id===34)return mini(k)

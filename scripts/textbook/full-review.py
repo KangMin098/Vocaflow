@@ -127,12 +127,12 @@ def main():
     for i,u in enumerate(req['units'],1):
         tasks=[(str(j+1),t) for j,t in enumerate(u['steps'])]+[('A',u['a']),('B',u['b'])]
         transfer=foundation is not None and i>foundation
-        limit=20 if PROFILE['id']==7 else 16 if PROFILE['id'] in (6,32,42) else 4 if PROFILE['id']==15 and i>=13 else 8 if PROFILE['id'] in (13,15,16,22) or transfer else 48
-        split=(PROFILE['id']==23 and i in (27,28,29)) or (transfer and i==foundation+1)
+        limit=8 if PROFILE['id']==33 and i>8 else 20 if PROFILE['id']==7 else 16 if PROFILE['id'] in (6,32,42) else 4 if PROFILE['id']==15 and i>=13 else 8 if PROFILE['id'] in (13,15,16,22) or transfer else 48
+        split=(PROFILE['id']==33 and i==9) or (PROFILE['id']==23 and i in (27,28,29)) or (transfer and i==foundation+1)
         if not blocks or len(blocks[-1])+len(tasks)>limit or split:blocks.append({})
         for k,t in tasks:
             blocks[-1][str(i)+'-'+k]=dict(t,goal=u['goal'],teach=u['teach'],follow=u['follow'],target=u.get('headwords',[]))
-    if PROFILE['id'] in (6,7,13,15,16,22,23,27,28,29,32,42):
+    if PROFILE['id'] in (6,7,13,15,16,22,23,27,28,29,32,33,42):
         # Independent blocks may finish out of order. The proof always follows manuscript order.
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
             result=list(pool.map(lambda b: review(b,cache,secret),blocks))

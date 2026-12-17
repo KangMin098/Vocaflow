@@ -30,7 +30,7 @@ describe('publisher comparisons',()=>{
   }
  })
  it('does not merge chapters, separate assessments or reviews into practice counts',()=>{
-  for(const [id,n] of [[6,8],[13,24],[15,557],[16,24],[21,36],[22,40],[23,20],[28,18],[37,4]] as const){
+  for(const [id,n] of [[6,8],[13,24],[15,557],[16,24],[21,36],[22,40],[23,20],[5,12],[28,22],[33,16],[37,4]] as const){
    expect(inspect(id).measured).toBe(n)
   }
   expect(inspect(37).delta).toBe(-26)

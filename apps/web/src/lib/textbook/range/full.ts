@@ -1,3 +1,5 @@
+import {apexAudit} from './apex33'
+import {patternAudit} from './pattern-audit'
 import {spellingAudit} from './spelling-audit'
 import { publisherCheck } from './publisher-check'
 import { readingAudit } from './reading-course'
@@ -31,7 +33,7 @@ function validateTask(t:Task){
   (t.audio===undefined||text(t.audio))&&(t.art===undefined||text(t.art)),'studio_fields')
 }
 // Count the English stimulus, not separate instructions or the solution.
-const passageMinimum={13:12,15:16,16:12,27:16,28:18,29:14}
+const passageMinimum={13:12,15:16,16:12,27:16,28:22,29:14}
 export function passageAudit(id:keyof typeof passageMinimum,units:Unit[]){
  const from={13:0,15:0,16:0,27:8,28:10,29:0}[id]
  const minimum=passageMinimum[id]
@@ -132,11 +134,13 @@ export function inspectVolume(id:number,units:Unit[],source:string){
  if(listening)blockers.push(...listening.blockers)
  const comparison=id===37?mockAudit(units):undefined
  if(comparison)blockers.push(...comparison.blockers)
+ if(id===33)blockers.push(...apexAudit(units))
+ if(id===5)blockers.push(...patternAudit(units).blockers)
  const spelling=id===7?spellingAudit(units):undefined
  if(spelling)blockers.push(...spelling.blockers)
  const gate=volumeGate(id,enriched)
- const minimum=Math.max(gate.minimum,extended?.minimum??0,id===7?55:0)
- const requirements=minimum===gate.minimum?gate.requirements:[...gate.requirements,(id===7?'사이트워드 편집 목표 · 최소 ':'실전 지문 편집 목표 · 최소 ')+minimum+'단원']
+ const minimum=Math.max(gate.minimum,extended?.minimum??0,id===7?55:id===5?12:id===33?16:0)
+ const requirements=minimum===gate.minimum?gate.requirements:[...gate.requirements,(id===5?'그림 말하기 편집 목표 · 최소 ':id===33?'유형별 독해 편집 목표 · 최소 ':id===7?'사이트워드 편집 목표 · 최소 ':'실전 지문 편집 목표 · 최소 ')+minimum+'단원']
  if(units.length<minimum)blockers.push('최소 단원 수 미달')
  const market=publisherCheck(id,units,makeDigest({profile,source,units}),targets.size,!blockers.length)
  return {id,name:profile.name,market,spelling,comparison,extended,reading,listening,minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
