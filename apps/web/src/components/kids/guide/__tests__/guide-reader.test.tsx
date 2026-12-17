@@ -68,6 +68,30 @@ describe('GuideBookReader', () => {
     expect(button('글자 크기 140').getAttribute('aria-pressed')).toBe('true')
     localStorage.removeItem('everyen-play-reader:v1:reader-one')
   })
+  it('migrates wide spacing, validates independent gaps and resets only spacing', async () => {
+    const key = 'everyen-play-reader:v1:gaps'
+    const mount = (id: number) => act(async () => root.render(<GuideBookReader key={id} book={book(null)}
+      controls={{ childId: 'gaps', setSpeed: vi.fn(), togglePause: vi.fn(), paused: false }} island={5} play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
+    const click = async (label: string) => act(async () => button(label).click())
+    const gaps = () => Array.from(host.querySelectorAll<HTMLInputElement>('.reader-space input'), input => input.value)
+    localStorage.setItem(key, JSON.stringify({ spaced: true, lines: 82, words: -6, letters: '12', size: 1.2 }))
+    await mount(1)
+    await click('읽기 설정')
+    await click('글자와 낱말')
+    expect(gaps()).toEqual(['4', '36', '0'])
+    await click('간격 초기화')
+    expect(gaps()).toEqual(['0', '0', '0'])
+    expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({ size: 1.2, words: 0, letters: 0, lines: 0 })
+    localStorage.setItem(key, JSON.stringify({ words: 48, letters: 2, lines: 60 }))
+    await mount(2)
+    await click('읽기 설정')
+    await click('글자와 낱말')
+    expect(gaps()).toEqual(['2', '48', '60'])
+    await click('읽기 설정으로')
+    await click('낱말 간격')
+    expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({ words: 0, letters: 0, lines: 60 })
+    localStorage.removeItem(key)
+  })
   it('migrates night mode, remembers font and paper, and rejects unknown saved values', async () => {
     const key = 'everyen-play-reader:v1:paper-test'
     const mount = (n: number) => act(async () => root.render(<GuideBookReader key={n} book={book(null)}

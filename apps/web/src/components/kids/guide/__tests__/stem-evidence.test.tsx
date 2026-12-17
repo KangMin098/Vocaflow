@@ -167,3 +167,19 @@ it('cancels the next sentence on stop, opening a chosen scene, switching clips o
   expect(host.querySelector('.stem-practice-open')).toBeNull()
   expect(host.querySelector('[role=status]')).toBeTruthy()
 })
+
+it('applies spacing and playback speed changed while reopening the story without losing practice', async () => {
+  await showComplete()
+  await act(async () => buttons()[0].click())
+  await act(async () => { play.mock.calls[0][1].onEnd(true) })
+  await showComplete(true)
+  localStorage.setItem('everyen-play-reader:v1:stem-listener', JSON.stringify({ lines: 40, letters: 8, words: 12, speed: 0.85 }))
+  await showComplete()
+  const style = host.querySelector<HTMLElement>('.stem-evidence')!.style
+  expect(style.getPropertyValue('--reader-line-gap')).toBe('0.4em')
+  expect(style.getPropertyValue('--reader-letter-gap')).toBe('0.08em')
+  expect(style.getPropertyValue('--reader-word-gap')).toBe('0.12em')
+  expect(host.querySelector('.stem-practice-open')).toBeTruthy()
+  await act(async () => buttons()[1].click())
+  expect(play).toHaveBeenLastCalledWith('/two', expect.objectContaining({ rate: 0.85 }))
+})

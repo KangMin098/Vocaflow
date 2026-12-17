@@ -19,7 +19,7 @@ import { ReaderArt } from './ReaderArt'
 import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
 import { AudioLines, Speech, ImageOff, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
-import { ReaderSettings, useReaderSettings } from './ReaderSettings'
+import { ReaderSettings, readingSpace, useReaderSettings } from './ReaderSettings'
 import { ReaderHighlights, useSentenceMarks } from './ReaderHighlights'
 import { History } from 'lucide-react'
 import { narrationSteps, pageSegments } from './reader-seek'
@@ -402,7 +402,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     observer.observe(text.parentElement ?? text)
     observer.observe(flow)
     return () => observer.disconnect()
-  }, [page, lit, queue, wordAt, picking, visibleText, textOnly, prefs.size, prefs.spaced, expanded])
+  }, [page, lit, queue, wordAt, picking, visibleText, textOnly, prefs.size, prefs.letters, prefs.words, prefs.lines, prefs.font, expanded])
   if (!current) return null
   // 쪽 단위 음성에는 문장 경계가 없다. 전체 글을 보여 주고, 정지 후 문장 탐색을 다시 연다.
   const single = focused && !(queue !== null && !aligned && !sentenceTimings?.[page]?.length)
@@ -464,7 +464,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     </span>
   }
   return <section className="guide-reader" data-parts={parts.length > 1 ? parts.length : undefined} data-mode={mode} data-single-voice={book.twoVoice ? undefined : 'true'} data-narration-missing={book.narrationMissing || undefined} aria-label={`${book.title} 읽기`}
-    data-expanded={expanded || undefined} data-paper={prefs.paper} data-typeface={prefs.font} data-night={prefs.paper === 'night' || undefined} data-spaced={prefs.spaced || undefined} data-focus={single || undefined}
+    data-expanded={expanded || undefined} data-paper={prefs.paper} data-typeface={prefs.font} data-night={prefs.paper === 'night' || undefined} style={readingSpace(prefs)} data-spaced={prefs.words > 0 || undefined} data-focus={single || undefined}
     onKeyDown={e => {
       if (expanded && e.key === 'Escape') {
         e.preventDefault()

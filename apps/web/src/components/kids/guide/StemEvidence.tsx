@@ -4,7 +4,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, BookOpen, Mic, Play, Speech, Square, Trash2, Volume2, X } from 'lucide-react'
 import type { GuideBook, PlayClip } from './guide-types'
 import { useVoiceRecorder } from '../useVoiceRecorder'
-import { useReaderSettings } from './ReaderSettings'
+import { readingSpace, useReaderSettings } from './ReaderSettings'
 import { ReaderArt } from './ReaderArt'
 
 type Page = GuideBook['pages'][number]
@@ -73,7 +73,7 @@ function StemLinePractice({ line, play, stop, childId, close }: {
     }
     start(source)
   }
-  return <dialog className="stem-practice" ref={dialog} aria-label="한 문장 따라 말하기"
+  return <dialog className="stem-practice" style={readingSpace(prefs)} ref={dialog} aria-label="한 문장 따라 말하기"
     onCancel={event => { event.preventDefault(); event.stopPropagation(); close() }}>
     <header><Speech aria-hidden size={32} />따라 말하기<button type="button" aria-label="연습 닫기" onClick={close}><X aria-hidden /></button></header>
     <img src={line.page.image} alt="" />
@@ -103,7 +103,7 @@ function StemLinePractice({ line, play, stop, childId, close }: {
 export function StemEvidence({ book, pages, play, stop, childId, onOpen, reviewing = false }: {
   book: GuideBook; pages: number[]; play: PlayClip; stop: () => void; childId: string; onOpen?: (page: number) => void; reviewing?: boolean
 }) {
-  const { prefs } = useReaderSettings(childId)
+  const { prefs } = useReaderSettings(childId, reviewing)
   const [practice, setPractice] = useState<PracticeLine | null>(null)
   const [heard, setHeard] = useState<Set<string>>(() => new Set())
   const [active, setActive] = useState<{ id: string; whole: boolean } | null>(null)
@@ -159,7 +159,7 @@ export function StemEvidence({ book, pages, play, stop, childId, onOpen, reviewi
     next(index ?? 0)
   }
   return <>
-    <div className="stem-evidence" data-spaced={prefs.spaced || undefined}>{pages.map(n => {
+    <div className="stem-evidence" style={readingSpace(prefs)}>{pages.map(n => {
       const page = book.pages[n - 1]
       if (!page) return null
       const clips = lines(page)

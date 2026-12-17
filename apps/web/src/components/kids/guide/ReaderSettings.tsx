@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/ReaderSettings.tsx
 'use client'
-import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { Check, Focus, Maximize2, Minimize2, Moon, Settings2, WholeWord, X } from 'lucide-react'
+import { type CSSProperties, useId, useLayoutEffect, useRef, useState } from 'react'
+import { ArrowLeft, MoveHorizontal, MoveVertical, RotateCcw, Check, Focus, Maximize2, Minimize2, Moon, Settings2, WholeWord, X } from 'lucide-react'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
 
 const speeds = [GUIDE_FLOW.slowRate, 1, 1.2]
@@ -11,15 +11,41 @@ const papers = { white: '흰 바탕', cream: '크림색 바탕', mint: '민트�
 const fonts = { rounded: '둥근 글꼴', serif: '명조 글꼴', mono: '고정폭 글꼴' } as const
 type Paper = keyof typeof papers
 type Font = keyof typeof fonts
-interface Preferences { focus: boolean; paper: Paper; font: Font; spaced: boolean; size: number; speed: number }
-const defaults: Preferences = { focus: false, paper: 'white', font: 'rounded', spaced: false, size: 1, speed: 1 }
+const spacing = [
+  { key: 'letters', label: '글자 간격', max: 12, step: 2, icon: 'Aa' },
+  { key: 'words', label: '낱말 간격', max: 60, step: 6, icon: 'A B' },
+  { key: 'lines', label: '줄 간격', max: 80, step: 10, icon: null },
+] as const
+const normal = { letters: 0, words: 0, lines: 0 }
+const wide = { letters: 4, words: 36, lines: 0 }
+type Spacing = typeof normal
+
+function readSpacing(raw: Record<string, unknown>): Spacing {
+  const result = { ...(raw.spaced === true ? wide : normal) }
+  for (const { key, max, step } of spacing) {
+    const value = raw[key]
+    if (typeof value === 'number' && value >= 0 && value <= max && value % step === 0) result[key] = value
+  }
+  return result
+}
+
+export function readingSpace({ letters, words, lines }: Spacing) {
+  return {
+    '--reader-letter-gap': letters / 100 + 'em',
+    '--reader-word-gap': words / 100 + 'em',
+    '--reader-line-gap': lines / 100 + 'em',
+  } as CSSProperties
+}
+
+interface Preferences extends Spacing { focus: boolean; paper: Paper; font: Font; size: number; speed: number }
+const defaults: Preferences = { focus: false, paper: 'white', font: 'rounded', ...normal, size: 1, speed: 1 }
 
 function read(key: string | null): Preferences {
   if (!key) return defaults
   try {
     const raw = JSON.parse(localStorage.getItem(key) ?? '{}')
     return {
-      focus: raw.focus === true, spaced: raw.spaced === true,
+      focus: raw.focus === true, ...readSpacing(raw),
       paper: typeof raw.paper === 'string' && Object.hasOwn(papers, raw.paper) ? raw.paper : raw.night === true ? 'night' : 'white',
       font: typeof raw.font === 'string' && Object.hasOwn(fonts, raw.font) ? raw.font : 'rounded',
       size: sizes.includes(raw.size) ? raw.size : 1, speed: rates.includes(raw.speed) ? raw.speed : 1,
@@ -27,10 +53,19 @@ function read(key: string | null): Preferences {
   } catch { return defaults }
 }
 
-export function useReaderSettings(childId?: string) {
+export function useReaderSettings(childId?: string, reviewing = false) {
   const key = childId ? 'everyen-play-reader:v1:' + childId : null
   const [prefs, setPrefs] = useState(() => read(key))
   const speed = useRef(prefs.speed)
+  const prior = useRef({ key, reviewing })
+  useLayoutEffect(() => {
+    const previous = prior.current
+    prior.current = { key, reviewing }
+    if (previous.key === key && !(previous.reviewing && !reviewing)) return
+    const saved = read(key)
+    speed.current = saved.speed
+    setPrefs(saved)
+  }, [key, reviewing])
   function change(patch: Partial<Preferences>) {
     const next = { ...prefs, ...patch }
     speed.current = next.speed
@@ -46,12 +81,14 @@ export function ReaderSettings({ prefs, change, audio, text, sentence, expanded,
   prefs: Preferences; change: (patch: Partial<Preferences>) => void; audio: boolean; text: boolean; sentence: string
 }) {
   const [open, setOpen] = useState(false)
+  const [adjust, setAdjust] = useState(false)
   const panel = useId()
   const trigger = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => { if (open) dialog.current?.showModal() }, [open])
   function close() {
     dialog.current?.close()
+    setAdjust(false)
     setOpen(false)
     trigger.current?.focus()
   }
@@ -72,6 +109,20 @@ export function ReaderSettings({ prefs, change, audio, text, sentence, expanded,
         {text && <p className="reader-sample" lang="en" style={{ fontSize: 22 * prefs.size }}><span>{sentence}</span></p>}
         <button type="button" aria-label="설정 닫기" onClick={close}><Check aria-hidden size={34} /></button>
       </header>
+      {text && <button type="button" className="reader-space-toggle" aria-expanded={adjust}
+        aria-label={adjust ? '읽기 설정으로 돌아가기' : '글자와 낱말, 줄 간격 조절'} onClick={() => setAdjust(!adjust)}>
+        {adjust ? <ArrowLeft aria-hidden /> : <><MoveHorizontal aria-hidden /><MoveVertical aria-hidden /></>}
+      </button>}
+      {adjust && text ? <>
+        {spacing.map(({ key, label, max, step, icon }) => <label key={key} className="reader-fine-rate reader-space">
+          <span aria-hidden>{icon ?? <MoveVertical />}</span>
+          <input type="range" min={0} max={max} step={step} value={prefs[key]} aria-label={label}
+            aria-valuetext={prefs[key] ? '글자 크기의 ' + prefs[key] + '% 추가' : '기본'}
+            onChange={event => change({ [key]: event.currentTarget.valueAsNumber })} />
+          <output aria-hidden>+{prefs[key]}%</output>
+        </label>)}
+        <button type="button" aria-label="간격 초기화" onClick={() => change(normal)}><RotateCcw aria-hidden /></button>
+      </> : <>
       {pausedClip && <label className="reader-fine-rate reader-clip-seek">
         <input type="range" min={0} max={pausedClip.duration - 0.05} step={0.05}
           aria-label="멈춘 낭독 위치" aria-valuetext={`${pausedClip.duration.toFixed(2)}초 중 ${pausedClip.time.toFixed(2)}초`}
@@ -82,7 +133,7 @@ export function ReaderSettings({ prefs, change, audio, text, sentence, expanded,
         {(Object.keys(fonts) as Font[]).map(font => <button key={font} type="button" data-typeface={font} aria-label={fonts[font]}
           aria-pressed={prefs.font === font} onClick={() => change({ font })}><span aria-hidden>Ag</span></button>)}
       </div>}
-      {text && <button type="button" aria-label="낱말 간격 넓히기" aria-pressed={prefs.spaced} onClick={() => change({ spaced: !prefs.spaced })}><WholeWord aria-hidden size={32} /></button>}
+      {text && <button type="button" aria-label="낱말 간격 넓히기" aria-pressed={prefs.words > 0} onClick={() => change(prefs.words ? { words: 0, letters: 0 } : { words: wide.words, letters: wide.letters })}><WholeWord aria-hidden size={32} /></button>}
       {text && <div role="group" aria-label="글자 크기">
         {sizes.map(size => <button key={size} type="button" aria-label={`글자 크기 ${Math.round(size * 100)}%`} aria-pressed={prefs.size === size}
           onClick={() => change({ size })}><span aria-hidden style={{ fontSize: 22 * size }}>Aa</span></button>)}
@@ -105,6 +156,7 @@ export function ReaderSettings({ prefs, change, audio, text, sentence, expanded,
           onChange={event => change({ speed: event.currentTarget.valueAsNumber })} />
         <output aria-hidden>{prefs.speed}×</output>
       </label>}
+      </>}
     </dialog>}
   </div>
 }
