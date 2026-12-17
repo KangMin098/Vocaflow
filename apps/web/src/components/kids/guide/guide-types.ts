@@ -8,7 +8,7 @@ import type { GuideBook } from '@/app/kids/_data/guide-server'
 export type { GuideBook, GuideView, GuideMomentView, GuideLead, BookReadMode }
 
 /** 소리 재생(useKidsAudio 의 play). 없는 클립(null)은 재생하지 않는다 — 기기 음성 대체 없음. */
-export type PlayClip = (src: string, options?: { rate?: number }) => void
+export type PlayClip = (src: string, options?: { rate?: number; onEnd?: (ok: boolean) => void }) => void
 
 /** 어른 띠: lead==='adult' 일 때 화면 아래. 핍 단추를 누르면 onHandToPip. */
 export interface AdultBandProps { moment: GuideMomentView | null; play: PlayClip; onHandToPip: () => void; korean: boolean }

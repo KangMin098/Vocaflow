@@ -41,10 +41,10 @@ describe('GuideBookReader', () => {
     const play = vi.fn()
     await act(async () => root.render(<GuideBookReader book={book('/a')} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
     expect(host.querySelector('[role=radio][aria-checked=true]')?.getAttribute('aria-label')).toContain('듣기')
-    expect(play).toHaveBeenCalledWith('/a-1', undefined)
+    expect(play).toHaveBeenCalledWith('/a-1', expect.objectContaining({ onEnd: expect.any(Function) }))
     await act(async () => button('느리게').click())
     await act(async () => button('이 쪽 다시 듣기').click())
-    expect(play).toHaveBeenLastCalledWith('/a-1', { rate: 0.8 })
+    expect(play).toHaveBeenLastCalledWith('/a-1', expect.objectContaining({ rate: 0.8 }))
   })
 
   it('alone mode marks a tapped word as help; finish fires after the last page', async () => {

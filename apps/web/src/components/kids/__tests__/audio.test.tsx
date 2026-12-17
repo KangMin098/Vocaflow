@@ -23,6 +23,21 @@ beforeEach(() => { FakeAudio.instances = []; visible = 'visible'; vi.stubGlobal(
 afterEach(async () => { if (root) await act(async () => root!.unmount()); root = null; host?.remove(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('Kids audio lifecycle', () => {
+  it('reports natural end and failure once, never a replaced clip', async () => {
+    await mount()
+    const onEnd = vi.fn()
+    await act(async () => { void api.play('/old.wav', { onEnd }) })
+    const stale = FakeAudio.instances[0].onended
+    await act(async () => { void api.play('/new.wav', { onEnd }) })
+    await act(async () => { stale?.() })
+    expect(onEnd).not.toHaveBeenCalled()
+    const current = FakeAudio.instances[1]
+    await act(async () => { current.result.resolve(); await current.result.promise })
+    await act(async () => { current.onended?.(); current.onended?.() })
+    await act(async () => { void api.play('/missing.wav', { onEnd }) })
+    await act(async () => { FakeAudio.instances[2].onerror?.() })
+    expect(onEnd.mock.calls).toEqual([[true], [false]])
+  })
   it('does nothing on retry before a failure or after successful playback', async () => {
     await mount()
     await act(async () => { await api.retry() })

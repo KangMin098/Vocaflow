@@ -62,7 +62,10 @@ function readLeadDefault(childId: string): GuideLeadDefault | null {
 /** reread = 내 책장에서 다시 연 책: 열기·짚기·잇기 없이 읽기(네 방식)와 받아쓰기만. 스스로 근거 판정은 서버가 기록으로 한다. */
 export function GuideBookFlow({ book, childId, actions, shortOnTime = false, reread = false, onClose, now = () => new Date() }: { book: GuideBook; childId: string; actions: GuideFlowActions; shortOnTime?: boolean; reread?: boolean; onClose: () => void; now?: () => Date }) {
   const guide = book.guide!
-  const { play: rawPlay, stop, playing, activeSrc, position } = useKidsAudio()
+  const { play: rawPlay, stop: stopAudio, playing, activeSrc, position } = useKidsAudio()
+  const request = useRef(0)
+  const stop = useCallback(() => { request.current++; stopAudio() }, [stopAudio])
+  useEffect(() => () => { request.current++ }, [])
   // B5 해시 대조: 책을 열 때 이끎·낱말·낭독 클립을 미리 받아 대조한다. 어긋나거나 못 받은 클립은 틀지 않는다(기기 음성 없음).
   // 해시가 있는 클립은 대조가 끝나야 튼다(덜 받았으면 기다림). 튼 주소는 원래 주소 그대로 — 읽기 불빛이 주소로 쪽을 맞춘다.
   const checks = useRef(new Map<string, ClipCheck>())
@@ -83,10 +86,16 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
   const play = useCallback<PlayClip>((src, options) => playImpl.current(src, options), [])
   playImpl.current = (src, options) => {
     if (!src) return
+    const ticket = ++request.current
     const known = checks.current.get(src)
-    if (known) { if (known.state !== 'bad') void rawPlay(src, options); return }
+    if (known) { if (known.state !== 'bad') void rawPlay(src, options); else options?.onEnd?.(false); return }
     if (!expectedClipHash(clipIdOf(src), hashIndex, src)) { void rawPlay(src, options); return }
-    void verifyClip(src, hashIndex, verifyDeps).then(result => { checks.current.set(src, result); if (result.state !== 'bad') void rawPlay(src, options) })
+    void verifyClip(src, hashIndex, verifyDeps).then(result => {
+      checks.current.set(src, result)
+      if (ticket !== request.current) return
+      if (result.state !== 'bad') void rawPlay(src, options)
+      else options?.onEnd?.(false)
+    }, () => { if (ticket === request.current) options?.onEnd?.(false) })
   }
   const leadDefault = useMemo(() => readLeadDefault(childId), [childId])
   const who = useMemo(() => shouldSkipWho(leadDefault, readWhoHistory(childId)), [childId, leadDefault])

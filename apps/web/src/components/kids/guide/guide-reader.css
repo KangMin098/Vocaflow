@@ -28,3 +28,28 @@
 .guide-reader-parts{display:flex;gap:10px;justify-content:center;margin:0}
 .guide-reader-parts span{width:18px;height:18px;border-radius:50%;border:2px solid #183e60}
 .guide-reader-parts span[data-done]{background:#183e60}
+
+.guide-reader-modes,.guide-reader-tools,.guide-reader-picker{background:#302d52;border-radius:28px;padding:10px 14px 14px;justify-self:center;max-width:100%;box-sizing:border-box}
+.guide-reader-mode,.guide-reader-tool,.guide-reader-picker button{background:#fff;color:#302d52;border:0;box-shadow:0 4px 0 #aaa7cd}
+.guide-reader-mode[aria-checked="true"],.guide-reader-tool[aria-pressed="true"],.guide-reader-picker button[aria-pressed="true"]{background:#ffce43;color:#30234c;box-shadow:0 4px 0 #d58a18}
+.guide-reader-next,.guide-reader-tool[data-echo="speak"]{background:#46d9dc;color:#192545;box-shadow:0 4px 0 #138ca1}
+.guide-reader-picker{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.guide-reader-picker button{min-width:64px;min-height:64px;border-radius:20px;font:800 24px/1 system-ui;cursor:pointer}
+.guide-reader-picker button:focus-visible,.guide-reader-mode:focus-visible,.guide-reader-tool:focus-visible{outline:3px solid #62f6ff;outline-offset:3px}
+.guide-reader-sentence[data-selected] .guide-reader-word{box-shadow:inset 0 -5px #148d9e}
+.guide-reader-sentence[data-lit] .guide-reader-word{background:#ffe590}
+.guide-reader-tool[data-recording]{background:#ff7297}
+@media(min-width:940px) and (orientation:landscape){
+  .guide-reader-page:has(.guide-reader-text){
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    align-items:center;gap:24px;padding:16px 28px 16px 16px;
+    background:#fffdf6;border-radius:24px;box-shadow:0 5px 0 #d8cdb8;
+  }
+  .guide-reader-page:has(.guide-reader-text) .guide-reader-picture{max-height:44vh}
+  .guide-reader-text{width:100%;box-sizing:border-box;text-align:left;overflow-wrap:anywhere}
+  .guide-reader-word{max-width:100%}
+}
+@media(max-width:760px){
+  .guide-reader-modes,.guide-reader-tools{gap:8px;padding:8px 8px 12px}
+  .guide-reader-mode,.guide-reader-tool{min-width:64px;min-height:64px}
+}

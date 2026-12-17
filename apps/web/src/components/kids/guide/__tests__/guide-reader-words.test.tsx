@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/guide/__tests__/guide-reader-words.test.tsx
 // @vitest-environment happy-dom
-// 「낱말마다 짚어 읽기」: 낱말 클립이 색인에 없으면 버튼이 없고, 있으면 보이며 차례로 틀고, 소리가 끝나지 않아도 멈추지 않는다.
+// 「낱말마다 짚어 읽기」: 낱말 클립이 색인에 없으면 버튼이 없고, 있으면 보이며 차례로 틀고, 소리 오류에도 멈추지 않는다.
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -34,10 +34,10 @@ describe('낱말마다 짚어 읽기', () => {
     expect(walk()).not.toBeNull()
     play.mockClear()
     await act(async () => walk()!.click())
-    expect(play).toHaveBeenLastCalledWith('/w/one.wav')
-    await act(async () => { vi.advanceTimersByTime(4100) })
-    expect(play).toHaveBeenLastCalledWith('/w/fish.wav')
-    await act(async () => { vi.advanceTimersByTime(4100) })
+    expect(play).toHaveBeenLastCalledWith('/w/one.wav', expect.any(Object))
+    await act(async () => { play.mock.calls[0][1].onEnd(false) })
+    expect(play).toHaveBeenLastCalledWith('/w/fish.wav', expect.any(Object))
+    await act(async () => { play.mock.calls[1][1].onEnd(true) })
     expect(walk()!.getAttribute('aria-pressed')).toBe('false')
   })
 })

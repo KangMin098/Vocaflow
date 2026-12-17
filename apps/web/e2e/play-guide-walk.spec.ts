@@ -101,7 +101,7 @@ for (const viewport of [{ width: 1180, height: 820, name: 'landscape' }, { width
       if (now === 'read') {
         const next = flow.locator('button[aria-label^="다음 쪽"], button[aria-label="이어 읽기"]').first()
         if (await next.count() && await next.isEnabled()) { await next.click(); continue }
-        await flow.locator('button[aria-label*="다 읽었"], button[aria-label*="끝"]').first().click(); continue
+        await flow.getByRole('button', { name: '다 읽었어요', exact: true }).click(); continue
       }
       if (now === 'check') {
         const tap = flow.locator('.guide-check-tap-area')

@@ -26,14 +26,58 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('waits for the selected clear sentence to end before inviting speech', async () => {
+    const play = vi.fn()
+    await act(async () => root.render(<GuideBookReader book={book()} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    await act(async () => btn('따라 읽기').click())
+    await act(async () => btn('문장 2').click())
+    await act(async () => btn('한 문장').click())
+    expect(play.mock.calls.at(-1)?.[0]).toBe('https://x/c2')
+    await act(async () => { vi.advanceTimersByTime(30000) })
+    expect(btn('한 문장').dataset.echo).toBe('listen')
+    await act(async () => { play.mock.calls.at(-1)![1].onEnd(true) })
+    expect(btn('한 문장').dataset.echo).toBe('speak')
+    await act(async () => btn('문장 1').click())
+    await act(async () => { vi.runAllTimers() })
+    expect(btn('한 문장').dataset.echo).toBe('idle')
+  })
+
+  it('stops at a paragraph boundary and ignores a superseded callback', async () => {
+    const play = vi.fn(), b = book()
+    b.pages[0].text = 'How do you sleep, bird?\n\nI fly in my sleep.'
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    await act(async () => btn('선택한 문단').click())
+    await act(async () => { play.mock.calls[0][1].onEnd(true); play.mock.calls[1][1].onEnd(true) })
+    expect(play.mock.calls.map(call => call[0])).toEqual(['https://x/s1', 'https://x/s1'])
+    await act(async () => btn('fly').click())
+    await act(async () => btn('선택한 문단').click())
+    expect(play.mock.calls.at(-1)?.[0]).toBe('https://x/c2')
+  })
+
+  it('continues across pages but never submits completion or advances on a failed clip', async () => {
+    const play = vi.fn(), finish = vi.fn(), b = book()
+    b.pages = [...b.pages, { image: '/two.jpg', imageAlt: 'two', text: 'Done.', audio: '/last' }]
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={finish} />))
+    await act(async () => btn('여기서').click())
+    await act(async () => { play.mock.calls.at(-1)![1].onEnd(false) })
+    expect(btn('다음 쪽')).toBeTruthy()
+    await act(async () => btn('여기서').click())
+    for (let i = 0; i < 2; i++) await act(async () => { play.mock.calls.at(-1)![1].onEnd(true) })
+    expect(play.mock.calls.at(-1)?.[0]).toBe('/last')
+    await act(async () => { play.mock.calls.at(-1)![1].onEnd(true) })
+    expect(btn('다 읽었어요')).toBeTruthy()
+    expect(finish).not.toHaveBeenCalled()
+  })
   it('first listen plays story per sentence (clear when story is missing), lights the sentence, no single-voice mark', async () => {
     const play = vi.fn()
     await act(async () => root.render(<GuideBookReader book={book()} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
     expect(host.querySelector('.guide-reader')?.getAttribute('data-single-voice')).toBeNull()
-    expect(play).toHaveBeenLastCalledWith('https://x/s1', undefined)
+    expect(play).toHaveBeenLastCalledWith('https://x/s1', expect.any(Object))
     expect(host.querySelectorAll('.guide-reader-sentence')[0].hasAttribute('data-lit')).toBe(true)
-    await act(async () => { vi.advanceTimersByTime(3600) })
-    expect(play).toHaveBeenLastCalledWith('https://x/c2', undefined)
+    await act(async () => { vi.advanceTimersByTime(36000) })
+    expect(play).toHaveBeenCalledTimes(1)
+    await act(async () => { play.mock.calls[0][1].onEnd(true) })
+    expect(play).toHaveBeenLastCalledWith('https://x/c2', expect.any(Object))
     expect(host.querySelectorAll('.guide-reader-sentence')[1].hasAttribute('data-lit')).toBe(true)
   })
   it('tapping a word replays that sentence in the clear voice only', async () => {
