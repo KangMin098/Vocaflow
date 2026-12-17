@@ -12,3 +12,26 @@
 /* 장소 이름(2026-12-09): 그림만으로 장소를 추측하지 않게 짧은 이름을 그림 아래에 둔다. */
 .play-dock-slot{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}.play-place-name{font:700 clamp(15px,1.6vw,19px)/1.2 ui-rounded,'Arial Rounded MT Bold',sans-serif;color:#1d4a5c;text-align:center;word-break:keep-all;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.play-dock-slot:has(.play-dock-place:disabled) .play-place-name{opacity:.55}.play-launcher-named{display:inline-flex!important;flex-direction:column;gap:2px;font:700 14px/1.1 ui-rounded,sans-serif;word-break:keep-all}@media(orientation:portrait){.kids-home .play-expansion-dock .play-dock-slot{min-width:0}}
 .play-map-sea{grid-column:1/-1;min-height:140px;border-radius:40px;background:linear-gradient(180deg,#bfe6f2,#86c6dc)!important;color:#2f6f8c!important;box-shadow:0 10px 0 #6fb0c6!important}
+
+/* 밝은 버튼은 지도 창의 흰 글자색을 상속하지 않는다. */
+.kids-root .play-map-dialog :is(.play-world-map, .play-assessment, .play-unit-preview) .kids-button { color: #2a2070; }
+.kids-root .play-level-path { background: #e6edff; color: #2a2070; }
+.kids-root .play-level-path .play-unit-tile {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  padding: 6px;
+  background: white;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+.play-unit-tile[aria-pressed="true"] { border-color: #2f65cd; }
+.play-unit-done {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  color: #d41d59;
+  stroke: white;
+  paint-order: stroke;
+  stroke-width: 4;
+}

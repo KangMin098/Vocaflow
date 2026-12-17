@@ -2,9 +2,10 @@
 'use client'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { usePlayNav } from '@/lib/play-port/nav'
-import { ArrowRight, BookOpen, Ear, Fish, Heart, Home, Images, Lock, Map, Music2, Play, Settings2, Sparkles, Sun, Waves } from 'lucide-react'
+import { ArrowRight, BookOpen, BookOpenText, Ear, Fish, Heart, Home, Images, Lock, Map as MapIcon, Music2, Play, Settings2, Sun, Waves } from 'lucide-react'
 import { openSeaState } from '@/lib/play-content/scope'
-import type { KidsCourse, KidsUnit, KidsWord } from './contracts'
+import { activityWords, type KidsCourse, type KidsUnit, type KidsWord } from './contracts'
+import { PLAY_WORDS } from '@/lib/play-content/words'
 import { PlayFreeChoice } from './PlayFreeChoice'
 import type { PlayIsland } from '@/app/kids/_data/bundles'
 import type { PlayAssessment, PlayExpansionState } from '@/app/kids/_data/expansion'
@@ -77,7 +78,18 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
     catch{if(mounted.current&&generation===epoch.current)setError(true)}finally{pending.current=false;if(mounted.current)setBusy(false)}
   }
   const current=bindings.islands.flatMap(i=>i.levels).find(l=>l.unitIds.includes(bindings.currentUnitId??''))
-  const icons=[Sun,BookOpen,Music2,Heart,Images,Sparkles]
+  const mapWords = new Map<string, KidsWord[]>()
+  if (map && island) {
+    const byWord = new Map(Object.entries(PLAY_WORDS))
+    for (const course of bindings.practiceCourses ?? []) {
+      for (const word of course.activities.flatMap(activityWords)) byWord.set(word.word, word)
+    }
+    for (const word of bindings.words) byWord.set(word.word, word)
+    for (const unit of bindings.units ?? []) {
+      mapWords.set(unit.id, unit.wordIds.flatMap(id => byWord.get(id) ?? []))
+    }
+  }
+  const icons=[Sun,BookOpen,Music2,Heart,Images,BookOpenText]
   function openPractice(mode:'free'|'challenge',button:HTMLButtonElement){if(!canFree)return;stop();practiceReturn.current=button;setPractice(mode);track({name:'kids_action',props:{action:mode==='free'?'free_choice_open':'challenge_open',activity:'none'}})}
   function closePractice(){stop();setPractice(null);requestAnimationFrame(()=>practiceReturn.current?.focus())}
   return <>
@@ -92,7 +104,16 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
     {space&&<PlaySpaces key={space} kind={space} focusSkill={focusSkill} childId={bindings.childId} stories={bindings.stories} words={bindings.words} units={bindings.units} currentUnitId={bindings.currentUnitId} books={books} completedUnitIds={bindings.completedUnitIds} praise={praise} play={play} stop={stop} onClose={close} audioRecovery={audioRecovery} playingAudio={playingAudio} audioPosition={audioPosition} magazine={bindings.magazine} onMagazine={()=>{if(!canFree||!bindings.magazine?.available)return;stop();setMagazine(true);play(bindings.magazine.guideAudio);track({name:'kids_action',props:{action:'magazine_open',activity:'none'}})}} onOpenPraise={async id=>{const next=await bindings.onOpenPraise(id);if(mounted.current)setPraise(next.praise)}}/>}
     {magazine&&bindings.magazine?.available&&<PlayMagazine playingAudio={playingAudio} audioPosition={audioPosition} key={bindings.magazine.id} issue={bindings.magazine} stories={bindings.stories} books={books} canStart={canFree} play={play} stop={stop} onClose={close} onGuardian={()=>{close();onAdult()}} audioRecovery={audioRecovery}/>}
     {friends&&<Sheet label="섬 친구 도감" onClose={close}><PlayFriendsBook assessments={bindings.state.assessments}/></Sheet>}
-    {map&&<Sheet label="세계와 섬 지도" onClose={close}><div className="play-world-map">{!island?<>{['소리 섬','글자 섬','파닉스 섬','낱말 섬','문장 섬','이야기 섬'].map((name,index)=>{const entry=bindings.islands[index],Icon=icons[index];return <button className="play-map-island" data-ready={!!entry} key={name} aria-label={entry?`${name} 길 보기`:`${name} 준비 소식 듣기`} onClick={()=>{if(entry)setIsland(entry.id);else play(audio('map'))}}><Icon size={65}/><span className="play-map-name break-keep" aria-hidden="true">{name}</span>{entry&&<Play size={30}/>}</button>})}{(()=>{const sea=openSeaState(bindings.openSeaBooks??0);return <button className="play-map-island play-map-sea" data-ready={sea.open} data-zone="open-sea" key="open-sea" aria-label={sea.open?'열린 바다 책 보기':'열린 바다 곧 열려요'} onClick={()=>{if(sea.open)onBook();else play(audio('map'))}}><Waves size={65}/>{sea.open?<BookOpen size={30}/>:<Lock size={30}/>}</button>})()}</>:<><button className="kids-button" aria-label="세계 지도로" onClick={()=>setIsland(null)}><Map/></button>{bindings.islands.find(i=>i.id===island)?.levels.map(level=><section className="play-level-path" key={level.id} aria-label={level.title}><span className="play-level-marker" aria-label={`여행 묶음 ${level.order}`}>{level.order}</span>{level.unitIds.map(id=><button key={id} className="kids-button" aria-label={`${id} 유닛 소리 듣기`} aria-current={id===bindings.currentUnitId?'step':undefined} onClick={()=>{setUnitPreview(id);play(audio('map'))}}>{bindings.completedUnitIds.includes(id)?<Heart fill="currentColor"/>:<Sun/>}</button>)}</section>)}</>}</div>{unitPreview&&<section className="play-unit-preview" aria-label="유닛에서 만날 그림 낱말"><h2 className="kids-sr">{bindings.units?.find(unit=>unit.id===unitPreview)?.title}</h2>{bindings.words.filter(word=>bindings.units?.find(unit=>unit.id===unitPreview)?.wordIds.includes(word.word)).map(word=><button className="kids-button" aria-label={`${word.ko} 소리 미리 듣기`} key={word.word} onClick={()=>play(word.audio)}><KidsFigure word={word} size={100}/></button>)}</section>}{audioRecovery}</Sheet>}
+    {map&&<Sheet label="세계와 섬 지도" onClose={close}><div className="play-world-map">{!island?<>{['소리 섬','글자 섬','파닉스 섬','낱말 섬','문장 섬','이야기 섬'].map((name,index)=>{const entry=bindings.islands[index],Icon=icons[index];return <button className="play-map-island" data-ready={!!entry} key={name} aria-label={entry?`${name} 길 보기`:`${name} 준비 소식 듣기`} onClick={()=>{if(entry)setIsland(entry.id);else play(audio('map'))}}><Icon size={65}/><span className="play-map-name break-keep" aria-hidden="true">{name}</span>{entry&&<Play size={30}/>}</button>})}{(()=>{const sea=openSeaState(bindings.openSeaBooks??0);return <button className="play-map-island play-map-sea" data-ready={sea.open} data-zone="open-sea" key="open-sea" aria-label={sea.open?'열린 바다 책 보기':'열린 바다 곧 열려요'} onClick={()=>{if(sea.open)onBook();else play(audio('map'))}}><Waves size={65}/>{sea.open?<BookOpen size={30}/>:<Lock size={30}/>}</button>})()}</>:<><button className="kids-button" aria-label="세계 지도로" onClick={()=>{setIsland(null);setUnitPreview(null)}}><MapIcon/></button>{bindings.islands.find(i=>i.id===island)?.levels.map(level=><section className="play-level-path" key={level.id} aria-label={level.title}><span className="play-level-marker" aria-label={`여행 묶음 ${level.order}`}>{level.order}</span>{level.unitIds.map((id, index) => {
+        const cover = mapWords.get(id)?.[0]
+        const done = bindings.completedUnitIds.includes(id)
+        return <button key={id} className="kids-button play-unit-tile" aria-label={`${id} 유닛 소리 듣기`}
+          aria-current={id === bindings.currentUnitId ? 'step' : undefined}
+          aria-pressed={id === unitPreview} onClick={() => { setUnitPreview(id); play(audio('map')) }}>
+          {cover ? <KidsFigure word={cover} size={54} /> : <span>{index + 1}</span>}
+          {done && <Heart className="play-unit-done" size={24} fill="currentColor" aria-label="완료" />}
+        </button>
+      })}</section>)}</>}</div>{unitPreview&&<section className="play-unit-preview" aria-label="유닛에서 만날 그림 낱말"><h2 className="kids-sr">{bindings.units?.find(unit=>unit.id===unitPreview)?.title}</h2>{mapWords.get(unitPreview)?.map(word=><button className="kids-button" aria-label={`${word.ko} 소리 미리 듣기`} key={word.word} onClick={()=>play(word.audio)}><KidsFigure word={word} size={100}/></button>)}</section>}{audioRecovery}</Sheet>}
     {assessment&&<PlayAssessmentView childId={bindings.childId} assessment={assessment} onClose={close} onSubmit={bindings.onSubmitAssessment} play={play} stop={stop} audioRecovery={audioRecovery}/>}
     {practice&&<PlayFreeChoice key={`${bindings.childId}:${practice}`} courses={canFree?bindings.practiceCourses??[]:[]} currentUnitId={bindings.currentUnitId} mode={practice} play={play} stop={stop} onClose={closePractice} audioRecovery={audioRecovery}/>}
   </>

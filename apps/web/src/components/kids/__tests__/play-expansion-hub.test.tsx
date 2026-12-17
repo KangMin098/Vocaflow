@@ -58,12 +58,28 @@ describe('expansion home routes and world content', () => {
     expect([...host.querySelectorAll<HTMLButtonElement>('.play-expansion-dock button')].slice(0, 5).every(b => b.disabled)).toBe(true)
     await click('보호자 안내'); expect(adult).toHaveBeenCalledOnce()
   })
+  it('keeps completed covers and gives units without words a visible number', async () => {
+    const b = bindings()
+    b.words = []
+    b.completedUnitIds = ['unit-one']
+    b.islands[0].levels[0].unitIds.push('unit-two')
+    await render(<PlayExpansionHub bindings={b} books={[]} play={play} stop={stop} onBook={vi.fn()} onRoom={vi.fn()} onAdult={vi.fn()} canFree />)
+    await click('세계 지도 열기')
+    await click('소리 섬 길 보기')
+    expect(host.querySelector('.play-unit-tile [data-word="sun"]')).toBeTruthy()
+    expect(host.querySelector('.play-unit-done')).toBeTruthy()
+    expect(button('unit-two 유닛 소리 듣기').textContent).toBe('2')
+    await click('unit-one 유닛 소리 듣기')
+    await click('세계 지도로')
+    expect(host.querySelector('.play-unit-preview')).toBeNull()
+  })
   it('shows six islands, a live unit path and only its real words without advancing progress', async () => {
     const b = bindings()
     await render(<PlayExpansionHub bindings={b} books={[]} play={play} stop={stop} onBook={vi.fn()} onRoom={vi.fn()} onAdult={vi.fn()} canFree />)
     await click('세계 지도 열기'); expect(host.querySelectorAll('.play-map-island:not(.play-map-sea)')).toHaveLength(6); expect(host.querySelector('[data-zone="open-sea"]')?.getAttribute('aria-label')).toBe('열린 바다 곧 열려요')
     await click('글자 섬 준비 소식 듣기'); expect(play).toHaveBeenLastCalledWith('/kids/media/expansion/map.wav')
     await click('소리 섬 길 보기'); expect(button('unit-one 유닛 소리 듣기').getAttribute('aria-current')).toBe('step')
+    expect(button('unit-one 유닛 소리 듣기').querySelector('[data-word="sun"]')).toBeTruthy()
     await click('unit-one 유닛 소리 듣기'); expect(host.querySelectorAll('.play-unit-preview [data-word]')).toHaveLength(1)
     await click('해 소리 미리 듣기'); expect(play).toHaveBeenLastCalledWith(words[0].audio)
     expect(b.onLevel).not.toHaveBeenCalled(); expect(b.onSubmitAssessment).not.toHaveBeenCalled()
