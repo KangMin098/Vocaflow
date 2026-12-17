@@ -1,0 +1,32 @@
+{
+ "before": {
+  "total": 500,
+  "grid": {
+   "0:info": 3,
+   "0:story": 11,
+   "1:info": 46,
+   "1:story": 108,
+   "2:info": 35,
+   "2:story": 111,
+   "3:info": 27,
+   "3:story": 81,
+   "4:info": 15,
+   "4:story": 63
+  }
+ },
+ "after": {
+  "total": 500,
+  "grid": {
+   "0:info": 2,
+   "0:story": 11,
+   "1:info": 46,
+   "1:story": 107,
+   "2:info": 35,
+   "2:story": 117,
+   "3:info": 27,
+   "3:story": 80,
+   "4:info": 14,
+   "4:story": 61
+  }
+ }
+}

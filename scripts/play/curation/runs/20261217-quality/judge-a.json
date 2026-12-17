@@ -1,0 +1,160 @@
+[
+ {
+  "id": "05865f46-5005-4b9f-bac0-d21c9779fcc7",
+  "verdict": "all",
+  "reasons": "임신한 여성이 쇼핑가를 걷다 지갑을 떨어뜨리는 그림, 폭력·성 없음 · 아이 대상 글은 아님",
+  "flag_pages": []
+ },
+ {
+  "id": "0943db90-c939-4fd7-9935-b9b4abaa9de5",
+  "verdict": "all",
+  "reasons": "사파리 견문 · 사자의 사냥 장면(8쪽)과 표범 폭력 언급(10쪽)은 자연 서술 수준",
+  "flag_pages": [
+   8,
+   10
+  ]
+ },
+ {
+  "id": "0a567106-bcbe-483a-b62e-4a923ff87783",
+  "verdict": "kids",
+  "reasons": "글 거의 없는 그림책, 길 강아지 일상 · 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+  "verdict": "kids",
+  "reasons": "소년이 골목에서 노는 그림책, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "398d3c9a-3ee8-4d0d-85af-5735b761512e",
+  "verdict": "all",
+  "reasons": "우는 아기를 달래는 그림 · 걸림 없음이나 아이 대상 이야기는 아님",
+  "flag_pages": []
+ },
+ {
+  "id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+  "verdict": "kids",
+  "reasons": "자연 낱말로 보는 알파벳 그림책, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "3bdb1eb4-4b4d-4bb1-9bc9-e20804970e7e",
+  "verdict": "all",
+  "reasons": "채소 의인화로 효능 설명, 약용·구충 언급 있으나 무해",
+  "flag_pages": []
+ },
+ {
+  "id": "482b9330-12a2-421b-b938-b81b9272caa9",
+  "verdict": "all",
+  "reasons": "새 소리 소동 유머 우화, 걸림 없음(버터치킨·커틀릿 농담 정도)",
+  "flag_pages": []
+ },
+ {
+  "id": "4922e16a-0030-4027-afeb-4843e414758a",
+  "verdict": "all",
+  "reasons": "인터넷·웹 설명 정보 읽기, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+  "verdict": "kids",
+  "reasons": "소녀의 좋아하는 일상 활동 그림책, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+  "verdict": "kids",
+  "reasons": "색깔 배우기 그림책, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "76d2bd7b-c064-4601-990c-827b716647a5",
+  "verdict": "kids",
+  "reasons": "아이가 혼자 옷 입는 그림책, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+  "verdict": "kids",
+  "reasons": "할머니 털실과 고양이·남매 이야기 그림책, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+  "verdict": "kids",
+  "reasons": "잃어버린 기린 인형 그림책, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "b1ec858e-4816-4271-9d09-ff726b6f72ae",
+  "verdict": "all",
+  "reasons": "귀신(ogre)이 소를 먹고 사람을 삶아 먹으려는 민담, 보은 교훈 · 아이 대상 글은 아님",
+  "flag_pages": [
+   3,
+   8,
+   9
+  ]
+ },
+ {
+  "id": "b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2",
+  "verdict": "all",
+  "reasons": "히말라야 소녀 일기, 문제 해결 학습 · 술 취한 이웃 폭력 언급(13쪽)",
+  "flag_pages": [
+   13
+  ]
+ },
+ {
+  "id": "bda74984-362f-4b35-8606-b662f6de703f",
+  "verdict": "all",
+  "reasons": "인도 유령 도감, 피 빠는 귀신·희생자 뼈 언급(5~7쪽) 있으나 가벼운 괴담 그림책",
+  "flag_pages": [
+   6,
+   7
+  ]
+ },
+ {
+  "id": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+  "verdict": "all",
+  "reasons": "청결 교훈 SF 동화, 공공장소 배변·침뱉기 언급(19·21쪽)은 계도 맥락",
+  "flag_pages": [
+   19,
+   21
+  ]
+ },
+ {
+  "id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+  "verdict": "kids",
+  "reasons": "아이와 인형의 하루 그림책, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+  "verdict": "kids",
+  "reasons": "부자가 정원 가꾸는 그림책, 걸림 없음",
+  "flag_pages": []
+ },
+ {
+  "id": "dd9df88b-0f1f-455c-8ea8-49061548ab79",
+  "verdict": "all",
+  "reasons": "토끼와 우물 민담, 토끼를 잡아 죽이려 칼을 드는 장면(8쪽)",
+  "flag_pages": [
+   8
+  ]
+ },
+ {
+  "id": "f690c5eb-95f8-4432-affc-53d2256a442d",
+  "verdict": "all",
+  "reasons": "계모와 의붓자매 민담, 강에 떠내려가 실종되는 결말(7·11쪽)",
+  "flag_pages": [
+   7,
+   11
+  ]
+ },
+ {
+  "id": "ff21808b-2ecf-458a-8024-0f30b80d643e",
+  "verdict": "all",
+  "reasons": "북 소리 문화 그림, 결혼·장례 장면 포함 · 걸림 없음",
+  "flag_pages": []
+ }
+]

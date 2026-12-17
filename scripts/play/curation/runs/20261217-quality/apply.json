@@ -1,0 +1,1556 @@
+[
+ {
+  "id": "4b63c1a6-1e6a-438a-a2e7-0bcd64f3209d",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "b6ae1a1e-56a1-413f-989f-7c58a655a356",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "e68631eb-7731-4772-9d0c-2aa09d275e3e",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "2b4b8bc9-c7a1-499f-a2e3-23561f118e5a",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "1a291673-8770-4f1b-9447-f68c167d83fd",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "50e1932d-f34a-4347-a90e-1e455b791e43",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "73115851-7307-4b76-9c04-0e69cc3fc740",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "059ebcf9-758d-4dc5-99dc-debb44774d56",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "e2a18ad0-fc00-459d-80b9-2ba62e69a5b7",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "2e33da2d-0eda-48f5-a269-78acaf9ccf1e",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "6aab24e8-62cb-4f61-b3a3-18fb8756d829",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "60f94026-43b7-48ec-90ef-d9ea07a5c975",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "54a620df-93ad-4c2b-98cf-d27e5c389407",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "duplicate_quality_20261217"
+  }
+ },
+ {
+  "id": "c69560be-3f08-453e-a744-0dbfe422e108",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "05865f46-5005-4b9f-bac0-d21c9779fcc7",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "임신한 여성이 쇼핑가를 걷다 지갑을 떨어뜨리는 그림, 폭력·성 없음 · 아이 대상 글은 아님",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "시장 거리의 사람과 동물, 물건을 그림에서 찾아보는 어린이 관찰 그림책이다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "05865f46-5005-4b9f-bac0-d21c9779fcc7",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "0943db90-c939-4fd7-9935-b9b4abaa9de5",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "사파리 견문 · 사자의 사냥 장면(8쪽)과 표범 폭력 언급(10쪽)은 자연 서술 수준",
+     "flag_pages": [
+      8,
+      10
+     ]
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "야생동물의 습성을 소개하고 독후 질문을 제시하며 사자의 사냥도 생태 관찰 수준으로 서술한다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "0943db90-c939-4fd7-9935-b9b4abaa9de5",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "0a567106-bcbe-483a-b62e-4a923ff87783",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "글 거의 없는 그림책, 길 강아지 일상 · 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "초급 독자용으로 표시되어 있으며 등굣길 아이와 강아지의 움직임을 그림으로 보여준다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "0a567106-bcbe-483a-b62e-4a923ff87783",
+  "age_band": "kids"
+ },
+ {
+  "id": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "소년이 골목에서 노는 그림책, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "아이가 바퀴 달린 장난감을 밀며 거리를 누비는 이야기로 넘어지는 장면에도 심한 부상 묘사는 없다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+  "age_band": "kids"
+ },
+ {
+  "id": "398d3c9a-3ee8-4d0d-85af-5735b761512e",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "우는 아기를 달래는 그림 · 걸림 없음이나 아이 대상 이야기는 아님",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "우는 아기에게 우유를 먹이고 목욕시키고 안아 주는 돌봄 과정을 담은 그림책이다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "398d3c9a-3ee8-4d0d-85af-5735b761512e",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "자연 낱말로 보는 알파벳 그림책, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "개미·벌·구름 등 자연물 그림과 영어 낱말을 연결하는 어린이 알파벳 학습책이다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+  "age_band": "kids"
+ },
+ {
+  "id": "3bdb1eb4-4b4d-4bb1-9bc9-e20804970e7e",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "채소 의인화로 효능 설명, 약용·구충 언급 있으나 무해",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "teen",
+     "reasons": "채소를 질환 치료에 사용하는 민간요법을 소개하고 담뱃잎과 가축의 소변을 활용한 농약 제조를 안내해 어린이의 모방 우려가 있다.",
+     "flag_pages": [
+      3,
+      4,
+      7,
+      8,
+      13,
+      15,
+      16,
+      17
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "3bdb1eb4-4b4d-4bb1-9bc9-e20804970e7e",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "482b9330-12a2-421b-b938-b81b9272caa9",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "새 소리 소동 유머 우화, 걸림 없음(버터치킨·커틀릿 농담 정도)",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "왕을 잠 못 들게 하는 새의 정체를 찾는 익살스러운 동화로 동물을 해치려는 생각은 신하가 제지하고 실행되지 않는다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "482b9330-12a2-421b-b938-b81b9272caa9",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "4922e16a-0030-4027-afeb-4843e414758a",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "인터넷·웹 설명 정보 읽기, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "어린이에게 직접 말을 걸며 인터넷과 웹의 차이, 검색과 링크의 원리를 친숙한 비유로 설명한다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "소녀의 좋아하는 일상 활동 그림책, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "줄넘기와 독서, 친구와의 놀이, 설거지 등 아이가 좋아하는 일상 활동을 보여준다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+  "age_band": "kids"
+ },
+ {
+  "id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "색깔 배우기 그림책, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "아이의 몸짓과 여러 가지 단색 배경을 활용해 색깔을 익히는 기초 그림책이다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+  "age_band": "kids"
+ },
+ {
+  "id": "76d2bd7b-c064-4601-990c-827b716647a5",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "아이가 혼자 옷 입는 그림책, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "잠옷을 입은 아이가 혼자 옷을 입으려고 방 안에서 물건을 찾는 생활 습관 그림책이다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "76d2bd7b-c064-4601-990c-827b716647a5",
+  "age_band": "kids"
+ },
+ {
+  "id": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "할머니 털실과 고양이·남매 이야기 그림책, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "빨간 실이 뜨개질과 실뜨기, 풍선과 선물 포장에 쓰이는 모습을 친근하게 보여준다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+  "age_band": "kids"
+ },
+ {
+  "id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "잃어버린 기린 인형 그림책, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "아이가 잃어버린 기린 인형의 위치를 독자가 그림 속에서 함께 찾을 수 있는 이야기다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+  "age_band": "kids"
+ },
+ {
+  "id": "b1ec858e-4816-4271-9d09-ff726b6f72ae",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "귀신(ogre)이 소를 먹고 사람을 삶아 먹으려는 민담, 보은 교훈 · 아이 대상 글은 아님",
+     "flag_pages": [
+      3,
+      8,
+      9
+     ]
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "teen",
+     "reasons": "은혜를 갚는 설화이지만 소를 죽여 먹고 창으로 괴물을 공격하며 사람을 잡아먹으려고 끓는 물을 준비하는 장면이 나온다.",
+     "flag_pages": [
+      3,
+      4,
+      8,
+      9,
+      11
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "b1ec858e-4816-4271-9d09-ff726b6f72ae",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "히말라야 소녀 일기, 문제 해결 학습 · 술 취한 이웃 폭력 언급(13쪽)",
+     "flag_pages": [
+      13
+     ]
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "학생들이 식수 문제를 함께 조사하고 해결하는 과정이 중심이며 음주 후 폭력은 지역 문제 목록에서 짧게 언급된다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "b2c0bb07-ef5f-4162-b8a4-73f2f2b396d2",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "bda74984-362f-4b35-8606-b662f6de703f",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "인도 유령 도감, 피 빠는 귀신·희생자 뼈 언급(5~7쪽) 있으나 가벼운 괴담 그림책",
+     "flag_pages": [
+      6,
+      7
+     ]
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "teen",
+     "reasons": "피를 빨거나 희생자의 뼈를 남기는 귀신과 머리를 잃은 귀신을 소개하고 독자에게 직접 위협과 공포를 전달한다.",
+     "flag_pages": [
+      6,
+      7,
+      9,
+      10,
+      12,
+      14,
+      16,
+      18
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "bda74984-362f-4b35-8606-b662f6de703f",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "청결 교훈 SF 동화, 공공장소 배변·침뱉기 언급(19·21쪽)은 계도 맥락",
+     "flag_pages": [
+      19,
+      21
+     ]
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "학교 견학 중 만난 외계인을 통해 침 뱉기와 쓰레기 투기 등 공공장소의 위생 문제를 유머러스하게 다룬다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "아이와 인형의 하루 그림책, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "아이가 인형을 안고 머리를 빗겨 주고 먹이고 씻기는 역할놀이를 담은 그림책이다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+  "age_band": "kids"
+ },
+ {
+  "id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "부자가 정원 가꾸는 그림책, 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "아이와 어른이 함께 쓰레기를 치우고 흙을 담아 정원을 만드는 과정을 밝은 그림으로 보여준다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+  "age_band": "kids"
+ },
+ {
+  "id": "dd9df88b-0f1f-455c-8ea8-49061548ab79",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "토끼와 우물 민담, 토끼를 잡아 죽이려 칼을 드는 장면(8쪽)",
+     "flag_pages": [
+      8
+     ]
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "teen",
+     "reasons": "토끼가 영양에게 화살을 쏘고 동물들이 토끼를 도살해 국을 끓이려 하며 던진 칼에 꼬리가 잘리는 결말이 나온다.",
+     "flag_pages": [
+      6,
+      8
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "dd9df88b-0f1f-455c-8ea8-49061548ab79",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "f690c5eb-95f8-4432-affc-53d2256a442d",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "계모와 의붓자매 민담, 강에 떠내려가 실종되는 결말(7·11쪽)",
+     "flag_pages": [
+      7,
+      11
+     ]
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "teen",
+     "reasons": "어머니의 죽음과 계모의 학대에 이어 아이를 강에 버리고 다른 아이까지 물살에 휩쓸려 잃는 비극을 다룬다.",
+     "flag_pages": [
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "f690c5eb-95f8-4432-affc-53d2256a442d",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "ff21808b-2ecf-458a-8024-0f30b80d643e",
+  "absent": "kid_judge_quality",
+  "set": {
+   "kid_judge_quality": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "agree": null,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "claude": {
+     "actor": "ai:claude-subagent:kid-judge",
+     "ai_model": "claude-sonnet",
+     "review": "ai_review",
+     "verdict": "all",
+     "reasons": "북 소리 문화 그림, 결혼·장례 장면 포함 · 걸림 없음",
+     "flag_pages": []
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "결혼식과 장례식, 공동체 모임 등에서 북을 사용하는 문화를 소개하며 장례 장면에도 시신이나 잔혹한 묘사는 없다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "ff21808b-2ecf-458a-8024-0f30b80d643e",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "not_published": true,
+  "set": {
+   "play_slate_p500.excluded": "age_band_quality_20261217"
+  }
+ },
+ {
+  "id": "11b79b03-08cb-4343-9306-d1367e051a48",
+  "absent": "play_slate_p500.stage_prev",
+  "expect": {
+   "play_slate_p500.stage": 1
+  },
+  "set": {
+   "play_slate_p500.stage_prev": 1,
+   "play_slate_p500.stage": 3,
+   "play_slate_p500.stage_basis": "word_count_v1_quality_20261217"
+  }
+ },
+ {
+  "id": "9d7e925c-62ea-4f62-995e-147a074582a7",
+  "absent": "play_slate_p500.stage_prev",
+  "expect": {
+   "play_slate_p500.stage": 1
+  },
+  "set": {
+   "play_slate_p500.stage_prev": 1,
+   "play_slate_p500.stage": 3,
+   "play_slate_p500.stage_basis": "word_count_v1_quality_20261217"
+  }
+ },
+ {
+  "id": "0a8f8486-2705-4c86-a075-9db2e40d0ff5",
+  "absent": "play_slate_p500.stage_prev",
+  "expect": {
+   "play_slate_p500.stage": 4
+  },
+  "set": {
+   "play_slate_p500.stage_prev": 4,
+   "play_slate_p500.stage": 1,
+   "play_slate_p500.stage_basis": "word_count_v1_quality_20261217"
+  }
+ },
+ {
+  "id": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+  "absent": "play_slate_p500.stage_prev",
+  "expect": {
+   "play_slate_p500.stage": 1
+  },
+  "set": {
+   "play_slate_p500.stage_prev": 1,
+   "play_slate_p500.stage": 3,
+   "play_slate_p500.stage_basis": "word_count_v1_quality_20261217"
+  }
+ },
+ {
+  "id": "e4887731-f54e-4a29-9bf3-a0cca32e7301",
+  "absent": "play_slate_p500.stage_prev",
+  "expect": {
+   "play_slate_p500.stage": 0
+  },
+  "set": {
+   "play_slate_p500.stage_prev": 0,
+   "play_slate_p500.stage": 2,
+   "play_slate_p500.stage_basis": "word_count_v1_quality_20261217"
+  }
+ },
+ {
+  "id": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "compare_explain",
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ },
+ {
+  "id": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ },
+ {
+  "id": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "why",
+    "basis": "candidates:20261217-fkb"
+   }
+  }
+ },
+ {
+  "id": "41147272-6773-4441-99dd-b742efded9d9",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-stage0"
+   }
+  }
+ },
+ {
+  "id": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "compare_explain",
+    "basis": "candidates:20261217-fkb"
+   }
+  }
+ },
+ {
+  "id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "compare_explain",
+    "basis": "candidates:20261217-stage0"
+   }
+  }
+ },
+ {
+  "id": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "investigate",
+    "basis": "candidates:20261217-fkb"
+   }
+  }
+ },
+ {
+  "id": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "compare_explain",
+    "basis": "candidates:20261217-fkb"
+   }
+  }
+ },
+ {
+  "id": "14864840-f6f9-4b15-9e8e-f139c4354967",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ },
+ {
+  "id": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 0,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-stage0"
+   }
+  }
+ },
+ {
+  "id": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "investigate",
+    "basis": "candidates:20261217-fkb"
+   }
+  }
+ },
+ {
+  "id": "317ba182-4ea9-4d94-ae85-348673881866",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-fkb"
+   }
+  }
+ },
+ {
+  "id": "51359b7a-99ef-4efc-98da-42971f07caa6",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-ia"
+   }
+  }
+ },
+ {
+  "id": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "investigate",
+    "basis": "candidates:20261217-fkb"
+   }
+  }
+ },
+ {
+  "id": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-ia"
+   }
+  }
+ },
+ {
+  "id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-stage0"
+   }
+  }
+ },
+ {
+  "id": "94b26c7e-7435-4632-a0ab-aa8284525545",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ },
+ {
+  "id": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 0,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-stage0"
+   }
+  }
+ },
+ {
+  "id": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 0,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-stage0"
+   }
+  }
+ },
+ {
+  "id": "df9fd7ef-7540-4466-a47f-81b4e333d948",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ },
+ {
+  "id": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "investigate",
+    "basis": "candidates:20261217-ia"
+   }
+  }
+ },
+ {
+  "id": "3819a121-ff22-47af-a52a-60585a61b52f",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ },
+ {
+  "id": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ },
+ {
+  "id": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ },
+ {
+  "id": "9dda6f2a-ae40-4136-9aae-823e056b3df7",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": null,
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ },
+ {
+  "id": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T12:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-quality",
+    "stem_loop": "investigate",
+    "basis": "candidates:20261217-s4info"
+   }
+  }
+ }
+]
