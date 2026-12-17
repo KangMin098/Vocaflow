@@ -24,6 +24,7 @@ export function worksheet(digest: string) {
 }
 export type Worksheet = ReturnType<typeof worksheet>
 export interface QualityPack {
+  contentHolds?:{id:string;code:string;detail:string}[]
   digest:string
   brief:string[]
   findings:{ id:string; issue:string; action:string }[]
@@ -36,6 +37,7 @@ export function evaluate(pack: QualityPack, data: Worksheet) {
   const missing = new Set<string>(), repair = new Set<string>(), dispute = new Set<string>()
   const exact = (a:unknown,n:number) => Array.isArray(a) && a.length===n
   requireShape(exact(data.books,4) && exact(data.defects,6) && exact(data.reviews,3))
+  for(const h of pack.contentHolds??[]) repair.add(h.id+' · '+h.detail)
   if (!valid(data.condition)) missing.add('동일 수준·목표·매체·시간·도움 조건')
   if (!hash(data.learnerStudy)) missing.add('실제 대상 학습자의 비교 과제 기록 SHA-256')
   data.defects.forEach(({name,count,evidence},i)=>{

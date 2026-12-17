@@ -24,6 +24,11 @@ export function QualityPanel({ pack, download }: { pack: QualityPack; download:(
   return <section aria-label="시중 교재 비교" className="grid min-w-0 gap-3 rounded border border-[var(--bd)] p-4">
     <h3 className="font-bold">시중 교재 비교 · {report.status}</h3>
     <p>비공개 편집용입니다. 입력 자료의 진위와 독립성은 별도로 확인해야 합니다. 이 계산으로 우위 광고나 발행을 승인하지 않습니다.</p>
+    <div className="border-l-4 border-current pl-3">
+      <b>내용 검수 · 자동 보류 {pack.contentHolds?.length??0}건</b>
+      <p>자동 검사 후에도 정답을 가린 두 풀이와 해설 대조가 필요합니다. 한 건이라도 이견이 있으면 새 판본에서 다시 검수합니다.</p>
+      {pack.contentHolds?.map((h,i)=><p key={i}>{h.id} · {h.detail}</p>)}
+    </div>
     <details><summary className={btn}>제작 기준 7개</summary><ol className="list-decimal pl-5">{pack.brief.map(s=><li key={s}>{s}</li>)}</ol></details>
     <details open={pack.findings.length>0}><summary className={btn}>문항 보완 권고 {pack.findings.length}건</summary>
       <ul>{pack.findings.map((x,i)=><li key={i}><b>{x.id} · {x.issue}</b> {x.action}</li>)}</ul>

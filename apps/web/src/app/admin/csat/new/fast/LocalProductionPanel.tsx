@@ -22,6 +22,8 @@ export function LocalProductionPanel() {
     const data = await response.json()
     if (!response.ok) {
       const messages:Record<string,string> = {
+        content_board_required:'현재 판본의 Claude 독립 풀이 2건과 정답·해설 대조 1건이 필요합니다. 검수 요청을 다시 내려받으세요.',
+        unresolved_objection:'같은 판본에 반려·보류 기록이 남아 있습니다. 반려된 검수 참조에서 수정안을 받으세요.',
         retry_requires_failed_review:'현재 판본의 반려·보류 검수가 필요합니다.',
         retry_scope_changed:'반려·보류된 문항의 ID와 유형을 유지하세요.',
         retry_unchanged_item:'수정하지 않은 반려·보류 문항이 있습니다.',
@@ -56,7 +58,7 @@ export function LocalProductionPanel() {
   return <section aria-label="새 원문 교재 제작" className="flex flex-col gap-3 rounded border border-[var(--bd)] p-4 break-keep">
     <h2 className="font-display text-xl">새 원문 주문 → 독립 검수 → 연습</h2>
     <p>원저작 합성 원문을 이용하는 로컬 비공개 제작입니다. 제작자와 별도 인증 계정이 Claude 검수 결과를 제출합니다. 권리·발행·학습자 공급 승인은 포함하지 않습니다.</p>
-    <details><summary className={button}>입력 형식·사용 순서</summary><p>주문 JSON은 order(series, step, quantity, goal)와 sources(id, title, content) 배열입니다. 지원 시리즈는 reading·vocab·syntax의 활성 단계입니다. 패킷 생성 후 해당 원문으로 만든 교재 JSON을 가져오세요. 재개 버튼은 원문·문항과 해시를 포함한 검수 요청을 내려받습니다. Claude 검수자는 정답을 가린 풀이 후 전체 해설을 검수하고, 별도 계정으로 결과를 제출하세요. 실패분 재제작 파일은 volume_digest·failed_ids·replacements를 포함하며 성공 문항을 보존합니다.</p></details>
+    <details><summary className={button}>입력 형식·사용 순서</summary><p>주문 JSON은 order(series, step, quantity, goal)와 sources(id, title, content) 배열입니다. 지원 시리즈는 reading·vocab·syntax의 활성 단계입니다. 패킷 생성 후 해당 원문으로 만든 교재 JSON을 가져오세요. 재개 버튼은 원문·문항과 해시를 포함한 검수 요청을 내려받습니다. 허가받은 자체 제작 교재만 검수합니다. 검수 요청 파일을 scripts/textbook/claude-content-review.py에 전달해 독립 풀이 2건과 해설 검수 1건을 진행하고 별도 검수 계정으로 review.json을 제출하세요. 이전 단독 검수는 새 통과 근거로 쓰지 않습니다. 실패분 재제작 파일은 volume_digest·failed_ids·replacements를 포함하며 성공 문항을 보존합니다.</p></details>
     <div className="flex flex-wrap gap-3">{(['packet', 'import', 'review', 'retry'] as const).map((action, i) => <label key={action} className={`${button} cursor-pointer focus-within:outline focus-within:outline-2`}>{['1. 주문·원문 열기', '2. 새 교재 가져오기', '4. Claude 검수 제출', '실패분만 재제작'][i]}<input type="file" accept="application/json" className="sr-only" disabled={busy || !ready} onChange={(e) => { const f=e.target.files?.[0]; e.target.value=''; void file(action,f) }} /></label>)}
       <label className={`${button} cursor-pointer focus-within:outline focus-within:outline-2`}>패킷 참조 열기<input type="file" accept="application/json" className="sr-only" disabled={busy || !ready} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void work(async () => { const value = JSON.parse(await f.text()); if (typeof value.packet_id !== 'string' || typeof value.packet_digest !== 'string') throw new Error('참조 형식 오류'); setQuality(undefined); remember(value); setStatus('참조 복원 완료. 서버가 권한과 해시를 다시 검사합니다.') }) }} /></label>
       <button className={button} disabled={busy || !ref?.import_id} onClick={() => void work(async () => { const result = await request({ action: 'resume', packet_id: ref!.packet_id, import_id: ref!.import_id }); if(result.status==='superseded'){remember({...ref!, import_id:result.import_id, review_id:undefined});setQuality(undefined);setStatus('교체된 다음 판본으로 이동했습니다. 다시 재개해 현재 상태를 확인하세요.');return} setQuality(result.quality); download(result, 'local-production-review-request.json'); setStatus('원본·문항 해시를 재검사하고 검수 요청을 내려받았습니다.') })}>3. 재개·검수 요청</button>

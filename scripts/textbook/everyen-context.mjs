@@ -51,7 +51,7 @@ const probes=[
 const correct=[1,0,1,0,1,0,0,1,0,0,1,0,1,0,0,1,1,0,1,0]
 const pos=[1,2,0,2,1,0,0,2,1,1,0,2,1,0,2,2,0,1,2,0]
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const recallHints=["give it back이 단서입니다. 지나에게서 자를 받아 수학 시간 뒤에 돌려줄 사람이 나입니다.", "your scissors의 소유자는 상대입니다. me는 그 가위를 잠시 쓸 사람입니다.", "my notebook은 말하는 사람의 공책입니다. 숙제를 옮겨 적은 뒤 주인에게 다시 줍니다.", "broken chair를 다시 안전하게 쓸 수 있게 만드는 행동입니다.", "one sticker와 from this box가 여러 후보 중 하나만 받는다는 단서입니다.", "whether와 or가 두 경로를 잇습니다. 출발 전에 어느 쪽으로 갈지 결론 내립니다.", "tonight와 in the morning을 비교하세요. 내일 빨리 나가려면 오늘 가방을 챙깁니다. pack도 자연스럽지만 이 책의 목표어는 prepare입니다.", "same practice room은 한 곳입니다. 두 팀이 different times에 번갈아 이용합니다.", "every month마다 조금씩 남겨 next year에 자전거를 사려는 계획입니다.", "on games는 돈이 나가는 곳입니다. 점심값을 남겨야 하니 전부 쓰지 말라고 합니다.", "at the station은 만날 장소입니다. 역에 닿는 순간에 전화해 달라는 말입니다.", "school에서 나와 버스를 타야 합니다. 스포츠 센터는 목적지입니다.", "fire drill 동안 instructions대로 행동해야 합니다. 단순히 듣는 것과 다릅니다.", "until a coin fell out 전에는 몰랐습니다. 동전이 떨어지며 작은 구멍을 발견합니다.", "two maps를 나란히 보고 어느 쪽에 길이 더 많은지 따집니다.", "why에 답해 동생이 understand할 수 있게 이유를 전하는 상황입니다.", "neighbors는 행사에 와 주기를 바라는 사람입니다. to 뒤에는 행사가 나옵니다.", "come to your house라는 약속을 보면 초대에 응했다는 걸 알 수 있습니다.", "이미 잡힌 appointment와 시간이 겹쳐 초대에 응하지 못합니다. decline도 가능합니다.", "by practicing은 방법이고 balance는 지금보다 좋아지기를 바라는 능력입니다."]
+const recallHints=["give it back이 단서입니다. 지나에게서 자를 받아 수학 시간 뒤에 돌려줄 사람이 나입니다.", "your scissors의 소유자는 상대입니다. me는 그 가위를 잠시 쓸 사람입니다.", "my notebook은 말하는 사람의 공책입니다. 숙제를 옮겨 적은 뒤 주인에게 다시 줍니다.", "broken chair를 다시 안전하게 쓸 수 있게 만드는 행동입니다.", "one sticker와 from this box가 여러 후보 중 하나만 받는다는 단서입니다.", "whether와 or가 두 경로를 잇습니다. 출발 전에 어느 쪽으로 갈지 결론 내립니다.", "tonight와 in the morning을 비교하세요. 내일 빨리 나가려면 오늘 가방을 챙깁니다. pack도 자연스럽지만 이 책의 목표어는 prepare입니다.", "same practice room은 한 곳입니다. 두 팀이 different times에 번갈아 이용합니다.", "every month마다 조금씩 남겨 next year에 자전거를 사려는 계획입니다.", "on games는 돈이 나가는 곳입니다. 점심값을 남겨야 하니 전부 쓰지 말라고 합니다.", "at the station은 만날 장소입니다. 역에 닿는 순간에 전화해 달라는 말입니다.", "school에서 나와 버스를 타야 합니다. 스포츠 센터는 목적지입니다.", "fire drill 동안 instructions대로 행동해야 합니다. 단순히 듣는 것과 다릅니다.", "until a coin fell out 전에는 몰랐습니다. 동전이 떨어지며 작은 구멍을 발견합니다.", "two maps를 나란히 보고 어느 쪽에 길이 더 많은지 따집니다.", "why에 답해 동생이 understand할 수 있게 이유를 전하는 상황입니다.", "neighbors는 행사에 와 주기를 바라는 사람입니다. to 뒤에는 행사가 나옵니다.", "come to your house라는 약속을 보면 초대에 응했다는 걸 알 수 있습니다.", "이미 잡힌 appointment와 시간이 겹쳐 초대에 응하지 못합니다. decline도 자연스럽지만 이 책에서 배운 목표어는 refuse입니다.", "by practicing은 방법이고 balance는 지금보다 좋아지기를 바라는 능력입니다."]
 const groups=[]
 assert.equal(new Set(extra.map(t=>t.word)).size,20)
 assert.equal(words.length,20)
@@ -64,7 +64,7 @@ for(let u=0;u<10;u++){
  }
  for(let i=u*2;i<u*2+2;i++){
  const w=words[i],t=extra.find(x=>x.word===w.word)
- tasks.push({q:w.context2,label:'밑줄 칠 단서를 찾고 상황을 고르세요.',choices:probes[i],key:correct[i],why:w.why2,fix:t.contrast})
+ tasks.push({q:w.context2,label:'상황을 고르고 근거가 되는 표현을 단서 칸에 적으세요.',choices:probes[i],key:correct[i],why:w.why2,fix:t.contrast})
  }
  groups.push({title:titles[u],goal:goals[u],tasks})
 }
@@ -126,7 +126,7 @@ function build(teacher){
  <aside><strong>Jin　 ── 우산 ──▶　 Me</strong><p>Jin can <b>lend</b> me one.　진이 내게 빌려준다.</p><p>I can <b>borrow</b> one from Jin.　내가 진에게 빌린다.</p></aside>
  주어를 동그라미로 표시하고 물건이 가는 쪽에 화살표를 그려 보세요. 같은 사건도 누구를 주어로 세우느냐에 따라 동사가 달라집니다.
  <h3>이 책을 고르는 기준</h3><p>짧은 영어 문장은 읽지만 비슷한 동사를 자주 헷갈리는 학생을 위한 보충편입니다. 10단원에서 20개 동사를 읽고, 앞장을 덮고 써 본 뒤 낯선 장면에서 다시 고릅니다.</p>
- <p class="muted">비공개 시범판 03 · 독창 예문 · 음원 및 성적 기록 없음. 폭넓은 내신 단어 목록이나 발음 훈련이 목적이면 별도의 종합 어휘서가 필요합니다.</p>`)
+ <p class="muted">비공개 시범판 05 · 독창 예문 · 음원 및 성적 기록 없음. 폭넓은 내신 단어 목록이나 발음 훈련이 목적이면 별도의 종합 어휘서가 필요합니다.</p>`)
  const toc=sheet('contents',`<h2>한 번에 한 장면씩</h2><p>1~5단원 뒤 첫 인출, 6~10단원 뒤 두 번째 인출을 합니다. 앞에서 본 순서가 힌트가 되지 않게 단어를 섞었습니다.</p><div class="toc">${sequence.map((g,i)=>`<a href="#p${i}"><strong>${num(i+2)}</strong> ${g<10?num(g)+'단원　':''}${groups[g].title}</a>`).join('')}</div>
  <aside><strong>혼자 공부할 때</strong>　한 장을 푼 뒤 같은 쪽 해설과 대조하세요. 마지막 네 장은 전부 푼 뒤 해설을 엽니다. 틀렸거나 찍은 문제에 ‘다시’를 표시하고 다음 날 답을 가린 채 이유까지 말해 보세요. 정답과 이유가 모두 맞으면 표시를 해제합니다.</aside>
  <small>비교 자료는 동봉한 market-evidence.md에서 확인하세요. 수업에서는 짝이 근거를 먼저 말한 뒤 서로의 해석을 확인하세요. 계획 시간은 한 장 4~5문제 × 약 2분입니다. 실제 소요 시간은 측정하지 않았습니다. 브라우저 저장은 같은 기기·파일에서만 지원되며 공유 기기에서는 인쇄본을 권합니다.</small>`)
@@ -139,7 +139,7 @@ function build(teacher){
  return teacher?`<article><strong>${id}　${esc(ans)}</strong><p>${esc(t.why)}</p><small>${esc(t.fix)}</small></article>`:
  `<article><strong>${id}　${esc(t.label)}</strong><em lang="en">${esc(t.q)}</em>${t.choices.map((c,n)=>`<label><input type="radio" name="a${id}" value="${n}">${'①②③'[n]} ${esc(c)}</label>`).join('')}<div><label class="retry"><input type="checkbox" name="r${id}">다시</label><small>${t.choices.length?'단서':'나의 답'}　<input type="text" name="t${id}" aria-label="${id} ${t.choices.length?'단서':'나의 답'}" maxlength="60"></small></div></article>`
  }).join('')}`)}).join('')
- return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>동사가 바뀌면 장면이 바뀐다 · ${role}</title><style>${style}</style><body data-version="rev3"><main>${teacher?'':'<nav><a href="#contents">목차</a><output></output><span id="warn"></span><button>다음 표시로 ↓</button></nav>'}${cover+toc+pages}</main>${teacher?'':'<script>'+script+'</script>'}</body></html>`
+ return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>동사가 바뀌면 장면이 바뀐다 · ${role}</title><style>${style}</style><body data-version="rev5"><main>${teacher?'':'<nav><a href="#contents">목차</a><output></output><span id="warn"></span><button>다음 표시로 ↓</button></nav>'}${cover+toc+pages}</main>${teacher?'':'<script>'+script+'</script>'}</body></html>`
 }
 const out=process.argv[2]
 assert.ok(out,'provide a new output directory')

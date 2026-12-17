@@ -1,13 +1,14 @@
 // apps/web/src/lib/textbook/local-sample-production.ts
 // Immutable, private local authoring artifacts; authenticated actor IDs are supplied by the API guard only.
 import { createHash, randomUUID } from 'node:crypto'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { readdir, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import { SERIES_CATALOG } from '@vocaflow/library-pipeline/textbook-series-catalog'
 
 import { canonicalJson } from '@/lib/csat/map/v62/canonical-json'
 import { parseLocalSample, renderLocalSample, samplePassage, sampleIntroduction, studentSamplePassage, type LocalSampleVolume } from './local-sample'
+import { contentDecision, inputHash, reviewInput, type Ballot } from './content-board'
 import { qualityBrief } from './quality-brief'
 import { buildQuality } from './quality-package'
 
@@ -26,6 +27,7 @@ interface Packet {
 }
 interface Imported { id: string; packet_id: string; packet_digest: string; volume: LocalSampleVolume; volume_digest: string; previous_import: string | null; replaced_ids: string[] }
 interface Review {
+  board?: Ballot[]
   schema: 'vf.local-sample-review/1'; packet_digest: string; volume_digest: string
   reviewer: { kind: 'ai'; model: 'claude'; session: string }
   items: { id: string; digest: string; verdict: 'pass' | 'fail' | 'hold'; why: string }[]
@@ -47,7 +49,7 @@ export class LocalSampleProduction {
   private async packet(id: unknown) { return this.load<Packet>(id, 'packet') }
   private async imported(packet: Packet, id: unknown) {
     const imported = await this.load<Imported>(id, 'import')
-    if (imported.packet_id !== packet.id || imported.packet_digest !== sampleDigest(packet) || imported.volume_digest !== sampleDigest(imported.volume)) throw new SampleProductionError('artifact_binding_changed')
+    if (imported.id !== id || imported.packet_id !== packet.id || imported.packet_digest !== sampleDigest(packet) || imported.volume_digest !== sampleDigest(imported.volume)) throw new SampleProductionError('artifact_binding_changed')
     parseLocalSample(imported.volume)
     return imported
   }
@@ -56,6 +58,26 @@ export class LocalSampleProduction {
     if (volume.series !== packet.order.series || volume.step !== packet.order.step || volume.activities.length !== packet.order.quantity || volume.goal !== packet.order.goal) throw new SampleProductionError('order_mismatch')
     for (const activity of volume.activities) if (!packet.sources.some((s) => s.content === samplePassage(volume, activity))) throw new SampleProductionError('source_not_in_packet')
     return volume
+  }
+  private async objections(artifact:Imported) {
+    const ids=new Set<string>()
+    for(const file of await readdir(this.directory)) {
+      if (!/^review-[0-9a-f-]+\.json$/i.test(file)) continue
+      const prior=JSON.parse(await readFile(join(this.directory,file),'utf8'))
+      if(prior.import_id===artifact.id || prior.review.volume_digest===artifact.volume_digest) for(const item of prior.review.items) if(item.verdict!=='pass') ids.add(item.id)
+    }
+    return ids
+  }
+  private checkBoard(artifact:Imported, review:Review) {
+    if (!review.board && review.conclusion!=='pass') return
+    try {
+      if (!review.board || review.board.find(b=>b.role==='key')?.session!==review.reviewer.session) throw Error()
+      const result=contentDecision(artifact.volume,review.board,{packet:artifact.packet_digest,importId:artifact.id})
+      for(const item of result.items) {
+        const opinion=review.items.find(i=>i.id===item.id)
+        if(!opinion || (item.verdict!=='pass' && opinion.verdict==='pass') || (item.verdict==='fail' && opinion.verdict!=='fail')) throw Error()
+      }
+    } catch { throw new SampleProductionError('content_board_required',422) }
   }
   async execute(actorUid: string, input: unknown) {
     if (!uuid(actorUid)) throw new SampleProductionError('real_authenticated_uid_required', 403)
@@ -106,7 +128,10 @@ export class LocalSampleProduction {
       throw new SampleProductionError('revision_superseded')
     } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e }
     const target = { packet_digest: imported.packet_digest, volume_digest: imported.volume_digest, items: imported.volume.activities.map((a) => ({ id: a.id, digest: sampleDigest(a) })) }
-    if (input.action === 'resume') return { status: 'ok', scope, quality: buildQuality(imported.volume), packet_id: packet.id, import_id: imported.id, target, review_required: true, volume: imported.volume }
+    if (input.action === 'resume') {
+      const content_input=reviewInput(imported.volume,{packet:imported.packet_digest,importId:imported.id})
+      return { status: 'ok', scope, content_input, content_sha256:inputHash(content_input), quality: buildQuality(imported.volume), packet_id: packet.id, import_id: imported.id, target, review_required: true, volume: imported.volume }
+    }
     if (input.action === 'retry' || input.action === 'repair-plan') {
       if (actorUid !== packet.producer_uid) throw new SampleProductionError('producer_required', 403)
       const prior = await this.load<{ id: string; import_id: string; reviewer_uid: string; review: Review }>(input.review_id, 'review')
@@ -118,11 +143,11 @@ export class LocalSampleProduction {
         review.items.length !== target.items.length || !target.items.every((t) => review.items.some((a) => a.id === t.id && a.digest === t.digest))) {
         throw new SampleProductionError('retry_requires_failed_review')
       }
-      const ids = rejected.map((a) => a.id)
+      const ids = [...new Set([...rejected.map((a) => a.id), ...await this.objections(imported)])]
       if (input.action === 'repair-plan') {
         const replacements = imported.volume.activities.filter((a) => ids.includes(a.id))
         return { status: 'ok', scope, repair: { volume_digest: imported.volume_digest, failed_ids: ids, replacements },
-          reasons: rejected.map(({ id, why }) => ({ id, why })) }
+          reasons: ids.map(id=>({id,why:rejected.find(a=>a.id===id)?.why??'동일 판본의 다른 검수에서 제기된 미해결 이견'})) }
       }
       const failed = input.failed_ids
       if (!Array.isArray(failed) || failed.length !== ids.length || !ids.every((id) => failed.includes(id))) throw new SampleProductionError('retry_requires_failed_review')
@@ -146,7 +171,7 @@ export class LocalSampleProduction {
     if (input.action === 'review') {
       if (actorUid === packet.producer_uid) throw new SampleProductionError('self_review_forbidden', 403)
       const r = input.review
-      if (!object(r) || !exact(r, ['schema', 'packet_digest', 'volume_digest', 'reviewer', 'items', 'conclusion']) || r.schema !== 'vf.local-sample-review/1' ||
+      if (!object(r) || !exact(r, ['schema', 'packet_digest', 'volume_digest', 'reviewer', 'items', 'conclusion', ...('board' in r ? ['board'] : [])]) || r.schema !== 'vf.local-sample-review/1' ||
         r.packet_digest !== target.packet_digest || r.volume_digest !== target.volume_digest || !object(r.reviewer) || !exact(r.reviewer, ['kind', 'model', 'session']) ||
         r.reviewer.kind !== 'ai' || r.reviewer.model !== 'claude' || typeof r.reviewer.session !== 'string' || !r.reviewer.session.trim() || !['pass', 'fail', 'hold'].includes(String(r.conclusion)) ||
         !Array.isArray(r.items) || r.items.length !== target.items.length || new Set(r.items.map((a) => object(a) ? a.id : null)).size !== target.items.length || r.items.some((a) =>
@@ -154,12 +179,16 @@ export class LocalSampleProduction {
         (r.conclusion === 'pass' && r.items.some((a) => a.verdict !== 'pass'))) throw new SampleProductionError('review_binding_invalid')
       const conclusion = r.items.some((a) => a.verdict === 'fail') ? 'fail' : r.items.some((a) => a.verdict === 'hold') ? 'hold' : 'pass'
       if (r.conclusion !== conclusion) throw new SampleProductionError('review_conclusion_inconsistent')
+      this.checkBoard(imported,r as unknown as Review)
+      if(conclusion==='pass' && (await this.objections(imported)).size) throw new SampleProductionError('unresolved_objection')
       const id = randomUUID()
       await this.save(`review-${id}.json`, { id, import_id: imported.id, reviewer_uid: actorUid, submitted_at: this.now(), review: r as unknown as Review })
       return { status: 'ok', scope, review_id: id, conclusion: r.conclusion, authenticated_operator_sha256: sampleDigest(actorUid), ai_review: r.reviewer }
     }
     const record = await this.load<{ import_id: string; reviewer_uid: string; review: Review }>(input.review_id, 'review')
     if (record.import_id !== imported.id || record.reviewer_uid === packet.producer_uid || record.review.volume_digest !== imported.volume_digest || record.review.packet_digest !== imported.packet_digest || record.review.conclusion !== 'pass') throw new SampleProductionError('new_review_required')
+    this.checkBoard(imported,record.review)
+    if ((await this.objections(imported)).size) throw new SampleProductionError('unresolved_objection')
     if (input.action === 'preview') return { status: 'ok', scope, digest: imported.volume_digest, review: 'authenticated_operator_submitted_ai_review',
       introduction: sampleIntroduction(imported.volume),
       activities: imported.volume.activities.map((a, i) => ({ id: `activity-${i + 1}`, title: a.title, stem: a.stem, passage: studentSamplePassage(imported.volume, a), choices: a.choices })),
