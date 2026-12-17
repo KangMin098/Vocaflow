@@ -16,6 +16,20 @@ const row = (over: Partial<ShelfBundleRow> = {}): ShelfBundleRow => ({ book_id: 
 const NOW = new Date('2026-12-14T00:00:00Z')
 
 describe('bundleToTodayBook', () => {
+  it('carries only the matching, hash-bound sentence audio and protects early clear playback', () => {
+    const clip = { url: 'https://example.org/story.wav', sha256: 'b'.repeat(64), seconds: 1, privateNote: 'hidden' }
+    const s1 = { id: '1', page: 1, text: 'A cat.', story: clip, clear: { ...clip, url: 'https://example.org/clear.wav' } }
+    const s2 = { ...s1, id: '2', page: 2, text: 'The cat runs.' }
+    const make = (sentences: unknown[], level = 3) => bundleToTodayBook(row({ elements: elements({
+      level, narration_v2: { schema: 'vocaflow/play-narration@2', direction: { note: 'private' }, sentences },
+    }) }), book)
+    const both = make([s1, s2])
+    expect(both?.pages[0].voice?.[0].clear?.url).toBe(s1.clear.url)
+    expect(JSON.stringify(both?.pages)).not.toMatch(/private|hidden/)
+    expect(make([{ ...s1, text: 'Different.' }, s2])?.pages[0].voice).toBeUndefined()
+    expect(make([{ ...s1, clear: null }, s2], 1)).toBeNull()
+    expect(make([s1, s2], 1)?.pages[0].voice).toHaveLength(1)
+  })
   it('skips textless inserts only for V2 narration page numbers', () => {
     const inserted = { ...book, illustrations: [...book.illustrations, { idx: 0.5, url: '/insert' }] }
     const v2 = { schema: 'vocaflow/play-narration@2', direction: {}, sentences: [] }

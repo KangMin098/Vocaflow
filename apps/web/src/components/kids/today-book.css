@@ -1,0 +1,10 @@
+/* apps/web/src/components/kids/today-book.css */
+.kids-today-book:not([data-step="read"]){align-items:center;justify-content:safe center;padding-bottom:28px}
+.kids-today-book .kids-button{min-width:64px;min-height:64px}
+.kids-today-book button:focus-visible{outline:4px solid #2370ce;outline-offset:3px}
+.kids-today-book [role="group"][aria-label="그림 고르기"] button{position:relative;background:white;border:3px solid #302d52;border-radius:22px;box-shadow:0 5px #bcb4d3}
+.kids-today-book [data-picked="true"]{background:#ffce43!important}
+.kids-today-book [data-correct="true"] svg{position:absolute;top:8px;right:8px;color:white;background:#176655;border-radius:50%;padding:4px}
+.today-reader-scene{position:relative;width:100%;display:grid;place-items:center}
+.today-reader-scene>div{display:flex;position:absolute;inset:0;justify-content:space-around;align-items:center;pointer-events:none}
+.today-reader-scene>div>*{max-width:45%;max-height:90%}

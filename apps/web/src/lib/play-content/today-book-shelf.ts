@@ -8,7 +8,7 @@
 import { bundleMaterials, type PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
 import { readNarrationV2 } from './narration'
 import { materialReadiness } from './motto'
-import type { TodayBook } from './book-reads'
+import type { ReaderClip, TodayBook } from './book-reads'
 
 export interface ShelfBundleRow {
   book_id: string
@@ -30,14 +30,24 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   if (!materialReadiness(bundleMaterials(e)).today) return null
   const sorted = [...(book.illustrations ?? [])].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0))
   // V2 연출표는 글 없는 삽화를 빼고 낭독 쪽을 매긴다. 기존 판은 원서 순번 그대로다.
-  const ills = readNarrationV2(e) ? sorted.filter(ill => ill.alt?.trim()) : sorted
+  const v2 = readNarrationV2(e)
+  const ills = v2 ? sorted.filter(ill => ill.alt?.trim()) : sorted
+  const clip = (c?: ReaderClip) => c && /^https?:\/\//.test(c.url) && Number.isFinite(c.seconds)
+    ? { url: c.url, sha256: c.sha256, seconds: c.seconds } : null
   const narration = new Map((e.narration ?? []).map(item => [item.page, item.audio]))
   const pages = [...(e.page_words ?? [])].sort((a, b) => a.page - b.page).map(item => {
     const ill = ills[item.page - 1]
     const audio = narration.get(item.page)
-    return ill?.url && audio ? { image: ill.url, imageAlt: ill.alt?.trim() || `${book.title} ${item.page}쪽`, text: item.text, audio } : null
+    if (!ill?.url || !audio) return null
+    const voice = v2?.sentences.filter(s => s.page === item.page).map(s => ({ text: s.text, story: clip(s.story), clear: clip(s.clear) }))
+    // 문장 내용이 다르거나 누락된 낭독을 이어 붙여 다른 본문을 들려주지 않는다.
+    const clean = (text: string) => text.trim().replace(/\s+/g, ' ')
+    const complete = voice?.length && voice.every(v => v.story || v.clear) &&
+      clean(voice.map(v => v.text).join(' ')) === clean(item.text)
+    return { image: ill.url, imageAlt: ill.alt?.trim() || `${book.title} ${item.page}쪽`, text: item.text, audio, ...(complete ? { voice } : {}) }
   })
   if (!pages.length || pages.some(page => !page)) return null
+  if (level! <= 2 && v2?.sentences.length && pages.some(page => !page?.voice || page.voice.some(s => !s.clear))) return null
   return {
     id: row.book_id,
     title: book.title,

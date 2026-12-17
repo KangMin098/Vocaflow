@@ -39,6 +39,8 @@ const MODES: { mode: BookReadMode; label: string; icon: (size: number) => React.
 /** 추가 props: 지금 재생 중인 소리(불빛·이어 듣기용), 문장 시각(계약 판 2 자리), 도움 기록. */
 export type GuideBookReaderProps = GuideReaderProps & {
   controls?: ReaderControls
+  todayMode?: 'listen' | 'together' | 'alone'
+  pageArt?: (page: number) => React.ReactNode
   playingAudio?: string | null
   /** 쪽 번호(0부터) → 문장 시각. 계약 판 2 전에는 없다 — 쪽 소리가 도는 동안 쪽 글 전체에 불이 켜진다. */
   sentenceTimings?: Record<number, SentenceTiming[]>
@@ -64,7 +66,7 @@ function useClipSeconds(src: string | null): number | null {
   return seconds
 }
 
-export function GuideBookReader({ book, island, play, stop, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls }: GuideBookReaderProps) {
+export function GuideBookReader({ book, island, play, stop, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt }: GuideBookReaderProps) {
   const anyAudio = book.pages.some(page => page.audio || page.voice?.length)
   // 두 벌 낭독: clear 가 빠진 문장이 있으면 섬 1~2 에서 듣기를 열지 않고(계약 §12), 따라 읽기는 clear 만 쓰므로 어느 섬이든 닫는다
   const clearShort = !!book.twoVoice && !!book.clearMissing
@@ -74,8 +76,10 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     if (clearShort && (mode === 'echo' || ((mode === 'listen' || mode === 'together') && island <= 2))) return false
     return true
   }
-  const preferred = defaultReadMode(island)
+  const preferred = todayMode ?? defaultReadMode(island)
   const [mode, setMode] = useState<BookReadMode>(audioMode(preferred) ? preferred : (['together', 'alone', 'walk'] as BookReadMode[]).find(audioMode) ?? 'alone')
+  const modes = !todayMode ? MODES : MODES.filter(({ mode: next }) =>
+    next === 'listen' || next === 'echo' || next === mode || (mode === 'alone' && next === 'together'))
   const [page, setPage] = useState(Math.min(Math.max(0, startPage), book.pages.length - 1))
   // 나눠 읽기(STEM L6): 섬의 한 번 길이를 넘는 책은 부분마다 쉬어 가는 자리
   const parts = useMemo(() => readingParts(book.pages.map(p => wordsOf(p.text).length), island), [book.pages, island])
@@ -196,7 +200,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   useEffect(() => {
     onPage?.(page)
     select(0)
-    if (mode === 'listen' || mode === 'together') playPage(continuous)
+    if (mode === 'listen' || (mode === 'together' && (!todayMode || continuous))) playPage(continuous)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, mode])
   // 문장 불빛: 쪽 소리가 도는 동안. 시각이 없으면 쪽 전체(-1).
@@ -279,7 +283,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     data-night={prefs.night || undefined} data-spaced={prefs.spaced || undefined} data-focus={single || undefined}>
     <div className="reader-header">
     <div className="guide-reader-modes" role="radiogroup" aria-label="읽는 방식">
-      {MODES.map(item => {
+      {modes.map(item => {
         const ok = audioMode(item.mode)
         return <button key={item.mode} type="button" role="radio" aria-checked={mode === item.mode} disabled={!ok} data-unavailable={!ok || undefined} className="guide-reader-mode" onClick={() => choose(item.mode)} aria-label={ok ? item.label : `${item.label} — 아직 소리가 없어요`}>
           {item.icon(36)}{koreanChildText(island) && <span aria-hidden>{item.label}</span>}
@@ -289,7 +293,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     <ReaderSettings prefs={prefs} change={updateSettings} text={visibleText} audio={hasSound} />
     </div>
     <figure className="guide-reader-page">
-      <img src={current.image} alt={current.imageAlt} className="guide-reader-picture" />
+      {pageArt?.(page) ?? <img src={current.image} alt={current.imageAlt} className="guide-reader-picture" />}
       {mode === 'walk' && (koreanChildText(island) ? <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>
         : <p className="guide-reader-walk" role="note" aria-label="그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐."><Pointer size={40} aria-hidden /></p>)}
       {visibleText && <figcaption className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined} style={{ fontSize: `calc(clamp(24px, 3vw, 34px) * ${prefs.size})` }}>
@@ -326,7 +330,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
         {model && recorder.recording && !recording && playingAudio !== undefined && <button type="button" className="guide-reader-tool" disabled={compare.step !== null} onClick={() => { interrupt(); compare.start(model, recorder.recording!) }} aria-label="책 소리 다음에 내 목소리 이어 듣기"><ArrowLeftRight size={36} aria-hidden /></button>}
         {!recording && checkWord && <SpeakCheck word={checkWord} replay={playClear} />}
       </>}
-      <button type="button" className="guide-reader-tool guide-reader-next" onClick={() => go(page + 1)} aria-label={page === book.pages.length - 1 ? '다 읽었어요' : '다음 쪽'}><ChevronRight size={40} aria-hidden /></button>
+      <button type="button" className="guide-reader-tool guide-reader-next" onClick={() => go(page + 1)} aria-label={page === book.pages.length - 1 ? (todayMode ? '질문으로' : '다 읽었어요') : '다음 쪽'}><ChevronRight size={40} aria-hidden /></button>
     </div>
     <p className="kids-sr" role="status">{failed ? '소리를 재생하지 못했어요. 다시 들어 보세요.' : echo === 'speak' ? '이제 따라 말해 봐요' : book.narrationMissing ? '이 책은 아직 소리가 없어요. 글을 보며 읽어요.' : ''}</p>
     <p className="guide-reader-count" aria-hidden>{page + 1} / {book.pages.length}</p>

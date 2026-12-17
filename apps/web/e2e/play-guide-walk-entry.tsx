@@ -3,6 +3,7 @@
 // 장면: 기본(/) = 처음 읽기(핍이 이끎) · /?fixture=reread = 내 책장에서 다시 열기.
 // 액션이 받은 값은 window.__walk 에 남겨 spec 이 확인한다(정답이 아이 쪽 데이터에 없는지 포함).
 import { createRoot } from 'react-dom/client'
+import { PlayTodayBook } from '../src/components/kids/PlayTodayBook'
 import { GuideBookFlow, type GuideFlowActions } from '../src/components/kids/guide/GuideBookFlow'
 import type { GuideBook } from '../src/components/kids/guide/guide-types'
 import type { GuideView } from '../src/lib/play-content/guide-view'
@@ -74,4 +75,14 @@ if (fixture === 'stem') {
 }
 const host = document.getElementById('root')!
 host.setAttribute('data-fixture-only', 'no-db')
-createRoot(host).render(<GuideBookFlow book={book} childId={childId} actions={actions} explore={fixture === 'stem'} reread={reread} onClose={() => { walk.closed = true; host.setAttribute('data-closed', 'true') }} />)
+const today = fixture === 'today' || fixture === 'today-alone'
+const early = fixture === 'today'
+createRoot(host).render(today ? <PlayTodayBook childId={childId} pick={{
+  book: {
+    id: book.id, title: book.title, cover: book.pages[0].image, level: early ? 1 : 5,
+    pages: book.pages.slice(0, 2).map(p => ({ ...p, audio: p.audio! })),
+    questions: book.pages.map(p => ({ prompt: 'Which picture?', promptAudio: p.audio!, choices: book.pages.slice(0, 2).map(({ image, imageAlt }) => ({ image, imageAlt })), answer: '' })),
+  }, coverage: 1, levelShortage: false, independentEligible: !early, mode: early ? 'aloud' : 'alone',
+}} onRecord={async (id, mode, responses) => { walk.saves.push({ id, mode, responses }) }}
+  onCheck={async () => ({ answer: book.pages[0].image })} /> :
+  <GuideBookFlow book={book} childId={childId} actions={actions} explore={fixture === 'stem'} reread={reread} onClose={() => { walk.closed = true; host.setAttribute('data-closed', 'true') }} />)

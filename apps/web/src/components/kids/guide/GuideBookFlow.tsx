@@ -2,15 +2,13 @@
 'use client'
 // 이끎이 붙은 책 한 권의 흐름(PLAY_GUIDE_LEARNER_DESIGN §3): 누구랑 → 열기 → 읽기 → 짚기 → 끝 → 잇기.
 // 갈래 화면(A1~A5·B1~B4)을 guide-flow 상태 기계로 잇는다. 기록·채점은 서버 액션(GuideFlowActions).
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useBookAudio } from './useBookAudio'
+import type { GuideBook } from './guide-types'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
 import { koreanChildText } from '@/lib/play-content/scope'
 import { guideSteps, nextGuideStep, resumeGuideStep, shouldSkipWho, type GuideLead, type GuideLeadDefault, type GuideStep } from '@/lib/play-content/guide-flow'
 import type { BookReadMode } from '@/lib/play-content/guide-moments'
-import { useKidsAudio } from '../useKidsAudio'
-import { track } from '@/lib/analytics/client'
-import { verifyAndKeep } from '@/lib/play-device/book-store'
-import { guideBookClips } from './guide-clips'
 import { AdultBand } from './AdultBand'
 import { GuideWho } from './GuideWho'
 import { GuideStoryMeet } from './GuideStoryMeet'
@@ -22,10 +20,7 @@ import { GuideCompare } from './GuideCompare'
 import { GuideLinkCard } from './GuideLinkCard'
 import { GuideDictation } from './GuideDictation'
 import { dictationPage, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
-import { clipKindOf, expectedClipHash, clipIdOf, verifyClip, type ClipCheck, type ClipVerifyDeps } from '@/lib/play-device/clip-verify'
-import { voiceHashIndex } from '@/lib/play-content/voice'
 import { pushOutbox, type GuideOutboxItem } from '@/lib/play-content/guide-outbox'
-import type { GuideBook, PlayClip } from './guide-types'
 import './guide.css'
 import './guide-flow.css'
 
@@ -64,42 +59,7 @@ function readLeadDefault(childId: string): GuideLeadDefault | null {
 /** reread = 내 책장에서 다시 연 책: 열기·짚기·잇기 없이 읽기(네 방식)와 받아쓰기만. 스스로 근거 판정은 서버가 기록으로 한다. */
 export function GuideBookFlow({ book, childId, actions, shortOnTime = false, reread = false, explore = false, onClose, now = () => new Date() }: { book: GuideBook; childId: string; actions: GuideFlowActions; shortOnTime?: boolean; reread?: boolean; explore?: boolean; onClose: () => void; now?: () => Date }) {
   const guide = book.guide!
-  const { play: rawPlay, stop: stopAudio, playing, activeSrc, position, paused, setSpeed, togglePause } = useKidsAudio()
-  const readerControls = { childId, paused, setSpeed, togglePause }
-  const request = useRef(0)
-  const stop = useCallback(() => { request.current++; stopAudio() }, [stopAudio])
-  useEffect(() => () => { request.current++ }, [])
-  // B5 해시 대조: 책을 열 때 이끎·낱말·낭독 클립을 미리 받아 대조한다. 어긋나거나 못 받은 클립은 틀지 않는다(기기 음성 없음).
-  // 해시가 있는 클립은 대조가 끝나야 튼다(덜 받았으면 기다림). 튼 주소는 원래 주소 그대로 — 읽기 불빛이 주소로 쪽을 맞춘다.
-  const checks = useRef(new Map<string, ClipCheck>())
-  // 두 벌 낭독 클립은 꾸러미가 준 sha256 으로 대조한다(계약 §12 — 어긋나면 그 클립은 없는 것)
-  const hashIndex = useMemo(() => {
-    const urls: Record<string, string> = {}
-    for (const page of book.pages) for (const s of page.voice ?? []) for (const c of [s.story, s.clear]) if (c) urls[c.url] = c.sha256
-    return { ...voiceHashIndex(), urls }
-  }, [book.pages])
-  const verifyDeps = useMemo<ClipVerifyDeps>(() => ({ fetch: src => fetch(src), toUrl: () => '', report: (src, reason) => { console.warn('[play-clip]', reason, clipIdOf(src) ?? src); track({ name: 'play_clip_check', props: { result: reason, kind: clipKindOf(src) } }) } }), [])
-  useEffect(() => {
-    const srcs = guideBookClips(book)
-    // 대조한 그 바이트만 기기에 보관(최근 20권), 어긋난 클립은 캐시에서 지운다.
-    void verifyAndKeep(book.id, srcs, hashIndex, verifyDeps).then(result => { result?.checks.forEach((value, key) => checks.current.set(key, value)) }).catch(() => undefined)
-  }, [book, hashIndex, verifyDeps])
-  // play 는 렌더마다 같은 함수여야 한다 — 이끎 클립 효과가 play 를 의존해 재생 위치가 바뀔 때마다 처음부터 다시 울리지 않게.
-  const playImpl = useRef<PlayClip>(() => undefined)
-  const play = useCallback<PlayClip>((src, options) => playImpl.current(src, options), [])
-  playImpl.current = (src, options) => {
-    if (!src) return
-    const ticket = ++request.current
-    const known = checks.current.get(src)
-    if (known) { if (known.state !== 'bad') void rawPlay(src, options); else options?.onEnd?.(false); return }
-    if (!expectedClipHash(clipIdOf(src), hashIndex, src)) { void rawPlay(src, options); return }
-    void verifyClip(src, hashIndex, verifyDeps).then(result => {
-      checks.current.set(src, result)
-      if (ticket !== request.current) return
-      if (result.state !== 'bad') void rawPlay(src, options)
-      else options?.onEnd?.(false)
-    }, () => { if (ticket === request.current) options?.onEnd?.(false) })
-  }
+  const { play, stop, readerControls, playing, activeSrc, position } = useBookAudio(book, childId)
   const leadDefault = useMemo(() => readLeadDefault(childId), [childId])
   const who = useMemo(() => shouldSkipWho(leadDefault, readWhoHistory(childId)), [childId, leadDefault])
   const steps = useMemo(() => guideSteps({ guided: !reread, hasMeet: book.meet.length > 0 || book.names.length > 0, skipWho: who.skip, shortOnTime }), [who.skip, shortOnTime, reread]) // eslint-disable-line react-hooks/exhaustive-deps

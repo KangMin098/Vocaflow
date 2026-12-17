@@ -47,6 +47,9 @@ export function todayBookQuestions(book: Pick<TodayBook, 'level' | 'questions'>)
   return book.questions.slice(0, questionCountForIsland(book.level))
 }
 
+export interface ReaderClip { url: string; sha256: string; seconds: number }
+export interface ReaderSentence { text: string; story: ReaderClip | null; clear: ReaderClip | null }
+
 export interface TodayBook {
   id: string
   title: string
@@ -54,7 +57,7 @@ export interface TodayBook {
   level: number
   cover: string
   /** words: 그 쪽 글의 낱말 그림(코스 책 쪽과 같은 그림) — 배경 장면만으로는 「Bear」 쪽에 곰이 보이지 않는다. */
-  pages: { image: string; imageAlt: string; text: string; audio: string; words?: KidsWord[] }[]
+  pages: { image: string; imageAlt: string; text: string; audio: string; words?: KidsWord[]; voice?: ReaderSentence[] }[]
   questions: BookQuestion[]
   guardian?: BookMaterials['guardian']
   /** 큐레이터 표시: 그림으로 이해되는 책(섬 1~2 의 고르기 기준, §8.3). */

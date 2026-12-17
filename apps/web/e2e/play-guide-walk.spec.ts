@@ -31,7 +31,7 @@ test.beforeAll(async () => {
   mkdirSync(shotDir, { recursive: true })
 })
 
-async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem' | 'focus') {
+async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone') {
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
@@ -42,6 +42,7 @@ async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem
   })
   await page.goto(fixture ? `/?fixture=${fixture}` : '/')
   await page.addScriptTag({ content: script })
+  if (fixture === 'today' || fixture === 'today-alone') await page.locator('[data-destination="today-book"]').click()
   await expect(page.locator('.play-guide-flow')).toBeVisible()
 }
 
@@ -58,6 +59,41 @@ async function visibleHangul(page: Page): Promise<string[]> {
       if (/[가-힣]/.test(n.textContent ?? '')) out.push((n.textContent ?? '').trim())
     }
     return out
+  })
+}
+
+for (const scenario of ['today', 'today-alone', 'today-help'] as const) {
+  test(`오늘의 책 · 공통 읽기에서 첫 응답까지 · ${scenario}`, async ({ page }) => {
+    const errors: string[] = []
+    const early = scenario === 'today'
+    await page.setViewportSize({ width: early ? 390 : 1180, height: early ? 844 : 820 })
+    await open(page, errors, early ? 'today' : 'today-alone')
+    const reader = page.locator('.guide-reader')
+    await expect(reader).toHaveAttribute('data-mode', early ? 'listen' : 'alone')
+    await expect(reader.getByRole('button', { name: '읽기 설정' })).toBeVisible()
+    if (early) {
+      expect(await visibleHangul(page)).toEqual([])
+      await expect(reader.getByRole('radio', { name: '혼자 읽기' })).toHaveCount(0)
+      await reader.getByRole('radio', { name: '따라 읽기' }).click()
+      await expect(reader.getByRole('button', { name: '내 목소리 녹음' })).toBeVisible()
+    }
+    if (scenario === 'today-help') await reader.getByRole('button', { name: 'Look 다시 듣기' }).click()
+    await reader.getByRole('button', { name: '다음 쪽' }).click()
+    await reader.getByRole('button', { name: '질문으로' }).click()
+    const flow = page.locator('.kids-today-book')
+    const choices = flow.getByRole('group', { name: '그림 고르기' })
+    for (let i = 0; i < (early ? 1 : 3); i++) {
+      await expect(choices.getByRole('button').first()).toBeEnabled()
+      expect(await smallTargets(page)).toEqual([])
+      if (early) expect(await visibleHangul(page)).toEqual([])
+      await choices.getByRole('button').first().click()
+    }
+    await expect(flow).toHaveAttribute('data-step', 'done')
+    const saves = await page.evaluate(() => (window as unknown as { __walk: { saves: { mode: string; responses: unknown[] }[] } }).__walk.saves)
+    expect(saves).toHaveLength(1)
+    expect(saves[0].mode).toBe(early ? 'aloud' : scenario === 'today-help' ? 'together' : 'alone')
+    expect(saves[0].responses).toHaveLength(early ? 1 : 3)
+    expect(errors).toEqual([])
   })
 }
 
