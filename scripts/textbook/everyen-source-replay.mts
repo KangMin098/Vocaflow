@@ -6,6 +6,7 @@ import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 
 import { SOURCE_POLICY_SELECT, evaluateSource, sourceEligibilityInput } from '@vocaflow/library-pipeline'
+import { findLexemeSources } from '../../apps/web/src/lib/textbook/source-lexeme-search'
 import { replaySourceCandidate, searchScreenedSources } from '../../apps/web/src/lib/textbook/source-local-preflight'
 
 const requireWeb = createRequire(resolve('apps/web/package.json'))
@@ -32,15 +33,17 @@ for (const s of strata) {
   if (result.error) { sampled.push({ stratum: s.label, status: 'query_failed', code: result.error.code }); continue }
   if (!Array.isArray(result.data)) throw new Error('readonly_sample_missing')
   const accepted = result.data.filter((r: Record<string, unknown>) => r.license_class === 'cc0' && r.copyright_safe_in_kr === true &&
+    !evaluateSource(sourceEligibilityInput(r, false)).blockers.includes('base_legal') &&
     (s.verdict === null ? !(r.gate as { verdict?: string } | null)?.verdict : (r.gate as { verdict?: string } | null)?.verdict === s.verdict)).slice(0, limit / strata.length)
   sampled.push({ stratum: s.label, status: 'read', metadata_scanned: result.data.length, eligible_for_local_read: accepted.length,
     outside_local_read_allowlist_metadata: result.data.filter((r: Record<string, unknown>) => r.license_class !== 'cc0' || r.copyright_safe_in_kr !== true).length,
     canonical_legal_hold_metadata: result.data.filter((r: Record<string, unknown>) => evaluateSource(sourceEligibilityInput(r, false)).blockers.includes('base_legal')).length })
   if (!accepted.length) continue
-  const bodies = await client.from('library_articles').select('id,content').in('id', accepted.map((r: Record<string, unknown>) => r.id))
+  const bodies = await client.from('library_articles').select('id,content,updated_at').eq('license_class','cc0').eq('copyright_safe_in_kr',true).in('status',['ready','published']).in('id', accepted.map((r: Record<string, unknown>) => r.id))
   if (bodies.error) { sampled.push({ stratum: s.label, status: 'body_query_failed', code: bodies.error.code }); continue }
   for (const row of accepted) {
     const body = bodies.data.find((r: Record<string, unknown>) => r.id === row.id)
+    if (!body || !row.updated_at || row.updated_at !== body.updated_at) throw new Error('source_revision_changed_or_missing')
     rows.set(row.id, { ...row, content: body?.content })
   }
 }
@@ -68,7 +71,9 @@ const first = candidates[0]
 const hold_checks = first ? [false, null].map((safe) => ({ copyright_safe_in_kr: safe, candidate: replaySourceCandidate({ ...first.metadata, copyright_safe_in_kr: safe, license_class: 'restricted' }, first.content).candidate })) : []
 if (hold_checks.some((r) => r.candidate)) throw new Error('rights_hold_screening_failed')
 const ids = searchScreenedSources(candidates, candidateQuery, now).map((r) => r.id)
-const report = { schema: 'vf.everyen-source-replay/1', at: now, requested_max: limit, sampling: 'stable-ID purposive source/verdict strata, CC0+KR-safe declared metadata; not random or corpus-representative', strata: sampled, counts,
+const targets = JSON.parse(readFileSync(resolve('scripts/textbook/everyen-pilot-lexemes.json'), 'utf8')).map((x: { word: string }) => x.word)
+const vocabulary = findLexemeSources(candidates, targets, now)
+const report = { vocabulary, schema: 'vf.everyen-source-replay/1', at: now, requested_max: limit, sampling: 'stable-ID purposive source/verdict strata, CC0+KR-safe declared metadata; not random or corpus-representative', strata: sampled, counts,
   before_eligibility_yield: counts.body_evaluable ? counts.before_eligible / counts.body_evaluable : null, after_screened_candidate_yield: counts.body_evaluable ? counts.after_candidate / counts.body_evaluable : null,
   normal_text_loss: { lost_utf16_units: counts.loss_units, method: 'every normalized unit mapped back to original slice; line endings only', semantic_sentence_loss: 'no content deletion; no editorial/semantic repair performed' },
   formula_repair_yield: 'unmeasured_without_original_files; suspects quarantined, never reconstructed', content_rejudgment: 'not_performed; unjudged retained', rights_hold_checks: hold_checks,

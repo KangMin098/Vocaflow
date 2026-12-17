@@ -1,0 +1,342 @@
+[
+  {
+    "word": "borrow",
+    "contrast": "물건이 나에게 오면 borrow, 내게서 상대에게 가면 lend예요. 누구 물건을 누가 쓰는지 먼저 보세요.",
+    "collocation": "borrow a drum from a friend",
+    "prompt": "Our band needs a drum for just one show. Kai owns one. Can we ___ his drum tonight and give it back tomorrow?",
+    "choices": [
+      "buy",
+      "borrow",
+      "lend"
+    ],
+    "answer": 1,
+    "reasons": [
+      "사서 내 것으로 만드는 상황이라면 내일 주인에게 돌려줄 필요가 없어요.",
+      "북은 Kai의 것이고 우리가 잠깐 써요. 빌려 쓰는 쪽이 주어예요.",
+      "lend는 북을 내주는 Kai가 주어일 때 어울려요."
+    ]
+  },
+  {
+    "word": "lend",
+    "contrast": "lend의 주어는 물건을 빌려주는 사람이에요. borrow의 주어는 빌려 쓰는 사람이에요.",
+    "collocation": "lend a friend a bike",
+    "prompt": "I own a bike but won't need it on Sunday. I can ___ it to Leo for the day. He'll bring it back at six.",
+    "choices": [
+      "sell",
+      "return",
+      "lend"
+    ],
+    "answer": 2,
+    "reasons": [
+      "팔면 주인이 바뀌어요. 여섯 시에 가져오기로 한 까닭을 생각해 보세요.",
+      "return은 원래 주인에게 돌려줄 때 써요. 이 자전거의 주인은 나예요.",
+      "내 자전거를 Leo에게 하루만 빌려줘요. to Leo가 받는 사람을 알려 줘요."
+    ]
+  },
+  {
+    "word": "return",
+    "contrast": "borrow로 빌린 물건이 주인에게 돌아가는 순간에는 return을 써요. return 자체에 ‘다시’라는 뜻이 들어 있어요.",
+    "collocation": "return the key to the owner",
+    "prompt": "I borrowed the key to the music room. Practice is over, and the teacher needs her key now. I must ___ it to her.",
+    "choices": [
+      "return",
+      "lend",
+      "sell"
+    ],
+    "answer": 0,
+    "reasons": [
+      "빌린 열쇠를 원래 주인인 선생님에게 돌려주는 상황이에요.",
+      "내 물건을 선생님께 잠시 빌려주는 상황이라면 lend예요.",
+      "열쇠는 이미 선생님의 것이니 내가 선생님께 팔 수 없어요."
+    ]
+  },
+  {
+    "word": "repair",
+    "contrast": "repair는 고장 난 물건을 다시 쓸 수 있게 고쳐요. replace는 물건 자체를 다른 것으로 바꿔요.",
+    "collocation": "repair a torn sail",
+    "prompt": "The sail has a small tear. We have no spare sail, so we'll ___ this one with a needle and thread.",
+    "choices": [
+      "replace",
+      "repair",
+      "fold"
+    ],
+    "answer": 1,
+    "reasons": [
+      "여분의 돛이 없어 다른 돛으로 바꿀 수 없어요.",
+      "바늘과 실로 찢어진 곳을 꿰매 원래 돛을 다시 써요.",
+      "접는 것만으로는 찢어진 부분이 이어지지 않아요."
+    ]
+  },
+  {
+    "word": "choose",
+    "contrast": "후보 중 하나를 고를 때 choose 뒤에 대상을 바로 놓아요. decide로 같은 뜻을 내려면 decide on a name처럼 on이 필요해요.",
+    "collocation": "choose a name for a pet",
+    "prompt": "The shelter gave us a list of names for our new cat. We can ___ any one of them, but only one.",
+    "choices": [
+      "decide",
+      "compare",
+      "choose"
+    ],
+    "answer": 2,
+    "reasons": [
+      "이 문장에서 decide를 쓰려면 decide on any one처럼 on을 넣어야 해요.",
+      "compare는 둘 이상을 견줄 때 써요. 여기서는 이름 하나를 뽑아요.",
+      "목록에서 원하는 이름 하나를 고르므로 choose any one이 자연스러워요."
+    ]
+  },
+  {
+    "word": "decide",
+    "contrast": "decide는 생각을 마치고 결론을 내릴 때 써요. discuss로 의논해도 아직 결론을 내리지 않을 수 있어요.",
+    "collocation": "decide whether to stay open",
+    "prompt": "The rain has stopped. The park manager has the final say. She alone will ___ whether the park opens today.",
+    "choices": [
+      "decide",
+      "guess",
+      "wonder"
+    ],
+    "answer": 0,
+    "reasons": [
+      "has the final say는 최종 결정권이 있다는 뜻이에요. 공원을 열지 정하는 사람이에요.",
+      "guess는 결과를 짐작해요. 이 사람에게는 직접 정할 권한이 있어요.",
+      "wonder는 궁금해하는 단계예요. 최종 결정을 맡은 역할을 나타내지 못해요."
+    ]
+  },
+  {
+    "word": "prepare",
+    "contrast": "prepare는 다음 일에 쓸 수 있도록 미리 갖추는 행동이에요. present는 준비한 것을 사람들 앞에서 보여 주는 행동이에요.",
+    "collocation": "prepare the stage for a show",
+    "prompt": "The dancers need a clear floor for tonight's show. To ___ the stage, we'll move the boxes off it and sweep it clean.",
+    "choices": [
+      "decorate",
+      "prepare",
+      "measure"
+    ],
+    "answer": 1,
+    "reasons": [
+      "장식을 다는 일은 나오지 않아요. 무용수에게는 빈 바닥이 필요해요.",
+      "공연 전에 상자를 치우고 바닥을 쓸어 무대를 쓸 수 있게 준비해요.",
+      "무대의 길이나 넓이를 재는 행동은 없어요."
+    ]
+  },
+  {
+    "word": "share",
+    "contrast": "share는 여럿이 함께 쓰거나 나누어 가져요. lend는 상대가 쓴 뒤 돌려받는 것을 전제로 해요.",
+    "collocation": "share an orange with a friend",
+    "prompt": "We have just one orange. Let's ___ it. You eat half, and I'll eat the other half.",
+    "choices": [
+      "share",
+      "lend",
+      "save"
+    ],
+    "answer": 0,
+    "reasons": [
+      "한 사람씩 절반을 먹으니 하나를 둘이 나누는 상황이에요.",
+      "먹은 절반을 돌려줄 수 없으니 빌려주는 상황과 달라요.",
+      "save는 나중을 위해 남겨 둘 때 써요. 두 사람이 절반씩 모두 먹어요."
+    ]
+  },
+  {
+    "word": "save",
+    "contrast": "돈을 나중에 쓰려고 모으면 save, 지금 물건을 사는 데 쓰면 spend예요.",
+    "collocation": "save money for a trip",
+    "prompt": "My trip is in June. Until then I'll put five dollars a week in a jar and never take any out. That's how I'll ___ money for the trip.",
+    "choices": [
+      "spend",
+      "borrow",
+      "save"
+    ],
+    "answer": 2,
+    "reasons": [
+      "병에서 돈을 꺼내 쓰는 지출은 아직 없어요.",
+      "누군가에게 빌려 나중에 갚겠다는 단서가 없어요.",
+      "여행 전까지 매주 돈을 넣어 두고 모으는 계획이에요."
+    ]
+  },
+  {
+    "word": "spend",
+    "contrast": "spend 뒤에는 쓴 금액을, on 뒤에는 돈을 쓴 대상을 놓아요. save는 모으거나 아끼는 돈을 가리켜요.",
+    "collocation": "spend five dollars on seeds",
+    "prompt": "I have eight dollars. If I ___ five dollars on seeds, I'll have just three dollars left.",
+    "choices": [
+      "save",
+      "spend",
+      "earn"
+    ],
+    "answer": 1,
+    "reasons": [
+      "다섯 달러를 아낀다면 그 돈은 내게 남아요. 여기서는 잔액에서 빠져요.",
+      "여덟 달러에서 다섯 달러가 빠져 세 달러만 남아요. on seeds가 산 물건을 알려 줘요.",
+      "다섯 달러를 벌면 가진 돈은 늘어나요."
+    ]
+  },
+  {
+    "word": "arrive",
+    "contrast": "목적지에 닿으면 arrive, 출발지를 떠나면 leave예요. 작은 장소 앞에는 보통 at, 도시 이름 앞에는 in을 써요.",
+    "collocation": "arrive in Busan",
+    "prompt": "Our ferry leaves the island at nine. The trip to Busan takes two hours. We will ___ in Busan at eleven, just as the ferry reaches the dock.",
+    "choices": [
+      "arrive",
+      "live",
+      "stay"
+    ],
+    "answer": 0,
+    "reasons": [
+      "아홉 시에 출발해 두 시간 뒤인 열한 시에 목적지에 닿아요.",
+      "살게 될 곳을 말하는 문장이 아니에요. 배가 부두에 닿는 순간이 단서예요.",
+      "stay는 일정 시간 머무는 행동이에요. 여기서는 목적지에 처음 닿는 시각을 말해요."
+    ]
+  },
+  {
+    "word": "leave",
+    "contrast": "leave 뒤에 장소만 놓으면 그곳을 떠나요. leave for 뒤에는 향하는 목적지가 와요.",
+    "collocation": "leave the harbor at dawn",
+    "prompt": "The ship is still tied to the dock. At dawn it will ___ the harbor and head out to sea.",
+    "choices": [
+      "enter",
+      "reach",
+      "leave"
+    ],
+    "answer": 2,
+    "reasons": [
+      "enter는 밖에서 안으로 들어와요. 배는 이미 부두에 있어요.",
+      "reach는 항구에 이르는 상황이에요. 지금은 바다 쪽으로 가려 해요.",
+      "부두에 있던 배가 바다로 나가니 항구를 떠나요."
+    ]
+  },
+  {
+    "word": "follow",
+    "contrast": "follow a recipe는 조리법에 적힌 대로 행동하는 거예요. read만으로는 읽은 대로 했는지 알 수 없어요.",
+    "collocation": "follow a recipe exactly",
+    "prompt": "The recipe says to add the eggs last. I'll ___ the recipe exactly, so the eggs will go in after everything else.",
+    "choices": [
+      "change",
+      "follow",
+      "write"
+    ],
+    "answer": 1,
+    "reasons": [
+      "달걀을 넣는 순서를 그대로 지키니 조리법을 바꾸지 않아요.",
+      "달걀을 맨 마지막에 넣겠다는 행동이 조리법과 일치해요.",
+      "이미 적힌 조리법을 보고 요리하는 중이에요. 새로 쓰는 일은 나오지 않아요."
+    ]
+  },
+  {
+    "word": "notice",
+    "contrast": "notice는 무언가가 눈이나 귀에 들어와 알아차리는 순간을 말해요. look for는 찾으려고 노력하는 과정이에요.",
+    "collocation": "notice a change in the music",
+    "prompt": "A bell rang softly. Did Jin ___ it? Yes, he heard it right away, but he did not make a sound.",
+    "choices": [
+      "make",
+      "repeat",
+      "notice"
+    ],
+    "answer": 2,
+    "reasons": [
+      "Jin은 소리를 내지 않았어요.",
+      "소리를 따라 한 것이 아니라 귀로 들었어요.",
+      "종소리를 듣고 바로 알아차렸다는 답이 이어져요."
+    ]
+  },
+  {
+    "word": "compare",
+    "contrast": "compare는 차이나 공통점을 알아보려고 견주는 행동이에요. choose는 그 뒤에 하나를 고를 때 써요.",
+    "collocation": "compare two recordings",
+    "prompt": "Play both recordings, one after the other. Let's ___ them to find out which singer holds the last note longer.",
+    "choices": [
+      "compare",
+      "choose",
+      "copy"
+    ],
+    "answer": 0,
+    "reasons": [
+      "두 가수가 마지막 음을 얼마나 오래 내는지 서로 견줘야 해요.",
+      "어느 쪽이 더 긴지 아직 몰라요. 지금은 하나를 고르기 전 단계예요.",
+      "녹음 파일을 복사해도 두 음의 길이 차이는 알 수 없어요."
+    ]
+  },
+  {
+    "word": "explain",
+    "contrast": "explain은 이유나 원리를 이해시키는 말이에요. 듣는 사람 앞에는 to를 써서 explain the reason to me라고 해요.",
+    "collocation": "explain the reason for a change",
+    "prompt": "I already know the new bus route. What I don't understand is why it changed. Can you ___ the reason to me?",
+    "choices": [
+      "ask",
+      "explain",
+      "hide"
+    ],
+    "answer": 1,
+    "reasons": [
+      "질문하는 사람은 나예요. 상대에게는 이유를 알려 달라고 해요.",
+      "새 노선은 이미 알고 있어요. 변경 이유를 이해시켜 달라는 부탁이에요.",
+      "hide는 이유를 숨긴다는 뜻이에요. 질문자는 이유를 알고 싶어 해요."
+    ]
+  },
+  {
+    "word": "invite",
+    "contrast": "invite는 먼저 함께하자고 제안하는 쪽의 행동이에요. accept는 제안을 받은 사람이 응할 때 써요.",
+    "collocation": "invite an artist to speak",
+    "prompt": "We want a local artist to speak at our club. She doesn't know about our plan yet. I'll call to ___ her to give a talk.",
+    "choices": [
+      "thank",
+      "invite",
+      "remind"
+    ],
+    "answer": 1,
+    "reasons": [
+      "아직 강연을 부탁하기도 전이라 강연해 준 것에 감사하는 단계가 아니에요.",
+      "계획을 처음 알리고 강연하러 와 달라고 청하는 전화예요.",
+      "remind는 이미 아는 일을 다시 떠올리게 해요. 작가는 아직 계획을 몰라요."
+    ]
+  },
+  {
+    "word": "accept",
+    "contrast": "accept는 제안을 받아들이겠다는 의사를 나타내요. receive는 제안이 전달됐다는 사실만 말해요.",
+    "collocation": "accept an offer of help",
+    "prompt": "Nora offered to carry a heavy box for me. I said, “Yes, please!” What did I do? I chose to ___ her offer.",
+    "choices": [
+      "accept",
+      "refuse",
+      "repeat"
+    ],
+    "answer": 0,
+    "reasons": [
+      "Yes, please!는 도와주겠다는 제안을 기꺼이 받아들이는 대답이에요.",
+      "거절했다면 No, thank you. 같은 대답이 어울려요.",
+      "나는 Nora가 한 제안을 되풀이하지 않고 내 대답을 말했어요."
+    ]
+  },
+  {
+    "word": "refuse",
+    "contrast": "refuse는 제안이나 요청에 분명히 거절 의사를 밝혀요. ignore는 아예 반응하지 않는 행동이에요.",
+    "collocation": "refuse a request politely",
+    "prompt": "A visitor asked to feed the zoo animals. The keeper replied, “Sorry, that's not allowed.” The keeper had to ___ the request.",
+    "choices": [
+      "ignore",
+      "accept",
+      "refuse"
+    ],
+    "answer": 2,
+    "reasons": [
+      "사육사는 방문객에게 직접 대답했어요. 못 들은 척 지나친 상황과 달라요.",
+      "허용되지 않는다고 말했으니 요청을 받아들이지 않았어요.",
+      "Sorry로 예의를 갖추면서도 요청을 분명히 거절했어요."
+    ]
+  },
+  {
+    "word": "improve",
+    "contrast": "improve는 지금보다 나아지게 해요. check는 현재 상태가 어떤지 확인하는 데 그칠 수 있어요.",
+    "collocation": "improve the sound quality",
+    "prompt": "Our first recording was hard to hear. We moved the microphone closer to ___ the sound quality. Now every word is clear.",
+    "choices": [
+      "lower",
+      "improve",
+      "describe"
+    ],
+    "answer": 1,
+    "reasons": [
+      "음질을 낮추는 일은 더 잘 들리게 하려는 목적과 반대예요.",
+      "잘 안 들리던 말이 또렷하게 들려요. 소리를 더 좋게 하려는 목적이 드러나요.",
+      "소리가 어떤지 말로 묘사하는 대신 실제 녹음 조건을 바꿨어요."
+    ]
+  }
+]
