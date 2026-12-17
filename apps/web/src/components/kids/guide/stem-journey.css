@@ -87,3 +87,10 @@
 .stem-picks :is(button,span):not(:only-of-type)::before{content:counter(pick);border-radius:50%;background:#ffce43;padding:4px 8px}
 .stem-picks img{width:46px;height:46px;object-fit:contain}
 @media(max-width:600px){.stem-picks b{flex-basis:100%}.stem-picks button{flex-direction:column;gap:4px}}
+.stem-thoughts,.stem-thoughts span{display:flex;align-items:center;justify-content:center;gap:6px}
+.stem-thoughts{margin:14px auto;color:#302d52}
+.stem-thoughts>svg{flex:none}
+.stem-thoughts button{display:grid;justify-items:center;gap:6px;flex:0 1 196px;min-width:64px;min-height:64px;padding:8px;border:2px solid #cec9e6;border-radius:18px;background:white;color:inherit;font:700 16px/1.4 system-ui;word-break:keep-all}
+.stem-thoughts img{display:block;width:100%;min-width:0;height:clamp(78px,23vw,136px);border-radius:10px;object-fit:contain}
+.stem-thoughts button:hover{border-color:#087977}
+.stem-thoughts button:focus-visible{outline:4px solid #087977;outline-offset:2px}

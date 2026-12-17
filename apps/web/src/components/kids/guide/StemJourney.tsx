@@ -7,7 +7,7 @@ import type { StemPick, StemResult, StemSubmit, StemView } from '@/lib/play-cont
 import type { GuideBook, PlayClip } from './guide-types'
 import { GuideBookReader, type ReaderControls } from './GuideBookReader'
 import { useVoiceRecorder } from '../useVoiceRecorder'
-import { StemEvidence } from './StemEvidence'
+import { StemEvidence, StemPicks } from './StemEvidence'
 import './stem-journey.css'
 
 const labels = ['궁금해요', '이야기', '알아봐요', '정말일까?', '말하고 써요']
@@ -160,13 +160,8 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
           </button>)}
         </div>
         <p className="stem-prompt" lang="en" aria-live="polite">{unit[clue].en}</p>
-        <div className="stem-picks" role="group" aria-label="내가 고른 답">
-          <b>내 선택</b>
-          {picks.map((v, i) => unit[clue].pictures && typeof v === 'number' ?
-            <button key={v} type="button" onClick={() => revisit(v)} aria-label={`내 선택 ${i + 1}번째, ${v}쪽 다시 보기`}>
-              <img alt="" src={book.pages[v - 1].image} />{v}쪽
-            </button> : <span key={v} lang="en">{v}</span>)}
-        </div>
+        <StemPicks book={book} question={unit[clue]} picks={picks} revisit={revisit}
+          prediction={clue === 'find' ? { question: unit.wonder, pick: answers[0][0] } : undefined} />
         <p role="status">{correct ? '책에서 찾은 단서와 일치해.' : '내 선택과 아래 단서를 비교해 봐.'}</p>
         <StemEvidence reviewing={review !== null} book={book} pages={result.evidence[clue]} onOpen={revisit} play={play} stop={stop} childId={controls.childId} />
         <p>{result.writingMatched ? '책에서 연습한 표현을 썼어.' : '준비된 표현과 다르게 썼어. 그림과 네 문장을 함께 읽어 봐.'}</p>

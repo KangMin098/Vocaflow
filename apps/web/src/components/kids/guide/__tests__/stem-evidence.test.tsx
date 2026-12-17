@@ -4,7 +4,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useVoiceRecorder } from '../../useVoiceRecorder'
-import { StemEvidence } from '../StemEvidence'
+import { StemEvidence, StemPicks } from '../StemEvidence'
 import type { GuideBook } from '../guide-types'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -182,4 +182,26 @@ it('applies spacing and playback speed changed while reopening the story without
   expect(host.querySelector('.stem-practice-open')).toBeTruthy()
   await act(async () => buttons()[1].click())
   expect(play).toHaveBeenLastCalledWith('/two', expect.objectContaining({ rate: 0.85 }))
+})
+
+it('pairs only comparable predictions, opens the chosen pages and never grades a prediction', async () => {
+  const revisit = vi.fn()
+  const question = { en: 'Where?', choices: [1, 2, 3], count: 1, pictures: true }
+  const show = (choices: number[], picks: number[], before?: number) => act(async () => root.render(
+    <StemPicks book={book} question={{ ...question, choices, count: picks.length }} picks={picks} revisit={revisit}
+      prediction={before ? { question, pick: before } : undefined} />))
+  await show([3, 2, 1], [2], 3)
+  const scenes = () => Array.from(host.querySelectorAll<HTMLButtonElement>('.stem-thoughts button'))
+  expect(scenes().map(el => el.textContent)).toEqual(['읽기 전3쪽', '읽은 뒤2쪽'])
+  scenes().forEach(el => el.click())
+  expect(revisit.mock.calls).toEqual([[3], [2]])
+  await show([1, 2, 3], [2], 2)
+  expect(scenes().map(el => el.textContent)).toEqual(['읽기 전과 후2쪽'])
+  await show([1, 2], [1], 2)
+  expect(scenes()).toHaveLength(0)
+  await show([1, 2, 3], [1, 3, 2], 2)
+  expect(scenes()).toHaveLength(0)
+  expect(host.querySelectorAll('.stem-picks button')).toHaveLength(3)
+  await show([1, 2, 3], [2])
+  expect(scenes()).toHaveLength(0)
 })

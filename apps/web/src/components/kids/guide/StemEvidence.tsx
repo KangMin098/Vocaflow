@@ -2,6 +2,7 @@
 'use client'
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, BookOpen, Mic, Play, Speech, Square, Trash2, Volume2, X } from 'lucide-react'
+import type { StemPick, StemQuestion } from '@/lib/play-content/stem-view'
 import type { GuideBook, PlayClip } from './guide-types'
 import { useVoiceRecorder } from '../useVoiceRecorder'
 import { readingSpace, useReaderSettings } from './ReaderSettings'
@@ -97,6 +98,39 @@ function StemLinePractice({ line, play, stop, childId, close }: {
     </div>
     <p role="status">{failed ? '재생하지 못했어. 다시 들어 봐.' : recorder.status === 'unavailable' ? '마이크 없이 소리 내어 말해 봐.' : '녹음은 이 기기에서만 들을 수 있고 연습을 닫으면 지워져.'}</p>
   </dialog>
+}
+
+/** 같은 장면에서 한 번씩 고른 경우에만 읽기 전과 후를 연결한다. 예상은 채점하지 않는다. */
+export function StemPicks({ book, question, picks, prediction, revisit }: {
+  book: GuideBook
+  question: StemQuestion
+  picks: StemPick[]
+  prediction?: { question: StemQuestion; pick: StemPick }
+  revisit: (page: number) => void
+}) {
+  const before = prediction?.pick
+  const after = picks[0]
+  if (prediction?.question.pictures && question.pictures && question.count === 1 && prediction.question.count === 1 &&
+    typeof before === 'number' && typeof after === 'number' &&
+    prediction.question.choices.length === question.choices.length &&
+    prediction.question.choices.every(choice => question.choices.includes(choice))) {
+    const scene = (label: string, page: number) => <button type="button" onClick={() => revisit(page)}
+      aria-label={`${label}, ${page}쪽 다시 보기`}>
+      <b>{label}</b><img src={book.pages[page - 1].image} alt="" /><span><BookOpen size={19} aria-hidden />{page}쪽</span>
+    </button>
+    return <div className="stem-thoughts" role="group" aria-label="읽기 전과 후의 내 선택">
+      {before === after ? scene('읽기 전과 후', after) : <>
+        {scene('읽기 전', before)}<ArrowRight aria-hidden />{scene('읽은 뒤', after)}
+      </>}
+    </div>
+  }
+  return <div className="stem-picks" role="group" aria-label="내가 고른 답">
+    <b>내 선택</b>
+    {picks.map((value, i) => question.pictures && typeof value === 'number' ?
+      <button key={value} type="button" onClick={() => revisit(value)} aria-label={`내 선택 ${i + 1}번째, ${value}쪽 다시 보기`}>
+        <img alt="" src={book.pages[value - 1].image} />{value}쪽
+      </button> : <span key={value} lang="en">{value}</span>)}
+  </div>
 }
 
 /** 제출 뒤에만 보여 주는 근거. 듣기는 응답이나 읽기 기록을 만들지 않는다. */
