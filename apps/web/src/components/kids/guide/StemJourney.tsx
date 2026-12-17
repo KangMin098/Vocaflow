@@ -44,6 +44,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
   const [review, setReview] = useState<number | null>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [clue, setClue] = useState<'find' | 'really'>('find')
   const [result, setResult] = useState<StemResult | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const recorder = useVoiceRecorder()
@@ -75,10 +76,13 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
     try {
       const outcome = await submit(book.id, { revision: unit.revision, wonder: answers[0][0], find: answers[2], really: answers[3], writing })
       recorder.cancel()
+      setClue(outcome.findCorrect && !outcome.reallyCorrect ? 'really' : 'find')
       setResult(outcome)
       setStep(5)
     } catch { setFailed(true) } finally { setBusy(false) }
   }
+  const picks = answers[clue === 'find' ? 2 : 3]
+  const correct = clue === 'find' ? result?.findCorrect : result?.reallyCorrect
   const lastPicture = answers[3][0]
   const picture = typeof lastPicture === 'number' ? book.pages[lastPicture - 1] : book.pages[0]
   return <div className="play-guide-flow stem-flow" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step}>
@@ -133,8 +137,22 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
         <button type="button" className="stem-next" onClick={finish} disabled={busy || capturing || writing.some(line => !line.trim())}>{busy ? '확인 중' : '내 생각 확인하기'} <ArrowRight aria-hidden /></button>
       </>}
       {result && <>
-        <p>{result.findCorrect ? '이야기의 단서를 찾았어.' : '첫 번째 단서를 다시 살펴보자.'} {result.reallyCorrect ? '그림으로 확인했어.' : '마지막 그림과 네가 고른 장면을 비교해 봐.'}</p>
-        <StemEvidence book={book} pages={result.evidence} onOpen={revisit} play={play} stop={stop} childId={controls.childId} />
+        <div className="stem-clues" role="group" aria-label="질문별 단서">
+          {(['find', 'really'] as const).map(key => <button type="button" key={key} aria-pressed={clue === key}
+            onClick={() => setClue(key)}>
+            {key === 'find' ? labels[2] : labels[3]}
+          </button>)}
+        </div>
+        <p className="stem-prompt" lang="en" aria-live="polite">{unit[clue].en}</p>
+        <div className="stem-picks" role="group" aria-label="내가 고른 답">
+          <b>내 선택</b>
+          {picks.map((v, i) => unit[clue].pictures && typeof v === 'number' ?
+            <button key={v} type="button" onClick={() => revisit(v)} aria-label={`내 선택 ${i + 1}번째, ${v}쪽 다시 보기`}>
+              <img alt="" src={book.pages[v - 1].image} />{v}쪽
+            </button> : <span key={v} lang="en">{v}</span>)}
+        </div>
+        <p role="status">{correct ? '책에서 찾은 단서와 일치해.' : '내 선택과 아래 단서를 비교해 봐.'}</p>
+        <StemEvidence book={book} pages={result.evidence[clue]} onOpen={revisit} play={play} stop={stop} childId={controls.childId} />
         <p>{result.writingMatched ? '책에서 연습한 표현을 썼어.' : '준비된 표현과 다르게 썼어. 그림과 네 문장을 함께 읽어 봐.'}</p>
         {writing.map((line, i) => <p lang="en" key={i}>{line}</p>)}
         <button type="button" className="stem-next" onClick={close}><BookOpen aria-hidden /> 책장으로</button>

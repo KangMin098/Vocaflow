@@ -52,6 +52,25 @@ it('offers only matching clear clips and legacy pages, never reading replacement
   expect(host.querySelector('[role=status]')).toBeTruthy()
 })
 
+it('stops audio between questions and keeps only completed listening available for practice', async () => {
+  const show = (pages: number[]) => act(async () => root.render(
+    <StemEvidence book={book} pages={pages} childId="stem-listener" play={play} stop={stop} />))
+  await act(async () => buttons()[0].click())
+  const late = play.mock.calls[0][1].onEnd
+  stop.mockClear()
+  await show([2])
+  expect(stop).toHaveBeenCalled()
+  await act(async () => { late(true) })
+  await show([1])
+  expect(host.querySelector('.stem-practice-open')).toBeNull()
+  await act(async () => buttons()[0].click())
+  await act(async () => { play.mock.calls[1][1].onEnd(true) })
+  await show([2])
+  expect(host.querySelector('.stem-practice-open')).toBeNull()
+  await show([1])
+  expect(host.querySelector('.stem-practice-open')).toBeTruthy()
+})
+
 it('stops on the second tap and clears the active scene when hidden', async () => {
   await act(async () => buttons()[0].click())
   await act(async () => buttons()[0].click())

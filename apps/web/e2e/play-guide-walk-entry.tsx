@@ -55,7 +55,7 @@ const walk: Walk = { checks: [], saves: [], dictations: [], closed: false }
 const actions: GuideFlowActions = {
   explore: async (_id, response) => {
     walk.saves.push(response)
-    return { findCorrect: true, reallyCorrect: true, writingMatched: true, evidence: [2, 3] }
+    return { findCorrect: true, reallyCorrect: true, writingMatched: true, evidence: { find: [1, 2, 3], really: [3] } }
   },
   check: async (_b, _r, response, assisted) => { walk.checks.push({ response, assisted }); return { correct: response.join() === '3', checked: '3' } },
   save: async (_b, _r, patch) => { walk.saves.push(patch); return null },

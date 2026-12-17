@@ -46,7 +46,10 @@ describe('탐험은 책의 일반 읽기 단계와 별개로 현재 학습자 �
     expect(book.guide?.island).toBe(1)
     expect(book.exploration?.island).toBe(6)
     expect(JSON.stringify(book.exploration)).not.toMatch(/answer|pages|reviews|parent/)
-    await expect(finishStemTrial(child, trial.bookId, response)).resolves.toMatchObject({ findCorrect: true })
+    await expect(finishStemTrial(child, trial.bookId, response)).resolves.toEqual({
+      findCorrect: true, reallyCorrect: true, writingMatched: true,
+      evidence: { find: unit.steps.find_out.pages, really: unit.steps.really.pages },
+    })
     expect(save).toHaveBeenCalledOnce()
     expect(save.mock.calls[0][0].moments.exploration).toMatchObject({ writingMatched: true })
   })

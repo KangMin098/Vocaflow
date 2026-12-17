@@ -108,6 +108,15 @@ export function StemEvidence({ book, pages, play, stop, childId, onOpen }: {
   const [active, setActive] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
   const ticket = useRef(0)
+  const priorPages = useRef(pages)
+  useLayoutEffect(() => {
+    if (priorPages.current === pages) return
+    priorPages.current = pages
+    ticket.current++
+    stop()
+    setActive(null)
+    setFailed(false)
+  }, [pages, stop])
   useEffect(() => {
     const session = ticket
     const hide = () => {

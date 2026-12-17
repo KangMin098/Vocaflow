@@ -32,5 +32,7 @@ export interface StemMoment {
   reallyCorrect: boolean
   writingMatched: boolean
 }
-export type StemResult = Pick<StemMoment, 'findCorrect' | 'reallyCorrect' | 'writingMatched'> & { evidence: number[] }
+export type StemResult = Pick<StemMoment, 'findCorrect' | 'reallyCorrect' | 'writingMatched'> & {
+  evidence: { find: number[]; really: number[] }
+}
 export type StemSubmit = (bookId: string, response: StemResponse) => Promise<StemResult>

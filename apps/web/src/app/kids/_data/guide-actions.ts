@@ -87,7 +87,13 @@ export async function finishStemTrial(childId: string, bookId: string, response:
   // 독립 연습 기록. 글·녹음은 저장하지 않고 일반 읽기·계단·완독으로 세지 않는다.
   await store.save({ childId, bookId, readAt: new Date().toISOString(), moments: { ...emptyMoments(book.revision), exploration } })
   const { findCorrect, reallyCorrect, writingMatched } = exploration
-  return { findCorrect, reallyCorrect, writingMatched, evidence: [...new Set([...unit.steps.find_out!.pages!, ...unit.steps.really!.pages!])] }
+  return {
+    findCorrect, reallyCorrect, writingMatched,
+    evidence: {
+      find: [...new Set(unit.steps.find_out!.pages!)],
+      really: [...new Set(unit.steps.really!.pages!)],
+    },
+  }
 }
 
 /** 확인의 첫 응답 채점 — 같은 읽기에서 두 번째부터는 처음 판정을 돌려준다(첫 응답만 센다). */
