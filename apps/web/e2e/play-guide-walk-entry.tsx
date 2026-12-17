@@ -37,6 +37,9 @@ const book: GuideBook = {
     { image: '/kids/ara-3.webp', imageAlt: 'Birds fly', text: 'The birds fly away.', audio: '/fixture-audio/p3.wav' },
   ],
 } as GuideBook
+if (fixture === 'shelf-voice') {
+  book.pages = book.pages.slice(0, 2).map(p => ({ ...p, text: 'How many cats? No cats here!', voice: VOICE }))
+}
 if (fixture === 'voice') { book.twoVoice = true; book.pages[0] = { ...book.pages[0], text: 'How many cats?\n\nNo cats here!', voice: VOICE } as never }
 if (fixture === 'focus') {
   book.title = 'The Map'
@@ -79,7 +82,7 @@ host.setAttribute('data-fixture-only', 'no-db')
 const today = fixture === 'today' || fixture === 'today-alone' || fixture === 'today-long'
 const story = fixture === 'today-long' || fixture === 'shelf-long' ? Array.from({ length: 18 }, (_, i) => book.pages[i % book.pages.length]) : book.pages.slice(0, 2)
 const early = fixture === 'today'
-createRoot(host).render(fixture === 'shelf' || fixture === 'shelf-long' ? <GuideHomeShelf childId={childId} actions={{
+createRoot(host).render(fixture === 'shelf' || fixture === 'shelf-long' || fixture === 'shelf-voice' ? <GuideHomeShelf childId={childId} actions={{
   ...actions, books: async () => [], mail: async () => [], readBooks: async () => [], linkDone: async () => null,
   rereads: async () => [{ id: book.id, title: book.title, level: 1, cover: story[0].image, pages: story.map(p => ({ ...p, audio: p.audio! })) }],
 }} /> : today ? <PlayTodayBook childId={childId} pick={{

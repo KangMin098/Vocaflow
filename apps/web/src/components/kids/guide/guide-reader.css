@@ -238,3 +238,6 @@
   .reader-highlights li:has(.reader-mark-echo){flex-wrap:wrap;justify-content:end}
   .reader-highlights li:has(.reader-mark-echo) .reader-mark{flex-basis:100%}
 }
+
+.reader-transport .reader-resume{display:flex;width:auto;white-space:nowrap;align-items:center;justify-content:center;gap:6px;border:0;border-radius:20px;min-height:64px;min-width:64px;padding:8px 16px;background:#57dfd1;color:#282344;font:800 18px system-ui;cursor:pointer}
+@media(max-width:389px){.reader-transport .reader-resume{padding-inline:6px;gap:3px;font-size:16px}}

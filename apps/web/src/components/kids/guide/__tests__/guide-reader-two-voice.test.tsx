@@ -30,6 +30,41 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('resumes the interrupted story across pages and removes the position only after the last clip ends', async () => {
+    const b = book(), play = vi.fn(), finish = vi.fn()
+    b.pages.push({ ...b.pages[0], image: '/p2.jpg' })
+    const key = JSON.stringify(['everyen-play-listen:v1', 'resume', 'b', 1])
+    const render = (id: number, reread: boolean, revision = 1) => act(async () => root.render(
+      <GuideBookReader key={id} book={{ ...b, revision }} island={1} reread={reread}
+        controls={{ childId: 'resume', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }}
+        play={play} stop={vi.fn()} onFinish={finish} />))
+    const click = (label: string) => act(async () => btn(label).click())
+    const end = (ok = true) => act(async () => { play.mock.calls.at(-1)![1].onEnd(ok) })
+    await render(1, false)
+    await click('여기서 끝까지')
+    await end()
+    await end()
+    await end()
+    await end(false)
+    expect(JSON.parse(localStorage.getItem(key)!)).toEqual({ page: 1, sentence: 1 })
+    expect(btn('듣던 곳부터')).toBeNull()
+    await render(2, true, 2)
+    expect(btn('듣던 곳부터')).toBeNull()
+    play.mockClear()
+    await render(3, true)
+    expect(play).not.toHaveBeenCalled()
+    await click('듣던 곳부터 끝까지 듣기, 2쪽 2번째')
+    expect(play.mock.calls.map(c => c[0])).toEqual(['https://x/c2'])
+    expect(localStorage.getItem(key)).toBeTruthy()
+    await end()
+    expect(localStorage.getItem(key)).toBeNull()
+    expect(btn('듣던 곳부터')).toBeNull()
+    expect(finish).not.toHaveBeenCalled()
+    localStorage.setItem(key, '{"page":1,"sentence":9}')
+    await render(4, true)
+    expect(btn('듣던 곳부터')).toBeNull()
+    localStorage.removeItem(key)
+  })
   it('opens the saved scene at its exact clear clip without recording or finishing', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn(), onPage = vi.fn()
     b.pages.push({ ...b.pages[0], image: '/second.jpg', voice: b.pages[0].voice!.map(v => ({ ...v, clear: c('https://x/other') })) })

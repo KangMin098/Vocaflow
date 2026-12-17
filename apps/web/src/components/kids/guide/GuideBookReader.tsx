@@ -20,6 +20,8 @@ import { wordsOf } from '@/lib/play-content/guide-dictation'
 import { AudioLines, Speech, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
 import { ReaderSettings, useReaderSettings } from './ReaderSettings'
 import { ReaderHighlights, useSentenceMarks } from './ReaderHighlights'
+import { History } from 'lucide-react'
+import { useListeningPlace } from './useListeningPlace'
 import { ReaderPages } from './ReaderPages'
 
 export interface ReaderControls {
@@ -103,6 +105,9 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
   const modes = !todayMode ? MODES : MODES.filter(({ mode: next }) =>
     next === 'listen' || next === 'echo' || next === mode || (mode === 'alone' && next === 'together'))
   const [page, setPage] = useState(Math.min(Math.max(0, startPage), book.pages.length - 1))
+  const { place, remember } = useListeningPlace(book, controls?.childId)
+  const waitForChoice = useRef(reread && !!place && (mode === 'listen' || mode === 'together'))
+  const resumeAt = useRef(0)
   const marks = useSentenceMarks(book, controls?.childId)
   const [through, setThrough] = useState(page)
   // 나눠 읽기(STEM L6): 섬의 한 번 길이를 넘는 책은 부분마다 쉬어 가는 자리
@@ -201,6 +206,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
         // 듣던 문장을 따라 읽기·구간 선택으로 가져간다. 녹음 비교 중에는 대상을 바꾸지 않는다.
         if (aligned && mode !== 'echo' && item.index >= 0) select(item.index)
       }
+      if (all) remember({ page, sentence: Math.max(0, item.index) })
       setComparing(item.source ?? null)
       play(item.url, { get rate() { return item.source === 'mine' ? 1 : speed.current }, onEnd(ok) {
         if (id !== generation.current) return
@@ -219,11 +225,16 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     // 중간 문장이 빠진 쪽·문단을 이어 붙이지 않는다. 온전한 한 문장은 따로 들을 수 있다.
     return items.length === end - start ? items : []
   }
-  function playPage(all = false) {
-    const list = clips(false)
+  function playPage(all = false, start = 0) {
+    waitForChoice.current = false
+    const list = clips(false, start)
     if (!list.length) { interrupt(); setFailed(true); return }
     sequence(list, 'voice', () => {
-      if (all && page + 1 < book.pages.length) go(page + 1, true)
+      if (!all) return
+      if (page + 1 < book.pages.length) {
+        remember({ page: page + 1, sentence: 0 })
+        go(page + 1, true)
+      } else remember(null)
     }, all)
   }
   function playClear() {
@@ -276,7 +287,10 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
   }, [page])
   useEffect(() => { onPage?.(page) }, [page, onPage])
   useEffect(() => {
-    if (mode === 'listen' || (mode === 'together' && (!todayMode || continuous))) playPage(continuous)
+    if (waitForChoice.current) return
+    const start = resumeAt.current
+    resumeAt.current = 0
+    if (mode === 'listen' || (mode === 'together' && (!todayMode || continuous))) playPage(continuous, start)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, mode])
   // 문장 불빛: 쪽 소리가 도는 동안. 시각이 없으면 쪽 전체(-1).
@@ -297,12 +311,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     setRange(null)
     recorder.cancel()
     if (next >= book.pages.length) { onFinish(); return }
+    waitForChoice.current = false
+    setContinuous(auto)
     // 나눠 읽기: 앞으로 넘겨 새 부분에 들어서면 쉬어 가는 자리를 한 번 보여 준다
     if (next > page && parts.includes(next) && !rested.current.has(next)) { rested.current.add(next); setResting(next); return }
-    setContinuous(auto)
     setPage(Math.max(0, next))
   }
-  function choose(next: BookReadMode) { if (!audioMode(next) || mode === next) return; interrupt(); setRange(null); recorder.cancel(); setMode(next) }
+  function choose(next: BookReadMode) { if (!audioMode(next) || mode === next) return; waitForChoice.current = false; interrupt(); setRange(null); recorder.cancel(); setMode(next) }
   /** 문장·낱말 누르기 = 또렷한 낭독 자리(지금은 쪽 소리 한 벌). 혼자 읽기에서는 도움으로 기록. */
   function tapText(word: string, sentence: number) {
     if (mode === 'alone') onHelp?.(page, word)
@@ -431,7 +446,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     onKeyDown={e => {
       if (range && e.key === 'Escape' && !e.isPropagationStopped()) { e.stopPropagation(); toggleRange() }
     }}>
-    {(queue !== null || wordAt !== null || (tapped !== null && playingAudio) || echo === 'speak') && <div className="reader-transport" role="group" aria-label="낭독 조절">
+    {(queue !== null || wordAt !== null || (tapped !== null && playingAudio) || echo === 'speak') ? <div className="reader-transport" role="group" aria-label="낭독 조절">
       {echo === 'speak' && <span className="reader-speak-turn" aria-hidden><Speech size={34} /></span>}
       {controls && echo !== 'speak' && <button type="button" disabled={!playingAudio} aria-label={controls.paused ? '이어서 듣기' : '일시 정지'} onClick={() => void controls.togglePause()}>
         {playingAudio && controls.clipProgress && <ClipProgress read={controls.clipProgress} paused={controls.paused} />}
@@ -443,7 +458,18 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
         data-adjusted={rate !== 1 || undefined} onClick={() => updateSettings({ speed: rate === 1 ? GUIDE_FLOW.slowRate : 1 })}>
         {rate}×
       </button>}
-    </div>}
+    </div> :
+    reread && place && !continuous && !range && (mode === 'listen' || mode === 'together') && audioMode(mode) ? <div className="reader-transport">
+      <button type="button" className="reader-resume" aria-label={`듣던 곳부터 끝까지 듣기, ${place.page + 1}쪽 ${place.sentence + 1}번째 문장`}
+        onClick={() => {
+          if (place.page === page) playPage(true, place.sentence)
+          else {
+            resumeAt.current = place.sentence
+            go(place.page, true)
+          }
+        }}>
+        <History aria-hidden /><Play aria-hidden size={20} />{place.page + 1} · {place.sentence + 1}
+      </button></div> : null}
     <div className="reader-header">
     <div className="guide-reader-modes" role="radiogroup" aria-label="읽는 방식">
       {modes.map(item => {
