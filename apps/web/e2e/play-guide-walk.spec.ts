@@ -321,10 +321,17 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await page.addInitScript(() => {
     const log: string[] = []
     ;(window as unknown as { __audio: string[] }).__audio = log
+    const verified = new Set<string>()
+    const create = URL.createObjectURL.bind(URL)
+    URL.createObjectURL = blob => {
+      const url = create(blob)
+      if (blob instanceof Blob && blob.type === 'audio/wav') verified.add(url)
+      return url
+    }
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
       // 앱의 onended가 다음 play를 호출하기 전에 종료 이벤트를 관측한다.
-      log.push(this.src.startsWith('blob:') ? 'local' : 'play')
+      log.push(verified.has(this.src) ? 'play' : this.src.startsWith('blob:') ? 'local' : 'remote')
       this.addEventListener('ended', () => log.push(`ended:${this.duration.toFixed(2)}`), { once: true, capture: true })
       return play.call(this).catch(error => { log.push(`fail:${(error as Error).name}`); throw error })
     }
@@ -411,6 +418,8 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await flow.getByRole('button', { name: '문장 1', exact: true }).click()
   await expect(compare).toHaveCount(0)
   const audio = await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)
+  expect(audio).not.toContain('remote')
+  expect(fetched.filter(f => f.includes('clear/'))).toHaveLength(2)
   expect(audio.filter(x => x.startsWith('fail') && x !== 'fail:AbortError'), '재생 실패 없음(새 소리가 앞 소리를 멈춘 AbortError 제외)').toEqual([])
   expect(fetched.filter(f => !/^20[06] /.test(f)), '클립 응답 200·206(소리 요소의 부분 요청)').toEqual([])
   expect(errors).toEqual([])

@@ -1,0 +1,63 @@
+// apps/web/src/components/kids/guide/book-audio-pool.ts
+import { keepBook, type VerifiedClip } from '@/lib/play-device/book-store'
+import { clipIdOf, expectedClipHash, verifyClip, type ClipVerifyDeps } from '@/lib/play-device/clip-verify'
+
+/** 한 권을 열어 둔 동안 사전 받기와 재생이 같은 검증 작업을 기다린다. */
+export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: ClipVerifyDeps['report']) {
+  const pending = new Map<string, Promise<string | null>>()
+  const original = new Map<string, string>()
+  const bodies = new Map<string, ArrayBuffer>()
+  let generation = 0
+  const hashed = (src: string) => !!expectedClipHash(clipIdOf(src), index, src)
+
+  function load(src: string): Promise<string | null> {
+    const existing = pending.get(src)
+    if (existing) return existing
+    const current = generation
+    const job = verifyClip(src, index, {
+      fetch: url => fetch(url),
+      report,
+      toUrl: bytes => {
+        if (current !== generation) return ''
+        if (src.startsWith('/')) bodies.set(src, bytes)
+        if (!hashed(src)) return src
+        const url = URL.createObjectURL(new Blob([bytes], { type: src.endsWith('.mp3') ? 'audio/mpeg' : 'audio/wav' }))
+        original.set(url, src)
+        return url
+      },
+    }).then(check => {
+      if (current !== generation) return null
+      if (check.state !== 'bad') return check.url
+      if (check.reason === 'fetch') pending.delete(src)
+      return null
+    }).catch(() => {
+      if (current === generation) pending.delete(src)
+      return null
+    })
+    pending.set(src, job)
+    return job
+  }
+
+  async function warm(bookId: string, srcs: string[]) {
+    const current = generation
+    const results = await Promise.all(srcs.map(load))
+    if (current !== generation) return
+    const good: VerifiedClip[] = [], bad: string[] = []
+    srcs.forEach((src, i) => {
+      const bytes = bodies.get(src)
+      if (results[i] && bytes) good.push({ src, bytes })
+      else if (!results[i]) bad.push(src)
+      bodies.delete(src)
+    })
+    if (typeof caches !== 'undefined') await keepBook(bookId, good, bad)
+  }
+
+  function clear() {
+    generation++
+    original.forEach((_, url) => URL.revokeObjectURL(url))
+    original.clear()
+    pending.clear()
+    bodies.clear()
+  }
+  return { load, warm, clear, hashed, source: (url: string) => original.get(url) ?? url }
+}

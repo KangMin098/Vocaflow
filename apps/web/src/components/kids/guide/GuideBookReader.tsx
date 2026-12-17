@@ -103,7 +103,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   const hasSound = !!audio || !!voice?.some(v => v.story || v.clear)
   const clearSeconds = voice ? voice.reduce((n, v) => n + (v.clear?.seconds ?? 0), 0) + 0.35 * Math.max(0, voice.length - 1) : null
   const sentences = useMemo(() => splitSentences(current?.text ?? ''), [current?.text])
-  const pageSeconds = useClipSeconds(audio)
+  const pageSeconds = useClipSeconds(voice ? null : audio)
   const clipSeconds = voice ? clearSeconds : pageSeconds
   const recorder = useVoiceRecorder()
   const [comparing, setComparing] = useState<'model' | 'mine' | null>(null)
