@@ -91,6 +91,18 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/design/ai-slop-hook.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
     ]
   }
 }
