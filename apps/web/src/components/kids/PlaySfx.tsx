@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/PlaySfx.tsx
 'use client'
 import { useEffect, type RefObject } from 'react'
-import { sfx, suspendSfx, type SfxName } from '@/lib/play-content/sfx'
+import { sfx, suspendSfx, warmPlaySounds, type SfxName } from '@/lib/play-content/sfx'
 import { haptic } from '@/lib/play-device/haptics'
 import { playCheer, type CheerMoment } from '@/lib/play-content/voice'
 
@@ -61,6 +61,7 @@ export function PlaySfx({ root }: { root: RefObject<HTMLElement | null> }) {
   useEffect(() => {
     const host = root.current
     if (!host) return
+    const cancelWarmup = warmPlaySounds()
     const last = new Map<SfxName, number>()
     const fire = (name: SfxName | null) => {
       if (!name) return
@@ -86,7 +87,7 @@ export function PlaySfx({ root }: { root: RefObject<HTMLElement | null> }) {
     // 패드 앱이 뒤로 가면 효과음 장치를 재운다(배터리·다른 앱 소리 보호). 다음 소리에서 다시 깨운다.
     const hidden = () => { if (document.visibilityState === 'hidden') suspendSfx() }
     host.addEventListener('pointerdown', tap); document.addEventListener('visibilitychange', hidden)
-    return () => { observer.disconnect(); host.removeEventListener('pointerdown', tap); document.removeEventListener('visibilitychange', hidden) }
+    return () => { cancelWarmup?.(); observer.disconnect(); host.removeEventListener('pointerdown', tap); document.removeEventListener('visibilitychange', hidden) }
   }, [root])
   return null
 }

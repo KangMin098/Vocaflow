@@ -1,13 +1,14 @@
 // scripts/play-sfx/render.mjs
 //
-// everyEn Play 핵심 효과음 12종을 「직접 합성」으로 렌더한다(외부 소재 0 · 권리 원장 source=self-synth).
+// everyEn Play — VSCO CE recordings with original motion and room layers.
 // 소리 정체성(PLAY_SOUND_DESIGN §1): 작은 나무 세계 — 마림바·칼림바·유리 종·나무·종이, C장조 5음.
-// 방법: 악기마다 실제 진동 모드(배음 비·감쇠)를 겹친 모달 합성 + 말렛/손끝 어택 잡음 + 짧은 방 울림.
+// 방법: 원음 어택과 감쇠를 살린 리샘플링 + 종이와 방울 합성 + 짧은 방 울림.
 // 출력: apps/web/public/audio/play-sfx/<name>-<n>.m4a (변주 3개: 0 · +30 · −30 센트, 어택 잡음 씨앗 다름) + LEDGER.json
 // 재실행 안전: 같은 레시피 해시면 건너뛴다(--force 로 다시).
 //
 // 실행: node scripts/play-sfx/render.mjs [--force]
 
+import { hit, sources } from './studio.mjs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -19,38 +20,25 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const OUT = join(ROOT, 'apps/web/public/audio/play-sfx')
 const LEDGER = join(OUT, 'LEDGER.json')
 const SR = 48000
-const VERSION = 5
+const VERSION = 6
 const force = process.argv.includes('--force')
 
 // 음 높이 — C장조 5음
 const N = { G4: 392, C5: 523.25, D5: 587.33, E5: 659.26, G5: 783.99, A5: 880, C6: 1046.5, D6: 1174.66, E6: 1318.5, G6: 1567.98, A6: 1760, C7: 2093 }
 
-// 악기: 모드 [배음 비, 상대 음량, 감쇠 시간 상수(초)]
-const INSTR = {
-  marimba: { modes: [[1, 1, 0.42], [3.93, 0.28, 0.09], [9.2, 0.06, 0.03]], click: 0.18, clickHz: 2600 },
-  kalimba: { modes: [[1, 1, 0.7], [5.9, 0.18, 0.08], [12.6, 0.05, 0.03]], click: 0.12, clickHz: 3400 },
-  bell: { modes: [[1, 1, 0.9], [2.76, 0.35, 0.45], [5.4, 0.18, 0.22], [8.93, 0.07, 0.1]], click: 0.05, clickHz: 6000 },
-  wood: { modes: [[1, 1, 0.045], [2.57, 0.45, 0.025], [4.1, 0.2, 0.015]], click: 0.35, clickHz: 1800 },
-}
-
 // 레시피: 층(ui·feedback·reward)과 사건 목록
 //  { i: 악기, f: Hz, at: 초, g: 음량 }  ·  { noise: 'paper'|'thump', at, d, g, hz }
 const RECIPES = {
-  tap: { layer: 'ui', len: 0.18, ev: [{ i: 'wood', f: 1250, at: 0, g: 0.8 }] },
+  tap: { layer: 'ui', peak: -10, len: 0.14, ev: [] },
   open: { layer: 'ui', len: 0.32, ev: [{ i: 'kalimba', f: N.E5, at: 0, g: 0.7 }, { i: 'kalimba', f: N.A5, at: 0.07, g: 0.8 }] },
   flip: { layer: 'ui', len: 0.25, ev: [{ noise: 'paper', at: 0, d: 0.07, g: 0.55, hz: 3200, sweep: 1.8 }, { i: 'wood', f: 1600, at: 0.05, g: 0.3 }] },
   page: { layer: 'ui', len: 0.3, ev: [{ noise: 'paper', at: 0, d: 0.16, g: 0.6, hz: 2400, sweep: 0.7, grain: true }, { i: 'kalimba', f: N.A5, at: 0.11, g: 0.35 }] },
-  correct: { layer: 'feedback', len: 0.75, ev: [{ i: 'marimba', f: N.G5, at: 0, g: 0.75 }, { i: 'marimba', f: N.C6, at: 0.085, g: 0.9 }, { i: 'bell', f: N.C7, at: 0.09, g: 0.12 }] },
-  retry: { layer: 'feedback', peak: -12, len: 0.35, ev: [{ i: 'wood', f: 300, at: 0, g: 0.7 }, { i: 'wood', f: 300, at: 0.12, g: 0.55 }] },
-  hint: { layer: 'feedback', len: 0.9, ev: [{ i: 'bell', f: N.E6, at: 0, g: 0.55 }, { i: 'bell', f: N.G6, at: 0.11, g: 0.4 }] },
-  combo: { layer: 'reward', len: 0.8, ev: [{ i: 'marimba', f: N.E5, at: 0, g: 0.7 }, { i: 'marimba', f: N.G5, at: 0.07, g: 0.75 }, { i: 'marimba', f: N.C6, at: 0.14, g: 0.9 }, { i: 'bell', f: N.E6, at: 0.15, g: 0.18 }] },
-  finish: { layer: 'reward', len: 1.4, ev: [
-    { i: 'marimba', f: N.C5, at: 0, g: 0.7 }, { i: 'marimba', f: N.E5, at: 0.08, g: 0.72 }, { i: 'marimba', f: N.G5, at: 0.16, g: 0.75 },
-    { i: 'marimba', f: N.A5, at: 0.24, g: 0.78 }, { i: 'marimba', f: N.C6, at: 0.32, g: 0.9 },
-    { i: 'bell', f: N.C6, at: 0.42, g: 0.25 }, { i: 'bell', f: N.E6, at: 0.45, g: 0.2 }, { i: 'bell', f: N.G6, at: 0.48, g: 0.18 }] },
+  retry: { layer: 'feedback', peak: -13, len: 0.32, ev: [] },
+  hint: { layer: 'feedback', len: 0.9, ev: [{ i: 'bell', f: N.C6, at: 0, g: 0.55 }, { i: 'bell', f: N.G6, at: 0.11, g: 0.4 }] },
+  finish: { layer: 'reward', len: 1.18, ev: [] },
   coin: { layer: 'reward', len: 0.8, ev: [{ i: 'bell', f: N.E6, at: 0, g: 0.5 }, { i: 'bell', f: N.A6, at: 0.06, g: 0.55 }, { i: 'bell', f: N.C7, at: 0.13, g: 0.45 }, { noise: 'paper', at: 0, d: 0.03, g: 0.15, hz: 7000, sweep: 1 }] },
   star: { layer: 'reward', len: 0.9, ev: [{ i: 'bell', f: N.G6, at: 0, g: 0.32 }, { i: 'bell', f: N.C7, at: 0.05, g: 0.36 }, { i: 'bell', f: 2637, at: 0.1, g: 0.4 }] },
-  stamp: { layer: 'reward', len: 0.55, ev: [{ noise: 'thump', at: 0, d: 0.09, g: 0.9, hz: 160 }, { i: 'wood', f: 300, at: 0, g: 0.6 }, { noise: 'paper', at: 0.01, d: 0.06, g: 0.3, hz: 2200, sweep: 0.8 }, { i: 'kalimba', f: N.C6, at: 0.15, g: 0.45 }] },
+  stamp: { layer: 'reward', len: 0.55, ev: [{ noise: 'thump', at: 0, d: 0.09, g: 0.38, hz: 290 }, { i: 'wood', f: 740, at: 0, g: 0.6 }, { noise: 'paper', at: 0.01, d: 0.06, g: 0.3, hz: 2200, sweep: 0.8 }, { i: 'kalimba', f: N.C6, at: 0.15, g: 0.45 }] },
 }
 
 // ── 재미 층(2026-12-14): 톡 터지는 방울·보글 거품·반짝 활주·통통 스프링·휙 바람 ──
@@ -63,32 +51,32 @@ const whoosh = (at, d, g, hz = 900, sweep = 3) => ({ noise: 'paper', at, d, g, h
 const tweet = (f, at, g) => ({ fx: 'chirp', f, at, g })
 
 Object.assign(RECIPES, {
-  // 정답: 마림바 두 음 + 톡 방울 + 작은 반짝 꼬리(밝고 짧게 — 다음 문제를 막지 않는다)
-  correct: { layer: 'feedback', len: 0.62, ev: [{ i: 'marimba', f: N.G5, at: 0, g: 0.75 }, { i: 'marimba', f: N.C6, at: 0.085, g: 0.9 }, pop(N.C6, 0.085, 0.25), ...gl([N.E6, N.G6], 0.15, 0.045, 0.12)] },
-  combo: { layer: 'reward', len: 0.85, ev: [bub(N.E5, 0, 0.5), bub(N.G5, 0.06, 0.55), bub(N.C6, 0.12, 0.6), { i: 'marimba', f: N.C6, at: 0.14, g: 0.8 }, ...gl([N.E6, N.G6, N.C7], 0.2, 0.04, 0.14)] },
-  'combo-hot': { layer: 'reward', len: 1.0, ev: [...gl([N.G5, N.A5, N.C6, N.D6], 0, 0.05, 0.75, 'marimba'), pop(N.E6, 0.2, 0.35), ...gl([N.E6, N.G6, N.A6, N.C7], 0.22, 0.035, 0.18), whoosh(0.16, 0.18, 0.18, 1400, 3)] },
-  best: { layer: 'reward', len: 1.4, ev: [...gl([N.C5, N.E5, N.G5, N.C6], 0, 0.1, 0.8, 'marimba'), { i: 'kalimba', f: N.E6, at: 0.42, g: 0.4 }, { i: 'bell', f: N.C6, at: 0.42, g: 0.25 }, { i: 'bell', f: N.G6, at: 0.45, g: 0.2 }, ...gl([N.C7, N.E6, N.G6, N.C7], 0.55, 0.06, 0.1)] },
-  burst: { layer: 'reward', len: 1.0, ev: [whoosh(0, 0.16, 0.35, 700, 4), pop(N.G5, 0.12, 0.6), ...gl([N.C6, N.E6, N.G6, N.A6, N.C7], 0.16, 0.03, 0.2)] },
+  // 정답과 콤보는 signature에서 함께 편곡한다.
+  correct: { layer: 'feedback', len: 0.48, ev: [] },
+  combo: { layer: 'reward', len: 0.75, ev: [] },
+  'combo-hot': { layer: 'reward', len: 0.93, ev: [] },
+  best: { layer: 'reward', len: 1.4, ev: [...gl([N.C5, N.E5, N.G5, N.C6], 0, 0.1, 0.8, 'marimba'), { i: 'kalimba', f: N.E6, at: 0.42, g: 0.4 }, { i: 'bell', f: N.C6, at: 0.42, g: 0.25 }, { i: 'bell', f: N.G6, at: 0.45, g: 0.2 }, ...gl([N.C7, N.E6, N.G6, N.C7], 0.55, 0.06, 0.28)] },
+  burst: { layer: 'reward', len: 1.0, ev: [whoosh(0, 0.16, 0.35, 700, 4), pop(777, 0.12, 0.6), ...gl([N.C6, N.E6, N.G6, N.A6, N.C7], 0.16, 0.047, 0.35)] },
   start: { layer: 'feedback', len: 0.55, ev: [{ i: 'kalimba', f: N.C5, at: 0, g: 0.7 }, whoosh(0.03, 0.1, 0.15, 900, 2.5), { i: 'kalimba', f: N.G5, at: 0.09, g: 0.8 }, pop(N.C6, 0.2, 0.3)] },
-  half: { layer: 'feedback', len: 0.6, ev: [...gl([N.E5, N.G5, N.C6], 0, 0.09, 0.8, 'marimba'), pop(N.E6, 0.2, 0.2)] },
-  last: { layer: 'feedback', len: 0.7, ev: [{ i: 'marimba', f: N.G5, at: 0, g: 0.7 }, { i: 'marimba', f: N.G5, at: 0.11, g: 0.7 }, { i: 'marimba', f: N.C6, at: 0.22, g: 0.9 }, pop(N.C6, 0.22, 0.2)] },
-  again: { layer: 'ui', len: 0.3, ev: [{ i: 'marimba', f: N.C5, at: 0, g: 0.5 }, { i: 'kalimba', f: N.G5, at: 0.08, g: 0.7 }, bub(N.C6, 0.1, 0.3)] },
-  gift: { layer: 'reward', len: 1.2, ev: [{ noise: 'paper', at: 0, d: 0.14, g: 0.45, hz: 2400, sweep: 1.5, grain: true }, pop(N.G5, 0.16, 0.7), ...gl([N.C6, N.E6, N.G6, N.A6, N.C7], 0.2, 0.045, 0.25), { i: 'kalimba', f: N.C6, at: 0.24, g: 0.5 }] },
+  half: { layer: 'feedback', len: 0.6, ev: [...gl([N.E5, N.G5, N.C6], 0, 0.09, 0.8, 'marimba'), pop(N.E6, 0.2, 0.2), ...gl([N.G6,N.C7], 0.26, 0.06, 0.45)] },
+  last: { layer: 'feedback', len: 0.7, ev: [{ i: 'marimba', f: N.G5, at: 0, g: 0.7 }, { i: 'marimba', f: N.G5, at: 0.11, g: 0.7 }, { i: 'marimba', f: N.C6, at: 0.22, g: 0.9 }, pop(N.C6, 0.22, 0.2), ...gl([N.C7], 0.31, 0, 0.69)] },
+  again: { layer: 'ui', len: 0.3, ev: [{ i: 'marimba', f: N.C5, at: 0, g: 0.5 }, { i: 'kalimba', f: N.G5, at: 0.08, g: 0.7 }, bub(N.C6, 0.1, 0.3), ...gl([N.G6], 0.14, 0, 0.42)] },
+  gift: { layer: 'reward', len: 1.2, ev: [{ noise: 'paper', at: 0, d: 0.14, g: 0.18, hz: 1700, sweep: 1.5, grain: true }, pop(777, 0.16, 0.7), ...gl([N.C6, N.E6, N.G6, N.A6, N.C7], 0.2, 0.045, 0.25), { i: 'kalimba', f: N.C6, at: 0.24, g: 0.5 }] },
   mail: { layer: 'reward', len: 0.7, ev: [{ i: 'kalimba', f: N.C6, at: 0, g: 0.65 }, { noise: 'paper', at: 0, d: 0.05, g: 0.3, hz: 3000, sweep: 1.6 }, { i: 'kalimba', f: N.E6, at: 0.1, g: 0.7 }, { i: 'bell', f: N.G6, at: 0.2, g: 0.35 }] },
-  water: { layer: 'reward', len: 0.9, ev: [bub(N.E6, 0, 0.45), bub(N.C6, 0.1, 0.5), bub(N.A5, 0.19, 0.5), bub(N.D6, 0.3, 0.45), bub(N.G5, 0.42, 0.55)] },
-  sun: { layer: 'reward', len: 1.1, ev: [whoosh(0, 0.3, 0.12, 2000, 2), ...gl([N.C6, N.D6, N.E6, N.G6, N.A6, N.C7], 0.05, 0.06, 0.3)] },
+  water: { layer: 'reward', peak: -6, len: 0.9, ev: [bub(N.E6, 0, 0.45), bub(N.C6, 0.1, 0.5), bub(N.A5, 0.19, 0.5), bub(N.D6, 0.3, 0.45), bub(N.G5, 0.42, 0.55)] },
+  sun: { layer: 'reward', len: 1.1, ev: [{ i: 'marimba', f: N.C5, at: 0, g: 0.42 }, whoosh(0, 0.3, 0.08, 1200, 2), ...gl([N.C6, N.D6, N.E6, N.G6, N.A6, N.C7], 0.05, 0.06, 0.3)] },
   feed: { layer: 'reward', peak: -8, len: 0.8, ev: [bub(N.C5, 0, 0.5), bub(N.E5, 0.07, 0.5), bub(N.G5, 0.14, 0.55), bub(N.C6, 0.21, 0.6), { i: 'kalimba', f: N.C6, at: 0.3, g: 0.5 }] },
   rustle: { layer: 'ui', peak: -4, len: 0.3, ev: [{ noise: 'paper', at: 0, d: 0.17, g: 1.0, hz: 1600, sweep: 1.2, grain: true }] },
   grow: { layer: 'reward', len: 1.2, ev: [...gl([N.G4, N.C5, N.E5, N.G5, N.C6], 0, 0.09, 0.8, 'marimba'), whoosh(0.3, 0.2, 0.12, 1500, 2), ...gl([N.E6, N.G6, N.C7], 0.48, 0.05, 0.15)] },
-  evolve: { layer: 'reward', len: 1.4, ev: [whoosh(0, 0.3, 0.3, 500, 5), ...gl([N.C5, N.E5, N.G5, N.C6, N.E6], 0.12, 0.07, 0.8, 'marimba'), pop(N.C6, 0.45, 0.5), { i: 'bell', f: N.C6, at: 0.48, g: 0.3 }, { i: 'bell', f: N.E6, at: 0.5, g: 0.25 }, { i: 'bell', f: N.G6, at: 0.52, g: 0.22 }, ...gl([N.C7, N.G6, N.C7], 0.62, 0.07, 0.1)] },
+  evolve: { layer: 'reward', len: 1.4, ev: [whoosh(0, 0.3, 0.3, 500, 5), ...gl([N.C5, N.E5, N.G5, N.C6, N.E6], 0.12, 0.07, 0.8, 'marimba'), pop(N.C6, 0.45, 0.5), { i: 'bell', f: N.C6, at: 0.48, g: 0.3 }, { i: 'bell', f: N.E6, at: 0.5, g: 0.25 }, { i: 'bell', f: N.G6, at: 0.52, g: 0.22 }, ...gl([N.C7, N.G6, N.C7], 0.62, 0.07, 0.41)] },
   hatch: { layer: 'reward', len: 0.9, ev: [{ i: 'wood', f: N.G5, at: 0, g: 0.5 }, { i: 'wood', f: N.E5, at: 0.12, g: 0.55 }, pop(N.G5, 0.26, 0.6), tweet(N.C6, 0.34, 0.45), tweet(N.G6, 0.46, 0.45)] },
   chirp: { layer: 'ui', len: 0.45, ev: [tweet(N.E6, 0, 0.55), tweet(N.G6, 0.12, 0.5)] },
   chime: { layer: 'reward', len: 1.0, ev: gl([N.E6, N.G6, N.C7], 0, 0.09, 0.5) },
   swish: { layer: 'ui', len: 0.32, ev: [{ i: 'wood', f: 1400, at: 0, g: 0.35 }, whoosh(0, 0.14, 0.35, 700, 4), { i: 'kalimba', f: N.E6, at: 0.12, g: 0.5 }] },
   'wear-1': { layer: 'ui', len: 0.35, ev: [pop(N.E5, 0, 0.7)] },
-  'wear-2': { layer: 'reward', len: 0.7, ev: [pop(N.G5, 0, 0.6), { i: 'bell', f: N.E6, at: 0.06, g: 0.4 }, { i: 'bell', f: N.G6, at: 0.13, g: 0.35 }] },
+  'wear-2': { layer: 'reward', len: 0.7, ev: [pop(N.G5, 0, 0.6), { i: 'bell', f: N.E6, at: 0.06, g: 0.4 }, { i: 'bell', f: N.G6, at: 0.17, g: 0.44 }] },
   'wear-3': { layer: 'reward', len: 0.9, ev: [pop(N.G5, 0, 0.6), ...gl([N.C6, N.E6, N.G6, N.C7], 0.06, 0.045, 0.3)] },
-  'wear-4': { layer: 'reward', len: 1.2, ev: [whoosh(0, 0.15, 0.2, 700, 4), pop(N.C6, 0.08, 0.6), { i: 'bell', f: N.C6, at: 0.1, g: 0.3 }, { i: 'bell', f: N.E6, at: 0.12, g: 0.25 }, ...gl([N.G6, N.A6, N.C7, 2637], 0.24, 0.06, 0.32)] },
+  'wear-4': { layer: 'reward', len: 1.2, ev: [{ i: 'marimba', f: N.C5, at: 0, g: 0.88 }, whoosh(0, 0.15, 0.13, 700, 4), pop(1036, 0.105, 0.47), { i: 'bell', f: N.C6, at: 0.1, g: 0.3 }, { i: 'bell', f: N.E6, at: 0.12, g: 0.25 }, ...gl([N.G6, N.A6, N.C7, 2637], 0.23, 0.082, 0.46)] },
   unwear: { layer: 'ui', len: 0.35, ev: [{ fx: 'pop', f: N.C5, at: 0, g: 0.5, down: true }] },
 })
 
@@ -107,24 +95,58 @@ function bandpass(x, hz, q) {
   return y
 }
 
-function strike(buf, instr, f, at, g, rand) {
-  const I = INSTR[instr], start = Math.round(at * SR)
-  for (const [ratio, amp, tau] of I.modes) {
-    const hz = f * ratio
-    if (hz > SR * 0.42) continue
-    const len = Math.min(buf.length - start, Math.round(tau * 7 * SR))
-    const phase = Math.random() * 0 // 결정적: 위상 0
-    for (let n = 0; n < len; n++) {
-      const t = n / SR
-      const env = Math.exp(-t / tau) * (1 - Math.exp(-t / 0.0015)) // 1.5ms 어택
-      buf[start + n] += g * amp * env * Math.sin(2 * Math.PI * hz * t + phase)
+function strike(buf, instr, f, at, g) {
+  const settings = {
+    marimba: ['bar', 525, 0.17], kalimba: ['harp', 440, 0.21],
+    bell: ['glass', 1054, 0.19], wood: ['log', 530, 0.04],
+  }
+  const [clip, root, decay] = settings[instr]
+  let rate = f / root
+  while (rate > 2.1) rate /= 2
+  hit(buf, SR, clip, rate, at, g, decay)
+  if (instr === 'bell') {
+    // A short, soft overtone outlasts the mallet contact.
+    sweepTone(buf, f, f, at, 0.01, 0.115, g * 0.21, 0.004)
+    sweepTone(buf, f * 2.01, f * 2.01, at, 0.01, 0.12, g * 0.07, 0.006)
+  }
+}
+
+// Same two-note answer, with a different touch and a small rhythmic pickup on each repeat.
+function signature(buf, name, v, k) {
+  const play = (clip, speed, at, gain, decay) => hit(buf, SR, clip, speed * k, at, gain, decay)
+  if (name === 'tap') {
+    play('log', [1.42, 1.57, 1.31][v], 0, 0.48, 0.021)
+    play('pluck', 1, 0, 0.72, 0.036)
+  } else if (name === 'retry') {
+    play('log', 1.27, 0, 0.45, 0.045)
+    play('pluck', 0.74, 0, 0.76, 0.064)
+    play('pluck', 0.74, 0.115 + v * 0.006, 0.45, 0.055)
+  } else if (['correct', 'combo', 'combo-hot', 'finish'].includes(name)) {
+    const lift = [0.094, 0.083, 0.105][v]
+    play('pluck', 0.75, 0, 0.88, 0.105)
+    play('bar', 0.75, 0, 0.46, 0.075)
+    play('bar', 1, lift, 0.86, 0.12)
+    play('harp', 1.19, lift + 0.008, [0.49, 0.68, 0.55][v], 0.17)
+    play('glass', 1, lift + 0.013, 0.26, 0.088)
+    if (name === 'correct') {
+      play('glass', 1.5, lift + 0.081, 0.27, 0.135)
+      return
+    }
+    play('pluck', 1.25, 0.225, 0.78, 0.13)
+    play('harp', 1.78, 0.293, 0.83, 0.19)
+    play('glass', 1.5, 0.301, 0.24, 0.14)
+    if (name === 'combo') return
+    play('bells', 0.84, 0.32, 0.18, 0.19)
+    play('bar', 1.99, 0.421, 0.66, 0.14)
+    play('pluck', 1, 0.418, 0.78, 0.18)
+    if (name === 'finish') {
+      play('pluck', 0.5, 0.59, 0.95, 0.28)
+      play('harp', 1.49, 0.599, 0.64, 0.29)
+      play('bar', 1.5, 0.62, 0.58, 0.24)
+      strike(buf, 'bell', 2093 * k, 0.702, 0.58)
+      play('bells', 1.05, 0.72, 0.12, 0.19)
     }
   }
-  // 말렛·손끝 접촉 잡음(4~8ms)
-  const clen = Math.round(0.008 * SR), click = new Float64Array(clen)
-  for (let n = 0; n < clen; n++) click[n] = rand() * Math.exp(-n / SR / 0.0018)
-  const colored = bandpass(click, I.clickHz, 0.9)
-  for (let n = 0; n < clen && start + n < buf.length; n++) buf[start + n] += g * I.click * colored[n] * 3
 }
 
 /** 지수 경로로 높이가 바뀌는 사인(위상 누적) — 방울·거품·새 소리의 바탕 */
@@ -203,8 +225,9 @@ function render(name, variant) {
   const r = RECIPES[name], len = Math.round(r.len * SR), cents = CENTS[variant], k = Math.pow(2, cents / 1200)
   const rand = rng(1000 * (Object.keys(RECIPES).indexOf(name) + 1) + variant)
   let buf = new Float64Array(len)
-  for (const e of r.ev) e.noise ? noiseEv(buf, e, rand) : e.fx ? fxEv(buf, { ...e, f: e.f * k }) : strike(buf, e.i, e.f * k, e.at, e.g, rand)
-  buf = room(buf)
+  for (const e of r.ev) e.noise ? noiseEv(buf, e, rand) : e.fx ? fxEv(buf, { ...e, f: e.f * k }) : strike(buf, e.i, e.f * k, e.at, e.g)
+  signature(buf, name, variant, k)
+  buf = room(buf, 0.085)
   // 꼬리 페이드아웃(마지막 40ms)·앞 무음 없음(첫 사건 at=0)
   const fade = Math.round(0.04 * SR)
   for (let n = 0; n < fade; n++) buf[len - 1 - n] *= n / fade
@@ -222,27 +245,29 @@ const sha = b => createHash('sha256').update(b).digest('hex')
 mkdirSync(OUT, { recursive: true })
 const ledger = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, 'utf8')) : { version: 1, entries: [] }
 const recipeSrc = readFileSync(fileURLToPath(import.meta.url))
-const recipeHash = sha(Buffer.concat([recipeSrc, Buffer.from(String(VERSION))])).slice(0, 16)
+const recipeHash = sha(Buffer.concat([recipeSrc, readFileSync(new URL('./studio.mjs', import.meta.url)), Buffer.from(JSON.stringify(sources)), Buffer.from(String(VERSION))])).slice(0, 16)
 const tmp = join(tmpdir(), `play-sfx-${process.pid}`); mkdirSync(tmp, { recursive: true })
 let made = 0, skipped = 0
 for (const name of Object.keys(RECIPES)) for (let v = 0; v < CENTS.length; v++) {
   const file = `${name}-${v + 1}.m4a`, dest = join(OUT, file)
   const prev = ledger.entries.find(e => e.file === file)
-  if (!force && prev && prev.recipe === recipeHash && existsSync(dest)) { skipped++; continue }
+  if (!force && prev && prev.recipe === recipeHash && existsSync(dest) && prev.processed_sha256 === sha(readFileSync(dest))) { skipped++; continue }
   const wav = render(name, v), wavPath = join(tmp, `${name}-${v}.wav`)
   writeFileSync(wavPath, wav)
   // 패드 스피커가 못 내는 저역 제거 + AAC 모노 48kHz
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wavPath, '-af', 'highpass=f=120', '-ac', '1', '-ar', '48000', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dest])
+  const unchanged = prev?.original_sha256 === sha(wav) && existsSync(dest) && prev.processed_sha256 === sha(readFileSync(dest))
+  if (force || !unchanged) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wavPath, '-af', 'highpass=f=120', '-ac', '1', '-ar', '48000', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dest])
   const entry = {
     file, name, variant: v + 1, layer: RECIPES[name].layer, cents: CENTS[v],
-    source: 'self-synth', license: 'Vocaflow 자체 제작(외부 소재 없음)', url: null,
+    source: 'Play studio', license: 'VSCO CE CC0 1.0 + Vocaflow', url: 'https://github.com/sgossner/VSCO-2-CE',
     original_sha256: sha(wav), processed_sha256: sha(readFileSync(dest)),
-    tool_plan: 'scripts/play-sfx/render.mjs 모달 합성 + ffmpeg highpass/aac', recipe: recipeHash, editor: 'claude', date: new Date().toISOString().slice(0, 10),
+    tool_plan: 'scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac', recipe: recipeHash, editor: 'codex', date: new Date().toISOString().slice(0, 10),
   }
   ledger.entries = ledger.entries.filter(e => e.file !== file).concat(entry)
   made++
 }
 rmSync(tmp, { recursive: true, force: true })
+ledger.sources = sources
 ledger.entries.sort((a, b) => a.file.localeCompare(b.file))
 writeFileSync(LEDGER, JSON.stringify(ledger, null, 2) + '\n')
 console.log(`made ${made} · skipped ${skipped} · total ${ledger.entries.length}`)

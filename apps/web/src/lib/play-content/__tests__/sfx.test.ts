@@ -152,6 +152,7 @@ describe('학습 효과 소리 규칙', () => {
 
 describe('렌더한 음원 파일', () => {
   it('매니페스트의 모든 파일이 있고 원장(자체 제작·해시)에 올라 있다', async () => {
+    const { createHash } = await import('node:crypto')
     const { existsSync, readFileSync } = await import('node:fs')
     const { join } = await import('node:path')
     const { SFX_FILES, sfxFileUrl } = await import('../sfx')
@@ -164,7 +165,7 @@ describe('렌더한 음원 파일', () => {
       expect(existsSync(join(pub, url)), url).toBe(true)
       const entry = ledger.entries.find(e => `/audio/play-sfx/${e.file}` === url)
       expect(entry?.license, url).toBeTruthy()
-      expect(entry?.processed_sha256).toMatch(/^[0-9a-f]{64}$/)
+      expect(entry?.processed_sha256).toBe(createHash('sha256').update(readFileSync(join(pub, url))).digest('hex'))
     }
   })
 
@@ -177,4 +178,42 @@ describe('렌더한 음원 파일', () => {
     expect(second.variant).toBe(2)
     expect(second.rate).toBeCloseTo(9 / 8, 5)
   })
+})
+
+it('진입 때 세 파일만 먼저 준비하고 첫 입력 전에는 장치를 깨우지 않는다', async () => {
+  vi.resetModules()
+  const resume = vi.fn(async () => {})
+  const fetchClip = vi.fn(async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(1) }))
+  const start = vi.fn()
+  const param = () => ({ value: 0, setValueAtTime: vi.fn() })
+  const node = () => ({ connect: (to: unknown) => to, gain: param() })
+  class Device {
+    currentTime = 0
+    state = 'suspended'
+    resume = resume
+    createBufferSource = () => ({ ...node(), start, playbackRate: param() })
+    createGain = () => ({ ...node(), context: this })
+    createDynamicsCompressor = () => ({ ...node(), threshold: param(), ratio: param(), attack: param(), release: param() })
+    createDelay = () => ({ ...node(), delayTime: param() })
+    createBiquadFilter = () => ({ ...node(), context: this, frequency: param(), Q: param() })
+    decodeAudioData = async () => ({})
+  }
+  vi.stubGlobal('window', { AudioContext: Device, setTimeout: vi.fn(), clearTimeout: vi.fn() })
+  vi.stubGlobal('document', { hidden: false, querySelectorAll: () => [] })
+  vi.stubGlobal('fetch', fetchClip)
+  try {
+    const { warmPlaySounds, sfx } = await import('../sfx')
+    const stop = warmPlaySounds()
+    expect(fetchClip).toHaveBeenCalledTimes(3)
+    expect(resume).not.toHaveBeenCalled()
+    await new Promise(resolve => setTimeout(resolve, 0))
+    sfx('tap')
+    expect(resume).toHaveBeenCalledOnce()
+    expect(start).toHaveBeenCalledOnce()
+    expect(fetchClip).toHaveBeenCalledTimes(4)
+    stop?.()
+  } finally {
+    vi.unstubAllGlobals()
+    vi.resetModules()
+  }
 })
