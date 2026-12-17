@@ -18,7 +18,7 @@ import './guide-reader.css'
 import { ReaderArt } from './ReaderArt'
 import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
-import { AudioLines, Speech, ImageOff, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
+import { CloudDownload, HardDrive, CircleCheck, CloudOff, AudioLines, Speech, ImageOff, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
 import { ReaderSettings, readingSpace, useReaderSettings } from './ReaderSettings'
 import { ReaderHighlights, useSentenceMarks } from './ReaderHighlights'
 import { History } from 'lucide-react'
@@ -29,13 +29,32 @@ import { lastIncompletePage, readerModes, type ShelfMode } from './reader-modes'
 import { useListeningPlace } from './useListeningPlace'
 import { ReaderPages } from './ReaderPages'
 
+import type { NarrationStorage } from './useBookAudio'
+
 export interface ReaderControls {
+  storage?: NarrationStorage
   childId: string
   setSpeed: (speed: number) => void
   clipProgress?: () => number | null
   pausedClip?: { time: number; duration: number; seek: (seconds: number) => void }
   paused: boolean
   togglePause: () => Promise<void>
+}
+
+function AudioStorage({ state }: { state: NarrationStorage }) {
+  const { phase, count, total, retry } = state
+  const saved = phase === 'ready'
+  const failed = phase === 'incomplete' || phase === 'unavailable'
+  const label = phase === 'checking' ? '낭독 확인 중' : phase === 'saving' ? '낭독 저장 중'
+    : saved ? '낭독 저장 완료' : phase === 'incomplete' ? '낭독 일부 누락' : '낭독 저장 불가'
+  return <div className="reader-storage" data-phase={phase}>
+    <span role="status">
+      <span className="kids-sr">{label} </span>
+      {saved ? <CircleCheck aria-hidden /> : failed ? <CloudOff aria-hidden /> : phase === 'saving' ? <HardDrive aria-hidden /> : <CloudDownload aria-hidden />}
+      <span aria-hidden lang="en">Audio</span> {count} / {total}
+    </span>
+    {failed && <button type="button" onClick={retry} aria-label="책 낭독 다시 저장하기"><RotateCcw aria-hidden /></button>}
+  </div>
 }
 
 // 실제 미디어 위치만 반영한다. 재생이 멈추거나 길이를 모르면 진행을 추정하지 않는다.
@@ -715,6 +734,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         go(next)
       } : undefined}
       marks={marks} disabled={capturing} stop={interrupt} play={play} rate={rate} onHelp={mode === 'alone' ? onHelp : undefined} />}
+    {controls?.storage && <AudioStorage state={controls.storage} />}
     <ReaderPages key={JSON.stringify([controls?.childId, book.id, book.revision])} book={book} page={page}
       through={reread ? book.pages.length - 1 : through} childId={controls?.childId} disabled={capturing} stop={interrupt} go={go} />
     </div>

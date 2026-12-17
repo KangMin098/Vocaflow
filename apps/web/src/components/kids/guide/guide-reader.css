@@ -382,3 +382,9 @@
 .guide-reader .reader-transport button.reader-retry{display:flex;align-items:center;justify-content:center;gap:3px;background:#ffce43;color:#242541}
 .guide-reader-sentence[data-interrupted]{outline:3px dashed var(--reader-edge);outline-offset:-2px}
 .guide-reader-sentence[data-interrupted]>svg{display:inline-block;vertical-align:middle;color:var(--reader-edge)}
+.reader-storage,.reader-storage>span,.reader-storage button{display:flex;align-items:center;justify-content:center;gap:8px}
+.reader-storage{padding-left:12px;border-radius:18px;color:#fff;background:#211f42;font:750 16px/1.3 system-ui;font-variant-numeric:tabular-nums}
+.reader-storage>span{min-height:44px;padding-right:12px;white-space:nowrap}
+.reader-storage[data-phase=ready]{color:#74efda}
+.reader-storage button{border:none;border-radius:16px;background:#ffce43;color:#242541;min-height:64px;min-width:64px;cursor:pointer}
+.reader-storage button:focus-visible{outline:3px solid white;outline-offset:3px}

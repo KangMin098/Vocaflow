@@ -123,3 +123,39 @@ it('rechecks device narration before offline playback and replaces corrupt audio
     expect(await store.get(key)?.clone().text()).toBe('verified')
   } finally { pool.clear(); vi.unstubAllEnvs() }
 })
+
+it('reports verified files separately from a completed save and retries only missing narration', async () => {
+  const hash = await sha256Hex(bytes)
+  const other = new TextEncoder().encode('another').buffer as ArrayBuffer
+  const otherHash = await sha256Hex(other)
+  const base = 'https://books.example.org/storage/v1/object/public/play-book-audio/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/clear/'
+  const a = base + hash + '.wav', b = base + otherHash + '.wav'
+  const store = new Map<string, Response>()
+  let quota = true
+  const cache = {
+    match: async (k: string) => store.get(k)?.clone(),
+    put: async (k: string, res: Response) => {
+      if (quota) throw new Error('quota')
+      store.set(k, res)
+    },
+    delete: async (k: string) => store.delete(k),
+  }
+  vi.stubGlobal('caches', { open: async () => cache })
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://books.example.org')
+  const fetch = vi.fn().mockResolvedValueOnce(response).mockRejectedValueOnce(new Error('offline'))
+    .mockResolvedValueOnce({ ok: true, arrayBuffer: async () => other })
+  vi.stubGlobal('fetch', fetch)
+  const pool = bookAudioPool({ urls: { [a]: hash, [b]: otherHash } }, vi.fn())
+  const progress = vi.fn()
+  try {
+    await expect(pool.warm('book', [a, b], progress)).rejects.toThrow('quota')
+    expect(progress.mock.calls).toEqual([[a]])
+    expect(store.size).toBe(0)
+    quota = false
+    pool.retryMissing()
+    const entry = await pool.warm('book', [a, b], progress)
+    expect(entry?.srcs).toHaveLength(2)
+    expect(fetch.mock.calls.map(call => call[0])).toEqual([a, b, b])
+    expect(progress).toHaveBeenCalledTimes(3)
+  } finally { pool.clear(); vi.unstubAllEnvs() }
+})

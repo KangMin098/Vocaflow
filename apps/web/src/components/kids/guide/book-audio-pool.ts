@@ -69,9 +69,13 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
     return job
   }
 
-  async function warm(bookId: string, srcs: string[]) {
+  async function warm(bookId: string, srcs: string[], onVerified?: (src: string) => void) {
     const current = generation
-    const results = await Promise.all(srcs.map(load))
+    const results = await Promise.all(srcs.map(async src => {
+      const url = await load(src)
+      if (current === generation && url && bodies.has(src)) onVerified?.(src)
+      return url
+    }))
     if (current !== generation) return
     const good: VerifiedClip[] = [], bad: string[] = []
     srcs.forEach((src, i) => {
@@ -80,9 +84,18 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
       const bytes = bodies.get(src)
       if (results[i] && bytes) good.push({ src: key, bytes })
       else if (mismatched.has(src)) bad.push(key)
-      bodies.delete(src)
     })
-    if (typeof caches !== 'undefined' && (good.length || bad.length)) await keepBook(bookId, good, bad)
+    if (typeof caches === 'undefined' || !(good.length || bad.length)) return
+    const entry = await keepBook(bookId, good, bad)
+    if (current !== generation) return
+    // 재시도 때 이미 대조한 파일도 같은 책의 색인에 남겨 둔다.
+    if (results.every(Boolean)) bodies.clear()
+    return entry
+  }
+
+  function retryMissing() {
+    for (const src of mismatched) pending.delete(src)
+    mismatched.clear()
   }
 
   function clear() {
@@ -95,5 +108,5 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
     pending.clear()
     bodies.clear()
   }
-  return { load, warm, clear, hashed, source: (url: string) => original.get(url) ?? url }
+  return { load, warm, retryMissing, clear, hashed, source: (url: string) => original.get(url) ?? url }
 }
