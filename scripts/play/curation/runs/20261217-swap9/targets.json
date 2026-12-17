@@ -1,0 +1,321 @@
+{
+ "active": 500,
+ "hit": [
+  {
+   "id": "e3b4a832-01c2-4b12-8dab-6a68b86d31bc",
+   "book_id": "e0cdb440-3900-4741-9293-a0a7c20be2c0",
+   "status": "draft",
+   "revision": 1
+  },
+  {
+   "id": "ec5f6d7c-80ce-4614-8ba1-ad63afd33f3b",
+   "book_id": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "status": "draft",
+   "revision": 2
+  },
+  {
+   "id": "1014174d-7c0e-45ae-a518-4f47bfe2114d",
+   "book_id": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+   "status": "draft",
+   "revision": 2
+  },
+  {
+   "id": "81207261-1760-4201-9d82-dfdf7c1f8c92",
+   "book_id": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+   "status": "draft",
+   "revision": 2
+  }
+ ],
+ "targets": [
+  {
+   "id": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "word_count": 150,
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "bundles": [
+    {
+     "id": "ec5f6d7c-80ce-4614-8ba1-ad63afd33f3b",
+     "book_id": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+     "status": "draft",
+     "revision": 2
+    }
+   ],
+   "pages": [
+    "Under My Bed Written by Anupa Lal Illustrated by: Suvidha Mistry",
+    "I wake up at night feeling thirsty. I want to get some water. I start looking for my slippers under the bed.",
+    "Oh my God! There is a tiger under my bed.",
+    "Now what should I do?",
+    "Should I call Ma? What if the tiger roars?",
+    "Should I just go back to sleep? But I am not sleepy any more.",
+    "Then someone turns on the light. Ma is standing at the door.",
+    "\"What happened darling? Did you call me?\" asks Ma.",
+    "I point towards the tiger. Ma bends and pulls the tiger out from under the bed!",
+    "Hey, this is no tiger. This is my thick yellow and black sweater. Its buttons shine like a tiger's eyes.",
+    "I got scared for nothing! Ma gets me some water.",
+    "Now I will sleep. And dream about real tigers in a jungle!"
+   ]
+  },
+  {
+   "id": "3ea0de22-e341-442f-8ec5-b42f6b9ebdc2",
+   "title": "Knight Times",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "word_count": 35,
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "bundles": [],
+   "pages": [
+    "Good day, Thinama of Tsakane! Good day, Lilly of Ladybrand!",
+    "You can’t catch me!",
+    "Charge! Follow that dragon!",
+    "",
+    "",
+    "Hahahahahahaha.......",
+    "We’re going to get you! …you slimy songololo!",
+    "",
+    "Attack!",
+    "Supper time!",
+    "Please, just five more minutes!",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "id": "64cadb30-5c3c-48f1-9809-a28ce8a54c63",
+   "title": "Egg",
+   "source": "book_dash",
+   "status": "published",
+   "age_band": "kids",
+   "word_count": 25,
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "why"
+   },
+   "bundles": [],
+   "pages": [
+    "Egg",
+    "My egg?",
+    "Not my egg.",
+    "My egg?",
+    "Not my egg.",
+    "My egg?",
+    "Not my egg.",
+    "My egg?",
+    "Not my egg.",
+    "My egg.",
+    "Our egg."
+   ]
+  },
+  {
+   "id": "40006440-ab67-4448-b572-97d265f9a8a1",
+   "title": "Magic Flower",
+   "source": "storyweaver",
+   "status": "ready",
+   "age_band": "kids",
+   "word_count": 882,
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "bundles": [],
+   "pages": [
+    "There was a boy who lived in a village.His ancestors were rich. His name was Aman. He was a lazy boy who was not fond of studying and always spent his day sitting idle in his room doing nothing . Today was his first day in college for which there was a function organized by the college . At night when he came back he was so tired that he went to sleep earlier",
+    "",
+    "",
+    "",
+    "",
+    "stay in one's hand and always gave the good luck to everyone who had a bad luck and made them happy . ........THE END......"
+   ]
+  },
+  {
+   "id": "1cf94b85-9db1-4e5d-8a81-270657698e5b",
+   "title": "Feathered Friends",
+   "source": "book_dash",
+   "status": "ready",
+   "age_band": "kids",
+   "word_count": 116,
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "stem_loop": "compare_explain"
+   },
+   "bundles": [],
+   "pages": [
+    "In this book you’ll meet king penguins, chinstrap penguins, and one lonely macaroni ... as seen through the eyes of the oakum boys, which are what king penguin babies are before they grow up. All of these penguin species (and a few more) are found in Antarctica, the coldest, driest, windiest place on earth. It takes some very special qualities to survive in this harsh landscape. But if you are lucky enough to visit here, you will find that no matter how alike the penguins seem, each one is different – and all of them are special. We hope that by learning about these amazing animals, future generations will want to protect them as much as we do."
+   ]
+  },
+  {
+   "id": "3b459e9f-78f6-47ac-94fc-933ec2a8427f",
+   "title": "The Little Plant",
+   "source": "storyweaver",
+   "status": "ready",
+   "age_band": "kids",
+   "word_count": 91,
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": "compare_explain"
+   },
+   "bundles": [],
+   "pages": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Parts of a plant ​Look at a plant closely. Its roots are below the soil. Its leaves, flowers and fruits grow on the stem, above the soil. Here are the main parts of a plant — Seeds Flower Fruit Leaf Stem Roots",
+    "​All plants are home to many forms of life like worms, insects and spiders. Ants and Aphids are often seen together on plants. Earthworms live around the roots and keep the soil healthy. Leafcutter Bees use pieces of leaves to build their nests. Leafcutter Bee Ant Aphid Ant Larva Earthworm",
+    ""
+   ]
+  },
+  {
+   "id": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+   "title": "THE TRAITOR",
+   "source": "storyweaver",
+   "status": "ready",
+   "age_band": "kids",
+   "word_count": 1548,
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "bundles": [
+    {
+     "id": "1014174d-7c0e-45ae-a518-4f47bfe2114d",
+     "book_id": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+     "status": "draft",
+     "revision": 2
+    }
+   ],
+   "pages": [
+    "It was a sunny summer morning, a group of boys were playing cricket in an open field. The wind was blowing softly. The environment was tense, Conner, a boy of age twelve with green eyes, blond hair and a slim body, and his team needed six runs out of two balls. Even the birds had stopped chirping and the leaves stopped rustling, even they were enjoying the match. Conner",
+    "My life was going great. I had great parents, cool mates and of course cricket. But what fancied me the most was he. He was a ten years blonde, with blue eyes and a beautiful smile. He was Adrian Drake. He",
+    "I called \"Lilya.\" I pedaled Lilya as fast as I could. I reached his house in about 10 minutes. I saw a man in green uniform taking Adrian away, another one beating his father and another one pulling his",
+    "By then I had joined Army and was at captain's rank. My battalion had been chosen to fight on the northern front. I leading my battalion reached the northern front in about five days. The Trixa's army had already reached there. At once the war started, we weren't even to take our position properly. Our army was at great disadvantage. On the first day we were at a"
+   ]
+  },
+  {
+   "id": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+   "title": "The Last Hope",
+   "source": "storyweaver",
+   "status": "ready",
+   "age_band": "kids",
+   "word_count": 1272,
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "bundles": [
+    {
+     "id": "81207261-1760-4201-9d82-dfdf7c1f8c92",
+     "book_id": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+     "status": "draft",
+     "revision": 2
+    }
+   ],
+   "pages": [
+    "People have different dreams, however, sometimes the society will not allow to chase them. But, if the person is determined to achieve its dreams, then life will take it to its destiny...",
+    "In the kingdom of Karissa, lived a wise young man named Adrien. He was the son of an actor but wanted to become a knight. His parents forced him to practice acting and become a well-known actor. On his parents request, he was going to the acting school. His younger brother, Cameron wrote dramas, anthologies and fantasy stories and he was to become a movie writer. In the palace, lived a beautiful princess, Hannah. She was rich and had all the luxuries of life. She was happy with that but she never felt that she had freedom to go out and see the real world. She decided to leave her home for good.",
+    "Together, Adrien and Hannah spent a whole week with adventures and freedom. But, one fateful day, a huge tornado came and trapped Hannah and with that the tornado disappeared. This news went to the king and he thought it was Adrien's fault and ordered the guards to throw him in the dungeon. Adrien kept saying, that it wasn't his fault! It was a huge storm and he was trying to save her. But, no one listened to him.",
+    "Adrien escaped the guards and ran as fast as he can to his brother, Cameron. Once Cameron wrote a play, it went like this- \"The kingdom with princesses had to suffer from a sorcerer named Hornet. He created large and huge tornadoes and trapped the princesses. The reason was, his power came from people's fear, and princesses weren't brave enough to face him. His magic was stored in his beard and he used it to turn them into stone statues.\"",
+    "Adrien had to save Hannah. But, if Hornet is real, then that play wasn't written by Cameron. He had to admit that he stole the book from a sorcerer who looked like a cat. He had real-life stories in his own library. He even knew some sort of chanting spells. They went to the sorcerer and pleased him to show the way to Hornet. He lived on a magical island in his castle. But it wasn't easy to reach there. They had to pass several challenges, fight against evil monsters and who knows what else they had to do.",
+    "It was a leopard, a unique one! The leopard's name is Jig, who knew all the ways through the Magical World. Adrien asked, \"Can you tell me where to find The Magical shield?\" \"Yes, why not!\" replied Jig. \"I'm the keeper of the magical shield. If you're going to use it wisely, I shall give it to you. But, remember, you do something wrong with it, there'll be a price to pay.\" \"Thank you Jig.\" Adrien took the sword and decided to continue with their journey but before that, he asked one last thing. \"Where is Hornet's palace?\" Jig gave them a map leading to his castle. They thanked the leopard for his generosity and started there journey to Hornet's palace.",
+    "It was a leopard, a unique one! The leopard's name is Jig, who knew all the ways through the Magical World. Adrien asked, \"Can you tell me where to find The Magical shield?\" \" Yes, why not!\" replied Jig. I'm the keeper of the magical shield. If you're going to use it wisely, I shall give it to you. But, remember, you do something wrong with it, there'll be a price to pay.\" \"Thank you Jig.\" Adrien took the sword and decided to continue with their journey but before that, he asked one last thing. \"Where is Hornet's palace?\" Jig gave them a map leading to his castle. They thanked the leopard for his generosity and started there journey to Hornet's palace.",
+    "Finally, they reached the castle, and it was about time, that Hornet has created a magical potion to turn Hannah into a stone statue. But Adrien stopped him and started quarreling and fought for long. But, neither Adrien was able to cut his beard nor Hornet took Adrien's shield off. Also, Hannah was about to turn into a statue.",
+    "The Last hope, was to Adrien sacrifice himself, to save Hannah. Cameron didn't accepted it but, Adrien gave the shield to him. Adrien kept himself undefended, and when Hornet attacked him, Adrien used his sword to cut Hornet's beard and all his magic spells were reverted. Hornet was caught off guard! Unfortunately, Adrien died because he was not wearing the shield. The king arrived too, with the help of the sorcerer, but was directly teleported to exact same place where Adrien was lying dead! Hannah and Cameron burst into tears. The king said,\" He was an honorable man! A big funeral procession will be held for saving my daughter's life.\"",
+    "THE END"
+   ]
+  },
+  {
+   "id": "e0cdb440-3900-4741-9293-a0a7c20be2c0",
+   "title": "Humanity Changes With Time.",
+   "source": "storyweaver",
+   "status": "ready",
+   "age_band": "kids",
+   "word_count": 1604,
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "stem_loop": null
+   },
+   "bundles": [
+    {
+     "id": "e3b4a832-01c2-4b12-8dab-6a68b86d31bc",
+     "book_id": "e0cdb440-3900-4741-9293-a0a7c20be2c0",
+     "status": "draft",
+     "revision": 1
+    }
+   ],
+   "pages": [
+    "I think my readers are eager to know what problem the group was facing? Wait I would tell. The group came to the headman and said that their area had become impure because of evil power. The village headman asked them what he can do for that problem.",
+    "Ramesh replied that he doesn't have so much money for opening the school. Sitaram replied, \"No worries. I and others would pay. We will give you money (Gurudakshina) for teaching.\" Ramesh agreed to the proposal. So, Sitaram arranged money for building the school.",
+    "After the school was made, teaching of Ramesh ji started. More students were getting admitted in the school. The nature was the audience of their classes. Every day, the students brought different things for the teacher.",
+    "Then after few days, the scenery worsened. No rice, nothing. Mita came and said that she had found one lake where there are lots of shrubs. No one has gone till. So, they both went and plucked kalmai, helencha, and many other Bengal specialized shrubs among which some were not even fit for animals. They just boiled and ate.",
+    "Then after a long journey Ramesh arranged vey little rice. That same day Sriti's friend came to ask for food. She was looking very weak. Sriti told her to sit under a tree. When Sriti sent the food through her son, then one shocking incident happened. His son touched the woman and she fell. After that it was seen that the woman died. this was the first death of this village. Sriti never thought that a famine can take an innocent person in such a way.",
+    "History has witnessed many previous famines before. I hope that there is no more artificial famines before is caused. As corruption is increasing, the chances of artificial famine is increasing. The End"
+   ]
+  }
+ ]
+}

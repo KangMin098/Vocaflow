@@ -1,0 +1,233 @@
+[
+ {
+  "id": "3ea0de22-e341-442f-8ec5-b42f6b9ebdc2",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "thin_text_20261217_swap9"
+  },
+  "not_published": true
+ },
+ {
+  "id": "64cadb30-5c3c-48f1-9809-a28ce8a54c63",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "thin_text_20261217_swap9"
+  }
+ },
+ {
+  "id": "40006440-ab67-4448-b572-97d265f9a8a1",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "thin_text_20261217_swap9"
+  },
+  "not_published": true
+ },
+ {
+  "id": "1cf94b85-9db1-4e5d-8a81-270657698e5b",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "thin_text_20261217_swap9"
+  },
+  "not_published": true
+ },
+ {
+  "id": "3b459e9f-78f6-47ac-94fc-933ec2a8427f",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "thin_text_20261217_swap9"
+  },
+  "not_published": true
+ },
+ {
+  "id": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "content_quality_20261217_swap9"
+  },
+  "not_published": true
+ },
+ {
+  "id": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "content_quality_20261217_swap9"
+  },
+  "not_published": true
+ },
+ {
+  "id": "e0cdb440-3900-4741-9293-a0a7c20be2c0",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "content_quality_20261217_swap9"
+  },
+  "not_published": true
+ },
+ {
+  "id": "c7232226-1e71-44fd-96ea-c6f72e323683",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-swap9",
+    "stem_loop": null,
+    "basis": "pool_kid_judge_ai_agree_kids+word_count_v1+swap9"
+   }
+  }
+ },
+ {
+  "id": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-swap9",
+    "stem_loop": null,
+    "basis": "pool_kid_judge_ai_agree_kids+word_count_v1+swap9"
+   }
+  }
+ },
+ {
+  "id": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T18:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-swap9",
+    "stem_loop": null,
+    "basis": "pool_kid_judge_ai_agree_kids+word_count_v1+swap9"
+   }
+  }
+ },
+ {
+  "id": "0f7b5b0c-cf1c-42fc-b1bd-dd326b2eba59",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T18:00:00.000Z",
+    "stem": false,
+    "type": "info",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-swap9",
+    "stem_loop": null,
+    "basis": "pool_kid_judge_ai_agree_kids+word_count_v1+swap9"
+   }
+  }
+ },
+ {
+  "id": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-swap9",
+    "stem_loop": null,
+    "basis": "candidates:20261217-s4info+swap9"
+   }
+  }
+ },
+ {
+  "id": "2ec1e781-a6be-458a-9615-25f330039358",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-swap9",
+    "stem_loop": null,
+    "basis": "pool_kid_judge_ai_agree_kids+word_count_v1+swap9"
+   }
+  }
+ },
+ {
+  "id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-swap9",
+    "stem_loop": null,
+    "basis": "pool_kid_judge_ai_agree_kids+word_count_v1+swap9"
+   }
+  }
+ },
+ {
+  "id": "df514a71-9a30-4d25-be06-91000b96c385",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-17T18:00:00.000Z",
+    "stem": true,
+    "type": "info",
+    "shelf": "생활",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-swap9",
+    "stem_loop": "investigate",
+    "basis": "candidates:20261217-s4info+swap9"
+   }
+  }
+ }
+]

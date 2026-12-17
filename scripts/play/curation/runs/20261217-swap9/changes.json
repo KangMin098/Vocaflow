@@ -1,0 +1,178 @@
+{
+ "changes": [
+  {
+   "op": "keep",
+   "id": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "why": "본문 직접 읽음: 밤에 침대 밑 호랑이로 착각한 것이 노란·검은 스웨터였다는 가벼운 이야기, 엄마가 물을 줌 — 초등 적합, 이미 꾸러미 있음"
+  },
+  {
+   "op": "exclude",
+   "id": "3ea0de22-e341-442f-8ec5-b42f6b9ebdc2",
+   "title": "Knight Times",
+   "status": "ready",
+   "stage": 1,
+   "type": "story",
+   "stem": false,
+   "reason": "thin_text_20261217_swap9",
+   "why": "글 있는 쪽 8/14 · 35낱말 — 꾸러미 재료 부족"
+  },
+  {
+   "op": "exclude",
+   "id": "64cadb30-5c3c-48f1-9809-a28ce8a54c63",
+   "title": "Egg",
+   "status": "published",
+   "stage": 1,
+   "type": "story",
+   "stem": true,
+   "reason": "thin_text_20261217_swap9",
+   "why": "25낱말 — 꾸러미 재료 부족(발행 상태는 그대로)"
+  },
+  {
+   "op": "exclude",
+   "id": "40006440-ab67-4448-b572-97d265f9a8a1",
+   "title": "Magic Flower",
+   "status": "ready",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "reason": "thin_text_20261217_swap9",
+   "why": "글 있는 쪽 2/6 — 꾸러미 재료 부족"
+  },
+  {
+   "op": "exclude",
+   "id": "1cf94b85-9db1-4e5d-8a81-270657698e5b",
+   "title": "Feathered Friends",
+   "status": "ready",
+   "stage": 1,
+   "type": "info",
+   "stem": true,
+   "reason": "thin_text_20261217_swap9",
+   "why": "1쪽 — 꾸러미 재료 부족"
+  },
+  {
+   "op": "exclude",
+   "id": "3b459e9f-78f6-47ac-94fc-933ec2a8427f",
+   "title": "The Little Plant",
+   "status": "ready",
+   "stage": 2,
+   "type": "info",
+   "stem": true,
+   "reason": "thin_text_20261217_swap9",
+   "why": "글 있는 쪽 2/9 — 꾸러미 재료 부족"
+  },
+  {
+   "op": "exclude",
+   "id": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+   "title": "THE TRAITOR",
+   "status": "ready",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "reason": "content_quality_20261217_swap9",
+   "why": "군대·전쟁·아버지 구타 장면, 본문이 쪽마다 잘린 조각 — 초등에 무겁고 읽기 흐름 깨짐"
+  },
+  {
+   "op": "exclude",
+   "id": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+   "title": "The Last Hope",
+   "status": "ready",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "reason": "content_quality_20261217_swap9",
+   "why": "주인공 사망·장례 결말, 같은 쪽 본문 중복·문법 오류 — 초등에 무겁고 품질 낮음"
+  },
+  {
+   "op": "exclude",
+   "id": "e0cdb440-3900-4741-9293-a0a7c20be2c0",
+   "title": "Humanity Changes With Time.",
+   "status": "ready",
+   "stage": 4,
+   "type": "info",
+   "stem": false,
+   "reason": "content_quality_20261217_swap9",
+   "why": "기근·아사(첫 죽음)·부패 서술, 앞뒤 잘린 조각 — 초등에 무겁고 정보책 형식 아님"
+  },
+  {
+   "op": "add",
+   "id": "c7232226-1e71-44fd-96ea-c6f72e323683",
+   "title": "The Bee and the Elephant",
+   "source": "lets_read",
+   "word_count": 77,
+   "stage": 1,
+   "type": "story",
+   "stem": false
+  },
+  {
+   "op": "add",
+   "id": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+   "title": "I Like to Read",
+   "source": "lets_read",
+   "word_count": 45,
+   "stage": 1,
+   "type": "story",
+   "stem": false
+  },
+  {
+   "op": "add",
+   "id": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+   "title": "I love forests",
+   "source": "african_storybook",
+   "word_count": 60,
+   "stage": 1,
+   "type": "info",
+   "stem": false
+  },
+  {
+   "op": "add",
+   "id": "0f7b5b0c-cf1c-42fc-b1bd-dd326b2eba59",
+   "title": "Day and Night",
+   "source": "lets_read",
+   "word_count": 148,
+   "stage": 2,
+   "type": "info",
+   "stem": false
+  },
+  {
+   "op": "add",
+   "id": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+   "title": "Mr Mkhize\\'s quarters",
+   "source": "african_storybook",
+   "word_count": 679,
+   "stage": 4,
+   "type": "story",
+   "stem": false
+  },
+  {
+   "op": "add",
+   "id": "2ec1e781-a6be-458a-9615-25f330039358",
+   "title": "The Girl Who Could Not Stop Laughing",
+   "source": "gdl",
+   "word_count": 781,
+   "stage": 4,
+   "type": "story",
+   "stem": false
+  },
+  {
+   "op": "add",
+   "id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+   "title": "Dum Dum-a-Dum Biryani!",
+   "source": "lets_read",
+   "word_count": 1616,
+   "stage": 4,
+   "type": "story",
+   "stem": false
+  },
+  {
+   "op": "add",
+   "id": "df514a71-9a30-4d25-be06-91000b96c385",
+   "title": "Abike\\'s day",
+   "source": "african_storybook",
+   "word_count": 582,
+   "stage": 4,
+   "type": "info",
+   "stem": true
+  }
+ ]
+}
