@@ -323,7 +323,9 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
     ;(window as unknown as { __audio: string[] }).__audio = log
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
-      log.push('play'); this.addEventListener('ended', () => log.push(`ended:${this.duration.toFixed(2)}`), { once: true })
+      // 앱의 onended가 다음 play를 호출하기 전에 종료 이벤트를 관측한다.
+      log.push(this.src.startsWith('blob:') ? 'local' : 'play')
+      this.addEventListener('ended', () => log.push(`ended:${this.duration.toFixed(2)}`), { once: true, capture: true })
       return play.call(this).catch(error => { log.push(`fail:${(error as Error).name}`); throw error })
     }
   })
@@ -354,6 +356,40 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   // 「cats」는 둘째 문장 No cats here! 의 낱말(첫 문장은 「cats?」) — 그 문장 clear(1.49초)가 재생돼 끝난다. story(1.15초)가 아니다
   await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).slice(before).filter(x => x.startsWith('ended')), { timeout: 20_000 }).toEqual([expect.stringMatching(/^ended:1\.49$/)])
   expect(fetched.slice(storyFetches).filter(f => f.includes('story/')), '짚기는 story 를 받지 않는다').toEqual([])
+  // 실제 마이크 대신 기기 안에서 만든 시험음을 MediaRecorder로 녹음한다.
+  await page.evaluate(() => {
+    const context = new AudioContext()
+    const tone = context.createOscillator()
+    const volume = context.createGain()
+    volume.gain.value = 0.015
+    const stream = context.createMediaStreamDestination()
+    tone.connect(volume).connect(stream)
+    tone.start()
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia: async () => {
+      await context.resume()
+      return stream.stream
+    } } })
+  })
+  await flow.getByRole('radio', { name: '따라 읽기' }).click()
+  await flow.getByRole('button', { name: '문장 2', exact: true }).click()
+  await flow.getByRole('button', { name: '내 목소리 녹음' }).click()
+  const finish = flow.getByRole('button', { name: '녹음 끝내기' })
+  await expect(finish).toBeVisible()
+  await page.waitForTimeout(800)
+  await finish.click()
+  const compare = flow.getByRole('group', { name: '목소리 비교' })
+  await expect(compare).toBeVisible()
+  await expect(compare).toBeInViewport({ ratio: 1 })
+  await expect(flow.getByRole('button', { name: '내 목소리 녹음' })).toBeInViewport({ ratio: 1 })
+  expect(await smallTargets(page)).toEqual([])
+  expect(await visibleHangul(page)).toEqual([])
+  await page.screenshot({ path: path.join(shotDir, 'echo-compare.png') })
+  const count = (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).length
+  await compare.getByRole('button', { name: '책 소리 다음에 내 목소리 이어 듣기' }).click()
+  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).slice(count), { timeout: 20_000 })
+    .toEqual(['play', expect.stringMatching(/^ended:1\.49$/), 'local', expect.stringMatching(/^ended:/)])
+  await flow.getByRole('button', { name: '문장 1', exact: true }).click()
+  await expect(compare).toHaveCount(0)
   const audio = await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)
   expect(audio.filter(x => x.startsWith('fail') && x !== 'fail:AbortError'), '재생 실패 없음(새 소리가 앞 소리를 멈춘 AbortError 제외)').toEqual([])
   expect(fetched.filter(f => !/^20[06] /.test(f)), '클립 응답 200·206(소리 요소의 부분 요청)').toEqual([])

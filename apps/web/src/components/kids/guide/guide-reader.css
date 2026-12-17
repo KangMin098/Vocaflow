@@ -58,6 +58,17 @@
 .guide-reader-sentence[data-selected] .guide-reader-word{box-shadow:inset 0 -5px #148d9e}
 .guide-reader-sentence[data-lit] .guide-reader-word{background:#ffe590}
 .guide-reader-tool[data-recording]{background:#ff7297}
+.reader-deck{display:contents}
+.guide-reader[data-mode=echo] .reader-deck{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.guide-reader[data-mode=echo] .guide-reader-page .guide-reader-picture{max-height:clamp(140px,32dvh,360px)}
+.guide-reader[data-mode=echo] .guide-reader-tools{gap:8px;padding:8px 8px 12px}
+.guide-reader[data-mode=echo] .guide-reader-tool{min-width:64px;min-height:64px}
+.reader-compare{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;justify-self:center;padding:8px 8px 12px;border-radius:24px;background:#302d52}
+.reader-compare button{display:grid;place-items:center;min-width:64px;min-height:64px;border:0;border-radius:18px;background:#fff;color:#302d52;cursor:pointer;box-shadow:0 4px #aaa7cd}
+.reader-compare button:last-child{background:#504b73;color:#fff;box-shadow:0 4px #1b1837}
+.reader-compare button[aria-pressed=true]{background:#ffce43;box-shadow:0 4px #d58a18}
+.reader-compare button[aria-pressed=true] svg{stroke-width:3}
+.reader-compare button:focus-visible{outline:3px solid #62f6ff;outline-offset:3px}
 .guide-reader{width:min(100%,1100px);box-sizing:border-box;min-width:0;grid-template-columns:minmax(0,1fr)}
 .reader-header,.reader-focus-nav,.reader-options,.reader-options>div{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .reader-header{position:relative}

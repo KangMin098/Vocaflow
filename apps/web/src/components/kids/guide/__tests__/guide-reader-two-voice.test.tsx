@@ -5,9 +5,10 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { GuideBookReader } from '../GuideBookReader'
+import { useVoiceRecorder } from '../../useVoiceRecorder'
 import type { GuideBook } from '../guide-types'
 
-vi.mock('../../useVoiceRecorder', () => ({ useVoiceRecorder: () => ({ status: 'idle', recording: null, start: vi.fn(), stopRecording: vi.fn(), cancel: vi.fn() }) }))
+vi.mock('../../useVoiceRecorder', () => ({ useVoiceRecorder: vi.fn() }))
 vi.mock('../../activities/SpeakCheck', () => ({ SpeakCheck: () => null }))
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -21,11 +22,45 @@ const book = (over: Partial<GuideBook> = {}, voice = [
   ...over,
 })
 let host: HTMLDivElement, root: Root
-beforeEach(() => { vi.useFakeTimers(); host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
+beforeEach(() => {
+  vi.mocked(useVoiceRecorder).mockReturnValue({ status: 'idle', unavailableReason: null, recording: null, start: vi.fn(), stopRecording: vi.fn(), cancel: vi.fn() })
+  vi.useFakeTimers(); host = document.createElement('div'); document.body.append(host); root = createRoot(host)
+})
 afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() })
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('stops comparison on interruption and never slows the child recording', async () => {
+    const play = vi.fn()
+    const cancel = vi.fn()
+    const controls = { childId: 'compare-test', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }
+    const b = book()
+    const render = () => root.render(<GuideBookReader book={b} island={1} controls={controls} play={play} stop={vi.fn()} onFinish={vi.fn()} />)
+    await act(async () => render())
+    await act(async () => btn('따라 읽기').click())
+    vi.mocked(useVoiceRecorder).mockReturnValue({ status: 'ready', unavailableReason: null, recording: 'blob:take', start: vi.fn(), stopRecording: vi.fn(), cancel })
+    await act(async () => render())
+    await act(async () => btn('느리게').click())
+    await act(async () => btn('책 소리 다음').click())
+    const [model, first] = play.mock.calls.at(-1)!
+    expect(model).toBe('https://x/c1')
+    expect(first.rate).toBeLessThan(1)
+    await act(async () => btn('재생 멈추기').click())
+    await act(async () => first.onEnd(true))
+    expect(play.mock.calls.at(-1)?.[0]).toBe(model)
+    await act(async () => btn('책 소리 다음').click())
+    await act(async () => play.mock.calls.at(-1)![1].onEnd(false))
+    expect(play.mock.calls.at(-1)?.[0]).toBe(model)
+    await act(async () => btn('책 소리 다음').click())
+    await act(async () => play.mock.calls.at(-1)![1].onEnd(true))
+    expect(play.mock.calls.at(-1)?.[0]).toBe('blob:take')
+    expect(play.mock.calls.at(-1)?.[1].rate).toBe(1)
+    await act(async () => btn('느리게').click())
+    expect(controls.setSpeed).not.toHaveBeenCalled()
+    await act(async () => btn('내 녹음 지우기').click())
+    expect(cancel).toHaveBeenCalledOnce()
+    localStorage.removeItem('everyen-play-reader:v1:compare-test')
+  })
   it('never joins a partial page when a sentence has neither voice', async () => {
     const play = vi.fn()
     const b = book()
