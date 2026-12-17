@@ -2,7 +2,7 @@
 // Local, reversible inspection only. Never deletes paragraphs or grants source eligibility.
 import { createHash } from 'node:crypto'
 
-import { DEFECT_RULES } from '@vocaflow/library-pipeline'
+import { DEFECT_RULES, evaluateSource, sourceEligibilityInput } from '@vocaflow/library-pipeline'
 
 const hash = (s: string) => createHash('sha256').update(s).digest('hex')
 export const LOCAL_PREFLIGHT_VERSION = 'local-source-preflight/1'
@@ -53,4 +53,30 @@ export function searchLocalSources(rows: { id: string; revision: string; content
     .map((r) => ({ id: r.id, revision: r.revision, sha256: hash(r.content), eligibility: 'not_evaluated' as const, score: terms.filter((t) => r.content.toLowerCase().includes(t)).length }))
     .filter((r) => terms.length === 0 || r.score > 0)
     .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+}
+
+/** Read-only candidate screening, never a rights grant, content judgment or publication decision. */
+export function replaySourceCandidate(row: Record<string, unknown>, content: string) {
+  const before = evaluateSource(sourceEligibilityInput(row, row.has_items === true))
+  const inspected = inspectLocalSource(content)
+  const coordinate_errors = inspected.paragraphs.filter((p) => p.raw_start < 0 || p.raw_end > content.length || p.raw_start > p.raw_end ||
+    content.slice(p.raw_start, p.raw_end).replace(/\r\n?/g, '\n') !== p.text).length
+  // Reconstruct from *all* mapped UTF-16 units, including whitespace. Count lost/replaced units, not just length.
+  let lost_units = 0
+  for (let i = 0; i < inspected.text.length; i++) {
+    const original = content.slice(inspected.offsets[i], inspected.offsets[i + 1]).replace(/\r\n?/g, '\n')
+    if (original !== inspected.text[i]) lost_units++
+  }
+  const quality_holds: string[] = inspected.defects.map((d) => d.id)
+  if (inspected.duplicate_groups.length) quality_holds.push('duplicate_paragraphs')
+  if (coordinate_errors || lost_units) quality_holds.push('coordinate_or_text_loss')
+  return { before, inspected, coordinate_errors, lost_units, quality_holds,
+    candidate: before.status === 'eligible' && quality_holds.length === 0,
+    assessment: 'rule_screening_only_not_content_or_rights_approval' as const }
+}
+
+export function searchScreenedSources(rows: { metadata: Record<string, unknown>; content: string; revision: string; allowed: boolean; rights_expires_at: string | null }[], query: string, now: string) {
+  const screened = rows.map((r) => ({ ...r, report: replaySourceCandidate(r.metadata, r.content) }))
+  return searchLocalSources(screened.filter((r) => r.report.candidate).map((r) => ({ id: String(r.metadata.id), revision: r.revision, content: r.report.inspected.text, allowed: r.allowed, rights_expires_at: r.rights_expires_at })), query, now)
+    .map((r) => ({ ...r, eligibility: 'screened_candidate_not_admitted' as const }))
 }

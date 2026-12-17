@@ -1,5 +1,7 @@
 # Routes Map
 
+교재 신규 로컬 제작(2026-12-17): `POST /api/admin/csat/local-production`은 개발 환경에서만 활성 admin/curator의 실제 UID·같은 Origin·JSON 600KB 이하로 처리한다. `packet`→`import`→`resume`→별도 인증 계정의 `review`→`preview`/`feedback`을 지원한다. `retry`는 결속된 검수의 실패/보류 문항만 교체하고 성공 문항 해시를 보존한다. 패킷·import·검수는 `/work/everyen-factory`의 불변 비공개 파일이며 DB에 쓰지 않는다. `/admin/csat/new/fast`에서 원문 주문·참조 복원·검수·연습을 진행한다. 정답을 담은 resume·teacher HTML은 관리자 전용이다. 계정 분리와 데이터 해시는 서버가 검사하지만 AI 모델 신원은 별도 증거로 확인해야 한다. 과거 참조는 과거 판본이며 새 판본은 신규 검수가 필요하다. 운영 환경·권리 승인·발행·앱 공급·숙달 반영은 지원하지 않는다.
+
 교재 로컬 샘플(2026-12-17): `POST /api/admin/csat/local-sample`은 활성 admin/curator·같은 Origin·JSON 600KB 이하에서 `preview`(교재 한 권의 유형/근거 검사·학생용/교사용 HTML·정답 없는 연습 데이터)와 `feedback`(정확한 교재 SHA-256·활동 ID·응답에 대한 해당 문항 해설)을 제공한다. 관리자 전용 로컬 비교 연습이며 DB 쓰기·권리/검수 승인·앱 공급·숙달 반영은 없다. `/admin/csat/new/fast`에서 열고 내려받는다. 기존 FAST API의 `local_preview`는 명시적인 합성 원저작 묶음의 화면 미리보기만 허용하며(`local_export`는 거절) 일반 원천 조회 경로를 대체하지 않는다.
 Play 화면 갤러리(2026-12-13): `/admin/play/gallery`는 실제 Play 컴포넌트(동료 11명 1~5단계·진화 연출·핍 포즈·성장 나무·집·정원·시장·박물관·탐험·계절 이벤트·상점/보상/돌봄·아이템 전체·모션(@keyframes) 목록·글자 섬 낱말 그림)를 성장 예시 5단계(`lib/play-content/gallery-presets.ts`, 고정 값)로 그려 패드 세로/가로 틀에서 검토한다. 활성 admin/curator 전용이며 API·DB·학습 기록 쓰기가 없다. 기기 저장은 `gallery-preview-<예시>` 이름으로만 쓰고 화면의 「기기 저장 비우기」로 지운다.
 

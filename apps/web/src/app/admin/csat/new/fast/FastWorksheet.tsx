@@ -9,6 +9,7 @@ import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import type { FastView } from '@/lib/csat/map/v62/factory-bridge/fast-worksheet'
 
 import { LocalSamplePreview } from './LocalSamplePreview'
+import { LocalProductionPanel } from './LocalProductionPanel'
 
 type Bundle = Record<string, unknown> & { edit: Edit | null; review: unknown }
 interface Edit {
@@ -127,6 +128,7 @@ export function FastWorksheet() {
       </header>
 
       <LocalSamplePreview />
+      <LocalProductionPanel />
 
       <section className={`${box} flex flex-wrap items-center gap-2`} aria-label="묶음">
         <label className="flex min-h-[44px] items-center gap-2 font-body text-[13px]"><input type="checkbox" checked={localOnly} disabled={!ready || busy || !!bundle} onChange={(e) => setLocalOnly(e.target.checked)} />합성 원저작 로컬 묶음(DB 원천 판정 없음)</label>

@@ -25,7 +25,7 @@ export function parseLocalSample(value: unknown): LocalSampleVolume {
     !['id', 'series', 'origin', 'goal'].every((k) => text(value[k])) || !Number.isInteger(value.step) ||
     !['role', 'task'].every((k) => value[k] === undefined || text(value[k])) ||
     !['review_words', 'new_words'].every((k) => value[k] === undefined || texts(value[k])) ||
-    !Array.isArray(value.activities) || value.activities.length < 1 || value.activities.length > 30) throw new Error('sample_shape')
+    !Array.isArray(value.activities) || value.activities.length < 1 || value.activities.length > 120) throw new Error('sample_shape')
   for (const a of value.activities) {
     if (!obj(a) || !shape(a, ['id', 'type', 'title', 'passage', 'passage_ref', 'stem', 'choices', 'answer', 'evidence_quotes', 'explanation'], ['id', 'type', 'title', 'stem', 'choices', 'answer', 'evidence_quotes', 'explanation']) ||
       !['id', 'type', 'title', 'stem', 'answer'].every((k) => text(a[k])) || !['passage', 'passage_ref'].every((k) => a[k] === undefined || text(a[k])) ||
@@ -88,12 +88,25 @@ export function validateLocalSample(volume: LocalSampleVolume): string[] {
 }
 
 const esc = escapeHtml
+export function sampleIntroduction(volume: Pick<LocalSampleVolume, 'series' | 'step' | 'activities' | 'new_words'>) {
+  const series = SERIES_CATALOG.find((s) => s.id === volume.series)
+  const regular = volume.series === 'vocab' && volume.step === 3 && volume.activities.length === 60
+  const wordCount = new Set(volume.new_words ?? []).size
+  return { title: regular ? 'everyEn Vocab Basic · 문맥 어휘 연습' : `${series?.brand ?? 'everyEn'} · 비공개 시제품`,
+    purpose: regular ? `등록한 학습 낱말 ${wordCount}개를 문맥에서 구별하고 조건에 맞게 인출하는 안내 연습입니다.` : '문장의 뜻과 근거를 비교하며 연습합니다.',
+    format: regular ? `${volume.activities.length / 6}단원 × 6활동의 정규 기본 편집 형식. 중등 전체 어휘 교육과정은 포함하지 않는 주제 한정 시범 권입니다.` : '정규 권 분량 미달 샘플',
+    use: '문장을 읽고 근거를 선택한 뒤 답을 제출하세요. 해설의 관찰과 내 근거를 비교하고, 다음 문맥에서 다시 판단하세요. 혼자 막히면 교사용 해설과 함께 진행하세요.',
+    value: '문맥과 근거를 직접 비교하는 안내 연습입니다. 학습 효과와 시중 대비 우위는 미검증입니다.',
+    progression: (series?.rungs ?? []).map((r) => `${r.step}단계 · ${r.vLevels.map((v) => `V${v}`).join('/')}${r.step === volume.step ? ' (현재)' : ' (카탈로그 단계·이 시범 권에 미포함)'}`),
+    limit: '비공개 인쇄·관리자 연습용입니다. 음원·독립 성취평가·학습자 공급·숙달 기록을 제공하지 않습니다. 다음 권 이동 기준과 실제 사용 시간은 미측정입니다.' }
+}
 export function renderLocalSample(volume: LocalSampleVolume, audience: 'student' | 'teacher') {
   const errors = validateLocalSample(volume)
   if (errors.length) throw new Error(errors.join(','))
   const series = SERIES_CATALOG.find((s) => s.id === volume.series)!
   const rung = series.rungs.find((r) => r.step === volume.step)!
   const teacher = audience === 'teacher'
+  const intro = sampleIntroduction(volume)
   const activities = volume.activities.map((a, i) => {
     const id = teacher ? a.id : `activity-${i + 1}`
     const passage = teacher ? samplePassage(volume, a) : studentSamplePassage(volume, a)
@@ -104,5 +117,5 @@ export function renderLocalSample(volume: LocalSampleVolume, audience: 'student'
     const solution = teacher ? `<h3>정답 ${esc(a.answer)}</h3>${a.evidence_quotes.map((q) => `<blockquote>${esc(q)}</blockquote>`).join('')}<p>관찰: ${esc(a.explanation.observation)}</p><p>해석: ${esc(a.explanation.interpretation)}</p>` : ''
     return `<section data-activity="${esc(id)}"><h2>${i + 1}. ${esc(a.title)}</h2>${reading}${choices}${solution}</section>`
   }).join('\n')
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(teacher ? volume.id : "학생용")} ${audience}</title><style>body{max-width:48rem;margin:2rem auto;padding:1rem;font:17px/1.7 Georgia,serif;word-break:keep-all;color:#222;background:#fff}.source{white-space:pre-line}section{margin:2rem 0;border-top:1px solid #999;padding-top:1rem}label{display:flex;align-items:center;gap:.7rem;min-height:44px;padding:.3rem}input{flex-shrink:0}input:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.sentence:has(input:checked){background:#fff1b8}.choice:has(input:checked){outline:2px solid #444}.written{min-height:44px;font:inherit;max-width:100%}fieldset{border:1px solid #aaa;min-width:0}blockquote{border-left:3px solid #777;margin:1rem;padding-left:1rem}@media print{body{max-width:none;margin:0;padding:0}section{break-inside:avoid;page-break-inside:avoid}h1,h2,h3{break-after:avoid}label{min-height:0}input{appearance:none;border:1px solid #666;width:1em;height:1em}.written{width:12rem;height:2rem}@page{size:A4;margin:18mm}}</style></head><body><p>로컬 비공개 시제품 · 직접 작성한 합성 원문 · ${teacher ? '교사용 정답·근거' : '학생용 선택·근거 추적'} · 발행/공급/숙달 기록 없음</p><h1>${esc(series.brand)} · ${esc(teacher ? volume.id : "학생용")}</h1><p>권 순번 ${volume.step} · 수준 ${esc(rung.vLevels.map((v) => `V${v}`).join('/'))} · 정규 권 분량 미달 샘플</p><p>${esc(teacher ? volume.goal : "문장의 뜻과 근거를 비교하며 연습하세요.")}</p><p>선지와 근거를 각각 선택한 뒤 교사용 자료와 비교하세요. 자동 채점·학습자 공급은 지원하지 않습니다.</p>${activities}</body></html>\n`
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(teacher ? volume.id : "학생용")} ${audience}</title><style>body{max-width:48rem;margin:2rem auto;padding:1rem;font:17px/1.7 Georgia,serif;word-break:keep-all;color:#222;background:#fff}.source{white-space:pre-line}section{margin:2rem 0;border-top:1px solid #999;padding-top:1rem}label{display:flex;align-items:center;gap:.7rem;min-height:44px;padding:.3rem}input{flex-shrink:0}input:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.sentence:has(input:checked){background:#fff1b8}.choice:has(input:checked){outline:2px solid #444}.written{min-height:44px;font:inherit;max-width:100%}fieldset{border:1px solid #aaa;min-width:0}blockquote{border-left:3px solid #777;margin:1rem;padding-left:1rem}@media print{body{max-width:none;margin:0;padding:0}section{break-inside:avoid;page-break-inside:avoid}h1,h2,h3{break-after:avoid}label{min-height:0}input{appearance:none;border:1px solid #666;width:1em;height:1em}.written{width:12rem;height:2rem}@page{size:A4;margin:18mm}}</style></head><body><p>로컬 비공개 시제품 · 직접 작성한 합성 원문 · ${teacher ? '교사용 정답·근거' : '학생용 선택·근거 추적'} · 발행/공급/숙달 기록 없음</p><h1>${esc(intro.title)}</h1><p>${esc(intro.purpose)}</p><p>${esc(intro.format)}</p><details><summary>교재 · 시리즈 안내</summary><p>${esc(intro.use)}</p><p>${esc(intro.value)}</p><ol>${intro.progression.map((r) => `<li>${esc(r)}</li>`).join('')}</ol><p>${esc(intro.limit)}</p></details><p>권 순번 ${volume.step} · 수준 ${esc(rung.vLevels.map((v) => `V${v}`).join('/'))}</p><p>${esc(teacher ? volume.goal : "문장의 뜻과 근거를 비교하며 연습하세요.")}</p><p>선지와 근거를 각각 선택한 뒤 교사용 자료와 비교하세요. 자동 채점·학습자 공급은 지원하지 않습니다.</p>${activities}</body></html>\n`
 }

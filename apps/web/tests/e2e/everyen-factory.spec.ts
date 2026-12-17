@@ -1,7 +1,7 @@
 // apps/web/tests/e2e/everyen-factory.spec.ts
 // Authenticated, read-only factory acceptance. Credentials stay in existing private configuration.
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { expect, test, type Page } from '@playwright/test'
@@ -9,6 +9,125 @@ import { parse } from 'dotenv'
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' })
 test.setTimeout(240000)
+
+const nextRoot = process.env.EVERYEN_NEXT_ROOT
+test('genuine Claude failed items alone are repaired by the authenticated producer', async ({ browser }) => {
+  test.skip(!nextRoot || process.env.EVERYEN_PREPARE_REPAIR !== '1', 'Explicit genuine failed-review repair phase required')
+  const producer = await browser.newContext(); const reviewer = await browser.newContext()
+  const p = await producer.newPage(); const r = await reviewer.newPage()
+  try {
+    await login(p, 'PRODUCER'); await login(r, 'REVIEWER')
+    const requests = JSON.parse(readFileSync(resolve(nextRoot!, 'authenticated-new-requests-r5.json'), 'utf8'))
+    const reviews = JSON.parse(readFileSync(resolve(nextRoot!, 'authenticated-claude-reviews-r5.json'), 'utf8'))
+    const index = requests.findIndex((a: { volume: { series: string } }) => a.volume.series === 'vocab')
+    const prior = requests[index]; const review = reviews[index]
+    expect(review.conclusion).toBe('fail')
+    const volume = JSON.parse(readFileSync(resolve(nextRoot!, 'vocab-pilot-r6/volume.json'), 'utf8'))
+    const failed = review.items.filter((a: { verdict: string }) => a.verdict !== 'pass').map((a: { id: string }) => a.id)
+    expect(failed).toHaveLength(2)
+    const post = async (actor: typeof producer, body: unknown, status = 200) => { const response = await actor.request.post('/api/admin/csat/local-production', { headers: { Origin: new URL(p.url()).origin }, data: body }); expect(response.status(), await response.text()).toBe(status); return response.json() }
+    const reference = { packet_id: prior.ref.packet_id, import_id: prior.ref.import_id }
+    const rejected = await post(reviewer, { action: 'review', ...reference, review })
+    await post(producer, { action: 'preview', ...reference, review_id: rejected.review_id }, 409)
+    const retry = await post(producer, { action: 'retry', ...reference, review_id: rejected.review_id, volume_digest: prior.target.volume_digest, failed_ids: failed, replacements: volume.activities.filter((a: { id: string }) => failed.includes(a.id)) })
+    expect(retry.retained_items).toEqual(prior.target.items.filter((a: { id: string }) => !failed.includes(a.id)))
+    expect(retry.retained_items).toHaveLength(58)
+    await post(producer, { action: 'preview', packet_id: prior.ref.packet_id, import_id: retry.import_id, review_id: rejected.review_id }, 409)
+    const resumed = await post(producer, { action: 'resume', packet_id: prior.ref.packet_id, import_id: retry.import_id })
+    expect(resumed.volume).toEqual(volume)
+    requests[index] = { ref: { ...prior.ref, import_id: retry.import_id }, target: resumed.target, volume: resumed.volume }
+    writeFileSync(resolve(nextRoot!, 'authenticated-new-requests-r6.json'), JSON.stringify(requests, null, 2), { flag: 'wx' })
+  } finally { await producer.close(); await reviewer.close() }
+})
+test('new A B D inputs prepare immutable packets using a real producer account', async ({ browser }) => {
+  test.skip(!nextRoot || process.env.EVERYEN_PREPARE_NEW !== '1', 'Explicit new-input preparation phase required')
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  try {
+    await login(page, 'PRODUCER')
+    const cases = JSON.parse(readFileSync(resolve('../../scripts/textbook/everyen-next-cases.json'), 'utf8')).volumes
+    cases.splice(1, 0, JSON.parse(readFileSync(resolve(nextRoot!, 'vocab-pilot-r6/volume.json'), 'utf8')))
+    const requests = []
+    for (const volume of cases) {
+      const post = async (body: unknown) => { const r = await context.request.post('/api/admin/csat/local-production', { headers: { Origin: new URL(page.url()).origin }, data: body }); expect(r.status(), await r.text()).toBe(200); return r.json() }
+      const sources = volume.activities.map((a: { passage?: string; passage_ref?: string }, i: number) => ({ id: `source-${i}`, title: 'Codex original private source', content: a.passage ?? volume.activities.find((s: { id: string }) => s.id === a.passage_ref).passage }))
+      const packet = await post({ action: 'packet', order: { series: volume.series, step: volume.step, quantity: volume.activities.length, goal: volume.goal }, sources })
+      const imported = await post({ action: 'import', packet_id: packet.packet_id, packet_digest: packet.packet_digest, volume })
+      const ref = { packet_id: packet.packet_id, packet_digest: packet.packet_digest, import_id: imported.import_id }
+      const resumed = await post({ action: 'resume', packet_id: ref.packet_id, import_id: ref.import_id })
+      const self = await context.request.post('/api/admin/csat/local-production', { headers: { Origin: new URL(page.url()).origin }, data: { action: 'review', packet_id: ref.packet_id, import_id: ref.import_id, review: {} } })
+      expect(self.status()).toBe(403)
+      requests.push({ ref, target: resumed.target, volume: resumed.volume })
+    }
+    writeFileSync(resolve(nextRoot!, 'authenticated-new-requests-r6.json'), JSON.stringify(requests, null, 2), { flag: 'wx' })
+  } finally { await context.close() }
+})
+
+test('real independent reviewer imports Claude receipts and opens A B D learning previews', async ({ browser }, info) => {
+  test.skip(!nextRoot || !existsSync(resolve(nextRoot, 'authenticated-claude-reviews-r6.json')), 'Genuine independent Claude receipts required')
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  try {
+    await login(page, 'REVIEWER')
+    const requests = JSON.parse(readFileSync(resolve(nextRoot!, 'authenticated-new-requests-r6.json'), 'utf8'))
+    const reviews = JSON.parse(readFileSync(resolve(nextRoot!, 'authenticated-claude-reviews-r6.json'), 'utf8'))
+    for (const [i, request] of requests.entries()) {
+      const post = async (body: unknown, expected = 200) => { const r = await context.request.post('/api/admin/csat/local-production', { headers: { Origin: new URL(page.url()).origin }, data: body }); expect(r.status(), await r.text()).toBe(expected); return r.json() }
+      const reference = { packet_id: request.ref.packet_id, import_id: request.ref.import_id }
+      await post({ action: 'review', ...reference, review: { ...reviews[i], volume_digest: 'edited' } }, 409)
+      const reviewed = await post({ action: 'review', ...reference, review: reviews[i] })
+      expect(reviewed.conclusion).toBe('pass')
+      const shown = await post({ action: 'preview', ...reference, review_id: reviewed.review_id })
+      for (const activity of shown.activities) expect(activity).not.toHaveProperty('answer')
+      request.volume.activities.forEach((a: { type: string; answer: string }, n: number) => { if (a.type === 'blank_word') expect(shown.activities[n].passage).not.toMatch(new RegExp(`\\b${a.answer}\\b`, 'i')) })
+      for (const a of request.volume.activities) expect(shown.student_html).not.toContain(a.explanation.observation)
+      const feedback = await post({ action: 'feedback', ...reference, review_id: reviewed.review_id, activity_id: 'activity-1', response: request.volume.activities[0].answer })
+      expect(feedback.correct).toBe(true)
+      const resumed = await post({ action: 'resume', ...reference }); expect(resumed.target).toEqual(request.target)
+      await page.goto('/admin/csat/new/fast', { waitUntil: 'domcontentloaded' })
+      const panel = page.getByRole('region', { name: '새 원문 교재 제작' })
+      await expect(panel.getByLabel('패킷 참조 열기')).toBeEnabled()
+      await panel.getByLabel('패킷 참조 열기').setInputFiles({ name: 'reference.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ ...request.ref, review_id: reviewed.review_id })) })
+      await expect(panel.getByRole('status')).toContainText('참조 복원 완료')
+      await panel.getByRole('button', { name: '5. 검수된 연습 열기' }).click()
+      await expect(panel.locator('[data-local-activity]')).toHaveCount(request.volume.activities.length > 18 ? 6 : request.volume.activities.length)
+      if (request.volume.activities.length > 18) { await panel.getByLabel('Unit', { exact: true }).selectOption({ value: '9' }); await expect(panel.locator('[data-local-activity="activity-60"]')).toBeVisible() }
+      await panel.scrollIntoViewIfNeeded()
+      await page.screenshot({ path: info.outputPath(`new-${request.volume.series}-reviewed.png`), fullPage: true })
+      const print = panel.locator('iframe[title="로컬 교재 인쇄 미리보기"]')
+      await print.scrollIntoViewIfNeeded()
+      await expect(panel.frameLocator('iframe[title="로컬 교재 인쇄 미리보기"]').getByRole('heading', { level: 1 })).toBeVisible()
+      await page.screenshot({ path: info.outputPath(`new-${request.volume.series}-print-viewport.png`) })
+    }
+  } finally { await context.close() }
+})
+
+test('authenticated failed-only retry preserves success and invalidates the old review', async ({ browser }, info) => {
+  test.skip(!nextRoot || !existsSync(resolve(nextRoot, 'authenticated-new-requests-r6.json')), 'Private prepared requests required')
+  const producer = await browser.newContext(); const reviewer = await browser.newContext()
+  const producerPage = await producer.newPage(); const reviewerPage = await reviewer.newPage()
+  try {
+    await login(producerPage, 'PRODUCER'); await login(reviewerPage, 'REVIEWER')
+    const requests = JSON.parse(readFileSync(resolve(nextRoot!, 'authenticated-new-requests-r6.json'), 'utf8'))
+    const item = requests.find((r: { volume: { series: string } }) => r.volume.series === 'syntax')
+    const post = async (actor: typeof producer, body: unknown, status = 200) => { const r = await actor.request.post('/api/admin/csat/local-production', { headers: { Origin: new URL(producerPage.url()).origin }, data: body }); expect(r.status(), await r.text()).toBe(status); return r.json() }
+    const reference = { packet_id: item.ref.packet_id, import_id: item.ref.import_id }
+    // Explicit synthetic negative contract fixture; never reported as Claude content review.
+    const negative = { schema: 'vf.local-sample-review/1', packet_digest: item.target.packet_digest, volume_digest: item.target.volume_digest,
+      reviewer: { kind: 'ai', model: 'claude', session: 'SYNTHETIC-CONTRACT-FIXTURE-NOT-A-CLAUDE-CONTENT-REVIEW' },
+      items: item.target.items.map((a: object, n: number) => ({ ...a, verdict: n ? 'pass' : 'fail', why: 'Synthetic negative fixture for authenticated retry contract only, not an independent content judgment.' })), conclusion: 'fail' }
+    const failed = await post(reviewer, { action: 'review', ...reference, review: negative })
+    const old = item.volume.activities[0]; const replacement = { ...old, title: `${old.title} · 재제작 시험` }
+    const body = { action: 'retry', ...reference, review_id: failed.review_id, volume_digest: item.target.volume_digest, failed_ids: [old.id], replacements: [replacement] }
+    await post(producer, { ...body, failed_ids: [item.volume.activities[1].id] }, 409)
+    const retry = await post(producer, body)
+    expect(retry.retained_items).toEqual([item.target.items[1]])
+    await post(producer, { action: 'preview', ...reference, import_id: retry.import_id, review_id: failed.review_id }, 409)
+    const resume = await post(producer, { action: 'resume', ...reference, import_id: retry.import_id })
+    expect(resume.volume.activities[1]).toEqual(item.volume.activities[1]); expect(resume.review_required).toBe(true)
+    await info.attach('authenticated-retry-contract-scope', { body: JSON.stringify({ actual_separate_accounts: true, negative_verdict: 'synthetic_contract_fixture_not_Claude_review', failed_only: true, retained_hash_unchanged: true, new_review_required: true, db_writes: false }), contentType: 'application/json' })
+  } finally { await producer.close(); await reviewer.close() }
+})
 
 const privatePath = process.env.EVERYEN_ACCOUNT_CONFIG ?? 'D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local'
 function account(role: 'PRODUCER' | 'REVIEWER' | 'LEARNER_A') {
@@ -117,6 +236,8 @@ test('learner test account cannot invoke administrator sample APIs', async ({ br
     }, data.volumes[0])
     expect(result.status).toBe(403)
     expect(result.body).not.toContain(data.volumes[0].activities[0].explanation.interpretation)
+    const production = await context.request.post('/api/admin/csat/local-production', { headers: { Origin: new URL(page.url()).origin }, data: { action: 'packet' } })
+    expect(production.status()).toBe(403)
   } finally { await context.close() }
 })
 

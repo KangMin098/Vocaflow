@@ -25,6 +25,8 @@
     "scripts/**/*.mts",
     "../../scripts/textbook/factory-production-local.mts",
     "../../scripts/textbook/everyen-samples.mts",
+    "../../scripts/textbook/everyen-pilot.mts",
+    "../../scripts/textbook/everyen-source-replay.mts",
     "../../scripts/textbook/fast-worksheet.mts",
     "../../scripts/textbook/factory-dcp-reuse.mts"
   ]

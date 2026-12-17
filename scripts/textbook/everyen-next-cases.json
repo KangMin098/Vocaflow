@@ -1,0 +1,19 @@
+{
+  "volumes": [
+    {
+      "id":"A-new-reading","series":"reading","step":5,"origin":"Codex original private source","goal":"도움말의 위치가 이용 행동에 미치는 영향을 원문 근거로 구별한다.","role":"guided_practice",
+      "activities":[
+        {"id":"new-main","type":"main_point","title":"요지 비교","passage":"The art room had a shelf of tools, but students often asked the teacher where to find scissors. A list of tools hung beside the door. The teacher moved the list to the shelf and added a small drawing of each tool. The next class found the scissors without asking. The tools had not moved; the directions were simply closer to the moment of need. Helpful information works better when people meet it where they must act.","stem":"다음 글의 요지로 가장 적절한 것은?","choices":["미술 도구는 종류별로 따로 보관해야 한다.","교사는 학생의 질문에 바로 답해야 한다.","안내는 행동이 필요한 곳에서 만날 때 더 유용해진다.","그림은 모든 글을 완전히 대신할 수 있다.","교실 입구에는 안내문을 두지 않아야 한다."],"answer":"3","evidence_quotes":["Helpful information works better when people meet it where they must act."],"explanation":{"observation":"도구는 그대로 두고 안내문의 위치와 그림을 바꾸자 학생들이 가위를 스스로 찾았습니다.","interpretation":"결론은 필요한 행동 지점에서 안내를 만나게 하라는 뜻입니다. 도구 분류나 교사의 답변 속도를 비교한 사례는 아닙니다."}},
+        {"id":"new-title","type":"title","title":"제목 비교","passage_ref":"new-main","stem":"글의 제목으로 가장 적절한 것은?","choices":["Directions at the Point of Action","Why Art Tools Should Be Hidden","A Classroom Without Questions","Replacing All Words with Pictures","The History of School Scissors"],"answer":"1","evidence_quotes":["the directions were simply closer to the moment of need"],"explanation":{"observation":"안내문이 문 옆에서 도구 선반으로 이동한 뒤 찾는 행동이 달라졌습니다.","interpretation":"행동하는 지점에 안내를 둔다는 제목이 사례와 결론을 함께 담습니다. 질문이 완전히 사라졌거나 글을 모두 그림으로 바꿨다는 주장은 없습니다."}},
+        {"id":"new-topic","type":"topic","title":"주제 비교","passage_ref":"new-main","stem":"글의 주제로 가장 적절한 것은?","choices":["the cost of classroom tools","students' favorite drawing styles","the value of faster teacher responses","the location of guidance and its usefulness","the need to remove classroom shelves"],"answer":"4","evidence_quotes":["Helpful information works better when people meet it where they must act."],"explanation":{"observation":"안내를 도구 가까이에 둔 변화와 학생이 스스로 찾은 결과를 연결합니다.","interpretation":"주제는 안내 위치와 유용성의 관계입니다. 도구 가격이나 그림 취향은 비교하지 않았고 선반 제거도 제안하지 않았습니다."}}
+      ]
+    },
+    {
+      "id":"D-new-syntax","series":"syntax","step":3,"origin":"Codex original private source","goal":"행위자와 대상을 보존하며 능동과 수동 문장을 대조한다.","role":"guided_practice",
+      "activities":[
+        {"id":"new-passive","type":"grammar_choice","title":"행위 방향 대조","passage":"Active: Mina opened the gate. Passive: The gate was opened by Mina.","stem":"두 문장에서 보존되는 관계로 알맞은 것은?","choices":["문이 미나를 연다.","미나가 문을 열며 문은 그 행동의 대상이다.","두 사람이 서로 다른 문을 연다.","문을 누가 열었는지 알 수 없다.","미나는 문을 열지 않았다."],"answer":"2","evidence_quotes":["The gate was opened by Mina."],"explanation":{"observation":"능동문에서 Mina가 주어이고, 수동문에서는 The gate가 주어이며 by Mina가 행위자를 표시합니다.","interpretation":"주어 자리는 달라져도 문을 연 사람과 열린 대상은 보존됩니다. 수동문의 주어를 행동한 사람으로 해석하면 방향을 거꾸로 읽게 됩니다."}},
+        {"id":"new-agent","type":"grammar_choice","title":"행위자 정보 대조","passage":"Full: The window was cleaned by Jun. Short: The window was cleaned.","stem":"Short 문장에서 직접 알 수 없는 정보는?","choices":["청소된 대상이 창문이라는 것","창문에 청소 행동이 가해졌다는 것","문장이 과거 수동형이라는 것","창문이 청소되었다는 것","청소한 사람이 준이라는 것"],"answer":"5","evidence_quotes":["Short: The window was cleaned."],"explanation":{"observation":"Full에는 by Jun이 있지만 Short에서는 이 행위자 정보가 생략되었습니다. was cleaned라는 형태는 유지됩니다.","interpretation":"Short만 보아서는 준이 청소했다는 정보를 직접 얻을 수 없습니다. 문장 밖의 추측과 문장이 명시한 정보를 구별해야 합니다."}}
+      ]
+    }
+  ]
+}

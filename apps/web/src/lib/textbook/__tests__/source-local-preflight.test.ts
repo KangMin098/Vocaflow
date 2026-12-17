@@ -1,9 +1,23 @@
 // apps/web/src/lib/textbook/__tests__/source-local-preflight.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { inspectLocalSource, searchLocalSources } from '../source-local-preflight'
+import { inspectLocalSource, searchLocalSources, replaySourceCandidate, searchScreenedSources } from '../source-local-preflight'
+import { row, CONTENT } from '@/lib/csat/map/v62/factory-bridge/__tests__/dcp-fixture'
 
 describe('local source preflight', () => {
+  it('connects source policy and lossless coordinates to search without promoting HOLD or unjudged bodies', () => {
+    const good = row()
+    const replay = replaySourceCandidate(good, CONTENT)
+    expect(replay.candidate).toBe(true)
+    expect(replay.coordinate_errors).toBe(0)
+    expect(replay.lost_units).toBe(0)
+    expect(replaySourceCandidate(row({ gate: null }), CONTENT).candidate).toBe(false)
+    expect(replaySourceCandidate(row({ copyright_safe_in_kr: false }), CONTENT).candidate).toBe(false)
+    expect(replaySourceCandidate(good, `${CONTENT}\n\n${CONTENT}`).candidate).toBe(false)
+    expect(replaySourceCandidate(good, 'Let be a graph with n vertices.').quality_holds).toContain('dropped-math')
+    const candidate = { content: CONTENT, revision: 'r1', allowed: true, rights_expires_at: null }
+    expect(searchScreenedSources([{ ...candidate, metadata: good }, { ...candidate, metadata: row({ id: 'unjudged', gate: null }) }], 'title', '2026-12-17T00:00:00Z').map((r) => r.id)).toEqual([good.id])
+  })
   it('round trips Korean, emoji, CRLF, decomposed Unicode and math without deleting text', () => {
     const raw = '한글 😀 e\u0301\r\nA = B + C.\r\n\r\nNext paragraph.'
     const p = inspectLocalSource(raw)
