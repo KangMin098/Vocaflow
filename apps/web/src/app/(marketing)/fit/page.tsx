@@ -163,7 +163,7 @@ export default async function FitPage({ searchParams }: { searchParams?: SearchP
           <span className="hidden lg:block">지문을 넣고 학년을 고르면, 어휘 커버리지와 짚을 낱말이 보입니다.</span>
         </p>
         </div>
-        <Image src="/illustrations/tines/scene-journey-v5.png" alt="" width={1200} height={800} sizes="(min-width: 1024px) 440px, 50vw" className="reference-scene hidden lg:block" />
+        <Image src="/illustrations/iso/classroom.webp" alt="" width={960} height={640} sizes="(min-width: 1024px) 440px, 50vw" className="reference-scene hidden lg:block" />
       </header>
 
       {/* 도착 즉시 작동하는 결과 — 빈 입력칸으로 시작하지 않는다. 점 격자 무대(P22) 위 액자에 담는다. */}
