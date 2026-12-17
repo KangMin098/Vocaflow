@@ -58,4 +58,18 @@ describe('두 벌 낭독', () => {
     expect(host.querySelector<HTMLButtonElement>('[role=radio][aria-label^="듣기"]')!.disabled).toBe(true)
     expect(host.querySelector<HTMLButtonElement>('[role=radio][aria-label^="따라 읽기"]')!.disabled).toBe(true)
   })
+  it('clear missing: island 1~2 closes together too and starts in a mode that still works', async () => {
+    await act(async () => root.render(<GuideBookReader book={book({ clearMissing: true })} island={1} play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
+    expect(host.querySelector<HTMLButtonElement>('[role=radio][aria-label^="같이 읽기"]')!.disabled).toBe(true)
+    expect(host.querySelector('[role=radio][aria-checked="true"]')!.hasAttribute('disabled')).toBe(false)
+  })
+  it('tapping a word lights that sentence while its clear plays', async () => {
+    const play = vi.fn()
+    await act(async () => root.render(<GuideBookReader book={book()} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} playingAudio={null} />))
+    await act(async () => btn('fly').click())
+    await act(async () => root.render(<GuideBookReader book={book()} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} playingAudio="https://x/c2" />))
+    expect(host.querySelectorAll('.guide-reader-sentence')[1].hasAttribute('data-lit')).toBe(true)
+    expect(host.querySelectorAll('.guide-reader-sentence')[0].hasAttribute('data-lit')).toBe(false)
+  })
 })
+

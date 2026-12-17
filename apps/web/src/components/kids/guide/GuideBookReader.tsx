@@ -60,11 +60,12 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   const clearShort = !!book.twoVoice && !!book.clearMissing
   const audioMode = (mode: BookReadMode) => {
     if (MODES.find(m => m.mode === mode)?.needsAudio && (book.narrationMissing || !anyAudio)) return false
-    if (clearShort && (mode === 'echo' || (mode === 'listen' && island <= 2))) return false
+    // 함께 읽기도 문장 짚기 소리가 clear 라 섬 1~2 에서는 듣기와 같이 닫는다(독립 검토)
+    if (clearShort && (mode === 'echo' || ((mode === 'listen' || mode === 'together') && island <= 2))) return false
     return true
   }
   const preferred = defaultReadMode(island)
-  const [mode, setMode] = useState<BookReadMode>(audioMode(preferred) ? preferred : 'together')
+  const [mode, setMode] = useState<BookReadMode>(audioMode(preferred) ? preferred : (['together', 'alone', 'walk'] as BookReadMode[]).find(audioMode) ?? 'alone')
   const [page, setPage] = useState(Math.min(Math.max(0, startPage), book.pages.length - 1))
   // 나눠 읽기(STEM L6): 섬의 한 번 길이를 넘는 책은 부분마다 쉬어 가는 자리
   const parts = useMemo(() => readingParts(book.pages.map(p => wordsOf(p.text).length), island), [book.pages, island])
@@ -74,6 +75,8 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   const [hideText, setHideText] = useState(false)
   const [echo, setEcho] = useState<'idle' | 'listen' | 'speak' | 'done'>('idle')
   const [lit, setLit] = useState<number | null>(null)
+  // 두 벌: 낱말을 짚어 한 문장 clear 를 다시 들을 때 그 문장에 불
+  const [tapped, setTapped] = useState<number | null>(null)
   const current = book.pages[page]
   const voice = current?.voice?.length ? current.voice : null
   const audio = current?.audio ?? null
@@ -110,7 +113,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     else if (queueHeard.current) queueNext(queue.set, queue.at)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playingAudio])
-  useEffect(() => { setQueue(null) }, [page, mode])
+  useEffect(() => { setQueue(null); setTapped(null) }, [page, mode])
   const playPage = () => { if (voice) { stop(); queueNext('first', -1) } else if (audio) play(audio, rate ? { rate } : undefined) }
   const playClear = () => { if (voice) { stop(); queueNext('clear', -1) } else if (audio) play(audio, rate ? { rate } : undefined) }
   // 낱말마다 짚어 읽기: 쪽 낱말을 차례로 낱말 클립으로 들려주고 그 낱말에 불을 켠다. 클립 없는 낱말은 건너뛴다.
@@ -151,7 +154,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   // 문장 불빛: 쪽 소리가 도는 동안. 시각이 없으면 쪽 전체(-1).
   useEffect(() => {
     // 두 벌: 지금 도는 문장에 불(화면 문장 수와 꾸러미 문장 수가 같을 때만 문장 단위, 아니면 쪽 전체)
-    if (voice) { setLit(queue ? (voice.length === sentences.length ? queue.at : -1) : null); return }
+    if (voice) { setLit(queue ? (voice.length === sentences.length ? queue.at : -1) : tapped !== null && playingAudio ? tapped : null); return }
     if (!audio || playingAudio !== audio) { setLit(null); return }
     const timings = sentenceTimings?.[page]
     if (!timings || !position) { setLit(-1); return }
@@ -159,7 +162,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     const tick = () => { setLit(activeSentence(timings, position())); frame = requestAnimationFrame(tick) }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [audio, playingAudio, page, sentenceTimings, position, queue, voice, sentences.length])
+  }, [audio, playingAudio, page, sentenceTimings, position, queue, voice, sentences.length, tapped])
 
   function go(next: number) {
     stop()
@@ -176,7 +179,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   function tapText(word: string, sentence: number) {
     if (mode === 'alone') onHelp?.(page, word)
     // 눌러 다시 듣기 = 또렷한 낭독(clear)만. 문장이 맞물리면 그 문장, 아니면 쪽 전체 clear. clear 가 없으면 소리 없음.
-    if (voice) { stop(); setQueue(null); const v = voice.length === sentences.length ? voice[sentence] : null; if (v) { if (v.clear) play(v.clear.url, rate ? { rate } : undefined) } else playClear(); return }
+    if (voice) { stop(); setQueue(null); const v = voice.length === sentences.length ? voice[sentence] : null; if (v) { if (v.clear) { setTapped(sentence); play(v.clear.url, rate ? { rate } : undefined) } } else playClear(); return }
     playPage()
   }
   function startEcho() {
