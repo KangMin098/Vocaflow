@@ -6,6 +6,7 @@
  * 섬 1~2 의 「그림으로 이해되는 책」 표시는 elements.picture_led === true(큐레이터 표시, DB 변경 없음).
  */
 import { bundleMaterials, type PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
+import { readNarrationV2 } from './narration'
 import { materialReadiness } from './motto'
 import type { TodayBook } from './book-reads'
 
@@ -27,7 +28,9 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const level = e.level
   if (!Number.isInteger(level) || level! < 1 || level! > 6) return null
   if (!materialReadiness(bundleMaterials(e)).today) return null
-  const ills = [...(book.illustrations ?? [])].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0))
+  const sorted = [...(book.illustrations ?? [])].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0))
+  // V2 연출표는 글 없는 삽화를 빼고 낭독 쪽을 매긴다. 기존 판은 원서 순번 그대로다.
+  const ills = readNarrationV2(e) ? sorted.filter(ill => ill.alt?.trim()) : sorted
   const narration = new Map((e.narration ?? []).map(item => [item.page, item.audio]))
   const pages = [...(e.page_words ?? [])].sort((a, b) => a.page - b.page).map(item => {
     const ill = ills[item.page - 1]

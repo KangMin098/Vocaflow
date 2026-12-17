@@ -23,7 +23,7 @@ function withServerGuideMeta(local: PlayGuidePack | undefined, saved: PlayGuideP
   const notes = carryNotesConfirmation(saved.page_notes, local.page_notes)
   return { ...local, producer: saved.producer, reviews: saved.reviews, contentRevision: saved.contentRevision, ...(notes ? { page_notes: notes } : {}) }
 }
-interface BookPages { id: string; title: string; ageBand: string | null; pages: { image: string; text: string }[]; storyWords?: string[] }
+interface BookPages { proposedQuestions?: PlayBookBundleElements['motto_questions']; id: string; title: string; ageBand: string | null; pages: { image: string; text: string }[]; storyWords?: string[] }
 
 const button = 'min-h-11 rounded-lg border border-[var(--bd)] px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-40'
 const input = 'min-h-11 w-full rounded-lg border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
@@ -73,14 +73,19 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
 
   const openBook = (id: string, existing?: BundleRow) => guarded('bundle_book', async () => {
     const data = await getJson(`/api/admin/play/shelf?bundle_book=${encodeURIComponent(id.trim())}`)
-    setBook(data.book)
+    setBook({ ...data.book, proposedQuestions: data.proposedQuestions })
     setBookId(data.book.id)
-    setEl(existing ? existing.elements : bundleTemplate())
-    setRevision(existing ? existing.revision : (bundles.find((b) => b.book_id === data.book.id && !b.edition_id)?.revision ?? 0))
+    const current: BundleRow | null = existing?.edition_id ? existing : data.bundle
+    if (!existing?.edition_id) setBundles(prev => [
+      ...(current ? [{ ...current, book_title: data.book.title }] : []),
+      ...prev.filter(row => row.book_id !== data.book.id || row.edition_id),
+    ])
+    setEl(current?.elements ?? bundleTemplate())
+    setRevision(current?.revision ?? 0)
     setCheck(null)
   })
   const post = (action: 'check_bundle' | 'save_bundle' | 'submit_bundle') => guarded(action, async () => {
-    const data = await getJson('/api/admin/play/shelf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, book_id: bookId, revision, elements: el }) })
+    const data = await getJson('/api/admin/play/shelf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, book_id: book?.id, revision, elements: el }) })
     setCheck(data.check)
     if (data.bundle) {
       setRevision(data.bundle.revision)
@@ -127,6 +132,19 @@ export function PlayBookBundleEditor({ initialBookId = null }: { initialBookId?:
       {book && (
         <div className="space-y-4">
           <h3 className="font-semibold">{book.title} · {pageCount}쪽 · r{revision}{book.ageBand !== 'kids' && ' · 아이용 지정 전(저장 불가)'}</h3>
+          {(el.motto_questions ?? book.proposedQuestions)?.length === 3 && (
+            <details className="rounded-lg border border-[var(--bd)] p-3 text-sm">
+              <summary className="min-h-11 cursor-pointer py-3 focus-visible:outline">오늘의 책 · 영어 질문 3개 {el.motto_questions ? '편집 중' : '제안 검토'}</summary>
+              {(el.motto_questions ?? book.proposedQuestions)?.map((q, i) => (
+                <div key={i} className="my-3 space-y-1">
+                  <p lang="en">{i + 1}. {q.prompt}</p>
+                  <audio controls preload="none" src={q.promptAudio} aria-label={q.prompt} />
+                  <p>{q.choices.map(c => (book.pages.findIndex(p => p.image === c.image) + 1) + '쪽' + (q.answer === c.image ? ' (정답)' : '')).join(' · ')}</p>
+                </div>
+              ))}
+              {!el.motto_questions && <button type="button" className={button} disabled={busy} onClick={() => set({ motto_questions: book.proposedQuestions })}>세 질문을 편집본에 담기</button>}
+            </details>
+          )}
           <ol className="flex gap-2 overflow-x-auto pb-2" aria-label="원문 쪽">
             {book.pages.map((p, i) => (
               <li key={i} className="w-32 shrink-0 text-xs">

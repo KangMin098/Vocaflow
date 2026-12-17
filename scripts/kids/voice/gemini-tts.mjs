@@ -31,13 +31,17 @@ export function loadKey() {
 }
 
 /** 모든 대상 클립: 배역·대본·원래 경로·새 경로. */
-export function inventory() {
+// --book-questions 는 승인된 영어 질문만 별도 색인으로 제작한다.
+export function inventory(questions = false) {
   const clips = []
   for (const source of cast.sources) {
+    if (Boolean(source.questionPilot) !== questions) continue
     const manifestFile = path.join(ROOT, source.manifest)
     // 새 소스(new)는 빌더가 목록을 만들기 전이면 비어 있을 수 있다.
     if (source.new && !fs.existsSync(manifestFile)) continue
-    const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'))
+    const raw = fs.readFileSync(manifestFile, 'utf8').replace(/\r\n/g, '\n')
+    if (questions && crypto.createHash('sha256').update(raw).digest('hex') !== source.sha256) throw new Error('질문 대본 승인 범위 불일치')
+    const manifest = JSON.parse(raw)
     const exclude = source.exclude ? new RegExp(source.exclude) : null
     for (const clip of manifest.clips ?? []) {
       // 클립에 role 이 있으면(글자 섬 등 섬 생성기 목록) 그 배역 키를 먼저 본다 — quiz 는 lang 이 en 이어도 듣기 확인 목소리.
@@ -53,6 +57,7 @@ export function inventory() {
       clips.push({ key: isNew ? `new:${id}` : original, id, role, text: clip.text, lang: role === 'pip' ? 'ko' : 'en', out: `/kids/media/${cast.revision}/${set}/${file}.wav`, source: source.manifest, ...(isNew ? { new: true } : {}) })
     }
   }
+  if (questions) return clips
   for (const cheer of cast.cheers) clips.push({ key: `cheer:${cheer.id}`, id: `cheers/${cheer.id}`, role: 'cheer', text: cheer.text, lang: 'en', moment: cheer.moment, out: `/kids/media/${cast.revision}/cheers/${cheer.id}.wav` })
   return clips
 }
@@ -93,7 +98,7 @@ async function call(url, body, key, tries = 5) {
     const response = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: body ? JSON.stringify(body) : undefined })
     if (response.ok) return response.json()
     const detail = (await response.text()).slice(0, 300)
-    if (attempt < tries && (response.status === 429 || response.status >= 500)) { await new Promise(r => setTimeout(r, 2000 * 2 ** attempt)); continue }
+    if (!args.includes('--book-questions') && attempt < tries && (response.status === 429 || response.status >= 500)) { await new Promise(r => setTimeout(r, 2000 * 2 ** attempt)); continue }
     throw new Error(`HTTP ${response.status}: ${detail}`)
   }
 }
@@ -179,10 +184,12 @@ export async function listen(wav, clip, models, key) {
 
 async function main() {
   const TODAY = new Date().toISOString().slice(0, 10)
-  const indexFile = path.join(ROOT, cast.index)
+  const questions = args.includes('--book-questions')
+  const indexFile = questions ? path.join(HERE, 'book-question-index.json') : path.join(ROOT, cast.index)
   const index = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, 'utf8')) : { revision: cast.revision, swap: {}, cheers: {}, clips: {} }
-  let clips = inventory()
+  let clips = inventory(questions)
   const only = arg('only'); if (typeof only === 'string') { const set = new Set(only.split(',')); clips = clips.filter(c => set.has(c.id)) }
+  if (questions && (clips.length > 36 || clips.some(c => c.lang !== 'en' || c.role !== 'model' || !c.id.startsWith('book-questions/')))) throw new Error('질문 제작 범위 초과')
   const todo = clips.filter(c => { const done = index.clips[c.id]; const file = path.join(ROOT, 'apps/web/public', c.out); return !(done && fs.existsSync(file) && crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') === done.sha256 && done.text === c.text && done.voice === cast.roles[c.role].voice) })
   const limit = Number(arg('limit', 0)) || todo.length
   console.log(`대상 ${clips.length} · 남은 ${todo.length} · 이번 ${Math.min(limit, todo.length)}`)
@@ -215,16 +222,24 @@ async function main() {
           else if (clip.role === 'cheer') (index.cheers[clip.moment] ??= []).includes(clip.out) || index.cheers[clip.moment].push(clip.out)
           else index.swap[clip.key] = clip.out
           ok = true
-        } catch (error) { last = String(error.message ?? error) }
+        } catch (error) {
+          last = String(error.message ?? error)
+          if (questions && /^HTTP 4/.test(last)) {
+            queue.length = 0
+            break
+          }
+        }
       }
       done++
       if (!ok) { failed.push({ id: clip.id, text: clip.text, why: last }); if (clip.new) delete index.guide?.[clip.id]; else delete index.swap[clip.key] }
+      if (questions) save()
       if (done % 10 === 0) { save(); console.log(`${done} 처리 · 실패 ${failed.length}`) }
     }
   }
   await Promise.all(Array.from({ length: Number(arg('concurrency', 4)) }, worker))
   save()
   console.log(`끝: ${done} 처리 · 성공 ${done - failed.length} · 실패 ${failed.length}`)
+  if (questions && failed.length) process.exitCode = 1
   for (const f of failed) console.log(`  실패 ${f.id} "${f.text}" — ${f.why}`)
 }
 

@@ -16,6 +16,12 @@ const row = (over: Partial<ShelfBundleRow> = {}): ShelfBundleRow => ({ book_id: 
 const NOW = new Date('2026-12-14T00:00:00Z')
 
 describe('bundleToTodayBook', () => {
+  it('skips textless inserts only for V2 narration page numbers', () => {
+    const inserted = { ...book, illustrations: [...book.illustrations, { idx: 0.5, url: '/insert' }] }
+    const v2 = { schema: 'vocaflow/play-narration@2', direction: {}, sentences: [] }
+    expect(bundleToTodayBook(row({ elements: elements({ narration_v2: v2 }) }), inserted)?.pages[1].image).toBe('/i/2.webp')
+    expect(bundleToTodayBook(row(), inserted)?.pages[1].image).toBe('/insert')
+  })
   it('builds pages in page order with illustrations and narration', () => {
     const today = bundleToTodayBook(row(), book)!
     expect(today).toMatchObject({ id: 'b1', title: 'Cat Book', level: 3, cover: '/i/1.webp' })

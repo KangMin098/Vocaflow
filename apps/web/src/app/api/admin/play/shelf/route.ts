@@ -14,8 +14,9 @@
 // POST {action:'check_edition'|'submit_edition', artifact} · {action:'review_edition', id, decision, note}
 import { NextResponse } from 'next/server'
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
+import { proposedBookQuestions } from '@/lib/play-factory/book-question-pilot'
 import { SAFETY_CHECKS } from '@/lib/play-factory/guide-review'
-import { checkBundleAgainstBook, checkEditionAgainstBook, confirmPlayGuideNotes, guideStatus, reviewPlayGuide, listPlayBundles, listPlayEditions, loadBundleBook, reviewPlayBundle, savePlayBundle, loadBookFit, loadShelfCandidates, playUnitIds, reviewPlayEdition, submitPlayEdition } from '@/lib/play-factory/book-shelf-server'
+import { checkBundleAgainstBook, checkEditionAgainstBook, confirmPlayGuideNotes, guideStatus, reviewPlayGuide, latestOriginalBundle, listPlayBundles, listPlayEditions, loadBundleBook, reviewPlayBundle, savePlayBundle, loadBookFit, loadShelfCandidates, playUnitIds, reviewPlayEdition, submitPlayEdition } from '@/lib/play-factory/book-shelf-server'
 import { listWorkbenchBooks, openWorkbenchBook } from '@/lib/play-factory/book-workbench-server'
 import type { PlayEditionArtifact } from '@vocaflow/library-pipeline/story'
 import type { PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
@@ -66,7 +67,8 @@ export async function GET(request: Request): Promise<NextResponse> {
   if (bundleBook !== null) {
     if (!UUID.test(bundleBook)) return NextResponse.json({ error: '책 id 형식이 아닙니다.' }, { status: 400 })
     try {
-      return NextResponse.json({ book: await loadBundleBook(bundleBook) })
+      const [book, bundle] = await Promise.all([loadBundleBook(bundleBook), latestOriginalBundle(bundleBook)])
+      return NextResponse.json({ book, bundle, proposedQuestions: proposedBookQuestions(book) })
     } catch (e) {
       return NextResponse.json({ error: e instanceof Error ? e.message : '책을 읽지 못했습니다.' }, { status: 404 })
     }

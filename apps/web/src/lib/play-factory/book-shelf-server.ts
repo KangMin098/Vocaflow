@@ -177,6 +177,12 @@ export async function checkBundleAgainstBook(bookId: string, elements: PlayBookB
   return checkBookBundle(elements, await bundleContext(bookId, elements, client))
 }
 
+export async function latestOriginalBundle(bookId: string, client = createAdminClient() as unknown as SupabaseClient): Promise<BundleRow | null> {
+  const { data, error } = await client.from('play_book_bundles').select('*').eq('book_id', bookId).is('edition_id', null).order('revision', { ascending: false }).limit(1).maybeSingle()
+  if (error) throw new Error('최신 꾸러미를 읽지 못했습니다.')
+  return data as BundleRow | null
+}
+
 /** guide 를 바꿔 끼운 꾸러미. guide 가 없으면 키 자체를 뺀다(옛 꾸러미 바이트 보존). */
 function withGuide(elements: PlayBookBundleElements, guide: PlayGuidePack | undefined): PlayBookBundleElements {
   const { guide: _old, ...rest } = elements

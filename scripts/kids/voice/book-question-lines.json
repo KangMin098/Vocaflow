@@ -1,0 +1,546 @@
+{
+ "source": "play-book-questions",
+ "media": "/kids/media/book-questions",
+ "clips": [
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal has six legs?",
+   "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "title": "Let's Count Legs",
+   "pages": [
+    1,
+    5,
+    3
+   ],
+   "answerPage": 5,
+   "evidence": "Cicada"
+  },
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal has four legs?",
+   "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "title": "Let's Count Legs",
+   "pages": [
+    4,
+    2,
+    7
+   ],
+   "answerPage": 4,
+   "evidence": "Elephant"
+  },
+  {
+   "id": "d2955483-4c51-4176-89bd-f1f1feaae2d8-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal has eight legs?",
+   "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "title": "Let's Count Legs",
+   "pages": [
+    6,
+    3,
+    8
+   ],
+   "answerPage": 8,
+   "evidence": "Octopus"
+  },
+  {
+   "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Where are the three cats?",
+   "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "title": "Can We Count Our Cats?",
+   "pages": [
+    3,
+    4,
+    8
+   ],
+   "answerPage": 4,
+   "evidence": "Three cats"
+  },
+  {
+   "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is the kitten stuck in a tree?",
+   "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "title": "Can We Count Our Cats?",
+   "pages": [
+    10,
+    6,
+    2
+   ],
+   "answerPage": 10,
+   "evidence": "stuck"
+  },
+  {
+   "id": "9cd66f38-bb3b-4020-b298-19995ceffb0d-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is just one black cat?",
+   "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "title": "Can We Count Our Cats?",
+   "pages": [
+    1,
+    5,
+    2
+   ],
+   "answerPage": 2,
+   "evidence": "black cat"
+  },
+  {
+   "id": "ac5eecf0-c1ce-440d-8b11-16725c042677-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Where does Gappu lift her right hand?",
+   "bookId": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "title": "Gappu Can't Dance",
+   "pages": [
+    5,
+    7,
+    3
+   ],
+   "answerPage": 3,
+   "evidence": "right hand"
+  },
+  {
+   "id": "ac5eecf0-c1ce-440d-8b11-16725c042677-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Where does she sit down?",
+   "bookId": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "title": "Gappu Can't Dance",
+   "pages": [
+    7,
+    9,
+    5
+   ],
+   "answerPage": 7,
+   "evidence": "sits down"
+  },
+  {
+   "id": "ac5eecf0-c1ce-440d-8b11-16725c042677-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Where does Gappu put her right leg out?",
+   "bookId": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "title": "Gappu Can't Dance",
+   "pages": [
+    3,
+    9,
+    7
+   ],
+   "answerPage": 9,
+   "evidence": "right leg"
+  },
+  {
+   "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows three snails?",
+   "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "pages": [
+    3,
+    5,
+    7
+   ],
+   "answerPage": 3,
+   "evidence": "3 snails"
+  },
+  {
+   "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows seven pigs?",
+   "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "pages": [
+    11,
+    7,
+    9
+   ],
+   "answerPage": 7,
+   "evidence": "7 pigs"
+  },
+  {
+   "id": "5a487be3-9e43-4535-9898-d63e8ad68a01-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows twelve ants?",
+   "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "pages": [
+    5,
+    9,
+    13
+   ],
+   "answerPage": 13,
+   "evidence": "12 ants"
+  },
+  {
+   "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal sleeps upside down?",
+   "bookId": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "title": "How Do You Sleep?",
+   "pages": [
+    3,
+    2,
+    10
+   ],
+   "answerPage": 2,
+   "evidence": "upside down"
+  },
+  {
+   "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animals hold hands when they sleep?",
+   "bookId": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "title": "How Do You Sleep?",
+   "pages": [
+    9,
+    5,
+    7
+   ],
+   "answerPage": 7,
+   "evidence": "holding"
+  },
+  {
+   "id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal changes color while asleep?",
+   "bookId": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "title": "How Do You Sleep?",
+   "pages": [
+    4,
+    8,
+    6
+   ],
+   "answerPage": 4,
+   "evidence": "colour"
+  },
+  {
+   "id": "e298f9cb-03f5-4cec-b11f-080a00207e40-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Where does Appa point out the sunflowers?",
+   "bookId": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "title": "Angry Akku",
+   "pages": [
+    2,
+    3,
+    5
+   ],
+   "answerPage": 2,
+   "evidence": "sunflowers"
+  },
+  {
+   "id": "e298f9cb-03f5-4cec-b11f-080a00207e40-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Where does Akku drink buttermilk?",
+   "bookId": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "title": "Angry Akku",
+   "pages": [
+    6,
+    5,
+    4
+   ],
+   "answerPage": 4,
+   "evidence": "buttermilk"
+  },
+  {
+   "id": "e298f9cb-03f5-4cec-b11f-080a00207e40-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Where does she draw the boy who laughed at her?",
+   "bookId": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "title": "Angry Akku",
+   "pages": [
+    10,
+    9,
+    11
+   ],
+   "answerPage": 9,
+   "evidence": "drew a boy"
+  },
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is the giraffe eating?",
+   "bookId": "0793464b-8211-455e-963f-045fc98ce301",
+   "title": "Sleepy Mr Sloth",
+   "pages": [
+    6,
+    4,
+    10
+   ],
+   "answerPage": 4,
+   "evidence": "giraffe"
+  },
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which branch has a beehive?",
+   "bookId": "0793464b-8211-455e-963f-045fc98ce301",
+   "title": "Sleepy Mr Sloth",
+   "pages": [
+    8,
+    10,
+    6
+   ],
+   "answerPage": 6,
+   "evidence": "beehive"
+  },
+  {
+   "id": "0793464b-8211-455e-963f-045fc98ce301-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which branch has a snake?",
+   "bookId": "0793464b-8211-455e-963f-045fc98ce301",
+   "title": "Sleepy Mr Sloth",
+   "pages": [
+    8,
+    6,
+    4
+   ],
+   "answerPage": 8,
+   "evidence": "snake"
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Where do the birds gather?",
+   "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+   "title": "The Mango Tree",
+   "pages": [
+    2,
+    4,
+    6
+   ],
+   "answerPage": 2,
+   "evidence": "birds"
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Where does the dog find the child?",
+   "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+   "title": "The Mango Tree",
+   "pages": [
+    4,
+    5,
+    3
+   ],
+   "answerPage": 5,
+   "evidence": "dog"
+  },
+  {
+   "id": "e4886200-0a88-4863-9324-b004f98238be-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Where does Grandma give the child a hug?",
+   "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+   "title": "The Mango Tree",
+   "pages": [
+    3,
+    4,
+    6
+   ],
+   "answerPage": 6,
+   "evidence": "hug"
+  },
+  {
+   "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Where do they pick ripe coconuts?",
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "pages": [
+    7,
+    4,
+    12
+   ],
+   "answerPage": 4,
+   "evidence": "ripe"
+  },
+  {
+   "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Where do they crack the coconut shell?",
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "pages": [
+    9,
+    11,
+    7
+   ],
+   "answerPage": 7,
+   "evidence": "shell"
+  },
+  {
+   "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Where do they cut the sweet into slices?",
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "pages": [
+    11,
+    9,
+    4
+   ],
+   "answerPage": 11,
+   "evidence": "slices"
+  },
+  {
+   "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is the cat in a rectangular window?",
+   "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "pages": [
+    7,
+    11,
+    2
+   ],
+   "answerPage": 2,
+   "evidence": "RECTANGLE"
+  },
+  {
+   "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is the ice cream cone?",
+   "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "pages": [
+    9,
+    12,
+    8
+   ],
+   "answerPage": 9,
+   "evidence": "CONE"
+  },
+  {
+   "id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Where is the cat on a round mat?",
+   "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "pages": [
+    1,
+    7,
+    4
+   ],
+   "answerPage": 7,
+   "evidence": "CIRCLE"
+  },
+  {
+   "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Where are the long cat and the short cat?",
+   "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "title": "Hugs in the City",
+   "pages": [
+    2,
+    7,
+    4
+   ],
+   "answerPage": 7,
+   "evidence": "long cat"
+  },
+  {
+   "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which cat licks Jilly's face?",
+   "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "title": "Hugs in the City",
+   "pages": [
+    4,
+    6,
+    3
+   ],
+   "answerPage": 4,
+   "evidence": "licked"
+  },
+  {
+   "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Where does Jilly find a cat on the bus?",
+   "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "title": "Hugs in the City",
+   "pages": [
+    3,
+    9,
+    10
+   ],
+   "answerPage": 10,
+   "evidence": "bus"
+  },
+  {
+   "id": "8eac6478-452e-48ab-8373-567159745c22-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal eats upside down?",
+   "bookId": "8eac6478-452e-48ab-8373-567159745c22",
+   "title": "How Do You Eat?",
+   "pages": [
+    10,
+    4,
+    2
+   ],
+   "answerPage": 2,
+   "evidence": "upside down"
+  },
+  {
+   "id": "8eac6478-452e-48ab-8373-567159745c22-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal licks up ants?",
+   "bookId": "8eac6478-452e-48ab-8373-567159745c22",
+   "title": "How Do You Eat?",
+   "pages": [
+    4,
+    8,
+    6
+   ],
+   "answerPage": 4,
+   "evidence": "ants"
+  },
+  {
+   "id": "8eac6478-452e-48ab-8373-567159745c22-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal stretches its neck to eat?",
+   "bookId": "8eac6478-452e-48ab-8373-567159745c22",
+   "title": "How Do You Eat?",
+   "pages": [
+    11,
+    10,
+    7
+   ],
+   "answerPage": 10,
+   "evidence": "stretch"
+  }
+ ]
+}

@@ -49,3 +49,11 @@ test('숫자 낱말과 숫자 표기는 같은 말로 본다', () => {
 test('붙임표 수는 다른 숫자와 잘못 일치하지 않는다', () => {
   assert.equal(sameSpeech('twenty-one', '201'), false)
 })
+
+test('question pilot excludes cheers and stays separate from ordinary production', () => {
+  const pilot = inventory(true)
+  assert.equal(pilot.length, 36)
+  assert.equal(new Set(pilot.map(c => c.out)).size, 36)
+  assert.ok(pilot.every(c => c.role === 'model' && c.lang === 'en' && c.id.startsWith('book-questions/')))
+  assert.ok(inventory().every(c => !c.id.startsWith('book-questions/')))
+})
