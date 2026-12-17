@@ -40,7 +40,7 @@ async function render(page,book,role,out){
  const html=files[role]
  const base=String(k).padStart(2,'0')+'-'+role
  await page.setContent(html,{waitUntil:'domcontentloaded'})
- const fieldsPerActivity=role==='teacher'?0:k===13?2:k===16?3:1
+ const fieldsPerActivity=role==='teacher'?0:(k===13||k===15)?2:k===16?3:1
  const metrics=await page.evaluate(async count=>{
   await document.fonts.ready
   const all=selector=>Array.from(document.querySelectorAll(selector))

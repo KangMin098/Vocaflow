@@ -29,9 +29,10 @@ function validateTask(t:Task){
   (t.audio===undefined||text(t.audio))&&(t.art===undefined||text(t.art)),'studio_fields')
 }
 // Count the English stimulus, not separate instructions or the solution.
-export function passageAudit(id:13|16|27|28|29,units:Unit[]){
- const from={13:0,16:0,27:8,28:10,29:0}[id]
- const minimum={13:12,16:12,27:16,28:18,29:14}[id]
+const passageMinimum={13:12,15:16,16:12,27:16,28:18,29:14}
+export function passageAudit(id:keyof typeof passageMinimum,units:Unit[]){
+ const from={13:0,15:0,16:0,27:8,28:10,29:0}[id]
+ const minimum=passageMinimum[id]
  const phrases=new Map<string,string>()
  const blockers=new Set<string>()
  const lengths:number[]=[]
@@ -42,18 +43,24 @@ export function passageAudit(id:13|16|27|28|29,units:Unit[]){
   for(const [j,t] of all(u).entries()){
    const label=(i+1)+'단원 '+(['연습 1','연습 2','평가 A','평가 B'][j]??String(j+1))
    const words=t.text.toLowerCase().match(/[a-z]+(?:['’-][a-z]+)*/g)??[]
-   if(id===13||id===16){
-    const max=id===13?105:90
-    const badges=id===13?'①②':'①②③'
+   if(id===13||id===15||id===16){
+    const [min,max]=id!==15?[floor,id===13?105:90] as const:
+     i<4?[75,95] as const:i<8?[100,120] as const:i<12?[125,150] as const:
+     j<2?[255,300] as const:[150,185] as const
+    if(id===15){
+     if(words.length<min)blockers.add(label+' 본문 '+min+'단어 미만')
+     if(t.text.trim().split(/\r?\n\s*\r?\n/).length<2)blockers.add(label+' 장면 구분 확인')
+    }
+    const badges=id===16?'①②③':'①②'
     if(words.length>max)blockers.add(label+' 본문 '+max+'단어 초과')
     for(const [field,value] of [['발문',t.prompt],['정답',t.answer],['해설',t.why]] as const){
      const parts=value.split(/[①②③]/u)
-     if(value.match(/[①②③④⑤⑥⑦⑧⑨⑩]/gu)?.join('')!==badges||parts.slice(1).some(v=>!v.trim()))blockers.add(label+' '+field+(id===13?' 두 영역 확인':' 세 영역 확인'))
+     if(value.match(/[①②③④⑤⑥⑦⑧⑨⑩]/gu)?.join('')!==badges||parts.slice(1).some(v=>!v.trim()))blockers.add(label+' '+field+(id===16?' 세 영역 확인':' 두 영역 확인'))
     }
    }
    if(i>=from){
     lengths.push(words.length)
-    if(words.length<floor)blockers.add(label+' 본문 '+floor+'단어 미만')
+    if(id!==15&&words.length<floor)blockers.add(label+' 본문 '+floor+'단어 미만')
    }
    for(let k=0;k+12<=words.length;k++){
     const key=words.slice(k,k+12).join(' ')
@@ -63,7 +70,7 @@ export function passageAudit(id:13|16|27|28|29,units:Unit[]){
    }
   }
  }
- return {start:from+1,passages:lengths.length,lengths,blockers:[...blockers]}
+ return {minimum,start:from+1,passages:lengths.length,lengths,blockers:[...blockers]}
 }
 export function inspectVolume(id:number,units:Unit[],source:string){
  const profile=catalog[id-1]
@@ -115,7 +122,7 @@ export function inspectVolume(id:number,units:Unit[],source:string){
   }
   return {...u,editorialEvidence:{family:origin,sourceRef:source,headwords:u.headwords}}
  })
- const extended=id===13||id===16||id===27||id===28||id===29?passageAudit(id,units):undefined
+ const extended=id===13||id===15||id===16||id===27||id===28||id===29?passageAudit(id,units):undefined
  if(extended)blockers.push(...extended.blockers)
  const reading=id===22?readingAudit(units):undefined
  if(reading)blockers.push(...reading.blockers)
@@ -124,14 +131,23 @@ export function inspectVolume(id:number,units:Unit[],source:string){
  const comparison=id===37?mockAudit(units):undefined
  if(comparison)blockers.push(...comparison.blockers)
  const gate=volumeGate(id,enriched)
- if(units.length<gate.minimum)blockers.push('최소 단원 수 미달')
- return {id,name:profile.name,comparison,extended,reading,listening,minimum:gate.minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
-  headwords:targets.size,sourceFamilies:family.size,source,blockers:[...new Set(blockers)],requirements:gate.requirements,
+ const minimum=Math.max(gate.minimum,extended?.minimum??0)
+ const requirements=minimum===gate.minimum?gate.requirements:[...gate.requirements,'실전 지문 편집 목표 · 최소 '+minimum+'단원']
+ if(units.length<minimum)blockers.push('최소 단원 수 미달')
+ return {id,name:profile.name,comparison,extended,reading,listening,minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
+  headwords:targets.size,sourceFamilies:family.size,source,blockers:[...new Set(blockers)],requirements,
   gaps:gate.gaps.filter(g=>!(id===37&&g==='듣기 대본 누락'&&!blockers.length)),scope}
 }
 
 type Vote={session:string;models:string[];promptHash:string;result:Record<string,unknown>}
 type Block={ids:string[];votes:Vote[]}
+// Local signed retry history showed omitted IDs followed by a contradictory pass.
+// Revoke the affected key prompts only. Keep the original votes and proof hash intact.
+const supersededChecks=new Map<string,string[]>([
+ ['4dd4f1dde3607105b58df13e3f08a3d58249d47a92bc64b14a873df688dcab63',['1-2','2-2','3-2','4-2','5-2','6-2','7-2','7-B','8-2']],
+ ['1d233f5b3832016e8f4bb601a806d68bbb4b5afbafb27310c4a81a4a17277220',['6-B','7-B','8-A']],
+ ['6d49eda4ff2f5f3ace93d74b40b47f43397a64eef3c076e51c2d41386dcf292c',['8-2']],
+])
 export function verdict(units:Unit[],blocks:Block[]){
  const expected=units.flatMap((u,i)=>[...u.steps.map((_,j)=>String(j+1)),'A','B'].map(k=>(i+1)+'-'+k))
  required(Array.isArray(blocks)&&hash(blocks.flatMap(b=>b.ids))===hash(expected))
@@ -147,7 +163,12 @@ export function verdict(units:Unit[],blocks:Block[]){
   const status=key.checks as Record<string,string>
   required(status&&Object.keys(status).length===b.ids.length&&b.ids.every(k=>status[k]==='pass'||(text(status[k])&&/^hold:\s*\S/u.test(status[k]!)))&&
    ['partial','direct','absent'].includes(String(key.match))&&text(key.reason)&&text(key.gap))
-  return {checks:status,reason:key.reason,gap:key.gap,match:key.match}
+  const effective={...status}
+  for(const id of supersededChecks.get(b.votes[2]!.promptHash)??[]){
+   required(b.ids.includes(id))
+   if(effective[id]==='pass')effective[id]='hold: 이전 불완전 검수에서 제기된 이견이 해소되지 않았습니다. 수정본을 새 판본으로 검수하세요.'
+  }
+  return {checks:effective,reason:key.reason,gap:key.gap,match:key.match}
  })
  const holds=checks.flatMap(c=>Object.entries(c.checks).filter(([,v])=>v!=='pass'))
  return {status:holds.length?'hold':'pass',holds,checks,activities:expected.length,sessions:sessions.size,proof:hash(blocks)}

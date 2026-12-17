@@ -70,6 +70,16 @@ function info(id:number,k:number):Unit{
     return q('Own '+(k+1)+label+' v1 · '+s+'\nDraft v2 · '+bad,'변형문이 원문과 어긋나는 부분을 설명하고 다음 질문에 맞춰 원문 정보를 복원하세요. '+p,a!,w!+' 초안과 원문을 구분한 뒤 원문 근거를 인용해야 한다.')
    }
    if(id===40)return q('Reading '+label+'\n'+s,p!+' 처음 읽고 답한 뒤 근거를 원문에서 찾으세요.',a!,w!+' 첫 답과 인용에 각각 1점. 단서 제공 후의 정답은 독립 결과에서 제외한다.')
+   if(id===42&&k===5&&j===3)return q(
+    'Class note '+label+'\nDelivery costs two dollars. It is free only if you spend over thirty dollars.\nStudent claim · I spend thirty dollars, so I pay nothing for delivery.',
+    '정확히 30달러어치를 살 때 배송료는 얼마인가요? 기초반은 근거를 표시하고 심화반은 학생의 해석을 영어 원문으로 반박하세요.',
+    '2달러',
+    '“over thirty dollars”는 30달러를 넘어야 한다는 뜻이므로 정확히 30달러는 무료 조건에 맞지 않는다. “Delivery costs two dollars.”에서 기본 요금을 찾는다. 금액과 무료 조건을 적용한 근거를 각각 확인한다.')
+   if(id===42&&k===6&&j===3)return q(
+    'Class note '+label+'\nAfter the market closes, we will take down the tent only if the wind stops.\nStudent claim · We can take down the tent even if the wind is still blowing.',
+    '시장이 문을 닫은 뒤 천막을 걷으려면 날씨가 어떻게 되어야 하나요? 기초반은 근거를 표시하고 심화반은 학생의 해석을 영어 원문으로 반박하세요.',
+    '바람이 멎어야 한다.',
+    '“only if the wind stops”는 바람이 그쳐야 한다는 조건이다. 시장이 끝나도 바람이 계속 불면 천막을 걷지 않는다. 바람이 약해졌다는 답과 완전히 그쳤다는 답을 구별하고 근거 구절을 확인한다.')
    if(id===42)return q('Class note '+label+'\n'+s+'\nStudent claim · '+bad,p!+' 기초반은 근거를 표시하고 심화반은 학생의 해석을 영어 원문으로 반박하세요.',a!,w!+' 반박 예시 “'+s+'” 정확한 답과 반박 근거를 각각 확인한다.')
    if(id===44&&k===3&&j===3)return q(
     'Campus mail · Our filing cabinets were full. The principal gave us one requirement for the new system: next year’s forms had to fit in the same office without adding a single cabinet. We switched to online forms in March. In June, the accountant reported an unexpected drop in postage costs.\nYour classmate wrote, “'+bad+'”',
@@ -83,7 +93,12 @@ function info(id:number,k:number):Unit{
     'over는 초과를 뜻하므로 경계값인 30달러는 면제 대상이 아니다. 배송료 4달러, 초과 조건을 정확히 적용한 근거, 정중한 표현에 각각 1점을 준다.')
    return q('Campus mail · '+s+'\nYour classmate wrote, “'+bad+'”',p!+' 잘못된 해석을 바로잡는 정중한 영어 회신을 두 문장 이상 쓰세요.','Thanks for checking. '+s,w!+' 상대의 질문을 존중하고 핵심 사실을 바로잡은 영어 회신을 인정한다.')
  })
- const topic=cues[k]!,tip=teach[k]!
+ const topic=cues[k]!
+ const tip=id===42&&k===5
+   ? '“You can take one or two cards.”에서 허용하는 수를 동그라미로 그린다. 세 장을 집은 친구에게 어떤 말이 근거인지 보여 준다.'
+   : id===42&&k===7
+   ? '“I want a puppy. I have a fish.”에서 지금 기르는 동물은 무엇일까? want는 바람을, have는 지금 가진 것을 나타낸다. 두 동사를 각각 알맞은 그림에 연결한다.'
+   : teach[k]!
  if(id===33)return assemble(id,k,'Apex · '+topic,topic+' 단서를 먼저 시간 제한 없이 찾고 이후 제한 시간 안에도 구별한다.','자체 모의 연습. '+tip+' 첫 문항은 시간 제한 없이 한 번만 푼다. 나머지 세 문항은 각각 '+(25-k)+'초가 지나면 무응답도 그대로 남기고 시간 제한 없이 다른 색으로 다시 푼다.',tasks,'첫 문항에서는 근거를 정확히 찾았는지 확인한다. 나머지 문항에서 두 번째에만 맞혔다면 '+topic+' 단서를 찾는 순서부터 연습한다. 두 번 모두 틀리면 어휘와 해석을 먼저 확인한다.')
  if(id===38)return assemble(id,k,'두 판본의 '+topic,'원문의 '+topic+' 정보를 훼손한 변형을 찾는다.','기출 분석법 자체 모의. 실제 기출이나 연계 교재가 아니다. 외부 판본과 허가는 미확인이라 사용을 보류한다. '+tip,tasks,'자체 원전 코드와 v1을 보존한다. 다음 글에서 '+topic+' 정보만 바꾼 변형을 만들고 짝에게 반증을 요청한다.')
  if(id===40)return assemble(id,k,'첫 판단 기록 · '+topic,topic+' 판단과 근거 추적을 분리한다.','배치 참고용 자체 과제. A를 먼저 별지로 실시한다. 이후 진단과 형성 연습에서 다음 원리를 익힌다. '+tip+' B는 새 자료로 성취를 다시 확인한다.',tasks,'A와 B의 도움 여부 및 근거 점수를 대조한다. '+topic+' 하나의 성적으로 등급을 확정하지 않는다.')

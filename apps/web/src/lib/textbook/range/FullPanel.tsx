@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { StudioStudy } from '../StudioStudy'
 import { catalog } from './catalog'
+import { StoryRecall } from './StoryRecall'
 import { SkillCheck } from './SkillCheck'
 import { RangePlan } from './RangePlan'
 import type { Unit } from './types'
@@ -17,6 +18,7 @@ function save(file:string,data:unknown){
  a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 export function FullPanel(){
+ const [reader,setReader]=useState<'choose'|'read'|'recall'>('choose')
  const [ready,setReady]=useState(false)
  useEffect(()=>{setReady(true)},[])
  const [id,setId]=useState(''),[kind,setKind]=useState(19),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
@@ -29,7 +31,7 @@ export function FullPanel(){
   return data
  }
  async function run(action:string,input?:Record<string,unknown>){
-  setBusy(true);setMsg('처리 중…');setBook(undefined);setIndex(0);setMode('student');setReport(undefined)
+  setBusy(true);setMsg('처리 중…');setBook(undefined);setIndex(0);setReader('choose');setMode('student');setReport(undefined)
   try{
    const d=await request(action,input)
    if(d.report)setReport(d.report)
@@ -72,7 +74,8 @@ export function FullPanel(){
   {report&&<><p>{report.name} · {report.count}단원 / 편집 목표 {report.minimum} · {report.activities}문항 · 원문 묶음 {report.sourceFamilies}개</p>
    {report.extended&&report.extended.lengths.length>0&&<details open>
     <summary>실전 지문 범위</summary>
-    <p>{report.extended.start}~{report.count}단원 · 연습과 평가 합계 {report.extended.passages}편 · 지문당 {Math.min(...report.extended.lengths)}~{Math.max(...report.extended.lengths)}단어</p>
+    <p>{report.extended.start}~{report.count}단원 · 연습과 평가 합계 {report.extended.passages}{report.id===15?'개 지문':'편'} · 지문당 {Math.min(...report.extended.lengths)}~{Math.max(...report.extended.lengths)}단어</p>
+    {report.id===15&&<p>1~12단원은 단편 24편, 이후에는 두 장으로 이어지는 작품 {report.count-12}편입니다. 별도의 평가 단편 {report.count*2}편은 완독량에 더하지 않습니다.</p>}
     <p>서로 다른 지문에서 연속 12단어가 겹치면 제작을 보류합니다. 문항 지시문과 해설은 지문 길이에서 제외합니다.</p>
    </details>}
    {report.reading&&<details open>
@@ -90,7 +93,13 @@ export function FullPanel(){
     {report.comparison.rounds.map((r,i)=><p key={i}>{i+1}회 · 독해 {r.words}단어 · 듣기 {r.hearingPoints}점 · 독해 {r.readingPoints}점 · 정답 ①~⑤ 분포 {r.buckets.join(' / ')} · 다른 회차와 20단어 이상 연속 중복 {r.shared.length}문항</p>)}
    </details>}
    <details><summary>편집 기준과 출고 보류 사유</summary>{[...report.requirements,...report.gaps].map((s,i)=><p key={i}>{s}</p>)}</details></>}
-  {book&&<>
+  {book&&profile.id===15&&<div className="flex flex-wrap items-center gap-2">
+   {reader==='choose'&&<p>회상을 먼저 하려면 교재를 펼치지 마세요.</p>}
+   {reader!=='read'&&<button className={button} type="button" onClick={()=>setReader('read')}>{reader==='recall'?'회상 종료하고 교재 열기':'다독 교재 펼치기'}</button>}
+   {reader!=='recall'&&<button className={button} type="button" onClick={()=>setReader('recall')}>본문 가리고 이틀 뒤 회상</button>}
+  </div>}
+  {book&&profile.id===15&&reader==='recall'&&<StoryRecall key={book.edition} units={book.units}/>}
+  {book&&<div hidden={profile.id===15&&reader!=='read'} className="space-y-3">
    <div className="flex flex-wrap gap-2">{Object.keys(book.files).map(k=><button type="button" key={k} className={button} onClick={()=>setMode(k)} aria-pressed={mode===k}>{{student:'학습용',teacher:'지도안',a:'평가 A',b:'평가 B'}[k as 'student'|'teacher'|'a'|'b']}</button>)}
     <button type="button" className={button} onClick={()=>save(['everyEN',profile.id,mode,book.id,book.digest.slice(0,12),book.edition.slice(0,12)].join('-')+'.html',book.files[mode])}>{downloadLabel[mode]} HTML 다운로드</button></div>
    <p>원고 {book.digest.slice(0,12)} · 출력 판본 {book.edition.slice(0,12)}</p>
@@ -105,6 +114,6 @@ export function FullPanel(){
    {book.checks.map((v,i)=><p key={i}>{v.reason} {v.gap}</p>)}
    {profile.refs.map(([label,type,,url])=><a key={url} className="underline" target="_blank" rel="noreferrer" href={url}>{label} · {type}</a>)}
    <StudioStudy key={book.edition} digest={book.edition} verify={()=>request('study')}/>
-  </>}
+  </div>}
  </section>
 }

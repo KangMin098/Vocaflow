@@ -237,3 +237,31 @@ it('keeps each nonfiction context and its two assessed skills independent',()=>{
  const message=audit().blockers.join(' ')
  for(const issue of ['연속 12단어','해설 두 영역','발문 두 영역'])expect(message).toContain(issue)
 })
+
+it('enforces the reader progression and independent assessment ranges',()=>{
+ const u=fullUnits(15)
+ const audit=()=>inspectVolume(15,u,'테스트 원고')
+ expect(audit().minimum).toBe(16)
+ expect(inspectVolume(15,u.slice(0,-1),'테스트 원고').blockers).toContain('최소 단원 수 미달')
+ expect(audit().extended?.passages).toBe(64)
+ expect(audit().blockers).toEqual([])
+ u[0]!.a.text='Red.'.repeat(96)
+ u[4]!.b.text='blue '.repeat(99)
+ u[8]!.a.answer='① 사건'
+ u[12]!.steps[1]!.text=u[12]!.a.text
+ u[13]!.b.text=u[14]!.steps[0]!.text
+ const message=audit().blockers.join(' ')
+ for(const issue of ['95단어 초과','장면 구분','100단어 미만','정답 두 영역','255단어 미만','185단어 초과','연속 12단어'])expect(message).toContain(issue)
+})
+
+it('keeps a withdrawn key on hold without changing its signed evidence',()=>{
+ const units=fullUnits(42)
+ const blocks=syntheticVotes(units)
+ blocks[0]!.votes[2]!.promptHash='1d233f5b3832016e8f4bb601a806d68bbb4b5afbafb27310c4a81a4a17277220'
+ const before=JSON.stringify(blocks)
+ const result=verdict(units,blocks)
+ expect(result.status).toBe('hold')
+ expect(result.holds.map(([k])=>k)).toEqual(['6-B','7-B','8-A'])
+ expect(JSON.stringify(blocks)).toBe(before)
+ expect(result.proof).toBe(sha(before))
+})

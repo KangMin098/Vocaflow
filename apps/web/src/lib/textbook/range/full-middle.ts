@@ -402,8 +402,8 @@ function mix():Unit[]{
 }
 const media=[
  ['park','entries','visitors'],['website','page views','readers'],['library','loans','borrowers'],['station','trips','passengers'],
- ['museum','visits','guests'],['app','logins','users'],['radio show','plays','listeners'],['cafe','orders','customers'],
- ['festival','ticket purchases','buyers'],['gym','check-ins','members'],['pool','swims','swimmers'],['cinema','tickets sold','viewers'],
+ ['museum','visits','guests'],['app','logins','users'],['podcast','episode plays','people who listened to any part of a recorded episode at least once that month'],['cafe','orders','customers'],
+ ['festival','ticket purchases','buyers'],['gym','member check-ins','gym members who checked in at least once that month'],['pool','swims','swimmers'],['cinema','tickets sold','viewers'],
  ['clinic','appointments','patients'],['magazine','downloads','readers'],['video channel','views','viewers'],['bike service','rides','riders'],
  ['shop','transactions','shoppers'],['training site','tests taken','learners'],['music service','streams','listeners'],['gallery','admissions','visitors'],
  ['club','votes cast','voters'],['survey site','responses','respondents'],['game','sessions','players'],['helpline','calls','callers'],
@@ -417,23 +417,56 @@ function press():Unit[]{
  function view(j:number){
   const [name,count,people]=media[j]!,first=100+20*j,rise=j%2===0,second=rise?first*2:first/2
   const trend=rise?'doubled':'fell by half'
-  const title=upper(name!)+' news: The number of '+people+' '+trend+'.'
+  const lead=j%3===0?'From April to May 2025, the monthly number of distinct ':'The number of '
+  const title=upper(name!)+' news: '+lead+people+' '+trend+'.'
   const data='April 2025: '+first+' '+count+'. May 2025: '+second+' '+count+'.'
-  const note='One person or group can be counted several times. Unique identities are not recorded.'
-  return {title,data,note,trend,count,people,name}
+  const note=j===0?'Each person entering the park adds one entry, even in a group. A return visit adds another entry. No visitor IDs are recorded.'
+   :j===3?'Each passenger on each journey counts as one trip. Three passengers traveling together count as three trips. Repeat journeys also count. No passenger IDs are recorded.'
+   :name==='club'
+   ?'In this informal club poll, each member may vote more than once in the same month. Every vote counts. The club does not record who voted.'
+   :'The same person may appear in the count many times in a month. No personal identifiers are recorded.'
+  return {title,data,note,trend,count,people,name,first,second}
  }
  const test=(j:number)=>{
   const v=view(j)
+  if(v.name==='club')return q('모의 속보 2025-06-01 · A '+v.title+' B '+v.data+' C '+v.note,
+   'A를 B와 C로 검증해 영어 세 문장으로 발표하세요. 기간·단위·변화·확인 불가한 점을 포함하세요.',
+   'The number of votes cast doubled from '+v.first+' in April 2025 to '+v.second+' in May 2025. Members could vote repeatedly within each month, and the club did not record their identities. We cannot tell whether the number of individual voters doubled.',
+   '4월 500표에서 5월 1,000표로 늘어난 것은 표 수다. 한 회원의 같은 달 반복 투표가 허용되며 투표자 신원을 남기지 않는다. 회원 500명이 4월에 각 한 번, 5월에 각 두 번 투표해도 같은 결과가 나오므로 참여자 수가 두 배라고 단정할 수 없다. 기간과 표 수 변화, 반복 허용, 인원 변화 판단 유보가 담긴 동등한 표현도 인정한다.')
   return q('모의 속보 2025-06-01 · A '+v.title+' B '+v.data+' C '+v.note,'A를 B와 C로 검증해 영어 세 문장으로 발표하세요. 기간·단위·변화·확인 불가한 점을 포함하세요.',
    'From April to May 2025, the count of '+v.count+' '+v.trend+'. The records allow repeat counts. We cannot confirm the claim about the number of '+v.people+'.',
-   'B는 '+v.count+' 단위다. C가 중복 가능성을 밝히므로 사람이나 집단의 수까지 단정할 수 없다. 기간과 방향, 중복 가능성, 판단의 유보가 모두 드러나는 대체 표현을 허용한다.')
+   'B는 '+v.count+' 단위다. C가 중복 가능성을 밝히므로 실제 인원수까지 단정할 수 없다. 기간과 방향, 중복 가능성, 판단의 유보가 모두 드러나는 대체 표현을 허용한다.')
  }
  return Array.from({length:8},(_,i)=>{
   const v=view(3*i)
+  const detail=i===2?{
+   note:'The app logs one play each time a recorded episode starts. One listener may replay an episode. Several people may listen together on one device. The log does not identify the people listening.',
+   target:'녹음된 에피소드의 일부라도 해당 월에 실제로 들은 서로 다른 사람 수',
+   measure:'녹음된 에피소드의 재생 시작 횟수',
+   contrast:'한 사람이 여러 번 재생할 수도, 한 번의 재생으로 여러 명이 함께 들을 수도 있다. 재생 기록에는 실제 청취자가 표시되지 않는다.',
+   method:'함께 들은 사람을 한 명씩 포함하고, 같은 사람이 여러 번 들어도 그달에 한 번만 센다.',
+   exclude:'재생 기록만으로는 한 기기로 함께 들은 사람들을 구분할 수 없다.',
+  }:i===3?{
+   note:'Only members can check in. Each visit adds a check-in, even on a return visit that day. The log contains no member IDs. Registered members who never visit have no check-ins.',
+   target:'그달 한 번 이상 실제로 체크인한 서로 다른 회원 수',
+   measure:'회원의 체크인 횟수',
+   contrast:'회원 한 명이 같은 날 다시 방문해도 기록이 추가된다. 등록만 하고 한 번도 체크인하지 않은 회원은 제목의 집계 대상이 아니다.',
+   method:'매월 체크인한 회원만 대상으로 삼고, 같은 회원이 여러 번 방문해도 그달에 한 번만 센다.',
+   exclude:'전체 등록 회원 수로는 그달 실제 방문한 회원 수를 알 수 없다. 현재 장부에는 회원 식별 정보가 없다.',
+  }:null
+  const check='Claim to check · '+v.title+'\nCounting policy · '+(detail?.note??v.note)+'\nMonthly records · '+v.data
   return unit(32,at(i)+' · '+v.name+' 보도 점검','제목이 가리키는 대상과 집계 대상을 구별해 공개 발언을 고친다.',
     '2025년 6월 1일자 자체 모의 뉴스다. 외부 보도·실제 기관 수치가 아니며 실제 시사 인용은 원출처 확인 전까지 보류한다. 제목의 명사와 집계 단위를 나란히 놓는다.',
-    q(v.title+' '+v.data,'제목과 장부가 세는 대상을 순서대로 적으세요.',v.people+' / '+v.count,'제목에 나온 대상과 기록의 단위가 다르다. 수치 변화 자체와 그 해석을 나눈다.'),
-    q(v.name+' · Counting policy: '+v.note,'앞의 주장을 점검하려면 어떤 추가 집계가 필요한가요?','월별로 중복을 제외한 '+v.people+' 수','같은 주체가 여러 번 기록될 수 있으므로 '+v.count+' 합계만으로는 판단할 수 없다.'),
+    detail?q(v.title+'\n'+v.data+'\n'+detail.note,'제목의 월별 인원에 포함되는 조건과 장부가 세는 단위를 순서대로 적으세요.',
+     detail.target+' / '+detail.measure,'제목은 '+detail.target+'를 말한다. 장부의 단위는 '+detail.measure+'다. '+detail.contrast)
+    :q(v.title+' '+v.data,'제목과 장부가 세는 대상을 순서대로 적으세요.',v.people+' / '+v.count,'제목에 나온 대상과 기록의 단위가 다르다. 수치 변화 자체와 그 해석을 나눈다.'),
+    detail?q(check,'2025년 4월과 5월 당시 별도 조사를 계획했다면, 매월 어떤 사람을 어떻게 세어야 제목을 검증할 수 있었을까요? 제시된 장부만으로 판단할 수 없는 이유도 적으세요.',
+     '각 달의 '+detail.target+'를 따로 집계한다. '+detail.method+' '+detail.contrast,
+     detail.exclude+' '+detail.method+' 5월 인원이 4월의 '+(v.trend==='doubled'?'두 배':'절반')+'인지 대조한다. 대상, 월별 중복 처리, 장부의 한계를 모두 설명한 같은 뜻의 답도 인정한다.')
+    :q(check,
+     '2025년 4월과 5월이 시작되기 전에 별도 조사를 설계한다고 가정하세요. 제목을 검증하려면 매월 누구를 세고, 같은 사람을 구별해 중복을 제거하는 방법으로 무엇을 쓸 수 있을까요?',
+     '2025년 4월과 5월 각각 서로 다른 '+v.people+' 수. 예를 들어 해당 월에 한 사람당 고유한 조사 코드를 하나씩 부여해 그 사람의 모든 조사 기록에 같은 코드를 붙인다. 각 달의 기록에서 같은 코드는 한 번만 세어 두 달의 인원수를 비교한다.',
+     '같은 사람이 한 달에 여러 번 기록될 수 있어 '+v.count+' 합계만으로는 '+v.people+' 수의 변화를 알 수 없다. 사람마다 구별되는 코드를 써서 각 달에 한 번만 센 뒤 5월 인원이 4월의 '+(v.trend==='doubled'?'두 배':'절반')+'인지 확인한다. 기존 장부의 합계로는 복원할 수 없으므로 당시의 별도 개인별 집계 근거가 필요하다. 예시 외에도 같은 달에 사람별 중복을 뺄 수 있는 절차를 설명하면 인정한다. 두 달을 합쳐 한 번만 세면 월별 비교가 불가능하다.'),
     test(3*i+1),test(3*i+2),'청중에게 다른 가능한 설명 하나를 부탁하고 확실한 진술과 가정을 나눠 다시 발표한다. '+review(i))
  })
 }

@@ -93,3 +93,19 @@ it('rejects padded passages sharing twelve consecutive words and short transfer 
  expect(passageAudit(29,u).blockers.join(' ')).toMatch(/연속 12단어/)
  expect(passageAudit(29,u).blockers.join(' ')).toMatch(/단어 미만/)
 })
+
+it('makes each fact checking task self-contained and distinguishes people from records',()=>{
+ const units=fullMiddle(32)
+ for(const u of units){
+  const [first,second]=u.steps
+  const headline=first!.text.split('2025, the monthly number of distinct ')[1]!.split('.')[0]
+  expect(headline).toBeTruthy()
+  expect(second!.text).toContain('the monthly number of distinct '+headline)
+  expect(second!.text).toContain('Counting policy')
+  expect(second!.text).toContain('Monthly records')
+  expect(second!.text).not.toContain('person or group')
+  expect(second!.prompt).not.toContain('앞의 주장')
+  expect(second!.answer).toMatch(/코드|한 번만/)
+ }
+ expect(units[6]!.b.text).toContain('may vote more than once')
+})

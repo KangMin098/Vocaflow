@@ -1,3 +1,7 @@
+import { tales01 } from './tales-01'
+import { tales05 } from './tales-05'
+import { tales09 } from './tales-09'
+import { tales13 } from './tales-13'
 import { facts01 } from './facts-01'
 import { facts05 } from './facts-05'
 import { facts09 } from './facts-09'
@@ -356,27 +360,8 @@ function fluency(){
     '오류가 난 낱말을 짧은 덩어리로 나눕니다. 다음 단원에서 의미 이해를 유지한 상태로 정확도를 비교합니다. 서로 다른 글의 시간만으로 향상을 판단하지 않습니다.')
  })
 }
-const plots=[
- '학교 가는 길|The bus was late|Mina walked to school|학교 버스가 늦어 Mina는 걸어서 등교했다.|The road was closed|Sam took another route|길이 막혀 Sam은 다른 길로 갔다.|The bike had a flat tire|Leo took the bus|타이어에 바람이 빠져 Leo는 버스를 탔다.',
- '점심 준비|The fridge was empty|Dad went shopping|냉장고가 비어 아빠가 장을 보러 갔다.|The bread was old|Kim made rice instead|빵이 오래돼 Kim은 대신 밥을 지었다.|The soup was hot|May waited before eating|수프가 뜨거워 May는 기다렸다가 먹었다.',
- '동네 운동회|The field was wet|Our team played indoors|운동장이 젖어 팀은 실내에서 경기했다.|The ball was missing|The players borrowed one|공이 없어 선수들은 공을 빌렸다.|The sun was bright|Jo put on a cap|햇빛이 강해 Jo는 모자를 썼다.',
- '조용한 공간|The room was noisy|Tia moved upstairs|방이 시끄러워 Tia는 위층으로 옮겼다.|The library was full|Ben studied at home|도서관이 가득 차 Ben은 집에서 공부했다.|Nora’s music woke the baby|Nora put on headphones to keep the room quiet|음악에 아기가 깨서 Nora는 방을 조용하게 하려고 헤드폰을 썼다.',
- '여행 계획|The train was full|The family booked seats for tomorrow|열차가 만석이라 가족은 내일 좌석을 예약했다.|A storm was coming|The group postponed the hike|폭풍이 다가와 일행이 등산을 미뤘다.|The museum was closed|The tourists visited a park|박물관이 닫혀 관광객이 공원에 갔다.',
- '반려동물|The dog was thirsty|Ari filled a bowl with water|개가 목말라 Ari는 그릇에 물을 채웠다.|The cat was cold|June brought a blanket|고양이가 추워 June은 담요를 가져왔다.|The rabbit needed space|Jim built a larger pen|토끼에게 공간이 필요해 Jim은 더 큰 우리를 만들었다.',
- '과학 전시|The model was fragile|Lena put it in a padded box|모형이 깨지기 쉬워 Lena는 완충재가 든 상자에 넣었다.|The labels were too small|Bo printed larger ones|라벨이 작아 Bo는 더 크게 인쇄했다.|The experiment needed light|The class moved outside|실험에 빛이 필요해 반이 밖으로 옮겼다.',
- '공연의 밤|The lead singer lost her voice|Her friend sang in her place|주 가수의 목소리가 나오지 않아 친구가 대신 노래했다.|The drums were too loud|The band moved them farther back|북이 너무 커서 밴드는 북을 더 뒤로 옮겼다.|Many families could not get tickets|The actors added another show for them|여러 가족이 표를 구하지 못해서 배우들이 공연을 추가했다.']
 function stories(){
- return plots.map((s,n)=>{
-   const [name,x,y,summary,...other]=split(s)
-   return unit(15,name!,'문제가 된 조건과 인물이 취한 행동을 이어 짧게 요약합니다.',
-    '첫 장에서 문제를 적고 다음 장에서 달라진 행동을 찾아요. 인물과 행동이 그대로인지 확인한 뒤 한 문장으로 줄입니다.',
-    [t('Chapter 1 · '+x+'.','어떤 문제가 생겼나요?',x!,'첫 장에 나온 조건을 확인합니다. 인물이 어떻게 할지는 아직 예상입니다.'),
-     t('Chapter 2 · '+y+'.','앞 장과 연결해 전체 내용을 요약하세요.',summary!,'문제와 행동을 둘 다 포함해야 합니다. 다른 말로 표현해도 좋습니다.'),
-     ...[0,3].map(j=>t('Scene 1 · '+other[j]+'.\nScene 2 · '+other[j+1]+' because of this.',
-       n<4?'두 장면을 읽고 어떤 문제 때문에 어떤 일이 생겼는지 말하세요.':'읽은 뒤 덮고 문제와 대응을 한 문장으로 요약하세요.',other[j+2]!,
-       '두 번째 장면의 this는 첫 장면의 상황입니다. 문제·대응이 맞아야 하고 원문을 그대로 외울 필요는 없습니다.'))],
-    '이틀 뒤 첫 장을 안 보고 다시 말합니다. 완독 여부와 문제·대응 회상을 구분하고, 사건 연결이 어려우면 두 장면을 다시 짝지어 읽습니다.')
- })
+ return [...tales01(),...tales05(),...tales09(),...tales13()]
 }
 function bridge(){
  return [...bridge01(),...bridge05(),...bridge09()]
