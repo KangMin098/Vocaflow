@@ -30,9 +30,10 @@
     --t2: #4f4a5c;
     --t3: #625d70;
     --t4: color-mix(in srgb, #4f4a5c 20%, transparent);
-    --bd: var(--tines-purple-20);
-    --bd-input: var(--tines-purple-10);
-    --bd-strong: var(--tines-purple-15);
+    /* 2026-12-17 두 명 채점 공통: 모든 카드·알약의 연보라 1px 테두리 = 기본 템플릿 인상. 선은 먹 기반 중립, 보라는 행동에만. */
+    --bd: color-mix(in srgb, #1f1b2b 11%, transparent);
+    --bd-input: color-mix(in srgb, #1f1b2b 22%, transparent);
+    --bd-strong: color-mix(in srgb, #1f1b2b 20%, transparent);
     --tint-lavender: var(--tines-purple-5);
     --tint-lavender-ink: var(--tines-purple-65);
     --tint-green: color(display-p3 .8767 .9214 .8862);
