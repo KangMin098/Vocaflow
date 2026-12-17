@@ -48,16 +48,36 @@ export async function loadGuideReadBooks(childId: string): Promise<string[]> {
   return finishedBookIds(await store.list(childId))
 }
 
+/** 홈과 제출 시점 모두 서버의 현재 섬을 사용한다. 단계 확인 실패 시 일반 읽기는 유지한다. */
+async function currentShelf(childId: string, now: Date) {
+  const reviewed = new Map<string, ExplorationUnit>()
+  const books = await loadGuideBooks(childId, now, reviewed)
+  const trials = new Map<string, ExplorationUnit>()
+  if (!reviewed.size) return { books, trials }
+  const { kidsCurriculumContext } = await import('./curriculum-server')
+  const context = await kidsCurriculumContext(childId, now).catch(() => null)
+  if (!context?.state.unitId) return { books, trials }
+  const { stairOfCourse } = await import('./receipt-response')
+  const island = stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands)
+  const { stemView } = await import('./stem-view-server')
+  const shelf = books.map(book => {
+    const unit = reviewed.get(book.id)
+    if (!unit || unit.island !== island) return book
+    trials.set(book.id, unit)
+    return { ...book, exploration: stemView(unit) }
+  })
+  return { books: shelf, trials }
+}
+
 export async function loadGuideBooksFor(childId: string): Promise<GuideBook[]> {
   await owned(childId)
-  return loadGuideBooks(childId, new Date(), new Map())
+  return (await currentShelf(childId, new Date())).books
 }
 
 export async function finishStemTrial(childId: string, bookId: string, response: StemResponse): Promise<StemResult> {
   if (!UUID.test(bookId) || !response || responseTooLarge(response)) throw bad()
   const { store } = await owned(childId)
-  const trials = new Map<string, ExplorationUnit>()
-  const books = await loadGuideBooks(childId, new Date(), trials)
+  const { books, trials } = await currentShelf(childId, new Date())
   const book = books.find(b => b.id === bookId)
   const unit = trials.get(bookId)
   if (!book || !unit) throw bad()

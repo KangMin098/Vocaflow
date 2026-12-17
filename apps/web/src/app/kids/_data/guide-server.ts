@@ -202,10 +202,9 @@ export async function loadGuideBooks(childId: string, now: Date = new Date(), tr
       if (!view?.guide || (!devOnly && view.narrationMissing && view.level <= 2)) return []
       if (stem && trials && book.stem && view.pages.length === book.illustrations?.length) {
         const unit = stem.reviewedTrial({ play_stem_unit: book.stem }, book.id, view.pages.length, dev)
-        if (unit && unit.island === view.guide.island) {
-          trials.set(book.id, unit)
-          view.exploration = stem.stemView(unit)
-        }
+        // 같은 그림책을 여러 섬에서 다르게 읽는다. 검수 자료는 서버에만 두고,
+        // 아이에게 보낼 탐험은 현재 교육과정의 섬으로 다시 고른다.
+        if (unit) trials.set(book.id, unit)
       }
       return [view]
     })

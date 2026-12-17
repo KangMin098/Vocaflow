@@ -1,0 +1,79 @@
+// apps/web/src/app/kids/_data/__tests__/stem-shelf.test.ts
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import trial from '@/lib/play-factory/__fixtures__/handoff/exploration-unit.json'
+import reading from '@/lib/play-factory/__fixtures__/handoff/find-count.json'
+import { finishStemTrial, loadGuideBooksFor } from '../guide-actions'
+
+const { save, context, owner, admin } = vi.hoisted(() => ({
+  save: vi.fn(), context: vi.fn(), owner: vi.fn(), admin: vi.fn(),
+}))
+vi.mock('server-only', () => ({}))
+vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: admin }))
+vi.mock('../profiles', () => ({
+  UUID: /^[a-f0-9-]{36}$/, guardianClient: async () => ({ db: {}, guardianId: 'guardian' }), ownedChild: owner,
+}))
+vi.mock('../guide-moments-store', () => ({ guideMomentsStore: () => ({ save }) }))
+vi.mock('../curriculum-server', () => ({ kidsCurriculumContext: context }))
+
+const child = '00000000-0000-4000-8000-000000000099'
+const unit = trial.curation_metadata.play_stem_unit
+const response = { revision: 3, wonder: 9, find: [13, 17, 18], really: [18], writing: unit.steps.say_write.options }
+const islands = Array.from({ length: 6 }, (_, i) => ({ levels: [{ unitIds: [`u${i + 1}`] }] }))
+const at = (unitId: string | null) => ({ state: { unitId }, catalog: { islands } })
+
+beforeEach(() => {
+  vi.stubEnv('NODE_ENV', 'development')
+  vi.stubEnv('PLAY_DEV_GUIDE_CHILD_IDS', child)
+  context.mockResolvedValue(at('u6'))
+  const row = { book_id: trial.bookId, status: 'draft', revision: 2,
+    elements: { level: 1, release: 'dev', guide: reading.elements.guide } }
+  const book = { id: trial.bookId, title: 'Pilot', stem: unit,
+    illustrations: Array.from({ length: 18 }, (_, i) => ({ url: `/page-${i}.jpg`, alt: 'Water.' })) }
+  admin.mockReturnValue({ from: (table: string) => {
+    const query = {
+      select: () => query, order: () => query, not: () => query,
+      in: () => table === 'library_books' ? { data: [book] } : query,
+      range: async () => ({ data: [row] }),
+    }
+    return query
+  } })
+})
+afterEach(() => { vi.unstubAllEnvs(); vi.resetAllMocks() })
+
+describe('탐험은 책의 일반 읽기 단계와 별개로 현재 학습자 섬에 맞춘다', () => {
+  it('opens the higher-level trial without changing the original reading or sending answers', async () => {
+    const [book] = await loadGuideBooksFor(child)
+    expect(book.guide?.island).toBe(1)
+    expect(book.exploration?.island).toBe(6)
+    expect(JSON.stringify(book.exploration)).not.toMatch(/answer|pages|reviews|parent/)
+    await expect(finishStemTrial(child, trial.bookId, response)).resolves.toMatchObject({ findCorrect: true })
+    expect(save).toHaveBeenCalledOnce()
+    expect(save.mock.calls[0][0].moments.exploration).toMatchObject({ writingMatched: true })
+  })
+  it('rechecks curriculum before saving and preserves ordinary books if the island cannot be resolved', async () => {
+    expect((await loadGuideBooksFor(child))[0].exploration).toBeDefined()
+    for (const id of ['u1', 'u4', null, 'unknown']) {
+      context.mockResolvedValue(at(id))
+      const [book] = await loadGuideBooksFor(child)
+      expect(book.guide).toBeTruthy()
+      expect(book.exploration).toBeUndefined()
+      await expect(finishStemTrial(child, trial.bookId, response)).rejects.toThrow()
+    }
+    context.mockRejectedValue(new Error('offline'))
+    expect((await loadGuideBooksFor(child))[0].exploration).toBeUndefined()
+    expect(save).not.toHaveBeenCalled()
+  })
+  it('requires ownership and the existing development branch before any trial lookup', async () => {
+    owner.mockRejectedValueOnce(new Error('denied'))
+    await expect(loadGuideBooksFor(child)).rejects.toThrow('denied')
+    expect(admin).not.toHaveBeenCalled()
+    vi.stubEnv('NODE_ENV', 'production')
+    expect(await loadGuideBooksFor(child)).toEqual([])
+    vi.stubEnv('NODE_ENV', 'development')
+    vi.stubEnv('PLAY_DEV_GUIDE_CHILD_IDS', '')
+    expect(await loadGuideBooksFor(child)).toEqual([])
+    await expect(finishStemTrial(child, trial.bookId, response)).rejects.toThrow()
+    expect(context).not.toHaveBeenCalled()
+    expect(save).not.toHaveBeenCalled()
+  })
+})
