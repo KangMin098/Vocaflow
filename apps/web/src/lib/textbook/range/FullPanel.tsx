@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { StudioStudy } from '../StudioStudy'
 import { catalog } from './catalog'
 import { StoryRecall } from './StoryRecall'
+import { PublisherPanel } from './PublisherPanel'
 import { SkillCheck } from './SkillCheck'
 import { RangePlan } from './RangePlan'
 import type { Unit } from './types'
@@ -55,6 +56,7 @@ export function FullPanel(){
    <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('create')}>한 권 제작</button>
    <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('inventory')}>44종 구조 검사</button>
   </div>
+  {!!rows.length&&<PublisherPanel records={rows.map(r=>r.market)} download={data=>save('everyEN-market.json',{schema:'everyEN.market/1',publication:false,marketWin:null,records:data})}/>}
   {!!rows.length&&<details><summary>유형별 단원·문항 수</summary>{rows.map(r=><p key={r.id}>{r.id} {r.name} · {r.count}단원 · {r.activities}문항 · {r.blockers.join(' / ')||'구조 확인'}</p>)}</details>}
   <div className="flex flex-wrap gap-2">
    <input aria-label="정규권 판본 ID" className={button+' min-w-0 grow'} disabled={!ready||busy} placeholder="정규권 판본 ID" value={id} onChange={e=>{setId(e.target.value.trim());setBook(undefined);setReport(undefined);setMsg('')}}/>
@@ -110,6 +112,7 @@ export function FullPanel(){
    {profile.id!==37&&<><select aria-label="복습 단원" className={button+' max-w-full'} value={index} onChange={e=>setIndex(Number(e.target.value))}>{book.units.map((u,i)=><option key={i} value={i}>{i+1} {u.title}</option>)}</select>
    <SkillCheck key={book.edition} units={book.units} index={index}/>
    <RangePlan key={index} unit={book.units[index]!} digest={book.edition}/></>}
+   <PublisherPanel records={[book.report.market]}/>
    <h4 className="font-bold">같은 범위에서 비교하기</h4><p>{profile.measure}</p>
    {book.checks.map((v,i)=><p key={i}>{v.reason} {v.gap}</p>)}
    {profile.refs.map(([label,type,,url])=><a key={url} className="underline" target="_blank" rel="noreferrer" href={url}>{label} · {type}</a>)}

@@ -1,6 +1,6 @@
 import type { Task, Unit } from './types'
 
-// Insert after the five single-vowel lessons and before ck.
+// Insert after the eight single-vowel lessons and before ck.
 // These are print-to-speech tasks. There is no model audio in either independent reading.
 const read=(text:string,prompt:string,why:string):Task=>({text,prompt,answer:text,why})
 const first='한 번만 소리 내어 읽으세요. 잘 모르는 낱말도 스스로 읽어 보세요.'
@@ -58,5 +58,32 @@ export function vowelsExtra():Unit[]{
    b:story('Ron met Liz. Val had fun.','Ron, met, Liz, Val, had, fun의 모음은 o, e, i, a, a, u 순서입니다. 이름도 빠짐없이 읽어야 합니다.'),
    follow:'A를 먼저 기록하고 B는 다음 날에 처음 보여 줍니다. 각각 6점으로 기록한 뒤 틀린 단모음에 표시합니다. 자음만 틀린 경우는 모음 오류로 세지 않습니다. 둘 다 끝난 뒤에만 다시 읽습니다.',
   },
+ ]
+}
+
+// Revisit the same short vowel with a new onset or coda before mixed practice.
+export function singleVowelPractice():Unit[]{
+ const pair=(text:string,guide:string,independent=false):Task=>read(text,
+  independent?'처음 보는 두 낱말을 왼쪽부터 한 번 소리 내어 읽으세요.':'두 낱말을 읽으면서 바뀐 자리에 손을 대고, 다시 처음부터 끝까지 이어 읽으세요.',
+  guide+(independent?' 도움 없이 처음부터 정확히 읽은 낱말마다 1점입니다. 총 2점입니다. 모음과 자음의 오류를 구분하고, 다시 읽은 점수는 별도로 표시하세요.':' 가운데 소리가 그대로인지 확인합니다.'))
+ return [
+  {id:6,title:'a 소리로 읽기 · 끝소리와 첫소리 바꾸기',goal:'짧은 a를 유지하며 첫 자음과 끝 자음을 구별해요.',
+   teach:'낱말 sat에서 /s/와 /t/를 짚고 가운데 /æ/를 짧게 소리 내요. 다음에는 자음 한 글자만 바꿔요. 글자 이름 대신 소리를 이어 보세요. 예외어는 없습니다.',
+   steps:[pair('cat   cap','cat /kæt/과 cap /kæp/의 마지막 /t/와 /p/가 다릅니다.'),pair('map   mat','map /mæp/과 mat /mæt/에서는 끝소리가 /p/에서 /t/로 바뀝니다.')],
+   a:pair('bag   rag','bag /bæɡ/, rag /ræɡ/. 첫소리 /b/와 /r/를 구별합니다.',true),
+   b:pair('fan   van','fan /fæn/, van /væn/. /f/와 /v/를 구별하고 n 앞의 자연스러운 모음 변화는 인정합니다.',true),
+   follow:'끝소리를 빠뜨리면 마지막 칸에 손을 놓고 멈춰요. 첫소리가 달랐다면 처음 칸을 바꾸며 두 낱말을 다시 읽어요.'},
+  {id:6,title:'e 소리로 읽기 · 같은 끝소리 찾기',goal:'짧은 e를 글자 이름으로 읽지 않고 자음 사이에서 연결해요.',
+   teach:'Ben /bɛn/의 세 소리를 손가락으로 하나씩 세고 붙여요. 가운데는 짧은 /ɛ/입니다. 첫 글자가 달라져도 가운데 소리를 유지해요. 예외어는 없습니다.',
+   steps:[pair('men   pen','men /mɛn/, pen /pɛn/. 첫 자음이 /m/에서 /p/로 바뀝니다.'),pair('ten   den','ten /tɛn/, den /dɛn/. 혀 위치를 유지하고 첫소리의 차이를 들어 봅니다.')],
+   a:pair('jet   net','jet /dʒɛt/, net /nɛt/. 첫 자음이 달라도 끝의 /t/를 살립니다.',true),
+   b:pair('leg   peg','leg /lɛɡ/, peg /pɛɡ/. 첫소리를 바꾸고 끝소리 /ɡ/를 유지합니다. 지역별 자연스러운 모음 차이는 허용합니다.',true),
+   follow:'처음 소리에서 막혔는지 가운데 모음에서 막혔는지 나눠 기록합니다. 짧은 e가 들어간 새 카드로 다시 읽어 보세요.'},
+  {id:6,title:'u 소리로 읽기 · 모음을 지키며 연결하기',goal:'첫소리나 끝소리가 달라져도 가운데의 짧은 u를 유지해요.',
+   teach:'hum /hʌm/에서 가운데 /ʌ/를 짧게 내고 앞뒤 소리를 붙여요. 뒤에 불필요한 모음을 덧붙이지 않아요. 예외어는 없습니다.',
+   steps:[pair('bug   rug','bug /bʌɡ/, rug /rʌɡ/. 첫 자음이 /b/에서 /r/로 바뀝니다.'),pair('bun   sun','bun /bʌn/, sun /sʌn/. 첫 자음만 바뀝니다.')],
+   a:pair('hut   tub','hut /hʌt/, tub /tʌb/. 양끝 자음이 모두 달라집니다.',true),
+   b:pair('pug   jug','pug /pʌɡ/, jug /dʒʌɡ/. 끝에 모음을 붙이지 않습니다.',true),
+   follow:'가운데 글자만 보인 채 소리를 내고 첫 글자와 마지막 글자를 차례로 열어 이어 읽습니다. 다른 모음과 섞기 전에 처음 읽은 기록을 남겨요.'},
  ]
 }

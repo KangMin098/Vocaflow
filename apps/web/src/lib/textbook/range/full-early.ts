@@ -9,7 +9,7 @@ import { bridge01 } from './bridge-01'
 import { bridge05 } from './bridge-05'
 import { bridge09 } from './bridge-09'
 import { lettersExtra } from './full-letters-extra'
-import { vowelsExtra } from './full-vowels-extra'
+import { vowelsExtra, singleVowelPractice } from './full-vowels-extra'
 import type { Unit } from './types'
 
 type T=Unit['a']
@@ -160,7 +160,7 @@ function decoding(){
  'u|Gus can hum.|Gus can cut.|Run, Bud!|Hug Dad.',
  'e|Ben led Dan.|Jen fed Tim.|Get wet.|Yes, Meg!',
  'ck|Rick had jam.|Jack had gum.|Pick Nick.|Duck, Mack!',
- 'sh|Fish rush.|Ships rock.|Shut it.|Dash, Josh!',
+ 'sh|Fish rush.|Ships rock.|Shop, Mel!|Dash, Josh!',
  'ch|Chad can nod.|Chip can hum.|Chat, Chet!|Chin up!',
  'st|Stan can rest.|Stan can stack.|Step back.|Stop, Deb!',
  'nd|Ben can mend.|Kim can send it.|Bend, Ted!|Stand, Ken!',
@@ -185,7 +185,7 @@ function decoding(){
   const [focus,...sets]=split(row)
   const grapheme=focus!,sound=sounds[grapheme]!
   const progress=rows.slice(0,n+1).map(x=>x.split('|')[0]!)
-  if(n>=5)progress.splice(5,0,'단모음 대조·전이·누적 확인')
+  if(n>=5)progress.splice(5,0,'a·e·u 자음 바꾸기','단모음 대조·전이·누적 확인')
   return unit(6,grapheme+' 소리로 읽기',grapheme+' 부분의 소리를 살려 낱말을 붙여 읽고 한 줄 전체를 혼자 읽습니다.',
    '진도표 · '+progress.join(' → ')+'. 미국 영어 기준으로 '+grapheme+' 부분은 '+sound+'입니다. '+tips[grapheme]+' 첫 연습에서 어른이 해당 글자를 짚고 소리를 낸 뒤 낱말 전체를 이어 읽어 줍니다. 쉼표 뒤의 이름은 부르는 말입니다. A와 B에서는 힌트나 시범을 주지 않습니다.'+(n>=6?' 이 과정에 나오는 복수형의 끝 s는 무성음 뒤에서 /s/, 유성음 뒤에서 /z/입니다.':''),
    sets.map((x,i)=>{
@@ -422,6 +422,6 @@ export function fullEarly(id:number):Unit[] {
   if(!Number.isInteger(id)||!build)throw Error('unsupported_early_profile')
   const units=build()
   if(id===3)units.splice(6,0,...lettersExtra())
-  if(id===6)units.splice(5,0,...vowelsExtra())
+  if(id===6)units.splice(5,0,...singleVowelPractice(),...vowelsExtra())
   return units
 }

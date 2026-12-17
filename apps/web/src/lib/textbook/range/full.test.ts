@@ -188,7 +188,10 @@ it('binds listening variants to both script and original and rejects damaged out
 
 it('keeps alphabet and short vowel expansion in the student edition', () => {
   expect(fullUnits(3)).toHaveLength(32)
-  expect(fullUnits(6)).toHaveLength(16)
+  expect(fullUnits(6)).toHaveLength(19)
+  const lessonVowels=fullUnits(6).filter(u=>/^[aeiou] 소리로 읽기/.test(u.title)).map(u=>u.title[0])
+  expect(lessonVowels.sort().join('')).toBe('aaeeiouu')
+  expect(inspectVolume(6,fullUnits(6),'테스트').blockers).toEqual([])
   expect(fullUnits(3).flatMap(u => [...u.steps, u.a, u.b]).every(t => t.audio)).toBe(true)
 })
 
@@ -208,8 +211,8 @@ it('covers five short vowels in every cumulative reading and keeps A/B words uns
   for (const t of [...mixed.steps, mixed.a, mixed.b]) {
     expect(new Set(t.text.toLowerCase().match(/[aeiou]/g))).toEqual(new Set('aeiou'))
   }
-  units[8]!.a.text = 'Dan hid.'
-  expect(inspectVolume(6, units, 'test').blockers).toContain('9단원 새 낱말 평가에 연습 낱말 재사용')
+  mixed.a.text = 'Dan hid.'
+  expect(inspectVolume(6, units, 'test').blockers).toContain('12단원 새 낱말 평가에 연습 낱말 재사용')
 })
 
 it('validates each reading, vocabulary and grammar task independently in the bridge course',()=>{
