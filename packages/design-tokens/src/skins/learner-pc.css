@@ -114,12 +114,10 @@
 
   /* Home uses acc55 for both headline and copy; Library/University use acc65. */
   /* hub-reference 의 보라 본문 재정의는 2026-12-14 제거 — 글자는 중립 먹(위 --t1). */
-  /* Book a demo uses a lavender page and a white form surface. */
-  :root[data-skin="tines"]:not([data-theme="dark"]):has(.auth-reference) { --bg: #ebe8fc; --canvas: var(--bg); --t1: #5d38ae; }
+  /* 인증 화면은 대문과 같은 크림 지면·먹 글자(2026-12-17 두 명 채점: 연보라 지면+보라 글자 = AI 템플릿 인상). */
   :root[data-skin="tines"]:not([data-theme="dark"]) .auth-reference__form { background: #fff; }
   :root[data-skin="tines"]:not([data-theme="dark"]) .auth-reference__form input:not([type="checkbox"]) { background: #fff; }
   :root[data-skin="tines"][data-theme="dark"] .auth-reference__form { background: var(--bg2); }
-  :root:has([data-learner-pc-color="tines"]) .auth-reference__art { --t1: var(--tint-lavender-ink); --t2: var(--t1); }
   :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu] {
     border: 1px solid color-mix(in srgb, var(--t1) 14%, transparent);
     --bdf: var(--t1);

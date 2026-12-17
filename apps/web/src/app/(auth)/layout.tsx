@@ -91,10 +91,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           열린 안내/자체 삽화와 폼 두 열로 표시하며, 중첩 Card의 테두리·그림자는 끈다. */}
       <main className="mx-auto flex w-full max-w-[1360px] flex-1 items-center justify-center px-4 py-8 sm:py-12 lg:px-10">
         <div className="auth-reference__grid grid w-full max-w-[920px] overflow-hidden rounded-[16px] border border-[color-mix(in_srgb,var(--ju)_14%,transparent)] bg-[var(--bg)] shadow-[0_20px_60px_color-mix(in_srgb,var(--t1)_5%,transparent)] lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
-          <div className="auth-reference__art tone-green hidden items-center justify-center p-10 lg:flex">
+          <div className="auth-reference__art hidden items-center justify-center p-10 lg:flex">
             <div className="hidden lg:block"><h2>{intro.title}</h2><p>{intro.body}</p></div>
             <Image src="/illustrations/tines/spot-welcome.webp" alt="" width={1328} height={1328} sizes="280px" className="h-auto w-[260px] select-none" />
-            <Image src="/illustrations/tines/scene-auth-v1.webp" alt="" width={1200} height={800} sizes="(min-width: 1024px) 520px, 50vw" className="reference-scene hidden select-none lg:block" />
+            <Image src="/illustrations/iso/read.webp" alt="" width={960} height={640} sizes="(min-width: 1024px) 520px, 50vw" className="reference-scene hidden select-none lg:block" />
           </div>
           <div className="auth-reference__form w-full [&>*]:!rounded-none [&>*]:!border-0 [&>*]:!shadow-none">{children}</div>
         </div>
