@@ -7,7 +7,8 @@ import type { Unit } from './types'
 import type { inspectVolume, verdict } from './full'
 
 type Report=ReturnType<typeof inspectVolume>
-type Book=ReturnType<typeof verdict>&{report:Report;edition:string;units:Unit[];files:Record<string,string>;media:{local:number;missing:number}}
+type Book=ReturnType<typeof verdict>&{id:string;digest:string;report:Report;edition:string;units:Unit[];files:Record<string,string>;media:{local:number;missing:number}}
+const downloadLabel:Record<string,string>={student:'학생용 학습지',a:'평가 A 문제지',b:'평가 B 문제지',teacher:'교사용 지도안·정답'}
 const button='rounded-md border border-[var(--bd)] min-h-11 px-3 py-2 disabled:opacity-50'
 function save(file:string,data:unknown){
  const a=document.createElement('a')
@@ -75,8 +76,10 @@ export function FullPanel(){
    <details><summary>편집 기준과 출고 보류 사유</summary>{[...report.requirements,...report.gaps].map((s,i)=><p key={i}>{s}</p>)}</details></>}
   {book&&<>
    <div className="flex flex-wrap gap-2">{Object.keys(book.files).map(k=><button type="button" key={k} className={button} onClick={()=>setMode(k)} aria-pressed={mode===k}>{{student:'학습용',teacher:'지도안',a:'평가 A',b:'평가 B'}[k as 'student'|'teacher'|'a'|'b']}</button>)}
-    <button type="button" className={button} onClick={()=>save(profile.id+'-'+mode+'.html',book.files[mode])}>현재 권 저장</button></div>
-   <p>출력 판본 {book.edition.slice(0,12)} · 인쇄하려면 저장한 HTML을 브라우저에서 열고 A4를 선택하세요. 페이지 번호가 겹치지 않도록 브라우저 머리글과 바닥글을 끄세요.</p>
+    <button type="button" className={button} onClick={()=>save(['everyEN',profile.id,mode,book.id,book.digest.slice(0,12),book.edition.slice(0,12)].join('-')+'.html',book.files[mode])}>{downloadLabel[mode]} HTML 다운로드</button></div>
+   <p>원고 {book.digest.slice(0,12)} · 출력 판본 {book.edition.slice(0,12)}</p>
+   <p>미리보기 응답은 저장되지 않으며 내려받은 파일의 응답란은 비어 있습니다. 이름·연락처 등 개인정보를 적지 마세요.</p>
+   <p>내려받은 HTML을 브라우저에서 열고 {mode==='teacher'?'':'응답을 작성한 뒤 창을 닫기 전에 '}인쇄(Ctrl/⌘+P)에서 A4와 ‘PDF로 저장’을 선택하세요. 머리글·바닥글을 끄고 긴 글의 끝이 잘리지 않았는지 확인한 뒤 내 기기에 저장하세요.</p>
    <p>음원 {book.media.local}개 · 대본 대체 {book.media.missing}개</p>
    <iframe title="정규권 미리보기" sandbox="" className="w-full h-[560px]" srcDoc={book.files[mode]}/>
    {profile.id!==37&&<><select aria-label="복습 단원" className={button+' max-w-full'} value={index} onChange={e=>setIndex(Number(e.target.value))}>{book.units.map((u,i)=><option key={i} value={i}>{i+1} {u.title}</option>)}</select>

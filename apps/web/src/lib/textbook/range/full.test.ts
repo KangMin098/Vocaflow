@@ -185,3 +185,29 @@ it('binds listening variants to both script and original and rejects damaged out
   await writeFile(original, 'next')
   expect(mediaInventory(units, root).hash).not.toEqual(edited.hash)
 })
+
+it('keeps alphabet and short vowel expansion in the student edition', () => {
+  expect(fullUnits(3)).toHaveLength(32)
+  expect(fullUnits(6)).toHaveLength(16)
+  expect(fullUnits(3).flatMap(u => [...u.steps, u.a, u.b]).every(t => t.audio)).toBe(true)
+})
+
+it('detects a previously taught anchor or target in independent phonics checks', () => {
+  for (const id of [3, 6]) {
+    const units = fullUnits(id)
+    const u = units[0]!
+    if (id === 3) u.a.audio = 'mat. cat. mop.'
+    else u.a.text = 'Dan ran.'
+    expect(inspectVolume(id, units, 'test').blockers).toContain('1단원 새 낱말 평가에 연습 낱말 재사용')
+  }
+})
+
+it('covers five short vowels in every cumulative reading and keeps A/B words unseen', () => {
+  const units = fullUnits(6)
+  const mixed = units.find(u => u.title.includes('다섯 단모음 누적 확인'))!
+  for (const t of [...mixed.steps, mixed.a, mixed.b]) {
+    expect(new Set(t.text.toLowerCase().match(/[aeiou]/g))).toEqual(new Set('aeiou'))
+  }
+  units[8]!.a.text = 'Dan hid.'
+  expect(inspectVolume(6, units, 'test').blockers).toContain('9단원 새 낱말 평가에 연습 낱말 재사용')
+})

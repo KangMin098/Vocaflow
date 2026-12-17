@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest'
 import {fullMiddle} from './full-middle'
 describe('middle volumes',()=>{
- for(const [index,min] of [10,12,12,10,8,8,10,8,8,10,10,8,12,8].entries())it('checks '+(index+19),()=>{
+ for(const [index,min] of [10,12,36,10,8,8,10,8,8,10,10,8,12,8].entries())it('checks '+(index+19),()=>{
   const id=index+19, units=fullMiddle(id)
   expect(units.length).toBeGreaterThanOrEqual(min)
   const texts=new Set(), words=new Set()

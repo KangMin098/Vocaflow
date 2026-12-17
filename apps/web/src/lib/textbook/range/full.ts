@@ -30,6 +30,7 @@ export function inspectVolume(id:number,units:Unit[],source:string){
  const profile=catalog[id-1]
  required(profile&&profile.id===id&&text(source)&&Array.isArray(units)&&units.length&&units.length<=80,'studio_volume')
  const blockers:string[]=[]
+ const priorWords=new Set<string>()
  const family=new Set<string>(), seen=new Set<string>(), audio=new Set<string>()
  const targets=new Set<string>()
  const enriched=units.map((u,i)=>{
@@ -50,6 +51,18 @@ export function inspectVolume(id:number,units:Unit[],source:string){
     const line=norm(t.audio)
     if(audio.has(line))blockers.push((i+1)+'단원 대본 중복')
     audio.add(line)
+   }
+  }
+  if(id===3||id===6){
+   const words=(v:string)=>v.toLowerCase().match(/[a-z]+/g)??[]
+   const taught=new Set(u.steps.flatMap(t=>words(id===3?t.audio||'':t.text)))
+   if(id===6){
+    for(const w of [...taught,...words(u.teach)])priorWords.add(w)
+   }
+   for(const t of [u.a,u.b]){
+    const tested=id===3?[...words(t.audio||'').slice(0,1),...words(t.answer)]:words(t.text)
+    if(tested.some(w=>(id===6?priorWords:taught).has(w)))blockers.push((i+1)+'단원 새 낱말 평가에 연습 낱말 재사용')
+    if(id===6)for(const w of tested)priorWords.add(w)
    }
   }
   if([1,3,7,8,10,23].includes(id)&&(!u.steps.some(t=>t.audio)||!u.a.audio||!u.b.audio))blockers.push((i+1)+'단원 듣기 누락')

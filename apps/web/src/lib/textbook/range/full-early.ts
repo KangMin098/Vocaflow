@@ -1,3 +1,5 @@
+import { lettersExtra } from './full-letters-extra'
+import { vowelsExtra } from './full-vowels-extra'
 import type { Unit } from './types'
 
 type T=Unit['a']
@@ -88,20 +90,20 @@ function soundPairs(){
  't|top tap pig|ten tea men|tip ship toy|tail dog tin',
  'b|ball bus sun|bat bag hat|boat goat bed|bug rug big',
  'at|cat hat cup|mat bat map|rat run sat|flat flag chat',
- 'ig|pig big pin|big wig duck|fig fan dig|big bag twig',
- 'en|hen ten hot|pen men pan|ten toy den|men milk then',
- 'un|sun run sit|run fun fan|run red spun|fun bat bun',
- 'op|mop top man|hop pop hat|top tea shop|pop pin stop',
- 'ake|cake lake can|make bake moon|lake lip snake|bake ball take']
+ 'ig|pig big pin|big wig duck|fig fan dig|jig bag twig',
+ 'en|hen ten hot|pen men pan|when toy den|wren milk then',
+ 'un|sun run sit|run fun fan|one red spun|done bat bun',
+ 'op|mop top man|hop pop hat|drop tea shop|chop pin stop',
+ 'ake|cake lake can|make bake moon|shake lip snake|wake ball take']
  return rows.map((row,n)=>{
   const [focus,...sets]=split(row), onset=n<6
   return unit(3,focus+' 소리 탐정',onset?'같은 첫 자음을 찾아 소리와 철자 이름을 구분합니다.':'첫소리가 달라도 모음부터 끝까지 닮은 낱말을 찾습니다.',
-   onset?'어른은 '+focus+'의 이름과 '+sets[0]!.split(' ')[0]+'의 첫 자음 소리를 구별해 보여 줍니다. 모음을 덧붙이지 마세요.':'어른은 첫 낱말('+sets[0]!.split(' ')[0]+')을 첫 자음과 뒤의 운율로 나누고 다시 붙입니다. 아이에게 글자를 읽게 하지 마세요.',
+   onset?'어른은 '+focus+'의 이름과 '+sets[0]!.split(' ')[0]+'의 첫 자음 소리를 구별해 보여 줍니다. 모음을 덧붙이지 마세요.':'어른은 첫 낱말('+sets[0]!.split(' ')[0]+')을 첫 자음과 뒤의 운율로 나누고 다시 붙입니다. 아이에게 글자를 읽게 하지 마세요.'+(focus==='un'?' 철자가 아닌 첫 자음 소리를 기준으로 합니다. 확인 문제에서 철자와 소리가 달라도 소리로만 판별하고, 끝날 때까지 예시나 힌트를 주지 않습니다.':''),
    sets.map((x,i)=>{
     const [base,yes,no]=x!.split(' '),pick=i<2?yes:no,other=i<2?no:yes
     const audio=[base,yes,no].join('. ')+'.'
     return t(labels(onset?'처음 듣는 소리':'끝까지 닮은 소리',i)+' · '+(n+1)+'번째 놀이',onset?'첫 낱말은 듣기만 해요. 두 번째와 세 번째 중 첫 낱말과 첫소리가 같은 하나만 골라 따라 말해요.':'첫 낱말은 듣기만 해요. 두 번째와 세 번째 중 첫 낱말과 끝소리 묶음이 같은 하나만 골라 따라 말해요.',
-      pick!,'첫 낱말은 비교 기준이므로 답에서 제외합니다. 기준 낱말 ‘'+base+'’에 맞는 답은 '+(i<2?'두':'세')+' 번째 낱말 ‘'+pick+'’입니다. 공통점은 '+(onset?'첫 자음':'모음부터 끝까지의 소리')+'입니다. 다른 후보 ‘'+other+'’에서는 그 소리가 다릅니다.',{audio})
+      pick!,'첫 낱말은 비교 기준이므로 답에서 제외합니다. 기준 낱말 ‘'+base+'’에 맞는 답은 '+(i<2?'두':'세')+' 번째 낱말 ‘'+pick+'’입니다. 공통점은 '+(onset?'첫 자음':'모음부터 끝까지의 소리')+'입니다. 다른 후보 ‘'+other+'’에서는 그 소리가 다릅니다.'+(base==='one'?' one은 자음 글자로 시작하지 않지만 소리는 /w/와 /ʌn/으로 나뉩니다. spun /spʌn/은 /sp/ 뒤가 /ʌn/으로 같습니다. 낯선 소리이므로 번호 선택을 먼저 기록하고 따라 말하기의 정확도와 구분하세요. 활동을 모두 끝낸 뒤 팽이가 돌았던 모습을 보여 주며 spun의 뜻을 알려 주세요.':''),{audio})
    }),'고른 말을 첫 자음 묶음과 남은 소리로 나누어 아이가 다시 합치게 합니다. 이전 시간의 기준과 오늘 기준을 섞지 않도록 먼저 알려 주세요.')
  })
 }
@@ -142,26 +144,48 @@ function patterns(){
 }
 function decoding(){
  const rows=[
- 'a|Dan sat.|Pam sat.|Tap Dad.|Pat Sam.',
+ 'a|Dan sat.|Pam sat.|Tag Sam.|Tap Nan.',
  'i|Tim hid.|Kim sat.|Sit, Sid!|Dig, Pip!',
- 'o|Tom ran.|Bob hid.|Hop, Rob!|Jog, Dot!',
- 'u|Gus dug.|Pup dug.|Run, Bud!|Hug Mum.',
- 'e|Ben met Dan.|Jen met Tim.|Get wet.|Pet Meg.',
- 'ck|Rick had jam.|Jack had gum.|Pick Nick.|Pack ham.',
+ 'o|Tom ran.|Tom hid.|Hop, Rob!|Nod, Dot!',
+ 'u|Gus can hum.|Gus can cut.|Run, Bud!|Hug Dad.',
+ 'e|Ben led Dan.|Jen fed Tim.|Get wet.|Yes, Meg!',
+ 'ck|Rick had jam.|Jack had gum.|Pick Nick.|Duck, Mack!',
  'sh|Fish rush.|Ships rock.|Shut it.|Dash, Josh!',
  'ch|Chad can nod.|Chip can hum.|Chat, Chet!|Chin up!',
  'st|Stan can rest.|Stan can stack.|Step back.|Stop, Deb!',
- 'nd|Ben can mend.|Kim can bend.|Lend cash.|Stand, Ken!',
+ 'nd|Ben can mend.|Kim can send it.|Bend, Ted!|Stand, Ken!',
  'ee|Bees hum.|Feet kick.|Feed sheep.|See Lee.',
  'ai|Jan can sail.|Rain hit Dan.|Wait, Gail!|Tails wag.']
+ const sounds:Record<string,string>={a:'/æ/',i:'/ɪ/',o:'/ɑ/',u:'/ʌ/',e:'/ɛ/',ck:'/k/',sh:'/ʃ/',ch:'/tʃ/',st:'/st/',nd:'/nd/',ee:'/i/',ai:'/eɪ/'}
+ const tips:Record<string,string>={
+  a:'입을 벌려 짧은 a를 내고 끝 자음으로 이어 줍니다. n이나 m 앞의 자연스러운 비음화도 인정합니다.',
+  i:'짧은 i를 글자 이름 /aɪ/로 읽지 않습니다.',
+  o:'미국 영어에서 짧은 o를 /ɑ/로 읽습니다. 긴 /oʊ/로 바꾸지 않습니다.',
+  u:'짧은 u를 /ʌ/로 읽고 글자 이름 /ju/와 구분합니다.',
+  e:'짧은 e를 /ɛ/로 읽고 짧은 i와 구분합니다.',
+  ck:'두 글자가 한 소리입니다. 끝에서 /k/를 두 번 내지 않습니다.',
+  sh:'두 글자를 가리키며 공기를 길게 내보내는 한 소리를 들려줍니다.',
+  ch:'두 글자를 한꺼번에 짚고 시작 부분이 막혔다 풀리는 한 소리를 들려줍니다.',
+  st:'어른이 /s/와 /t/를 따로 낸 뒤 모음을 끼우지 않고 이어 내는 모습을 보여 줍니다.',
+  nd:'낱말 끝에서 /n/과 /d/ 사이에 모음을 끼우지 않습니다.',
+  ee:'두 글자를 한 소리로 읽습니다. 짧은 i와 음질이 다른지 확인합니다.',
+  ai:'두 글자를 함께 짚고 /eɪ/로 이어 읽습니다.',
+ }
  return rows.map((row,n)=>{
   const [focus,...sets]=split(row)
-  return unit(6,focus+' 소리로 읽기','한 낱말을 소리로 나누고 붙인 뒤 표시 없이 한 줄을 읽습니다.',
-   '진도표 · 기본 자음과 짧은 모음에서 시작해 '+rows.slice(0,n+1).map(x=>x.split('|')[0]).join(' → ')+' 순으로 복습합니다. 쉼표 뒤의 이름은 부르는 말입니다. 연습에서만 어른이 먼저 읽어 줍니다. 평가에서는 힌트 없이 첫 낭독부터 기록합니다.'+(n>=6?' 여러 대상을 나타내는 끝 글자 s는 무성음 뒤에서 /s/, 유성음 뒤에서 /z/로 읽습니다.':'')+(focus==='st'?' st는 /s/와 /t/가 이어진 두 소리입니다. 어른이 /s/와 /t/를 따로 낸 뒤 모음을 끼우지 않고 이어 내는 모습을 보여 주세요.':''),
+  const grapheme=focus!,sound=sounds[grapheme]!
+  const progress=rows.slice(0,n+1).map(x=>x.split('|')[0]!)
+  if(n>=5)progress.splice(5,0,'단모음 대조·전이·누적 확인')
+  return unit(6,grapheme+' 소리로 읽기',grapheme+' 부분의 소리를 살려 낱말을 붙여 읽고 한 줄 전체를 혼자 읽습니다.',
+   '진도표 · '+progress.join(' → ')+'. 미국 영어 기준으로 '+grapheme+' 부분은 '+sound+'입니다. '+tips[grapheme]+' 첫 연습에서 어른이 해당 글자를 짚고 소리를 낸 뒤 낱말 전체를 이어 읽어 줍니다. 쉼표 뒤의 이름은 부르는 말입니다. A와 B에서는 힌트나 시범을 주지 않습니다.'+(n>=6?' 이 과정에 나오는 복수형의 끝 s는 무성음 뒤에서 /s/, 유성음 뒤에서 /z/입니다.':''),
    sets.map((x,i)=>{
     const words=x!.replace(/[.,!]/g,'').split(' ')
-    return t(x!,i>=2?'첫 낭독에서 두 낱말을 순서대로 읽었는지 각각 기록합니다. 목표 철자 '+focus+' 부분의 소리를 따로 확인합니다. 도움을 받거나 다시 읽은 결과는 첫 낭독 점수에 넣지 않습니다. 문장 부호는 읽지 않습니다.':focus==='st'?'첫 낱말 맨 앞의 두 글자를 손가락으로 짚고, 문장 전체를 한 번 소리 내어 읽으세요.':i<2?'첫 소리를 짚고 문장을 이어 읽으세요. 마지막 낱말을 다시 읽어 보세요.':'처음 보는 한 줄을 그림 없이 혼자 소리 내어 한 번 읽으세요.',
-      x!,i<2&&focus==='st'?'채점 대상은 문장 전체의 낭독입니다. Stan의 /s/와 /t/를 둘 다 살려 모음 없이 이어 읽는지 확인합니다. 첫 음소 /s/ 또는 자음군 /st/만 말하면 전체 문장을 다시 읽게 합니다.':'첫 낱말 '+words[0]+'부터 마지막 '+words[words.length-1]+'까지 빠뜨린 소리와 도움을 받은 낱말을 따로 셉니다. 속도만으로 통과시키지 않습니다.')
+    const targets=words.filter(w=>w.toLowerCase().includes(grapheme))
+    const prompt=i>=2?'처음부터 끝까지 두 낱말을 순서대로 혼자 소리 내어 한 번 읽으세요. 문장 부호는 말하지 마세요.':
+      i===0?'어른의 시범을 들으세요. 이 문장에서 '+grapheme+' 글자가 들어간 낱말을 모두 찾아 손가락으로 하나씩 짚으며 읽으세요. 그런 다음 문장 전체를 소리 내어 읽으세요.':
+      '이번에는 스스로 '+grapheme+' 부분을 모두 찾아보세요. 해당 낱말을 빠짐없이 읽고 문장을 처음부터 끝까지 읽으세요.'
+    const guide=targets.join('·')+'에서 '+grapheme+' 부분을 '+sound+'로 읽는지 확인합니다. '
+    return t(x!,prompt,x!,guide+(i>=2?'채점할 두 낱말은 다음과 같습니다. '+words.join(' · ')+'. 첫 낭독에서 순서대로 정확히 읽으면 낱말당 1점, 총 2점입니다. 도움을 받은 낱말이나 재시도는 첫 낭독 점수에 넣지 않습니다. 목표 철자 '+grapheme+' 부분의 오류는 다른 소리의 오류와 구분해서 표시합니다.':'목표 낱말만 말하면 나머지 낱말도 짚으며 한 줄 전체를 다시 읽게 합니다. 연습은 첫 낭독 점수에 포함하지 않습니다.'))
    }),'어려웠던 낱말의 모음과 끝 자음을 짚어 다시 읽습니다. 다음 첫 읽기에서는 연습한 문장을 그대로 쓰지 않습니다.')
  })
 }
@@ -454,5 +478,8 @@ export function fullEarly(id:number):Unit[] {
   const builders=[rhythm,()=>pictureUnits(2),soundPairs,()=>pictureUnits(4),patterns,decoding,spelling,readers,rolePlay,listening,dictionary,journals,observation,fluency,stories,bridge,interviews,letters]
   const build=builders[id-1]
   if(!Number.isInteger(id)||!build)throw Error('unsupported_early_profile')
-  return build()
+  const units=build()
+  if(id===3)units.splice(6,0,...lettersExtra())
+  if(id===6)units.splice(5,0,...vowelsExtra())
+  return units
 }

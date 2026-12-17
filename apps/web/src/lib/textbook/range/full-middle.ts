@@ -1,3 +1,4 @@
+import { grammarExtra } from './full-grammar-extra'
 import type { Task, Unit } from './types'
 import { fullVerbs } from './full-verbs'
 
@@ -545,7 +546,7 @@ export function fullMiddle(id:number):Unit[]{
  switch(id){
  case 19:return fullVerbs()
  case 20:return phrases()
- case 21:return grammar()
+ case 21:return [...grammar(),...grammarExtra()]
  case 22:return meaning()
  case 23:return listening()
  case 24:return school()
