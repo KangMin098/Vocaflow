@@ -1,0 +1,186 @@
+{
+ "source": "play-book-questions",
+ "media": "/kids/media/book-questions",
+ "clips": [
+  {
+   "id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Who is waving?",
+   "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "pages": [
+    7,
+    2,
+    4
+   ],
+   "answerPage": 2,
+   "evidence": "waving"
+  },
+  {
+   "id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which child has both hands up?",
+   "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "pages": [
+    3,
+    5,
+    7
+   ],
+   "answerPage": 3,
+   "evidence": "clapping"
+  },
+  {
+   "id": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Who is stretching?",
+   "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "pages": [
+    1,
+    2,
+    4
+   ],
+   "answerPage": 4,
+   "evidence": "stretching"
+  },
+  {
+   "id": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal swims?",
+   "bookId": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+   "title": "The Lion Runs and the Cow Walks",
+   "pages": [
+    1,
+    8,
+    3
+   ],
+   "answerPage": 3,
+   "evidence": "duck swims"
+  },
+  {
+   "id": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal trots?",
+   "bookId": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+   "title": "The Lion Runs and the Cow Walks",
+   "pages": [
+    5,
+    6,
+    7
+   ],
+   "answerPage": 6,
+   "evidence": "horse trots"
+  },
+  {
+   "id": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal slithers?",
+   "bookId": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+   "title": "The Lion Runs and the Cow Walks",
+   "pages": [
+    7,
+    4,
+    2
+   ],
+   "answerPage": 7,
+   "evidence": "snake slithers"
+  },
+  {
+   "id": "72bbdcdb-057d-43eb-be71-b69f65db85ef-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "What tool does Ngee draw?",
+   "bookId": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+   "title": "Grandson Wants to Draw",
+   "pages": [
+    2,
+    4,
+    6
+   ],
+   "answerPage": 2,
+   "evidence": "hammer"
+  },
+  {
+   "id": "72bbdcdb-057d-43eb-be71-b69f65db85ef-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which animal does Ngee draw?",
+   "bookId": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+   "title": "Grandson Wants to Draw",
+   "pages": [
+    2,
+    4,
+    6
+   ],
+   "answerPage": 6,
+   "evidence": "cow"
+  },
+  {
+   "id": "72bbdcdb-057d-43eb-be71-b69f65db85ef-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows Grandpa talking to Ngee about his drawing?",
+   "bookId": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+   "title": "Grandson Wants to Draw",
+   "pages": [
+    4,
+    8,
+    6
+   ],
+   "answerPage": 8,
+   "evidence": "Grandpa says"
+  },
+  {
+   "id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43-q1",
+   "role": "model",
+   "lang": "en",
+   "text": "Who is resting in the shade of a palm tree?",
+   "bookId": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+   "title": "Palm tree",
+   "pages": [
+    5,
+    3,
+    7
+   ],
+   "answerPage": 3,
+   "evidence": "shade"
+  },
+  {
+   "id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43-q2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows people eating palm fruit?",
+   "bookId": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+   "title": "Palm tree",
+   "pages": [
+    4,
+    6,
+    7
+   ],
+   "answerPage": 4,
+   "evidence": "fruit"
+  },
+  {
+   "id": "7a97ce8d-a651-4fc8-855d-47fc68edcc43-q3",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows a roof made with palm leaves?",
+   "bookId": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+   "title": "Palm tree",
+   "pages": [
+    3,
+    4,
+    5
+   ],
+   "answerPage": 5,
+   "evidence": "thatch"
+  }
+ ]
+}

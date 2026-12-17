@@ -44,3 +44,17 @@ test('new STEM questions and corrected prompts preserve distinct choices and ori
   }
   assert.equal(changes.find(c => c.evidence === 'Spider').answerPage, 7)
 })
+
+test('next picture questions stay outside the paid batch and use three distinct options', () => {
+  const next = read('book-question-next.json').clips
+  const existing = new Set(['book-question-lines.json','book-question-stem.json'].flatMap(file => read(file).clips.map(c => c.bookId)))
+  assert.equal(next.length, 12)
+  assert.equal(new Set(next.map(c => c.id)).size, next.length)
+  for (const c of next) {
+    assert.ok(!existing.has(c.bookId))
+    assert.equal(next.filter(x => x.bookId === c.bookId).length, 3)
+    assert.ok(c.text.endsWith('?') && c.lang === 'en' && c.evidence && c.pages.includes(c.answerPage))
+    assert.equal(c.pages.length, 3)
+    assert.equal(new Set(c.pages).size, 3)
+  }
+})
