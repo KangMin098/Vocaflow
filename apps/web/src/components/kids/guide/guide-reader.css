@@ -7,6 +7,18 @@
 .guide-reader-mode:focus-visible,.guide-reader-tool:focus-visible,.guide-reader-word:focus-visible{outline:4px solid #2f7de1;outline-offset:3px}
 .guide-reader-page{margin:0;display:grid;gap:12px;justify-items:center}
 .guide-reader-picture{width:100%;height:52vh;max-width:100%;max-height:52vh;border-radius:18px;object-fit:contain}
+.reader-art{position:relative;display:grid;width:100%;min-width:0}
+.reader-art .reader-art-open{position:absolute;right:0;bottom:0;width:64px;height:64px;display:grid;place-items:center;color:#fff;background:transparent;border:0;cursor:zoom-in}
+.reader-art-open svg{box-sizing:content-box;background:#232340ea;border-radius:50%;padding:8px;box-shadow:0 0 0 2px white}
+.reader-art-dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100dvh;max-width:none;max-height:none;background:#191931;color:white;overflow:hidden}
+.reader-art-viewport{display:flex;overflow:auto;overscroll-behavior:contain;cursor:grab;user-select:none}
+.reader-art-viewport:active{cursor:grabbing}
+.reader-art .reader-art-dialog .reader-art-viewport img{flex:none;margin:auto;width:0;height:0;max-width:none;max-height:none;border-radius:0}
+.reader-art-tools{display:flex;justify-content:center;gap:8px;padding:8px 0 max(8px,env(safe-area-inset-bottom))}
+.reader-art-tools button{width:64px;height:64px;display:grid;place-items:center;border:none;border-radius:50%;color:white;background:#3f4062;cursor:pointer}
+.reader-art-tools button:last-child{background:#ffe590;color:#191931}
+.reader-art-tools button:disabled{opacity:.5}
+.reader-art button:focus-visible,.reader-art-viewport:focus-visible{outline:4px solid #46cbdc;outline-offset:-4px}
 .guide-reader-text{font-size:clamp(24px,3vw,34px);line-height:1.6;text-align:center;color:#2a2116;border-radius:14px;padding:4px 10px;transition:background-color var(--dur-2,.2s)}
 /* 한 줄에 들어가는 문장은 묶고 긴 문장은 낱말 단추의 크기를 유지하며 줄을 고른다. */
 .guide-reader-sentence{display:inline-block;max-width:100%;text-wrap:balance;vertical-align:middle;border-radius:10px}

@@ -15,6 +15,7 @@ import { useVoiceRecorder } from '../useVoiceRecorder'
 import { SpeakCheck } from '../activities/SpeakCheck'
 import type { BookReadMode, GuideReaderProps } from './guide-types'
 import './guide-reader.css'
+import { ReaderArt } from './ReaderArt'
 import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
 import { AudioLines, Speech, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
@@ -491,7 +492,12 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} />
     </div>
     <figure className="guide-reader-page">
-      {pageArt?.(page) ?? <img src={current.image} alt={current.imageAlt} className="guide-reader-picture" />}
+      {pageArt?.(page) ?? <ReaderArt key={page} src={current.image} alt={current.imageAlt} className="guide-reader-picture"
+        disabled={capturing} onOpen={() => {
+          if (controls && playingAudio && queue !== null && mode !== 'echo') {
+            if (!controls.paused) void controls.togglePause()
+          } else interrupt()
+        }} />}
       {mode === 'walk' && (koreanChildText(island) ? <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>
         : <p className="guide-reader-walk" role="note" aria-label="그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐."><Pointer size={40} aria-hidden /></p>)}
       {visibleText && <figcaption ref={rangeText} className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined} style={{ fontSize: `calc(clamp(24px, 3vw, 34px) * ${prefs.size})` }}>

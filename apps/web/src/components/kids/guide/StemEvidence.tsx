@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, Mic, Play, Speech, Square, Trash2, Volume2, X } f
 import type { GuideBook, PlayClip } from './guide-types'
 import { useVoiceRecorder } from '../useVoiceRecorder'
 import { useReaderSettings } from './ReaderSettings'
+import { ReaderArt } from './ReaderArt'
 
 type Page = GuideBook['pages'][number]
 
@@ -151,7 +152,12 @@ export function StemEvidence({ book, pages, play, stop, childId, onOpen }: {
       const page = book.pages[n - 1]
       if (!page) return null
       return <figure key={n} data-speaking={active?.startsWith(n + '-') || undefined}>
-        <img src={page.image} alt={page.imageAlt} />
+        <ReaderArt src={page.image} alt={page.imageAlt} label={n + '쪽 그림 확대'} onOpen={() => {
+          ticket.current++
+          stop()
+          setActive(null)
+          setFailed(false)
+        }} />
         <figcaption style={{ fontSize: `${prefs.size}em` }}>
           {onOpen ? <button type="button" className="stem-open-page" onClick={() => {
             ticket.current++
