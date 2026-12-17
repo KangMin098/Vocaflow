@@ -4,7 +4,7 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **6** (판 6 = 2026-12-16 탐험 유닛 모양 · 판 1~5 칸은 그대로)
+현재 판: **7** (판 7 = 2026-12-17 글 없는 그림책 `elements.wordless` · 판 1~6 칸은 그대로)
 
 ## 판 1
 
@@ -206,6 +206,24 @@ elements.premeet?
 
 `apps/web/src/lib/play-factory/__fixtures__/handoff/exploration-unit.json` — The Case of the Missing Water(`d0f4b721-…`) 개정 3, 개발 DB 값 그대로(`editors` 계정 id 만 뺌). 최상위 `_handoff` 는 견본 설명. 시범 3권(The Mango Tree · Busy Ants · Missing Water)이 같은 모양으로 개발 DB 에 있다.
 
+## 판 7 (2026-12-17 · 글 없는 그림책 0단계)
+
+판 1~6 칸은 하나도 바꾸지 않았다. 아래는 **선택 칸**이다 — 없으면 앞 판 그대로 읽고 검사한다(회귀: `book-bundle.test.ts` 「글 없는 책(판 7 wordless)」).
+
+### 20. 글 없는 책 그림 설명 — `elements.wordless`
+
+```
+elements.wordless?
+├─ version: 1
+├─ scenes[]  { illustration(0부터) · describe_en(그림을 보고 쓴 쉬운 영어 한 문장, 3~160자) · words[1~4](그 그림에서 가리킬 낱말, describe_en 안) }  — 3장 이상, 삽화 중복 없음
+└─ judged    { kind 'human'|'ai_review' · ai_model(ai_review 필수) · images_viewed: true · at · by? }
+```
+
+- 쓰는 책: 쪽 글(`illustrations[].alt`)이 있는 쪽이 1쪽 이하(`isWordlessBook`). 글 있는 책에 넣으면 검사가 막는다.
+- 검사(`checkBookBundle`): 쪽 글 자리에 `describe_en` 을 근거로 쓴다 — `opening.word` 는 그 삽화 설명 안, `words` 는 `scenes[].words` 안(그림에서 가리킬 수 있는 낱말만), 이해 질문 선택지는 설명이 있는 삽화만. Play 범위·관문 낱말도 설명 글에서 찾는다(`bundleContext`).
+- `describe_en` 은 낱말 근거이고 원문이 아니다 — 앱은 이것을 책 글(page_words·낭독)로 보여 주지 않는다. 이 책들은 낭독·쪽 글·내용 질문 재료가 없어 지금 오늘의 책(`bundleToTodayBook`) 후보가 아니다.
+- 드레인: `scripts/play/bundle/wordless-drain.mts`(export 삽화 내려받기 → 그림 보고 채우기 `drain/wordless/_PROMPT.md` → import 검사·draft 저장).
+
 ## 요청 (앱 세션이 적는다)
 
 | 날짜 | 요청 | 이유 | 상태 |
@@ -227,3 +245,4 @@ elements.premeet?
 | 3 | 2026-12-15 | 미리 만날 낱말 `elements.premeet`(readPremeet), 낱말 클립 id `word/<w>`·`word/<w>@<bookId>`, 색인 `sha256` 맵(선택), 층 표시 curriculum·story, `guide.names` 인물 이름 — 모두 선택 칸, 판 1 견본 그대로 읽힘 |
 | 5 | 2026-12-16 | 수 이어 세기 클립 `count/1-<n>`(1~20) 색인 항목, 색인 `sha256` 맵·`narration_v2` 해시 채우기 도구, `premeet.words[].book_count`(발행 책 권수) — 모두 선택 칸, 앞 판 견본 그대로 읽힘 |
 | 6 | 2026-12-16 | 탐험 유닛 `library_books.curation_metadata.play_stem_unit`(`ExplorationUnit` v1 · `readStemUnit`) — 다섯 걸음·보호자 칸·개정·관문, 견본 exploration-unit.json. 꾸러미 칸 변경 없음, 판 1~5 견본 그대로 읽힘 |
+| 7 | 2026-12-17 | 글 없는 그림책 그림 설명 `elements.wordless`(scenes·judged, `isWordlessBook`·`checkWordlessLayer`) — 낱말 근거 = 그림 설명, 선택 칸, 앞 판 그대로 |

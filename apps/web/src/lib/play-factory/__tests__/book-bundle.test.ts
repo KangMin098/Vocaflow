@@ -59,3 +59,52 @@ describe('checkBookBundle', () => {
     expect(bundleSha256(reordered)).toBe(bundleSha256(good))
   })
 })
+
+describe('checkBookBundle — 글 없는 책(판 7 wordless)', () => {
+  const blank = { pageCount: 5, bookTexts: ['', '', '', '', ''], allowed: new Set(['dog', 'ball', 'red', 'boy', 'cat', 'bed', 'a', 'the', 'is', 'i', 'see', 'has', 'on', 'big']), hasApprovedEdition: false }
+  const wordless = {
+    version: 1 as const,
+    scenes: [
+      { illustration: 0, describe_en: 'A boy has a red ball.', words: ['boy', 'ball'] },
+      { illustration: 1, describe_en: 'A big dog sees the ball.', words: ['dog'] },
+      { illustration: 2, describe_en: 'A cat is on the bed.', words: ['cat', 'bed'] },
+    ],
+    judged: { kind: 'ai_review' as const, ai_model: 'claude-opus-5.5', images_viewed: true as const, at: '2026-12-17T00:00:00Z' },
+  }
+  const w: PlayBookBundleElements = {
+    ...good,
+    opening: { illustration: 1, word: 'dog' },
+    words: ['boy', 'ball', 'dog', 'cat'],
+    questions: [{ prompt_ko: '공은 누가 가졌나요?', choices: [0, 2], answer: 0 }, { prompt_ko: '침대 위에 누가 있나요?', choices: [1, 2], answer: 1 }],
+    talk_card: { question_ko: '무엇이 보이니?', answer_en: 'I see a big dog.' },
+    wordless,
+  }
+  it('passes with scene descriptions as word evidence', () => {
+    expect(checkBookBundle(w, blank)).toEqual({ passed: true, issues: [] })
+  })
+  it('without wordless the same bundle fails on a blank book (old contract unchanged)', () => {
+    const { wordless: _x, ...old } = w
+    void _x
+    expect(checkBookBundle(old, blank).passed).toBe(false)
+  })
+  it('rejects words that are not pointable scene words, and opening word outside its scene', () => {
+    const r = checkBookBundle({ ...w, words: ['boy', 'ball', 'red'], opening: { illustration: 0, word: 'dog' } }, blank)
+    expect(r.issues.join()).toContain('"red" 는 그림에서 가리킬 낱말')
+    expect(r.issues.join()).toContain('"dog" 는 삽화 0 그림 설명에 없다')
+  })
+  it('rejects questions on undescribed pictures, bad scenes and missing judgement', () => {
+    const r = checkBookBundle({ ...w, questions: [{ prompt_ko: '어디 있나요?', choices: [3, 0], answer: 1 }, w.questions[1]], wordless: { ...wordless, scenes: [...wordless.scenes, { illustration: 2, describe_en: 'x', words: ['moon'] }], judged: { ...wordless.judged, images_viewed: false as unknown as true } } }, blank)
+    const s = r.issues.join('|')
+    expect(s).toContain('그림 설명 없는 삽화 3')
+    expect(s).toContain('삽화 2 중복')
+    expect(s).toContain('영어 설명 3~160자')
+    expect(s).toContain('설명에 없는 낱말 moon')
+    expect(s).toContain('판정 기록')
+  })
+  it('refuses wordless on a book that has page text', () => {
+    expect(checkBookBundle(w, { ...blank, bookTexts: ['A dog.', 'A cat.', '', '', ''] }).issues).toContain('글 없는 책: 쪽 글이 있는 책에는 wordless 를 쓰지 않는다')
+  })
+  it('a single credit page still counts as wordless', () => {
+    expect(checkBookBundle(w, { ...blank, bookTexts: ["Dog's Day Author: X", '', '', '', ''] })).toEqual({ passed: true, issues: [] })
+  })
+})

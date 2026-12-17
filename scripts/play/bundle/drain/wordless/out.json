@@ -1,0 +1,1401 @@
+{
+ "items": [
+  {
+   "bookId": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 1,
+      "describe_en": "A yellow bee flies over a big letter B.",
+      "words": [
+       "bee",
+       "yellow"
+      ]
+     },
+     {
+      "illustration": 2,
+      "describe_en": "A white cloud is in the blue sky.",
+      "words": [
+       "cloud",
+       "sky"
+      ]
+     },
+     {
+      "illustration": 4,
+      "describe_en": "A white egg sits in a nest.",
+      "words": [
+       "egg",
+       "nest"
+      ]
+     },
+     {
+      "illustration": 5,
+      "describe_en": "A yellow fish swims in the water.",
+      "words": [
+       "fish",
+       "yellow"
+      ]
+     },
+     {
+      "illustration": 11,
+      "describe_en": "A green leaf is next to a yellow letter L.",
+      "words": [
+       "leaf",
+       "green"
+      ]
+     },
+     {
+      "illustration": 12,
+      "describe_en": "A big moon is in the dark sky.",
+      "words": [
+       "moon",
+       "sky"
+      ]
+     },
+     {
+      "illustration": 17,
+      "describe_en": "Rain drops fall all around.",
+      "words": [
+       "rain"
+      ]
+     },
+     {
+      "illustration": 18,
+      "describe_en": "Yellow stars shine in the black sky.",
+      "words": [
+       "star",
+       "yellow"
+      ]
+     },
+     {
+      "illustration": 19,
+      "describe_en": "A big tree has green leaves.",
+      "words": [
+       "tree",
+       "green"
+      ]
+     },
+     {
+      "illustration": 20,
+      "describe_en": "A turtle and a fish swim under the water.",
+      "words": [
+       "turtle",
+       "fish"
+      ]
+     },
+     {
+      "illustration": 25,
+      "describe_en": "A white zebra with black lines runs.",
+      "words": [
+       "zebra",
+       "black"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 4,
+    "word": "egg"
+   },
+   "words": [
+    "bee",
+    "fish",
+    "moon",
+    "star",
+    "tree"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "물고기는 어느 그림에 있나요?",
+     "choices": [
+      5,
+      12,
+      19
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "달은 어느 그림에 있나요?",
+     "choices": [
+      1,
+      12,
+      25
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "얼룩말은 어느 그림에 있나요?",
+     "choices": [
+      4,
+      18,
+      25
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "글자 옆에 숨은 그림을 손가락으로 짚고 영어로 이름을 말해 봐요."
+   },
+   "home_mission_ko": "집 밖에서 나무나 구름을 찾아 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "하늘에서 무엇을 볼 수 있나요?",
+    "answer_en": "I see the moon and a star."
+   }
+  },
+  {
+   "bookId": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 0,
+      "describe_en": "A happy girl in a red shirt hugs her doll.",
+      "words": [
+       "girl",
+       "doll",
+       "red"
+      ]
+     },
+     {
+      "illustration": 1,
+      "describe_en": "The girl sits on the floor and brushes her doll's hair.",
+      "words": [
+       "doll",
+       "hair"
+      ]
+     },
+     {
+      "illustration": 2,
+      "describe_en": "The girl eats from a bowl and gives her doll some food.",
+      "words": [
+       "bowl",
+       "doll"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "The girl holds a yellow flower and her doll on the grass.",
+      "words": [
+       "flower",
+       "yellow",
+       "grass"
+      ]
+     },
+     {
+      "illustration": 4,
+      "describe_en": "The doll sits on a pink pillow with a yellow flower.",
+      "words": [
+       "doll",
+       "pink",
+       "flower"
+      ]
+     },
+     {
+      "illustration": 5,
+      "describe_en": "The girl washes her doll in a tub of water.",
+      "words": [
+       "water",
+       "doll"
+      ]
+     },
+     {
+      "illustration": 6,
+      "describe_en": "The girl in blue pajamas hugs her doll in red clothes.",
+      "words": [
+       "doll",
+       "blue",
+       "red"
+      ]
+     },
+     {
+      "illustration": 7,
+      "describe_en": "The girl sleeps in bed with her doll.",
+      "words": [
+       "bed",
+       "doll"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 7,
+    "word": "bed"
+   },
+   "words": [
+    "doll",
+    "flower",
+    "bowl",
+    "water",
+    "bed"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아이가 인형과 함께 자는 그림은 어느 것인가요?",
+     "choices": [
+      2,
+      7,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "노란 꽃은 어느 그림에 있나요?",
+     "choices": [
+      3,
+      5,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "인형을 물로 씻는 그림은 어느 것인가요?",
+     "choices": [
+      0,
+      7,
+      5
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "아침부터 밤까지, 아이가 인형과 한 일을 순서대로 짚어 봐요."
+   },
+   "home_mission_ko": "아끼는 인형이나 장난감을 들고 영어로 소개해 보기",
+   "talk_card": {
+    "question_ko": "아이는 무엇을 안고 있나요?",
+    "answer_en": "I see a girl."
+   }
+  },
+  {
+   "bookId": "0a567106-bcbe-483a-b62e-4a923ff87783",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 2,
+      "describe_en": "A dog sleeps by a gate next to a red car.",
+      "words": [
+       "dog",
+       "car",
+       "red"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A boy with a green bag walks with his mom past the dog.",
+      "words": [
+       "boy",
+       "bag",
+       "dog"
+      ]
+     },
+     {
+      "illustration": 6,
+      "describe_en": "The dog runs after a yellow bus.",
+      "words": [
+       "dog",
+       "bus"
+      ]
+     },
+     {
+      "illustration": 10,
+      "describe_en": "An orange cat sits on a yellow sign.",
+      "words": [
+       "cat",
+       "orange"
+      ]
+     },
+     {
+      "illustration": 11,
+      "describe_en": "The dog runs after the orange cat.",
+      "words": [
+       "dog",
+       "cat"
+      ]
+     },
+     {
+      "illustration": 13,
+      "describe_en": "Three dogs eat food on the street.",
+      "words": [
+       "dog",
+       "eat"
+      ]
+     },
+     {
+      "illustration": 14,
+      "describe_en": "The dog sleeps on a big pile of sand.",
+      "words": [
+       "dog",
+       "sand"
+      ]
+     },
+     {
+      "illustration": 16,
+      "describe_en": "The dog licks the happy boy.",
+      "words": [
+       "dog",
+       "boy"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 2,
+    "word": "dog"
+   },
+   "words": [
+    "dog",
+    "cat",
+    "bus",
+    "car",
+    "boy",
+    "sand"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "노란 버스는 어느 그림에 있나요?",
+     "choices": [
+      6,
+      10,
+      14
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "고양이가 표지판 위에 있는 그림은 어느 것인가요?",
+     "choices": [
+      2,
+      10,
+      16
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "개가 모래 위에서 자는 그림은 어느 것인가요?",
+     "choices": [
+      3,
+      6,
+      14
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "쪽마다 개가 어디 있는지 찾아 손가락으로 짚어 봐요."
+   },
+   "home_mission_ko": "길에서 본 동물이나 차를 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "개는 무엇을 쫓아가나요?",
+    "answer_en": "I see a dog and a cat."
+   }
+  },
+  {
+   "bookId": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 0,
+      "describe_en": "A girl sits by a hen. A boy has a ball.",
+      "words": [
+       "hen",
+       "ball",
+       "girl"
+      ]
+     },
+     {
+      "illustration": 2,
+      "describe_en": "A girl and a boy walk with mom.",
+      "words": [
+       "mom",
+       "boy"
+      ]
+     },
+     {
+      "illustration": 5,
+      "describe_en": "A girl looks at shoes in a shop.",
+      "words": [
+       "shoe",
+       "shop"
+      ]
+     },
+     {
+      "illustration": 6,
+      "describe_en": "A girl sits on a bed by a candle.",
+      "words": [
+       "bed",
+       "candle"
+      ]
+     },
+     {
+      "illustration": 9,
+      "describe_en": "A girl dances in new black shoes.",
+      "words": [
+       "shoe",
+       "black"
+      ]
+     },
+     {
+      "illustration": 11,
+      "describe_en": "A girl sits on a bed with her shoes on.",
+      "words": [
+       "bed",
+       "shoe"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 5,
+    "word": "shoe"
+   },
+   "words": [
+    "ball",
+    "hen",
+    "shoe",
+    "bed"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "공은 어느 그림에 있나요?",
+     "choices": [
+      0,
+      5,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "촛불은 어느 그림에 있나요?",
+     "choices": [
+      2,
+      6,
+      0
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림마다 신발을 찾아 손가락으로 짚으며 shoe 라고 말해 보세요."
+   },
+   "home_mission_ko": "집에 있는 신발을 가리키며 shoe 라고 말해 보기",
+   "talk_card": {
+    "question_ko": "첫 그림에서 무엇이 보이나요?",
+    "answer_en": "I see a girl and a shoe."
+   }
+  },
+  {
+   "bookId": "76d2bd7b-c064-4601-990c-827b716647a5",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 1,
+      "describe_en": "A girl is at the door. Mom is in bed.",
+      "words": [
+       "door",
+       "bed"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A girl pushes a yellow chair.",
+      "words": [
+       "chair",
+       "yellow"
+      ]
+     },
+     {
+      "illustration": 4,
+      "describe_en": "A girl stands on a chair. Clothes are on the floor.",
+      "words": [
+       "chair"
+      ]
+     },
+     {
+      "illustration": 6,
+      "describe_en": "A girl gets a sock from a line.",
+      "words": [
+       "sock"
+      ]
+     },
+     {
+      "illustration": 8,
+      "describe_en": "A girl puts on a long purple sock.",
+      "words": [
+       "sock",
+       "purple"
+      ]
+     },
+     {
+      "illustration": 11,
+      "describe_en": "A girl has a green hat and red glasses.",
+      "words": [
+       "hat",
+       "red"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 11,
+    "word": "hat"
+   },
+   "words": [
+    "chair",
+    "sock",
+    "bed",
+    "hat"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "노란 의자를 미는 그림은 어느 것인가요?",
+     "choices": [
+      3,
+      1
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "초록 모자는 어느 그림에 있나요?",
+     "choices": [
+      6,
+      11,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "아이가 옷을 찾아 입기까지 그림 순서를 함께 맞춰 보세요."
+   },
+   "home_mission_ko": "양말을 신으며 sock 이라고 말해 보기",
+   "talk_card": {
+    "question_ko": "아이는 무엇을 쓰고 있나요?",
+    "answer_en": "I see a hat."
+   }
+  },
+  {
+   "bookId": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 0,
+      "describe_en": "A girl stands on red.",
+      "words": [
+       "red",
+       "girl"
+      ]
+     },
+     {
+      "illustration": 1,
+      "describe_en": "A girl points on yellow.",
+      "words": [
+       "yellow"
+      ]
+     },
+     {
+      "illustration": 2,
+      "describe_en": "A girl opens her arms on blue.",
+      "words": [
+       "blue"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A girl smiles on orange.",
+      "words": [
+       "orange"
+      ]
+     },
+     {
+      "illustration": 4,
+      "describe_en": "A girl waves on green.",
+      "words": [
+       "green"
+      ]
+     },
+     {
+      "illustration": 5,
+      "describe_en": "A girl folds her arms on purple.",
+      "words": [
+       "purple"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 0,
+    "word": "red"
+   },
+   "words": [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "purple"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "파란색 그림은 어느 것인가요?",
+     "choices": [
+      2,
+      0,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "초록색 그림은 어느 것인가요?",
+     "choices": [
+      1,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "쪽을 넘길 때마다 바탕색 이름을 함께 소리 내어 말해 보세요."
+   },
+   "home_mission_ko": "집에서 빨간 물건을 찾아 red 라고 말해 보기",
+   "talk_card": {
+    "question_ko": "어떤 색을 좋아하나요?",
+    "answer_en": "I like green."
+   }
+  },
+  {
+   "bookId": "49b7e962-a0f7-466b-acd3-e7b909994969",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 1,
+      "describe_en": "A girl can jump rope.",
+      "words": [
+       "jump",
+       "rope"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A girl reads a book.",
+      "words": [
+       "book"
+      ]
+     },
+     {
+      "illustration": 4,
+      "describe_en": "Kids play by a flower in the sun.",
+      "words": [
+       "flower"
+      ]
+     },
+     {
+      "illustration": 7,
+      "describe_en": "A girl has an apple and a pear.",
+      "words": [
+       "apple"
+      ]
+     },
+     {
+      "illustration": 8,
+      "describe_en": "A girl sleeps in bed. I see the moon.",
+      "words": [
+       "bed",
+       "moon"
+      ]
+     },
+     {
+      "illustration": 9,
+      "describe_en": "Mom talks about a dog.",
+      "words": [
+       "dog",
+       "mom"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 3,
+    "word": "book"
+   },
+   "words": [
+    "book",
+    "apple",
+    "dog",
+    "bed",
+    "flower"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "사과는 어느 그림에 있나요?",
+     "choices": [
+      7,
+      3,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "개 그림이 나오는 것은 어느 것인가요?",
+     "choices": [
+      8,
+      9
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "마지막 그림에서 앞에 나온 책·사과·꽃·개를 찾아 짚어 보세요."
+   },
+   "home_mission_ko": "내가 좋아하는 것을 하나 가리키며 영어로 말해 보기",
+   "talk_card": {
+    "question_ko": "무엇을 좋아하나요?",
+    "answer_en": "I like the book."
+   }
+  },
+  {
+   "bookId": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 0,
+      "describe_en": "A man is in a shop. The sun is in the sky.",
+      "words": [
+       "sun",
+       "shop"
+      ]
+     },
+     {
+      "illustration": 1,
+      "describe_en": "A boy has a blue top and red pants.",
+      "words": [
+       "blue",
+       "red"
+      ]
+     },
+     {
+      "illustration": 2,
+      "describe_en": "A man stands by a big shelf of bottles.",
+      "words": [
+       "bottle"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A man gives money in a shop.",
+      "words": [
+       "money"
+      ]
+     },
+     {
+      "illustration": 4,
+      "describe_en": "A man eats a red ice pop in the sun.",
+      "words": [
+       "eat",
+       "sun"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 0,
+    "word": "sun"
+   },
+   "words": [
+    "sun",
+    "blue",
+    "money",
+    "eat"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "돈을 내는 그림은 어느 것인가요?",
+     "choices": [
+      3,
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "파란 윗옷을 입은 아이는 어느 그림에 있나요?",
+     "choices": [
+      4,
+      1
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "가게에 가서 사고 먹기까지 그림 순서를 맞춰 보세요."
+   },
+   "home_mission_ko": "장 볼 때 돈을 가리키며 money 라고 말해 보기",
+   "talk_card": {
+    "question_ko": "하늘에 무엇이 보이나요?",
+    "answer_en": "I see the sun."
+   }
+  },
+  {
+   "bookId": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 1,
+      "describe_en": "A boy hugs his toy giraffe next to a yellow bag.",
+      "words": [
+       "giraffe",
+       "bag"
+      ]
+     },
+     {
+      "illustration": 2,
+      "describe_en": "A man in a red hat gets on a green bus.",
+      "words": [
+       "hat",
+       "bus"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A woman holds a sad boy.",
+      "words": [
+       "woman",
+       "sad"
+      ]
+     },
+     {
+      "illustration": 7,
+      "describe_en": "The toy giraffe falls out of the bag onto the oranges.",
+      "words": [
+       "orange",
+       "bag"
+      ]
+     },
+     {
+      "illustration": 8,
+      "describe_en": "A white dog looks at the giraffe and the oranges.",
+      "words": [
+       "dog"
+      ]
+     },
+     {
+      "illustration": 10,
+      "describe_en": "The dog runs to a man who waves his hand.",
+      "words": [
+       "dog",
+       "hand"
+      ]
+     },
+     {
+      "illustration": 12,
+      "describe_en": "The boy hugs the giraffe and there are red hearts.",
+      "words": [
+       "heart",
+       "giraffe"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 8,
+    "word": "dog"
+   },
+   "words": [
+    "giraffe",
+    "dog",
+    "orange",
+    "bag",
+    "hat",
+    "heart"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "강아지는 어느 그림에 있나요?",
+     "choices": [
+      8,
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "빨간 모자를 쓴 아저씨는 어느 그림에 있나요?",
+     "choices": [
+      2,
+      12,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림마다 기린 장난감이 어디 있는지 손가락으로 찾아 보세요."
+   },
+   "home_mission_ko": "집에 있는 아끼는 장난감을 들고 영어로 이름을 말해 보기",
+   "talk_card": {
+    "question_ko": "그림에서 무엇이 보이나요?",
+    "answer_en": "I see a dog and a bag."
+   }
+  },
+  {
+   "bookId": "db59b22b-343f-4256-a7bc-98678bc638d2",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 2,
+      "describe_en": "A man and a boy see a cat in a black tire.",
+      "words": [
+       "cat",
+       "man"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A boy holds a yellow banana and makes a face.",
+      "words": [
+       "banana"
+      ]
+     },
+     {
+      "illustration": 4,
+      "describe_en": "A boy sits in a box and a red bird flies.",
+      "words": [
+       "box",
+       "bird"
+      ]
+     },
+     {
+      "illustration": 5,
+      "describe_en": "A boy puts dirt in a box and a man digs.",
+      "words": [
+       "box",
+       "dig"
+      ]
+     },
+     {
+      "illustration": 10,
+      "describe_en": "A man gives water to small plants with a red can.",
+      "words": [
+       "water",
+       "plant"
+      ]
+     },
+     {
+      "illustration": 14,
+      "describe_en": "A boy sits on a man and sees corn and a red bird.",
+      "words": [
+       "corn",
+       "bird"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 2,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "banana",
+    "box",
+    "bird",
+    "water",
+    "corn"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "바나나는 어느 그림에 있나요?",
+     "choices": [
+      3,
+      5,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "옥수수는 어느 그림에 있나요?",
+     "choices": [
+      14,
+      4,
+      10
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림마다 숨어 있는 회색 고양이를 찾아 손가락으로 짚어 보세요."
+   },
+   "home_mission_ko": "화분이나 꽃에 물을 주며 water 라고 말해 보기",
+   "talk_card": {
+    "question_ko": "하늘에 무엇이 날고 있나요?",
+    "answer_en": "I see a bird and a cat."
+   }
+  },
+  {
+   "bookId": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 0,
+      "describe_en": "A man stands on green grass under a yellow sun.",
+      "words": [
+       "man",
+       "sun",
+       "grass"
+      ]
+     },
+     {
+      "illustration": 1,
+      "describe_en": "A woman and three girls in skirts stand on the grass.",
+      "words": [
+       "girl",
+       "skirt"
+      ]
+     },
+     {
+      "illustration": 2,
+      "describe_en": "A boy and a girl walk by a big house.",
+      "words": [
+       "house",
+       "boy"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A house has a red roof, a door and stairs.",
+      "words": [
+       "door",
+       "roof"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 0,
+    "word": "sun"
+   },
+   "words": [
+    "sun",
+    "girl",
+    "house",
+    "door",
+    "man"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "해는 어느 그림에 있나요?",
+     "choices": [
+      0,
+      1,
+      2
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "집 안의 문은 어느 그림에 있나요?",
+     "choices": [
+      3,
+      0,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "그림을 짚으며 sun, girl, house, door 를 따라 말해 보세요."
+   },
+   "home_mission_ko": "우리 집 문을 가리키며 door 라고 말해 보기",
+   "talk_card": {
+    "question_ko": "첫 그림에 무엇이 보이나요?",
+    "answer_en": "I see a man and the sun."
+   }
+  },
+  {
+   "bookId": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 0,
+      "describe_en": "A boy sits on a wall and a black cat sleeps.",
+      "words": [
+       "cat",
+       "wall"
+      ]
+     },
+     {
+      "illustration": 1,
+      "describe_en": "A man pushes a cart of green fruit down the street.",
+      "words": [
+       "street"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A boy runs past a green chair and a red bike.",
+      "words": [
+       "chair",
+       "bike"
+      ]
+     },
+     {
+      "illustration": 4,
+      "describe_en": "A boy runs and big melons roll on the road.",
+      "words": [
+       "run"
+      ]
+     },
+     {
+      "illustration": 6,
+      "describe_en": "A sad boy holds his broken toy on the street.",
+      "words": [
+       "toy",
+       "sad"
+      ]
+     },
+     {
+      "illustration": 9,
+      "describe_en": "A happy boy has a new scooter and people wave.",
+      "words": [
+       "happy"
+      ]
+     },
+     {
+      "illustration": 10,
+      "describe_en": "The boy rides his scooter in the pink sky with the cat.",
+      "words": [
+       "sky",
+       "cat"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 0,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "bike",
+    "chair",
+    "toy",
+    "sky",
+    "happy"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "빨간 자전거는 어느 그림에 있나요?",
+     "choices": [
+      3,
+      6,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "분홍 하늘은 어느 그림에 있나요?",
+     "choices": [
+      10,
+      0,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림마다 숨어 있는 검은 고양이를 찾아 짚어 보세요."
+   },
+   "home_mission_ko": "집 안의 의자를 가리키며 chair 라고 말해 보기",
+   "talk_card": {
+    "question_ko": "고양이는 어디에 있나요?",
+    "answer_en": "I see a cat on a bike."
+   }
+  },
+  {
+   "bookId": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+   "wordless": {
+    "version": 1,
+    "scenes": [
+     {
+      "illustration": 0,
+      "describe_en": "A grandma makes a red hat and a cat plays with a red ball.",
+      "words": [
+       "cat",
+       "ball",
+       "red"
+      ]
+     },
+     {
+      "illustration": 1,
+      "describe_en": "Cats play with a long red string.",
+      "words": [
+       "cat",
+       "red"
+      ]
+     },
+     {
+      "illustration": 3,
+      "describe_en": "A girl and a boy run with a white balloon on a red string.",
+      "words": [
+       "balloon",
+       "run"
+      ]
+     },
+     {
+      "illustration": 4,
+      "describe_en": "A girl and a boy hug a man with glasses.",
+      "words": [
+       "glasses",
+       "hug"
+      ]
+     },
+     {
+      "illustration": 6,
+      "describe_en": "A baby in a red hat sits with the family.",
+      "words": [
+       "baby",
+       "hat"
+      ]
+     }
+    ],
+    "judged": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5.5-subagent",
+     "images_viewed": true,
+     "at": "2026-12-17T07:08:01.174Z"
+    }
+   },
+   "opening": {
+    "illustration": 0,
+    "word": "red"
+   },
+   "words": [
+    "cat",
+    "ball",
+    "baby",
+    "hat",
+    "red"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아기는 어느 그림에 있나요?",
+     "choices": [
+      6,
+      1,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "하얀 풍선은 어느 그림에 있나요?",
+     "choices": [
+      3,
+      1,
+      4
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림마다 빨간 실을 따라가며 어디로 이어지는지 찾아 보세요."
+   },
+   "home_mission_ko": "집에서 빨간 물건을 찾아 red 라고 말해 보기",
+   "talk_card": {
+    "question_ko": "아이들이 무엇을 들고 달리나요?",
+    "answer_en": "I see a red cat."
+   }
+  }
+ ]
+}

@@ -1,0 +1,871 @@
+{
+ "items": [
+  {
+   "bookId": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+   "title": "ABCD - A Nature Alphabet Book",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 27,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\00.jpg"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\01.jpg"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\02.jpg"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\03.jpg"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\04.jpg"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\05.jpg"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\06.jpg"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\07.jpg"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\08.jpg"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\09.jpg"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\10.jpg"
+    },
+    {
+     "illustration": 11,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\11.jpg"
+    },
+    {
+     "illustration": 12,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\12.jpg"
+    },
+    {
+     "illustration": 13,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\13.jpg"
+    },
+    {
+     "illustration": 14,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\14.jpg"
+    },
+    {
+     "illustration": 15,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\15.jpg"
+    },
+    {
+     "illustration": 16,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\16.jpg"
+    },
+    {
+     "illustration": 17,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\17.jpg"
+    },
+    {
+     "illustration": 18,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\18.jpg"
+    },
+    {
+     "illustration": 19,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\19.jpg"
+    },
+    {
+     "illustration": 20,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\20.jpg"
+    },
+    {
+     "illustration": 21,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\21.jpg"
+    },
+    {
+     "illustration": 22,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\22.jpg"
+    },
+    {
+     "illustration": 23,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\23.jpg"
+    },
+    {
+     "illustration": 24,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\24.jpg"
+    },
+    {
+     "illustration": 25,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\25.jpg"
+    },
+    {
+     "illustration": 26,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\3ac9dbc9-946f-4a67-836d-810606ed09bc\\26.jpg"
+    }
+   ]
+  },
+  {
+   "bookId": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+   "title": "Day with my doll",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\d459db26-cf97-489d-9403-d9d99bf97ae6\\00.png"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\d459db26-cf97-489d-9403-d9d99bf97ae6\\01.png"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\d459db26-cf97-489d-9403-d9d99bf97ae6\\02.png"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\d459db26-cf97-489d-9403-d9d99bf97ae6\\03.png"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\d459db26-cf97-489d-9403-d9d99bf97ae6\\04.png"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\d459db26-cf97-489d-9403-d9d99bf97ae6\\05.png"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\d459db26-cf97-489d-9403-d9d99bf97ae6\\06.png"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\d459db26-cf97-489d-9403-d9d99bf97ae6\\07.png"
+    }
+   ]
+  },
+  {
+   "bookId": "0a567106-bcbe-483a-b62e-4a923ff87783",
+   "title": "Dog's Day",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 17,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\00.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Dog's Day Author: Sunando C Illustrator: Sunando C",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\01.png"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\02.jpg"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\03.jpg"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\04.jpg"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\05.jpg"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\06.jpg"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\07.jpg"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\08.jpg"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\09.jpg"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\10.jpg"
+    },
+    {
+     "illustration": 11,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\11.jpg"
+    },
+    {
+     "illustration": 12,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\12.jpg"
+    },
+    {
+     "illustration": 13,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\13.jpg"
+    },
+    {
+     "illustration": 14,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\14.jpg"
+    },
+    {
+     "illustration": 15,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\15.jpg"
+    },
+    {
+     "illustration": 16,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\0a567106-bcbe-483a-b62e-4a923ff87783\\16.jpg"
+    }
+   ]
+  },
+  {
+   "bookId": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+   "title": "I Am a Girl",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\00.jpg"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\01.jpg"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\02.jpg"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\03.jpg"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\04.jpg"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\05.jpg"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\06.jpg"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\07.jpg"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\08.jpg"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\09.jpg"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\10.jpg"
+    },
+    {
+     "illustration": 11,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\bbae8d1a-bed8-4e71-9c45-8400f6435095\\11.jpg"
+    }
+   ]
+  },
+  {
+   "bookId": "76d2bd7b-c064-4601-990c-827b716647a5",
+   "title": "I Can Dress Myself!",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\00.jpg"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\01.jpg"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\02.jpg"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\03.jpg"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\04.jpg"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\05.jpg"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\06.jpg"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\07.jpg"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\08.jpg"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\09.jpg"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\10.jpg"
+    },
+    {
+     "illustration": 11,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\76d2bd7b-c064-4601-990c-827b716647a5\\11.jpg"
+    }
+   ]
+  },
+  {
+   "bookId": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+   "title": "I know colours",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 6,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\6aa2bcb6-fb19-41d2-af3a-16514f8b2f58\\00.jpg"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\6aa2bcb6-fb19-41d2-af3a-16514f8b2f58\\01.jpg"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\6aa2bcb6-fb19-41d2-af3a-16514f8b2f58\\02.jpg"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\6aa2bcb6-fb19-41d2-af3a-16514f8b2f58\\03.jpg"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\6aa2bcb6-fb19-41d2-af3a-16514f8b2f58\\04.jpg"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\6aa2bcb6-fb19-41d2-af3a-16514f8b2f58\\05.jpg"
+    }
+   ]
+  },
+  {
+   "bookId": "49b7e962-a0f7-466b-acd3-e7b909994969",
+   "title": "I Like",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\00.png"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\01.png"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\02.png"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\03.png"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\04.png"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\05.png"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\06.png"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\07.png"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\08.png"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\09.png"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\49b7e962-a0f7-466b-acd3-e7b909994969\\10.png"
+    }
+   ]
+  },
+  {
+   "bookId": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+   "title": "Josias goes shopping",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 5,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\1531d4ca-3203-4639-b572-34fa4ee7c97a\\00.png"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\1531d4ca-3203-4639-b572-34fa4ee7c97a\\01.png"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\1531d4ca-3203-4639-b572-34fa4ee7c97a\\02.png"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\1531d4ca-3203-4639-b572-34fa4ee7c97a\\03.png"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\1531d4ca-3203-4639-b572-34fa4ee7c97a\\04.png"
+    }
+   ]
+  },
+  {
+   "bookId": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+   "title": "Lost Toy",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 14,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\00.jpg"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\01.jpg"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\02.jpg"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\03.jpg"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\04.jpg"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\05.jpg"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\06.jpg"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\07.jpg"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\08.jpg"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\09.jpg"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\10.jpg"
+    },
+    {
+     "illustration": 11,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\11.jpg"
+    },
+    {
+     "illustration": 12,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\12.jpg"
+    },
+    {
+     "illustration": 13,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\7c659843-cb1b-4045-89f5-9d4525e93c90\\13.jpg"
+    }
+   ]
+  },
+  {
+   "bookId": "db59b22b-343f-4256-a7bc-98678bc638d2",
+   "title": "My Little Garden",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 16,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\00.jpg"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\01.jpg"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\02.jpg"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\03.jpg"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\04.jpg"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\05.jpg"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\06.jpg"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\07.jpg"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\08.jpg"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\09.jpg"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\10.jpg"
+    },
+    {
+     "illustration": 11,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\11.jpg"
+    },
+    {
+     "illustration": 12,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\12.jpg"
+    },
+    {
+     "illustration": 13,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\13.jpg"
+    },
+    {
+     "illustration": 14,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\14.jpg"
+    },
+    {
+     "illustration": 15,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\db59b22b-343f-4256-a7bc-98678bc638d2\\15.jpg"
+    }
+   ]
+  },
+  {
+   "bookId": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
+   "title": "My parents",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 4,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\a460a914-5e94-4fc8-aed0-32b8ef9f0e2a\\00.png"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\a460a914-5e94-4fc8-aed0-32b8ef9f0e2a\\01.png"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\a460a914-5e94-4fc8-aed0-32b8ef9f0e2a\\02.png"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\a460a914-5e94-4fc8-aed0-32b8ef9f0e2a\\03.png"
+    }
+   ]
+  },
+  {
+   "bookId": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+   "title": "My Street",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\00.jpg"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\01.jpg"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\02.jpg"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\03.jpg"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\04.jpg"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\05.jpg"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\06.jpg"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\07.jpg"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\08.jpg"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\09.jpg"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\2d649d1b-e06a-454b-b888-f00cf70b0562\\10.jpg"
+    }
+   ]
+  },
+  {
+   "bookId": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+   "title": "The Little Red String",
+   "status": "ready",
+   "ageBand": "kids",
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40\\00.jpg"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40\\01.jpg"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40\\02.jpg"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40\\03.jpg"
+    },
+    {
+     "illustration": 4,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40\\04.jpg"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40\\05.jpg"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\img\\77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40\\06.jpg"
+    }
+   ]
+  }
+ ]
+}

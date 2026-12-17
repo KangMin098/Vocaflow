@@ -6,7 +6,7 @@ import { CONTENT_WORDS, UNIT_WORDS, type CurriculumUnit } from '@/app/kids/_data
 import { createAdminClient } from '@/lib/supabase/admin'
 import { checkPlayEdition, playEditionSha256, type PlayEditionArtifact, type PlayEditionCheck, type PlayEditionKind } from '@vocaflow/library-pipeline/story'
 import { bundleSha256 } from './book-bundle-hash'
-import { checkBookBundle, type BundleCheck, type PlayBookBundleElements } from './book-bundle'
+import { checkBookBundle, wordlessTexts, type BundleCheck, type PlayBookBundleElements } from './book-bundle'
 import { englishTokens, gatedStoryWords, storyWordLookups } from './guide-words'
 import { guidePublishGate, guideTexts, type GateResult, type GuideReview, type PlayGuidePack } from './guide-pack'
 import { pageNotesSha } from './dev-release'
@@ -167,8 +167,10 @@ async function bundleContext(bookId: string, elements: PlayBookBundleElements, c
   const ills = Array.isArray(book.illustrations) ? (book.illustrations as { alt?: string }[]) : []
   const bookTexts = ills.map((i) => i.alt ?? '')
   const { count } = await client.from('play_book_editions').select('id', { count: 'exact', head: true }).eq('book_id', bookId).eq('status', 'approved')
-  const allowed = await playAllowedWords([...bookTexts, elements?.talk_card?.answer_en ?? '', elements?.opening?.word ?? '', ...(elements?.words ?? [])], client)
-  return { pageCount: ills.length, bookTexts, allowed, hasApprovedEdition: (count ?? 0) > 0, storyWords: await loadStoryWords(bookTexts, client) }
+  // 글 없는 책(판 7)은 그림 설명이 낱말 근거다 — 허용·관문 낱말도 그 글에서 찾는다.
+  const evidence = elements?.wordless ? wordlessTexts(elements.wordless, ills.length) : bookTexts
+  const allowed = await playAllowedWords([...evidence, elements?.talk_card?.answer_en ?? '', elements?.opening?.word ?? '', ...(elements?.words ?? [])], client)
+  return { pageCount: ills.length, bookTexts, allowed, hasApprovedEdition: (count ?? 0) > 0, storyWords: await loadStoryWords(evidence, client) }
 }
 
 export async function checkBundleAgainstBook(bookId: string, elements: PlayBookBundleElements, client = createAdminClient() as unknown as SupabaseClient): Promise<BundleCheck> {

@@ -58,6 +58,79 @@ export interface PlayBookBundleElements {
    * bundleTemplate 에 넣지 않는다(옛 해시 보존).
    */
   next_app?: NextAppLayer | null
+  /**
+   * 계약 판 7 — 글 없는 그림책(0단계). 책에 쪽 글이 없으므로 낱말 근거를 본문 대신 「그림 설명」(삽화를 실제로 보고 쓴 짧은 영어 문장)에 둔다.
+   * 있으면 checkBookBundle 이 쪽 글 자리에 장면 설명을 쓴다(opening·words·questions 근거). 글 있는 책에는 쓰지 않는다. bundleTemplate 에 넣지 않는다.
+   */
+  wordless?: WordlessLayer
+}
+
+/** 글 없는 책의 그림 설명 — 장면마다 삽화 번호·영어 설명 한 줄·그 그림에서 가리킬 낱말. */
+export interface WordlessScene {
+  /** 원문 삽화 번호(0부터) */
+  illustration: number
+  /** 그림을 보고 쓴 영어 설명 한 문장(3~160자) — 아이 화면 글이 아니라 낱말 근거 */
+  describe_en: string
+  /** 이 그림에서 손으로 가리켜 말할 낱말 1~4개 — describe_en 안에 있어야 한다 */
+  words: string[]
+}
+export interface WordlessJudgement {
+  kind: 'human' | 'ai_review'
+  /** ai_review 면 모델 이름 필수 */
+  ai_model?: string
+  /** 삽화 이미지를 실제로 열어 보았는지 — true 여야 한다 */
+  images_viewed: true
+  /** 판정 시각(ISO) */
+  at: string
+  by?: string
+}
+export interface WordlessLayer {
+  version: 1
+  scenes: WordlessScene[]
+  judged: WordlessJudgement
+}
+
+/** 글 없는 책 판정 — 글이 있는 쪽이 1쪽 이하(표지 크레디트 한 쪽 정도)면 글 없는 책으로 본다. */
+export function isWordlessBook(bookTexts: readonly string[]): boolean {
+  return bookTexts.filter((t) => /[a-z]/i.test(t ?? '')).length <= 1
+}
+
+/** 장면 설명을 삽화 번호 자리에 둔 「근거 글」 — 설명 없는 삽화는 빈 글. */
+export function wordlessTexts(w: WordlessLayer | undefined, pageCount: number): string[] {
+  const out = Array.from({ length: Math.max(0, pageCount) }, () => '')
+  for (const s of Array.isArray(w?.scenes) ? w.scenes : []) {
+    if (Number.isInteger(s?.illustration) && s.illustration >= 0 && s.illustration < pageCount && typeof s.describe_en === 'string') out[s.illustration] = s.describe_en
+  }
+  return out
+}
+
+/** 글 없는 책 층 형식 검사. */
+export function checkWordlessLayer(w: unknown, ctx: { pageCount: number; bookTexts: readonly string[] }): string[] {
+  if (!isWordlessBook(ctx.bookTexts)) return ['글 없는 책: 쪽 글이 있는 책에는 wordless 를 쓰지 않는다']
+  const x = w as Partial<WordlessLayer> | null
+  if (!x || typeof x !== 'object' || x.version !== 1) return ['글 없는 책: 판 1(version 1)']
+  const issues: string[] = []
+  const scenes = Array.isArray(x.scenes) ? x.scenes : []
+  if (scenes.length < 3) issues.push('글 없는 책: 그림 설명 3장 이상')
+  const seen = new Set<number>()
+  scenes.forEach((s, i) => {
+    const n = s?.illustration
+    if (!Number.isInteger(n) || n < 0 || n >= ctx.pageCount) issues.push(`그림 설명 ${i + 1}: 삽화 번호가 범위 밖`)
+    else if (seen.has(n)) issues.push(`그림 설명 ${i + 1}: 삽화 ${n} 중복`)
+    else seen.add(n)
+    if (!len(s?.describe_en, 3, 160)) issues.push(`그림 설명 ${i + 1}: 영어 설명 3~160자`)
+    const ws = Array.isArray(s?.words) ? s.words : []
+    if (ws.length < 1 || ws.length > 4) issues.push(`그림 설명 ${i + 1}: 가리킬 낱말 1~4개`)
+    else {
+      const inScene = bookWordSet([typeof s?.describe_en === 'string' ? s.describe_en : ''])
+      const off = ws.filter((v) => typeof v !== 'string' || !inScene.has(v.trim().toLowerCase()))
+      if (off.length) issues.push(`그림 설명 ${i + 1}: 설명에 없는 낱말 ${off.join(',')}`)
+    }
+  })
+  const j = x.judged
+  if (!j || (j.kind !== 'human' && j.kind !== 'ai_review') || j.images_viewed !== true || !len(j.at, 10, 40)) issues.push('글 없는 책: 판정 기록(kind human|ai_review · images_viewed true · at)')
+  else if (j.kind === 'ai_review' && !len(j.ai_model, 2, 80)) issues.push('글 없는 책: ai_review 는 ai_model 필요')
+  return issues
 }
 
 /** 다음 앱 층 — 모양은 아직 정하지 않았다. 판(schema)만 두고 나머지 키는 다음 앱 설계가 더한다. */
@@ -147,7 +220,12 @@ export function bookWordSet(texts: readonly string[]): Set<string> {
 export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): BundleCheck {
   const issues: string[] = []
   const inPages = (n: unknown) => Number.isInteger(n) && (n as number) >= 0 && (n as number) < ctx.pageCount
-  const inBook = bookWordSet(ctx.bookTexts)
+  // 글 없는 책(판 7): 쪽 글 자리에 그림 설명을 근거로 쓴다. 낱말은 그림에서 가리킬 낱말(scenes[].words) 안에서만.
+  const wordless = e?.wordless !== undefined
+  if (wordless) issues.push(...checkWordlessLayer(e.wordless, ctx))
+  const texts = wordless ? wordlessTexts(e.wordless, ctx.pageCount) : ctx.bookTexts
+  const sceneWords = wordless ? new Set((e.wordless?.scenes ?? []).flatMap((s) => (Array.isArray(s?.words) ? s.words : []).map((v) => String(v).trim().toLowerCase()))) : null
+  const inBook = bookWordSet(texts)
   if (e?.schema !== BUNDLE_SCHEMA) issues.push(`schema 는 ${BUNDLE_SCHEMA}`)
   if (!e?.opening || !inPages(e.opening.illustration)) issues.push('여는 장면: 원문 삽화 번호가 범위 밖')
   if (!e?.opening || !len(e.opening.word, 1, 30)) issues.push('여는 장면: 낱말 필요')
@@ -155,7 +233,7 @@ export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): 
     const w = e.opening.word.trim().toLowerCase()
     if (!inBook.has(w)) issues.push(`여는 장면: "${w}" 는 책에 없는 낱말`)
     // 가렸다 보여 줄 낱말은 그 삽화 쪽 글에 있어야 한다(책 어딘가에 있는 것만으로는 장면과 어긋난다)
-    else if (inPages(e.opening.illustration) && !bookWordSet([ctx.bookTexts[e.opening.illustration] ?? '']).has(w)) issues.push(`여는 장면: "${w}" 는 삽화 ${e.opening.illustration} 쪽 글에 없다`)
+    else if (inPages(e.opening.illustration) && !bookWordSet([texts[e.opening.illustration] ?? '']).has(w)) issues.push(`여는 장면: "${w}" 는 삽화 ${e.opening.illustration} ${wordless ? '그림 설명' : '쪽 글'}에 없다`)
     if (!ctx.allowed.has(w)) issues.push(`여는 장면: "${w}" 는 Play 범위 밖`)
   }
   if (e?.story?.source !== 'original' && e?.story?.source !== 'edition') issues.push('이야기: original 또는 edition')
@@ -167,6 +245,7 @@ export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): 
   const gated = new Set((ctx.storyWords ?? []).flatMap((s) => stems(s.trim().toLowerCase())))
   for (const w of words) {
     if (!inBook.has(w)) issues.push(`낱말: "${w}" 는 책에 없는 낱말`)
+    else if (sceneWords && !sceneWords.has(w)) issues.push(`낱말: "${w}" 는 그림에서 가리킬 낱말(scenes.words)이 아니다`)
     if (!ctx.allowed.has(w) && !stems(w).some((s) => gated.has(s))) issues.push(`낱말: "${w}" 는 Play 범위 밖`)
   }
   const qs = Array.isArray(e?.questions) ? e.questions : []
@@ -177,8 +256,8 @@ export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): 
     if (c.length < 2 || c.length > 3 || !c.every(inPages) || new Set(c).size !== c.length) issues.push(`이해 질문 ${i + 1}: 서로 다른 삽화 2~3개`)
     if (!Number.isInteger(q?.answer) || q.answer < 0 || q.answer >= c.length) issues.push(`이해 질문 ${i + 1}: 정답 위치`)
     // 고를 그림(정답 포함)은 글이 있는 쪽이어야 한다 — 글 빈 쪽(표지·뒤표지·빈 그림)은 질문 근거가 못 된다
-    const blank = c.filter((n) => inPages(n) && !(ctx.bookTexts[n] ?? '').trim())
-    if (blank.length) issues.push(`이해 질문 ${i + 1}: 글 빈 쪽 삽화 ${blank.join(',')}`)
+    const blank = c.filter((n) => inPages(n) && !(texts[n] ?? '').trim())
+    if (blank.length) issues.push(`이해 질문 ${i + 1}: ${wordless ? '그림 설명 없는' : '글 빈 쪽'} 삽화 ${blank.join(',')}`)
   })
   if (!TRY_KINDS.includes(e?.try?.kind as TryKind)) issues.push(`해 보기: ${TRY_KINDS.join('·')}`)
   if (!len(e?.try?.note_ko, 4, 120)) issues.push('해 보기: 설명 4~120자')
