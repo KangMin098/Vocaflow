@@ -464,6 +464,20 @@ describe('두 벌 낭독', () => {
       expect(btn('한 문장').dataset.echo).toBe('idle')
     }
   })
+  it.each([[460, 0], [600, 77]])('reveals modes only if the active words ending at %i fit too', async (end, expected) => {
+    host.className = 'play-guide-flow'
+    await act(async () => root.render(<GuideBookReader book={book()} island={1} play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
+    await act(async () => btn('따라 읽기').click())
+    host.scrollTop = 77
+    host.getBoundingClientRect = () => new DOMRect(0, 0, 320, 640)
+    host.querySelector<HTMLElement>('.guide-reader-mode')!.getBoundingClientRect = () => new DOMRect(0, 7, 64, 64)
+    host.querySelector<HTMLElement>('.guide-reader-page')!.getBoundingClientRect = () => new DOMRect(0, 84, 320, 480)
+    for (const word of host.querySelectorAll<HTMLElement>('.guide-reader-sentence button')) {
+      word.getBoundingClientRect = () => new DOMRect(0, end - 64, 64, 64)
+    }
+    await act(async () => btn('한 문장').click())
+    expect(host.scrollTop).toBe(expected)
+  })
   it('echoes from the selected sentence through the final page without completing the book', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages.push({ ...b.pages[0], text: 'Go!', voice: [{ text: 'Go!', story: null, clear: c('https://x/end') }] })

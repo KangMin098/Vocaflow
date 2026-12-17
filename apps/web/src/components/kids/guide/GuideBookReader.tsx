@@ -471,6 +471,12 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       const bounds = flow.getBoundingClientRect()
       const top = bounds.top + 84, bottom = bounds.bottom - 12
       if (bottom <= top) return
+      // 아래 도구를 누르며 가려진 읽기 방식도 현재 문장과 함께 들어갈 때 복원한다.
+      const modes = text.closest('.guide-reader')?.querySelector('.guide-reader-mode')?.getBoundingClientRect()
+      if (modes?.height && modes.top < top && last.bottom - modes.top <= bottom - top) {
+        flow.scrollTop += modes.top - top
+        return
+      }
       const pictureTop = text.parentElement?.getBoundingClientRect().top
       // 아래쪽에서 재생을 눌러 삽화가 가려졌다면, 그림과 문장이 함께 들어갈 때만 둘 다 보인다.
       if (pictureTop !== undefined && pictureTop < top && last.bottom - pictureTop <= bottom - top) flow.scrollTop += pictureTop - top
