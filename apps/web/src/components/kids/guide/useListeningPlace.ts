@@ -1,8 +1,20 @@
 // apps/web/src/components/kids/guide/useListeningPlace.ts
 import { useState } from 'react'
 import type { GuideBook } from './guide-types'
+import { lastIncompletePage, readerModes } from './reader-modes'
 
 interface Place { page: number; sentence: number }
+
+function placeKey(book: GuideBook, childId?: string) {
+  return childId ? JSON.stringify(['everyen-play-listen:v1', childId, book.id, book.revision]) : null
+}
+
+export function shelfListeningPlace(book: GuideBook, childId: string) {
+  const place = loadPlace(placeKey(book, childId), book)
+  if (!place || place.page <= lastIncompletePage(book.pages)) return null
+  const allows = readerModes(book, book.guide?.island ?? book.level)
+  return allows('listen') || allows('together') ? place : null
+}
 
 function loadPlace(key: string | null, book: GuideBook): Place | null {
   if (!key) return null
@@ -20,7 +32,7 @@ function loadPlace(key: string | null, book: GuideBook): Place | null {
 
 // 완독·학습 기록과 독립된 연속 재생 위치. 쪽 단위 음성은 해당 쪽 처음부터 듣는다.
 export function useListeningPlace(book: GuideBook, childId?: string) {
-  const key = childId ? JSON.stringify(['everyen-play-listen:v1', childId, book.id, book.revision]) : null
+  const key = placeKey(book, childId)
   const [stored, setStored] = useState(() => ({ key, place: loadPlace(key, book) }))
   function remember(place: Place | null) {
     if (!key) return

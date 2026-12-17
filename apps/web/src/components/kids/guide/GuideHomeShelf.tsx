@@ -3,9 +3,10 @@
 // 홈: 이끎이 붙은 오늘의 책 입구 + 내 책장(읽은 책 표지) + 우편 자리의 잇기 카드(「해 봤어요」). 이끎 책이 없으면 아무것도 그리지 않는다.
 // 읽은 책 판정은 우편이 아니라 책 읽기 기록(readBooks — 끝까지 읽은 읽기)에서 한다(N2). 책장에서 다시 열면 열기·짚기 없이 읽기와 받아쓰기만.
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { BookOpen, Compass, Ear, Library, Mic, X } from 'lucide-react'
+import { BookOpen, Compass, Ear, FileText, Library, Mic, Play, Text, X } from 'lucide-react'
 import type { RereadBook } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
+import { shelfListeningPlace } from './useListeningPlace'
 import { readerModes, type ShelfMode } from './reader-modes'
 import { TodayBookReader, todayReaderBook } from './TodayBookReader'
 import { GuideBookFlow, type GuideFlowActions } from './GuideBookFlow'
@@ -61,7 +62,8 @@ function RereadDialog({ book, childId, close, shelfMode }: { shelfMode?: ShelfMo
 }
 
 export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId: string; actions: GuideHomeActions; readVersion?: number }) {
-  const [filter, setFilter] = useState<ShelfMode>()
+  const [filter, setFilter] = useState<Exclude<ShelfMode, 'resume'>>()
+  const [launchMode, setLaunchMode] = useState<ShelfMode>()
   const shelfId = useId()
   const opener = useRef<HTMLButtonElement | null>(null)
   const list = useRef<HTMLUListElement>(null)
@@ -80,6 +82,12 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
   const [mail, setMail] = useState<GuideMailView[]>([])
   const [readIds, setReadIds] = useState<string[]>([])
   const [open, setOpen] = useState<{ book: GuideBook; reread: boolean; explore?: boolean } | null>(null)
+  useLayoutEffect(() => {
+    if (reading || open || !opener.current) return
+    // The native dialog has released focus, and the shortcut may have disappeared.
+    opener.current.focus({ preventScroll: true })
+    opener.current = null
+  }, [reading, open])
   const refresh = useCallback(() => {
     // 기기 보낼 함(오프라인에서 못 보낸 기록)을 먼저 차례대로 보낸 뒤 우편을 읽는다 — 그래야 그 책의 잇기 카드가 바로 보인다.
     const flush = (() => { try { return flushOutbox(localStorage, childId, item => withTimeout(item.kind === 'check' ? actions.check(item.bookId, item.readAt, item.response, item.assisted) : item.kind === 'dictation' ? (actions.dictation ? actions.dictation(item.bookId, item.readAt, item.dictation, item.response, item.replays) : Promise.resolve(null)) : actions.save(item.bookId, item.readAt, item.patch as Parameters<GuideHomeActions['save']>[2]))) } catch { return Promise.resolve(null) } })()
@@ -102,9 +110,12 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
   const shelf = shelfBooks(books, readIds)
   const extra = past.filter(item => !shelf.some(book => book.id === item.id))
   const covers = [
-    ...extra.map(book => ({ id: book.id, title: book.title, image: flatArt(book.cover),
-      allows: readerModes(todayReaderBook(book), book.level), launch: () => setReading(book) })),
-    ...shelf.map(book => ({ id: book.id, title: book.title, image: book.pages[0]?.image,
+    ...extra.map(book => {
+      const reader = todayReaderBook(book)
+      return { id: book.id, title: book.title, image: flatArt(book.cover), reader,
+        allows: readerModes(reader, book.level), launch: () => setReading(book) }
+    }),
+    ...shelf.map(book => ({ id: book.id, title: book.title, image: book.pages[0]?.image, reader: book,
       allows: readerModes(book, book.guide?.island ?? book.level), launch: () => setOpen({ book, reread: true }) })),
   ]
   const filters = [
@@ -133,24 +144,35 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
       </div>
       <ul ref={list} aria-label={active.label}>{active.items.map((cover, index) => {
         const listen = cover.allows('listen'), echo = cover.allows('echo')
+        const place = active.mode === 'echo' ? null : shelfListeningPlace(cover.reader, childId)
         const description = shelfId + '-' + index
         return <li key={cover.id}><button type="button" className="play-guide-shelf-book"
-          onClick={event => { opener.current = event.currentTarget; cover.launch() }}
+          onClick={event => { opener.current = event.currentTarget; setLaunchMode(active.mode); cover.launch() }}
           aria-label={`${cover.title} 다시 읽기`} aria-describedby={description}>
           {cover.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={cover.image} alt="" />}
           <b lang="en">{cover.title}</b>
           <span aria-hidden><BookOpen size={20} />{listen && <Ear size={20} />}{echo && <Mic size={20} />}</span>
-        </button><span hidden id={description}>{echo ? '듣기와 따라 읽기 가능' : listen ? '듣기 가능' : '책 읽기'}</span></li>
+        </button><span hidden id={description}>{echo ? '듣기와 따라 읽기 가능' : listen ? '듣기 가능' : '책 읽기'}</span>
+        {place && <button type="button" className="shelf-resume" aria-label={`${cover.title} 이어 듣기, ${place.page + 1}쪽 ${place.sentence + 1}번째 문장`}
+          onClick={event => {
+            opener.current = event.currentTarget.closest('li')?.querySelector<HTMLButtonElement>('.play-guide-shelf-book') ?? null
+            setLaunchMode('resume')
+            cover.launch()
+          }}>
+          <Play size={19} fill="currentColor" aria-hidden />
+          <span><FileText size={17} aria-hidden />{place.page + 1}</span>
+          <span><Text size={17} aria-hidden />{place.sentence + 1}</span>
+        </button>}
+        </li>
       })}</ul>
     </div>}
     {mail.length > 0 && <ul className="play-guide-mail" aria-label="우편">
       {mail.slice(0, GUIDE_MAIL_SHOWN).map(item => <li key={`${item.bookId}-${item.readAt}`}><PlayGuideMailCard title={item.title} en={item.en} pipKo={item.pipKo} done={item.done} reply={item.reply ?? null}
         onDidIt={() => { setMail(list => list.map(m => m === item ? { ...m, done: true } : m)); void actions.linkDone(item.bookId, item.readAt).catch(() => undefined) }} /></li>)}
     </ul>}
-    {reading && <RereadDialog shelfMode={active.mode} book={reading} childId={childId} close={() => setReading(null)} />}
-    {open && <GuideBookFlow shelfMode={open.reread ? active.mode : undefined} key={`${open.book.id}-${open.reread}-${open.explore}`} book={open.book} explore={open.explore} reread={open.reread} childId={childId} actions={actions} onClose={() => {
+    {reading && <RereadDialog shelfMode={launchMode} book={reading} childId={childId} close={() => setReading(null)} />}
+    {open && <GuideBookFlow shelfMode={open.reread ? launchMode : undefined} key={`${open.book.id}-${open.reread}-${open.explore}`} book={open.book} explore={open.explore} reread={open.reread} childId={childId} actions={actions} onClose={() => {
       setOpen(null)
-      if (open.reread) opener.current?.focus({ preventScroll: true })
       refresh()
     }} />}
   </section>

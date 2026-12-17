@@ -1,7 +1,12 @@
 // apps/web/src/components/kids/guide/reader-modes.ts
 import type { BookReadMode, GuideBook } from './guide-types'
 
-export type ShelfMode = 'listen' | 'echo'
+export type ShelfMode = 'listen' | 'echo' | 'resume'
+
+export function lastIncompletePage(pages: GuideBook['pages']) {
+  return pages.reduce((last, p, index) =>
+    (p.voice?.length ? p.voice.every(v => v.story || v.clear) : !!p.audio) ? last : index, -1)
+}
 
 /** 책장과 읽기 화면에 같은 섬·낭독 조건을 적용한다. */
 export function readerModes(book: GuideBook, island: number) {

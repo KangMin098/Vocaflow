@@ -30,6 +30,24 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('starts a shelf shortcut at the saved page and sentence only for the same child and edition', async () => {
+    const b = book(), play = vi.fn(), finish = vi.fn()
+    b.pages.push({ ...b.pages[0], image: '/second.jpg' })
+    const key = JSON.stringify(['everyen-play-listen:v1', 'shortcut', b.id, b.revision])
+    localStorage.setItem(key, JSON.stringify({ page: 1, sentence: 1 }))
+    const { shelfListeningPlace } = await import('../useListeningPlace')
+    expect(shelfListeningPlace(b, 'other')).toBeNull()
+    expect(shelfListeningPlace({ ...b, revision: 2 }, 'shortcut')).toBeNull()
+    expect(shelfListeningPlace({ ...b, clearMissing: true }, 'shortcut')).toBeNull()
+    expect(shelfListeningPlace(b, 'shortcut')).toEqual({ page: 1, sentence: 1 })
+    await act(async () => root.render(<GuideBookReader reread shelfMode="resume" book={b} island={1}
+      controls={{ childId: 'shortcut', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }}
+      play={play} stop={vi.fn()} onFinish={finish} />))
+    expect(play.mock.calls.map(call => call[0])).toEqual(['https://x/c2'])
+    await act(async () => play.mock.calls[0][1].onEnd(true))
+    expect(shelfListeningPlace(b, 'shortcut')).toBeNull()
+    expect(finish).not.toHaveBeenCalled()
+  })
   it('only continues within a complete suffix, including resume and backwards navigation', async () => {
     const b = book({ narrationMissing: true, clearMissing: true })
     const complete = b.pages[0]

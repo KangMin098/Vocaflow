@@ -25,7 +25,7 @@ import { History } from 'lucide-react'
 import { narrationSteps, pageSegments } from './reader-seek'
 import { Scissors, Link2, Volume2, VolumeX } from 'lucide-react'
 import { useReadingGroups } from './useReadingGroups'
-import { readerModes, type ShelfMode } from './reader-modes'
+import { lastIncompletePage, readerModes, type ShelfMode } from './reader-modes'
 import { useListeningPlace } from './useListeningPlace'
 import { ReaderPages } from './ReaderPages'
 
@@ -100,14 +100,18 @@ function useClipSeconds(src: string | null): number | null {
 
 export function GuideBookReader({ book, island, play, stop, reread = false, shelfMode, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt, pageActivity }: GuideBookReaderProps) {
   const audioMode = readerModes(book, island)
-  const preferred = (reread && shelfMode) || todayMode || defaultReadMode(island)
+  const { place, remember } = useListeningPlace(book, controls?.childId)
+  const lastIncomplete = useMemo(() => lastIncompletePage(book.pages), [book.pages])
+  const resumable = place && place.page > lastIncomplete && (audioMode('listen') || audioMode('together')) ? place : null
+  const [direct] = useState(() => reread && shelfMode === 'resume' ? resumable : null)
+  const preferred = direct ? (audioMode('listen') ? 'listen' : 'together')
+    : (reread && shelfMode !== 'resume' && shelfMode) || todayMode || defaultReadMode(island)
   const [mode, setMode] = useState<BookReadMode>(audioMode(preferred) ? preferred : (['together', 'alone', 'walk'] as BookReadMode[]).find(audioMode) ?? 'alone')
   const modes = !todayMode ? MODES : MODES.filter(({ mode: next }) =>
     next === 'listen' || next === 'echo' || next === mode || (mode === 'alone' && next === 'together'))
-  const [page, setPage] = useState(Math.min(Math.max(0, startPage), book.pages.length - 1))
-  const { place, remember } = useListeningPlace(book, controls?.childId)
-  const waitForChoice = useRef(reread && !!place && (mode === 'listen' || mode === 'together'))
-  const resumeAt = useRef(0)
+  const [page, setPage] = useState(direct?.page ?? Math.min(Math.max(0, startPage), book.pages.length - 1))
+  const waitForChoice = useRef(reread && !direct && !!resumable && (mode === 'listen' || mode === 'together'))
+  const [resumeAt, setResumeAt] = useState(direct?.sentence ?? 0)
   const marks = useSentenceMarks(book, controls?.childId)
   const [through, setThrough] = useState(page)
   // 나눠 읽기(STEM L6): 섬의 한 번 길이를 넘는 책은 부분마다 쉬어 가는 자리
@@ -131,8 +135,6 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   /** 이 쪽에 소리가 있나(옛 쪽 소리 한 벌 또는 두 벌 문장) */
   const hasSound = !!audio || !!voice?.some(v => v.story || v.clear)
   const wholePageAudio = voice ? voice.every(v => v.story || v.clear) : !!audio
-  const lastIncomplete = useMemo(() => book.pages.reduce((last, p, index) =>
-    (p.voice?.length ? p.voice.every(v => v.story || v.clear) : !!p.audio) ? last : index, -1), [book.pages])
   const canContinue = page > lastIncomplete
   const partialClear = voice?.some(v => !v.clear) ?? false
   const clearSeconds = voice ? voice.reduce((n, v) => n + (v.clear?.seconds ?? 0), 0) + 0.35 * Math.max(0, voice.length - 1) : null
@@ -162,7 +164,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const canWalkWords = wordClips.some(Boolean)
   const [wordAt, setWordAt] = useState<number | null>(null)
   const [queue, setQueue] = useState<number | null>(null)
-  const [continuous, setContinuous] = useState(false)
+  const [continuous, setContinuous] = useState(!!direct)
   const generation = useRef(0)
   const [failed, setFailed] = useState(false)
   function interrupt() {
@@ -286,8 +288,8 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   useEffect(() => { onPage?.(page) }, [page, onPage])
   useEffect(() => {
     if (waitForChoice.current) return
-    const start = resumeAt.current
-    resumeAt.current = 0
+    const start = resumeAt
+    setResumeAt(0)
     if (mode === 'listen' || (mode === 'together' && (wholePageAudio || continuous) && (!todayMode || continuous))) playPage(continuous, start)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, mode])
@@ -437,7 +439,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     if (!target) return
     if (target.page === page) playPage(true, target.sentence)
     else {
-      resumeAt.current = target.sentence
+      setResumeAt(target.sentence)
       go(target.page, true)
     }
   }
@@ -485,7 +487,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         {rate}×
       </button>}
     </div> :
-    reread && place && place.page > lastIncomplete && !continuous && !range && (mode === 'listen' || mode === 'together') && audioMode(mode) ? <div className="reader-transport">
+    reread && place && resumable && !continuous && !range && (mode === 'listen' || mode === 'together') && audioMode(mode) ? <div className="reader-transport">
       <button type="button" className="reader-resume" aria-label={`듣던 곳부터 끝까지 듣기, ${place.page + 1}쪽 ${place.sentence + 1}번째 문장`}
         onClick={() => seek(place)}>
         <History aria-hidden /><Play aria-hidden size={20} />{place.page + 1} · {place.sentence + 1}
