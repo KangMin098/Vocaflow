@@ -42,6 +42,7 @@ import {
 import { DiagnosticUnknownWords } from './DiagnosticUnknownWords'
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Info,
   Loader2,
@@ -91,10 +92,10 @@ interface Recommendation {
 }
 
 const INTEREST_OPTIONS = [
-  { key: 'medical', label: '의학 영어', emoji: '🩺' },
-  { key: 'business', label: '비즈니스 영어', emoji: '💼' },
-  { key: 'literary', label: '영문학', emoji: '📚' },
-  { key: 'academic', label: '학술 영어', emoji: '🎓' },
+  { key: 'medical', label: '의학 영어' },
+  { key: 'business', label: '비즈니스 영어' },
+  { key: 'literary', label: '영문학' },
+  { key: 'academic', label: '학술 영어' },
 ] as const
 
 // 추천 유형 → 사용자 친화 라벨 (내부 키 노출 방지)
@@ -106,7 +107,6 @@ const REC_LABEL: Record<string, string> = {
 
 // 진단 유형 → 사용자 친화 표현 (DB description_ko 는 내부 용어 위주라 UI 에서 재작성)
 interface Presentation {
-  emoji: string
   title: string
   blurb: string
   who: string
@@ -114,32 +114,27 @@ interface Presentation {
 }
 const TEST_PRESENTATION: Record<string, Presentation> = {
   base_v_level: {
-    emoji: '🧭',
     title: '전체 어휘 진단',
     blurb: '내 전반적인 영어 어휘 수준(V-Level)을 측정해요.',
     who: '처음이거나 전반적인 수준이 궁금하다면',
     recommended: true,
   },
   comprehensive: {
-    emoji: '🌐',
     title: '종합 진단',
     blurb: '전체 수준 + 수능·비즈니스·학술 영역을 한 번에 측정해요.',
     who: '여러 목표를 함께 점검하고 싶다면',
   },
   csat_korean: {
-    emoji: '🎓',
     title: '수능 어휘 진단',
     blurb: '수능 빈출 어휘 기준으로 측정해요.',
     who: '수능을 준비한다면',
   },
   business_english: {
-    emoji: '💼',
     title: '비즈니스·TOEIC 진단',
     blurb: '직장·TOEIC 비즈니스 어휘 기준으로 측정해요.',
     who: 'TOEIC·직장 영어를 준비한다면',
   },
   academic_english: {
-    emoji: '📚',
     title: '학술·TOEFL/IELTS 진단',
     blurb: '대학원·유학 학술 어휘 기준으로 측정해요.',
     who: 'TOEFL·IELTS·유학을 준비한다면',
@@ -1395,8 +1390,8 @@ export function DiagnosticClient({
                 onClick={() => router.push(`/library/vocab#set-${rec.set_id}`)}
                 className="flex items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 text-left shadow-[var(--sh-sm)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
               >
-                <span className="text-[28px]" aria-hidden>
-                  {rec.cover_emoji ?? '📒'}
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--r-md)] bg-[var(--bg2)] text-[var(--t2)]" aria-hidden>
+                  <BookOpen size={20} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2">
@@ -1631,7 +1626,7 @@ function InfoModal({
               </div>
               <div className="mt-1.5 flex items-center gap-2">
                 <span className="rounded-[var(--r-full)] bg-[var(--bg2)] px-2 py-1 font-body text-[11px] text-[var(--t2)]">
-                  📝 {test.question_count}문항
+                  {test.question_count}문항
                 </span>
                 <span className="rounded-[var(--r-full)] bg-[var(--bg2)] px-2 py-1 font-body text-[11px] text-[var(--t2)]">
                   ⏱ 약 {test.estimated_minutes}분

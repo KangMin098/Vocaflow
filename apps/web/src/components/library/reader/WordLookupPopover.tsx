@@ -41,36 +41,36 @@ interface WordLookupPopoverProps {
 const POPOVER_W = 288
 
 // 선제형 외국어 사전 언어 라벨 + 발음 로케일. 'en' 은 배지 미표기(기본).
-const LANG_META: Record<string, { label: string; flag: string; locale: string }> = {
-  fr: { label: '프랑스어', flag: '🇫🇷', locale: 'fr-FR' },
-  de: { label: '독일어', flag: '🇩🇪', locale: 'de-DE' },
-  it: { label: '이탈리아어', flag: '🇮🇹', locale: 'it-IT' },
-  es: { label: '스페인어', flag: '🇪🇸', locale: 'es-ES' },
-  nl: { label: '네덜란드어', flag: '🇳🇱', locale: 'nl-NL' },
-  la: { label: '라틴어', flag: '🏛️', locale: 'la' },
-  ca: { label: '카탈루냐어', flag: '🇦🇩', locale: 'ca-ES' },
-  ro: { label: '루마니아어', flag: '🇷🇴', locale: 'ro-RO' },
-  pt: { label: '포르투갈어', flag: '🇵🇹', locale: 'pt-PT' },
-  el: { label: '그리스어', flag: '🇬🇷', locale: 'el-GR' },
-  ru: { label: '러시아어', flag: '🇷🇺', locale: 'ru-RU' },
-  da: { label: '덴마크어', flag: '🇩🇰', locale: 'da-DK' },
-  sv: { label: '스웨덴어', flag: '🇸🇪', locale: 'sv-SE' },
-  no: { label: '노르웨이어', flag: '🇳🇴', locale: 'nb-NO' },
-  fi: { label: '핀란드어', flag: '🇫🇮', locale: 'fi-FI' },
-  ga: { label: '아일랜드어', flag: '🇮🇪', locale: 'ga-IE' },
-  cy: { label: '웨일스어', flag: '🏴󠁧󠁢󠁷󠁬󠁳󠁿', locale: 'cy' },
-  gd: { label: '스코틀랜드 게일어', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', locale: 'gd' },
-  gl: { label: '갈리시아어', flag: '🇪🇸', locale: 'gl-ES' },
-  eu: { label: '바스크어', flag: '🇪🇸', locale: 'eu-ES' },
-  af: { label: '아프리칸스어', flag: '🇿🇦', locale: 'af-ZA' },
-  cs: { label: '체코어', flag: '🇨🇿', locale: 'cs-CZ' },
-  pl: { label: '폴란드어', flag: '🇵🇱', locale: 'pl-PL' },
-  hu: { label: '헝가리어', flag: '🇭🇺', locale: 'hu-HU' },
-  is: { label: '아이슬란드어', flag: '🇮🇸', locale: 'is-IS' },
-  enm: { label: '중세 영어', flag: '📜', locale: 'en' },
-  ang: { label: '고대 영어', flag: '📜', locale: 'en' },
-  sco: { label: '스코트어', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', locale: 'en' },
-  xx: { label: '외국어', flag: '🌐', locale: 'en' },
+const LANG_META: Record<string, { label: string; locale: string }> = {
+  fr: { label: '프랑스어', locale: 'fr-FR' },
+  de: { label: '독일어', locale: 'de-DE' },
+  it: { label: '이탈리아어', locale: 'it-IT' },
+  es: { label: '스페인어', locale: 'es-ES' },
+  nl: { label: '네덜란드어', locale: 'nl-NL' },
+  la: { label: '라틴어', locale: 'la' },
+  ca: { label: '카탈루냐어', locale: 'ca-ES' },
+  ro: { label: '루마니아어', locale: 'ro-RO' },
+  pt: { label: '포르투갈어', locale: 'pt-PT' },
+  el: { label: '그리스어', locale: 'el-GR' },
+  ru: { label: '러시아어', locale: 'ru-RU' },
+  da: { label: '덴마크어', locale: 'da-DK' },
+  sv: { label: '스웨덴어', locale: 'sv-SE' },
+  no: { label: '노르웨이어', locale: 'nb-NO' },
+  fi: { label: '핀란드어', locale: 'fi-FI' },
+  ga: { label: '아일랜드어', locale: 'ga-IE' },
+  cy: { label: '웨일스어', locale: 'cy' },
+  gd: { label: '스코틀랜드 게일어', locale: 'gd' },
+  gl: { label: '갈리시아어', locale: 'gl-ES' },
+  eu: { label: '바스크어', locale: 'eu-ES' },
+  af: { label: '아프리칸스어', locale: 'af-ZA' },
+  cs: { label: '체코어', locale: 'cs-CZ' },
+  pl: { label: '폴란드어', locale: 'pl-PL' },
+  hu: { label: '헝가리어', locale: 'hu-HU' },
+  is: { label: '아이슬란드어', locale: 'is-IS' },
+  enm: { label: '중세 영어', locale: 'en' },
+  ang: { label: '고대 영어', locale: 'en' },
+  sco: { label: '스코트어', locale: 'en' },
+  xx: { label: '외국어', locale: 'en' },
 }
 
 export function WordLookupPopover({ surface, anchorRect, onClose, desktopLearner = false, nonmodalFocus = false, footer }: WordLookupPopoverProps) {
@@ -289,7 +289,6 @@ export function FoundBody({ result, surface }: { result: WordLookup; surface: st
       <div className="flex flex-wrap items-center gap-2">
         {foreign && (
           <span className="inline-flex items-center gap-1 rounded-[var(--r-sm)] bg-[var(--bg3)] px-2 py-1 font-body text-[10px] font-[600] text-[var(--t2)]">
-            <span aria-hidden>{foreign.flag}</span>
             {foreign.label}
           </span>
         )}
@@ -381,21 +380,21 @@ export function FoundBody({ result, surface }: { result: WordLookup; surface: st
       {/* 학습 차등 안내 (archaic → 읽기 참고용, 암기 대상 아님) */}
       {result.wordRegister === 'archaic_literary' && (
         <p className="font-body text-[11px] leading-relaxed text-[var(--t2)]">
-          📜 고어·문어체 — 읽기 참고용이에요 (암기보다 의미만 알아두면 충분해요)
+          고어·문어체 — 읽기 참고용이에요 (암기보다 의미만 알아두면 충분해요)
         </p>
       )}
 
       {/* 외국어 안내 — 영어 학습 대상 아님, 독해 이해용 */}
       {foreign && (
         <p className="font-body text-[11px] leading-relaxed text-[var(--t2)]">
-          {foreign.flag} {foreign.label} 낱말 — 독해 이해용이에요 (영어 암기 대상은 아니에요)
+          {foreign.label} 낱말 — 독해 이해용이에요 (영어 암기 대상은 아니에요)
         </p>
       )}
 
       {/* 방언·고어·역사철자 안내 — 표준어로 이해 */}
       {(result.matchVia === 'dialect' || result.matchVia === 'spelling') && result.resolvedWord && (
         <p className="font-body text-[11px] leading-relaxed text-[var(--t2)]">
-          🗣 방언·옛 철자 — 표준어 “{result.resolvedWord}” 로 이해하면 돼요
+          방언·옛 철자 — 표준어 “{result.resolvedWord}” 로 이해하면 돼요
         </p>
       )}
     </div>
@@ -407,7 +406,7 @@ function SuggestionBody({ result }: { result: WordLookup }) {
   return (
     <div className="flex flex-col gap-2">
       <p className="font-body text-[12px] font-[600] text-[var(--t2)]">
-        🔍 사전에 정확히 없어요 — 혹시 이 단어일까요?
+        사전에 정확히 없어요 — 혹시 이 단어일까요?
       </p>
       <div className="rounded-[var(--r-md)] border border-dashed border-[var(--bd)] bg-[var(--bg2)] px-3 py-2">
         <div className="flex items-baseline gap-2">
