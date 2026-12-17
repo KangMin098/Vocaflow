@@ -40,7 +40,8 @@ export function useReaderSettings(childId?: string) {
   return { prefs, change, speed }
 }
 
-export function ReaderSettings({ prefs, change, audio, text, sentence, expanded, expand }: {
+export function ReaderSettings({ prefs, change, audio, text, sentence, expanded, expand, pausedClip }: {
+  pausedClip?: { time: number; duration: number; seek: (seconds: number) => void }
   expanded: boolean; expand?: (value: boolean) => void
   prefs: Preferences; change: (patch: Partial<Preferences>) => void; audio: boolean; text: boolean; sentence: string
 }) {
@@ -68,9 +69,15 @@ export function ReaderSettings({ prefs, change, audio, text, sentence, expanded,
       onCancel={event => { event.preventDefault(); event.stopPropagation(); close() }}
       onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }}>
       <header>
-        {text && <p className="reader-sample" lang="en" style={{ fontSize: 22 * prefs.size }}>{sentence}</p>}
+        {text && <p className="reader-sample" lang="en" style={{ fontSize: 22 * prefs.size }}><span>{sentence}</span></p>}
         <button type="button" aria-label="설정 닫기" onClick={close}><Check aria-hidden size={34} /></button>
       </header>
+      {pausedClip && <label className="reader-fine-rate reader-clip-seek">
+        <input type="range" min={0} max={pausedClip.duration - 0.05} step={0.05}
+          aria-label="멈춘 낭독 위치" aria-valuetext={`${pausedClip.duration.toFixed(2)}초 중 ${pausedClip.time.toFixed(2)}초`}
+          value={pausedClip.time} onChange={event => pausedClip.seek(event.currentTarget.valueAsNumber)} />
+        <output aria-hidden>{pausedClip.time.toFixed(2)} / {pausedClip.duration.toFixed(2)}s</output>
+      </label>}
       {text && <div role="group" aria-label="글꼴">
         {(Object.keys(fonts) as Font[]).map(font => <button key={font} type="button" data-typeface={font} aria-label={fonts[font]}
           aria-pressed={prefs.font === font} onClick={() => change({ font })}><span aria-hidden>Ag</span></button>)}

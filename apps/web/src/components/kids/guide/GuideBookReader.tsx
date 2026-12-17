@@ -30,12 +30,13 @@ export interface ReaderControls {
   childId: string
   setSpeed: (speed: number) => void
   clipProgress?: () => number | null
+  pausedClip?: { time: number; duration: number; seek: (seconds: number) => void }
   paused: boolean
   togglePause: () => Promise<void>
 }
 
 // 실제 미디어 위치만 반영한다. 재생이 멈추거나 길이를 모르면 진행을 추정하지 않는다.
-function ClipProgress({ read, paused }: { read: () => number | null; paused: boolean }) {
+function ClipProgress({ read, paused, time }: { read: () => number | null; paused: boolean; time?: number }) {
   const ring = useRef<SVGCircleElement>(null)
   useEffect(() => {
     let frame = 0
@@ -46,7 +47,7 @@ function ClipProgress({ read, paused }: { read: () => number | null; paused: boo
     }
     update()
     return () => cancelAnimationFrame(frame)
-  }, [read, paused])
+  }, [read, paused, time])
   return <svg className="reader-clip-progress" viewBox="0 0 60 60" aria-hidden>
     <circle cx="30" cy="30" r="26" opacity=".15" />
     <circle ref={ring} cx="30" cy="30" r="26" pathLength="100" strokeDasharray="100" strokeDashoffset="100" />
@@ -464,7 +465,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     {(queue !== null || wordAt !== null || (tapped !== null && playingAudio) || echo === 'speak') ? <div className="reader-transport" role="group" aria-label="낭독 조절">
       {echo === 'speak' && <span className="reader-speak-turn" aria-hidden><Speech size={34} /></span>}
       {controls && echo !== 'speak' && <button type="button" disabled={!playingAudio} aria-label={controls.paused ? '이어서 듣기' : '일시 정지'} onClick={() => void controls.togglePause()}>
-        {playingAudio && controls.clipProgress && <ClipProgress read={controls.clipProgress} paused={controls.paused} />}
+        {playingAudio && controls.clipProgress && <ClipProgress read={controls.clipProgress} paused={controls.paused} time={controls.pausedClip?.time} />}
         {controls.paused ? <Play size={32} aria-hidden /> : <Pause size={32} aria-hidden />}
       </button>}
       <button type="button" aria-label="재생 멈추기" onClick={interrupt}><Square size={26} fill="currentColor" aria-hidden /></button>
@@ -489,12 +490,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       })}
     </div>
     <ReaderSettings expanded={expanded} expand={expanded || (!picking && visibleText && mode !== 'echo') ? setExpanded : undefined}
+      pausedClip={playingAudio && (queue !== null || tapped !== null) && mode !== 'echo' ? controls?.pausedClip : undefined}
       prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} />
     </div>
     <figure className="guide-reader-page">
       {pageArt?.(page) ?? <ReaderArt key={page} src={current.image} alt={current.imageAlt} className="guide-reader-picture"
         disabled={capturing} onOpen={() => {
-          if (controls && playingAudio && queue !== null && mode !== 'echo') {
+          if (controls && playingAudio && (queue !== null || tapped !== null) && mode !== 'echo') {
             if (!controls.paused) void controls.togglePause()
           } else interrupt()
         }} />}

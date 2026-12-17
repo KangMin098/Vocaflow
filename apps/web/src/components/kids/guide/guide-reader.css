@@ -204,7 +204,8 @@
 .reader-options::backdrop{background:#171531a8}
 .reader-options header{width:100%;display:flex;gap:10px;align-items:center;justify-content:flex-end}
 .reader-options header button{color:#182541;background:#57dfd1;box-shadow:0 4px #158489}
-.reader-sample{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere;background:var(--reader-sheet);border-radius:16px;padding:12px;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.reader-sample{flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere;background:var(--reader-sheet);border-radius:16px;padding:12px;margin:0}
+.reader-sample span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .guide-reader[data-spaced] .reader-sample{letter-spacing:.04em;word-spacing:.36em}
 .guide-reader[data-focus] .reader-sample{font-weight:600}
 .reader-options [data-typeface] span{font:700 28px/1 var(--reader-font)}
@@ -240,6 +241,8 @@
 .reader-fine-rate input{flex:1;min-width:64px;height:64px;margin:0;accent-color:#57dfd1;cursor:pointer}
 .reader-fine-rate input:focus-visible{outline:3px solid #ffce43;outline-offset:2px;border-radius:14px}
 .reader-fine-rate output{min-width:5ch;text-align:right;font:800 19px system-ui;font-variant-numeric:tabular-nums}
+.reader-clip-seek output{white-space:nowrap;font-size:16px}
+.reader-clip-seek input{accent-color:#ffe590}
 @media(max-height:600px){
   .reader-options{max-height:98dvh}
   .reader-options .reader-sample{padding:6px 10px}

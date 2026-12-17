@@ -23,6 +23,26 @@ beforeEach(() => { FakeAudio.instances = []; visible = 'visible'; vi.stubGlobal(
 afterEach(async () => { if (root) await act(async () => root!.unmount()); root = null; host?.remove(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('Kids audio lifecycle', () => {
+  it('seeks only within the same paused clip and never advances the queue', async () => {
+    await mount()
+    const { audio, result } = await start('/story.wav')
+    Object.assign(audio, { currentTime: 1, duration: 3, paused: true })
+    await act(async () => { audio.result.resolve(); await result })
+    expect(api.pausedClip).toBeUndefined()
+    await act(async () => { await api.togglePause() })
+    const clip = api.pausedClip!
+    expect(clip.time).toBe(1)
+    await act(async () => { clip.seek(100) })
+    expect(api.pausedClip?.time).toBeCloseTo(2.95)
+    await act(async () => { clip.seek(-1); clip.seek(NaN) })
+    expect(api.position()).toBe(0)
+    expect(audio.play).toHaveBeenCalledTimes(1)
+    const next = await start('/another.wav')
+    Object.assign(next.audio, { currentTime: 0.5, duration: 4, paused: true })
+    await act(async () => { next.audio.result.resolve(); await next.result; clip.seek(2) })
+    expect(api.position()).toBe(0.5)
+    expect(api.pausedClip).toBeUndefined()
+  })
   it('pauses and resumes the same element without triggering a second clip', async () => {
     await mount()
     const { audio, result } = await start('/story.wav')

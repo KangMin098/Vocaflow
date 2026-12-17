@@ -14,10 +14,12 @@ export function useKidsAudio() {
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [pausedTime, setPausedTime] = useState<number | null>(null)
   const [activeSrc, setActiveSrc] = useState<string | null>(null)
   const stop = useCallback(() => {
     const audio = current.current
     current.current = null
+    setPausedTime(null)
     retryPending.current = null
     failedSrc.current = null
     if (audio) { audio.onended = null; audio.onerror = null; audio.pause() }
@@ -78,13 +80,31 @@ export function useKidsAudio() {
   const togglePause = useCallback(async () => {
     const audio = current.current
     if (!audio || !playing || document.visibilityState === 'hidden') return
-    if (!paused) { audio.pause(); setPaused(true); return }
+    if (!paused) {
+      audio.pause()
+      setPausedTime(audio.currentTime)
+      setPaused(true)
+      return
+    }
     try {
       await audio.play()
-      if (current.current === audio) setPaused(false)
+      if (current.current === audio) { setPaused(false); setPausedTime(null) }
     } catch {
       if (current.current === audio) setPaused(true)
     }
   }, [paused, playing])
-  return { play, retry, stop, failed, playing, activeSrc, position, clipProgress, paused, setSpeed, togglePause }
+  const audio = current.current
+  const pausedClip = paused && audio && pausedTime !== null && Number.isFinite(pausedTime)
+    && Number.isFinite(audio.duration) && audio.duration > 0.1 ? {
+      time: pausedTime, duration: audio.duration,
+      seek(seconds: number) {
+        if (current.current !== audio || !audio.paused || !Number.isFinite(seconds)) return
+        try {
+          // Stay short of ended so seeking cannot advance the narration queue.
+          audio.currentTime = Math.min(audio.duration - 0.05, Math.max(0, seconds))
+          setPausedTime(audio.currentTime)
+        } catch { /* A non-seekable source keeps its original position. */ }
+      },
+    } : undefined
+  return { play, retry, stop, failed, playing, activeSrc, position, clipProgress, paused, pausedClip, setSpeed, togglePause }
 }
