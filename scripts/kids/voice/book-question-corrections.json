@@ -61,6 +61,36 @@
    ],
    "answerPage": 10,
    "evidence": "library"
+  },
+  {
+   "id": "54a314dd-6261-40cf-996c-ffd9b65dc22c-q1-v2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the cat on a child's lap?",
+   "bookId": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "pages": [
+    3,
+    7,
+    2
+   ],
+   "answerPage": 2,
+   "evidence": "lap"
+  },
+  {
+   "id": "54a314dd-6261-40cf-996c-ffd9b65dc22c-q2-v2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows the cat jumping?",
+   "bookId": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "pages": [
+    7,
+    2,
+    8
+   ],
+   "answerPage": 7,
+   "evidence": "jump"
   }
  ]
 }

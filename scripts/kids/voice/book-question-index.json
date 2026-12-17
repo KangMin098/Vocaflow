@@ -59,7 +59,18 @@
   "book-questions/e4886200-0a88-4863-9324-b004f98238be-q2-v2": "/kids/media/voice-g1/book-questions/e4886200-0a88-4863-9324-b004f98238be-q2-v2.wav",
   "book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q1": "/kids/media/voice-g1/book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q1.wav",
   "book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q2": "/kids/media/voice-g1/book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q2.wav",
-  "book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q3": "/kids/media/voice-g1/book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q3.wav"
+  "book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q3": "/kids/media/voice-g1/book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q3.wav",
+  "book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q1": "/kids/media/voice-g1/book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q1.wav",
+  "book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q2": "/kids/media/voice-g1/book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q2.wav",
+  "book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q3": "/kids/media/voice-g1/book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q3.wav",
+  "book-questions/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4-q3": "/kids/media/voice-g1/book-questions/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4-q3.wav",
+  "book-questions/ecf67ca5-42a2-4097-a154-627ef8640738-q3": "/kids/media/voice-g1/book-questions/ecf67ca5-42a2-4097-a154-627ef8640738-q3.wav",
+  "book-questions/1b061424-e11b-4b1b-955c-c09efff60681-q3": "/kids/media/voice-g1/book-questions/1b061424-e11b-4b1b-955c-c09efff60681-q3.wav",
+  "book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q1": "/kids/media/voice-g1/book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q1.wav",
+  "book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q2": "/kids/media/voice-g1/book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q2.wav",
+  "book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q3": "/kids/media/voice-g1/book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q3.wav",
+  "book-questions/a19bfe12-cb12-4e24-907d-a8a6aecc636d-q3": "/kids/media/voice-g1/book-questions/a19bfe12-cb12-4e24-907d-a8a6aecc636d-q3.wav",
+  "book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q3": "/kids/media/voice-g1/book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q3.wav"
  },
  "clips": {
   "book-questions/0793464b-8211-455e-963f-045fc98ce301-q1": {
@@ -611,6 +622,116 @@
    "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
    "made": "2026-12-17",
    "sha256": "5c69f22a87366f9bec5ea986da2482b16fa57861c96655b9b6f7500ea6fbef0c"
+  },
+  "book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q1": {
+   "text": "Which colour comes after yellow in the rainbow?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 3.633,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "d6c52817dbbefccf7673d908d594a02469dc548750926dc703105a1d2e711fa2"
+  },
+  "book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q2": {
+   "text": "Which colour comes between red and yellow?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 3.722,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "764491fd4e3b6160dc4aa8f6286feb0fa07968c6e43811f393b0176b339e3696"
+  },
+  "book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q3": {
+   "text": "Which colour comes after indigo?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 2.77,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "a7b25290e339b6433fb3f9489b5b4755693b29395c74edcc207e3d26e16f9ce6"
+  },
+  "book-questions/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4-q3": {
+   "text": "Who has a long beard?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 2.616,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "be58c33aa95207c465cf28bac3ffd064d6140607392bc243024ba55ae98d90bf"
+  },
+  "book-questions/ecf67ca5-42a2-4097-a154-627ef8640738-q3": {
+   "text": "When do the children snuggle up for stories?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 3.47,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "9377a4a5929a6f6fa6d9f6e82c623288e0b716a59db673ed351917c4585b31ef"
+  },
+  "book-questions/1b061424-e11b-4b1b-955c-c09efff60681-q3": {
+   "text": "Which fruit does the book call pink?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 2.964,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "5950ed46bde3cceefbf1c18f57585bf62ee7219b21b0ff8235ef847e8ad961d3"
+  },
+  "book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q1": {
+   "text": "Who checks the car engine?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 2.244,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "c803f8f596bdd99fa06bd5d76e5ca3ddbe5dd0ac979ee0f40f1a6971b5bba3a6"
+  },
+  "book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q2": {
+   "text": "Who makes a pair of pants?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 2.512,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "011fcdf786e89980e83730a49b7e318522ecc365273d9fe02355e5d8cde752c2"
+  },
+  "book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q3": {
+   "text": "Who watches the workers build a bridge?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 3.505,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "a1f4deba912dd537a6b08e3da8ba4661d30556fc1c771e518f24c3d16677c535"
+  },
+  "book-questions/a19bfe12-cb12-4e24-907d-a8a6aecc636d-q3": {
+   "text": "Which picture shows the ant slipping through a tiny crack?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 4.883,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "de085b4f2e8da62304268f57b8e03a9352e4fe8284bf33d6347b01345cc7c29a"
+  },
+  "book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q3": {
+   "text": "Which big animal belongs to the cat family?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 3.548,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-17",
+   "sha256": "82991b190135e4ef6fd48c021e358c301c0a198403dedecb4c60994b5f98880e"
   }
  }
 }

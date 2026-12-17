@@ -27,7 +27,8 @@ test('new STEM questions and corrected prompts preserve distinct choices and ori
   const clips = read('book-question-stem.json').clips
   const changes = read('book-question-corrections.json').clips
   assert.equal(clips.length, 30)
-  assert.equal(changes.length, 4)
+  assert.equal(changes.length, 6)
+  assert.deepEqual(changes.filter(c => c.title === 'Clean Cat').map(c => [c.answerPage, c.evidence]), [[2, 'lap'], [7, 'jump']])
   assert.equal(new Set(clips.map(c => c.bookId)).size, 10)
   for (const c of [...clips, ...changes]) {
     assert.ok(c.pages.includes(c.answerPage))
