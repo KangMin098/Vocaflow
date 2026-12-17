@@ -1,3 +1,4 @@
+import { sightRows } from './sight-rows'
 import { tales01 } from './tales-01'
 import { tales05 } from './tales-05'
 import { tales09 } from './tales-09'
@@ -210,17 +211,17 @@ function spelling(){
  'the on|The cat is on the mat.|The box is on the bed.|The key is on the desk.|The book is on the shelf.',
  'this for|This is for Dad.|This is for Mum.|This is for me.|This is for you.',
  'come with|Come with me.|Come with us.|Come with her.|Come with him.',
- 'look at|Look at the moon.|Look at my pen.|Look at the sky.|Look at that tree.']
+ 'look at|Look at the moon.|Look at my pen.|Look at the sky.|Look at that tree.',...sightRows.map(row=>row.join('|'))]
  return rows.map((row,n)=>{
   const [pair,...sets]=split(row), head=pair!.split(' ')
+  const prior=[1,3,7].filter(back=>n>=back).map(back=>(n-back+1)+'단원').join(', ')
   return unit(7,'철자 카드 · '+pair,'고빈도어 두 개를 기억해 씁니다. 다른 낱말의 철자는 따로 연습합니다.',
-   '카드 '+head.join(' / ')+'를 손가락으로 따라 쓴 뒤 가립니다. 첫 문장만 낱말별로 끊어 들려주고 다음부터는 문장 전체를 재생합니다.',
+   '두 낱말('+head.join(' / ')+')을 읽고 손가락으로 따라 써요. 첫 문장은 카드를 보면서 듣고, 두 번째부터 카드를 가립니다. 평가 때는 문장 전체를 한 번만 들려줍니다. 글자와 소리가 다른 부분은 철자를 따로 기억해요.',
    sets.map((x,i)=>{
-     const support=x==='They like fruit.'?'fruit':x==='The key is on the desk.'?'key':''
-     return t((i===0?head.join(' · '):labels('받아쓰기 '+(n+1),i))+(support?' · 참고 낱말 '+support:'')+'\n'+x!.split(' ').map(()=>'＿＿').join('  '),i===0?'두 카드를 짚고 문장을 받아쓰세요.':support?'한 번 듣고 빈칸마다 영어 한 낱말을 쓰세요. 참고 낱말은 보고 써도 됩니다.':'한 번 듣고 빈칸마다 영어 한 낱말을 쓰세요.',
-      x!,'채점 대상은 두 카드의 철자입니다('+head.join(', ')+'). 각 낱말을 정확히 쓰면 1점씩 줍니다. 같은 낱말이 두 번 나오면 두 곳 모두 맞아야 1점입니다. 다른 낱말은 점수에서 제외합니다. '+(support?'참고 낱말 '+support+' 사용은 도움으로 기록하지 않습니다. ':'')+'대소문자·문장 부호는 별도 기록합니다.'+(x==='This is for Mum.'?' Mum과 Mom은 모두 인정합니다.':''),{audio:x!})
+     return t((i===0?head.join(' · '):labels('받아쓰기 '+(n+1),i))+'\n'+x!.split(' ').map(()=>'＿＿').join('  '),i===0?'두 카드를 짚고 문장을 받아쓰세요.':'한 번 듣고 빈칸마다 영어 한 낱말을 쓰세요.',
+      x!,'채점 대상은 두 카드의 철자입니다('+head.join(', ')+'). 각 낱말을 정확히 쓰면 1점씩 줍니다. 같은 낱말이 두 번 나오면 두 곳 모두 맞아야 1점입니다. 다른 낱말은 점수에서 제외합니다. 대소문자·문장 부호는 별도 기록합니다. 소리가 같아도 문장 뜻에 맞는 철자를 씁니다.'+(x==='This is for Mum.'?' Mum과 Mom은 모두 인정합니다.':''),{audio:x!})
    }),
-   n?'지난 카드 '+rows[n-1]!.split('|')[0]+'를 덮고 다시 씁니다. 빠뜨린 글자만 표시하세요.':'짧은 문장을 한 번 다시 듣고 앞의 두 낱말을 덮어 씁니다.',head)
+   n?'누적 복습 · '+prior+'의 카드를 덮고 교사가 낱말을 한 개씩 문장에 넣어 읽습니다. 학생은 해당 낱말만 적어요. 처음 틀린 글자를 짚고 다음 수업에 다시 확인합니다. 복습 점수는 첫 평가와 분리합니다.':'카드를 덮고 짧은 문장을 다시 들어 두 목표어만 씁니다. 빠뜨린 글자를 짚고 다음 수업에 확인합니다.',head)
  })
 }
 function readers(){

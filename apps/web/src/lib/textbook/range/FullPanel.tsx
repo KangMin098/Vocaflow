@@ -4,6 +4,8 @@ import { StudioStudy } from '../StudioStudy'
 import { catalog } from './catalog'
 import { StoryRecall } from './StoryRecall'
 import { PublisherPanel } from './PublisherPanel'
+import { sightCards } from './sight-cards'
+import { SightPractice } from './SightPractice'
 import { SkillCheck } from './SkillCheck'
 import { RangePlan } from './RangePlan'
 import type { Unit } from './types'
@@ -110,6 +112,11 @@ export function FullPanel(){
    <p>음원 {book.media.local}개 · 대본 대체 {book.media.missing}개</p>
    <iframe title="정규권 미리보기" sandbox="" className="w-full h-[560px]" srcDoc={book.files[mode]}/>
    {profile.id!==37&&<><select aria-label="복습 단원" className={button+' max-w-full'} value={index} onChange={e=>setIndex(Number(e.target.value))}>{book.units.map((u,i)=><option key={i} value={i}>{i+1} {u.title}</option>)}</select>
+   {profile.id===7&&<div className="space-y-2 rounded-lg border p-3">
+    <button type="button" className={button} onClick={()=>save('everyEN-cards-'+book.digest.slice(0,12)+'.html',sightCards(book.units,book.digest))}>양면 낱말 카드 {book.report.headwords}장 받기</button>
+    <p className="text-sm">앞면은 낱말, 뒷면은 해당 단원의 연습 문장입니다. 평가 전에는 치워 주세요. 인쇄할 때 A4 세로, 실제 크기, 양면 긴 쪽 넘김을 선택하세요. 먼저 한 장을 인쇄해 양쪽 카드 번호가 맞는지 확인한 뒤 점선을 따라 자르세요.</p>
+   </div>}
+   {profile.id===7&&<SightPractice key={book.edition} units={book.units}/>}
    <SkillCheck key={book.edition} units={book.units} index={index}/>
    <RangePlan key={index} unit={book.units[index]!} digest={book.edition}/></>}
    <PublisherPanel records={[book.report.market]}/>

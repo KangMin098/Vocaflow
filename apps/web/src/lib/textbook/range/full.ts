@@ -1,3 +1,4 @@
+import {spellingAudit} from './spelling-audit'
 import { publisherCheck } from './publisher-check'
 import { readingAudit } from './reading-course'
 import { listeningAudit } from './listening-audit'
@@ -131,12 +132,14 @@ export function inspectVolume(id:number,units:Unit[],source:string){
  if(listening)blockers.push(...listening.blockers)
  const comparison=id===37?mockAudit(units):undefined
  if(comparison)blockers.push(...comparison.blockers)
+ const spelling=id===7?spellingAudit(units):undefined
+ if(spelling)blockers.push(...spelling.blockers)
  const gate=volumeGate(id,enriched)
- const minimum=Math.max(gate.minimum,extended?.minimum??0)
- const requirements=minimum===gate.minimum?gate.requirements:[...gate.requirements,'실전 지문 편집 목표 · 최소 '+minimum+'단원']
+ const minimum=Math.max(gate.minimum,extended?.minimum??0,id===7?55:0)
+ const requirements=minimum===gate.minimum?gate.requirements:[...gate.requirements,(id===7?'사이트워드 편집 목표 · 최소 ':'실전 지문 편집 목표 · 최소 ')+minimum+'단원']
  if(units.length<minimum)blockers.push('최소 단원 수 미달')
  const market=publisherCheck(id,units,makeDigest({profile,source,units}),targets.size,!blockers.length)
- return {id,name:profile.name,market,comparison,extended,reading,listening,minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
+ return {id,name:profile.name,market,spelling,comparison,extended,reading,listening,minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
   headwords:targets.size,sourceFamilies:family.size,source,blockers:[...new Set(blockers)],requirements,
   gaps:gate.gaps.filter(g=>!(id===37&&g==='듣기 대본 누락'&&!blockers.length)),scope}
 }
