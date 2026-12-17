@@ -170,6 +170,39 @@ test('집중 읽기 · 큰 글자와 밤 테마 · 소리 없는 책', async ({ 
   await expect(flow).toHaveAttribute('data-step', 'read')
   const button = (name: string) => flow.getByRole('button', { name, exact: true })
   await flow.getByRole('radio', { name: '혼자 읽기' }).click()
+  await page.setViewportSize({ width: 390, height: 844 })
+  const lines = await flow.locator('.guide-reader-sentence').evaluateAll(sentences =>
+    sentences.map(sentence => {
+      const counts = new Map<number, number>()
+      for (const word of sentence.querySelectorAll('button')) {
+        const y = Math.round(word.getBoundingClientRect().top)
+        counts.set(y, (counts.get(y) ?? 0) + 1)
+      }
+      return [...counts.values()]
+    }))
+  expect(lines[0]).toEqual([4])
+  expect(lines[1]).toHaveLength(2)
+  expect(lines.flat().every(n => n > 1)).toBe(true)
+  expect(await smallTargets(page)).toEqual([])
+  const picture = flow.locator('.guide-reader-picture')
+  await picture.evaluate(async el => (el as HTMLImageElement).decode())
+  const textTop = () => flow.locator('.guide-reader-text').evaluate(el => el.getBoundingClientRect().top)
+  const loadedTop = await textTop()
+  const src = await picture.evaluate(el => {
+    const img = el as HTMLImageElement
+    const url = img.src
+    img.removeAttribute('src')
+    return url
+  })
+  expect(await textTop()).toBe(loadedTop)
+  await picture.evaluate(async (el, url) => {
+    const img = el as HTMLImageElement
+    img.src = url
+    await img.decode()
+  }, src)
+  expect(await textTop()).toBe(loadedTop)
+  await page.screenshot({ path: path.join(shotDir, 'balanced-lines-390.png') })
+  await page.setViewportSize({ width: 1180, height: 820 })
   await button('읽기 설정').click()
   await button('글자 크기 140%').click()
   await button('한 문장에 집중').click()
