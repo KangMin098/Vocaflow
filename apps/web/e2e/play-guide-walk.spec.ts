@@ -425,12 +425,17 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
       if (blob instanceof Blob && blob.type === 'audio/wav') verified.add(url)
       return url
     }
+    const observed = new WeakSet<HTMLMediaElement>()
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
       // 앱의 onended가 다음 play를 호출하기 전에 종료 이벤트를 관측한다.
       ;(window as unknown as { __currentClip: HTMLMediaElement }).__currentClip = this
       log.push(verified.has(this.src) ? 'play' : this.src.startsWith('blob:') ? 'local' : 'remote')
-      this.addEventListener('ended', () => log.push(`ended:${this.duration.toFixed(2)}`), { once: true, capture: true })
+      // 일시 정지 후 재개할 때 같은 요소에 종료 감시를 중복 등록하지 않는다.
+      if (!observed.has(this)) {
+        observed.add(this)
+        this.addEventListener('ended', () => log.push(`ended:${this.duration.toFixed(2)}`), { capture: true })
+      }
       return play.call(this).catch(error => { log.push(`fail:${(error as Error).name}`); throw error })
     }
   })
@@ -576,13 +581,47 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   const passageStart = await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio.length)
   await flow.getByRole('button', { name: '선택 구간 듣고 따라 말하기' }).click({ timeout: 5000 })
   await expect(range).toHaveCount(0)
+  await pause.click({ timeout: 8000 })
+  const beforeThemes = await media()
+  const model = await page.evaluateHandle(() => (window as unknown as { __currentClip: HTMLMediaElement }).__currentClip)
+  const lit = flow.locator('.guide-reader-sentence[data-selected][data-marked][data-lit]')
+  await expect(lit).toHaveCount(1)
+  for (const paper of ['크림색 바탕', '민트색 바탕', '어두운 바탕', '흰 바탕']) {
+    await flow.getByRole('button', { name: '읽기 설정' }).click()
+    await flow.getByRole('button', { name: paper }).click()
+    await page.keyboard.press('Escape')
+    await page.mouse.move(0, 0)
+    const contrast = await lit.evaluate(el => {
+      function light(color: string) {
+        const rgb = color.match(/[0-9.]+/g)!.slice(0, 3).map(v => Number(v) / 255)
+        return rgb.map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+          .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
+      }
+      const line = getComputedStyle(el), word = getComputedStyle(el.querySelector('button')!)
+      const bg = light(line.backgroundColor)
+      const ratio = (color: string) => (Math.max(light(color), bg) + 0.05) / (Math.min(light(color), bg) + 0.05)
+      return { bg, text: ratio(word.color), mark: ratio(word.textDecorationColor),
+        selected: ratio(word.boxShadow), edge: ratio(line.boxShadow), surface: word.backgroundColor }
+    })
+    expect(contrast.surface).toBe('rgba(0, 0, 0, 0)')
+    expect(contrast.text).toBeGreaterThanOrEqual(7)
+    expect(Math.min(contrast.mark, contrast.selected, contrast.edge)).toBeGreaterThanOrEqual(3)
+    if (paper === '어두운 바탕') {
+      expect(contrast.bg).toBeLessThan(0.1)
+      await page.screenshot({ path: path.join(shotDir, 'night-reading-390.png') })
+    }
+  }
+  expect(await media()).toEqual(beforeThemes)
+  await resume.click()
+  expect(await model.evaluate(el => el === (window as unknown as { __currentClip: HTMLMediaElement }).__currentClip)).toBe(true)
+  await model.dispose()
   await expect(flow.locator('.reader-speak-turn')).toBeVisible({ timeout: 10_000 })
   await expect(flow.locator('.reader-paragraph[data-active]')).toContainText('How many cats?')
   await page.screenshot({ path: path.join(shotDir, 'echo-passage-390.png') })
   await expect(flow.locator('.reader-paragraph[data-active]')).toContainText('No cats here!', { timeout: 10_000 })
   await expect(flow.locator('[data-echo=done]')).toBeVisible({ timeout: 10_000 })
   expect(await page.evaluate(n => (window as unknown as { __audio: string[] }).__audio.slice(n), passageStart))
-    .toEqual(['play', 'ended:1.54', 'play', 'ended:1.49'])
+    .toEqual(['play', 'play', 'ended:1.54', 'play', 'ended:1.49'])
   await flow.getByRole('button', { name: '1번째 문단 듣고 따라 말하기' }).click()
   await expect(flow.locator('.reader-speak-turn')).toBeVisible({ timeout: 10_000 })
   await expect(flow.locator('[data-echo=done]')).toBeVisible({ timeout: 10_000 })
