@@ -1,5 +1,6 @@
 // apps/web/tests/e2e/play-activity-safety.ipad.spec.ts
 // Real components with controlled permission/receipt timing and synthetic capture. No DB writes.
+import { playActionAliases } from './fixtures/play-action-aliases'
 import { test, expect } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { readFileSync, existsSync } from 'node:fs'
@@ -21,7 +22,7 @@ test.beforeAll(async () => {
   const fixtureModule = { exports: {} as { quizzes: KidsUnitQuiz[] } }
   new Function('module', 'exports', 'require', projected.outputFiles![0].text)(fixtureModule, fixtureModule.exports, requireTool)
   quizzes = fixtureModule.exports.quizzes
-  const bundle = await build({ entryPoints: [path.join(__dirname, 'fixtures/kids-curriculum-entry.tsx')], outfile: 'play-legacy-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const bundle = await build({ entryPoints: [path.join(__dirname, 'fixtures/kids-curriculum-entry.tsx')], outfile: 'play-legacy-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = bundle.outputFiles.find(file => file.path.endsWith('.js'))!.text
   // Real Kids styles in the same order as /kids/layout.tsx, plus browser-reset essentials.
   css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-delight.css', 'kids-world.css', 'kids-course-trail.css', 'kids-home-dock.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')

@@ -1,5 +1,6 @@
 // apps/web/tests/e2e/play-guardian-planning.ipad.spec.ts
 // Real guardian component, local callback observations only; never DB/Auth acceptance.
+import { playActionAliases } from './fixtures/play-action-aliases'
 import { test, expect } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
@@ -24,7 +25,7 @@ test.beforeAll(async () => {
   expect(preview.flatMap(island => island.levels.flatMap(level => level.units))).toHaveLength(authored.units.length)
   expect(preview.flatMap(island => island.levels.flatMap(level => level.units.flatMap(unit => unit.books))).length).toBeGreaterThan(0)
   expect(JSON.stringify(preview)).not.toMatch(/"(?:answer|promptAudio|checks|questions)":/)
-  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-guardian-planning-entry.tsx')], outfile: 'play-guardian-planning-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-guardian-planning-entry.tsx')], outfile: 'play-guardian-planning-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
   css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css'].map(file => readFileSync(path.join(web, 'src/components/kids', file), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
 })

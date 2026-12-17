@@ -1,5 +1,6 @@
 // apps/web/tests/e2e/play-accessibility.ipad.spec.ts
 // UI fixture only: device-local preferences and real activity rendering; no Auth/DB claim.
+import { playActionAliases } from './fixtures/play-action-aliases'
 import { test, expect, type Page } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { existsSync, readFileSync } from 'node:fs'
@@ -13,7 +14,7 @@ test.use({ trace: 'off', video: 'off', screenshot: 'only-on-failure' })
 test.beforeAll(async () => {
   const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] })) as { build: (options: Record<string, unknown>) => Promise<{ outputFiles: { text: string; path: string }[] }> }
   const shim = path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx')
-  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-accessibility-entry.tsx')], outfile: 'play-accessibility-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-accessibility-entry.tsx')], outfile: 'play-accessibility-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   const script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
   const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-course-trail.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
   html = `<html lang="ko"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script>${script.replace(/<\/script/gi, '<\\/script')}</script></body></html>`
@@ -50,7 +51,7 @@ test('device-local hand and motion preferences persist without mirroring letters
     const url = new URL(route.request().url())
     if (url.origin === origin && url.pathname === '/' && route.request().method() === 'GET') return route.fulfill({ contentType: 'text/html', body: html })
     const file = path.resolve(web, 'public', `.${decodeURIComponent(url.pathname)}`)
-    if (url.origin === origin && url.pathname.startsWith('/kids/') && file.startsWith(path.join(web, 'public') + path.sep) && existsSync(file)) return route.fulfill({ body: readFileSync(file), contentType: file.endsWith('.png') ? 'image/png' : file.endsWith('.webp') ? 'image/webp' : 'application/octet-stream' })
+    if (url.origin === origin && (url.pathname.startsWith('/kids/') || url.pathname.startsWith('/audio/play-sfx/')) && file.startsWith(path.join(web, 'public') + path.sep) && existsSync(file)) return route.fulfill({ body: readFileSync(file), contentType: file.endsWith('.png') ? 'image/png' : file.endsWith('.webp') ? 'image/webp' : file.endsWith('.m4a') ? 'audio/mp4' : 'application/octet-stream' })
     unexpected.push(`${route.request().method()} ${url.pathname}`); return route.abort()
   })
   await page.goto(origin)

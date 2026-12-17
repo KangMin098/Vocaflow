@@ -19,7 +19,7 @@ import { projectKidsRewards } from '../../../src/app/kids/_data/rewards'
 import { projectPlayMagazine } from '../../../src/app/kids/_data/magazine'
 import type { KidsActivity, KidsAttempt, KidsCourse, KidsUnitQuiz as PublicQuiz } from '../../../src/components/kids/contracts'
 
-type Scene = { activity: string } | { space: PlaySpaceKind; unitChants?: boolean; storyShelf?: boolean } | { home: true; missionDays?: number; missionToday?: boolean; magazineDate?: string } | { factory: true }
+type Scene = { activity: string } | { space: PlaySpaceKind; unitChants?: boolean; storyShelf?: boolean } | { home: true; fullMap?: boolean; missionDays?: number; missionToday?: boolean; magazineDate?: string } | { factory: true }
 type Fixture = { attempts: KidsAttempt[]; played: string[]; errors: string[]; closed: number; media?: { src: string; state: string; ready: number }[]; factory?: { courses: KidsCourse[]; quiz: PublicQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: Scene) => void }
 declare global { interface Window { playExpansionFixture: Fixture } }
 const chantBundle = validatePlayBundle(islandOne)
@@ -58,6 +58,12 @@ function SceneView({ scene }: { scene: Scene }) {
     const quiz = { id: 'public-fixture-quiz', unitId: course.unitId!, revision: '1', questions: Array.from({ length: 5 }, (_, index) => ({ id: `fixture-question-${index}`, promptAudio: index % 2 ? moon.audio : sun.audio, choices: [sun, moon] })) }
     const state = { available: true, favorites: [], praise: [{ id: 'fixture-praise', kind: 'heart' as const, openedAt: null, createdAt: '2026-12-08T00:00:00Z' }], assessments: [], adjustments: [] }
     const bindings: PlayExpansionBindings = { childId: 'fixture-child', state, islands: [{ id: 'sound', title: '소리 섬', vLevel: 0, levels: [{ id: 'sound-1', title: '첫 소리 여행', order: 1, vLevel: 0, unitIds: [course.unitId!] }] }], words: reviewedFixtureWords, practiceCourses: KIDS_COURSES.slice(0, 3), completedUnitIds: [], currentUnitId: course.unitId!, onFavorite: async () => state, onPraise: async () => state, onOpenPraise: async id => ({ ...state, praise: state.praise.map(row => ({ ...row, openedAt: row.id === id ? '2026-12-08T00:00:01Z' : row.openedAt })) }), onLoadAssessment: async kind => ({ id: 'fixture-assessment', kind, levelId: 'sound-1', quiz }), onSubmitAssessment: async () => state, onLevel: async () => state }
+    if (scene.fullMap) {
+      bindings.islands = [...chantBundle.islands]
+      bindings.units = [...chantBundle.units]
+      bindings.words = chantWords
+      bindings.currentUnitId = chantBundle.units[0].id
+    }
     const curriculum = { status: scene.missionToday ? 'done_today' as const : 'course' as const, unitId: course.unitId!, dayInUnit: 1, courseId: course.id, activityIndex: scene.missionToday ? course.activities.length : 0, completedCourseIds: [] as string[], quizAttemptNo: 1 }
     const magazineBooks = KIDS_COURSES.flatMap(item => item.activities.flatMap(activity => activity.kind === 'book' ? [{ courseId: item.id, revision: item.revision, activity }] : []))
     bindings.magazine = projectPlayMagazine(magazineBooks, [...reviewedFixtureWords, ...chantWords, ...Object.values(CONTENT_WORDS)], { available: true, units: [] }, new Date(scene.magazineDate ?? '2026-12-08T03:00:00Z'))

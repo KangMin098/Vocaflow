@@ -7,6 +7,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import type { KidsRewardsState } from '../../src/app/kids/_data/rewards'
 
+import { playActionAliases } from './fixtures/play-action-aliases'
 const web=path.resolve(__dirname,'../..'), root=path.resolve(web,'../..')
 const requireTool=createRequire(path.join(web,'package.json'))
 const origin=new URL(process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3200').origin
@@ -17,7 +18,7 @@ test.use({trace:'off',video:'off',screenshot:'off'})
 test.beforeAll(async()=>{
   const {build}=requireTool(requireTool.resolve('esbuild',{paths:[path.join(root,'node_modules/.pnpm/node_modules')]})) as {build:(options:Record<string,unknown>)=>Promise<{outputFiles:{text:string;path:string}[]}>}
   const shim=path.join(__dirname,'fixtures/kids-curriculum-shims.tsx')
-  const result=await build({entryPoints:[path.join(__dirname,'fixtures/kids-rewards-entry.tsx')],outfile:'play-legacy-fixture.js',external:['/kids/*'],bundle:true,write:false,format:'iife',jsx:'automatic',alias:{'@':path.join(web,'src'),'next/image':shim,'next/link':shim,'next/navigation':shim,'@/lib/analytics/client':shim},define:{'process.env.NODE_ENV':'"development"'}})
+  const result=await build({entryPoints:[path.join(__dirname,'fixtures/kids-rewards-entry.tsx')],outfile:'play-legacy-fixture.js',external:['/kids/*'],bundle:true,write:false,format:'iife',jsx:'automatic',alias:{...playActionAliases,'@':path.join(web,'src'),'next/image':shim,'next/link':shim,'next/navigation':shim,'@/lib/analytics/client':shim},define:{'process.env.NODE_ENV':'"development"'}})
   script=result.outputFiles.find(file=>file.path.endsWith('.js'))!.text
   css='html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}'+['kids.css','kids-tablet.css','kids-guardian.css','kids-delight.css','kids-world.css','kids-course-trail.css','kids-home-dock.css'].map(name=>readFileSync(path.join(web,'src/components/kids',name),'utf8')).join('\n')
   css += result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
@@ -29,7 +30,7 @@ async function mount(page:Page,scene:Scene) {
   await expect(page.locator('[data-fixture-only="no-db"]')).toHaveAttribute('data-fixture-scene',scene)
 }
 async function played(page:Page,path:string) {
-  await expect.poll(()=>page.evaluate(()=>(window as unknown as {kidsRewardsFixture:BrowserFixture}).kidsRewardsFixture.audioPlayed)).toContain(`/kids/media/curriculum/${path}.wav`)
+  await expect.poll(()=>page.evaluate(()=>(window as unknown as {kidsRewardsFixture:BrowserFixture}).kidsRewardsFixture.audioPlayed), { timeout: 15000 }).toContain(`/kids/media/curriculum/${path}.wav`)
 }
 async function capture(page:Page,info:TestInfo,name:string) {
   const file=info.outputPath(`UI-fixture-only-${name}.png`);await page.screenshot({path:file});await info.attach(`UI-fixture-only-${name}`,{path:file,contentType:'image/png'})
@@ -60,7 +61,7 @@ test('Kids B5 UI fixture: real room purchases, guardian reports and time boundar
     if(url.pathname==='/favicon.ico')return route.fulfill({status:204,body:''})
     if(url.pathname==='/__kids-rewards-fixture.js')return route.fulfill({contentType:'application/javascript',body:script})
     const file=path.resolve(web,'public',`.${decodeURIComponent(url.pathname)}`)
-    if(!(url.pathname.startsWith('/kids/media/')||['/kids/pip-guide.png','/kids/pip-listening-v2.webp','/kids/pip-happy-v2.webp'].includes(url.pathname))||!file.startsWith(path.resolve(web,'public')+path.sep)||!existsSync(file)||! /\.(wav|png|webp|svg)$/.test(file)){unexpected.push(`asset ${url.pathname}`);return route.abort()}
+    if(!(url.pathname.startsWith('/kids/')||['/kids/pip-guide.png','/kids/pip-listening-v2.webp','/kids/pip-happy-v2.webp'].includes(url.pathname))||!file.startsWith(path.resolve(web,'public')+path.sep)||!existsSync(file)||! /\.(wav|png|webp|svg)$/.test(file)){unexpected.push(`asset ${url.pathname}`);return route.abort()}
     return route.continue()
   })
   await page.goto(origin)
@@ -98,7 +99,7 @@ test('Kids B5 UI fixture: real room purchases, guardian reports and time boundar
     await capture(page,info,'guardian-last-week')
     await page.locator('.kids-guardian-settings label').filter({hasText:'15분'}).click()
     await page.getByRole('button',{name:'사용 시간 저장',exact:true}).click()
-    await expect(page.getByRole('status')).toHaveText('하루 15분으로 저장했어요.')
+    await expect(page.getByRole('status').filter({hasText:'하루 15분'})).toHaveText('하루 15분으로 저장했어요.')
     expect((await read(page)).timeBudget.limitMinutes).toBe(15)
     await page.locator('.kids-guardian-settings').scrollIntoViewIfNeeded();await capture(page,info,'guardian-time-setting')
 

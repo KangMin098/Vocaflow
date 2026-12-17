@@ -1,5 +1,7 @@
 // apps/web/tests/e2e/play-expansion.ipad.spec.ts
 // UI-only: real components, published media/native decoders and local response callbacks.
+import { playActionAliases } from './fixtures/play-action-aliases'
+import { voiceSrc } from '../../src/lib/play-content/voice'
 import { test, expect, type Page } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { existsSync, readFileSync, statSync } from 'node:fs'
@@ -16,7 +18,7 @@ const mediaSockets = new Set<Socket>()
 let closingMedia = false
 let script: string, css: string
 test.use({ trace: 'off', video: 'off', screenshot: 'only-on-failure' })
-type HomeScene = { home: true; missionDays?: number; missionToday?: boolean; magazineDate?: string }
+type HomeScene = { home: true; fullMap?: boolean; missionDays?: number; missionToday?: boolean; magazineDate?: string }
 type Observation = { attempts: { kind: string; activityId: string }[]; played: string[]; errors: string[]; closed: number; factory?: { courses: KidsCourse[]; quiz: KidsUnitQuiz }; quizResponses?: { questionId: string; choiceWord: string }[]; mount: (scene: { activity: string } | { space: string; unitChants?: boolean; storyShelf?: boolean } | HomeScene | { factory: true }) => void }
 async function mount(page: Page, scene: { activity: string } | { space: string; unitChants?: boolean; storyShelf?: boolean } | HomeScene | { factory: true }) { await page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.mount(value), scene) }
 test.beforeAll(async () => {
@@ -29,7 +31,7 @@ test.beforeAll(async () => {
       if (url.pathname === '/') { response.writeHead(200, { 'Content-Type': 'text/html' }); response.end('<html></html>'); return }
       const mediaRoot = path.join(web, 'public', 'kids'), file = path.resolve(web, 'public', `.${decodeURIComponent(url.pathname)}`)
       if (!url.pathname.startsWith('/kids/') || !file.startsWith(mediaRoot + path.sep) || !existsSync(file) || !statSync(file).isFile()) { response.writeHead(404); response.end(); return }
-      const contentType = file.endsWith('.webp') ? 'image/webp' : file.endsWith('.png') ? 'image/png' : file.endsWith('.wav') ? 'audio/wav' : 'audio/mpeg'
+      const contentType = file.endsWith('.svg') ? 'image/svg+xml' : file.endsWith('.webp') ? 'image/webp' : file.endsWith('.png') ? 'image/png' : file.endsWith('.wav') ? 'audio/wav' : 'audio/mpeg'
       const bytes = readFileSync(file), range = request.headers.range
       const headers = { 'Content-Type': contentType, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store' }
       if (range) {
@@ -48,10 +50,10 @@ test.beforeAll(async () => {
   origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
   const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] })) as { build: (options: Record<string, unknown>) => Promise<{ outputFiles: { text: string; path: string }[] }> }
   const shim = path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx')
-  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-expansion-entry.tsx')], outfile: 'play-expansion-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-expansion-entry.tsx')], outfile: 'play-expansion-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
   const tokens = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8')
-  css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'kids-course-trail.css', 'kids-home-dock.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
+  css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'play-board.css', 'kids-course-trail.css', 'kids-home-dock.css', 'play-library.css', 'play-screens.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
   css = tokens + css
 })
 test.afterAll(async () => {
@@ -71,6 +73,7 @@ async function setup(page: Page) {
     const url = new URL(route.request().url())
     if (route.request().method() !== 'GET' || url.origin !== origin) { unexpected.push(url.pathname); return route.abort() }
     if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<html></html>' })
+    if (url.pathname === '/api/kids/open-videos') return route.fulfill({ json: { status: 'ready', lessons: [] } })
     if (url.pathname === '/favicon.ico') return route.fulfill({ status: 204, body: '' })
     const file = path.resolve(web, 'public', `.${decodeURIComponent(url.pathname)}`)
     if (!url.pathname.startsWith('/kids/') || !file.startsWith(path.join(web, 'public') + path.sep) || !existsSync(file)) { unexpected.push(url.pathname); return route.abort() }
@@ -82,6 +85,28 @@ async function setup(page: Page) {
   await page.addScriptTag({ content: script })
   return { errors, unexpected }
 }
+test('home controls are reachable and all thirty unit previews open beside their level', async ({ page }, info) => {
+  const observation = await setup(page)
+  await mount(page, { home: true, fullMap: true, missionDays: 1 })
+  for (const [width, height] of [[1440, 740], [1024, 768], [768, 1024], [390, 844]]) {
+    await page.setViewportSize({ width, height })
+    await expect(page.locator('.play-dock-place')).toHaveCount(6)
+    for (const button of await page.locator('.kids-home-footer nav button, .kids-start').all()) {
+      await button.click({ trial: true })
+    }
+    await page.getByRole('button', { name: '세계 지도 열기' }).click()
+    await page.getByRole('button', { name: '소리 섬 길 보기' }).click()
+    await expect(page.locator('.play-unit-tile .kids-word-art')).toHaveCount(30)
+    await page.locator('.play-unit-tile').first().click()
+    await expect(page.locator('.play-level-path').first().locator('.play-unit-preview button').first()).toBeInViewport()
+    await page.screenshot({ path: info.outputPath(`unit-map-${width}.png`) })
+    await page.getByRole('button', { name: '세계 지도로', exact: true }).click()
+    await page.getByRole('button', { name: '홈으로', exact: true }).click()
+  }
+  expect(observation.errors).toEqual([])
+  expect(observation.unexpected).toEqual([])
+})
+
 test('practice home entrances preserve the main course and six destinations', async ({ page }, info) => {
   const observation = await setup(page)
   await mount(page, { home: true })
@@ -201,10 +226,16 @@ test('six spaces: authored content, three separate games and home return', async
   for (const space of ['theater', 'chant', 'words', 'games', 'stickers', 'inbox']) {
     await mount(page, { space }); await expect(page.locator(`dialog[data-space="${space}"]`)).toBeVisible()
     await page.getByRole('button', { name: '이 공간 안내 듣기' }).click()
-    await expect.poll(() => page.evaluate(value => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.played.includes(`/kids/media/expansion/space-${value}.wav`), space)).toBe(true)
+    await expect.poll(() => page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.played)).toContain(voiceSrc(`/kids/media/expansion/space-${space}.wav`))
     if (space === 'theater') { await page.getByRole('button', { name: '핍의 소풍 이야기 시작' }).click(); await expect(page.locator('.play-story-frame')).toBeVisible(); await page.getByRole('button', { name: '낱말 자막과 함께 듣기' }).click(); for (let index = 0; index < 3; index++) await page.getByRole('button', { name: '다음 이야기 장면' }).click(); await expect(page.locator('.play-story-dots')).toHaveAttribute('aria-label', '4개 장면 중 4번째') }
     if (space === 'words') { await page.getByRole('button', { name: '해 낱말 카드' }).click(); await expect(page.getByRole('button', { name: '내 목소리 녹음' })).toBeVisible(); await page.getByRole('button', { name: '목록으로' }).click() }
-    if (space === 'games') for (const label of ['짝 뒤집기 놀이', '낱말 낚시 놀이', '그림 빙고 놀이']) { await page.getByRole('button', { name: label }).click(); await expect(page.locator('.play-game-board')).toBeVisible(); await page.getByRole('button', { name: '목록으로' }).click() }
+    if (space === 'games') for (const label of ['짝 뒤집기 놀이', '낱말 낚시 놀이', '그림 빙고 놀이']) {
+      const game = page.getByRole('button', { name: label, exact: true })
+      if (!await game.isVisible()) await page.getByRole('button', { name: /놀이 모두 보기/ }).click()
+      await game.click()
+      await expect(page.locator('.play-game-board')).toBeVisible()
+      await page.getByRole('button', { name: '목록으로' }).click()
+    }
     if (space === 'inbox') { await page.getByRole('button', { name: '새 칭찬 편지' }).click(); await expect(page.locator('[data-opened=true]')).toHaveCount(1) }
     await expect(page.getByRole('button', { name: '홈으로', exact: true })).toBeInViewport()
     if (space === 'games' || space === 'theater' || space === 'chant') await page.screenshot({ path: info.outputPath(`space-${space}.png`) })
@@ -447,21 +478,21 @@ test('weekly magazine rotates the vetted story with matching cover scenes sound 
   await page.getByRole('button', { name: '이번 주 매거진 열기', exact: true }).click()
   const magazine = page.getByRole('dialog', { name: '이번 주 매거진', exact: true })
   const cover = magazine.getByRole('button', { name: '이번 주 핍의 간식 나눔 이야기', exact: true })
-  await expect(cover.locator('img')).toHaveAttribute('src', '/kids/media/expansion/story-snack-v1.webp')
+  await expect(cover.locator('img')).toHaveAttribute('src', '/kids/media/expansion/story-snack-v1.svg')
   await expect.poll(() => cover.locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await expect(cover).toBeInViewport({ ratio: 1 })
   await page.screenshot({ path: info.outputPath('weekly-snack-cover.png') })
   await cover.focus(); await page.keyboard.press('Enter')
   await magazine.getByRole('button', { name: '핍의 간식 나눔 이야기 시작', exact: true }).click()
   for (let index = 1; index <= 4; index++) {
-    await expect(magazine.locator('.play-story-atlas')).toHaveAttribute('src', '/kids/media/expansion/story-snack-v1.webp')
+    await expect(magazine.locator('.play-story-atlas')).toHaveAttribute('src', '/kids/media/expansion/story-snack-v1.svg')
     await expect.poll(() => page.evaluate(suffix => (window as unknown as { playExpansionFixture: Observation & { media: { src: string; state: string }[] } }).playExpansionFixture.media.some(item => item.src.endsWith(suffix) && item.state === 'playing'), `story-snack-v1-${index}.wav`)).toBe(true)
     if (index === 1) await page.screenshot({ path: info.outputPath('weekly-snack-scene.png') })
     if (index < 4) await magazine.getByRole('button', { name: '다음 이야기 장면', exact: true }).click()
   }
   await magazine.getByRole('button', { name: '이야기를 마치고 홈으로', exact: true }).click()
   await expect(cover).toBeFocused()
-  await expect(cover.locator('img')).toHaveAttribute('src', '/kids/media/expansion/story-snack-v1.webp')
+  await expect(cover.locator('img')).toHaveAttribute('src', '/kids/media/expansion/story-snack-v1.svg')
   await magazine.getByRole('button', { name: '홈으로', exact: true }).click()
   expect(await page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts)).toEqual([])
   expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
@@ -487,7 +518,7 @@ test('guardian exports a private record file with retry and native download', as
   const button = parent.getByRole('button', { name: 'JSON 기록 내려받기', exact: true })
   await button.scrollIntoViewIfNeeded(); await expect(button).toBeInViewport()
   const bounds = await button.boundingBox(); expect(bounds!.height).toBeGreaterThanOrEqual(44)
-  await button.click(); await expect(parent.getByRole('alert')).toContainText('파일을 만들지 못했어요')
+  await button.click(); await expect(parent.getByRole('alert').filter({ hasText: '파일을' })).toContainText('파일을 만들지 못했어요')
   const ready = page.waitForEvent('download')
   await button.focus(); await page.keyboard.press('Enter')
   const download = await ready
@@ -606,7 +637,7 @@ test('factory my-room unit: five authored days, thirty activities and a public f
     for (const activity of course.activities) {
       await expect(page.locator('[data-factory-activity]')).toHaveAttribute('data-factory-activity', activity.id)
       await page.getByRole('button', { name: '공장 활동 안내 듣기', exact: true }).click()
-      await expect.poll(() => page.evaluate(src => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.played.includes(src), activity.instructionAudio)).toBe(true)
+      await expect.poll(() => page.evaluate(src => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.played.includes(src), voiceSrc(activity.instructionAudio))).toBe(true)
       await performAuthoredActivity(page, activity)
     }
     await expect(page.locator('[data-factory-phase]')).toHaveAttribute('data-factory-phase', 'end')

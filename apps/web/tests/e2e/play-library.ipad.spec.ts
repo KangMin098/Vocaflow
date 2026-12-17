@@ -1,5 +1,6 @@
 // apps/web/tests/e2e/play-library.ipad.spec.ts
 // UI fixture: real components/art/audio, local book receipts; no Auth/DB acceptance.
+import { playActionAliases } from './fixtures/play-action-aliases'
 import { test, expect } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { existsSync, readFileSync } from 'node:fs'
@@ -14,7 +15,7 @@ test.use({ trace: 'off', video: 'off', screenshot: 'only-on-failure' })
 test.beforeAll(async () => {
   const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] })) as { build: (options: Record<string, unknown>) => Promise<{ outputFiles: { text: string; path: string }[] }> }
   const shim = path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx')
-  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/kids-curriculum-entry.tsx')], outfile: 'play-legacy-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/kids-curriculum-entry.tsx')], outfile: 'play-legacy-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
   css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'kids-course-trail.css', 'kids-home-dock.css', 'play-library.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
   css += result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')

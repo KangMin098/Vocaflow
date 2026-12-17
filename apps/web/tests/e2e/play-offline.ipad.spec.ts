@@ -1,5 +1,6 @@
 // apps/web/tests/e2e/play-offline.ipad.spec.ts
 // Codex development acceptance: native SW, encrypted IDB and media; APIs are synthetic, not live Auth/DB.
+import { playActionAliases } from './fixtures/play-action-aliases'
 import { test, expect, type Page } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { createServer, type Server } from 'node:http'
@@ -22,7 +23,7 @@ test.beforeAll(async () => {
   const requireTool = createRequire(path.join(web, 'package.json'))
   const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
   const shim = path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx')
-  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-offline-entry.tsx')], outfile: 'play-offline.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-offline-entry.tsx')], outfile: 'play-offline.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = result.outputFiles.find((file: { path: string }) => file.path.endsWith('.js')).text
   css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + ['kids.css', 'kids-tablet.css', 'kids-course-trail.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter((file: { path: string }) => file.path.endsWith('.css')).map((file: { text: string }) => file.text).join('\n')
   const paths = [...new Set([...courseAssets(course), ...courseAssets(KIDS_COURSES[1]), ...['start', 'pending', 'error', 'connect'].map(name => `/kids/media/expansion/offline-${name}-v1.wav`)])]

@@ -1,5 +1,6 @@
 // apps/web/tests/e2e/play-guardian-worksheets.ipad.spec.ts
 // UI-only mocked responses; actual native two-page renderer and sandboxed browser document.
+import { playActionAliases } from './fixtures/play-action-aliases'
 import { test, expect } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
@@ -36,7 +37,7 @@ test.beforeAll(async () => {
   await new Promise<void>((done, fail) => { server.once('error', fail); server.listen(0, '127.0.0.1', done) })
   origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
   const shim = path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx')
-  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-guardian-worksheets-entry.tsx')], outfile: 'play-guardian-worksheets-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-guardian-worksheets-entry.tsx')], outfile: 'play-guardian-worksheets-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   const script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
   const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
   html = `<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script>window.playWorksheetsFixture=${JSON.stringify({ units, reloadCalls: 0 })};${script.replace(/<\/script/gi, '<\\/script')}</script></body></html>`

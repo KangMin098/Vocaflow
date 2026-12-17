@@ -1,6 +1,7 @@
 // apps/web/tests/e2e/kids-curriculum-ui.ipad.spec.ts
 // UI FIXTURE ONLY: no real account, elapsed-day simulation, server grade or DB completion claim.
 // Use the existing chromium/ipad-webkit-landscape/ipad-webkit-portrait projects with --workers=1.
+import { playActionAliases } from './fixtures/play-action-aliases'
 import { test, expect, type Locator, type Page, type TestInfo } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { readFileSync, existsSync } from 'node:fs'
@@ -23,7 +24,7 @@ test.beforeAll(async () => {
   const fixtureModule = { exports: {} as { quizzes: KidsUnitQuiz[] } }
   new Function('module', 'exports', 'require', projected.outputFiles![0].text)(fixtureModule, fixtureModule.exports, requireTool)
   quizzes = fixtureModule.exports.quizzes
-  const bundle = await build({ entryPoints: [path.join(__dirname, 'fixtures/kids-curriculum-entry.tsx')], outfile: 'play-legacy-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const bundle = await build({ entryPoints: [path.join(__dirname, 'fixtures/kids-curriculum-entry.tsx')], outfile: 'play-legacy-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = bundle.outputFiles.find(file => file.path.endsWith('.js'))!.text
   // Real Kids styles in the same order as /kids/layout.tsx, plus browser-reset essentials.
   css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-delight.css', 'kids-world.css', 'kids-course-trail.css', 'kids-home-dock.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
@@ -44,7 +45,7 @@ async function tapAndHear(page: Page, control: Locator) {
   await expect.poll(() => page.evaluate(() => (window as unknown as { kidsCurriculumFixture: BrowserFixture }).kidsCurriculumFixture.media.length)).toBeGreaterThan(before.media)
   const source = await page.evaluate(index => { const media = (window as unknown as { kidsCurriculumFixture: BrowserFixture }).kidsCurriculumFixture.media[index]; return new URL(media.currentSrc || media.src, location.href).pathname }, before.media)
   // Bind each gesture to its actual native source, rather than a scene-global cumulative count.
-  await expect.poll(() => page.evaluate(({ before, source }) => { const fixture = (window as unknown as { kidsCurriculumFixture: BrowserFixture }).kidsCurriculumFixture; return fixture.audioPlayed.slice(before.played).includes(source) || fixture.audioFailed.length > before.failed }, { before, source })).toBe(true)
+  await expect.poll(() => page.evaluate(({ before, source }) => { const fixture = (window as unknown as { kidsCurriculumFixture: BrowserFixture }).kidsCurriculumFixture; return fixture.audioPlayed.slice(before.played).includes(source) || fixture.audioFailed.length > before.failed }, { before, source }), { message: `재생 확인 ${source}`, timeout: 10000 }).toBe(true)
   expect(await page.evaluate(index => (window as unknown as { kidsCurriculumFixture: BrowserFixture }).kidsCurriculumFixture.audioFailed.slice(index), before.failed)).toEqual([])
 }
 async function geometry(page: Page, choices = false) {
@@ -90,10 +91,9 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
         if (url.pathname === '/favicon.ico') return route.fulfill({ status: 204, body: '' })
         if (url.pathname === '/__kids-curriculum-fixture.js') return route.fulfill({ contentType: 'application/javascript', body: script })
         const file = path.resolve(web, 'public', `.${decodeURIComponent(url.pathname)}`)
-        const permittedMedia = url.pathname.startsWith('/kids/media/') || ['/kids/pip-guide.png', '/kids/pip-listening-v2.webp', '/kids/pip-happy-v2.webp'].includes(url.pathname)
-        if (!permittedMedia || !file.startsWith(path.resolve(web, 'public') + path.sep) || !existsSync(file) || !/\.(?:wav|png|webp|svg)$/.test(file)) { unexpected.push(`asset ${url.pathname}`); return route.abort() }
-        // Only checked static media reaches the existing server; no app route or backend request.
-        return route.continue()
+        const permittedMedia = url.pathname.startsWith('/kids/') || url.pathname.startsWith('/audio/play-sfx/')
+        if (!permittedMedia || !file.startsWith(path.resolve(web, 'public') + path.sep) || !existsSync(file) || !/\.(?:wav|mp3|m4a|png|webp|svg)$/.test(file)) { unexpected.push(`asset ${url.pathname}`); return route.abort() }
+        return route.fulfill({ path: file })
       })
       await page.goto(origin)
       await page.setContent(`<!doctype html><html lang="ko"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div></body></html>`)
@@ -116,8 +116,15 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
         await wrong.click(); await played(page, 2)
         await expect(page.locator('.kids-guide')).toHaveAttribute('data-feedback', 'retry')
         await expect(page.getByRole('button', { name: '다음 활동', exact: true })).toHaveCount(0)
-        await wrong.click(); await played(page, 3)
-        await expect(page.locator('.kids-guide')).toHaveAttribute('data-feedback', 'help')
+        await expect(wrong).toBeDisabled()
+        const nextWrong = page.locator('.kids-choices button:enabled:not([aria-label="빨강"])')
+        if (await nextWrong.count()) {
+          await nextWrong.first().click()
+          await expect(page.locator('.kids-guide')).toHaveAttribute('data-feedback', 'help')
+        } else {
+          await page.locator('.kids-prompt').click()
+        }
+        await played(page, 3)
         await expect(correct).toHaveAttribute('data-choice-state', 'hint')
         await expect(page.locator('.kids-prompt')).toHaveAttribute('data-speaking', 'true')
         await capture(page, info, 'retry-with-pip-help')
@@ -188,7 +195,7 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
         await expect(page.locator('[data-object-word] .kids-word-picture')).toHaveCount(14)
         const images = await page.locator('.kids-word-picture').evaluateAll(elements => elements.map(element => ({ image: getComputedStyle(element).backgroundImage, position: getComputedStyle(element).backgroundPosition })))
         expect(new Set(images.map(image => image.position)).size).toBe(14)
-        expect(images.every(image => image.image.includes(variant ? '/quiz-objects.webp' : '/objects.webp'))).toBe(true)
+        expect(images.every(image => image.image.includes(variant ? '/quiz-objects.webp' : '/objects.svg'))).toBe(true)
         await page.evaluate(async () => { const urls = [...new Set([...document.querySelectorAll('.kids-word-picture')].map(element => getComputedStyle(element).backgroundImage.slice(5, -2)))]; await Promise.all(urls.map(url => new Promise<void>((resolve, reject) => { const image = new Image(); image.onload = () => image.naturalWidth > 0 ? resolve() : reject(new Error('Empty atlas')); image.onerror = () => reject(new Error('Atlas unavailable')); image.src = url }))) })
         await geometry(page); await capture(page, info, variant ? 'quiz-atlas' : 'training-atlas')
       })

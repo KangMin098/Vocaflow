@@ -1,5 +1,6 @@
 // apps/web/tests/e2e/play-free-choice.ipad.spec.ts
 // Real components and native media with fixture course approval; no live Auth/DB mutation.
+import { playActionAliases } from './fixtures/play-action-aliases'
 import { test, expect } from '@playwright/test'
 import path from 'node:path'
 import { readFileSync, existsSync } from 'node:fs'
@@ -16,7 +17,7 @@ test.use({ trace: 'off', video: 'off' })
 test.beforeAll(async () => {
   const { build } = requireTool(requireTool.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
   const shims = path.join(__dirname, 'fixtures/kids-curriculum-shims.tsx')
-  const built = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-free-choice-entry.tsx')], outfile: 'free-choice-fixture.js', bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shims, 'next/navigation': shims, 'next/link': shims, '@/lib/analytics/client': shims }, define: { 'process.env.NODE_ENV': '"development"' } })
+  const built = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-free-choice-entry.tsx')], outfile: 'free-choice-fixture.js', bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shims, 'next/navigation': shims, 'next/link': shims, '@/lib/analytics/client': shims }, define: { 'process.env.NODE_ENV': '"development"' } })
   const css = await adminFixtureCss(web), kidsCss = ['kids.css', 'kids-tablet.css', 'kids-delight.css', 'kids-world.css'].map(file => readFileSync(path.join(web, 'src/components/kids', file), 'utf8')).join('\n')
   html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${kidsCss}\n${built.outputFiles.filter((file: { path: string }) => file.path.endsWith('.css')).map((file: { text: string }) => file.text).join('\n')}</style></head><body><main id="root"></main><script>window.playFreeChoiceFixture={played:[],errors:[],closed:0,mount:null};</script><script>${built.outputFiles.find((file: { path: string }) => file.path.endsWith('.js')).text}</script></body></html>`
 })
@@ -27,7 +28,7 @@ test('published activities replay independently and a three-part challenge stays
   server = createServer((request, response) => {
     const url = new URL(request.url!, 'http://localhost')
     if (url.pathname === '/free-choice-fixture') { response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); response.end(html); return }
-    if (!/^\/kids\/media\/[a-zA-Z0-9/_-]+\.(wav|png|webp|svg|mp3|m4a)$/.test(url.pathname)) { response.writeHead(404); response.end(); return }
+    if (!/^\/kids\/[a-zA-Z0-9/_-]+\.(wav|png|webp|svg|mp3|m4a)$/.test(url.pathname)) { response.writeHead(404); response.end(); return }
     const file = path.join(web, 'public', url.pathname)
     if (!existsSync(file)) { response.writeHead(404); response.end(); return }
     const bytes = readFileSync(file), contentType = file.endsWith('.wav') ? 'audio/wav' : file.endsWith('.png') ? 'image/png' : file.endsWith('.webp') ? 'image/webp' : file.endsWith('.svg') ? 'image/svg+xml' : 'audio/mpeg'
@@ -39,7 +40,7 @@ test('published activities replay independently and a three-part challenge stays
   await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
   const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
   page.on('pageerror', error => errors.push(error.message))
-  await page.route('**/*', route => { const url = new URL(route.request().url()); if (url.origin === origin && (url.pathname === '/free-choice-fixture' || url.pathname.startsWith('/kids/media/'))) return route.continue(); if (url.protocol === 'blob:') return route.continue(); unexpected.push(`${route.request().method()} ${url.pathname}`); return route.abort() })
+  await page.route('**/*', route => { const url = new URL(route.request().url()); if (url.origin === origin && (url.pathname === '/free-choice-fixture' || url.pathname.startsWith('/kids/'))) return route.continue(); if (url.protocol === 'blob:') return route.continue(); unexpected.push(`${route.request().method()} ${url.pathname}`); return route.abort() })
   await page.goto(`${origin}/free-choice-fixture`)
   await expect(page.getByRole('dialog')).toBeVisible()
   for (const button of await page.getByRole('dialog').getByRole('button').all()) {

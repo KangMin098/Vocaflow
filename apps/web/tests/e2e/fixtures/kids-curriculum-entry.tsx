@@ -38,7 +38,7 @@ function ActivitySurface({ activity, deferred = false }: { activity: KidsActivit
 }
 
 function SceneView({ scene }: { scene: Scene }) {
-  if (scene.kind === 'atlas') return <main className="kids-world" aria-label="Original atlas inspection fixture"><div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 145px)', gap: 24, justifyContent: 'center', padding: 24 }}>{OBJECT_WORDS.map(word => <div key={word} data-object-word={word}><KidsFigure word={scene.variant ? quizWord(word) : CONTENT_WORDS[word]} /></div>)}</div></main>
+  if (scene.kind === 'atlas') return <main className="kids-world" aria-label="Original atlas inspection fixture"><div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, 145px)', gap: 24, justifyContent: 'center', padding: 24 }}>{OBJECT_WORDS.map(word => <div key={word} data-object-word={word}><KidsFigure word={scene.variant ? quizWord(word) : CONTENT_WORDS[word]} /></div>)}</div></main>
   const quiz = fixture.quizzes.find(item => item.unitId === (scene.unit ?? 'colors'))!
   if (scene.kind === 'quiz') return <KidsUnitQuiz quiz={quiz} onSubmit={async answers => { fixture.events.push({ type: 'quiz-submit', payload: answers }) }} />
   if (scene.kind === 'support') return <KidsQuizSupport quiz={quiz} supportIndex={scene.supportIndex} onContinue={async (questionId, choiceWord) => {
