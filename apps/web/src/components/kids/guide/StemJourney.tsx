@@ -168,7 +168,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
             </button> : <span key={v} lang="en">{v}</span>)}
         </div>
         <p role="status">{correct ? '책에서 찾은 단서와 일치해.' : '내 선택과 아래 단서를 비교해 봐.'}</p>
-        <StemEvidence book={book} pages={result.evidence[clue]} onOpen={revisit} play={play} stop={stop} childId={controls.childId} />
+        <StemEvidence reviewing={review !== null} book={book} pages={result.evidence[clue]} onOpen={revisit} play={play} stop={stop} childId={controls.childId} />
         <p>{result.writingMatched ? '책에서 연습한 표현을 썼어.' : '준비된 표현과 다르게 썼어. 그림과 네 문장을 함께 읽어 봐.'}</p>
         {writing.map((line, i) => <p lang="en" key={i}>{line}</p>)}
         <button type="button" className="stem-next" onClick={close}><BookOpen aria-hidden /> 책장으로</button>

@@ -124,3 +124,46 @@ it('compares at native recording speed and discards interrupted or failed sequen
   expect(play).toHaveBeenCalledTimes(5)
   expect(host.querySelector('.stem-practice')).toBeNull()
 })
+
+const complete = { ...book, pages: [{ ...first, voice: [first.voice[0], { ...first.voice[1], clear: clip('/two') }] }] }
+const evidencePages = [1]
+const showComplete = (reviewing = false) => act(async () => root.render(
+  <StemEvidence book={complete} pages={evidencePages} reviewing={reviewing} childId="stem-listener" play={play} stop={stop} />))
+const pageButton = () => host.querySelector<HTMLButtonElement>('.stem-listen-page')!
+
+it('plays a complete evidence page in order and unlocks practice only for finished lines', async () => {
+  expect(pageButton()).toBeNull()
+  await showComplete()
+  await act(async () => pageButton().click())
+  expect(play).toHaveBeenCalledTimes(1)
+  expect(play.mock.calls[0][0]).toBe('/one')
+  expect(buttons()[0].getAttribute('aria-pressed')).toBe('true')
+  await act(async () => { play.mock.calls[0][1].onEnd(true) })
+  expect(play).toHaveBeenLastCalledWith('/two', expect.objectContaining({ rate: 1.2 }))
+  expect(buttons()[1].getAttribute('aria-pressed')).toBe('true')
+  expect(host.querySelectorAll('.stem-practice-open')).toHaveLength(1)
+  await act(async () => { play.mock.calls[1][1].onEnd(true) })
+  expect(pageButton().getAttribute('aria-pressed')).toBe('false')
+  expect(host.querySelectorAll('.stem-practice-open')).toHaveLength(2)
+})
+
+it('cancels the next sentence on stop, opening a chosen scene, switching clips or playback failure', async () => {
+  await showComplete()
+  await act(async () => pageButton().click())
+  await act(async () => pageButton().click())
+  await act(async () => { play.mock.calls[0][1].onEnd(true) })
+  await act(async () => pageButton().click())
+  await showComplete(true)
+  await showComplete()
+  expect(host.querySelector('[data-speaking]')).toBeNull()
+  await act(async () => { play.mock.calls[1][1].onEnd(true) })
+  await act(async () => pageButton().click())
+  await act(async () => buttons()[1].click())
+  await act(async () => { play.mock.calls[2][1].onEnd(true) })
+  expect(play.mock.calls.map(call => call[0])).toEqual(['/one', '/one', '/one', '/two'])
+  await act(async () => pageButton().click())
+  await act(async () => { play.mock.calls[4][1].onEnd(false) })
+  expect(play).toHaveBeenCalledTimes(5)
+  expect(host.querySelector('.stem-practice-open')).toBeNull()
+  expect(host.querySelector('[role=status]')).toBeTruthy()
+})

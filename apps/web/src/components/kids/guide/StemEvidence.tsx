@@ -100,24 +100,24 @@ function StemLinePractice({ line, play, stop, childId, close }: {
 }
 
 /** 제출 뒤에만 보여 주는 근거. 듣기는 응답이나 읽기 기록을 만들지 않는다. */
-export function StemEvidence({ book, pages, play, stop, childId, onOpen }: {
-  book: GuideBook; pages: number[]; play: PlayClip; stop: () => void; childId: string; onOpen?: (page: number) => void
+export function StemEvidence({ book, pages, play, stop, childId, onOpen, reviewing = false }: {
+  book: GuideBook; pages: number[]; play: PlayClip; stop: () => void; childId: string; onOpen?: (page: number) => void; reviewing?: boolean
 }) {
   const { prefs } = useReaderSettings(childId)
   const [practice, setPractice] = useState<PracticeLine | null>(null)
   const [heard, setHeard] = useState<Set<string>>(() => new Set())
-  const [active, setActive] = useState<string | null>(null)
+  const [active, setActive] = useState<{ id: string; whole: boolean } | null>(null)
   const [failed, setFailed] = useState(false)
   const ticket = useRef(0)
   const priorPages = useRef(pages)
   useLayoutEffect(() => {
-    if (priorPages.current === pages) return
+    if (!reviewing && priorPages.current === pages) return
     priorPages.current = pages
     ticket.current++
     stop()
     setActive(null)
     setFailed(false)
-  }, [pages, stop])
+  }, [pages, stop, reviewing])
   useEffect(() => {
     const session = ticket
     const hide = () => {
@@ -134,24 +134,38 @@ export function StemEvidence({ book, pages, play, stop, childId, onOpen }: {
       stop()
     }
   }, [stop])
-  function listen(id: string, src: string) {
+  function listen(n: number, clips: ReturnType<typeof lines>, index?: number) {
     const current = ++ticket.current
     stop()
     setFailed(false)
-    if (active === id) { setActive(null); return }
-    setActive(id)
-    play(src, { rate: prefs.speed, onEnd: ok => {
-      if (current !== ticket.current) return
-      if (ok) setHeard(prev => new Set(prev).add(id + src))
-      setActive(null)
-      setFailed(!ok)
-    } })
+    setActive(null)
+    const whole = index === undefined
+    if (whole ? active?.whole && active.id.startsWith(n + '-') : active?.id === n + '-' + index) return
+    function next(i: number) {
+      const src = clips[i]?.audio
+      if (!src) return
+      const id = n + '-' + i
+      setActive({ id, whole })
+      play(src, { rate: prefs.speed, onEnd: ok => {
+        if (current !== ticket.current) return
+        if (ok) {
+          setHeard(prev => new Set(prev).add(id + src))
+          if (whole && i + 1 < clips.length) { next(i + 1); return }
+        }
+        setActive(null)
+        setFailed(!ok)
+      } })
+    }
+    next(index ?? 0)
   }
   return <>
     <div className="stem-evidence" data-spaced={prefs.spaced || undefined}>{pages.map(n => {
       const page = book.pages[n - 1]
       if (!page) return null
-      return <figure key={n} data-speaking={active?.startsWith(n + '-') || undefined}>
+      const clips = lines(page)
+      const speaking = active?.id.startsWith(n + '-')
+      const whole = !!(speaking && active?.whole)
+      return <figure key={n} data-speaking={speaking || undefined}>
         <ReaderArt src={page.image} alt={page.imageAlt} label={n + '쪽 그림 확대'} onOpen={() => {
           ticket.current++
           stop()
@@ -165,11 +179,15 @@ export function StemEvidence({ book, pages, play, stop, childId, onOpen }: {
             setFailed(false)
             onOpen(n)
           }}><BookOpen aria-hidden /> {n}쪽 펼치기</button> : <b>{n}쪽</b>}
-          {lines(page).map(({ text, audio }, i) => {
+          {clips.length > 1 && clips.every(clip => clip.audio) && <button type="button" className="stem-listen-page"
+            aria-label={n + '쪽 전체 ' + (whole ? '멈추기' : '듣기')} aria-pressed={whole} onClick={() => listen(n, clips)}>
+            {whole ? <Square aria-hidden /> : <Play aria-hidden />}{whole ? '멈추기' : '한 쪽 듣기'}
+          </button>}
+          {clips.map(({ text, audio }, i) => {
             const id = n + '-' + i
-            const selected = active === id
+            const selected = active?.id === id
             return audio ? <Fragment key={id}><button type="button" className="stem-line" aria-pressed={selected}
-              onClick={() => listen(id, audio)}>
+              onClick={() => listen(n, clips, i)}>
               {selected ? <Square size={24} aria-hidden /> : <Volume2 size={24} aria-hidden />}
               <span className="kids-sr">{n}쪽 {i + 1}번째 {selected ? '멈추기' : '듣기'} </span>
               <span lang="en">{text}</span>
