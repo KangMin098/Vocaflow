@@ -17,7 +17,6 @@ interface ActionItem {
   label: string
   description: string
   href: string
-  emoji: string
   /** 「한 번 더」 — 방금 끝낸 판의 설정으로 시작(링크 대신 저장 뒤 이동) */
   replay?: boolean
 }
@@ -37,19 +36,16 @@ function getActions(accuracy: number): ActionItem[] {
         description: '같은 난이도로 다시',
         href: '/pairflip/play',
         replay: true,
-        emoji: '🔁',
       },
       {
         label: '난이도 올리기',
         description: '더 도전적인 단계로',
         href: '/pairflip',
-        emoji: '🚀',
       },
       {
         label: 'WordVault',
         description: '단어 더 추가하기',
         href: '/wordvault',
-        emoji: '📚',
       },
     ]
   }
@@ -60,19 +56,16 @@ function getActions(accuracy: number): ActionItem[] {
         description: '익숙해질 때까지',
         href: '/pairflip/play',
         replay: true,
-        emoji: '🔁',
       },
       {
         label: 'Flashcard',
         description: '차분히 익혀보기',
         href: '/flashcard',
-        emoji: '🎯',
       },
       {
         label: '난이도 변경',
         description: '다른 단계 시도',
         href: '/pairflip',
-        emoji: '🎚️',
       },
     ]
   }
@@ -82,19 +75,16 @@ function getActions(accuracy: number): ActionItem[] {
       label: 'Flashcard',
       description: '차분히 익혀보기',
       href: '/flashcard',
-      emoji: '🎯',
     },
     {
       label: 'Easy 도전',
       description: '4장으로 가볍게',
       href: '/pairflip',
-      emoji: '🌱',
     },
     {
       label: 'WordVault',
       description: '단어 살펴보기',
       href: '/wordvault',
-      emoji: '📚',
     },
   ]
 }

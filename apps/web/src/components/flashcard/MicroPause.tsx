@@ -21,7 +21,7 @@ export function MicroPause({ visible, message, currentIdx, total }: MicroPausePr
     >
       <div className="max-w-[400px] p-8 text-center">
         {/* v07 — 떠다니는 48px 이모지(무한 반복)를 뺐다. 끝나는 상태가 없는 장식 모션이었다.
-            주묵 세로획 하나로 「쉬어 가는 자리」만 표시한다. (`message.icon` 데이터는 그대로 둔다) */}
+            주묵 세로획 하나로 「쉬어 가는 자리」만 표시한다. */}
         <span aria-hidden className="mx-auto mb-5 block h-8 w-[3px] bg-[var(--ju)]" />
         <p className="mb-5 font-editorial text-[19px] leading-relaxed text-[var(--t1)] [word-break:keep-all]">
           {message.text}

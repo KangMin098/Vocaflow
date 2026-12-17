@@ -92,6 +92,5 @@ export interface SessionStats {
 }
 
 export interface PauseMessage {
-  icon: string
   text: string
 }

@@ -93,11 +93,11 @@ interface SpellForgeProps {
 }
 
 const SUCCESS_MESSAGES = [
-  { icon: '✨', message: '완벽해요!' },
-  { icon: '🎯', message: '정확하게 맞췄어요.' },
-  { icon: '🌱', message: '손가락이 단어를 기억하고 있어요.' },
-  { icon: '💫', message: '한 단어가 마음에 새겨졌어요.' },
-  { icon: '🏆', message: '스펠링 마스터.' },
+  { message: '완벽해요!' },
+  { message: '정확하게 맞췄어요.' },
+  { message: '손가락이 단어를 기억하고 있어요.' },
+  { message: '한 단어가 마음에 새겨졌어요.' },
+  { message: '스펠링 마스터.' },
 ]
 
 const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -145,7 +145,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
   const [phase, setPhase] = useState<Phase>('typing')
   const [isAudioPlaying, setIsAudioPlaying] = useState(false)
   const [showLength, setShowLength] = useState(false)
-  const [pauseInfo, setPauseInfo] = useState<{ icon: string; message: string } | null>(null)
+  const [pauseInfo, setPauseInfo] = useState<{ message: string } | null>(null)
   const [reflectionMsg, setReflectionMsg] = useState('')
   const [showCompletion, setShowCompletion] = useState(false)
   /** 이 판에서 놓친 낱말 — 완료 화면 복기용. 화면 상태일 뿐 기록·평가에 쓰지 않는다. */
@@ -760,7 +760,6 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
       {pauseInfo && (
         <MicroPause
           visible={phase === 'paused'}
-          icon={pauseInfo.icon}
           message={pauseInfo.message}
           currentIdx={session.currentIdx}
           totalCount={session.words.length}

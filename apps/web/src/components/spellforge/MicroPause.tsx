@@ -6,7 +6,6 @@ import { useEffect } from 'react'
 
 interface MicroPauseProps {
   visible: boolean
-  icon: string
   message: string
   currentIdx: number
   totalCount: number

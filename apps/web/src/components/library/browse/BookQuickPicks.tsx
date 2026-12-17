@@ -11,7 +11,6 @@ import { EMPTY_FILTERS, type BookFilters, type BookSort } from './BookFilterBar'
 interface Preset {
   id: string
   label: string
-  emoji: string
   needsDiag?: boolean
   needsAudio?: boolean
   needsComic?: boolean
@@ -20,12 +19,12 @@ interface Preset {
 }
 
 const PRESETS: Preset[] = [
-  { id: 'forme', label: '나에게 맞는', emoji: '🎯', needsDiag: true, patch: { fit: 'ideal' }, sort: 'recommended' },
-  { id: 'challenge', label: '도전', emoji: '🔥', needsDiag: true, patch: { fit: 'challenge' }, sort: 'recommended' },
-  { id: 'light', label: '가볍게', emoji: '☕', patch: { length: 'short' }, sort: 'short' },
-  { id: 'comic', label: '만화로', emoji: '🎞️', needsComic: true, patch: { comicOnly: true }, sort: 'recommended' },
-  { id: 'audio', label: '오디오북', emoji: '🔊', needsAudio: true, patch: { audioOnly: true }, sort: 'recommended' },
-  { id: 'popular', label: '인기', emoji: '⭐', patch: {}, sort: 'popular' },
+  { id: 'forme', label: '나에게 맞는', needsDiag: true, patch: { fit: 'ideal' }, sort: 'recommended' },
+  { id: 'challenge', label: '도전', needsDiag: true, patch: { fit: 'challenge' }, sort: 'recommended' },
+  { id: 'light', label: '가볍게', patch: { length: 'short' }, sort: 'short' },
+  { id: 'comic', label: '만화로', needsComic: true, patch: { comicOnly: true }, sort: 'recommended' },
+  { id: 'audio', label: '오디오북', needsAudio: true, patch: { audioOnly: true }, sort: 'recommended' },
+  { id: 'popular', label: '인기', patch: {}, sort: 'popular' },
 ]
 
 interface Props {

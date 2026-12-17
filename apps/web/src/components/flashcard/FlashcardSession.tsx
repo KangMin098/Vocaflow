@@ -55,10 +55,10 @@ export function flashcardQueueOwner(queueOwner: string | null, viewerId: string 
 }
 
 const PAUSE_MESSAGES: PauseMessage[] = [
-  { icon: '🌱', text: '잘하고 있어요. 계속해요.' },
-  { icon: '✨', text: '한 단어, 한 단어 차분히.' },
-  { icon: '💫', text: '천천히 깊이 만나요.' },
-  { icon: '🌿', text: '편안한 마음으로 다음 단어를.' },
+  { text: '잘하고 있어요. 계속해요.' },
+  { text: '한 단어, 한 단어 차분히.' },
+  { text: '천천히 깊이 만나요.' },
+  { text: '편안한 마음으로 다음 단어를.' },
 ]
 
 interface FlashcardSessionProps {
