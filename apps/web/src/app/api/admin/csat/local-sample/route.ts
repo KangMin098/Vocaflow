@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
 import { canonicalJson } from '@/lib/csat/map/v62/canonical-json'
+import { buildQuality } from '@/lib/textbook/quality-package'
 import { parseLocalSample, renderLocalSample, sampleIntroduction, studentSamplePassage } from '@/lib/textbook/local-sample'
 
 export const dynamic = 'force-dynamic'
@@ -27,7 +28,7 @@ export async function POST(req: NextRequest) {
     const volume = parseLocalSample(body.volume)
     const digest = createHash('sha256').update(canonicalJson(volume)).digest('hex')
     const scope = { local_private_only: true, rights: 'uploader_statement_unverified', review: 'not_approved', app_supply: false, mastery_recorded: false, database_writes: false }
-    if (body.action === 'preview') return json({ status: 'ok', digest, scope, introduction: sampleIntroduction(volume), student_html: renderLocalSample(volume, 'student'), teacher_html: renderLocalSample(volume, 'teacher'),
+    if (body.action === 'preview') return json({ status: 'ok', digest, scope, quality:buildQuality(volume), introduction: sampleIntroduction(volume), student_html: renderLocalSample(volume, 'student'), teacher_html: renderLocalSample(volume, 'teacher'),
       activities: volume.activities.map((a, index) => ({ id: `activity-${index + 1}`, title: a.title, stem: a.stem, passage: studentSamplePassage(volume, a), choices: a.choices })) })
     if (body.digest !== digest) return json({ error: 'sample_changed' }, 409)
     const activity = volume.activities.find((_, index) => `activity-${index + 1}` === body.activity_id)

@@ -1,5 +1,6 @@
 // scripts/textbook/everyen-pilot.mts
 // Original private thematic pilot: regular 10-unit/6-activity format, not a complete middle-school vocabulary syllabus.
+import { buildQuality } from '../../apps/web/src/lib/textbook/quality-package'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { createHash } from 'node:crypto'
@@ -44,5 +45,5 @@ for (let unit = 0; unit < 10; unit++) {
 }
 const volume = parseLocalSample({ id: 'everyen-vocab-basic-private-pilot', series: 'vocab', step: 3, origin: 'Codex original authored thematic pilot; no commercial text copied', goal: '생활 행동 동사 20개를 두 문맥에서 구별하고 조건에 맞게 인출한다.', role: 'guided_practice', new_words: words.map((w) => w.word), activities })
 mkdirSync(out) // never overwrite an earlier run
-for (const [name, body] of Object.entries({ 'volume.json': JSON.stringify(volume, null, 2), 'student.html': renderLocalSample(volume, 'student'), 'teacher.html': renderLocalSample(volume, 'teacher') })) writeFileSync(join(out, name), body, { flag: 'wx' })
+for (const [name, body] of Object.entries({ 'market-quality.json': JSON.stringify(buildQuality(volume), null, 2), 'volume.json': JSON.stringify(volume, null, 2), 'student.html': renderLocalSample(volume, 'student'), 'teacher.html': renderLocalSample(volume, 'teacher') })) writeFileSync(join(out, name), body, { flag: 'wx' })
 console.log(JSON.stringify({ out, units: 10, activities: activities.length, target_words: 20, scope: 'private_regular_format_thematic_pilot_not_full_syllabus', database_writes: false }))

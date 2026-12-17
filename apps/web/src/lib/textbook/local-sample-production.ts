@@ -8,6 +8,8 @@ import { SERIES_CATALOG } from '@vocaflow/library-pipeline/textbook-series-catal
 
 import { canonicalJson } from '@/lib/csat/map/v62/canonical-json'
 import { parseLocalSample, renderLocalSample, samplePassage, sampleIntroduction, studentSamplePassage, type LocalSampleVolume } from './local-sample'
+import { qualityBrief } from './quality-brief'
+import { buildQuality } from './quality-package'
 
 export const sampleDigest = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -69,12 +71,13 @@ export class LocalSampleProduction {
       if (!SERIES_CATALOG.some((s) => s.intent === 'active' && s.id === order.series && s.rungs.some((r) => r.step === order.step))) throw new SampleProductionError('inactive_order_rung', 400)
       const packet: Packet = { schema: 'vf.local-sample-packet/1', id: randomUUID(), revision: 1, producer_uid: actorUid, issued_at: this.now(), order: input.order as unknown as Packet['order'], sources: input.sources, scope: 'local_synthetic_original_only' }
       await this.save(`packet-${packet.id}.json`, packet)
-      return { status: 'ok', scope, packet_id: packet.id, packet_digest: sampleDigest(packet), packet: { ...packet, producer_uid: undefined, producer_uid_sha256: sampleDigest(actorUid) } }
+      return { status: 'ok', scope, quality_brief: qualityBrief(order.series, order.goal), packet_id: packet.id, packet_digest: sampleDigest(packet), packet: { ...packet, producer_uid: undefined, producer_uid_sha256: sampleDigest(actorUid) } }
     }
     const fields: Record<string, string[]> = {
       import: ['action', 'packet_id', 'packet_digest', 'volume'], resume: ['action', 'packet_id', 'import_id'],
       review: ['action', 'packet_id', 'import_id', 'review'], preview: ['action', 'packet_id', 'import_id', 'review_id'],
       feedback: ['action', 'packet_id', 'import_id', 'review_id', 'activity_id', 'response'],
+      'repair-plan': ['action', 'packet_id', 'import_id', 'review_id'],
       retry: ['action', 'packet_id', 'import_id', 'review_id', 'volume_digest', 'failed_ids', 'replacements'],
     }
     if (!fields[input.action] || !exact(input, fields[input.action]!)) throw new SampleProductionError('request_shape', 400)
@@ -84,28 +87,61 @@ export class LocalSampleProduction {
       if (input.packet_digest !== sampleDigest(packet)) throw new SampleProductionError('packet_changed')
       const volume = this.bindVolume(packet, input.volume)
       const imported: Imported = { id: randomUUID(), packet_id: packet.id, packet_digest: sampleDigest(packet), volume, volume_digest: sampleDigest(volume), previous_import: null, replaced_ids: [] }
+      const quality = buildQuality(volume)
       await this.save(`import-${imported.id}.json`, imported)
-      return { status: 'ok', scope, import_id: imported.id, volume_digest: imported.volume_digest, review_required: true }
+      return { status: 'ok', scope, quality, import_id: imported.id, volume_digest: imported.volume_digest, review_required: true }
     }
     const imported = await this.imported(packet, input.import_id)
+    // One immutable successor per imported revision. Exclusive creation also
+    // serializes concurrent retries without changing the original evidence.
+    const h = sampleDigest(['vf.retry/1', imported.id])
+    const successor = [h.slice(0,8), h.slice(8,12), '4'+h.slice(13,16), '8'+h.slice(17,20), h.slice(20,32)].join('-')
+    try {
+      await readFile(join(this.directory, `import-${successor}.json`))
+      if (input.action === 'resume' && actorUid === packet.producer_uid) {
+        const next = await this.imported(packet, successor)
+        if (next.previous_import !== imported.id) throw new SampleProductionError('artifact_binding_changed')
+        return { status:'superseded', scope, import_id:next.id }
+      }
+      throw new SampleProductionError('revision_superseded')
+    } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e }
     const target = { packet_digest: imported.packet_digest, volume_digest: imported.volume_digest, items: imported.volume.activities.map((a) => ({ id: a.id, digest: sampleDigest(a) })) }
-    if (input.action === 'resume') return { status: 'ok', scope, packet_id: packet.id, import_id: imported.id, target, review_required: true, volume: imported.volume }
-    if (input.action === 'retry') {
+    if (input.action === 'resume') return { status: 'ok', scope, quality: buildQuality(imported.volume), packet_id: packet.id, import_id: imported.id, target, review_required: true, volume: imported.volume }
+    if (input.action === 'retry' || input.action === 'repair-plan') {
       if (actorUid !== packet.producer_uid) throw new SampleProductionError('producer_required', 403)
+      const prior = await this.load<{ id: string; import_id: string; reviewer_uid: string; review: Review }>(input.review_id, 'review')
+      const review = prior.review
+      const rejected = review.items.filter((a) => a.verdict !== 'pass')
+      if (prior.id !== input.review_id || prior.import_id !== imported.id || !uuid(prior.reviewer_uid) || prior.reviewer_uid === packet.producer_uid ||
+        review.packet_digest !== imported.packet_digest || review.volume_digest !== imported.volume_digest ||
+        !rejected.length || review.conclusion !== (rejected.some((a) => a.verdict === 'fail') ? 'fail' : 'hold') ||
+        review.items.length !== target.items.length || !target.items.every((t) => review.items.some((a) => a.id === t.id && a.digest === t.digest))) {
+        throw new SampleProductionError('retry_requires_failed_review')
+      }
+      const ids = rejected.map((a) => a.id)
+      if (input.action === 'repair-plan') {
+        const replacements = imported.volume.activities.filter((a) => ids.includes(a.id))
+        return { status: 'ok', scope, repair: { volume_digest: imported.volume_digest, failed_ids: ids, replacements },
+          reasons: rejected.map(({ id, why }) => ({ id, why })) }
+      }
       const failed = input.failed_ids
-      const priorReview = await this.load<{ import_id: string; reviewer_uid: string; review: Review }>(input.review_id, 'review')
-      const rejected = priorReview.review.items.filter((a) => a.verdict !== 'pass').map((a) => a.id)
-      if (priorReview.import_id !== imported.id || priorReview.reviewer_uid === packet.producer_uid || priorReview.review.volume_digest !== imported.volume_digest ||
-        !Array.isArray(failed) || !rejected.length || [...failed].sort().join() !== rejected.sort().join()) throw new SampleProductionError('retry_requires_failed_review')
+      if (!Array.isArray(failed) || failed.length !== ids.length || !ids.every((id) => failed.includes(id))) throw new SampleProductionError('retry_requires_failed_review')
       if (input.volume_digest !== imported.volume_digest || !Array.isArray(failed) || !failed.length || new Set(failed).size !== failed.length ||
         !failed.every((id) => typeof id === 'string' && imported.volume.activities.some((a) => a.id === id)) || !Array.isArray(input.replacements) ||
         input.replacements.length !== failed.length || input.replacements.some((a) => !object(a) || !failed.includes(a.id) || !imported.volume.activities.some((old) => old.id === a.id && old.type === a.type)) || new Set(input.replacements.map((a) => a.id)).size !== failed.length) throw new SampleProductionError('retry_scope_changed')
       const replacements = input.replacements as unknown as LocalSampleVolume['activities']
-      const merged = { ...imported.volume, activities: imported.volume.activities.map((a) => replacements.find((r) => r.id === a.id) ?? a) }
-      this.bindVolume(packet, merged)
-      const next: Imported = { ...imported, id: randomUUID(), volume: merged, volume_digest: sampleDigest(merged), previous_import: imported.id, replaced_ids: input.failed_ids as string[] }
-      await this.save(`import-${next.id}.json`, next)
-      return { status: 'ok', scope, import_id: next.id, volume_digest: next.volume_digest, review_required: true, retained_items: merged.activities.filter((a) => !next.replaced_ids.includes(a.id)).map((a) => ({ id: a.id, digest: sampleDigest(a) })) }
+      const merged = this.bindVolume(packet, { ...imported.volume, activities: imported.volume.activities.map((a) => replacements.find((r) => r.id === a.id) ?? a) })
+      if (merged.activities.some((a) => failed.includes(a.id) && target.items.some((t) => t.id === a.id && t.digest === sampleDigest(a)))) {
+        throw new SampleProductionError('retry_unchanged_item')
+      }
+      const quality = buildQuality(merged)
+      const next: Imported = { ...imported, id: successor, volume: merged, volume_digest: sampleDigest(merged), previous_import: imported.id, replaced_ids: input.failed_ids as string[] }
+      try { await this.save(`import-${next.id}.json`, next) }
+      catch (e) {
+        if ((e as NodeJS.ErrnoException).code === 'EEXIST') throw new SampleProductionError('revision_superseded')
+        throw e
+      }
+      return { status: 'ok', scope, quality, import_id: next.id, volume_digest: next.volume_digest, review_required: true, retained_items: merged.activities.filter((a) => !next.replaced_ids.includes(a.id)).map((a) => ({ id: a.id, digest: sampleDigest(a) })) }
     }
     if (input.action === 'review') {
       if (actorUid === packet.producer_uid) throw new SampleProductionError('self_review_forbidden', 403)

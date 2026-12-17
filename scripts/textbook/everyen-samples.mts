@@ -1,6 +1,7 @@
 // scripts/textbook/everyen-samples.mts
 // Reproducible private A-D prototypes; no network, credentials, shared DB, publication or model API.
 // tsx --tsconfig apps/web/tsconfig.json scripts/textbook/everyen-samples.mts --out <new-directory>
+import { buildQuality } from '../../apps/web/src/lib/textbook/quality-package'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { resolve, dirname, join } from 'node:path'
 import { randomUUID } from 'node:crypto'
@@ -52,6 +53,7 @@ try {
     json(`${v.id}/order.json`, { origin: v.origin, revision: 1, brand: BRAND_CATALOG.find((b) => b.id === series.brandId), series: { id: series.id, name: series.brand, intent: series.intent }, volume_step: rung.step, v_levels: rung.vLevels, goal: v.goal, activity_count: v.activities.length, prototype: true, review_words: v.review_words ?? [], new_words: v.new_words ?? [], content_sha256: canonicalDigest(v) })
     json(`${v.id}/result.json`, v)
     write(`${v.id}/student.html`, renderLocalSample(v, 'student'))
+    json(`${v.id}/market-quality.json`, buildQuality(v))
     write(`${v.id}/teacher.html`, renderLocalSample(v, 'teacher'))
     json(`${v.id}/source-evidence.json`, v.activities.map((a) => {
       const text = samplePassage(v, a)

@@ -10,6 +10,9 @@ const producer = '11111111-1111-4111-8111-111111111111'
 const reviewer = '22222222-2222-4222-8222-222222222222'
 const volumes = JSON.parse(readFileSync(join(process.cwd(), '../../scripts/textbook/everyen-sample-content.json'), 'utf8')).volumes as LocalSampleVolume[]
 interface Result {
+  quality_brief: string[]; quality: unknown
+  repair: { volume_digest: string; failed_ids: string[]; replacements: LocalSampleVolume['activities'] }
+  reasons: { id: string; why: string }[]
   packet_id: string; packet_digest: string; import_id: string; volume_digest: string; review_id: string
   volume: LocalSampleVolume; target: { packet_digest: string; volume_digest: string; items: { id: string; digest: string }[] }
   activities: { answer?: string }[]; student_html: string; correct: boolean; retained_items: { id: string; digest: string }[]
@@ -30,6 +33,9 @@ describe('private immutable production contracts', () => {
     const reference = { packet_id: packet.packet_id, import_id: imported.import_id }
     const resumed = await new LocalSampleProduction(dir, () => '2026-12-18T00:00:00Z').execute(reviewer, { action: 'resume', ...reference }) as unknown as Result
     expect(resumed.volume).toEqual(volume)
+    expect(packet.quality_brief.length).toBeGreaterThan(0)
+    expect(imported.quality).toBeDefined()
+    expect(resumed.quality).toEqual(imported.quality)
     const review = { schema: 'vf.local-sample-review/1', ...resumed.target, reviewer: { kind: 'ai', model: 'claude', session: 'TEST-CONTRACT-ONLY-NOT-ACTUAL-AI-REVIEW' }, items: resumed.target.items.map((a) => ({ ...a, verdict: 'pass', why: 'Contract fixture only; does not attest actual independent content review.' })), conclusion: 'pass' }
     await expect(service.execute(producer, { action: 'review', ...reference, review })).rejects.toMatchObject({ code: 'self_review_forbidden' })
     await expect(service.execute(reviewer, { action: 'review', ...reference, review: { ...review, conclusion: 'fail' } })).rejects.toMatchObject({ code: 'review_conclusion_inconsistent' })
@@ -40,12 +46,28 @@ describe('private immutable production contracts', () => {
     const feedback = await service.execute(producer, { action: 'feedback', ...reference, review_id: reviewed.review_id, activity_id: 'activity-1', response: volume.activities[0]!.answer }) as unknown as Result
     expect(feedback.correct).toBe(true)
     const failedReview = await service.execute(reviewer, { action: 'review', ...reference, review: { ...review, conclusion: 'fail', items: review.items.map((a, i) => ({ ...a, verdict: i === 0 ? 'fail' : 'pass' })) } }) as unknown as Result
+    const plan = { action: 'repair-plan', ...reference, review_id: failedReview.review_id }
+    await expect(service.execute(reviewer, plan)).rejects.toMatchObject({ code: 'producer_required' })
+    await expect(service.execute(producer, { ...plan, review_id: reviewed.review_id })).rejects.toMatchObject({ code: 'retry_requires_failed_review' })
+    const draft = await service.execute(producer, plan) as unknown as Result
+    const first = volume.activities[0]!
+    expect(draft.repair).toEqual({ volume_digest: imported.volume_digest, failed_ids: [first.id], replacements: [first] })
+    expect(draft.reasons).toEqual([{ id: first.id, why: review.items[0]!.why }])
+    await expect(service.execute(producer, { ...plan, action: 'retry', ...draft.repair })).rejects.toMatchObject({ code: 'retry_unchanged_item' })
+    const held = await service.execute(reviewer, { action: 'review', ...reference, review: { ...review, conclusion: 'hold',
+      items: review.items.map((a) => ({ ...a, verdict: 'hold' })) } }) as unknown as Result
+    const holdPlan = await service.execute(producer, { ...plan, review_id: held.review_id }) as unknown as Result
+    expect(holdPlan.repair.replacements).toEqual(volume.activities)
     const replacement = { ...volume.activities[0]!, title: 'Revised failed item' }
     const retry = await service.execute(producer, { action: 'retry', ...reference, review_id: failedReview.review_id, volume_digest: imported.volume_digest, failed_ids: [replacement.id], replacements: [replacement] }) as unknown as Result
+    expect(retry.quality).toBeDefined()
+    await expect(service.execute(producer, { ...plan, import_id: retry.import_id })).rejects.toMatchObject({ code: 'retry_requires_failed_review' })
     expect(retry.retained_items).toEqual(volume.activities.slice(1).map((a) => ({ id: a.id, digest: sampleDigest(a) })))
     await expect(service.execute(producer, { action: 'preview', ...reference, import_id: retry.import_id, review_id: reviewed.review_id })).rejects.toMatchObject({ code: 'new_review_required' })
     await expect(service.execute(reviewer, { action: 'review', ...reference, import_id: retry.import_id, review })).rejects.toMatchObject({ code: 'review_binding_invalid' })
-    await expect(service.execute(producer, { action: 'retry', ...reference, review_id: failedReview.review_id, volume_digest: imported.volume_digest, failed_ids: [replacement.id], replacements: [] })).rejects.toMatchObject({ code: 'retry_scope_changed' })
+    await expect(service.execute(producer, { action: 'retry', ...reference, review_id: failedReview.review_id, volume_digest: imported.volume_digest, failed_ids: [replacement.id], replacements: [] })).rejects.toMatchObject({ code: 'revision_superseded' })
+    await expect(service.execute(producer, {action:'resume',...reference})).resolves.toMatchObject({status:'superseded',import_id:retry.import_id})
+    await expect(service.execute(producer, {action:'preview',...reference,review_id:reviewed.review_id})).rejects.toMatchObject({code:'revision_superseded'})
     await expect(service.execute(producer, { action: 'import', packet_id: packet.packet_id, packet_digest: 'edited', volume })).rejects.toMatchObject({ code: 'packet_changed' })
   })
   it('rejects fake actors and path traversal without reading any artifact', async () => {

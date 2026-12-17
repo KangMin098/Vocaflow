@@ -3,8 +3,11 @@
 
 import { useEffect, useState } from 'react'
 
+import type { QualityPack } from '@/lib/textbook/market-quality'
+import { QualityPanel } from './QualityPanel'
+
 interface Activity { id: string; title: string; stem: string; passage: string; choices: string[] }
-export interface Preview { digest: string; activities: Activity[]; student_html: string; teacher_html: string; introduction?: { title: string; purpose: string; format: string; use: string; value: string; progression: string[]; limit: string } }
+export interface Preview { quality?:QualityPack; digest: string; activities: Activity[]; student_html: string; teacher_html: string; introduction?: { title: string; purpose: string; format: string; use: string; value: string; progression: string[]; limit: string } }
 interface Feedback { correct: boolean; answer: string; evidence_quotes: string[]; explanation: { observation: string; interpretation: string } }
 const button = 'inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] px-3 text-[length:var(--fs-15)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-50'
 
@@ -67,6 +70,10 @@ export function LocalSamplePreview({ approved, productionRequest }: { approved?:
     {busy ? <p role="status">검사 중…</p> : null}
     {error ? <p role="alert">{error}</p> : null}
     {preview ? <>
+      {preview.quality ? <QualityPanel key={preview.quality.digest} pack={preview.quality} download={(data,name)=>{
+        const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+        const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)
+      }} /> : null}
       {preview.introduction ? <div className="flex flex-col gap-3 rounded border border-[var(--bd)] p-4"><h3 className="font-display text-xl">{preview.introduction.title}</h3><p>{preview.introduction.purpose}</p><p>{preview.introduction.format}</p><details><summary className={button}>목적·사용법·시리즈 진도</summary><p>{preview.introduction.use}</p><p>{preview.introduction.value}</p><ol className="list-decimal pl-6">{preview.introduction.progression.map((r) => <li key={r}>{r}</li>)}</ol><p>{preview.introduction.limit}</p></details></div> : null}
       {preview.activities.length > 18 ? <label>Unit <select aria-label="Unit" className={button} value={unit} onChange={(e) => setUnit(Number(e.target.value))}>{Array.from({ length: Math.ceil(preview.activities.length / 6) }, (_, i) => <option key={i} value={i}>{i + 1}</option>)}</select></label> : null}
       <p className="text-[var(--t2)]">해설을 확인한 문항 {Object.keys(feedback).length}/{preview.activities.length} · 내용 SHA-256 <code className="break-all">{preview.digest}</code></p>
