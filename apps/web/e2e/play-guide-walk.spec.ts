@@ -31,7 +31,7 @@ test.beforeAll(async () => {
   mkdirSync(shotDir, { recursive: true })
 })
 
-async function open(page: Page, errors: string[], fixture: '' | 'shelf-long' | 'shelf' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone' | 'today-long') {
+async function open(page: Page, errors: string[], fixture: '' | 'collection' | 'shelf-long' | 'shelf' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone' | 'today-long') {
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
@@ -42,6 +42,7 @@ async function open(page: Page, errors: string[], fixture: '' | 'shelf-long' | '
   })
   await page.goto(fixture ? `/?fixture=${fixture}` : '/')
   await page.addScriptTag({ content: script })
+  if (fixture === 'collection') return
   if (fixture.startsWith('shelf')) await page.getByRole('button', { name: 'Birds 다시 읽기' }).click()
   if (fixture.startsWith('today')) await page.locator('[data-destination="today-book"]').click()
   await expect(page.locator('.play-guide-flow')).toBeVisible()
@@ -823,6 +824,41 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
     .toEqual(['play', 'ended:1.15', 'play', 'ended:1.36', 'play', 'ended:1.15'])
   await expect(flow.getByRole('button', { name: /듣던 곳부터/ })).toHaveCount(0)
   await expect(flow).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('collection filters match reader modes across both shelves', async ({ page }) => {
+  const errors: string[] = []
+  await open(page, errors, 'collection')
+  const shelf = page.getByRole('group', { name: '내 책장' })
+  const button = (name: string) => shelf.getByRole('button', { name, exact: true })
+  await expect(button('책장 전체')).toHaveText('4')
+  await expect(button('듣기 가능한 책')).toHaveText('3')
+  await expect(button('따라 읽기 가능한 책')).toHaveText('2')
+  for (const width of [320, 390, 820]) {
+    await page.setViewportSize({ width, height: 844 })
+    expect(await shelf.evaluate(el => el.getBoundingClientRect().right <= innerWidth &&
+      [...el.querySelectorAll('button')].every(b => b.offsetWidth >= 64 && b.offsetHeight >= 64))).toBe(true)
+    await page.screenshot({ path: path.join(shotDir, `collection-${width}.png`) })
+  }
+  await button('듣기 가능한 책').click()
+  await expect(shelf.locator('li b')).toHaveText(['Birds', 'At the Museum', 'On My Way'])
+  await button('Birds 다시 읽기').click()
+  await expect(page.locator('.guide-reader')).toHaveAttribute('data-mode', 'listen')
+  await page.keyboard.press('Escape')
+  await button('따라 읽기 가능한 책').click()
+  await expect(shelf.locator('li b')).toHaveText(['Birds', 'On My Way'])
+  for (const name of ['Birds', 'On My Way']) {
+    await button(name + ' 다시 읽기').click()
+    await expect(page.locator('.guide-reader')).toHaveAttribute('data-mode', 'echo')
+    await page.locator('.play-guide-close').click()
+    await expect(button(name + ' 다시 읽기')).toBeFocused()
+    await expect(button('따라 읽기 가능한 책')).toHaveAttribute('aria-pressed', 'true')
+  }
+  await button('책장 전체').click()
+  await expect(shelf.locator('li')).toHaveCount(4)
+  // 이끎 책은 기존 읽기 방식만 기록한다. 오늘의 책 다시 읽기는 첫 응답을 보내지 않는다.
+  expect(await page.evaluate(() => (window as unknown as { __walk: unknown }).__walk)).toEqual({ saves: [{ readMode: 'echo' }], checks: [], dictations: [], closed: false })
   expect(errors).toEqual([])
 })
 

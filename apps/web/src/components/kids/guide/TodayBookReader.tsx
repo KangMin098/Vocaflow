@@ -10,7 +10,22 @@ import { useBookAudio } from './useBookAudio'
 import type { GuideBook } from './guide-types'
 import './guide-flow.css'
 
+import type { ShelfMode } from './reader-modes'
+
+// 질문과 보호자 자료는 재생기·음성 보관함에 넘기지 않는다.
+export function todayReaderBook(book: RereadBook): GuideBook {
+  const pages = book.pages.map(({ image, imageAlt, text, audio, voice }) => ({ image: flatArt(image), imageAlt, text, audio, voice }))
+  return {
+    id: book.id, title: book.title, level: book.level, revision: book.revision ?? 1, pages,
+    narrationMissing: pages.some(page => !page.audio && !page.voice?.length),
+    twoVoice: pages.some(page => !!page.voice?.length),
+    clearMissing: pages.some(page => page.voice?.some(s => !s.clear)),
+    devOnly: false, guide: null, meet: [], names: [],
+  }
+}
+
 interface Props {
+  shelfMode?: ShelfMode
   book: RereadBook
   childId: string | null
   reread?: boolean
@@ -19,23 +34,13 @@ interface Props {
   onFinish: () => void
 }
 
-export function TodayBookReader({ book, childId, reread, initial, onMode, onFinish }: Props) {
-  // 질문과 보호자 자료는 재생기·음성 보관함에 넘기지 않는다.
-  const reader = useMemo<GuideBook>(() => {
-    const pages = book.pages.map(({ image, imageAlt, text, audio, voice }) => ({ image: flatArt(image), imageAlt, text, audio, voice }))
-    return {
-      id: book.id, title: book.title, level: book.level, revision: book.revision ?? 1, pages,
-      narrationMissing: pages.some(page => !page.audio && !page.voice?.length),
-      twoVoice: pages.some(page => !!page.voice?.length),
-      clearMissing: pages.some(page => page.voice?.some(s => !s.clear)),
-      devOnly: false, guide: null, meet: [], names: [],
-    }
-  }, [book])
+export function TodayBookReader({ book, childId, reread, shelfMode, initial, onMode, onFinish }: Props) {
+  const reader = useMemo(() => todayReaderBook(book), [book])
   const audio = useBookAudio(reader, childId ?? '')
   const change = useCallback((mode: BookReadMode) => {
     if (mode !== 'alone') onMode?.(mode === 'together' ? 'together' : 'aloud')
   }, [onMode])
-  return <GuideBookReader book={reader} reread={reread} island={book.level} todayMode={initial === 'aloud' ? 'listen' : initial}
+  return <GuideBookReader book={reader} shelfMode={shelfMode} reread={reread} island={book.level} todayMode={initial === 'aloud' ? 'listen' : initial}
     controls={audio.readerControls} stop={audio.stop} playingAudio={audio.playing ? audio.activeSrc : null} position={audio.position}
     play={(src, options) => {
       // 혼자 읽기 중 낱말·문장·낱말 순차 듣기도 도움이다.

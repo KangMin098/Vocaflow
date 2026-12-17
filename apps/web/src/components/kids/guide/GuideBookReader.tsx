@@ -25,6 +25,7 @@ import { History } from 'lucide-react'
 import { narrationSteps, pageSegments } from './reader-seek'
 import { Scissors, Link2, Volume2, VolumeX } from 'lucide-react'
 import { useReadingGroups } from './useReadingGroups'
+import { readerModes, type ShelfMode } from './reader-modes'
 import { useListeningPlace } from './useListeningPlace'
 import { ReaderPages } from './ReaderPages'
 
@@ -56,17 +57,18 @@ function ClipProgress({ read, paused, time }: { read: () => number | null; pause
   </svg>
 }
 
-const MODES: { mode: BookReadMode; label: string; icon: (size: number) => React.ReactNode; needsAudio: boolean }[] = [
-  { mode: 'listen', label: '듣기', icon: size => <Ear size={size} aria-hidden />, needsAudio: true },
-  { mode: 'together', label: '같이 읽기', icon: size => <Users size={size} aria-hidden />, needsAudio: false },
-  { mode: 'echo', label: '따라 읽기', icon: size => <Mic size={size} aria-hidden />, needsAudio: true },
-  { mode: 'alone', label: '혼자 읽기', icon: size => <BookOpen size={size} aria-hidden />, needsAudio: false },
-  { mode: 'walk', label: '그림 산책', icon: size => <PictureIcon size={size} aria-hidden />, needsAudio: false },
+const MODES: { mode: BookReadMode; label: string; icon: (size: number) => React.ReactNode }[] = [
+  { mode: 'listen', label: '듣기', icon: size => <Ear size={size} aria-hidden /> },
+  { mode: 'together', label: '같이 읽기', icon: size => <Users size={size} aria-hidden /> },
+  { mode: 'echo', label: '따라 읽기', icon: size => <Mic size={size} aria-hidden /> },
+  { mode: 'alone', label: '혼자 읽기', icon: size => <BookOpen size={size} aria-hidden /> },
+  { mode: 'walk', label: '그림 산책', icon: size => <PictureIcon size={size} aria-hidden /> },
 ]
 
 /** 추가 props: 지금 재생 중인 소리(불빛·이어 듣기용), 문장 시각(계약 판 2 자리), 도움 기록. */
 export type GuideBookReaderProps = GuideReaderProps & {
   reread?: boolean
+  shelfMode?: ShelfMode
   controls?: ReaderControls
   todayMode?: 'listen' | 'together' | 'alone'
   pageActivity?: (page: number) => React.ReactNode
@@ -96,17 +98,9 @@ function useClipSeconds(src: string | null): number | null {
   return seconds
 }
 
-export function GuideBookReader({ book, island, play, stop, reread = false, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt, pageActivity }: GuideBookReaderProps) {
-  const anyAudio = book.pages.some(page => page.audio || page.voice?.length)
-  // 두 벌 낭독: clear 가 빠진 문장이 있으면 섬 1~2 에서 듣기를 열지 않고(계약 §12), 따라 읽기는 clear 만 쓰므로 어느 섬이든 닫는다
-  const clearShort = !!book.twoVoice && !!book.clearMissing
-  const audioMode = (mode: BookReadMode) => {
-    if (MODES.find(m => m.mode === mode)?.needsAudio && (book.narrationMissing || !anyAudio)) return false
-    // 함께 읽기도 문장 짚기 소리가 clear 라 섬 1~2 에서는 듣기와 같이 닫는다(독립 검토)
-    if (clearShort && (mode === 'echo' || ((mode === 'listen' || mode === 'together') && island <= 2))) return false
-    return true
-  }
-  const preferred = todayMode ?? defaultReadMode(island)
+export function GuideBookReader({ book, island, play, stop, reread = false, shelfMode, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt, pageActivity }: GuideBookReaderProps) {
+  const audioMode = readerModes(book, island)
+  const preferred = (reread && shelfMode) || todayMode || defaultReadMode(island)
   const [mode, setMode] = useState<BookReadMode>(audioMode(preferred) ? preferred : (['together', 'alone', 'walk'] as BookReadMode[]).find(audioMode) ?? 'alone')
   const modes = !todayMode ? MODES : MODES.filter(({ mode: next }) =>
     next === 'listen' || next === 'echo' || next === mode || (mode === 'alone' && next === 'together'))
