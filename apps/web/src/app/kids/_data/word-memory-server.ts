@@ -127,9 +127,10 @@ export function rescuedActivity(activity: KidsActivity | undefined, response: Re
 export const SCENE_REVIEW_DAILY = 2
 
 /** 서버 전용: 오늘 장면으로 다시 만날 낱말 → 처음 만난 책. 화면과 응답 판정이 같은 계산을 쓴다. */
-export function sceneDueBooks(guideRows: readonly GuideMomentsRow[], sceneEvidence: readonly WordEvidence[], words: ReadonlyMap<string, KidsWord>, now: Date): Map<string, string> {
+/** room: 화면은 하루 SCENE_REVIEW_DAILY, 응답 판정은 넉넉히(앞 낱말 응답으로 순서가 바뀌어도 보인 낱말이 밀려나 거절되지 않게). */
+export function sceneDueBooks(guideRows: readonly GuideMomentsRow[], sceneEvidence: readonly WordEvidence[], words: ReadonlyMap<string, KidsWord>, now: Date, room = SCENE_REVIEW_DAILY): Map<string, string> {
   const books = guideMetReviewBooks(guideRows)
-  return new Map(sceneReviewDue(guideMetReview(guideRows), sceneEvidence, new Set(words.keys()), now, SCENE_REVIEW_DAILY).flatMap(word => books.has(word) ? [[word, books.get(word)!] as const] : []))
+  return new Map(sceneReviewDue(guideMetReview(guideRows), sceneEvidence, new Set(words.keys()), now, room).flatMap(word => books.has(word) ? [[word, books.get(word)!] as const] : []))
 }
 
 async function sceneItems(childId: string, guideRows: readonly GuideMomentsRow[], sceneEvidence: readonly WordEvidence[], words: ReadonlyMap<string, KidsWord>, now: Date): Promise<MetScene[]> {
@@ -207,7 +208,7 @@ export async function loadPlayGrowthHub(childId: string, now: Date): Promise<{ g
  */
 export async function countRecallCorrect(db: SupabaseClient, guardianId: string, childId: string): Promise<number | null> {
   try {
-    const { count, error } = await db.from('play_review_receipts').select('id', { count: 'exact', head: true }).eq('child_id', childId).eq('guardian_id', guardianId).eq('correct', true)
+    const { count, error } = await db.from('play_review_receipts').select('id', { count: 'exact', head: true }).eq('child_id', childId).eq('guardian_id', guardianId).eq('correct', true).not('choice', 'like', 'scene-%')
     return error || typeof count !== 'number' || !Number.isFinite(count) || count < 0 ? null : count
   } catch { return null }
 }

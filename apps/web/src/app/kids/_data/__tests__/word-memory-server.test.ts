@@ -16,13 +16,14 @@ import { countRecallCorrect, loadPlayGrowth, loadPlayGrowthHub, readNewestRows, 
 import type { KidsActivity } from '@/components/kids/contracts'
 
 type Row = Record<string, unknown> & { created_at: string }
-type Call = { table: string; select: string; filters: [string, unknown][]; orders: [string, boolean][]; range?: [number, number]; head: boolean; in?: [string, unknown[]] }
+type Call = { table: string; select: string; filters: [string, unknown][]; orders: [string, boolean][]; range?: [number, number]; head: boolean; in?: [string, unknown[]]; notLike?: [string, string, string] }
 
 /** PostgREST 흉내: eq 필터 · order(여러 키) · range · head count · in(response->>kind). maxRows 를 넘는 range 는 잘라 준다. */
 function fakeDb(tables: Record<string, Row[]>, maxRows = RECEIPT_PAGE) {
   const calls: Call[] = []
   const run = (call: Call) => {
     let rows = (tables[call.table] ?? []).filter(row => call.filters.every(([col, value]) => row[col] === value))
+    if (call.notLike) { const [col, , pattern] = call.notLike; rows = rows.filter(row => !String(row[col] ?? '').startsWith(pattern.replace('%', ''))) }
     if (call.in) { const [col, values] = call.in; rows = rows.filter(row => col === 'response->>kind' && values.includes((row.response as { kind?: string } | null)?.kind)) }
     rows = [...rows].sort((a, b) => {
       for (const [col, ascending] of call.orders) {
@@ -41,6 +42,7 @@ function fakeDb(tables: Record<string, Row[]>, maxRows = RECEIPT_PAGE) {
         select(cols: string, opts?: { head?: boolean }) { call.select = cols; call.head = opts?.head === true; return builder },
         eq(col: string, value: unknown) { call.filters.push([col, value]); return builder },
         in(col: string, values: unknown[]) { call.in = [col, values]; return builder },
+        not(col: string, op: string, value: string) { call.notLike = [col, op, value]; return builder },
         order(col: string, opts?: { ascending?: boolean }) { call.orders.push([col, opts?.ascending !== false]); return builder },
         range(from: number, to: number) {
           call.range = [from, to]
@@ -187,9 +189,9 @@ describe('다시 떠올리기 정답 누계 (성장 허브 배지)', () => {
   beforeEach(() => { m.db = null; m.loadCourse = null; m.notOwned = false })
   const now = new Date(Date.UTC(2026, 0, 30))
   const review = (i: number, extra: Record<string, unknown>) => ({ id: i, child_id: 'c1', guardian_id: 'g1', word: 'sun', correct: true, created_at: at(i), ...extra })
-  const reviews = [review(1, {}), review(2, {}), review(3, { correct: false }), review(4, { child_id: 'c2' }), review(5, { guardian_id: 'g2' }), review(6, {})]
+  const reviews = [review(1, {}), review(2, {}), review(3, { correct: false }), review(4, { child_id: 'c2' }), review(5, { guardian_id: 'g2' }), review(6, {}), review(7, { choice: 'scene-yes' })]
   /** 수만 세는 쿼리에 오류·빈 수를 돌려주는 가짜 DB */
-  const countDb = (result: { count: number | null; error: unknown }) => ({ from: () => { const b = { select: () => b, eq: () => b, then: (resolve: (value: unknown) => unknown) => Promise.resolve(resolve({ data: null, ...result })) }; return b } }) as unknown as SupabaseClient
+  const countDb = (result: { count: number | null; error: unknown }) => ({ from: () => { const b = { select: () => b, eq: () => b, not: () => b, then: (resolve: (value: unknown) => unknown) => Promise.resolve(resolve({ data: null, ...result })) }; return b } }) as unknown as SupabaseClient
 
   it('counts only this child and guardian correct receipts with a head count (rows are not read)', async () => {
     const fake = fakeDb({ play_review_receipts: reviews })

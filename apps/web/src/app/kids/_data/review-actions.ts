@@ -28,7 +28,7 @@ export async function submitPlayReview(childId: string, word: string, choice: st
   const { evidence, sceneEvidence, words } = await readPlayWordEvidence(db, guardianId, childId)
   if (scene !== undefined) {
     const rows = await guideMomentsStore(db, guardianId).list(childId)
-    const bookId = sceneDueBooks(rows, sceneEvidence, words, now).get(word)
+    const bookId = sceneDueBooks(rows, sceneEvidence, words, now, 100).get(word)
     const item = bookId ? (await loadMetScenes(childId, new Map([[word, bookId]])))[0] : undefined
     if (!item) throw new Error('지금 다시 만날 낱말이 아닙니다.')
     return recordReview(db, guardianId, childId, word, scene === item.answer ? SCENE_CHOICE.yes : SCENE_CHOICE.no, scene === item.answer, 2, now)
