@@ -13,8 +13,9 @@
  */
 import { createHash } from 'node:crypto'
 import { guidePublishGate, type GateInput, type GateResult, type GuideReview, type PageNotes, type PlayGuidePack, type ReviewRole } from './guide-pack'
+import type { PlayRelease } from './release-marker'
 
-export type PlayRelease = 'dev' | 'prod'
+export { bundleRelease, type PlayRelease } from './release-marker'
 export type ReleaseEnv = 'development' | 'test' | 'production'
 
 /** 운영 관문에서 개발 발행이 AI 기록으로 대신하는 사람 전용 조건(이것만 우회한다). */
@@ -30,12 +31,6 @@ export const HUMAN_ONLY_CHECKS = [
 export const DEV_WARNING_REASONS = ['ready.voice.pipOpen', 'ready.voice.pipPoint', 'ready.voice.pipLink', 'ready.variant.pip'] as const
 
 export const DEV_AI_ROLES: readonly ReviewRole[] = ['english', 'fact', 'tone_safety']
-
-/** elements.release 읽기 — 없거나 모르는 값은 'prod'. */
-export function bundleRelease(elements: unknown): PlayRelease {
-  const r = elements && typeof elements === 'object' ? (elements as { release?: unknown }).release : undefined
-  return r === 'dev' ? 'dev' : 'prod'
-}
 
 /** 'dev' 꾸러미는 개발 환경에서만 읽힌다. 'prod' 는 어디서나. */
 export function isReadableRelease(release: PlayRelease, env: ReleaseEnv): boolean {

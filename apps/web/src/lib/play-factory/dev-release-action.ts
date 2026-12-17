@@ -6,7 +6,7 @@
  * 운영 발행(status)은 바꾸지 않는다 — elements.release 만 더하거나 뺀다.
  */
 import type { GateResult, GuideVoice, PlayGuidePack } from './guide-pack'
-import { bundleRelease, type PlayRelease } from './dev-release'
+import { bundleRelease, type PlayRelease } from './release-marker'
 
 export const EN_VOICE_KEYS = ['open', 'point', 'link'] as const satisfies readonly (keyof GuideVoice)[]
 export const KO_VOICE_KEYS = ['pipOpen', 'pipPoint', 'pipLink'] as const satisfies readonly (keyof GuideVoice)[]
