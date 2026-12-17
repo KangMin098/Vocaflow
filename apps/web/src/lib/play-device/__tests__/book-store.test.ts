@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-device/__tests__/book-store.test.ts
 import { describe, expect, it, vi } from 'vitest'
-import { hasBook, keepBook, storedBooks, touchIndex, verifyAndKeep } from '../book-store'
+import { bookClipKey, hasBook, keepBook, storedBooks, touchIndex, verifyAndKeep } from '../book-store'
 import { sha256Hex } from '../clip-verify'
 
 function fakeCaches() {
@@ -50,4 +50,33 @@ describe('book-store (B5 보관 20권)', () => {
     expect(await verifyAndKeep('b', [srcs[0]], index, { fetch, toUrl: () => '' }, { caches, skipIfStored: true })).toBeNull()
     expect(fetch).toHaveBeenCalledTimes(2)
   })
+})
+
+it('stores only public narration tied to its content digest and never indexes remote addresses', async () => {
+  const { caches, store } = fakeCaches()
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://books.example.org')
+  try {
+    const bytes = buf(19)
+    const hash = await sha256Hex(bytes)
+    const url = 'https://books.example.org/storage/v1/object/public/play-book-audio/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/clear/' + hash + '.wav'
+    const key = '/__guide-book-audio/' + hash + '.wav'
+    for (const other of [url + '?signed=yes', url.replace('clear', 'private'), url.replace('books.', 'other.'), url.replace(hash, '0'.repeat(64)), 'blob:mine']) {
+      expect(bookClipKey(other, { urls: { [other]: hash } })).toBeNull()
+    }
+    expect(bookClipKey(url, {})).toBeNull()
+    const index = { urls: { [url]: hash } }
+    const fetch = vi.fn(async () => ({ ok: true, arrayBuffer: async () => bytes }))
+    const result = await verifyAndKeep('one', [url], index, { fetch, toUrl: () => '' }, { caches })
+    expect(result?.entry.srcs).toEqual([key])
+    expect(store.has(key)).toBe(true)
+    expect(await verifyAndKeep('one', [url], index, { fetch, toUrl: () => '' }, { caches, skipIfStored: true })).toBeNull()
+    expect(fetch).toHaveBeenCalledTimes(1)
+    await verifyAndKeep('one', [url], index, { fetch: async () => { throw new Error('offline') }, toUrl: () => '' }, { caches })
+    expect(await hasBook('one', [key], { caches })).toBe(true)
+    await keepBook('two', [{ src: key, bytes }], [], { caches })
+    await keepBook('one', [{ src: '/other.wav', bytes }], [], { caches })
+    expect(store.has(key)).toBe(true)
+    await keepBook('two', [{ src: '/new.wav', bytes }], [], { caches })
+    expect(store.has(key)).toBe(false)
+  } finally { vi.unstubAllEnvs() }
 })

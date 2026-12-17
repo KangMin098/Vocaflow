@@ -4,7 +4,7 @@
 // 보관하는 바이트는 해시 대조를 지난 바로 그 바이트다(다시 받지 않는다). 어긋난 클립은 캐시에서 지워 다음에 새로 받게 한다.
 // 색인 갱신은 한 줄로 세운다(동시에 두 권을 보관해도 색인이 덮이지 않게). 개인 정보 없음 — 공개 클립 주소·책 id·크기만.
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
-import { prefetchClips, type ClipCheck, type ClipVerifyDeps } from './clip-verify'
+import { expectedClipHash, prefetchClips, type ClipCheck, type ClipVerifyDeps } from './clip-verify'
 
 export const GUIDE_BOOK_CACHE = 'everyen-play-guide-books-v1'
 const INDEX_KEY = '/__guide-book-index'
@@ -13,6 +13,20 @@ export interface BookStoreEntry { bookId: string; srcs: string[]; bytes: number 
 export interface BookStoreIndex { books: BookStoreEntry[] }
 export interface BookStoreDeps { caches?: CacheStorage; limit?: number }
 export interface VerifiedClip { src: string; bytes: ArrayBuffer }
+
+const NARRATION = '/__guide-book-audio/'
+
+/** 공개 책 낭독만 내용 해시로 보관한다. 외부 주소, 서명, 녹음 주소는 색인에 쓰지 않는다. */
+export function bookClipKey(src: string, index: Parameters<typeof prefetchClips>[1]): string | null {
+  if (src.startsWith('/') && !src.startsWith('//')) return src
+  const hash = expectedClipHash(null, index, src)
+  const origin = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, '')
+  if (!hash || !origin?.startsWith('https://')) return null
+  const prefix = origin + '/storage/v1/object/public/play-book-audio/'
+  if (!src.startsWith(prefix)) return null
+  const match = /^[a-f0-9-]{36}\/(?:clear|story)\/([a-f0-9]{64})\.wav$/.exec(src.slice(prefix.length))
+  return match?.[1] === hash ? NARRATION + hash + '.wav' : null
+}
 
 let queue: Promise<unknown> = Promise.resolve()
 function serial<T>(task: () => Promise<T>): Promise<T> {
@@ -34,7 +48,8 @@ export function touchIndex(index: BookStoreIndex, entry: BookStoreEntry, limit: 
   const books = [entry, ...index.books.filter(b => b.bookId !== entry.bookId)]
   const kept = books.slice(0, Math.max(1, limit))
   const still = new Set(kept.flatMap(b => b.srcs))
-  const evicted = [...new Set(books.slice(kept.length).flatMap(b => b.srcs))].filter(src => !still.has(src))
+  const replaced = index.books.find(b => b.bookId === entry.bookId)?.srcs.filter(src => src.startsWith(NARRATION)) ?? []
+  const evicted = [...new Set([...replaced, ...books.slice(kept.length).flatMap(b => b.srcs)])].filter(src => !still.has(src))
   return { index: { books: kept }, evicted }
 }
 
@@ -68,11 +83,22 @@ export async function hasBook(bookId: string, srcs: readonly string[], deps: Boo
 
 /** 받기 → 해시 대조 → 통과한 바이트만 보관. 책 열기(대조 결과도 씀)와 내일 책(skipIfStored)이 같이 쓴다. */
 export async function verifyAndKeep(bookId: string, srcs: readonly string[], hashIndex: Parameters<typeof prefetchClips>[1], verify: ClipVerifyDeps, deps: BookStoreDeps & { skipIfStored?: boolean } = {}): Promise<{ checks: Map<string, ClipCheck>; entry: BookStoreEntry } | null> {
-  if (deps.skipIfStored && await hasBook(bookId, srcs, deps)) return null
+  const keys = srcs.map(src => bookClipKey(src, hashIndex)).filter((key): key is string => key !== null)
+  if (deps.skipIfStored && keys.length && await hasBook(bookId, keys, deps)) return null
   const bodies = new Map<string, ArrayBuffer>()
   const checks = await prefetchClips(srcs, hashIndex, { ...verify, fetch: async src => { const res = await verify.fetch(src); return { ok: res.ok, arrayBuffer: async () => { const b = await res.arrayBuffer(); bodies.set(src, b); return b } } } })
   const good: VerifiedClip[] = [], bad: string[] = []
-  checks.forEach((check, src) => { if (check.state === 'bad') bad.push(src); else if (bodies.has(src)) good.push({ src, bytes: bodies.get(src)! }) })
+  checks.forEach((check, src) => {
+    const key = bookClipKey(src, hashIndex)
+    if (!key) return
+    if (check.state === 'bad') {
+      if (check.reason === 'mismatch') bad.push(key)
+    } else if (bodies.has(src)) good.push({ src: key, bytes: bodies.get(src)! })
+  })
+  // 미리 받는 중 연결이 끊기면 이전 판의 정상 캐시를 빈 색인으로 교체하지 않는다.
+  if (!bad.length && [...checks.values()].some(check => check.state === 'bad' && check.reason === 'fetch')) {
+    return { checks, entry: { bookId, srcs: [], bytes: 0 } }
+  }
   const entry = typeof caches !== 'undefined' || deps.caches ? await keepBook(bookId, good, bad, deps).catch(() => ({ bookId, srcs: [], bytes: 0 })) : { bookId, srcs: [], bytes: 0 }
   return { checks, entry }
 }

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useKidsAudio } from '../useKidsAudio'
 import { track } from '@/lib/analytics/client'
 import { bookAudioPool } from './book-audio-pool'
-import { guideBookClips } from './guide-clips'
+import { bookVoiceHashes, guideBookClips } from './guide-clips'
 import { clipKindOf } from '@/lib/play-device/clip-verify'
 import { voiceHashIndex } from '@/lib/play-content/voice'
 import type { GuideBook, PlayClip } from './guide-types'
@@ -15,11 +15,7 @@ export function useBookAudio(book: GuideBook, childId: string) {
   const request = useRef(0)
   const stop = useCallback(() => { request.current++; stopAudio() }, [stopAudio])
   // 두 벌 낭독 클립은 꾸러미가 준 sha256 으로 대조한다(계약 §12 — 어긋나면 그 클립은 없는 것)
-  const hashIndex = useMemo(() => {
-    const urls: Record<string, string> = {}
-    for (const page of book.pages) for (const s of page.voice ?? []) for (const c of [s.story, s.clear]) if (c) urls[c.url] = c.sha256
-    return { ...voiceHashIndex(), urls }
-  }, [book.pages])
+  const hashIndex = useMemo(() => ({ ...voiceHashIndex(), urls: bookVoiceHashes(book.pages) }), [book.pages])
   const pool = useMemo(() => bookAudioPool(hashIndex, (src, reason) => {
     track({ name: 'play_clip_check', props: { result: reason, kind: clipKindOf(src) } })
   }), [hashIndex])

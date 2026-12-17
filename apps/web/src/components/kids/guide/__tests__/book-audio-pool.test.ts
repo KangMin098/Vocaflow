@@ -87,3 +87,39 @@ it('aborts stalled response bodies, permits a new verified request and silently 
     expect(vi.getTimerCount()).toBe(0)
   } finally { vi.useRealTimers() }
 })
+
+it('rechecks device narration before offline playback and replaces corrupt audio only from verified bytes', async () => {
+  const hash = await sha256Hex(bytes)
+  const url = 'https://books.example.org/storage/v1/object/public/play-book-audio/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/story/' + hash + '.wav'
+  const key = '/__guide-book-audio/' + hash + '.wav'
+  const store = new Map<string, Response>()
+  const cache = {
+    match: async (k: string) => store.get(k)?.clone(),
+    put: async (k: string, res: Response) => { store.set(k, res) },
+    delete: async (k: string) => store.delete(k),
+  }
+  vi.stubGlobal('caches', { open: async () => cache })
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://books.example.org')
+  const fetch = vi.fn().mockResolvedValueOnce(response).mockRejectedValue(new Error('offline'))
+  vi.stubGlobal('fetch', fetch)
+  const report = vi.fn()
+  const pool = bookAudioPool({ urls: { [url]: hash } }, report)
+  try {
+    await pool.warm('book', [url])
+    pool.clear()
+    expect(store.has(key)).toBe(true)
+    expect(await pool.load(url)).toMatch(/^blob:/)
+    expect(fetch).toHaveBeenCalledTimes(1)
+    pool.clear()
+    const wrong = bookAudioPool({ urls: { [url]: 'b'.repeat(64) } }, report)
+    expect(await wrong.load(url)).toBeNull()
+    wrong.clear()
+    store.set(key, new Response('corrupt'))
+    expect(await pool.load(url)).toBeNull()
+    expect(store.has(key)).toBe(false)
+    expect(report).toHaveBeenCalledWith(url, 'mismatch')
+    fetch.mockResolvedValueOnce(response)
+    await pool.warm('book', [url])
+    expect(await store.get(key)?.clone().text()).toBe('verified')
+  } finally { pool.clear(); vi.unstubAllEnvs() }
+})

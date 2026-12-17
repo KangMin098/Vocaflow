@@ -1,5 +1,5 @@
 // apps/web/src/components/kids/guide/book-audio-pool.ts
-import { keepBook, type VerifiedClip } from '@/lib/play-device/book-store'
+import { bookClipKey, GUIDE_BOOK_CACHE, keepBook, type VerifiedClip } from '@/lib/play-device/book-store'
 import { clipIdOf, expectedClipHash, verifyClip, type ClipVerifyDeps } from '@/lib/play-device/clip-verify'
 
 /** 한 권을 열어 둔 동안 사전 받기와 재생이 같은 검증 작업을 기다린다. */
@@ -20,8 +20,9 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
     downloads.add(controller)
     // 파일 수신에만 제한을 둔다. 재생 길이나 일시 정지 시간은 세지 않는다.
     const timeout = setTimeout(() => controller.abort(), 30_000)
-    const job = verifyClip(src, index, {
-      fetch: url => fetch(url, { signal: controller.signal }),
+    const key = bookClipKey(src, index)
+    const verify = (cached?: Response) => verifyClip(src, index, {
+      fetch: url => cached ? Promise.resolve(cached) : fetch(url, { signal: controller.signal }),
       report: (url, reason) => {
         if (current !== generation) return
         if (reason === 'mismatch') mismatched.add(url)
@@ -29,14 +30,31 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
       },
       toUrl: bytes => {
         if (current !== generation) return ''
-        if (src.startsWith('/')) bodies.set(src, bytes)
+        if (key) bodies.set(src, bytes)
         if (!hashed(src)) return src
         const url = URL.createObjectURL(new Blob([bytes], { type: src.endsWith('.mp3') ? 'audio/mpeg' : 'audio/wav' }))
         original.set(url, src)
         return url
       },
-    }).then(check => {
-      if (current !== generation) return null
+    })
+    async function resolve() {
+      if (key && key !== src && typeof caches !== 'undefined') {
+        try {
+          const cache = await caches.open(GUIDE_BOOK_CACHE)
+          const cached = await cache.match(key)
+          if (current !== generation) return null
+          if (cached) {
+            const result = await verify(cached)
+            if (result.state === 'ok') return result
+            if (current !== generation) return null
+            await cache.delete(key)
+          }
+        } catch { /* 보관함이 막혀 있어도 원본은 대조해서 들을 수 있다. */ }
+      }
+      return current === generation ? verify() : null
+    }
+    const job = resolve().then(check => {
+      if (!check || current !== generation) return null
       if (check.state !== 'bad') return check.url
       if (check.reason === 'fetch') pending.delete(src)
       return null
@@ -57,9 +75,11 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
     if (current !== generation) return
     const good: VerifiedClip[] = [], bad: string[] = []
     srcs.forEach((src, i) => {
+      const key = bookClipKey(src, index)
+      if (!key) return
       const bytes = bodies.get(src)
-      if (results[i] && bytes) good.push({ src, bytes })
-      else if (mismatched.has(src)) bad.push(src)
+      if (results[i] && bytes) good.push({ src: key, bytes })
+      else if (mismatched.has(src)) bad.push(key)
       bodies.delete(src)
     })
     if (typeof caches !== 'undefined' && (good.length || bad.length)) await keepBook(bookId, good, bad)

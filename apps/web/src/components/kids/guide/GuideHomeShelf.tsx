@@ -14,7 +14,7 @@ import { PlayGuideMailCard } from './PlayGuideMailCard'
 import type { GuideBook } from './guide-types'
 import { verifyAndKeep } from '@/lib/play-device/book-store'
 import { voiceHashIndex } from '@/lib/play-content/voice'
-import { guideBookClips, upcomingGuideBooks } from './guide-clips'
+import { bookVoiceHashes, guideBookClips, upcomingGuideBooks } from './guide-clips'
 import { flushOutbox } from '@/lib/play-content/guide-outbox'
 
 /** 보낼 함 한 건이 응답 없이 멈추면 뒤가 영영 막힌다 — 10초를 넘기면 실패로 셈한다 */
@@ -104,7 +104,7 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
     const read = new Set(readIds)
     const hashIndex = voiceHashIndex()
     const verify = { fetch: (src: string) => fetch(src, { credentials: 'omit' }), toUrl: () => '' }
-    for (const book of upcomingGuideBooks(books, read)) void verifyAndKeep(book.id, guideBookClips(book), hashIndex, verify, { skipIfStored: true }).catch(() => undefined)
+    for (const book of upcomingGuideBooks(books, read)) void verifyAndKeep(book.id, guideBookClips(book), { ...hashIndex, urls: bookVoiceHashes(book.pages) }, verify, { skipIfStored: true }).catch(() => undefined)
   }, [books, readIds])
   const next = nextGuideBook(books, readIds)
   const shelf = shelfBooks(books, readIds)
