@@ -25,6 +25,8 @@ def verify(file,secret):
 def vote(cache,secret,role,prompt,expected):
     for retry in range(3):
         message=prompt+(' 출력 형식 재확인. 대문자나 번호 외의 부가 설명은 제외. 배열은 각 활동에 응답 하나씩.'*retry)
+        if role=='key' and retry:
+            message=prompt+(' checks에 두 독립 평가 A와 B까지 포함하여 전체 ID를 각각 한 번씩 넣어라. 출력을 대조하고 누락된 항목을 보완하라.'*retry)
         path=cache/(role+'-'+sha(message.encode())+'.json')
         if path.exists():
             v=verify(path,secret)
@@ -98,10 +100,15 @@ def main():
     blocks=[]
     for i,u in enumerate(req['units'],1):
         tasks=[(str(j+1),t) for j,t in enumerate(u['steps'])]+[('A',u['a']),('B',u['b'])]
-        if not blocks or len(blocks[-1])+len(tasks)>48:blocks.append({})
+        if not blocks or len(blocks[-1])+len(tasks)>48 or (PROFILE['id']==23 and i in (27,28,29)):blocks.append({})
         for k,t in tasks:
             blocks[-1][str(i)+'-'+k]=dict(t,goal=u['goal'],teach=u['teach'],follow=u['follow'],target=u.get('headwords',[]))
-    result=[review(b,cache,secret) for b in blocks]
+    if PROFILE['id']==23:
+        # Independent blocks may finish out of order. The proof always follows manuscript order.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            result=list(pool.map(lambda b: review(b,cache,secret),blocks))
+    else:
+        result=[review(b,cache,secret) for b in blocks]
     signed(path,dict(request=sha(raw),blocks=result),secret)
     for b in result:
         print(b['votes'][-1]['result']['match'],len(b['ids']),[k for k,v in b['votes'][-1]['result']['checks'].items() if v!='pass'],flush=True)

@@ -1,3 +1,7 @@
+import {firstForms} from './listen-01'
+import {middleForms} from './listen-08'
+import {lastForms} from './listen-15'
+import {listeningCourse} from './listening-course'
 import { grammarExtra } from './full-grammar-extra'
 import type { Task, Unit } from './types'
 import { fullVerbs } from './full-verbs'
@@ -548,7 +552,7 @@ export function fullMiddle(id:number):Unit[]{
  case 20:return phrases()
  case 21:return [...grammar(),...grammarExtra()]
  case 22:return meaning()
- case 23:return listening()
+ case 23:return [...listening(),...listeningCourse([...firstForms,...middleForms,...lastForms])]
  case 24:return school()
  case 25:return insertion()
  case 26:return debate()

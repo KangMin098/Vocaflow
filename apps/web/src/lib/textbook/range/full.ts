@@ -1,3 +1,4 @@
+import { listeningAudit } from './listening-audit'
 import { createHmac, randomUUID } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -76,11 +77,13 @@ export function inspectVolume(id:number,units:Unit[],source:string){
   }
   return {...u,editorialEvidence:{family:origin,sourceRef:source,headwords:u.headwords}}
  })
+ const listening=id===23?listeningAudit(units):undefined
+ if(listening)blockers.push(...listening.blockers)
  const comparison=id===37?mockAudit(units):undefined
  if(comparison)blockers.push(...comparison.blockers)
  const gate=volumeGate(id,enriched)
  if(units.length<gate.minimum)blockers.push('최소 단원 수 미달')
- return {id,name:profile.name,comparison,minimum:gate.minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
+ return {id,name:profile.name,comparison,listening,minimum:gate.minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
   headwords:targets.size,sourceFamilies:family.size,source,blockers:[...new Set(blockers)],requirements:gate.requirements,
   gaps:gate.gaps.filter(g=>!(id===37&&g==='듣기 대본 누락'&&!blockers.length)),scope}
 }

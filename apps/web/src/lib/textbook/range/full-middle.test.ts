@@ -1,7 +1,8 @@
+import {listeningAudit} from './listening-audit'
 import {describe,expect,it} from 'vitest'
 import {fullMiddle} from './full-middle'
 describe('middle volumes',()=>{
- for(const [index,min] of [10,12,36,10,8,8,10,8,8,10,10,8,12,8].entries())it('checks '+(index+19),()=>{
+ for(const [index,min] of [10,12,36,10,35,8,10,8,8,10,10,8,12,8].entries())it('checks '+(index+19),()=>{
   const id=index+19, units=fullMiddle(id)
   expect(units.length).toBeGreaterThanOrEqual(min)
   const texts=new Set(), words=new Set()
@@ -28,5 +29,22 @@ describe('middle volumes',()=>{
     }
    }
   }
+ })
+})
+
+describe('listening course',()=>{
+ it('separates exams, extra forms and spaced word checks',()=>{
+  const units=fullMiddle(23)
+  expect(listeningAudit(units)).toEqual({rounds:20,items:400,tests:7,words:70,blockers:[]})
+ })
+ it('rejects copied scripts, bad scoring spans and references to future rounds',()=>{
+  const u=fullMiddle(23)
+  u[9]!.steps[0]!.audio=u[8]!.steps[0]!.audio!
+  u[28]!.steps[0]!.why='듣기 모의 20회에 나온 단어'
+  u[8]!.a.answer='unrelated'
+  const errors=listeningAudit(u)!.blockers.join(' ')
+  expect(errors).toContain('대본 중복')
+  expect(errors).toContain('출제 범위')
+  expect(errors).toContain('빈칸')
  })
 })

@@ -69,6 +69,10 @@ export function FullPanel(){
   </details>
   <p role="status" className="whitespace-pre-wrap">{msg}</p>
   {report&&<><p>{report.name} · {report.count}단원 / 편집 목표 {report.minimum} · {report.activities}문항 · 원문 묶음 {report.sourceFamilies}개</p>
+   {report.listening&&<details open><summary>듣기 실전 구성</summary>
+    <p>모의 {report.listening.rounds}회 · {report.listening.items}문항 · 누적 단어 시험 {report.listening.tests}회</p>
+    <p>누적 시험과 별도 확인에서 총 {report.listening.words}개 낱말을 이전 회차의 대본과 대조했습니다. 모의 점수에는 별도 확인 A/B를 합산하지 않습니다.</p>
+   </details>}
    {report.comparison&&<details open><summary>모의고사 회차별 비교</summary>
     <p>기출 4회 표본의 독해 분량은 {report.comparison.minWords}~{report.comparison.maxWords}단어입니다. 지문은 문항마다 집계하며 분량만으로 난도나 학습 효과를 판정하지 않습니다.</p>
     {report.comparison.rounds.map((r,i)=><p key={i}>{i+1}회 · 독해 {r.words}단어 · 듣기 {r.hearingPoints}점 · 독해 {r.readingPoints}점 · 정답 ①~⑤ 분포 {r.buckets.join(' / ')} · 다른 회차와 20단어 이상 연속 중복 {r.shared.length}문항</p>)}
