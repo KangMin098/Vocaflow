@@ -232,3 +232,9 @@
 
 .reader-navigation{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
 .reader-mark small{display:grid;justify-items:center;gap:4px;font:700 14px system-ui}
+
+.reader-highlights .reader-mark-echo{background:#a6efe6}
+@media(max-width:520px){
+  .reader-highlights li:has(.reader-mark-echo){flex-wrap:wrap;justify-content:end}
+  .reader-highlights li:has(.reader-mark-echo) .reader-mark{flex-basis:100%}
+}

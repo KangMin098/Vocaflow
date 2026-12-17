@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/ReaderHighlights.tsx
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, Highlighter, ListMusic, Square, Volume2, X } from 'lucide-react'
+import { BookOpen, Highlighter, ListMusic, Speech, Square, Volume2, X } from 'lucide-react'
 import { splitSentences } from '@/lib/play-content/sentences'
 import type { GuideBook, PlayClip } from './guide-types'
 
@@ -36,10 +36,11 @@ interface Props {
   play: PlayClip
   stop: () => void
   onHelp?: (page: number, word: string) => void
+  practice?: (page: number, sentence: number) => void
   disabled: boolean
 }
 
-export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, disabled }: Props) {
+export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, practice, disabled }: Props) {
   const [view, setView] = useState<'page' | 'saved' | null>(null)
   const [active, setActive] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
@@ -116,6 +117,11 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
             }}>
             <small aria-hidden><Highlighter size={23} />{line.page + 1} · {line.index + 1}</small><span lang="en">{line.text}</span>
           </button>
+          {view === 'saved' && line.src && practice && <button type="button" className="reader-mark-echo"
+            aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 그림과 함께 따라 읽기`}
+            onClick={() => { close(); practice(line.page, line.index) }}>
+            <Speech aria-hidden />
+          </button>}
           {line.src && <button type="button" aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 ${active === line.id ? '멈추기' : '듣기'}`}
             onClick={() => active === line.id ? cancel() : listen([line])}>
             {active === line.id ? <Square aria-hidden /> : <Volume2 aria-hidden />}

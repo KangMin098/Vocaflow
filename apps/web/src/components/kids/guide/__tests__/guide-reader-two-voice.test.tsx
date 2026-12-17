@@ -30,6 +30,32 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('opens the saved scene at its exact clear clip without recording or finishing', async () => {
+    const b = book(), play = vi.fn(), finish = vi.fn(), onPage = vi.fn()
+    b.pages.push({ ...b.pages[0], image: '/second.jpg', voice: b.pages[0].voice!.map(v => ({ ...v, clear: c('https://x/other') })) })
+    const controls = { childId: 'scene', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }
+    localStorage.setItem(JSON.stringify(['everyen-play-lines:v1', 'scene', 'b', 1]), '["1-1"]')
+    const render = (reread: boolean) => act(async () => root.render(<GuideBookReader key={String(reread)} book={b}
+      island={1} reread={reread} controls={controls} play={play} stop={vi.fn()} onFinish={finish} onPage={onPage} />))
+    const click = (label: string) => act(async () => btn(label).click())
+    await render(false)
+    await click('문장 표시와')
+    expect(btn('표시한 문장만').disabled).toBe(true)
+    await render(true)
+    await click('문장 표시와')
+    await click('표시한 문장만')
+    play.mockClear()
+    await click('2쪽 2번째 문장 그림과')
+    expect(onPage).toHaveBeenLastCalledWith(1)
+    expect(host.querySelector('.guide-reader-picture')?.getAttribute('src')).toBe('/second.jpg')
+    expect(host.querySelector('[data-selected]')?.textContent?.trim()).toBe('I fly in my sleep.')
+    expect(play).toHaveBeenCalledTimes(1)
+    expect(play.mock.calls[0][0]).toBe('https://x/other')
+    await act(async () => { play.mock.calls[0][1].onEnd(true) })
+    expect(host.querySelector('.reader-speak-turn')).toBeTruthy()
+    expect(vi.mocked(useVoiceRecorder).mock.results.at(-1)?.value.start).not.toHaveBeenCalled()
+    expect(finish).not.toHaveBeenCalled()
+  })
   it('keeps only sentence indices per child and edition, and stops saved audio on failure or close', async () => {
     const play = vi.fn(), finish = vi.fn()
     const render = (childId: string, revision: number) => act(async () => {

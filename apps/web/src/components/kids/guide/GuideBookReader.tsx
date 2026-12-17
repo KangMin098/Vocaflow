@@ -133,6 +133,8 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
   const [comparing, setComparing] = useState<'model' | 'mine' | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const rate = prefs.speed
+  const focusPractice = useRef(false)
+  const [practice, setPractice] = useState<{ page: number; sentence: number } | null>(null)
   const [selected, select] = useState(0)
   const [range, setRange] = useState<{ from: number; to: number; pending: boolean } | null>(null)
   const rangeToggle = useRef<HTMLButtonElement>(null)
@@ -333,6 +335,20 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     setEchoPage(wholePage)
   }
 
+  // 쪽을 옮긴 뒤 새 본문의 clear를 사용한다. 쉬어 가는 화면에서는 이어 읽기를 기다린다.
+  useEffect(() => {
+    if (!practice || resting !== null || page !== practice.page || mode !== 'echo') return
+    setPractice(null)
+    focusPractice.current = true
+    startEcho(practice.sentence)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [practice, resting, page, mode])
+  useEffect(() => {
+    if (focusPractice.current && mode === 'echo' && echo === 'listen') {
+      focusPractice.current = false
+      rangeText.current?.querySelector<HTMLButtonElement>('[data-selected] button')?.focus({ preventScroll: true })
+    }
+  }, [mode, echo, selected])
   const visibleText = !(mode === 'listen' && hideText) && mode !== 'walk' && sentences.length > 0
   const focused = !picking && prefs.focus && visibleText && sentences.length > 1
   let offset = 0
@@ -525,6 +541,11 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       : book.narrationMissing ? '이 책은 아직 소리가 없어요. 글을 보며 읽어요.' : ''}</p>
     <div className="reader-navigation">
     {visibleText && !picking && <ReaderHighlights book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
+      practice={audioMode('echo') && !take ? (next, sentence) => {
+        setMode('echo')
+        setPractice({ page: next, sentence })
+        go(next)
+      } : undefined}
       marks={marks} disabled={capturing} stop={interrupt} play={play} rate={rate} onHelp={mode === 'alone' ? onHelp : undefined} />}
     <ReaderPages key={JSON.stringify([controls?.childId, book.id, book.revision])} book={book} page={page}
       through={reread ? book.pages.length - 1 : through} childId={controls?.childId} disabled={capturing} stop={interrupt} go={go} />
