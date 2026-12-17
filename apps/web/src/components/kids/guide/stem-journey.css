@@ -37,6 +37,25 @@
 @media(max-width:640px){.stem-desk{grid-template-columns:1fr}.stem-top ol{margin:auto}.stem-top{justify-content:center}.play-guide-flow.stem-flow{padding-inline:10px}}
 
 .play-guide-flow.stem-review{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;box-sizing:border-box}
+.stem-review-task{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;box-sizing:border-box;padding:14px;border-radius:22px;background:#302d52;color:#fffaf0;font:700 17px/1.35 system-ui}
+.stem-review-task p{flex:1 1 15em;min-width:0;text-align:center;text-wrap:balance;overflow-wrap:anywhere;margin:0;font:700 22px/1.35 Lora,Georgia,serif}
+.stem-review-task .stem-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;min-width:0}
+.stem-review-task button{min-width:64px;min-height:64px;cursor:pointer}
+.stem-review-task button:focus-visible{outline:3px solid #ffce43;outline-offset:3px}
+.stem-review-task button:disabled{opacity:.6;cursor:default}
+.stem-review-task .stem-choices button{border-radius:16px;padding:4px;gap:2px;border-width:3px;box-shadow:none;max-width:100%;overflow-wrap:anywhere}
+.stem-review-task .stem-choices img{width:64px;height:54px;object-fit:contain}
+.stem-review-task .stem-choices strong{width:30px;height:30px;top:0;right:0;font-size:17px}
+.stem-review-task .stem-choices b{padding:4px 8px;font-size:20px}
+.stem-review-task .stem-choices span{display:flex;align-items:center;justify-content:center;width:64px;gap:3px}
+.stem-review-task .stem-choices small{display:flex;align-items:center;gap:2px;white-space:nowrap;border-radius:6px;background:#ffdf80;color:#302d52;font-size:12px;padding:3px 2px}
+.stem-review-task .stem-back{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:18px;background:#57dfd1;color:#242541;font:inherit;padding:8px 12px}
+.guide-reader[data-night] .stem-review-task{background:#242541}
+@media(max-width:500px){
+  .stem-review-task{padding:12px 6px;gap:10px}
+  .stem-review-task .stem-choices{gap:6px}
+  .stem-review-task .stem-back,.stem-review-task output{font-size:15px}
+}
 .stem-revisit,.stem-revisit button,.stem-open-page{display:flex;align-items:center;justify-content:center;gap:10px}
 .stem-revisit{flex-wrap:wrap;margin:12px 0}
 .stem-revisit button,.stem-open-page{background:#302d52;color:#fff;border:0;border-radius:18px;padding:8px 14px;font:750 17px/1.4 system-ui;word-break:keep-all}

@@ -67,6 +67,7 @@ export type GuideBookReaderProps = GuideReaderProps & {
   reread?: boolean
   controls?: ReaderControls
   todayMode?: 'listen' | 'together' | 'alone'
+  pageActivity?: (page: number) => React.ReactNode
   pageArt?: (page: number) => React.ReactNode
   playingAudio?: string | null
   /** 쪽 번호(0부터) → 문장 시각. 계약 판 2 전에는 없다 — 쪽 소리가 도는 동안 쪽 글 전체에 불이 켜진다. */
@@ -93,7 +94,7 @@ function useClipSeconds(src: string | null): number | null {
   return seconds
 }
 
-export function GuideBookReader({ book, island, play, stop, reread = false, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt }: GuideBookReaderProps) {
+export function GuideBookReader({ book, island, play, stop, reread = false, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt, pageActivity }: GuideBookReaderProps) {
   const anyAudio = book.pages.some(page => page.audio || page.voice?.length)
   // 두 벌 낭독: clear 가 빠진 문장이 있으면 섬 1~2 에서 듣기를 열지 않고(계약 §12), 따라 읽기는 clear 만 쓰므로 어느 섬이든 닫는다
   const clearShort = !!book.twoVoice && !!book.clearMissing
@@ -522,6 +523,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
           </p>) : sentences.map(renderSentence)}
       </figcaption>}
     </figure>
+    {!expanded && !capturing && !picking && pageActivity?.(page)}
     <div className="reader-deck">
     {steps && <div className="reader-focus-nav reader-seek" role="group" aria-label="연속 듣기 이동"
       onKeyDown={event => {

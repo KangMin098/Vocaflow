@@ -22,7 +22,7 @@ interface Props {
   onClose: () => void
 }
 
-function StoryReview({ book, unit, play, stop, controls, playingAudio, page, onClose }: Pick<Props, 'book' | 'unit' | 'play' | 'stop' | 'controls' | 'playingAudio' | 'onClose'> & { page: number }) {
+function StoryReview({ book, unit, play, stop, controls, playingAudio, page, onClose, pageActivity }: Pick<Props, 'book' | 'unit' | 'play' | 'stop' | 'controls' | 'playingAudio' | 'onClose'> & { page: number; pageActivity?: (page: number) => React.ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const el = dialog.current!
@@ -32,7 +32,7 @@ function StoryReview({ book, unit, play, stop, controls, playingAudio, page, onC
   return <dialog className="play-guide-flow stem-review" ref={dialog} aria-label="이야기 다시 읽기" data-dev-only={book.devOnly || undefined}
     onCancel={event => { event.preventDefault(); onClose() }}>
     <button type="button" className="play-guide-close" aria-label="탐험으로 돌아가기" onClick={onClose}><ArrowLeft size={32} aria-hidden /></button>
-    <GuideBookReader reread book={book} startPage={page} island={unit.island} controls={controls} play={play} stop={stop}
+    <GuideBookReader reread pageActivity={pageActivity} book={book} startPage={page} island={unit.island} controls={controls} play={play} stop={stop}
       playingAudio={playingAudio} onFinish={onClose} />
   </dialog>
 }
@@ -67,6 +67,31 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
     stop()
     setReview(typeof number === 'number' && book.pages[number - 1] ? number - 1 : 0)
   }
+  function choices(shownPage?: number) {
+    if (!question) return null
+    return <div className="stem-choices" role="group" aria-label={labels[step]}>
+      {question.choices.map((v, index) => {
+        const page = question.pictures && typeof v === 'number' ? book.pages[v - 1] : null
+        const order = selected.indexOf(v)
+        const current = !!page && v === shownPage
+        return <button type="button" key={typeof v + v} aria-current={current ? 'page' : undefined} aria-pressed={order >= 0} disabled={order < 0 && question.count > 1 && selected.length >= question.count} onClick={() => choose(v)}>
+          {page ? <><img src={page.image} alt={page.imageAlt} />
+            <span lang="en">{String.fromCharCode(65 + index)}{current && <small lang="ko"><BookOpen size={16} aria-hidden /> 이 쪽</small>}</span>
+          </> : <b lang="en">{v}</b>}
+          {order >= 0 && <strong>{question.count > 1 ? order + 1 : <Check size={26} aria-hidden />}</strong>}
+        </button>
+      })}
+    </div>
+  }
+  function reviewActivity(index: number) {
+    return <section className="stem-review-task break-keep" aria-label="탐험 질문">
+      <p lang="en">{question?.en ?? unit.write}</p>
+      {choices(index + 1)}
+      {question && <output aria-live="polite">내 선택 {selected.length} / {question.count}</output>}
+      <button type="button" className="stem-back" onClick={leaveReview}><ArrowLeft aria-hidden /> {question ? '선택으로 돌아가기' : '쓰기로 돌아가기'}</button>
+    </section>
+  }
+  function leaveReview() { stop(); setReview(null) }
   function close() { stop(); recorder.cancel(); onClose() }
   async function finish() {
     if (busy || capturing) return
@@ -103,16 +128,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
       {question && <>
         <p className="stem-prompt" lang="en">{question.en}</p>
         <p>{step === 0 ? '먼저 떠오르는 걸 골라 봐. 나중에 바꿔도 돼.' : question.count > 1 ? '순서대로 골라 봐. 다시 누르면 뺄 수 있어.' : '생각을 뒷받침하는 장면을 골라 봐.'}</p>
-        <div className="stem-choices" role="group" aria-label={labels[step]}>
-          {question.choices.map((v, index) => {
-            const page = question.pictures && typeof v === 'number' ? book.pages[v - 1] : null
-            const order = selected.indexOf(v)
-            return <button type="button" key={typeof v + v} aria-pressed={order >= 0} disabled={order < 0 && question.count > 1 && selected.length >= question.count} onClick={() => choose(v)}>
-              {page ? <><img src={page.image} alt={page.imageAlt} /><span lang="en">{String.fromCharCode(65 + index)}</span></> : <b lang="en">{v}</b>}
-              {order >= 0 && <strong>{question.count > 1 ? order + 1 : <Check size={26} aria-hidden />}</strong>}
-            </button>
-          })}
-        </div>
+        {choices()}
         <button type="button" className="stem-next" disabled={selected.length !== question.count} onClick={() => setStep(step + 1)}>{labels[step + 1]} <ArrowRight aria-hidden /></button>
       </>}
       {step === 1 && <>
@@ -159,6 +175,6 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
       </>}
     </div>
     {review !== null && <StoryReview page={review} book={book} unit={unit} play={play} stop={stop} controls={controls}
-      playingAudio={playingAudio} onClose={() => { stop(); setReview(null) }} />}
+      playingAudio={playingAudio} pageActivity={result ? undefined : reviewActivity} onClose={leaveReview} />}
   </div>
 }
