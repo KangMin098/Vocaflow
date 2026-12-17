@@ -3,7 +3,7 @@
 // 홈: 이끎이 붙은 오늘의 책 입구 + 내 책장(읽은 책 표지) + 우편 자리의 잇기 카드(「해 봤어요」). 이끎 책이 없으면 아무것도 그리지 않는다.
 // 읽은 책 판정은 우편이 아니라 책 읽기 기록(readBooks — 끝까지 읽은 읽기)에서 한다(N2). 책장에서 다시 열면 열기·짚기 없이 읽기와 받아쓰기만.
 import { useCallback, useEffect, useState } from 'react'
-import { BookOpen, Library } from 'lucide-react'
+import { BookOpen, Compass, Library } from 'lucide-react'
 import { GuideBookFlow, type GuideFlowActions } from './GuideBookFlow'
 import { PlayGuideMailCard } from './PlayGuideMailCard'
 import type { GuideBook } from './guide-types'
@@ -45,7 +45,7 @@ export function GuideHomeShelf({ childId, actions }: { childId: string; actions:
   const [books, setBooks] = useState<GuideBook[]>([])
   const [mail, setMail] = useState<GuideMailView[]>([])
   const [readIds, setReadIds] = useState<string[]>([])
-  const [open, setOpen] = useState<{ book: GuideBook; reread: boolean } | null>(null)
+  const [open, setOpen] = useState<{ book: GuideBook; reread: boolean; explore?: boolean } | null>(null)
   const refresh = useCallback(() => {
     // 기기 보낼 함(오프라인에서 못 보낸 기록)을 먼저 차례대로 보낸 뒤 우편을 읽는다 — 그래야 그 책의 잇기 카드가 바로 보인다.
     const flush = (() => { try { return flushOutbox(localStorage, childId, item => withTimeout(item.kind === 'check' ? actions.check(item.bookId, item.readAt, item.response, item.assisted) : item.kind === 'dictation' ? (actions.dictation ? actions.dictation(item.bookId, item.readAt, item.dictation, item.response, item.replays) : Promise.resolve(null)) : actions.save(item.bookId, item.readAt, item.patch as Parameters<GuideHomeActions['save']>[2]))) } catch { return Promise.resolve(null) } })()
@@ -72,6 +72,10 @@ export function GuideHomeShelf({ childId, actions }: { childId: string; actions:
       {next.pages[0] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={next.pages[0].image} alt="" />}
       <span><BookOpen size={28} aria-hidden /> <b lang="en">{next.title}</b></span>
     </button>}
+    {actions.explore && books.filter(b => b.exploration).map(book =>
+      <button key={book.id} type="button" className="stem-launch" onClick={() => setOpen({ book, reread: false, explore: true })}>
+        <Compass size={32} aria-hidden /> <span lang="en">Explore · {book.title}</span>
+      </button>)}
     {shelf.length > 0 && <div className="play-guide-shelf" role="group" aria-label="내 책장">
       <Library size={28} aria-hidden className="play-guide-shelf-icon" />
       <ul>{shelf.map(book => <li key={book.id}><button type="button" className="play-guide-shelf-book" onClick={() => setOpen({ book, reread: true })} aria-label={`${book.title} 다시 읽기`}>
@@ -82,6 +86,6 @@ export function GuideHomeShelf({ childId, actions }: { childId: string; actions:
       {mail.slice(0, GUIDE_MAIL_SHOWN).map(item => <li key={`${item.bookId}-${item.readAt}`}><PlayGuideMailCard title={item.title} en={item.en} pipKo={item.pipKo} done={item.done} reply={item.reply ?? null}
         onDidIt={() => { setMail(list => list.map(m => m === item ? { ...m, done: true } : m)); void actions.linkDone(item.bookId, item.readAt).catch(() => undefined) }} /></li>)}
     </ul>}
-    {open && <GuideBookFlow key={`${open.book.id}-${open.reread}`} book={open.book} reread={open.reread} childId={childId} actions={actions} onClose={() => { setOpen(null); refresh() }} />}
+    {open && <GuideBookFlow key={`${open.book.id}-${open.reread}-${open.explore}`} book={open.book} explore={open.explore} reread={open.reread} childId={childId} actions={actions} onClose={() => { setOpen(null); refresh() }} />}
   </section>
 }

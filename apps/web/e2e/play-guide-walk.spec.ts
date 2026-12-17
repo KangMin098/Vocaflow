@@ -31,7 +31,7 @@ test.beforeAll(async () => {
   mkdirSync(shotDir, { recursive: true })
 })
 
-async function open(page: Page, errors: string[], fixture: '' | 'reread') {
+async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem') {
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
@@ -60,6 +60,42 @@ async function visibleHangul(page: Page): Promise<string[]> {
     return out
   })
 }
+
+test('STEM 예측 → 읽기 → 장면 순서 → 근거 → 말하고 쓰기', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 1180, height: 820 })
+  await open(page, errors, 'stem')
+  const choose = (n: number) => page.locator('.stem-choices button').filter({ has: page.getByAltText(['Ara reads a book.', 'She takes a photo.', 'She checks the map.'][n - 1]) }).click()
+  const next = page.locator('.stem-next')
+  await expect(next).toBeDisabled()
+  await choose(3)
+  await next.click()
+  for (const name of ['다음 쪽', '다음 쪽', '다 읽었어요']) await page.getByRole('button', { name, exact: true }).click()
+  await choose(2)
+  await choose(2)
+  await choose(1)
+  await choose(2)
+  await expect(next).toBeDisabled()
+  expect(await smallTargets(page)).toEqual([])
+  await page.screenshot({ path: path.join(shotDir, 'stem-order.png') })
+  await choose(3)
+  await next.click()
+  await choose(3)
+  await next.click()
+  await expect(next).toBeDisabled()
+  await page.setViewportSize({ width: 820, height: 1180 })
+  await page.getByLabel('문장 1').fill('She checks the map.')
+  expect(await smallTargets(page)).toEqual([])
+  await page.screenshot({ path: path.join(shotDir, 'stem-write.png') })
+  await next.click()
+  await expect(page.locator('.stem-evidence figure')).toHaveCount(2)
+  expect(await page.evaluate(() => (window as unknown as { __walk: { saves: unknown[] } }).__walk.saves)).toEqual([
+    { revision: 1, wonder: 3, find: [1, 2, 3], really: [3], writing: ['She checks the map.'] },
+  ])
+  await next.click()
+  await expect(page.locator('#root')).toHaveAttribute('data-closed', 'true')
+  expect(errors).toEqual([])
+})
 
 /** 보이는 단추 중 64px 미만(가로나 세로) */
 async function smallTargets(page: Page): Promise<string[]> {

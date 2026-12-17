@@ -8,6 +8,7 @@ import type { GuideLead } from './guide-flow'
 export type BookReadMode = 'listen' | 'together' | 'echo' | 'alone' | 'walk'
 
 export interface GuideMomentsRecord {
+  exploration?: import('./stem-view').StemMoment
   version: 1
   revision: number
   /** 0번 화면에서 고른 이끈 이 — 품질 지표로만(평가에 쓰지 않음) */

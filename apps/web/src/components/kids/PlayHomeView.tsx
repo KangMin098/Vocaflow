@@ -8,11 +8,13 @@ import { PlayTodayBook } from './PlayTodayBook'
 import { checkTodayBookAnswer, recordTodayBookRead } from '@/app/kids/_data/today-book-actions'
 import { checkGuideDictation, checkGuideFirstResponse, loadGuideBooksFor, loadGuideMail, loadGuideReadBooks, markGuideLinkDone, resumeGuide, saveGuideMoments } from '@/app/kids/_data/guide-actions'
 import { GuideHomeShelf, type GuideHomeActions } from './guide/GuideHomeShelf'
+import { finishStemTrial } from '@/app/kids/_data/guide-actions'
 
 /** 이끎 흐름의 서버 액션 묶음(웹). 패드 앱은 같은 모양을 HTTP 로 채운다. */
 function guideActions(childId: string): GuideHomeActions {
   return {
     books: () => loadGuideBooksFor(childId),
+    explore: (bookId, response) => finishStemTrial(childId, bookId, response),
     mail: () => loadGuideMail(childId),
     readBooks: () => loadGuideReadBooks(childId),
     linkDone: (bookId, readAt) => markGuideLinkDone(childId, bookId, readAt),

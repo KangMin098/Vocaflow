@@ -21,6 +21,7 @@ export interface GuideVoiceClip { url: string; sha256: string; seconds: number }
 export interface GuideVoiceSentence { text: string; story: GuideVoiceClip | null; clear: GuideVoiceClip | null }
 export interface GuideBookPage { image: string; imageAlt: string; text: string; audio: string | null; voice?: GuideVoiceSentence[] }
 export interface GuideBook {
+  exploration?: import('@/lib/play-content/stem-view').StemView
   id: string
   title: string
   revision: number
@@ -66,7 +67,7 @@ export function guideReadable(row: { status: string; revision: number; elements:
 }
 
 interface BundleRow { book_id: string; status: string; revision: number; elements: { release?: unknown; level?: unknown; guide?: PlayGuidePack; narration?: { page: number; audio: string }[]; page_words?: { page: number; text: string }[] } }
-interface BookRow { id: string; title: string; illustrations: { url?: string; alt?: string; idx?: number }[] | null }
+interface BookRow { id: string; title: string; illustrations: { url?: string; alt?: string; idx?: number }[] | null; stem?: unknown }
 
 export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolean): GuideBook | null {
   const level = Number(row.elements.level)
@@ -135,7 +136,9 @@ export async function readGuideRows(db: SupabaseClient, statuses: string[]): Pro
   }
   const ids = [...latest.keys()]
   if (!ids.length) return { bundles: [], books: new Map() }
-  const books = await db.from('library_books').select('id,title,illustrations').in('id', ids)
+  const books = statuses.includes('draft')
+    ? await db.from('library_books').select('id,title,illustrations,stem:curation_metadata->play_stem_unit').in('id', ids)
+    : await db.from('library_books').select('id,title,illustrations').in('id', ids)
   if (books.error || !Array.isArray(books.data)) return { bundles: [], books: new Map() }
   return { bundles: [...latest.values()], books: new Map((books.data as BookRow[]).map(book => [book.id, book])) }
 }
@@ -176,12 +179,13 @@ export async function loadMetScenes(childId: string, wanted: ReadonlyMap<string,
 }
 
 /** 이끎이 붙은 책 목록(아이 화면 값 — 정답 없음). */
-export async function loadGuideBooks(childId: string, now: Date = new Date()): Promise<GuideBook[]> {
+export async function loadGuideBooks(childId: string, now: Date = new Date(), trials?: Map<string, import('@/lib/play-factory/stem').ExplorationUnit>): Promise<GuideBook[]> {
   try {
     const db = createAdminClient() as unknown as SupabaseClient
     const dev = devGuideBranchOpen(childId)
     const { bundles, books } = await readGuideRows(db, dev ? ['approved', 'draft'] : ['approved'])
     const rawByBook = new Map<string, BundleRow>()
+    const stem = dev && trials ? await import('./stem-view-server') : null
     const result = bundles.flatMap(row => {
       const book = books.get(row.book_id)
       if (!book || !row.elements.guide) return []
@@ -191,6 +195,13 @@ export async function loadGuideBooks(childId: string, now: Date = new Date()): P
       const view = bundleToGuideBook(row, book, devOnly)
       // 운영: 낭독이 없는 책은 섬 1~2 아이에게 나오지 않는다(설계 §3) — 개발 발행은 소리 없음 표시로만 읽힌다.
       if (!view?.guide || (!devOnly && view.narrationMissing && view.level <= 2)) return []
+      if (stem && trials && book.stem && view.pages.length === book.illustrations?.length) {
+        const unit = stem.reviewedTrial({ play_stem_unit: book.stem }, book.id, view.pages.length, dev)
+        if (unit && unit.island === view.guide.island) {
+          trials.set(book.id, unit)
+          view.exploration = stem.stemView(unit)
+        }
+      }
       return [view]
     })
     return await withoutKnownMeet(result, childId, rawByBook, now)

@@ -16,6 +16,7 @@ import { GuideWho } from './GuideWho'
 import { GuideStoryMeet } from './GuideStoryMeet'
 import { GuideOpen } from './GuideOpen'
 import { GuideBookReader } from './GuideBookReader'
+import { StemJourney } from './StemJourney'
 import { GuideCheck } from './GuideCheck'
 import { GuideCompare } from './GuideCompare'
 import { GuideLinkCard } from './GuideLinkCard'
@@ -29,6 +30,7 @@ import './guide.css'
 import './guide-flow.css'
 
 export interface GuideFlowActions {
+  explore?: import('@/lib/play-content/stem-view').StemSubmit
   check: (bookId: string, readAt: string, response: string[], assisted: boolean) => Promise<{ correct: boolean; checked: string }>
   save: (bookId: string, readAt: string, patch: { lead?: GuideLead; handedToPip?: boolean; estimate?: string; sayOne?: 'heard' | 'tried' | 'skipped'; readMode?: BookReadMode; met?: string[]; ended?: boolean }) => Promise<unknown>
   resume?: (bookId: string) => Promise<{ readAt: string; openAnswered: boolean; checkDone: boolean } | null>
@@ -60,7 +62,7 @@ function readLeadDefault(childId: string): GuideLeadDefault | null {
 }
 
 /** reread = 내 책장에서 다시 연 책: 열기·짚기·잇기 없이 읽기(네 방식)와 받아쓰기만. 스스로 근거 판정은 서버가 기록으로 한다. */
-export function GuideBookFlow({ book, childId, actions, shortOnTime = false, reread = false, onClose, now = () => new Date() }: { book: GuideBook; childId: string; actions: GuideFlowActions; shortOnTime?: boolean; reread?: boolean; onClose: () => void; now?: () => Date }) {
+export function GuideBookFlow({ book, childId, actions, shortOnTime = false, reread = false, explore = false, onClose, now = () => new Date() }: { book: GuideBook; childId: string; actions: GuideFlowActions; shortOnTime?: boolean; reread?: boolean; explore?: boolean; onClose: () => void; now?: () => Date }) {
   const guide = book.guide!
   const { play: rawPlay, stop: stopAudio, playing, activeSrc, position } = useKidsAudio()
   const request = useRef(0)
@@ -123,7 +125,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
   // 같은 책을 닫았다 다시 열면 열기 답은 남고 「이어서」가 짚기까지 데려간다.
   useEffect(() => {
     let live = true
-    if (reread) return
+    if (reread || explore) return
     void actions.resume?.(book.id).then(found => {
       // 아이가 이미 한 걸음 움직였으면 늦게 온 이어 가기 답으로 되돌리지 않는다
       if (!live || !found || acted.current) return
@@ -131,8 +133,8 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
       setStep(resumeGuideStep(steps, { openAnswered: found.openAnswered, readFinished: found.openAnswered, checkDone: found.checkDone, ended: false }))
     }).catch(() => undefined)
     return () => { live = false }
-  }, [actions, book.id, steps, reread])
-  useEffect(() => { if (reread) return; if (who.skip && who.lead) void inLine(() => actions.save(book.id, readAt.current, { lead: who.lead! })).catch(() => undefined) }, [actions, book.id, who, reread]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [actions, book.id, steps, reread, explore])
+  useEffect(() => { if (reread || explore) return; if (who.skip && who.lead) void inLine(() => actions.save(book.id, readAt.current, { lead: who.lead! })).catch(() => undefined) }, [actions, book.id, who, reread, explore]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const go = (from: GuideStep) => { acted.current = true; stop(); setStep(nextGuideStep(steps, from)) }
   // 못 보낸 기록은 기기 보낼 함에 차례대로 담는다(B5 오프라인) — 홈이 연결되면 같은 차례로 다시 보낸다.
@@ -143,6 +145,8 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
   const openPage = book.pages[guide.openPage] ?? book.pages[0]
   const evidence = book.pages[guide.evidencePage] ?? book.pages[0]
 
+  if (explore && !reread && actions.explore && book.exploration) return <StemJourney book={book} unit={book.exploration} submit={actions.explore}
+    play={play} stop={stop} playingAudio={playing ? activeSrc : null} onClose={onClose} />
   if (step === 'closed') { queueMicrotask(onClose); return null }
   return <div className="play-guide-flow" role="dialog" aria-modal="true" aria-label={book.title} data-step={step} data-reread={reread || undefined} data-lead={lead} data-dev-only={book.devOnly || undefined}>
     <button type="button" className="play-guide-close" aria-label="닫기" onClick={() => { stop(); onClose() }}><X size={32} aria-hidden /></button>

@@ -43,12 +43,30 @@ const walk: Walk = { checks: [], saves: [], dictations: [], closed: false }
 ;(window as unknown as { __book: GuideBook }).__book = book
 
 const actions: GuideFlowActions = {
+  explore: async (_id, response) => {
+    walk.saves.push(response)
+    return { findCorrect: true, reallyCorrect: true, writingMatched: true, evidence: [2, 3] }
+  },
   check: async (_b, _r, response, assisted) => { walk.checks.push({ response, assisted }); return { correct: response.join() === '3', checked: '3' } },
   save: async (_b, _r, patch) => { walk.saves.push(patch); return null },
   resume: async () => null,
   dictation: async (_b, _r, kind, response) => { walk.dictations.push({ kind, response }); return { correct: true } },
 }
 
+if (fixture === 'stem') {
+  book.title = 'A Field Trip'
+  const lines = ['Ara reads a book.', 'She takes a photo.', 'She checks the map.']
+  book.pages = book.pages.map((p, i) => ({ ...p, text: lines[i], imageAlt: lines[i], audio: null }))
+  book.narrationMissing = true
+  book.exploration = {
+    revision: 1, island: 6,
+    wonder: { en: 'What could help Ara find her way?', choices: [1, 2, 3], count: 1, pictures: true },
+    story: 'Read about Ara’s field trip.',
+    find: { en: 'Put the scenes in story order.', choices: [2, 3, 1], count: 3, pictures: true },
+    really: { en: 'Which tool shows Ara the way?', choices: [2, 3], count: 1, pictures: true },
+    write: 'Say and write how Ara finds her way.', lines: 1,
+  }
+}
 const host = document.getElementById('root')!
 host.setAttribute('data-fixture-only', 'no-db')
-createRoot(host).render(<GuideBookFlow book={book} childId={childId} actions={actions} reread={reread} onClose={() => { walk.closed = true; host.setAttribute('data-closed', 'true') }} />)
+createRoot(host).render(<GuideBookFlow book={book} childId={childId} actions={actions} explore={fixture === 'stem'} reread={reread} onClose={() => { walk.closed = true; host.setAttribute('data-closed', 'true') }} />)

@@ -99,6 +99,7 @@ describe('허용 이벤트 목록', () => {
     'play_kid_viewed',
     'play_kid_action',
     'play_clip_check',
+    'play_stem_step',
     'phonics_viewed',
     'phonics_board_action',
     'start_viewed',

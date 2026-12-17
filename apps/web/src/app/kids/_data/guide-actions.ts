@@ -12,6 +12,9 @@ import { koreanChildText } from '@/lib/play-content/scope'
 import { dictationAssisted, dictationPage, judgeDictation, GUIDE_DICTATION_KINDS, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
 import type { GuideBook } from './guide-server'
+import type { ExplorationUnit } from '@/lib/play-factory/stem'
+import type { StemResponse, StemResult } from '@/lib/play-content/stem-view'
+import type { ExploreGuardianView } from '@/components/kids/guide/GuardianExploreCard'
 
 const bad = () => new Error('잘못된 요청이에요.')
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/
@@ -26,9 +29,16 @@ async function owned(childId: string) {
 /** 이 읽기의 행 — 같은 읽기(readAt)가 있으면 그것, 없으면 새 행. 새 행은 앞선 끝까지 읽은 기록으로 다시 읽기를 판정한다(클라이언트 값을 믿지 않는다). */
 async function rowFor(store: GuideMomentsPort, childId: string, bookId: string, readAt: string, revision: number): Promise<GuideMomentsRow> {
   const latest = await store.latest(childId, bookId)
-  if (latest && latest.readAt === readAt) return latest
+  if (latest && latest.readAt === readAt) {
+    if (latest.moments.exploration) throw bad()
+    return latest
+  }
+  const rows = await store.list(childId)
+  const existing = rows.find(row => row.bookId === bookId && row.readAt === readAt)
+  if (existing?.moments.exploration) throw bad()
+  if (existing) return existing
   const moments = emptyMoments(revision)
-  if (isReread(await store.list(childId), bookId, readAt)) moments.reread = true
+  if (isReread(rows, bookId, readAt)) moments.reread = true
   return { childId, bookId, readAt, moments }
 }
 
@@ -40,7 +50,24 @@ export async function loadGuideReadBooks(childId: string): Promise<string[]> {
 
 export async function loadGuideBooksFor(childId: string): Promise<GuideBook[]> {
   await owned(childId)
-  return loadGuideBooks(childId)
+  return loadGuideBooks(childId, new Date(), new Map())
+}
+
+export async function finishStemTrial(childId: string, bookId: string, response: StemResponse): Promise<StemResult> {
+  if (!UUID.test(bookId) || !response || responseTooLarge(response)) throw bad()
+  const { store } = await owned(childId)
+  const trials = new Map<string, ExplorationUnit>()
+  const books = await loadGuideBooks(childId, new Date(), trials)
+  const book = books.find(b => b.id === bookId)
+  const unit = trials.get(bookId)
+  if (!book || !unit) throw bad()
+  const { judgeStem } = await import('./stem-view-server')
+  const exploration = judgeStem(unit, response)
+  if (!exploration) throw bad()
+  // 독립 연습 기록. 글·녹음은 저장하지 않고 일반 읽기·계단·완독으로 세지 않는다.
+  await store.save({ childId, bookId, readAt: new Date().toISOString(), moments: { ...emptyMoments(book.revision), exploration } })
+  const { findCorrect, reallyCorrect, writingMatched } = exploration
+  return { findCorrect, reallyCorrect, writingMatched, evidence: [...new Set([...unit.steps.find_out!.pages!, ...unit.steps.really!.pages!])] }
 }
 
 /** 확인의 첫 응답 채점 — 같은 읽기에서 두 번째부터는 처음 판정을 돌려준다(첫 응답만 센다). */
@@ -94,7 +121,8 @@ export async function saveGuideMoments(childId: string, bookId: string, readAt: 
 /** 이어 가기 — 같은 책의 마지막 읽기(끝나지 않았으면) */
 export async function resumeGuide(childId: string, bookId: string): Promise<{ readAt: string; openAnswered: boolean; checkDone: boolean; ended: boolean } | null> {
   const { store } = await owned(childId)
-  const row = await store.latest(childId, bookId)
+  let row = await store.latest(childId, bookId)
+  if (row?.moments.exploration) row = (await store.list(childId)).find(r => r.bookId === bookId && !r.moments.exploration) ?? null
   if (!row || row.moments.laterLine || row.moments.endedAt || row.moments.reread) return null
   return { readAt: row.readAt, openAnswered: row.moments.estimate !== null, checkDone: !!row.moments.check, ended: false }
 }
@@ -126,10 +154,22 @@ export async function markGuideLinkDone(childId: string, bookId: string, readAt:
 export interface GuardianGuideLine { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null; reply: string | null; met: { word: string; layer: 'curriculum' | 'story' }[]; thought: { questionEn: string; estimate: string } | null }
 
 /** 보호자 「오늘」 맨 위 한 줄과 이번 주의 순간(최대 셋, 달랐던 것 먼저) */
-export async function loadGuardianGuideLines(childId: string, now = new Date()): Promise<{ today: GuardianGuideLine[]; week: GuardianGuideLine[]; thoughts: { bookId: string; readAt: string; questionEn: string; estimate: string }[] }> {
+export async function loadGuardianGuideLines(childId: string, now = new Date()): Promise<{ today: GuardianGuideLine[]; week: GuardianGuideLine[]; exploration?: ExploreGuardianView; thoughts: { bookId: string; readAt: string; questionEn: string; estimate: string }[] }> {
   const { store } = await owned(childId)
   const since = new Date(now.getTime() - 7 * 86400000).toISOString()
   const rows = await store.list(childId, since)
+  let exploration: ExploreGuardianView | undefined
+  if (rows.some(row => row.moments.exploration)) {
+    const trials = new Map<string, ExplorationUnit>()
+    await loadGuideBooks(childId, now, trials)
+    for (const row of rows) {
+      const u = trials.get(row.bookId), m = row.moments.exploration
+      if (!m || !u || m.revision !== u.contentRevision) continue
+      const { stemGuardian } = await import('./stem-view-server')
+      exploration = stemGuardian(u, m)
+      break
+    }
+  }
   const packs = new Map<string, Awaited<ReturnType<typeof loadGuidePack>>>()
   for (const id of new Set(rows.map(row => row.bookId))) packs.set(id, await loadGuidePack(id, childId))
   const toLine = (row: GuideMomentsRow): GuardianGuideLine[] => {
@@ -139,6 +179,7 @@ export async function loadGuardianGuideLines(childId: string, now = new Date()):
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' })
   const today = day.format(now)
   return {
+    ...(exploration ? { exploration } : {}),
     today: rows.filter(row => day.format(new Date(row.readAt)) === today).flatMap(toLine),
     week: weekMoments(rows).flatMap(toLine),
     // 이번 주에 한 생각 — 책을 열기 전에 아이가 미리 고른 것(맞고 틀림 없이, 최근부터 최대 다섯)

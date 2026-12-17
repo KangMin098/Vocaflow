@@ -3,12 +3,13 @@
 // 보호자 「오늘」 맨 위 — 아이가 오늘 이끎 책에서 한 생각 한 줄 + 돌려주기 셋(고정 보기, 자유 글 없음) + 이번 주의 순간 + 이끄는 이 기본값.
 // 기록이 없으면 아무것도 그리지 않는다(부모가 안 봐도 아이 진행·보상은 같다).
 import { useEffect, useState } from 'react'
-import { Heart, Mic, Sparkles } from 'lucide-react'
+import { Heart, Mic, CalendarDays } from 'lucide-react'
 import './guide-moments.css'
+import { GuardianExploreCard, type ExploreGuardianView } from './GuardianExploreCard'
 
 export interface GuardianGuideLineView { bookId: string; readAt: string; line: string; replies: string[]; materialsKo: string | null; reply: string | null; met?: { word: string; layer: 'curriculum' | 'story' }[] }
 export interface GuardianGuideActions {
-  lines: () => Promise<{ today: GuardianGuideLineView[]; week: GuardianGuideLineView[] }>
+  lines: () => Promise<{ today: GuardianGuideLineView[]; week: GuardianGuideLineView[]; exploration?: ExploreGuardianView }>
   reply: (bookId: string, readAt: string, choice: number) => Promise<{ reply: string }>
 }
 
@@ -33,7 +34,7 @@ function LineCard({ item, onReply }: { item: GuardianGuideLineView; onReply: (ch
 }
 
 export function GuardianGuideToday({ childId, actions }: { childId: string; actions: GuardianGuideActions }) {
-  const [data, setData] = useState<{ today: GuardianGuideLineView[]; week: GuardianGuideLineView[] } | null>(null)
+  const [data, setData] = useState<Awaited<ReturnType<GuardianGuideActions['lines']>> | null>(null)
   const [lead, setLead] = useState<string | null>(null)
   useEffect(() => {
     let live = true
@@ -45,9 +46,10 @@ export function GuardianGuideToday({ childId, actions }: { childId: string; acti
   const today = data?.today ?? []
   const weekOnly = (data?.week ?? []).filter(item => !today.some(t => t.bookId === item.bookId && t.readAt === item.readAt))
   return <section className="guide-guardian" aria-label="오늘 책에서 한 생각">
+    <GuardianExploreCard unit={data?.exploration ?? null} />
     {today.map(item => <LineCard key={`${item.bookId}-${item.readAt}`} item={item} onReply={async i => { await actions.reply(item.bookId, item.readAt, i) }} />)}
     {weekOnly.length > 0 && <div className="guide-guardian-week">
-      <h4 className="break-keep"><Sparkles size={18} aria-hidden /> 이번 주의 순간</h4>
+      <h4 className="break-keep"><CalendarDays size={18} aria-hidden /> 이번 주의 순간</h4>
       <ul>{weekOnly.map(item => <li key={`${item.bookId}-${item.readAt}`} className="break-keep">{item.line}</li>)}</ul>
     </div>}
     <div className="guide-guardian-lead" role="radiogroup" aria-label="책을 누구랑 시작할지 기본값">

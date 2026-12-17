@@ -1,0 +1,114 @@
+// apps/web/src/components/kids/guide/StemJourney.tsx
+'use client'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, BookOpen, Check, Compass, Mic, Play, Square, X } from 'lucide-react'
+import { track } from '@/lib/analytics/client'
+import type { StemPick, StemResult, StemSubmit, StemView } from '@/lib/play-content/stem-view'
+import type { GuideBook, PlayClip } from './guide-types'
+import { GuideBookReader } from './GuideBookReader'
+import { useVoiceRecorder } from '../useVoiceRecorder'
+import './stem-journey.css'
+
+const labels = ['궁금해요', '이야기', '알아봐요', '정말일까?', '말하고 써요']
+interface Props {
+  book: GuideBook
+  unit: StemView
+  submit: StemSubmit
+  play: PlayClip
+  stop: () => void
+  playingAudio: string | null
+  onClose: () => void
+}
+
+export function StemJourney({ book, unit, submit, play, stop, playingAudio, onClose }: Props) {
+  const [step, setStep] = useState(0)
+  const [answers, setAnswers] = useState<StemPick[][]>([[], [], [], []])
+  const [writing, setWriting] = useState<string[]>(() => Array(unit.lines).fill(''))
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [result, setResult] = useState<StemResult | null>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const recorder = useVoiceRecorder()
+  const recording = recorder.status === 'recording'
+  const question = [unit.wonder, null, unit.find, unit.really][step]
+  const selected = answers[step] ?? []
+  const choose = (v: StemPick) => {
+    const next = selected.includes(v) ? selected.filter(x => x !== v) : question?.count === 1 ? [v] : [...selected, v]
+    setAnswers(answers.map((a, i) => i === step ? next : a))
+  }
+  useEffect(() => {
+    heading.current?.focus()
+    heading.current?.closest('.play-guide-flow')?.scrollTo?.(0, 0)
+    track({ name: 'play_stem_step', props: { step: step + 1, island: unit.island } })
+  }, [step, unit.island])
+  function close() { stop(); recorder.cancel(); onClose() }
+  async function finish() {
+    if (busy || recording) return
+    stop()
+    setBusy(true)
+    setFailed(false)
+    try {
+      const outcome = await submit(book.id, { revision: unit.revision, wonder: answers[0][0], find: answers[2], really: answers[3], writing })
+      recorder.cancel()
+      setResult(outcome)
+      setStep(5)
+    } catch { setFailed(true) } finally { setBusy(false) }
+  }
+  const lastPicture = answers[3][0]
+  const picture = typeof lastPicture === 'number' ? book.pages[lastPicture - 1] : book.pages[0]
+  return <div className="play-guide-flow stem-flow" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step}>
+    <button type="button" className="play-guide-close" aria-label="닫기" onClick={close}><X size={32} aria-hidden /></button>
+    <div className="stem-board break-keep">
+      <div className="stem-top"><Compass size={30} aria-hidden /><b lang="en">{book.title}</b>
+        <ol aria-label="탐험 순서">{labels.map((label, i) => <li key={label} aria-label={label} aria-current={i === step ? 'step' : undefined}>{i < step ? <Check size={20} aria-hidden /> : i + 1}</li>)}</ol>
+      </div>
+      <h2 ref={heading} tabIndex={-1}>{labels[step] ?? '책에서 찾은 단서'}</h2>
+      {question && <>
+        <p className="stem-prompt" lang="en">{question.en}</p>
+        <p>{step === 0 ? '먼저 떠오르는 걸 골라 봐. 나중에 바꿔도 돼.' : question.count > 1 ? '순서대로 골라 봐. 다시 누르면 뺄 수 있어.' : '생각을 뒷받침하는 장면을 골라 봐.'}</p>
+        <div className="stem-choices" role="group" aria-label={labels[step]}>
+          {question.choices.map((v, index) => {
+            const page = question.pictures && typeof v === 'number' ? book.pages[v - 1] : null
+            const order = selected.indexOf(v)
+            return <button type="button" key={typeof v + v} aria-pressed={order >= 0} disabled={order < 0 && question.count > 1 && selected.length >= question.count} onClick={() => choose(v)}>
+              {page ? <><img src={page.image} alt={page.imageAlt} /><span lang="en">{String.fromCharCode(65 + index)}</span></> : <b lang="en">{v}</b>}
+              {order >= 0 && <strong>{question.count > 1 ? order + 1 : <Check size={26} aria-hidden />}</strong>}
+            </button>
+          })}
+        </div>
+        <button type="button" className="stem-next" disabled={selected.length !== question.count} onClick={() => setStep(step + 1)}>{labels[step + 1]} <ArrowRight aria-hidden /></button>
+      </>}
+      {step === 1 && <>
+        <p className="stem-prompt" lang="en">{unit.story}</p>
+        <GuideBookReader book={book} island={unit.island} play={play} stop={stop} playingAudio={playingAudio} onFinish={() => setStep(2)} />
+      </>}
+      {step === 4 && <>
+        <p className="stem-prompt" lang="en">{unit.write}</p>
+        <div className="stem-desk">
+          <div><img src={picture.image} alt={picture.imageAlt} />
+            <button type="button" disabled={busy} onClick={() => { stop(); if (recording) recorder.stopRecording(); else void recorder.start() }}>
+              {recording ? <><Square aria-hidden /> 녹음 끝내기</> : <><Mic aria-hidden /> 말해 보기</>}
+            </button>
+            {recorder.recording && !recording && <button type="button" disabled={busy} onClick={() => play(recorder.recording!)}><Play aria-hidden /> 내 목소리</button>}
+            {recorder.status === 'unavailable' && <p role="status">마이크를 쓸 수 없어. 소리 내어 말한 뒤 써 봐.</p>}
+          </div>
+          <div>{writing.map((line, i) => <label key={i}>문장 {i + 1}
+            <input lang="en" disabled={busy} maxLength={180} value={line} autoComplete="off" onChange={e => setWriting(writing.map((x, j) => i === j ? e.target.value : x))} />
+          </label>)}<p>책 이야기만 써 줘. 녹음은 이 기기에서만 들을 수 있어.</p></div>
+        </div>
+        {failed && <p role="alert">확인하지 못했어. 연결을 확인하고 다시 눌러 봐.</p>}
+        <button type="button" className="stem-next" onClick={finish} disabled={busy || recording || writing.some(line => !line.trim())}>{busy ? '확인 중' : '내 생각 확인하기'} <ArrowRight aria-hidden /></button>
+      </>}
+      {result && <>
+        <p>{result.findCorrect ? '이야기의 단서를 찾았어.' : '첫 번째 단서를 다시 살펴보자.'} {result.reallyCorrect ? '그림으로 확인했어.' : '마지막 그림과 네가 고른 장면을 비교해 봐.'}</p>
+        <div className="stem-evidence">{result.evidence.map(n => <figure key={n}>
+          <img src={book.pages[n - 1].image} alt={book.pages[n - 1].imageAlt} />
+          <figcaption><b>{n}쪽</b> <span lang="en">{book.pages[n - 1].text}</span></figcaption>
+        </figure>)}</div>
+        <p>{result.writingMatched ? '책에서 연습한 표현을 썼어.' : '준비된 표현과 다르게 썼어. 그림과 네 문장을 함께 읽어 봐.'}</p>
+        {writing.map((line, i) => <p lang="en" key={i}>{line}</p>)}
+        <button type="button" className="stem-next" onClick={close}><BookOpen aria-hidden /> 책장으로</button>
+      </>}
+    </div>
+  </div>
+}

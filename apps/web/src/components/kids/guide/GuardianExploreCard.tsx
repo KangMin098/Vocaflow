@@ -6,8 +6,8 @@
 import { Compass, Hammer, HelpCircle, Home, Lightbulb, MessageCircle } from 'lucide-react'
 import './guide-moments.css'
 
-export type ExploreSkill = 'observe' | 'classify' | 'reason' | 'measure' | 'compare' | 'predict'
-export const EXPLORE_SKILL_KO: Record<ExploreSkill, string> = { observe: '관찰', classify: '분류', reason: '추론', measure: '재기', compare: '비교', predict: '예상' }
+export type ExploreSkill = 'observe' | 'classify' | 'reason' | 'measure' | 'compare' | 'predict' | 'count' | 'sequence'
+export const EXPLORE_SKILL_KO: Record<ExploreSkill, string> = { observe: '관찰', classify: '분류', reason: '추론', measure: '재기', compare: '비교', predict: '예상', count: '세기', sequence: '순서 짓기' }
 
 export interface ExploreGuardianView {
   title: string
@@ -33,6 +33,6 @@ export function GuardianExploreCard({ unit }: { unit: ExploreGuardianView | null
     {unit.misconception && <><h4 className="break-keep"><HelpCircle size={18} aria-hidden /> 아이들이 자주 헷갈리는 생각</h4><p className="break-keep">{unit.misconception}</p></>}
     {(unit.thoughts.length > 0 || unit.skills.length > 0) && <><h4 className="break-keep"><Lightbulb size={18} aria-hidden /> 이번 주에 한 생각</h4>
       {unit.thoughts.length > 0 && <ul>{unit.thoughts.map(t => <li key={t.question}><span lang="en">{t.question}</span> → <b lang="en">{t.picked}</b></li>)}</ul>}
-      {unit.skills.length > 0 && <p className="break-keep">길러진 생각: {unit.skills.map(s => EXPLORE_SKILL_KO[s]).join(' · ')}</p>}</>}
+      {unit.skills.length > 0 && <p className="break-keep">연습한 활동은 {unit.skills.map(s => EXPLORE_SKILL_KO[s]).join(' · ')}입니다.</p>}</>}
   </section>
 }
