@@ -29,19 +29,28 @@ function validateTask(t:Task){
   (t.audio===undefined||text(t.audio))&&(t.art===undefined||text(t.art)),'studio_fields')
 }
 // Count the English stimulus, not separate instructions or the solution.
-export function passageAudit(id:27|28|29,units:Unit[]){
- const from={27:8,28:10,29:0}[id]
- const minimum={27:16,28:18,29:14}[id]
+export function passageAudit(id:13|16|27|28|29,units:Unit[]){
+ const from={13:0,16:0,27:8,28:10,29:0}[id]
+ const minimum={13:12,16:12,27:16,28:18,29:14}[id]
  const phrases=new Map<string,string>()
  const blockers=new Set<string>()
  const lengths:number[]=[]
  if(units.length<minimum)blockers.add('실전 독해 단원 부족')
  for(const [i,u] of units.entries()){
   if(i>=from&&u.steps.length!==2)blockers.add((i+1)+'단원 실전 연습 2편 확인')
-  const floor=id!==29?55:i<3?105:i<6?120:i<10?125:145
+  const floor=id===13?80:id===16?70:id!==29?55:i<3?105:i<6?120:i<10?125:145
   for(const [j,t] of all(u).entries()){
    const label=(i+1)+'단원 '+(['연습 1','연습 2','평가 A','평가 B'][j]??String(j+1))
    const words=t.text.toLowerCase().match(/[a-z]+(?:['’-][a-z]+)*/g)??[]
+   if(id===13||id===16){
+    const max=id===13?105:90
+    const badges=id===13?'①②':'①②③'
+    if(words.length>max)blockers.add(label+' 본문 '+max+'단어 초과')
+    for(const [field,value] of [['발문',t.prompt],['정답',t.answer],['해설',t.why]] as const){
+     const parts=value.split(/[①②③]/u)
+     if(value.match(/[①②③④⑤⑥⑦⑧⑨⑩]/gu)?.join('')!==badges||parts.slice(1).some(v=>!v.trim()))blockers.add(label+' '+field+(id===13?' 두 영역 확인':' 세 영역 확인'))
+    }
+   }
    if(i>=from){
     lengths.push(words.length)
     if(words.length<floor)blockers.add(label+' 본문 '+floor+'단어 미만')
@@ -106,7 +115,7 @@ export function inspectVolume(id:number,units:Unit[],source:string){
   }
   return {...u,editorialEvidence:{family:origin,sourceRef:source,headwords:u.headwords}}
  })
- const extended=id===27||id===28||id===29?passageAudit(id,units):undefined
+ const extended=id===13||id===16||id===27||id===28||id===29?passageAudit(id,units):undefined
  if(extended)blockers.push(...extended.blockers)
  const reading=id===22?readingAudit(units):undefined
  if(reading)blockers.push(...reading.blockers)

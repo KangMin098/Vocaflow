@@ -40,22 +40,24 @@ async function render(page,book,role,out){
  const html=files[role]
  const base=String(k).padStart(2,'0')+'-'+role
  await page.setContent(html,{waitUntil:'domcontentloaded'})
- const metrics=await page.evaluate(async()=>{
+ const fieldsPerActivity=role==='teacher'?0:k===13?2:k===16?3:1
+ const metrics=await page.evaluate(async count=>{
   await document.fonts.ready
   const all=selector=>Array.from(document.querySelectorAll(selector))
   const articles=all('article')
-  return {articles:articles.length,unitCount:all('section[id]').length,
+  return {incorrectFields:articles.filter(a=>a.querySelectorAll('textarea').length!==count).length,articles:articles.length,unitCount:all('section[id]').length,
    teachers:all('article aside').length,lines:all('textarea').length,
    anchors:all('nav a').filter(a=>!document.getElementById(a.hash.slice(1))).length,
    wide:all('article,td,aside,h2,h3,nav,header').filter(a=>a.scrollWidth>a.clientWidth+1).length,
    oversize:articles.flatMap((a,i)=>a.offsetHeight>996?[i+1]:[]),
    sources:all('[src]').filter(a=>!a.getAttribute('src').startsWith('data:audio/mpeg;base64,')).length}
- })
+ },fieldsPerActivity)
  const expected=units.reduce((n,u)=>n+(role==='teacher'||k===37?u.steps.length+2:role==='student'?u.steps.length:1),0)
  assert.equal(metrics.unitCount,units.length,base)
  assert.equal(metrics.articles,expected,base)
  assert.equal(metrics.teachers,role==='teacher'?expected:0,base)
- assert.equal(metrics.lines,role==='teacher'?0:expected,base)
+ assert.equal(metrics.lines,expected*fieldsPerActivity,base)
+ assert.equal(metrics.incorrectFields,0,base)
  assert.equal(metrics.anchors+metrics.wide+metrics.sources,0,base)
  const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true,tagged:true,timeout:180000})
  fs.writeFileSync(path.join(out,base+'.pdf'),pdf,{flag:'wx'})

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { StudioStudy } from '../StudioStudy'
 import { catalog } from './catalog'
+import { SkillCheck } from './SkillCheck'
 import { RangePlan } from './RangePlan'
 import type { Unit } from './types'
 import type { inspectVolume, verdict } from './full'
@@ -98,6 +99,7 @@ export function FullPanel(){
    <p>음원 {book.media.local}개 · 대본 대체 {book.media.missing}개</p>
    <iframe title="정규권 미리보기" sandbox="" className="w-full h-[560px]" srcDoc={book.files[mode]}/>
    {profile.id!==37&&<><select aria-label="복습 단원" className={button+' max-w-full'} value={index} onChange={e=>setIndex(Number(e.target.value))}>{book.units.map((u,i)=><option key={i} value={i}>{i+1} {u.title}</option>)}</select>
+   <SkillCheck key={book.edition} units={book.units} index={index}/>
    <RangePlan key={index} unit={book.units[index]!} digest={book.edition}/></>}
    <h4 className="font-bold">같은 범위에서 비교하기</h4><p>{profile.measure}</p>
    {book.checks.map((v,i)=><p key={i}>{v.reason} {v.gap}</p>)}

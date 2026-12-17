@@ -1,3 +1,9 @@
+import { facts01 } from './facts-01'
+import { facts05 } from './facts-05'
+import { facts09 } from './facts-09'
+import { bridge01 } from './bridge-01'
+import { bridge05 } from './bridge-05'
+import { bridge09 } from './bridge-09'
 import { lettersExtra } from './full-letters-extra'
 import { vowelsExtra } from './full-vowels-extra'
 import type { Unit } from './types'
@@ -328,30 +334,7 @@ function journals(){
  })
 }
 function observation(){
- const rows=[
- '물에 넣기|floated 떴다|sank 가라앉았다|cork|stone|steel key|foam ball',
- '자석에 대기|stuck 붙었다|fell 떨어졌다|iron pin|glass bead|plastic clip|iron nail',
- '바람을 보내기|moved 움직였다|stopped 멈췄다|ribbon|wheel|flag|fan',
- '온도 변화|rose 올랐다|fell 내렸다|air temperature|water temperature|soil temperature|room temperature',
- '빛을 비추기|grew 커졌다|shrank 작아졌다|tree shadow|hand shadow|pencil shadow|box shadow',
- '무게 비교|increased 늘었다|decreased 줄었다|mass of the wet cloth|mass of the fruit|mass of the sponge|mass of the towel',
- '화단 일지|opened 피었다|closed 닫혔다|yellow flower|pink flower|red flower|white flower',
- '비 온 뒤|rose 올랐다|fell 내려갔다|water level in the pond|water level in the tank|water level in the bucket|water level in the pool']
- return rows.map(row=>{
-  const [name,up,down,...objects]=split(row)
-  const results=[up!,down!,down!,up!].map(x=>x.split(' ')[0]!)
-  return unit(13,name+' 관찰 기록','관찰 대상과 결과를 분리하고, 기록으로 확인할 수 없는 원인은 구별합니다.',
-   '가상의 과학 관찰 일지입니다. 대상은 무엇을 살폈는지, 결과는 어떤 변화가 보였는지를 뜻합니다. '+up+' / '+down+' 두 표현을 서로 다른 동작으로 표시합니다.',
-   objects.map((obj,i)=>{
-     const action=results[i]!
-     return t('Observation '+(i+1)+' · '+name+'\nWe watched the '+obj+'. It '+action+'.',
-      i===0?'We watched the 바로 다음 단어부터 첫 문장 끝까지 모두 옮기세요.':i===1?'둘째 문장에서 It 바로 뒤의 결과 동사 한 낱말만 빈칸에 쓰세요.':'첫 칸에는 We watched the 바로 다음 단어부터 첫 문장 끝까지 모두 옮기세요. 둘째 칸에는 It 뒤의 동사만 쓰세요.',
-      i===0?obj!:i===1?action:obj+' | '+action,
-      i===1?'결과 동사는 ‘'+action+'’입니다. 대상 표현이나 It을 덧붙이지 않습니다. 마침표는 채점하지 않습니다.':
-       '대상 표현은 ‘'+obj+'’입니다. 처음의 the는 제외하고 대상 표현 안의 the는 그대로 둡니다. '+(i===0?'대상만 채점합니다.':'둘째 칸에는 결과 동사 ‘'+action+'’만 씁니다. 두 칸을 따로 확인합니다.')+' 마침표는 채점하지 않습니다.',
-      {art:i===0?'대상 __________':i===1?'결과 __________':'대상 __________ │ 결과 __________'})
-   }),'표를 가리고 두 번째 문장의 It을 대상 표현으로 바꿔 보세요. 실제 실험의 보편적 결론으로 확대하지 않습니다.')
- })
+ return [...facts01(),...facts05(),...facts09()]
 }
 function fluency(){
  const rows=[
@@ -396,33 +379,7 @@ function stories(){
  })
 }
 function bridge(){
- const rows=[
- '기온|cold 춥다|We wore coats|warm 따뜻하다|We opened a window|hot 덥다|We rested in the shade',
- '빛|dark 어둡다|We turned on a light|bright 밝다|We closed the curtains|sunny 화창하다|We played outside',
- '교통|foggy 안개가 낀|We drove slowly|icy 얼음이 언|We walked carefully|windy 바람이 부는|We canceled the boat trip',
- '가게|closed 닫힌|We went home|open 열린|We went inside|busy 붐비는|We joined the line',
- '날씨|rainy 비가 오는|We stayed indoors|snowy 눈이 오는|We built a snowman|dry 건조하다|We watered the flowers',
- '교실|quiet 조용하다|We read in peace|noisy 시끄럽다|We shut the door|crowded 붐비다|We moved outside',
- '물건|heavy 무겁다|We used a cart|light 가볍다|We carried it by hand|fragile 깨지기 쉽다|We wrapped it in paper',
- '음식|sweet 달다|We added no sugar|salty 짜다|We added water|spicy 맵다|We drank milk',
- '길|narrow 좁다|We walked in a line|steep 가파르다|We stopped to rest|muddy 진흙투성이다|We wore boots',
- '전시품|tiny 아주 작다|We used a lens|valuable 귀중하다|We locked it away|popular 인기가 많다|We put it near the entrance']
- return rows.map((row,n)=>{
-   const [name,...raw]=split(row)
-   const subject=['It','It','It','The shop','It','The classroom','The package','The soup','The path','The exhibit'][n]!
-   const cases=[0,2,4].map(k=>{
-     const [word,...gloss]=raw[k]!.split(' '),meaning=gloss.join(' '),action=raw[k+1]!
-     return {word,meaning,action,text:subject+' was '+word+', so '+action.charAt(0).toLowerCase()+action.slice(1)+'.'}
-   })
-   const intro=cases[0]!
-   return unit(16,name+'에서 찾는 원인','원인과 결과를 읽고 문맥상 낱말 뜻과 시제 변화를 확인합니다.',
-    '한 상황을 가정합니다. so 앞은 원인이고 뒤는 결과입니다. It was cold.를 현재로 바꾸면 It is cold.입니다.',
-    [t(intro.text,'원인 표현과 그 뒤에 한 행동을 구별해 말하세요.',intro.word+' → '+intro.action,'so는 앞 상황에 따른 결과를 연결합니다.'),
-     t('Yesterday we noticed that '+subject.charAt(0).toLowerCase()+subject.slice(1)+' ___ '+intro.word+'.','어제 관찰한 당시 상태를 과거형으로 보고하세요. is, was 중 하나를 고르고 문장 첫 시간 표현으로 이유를 설명하세요.','was','yesterday는 어제이고 주어는 단수이므로 과거형 was가 맞습니다.'),
-     ...cases.slice(1).map(c=>t(c.text,'so 뒤 행동의 이유를 우리말로 쓰고, was 바로 뒤 낱말의 뜻과 was의 현재형을 말하세요.',
-       '원인과 낱말 뜻: '+c.word+' ('+c.meaning+') / 현재형: is','원인 근거는 '+subject+' was '+c.word+'입니다. 적절한 우리말 표현을 허용합니다. 뜻, 근거, 시제는 각각 확인합니다.'))],
-    '세 기준 중 놓친 부분만 가려서 다시 풉니다. 다음 단원에서는 오늘의 원인과 다른 행동을 연결해 말해 봅니다.')
- })
+ return [...bridge01(),...bridge05(),...bridge09()]
 }
 function interviews(){
  const rows=[

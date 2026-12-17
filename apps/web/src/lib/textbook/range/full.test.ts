@@ -211,3 +211,29 @@ it('covers five short vowels in every cumulative reading and keeps A/B words uns
   units[8]!.a.text = 'Dan hid.'
   expect(inspectVolume(6, units, 'test').blockers).toContain('9단원 새 낱말 평가에 연습 낱말 재사용')
 })
+
+it('validates each reading, vocabulary and grammar task independently in the bridge course',()=>{
+ const u=fullUnits(16)
+ const audit=()=>inspectVolume(16,u,'테스트 원고')
+ expect(audit().extended?.passages).toBe(48)
+ expect(audit().blockers).toEqual([])
+ u[0]!.a.prompt='① 내용 ② 단어'
+ u[1]!.a.answer='① 내용 ③ ② 단어'
+ u[2]!.b.why='① 내용 ② 뜻 ③ '
+ u[3]!.a.text='Only two.'
+ u[4]!.b.text='word '.repeat(91)
+ const message=audit().blockers.join(' ')
+ for(const issue of ['발문 세 영역','정답 세 영역','해설 세 영역','70단어 미만','90단어 초과'])expect(message).toContain(issue)
+})
+
+it('keeps each nonfiction context and its two assessed skills independent',()=>{
+ const u=fullUnits(13)
+ const audit=()=>inspectVolume(13,u,'테스트 원고')
+ expect(audit().extended?.passages).toBe(48)
+ expect(audit().blockers).toEqual([])
+ u[1]!.a.text=u[2]!.b.text+' More.'
+ u[3]!.a.why='① 설명 ② '
+ u[4]!.b.prompt='① 정보 정리'
+ const message=audit().blockers.join(' ')
+ for(const issue of ['연속 12단어','해설 두 영역','발문 두 영역'])expect(message).toContain(issue)
+})
