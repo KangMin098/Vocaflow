@@ -42,6 +42,21 @@ describe('GuideBookReader', () => {
     expect(button('글자 크기 140').getAttribute('aria-pressed')).toBe('true')
     localStorage.removeItem('everyen-play-reader:v1:reader-one')
   })
+  it('migrates night mode, remembers font and paper, and rejects unknown saved values', async () => {
+    const key = 'everyen-play-reader:v1:paper-test'
+    const mount = (n: number) => act(async () => root.render(<GuideBookReader key={n} book={book(null)}
+      controls={{ childId: 'paper-test', setSpeed: vi.fn(), togglePause: vi.fn(), paused: false }} island={5} play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
+    localStorage.setItem(key, JSON.stringify({ night: true, font: 'constructor' }))
+    await mount(1)
+    expect(host.querySelector('[data-paper="night"][data-typeface="rounded"]')).toBeTruthy()
+    for (const label of ['읽기 설정', '민트색 바탕', '명조 글꼴', '설정 닫기']) await act(async () => button(label).click())
+    await mount(2)
+    expect(host.querySelector('[data-paper="mint"][data-typeface="serif"]')).toBeTruthy()
+    localStorage.setItem(key, JSON.stringify({ paper: 'toString', font: 'unknown' }))
+    await mount(3)
+    expect(host.querySelector('[data-paper="white"][data-typeface="rounded"]')).toBeTruthy()
+    localStorage.removeItem(key)
+  })
   it('without narration: listen and echo are unavailable and device speech is never used', async () => {
     const speak = vi.fn()
     ;(globalThis as { speechSynthesis?: unknown }).speechSynthesis = { speak, cancel: vi.fn() }

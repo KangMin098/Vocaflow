@@ -389,7 +389,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     </span>
   }
   return <section className="guide-reader" data-parts={parts.length > 1 ? parts.length : undefined} data-mode={mode} data-single-voice={book.twoVoice ? undefined : 'true'} data-narration-missing={book.narrationMissing || undefined} aria-label={`${book.title} 읽기`}
-    data-night={prefs.night || undefined} data-spaced={prefs.spaced || undefined} data-focus={single || undefined}
+    data-paper={prefs.paper} data-typeface={prefs.font} data-night={prefs.paper === 'night' || undefined} data-spaced={prefs.spaced || undefined} data-focus={single || undefined}
     onKeyDown={e => {
       if (range && e.key === 'Escape' && !e.isPropagationStopped()) { e.stopPropagation(); toggleRange() }
     }}>
@@ -409,7 +409,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
         </button>
       })}
     </div>
-    <ReaderSettings prefs={prefs} change={updateSettings} text={visibleText} audio={hasSound} />
+    <ReaderSettings prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} />
     </div>
     <figure className="guide-reader-page">
       {pageArt?.(page) ?? <img src={current.image} alt={current.imageAlt} className="guide-reader-picture" />}

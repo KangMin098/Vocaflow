@@ -1,20 +1,26 @@
 // apps/web/src/components/kids/guide/ReaderSettings.tsx
 'use client'
-import { useId, useRef, useState } from 'react'
-import { Focus, Moon, Settings2, Sun, WholeWord, X } from 'lucide-react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { Check, Focus, Moon, Settings2, WholeWord, X } from 'lucide-react'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
 
 const speeds = [GUIDE_FLOW.slowRate, 1, 1.2]
 const sizes = [1, 1.2, 1.4]
-interface Preferences { focus: boolean; night: boolean; spaced: boolean; size: number; speed: number }
-const defaults: Preferences = { focus: false, night: false, spaced: false, size: 1, speed: 1 }
+const papers = { white: '흰 바탕', cream: '크림색 바탕', mint: '민트색 바탕', night: '어두운 바탕' } as const
+const fonts = { rounded: '둥근 글꼴', serif: '명조 글꼴', mono: '고정폭 글꼴' } as const
+type Paper = keyof typeof papers
+type Font = keyof typeof fonts
+interface Preferences { focus: boolean; paper: Paper; font: Font; spaced: boolean; size: number; speed: number }
+const defaults: Preferences = { focus: false, paper: 'white', font: 'rounded', spaced: false, size: 1, speed: 1 }
 
 function read(key: string | null): Preferences {
   if (!key) return defaults
   try {
     const raw = JSON.parse(localStorage.getItem(key) ?? '{}')
     return {
-      focus: raw.focus === true, night: raw.night === true, spaced: raw.spaced === true,
+      focus: raw.focus === true, spaced: raw.spaced === true,
+      paper: typeof raw.paper === 'string' && Object.hasOwn(papers, raw.paper) ? raw.paper : raw.night === true ? 'night' : 'white',
+      font: typeof raw.font === 'string' && Object.hasOwn(fonts, raw.font) ? raw.font : 'rounded',
       size: sizes.includes(raw.size) ? raw.size : 1, speed: speeds.includes(raw.speed) ? raw.speed : 1,
     }
   } catch { return defaults }
@@ -33,29 +39,52 @@ export function useReaderSettings(childId?: string) {
   return { prefs, change, speed }
 }
 
-export function ReaderSettings({ prefs, change, audio, text }: {
-  prefs: Preferences; change: (patch: Partial<Preferences>) => void; audio: boolean; text: boolean
+export function ReaderSettings({ prefs, change, audio, text, sentence }: {
+  prefs: Preferences; change: (patch: Partial<Preferences>) => void; audio: boolean; text: boolean; sentence: string
 }) {
   const [open, setOpen] = useState(false)
   const panel = useId()
   const trigger = useRef<HTMLButtonElement>(null)
-  function close() { setOpen(false); trigger.current?.focus() }
-  return <div className="reader-settings" onKeyDown={e => { if (e.key === 'Escape' && open) { e.stopPropagation(); close() } }}>
-    <button type="button" ref={trigger} aria-label="읽기 설정" aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)}>
+  const dialog = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => { if (open) dialog.current?.showModal() }, [open])
+  function close() {
+    dialog.current?.close()
+    setOpen(false)
+    trigger.current?.focus()
+  }
+  return <div className="reader-settings">
+    <button type="button" ref={trigger} aria-label="읽기 설정" aria-expanded={open} aria-controls={panel} aria-haspopup="dialog"
+      onClick={() => {
+        if (open) { close(); return }
+        setOpen(true)
+      }}>
       {open ? <X aria-hidden size={32} /> : <Settings2 aria-hidden size={32} />}
     </button>
-    {open && <div className="reader-options" role="group" aria-label="읽기 환경" id={panel}>
+    {open && <dialog ref={dialog} className="reader-options" aria-label="읽기 환경" id={panel}
+      onCancel={event => { event.preventDefault(); event.stopPropagation(); close() }}
+      onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }}>
+      <header>
+        {text && <p className="reader-sample" lang="en" style={{ fontSize: 22 * prefs.size }}>{sentence}</p>}
+        <button type="button" aria-label="설정 닫기" onClick={close}><Check aria-hidden size={34} /></button>
+      </header>
+      {text && <div role="group" aria-label="글꼴">
+        {(Object.keys(fonts) as Font[]).map(font => <button key={font} type="button" data-typeface={font} aria-label={fonts[font]}
+          aria-pressed={prefs.font === font} onClick={() => change({ font })}><span aria-hidden>Ag</span></button>)}
+      </div>}
+      {text && <button type="button" aria-label="낱말 간격 넓히기" aria-pressed={prefs.spaced} onClick={() => change({ spaced: !prefs.spaced })}><WholeWord aria-hidden size={32} /></button>}
       {text && <div role="group" aria-label="글자 크기">
         {sizes.map(size => <button key={size} type="button" aria-label={`글자 크기 ${Math.round(size * 100)}%`} aria-pressed={prefs.size === size}
           onClick={() => change({ size })}><span aria-hidden style={{ fontSize: 22 * size }}>Aa</span></button>)}
       </div>}
-      {text && <button type="button" aria-label="낱말 간격 넓히기" aria-pressed={prefs.spaced} onClick={() => change({ spaced: !prefs.spaced })}><WholeWord aria-hidden size={32} /></button>}
       {text && <button type="button" aria-label="한 문장에 집중" aria-pressed={prefs.focus} onClick={() => change({ focus: !prefs.focus })}><Focus aria-hidden size={32} /></button>}
-      <button type="button" aria-label="어두운 바탕" aria-pressed={prefs.night} onClick={() => change({ night: !prefs.night })}>
-        {prefs.night ? <Sun aria-hidden size={30} /> : <Moon aria-hidden size={30} />}
-      </button>
+      <div className="reader-papers" role="group" aria-label="바탕색">
+        {(Object.keys(papers) as Paper[]).map(paper => <button key={paper} type="button" data-paper={paper} aria-label={papers[paper]}
+          aria-pressed={prefs.paper === paper} onClick={() => change({ paper })}>
+          {prefs.paper === paper ? <Check aria-hidden size={30} /> : paper === 'night' ? <Moon aria-hidden size={24} /> : <span aria-hidden>A</span>}
+        </button>)}
+      </div>
       {audio && <div role="group" aria-label="낭독 속도">{speeds.map(speed => <button key={speed} type="button" aria-pressed={prefs.speed === speed}
         aria-label={`낭독 속도 ${speed}배`} onClick={() => change({ speed })}>{speed}×</button>)}</div>}
-    </div>}
+    </dialog>}
   </div>
 }

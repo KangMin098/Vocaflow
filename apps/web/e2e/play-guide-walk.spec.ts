@@ -535,3 +535,39 @@ test('shelf bookmarks jump directly to saved scenes without finishing the book',
   expect(await page.evaluate(() => (window as unknown as { __walk: unknown }).__walk)).toMatchObject({ saves: [], checks: [], dictations: [] })
   expect(errors).toEqual([])
 })
+
+test('reading themes preview the selected sentence and persist after closing the book', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page, errors, 'shelf')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('읽기 설정').click()
+  const panel = page.getByRole('dialog', { name: '읽기 환경' })
+  await expect(panel.locator('.reader-sample')).toHaveText('Look at the tree.')
+  for (const [label, family] of [['둥근 글꼴', 'Trebuchet'], ['고정폭 글꼴', 'Consolas'], ['명조 글꼴', 'Georgia']]) {
+    await button(label).click()
+    await expect(panel.locator('.reader-sample')).toHaveCSS('font-family', new RegExp(family))
+    await expect(page.locator('.guide-reader-word').first()).toHaveCSS('font-family', new RegExp(family))
+  }
+  for (const label of ['크림색 바탕', '어두운 바탕', '흰 바탕', '민트색 바탕']) {
+    await button(label).click()
+    const sheet = await page.locator('.guide-reader-page').evaluate(el => getComputedStyle(el).backgroundColor)
+    await expect(panel.locator('.reader-sample')).toHaveCSS('background-color', sheet)
+    await expect(button(label)).toHaveAttribute('aria-pressed', 'true')
+  }
+  await button('글자 크기 140%').click()
+  for (const [width, height] of [[320, 568], [390, 844], [1180, 820]]) {
+    await page.setViewportSize({ width, height })
+    expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true)
+    expect(await smallTargets(page)).toEqual([])
+    expect(await visibleHangul(page)).toEqual([])
+    await page.screenshot({ path: path.join(shotDir, `settings-${width}.png`) })
+  }
+  await page.keyboard.press('Escape')
+  await expect(button('읽기 설정')).toBeFocused()
+  await button('책 닫기').click()
+  await button('Birds 다시 읽기').click()
+  await expect(page.locator('.guide-reader')).toHaveAttribute('data-paper', 'mint')
+  await expect(page.locator('.guide-reader')).toHaveAttribute('data-typeface', 'serif')
+  expect(errors).toEqual([])
+})
