@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/ReaderArt.tsx
 'use client'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Maximize, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { ImageOff, RotateCcw, Maximize, X, ZoomIn, ZoomOut } from 'lucide-react'
 
 const scales = [1, 1.5, 2, 3, 4]
 
@@ -9,11 +9,19 @@ export function ReaderArt({ src, alt, className, label = '그림 확대', disabl
   src: string; alt: string; className?: string; label?: string; disabled?: boolean; onOpen: () => void
 }) {
   const trigger = useRef<HTMLButtonElement>(null)
+  const [failed, setFailed] = useState<string | null>(null)
+  const missing = failed === src
   const [open, setOpen] = useState(false)
   return <div className="reader-art">
-    <img src={src} alt={alt} className={className} />
-    <button ref={trigger} type="button" className="reader-art-open" aria-label={label} aria-haspopup="dialog"
-      disabled={disabled} onClick={() => { onOpen(); setOpen(true) }}><ZoomIn size={28} aria-hidden /></button>
+    {!missing && <img src={src} alt={alt} className={className} onError={() => { setFailed(src); setOpen(false) }} />}
+    <button ref={trigger} type="button" className={missing ? 'reader-art-retry' : 'reader-art-open'} aria-label={missing ? '그림 다시 불러오기' : label} aria-haspopup={missing ? undefined : 'dialog'}
+      disabled={disabled} onClick={() => {
+        if (missing) { setFailed(null); return }
+        onOpen()
+        setOpen(true)
+      }}>
+      {missing ? <><ImageOff aria-hidden /><RotateCcw aria-hidden /></> : <ZoomIn size={28} aria-hidden />}
+    </button>
     {open && <ArtDialog src={src} alt={alt} close={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }) }} />}
   </div>
 }

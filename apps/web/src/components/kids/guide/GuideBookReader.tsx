@@ -117,6 +117,8 @@ function useClipSeconds(src: string | null): number | null {
   return seconds
 }
 
+type EchoScope = 'selection' | 'page' | 'book'
+
 export function GuideBookReader({ book, island, play, stop, reread = false, shelfMode, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt, pageActivity }: GuideBookReaderProps) {
   const audioMode = readerModes(book, island)
   const { place, remember } = useListeningPlace(book, controls?.childId)
@@ -143,7 +145,9 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     if (patch.speed && comparing !== 'mine' && (queue !== null || tapped !== null || wordAt !== null)) controls?.setSpeed(patch.speed)
   }
   const [view, setView] = useState<'both' | 'picture' | 'text'>('both')
-  const [echoPage, setEchoPage] = useState(false)
+  const [echoScope, setEchoScope] = useState<EchoScope | null>(null)
+  const lastUnmatched = useMemo(() => book.pages.reduce((last, scene, i) =>
+    pageSegments(scene).aligned && scene.voice?.every(line => line.clear?.url) ? last : i, -1), [book.pages])
   const [echo, setEcho] = useState<'idle' | 'listen' | 'speak' | 'done'>('idle')
   const [lit, setLit] = useState<number | null>(null)
   // 두 벌: 낱말을 짚어 한 문장 clear 를 다시 들을 때 그 문장에 불
@@ -170,7 +174,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const rate = prefs.speed
   const focusPractice = useRef(false)
   const [found, setFound] = useState<{ page: number; sentence: number } | null>(null)
-  const [practice, setPractice] = useState<{ page: number; sentence: number; until?: number } | null>(null)
+  const [practice, setPractice] = useState<{ page: number; sentence: number; until?: number; throughBook?: boolean } | null>(null)
   const [selected, select] = useState(0)
   const [range, setRange] = useState<{ from: number; to: number; pending: boolean } | null>(null)
   const rangeToggle = useRef<HTMLButtonElement>(null)
@@ -196,7 +200,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     setQueue(null)
     setComparing(null)
     setTapped(null)
-    setEchoPage(false)
+    setEchoScope(null)
     setEcho('idle')
     setFailed(false)
     setRetryClip(null)
@@ -205,9 +209,9 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   }
 
   // 실제 종료만 다음 클립을 연다. 취소 뒤 늦게 온 재생 결과는 무시한다.
-  function sequence(items: { url: string; index: number; source?: 'mine' | 'model' }[], kind: 'word' | 'voice', done?: () => void, all = false, echoing = false, wholeEcho = false) {
+  function sequence(items: { url: string; index: number; source?: 'mine' | 'model' }[], kind: 'word' | 'voice', done?: () => void, all = false, scope?: EchoScope) {
     interrupt()
-    if (echoing) { setEcho('listen'); setEchoPage(wholeEcho) }
+    if (scope) { setEcho('listen'); setEchoScope(scope) }
     const id = generation.current
     setContinuous(all)
     function advance(i: number) {
@@ -235,7 +239,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
           interrupt()
           setFailed(true)
           // 녹음 비교에는 내 목소리의 임시 주소가 들어 있다. 기존 비교 버튼으로만 다시 듣는다.
-          if (!item.source) setRetryClip({ index: item.index, run: () => sequence(items.slice(i), kind, done, all, echoing, wholeEcho) })
+          if (!item.source) setRetryClip({ index: item.index, run: () => sequence(items.slice(i), kind, done, all, scope) })
           return
         }
         advance(i + 1)
@@ -371,7 +375,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   }
   const target = aligned ? sentences[selected] ?? '' : current?.text ?? ''
   const model = aligned ? voice?.[selected]?.clear?.url : voice ? null : audio
-  function startEcho(index: number, until = index + 1, wholePage = false) {
+  function startEcho(index: number, until = index + 1, scope: EchoScope = 'selection') {
     const list = aligned ? clips(true, index, index + 1) : clips(true)
     if (!list.length) return
     if (aligned) select(index)
@@ -382,18 +386,25 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       setEcho('speak')
       timer.current = setTimeout(() => {
         if (generation.current !== id) return
-        if (index + 1 < until) startEcho(index + 1, until, wholePage)
-        else { setEchoPage(false); setEcho('done') }
+        if (index + 1 < until) startEcho(index + 1, until, scope)
+        else if (scope === 'book' && page + 1 < book.pages.length) {
+          go(page + 1)
+          setPractice({ page: page + 1, sentence: 0, throughBook: true })
+        }
+        else { setEchoScope(null); setEcho('done') }
       }, echoPauseMs(duration, words, GUIDE_FLOW.echoPauseRatio))
-    }, false, true, wholePage)
+    }, false, scope)
   }
 
   // 쪽을 옮긴 뒤 새 본문의 clear를 사용한다. 쉬어 가는 화면에서는 이어 읽기를 기다린다.
   useEffect(() => {
     if (!practice || resting !== null || page !== practice.page || mode !== 'echo') return
     setPractice(null)
-    focusPractice.current = true
-    startEcho(practice.sentence, practice.until)
+    if (practice.throughBook) startEcho(0, sentences.length, 'book')
+    else {
+      focusPractice.current = true
+      startEcho(practice.sentence, practice.until)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [practice, resting, page, mode])
   useEffect(() => {
@@ -704,9 +715,14 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
             aria-label={`선택한 ${segments.unit} 듣고 따라 말하기`} disabled={capturing || !!take || !clips(true, selectedBlock.from, selectedBlock.to).length}
             onClick={() => practicePassage(selectedBlock.from, selectedBlock.to)}><Pilcrow size={32} aria-hidden /></button>}
           {aligned && sentences.length > 1 && voice?.every(line => line.clear) &&
-            <button type="button" className="guide-reader-tool" aria-label="이 쪽 문장마다 듣고 따라 말하기" aria-pressed={echoPage}
-              disabled={capturing || !!take} onClick={() => echoPage ? interrupt() : startEcho(0, sentences.length, true)}>
+            <button type="button" className="guide-reader-tool" aria-label="이 쪽 문장마다 듣고 따라 말하기" aria-pressed={echoScope === 'page'}
+              disabled={capturing || !!take} onClick={() => echoScope === 'page' ? interrupt() : startEcho(0, sentences.length, 'page')}>
               <ListMusic size={36} aria-hidden />
+            </button>}
+          {canEcho && page > lastUnmatched && (page + 1 < book.pages.length || echoScope === 'book') &&
+            <button type="button" className="guide-reader-tool reader-book-echo" aria-label="선택한 문장부터 책 끝까지 듣고 따라 말하기" aria-pressed={echoScope === 'book'}
+              disabled={capturing || !!take} onClick={() => echoScope === 'book' ? interrupt() : startEcho(selected, sentences.length, 'book')}>
+              <BookOpen size={24} aria-hidden /><Speech size={24} aria-hidden />
             </button>}
           {!capturing && checkWord && <SpeakCheck key={`${page}-${selected}`} word={checkWord} replay={playClear} disabled={queue !== null || echo === 'speak'} />}
         </>}

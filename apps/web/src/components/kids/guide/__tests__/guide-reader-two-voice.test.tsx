@@ -464,6 +464,32 @@ describe('두 벌 낭독', () => {
       expect(btn('한 문장').dataset.echo).toBe('idle')
     }
   })
+  it('echoes from the selected sentence through the final page without completing the book', async () => {
+    const b = book(), play = vi.fn(), finish = vi.fn()
+    b.pages.push({ ...b.pages[0], text: 'Go!', voice: [{ text: 'Go!', story: null, clear: c('https://x/end') }] })
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={finish} />))
+    await act(async () => btn('따라 읽기').click())
+    await act(async () => btn('문장 2').click())
+    play.mockClear()
+    await act(async () => btn('선택한 문장부터').click())
+    for (const url of ['https://x/c2', 'https://x/end']) {
+      expect(play.mock.calls.at(-1)?.[0]).toBe(url)
+      await act(async () => play.mock.calls.at(-1)![1].onEnd(true))
+      expect(btn('한 문장').dataset.echo).toBe('speak')
+      await act(async () => { vi.advanceTimersByTime(10000) })
+    }
+    expect(play).toHaveBeenCalledTimes(2)
+    expect(btn('한 문장').dataset.echo).toBe('done')
+    expect(finish).not.toHaveBeenCalled()
+  })
+  it('keeps page practice when a later page has mismatched narration', async () => {
+    const b = book()
+    b.pages.push({ ...b.pages[0], text: 'Something different.' })
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
+    await act(async () => btn('따라 읽기').click())
+    expect(host.querySelector('.reader-book-echo')).toBeNull()
+    expect(btn('이 쪽 문장마다').disabled).toBe(false)
+  })
   it('waits for the selected clear sentence to end before inviting speech', async () => {
     const play = vi.fn()
     await act(async () => root.render(<GuideBookReader book={book()} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
