@@ -138,8 +138,24 @@ for (const scenario of ['today', 'today-alone', 'today-help'] as const) {
     if (early) {
       expect(await visibleHangul(page)).toEqual([])
       await expect(reader.getByRole('radio', { name: '혼자 읽기' })).toHaveCount(0)
+      const primary = reader.getByRole('group', { name: '쪽 이동과 재생' })
+      async function checkRow() {
+        for (const width of [320, 360, 390, 820, 1180]) {
+          await page.setViewportSize({ width, height: 844 })
+          const boxes = await primary.locator('button').evaluateAll(nodes => nodes.map(node => {
+            const { top, left, right, width, height } = node.getBoundingClientRect()
+            return { top, left, right, width, height }
+          }))
+          expect(boxes.length).toBeGreaterThanOrEqual(3)
+          expect(boxes.every((box, i) => box.top === boxes[0].top && box.width >= 64 && box.height >= 64
+            && box.left >= (i ? boxes[i - 1].right : 0) && box.right <= width)).toBe(true)
+        }
+        await page.setViewportSize({ width: 390, height: 844 })
+      }
+      await checkRow()
       await reader.getByRole('radio', { name: '따라 읽기' }).click()
       await expect(reader.getByRole('button', { name: '내 목소리 녹음' })).toBeVisible()
+      await checkRow()
     }
     if (scenario === 'today-help') await reader.getByRole('button', { name: 'Look 다시 듣기' }).click()
     await reader.getByRole('button', { name: '다음 쪽' }).click()
