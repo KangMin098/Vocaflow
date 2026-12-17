@@ -75,7 +75,7 @@ export function examPack(lessons:Lesson[],options:unknown) {
   const seconds=rows.reduce((n,r)=>n+r.seconds,0)
   ensure(seconds<=options.minutes*60,'short_duration')
   const header='<p>'+escape(options.school)+' · '+escape(options.scope)+'</p><p>'+rows.length+'문항 · '+total+'점 · '+options.minutes+
-    '분</p><small>자체 제작 비공개 연습용 · 판본 '+options.edition.slice(0,12)+'</small>'
+    '분</p><small>자체 제작 비공개 연습용 · 학습 문항 재사용 · 독립 평가 제외 · 판본 '+options.edition.slice(0,12)+'</small>'
   const paper=(form:'a'|'b')=>page('everyEN 영어 소시험 · '+form.toUpperCase()+'형',header,
     '<p>이름 ____________________　각 문항의 답을 하나만 고르세요.</p>'+rows.map(r=>{
       const item=r[form]

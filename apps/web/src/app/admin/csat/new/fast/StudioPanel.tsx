@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import type { Lesson } from '@/lib/textbook/studio-lessons'
 import type { profiles, routeMatrix } from '@/lib/textbook/studio-catalog'
+import { RangePanel } from '@/lib/textbook/range/RangePanel'
 import { StudioStudy } from '@/lib/textbook/StudioStudy'
 import { StudioLearning } from '@/lib/textbook/StudioLearning'
 
@@ -53,7 +54,9 @@ export function StudioPanel(){
  }
  const book=result?.books?.[index]
  return <section aria-label="교재 스튜디오" className="grid min-w-0 gap-3 rounded-xl border border-[var(--bd)] p-4 text-sm">
-   <h2 className="text-xl font-bold">교재 스튜디오 · 12가지 연습</h2>
+   <h2 className="text-xl font-bold">교재 스튜디오</h2>
+   <RangePanel />
+   <h3 className="font-bold">기존 12가지 연습</h3>
    <p>비공개 개발용입니다. 자체 제작 원고로 수업 예시를 만듭니다. 로컬 검수 명령을 실행하면 문항과 해설을 외부 Claude Code 검수에 전송합니다. 검수는 대본·문항·해설 기준이며 음성·그림의 실제 전달 품질과 학습 효과는 별도 확인이 필요합니다. 발행·공급·숙달 기록은 생성하지 않습니다.</p>
    <div className="flex flex-wrap gap-2">
     <button className={button} disabled={busy} onClick={()=>run('catalog')}>제작 경로와 개별 유형</button>
@@ -88,7 +91,7 @@ export function StudioPanel(){
         <button className={button} onClick={()=>download('lesson-'+book.kind+(teacher?'-teacher':'-student')+'.html',teacher?book.teacher:book.student)}>현재 HTML 받기</button></div>
       <iframe title="교재 연습" sandbox="allow-scripts" className="h-[560px] w-full border" srcDoc={teacher?book.teacher:book.student}/>
       <StudioLearning key={result.id} run={(history,demand)=>post('plan',{id:result.id,history,demand})}/>
-      {!!result.exam?.blueprint.length && <details><summary className={button}>교내 연습 A/B 시험지 · 자체 원문 한정</summary>
+      {!!result.exam?.blueprint.length && <details><summary className={button}>복습 A/B · 학습 문항 재사용, 성취 평가 제외</summary>
         <p>청사진의 범위와 시간을 확인하세요. 두 시험의 실제 난도 동등성과 변경한 조합은 별도 검증 대상입니다.</p>
         <textarea className="w-full border" aria-label="소시험 청사진" rows={9} value={exam} onChange={e=>{setExam(e.target.value);setPapers(undefined)}}/>
         <button className={button} onClick={async()=>{try{const data=await post('exam',{id,options:JSON.parse(exam)});if(data.digest===result.digest)setPapers(data)}catch{setMessage('시험 범위·판본·시간·문항 구성을 다시 확인하세요.')}}}>시험지 구성</button>
