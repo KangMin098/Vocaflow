@@ -4,10 +4,12 @@ import { resolve } from 'node:path'
 import { NextRequest, NextResponse } from 'next/server'
 
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
+import { Studio } from '@/lib/textbook/studio-service'
 import { LocalSampleProduction, SampleProductionError } from '@/lib/textbook/local-sample-production'
 
 export const dynamic = 'force-dynamic'
 const json = (value: unknown, status = 200) => NextResponse.json(value, { status, headers: { 'Cache-Control': 'no-store' } })
+const studio = new Studio(resolve(process.cwd(), '../../work/everyen-studio'))
 const production = new LocalSampleProduction(resolve(process.cwd(), '../../work/everyen-factory'), () => new Date().toISOString())
 export async function POST(request: NextRequest) {
   const admin = await requireAdminApi()
@@ -27,7 +29,17 @@ export async function POST(request: NextRequest) {
     if (bytes > 600000) { await reader.cancel(); return json({ error: 'body_too_large' }, 413) }
     parts.push(result.value)
   }
-  try { return json(await production.execute(admin.id, JSON.parse(Buffer.concat(parts).toString('utf8')))) }
+  try {
+    const input=JSON.parse(Buffer.concat(parts).toString('utf8'))
+    if(typeof input?.action==='string' && input.action.startsWith('studio.')){
+      try { return json(await studio.execute(admin.id,input)) }
+      catch(error){
+        const message=error instanceof Error ? error.message : ''
+        return json({error:/^(studio|source|study|invalid)_[a-z_]+$/.test(message)?message:'studio_rejected'},message==='studio_self'?403:422)
+      }
+    }
+    return json(await production.execute(admin.id,input))
+  }
   catch (error) {
     if (error instanceof SampleProductionError) return json({ error: error.code }, error.status)
     if (error instanceof SyntaxError) return json({ error: 'invalid_json' }, 400)

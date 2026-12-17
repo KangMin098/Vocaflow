@@ -10,6 +10,7 @@ import { canonicalJson } from '@/lib/csat/map/v62/canonical-json'
 import { parseLocalSample, renderLocalSample, samplePassage, sampleIntroduction, studentSamplePassage, type LocalSampleVolume } from './local-sample'
 import { contentDecision, inputHash, reviewInput, type Ballot } from './content-board'
 import { qualityBrief } from './quality-brief'
+import { objectiveError, placementValid, routeMatrix } from './studio-catalog'
 import { buildQuality } from './quality-package'
 
 export const sampleDigest = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
@@ -57,6 +58,8 @@ export class LocalSampleProduction {
     const volume = parseLocalSample(value)
     if (volume.series !== packet.order.series || volume.step !== packet.order.step || volume.activities.length !== packet.order.quantity || volume.goal !== packet.order.goal) throw new SampleProductionError('order_mismatch')
     for (const activity of volume.activities) if (!packet.sources.some((s) => s.content === samplePassage(volume, activity))) throw new SampleProductionError('source_not_in_packet')
+    const missing=objectiveError(volume)
+    if(missing) throw new SampleProductionError(missing,422)
     return volume
   }
   private async objections(artifact:Imported) {
@@ -83,7 +86,7 @@ export class LocalSampleProduction {
     if (!uuid(actorUid)) throw new SampleProductionError('real_authenticated_uid_required', 403)
     if (!object(input) || typeof input.action !== 'string') throw new SampleProductionError('request_shape', 400)
     if (input.action === 'packet') {
-      if (!exact(input, ['action', 'order', 'sources']) || !object(input.order) || !exact(input.order, ['series', 'step', 'quantity', 'goal']) ||
+      if (!exact(input, ['action', 'order', 'sources']) || !object(input.order) || !exact(input.order, ['series', 'step', 'quantity', 'goal',...('placement' in input.order?['placement']:[])]) ||
         !['reading', 'vocab', 'syntax'].includes(String(input.order.series)) || !Number.isInteger(input.order.step) || !Number.isInteger(input.order.quantity) ||
         Number(input.order.quantity) < 1 || Number(input.order.quantity) > 120 || typeof input.order.goal !== 'string' || !input.order.goal.trim() || input.order.goal.length > 2000 ||
         !Array.isArray(input.sources) || !input.sources.length || input.sources.length > 120 || input.sources.some((s) => !object(s) || !exact(s, ['id', 'title', 'content']) ||
@@ -94,6 +97,10 @@ export class LocalSampleProduction {
         throw new SampleProductionError('vocab_requires_choice_and_new_context',400)
       }
       if (!SERIES_CATALOG.some((s) => s.intent === 'active' && s.id === order.series && s.rungs.some((r) => r.step === order.step))) throw new SampleProductionError('inactive_order_rung', 400)
+      if (!routeMatrix().some(r=>r.series===order.series && r.step===order.step && r.local))
+        throw new SampleProductionError('no_local_renderer',422)
+      if (('placement' in input.order || (order.series==='vocab' && order.step>=4)) &&
+        !placementValid(input.order.placement,order.step)) throw new SampleProductionError('placement_required',422)
       const packet: Packet = { schema: 'vf.local-sample-packet/1', id: randomUUID(), revision: 1, producer_uid: actorUid, issued_at: this.now(), order: input.order as unknown as Packet['order'], sources: input.sources, scope: 'local_synthetic_original_only' }
       await this.save(`packet-${packet.id}.json`, packet)
       return { status: 'ok', scope, quality_brief: qualityBrief(order.series, order.goal), packet_id: packet.id, packet_digest: sampleDigest(packet), packet: { ...packet, producer_uid: undefined, producer_uid_sha256: sampleDigest(actorUid) } }

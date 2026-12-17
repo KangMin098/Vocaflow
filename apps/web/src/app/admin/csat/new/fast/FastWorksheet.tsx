@@ -9,6 +9,7 @@ import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import type { FastView } from '@/lib/csat/map/v62/factory-bridge/fast-worksheet'
 
 import { LocalSamplePreview } from './LocalSamplePreview'
+import { StudioPanel } from './StudioPanel'
 import { LocalProductionPanel } from './LocalProductionPanel'
 
 type Bundle = Record<string, unknown> & { edit: Edit | null; review: unknown }
@@ -128,6 +129,7 @@ export function FastWorksheet() {
       </header>
 
       <LocalSamplePreview />
+      <StudioPanel />
       <LocalProductionPanel />
 
       <section className={`${box} flex flex-wrap items-center gap-2`} aria-label="묶음">

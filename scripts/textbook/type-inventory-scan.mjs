@@ -37,6 +37,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { articleItemPages } from './type-inventory-pages.mjs'
 
 const { rungMix, ITEMS_PER_UNIT } = await import(
   '../../packages/library-pipeline/src/textbook/rung-mix.ts'
@@ -106,20 +107,14 @@ async function loadBands() {
   return band
 }
 
-/** 문항을 학년 × 유형으로 센다. `ref_id` 커서 — 인덱스를 그대로 탄다. */
+/** 문항별 고유 id로 페이지 경계에서 같은 원문의 나머지 문항도 보존한다. */
 async function tallyItems(band) {
   /** `V${band}|${type}` → { items, refs:Set } */
   const cell = new Map()
-  let cursor = null
   let pages = 0
   let items = 0
   let orphan = 0
-  for (;;) {
-    const qs =
-      `csat_dcp_items?kind=eq.article&select=ref_id,type&order=ref_id.asc,type.asc&limit=1000` +
-      (cursor ? `&ref_id=gt.${cursor}` : '')
-    const rows = await get(qs, '문항 조회')
-    if (!rows.length) break
+  for await (const rows of articleItemPages(get)) {
     for (const r of rows) {
       items += 1
       const v = band.get(r.ref_id)
@@ -130,14 +125,8 @@ async function tallyItems(band) {
       c.items += 1
       c.refs.add(r.ref_id)
     }
-    // ⚠️ 마지막 `ref_id` 를 그대로 커서로 쓴다 — 그 id 의 남은 행은 건너뛰지만 이미 셌다.
-    //   한 원글의 문항이 1,000행을 넘으면 진전이 없으므로 무한 루프를 막는다.
-    const last = rows[rows.length - 1].ref_id
-    if (last === cursor) break
-    cursor = last
     pages += 1
     if (pages % 50 === 0) process.stderr.write(`  문항 ${num(items)}\r`)
-    if (rows.length < 1000) break
   }
   process.stderr.write(`  문항 ${num(items)} (${pages}쪽)\n`)
   return { cell, items, orphan }
