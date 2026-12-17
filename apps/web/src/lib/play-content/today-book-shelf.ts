@@ -12,6 +12,7 @@ import type { ReaderClip, TodayBook } from './book-reads'
 
 export interface ShelfBundleRow {
   book_id: string
+  revision?: number
   status: string
   elements: Partial<PlayBookBundleElements> & { picture_led?: unknown }
 }
@@ -50,6 +51,7 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   if (level! <= 2 && v2?.sentences.length && pages.some(page => !page?.voice || page.voice.some(s => !s.clear))) return null
   return {
     id: row.book_id,
+    revision: row.revision ?? 1,
     title: book.title,
     level: level!,
     cover: pages[0]!.image,

@@ -51,6 +51,7 @@ export interface ReaderClip { url: string; sha256: string; seconds: number }
 export interface ReaderSentence { text: string; story: ReaderClip | null; clear: ReaderClip | null }
 
 export interface TodayBook {
+  revision?: number
   id: string
   title: string
   /** 섬(1~6) */
@@ -64,7 +65,7 @@ export interface TodayBook {
   pictureLed?: boolean
 }
 
-export type RereadBook = Pick<TodayBook, 'id' | 'title' | 'level' | 'cover' | 'pages'>
+export type RereadBook = Pick<TodayBook, 'id' | 'revision' | 'title' | 'level' | 'cover' | 'pages'>
 
 /** 최근 완독 순서로, 현재 읽을 수 있는 책의 재생 자료만 돌려준다. */
 export function rereadBooks(books: readonly TodayBook[], reads: readonly Pick<BookReadRecord, 'bookId'>[]): RereadBook[] {
@@ -73,7 +74,7 @@ export function rereadBooks(books: readonly TodayBook[], reads: readonly Pick<Bo
     const book = byId.get(id)
     if (!book) return []
     const { title, level, cover, pages } = book
-    return [{ id, title, level, cover, pages }]
+    return [{ id, title, level, cover, pages, ...(book.revision !== undefined ? { revision: book.revision } : {}) }]
   })
 }
 

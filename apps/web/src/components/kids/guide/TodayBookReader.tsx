@@ -24,7 +24,7 @@ export function TodayBookReader({ book, childId, reread, initial, onMode, onFini
   const reader = useMemo<GuideBook>(() => {
     const pages = book.pages.map(({ image, imageAlt, text, audio, voice }) => ({ image: flatArt(image), imageAlt, text, audio, voice }))
     return {
-      id: book.id, title: book.title, level: book.level, revision: 1, pages,
+      id: book.id, title: book.title, level: book.level, revision: book.revision ?? 1, pages,
       narrationMissing: pages.some(page => !page.audio && !page.voice?.length),
       twoVoice: pages.some(page => !!page.voice?.length),
       clearMissing: pages.some(page => page.voice?.some(s => !s.clear)),

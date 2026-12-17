@@ -207,3 +207,28 @@
 @media(max-width:389px){
   .reader-transport .reader-rate{display:none}
 }
+
+.guide-reader-sentence[data-marked] .guide-reader-word{text-decoration:underline;text-decoration-color:#b57400;text-decoration-thickness:.13em;text-underline-offset:.2em}
+.guide-reader[data-night] .guide-reader-sentence[data-marked] .guide-reader-word{text-decoration-color:#ffce43}
+.reader-highlights{justify-self:center}
+.reader-highlights button,.reader-highlights header,.reader-highlights li{display:flex;align-items:center;gap:8px}
+.reader-highlights button{min-width:64px;min-height:64px;justify-content:center;border:0;cursor:pointer;border-radius:18px;padding:8px 12px;background:#e8e5f6;color:#302d52;font:800 18px/1.2 system-ui}
+.reader-highlights button:focus-visible{outline:4px solid #1685bd;outline-offset:2px}
+.reader-highlights button:disabled{opacity:.55;cursor:default}
+.reader-highlights dialog{margin:auto;box-sizing:border-box;width:min(630px,94vw);max-width:94vw;max-height:90dvh;overflow:hidden;border:0;border-radius:24px;padding:0;background:var(--reader-sheet);color:var(--reader-ink)}
+.reader-highlights dialog[open]{display:flex;flex-direction:column}
+.reader-highlights dialog::backdrop{background:#171531ad}
+.reader-highlights header{background:#302d52;padding:12px}
+.reader-highlights header button:last-child{margin-left:auto}
+.reader-highlights ol{list-style:none;padding:12px;margin:0;overflow:auto;overscroll-behavior:contain}
+.reader-highlights li{padding:6px;border-radius:22px;scroll-margin:8px}
+.reader-highlights li+li{margin-top:8px}
+.reader-highlights .reader-mark{flex:1;min-width:64px;text-align:left;justify-content:start;overflow-wrap:anywhere;font:600 21px/1.45 var(--reader-font);background:#f0edf6}
+.reader-mark svg{flex:none}
+.reader-highlights button[aria-pressed=true]{background:#ffdf80;color:#302d52}
+.reader-highlights li[data-speaking]{background:#46d9dc}
+.reader-highlights .reader-mark-play{align-self:center;margin:0 12px 12px;background:#57dfd1;min-width:132px}
+.reader-highlights p{text-align:center}
+
+.reader-navigation{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.reader-mark small{display:grid;justify-items:center;gap:4px;font:700 14px system-ui}

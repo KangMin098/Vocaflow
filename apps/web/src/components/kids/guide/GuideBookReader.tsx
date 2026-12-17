@@ -19,6 +19,7 @@ import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
 import { AudioLines, Speech, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
 import { ReaderSettings, useReaderSettings } from './ReaderSettings'
+import { ReaderHighlights, useSentenceMarks } from './ReaderHighlights'
 import { ReaderPages } from './ReaderPages'
 
 export interface ReaderControls {
@@ -102,6 +103,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
   const modes = !todayMode ? MODES : MODES.filter(({ mode: next }) =>
     next === 'listen' || next === 'echo' || next === mode || (mode === 'alone' && next === 'together'))
   const [page, setPage] = useState(Math.min(Math.max(0, startPage), book.pages.length - 1))
+  const marks = useSentenceMarks(book, controls?.childId)
   const [through, setThrough] = useState(page)
   // 나눠 읽기(STEM L6): 섬의 한 번 길이를 넘는 책은 부분마다 쉬어 가는 자리
   const parts = useMemo(() => readingParts(book.pages.map(p => wordsOf(p.text).length), island), [book.pages, island])
@@ -401,7 +403,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
   const canPlayParagraph = aligned && hasSound && (mode === 'listen' || mode === 'together')
   const selectedBlock = paragraphs.find(({ from, to }) => selected >= from && selected < to)
   function renderSentence(sentence: string, s: number) {
-    return <span key={s} className="guide-reader-sentence" data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
+    return <span key={s} className="guide-reader-sentence" data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
       {sentenceWords(sentence).map((word, w) => <Fragment key={w}>
         {w > 0 && ' '}
         <button type="button" data-word-lit={wordAt === starts[s] + w || undefined} className="guide-reader-word" onClick={() => tapText(word, s)} disabled={!hasSound && mode !== 'alone'} aria-label={hasSound ? `${word} 다시 듣기` : word}>{word}</button>
@@ -521,8 +523,12 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       : echo === 'speak' ? '이제 따라 말해 봐요'
       : recorder.status === 'unavailable' ? '녹음 없이 따라 말해도 돼요.'
       : book.narrationMissing ? '이 책은 아직 소리가 없어요. 글을 보며 읽어요.' : ''}</p>
+    <div className="reader-navigation">
+    {visibleText && !picking && <ReaderHighlights book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
+      marks={marks} disabled={capturing} stop={interrupt} play={play} rate={rate} onHelp={mode === 'alone' ? onHelp : undefined} />}
     <ReaderPages key={JSON.stringify([controls?.childId, book.id, book.revision])} book={book} page={page}
       through={reread ? book.pages.length - 1 : through} childId={controls?.childId} disabled={capturing} stop={interrupt} go={go} />
+    </div>
     </div>
   </section>
 }

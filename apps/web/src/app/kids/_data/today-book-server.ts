@@ -37,7 +37,7 @@ export async function learnedWordsOf(completedCourseIds: readonly string[]): Pro
 export async function loadTodayBookShelf(): Promise<ReturnType<typeof todayBookShelf>> {
   try {
     const db = createAdminClient() as unknown as SupabaseClient
-    const bundles = await db.from('play_book_bundles').select('book_id,status,elements').eq('status', 'approved').order('book_id').order('revision', { ascending: false }).limit(2000)
+    const bundles = await db.from('play_book_bundles').select('book_id,status,revision,elements').eq('status', 'approved').order('book_id').order('revision', { ascending: false }).limit(2000)
     if (bundles.error || !Array.isArray(bundles.data) || !bundles.data.length) return []
     const rows = readableBundleRows(bundles.data as ShelfBundleRow[], releaseEnvFromProcess())
     if (!rows.length) return []
