@@ -23,7 +23,7 @@ import { ReaderSettings, useReaderSettings } from './ReaderSettings'
 import { ReaderHighlights, useSentenceMarks } from './ReaderHighlights'
 import { History } from 'lucide-react'
 import { narrationSteps, pageSegments } from './reader-seek'
-import { Scissors, Link2 } from 'lucide-react'
+import { Scissors, Link2, Volume2, VolumeX } from 'lucide-react'
 import { useReadingGroups } from './useReadingGroups'
 import { useListeningPlace } from './useListeningPlace'
 import { ReaderPages } from './ReaderPages'
@@ -136,6 +136,11 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
   const audio = current?.audio ?? null
   /** 이 쪽에 소리가 있나(옛 쪽 소리 한 벌 또는 두 벌 문장) */
   const hasSound = !!audio || !!voice?.some(v => v.story || v.clear)
+  const wholePageAudio = voice ? voice.every(v => v.story || v.clear) : !!audio
+  const lastIncomplete = useMemo(() => book.pages.reduce((last, p, index) =>
+    (p.voice?.length ? p.voice.every(v => v.story || v.clear) : !!p.audio) ? last : index, -1), [book.pages])
+  const canContinue = page > lastIncomplete
+  const partialClear = voice?.some(v => !v.clear) ?? false
   const clearSeconds = voice ? voice.reduce((n, v) => n + (v.clear?.seconds ?? 0), 0) + 0.35 * Math.max(0, voice.length - 1) : null
   const { cuts, update } = useReadingGroups(book, controls?.childId)
   const segments = useMemo(() => pageSegments(current, cuts[page]), [current, cuts, page])
@@ -257,12 +262,14 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
   const passage = range ? clips(true, range.from, range.to + 1) : []
   function repeatPassage(times: number) {
     if (!range || !passage.length) return
+    if (mode === 'alone') onHelp?.(page, sentenceWords(sentences[range.from])[0])
     setRange({ ...range, pending: false })
     sequence(Array.from({ length: times }, () => passage).flat(), 'voice')
   }
   function playParagraph(from: number, to: number) {
-    const list = clips(false, from, to)
+    const list = clips(mode === 'alone', from, to)
     if (!aligned || !list.length) return
+    if (mode === 'alone') onHelp?.(page, sentenceWords(sentences[from])[0])
     select(from)
     sequence(list, 'voice')
   }
@@ -287,7 +294,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     if (waitForChoice.current) return
     const start = resumeAt.current
     resumeAt.current = 0
-    if (mode === 'listen' || (mode === 'together' && (!todayMode || continuous))) playPage(continuous, start)
+    if (mode === 'listen' || (mode === 'together' && (wholePageAudio || continuous) && (!todayMode || continuous))) playPage(continuous, start)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page, mode])
   // 문장 불빛: 쪽 소리가 도는 동안. 시각이 없으면 쪽 전체(-1).
@@ -431,6 +438,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     </section>
   }
   const steps = continuous ? narrationSteps(book.pages, page, Math.max(0, queue ?? 0), byParagraph, segments, cuts[page - 1]) : null
+  const previous = steps?.previous && steps.previous.page > lastIncomplete ? steps.previous : null
   function seek(target: { page: number; sentence: number } | null) {
     if (!target) return
     if (target.page === page) playPage(true, target.sentence)
@@ -447,13 +455,15 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     setMode('echo')
     setPractice({ page, sentence: from, until })
   }
-  const canPlayParagraph = aligned && hasSound && (mode === 'listen' || mode === 'together')
+  const canPlayParagraph = aligned && hasSound && (mode === 'listen' || mode === 'together' || mode === 'alone')
   const selectedBlock = paragraphs.find(({ from, to }) => selected >= from && selected < to)
   function renderSentence(sentence: string, s: number) {
+    const playable = voice ? (aligned ? !!voice[s].clear : !partialClear) : !!audio
     return <span key={s} className="guide-reader-sentence" data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
+      {partialClear && aligned && (playable ? <Volume2 className="reader-voice-hint" size={22} aria-hidden /> : <VolumeX className="reader-voice-hint" size={22} aria-hidden />)}
       {sentenceWords(sentence).map((word, w) => <Fragment key={w}>
         {w > 0 && ' '}
-        <button type="button" data-word-lit={wordAt === starts[s] + w || undefined} className="guide-reader-word" onClick={() => tapText(word, s)} disabled={!hasSound && mode !== 'alone'} aria-label={hasSound ? `${word} 다시 듣기` : word}>{word}</button>
+        <button type="button" data-word-lit={wordAt === starts[s] + w || undefined} className="guide-reader-word" onClick={() => tapText(word, s)} disabled={!playable} aria-label={playable ? `${word} 다시 듣기` : word}>{word}</button>
       </Fragment>)}{' '}
     </span>
   }
@@ -481,7 +491,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
         {rate}×
       </button>}
     </div> :
-    reread && place && !continuous && !range && (mode === 'listen' || mode === 'together') && audioMode(mode) ? <div className="reader-transport">
+    reread && place && place.page > lastIncomplete && !continuous && !range && (mode === 'listen' || mode === 'together') && audioMode(mode) ? <div className="reader-transport">
       <button type="button" className="reader-resume" aria-label={`듣던 곳부터 끝까지 듣기, ${place.page + 1}쪽 ${place.sentence + 1}번째 문장`}
         onClick={() => seek(place)}>
         <History aria-hidden /><Play aria-hidden size={20} />{place.page + 1} · {place.sentence + 1}
@@ -531,7 +541,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
         </div> : single ? renderSentence(sentences[focusAt], focusAt) : paragraphs.length ? paragraphs.map(({ from, to }, i) =>
           <p key={from} className="reader-paragraph" data-active={active >= from && active < to && (wordSentence >= 0 || echo === 'speak' || (lit !== null && lit >= 0)) || undefined}>
             {canPlayParagraph && <button type="button" className="reader-paragraph-play" aria-label={`${i + 1}번째 ${segments.unit} 듣기`}
-              disabled={!clips(false, from, to).length} onClick={() => playParagraph(from, to)}>
+              disabled={!clips(mode === 'alone', from, to).length} onClick={() => playParagraph(from, to)}>
               <Play size={22} aria-hidden fill="currentColor" />{i + 1}
             </button>}
             {mode === 'echo' && canEcho && <button type="button" className="reader-paragraph-play"
@@ -547,9 +557,9 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
       onKeyDown={event => {
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
         event.preventDefault()
-        seek(event.key === 'ArrowLeft' ? steps.previous : steps.next)
+        seek(event.key === 'ArrowLeft' ? previous : steps.next)
       }}>
-      <button type="button" aria-disabled={!steps.previous} aria-label={`이전 ${steps.unit}부터 계속 듣기`} onClick={() => seek(steps.previous)}><SkipBack aria-hidden /></button>
+      <button type="button" aria-disabled={!previous} aria-label={`이전 ${steps.unit}부터 계속 듣기`} onClick={() => seek(previous)}><SkipBack aria-hidden /></button>
       {aligned && paragraphs.length > 0 ? <button type="button" aria-label={`${segments.unit} 단위로 이동`} aria-pressed={steps.grouped} onClick={() => setByParagraph(v => !v)}>
         {steps.grouped ? <Pilcrow aria-hidden /> : <AudioLines aria-hidden />}{steps.position + 1} / {steps.count}
       </button> : <output aria-label={`현재 ${steps.unit}`}>{steps.position + 1} / {steps.count}</output>}
@@ -574,7 +584,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
     <div className="guide-reader-tools">
       <div className="reader-primary" role="group" aria-label="쪽 이동과 재생">
         <button type="button" className="guide-reader-tool reader-turn" onClick={() => go(page - 1)} disabled={page === 0} aria-label="앞 쪽"><ChevronLeft size={40} aria-hidden /></button>
-        {!range && hasSound && mode !== 'alone' && mode !== 'echo' && <button type="button" className="guide-reader-tool reader-turn reader-replay" onClick={() => playPage()} aria-label="이 쪽 다시 듣기">
+        {!range && hasSound && mode !== 'alone' && mode !== 'echo' && <button type="button" className="guide-reader-tool reader-turn reader-replay" disabled={!wholePageAudio} onClick={() => playPage()} aria-label="이 쪽 다시 듣기">
           {playingAudio ? <RotateCcw size={32} aria-hidden /> : <Play size={32} fill="currentColor" aria-hidden />}
         </button>}
         {mode === 'echo' && hasSound && <>
@@ -592,7 +602,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
         <button type="button" className="guide-reader-tool guide-reader-next reader-turn" onClick={() => go(page + 1)} aria-label={page === book.pages.length - 1 ? (todayMode ? '질문으로' : '다 읽었어요') : '다음 쪽'}><ChevronRight size={40} aria-hidden /></button>
       </div>
       <div className="reader-secondary" role="group" aria-label="읽기 연습 도구">
-        {visibleText && aligned && voice?.some(v => v.clear) && (mode === 'listen' || mode === 'together') &&
+        {visibleText && aligned && voice?.some(v => v.clear) && mode !== 'echo' &&
           <button type="button" ref={rangeToggle} className="guide-reader-tool" aria-label="구간 되풀이" aria-pressed={picking} onClick={toggleRange}>
             {picking ? <X size={32} aria-hidden /> : <Repeat size={32} aria-hidden />}
           </button>}
@@ -602,15 +612,13 @@ export function GuideBookReader({ book, island, play, stop, reread = false, star
             disabled={!passage.length} aria-label={`선택 구간 ${times}회 듣기`} onClick={() => repeatPassage(times)}>
             {times === 1 ? <Play size={26} aria-hidden /> : <Repeat size={23} aria-hidden />}{times}
           </button>)}
-          {canEcho && <button type="button" className="guide-reader-tool reader-passage-echo" aria-label="선택 구간 듣고 따라 말하기"
+          {canEcho && mode !== 'alone' && <button type="button" className="guide-reader-tool reader-passage-echo" aria-label="선택 구간 듣고 따라 말하기"
             disabled={!passage.length || capturing || !!take} onClick={() => practicePassage(range.from, range.to + 1)}>
             <Speech size={30} aria-hidden />
           </button>}
         </div>}
-        {(mode === 'listen' || mode === 'together') && hasSound && <>
-          {single && canPlayParagraph && selectedBlock && <button type="button" className="guide-reader-tool" aria-label={`선택한 ${segments.unit} 듣기`} disabled={!clips(false, selectedBlock.from, selectedBlock.to).length} onClick={() => playParagraph(selectedBlock.from, selectedBlock.to)}><Pilcrow size={34} aria-hidden /></button>}
-          {!range && page + 1 < book.pages.length && <button type="button" className="guide-reader-tool" aria-label="여기서 끝까지 듣기" aria-pressed={continuous} onClick={() => continuous ? interrupt() : playPage(true)}><ListMusic size={36} aria-hidden /></button>}
-        </>}
+        {single && canPlayParagraph && selectedBlock && <button type="button" className="guide-reader-tool" aria-label={`선택한 ${segments.unit} 듣기`} disabled={!clips(mode === 'alone', selectedBlock.from, selectedBlock.to).length} onClick={() => playParagraph(selectedBlock.from, selectedBlock.to)}><Pilcrow size={34} aria-hidden /></button>}
+        {(mode === 'listen' || mode === 'together') && canContinue && !range && page + 1 < book.pages.length && <button type="button" className="guide-reader-tool" aria-label="여기서 끝까지 듣기" aria-pressed={continuous} onClick={() => continuous ? interrupt() : playPage(true)}><ListMusic size={36} aria-hidden /></button>}
         {!range && canWalkWords && !capturing && mode !== 'walk' && <button type="button" className="guide-reader-tool" aria-pressed={wordAt !== null} onClick={() => { if (wordAt !== null) interrupt(); else sequence(wordClips.flatMap((url, index) => url ? [{ url, index }] : []), 'word') }} aria-label="낱말마다 짚어 읽기"><Pointer size={36} aria-hidden /></button>}
         {hasSound && <button type="button" className="guide-reader-tool" aria-pressed={rate === GUIDE_FLOW.slowRate} onClick={() => updateSettings({ speed: rate === GUIDE_FLOW.slowRate ? 1 : GUIDE_FLOW.slowRate })} aria-label="느리게"><Snail size={36} aria-hidden /></button>}
         {!range && mode === 'listen' && sentences.length > 0 && <button type="button" className="guide-reader-tool" aria-pressed={hideText} onClick={() => setView(hideText ? 'both' : 'picture')} aria-label="글 가리기">{hideText ? <BookOpen size={36} aria-hidden /> : <EyeOff size={36} aria-hidden />}</button>}

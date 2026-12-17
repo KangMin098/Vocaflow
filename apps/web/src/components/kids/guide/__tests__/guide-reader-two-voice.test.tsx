@@ -30,6 +30,48 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('only continues within a complete suffix, including resume and backwards navigation', async () => {
+    const b = book({ narrationMissing: true, clearMissing: true })
+    const complete = b.pages[0]
+    b.pages = [{ ...complete, voice: [complete.voice![0], { ...complete.voice![1], clear: null }] }, complete, complete]
+    const key = JSON.stringify(['everyen-play-listen:v1', 'suffix', b.id, b.revision])
+    localStorage.setItem(key, JSON.stringify({ page: 0, sentence: 0 }))
+    const controls = { childId: 'suffix', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }
+    await act(async () => root.render(<GuideBookReader reread controls={controls} book={b} island={4} play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
+    expect(btn('듣던 곳')).toBeNull()
+    expect(btn('여기서 끝까지')).toBeNull()
+    await act(async () => btn('다음 쪽').click())
+    await act(async () => btn('여기서 끝까지').click())
+    expect(btn('이전 문장부터').getAttribute('aria-disabled')).toBe('true')
+    await act(async () => btn('다음 문장부터').click())
+    expect(btn('이전 문장부터').getAttribute('aria-disabled')).toBe('false')
+    localStorage.removeItem(key)
+  })
+  it('offers only recorded lines on a partial page without a failed autoplay or a false help event', async () => {
+    const b = book({ narrationMissing: true, clearMissing: true })
+    b.pages[0].voice![1] = { text: 'I fly in my sleep.', story: null, clear: null }
+    b.pages.push({ ...b.pages[0] })
+    const play = vi.fn(), onHelp = vi.fn(), finish = vi.fn()
+    await act(async () => root.render(<GuideBookReader book={b} island={4} play={play} stop={vi.fn()} onHelp={onHelp} onFinish={finish} />))
+    expect(play).not.toHaveBeenCalled()
+    expect(host.querySelector('[role=status]')?.textContent).not.toContain('재생하지 못했어요')
+    expect(btn('이 쪽 다시 듣기').disabled).toBe(true)
+    expect(btn('여기서 끝까지')).toBeNull()
+    await act(async () => btn('혼자 읽기').click())
+    expect(btn('fly 다시 듣기')).toBeNull()
+    expect(btn('fly').disabled).toBe(true)
+    await act(async () => btn('fly').click())
+    expect(onHelp).not.toHaveBeenCalled()
+    await act(async () => btn('구간 되풀이').click())
+    expect(btn('선택 구간 듣고')).toBeNull()
+    await act(async () => btn('선택 구간 2회').click())
+    await act(async () => play.mock.calls[0][1].onEnd(true))
+    await act(async () => play.mock.calls[1][1].onEnd(true))
+    expect(play.mock.calls.map(call => call[0])).toEqual(['https://x/c1', 'https://x/c1'])
+    expect(onHelp).toHaveBeenCalledTimes(1)
+    expect(onHelp).toHaveBeenCalledWith(0, 'How')
+    expect(finish).not.toHaveBeenCalled()
+  })
   it('keeps learner groups per child and revision, plays just the group and joins it back', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages[0].text += ' Good night.'

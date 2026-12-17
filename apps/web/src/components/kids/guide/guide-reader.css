@@ -27,6 +27,8 @@
 .guide-reader-text[data-lit],.guide-reader-sentence[data-lit]{background:var(--reader-playing);box-shadow:inset 4px 0 var(--reader-edge)}
 .guide-reader-word{all:unset;cursor:pointer;display:inline-block;min-height:64px;min-width:64px;text-align:center;line-height:64px;padding:0 3px;box-sizing:border-box;border-radius:8px}
 .guide-reader-word:hover{background:var(--reader-hover)}
+.guide-reader .guide-reader-word:disabled{cursor:text;color:inherit;opacity:1;-webkit-text-fill-color:currentColor;background:transparent}
+.reader-voice-hint{display:inline-block;vertical-align:middle;margin-inline:6px;color:var(--reader-echo)}
 .guide-reader-word:focus-visible{outline:3px solid var(--reader-echo);outline-offset:-3px}
 .guide-reader-tools{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
 .guide-reader-tool{min-width:72px;min-height:72px;display:grid;place-items:center;border-radius:50%;border:none;background:#fff;box-shadow:0 4px 0 #e2d6bd;color:#3b2f1e;cursor:pointer}
