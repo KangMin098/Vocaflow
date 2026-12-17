@@ -113,6 +113,10 @@ describe('private full-volume contracts · simulated only', () => {
     const preview = await run('preview', id)
     if (!('files' in preview) || !preview.files) throw Error('missing export')
     const { student, teacher, a, b } = preview.files
+    expect(preview.fileHashes).toEqual({student:sha(student),teacher:sha(teacher),a:sha(a!),b:sha(b!)})
+    expect(preview.edition).toEqual(sha(JSON.stringify(['full/print-2',preview.digest,preview.media.hash,preview.fileHashes])))
+    expect(teacher).toContain('1단원 · 확인 A')
+    expect(teacher).toContain('counter(page)')
     expect(student).not.toContain('PRIVATE_')
     expect(student).not.toContain('<script>unsafeExample()')
     expect(teacher).toContain('PRIVATE_TEACHER_MARKER')

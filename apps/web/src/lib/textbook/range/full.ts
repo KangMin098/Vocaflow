@@ -5,6 +5,7 @@ import { fingerprint, uuid } from '../studio-receipt'
 import { catalog } from './catalog'
 import { fullEarly } from './full-early'
 import { fullMiddle } from './full-middle'
+import { mockAudit } from './mock-audit'
 import { fullUpper } from './full-upper'
 import { volumeGate } from './volume'
 import { fullPages, mediaInventory } from './full-print'
@@ -62,9 +63,11 @@ export function inspectVolume(id:number,units:Unit[],source:string){
   }
   return {...u,editorialEvidence:{family:origin,sourceRef:source,headwords:u.headwords}}
  })
+ const comparison=id===37?mockAudit(units):undefined
+ if(comparison)blockers.push(...comparison.blockers)
  const gate=volumeGate(id,enriched)
  if(units.length<gate.minimum)blockers.push('최소 단원 수 미달')
- return {id,name:profile.name,minimum:gate.minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
+ return {id,name:profile.name,comparison,minimum:gate.minimum,count:units.length,activities:units.reduce((n,u)=>n+all(u).length,0),
   headwords:targets.size,sourceFamilies:family.size,source,blockers:[...new Set(blockers)],requirements:gate.requirements,
   gaps:gate.gaps.filter(g=>!(id===37&&g==='듣기 대본 누락'&&!blockers.length)),scope}
 }
@@ -147,8 +150,10 @@ export async function full(root:string,uid:string,input:Record<string,unknown>){
  const acceptance=JSON.parse(await readFile(file,'utf8'))
  required(acceptance.actor!==req.producer&&/^[a-f0-9]{64}$/.test(acceptance.actor)&&acceptance.digest===digest&&result.proof===acceptance.proof)
  const media=mediaInventory(units,root)
- const edition=hash([digest,media.hash])
+ required(action==='studio.full.study'||action==='studio.full.preview','studio_action')
+ const files=fullPages(units,profile.id,digest,root)
+ const fileHashes=Object.fromEntries(Object.entries(files).map(([key,html])=>[key,fingerprint(html)]))
+ const edition=hash(['full/print-2',digest,media.hash,fileHashes])
  if(action==='studio.full.study')return {digest:edition,status:result.status,proof:result.proof,scope}
- required(action==='studio.full.preview','studio_action')
- return {id,digest,edition,report,scope,...result,profile,media,units,files:fullPages(units,profile.id,edition,root)}
+ return {id,digest,edition,report,scope,...result,profile,media,units,fileHashes,files}
 }

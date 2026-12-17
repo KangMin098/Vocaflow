@@ -1,0 +1,50 @@
+import type { Task, Unit } from './types'
+
+// Internal editorial screen calibrated to the four local exam profiles.
+// A match is a reason to inspect an edition, never evidence of learning gains.
+const tokens=(s:string)=>s.normalize('NFKC').toLowerCase().match(/[a-z]+(?:[-’'][a-z]+)*/g)??[]
+const marks=['①','②','③','④','⑤']
+const points=(t:Task)=>Number(t.prompt.match(/\[([23])점\]/)?.[1]??0)
+const passage=(t:Task)=>tokens(t.text.replace(/^독해\s*\d+번\s*·[^\n]*\n/u,''))
+const reference=[5225,4928,5090,5273] // 2026 main, June, Sept; 2027 June
+const minWords=Math.min(...reference),maxWords=Math.max(...reference)
+export function mockAudit(units:Unit[]){
+ const holds=new Set<string>()
+ const windows=new Map<string,number>()
+ const options:number[][]=[]
+ const rounds=units.map((u,i)=>{
+  const items=[...u.steps,u.a,u.b],hear=items.slice(0,17),read=items.slice(17)
+  const hold=(s:string)=>holds.add((i+1)+'회 '+s)
+  if(hear.some(t=>!t.audio)||read.some(t=>t.audio)||read.length!==28)hold('듣기 1~17번·독해 18~45번 순서 확인')
+  if(hear.some(t=>/[?？.!。]\s*에 해당하는/u.test(t.prompt)))hold('듣기 발문과 지시문 연결 오류')
+  const total=(a:Task[])=>a.reduce((n,t)=>n+points(t),0)
+  if(total(hear)!==37||total(read)!==63||items.some(t=>!points(t)))hold('문항별 2·3점과 듣기 37점·독해 63점 확인')
+  const keys=read.map(t=>Number(t.answer))
+  const buckets=marks.map((_,j)=>keys.filter(k=>k===j+1).length)
+  if(buckets.some(n=>n===0||n>11))hold('정답 번호 쏠림')
+  for(const [j,prior] of options.entries()){
+   const shifts=marks.map((_,d)=>keys.filter((k,n)=>(k-prior[n]!+5)%5===d).length)
+   if(Math.max(...shifts)>=20)hold((j+1)+'회와 정답 배열 반복·규칙 이동')
+  }
+  options.push(keys)
+  let words=0
+  const shared=new Set<number>()
+  for(const [j,t] of read.entries()){
+   const choices=t.prompt.split(/\n[ \t]*[①②③④⑤][ \t]+/u).slice(1).map(x=>x.trim().replace(/\s+/g,' '))
+   if(!/^[1-5]$/.test(t.answer)||choices.length!==5||choices.some(v=>!v)||new Set(choices).size!==5||
+    marks.some((m,k)=>t.prompt.split('\n').filter(line=>/^\s*[①②③④⑤]\s+/.test(line))[k]?.trim()[0]!==m))hold((j+18)+'번 5개 보기·정답 번호 확인')
+   const body=passage(t)
+   words+=body.length
+   for(let p=0;p+20<=body.length;p++){
+    const s=body.slice(p,p+20).join(' ')
+    const prior=windows.get(s)
+    if(prior===undefined)windows.set(s,i)
+    else if(prior!==i)shared.add(j+18)
+   }
+  }
+  if(shared.size)hold('다른 회차와 20단어 이상 연속 중복 '+[...shared].join(', ')+'번')
+  if(words<minWords||words>maxWords)hold('독해 분량 '+words+'단어 · 내부 대조 범위 '+minWords+'~'+maxWords)
+  return {words,hearingPoints:total(hear),readingPoints:total(read),buckets,shared:[...shared]}
+ })
+ return {rounds,blockers:[...holds],minWords,maxWords}
+}

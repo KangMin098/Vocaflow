@@ -68,10 +68,15 @@ export function FullPanel(){
   </details>
   <p role="status" className="whitespace-pre-wrap">{msg}</p>
   {report&&<><p>{report.name} · {report.count}단원 / 편집 목표 {report.minimum} · {report.activities}문항 · 원문 묶음 {report.sourceFamilies}개</p>
+   {report.comparison&&<details open><summary>모의고사 회차별 비교</summary>
+    <p>기출 4회 표본의 독해 분량은 {report.comparison.minWords}~{report.comparison.maxWords}단어입니다. 지문은 문항마다 집계하며 분량만으로 난도나 학습 효과를 판정하지 않습니다.</p>
+    {report.comparison.rounds.map((r,i)=><p key={i}>{i+1}회 · 독해 {r.words}단어 · 듣기 {r.hearingPoints}점 · 독해 {r.readingPoints}점 · 정답 ①~⑤ 분포 {r.buckets.join(' / ')} · 다른 회차와 20단어 이상 연속 중복 {r.shared.length}문항</p>)}
+   </details>}
    <details><summary>편집 기준과 출고 보류 사유</summary>{[...report.requirements,...report.gaps].map((s,i)=><p key={i}>{s}</p>)}</details></>}
   {book&&<>
    <div className="flex flex-wrap gap-2">{Object.keys(book.files).map(k=><button type="button" key={k} className={button} onClick={()=>setMode(k)} aria-pressed={mode===k}>{{student:'학습용',teacher:'지도안',a:'평가 A',b:'평가 B'}[k as 'student'|'teacher'|'a'|'b']}</button>)}
     <button type="button" className={button} onClick={()=>save(profile.id+'-'+mode+'.html',book.files[mode])}>현재 권 저장</button></div>
+   <p>출력 판본 {book.edition.slice(0,12)} · 인쇄하려면 저장한 HTML을 브라우저에서 열고 A4를 선택하세요. 페이지 번호가 겹치지 않도록 브라우저 머리글과 바닥글을 끄세요.</p>
    <p>음원 {book.media.local}개 · 대본 대체 {book.media.missing}개</p>
    <iframe title="정규권 미리보기" sandbox="" className="w-full h-[560px]" srcDoc={book.files[mode]}/>
    {profile.id!==37&&<><select aria-label="복습 단원" className={button+' max-w-full'} value={index} onChange={e=>setIndex(Number(e.target.value))}>{book.units.map((u,i)=><option key={i} value={i}>{i+1} {u.title}</option>)}</select>

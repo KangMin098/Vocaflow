@@ -332,7 +332,7 @@ Language talk|Recording your voice helps you notice pauses you miss while speaki
 Research visit|The laboratory tour begins at ten thirty. Safety training takes place half an hour before that.|안전 교육 시각|10시|10시 30분에서 30분을 뺀다.
 Club elections|Nominations close on Monday, but voting begins on Friday.|투표 시작일|금요일|월요일은 후보 추천 마감일이다.
 Bike rental|The first hour costs five dollars and each additional hour costs two.|세 시간 대여료|9달러|추가 시간은 두 시간이다.
-Cinema mistake|I booked the right movie at the wrong theater.|잘못 예약한 요소|영화관|영화 선택은 맞았다.
+Cinema mistake|I chose the right movie, but I booked tickets at the wrong cinema. I meant to go to River Cinema downtown, not Hill Cinema across town.|영화와 영화관 중 잘못 선택한 항목|영화관|영화는 맞지만 시내의 River Cinema 대신 다른 지역의 Hill Cinema에서 예매했다.
 Birthday plan|You invite the neighbors. I will bake the cake and decorate the table.|청자에게 맡긴 일|이웃 초대|I가 맡은 일과 구별한다.
 Lost luggage|Could you describe the suitcase so we can identify it?|요청한 정보|여행 가방의 특징|describe의 목적어가 가방이다.
 Study group|Bring headphones because we will compare two recordings.|필요한 물건과 이유|헤드폰, 녹음 두 개 비교|because 이하가 이유다.
@@ -370,22 +370,7 @@ function numbered(t:T,n:number,part='독해'):T{
 function exam(k:number){
  const hearing=sounds.slice(k*17,k*17+17).map(([topic,audio,p,a,w],i)=>numbered(
    {...q(topic!,p+'에 해당하는 내용을 한국어로 적으세요.',a!,w!),audio:audio!},i+1,'듣기'))
- const readings:T[]=[]
- for(let j=0;j<8;j++){
-   const [s,p,a,w]=notices[8*k+j]!
-   readings.push(q(s!,p!,a!,w!))
- }
- for(let j=0;j<6;j++){
-   const [s,a,b,w]=pairs[6*k+j]!
-   readings.push(q(s!,'빈칸에 알맞은 표현을 고르세요. '+(j%2?b+' / '+a:a+' / '+b),a!,w+'에 맞는 표현이다.'))
- }
- for(let j=0;j<6;j++)readings.push(dataTask(Math.floor((6*k+j)/4),(6*k+j)%4))
- for(let j=0;j<8;j++)readings.push(reasoning(2*k+Math.floor(j/4),j%4,j<6?j%4:3))
- const tasks=[...hearing,...readings.map((t,i)=>numbered(t,18+i))]
- if(tasks.length!==45)throw Error('missing_listening')
- return assemble(37,k,'영어 종합 자체 모의 '+(k+1)+'회','듣기와 독해를 연결하고 '+logic[k*2]+' 및 '+logic[k*2+1]+' 오류를 기록한다.',
- '공식 시험이 아닌 자체 모의 45문항. 0~20분은 듣기 1~17번을 순서대로 한 번씩 듣고 문항 사이에 15초씩 답을 쓴다. 남은 시간은 답 표시를 확인한다. 20~32분 안내문 18~25번, 32~40분 어휘 26~31번, 40~50분 도표 32~37번, 50~70분 추론 38~45번을 푼다. 44번과 45번은 별지 A와 B를 모두 사용한다. 각 1점이며 근거를 요구한 문항은 근거도 맞아야 한다.',
- tasks,'듣기 17점과 독해 28점을 분리한다. 재생 중단 문항은 미측정 처리하고 전체 음원의 실제 길이와 방송 간격을 확인하기 전 실전 회차 적용을 보류한다.')
+ return fullMock(hearing,k)
 }
 function mini(k:number){
  const [text,prompt,answer,why]=notices[k*4]!
@@ -399,7 +384,7 @@ function mini(k:number){
 export function fullUpper(id:number):Unit[]{
  if(!Number.isInteger(id)||!count[id])throw Error('upper_profile')
  return Array.from({length:count[id]!},(_,k)=>{
-  if(id===37)return fullMock(exam(k),k)
+  if(id===37)return exam(k)
   if(id===34)return mini(k)
   if(id===35)return peak(k)
   if(id===36)return tables(k)

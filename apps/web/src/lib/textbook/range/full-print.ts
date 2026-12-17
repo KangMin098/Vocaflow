@@ -12,11 +12,31 @@ export function mediaInventory(units:Unit[],root:string){
  const clips=lines.map(line=>{const file=clip(root,line);return existsSync(file)?hash(readFileSync(file)):null})
  return {hash:hash(JSON.stringify(clips)),scripts:lines.length,local:clips.filter(Boolean).length,missing:clips.filter(v=>!v).length}
 }
-const css=`@page{size:A4;margin:16mm}*{box-sizing:border-box}body{margin:0 auto;max-width:820px;padding:4%;font:17px/1.65 system-ui;color:#173044;word-break:keep-all;overflow-wrap:anywhere}h1{font-size:2.2em;line-height:1.25}h2,h3{line-height:1.35;break-after:avoid}header{border-top:9px solid #066d67;padding:22px 0}small,footer{color:#53626d}h2,summary,a{color:#076962}nav{display:grid;gap:10px}article{break-inside:avoid;border-top:1px solid #8eb1ae;padding:14px 0;margin:1em 0}aside{padding:14px 18px;border-left:4px solid #00857f;background:#eff7f6}p,aside,div{white-space:pre-wrap}.art{font-size:1.55em;line-height:1.4}.task{font-family:Georgia,system-ui,serif;font-size:1.1em}textarea{font:inherit;width:100%;min-height:96px;border:1px solid #abc5c2;border-radius:6px;padding:8px}audio{width:100%;display:block;margin:8px 0}section{margin-top:32px;break-before:page}footer{border-top:1px solid #88aba9;padding:8px}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #a3bdbb;padding:6px}tr{break-inside:avoid}@media print{body{font-size:11pt;padding:0}audio{display:none}a{text-decoration:none}textarea{min-height:21mm;resize:none}article{padding:7px 0;margin:8px 0}footer{font-size:9pt}h2{margin-top:0}} `
+const css=`@page{size:A4;margin:16mm 16mm 17mm;
+ @bottom-left{content:"everyEN  /  내부 검수본";font:9pt system-ui;color:#365262}
+ @bottom-right{content:counter(page) "  /  " counter(pages);font:9pt system-ui;color:#365262}
+}*{box-sizing:border-box}body{margin:0 auto;max-width:820px;padding:4%;font:17px/1.65 system-ui;color:#173044;word-break:keep-all;overflow-wrap:anywhere}h1{font-size:2.2em;line-height:1.25}h2,h3{line-height:1.35;break-after:avoid}header{border-top:9px solid #066d67;padding:22px 0}small,footer{color:#53626d}h2,summary,a{color:#076962}nav{display:grid;gap:10px}article{break-inside:avoid;border-top:1px solid #8eb1ae;padding:14px 0;margin:1em 0}aside{padding:14px 18px;border-left:4px solid #00857f;background:#eff7f6}p,aside,div{white-space:pre-wrap}.art{font-size:1.55em;line-height:1.4}.task{font-family:Georgia,system-ui,serif;font-size:1.1em}textarea{font:inherit;width:100%;min-height:96px;border:1px solid #abc5c2;border-radius:6px;padding:8px}audio{width:100%;display:block;margin:8px 0}section{margin-top:32px;break-before:page}footer{border-top:1px solid #88aba9;padding:8px}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #a3bdbb;padding:6px}tr{break-inside:avoid}@media print{body{font-size:11pt;padding:0}audio{display:none}a{text-decoration:none}textarea{min-height:21mm;resize:none}article{padding:7px 0;margin:8px 0}footer{font-size:9pt}h2{margin-top:0}
+
+ h1{font-size:23pt}header{padding:15px 0}nav{grid-template-columns:1fr 1fr;gap:6px 14px}
+ nav a{padding:5px 0;border-bottom:1px solid #cadcdb}
+ section{margin-top:0}aside{padding:8px 12px}
+ article{break-inside:avoid-page}article h3{font-size:11pt;margin:4px 0 6px;color:#075e5b}
+ article p{margin:6px 0}.art{font-size:24pt;line-height:1.35}
+ textarea::placeholder{color:transparent}textarea{display:block}
+ .mock article{font-size:10.5pt;line-height:1.38}
+ .mock .task{font-size:11pt;line-height:1.42}
+ .mock textarea{height:11mm;min-height:11mm}
+ .mock article b{font-weight:500}
+ .assessment section{break-inside:avoid-page}
+ .assessment section:nth-of-type(even){break-before:auto;border-top:2px solid #076962;padding-top:7mm;margin-top:8mm}
+ .assessment textarea{min-height:34mm}
+ .follow{break-inside:avoid-page}
+ footer{display:none}
+} `
 export function fullPages(units:Unit[],id:number,digest:string,root:string){
  const profile=catalog[id-1]!
  const title=esc(profile.name)
- const footer='<footer>everyEN　·　자체 개발 비공개 교재　/　'+digest.slice(0,12)+'　·　저장·발행 없음</footer>'
+ const footer='<footer>everyEN　·　자체 개발 비공개 교재　/　원고 '+digest.slice(0,12)+'　·　저장·발행 없음</footer>'
  function card(t:Task,n:string,teacher:boolean){
   let sound=''
   if(t.audio){
@@ -37,17 +57,17 @@ export function fullPages(units:Unit[],id:number,digest:string,root:string){
    const items=[...u.steps,u.a,u.b]
    const body=exam?card(u[mode],label+' '+role,false):(
     (id===37?items:u.steps).map((t,j)=>card(t,label+' · '+(j+1)+(id===37?(t.audio?' 듣기':' 독해'):''),teacher)).join('')+
-    (teacher?((id===37?'':card(u.a,'확인 A',true)+card(u.b,'확인 B',true))+'<h3>다음 지도</h3><p>'+esc(u.follow)+'</p>'):''))
+    (teacher?((id===37?'':card(u.a,label+' · 확인 A',true)+card(u.b,label+' · 확인 B',true))+'<div class="follow"><h3>'+label+' · 다음 지도</h3><p>'+esc(u.follow)+'</p></div>'):''))
    const reminders=exam||id===37?'':'<p>다시 확인　□ 도움 없이 설명　□ 근거 재확인　□ 더 연습</p>'
    return '<section id="u'+i+'"><h2>'+topic+'</h2>'+lesson+body+reminders+footer+'</section>'
   })
   const navigation=units.map((u,i)=>'<a href="#u'+i+'">'+(i+1)+'　'+(exam?'확인 과제':esc(u.title))+'</a>').join('')
-  const intro=exam?'다른 형식의 정답이나 교재를 보지 않고 답하세요. 동일 난도와 첫 노출은 별도 확인이 필요합니다.':
+  const intro=id===37?(teacher?'회차별로 듣기와 독해를 분리해 채점하고 근거를 확인하세요.':'회차별 지시에 따라 혼자 풀고 답을 기록하세요. 입력은 저장되지 않습니다.'):exam?'다른 형식의 정답이나 교재를 보지 않고 답하세요. 동일 난도와 첫 노출은 별도 확인이 필요합니다.':
     teacher?'먼저 혼자 답하게 한 뒤 도움과 근거를 구분해 기록하세요. 확인 A와 B는 다른 날에 배정합니다. 같은 문항의 재시도를 첫 성취로 기록하지 마세요.':
     '먼저 예시를 보고 스스로 풀어 보세요. 어려웠던 단원에 표시하고 새로운 자료로 다시 확인하세요. 입력은 저장되지 않습니다.'
   const warning=id===37?'<p>자체 실전 연습용입니다. 마지막 두 문항은 회차 내 문제이며 별도 성취 검사에 재사용하지 않습니다. 공식 시험의 난도·시간과 일치한다는 근거는 없습니다.</p>':''
   const review=teacher?'<section><h2>누적 확인 기록표</h2><p>일주일 뒤와 한 달 뒤에 새 문맥에서 확인합니다. 이미 푼 경우 새 문제를 준비하세요.</p><table><tr><th>단원</th><th>근거와 도움</th><th>7일</th><th>30일</th></tr>'+units.map((u,i)=>'<tr><td>'+(i+1)+' '+esc(u.title)+'</td><td>□</td><td>□</td><td>□</td></tr>').join('')+'</table></section>':''
-  return '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · '+role+'</title><style>'+css+'</style><body><header><small>everyEN　/　'+profile.age+'　·　'+profile.level+'　·　'+role+'</small><h1>'+title+'</h1><p>'+intro+'</p>'+warning+'<p>자체 제작 원고 · 외부 출판물·학교·공인시험과 무관 · 인쇄 시 듣기는 별도 대본 활용</p></header><nav>'+navigation+'</nav>'+pages.join('')+review+'</body></html>'
+  return '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · '+role+'</title><style>'+css+'@page{@top-right{content:"everyEN  /  '+id+'  /  '+role+'  /  원고 '+digest.slice(0,12)+'";font:9pt system-ui;color:#365262}}</style><body class="'+(id===37?'mock':exam?'assessment':'lesson')+'"><header><small>everyEN　/　'+profile.age+'　·　'+profile.level+'　·　'+role+'</small><h1>'+title+'</h1><p>'+intro+'</p>'+warning+'<p>자체 제작 원고 · 외부 출판물·학교·공인시험과 무관 · 인쇄 시 듣기는 별도 대본 활용</p></header><nav>'+navigation+'</nav>'+pages.join('')+review+'</body></html>'
  }
  return {student:sheet('student'),teacher:sheet('teacher'),...(id===37?{}:{a:sheet('a'),b:sheet('b')})}
 }
