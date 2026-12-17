@@ -91,6 +91,13 @@
 .guide-reader-sentence[data-selected] .guide-reader-word{box-shadow:inset 0 -5px var(--reader-echo)}
 .reader-range{display:grid;gap:8px;min-width:0}
 .reader-range button{display:flex;align-items:center;gap:12px;width:100%;min-width:64px;min-height:64px;padding:10px 14px;text-align:left;font:inherit;line-height:1.35;border:2px solid transparent;border-radius:18px;background:#eeeaf8;color:#272345;cursor:pointer;overflow-wrap:anywhere}
+.reader-range-line{display:flex;align-items:start;gap:8px;min-width:0}
+.reader-range-line>button:first-child{flex:1}
+.reader-range-line:has(.reader-split)>button:first-child{padding-inline:6px;gap:6px}
+.reader-range-line .reader-split{flex:none;width:64px;justify-content:center;padding:0;background:#302d52;color:white}
+.reader-range-line[data-break]{margin-top:8px;border-top:3px dashed #087977;padding-top:12px}
+.reader-range-line[data-break] .reader-split{background:#57dfd1;color:#242541}
+.guide-reader[data-night] .reader-range-line[data-break]{border-color:#57dfd1}
 .reader-range button span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#302d52;font:800 18px/1 system-ui}
 .reader-range button[aria-pressed=true]{border-color:#13868c;background:#d8f7f4}
 .reader-range button[aria-pressed=true] span{background:#302d52;color:#fff}

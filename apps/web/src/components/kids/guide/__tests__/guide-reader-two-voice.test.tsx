@@ -30,6 +30,38 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('keeps learner groups per child and revision, plays just the group and joins it back', async () => {
+    const b = book(), play = vi.fn(), finish = vi.fn()
+    b.pages[0].text += ' Good night.'
+    b.pages[0].voice!.push({ text: 'Good night.', story: null, clear: c('https://x/c3') })
+    const mount = (childId: string, revision = 1) => act(async () => root.render(
+      <GuideBookReader key={childId + revision} book={{ ...b, revision }} controls={{ childId, paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }}
+        island={1} play={play} stop={vi.fn()} onFinish={finish} />))
+    const click = (label: string) => act(async () => btn(label).click())
+    await mount('group-a')
+    await click('구간 되풀이')
+    await click('3번째 문장 앞에서 구간 나누기')
+    await click('구간 되풀이')
+    expect(host.querySelectorAll('.reader-paragraph')).toHaveLength(2)
+    play.mockClear()
+    await click('1번째 내 구간 듣기')
+    for (let i = 0; i < 2; i++) await act(async () => play.mock.calls.at(-1)![1].onEnd(true))
+    expect(play.mock.calls.map(call => call[0])).toEqual(['https://x/s1', 'https://x/c2'])
+    await click('따라 읽기')
+    await click('2번째 내 구간 듣고')
+    expect(play.mock.calls.at(-1)![0]).toBe('https://x/c3')
+    await mount('group-b')
+    expect(btn('1번째 내 구간')).toBeNull()
+    await mount('group-a', 2)
+    expect(btn('1번째 내 구간')).toBeNull()
+    await mount('group-a')
+    expect(btn('1번째 내 구간')).toBeTruthy()
+    await click('구간 되풀이')
+    await click('3번째 문장 앞에서 구간 합치기')
+    await click('구간 되풀이')
+    expect(host.querySelectorAll('.reader-paragraph')).toHaveLength(0)
+    expect(finish).not.toHaveBeenCalled()
+  })
   it('seeks across pages without accepting a late end or advancing past the final sentence', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages.push({ ...b.pages[0], voice: b.pages[0].voice!.map((v, i) => ({ ...v, story: c('https://x/page2-' + i) })) })
@@ -170,7 +202,7 @@ describe('두 벌 낭독', () => {
     b.pages[0].voice!.push({ text: 'Good night.', story: null, clear: c('https://x/c3') })
     await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={finish} />))
     await act(async () => btn('구간 되풀이').click())
-    const pick = (i: number) => act(async () => host.querySelectorAll<HTMLButtonElement>('.reader-range button')[i].click())
+    const pick = (i: number) => act(async () => host.querySelectorAll<HTMLButtonElement>('.reader-range button[aria-pressed]')[i].click())
     await pick(2)
     await pick(1)
     expect(host.querySelectorAll('.reader-range [aria-pressed=true]')).toHaveLength(2)
@@ -199,7 +231,7 @@ describe('두 벌 낭독', () => {
     expect(btn('1쪽 2번째 문장 듣기')).toBeNull()
     await act(async () => btn('문장 목록 닫기').click())
     await act(async () => btn('구간 되풀이').click())
-    const choices = host.querySelectorAll<HTMLButtonElement>('.reader-range button')
+    const choices = host.querySelectorAll<HTMLButtonElement>('.reader-range button[aria-pressed]')
     expect(choices[1].disabled).toBe(true)
     await act(async () => choices[0].click())
     await act(async () => choices[2].click())

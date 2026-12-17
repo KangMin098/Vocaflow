@@ -4,7 +4,7 @@ import type { GuideBook } from './guide-types'
 
 type Page = GuideBook['pages'][number]
 
-export function pageSegments(page: Page | undefined) {
+export function pageSegments(page: Page | undefined, cuts: number[] = []) {
   const text = page?.text ?? ''
   const sentences = splitSentences(text)
   const aligned = !!page?.voice?.length && page.voice.length === sentences.length &&
@@ -19,10 +19,16 @@ export function pageSegments(page: Page | undefined) {
       start += block.length
       return { from, to: start }
     }) : []
-  return { sentences, aligned, paragraphs }
+  const editable = aligned && !paragraphs.length && sentences.length > 1 && !!page?.voice?.every(v => v.clear)
+  const boundaries = editable ? Array.from(new Set(cuts.filter(n => Number.isInteger(n) && n > 0 && n < sentences.length))).sort((a, b) => a - b) : []
+  if (boundaries.length) {
+    const ends = [...boundaries, sentences.length]
+    ends.forEach((to, i) => paragraphs.push({ from: ends[i - 1] ?? 0, to }))
+  }
+  return { sentences, aligned, paragraphs, editable, boundaries, unit: boundaries.length ? '내 구간' : '문단' }
 }
 
-export function narrationSteps(pages: GuideBook['pages'], page: number, index: number, byParagraph: boolean, segments: ReturnType<typeof pageSegments>) {
+export function narrationSteps(pages: GuideBook['pages'], page: number, index: number, byParagraph: boolean, segments: ReturnType<typeof pageSegments>, previousCuts?: number[]) {
   const { aligned, paragraphs, sentences } = segments
   const grouped = aligned && byParagraph && paragraphs.length > 0
   const position = grouped ? paragraphs.findIndex(p => index < p.to) : aligned ? index : page
@@ -36,9 +42,9 @@ export function narrationSteps(pages: GuideBook['pages'], page: number, index: n
     const scene = pages[next]
     if (!scene || (!scene.voice?.length && !scene.audio)) return null
     if (direction === 1 || !aligned) return { page: next, sentence: 0 }
-    const previous = pageSegments(scene)
+    const previous = pageSegments(scene, previousCuts)
     const sentence = !previous.aligned ? 0 : grouped ? previous.paragraphs.at(-1)?.from ?? 0 : previous.sentences.length - 1
     return { page: next, sentence }
   }
-  return { position, count, grouped, unit: grouped ? '문단' : aligned ? '문장' : '쪽', previous: target(-1), next: target(1) }
+  return { position, count, grouped, unit: grouped ? segments.unit : aligned ? '문장' : '쪽', previous: target(-1), next: target(1) }
 }
