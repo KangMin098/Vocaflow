@@ -178,3 +178,49 @@ html[data-reduced-motion=on] .kids-home.play-board .play-expansion-dock .play-do
 /* 세로 패드: 오른쪽 아래 「오늘 코스 시작」 둥근 단추가 성장 단계 줄 끝(「열매」)을 덮지 않게 단추 폭만큼 비운다(2026-12-14 패드 점검). */
 @media(orientation:portrait){.kids-root .kids-home.play-board .play-growth-stage-path{padding-right:calc(clamp(96px,10vw,120px) + 12px)}}
 
+/* 홈 전체 높이에서 머리와 장소 메뉴를 먼저 확보하고 코스 목록만 스크롤한다. */
+.kids-root .kids-home.play-board { overflow-y:auto; }
+.kids-root .kids-home.play-board .kids-island {
+  flex:1 1 0;
+  min-height:280px;
+  max-height:none;
+  overflow-y:auto;
+  align-content:start;
+  scrollbar-width:thin;
+}
+.kids-root .kids-home.play-board .kids-home-footer { margin-top:6px; padding:0 10px 10px; min-height:0; }
+.kids-root .kids-home.play-board .play-expansion-dock { padding:8px 0; gap:12px; max-width:100%; }
+.kids-root .kids-home.play-board .play-expansion-dock .play-dock-place {
+  height:clamp(82px,13dvh,118px); min-height:76px; aspect-ratio:auto;
+}
+@media(orientation:landscape) {
+  .kids-root .kids-home.play-board .play-world-tools { top:110px; max-height:calc(100dvh - 118px); flex-wrap:nowrap; overflow-y:auto; }
+  .kids-root .kids-home.play-board .play-world-tools .kids-button { flex:none; }
+  .kids-root .kids-home.play-board .play-expansion-dock { width:min(1060px,calc(100% - 166px)); }
+}
+@media(orientation:portrait), (max-width:700px) {
+  .kids-root .kids-home.play-board .kids-home-header { height:106px; flex:none; }
+  .kids-root .kids-home.play-board .kids-island { margin-top:98px; width:calc(100% - 32px); }
+  .kids-root .kids-home.play-board .kids-start-wrap { position:static; grid-row:2; justify-self:center; }
+  .kids-root .kids-home.play-board .kids-island .kids-start { width:80px; height:80px; }
+  .kids-root .kids-home.play-board .play-world-tools { top:118px; flex-direction:row; gap:5px; right:12px; }
+  .kids-root .kids-home.play-board .play-practice-launchers { top:118px; left:12px; gap:6px; }
+  .kids-root .kids-home.play-board .play-practice-launchers .kids-button { padding:4px; width:96px; height:68px; font-size:15px; }
+  .kids-root .kids-home.play-board .play-practice-launchers .play-art-icon { width:32px; height:32px; }
+  .kids-root .kids-home.play-board .play-expansion-dock .play-dock-place { height:84px; }
+}
+@media(max-width:720px) {
+  .kids-root .kids-home.play-board .kids-home-header { padding:8px 12px; height:128px; align-items:flex-start; }
+  .kids-root .kids-home.play-board .play-mission { position:absolute; top:78px; left:50%; transform:translateX(-50%); }
+  .kids-root .kids-home.play-board .play-practice-launchers { top:132px; left:50%; transform:translateX(-50%); display:flex; }
+  .kids-root .kids-home.play-board .play-world-tools {
+    top:208px; left:8px; right:8px; max-width:none; max-height:none; flex-wrap:nowrap;
+    justify-content:safe center; overflow-x:auto; gap:4px;
+  }
+  .kids-root .kids-home.play-board .play-world-tools .kids-button { flex:none; width:48px; min-width:48px; }
+  .kids-root .kids-home.play-board .kids-island { margin-top:158px; padding-inline:12px; }
+  .kids-root .kids-home.play-board .play-board-band { margin-inline:-12px; padding:10px; }
+  .kids-root .kids-home.play-board .play-expansion-dock { width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .kids-root .kids-home.play-board .play-expansion-dock .play-dock-place .play-tile-title { top:10px; left:8px; font-size:15px; }
+}
+

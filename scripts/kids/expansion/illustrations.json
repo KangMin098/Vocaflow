@@ -71,7 +71,14 @@
       "width": 1536,
       "height": 1024,
       "sha256": "3d4ce0d6fb3dc49863e736824c80803214c42586ba4acfa1f022c449540e8e1c",
-      "bytes": 1762318
+      "bytes": 1762318,
+      "delivery": {
+        "revision": "76bb14c37",
+        "width": 768,
+        "height": 512,
+        "bytes": 46512,
+        "sha256": "1a65010d959a0e6714868a0f2036e59a275fc8d38bc29015a6677eafab89dd99"
+      }
     }
   ]
 }

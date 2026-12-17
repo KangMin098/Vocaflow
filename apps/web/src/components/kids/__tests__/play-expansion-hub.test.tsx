@@ -81,6 +81,8 @@ describe('expansion home routes and world content', () => {
     await click('소리 섬 길 보기'); expect(button('unit-one 유닛 소리 듣기').getAttribute('aria-current')).toBe('step')
     expect(button('unit-one 유닛 소리 듣기').querySelector('[data-word="sun"]')).toBeTruthy()
     await click('unit-one 유닛 소리 듣기'); expect(host.querySelectorAll('.play-unit-preview [data-word]')).toHaveLength(1)
+    expect(play).toHaveBeenLastCalledWith(words[0].audio)
+    expect(host.querySelector('.play-level-path .play-unit-preview h2')?.textContent).toBe('해와 달')
     await click('해 소리 미리 듣기'); expect(play).toHaveBeenLastCalledWith(words[0].audio)
     expect(b.onLevel).not.toHaveBeenCalled(); expect(b.onSubmitAssessment).not.toHaveBeenCalled()
   })

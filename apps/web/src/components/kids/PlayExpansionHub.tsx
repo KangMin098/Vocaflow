@@ -61,7 +61,11 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
   const [space,setSpace]=useState<PlaySpaceKind|null>(null), [map,setMap]=useState(false), [island,setIsland]=useState<string|null>(null)
   const [assessment,setAssessment]=useState<PlayAssessment|null>(null), [busy,setBusy]=useState(false), [error,setError]=useState(false)
   const [praise,setPraise]=useState(bindings.state.praise)
+  const previewRef = useRef<HTMLElement>(null)
   const [unitPreview,setUnitPreview]=useState<string|null>(null)
+  useEffect(() => {
+    if (unitPreview) previewRef.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [unitPreview])
   const [artFailed,setArtFailed]=useState(false)
   const [magazine,setMagazine]=useState(false)
   const [friends,setFriends]=useState(false)
@@ -109,11 +113,23 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
         const done = bindings.completedUnitIds.includes(id)
         return <button key={id} className="kids-button play-unit-tile" aria-label={`${id} 유닛 소리 듣기`}
           aria-current={id === bindings.currentUnitId ? 'step' : undefined}
-          aria-pressed={id === unitPreview} onClick={() => { setUnitPreview(id); play(audio('map')) }}>
+          aria-pressed={id === unitPreview} onClick={() => { setUnitPreview(id); play(cover?.audio ?? audio('map'))
+            if (id === unitPreview) previewRef.current?.scrollIntoView?.({ block: 'nearest' }) }}>
           {cover ? <KidsFigure word={cover} size={54} /> : <span>{index + 1}</span>}
           {done && <Heart className="play-unit-done" size={24} fill="currentColor" aria-label="완료" />}
         </button>
-      })}</section>)}</>}</div>{unitPreview&&<section className="play-unit-preview" aria-label="유닛에서 만날 그림 낱말"><h2 className="kids-sr">{bindings.units?.find(unit=>unit.id===unitPreview)?.title}</h2>{mapWords.get(unitPreview)?.map(word=><button className="kids-button" aria-label={`${word.ko} 소리 미리 듣기`} key={word.word} onClick={()=>play(word.audio)}><KidsFigure word={word} size={100}/></button>)}</section>}{audioRecovery}</Sheet>}
+      })}
+      {unitPreview && level.unitIds.includes(unitPreview) && (
+        <section className="play-unit-preview" ref={previewRef} aria-label="유닛에서 만날 그림 낱말">
+          <h2 className="break-keep">{bindings.units?.find(unit => unit.id === unitPreview)?.title}</h2>
+          {mapWords.get(unitPreview)?.length ? mapWords.get(unitPreview)?.map(word =>
+            <button className="kids-button" aria-label={`${word.ko} 소리 미리 듣기`} key={word.word} onClick={() => play(word.audio)}>
+              <KidsFigure word={word} size={64}/>
+            </button>
+          ) : <span className="break-keep">아직 미리 들을 낱말이 없어요.</span>}
+        </section>
+      )}
+      </section>)}</>}</div>{audioRecovery}</Sheet>}
     {assessment&&<PlayAssessmentView childId={bindings.childId} assessment={assessment} onClose={close} onSubmit={bindings.onSubmitAssessment} play={play} stop={stop} audioRecovery={audioRecovery}/>}
     {practice&&<PlayFreeChoice key={`${bindings.childId}:${practice}`} courses={canFree?bindings.practiceCourses??[]:[]} currentUnitId={bindings.currentUnitId} mode={practice} play={play} stop={stop} onClose={closePractice} audioRecovery={audioRecovery}/>}
   </>

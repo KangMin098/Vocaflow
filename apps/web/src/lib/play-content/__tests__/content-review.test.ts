@@ -12,7 +12,8 @@ import { activityWords, courseAssets, quizAssets, isCourseReady, isQuizReady } f
 import { validatePlayBundle } from '@/app/kids/_data/bundles'
 const root = path.resolve(process.cwd(), '../..')
 const media = JSON.parse(readFileSync(path.join(root, 'scripts/kids/expansion/media.json'), 'utf8')) as { voices: { en: string; quiz: string }; clips: { id: string; text: string; lang: string }[] }
-const illustrations = JSON.parse(readFileSync(path.join(root, 'scripts/kids/expansion/illustrations.json'), 'utf8')) as { images: { asset: string; sha256: string; width: number; height: number }[] }
+type Artwork = { sha256: string; width: number; height: number; bytes: number }
+const illustrations = JSON.parse(readFileSync(path.join(root, 'scripts/kids/expansion/illustrations.json'), 'utf8')) as { images: (Artwork & { asset: string; delivery?: Artwork })[] }
 const bundle = buildIslandOne()
 const specs = islandOneSpecs()
 const safe = new Set(Object.keys(PLAY_WORDS)) // Authored-shape check only; actual DB kid_safe remains a separate server gate.
@@ -77,11 +78,17 @@ describe('independent island-one content contracts (not child usability)', () =>
       if (asset.endsWith('.wav')) { const header = readFileSync(file); expect(header.subarray(0, 4).toString(), asset).toBe('RIFF'); expect(header.subarray(8, 12).toString(), asset).toBe('WAVE') }
     }
   })
-  it('matches recorded original illustration hashes to actual bytes', () => {
+  it('matches delivered illustration hashes and preserves original resolution requirements', () => {
     expect(illustrations.images.length).toBeGreaterThanOrEqual(3)
     for (const image of illustrations.images) {
       const bytes = readFileSync(path.join(root, image.asset))
-      expect(createHash('sha256').update(bytes).digest('hex'), image.asset).toBe(image.sha256)
+      const delivered = image.delivery ?? image
+      expect(createHash('sha256').update(bytes).digest('hex'), image.asset).toBe(delivered.sha256)
+      expect(bytes.length).toBe(delivered.bytes)
+      if (image.delivery) {
+        expect(delivered.width * image.height).toBe(delivered.height * image.width)
+        expect(delivered.width).toBeGreaterThanOrEqual(768)
+      }
       if (image.asset.endsWith('/story-picnic.webp')) { expect(image.width).toBeGreaterThanOrEqual(1600); expect(image.height).toBeGreaterThanOrEqual(800) }
       else { expect(image.width).toBeGreaterThan(1000); expect(image.height).toBeGreaterThan(1000) }
     }

@@ -79,7 +79,7 @@ function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, on
     } catch { if (mounted.current && (kind === 'limit' || !snapshot?.available)) setError(true); return null }
     finally { sending.current = false; if (mounted.current) setBusy(false) }
   }
-  if (!snapshot) return <section className="kids-guardian" aria-label="아이 학습 기록"><p role="status">아이 기록을 불러오고 있어요.</p><PlayGuardianExport childId={profileId} /></section>
+  if (!snapshot) return <section className="kids-guardian" aria-label="아이 학습 기록" aria-busy="true"><p role="status">아이 기록을 불러오고 있어요.</p><PlayGuardianExport childId={profileId} /></section>
   if (!snapshot.available) return <section className="kids-guardian" aria-label="아이 학습 기록"><p role="status">아이 기록을 불러오지 못했어요.</p>{onReload && <button className="kids-guardian-action" disabled={busy} onClick={() => void update('reload')}><RefreshCw aria-hidden="true" />기록 다시 불러오기</button>}{error && <p role="alert">연결을 확인하고 다시 시도해 주세요.</p>}<PlayGuardianExport childId={profileId} /></section>
   const report = snapshot.report
   const selected = report[period]

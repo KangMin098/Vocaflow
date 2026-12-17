@@ -155,7 +155,10 @@ export function KidsHoldExit({ onOpen }: { onOpen: () => void }) {
     onBlur={() => { if (activePointer.current === null) cancel() }}
     onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); cancel(); onOpen() } else if (event.key === ' ') { event.preventDefault(); if (!event.repeat) begin() } }}
     onKeyUp={event => { if (event.key === ' ') { event.preventDefault(); cancel() } }}
-    onClick={event => { if (event.detail === 0) { cancel(); onOpen() } }}><ArrowLeft size={34} /></button><span id={hintId} className="kids-sr">길게 누르거나 Enter 키를 누르면 나가기 확인이 열려요.</span></>
+    onClick={event => { if (event.detail === 0) { cancel(); onOpen() } }}>
+    <ArrowLeft size={30} />
+    <span aria-hidden="true">길게 눌러요</span>
+  </button><span id={hintId} className="kids-sr">길게 누르거나 Enter 키를 누르면 나가기 확인이 열려요.</span></>
 }
 
 export function KidsBookReplay({ activity, play, stopAudio, onClose, onBookBegin, onBookPage, audioRecovery, playingAudio, audioPosition }: { playingAudio?: string | null; audioPosition?: () => number; activity: Extract<KidsActivity, { kind: 'book' }>; play: (src: string) => void; stopAudio?: () => void; onClose: () => void; onBookBegin?: (readId: string) => Promise<void | import('./contracts').KidsBookPosition>; onBookPage?: (readId: string, pageIndex: number) => Promise<void>; audioRecovery?: ReactNode }) {
