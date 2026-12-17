@@ -322,7 +322,14 @@
 /* 책 크게 보기에서도 재생 중단, 쪽 이동, 도구 복귀는 남긴다. */
 .guide-reader[data-expanded] :is(.guide-reader-modes,.reader-navigation,.reader-paragraph-play,.reader-secondary){display:none}
 .guide-reader[data-expanded] .reader-primary{padding:6px 8px 10px;gap:6px}
-.reader-page-position{color:#fff;min-width:52px;text-align:center;font:800 16px/1 system-ui;font-variant-numeric:tabular-nums}
+.reader-page-position{display:grid;gap:9px;min-width:52px;color:white;text-align:center;white-space:nowrap;font:800 16px/1 system-ui;font-variant-numeric:tabular-nums}
+.reader-page-position span{height:5px;border-radius:4px;background:#686589;overflow:hidden}
+.reader-page-position i{display:block;min-width:3px;height:100%;background:#57dfd1;border-radius:inherit}
+@media(max-width:383px){
+  .guide-reader[data-mode=echo] .reader-page-position{display:none}
+  .guide-reader .reader-primary{gap:5px;padding-inline:5px}
+  .reader-page-position{min-width:46px;font-size:14px}
+}
 .guide-reader[data-expanded] .reader-settings>button{background:#57dfd1;color:#242541;box-shadow:0 4px #137a83}
 .play-guide-flow:not(.stem-flow)>.guide-reader[data-expanded]{max-width:1400px}
 .play-guide-flow:not(.stem-flow)>.guide-reader[data-expanded]:not(:has(.reader-transport)) .reader-settings>button{position:fixed;top:7px;left:auto;right:88px;transform:none;z-index:60}
@@ -358,3 +365,17 @@
   .play-guide-flow:not(.stem-flow)>.guide-reader .guide-reader-modes,.guide-reader .reader-primary{padding:4px 6px 8px}
   .guide-reader-page{gap:5px}
 }
+
+/* 읽는 동안에는 삽화와 종이만 밝은 면으로 남긴다. */
+.play-guide-flow:has(>.guide-reader[data-mode]:not([data-night])){background:#302d52}
+.play-guide-flow:has(>.guide-reader[data-mode]:not([data-night]))::after{background:#302d52}
+.guide-reader[data-mode] .reader-transport{box-shadow:none}
+.guide-reader[data-mode] :is(.guide-reader-count,.guide-reader-walk){color:#fff}
+.guide-reader:not([data-night]) :is(.reader-settings>button:not([aria-expanded=true]),.guide-reader-mode[aria-checked=false],.reader-transport button:not(:first-child,[data-adjusted])){background:#4c4975;color:#fff;box-shadow:none}
+.guide-reader:not([data-night]) .reader-settings>button:not([aria-expanded]){background:#57dfd1;color:#242541}
+.guide-reader:not([data-night]) :is(.guide-reader-mode,.reader-transport button,.reader-settings>button){border-radius:16px}
+.guide-reader:not([data-night]) :is(.guide-reader-mode,.reader-primary .reader-turn,.reader-settings>button){box-shadow:none}
+.guide-reader:not([data-night]) .reader-primary{background:#211f42}
+.guide-reader:not([data-night]) .reader-primary .reader-turn:disabled{background:#4c4975;color:#d2d1eb;opacity:1}
+.guide-reader:not([data-night]) .reader-primary .reader-turn:focus-visible,.guide-reader .reader-transport button:focus-visible,.guide-reader .reader-settings>button:focus-visible{outline-color:#fff}
+.play-guide-flow:has(>.guide-reader[data-mode])>.play-guide-close:focus-visible{outline-color:#57dfd1}

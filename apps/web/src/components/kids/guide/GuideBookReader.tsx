@@ -629,7 +629,10 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
             {waiting ? <X size={36} aria-hidden /> : recording ? <Square size={36} aria-hidden /> : recorder.status === 'unavailable' ? <MicOff size={36} aria-hidden /> : <Mic size={36} aria-hidden />}
           </button>
         </>}
-        {expanded && <output className="reader-turn reader-page-position" aria-label="현재 쪽">{page + 1} / {book.pages.length}</output>}
+        <output className="reader-turn reader-page-position" aria-label="현재 쪽" aria-live="off">
+          {page + 1} / {book.pages.length}
+          <span aria-hidden><i style={{ width: ((page + 1) / book.pages.length * 100) + '%' }} /></span>
+        </output>
         <button type="button" className="guide-reader-tool guide-reader-next reader-turn" onClick={() => go(page + 1)} aria-label={page === book.pages.length - 1 ? (todayMode ? '질문으로' : '다 읽었어요') : '다음 쪽'}><ChevronRight size={40} aria-hidden /></button>
       </div>
       <div className="reader-secondary" role="group" aria-label="읽기 연습 도구">
