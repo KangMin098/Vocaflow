@@ -356,6 +356,26 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   // 「cats」는 둘째 문장 No cats here! 의 낱말(첫 문장은 「cats?」) — 그 문장 clear(1.49초)가 재생돼 끝난다. story(1.15초)가 아니다
   await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).slice(before).filter(x => x.startsWith('ended')), { timeout: 20_000 }).toEqual([expect.stringMatching(/^ended:1\.49$/)])
   expect(fetched.slice(storyFetches).filter(f => f.includes('story/')), '짚기는 story 를 받지 않는다').toEqual([])
+  const toggle = flow.getByRole('button', { name: '구간 되풀이' })
+  await toggle.click()
+  const range = flow.getByRole('group', { name: '되풀이할 문장 고르기' })
+  await range.getByRole('button').first().click()
+  await range.getByRole('button').last().click()
+  await expect(range.locator('[aria-pressed=true]')).toHaveCount(2)
+  const start = (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).length
+  await flow.getByRole('button', { name: '선택 구간 2회 듣기' }).click()
+  await expect(range.locator('[data-lit]')).toHaveCount(1)
+  await page.screenshot({ path: path.join(shotDir, 'repeat-range.png') })
+  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).slice(start).filter(x => x.startsWith('ended')), { timeout: 25_000 })
+    .toEqual(['ended:1.54', 'ended:1.49', 'ended:1.54', 'ended:1.49'])
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(range).toBeInViewport()
+  expect(await smallTargets(page)).toEqual([])
+  expect(await visibleHangul(page)).toEqual([])
+  await page.screenshot({ path: path.join(shotDir, 'repeat-range-mobile.png') })
+  await page.keyboard.press('Escape')
+  await expect(toggle).toBeFocused()
+  await page.setViewportSize({ width: 1180, height: 820 })
   // 실제 마이크 대신 기기 안에서 만든 시험음을 MediaRecorder로 녹음한다.
   await page.evaluate(() => {
     const context = new AudioContext()

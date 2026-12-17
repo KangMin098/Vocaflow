@@ -57,6 +57,20 @@
 .guide-reader-picker button:focus-visible,.guide-reader-mode:focus-visible,.guide-reader-tool:focus-visible{outline:3px solid #62f6ff;outline-offset:3px}
 .guide-reader-sentence[data-selected] .guide-reader-word{box-shadow:inset 0 -5px #148d9e}
 .guide-reader-sentence[data-lit] .guide-reader-word{background:#ffe590}
+.reader-range{display:grid;gap:8px;min-width:0}
+.reader-range button{display:flex;align-items:center;gap:12px;width:100%;min-width:64px;min-height:64px;padding:10px 14px;text-align:left;font:inherit;line-height:1.35;border:2px solid transparent;border-radius:18px;background:#eeeaf8;color:#272345;cursor:pointer;overflow-wrap:anywhere}
+.reader-range button span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#302d52;font:800 18px/1 system-ui}
+.reader-range button[aria-pressed=true]{border-color:#13868c;background:#d8f7f4}
+.reader-range button[aria-pressed=true] span{background:#302d52;color:#fff}
+.reader-range button[data-lit]{background:#ffe590;box-shadow:inset 6px 0 #ca8412}
+.reader-range button:focus-visible{outline:3px solid #1685bd;outline-offset:2px}
+.reader-range button:disabled{opacity:.54;cursor:default}
+.reader-repeat{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;color:#fff;font:800 18px/1 system-ui}
+.reader-repeat .guide-reader-tool{display:flex;align-items:center;justify-content:center;gap:4px;font:inherit;min-width:64px;min-height:64px;border-radius:18px}
+.reader-repeat output{min-width:54px;text-align:center}
+.guide-reader[data-night] .reader-range button:not([aria-pressed=true]){background:#403e62;color:#fffae6}
+.guide-reader[data-spaced] .reader-range button{letter-spacing:.04em;word-spacing:.36em}
+.guide-reader:has(.reader-range) .guide-reader-picture{max-height:30dvh}
 .guide-reader-tool[data-recording]{background:#ff7297}
 .reader-deck{display:contents}
 .guide-reader[data-mode=echo] .reader-deck{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}

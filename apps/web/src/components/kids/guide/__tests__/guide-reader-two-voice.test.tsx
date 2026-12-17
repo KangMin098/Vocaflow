@@ -30,6 +30,45 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('repeats only the chosen clear clips in reading order and cancels on a new selection', async () => {
+    const play = vi.fn(), finish = vi.fn(), b = book()
+    b.pages[0].text += ' Good night.'
+    b.pages[0].voice!.push({ text: 'Good night.', story: null, clear: c('https://x/c3') })
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={finish} />))
+    await act(async () => btn('구간 되풀이').click())
+    const pick = (i: number) => act(async () => host.querySelectorAll<HTMLButtonElement>('.reader-range button')[i].click())
+    await pick(2)
+    await pick(1)
+    expect(host.querySelectorAll('.reader-range [aria-pressed=true]')).toHaveLength(2)
+    play.mockClear()
+    await act(async () => btn('선택 구간 3회').click())
+    for (let i = 0; i < 6; i++) await act(async () => { play.mock.calls.at(-1)![1].onEnd(true) })
+    expect(play.mock.calls.map(call => call[0])).toEqual(Array(3).fill(['https://x/c2', 'https://x/c3']).flat())
+    expect(finish).not.toHaveBeenCalled()
+    await pick(0)
+    await act(async () => btn('선택 구간 2회').click())
+    expect(play.mock.calls.at(-1)?.[0]).toBe('https://x/c1')
+    const late = play.mock.calls.at(-1)![1].onEnd
+    await pick(2)
+    await act(async () => { late(true) })
+    expect(play).toHaveBeenCalledTimes(7)
+    await act(async () => btn('따라 읽기').click())
+    expect(host.querySelector('.reader-range')).toBeNull()
+  })
+  it('does not bridge missing clear audio with story or skip a missing middle sentence', async () => {
+    const b = book({ clearMissing: true }), play = vi.fn()
+    b.pages[0].text += ' Good night.'
+    b.pages[0].voice![1] = { text: 'I fly in my sleep.', story: c('https://x/story'), clear: null }
+    b.pages[0].voice!.push({ text: 'Good night.', story: null, clear: c('https://x/c3') })
+    await act(async () => root.render(<GuideBookReader book={b} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    await act(async () => btn('구간 되풀이').click())
+    const choices = host.querySelectorAll<HTMLButtonElement>('.reader-range button')
+    expect(choices[1].disabled).toBe(true)
+    await act(async () => choices[0].click())
+    await act(async () => choices[2].click())
+    expect(btn('선택 구간 1회').disabled).toBe(true)
+    expect(btn('선택 구간 3회').disabled).toBe(true)
+  })
   it('stops comparison on interruption and never slows the child recording', async () => {
     const play = vi.fn()
     const cancel = vi.fn()
