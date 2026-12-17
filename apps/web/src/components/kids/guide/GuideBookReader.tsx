@@ -20,6 +20,7 @@ import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
 import { Pause, SkipBack, SkipForward } from 'lucide-react'
 import { ReaderSettings, useReaderSettings } from './ReaderSettings'
+import { ReaderPages } from './ReaderPages'
 
 export interface ReaderControls {
   childId: string
@@ -81,6 +82,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   const modes = !todayMode ? MODES : MODES.filter(({ mode: next }) =>
     next === 'listen' || next === 'echo' || next === mode || (mode === 'alone' && next === 'together'))
   const [page, setPage] = useState(Math.min(Math.max(0, startPage), book.pages.length - 1))
+  const [through, setThrough] = useState(page)
   // 나눠 읽기(STEM L6): 섬의 한 번 길이를 넘는 책은 부분마다 쉬어 가는 자리
   const parts = useMemo(() => readingParts(book.pages.map(p => wordsOf(p.text).length), island), [book.pages, island])
   const [resting, setResting] = useState<number | null>(null)
@@ -203,6 +205,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   }, [])
   useEffect(() => {
     onPage?.(page)
+    setThrough(prev => Math.max(prev, page))
     select(0)
     if (mode === 'listen' || (mode === 'together' && (!todayMode || continuous))) playPage(continuous)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -337,6 +340,7 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
       <button type="button" className="guide-reader-tool guide-reader-next" onClick={() => go(page + 1)} aria-label={page === book.pages.length - 1 ? (todayMode ? '질문으로' : '다 읽었어요') : '다음 쪽'}><ChevronRight size={40} aria-hidden /></button>
     </div>
     <p className="kids-sr" role="status">{failed ? '소리를 재생하지 못했어요. 다시 들어 보세요.' : echo === 'speak' ? '이제 따라 말해 봐요' : book.narrationMissing ? '이 책은 아직 소리가 없어요. 글을 보며 읽어요.' : ''}</p>
-    <p className="guide-reader-count" aria-hidden>{page + 1} / {book.pages.length}</p>
+    <ReaderPages key={JSON.stringify([controls?.childId, book.id, book.revision])} book={book} page={page}
+      through={through} childId={controls?.childId} disabled={recording} stop={interrupt} go={go} />
   </section>
 }

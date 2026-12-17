@@ -31,7 +31,7 @@ test.beforeAll(async () => {
   mkdirSync(shotDir, { recursive: true })
 })
 
-async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone') {
+async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone' | 'today-long') {
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
@@ -42,7 +42,7 @@ async function open(page: Page, errors: string[], fixture: '' | 'reread' | 'stem
   })
   await page.goto(fixture ? `/?fixture=${fixture}` : '/')
   await page.addScriptTag({ content: script })
-  if (fixture === 'today' || fixture === 'today-alone') await page.locator('[data-destination="today-book"]').click()
+  if (fixture.startsWith('today')) await page.locator('[data-destination="today-book"]').click()
   await expect(page.locator('.play-guide-flow')).toBeVisible()
 }
 
@@ -61,6 +61,64 @@ async function visibleHangul(page: Page): Promise<string[]> {
     return out
   })
 }
+
+test('긴 책 · 읽은 범위에서 쪽을 오가고 다시 열어도 책갈피만 남는다', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 390, height: 700 })
+  await open(page, errors, 'today-long')
+  const reader = page.locator('.guide-reader')
+  const mark = reader.getByRole('button', { name: '이 쪽 책갈피' })
+  const trigger = reader.getByRole('button', { name: /^그림으로 쪽 찾기/ })
+  const panel = reader.getByRole('dialog', { name: '그림으로 쪽 찾기' })
+  await mark.click()
+  for (let i = 1; i < 16; i++) await reader.getByRole('button', { name: '다음 쪽' }).click()
+  await trigger.click()
+  await expect(panel.locator('[aria-current="page"]')).toBeInViewport()
+  await expect(panel.getByRole('button', { name: '18쪽', exact: true })).toHaveCount(0)
+  await panel.getByRole('button', { name: '1쪽, 책갈피', exact: true }).click()
+  await expect(mark).toHaveAttribute('aria-pressed', 'true')
+  await trigger.click()
+  await panel.getByRole('button', { name: '16쪽', exact: true }).click()
+  await expect(trigger).toHaveAccessibleName('그림으로 쪽 찾기, 18쪽 중 16쪽')
+  await open(page, errors, 'today-long')
+  await expect(mark).toHaveAttribute('aria-pressed', 'true')
+  await trigger.click()
+  await expect(panel.getByRole('button', { name: '16쪽', exact: true })).toHaveCount(0)
+  await panel.getByRole('button', { name: '쪽 목록 닫기' }).click()
+  await mark.click()
+  await expect(mark).toHaveAttribute('aria-pressed', 'false')
+  expect(errors).toEqual([])
+})
+
+test('그림 쪽 목록 · 돌아보기와 책갈피는 질문이나 완료를 열지 않는다', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page, errors, 'today')
+  const reader = page.locator('.guide-reader')
+  const mark = reader.getByRole('button', { name: '이 쪽 책갈피' })
+  const trigger = reader.getByRole('button', { name: /^그림으로 쪽 찾기/ })
+  const panel = reader.getByRole('dialog', { name: '그림으로 쪽 찾기' })
+  await mark.click()
+  await expect(mark).toHaveAttribute('aria-pressed', 'true')
+  await reader.getByRole('button', { name: '다음 쪽' }).click()
+  await expect(mark).toHaveAttribute('aria-pressed', 'false')
+  await trigger.click()
+  await expect(panel.locator('[aria-current="page"]')).toBeFocused()
+  expect(await smallTargets(page)).toEqual([])
+  expect(await visibleHangul(page)).toEqual([])
+  await page.screenshot({ path: path.join(shotDir, 'pages-390.png') })
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await trigger.click()
+  await panel.getByRole('button', { name: '1쪽, 책갈피' }).click()
+  await expect(mark).toHaveAttribute('aria-pressed', 'true')
+  await expect(reader.getByRole('button', { name: '앞 쪽' })).toBeDisabled()
+  await trigger.click()
+  await panel.getByRole('button', { name: '2쪽' }).click()
+  await expect(reader.getByRole('button', { name: '질문으로' })).toBeVisible()
+  expect(await page.evaluate(() => (window as unknown as { __walk: { saves: unknown[] } }).__walk.saves.length)).toBe(0)
+  expect(errors).toEqual([])
+})
 
 for (const scenario of ['today', 'today-alone', 'today-help'] as const) {
   test(`오늘의 책 · 공통 읽기에서 첫 응답까지 · ${scenario}`, async ({ page }) => {

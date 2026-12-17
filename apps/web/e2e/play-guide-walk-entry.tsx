@@ -75,12 +75,13 @@ if (fixture === 'stem') {
 }
 const host = document.getElementById('root')!
 host.setAttribute('data-fixture-only', 'no-db')
-const today = fixture === 'today' || fixture === 'today-alone'
+const today = fixture === 'today' || fixture === 'today-alone' || fixture === 'today-long'
+const story = fixture === 'today-long' ? Array.from({ length: 18 }, (_, i) => book.pages[i % book.pages.length]) : book.pages.slice(0, 2)
 const early = fixture === 'today'
 createRoot(host).render(today ? <PlayTodayBook childId={childId} pick={{
   book: {
     id: book.id, title: book.title, cover: book.pages[0].image, level: early ? 1 : 5,
-    pages: book.pages.slice(0, 2).map(p => ({ ...p, audio: p.audio! })),
+    pages: story.map(p => ({ ...p, audio: p.audio! })),
     questions: book.pages.map(p => ({ prompt: 'Which picture?', promptAudio: p.audio!, choices: book.pages.slice(0, 2).map(({ image, imageAlt }) => ({ image, imageAlt })), answer: '' })),
   }, coverage: 1, levelShortage: false, independentEligible: !early, mode: early ? 'aloud' : 'alone',
 }} onRecord={async (id, mode, responses) => { walk.saves.push({ id, mode, responses }) }}

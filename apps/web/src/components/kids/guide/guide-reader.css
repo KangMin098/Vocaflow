@@ -18,6 +18,25 @@
 .guide-reader-tool[data-echo="speak"]{animation:guide-reader-pulse 1s ease-in-out infinite}
 .guide-reader-next{background:#f2a516;color:#fff;box-shadow:0 4px 0 #c47f05}
 .guide-reader-count{text-align:center;color:#7a6a52;font-size:15px;margin:0}
+.reader-pages,.reader-pages button,.reader-pages-bar,.reader-pages-grid span{display:flex;align-items:center;justify-content:center;gap:10px}
+.reader-pages{justify-self:center;padding:5px;border-radius:22px;background:#e8e5f6;color:#302d52}
+.reader-pages button{min-width:64px;min-height:64px;border:0;border-radius:17px;background:transparent;color:inherit;cursor:pointer;padding:0 14px;font:800 18px/1 system-ui;font-variant-numeric:tabular-nums}
+.reader-pages button:focus-visible{outline:4px solid #1685bd;outline-offset:2px}
+.reader-pages button:disabled{opacity:.5;cursor:default}
+.reader-pages button:enabled:hover{background:#cef6ee;color:#242541}
+.reader-pages dialog{width:min(680px,94vw);max-width:94vw;max-height:88dvh;box-sizing:border-box;overflow:hidden;border:0;border-radius:28px;background:#fffaf0;color:#302d52;box-shadow:0 14px 44px #15132e59;padding:0;margin:auto}
+.reader-pages dialog[open]{display:flex;flex-direction:column}
+.reader-pages dialog::backdrop{background:#171531ad}
+.reader-pages-bar{padding:10px 14px 10px 24px;font:800 20px/1 system-ui;background:#302d52;color:#fff}
+.reader-pages-bar button{margin-left:auto;background:#504b73}
+.reader-pages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(96px,100%),1fr));gap:12px;overflow-y:auto;overscroll-behavior:contain;padding:18px}
+.reader-pages-grid:has(>button:nth-child(2):last-child){width:min(100%,410px);box-sizing:border-box;align-self:center}
+.reader-pages-grid button{flex-direction:column;position:relative;padding:6px 6px 9px;min-width:0;gap:6px;background:#fff;color:#302d52;box-shadow:0 3px #cec6b8}
+.reader-pages-grid img{display:block;object-fit:contain;border-radius:13px;width:100%;aspect-ratio:1.2;background:#f8f5ec}
+.reader-pages-grid span{gap:3px;min-height:22px}
+.reader-pages .reader-pages-mark{position:absolute;top:-3px;right:7px;color:#543490;stroke:#fff;width:28px;height:32px}
+.guide-reader[data-night] .reader-pages,.guide-reader[data-night] .reader-pages dialog{background:#302d52;color:#fff}
+.reader-pages button:is([aria-pressed=true],[aria-current=page]){background:#ffce43;color:#282344;box-shadow:0 3px #d58a18}
 @keyframes guide-reader-pulse{50%{box-shadow:0 0 0 10px #ffe08a88}}
 @media (prefers-reduced-motion:reduce){.guide-reader-tool[data-echo="speak"]{animation:none}.guide-reader-text{transition:none}}
 .guide-reader-walk{margin:0;text-align:center;font:700 22px/1.4 Hahmlet,serif;color:#183e60}
