@@ -21,6 +21,15 @@
 .stem-choices button[aria-pressed=true]{border-color:#087977;box-shadow:0 5px #087977;background:#dbfff8}
 .stem-choices strong{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#126362;color:white}
 .stem-choices b{font-size:28px;padding:14px 36px}
+.stem-evidence figure{align-content:start;min-width:0;border-width:3px}
+.stem-evidence figure[data-speaking]{border-color:#087977}
+.stem-evidence figcaption{width:100%;display:grid;gap:8px}
+.stem-evidence figcaption b{font:800 16px/1.4 system-ui;color:#554b77}
+.stem-evidence .stem-line{display:flex;align-items:center;gap:12px;padding:10px 14px;text-align:left;min-height:64px;border:0;border-radius:16px;background:#f5f2ec;color:#302d52;font:600 1em/1.5 Lora,Georgia,serif;overflow-wrap:anywhere}
+.stem-evidence .stem-line svg{flex:none}
+.stem-evidence button.stem-line{background:#e0f6f3;box-shadow:inset 0 -3px #8bcdc6}
+.stem-evidence button.stem-line[aria-pressed=true]{background:#ffe590;box-shadow:inset 0 -3px #d58a18}
+.stem-evidence[data-spaced] .stem-line{word-spacing:.3em;letter-spacing:.04em}
 .stem-board :is(.stem-choices,.stem-evidence,.stem-desk) img{width:100%;height:clamp(140px,26vh,280px);object-fit:contain;border-radius:14px}
 .stem-desk{display:grid;grid-template-columns:2fr 3fr;gap:24px;align-items:center}
 .stem-desk label{display:block;text-align:left;margin:10px 0}

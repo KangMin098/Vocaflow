@@ -7,6 +7,7 @@ import type { StemPick, StemResult, StemSubmit, StemView } from '@/lib/play-cont
 import type { GuideBook, PlayClip } from './guide-types'
 import { GuideBookReader, type ReaderControls } from './GuideBookReader'
 import { useVoiceRecorder } from '../useVoiceRecorder'
+import { StemEvidence } from './StemEvidence'
 import './stem-journey.css'
 
 const labels = ['궁금해요', '이야기', '알아봐요', '정말일까?', '말하고 써요']
@@ -102,10 +103,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
       </>}
       {result && <>
         <p>{result.findCorrect ? '이야기의 단서를 찾았어.' : '첫 번째 단서를 다시 살펴보자.'} {result.reallyCorrect ? '그림으로 확인했어.' : '마지막 그림과 네가 고른 장면을 비교해 봐.'}</p>
-        <div className="stem-evidence">{result.evidence.map(n => <figure key={n}>
-          <img src={book.pages[n - 1].image} alt={book.pages[n - 1].imageAlt} />
-          <figcaption><b>{n}쪽</b> <span lang="en">{book.pages[n - 1].text}</span></figcaption>
-        </figure>)}</div>
+        <StemEvidence book={book} pages={result.evidence} play={play} stop={stop} childId={controls.childId} />
         <p>{result.writingMatched ? '책에서 연습한 표현을 썼어.' : '준비된 표현과 다르게 썼어. 그림과 네 문장을 함께 읽어 봐.'}</p>
         {writing.map((line, i) => <p lang="en" key={i}>{line}</p>)}
         <button type="button" className="stem-next" onClick={close}><BookOpen aria-hidden /> 책장으로</button>
