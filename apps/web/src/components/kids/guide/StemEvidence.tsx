@@ -5,7 +5,8 @@ import { ArrowRight, BookOpen, Mic, Play, Speech, Square, Trash2, Volume2, X } f
 import type { StemPick, StemQuestion } from '@/lib/play-content/stem-view'
 import type { GuideBook, PlayClip } from './guide-types'
 import { useVoiceRecorder } from '../useVoiceRecorder'
-import { readingSpace, useReaderSettings } from './ReaderSettings'
+import { echoPauseMs, sentenceWords } from '@/lib/play-content/sentences'
+import { readingSpace, speakingRatio, useReaderSettings } from './ReaderSettings'
 import { ReaderArt } from './ReaderArt'
 
 type Page = GuideBook['pages'][number]
@@ -18,7 +19,8 @@ function lines(page: Page) {
   return [{ text: page.text, audio: page.voice?.length ? null : page.audio }]
 }
 
-interface PracticeLine { text: string; audio: string; page: Page }
+const rounds = 3
+interface PracticeLine { seconds: number; text: string; audio: string; page: Page }
 
 function StemLinePractice({ line, play, stop, childId, close }: {
   line: PracticeLine; play: PlayClip; stop: () => void; childId: string; close: () => void
@@ -30,16 +32,24 @@ function StemLinePractice({ line, play, stop, childId, close }: {
   const waiting = recorder.status === 'requesting' || recorder.status === 'finalizing'
   const [speaking, setSpeaking] = useState<'book' | 'mine' | null>(null)
   const [failed, setFailed] = useState(false)
+  const [repeat, setRepeat] = useState<{ round: number; advance?: () => void } | null>(null)
   const generation = useRef(0)
+  useEffect(() => {
+    if (!repeat?.advance || prefs.manualTurns) return
+    const delay = echoPauseMs(line.seconds, sentenceWords(line.text).length, speakingRatio(prefs.extraTime))
+    const timer = setTimeout(repeat.advance, delay)
+    return () => clearTimeout(timer)
+  }, [repeat, line, prefs.manualTurns, prefs.extraTime])
   const focusTarget = useRef<string | null>(null)
   useLayoutEffect(() => {
     if (!focusTarget.current) return
-    const el = dialog.current?.querySelector<HTMLButtonElement>(speaking ? '.stem-stop' : focusTarget.current)
+    const el = dialog.current?.querySelector<HTMLButtonElement>(repeat?.advance ? '.stem-ready' : speaking ? '.stem-stop' : focusTarget.current)
     el?.focus()
-    if (!speaking) focusTarget.current = null
-  }, [speaking])
+    if (!speaking && !repeat) focusTarget.current = null
+  }, [speaking, repeat])
   function interrupt() {
     generation.current++
+    setRepeat(null)
     stop()
     setSpeaking(null)
     setFailed(false)
@@ -57,6 +67,23 @@ function StemLinePractice({ line, play, stop, childId, close }: {
       el.close()
     }
   }, [stop]) // eslint-disable-line react-hooks/exhaustive-deps
+  function rehearse(round: number) {
+    interrupt()
+    focusTarget.current = '.stem-repeat'
+    const id = generation.current
+    setRepeat({ round })
+    setSpeaking('book')
+    play(line.audio, { rate: prefs.speed, onEnd: ok => {
+      if (id !== generation.current) return
+      setSpeaking(null)
+      if (!ok) { setRepeat(null); setFailed(true); return }
+      setRepeat({ round, advance: () => {
+        if (id !== generation.current) return
+        if (round < rounds) rehearse(round + 1)
+        else interrupt()
+      } })
+    } })
+  }
   function listen(source: 'book' | 'mine', compare = false) {
     interrupt()
     focusTarget.current = compare ? '.stem-compare' : source === 'book' ? '.stem-model' : '.stem-take'
@@ -80,8 +107,12 @@ function StemLinePractice({ line, play, stop, childId, close }: {
     <img src={line.page.image} alt="" />
     <p lang="en" data-active={speaking === 'book' || undefined} style={{ fontSize: 24 * prefs.size }}>{line.text}</p>
     <div className="stem-practice-tools">
-      {speaking ? <button type="button" className="stem-stop" onClick={interrupt}><Square aria-hidden />{speaking === 'book' ? '책 소리' : '내 목소리'} 멈추기</button> : <>
+      {repeat ? <>
+        <button type="button" className="stem-stop" onClick={interrupt}><Square aria-hidden />멈추기</button>
+        {repeat.advance && <button type="button" className="stem-ready" onClick={repeat.advance}><Speech aria-hidden />다 말했어요</button>}
+      </> : speaking ? <button type="button" className="stem-stop" onClick={interrupt}><Square aria-hidden />{speaking === 'book' ? '책 소리' : '내 목소리'} 멈추기</button> : <>
         {!waiting && !recording && <button type="button" className="stem-model" onClick={() => listen('book')}><Volume2 aria-hidden />책 소리</button>}
+        {!waiting && !recording && <button type="button" className="stem-repeat" onClick={() => rehearse(1)}><Speech aria-hidden />{rounds}번 따라 말하기</button>}
         {recorder.recording && !recording && !waiting ? <>
           <button type="button" className="stem-take" onClick={() => listen('mine')}><Play aria-hidden />내 목소리</button>
           <button type="button" className="stem-compare" aria-label="책 소리 다음에 내 목소리 듣기" onClick={() => listen('book', true)}>
@@ -96,7 +127,7 @@ function StemLinePractice({ line, play, stop, childId, close }: {
         }}>{waiting ? <><X aria-hidden />녹음 취소</> : recording ? <><Square aria-hidden />녹음 끝내기</> : <><Mic aria-hidden />녹음하기</>}</button>}
       </>}
     </div>
-    <p role="status">{failed ? '재생하지 못했어. 다시 들어 봐.' : recorder.status === 'unavailable' ? '마이크 없이 소리 내어 말해 봐.' : '녹음은 이 기기에서만 들을 수 있고 연습을 닫으면 지워져.'}</p>
+    <p role="status">{repeat ? `${repeat.round} / ${rounds} · ${repeat.advance ? '이제 소리 내어 말해 봐.' : '책 소리를 들어 봐.'}` : failed ? '재생하지 못했어. 다시 들어 봐.' : recorder.status === 'unavailable' ? '마이크 없이 소리 내어 말해 봐.' : '녹음은 이 기기에서만 들을 수 있고 연습을 닫으면 지워져.'}</p>
   </dialog>
 }
 
@@ -219,6 +250,7 @@ export function StemEvidence({ book, pages, play, stop, childId, onOpen, reviewi
           </button>}
           {clips.map(({ text, audio }, i) => {
             const id = n + '-' + i
+            const clear = page.voice?.[i]?.clear
             const selected = active?.id === id
             return audio ? <Fragment key={id}><button type="button" className="stem-line" aria-pressed={selected}
               onClick={() => listen(n, clips, i)}>
@@ -226,13 +258,13 @@ export function StemEvidence({ book, pages, play, stop, childId, onOpen, reviewi
               <span className="kids-sr">{n}쪽 {i + 1}번째 {selected ? '멈추기' : '듣기'} </span>
               <span lang="en">{text}</span>
             </button>
-            {page.voice?.[i]?.clear && heard.has(id + audio) && <button type="button" className="stem-practice-open"
+            {clear && heard.has(id + audio) && <button type="button" className="stem-practice-open"
               aria-label={`${n}쪽 ${i + 1}번째 문장 따라 말하기`} onClick={() => {
                 ticket.current++
                 stop()
                 setActive(null)
                 setFailed(false)
-                setPractice({ page, text, audio })
+                setPractice({ page, text, audio, seconds: clear.seconds })
               }}><Speech aria-hidden /> 따라 말하기</button>}
             </Fragment> : <div className="stem-line" key={id}>
               <BookOpen size={24} aria-hidden /><span className="kids-sr">글로 읽기 </span><span lang="en">{text}</span>

@@ -75,7 +75,8 @@
 .stem-practice p[lang=en]{padding:8px;border-radius:12px;font:700 24px/1.4 Lora,Georgia,serif;line-height:calc(1.5em + var(--reader-line-gap));overflow-wrap:anywhere}
 .stem-practice p[data-active]{background:#ffdf7d}
 .stem-practice-tools{flex-wrap:wrap;background:#302d52;border-radius:24px;padding:12px}
-.stem-practice-tools button{background:white}
+.stem-practice-tools button{background:white;min-width:64px;min-height:64px}
+.stem-practice-tools .stem-repeat,.stem-practice-tools .stem-ready{background:#57dfd1}
 .stem-practice-tools .stem-compare{background:#ffc93c}
 .stem-practice p[role=status]{font:600 16px/1.5 system-ui}
 

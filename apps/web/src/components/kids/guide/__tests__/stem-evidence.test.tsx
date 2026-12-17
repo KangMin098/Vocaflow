@@ -97,6 +97,35 @@ it('offers practice only after a matching clear sentence ends successfully', asy
   expect(host.querySelectorAll('.stem-practice-open')).toHaveLength(1)
 })
 
+it.each([true, false])('rehearses the heard clear line three times with manual turns %s', async manualTurns => {
+  vi.useFakeTimers()
+  try {
+    localStorage.setItem('everyen-play-reader:v1:stem-listener', JSON.stringify({ manualTurns, extraTime: true }))
+    const click = (selector: string) => act(async () => host.querySelector<HTMLButtonElement>(selector)!.click())
+    await click('button.stem-line')
+    await act(async () => play.mock.calls[0][1].onEnd(true))
+    await click('.stem-practice-open')
+    await click('.stem-repeat')
+    for (let round = 1; round <= 3; round++) {
+      expect(play.mock.calls[round][0]).toBe('/one')
+      await act(async () => play.mock.calls[round][1].onEnd(true))
+      await act(async () => { vi.advanceTimersByTime(manualTurns ? 30000 : 1999) })
+      expect(host.querySelector('.stem-ready')).toBeTruthy()
+      expect(play).toHaveBeenCalledTimes(round + 1)
+      if (manualTurns) await click('.stem-ready')
+      else await act(async () => { vi.advanceTimersByTime(1) })
+    }
+    expect(host.querySelector('.stem-repeat')).toBeTruthy()
+    await click('.stem-repeat')
+    await act(async () => play.mock.calls[4][1].onEnd(false))
+    expect(host.querySelector('.stem-ready')).toBeNull()
+    await click('.stem-repeat')
+    await click('.stem-stop')
+    await act(async () => play.mock.calls[5][1].onEnd(true))
+    expect(host.querySelector('.stem-ready')).toBeNull()
+  } finally { vi.useRealTimers() }
+})
+
 it('compares at native recording speed and discards interrupted or failed sequences', async () => {
   const click = (selector: string) => act(async () => host.querySelector<HTMLButtonElement>(selector)!.click())
   await act(async () => buttons()[0].click())
