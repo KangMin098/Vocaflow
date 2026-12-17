@@ -24,15 +24,20 @@ function pages(dir: string): string[] {
   )
 }
 describe('관리자 화면 소속과 호환 경로', () => {
-  it('8개 상위와 30개 하위를 유지하며 코퍼스·진단·기준 책임을 분리한다', () => {
-    expect(ADMIN_SECTIONS).toHaveLength(8)
-    // 22 → 23 (2026-10-31 · c82eb8b7c): 학습자 영역에 「학습지도」 작업 공간(learners.learning-map · /admin/csat/learning-map) 추가
-    // 23 → 24 (2026-11-22 ⑥): 학습자 영역에 「기출 학습 지표」(learners.csat-metrics · /admin/csat/metrics) 추가
-    // 24 → 28 (2026-12-05 구간 설계 ⑦-1): 「커리큘럼」 영역(공급 지도·단계 정의·연령 적합성 판정·공개 화면 미리보기) 추가
-    // 28 → 30 (2026-12-13): 교재 제작 영역에 「everyEn Play 공장」(factory.play · /admin/play)과 「Play 큐레이션」(factory.play-curation · /admin/play/curation)
-    expect(ADMIN_SECTIONS.flatMap(section => section.workspaces)).toHaveLength(30)
-    expect(getAdminLocation('/admin/play/curation')?.workspace?.id).toBe('factory.play-curation')
-    expect(getAdminLocation('/admin/play/preview/x')?.workspace?.id).toBe('factory.play')
+  it('9개 상위와 34개 하위를 유지하며 코퍼스·진단·기준 책임을 분리한다', () => {
+    expect(ADMIN_SECTIONS).toHaveLength(9)
+    expect(ADMIN_SECTIONS.flatMap(section => section.workspaces)).toHaveLength(34)
+    expect(getAdminLocation('/admin/play/curation')?.workspace?.id).toBe('play.curation')
+    expect(getAdminLocation('/admin/play/preview/x')?.workspace?.id).toBe('play.factory')
+    expect(getAdminLocation('/admin/play/curation/dev-release')?.workspace?.id).toBe('play.release')
+    expect(getAdminLocation('/admin/play/review-sheet')?.workspace?.id).toBe('play.review')
+    expect(getAdminLocation('/admin/csat/new/fast')?.workspace?.id).toBe('factory.studio')
+    expect(getAdminLocation('/admin/csat/review')?.workspace?.id).toBe('factory.review')
+    for (const section of ADMIN_SECTIONS.filter(s => s.id === 'play' || s.id === 'factory')) {
+      for (const workspace of section.workspaces) {
+        expect(getAdminLocation(workspace.href)?.section.id).toBe(section.id)
+      }
+    }
     expect(ADMIN_SECTIONS[1]?.id).toBe('curriculum')
     expect(getAdminLocation('/admin/curriculum/rungs')?.workspace?.id).toBe('curriculum.rungs')
     expect(getAdminLocation('/admin/curation')?.section.id).toBe('content')

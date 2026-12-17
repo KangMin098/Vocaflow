@@ -12,7 +12,6 @@ import { BookOpenText, Gauge } from 'lucide-react'
 import Link from 'next/link'
 
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
-import { PlayPipelinePanel } from '@/components/admin/PlayPipelinePanel'
 import { FactoryMap } from '@/components/admin/factory/FactoryMap'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { loadFactoryLine } from '@/lib/csat/factory'
@@ -50,11 +49,13 @@ export default async function AdminCsatPage() {
       </div>
 
       <FactoryMap stages={line.stages} pick={pick} loadError={line.loadError} />
-      <PlayPipelinePanel pipeline="worksheet" />
 
       <Link href="/admin/csat/details" className={`${linkCls} w-fit`}>
         <Gauge size={15} strokeWidth={1.9} aria-hidden />
         숫자로 자세히 보기 — 운영자용 현황판
+      </Link>
+      <Link href="/admin/play?panel=worksheet" className={`${linkCls} w-fit`}>
+        Play 워크시트 연결 현황
       </Link>
     </div>
   )

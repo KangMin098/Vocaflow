@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   BookOpenText,
+  CirclePlay,
   Compass,
   Factory,
   Gauge,
@@ -16,8 +17,8 @@ import {
 } from 'lucide-react'
 import { ADMIN_SECTIONS, getAdminLocation } from '@/lib/admin/navigation'
 
-const ICONS = [Gauge, MapIcon, Library, Factory, BookOpenText, Users, Compass, ShieldCheck]
-/** Compatibility export for source audits. Only the seven parent entries appear in the rail. */
+const ICONS = [Gauge, MapIcon, Library, Factory, CirclePlay, BookOpenText, Users, Compass, ShieldCheck]
+/** Compatibility export for source audits. Only the parent entries appear in the rail. */
 export const SIDEBAR_NAV = [
   {
     label: null,
@@ -49,7 +50,7 @@ export function AdminSidebar() {
         <ShieldCheck size={19} aria-hidden /> everyEn{' '}
         <span className="font-mono text-[11px] text-[var(--t2)]">Admin</span>
       </Link>
-      <nav aria-label="관리자 업무 영역" className="flex-1 px-3 py-4">
+      <nav aria-label="관리자 업무 영역" className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
         <ul className="flex flex-col gap-1">
           {ADMIN_SECTIONS.map((section, index) => {
             const Icon = ICONS[index]!

@@ -123,16 +123,6 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
     "description": "제작 기준과 실제 조회 범위를 확인하고 공정을 이어갑니다.",
     "workspaces": [
       {
-        "id": "factory.play",
-        "label": "everyEn Play 공장",
-        "href": "/admin/play"
-      },
-      {
-        "id": "factory.play-curation",
-        "label": "Play 큐레이션",
-        "href": "/admin/play/curation"
-      },
-      {
         "id": "factory.overview",
         "label": "제작 현황",
         "href": "/admin/csat",
@@ -169,7 +159,6 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
           "/admin/csat/covers",
           "/admin/csat/new",
           "/admin/csat/press",
-          "/admin/csat/review",
           "/admin/csat/sources",
           "/admin/csat/sourcing"
         ],
@@ -200,11 +189,6 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
             "href": "/admin/csat/authoring"
           },
           {
-            "id": "review",
-            "label": "검수",
-            "href": "/admin/csat/review"
-          },
-          {
             "id": "covers",
             "label": "표지",
             "href": "/admin/csat/covers"
@@ -217,12 +201,50 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
         ]
       },
       {
+        "id": "factory.studio",
+        "label": "교재 스튜디오",
+        "href": "/admin/csat/new/fast"
+      },
+      {
+        "id": "factory.review",
+        "label": "내용 검수",
+        "href": "/admin/csat/review"
+      },
+      {
         "id": "factory.catalog",
         "label": "발행 교재",
         "href": "/admin/csat/catalog",
         "paths": [
           "/admin/csat/catalog"
         ]
+      }
+    ]
+  },
+  {
+    "id": "play",
+    "label": "everyEn Play",
+    "href": "/admin/play",
+    "description": "학습 유닛을 만들고 원천 자료와 검수·개발 발행 현황을 확인합니다.",
+    "workspaces": [
+      {
+        "id": "play.factory",
+        "label": "Play 공장",
+        "href": "/admin/play"
+      },
+      {
+        "id": "play.curation",
+        "label": "Play 큐레이션",
+        "href": "/admin/play/curation"
+      },
+      {
+        "id": "play.review",
+        "label": "검수 관리",
+        "href": "/admin/play/review-sheet"
+      },
+      {
+        "id": "play.release",
+        "label": "개발 발행 현황",
+        "href": "/admin/play/curation/dev-release"
       }
     ]
   },
@@ -623,7 +645,7 @@ const OWNERS: readonly [string, string][] = [
     (value): [string, string] => [`/admin/${value}`, 'content']
   ),
   ['/admin/csat', 'factory'],
-  ['/admin/play', 'factory'],
+  ['/admin/play', 'play'],
   ...['vocabulary', 'vocab', 'pending-words', 'vrl', 'topic-corpus'].map((value): [string, string] => [
     `/admin/${value}`,
     'words',
