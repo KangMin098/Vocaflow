@@ -43,3 +43,17 @@
 .stem-revisit button:first-child:not(:only-child){background:#e8e5f6;color:#302d52}
 .stem-open-page{justify-self:center}
 .stem-revisit button:enabled:hover,.stem-open-page:hover{background:#57dfd1;color:#242541}
+
+.stem-practice-open,.stem-practice button,.stem-practice header,.stem-practice-tools{display:flex;align-items:center;justify-content:center;gap:10px}
+.stem-practice-open,.stem-practice button{border:0;border-radius:18px;padding:10px 14px;background:#57dfd1;color:#242541;font:800 17px/1.3 system-ui}
+.stem-practice{width:min(94vw,620px);max-width:94vw;max-height:94dvh;box-sizing:border-box;border:0;border-radius:28px;margin:auto;padding:16px;background:#fffaf0;color:#302d52;overscroll-behavior:contain;text-align:center}
+.stem-practice::backdrop{background:#171531b8}
+.stem-practice header{font:800 22px/1.3 system-ui;text-align:left}
+.stem-practice header button{margin-left:auto;background:#e8e5f6}
+.stem-practice img{max-width:100%;max-height:26dvh;border-radius:14px;object-fit:contain}
+.stem-practice p[lang=en]{padding:8px;border-radius:12px;font:700 24px/1.4 Lora,Georgia,serif;overflow-wrap:anywhere}
+.stem-practice p[data-active]{background:#ffdf7d}
+.stem-practice-tools{flex-wrap:wrap;background:#302d52;border-radius:24px;padding:12px}
+.stem-practice-tools button{background:white}
+.stem-practice-tools .stem-compare{background:#ffc93c}
+.stem-practice p[role=status]{font:600 16px/1.5 system-ui}

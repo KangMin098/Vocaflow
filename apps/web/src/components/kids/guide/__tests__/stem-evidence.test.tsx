@@ -3,10 +3,12 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { useVoiceRecorder } from '../../useVoiceRecorder'
 import { StemEvidence } from '../StemEvidence'
 import type { GuideBook } from '../guide-types'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+vi.mock('../../useVoiceRecorder', () => ({ useVoiceRecorder: vi.fn() }))
 let host: HTMLDivElement, root: Root
 const clip = (url: string) => ({ url, seconds: 1, sha256: 'a'.repeat(64) })
 const first = {
@@ -20,6 +22,7 @@ const book: GuideBook = {
 const play = vi.fn(), stop = vi.fn()
 const buttons = () => host.querySelectorAll<HTMLButtonElement>('button.stem-line')
 beforeEach(async () => {
+  vi.mocked(useVoiceRecorder).mockReturnValue({ status: 'ready', recording: 'blob:mine', unavailableReason: null, start: vi.fn(), stopRecording: vi.fn(), cancel: vi.fn() })
   localStorage.setItem('everyen-play-reader:v1:stem-listener', JSON.stringify({ speed: 1.2 }))
   host = document.createElement('div')
   document.body.append(host)
@@ -61,4 +64,44 @@ it('stops on the second tap and clears the active scene when hidden', async () =
     expect(host.querySelector('[data-speaking]')).toBeNull()
     expect(stop).toHaveBeenCalledTimes(4)
   } finally { visibility.mockRestore() }
+})
+
+it('offers practice only after a matching clear sentence ends successfully', async () => {
+  for (const [index, ok] of [[1, true], [0, false]] as const) {
+    await act(async () => buttons()[index].click())
+    await act(async () => play.mock.calls.at(-1)![1].onEnd(ok))
+    expect(host.querySelector('.stem-practice-open')).toBeNull()
+  }
+  await act(async () => buttons()[0].click())
+  expect(host.querySelector('.stem-practice-open')).toBeNull()
+  await act(async () => play.mock.calls.at(-1)![1].onEnd(true))
+  expect(host.querySelectorAll('.stem-practice-open')).toHaveLength(1)
+})
+
+it('compares at native recording speed and discards interrupted or failed sequences', async () => {
+  const click = (selector: string) => act(async () => host.querySelector<HTMLButtonElement>(selector)!.click())
+  await act(async () => buttons()[0].click())
+  await act(async () => play.mock.calls[0][1].onEnd(true))
+  await click('.stem-practice-open')
+  expect(host.querySelector('.stem-practice p')?.textContent).toBe('One.')
+  play.mockClear()
+  await click('.stem-compare')
+  await click('.stem-stop')
+  await act(async () => play.mock.calls[0][1].onEnd(true))
+  expect(play).toHaveBeenCalledTimes(1)
+  await click('.stem-compare')
+  await act(async () => play.mock.calls[1][1].onEnd(false))
+  expect(play).toHaveBeenCalledTimes(2)
+  await click('.stem-compare')
+  expect(play.mock.calls[2][0]).toBe('/one')
+  expect(play.mock.calls[2][1].rate).toBe(1.2)
+  await act(async () => play.mock.calls[2][1].onEnd(true))
+  expect(play.mock.calls[3][0]).toBe('blob:mine')
+  expect(play.mock.calls[3][1].rate).toBe(1)
+  await act(async () => play.mock.calls[3][1].onEnd(true))
+  await click('.stem-compare')
+  await click('.stem-practice header button')
+  await act(async () => play.mock.calls[4][1].onEnd(true))
+  expect(play).toHaveBeenCalledTimes(5)
+  expect(host.querySelector('.stem-practice')).toBeNull()
 })
