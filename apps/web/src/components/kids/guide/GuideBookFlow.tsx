@@ -19,7 +19,7 @@ import { GuideCheck } from './GuideCheck'
 import { GuideCompare } from './GuideCompare'
 import { GuideLinkCard } from './GuideLinkCard'
 import { GuideDictation } from './GuideDictation'
-import { dictationPage, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
+import { dictationPage, dictationSources, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import { pushOutbox, type GuideOutboxItem } from '@/lib/play-content/guide-outbox'
 import './guide.css'
 import './guide-flow.css'
@@ -71,9 +71,7 @@ export function GuideBookFlow({ book, childId, actions, shortOnTime = false, rer
   const readAt = useRef(now().toISOString())
   const checkedRef = useRef('')
   const [dictating, setDictating] = useState(false)
-  // 받아쓰기 쪽: 낭독 있는 짧은 한 문장 쪽(없으면 권하지 않는다)
-  // 받아쓰기는 또렷한 낭독(clear)만 — 두 벌이 있는 쪽은 한 문장 clear 가 있을 때만 소리, story 로 대신하지 않는다(계약 §10)
-  const dictationPages = useMemo(() => book.pages.map(p => ({ text: p.text, audio: p.voice ? (p.voice.length === 1 ? p.voice[0].clear?.url ?? null : null) : p.audio })), [book.pages])
+  const dictationPages = useMemo(() => dictationSources(book.pages, book.twoVoice), [book.pages, book.twoVoice])
   const dictationAt = useMemo(() => dictationPage(dictationPages), [dictationPages])
   const acted = useRef(false)
   // 순간 기록은 읽고-고쳐-쓰기라 한 줄로 세운다(겹치면 앞선 기록이 지워진다)

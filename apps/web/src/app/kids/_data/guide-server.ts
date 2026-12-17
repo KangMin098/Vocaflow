@@ -72,24 +72,29 @@ interface BookRow { id: string; title: string; illustrations: { url?: string; al
 export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolean): GuideBook | null {
   const level = Number(row.elements.level)
   if (!Number.isInteger(level) || level < 1 || level > 6) return null
-  const ills = [...(book.illustrations ?? [])].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0)).filter(ill => typeof ill.url === 'string')
-  if (!ills.length) return null
+  const sorted = [...(book.illustrations ?? [])].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0))
+  const v2 = readNarrationV2(row.elements)
+  // 오늘의 책과 같은 연출표 순번. 그림 주소 누락으로 뒷쪽 소리가 한 칸씩 밀리지 않게 한다.
+  const ills = v2 ? sorted.filter(ill => ill.alt?.trim()) : sorted
+  if (!ills.length || ills.some(ill => !ill.url?.trim())) return null
   const narration = new Map((row.elements.narration ?? []).map(item => [item.page, item.audio]))
   const words = new Map((row.elements.page_words ?? []).map(item => [item.page, item.text]))
   // 쪽 글: 꾸러미의 쪽 글이 있으면 그것, 없으면 원작 쪽 글(StoryWeaver 삽화 alt = 그 쪽 본문).
   // 두 벌 낭독: 쪽마다 문장 목록. 해시·길이가 없는 클립은 readNarrationV2 가 버린다.
-  const v2 = readNarrationV2(row.elements)
   const clip = (c: { url: string; sha256: string; seconds: number } | undefined): GuideVoiceClip | null => c && /^https?:\/\//.test(c.url) ? { url: c.url, sha256: c.sha256.toLowerCase(), seconds: c.seconds } : null
   const voiceOf = (page: number): GuideVoiceSentence[] | undefined => {
     const list = v2?.sentences.filter(s => s.page === page).map(s => ({ text: s.text, story: clip(s.story), clear: clip(s.clear) }))
     return list && list.length ? list : undefined
   }
   const pages = ills.map((ill, i) => {
-    const voice = voiceOf(i + 1)
-    return { image: ill.url!, imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text: words.get(i + 1) ?? ill.alt?.trim() ?? '', audio: narration.get(i + 1) ?? null, ...(voice ? { voice } : {}) }
+    const text = words.get(i + 1) ?? ill.alt?.trim() ?? ''
+    const list = voiceOf(i + 1)
+    const clean = (s: string) => s.trim().replace(/\s+/g, ' ')
+    const voice = list && clean(list.map(v => v.text).join(' ')) === clean(text) ? list : undefined
+    return { image: ill.url!, imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text, audio: narration.get(i + 1) ?? null, ...(voice ? { voice } : {}) }
   })
-  const voiced = (page: GuideBookPage) => !!page.audio || (!!page.voice && page.voice.every(s => s.story || s.clear))
-  const twoVoice = pages.some(page => page.voice)
+  const voiced = (page: GuideBookPage) => page.voice ? page.voice.every(s => s.story || s.clear) : !!page.audio
+  const twoVoice = !!v2?.sentences.length
   const guide = row.elements.guide ? toGuideView(row.book_id, row.revision, row.elements.guide, pages.length) : null
   return { id: row.book_id, title: book.title, revision: row.revision, level, pages, narrationMissing: !pages.every(voiced), ...(twoVoice ? { twoVoice, clearMissing: pages.some(page => !page.voice || page.voice.some(s => !s.clear)) } : {}), devOnly, guide, meet: premeetWords(row.elements, pages, guide?.island ?? 3), names: readPremeet(row.elements).names.slice(0, 6) }
 }

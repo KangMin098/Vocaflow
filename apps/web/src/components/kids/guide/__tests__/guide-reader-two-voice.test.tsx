@@ -26,6 +26,15 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('never joins a partial page when a sentence has neither voice', async () => {
+    const play = vi.fn()
+    const b = book()
+    b.pages[0].voice![1] = { text: 'I fly in my sleep.', story: null, clear: null }
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    await act(async () => btn('이 쪽 다시 듣기').click())
+    expect(play).not.toHaveBeenCalled()
+    expect(host.querySelector('[role="status"]')?.textContent).toContain('재생하지 못했어요')
+  })
   it('follows narration, applies speed during playback and holds the last sentence', async () => {
     const play = vi.fn()
     const controls = { childId: 'speed-test', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }

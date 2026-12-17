@@ -4,7 +4,7 @@
 // 처음 한 번은 저절로 들려주고, 다시 듣기는 몇 번이든 되지만 허용 횟수를 넘기면 도움으로 센다(서버가 같은 규칙으로 판정).
 // 맞고 틀림은 서버가 책 본문으로 다시 판정한다. 틀려도 꾸짖지 않고 들은 문장을 함께 보여 준다.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, Ear, PenLine, Puzzle, Rows3, Sparkles, Undo2, Volume2 } from 'lucide-react'
+import { ArrowRight, Ear, PenLine, Puzzle, Rows3, CircleCheck, Undo2, Volume2 } from 'lucide-react'
 import { dictationTask, wordsOf, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import type { PlayClip } from './guide-types'
 import './guide-dictation.css'
@@ -39,7 +39,7 @@ export function GuideDictation({ pages, page, seed, play, onAnswer, onDone, kore
 
   if (!kind) {
     return <section className="guide-dictation" aria-label="받아쓰기 고르기">
-      <p className="guide-dictation-ask break-keep" aria-label="한 쪽을 다시 듣고 받아써 볼까?"><Ear size={28} aria-hidden />{korean && ' 한 쪽을 다시 듣고 받아써 볼까?'}</p>
+      <p className="guide-dictation-ask break-keep" aria-label="한 문장을 다시 듣고 받아써 볼까?"><Ear size={28} aria-hidden />{korean && ' 한 문장을 다시 듣고 받아써 볼까?'}</p>
       <div className="guide-dictation-choices">
         {CHOICES.map(({ kind: k, label, Icon }) => <button key={k} type="button" className="guide-dictation-choice break-keep" onClick={() => setKind(k)} aria-label={label}><Icon size={32} aria-hidden />{korean && label}</button>)}
       </div>
@@ -82,7 +82,7 @@ export function GuideDictation({ pages, page, seed, play, onAnswer, onDone, kore
     </div>}
     {result && <div className="guide-dictation-after" role="status">
       {korean ? <p className="break-keep">{result === 'right' ? '귀가 잘 들었네!' : '들은 문장은 이거였어. 같이 한 번 더 들어 보자.'}</p>
-        : <p className="guide-dictation-mark" data-result={result} aria-label={result === 'right' ? '귀가 잘 들었네' : '들은 문장'}>{result === 'right' ? <Sparkles size={40} aria-hidden /> : <Ear size={40} aria-hidden />}</p>}
+        : <p className="guide-dictation-mark" data-result={result} aria-label={result === 'right' ? '귀가 잘 들었네' : '들은 문장'}>{result === 'right' ? <CircleCheck size={40} aria-hidden /> : <Ear size={40} aria-hidden />}</p>}
       <p className="guide-dictation-heard" lang="en">{pages[page].text}</p>
       <button type="button" className="guide-next" onClick={onDone} aria-label="다음">{korean ? '다음' : <ArrowRight size={36} aria-hidden />}</button>
     </div>}

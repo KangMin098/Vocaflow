@@ -4,12 +4,41 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({}) }))
 import { bundleToGuideBook } from '../guide-server'
+import { dictationPage, dictationSources, judgeDictation } from '@/lib/play-content/guide-dictation'
 
 const clip = (n: string, sha = 'a'.repeat(64)) => ({ url: `https://store/${n}.wav`, sha256: sha, seconds: 2, model: 'm', voice: 'v', style: '', made_at: '2026-12-16' })
 const row = (sentences: unknown[]) => ({ book_id: 'b', status: 'draft', revision: 1, elements: { level: 1, narration_v2: { schema: 'vocaflow/play-narration@2', direction: {}, sentences } } })
 const book = { id: 'b', title: 'Sleep', illustrations: [{ url: '/1.jpg', alt: 'Hello bird. I fly.', idx: 0 }, { url: '/2.jpg', alt: 'Night.', idx: 1 }] }
 
 describe('bundleToGuideBook — narration_v2', () => {
+  it('keeps the script numbering across a wordless insert and rejects a missing illustration', () => {
+    const input = row([{ id: 's2', page: 2, text: 'Night.', clear: clip('night') }])
+    const inserted = { ...book, illustrations: [...book.illustrations, { idx: 0.5, alt: ' ', url: '/extra' }] }
+    const output = bundleToGuideBook(input, inserted, true)!
+    expect(output.pages).toHaveLength(2)
+    expect(output.pages[1]).toMatchObject({ image: '/2.jpg', voice: [{ text: 'Night.' }] })
+    expect(bundleToGuideBook(input, { ...book, illustrations: [{ alt: 'Hello bird. I fly.' }, book.illustrations[1]] }, true)).toBeNull()
+  })
+  it('does not play an incomplete script against the original page', () => {
+    const output = bundleToGuideBook(row([{ id: 's1', page: 1, text: 'Hello bird.', clear: clip('bird') }]), book, true)!
+    expect(output.pages[0].voice).toBeUndefined()
+    expect(output.clearMissing).toBe(true)
+  })
+  it('grades the same short clear sentence heard on a multi-sentence page without legacy audio', () => {
+    const input = row([
+      { id: 'a', page: 1, text: 'Look at me.', story: clip('a') },
+      { id: 'b', page: 1, text: 'A little bird flies.', clear: clip('b') },
+      { id: 'c', page: 1, text: 'It flies away.', clear: clip('c') },
+    ])
+    const output = bundleToGuideBook(input, { ...book, illustrations: [{ url: '/1', alt: 'Look at me. A little bird flies. It flies away.' }] }, true)!
+    const sources = dictationSources([...output.pages, { text: 'One two three.', audio: '/legacy' }], output.twoVoice)
+    const target = sources[dictationPage(sources)]
+    expect(sources[1].audio).toBeNull()
+    expect(target).toEqual({ text: 'It flies away.', audio: clip('c').url })
+    expect(judgeDictation('build-sentence', target.text, ['It', 'flies', 'away'])).toBe(true)
+    expect(judgeDictation('build-sentence', target.text, ['Look', 'at', 'me'])).toBe(false)
+    expect(dictationSources([{ text: 'One two three.', audio: '/legacy' }])[0].audio).toBe('/legacy')
+  })
   it('groups sentences per page with story/clear, keeps old page audio absent', () => {
     const out = bundleToGuideBook(row([
       { id: 'p01s1', page: 1, text: 'Hello bird.', speaker: 'narrator', story: clip('s1'), clear: clip('c1') },
@@ -33,7 +62,7 @@ describe('bundleToGuideBook — narration_v2', () => {
     expect(out.narrationMissing).toBe(true)
   })
   it('clips without a valid hash are dropped (contract: unverifiable clip = no sound)', () => {
-    const out = bundleToGuideBook(row([{ id: 'p01s1', page: 1, text: 'Hello bird.', speaker: 'narrator', clear: clip('c1', 'nothex') }]) as never, book, true)!
+    const out = bundleToGuideBook(row([{ id: 'p01s1', page: 1, text: 'Hello bird. I fly.', speaker: 'narrator', clear: clip('c1', 'nothex') }]) as never, book, true)!
     expect(out.pages[0].voice?.[0].clear).toBeNull()
   })
   it('without narration_v2 the book reads as before (no twoVoice)', () => {

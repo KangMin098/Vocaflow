@@ -9,7 +9,7 @@ import { checkedValue, judgeGuideCheck, laterLine, replyChoices } from '@/lib/pl
 import { emptyMoments, weekMoments, finishedBookIds, isReread, type GuideMomentsPort, type GuideMomentsRecord, type GuideMomentsRow, acceptMet, metForReview } from '@/lib/play-content/guide-moments'
 import { STORY_MEET } from '@/lib/play-content/story-meet'
 import { koreanChildText } from '@/lib/play-content/scope'
-import { dictationAssisted, dictationPage, judgeDictation, GUIDE_DICTATION_KINDS, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
+import { dictationAssisted, dictationPage, dictationSources, judgeDictation, GUIDE_DICTATION_KINDS, type GuideDictationKind } from '@/lib/play-content/guide-dictation'
 import { responseTooLarge } from '@/lib/play-content/response-limits'
 import type { GuideBook } from './guide-server'
 import type { ExplorationUnit } from '@/lib/play-factory/stem'
@@ -211,11 +211,12 @@ export async function checkGuideDictation(childId: string, bookId: string, readA
   const book = (await loadGuideBooks(childId)).find(item => item.id === bookId)
   const found = book && await loadGuidePack(bookId, childId)
   if (!book || !found) throw bad()
-  const page = dictationPage(book.pages)
+  const sources = dictationSources(book.pages, book.twoVoice)
+  const page = dictationPage(sources)
   if (page < 0) throw bad()
   const row = await rowFor(store, childId, bookId, readAt, found.revision)
   if (row.moments.dictation) return { correct: row.moments.dictation.correct }
-  const correct = judgeDictation(kind, book.pages[page].text, response)
+  const correct = judgeDictation(kind, sources[page].text, response)
   row.moments.dictation = { kind, page, firstResponse: response.slice(0, 40), correct, assisted: dictationAssisted(replays), replays }
   await store.save(row)
   return { correct }

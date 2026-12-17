@@ -30,6 +30,21 @@ export function dictationPage(pages: readonly { text: string; audio: string | nu
   return best
 }
 
+interface DictationSource {
+  text: string
+  audio: string | null
+  voice?: readonly { text: string; clear: { url: string } | null }[]
+}
+
+/** 화면과 서버가 같은 쪽·문장을 고른다. 판 2는 clear만, 이전 판은 한 문장 쪽 낭독만 쓴다. */
+export function dictationSources(pages: readonly DictationSource[], twoVoice = false) {
+  return pages.map(page => {
+    if (!page.voice && !twoVoice) return { text: page.text, audio: page.audio }
+    const clips = (page.voice ?? []).map(s => ({ text: s.text, audio: s.clear?.url ?? null }))
+    return clips[dictationPage(clips)] ?? { text: page.text, audio: null }
+  })
+}
+
 /** 비울 낱말: 세 글자 이상 중 가장 긴 것(같으면 뒤쪽 — 문장 끝 내용어가 많다). */
 export function blankIndex(words: readonly string[]): number {
   let at = -1

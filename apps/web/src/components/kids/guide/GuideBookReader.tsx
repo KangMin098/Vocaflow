@@ -160,14 +160,16 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
   }
   function clips(clear: boolean, start = 0, end = voice?.length ?? 0) {
     if (!voice) return audio ? [{ url: audio, index: -1 }] : []
-    return voice.flatMap((v, index) => {
+    const items = voice.flatMap((v, index) => {
       const url = clear ? v.clear?.url : v.story?.url ?? v.clear?.url
       return index >= start && index < end && url ? [{ url, index }] : []
     })
+    // 중간 문장이 빠진 쪽·문단을 이어 붙이지 않는다. 온전한 한 문장은 따로 들을 수 있다.
+    return items.length === end - start ? items : []
   }
   function playPage(all = false) {
     const list = clips(false)
-    if (all && (!list.length || (voice && list.length !== voice.length))) { interrupt(); setFailed(true); return }
+    if (!list.length) { interrupt(); setFailed(true); return }
     sequence(list, 'voice', () => {
       if (all && page + 1 < book.pages.length) go(page + 1, true)
     }, all)
@@ -179,7 +181,9 @@ export function GuideBookReader({ book, island, play, stop, startPage = 0, onPag
     let start = 0
     for (const block of paragraphs) {
       if (selected < start + block.length) {
-        sequence(clips(false, start, start + block.length), 'voice')
+        const list = clips(false, start, start + block.length)
+        if (!list.length) { interrupt(); setFailed(true); return }
+        sequence(list, 'voice')
         return
       }
       start += block.length
