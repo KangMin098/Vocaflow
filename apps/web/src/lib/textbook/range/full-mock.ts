@@ -9,6 +9,12 @@ const seq=['A → B → C','B → C → A','C → A → B','B → A → C','C �
 export function fullMock(seed:Unit,k:number):Unit{
  if(seed.id!==37||!Number.isInteger(k)||k<0||k>3)throw Error('mock_round')
  const items=seed.steps.slice(0,17).map((a,i)=>({...a,prompt:a.prompt+' ['+weight(i+1)+'점]'}))
+ if(k===1){
+  items[12]!.prompt='13번  방송에서 언급한 세 무리 중 가장 먼저 오는 무리를 한국어로 적으세요. ['+weight(13)+'점]'
+  items[12]!.why='말은 마지막이고 무용수는 악대 뒤를 따른다. 따라서 언급된 세 무리 중 악대가 가장 먼저 온다.'
+  items[13]!.prompt='14번  예약을 취소한 손님들을 위해 미리 준비해 둔 식사는 모두 몇 개인가요? ['+weight(14)+'점]'
+  items[13]!.why='취소한 손님 6명이 한 끼씩 주문했으므로 6개다. 24개는 예약을 유지한 손님들의 몫이다.'
+ }
  const v=(a:string,b:string,c:string,d:string)=>[a,b,c,d][k]!
  const city=v('Bayfield','Stonebridge','Elm Point','Westmere')
  const object=v('a portable sound recorder','a digital microscope','an underwater camera','a pocket weather station')
@@ -39,7 +45,7 @@ export function fullMock(seed:Unit,k:number):Unit{
  '글을 쓴 주된 목적은?',notice,['announce a change in the annual fee','apologize for damage to a device','cancel an event for beginners','collect applications for a paid position'],'구체적인 요청과 이번 주까지의 회신 요구를 연결한다.')
  const mood=v('anxious → relieved','confident → dismayed','disappointed → delighted','impatient → embarrassed')
  const opening=v('Her hands shook. What if nothing had been saved? She had barely slept for fear of losing the work.','She smiled at the thought of the applause. Everything had gone perfectly and she expected to win first prize.','Her shoulders sagged. A note saying that the entries were closed had dashed her hopes of taking part.','She tapped her foot and glared at the clock. Why was the assistant taking so long to find her name?')
- const closing=v('The screen lit up. Every file was there, safely backed up. She let out the breath she had been holding.','The judge pointed to an empty folder. She had brought the wrong drive, and the deadline had passed. Her heart sank.','The message was for last year! Her own entry had just been accepted. She danced all the way down the corridor.','She noticed the sign on the door. She was at the wrong building. Blushing, she apologized for complaining.')
+ const closing=v('The screen lit up. Every file was there, safely backed up. She let out the breath she had been holding.','The assistant pointed to an empty folder on the screen. Sofia had brought the wrong drive, and the deadline had passed. Her heart sank.','The message was for last year! Her own entry had just been accepted. She danced all the way down the corridor.','She noticed the sign on the door. She was at the wrong building. Blushing, she apologized for complaining.')
  ask(`${person} had spent three months preparing ${motif}. The first morning had been especially difficult. ${extra} Still, she had gone back to the site day after day. She had even persuaded a neighbor to join her on the longer trips. Now, standing at the registration desk with her bag at her feet, she looked past the assistant at the row of screens along the wall. ${opening} The assistant nodded politely, turned away and spoke to a colleague. Somewhere behind her a door slammed. For a moment she could hear only the hum of the air conditioner. Then the assistant turned back. ${closing}`,
  '등록대에서 기다리는 동안부터 마지막 장면까지의 심경 변화는?',mood,['bored → jealous','grateful → frightened','amused → angry','curious → indifferent'],opening+' → '+closing)
  const sitecase=v('The device recorded a ferry horn over the last few words of a story.','A child had to stand on a chair to reach the eyepiece.','A loose strap caught on a rock as the camera moved.','A metal bench in direct sunlight warmed the case of the instrument.')
@@ -107,11 +113,11 @@ export function fullMock(seed:Unit,k:number):Unit{
  const odd=(k+1)%5
  flow.splice(odd,0,unrelated)
  locate(`A class in ${city} learned how to avoid confusion when several observers contribute to a single account of ${project}. The teacher began by pointing out that the same mark can mean different things to different people. `+flow.map((s,i)=>nums[i]+s).join(' ')+' With this list of agreed meanings, even a newcomer could read a note written by someone on another team. It also became much easier to identify a genuine disagreement about what had happened, rather than a difference in the way it had been described.',
- '전체 흐름과 관계없는 문장은?',odd,['첫 문장','둘째 문장','셋째 문장','넷째 문장','다섯째 문장'],'공동 기호와 용어를 명확히 하는 과정에서 벗어나는 문장은 “'+unrelated+'”이다.')
+ '본문에서 ①~⑤로 표시한 문장 중 전체 흐름과 관계없는 것은?',odd,flow,'공동 기호와 용어를 명확히 하는 과정에서 벗어나는 문장은 “'+unrelated+'”이다.')
  function order(start:string,paragraphs:string[],turn:number,why:string){
   const label=seq[turn]!.split(' → ')
   const pieces=['A','B','C'].map(s=>'('+s+') '+paragraphs[label.indexOf(s)])
-  locate([start,...pieces].join('\n'),'도입 문단 뒤에 이어질 세 부분의 순서는?',turn,seq,seq[turn]+' · '+why)
+  locate([start,...pieces].join('\n'),items.length===42&&k===1?'각 문단의 요일과 사건을 근거로 도입 뒤의 세 부분을 시간 순서대로 배열한 것은?':'도입 문단 뒤에 이어질 세 부분의 순서는?',turn,seq,seq[turn]+' · '+why)
  }
  order(`When classes first visited ${site}, they were handed a single sheet of instructions explaining how to use ${object}. A beginner often spent half the session looking for the right line.`,
  [`To solve this problem, an instructor cut the sheet into a set of small cards. Each card contained just one action and a drawing of the part of the device involved in that action.`,
@@ -137,16 +143,18 @@ export function fullMock(seed:Unit,k:number):Unit{
  '요약문의 두 빈칸에 알맞은 조합은?','confidence — performance',['accuracy — motivation','doubt — recognition','experience — attention','confusion — preparation'],'자기평가가 높았던 관찰 집단이 독립 수행에서는 순서를 덜 기억했다.')
  const article=`For a long time, the public archive in ${city} had a simple policy. Anyone who wished to contribute to ${project} could submit a record, but only the clearest and most complete examples would be made available to visitors. The aim was to spare inexperienced readers the frustration of dealing with incomplete or contradictory evidence. Staff members carefully removed any material that might distract attention from the main findings.\nOne afternoon a group of teachers asked to see what had been left out. A box of rejected records was brought down from a high shelf. Inside it they found a set of observations made on the same day by three people standing only a few meters apart. The differences between the accounts raised a question about the influence of the observer's position. Another folder showed how a change in the equipment had altered what the team could detect. In a third, a series of blank spaces revealed the hours during which no observer had been present.\nThe teachers proposed a new exhibition. They would present one accepted record beside a selection of rejected alternatives and invite visitors to work out why one had been preferred. The point was not to pretend that all accounts were equally reliable. It was to make the process of judging reliability available for examination. A collection that displayed only the final result could teach people what a team had concluded. By showing the alternatives as well, the archive could also teach them how to question a conclusion responsibly.`
  ask(article,'장문에 가장 적절한 제목은?','Learning to Judge Evidence by Seeing What Was Left Out',['The Best Way to Keep Visitors Away','Why All Reports Deserve Equal Trust','Replacing Teachers with Recording Devices','How to Increase the Number of Observation Sites'],'제외 자료와 채택 자료를 비교해 신뢰도 판단 과정을 배운다.')
- const vocab=[['clearest','vaguest'],['removed','introduced'],['rejected records','accepted records'],['responsibly','recklessly'],['inexperienced','novice']]
+ const vocab=[['clearest','vaguest'],['inexperienced','novice'],['removed','introduced'],['rejected records','accepted records'],['responsibly','recklessly']]
+ const flipped=k===0?0:k+1
  let altered=article
- vocab.forEach(([s,b],i)=>{altered=altered.replace(s!,nums[i]!+(k===i?b!:s!))})
- locate(altered,'41번 원문과 비교해 반대 의미로 바뀐 표현을 고르세요.',k,vocab.map(([s,b],i)=>(i===k?b:s)!), '원문의 '+vocab[k]![0]+' 자리에 쓰인 '+vocab[k]![1]+'은 원문 의미를 뒤집는다.')
+ vocab.forEach(([s,b],i)=>{altered=altered.replace(s!,nums[i]!+(flipped===i?b!:s!))})
+ locate(altered,'41번 원문과 비교해 반대 의미로 바뀐 표현을 고르세요.',flipped,vocab.map(([s,b],i)=>(i===flipped?b:s)!), '원문의 '+vocab[flipped]![0]+' 대신 '+vocab[flipped]![1]+' 표현을 사용해 의미가 반대로 바뀌었다.')
  const first=`At the end of the term, ${person} and ${friend} were asked to prepare a small display for the community festival at ${site2}. They chose to tell the story of a project on ${project}. The display was due to open on Saturday morning, and they had only three days to get everything ready. They agreed to divide the work. ${person} would design the panels, while ${friend} would speak to the original contributors and collect their comments.`
  const story=[
    `On Wednesday afternoon, ${friend} called each contributor. The last person he reached was an elderly neighbor who had worked on the project from the beginning. During the call the neighbor mentioned a small wooden box of early notes that had never been shown in public. He invited the two students to come and look at it the following morning.`,
    `On Thursday morning, the students visited the neighbor and opened the wooden box. Among the papers was a sketch of ${object}. A handwritten note explained how a simple adjustment had made the device easier to use. The students asked if they could borrow the sketch for the festival. The neighbor agreed on condition that it be protected from direct sunlight.`,
    `On Friday evening, the students placed the sketch inside a covered case and mounted a copy on the wall. When the doors opened the following morning, the elderly neighbor was the first visitor. He smiled at the copy and then bent down to read the label on the case. It thanked all the people whose early experiments had made the project possible.`]
- order(first,story,(k+1)%5,'수요일 통화에서 초대받고, 목요일에 자료를 빌린 다음 금요일에 전시를 준비한다.')
+ order(first,
+  story,(k+1)%5,'수요일 통화에서 초대받고, 목요일에 자료를 빌린 다음 금요일에 전시를 준비한다.'+(k===1?' C의 초대가 A의 방문으로 이어지고, A에서 대여를 허락받은 스케치가 B에서 전시된다.':''))
  const pronoun=v('he reached','He invited','it be protected','He smiled')
  const referent=v(friend,'the elderly neighbor','the sketch','the elderly neighbor')
  const full=first+'\n'+story.join('\n')

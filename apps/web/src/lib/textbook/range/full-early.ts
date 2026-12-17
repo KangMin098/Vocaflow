@@ -11,13 +11,14 @@ const labels=(name:string,i:number)=>name+' · '+stages[i]
 const split=(s:string)=>s.split('|')
 function rhythm(){
  const moves:Record<string,string[]>={c:['Clap','손뼉 한 번'],t:['Tap your knees','무릎 두드리기'],w:['Wave','손 흔들기'],s:['Smile','미소 짓기'],n:['Nod','고개 끄덕이기'],p:['Point up','위 가리키기'],f:['Freeze','멈추기'],h:['Touch your head','머리 짚기']}
- return ['손뼉과 쉼|cf|tf|ccf|ttf','인사|wf|sf|wsf|swf','고개로 대답|nf|cnf|ntf|tnf','위로 아래로|pf|ptf|ppf|pttf','어디를 짚을까|hf|hcf|hpf|phf','가운데 동작|wtwf|wcwf|wnwf|whwf','한 번 더|ccwf|wwcf|nncf|ccnf','네 동작 이어가기|tchf|hctf|pwntf|tnwpf'].map(row=>{
+ const chant=(seq:string)=>[...seq].map(k=>moves[k]![0]+'!').join(' ')
+ return ['손뼉과 쉼|cf|tf|ccf|ttf','인사|wf|sf|wsf|swf','고개로 대답|nf|cnf|ntf|tnf','위를 가리켜요|pf|ptf|ppf|pttf','어디를 짚을까|hf|hcf|hpf|phf','가운데 동작|wtwf|wcwf|wnwf|whwf','한 번 더|ccwf|wwcf|nncf|ccnf','네 동작 이어가기|cnwtf|hcnwf|pwntf|tnwpf'].map(row=>{
    const [name,...sets]=split(row)
    return unit(1,name!,'앉아서 한 구호에 한 동작씩 맞추고 마지막 박자에 쉽니다.',
-    '보호자가 첫 구호를 천천히 따라 말하며 동작을 보여 주세요. 손뼉으로 먼저 박을 잡고, 긴 구호는 두 박에 걸쳐 한 동작만 합니다.'+(name==='인사'?' Smile에 입꼬리를 올리고 Freeze에 입꼬리를 다시 편안히 내리는 모습을 먼저 보여 주세요.':'')+(name==='네 동작 이어가기'?' 긴 연습도 시범 보입니다. Clap, nod, wave, smile, freeze! 네 동작 뒤 표정을 편안히 풉니다.':''),
-    sets.map((seq,i)=>t(labels(name!,i),i<2&&name==='네 동작 이어가기'?(i===0?'음원을 따라 한 뒤 어른이 Clap, nod, wave, tap your knees, freeze!를 불러 주세요. 네 동작을 이어 가요.':'음원을 들은 뒤 어른이 Touch your head, clap, nod, wave, freeze!를 불러 주세요. 네 동작 뒤에 쉬어요.'):i===0?'따라 하며 구호를 말해요.':i===1?'마지막 동작에서 몸을 멈춰요.':'어른이 손을 내린 뒤 소리만 듣고 움직여요.',
-      [...seq!].map(k=>moves[k]![1]).join(' → ')+(i<2&&name==='네 동작 이어가기'?(i===0?' / 추가 연습은 손뼉 → 끄덕이기 → 손 흔들기 → 무릎 → 정지':' / 추가 연습은 머리 → 손뼉 → 끄덕이기 → 손 흔들기 → 정지'):''),(seq!.endsWith('sf')?'미소 뒤 Freeze에서 입꼬리를 편안히 내리면 멈춤입니다. 미소를 그대로 유지하면 멈춤은 미확인입니다. ':'')+'음원의 첫 구호는 '+moves[seq![0]!]![0]+'입니다. 멈춤 전에 '+(seq!.length-1)+'번 움직이는지 봅니다. 동작이 어려우면 손가락 신호로 바꿉니다.',
-      {audio:[...seq!].map(k=>moves[k]![0]+'!').join(' ')})),
+    '보호자가 첫 구호를 천천히 따라 말하며 동작을 보여 주세요. 손뼉으로 먼저 박을 잡고, 긴 구호는 두 박에 걸쳐 한 동작만 합니다.'+(name==='인사'?' Smile에 입꼬리를 올리고 Freeze에 입꼬리를 다시 편안히 내리는 모습을 먼저 보여 주세요.':'')+(name==='네 동작 이어가기'?' 첫 연습 음원에 맞춰 네 동작을 순서대로 보여 주세요. '+chant(sets[0]!)+' 마지막 Freeze는 동작 수에 넣지 않습니다. 둘째 연습은 시범 없이 새 음원만 들려주세요.':''),
+    sets.map((seq,i)=>t(labels(name!,i),i<2&&name==='네 동작 이어가기'?(i===0?'첫 음원을 들으며 어른을 따라 네 동작을 차례로 하고 마지막 구호에 멈춰요.':'둘째 음원만 듣고 혼자 네 동작을 차례로 한 뒤 마지막 구호에 멈춰요.'):i===0?'따라 하며 구호를 말해요.':i===1?'마지막 동작에서 몸을 멈춰요.':'어른이 손을 내린 뒤 소리만 듣고 움직여요.',
+      [...seq!].map(k=>moves[k]![1]).join(' → '),(seq!.endsWith('sf')?'미소 뒤 Freeze에서 입꼬리를 편안히 내리면 멈춤입니다. 미소를 그대로 유지하면 멈춤은 미확인입니다. ':'')+'음원의 첫 구호는 '+moves[seq![0]!]![0]+'입니다. 멈춤 전에 '+(seq!.length-1)+'번 움직이는지 봅니다. 동작이 어려우면 손가락 신호로 바꿉니다.',
+      {audio:chant(seq!)})),
     '한 번 쉬고 소리를 끈 뒤 아이가 기억하는 순서를 보여 줍니다. 다음 시간에는 앞 단원의 짧은 구호를 하나 섞습니다.')
  })
 }
@@ -33,14 +34,14 @@ const pictures=[
 ]
 function pictureUnits(id:number){
  return pictures.map(([topic,...items],n)=>{
-   const entries=items.map(s=>s!.split(' '))
+   const entries=items.map(s=>(id===4&&s==='lamp 💡 전등'?'door 🚪 문':s!).split(' '))
    if(id===2)return unit(id,topic+' 그림 산책','바뀐 장면을 보고 사라지거나 새로 생긴 대상을 찾습니다.',
     '보호자는 다음 칸을 가리고 What comes next? 하고 5초 기다립니다. 예측은 자유입니다. 열고 나서 손가락으로 답하면 영어로 되말해 주세요.',
     entries.map(([word,pic,ko],i)=>{
       const other=entries[(i+1)%4]![1], third=entries[(i+2)%4]![1], lost=i===1||n>=4&&i===3
       const base=n<4?other:other+' '+third
       const changed=i%2?base+' '+pic:pic+' '+base
-      const alternatives:Record<string,string>={bag:'가방, 배낭, 책가방, bag, backpack, schoolbag',flower:'꽃, 튤립, flower, tulip',lamp:'전구, light bulb, lightbulb, bulb'}
+      const alternatives:Record<string,string>={bag:'가방, 배낭, 책가방, bag, backpack, schoolbag',flower:'꽃, 튤립, flower, tulip',lamp:'전구, 불, 램프, light bulb, lightbulb, bulb, light, lamp'}
       const object=word==='lamp'?'전구':ko
       return t(labels(topic!,i),lost?'What is missing? 사라진 것을 짚어 볼까요?':'What is new? 새로 온 것을 짚어 볼까요?',
        alternatives[word!]??(ko+' 또는 '+word),'두 칸에서 같은 그림을 짝지으면 남는 그림은 '+object+'입니다. 그림을 정확히 짚거나 그 대상을 가리키는 자연스러운 우리말·영어 이름 중 하나를 말하면 인정합니다.',
@@ -52,7 +53,7 @@ function pictureUnits(id:number){
     entries.map(([w,p,ko],i)=>{
       const alt=entries.find((x,j)=>x[0]![0]!==w![0]&&j>i)??entries.find(x=>x[0]![0]!==w![0])!
       const order=(i+n)%2?[p,alt[1]]:[alt[1],p]
-      const cardArt=order.map((pic,j)=>(j===0?'① ':'② ')+(pic==='💡'?'　╱￣╲\n　　╱＿＿╲\n　　　│\n　　━┷━':pic)).join('\n')
+      const cardArt=order.map((pic,j)=>(j===0?'① ':'② ')+pic).join('\n')
       return t(labels(topic!,i)+'\n'+[w,alt[0]].sort().join('　　')+'\n┄┄┄┄　　┄┄┄┄',i<2?'들은 그림을 짚고 단어와 이어요.':'들은 그림과 단어를 잇고 첫 글자를 빈 줄에 써요.',
         ko+' · '+w+' · '+w![0],'그림은 '+ko+'입니다. 다른 이름도 설명으로는 허용하고 철자는 들려준 '+w+'의 첫 글자를 기준으로 봅니다.',
         {art:cardArt,audio:w!+'.'})
@@ -68,9 +69,9 @@ function soundPairs(){
  't|top tap pig|ten tea men|tip ship toy|tail dog tin',
  'b|ball bus sun|bat bag hat|boat goat bed|bug rug big',
  'at|cat hat cup|mat bat map|rat run sat|flat flag chat',
- 'ig|pig big pin|dig wig duck|fig fan pig|big bag twig',
- 'en|hen ten hot|pen men pan|ten toy den|men milk pen',
- 'un|sun run sit|fun bun fan|run red spun|bun bat sun',
+ 'ig|pig big pin|dig wig duck|fig fan rig|big bag twig',
+ 'en|hen ten hot|pen men pan|ten toy den|men milk then',
+ 'un|sun run sit|fun bun fan|run red spun|bun bat stun',
  'op|mop top man|hop pop hat|top tea shop|pop pin stop',
  'ake|cake lake can|make bake moon|lake lip snake|bake ball take']
  return rows.map((row,n)=>{
@@ -89,22 +90,36 @@ function patterns(){
  const rows=[
  '색깔 말하기|It is|red 🍎|yellow 🍌|green 🟢|blue 🔵',
  '개수 세기|I see|two stars ⭐⭐|three cats 🐈🐈🐈|two fish 🐟🐟|three cars 🚗🚗🚗',
- '가진 물건|I have|a key 🔑|a ball ⚽|a pencil ✏️|a cup ☕',
- '좋아해요|I like|apples 🍎|pears 🍐|grapes 🍇|bananas 🍌',
- '몸으로 말해요|I can|swim 🏊|run 🏃|dance 💃|sing 🎤',
+ '가진 물건|I have|a key 🔑|a balloon 🎈|a pencil ✏️|an umbrella ☂️',
+ '좋아해요|I like|peaches 🍑|pears 🍐|grapes 🍇|strawberries 🍓',
+ '몸으로 말해요|I can|swim 🏊|run 🏃|dance 💃|clap 👏',
  '부탁해요|May I have|a cookie 🍪|a sandwich 🥪|a carrot 🥕|an orange 🍊',
  '무엇이 있을까|There is|a tree 🌳|a house 🏠|a boat ⛵|a bird 🐦',
- '같이 하자|Let us|play soccer ⚽|read a book 📖|ride a bike 🚲|fly a kite 🪁']
- return rows.map(row=>{
-  const [name,frame,...sets]=split(row),end=frame==='May I have'?'?':'.'
-  return unit(5,name!,'한 가지 말틀의 빈자리를 바꿔 그림을 영어 문장으로 말합니다.',
-   '교사가 '+frame+' 부분을 말하고 아이가 그림에 맞는 표현을 채웁니다. 다음에는 교사가 그림을 들고 아이가 문장 전체를 말합니다.',
-   sets.map((x,i)=>{
-    const k=x!.lastIndexOf(' '), what=x!.slice(0,k)
-    return t(labels(name!,i),i===0?frame+' 뒤에 이어 말하세요.':i===1?'이번에는 아이가 첫 부분을 먼저 말하고 어른이 완성해요.':'그림에 맞춰 배운 말틀로 영어 한 문장을 말하세요.',
-      frame+' '+what+end,'목표 표현은 '+frame+'이고 그림의 뜻은 '+what+'입니다. 뜻이 통하는 다른 표현도 인정하되 말틀 사용 여부를 구별합니다.',{art:x!.slice(k+1)})
-   }),'앞 장면의 표현을 말해 준 경우 도움으로 표시합니다. 역할을 바꾸고 아이가 고른 새 그림으로 마무리합니다.')
- })
+ '같이 하자|Let\'s|play soccer ⚽|read a book 📖|ride a bike 🚲|fly a kite 🪁']
+ const cues=[
+   ['사과의 빨간색','바나나의 노란색','초록색','파란색'],
+   ['별 두 개','고양이 세 마리','물고기 두 마리','자동차 세 대'],
+   ['열쇠 한 개','풍선 한 개','연필 한 자루','우산 한 개'],
+   ['복숭아를 좋아함','배를 좋아함','포도를 좋아함','딸기를 좋아함'],
+   ['헤엄치기','달리기','춤추기','손뼉 치기'],
+   ['쿠키 한 개','샌드위치 한 개','당근 한 개','오렌지 한 개'],
+   ['나무 한 그루','집 한 채','배 한 척','새 한 마리'],
+   ['같이 축구하기','같이 책 읽기','같이 자전거 타기','같이 연 날리기']]
+  return rows.map((row,n)=>{
+   const [name,frame,...sets]=split(row),end=frame==='May I have'?'?':'.'
+   return unit(5,name!,'그림이 바뀔 때마다 같은 말틀을 사용해 한 문장을 끝까지 말합니다.',
+    '교사가 '+frame+' 부분을 말하면 아이가 나머지를 채운 뒤 처음부터 한 문장을 말합니다. 다음 그림부터는 어른이 그림만 들고 아이가 혼자 문장 전체를 말합니다. 한국어 안내는 보호자가 읽어 주세요.',
+    sets.map((x,i)=>{
+     const k=x!.lastIndexOf(' '), what=x!.slice(0,k)
+     const cue=cues[n]![i]!
+     const guide=i===0?'어른이 '+frame+' 부분을 먼저 말해요. 아이는 이어 말한 뒤 첫말부터 한 문장 전체를 다시 말해요.':
+       i===1?'이번에는 어른이 그림만 보여 주세요. 아이가 첫말부터 끝까지 영어 한 문장을 말해요.':
+       '그림과 상황에 맞춰 배운 말틀로 영어 한 문장 전체를 혼자 말해요.'
+     const alternatives=what==='play soccer'?'play football도 인정합니다. ':what==='ride a bike'?'ride bikes, ride bicycles, ride a bicycle도 인정합니다. ':what==='a boat'?'a sailboat도 인정합니다. ':what==='clap'?'clap my hands도 인정합니다. ':''
+     return t(labels(name!,i)+' · '+cue,guide,frame+' '+what+end,
+       '아이가 말한 전체 문장에서 첫 부분 '+frame+' 및 '+cue+'에 해당하는 표현을 각각 확인합니다. '+alternatives+'뜻이 같은 자연스러운 표현도 인정합니다. 낱말만 말하면 문장 구성은 다시 연습합니다.',{art:x!.slice(k+1)})
+    }),'한 번 더 말해 준 경우 도움으로 표시합니다. 마무리 놀이에서는 아이가 새 그림을 들고 어른이 문장을 말하도록 역할을 바꿉니다.')
+  })
 }
 function decoding(){
  const rows=[
@@ -119,15 +134,15 @@ function decoding(){
  'st|Stan can rest.|Stan can stop.|Vic got stuck.|Tim can step.',
  'nd|Ben can mend.|Kim can bend.|Dan can send.|Gus can stand.',
  'ee|Bees hum.|Feet tap.|Seeds rot.|Sheep run.',
- 'ai|Rain fell.|Rain hit Sam.|Gail met Tim.|Tails wag.']
+ 'ai|Gail can sail.|Rain hit Sam.|Gail met Tim.|Tails wag.']
  return rows.map((row,n)=>{
   const [focus,...sets]=split(row)
   return unit(6,focus+' 소리로 읽기','한 낱말을 소리로 나누고 붙인 뒤 표시 없이 한 줄을 읽습니다.',
-   '진도표 · 기본 자음과 짧은 모음에서 시작해 '+rows.slice(0,n+1).map(x=>x.split('|')[0]).join(' → ')+' 순으로 복습합니다. 이름은 첫 글자만 크게 적습니다. 아직 배우지 않은 조합과 과거형은 어른이 먼저 읽고 도움으로 표시합니다.',
+   '진도표 · 기본 자음과 짧은 모음에서 시작해 '+rows.slice(0,n+1).map(x=>x.split('|')[0]).join(' → ')+' 순으로 복습합니다. 이름은 첫 글자만 크게 적습니다. 아직 배우지 않은 조합과 과거형은 어른이 먼저 읽고 도움으로 표시합니다.'+(focus==='st'?' st는 /s/와 /t/가 이어진 두 소리입니다. 어른이 /s/와 /t/를 따로 낸 뒤 모음을 끼우지 않고 이어 내는 모습을 보여 주세요.':''),
    sets.map((x,i)=>{
     const words=x!.replace('.','').split(' ')
-    return t(x!,i<2?'첫 소리를 짚고 문장을 이어 읽으세요. 마지막 낱말을 다시 읽어 보세요.':'그림 없이 문장 전체를 읽고 첫 낱말과 끝 낱말을 따로 읽으세요.',
-      x!,'첫 낱말 '+words[0]+'부터 마지막 '+words[words.length-1]+'까지 빠뜨린 소리와 도움을 받은 낱말을 따로 셉니다. 속도만으로 통과시키지 않습니다.')
+    return t(x!,i<2&&focus==='st'?'첫 낱말 맨 앞의 두 글자를 손가락으로 짚고, 문장 전체를 한 번 소리 내어 읽으세요.':i<2?'첫 소리를 짚고 문장을 이어 읽으세요. 마지막 낱말을 다시 읽어 보세요.':'그림 없이 문장 전체를 읽고 첫 낱말과 끝 낱말을 따로 읽으세요.',
+      x!,i<2&&focus==='st'?'채점 대상은 문장 전체의 낭독입니다. Stan의 /s/와 /t/를 둘 다 살려 모음 없이 이어 읽는지 확인합니다. 첫 음소 /s/ 또는 자음군 /st/만 말하면 전체 문장을 다시 읽게 합니다.':'첫 낱말 '+words[0]+'부터 마지막 '+words[words.length-1]+'까지 빠뜨린 소리와 도움을 받은 낱말을 따로 셉니다. 속도만으로 통과시키지 않습니다.')
    }),'어려웠던 낱말의 모음과 끝 자음을 짚어 다시 읽습니다. 다음 첫 읽기에서는 연습한 문장을 그대로 쓰지 않습니다.')
  })
 }
@@ -139,16 +154,19 @@ function spelling(){
  'she has|She has a pen.|She has a toy.|She has a hat.|She has a bag.',
  'he is|He is tall.|He is here.|He is kind.|He is fast.',
  'my red|My cup is red.|My cap is red.|My kite is red.|My bike is red.',
- 'the on|The cat is on it.|The box is on it.|The key is on it.|The book is on it.',
+ 'the on|The cat is on the mat.|The box is on the bed.|The key is on the desk.|The book is on the shelf.',
  'this for|This is for Dad.|This is for Mum.|This is for me.|This is for you.',
  'come with|Come with me.|Come with us.|Come with her.|Come with him.',
  'look at|Look at the moon.|Look at my pen.|Look at the sky.|Look at that tree.']
  return rows.map((row,n)=>{
   const [pair,...sets]=split(row), head=pair!.split(' ')
-  return unit(7,'철자 카드 · '+pair,'고빈도어 두 개를 기억해 쓰고 소리로 적은 나머지 부분과 구분합니다.',
+  return unit(7,'철자 카드 · '+pair,'고빈도어 두 개를 기억해 씁니다. 다른 낱말의 철자는 따로 연습합니다.',
    '카드 '+head.join(' / ')+'를 손가락으로 따라 쓴 뒤 가립니다. 첫 문장만 낱말별로 끊어 들려주고 다음부터는 문장 전체를 재생합니다.',
-   sets.map((x,i)=>t((i===0?head.join(' · '):labels('받아쓰기 '+(n+1),i))+'\n'+x!.split(' ').map(()=>'＿＿').join('  '),i===0?'두 카드를 짚고 문장을 받아쓰세요.':'한 번 듣고 빈칸마다 영어 한 낱말을 쓰세요.',
-      x!,'목표 철자 '+head.join(', ')+'를 먼저 확인하고 나머지 낱말의 소리와 철자를 대조합니다. 대소문자·문장 부호는 별도 기록합니다.',{audio:x!})),
+   sets.map((x,i)=>{
+     const support=x==='They like fruit.'?'fruit':x==='The key is on the desk.'?'key':''
+     return t((i===0?head.join(' · '):labels('받아쓰기 '+(n+1),i))+(support?' · 참고 낱말 '+support:'')+'\n'+x!.split(' ').map(()=>'＿＿').join('  '),i===0?'두 카드를 짚고 문장을 받아쓰세요.':support?'한 번 듣고 빈칸마다 영어 한 낱말을 쓰세요. 참고 낱말은 보고 써도 됩니다.':'한 번 듣고 빈칸마다 영어 한 낱말을 쓰세요.',
+      x!,'채점 대상은 두 카드의 철자입니다('+head.join(', ')+'). 각 낱말을 정확히 쓰면 1점씩 줍니다. 같은 낱말이 두 번 나오면 두 곳 모두 맞아야 1점입니다. 다른 낱말은 점수에서 제외합니다. '+(support?'참고 낱말 '+support+' 사용은 도움으로 기록하지 않습니다. ':'')+'대소문자·문장 부호는 별도 기록합니다.'+(x==='This is for Mum.'?' Mum과 Mom은 모두 인정합니다.':''),{audio:x!})
+   }),
    n?'지난 카드 '+rows[n-1]!.split('|')[0]+'를 덮고 다시 씁니다. 빠뜨린 글자만 표시하세요.':'짧은 문장을 한 번 다시 듣고 앞의 두 낱말을 덮어 씁니다.',head)
  })
 }
@@ -156,7 +174,7 @@ function readers(){
  const rows=[
  '첫 심부름|I got a bag. I put in a pear.|I went home. I gave the pear to Dad.|May got a box. She put a ring inside.|Dan picked a rose. He gave it to Mom.',
  '비 오는 길|Rain fell. We ran to a shop.|We bought a big umbrella. We walked home together.|Snow fell. The kids put on boots.|The sun came out. The boys took off their hats.',
- '도망간 공|A ball rolled down a hill. It hit a tree.|A girl found the ball. She kicked it back.|A kite flew over a fence. It landed in a garden.|A toy boat hit a rock. A boy pulled it out.',
+ '도망간 공|A ball rolled down a hill. It hit a tree.|A girl found the ball. She kicked it back.|A kite flew over a fence. It landed in a garden.|A toy boat hit a rock in a pond. A boy lifted the toy boat out of the water.',
  '강아지 돌보기|Benny filled a bowl. His dog drank the water.|Benny picked up a brush. He brushed the dog outside.|A kitten meowed. Nora gave it food.|A rabbit hid in a box. It came out for a carrot.',
  '학교 음악회|The children chose a song. They practiced after class.|Their families came to school. The children sang on stage.|The dancers put on their shoes. They walked onto the stage.|The band finished its last song. The crowd stood up.',
  '바닷가 탐험|We walked along the beach. My sister found a red shell.|She held it close to her ear. She smiled at the sound.|A wave covered the sand. Our footprints disappeared.|A crab climbed onto a rock. It slipped back into the sea.',
@@ -165,10 +183,10 @@ function readers(){
  return rows.map((s,n)=>{
   const [name,...sets]=split(s)
   return unit(8,name!,'연결된 장면을 읽고 사건이 일어난 차례를 말합니다.',
-   '앞의 두 쪽을 한 이야기로 읽습니다. 첫 문장을 소리 내어 읽고 무슨 일이 뒤따를지 예상한 다음 다음 문장으로 확인하세요.',
+   '앞의 두 쪽을 한 이야기로 읽습니다. 각 쪽에서 첫 문장의 사건에 손가락 하나, 둘째 문장의 사건에 손가락 둘을 펴며 차례를 확인하세요.',
    sets.map((x,i)=>{
      const [first,last]=x!.split('. ')
-     const q=i<2?'읽고 들은 다음 뒤에 일어난 일을 말하세요.':'먼저 혼자 읽거나 들어요. 본문을 덮고 일어난 일을 순서대로 두 가지 말하세요.'
+     const q=i<2?'이 글의 두 문장을 읽거나 듣고 둘째 문장에 나온 사건만 말하세요.':'먼저 혼자 읽거나 들어요. 본문을 덮고 일어난 일을 순서대로 두 가지 말하세요.'
      return t(x!,q,i<2?last!:x!,'먼저 '+first+'입니다. 뒤에 나오는 '+last+'의 행동을 구별합니다. 우리말로 같은 뜻을 전해도 됩니다.',{audio:x!})
    }),n<3?'그림을 그려 두 행동을 다시 이어 봅니다.':'첫 두 쪽을 연결해 주인공과 마지막 행동을 말합니다. 낭독을 듣고 답한 경우 도움을 기록하세요.')
  })
@@ -186,11 +204,11 @@ function rolePlay(){
  return rows.map(s=>{
    const [name,...sets]=split(s)
    return unit(9,name!,'상대의 요구가 바뀌면 그에 맞게 요청의 핵심을 되묻습니다.',
-    '한 친구가 원하는 물건을 이야기하고 다른 친구는 A blue bag?처럼 물건을 확인합니다. 맞으면 Yes, please.라고 말하고 역할을 바꿉니다.',
+    '첫 활동에서는 부탁하는 친구가 되어 적힌 문장을 그대로 읽습니다. 두 번째 활동부터는 듣는 친구가 되어 되묻습니다. 예를 들어 I need a blue bag.이라고 들으면 A blue bag?이라고 물어요.',
     sets.map((x,i)=>{
       const part=x!.replace(/^(I need |I want |Can I borrow |May I borrow |Can I have |May I have |Do you have |Please bring )/,'').replace(/, please[.?]|[.?]/,'')
-      return t(x!,i===0?'부탁하는 역할로 읽고 상대가 필요한 물건을 알아들었는지 확인하세요.':i===1?'역할을 바꿔 요청받은 물건을 그대로 되물어 보세요.':'상대가 방금 이렇게 말했습니다. 수량이나 특징과 물건을 포함해 영어로 되물어 보세요.',
-       i===0?x!:part[0]!.toUpperCase()+part.slice(1)+'?','요청의 핵심은 '+part+'입니다. 의미가 같은 완전한 의문문도 허용합니다. 상대가 다른 물건을 말했는지 확인하세요.')
+      return t(x!,i===0?'내가 부탁하는 사람입니다. 위 영어 문장을 처음부터 끝까지 한 번 그대로 소리 내어 읽으세요.':part.includes(' for the ')?'물건 이름 앞의 수량이나 관사부터 for the로 시작하는 용도 표현 끝까지 그대로 이어서, 영어로 짧게 되물어 보세요.':i===1?'역할을 바꿔 요청받은 물건을 그대로 되물어 보세요.':'요청한 물건을 영어로 짧게 되물어 보세요. 원문에 있는 관사(a, an), 수량, 특징을 빼지 말고 물건 이름까지 그대로 사용하세요.',
+       i===0?x!:part[0]!.toUpperCase()+part.slice(1)+'?',i===0?'낭독할 원문은 “'+x+'”입니다. '+part+' 부분을 포함해 빠진 말 없이 원문 전체를 읽으면 됩니다. 물건 이름만 되묻는 것은 다음 활동입니다.':part.includes(' for the ')?'요청을 확인하는 말은 “'+part[0]!.toUpperCase()+part.slice(1)+'?”입니다. 물건과 용도를 함께 확인해야 하므로 “for the '+part.split(' for the ')[1]+'” 부분을 생략하면 다시 시도합니다.':'요청의 핵심은 '+part+'입니다. 관사·수량·특징이 있다면 모두 들어가야 합니다. 빠진 말이 없는 완전한 의문문도 허용합니다. 상대가 다른 물건을 말했는지 확인하세요.')
     }),'물건과 수량을 바꾸어 배우 역할을 교대합니다. 되묻기와 알맞은 물건을 건네는 행동을 따로 관찰합니다.')
  })
 }
@@ -219,7 +237,7 @@ function dictionary(){
  '가방 속|book 📕 책|pencil ✏️ 연필|open a book|sharpen a pencil',
  '과일|apple 🍎 사과|banana 🍌 바나나|slice an apple|peel a banana',
  '도로|bus 🚌 버스|bike 🚲 자전거|take a bus|ride a bike',
- '운동|ball ⚽ 공|bat 🏏 방망이|kick a ball|swing a bat',
+ '운동|ball ⚽ 공|medal 🏅 메달|kick a ball|win a medal',
  '주방|cup ☕ 컵|knife 🔪 칼|wash a cup|cut with a knife',
  '시간|clock 🕒 시계|calendar 📅 달력|check the clock|mark the calendar',
  '동물|bird 🐦 새|fish 🐟 물고기|watch a bird fly|watch a fish swim',
@@ -230,20 +248,20 @@ function dictionary(){
    const tasks=[0,1,1,0].map((k,i)=>{
      const [word,pic,ko]=pair[k]!, other=pair[1-k]!,phrase=phrases[k]!
      const text=i<2?word+' · '+phrase:'Can you '+phrase.replace(new RegExp('\\b'+word+'\\b'),'___')+'?'
-     return t(text,i<2?'표제어가 뜻하는 그림을 짚고 영어 표현 전체를 읽으세요.':'그림 속 물건을 나타내는 이 단원의 영어 표제어를 빈칸에 쓰세요.',
-       i<2?ko+' · '+phrase:word!,'그림은 '+ko+'입니다. '+phrase+'로 함께 익힙니다. '+other[2]+'을 뜻하는 '+other[0]+'과 구분하세요.',
+     return t(i<2?text:text+'  [단서 · '+ko+']',i<2?'표제어가 뜻하는 그림을 짚고 영어 표현 전체를 읽으세요.':'그림과 우리말 단서에 맞는 이 단원의 영어 표제어 한 낱말을 빈칸에 쓰세요.',
+       i<2?ko+' · '+phrase:word!,'그림의 뜻은 ‘'+ko+'’입니다. ‘'+phrase+'’ 전체를 소리 내어 읽으세요. 다른 표제어 ‘'+other[0]+'’의 뜻은 ‘'+other[2]+'’입니다.',
        {art:i===0?pic+' '+other[1]:i===1?other[1]+' '+pic:pic})
    })
    return unit(11,name+'의 두 낱말','주제별 그림에서 낱말을 찾아 어울리는 표현까지 말합니다.',
     '그림 사전의 '+name+' 쪽을 펼쳐 두 그림의 이름을 읽고, 낱말 앞의 동사를 손으로 짚습니다. 표제어 카드를 덮고 동작을 흉내 내 보세요.',tasks,
-    n?'직전 주제인 '+pairs[n-1]!.split('|')[0]+'에서도 한 표현을 그림만 보고 떠올려 보세요.':'다음 날 두 그림의 순서를 바꿔 물건 이름과 동작을 함께 말합니다.',pair.map(x=>x[0]!))
+    n?'직전 주제인 '+pairs[n-1]!.split('|')[0]+'에서도 한 표현을 그림만 보고 떠올려 보세요.':'다음 날 두 그림의 순서를 바꿔 낱말과 동작을 함께 말합니다.',pair.map(x=>x[0]!))
  })
 }
 function journals(){
  const rows=[
  '아침|wash my face|pack my bag|brush my teeth|eat breakfast',
  '등굣길|walk to school|wait for the bus|cross the street|meet my friends',
- '수업|open my book|listen to my teacher|take notes|ask a question',
+ '수업|open my book|listen to my teacher|solve a puzzle|ask a question',
  '점심|eat lunch|drink water|share my snack|wash my hands',
  '쉬는 시간|talk to my friends|play outside|read a comic|draw a picture',
  '도서관|look for a book|read a story|borrow a book|return a book',
@@ -251,17 +269,18 @@ function journals(){
  '집안일|clean my room|feed my dog|water the plants|set the table',
  '취미|play the guitar|make a model|practice the piano|paint a picture',
  '저녁|do my homework|call my grandma|write in my diary|go to bed']
+ const nextActions=['put on my shoes','get on the bus','raise my hand','put away my cup','go back to class','close the book','stretch my legs','fill the water bowl','show it to my family','say good night']
  return rows.map((row,n)=>{
   const [name,...actions]=split(row)
   return unit(12,name+' 습관 일기','현재형으로 일상의 순서를 쓰고, 인물에 맞는 동사를 고릅니다.',
-   '매일 하는 행동을 I read books.로 씁니다. 한 사람으로 바꾸면 He reads books.처럼 동사도 바뀝니다. my로 시작하는 표현은 주인이 바뀌면 his 또는 her를 씁니다.',
+   '매일 하는 행동을 I read books.로 씁니다. 주어를 he 또는 she로 바꾸면 He reads books.처럼 동사도 바뀝니다. my로 시작하는 표현은 주인이 바뀌면 his 또는 her를 씁니다.',
    actions.map((phrase,i)=>{
      const [verb,...rest]=phrase!.split(' ')
      const third=verb==='go'||verb==='do'||/(sh|ch|ss)$/.test(verb!)?verb+'es':verb+'s'
      const subject=i===2?'She':'He', changed=rest.join(' ').replace(/\bmy\b/g,i===2?'her':'his')
-     if(i===0)return t(rest.join(' ')+' / I / '+verb,'주어진 덩어리로 I로 시작하는 일기 문장을 완성하세요.','I '+phrase+'.','I 뒤에 동사 '+verb+'를 놓고 나머지를 붙입니다.')
-     if(i===1)return t('I '+phrase+'.','문장을 옮겨 쓴 뒤, 이 시간에 하는 다른 행동을 I로 시작해 한 문장 덧붙이세요.','I '+phrase+'. I '+actions[0]+'.','새 문장은 달라도 됩니다. 일상의 행동을 말하는지와 I 뒤 동사 원형을 각각 확인합니다.')
-     return t('I '+phrase+'.','주어를 '+subject+'로 바꾸고 소유 표현도 새 주어에 맞춰 문장 전체를 다시 쓰세요.',subject+' '+third+' '+changed+'.','이 문장의 동사 '+verb+'는 '+third+'가 됩니다. 주어와 동사를 한 묶음으로 확인하세요.')
+     if(i===0)return t(rest.join(' ')+' / I / '+verb,'주어진 덩어리로 I로 시작하는 일기 문장을 완성하세요.','I '+phrase+'.','첫 자리는 I, 다음 자리는 동사 원형 '+verb+'입니다. 남은 표현을 끝에 붙입니다.')
+     if(i===1)return t('I '+phrase+'.','문장을 옮겨 쓴 뒤, 그다음에 자연스럽게 이어지는 행동을 I로 시작해 한 문장 덧붙이세요.','I '+phrase+'. I '+nextActions[n]+'.','예시와 달라도 앞 행동과 자연스럽게 이어지면 됩니다. 일상의 행동을 말하는지와 I 뒤 동사 원형을 각각 확인합니다.')
+     return t('I '+phrase+'.','주어를 '+subject+'로 바꿔 문장 전체를 다시 쓰세요.'+(rest.includes('my')?' 소유 표현도 새 주어에 맞춰 바꾸세요.':''),subject+' '+third+' '+changed+'.','동사 변화 · '+verb+' → '+third+'. 주어와 동사를 한 묶음으로 읽으세요.'+(rest.includes('my')?' 소유 표현 · my → '+(i===2?'her':'his')+'.':''))
    }),n<4?'동사에 덧붙인 글자를 색 대신 밑줄로 표시하고 다시 읽습니다.':'이전 단원에서 한 행동을 골라 먼저 일어난 일과 나중 일을 두 문장으로 씁니다.')
  })
 }
@@ -283,8 +302,11 @@ function observation(){
    objects.map((obj,i)=>{
      const action=results[i]!
      return t('Observation '+(i+1)+' · '+name+'\nWe watched the '+obj+'. It '+action+'.',
-      i===0?'We watched the 바로 다음 단어부터 첫 문장 끝까지 모두 옮기세요.':i===1?'We watched the 뒤부터 첫 문장 끝까지 모두 읽고 It 뒤의 결과 동사를 말하세요.':'첫 칸에는 We watched the 바로 다음 단어부터 첫 문장 끝까지 모두 옮기세요. 둘째 칸에는 It 뒤의 동사만 쓰세요.',
-      i===0?obj!:obj+' | '+action,'It은 '+obj+'을 가리킵니다. 결과는 '+action+'입니다. 처음의 the는 제외하고 대상 표현 안의 the는 그대로 둡니다. 마침표는 채점하지 않습니다.',{art:'대상 __________ │ 결과 __________'})
+      i===0?'We watched the 바로 다음 단어부터 첫 문장 끝까지 모두 옮기세요.':i===1?'둘째 문장에서 It 바로 뒤의 결과 동사 한 낱말만 빈칸에 쓰세요.':'첫 칸에는 We watched the 바로 다음 단어부터 첫 문장 끝까지 모두 옮기세요. 둘째 칸에는 It 뒤의 동사만 쓰세요.',
+      i===0?obj!:i===1?action:obj+' | '+action,
+      i===1?'결과 동사는 ‘'+action+'’입니다. 대상 표현이나 It을 덧붙이지 않습니다. 마침표는 채점하지 않습니다.':
+       '대상 표현은 ‘'+obj+'’입니다. 처음의 the는 제외하고 대상 표현 안의 the는 그대로 둡니다. '+(i===0?'대상만 채점합니다.':'둘째 칸에는 결과 동사 ‘'+action+'’만 씁니다. 두 칸을 따로 확인합니다.')+' 마침표는 채점하지 않습니다.',
+      {art:i===0?'대상 __________':i===1?'결과 __________':'대상 __________ │ 결과 __________'})
    }),'표를 가리고 두 번째 문장의 It을 대상 표현으로 바꿔 보세요. 실제 실험의 보편적 결론으로 확대하지 않습니다.')
  })
 }
@@ -312,11 +334,11 @@ const plots=[
  '학교 가는 길|The bus was late|Mina walked to school|학교 버스가 늦어 Mina는 걸어서 등교했다.|The road was closed|Sam took another route|길이 막혀 Sam은 다른 길로 갔다.|The bike had a flat tire|Leo took the bus|타이어에 바람이 빠져 Leo는 버스를 탔다.',
  '점심 준비|The fridge was empty|Dad went shopping|냉장고가 비어 아빠가 장을 보러 갔다.|The bread was old|Kim made rice instead|빵이 오래돼 Kim은 대신 밥을 지었다.|The soup was hot|May waited before eating|수프가 뜨거워 May는 기다렸다가 먹었다.',
  '동네 운동회|The field was wet|Our team played indoors|운동장이 젖어 팀은 실내에서 경기했다.|The ball was missing|The players borrowed one|공이 없어 선수들은 공을 빌렸다.|The sun was bright|Jo put on a cap|햇빛이 강해 Jo는 모자를 썼다.',
- '조용한 공간|The room was noisy|Tia moved upstairs|방이 시끄러워 Tia는 위층으로 옮겼다.|The library was full|Ben studied at home|도서관이 가득 차 Ben은 집에서 공부했다.|The baby was asleep|Nora used headphones|아기가 자고 있어 Nora는 헤드폰을 썼다.',
+ '조용한 공간|The room was noisy|Tia moved upstairs|방이 시끄러워 Tia는 위층으로 옮겼다.|The library was full|Ben studied at home|도서관이 가득 차 Ben은 집에서 공부했다.|Nora’s music woke the baby|Nora put on headphones to keep the room quiet|음악에 아기가 깨서 Nora는 방을 조용하게 하려고 헤드폰을 썼다.',
  '여행 계획|The train was full|The family booked seats for tomorrow|열차가 만석이라 가족은 내일 좌석을 예약했다.|A storm was coming|The group postponed the hike|폭풍이 다가와 일행이 등산을 미뤘다.|The museum was closed|The tourists visited a park|박물관이 닫혀 관광객이 공원에 갔다.',
  '반려동물|The dog was thirsty|Ari filled a bowl with water|개가 목말라 Ari는 그릇에 물을 채웠다.|The cat was cold|June brought a blanket|고양이가 추워 June은 담요를 가져왔다.|The rabbit needed space|Jim built a larger pen|토끼에게 공간이 필요해 Jim은 더 큰 우리를 만들었다.',
  '과학 전시|The model was fragile|Lena put it in a padded box|모형이 깨지기 쉬워 Lena는 완충재가 든 상자에 넣었다.|The labels were too small|Bo printed larger ones|라벨이 작아 Bo는 더 크게 인쇄했다.|The experiment needed light|The class moved outside|실험에 빛이 필요해 반이 밖으로 옮겼다.',
- '공연의 밤|The lead singer lost her voice|Her friend sang in her place|주인공의 목소리가 나오지 않아 친구가 대신 노래했다.|The drums were too loud|The band moved them farther back|북이 너무 커서 밴드는 북을 더 뒤로 옮겼다.|The tickets sold out|The actors added another show|표가 매진되어 배우들이 공연을 추가했다.']
+ '공연의 밤|The lead singer lost her voice|Her friend sang in her place|주 가수의 목소리가 나오지 않아 친구가 대신 노래했다.|The drums were too loud|The band moved them farther back|북이 너무 커서 밴드는 북을 더 뒤로 옮겼다.|Many families could not get tickets|The actors added another show for them|여러 가족이 표를 구하지 못해서 배우들이 공연을 추가했다.']
 function stories(){
  return plots.map((s,n)=>{
    const [name,x,y,summary,...other]=split(s)
@@ -334,28 +356,28 @@ function bridge(){
  const rows=[
  '기온|cold 춥다|We wore coats|warm 따뜻하다|We opened a window|hot 덥다|We rested in the shade',
  '빛|dark 어둡다|We turned on a light|bright 밝다|We closed the curtains|sunny 화창하다|We played outside',
- '교통|foggy 안개가끼다|We drove slowly|icy 얼어붙다|We walked carefully|windy 바람이불다|We canceled the boat trip',
- '일정|late 늦다|We hurried home|early 이르다|We waited outside|noon 정오다|We ate lunch',
- '날씨|rainy 비가오다|We stayed indoors|snowy 눈이오다|We built a snowman|dry 건조하다|We watered the flowers',
+ '교통|foggy 안개가 낀|We drove slowly|icy 얼음이 언|We walked carefully|windy 바람이 부는|We canceled the boat trip',
+ '가게|closed 닫힌|We went home|open 열린|We went inside|busy 붐비는|We joined the line',
+ '날씨|rainy 비가 오는|We stayed indoors|snowy 눈이 오는|We built a snowman|dry 건조하다|We watered the flowers',
  '교실|quiet 조용하다|We read in peace|noisy 시끄럽다|We shut the door|crowded 붐비다|We moved outside',
- '물건|heavy 무겁다|We used a cart|light 가볍다|We carried it by hand|fragile 깨지기쉽다|We wrapped it in paper',
+ '물건|heavy 무겁다|We used a cart|light 가볍다|We carried it by hand|fragile 깨지기 쉽다|We wrapped it in paper',
  '음식|sweet 달다|We added no sugar|salty 짜다|We added water|spicy 맵다|We drank milk',
  '길|narrow 좁다|We walked in a line|steep 가파르다|We stopped to rest|muddy 진흙투성이다|We wore boots',
- '전시품|tiny 아주작다|We used a lens|valuable 귀중하다|We locked it away|popular 인기가많다|We put it near the entrance']
+ '전시품|tiny 아주 작다|We used a lens|valuable 귀중하다|We locked it away|popular 인기가 많다|We put it near the entrance']
  return rows.map((row,n)=>{
    const [name,...raw]=split(row)
-   const subject=['It','It','It','It','It','The classroom','The package','The soup','The path','The exhibit'][n]!
+   const subject=['It','It','It','The shop','It','The classroom','The package','The soup','The path','The exhibit'][n]!
    const cases=[0,2,4].map(k=>{
-     const [word,meaning]=raw[k]!.split(' '),action=raw[k+1]!
+     const [word,...gloss]=raw[k]!.split(' '),meaning=gloss.join(' '),action=raw[k+1]!
      return {word,meaning,action,text:subject+' was '+word+', so '+action.charAt(0).toLowerCase()+action.slice(1)+'.'}
    })
    const intro=cases[0]!
    return unit(16,name+'에서 찾는 원인','원인과 결과를 읽고 문맥상 낱말 뜻과 시제 변화를 확인합니다.',
     '한 상황을 가정합니다. so 앞은 원인이고 뒤는 결과입니다. It was cold.를 현재로 바꾸면 It is cold.입니다.',
     [t(intro.text,'원인 표현과 그 뒤에 한 행동을 구별해 말하세요.',intro.word+' → '+intro.action,'so는 앞 상황에 따른 결과를 연결합니다.'),
-     t(subject+' ___ '+intro.word+' yesterday.','빈칸에 is, was 중 하나를 고르고 마지막 시간 표현으로 이유를 설명하세요.','was','yesterday는 어제이고 주어는 단수이므로 과거형 was가 맞습니다.'),
+     t('Yesterday we noticed that '+subject.charAt(0).toLowerCase()+subject.slice(1)+' ___ '+intro.word+'.','어제 관찰한 당시 상태를 과거형으로 보고하세요. is, was 중 하나를 고르고 문장 첫 시간 표현으로 이유를 설명하세요.','was','yesterday는 어제이고 주어는 단수이므로 과거형 was가 맞습니다.'),
      ...cases.slice(1).map(c=>t(c.text,'so 뒤 행동의 이유를 우리말로 쓰고, was 바로 뒤 낱말의 뜻과 was의 현재형을 말하세요.',
-       c.meaning+'라는 상황 / '+c.word+' = '+c.meaning+' / is','원인 근거는 '+subject+' was '+c.word+'입니다. 적절한 우리말 표현을 허용합니다. 뜻, 근거, 시제는 각각 확인합니다.'))],
+       '원인과 낱말 뜻: '+c.word+' ('+c.meaning+') / 현재형: is','원인 근거는 '+subject+' was '+c.word+'입니다. 적절한 우리말 표현을 허용합니다. 뜻, 근거, 시제는 각각 확인합니다.'))],
     '세 기준 중 놓친 부분만 가려서 다시 풉니다. 다음 단원에서는 오늘의 원인과 다른 행동을 연결해 말해 봅니다.')
  })
 }
@@ -375,9 +397,9 @@ function interviews(){
       const [word,icon]=x!.split(' '),num=(n+i)%3+2,count=['','','two','three','four'][num]!
       const plural=word!.endsWith('ch')?word+'es':word+'s'
       const question='How many '+plural+' can you see?'
-      return t(name+' · '+(i<2?'면접 연습 ':'새 장면 ')+(i+1),i===0?'듣고 그림을 하나씩 짚으며 수를 영어로 말하세요.':i===1?'면접관이 되어 그림의 수를 묻는 영어 질문을 말하세요.':'면접관의 질문을 듣고 수와 이름을 영어 한 문장으로 답하세요.',
-       i===0?count:i===1?question:'I can see '+count+' '+plural+'.',
-       i===1?'How many와 복수 명사, 질문 형태를 확인합니다. 같은 뜻의 질문도 허용합니다.':'수량은 '+count+'입니다. 수량과 대상의 이름, 문장 완성 여부를 따로 확인합니다. 같은 뜻의 답도 허용합니다.',
+      return t(name+' · '+(i<2?'면접 연습 ':'새 장면 ')+(i+1),i===0?'질문을 듣고 그림을 하나씩 짚으며 수와 대상 이름을 넣어 영어 한 문장으로 답하세요.':i===1?'면접관이 되어 그림의 수를 묻는 영어 질문을 말하세요.':'면접관의 질문을 듣고 수와 이름을 영어 한 문장으로 답하세요.',
+       i===1?question:'I can see '+count+' '+plural+'.'+(word==='flower'?' 또는 I can see '+count+' tulips.':''),
+       i===1?'How many와 복수 명사, 질문 형태를 확인합니다. 같은 뜻의 질문도 허용합니다.':'수량은 '+count+'입니다. 수량과 대상의 이름, 문장 완성 여부를 따로 확인합니다. 수만 말하면 문장을 완성한 것으로 보지 않습니다. 같은 뜻의 답도 허용합니다.'+(word==='flower'?' 그림은 튤립이므로 flowers와 tulips 모두 인정합니다.':''),
        {art:Array(num).fill(icon).join('　'),...(i===1?{}:{audio:question})})
     }),'점수표에는 듣고 이해함, 정확한 수량과 대상, 영어 발화를 각각 기록합니다. 처음 말하기와 다시 들은 뒤 말하기를 구별합니다.')
  })

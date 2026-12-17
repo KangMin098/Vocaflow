@@ -239,10 +239,31 @@ function peak(k:number){
 }
 function interview(k:number){
  const name=logic[k]!
- const tasks=argumentsBank.slice(k*4,k*4+4).map(([s,m,c,key,w],j)=>q('Source A · '+s+'\nSource B · '+m,
- j===0?'A만으로 성급히 내릴 결론의 한계를 한국어로 설명하세요.':j===1?'B를 이용해 영어 한 문장으로 반론을 말하세요.':'A의 관찰을 영어로 소개하고 B의 반론과 결론을 포함해 영어 세 문장으로 쓰세요.',
- j===0?w!:j===1?m!:s+' '+m+' '+c,
- w+' '+(j<2?'근거가 같은 바꿔쓰기도 허용한다.':'A 관찰, B의 반론, 과도한 일반화를 피한 결론에 각각 1점을 준다. '+key+'에 관한 근거 없는 단정은 제외한다.')))
+ const rebuttal=[
+  ['The ratings reflect the views of all users.', 'Because users who leave after two lessons never see the survey, the ratings may overrepresent satisfied users.'],
+  ['The clinic had fewer medical concerns to address.', 'Fewer appointments do not necessarily mean fewer medical concerns because a single visit can cover several problems.'],
+  ['The brighter lights caused the entire improvement.', 'Extra tutoring in the same term could explain the higher scores, so the improvement cannot be credited to the lights alone.'],
+  ['The time savings will last.', 'The shorter trip attracted more drivers, so congestion could eventually wipe out the initial time savings.'],
+  ['The temperature in the back room must also have stayed steady.', 'Because a thick insulated wall separates the rooms, a steady temperature at the entrance does not guarantee a steady temperature in the back room.'],
+  ['Every class has equal access to the tablets.', 'Having enough tablets does not guarantee equal access because most are stored in a building that closes early.'],
+ ][k]!
+ const tasks=argumentsBank.slice(k*4,k*4+4).map(([s,m,c,key,w],j)=>{
+  if(k===1&&j===3)return q('Source A · '+s+'\nSource B · '+m,
+   '수입이 늘었으니 관객 수도 늘었다는 주장에 반박하세요. A의 관찰, B에 근거한 다른 설명, 관객 수에 대한 결론을 영어로 각각 한 문장씩 쓰세요.',
+   'The box office earned more money even though it sold fewer tickets. Since ticket prices varied across performances, a larger share of sales may have come from expensive shows. Higher revenue alone does not prove that more people attended.',
+   '판매량 감소와 수입 증가를 함께 제시하면 1점, 공연별 가격 차이로 수입이 늘 수 있음을 설명하면 1점, 수입 증가만으로 관객 증가를 단정할 수 없다고 결론 내리면 1점이다. 비싼 표의 판매 비중이 실제로 늘었다고 단정하지 않는다.')
+  if(k===2&&j===0)return q('Source A · A cafe attracted more customers after it changed its menu.\nSource B · A nearby office reopened that same week, bringing new customers to the cafe.',
+   '손님이 늘어난 이유가 메뉴 변경뿐이라는 주장에 어떤 한계가 있는지 B를 근거로 한국어로 설명하세요.',
+   '같은 주에 인근 사무실이 다시 문을 열면서 새 손님이 유입됐으므로 메뉴 변경만으로 손님이 늘었다고 단정할 수 없다.',
+   '사무실 재개에 따른 손님 유입과 메뉴 변경의 단독 효과를 분리할 수 없다는 점에 각각 1점을 준다.')
+  if(j===1)return q('Source A · '+s+'\nClaim · '+rebuttal[0]+'\nSource B · '+m,
+   'B의 근거와 그 근거가 제시된 주장(Claim)을 약화하는 이유를 연결해 영어 한 문장으로 반론을 말하세요.',
+   rebuttal[1]!,w+' 영어 한 문장에서 B의 구체적 근거와 주장이 반드시 성립하지 않는 이유에 각각 1점을 준다. B만 인용하면 근거 점수만 준다. 같은 의미의 표현도 허용한다.')
+  return q('Source A · '+s+'\nSource B · '+m,
+   j===0?'A만으로 성급히 내릴 결론의 한계를 한국어로 설명하세요.':'A의 관찰을 영어로 소개하고 B의 반론과 결론을 포함해 영어 세 문장으로 쓰세요.',
+   j===0?w!:s+' '+m+' '+c,
+   w+' '+(j===0?'근거가 같은 바꿔쓰기도 허용한다.':'A 관찰, B의 반론, 과도한 일반화를 피한 결론에 각각 1점을 준다. '+key+'에 관한 근거 없는 단정은 제외한다.'))
+ })
  return assemble(39,k,'면접과 논술 · '+name,'두 제시문을 연결해 '+name+'의 한계를 설명한다.',
  '대학별 실제 공지와 판본을 확인하기 전까지 해당 전형 적용은 보류한다. 자체 모의 단원으로 구두 반론 45초, 통합 작성 5분을 배정한다.',
  tasks,'두 채점자가 독립적으로 표시한 누락 근거를 대조한다. '+name+' 반론을 빼면 결론이 어떻게 달라지는지 다시 말한다.')

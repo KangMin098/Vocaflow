@@ -51,7 +51,7 @@ function grammar():Unit[]{
  ]
  const rows=[
  ['복수와 현재형','복수 주어 뒤 일반동사는 현재형에 -s를 붙이지 않는다.','The girls (play / plays) chess.','play','Two foxes crosses the road.','Two foxes cross the road.','My friends likes rice.','My friends like rice.','The windows opens easily.','The windows open easily.'],
- ['하나를 가리키는 주어','3인칭 단수 주어의 현재 일반동사에 -(e)s를 붙인다.','She (walk / walks) fast.','walks','The train leave at six.','The train leaves at six.','My uncle teach math.','My uncle teaches math.','This bus stop here.','This bus stops here.'],
+ ['하나를 가리키는 주어','3인칭 단수 주어의 현재 일반동사에 -(e)s를 붙인다.','She (walk / walks) fast.','walks','The train leave at six.','The train leaves at six.','My uncle teach math.','My uncle teaches math.','This bus arrive here at noon.','This bus arrives here at noon.'],
  ['부정문','does not 다음에는 동사원형이 온다.','He does not (sing / sings).','sing','Bo does not skates.','Bo does not skate.','My cat does not likes milk.','My cat does not like milk.','The shop does not opens early.','The shop does not open early.'],
  ['어제의 동작','완료된 과거 사건은 과거형으로 쓴다.','Yesterday I (go / went) home.','went','Last week I see a fox.','Last week I saw a fox.','Yesterday we eat lunch outside.','Yesterday we ate lunch outside.','Last night she write a letter.','Last night she wrote a letter.'],
  ['질문의 did','과거 의문문에서 did가 시제를 나타내면 뒤의 본동사는 원형이다.','Did he (read / reads) it?','read','Did they won the game?','Did they win the game?','Did you bought the coat?','Did you buy the coat?','Did she took the train?','Did she take the train?'],
@@ -66,7 +66,7 @@ function grammar():Unit[]{
  return rows.map(([title,rule,x,y,c,d,a,k,b,l],i)=>{
  const fix=(text:string,answer:string)=>q(text,'뜻과 시제는 유지하고 잘못된 표현 한 곳만 고쳐 영어 문장 전체를 다시 쓰세요.',answer,rule+' 수정하지 않아도 되는 어휘는 보존한다. 축약과 비축약은 모두 인정한다.')
  return unit(21,at(i)+' · '+title,'오류의 원인을 말하고 문장으로 고친다.',rule+' 시범 예문 · '+examples[i],
- q(x!,'두 형태 중 하나를 고르고 근거를 말하세요.',y!,rule!),q(c!,'잘못된 표현 한 곳을 찾아 바른 영어 문장으로 고치고 수정 이유를 한국어로 설명하세요.',d+' / '+rule,'원래 문장의 뜻을 유지하고 다음 규칙에 맞춰 수정해야 한다. '+rule),
+ q(x!,'두 형태 중 하나를 고르고 근거를 말하세요.',y!,rule!),q(c!,'원래 주어와 그 수, 시제 및 뜻을 유지하세요. 잘못된 표현 한 곳만 고쳐 영어 문장 전체를 쓰고 수정 이유를 한국어로 설명하세요.',d+' / '+rule,'원래 문장의 뜻을 유지하고 다음 규칙에 맞춰 수정해야 한다. '+rule),
  fix(a!,k!),fix(b!,l!),'같은 규칙으로 자신의 하루에 관한 문장을 써 본다. 형태와 내용 전달을 나눠 확인한다. '+review(i))
  })
 }
@@ -265,7 +265,7 @@ function listening():Unit[]{
    const request=(i===7?'Shall I ':'Shall we ')+verb+' '+a+'?'
    const correction=(i===7?'Please ':'Let us ')+verb+' '+b+' instead.'
    const audio=request+'\n'+(meet?'That will not work.':'There is a change of plan.')+' '+correction+'\nAll right. I agree.'
-   return q(title+' · '+['첫 제안','수정 듣기','상황 A','상황 B'][n],n===0?'처음 들은 제안의 핵심 표현은?':n===1?'수정을 알리는 마지막 부사를 쓰고 수정문을 따라 하세요.':'최종 결정을 영어로 쓰고, 두 번째 화자가 instead로 끝맺은 문장을 받아쓴 뒤 같은 박자로 말하세요.',
+   return q(title+' · '+['첫 제안','수정 듣기','상황 A','상황 B'][n],n===0?'첫 화자의 제안에서 ['+verb+'] 바로 다음부터 질문이 끝날 때까지의 영어 표현만 쓰세요.':n===1?'수정을 알리는 마지막 부사를 쓰고 수정문을 따라 하세요.':'최종 결정을 영어로 쓰고, 두 번째 화자가 instead로 끝맺은 문장을 받아쓴 뒤 같은 박자로 말하세요.',
     n===0?a:n===1?'instead · '+correction:b+' / '+correction,'처음 제안은 '+a+', 수정안은 '+b+'이다. 마지막 화자가 동의했다. 숫자 표기와 대소문자 차이는 허용한다. 발화 속도와 명료도는 따로 확인한다.',audio)
   }
   const step1=make(x!,y!,0),step2=make(y!,x!,1)
@@ -317,8 +317,8 @@ function passive():Unit[]{
    return unit(27,at(i)+' · '+v+' 사건 복원','수식절이 붙어도 행위자와 대상의 연결을 보존한다.',
      act(x!,o!)+' → '+pass(x!,o!)+'. 능동문의 목적어가 수동문의 주어로 바뀐다. by 이하에서 원래 주어를 확인한다.',
      q(pass(x!,o!)+' '+mods[i]+'.','동작을 한 쪽과 영향을 받은 쪽을 쓰세요.',x+' → '+o,'by 뒤의 행위자와 문장 첫 명사구의 역할을 뒤집지 않는다.'),
-     q(upper(u!)+' '+form(u!)+' '+pp+' yesterday.','행위자를 확정할 수 있나요? '+y+'가 했다고 가정한 능동문도 쓰세요.','확정 불가 / '+act(y!,u!)+' yesterday.','시간은 나오지만 by와 행위자는 없다. 가정을 사실과 구분한다.'),
-     apply(a!,b!,0),apply(c!,d!,1),'행위자를 가린 문장에서 새로운 이름을 임의로 보충하면 사라진 정보가 무엇인지 다시 묻는다. '+review(i))
+     q(upper(u!)+' '+form(u!)+' '+pp+' yesterday.','주어진 문장만으로 행위자를 확정할 수 있나요? 다음 표현을 가상의 행위자로 삼아 능동문도 쓰세요. ['+y+']','확정 불가 / '+act(y!,u!)+' yesterday.','시간은 나오지만 by와 행위자는 없다. 가정을 사실과 구분한다.'),
+     apply(a!,b!,0),apply(c!,d!,1),'행위자를 임의로 단정하면 문장에서 그 판단을 뒷받침할 표현을 찾아보게 한다. '+(i===0?'다음 시간에 1단원 연습 2를 다시 풀고 실제 정보와 가정을 나눈다.':'직전 단원인 '+i+'단원의 연습 2를 다시 풀고, 이번 단원의 확인 A와 비교해 행위자를 확정할 수 있는 근거가 어느 쪽에 있는지 설명하게 한다.'))
  })
 }
 function parsing():Unit[]{

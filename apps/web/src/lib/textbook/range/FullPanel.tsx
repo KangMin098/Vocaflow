@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { StudioStudy } from '../StudioStudy'
 import { catalog } from './catalog'
 import { RangePlan } from './RangePlan'
@@ -15,6 +15,8 @@ function save(file:string,data:unknown){
  a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 export function FullPanel(){
+ const [ready,setReady]=useState(false)
+ useEffect(()=>{setReady(true)},[])
  const [id,setId]=useState(''),[kind,setKind]=useState(19),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
  const [report,setReport]=useState<Report>(),[rows,setRows]=useState<Report[]>([])
  const [book,setBook]=useState<Book>(),[mode,setMode]=useState('student'),[index,setIndex]=useState(0)
@@ -40,23 +42,24 @@ export function FullPanel(){
  const profile=catalog[(report?.id??kind)-1]!
  return <section aria-label="정규권 제작" className="grid min-w-0 gap-3 rounded-xl border border-[var(--bd)] p-4">
   <h3 className="font-bold text-lg">정규권 제작 · 44개 유형</h3>
+  {!ready&&<p aria-live="polite">제작 도구를 준비하고 있습니다.</p>}
   <p>한 권의 목차와 학습지·지도안·평가지를 함께 제작합니다. 모든 내장 원고는 자체 개발용이며 동일 원고 재생성 시 문항이 반복됩니다.</p>
   <div className="flex flex-wrap gap-2">
-   <select className={button+' max-w-full'} aria-label="정규권 유형" value={kind} disabled={busy} onChange={e=>{setKind(Number(e.target.value));setId('');setBook(undefined);setReport(undefined);setMsg('')}}>
+   <select className={button+' max-w-full'} aria-label="정규권 유형" value={kind} disabled={!ready||busy} onChange={e=>{setKind(Number(e.target.value));setId('');setBook(undefined);setReport(undefined);setMsg('')}}>
     {catalog.map(p=><option value={p.id} key={p.id}>{p.id} · {p.age} {p.name}</option>)}
    </select>
-   <button className={button} type="button" disabled={busy} onClick={()=>run('create')}>한 권 제작</button>
-   <button className={button} type="button" disabled={busy} onClick={()=>run('inventory')}>44종 구조 검사</button>
+   <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('create')}>한 권 제작</button>
+   <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('inventory')}>44종 구조 검사</button>
   </div>
   {!!rows.length&&<details><summary>유형별 단원·문항 수</summary>{rows.map(r=><p key={r.id}>{r.id} {r.name} · {r.count}단원 · {r.activities}문항 · {r.blockers.join(' / ')||'구조 확인'}</p>)}</details>}
   <div className="flex flex-wrap gap-2">
-   <input aria-label="정규권 판본 ID" className={button+' min-w-0 grow'} disabled={busy} placeholder="정규권 판본 ID" value={id} onChange={e=>{setId(e.target.value.trim());setBook(undefined);setReport(undefined);setMsg('')}}/>
-   {(['draft','accept','preview'] as const).map((a,i)=><button type="button" className={button} disabled={busy||!id} key={a} onClick={()=>run(a)}>{['수정용 원고 받기','정규권 검수 반영','정규권 열기'][i]}</button>)}
+   <input aria-label="정규권 판본 ID" className={button+' min-w-0 grow'} disabled={!ready||busy} placeholder="정규권 판본 ID" value={id} onChange={e=>{setId(e.target.value.trim());setBook(undefined);setReport(undefined);setMsg('')}}/>
+   {(['draft','accept','preview'] as const).map((a,i)=><button type="button" className={button} disabled={!ready||busy||!id} key={a} onClick={()=>run(a)}>{['수정용 원고 받기','정규권 검수 반영','정규권 열기'][i]}</button>)}
   </div>
   {/^[a-f0-9-]{36}$/.test(id)&&<code className="break-all">python scripts/textbook/full-review.py {id} --authorized-originals</code>}
   <details><summary>교정한 자체 원고로 새 판본 제작</summary>
    <p>선택한 유형의 자체 원고만 허용합니다. source에 관리번호와 버전을 쓰고 개인정보·제3자 원문이 없음을 확인한 뒤 original을 true, transfer를 claude-review-only로 지정하세요.</p>
-   <input aria-label="정규권 원고" type="file" accept=".json" disabled={busy} onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{
+   <input aria-label="정규권 원고" type="file" accept=".json" disabled={!ready||busy} onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{
     if(file.size>550000)throw Error()
     const {units,source,original,transfer}=JSON.parse(await file.text())
     if(!Array.isArray(units))throw Error()
