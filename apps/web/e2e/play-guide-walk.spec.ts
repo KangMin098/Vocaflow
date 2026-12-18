@@ -35,7 +35,7 @@ test.beforeAll(async () => {
   mkdirSync(shotDir, { recursive: true })
 })
 
-async function open(page: Page, errors: string[], fixture: '' | 'collection' | 'shelf-long' | 'shelf' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone' | 'today-long') {
+async function open(page: Page, errors: string[], fixture: '' | 'collection' | 'collection-retry' | 'shelf-long' | 'shelf' | 'reread' | 'stem' | 'focus' | 'today' | 'today-alone' | 'today-long') {
   page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*', async route => {
     const url = new URL(route.request().url())
@@ -46,7 +46,7 @@ async function open(page: Page, errors: string[], fixture: '' | 'collection' | '
   })
   await page.goto(fixture ? `/?fixture=${fixture}` : '/')
   await page.addScriptTag({ content: script })
-  if (fixture === 'collection') return
+  if (fixture === 'collection' || fixture === 'collection-retry') return
   if (fixture.startsWith('shelf')) await page.getByRole('button', { name: 'Birds 다시 읽기' }).click()
   if (fixture.startsWith('today')) await page.locator('[data-destination="today-book"]').click()
   await expect(page.locator('.play-guide-flow')).toBeVisible()
@@ -1083,6 +1083,27 @@ test('책장에서 표시한 문장만 열고 마지막 표시를 지워도 초�
   await expect(button('Birds 다시 읽기')).toBeFocused()
   await expect(filter).toBeDisabled()
   expect(await page.evaluate(() => (window as unknown as { __walk: { saves: unknown[] } }).__walk.saves)).toEqual([])
+  expect(errors).toEqual([])
+})
+
+test('collection recovers missing reading history without losing available books', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 320, height: 640 })
+  await open(page, errors, 'collection-retry')
+  const retry = page.getByRole('button', { name: '불러오지 못한 책장 다시 시도' })
+  await expect(retry).toBeInViewport({ ratio: 1 })
+  const all = page.getByRole('button', { name: '책장 전체' })
+  await expect(all).toHaveText('1')
+  await expect(page.locator('.play-guide-home-book')).toHaveCount(0)
+  expect(await retry.evaluate(el => Math.min(el.clientWidth, el.clientHeight))).toBeGreaterThanOrEqual(64)
+  expect(await page.locator('.play-guide-home').innerText()).not.toMatch(/[가-힣]/)
+  await page.screenshot({ path: path.join(shotDir, 'shelf-retry-320.png') })
+  await retry.click()
+  await expect(all).toHaveText('4')
+  await expect(all).toBeFocused()
+  await expect(retry).toHaveCount(0)
+  await page.getByRole('button', { name: 'A Walk Outside 다시 읽기' }).click()
+  await expect(page.locator('.guide-reader')).toBeVisible()
   expect(errors).toEqual([])
 })
 

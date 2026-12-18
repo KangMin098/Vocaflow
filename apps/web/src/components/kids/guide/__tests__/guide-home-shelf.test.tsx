@@ -45,3 +45,45 @@ it('requires both the server-provided activity and the submit action', async () 
   await show({ ...actions(), explore: undefined })
   expect(host.querySelector('.stem-launch')).toBeNull()
 })
+
+it('retries only the missing history and leaves mail and the outbox alone', async () => {
+  const port = actions()
+  const books = vi.fn(port.books), mail = vi.fn(port.mail)
+  const readBooks = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(['one'])
+  await show({ ...port, books, mail, readBooks })
+  const retry = host.querySelector<HTMLButtonElement>('.shelf-retry')!
+  expect(host.querySelector('.play-guide-home-book')).toBeNull()
+  await act(async () => retry.click())
+  expect(host.querySelector('.play-guide-shelf-book')?.textContent).toContain('Tree')
+  expect(host.querySelector('.shelf-retry')).toBeNull()
+  expect(readBooks).toHaveBeenCalledTimes(2)
+  expect(books).toHaveBeenCalledOnce()
+  expect(mail).toHaveBeenCalledOnce()
+  expect(port.save).not.toHaveBeenCalled()
+})
+
+it('ignores late rereads after reconnecting, even if the new list is empty', async () => {
+  let finish!: (items: unknown[]) => void
+  const old = new Promise<unknown[]>(resolve => { finish = resolve })
+  const rereads = vi.fn().mockReturnValueOnce(old).mockResolvedValue([])
+  await show({ ...actions(), books: async () => [], rereads })
+  await act(async () => { window.dispatchEvent(new Event('online')) })
+  await act(async () => { finish([{ ...book, level: 1, cover: '/tree' }]) })
+  expect(rereads).toHaveBeenCalledTimes(2)
+  expect(host.querySelector('.play-guide-home')).toBeNull()
+})
+
+it('offers a retry for a stalled catalog and does not let the late catalog replace it', async () => {
+  vi.useFakeTimers()
+  try {
+    let finish!: (items: GuideBook[]) => void
+    const old = new Promise<GuideBook[]>(resolve => { finish = resolve })
+    const books = vi.fn().mockReturnValueOnce(old).mockResolvedValue([])
+    await show({ ...actions(), books })
+    await act(async () => { vi.advanceTimersByTime(15000) })
+    await act(async () => host.querySelector<HTMLButtonElement>('.shelf-retry')!.click())
+    await act(async () => { finish([book]) })
+    expect(books).toHaveBeenCalledTimes(2)
+    expect(host.querySelector('.play-guide-home')).toBeNull()
+  } finally { vi.useRealTimers() }
+})

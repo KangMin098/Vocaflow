@@ -3,7 +3,7 @@
 // 홈: 이끎이 붙은 오늘의 책 입구 + 내 책장(읽은 책 표지) + 우편 자리의 잇기 카드(「해 봤어요」). 이끎 책이 없으면 아무것도 그리지 않는다.
 // 읽은 책 판정은 우편이 아니라 책 읽기 기록(readBooks — 끝까지 읽은 읽기)에서 한다(N2). 책장에서 다시 열면 열기·짚기 없이 읽기와 받아쓰기만.
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { BookOpen, Compass, Ear, FileText, Highlighter, Library, Mic, Play, Text, X } from 'lucide-react'
+import { BookOpen, Compass, Ear, Hourglass, RotateCw, FileText, Highlighter, Library, Mic, Play, Text, X } from 'lucide-react'
 import type { RereadBook } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
 import { shelfListeningPlace } from './useListeningPlace'
@@ -35,6 +35,8 @@ export interface GuideHomeActions extends GuideFlowActions {
 
 /** 홈 우편 자리에 보이는 카드 수 */
 export const GUIDE_MAIL_SHOWN = 7
+const EMPTY_BOOKS: GuideBook[] = []
+const EMPTY_IDS: string[] = []
 
 /** 아직 끝까지 읽지 않은 첫 이끎 책(읽은 책 = 책 읽기 기록의 끝까지 읽은 책) */
 export function nextGuideBook(books: readonly GuideBook[], readIds: readonly string[]): GuideBook | null {
@@ -62,26 +64,69 @@ function RereadDialog({ book, childId, close, shelfMode }: { shelfMode?: ShelfMo
   </dialog>
 }
 
+// 목록마다 최신 요청만 반영한다. 재시도는 조회만 하며 보낼 함을 다시 비우지 않는다.
+function useShelfSource<T>(load?: () => Promise<T[]>) {
+  const [items, setItems] = useState<T[] | null>(null)
+  const [pending, setPending] = useState(false)
+  const [retry, setRetry] = useState<'none' | 'failed' | 'retrying'>('none')
+  const request = useRef(0)
+  const timer = useRef<ReturnType<typeof setTimeout>>()
+  useEffect(() => () => { request.current++; clearTimeout(timer.current) }, [load])
+  const reload = useCallback((after?: Promise<unknown>) => {
+    if (!load) return
+    const id = ++request.current
+    clearTimeout(timer.current)
+    setPending(true)
+    setRetry(prev => prev === 'none' ? prev : 'retrying')
+    void Promise.resolve(after).then(async () => {
+      if (id !== request.current) return
+      // 느린 응답은 다시 요청하기 전까지 받아들인다.
+      timer.current = setTimeout(() => {
+        if (id !== request.current) return
+        setItems(null)
+        setRetry('failed')
+      }, 15000)
+      try {
+        const rows = await load()
+        if (id !== request.current) return
+        setItems(rows)
+        setRetry('none')
+      } catch {
+        if (id !== request.current) return
+        setItems(null)
+        setRetry('failed')
+      } finally {
+        if (id === request.current) {
+          clearTimeout(timer.current)
+          setPending(false)
+        }
+      }
+    })
+  }, [load])
+  return { items, retry, reload, pending }
+}
+
 export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId: string; actions: GuideHomeActions; readVersion?: number }) {
   const [filter, setFilter] = useState<Exclude<ShelfMode, 'resume'>>()
   const [launchMode, setLaunchMode] = useState<ShelfMode>()
   const shelfId = useId()
   const opener = useRef<HTMLButtonElement | null>(null)
   const list = useRef<HTMLUListElement>(null)
-  const [past, setPast] = useState<RereadBook[]>([])
+  const rereads = useShelfSource(actions.rereads)
+  const catalog = useShelfSource(actions.books)
+  const history = useShelfSource(actions.readBooks)
+  const { reload: reloadPast } = rereads
+  const { reload: reloadBooks } = catalog
+  const { reload: reloadHistory } = history
+  const past = rereads.items ?? []
   const [reading, setReading] = useState<RereadBook | null>(null)
   useEffect(() => {
-    let active = true
-    const load = () => {
-      void actions.rereads?.().then(items => { if (active) setPast(items) }).catch(() => undefined)
-    }
+    const load = () => reloadPast()
     load()
     window.addEventListener('online', load)
-    return () => { active = false; window.removeEventListener('online', load) }
-  }, [actions, readVersion])
-  const [books, setBooks] = useState<GuideBook[]>([])
+    return () => window.removeEventListener('online', load)
+  }, [reloadPast, readVersion])
   const [mail, setMail] = useState<GuideMailView[]>([])
-  const [readIds, setReadIds] = useState<string[]>([])
   const [open, setOpen] = useState<{ book: GuideBook; reread: boolean; explore?: boolean } | null>(null)
   useLayoutEffect(() => {
     if (reading || open || !opener.current) return
@@ -90,43 +135,39 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
     else list.current?.closest('.play-guide-shelf')?.querySelector<HTMLButtonElement>('button[aria-pressed=true]')?.focus()
     opener.current = null
   }, [reading, open])
-  const [trials, setTrials] = useState<GuideBook[]>([])
+  const trials = catalog.items?.filter(book => book.exploration) ?? []
   const request = useRef(0)
   const refresh = useCallback(() => {
     const id = ++request.current
     // 서버가 현재 아이에게 허용한 탐험은 읽기 기록과 우편에 의존하지 않는다.
-    const catalog = Promise.resolve().then(() => actions.books())
-    void catalog.then(items => {
-      if (id === request.current) setTrials(items.filter(book => book.exploration))
-    }).catch(() => undefined)
+    reloadBooks()
     // 기기 보낼 함(오프라인에서 못 보낸 기록)을 먼저 차례대로 보낸 뒤 우편을 읽는다 — 그래야 그 책의 잇기 카드가 바로 보인다.
     const flush = (() => { try { return flushOutbox(localStorage, childId, item => withTimeout(item.kind === 'check' ? actions.check(item.bookId, item.readAt, item.response, item.assisted) : item.kind === 'dictation' ? (actions.dictation ? actions.dictation(item.bookId, item.readAt, item.dictation, item.response, item.replays) : Promise.resolve(null)) : actions.save(item.bookId, item.readAt, item.patch as Parameters<GuideHomeActions['save']>[2]))) } catch { return Promise.resolve(null) } })()
     const flushed = flush.catch(() => null)
     void flushed.then(() => actions.mail()).then(items => {
       if (id === request.current) setMail(items)
     }).catch(() => undefined)
-    // 읽기 기록을 못 받았을 때 이미 읽은 책을 새 책으로 제안하지 않는다.
-    void Promise.all([catalog, flushed.then(() => actions.readBooks())]).then(([items, ids]) => {
-      if (id !== request.current) return
-      setBooks(items)
-      setReadIds(ids)
-    }).catch(() => undefined)
-  }, [actions, childId])
+    reloadHistory(flushed)
+  }, [actions, childId, reloadBooks, reloadHistory])
   useEffect(() => {
     const pending = request
     refresh()
     window.addEventListener('online', refresh)
     return () => { pending.current++; window.removeEventListener('online', refresh) }
   }, [refresh])
+  // 기록이 없다는 응답과 기록을 확인하지 못한 상태를 구별한다.
+  const books = history.items && catalog.items ? catalog.items : EMPTY_BOOKS
+  const readIds = history.items ?? EMPTY_IDS
+  const checking = catalog.pending || history.pending
   // B5 내일 책: 오늘 책과 그다음 책의 클립을 받아 해시 대조한 바이트만 기기에 보관한다(연결이 있을 때만 · 이미 보관한 책은 건너뜀).
   useEffect(() => {
-    if (typeof caches === 'undefined' || (typeof navigator !== 'undefined' && navigator.onLine === false)) return
+    if (checking || typeof caches === 'undefined' || (typeof navigator !== 'undefined' && navigator.onLine === false)) return
     const read = new Set(readIds)
     const hashIndex = voiceHashIndex()
     const verify = { fetch: (src: string) => fetch(src, { credentials: 'omit' }), toUrl: () => '' }
     for (const book of upcomingGuideBooks(books, read)) void verifyAndKeep(book.id, guideBookClips(book), { ...hashIndex, urls: bookVoiceHashes(book.pages) }, verify, { skipIfStored: true }).catch(() => undefined)
-  }, [books, readIds])
-  const next = nextGuideBook(books, readIds)
+  }, [books, readIds, checking])
+  const next = checking ? null : nextGuideBook(books, readIds)
   const shelf = shelfBooks(books, readIds)
   const extra = past.filter(item => !shelf.some(book => book.id === item.id))
   const covers = [
@@ -145,8 +186,31 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
     { mode: 'marked', label: '표시한 문장이 있는 책', Icon: Highlighter, items: covers.filter(c => firstMarkedPage(c.reader, childId) >= 0) },
   ] as const
   const active = filters.find(f => f.mode === filter && f.items.length) ?? filters[0]
-  if (!open && !reading && !next && !mail.length && !covers.length && !(actions.explore && trials.length)) return null
-  return <section className="play-guide-home" aria-label="오늘의 책과 우편">
+  const sources = [catalog, history, rereads]
+  const retrying = sources.some(source => source.retry === 'retrying')
+  const failed = sources.filter(source => source.retry === 'failed')
+  const home = useRef<HTMLElement>(null)
+  const restore = useRef(false)
+  const showRetry = retrying || failed.length > 0
+  useLayoutEffect(() => {
+    if (!showRetry && restore.current) {
+      restore.current = false
+      if (document.activeElement === document.body) home.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus()
+    }
+  }, [showRetry])
+  if (!showRetry && !open && !reading && !next && !mail.length && !covers.length && !(actions.explore && trials.length)) return null
+  return <section ref={home} className="play-guide-home" aria-label="오늘의 책과 우편">
+    {showRetry && <button type="button" className="shelf-retry" aria-disabled={retrying}
+      aria-label={retrying ? '책장 불러오는 중' : '불러오지 못한 책장 다시 시도'}
+      onClick={event => {
+        if (retrying) return
+        event.currentTarget.focus()
+        restore.current = true
+        failed.forEach(source => source.reload())
+      }}>
+      <BookOpen size={30} aria-hidden />
+      {retrying ? <Hourglass size={26} aria-hidden /> : <RotateCw size={26} aria-hidden />}
+    </button>}
     {next && <button type="button" className="kids-button play-guide-home-book" data-dev-only={next.devOnly || undefined} onClick={() => setOpen({ book: next, reread: false })}>
       {next.pages[0] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={next.pages[0].image} alt="" />}
       <span><BookOpen size={28} aria-hidden /> <b lang="en">{next.title}</b></span>

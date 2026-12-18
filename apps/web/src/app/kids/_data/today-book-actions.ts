@@ -12,7 +12,7 @@ import { responseTooLarge } from '@/lib/play-content/response-limits'
 export async function loadTodayRereads(childId: string) {
   if (!UUID.test(childId)) throw new Error('잘못된 요청이에요.')
   const reads = await loadBookReads(childId)
-  return reads.length ? rereadBooks(await loadTodayBookShelf(), reads) : []
+  return reads.length ? rereadBooks(await loadTodayBookShelf('retry'), reads) : []
 }
 
 /** 질문 하나를 고른 뒤 정답 그림을 돌려준다(화면 표시용). 기록은 recordTodayBookRead 가 첫 응답으로 따로 한다. */

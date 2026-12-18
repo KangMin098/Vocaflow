@@ -36,3 +36,7 @@
 .play-guide-shelf button:focus-visible{outline:4px solid #1685bd;outline-offset:3px}
 .play-guide-shelf-book:hover{background:#fff1c4}
 @media(max-width:390px){.play-guide-shelf-book{width:128px}.play-guide-shelf ul{gap:10px}}
+.play-guide-home .shelf-retry{display:flex;align-items:center;justify-content:center;gap:10px;align-self:center;min-width:68px;min-height:68px;padding:8px 16px;color:#302d52;background:#fffaf0;border:2px solid #302d52;border-radius:20px;box-shadow:0 4px #302d52;cursor:pointer}
+.shelf-retry svg:last-child{color:#096763}
+.shelf-retry[aria-disabled=true]{cursor:wait}
+.shelf-retry:focus-visible{outline:4px solid #1685bd;outline-offset:4px}

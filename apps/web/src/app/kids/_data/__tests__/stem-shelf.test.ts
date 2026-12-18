@@ -80,3 +80,12 @@ describe('탐험은 책의 일반 읽기 단계와 별개로 현재 학습자 �
     expect(save).not.toHaveBeenCalled()
   })
 })
+
+it('reports failed shelf queries without exposing database details', async () => {
+  const query = {
+    select: () => query, in: () => query, order: () => query,
+    range: async () => ({ data: null, error: { message: 'internal failure' } }),
+  }
+  admin.mockReturnValue({ from: () => query })
+  await expect(loadGuideBooksFor(child)).rejects.toThrow('책장을 불러오지 못했어요.')
+})

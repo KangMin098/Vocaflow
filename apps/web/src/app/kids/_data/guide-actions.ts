@@ -49,9 +49,9 @@ export async function loadGuideReadBooks(childId: string): Promise<string[]> {
 }
 
 /** 홈과 제출 시점 모두 서버의 현재 섬을 사용한다. 단계 확인 실패 시 일반 읽기는 유지한다. */
-async function currentShelf(childId: string, now: Date) {
+async function currentShelf(childId: string, now: Date, failure: 'empty' | 'retry' = 'empty') {
   const reviewed = new Map<string, ExplorationUnit>()
-  const books = await loadGuideBooks(childId, now, reviewed)
+  const books = await loadGuideBooks(childId, now, reviewed, failure)
   const trials = new Map<string, ExplorationUnit>()
   if (!reviewed.size) return { books, trials }
   const { kidsCurriculumContext } = await import('./curriculum-server')
@@ -71,7 +71,7 @@ async function currentShelf(childId: string, now: Date) {
 
 export async function loadGuideBooksFor(childId: string): Promise<GuideBook[]> {
   await owned(childId)
-  return (await currentShelf(childId, new Date())).books
+  return (await currentShelf(childId, new Date(), 'retry')).books
 }
 
 export async function finishStemTrial(childId: string, bookId: string, response: StemResponse): Promise<StemResult> {

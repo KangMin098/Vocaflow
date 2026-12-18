@@ -15,3 +15,15 @@ describe('today book shelf release filter', () => {
     expect(readableBundleRows(rows, 'development').map(r => r.book_id)).toEqual(['a', 'b', 'c'])
   })
 })
+
+it('distinguishes a failed reread shelf from an empty shelf while daily picks stay optional', async () => {
+  const { loadTodayBookShelf } = await import('../today-book-server')
+  const { createAdminClient } = await import('@/lib/supabase/admin')
+  const limit = vi.fn().mockResolvedValue({ data: null, error: { message: 'internal failure' } })
+  const query = { select: () => query, eq: () => query, order: () => query, limit }
+  vi.mocked(createAdminClient).mockReturnValue({ from: () => query } as never)
+  await expect(loadTodayBookShelf('retry')).rejects.toThrow('책장을 불러오지 못했어요.')
+  await expect(loadTodayBookShelf()).resolves.toEqual([])
+  limit.mockResolvedValue({ data: [], error: null })
+  await expect(loadTodayBookShelf('retry')).resolves.toEqual([])
+})

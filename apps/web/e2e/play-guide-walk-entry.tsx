@@ -82,14 +82,19 @@ host.setAttribute('data-fixture-only', 'no-db')
 const today = fixture === 'today' || fixture === 'today-alone' || fixture === 'today-long'
 const story = fixture === 'today-long' || fixture === 'shelf-long' ? Array.from({ length: 18 }, (_, i) => book.pages[i % book.pages.length]) : book.pages.slice(0, 2)
 const early = fixture === 'today'
-const collection: GuideBook[] = fixture === 'collection' ? [
+let failHistory = fixture === 'collection-retry'
+const collection: GuideBook[] = fixture === 'collection' || failHistory ? [
   { ...book, id: 'silent', title: 'A Walk Outside', narrationMissing: true, pages: book.pages.map(p => ({ ...p, audio: null })) },
   { ...book, id: 'story', title: 'At the Museum', guide: { ...guide, island: 4 }, twoVoice: true, clearMissing: true,
     pages: [{ ...book.pages[1], text: VOICE[0].text, voice: [{ ...VOICE[0], clear: null }] }] },
   { ...book, id: 'full', title: 'On My Way', pages: book.pages.slice(2) },
 ] : []
 createRoot(host).render(collection.length || fixture === 'shelf' || fixture === 'shelf-long' || fixture === 'shelf-voice' ? <GuideHomeShelf childId={childId} actions={{
-  ...actions, books: async () => collection, mail: async () => [], readBooks: async () => collection.map(b => b.id), linkDone: async () => null,
+  ...actions, books: async () => collection, mail: async () => [], linkDone: async () => null,
+  readBooks: async () => {
+    if (failHistory) { failHistory = false; throw new Error('history offline') }
+    return collection.map(b => b.id)
+  },
   rereads: async () => [{ id: book.id, title: book.title, level: 1, cover: story[0].image, pages: story.map(p => ({ ...p, audio: p.audio! })) }],
 }} /> : today ? <PlayTodayBook childId={childId} pick={{
   book: {
