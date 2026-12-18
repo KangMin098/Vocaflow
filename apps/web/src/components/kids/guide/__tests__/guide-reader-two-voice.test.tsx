@@ -839,7 +839,7 @@ describe('두 벌 낭독', () => {
     await act(async () => btn('1번째 문단').click())
     await act(async () => { play.mock.calls[0][1].onEnd(true); play.mock.calls[1][1].onEnd(true) })
     expect(play.mock.calls.map(call => call[0])).toEqual(['https://x/s1', 'https://x/s1'])
-    await act(async () => btn('fly').click())
+    await act(async () => btn('I fly in my sleep.').click())
     await act(async () => btn('2번째 문단').click())
     expect(play.mock.calls.at(-1)?.[0]).toBe('https://x/c2')
   })
@@ -920,11 +920,12 @@ describe('두 벌 낭독', () => {
     expect(play).toHaveBeenLastCalledWith('https://x/c2', expect.any(Object))
     expect(host.querySelectorAll('.guide-reader-sentence')[1].hasAttribute('data-lit')).toBe(true)
   })
-  it('tapping a word replays that sentence in the clear voice only', async () => {
+  it('tapping a sentence replays it in the clear voice only', async () => {
     const play = vi.fn()
     await act(async () => root.render(<GuideBookReader book={book()} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
     play.mockClear()
-    await act(async () => btn('bird').click())
+    expect(host.querySelectorAll('.guide-reader-sentence button')).toHaveLength(2)
+    await act(async () => btn('How do you sleep, bird?').click())
     expect(play).toHaveBeenCalledWith('https://x/c1', expect.objectContaining({ rate: 1 }))
     expect(play).not.toHaveBeenCalledWith('https://x/s1', expect.anything())
   })
@@ -933,7 +934,7 @@ describe('두 벌 낭독', () => {
     const b = book({ clearMissing: true }, [{ text: 'How do you sleep, bird?', story: c('https://x/s1'), clear: null as never }, { text: 'I fly in my sleep.', story: c('https://x/s2'), clear: c('https://x/c2') }])
     await act(async () => root.render(<GuideBookReader book={b} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
     play.mockClear()
-    await act(async () => btn('bird').click())
+    await act(async () => btn('How do you sleep, bird?').click())
     expect(play).not.toHaveBeenCalled()
   })
   it('clear missing: island 1~2 cannot open listen, echo is closed on every island', async () => {
@@ -947,10 +948,10 @@ describe('두 벌 낭독', () => {
     expect(host.querySelector<HTMLButtonElement>('[role=radio][aria-label^="같이 읽기"]')!.disabled).toBe(true)
     expect(host.querySelector('[role=radio][aria-checked="true"]')!.hasAttribute('disabled')).toBe(false)
   })
-  it('tapping a word lights that sentence while its clear plays', async () => {
+  it('tapping a sentence lights it while its clear plays', async () => {
     const play = vi.fn()
     await act(async () => root.render(<GuideBookReader book={book()} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} playingAudio={null} />))
-    await act(async () => btn('fly').click())
+    await act(async () => btn('I fly in my sleep.').click())
     await act(async () => root.render(<GuideBookReader book={book()} island={3} play={play} stop={vi.fn()} onFinish={vi.fn()} playingAudio="https://x/c2" />))
     expect(host.querySelectorAll('.guide-reader-sentence')[1].hasAttribute('data-lit')).toBe(true)
     expect(host.querySelectorAll('.guide-reader-sentence')[0].hasAttribute('data-lit')).toBe(false)

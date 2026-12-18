@@ -623,7 +623,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       {partialClear && aligned && retryClip?.index !== s && (playable ? <Volume2 className="reader-voice-hint" size={22} aria-hidden /> : <VolumeX className="reader-voice-hint" size={22} aria-hidden />)}
     </>
     return <span key={s} className="guide-reader-sentence" data-quick-echo={quickEcho && !oneVisible || undefined} data-speaking={practicing && turn ? true : undefined} data-interrupted={aligned && retryClip?.index === s || undefined} data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
-      {expanded && mode !== 'alone' ? <button type="button" className="reader-prose" disabled={!playable}
+      {mode !== 'alone' ? <button type="button" className="reader-prose" disabled={!playable}
         aria-label={playable ? sentence + (aligned ? ' 다시 듣기' : ' 이 쪽 다시 듣기') : sentence}
         onClick={() => tapText(sentence, s)}>
         {hint}

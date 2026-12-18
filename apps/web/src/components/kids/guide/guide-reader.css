@@ -94,7 +94,7 @@
 .guide-reader-picker{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .guide-reader-picker button{min-width:64px;min-height:64px;border-radius:20px;font:800 24px/1 system-ui;cursor:pointer}
 .guide-reader-picker button:focus-visible,.guide-reader-mode:focus-visible,.guide-reader-tool:focus-visible{outline:3px solid #62f6ff;outline-offset:3px}
-.guide-reader-sentence[data-selected] .guide-reader-word{box-shadow:inset 0 -5px var(--reader-echo)}
+.guide-reader-sentence[data-selected] :is(.guide-reader-word,.reader-prose){box-shadow:inset 0 -5px var(--reader-echo)}
 .reader-range{display:grid;gap:8px;min-width:0}
 .reader-range button{display:flex;align-items:center;gap:12px;width:100%;min-width:64px;min-height:64px;padding:10px 14px;text-align:left;font:inherit;line-height:1.35;border:2px solid transparent;border-radius:18px;background:#eeeaf8;color:#272345;cursor:pointer;overflow-wrap:anywhere}
 .reader-range-line{display:flex;align-items:start;gap:8px;min-width:0}
@@ -435,7 +435,8 @@
   .guide-reader-page:has(>.reader-art) .guide-reader-text{background:var(--reader-sheet);width:100%}
   .guide-reader-page:has(>.reader-art) .guide-reader-text[data-lit]{background:var(--reader-playing)}
 }
-/* 크게 보기에서는 한 문장을 한 번에 눌러 듣는다. 혼자 읽기의 낱말 도움은 그대로 둔다. */
+/* 문장 재생은 한 번의 탭과 키보드 초점으로 묶고 혼자 읽기의 낱말 도움만 따로 둔다. */
+.guide-reader-sentence:has(>.reader-prose){width:100%}
 .guide-reader .reader-prose{
   display:block;min-width:64px;min-height:64px;width:100%;padding:4px 10px;box-sizing:border-box;
   border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:inherit;

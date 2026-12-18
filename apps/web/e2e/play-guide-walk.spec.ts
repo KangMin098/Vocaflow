@@ -177,7 +177,7 @@ test('낭독이 멎으면 자동으로 넘어가지 않고 같은 소리부터 �
       return audio
     } as unknown as typeof Audio
   })
-  await reader.getByRole('button', { name: '이 쪽 다시 듣기' }).click()
+  await reader.getByRole('button', { name: '이 쪽 다시 듣기', exact: true }).click()
   const clips = () => page.evaluate(() => JSON.parse(document.body.dataset.clips ?? '[]') as string[])
   await expect.poll(clips).toHaveLength(1)
   const [first] = await clips()
@@ -212,6 +212,16 @@ for (const scenario of ['today', 'today-alone', 'today-help'] as const) {
       async function checkRow() {
         for (const width of [320, 360, 390, 820, 1180]) {
           await page.setViewportSize({ width, height: 844 })
+          const sentence = reader.locator('.guide-reader-text button')
+          await expect(sentence).toHaveCount(1)
+          await expect(sentence).toHaveText('Look at the tree.')
+          expect(await sentence.evaluate(el => {
+            const words = [...el.querySelectorAll('span')].map(word => word.getBoundingClientRect())
+            const size = parseFloat(getComputedStyle(el).fontSize)
+            return el.clientWidth >= 64 && el.clientHeight >= 64 && words.length === 4 &&
+              words.every((word, i) => !i || word.top !== words[i - 1].top ||
+                word.left - words[i - 1].right < size)
+          })).toBe(true)
           const boxes = await primary.locator('button').evaluateAll(nodes => nodes.map(node => {
             const { top, left, right, width, height } = node.getBoundingClientRect()
             return { top, left, right, width, height }
@@ -771,7 +781,7 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await flow.getByRole('button', { name: '글자 크기 100%' }).click()
   await flow.getByRole('button', { name: '낱말 간격 넓히기' }).click()
   await page.keyboard.press('Escape')
-  await flow.locator('.guide-reader-word').first().click()
+  await flow.locator('.reader-prose').first().click()
   await pause.click()
   const tappedTime = await media()
   await flow.getByRole('button', { name: '그림 확대' }).click()
@@ -829,7 +839,7 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await expect.poll(() => page.evaluate(n => (window as unknown as { __audio: string[] }).__audio.slice(n), paragraphStart)).toEqual(['play', 'ended:1.15'])
   const before = (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).length
   const storyFetches = fetched.length
-  await page.getByRole('button', { name: 'cats 다시 듣기' }).first().click()
+  await flow.getByRole('button', { name: 'No cats here! 다시 듣기', exact: true }).getByText('cats', { exact: true }).click()
   // 「cats」는 둘째 문장 No cats here! 의 낱말(첫 문장은 「cats?」) — 그 문장 clear(1.49초)가 재생돼 끝난다. story(1.15초)가 아니다
   await expect.poll(async () => (await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio)).slice(before).filter(x => x.startsWith('ended')), { timeout: 20_000 }).toEqual([expect.stringMatching(/^ended:1\.49$/)])
   expect(fetched.slice(storyFetches).filter(f => f.includes('story/')), '짚기는 story 를 받지 않는다').toEqual([])
@@ -1278,7 +1288,7 @@ test('reading themes preview the selected sentence and persist after closing the
   for (const [label, family] of [['둥근 글꼴', 'Trebuchet'], ['고정폭 글꼴', 'Consolas'], ['명조 글꼴', 'Georgia']]) {
     await button(label).click()
     await expect(panel.locator('.reader-sample')).toHaveCSS('font-family', new RegExp(family))
-    await expect(page.locator('.guide-reader-word').first()).toHaveCSS('font-family', new RegExp(family))
+    await expect(page.locator('.reader-prose').first()).toHaveCSS('font-family', new RegExp(family))
   }
   for (const label of ['크림색 바탕', '어두운 바탕', '흰 바탕', '민트색 바탕']) {
     await button(label).click()
