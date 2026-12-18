@@ -1,0 +1,220 @@
+/* apps/web/src/components/kids/play-landscape.css */
+.kids-root .play-world-tools .kids-button.world-more,.guide-more,.course-switch,.course-en,.play-board-en {display:none}
+
+@media (orientation:landscape) and (min-width:960px) {
+  .kids-root {
+    --pb-board:#252441;
+    --pb-board-2:#343358;
+    --pb-ink:#232440;
+    --pb-yellow:#ffcf55;
+    --pb-green:#148571;
+    --play-paper:#fffaf0;
+  }
+
+  /* Keep the large library available without putting a second home above the course. */
+  .kids-root .play-guide-home:has(+.kids-home) {
+    background:var(--pb-board);
+    max-width:none;
+    padding:8px 3vw;
+    gap:12px;
+  }
+  .kids-root .play-guide-home:has(+.kids-home) .guide-more {
+    display:inline-flex;align-items:center;gap:10px;min-height:64px;
+    background:#42416a;color:white;border:0;border-radius:20px;
+    padding:0 22px;font:700 18px system-ui;cursor:pointer;
+  }
+  .kids-root .play-guide-home:has(+.kids-home) .folio-launch {background:#187965;border-radius:20px}
+  .kids-root .play-guide-home:has(+.kids-home):has(.guide-more[aria-expanded=false]) >
+    :is(.play-guide-shelf,.play-guide-mail,.play-guide-home-book,.stem-launch) {display:none}
+  .kids-root .play-guide-home+.kids-home.play-board {height:calc(100dvh - 80px)}
+  .kids-root .kids-today-book-first {background:var(--pb-board)}
+  .kids-root .kids-home.play-board {
+    --accent:var(--pb-yellow);--ink:var(--pb-ink);
+    background:var(--pb-board);min-height:590px;max-height:none;
+  }
+  .kids-root .kids-home.play-board .kids-home-header {padding:8px 24px;min-height:82px}
+  .kids-root .kids-home.play-board .kids-profile {width:68px;height:68px;min-width:68px;min-height:68px;padding:5px}
+  .kids-root .kids-home.play-board .play-home-heading {display:flex;flex-direction:row;align-items:center;gap:28px}
+  .kids-root .kids-home.play-board .play-mission-label,
+  .kids-root .kids-home.play-board .play-board-level,
+  .kids-root .kids-home.play-board .course-native {display:none}
+  .kids-root .kids-home.play-board .play-board-en,
+  .kids-root .kids-home.play-board .course-en {display:inline}
+  .kids-root .kids-home.play-board .kids-island {
+    width:min(1260px,calc(100vw - 218px));padding:0 20px 20px;
+    grid-template-rows:auto 1fr;grid-auto-rows:auto;align-content:start;
+    gap:16px;box-shadow:none;background:var(--pb-board-2);border-radius:24px;
+  }
+  .kids-root .kids-home.play-board .play-board-band {
+    margin:0 -20px;padding:10px 22px;background:#126d67;color:white;
+    font:800 clamp(22px,2.1vw,32px)/1.1 system-ui;align-self:start;
+  }
+  .kids-root .kids-home.play-board .play-board-day {
+    background:var(--pb-yellow);font-size:20px;padding:8px 18px;border-radius:24px;box-shadow:none;
+  }
+  .kids-root .kids-home.play-board .play-board-day[data-quiz] {font-size:0}
+  .kids-root .kids-home.play-board .play-board-day[data-quiz]::after {content:"Quiz";font-size:20px}
+  .kids-root .kids-home.play-board .kids-course-cards {
+    padding:4px 4px 6px clamp(100px,10vw,154px);gap:18px;
+    grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(122px,1fr));grid-auto-rows:minmax(122px,1fr);
+    min-height:0;align-content:stretch;
+  }
+  .kids-root .kids-home.play-board .kids-island:not(:has(.play-board-band)) {grid-template-rows:1fr;padding-top:18px}
+  .kids-root .kids-home.play-board .kids-island:has(.play-review) {grid-template-rows:auto auto 1fr}
+  .kids-root .kids-home.play-board .kids-island:has(.course-switch):not([data-growth-open]) > .play-growth,
+  .kids-root .kids-home.play-board .kids-island[data-growth-open] > :is(.kids-course-cards,.kids-moru-home,.play-review,.kids-start-wrap) {display:none}
+  .kids-root .kids-home.play-board .course-switch {
+    display:flex;align-items:center;justify-content:center;gap:5px;min-height:64px;
+    background:#157863;color:white;border:0;cursor:pointer;position:absolute;
+    left:12px;top:210px;border-radius:18px;width:clamp(86px,8vw,114px);
+    font:700 15px system-ui;flex-direction:column;z-index:2;
+  }
+  .kids-root .kids-home.play-board .kids-island[data-growth-open] .course-switch {
+    position:static;flex-direction:row;width:140px;justify-self:start;order:-1;
+  }
+  .kids-root .kids-home.play-board .kids-island[data-growth-open] {grid-template-rows:auto auto;align-content:start;padding-top:12px}
+  .kids-root .kids-home.play-board .kids-island[data-growth-open] .play-board-band {display:none}
+  .kids-root .kids-home.play-board .kids-course-card {position:relative;min-width:0;min-height:0}
+  .kids-root .kids-home.play-board .kids-course-card button {
+    position:absolute;inset:0;min-height:0;grid-template-rows:minmax(0,1fr) auto;box-shadow:0 4px 0 #171834;
+    border-radius:18px;background:var(--play-paper);
+  }
+  .kids-root .kids-home.play-board .kids-course-card .kids-card-thumb {min-height:0;background:var(--play-paper)}
+  .kids-root .kids-home.play-board .kids-card-thumb>* {max-height:100%;max-width:100%}
+  .kids-root .kids-home.play-board .kids-course-card[data-state=current] .kids-card-thumb {
+    background:radial-gradient(ellipse 74% 33% at 85% 112%,#83cdb0 99%,transparent 100%),
+      radial-gradient(ellipse 72% 29% at 10% 111%,#a7dca4 99%,transparent 100%),#cceff4;
+  }
+  .kids-root .kids-home.play-board .kids-course-card[data-state=current] button::before {content:"Now";box-shadow:none}
+  .kids-root .kids-home.play-board .kids-course-card .kids-card-label {
+    background:#485281;font:700 clamp(15px,1.45vw,21px)/1.15 system-ui;
+    padding:10px 12px;justify-content:center;text-align:center;
+  }
+  .kids-root .kids-home.play-board .kids-course-card[data-state=current] .kids-card-label {
+    background:var(--pb-yellow);color:var(--pb-ink);font-size:clamp(21px,2vw,30px);padding:16px;
+  }
+  .kids-root .kids-home.play-board .kids-course-card[data-state=done] .kids-card-label {background:#166758}
+  .kids-root .kids-home.play-board .kids-start-wrap {left:14px;top:88px}
+  .kids-root .kids-home.play-board .kids-island .kids-start {
+    width:clamp(84px,8vw,112px);height:clamp(84px,8vw,112px);min-width:0;min-height:0;
+    box-shadow:0 5px #bd802a;padding:14px;
+  }
+  .kids-root .kids-home.play-board .kids-moru-home {left:4px;bottom:18px;width:clamp(98px,10vw,140px);pointer-events:none}
+  .kids-root .kids-home.play-board .play-practice-launchers {left:12px;top:104px;gap:10px;flex-direction:column}
+  .kids-root .kids-home.play-board .play-practice-launchers .kids-button {
+    width:84px;min-width:84px;height:82px;border-radius:20px;padding:6px;display:flex;
+    flex-direction:column;gap:3px;justify-content:center;align-items:center;background:#39395d;
+  }
+  .kids-root .kids-home.play-board .play-practice-launchers span {font-size:0}
+  .kids-root .kids-home.play-board .play-practice-launchers span::after {content:"Explore";font:700 14px system-ui}
+  .kids-root .kids-home.play-board .play-practice-launchers button+button span::after {content:"Sounds"}
+  .kids-root .kids-home.play-board .play-world-tools .kids-button.world-more {
+    display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;
+    font:700 14px system-ui;background:#147363;color:white;
+  }
+  .kids-root .kids-home.play-board .play-world-tools:not([data-more]) > button:not(.world-more,.play-mail-button):not(:nth-child(2)) {display:none}
+  .kids-root .kids-home.play-board .play-world-tools {top:88px;right:16px;gap:8px;max-height:calc(100% - 100px)}
+  .kids-root .kids-home.play-board .play-world-tools .kids-button {background:#39395d;border-radius:18px;min-width:68px;min-height:64px}
+  .kids-root .kids-home.play-board .play-expansion-dock {width:min(1260px,calc(100vw - 218px))}
+  .kids-root .kids-home.play-board .play-expansion-dock .play-dock-place {
+    height:clamp(76px,11vh,112px);border-radius:18px!important;
+    background:var(--place,#494966)!important;box-shadow:none;
+  }
+  .kids-root .kids-home.play-board .play-dock-place[data-place="0"] {--place:#157863}
+  .kids-root .kids-home.play-board .play-dock-place[data-place="1"] {--place:#b94638}
+  .kids-root .kids-home.play-board .play-dock-place[data-place="2"] {--place:#6851ad}
+  .kids-root .kids-home.play-board .play-dock-place[data-place="3"] {--place:#116990}
+  .kids-root .kids-home.play-board .play-dock-place[data-place="4"] {--place:#9b426d}
+  .kids-root .kids-home.play-board .play-dock-place::after {display:none}
+  .kids-root .kids-home.play-board .play-dock-place .play-tile-title {font-size:0;text-shadow:none}
+  .kids-root .kids-home.play-board .play-tile-title small {font:800 clamp(15px,1.6vw,23px) system-ui;opacity:1}
+  .kids-root .kids-home.play-board .play-tile-mark {opacity:.24}
+  /* Give picture choices the same quiet ground on practice, review and quiz pages. */
+  .kids-root .kids-world.kids-course:not([data-scene]) {
+    background:radial-gradient(ellipse 75% 25% at 100% 104%,#62b89e 99%,transparent 100%),
+      radial-gradient(ellipse 80% 32% at 0% 112%,#98c98a 99%,transparent 100%),
+      linear-gradient(#ade2ef,#e6f6ed);
+  }
+  .kids-root .kids-course .kids-progress span {background:#36729055}
+  .kids-root .kids-course .kids-progress span[data-active=true] {background:#ffcd4d;box-shadow:0 0 0 4px #254158}
+  .kids-root .kids-course .kids-button.kids-start {background:var(--pb-yellow);border-radius:50%;box-shadow:0 7px #bc7823;color:var(--pb-ink)}
+  .kids-root .kids-course .kids-button:not([aria-pressed=true]):not(.kids-start):not(:disabled) {box-shadow:0 4px #183f5530}
+  .kids-root .kids-world.kids-complete {
+    background:radial-gradient(ellipse 75% 26% at 110% 112%,#414368 99%,transparent 100%),
+      radial-gradient(ellipse 70% 24% at -10% 110%,#393b60 99%,transparent 100%),var(--pb-board);
+  }
+  .kids-root .kids-complete .kids-complete-tools .kids-complete-choice {background:#166e65;border-radius:22px;color:white;box-shadow:0 5px #113e49}
+  .kids-root .kids-complete .kids-complete-tools [data-destination=home] {background:var(--pb-yellow);color:var(--pb-ink)}
+  .kids-root :is(.play-space,.kids-library-dialog,.play-magazine) {border-radius:26px;background-color:var(--pb-board)}
+  .kids-root :is(.play-space,.kids-library-dialog,.play-magazine)::backdrop {background:#15152eab}
+  .kids-root .play-space .play-space-header .kids-button {background:var(--play-paper);color:var(--pb-ink);min-height:64px;min-width:64px}
+  .kids-root .play-space .play-space-cards .play-space-card,
+  .kids-root .play-space .play-game-tile:not([aria-pressed=true]) {background-color:var(--play-paper);color:var(--pb-ink);border-radius:20px}
+  .kids-root .play-review {background:#222341;border-radius:18px;padding:10px;gap:12px;margin-left:clamp(100px,10vw,154px);flex-wrap:nowrap;overflow-x:auto}
+  .kids-root .play-review .play-review-word {background:var(--play-paper);color:#22473c;min-height:64px;min-width:64px}
+  .kids-root .play-review-dialog .play-review-scene-choice {background:var(--play-paper);border-radius:20px}
+  .kids-root .kids-world.play-app-screen {background:#fffaf0;color:var(--pb-ink)}
+  .kids-root .kids-world.play-app-screen .kids-button {background:#136d61;color:white;border:0;box-shadow:0 5px #0e5148}
+  .kids-root .kids-home.play-board .kids-course-card[data-kind=listen] {--lesson-art:url(/kids/scene/listen-stump.webp)}
+  .kids-root .kids-home.play-board .kids-course-card[data-kind=trace] {--lesson-art:url(/kids/scene/trace-desk.webp)}
+  .kids-root .kids-home.play-board .kids-course-card:is([data-kind=initial],[data-kind=final],[data-kind=case-match]) {--lesson-art:url(/kids/scene/letter-raft.webp)}
+  .kids-root .kids-home.play-board .kids-course-card[data-kind=repeat] {--lesson-art:url(/kids/scene/repeat-stage.webp)}
+  .kids-root .kids-home.play-board .kids-course-card[data-kind=chant] {--lesson-art:url(/kids/scene/chant-stage.webp)}
+  .kids-root .kids-home.play-board .kids-course-card:is([data-kind=listen],[data-kind=trace],[data-kind=initial],[data-kind=final],[data-kind=case-match],[data-kind=repeat],[data-kind=chant]) .kids-card-thumb {
+    background:var(--play-paper) var(--lesson-art) center 60%/cover no-repeat;
+  }
+  .kids-root .kids-home.play-board .kids-card-thumb>svg.lucide {background:var(--play-paper);padding:10px;border-radius:50%;width:66px;height:66px}
+  .kids-root .kids-home.play-board .kids-course-card[data-state=current]:not([data-kind=book]) .kids-card-thumb>* {scale:1.32}
+  .kids-root .kids-home.play-board .kids-course-card[data-state=current] .kids-card-thumb {isolation:isolate}
+  .kids-root .play-guide-home:has(.guide-more[aria-expanded=true]) + .kids-home {display:none}
+  .kids-root .play-guide-home:has(+.kids-home):has(.guide-more[aria-expanded=true]) {
+    min-height:100dvh;align-content:start;align-items:center;gap:24px;
+    background:var(--play-paper);padding:30px 6vw;color:var(--pb-ink);
+  }
+  .kids-root .play-guide-home:has(.guide-more[aria-expanded=true]) .play-guide-shelf {
+    flex-basis:100%;gap:18px;
+  }
+  .kids-root .play-guide-home .play-guide-shelf-book {border-radius:14px;box-shadow:0 6px 15px #412a101a}
+  .kids-root .play-guide-home .play-guide-shelf button[aria-pressed=true] {background:var(--pb-yellow);color:var(--pb-ink)}
+  .kids-root .play-guide-home .folio-library :is(h1,h2),
+  .kids-root .play-guide-home .folio-library .folio-grid article>button span,
+  .kids-root .guide-reader .guide-reader-text {font-family:Georgia,serif}
+  .kids-root .play-review .play-review-title {background:#187363;color:white;font-size:0}
+  .kids-root .play-review .play-review-title::after {content:"Review";font:700 17px system-ui}
+  .kids-root .kids-home.play-board .play-world-tools .kids-button {width:68px}
+  .kids-root .kids-complete .course-native {display:none}
+  .kids-root .kids-complete .course-en {display:inline}
+  .kids-root .kids-complete .play-today-growth-title,
+  .kids-root .kids-complete .play-today-growth li span {font-size:0}
+  .kids-root .kids-complete .play-today-growth li span::after {content:var(--skill-name);font:700 17px system-ui}
+  .kids-root .kids-complete .play-today-growth li[data-skill=listen] {--skill-name:"Listen";background:#226899}
+  .kids-root .kids-complete .play-today-growth li[data-skill=speak] {--skill-name:"Speak";background:#b14236}
+  .kids-root .kids-complete .play-today-growth li[data-skill=read] {--skill-name:"Read";background:#147460}
+  .kids-root .kids-complete .play-today-growth li[data-skill=write] {--skill-name:"Write";background:#6854aa}
+  .kids-root .kids-home.play-board .play-world-tools .play-tool-name {display:block;font-size:0}
+  .kids-root .kids-home.play-board .play-world-tools .play-tool-name::after {content:attr(data-title);font:700 13px system-ui}
+  .kids-root .kids-home.play-board .play-world-tools .kids-button .play-art-icon {width:34px;height:34px}
+  .kids-root .play-guide-home:has(.guide-more[aria-expanded=true]) .play-guide-shelf ul:not([data-grid]) .play-guide-shelf-book {
+    width:clamp(190px,20vw,300px);padding:14px;gap:14px;
+  }
+  .kids-root .play-guide-home:has(.guide-more[aria-expanded=true]) .play-guide-shelf ul:not([data-grid]) .play-guide-shelf-book img {height:26dvh}
+  .kids-root .play-guide-home:has(.guide-more[aria-expanded=true]) .play-guide-shelf-book b {font:normal 22px/1.25 Georgia,serif}
+  .kids-root dialog.play-space:not([open]) {display:none}
+  .kids-root .kids-home.play-board:has([data-growth-open]) > :is(.kids-home-header,.kids-home-footer) {display:none}
+  .kids-root .kids-home.play-board:has([data-growth-open]) {height:100dvh}
+  .kids-root .kids-home.play-board .kids-island[data-growth-open] {
+    width:100%;border-radius:0;padding:0 2vw 20px;gap:0;background:var(--pb-board);
+  }
+  .kids-root .kids-home.play-board .kids-island[data-growth-open] .course-switch {
+    position:sticky;top:8px;justify-self:end;z-index:5;
+  }
+  .kids-root .kids-home.play-board .kids-island[data-growth-open] .play-growth {
+    margin-top:-64px;padding:0 12px 20px;border-radius:0;max-height:none;
+  }
+  .kids-root .kids-home.play-board .kids-island[data-growth-open] .play-growth-title {
+    padding:0 148px 0 8px;min-height:80px;margin:0;font-size:25px;
+  }
+  .kids-root .kids-home.play-board .play-hub-main .play-hub-tab {min-height:64px}
+  .kids-root .kids-home.play-board .course-switch:focus-visible,
+  .kids-root .guide-more:focus-visible {outline:4px solid var(--pb-yellow);outline-offset:3px}
+}

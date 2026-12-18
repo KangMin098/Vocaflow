@@ -12,6 +12,7 @@ import '@/components/kids/kids-course-trail.css'
 import '@/components/kids/kids-home-dock.css'
 import '@/components/kids/play-library.css'
 import '@/components/kids/play-screens.css'
+import '@/components/kids/play-landscape.css'
 import { Shell } from '../lib/Shell'
 
 export const metadata: Metadata = { title: 'everyEn Play', robots: { index: false, follow: false } }

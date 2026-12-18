@@ -209,6 +209,7 @@ export function GuideHomeShelf({ childId, actions, today, readVersion = 0 }: { t
   const sources = [catalog, history, rereads]
   const retrying = sources.some(source => source.retry === 'retrying')
   const failed = sources.filter(source => source.retry === 'failed')
+  const [moreBooks, setMoreBooks] = useState(false)
   const home = useRef<HTMLElement>(null)
   const restore = useRef(false)
   const showRetry = retrying || failed.length > 0
@@ -223,6 +224,10 @@ export function GuideHomeShelf({ childId, actions, today, readVersion = 0 }: { t
     <BookLibrary today={today && { book: todayReaderBook(today.book), start: today.start }} child={childId} busy={!!reading || !!open} books={covers} next={next}
       trials={actions.explore ? trials : []} select={(book, explore) => setOpen({ book, reread: false, explore })}
       setMode={setLaunchMode} />
+    {(covers.length > 0 || mail.length > 0 || next || trials.length > 0) && <button type="button" className="guide-more"
+      aria-expanded={moreBooks} onClick={() => setMoreBooks(open => !open)}>
+      <LayoutGrid aria-hidden />{moreBooks ? 'Close' : 'Reading tools'}
+    </button>}
     {showRetry && <button type="button" className="shelf-retry" aria-disabled={retrying}
       aria-label={retrying ? '책장 불러오는 중' : '불러오지 못한 책장 다시 시도'}
       onClick={event => {

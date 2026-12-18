@@ -42,11 +42,23 @@ function ActivityThumb({ activity, avoid }: { activity: KidsActivity; avoid: Rea
     return <img className="kids-card-thumb-img" src={flatArt(activity.pages[0].image)} alt="" draggable={false} />
   }
   const words = activityWords(activity)
-  const word = words.find(item => !avoid.has(item.word)) ?? words[0]
+  const word = words.find(item => !avoid.has(item.word))
   // 발행 묶음은 바꾸지 않는다 — 표지 그림만 같은 낱말의 검토된 그림을 빌린다(낱말·정답 불변).
   if (word) return <KidsFigure word={withArt(word)} size={96} />
   const { Icon } = ACTIVITY_REGISTRY[activity.kind]
   return <Icon size={56} aria-hidden="true" />
+}
+
+const activityTitles: Record<keyof typeof ACTIVITY_REGISTRY, string> = {
+  listen: 'Listen', trace: 'Trace', initial: 'First sound', final: 'Last sound', 'case-match': 'Letter pairs',
+  repeat: 'Repeat', book: 'Read', 'listen-order': 'Listen & order', 'listen-color': 'Colour', 'listen-find': 'Find it',
+  'sound-compare': 'Compare', 'listen-move': 'Move', 'picture-card': 'Pictures', 'picture-match': 'Match',
+  'word-find': 'Find words', 'word-bingo': 'Bingo', chant: 'Chant', 'missing-letter': 'Fill in', 'letter-tiles': 'Letters',
+  'spell-pick': 'Spell', 'sentence-picture': 'Pick a picture', 'sight-pop': 'Word pop', 'word-sort': 'Sort',
+  'word-change': 'Change', 'sentence-build': 'Build', 'read-match': 'Read & match', 'odd-one-out': 'Odd one out',
+  'rhyme-match': 'Rhyme', 'read-pick': 'Read & pick', 'scene-order': 'Order', 'sentence-blank': 'Fill in',
+  'listen-story': 'Story time', 'read-alone': 'Read alone', 'say-picture': 'Describe', 'say-frame': 'Speak',
+  'write-picture': 'Write', 'write-frame': 'Write',
 }
 
 /** 학습 보드 — 오늘 코스 활동을 썸네일 카드로. 순서·상태·안내 듣기는 섬 길(KidsJourney)과 같다. */
@@ -66,7 +78,7 @@ export function KidsCourseCards({ course, cursor, known, play, playingAudio }: {
       return <li key={activity.id} className="kids-course-card" data-state={state} data-kind={activity.kind}>
         <button type="button" data-speaking={playingAudio === activity.instructionAudio} aria-current={state === 'current' ? 'step' : undefined} aria-label={`${name}${state === 'done' ? ', 지나온 활동' : state === 'current' ? ', 이어할 활동' : ''}, 안내 듣기`} onClick={() => play(activity.instructionAudio)}>
           <span className="kids-card-thumb" aria-hidden="true"><ActivityThumb activity={activity} avoid={thumbs[index]} /></span>
-          <span className="kids-card-label" aria-hidden="true"><Icon size={20} />{name}</span>
+          <span className="kids-card-label" aria-hidden="true"><Icon size={20} /><span className="course-native">{name}</span><span className="course-en" lang="en">{activityTitles[activity.kind]}</span></span>
           <span className="kids-card-order" aria-hidden="true">{index + 1}</span>
           {state === 'done' && <Check className="kids-card-check" size={26} aria-hidden="true" />}
         </button>

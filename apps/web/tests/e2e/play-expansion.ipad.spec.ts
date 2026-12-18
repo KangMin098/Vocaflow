@@ -53,7 +53,7 @@ test.beforeAll(async () => {
   const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-expansion-entry.tsx')], outfile: 'play-expansion-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
   const tokens = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8')
-  css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'play-board.css', 'kids-course-trail.css', 'kids-home-dock.css', 'play-library.css', 'play-screens.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
+  css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'play-board.css', 'kids-course-trail.css', 'kids-home-dock.css', 'play-library.css', 'play-screens.css', 'play-landscape.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
   css = tokens + css
 })
 test.afterAll(async () => {
@@ -539,7 +539,22 @@ test('actual Play home: six-place dock, world map and five-question placement UI
   await expect(page.getByRole('link', { name: '오늘 코스 시작', exact: true })).toBeVisible()
   await expect.poll(() => page.locator('main img').evaluateAll(images => images.length > 0 && images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true)
   expect(await page.locator('.play-expansion-dock button').evaluateAll(buttons => buttons.every(button => { const bounds = button.getBoundingClientRect(); return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight && bounds.width >= 64 && bounds.height >= 64 })), 'all six pictured destinations fit fully inside the tablet').toBe(true)
-  await page.screenshot({ path: info.outputPath('actual-home-expansion.png') })
+  if (await page.evaluate(() => matchMedia('(orientation:landscape) and (min-width:960px)').matches)) {
+    const cards = page.locator('.kids-course-card button')
+    await expect(cards.first()).toBeVisible()
+    await expect.poll(() => cards.evaluateAll(buttons => buttons.every(button => {
+      const box = button.getBoundingClientRect()
+      return box.width >= 64 && box.height >= 64 && box.bottom <= innerHeight &&
+        button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
+    }))).toBe(true)
+  }
+  await page.screenshot({ path: info.outputPath('actual-home-expansion.png'), animations: 'disabled' })
+  const more = page.locator('.world-more')
+  if (await more.isVisible()) {
+    await expect(page.getByRole('button', { name: '낱말 챈트 열기' })).toBeHidden()
+    await more.click()
+    await expect(more).toHaveAttribute('aria-expanded', 'true')
+  }
   for (const label of ['그림 이야기 극장', '내 단어 그림 사전', '놀이터 열기', '낱말 챈트 열기', '스티커북 열기', '칭찬 우편함 열기']) {
     await page.getByRole('button', { name: label, exact: true }).click()
     await expect(page.locator('.play-space')).toBeVisible()

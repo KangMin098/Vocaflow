@@ -144,6 +144,18 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   const canPlay = !timeBlocked && (!!curriculum?.promotionLevelId || quizReady || (!!course && !complete && known && (!curriculum || curriculum.status === 'course')))
   const profile = profiles.find(item => item.id === selectedProfileId)
   // 서버에서 다른 기기의 놀이 상태를 받아 이 기기 저장소에 쓰면, 허브를 다시 그려 새 값을 읽게 한다
+  const [showGrowth, setShowGrowth] = useState(false)
+  // Delay growth celebrations until the child actually opens the panel.
+  const hasGrowthTabs = !!growth && !!expansion
+  const [inlineGrowth, setInlineGrowth] = useState(false)
+  useEffect(() => {
+    if (!hasGrowthTabs) return
+    const tablet = window.matchMedia?.('(orientation:landscape) and (min-width:960px)')
+    const sync = () => setInlineGrowth(!tablet?.matches)
+    sync()
+    tablet?.addEventListener('change', sync)
+    return () => tablet?.removeEventListener('change', sync)
+  }, [hasGrowthTabs])
   const [hubEpoch, setHubEpoch] = useState(0)
   const book = course?.activities.find(activity => activity.kind === 'book')
   const hasLibrary = !!library?.length && (library.length > 1 || !book)
@@ -164,12 +176,20 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   const boardDay = quizReady ? '소리 찾기 DAY' : curriculum && curriculum.dayInUnit > 0 ? `DAY ${curriculum.dayInUnit}` : null
   return <main className={`kids-world kids-home${expansion ? ' play-board' : ''}`} aria-label="핍의 소리 섬">
     <header className="kids-home-header"><button className="kids-button kids-profile" aria-label="보호자와 프로필 보기" onClick={openAdult}><KidsAvatar profile={profile} /></button><div className="play-home-heading"><span className="kids-brand" aria-label={PLAY_APP_NAME}>{BRAND_NAME} <b>Play</b></span>{rewardState?.available && <PlayMission mission={rewardState.mission} />}</div><div className="kids-home-reward">{rewards ? <span className="kids-wallet" aria-label={rewardState?.available ? `남은 별 ${rewardState.balance}개` : '별 기록 확인 중'}><Star fill="currentColor" size={40} /><b>{rewardState?.available ? rewardState.balance : '—'}</b></span> : <KidsRewardStars earned={stars} />}</div></header>
-    <section className="kids-island" aria-label="소리 섬 지도">
+    <section className="kids-island" aria-label="소리 섬 지도" data-growth-open={growth && showGrowth || undefined}>
+      {growth && expansion && <button type="button" className="course-switch" aria-expanded={showGrowth}
+        onClick={event => {
+          event.currentTarget.parentElement?.scrollTo(0, 0)
+          setShowGrowth(value => !value)
+        }}><Sprout aria-hidden />{showGrowth ? 'Course' : 'Growth'}</button>}
       <Image className="kids-island-art" src="/kids/media/island/map-v2.webp" alt="" width={1536} height={1024} priority aria-hidden="true" />
-      {expansion && (boardSpot || boardDay) && <div className="play-board-band"><span className="play-board-level">{boardSpot ? `${boardSpot.island.title} · 레벨 ${boardSpot.level.order}` : ''}{boardUnit && <small>{boardUnit.title}</small>}</span>{boardDay && <b className="play-board-day">{boardDay}</b>}</div>}
+      {expansion && (boardSpot || boardDay) && <div className="play-board-band"><span className="play-board-en" lang="en">{boardSpot ? `Island ${expansion.islands.indexOf(boardSpot.island) + 1} · Level ${boardSpot.level.order}` : 'Daily course'}</span><span className="play-board-level">{boardSpot ? `${boardSpot.island.title} · 레벨 ${boardSpot.level.order}` : ''}{boardUnit && <small>{boardUnit.title}</small>}</span>{boardDay && <b className="play-board-day" data-quiz={quizReady || undefined}>{boardDay}</b>}</div>}
       {expansion && review && onReview && <PlayReview due={review.due} pool={review.pool} choices={review.choices} scenes={review.scenes} play={src => void play(src)} stop={stop} onSubmit={(word, choice, scene) => onReview(expansion.childId, word, choice, scene)} />}
       {growth && <PlayHubSync childId={expansion?.childId ?? selectedProfileId ?? undefined} onApplied={() => setHubEpoch(epoch => epoch + 1)} />}
-      {growth && <PlayGrowthTree key={hubEpoch} growth={growth} recallCorrect={recallCorrect} childId={expansion?.childId ?? selectedProfileId ?? undefined} levelOrder={boardSpot?.level.order ?? null} levelProgress={boardSpot && expansion?.units ? levelProgress(boardSpot.level.unitIds, expansion.units, curriculum?.completedCourseIds ?? []) : null} onNextPlay={() => document.querySelector('.kids-home-footer')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />}
+      {growth && (!expansion || inlineGrowth || showGrowth) && <PlayGrowthTree key={hubEpoch} growth={growth} recallCorrect={recallCorrect} childId={expansion?.childId ?? selectedProfileId ?? undefined} levelOrder={boardSpot?.level.order ?? null} levelProgress={boardSpot && expansion?.units ? levelProgress(boardSpot.level.unitIds, expansion.units, curriculum?.completedCourseIds ?? []) : null} onNextPlay={() => {
+        setShowGrowth(false)
+        requestAnimationFrame(() => document.querySelector('.kids-home-footer')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+      }} />}
       {course && (expansion ? <KidsCourseCards course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} /> : <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />)}
       <div className="kids-moru-home"><Moru mood={complete ? 'happy' : playing ? 'wonder' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
       <div className="kids-start-wrap">
@@ -273,7 +293,7 @@ function TodayMetWords({ course, metBefore }: { course: KidsCourse; metBefore?: 
   // 처음 만난 낱말을 앞에 — 다시 만난 낱말은 뒤에(복습도 성장이다)
   const shown = before ? [...words].sort((a, b) => Number(isNew(b.word)) - Number(isNew(a.word))) : words
   return <section className="play-complete-met break-keep" aria-label={`오늘 만난 낱말 ${words.length}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`}>
-    <span className="play-complete-met-line" aria-hidden="true">오늘 만난 낱말 <b>{words.length}</b>개{fresh !== null && fresh > 0 && <> · 처음 <b>{fresh}</b>개</>}</span>
+    <span className="play-complete-met-line" aria-hidden="true"><span className="course-native">오늘 만난 낱말 <b>{words.length}</b>개{fresh !== null && fresh > 0 && <> · 처음 <b>{fresh}</b>개</>}</span><span className="course-en" lang="en">Words today <b>{words.length}</b>{fresh !== null && fresh > 0 && <> · New <b>{fresh}</b></>}</span></span>
     <ul aria-hidden="true">{shown.slice(0, 8).map(word => <li key={word.word} lang="en" data-new={isNew(word.word) || undefined}>{word.word}</li>)}</ul>
   </section>
 }
@@ -289,7 +309,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage, todayBook, metBe
   useEffect(() => { track({ name: 'kids_viewed', props: { surface: 'complete' } }) }, [])
   return <main className="kids-world kids-complete">
     <PlayBurst big pieces={18} />
-    <span className="play-complete-ribbon break-keep" aria-hidden="true">핍과 한 바퀴!</span>
+    <span className="play-complete-ribbon break-keep" aria-hidden="true"><span className="course-native">핍과 한 바퀴!</span><span className="course-en" lang="en">Well done!</span></span>
     <KidsRewardStars earned={stars} /><Moru mood="happy" />
     <TodayGrowthStrip kinds={course.activities.map(activity => activity.kind)} />
     <TodayMetWords course={course} metBefore={metBefore} />
