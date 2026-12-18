@@ -1,8 +1,9 @@
 // apps/web/src/components/kids/guide/ReaderHighlights.tsx
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Images, BookOpen, Highlighter, ListMusic, Search, Speech, Square, Volume2, X } from 'lucide-react'
-import { splitSentences } from '@/lib/play-content/sentences'
+import { Check, VolumeX, Images, BookOpen, Highlighter, ListMusic, Search, Speech, Square, Volume2, X } from 'lucide-react'
+import { speakingRatio } from './ReaderSettings'
+import { echoPauseMs, sentenceWords, splitSentences } from '@/lib/play-content/sentences'
 import type { GuideBook, PlayClip } from './guide-types'
 
 function wordsIn(text: string) {
@@ -52,11 +53,13 @@ interface Props {
   onHelp?: (page: number, word: string) => void
   locate?: (page: number, sentence: number) => void
   practice?: (page: number, sentence: number) => void
+  manualTurns: boolean
+  extraTime: boolean
   initialSaved?: boolean
   disabled: boolean
 }
 
-export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, locate, practice, disabled, initialSaved }: Props) {
+export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, locate, practice, disabled, initialSaved, manualTurns, extraTime }: Props) {
   const [view, setView] = useState<'page' | 'saved' | null>(initialSaved ? 'saved' : null)
   const [query, setQuery] = useState('')
   const [choosing, setChoosing] = useState(false)
@@ -70,7 +73,13 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
     setQuery(value)
     if (fromPicture) picker.current?.focus()
   }
-  const [active, setActive] = useState<{ id: string; position: number } | null>(null)
+  const [active, setActive] = useState<{ id: string; position: number; echo: boolean } | null>(null)
+  const [turn, setTurn] = useState<{ delay: number; finish: () => void } | null>(null)
+  useEffect(() => {
+    if (!turn || manualTurns) return
+    const timer = setTimeout(turn.finish, turn.delay)
+    return () => clearTimeout(timer)
+  }, [turn, manualTurns])
   const [failed, setFailed] = useState(false)
   const ticket = useRef(0)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -78,7 +87,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
     const texts = splitSentences(p.text)
     const voice = p.voice
     const aligned = voice && voice.length === texts.length && voice.every((v, i) => v.text.trim().replace(/\s+/g, ' ') === texts[i])
-    return texts.map((text, i) => ({ id: n + '-' + i, page: n, index: i, text, src: aligned ? voice[i].clear?.url : null }))
+    return texts.map((text, i) => ({ id: n + '-' + i, page: n, index: i, text, src: aligned ? voice[i].clear?.url : null, seconds: aligned ? voice[i].clear?.seconds ?? null : null }))
   }), [book.pages, through])
   const saved = lines.filter(line => marks.ids.has(line.id))
   const normalize = (text: string) => text.toLowerCase().replace(/[’‘]/g, "'")
@@ -96,6 +105,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
     ticket.current++
     stop()
     setActive(null)
+    setTurn(null)
     setFailed(false)
   }
   useEffect(() => {
@@ -111,19 +121,29 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
     return () => { session.current++; document.removeEventListener('visibilitychange', hide) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view])
-  function listen(items: typeof lines) {
+  function listen(items: typeof lines, echo = false) {
     cancel()
     const id = ticket.current
     function advance(i: number) {
       if (ticket.current !== id) return
       const item = items[i]
       if (!item?.src) { setActive(null); return }
-      setActive({ id: item.id, position: items.length > 1 ? i + 1 : 0 })
+      setActive({ id: item.id, echo, position: items.length > 1 ? i + 1 : 0 })
       onHelp?.(item.page, item.text.split(' ')[0])
       play(item.src, { rate, onEnd(ok) {
         if (ticket.current !== id) return
         if (!ok) { setFailed(true); setActive(null); return }
-        advance(i + 1)
+        if (!echo) { advance(i + 1); return }
+        let done = false
+        setTurn({
+          delay: echoPauseMs(item.seconds, sentenceWords(item.text).length, speakingRatio(extraTime)),
+          finish() {
+            if (done || ticket.current !== id) return
+            done = true
+            setTurn(null)
+            advance(i + 1)
+          },
+        })
       } })
     }
     advance(0)
@@ -172,7 +192,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
             cursor = offset + m[0].length
             return <span key={offset}>{prefix}<mark>{m[0]}</mark></span>
           }) : null
-          return <li key={line.id} data-speaking={active?.id === line.id || undefined}>
+          return <li key={line.id} data-speaking={active?.id === line.id || undefined} data-turn={!!turn && active?.id === line.id || undefined}>
             <button type="button" className="reader-mark" aria-pressed={marks.ids.has(line.id)}
               aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 표시 ${line.text}`}
               onClick={() => {
@@ -198,6 +218,8 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
               onClick={() => { close(); practice(line.page, line.index) }}>
               <Speech aria-hidden />
             </button>}
+            {(term || view === 'saved') && !line.src && <span className="reader-mark-missing" role="img"
+              aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 소리 없음`}><VolumeX aria-hidden /></span>}
             {line.src && <button type="button" aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 ${active?.id === line.id ? '멈추기' : '듣기'}`}
               onClick={() => active?.id === line.id ? cancel() : listen([line])}>
               {active?.id === line.id ? <Square aria-hidden /> : <Volume2 aria-hidden />}
@@ -207,11 +229,20 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
         </>}
         {failed && <p role="alert" lang="en">Audio unavailable</p>}
         {playlist.length > 1 && playlist.every(line => !!line.src) &&
-          <button type="button" className="reader-mark-play" aria-label={playingList ? '모아 듣기 멈추기' : term ? '찾은 문장 이어 듣기' : '표시한 문장 이어 듣기'}
-            onClick={() => playingList ? cancel() : listen(playlist)}>
-            {playingList ? <Square aria-hidden /> : <ListMusic aria-hidden />}
-            {playingList ? [active.position, playlist.length].join(' / ') : playlist.length}
-          </button>}
+          <div className="reader-mark-actions">
+            <span className="kids-sr" role="status">{turn ? '따라 말할 차례' : ''}</span>
+            <button type="button" className="reader-mark-play" aria-label={playingList ? '모아 듣기 멈추기' : term ? '찾은 문장 이어 듣기' : '표시한 문장 이어 듣기'}
+              onClick={() => playingList ? cancel() : listen(playlist)}>
+              {playingList ? <Square aria-hidden /> : <ListMusic aria-hidden />}
+              {playingList ? [active.position, playlist.length].join(' / ') : playlist.length}
+            </button>
+            {practice && <button type="button" className="reader-mark-echo" data-turn={!!turn || undefined}
+              aria-disabled={active?.echo && !turn || undefined}
+              aria-label={turn ? '말하기 완료' : active?.echo ? '문장 듣는 중' : term ? '찾은 문장 차례로 따라 말하기' : '표시한 문장 차례로 따라 말하기'}
+              onClick={() => { if (turn) turn.finish(); else if (!active?.echo) listen(playlist, true) }}>
+              {active?.echo && !turn ? <Volume2 aria-hidden /> : <Speech aria-hidden />}{turn && <Check aria-hidden />}
+            </button>}
+          </div>}
       </>}
     </dialog>
   </div>

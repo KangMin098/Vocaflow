@@ -307,7 +307,11 @@
 .reader-highlights li[data-speaking]{background:#46d9dc}
 .guide-reader[data-night] .reader-highlights button:not([aria-pressed=true],.reader-mark,.reader-mark-play,.reader-mark-echo){color:var(--reader-ink);background:#48456d}
 .guide-reader[data-night] .reader-highlights button:focus-visible{outline-color:var(--reader-echo)}
-.reader-highlights .reader-mark-play{align-self:center;margin:0 12px 12px;background:#57dfd1;min-width:132px}
+.reader-mark-actions{display:flex;gap:12px;justify-content:center;margin:0 10px 12px}
+.reader-mark-missing{display:grid;place-items:center;width:64px}
+.reader-mark-actions [aria-disabled=true]{cursor:default}
+.reader-highlights li[data-turn],.reader-mark-actions .reader-mark-echo[data-turn]{background:#ffce43}
+.reader-highlights .reader-mark-play{background:#57dfd1;min-width:132px}
 .reader-highlights p{text-align:center}
 
 .reader-navigation{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}

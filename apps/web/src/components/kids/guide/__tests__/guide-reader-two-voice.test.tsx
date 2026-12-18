@@ -394,6 +394,46 @@ describe('두 벌 낭독', () => {
     expect(host.querySelector('[data-found]')).toBeNull()
     expect(finish).not.toHaveBeenCalled()
   })
+  it.each([true, false])('waits for each saved clip and speaking turn (manual %s), cancels on close', async manualTurns => {
+    vi.useFakeTimers()
+    const play = vi.fn(), finish = vi.fn()
+    const childId = 'marked-echo-' + manualTurns
+    const marks = JSON.stringify(['everyen-play-lines:v1', childId, 'b', 1])
+    const settings = 'everyen-play-reader:v1:' + childId
+    localStorage.setItem(marks, '["0-1","0-0"]')
+    localStorage.setItem(settings, JSON.stringify({ manualTurns, extraTime: true }))
+    const click = (label: string) => act(async () => btn(label).click())
+    const tick = (ms: number) => act(async () => { vi.advanceTimersByTime(ms) })
+    try {
+      await act(async () => root.render(<GuideBookReader book={book()} island={1} reread shelfMode="marked"
+        controls={{ childId, paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }}
+        play={play} stop={vi.fn()} onFinish={finish} />))
+      await click('표시한 문장 차례로')
+      await click('문장 듣는 중')
+      await tick(9000)
+      expect(play.mock.calls.map(c => c[0])).toEqual(['https://x/c1'])
+      await act(async () => play.mock.calls[0][1].onEnd(true))
+      expect(host.querySelector('li[data-turn]')?.textContent).toContain('How do you sleep')
+      await tick(manualTurns ? 10000 : 3999)
+      expect(play).toHaveBeenCalledTimes(1)
+      if (manualTurns) await click('말하기 완료')
+      else await tick(1)
+      expect(play.mock.calls[1][0]).toBe('https://x/c2')
+      await act(async () => play.mock.calls[1][1].onEnd(false))
+      expect(host.querySelector('[role=alert]')).toBeTruthy()
+      expect(btn('말하기 완료')).toBeNull()
+      await click('표시한 문장 차례로')
+      await act(async () => play.mock.calls[2][1].onEnd(true))
+      await click('문장 목록 닫기')
+      await tick(10000)
+      expect(play).toHaveBeenCalledTimes(3)
+      expect(finish).not.toHaveBeenCalled()
+      expect(vi.mocked(useVoiceRecorder).mock.results.at(-1)?.value.start).not.toHaveBeenCalled()
+    } finally {
+      localStorage.removeItem(marks)
+      localStorage.removeItem(settings)
+    }
+  })
   it('opens the saved scene at its exact clear clip without recording or finishing', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn(), onPage = vi.fn()
     b.pages.push({ ...b.pages[0], image: '/second.jpg', voice: b.pages[0].voice!.map(v => ({ ...v, clear: c('https://x/other') })) })

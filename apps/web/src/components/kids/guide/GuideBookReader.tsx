@@ -868,7 +868,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       aria-label="그림 가리기" aria-pressed={textOnly} disabled={capturing} onClick={() => setView(textOnly ? 'both' : 'text')}>
       {textOnly ? <PictureIcon size={28} aria-hidden /> : <ImageOff size={28} aria-hidden />}
     </button>}
-    {visibleText && !picking && <ReaderHighlights initialSaved={initialSaved} book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
+    {visibleText && !picking && <ReaderHighlights manualTurns={manualTurns} extraTime={extraTime} initialSaved={initialSaved} book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
       locate={!take ? (next, sentence) => {
         go(next)
         setFound({ page: next, sentence })
