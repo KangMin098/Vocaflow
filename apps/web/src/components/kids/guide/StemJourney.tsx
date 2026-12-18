@@ -7,6 +7,7 @@ import type { StemPick, StemResult, StemSubmit, StemView } from '@/lib/play-cont
 import type { GuideBook, PlayClip } from './guide-types'
 import { GuideBookReader, type ReaderControls } from './GuideBookReader'
 import { useVoiceRecorder } from '../useVoiceRecorder'
+import { useSentenceMarks } from './ReaderHighlights'
 import { StemEvidence, StemPicks } from './StemEvidence'
 import './stem-journey.css'
 
@@ -37,7 +38,9 @@ function StoryReview({ book, unit, play, stop, controls, playingAudio, page, onC
   </dialog>
 }
 
-export function StemJourney({ book, unit, submit, play, stop, playingAudio, onClose, controls }: Props) {
+export function StemJourney({ book, unit, submit, play, stop, playingAudio, onClose, controls: audioControls }: Props) {
+  const marks = useSentenceMarks(book, audioControls.childId)
+  const controls = { ...audioControls, marks }
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<StemPick[][]>([[], [], [], []])
   const [writing, setWriting] = useState<string[]>(() => Array(unit.lines).fill(''))
@@ -192,7 +195,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
         <StemPicks book={book} question={unit[clue]} picks={picks} revisit={revisit}
           prediction={clue === 'find' ? { question: unit.wonder, pick: answers[0][0] } : undefined} />
         <p role="status">{correct ? '책에서 찾은 단서와 일치해.' : '내 선택과 아래 단서를 비교해 봐.'}</p>
-        <StemEvidence reviewing={review !== null} book={book} pages={result.evidence[clue]} onOpen={revisit} play={play} stop={stop} childId={controls.childId} />
+        <StemEvidence marks={marks} reviewing={review !== null} book={book} pages={result.evidence[clue]} onOpen={revisit} play={play} stop={stop} childId={controls.childId} />
         <p>{result.writingMatched ? '책에서 연습한 표현을 썼어.' : '준비된 표현과 다르게 썼어. 그림과 네 문장을 함께 읽어 봐.'}</p>
         {writing.map((line, i) => <p lang="en" key={i}>{line}</p>)}
         <button type="button" className="stem-next" onClick={close}><BookOpen aria-hidden /> 책장으로</button>

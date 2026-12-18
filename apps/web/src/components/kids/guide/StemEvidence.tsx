@@ -1,12 +1,13 @@
 // apps/web/src/components/kids/guide/StemEvidence.tsx
 'use client'
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, BookOpen, Mic, Play, Speech, Square, Trash2, Volume2, X } from 'lucide-react'
+import { ArrowRight, BookOpen, Highlighter, Mic, Play, Speech, Square, Trash2, Volume2, X } from 'lucide-react'
 import type { StemPick, StemQuestion } from '@/lib/play-content/stem-view'
 import type { GuideBook, PlayClip } from './guide-types'
 import { useVoiceRecorder } from '../useVoiceRecorder'
-import { echoPauseMs, sentenceWords } from '@/lib/play-content/sentences'
+import { echoPauseMs, sentenceWords, splitSentences } from '@/lib/play-content/sentences'
 import { readingSpace, speakingRatio, useReaderSettings } from './ReaderSettings'
+import type { useSentenceMarks } from './ReaderHighlights'
 import { ReaderArt } from './ReaderArt'
 
 type Page = GuideBook['pages'][number]
@@ -165,7 +166,8 @@ export function StemPicks({ book, question, picks, prediction, revisit }: {
 }
 
 /** 제출 뒤에만 보여 주는 근거. 듣기는 응답이나 읽기 기록을 만들지 않는다. */
-export function StemEvidence({ book, pages, play, stop, childId, onOpen, reviewing = false }: {
+export function StemEvidence({ book, marks, pages, play, stop, childId, onOpen, reviewing = false }: {
+  marks?: ReturnType<typeof useSentenceMarks>
   book: GuideBook; pages: number[]; play: PlayClip; stop: () => void; childId: string; onOpen?: (page: number) => void; reviewing?: boolean
 }) {
   const { prefs } = useReaderSettings(childId, reviewing)
@@ -228,6 +230,9 @@ export function StemEvidence({ book, pages, play, stop, childId, onOpen, reviewi
       const page = book.pages[n - 1]
       if (!page) return null
       const clips = lines(page)
+      const sentences = splitSentences(page.text)
+      const aligned = sentences.length === clips.length && clips.every((clip, i) =>
+        clip.text.trim().replace(/\s+/g, ' ') === sentences[i])
       const speaking = active?.id.startsWith(n + '-')
       const whole = !!(speaking && active?.whole)
       return <figure key={n} data-speaking={speaking || undefined}>
@@ -252,23 +257,32 @@ export function StemEvidence({ book, pages, play, stop, childId, onOpen, reviewi
             const id = n + '-' + i
             const clear = page.voice?.[i]?.clear
             const selected = active?.id === id
-            return audio ? <Fragment key={id}><button type="button" className="stem-line" aria-pressed={selected}
-              onClick={() => listen(n, clips, i)}>
-              {selected ? <Square size={24} aria-hidden /> : <Volume2 size={24} aria-hidden />}
-              <span className="kids-sr">{n}쪽 {i + 1}번째 {selected ? '멈추기' : '듣기'} </span>
-              <span lang="en">{text}</span>
-            </button>
-            {clear && heard.has(id + audio) && <button type="button" className="stem-practice-open"
-              aria-label={`${n}쪽 ${i + 1}번째 문장 따라 말하기`} onClick={() => {
-                ticket.current++
-                stop()
-                setActive(null)
-                setFailed(false)
-                setPractice({ page, text, audio, seconds: clear.seconds })
-              }}><Speech aria-hidden /> 따라 말하기</button>}
-            </Fragment> : <div className="stem-line" key={id}>
-              <BookOpen size={24} aria-hidden /><span className="kids-sr">글로 읽기 </span><span lang="en">{text}</span>
-            </div>
+            const markId = (n - 1) + '-' + i
+            const marked = aligned && marks?.ids.has(markId)
+            return <Fragment key={id}>
+              <div className="stem-line-row" data-marked={marked || undefined}>
+                {audio ? <button type="button" className="stem-line" aria-pressed={selected}
+                  onClick={() => listen(n, clips, i)}>
+                  {selected ? <Square size={24} aria-hidden /> : <Volume2 size={24} aria-hidden />}
+                  <span className="kids-sr">{n}쪽 {i + 1}번째 {selected ? '멈추기' : '듣기'} </span>
+                  <span lang="en">{text}</span>
+                </button> : <div className="stem-line">
+                  <BookOpen size={24} aria-hidden /><span className="kids-sr">글로 읽기 </span><span lang="en">{text}</span>
+                </div>}
+                {marks && aligned && <button type="button" className="stem-mark" aria-pressed={marked}
+                  aria-label={`${n}쪽 ${i + 1}번째 문장 표시 ${text}`} onClick={() => marks.toggle(markId)}>
+                  <Highlighter aria-hidden />
+                </button>}
+              </div>
+              {audio && clear && heard.has(id + audio) && <button type="button" className="stem-practice-open"
+                aria-label={`${n}쪽 ${i + 1}번째 문장 따라 말하기`} onClick={() => {
+                  ticket.current++
+                  stop()
+                  setActive(null)
+                  setFailed(false)
+                  setPractice({ page, text, audio, seconds: clear.seconds })
+                }}><Speech aria-hidden /> 따라 말하기</button>}
+            </Fragment>
           })}
         </figcaption>
       </figure>

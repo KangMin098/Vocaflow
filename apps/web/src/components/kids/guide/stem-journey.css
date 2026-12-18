@@ -27,8 +27,14 @@
 .stem-choices b{font-size:28px;padding:14px 36px}
 .stem-evidence figure{align-content:start;min-width:0;border-width:3px}
 .stem-evidence figure[data-speaking]{border-color:#087977}
-.stem-evidence figcaption{width:100%;display:grid;gap:8px}
+.stem-evidence figcaption{container-type:inline-size;width:100%;display:grid;gap:8px}
 .stem-evidence figcaption b{font:800 16px/1.4 system-ui;color:#554b77}
+.stem-line-row{display:flex;gap:8px;min-width:0}
+.stem-line-row .stem-line{flex:1;min-width:0}
+.stem-mark{display:grid;place-items:center;align-self:center;width:64px;height:64px;border:2px solid #d7d3e5;border-radius:16px;color:#302c52;background:white}
+@container (max-width:260px){.stem-line-row{flex-direction:column}.stem-mark{align-self:flex-end}}
+.stem-mark[aria-pressed=true]{border-color:#302c52;background:#ffe590}
+.stem-line-row[data-marked] [lang=en]{text-decoration:underline 3px #9d5b00;text-underline-offset:.18em}
 .stem-evidence .stem-line{display:flex;align-items:center;gap:12px;padding:10px 14px;text-align:left;min-height:64px;border:0;border-radius:16px;background:#f5f2ec;color:#302d52;font:600 1em/1.5 Lora,Georgia,serif;overflow-wrap:anywhere}
 .stem-listen-page{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;min-width:64px;padding:10px;border:0;border-radius:16px;background:#57dfd1;color:#242541;font:800 17px/1.4 system-ui;word-break:keep-all}
 .stem-listen-page[aria-pressed=true]{background:#302c52;color:white}

@@ -36,6 +36,21 @@ afterEach(() => {
   vi.clearAllMocks()
 })
 
+it('maps evidence to reader marks only at matching sentence boundaries without granting practice', async () => {
+  const toggle = vi.fn()
+  const merged = { ...first, voice: [{ ...first.voice[0], text: first.text }] }
+  const sample = { ...book, pages: [merged, first, { ...first, voice: undefined }] }
+  await act(async () => root.render(<StemEvidence book={sample} marks={{ ids: new Set(['1-1']), toggle }}
+    pages={[1, 2, 3]} childId="stem-listener" play={play} stop={stop} />))
+  const marks = host.querySelectorAll<HTMLButtonElement>('.stem-mark')
+  expect(marks).toHaveLength(2)
+  expect(marks[1].getAttribute('aria-pressed')).toBe('true')
+  await act(async () => marks[0].click())
+  expect(toggle).toHaveBeenCalledWith('1-0')
+  expect(play).not.toHaveBeenCalled()
+  expect(host.querySelector('.stem-practice-open')).toBeNull()
+})
+
 it('offers only matching clear clips and legacy pages, never reading replacements for a missing sentence', async () => {
   expect(play).not.toHaveBeenCalled()
   expect(buttons()).toHaveLength(2)

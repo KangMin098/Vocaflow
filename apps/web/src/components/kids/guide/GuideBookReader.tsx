@@ -32,6 +32,7 @@ import { ReaderPages } from './ReaderPages'
 import type { NarrationStorage } from './useBookAudio'
 
 export interface ReaderControls {
+  marks?: ReturnType<typeof useSentenceMarks>
   storage?: NarrationStorage
   childId: string
   setSpeed: (speed: number) => void
@@ -133,7 +134,8 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const [page, setPage] = useState(direct?.page ?? Math.min(Math.max(0, startPage), book.pages.length - 1))
   const waitForChoice = useRef(reread && !direct && !!resumable && (mode === 'listen' || mode === 'together'))
   const [resumeAt, setResumeAt] = useState(direct?.sentence ?? 0)
-  const marks = useSentenceMarks(book, controls?.childId)
+  const localMarks = useSentenceMarks(book, controls?.marks ? undefined : controls?.childId)
+  const marks = controls?.marks ?? localMarks
   const [through, setThrough] = useState(page)
   // 나눠 읽기(STEM L6): 섬의 한 번 길이를 넘는 책은 부분마다 쉬어 가는 자리
   const parts = useMemo(() => readingParts(book.pages.map(p => wordsOf(p.text).length), island), [book.pages, island])
