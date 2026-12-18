@@ -71,7 +71,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
     panel.focus({ preventScroll: true })
     const flow = panel.closest<HTMLElement>('.stem-flow')
     const desk = panel.closest('.stem-desk')
-    const input = desk?.querySelector('input')
+    const input = desk?.querySelector('textarea')
     if (!flow || !desk || !input) return
     const bottom = input.getBoundingClientRect().bottom - flow.getBoundingClientRect().bottom + 16
     if (bottom > 0) {
@@ -250,8 +250,24 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
               {soundFailed && <p role="status">책 소리를 다시 눌러 봐.</p>}
             </div>}
             {writing.map((line, i) => <label key={i}>문장 {i + 1}
-            <input lang="en" disabled={busy} maxLength={180} value={line} autoComplete="off" onChange={e => setWriting(writing.map((x, j) => i === j ? e.target.value : x))} />
-          </label>)}<p>책 이야기만 써 줘. 녹음은 이 기기에서만 들을 수 있어.</p></div>
+              <span className="stem-writing" lang="en">
+                <span aria-hidden="true">{line} </span>
+                <textarea rows={1} disabled={busy} maxLength={180} value={line} autoComplete="off"
+                  enterKeyHint={i + 1 < writing.length ? 'next' : 'done'}
+                  onKeyDown={event => {
+                    if (event.key !== 'Enter' || event.nativeEvent.isComposing || event.keyCode === 229) return
+                    event.preventDefault()
+                    const next = event.currentTarget.closest('label')?.nextElementSibling?.querySelector('textarea')
+                    if (next) next.focus()
+                    else event.currentTarget.blur()
+                  }}
+                  onChange={event => {
+                    const value = event.target.value.replace(/\n/g, ' ')
+                    setWriting(previous => previous.map((x, j) => i === j ? value : x))
+                  }} />
+              </span>
+            </label>)}
+            <p>책 이야기만 써 줘. 녹음은 이 기기에서만 들을 수 있어.</p></div>
         </div>
         {failed && <p role="alert">확인하지 못했어. 연결을 확인하고 다시 눌러 봐.</p>}
         <button type="button" className="stem-next" onClick={finish} disabled={busy || capturing || writing.some(line => !line.trim())}>{busy ? '확인 중' : '내 생각 확인하기'} <ArrowRight aria-hidden /></button>
