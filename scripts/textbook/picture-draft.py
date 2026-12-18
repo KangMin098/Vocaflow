@@ -1,5 +1,5 @@
 """Build an internal, non-publishable illustration draft for the local admin studio.
-Usage: python picture-draft.py manuscript.json results.json text-receipts/ art/ studio/ [--book draft.html]
+Usage: python picture-draft.py manuscript.json results.json text-receipts/ art/ studio/ [--book draft.html] [--speech folder] [--complete]
 The studio root should be the same local work/everyen-studio used by the admin API.
 Existing snapshots are immutable. Files and receipts are not rights evidence.
 """
@@ -112,16 +112,23 @@ if __name__ == '__main__':
     for key in ('manuscript', 'results', 'texts', 'art', 'studio'):
         parser.add_argument(key, type=Path)
     parser.add_argument('--book', type=Path, help='Write a new private offline HTML with reviewed entries only')
+    parser.add_argument('--speech', type=Path, help='Optional private MP3 folder with digests.json keyed by SHA256 of each exact UTF-8 headword')
+    parser.add_argument('--complete', action='store_true', help='Require all 100 themes, 1000 unique reviewed headwords and A-Z before updating the draft')
     args = parser.parse_args()
+    if args.speech and not args.book:
+        parser.error('--speech requires --book')
     if args.book and (args.book.suffix.lower() != '.html' or args.book.exists()):
         parser.error('--book needs a new .html path')
     dest = args.studio / 'picture-draft'
     dest.mkdir(parents=True, exist_ok=True)
     obj = assemble(read(args.manuscript)['groups'], read(args.results), args.texts, args.art, dest)
+    if args.complete:
+        from picture_book import require_complete
+        require_complete(obj)
     version = store(dest, json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode(), '.json')
     if args.book:
         from picture_book import render
-        html = render(obj, dest, version)
+        html = render(obj, dest, version, args.speech)
         with args.book.open('x', encoding='utf8', newline='') as book:
             book.write(html)
     with tempfile.NamedTemporaryFile(dir=dest, delete=False) as f:
