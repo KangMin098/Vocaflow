@@ -4,7 +4,29 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { voiceSrc } from '@/lib/play-content/voice'
 import { isListenSlow, listenRate } from '@/lib/play-device/listen-speed'
 
-export function useKidsAudio() {
+// 재생이 실제로 진행되는 동안은 길이와 무관하게 기다린다. 시간 초과는 완료가 아니다.
+function watchProgress(audio: HTMLAudioElement, timeout: number, fail: () => void) {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let last = audio.currentTime
+  function suspend() {
+    clearTimeout(timer)
+    audio.ontimeupdate = null
+  }
+  function resume() {
+    clearTimeout(timer)
+    last = audio.currentTime
+    timer = setTimeout(fail, timeout)
+    audio.ontimeupdate = progress
+  }
+  function progress() {
+    if (audio.currentTime > last) resume()
+  }
+  resume()
+  return { suspend, resume }
+}
+
+export function useKidsAudio(stallTimeoutMs?: number) {
+  const watch = useRef<ReturnType<typeof watchProgress> | null>(null)
   const current = useRef<HTMLAudioElement | null>(null)
   const mounted = useRef(true)
   const failedSrc = useRef<string | null>(null)
@@ -18,6 +40,8 @@ export function useKidsAudio() {
   const [activeSrc, setActiveSrc] = useState<string | null>(null)
   const stop = useCallback(() => {
     const audio = current.current
+    watch.current?.suspend()
+    watch.current = null
     current.current = null
     setPausedTime(null)
     retryPending.current = null
@@ -48,12 +72,13 @@ export function useKidsAudio() {
     lastPlayed.current = src
     audio.onended = () => { if (current.current === audio) { stop(); options?.onEnd?.(true) } }
     const fail = () => { if (current.current === audio) { stop(); failedSrc.current = src; setFailed(true); options?.onEnd?.(false) } }
+    if (stallTimeoutMs) watch.current = watchProgress(audio, stallTimeoutMs, fail)
     // 새 음성 파일이 없거나 깨졌으면 한 번만 원래 녹음으로 돌아간다.
     audio.onerror = () => { if (voiced !== src && current.current === audio && audio.src.endsWith(voiced)) { audio.src = src; void audio.play().catch(fail) } else fail() }
     // Call native play before any await: Safari needs the original tap activation.
     try { await audio.play(); if (current.current === audio) setPlaying(true) }
     catch { fail() }
-  }, [stop])
+  }, [stop, stallTimeoutMs])
   const retry = useCallback((): Promise<void> => {
     if (!mounted.current || document.visibilityState === 'hidden') return Promise.resolve()
     if (retryPending.current) return retryPending.current
@@ -81,16 +106,18 @@ export function useKidsAudio() {
     const audio = current.current
     if (!audio || !playing || document.visibilityState === 'hidden') return
     if (!paused) {
+      watch.current?.suspend()
       audio.pause()
       setPausedTime(audio.currentTime)
       setPaused(true)
       return
     }
     try {
+      watch.current?.resume()
       await audio.play()
       if (current.current === audio) { setPaused(false); setPausedTime(null) }
     } catch {
-      if (current.current === audio) setPaused(true)
+      if (current.current === audio) { watch.current?.suspend(); setPaused(true) }
     }
   }, [paused, playing])
   const audio = current.current

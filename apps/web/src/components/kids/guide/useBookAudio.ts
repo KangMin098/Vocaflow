@@ -18,7 +18,7 @@ export type NarrationStorage = {
 }
 
 export function useBookAudio(book: GuideBook, childId: string) {
-  const { play: rawPlay, stop: stopAudio, playing, activeSrc, position, clipProgress, paused, pausedClip, setSpeed, togglePause } = useKidsAudio()
+  const { play: rawPlay, stop: stopAudio, playing, activeSrc, position, clipProgress, paused, pausedClip, setSpeed, togglePause } = useKidsAudio(30_000)
   const [storage, setStorage] = useState<NarrationStorage>()
   const request = useRef(0)
   const stop = useCallback(() => { request.current++; stopAudio() }, [stopAudio])

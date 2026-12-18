@@ -10,19 +10,60 @@ class FakeAudio {
   static instances: FakeAudio[] = []
   onended: (() => void) | null = null
   onerror: (() => void) | null = null
+  currentTime = 0
+  ontimeupdate: (() => void) | null = null
   result = deferred()
   play = vi.fn(() => this.result.promise)
   pause = vi.fn()
   constructor(readonly src: string) { FakeAudio.instances.push(this) }
 }
 let root: Root | null, host: HTMLDivElement, api: ReturnType<typeof useKidsAudio>, visible: DocumentVisibilityState
-function Harness() { api = useKidsAudio(); return <output data-active={api.activeSrc ?? ''} data-playing={api.playing} data-failed={api.failed} /> }
+function Harness() { api = useKidsAudio(30_000); return <output data-active={api.activeSrc ?? ''} data-playing={api.playing} data-failed={api.failed} /> }
 async function mount(strict = false) { host = document.createElement('div'); document.body.append(host); root = createRoot(host); await act(async () => root!.render(strict ? <React.StrictMode><Harness /></React.StrictMode> : <Harness />)) }
 async function start(src: string) { let result!: Promise<void>; await act(async () => { result = api.play(src) }); return { audio: FakeAudio.instances.at(-1)!, result } }
 beforeEach(() => { FakeAudio.instances = []; visible = 'visible'; vi.stubGlobal('Audio', FakeAudio); vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visible); Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true }) })
-afterEach(async () => { if (root) await act(async () => root!.unmount()); root = null; host?.remove(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
+afterEach(async () => { if (root) await act(async () => root!.unmount()); root = null; host?.remove(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('Kids audio lifecycle', () => {
+  it('fails a stalled start once and ignores its late completion after retry', async () => {
+    vi.useFakeTimers()
+    await mount()
+    const end = vi.fn()
+    await act(async () => { void api.play('/slow.wav', { onEnd: end }) })
+    const slow = FakeAudio.instances[0]
+    const late = slow.onended!
+    await act(async () => { vi.advanceTimersByTime(30_000) })
+    expect(end.mock.calls).toEqual([[false]])
+    expect(slow.pause).toHaveBeenCalledOnce()
+    await act(async () => { void api.play('/slow.wav', { onEnd: end }); slow.result.resolve(); late() })
+    expect(end.mock.calls).toEqual([[false]])
+    const retry = FakeAudio.instances[1]
+    await act(async () => { retry.result.resolve(); await retry.result.promise; retry.onended?.() })
+    expect(end.mock.calls).toEqual([[false], [true]])
+    expect(vi.getTimerCount()).toBe(0)
+  })
+  it('waits through long narration and deliberate pauses but detects frozen playback', async () => {
+    vi.useFakeTimers()
+    await mount()
+    const end = vi.fn()
+    await act(async () => { void api.play('/long.wav', { onEnd: end }) })
+    const clip = FakeAudio.instances[0]
+    await act(async () => { clip.result.resolve(); await clip.result.promise })
+    await act(async () => {
+      for (let i = 1; i <= 4; i++) {
+        vi.advanceTimersByTime(20_000)
+        clip.currentTime = i * 20
+        clip.ontimeupdate?.()
+      }
+      await api.togglePause()
+    })
+    await act(async () => { clip.currentTime = 10; clip.ontimeupdate?.(); vi.advanceTimersByTime(90_000) })
+    expect(end).not.toHaveBeenCalled()
+    await act(async () => { await api.togglePause() })
+    await act(async () => { vi.advanceTimersByTime(20_000); clip.ontimeupdate?.(); vi.advanceTimersByTime(10_000) })
+    expect(end.mock.calls).toEqual([[false]])
+    expect(api.failed).toBe(true)
+  })
   it('seeks only within the same paused clip and never advances the queue', async () => {
     await mount()
     const { audio, result } = await start('/story.wav')

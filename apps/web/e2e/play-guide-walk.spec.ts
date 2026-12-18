@@ -160,6 +160,38 @@ test('그림 쪽 목록 · 돌아보기와 책갈피는 질문이나 완료를 �
   expect(errors).toEqual([])
 })
 
+test('낭독이 멎으면 자동으로 넘어가지 않고 같은 소리부터 재시도한다', async ({ page }) => {
+  const errors: string[] = []
+  await page.clock.install()
+  await open(page, errors, 'today')
+  const reader = page.locator('.guide-reader')
+  await expect(reader).toHaveAttribute('data-mode', 'listen')
+  await page.evaluate(() => {
+    const Native = window.Audio
+    window.Audio = function (src: string) {
+      const audio = new Native()
+      audio.play = () => {
+        document.body.dataset.clips = JSON.stringify([...JSON.parse(document.body.dataset.clips ?? '[]'), src])
+        return new Promise<void>(() => {})
+      }
+      return audio
+    } as unknown as typeof Audio
+  })
+  await reader.getByRole('button', { name: '이 쪽 다시 듣기' }).click()
+  const clips = () => page.evaluate(() => JSON.parse(document.body.dataset.clips ?? '[]') as string[])
+  await expect.poll(clips).toHaveLength(1)
+  const [first] = await clips()
+  expect(first).toBeTruthy()
+  await page.clock.fastForward(31_000)
+  const retry = reader.getByRole('button', { name: '끊긴 소리부터 다시 듣기' })
+  await expect(retry).toBeVisible()
+  expect(await clips()).toEqual([first])
+  await retry.click()
+  await expect.poll(clips).toEqual([first, first])
+  await expect(retry).toBeHidden()
+  expect(errors).toEqual([])
+})
+
 for (const scenario of ['today', 'today-alone', 'today-help'] as const) {
   test(`오늘의 책 · 공통 읽기에서 첫 응답까지 · ${scenario}`, async ({ page }) => {
     const errors: string[] = []
