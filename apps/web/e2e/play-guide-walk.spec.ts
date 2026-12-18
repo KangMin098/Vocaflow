@@ -275,6 +275,30 @@ test('집중 읽기 · 큰 글자와 밤 테마 · 소리 없는 책', async ({ 
   expect(errors).toEqual([])
 })
 
+test('STEM 그림 비교와 확대에서 선택과 초점을 유지한다', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 320, height: 640 })
+  await open(page, errors, 'stem')
+  const choices = page.locator('.stem-choices button')
+  const toggle = page.getByRole('button', { name: '장면 크게 보기' })
+  const next = page.locator('.stem-next')
+  await expect(next).toBeInViewport({ ratio: 1 })
+  await expect(choices).toHaveCount(3)
+  const row = () => choices.evaluateAll(items => items.map(item => item.getBoundingClientRect().top))
+  expect(new Set(await row()).size).toBe(1)
+  await choices.nth(1).click()
+  await toggle.focus()
+  await page.keyboard.press('Enter')
+  await expect(choices.nth(1)).toBeFocused()
+  await expect(choices.nth(1)).toBeInViewport({ ratio: 1 })
+  expect(new Set(await row()).size).toBe(3)
+  await choices.last().click()
+  await toggle.click()
+  await expect(choices.last()).toHaveAttribute('aria-pressed', 'true')
+  await expect(next).toBeEnabled()
+  expect(errors).toEqual([])
+})
+
 test('STEM 예측 → 읽기 → 장면 순서 → 근거 → 말하고 쓰기', async ({ page }) => {
   const errors: string[] = []
   await page.setViewportSize({ width: 1180, height: 820 })

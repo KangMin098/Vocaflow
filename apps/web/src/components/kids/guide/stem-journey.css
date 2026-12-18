@@ -99,3 +99,27 @@
 .stem-thoughts img{display:block;width:100%;min-width:0;height:clamp(78px,23vw,136px);border-radius:10px;object-fit:contain}
 .stem-thoughts button:hover{border-color:#087977}
 .stem-thoughts button:focus-visible{outline:4px solid #087977;outline-offset:2px}
+
+.stem-scene-size{display:none}
+@media(max-width:760px){
+  .stem-flow:has(.stem-board[data-pictures]){padding:78px 8px 16px}
+  .stem-board[data-pictures]{padding:12px 10px 16px;border-radius:22px}
+  .stem-board[data-pictures] .stem-top{gap:6px;padding-bottom:8px;font-size:16px}
+  .stem-board[data-pictures] .stem-top ol{gap:6px}
+  .stem-board[data-pictures] .stem-top li{width:28px;height:28px}
+  .stem-board[data-pictures] h2{margin:8px auto 4px;font-size:20px}
+  .stem-board[data-pictures] p{font-size:16px;line-height:1.35;margin:6px auto}
+  .stem-board[data-pictures] .stem-prompt{font-size:clamp(20px,5.8vw,24px);line-height:1.25}
+  .stem-board[data-pictures] .stem-revisit{margin:4px auto;gap:6px}
+  .stem-board[data-pictures] .stem-revisit button{padding:6px 9px;font-size:15px;gap:5px}
+  .stem-board[data-pictures]>.stem-choices{margin:12px auto;gap:10px}
+  .stem-board[data-pictures]:not([data-large-scenes])>.stem-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stem-board[data-pictures]:not([data-large-scenes])>.stem-choices:has(>:last-child:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stem-board[data-pictures]:not([data-large-scenes])>.stem-choices button{padding:4px 2px;gap:2px;border:3px solid #d7d3e5;border-radius:14px;grid-template-columns:minmax(0,1fr)}
+  .stem-board[data-pictures]:not([data-large-scenes])>.stem-choices button[aria-pressed=true]{border-color:#087977}
+  .stem-board[data-pictures]:not([data-large-scenes])>.stem-choices img{height:clamp(86px,28vw,188px);border-radius:9px}
+  .stem-board[data-pictures]:not([data-large-scenes])>.stem-choices strong{top:auto;bottom:3px;right:3px;width:26px;height:26px;font-size:16px}
+  .stem-board[data-pictures]:not([data-large-scenes])>.stem-choices strong svg{width:20px}
+  .stem-board[data-pictures] .stem-scene-size{display:inline-grid;place-items:center;vertical-align:middle;border:none;border-radius:18px;background:#e5e2f6;color:#302d52}
+  .stem-board[data-pictures]>.stem-next{display:inline-flex;vertical-align:middle;margin:0 0 0 10px}
+}

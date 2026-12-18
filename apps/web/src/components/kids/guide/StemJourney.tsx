@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/StemJourney.tsx
 'use client'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, Mic, Play, Square, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, Images, ZoomIn, Mic, Play, Square, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import type { StemPick, StemResult, StemSubmit, StemView } from '@/lib/play-content/stem-view'
 import type { GuideBook, PlayClip } from './guide-types'
@@ -53,6 +53,17 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
   const capturing = recording || waiting
   const question = [unit.wonder, null, unit.find, unit.really][step]
   const selected = answers[step] ?? []
+  const sizeToggle = useRef<HTMLButtonElement>(null)
+  const [largeScenes, setLargeScenes] = useState(false)
+  const pictureGroup = question?.pictures && question.choices.length >= 2
+  useLayoutEffect(() => { setLargeScenes(false) }, [step])
+  useLayoutEffect(() => {
+    if (!largeScenes) return
+    const group = sizeToggle.current?.previousElementSibling
+    const target = group?.querySelector<HTMLButtonElement>('button[aria-pressed=true]') ?? group?.querySelector<HTMLButtonElement>('button')
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'center' })
+  }, [largeScenes])
   const choose = (v: StemPick) => {
     const next = selected.includes(v) ? selected.filter(x => x !== v) : question?.count === 1 ? [v] : [...selected, v]
     setAnswers(answers.map((a, i) => i === step ? next : a))
@@ -112,7 +123,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
   const picture = typeof lastPicture === 'number' ? book.pages[lastPicture - 1] : book.pages[0]
   return <div className="play-guide-flow stem-flow" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step}>
     <button type="button" className="play-guide-close" aria-label="닫기" onClick={close}><X size={32} aria-hidden /></button>
-    <div className="stem-board break-keep">
+    <div className="stem-board break-keep" data-pictures={pictureGroup || undefined} data-large-scenes={largeScenes || undefined}>
       <div className="stem-top"><Compass size={30} aria-hidden /><b lang="en">{book.title}</b>
         <ol aria-label="탐험 순서">{labels.map((label, i) => <li key={label} aria-label={label} aria-current={i === step ? 'step' : undefined}>{i < step ? <Check size={20} aria-hidden /> : i + 1}</li>)}</ol>
       </div>
@@ -129,6 +140,10 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
         <p className="stem-prompt" lang="en">{question.en}</p>
         <p>{step === 0 ? '먼저 떠오르는 걸 골라 봐. 나중에 바꿔도 돼.' : question.count > 1 ? '순서대로 골라 봐. 다시 누르면 뺄 수 있어.' : '생각을 뒷받침하는 장면을 골라 봐.'}</p>
         {choices()}
+        {pictureGroup && <button type="button" ref={sizeToggle} className="stem-scene-size" aria-pressed={largeScenes}
+          aria-label="장면 크게 보기" onClick={() => setLargeScenes(!largeScenes)}>
+          {largeScenes ? <Images aria-hidden /> : <ZoomIn aria-hidden />}
+        </button>}
         <button type="button" className="stem-next" disabled={selected.length !== question.count} onClick={() => setStep(step + 1)}>{labels[step + 1]} <ArrowRight aria-hidden /></button>
       </>}
       {step === 1 && <>
