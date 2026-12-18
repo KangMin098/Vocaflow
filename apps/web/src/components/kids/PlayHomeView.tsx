@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/PlayHomeView.tsx
 'use client'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useRef } from 'react'
 import { KidsHome } from './KidsApp'
 import { bindHome, type PlayHomeData } from '@/lib/play-port/home'
 import type { PlayCommands } from '@/lib/play-port/contract'
@@ -33,11 +33,13 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
   const todayBook = data.mode === 'curriculum' && data.todayBook ? data.todayBook : null
   const actions = useMemo(() => childId ? guideActions(childId) : null, [childId])
   const [readVersion, setReadVersion] = useState(0)
-  const guide = data.mode === 'curriculum' && childId && actions ? <GuideHomeShelf key={`guide-${childId}`} childId={childId} actions={actions} readVersion={readVersion} /> : null
+  const todaySlot = useRef<HTMLDivElement>(null)
+  const guide = data.mode === 'curriculum' && childId && actions ? <GuideHomeShelf key={`guide-${childId}`} childId={childId} actions={actions} readVersion={readVersion}
+    today={todayBook ? { book: todayBook.book, start: () => todaySlot.current?.querySelector<HTMLButtonElement>('[data-destination="today-book"]')?.click() } : undefined} /> : null
   const home = <>{guide}<KidsHome key={childId ?? 'none'} {...bindHome(data, port)} /></>
   if (!todayBook) return home
   return <>
-    <div className="kids-today-book-first" data-slot="next-day-first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
+    <div ref={todaySlot} className="kids-today-book-first" data-slot="next-day-first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
       <PlayTodayBook key={childId} childId={childId} pick={todayBook} onRecord={childId ? (bookId, mode, responses) => recordTodayBookRead(childId, bookId, mode, responses).then(result => {
         setReadVersion(n => n + 1)
         return result

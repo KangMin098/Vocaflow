@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/guide/__tests__/stem-evidence.test.tsx
 // @vitest-environment happy-dom
-import { writingSource } from '../StemJourney'
+import { useDeskPlayback, writingSource } from '../StemJourney'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -258,4 +258,37 @@ it('uses only a matching clear line or an undivided single-sentence recording fo
   expect(writingSource(book, { page: 2, sentence: 0 })?.audio).toBeNull()
   expect(writingSource({ ...book, pages: [{ ...first, voice: undefined }] }, { page: 0, sentence: 1 })?.audio).toBeNull()
   expect(writingSource(book, { page: 0, sentence: 2 })).toBeNull()
+})
+
+function Desk() {
+  const audio = useDeskPlayback(play, stop)
+  return <button onClick={() => audio.listen('compare', '/one', 'blob:mine', 1.2)}>{audio.message}</button>
+}
+
+it('plays the selected sentence at reading speed before the unmodified local take', () => {
+  act(() => root.render(<Desk />))
+  const button = host.querySelector('button')!
+  act(() => button.click())
+  expect(play).toHaveBeenCalledWith('/one', expect.objectContaining({ rate: 1.2 }))
+  act(() => { play.mock.calls[0][1].onEnd(true) })
+  expect(button.textContent).toBe('내 목소리')
+  expect(play).toHaveBeenLastCalledWith('blob:mine', expect.objectContaining({ rate: 1 }))
+  act(() => { play.mock.calls[1][1].onEnd(true) })
+  expect(button.textContent).toBe('')
+})
+
+it('never starts a take after stop, failure, or leaving the page while the model loads', () => {
+  act(() => root.render(<Desk />))
+  const button = host.querySelector('button')!
+  act(() => button.click())
+  act(() => button.click())
+  act(() => button.click())
+  act(() => { play.mock.calls[0][1].onEnd(true) })
+  act(() => { play.mock.calls[1][1].onEnd(false) })
+  expect(button.textContent).toContain('다시')
+  act(() => button.click())
+  act(() => { window.dispatchEvent(new Event('pagehide')) })
+  act(() => { play.mock.calls[2][1].onEnd(true) })
+  expect(button.textContent).toBe('')
+  expect(play.mock.calls.map(call => call[0])).toEqual(['/one', '/one', '/one'])
 })

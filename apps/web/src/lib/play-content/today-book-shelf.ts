@@ -17,6 +17,7 @@ export interface ShelfBundleRow {
   elements: Partial<PlayBookBundleElements> & { picture_led?: unknown }
 }
 export interface ShelfBook {
+  cover_image_url?: string | null
   id: string
   title: string
   illustrations: { url?: string; alt?: string; idx?: number }[]
@@ -54,7 +55,7 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     revision: row.revision ?? 1,
     title: book.title,
     level: level!,
-    cover: pages[0]!.image,
+    cover: book.cover_image_url || pages[0]!.image,
     pages: pages as TodayBook['pages'],
     questions: e.motto_questions!,
     ...(e.guardian ? { guardian: e.guardian } : {}),

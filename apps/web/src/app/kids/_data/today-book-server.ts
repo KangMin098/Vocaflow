@@ -43,7 +43,7 @@ export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty'): 
     const rows = readableBundleRows(bundles.data as ShelfBundleRow[], releaseEnvFromProcess())
     if (!rows.length) return []
     const ids = [...new Set(rows.map(row => row.book_id))]
-    const books = await db.from('library_books').select('id,title,illustrations').in('id', ids)
+    const books = await db.from('library_books').select('id,title,cover_image_url,illustrations').in('id', ids)
     if (books.error || !Array.isArray(books.data)) throw new Error('books unavailable')
     return todayBookShelf(rows, (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] })))
   } catch {

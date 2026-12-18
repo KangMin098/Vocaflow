@@ -87,3 +87,19 @@ it('offers a retry for a stalled catalog and does not let the late catalog repla
     expect(host.querySelector('.play-guide-home')).toBeNull()
   } finally { vi.useRealTimers() }
 })
+
+it('opens the assigned book from its cover even with no past reads, without granting a reread', async () => {
+  const start = vi.fn()
+  const port = { ...actions(), books: async () => [], mail: async () => [] }
+  root = createRoot(host)
+  await act(async () => root.render(<GuideHomeShelf childId="first" actions={port}
+    today={{ book: { id: 'first', level: 1, title: 'Tree', cover: '/real-cover', pages: [{ image: '/tree', imageAlt: 'Tree', text: 'Tree.', audio: '/tree.wav' }] }, start }} />))
+  await act(async () => host.querySelector<HTMLButtonElement>('.folio-launch')!.click())
+  expect(host.querySelector('.folio-grid img')?.getAttribute('src')).toBe('/real-cover')
+  await act(async () => host.querySelector<HTMLButtonElement>('.folio-grid button')!.click())
+  expect(host.querySelector('.folio-details')?.textContent).not.toContain('Finished')
+  expect(host.querySelectorAll('.folio-actions button')).toHaveLength(1)
+  await act(async () => host.querySelector<HTMLButtonElement>('.folio-actions button')!.click())
+  expect(start).toHaveBeenCalledOnce()
+  expect(port.save).not.toHaveBeenCalled()
+})

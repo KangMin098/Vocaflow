@@ -150,6 +150,10 @@
 .stem-source-list button[aria-pressed=true]{background:#a6efe6;box-shadow:inset 0 0 0 3px #087977}
 .stem-source-list svg{flex:none}
 .stem-desk>div{min-width:0}
+.stem-take-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.stem-desk .stem-take-actions button{margin:0;border-radius:16px;box-shadow:none;font-size:17px;padding:8px 12px}
+.stem-desk .stem-take-actions button:first-child:not(:only-child){flex:1;background:#302d52;color:white}
+.stem-desk .stem-take-actions button:last-child{margin-left:auto;background:#edeaf8;color:#302d52}
 .stem-source{padding:14px;background:#d9f7f1;color:#242541;border-radius:18px;text-align:start}
 .stem-source:focus{outline:3px solid #087977;outline-offset:2px}
 .stem-source b,.stem-source>div{display:flex;align-items:center;gap:8px}

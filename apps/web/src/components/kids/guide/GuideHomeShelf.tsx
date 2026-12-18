@@ -23,6 +23,7 @@ import { flushOutbox } from '@/lib/play-content/guide-outbox'
 const withTimeout = <T,>(work: Promise<T>, ms = 10000) => Promise.race([work, new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))])
 import './guide.css'
 import './guide-flow.css'
+import { BookLibrary } from './BookLibrary'
 
 export interface GuideMailView { bookId: string; readAt: string; title: string; en: string; pipKo: string; done: boolean; reply?: string | null }
 export interface GuideHomeActions extends GuideFlowActions {
@@ -117,7 +118,7 @@ function SentencePreview({ line, term }: { line: string; term: string }) {
   </em>
 }
 
-export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId: string; actions: GuideHomeActions; readVersion?: number }) {
+export function GuideHomeShelf({ childId, actions, today, readVersion = 0 }: { today?: { book: RereadBook; start: () => void }; childId: string; actions: GuideHomeActions; readVersion?: number }) {
   const [filter, setFilter] = useState<ShelfFilter>()
   const [query, setQuery] = useState('')
   const [grid, setGrid] = useState(false)
@@ -191,7 +192,7 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
       return { id: book.id, title: book.title, image: flatArt(book.cover), reader,
         allows: readerModes(reader, book.level), launch: () => setReading(book) }
     }),
-    ...shelf.map(book => ({ id: book.id, title: book.title, image: book.pages[0]?.image, reader: book,
+    ...shelf.map(book => ({ id: book.id, title: book.title, image: book.cover || book.pages[0]?.image, reader: book,
       allows: readerModes(book, book.guide?.island ?? book.level), launch: () => setOpen({ book, reread: true }) })),
   ]
   const filters = [
@@ -217,8 +218,11 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
       if (document.activeElement === document.body) home.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus()
     }
   }, [showRetry])
-  if (!showRetry && !open && !reading && !next && !mail.length && !covers.length && !(actions.explore && trials.length)) return null
+  if (!today && !showRetry && !open && !reading && !next && !mail.length && !covers.length && !(actions.explore && trials.length)) return null
   return <section ref={home} className="play-guide-home" aria-label="오늘의 책과 우편">
+    <BookLibrary today={today && { book: todayReaderBook(today.book), start: today.start }} child={childId} busy={!!reading || !!open} books={covers} next={next}
+      trials={actions.explore ? trials : []} select={(book, explore) => setOpen({ book, reread: false, explore })}
+      setMode={setLaunchMode} />
     {showRetry && <button type="button" className="shelf-retry" aria-disabled={retrying}
       aria-label={retrying ? '책장 불러오는 중' : '불러오지 못한 책장 다시 시도'}
       onClick={event => {
@@ -231,13 +235,13 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
       {retrying ? <Hourglass size={26} aria-hidden /> : <RotateCw size={26} aria-hidden />}
     </button>}
     {next && <button type="button" className="kids-button play-guide-home-book" data-dev-only={next.devOnly || undefined} onClick={() => setOpen({ book: next, reread: false })}>
-      {next.pages[0] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={next.pages[0].image} alt="" onLoad={event => rememberArtRatio(next.pages[0].image, event.currentTarget)} />}
+      {next.pages[0] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={next.cover || next.pages[0].image} alt="" onLoad={event => rememberArtRatio(next.cover || next.pages[0].image, event.currentTarget)} />}
       <span><BookOpen size={28} aria-hidden /> <b lang="en">{next.title}</b></span>
     </button>}
     {actions.explore && trials.map(book =>
       <button key={book.id} type="button" className="stem-launch" data-dev-only={book.devOnly || undefined}
         onClick={event => { opener.current = event.currentTarget; setOpen({ book, reread: false, explore: true }) }}>
-        {book.pages[0]?.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={book.pages[0].image} alt="" onLoad={event => rememberArtRatio(book.pages[0].image, event.currentTarget)} />}
+        {book.pages[0]?.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={book.cover || book.pages[0].image} alt="" onLoad={event => rememberArtRatio(book.cover || book.pages[0].image, event.currentTarget)} />}
         <span lang="en"><small><Compass size={22} aria-hidden /> STEM · Explore</small>{book.title}</span>
       </button>)}
     {covers.length > 0 && <div className="play-guide-shelf" role="group" aria-label="내 책장">

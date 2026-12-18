@@ -3,7 +3,7 @@ import { splitSentences } from '@/lib/play-content/sentences'
 import type { BookReadMode, GuideBook } from './guide-types'
 
 export type ShelfFilter = 'listen' | 'echo' | 'marked'
-export type ShelfMode = ShelfFilter | 'resume' | { query: string; page: number; mode?: 'listen' | 'echo' }
+export type ShelfMode = { start: number } | ShelfFilter | 'resume' | { query: string; page: number; mode?: 'listen' | 'echo' }
 
 export function normalizeSearch(text: string) {
   return text.toLowerCase().replace(/[’‘]/g, "'")

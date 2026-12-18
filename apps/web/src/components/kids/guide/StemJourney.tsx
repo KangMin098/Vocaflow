@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/StemJourney.tsx
 'use client'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, Images, ZoomIn, Mic, Pin, Play, Square, Volume2, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, Images, ZoomIn, Mic, Pin, Play, Square, Trash2, Volume2, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import type { StemPick, StemResult, StemSubmit, StemView } from '@/lib/play-content/stem-view'
 import type { GuideBook, PlayClip } from './guide-types'
@@ -53,6 +53,49 @@ export function writingSource(book: GuideBook, source: Source) {
   return { ...source, text, audio }
 }
 
+type DeskMode = 'book' | 'mine' | 'compare'
+
+export function useDeskPlayback(play: PlayClip, stop: () => void) {
+  const session = useRef({ id: 0 }).current
+  const [mode, setMode] = useState<DeskMode | null>(null)
+  const [message, setMessage] = useState('')
+  const reset = useCallback(() => {
+    session.id++
+    setMode(null)
+    setMessage('')
+    stop()
+  }, [session, stop])
+  useEffect(() => {
+    const hide = () => { if (document.hidden) reset() }
+    document.addEventListener('visibilitychange', hide)
+    window.addEventListener('pagehide', reset)
+    return () => {
+      session.id++
+      document.removeEventListener('visibilitychange', hide)
+      window.removeEventListener('pagehide', reset)
+    }
+  }, [reset, session])
+  function listen(next: DeskMode, model: string | null, take: string | null, speed: number) {
+    reset()
+    if (mode === next) return
+    const id = session.id
+    setMode(next)
+    function start(mine: boolean) {
+      const src = mine ? take : model
+      if (!src) { reset(); return }
+      setMessage(mine ? '내 목소리' : '책 소리')
+      play(src, { rate: mine ? 1 : speed, onEnd: ok => {
+        if (session.id !== id) return
+        if (ok && next === 'compare' && !mine) { start(true); return }
+        setMode(null)
+        setMessage(ok ? '' : '재생하지 못했어. 다시 들어 봐.')
+      } })
+    }
+    start(next === 'mine')
+  }
+  return { mode, message, reset, listen }
+}
+
 export function StemJourney({ book, unit, submit, play, stop, playingAudio, onClose, controls: audioControls }: Props) {
   const marks = useSentenceMarks(book, audioControls.childId)
   const controls = { ...audioControls, marks }
@@ -60,15 +103,19 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
   const [answers, setAnswers] = useState<StemPick[][]>([[], [], [], []])
   const [writing, setWriting] = useState<string[]>(() => Array(unit.lines).fill(''))
   const [source, setSource] = useState<Source | null>(null)
-  const [soundFailed, setSoundFailed] = useState(false)
+  const deskAudio = useDeskPlayback(play, stop)
+  const mic = useRef<HTMLButtonElement>(null)
   const reference = source ? writingSource(book, source) : null
   const [review, setReview] = useState<number | null>(null)
   const { prefs } = useReaderSettings(controls.childId, review !== null)
+  const recorder = useVoiceRecorder()
   const note = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (source) note.current?.focus({ preventScroll: true })
+  }, [source])
   useLayoutEffect(() => {
     const panel = note.current
     if (!source || !panel) return
-    panel.focus({ preventScroll: true })
     const flow = panel.closest<HTMLElement>('.stem-flow')
     const desk = panel.closest('.stem-desk')
     const input = desk?.querySelector('textarea')
@@ -78,7 +125,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
       const top = desk.getBoundingClientRect().top - flow.getBoundingClientRect().top - 84
       flow.scrollTop += Math.max(0, Math.min(top, bottom))
     }
-  }, [source])
+  }, [source, recorder.recording])
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const [clue, setClue] = useState<'find' | 'really'>('find')
@@ -94,7 +141,6 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
     const fits = primary.getBoundingClientRect().bottom - origin <= flow.clientHeight - 4
     flow.scrollTop = fits ? 0 : Math.max(0, picture.getBoundingClientRect().top - origin - 84)
   }, [])
-  const recorder = useVoiceRecorder()
   const recording = recorder.status === 'recording'
   const waiting = recorder.status === 'requesting' || recorder.status === 'finalizing'
   const capturing = recording || waiting
@@ -120,9 +166,12 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
     heading.current?.closest('.play-guide-flow')?.scrollTo?.(0, 0)
     track({ name: 'play_stem_step', props: { step: step + 1, island: unit.island } })
   }, [step, unit.island])
+  function listen(mode: DeskMode) {
+    deskAudio.listen(mode, reference?.audio ?? null, recorder.recording, prefs.speed)
+  }
   function revisit(number: StemPick | undefined) {
     if (busy || capturing) return
-    stop()
+    deskAudio.reset()
     setReview(typeof number === 'number' && book.pages[number - 1] ? number - 1 : 0)
   }
   function choices(shownPage?: number) {
@@ -151,7 +200,6 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
           <button type="button" key={sentence} aria-pressed={source?.page === index && source.sentence === sentence}
             onClick={() => {
               leaveReview()
-              setSoundFailed(false)
               setSource({ page: index, sentence })
             }}>
             <Pin aria-hidden size={22} /><span lang="en">{text}</span>
@@ -162,10 +210,10 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
     </section>
   }
   function leaveReview() { stop(); setReview(null) }
-  function close() { stop(); recorder.cancel(); onClose() }
+  function close() { deskAudio.reset(); recorder.cancel(); onClose() }
   async function finish() {
     if (busy || capturing) return
-    stop()
+    deskAudio.reset()
     setBusy(true)
     setFailed(false)
     try {
@@ -196,7 +244,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
       </div>
       <h2 ref={heading} tabIndex={-1}>{labels[step] ?? '책에서 찾은 단서'}</h2>
       {step >= 2 && step <= 4 && <div className="stem-revisit">
-        {step > 2 && <button type="button" disabled={busy || capturing} onClick={() => { stop(); setStep(step - 1) }}>
+        {step > 2 && <button type="button" disabled={busy || capturing} onClick={() => { deskAudio.reset(); setStep(step - 1) }}>
           <ArrowLeft aria-hidden /> 이전 선택
         </button>}
         <button type="button" disabled={busy || capturing} aria-haspopup="dialog" onClick={event => {
@@ -220,10 +268,12 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
         <p className="stem-prompt" lang="en">{unit.write}</p>
         <div className="stem-desk">
           <div><img src={picture.image} alt={picture.imageAlt} />
-            <button type="button" disabled={busy} onClick={() => { stop(); if (waiting) recorder.cancel(); else if (recording) recorder.stopRecording(); else void recorder.start() }}>
+            <button ref={mic} type="button" disabled={busy} onClick={() => { deskAudio.reset(); if (waiting) recorder.cancel(); else if (recording) recorder.stopRecording(); else void recorder.start() }}>
               {waiting ? <><X aria-hidden /> 녹음 취소</> : recording ? <><Square aria-hidden /> 녹음 끝내기</> : <><Mic aria-hidden /> 말해 보기</>}
             </button>
-            {recorder.recording && !capturing && <button type="button" disabled={busy} onClick={() => play(recorder.recording!)}><Play aria-hidden /> 내 목소리</button>}
+            {recorder.recording && !capturing && <button type="button" disabled={busy} aria-pressed={deskAudio.mode === 'mine'} onClick={() => listen('mine')}>
+              {deskAudio.mode === 'mine' ? <><Square aria-hidden /> 멈추기</> : <><Play aria-hidden /> 내 목소리</>}
+            </button>}
             {recorder.status === 'unavailable' && <p role="status">마이크를 쓸 수 없어. 소리 내어 말한 뒤 써 봐.</p>}
           </div>
           <div>
@@ -232,23 +282,28 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
               <blockquote lang="en">{reference.text}</blockquote>
               <div>
                 {reference.audio && <button type="button" disabled={busy || capturing}
-                  aria-pressed={playingAudio === reference.audio} onClick={() => {
-                    stop()
-                    setSoundFailed(false)
-                    if (reference.audio && playingAudio !== reference.audio) {
-                      play(reference.audio, { rate: prefs.speed, onEnd: ok => setSoundFailed(!ok) })
-                    }
-                  }}>
-                  {playingAudio === reference.audio ? <><Square aria-hidden /> 멈추기</> : <><Volume2 aria-hidden /> 책 소리</>}
+                  aria-pressed={deskAudio.mode === 'book'} onClick={() => listen('book')}>
+                  {deskAudio.mode === 'book' ? <><Square aria-hidden /> 멈추기</> : <><Volume2 aria-hidden /> 책 소리</>}
                 </button>}
                 <button type="button" disabled={busy || capturing} aria-label="참고 문장 빼기" onClick={() => {
-                  stop()
+                  deskAudio.reset()
                   setSource(null)
                   heading.current?.focus()
                 }}><X aria-hidden /></button>
               </div>
-              {soundFailed && <p role="status">책 소리를 다시 눌러 봐.</p>}
             </div>}
+            {recorder.recording && !capturing && <div className="stem-take-actions">
+              {reference?.audio && <button type="button" disabled={busy} aria-pressed={deskAudio.mode === 'compare'}
+                aria-label={deskAudio.mode === 'compare' ? '비교 멈추기' : '책 소리 다음에 내 목소리 듣기'} onClick={() => listen('compare')}>
+                {deskAudio.mode === 'compare' ? <><Square aria-hidden /> {deskAudio.message}</> : <><Volume2 aria-hidden /> 책 → 나</>}
+              </button>}
+              <button type="button" disabled={busy} aria-label="내 녹음 지우기" onClick={() => {
+                deskAudio.reset()
+                recorder.cancel()
+                mic.current?.focus()
+              }}><Trash2 aria-hidden /></button>
+            </div>}
+            <span role="status" className={deskAudio.mode ? 'kids-sr' : undefined}>{deskAudio.message}</span>
             {writing.map((line, i) => <label key={i}>문장 {i + 1}
               <span className="stem-writing" lang="en">
                 <span aria-hidden="true">{line} </span>

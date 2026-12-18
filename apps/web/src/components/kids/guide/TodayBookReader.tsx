@@ -16,7 +16,7 @@ import type { ShelfMode } from './reader-modes'
 export function todayReaderBook(book: RereadBook): GuideBook {
   const pages = book.pages.map(({ image, imageAlt, text, audio, voice }) => ({ image: flatArt(image), imageAlt, text, audio, voice }))
   return {
-    id: book.id, title: book.title, level: book.level, revision: book.revision ?? 1, pages,
+    id: book.id, title: book.title, cover: flatArt(book.cover), level: book.level, revision: book.revision ?? 1, pages,
     narrationMissing: pages.some(page => !page.audio && !page.voice?.length),
     twoVoice: pages.some(page => !!page.voice?.length),
     clearMissing: pages.some(page => page.voice?.some(s => !s.clear)),

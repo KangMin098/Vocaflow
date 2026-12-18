@@ -21,6 +21,7 @@ export interface GuideVoiceClip { url: string; sha256: string; seconds: number }
 export interface GuideVoiceSentence { text: string; story: GuideVoiceClip | null; clear: GuideVoiceClip | null }
 export interface GuideBookPage { image: string; imageAlt: string; text: string; audio: string | null; voice?: GuideVoiceSentence[] }
 export interface GuideBook {
+  cover?: string
   exploration?: import('@/lib/play-content/stem-view').StemView
   id: string
   title: string
@@ -67,7 +68,7 @@ export function guideReadable(row: { status: string; revision: number; elements:
 }
 
 interface BundleRow { book_id: string; status: string; revision: number; elements: { release?: unknown; level?: unknown; guide?: PlayGuidePack; narration?: { page: number; audio: string }[]; page_words?: { page: number; text: string }[] } }
-interface BookRow { id: string; title: string; illustrations: { url?: string; alt?: string; idx?: number }[] | null; stem?: unknown }
+interface BookRow { cover_image_url?: string | null; id: string; title: string; illustrations: { url?: string; alt?: string; idx?: number }[] | null; stem?: unknown }
 
 export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolean): GuideBook | null {
   const level = Number(row.elements.level)
@@ -96,7 +97,7 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
   const voiced = (page: GuideBookPage) => page.voice ? page.voice.every(s => s.story || s.clear) : !!page.audio
   const twoVoice = !!v2?.sentences.length
   const guide = row.elements.guide ? toGuideView(row.book_id, row.revision, row.elements.guide, pages.length) : null
-  return { id: row.book_id, title: book.title, revision: row.revision, level, pages, narrationMissing: !pages.every(voiced), ...(twoVoice ? { twoVoice, clearMissing: pages.some(page => !page.voice || page.voice.some(s => !s.clear)) } : {}), devOnly, guide, meet: premeetWords(row.elements, pages, guide?.island ?? 3), names: readPremeet(row.elements).names.slice(0, 6) }
+  return { id: row.book_id, title: book.title, ...(book.cover_image_url ? { cover: book.cover_image_url } : {}), revision: row.revision, level, pages, narrationMissing: !pages.every(voiced), ...(twoVoice ? { twoVoice, clearMissing: pages.some(page => !page.voice || page.voice.some(s => !s.clear)) } : {}), devOnly, guide, meet: premeetWords(row.elements, pages, guide?.island ?? 3), names: readPremeet(row.elements).names.slice(0, 6) }
 }
 
 /**
@@ -148,8 +149,8 @@ export async function readGuideRows(db: SupabaseClient, statuses: string[], fail
   const ids = [...latest.keys()]
   if (!ids.length) return { bundles: [], books: new Map() }
   const books = statuses.includes('draft')
-    ? await db.from('library_books').select('id,title,illustrations,stem:curation_metadata->play_stem_unit').in('id', ids)
-    : await db.from('library_books').select('id,title,illustrations').in('id', ids)
+    ? await db.from('library_books').select('id,title,cover_image_url,illustrations,stem:curation_metadata->play_stem_unit').in('id', ids)
+    : await db.from('library_books').select('id,title,cover_image_url,illustrations').in('id', ids)
   if (books.error || !Array.isArray(books.data)) return unavailable()
   return { bundles: [...latest.values()], books: new Map((books.data as BookRow[]).map(book => [book.id, book])) }
 }
