@@ -3,10 +3,11 @@
 // 홈: 이끎이 붙은 오늘의 책 입구 + 내 책장(읽은 책 표지) + 우편 자리의 잇기 카드(「해 봤어요」). 이끎 책이 없으면 아무것도 그리지 않는다.
 // 읽은 책 판정은 우편이 아니라 책 읽기 기록(readBooks — 끝까지 읽은 읽기)에서 한다(N2). 책장에서 다시 열면 열기·짚기 없이 읽기와 받아쓰기만.
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { BookOpen, Compass, Ear, FileText, Library, Mic, Play, Text, X } from 'lucide-react'
+import { BookOpen, Compass, Ear, FileText, Highlighter, Library, Mic, Play, Text, X } from 'lucide-react'
 import type { RereadBook } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
 import { shelfListeningPlace } from './useListeningPlace'
+import { firstMarkedPage } from './ReaderHighlights'
 import { readerModes, type ShelfMode } from './reader-modes'
 import { TodayBookReader, todayReaderBook } from './TodayBookReader'
 import { GuideBookFlow, type GuideFlowActions } from './GuideBookFlow'
@@ -85,7 +86,8 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
   useLayoutEffect(() => {
     if (reading || open || !opener.current) return
     // The native dialog has released focus, and the shortcut may have disappeared.
-    opener.current.focus({ preventScroll: true })
+    if (opener.current.isConnected) opener.current.focus({ preventScroll: true })
+    else list.current?.closest('.play-guide-shelf')?.querySelector<HTMLButtonElement>('button[aria-pressed=true]')?.focus()
     opener.current = null
   }, [reading, open])
   const [trials, setTrials] = useState<GuideBook[]>([])
@@ -140,6 +142,7 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
     { mode: undefined, label: '책장 전체', Icon: Library, items: covers },
     { mode: 'listen', label: '듣기 가능한 책', Icon: Ear, items: covers.filter(c => c.allows('listen')) },
     { mode: 'echo', label: '따라 읽기 가능한 책', Icon: Mic, items: covers.filter(c => c.allows('echo')) },
+    { mode: 'marked', label: '표시한 문장이 있는 책', Icon: Highlighter, items: covers.filter(c => firstMarkedPage(c.reader, childId) >= 0) },
   ] as const
   const active = filters.find(f => f.mode === filter && f.items.length) ?? filters[0]
   if (!open && !reading && !next && !mail.length && !covers.length && !(actions.explore && trials.length)) return null
@@ -164,11 +167,11 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
       </div>
       <ul ref={list} aria-label={active.label}>{active.items.map((cover, index) => {
         const listen = cover.allows('listen'), echo = cover.allows('echo')
-        const place = active.mode === 'echo' ? null : shelfListeningPlace(cover.reader, childId)
+        const place = active.mode === 'echo' || active.mode === 'marked' ? null : shelfListeningPlace(cover.reader, childId)
         const description = shelfId + '-' + index
         return <li key={cover.id}><button type="button" className="play-guide-shelf-book"
           onClick={event => { opener.current = event.currentTarget; setLaunchMode(active.mode); cover.launch() }}
-          aria-label={`${cover.title} 다시 읽기`} aria-describedby={description}>
+          aria-label={`${cover.title} ${active.mode === 'marked' ? '표시한 문장 열기' : '다시 읽기'}`} aria-describedby={description}>
           {cover.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={cover.image} alt="" />}
           <b lang="en">{cover.title}</b>
           <span aria-hidden><BookOpen size={20} />{listen && <Ear size={20} />}{echo && <Mic size={20} />}</span>

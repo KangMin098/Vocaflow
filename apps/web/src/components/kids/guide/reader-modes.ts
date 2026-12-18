@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/reader-modes.ts
 import type { BookReadMode, GuideBook } from './guide-types'
 
-export type ShelfMode = 'listen' | 'echo' | 'resume'
+export type ShelfMode = 'listen' | 'echo' | 'resume' | 'marked'
 
 export function lastIncompletePage(pages: GuideBook['pages']) {
   return pages.reduce((last, p, index) =>

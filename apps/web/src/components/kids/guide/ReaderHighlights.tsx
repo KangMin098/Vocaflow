@@ -17,8 +17,18 @@ function readIds(key: string | null): Set<string> {
   return new Set()
 }
 
+function markKey(book: GuideBook, childId?: string) {
+  return childId ? JSON.stringify(['everyen-play-lines:v1', childId, book.id, book.revision]) : null
+}
+
+export function firstMarkedPage(book: GuideBook, childId?: string) {
+  const ids = readIds(markKey(book, childId))
+  if (!ids.size) return -1
+  return book.pages.findIndex((p, n) => splitSentences(p.text).some((_, i) => ids.has(n + '-' + i)))
+}
+
 export function useSentenceMarks(book: GuideBook, childId?: string) {
-  const key = childId ? JSON.stringify(['everyen-play-lines:v1', childId, book.id, book.revision]) : null
+  const key = markKey(book, childId)
   const [stored, setStored] = useState(() => ({ key, ids: readIds(key) }))
   const ids = stored.key === key ? stored.ids : readIds(key)
   function toggle(id: string) {
@@ -42,14 +52,16 @@ interface Props {
   onHelp?: (page: number, word: string) => void
   locate?: (page: number, sentence: number) => void
   practice?: (page: number, sentence: number) => void
+  initialSaved?: boolean
   disabled: boolean
 }
 
-export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, locate, practice, disabled }: Props) {
-  const [view, setView] = useState<'page' | 'saved' | null>(null)
+export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, locate, practice, disabled, initialSaved }: Props) {
+  const [view, setView] = useState<'page' | 'saved' | null>(initialSaved ? 'saved' : null)
   const [query, setQuery] = useState('')
   const [choosing, setChoosing] = useState(false)
   const [exact, setExact] = useState(false)
+  const opener = useRef<HTMLButtonElement>(null)
   const picker = useRef<HTMLButtonElement>(null)
   function search(value: string, fromPicture = false) {
     cancel()
@@ -89,6 +101,10 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
   useEffect(() => {
     if (!view) return
     const session = ticket
+    if (!dialog.current?.open) {
+      opener.current?.focus()
+      dialog.current?.showModal()
+    }
     dialog.current?.querySelector<HTMLButtonElement>('header [aria-pressed=true]')?.focus()
     const hide = () => { if (document.visibilityState === 'hidden') cancel() }
     document.addEventListener('visibilitychange', hide)
@@ -117,7 +133,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
     if (active) dialog.current?.querySelector('[data-speaking]')?.scrollIntoView?.({ block: 'nearest' })
   }, [active])
   return <div className="reader-highlights">
-    <button type="button" aria-label="문장 표시와 모아 듣기, 문장 찾기" aria-haspopup="dialog" disabled={disabled}
+    <button ref={opener} type="button" aria-label="문장 표시와 모아 듣기, 문장 찾기" aria-haspopup="dialog" disabled={disabled}
       onClick={() => { search(''); setView('page'); dialog.current?.showModal() }}>
       <Highlighter aria-hidden />{saved.length > 0 && saved.length}<Search aria-hidden size={20} />
     </button>
@@ -147,7 +163,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
             onClick={() => search(word, true)}>{word}</button>)}</div>
         </div> : <>
         {term && !visible.length && <p lang="en">No matches</p>}
-        <ol key={term} data-results={!!term || undefined}>{visible.map(line => {
+        <ol key={term} data-results={!!term || view === 'saved' || undefined}>{visible.map(line => {
           const start = term ? normalize(line.text).indexOf(term) : -1
           let cursor = 0
           const pieces = exact ? matches(line.text).map(m => {
@@ -171,7 +187,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
                 {line.text.slice(0, start)}<mark>{line.text.slice(start, start + term.length)}</mark>{line.text.slice(start + term.length)}
               </>}</span>
             </button>
-            {term && locate && <button type="button" className="reader-found-page" aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 펼치기`}
+            {(term || view === 'saved') && locate && <button type="button" className="reader-found-page" aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 펼치기`}
               onClick={() => { close(); locate(line.page, line.index) }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img loading="lazy" alt="" src={book.pages[line.page].image} />

@@ -77,6 +77,28 @@ describe('두 벌 낭독', () => {
     expect(host.querySelector('.reader-prose')).toBeTruthy()
     expect(host.querySelector('.reader-quick-echo')).toBeNull()
   })
+  it('opens only valid marks belonging to this child and edition without autoplay', async () => {
+    const b = book(), play = vi.fn()
+    b.pages.push({ ...b.pages[0], image: '/marked.jpg' })
+    const key = JSON.stringify(['everyen-play-lines:v1', 'shelf-marks', b.id, b.revision])
+    const { firstMarkedPage } = await import('../ReaderHighlights')
+    try {
+      localStorage.setItem(key, JSON.stringify(['0-100', '8-0', 'x']))
+      expect(firstMarkedPage(b, 'shelf-marks')).toBe(-1)
+      localStorage.setItem(key, JSON.stringify(['0-100', '1-1']))
+      expect(firstMarkedPage(b, 'other')).toBe(-1)
+      expect(firstMarkedPage({ ...b, revision: b.revision + 1 }, 'shelf-marks')).toBe(-1)
+      expect(firstMarkedPage(b, 'shelf-marks')).toBe(1)
+      await act(async () => root.render(<GuideBookReader reread shelfMode="marked" book={b} island={1}
+        controls={{ childId: 'shelf-marks', paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }}
+        play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+      expect(play).not.toHaveBeenCalled()
+      expect(host.querySelector('.reader-highlights dialog[open] .reader-mark')?.getAttribute('aria-label')).toMatch(/^2쪽 2번째/)
+      await act(async () => btn('2쪽 2번째 문장 듣기').click())
+      expect(play).toHaveBeenCalledTimes(1)
+      expect(play.mock.calls[0][0]).toBe(b.pages[1].voice![1].clear!.url)
+    } finally { localStorage.removeItem(key) }
+  })
   it('starts a shelf shortcut at the saved page and sentence only for the same child and edition', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages.push({ ...b.pages[0], image: '/second.jpg' })
