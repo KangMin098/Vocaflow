@@ -296,6 +296,18 @@ test('STEM 그림 비교와 확대에서 선택과 초점을 유지한다', asyn
   await toggle.click()
   await expect(choices.last()).toHaveAttribute('aria-pressed', 'true')
   await expect(next).toBeEnabled()
+  await next.click()
+  const story = page.locator('.stem-story')
+  await expect(story.getByRole('heading')).toBeFocused()
+  await expect(story.getByRole('heading')).toContainText('2 / 5')
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: width === 320 ? 640 : 844 })
+    await expect(story.locator('.guide-reader-picture')).toBeInViewport({ ratio: 1 })
+    await expect(story.locator('.guide-reader-next')).toBeInViewport({ ratio: 1 })
+    await expect(story.locator('.reader-settings>button')).toBeInViewport({ ratio: 1 })
+    expect(await story.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    await story.locator('.guide-reader-next').click()
+  }
   expect(errors).toEqual([])
 })
 

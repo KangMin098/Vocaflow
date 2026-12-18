@@ -467,8 +467,12 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       const top = art.getBoundingClientRect().top - flow.getBoundingClientRect().top + flow.scrollTop
       const below = primary.getBoundingClientRect().bottom - art.getBoundingClientRect().bottom
       const available = Math.floor(flow.clientHeight - top - below - 8)
-      // 긴 글은 스크롤해 읽고 그림과 확대 버튼은 알아볼 수 있게 유지한다.
-      art.style.setProperty('--reader-art-space', Math.max(108, available) + 'px')
+      // 탐험의 다음 쪽부터는 안내와 메뉴가 위로 넘어가면 그 자리도 삽화에 쓴다.
+      const fromPicture = Math.floor(flow.clientHeight - 84 - below - 2)
+      const story = page > 0 && flow.classList.contains('stem-story') && available < 108
+      // 한 화면에 들어가지 않는 긴 글은 그림을 더 줄이지 않고 스크롤한다.
+      const height = story && fromPicture >= 76 ? fromPicture : Math.max(108, available)
+      art.style.setProperty('--reader-art-space', height + 'px')
     }
     fit()
     const observer = new ResizeObserver(fit)
@@ -495,8 +499,11 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       const top = bounds.top + 84, bottom = bounds.bottom - 12
       if (bottom <= top) return
       // 아래 도구를 누르며 가려진 읽기 방식도 현재 문장과 함께 들어갈 때 복원한다.
-      const modes = text.closest('.guide-reader')?.querySelector('.guide-reader-mode')?.getBoundingClientRect()
-      if (modes?.height && modes.top < top && last.bottom - modes.top <= bottom - top) {
+      const reader = text.closest('.guide-reader')
+      const modes = reader?.querySelector('.guide-reader-mode')?.getBoundingClientRect()
+      // 탐험에서 긴 쪽을 펼쳤다면 읽기 방식 메뉴 때문에 본문과 쪽 넘기기가 밀리지 않게 한다.
+      const end = flow.classList.contains('stem-story') ? reader?.querySelector('.reader-primary')?.getBoundingClientRect().bottom : undefined
+      if (modes?.height && modes.top < top && Math.max(last.bottom, end ?? 0) - modes.top <= bottom - top) {
         flow.scrollTop += modes.top - top
         return
       }

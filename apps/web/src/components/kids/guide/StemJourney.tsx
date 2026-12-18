@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/guide/StemJourney.tsx
 'use client'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, Images, ZoomIn, Mic, Play, Square, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import type { StemPick, StemResult, StemSubmit, StemView } from '@/lib/play-content/stem-view'
@@ -47,6 +47,16 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
   const [clue, setClue] = useState<'find' | 'really'>('find')
   const [result, setResult] = useState<StemResult | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
+  // 긴 쪽은 그림에서 읽기를 시작하고, 들어가는 쪽에서는 안내와 조작을 함께 보여 준다.
+  const showStoryPage = useCallback(() => {
+    const flow = heading.current?.closest<HTMLElement>('.stem-story')
+    const picture = flow?.querySelector('.guide-reader-page')
+    const primary = flow?.querySelector('.reader-primary')
+    if (!flow || !picture || !primary) return
+    const origin = flow.getBoundingClientRect().top - flow.scrollTop
+    const fits = primary.getBoundingClientRect().bottom - origin <= flow.clientHeight - 4
+    flow.scrollTop = fits ? 0 : Math.max(0, picture.getBoundingClientRect().top - origin - 84)
+  }, [])
   const recorder = useVoiceRecorder()
   const recording = recorder.status === 'recording'
   const waiting = recorder.status === 'requesting' || recorder.status === 'finalizing'
@@ -121,6 +131,14 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
   const correct = clue === 'find' ? result?.findCorrect : result?.reallyCorrect
   const lastPicture = answers[3][0]
   const picture = typeof lastPicture === 'number' ? book.pages[lastPicture - 1] : book.pages[0]
+  if (step === 1) return <div className="play-guide-flow stem-story" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step}>
+    <button type="button" className="play-guide-close" aria-label="닫기" onClick={close}><X size={32} aria-hidden /></button>
+    <h2 ref={heading} tabIndex={-1} className="stem-story-title">
+      <span aria-current="step"><span className="kids-sr">{labels[step]} </span>{step + 1} / {labels.length}</span>
+      <span lang="en">{unit.story}</span>
+    </h2>
+    <GuideBookReader key={controls.childId} controls={controls} book={book} island={unit.island} play={play} stop={stop} playingAudio={playingAudio} onPage={showStoryPage} onFinish={() => setStep(2)} />
+  </div>
   return <div className="play-guide-flow stem-flow" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step}>
     <button type="button" className="play-guide-close" aria-label="닫기" onClick={close}><X size={32} aria-hidden /></button>
     <div className="stem-board break-keep" data-pictures={pictureGroup || undefined} data-large-scenes={largeScenes || undefined}>
@@ -145,10 +163,6 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
           {largeScenes ? <Images aria-hidden /> : <ZoomIn aria-hidden />}
         </button>}
         <button type="button" className="stem-next" disabled={selected.length !== question.count} onClick={() => setStep(step + 1)}>{labels[step + 1]} <ArrowRight aria-hidden /></button>
-      </>}
-      {step === 1 && <>
-        <p className="stem-prompt" lang="en">{unit.story}</p>
-        <GuideBookReader key={controls.childId} controls={controls} book={book} island={unit.island} play={play} stop={stop} playingAudio={playingAudio} onFinish={() => setStep(2)} />
       </>}
       {step === 4 && <>
         <p className="stem-prompt" lang="en">{unit.write}</p>

@@ -123,3 +123,13 @@
   .stem-board[data-pictures] .stem-scene-size{display:inline-grid;place-items:center;vertical-align:middle;border:none;border-radius:18px;background:#e5e2f6;color:#302d52}
   .stem-board[data-pictures]>.stem-next{display:inline-flex;vertical-align:middle;margin:0 0 0 10px}
 }
+
+.stem-story-title{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 14px 4px;text-wrap:balance;overflow-wrap:anywhere;color:#fffae6;font:700 clamp(17px,2.5vw,24px)/1.25 Lora,Georgia,serif}
+.stem-story-title [aria-current]{flex:none;padding:5px 10px;border-radius:16px;color:#302c52;background:#ffce43;font:800 15px/1.2 system-ui}
+.play-guide-flow.stem-story{background:#302d52}
+.play-guide-flow.stem-story:not(:has(.reader-transport))::after{content:"";position:fixed;inset:0 0 auto;height:80px;background:inherit;z-index:55}
+.play-guide-flow.stem-story[data-dev-only]::before{z-index:58}
+@media(max-width:600px){
+  .play-guide-flow.stem-story>.guide-reader:not(:has(.reader-transport)) .reader-settings>button{position:fixed;top:7px;left:auto;right:88px;transform:none;z-index:60}
+}
+.stem-story .guide-reader:not([data-expanded]) .guide-reader-page:has(.guide-reader-text) .reader-art .guide-reader-picture{min-height:min(108px,var(--reader-art-space,108px))}
