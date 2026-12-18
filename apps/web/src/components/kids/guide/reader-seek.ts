@@ -19,7 +19,8 @@ export function pageSegments(page: Page | undefined, cuts: number[] = []) {
       start += block.length
       return { from, to: start }
     }) : []
-  const editable = aligned && !paragraphs.length && sentences.length > 1 && !!page?.voice?.every(v => v.clear)
+  // 글을 나누는 데는 소리가 필요 없다. 재생은 원문과 맞는 음성이 있을 때만 허용한다.
+  const editable = !paragraphs.length && sentences.length > 1
   const boundaries = editable ? Array.from(new Set(cuts.filter(n => Number.isInteger(n) && n > 0 && n < sentences.length))).sort((a, b) => a - b) : []
   if (boundaries.length) {
     const ends = [...boundaries, sentences.length]

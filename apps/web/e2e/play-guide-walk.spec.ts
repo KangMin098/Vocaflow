@@ -211,6 +211,40 @@ for (const scenario of ['today', 'today-alone', 'today-help'] as const) {
   })
 }
 
+test('소리 없는 책에서 내 구간으로 나눠 읽고 다시 합친다', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 320, height: 640 })
+  await open(page, errors, 'focus')
+  const flow = page.locator('.play-guide-flow')
+  const button = (name: string) => flow.getByRole('button', { name, exact: true })
+  await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click()
+  await flow.getByRole('radio', { name: '혼자 읽기' }).click()
+  await button('읽을 구간 편집').click()
+  await expect(button('2번째 문장 앞에서 구간 나누기')).toBeFocused()
+  await button('3번째 문장 앞에서 구간 나누기').click()
+  await expect(flow.locator('.reader-repeat')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(button('읽을 구간 편집')).toBeFocused()
+  await button('읽기 설정').click()
+  await button('내 구간에 집중').click()
+  await button('설정 닫기').click()
+  const lines = flow.locator('.guide-reader-sentence')
+  await expect(lines).toHaveCount(2)
+  await expect(flow.locator('.reader-group-listen,.reader-quick-echo')).toHaveCount(0)
+  await button('다음 내 구간').click()
+  await expect(lines).toHaveCount(1)
+  await expect(lines).toContainText('bridge')
+  await expect(flow.locator('.reader-group-nav output')).toHaveText('2 / 2')
+  await expect(flow.locator('.reader-transport')).toHaveCount(0)
+  await page.screenshot({ path: path.join(shotDir, 'silent-groups-320.png') })
+  await button('읽을 구간 편집').click()
+  await button('3번째 문장 앞에서 구간 합치기').click()
+  await button('읽을 구간 편집').click()
+  await expect(lines).toHaveCount(3)
+  await expect(flow.locator('.reader-group-nav')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
 test('집중 읽기 · 큰 글자와 밤 테마 · 소리 없는 책', async ({ page }) => {
   const errors: string[] = []
   await page.setViewportSize({ width: 1180, height: 820 })

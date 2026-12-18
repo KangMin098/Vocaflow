@@ -137,6 +137,27 @@ describe('두 벌 낭독', () => {
     expect(onHelp).toHaveBeenCalledWith(0, 'How')
     expect(finish).not.toHaveBeenCalled()
   })
+  it('focuses printed paragraphs without clips and shows the whole text for untimed page playback', async () => {
+    const play = vi.fn()
+    const b = book({ twoVoice: false })
+    b.pages[0] = { ...b.pages[0], text: 'A bird flies.\n\nIt lands.', voice: undefined, audio: '/page.wav' }
+    const click = (label: string) => act(async () => btn(label).click())
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    await click('읽기 설정')
+    await click('한 문단에 집중')
+    expect(btn('읽을 구간 편집')).toBeNull()
+    expect(btn('1번째 문단 듣기')).toBeNull()
+    expect(host.querySelector('.guide-reader-text')?.textContent).toContain('lands')
+    await act(async () => play.mock.calls.at(-1)![1].onEnd(true))
+    expect(host.querySelector('.guide-reader-text')?.textContent).not.toContain('lands')
+    await click('다음 문단')
+    await click('이 쪽 다시 듣기')
+    expect(host.querySelector('.guide-reader-text')?.textContent).toContain('flies')
+    await act(async () => play.mock.calls.at(-1)![1].onEnd(true))
+    expect(host.querySelector('.guide-reader-text')?.textContent).not.toContain('flies')
+    expect(host.querySelector('.guide-reader-text')?.textContent).toContain('lands')
+  })
+
   it('keeps learner groups per child and revision, plays just the group and joins it back', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages[0].text += ' Good night.'

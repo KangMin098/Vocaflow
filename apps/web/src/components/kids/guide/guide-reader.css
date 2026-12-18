@@ -462,3 +462,5 @@
 .guide-reader .reader-group-nav button{box-shadow:none}
 .reader-group-nav button[aria-disabled=true]{opacity:.55;cursor:default}
 .reader-group-nav button:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+
+.reader-split-text{flex:1;min-width:0;overflow-wrap:anywhere;text-align:start;padding:8px;line-height:calc(1.5em + var(--reader-line-gap));letter-spacing:var(--reader-letter-gap);word-spacing:var(--reader-word-gap)}

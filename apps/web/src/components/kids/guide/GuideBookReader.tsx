@@ -185,10 +185,11 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const [range, setRange] = useState<{ from: number; to: number; pending: boolean } | null>(null)
   const rangeToggle = useRef<HTMLButtonElement>(null)
   const rangeText = useRef<HTMLElement>(null)
+  const canRepeat = aligned && !!voice?.some(v => v.clear?.url)
   const picking = !!range
   useEffect(() => {
-    if (picking) rangeText.current?.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus()
-  }, [picking])
+    if (picking) rangeText.current?.querySelector<HTMLButtonElement>(canRepeat ? '[aria-pressed=true]' : '.reader-split')?.focus()
+  }, [picking, canRepeat])
   const pageWords = useMemo(() => sentences.flatMap(sentence => sentenceWords(sentence)), [sentences])
   const wordClips = useMemo(() => pageWords.map(word => wordClipSrc(`word/${word.toLowerCase().replace(/[^a-z']/g, '')}`)), [pageWords])
   const canWalkWords = wordClips.some(Boolean)
@@ -299,6 +300,10 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       rangeToggle.current?.focus()
       return
     }
+    if (!canRepeat && segments.editable) {
+      setRange({ from: 0, to: 0, pending: false })
+      return
+    }
     if (!voice) return
     const first = voice[selected]?.clear ? selected : voice.findIndex(v => v.clear)
     if (first < 0) return
@@ -309,7 +314,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     if (!range?.pending) setRange({ from: i, to: i, pending: true })
     else setRange({ from: Math.min(range.from, i), to: Math.max(range.from, i), pending: false })
   }
-  const passage = range ? clips(true, range.from, range.to + 1) : []
+  const passage = range && canRepeat ? clips(true, range.from, range.to + 1) : []
   function repeatPassage(times: number) {
     if (!range || !passage.length) return
     if (mode === 'alone') onHelp?.(page, sentenceWords(sentences[range.from])[0])
@@ -446,8 +451,8 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const active = wordSentence >= 0 ? wordSentence : lit !== null && lit >= 0 ? lit : selected
   const focusAt = Math.min(active, sentences.length - 1)
   useEffect(() => {
-    if (mode !== 'echo' && focused && focusAt >= 0 && (wordSentence >= 0 || (lit !== null && lit >= 0))) select(focusAt)
-  }, [mode, focused, focusAt, wordSentence, lit])
+    if (mode !== 'echo' && (focused || prefs.groupFocus) && focusAt >= 0 && (wordSentence >= 0 || (lit !== null && lit >= 0))) select(focusAt)
+  }, [mode, focused, prefs.groupFocus, focusAt, wordSentence, lit])
   useEffect(() => {
     if (!found || found.page !== page || resting !== null) return
     select(found.sentence)
@@ -524,9 +529,10 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   }, [page, lit, queue, wordAt, picking, visibleText, textOnly, prefs.size, prefs.letters, prefs.words, prefs.lines, prefs.font, expanded])
   if (!current) return null
   // 쪽 단위 음성에는 문장 경계가 없다. 전체 글을 보여 주고, 정지 후 문장 탐색을 다시 연다.
-  const single = focused && !(queue !== null && !aligned && !sentenceTimings?.[page]?.length)
+  const wholePagePlaying = queue !== null && !aligned && (!!voice || !audio || !sentenceTimings?.[page]?.length || !position)
+  const single = focused && !wholePagePlaying
   // 읽는 중인 문장을 기준으로 원문 문단 또는 직접 정한 구간 하나만 표시한다.
-  const groupIndex = prefs.groupFocus && !picking && visibleText && aligned
+  const groupIndex = prefs.groupFocus && !picking && visibleText && !wholePagePlaying
     ? paragraphs.findIndex(({ from, to }) => from <= focusAt && focusAt < to) : -1
   const group = paragraphs[groupIndex]
   // 한 문장만 크게 읽을 때도 사용자가 고른 글자 배율을 유지한다.
@@ -683,7 +689,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     </div>
     <ReaderSettings expanded={expanded} expand={expanded || (!picking && visibleText && mode !== 'echo') ? expandReader : undefined}
       pausedClip={playingAudio && (queue !== null || tapped !== null) && mode !== 'echo' ? controls?.pausedClip : undefined}
-      groupUnit={aligned && paragraphs.length ? segments.unit : undefined} prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} echo={audioMode('echo')} />
+      groupUnit={paragraphs.length ? segments.unit : undefined} prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} echo={audioMode('echo')} />
     </div>
     <figure className="guide-reader-page" data-text-only={textOnly || undefined}>
       {!textOnly && (pageArt?.(page) ?? <ReaderArt key={page} src={current.image} alt={current.imageAlt} className="guide-reader-picture"
@@ -695,15 +701,16 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       {mode === 'walk' && (koreanChildText(island) ? <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>
         : <p className="guide-reader-walk" role="note" aria-label="그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐."><Pointer size={40} aria-hidden /></p>)}
       {visibleText && <figcaption ref={rangeText} className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined} style={{ fontSize: `calc(clamp(${minFont}px, 3vw, 34px) * ${prefs.size})` }}>
-        {range ? <div className="reader-range" role="group" aria-label="되풀이할 문장 고르기">
+        {range ? <div className="reader-range" role="group" aria-label={canRepeat ? '되풀이할 문장 고르기' : '읽을 구간 나누기'}>
           {sentences.map((sentence, i) => {
             const split = segments.boundaries.includes(i)
             return <div key={i} className="reader-range-line" data-break={split || undefined}>
+              {!canRepeat ? <span className="reader-split-text">{sentence}</span> :
               <button type="button" disabled={!voice?.[i].clear}
                 aria-pressed={i >= range.from && i <= range.to} data-lit={queue === i || undefined}
                 onClick={() => pickBoundary(i)}>
                 <span>{i + 1}</span>{sentence}
-              </button>
+              </button>}
               {segments.editable && i > 0 && <button type="button" className="reader-split"
                 aria-label={`${i + 1}번째 문장 앞에서 ${split ? '구간 합치기' : '구간 나누기'}`}
                 onClick={() => {
@@ -751,11 +758,11 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       }}>
       <button type="button" aria-disabled={groupIndex === 0 || capturing || !!take} aria-label={`이전 ${segments.unit}`}
         onClick={() => moveGroup(-1)}><SkipBack aria-hidden /></button>
-      <button type="button" className="reader-group-listen" aria-label={`${groupIndex + 1}번째 ${segments.unit} 듣기`}
+      {aligned && hasSound ? <button type="button" className="reader-group-listen" aria-label={`${groupIndex + 1}번째 ${segments.unit} 듣기`}
         disabled={capturing || !!take || !clips(mode === 'alone' || mode === 'echo', group.from, group.to).length}
         onClick={() => playParagraph(group.from, group.to)}>
         <Play size={20} fill="currentColor" aria-hidden />{groupIndex + 1} / {paragraphs.length}
-      </button>
+      </button> : <output aria-live="polite" aria-label={`현재 ${segments.unit}`}>{groupIndex + 1} / {paragraphs.length}</output>}
       {canEcho && mode !== 'alone' && <button type="button" aria-label={`${groupIndex + 1}번째 ${segments.unit} 듣고 따라 말하기`}
         disabled={capturing || !!take || !clips(true, group.from, group.to).length}
         onClick={() => expanded ? startEcho(group.from, group.to) : practicePassage(group.from, group.to)}>
@@ -808,11 +815,11 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         <button type="button" className="guide-reader-tool guide-reader-next reader-turn" onClick={() => go(page + 1)} aria-label={page === book.pages.length - 1 ? (todayMode ? '질문으로' : '다 읽었어요') : '다음 쪽'}><ChevronRight size={40} aria-hidden /></button>
       </div>
       <div className="reader-secondary" role="group" aria-label="읽기 연습 도구">
-        {visibleText && aligned && voice?.some(v => v.clear) && mode !== 'echo' &&
-          <button type="button" ref={rangeToggle} className="guide-reader-tool" aria-label="구간 되풀이" aria-pressed={picking} onClick={toggleRange}>
-            {picking ? <X size={32} aria-hidden /> : <Repeat size={32} aria-hidden />}
+        {visibleText && (canRepeat || segments.editable) && mode !== 'echo' &&
+          <button type="button" ref={rangeToggle} className="guide-reader-tool" aria-label={canRepeat ? '구간 되풀이' : '읽을 구간 편집'} aria-pressed={picking} onClick={toggleRange}>
+            {picking ? <Check size={32} aria-hidden /> : canRepeat ? <Repeat size={32} aria-hidden /> : <Scissors size={32} aria-hidden />}
           </button>}
-        {range && <div className="reader-repeat" role="group" aria-label="선택 구간 재생">
+        {range && canRepeat && <div className="reader-repeat" role="group" aria-label="선택 구간 재생">
           <output aria-live="polite">{range.from + 1}{range.pending ? ' – …' : range.from !== range.to ? ` – ${range.to + 1}` : ''}</output>
           {[1, 2, 3].map(times => <button type="button" key={times} className="guide-reader-tool"
             disabled={!passage.length} aria-label={`선택 구간 ${times}회 듣기`} onClick={() => repeatPassage(times)}>
