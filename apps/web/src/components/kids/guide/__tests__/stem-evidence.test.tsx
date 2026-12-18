@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/guide/__tests__/stem-evidence.test.tsx
 // @vitest-environment happy-dom
+import { writingSource } from '../StemJourney'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -248,4 +249,13 @@ it('pairs only comparable predictions, opens the chosen pages and never grades a
   expect(host.querySelectorAll('.stem-picks button')).toHaveLength(3)
   await show([1, 2, 3], [2])
   expect(scenes()).toHaveLength(0)
+})
+
+it('uses only a matching clear line or an undivided single-sentence recording for writing', () => {
+  expect(writingSource(book, { page: 0, sentence: 0 })).toMatchObject({ text: 'One.', audio: '/one' })
+  expect(writingSource(book, { page: 0, sentence: 1 })?.audio).toBeFalsy()
+  expect(writingSource(book, { page: 1, sentence: 0 })?.audio).toBe('/b.wav')
+  expect(writingSource(book, { page: 2, sentence: 0 })?.audio).toBeNull()
+  expect(writingSource({ ...book, pages: [{ ...first, voice: undefined }] }, { page: 0, sentence: 1 })?.audio).toBeNull()
+  expect(writingSource(book, { page: 0, sentence: 2 })).toBeNull()
 })

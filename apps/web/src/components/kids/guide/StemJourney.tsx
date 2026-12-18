@@ -1,12 +1,14 @@
 // apps/web/src/components/kids/guide/StemJourney.tsx
 'use client'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, Images, ZoomIn, Mic, Play, Square, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, Images, ZoomIn, Mic, Pin, Play, Square, Volume2, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import type { StemPick, StemResult, StemSubmit, StemView } from '@/lib/play-content/stem-view'
 import type { GuideBook, PlayClip } from './guide-types'
 import { GuideBookReader, type ReaderControls } from './GuideBookReader'
 import { useVoiceRecorder } from '../useVoiceRecorder'
+import { pageSegments } from './reader-seek'
+import { useReaderSettings } from './ReaderSettings'
 import { useSentenceMarks } from './ReaderHighlights'
 import { StemEvidence, StemPicks } from './StemEvidence'
 import './stem-journey.css'
@@ -38,13 +40,45 @@ function StoryReview({ book, unit, play, stop, controls, playingAudio, page, onC
   </dialog>
 }
 
+type Source = { page: number; sentence: number }
+
+// 쓰기에 참고할 원문은 아이가 펼친 쪽에서 직접 고른다. 제출 답안과 별도로 둔다.
+export function writingSource(book: GuideBook, source: Source) {
+  const page = book.pages[source.page]
+  const { sentences, aligned } = pageSegments(page)
+  const text = sentences[source.sentence]
+  if (!text) return null
+  const audio = aligned ? page.voice?.[source.sentence].clear?.url
+    : !page.voice?.length && sentences.length === 1 ? page.audio : null
+  return { ...source, text, audio }
+}
+
 export function StemJourney({ book, unit, submit, play, stop, playingAudio, onClose, controls: audioControls }: Props) {
   const marks = useSentenceMarks(book, audioControls.childId)
   const controls = { ...audioControls, marks }
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<StemPick[][]>([[], [], [], []])
   const [writing, setWriting] = useState<string[]>(() => Array(unit.lines).fill(''))
+  const [source, setSource] = useState<Source | null>(null)
+  const [soundFailed, setSoundFailed] = useState(false)
+  const reference = source ? writingSource(book, source) : null
   const [review, setReview] = useState<number | null>(null)
+  const { prefs } = useReaderSettings(controls.childId, review !== null)
+  const note = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const panel = note.current
+    if (!source || !panel) return
+    panel.focus({ preventScroll: true })
+    const flow = panel.closest<HTMLElement>('.stem-flow')
+    const desk = panel.closest('.stem-desk')
+    const input = desk?.querySelector('input')
+    if (!flow || !desk || !input) return
+    const bottom = input.getBoundingClientRect().bottom - flow.getBoundingClientRect().bottom + 16
+    if (bottom > 0) {
+      const top = desk.getBoundingClientRect().top - flow.getBoundingClientRect().top - 84
+      flow.scrollTop += Math.max(0, Math.min(top, bottom))
+    }
+  }, [source])
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   const [clue, setClue] = useState<'find' | 'really'>('find')
@@ -111,6 +145,18 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
     return <section className="stem-review-task break-keep" aria-label="탐험 질문">
       <p lang="en">{question?.en ?? unit.write}</p>
       {choices(index + 1)}
+      {step === 4 && book.pages[index]?.text.trim() && <div className="stem-source-list" role="group" aria-label="쓰기에 참고할 문장">
+        <span>그림과 함께 가져갈 문장을 골라 봐.</span>
+        {pageSegments(book.pages[index]).sentences.map((text, sentence) =>
+          <button type="button" key={sentence} aria-pressed={source?.page === index && source.sentence === sentence}
+            onClick={() => {
+              leaveReview()
+              setSoundFailed(false)
+              setSource({ page: index, sentence })
+            }}>
+            <Pin aria-hidden size={22} /><span lang="en">{text}</span>
+          </button>)}
+      </div>}
       {question && <output aria-live="polite">내 선택 {selected.length} / {question.count}</output>}
       <button type="button" className="stem-back" onClick={leaveReview}><ArrowLeft aria-hidden /> {question ? '선택으로 돌아가기' : '쓰기로 돌아가기'}</button>
     </section>
@@ -132,7 +178,7 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
   }
   const picks = answers[clue === 'find' ? 2 : 3]
   const correct = clue === 'find' ? result?.findCorrect : result?.reallyCorrect
-  const lastPicture = answers[3][0]
+  const lastPicture = reference ? reference.page + 1 : answers[3][0]
   const picture = typeof lastPicture === 'number' ? book.pages[lastPicture - 1] : book.pages[0]
   if (step === 1) return <div className="play-guide-flow stem-story" role="dialog" aria-modal="true" aria-label={book.title} data-dev-only="true" data-step={step}>
     <button type="button" className="play-guide-close" aria-label="닫기" onClick={close}><X size={32} aria-hidden /></button>
@@ -180,7 +226,30 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
             {recorder.recording && !capturing && <button type="button" disabled={busy} onClick={() => play(recorder.recording!)}><Play aria-hidden /> 내 목소리</button>}
             {recorder.status === 'unavailable' && <p role="status">마이크를 쓸 수 없어. 소리 내어 말한 뒤 써 봐.</p>}
           </div>
-          <div>{writing.map((line, i) => <label key={i}>문장 {i + 1}
+          <div>
+            {reference && <div className="stem-source" ref={note} tabIndex={-1} role="group" aria-label="내가 고른 책 문장">
+              <b><Pin aria-hidden size={18} /> {reference.page + 1}쪽 · {reference.sentence + 1}번째 문장</b>
+              <blockquote lang="en">{reference.text}</blockquote>
+              <div>
+                {reference.audio && <button type="button" disabled={busy || capturing}
+                  aria-pressed={playingAudio === reference.audio} onClick={() => {
+                    stop()
+                    setSoundFailed(false)
+                    if (reference.audio && playingAudio !== reference.audio) {
+                      play(reference.audio, { rate: prefs.speed, onEnd: ok => setSoundFailed(!ok) })
+                    }
+                  }}>
+                  {playingAudio === reference.audio ? <><Square aria-hidden /> 멈추기</> : <><Volume2 aria-hidden /> 책 소리</>}
+                </button>}
+                <button type="button" disabled={busy || capturing} aria-label="참고 문장 빼기" onClick={() => {
+                  stop()
+                  setSource(null)
+                  heading.current?.focus()
+                }}><X aria-hidden /></button>
+              </div>
+              {soundFailed && <p role="status">책 소리를 다시 눌러 봐.</p>}
+            </div>}
+            {writing.map((line, i) => <label key={i}>문장 {i + 1}
             <input lang="en" disabled={busy} maxLength={180} value={line} autoComplete="off" onChange={e => setWriting(writing.map((x, j) => i === j ? e.target.value : x))} />
           </label>)}<p>책 이야기만 써 줘. 녹음은 이 기기에서만 들을 수 있어.</p></div>
         </div>

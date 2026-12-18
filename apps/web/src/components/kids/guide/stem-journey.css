@@ -139,3 +139,32 @@
   .play-guide-flow.stem-story>.guide-reader:not(:has(.reader-transport)) .reader-settings>button{position:fixed;top:7px;left:auto;right:88px;transform:none;z-index:60}
 }
 .stem-story .guide-reader:not([data-expanded]) .guide-reader-page:has(.guide-reader-text) .reader-art .guide-reader-picture{min-height:min(108px,var(--reader-art-space,108px))}
+
+/* 책에서 가져온 참고 문장과 아이가 쓰는 문장을 구별한다. */
+.stem-source-list{display:grid;gap:8px;width:100%;min-width:0}
+.stem-source-list button{display:flex;gap:12px;align-items:center;padding:10px 14px;text-align:start;border:0;border-radius:16px;background:#faf5e9;color:#242541;font:600 20px/1.35 Lora,Georgia,serif;overflow-wrap:anywhere}
+.stem-source-list button[aria-pressed=true]{background:#a6efe6;box-shadow:inset 0 0 0 3px #087977}
+.stem-source-list svg{flex:none}
+.stem-desk>div{min-width:0}
+.stem-source{padding:14px;background:#d9f7f1;color:#242541;border-radius:18px;text-align:start}
+.stem-source:focus{outline:3px solid #087977;outline-offset:2px}
+.stem-source b,.stem-source>div{display:flex;align-items:center;gap:8px}
+.stem-source b{color:#125c5a;font:800 16px/1.4 system-ui}
+.stem-source blockquote{margin:10px 0;font:600 22px/1.4 Lora,Georgia,serif;overflow-wrap:anywhere}
+.stem-desk .stem-source button{margin:0;padding:8px 14px;border-radius:16px;background:#302d52;color:white;box-shadow:none;font-size:17px}
+.stem-desk .stem-source button:last-child{margin-left:auto;background:white;color:#302d52}
+.stem-desk .stem-source button[aria-pressed=true]{background:#ffce43;color:#302d52}
+@media(max-width:640px){
+  .stem-desk:has(.stem-source){gap:12px}
+  .stem-desk:has(.stem-source)>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,42%);align-items:center;gap:8px}
+  .stem-board .stem-desk:has(.stem-source)>div:first-child img{grid-column:1;grid-row:1/3;height:clamp(132px,22dvh,184px)}
+  .stem-desk:has(.stem-source)>div:first-child button{width:100%;padding:6px;margin:0;gap:6px;font-size:16px}
+  .stem-desk:has(.stem-source)>div:first-child button:only-of-type{grid-row:1/3}
+  .stem-desk:has(.stem-source)>div:first-child p{grid-column:1/-1}
+}
+@media(max-width:640px) and (max-height:700px){
+  .stem-board:has(.stem-source) .stem-prompt{font-size:21px;line-height:1.25}
+  .stem-board .stem-desk:has(.stem-source)>div:first-child img{height:126px}
+  .stem-source{padding:10px}
+  .stem-source blockquote{font-size:19px;margin:6px 0}
+}
