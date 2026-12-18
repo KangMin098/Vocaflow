@@ -128,15 +128,16 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const resumable = place && place.page > lastIncomplete && (audioMode('listen') || audioMode('together')) ? place : null
   const [direct] = useState(() => reread && shelfMode === 'resume' ? resumable : null)
   const [markedPage] = useState(() => reread && shelfMode === 'marked' ? firstMarkedPage(book, controls?.childId) : -1)
-  const [initialSaved, setInitialSaved] = useState(markedPage >= 0)
-  useEffect(() => { setInitialSaved(false) }, [])
+  const search = reread && typeof shelfMode === 'object' ? shelfMode : undefined
+  const [initialPanel, setInitialPanel] = useState(markedPage >= 0 || !!search)
+  useEffect(() => { setInitialPanel(false) }, [])
   const preferred = direct ? (audioMode('listen') ? 'listen' : 'together')
-    : (reread && shelfMode !== 'resume' && shelfMode !== 'marked' && shelfMode) || todayMode || defaultReadMode(island)
+    : search?.mode || (reread && (shelfMode === 'listen' || shelfMode === 'echo') && shelfMode) || todayMode || defaultReadMode(island)
   const [mode, setMode] = useState<BookReadMode>(audioMode(preferred) ? preferred : (['together', 'alone', 'walk'] as BookReadMode[]).find(audioMode) ?? 'alone')
   const modes = !todayMode ? MODES : MODES.filter(({ mode: next }) =>
     next === 'listen' || next === 'echo' || next === mode || (mode === 'alone' && next === 'together'))
-  const [page, setPage] = useState(markedPage >= 0 ? markedPage : direct?.page ?? Math.min(Math.max(0, startPage), book.pages.length - 1))
-  const waitForChoice = useRef(markedPage >= 0 || (reread && !direct && !!resumable && (mode === 'listen' || mode === 'together')))
+  const [page, setPage] = useState(markedPage >= 0 ? markedPage : search?.page ?? direct?.page ?? Math.min(Math.max(0, startPage), book.pages.length - 1))
+  const waitForChoice = useRef(initialPanel || (reread && !direct && !!resumable && (mode === 'listen' || mode === 'together')))
   const [resumeAt, setResumeAt] = useState(direct?.sentence ?? 0)
   const localMarks = useSentenceMarks(book, controls?.marks ? undefined : controls?.childId)
   const marks = controls?.marks ?? localMarks
@@ -895,7 +896,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       aria-label="그림 가리기" aria-pressed={textOnly} disabled={capturing} onClick={() => setView(textOnly ? 'both' : 'text')}>
       {textOnly ? <PictureIcon size={28} aria-hidden /> : <ImageOff size={28} aria-hidden />}
     </button>}
-    {visibleText && !picking && <ReaderHighlights playingAudio={playingAudio} manualTurns={manualTurns} extraTime={extraTime} initialSaved={initialSaved} book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
+    {visibleText && !picking && <ReaderHighlights playingAudio={playingAudio} manualTurns={manualTurns} extraTime={extraTime} initialSaved={initialPanel && markedPage >= 0} initialQuery={initialPanel ? search?.query : undefined} book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
       locate={!take ? (next, sentence) => {
         go(next)
         setFound({ page: next, sentence })

@@ -642,9 +642,7 @@ for (const viewport of [{ width: 1180, height: 820, name: 'landscape' }, { width
 }
 
 // S3 — 실제 낭독 v2 클립(공개 저장소)으로 두 목소리: 처음 듣기는 story, 낱말 짚기는 그 문장의 clear 만. 소리가 실제로 끝까지 재생됐는지(ended) 센다.
-test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', async ({ page }) => {
-  test.setTimeout(90_000)
-  await page.setViewportSize({ width: 1180, height: 820 })
+async function observeVoice(page: Page) {
   await page.addInitScript(() => {
     const log: string[] = []
     ;(window as unknown as { __audio: string[] }).__audio = log
@@ -681,6 +679,13 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
     if (existsSync(file)) return route.fulfill({ contentType: MIME[path.extname(file)] ?? 'application/octet-stream', body: readFileSync(file) })
     return route.fulfill({ status: 404, body: '' })
   })
+  return { errors, fetched }
+}
+
+test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.setViewportSize({ width: 1180, height: 820 })
+  const { errors, fetched } = await observeVoice(page)
   await page.goto('/?fixture=voice')
   await page.addScriptTag({ content: script })
   const flow = page.locator('.play-guide-flow')
@@ -1008,6 +1013,12 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   expect(fetched.filter(f => f.includes('clear/'))).toHaveLength(2)
   expect(audio.filter(x => x.startsWith('fail') && x !== 'fail:AbortError'), '재생 실패 없음(새 소리가 앞 소리를 멈춘 AbortError 제외)').toEqual([])
   expect(fetched.filter(f => !/^20[06] /.test(f)), '클립 응답 200·206(소리 요소의 부분 요청)').toEqual([])
+  expect(errors).toEqual([])
+})
+
+test('두 목소리 실제 클립 재생 — 책장에서 이어 듣기', async ({ page }) => {
+  const { errors } = await observeVoice(page)
+  const flow = page.locator('.play-guide-flow')
   await page.goto('/?fixture=shelf-voice')
   await page.setViewportSize({ width: 390, height: 844 })
   await page.addScriptTag({ content: script })
@@ -1045,6 +1056,29 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await flow.getByRole('button', { name: '책 닫기', exact: true }).click()
   await expect(shortcut).toHaveCount(0)
   await expect(reopen).toBeFocused()
+  expect(errors).toEqual([])
+})
+
+test('두 목소리 실제 클립 재생 — 책장 검색에서 모아 듣고 따라 읽기', async ({ page }) => {
+  const { errors } = await observeVoice(page)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/?fixture=shelf-voice')
+  await page.addScriptTag({ content: script })
+  const flow = page.locator('.play-guide-flow')
+  await page.getByRole('button', { name: '따라 읽기 가능한 책' }).click()
+  await page.getByRole('searchbox', { name: '책장에서 제목이나 문장 찾기' }).fill('no cats')
+  const searchOffset = await page.evaluate(() => (window as unknown as { __audio: string[] }).__audio.length)
+  await page.getByRole('button', { name: 'Birds 찾은 문장 2개 열기' }).click()
+  const hits = page.getByRole('dialog', { name: '표시한 문장' })
+  await expect(hits.locator('mark')).toHaveText(['No cats', 'No cats'])
+  const fromSearch = () => page.evaluate(n => (window as unknown as { __audio: string[] }).__audio.slice(n), searchOffset)
+  expect(await fromSearch()).toEqual([])
+  await hits.getByRole('button', { name: '찾은 문장 이어 듣기' }).click()
+  await expect.poll(fromSearch, { timeout: 10000 }).toEqual(['play', 'ended:1.49', 'play', 'ended:1.49'])
+  await hits.getByRole('button', { name: '2쪽 2번째 문장 그림과 함께 따라 읽기' }).click()
+  await expect(flow.locator('.reader-speak-turn')).toBeVisible()
+  await expect(flow.locator('.guide-reader-sentence[data-selected]')).toHaveText('No cats here!')
+  expect(await fromSearch()).toEqual(['play', 'ended:1.49', 'play', 'ended:1.49', 'play', 'ended:1.49'])
   expect(errors).toEqual([])
 })
 
@@ -1104,6 +1138,49 @@ test('collection recovers missing reading history without losing available books
   await expect(retry).toHaveCount(0)
   await page.getByRole('button', { name: 'A Walk Outside 다시 읽기' }).click()
   await expect(page.locator('.guide-reader')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('collection search opens matching scenes from both shelves without starting narration', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 320, height: 740 })
+  await open(page, errors, 'collection')
+  const shelf = page.getByRole('group', { name: '내 책장' })
+  const input = shelf.getByRole('searchbox')
+  await shelf.getByRole('button', { name: '책장 펼쳐 보기' }).click()
+  const covers = shelf.locator('.play-guide-shelf-book')
+  await expect(covers).toHaveCount(4)
+  for (const cover of await covers.all()) await expect(cover).toBeInViewport({ ratio: 1 })
+  await page.screenshot({ path: path.join(shotDir, 'collection-grid-320.png') })
+  await input.fill('Museum')
+  await expect(shelf.locator('li b')).toHaveText(['At the Museum'])
+  await input.fill('no such book')
+  await expect(shelf.getByText('No matches')).toBeVisible()
+  await input.fill('THREE   birds')
+  await expect(shelf.locator('li b')).toHaveText(['Birds', 'A Walk Outside'])
+  await expect(shelf.locator('mark')).toHaveText(['three birds', 'three birds'])
+  expect(await shelf.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  await page.screenshot({ path: path.join(shotDir, 'collection-search-320.png') })
+  await page.evaluate(() => {
+    document.addEventListener('play', () => { document.body.dataset.played = 'yes' }, true)
+  })
+  for (const title of ['Birds', 'A Walk Outside']) {
+    const cover = shelf.getByRole('button', { name: title + ' 찾은 문장 1개 열기' })
+    await cover.click()
+    const panel = page.getByRole('dialog', { name: '표시한 문장' })
+    await expect(panel.locator('mark')).toHaveText('three birds')
+    await panel.getByRole('button', { name: '2쪽 1번째 문장 펼치기' }).click()
+    await expect(page.locator('.guide-reader-sentence[data-found]')).toHaveText('I see three birds.')
+    await expect(page.locator('body')).not.toHaveAttribute('data-played', 'yes')
+    await page.locator('.play-guide-close').click()
+    await expect(cover).toBeFocused()
+    await expect(input).toHaveValue('THREE   birds')
+  }
+  await shelf.getByRole('button', { name: '듣기 가능한 책' }).click()
+  await expect(shelf.locator('li b')).toHaveText(['Birds'])
+  await shelf.getByRole('button', { name: '책장 검색 지우기' }).click()
+  await expect(input).toBeFocused()
+  await expect(covers).toHaveCount(3)
   expect(errors).toEqual([])
 })
 

@@ -2,6 +2,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Hourglass, VolumeX, Images, BookOpen, Highlighter, ListMusic, Search, Speech, Square, Volume2, X } from 'lucide-react'
+import { normalizeSearch as normalize } from './reader-modes'
 import { speakingRatio } from './ReaderSettings'
 import { echoPauseMs, sentenceWords, splitSentences } from '@/lib/play-content/sentences'
 import type { GuideBook, PlayClip } from './guide-types'
@@ -68,12 +69,13 @@ interface Props {
   manualTurns: boolean
   extraTime: boolean
   initialSaved?: boolean
+  initialQuery?: string
   disabled: boolean
 }
 
-export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, locate, practice, disabled, initialSaved, manualTurns, extraTime, playingAudio }: Props) {
-  const [view, setView] = useState<'page' | 'saved' | null>(initialSaved ? 'saved' : null)
-  const [query, setQuery] = useState('')
+export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, locate, practice, disabled, initialSaved, initialQuery, manualTurns, extraTime, playingAudio }: Props) {
+  const [view, setView] = useState<'page' | 'saved' | null>(initialSaved ? 'saved' : initialQuery ? 'page' : null)
+  const [query, setQuery] = useState(initialQuery ?? '')
   const [choosing, setChoosing] = useState(false)
   const [exact, setExact] = useState(false)
   const opener = useRef<HTMLButtonElement>(null)
@@ -102,7 +104,6 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
     return texts.map((text, i) => ({ id: n + '-' + i, page: n, index: i, text, src: aligned ? voice[i].clear?.url : null, seconds: aligned ? voice[i].clear?.seconds ?? null : null }))
   }), [book.pages, through])
   const saved = lines.filter(line => marks.ids.has(line.id))
-  const normalize = (text: string) => text.toLowerCase().replace(/[’‘]/g, "'")
   const term = normalize(query.trim().replace(/\s+/g, ' '))
   const pageWords = new Map<string, string>()
   if (choosing) for (const match of wordsIn(book.pages[page].text)) {

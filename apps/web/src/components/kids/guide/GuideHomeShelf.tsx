@@ -3,12 +3,12 @@
 // 홈: 이끎이 붙은 오늘의 책 입구 + 내 책장(읽은 책 표지) + 우편 자리의 잇기 카드(「해 봤어요」). 이끎 책이 없으면 아무것도 그리지 않는다.
 // 읽은 책 판정은 우편이 아니라 책 읽기 기록(readBooks — 끝까지 읽은 읽기)에서 한다(N2). 책장에서 다시 열면 열기·짚기 없이 읽기와 받아쓰기만.
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { BookOpen, Compass, Ear, Hourglass, RotateCw, FileText, Highlighter, Library, Mic, Play, Text, X } from 'lucide-react'
+import { BookOpen, Compass, Ear, Hourglass, RotateCw, FileText, Highlighter, LayoutGrid, Library, Mic, Play, Search, Text, X } from 'lucide-react'
 import type { RereadBook } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
 import { shelfListeningPlace } from './useListeningPlace'
 import { firstMarkedPage } from './ReaderHighlights'
-import { readerModes, type ShelfMode } from './reader-modes'
+import { normalizeSearch, readerModes, shelfMatch, type ShelfFilter, type ShelfMode } from './reader-modes'
 import { TodayBookReader, todayReaderBook } from './TodayBookReader'
 import { GuideBookFlow, type GuideFlowActions } from './GuideBookFlow'
 import { PlayGuideMailCard } from './PlayGuideMailCard'
@@ -106,8 +106,22 @@ function useShelfSource<T>(load?: () => Promise<T[]>) {
   return { items, retry, reload, pending }
 }
 
+function SentencePreview({ line, term }: { line: string; term: string }) {
+  const at = normalizeSearch(line).indexOf(term)
+  const end = at + term.length
+  const from = at <= 26 ? 0 : at - 22
+  const to = end + 34
+  return <em className="shelf-preview" lang="en">
+    {from > 0 && '…'}{line.slice(from, at)}<mark>{line.slice(at, end)}</mark>{line.slice(end, to)}{to < line.length && '…'}
+  </em>
+}
+
 export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId: string; actions: GuideHomeActions; readVersion?: number }) {
-  const [filter, setFilter] = useState<Exclude<ShelfMode, 'resume'>>()
+  const [filter, setFilter] = useState<ShelfFilter>()
+  const [query, setQuery] = useState('')
+  const [grid, setGrid] = useState(false)
+  const input = useRef<HTMLInputElement>(null)
+  const term = normalizeSearch(query.trim().replace(/\s+/g, ' '))
   const [launchMode, setLaunchMode] = useState<ShelfMode>()
   const shelfId = useId()
   const opener = useRef<HTMLButtonElement | null>(null)
@@ -186,6 +200,10 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
     { mode: 'marked', label: '표시한 문장이 있는 책', Icon: Highlighter, items: covers.filter(c => firstMarkedPage(c.reader, childId) >= 0) },
   ] as const
   const active = filters.find(f => f.mode === filter && f.items.length) ?? filters[0]
+  const results = active.items.flatMap(cover => {
+    const match = term ? shelfMatch(cover.reader, term) : null
+    return !term || match ? [{ cover, match }] : []
+  })
   const sources = [catalog, history, rereads]
   const retrying = sources.some(source => source.retry === 'retrying')
   const failed = sources.filter(source => source.retry === 'failed')
@@ -229,17 +247,39 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
             if (list.current) list.current.scrollLeft = 0
           }}><Icon aria-hidden size={26} />{items.length}</button>)}
       </div>
-      <ul ref={list} aria-label={active.label}>{active.items.map((cover, index) => {
+      <div className="shelf-search">
+        <label>
+          <Search size={24} aria-hidden />
+          <input type="search" ref={input} lang="en" placeholder="Title or words" aria-label="책장에서 제목이나 문장 찾기"
+            spellCheck={false} autoComplete="off" maxLength={100} value={query}
+            onChange={event => setQuery(event.currentTarget.value)} />
+          {term && <span role="status" aria-label="찾은 책 수">{results.length}</span>}
+        </label>
+        {query ? <button type="button" aria-label="책장 검색 지우기" onClick={() => { setQuery(''); input.current?.focus() }}>
+          <X aria-hidden />
+        </button> : <button type="button" aria-label="책장 펼쳐 보기" aria-pressed={grid} onClick={() => setGrid(!grid)}>
+          <LayoutGrid aria-hidden />
+        </button>}
+      </div>
+      {term && !results.length && <p lang="en" role="status">No matches</p>}
+      <ul ref={list} aria-label={active.label} data-grid={term ? 'results' : grid || undefined}>{results.map(({ cover, match }, index) => {
+        const hit = match?.count ? match : null
         const listen = cover.allows('listen'), echo = cover.allows('echo')
-        const place = active.mode === 'echo' || active.mode === 'marked' ? null : shelfListeningPlace(cover.reader, childId)
+        const place = term || active.mode === 'echo' || active.mode === 'marked' ? null : shelfListeningPlace(cover.reader, childId)
         const description = shelfId + '-' + index
         return <li key={cover.id}><button type="button" className="play-guide-shelf-book"
-          onClick={event => { opener.current = event.currentTarget; setLaunchMode(active.mode); cover.launch() }}
-          aria-label={`${cover.title} ${active.mode === 'marked' ? '표시한 문장 열기' : '다시 읽기'}`} aria-describedby={description}>
+          onClick={event => {
+            opener.current = event.currentTarget
+            setLaunchMode(hit ? { query: query.trim(), page: hit.page, mode: active.mode === 'marked' ? undefined : active.mode } : active.mode)
+            cover.launch()
+          }}
+          aria-label={hit ? `${cover.title} 찾은 문장 ${hit.count}개 열기` : `${cover.title} ${active.mode === 'marked' ? '표시한 문장 열기' : '다시 읽기'}`} aria-describedby={description}>
           {cover.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={cover.image} alt="" />}
           <b lang="en">{cover.title}</b>
+          {hit && <SentencePreview line={hit.example} term={term} />}
+          {hit && <small className="shelf-match" aria-hidden><Search size={16} />{hit.count}</small>}
           <span aria-hidden><BookOpen size={20} />{listen && <Ear size={20} />}{echo && <Mic size={20} />}</span>
-        </button><span hidden id={description}>{echo ? '듣기와 따라 읽기 가능' : listen ? '듣기 가능' : '책 읽기'}</span>
+        </button><span hidden id={description}>{hit?.example} {echo ? '듣기와 따라 읽기 가능' : listen ? '듣기 가능' : '책 읽기'}</span>
         {place && <button type="button" className="shelf-resume" aria-label={`${cover.title} 이어 듣기, ${place.page + 1}쪽 ${place.sentence + 1}번째 문장`}
           onClick={event => {
             opener.current = event.currentTarget.closest('li')?.querySelector<HTMLButtonElement>('.play-guide-shelf-book') ?? null
