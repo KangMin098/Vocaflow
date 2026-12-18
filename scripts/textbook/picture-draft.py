@@ -1,5 +1,5 @@
 """Build an internal, non-publishable illustration draft for the local admin studio.
-Usage: python picture-draft.py manuscript.json results.json text-receipts/ art/ studio/
+Usage: python picture-draft.py manuscript.json results.json text-receipts/ art/ studio/ [--book draft.html]
 The studio root should be the same local work/everyen-studio used by the admin API.
 Existing snapshots are immutable. Files and receipts are not rights evidence.
 """
@@ -111,11 +111,19 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('manuscript', 'results', 'texts', 'art', 'studio'):
         parser.add_argument(key, type=Path)
+    parser.add_argument('--book', type=Path, help='Write a new private offline HTML with reviewed entries only')
     args = parser.parse_args()
+    if args.book and (args.book.suffix.lower() != '.html' or args.book.exists()):
+        parser.error('--book needs a new .html path')
     dest = args.studio / 'picture-draft'
     dest.mkdir(parents=True, exist_ok=True)
     obj = assemble(read(args.manuscript)['groups'], read(args.results), args.texts, args.art, dest)
     version = store(dest, json.dumps(obj, ensure_ascii=False, separators=(',', ':')).encode(), '.json')
+    if args.book:
+        from picture_book import render
+        html = render(obj, dest, version)
+        with args.book.open('x', encoding='utf8', newline='') as book:
+            book.write(html)
     with tempfile.NamedTemporaryFile(dir=dest, delete=False) as f:
         f.write(version.encode('ascii'))
     os.replace(f.name, dest / 'current')
