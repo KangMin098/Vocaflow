@@ -88,15 +88,33 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
     opener.current.focus({ preventScroll: true })
     opener.current = null
   }, [reading, open])
+  const [trials, setTrials] = useState<GuideBook[]>([])
+  const request = useRef(0)
   const refresh = useCallback(() => {
+    const id = ++request.current
+    // 서버가 현재 아이에게 허용한 탐험은 읽기 기록과 우편에 의존하지 않는다.
+    const catalog = Promise.resolve().then(() => actions.books())
+    void catalog.then(items => {
+      if (id === request.current) setTrials(items.filter(book => book.exploration))
+    }).catch(() => undefined)
     // 기기 보낼 함(오프라인에서 못 보낸 기록)을 먼저 차례대로 보낸 뒤 우편을 읽는다 — 그래야 그 책의 잇기 카드가 바로 보인다.
     const flush = (() => { try { return flushOutbox(localStorage, childId, item => withTimeout(item.kind === 'check' ? actions.check(item.bookId, item.readAt, item.response, item.assisted) : item.kind === 'dictation' ? (actions.dictation ? actions.dictation(item.bookId, item.readAt, item.dictation, item.response, item.replays) : Promise.resolve(null)) : actions.save(item.bookId, item.readAt, item.patch as Parameters<GuideHomeActions['save']>[2]))) } catch { return Promise.resolve(null) } })()
-    void flush.catch(() => null).then(() => Promise.all([actions.books(), actions.mail(), actions.readBooks()])).then(([b, m, r]) => { setBooks(b); setMail(m); setReadIds(r) }).catch(() => undefined)
+    const flushed = flush.catch(() => null)
+    void flushed.then(() => actions.mail()).then(items => {
+      if (id === request.current) setMail(items)
+    }).catch(() => undefined)
+    // 읽기 기록을 못 받았을 때 이미 읽은 책을 새 책으로 제안하지 않는다.
+    void Promise.all([catalog, flushed.then(() => actions.readBooks())]).then(([items, ids]) => {
+      if (id !== request.current) return
+      setBooks(items)
+      setReadIds(ids)
+    }).catch(() => undefined)
   }, [actions, childId])
   useEffect(() => {
+    const pending = request
     refresh()
     window.addEventListener('online', refresh)
-    return () => window.removeEventListener('online', refresh)
+    return () => { pending.current++; window.removeEventListener('online', refresh) }
   }, [refresh])
   // B5 내일 책: 오늘 책과 그다음 책의 클립을 받아 해시 대조한 바이트만 기기에 보관한다(연결이 있을 때만 · 이미 보관한 책은 건너뜀).
   useEffect(() => {
@@ -124,15 +142,17 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
     { mode: 'echo', label: '따라 읽기 가능한 책', Icon: Mic, items: covers.filter(c => c.allows('echo')) },
   ] as const
   const active = filters.find(f => f.mode === filter && f.items.length) ?? filters[0]
-  if (!next && !mail.length && !shelf.length && !extra.length) return null
+  if (!open && !reading && !next && !mail.length && !covers.length && !(actions.explore && trials.length)) return null
   return <section className="play-guide-home" aria-label="오늘의 책과 우편">
     {next && <button type="button" className="kids-button play-guide-home-book" data-dev-only={next.devOnly || undefined} onClick={() => setOpen({ book: next, reread: false })}>
       {next.pages[0] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={next.pages[0].image} alt="" />}
       <span><BookOpen size={28} aria-hidden /> <b lang="en">{next.title}</b></span>
     </button>}
-    {actions.explore && books.filter(b => b.exploration).map(book =>
-      <button key={book.id} type="button" className="stem-launch" onClick={() => setOpen({ book, reread: false, explore: true })}>
-        <Compass size={32} aria-hidden /> <span lang="en">Explore · {book.title}</span>
+    {actions.explore && trials.map(book =>
+      <button key={book.id} type="button" className="stem-launch" data-dev-only={book.devOnly || undefined}
+        onClick={event => { opener.current = event.currentTarget; setOpen({ book, reread: false, explore: true }) }}>
+        {book.pages[0]?.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={book.pages[0].image} alt="" />}
+        <span lang="en"><small><Compass size={22} aria-hidden /> STEM · Explore</small>{book.title}</span>
       </button>)}
     {covers.length > 0 && <div className="play-guide-shelf" role="group" aria-label="내 책장">
       <div className="shelf-filters" role="group" aria-label="읽는 방식으로 고르기">
