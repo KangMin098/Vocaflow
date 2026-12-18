@@ -4,6 +4,9 @@ import io
 import json
 import runpy
 import unittest
+import tempfile
+import hashlib
+import os
 from pathlib import Path
 from uuid import uuid4
 
@@ -96,8 +99,55 @@ class Trial(unittest.TestCase):
         self.p["roster"][1]["learner"]=self.p["roster"][0]["learner"]
         with self.assertRaisesRegex(ValueError,"duplicated learner"):self.check()
 
+    def test_distinct_arms_and_assessments(self):
+        for key in ("edition_sha256","form_x","form_y"):
+            with self.subTest(key=key):
+                original=self.p[key]
+                self.p[key]=self.p["student_sha256"]
+                with self.assertRaisesRegex(ValueError,"form reuse"):self.check()
+                self.p[key]=original
+
+    def test_separate_private_edition(self):
+        self.book.update(kind=11,review="text_visual_only",edition_id="picture-"+h(727))
+        self.p["kind"]=11
+        with self.assertRaisesRegex(ValueError,"edition or task"):self.check()
+        self.p["edition_id"]=self.book["edition_id"]
+        report=self.check()
+        self.assertEqual(report["edition_id"],self.p["edition_id"])
+        self.assertEqual(report["status"],"SYNTHETIC_ONLY")
+        self.p["mode"]="observed"
+        with self.assertRaisesRegex(ValueError,"private draft only"):self.check()
+
+    def test_evidence_preflight(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            manifest=root/"manifest.json"
+            mapping={}
+            for key in v["EVIDENCE_KEYS"]:
+                name="private-"+key
+                content=("fixture-"+key).encode()
+                (root/name).write_bytes(content)
+                self.p[key]=hashlib.new("sha1" if key=="source_hash" else "sha256",content).hexdigest()
+                mapping[key]=name
+            def check():
+                manifest.write_text(json.dumps(mapping),"utf8")
+                return v["evidence_summary"](self.p,manifest)
+            report=check()
+            self.assertTrue(report["allMatched"])
+            self.assertFalse(report["rightsApproved"])
+            self.assertNotIn("private-",json.dumps(report))
+            (root/mapping["form_x"]).write_bytes(b"changed")
+            mapping.pop("consent_sha256")
+            report=check()
+            self.assertFalse(report["allMatched"])
+            self.assertEqual(report["missing"],["consent_sha256"])
+            self.assertEqual(report["mismatched"],["form_x"])
+            for path in ("../other",str(manifest.resolve())):
+                mapping["form_x"]=path
+                with self.assertRaises(ValueError):check()
+
     def test_current_catalog(self):
-        root=here.parents[1]/"outputs"/"full44"
+        root=Path(os.environ.get("EVERYEN_TRIAL_FIXTURES",here.parents[1]/"outputs"/"full44"))
         if not root.is_dir():self.skipTest("no local catalog")
         c=v["catalog"](root)
         self.assertEqual(len(c),44)

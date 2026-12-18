@@ -1,6 +1,15 @@
 """Offline comparison, one preregistered study and edition pair per invocation.
 python full-trial.py catalog outputs/full44 fresh-catalog.json
-python full-trial.py check outputs/full44 protocol.json observations.csv report.json --lock SHA256
+python full-trial.py preflight outputs/full44 protocol.json report.json --evidence files.json --lock SHA256
+python full-trial.py check outputs/full44 protocol.json observations.csv report.json --lock SHA256 --evidence files.json
+
+Observed CLI reports require a local evidence manifest. Its keys are listed by catalog
+under evidenceFiles. Values are relative paths within the manifest directory. Files
+stay local. Preflight verifies bytes and allocation, never authenticity or approval.
+
+For a private 1000-word dictionary planning catalog add --picture STUDIO SPEECH HTML
+to both commands. This substitutes kind 11 only in memory. Its rights and listening
+review remain pending, so this edition permits synthetic checks only.
 
 Fill the catalog's example protocol BEFORE testing. Archive its exact SHA256 independently.
 A=everyEN B=commercial, X/Y=unseen equated third-party assessments. Randomly assign
@@ -68,6 +77,53 @@ def catalog(root):
                                             source_role=p["source"]["role"]) for p in r["pairs"]]))
     return result
 
+def picture_variant(books, studio, speech, html):
+    """Rebuild the student artifact from the administrator's private inventory."""
+    from picture_book import render, require_complete, coverage
+    folder=studio/"picture-draft"
+    current=folder/"current"
+    version=current.read_text("ascii")
+    cache={}
+
+    def audited(key):
+        require(re.fullmatch(r"[0-9a-f]{64}",key),"snapshot key")
+        if key not in cache:
+            path=folder/(key+".json")
+            require(not path.is_symlink(),"linked evidence")
+            raw=path.read_bytes()
+            require(sha(raw)==key,"changed evidence")
+            cache[key]=json.loads(raw,object_pairs_hook=unique)
+        return cache[key]
+
+    def proof(key):
+        r=audited(key)
+        require(r["session"] and r["models"] and all(m.lower().startswith("claude") for m in r["models"])
+                and re.fullmatch(r"[0-9a-f]{64}",r["promptHash"]),"Claude receipt")
+        return r["result"]
+
+    draft=audited(version)
+    require(draft["schema"]=="picture-draft/1","snapshot schema")
+    require_complete(draft)
+    images=set()
+    for i,r in enumerate(draft["rows"],1):
+        fields=[r[k] for k in ("topic","word","meaning","cue")]
+        require(sha(json.dumps(fields,ensure_ascii=False).encode())==r["id"],"card binding")
+        require(proof(r["textReceipt"])["checks"][str(i)]=="pass","text review")
+        check=proof(r["visionReceipt"])["imageChecks"][r["id"]]
+        require(check["visualInspection"] is True and check["judgment"]=="pass" and check["reason"].strip()
+                and check["image_sha256"]==r["image"] and r["image"] not in images,"picture review")
+        images.add(r["image"])
+    student=sha(html.read_bytes())
+    require(sha(render(draft,folder,version,speech).encode())==student,"student artifact")
+    require(current.read_text("ascii")==version,"snapshot moved")
+    base=next(b for b in books if b["kind"]==11)
+    variant=dict(base,edition_id="picture-"+student,digest=version,student_sha256=student,
+                 name=base["name"]+" · 1,000단어 내부 확장판",review="text_visual_only",
+                 rights="pending",audioReview="pending",publication=False,marketWin=None,
+                 coverage=coverage(draft),candidates=[],replacesInCatalogOnly=base["edition_id"])
+    return [variant if b["kind"]==11 else b for b in books]
+
+
 def integer(v,lo,hi):
     require(type(v) is int and lo<=v<=hi,"integer bounds")
 
@@ -82,7 +138,10 @@ def validate(p,books):
     integer(p["kind"],1,44)
     b=next(r for r in books if r["kind"]==p["kind"])
     require(all(p[key]==b[key] for key in ("edition_id","digest","student_sha256","task_sha256")),"edition or task mismatch")
-    require(b["review"]=="pass","edition not ready")
+    if b["review"]=="text_visual_only":
+        require(b["kind"]==11 and p["mode"]=="synthetic","private draft only")
+    else:
+        require(b["review"]=="pass","edition not ready")
     require(p["mode"] in ("synthetic","observed"),"mode")
     require(p["source_role"] in ("본책","본문","단어장"),"excluded source")
     require(re.fullmatch(r"[0-9a-f]{12}",p["source_id"]) and re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?",p["source_hash"]),"source")
@@ -95,7 +154,7 @@ def validate(p,books):
     for key in p:
         if key.endswith("_sha256") or key in ("form_x","form_y","digest"):
             require(isinstance(p[key],str) and re.fullmatch("[0-9a-f]{64}",p[key]) and len(set(p[key]))>1,key)
-    require(len({p[t] for t in ("form_x","form_y","digest","edition_sha256")})==4,"form reuse")
+    require(len({p[t] for t in ("form_x","form_y","digest","edition_sha256","student_sha256")})==5,"form reuse")
     for key,lo,hi in [("max_points",1,100000),("exposure_seconds",1,14400),("eligible",4,100000),
                       ("declined",0,100000),("washout_days",1,365),("delay_days",0,365)]:
         integer(p[key],lo,hi)
@@ -117,6 +176,45 @@ def validate(p,books):
         assignment[learner]=cell
     require(all(block==CELLS for block in blocks.values()),"incomplete randomization block")
     return b,assignment
+
+EVIDENCE_KEYS=("source_hash","edition_sha256","rights_sha256","consent_sha256",
+               "randomization_sha256","sampling_sha256","comparability_sha256",
+               "condition_sha256","scoring_sha256","form_x","form_y")
+
+
+def evidence_summary(protocol, manifest):
+    """Never serialize paths, identifying data, or the contents of supporting files."""
+    files=json.loads(manifest.read_bytes(),object_pairs_hook=unique)
+    require(type(files) is dict and set(files)<=set(EVIDENCE_KEYS),"evidence manifest")
+    base=manifest.resolve(strict=True).parent
+    missing=[]
+    mismatched=[]
+    for key in EVIDENCE_KEYS:
+        value=files.get(key)
+        if not value:
+            missing.append(key)
+            continue
+        require(type(value) is str,"file name")
+        rel=Path(value)
+        require(not rel.anchor and ".." not in rel.parts and ":" not in value,"relative file")
+        path=(base/rel).resolve()
+        require(path.is_relative_to(base),"outside evidence directory")
+        if not path.is_file() or not path.stat().st_size:
+            missing.append(key)
+            continue
+        expected=protocol[key]
+        # Some historical corpus records use SHA-1. The actual comparator always uses SHA-256.
+        algo="sha1" if key=="source_hash" and len(expected)==40 else "sha256"
+        digest=hashlib.new(algo)
+        with path.open("rb") as f:
+            for chunk in iter(lambda:f.read(1024*1024),b""):
+                digest.update(chunk)
+        if digest.hexdigest()!=expected:
+            mismatched.append(key)
+    return dict(required=len(EVIDENCE_KEYS),matched=len(EVIDENCE_KEYS)-len(missing)-len(mismatched),
+                missing=missing,mismatched=mismatched,allMatched=not missing and not mismatched,
+                authenticityVerified=False,rightsApproved=False)
+
 
 def paired_delta(cell,points):
     """Within-learner difference, independent of delivery order."""
@@ -150,7 +248,7 @@ def summarize(books,p,rows):
     warnings=["비참여자 존재"] if p["declined"] else []
     synthetic=p["mode"]=="synthetic"
     if n<20:warnings.append("셀당 5명 미만으로 점수 비공개")
-    result=dict(kind=b["kind"],task=b["task"],digest=b["digest"],student_sha256=b["student_sha256"],source_hash=p["source_hash"],
+    result=dict(kind=b["kind"],edition_id=b["edition_id"],task=b["task"],digest=b["digest"],student_sha256=b["student_sha256"],source_hash=p["source_hash"],
                 mode=p["mode"],eligible=p["eligible"],declined=p["declined"],paired=n,
                 allocated={k:len(v) for k,v in differences.items()},warnings=warnings,
                 status="SYNTHETIC_ONLY" if synthetic else "DECLARED_OBSERVATIONS_ONLY",
@@ -178,30 +276,45 @@ def summarize(books,p,rows):
 def main():
     parser=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     sub=parser.add_subparsers(dest="action",required=True)
-    for op in ("catalog","check"):
+    for op in ("catalog","preflight","check"):
         p=sub.add_parser(op)
         p.add_argument("root",type=Path)
-        if op=="check":
+        p.add_argument("--picture",nargs=3,type=Path,metavar=("STUDIO","SPEECH","HTML"))
+        if op!="catalog":
             p.add_argument("protocol",type=Path)
-            p.add_argument("observations",type=Path)
+            if op=="check":
+                p.add_argument("observations",type=Path)
+            p.add_argument("--evidence",type=Path,required=op=="preflight")
             p.add_argument("--lock",required=True)
         p.add_argument("out",type=Path)
     args=parser.parse_args()
     books=catalog(args.root)
+    if args.picture:
+        books=picture_variant(books,*args.picture)
     if args.action=="catalog":
-        data=dict(books=books,template=EXAMPLE,header=FIELDS,notes=__doc__,
+        data=dict(books=books,evidenceFiles=dict.fromkeys(EVIDENCE_KEYS,""),template=EXAMPLE,header=FIELDS,notes=__doc__,
                   rules="등록 전 무작위 4인 블록으로 ABXY·ABYX·BAXY·BAYX 각 1명 배정. 외부 자료는 비교실험 허가 증빙 필수. 미리보기 사용 금지. 조건·과제·채점표·동의·권리 증빙은 SHA256으로 결속. 학습 첫날 0, 관측일은 지연일 및 2×지연일+휴지일. 총점은 높을수록 우수하도록 독립 채점. 명단 누락·중도이탈 시 완료자만 집계하지 않고 보류.")
     else:
         raw=args.protocol.read_bytes()
         require(sha(raw)==args.lock,"protocol changed")
-        observed=args.observations.read_bytes()
-        with io.StringIO(observed.decode("utf-8-sig"),newline="") as f:
-            data=summarize(books,json.loads(raw,object_pairs_hook=unique),csv.DictReader(f,strict=True))
+        protocol=json.loads(raw,object_pairs_hook=unique)
+        book,_=validate(protocol,books)
+        proof=evidence_summary(protocol,args.evidence) if args.evidence else None
+        if args.action=="preflight":
+            data=dict(kind=book["kind"],edition_id=book["edition_id"],mode=protocol["mode"],
+                      status="FILES_MATCHED_ONLY" if proof["allMatched"] else "HOLD",
+                      marketWin=None,claimAuthorized=False,publication=False)
+        else:
+            require(protocol["mode"]=="synthetic" or (proof and proof["allMatched"]),"evidence")
+            observed=args.observations.read_bytes()
+            with io.StringIO(observed.decode("utf-8-sig"),newline="") as f:
+                data=summarize(books,protocol,csv.DictReader(f,strict=True))
+            data["observationsSHA256"]=sha(observed)
+        data["evidence"]=proof
         data["preregisteredSHA256"]=args.lock
-        data["observationsSHA256"]=sha(observed)
     with args.out.open("x",encoding="utf8") as f:
         json.dump(data,f,ensure_ascii=False,indent=2)
 if __name__=="__main__":
     try:main()
-    except (ValueError,KeyError,TypeError,OSError,csv.Error,AttributeError):
+    except (ValueError,KeyError,TypeError,OSError,csv.Error,AttributeError,RuntimeError):
         raise SystemExit("HOLD: 입력 형식·판본·권리·배정·미완료·출력 경로 확인. 개인 식별 정보는 출력하지 않습니다.")

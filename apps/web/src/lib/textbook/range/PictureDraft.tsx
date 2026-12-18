@@ -1,4 +1,5 @@
 'use client'
+import { PictureTrial } from './PictureTrial'
 import { useEffect, useState } from 'react'
 
 const labels={pass:'시각 검수 통과',missing:'그림 필요',pending:'검수 대기',hold:'수정 필요'}
@@ -59,10 +60,12 @@ export function PictureDraft(){
    <h4 className="text-lg font-bold">그림사전 확장 원고</h4>
    <button type="button" className={control} onClick={()=>setRevision(v=>v+1)}>삽화 현황 새로고침</button>
   </div>
-  <p>내부 시안 · 이용 권리 확인 전 출고 보류. 한 권 제작과 시판 비교에는 기존 정규권만 사용합니다.</p>
+  <p>내부 시안 · 이용 권리 확인 전 출고 보류. 기존 정규권과 별도로 확장판 모의 비교를 준비할 수 있습니다.</p>
   {error&&<p role="alert">{error}</p>}
   {!inventory&&!error&&<p role="status">검수 기록을 불러오는 중입니다.</p>}
   {inventory&&<>
+   {rows.length===1000&&topics.length===100&&rows.every(r=>r.status==='pass')&&
+    <PictureTrial key={inventory.version} version={inventory.version}/>}
    <p>{topics.length}개 주제 · {rows.length.toLocaleString('ko-KR')}개 표제어 · 판본 {inventory.version.slice(0,12)}</p>
    <div className="flex flex-wrap gap-2">
     {(['all',...Object.keys(labels)] as ('all'|Status)[]).map(k=><button type="button" key={k} aria-pressed={filter===k}
