@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/ReaderSettings.tsx
 'use client'
 import { type CSSProperties, useId, useLayoutEffect, useRef, useState } from 'react'
-import { Speech, Hand, ArrowLeft, MoveHorizontal, MoveVertical, RotateCcw, Check, Focus, Maximize2, Minimize2, Moon, Settings2, WholeWord, X } from 'lucide-react'
+import { Speech, Hand, ArrowLeft, MoveHorizontal, MoveVertical, RotateCcw, Check, Focus, Pilcrow, Maximize2, Minimize2, Moon, Settings2, WholeWord, X } from 'lucide-react'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
 
 const speeds = [GUIDE_FLOW.slowRate, 1, 1.2]
@@ -41,8 +41,8 @@ export function speakingRatio(extraTime: boolean) {
   return extraTime ? 2 : GUIDE_FLOW.echoPauseRatio
 }
 
-interface Preferences extends Spacing { manualTurns: boolean; extraTime: boolean; focus: boolean; paper: Paper; font: Font; size: number; speed: number }
-const defaults: Preferences = { manualTurns: false, extraTime: false, focus: false, paper: 'white', font: 'rounded', ...normal, size: 1, speed: 1 }
+interface Preferences extends Spacing { manualTurns: boolean; extraTime: boolean; focus: boolean; groupFocus: boolean; paper: Paper; font: Font; size: number; speed: number }
+const defaults: Preferences = { manualTurns: false, extraTime: false, focus: false, groupFocus: false, paper: 'white', font: 'rounded', ...normal, size: 1, speed: 1 }
 
 function read(key: string | null): Preferences {
   if (!key) return defaults
@@ -50,7 +50,7 @@ function read(key: string | null): Preferences {
     const raw = JSON.parse(localStorage.getItem(key) ?? '{}')
     return {
       manualTurns: raw.manualTurns === true, extraTime: raw.extraTime === true,
-      focus: raw.focus === true, ...readSpacing(raw),
+      focus: raw.focus === true, groupFocus: raw.focus !== true && raw.groupFocus === true, ...readSpacing(raw),
       paper: typeof raw.paper === 'string' && Object.hasOwn(papers, raw.paper) ? raw.paper : raw.night === true ? 'night' : 'white',
       font: typeof raw.font === 'string' && Object.hasOwn(fonts, raw.font) ? raw.font : 'rounded',
       size: sizes.includes(raw.size) ? raw.size : 1, speed: rates.includes(raw.speed) ? raw.speed : 1,
@@ -80,7 +80,8 @@ export function useReaderSettings(childId?: string, reviewing = false) {
   return { prefs, change, speed }
 }
 
-export function ReaderSettings({ prefs, change, audio, echo, text, sentence, expanded, expand, pausedClip }: {
+export function ReaderSettings({ prefs, change, audio, echo, text, sentence, groupUnit, expanded, expand, pausedClip }: {
+  groupUnit?: string
   pausedClip?: { time: number; duration: number; seek: (seconds: number) => void }
   expanded: boolean; expand?: (value: boolean) => void
   prefs: Preferences; change: (patch: Partial<Preferences>) => void; audio: boolean; echo: boolean; text: boolean; sentence: string
@@ -154,7 +155,9 @@ export function ReaderSettings({ prefs, change, audio, echo, text, sentence, exp
         {sizes.map(size => <button key={size} type="button" aria-label={`글자 크기 ${Math.round(size * 100)}%`} aria-pressed={prefs.size === size}
           onClick={() => change({ size })}><span aria-hidden style={{ fontSize: 22 * size }}>Aa</span></button>)}
       </div>}
-      {text && <button type="button" aria-label="한 문장에 집중" aria-pressed={prefs.focus} onClick={() => change({ focus: !prefs.focus })}><Focus aria-hidden size={32} /></button>}
+      {text && <button type="button" aria-label="한 문장에 집중" aria-pressed={prefs.focus} onClick={() => change({ focus: !prefs.focus, groupFocus: false })}><Focus aria-hidden size={32} /></button>}
+      {text && groupUnit && <button type="button" aria-label={groupUnit === '내 구간' ? '내 구간에 집중' : '한 문단에 집중'}
+        aria-pressed={prefs.groupFocus} onClick={() => change({ groupFocus: !prefs.groupFocus, focus: false })}><Pilcrow aria-hidden size={32} /></button>}
       <div className="reader-papers" role="group" aria-label="바탕색">
         {(Object.keys(papers) as Paper[]).map(paper => <button key={paper} type="button" data-paper={paper} aria-label={papers[paper]}
           aria-pressed={prefs.paper === paper} onClick={() => change({ paper })}>

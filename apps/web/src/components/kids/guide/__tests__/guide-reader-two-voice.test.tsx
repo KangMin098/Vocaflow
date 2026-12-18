@@ -679,6 +679,44 @@ describe('두 벌 낭독', () => {
     expect(btn('한 문장').dataset.echo).toBe('idle')
   })
 
+  it('isolates a paragraph, follows the active sentence and stops expanded practice at its boundary', async () => {
+    const b = book(), play = vi.fn(), finish = vi.fn()
+    b.pages[0].text += '\n\nGood night.'
+    b.pages[0].voice!.push({ text: 'Good night.', story: null, clear: c('https://x/c3') })
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={finish} />))
+    const click = (label: string) => act(async () => btn(label).click())
+    const text = () => host.querySelector('.guide-reader-text')!.textContent
+    await click('읽기 설정')
+    await click('한 문장에 집중')
+    await click('한 문단에 집중')
+    expect(btn('한 문장에 집중').getAttribute('aria-pressed')).toBe('false')
+    await click('책 크게 보기')
+    expect(text()).toContain('I fly')
+    expect(text()).not.toContain('Good night')
+    const next = btn('다음 문단')
+    next.focus()
+    await act(async () => { next.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })) })
+    expect(document.activeElement).toBe(next)
+    expect(next.getAttribute('aria-disabled')).toBe('true')
+    await click('다음 문단')
+    expect(text()).toContain('Good night')
+    expect(text()).not.toContain('I fly')
+    await click('이전 문단')
+    play.mockClear()
+    await click('1번째 문단 듣고')
+    for (let i = 0; i < 2; i++) {
+      await act(async () => play.mock.calls[i][1].onEnd(true))
+      await click('다 말했어요')
+    }
+    expect(play.mock.calls.map(call => call[0])).toEqual(['https://x/c1', 'https://x/c2'])
+    expect(text()).not.toContain('Good night')
+    expect(finish).not.toHaveBeenCalled()
+    await click('이 쪽 다시 듣기')
+    for (let i = 0; i < 2; i++) await act(async () => play.mock.calls.at(-1)![1].onEnd(true))
+    expect(text()).toContain('Good night')
+    expect(btn('2번째 문단 듣기')).toBeTruthy()
+  })
+
   it('echoes a multi-sentence paragraph with speaking turns and stops before the next paragraph', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages[0].text += '\n\nGood night.'

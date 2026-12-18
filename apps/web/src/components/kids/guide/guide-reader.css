@@ -456,3 +456,9 @@
   .guide-reader .reader-primary:has(.reader-quick-echo) button{background-clip:padding-box;border:2px solid transparent;box-sizing:border-box}
   .reader-primary:has(.reader-quick-echo) .reader-through{width:64px;padding-inline:2px}
 }
+
+.guide-reader .reader-group-nav{gap:6px;max-width:100%;box-sizing:border-box}
+.guide-reader .reader-group-nav .reader-group-listen{padding:3px;align-content:center;gap:3px;font:800 15px/1.15 system-ui;background:#ffce43;color:#30234c}
+.guide-reader .reader-group-nav button{box-shadow:none}
+.reader-group-nav button[aria-disabled=true]{opacity:.55;cursor:default}
+.reader-group-nav button:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
