@@ -1,4 +1,4 @@
-import {fullMock} from './full-mock'
+import {additionalHearing,fullMock,mockCount} from './full-mock'
 import {apex33} from './apex33'
 import type { Unit } from './types'
 
@@ -52,7 +52,7 @@ const teach=[
   '일반 규칙 밑에 예외 조건을 붙이고 그 조건이 실제로 성립하는지 확인한다.',
   '계획, 전망, 결정 중 어느 단계인지 표시한다. 확정본과 초안이 충돌하면 판본부터 살핀다.',
 ]
-const count:Record<number,number>={33:8,34:6,35:8,36:8,37:4,38:8,39:6,40:6,41:6,42:8,43:6,44:6}
+const count:Record<number,number>={33:8,34:6,35:8,36:8,37:mockCount,38:8,39:6,40:6,41:6,42:8,43:6,44:6}
 function assemble(id:number,k:number,title:string,goal:string,teachText:string,tasks:T[],follow:string):Unit{
   const n=tasks.length
   return {id,title:(k+1)+' · '+title,goal,teach:teachText,steps:tasks.slice(0,n-2),a:tasks[n-2]!,b:tasks[n-1]!,follow}
@@ -384,6 +384,7 @@ function numbered(t:T,n:number,part='독해'):T{
  return {...t,text:part+' '+n+'번 · '+t.text,prompt:n+'번  '+t.prompt}
 }
 function exam(k:number){
+ if(k>=4)return fullMock(additionalHearing(k),k)
  const hearing=sounds.slice(k*17,k*17+17).map(([topic,audio,p,a,w],i)=>numbered(
    {...q(topic!,p+'에 해당하는 내용을 한국어로 적으세요.',a!,w!),audio:audio!},i+1,'듣기'))
  return fullMock(hearing,k)

@@ -4,10 +4,25 @@ import { round2 } from './mock-round2'
 import { round3 } from './mock-round3'
 import { round4 } from './mock-round4'
 
-const readings=[round1,round2,round3,round4]
+import { round5, hearing5 } from './mock-round5'
+import { round6, hearing6 } from './mock-round6'
+import { round7, hearing7 } from './mock-round7'
+
+import { round8, hearing8 } from './mock-round8'
+import { round9, hearing9 } from './mock-round9'
+import { round10, hearing10 } from './mock-round10'
+
+const readings=[round1,round2,round3,round4,round5,round6,round7,round8,round9,round10]
+const additions=[hearing5,hearing6,hearing7,hearing8,hearing9,hearing10]
+export const mockCount=readings.length
+export function additionalHearing(k:number){
+ const factory=additions[k-4]
+ if(!factory)throw Error('mock_hearing')
+ return factory()
+}
 const weight=(n:number)=>[6,12,16,24,30,32,34,37,39,41].includes(n)?3:2
 export function fullMock(hearing:Task[],k:number):Unit{
- if(hearing.length!==17||!Number.isInteger(k)||k<0||k>3)throw Error('mock_round')
+ if(hearing.length!==17||!Number.isInteger(k)||k<0||k>=mockCount)throw Error('mock_round')
  const items=hearing.map((a,i)=>({...a,prompt:a.prompt+' ['+weight(i+1)+'점]'}))
  if(k===3){
   items[8]!.prompt='9번  공연 중 정전이 일어난 직접 원인을 손상된 물체와 함께 한국어로 적으세요. ['+weight(9)+'점]'

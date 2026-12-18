@@ -5,6 +5,7 @@ import { catalog } from './catalog'
 import { StoryRecall } from './StoryRecall'
 import { PublisherPanel } from './PublisherPanel'
 import { sightCards } from './sight-cards'
+import { MockScores } from './MockScores'
 import { SightPractice } from './SightPractice'
 import { SkillCheck } from './SkillCheck'
 import { RangePlan } from './RangePlan'
@@ -111,6 +112,7 @@ export function FullPanel(){
    <p>내려받은 HTML을 브라우저에서 열고 {mode==='teacher'?'':'응답을 작성한 뒤 창을 닫기 전에 '}인쇄(Ctrl/⌘+P)에서 A4와 ‘PDF로 저장’을 선택하세요. 머리글·바닥글을 끄고 긴 글의 끝이 잘리지 않았는지 확인한 뒤 내 기기에 저장하세요.</p>
    <p>음원 {book.media.local}개 · 대본 대체 {book.media.missing}개</p>
    <iframe title="정규권 미리보기" sandbox="" className="w-full h-[560px]" srcDoc={book.files[mode]}/>
+   {profile.id===37&&<MockScores key={book.edition} units={book.units}/>}
    {profile.id!==37&&<><select aria-label="복습 단원" className={button+' max-w-full'} value={index} onChange={e=>setIndex(Number(e.target.value))}>{book.units.map((u,i)=><option key={i} value={i}>{i+1} {u.title}</option>)}</select>
    {profile.id===7&&<div className="space-y-2 rounded-lg border p-3">
     <button type="button" className={button} onClick={()=>save('everyEN-cards-'+book.digest.slice(0,12)+'.html',sightCards(book.units,book.digest))}>양면 낱말 카드 {book.report.headwords}장 받기</button>

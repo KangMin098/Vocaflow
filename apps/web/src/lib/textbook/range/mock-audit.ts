@@ -10,6 +10,7 @@ const reference=[5225,4928,5090,5273] // 2026 main, June, Sept; 2027 June
 const minWords=Math.min(...reference),maxWords=Math.max(...reference)
 export function mockAudit(units:Unit[]){
  const holds=new Set<string>()
+ const listening=new Set<string>()
  const windows=new Map<string,number>()
  const options:number[][]=[]
  const rounds=units.map((u,i)=>{
@@ -17,6 +18,16 @@ export function mockAudit(units:Unit[]){
   const hold=(s:string)=>holds.add((i+1)+'회 '+s)
   if(hear.some(t=>!t.audio)||read.some(t=>t.audio)||read.length!==28)hold('듣기 1~17번·독해 18~45번 순서 확인')
   if(hear.some(t=>/[?？.!。]\s*에 해당하는/u.test(t.prompt)))hold('듣기 발문과 지시문 연결 오류')
+  for(const [j,t] of items.entries()){
+   const order=j+1
+   if(!t.text.startsWith((order<=17?'듣기 ':'독해 ')+order+'번 · '))hold(order+'번 문항 순서 확인')
+   if((t.prompt.match(/\[[23]점\]/g)??[]).length!==1)hold(order+'번 배점 표시 확인')
+   if(order>17)continue
+   const script=tokens(t.audio??'').join(' ')
+   if(!script||listening.has(script))hold(order+'번 듣기 대본 누락 또는 중복')
+   listening.add(script)
+   if(script&&tokens(t.text+' '+t.prompt).join(' ').includes(script))hold(order+'번 학습지에 청취 원문 노출')
+  }
   const total=(a:Task[])=>a.reduce((n,t)=>n+points(t),0)
   if(total(hear)!==37||total(read)!==63||items.some(t=>!points(t)))hold('문항별 2·3점과 듣기 37점·독해 63점 확인')
   const keys=read.map(t=>Number(t.answer))
@@ -33,6 +44,20 @@ export function mockAudit(units:Unit[]){
    const choices=t.prompt.split(/\n[ \t]*[①②③④⑤][ \t]+/u).slice(1).map(x=>x.trim().replace(/\s+/g,' '))
    if(!/^[1-5]$/.test(t.answer)||choices.length!==5||choices.some(v=>!v)||new Set(choices).size!==5||
     marks.some((m,k)=>t.prompt.split('\n').filter(line=>/^\s*[①②③④⑤]\s+/.test(line))[k]?.trim()[0]!==m))hold((j+18)+'번 5개 보기·정답 번호 확인')
+   if(j+18===43&&/^\s*\(D\)/m.test(t.text)){
+    const orders=choices.map(option=>(option.match(/[A-D]/g)??[]).join(''))
+    if(new Set(orders).size!==5||orders.some(order=>[...order].sort().join('')!=='BCD'))hold('43번 도입부 제외 B·C·D 배열 확인')
+   }
+   if(j+18===44){
+    const tagged=t.text.split('\n').flatMap(line=>{
+     const part=line.match(/^\s*\(([A-D])\)/)?.[1]
+     return part?(line.match(/[①②③④⑤]/g)??[]).map(mark=>({part,mark})):[]
+    })
+    if(tagged.length&&(tagged.length!==5||tagged.some(({part,mark},q)=>{
+     const option=choices[q]??''
+     return mark!==marks[q]||/[①②③④⑤]/.test(option)||(/^[A-D]의/.test(option)&&!option.startsWith(part+'의'))
+    })))hold('44번 지문 표시와 보기 순서 확인')
+   }
    const body=passage(t)
    words+=body.length
    for(let p=0;p+20<=body.length;p++){

@@ -3,7 +3,7 @@ import {describe,it,expect} from 'vitest'
 import {fullUpper} from './full-upper'
 const norm=(x:string)=>x.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 describe('upper originals',()=>{
- it.each([16,6,8,8,4,8,6,6,6,8,6,6].map((n,i)=>[i+33,n]))('family %i has %i units',(id,n)=>{
+ it.each([16,6,8,8,10,8,6,6,6,8,6,6].map((n,i)=>[i+33,n]))('family %i has %i units',(id,n)=>{
  const units=fullUpper(id!)
  expect(units.length).toBe(n)
  const texts=new Set<string>()
