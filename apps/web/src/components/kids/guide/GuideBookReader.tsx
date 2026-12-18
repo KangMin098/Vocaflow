@@ -525,6 +525,8 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   if (!current) return null
   // 쪽 단위 음성에는 문장 경계가 없다. 전체 글을 보여 주고, 정지 후 문장 탐색을 다시 연다.
   const single = focused && !(queue !== null && !aligned && !sentenceTimings?.[page]?.length)
+  // 한 문장만 크게 읽을 때도 사용자가 고른 글자 배율을 유지한다.
+  const minFont = expanded && mode !== 'alone' && (single || sentences.length === 1) ? 30 : 24
   function moveSentence(i: number) {
     interrupt()
     recorder.cancel()
@@ -676,7 +678,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         }} />)}
       {mode === 'walk' && (koreanChildText(island) ? <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>
         : <p className="guide-reader-walk" role="note" aria-label="그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐."><Pointer size={40} aria-hidden /></p>)}
-      {visibleText && <figcaption ref={rangeText} className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined} style={{ fontSize: `calc(clamp(24px, 3vw, 34px) * ${prefs.size})` }}>
+      {visibleText && <figcaption ref={rangeText} className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined} style={{ fontSize: `calc(clamp(${minFont}px, 3vw, 34px) * ${prefs.size})` }}>
         {range ? <div className="reader-range" role="group" aria-label="되풀이할 문장 고르기">
           {sentences.map((sentence, i) => {
             const split = segments.boundaries.includes(i)

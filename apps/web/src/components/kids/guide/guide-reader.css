@@ -9,6 +9,8 @@
 .guide-reader-picture{width:100%;height:52vh;max-width:100%;max-height:52vh;border-radius:18px;object-fit:contain}
 .reader-art{position:relative;display:grid;width:100%;min-width:0}
 .reader-art .reader-art-open{position:absolute;right:0;bottom:0;width:64px;height:64px;display:grid;place-items:center;color:#fff;background:transparent;border:0;cursor:zoom-in}
+.guide-reader .reader-art .reader-art-open{inset:0;width:100%;height:100%;min-height:64px;min-width:64px;place-items:end;padding:10px;box-sizing:border-box;border-radius:18px}
+.guide-reader .reader-art .reader-art-open:focus-visible{outline-color:#fff;outline-offset:-6px;box-shadow:inset 0 0 0 8px #211f42}
 .reader-art .reader-art-retry{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;min-width:64px;justify-self:center;padding:0 18px;background:#e9e6f7;color:#302d52;border:0;border-radius:18px;cursor:pointer}
 .reader-art .reader-art-retry:focus-visible{outline:3px solid #176cb4;outline-offset:-4px}
 .reader-art-open svg{box-sizing:content-box;background:#232340ea;border-radius:50%;padding:8px;box-shadow:0 0 0 2px white}
