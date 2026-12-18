@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/BookLibrary.tsx
 'use client'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, BookOpen, ChartNoAxesColumn, Compass, Headphones, Library, Mic, X } from 'lucide-react'
+import { ArrowLeft, BookOpen, ChartNoAxesColumn, Compass, Headphones, Library, Mic, Search, X } from 'lucide-react'
 import type { GuideBook, BookReadMode } from './guide-types'
 import type { ShelfMode } from './reader-modes'
 import { lastPage } from './reading-place'
@@ -83,12 +83,23 @@ export function BookLibrary({ today, child, busy, books, next, trials, select, s
   return <>
     <button type="button" className="folio-launch" onClick={() => { setId(''); setShow(true) }}><Library /> My bookshelf</button>
     {active && <dialog className="folio-library" ref={dialog} onCancel={() => setShow(false)} aria-label="My bookshelf">
-      <nav><button aria-pressed={!progress} onClick={() => { setId(''); setProgress(false) }}><Library />Books</button>
-        <button aria-pressed={progress} onClick={() => { setId(''); setProgress(true) }}><ChartNoAxesColumn />Progress</button>
-        <button aria-label="Close library" onClick={() => setShow(false)}><X /></button></nav>
-      <main><header>{current && <button aria-label="Back to books" onClick={() => setId('')}><ArrowLeft /></button>}
+      <svg className="folio-hills" aria-hidden="true" viewBox="0 0 1200 150" preserveAspectRatio="none">
+        <circle cx="956" cy="91" r="53" fill="#f6ca7d" />
+        <path fill="#e7dfc0" d="M0 75Q160 20 381 98T810 80Q1004 43 1200 104V150H0Z" />
+        <path fill="#c4d5bf" d="M0 49C240 43 285 166 543 112S869 136 1200 28V150H0Z" />
+        <path fill="#89b7a6" d="M0 83Q94 55 276 128T702 139Q980 156 1200 68V150H0Z" />
+        <path fill="#477e70" d="M0 114Q80 97 232 150H0ZM939 150Q1048 144 1200 98V150Z" />
+        <path fill="none" stroke="#577369" strokeLinecap="round" strokeWidth="3" d="M817 42q8-1 14 6 3-8 12-10m15-16q6 0 10 5 3-6 8-7" />
+      </svg>
+      <header>{current ? <button aria-label="Back to books" onClick={() => setId('')}><ArrowLeft /></button>
+        : <BookOpen className="folio-emblem" aria-hidden />}
         <h1 tabIndex={-1} ref={heading}>{current ? 'Book details' : progress ? 'My reading' : 'My bookshelf'}</h1>
-        {!current && <input type="search" aria-label="Search my books" placeholder="Search books" value={term} onChange={e => setTerm(e.target.value)} />}</header>
+        <nav><button aria-pressed={!progress} onClick={() => { setId(''); setProgress(false) }}><Library />Books</button>
+          <button aria-pressed={progress} onClick={() => { setId(''); setProgress(true) }}><ChartNoAxesColumn />Progress</button></nav>
+        {!current && <label><Search aria-hidden /><input type="search" aria-label="Search my books" placeholder="Search books" value={term} onChange={e => setTerm(e.target.value)} /></label>}
+        <button aria-label="Close library" onClick={() => setShow(false)}><X /></button>
+      </header>
+      <main>
         {current ? <div className="folio-details"><div>{cover(current)}</div><section>{info(current)}
           <h2>{current.title}</h2>{actions(current)}
           <div className="folio-scenes">{current.pages.slice(0, 3).map((scene, i) =>

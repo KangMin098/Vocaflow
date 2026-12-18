@@ -3,22 +3,13 @@
 @media (orientation:landscape) and (min-width:960px){
 .play-guide-home .folio-launch,.folio-library button{display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;min-width:64px;min-height:64px;border:0;border-radius:14px;background:#e4ebde;color:#264c3e;padding:12px 18px;font:600 17px/1.3 system-ui}
 .play-guide-home .folio-launch{background:#285d4c;color:white;align-self:center}
-dialog.folio-library[open]{position:fixed;inset:0;margin:0;padding:0;max-width:none;max-height:none;width:100vw;height:100dvh;border:0;display:grid;grid-template-columns:108px minmax(0,1fr);background:#f5f5ef;color:#243a33;text-align:left;font:17px system-ui}
-.folio-library nav{display:flex;flex-direction:column;gap:18px;background:#272b43;padding:32px 8px}
-.folio-library nav button{flex-direction:column;background:none;color:white;font-size:14px;padding:12px 0}
-.folio-library nav button:last-child{margin-top:auto}
-.folio-library nav button[aria-pressed=true]{background:#454d69}
-.folio-library main{padding:3vh 4vw;overflow:auto}
-.folio-library header{display:flex;align-items:center;gap:18px;padding:14px 0 28px;border-bottom:1px solid #cfd7c9;margin-bottom:4vh}
 .folio-library h1,.folio-library h2{font:normal clamp(32px,3.5vw,58px)/1.15 Georgia,serif;margin:0}
-.folio-library input{margin-left:auto;min-height:64px;width:29%;color:#243a33;background:white;border:1px solid #9eaf9f;border-radius:14px;padding:12px 18px;font-size:18px}
 .folio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
 .folio-library article>button{background:none;padding:0;text-align:left;justify-content:start;font:24px Georgia,serif}
 .folio-grid article>button{width:100%;flex-direction:column;align-items:start;gap:22px}
-.folio-grid img{width:100%;height:39dvh;object-fit:contain;object-position:bottom;filter:drop-shadow(3px 7px 5px #26362922)}
+.folio-grid img{object-fit:contain;object-position:bottom}
 .folio-library small{display:block;font:16px/1.6 system-ui;color:#506752;margin-top:8px}
 .folio-details{display:grid;grid-template-columns:47% 1fr;gap:4vw;align-items:center}
-.folio-details>div{padding:24px;background:#e6ebde;border-radius:22px}
 .folio-details>div img{width:100%;height:58dvh;object-fit:contain}
 .folio-details h2{margin:18px 0 32px}
 .folio-actions,.folio-scenes,.folio-log article{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
@@ -72,10 +63,8 @@ dialog.folio-library[open]{position:fixed;inset:0;margin:0;padding:0;max-width:n
 .folio-continue h2{font-size:28px;margin:6px 0}
 .folio-continue progress{width:80%;height:10px;accent-color:#285d4c}
 .folio-continue button{background:#285d4c;color:white}
-.folio-continue+.folio-grid img{height:28dvh}
 .folio-grid:has(article:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .folio-grid:has(article:nth-child(2):last-child) article>button{align-items:center}
-.folio-grid:has(article:nth-child(2):last-child) img{height:43dvh}
 .folio-library .folio-grid article>button:hover,.folio-log article>button:hover{color:#285d4c;text-decoration:underline}
 }
 
@@ -109,16 +98,14 @@ dialog.folio-library[open]{position:fixed;inset:0;margin:0;padding:0;max-width:n
   .play-guide-flow .guide-reader:not([data-tools]) .reader-primary{gap:18px}
   .play-guide-flow .guide-reader .reader-primary .reader-replay{height:72px;width:72px}
   .folio-library .folio-grid article>button{align-items:center;text-align:center}
-  .folio-library .folio-grid img{height:44dvh}
   .folio-library .folio-grid article>button span{font:normal 26px/1.2 Georgia,serif}
   .folio-library .folio-grid article>button:hover{text-decoration:none}
   .folio-library .folio-grid article>button:hover img{filter:drop-shadow(4px 10px 9px #24372935)}
   .folio-library .folio-log progress{display:block;accent-color:#285d4c;width:230px;height:10px;margin-top:14px}
-  .folio-library .folio-log .folio-open{background:#285d4c;color:white;padding-inline:32px}
+  .folio-library .folio-log .folio-open{background:#285d4c;color:white;padding-inline:32px;font:600 17px system-ui}
   .folio-library .folio-log article{padding:12px 0}
   .folio-library .folio-log article>button{gap:26px}
   .folio-library .folio-log img{height:106px}
-  .folio-library .folio-continue+.folio-grid img{height:30dvh}
   .play-guide-flow.stem-flow .stem-board{padding:22px 36px;background:transparent;border:none;max-width:1420px}
   .stem-flow .stem-board .stem-choices button{box-shadow:none;border:2px solid #d9e1d6;border-radius:18px;padding:12px;background:white;color:#244837}
   .stem-flow .stem-board .stem-choices button[aria-pressed=true]{border:3px solid #285d4c;background:#e4ebde;color:#214d37}
@@ -130,19 +117,53 @@ dialog.folio-library[open]{position:fixed;inset:0;margin:0;padding:0;max-width:n
 }
 
 @media (orientation:landscape) and (min-width:960px){
-  dialog.folio-library[open]{background:#f8f6ee;color:#233d34}
-  .folio-library nav{background:#163f38}
-  .folio-library nav button[aria-pressed=true]{background:#f3c867;color:#20382f}
-  .folio-library header{border-color:#dcd9c9}
-  .folio-library .folio-grid{column-gap:3vw;row-gap:38px;overflow:clip;padding:10px 6px 26px}
-  .folio-library .folio-grid article{position:relative;min-width:0}
-  .folio-library .folio-grid article>button{gap:34px}
-  .folio-library .folio-grid article>button span{position:relative;align-self:stretch}
-  .folio-library .folio-grid article>button span::before{content:"";position:absolute;left:-2vw;right:-2vw;top:-34px;height:9px;background:#dbbc8c;border-bottom:4px solid #ba9367;box-shadow:0 7px 10px #4f3d231a;pointer-events:none}
-  .folio-library .folio-grid img{width:91%;height:43dvh;filter:drop-shadow(3px 5px 4px #52391625)}
-  .folio-library input{background:#fffdf8;border-color:#cfcdbc}
-  .folio-library .folio-continue{background:#e6ebda}
-  .folio-library .folio-details>div{background:#e8eadc}
-  .play-guide-flow .guide-reader:not([data-night]) .guide-reader-page{outline:0}
-  .play-guide-flow .guide-reader .reader-primary:has(.reader-through)::before{font:600 16px system-ui}
+  dialog.folio-library[open] {
+    position:fixed;inset:0;margin:0;padding:0;max-width:none;max-height:none;
+    width:100vw;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);
+    background:#fffaf0;color:#183e38;border:0;text-align:left;font:17px system-ui;
+  }
+  .folio-hills {position:absolute;bottom:0;width:100%;height:16dvh;pointer-events:none}
+  .folio-library:has(.folio-log,.folio-continue,.folio-details,.folio-grid article:nth-child(4)) .folio-hills {display:none}
+  .folio-library header {display:flex;align-items:center;gap:1.3vw;margin:0 4vw;padding:2.6vh 0;border-bottom:1px solid #e4dcca}
+  .folio-emblem {width:42px;height:42px;color:#af542b;stroke-width:1.7}
+  .folio-library header h1 {font-size:clamp(29px,3vw,48px);margin-right:auto;letter-spacing:-.025em}
+  .folio-library nav {display:flex;gap:4px}
+  .folio-library header button {background:transparent;border-radius:32px;padding:0 1.4vw}
+  .folio-library header>button {padding:0;background:#f1ebdb}
+  .folio-library nav button[aria-pressed=true] {background:#205849;color:white}
+  .folio-library header label {display:flex;align-items:center;gap:10px;border:1px solid #ded4bf;background:#fffdf8;border-radius:34px;padding:0 18px;width:20vw}
+  .folio-library header input {background:none;width:100%;min-width:0;font:17px system-ui;border:0;color:inherit;height:64px}
+  .folio-library main {position:relative;overflow:auto;padding:4vh 5vw 5vh}
+  .folio-library main:has(>.folio-grid:only-child):not(:has(article:nth-child(4))) {padding-top:8vh;padding-bottom:16vh}
+  .folio-library .folio-grid {column-gap:4vw;row-gap:40px}
+  .folio-library .folio-grid article {min-width:0}
+  .folio-library .folio-grid article>button {gap:28px}
+  .folio-library .folio-grid img {width:100%;height:42dvh;filter:drop-shadow(0 12px 9px #59300c26)}
+  .folio-library .folio-grid article>button span {text-wrap:balance;font-size:clamp(21px,2.15vw,36px)}
+  .folio-library .folio-grid:has(article:only-child) {grid-template-columns:minmax(0,40%);justify-content:center}
+  .folio-library .folio-grid:has(article:nth-child(2):last-child) {padding-inline:6vw}
+  .folio-library .folio-continue+.folio-grid img {height:31dvh}
+  .folio-library .folio-details {margin-top:2vh}
+  .folio-library .folio-details>div {padding:0;background:none;filter:drop-shadow(0 15px 12px #59300c22)}
+  .folio-library .folio-details h2 {font-size:clamp(36px,4.7vw,72px);letter-spacing:-.03em;text-wrap:balance}
+  .folio-library .folio-scenes {border-top:1px solid #e4dcca;padding-top:3vh;gap:4%}
+  .folio-library .folio-scenes img {width:30%;height:13dvh}
+  .folio-library .folio-continue {background:#ebefdf}
+  .folio-library .folio-actions button,.folio-library .folio-open,.folio-library .folio-continue button {border-radius:32px}
+  .play-guide-flow:has(>.guide-reader:not([data-night])) {background:#f5efdf!important}
+  .play-guide-flow .guide-reader:not([data-night]):not([data-expanded]) .guide-reader-page:has(.guide-reader-text):has(.reader-art) {
+    grid-template-columns:50% minmax(0,1fr);border:0;border-radius:10px;
+    box-shadow:0 2px #e4dccc,0 4px #fffdfa,0 5px #e1d6c3,0 9px 14px #65431318;
+    background-image:linear-gradient(90deg,transparent 46%,#7959360d 49.6%,#79593621 50%,#7959360a 51%,transparent 55%);
+  }
+  .play-guide-flow .guide-reader:not([data-expanded]) .guide-reader-page:has(.reader-art) .guide-reader-text {padding-inline:4vw 2vw}
+  .play-guide-flow .guide-reader:not([data-night]) .reader-transport,
+  .play-guide-flow .guide-reader:not([data-night]) .reader-transport button:not(:first-child),
+  .play-guide-flow .guide-reader:not([data-night]) .folio-tools {background:transparent}
+  .play-guide-flow .guide-reader:not([data-night]) .folio-tools[aria-expanded=true] {background:#285d4c}
+  .play-guide-flow .guide-reader:not([data-night]) .reader-primary {margin-top:5px}
+  .play-guide-flow .guide-reader:not([data-night]) .reader-primary button.reader-turn:not(.reader-replay):not([aria-pressed=true]) {background:#fffaf0}
+  .play-guide-flow .guide-reader:not([data-night]) .reader-primary .reader-through {border-radius:36px}
+  .play-guide-flow .guide-reader:not([data-night]) .reader-primary .reader-through[aria-pressed=true] {background:#285d4c;color:white}
+  .play-guide-flow .guide-reader:not([data-night]) .guide-reader-sentence[data-lit] {text-decoration-color:#e2a13e;text-decoration-thickness:.11em}
 }
