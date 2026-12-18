@@ -3,17 +3,35 @@ import { round1 } from './mock-round1'
 import { round2 } from './mock-round2'
 import { round3 } from './mock-round3'
 import { round4 } from './mock-round4'
-
 import { round5, hearing5 } from './mock-round5'
 import { round6, hearing6 } from './mock-round6'
 import { round7, hearing7 } from './mock-round7'
-
 import { round8, hearing8 } from './mock-round8'
 import { round9, hearing9 } from './mock-round9'
 import { round10, hearing10 } from './mock-round10'
+import { round11, hearing11 } from './mock-round11'
+import { round12, hearing12 } from './mock-round12'
+import { round13, hearing13 } from './mock-round13'
+import { round14, hearing14 } from './mock-round14'
+import { round15, hearing15 } from './mock-round15'
+import { round16, hearing16 } from './mock-round16'
+import { round17, hearing17 } from './mock-round17'
+import { round18, hearing18 } from './mock-round18'
+import { round19, hearing19 } from './mock-round19'
+import { round20, hearing20 } from './mock-round20'
+import { round21, hearing21 } from './mock-round21'
+import { round22, hearing22 } from './mock-round22'
+import { round23, hearing23 } from './mock-round23'
+import { round24, hearing24 } from './mock-round24'
+import { round25, hearing25 } from './mock-round25'
+import { round26, hearing26 } from './mock-round26'
+import { round27, hearing27 } from './mock-round27'
+import { round28, hearing28 } from './mock-round28'
+import { round29, hearing29 } from './mock-round29'
+import { round30, hearing30 } from './mock-round30'
 
-const readings=[round1,round2,round3,round4,round5,round6,round7,round8,round9,round10]
-const additions=[hearing5,hearing6,hearing7,hearing8,hearing9,hearing10]
+const readings=[round1,round2,round3,round4,round5,round6,round7,round8,round9,round10,round11,round12,round13,round14,round15,round16,round17,round18,round19,round20,round21,round22,round23,round24,round25,round26,round27,round28,round29,round30]
+const additions=[hearing5,hearing6,hearing7,hearing8,hearing9,hearing10,hearing11,hearing12,hearing13,hearing14,hearing15,hearing16,hearing17,hearing18,hearing19,hearing20,hearing21,hearing22,hearing23,hearing24,hearing25,hearing26,hearing27,hearing28,hearing29,hearing30]
 export const mockCount=readings.length
 export function additionalHearing(k:number){
  const factory=additions[k-4]

@@ -1,3 +1,4 @@
+import {mockSheet} from './mock-sheet'
 import {mockScore} from './mock-score'
 import {describe,expect,it} from 'vitest'
 import {fullUpper} from './full-upper'
@@ -12,8 +13,12 @@ describe('mock forms',()=>{
  it('measures each form with the same passage-only rule and scoring scale',()=>{
   const audit=mockAudit(fullUpper(37))
   expect(audit.blockers).toEqual([])
-  expect(audit.rounds).toHaveLength(10)
+  expect(audit.rounds).toHaveLength(30)
   for(const r of audit.rounds){
+   expect(r.passages).toBe(25)
+   expect(r.blankLoad).toHaveLength(4)
+   expect(r.blankLoad.every(b=>b.words>=75&&b.longPercent>=0&&b.longPercent<=100)).toBe(true)
+   expect(r.uniqueWords).toBeLessThan(r.words)
    expect(r.hearingPoints).toBe(37)
    expect(r.readingPoints).toBe(63)
    expect(r.words).toBeGreaterThanOrEqual(4928)
@@ -80,4 +85,35 @@ it('keeps missing and unusable answers separate from scored blanks',()=>{
   expect(score.listening.retry).toEqual([6])
   expect(score.reading.retry).toEqual([45])
  }
+})
+
+it('exports just the selected complete form and fails closed across modes',()=>{
+ const section=(i:number)=>'<section id="u'+i+'"><aside></aside>'+Array.from({length:45},(_,j)=>
+  '<article>'+(j<17?'<audio controls></audio>':'')+'<textarea rows="1"></textarea></article>').join('')+'</section>'
+ const html='<title>exam</title><nav><a href="#u0">1</a><a href="#u1">2</a></nav>'+section(0)+section(1)
+ const single=mockSheet(html,2,false)
+ expect(single).not.toContain('u0')
+ expect(single).toContain('id="u1"')
+ expect(()=>mockSheet(html,0,false)).toThrow()
+ expect(()=>mockSheet(html,1,true)).toThrow()
+ expect(()=>mockSheet(html.replace('<audio ','<span '),1,false)).toThrow()
+ expect(()=>mockSheet(html.replace('rows="1">','rows="1">답안·관찰 예'),1,false)).toThrow()
+})
+
+it('blocks divergent shared passages and unrelated duplicate passages',()=>{
+ const u=fullUpper(37)
+ u[0]!.steps[41]!.text+=' Added sentence.'
+ u[1]!.a.text+=' A different ending.'
+ const unit=u[2]!
+ unit.steps[19]!.text=unit.steps[18]!.text.replace('19번','20번')
+ expect(mockAudit(u).blockers).toEqual(expect.arrayContaining([
+  '1회 42번 공유 지문 내용 불일치','2회 44번 공유 지문 내용 불일치','3회 20번 별도 문항에 동일 지문 사용'
+ ]))
+})
+
+it('checks listening headings across positions without the printed number',()=>{
+ const u=fullUpper(37)
+ const tasks=u[0]!.steps
+ tasks[1]!.text=tasks[0]!.text.replace('1번','2번')
+ expect(mockAudit(u).blockers).toContain('1회 2번 듣기 제목 누락 또는 중복')
 })

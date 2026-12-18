@@ -11,6 +11,7 @@ const minWords=Math.min(...reference),maxWords=Math.max(...reference)
 export function mockAudit(units:Unit[]){
  const holds=new Set<string>()
  const listening=new Set<string>()
+ const captions=new Set<string>()
  const windows=new Map<string,number>()
  const options:number[][]=[]
  const rounds=units.map((u,i)=>{
@@ -23,6 +24,9 @@ export function mockAudit(units:Unit[]){
    if(!t.text.startsWith((order<=17?'듣기 ':'독해 ')+order+'번 · '))hold(order+'번 문항 순서 확인')
    if((t.prompt.match(/\[[23]점\]/g)??[]).length!==1)hold(order+'번 배점 표시 확인')
    if(order>17)continue
+   const caption=t.text.replace(/^듣기 \d+번 · /,'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+   if(!caption||captions.has(caption))hold(order+'번 듣기 제목 누락 또는 중복')
+   captions.add(caption)
    const script=tokens(t.audio??'').join(' ')
    if(!script||listening.has(script))hold(order+'번 듣기 대본 누락 또는 중복')
    listening.add(script)
@@ -38,7 +42,8 @@ export function mockAudit(units:Unit[]){
    if(Math.max(...shifts)>=20)hold((j+1)+'회와 정답 배열 반복·규칙 이동')
   }
   options.push(keys)
-  let words=0
+  let words=0,uniqueWords=0
+  const bodies=new Map<string,number>()
   const shared=new Set<number>()
   for(const [j,t] of read.entries()){
    const choices=t.prompt.split(/\n[ \t]*[①②③④⑤][ \t]+/u).slice(1).map(x=>x.trim().replace(/\s+/g,' '))
@@ -60,6 +65,15 @@ export function mockAudit(units:Unit[]){
    }
    const body=passage(t)
    words+=body.length
+   const num=j+18
+   const group=num===42?41:num>=44?43:num
+   const key=body.join(' ')
+   if(!key)hold(num+'번 영어 본문 누락')
+   if(group===num){
+    if(bodies.has(key))hold(num+'번 별도 문항에 동일 지문 사용')
+    else {bodies.set(key,num);uniqueWords+=body.length}
+   }else if(bodies.get(key)!==group)hold(num+'번 공유 지문 내용 불일치')
+
    for(let p=0;p+20<=body.length;p++){
     const s=body.slice(p,p+20).join(' ')
     const prior=windows.get(s)
@@ -69,7 +83,11 @@ export function mockAudit(units:Unit[]){
   }
   if(shared.size)hold('다른 회차와 20단어 이상 연속 중복 '+[...shared].join(', ')+'번')
   if(words<minWords||words>maxWords)hold('독해 분량 '+words+'단어 · 내부 대조 범위 '+minWords+'~'+maxWords)
-  return {words,hearingPoints:total(hear),readingPoints:total(read),buckets,shared:[...shared]}
+  const blankLoad=read.slice(13,17).map(t=>{
+   const text=passage(t)
+   return {words:text.length,longPercent:text.length?Math.round(text.filter(word=>word.length>=8).length*1000/text.length)/10:0}
+  })
+  return {blankLoad,words,uniqueWords,passages:bodies.size,hearingPoints:total(hear),readingPoints:total(read),buckets,shared:[...shared]}
  })
  return {rounds,blockers:[...holds],minWords,maxWords}
 }

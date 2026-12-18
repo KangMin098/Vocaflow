@@ -5,6 +5,7 @@ import { catalog } from './catalog'
 import { StoryRecall } from './StoryRecall'
 import { PublisherPanel } from './PublisherPanel'
 import { sightCards } from './sight-cards'
+import { mockSheet } from './mock-sheet'
 import { MockScores } from './MockScores'
 import { SightPractice } from './SightPractice'
 import { SkillCheck } from './SkillCheck'
@@ -22,6 +23,7 @@ function save(file:string,data:unknown){
  a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 export function FullPanel(){
+ const [round,setRound]=useState(1)
  const [reader,setReader]=useState<'choose'|'read'|'recall'>('choose')
  const [ready,setReady]=useState(false)
  useEffect(()=>{setReady(true)},[])
@@ -31,11 +33,15 @@ export function FullPanel(){
  async function request(action:string,input:Record<string,unknown>={}){
   const r=await fetch('/api/admin/csat/local-production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,id,kind,action:'studio.full.'+action})})
   const data=await r.json()
+  if(!r.ok&&action==='preview'&&r.status===422){
+   if(data.error==='studio_not_passed')throw Error('내용 검수에서 보류된 판본입니다. 보류 사유를 확인하고 원고를 수정하세요.')
+   throw Error('판본을 열 수 없습니다. 판본 ID, Claude Code 검수 완료 여부, 다른 관리자의 검수 결과 반영 여부를 확인하세요.')
+  }
   if(!r.ok)throw Error(data.error==='studio_self'?'제작자와 다른 관리자 계정이 필요합니다.':'판본과 검수 상태를 확인하세요. '+data.error)
   return data
  }
  async function run(action:string,input?:Record<string,unknown>){
-  setBusy(true);setMsg('처리 중…');setBook(undefined);setIndex(0);setReader('choose');setMode('student');setReport(undefined)
+  setBusy(true);setMsg('처리 중…');setBook(undefined);setIndex(0);setRound(1);setReader('choose');setMode('student');setReport(undefined)
   try{
    const d=await request(action,input)
    if(d.report)setReport(d.report)
@@ -95,7 +101,7 @@ export function FullPanel(){
    </details>}
    {report.comparison&&<details open><summary>모의고사 회차별 비교</summary>
     <p>기출 4회 표본의 독해 분량은 {report.comparison.minWords}~{report.comparison.maxWords}단어입니다. 지문은 문항마다 집계하며 분량만으로 난도나 학습 효과를 판정하지 않습니다.</p>
-    {report.comparison.rounds.map((r,i)=><p key={i}>{i+1}회 · 독해 {r.words}단어 · 듣기 {r.hearingPoints}점 · 독해 {r.readingPoints}점 · 정답 ①~⑤ 분포 {r.buckets.join(' / ')} · 다른 회차와 20단어 이상 연속 중복 {r.shared.length}문항</p>)}
+    {report.comparison.rounds.map((r,i)=><p key={i}>{i+1}회 · 문항별 합계 {r.words}단어 · 중복 제외 {r.passages}지문 {r.uniqueWords}단어 · 듣기 {r.hearingPoints}점 · 독해 {r.readingPoints}점 · 정답 ①~⑤ 분포 {r.buckets.join(' / ')} · 다른 회차와 20단어 이상 연속 중복 {r.shared.length}문항<br/>빈칸 31~34번 지문 길이와 8자 이상 단어 비율 · {r.blankLoad.map(b=>b.words+'단어 ('+b.longPercent+'%)').join(' / ')}</p>)}
    </details>}
    <details><summary>편집 기준과 출고 보류 사유</summary>{[...report.requirements,...report.gaps].map((s,i)=><p key={i}>{s}</p>)}</details></>}
   {book&&profile.id===15&&<div className="flex flex-wrap items-center gap-2">
@@ -107,6 +113,18 @@ export function FullPanel(){
   {book&&<div hidden={profile.id===15&&reader!=='read'} className="space-y-3">
    <div className="flex flex-wrap gap-2">{Object.keys(book.files).map(k=><button type="button" key={k} className={button} onClick={()=>setMode(k)} aria-pressed={mode===k}>{{student:'학습용',teacher:'지도안',a:'평가 A',b:'평가 B'}[k as 'student'|'teacher'|'a'|'b']}</button>)}
     <button type="button" className={button} onClick={()=>save(['everyEN',profile.id,mode,book.id,book.digest.slice(0,12),book.edition.slice(0,12)].join('-')+'.html',book.files[mode])}>{downloadLabel[mode]} HTML 다운로드</button></div>
+   {profile.id===37&&<div className="flex flex-wrap items-center gap-2">
+    <label>개별 출력 회차 <select className={button} value={round} onChange={e=>setRound(Number(e.target.value))}>
+     {book.units.map((_,i)=><option key={i} value={i+1}>{i+1}회</option>)}
+    </select></label>
+    {(['student','teacher'] as const).map(role=><button key={role} type="button" className={button}
+     disabled={book.media.missing>0}
+     onClick={()=>{
+      try{save(['everyEN',37,role,round,book.edition.slice(0,12)].join('-')+'.html',mockSheet(book.files[role]!,round,role==='teacher'))}
+      catch{setMsg('회차별 문항과 음원을 확인할 수 없어 개별 출력을 중단했습니다.')}
+     }}>{round}회 {role==='student'?'학생용':'교사용'}만 받기</button>)}
+    {book.media.missing>0&&<p>모든 음원 연결 후 회차별 출력이 가능합니다.</p>}
+   </div>}
    <p>원고 {book.digest.slice(0,12)} · 출력 판본 {book.edition.slice(0,12)}</p>
    <p>미리보기 응답은 저장되지 않으며 내려받은 파일의 응답란은 비어 있습니다. 이름·연락처 등 개인정보를 적지 마세요.</p>
    <p>내려받은 HTML을 브라우저에서 열고 {mode==='teacher'?'':'응답을 작성한 뒤 창을 닫기 전에 '}인쇄(Ctrl/⌘+P)에서 A4와 ‘PDF로 저장’을 선택하세요. 머리글·바닥글을 끄고 긴 글의 끝이 잘리지 않았는지 확인한 뒤 내 기기에 저장하세요.</p>
