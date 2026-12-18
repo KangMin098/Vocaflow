@@ -167,7 +167,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
   }, [active])
   return <div className="reader-highlights">
     <button ref={opener} type="button" aria-label="문장 표시와 모아 듣기, 문장 찾기" aria-haspopup="dialog" disabled={disabled}
-      onClick={() => { search(''); setView('page'); dialog.current?.showModal() }}>
+      onClick={() => { search(''); setView('page') }}>
       <Highlighter aria-hidden />{saved.length > 0 && saved.length}<Search aria-hidden size={20} />
     </button>
     <dialog ref={dialog} aria-label="표시한 문장" onCancel={e => { e.preventDefault(); e.stopPropagation(); close() }}

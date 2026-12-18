@@ -10,7 +10,7 @@ import path from 'node:path'
 
 const web = path.resolve(__dirname, '..'), root = path.resolve(web, '../..')
 const requireTool = createRequire(path.join(web, 'package.json'))
-const shotDir = path.join(root, 'output/play-guide-walk')
+const shotDir = path.join(root, 'output/play-guide-walk', process.env.PLAY_GUIDE_WEBKIT === '1' ? 'webkit' : '')
 const MIME: Record<string, string> = { '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' }
 let script: string, css: string
 
@@ -463,6 +463,12 @@ test('STEM 예측 → 읽기 → 장면 순서 → 근거 → 말하고 쓰기',
   await page.setViewportSize({ width: 820, height: 1180 })
   await page.getByLabel('문장 1').fill('She checks the map.')
   await page.evaluate(() => {
+    // 권한 대기 중 취소만 시험한다. 녹음 API가 없는 브라우저도 같은 대기 상태를 만든다.
+    if (typeof MediaRecorder === 'undefined') {
+      Object.defineProperty(window, 'MediaRecorder', { configurable: true, value: class {
+        constructor() { throw new Error('권한을 받기 전에 녹음을 시작했습니다') }
+      } })
+    }
     Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia: () => new Promise(() => {}) } })
   })
   await page.getByRole('button', { name: '말해 보기' }).click()

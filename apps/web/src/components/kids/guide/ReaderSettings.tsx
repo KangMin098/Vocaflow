@@ -102,6 +102,7 @@ export function ReaderSettings({ prefs, change, audio, echo, text, sentence, gro
     <button type="button" ref={trigger} aria-label={expanded ? '읽기 도구 다시 보기' : '읽기 설정'}
       aria-expanded={expanded ? undefined : open} aria-controls={open ? panel : undefined} aria-haspopup={expanded ? undefined : 'dialog'}
       onClick={() => {
+        trigger.current?.focus({ preventScroll: true })
         if (expanded) { expand?.(false); return }
         if (open) { close(); return }
         setOpen(true)

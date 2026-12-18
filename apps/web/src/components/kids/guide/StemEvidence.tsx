@@ -146,7 +146,7 @@ export function StemPicks({ book, question, picks, prediction, revisit }: {
     typeof before === 'number' && typeof after === 'number' &&
     prediction.question.choices.length === question.choices.length &&
     prediction.question.choices.every(choice => question.choices.includes(choice))) {
-    const scene = (label: string, page: number) => <button type="button" onClick={() => revisit(page)}
+    const scene = (label: string, page: number) => <button type="button" aria-haspopup="dialog" onClick={event => { event.currentTarget.focus({ preventScroll: true }); revisit(page) }}
       aria-label={`${label}, ${page}쪽 다시 보기`}>
       <b>{label}</b><img src={book.pages[page - 1].image} alt="" /><span><BookOpen size={19} aria-hidden />{page}쪽</span>
     </button>
@@ -159,7 +159,7 @@ export function StemPicks({ book, question, picks, prediction, revisit }: {
   return <div className="stem-picks" role="group" aria-label="내가 고른 답">
     <b>내 선택</b>
     {picks.map((value, i) => question.pictures && typeof value === 'number' ?
-      <button key={value} type="button" onClick={() => revisit(value)} aria-label={`내 선택 ${i + 1}번째, ${value}쪽 다시 보기`}>
+      <button key={value} type="button" aria-haspopup="dialog" onClick={event => { event.currentTarget.focus({ preventScroll: true }); revisit(value) }} aria-label={`내 선택 ${i + 1}번째, ${value}쪽 다시 보기`}>
         <img alt="" src={book.pages[value - 1].image} />{value}쪽
       </button> : <span key={value} lang="en">{value}</span>)}
   </div>
@@ -243,7 +243,8 @@ export function StemEvidence({ book, marks, pages, play, stop, childId, onOpen, 
           setFailed(false)
         }} />
         <figcaption style={{ fontSize: `${prefs.size}em` }}>
-          {onOpen ? <button type="button" className="stem-open-page" onClick={() => {
+          {onOpen ? <button type="button" className="stem-open-page" aria-haspopup="dialog" onClick={event => {
+            event.currentTarget.focus({ preventScroll: true })
             ticket.current++
             setActive(null)
             setFailed(false)
@@ -275,7 +276,8 @@ export function StemEvidence({ book, marks, pages, play, stop, childId, onOpen, 
                 </button>}
               </div>
               {audio && clear && heard.has(id + audio) && <button type="button" className="stem-practice-open"
-                aria-label={`${n}쪽 ${i + 1}번째 문장 따라 말하기`} onClick={() => {
+                aria-label={`${n}쪽 ${i + 1}번째 문장 따라 말하기`} aria-haspopup="dialog" onClick={event => {
+                  event.currentTarget.focus({ preventScroll: true })
                   ticket.current++
                   stop()
                   setActive(null)

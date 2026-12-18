@@ -153,7 +153,10 @@ export function StemJourney({ book, unit, submit, play, stop, playingAudio, onCl
         {step > 2 && <button type="button" disabled={busy || capturing} onClick={() => { stop(); setStep(step - 1) }}>
           <ArrowLeft aria-hidden /> 이전 선택
         </button>}
-        <button type="button" disabled={busy || capturing} onClick={() => revisit(step === 4 ? lastPicture : question?.pictures ? selected.at(-1) : undefined)}>
+        <button type="button" disabled={busy || capturing} aria-haspopup="dialog" onClick={event => {
+          event.currentTarget.focus({ preventScroll: true })
+          revisit(step === 4 ? lastPicture : question?.pictures ? selected.at(-1) : undefined)
+        }}>
           <BookOpen aria-hidden /> 책 다시 보기
         </button>
       </div>}

@@ -3,4 +3,10 @@
 import { defineConfig } from '@playwright/test'
 import base from '../playwright.isolated.config'
 
-export default defineConfig({ ...base, testDir: '.', testMatch: /play-guide-walk\.spec\.ts$/, reporter: [['list']] })
+// PLAY_GUIDE_WEBKIT=1 로 같은 걷기를 WebKit에서 실행한다.
+const webkit = process.env.PLAY_GUIDE_WEBKIT === '1'
+export default defineConfig({
+  ...base,
+  projects: webkit ? [{ name: 'webkit', use: { browserName: 'webkit' } }] : base.projects,
+  testDir: '.', testMatch: /play-guide-walk\.spec\.ts$/, reporter: [['list']],
+})

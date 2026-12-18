@@ -17,6 +17,7 @@ export function ReaderArt({ src, alt, className, label = '그림 확대', disabl
     <button ref={trigger} type="button" className={missing ? 'reader-art-retry' : 'reader-art-open'} aria-label={missing ? '그림 다시 불러오기' : label} aria-haspopup={missing ? undefined : 'dialog'}
       disabled={disabled} onClick={() => {
         if (missing) { setFailed(null); return }
+        trigger.current?.focus({ preventScroll: true })
         onOpen()
         setOpen(true)
       }}>
