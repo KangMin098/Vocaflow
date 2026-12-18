@@ -23,7 +23,11 @@ test.beforeAll(async () => {
     b.onResolve({ filter: /^node:/ }, args => ({ path: args.path, namespace: 'node-stub' }))
     b.onLoad({ filter: /.*/, namespace: 'node-stub' }, () => ({ contents: 'export class AsyncLocalStorage { run(_s, f) { return f() } getStore() { return undefined } }; export default {}', loader: 'js' }))
   } }
-  const result = await build({ plugins: [nodeStub], entryPoints: [path.join(__dirname, 'play-guide-walk-entry.tsx')], outfile: 'play-guide-walk.js', bundle: true, write: false, format: 'iife', jsx: 'automatic', loader: { '.webp': 'file', '.png': 'file' }, alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim, 'server-only': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
+  // Next가 치환하는 공개 저장소 원점만 실제 음성 픽스처에서 가져온다.
+  const entry = path.join(__dirname, 'play-guide-walk-entry.tsx')
+  const origin = readFileSync(entry, 'utf8').match(/https:\/\/[\w-]+\.supabase\.co(?=\/storage\/v1\/object\/public\/play-book-audio\/)/)?.[0]
+  if (!origin) throw new Error('이끎 음성 픽스처의 공개 저장소 주소가 없습니다.')
+  const result = await build({ plugins: [nodeStub], entryPoints: [entry], outfile: 'play-guide-walk.js', bundle: true, write: false, format: 'iife', jsx: 'automatic', loader: { '.webp': 'file', '.png': 'file' }, alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim, 'server-only': shim }, define: { 'process.env.NEXT_PUBLIC_SUPABASE_URL': JSON.stringify(origin), 'process.env.NODE_ENV': '"development"' } })
   script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
   css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}.kids-sr,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
     + ['kids.css', 'kids-tablet.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
@@ -578,7 +582,8 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await page.goto('/?fixture=voice')
   await page.addScriptTag({ content: script })
   const flow = page.locator('.play-guide-flow')
-  await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click()
+  await expect.poll(async () => errors.length ? errors : await flow.count()).toEqual(1)
+  await flow.getByRole('group', { name: '보기' }).getByRole('button').first().click({ timeout: 5000 })
   await expect(flow).toHaveAttribute('data-step', 'read')
   await expect(page.locator('.guide-reader')).not.toHaveAttribute('data-single-voice', 'true')
   await page.getByRole('button', { name: '이 쪽 다시 듣기' }).click()
@@ -617,6 +622,7 @@ test('두 목소리 실제 클립 재생 — 처음 story · 짚기 clear', asyn
   await flow.getByRole('button', { name: '책 크게 보기' }).click({ timeout: 5000 })
   await expect(flow.getByRole('button', { name: '읽기 도구 다시 보기' })).toBeFocused()
   await expect(flow.locator('.reader-paragraph-play').first()).toBeHidden()
+  await expect(flow.locator('.reader-prose').first()).toBeVisible()
   await expect(resume).toBeInViewport({ ratio: 1 })
   expect(await media()).toEqual(frozen)
   await page.keyboard.press('Escape')
@@ -1035,6 +1041,10 @@ test('expanded reading keeps the page, hides training tools and restores keyboar
     await page.setViewportSize({ width, height })
     await flow.evaluate(el => { el.scrollTop = 0 })
     await expect(button('읽기 도구 다시 보기')).toBeInViewport({ ratio: 1 })
+    const sentence = flow.locator('.reader-prose').first()
+    await expect(sentence).toBeInViewport({ ratio: 1 })
+    await expect(flow.locator('.reader-primary')).toBeInViewport({ ratio: 1 })
+    expect(await sentence.evaluate(el => Math.min(el.clientWidth, el.clientHeight))).toBeGreaterThanOrEqual(64)
     expect(await flow.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
     expect(await smallTargets(page)).toEqual([])
     expect(await visibleHangul(page)).toEqual([])

@@ -343,9 +343,6 @@
 @media(min-width:940px) and (orientation:landscape){
   .guide-reader[data-expanded] .guide-reader-page:has(.guide-reader-text) .guide-reader-picture{height:clamp(200px,calc(100dvh - 280px),72dvh);max-height:none}
 }
-@media(max-width:600px){
-  .guide-reader[data-expanded]:not([data-focus]) .guide-reader-page .guide-reader-picture{height:min(48vh,92vw)}
-}
 .reader-find{display:flex;align-items:center;gap:10px;margin:10px 12px 0;padding:0 14px;color:#302d52;background:#fff;border:2px solid #827ca1;border-radius:18px}
 .reader-find:focus-within{outline:4px solid #1685bd;outline-offset:1px}
 .reader-find input{flex:1;min-width:64px;height:64px;background:transparent;color:inherit;border:0;outline:none;font:600 21px/1.3 var(--reader-font)}
@@ -411,3 +408,21 @@
 .reader-scene-words img{display:block;width:100%;height:min(30dvh,240px);object-fit:contain;border-radius:18px}
 .reader-scene-words>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 0}
 .reader-scene-words button{max-width:100%;overflow-wrap:anywhere;background:#a6efe6;font:700 21px/1.3 var(--reader-font)}
+
+/* 크게 보기에서는 한 문장을 한 번에 눌러 듣는다. 혼자 읽기의 낱말 도움은 그대로 둔다. */
+.guide-reader .reader-prose{
+  display:block;min-width:64px;min-height:64px;width:100%;padding:4px 10px;box-sizing:border-box;
+  border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer;font:inherit;
+  text-align:inherit;text-wrap:balance;overflow-wrap:anywhere;
+  letter-spacing:var(--reader-letter-gap);word-spacing:var(--reader-word-gap);line-height:calc(1.38em + var(--reader-line-gap))
+}
+.guide-reader .reader-prose:disabled{color:inherit;opacity:1;cursor:text;-webkit-text-fill-color:currentColor}
+.reader-prose:focus-visible{outline:3px solid var(--reader-echo);outline-offset:-3px}
+.reader-prose [data-word-lit]{background:var(--reader-hover);border-radius:5px;box-shadow:inset 0 -3px var(--reader-edge)}
+.guide-reader-sentence[data-marked] .reader-prose{text-decoration:underline;text-decoration-color:var(--reader-mark-ink);text-underline-offset:.2em}
+@media(max-width:939px),(orientation:portrait){
+  .guide-reader[data-expanded]{margin-block:auto}
+  .guide-reader[data-expanded] .guide-reader-page:has(.guide-reader-text) .reader-art .guide-reader-picture{
+    height:auto;min-height:108px;max-height:min(70dvh,var(--reader-art-space,48dvh))
+  }
+}

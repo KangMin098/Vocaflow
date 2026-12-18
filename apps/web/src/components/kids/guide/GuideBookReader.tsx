@@ -462,14 +462,16 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
     const flow = reader?.closest<HTMLElement>('.play-guide-flow')
     const primary = reader?.querySelector<HTMLElement>('.reader-primary')
     const art = reader?.querySelector<HTMLElement>('.guide-reader-page > .reader-art')
-    if (!text || !flow || !reader || !primary || !art || expanded || picking || typeof ResizeObserver === 'undefined') return
+    if (!text || !flow || !reader || !primary || !art || picking || typeof ResizeObserver === 'undefined') return
     const fit = () => {
-      const top = art.getBoundingClientRect().top - flow.getBoundingClientRect().top + flow.scrollTop
+      // 가운데 놓은 짧은 쪽의 여백은 그림이 쓸 수 있는 높이에서 빼지 않는다.
+      const inset = expanded ? parseFloat(getComputedStyle(reader).marginTop) || 0 : 0
+      const top = art.getBoundingClientRect().top - flow.getBoundingClientRect().top + flow.scrollTop - inset
       const below = primary.getBoundingClientRect().bottom - art.getBoundingClientRect().bottom
       const available = Math.floor(flow.clientHeight - top - below - 8)
       // 탐험의 다음 쪽부터는 안내와 메뉴가 위로 넘어가면 그 자리도 삽화에 쓴다.
       const fromPicture = Math.floor(flow.clientHeight - 84 - below - 2)
-      const story = page > 0 && flow.classList.contains('stem-story') && available < 108
+      const story = !expanded && page > 0 && flow.classList.contains('stem-story') && available < 108
       // 한 화면에 들어가지 않는 긴 글은 그림을 더 줄이지 않고 스크롤한다.
       const height = story && fromPicture >= 76 ? fromPicture : Math.max(108, available)
       art.style.setProperty('--reader-art-space', height + 'px')
@@ -576,13 +578,23 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   function renderSentence(sentence: string, s: number) {
     const playable = voice ? (aligned ? !!voice[s].clear : !partialClear) : !!audio
     const match = found?.page === page && found.sentence === s
-    return <span key={s} className="guide-reader-sentence" data-interrupted={aligned && retryClip?.index === s || undefined} data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
+    const hint = <>
       {aligned && retryClip?.index === s && <VolumeX aria-hidden size={24} />}
       {partialClear && aligned && retryClip?.index !== s && (playable ? <Volume2 className="reader-voice-hint" size={22} aria-hidden /> : <VolumeX className="reader-voice-hint" size={22} aria-hidden />)}
-      {sentenceWords(sentence).map((word, w) => <Fragment key={w}>
-        {w > 0 && ' '}
-        <button type="button" data-word-lit={wordAt === starts[s] + w || undefined} className="guide-reader-word" onClick={() => tapText(word, s)} disabled={!playable} aria-label={playable ? `${word} 다시 듣기` : word}>{word}</button>
-      </Fragment>)}{' '}
+    </>
+    return <span key={s} className="guide-reader-sentence" data-interrupted={aligned && retryClip?.index === s || undefined} data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
+      {expanded && mode !== 'alone' ? <button type="button" className="reader-prose" disabled={!playable}
+        aria-label={playable ? sentence + (aligned ? ' 다시 듣기' : ' 이 쪽 다시 듣기') : sentence}
+        onClick={() => tapText(sentence, s)}>
+        {hint}
+        {sentenceWords(sentence).map((word, w) => <Fragment key={w}>
+          {w > 0 && ' '}<span data-word-lit={wordAt === starts[s] + w || undefined}>{word}</span>
+        </Fragment>)}
+      </button> : <>{hint}
+        {sentenceWords(sentence).map((word, w) => <Fragment key={w}>
+          {w > 0 && ' '}
+          <button type="button" data-word-lit={wordAt === starts[s] + w || undefined} className="guide-reader-word" onClick={() => tapText(word, s)} disabled={!playable} aria-label={playable ? `${word} 다시 듣기` : word}>{word}</button>
+        </Fragment>)}{' '}</>}
     </span>
   }
   return <section className="guide-reader" data-parts={parts.length > 1 ? parts.length : undefined} data-mode={mode} data-single-voice={book.twoVoice ? undefined : 'true'} data-narration-missing={book.narrationMissing || undefined} aria-label={`${book.title} 읽기`}
