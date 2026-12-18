@@ -1,7 +1,7 @@
 // apps/web/src/app/admin/play/narration/page.tsx
 //
 // 낭독 재생 미리보기(재료 확인용, 차례 3). 두 벌 낭독(story·clear) 연출표를 책마다 보고 문장 두 벌을 듣는다.
-// 연출표 = lib/play-content/narration-directions.json(scripts/kids/voice/narration-directions.mjs 가 쪽 글로 만든 초안).
+// 연출표 = lib/play-content/queue-directions.ts(scripts/kids/voice/narration-directions.mjs 가 쪽 글로 만든 초안).
 // 소리는 §17 확인 묶음(How Do You Sleep?)만 있고 나머지는 「없음」. DB·TTS 호출 없음.
 
 import fs from 'node:fs'
@@ -11,8 +11,8 @@ import Link from 'next/link'
 
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { requireAdmin } from '@/lib/auth/require-admin'
-import { BOOK_FLAVOR_KO, narrationPlan, type NarrationDirection } from '@/lib/play-content/narration'
-import directionsFile from '@/lib/play-content/narration-directions.json'
+import { BOOK_FLAVOR_KO, narrationPlan } from '@/lib/play-content/narration'
+import { queueDirections } from '@/lib/play-content/queue-directions'
 import { DEMO_BOOK_ID, DEMO_CLIP_NAME, coverage, previewSentences } from '@/lib/play-content/narration-preview'
 
 import { NarrationPreview } from './NarrationPreview'
@@ -32,7 +32,7 @@ function demoFiles(): Set<string> {
 
 export default async function PlayNarrationPage({ searchParams = {} }: { searchParams?: { book?: string } }) {
   await requireAdmin('/admin/play/narration')
-  const directions = directionsFile.directions as unknown as (NarrationDirection & { island?: number | null })[]
+  const directions = queueDirections
   const picked = directions.find((d) => d.book_id === searchParams.book) ?? directions.find((d) => d.book_id === DEMO_BOOK_ID) ?? directions[0]
   const files = picked.book_id === DEMO_BOOK_ID ? demoFiles() : new Set<string>()
   const list = previewSentences(picked, files, (f) => `/admin/play/narration/clip?f=${encodeURIComponent(f)}`)
@@ -47,7 +47,7 @@ export default async function PlayNarrationPage({ searchParams = {} }: { searchP
     </header>
 
     <section aria-label="생성 계획" className="rounded-xl border border-[var(--bd)] p-4 text-sm">
-      <p>시범 {plan.books}권 두 벌 낭독 계획(실행 안 함) — 만들기는 <Link href="/admin/play/voice-queue" className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">음성 대기열</Link>에서 책마다 「대기열에 넣기」 — {plan.model} · 문장 {plan.sentences} · 클립 {plan.clips.total} · 글자 {plan.chars.toLocaleString()} · 예상 {plan.minutes}분 · 약 ${plan.dollars}</p>
+      <p>{plan.books}권 두 벌 낭독 계획(실행 안 함) — 만들기는 <Link href="/admin/play/voice-queue" className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">음성 대기열</Link>에서 책마다 「대기열에 넣기」 — {plan.model} · 문장 {plan.sentences} · 클립 {plan.clips.total} · 글자 {plan.chars.toLocaleString()} · 예상 {plan.minutes}분 · 약 ${plan.dollars}</p>
     </section>
 
     <nav aria-label="책" className="flex flex-wrap gap-2">

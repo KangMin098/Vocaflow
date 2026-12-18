@@ -227,10 +227,15 @@ async function client() {
 
 /** 책마다 고칠 수 있는 최신 꾸러미(읽기만). */
 async function loadBundles(db, bookIds) {
-  const { data, error } = await db.from('play_book_bundles').select('id,book_id,revision,status,elements,elements_sha256').in('book_id', bookIds).in('status', EDITABLE).order('revision', { ascending: false })
+  const { data, error } = await db.from('play_book_bundles').select('id,book_id,revision,status,elements,elements_sha256').in('book_id', bookIds).is('edition_id', null).order('revision', { ascending: false })
   if (error) throw new Error(`꾸러미 읽기 실패: ${error.message}`)
   const seen = new Set()
-  return (data ?? []).filter((r) => (seen.has(r.book_id) ? false : seen.add(r.book_id)))
+  // 최신 원서가 이미 승인됐으면 과거 초안으로 돌아가 쓰지 않는다.
+  return (data ?? []).filter(r => {
+    if (seen.has(r.book_id)) return false
+    seen.add(r.book_id)
+    return EDITABLE.includes(r.status)
+  })
 }
 
 /** cli.mjs publish. deps 로 클라이언트·파일 해시·로그를 바꿔 끼운다(시험). */
@@ -267,7 +272,7 @@ export async function publish({ ledger, queue, set = 'clear', bookIds = null, co
       const { error } = await db.storage.from(BUCKET).upload(u.path, bytes, { contentType: 'audio/wav', upsert: false, cacheControl: '31536000' })
       if (error && !/exists|duplicate/i.test(error.message ?? '')) throw new Error(`올리기 실패 ${u.path}: ${error.message}`)
     }
-    const { data, error } = await db.from('play_book_bundles').update({ elements: p.elements, elements_sha256: p.sha }).eq('id', p.bundle_id).eq('elements_sha256', p.expected_sha).select('id')
+    const { data, error } = await db.from('play_book_bundles').update({ elements: p.elements, elements_sha256: p.sha }).eq('id', p.bundle_id).eq('revision', p.revision).in('status', EDITABLE).eq('elements_sha256', p.expected_sha).select('id')
     if (error) throw new Error(`꾸러미 쓰기 실패 ${p.bundle_id}: ${error.message}`)
     if (!data?.length) { log(`  책 ${p.book_id}: 꾸러미가 그 사이 바뀜 — 쓰지 않음`); continue }
     written++

@@ -61,6 +61,17 @@ function summarize(scope, cfg) {
   }
 }
 
+// 유료 생성 계획은 유지한다. 이미 만들어진 쪽과 문장은 일괄 저장 때에도 같은 연출표로 묶는다.
+export function bookDirections(directions, bookId) {
+  const known = new Set(directions.map(d => d.book_id))
+  if (known.has(bookId)) return directions
+  const stem = readJsonFile(path.join(VOICE_DIR, 'stem-ten-directions.json')).directions
+  if (!bookId) return [...directions, ...stem.filter(d => !known.has(d.book_id))]
+  const direction = stem.find(d => d.book_id === bookId)
+  if (!direction) throw Error('낭독 연출표가 없는 책입니다: ' + bookId)
+  return [direction]
+}
+
 function load() {
   const { cast, cfg } = loadConfig()
   const directions = JSON.parse(fs.readFileSync(DIRECTIONS_FILE, 'utf8')).directions
@@ -97,7 +108,8 @@ async function main() {
     let res = { added: 0, skipped: 0, blocked: 0 }
     if (!flag('inbox-only')) res = enqueue(q, buildScope(ctx).requests, at)
     for (const p of pending) {
-      const r = enqueue(q, buildScope({ ...ctx, bookIds: [p.book_id], sets: p.sets, include: { narration: true } }).requests, at)
+      if (!p.book_id) throw Error('대기열 요청에 도서 ID가 없습니다.')
+      const r = enqueue(q, buildScope({ ...ctx, directions: bookDirections(ctx.directions, p.book_id), bookIds: [p.book_id], sets: p.sets, include: { narration: true } }).requests, at)
       res = { added: res.added + r.added, skipped: res.skipped + r.skipped, blocked: res.blocked + r.blocked }
       p.state = 'queued'; p.queued_at = at
     }
@@ -131,7 +143,7 @@ async function main() {
       }
       return
     }
-    await publish({ ledger: ctx.ledger, queue: q, cfg: ctx.cfg, set: val('set') ?? 'clear', bookIds: val('book') ? [val('book')] : null, commit: flag('commit'), directions: ctx.directions })
+    await publish({ ledger: ctx.ledger, queue: q, cfg: ctx.cfg, set: val('set') ?? 'clear', bookIds: val('book') ? [val('book')] : null, commit: flag('commit'), directions: bookDirections(ctx.directions, val('book')) })
     return
   }
   if (cmd === 'run') {

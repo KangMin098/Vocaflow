@@ -98,10 +98,14 @@ test('V2 publish: COMMIT 은 쪽·문장 클립을 올리고 해시 조건으로
   L.pages['B/clear/1'].sha256 = sha
   const elements = { level: 1 }
   const calls = []
-  const q = { eq: (k, v) => { calls.push([k, v]); return q }, select: async () => ({ data: [{ id: 'X' }], error: null }) }
+  const q = { eq: (k, v) => { calls.push([k, v]); return q }, in: (k, v) => { calls.push([k, v]); return q }, select: async () => ({ data: [{ id: 'X' }], error: null }) }
+  const rows = [{ id: 'X', book_id: 'B', revision: 1, status: 'draft', elements, elements_sha256: bundleSha256(elements) }]
   let written
   const db = {
-    from: () => ({ select: () => ({ in: () => ({ in: () => ({ order: async () => ({ data: [{ id: 'X', book_id: 'B', revision: 1, status: 'draft', elements, elements_sha256: bundleSha256(elements) }], error: null }) }) }) }), update: (v) => { written = v.elements; return q } }),
+    from: () => ({ select: () => ({ in: () => ({ is: (key, value) => {
+      assert.deepEqual([key, value], ['edition_id', null])
+      return { order: async () => ({ data: rows, error: null }) }
+    } }) }), update: (v) => { written = v.elements; return q } }),
     storage: { from: () => ({ upload: async (p) => { calls.push(['upload', p]); return { error: null } } }) },
   }
   const deps = { log: () => {}, connect: async () => ({ origin: 'o', db }), fileSha: () => sha, readFile: () => bytes, env: { VOICE_PUBLISH_APPROVED: '1' } }
@@ -110,6 +114,13 @@ test('V2 publish: COMMIT 은 쪽·문장 클립을 올리고 해시 조건으로
   assert.deepEqual(calls.filter((c) => c[0] === 'upload').map((c) => c[1]), [`B/clear/page-01-${sha.slice(0, 12)}.wav`, `B/clear/${sha}.wav`, `B/story/${sha}.wav`])
   assert.equal(written.narration_v2.sentences.length, 3)
   assert.equal(written.page_words.length, 2)
+  assert.deepEqual(calls.find(c => c[0] === 'status'), ['status', ['draft', 'in_review']])
+  rows.unshift({ ...rows[0], id: 'Y', status: 'approved', revision: 2 })
+  calls.length = 0
+  const blocked = await publish({ ledger: L, queue: { items: [] }, commit: true, directions: [direction] }, deps)
+  assert.equal(blocked.written, 0)
+  assert.equal(blocked.plans[0].skip, 'no_editable_bundle')
+  assert.deepEqual(calls, [])
 })
 
 test('색인 sha256 맵: 기존 맵 + 색인 clips + 장부 통과 클립, 실패는 빼고 키 정렬', () => {

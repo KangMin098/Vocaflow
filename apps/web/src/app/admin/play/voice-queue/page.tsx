@@ -10,7 +10,7 @@ import Link from 'next/link'
 
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { requireAdmin } from '@/lib/auth/require-admin'
-import directionsFile from '@/lib/play-content/narration-directions.json'
+import { queueDirections } from '@/lib/play-content/queue-directions'
 import { VOICE_LANES, VOICE_LANE_KO, emptyVoiceQueue, voiceBoard, type VoiceInbox, type VoiceLedger, type VoiceQueueFile } from '@/lib/play-factory/voice-queue'
 
 import { EnqueueButton } from './EnqueueButton'
@@ -27,7 +27,7 @@ export default async function VoiceQueuePage() {
   const q = read<VoiceQueueFile>('queue.json', emptyVoiceQueue())
   const ledger = read<VoiceLedger>('ledger.json', { clips: {} })
   const inbox = read<VoiceInbox>('inbox.json', { requests: [] })
-  const books = (directionsFile.directions as { book_id: string; title: string; sentences: { refrain_of?: string }[] }[]).map((d) => ({ book_id: d.book_id, title: d.title, sentences: d.sentences.length }))
+  const books = queueDirections.map((d) => ({ book_id: d.book_id, title: d.title, sentences: d.sentences.length }))
   const b = voiceBoard(q, ledger, inbox, books, new Date())
 
   return <main className="mx-auto max-w-6xl space-y-6 p-6 break-keep">
@@ -57,7 +57,7 @@ export default async function VoiceQueuePage() {
     </section>
 
     <section aria-label="책별 상태" className="space-y-2">
-      <h2 className="text-lg font-semibold">책별 상태(개발 발행 시범)</h2>
+      <h2 className="text-lg font-semibold">책별 낭독 상태</h2>
       <table className="w-full text-sm"><thead><tr className="text-left text-[var(--t2)]"><th className="py-1">책</th><th>또렷한</th><th>이야기</th><th>대기 요청</th><th><span className="sr-only">넣기</span></th></tr></thead>
         <tbody>{b.books.map((r) => <tr key={r.book_id} className="border-t border-[var(--bd)]">
           <td className="py-1"><Link href={`/admin/play/narration?book=${r.book_id}`} className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{r.title}</Link></td>

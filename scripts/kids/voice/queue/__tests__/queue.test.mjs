@@ -240,9 +240,9 @@ test('올리기: 꾸러미 낭독 칸 계획 — 저장 해시 조건·다른 �
 test('올리기: 기본 DRY-RUN 은 쓰지 않고, --commit 은 승인 변수 없으면 거부, 쓰기는 해시 조건', async () => {
   const elements = { level: 1 }
   const calls = []
-  const q = { eq: (k, v) => { calls.push([k, v]); return q }, select: async () => ({ data: [{ id: 'X' }], error: null }) }
+  const q = { in: (k, v) => { calls.push([k, v]); return q }, eq: (k, v) => { calls.push([k, v]); return q }, select: async () => ({ data: [{ id: 'X' }], error: null }) }
   const db = {
-    from: () => ({ select: () => ({ in: () => ({ in: () => ({ order: async () => ({ data: [{ id: 'X', book_id: 'B', revision: 1, status: 'draft', elements, elements_sha256: bundleSha256(elements) }], error: null }) }) }) }), update: (v) => { calls.push(['update', v.elements_sha256]); return q } }),
+    from: () => ({ select: () => ({ in: () => ({ is: () => ({ order: async () => ({ data: [{ id: 'X', book_id: 'B', revision: 1, status: 'draft', elements, elements_sha256: bundleSha256(elements) }], error: null }) }) }) }), update: (v) => { calls.push(['update', v.elements_sha256]); return q } }),
     storage: { from: () => ({ upload: async (p) => { calls.push(['upload', p]); return { error: null } } }) },
   }
   const deps = { log: () => {}, connect: async () => ({ origin: 'o', db }), fileSha: (out) => (out === '/p1.wav' ? 'a'.repeat(64) : 'b'.repeat(64)), env: {} }

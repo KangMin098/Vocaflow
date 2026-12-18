@@ -45,7 +45,7 @@ export const PLAY_HELP: HelpRegistry = { play: { title: 'everyEn Play 콘텐츠 
 } },
   // 낭독 재생 미리보기(/admin/play/narration) — 정본 docs/vocaflow-2.0/PLAY_TTS_DESIGN.md 2판 §12~§17 · 계약 판 2.
   'play-narration': { title: '낭독 재생 미리보기', screen: {
-    summary: '시범 12권(개발 발행 꾸러미)의 두 벌 낭독 연출표(이야기·또렷한)를 책마다 보고, 소리가 있는 문장은 두 벌을 들어 재료를 확인하는 곳입니다. 연출표는 쪽 글만으로 만든 자동 초안(B 등급·확정 전)입니다. DB·TTS를 부르지 않고 아무것도 저장하지 않습니다.',
+    summary: '시범 도서와 STEM 제작 도서의 두 벌 낭독 연출표(이야기·또렷한)를 책마다 보고, 소리가 있는 문장은 두 벌을 들어 재료를 확인하는 곳입니다. 연출표는 쪽 글만으로 만든 자동 초안(B 등급·확정 전)입니다. DB·TTS를 부르지 않고 아무것도 저장하지 않습니다.',
     when: '두 벌 낭독을 생성하기 전 연출표(맛·낭독자·인물·되풀이·문장별 연출)를 볼 때, 만든 클립이 문장·화자와 맞는지 들어 볼 때.',
     steps: [
       { title: '책 고르기', detail: '위 단추에서 책을 고릅니다. 맛·낭독자·빠르기·인물 목소리·되풀이 구절 수와 이 책의 생성 예상 금액이 보입니다.' },
@@ -53,7 +53,7 @@ export const PLAY_HELP: HelpRegistry = { play: { title: 'everyEn Play 콘텐츠 
       { title: '이어 듣기', detail: '이어 듣기·「여기부터」는 그 벌의 클립이 있는 문장만 차례로 틀고, 재생 중인 문장에 불빛이 켜집니다. 느리게는 0.8배(음높이 유지)입니다.' },
     ],
     fields: [
-      { label: '생성 계획', detail: '12권 두 벌 낭독의 클립 수·글자 수·예상 분·금액(gemini-3.8-flash-tts 고정, 오디오 $9/1M 토큰, 초당 25토큰). 되풀이 구절은 한 번만 셉니다. 같은 수치는 node scripts/kids/voice/narration-directions.mjs --dry 로 출력합니다. 실행은 승인 ① 뒤입니다.' },
+      { label: '생성 계획', detail: '등록된 책의 두 벌 낭독의 클립 수·글자 수·예상 분·금액(gemini-3.8-flash-tts 고정, 오디오 $9/1M 토큰, 초당 25토큰). 되풀이 구절은 한 번만 셉니다. 이미 만든 소리도 포함한 전체 예상치입니다. 실제 합성은 대기열에서 승인한 요청만 진행합니다.' },
       { label: '연출표 다시 만들기', detail: 'node --tls-max-v1.2 scripts/kids/voice/narration-directions.mjs 는 DB를 읽기만 하고 lib/play-content/narration-directions.json 을 다시 씁니다(재실행 안전 — 같은 쪽 글이면 같은 결과). 큐레이터 확정 편집기는 아직 없습니다.' },
       { label: '인물 표시', detail: '점선 테두리는 인물 목소리(셋까지), 실선은 낭독자입니다. 질문 바로 뒤 「I/We/My…」 대답과 따옴표 문장을 인물로 추측한 초안이라 틀릴 수 있습니다.' },
     ],

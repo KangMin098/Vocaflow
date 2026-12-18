@@ -28,6 +28,10 @@ test('inventory skips read-along pages and covers every role', () => {
 test('영·미 철자 차이는 같은 말로 본다', () => {
   assert.equal(sameSpeech('The grey cat is long.', 'The gray cat is long.'), true)
   assert.equal(sameSpeech('The grey cat is long.', 'The great cat is long.'), false)
+  assert.equal(sameSpeech('Pink is my favourite fruit!', 'Pink is my favorite fruit.', 'en'), true)
+  assert.equal(sameSpeech('favorites', 'favourites', 'en'), true)
+  assert.equal(sameSpeech('favourite', 'favorites', 'en'), false)
+  assert.equal(sameSpeech('Pula', 'Paula', 'en'), false)
 })
 
 test('3.8 요청은 읽을 글과 말투를 나눈다(지시문이 text 에 섞이지 않는다)', async () => {

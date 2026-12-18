@@ -2,9 +2,10 @@
 import { describe, expect, it } from 'vitest'
 
 import directionsFile from '../narration-directions.json'
+import { queueDirections } from '../queue-directions'
 import {
   CLEAR_STYLE, NARRATION_MODEL, NARRATION_SCHEMA, draftDirection, narrationGate, narrationPlan, pickClip, readNarrationV2,
-  sentenceKind, splitSentences, synthesisInput, type BookNarrationV2, type NarrationDirection,
+  sentenceKind, splitSentences, synthesisInput, type BookNarrationV2,
 } from '../narration'
 
 const SLEEP = { id: 'b1', title: 'How Do You Sleep?', island: 2, pages: ['How do you sleep, bird? I fly in my sleep.', 'How do you sleep, bat? I sleep upside down.', 'How do you sleep, duck? We take turns.', 'How do you sleep, owl? I sleep on my face.', 'How do you sleep, Pula? Goodnight! Sleep tight'] }
@@ -54,9 +55,12 @@ describe('narration 연출표 초안', () => {
     expect(Math.abs(p.audioTokens - p.seconds * 25)).toBeLessThanOrEqual(13)
   })
 
-  it('저장된 12권 연출표가 계약 모양', () => {
-    const ds = directionsFile.directions as unknown as NarrationDirection[]
-    expect(ds).toHaveLength(12)
+  it('시범 도서와 STEM 연출표를 중복 없이 미리보기와 대기열에 함께 제공한다', () => {
+    const ds = queueDirections
+    expect(directionsFile.directions).toHaveLength(12)
+    expect(ds).toHaveLength(22)
+    expect(new Set(ds.map(d => d.book_id)).size).toBe(ds.length)
+    expect(ds.find(d => d.title === 'Eat Fruit of All Colours!')?.sentences).toHaveLength(20)
     for (const d of ds) {
       expect(d.schema).toBe(NARRATION_SCHEMA)
       expect(d.characters.length).toBeLessThanOrEqual(3)

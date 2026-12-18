@@ -3,6 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { prepareDirections } from '../slate-directions.mjs'
+import { bookDirections } from '../queue/cli.mjs'
 
 const book = {
   id: 'frog', title: 'Frog', age_band: 'kids', license: 'CC BY 4.0', slate: { stem: true },
@@ -23,6 +24,18 @@ test('only active, unvoiced original drafts are prepared in narration order', ()
 })
 
 const read = name => JSON.parse(readFileSync(new URL('../' + name, import.meta.url), 'utf8'))
+test('explicit STEM requests resolve the full direction without expanding the default batch', () => {
+  const base = [{ book_id: 'pilot' }]
+  const batch = bookDirections(base)
+  assert.equal(batch.length, 11)
+  assert.deepEqual(bookDirections(batch), batch)
+  assert.equal(bookDirections(base, 'pilot'), base)
+  for (const d of read('stem-ten-directions.json').directions) {
+    assert.deepEqual(bookDirections(base, d.book_id), [d])
+  }
+  assert.equal(base.length, 1)
+  assert.throws(() => bookDirections(base, 'unknown'), /연출표/)
+})
 test('new STEM questions and corrected prompts preserve distinct choices and original audio paths', () => {
   const clips = read('book-question-stem.json').clips
   const changes = read('book-question-corrections.json').clips
