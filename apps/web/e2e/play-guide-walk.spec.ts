@@ -1005,6 +1005,35 @@ test('shelf bookmarks jump directly to saved scenes without finishing the book',
   expect(errors).toEqual([])
 })
 
+test('320px에서 재생과 쪽 이동 단추 안에 키보드 초점이 남는다', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 320, height: 640 })
+  await open(page, errors, 'shelf')
+  const flow = page.locator('.play-guide-flow')
+  for (const paper of ['어두운 바탕', '흰 바탕']) {
+    await flow.getByRole('button', { name: '읽기 설정', exact: true }).click()
+    await flow.getByRole('button', { name: paper, exact: true }).click()
+    await page.keyboard.press('Escape')
+    await page.keyboard.press('Tab')
+    const tools = flow.locator('.reader-primary button:enabled, .reader-settings>button, .play-guide-close')
+    expect(await tools.count()).toBeGreaterThanOrEqual(4)
+    for (const tool of await tools.all()) {
+      await tool.focus()
+      await expect(tool).toBeFocused()
+      const ring = await tool.evaluate(el => {
+        const style = getComputedStyle(el)
+        const width = parseFloat(style.outlineWidth)
+        return {
+          visible: style.outlineStyle === 'solid' && style.outlineColor === style.color && width >= 3,
+          inside: parseFloat(style.outlineOffset) <= -width,
+        }
+      })
+      expect(ring).toEqual({ visible: true, inside: true })
+    }
+  }
+  expect(errors).toEqual([])
+})
+
 test('expanded reading keeps the page, hides training tools and restores keyboard focus', async ({ page }) => {
   const errors: string[] = []
   await page.setViewportSize({ width: 390, height: 844 })
