@@ -30,6 +30,35 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const btn = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label^="${label}"]`)!
 
 describe('두 벌 낭독', () => {
+  it('rehearses only the chosen clear sentence in expanded listening without recording or leaving the page', async () => {
+    const play = vi.fn(), finish = vi.fn()
+    await act(async () => root.render(<GuideBookReader book={book()} island={1} play={play} stop={vi.fn()} onFinish={finish} />))
+    await act(async () => btn('읽기 설정').click())
+    await act(async () => btn('책 크게 보기').click())
+    const second = btn('2번째 문장 듣고 따라 말하기')
+    await act(async () => second.click())
+    expect(play.mock.calls.at(-1)?.[0]).toBe('https://x/c2')
+    await act(async () => play.mock.calls.at(-1)?.[1].onEnd(true))
+    expect(second.closest('[data-speaking]')).toBeTruthy()
+    await act(async () => second.click())
+    expect(host.querySelector('[data-speaking]')).toBeNull()
+    expect(host.querySelector('[data-expanded][data-mode="listen"]')).toBeTruthy()
+    await act(async () => btn('1번째 문장 듣고 따라 말하기').click())
+    expect(play.mock.calls.at(-1)?.[0]).toBe('https://x/c1')
+    const late = play.mock.calls.at(-1)?.[1].onEnd
+    await act(async () => btn('읽기 도구 다시 보기').click())
+    await act(async () => late(true))
+    expect(btn('다 말했어요')).toBeNull()
+    expect(vi.mocked(useVoiceRecorder).mock.results[0].value.start).not.toHaveBeenCalled()
+    expect(finish).not.toHaveBeenCalled()
+  })
+  it('keeps the echo gate in expanded reading when the clear set is incomplete', async () => {
+    await act(async () => root.render(<GuideBookReader book={book({ clearMissing: true })} island={4} todayMode="listen" play={vi.fn()} stop={vi.fn()} onFinish={vi.fn()} />))
+    await act(async () => btn('읽기 설정').click())
+    await act(async () => btn('책 크게 보기').click())
+    expect(host.querySelector('.reader-prose')).toBeTruthy()
+    expect(host.querySelector('.reader-quick-echo')).toBeNull()
+  })
   it('starts a shelf shortcut at the saved page and sentence only for the same child and edition', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages.push({ ...b.pages[0], image: '/second.jpg' })

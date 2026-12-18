@@ -198,7 +198,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const [continuous, setContinuous] = useState(!!direct)
   const generation = useRef(0)
   const [failed, setFailed] = useState(false)
-  const [retryClip, setRetryClip] = useState<{ index: number; run: () => void } | null>(null)
+  const [retryClip, setRetryClip] = useState<{ index: number; run: () => void; scope?: EchoScope } | null>(null)
   function interrupt() {
     setFound(null)
     generation.current++
@@ -249,7 +249,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
           interrupt()
           setFailed(true)
           // 녹음 비교에는 내 목소리의 임시 주소가 들어 있다. 기존 비교 버튼으로만 다시 듣는다.
-          if (!item.source) setRetryClip({ index: item.index, run: () => sequence(items.slice(i), kind, done, run, scope) })
+          if (!item.source) setRetryClip({ index: item.index, scope, run: () => sequence(items.slice(i), kind, done, run, scope) })
           return
         }
         advance(i + 1)
@@ -577,12 +577,14 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   </>
   function renderSentence(sentence: string, s: number) {
     const playable = voice ? (aligned ? !!voice[s].clear : !partialClear) : !!audio
+    const quickEcho = expanded && mode !== 'alone' && canEcho && !!voice?.[s]?.clear?.url && !take && !capturing
+    const practicing = quickEcho && echoScope === 'selection' && selected === s
     const match = found?.page === page && found.sentence === s
     const hint = <>
       {aligned && retryClip?.index === s && <VolumeX aria-hidden size={24} />}
       {partialClear && aligned && retryClip?.index !== s && (playable ? <Volume2 className="reader-voice-hint" size={22} aria-hidden /> : <VolumeX className="reader-voice-hint" size={22} aria-hidden />)}
     </>
-    return <span key={s} className="guide-reader-sentence" data-interrupted={aligned && retryClip?.index === s || undefined} data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
+    return <span key={s} className="guide-reader-sentence" data-quick-echo={quickEcho || undefined} data-speaking={practicing && turn ? true : undefined} data-interrupted={aligned && retryClip?.index === s || undefined} data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
       {expanded && mode !== 'alone' ? <button type="button" className="reader-prose" disabled={!playable}
         aria-label={playable ? sentence + (aligned ? ' 다시 듣기' : ' 이 쪽 다시 듣기') : sentence}
         onClick={() => tapText(sentence, s)}>
@@ -595,7 +597,20 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
           {w > 0 && ' '}
           <button type="button" data-word-lit={wordAt === starts[s] + w || undefined} className="guide-reader-word" onClick={() => tapText(word, s)} disabled={!playable} aria-label={playable ? `${word} 다시 듣기` : word}>{word}</button>
         </Fragment>)}{' '}</>}
+      {quickEcho && <button type="button" className="reader-quick-echo"
+        aria-label={`${s + 1}번째 문장 ${practicing ? turn ? '다 말했어요' : '따라 말하기 멈추기' : '듣고 따라 말하기'}`}
+        onClick={() => {
+          if (!practicing) startEcho(s)
+          else if (turn) turn.finish()
+          else interrupt()
+        }}>
+        {practicing ? turn ? <Check size={30} aria-hidden /> : <Square size={22} fill="currentColor" aria-hidden /> : <Speech size={30} aria-hidden />}
+      </button>}
     </span>
+  }
+  function expandReader(open: boolean) {
+    if (!open && (echoScope === 'selection' || retryClip?.scope === 'selection')) interrupt()
+    setExpanded(open)
   }
   return <section className="guide-reader" data-parts={parts.length > 1 ? parts.length : undefined} data-mode={mode} data-single-voice={book.twoVoice ? undefined : 'true'} data-narration-missing={book.narrationMissing || undefined} aria-label={`${book.title} 읽기`}
     data-expanded={expanded || undefined} data-paper={prefs.paper} data-typeface={prefs.font} data-night={prefs.paper === 'night' || undefined} style={readingSpace(prefs)} data-spaced={prefs.words > 0 || undefined} data-focus={single || undefined}
@@ -603,7 +618,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       if (expanded && e.key === 'Escape') {
         e.preventDefault()
         e.stopPropagation()
-        setExpanded(false)
+        expandReader(false)
         e.currentTarget.querySelector<HTMLButtonElement>('.reader-settings>button')?.focus()
       }
       if (range && e.key === 'Escape' && !e.isPropagationStopped()) { e.stopPropagation(); toggleRange() }
@@ -648,7 +663,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         </button>
       })}
     </div>
-    <ReaderSettings expanded={expanded} expand={expanded || (!picking && visibleText && mode !== 'echo') ? setExpanded : undefined}
+    <ReaderSettings expanded={expanded} expand={expanded || (!picking && visibleText && mode !== 'echo') ? expandReader : undefined}
       pausedClip={playingAudio && (queue !== null || tapped !== null) && mode !== 'echo' ? controls?.pausedClip : undefined}
       prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} echo={audioMode('echo')} />
     </div>
