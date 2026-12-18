@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/guide/__tests__/book-audio-pool.test.ts
 import { afterEach, expect, it, vi } from 'vitest'
 import { sha256Hex } from '@/lib/play-device/clip-verify'
+import { hasBook, keepBook, storedBooks } from '@/lib/play-device/book-store'
 import { bookAudioPool } from '../book-audio-pool'
 
 const src = 'https://example.org/story.wav'
@@ -159,6 +160,44 @@ it('rechecks device narration before offline playback and replaces corrupt audio
     fetch.mockResolvedValueOnce(response)
     await pool.warm('book', [url])
     expect(await store.get(key)?.clone().text()).toBe('verified')
+  } finally { pool.clear(); vi.unstubAllEnvs() }
+})
+
+it('keeps a verified selection on early close without losing unread cached clips or claiming the whole book', async () => {
+  const base = 'https://books.example.org/storage/v1/object/public/play-book-audio/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/clear/'
+  const data = Array.from({ length: 5 }, (_, i) => new Uint8Array(i + 1).buffer)
+  const hashes = await Promise.all(data.map(sha256Hex))
+  const urls = hashes.map(hash => base + hash + '.wav')
+  const keys = hashes.map(hash => '/__guide-book-audio/' + hash + '.wav')
+  const index = { urls: Object.fromEntries(urls.map((url, i) => [url, hashes[i]])) }
+  const store = new Map<string, Response>()
+  vi.stubGlobal('caches', { open: async () => ({
+    match: async (key: string) => store.get(key)?.clone(),
+    put: async (key: string, res: Response) => { store.set(key, res) },
+    delete: async (key: string) => store.delete(key),
+  }) })
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://books.example.org')
+  const fetch = vi.fn((url: string, { signal }: RequestInit) => url === urls[4]
+    ? Promise.resolve(new Response(data[4]))
+    : new Promise<Response>((_, reject) => signal!.addEventListener('abort', () => reject(new Error('closed')))))
+  vi.stubGlobal('fetch', fetch)
+  const pool = bookAudioPool(index, vi.fn())
+  try {
+    await keepBook('book', [{ src: keys[3], bytes: data[3] }])
+    const pending = pool.warm('book', urls)
+    expect(await pool.load(urls[4])).toMatch(/^blob:/)
+    await pool.clear()
+    await pending
+    expect(await hasBook('book', keys.slice(3))).toBe(true)
+    expect(await hasBook('book', keys)).toBe(false)
+    expect(await storedBooks()).toEqual({ books: 1, bytes: 9 })
+    fetch.mockClear().mockRejectedValue(new Error('offline'))
+    const reopened = bookAudioPool(index, vi.fn())
+    try {
+      for (const url of urls.slice(3)) expect(await reopened.load(url)).toMatch(/^blob:/)
+      expect(fetch).not.toHaveBeenCalled()
+      expect(await reopened.load(urls[0])).toBeNull()
+    } finally { reopened.clear() }
   } finally { pool.clear(); vi.unstubAllEnvs() }
 })
 

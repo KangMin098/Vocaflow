@@ -54,7 +54,7 @@ export function touchIndex(index: BookStoreIndex, entry: BookStoreEntry, limit: 
 }
 
 /** 대조를 지난 클립 바이트를 한 권으로 보관하고, 어긋난 클립은 지운다. 돌려주는 값: 이 책의 보관 크기(실측 바이트). */
-export function keepBook(bookId: string, clips: readonly VerifiedClip[], bad: readonly string[] = [], deps: BookStoreDeps = {}): Promise<BookStoreEntry> {
+export function keepBook(bookId: string, clips: readonly VerifiedClip[], bad: readonly string[] = [], deps: BookStoreDeps & { retain?: ReadonlySet<string> } = {}): Promise<BookStoreEntry> {
   return serial(async () => {
     const cache = await (deps.caches ?? caches).open(GUIDE_BOOK_CACHE)
     await Promise.all(bad.map(src => cache.delete(src)))
@@ -64,8 +64,22 @@ export function keepBook(bookId: string, clips: readonly VerifiedClip[], bad: re
       await cache.put(src, new Response(body.slice(0), { headers: { 'content-type': src.endsWith('.mp3') ? 'audio/mpeg' : 'audio/wav', 'content-length': String(body.byteLength) } }))
       bytes += body.byteLength
     }
-    const entry = { bookId, srcs: [...unique.keys()], bytes }
-    const { index, evicted } = touchIndex(await readIndex(cache), entry, deps.limit ?? GUIDE_FLOW.deviceBookLimit)
+    const previous = await readIndex(cache)
+    const srcs = [...unique.keys()]
+    // 중간에 닫은 책은 이번 판에서 여전히 쓰는 기존 파일도 색인에 남긴다. 재생 때는 다시 해시를 대조한다.
+    if (deps.retain) {
+      const prior = previous.books.find(book => book.bookId === bookId)
+      for (const src of prior?.srcs ?? []) {
+        if (!deps.retain.has(src) || unique.has(src) || bad.includes(src)) continue
+        const stored = await cache.match(src)
+        if (!stored) continue
+        const length = Number(stored.headers.get('content-length'))
+        bytes += Number.isSafeInteger(length) && length > 0 ? length : (await stored.arrayBuffer()).byteLength
+        srcs.push(src)
+      }
+    }
+    const entry = { bookId, srcs, bytes }
+    const { index, evicted } = touchIndex(previous, entry, deps.limit ?? GUIDE_FLOW.deviceBookLimit)
     await Promise.all(evicted.map(src => cache.delete(src)))
     await cache.put(INDEX_KEY, new Response(JSON.stringify(index), { headers: { 'content-type': 'application/json' } }))
     return entry

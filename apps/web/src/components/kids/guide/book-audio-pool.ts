@@ -9,6 +9,8 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
   const pending = new Map<string, Promise<string | null>>()
   const original = new Map<string, string>()
   const bodies = new Map<string, ArrayBuffer>()
+  const fresh = new Set<string>()
+  let book: { id: string; sources: readonly string[] } | undefined
   let generation = 0
   const hashed = (src: string) => !!expectedClipHash(clipIdOf(src), index, src)
 
@@ -31,6 +33,7 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
       toUrl: bytes => {
         if (current !== generation) return ''
         if (key) bodies.set(src, bytes)
+        if (!cached && key && key !== src) fresh.add(src)
         if (!hashed(src)) return src
         const url = URL.createObjectURL(new Blob([bytes], { type: src.endsWith('.mp3') ? 'audio/mpeg' : 'audio/wav' }))
         original.set(url, src)
@@ -71,6 +74,7 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
 
   async function warm(bookId: string, srcs: string[], onVerified?: (src: string) => void) {
     const current = generation
+    book = { id: bookId, sources: srcs }
     // 미리 받기만 세 개로 제한한다. 누른 문장은 load로 바로 받고, 같은 파일은 pending을 공유한다.
     const results = new Array<string | null>(srcs.length)
     let next = 0
@@ -90,8 +94,11 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
       const key = bookClipKey(src, index)
       if (!key) return
       const bytes = bodies.get(src)
-      if (results[i] && bytes) good.push({ src: key, bytes })
-      else if (mismatched.has(src)) bad.push(key)
+      // 미리 받기에 실패한 뒤 직접 눌러 다시 받은 소리도 보관한다.
+      if (bytes && (results[i] || fresh.has(src))) {
+        good.push({ src: key, bytes })
+        fresh.delete(src)
+      } else if (mismatched.has(src)) bad.push(key)
     })
     if (typeof caches === 'undefined' || !(good.length || bad.length)) return
     const entry = await keepBook(bookId, good, bad)
@@ -106,8 +113,26 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
     mismatched.clear()
   }
 
+  // 끝까지 받지 못해도 대조가 끝난 공개 낭독은 다음에 이어 듣는다. 녹음과 외부 주소는 제외한다.
+  function savePartial() {
+    if (!book || !fresh.size || typeof caches === 'undefined') return
+    const retain = new Set<string>()
+    const clips: VerifiedClip[] = []
+    for (const src of book.sources) {
+      const key = bookClipKey(src, index)
+      if (!key) continue
+      retain.add(key)
+      const bytes = bodies.get(src)
+      if (key !== src && fresh.has(src) && bytes) clips.push({ src: key, bytes })
+    }
+    if (clips.length) return keepBook(book.id, clips, [], { retain }).catch(() => undefined)
+  }
+
   function clear() {
     generation++
+    const saving = savePartial()
+    book = undefined
+    fresh.clear()
     downloads.forEach(controller => controller.abort())
     downloads.clear()
     mismatched.clear()
@@ -115,6 +140,7 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
     original.clear()
     pending.clear()
     bodies.clear()
+    return saving
   }
   return { load, warm, retryMissing, clear, hashed, source: (url: string) => original.get(url) ?? url }
 }
