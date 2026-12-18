@@ -58,7 +58,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
     setQuery(value)
     if (fromPicture) picker.current?.focus()
   }
-  const [active, setActive] = useState<string | null>(null)
+  const [active, setActive] = useState<{ id: string; position: number } | null>(null)
   const [failed, setFailed] = useState(false)
   const ticket = useRef(0)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -78,6 +78,8 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
   }
   const matches = (text: string) => wordsIn(text).filter(m => normalize(m[0]) === term)
   const visible = term ? lines.filter(line => exact ? matches(line.text).length : normalize(line.text).includes(term)) : view === 'saved' ? saved : lines.filter(line => line.page === page)
+  const playlist = term ? visible : view === 'saved' ? saved : []
+  const playingList = !!active?.position
   function cancel() {
     ticket.current++
     stop()
@@ -100,7 +102,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
       if (ticket.current !== id) return
       const item = items[i]
       if (!item?.src) { setActive(null); return }
-      setActive(item.id)
+      setActive({ id: item.id, position: items.length > 1 ? i + 1 : 0 })
       onHelp?.(item.page, item.text.split(' ')[0])
       play(item.src, { rate, onEnd(ok) {
         if (ticket.current !== id) return
@@ -154,7 +156,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
             cursor = offset + m[0].length
             return <span key={offset}>{prefix}<mark>{m[0]}</mark></span>
           }) : null
-          return <li key={line.id} data-speaking={active === line.id || undefined}>
+          return <li key={line.id} data-speaking={active?.id === line.id || undefined}>
             <button type="button" className="reader-mark" aria-pressed={marks.ids.has(line.id)}
               aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 표시 ${line.text}`}
               onClick={() => {
@@ -180,18 +182,19 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
               onClick={() => { close(); practice(line.page, line.index) }}>
               <Speech aria-hidden />
             </button>}
-            {line.src && <button type="button" aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 ${active === line.id ? '멈추기' : '듣기'}`}
-              onClick={() => active === line.id ? cancel() : listen([line])}>
-              {active === line.id ? <Square aria-hidden /> : <Volume2 aria-hidden />}
+            {line.src && <button type="button" aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 ${active?.id === line.id ? '멈추기' : '듣기'}`}
+              onClick={() => active?.id === line.id ? cancel() : listen([line])}>
+              {active?.id === line.id ? <Square aria-hidden /> : <Volume2 aria-hidden />}
             </button>}
           </li>
         })}</ol>
         </>}
         {failed && <p role="alert" lang="en">Audio unavailable</p>}
-        {!term && view === 'saved' && saved.length > 1 && saved.every(line => !!line.src) &&
-          <button type="button" className="reader-mark-play" aria-label={active ? '모아 듣기 멈추기' : '표시한 문장 이어 듣기'}
-            onClick={() => active ? cancel() : listen(saved)}>
-            {active ? <Square aria-hidden /> : <ListMusic aria-hidden />}{saved.length}
+        {playlist.length > 1 && playlist.every(line => !!line.src) &&
+          <button type="button" className="reader-mark-play" aria-label={playingList ? '모아 듣기 멈추기' : term ? '찾은 문장 이어 듣기' : '표시한 문장 이어 듣기'}
+            onClick={() => playingList ? cancel() : listen(playlist)}>
+            {playingList ? <Square aria-hidden /> : <ListMusic aria-hidden />}
+            {playingList ? [active.position, playlist.length].join(' / ') : playlist.length}
           </button>}
       </>}
     </dialog>

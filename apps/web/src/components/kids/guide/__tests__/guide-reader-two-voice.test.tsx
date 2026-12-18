@@ -233,6 +233,34 @@ describe('두 벌 낭독', () => {
     await act(async () => words()[3].click())
     expect(host.querySelector('mark')?.textContent).toBe('It’s')
   })
+  it('plays matching sentences in book order and cancels the queue when the word picker reopens', async () => {
+    const b = book(), play = vi.fn()
+    b.pages.push({ ...b.pages[0], voice: b.pages[0].voice!.map(v => ({ ...v, clear: null })) })
+    const click = (prefix: string) => act(async () => btn(prefix).click())
+    const pick = async (reread: boolean) => {
+      await act(async () => root.render(<GuideBookReader key={String(reread)} book={b} reread={reread}
+        island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+      await click('문장 표시와')
+      await click('이 쪽 그림에서')
+      const word = Array.from(host.querySelectorAll<HTMLButtonElement>('.reader-scene-words button')).find(el => el.textContent === 'sleep')!
+      await act(async () => word.click())
+    }
+    await pick(false)
+    play.mockClear()
+    await click('찾은 문장 이어')
+    await act(async () => play.mock.calls[0][1].onEnd(true))
+    expect(play.mock.calls.map(c => c[0])).toEqual(['https://x/c1', 'https://x/c2'])
+    expect(btn('모아 듣기 멈추기').textContent).toContain('2 / 2')
+    await act(async () => play.mock.calls[1][1].onEnd(true))
+    await click('찾은 문장 이어')
+    await click('이 쪽 그림에서')
+    await act(async () => play.mock.calls[2][1].onEnd(true))
+    expect(play).toHaveBeenCalledTimes(3)
+    await pick(true)
+    expect(host.querySelectorAll('mark')).toHaveLength(4)
+    expect(btn('찾은 문장 이어')).toBeNull()
+    expect(btn('1쪽 1번째 문장 듣기')).toBeTruthy()
+  })
   it('searches only opened pages until rereading and locates an unmarked sentence without autoplay', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages.push({ ...b.pages[0], image: '/two.jpg' })
