@@ -479,3 +479,8 @@
 .reader-group-nav button:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
 
 .reader-split-text{flex:1;min-width:0;overflow-wrap:anywhere;text-align:start;padding:8px;line-height:calc(1.5em + var(--reader-line-gap));letter-spacing:var(--reader-letter-gap);word-spacing:var(--reader-word-gap)}
+
+.reader-resume-echo{justify-self:center;display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,28rem);min-width:0;min-height:64px;padding:10px 16px;box-sizing:border-box;border:0;border-radius:20px;color:#192545;background:#57dfd1;box-shadow:0 4px #18877e;cursor:pointer}
+.reader-resume-echo svg{flex:none}
+.reader-resume-echo span{font:700 20px/1.3 var(--reader-font,serif);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;text-align:start}
+.reader-resume-echo:focus-visible{outline:3px solid currentColor;outline-offset:-5px}

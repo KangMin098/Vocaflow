@@ -119,6 +119,7 @@ function useClipSeconds(src: string | null): number | null {
 }
 
 type EchoScope = 'selection' | 'page' | 'book'
+type EchoStep = { page: number; index: number; until: number; scope: EchoScope }
 
 export function GuideBookReader({ book, island, play, stop, reread = false, shelfMode, startPage = 0, onPage, onMode, onFinish, playingAudio, sentenceTimings, position, onHelp, controls, todayMode, pageArt, pageActivity }: GuideBookReaderProps) {
   const audioMode = readerModes(book, island)
@@ -176,7 +177,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const recorder = useVoiceRecorder()
   const [comparing, setComparing] = useState<'model' | 'mine' | null>(null)
   const { manualTurns, extraTime } = prefs
-  const [turn, setTurn] = useState<{ seconds: number | null; words: number; finish: () => void } | null>(null)
+  const [turn, setTurn] = useState<{ seconds: number | null; words: number; next: EchoStep | null; finish: () => void } | null>(null)
   useEffect(() => {
     if (!turn || manualTurns) return
     const timer = setTimeout(turn.finish, echoPauseMs(turn.seconds, turn.words, speakingRatio(extraTime)))
@@ -187,6 +188,9 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const [found, setFound] = useState<{ page: number; sentence: number } | null>(null)
   const [practice, setPractice] = useState<{ page: number; sentence: number; until?: number; throughBook?: boolean } | null>(null)
   const [selected, select] = useState(0)
+  // 녹음과 비교는 재생을 멈추되, 이어갈 위치만 기억한다. 이전 타이머나 녹음 주소는 재사용하지 않는다.
+  const [afterTake, setAfterTake] = useState<EchoStep | null>(null)
+  useEffect(() => { setAfterTake(null) }, [mode, page, selected])
   const [range, setRange] = useState<{ from: number; to: number; pending: boolean } | null>(null)
   const rangeToggle = useRef<HTMLButtonElement>(null)
   const rangeText = useRef<HTMLElement>(null)
@@ -406,27 +410,34 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   }
   const target = aligned ? sentences[selected] ?? '' : current?.text ?? ''
   const model = aligned ? voice?.[selected]?.clear?.url : voice ? null : audio
+  function advanceEcho(next: EchoStep) {
+    if (next.page === page) startEcho(next.index, next.until, next.scope)
+    else {
+      go(next.page)
+      setPractice({ page: next.page, sentence: 0, throughBook: true })
+    }
+  }
   function startEcho(index: number, until = index + 1, scope: EchoScope = 'selection') {
     const list = aligned ? clips(true, index, index + 1) : clips(true)
     if (!list.length) return
+    if (scope !== 'selection' || until > index + 1) setAfterTake(null)
     if (aligned) select(index)
     const duration = aligned ? voice?.[index]?.clear?.seconds ?? null : clipSeconds
     const words = sentenceWords(aligned ? sentences[index] : target).length
     sequence(list, 'voice', () => {
       const id = generation.current
       setEcho('speak')
+      const next: EchoStep | null = index + 1 < until ? { page, index: index + 1, until, scope }
+        : scope === 'book' && page + 1 < book.pages.length
+          ? { page: page + 1, index: 0, until: pageSegments(book.pages[page + 1]).sentences.length, scope } : null
       const finish = () => {
         if (generation.current !== id) return
         generation.current++
         setTurn(null)
-        if (index + 1 < until) startEcho(index + 1, until, scope)
-        else if (scope === 'book' && page + 1 < book.pages.length) {
-          go(page + 1)
-          setPractice({ page: page + 1, sentence: 0, throughBook: true })
-        }
+        if (next) advanceEcho(next)
         else { setEchoScope(null); setEcho('done') }
       }
-      setTurn({ seconds: duration, words, finish })
+      setTurn({ seconds: duration, words, next, finish })
     }, undefined, scope)
   }
 
@@ -555,6 +566,8 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const waiting = recorder.status === 'requesting' || recorder.status === 'finalizing'
   const capturing = recording || waiting
   const take = capturing ? null : recorder.recording
+  const resumeEcho = mode === 'echo' && !capturing && !echoScope ? afterTake : null
+  const nextLine = resumeEcho && book.pages[resumeEcho.page]?.voice?.[resumeEcho.index]?.text
   function compare(source: 'model' | 'mine' | 'both') {
     if (!take) return
     const index = aligned ? selected : -1
@@ -793,6 +806,18 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       <button type="button" aria-label="내 목소리만 듣기" aria-pressed={comparing === 'mine'} onClick={() => compare('mine')}><AudioLines size={30} aria-hidden /></button>
       <button type="button" aria-label="내 녹음 지우기" onClick={() => { interrupt(); recorder.cancel() }}><Trash2 size={26} aria-hidden /></button>
     </div>}
+    {resumeEcho && nextLine && <button className="reader-resume-echo" type="button"
+      aria-label={`따라 말하기 계속, ${resumeEcho.page + 1}쪽 ${resumeEcho.index + 1}번째 문장${take ? ', 현재 녹음 지우기' : ''}, ${nextLine}`}
+      onClick={() => {
+        setAfterTake(null)
+        focusPractice.current = true
+        if (resumeEcho.page === page) recorder.cancel()
+        advanceEcho(resumeEcho)
+      }}>
+      <Speech size={26} aria-hidden />
+      <span lang="en">{nextLine}</span>
+      <SkipForward size={26} aria-hidden />
+    </button>}
     <div className="guide-reader-tools">
       <div className="reader-primary" role="group" aria-label="쪽 이동과 재생">
         <button type="button" className="guide-reader-tool reader-turn" onClick={() => go(page - 1)} disabled={page === 0} aria-label="앞 쪽"><ChevronLeft size={40} aria-hidden /></button>
@@ -804,6 +829,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
           <button type="button" className="guide-reader-tool" data-echo={echo} onClick={() => startEcho(selected)} disabled={capturing || echo === 'listen' || echo === 'speak'} aria-label={aligned || sentences.length === 1 ? '한 문장 듣고 따라 말하기' : '이 쪽 듣고 따라 말하기'}><Play size={36} aria-hidden /></button>
           <button type="button" className="guide-reader-tool" data-recording={recording || undefined} onClick={() => {
             interrupt()
+            if (turn?.next) setAfterTake(turn.next)
             if (waiting) recorder.cancel()
             else if (recording) recorder.stopRecording()
             else void recorder.start()
