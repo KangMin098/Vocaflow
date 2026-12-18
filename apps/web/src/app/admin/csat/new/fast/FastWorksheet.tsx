@@ -9,6 +9,7 @@ import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import type { FastView } from '@/lib/csat/map/v62/factory-bridge/fast-worksheet'
 
 import { LocalSamplePreview } from './LocalSamplePreview'
+import { AutoReadingPanel } from '@/lib/textbook/range/AutoReadingPanel'
 import { StudioPanel } from './StudioPanel'
 import { LocalProductionPanel } from './LocalProductionPanel'
 
@@ -129,6 +130,7 @@ export function FastWorksheet() {
       </header>
 
       <LocalSamplePreview />
+      <AutoReadingPanel />
       <StudioPanel />
       <LocalProductionPanel />
 
