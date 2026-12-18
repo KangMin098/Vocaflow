@@ -28,6 +28,44 @@ it('shares one download and plays exactly the checked bytes until the book close
   expect(revoke).toHaveBeenCalledWith(url)
 })
 
+it('lets a requested sentence bypass queued preloads, then reuses the verified result', async () => {
+  const urls = Array.from({ length: 10 }, (_, i) => src + '?line=' + i)
+  const hash = await sha256Hex(bytes)
+  const pool = bookAudioPool({ urls: Object.fromEntries(urls.map(url => [url, hash])) }, vi.fn())
+  let release!: () => void
+  const stalled = new Promise<void>(resolve => { release = resolve })
+  const fetch = vi.fn(async (url: string) => {
+    if (url !== urls[9]) await stalled
+    return response
+  })
+  vi.stubGlobal('fetch', fetch)
+  const warm = pool.warm('book', urls)
+  try {
+    const chosen = await pool.load(urls[9])
+    expect(chosen).toMatch(/^blob:/)
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual([...urls.slice(0, 3), urls[9]])
+    release()
+    await warm
+    expect(await pool.load(urls[9])).toBe(chosen)
+    expect(fetch).toHaveBeenCalledTimes(urls.length)
+    expect(new Set(fetch.mock.calls.map(([url]) => url))).toEqual(new Set(urls))
+  } finally { pool.clear(); release(); await warm }
+})
+
+it('does not start queued downloads when the book closes during warmup', async () => {
+  const urls = Array.from({ length: 10 }, (_, i) => src + '?line=' + i)
+  const hash = await sha256Hex(bytes)
+  const pool = bookAudioPool({ urls: Object.fromEntries(urls.map(url => [url, hash])) }, vi.fn())
+  const fetch = vi.fn().mockResolvedValue(response)
+  vi.stubGlobal('fetch', fetch)
+  const warm = pool.warm('book', urls)
+  pool.clear()
+  await warm
+  expect(fetch.mock.calls.map(call => call[0])).toEqual(urls.slice(0, 3))
+  expect(await pool.load(urls[9])).toMatch(/^blob:/)
+  pool.clear()
+})
+
 it('retries a failed fetch, but never turns mismatched bytes into sound', async () => {
   const fetch = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(response)
   vi.stubGlobal('fetch', fetch)

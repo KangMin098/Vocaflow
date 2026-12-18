@@ -405,14 +405,19 @@ describe('두 벌 낭독', () => {
     const click = (label: string) => act(async () => btn(label).click())
     const tick = (ms: number) => act(async () => { vi.advanceTimersByTime(ms) })
     try {
-      await act(async () => root.render(<GuideBookReader book={book()} island={1} reread shelfMode="marked"
+      await act(async () => root.render(<GuideBookReader book={book()} island={1} reread shelfMode="marked" playingAudio={null}
         controls={{ childId, paused: false, setSpeed: vi.fn(), togglePause: vi.fn() }}
         play={play} stop={vi.fn()} onFinish={finish} />))
       await click('표시한 문장 차례로')
       await click('문장 듣는 중')
-      await tick(9000)
+      await tick(399)
+      expect(btn('소리 준비 중')).toBeNull()
+      await tick(8601)
+      expect(btn('소리 준비 중')).toBeTruthy()
+      expect(btn('1쪽 1번째 문장 소리 준비 취소')).toBeTruthy()
       expect(play.mock.calls.map(c => c[0])).toEqual(['https://x/c1'])
       await act(async () => play.mock.calls[0][1].onEnd(true))
+      expect(btn('소리 준비 중')).toBeNull()
       expect(host.querySelector('li[data-turn]')?.textContent).toContain('How do you sleep')
       await tick(manualTurns ? 10000 : 3999)
       expect(play).toHaveBeenCalledTimes(1)

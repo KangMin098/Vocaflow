@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/guide/ReaderHighlights.tsx
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, VolumeX, Images, BookOpen, Highlighter, ListMusic, Search, Speech, Square, Volume2, X } from 'lucide-react'
+import { Check, Hourglass, VolumeX, Images, BookOpen, Highlighter, ListMusic, Search, Speech, Square, Volume2, X } from 'lucide-react'
 import { speakingRatio } from './ReaderSettings'
 import { echoPauseMs, sentenceWords, splitSentences } from '@/lib/play-content/sentences'
 import type { GuideBook, PlayClip } from './guide-types'
@@ -42,6 +42,17 @@ export function useSentenceMarks(book: GuideBook, childId?: string) {
   return { ids, toggle }
 }
 
+// 짧은 문장 사이에는 표시를 깜박이지 않고, 오래 걸리는 요청만 알린다.
+export function useAudioWait(pending: boolean) {
+  const [delayed, setDelayed] = useState(false)
+  useEffect(() => {
+    if (!pending) { setDelayed(false); return }
+    const timer = setTimeout(() => setDelayed(true), 400)
+    return () => clearTimeout(timer)
+  }, [pending])
+  return pending && delayed
+}
+
 interface Props {
   book: GuideBook
   page: number
@@ -53,13 +64,14 @@ interface Props {
   onHelp?: (page: number, word: string) => void
   locate?: (page: number, sentence: number) => void
   practice?: (page: number, sentence: number) => void
+  playingAudio?: string | null
   manualTurns: boolean
   extraTime: boolean
   initialSaved?: boolean
   disabled: boolean
 }
 
-export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, locate, practice, disabled, initialSaved, manualTurns, extraTime }: Props) {
+export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, locate, practice, disabled, initialSaved, manualTurns, extraTime, playingAudio }: Props) {
   const [view, setView] = useState<'page' | 'saved' | null>(initialSaved ? 'saved' : null)
   const [query, setQuery] = useState('')
   const [choosing, setChoosing] = useState(false)
@@ -100,6 +112,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
   const matches = (text: string) => wordsIn(text).filter(m => normalize(m[0]) === term)
   const visible = term ? lines.filter(line => exact ? matches(line.text).length : normalize(line.text).includes(term)) : view === 'saved' ? saved : lines.filter(line => line.page === page)
   const playlist = term ? visible : view === 'saved' ? saved : []
+  const waiting = useAudioWait(!!active && !turn && playingAudio === null)
   const playingList = !!active?.position
   function cancel() {
     ticket.current++
@@ -192,7 +205,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
             cursor = offset + m[0].length
             return <span key={offset}>{prefix}<mark>{m[0]}</mark></span>
           }) : null
-          return <li key={line.id} data-speaking={active?.id === line.id || undefined} data-turn={!!turn && active?.id === line.id || undefined}>
+          return <li key={line.id} data-speaking={active?.id === line.id || undefined} aria-busy={waiting && active?.id === line.id || undefined} data-turn={!!turn && active?.id === line.id || undefined}>
             <button type="button" className="reader-mark" aria-pressed={marks.ids.has(line.id)}
               aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 표시 ${line.text}`}
               onClick={() => {
@@ -220,9 +233,9 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
             </button>}
             {(term || view === 'saved') && !line.src && <span className="reader-mark-missing" role="img"
               aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 소리 없음`}><VolumeX aria-hidden /></span>}
-            {line.src && <button type="button" aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 ${active?.id === line.id ? '멈추기' : '듣기'}`}
+            {line.src && <button type="button" aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 ${active?.id === line.id ? waiting ? '소리 준비 취소' : '멈추기' : '듣기'}`}
               onClick={() => active?.id === line.id ? cancel() : listen([line])}>
-              {active?.id === line.id ? <Square aria-hidden /> : <Volume2 aria-hidden />}
+              {active?.id === line.id ? waiting ? <><Hourglass size={19} aria-hidden /><Square size={16} aria-hidden /></> : <Square aria-hidden /> : <Volume2 aria-hidden />}
             </button>}
           </li>
         })}</ol>
@@ -230,7 +243,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
         {failed && <p role="alert" lang="en">Audio unavailable</p>}
         {playlist.length > 1 && playlist.every(line => !!line.src) &&
           <div className="reader-mark-actions">
-            <span className="kids-sr" role="status">{turn ? '따라 말할 차례' : ''}</span>
+            <span className="kids-sr" role="status">{turn ? '따라 말할 차례' : waiting ? '소리 준비 중' : ''}</span>
             <button type="button" className="reader-mark-play" aria-label={playingList ? '모아 듣기 멈추기' : term ? '찾은 문장 이어 듣기' : '표시한 문장 이어 듣기'}
               onClick={() => playingList ? cancel() : listen(playlist)}>
               {playingList ? <Square aria-hidden /> : <ListMusic aria-hidden />}
@@ -238,9 +251,9 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
             </button>
             {practice && <button type="button" className="reader-mark-echo" data-turn={!!turn || undefined}
               aria-disabled={active?.echo && !turn || undefined}
-              aria-label={turn ? '말하기 완료' : active?.echo ? '문장 듣는 중' : term ? '찾은 문장 차례로 따라 말하기' : '표시한 문장 차례로 따라 말하기'}
+              aria-label={turn ? '말하기 완료' : active?.echo ? waiting ? '소리 준비 중' : '문장 듣는 중' : term ? '찾은 문장 차례로 따라 말하기' : '표시한 문장 차례로 따라 말하기'}
               onClick={() => { if (turn) turn.finish(); else if (!active?.echo) listen(playlist, true) }}>
-              {active?.echo && !turn ? <Volume2 aria-hidden /> : <Speech aria-hidden />}{turn && <Check aria-hidden />}
+              {active?.echo && !turn ? waiting ? <Hourglass aria-hidden /> : <Volume2 aria-hidden /> : <Speech aria-hidden />}{turn && <Check aria-hidden />}
             </button>}
           </div>}
       </>}

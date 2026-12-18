@@ -71,11 +71,19 @@ export function bookAudioPool(index: Parameters<typeof verifyClip>[1], report: C
 
   async function warm(bookId: string, srcs: string[], onVerified?: (src: string) => void) {
     const current = generation
-    const results = await Promise.all(srcs.map(async src => {
-      const url = await load(src)
-      if (current === generation && url && bodies.has(src)) onVerified?.(src)
-      return url
-    }))
+    // 미리 받기만 세 개로 제한한다. 누른 문장은 load로 바로 받고, 같은 파일은 pending을 공유한다.
+    const results = new Array<string | null>(srcs.length)
+    let next = 0
+    async function preload() {
+      while (current === generation && next < srcs.length) {
+        const i = next++
+        const src = srcs[i]
+        const url = await load(src)
+        results[i] = url
+        if (current === generation && url && bodies.has(src)) onVerified?.(src)
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(3, srcs.length) }, preload))
     if (current !== generation) return
     const good: VerifiedClip[] = [], bad: string[] = []
     srcs.forEach((src, i) => {

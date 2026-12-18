@@ -20,8 +20,8 @@ import { readingParts } from '@/lib/play-content/story-meet'
 import { wordsOf } from '@/lib/play-content/guide-dictation'
 import { Check, CloudDownload, HardDrive, CircleCheck, CloudOff, AudioLines, Speech, ImageOff, MicOff, Pause, RotateCcw, SkipBack, SkipForward, Trash2, X } from 'lucide-react'
 import { ReaderSettings, readingSpace, speakingRatio, useReaderSettings } from './ReaderSettings'
-import { firstMarkedPage, ReaderHighlights, useSentenceMarks } from './ReaderHighlights'
-import { History } from 'lucide-react'
+import { firstMarkedPage, ReaderHighlights, useAudioWait, useSentenceMarks } from './ReaderHighlights'
+import { History, Hourglass } from 'lucide-react'
 import { narrationSteps, pageSegments } from './reader-seek'
 import { Scissors, Link2, Volume2, VolumeX } from 'lucide-react'
 import { useReadingGroups } from './useReadingGroups'
@@ -201,6 +201,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const [wordAt, setWordAt] = useState<number | null>(null)
   const [queue, setQueue] = useState<number | null>(null)
   const pageRun = useRef<{ through: boolean } | null>(null)
+  const waitingAudio = useAudioWait(playingAudio === null && (queue !== null || wordAt !== null || tapped !== null))
   const [continuous, setContinuous] = useState(!!direct)
   const generation = useRef(0)
   const [failed, setFailed] = useState(false)
@@ -652,15 +653,15 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       }
       if (range && e.key === 'Escape' && !e.isPropagationStopped()) { e.stopPropagation(); toggleRange() }
     }}>
-    {(queue !== null || wordAt !== null || (tapped !== null && playingAudio) || echo === 'speak') ? <div className="reader-transport" role="group" aria-label="낭독 조절">
+    {(queue !== null || wordAt !== null || (tapped !== null && (playingAudio || waitingAudio)) || echo === 'speak') ? <div className="reader-transport" role="group" aria-label="낭독 조절">
       {turn && <button type="button" className="reader-speak-turn" aria-label="말할 때마다 기다리기"
         aria-pressed={manualTurns} onClick={() => updateSettings({ manualTurns: !manualTurns })}>
         <Speech size={28} aria-hidden />
         {manualTurns ? <Play size={18} aria-hidden /> : <Pause size={18} aria-hidden />}
       </button>}
-      {controls && echo !== 'speak' && <button type="button" disabled={!playingAudio} aria-label={controls.paused ? '이어서 듣기' : '일시 정지'} onClick={() => void controls.togglePause()}>
+      {controls && echo !== 'speak' && <button type="button" disabled={!playingAudio} aria-label={waitingAudio ? '소리 준비 중' : controls.paused ? '이어서 듣기' : '일시 정지'} onClick={() => void controls.togglePause()}>
         {playingAudio && controls.clipProgress && <ClipProgress read={controls.clipProgress} paused={controls.paused} time={controls.pausedClip?.time} />}
-        {controls.paused ? <Play size={32} aria-hidden /> : <Pause size={32} aria-hidden />}
+        {waitingAudio ? <Hourglass size={28} aria-hidden /> : controls.paused ? <Play size={32} aria-hidden /> : <Pause size={32} aria-hidden />}
       </button>}
       <button type="button" aria-label="재생 멈추기" onClick={interrupt}><Square size={26} fill="currentColor" aria-hidden /></button>
       {turn && <button type="button" className="reader-turn-done" aria-label="다 말했어요" onClick={turn.finish}>
@@ -868,7 +869,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       aria-label="그림 가리기" aria-pressed={textOnly} disabled={capturing} onClick={() => setView(textOnly ? 'both' : 'text')}>
       {textOnly ? <PictureIcon size={28} aria-hidden /> : <ImageOff size={28} aria-hidden />}
     </button>}
-    {visibleText && !picking && <ReaderHighlights manualTurns={manualTurns} extraTime={extraTime} initialSaved={initialSaved} book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
+    {visibleText && !picking && <ReaderHighlights playingAudio={playingAudio} manualTurns={manualTurns} extraTime={extraTime} initialSaved={initialSaved} book={book} page={page} through={reread ? book.pages.length - 1 : Math.max(page, through)}
       locate={!take ? (next, sentence) => {
         go(next)
         setFound({ page: next, sentence })
