@@ -1172,6 +1172,45 @@ test('expanded reading keeps the page, hides training tools and restores keyboar
   expect(errors).toEqual([])
 })
 
+test('문장 찾기와 표시한 문장도 고른 종이색과 글자 대비를 유지한다', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page, errors, 'shelf')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  for (const label of ['흰 바탕', '크림색 바탕', '민트색 바탕', '어두운 바탕']) {
+    await button('읽기 설정').click()
+    await button(label).click()
+    const paper = await button(label).evaluate(el => getComputedStyle(el).backgroundColor)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('.guide-reader-text')).toHaveCSS('background-color', paper)
+    await button('문장 표시와 모아 듣기, 문장 찾기').click()
+    const dialog = page.getByRole('dialog', { name: '표시한 문장' })
+    const row = dialog.locator('.reader-mark').first()
+    await expect(row).toHaveCSS('background-color', paper)
+    await expect(dialog.locator('.reader-find')).toHaveCSS('background-color', paper)
+    await dialog.getByRole('searchbox').fill('tree')
+    await expect(row).toHaveCSS('background-color', paper)
+    await expect(row.locator('mark')).toHaveText('tree')
+    const ratio = await row.evaluate(el => {
+      function luminance(rgb: string) {
+        return rgb.match(/[0-9.]+/g)!.slice(0, 3).map(v => Number(v) / 255)
+          .map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
+          .reduce((total, n, i) => total + n * [0.2126, 0.7152, 0.0722][i], 0)
+      }
+      const style = getComputedStyle(el)
+      const a = luminance(style.color), b = luminance(style.backgroundColor)
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    })
+    expect(ratio).toBeGreaterThanOrEqual(13)
+    await row.click()
+    await expect(row.locator('[lang=en]')).toHaveCSS('text-decoration-line', 'underline')
+    await page.screenshot({ path: path.join(shotDir, 'search-' + await page.locator('.guide-reader').getAttribute('data-paper') + '.png') })
+    await row.click()
+    await button('문장 목록 닫기').click()
+  }
+  expect(errors).toEqual([])
+})
+
 test('reading themes preview the selected sentence and persist after closing the book', async ({ page }) => {
   const errors: string[] = []
   await page.setViewportSize({ width: 390, height: 844 })
@@ -1187,7 +1226,8 @@ test('reading themes preview the selected sentence and persist after closing the
   }
   for (const label of ['크림색 바탕', '어두운 바탕', '흰 바탕', '민트색 바탕']) {
     await button(label).click()
-    const sheet = await page.locator('.guide-reader-page').evaluate(el => getComputedStyle(el).backgroundColor)
+    const sheet = await button(label).evaluate(el => getComputedStyle(el).backgroundColor)
+    await expect(page.locator('.guide-reader-text')).toHaveCSS('background-color', sheet)
     await expect(panel.locator('.reader-sample')).toHaveCSS('background-color', sheet)
     await expect(button(label)).toHaveAttribute('aria-pressed', 'true')
   }
