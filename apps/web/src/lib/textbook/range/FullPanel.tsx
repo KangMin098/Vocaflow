@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { PictureDraft } from './PictureDraft'
 import { StudioStudy } from '../StudioStudy'
 import { catalog } from './catalog'
 import { StoryRecall } from './StoryRecall'
@@ -65,6 +66,7 @@ export function FullPanel(){
    <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('create')}>한 권 제작</button>
    <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('inventory')}>44종 구조 검사</button>
   </div>
+  {kind===11&&<PictureDraft/>}
   {!!rows.length&&<PublisherPanel records={rows.map(r=>r.market)} download={data=>save('everyEN-market.json',{schema:'everyEN.market/1',publication:false,marketWin:null,records:data})}/>}
   {!!rows.length&&<details><summary>유형별 단원·문항 수</summary>{rows.map(r=><p key={r.id}>{r.id} {r.name} · {r.count}단원 · {r.activities}문항 · {r.blockers.join(' / ')||'구조 확인'}</p>)}</details>}
   <div className="flex flex-wrap gap-2">

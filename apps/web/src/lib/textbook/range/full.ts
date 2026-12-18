@@ -1,3 +1,4 @@
+import {pictureDraft} from './picture-draft'
 import {apexAudit} from './apex33'
 import {patternAudit} from './pattern-audit'
 import {spellingAudit} from './spelling-audit'
@@ -188,6 +189,7 @@ const makeDigest=(r:Pick<Request,'units'|'source'|'profile'>)=>hash(['full/1',r.
 const save=(path:string,obj:unknown)=>writeFile(path,JSON.stringify(obj),{flag:'wx',mode:0o600})
 export async function full(root:string,uid:string,input:Record<string,unknown>){
  const action=input.action,actor=fingerprint(uid)
+ if(action==='studio.full.picture')return pictureDraft(root,input)
  if(action==='studio.full.inventory'){
   return {scope,rows:catalog.map(p=>inspectVolume(p.id,fullUnits(p.id),'everyEN · 자체 개발 원고'))}
  }
