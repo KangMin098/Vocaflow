@@ -484,3 +484,17 @@
 .reader-resume-echo svg{flex:none}
 .reader-resume-echo span{font:700 20px/1.3 var(--reader-font,serif);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;text-align:start}
 .reader-resume-echo:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+
+/* 가로로 긴 삽화는 원래 비율과 확대 표시가 들어갈 높이까지만 쓴다. */
+@supports (width:1cqw){
+  @media(max-width:939px),(orientation:portrait){
+    .guide-reader .guide-reader-page:has(.guide-reader-text) .reader-art[data-wide]{container-type:inline-size}
+    .guide-reader[data-mode] .guide-reader-page:has(.guide-reader-text) .reader-art[data-wide] .guide-reader-picture{
+      height:calc(100cqw / var(--art-ratio) + 58px);object-position:center top
+    }
+  }
+  @media(min-width:431px) and (orientation:portrait){
+    .play-guide-flow:not(.stem-flow):has(>.guide-reader .guide-reader-page .reader-art[data-wide]){padding-inline:8px}
+    .play-guide-flow:not(.stem-flow)>.guide-reader:has(.guide-reader-page .reader-art[data-wide]){padding-inline:0}
+  }
+}

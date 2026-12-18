@@ -13,6 +13,7 @@ import { track } from '@/lib/analytics/client'
 import { easierModes, todayBookQuestions, type TodayBookMode, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
 import { useKidsAudio } from './useKidsAudio'
+import { rememberArtRatio } from './guide/ReaderArt'
 import { TodayBookReader } from './guide/TodayBookReader'
 import { koreanChildText } from '@/lib/play-content/scope'
 import './today-book.css'
@@ -78,7 +79,7 @@ export function PlayTodayBook({ pick, childId = null, onRecord, onCheck }: { pic
   }
 
   if (!open) return <button type="button" className="kids-button kids-complete-choice" data-destination="today-book" aria-label={`오늘의 책 ${book.title} 읽기`} onClick={begin}>
-    <span className="kids-complete-book-cover" aria-hidden="true"><Image src={flatArt(book.cover)} alt="" width={160} height={100} /><BookOpen size={40} /></span>
+    <span className="kids-complete-book-cover" aria-hidden="true"><Image src={flatArt(book.cover)} onLoad={event => rememberArtRatio(flatArt(book.cover), event.currentTarget)} alt="" width={160} height={100} /><BookOpen size={40} /></span>
     <span className="break-keep" lang={korean ? 'ko' : 'en'}>{korean ? '오늘의 책' : 'Today’s book'}</span>
   </button>
 

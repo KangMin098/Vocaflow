@@ -1,19 +1,39 @@
 // apps/web/src/components/kids/guide/ReaderArt.tsx
 'use client'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ImageOff, RotateCcw, Maximize, X, ZoomIn, ZoomOut } from 'lucide-react'
 
 const scales = [1, 1.5, 2, 3, 4]
 
-export function ReaderArt({ src, alt, className, label = '그림 확대', disabled, onOpen }: {
-  src: string; alt: string; className?: string; label?: string; disabled?: boolean; onOpen: () => void
+// 이미 확인한 비율만 사용한다. 현재 쪽의 뒤늦은 로드는 다음에 열 때부터 반영한다.
+const artRatios = new Map<string, number>()
+export function rememberArtRatio(src: string, image: HTMLImageElement) {
+  if (!src || !image.naturalWidth || !image.naturalHeight) return
+  if (artRatios.size >= 128) artRatios.delete(artRatios.keys().next().value!)
+  artRatios.set(src, image.naturalWidth / image.naturalHeight)
+}
+
+export function ReaderArt({ src, nextSrc, alt, className, label = '그림 확대', disabled, onOpen }: {
+  src: string; nextSrc?: string; alt: string; className?: string; label?: string; disabled?: boolean; onOpen: () => void
 }) {
   const trigger = useRef<HTMLButtonElement>(null)
   const [failed, setFailed] = useState<string | null>(null)
   const missing = failed === src
   const [open, setOpen] = useState(false)
-  return <div className="reader-art">
-    {!missing && <img src={src} alt={alt} className={className} onError={() => { setFailed(src); setOpen(false) }} />}
+  const [ratio] = useState(() => artRatios.get(src))
+  useEffect(() => {
+    if (!nextSrc || artRatios.has(nextSrc) || navigator.onLine === false ||
+        (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
+    const next = new Image()
+    next.fetchPriority = 'low'
+    next.onload = () => rememberArtRatio(nextSrc, next)
+    next.src = nextSrc
+    return () => { next.onload = null }
+  }, [nextSrc])
+  const wide = ratio && ratio >= 1.5 && className === 'guide-reader-picture'
+  return <div className="reader-art" data-wide={wide || undefined}
+    style={wide ? { '--art-ratio': ratio } as CSSProperties : undefined}>
+    {!missing && <img src={src} alt={alt} className={className} onLoad={event => rememberArtRatio(src, event.currentTarget)} onError={() => { setFailed(src); setOpen(false) }} />}
     <button ref={trigger} type="button" className={missing ? 'reader-art-retry' : 'reader-art-open'} aria-label={missing ? '그림 다시 불러오기' : label} aria-haspopup={missing ? undefined : 'dialog'}
       disabled={disabled} onClick={() => {
         if (missing) { setFailed(null); return }

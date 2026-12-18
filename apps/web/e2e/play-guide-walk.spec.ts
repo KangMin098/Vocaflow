@@ -1219,6 +1219,59 @@ test('collection filters match reader modes across both shelves', async ({ page 
   expect(errors).toEqual([])
 })
 
+test('wide picture uses known proportions and keeps the next button still on a late load', async ({ page }) => {
+  const errors: string[] = []
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page, errors, 'collection')
+  let release!: () => void
+  const delayed = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/kids/ara-*.webp', async route => {
+    if (route.request().url().includes('ara-2')) await delayed
+    await route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400"><rect width="800" height="400" fill="#34706c"/></svg>' })
+  })
+  await page.goto('/?fixture=shelf')
+  await page.addScriptTag({ content: script })
+  const cover = page.getByRole('button', { name: 'Birds 다시 읽기' })
+  await cover.locator('img').evaluate((img: HTMLImageElement) => img.decode())
+  const ahead = page.waitForRequest('**/kids/ara-2.webp', { timeout: 5000 })
+  await cover.click()
+  await ahead
+  const image = page.locator('.guide-reader-picture')
+  const next = page.locator('.guide-reader-next')
+  await expect(page.locator('.reader-art[data-wide]')).toHaveCount(1)
+  const space = await image.evaluate(img => img.clientHeight - img.clientWidth / 2)
+  expect(space).toBeCloseTo(58, 0)
+  await expect(next).toBeInViewport({ ratio: 1 })
+  await page.locator('.reader-art-open').click()
+  await page.getByRole('button', { name: '그림 닫기' }).click()
+  await next.click()
+  await expect(image).toHaveAttribute('src', /ara-2/)
+  const top = () => next.evaluate(button => button.getBoundingClientRect().top)
+  const before = await top()
+  release()
+  await image.evaluate((img: HTMLImageElement) => img.decode())
+  await expect(page.locator('.reader-art[data-wide]')).toHaveCount(0)
+  expect(await top()).toBeCloseTo(before, 0)
+  await page.getByRole('button', { name: '앞 쪽' }).click()
+  await next.click()
+  await expect(page.locator('.reader-art[data-wide]')).toHaveCount(1)
+  expect(await top()).toBeLessThan(before)
+  for (const [width, height, art] of [[320, 640, 308], [390, 844, 378], [820, 1024, 804]]) {
+    await page.setViewportSize({ width, height })
+    await expect.poll(() => image.evaluate(el => el.clientWidth)).toBe(art)
+    const layout = await image.evaluate(el => {
+      const picture = el.getBoundingClientRect()
+      const zoom = document.querySelector('.reader-art-open svg')!.getBoundingClientRect()
+      const caption = document.querySelector('.guide-reader-text')!.getBoundingClientRect()
+      return { clear: zoom.top >= picture.top + picture.width / 2, gap: caption.top - picture.top - picture.width / 2 }
+    })
+    expect(layout.clear).toBe(true)
+    expect(layout.gap).toBeLessThanOrEqual(70)
+    await expect(next).toBeInViewport({ ratio: 1 })
+  }
+  expect(errors).toEqual([])
+})
+
 test('home shelf opens a finished today book with no new scores', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const errors: string[] = []

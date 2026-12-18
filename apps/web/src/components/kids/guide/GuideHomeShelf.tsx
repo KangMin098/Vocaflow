@@ -6,6 +6,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { BookOpen, Compass, Ear, Hourglass, RotateCw, FileText, Highlighter, LayoutGrid, Library, Mic, Play, Search, Text, X } from 'lucide-react'
 import type { RereadBook } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
+import { rememberArtRatio } from './ReaderArt'
 import { shelfListeningPlace } from './useListeningPlace'
 import { firstMarkedPage } from './ReaderHighlights'
 import { normalizeSearch, readerModes, shelfMatch, type ShelfFilter, type ShelfMode } from './reader-modes'
@@ -230,13 +231,13 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
       {retrying ? <Hourglass size={26} aria-hidden /> : <RotateCw size={26} aria-hidden />}
     </button>}
     {next && <button type="button" className="kids-button play-guide-home-book" data-dev-only={next.devOnly || undefined} onClick={() => setOpen({ book: next, reread: false })}>
-      {next.pages[0] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={next.pages[0].image} alt="" />}
+      {next.pages[0] && /* eslint-disable-next-line @next/next/no-img-element */ <img src={next.pages[0].image} alt="" onLoad={event => rememberArtRatio(next.pages[0].image, event.currentTarget)} />}
       <span><BookOpen size={28} aria-hidden /> <b lang="en">{next.title}</b></span>
     </button>}
     {actions.explore && trials.map(book =>
       <button key={book.id} type="button" className="stem-launch" data-dev-only={book.devOnly || undefined}
         onClick={event => { opener.current = event.currentTarget; setOpen({ book, reread: false, explore: true }) }}>
-        {book.pages[0]?.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={book.pages[0].image} alt="" />}
+        {book.pages[0]?.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={book.pages[0].image} alt="" onLoad={event => rememberArtRatio(book.pages[0].image, event.currentTarget)} />}
         <span lang="en"><small><Compass size={22} aria-hidden /> STEM · Explore</small>{book.title}</span>
       </button>)}
     {covers.length > 0 && <div className="play-guide-shelf" role="group" aria-label="내 책장">
@@ -274,7 +275,7 @@ export function GuideHomeShelf({ childId, actions, readVersion = 0 }: { childId:
             cover.launch()
           }}
           aria-label={hit ? `${cover.title} 찾은 문장 ${hit.count}개 열기` : `${cover.title} ${active.mode === 'marked' ? '표시한 문장 열기' : '다시 읽기'}`} aria-describedby={description}>
-          {cover.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={cover.image} alt="" />}
+          {cover.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={cover.image} alt="" onLoad={event => rememberArtRatio(cover.image!, event.currentTarget)} />}
           <b lang="en">{cover.title}</b>
           {hit && <SentencePreview line={hit.example} term={term} />}
           {hit && <small className="shelf-match" aria-hidden><Search size={16} />{hit.count}</small>}

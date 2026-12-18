@@ -712,7 +712,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       groupUnit={paragraphs.length ? segments.unit : undefined} prefs={prefs} change={updateSettings} text={visibleText} sentence={sentences[focusAt] ?? ''} audio={hasSound} echo={audioMode('echo')} />
     </div>
     <figure className="guide-reader-page" data-text-only={textOnly || undefined}>
-      {!textOnly && (pageArt?.(page) ?? <ReaderArt key={page} src={current.image} alt={current.imageAlt} className="guide-reader-picture"
+      {!textOnly && (pageArt?.(page) ?? <ReaderArt key={page} src={current.image} nextSrc={book.pages[page + 1]?.image} alt={current.imageAlt} className="guide-reader-picture"
         disabled={capturing} onOpen={() => {
           if (controls && playingAudio && (queue !== null || tapped !== null) && mode !== 'echo') {
             if (!controls.paused) void controls.togglePause()
