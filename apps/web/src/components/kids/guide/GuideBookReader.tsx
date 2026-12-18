@@ -526,7 +526,8 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   // 쪽 단위 음성에는 문장 경계가 없다. 전체 글을 보여 주고, 정지 후 문장 탐색을 다시 연다.
   const single = focused && !(queue !== null && !aligned && !sentenceTimings?.[page]?.length)
   // 한 문장만 크게 읽을 때도 사용자가 고른 글자 배율을 유지한다.
-  const minFont = expanded && mode !== 'alone' && (single || sentences.length === 1) ? 30 : 24
+  const oneVisible = single || sentences.length === 1
+  const minFont = expanded && mode !== 'alone' && oneVisible ? 30 : 24
   function moveSentence(i: number) {
     interrupt()
     recorder.cancel()
@@ -577,16 +578,31 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   const positionLabel = <>{page + 1} / {book.pages.length}
     <span aria-hidden><i style={{ width: ((page + 1) / book.pages.length * 100) + '%' }} /></span>
   </>
+  function offersQuickEcho(s: number) {
+    return expanded && mode !== 'alone' && canEcho && !!voice?.[s]?.clear?.url && !take && !capturing
+  }
+  function quickEchoButton(s: number) {
+    const practicing = echoScope === 'selection' && selected === s
+    return <button type="button" className="reader-quick-echo" data-turn={practicing && turn ? true : undefined}
+      aria-label={`${s + 1}번째 문장 ${practicing ? turn ? '다 말했어요' : '따라 말하기 멈추기' : '듣고 따라 말하기'}`}
+      onClick={() => {
+        if (!practicing) startEcho(s)
+        else if (turn) turn.finish()
+        else interrupt()
+      }}>
+      {practicing ? turn ? <Check size={30} aria-hidden /> : <Square size={22} fill="currentColor" aria-hidden /> : <Speech size={30} aria-hidden />}
+    </button>
+  }
   function renderSentence(sentence: string, s: number) {
     const playable = voice ? (aligned ? !!voice[s].clear : !partialClear) : !!audio
-    const quickEcho = expanded && mode !== 'alone' && canEcho && !!voice?.[s]?.clear?.url && !take && !capturing
+    const quickEcho = offersQuickEcho(s)
     const practicing = quickEcho && echoScope === 'selection' && selected === s
     const match = found?.page === page && found.sentence === s
     const hint = <>
       {aligned && retryClip?.index === s && <VolumeX aria-hidden size={24} />}
       {partialClear && aligned && retryClip?.index !== s && (playable ? <Volume2 className="reader-voice-hint" size={22} aria-hidden /> : <VolumeX className="reader-voice-hint" size={22} aria-hidden />)}
     </>
-    return <span key={s} className="guide-reader-sentence" data-quick-echo={quickEcho || undefined} data-speaking={practicing && turn ? true : undefined} data-interrupted={aligned && retryClip?.index === s || undefined} data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
+    return <span key={s} className="guide-reader-sentence" data-quick-echo={quickEcho && !oneVisible || undefined} data-speaking={practicing && turn ? true : undefined} data-interrupted={aligned && retryClip?.index === s || undefined} data-found={match || undefined} tabIndex={match ? -1 : undefined} data-marked={marks.ids.has(page + '-' + s) || undefined} data-selected={mode === 'echo' && aligned && selected === s || undefined} data-lit={lit === s || undefined}>
       {expanded && mode !== 'alone' ? <button type="button" className="reader-prose" disabled={!playable}
         aria-label={playable ? sentence + (aligned ? ' 다시 듣기' : ' 이 쪽 다시 듣기') : sentence}
         onClick={() => tapText(sentence, s)}>
@@ -599,15 +615,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
           {w > 0 && ' '}
           <button type="button" data-word-lit={wordAt === starts[s] + w || undefined} className="guide-reader-word" onClick={() => tapText(word, s)} disabled={!playable} aria-label={playable ? `${word} 다시 듣기` : word}>{word}</button>
         </Fragment>)}{' '}</>}
-      {quickEcho && <button type="button" className="reader-quick-echo"
-        aria-label={`${s + 1}번째 문장 ${practicing ? turn ? '다 말했어요' : '따라 말하기 멈추기' : '듣고 따라 말하기'}`}
-        onClick={() => {
-          if (!practicing) startEcho(s)
-          else if (turn) turn.finish()
-          else interrupt()
-        }}>
-        {practicing ? turn ? <Check size={30} aria-hidden /> : <Square size={22} fill="currentColor" aria-hidden /> : <Speech size={30} aria-hidden />}
-      </button>}
+      {quickEcho && !oneVisible && quickEchoButton(s)}
     </span>
   }
   function expandReader(open: boolean) {
@@ -747,6 +755,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
         {!range && hasSound && mode !== 'alone' && mode !== 'echo' && <button type="button" className="guide-reader-tool reader-turn reader-replay" disabled={!wholePageAudio} onClick={() => playPage()} aria-label="이 쪽 다시 듣기">
           {playingAudio ? <RotateCcw size={32} aria-hidden /> : <Play size={32} fill="currentColor" aria-hidden />}
         </button>}
+        {oneVisible && offersQuickEcho(focusAt) && quickEchoButton(focusAt)}
         {mode === 'echo' && hasSound && <>
           <button type="button" className="guide-reader-tool" data-echo={echo} onClick={() => startEcho(selected)} disabled={capturing || echo === 'listen' || echo === 'speak'} aria-label={aligned || sentences.length === 1 ? '한 문장 듣고 따라 말하기' : '이 쪽 듣고 따라 말하기'}><Play size={36} aria-hidden /></button>
           <button type="button" className="guide-reader-tool" data-recording={recording || undefined} onClick={() => {
