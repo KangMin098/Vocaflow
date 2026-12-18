@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { OriginPanel } from './OriginPanel'
 import { PictureDraft } from './PictureDraft'
 import { StudioStudy } from '../StudioStudy'
 import { catalog } from './catalog'
@@ -29,7 +30,7 @@ export function FullPanel(){
  const [ready,setReady]=useState(false)
  useEffect(()=>{setReady(true)},[])
  const [id,setId]=useState(''),[kind,setKind]=useState(19),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
- const [report,setReport]=useState<Report>(),[rows,setRows]=useState<Report[]>([])
+ const [report,setReport]=useState<Report>(),[rows,setRows]=useState<(Report & {originUnits:{title:string;digest:string}[]})[]>([])
  const [book,setBook]=useState<Book>(),[mode,setMode]=useState('student'),[index,setIndex]=useState(0)
  async function request(action:string,input:Record<string,unknown>={}){
   const r=await fetch('/api/admin/csat/local-production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,id,kind,action:'studio.full.'+action})})
@@ -67,6 +68,7 @@ export function FullPanel(){
    <button className={button} type="button" disabled={!ready||busy} onClick={()=>run('inventory')}>44종 구조 검사</button>
   </div>
   {kind===11&&<PictureDraft/>}
+  {!!rows.length&&<OriginPanel records={rows} download={data=>save('origin-links.json',data)}/>}
   {!!rows.length&&<PublisherPanel records={rows.map(r=>r.market)} download={data=>save('everyEN-market.json',{schema:'everyEN.market/1',publication:false,marketWin:null,records:data})}/>}
   {!!rows.length&&<details><summary>유형별 단원·문항 수</summary>{rows.map(r=><p key={r.id}>{r.id} {r.name} · {r.count}단원 · {r.activities}문항 · {r.blockers.join(' / ')||'구조 확인'}</p>)}</details>}
   <div className="flex flex-wrap gap-2">

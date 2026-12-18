@@ -54,6 +54,24 @@ class Origin(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'invalid_file'):self.check(dict(self.link,file=name))
     def test_duplicate(self):
         with self.assertRaisesRegex(ValueError,'duplicate_evidence'):self.check(self.link,self.link)
+    def test_multiple_manifests(self):
+        paths=[]
+        for kind in ('source','rights'):
+            folder=self.root/kind
+            folder.mkdir()
+            raw=kind.encode()
+            (folder/'proof.pdf').write_bytes(raw)
+            path=folder/'links.json'
+            save(path,dict(schema='origin-links/1',links=[dict(self.link,type=kind,sha256=sha(raw))]))
+            paths.append(path)
+        result=mod['export'](self.root,self.root,paths,[1])
+        self.assertEqual((result['rightsLinkedUnits'],result['sourceLinkedUnits']),(1,1))
+        self.assertFalse(any(result['scope'].values()))
+        with self.assertRaisesRegex(ValueError,'duplicate_evidence'):
+            mod['export'](self.root,self.root,[paths[0],paths[0]],[1])
+        (paths[1].parent/'proof.pdf').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError,'evidence_hash_mismatch'):
+            mod['export'](self.root,self.root,paths,[1])
     def test_cli_exclusive_output(self):
         target=self.root/'manifest.json'
         args=[sys.executable,str(cli),'--kind','1','--requests',str(self.root),'--store',str(self.root),'--out',str(target)]

@@ -191,7 +191,10 @@ export async function full(root:string,uid:string,input:Record<string,unknown>){
  const action=input.action,actor=fingerprint(uid)
  if(action==='studio.full.picture')return pictureDraft(root,input)
  if(action==='studio.full.inventory'){
-  return {scope,rows:catalog.map(p=>inspectVolume(p.id,fullUnits(p.id),'everyEN · 자체 개발 원고'))}
+  return {scope,rows:catalog.map(p=>{
+   const units=fullUnits(p.id)
+   return {...inspectVolume(p.id,units,'everyEN · 자체 개발 원고'),originUnits:units.map(u=>({title:u.title,digest:hash(u)}))}
+  })}
  }
  if(action==='studio.full.create'){
   const kind=input.kind

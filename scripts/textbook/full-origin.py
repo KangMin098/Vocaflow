@@ -67,7 +67,13 @@ def evidence(path):
 
 def export(requests,store,links=None,kinds=range(1,45)):
     requests=Path(requests).resolve(strict=True);store=Path(store).resolve(strict=True)
-    pending=evidence(links)
+    pending={}
+    for path in links if isinstance(links,list) else [links]:
+        for key,attachments in evidence(path).items():
+            group=pending.setdefault(key,[])
+            for item in attachments:
+                require(item not in group,'duplicate_evidence')
+                group.append(item)
     books=[]; source_count=rights_count=tasks_count=0
     kinds=list(kinds)
     require(kinds and len(set(kinds))==len(kinds) and all(type(k)is int and 1<=k<=44 for k in kinds),'kind')
@@ -117,7 +123,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--requests',type=Path,required=True)
     ap.add_argument('--store',type=Path,required=True)
-    ap.add_argument('--evidence',type=Path)
+    ap.add_argument('--evidence',type=Path,action='append',help='Repeat to combine source and rights manifests. Each resolves its own local files.')
     ap.add_argument('--out',type=Path,help='New file only. Omit for JSON on stdout.')
     ap.add_argument('--kind',type=int,action='append',help='Repeat for a subset. Default all 44.')
     a=ap.parse_args()
