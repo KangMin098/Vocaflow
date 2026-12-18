@@ -213,6 +213,26 @@ describe('두 벌 낭독', () => {
     expect(btn('듣던 곳부터')).toBeNull()
     localStorage.removeItem(key)
   })
+  it('selects exact words from the current picture, including repeats and curly apostrophes', async () => {
+    const b = book(), play = vi.fn()
+    b.pages[0].text = 'In winter, in spring. It’s cold.'
+    b.pages[0].voice = [{ text: 'In winter, in spring.', clear: c('/in'), story: null }, { text: 'It’s cold.', clear: c('/cold'), story: null }]
+    b.pages.push({ ...b.pages[0], image: '/later.jpg' })
+    await act(async () => root.render(<GuideBookReader book={b} island={1} play={play} stop={vi.fn()} onFinish={vi.fn()} />))
+    const click = (label: string) => act(async () => btn(label).click())
+    await click('문장 표시와')
+    await click('이 쪽 그림에서')
+    const words = () => Array.from(host.querySelectorAll<HTMLButtonElement>('.reader-scene-words button'))
+    expect(words().map(w => w.textContent)).toEqual(['In', 'winter', 'spring', 'It’s', 'cold'])
+    await act(async () => words()[0].click())
+    expect(Array.from(host.querySelectorAll('mark'), m => m.textContent)).toEqual(['In', 'in'])
+    expect(host.querySelectorAll('.reader-highlights li')).toHaveLength(1)
+    await click('1쪽 1번째 문장 듣기')
+    expect(play.mock.calls.at(-1)?.[0]).toBe('/in')
+    await click('이 쪽 그림에서')
+    await act(async () => words()[3].click())
+    expect(host.querySelector('mark')?.textContent).toBe('It’s')
+  })
   it('searches only opened pages until rereading and locates an unmarked sentence without autoplay', async () => {
     const b = book(), play = vi.fn(), finish = vi.fn()
     b.pages.push({ ...b.pages[0], image: '/two.jpg' })

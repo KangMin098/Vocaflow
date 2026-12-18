@@ -1,9 +1,13 @@
 // apps/web/src/components/kids/guide/ReaderHighlights.tsx
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, Highlighter, ListMusic, Search, Speech, Square, Volume2, X } from 'lucide-react'
+import { Images, BookOpen, Highlighter, ListMusic, Search, Speech, Square, Volume2, X } from 'lucide-react'
 import { splitSentences } from '@/lib/play-content/sentences'
 import type { GuideBook, PlayClip } from './guide-types'
+
+function wordsIn(text: string) {
+  return [...text.matchAll(/[A-Za-z]+(?:[’'][A-Za-z]+)*/g)]
+}
 
 function readIds(key: string | null): Set<string> {
   try {
@@ -44,6 +48,16 @@ interface Props {
 export function ReaderHighlights({ book, page, through, marks, rate, play, stop, onHelp, locate, practice, disabled }: Props) {
   const [view, setView] = useState<'page' | 'saved' | null>(null)
   const [query, setQuery] = useState('')
+  const [choosing, setChoosing] = useState(false)
+  const [exact, setExact] = useState(false)
+  const picker = useRef<HTMLButtonElement>(null)
+  function search(value: string, fromPicture = false) {
+    cancel()
+    setChoosing(false)
+    setExact(fromPicture)
+    setQuery(value)
+    if (fromPicture) picker.current?.focus()
+  }
   const [active, setActive] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
   const ticket = useRef(0)
@@ -57,7 +71,13 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
   const saved = lines.filter(line => marks.ids.has(line.id))
   const normalize = (text: string) => text.toLowerCase().replace(/[’‘]/g, "'")
   const term = normalize(query.trim().replace(/\s+/g, ' '))
-  const visible = term ? lines.filter(line => normalize(line.text).includes(term)) : view === 'saved' ? saved : lines.filter(line => line.page === page)
+  const pageWords = new Map<string, string>()
+  if (choosing) for (const match of wordsIn(book.pages[page].text)) {
+    const key = normalize(match[0])
+    if (!pageWords.has(key)) pageWords.set(key, match[0])
+  }
+  const matches = (text: string) => wordsIn(text).filter(m => normalize(m[0]) === term)
+  const visible = term ? lines.filter(line => exact ? matches(line.text).length : normalize(line.text).includes(term)) : view === 'saved' ? saved : lines.filter(line => line.page === page)
   function cancel() {
     ticket.current++
     stop()
@@ -90,33 +110,50 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
     }
     advance(0)
   }
-  function close() { cancel(); setQuery(''); dialog.current?.close(); setView(null) }
+  function close() { search(''); dialog.current?.close(); setView(null) }
   useEffect(() => {
     if (active) dialog.current?.querySelector('[data-speaking]')?.scrollIntoView?.({ block: 'nearest' })
   }, [active])
   return <div className="reader-highlights">
     <button type="button" aria-label="문장 표시와 모아 듣기, 문장 찾기" aria-haspopup="dialog" disabled={disabled}
-      onClick={() => { cancel(); setQuery(''); setView('page'); dialog.current?.showModal() }}>
+      onClick={() => { search(''); setView('page'); dialog.current?.showModal() }}>
       <Highlighter aria-hidden />{saved.length > 0 && saved.length}<Search aria-hidden size={20} />
     </button>
     <dialog ref={dialog} aria-label="표시한 문장" onCancel={e => { e.preventDefault(); e.stopPropagation(); close() }}
       onKeyDown={e => { if (e.key === 'Escape') e.stopPropagation() }}>
       {view && <>
         <header>
-          <button type="button" aria-label="현재 쪽 문장" aria-pressed={!term && view === 'page'} onClick={() => { cancel(); setQuery(''); setView('page') }}><BookOpen aria-hidden />{page + 1}</button>
+          <button type="button" aria-label="현재 쪽 문장" aria-pressed={!choosing && !term && view === 'page'} onClick={() => { search(''); setView('page') }}><BookOpen aria-hidden />{page + 1}</button>
           <button type="button" aria-label="표시한 문장만 보기" aria-pressed={!term && view === 'saved'} disabled={!saved.length}
-            onClick={() => { cancel(); setQuery(''); setView('saved') }}><Highlighter aria-hidden />{saved.length}</button>
+            onClick={() => { search(''); setView('saved') }}><Highlighter aria-hidden />{saved.length}</button>
           <button type="button" aria-label="문장 목록 닫기" onClick={close}><X aria-hidden /></button>
         </header>
+        <div className="reader-lookup">
+        <button type="button" className="reader-pick-word" aria-label="이 쪽 그림에서 낱말 고르기" aria-pressed={choosing}
+          ref={picker} onClick={() => { search(''); setView('page'); setChoosing(!choosing) }}><Images aria-hidden /></button>
         <label className="reader-find">
           <Search aria-hidden />
           <input type="search" lang="en" aria-label="읽은 쪽에서 문장 찾기" autoComplete="off" spellCheck={false}
-            maxLength={100} value={query} onChange={event => { cancel(); setQuery(event.currentTarget.value) }} />
-          <output aria-live="polite" aria-label="찾은 문장 수">{visible.length}</output>
+            maxLength={100} value={query} onChange={event => { search(event.currentTarget.value) }} />
+          {!choosing && <output aria-live="polite" aria-label="찾은 문장 수">{visible.length}</output>}
         </label>
+        </div>
+        {choosing ? <div className="reader-scene-words" role="group" aria-label="이 쪽에 나온 낱말">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={book.pages[page].image} alt={book.pages[page].imageAlt} />
+          <div>{Array.from(pageWords, ([key, word]) => <button type="button" key={key} lang="en"
+            onClick={() => search(word, true)}>{word}</button>)}</div>
+        </div> : <>
         {term && !visible.length && <p lang="en">No matches</p>}
         <ol key={term} data-results={!!term || undefined}>{visible.map(line => {
           const start = term ? normalize(line.text).indexOf(term) : -1
+          let cursor = 0
+          const pieces = exact ? matches(line.text).map(m => {
+            const offset = m.index!
+            const prefix = line.text.slice(cursor, offset)
+            cursor = offset + m[0].length
+            return <span key={offset}>{prefix}<mark>{m[0]}</mark></span>
+          }) : null
           return <li key={line.id} data-speaking={active === line.id || undefined}>
             <button type="button" className="reader-mark" aria-pressed={marks.ids.has(line.id)}
               aria-label={`${line.page + 1}쪽 ${line.index + 1}번째 문장 표시 ${line.text}`}
@@ -128,7 +165,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
                   else dialog.current?.querySelector<HTMLButtonElement>('header [aria-pressed=true]')?.focus()
                 }
               }}>
-              <small aria-hidden><Highlighter size={23} />{line.page + 1} · {line.index + 1}</small><span lang="en">{start < 0 ? line.text : <>
+              <small aria-hidden><Highlighter size={23} />{line.page + 1} · {line.index + 1}</small><span lang="en">{pieces ? <>{pieces}{line.text.slice(cursor)}</> : start < 0 ? line.text : <>
                 {line.text.slice(0, start)}<mark>{line.text.slice(start, start + term.length)}</mark>{line.text.slice(start + term.length)}
               </>}</span>
             </button>
@@ -149,6 +186,7 @@ export function ReaderHighlights({ book, page, through, marks, rate, play, stop,
             </button>}
           </li>
         })}</ol>
+        </>}
         {failed && <p role="alert" lang="en">Audio unavailable</p>}
         {!term && view === 'saved' && saved.length > 1 && saved.every(line => !!line.src) &&
           <button type="button" className="reader-mark-play" aria-label={active ? '모아 듣기 멈추기' : '표시한 문장 이어 듣기'}

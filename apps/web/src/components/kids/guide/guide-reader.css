@@ -403,3 +403,11 @@
 .reader-through .reader-page-position span{background:#211f42}
 .reader-through[aria-pressed=true] .reader-page-position span{background:#c2faf4}
 .reader-through[aria-pressed=true] .reader-page-position i{background:#192545}
+
+.reader-lookup{display:flex;gap:8px;margin:10px 12px 0;align-items:center}
+.reader-lookup .reader-find{flex:1;min-width:0;margin:0;padding-inline:8px;gap:6px}
+.reader-lookup .reader-find input{width:0}
+.reader-scene-words{padding:14px;overflow:auto;overscroll-behavior:contain}
+.reader-scene-words img{display:block;width:100%;height:min(30dvh,240px);object-fit:contain;border-radius:18px}
+.reader-scene-words>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 0}
+.reader-scene-words button{max-width:100%;overflow-wrap:anywhere;background:#a6efe6;font:700 21px/1.3 var(--reader-font)}
