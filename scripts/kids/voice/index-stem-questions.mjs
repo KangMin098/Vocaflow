@@ -23,10 +23,11 @@ for (const line of lines) {
     pending.push(id)
     continue
   }
-  if (segment.text !== line.text || segment.lang !== 'en' || clip.out !== '/kids/media/voice-g1/' + id + '.wav') throw Error(id)
+  const base = '/kids/media/voice-g1/' + id
+  if (segment.text !== line.text || segment.lang !== 'en' || ![base + '.wav', base + '-clean.wav'].includes(clip.out)) throw Error(id)
   const file = fs.readFileSync(path.join(ROOT, 'apps/web/public', clip.out))
   if (file.toString('ascii',0,4) !== 'RIFF' || crypto.createHash('sha256').update(file).digest('hex') !== clip.sha256) throw Error(id)
-  if (index.clips[id]?.sha256 === clip.sha256) continue
+  if (index.clips[id]?.sha256 === clip.sha256 && index.guide[id] === clip.out && index.clips[id]?.text === line.text) continue
   const {voice, seconds, model, style, made, sha256} = clip
   index.clips[id] = { text: line.text, role: line.role, voice, seconds, model, style, made, sha256 }
   index.guide[id] = clip.out

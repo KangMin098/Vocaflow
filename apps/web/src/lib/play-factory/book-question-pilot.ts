@@ -32,5 +32,8 @@ export function proposedBookQuestions(book: { id: string; pages: Page[] }): Book
 /** 독립 검수로 교체한 녹음이 기존 초안에 남았는지 확인한다. */
 export function hasSupersededAudio(bookId: string, questions: readonly BookQuestion[] = []): boolean {
   return corrections.clips.some(c => c.bookId === bookId && c.id.endsWith('-v2') &&
-    questions.some(q => q.promptAudio === '/kids/media/voice-g1/book-questions/' + c.id.slice(0, -3) + '.wav'))
+    questions.some(q => {
+      const original = '/kids/media/voice-g1/book-questions/' + c.id.slice(0, -3)
+      return q.promptAudio === original + '.wav' || q.promptAudio === original + '-clean.wav'
+    }))
 }

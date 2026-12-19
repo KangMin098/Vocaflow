@@ -39,6 +39,18 @@ const ledgerOf = () => ({
   pages: { 'B/clear/1': { out: '/p1.wav', sha256: H('d'), seconds: 3, sentences: ['p01s1', 'p01s2'], starts: [0, 1.6], request: 'R1', model: 'm', style: 'S' } },
 })
 
+test('재시도한 문장만 있거나 연출표 순서와 다른 쪽은 올리지 않는다', () => {
+  const ledger = ledgerOf()
+  const pick = () => selectPages(ledger, { items: [] }, { directions: [direction] })
+  assert.equal(pick().pages.length, 1)
+  const page = ledger.pages['B/clear/1']
+  page.sentences.reverse()
+  assert.deepEqual(pick().skipped[0].why, ['page_sentence_mismatch'])
+  page.sentences.pop()
+  page.starts.pop()
+  assert.deepEqual(pick().skipped[0].why, ['page_sentence_mismatch'])
+})
+
 test('V2 고르기: 통과 클립만, 되풀이 구절은 첫 클립, 실패·파일 어긋남은 빠짐', () => {
   const { clips } = selectSentenceClips(ledgerOf(), { items: [] }, direction)
   assert.deepEqual([...clips.keys()], ['p01s1', 'p01s2', 'p02s1'])

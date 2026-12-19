@@ -18,4 +18,8 @@ it('holds the rejected drone audio only for the affected title and take', () => 
   expect(hasSupersededAudio(id, [question('')])).toBe(true)
   expect(hasSupersededAudio(id, [question('-v2')])).toBe(false)
   expect(hasSupersededAudio('other', [question('')])).toBe(false)
+  const third = (take: string) => ({ ...question(''), promptAudio: '/kids/media/voice-g1/book-questions/' + id + '-q3' + take + '.wav' })
+  expect(hasSupersededAudio(id, [third('-clean')])).toBe(true)
+  expect(hasSupersededAudio(id, [third('-v2-clean')])).toBe(false)
+  expect(hasSupersededAudio(id, [question('-v2-clean'), third('')])).toBe(true)
 })

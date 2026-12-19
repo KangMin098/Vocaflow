@@ -42,14 +42,21 @@ function latestBySegment(queue) {
  * 올릴 쪽 고르기(순수). 반환 { pages:[{book_id,set,page,out,sha256,seconds,sentence_starts,model,style,request,path}], skipped:[{key,why}] }.
  * 쪽이 들어가려면: 쪽 문장 모두에 쪽을 만든 요청의 장부 조각이 있고, 문장마다 대기열의 최신 시도(고침 요청 포함)가 그 요청이며 판정 통과이고, 파일 sha 가 장부와 같다.
  */
-export function selectPages(ledger, queue, { set = 'clear', bookIds = null, fileSha = null, tailNoise = null } = {}) {
+export function selectPages(ledger, queue, { set = 'clear', bookIds = null, fileSha = null, tailNoise = null, directions = [] } = {}) {
   const latest = latestBySegment(queue)
+  const byBook = new Map(directions.map(d => [d.book_id, d]))
   const clips = Object.values(ledger?.clips ?? {})
   const pages = [], skipped = []
   for (const [key, p] of Object.entries(ledger?.pages ?? {})) {
     const [book_id, pset, pageNo] = key.split('/')
+    const page = Number(pageNo)
     if (pset !== set || (bookIds && !bookIds.includes(book_id))) continue
     const why = []
+    // 재시도 묶음에 없던 문장이나 되풀이 구절이 빠진 쪽을 완성본으로 올리지 않는다.
+    const expected = byBook.get(book_id)?.sentences.filter(s => s.page === page).map(s => s.id)
+    if (expected && (expected.length !== p.sentences?.length || expected.some((id, i) => p.sentences[i] !== id))) {
+      why.push('page_sentence_mismatch')
+    }
     ;(p.sentences ?? []).forEach((sentence, i) => {
       const c = clips.find((x) => x.request === (p.requests?.[i] ?? p.request) && x.book_id === book_id && x.set === pset && x.sentence === sentence)
       if (!c) why.push(`clip_missing:${sentence}`)
@@ -65,7 +72,6 @@ export function selectPages(ledger, queue, { set = 'clear', bookIds = null, file
     if (fileSha) { const got = fileSha(p.out); if (got !== p.sha256) why.push(got ? 'file_sha_mismatch' : 'file_missing') }
     if (!why.length && tailNoise?.(p.out)) why.push('tail_noise')
     if (why.length) { skipped.push({ key, why }); continue }
-    const page = Number(pageNo)
     pages.push({ book_id, set: pset, page, out: p.out, sha256: p.sha256, seconds: p.seconds, sentence_starts: p.starts.map((s, i) => ({ sentence: p.sentences[i], start: s })), model: p.model ?? null, style: p.style ?? null, request: p.request, path: `${book_id}/${pset}/page-${String(page).padStart(2, '0')}-${p.sha256.slice(0, 12)}.wav` })
   }
   pages.sort((a, b) => a.book_id.localeCompare(b.book_id) || a.page - b.page)
@@ -273,7 +279,7 @@ async function loadBundles(db, bookIds) {
 
 /** cli.mjs publish. deps 로 클라이언트·파일 해시·로그를 바꿔 끼운다(시험). */
 export async function publish({ ledger, queue, set = 'clear', bookIds = null, commit = false, directions = [] }, { env = process.env, log = console.log, connect = client, fileSha = fileShaOf, tailNoise = tailNoiseOf, readFile = (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)) } = {}) {
-  const { pages, skipped } = selectPages(ledger, queue, { set, bookIds, fileSha, tailNoise })
+  const { pages, skipped } = selectPages(ledger, queue, { set, bookIds, fileSha, tailNoise, directions })
   const latest = latestBySegment(queue)
   const v2 = new Map(), clipSkipped = []
   for (const d of directions ?? []) {

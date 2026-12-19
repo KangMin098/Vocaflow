@@ -73,7 +73,8 @@
   "book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q3": "/kids/media/voice-g1/book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q3-clean.wav",
   "book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q1-v2": "/kids/media/voice-g1/book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q1-v2-clean.wav",
   "book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q1-v2": "/kids/media/voice-g1/book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q1-v2.wav",
-  "book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q2-v2": "/kids/media/voice-g1/book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q2-v2-clean.wav"
+  "book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q2-v2": "/kids/media/voice-g1/book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q2-v2-clean.wav",
+  "book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q3-v2": "/kids/media/voice-g1/book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q3-v2.wav"
  },
  "clips": {
   "book-questions/0793464b-8211-455e-963f-045fc98ce301-q1": {
@@ -765,6 +766,16 @@
    "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
    "made": "2026-12-19",
    "sha256": "68e8a46647e64a20381dd2e13d90cac75a21cf0ea80c420368f9c62233db0be9"
+  },
+  "book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q3-v2": {
+   "text": "Which picture shows a drone carrying medicine?",
+   "role": "model",
+   "voice": "Sulafat",
+   "seconds": 3.31,
+   "model": "gemini-3.8-flash-tts",
+   "style": "Warm, smiling picture-book narrator for a 7-year-old. General American English, a little slower than normal, crisp consonants, every word fully pronounced; delighted, not exaggerated, no baby talk.",
+   "made": "2026-12-19",
+   "sha256": "8d4b23940dafcc087e735fe1e6654a2b0549150a8462d57db2f6d7e1b1607fa0"
   }
  }
 }

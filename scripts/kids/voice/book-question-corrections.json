@@ -91,6 +91,21 @@
    ],
    "answerPage": 7,
    "evidence": "jump"
+  },
+  {
+   "id": "6e8b3442-1404-4172-865b-3dcd6c5848d9-q3-v2",
+   "role": "model",
+   "lang": "en",
+   "text": "Which picture shows a drone carrying medicine?",
+   "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "pages": [
+    3,
+    9,
+    8
+   ],
+   "answerPage": 9,
+   "evidence": "medicines"
   }
  ]
 }
