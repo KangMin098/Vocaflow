@@ -1,0 +1,167 @@
+{
+  "reviewer": "verify-a",
+  "ai_model": "claude-opus-5-5",
+  "review": "ai_review",
+  "items": [
+    {
+      "id": "289b569d-c728-493b-96f1-7b3d04c87243",
+      "title": "The Lottery",
+      "verdict": "exclude",
+      "reason": "rights_suspect",
+      "why": "1~4쪽 글이 Shirley Jackson 「The Lottery」(1948) 도입부를 거의 그대로 옮긴 것(6월 27일, Bobby Martin의 돌무더기, Mr. Summers의 검은 상자, 'Dellacroy' 발음 주석까지 일치)이라 저작권 작품 전재로 CC BY 4.0일 수 없다. 원작은 투석 살해 결말이고, 이 판은 4쪽에서 끊겨 이야기도 완결되지 않는다. 그림(1·2쪽)은 StoryWeaver 일러스트 조합으로 보여 그림 자체 문제는 아니다.",
+      "pictures_seen": [1, 2]
+    },
+    {
+      "id": "b3326127-e2e1-4eb7-87d3-8a9db47e641a",
+      "title": "THE LIFE CHANGING LESSONS",
+      "verdict": "exclude",
+      "reason": "rights_suspect",
+      "why": "그림으로 확인: 1쪽 'LIFE LESSON' 표지판 실사 사진에 depositphotos 워터마크, 10쪽 물약병 그림 하단에 shutterstock 워터마크가 그대로 찍혀 있다. 글도 철자·문법 오류가 많다(Riyal felled, voive, EVEYS, KNOW ONE KNOWS).",
+      "pictures_seen": [1, 10]
+    },
+    {
+      "id": "dc8d4101-6bb5-43ba-84ed-dccfec0c9d22",
+      "title": "ACT OF AMENDS",
+      "verdict": "exclude",
+      "reason": "rights_suspect",
+      "why": "그림으로 확인: 1쪽 돈나무 아래 여성 그림에 shutterstock·작가명 chompoo 워터마크, 3쪽은 도서관에서 공부하는 실제 인물 스톡 사진. 내용(시험지 훔치기와 사과)은 초등에 무난하나 삽화 권리가 성립하지 않는다.",
+      "pictures_seen": [1, 3]
+    },
+    {
+      "id": "4aa98a6f-7e2f-4fff-8e0e-fb193501374a",
+      "title": "Myriad of Possibilities",
+      "verdict": "exclude",
+      "reason": "rights_suspect",
+      "why": "그림으로 확인: 17쪽 기차 문 앞 여성 실사 사진 전면에 OFFSET 스톡 워터마크가 반복되고, 12쪽은 실제 코인 박람회 현장 사진. 글에도 Harry Potter(Chamber of Secrets, portkey) 직접 언급이 있다.",
+      "pictures_seen": [12, 17]
+    },
+    {
+      "id": "328f98f6-fa75-4dc7-a73a-2eaeab02a857",
+      "title": "Elemental Master",
+      "verdict": "exclude",
+      "reason": "text_damaged",
+      "why": "1쪽이 \"Master' .Before\"로 문장 중간에서 시작하고, 2→3쪽(물 원소 장면 통째 누락)·4→5쪽(대지 원소 시험 결과 누락) 사이 글이 끊기며 5쪽도 문장 중간에서 끝나 이야기가 성립하지 않는다. 그림으로도 1쪽 실제 동굴 사진, 5쪽 날개 달린 저승사자 스톡풍 합성 사진이 확인돼 권리 의심이 겹친다.",
+      "pictures_seen": [1, 5]
+    },
+    {
+      "id": "69814471-8933-43d9-b18e-873627fb5cd2",
+      "title": "The Voyage for the Sea Beast",
+      "verdict": "exclude",
+      "reason": "rights_suspect",
+      "why": "그림으로 확인: 3쪽은 넷플릭스 애니메이션 「The Sea Beast」(2022)의 레드 블러스터와 작살 든 인물 장면 렌더로 보여 CC BY일 수 없고, 1쪽도 상용 스톡 벡터 아동 그림체다. 글도 3~5쪽에 '피가 사방에 튀고' 피 구름, 폐에 물이 차 죽을 뻔하는 묘사가 있다.",
+      "pictures_seen": [1, 3]
+    },
+    {
+      "id": "42070e98-efd0-490b-9d14-8d933bf64b24",
+      "title": "In the End, She is Dead",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "11쪽 괴롭힘당한 학생이 'ended her life', 17쪽 'she killed herself in the library ... a body covered with blood'와 피 묻은 칼로 끝나는 자살·공포 서사이며, 등장인물 다수를 'depressed'로 소개한다. 글도 3·10쪽이 비고 7·9쪽 문단이 중복된다. 그림 11쪽은 모서리 풀 장식뿐, 17쪽은 흰 빈 쪽이다.",
+      "pictures_seen": [11, 17]
+    },
+    {
+      "id": "486237fd-371c-4395-9da4-dd0418b2af5f",
+      "title": "Otium : A sacrifice",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "3쪽 전장 시신 2천 구, 4쪽 왕자가 칼로 아버지의 손을 잘라냄, 8쪽 자기 심장에 칼을 꽂고 피를 토하며 죽는 자해·자살 장면이 중심이다. 그림 4·8쪽은 연두/미색 그라데이션 빈 배경판뿐이라 장면 그림도 없다.",
+      "pictures_seen": [4, 8]
+    },
+    {
+      "id": "3688f9f0-057a-418b-abba-831a265f6f0e",
+      "title": "Not a dream",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "4~5쪽 아버지가 아이들 앞에서 어머니를 고문·살해하고 '더 잔혹하게 죽이겠다'고 위협, 6쪽 유리 조각으로 손에 글을 새기는 학대와 동생 살해, 6~7쪽 주인공의 자해가 직접 묘사된다. 그림 5쪽은 울부짖는 아이 연필 초상, 1쪽은 수묵풍 건물 그림.",
+      "pictures_seen": [1, 5]
+    },
+    {
+      "id": "96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6",
+      "title": "LONE WARRIOR",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "7쪽 반 친구 둘이 주인공을 강물에 밀어 죽이고 반려동물을 막대로 죽인 뒤 거짓말하는 장면, 1~2쪽 우울증·아버지의 빚과 배신, 10쪽 목숨을 희생하는 결말. 글 전체가 대문자이고 철자 오류가 많다(SRORY, THFFE, NRRD). 그림 7쪽은 낚시하는 소년, 4쪽은 동굴 속 실루엣으로 장면과 어긋난다.",
+      "pictures_seen": [4, 7]
+    },
+    {
+      "id": "52ac5857-f96c-4446-b8bb-068443891f83",
+      "title": "The Deviants",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "3·5쪽 친구들이 주인공을 몰래 약 먹여 기절시키고, 8쪽 묶어 둔 채 제물 의식에서 'Too bad she has to die', 6쪽 '인간의 아이를 죽였다'는 성인 공포 서사다. 5~8쪽 글이 서로 겹쳐 중복되고 7쪽 끝이 '?\"'로 깨졌다. 그림 8쪽은 검은/흰 베일 인물 실사 사진, 1쪽은 번개 구름 사진으로 권리 의심도 있다.",
+      "pictures_seen": [1, 8]
+    },
+    {
+      "id": "e4a0f22b-7744-4dfd-8b00-697322eca512",
+      "title": "The Abominable",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "11쪽 괴물이 아이(Sia)를 먹는 장면, 23~28쪽 친구들이 차례로 죽고 '방 전체가 피로 덮임', 29~32쪽 정신병원 수용과 피 흘리는 유령 결말의 공포물이다. 그림 11쪽은 피 묻은 갈비뼈가 드러난 괴물 컨셉아트(외부 그림 의심), 28쪽은 어두운 실사 사진.",
+      "pictures_seen": [11, 28]
+    },
+    {
+      "id": "6f012016-832e-4256-8acc-029a3d3f0485",
+      "title": "The Weird Storyteller",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "4쪽 마녀가 '쓸모없는 아이들'의 무덤을 보여 주고, 5쪽 매일 무서운 이야기를 못 하면 죽는다는 위협, 6쪽 친구들을 죽여 인형으로 진열, 8쪽 해골 가득한 우리 감금이 중심이다. 2쪽 글이 비고 7→9쪽 결말이 끊겨 줄거리도 불완전. 그림 6·8쪽은 StoryWeaver 일러스트 재사용(사탕 단지 소녀, 귤 먹는 아이들)으로 글 장면과 맞지 않는다.",
+      "pictures_seen": [6, 8]
+    },
+    {
+      "id": "bb0bd7fd-f2d4-4aa4-a8be-de720d5b1ba0",
+      "title": "Ruthless king, Jake",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "5쪽 의사 납치와 '딸이 죽으면 모두 죽이겠다', 11쪽 왕이 아이의 생모를 죽였다는 고백, 12쪽 손을 베어 피를 먹이고 독버섯으로 아버지가 죽는 결말. 3/4쪽·12/13쪽 글이 중복되고 한 쪽 그림 파일이 5번 반복된다. 그림 1쪽은 상용 캐릭터 꾸미기 게임(드레스업) 화면풍이라 권리 의심, 12쪽은 StoryWeaver 건물 일러스트.",
+      "pictures_seen": [1, 12]
+    },
+    {
+      "id": "4a7d0990-4ec1-4925-91db-16b051062235",
+      "title": "Where the Grass Is Red",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "1쪽 전장의 핏물 웅덩이와 부상병, 9~11쪽 이웃이 사채업자 깡패에게 살해됨, 12쪽 '같은 살인이라면 나라를 위해 하겠다'며 전장으로 돌아가는 결말은 초등 대상이 아니다. 그림 1쪽은 붉은 하늘 스톡 사진(우하단 스톡 로고 흔적), 11쪽은 스톡 클립아트 도둑 그림으로 권리 의심도 있다.",
+      "pictures_seen": [1, 11]
+    },
+    {
+      "id": "ed59866c-0955-415d-a449-3db29aa588a0",
+      "title": "THE KING OF THE GOLDEN MOUNTAIN",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "4쪽 사흘 밤 매질을 견딤, 8쪽 마법 칼로 'All Heads Off'를 외쳐 왕비를 포함한 연회장 군중이 모두 죽는 결말. 그림도 4쪽은 디즈니 「Sofia the First」의 왕·왕비 캐릭터로 보이고 8쪽은 유튜브 동화 애니 캡처풍이라 권리 의심이 겹친다.",
+      "pictures_seen": [4, 8]
+    },
+    {
+      "id": "e18f8c0b-3a16-4012-ae6b-b00fc76c4036",
+      "title": "One Summer Afternoon",
+      "verdict": "keep",
+      "reason": null,
+      "why": "Let's Read(Pratham) 원작 그림책으로, 11쪽 아이들이 쫓던 새끼 두루미가 막대에 맞아 죽고 12~13쪽 부모 새가 슬퍼하지만 유혈·공포 묘사 없이 '생명을 소유하려 하지 말고 사랑하라'(14쪽)는 공감 교훈으로 끝나는 회고담이라 제외 기준(잔혹·공포 사망)에 해당하지 않는다고 판단했다. 그림 6·10·12쪽은 원작 선화 일러스트(연꽃, 수수밭에서 입을 가린 아이들, 두루미 머리)로 권리·장면 문제 없음, 최장 문장 149자. 부모 민감도가 걱정되면 상위 단계 배치를 권한다.",
+      "pictures_seen": [6, 10, 12]
+    },
+    {
+      "id": "d0fd637b-c836-45db-a33a-8c7ce232f06a",
+      "title": "The Vindicate",
+      "verdict": "exclude",
+      "reason": "text_damaged",
+      "why": "3쪽 'again left the house', 5쪽 'man. I was later sent…', 6쪽 'when tom catches him'으로 쪽마다 문장 중간에서 시작·끝나 줄거리가 성립하지 않는다(아파르트헤이트·몰래 만나는 연인·학대하는 이모 등 주제도 초등 대상 아님). 그림 2쪽은 생성형 AI풍 시장 그림, 5쪽은 StoryWeaver의 Ada Lovelace류 인물 그림으로 글과 어긋난다.",
+      "pictures_seen": [2, 5]
+    },
+    {
+      "id": "b5c1341c-2cd5-487d-9e65-70686bb48ade",
+      "title": "All the Darkness that We See",
+      "verdict": "exclude",
+      "reason": "text_damaged",
+      "why": "4쪽 모두 한 문장 조각(도시를 삼킨 화재, 어둠의 신, 어머니와의 작별)뿐이라 이야기가 성립하지 않는다. 그림 1쪽은 런던 대화재 고전 회화 흑백본, 4쪽은 'goodbye.' 글자가 얹힌 바다 실사 사진으로 원작 삽화가 아니다.",
+      "pictures_seen": [1, 4]
+    },
+    {
+      "id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+      "title": "Dum Dum-a-Dum Biryani!",
+      "verdict": "keep",
+      "reason": null,
+      "why": "s4 깃발(빈 색지·같은 파일 반복)은 글 쪽 배경판만 본 결과다 — 이 선정표 쪽 구성에서는 글 쪽(짝수) 사이의 홀수 쪽(3·5·7·9·11·13·15)이 서로 다른 원작 삽화이고, 직접 본 3쪽(채소 앞에서 엄마 요리를 보는 Basha)·9쪽(냄비 6개를 늘어놓은 Basha와 웃는 Sainabi)이 장면과 정확히 맞는다. 6쪽은 빈 배경판이 맞지만(6·10·14쪽 같은 파일) 그림 쪽이 따로 있어 no_pictures가 아니다. 내용은 남매가 비율 계산으로 비리야니를 만드는 따뜻한 이야기, 최장 문장 182자.",
+      "pictures_seen": [3, 6, 9]
+    }
+  ]
+}

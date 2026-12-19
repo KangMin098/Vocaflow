@@ -1,0 +1,104 @@
+{
+  "reviewer": "verify-b",
+  "ai_model": "claude-opus-5-5",
+  "review": "ai_review",
+  "at": "2026-12-19",
+  "items": [
+    {
+      "id": "03cb7789-291d-4e62-864a-68e653d7d1ac",
+      "title": "Akatope",
+      "verdict": "exclude",
+      "reason": "text_damaged",
+      "why": "이야기의 핵심 쪽이 빠져 있다. p1 '아이를 원했다' 다음 p2가 바로 'The girl who was made of mud became a real human girl'이라 진흙으로 아이를 빚는 장면이 없고, p4(아이들과 노는 그림) 다음 p5가 'ran to their huts… her legs started to dissolve'인데 비가 온다는 원인이 없어 이야기가 성립하지 않는다. 그림도 p9는 무늬 없는 붉은 오두막 실루엣뿐이고, p5 다리가 녹아 웅크린 장면과 p7 '고아로 대체'는 저학년에게 불안한 내용이다.",
+      "pictures_seen": [2, 4, 5, 6, 7, 9]
+    },
+    {
+      "id": "6485f1e5-3c3f-409e-9a22-67caabaac3cb",
+      "title": "Cockroaches Fighting Humans",
+      "verdict": "exclude",
+      "reason": "rights_suspect",
+      "why": "삽화가 쪽마다 화풍이 다른 생성형 그림이다. p1은 실사에 가까운 렌더링(유리 건물 앞 바퀴벌레), p3은 3D 애니 스타일, p5·p8은 미국 상용 코믹스(아치 코믹스류) 화풍을 흉내 냈고 p7은 또 다른 화풍이라 CC BY 원작 삽화로 보기 어렵다. 내용도 화학약품 살포·밤중 공격·사람들이 겁에 질려 달아나는 장면(p5·p8)이 중심이라 아이용으로 약하다.",
+      "pictures_seen": [1, 3, 5, 7, 8]
+    },
+    {
+      "id": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+      "title": "The Journalist",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "실존 언론인 전기로 p4에 1962년 군사 쿠데타·정권의 괴롭힘과 반복 투옥이 중심 서사로 나오고, 그림(p4)도 감옥 창살 안의 부부다. p5 남편의 죽음까지 이어져 정치 투옥 기준에 해당한다. p6·p7은 글쓰기 활동·연필 그림뿐이라 이야기 쪽도 5쪽밖에 안 된다.",
+      "pictures_seen": [4, 6]
+    },
+    {
+      "id": "85a09f29-f626-488b-8bcf-a8536156989f",
+      "title": "CHOCOLATE COMPETION",
+      "verdict": "exclude",
+      "reason": "text_damaged",
+      "why": "본문 전체가 대문자이고 철자·문법 오류가 많다(제목 COMPETION, PARTICIPENT ×2, LOLIPOP, CLAPING, TOPPEST, HAS CAME, JUDGES… HAS) — 쪽 낱말로 틀린 철자를 가르치게 된다. 그림은 StoryWeaver 그림 창고에서 다른 책 그림을 모은 것이라 글과 어긋난다: p1 개회 인사에 춤추는 숟가락·접시, p6 컵케이크 먹는 두 아이(다른 책 그림), p8 롤리팝 쪽에 원숭이·폐·의료 십자 무늬 패턴, p9 시상 쪽에 실사풍 선물·조개 합성 그림. 크레딧은 CC BY라 권리 문제로 보지는 않는다.",
+      "pictures_seen": [1, 2, 5, 6, 8, 9]
+    },
+    {
+      "id": "e4887731-f54e-4a29-9bf3-a0cca32e7301",
+      "title": "Mango Lick!",
+      "verdict": "exclude",
+      "reason": "text_damaged",
+      "why": "그림에 글이 전혀 없는 글 없는 그림책이다(p1 뱀 위에서 자는 망고, p3 사막의 망고, p6 망고를 먹은 뱀 — 모두 글자 없음). DB 쪽 글은 모든 쪽이 'Illustration.'으로 끝나는 그림 설명(alt)이고 철자 오류(forrest)도 있어 원서 글이 아니다. 오늘의 책은 원서 글이 필요하므로 뺀다.",
+      "pictures_seen": [1, 3, 6]
+    },
+    {
+      "id": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+      "title": "Why Frog is so ugly",
+      "verdict": "exclude",
+      "reason": "content_unfit",
+      "why": "결말이 개구리가 끓는 물에 스스로 뛰어들어(p7 'he threw himself into it') 피부가 데고 꼬리가 떨어지는(p8) 자기 화상 장면이다. 그림 자체는 유혈 없이 담백하지만(p7 냄비로 뛰어드는 주황 개구리, p8 냄비에서 튀어 오르는 개구리, p9 울퉁불퉁한 개구리) 아이가 흉내 낼 수 있는 위험 행동이 이야기의 절정이고 1단계(가장 어린 독자) 책이다. p5 'Shut up'도 있다.",
+      "pictures_seen": [7, 8, 9]
+    },
+    {
+      "id": "377135ae-9190-43dd-8583-6846a180ed57",
+      "title": "Samoosas!",
+      "verdict": "exclude",
+      "reason": "text_damaged",
+      "why": "이 판본의 DB 글은 그림 속 큰 글씨 낱말이 빠져 훼손됐다. p2 그림은 'Are samoosas square? No! laughs Amir.'인데 DB는 'Are samoosas laughs Amir.', p3 그림은 'Are they circles? No, Granny, they're triangles!'인데 DB는 'Are they', p9 그림은 'Hmmm, now that's a tasty samooooosa!'인데 DB는 'Hmmm, now that's a', p8은 'differencedifference' 중복. 빠진 낱말이 모양(square·circles·triangles)이라는 이야기의 핵심이라 이 상태로는 성립하지 않는다(다른 판본·DB 수선은 요청자 판단).",
+      "pictures_seen": [2, 3, 9]
+    },
+    {
+      "id": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+      "title": "City of Stories",
+      "verdict": "keep",
+      "reason": null,
+      "why": "p11의 459자 한 문장은 'She could tell stories about monkeys… about handsome kings and lovely queens,'(299자)와 'about what to do when you were scared, … and much much more.'(159자)로 목록 쉼표 경계에서 자연스럽게 나뉘고, 'about ~' 쉬운 나열이라 3단계 아이에게도 과도하지 않다. 다른 쪽은 문장이 짧고(최대 189자) 그림은 손그림 수채(p11·p12 원숭이·새 나열 펼침면, p25~p27 시장 저택 장면, p28 해·달 도시)로 글과 맞는다. 참고: p26·p27은 글 없는 그림쪽이라 시장이 어떻게 결정했는지 글은 없고 p27 그림(기뻐하는 시장·장관들)과 p28 결과 문장으로 이어진다.",
+      "pictures_seen": [11, 12, 25, 26, 27, 28]
+    },
+    {
+      "id": "4922e16a-0030-4027-afeb-4843e414758a",
+      "title": "Inside the World Wide Web",
+      "verdict": "keep",
+      "reason": null,
+      "why": "p5의 416자 한 문장은 괄호 설명이 붙은 컴퓨터 종류 나열이라 ', cellphones' 앞 쉼표에서 238자·177자로 자연스럽게 나뉘므로 long_sentence 제외 기준에 해당하지 않는다. 그림(p5 컴퓨터 종류, p17 컴퓨터 앞 버너스리)은 손그림이고 상표·로고 없음. 다만 전체 약 1,600낱말(3단계 평균 616의 2.6배)·쪽 글 최대 1,075자(p12)로 3단계로는 무겁다 — 제외보다 단계 재판정(4단계)을 권함.",
+      "pictures_seen": [5, 12, 17]
+    },
+    {
+      "id": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+      "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+      "verdict": "exclude",
+      "reason": "text_damaged",
+      "why": "글이 심하게 훼손돼 있다: p1 'there are19.3 thousand elementary school in one of them', p2 'as Sakura in an independent kid', p3 따옴표 깨짐, p8 868자 쪽에 'An d also lived happily ever afte. \"THANK YOUFOR READING\"', 'black man appeared'(p5) 같은 표현과 차 충돌·바이러스 등 줄거리 비약. 제목에 Nickelodeon 상표 'Wonder Pets'가 들어가 있다(그림 p1 소녀 옆얼굴, p3 고양이, p8 고양이 — 그 캐릭터 그림은 없음).",
+      "pictures_seen": [1, 3, 8]
+    },
+    {
+      "id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+      "title": "Ann interviews AI",
+      "verdict": "exclude",
+      "reason": "trademark",
+      "why": "AI 등장인물이 p4에서 'I am ChatGPT'라고 자기소개하고 이후 내내 'Chat'으로 불려 특정 상용 제품이 이야기의 중심이다. p8 그림의 노트북 화면은 ChatGPT 화면을 그대로 옮겼다(ChatGPT 글자 표기, GPT-3.5/GPT-4 탭, New Chat, Send a message). p1·p2·p5 스튜디오·관객 그림 자체는 문제없다.",
+      "pictures_seen": [1, 2, 4, 5, 8, 11]
+    },
+    {
+      "id": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+      "title": "Manimaala",
+      "verdict": "exclude",
+      "reason": "text_damaged",
+      "why": "쪽 사이에서 문장이 끊기고 이어지지 않는다: p6이 'But now,'로 끝난 뒤 p7이 'Both of them missed…'로 시작해 할아버지의 말이 빠졌고, p2→p3·p3→p4·p5→p6도 문장 중간에서 잘린다. 철자·문법 오류(did'nt, knucling, allready, 'afraid if his child recognised him')도 많다. 그림은 다른 책 그림을 모은 것으로 글과 어긋나고(p7 해변 식사, p8 할아버지가 남자아이를 안는 장면 — 글은 반지 발견), p1은 저해상도 스톡풍 폭죽 이미지라 권리도 의심스럽다.",
+      "pictures_seen": [1, 2, 4, 7, 8, 9]
+    }
+  ]
+}

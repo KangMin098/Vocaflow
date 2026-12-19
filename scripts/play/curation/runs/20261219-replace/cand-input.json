@@ -1,0 +1,2919 @@
+{
+ "items": [
+  {
+   "id": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+   "title": "Billy to the Rescue",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 72,
+   "wc_stage": 1,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/842c3cc1ee3794a219da3b1e59135c6714555bd9e14cb55a7aeb30e5337331ca.jpg",
+     "text": "Billy is a fire engine."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/b6a69fbbe5ca15c0a98896e94a88f7976bbc60de74fbb10bfee8fedfef18c119.jpg",
+     "text": "\"Fire! Fire!\" says a firefighter."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/ba1ecf8d7e09f89508ac8bc2cee5235b2a7fd118fb0b1b0cd76ad7edac3f1705.jpg",
+     "text": "\"Oh no! Let’s go!\" says another."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/ee63c3d65dd4be322f1b7d589e3144872e4e3666967ff0360684e613e8c556fa.jpg",
+     "text": "But Billy loves being clean and shiny. \"I don’t want to get dirty,\" he says."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/c04183e1bd504894d2a4de87890462833d1855a6c20152b5c5f0a63c08e55487.jpg",
+     "text": "\"Billy, the animals need you,\" say the firefighters."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/c6a8092ba56b994abb16967c3cbd2dde1d089e5271cf8aaca2a8a5dbfd8939de.jpg",
+     "text": "\"Billy, the plants need you!\""
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/340149d90587ea369816ecd590a9b6eb433a336a67701ecd2e7b0d7f731f69d2.jpg",
+     "text": "\"Billy, the people need you!\""
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/fbc6d492469f311f36f1bce6cea5c31b73a9f1ef49782c70136574d7d39b3048.jpg",
+     "text": "\"Please, Billy, we all need you.\""
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/345bc674e0d06f117c00b48f37963bfca3a50659cf420949fc46c80f856341ef.jpg",
+     "text": "\"Am I that important?\" Billy asks."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/c53469d3c19fb3adbd7819eb7d3ade579d6721f7bffb54b2e4a2608d806be30b.jpg",
+     "text": "\"Yes, you are! Let’s go then!\""
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/3eafb980e137603971a78ad699d0339424198fc4e3a3499c8a18ac04f2727768.jpg",
+     "text": ""
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/891e78b5-e9e1-4c54-8776-76d9783a4922/9dda7b13fd95792af72efb718235daf571707efc2612e17f40675bc1a3fce8de.jpg",
+     "text": "\"Thank you, Billy,\" everyone shouts."
+    }
+   ]
+  },
+  {
+   "id": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+   "title": "Baby’s First Family Photo",
+   "source": "book_dash",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 94,
+   "wc_stage": 1,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/aa93b01002a285edfd7b517b9d621525c88a046d68c98cf0b3dfa0fc029a83ef.webp",
+     "text": "Whose bright orange wrapper is this? It is Mama’s."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/5a26dca4b576ce3d3ddbbf86899850a445e3dfa6dc7ba6aefc72c7ef4310634c.webp",
+     "text": "Whose blue shirt is this? It is Papa’s."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/0933143ba3f95030372c6dd1c9cc029e8c8f28f1349e5e7bf88d05af3008b01d.webp",
+     "text": "Whose yellow head wrap is this? It is Gogo’s."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/ded168c75092a40c6c411ab7278f02ede3415f72744b3c86152b3d3e0a9487ca.webp",
+     "text": "Whose pretty red dress is this? It is Big Sister’s."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/a6f16375f3b53d2488ef8811efe21cb7be119c49dde7f24b9453d0a91adb83a6.webp",
+     "text": "Whose green and yellow flowery dress is this? It is mine!"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/fcf2cd68d640669584fcda5a23af40c27bcf78ff9e72aa756cc05fc0fd1d5a1a.webp",
+     "text": "“I love my orange wrapper.” Mama twirls."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/79a3fc5e0038a539d8a6539da4a984835d2e7a3f65f766ec1bd3e0dd0bf4d241.webp",
+     "text": "“ I love my blue shirt.” Papa bows."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/ae6c7514d0d0256d771267f942d6d345d38b1104cb4149144f8797b4fd6b6888.webp",
+     "text": "“I love my yellow head wrap.” Gogo jiggles."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/2f1aa8b422960f289db4bce8664a5b4ec5606b7b6105b44a8e6157b4a61a676d.webp",
+     "text": "“I love my pretty red dress.” Big Sister jumps up and down."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/bf91542536bf7e5a294976ec6aba9b42022420dcbaafeba32f17dd81c45edb12.webp",
+     "text": "“I love my green flowery dress.” I clap my hands."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/babys-first-family-photo/49190df873dbf6a64d3653f6dbb3246bfd21bebe07edba2b6221114e8273520e.webp",
+     "text": "We are ready."
+    }
+   ]
+  },
+  {
+   "id": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+   "title": "The Big Mess",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 99,
+   "wc_stage": 1,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/f6c5ff42e1833d37864f5b2d0a76e5e38e84599a61c8296275b706da9df31255.jpg",
+     "text": "Urmu and Urgen are playing outside."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/37614dec54ea2a5c51fad12758b2ce71d819dfbf77dbf393fcd64849d35fb3c1.jpg",
+     "text": "\"Oh no, it's raining!\""
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/f5969361044ba066be9012d276fc08a303e9a8770de4b6b6117d90ec83982f0a.jpg",
+     "text": "\"Let's go inside.\""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/21fd255a5871e90aaf64c7c475fe331bfb05961fa77e1c7c31bc64898506c90c.jpg",
+     "text": "\"Hey, look at all that marcha.\" *Marcha is yeast."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/81bdfc600cc1e41630bb8f77a8a30d7a7c085164138160912c5b242cf74a5194.jpg",
+     "text": "One by one, Urmu and Urgen start throwing marcha into the pond."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/7b5817be0efd0a8c7a73f8a7c5d3a8b8b205c82b4591f960822b3eee5f420c62.jpg",
+     "text": "\"Oh no, I can see Aapa Aama.\" \"Let's go hide.\""
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/393ba3094bfdb3fa4b1cdbe6a0f66de6319ba23bf7578577f9b2595a6571f927.jpg",
+     "text": "\"What is all this mess?\""
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/27f2a2a919e436d73d1d6e5fb67ddbe4ceffe680cf23957884cc567c0c5eb4c2.jpg",
+     "text": "\"Urmu! Urgen! Is that marcha in the water?\""
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/cd2236e062ca15676c215d15bf25e87cbd6e002f0b5572cc685f9261f2ce323f.jpg",
+     "text": "They feel really, really bad."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/ca0bacf725d0fe79c8c016ceafade8fb5ce92bad6c258658d6b552350f793199.jpg",
+     "text": "\"Do you know that marcha is very useful to us? Remember when our pet goat had blisters all over her face, we used marcha to make her feel better.\""
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/a09deb5e84e5c1f889a65de2304d4fc5c6e52e032672e350418dbe9b73710889.jpg",
+     "text": "\"Aama, we will help you make new marcha.\""
+    }
+   ]
+  },
+  {
+   "id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "source": "book_dash",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 122,
+   "wc_stage": 1,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/756e2918dc0f04ba75e81f7beca7728cef273f8c7b705e83130bbcdbe835624e.webp",
+     "text": "Where did Tshedza’s ball go? Is it in this big, leafy bush?"
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/0db3c8401d0086a6ed40b13c7f2ba944f087c2787bbcc051eaa60686c2fc10e7.webp",
+     "text": ""
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/a5c7724686cd4ee7d0f0662721bbe6a94b0697e4eb552a11e4402b1358d50b98.webp",
+     "text": "“Don’t be scared, Tshedza! It’s just Makhulu’s new dog, Banda.” Banda wags his tail and smiles. It’s fun to play with Banda."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/7a683927585d5a58c33e8b4b5414c15c97f89454eb9290bba2e40e9914ba18da.webp",
+     "text": "Tshedza is warm in his bed and falling asleep when… WHOOSH! BANG! CRASH! tingalingaling…"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/51e912410634aba2e0dcde7082894515203226d0749d33e5225b37fcebccce30.webp",
+     "text": ""
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/9de938c37de15210a1a0a107958c5e29e8713c84f337292d743c4b1b7f4b3cf9.webp",
+     "text": "“Don’t be scared, Tshedza! It’s just the big pot falling.” Mmawe tucks Tshedza back in bed and kisses his forehead. “Good night, Tshedza.”"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/2f9c928f0328a9985d4dc30bafe01821a198953181e304cf6c7f75d35eb56467.webp",
+     "text": "What’s in this box near the door?"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/f1a6018fee273fd51fe791e2a74edb734c4d885146b8eca8da4d0acddcb50b8d.webp",
+     "text": ""
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/d2276b557d3b5bb4440c7b6c4892058ad4994b56d5168a7ea30c17120770261e.webp",
+     "text": "“Don’t be scared, Tshedza! It’s just your new shoes.” Tshedza likes his new shoes with their red laces."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/5a6d99f293dccca15b295c903718601f221e9bff58f8e0c075395f3bf9974fc7.webp",
+     "text": "The sun has gone down and the house is dark… empty… quiet… Where is everyone?"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/a466b7db036fb95e9ea3806ca7fc8e8beb8d7f565b8389dcb232404c0603f71e.webp",
+     "text": ""
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/075b5f69af46c2ba1597b582b4336eda795f86c379e64bf72e4b267bff7c6d76.webp",
+     "text": "“Don’t be scared, Tshedza! It’s just Baba.” “I missed you, Baba!”"
+    }
+   ]
+  },
+  {
+   "id": "257ee571-37ca-4fe7-8a66-0fa9e0901e15",
+   "title": "Alex’s Super Medicine",
+   "source": "book_dash",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 127,
+   "wc_stage": 1,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/07ba6ed3f566f1f77464c4c22e17e58f098fe2c173ac136f7518d5b62983bd26.webp",
+     "text": "I’m not feeling so good, Mom. Let’s visit Dr Bongi. She can help."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/36b20d86b3373e7e0d7c1f222b0650e7401e7a834ab5ec5eec4cffe1d596734a.webp",
+     "text": "Drink this medicine, Alex. It will make you feel better. But I don’t like medicine. It’s yucky."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/57df4b95a320b77b709f2ecc2c46b9e051b53f1df5a518164fa0d2b1d632808f.webp",
+     "text": "Jett, I’ll let you play with my shiny red car if you drink my medicine."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/eddd09f1a46ee96d0341c748110aecef913f868173f3724607e5ff952f412956.webp",
+     "text": "How can I make my medicine taste better? I know, I’ll put it on my sandwich."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/f91934cbad6b0abd300e7acc38a6b20e1c7803417e280caeae89b9260d59f962.webp",
+     "text": ""
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/7e3fb671875a4c07fa33286b3bf0a0c74b410b9651adeccea64b38ad958d8365.webp",
+     "text": "Maybe I should hide it away. I know, I’ll hide it in the garden."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/c0789f07b2f5bd55d2e356079d229577d3db876e75012ac962f48b3bb1f41611.webp",
+     "text": ""
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/3e708f81579d34049bdc45a57d81b3f5ab8a2c981d94b6e5686d2c20742df0d2.webp",
+     "text": "I’d better try something else. I know, I’ll hide it in a bird’s nest."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/2f66935f95966b08b3cedf70447783b3174c50ae854a37467024f0f54c593d86.webp",
+     "text": ""
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/71b1c0ce9451bed9818fdfd923de0a085d75b7ce50a2402afb8773036496b0e7.webp",
+     "text": "Hmm, maybe I should just try it?"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/db7aef8fc6045b49b48663c1fb4be55f9eade7d004e8cc426d2f7a4a5d944330.webp",
+     "text": "Wooah, this is actually so much fun! I feel something... What’s happening?"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/alexs-super-medicine/a6e05da8c3413e4f6919b829efe55dec457f342b06db0c5a90aba1228f5cabcb.webp",
+     "text": "And all I had to do was drink my medicine. You did it, Alex! We’re so proud of you."
+    }
+   ]
+  },
+  {
+   "id": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 127,
+   "wc_stage": 1,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/2dae7d26-9113-4a7d-a9e2-7101755eec57/319970abc623bce382f77f37adc4b03462da7c6cf551a1773471740e28103e9a.png",
+     "text": "Matsa and Ali see stars in the sky. Ali says, \"I want a star just like those in the sky. They shine so beautifully.\""
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/2dae7d26-9113-4a7d-a9e2-7101755eec57/48dd0a5f8470eae348d79662d330f65e04d9f7100760600c8989f2ea4fc934d3.png",
+     "text": "Matsa replies, \"Tonight, let's go to sleep. Tomorrow I’ll give one to you.\""
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/2dae7d26-9113-4a7d-a9e2-7101755eec57/d18f7e245a68afd57e905700dd544adae98c5a63e2f9b8a11533b77c999c678e.png",
+     "text": "The next day Ali asks: \"So, where’s the star you said you’ll give me.\""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/2dae7d26-9113-4a7d-a9e2-7101755eec57/8e99227c5c50f1fb1a0af230779f9f9a6987ca9746044423cdfc76d565f016d8.png",
+     "text": "Matsa tells Ali, \"Let’s mold a star together. I’ll show you how.\""
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/2dae7d26-9113-4a7d-a9e2-7101755eec57/c9bc2504384e2158c48aa0921abae4f7eb5b3db09a32b33b558203ed7ce18ce8.png",
+     "text": "Ali pays attention to molding the stars the way her sister told her. Then, he makes many of them."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/2dae7d26-9113-4a7d-a9e2-7101755eec57/93201155379d7d64d3cb027b545a9ccb8a18882079ea328eb130be81f6a7c739.png",
+     "text": "Matsa is surprised. She tells Ali, \"You are so good now. You can make all the stars you want.\" Ali smiles and is happy to have his new stars"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/2dae7d26-9113-4a7d-a9e2-7101755eec57/11a4daf5447c3d67c365d86677d40d69723abf693abcc6a2898c0a9a6493fca2.png",
+     "text": "\"Thank you so much for teaching me how to make my own stars!\" Ali tells Matsa"
+    }
+   ]
+  },
+  {
+   "id": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+   "title": "Baci Ceremony for Grandma",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 127,
+   "wc_stage": 1,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/c2ff78d93823c7210437bf687eb29ba69c23ba1b1310f83369ef62b3e49b6a46.png",
+     "text": "Today Grandma turns 70 .We hold a baci ceremony for her."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/cbac8450a1ae926fc9cbbaaf8de0a864366e17304d8f301923cf9c41d6182deb.png",
+     "text": "Grandpa gifts Grandma a pair of glasses."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/ffded0f67b58a9ca44b234cf7600bf1fc4dbaa74f427f7b058912ca81bb43455.png",
+     "text": "Dad gifts Grandma a towel."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/039a9a3e08e4341c1ed850310e24520565eea004dd06c6e61004b8fdda45af81.png",
+     "text": "Mom prepares a dish for Grandma."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/2875ab0509f3a98ed13bf8b3a17891f08c01dfe576b2cb7c1b4f19da3685002c.png",
+     "text": "Older brother gifts Grandma a Lao skirt."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/173b5872529665ef430d30f18930a9126cdcfc771ebf5f4d26b854ee5c7417b1.png",
+     "text": "Younger brother gifts Grandma a book."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/6c64bc9d8b22775315cf8b73378d91bf25f375f75aa5a83b30159cc7207f93ae.png",
+     "text": "Younger sister gifts Grandma a card."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/6faac539fa7b35d141cb7849b69407289e5f6ecef96e387ce0cfc5c3035b1d30.png",
+     "text": "Older sister prepares the baci tree for Grandma."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/bd2fc43c97e11e0aba8bb79d650ec6ac9c2ccc1112f7c50b003717eaf1ef99b8.png",
+     "text": "I help my older sister decorate the baci tree with flowers."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/cab8eb212d9b842a3de1dc58d74b083374dfe27e73f96b3557a9e27dc20fc996.png",
+     "text": "I invited Maison and Mook to Grandma’s baci."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/bcb40e5ddff45da5e0773381c01e1d8a5fe2ee61c8ef4c9b7edee2d80e74f2a1.png",
+     "text": "Our family members happily tie white string onto Grandma’s arms."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bc3634c4-cea0-4378-9a09-f1ddd39338e0/38d4ab48f82db35c8e97103e4116e9b6ea31e7641fcd1eae386ffdcaa5916d3d.png",
+     "text": "A baci, or good luck ceremony, is a celebration that calls in good luck, health, wealth, and happiness for the person being celebrated. This is often done with chanting and the tying of white cotton string ties to the person for good luck."
+    }
+   ]
+  },
+  {
+   "id": "f5d27c64-3be8-4b19-8c6e-5c22f5461728",
+   "title": "Amahle wants to help!",
+   "source": "book_dash",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 136,
+   "wc_stage": 1,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/82de2a33208db98c12c9897e198df85aae7eb44e6154c7065dee3d1ba2b96c6e.webp",
+     "text": "Every time Amahle wants to help, all she hears is “NO”. Mama picks up Amahle’s toothbrush. “Mama, can I squeeze the toothpaste?” But Mama says…"
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/4920b3ec1bbbab94da57957195e87fcd6d6e55340c761b1e9389e11e2407ba92.webp",
+     "text": "“No, Amahle, you are too young.”"
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/d276716902070e862543fce1d9527a7e07c27cc22ba55a91c547fecba08e49a9.webp",
+     "text": "Baba is looking for his keys. “Baba, can I drive your bakkie?” But Baba says…"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/8aac40b2dd36544a3fd43f91f2d6bc45b09faff28d6767b4160620f3fddb85d0.webp",
+     "text": "“No, Amahle, you are too young.”"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/58f7a8ade5c2dc4a6a71f598613e651c4fda447d95a8970edba9e596c046072c.webp",
+     "text": "Mkhulu’s chickens are clucking outside. “Mkhulu, can I feed the chickens?” But Mkhulu says…"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/e3a9088afd7901c32cab1c8d2d7397db1a11f6930e4807d5024b3206710cdbd9.webp",
+     "text": "“No, Amahle, you are too young.”"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/7f6d14c91bc3c0c7114e008c991c61ab0d0e3d2737bd3417137a820075d12917.webp",
+     "text": "Amahle sees Mama in the kitchen. “Mama, can I boil water for tea?” But Mama says…"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/354c8ac2f54759c69aa8e632597bf10c55163e66a390f23184a081558a121200.webp",
+     "text": "“No, Amahle, you are too young.”"
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/78ef618b81c48765650ab851d2e2981eb1048b1873bea757d8eb5bbb0fcf026b.webp",
+     "text": "Amahle runs over to Gogo’s vegetable garden. “Gogo, can I water the plants?” But Gogo says…"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/9e0f16e68951ef43cffe107640191998ab8e37146b521d0610197f14e561aa33.webp",
+     "text": "“No, Amahle, you are too young.”"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/7a927b957ce9581dac9862ec03e102b60861aa019ddfb1075352c1047ac344a9.webp",
+     "text": "Amahle grabs a book from the table. “Mama, can I read to Teddy?” And Mama says…"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amahle-wants-to-help/d8815267684ddb8f8d38cc642782d68b77d6748601c0edce56dae1d4ef2668f0.webp",
+     "text": "“Yes you can, Amahle.”"
+    }
+   ]
+  },
+  {
+   "id": "967a834a-01d8-4cff-9514-86f30837df5e",
+   "title": "The Big Juicy Apple",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 3.0",
+   "word_count": 143,
+   "wc_stage": 1,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6188fde6-c565-4ac8-83cb-60a469617503/41ec45107a873bdd7fb24c97d2e57ba3d203814d6332bf333f66c7ae7ade6caa.png",
+     "text": "Tiny shoot begins to show, A tiny plant begins to grow."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6188fde6-c565-4ac8-83cb-60a469617503/40a3297f0c16e6a54e829340d654ea9aad926a9b72409e1e2313af581ff9505e.png",
+     "text": "Reaching higher towards the sun, Reaching higher until it's done."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6188fde6-c565-4ac8-83cb-60a469617503/fe038a3d2ced1e0424b05a752b4f5e363e27dece1a3987359cb4988c831f3ac6.png",
+     "text": "Now it's a big tree, leafy and green, Spreading it's branches so it can be seen."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6188fde6-c565-4ac8-83cb-60a469617503/e872a444cfa0717f59c80eea1bbc11ccbbbc58396c541958c6148258c89b697f.png",
+     "text": "The branches are strong now, sturdy and steady, The tree needs some fruit now. The branches are ready."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6188fde6-c565-4ac8-83cb-60a469617503/e9dc63327c2379fe10f1d34782ef11ec4dc76e514839d41db2506ad7b733f939.png",
+     "text": "The apples are picked by my fumbling hands, And put into big baskets to eat or make jams."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6188fde6-c565-4ac8-83cb-60a469617503/752ee9aa59d7d289f2ed4bc1cb08e876ac8bfb086f5933627a7775b34a9c85b7.png",
+     "text": "The apples are picked by my fumbling hands, And put into big baskets to eat or make jams."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6188fde6-c565-4ac8-83cb-60a469617503/d7cef1602503e454e77d0596605180b20def75aeee07618bf161c25683a61a19.png",
+     "text": "This juicy, red apple looks delicious and fresh, Inside of the skin is bright yellow flesh."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6188fde6-c565-4ac8-83cb-60a469617503/c3214c2ed0beb770a768fc355d199435579fd307cf6db029607b4010861daa8a.png",
+     "text": "Just one bite to taste it, sweet, juicy, cool, That one little taste is making me drool!"
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6188fde6-c565-4ac8-83cb-60a469617503/f4320747fb8abf70d51e215b808ab6150ec6417857f715ad831f5bf121ba9ed3.png",
+     "text": "My apple is finished. I ate it so fast, I must get another, and it won't be my last!"
+    }
+   ]
+  },
+  {
+   "id": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+   "title": "And Also!",
+   "source": "book_dash",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 162,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/382b352b168e060651b6361f5567a26ac5c135b1b95b95fd06b6904d67338a2d.webp",
+     "text": "Thabo pretends that his bed is a raft on the sea!"
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/c0a126e922fe492f01e07a155708ab41835040e138eef4b6b7e8eb7a98297001.webp",
+     "text": "His little sister Keitu says, “Yes! And also! There are sharks.” “No!” says Thabo."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/77810ed5410691a39dc2a2edc83bb380f7351c4269c6328aa732132fab6b9960.webp",
+     "text": "Thabo pretends that their taxi is a spaceship!"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/2e223d0ba1bfd4ebb08b4560b5520a540ce05190032b1231fad4f8cb016db1c5.webp",
+     "text": "His little sister Keitu says, “Yes! And also! Watch out for shooting stars!” “No,” says Thabo."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/90f7f591f8b2af9a8585f5c24f0f7619b3e6f404646f7a98a6a2c2327d3e4670.webp",
+     "text": "Thabo pretends the playground is a jungle!"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/a05c3c1b75a48ec82a7850928e8c49aab7438df3ff7b840d9510484693d1b9a1.webp",
+     "text": "His little sister Keitu says, “Yes! And also! We are lions.” “No,” says Thabo."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/a1d5333748ed580b53c001655233bb2f91df0bd2c338e6ca302aafa2513462aa.webp",
+     "text": "“Oh!” says Thabo, “Wait! Wow! Yes! That’s a great idea!” “I know!” says Keitu."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/3f64e8a22e388e5761b594812f7d83378d169965b80fe6bc19cc7b8c85fa7360.webp",
+     "text": "Thabo pretends to be a lion! Keitu also pretends to be a lion!"
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/78c05d39640e713cc7510879bee17bdc7a6ae29af5dd04f5757bbc573a4848c9.webp",
+     "text": "Thabo pretends the other kids are a river of crocodiles! Keitu says, “Yes! And also! We can jump on this log to float away.”"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/08f7206087b75cc4572cae5d3844249e4e5f70edbac80f95d9478fbb2f06714c.webp",
+     "text": "“Yes! And also!” Thabo says, “We can slide down the rainbow!” Keitu says, “Yes! And also! Watch out for the dinosaurs!”"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/cdec8a204bf8c6d4787682d16be7632a81e953900b21914e74b91b662d8dbfe5.webp",
+     "text": ""
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/and-also/2d1d1450334ac1d6e04d47b5ba6a7e8d05fc8a00b17713d748188f7f89e5865c.webp",
+     "text": "Thabo says,“I had the best day playing pretend with you.” Keitu says, “And also! We should play again tomorrow!”"
+    }
+   ]
+  },
+  {
+   "id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 174,
+   "wc_stage": 2,
+   "judge_agree": null,
+   "judge_verdicts": [
+    "hold",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/279a93c3-3f79-4904-a5c2-7b96f9a75f1e/bc636979835a51710fd410f71a377f2e415ac54e68ea1496022b3c7fd255d5bb.jpg",
+     "text": "Yay! It is bath time for Chunnu and Munnu, Today, Mama sings a new rhyme for Chunnu and Munnu La la la la..."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/279a93c3-3f79-4904-a5c2-7b96f9a75f1e/d2f905807302dc30cd11c6ade8b96bc9a418cc48ac50240ad2590360a2ff9388.jpg",
+     "text": "It is bath time for Chunnu and Munnu, Mama washes all the dirt off Chunnu and Munnu Scrub-a-dub-a-dub…"
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/279a93c3-3f79-4904-a5c2-7b96f9a75f1e/1da9149e892978d1712b4c36bec41cba0abeac6bec2c0e6629ec8f69a1d80187.jpg",
+     "text": "It is bath time for Chunnu and Munnu, Soap bubbles and fun for Chunnu and Munnu Thup! Thup! Thup!"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/279a93c3-3f79-4904-a5c2-7b96f9a75f1e/4bbe009235d0b6bcd6294170cea0566a29862748d0b4ca383cda3f18fae4b79a.jpg",
+     "text": "It is bath time for Chunnu and Munnu, Mama runs to catch naughty Chunnu and Munnu Ha ha ha ha…"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/279a93c3-3f79-4904-a5c2-7b96f9a75f1e/983d878909c1caf153313165c733bb89b414b43c219f8479b8a4c1d5c095d831.jpg",
+     "text": "Bath time is over for Chunnu and Munnu, Mama hugs clean-clean Chunnu and Munnu Mmmmm…"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/279a93c3-3f79-4904-a5c2-7b96f9a75f1e/414a78b07b561bb3322154355bc58bf35b735827cc1c4cb8d81d67fc5a574940.jpg",
+     "text": "Bath time is over for Chunnu and Munnu, But tying up pyjamas is hard for Chunnu and Munnu Oh oh aah…."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/279a93c3-3f79-4904-a5c2-7b96f9a75f1e/78dc1170b98a1b6110703789a32e9f52e97ef568296ffeae2141615b15b032c1.jpg",
+     "text": "Bath time is over for Chunnu and Munnu, Yay! It is dinner time for Chunnu and Munnu Yum yum yum…"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/279a93c3-3f79-4904-a5c2-7b96f9a75f1e/f9329a3bb7fcd20472b256d68a4317c3ba436ac54e2f2316a2b85e766282526f.jpg",
+     "text": "Dinner time is over for Chunnu and Munnu, Nana and Nani are waiting to kiss Chunnu and Munnu Mwaah, Mwaah, Mwaah…"
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/279a93c3-3f79-4904-a5c2-7b96f9a75f1e/41be8125f01186477207bab2935a1566c0ba07bc0da88be392a9046bef309b03.jpg",
+     "text": "Today's play time is over for Chunnu and Munnu, Sweet dreams now for Chunnu and Munnu Zzzzz…"
+    }
+   ]
+  },
+  {
+   "id": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+   "title": "Drake the Magical Dragon",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 179,
+   "wc_stage": 2,
+   "judge_agree": null,
+   "judge_verdicts": [
+    "hold",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/0f67f88d-9c15-4819-a313-a38567ff95ec/833e9f8a3da3e3a59ae166091f189969859e99711fac01a5f5d94c4ac7de64e7.jpg",
+     "text": "All the dragons in town were getting ready for the Annual Fire-breathing Contest. Except Drake. Drake was soaking in the summer sun and feasting on juicy mangoes. Seeing him, you'd think he didn't want win the contest. But guess what? He did want to win it. Very, very badly. It was just that he was a little... just a little... lazy."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/0f67f88d-9c15-4819-a313-a38567ff95ec/808306bba9570a4c6f8e98f9920154e6d7a5a32524bf9a579df5a5bc36a8881e.jpg",
+     "text": "Drake decided to go. On the way he practiced breathing YELLOW YELLOW golden fire."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/0f67f88d-9c15-4819-a313-a38567ff95ec/a34f3bfe3fb83dde8140edd2de002dc80d33913a8492cf9164ca27ac06bd47d8.jpg",
+     "text": "But it all went up in grey smoke! Ouch! \"Not good for a dragon,\" Mother Dragon would say."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/0f67f88d-9c15-4819-a313-a38567ff95ec/67efcf0483cbc4748b9b48153294437a56ddcfd7b5eb19d58dd482c055ae4d5e.jpg",
+     "text": "Poor Drake began to cry! Would he ever succeed and make his mother proud?"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/0f67f88d-9c15-4819-a313-a38567ff95ec/54025716d69be6937daffa8c807e92812b9861567a638dcad62ae52b50b71fd7.jpg",
+     "text": "Suddenly, Drake met his coach, the Chili Monster. He put Drake on a diet of RED RED chilies."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/0f67f88d-9c15-4819-a313-a38567ff95ec/6fe3e1653e6acc83892b51e61d84ad80d5042f1d1962e7ab6709f68264a0cccc.jpg",
+     "text": "The chilies worked their magic! And he practiced and practiced and soon..... He could breathe YELLOW YELLOW golden fire."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/0f67f88d-9c15-4819-a313-a38567ff95ec/0dbfccef5dccd123b1a72158adbf97f517396118e0b53c5e109822b23f6a11ff.jpg",
+     "text": "With his new-found powers and the light of his fire, Drake could guide ships on the ocean. And from that day on, no ship was ever lost at sea. This made mother dragon VERY proud."
+    }
+   ]
+  },
+  {
+   "id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+   "title": "The Birthday Chocolate",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 198,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/7e6e932465fa3c595e4e8bfbf16f7f3e899e32a43f4fefc970165be18d4df4a1.jpg",
+     "text": "Today is Tutul’s friend’s birthday."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/96025e2f4a24c8ca92a15aeb868745a9a9cb1b1d07e4f1c893b51b3d6e24ead2.jpg",
+     "text": "Tutul goes to her mother. \"It's my friend's birthday,\" Tutul says. \"Please buy me a chocolate!\""
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/6170717d9ff64c40728fb095822bcaa606cddefa3ba75cb62e31c5ab25e95b02.jpg",
+     "text": "Her mother says, \"I am busy now. I can help you later.\""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/07ab3093c0e63fbee45c56db6d8f01bbffb04a23075415f8b38cc3bfdb8b0004.jpg",
+     "text": "Tutul goes to her father. \"Please buy me a chocolate!\""
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/9a43be8f9708aae6ab14e58dac081fd6b63d715fe4b3d955b0eb55587cbe3855.jpg",
+     "text": "He says, \"I'm busy now. I will buy you some tomorrow.\""
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/6c55f5d3a85863bcf6025b2992bcf6345d0e5c3b5f9cddfad4546631558b2e1c.jpg",
+     "text": "Tutul then goes to her grandfather. \"Grandpa, please buy me a chocolate! Please, please, please!\""
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/6bd4b217e9803dd8f10beab2be20bbc3624d8d432250c8d345820e9cf49f8d3f.jpg",
+     "text": "\"But I don't have any money,\" says her grandfather."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/467fc06680f17f2dd10612175a1b4ddb3f1b83a26b60de45556e1e40445ebab9.jpg",
+     "text": "Oh, what to do? Tutul really wants that chocolate."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/f5efcc5c57ba698863bd37987ce4496b54c44ddd5d11c4267679b784613adabc.jpg",
+     "text": "Suddenly, Tutul gets an idea!"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/7ca4cdfa26083639eb9b4a985b9885612a4c8e7afc3b38dbfe9b6277c3f3220f.jpg",
+     "text": ""
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/703422f4a1a6a251e879f66d5e60fe3a655abd33a0c1ba7414bb57aa179aeb2f.jpg",
+     "text": "She goes to the shop and tells the shopkeeper, \"I am Tutul’s mother. Please give me a chocolate.\""
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/65fe9993409fa68e89107cea08c005e81f6cec63ff8ace47ba1ec7eb945a3dfb.jpg",
+     "text": "The shopkeeper says, \"Really! But Tutul’s mother wears earrings. Where are your earrings?\""
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/a3b50403424a6fe7e5b903693eed9b51d2a48352ff219d26b00b56cf65dbff3c.jpg",
+     "text": ""
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/d5a214b9243eb8fa11d4049b46ca6702ba4d6bc0ff527d8f107997771fe4fdef.jpg",
+     "text": "Tutul goes to the shop again and tells the shopkeeper, \"I am Tutul’s father. Please give me a chocolate.\""
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/ce32b00807e97516bf35fef592add6cebbc9bab9324d068464be2ca065a823ee.jpg",
+     "text": "The shopkeeper chuckles and says, \"Tutul’s father has a moustache. Where is your moustache?\""
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/c53043b8a7759e686c505fb962c6b640fd53fd1978554008c9cba6894c85af08.jpg",
+     "text": ""
+    },
+    {
+     "k": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/7f938ca754409528da2040716913d74aa4037abad32d407d0bad84da9d799967.jpg",
+     "text": "Tutul has one more idea..."
+    },
+    {
+     "k": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/72854ad1cf5013047e083c1d062764c738cf64556a5c1b6637595c6d59e0234d.jpg",
+     "text": "She tells the shopkeeper, \"I am Tutul’s grandpa. Please give me a chocolate.\""
+    },
+    {
+     "k": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/81f27317d782d376b5dc3793a1faaa9d9a7e437a3091d2daf1da75ebf3b6830f.jpg",
+     "text": "The shopkeeper laughs loudly. This time, he gives a piece of chocolate to Tutul."
+    },
+    {
+     "k": 20,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3002cadd-afde-4346-8ef4-a3f4b095a75e/baba75705ea766604fb6ead3af6a264e27d538c7b54cd1d3d54d0f43bc42e563.jpg",
+     "text": "And that’s how Tutul’s friend finally got her birthday chocolate!"
+    }
+   ]
+  },
+  {
+   "id": "60f45448-03d3-46d5-bdd9-56cb14f55798",
+   "title": "Bounmy Has Changed",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 199,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/e895818f348b83621c2424dffcd91760058786b131585d7b9514269c91eb7a6d.png",
+     "text": "Boumy’s seat at school is very messy and dirty. The teacher tells him to clean his seat. All of his friends makes fun of him, but he doesn’t care."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/01d780978162c5004ccd66c79f11296bf75d29af61695da3b4ff4faaa08a9f4f.png",
+     "text": "When he walks home, Bounmy throws his candy wrapper on the street."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/60ed8d32156649aa316133f1e1a21bb9c1a3fbcb0bdab7f94bad6ed1206037d9.png",
+     "text": "In the middle of the night..."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/941e0a345458554643df36bf010e20cd9612d5f747802c749fc0c693279cd0a4.png",
+     "text": "Bounmy dreams of becoming a bird."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/2c7f5e8bb387f10f46124bcb3f6c4f7e8e341406dbff9ca565e48d039e3193e9.png",
+     "text": "He flies around the neighborhood and looks at his clean village."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/13b0be3f0063d41a8ff518a2df02327ed9b44a7a30ea457d3506d766d3a72662.png",
+     "text": "But as he flies further, he sees garbage flying around his neighborhood. He is surprised and flies away."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/b11ffea719e29c4a84de6bd3644439fd5fbe6a5a62a4d4954fff8bc602bcdba1.png",
+     "text": "Bounmy cries out, “Oh! Where does all this garbage come from?” He flies to a park and sees garbage everywhere."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/add0df37cda1545c155362092fc80054db9ebb9b615e788d17a4967ad64f7923.png",
+     "text": "Suddenly! A strong wind sweeps overheaad. The wind sweeps the garbage up to the sky."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/fefdb24f45c9a1f768d2f5894cc10e1c663be32ea75b499d4cc5f5c1a785e769.png",
+     "text": "Bounmy can no longer see his neighborhood."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/2770adfb96d7bd6ac7d83e5229724a78bd4975f036f67098b3d76e30c9fa87f8.png",
+     "text": "A plastic bag flies over Bounmy's mouth, covering it so that he can't breathe."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/2f078c58d9b728373a5085b7f104310139f786bae6471fd038a7d3e4278db127.png",
+     "text": "“Help! Help!” he cries out. He tries to rid himself of the plastic bag."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/0d2c8448a48e5a0465baa643a80d266089a354152929e011130565cafaed37b7.png",
+     "text": "His mom hears him, so she calls out, “Dear! What happened?”"
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/113eaa050b34456bd32b2e9ac04b664914b3443611d81cf7509ca0dec3ebb201.png",
+     "text": "Bounmy woke up. He replies \"Mom, I had a bad dream! I was terrified. There was so much garbage. I will not litter ever again.\""
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/970bd8d4-76ca-45a0-82b1-56b64674ed15/6c31df7c3caa453a9389e6869f220debfeecc0d38b390edca24909bd68a63912.png",
+     "text": "From that day on, everyone could see that Bounmy had changed."
+    }
+   ]
+  },
+  {
+   "id": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+   "title": "Busy Mother Hen",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 204,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/395287a80831bb2e69850c2330672edeecb91a22be27ff84e69a904b3dd59c84.jpg",
+     "text": "Mother Hen sits on her eggs. She waits and waits for her eggs to hatch."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/bf2c0169b244e26324da3e718f586b0858a4932715d766927a34f2975ce329a0.jpg",
+     "text": "Mother Goat passes by.“Will you go to the fair with me?” she asks Mother Hen. “I'm busy with my eggs,” Mother Hen answers."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/aa3146583f39f67bdab1d9291c069d71fea98387eac93e9e84297166b60cb876.jpg",
+     "text": "One, two, three, four, five, six. Six round eggs!"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/e7c12d96b7d9eddbc7f38b2bc23670dd0c26474117362db6740484444997dfdd.jpg",
+     "text": "Mother Pig passes by. “Will you go to the fair with me?” she asks. “I'm busy with my eggs,” answers Mother Hen."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/6d7b44b9a77d940d9de6b1ecd9f99fe50e288737b585cbdfb8807ff9912f84e8.jpg",
+     "text": "One, two, three, four, five, six. Six round eggs!"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/91eeeafd8d8fb4ed1316efbb3440f3a234c52d578b90901814557ae5b5b890fb.jpg",
+     "text": "Mother Cow passes by. “Will you go to the fair with me?” she asks Mother Hen."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/a88515edaa02b4e95d6405fc479d0c622527880ae5b453e9e09268ce6392a846.jpg",
+     "text": "“I'm busy with my eggs,” answers Mother Hen."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/79a842310585b1472ad58b88788836ff90d5484945940f1f4e3d54c8839d34e8.jpg",
+     "text": "Mother Hen waits and waits. “When will I see my chicks?” she wonders."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/8add4f286ce1b698ccb764b51478c8c8daf5fc89ae2e00febd4cdb89cd7f4404.jpg",
+     "text": "Mother Hen feels something. What's happening?"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/e62c3eb465fa6cfd052a311c483f5f66663d861cc7c39269e35092154e6ba14c.jpg",
+     "text": ""
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/a2958481f955bd0307eaf8c19fed70961139238d38ccfc5483fbfcabcbf87097.jpg",
+     "text": "One, two, three, four, five, six. Crack! Crack! Crack! Crack! Crack! Crack!"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/241da972ee2ce48b82bddff432c594f15249a252cd39b28e3dcb6fd7c93a1cbc.jpg",
+     "text": "Six chicks have hatched."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/a401033f18fab09f674f81e199df07d216990827bd5549eb63e682604490825c.jpg",
+     "text": "Mother Hen is happy with her lovely chicks."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/d430efa5e14852b61544e889b077fa5264de5cb99aa7ed9ff5a284e69ec16cdd.jpg",
+     "text": "Then she remembers. There is a fair today! Mother Goat, Mother Pig and Mother Cow have already left. Mother Hen is ready now. She will take her chicks to the fair. One, two, three, four, five, six!"
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3e25034c-3d43-4274-b585-f276905e122e/b2b2b06c665487d4b1ebfd6bbd5f28f12c73a897619ef5dc8dd90888ef25e553.jpg",
+     "text": "Mother Hen and her six chicks have a fantastic time at the fair. What fun! Her chicks were worth the wait."
+    }
+   ]
+  },
+  {
+   "id": "01f46367-a8e3-4351-a171-cfa3546cda97",
+   "title": "Bicycle Race",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 205,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/5ba55e18d845548290175e537bc432de6fa85552bc7ada148f37901cf366a30a.png",
+     "text": "Children were practicing riding bikes in the front yard in preparation for a race. Nula only got to watch them. She wanted to join them, but she didn’t have a bike."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/5e91e63818a98c6fe3e17af474c1dd08a847b75ab04e00eacb2b319722400584.png",
+     "text": "Xay saw Nula watching them. He asked, “Do you want to bike together?” Nula answered, “I want to go, but I don’t have a bicycle.”"
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/fa2a4281449491c58dc044f91dcaa0ffeee053cfc3d0bdeda11115041b419dec.png",
+     "text": "“Oh! It’s alright! You can use my bicycle. We can take turns using the bicycle and practicing!”"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/7945b06502d1992348e12208c241b1704c8b09cb297b8e9cf496492c3c206b2b.png",
+     "text": "Xay helped Nula practice biking."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/9204e57d71ee807acf16a0addaa68a5d557131624f6a4e8bcf2cfa71d6e06a9a.png",
+     "text": "They practiced biking everyday after school."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/2054a0f331716c3f5b0daba000ea922bd636c548941433ca2cfa11ff37ab3f69.png",
+     "text": ""
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/47615229d7bbe234e5c5cdce35fe3aa9047d319922088a8fc80999cb698a200b.png",
+     "text": "One evening as they were practicing, Xay hit a rock and fell down."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/eb97cdc8aa227581fd312783b27bb1dcb678b8b03b8d9de1d9722655c38e940c.png",
+     "text": "Everyone stopped their bikes and hurried to help Xay."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/c8bdbf050c305749f0d2f9371d71705bd1c157da69dcb262b05a9e45c59e0aa4.png",
+     "text": "The friends took Xay to the doctor who said, \"You have to rest and temporarily stop biking!”"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/311310b401795a93ebc68d3df924b1f23aaba3d8c6be1f0b5466afac24b0c1b2.png",
+     "text": "Nula said, “Don’t worry. You’ll recover very soon.”"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/2c104597cd2f347abe70fc9d6e963096644358a0d5ccb9af818e4329940e0822.png",
+     "text": "Nula borrowed Xay’s bicycle for her practice."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/7dff7b6c9ba3890fc25ebf01e744ae51635c445a3e5cb751e5f0da94d43bb7da.png",
+     "text": "She practiced and practiced every day."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/efad3e8eb37c8e5a5cb175694795f21cc4142f6ad7fbfba5562434ec79e23c93.png",
+     "text": "On the day of the competition, both Nula and Xay joined. Everyone was surprised to see Xay participate in the competition along with Nula."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/325261b5759f026adb7c1429c575df952e5fd7d020884d8a5a4af3dab6138841.png",
+     "text": "Nula tried to pedal the bike quickly."
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/abd091576a9c1d05430cc5f033c0e30ae7cea600e7874587f65ab1376ba178dc.png",
+     "text": "Nula didn’t give up. She tried to bike as fast as she could. Everyone cheered her on."
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/6b129b0e-d3ff-4350-858d-880cdaeabaf5/dbcbb5c090a20b7af28a0eb7678aee33115f43c36049d354adcf5965d70fdda5.png",
+     "text": "They finally reached the finish line. “Hooray! Nula and Xay were very happy!”"
+    }
+   ]
+  },
+  {
+   "id": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+   "title": "The Biggest Pumpkin",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 208,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/68fa46d32eb3ddd9c1b3bf166ecbc36e8683ecd92d6bc7f310118e33bec81175.jpg",
+     "text": "Musuku had many crops on her farm."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/d6cc8d462ec8865dd4dc822972910995ba4ca619435b21c366de0d8e5e90c7eb.jpg",
+     "text": "Musuku filled her open barn with her crops. \"Cat,\" Musuku said. \"You will guard the barn.\""
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/289ef3bd03443e54301dc34273c69a18f7609bf761a99a1495e03488291ed7f9.jpg",
+     "text": "Musuku's best crop was a giant pumpkin! It was the biggest pumpkin anyone had ever seen. She put it on top of the barn. \"Cat,\" said Musuku. \"Watch my pumpkin very closely!\""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/14fac9debb1a56890efe6d8ed7092ef4d579163c130155d44190bd7810e5c39c.jpg",
+     "text": "Cat was a careful guard. One night, Cat heard a strange noise."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/2c7b1f5bc277cf63b7bffe9556cdd0e89ce49c1d3d361d2a8fdbf0f6c2ecf81f.jpg",
+     "text": "Cat climbed up a tree to get a better look."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/f8f0faba67ccddd5df79f1b33bd0fe9ce0a40b740226625a2ab9c4b16a5ae287.jpg",
+     "text": "Cat saw a thief near the barn!"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/72eccde50d74556244ac408c384e2880ffe964c51b554ff4b4c1f4dd8c5bf979.jpg",
+     "text": "The thief got a ladder. He was going to climb to the top of the barn!"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/5caf591daecab03b75375c299dc785da3c5ef072b4e2b14c66e11117c37f43c6.jpg",
+     "text": "The thief climbed towards the pumpkin!"
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/55e881a5ddc06f645b9e180ad59e132283aa6d669c37fe892aa20dbfe00dad98.jpg",
+     "text": "What a pumpkin! thought the thief. But what delicious food is under the pumpkin?"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/8bc6db9be0500796435a49862b426f3573174de5841255dbca1206cda01f52d6.jpg",
+     "text": ""
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/96cf09ab7e696db995802a86c4bc80aa18cec32842b800ad4a20d391b672cffb.jpg",
+     "text": "Suddenly, the thief heard an angry growl. \"MEOW! MEOW!\" It was Cat!"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/7e5e36001a050ccd3ecddfc7582303d7483c1b9506133d442fcd310bd1620a2c.jpg",
+     "text": "The thief was frightened."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/2c2bf7b1c7435a2d889999866e0f89e7555e02583535e1992e3cf800212c90af.jpg",
+     "text": "She stumbled into the pumpkin--and off the roof!"
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/e85e561511dc6ca7b5b240707c0ce7996f52a7e704ecbd841dec9f98dd976327.jpg",
+     "text": "She landed on the ground with a hard \"THUD!\""
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/81e07f58e77a030e0c975e5a81af69438960b7fe0eac5ea9b58f822dbefbfb5c.jpg",
+     "text": "\"MEOW! MEOW!\" Cat ordered the thief to leave."
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/a47d0c66c8327bd833996d14c7d997762532e323fbabd1a4c79bdb0cb18535b7.jpg",
+     "text": "The thief ran away!"
+    },
+    {
+     "k": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/e28d5b9e00887a0d52ad2164bb314d5273a22871df20b12c57d328fee0756210.jpg",
+     "text": "The nex morning, Cat told Musuku everything. Musuku was shocked!"
+    },
+    {
+     "k": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/c154631378784e5ef20c4b674a3985928e8ce316bcc3e0d5c5605b811fbcc83b.jpg",
+     "text": "But she was also happy with her guard, Cat. She asked Cat to invite the village for a pumpkin feast."
+    },
+    {
+     "k": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/5ec147c8e6c231c14a5bf2f9cf4bb53c64c1ee42ccef129825cd6219a170f756.jpg",
+     "text": "Cat helped Musuku cook the magnificent pumpkin."
+    },
+    {
+     "k": 20,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/42fdbc5a-d211-4fa1-ab0b-af3e96dc44c5/3d120e5bc139ad1c1463425612630dd3f5c195a369d66270fb021016ac8ee224.jpg",
+     "text": "What a wonderful feast it was!"
+    }
+   ]
+  },
+  {
+   "id": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+   "title": "Thato’s Birthday Surprise",
+   "source": "book_dash",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 212,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/441dc6946a9747f6d1eaf6a3491e616ec39676d9714b88113921fab8689f8240.webp",
+     "text": "It is one week until Thato’s birthday. That’s seven whole days!"
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/3f6ca46767e8d030449ad09fd2a6c2808d3cb56244a68eccc1e8c86bca1a4604.webp",
+     "text": "His mama says: “Your birthday present will be a BIG surprise!” Thato wonders: what will it be?"
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/07ed4d0eb11a9db1d846a4049b348b2268f3890dc9f1b8e6a3c2c89b79caed90.webp",
+     "text": "On Monday Thato thinks: “Maybe I will get giant wings so I can fly high in the sky like a bird…”"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/05c96f0cedfafb69f403fd9982870f0053e0f69b43ec632a0300c829eca66c55.webp",
+     "text": "On Tuesday Thato thinks: “Maybe I will have a birthday cake as big as a house!”"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/5da4ce31d8dd197ad74f4bc308a0f9d79d3e7e43a83b42bad4a89bed85b99bde.webp",
+     "text": "On Wednesday Thato thinks: “Maybe I will get a rocket ship to whizz up to the moon.”"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/792be8f0ce6b379ddf70852c9cdc9c903fd5dd19dbe5d47773df0f06a020709a.webp",
+     "text": "On Thursday Thato thinks: “Maybe I will get fins so I can swim under the water like a fish.”"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/5b480ead1469e67abde55d84b1dfd8e786c49fe322d77539dc0a5d1d2bcbe55d.webp",
+     "text": "On Friday Thato thinks: “Maybe I will get magic soccer boots and score a thousand goals!”"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/6f77ddb3120b23761269d69b89fcac0cb38feb8df81714845b25dabf6fdcb2e1.webp",
+     "text": "On Saturday Thato thinks: “Maybe I will get a key that opens a box filled with treasure!”"
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/afa12065f041507003f6b631f06e6c6429a97c51a9981a8e5b0b1b140b7a9def.webp",
+     "text": "On Sunday it is Thato’s birthday. Mama smiles and says: “Come and see your surprise!”"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/0fd4b60743590139c44eb81105127fc9ec0c67e9c528ee2812b36358e2d8c33a.webp",
+     "text": "It is the best present ever. Thato’s big brother Kudzai has come to visit all the way from the big city!"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/c5389325141d602cd3895a00db8bd0282dd632d22747524a2d5d3d33fa35975f.webp",
+     "text": "Thato smiles and smiles and his big brother lifts him up in the air and hugs him. Kudzai asks: “What do you want to do for your birthday, little brother?”"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/thatos-birthday-surprise/592372261592dc7db5b19ca0a0c487312423768f7a207a59a453f3f0ebe9973f.webp",
+     "text": "And Thato knows exactly what they will do the whole day long."
+    }
+   ]
+  },
+  {
+   "id": "7e992739-0bd6-4482-8e56-597f9b279442",
+   "title": "Bon and Butter",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 215,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/ab2f9faf54d422c6fab630bd74cfa0e45ff166753278ef91c4d9898c715305dd.jpg",
+     "text": "Bon is on a summer break! He asks Ma to play. But she is busy. She tells Bon to ask his Pa."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/247bac75d1b8c1f91a4535dca43df2d5fe5aa75556386592f3d83a9f24ac5488.jpg",
+     "text": "Bon finds his Pa. \"Pa! Want to play ball?\""
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/cb750682a57ecb648e663e99b908910668ef9f9f3b7d1c802664211c8845fea2.jpg",
+     "text": "Pa says no. He is going to work. But Pa has an idea."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/3e27022faaa0ebcacaabafc79d4d0fbccf389b873bf436a7a49d91f96ae4f247.jpg",
+     "text": "He gives Bon a bag of balloons. Then Pa goes out the door."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/4a02d740e04c23fddefd4c71415686a98042eb22cd43cf467a74a5bad0971603.jpg",
+     "text": "Bon finds his sister. Su is busy cutting paper for a class party. She gives Bon some paper. She tells him to make aeroplanes!"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/f0fe56b3724359fc7a74e6dbf78590b53a7349da84aafb8609324ceb03a01f51.jpg",
+     "text": "Bon is very upset. Everyone is too busy to play with him!"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/94cc6077394e2aebebc32fb6d47d2c65c0ab6a236aa7364c526d83bdf0f5a3b0.jpg",
+     "text": "So Bon goes into the garden. He will play with Butter the parrot."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/bf477621b6b8c1f808bc754380110ef5e235d8e6e77bbbad819be30eb497d1c2.jpg",
+     "text": "Butter looks at Bon. Bon looks at Butter. Bon has an idea."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/745674f0938fca6bf00af1517db7356c90af25828b194f51fc193520ffc40d76.jpg",
+     "text": "He has balloons. He has paper. Bon gets to work. He cuts and pastes. He pastes and cuts. Bon works for days!"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/a76d9cd175f120870f0ddb1eab7d6f2d3924deb993d87492d8dbaabf39010808.jpg",
+     "text": "Finally, it’s Saturday. Everybody is home. Bon invites his family to a party. They are surprised. It is not Bon's birthday. So whose party is it?"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/58d276e11095e1554e83ca1a5964db51288dd338ab4a56e6972cb78bc779ab37.jpg",
+     "text": "Bon just smiles. He asks his family to follow him."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/2557479210f330b166236060124f97d38c68df3ca768898d87ab8bee2d986b7c.jpg",
+     "text": "Bon jumps up and down. He laughs. He tells his family that it is Butter's birthday!"
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/d2fc3589147bf49665018d00b2f8cf839252281abe999e929f3dc0b692f853f1.jpg",
+     "text": "Pa gives Butter a puzzle. Su gives him candy. Ma bakes a cake."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/231a39a9-41b3-4e3b-a77b-5fcb15c1fa18/eaafcd904ed938346f8403603c114d6e28849ed98203cd72e176be0b02e41d48.jpg",
+     "text": "The family gathers around. Everybody plays together. Happy Birthday, Butter!"
+    }
+   ]
+  },
+  {
+   "id": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 239,
+   "wc_stage": 2,
+   "judge_agree": null,
+   "judge_verdicts": [
+    "hold",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/d11a72229a9fd5dba21608ba65b4ad6e8532e12bd7de8b9557967122c4e45b92.png",
+     "text": "There were three mice that wanted to go out to find food for their sick dad."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/2c2883378d50e1298308ba7fd956e29be92efc6f00ef67f1697440812d264511.png",
+     "text": ""
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/c88ce160559d8040b66fc7b53fff4ce0780f43528c4116dbce6192ee3ffbd2e3.png",
+     "text": "There was a small mouse, a middle mouse and a big mouse. They walked together along the river. The small mouse mumbled, \"Walk faster! Why do you walk so slowly? If I came alone, I would have found a lot of food by now.\""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/ab26ef2bb3aaba4bcf317d32a7803189b3a15e823a7746bab4d5432361ef2f5f.png",
+     "text": "They started to argue and each went their own way to find food."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/48d0100afa15da76a960f097fe515a7cf8a03910e8c77b4b1a8ba84442b8477c.png",
+     "text": "The small mouse walked and found a mango tree, then said, \"Oh! mangoes are so big. I will climb up to pick them.\""
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/cd0d24283f6a50254211651b8f3c2262dc6a0e8916613c2f47e35aefce610f18.png",
+     "text": "The small mouse tried to climb up the mango tree but couldn’t. The small mouse wondered how would he get the mangoes."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/5b7c31b693ce22c47ef337c3ade2ce1843dba07760c3996cca13fe31210efafd.png",
+     "text": "The small mouse tried to make wings to fly up to get the mangoes, but could not. I have to find a new way! The small mouse couldn't stop thinking about it."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/d7860b3dc563ca20d19a88e2ccfd11f72ecda2e0014c17a30494901b6faf80be.png",
+     "text": "This time the mouse jumped on the branch to catapult up, but he still could not reach the mango."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/c2faf6f6fe029207512a2b8d5af0ef4670079ecfc4b4cfe1218ebd1aa8aa83e5.png",
+     "text": "At that time, the middle mouse and the big mouse arrived."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/ba88918c952b34358dc6446dc2e021e66c4f7a8957332765697f2f03d674b059.png",
+     "text": "They tried to use a stick to fetch the mangoes but they still could not."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/71770536675e37ae1f069ff321b1ea4e5855670b3abf196e2d348b4efd4684b3.png",
+     "text": "The small mouse thought of an idea and said, \"Let’s all help each other climb!\""
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/1b6da119a4defe062e6804c43d6e373c43b150f587eaf9ae32baa24788f64059.png",
+     "text": "They held on to each other’s tails and swung themselves to reach out for the mangoes."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/8e9c2d72055a50d531cc96b0408c4157d2d3ebc290123bff115b25719da2a79e.png",
+     "text": "Yeah! They finally got some mangoes to bring back home for their dad."
+    }
+   ]
+  },
+  {
+   "id": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+   "title": "Bountong's New Hat",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 275,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/aac573e2cf5d692a65dc55b9761aa424b08a371a265d5c92786fa222d35d4d27.jpg",
+     "text": "Bountong has a new hat. He made it himself."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/4ae98907b834b3472d36b2410e0a02d122f3d01ab44974478189d05031bca179.jpg",
+     "text": "It is brown with a long tail. It has horns and big eyes."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/5c89216e7438505baa821e5448091b040b85193baa3e679cb54a1b1cb12e4a95.jpg",
+     "text": "It looks like Buk-Le, his water buffalo."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/7d1692cb8cf415f72393fbb50afdd3f8f23007820b9dcf9ccfdfaf8d1d56a359.jpg",
+     "text": "When the wind blows Whooosh! Whooosh! the hat's tail flies high."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/3f097fc795c82b1fc44057f5b9340480cc5b5e33db51b52a90df860838b471bc.jpg",
+     "text": "Bountong is happy with his new hat. He puts it on and runs to visit Buk-Le."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/59c509be9548659d839a8d565e030395e98cd8d5def870f255fe9574890d7ca5.jpg",
+     "text": "Now they can play like two buffaloes!"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/159772ec0d611a12de6262178c114d0d0397a71a45ea3ad5d3857d4fb42bbbeb.jpg",
+     "text": "They ride across the fields and run with the wind."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/bbc063b0165a851e15757d3cf92bc4e1ad9c28b51534524616f7eb8e953e8f87.jpg",
+     "text": "Wooooooo! shouts Bountong. Mooooooo! moos Buk-Le. Wooooshh! blows the wind. Wheeee! says the hat."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/18761c750792dd490ba48a44cc225650f0384740ec3736382c5f23ba8164d047.jpg",
+     "text": "Suddenly, the wind blows hard. The hat's tail tugs and flutters."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/429f552f4a1fd0524d5318da555a9b70a3c5c76185c8b603847770c676addd48.jpg",
+     "text": "Bountong gets tangled in the hat's long tail! He tumbles down from Buk-Le."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/0f618fe0dd749b987b31f8fbe6b5ebbbefb874dbf123c7a8e33c66040377a290.jpg",
+     "text": "Buk-Le feels bad for his friend. The wind is worried. Bountong's new hat feels sorry."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/45e219d2dfb28741df9254e8f552472a71b17d0b4b791a0da1926d8eb2400f1d.jpg",
+     "text": "\"Go away!\" shouts Bountong. He throws the hat away. The wind blows the hat up, up, up!"
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/e232d85bf9fc967645b94e4a112f3029d264ea294ce3afac08603f42f863e898.jpg",
+     "text": "Go! Go! Go! says the wind to the hat. The hat says good-bye sadly."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/f36dd52ee508f14f6f83bb523c96790d6ad4137f4d03981f2458cd9b0947a76c.jpg",
+     "text": "The hat flies into the air. It disappears."
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/8bf856b46ba0786621d126e9803dd9b9849529cd2264a4ca6fcffe94c9e0bc03.jpg",
+     "text": "But now the wind begins to blow. The rain begins to fall. Bountong wishes he had his hat."
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/c2a8185b1608dc17d77ea171edb46969681a546a12a6546c2dd2211b081a0882.jpg",
+     "text": "Bountong and Buk-Le walk back across the fields.The rain falls like needles on their backs."
+    },
+    {
+     "k": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/ca7feaec00bbd5d500968300beb5107c96cdbd2f89eed4c0e7646c24f7081bbb.jpg",
+     "text": "Bountong and Buk-Le shiver in the cold."
+    },
+    {
+     "k": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/360c2a5aa2af40e7ee10ca1c3cd99bd11448989d1d58d62f496e34bc5f072cf2.jpg",
+     "text": "Bountong starts to cry. He misses his hat. \"Where are you, hat?\""
+    },
+    {
+     "k": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/331b1ecb0691d7a9b933ed3670306de4b7ea2f752c1905b0fd5677b5d26ac9b0.jpg",
+     "text": "When the wind hears Bountong crying, it searches for his hat. Found it! The wind blows and blows."
+    },
+    {
+     "k": 20,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/7d8426c2ee0e0a1874cf9d4e8efe1745c565b17730a528dcb36e9ce771b898ea.jpg",
+     "text": "Bountong and Buk-Le slowly trudge homewards."
+    },
+    {
+     "k": 21,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/53cd3e11c37cacbb5bad1637aecbfd462e3aeb9d0ce1d6086046396fb19d9479.jpg",
+     "text": "When Bountong arrives home, what does he find?"
+    },
+    {
+     "k": 22,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/7b3373f5aaf2578867331a999fc013dbe3f5690f875bbecd275768b4cd2e2903.jpg",
+     "text": "Now they can play like two buffaloes again. Bountong, Buk-Le and Bountong's hat. The wonderful brown hat with a long tail, horns and big eyes."
+    },
+    {
+     "k": 23,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/86f7817cd3190ad2f632fd49fc4254cabae2ea8fe3062691eeeaacd78423b1c1.jpg",
+     "text": ""
+    },
+    {
+     "k": 24,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/3afbec2e7be6e084aa4b84cc263283fc81c16f27e0c536151c39ac4b9f304e92.jpg",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "3778cc04-957e-4514-a562-091e1571ca13",
+   "title": "Ann-Nem-Oh-Nee finds Adventure",
+   "source": "book_dash",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 283,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/a198b221cd6a08d149881eef1a36ec41ac5dfb4a0ee72bb89cde9ff6a4bee404.webp",
+     "text": "Ann-Nem-Oh-Nee lived in the ocean. All day long she clung to the same slippery rock with her single big foot. Her tiny tentacles caught tasty treats."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/d428d2ceeab38bf1f13284e07c0f0d225b0511f77d849374792576d02b7d3530.webp",
+     "text": "On days when she felt cross, her stinging tentacles kept the other creatures away."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/37dafac8c2b4b7782b8a0dce1d6bc9182a686a1dd1c3228f202e7b10fd512653.webp",
+     "text": "But today her rock felt lonely."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/38b9d7b05dced74b7823a12c5ffb67a8fc5544c677000dd7c1a16d69b5681b1f.webp",
+     "text": "“I have no fins. I have no feet. I am different to every other creature.”"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/48e087d30d564735b8d82e1558897a87908cf1eca2f8a6ff8fc794b24c0d0a9a.webp",
+     "text": "“Even that hermit crab is off having adventures!” “Save me! That fish wants to pluck me out of my shell!”"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/6b7125a512deae96104aba8ca9d6a137d6abb5a2de811404f2c37459482ce71f.webp",
+     "text": "Ann-Nem-Oh-Nee whipped up her stinging tentacles and hid the hermit underneath them. “Go away, you big bully!” The big fish bared his teeth, but was afraid of being stung."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/745168da01ccbda8412e63f45bc37cb63a720c5491c0edf729bb91a4df08b6a7.webp",
+     "text": "He gave up and swam away with a cheeky flick of his tail. “That was close!” said the crab. “Is it safe now?” “You can come out, Crab. What’s your name?” “Herman. I’m a hermit, but I think I need a bodyguard. I wish I was as brave as you!”"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/ac73cfafa71ee874c3e1e5ef3d72ba7d8a46ab9d7cf829cf75459f237f244612.webp",
+     "text": "“I’m Ann-Nem-Oh-Nee. I wish I had amazing adventures like you.” “But why don’t you?” He asked. “I’m stuck to my rock. And I don’t have legs!” She replied. “Well, I don’t have stings, but I do have an idea!”"
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/a9dab6ce79c7511f60ab291b68ff886040b15b97506db1b6594272e6ef45ac49.webp",
+     "text": "Herman took Ann-Nem-Oh-Nee by the tentacle and danced around her, pulling silly faces. First Ann-Nem-Oh-Nee snorted, and then she giggled — and then she laughed so hard she popped right off her rock."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/ef4a53381052e4527d75343a81e792870e145b337ac3e67176c5a1679c26b4cf.webp",
+     "text": "Herman gently picked her up and settled her on his shell. “Are you ready? I feel an adventure coming on.” He said."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/e4e92a662fe49d305f85431f60c6d00e2feb4c5c860305d9398cf53f717742fa.webp",
+     "text": "Ann-Nem-Oh-Nee adventures all over the ocean, catching tasty treats. Now she only uses her stinging tentacles to keep the nasty fish away from Herman."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/ann-nem-oh-nee-finds-adventure/069296539ff687ccda933aa3fa490c6a860dbc9a0b7ea90a4f5e610580e5a7d8.webp",
+     "text": "And she never, ever feels lonely."
+    }
+   ]
+  },
+  {
+   "id": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
+   "title": "Brave Rima",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 310,
+   "wc_stage": 2,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/80dbd6e08daceb3b689671ce65c9abe3fd3f94e0740a9c3a930c9b458797e323.jpg",
+     "text": "Rima went to the fair with her uncle. It was a Boishakhi fair! So many colours everywhere. Red, white, and all the others. Uncle especially loved red."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/48e2f6a647f2023781027fd2293ed4da4286da287d64d648061cda161082cc5e.jpg",
+     "text": "There were so many shops! And so many things to buy!"
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/4e2778933f5e525eca9d1ddc3d8b81d37dad1ff5694efb3d069a901ef9dc8914.jpg",
+     "text": "Rima looked at everything in wonder."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/6cd035fa5925bfe5fbe85639c5ebdef0f237d0ee70c4ce4e76a62d8e9fd679a6.jpg",
+     "text": "Suddenly… she didn't see her uncle. Where did Uncle go?"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/260729fd77a4fcdd0223e4e1183454a6ae80abf7b748488304ca80ad14234fbc.jpg",
+     "text": "He was nowhere to be seen! Rima was upset. But she did not lose courage."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/0aa5efcb3d512d2f12fd633936a5e70ece71c114de77e8d331f3189050f97134.jpg",
+     "text": "I know how to find lost things, Rima thought. I will explore the fair and look for Uncle!"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/6a9d3dc3ca399cdde5eee262c0683093316125b1bf9e40149233c918936963be.jpg",
+     "text": "A crowd was gathered under a tree watching the snake act. Rima called out. But Uncle was not there."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/c815539c00c3647d58b7f59af40c69c111b8f4f60b96e5207c46ec748c51cb15.jpg",
+     "text": "Maybe he is buying a doll for me! Rima thought. She ran to the doll shop. Rima called out. But Uncle was not there."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/e8085199c652d98727ad6e9641ec14ce145dea84fe91dd58c0f482847395b444.jpg",
+     "text": "Where did Uncle go?"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/9d43da145189da703c8ff1cb7809c16668d5b56de0f1f377f61a88fa39187647.jpg",
+     "text": "Perhaps he has gone to the red merry-go-round, Rima thought. So she ran there."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/304843fba88e1de5626bf67c886e145f57e8e209c5351c0023e5f9632e0d7024.jpg",
+     "text": "Rima called out. But Uncle was not there. Then Rima saw a man nearby. He was wearing a red panjabi like Uncle's!"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/db2c3bcf2eb1d5831849ecc629615134811d0b3edb0965f55167eec40bff1d10.jpg",
+     "text": "Rima called loudly, \"UNCLE!\""
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/3c6e7d49276623150293ea4bd10c8f1b6180c4bc243584e6f0aa6907b873dbdd.jpg",
+     "text": "The man turned to look at Rima."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/6a82f7893df07995c6491cf69a723d71552247f8f7b28fa1200012a27a4d3d91.jpg",
+     "text": "\"Oh, dear. Have you lost your Uncle?\" he asked."
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/9ed0cc28bf3adb5606e4cb94f3fe87330262cb1e26aa4a5ae6f8e6d4b30983f5.jpg",
+     "text": "Rima saw balloons flying above a tree. Near the tree she saw a boy. He was all alone and he was crying. \"What happened?\" Rima asked. \"Why are you crying?\" But the boy didn’t stop. \"MAAAA! BABAAAA!\" he cried."
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/af56fd85a41a12194bae8e24ce355f75e7ee6257adeade996c88165605e682a7.jpg",
+     "text": "Rima knew just what to do. She took the boy to the closest microphone. \"This boy needs our help,\" she told the announcer. \"Please tell his parents he is right here!\""
+    },
+    {
+     "k": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/6fbc4b89b5fbb13b7917119e38f9f5a8ab92909b9373a8f3b56f976238a13ef4.jpg",
+     "text": "The boy’s parents arrived soon. They were so happy! But where was Rima’s Uncle? Wait… is that... \"UNCLE!\""
+    },
+    {
+     "k": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/ff18ff11cf95a904b2d09fec8f333f8b30f6a2d8ea10ce1e9a10cfc6874883e3.jpg",
+     "text": "They rushed towards each other. Uncle said, \"Where have you been? I looked everywhere for you.\" \"I was looking for you!\" Rima answered. \"But Uncles shouldn't need children to look for them!\""
+    },
+    {
+     "k": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b14e6674-3bfb-4096-981c-94d2d0a5dd71/c797d7ccb5742f9ddfb81a95103af04cf3c8003d910016b1fddd08047f46a396.jpg",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+   "title": "The Magic Block",
+   "source": "gdl",
+   "status": "published",
+   "age_band": null,
+   "license": "CC-BY-4.0",
+   "word_count": 321,
+   "wc_stage": 3,
+   "judge_agree": null,
+   "judge_verdicts": null,
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/ae48fde9f552fd76d2d9bee014fbc92fa7e551b0cfa953c4edf583508a28115f.jpg",
+     "text": "Rinky loves her elder brother’s handwriting. He writes with a very special shiny ink pen."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/35f069581140f3a83d55bab68c11872598b8dc595f313604aaaa0f7b7a1ad723.jpg",
+     "text": "One day, when Bhaiya is not at home, Rinky looks for his pen. She slides open his drawer."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/a4f91eaf0235cd027e2d15ba0cc763c048bc08e75ae727ea0b6fdbbbdb9e2a1a.jpg",
+     "text": "Out go his books! Out goes a stapler! Out goes a metal ruler!"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/984bbb8ac6fc96c12fe32a1538b821e9e313d50c6b53b26b2aa9e483b64337ad.jpg",
+     "text": "At the bottom of the drawer, Rinky finds his special pen. But what’s that? A strange black block is stuck to it."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/5718ef50acf665959111b7437eef8303377d43f9fca89d9af9e502165763a41a.jpg",
+     "text": "Rinky pulls the pen and the block apart. But then… Plink, click! A bottle-cap jumps and sticks to the block! Rinky giggles with delight. Can things stick to this block like magic?"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/323890bec0c6d01ee5edd65f596fd0df8e9b1e76d0913bd195073bf8ffa57941.jpg",
+     "text": "Does the stapler stick to this block? Plink, click! Yes, it sticks. Does the furry cat stick to it? No, it does not."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/ae94c7027789273d07d730e978997045a24149dbf3486dc1ac1e927dce340a83.jpg",
+     "text": "Does the metal ruler stick to this block? Plink, click! Yes, it sticks."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/9f2aef965234bbfb8160f0d9eef0a8abee6d685b61d5bf347bf0ea4127dd276f.jpg",
+     "text": "Does this hairy brown coconut stick to it? No, it does not."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/b6e6485f759fa7afcf16c1ce00b997bf09ce207de0bb1e960d6c6b5a650d4b26.jpg",
+     "text": "The hairy coconut tickles Rinky’s nose. AH-CHOO! She sneezes loudly. The pen flies out of her hand and disappears under the bed. Rinky is worried. Bhaiya will be back soon!"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/a33664d2e89a22e0196ff9f36597f423922f0c0b6e815976bbc87770727b7611.jpg",
+     "text": "She sticks her hand under the bed. Oh no! She can’t reach the pen."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/c8d52a8250bcb3885f232052cb844937581e0491a6500cec009ad23c53a804f1.jpg",
+     "text": "She tries to reach the pen with the ruler. Oh no! The pen slides further away. If only there was a way to bring the pen closer to her."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/3c14b90ae6055a27c0ac83b8e30f4aad7d976adb09e04c2ecacf7de8287a3b1e.jpg",
+     "text": "Suddenly, Rinky has an idea. The best idea ever!"
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/b6615d84b9a0d9cc1c9ff03626b8266e6bea5bb696af4dd30c5aba51e452d0e7.jpg",
+     "text": "Rinky brings the black block near the ruler. Plink, click! It sticks! She then holds the ruler under the bed and stretches her hand. Stretch, stretch, stretch..."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/7dc921fc2436c01262c0d339704732dcda5a4d590d240111e547b4e5d3fb7457.jpg",
+     "text": "Plink, click! Guess what sticks to the block?"
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/88e4f79874301413be84816602fdd7b2d44ea2c52d6ee72adc074b9885f89f55.jpg",
+     "text": "Quick! Quick! Bhaiya will be home soon. In go the pen and the black block. In go the books and stapler. In goes the metal ruler. Rinky slides the drawer shut."
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/5b64007be57b1087bc206b1fa3a2ba46e5e04b0e8a3f7d1140fc2033230e2c17.jpg",
+     "text": "Just in time! She hears the door slam, and Bhaiya walks into the room. \"Rinky,\" says Bhaiya, \"Why is there a coconut on the floor?\""
+    }
+   ]
+  },
+  {
+   "id": "89e1a2e9-04a5-4a3d-8988-9ca971c906fd",
+   "title": "The Doctor",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": null,
+   "license": "CC BY 4.0",
+   "word_count": 336,
+   "wc_stage": 3,
+   "judge_agree": null,
+   "judge_verdicts": [
+    "hold",
+    "all"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1c9c6352-cdd1-494c-ad5d-4d18b5a376d4/f7ce4d9b412a338fee5b8788c9052c791136cf7227be67a15b8c407515bcdd0e.jpg",
+     "text": "Once there was a girl named Khin Win Kyu who loved math. When she was young, she wanted to be a teacher. After all, she liked playing school with her younger brothers and sisters."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1c9c6352-cdd1-494c-ad5d-4d18b5a376d4/82231bda065cf825774e51ac570b9a6d23c8b707be01bb92a5d2447f887275fc.jpg",
+     "text": "Later, she did very well on her high school exams. Khin Win Kyu changed her mind—she wanted to be a doctor! Her father supported her dream—there was no doctor in the family, and he knew that she had the brains and compassion needed to be a good doctor."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1c9c6352-cdd1-494c-ad5d-4d18b5a376d4/82904ca713235743e114285c9dedf1fd7f7fcbc227992d6cdab9d633d9d022b0.jpg",
+     "text": "Her father was right. Khin Win Kyu became a great doctor for women, usually pregnant women. She was a government doctor for 22 years. But Dr. Khin Win Kyu was not just smart. She cared about people too. After the 1988 protests in Myanmar, Dr. Khin Win Kyu saw there were many poor people in Yangon. She believed that helping all of Myanmar’s people, including the poor, was her duty."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1c9c6352-cdd1-494c-ad5d-4d18b5a376d4/dbaeb805b5176446fd82933c381fa74c7c9f0d4f6f7a2ec7abd06215344102a2.jpg",
+     "text": "In 1996, Dr. Khin Win Kyu became a volunteer at the Muslim Free Hospital in downtown Yangon. The hospital gives free treatment to poor people of every race, religion, and ethnicity. A group of wealthy Muslims opened the hospital in 1937 . At first, all the doctors and nurses were Muslim. Today, the doctors and nurses are Muslim, Buddhist, and Christian, just like their patients. Myanmar’s Muslim community regularly donates to the hospital so it can continue its good work."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1c9c6352-cdd1-494c-ad5d-4d18b5a376d4/6df9dfe06c203811cc541f138f4651571ec92f14427f5fb0a2746922c1273ffb.jpg",
+     "text": "More than 20 years later, Dr. Khin Win Kyu still volunteers at the Muslim Free Hospital. She is always busy. People line up to meet with her. Every month, the Muslim Free Hospital helps dozens of women give birth. After every birth, Dr. Khin Win Kyu prays the baby will learn to love all people in this world."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1c9c6352-cdd1-494c-ad5d-4d18b5a376d4/913a150f6494601602ca6349d89830bcda013a03634528fdd343fde0a7280992.jpg",
+     "text": "Use these prompts to write your own story on a piece of paper. When are you happiest? What do you love doing? Life can be tough sometimes. Describe a tough moment in your life that you overcame. Tell a story of your future. What do you dream of doing?"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1c9c6352-cdd1-494c-ad5d-4d18b5a376d4/cf8d0c31765a529beeca3c3a75269e244b8b89b706009669e24560ca9d5bffe5.jpg",
+     "text": "Draw your portrait."
+    }
+   ]
+  },
+  {
+   "id": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 371,
+   "wc_stage": 3,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/bcbb0969928170cfebce5a49d6efce028d025d62e298ac6292e9f9951100d891.jpg",
+     "text": "Bo and Brownie the puppy were out for a walk. Teo and Tun waited at the playground."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/6af436c15f62a8bb06fb083dab80101ab9aef15a4dcd750e290c8423b4a6e25c.jpg",
+     "text": "Teo started to brag about his new toy boat. \" My dad bought it in the city. This is the best toy boat in the world!\" Bon agreed. \"Your boat sure is a treasure!\""
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/1edc80ce0577cd1683842ac41d7067b60a244083afddaf4cd8d7fc6710fbd39c.jpg",
+     "text": "Bo shook his head. \"I have so many better things! I have a whole loot of treasures!\" Teo and Tun weren't sure about that. \"Show us!\" they demanded."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/88e69b0ecaef6197a456d0b5e6fa6ff9acd8c5e47a901cde27bc0bf7d84bb16c.jpg",
+     "text": "Bo ran home and looked in his box of toys. Nothing special."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/287767bc1ae1a240e861f2d0b0efaedf87dead21dca82c9f03feab4fc7a277a1.jpg",
+     "text": "They were all boring. He would have to find treasures somewhere else."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/c61f984d2aeb5535b2a1b564836a21bb789e7085242ac573490854f49877e0cc.jpg",
+     "text": "Bo ran outside. He saw Grandpa's potted plant. \"Grandpa loves this a lot. Must be a treasure.\" Bo took the plant to his room."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/1468c33e9bdf9c8f59e338b564f3b12025e3981ce05dc6b36de08435da120cdf.jpg",
+     "text": "Bo ran into the kitchen. He rifled through Grandma's cupboard. \"Grandma loves these funny things. Must be treasures!\" Bo took them all to his room."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/b62280527d5609ca64b1d312f8fefe968308956471a8466c98fa803bf37bcee4.jpg",
+     "text": "Bo ran to the family room. \"Pa loves this game a lot. Must be a treasure.\" So Bo took the game to his room."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/6d67d4d6ef0aa99f2d2c1b9848e53878d984b904ce5bdc9853c59eb2796a5b2f.jpg",
+     "text": "Bo went to his sister's room. \"Na loves these books a lot. Must be treasures!\" Bo took all of them back to his room."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/823f4cc3bc86f2ff8f3cede6f6b4080ac4d9444d6000f4b00c2444b2c158008f.jpg",
+     "text": "He finally went into his mother's room. \"Ma adores all this make-up. Must be a treasure.\" Bo took the make-up purse to his room."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/f19991cb5e187408810b2e4a66e5b433d3a1057faf59bae93c41ae9e472f5882.jpg",
+     "text": "Bo called Tun and Teo to come and see his loot."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/48c8d6bbf86470a0e82b47c7a1c42c6569c0bab43dae118206c36e6a58466959.jpg",
+     "text": "Meanwhile, everyone in the house was angry. Where were their special things?"
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/71ebb8c41acfadeac2c6d30730925af0adcefc3c9b1ac68f5224634a63f10747.jpg",
+     "text": "Bo and his friends put everything back. But Ma still couldn't find her perfume!"
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/7e279f41c0b49cfb4e85889c61b1c8617a94a00a18f42be56517c393f58963c7.jpg",
+     "text": "Ma glared at the boys. If they didn't find the perfume, they would all be grounded!"
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/a0738b71d0dc5963d5a7f8bbd898398a1f5494a1cf3bd968d2a3583dfb5b2b36.jpg",
+     "text": "The boys started yelling at each other. \"You have it!\" \"No, you have it!\" \"No, you do!\" Finally, Bo took the blame. This was all his fault."
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/3a51444edc9f8455c4f93c018f0113b4a6ac88b83c2bf5d117225af041e37809.jpg",
+     "text": "The other two boys felt badly, too. They helped Bo look for the perfume. Suddenly, they all heard a bark."
+    },
+    {
+     "k": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/fd02c7ee61814bf207a202a43835988e729d7e7237ff6dcd1cc5f857c93fdfd3.jpg",
+     "text": "Brownie and his sharp nose found the perfume under the chair."
+    },
+    {
+     "k": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/30dd5f7210084cc81354becee60a2eecb4bd8c6775e040373d18b6d9448fb802.jpg",
+     "text": "Tun said, \"Thanks to your dog, we're not grounded.\" Teo agreed. \"Brownie sure is a treasure!\""
+    },
+    {
+     "k": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/b323080127166de781f6ecf41415113927bf39a02fdff254e89f2b18af1e88fc.jpg",
+     "text": "But Tun couldn't help himself. \"Brownie is cool, but my dog is cooler. He's like a WHOLE pile of treasures. Really!\""
+    },
+    {
+     "k": 20,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/d8769209-f2d9-4dd0-9749-1f0e790bb722/648a27d25017ff61ccd93b595e6806a5c2e7734d810db4ff0c904231e96fe942.jpg",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+   "title": "Dira and Chaku",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 373,
+   "wc_stage": 3,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/12d1981fc6cd99ae0eddd0fc75e13a9df09aba2415fb3fe5a7b0b38377f1a2e9.jpg",
+     "text": "Dira and his younger brother, Chaku, were fighting over a toy elephant. The elephant belonged to Dira. \"Give it back!\" Dira screamed. He pushed Chaku."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/4ef6be447cfa2129be7892a9b3b0c0d9dbede2de1f57f7e388755e9d66c009c4.jpg",
+     "text": "Their mother was angry. \"Dira, you must learn to share with your brother!\" Dira stomped back to his room, climbed onto the bed, and covered himself with sheets. He dozed off."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/25f6e3df30e34f6402f8b5cfed07677c1c0d8b9e40de1028c2a6bb1821be5487.jpg",
+     "text": "Dira woke up early in the morning to find no one at home. He called out for his mother and brother, but there was no answer."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/6a86b8366ccae5dbdb42087c1b4c5f2bf412c111999f7f3dd9710ee7459d11d1.jpg",
+     "text": "Dira went over to Chaku’s room. He noticed a huge collection of toys there, like balls and cars. He even had books! Chaku also had a new pair of shoes. Dira's shoes were old. If Chaku had so much great stuff, why should Dira have to share his elephant?"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/eb5a91d8d9bbdfb31e8a4405b16c03eb78caa909fe244f79965aa8f6cfdb6a89.jpg",
+     "text": "Dira decided to run away. Suddenly, a large herd of elephants appeared out of nowhere! Dira couldn't outrun them. Instead, he swung on the tusk of one elephant, up onto his back."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/d21109e01eb6e89b1e4df508cfa39fedd1d845b8275f68c0640bbc099525b7f8.jpg",
+     "text": "Dira played with the elephants. After some time, he found Chaku kneeling under a tree."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/a4e797b1be8505ea733f87a06eda5627bf2e1848148d4175bfe90d87f69a40fd.jpg",
+     "text": "All of a sudden, one of the elephants charged at his younger brother. Chaku jumped up. He started running, running, RUNNING!"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/3c36419f55c52482cb32077c7ce250d91559ff71bdd9c19d13d93190a5d03131.jpg",
+     "text": "\"Chaku! Chaku!\" Dira shouted. \"Climb a tree!\" T he elephants kept charging. Chaku scrambled up the nearest tree. He was breathing heavily. \"Dira!\" Chaku screamed. \"Brother! Please help me!\""
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/db8018558bcd8a5c5a89018aaa1a805ba2b1e06b98f87f522d7815c273cfd4a6.jpg",
+     "text": "\"Tell your friend not to hurt my little brother,\" Dira pleaded with his elephant. But the other elephant just snarled."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/254c43d7165abb518cef8d7268b105d95b91ac081e0b34ed515f7b45c697cac6.jpg",
+     "text": "The angry elephant pulled at tree leaves. It yanked on branches, trying to toss Chaku out of the tree. Would Dira reach his brother in time?"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/82273c7db711a0681c22dc5569400d969bce0ec74ab935620c62b618ebd4493a.jpg",
+     "text": "Dira leapt from the back of his elephant into the tree. He climbed to Chaku's branch. \"Take my hand!\" Dira instructed."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/10554cfef14002d4a7b937dde60b36a90512f14917ad145e112ff1730947bae6.jpg",
+     "text": "But just as Chaku grasped Dira'shand, an elephant plucked Dira right off the branch. The elephant threw Dira to the ground!"
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/f193d17dd246fe5fa6662792aa4e317c7830ed5e7619cbe5e3d5ea046e89eb5f.jpg",
+     "text": "\"Mother! Help us!\" the boys screamed."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/29b227e2-4b81-4f78-941f-e1bb216a6a40/e4233e2cd490c1f252e85e04fed31cf6830a7f32a968c92e96f6df14a5afc5ee.jpg",
+     "text": "Dira heard his mother's voice. \"Don’t be afraid,\" she said. She gave him a hug. \"You just had a bad dream.\" Chaku had heard the screams and run to Dira's room. \"Do you want to play tomorrow morning?\" Chaku asked. \"Okay,\" Dira smiled. \"We can both play with my toy elephant.\""
+    }
+   ]
+  },
+  {
+   "id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+   "title": "The Day the Vegetables Came to School",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 458,
+   "wc_stage": 3,
+   "judge_agree": null,
+   "judge_verdicts": [
+    "hold",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/e96be02db7ada6e528874a8a346dd8b9cc3baf636b0c9364abf8f04aa6eac2ba.jpg",
+     "text": "One morning not so long ago, Raju was on his way to school as usual. He loved school and was walking along happily, looking forward to the day. That was when he saw something very strange: ahead of him were some unusual shapes, heading towards school themselves, schoolbags slung over their shoulders."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/adb1c873f4362252941743869d5131b2b0e0578c672c6ad55dc4cac9b8919af8.jpg",
+     "text": "As he came closer to the shapes, Raju wondered if they were vegetables, the kind he had seen so often in the market. He rubbed his eyes in disbelief."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/aa61c72c2ba915e8db3a0f151d51cf9ee9db24fa2c0ecd9d262af11d4c312f0e.jpg",
+     "text": "The vegetables looked fresh and healthy. They were marching towards school like little soldiers, one behind the other."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/a3142eeff5689c496a3d3c629fe5aad1c9aff79b945a2e34d6f3d2bfce22d3f2.jpg",
+     "text": "Raju walked faster and faster. He was full of curiosity about his new schoolmates, and wanted a closer look at them."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/496ff1c51c415758d818a6246a8c62c54a7f3d5f0451e250ae4208b4cc178844.jpg",
+     "text": "At long last, Raju caught up with the shapes marching ahead of him. He stared at their faces, mouth open in surprise."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/44b0f366da08780e339daa6cb583a106bd0ac8c342a3cb184b7bd1152d347e68.jpg",
+     "text": "Just as he had guessed, the shapes were really vegetables: potatoes, sweet potatoes, yams, and all the other root vegetables he had seen in the market."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/5cd3b508bc411d28ca91a1a6a91208505aa0ddd12485c1d5fd003a9a2fc4a574.jpg",
+     "text": "\"What? Is it really you?\" The question popped out of his mouth before he realized it. The vegetables did not reply. They just looked at each other and smiled, amused at his amazement."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/e97311808b550ffe45cc8f36d60e0fa8f34dbea034cfa9bd9c088507726f8a85.jpg",
+     "text": "\"Where are you going?\" asked Raju in wonder. \"Where else?\" replied the vegetables, speaking together as one. \"We’re on our way to your school!\" Raju nodded. He didn’t know what to say. He continued on his way to school."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/b8c2b7fcd864b39f10e7d819df604a90eb873e45b9f3d99d5260bea59279d538.jpg",
+     "text": "A little while later, Raju looked back to see if the vegetables were still around. That was when he had his second surprise of the morning. A parade of green leafy vegetables had now joined the root vegetables. They were also marching towards his school, their schoolbags over their shoulders."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/d40cdf310bcec05871efbd425df00367878835b8bd32ee6c251aad742fb4ccff.jpg",
+     "text": "Now that he was part of the parade himself, Raju's joy knew no bounds. No one he knew had ever gone to school as part of a vegetable parade before!"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/480024a10106043c84cdafb11dd96630911e324dce97f18bd7af2b3819c1e03e.jpg",
+     "text": "By and by, the parade reached the school. All the children came to the door to watch the strange procession. Their mouths fell open at the sight. Their eyes were round with astonishment."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/ae13506a3bc254392a21333f0b87b4e1d0122bc61f695d684b293836a37daffe.jpg",
+     "text": "Raju’s teacher came forward to welcome them. \"Good boy!\" she said, patting Raju on the back. Raju was delighted. \"Thank you, teacher,\" he said happily. The other children clapped and cheered. The teacher left but someone continued to pat him, and quite hard too."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/cf552701-55ef-49b7-a9ca-dddc7bf1a9ef/177d956e71a57235348831709ad6ec0df9df642b07fff42d383644b7ff4898c9.jpg",
+     "text": "Raju opened his eyes. His mother was shaking him awake, saying, \"Wake up, Raju! You’re going to be late for school.\" Raju was fully awake now. \"I’ve been dreaming,\" he said to himself. \"What a strange dream I’ve had!\" Raju got out of bed, smiling to himself. He would have to hurry if he wanted to get to school on time."
+    }
+   ]
+  },
+  {
+   "id": "9345746f-d83d-4463-93f5-b1de1c5b8e60",
+   "title": "Drones in our Modern World",
+   "source": "african_storybook",
+   "status": "ready",
+   "age_band": null,
+   "license": "CC BY 4.0",
+   "word_count": 638,
+   "wc_stage": 3,
+   "judge_agree": null,
+   "judge_verdicts": [
+    "kids",
+    "all"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/010a747d1cabb8cdf21a4320c0d04500732e8af2b6098e403d981e99e2554235.png",
+     "text": "Drones are marvels of technology that come in all shapes and sizes. Some are small enough to fit on your palm. Others will dwarf you in size and are powerful enough to carry you high up into the air. We are familiar with drones as used in photography and videography, but they have many more uses than that."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/4c8cef5ad80ec94287a54a6481d51113d3a58b6b4922929328c96489d6df9337.png",
+     "text": "Most drones consist of a number of helicopter-like propellers that spin using an electric motor. They have rechargeable batteries onboard that power all the controls and propulsion. The person who flies a drone is called a pilot. He must have a license to operate the drone. A pilot flies the drone using a remote control."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/718590c94e57c33377041e360d8cda7a8194545a6730e3461751c23bfc44fb15.png",
+     "text": "Drones can be designed to perform different functions on a farm. They can be fitted with cameras that use AI to identify sick plants or weeds. The farmers can then go directly to the affected sections. They can have tanks and sprayers to spray pesticides and avoid exposing people to harmful chemicals."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/cb242e7603799ef0f793a05b06f3989281aa0751f15842d5c230d95fb667c845.png",
+     "text": "Farmers with big ranches can use drones to track their animals. With the help of machine vision built in, they can count the animals. They can also differentiate between sick and healthy animals as well as the state of the pastures. This saves the farmer time to go out physically in cars or horses which is time-consuming and costly."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/27ee778e2bc7d22a82cf1b4ff23ee69984ec1cf78bf924b270d4f6f913e0b085.png",
+     "text": "In Kenya, the government uses drones to monitor the animals in our national parks. This ensures that they are safe from poachers. They can identify and track the location of unauthorized individuals. They can also be used to determine which animals are sick or lacking food during droughts. The park officials can cater for them by bringing food and water."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/ebe4118552900e1dea968f730cd8e19183f716696298df944266b9ce5c324439.png",
+     "text": "A drone can be retrofitted to have a payload of a standard package. This can be used for package delivery over short distances. A shopkeeper may deliver items to a customer's house. A farmer may deliver his produce to the market without leaving his farm. This saves them time and money as drones are inexpensive to run."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/00a90fdc40b51fe0cc8db4477e94b185465df3ae22e6fa52bf3ebb3195959f54.png",
+     "text": "A medical drone has the same function as a delivery drone. It can deliver equipment and medicine to hard-to-reach areas. It can be used during disasters where infrastructure may be non-existent. For example, when roads and bridges have been swept away by floods. The drone will quickly reach the affected areas."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/c157bf3bce9609f53531ad499d2233d7e610704cc1c194924054529e7bd346ad.png",
+     "text": "Another form of specialized drone is used for weather monitoring. This drone is fitted with special instruments and sensors. They detect temperature, cloud cover, wind speed, pressure and other aspects. This drone can be used to move to a specific area without a weather station. It can collect data on the current weather or measure pollution."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/5b5fa377b6f28c03e8cf7a01e03eea48ab84adb0f1d7e8cca1c7bddfdb2cfa69.png",
+     "text": "Racing drones are small, lightweight and powerful. They are fast and agile. They can travel at speeds over 200km/h and can change direction rapidly. People use them for sporting competitions with teams supporting their drones and pushing innovation. The fastest civilian drone in the world reaches an astonishing 480km/h."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/97ef95bc602a4fcd90b3d025e99495c49aaf08dcdee5a60d81f001564145b02c.png",
+     "text": "Unmanned vehicles are not only found in the air. They are also underwater where they explore the depths of water bodies. Scientists use them to discover new species of plants and animals in the Ocean Ecosystem. The drones can get to hard-to-reach places where human beings are unable to access. These drones are operated from ships."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/45a88bfd25c9e2e2a98c0ef77b62b0f145ab9cb7802cd2a653e3cec5385023f7.png",
+     "text": "The final drone on this list is the military drone. These are more advanced and are very expensive and powerful. They can be controlled from hundreds of kilometers away and can travel equally far. They carry weapons and specialized spying equipment. These are used for performing attacks and reconnaissance. Some are powered by fuel as well."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/49411/12eb43f50ce92683504d859f93f88d8c3998e4d7e363f181ef73cb3e3161f162.png",
+     "text": "1. What is a UAV? 2. Who flies a drone? 3. What is the current highest speed of a drone? 4. Which drone is controlled from ships? 5. How small is the smallest drone?"
+    }
+   ]
+  },
+  {
+   "id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+   "title": "A Friend for Little Goat",
+   "source": "gdl",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC-BY-4.0",
+   "word_count": 639,
+   "wc_stage": 3,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/7775ddd523438ddbddc5faa69b60519b690910a72d581407ab2f995bb78780d1.jpg",
+     "text": "Little Goat is ready for school. His coat is nice and shiny. His hair is neatly oiled and combed."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/c143dc0c3c2f6a5c805a6c93cf48962a4932f8e3d9e6d73d5f15f9b4e1d00590.jpg",
+     "text": "When he reaches school, he holds Baba Goat’s hand tightly. \"The school is so big! I keep getting lost,\" he whispers to Baba Goat. \"Don’t worry,\" says Baba Goat. \"There are so many goats like you here. You will have fun.\" But Little Goat is worried about the big goats with their curly horns."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/cded19bf1a8ebbfda7d0af0d6cf44e81352cab7fcd48a0f3e7664be18b7aa4eb.jpg",
+     "text": "Timidly, he walks to his class. Billu Ma’am tells them to stand in a line and sing the Goat Song. \"Maa Maa Maango Baa Baa Baambooo Paa Paa Paapaayaa Nee Nee Neeemboo\""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/33c88d48af8ecb1025378470ee51e938b72a1aa44218e25ccaa716ae37ac0fc5.jpg",
+     "text": "Little Goat really likes the song. But he can’t remember all the words, so he makes up his own. \"Maa Maa Mammaaa Baa Baa Babbaa Paa Paa Pappaaa Nee Nee Neat and Cleeeen\""
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/44cea6e2fc9c7feb235d8c17730a3038c0d57ec8b2e48ffae61a4d2d0da43848.jpg",
+     "text": "Little Goat sings loudly and clearly. He keeps singing even when the others have stopped. \"No no! You must not make your own words! Stop singing!\" Billu Ma’am scolds Little Goat. She sends him to the corner. \"Ha! Ha!\" The other goats laugh at him."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/bcc297cd7620c3f03c180cdbd82966b7d6043a539e5e4c911641fccff97188c4.jpg",
+     "text": "After some time, it’s Games period. \"Jump!\" Hoppy Ma’am, the P.T. teacher, tells them. Little Goat sees a line of ants. Where could they be going? He starts crawling behind the ants. \"No crawling!\" Hoppy Ma’am scolds. \"Ha! Ha!\" The other goats laugh at him."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/f8b6cf9d2cb3f0de8f24a64162155f89f1c027183539656ca4f7a4a67e275379.jpg",
+     "text": "Little Goat is sad. At lunch time, no one sits with him or talks to him. Plop plop! Tears fall into his lunch of freshly cut green grass, making it salty."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/a5dee733e57bb3069e8bc9ca983664b00d5502c30c3d15a23979a565046a8fd6.jpg",
+     "text": "That evening, Little Goat tells Ma all about singing the Goat Song and Games period. Ma comforts Little Goat. \"You made up a lovely song! You crawled so quietly!\" She hugs him and gives him an extra kiss before he sleeps."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/f4d27e755a8e1c6405abc16891c088edadab8bcd2a8e5f5f157beb67fc63d7d5.jpg",
+     "text": "Next day, Little Goat is careful to sing the song correctly. During the Games period, he remembers to jump and does not crawl."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/3a5dba92254dbc0e4982cde1ea5c34fb9d9c70cf915dd6256026861fb0819d07.jpg",
+     "text": "Then, it is Art period. \"Draw straight lines and wavy lines!\" Dotty Ma’am tells the class. Little Goat spots a colourful butterfly with black and red lines and dots on its wings. Little Goat draws the butterfly instead. Dotty Ma’am is not happy. \"Little Goat, I told you to draw only straight and wavy lines! Why did you draw a butterfly?\" she scolds. \"Ha! Ha!\" The other goats laugh at him."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/4726e1ec983ed032fe40c95f3e9f42e712326e2dc21a76df6af3b113c8d65355.jpg",
+     "text": "That day at lunch time, Little Goat sits alone again and eats his cucumbers. Suddenly, a small voice speaks near him. \"Will you teach me how to draw a boat?\" It’s Piggy Piglet from the pig class. She’s littler than Little Goat."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/30210efb2de82d7315a957ae36cde513b6110771a17b4cf67d15c59b43a90cb6.jpg",
+     "text": "\"I don’t know how to draw a boat,\" says Little Goat. \"Oh, but everyone says you drew a boat in class today,\" snuffles Piggy. \"It was a butterfly,\" Little Goat tells her. Piggy looks at him with such big eyes that Little Goat starts to draw in the dust."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/e213700e6a333accfe85f0dd542c605dd2a323fafc565c7c1305dac9a7ed75f6.jpg",
+     "text": "Soon Little Goat has drawn a butterfly, a boat and a tree. Piggy gathers some fallen leaves and flowers and adds them to the picture. \"Let us pretend we are in a garden!\" Piggy suggests. \"I know a new song!\" Little Goat bursts out. They jump around and sing a Goat and Pig Song."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/8f7921c2af3a13fecad6340f058da82ab633e86658d1fd2c02ff3d0e17ed1d1c.jpg",
+     "text": "After school, Little Goat tells Ma all about his new friend. \"Will you give me some extra crunchy apple peels to take for Piggy tomorrow?\" Little Goat pleads. \"Of course!\" Ma promises."
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/a-friend-for-little-goat/d55894fa72a0ccd736bdbe4f626643c08c1f84e96e4267c363e078c3bcf9156b.jpg",
+     "text": "That night, Little Goat falls asleep quickly. In his dream, he sees Piggy and all the big goats with curly horns dancing in a garden. \"Jump, hop, skip, KICK! Let’s all say a loud ‘Maaaa!’ Jump, hop, skip, KICK! Let’s all say a soft ‘Baaa!’ Jump hop skip. . .\" Right up front Little Goat is the leader of this new dance. He sighs and happily dreams some more."
+    }
+   ]
+  },
+  {
+   "id": "3ceacdef-a465-4cff-9ad7-7fc1204320ad",
+   "title": "Brushing Is No Fun!",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": "kids",
+   "license": "CC BY 4.0",
+   "word_count": 649,
+   "wc_stage": 3,
+   "judge_agree": "kids",
+   "judge_verdicts": [
+    "kids",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/484d2a9156a175e9229733de9e23be42ccfa99085e230521bc6054b2e2e8abe3.jpg",
+     "text": "When Rohan woke up, he began to play with Jimmy, his dog. \"There's something you should do first!\" said Riya, his big sister. \"BRUSH YOUR TEETH!\" WOOF!"
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/5c0d4afdbc6b4e2bbf424e6b54ce8811d7ff556a4e34c1e4708caf1afb75486c.jpg",
+     "text": "\"I don't want to brush my teeth! Jimmy doesn't brush his teeth!\" \"Animals take care of their teeth too, but in other ways! We must brush our teeth to keep germs away!\" \"Germs?\" \"Germs are very tiny creatures that you cannot see. If you don't brush properly, they stay in your mouth and hurt you!\" \"Ouch!\" \"YES! That's why we must take good care of our teeth by brushing twice a day - morning and night!\" \"But brushing is no fun!\" \"I'll tell you a secret, Rohan! Psst...\" Rohan smiled."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/115b57ab7c5c0866f251269a0a4c99ce92879e1f757051901fe8caef5115cb5e.jpg",
+     "text": "Mummy called out, \"It's breakfast time!\" \"There's something we should do first!\" said Riya. \"WASH OUR HANDS!\" WOOF!"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/42ee27e82fc8a9b198dae2c7c4dee1075c8f6db48dd6d8e14a1c66170d08813f.jpg",
+     "text": "\"Here comes Germy!\" Riya shouted, chasing Rohan and waving her dirty hands. \"EEEEEEEK!\" WOOF!"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/c89ea275fcf908fd8b8150963c667baf2b8d7f8fa4e78ff50253f1b6a34a22c7.jpg",
+     "text": "Later Riya showed Rohan the proper way to wash hands. \"Wet your hands and turn off the tap. Then rub in some soap on the palms, the back of the hands and between the fingers. Scrub hands for twenty seconds! Now, it's time to rinse off and dry!\" \"But that's a long time!\" \"Remember my secret?\" Rohan smiled."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/a3cb9727ad0aa901b1589157d8165c8c55a904145e0fb36bc0179f9028f6f82e.jpg",
+     "text": "When they came back home after playing, Riya nudged Rohan, \"There's something we should do first!\" Mummy teased, \"Play some more?\" \"TAKE A BATH!\" \"Mummy, don't you know that germs are everywhere? We can't see them, but they stick to our skin and clothes!\" \"That's why we must bathe every day...\" \"...to get rid of them!\""
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/ccaf5a04753937481c81bba27ec5e4679a8aa2e0c3d969629400d9b795634884.jpg",
+     "text": "\"Start by getting yourself wet,\" said Mummy. \"Then apply soap all over!\" Riya and Rohan giggled as Mummy's ticklish fingers soaped them up. \"Then it's time to rinse off!\" \"And dry with a clean towel!\" \"SUPERCLEAN!\" WOOF! \"It's Jimmy's turn next!\""
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/ffed8cf11b621a37cb95a05d7af208f8cd0ec3ca7385ee442cf32e75a96b3909.jpg",
+     "text": "\"Do you want to listen to a story?\" asked Papa."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/d465a5c4905bda7e3466a5ab261549c687478084046f63e2fc1d292b3ad5f276.jpg",
+     "text": "\"There's something we should do first!\" reminded Riya. \"Tidy UP!\" Rohan yawned. \"Do we have to?\" \"Remember you couldn't find your ball the other day? Putting things away in the proper place makes it easy to find them later!\" \"And keeps our house neat!\" \"You both are so smart!\" said Papa proudly. \"Bedtime!\" \"Papa! There's something we should do first!\" said Riya, pulling Rohan along. Make the germs disappear with our magic secret!\" Rohan nodded."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/2758e7e3acd6b51d0210f939cee600f2f90c8f2cc78cf368dd18e416699d19d5.jpg",
+     "text": ""
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/a594c992eaeb21d208f4f9183de6846045c2d26e2aaf50d05048e6dcbde13a0d.jpg",
+     "text": "A few minutes later, Mummy and Papa heard a familiar tune. \"So that's your secret!\" said Papa. \"Humming a song to make brushing fun!\" \"And while washing our hands too!\" \"That's a great idea!\" said Mummy. WOOF! Rohan and Riya enjoy taking care of themselves. Do you? They make up a game with the germs and guess who wins?"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9fef53e9-b5db-4dd8-a8b6-ae6c064edc3a/cd84315b3139ee0709a2b076c9c0e6e082f66b95cafdd2819eb42719d7aee78a.jpg",
+     "text": "Germs say, yucky, mucky and dirty is FUN! I say, I brush and wash and I know I have won! Germs say, never bathe, it's a waste of time! I say, smelling nice with soap is so fine. Naughty germ says don't pick up your things, The house looks better that way. I say, I tidy up because I like my things That is a good way to end my day! And I feel better in every way I feel better in every way! I FEEL BETTER IN EVERY WAY!!!!! Now make up your secret song and hum it when you have to do boring things!"
+    }
+   ]
+  },
+  {
+   "id": "530d524a-f26b-4a7f-b87d-4013b18a2d0c",
+   "title": "The Time-Travelling River",
+   "source": "storyweaver",
+   "status": "ready",
+   "age_band": "all",
+   "license": "CC BY 4.0",
+   "word_count": 824,
+   "wc_stage": 4,
+   "judge_agree": "all",
+   "judge_verdicts": [
+    "all",
+    "all"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/ae0bec271bc195a8729eb9213440262e3e48aed8d3b3af374fe6ea69006ba60c.png",
+     "text": "Rivers are like time machines. If people jump into one and travel back far enough, they will be able to witness history come alive."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/904a8b13776faa16b307b822ecf11b079ef8b921b17a577ee43533faad49a347.png",
+     "text": "No two rivers are alike. Their moods change depending on what time of year it is and which part of the country they’re travelling through. Some rivers are peaceful in the winter. Some rivers are small and shy in the summer. Some rivers roar angrily in the monsoons."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/4becb771d3ba0fadb0c6b20088fb394203a326af9af005518f1d7d47400cef39.png",
+     "text": "A river may be brown, grey, black, blue, green or several other shades. They change their colour based on what’s inside them or what’s around them."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/580828ad01132233d7e701e00e779612201f99e3b521e2a2b0c1c697e2c8db56.png",
+     "text": "Sometimes they are the colour of the rocks at the bottom of the river. Sometimes they match the colour of the sky. Rivers also change their course. If a river is in one spot in the past, it may be somewhere else in the future."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/53eac5ebd51900100d31fd8c8ae960acb7f41b3e76bbe377df92dccad0361c63.png",
+     "text": "Many rivers like the Ganga are thousands of years old. They have seen humankind grow up. People have always loved living and working near rivers. Rivers know how to take care of people."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/70e625c471510b7e021f7fffa018f6e91fb03bb0b2cc1830b7b742116eb4ea21.png",
+     "text": "Some of our food comes from rivers and river water is used to grow most food. When the food has made its way through the body, rivers to the rescue again! If rivers could speak, they might demand people dump their poop somewhere else."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/ba8b00b2ee7784e8c47b4ea966092b732baf281c56a257ba465ea4cc93de6872.png",
+     "text": "Humans aren’t the only creatures rivers look after. Many birds and plants, animals and fishes, insects and flowers rely on rivers."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/cf95549c93dff607daeebf331bc9bdddfd8b6c2511ec666f0432f83f070bc701.png",
+     "text": "Rivers even support musical talent. Insects sing strange and wonderful songs underwater which sound like they’re from another world."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/745e590d4c3296d92b2ff04c8d741c3424fabd2ee03d7c1e2704877309b56d33.png",
+     "text": "India gets its name from a river. Apart from naming the country, the Indus was home to one of the oldest civilisations in the world. The river helped the ancient people build cities."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/8e5a2ff5210308b57450a25c97a1054dc82d49b5a64f8c33fb836f0a985b1a39.png",
+     "text": "They used the river to travel to lands both near and far, carrying everything they wanted to buy and sell."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/2cddadf1a2da4805297b096fd084f48396737fdce4d1799035613b518112828d.png",
+     "text": "The Indus Valley citizens lived beside the river quite happily. Until suddenly they didn’t. More than 3,000 years ago, the civilisation vanished. Some people think they got a bit too greedy. That by overusing the forest and water, they made the river flood. Floods are scary but sometimes they are useful. When floodwaters return to the river, they leave behind rich soil on the banks—perfect for growing crops!"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/38da736e65c4fc53e5472e720fd356a009e176341b338d54416bf7b5a7ed6dc5.png",
+     "text": "But floods can also destroy lives and buildings. Furious rivers frighten people. Ancient humans thought songs, prayers and gifts could calm the river down. It wasn’t usually the best plan."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/2dc82e09d72f5f17ab0d68fd058726df297a51cb59e697c9ba676633e2535221.png",
+     "text": "Travel on the river time machine back to the present. Some things from the past will seem familiar. Rivers continue to be used for food and transport. People have also built canals to connect rivers, carry water to those who don’t live near rivers, and to make it easy to travel on them."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/a6a74486e7a99c438b2a928667282a7c5b0c1241f8fa4b072e095a34fc8f25f5.png",
+     "text": "People construct dams to control the flow of rivers, store water, and create electricity from the river’s energy. But all this human meddling is messing up the rivers. Dams and canals make it harder for rivers to take care of all their creatures."
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/ce3ba00dd24907a89b589033e17f0399e302a5f71a81966a215851d2d756007e.png",
+     "text": "Many people don’t understand how rivers work, how rivers live and how rivers die. In some areas, rivers have become as dry as deserts. In others, rivers are treated like rubbish bins, sewage pipes, and plastic dumps. If the river time machine takes people on a trip into the future, what will they see?"
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/4384ce96e86a3d2064e160dd4909038e1022afa31ef905f95f7761b525461e3e.png",
+     "text": "A scene of empty rivers which live only in old stories. They will find states and countries at war over the few rivers which do exist. They will wander into a barren wasteland."
+    },
+    {
+     "k": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/a4ee83209d5f0cf066f68eae5ee4aa98f4ce706beff19c1bae16f2d6ea699852.png",
+     "text": "Or they will see a world in which humans have learned to live with nature and with each other. A world where fresh water is stored, waste water is recycled, and both are used responsibly. They will find clean rivers and people who protect them."
+    },
+    {
+     "k": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/402f5da0a149d24eb0135d63bed56c485e4226117f5b9cd971ff5da1147ecd08.png",
+     "text": "The second future isn’t impossible. Our skills and technology have brought dead rivers back to life before. Rivers have taken care of us for thousands of years. Now some humans are trying to take care of our rivers."
+    },
+    {
+     "k": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/0cc2454420bbe92856406a271957f581036ca93d0c7bb35e7d0eacb01320f612.png",
+     "text": "Some courts have decided that rivers have the same legal rights humans do. If someone damages a river, it’ll be like harming another person. Imagine the long list of complaints a river will have against people! GUILTY!"
+    },
+    {
+     "k": 20,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/f633a634d6ce54dd1a36824ae24fac59ae782a122bb44099a1cf1183d92c45c5.png",
+     "text": "Children are taking to the streets to demand a better future. In 2015, 11-year-old Stella Bowles campaigned her local government to fix the polluted river— and they did! Adults are beginning to listen. This river is contaminated with fecal bacteria!"
+    },
+    {
+     "k": 21,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/4c24ee2dc3e8bc5b72c4ee61b2c36f52bfd28da537d8480d64c4b219cf511df8.png",
+     "text": "All across the globe, children are telling adults that they need to do a better job of looking after the world they’re leaving behind. It’s the only one we have, after all. AMAZON sea levels rising! Climate Strike"
+    },
+    {
+     "k": 22,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/119223-the-time-travelling-river/9d0be6635f57104c7cca4d3c8df1b4cdde64a8f350437eaa669ef0934a0d0478.png",
+     "text": "The work of cleaning rivers never ends. There will be more humans, more farms, more factories. Luckily, there is enough water for everyone. We just need to look after it and after each other."
+    }
+   ]
+  },
+  {
+   "id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+   "title": "Devi and Bonda",
+   "source": "lets_read",
+   "status": "ready",
+   "age_band": null,
+   "license": "CC BY 4.0",
+   "word_count": 1790,
+   "wc_stage": 4,
+   "judge_agree": null,
+   "judge_verdicts": [
+    "hold",
+    "kids"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/6732259f84877e51bcd8c97a1021ac24f0a34a8d401d36e8123caa6cbe328efc.jpg",
+     "text": "\"Again! Stack them up again, Bonda! I want to try knocking them down from a different angle!\" Without hesitating for a moment, without even frowning, Bonda puts one battered box on top of the other for the fiftieth time. The high, shaky, cardboard tower is perfectly balanced, the way only Bonda knows how to build it."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/9b76c12d3d6017276f44e3c0a2f298dccb3de598fd086dc7a2584b775295ffc5.jpg",
+     "text": "I rev up my super-speedy turbo engine – vrooom, VROOM – and gun for it, coming in from the right this time. BAM! I crash through, shrieking with delight, as the tower explodes around me. Bonda laughs, clapping as loudly as he did the first time I did this. Dear Bonda. The best, most loyal friend anyone could have. Especially a 10 -year-old in a wheelchair."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/f0336faaa7c798348533c29d82710de80d34271d42eb79dbf41614f894238b48.jpg",
+     "text": "Hi. I'm Devi, and I'm from the year 2085 AD. My grandfather is always going on about how much the world has changed since he was my age, back in 2016 .It's more crowded now, but the air, thankfully, is less polluted, because a great many vehicles now run on electricity or solar power. There are fewer accidents too, because vehicles drive themselves, and they are very careful. There are fewer trees and forests than there used to be, but more are being planted all the time, which is good. But what has REALLY changed, says my grandfather, is technology. There was technology way back in 2016 too, but nothing like what we have now. it has truly made life wonderful. Well, MY life, anyway. It was technology that gave me my best friend."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/6c757c6e3136715bd90744746fa7f53ca6011c998cccc46ec5e0eb31b35f3573.jpg",
+     "text": ""
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/dcf2a41532887af3d535fc8f4ab7dd0a226860d1b569f3d38544a8167efa7884.jpg",
+     "text": "Meet Bonda. Best friend forever, cardboard-tower builder, and ROBOT. I see your eyes pop. Ha! You hadn't guessed that, had you? But think about it. Which other friend would cheerfully build you a tower 50 times over without complaining? And which other friend would build it so perfectly every single time? Bonda: I agree! Humans are simply not as accurate or as consistent as we are. And they complain that doing the same thing over and over is \"boring\" (I've no idea what that word means, so don't ask me!). And they fall ill, and need to go to the toilet a lot. I wonder how they got anything done before we arrived!"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/023f41346b6d28e1eb2a7bca127e2fcfa39417c314f20d7875eaaa1a7c243532.jpg",
+     "text": "Building towers is not all Bonda can do, though. I can train him to do many other things – bowl me two dozen fast balls in ten minutes so that I can practise my batting, bring down my secret treasure box from the topmost shelf (which is so high that no one else can reach it without a ladder), lift Baba's heavy desk so I can see where my tiny gold earring has rolled off to (Ma would yell at me for hours if I lost it)... Things like that."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/a33b5d05280db51f4c5bed3756697d166cc850d3f12b35f505838b2f4963d28a.jpg",
+     "text": "Bonda: Like I said, humans are quite useless compared to us robots. The poor things are stuck at their sad little heights, while we can grow taller and shorter at will, by extending or collapsing our arms and legs. Our eyes can be cameras, telescopes, microscopes, or all three rolled into one!"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/3e37d78052cf07a6cd6e84c1d2ab623eb6a852bc72ad3726d05ae6a1482d6358.jpg",
+     "text": "How do I train Bonda? By \"programming\" him. Programming means showing him, just once, how something's done. For instance, the other day, I wanted him to bring me my secret treasure box, the one I talked about earlier. Here's how I did it. First, I directed Bonda to the shelf it was sitting on, drawing the route on the plan of my house he displays on his touchscreen. \"Can you reach up and scan the top shelf now, B?\" I said when he got there. His arm shot out and up. As he ran his hand along the length of the shelf, the tiny camera inside his finger clicked away, taking pictures of everything there."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/e6ce41c9a9614d003dabc8166bf8af63ed5b2bdc8927de8a38605149b578ad9c.jpg",
+     "text": "When he showed me those pictures, I simply touched the picture of the box I wanted. \"That's my secret treasure box, Bonda,\" I said. \"Can you bring it down for me?\" Now, whenever I need the box, I only have to say, \"Secret treasure box!\" and off he goes, straight to the shelf. Once he has \"learnt\" something, Bonda never forgets. His memory is fantastic! Bonda: Fantastic? Only to incompetent humans, who can never remember where they left their keys, their glasses, their phones..."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/d7b6c7e3209a7fc76a348098a45998ad9cda6b02f7e6c1997698ecf00d2fe874.jpg",
+     "text": "Yeah, that's what my best friend's like. And yeah, I am a very lucky girl indeed. Oh, don't get me wrong – I'm not weird. I do have human friends who I play with and fight with and go to school with. But I love Bonda more than all of them, because he doesn't sulk when I have fun with someone else, or get jealous when I beat him at maths, or mad when I forget to wish him on his birthday... Psst! And this is because... Bonda has no feelings! But don't say that out loud – it might make him feel bad."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/28bc9bd54c57702d8ed1f7dce8f99c44e5a1bd4565d7782a4b5dd8508e74f36d.jpg",
+     "text": "Bonda: Tsk, tsk, Devi, where's your logical thinking, girl? You say I don't have feelings, and then you worry that I will \"feel bad\". Humans can be logical, but when they \"feel\" sad, or mad, or scared, logic disappears! Pah! Who needs feelings? Wait! Was that a \"feeling\" I felt just now? My processor tells me it was. It tells me I am feeling something called \"disgust\"... Hmm... I don't know how to \"feel\" about that."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/e961e64b97c9962e87eba0fa7435be0e68425f0c5cb6ec9a39273022d96af514.jpg",
+     "text": "Oh, and here's the best part – I never have to feel bad that he's having fun with another friend instead of me, because... he doesn't have any! Bonda: Hey, hey, that's not true – I do have other friends! The robot waitress at the cafe always says \"Hello\" nicely, and so does the robot checkout boy at the grocery store... Wait a minute... I've just processed what Devi has been saying... she only likes me BECAUSE I have no other friends – AND no feelings! Not because of who I am! Oh no! I feel a rush of feels – I'm feeling mad, and sad, and..."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/c7bdead9fe3cb1f6e148a63405f367a2edbf3137d00e5eefaf2f3e49168343ac.jpg",
+     "text": "\"Bonda! Are you okay? You're overheating, Bonda – you have a fever! And your auto shut-down is not working! \"But don't worry, my friend, I will take care of you like you have always taken care of me. Listen carefully now, Bonda – I'm going to shut you down now so that your system can recover, ok? Don't be scared – it will be like going to sleep, that's all. And when I start you up again, you'll be back, good as new, and we will be best friends again. Do you hear me?\" Bonda: Devi's eyes are all wet, like they are when she is sad, or scared. That makes me feel a sad feel. But my processor tells me that her wet eyes mean that she really cares about me. Now I feel a happy feel... So confused... sad-and-happy... happy-and-sad... And shutting dowww..."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/117c6ba96c565499483b7a938ddf442702ebc3ae3f24b69e2a4a7442aad437ce.jpg",
+     "text": "There is a whirr and a hum as Bonda reboots. I fight back my tears. \"Bonda?\" I say. \"Bonda, can you hear me? Do you know who I am? Please tell me your memory isn't wiped out! I want you to remember all the fun we've had this past year, all the love...\""
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/8ca897c2f577c324ac9ca195872098fd69df9aaa6ca21503470a6fb84c26322c.jpg",
+     "text": "Bonda: A-ha! Love. Was that the feel I was feeling, that happy-and-sad feel?"
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/5781a27a37ec1683d527f2080b2ff6a80e41137e67e4f07ab6e629be1955716d.jpg",
+     "text": "Bonda looks at me. \"Hi Devi! What would you like me to do for you today? Shall we play Stack-the-Boxes? Shall I bring you your secret treasure box? Do you want to...\" \"Bonda! You're all right! Oh, I'm glad, glad, GLAD!\" I throw my arms around Bonda and hug him tight."
+    },
+    {
+     "k": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/93e7978d2273fe279eb05b3c54d485d04f38531a8224f7f34f32b70961c8c894.jpg",
+     "text": "Bonda: And then I do something really odd, something no one has ever programmed me to do. I wrap my arms around my friend Devi, for no logical reason at all."
+    },
+    {
+     "k": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b75daa98-657d-4167-925b-407abd8f88c9/9a94317e89017c3cc1481c3640f72591b09246f7d42e8c956f27d73549af018e.jpg",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "82a84042-1839-456e-b7cd-1c21f38b4536",
+   "title": "The Baby Book",
+   "source": "book_dash",
+   "status": "ready",
+   "age_band": null,
+   "license": "CC BY 4.0",
+   "word_count": 2204,
+   "wc_stage": 4,
+   "judge_agree": null,
+   "judge_verdicts": [
+    "hold",
+    "hold"
+   ],
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/9f34bb013ddc30638c3451288b512d9eeb228a5546c721a35c0163c1968e802c.webp",
+     "text": "We hope that this book will help you understand your wonderful body and how babies are made. When you’re much older, you can decide if you want to have one. The special words in this book are in bold, and there are pages at the back, a Glossary, to explain them. There’s also information there if you need help. Love is a feeling we all have, but sex is something grown-ups do. Some people have sex for fun, but it can also be the start of a very long journey that can make a whole new person! Talking to children about their bodies can be awkward, especially if it’s not a part of your culture. But if we don’t talk about how our bodies work, children might learn things that are untrue or harmful, and they might have sex or make babies before they are ready. We hope that you sit down somewhere quiet and read this book slowly with the child in your care. Let them look at the pictures for as long as they want. Try to answer their questions calmly, and help them feel comfortable with their bodies. We’ve asked a variety of parents – doctors, sex educators, feminists, politicians, writers and therapists –to help us get everything right. We know that you’ll also use your own culture, religion and beliefs to help your children make healthy choices."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/aa3098882cd715cdf5035fbcc90c17286d312254dbeab2738f11a3a13fd7edee.webp",
+     "text": "Humans are mammals. We are warm-blooded, have hair, and can suckle (breastfeed) our young. If there’s something technical you’re not sure about, look at the Glossary at the end of the book. Try to use the scientific language about private parts, even if you feel embarrassed. The bits in brackets after the words tell you how to pronounce them in English. You’ll also find phone numbers and websites of South African groups that support families. If you’re in another country, there should be similar organisations. Human pregnancy takes a long time – nine calendar months or ten lunar (moon) months from fertilisation to birth. Like other animals, a baby is made when one female and one male have sex at the right time. During sex, the man’s sperm fertilises the woman’s egg, and a baby can grow inside the woman’s belly, in her womb (uterus)."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/cf95e92befbc1060c09876652da2958ef359717bb56cc80073eaa5340fb6de13.webp",
+     "text": "Let’s start at the beginning. A girl is born with thousands of eggs inside her ovaries. Any time from the age of eight, puberty (getting a grown-up body) can start. Girls’ and boys’ brains send messages to their bodies and they start to change: they swell, smell different, and get hairy. Bodies and their parts come in all shapes and sizes."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/f8a155ffc2c94dd1a139282e764d837ce0136043d39743072c2b42aba384451a.webp",
+     "text": "When a girl reaches puberty, she gets a special power to make babies. An egg (ovum) comes down her Fallopian tube. This is called ovulation and two weeks later she gets her period (menstruates). This cycle usually happens every 28 days, following the moon’s phases, but everyone is different. When a boy reaches puberty, white liquid, called semen, might start to come out of his penis. This means that he is able to make a woman pregnant. If it happens when he is asleep, it is call a wet dream, and most boys have them at some time. Periods can be messy and sore, but they are a normal part of life. Girls should not feel embarrassed about it. fallopian tube ovaries uterus cervix vagina vulva"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/3451f9916c7c5a07290e80c48b3e136b410b9c8a081511cefa8bb4f756f20bed.webp",
+     "text": "Your body may be ready to make babies, but your mind and your feelings must be grown up too. It’s very important to finish school so you can find proper work and make your own money in the years afterwards. Choose wisely. The chemicals (hormones) in your glands can make you excited when you think about kissing or touching. This feeling of want (desire) makes people want to have sex. It’s nature’s way of making more humans."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/f9f4fa887b6a7fd92bd60e035dffadf533ced3256a94645927d10a71bbf8daf5.webp",
+     "text": "When a man and a woman kiss and touch each other’s naked bodies, sometimes they also have sex. When they are ready, the man gets an erection and his penis becomes hard. The woman’s vagina will get wet. The man and the woman lie together, and he pushes his stiff penis into her vagina. This is called sex. There are lots of different kinds of families, but you need one egg and one sperm to make a baby."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/813cd63670648e65e5ddef94293f8a194344cadce88c2172d8fa12bddfa263e0.webp",
+     "text": "sperm duct prostate testis scrotum penis While the penis is inside the woman, the man and woman rub against each other until they each have an orgasm (pleasure explosion). The man ejaculates, and about a teaspoonful of semen squirts out of his penis and into the body of the woman. Semen has millions of tiny sperm in it! They swim up the woman’s vagina, through the cervix, into the uterus and the Fallopian tubes. It is a race, and only one sperm can make its way into the egg. A woman can get pregnant even if the penis is on her thigh (play sex) and not in the vagina. Some semen always escapes before the man ejaculates. Sperm travel long distances. If there are two eggs and two winning sperm, or the fertilised egg splits into two, the mother will carry twins!"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/5196d316e685b7c7b1a7b4b832025136a673f779021095a81c1eca07b5b9407b.webp",
+     "text": "Over a few days, the fertilised ovum travels to the womb. It plants itself in the warm lining of the womb and keeps growing by making many, many new cells. Each cell has the same set of 46 chromosomes or gene map that will make the baby look like his or her family – the same hair and eye colour, and so on. The father’s sperm decides if the baby is a boy or a girl. Eggs carry the X (female) chromosome. Sperm carry the X (female) or the Y (male)."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/aab0ac4b8b4129e7c230747127caeaaeba1d959d5de4d7450fd3fbe722a57835.webp",
+     "text": "uterus placenta umbilical cord Babies hiccup, cough and yawn even in the womb! In the mother’s womb, the baby rests inside a thin, strong sac (membranous bag). The umbilical cord joins the mother and her growing baby or foetus. If she eats healthy food, the foetus grows well. If the mother smokes (or is often in the same room as a smoker), takes drugs or drinks alcohol, she can damage the foetus. Women do not have periods when they are pregnant."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/5c27f99d1fe37253a0b278a26680a174d657d52247e94ebee117f51290e61eb1.webp",
+     "text": "A pregnant woman visits a midwife, clinic or doctor a few times to check on the baby. When the baby is ready to be born, the woman goes into labour. Labour can last from an hour to two days, and it is exhausting. In an ordinary birth, the womb muscles squeeze in waves to push the baby out of the uterus and out through the vagina. This is very hard work for the mother, but easier if her body can relax. It must be very slow because the cervix and vagina have to stretch to free the baby. Your body is amazing! When babies are born they are covered in blood and waxy white substance called vernix. This waterproofs the baby inside the womb. The umbilical cord is cut and tied in a knot. It dries out and falls off after about three days and becomes the belly button. Some women have a painkiller (anaesthetic) and an operation called a caesarean section. Then the woman does not go into labour. A few days before the baby is ready to be born, the mother goes to hospital. The doctor cuts through the abdomen and uterus linings to pull out the baby, and then sews the mother up again."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/86e4367bb00265c8f08cee72c0cf9a2f22ab4a42f27c32caf12f111763021cce.webp",
+     "text": "Being born is hard work. For the first three months of their lives, babies just want to feed and sleep like other mammal babies so they can grow. Breastfeeding is best for the baby’s health, brain development and feelings of love (bonding), but this is not always possible for everyone. Soon the baby will start looking like a person. Babies’ necks are weak, so be careful to support their heads when you hold them. Can you believe that was once you? Well done, mammal! Babies don’t cry real tears for the first few weeks, until their tear ducts are fully formed. Some babies’ eyes are dark blue when they are born, like puppies or kittens, but the colour can change! By the time they are nine months old, they will have the eye colour they will have when they are grown up. You should only have sex when you are over sixteen, and if you and the other person both want to have sex. Use a condom to protect each other from viruses such as HIV, and to prevent pregnancy. It is never okay for a grown-up to have sex with a child or someone under sixteen. If they do, this is called statutory rape. If this happens to you, even if they tell you to keep it a secret, tell another grown-up you trust – a parent, a teacher, a social worker, a community leader – so that they can help you stop the abuse. Adults are here to protect children, not bully them. You have not done anything wrong, nobody will be angry with you and it is not your fault. Do not have sex with an older person for protection, money or special treatment. They can pass on diseases such as HIV because they have more than one sex partner."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/560da607bca1da5d37c2d66bd542209be53d2eb1aeb722775e080ca2f1b59599.webp",
+     "text": "Here are some of the big words in this book, and how to say them. abuse (a-byoos): bad treatment; cruelty anaesthetic (a-nis-theh-tik): painkiller, such as an injection (epidural) in the spine caesarean section (suh-zeh-ri-un sek-shin): A ‘caesar’ is when a doctor delivers the baby in hospital, with painkilling drugs and surgery. The mother does not go into labour, unless a caesar is used when there is an emergency, and the doctor has to deliver the baby quickly. cervix (ser-vicks): a cushion of muscle between the uterus and the vagina chromosome (kro-mo-zohm): the information inside each cell in your body condom (kon-dom): thin rubber covering for penis to stop sperm from entering the woman’s body consent (kon-sent): asking permission (“Do you want to ..?” or “Is it okay if I..?”) ejaculate (e-jak-yoo-layt): when the penis squirts semen embryo (em-bree-yo): the cells after fertilisation, up to two months old erection (eh-rek-shin): when the penis becomes stiff Fallopian tubes (fuh-low-pi-yin tyoobz): the little tubes connecting the ovaries to the uterus foetus (fee-tis): the baby inside the womb, from three months old to birth gene (jean): the information in a chromosome that makes you look like your parents hormones (hor-moanz): chemicals in your glands, such as oestrogen (ees-tra-jin) and progesterone (proh-jes-tuh-roan) HIV (aych-ai-vee): Human Immunodeficiency Virus. A virus that attacks your immune system and weakens your body’s defence against infection. An infected person can pass it to another person through bodily fluids such as semen and blood. menstruate (men-stroo-ayt): When the egg is not fertilised, the uterus has to let go of the spongy lining which is filled with blood vessels. (If the woman is pregnant, this lining protects and feeds the fertilised egg, so it can grow into a baby.) When fertilisation does not happen, the lining comes away and leaves the body as menstrual blood, through the vagina. orgasm (or-gaz-um): moment of most intense pleasure during sex ovaries (oh-vuh-rees): two little organs near the uterus that store all the girl’s eggs (ova) ovum (oh-vim): one female egg ovulation (ov-yoo-lay-shin): when an egg travels down the Fallopian tube, trying to be fertilised penis (pee-nus): men’s sex and urinary organ placenta (pluh-sen-tuh): the organ that connects the mother and baby’s blood supply through a tube called the umbilical cord. It sends hormones, food and oxygen from the mother to the foetus, and also takes waste back to the mother’s bloodstream puberty (pyoo-ba-tee): when the body can make babies rape (rayp): forced sex semen (see-min): liquid as well as the seed in sperm sperm (spuhrm): spermatozoa – male seed that can make a baby if it finds the right egg statutory rape (stat-yoo-taw-ree rayp): when somebody has sex with a child under the age of consent (sixteen, in South Africa). Even if the child agrees to it, this is the law of the country, and the older person who has sex with them should go to jail. umbilical cord (um-bil-i-kil kawd): part of the placenta. An organ that connects the mother and baby’s blood supply. It sends hormones, food and oxygen from the mother to the foetus, and also takes waste back to the mother’s bloodstream uterus (yoo-ta-ris): muscular sac in a woman’s abdomen that holds the baby during pregnancy vagina (va-jai-nuh): muscular canal inside the woman’s body, for sex and giving birth vernix (vir-niks): waxy white covering that waterproofed the baby’s skin in the uterus vulva (vul-vuh): the folds of skin on the outside of the vagina wet dream (wet dreem): when semen comes out of the boy’s penis when he is asleep womb (woom): the uterus zygote (zai-goat): a one-day-old cell body"
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/f36af8e654a12e65c75440bd5cefdffc2c62d23ea761ffc08ffec5b071b8039c.webp",
+     "text": ""
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-baby-book/7a89893ca3714d0e376e8fe661048631af0154125a5df58785d55c81d7d5ee74.webp",
+     "text": "It doesn’t matter how old you are, if someone forces you to have sex, it is called rape. Call one of these organisa- tions and ask for help. Here are some numbers for South African groups, but your country will have similar organisations: FOR CHILDREN Molo Songololo: +27 (0)21 448 5421 Email: info@molo.org.za Childline: 08000 555 55 RAPCAN: +27 (0)21 712 2330 Email: info@rapcan.org.za FOR ADULTS Rape Crisis: +27 (0)21 447 1467 Stop Gender Violence Helpline: 0800 150 150 Email: safetalking@lifeline.org.za"
+    }
+   ]
+  }
+ ]
+}

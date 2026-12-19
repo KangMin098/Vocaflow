@@ -1,0 +1,40 @@
+[
+ {
+  "id": "4922e16a-0030-4027-afeb-4843e414758a",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T14:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "설명형 논픽션으로 쪽 글이 길고(쪽당 400~1,075자, 전체 약 1,600낱말) 3단계에 어렵다(hypertext·CERN·Internet 정의), p5 한 문장 416자, 글 있는 삽화 여러 쪽이 거의 빈 여백 — verify-b 의 4단계 재판정 권고 대신 review-fixes-s3 근거로 제외(원서 발행은 그대로)",
+    "file": "scripts/play/curation/runs/20261219-replace/gen2.mjs",
+    "source_review": "scripts/play/today-prep/20261219/review-fixes-s3.json"
+   }
+  }
+ },
+ {
+  "id": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T14:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "코 파기(2쪽)·침 뱉기(4·6쪽)·노상 용변(9·10·16·18·21쪽)·paan 침(14쪽) 표현이 여러 쪽 본문에 흩어져 질문 회피로 해결되지 않고 낭독에 남는다. 11쪽 등 글 있는 삽화가 펼침면 조각(거의 빈 여백) — 1차 남김 판단을 뒤집어 제외(원서 발행은 그대로)",
+    "file": "scripts/play/curation/runs/20261219-replace/gen2.mjs",
+    "source_review": "scripts/play/today-prep/20261219/review-fixes-s3.json"
+   }
+  }
+ }
+]

@@ -1,0 +1,1390 @@
+[
+ {
+  "id": "289b569d-c728-493b-96f1-7b3d04c87243",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:rights_suspect",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "rights_suspect",
+    "why": "1~4쪽 글이 Shirley Jackson 「The Lottery」(1948) 도입부를 거의 그대로 옮긴 것(6월 27일, Bobby Martin의 돌무더기, Mr. Summers의 검은 상자, 'Dellacroy' 발음 주석까지 일치)이라 저작권 작품 전재로 CC BY 4.0일 수 없다. 원작은 투석 살해 결말이고, 이 판은 4쪽에서 끊겨 이야기도 완결되지 않는다. 그림(1·2쪽)은 StoryWeaver 일러스트 조합으로 보여 그림 자체 문제는 아니다.",
+    "pictures_seen": [
+     1,
+     2
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "b3326127-e2e1-4eb7-87d3-8a9db47e641a",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:rights_suspect",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "rights_suspect",
+    "why": "그림으로 확인: 1쪽 'LIFE LESSON' 표지판 실사 사진에 depositphotos 워터마크, 10쪽 물약병 그림 하단에 shutterstock 워터마크가 그대로 찍혀 있다. 글도 철자·문법 오류가 많다(Riyal felled, voive, EVEYS, KNOW ONE KNOWS).",
+    "pictures_seen": [
+     1,
+     10
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "dc8d4101-6bb5-43ba-84ed-dccfec0c9d22",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:rights_suspect",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "rights_suspect",
+    "why": "그림으로 확인: 1쪽 돈나무 아래 여성 그림에 shutterstock·작가명 chompoo 워터마크, 3쪽은 도서관에서 공부하는 실제 인물 스톡 사진. 내용(시험지 훔치기와 사과)은 초등에 무난하나 삽화 권리가 성립하지 않는다.",
+    "pictures_seen": [
+     1,
+     3
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "4aa98a6f-7e2f-4fff-8e0e-fb193501374a",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:rights_suspect",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "rights_suspect",
+    "why": "그림으로 확인: 17쪽 기차 문 앞 여성 실사 사진 전면에 OFFSET 스톡 워터마크가 반복되고, 12쪽은 실제 코인 박람회 현장 사진. 글에도 Harry Potter(Chamber of Secrets, portkey) 직접 언급이 있다.",
+    "pictures_seen": [
+     12,
+     17
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "328f98f6-fa75-4dc7-a73a-2eaeab02a857",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "1쪽이 \"Master' .Before\"로 문장 중간에서 시작하고, 2→3쪽(물 원소 장면 통째 누락)·4→5쪽(대지 원소 시험 결과 누락) 사이 글이 끊기며 5쪽도 문장 중간에서 끝나 이야기가 성립하지 않는다. 그림으로도 1쪽 실제 동굴 사진, 5쪽 날개 달린 저승사자 스톡풍 합성 사진이 확인돼 권리 의심이 겹친다.",
+    "pictures_seen": [
+     1,
+     5
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "69814471-8933-43d9-b18e-873627fb5cd2",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:rights_suspect",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "rights_suspect",
+    "why": "그림으로 확인: 3쪽은 넷플릭스 애니메이션 「The Sea Beast」(2022)의 레드 블러스터와 작살 든 인물 장면 렌더로 보여 CC BY일 수 없고, 1쪽도 상용 스톡 벡터 아동 그림체다. 글도 3~5쪽에 '피가 사방에 튀고' 피 구름, 폐에 물이 차 죽을 뻔하는 묘사가 있다.",
+    "pictures_seen": [
+     1,
+     3
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "42070e98-efd0-490b-9d14-8d933bf64b24",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "11쪽 괴롭힘당한 학생이 'ended her life', 17쪽 'she killed herself in the library ... a body covered with blood'와 피 묻은 칼로 끝나는 자살·공포 서사이며, 등장인물 다수를 'depressed'로 소개한다. 글도 3·10쪽이 비고 7·9쪽 문단이 중복된다. 그림 11쪽은 모서리 풀 장식뿐, 17쪽은 흰 빈 쪽이다.",
+    "pictures_seen": [
+     11,
+     17
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "486237fd-371c-4395-9da4-dd0418b2af5f",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "3쪽 전장 시신 2천 구, 4쪽 왕자가 칼로 아버지의 손을 잘라냄, 8쪽 자기 심장에 칼을 꽂고 피를 토하며 죽는 자해·자살 장면이 중심이다. 그림 4·8쪽은 연두/미색 그라데이션 빈 배경판뿐이라 장면 그림도 없다.",
+    "pictures_seen": [
+     4,
+     8
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "3688f9f0-057a-418b-abba-831a265f6f0e",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "4~5쪽 아버지가 아이들 앞에서 어머니를 고문·살해하고 '더 잔혹하게 죽이겠다'고 위협, 6쪽 유리 조각으로 손에 글을 새기는 학대와 동생 살해, 6~7쪽 주인공의 자해가 직접 묘사된다. 그림 5쪽은 울부짖는 아이 연필 초상, 1쪽은 수묵풍 건물 그림.",
+    "pictures_seen": [
+     1,
+     5
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "7쪽 반 친구 둘이 주인공을 강물에 밀어 죽이고 반려동물을 막대로 죽인 뒤 거짓말하는 장면, 1~2쪽 우울증·아버지의 빚과 배신, 10쪽 목숨을 희생하는 결말. 글 전체가 대문자이고 철자 오류가 많다(SRORY, THFFE, NRRD). 그림 7쪽은 낚시하는 소년, 4쪽은 동굴 속 실루엣으로 장면과 어긋난다.",
+    "pictures_seen": [
+     4,
+     7
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "52ac5857-f96c-4446-b8bb-068443891f83",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "3·5쪽 친구들이 주인공을 몰래 약 먹여 기절시키고, 8쪽 묶어 둔 채 제물 의식에서 'Too bad she has to die', 6쪽 '인간의 아이를 죽였다'는 성인 공포 서사다. 5~8쪽 글이 서로 겹쳐 중복되고 7쪽 끝이 '?\"'로 깨졌다. 그림 8쪽은 검은/흰 베일 인물 실사 사진, 1쪽은 번개 구름 사진으로 권리 의심도 있다.",
+    "pictures_seen": [
+     1,
+     8
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "e4a0f22b-7744-4dfd-8b00-697322eca512",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "11쪽 괴물이 아이(Sia)를 먹는 장면, 23~28쪽 친구들이 차례로 죽고 '방 전체가 피로 덮임', 29~32쪽 정신병원 수용과 피 흘리는 유령 결말의 공포물이다. 그림 11쪽은 피 묻은 갈비뼈가 드러난 괴물 컨셉아트(외부 그림 의심), 28쪽은 어두운 실사 사진.",
+    "pictures_seen": [
+     11,
+     28
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "6f012016-832e-4256-8acc-029a3d3f0485",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "4쪽 마녀가 '쓸모없는 아이들'의 무덤을 보여 주고, 5쪽 매일 무서운 이야기를 못 하면 죽는다는 위협, 6쪽 친구들을 죽여 인형으로 진열, 8쪽 해골 가득한 우리 감금이 중심이다. 2쪽 글이 비고 7→9쪽 결말이 끊겨 줄거리도 불완전. 그림 6·8쪽은 StoryWeaver 일러스트 재사용(사탕 단지 소녀, 귤 먹는 아이들)으로 글 장면과 맞지 않는다.",
+    "pictures_seen": [
+     6,
+     8
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "bb0bd7fd-f2d4-4aa4-a8be-de720d5b1ba0",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "5쪽 의사 납치와 '딸이 죽으면 모두 죽이겠다', 11쪽 왕이 아이의 생모를 죽였다는 고백, 12쪽 손을 베어 피를 먹이고 독버섯으로 아버지가 죽는 결말. 3/4쪽·12/13쪽 글이 중복되고 한 쪽 그림 파일이 5번 반복된다. 그림 1쪽은 상용 캐릭터 꾸미기 게임(드레스업) 화면풍이라 권리 의심, 12쪽은 StoryWeaver 건물 일러스트.",
+    "pictures_seen": [
+     1,
+     12
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "4a7d0990-4ec1-4925-91db-16b051062235",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "1쪽 전장의 핏물 웅덩이와 부상병, 9~11쪽 이웃이 사채업자 깡패에게 살해됨, 12쪽 '같은 살인이라면 나라를 위해 하겠다'며 전장으로 돌아가는 결말은 초등 대상이 아니다. 그림 1쪽은 붉은 하늘 스톡 사진(우하단 스톡 로고 흔적), 11쪽은 스톡 클립아트 도둑 그림으로 권리 의심도 있다.",
+    "pictures_seen": [
+     1,
+     11
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "ed59866c-0955-415d-a449-3db29aa588a0",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "4쪽 사흘 밤 매질을 견딤, 8쪽 마법 칼로 'All Heads Off'를 외쳐 왕비를 포함한 연회장 군중이 모두 죽는 결말. 그림도 4쪽은 디즈니 「Sofia the First」의 왕·왕비 캐릭터로 보이고 8쪽은 유튜브 동화 애니 캡처풍이라 권리 의심이 겹친다.",
+    "pictures_seen": [
+     4,
+     8
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "d0fd637b-c836-45db-a33a-8c7ce232f06a",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "3쪽 'again left the house', 5쪽 'man. I was later sent…', 6쪽 'when tom catches him'으로 쪽마다 문장 중간에서 시작·끝나 줄거리가 성립하지 않는다(아파르트헤이트·몰래 만나는 연인·학대하는 이모 등 주제도 초등 대상 아님). 그림 2쪽은 생성형 AI풍 시장 그림, 5쪽은 StoryWeaver의 Ada Lovelace류 인물 그림으로 글과 어긋난다.",
+    "pictures_seen": [
+     2,
+     5
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "b5c1341c-2cd5-487d-9e65-70686bb48ade",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "4쪽 모두 한 문장 조각(도시를 삼킨 화재, 어둠의 신, 어머니와의 작별)뿐이라 이야기가 성립하지 않는다. 그림 1쪽은 런던 대화재 고전 회화 흑백본, 4쪽은 'goodbye.' 글자가 얹힌 바다 실사 사진으로 원작 삽화가 아니다.",
+    "pictures_seen": [
+     1,
+     4
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "03cb7789-291d-4e62-864a-68e653d7d1ac",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "이야기의 핵심 쪽이 빠져 있다. p1 '아이를 원했다' 다음 p2가 바로 'The girl who was made of mud became a real human girl'이라 진흙으로 아이를 빚는 장면이 없고, p4(아이들과 노는 그림) 다음 p5가 'ran to their huts… her legs started to dissolve'인데 비가 온다는 원인이 없어 이야기가 성립하지 않는다. 그림도 p9는 무늬 없는 붉은 오두막 실루엣뿐이고, p5 다리가 녹아 웅크린 장면과 p7 '고아로 대체'는 저학년에게 불안한 내용이다.",
+    "pictures_seen": [
+     2,
+     4,
+     5,
+     6,
+     7,
+     9
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "6485f1e5-3c3f-409e-9a22-67caabaac3cb",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:rights_suspect",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "rights_suspect",
+    "why": "삽화가 쪽마다 화풍이 다른 생성형 그림이다. p1은 실사에 가까운 렌더링(유리 건물 앞 바퀴벌레), p3은 3D 애니 스타일, p5·p8은 미국 상용 코믹스(아치 코믹스류) 화풍을 흉내 냈고 p7은 또 다른 화풍이라 CC BY 원작 삽화로 보기 어렵다. 내용도 화학약품 살포·밤중 공격·사람들이 겁에 질려 달아나는 장면(p5·p8)이 중심이라 아이용으로 약하다.",
+    "pictures_seen": [
+     1,
+     3,
+     5,
+     7,
+     8
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "실존 언론인 전기로 p4에 1962년 군사 쿠데타·정권의 괴롭힘과 반복 투옥이 중심 서사로 나오고, 그림(p4)도 감옥 창살 안의 부부다. p5 남편의 죽음까지 이어져 정치 투옥 기준에 해당한다. p6·p7은 글쓰기 활동·연필 그림뿐이라 이야기 쪽도 5쪽밖에 안 된다.",
+    "pictures_seen": [
+     4,
+     6
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "85a09f29-f626-488b-8bcf-a8536156989f",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "본문 전체가 대문자이고 철자·문법 오류가 많다(제목 COMPETION, PARTICIPENT ×2, LOLIPOP, CLAPING, TOPPEST, HAS CAME, JUDGES… HAS) — 쪽 낱말로 틀린 철자를 가르치게 된다. 그림은 StoryWeaver 그림 창고에서 다른 책 그림을 모은 것이라 글과 어긋난다: p1 개회 인사에 춤추는 숟가락·접시, p6 컵케이크 먹는 두 아이(다른 책 그림), p8 롤리팝 쪽에 원숭이·폐·의료 십자 무늬 패턴, p9 시상 쪽에 실사풍 선물·조개 합성 그림. 크레딧은 CC BY라 권리 문제로 보지는 않는다.",
+    "pictures_seen": [
+     1,
+     2,
+     5,
+     6,
+     8,
+     9
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "e4887731-f54e-4a29-9bf3-a0cca32e7301",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "그림에 글이 전혀 없는 글 없는 그림책이다(p1 뱀 위에서 자는 망고, p3 사막의 망고, p6 망고를 먹은 뱀 — 모두 글자 없음). DB 쪽 글은 모든 쪽이 'Illustration.'으로 끝나는 그림 설명(alt)이고 철자 오류(forrest)도 있어 원서 글이 아니다. 오늘의 책은 원서 글이 필요하므로 뺀다.",
+    "pictures_seen": [
+     1,
+     3,
+     6
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:content_unfit",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "content_unfit",
+    "why": "결말이 개구리가 끓는 물에 스스로 뛰어들어(p7 'he threw himself into it') 피부가 데고 꼬리가 떨어지는(p8) 자기 화상 장면이다. 그림 자체는 유혈 없이 담백하지만(p7 냄비로 뛰어드는 주황 개구리, p8 냄비에서 튀어 오르는 개구리, p9 울퉁불퉁한 개구리) 아이가 흉내 낼 수 있는 위험 행동이 이야기의 절정이고 1단계(가장 어린 독자) 책이다. p5 'Shut up'도 있다.",
+    "pictures_seen": [
+     7,
+     8,
+     9
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "377135ae-9190-43dd-8583-6846a180ed57",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "이 판본의 DB 글은 그림 속 큰 글씨 낱말이 빠져 훼손됐다. p2 그림은 'Are samoosas square? No! laughs Amir.'인데 DB는 'Are samoosas laughs Amir.', p3 그림은 'Are they circles? No, Granny, they're triangles!'인데 DB는 'Are they', p9 그림은 'Hmmm, now that's a tasty samooooosa!'인데 DB는 'Hmmm, now that's a', p8은 'differencedifference' 중복. 빠진 낱말이 모양(square·circles·triangles)이라는 이야기의 핵심이라 이 상태로는 성립하지 않는다(다른 판본·DB 수선은 요청자 판단).",
+    "pictures_seen": [
+     2,
+     3,
+     9
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "글이 심하게 훼손돼 있다: p1 'there are19.3 thousand elementary school in one of them', p2 'as Sakura in an independent kid', p3 따옴표 깨짐, p8 868자 쪽에 'An d also lived happily ever afte. \"THANK YOUFOR READING\"', 'black man appeared'(p5) 같은 표현과 차 충돌·바이러스 등 줄거리 비약. 제목에 Nickelodeon 상표 'Wonder Pets'가 들어가 있다(그림 p1 소녀 옆얼굴, p3 고양이, p8 고양이 — 그 캐릭터 그림은 없음).",
+    "pictures_seen": [
+     1,
+     3,
+     8
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:trademark",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "trademark",
+    "why": "AI 등장인물이 p4에서 'I am ChatGPT'라고 자기소개하고 이후 내내 'Chat'으로 불려 특정 상용 제품이 이야기의 중심이다. p8 그림의 노트북 화면은 ChatGPT 화면을 그대로 옮겼다(ChatGPT 글자 표기, GPT-3.5/GPT-4 탭, New Chat, Send a message). p1·p2·p5 스튜디오·관객 그림 자체는 문제없다.",
+    "pictures_seen": [
+     1,
+     2,
+     4,
+     5,
+     8,
+     11
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "쪽 사이에서 문장이 끊기고 이어지지 않는다: p6이 'But now,'로 끝난 뒤 p7이 'Both of them missed…'로 시작해 할아버지의 말이 빠졌고, p2→p3·p3→p4·p5→p6도 문장 중간에서 잘린다. 철자·문법 오류(did'nt, knucling, allready, 'afraid if his child recognised him')도 많다. 그림은 다른 책 그림을 모은 것으로 글과 어긋나고(p7 해변 식사, p8 할아버지가 남자아이를 안는 장면 — 글은 반지 발견), p1은 저해상도 스톡풍 폭죽 이미지라 권리도 의심스럽다.",
+    "pictures_seen": [
+     1,
+     2,
+     4,
+     7,
+     8,
+     9
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/verify-b.json"
+   }
+  }
+ },
+ {
+  "id": "5d893a79-698c-4b0e-abd2-fc7bd301c4c3",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:rights_suspect",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "rights_suspect",
+    "why": "6·8쪽 삽화 우하단에 「MINIMAX | Hailuo AI」 생성형 AI 워터마크를 직접 확인 — 원작 삽화가 아닌 AI 생성 그림, CC BY 원저작 근거 약함",
+    "pictures_seen": [
+     6,
+     8
+    ],
+    "file": "scripts/play/curation/runs/20261219-replace/gen.mjs"
+   }
+  }
+ },
+ {
+  "id": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "그림 속 큰 글자 낱말이 본문에서 빠짐 — 1쪽 \"animals: and small\", 8쪽 \"They from branch\", 10·11쪽 동사 누락 등 8쪽 이상 문장 깨짐(review-fixes-s1a-s2a 와 DB 글 대조)",
+    "pictures_seen": [],
+    "file": "scripts/play/curation/runs/20261219-replace/gen.mjs"
+   }
+  }
+ },
+ {
+  "id": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "12쪽 중 8쪽 문장이 잘림 — 3~5쪽 \"the monster looked But Lwando knew she was just\", 10쪽 \"And bi\", 12쪽 \"helping them feel\" (감정 낱말이 그림 글자로만 있음)",
+    "pictures_seen": [],
+    "file": "scripts/play/curation/runs/20261219-replace/gen.mjs"
+   }
+  }
+ },
+ {
+  "id": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present"
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "reason": "text_damaged",
+    "why": "\"It's a...\", \"going up and...\", \"It's time to...\" 처럼 끊기고 동물 이름이 그림에만 있음, 5·7·10쪽 글 없음 — 글만으로 줄거리 불가",
+    "pictures_seen": [],
+    "file": "scripts/play/curation/runs/20261219-replace/gen.mjs"
+   }
+  }
+ },
+ {
+  "id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "claude": {
+     "actor": "ai:claude-subagent:replace-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "16쪽 글 전부 읽음 — 오빠 서랍의 자석에 무엇이 붙는지 하나씩 시험해 보고 자석으로 펜을 꺼내는 관찰·실험 이야기. 낱말 수 321로 3단계 경계지만 최장 문장 62자·짧은 반복 문장이라 2단계로 한 단계 낮춤. k1·5·14·16 그림은 일관된 손그림 삽화.",
+     "file": "scripts/play/curation/runs/20261219-replace/cand-review-3.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "아이가 여러 물건에 자석을 대어 보고 잃어버린 펜을 되찾는 과정을 통해 과학적 호기심을 키우는 동화다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+  "age_band": "kids"
+ },
+ {
+  "id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": "investigate",
+    "basis": "replace_20261219:cand-review-3.json+codex",
+    "fills": "6485f1e5-3c3f-409e-9a22-67caabaac3cb"
+   }
+  }
+ },
+ {
+  "id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "claude": {
+     "actor": "ai:claude-subagent:replace-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "18쪽 글 전부 읽음 — 2085년 휠체어 소녀와 로봇 친구가 감정을 배우는 이야기로 내용 걸림 없음(고학년 대상 어휘 incompetent·logical 등). 최장 문장 373자(k6)로 400 미만, '2016 .It's'·'10 -year-old' 띄어쓰기 소오류 몇 곳. k1·4·13·18 그림은 일관된 수채 삽화(k4·k18은 글 없는 그림 쪽).",
+     "file": "scripts/play/curation/runs/20261219-replace/cand-review-3.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "열 살 소녀와 로봇 친구의 우정과 감정을 탐구하는 어린이 과학 동화로, 로봇의 과열과 기억 상실에 대한 걱정도 무사히 해소된다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+  "age_band": "kids"
+ },
+ {
+  "id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-3.json+codex",
+    "fills": "289b569d-c728-493b-96f1-7b3d04c87243"
+   }
+  }
+ },
+ {
+  "id": "3778cc04-957e-4514-a562-091e1571ca13",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-1.json+kid_judge_ai",
+    "fills": "5d893a79-698c-4b0e-abd2-fc7bd301c4c3"
+   }
+  }
+ },
+ {
+  "id": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-1.json+kid_judge_ai",
+    "fills": "03cb7789-291d-4e62-864a-68e653d7d1ac"
+   }
+  }
+ },
+ {
+  "id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-1.json+kid_judge_ai",
+    "fills": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae"
+   }
+  }
+ },
+ {
+  "id": "01f46367-a8e3-4351-a171-cfa3546cda97",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-1.json+kid_judge_ai",
+    "fills": "85a09f29-f626-488b-8bcf-a8536156989f"
+   }
+  }
+ },
+ {
+  "id": "7e992739-0bd6-4482-8e56-597f9b279442",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-1.json+kid_judge_ai",
+    "fills": "e4887731-f54e-4a29-9bf3-a0cca32e7301"
+   }
+  }
+ },
+ {
+  "id": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-1.json+kid_judge_ai",
+    "fills": "377135ae-9190-43dd-8583-6846a180ed57"
+   }
+  }
+ },
+ {
+  "id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-1.json+kid_judge_ai",
+    "fills": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb"
+   }
+  }
+ },
+ {
+  "id": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-1.json+kid_judge_ai",
+    "fills": "25abd9d1-6153-4ca0-927c-3554c6af1cad"
+   }
+  }
+ },
+ {
+  "id": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-2.json+kid_judge_ai",
+    "fills": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8"
+   }
+  }
+ },
+ {
+  "id": "f5d27c64-3be8-4b19-8c6e-5c22f5461728",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-2.json+kid_judge_ai",
+    "fills": "58ea5bac-5712-410d-ab71-453ec7c0243e"
+   }
+  }
+ },
+ {
+  "id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "claude": {
+     "actor": "ai:claude-subagent:replace-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "등굣길에 가방 멘 채소들이 행진해 학교까지 따라오다 결국 꿈이었다는 이야기로 13쪽 모두 글이 있고 끊김이 없다. k1(걷는 라주)·k6(웃는 감자·당근 행렬)·k10(행진에 합류한 라주)·k13(채소 꿈 말풍선과 침대)은 단순한 만화풍 손그림으로 글과 장면이 맞는다. 낱말 458개·최장 157자로 3단계.",
+     "file": "scripts/play/curation/runs/20261219-replace/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "책가방을 멘 채소들과 함께 등교하는 아이의 꿈을 유쾌하게 그린 학교생활 소재의 동화다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-1.json+codex",
+    "fills": "b3326127-e2e1-4eb7-87d3-8a9db47e641a"
+   }
+  }
+ },
+ {
+  "id": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-2.json+kid_judge_ai",
+    "fills": "dc8d4101-6bb5-43ba-84ed-dccfec0c9d22"
+   }
+  }
+ },
+ {
+  "id": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-3.json+kid_judge_ai",
+    "fills": "4aa98a6f-7e2f-4fff-8e0e-fb193501374a"
+   }
+  }
+ },
+ {
+  "id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-3.json+kid_judge_ai",
+    "fills": "328f98f6-fa75-4dc7-a73a-2eaeab02a857"
+   }
+  }
+ },
+ {
+  "id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "claude": {
+     "actor": "ai:claude-subagent:replace-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "9쪽 글 전부 읽음 — 목욕·저녁·잠 순서의 반복 후렴(쉼표로 이어진 문장)과 의성어로 이루어지고 훼손 없음. k1·4·6·9 그림은 수채풍 원화로 목욕하는 아기 모습(뒷모습 맨몸)은 그림책 통상 수준이다. 낱말 수 174로 2단계, 후렴 반복이 많아 체감은 쉬운 편.",
+     "file": "scripts/play/curation/runs/20261219-replace/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "목욕부터 잠자리까지 가족과 보내는 일상을 반복 운율과 의성어로 풀어낸 어린이 동화다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-2.json+codex",
+    "fills": "69814471-8933-43d9-b18e-873627fb5cd2"
+   }
+  }
+ },
+ {
+  "id": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-2.json+kid_judge_ai",
+    "fills": "42070e98-efd0-490b-9d14-8d933bf64b24"
+   }
+  }
+ },
+ {
+  "id": "98856c27-de2a-4e66-8e05-c178d87ba375",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "claude": {
+     "actor": "ai:claude-subagent:replace-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "13쪽 글 전부 읽음 — 아픈 아빠를 위해 망고를 따려다 다투고, 꼬리를 잡고 서로 도와 성공하는 협동 이야기로 문장 이음이 온전하다('how would he get' 정도의 경미한 어법). k1·2·7·12·13 디지털 원화가 고르고, k1 아픈 부모가 치마 차림이라 'dad'와 살짝 어긋나는 점만 사소하다. k2는 글 없는 그림 쪽.",
+     "file": "scripts/play/curation/runs/20261219-replace/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "세 생쥐가 아픈 아빠를 위해 힘을 합쳐 망고를 구하는 이야기로 협동과 가족애를 다룬다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "98856c27-de2a-4e66-8e05-c178d87ba375",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-2.json+codex",
+    "fills": "486237fd-371c-4395-9da4-dd0418b2af5f"
+   }
+  }
+ },
+ {
+  "id": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-2.json+kid_judge_ai",
+    "fills": "3688f9f0-057a-418b-abba-831a265f6f0e"
+   }
+  }
+ },
+ {
+  "id": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "claude": {
+     "actor": "ai:claude-subagent:replace-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "7쪽 글 전부 읽음 — 게으른 용이 고추를 먹고 불을 뿜어 등대가 되는 유쾌한 이야기. k1 'didn't want win'(to 누락) 1곳 외 훼손 없음. k1·3·5·7 그림은 일관된 손그림 채색 삽화.",
+     "file": "scripts/play/curation/runs/20261219-replace/cand-review-3.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "어린 용이 연습을 통해 불을 뿜고 배의 길을 밝혀 주는 성장 동화로, 위협적이거나 잔혹한 묘사가 없다.",
+     "flag_pages": []
+    }
+   }
+  }
+ },
+ {
+  "id": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-3.json+codex",
+    "fills": "96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6"
+   }
+  }
+ },
+ {
+  "id": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-3.json+kid_judge_ai",
+    "fills": "52ac5857-f96c-4446-b8bb-068443891f83"
+   }
+  }
+ },
+ {
+  "id": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-3.json+kid_judge_ai",
+    "fills": "e4a0f22b-7744-4dfd-8b00-697322eca512"
+   }
+  }
+ },
+ {
+  "id": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-3.json+kid_judge_ai",
+    "fills": "6f012016-832e-4256-8acc-029a3d3f0485"
+   }
+  }
+ },
+ {
+  "id": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-3.json+kid_judge_ai",
+    "fills": "bb0bd7fd-f2d4-4aa4-a8be-de720d5b1ba0"
+   }
+  }
+ },
+ {
+  "id": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T12:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-replace",
+    "stem_loop": null,
+    "basis": "replace_20261219:cand-review-3.json+kid_judge_ai",
+    "fills": "4a7d0990-4ec1-4925-91db-16b051062235"
+   }
+  }
+ }
+]

@@ -1,0 +1,46 @@
+{
+ "active": 492,
+ "stem": 154,
+ "byStageType": {
+  "2:story": {
+   "n": 127,
+   "stem": 24
+  },
+  "3:story": {
+   "n": 82,
+   "stem": 18
+  },
+  "4:info": {
+   "n": 13,
+   "stem": 10
+  },
+  "3:info": {
+   "n": 27,
+   "stem": 25
+  },
+  "1:info": {
+   "n": 45,
+   "stem": 23
+  },
+  "4:story": {
+   "n": 40,
+   "stem": 12
+  },
+  "0:info": {
+   "n": 2,
+   "stem": 1
+  },
+  "1:story": {
+   "n": 110,
+   "stem": 14
+  },
+  "2:info": {
+   "n": 35,
+   "stem": 27
+  },
+  "0:story": {
+   "n": 11,
+   "stem": 0
+  }
+ }
+}
