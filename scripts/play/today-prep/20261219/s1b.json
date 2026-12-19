@@ -19,7 +19,7 @@
    "type": "story",
    "bundle_id": "849a0a69-4b6e-4134-8e9c-45fe62ae1ce8",
    "bundle_revision": 2,
-   "bundle_sha": "554709ccb33498eade5c22d9388a19f1a0c38b3098b6ab7a5476391263accedb",
+   "bundle_sha": "64eee177f1943583e6a3f4eb0a3d67d68866b49b97eefca28522a5c58a4d11fa",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -276,7 +276,7 @@
    "type": "story",
    "bundle_id": "9a6e16b1-8976-450d-92f5-925e707c285e",
    "bundle_revision": 1,
-   "bundle_sha": "b83d4aa2001628bbb080b42d2c8efb7692f9b1b97782ebc61d4bffcac51a8d41",
+   "bundle_sha": "92d883f9489ec35bde0b78b43842d2bb44bff19d5fdd05eb76f76a69a9c0fce3",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -565,7 +565,7 @@
    "type": "info",
    "bundle_id": "97b93b5f-2d08-4769-81da-0dbafcb0f1af",
    "bundle_revision": 2,
-   "bundle_sha": "97bd027477035f0d87145c992776803d8e45b02c620c8ffdfffae48c0e52d09c",
+   "bundle_sha": "a174073f9575de9708bcdb203cfb95aaa91c17b1e82deb0477af515e1c235c20",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -829,7 +829,7 @@
    "type": "story",
    "bundle_id": "a10cc320-97b9-4d39-9b7f-273d6d5e76b3",
    "bundle_revision": 1,
-   "bundle_sha": "89399f59f2f103b6196b0d36298b9fae6fa98b859e2b8cca6fc3ec171e7552a1",
+   "bundle_sha": "f6c1c898005b9a217c60f15497c90bf22d1e0c6f6eb027335adb60ff7160dd14",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -891,7 +891,7 @@
     },
     {
      "page": 5,
-     "text": "I have looked in every room, l have looked under every book.",
+     "text": "I have looked in every room, I have looked under every book.",
      "words": [
       "i",
       "have",
@@ -899,7 +899,6 @@
       "in",
       "every",
       "room",
-      "l",
       "under",
       "book"
      ]
@@ -1032,7 +1031,7 @@
      "evidence": "found my dear yo-yo",
      "choiceAlts": {
       "2": "Not on the sofa. Not under the cot.",
-      "5": "I have looked in every room, l have looked under every book.",
+      "5": "I have looked in every room, I have looked under every book.",
       "9": "Oh Granny! Thank you so much! You have found my dear yo-yo!"
      },
      "why_ko": "9쪽 할머니가 요요를 들고 아이가 안김. 2쪽 아이 혼자, 5쪽 책 더미"
@@ -1064,7 +1063,7 @@
      "evidence": "came back from her walk",
      "choiceAlts": {
       "1": "Not here, not there. Where have you gone?",
-      "5": "I have looked in every room, l have looked under every book.",
+      "5": "I have looked in every room, I have looked under every book.",
       "7": "Soon granny came back from her walk. \"Look what I found in the park.\""
      },
      "why_ko": "7쪽 공원에서 요요 든 할머니. 1·5쪽엔 할머니 없음"
@@ -1152,7 +1151,7 @@
    "type": "story",
    "bundle_id": "75e561fe-c73f-4aed-afb9-185949b2397d",
    "bundle_revision": 1,
-   "bundle_sha": "c65a2b967faf7326bcaffab2acba7c6d227fcf63df987f402566a0f7ebc15bf1",
+   "bundle_sha": "4bbc0753bddf303634c1f21d377251f9841d6d54ea35926abb6299ea59aca5f9",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -1411,7 +1410,7 @@
    "type": "info",
    "bundle_id": "4a061fdd-a661-4df8-9ddd-281eac8ac584",
    "bundle_revision": 2,
-   "bundle_sha": "abe0b926b76c8049025290d4d831795681260e198e17b477a30b1dac47d8e86f",
+   "bundle_sha": "da8ad595db71f658179ed4da24253e57d3f7f3a3ae3d537e7bcc1505c8727404",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -1659,7 +1658,7 @@
    "type": "story",
    "bundle_id": "330e879d-9572-4d3b-bee4-b7e91ef77c1c",
    "bundle_revision": 1,
-   "bundle_sha": "b4c66330400eff152ce4f8022211a86022886599952d4fff32850b4d4147528a",
+   "bundle_sha": "3c97a0291ce4a62375f940842174e7a496f57aafba026152733fd03079a4c218",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -1871,7 +1870,7 @@
    "type": "story",
    "bundle_id": "d04ca929-fa84-4b0e-8215-b4ef625bab51",
    "bundle_revision": 1,
-   "bundle_sha": "b0cd41f05313281ad8de65d4d4b358ab6900ffe852eb51dff40afd6c3b3d17f7",
+   "bundle_sha": "55c6c8d93c8c3f5630d7a597e98d7bfff36551ce20efd05f234b5ce16c470e3b",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -2261,7 +2260,7 @@
    "type": "story",
    "bundle_id": "7e37fe3b-422d-4dbc-9e8b-22a39dc4d526",
    "bundle_revision": 2,
-   "bundle_sha": "8abc3ff6bd340c9371cb88287265217e6630f8e36c4c14ac839a8d150e758b53",
+   "bundle_sha": "a1488e32f1f36a67a1adf2aa5177edd53c1270b2ae18e07a521e42916efac86a",
    "blank_illustrations": 2,
    "page_words": [
     {
@@ -2547,7 +2546,7 @@
    "type": "story",
    "bundle_id": "2db9db5c-68ef-40d4-923f-8aad8c7cf081",
    "bundle_revision": 1,
-   "bundle_sha": "16ae66233e29d9d693c64099ccaf53fafad0ae5286546eb956f47e966bf3a559",
+   "bundle_sha": "ccae6598fa715fdfddfcc8576faee60d4493f78fe119b0a3919cd5f48c3c2282",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -2797,7 +2796,7 @@
    "type": "story",
    "bundle_id": "a0923d27-1e02-4309-bddf-18f89c1fb33f",
    "bundle_revision": 2,
-   "bundle_sha": "8b05ec5142678c2a7c9d6ac64d01d0d3489ae4141cbd27a3f96c7608ef3bff1f",
+   "bundle_sha": "293ce3157f014b8ea6611b4146613dbe70239fa6ada135921ef20c48f40408ca",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -3028,7 +3027,7 @@
    "type": "story",
    "bundle_id": "9c7290c0-862f-434b-a09d-f4300ec8701b",
    "bundle_revision": 2,
-   "bundle_sha": "a073afcfb3e0d763d7b11bff350dfbb68936cfea7088152e944c4a746bc7dcda",
+   "bundle_sha": "acc8bf208f024b0c80cbb78e2d9fec316a940784761dde68714523ca4b6febdb",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -3308,7 +3307,7 @@
    "type": "story",
    "bundle_id": "f0ede73f-c582-4e73-be47-b9e8a64c968d",
    "bundle_revision": 1,
-   "bundle_sha": "fe71ab61e65ce311ea4e275d606b202a61116935a296ecacaaca6b5c6c5f8848",
+   "bundle_sha": "5aea3877fa89ba0773f7389bf54ea545b0960ed6751b758aaf952f75080e5916",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -3599,7 +3598,7 @@
    "type": "info",
    "bundle_id": "c7025d80-b54c-4f67-abb5-db00259673c2",
    "bundle_revision": 3,
-   "bundle_sha": "d249489f4fad302255cd960ae23b9e9bb49f762cfb732b37404b6d1ca40e0d1a",
+   "bundle_sha": "420f3e25d0cfb92d53b8a17326772fed84e6ba63ed36c42cd76e31a960b6b090",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -3828,7 +3827,7 @@
    "type": "info",
    "bundle_id": "6cbed16f-e863-4bd2-8702-98b957a8b186",
    "bundle_revision": 1,
-   "bundle_sha": "422c73f48fdcb6c4becc34a2a3843d1da6ca1f77e623dae1835b3b00f31c60b5",
+   "bundle_sha": "6d78982d9561d57097941127fd70e3e73ce48e6ba0a7824bc27e1b51c09df581",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -4040,7 +4039,7 @@
    "type": "story",
    "bundle_id": "7146f6da-13cd-451c-9a6b-b4a39d164db4",
    "bundle_revision": 1,
-   "bundle_sha": "776675da144197fbdfbb4696ccfcd3a03261bd89dd5117508e97ca61642d7af9",
+   "bundle_sha": "9d9b222a6aaa26f3e5d0d3114aac78d8961b076a1360c7617e2c3280647fb3a7",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -4322,7 +4321,7 @@
    "type": "story",
    "bundle_id": "b4f0cfb4-1e00-4ded-ad43-71b9f6e6caa9",
    "bundle_revision": 1,
-   "bundle_sha": "0bfacaa53c3d2a7e1b4f805ec1f66c701ddb665f94a54c48e90a568454f7b32d",
+   "bundle_sha": "86c552d72db173c9d809284448784f6764708384472f0948e2ea34c6620d7cc5",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -4598,7 +4597,7 @@
    "type": "story",
    "bundle_id": "43b532a8-02cd-4fcf-8bd6-518a0741930b",
    "bundle_revision": 1,
-   "bundle_sha": "82e0a7e921b17f7407c94c5185b16af6ea4493e9e6ca87df8ff5d4b7345207f3",
+   "bundle_sha": "a5f42974d4cca30bc12dcd46f82ee724e9f523d6bc1d442b7ed77be829c4c029",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -4940,7 +4939,7 @@
    "type": "story",
    "bundle_id": "fa403f39-21e8-4bb1-908a-7fbefdfab27d",
    "bundle_revision": 2,
-   "bundle_sha": "0150ea1bdf685ee344696e5bdc7a209f0d70fffebf921f0fcd1a49190cbf49f1",
+   "bundle_sha": "950d4292cfe2068446711bfb81e4b973cd054aa085ecd6d809899978e6e3f654",
    "blank_illustrations": 3,
    "page_words": [
     {
@@ -5050,11 +5049,17 @@
     },
     {
      "page": 8,
-     "text": "What is it?",
+     "text": "What is it? It’s a baby just like me!",
      "words": [
       "what",
       "is",
-      "it"
+      "it",
+      "it's",
+      "a",
+      "baby",
+      "just",
+      "like",
+      "me"
      ]
     }
    ],
@@ -5189,7 +5194,7 @@
    "type": "info",
    "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
    "bundle_revision": 4,
-   "bundle_sha": "a2221acc8bcc55e7a034578d97b7ec8320174812177eb063b2fc2eca733d6103",
+   "bundle_sha": "e758ce30b1a7297b218ea3f7606294fe15a73c206207511b13a36fd15db80a66",
    "skipped_reason": "이미 영어 질문 파일(book-question-lines/stem/corrections)에 있는 책 — 다른 작업 진행 중"
   },
   {
@@ -5200,7 +5205,7 @@
    "type": "story",
    "bundle_id": "323c8e7a-c328-4fc5-bb19-aa547f0beb17",
    "bundle_revision": 2,
-   "bundle_sha": "3ee93b7e97feae891a6154c60ad39a100254532f41fe1f3bbcdab851f8441d25",
+   "bundle_sha": "7b4298936f38602ba0bec2c067f3d7da108fa24f6bc41019da43504022d72a94",
    "blank_illustrations": 3,
    "page_words": [
     {
@@ -5440,7 +5445,7 @@
    "type": "story",
    "bundle_id": "71cfd569-375a-4845-9889-eb7660de0d08",
    "bundle_revision": 1,
-   "bundle_sha": "751eca9b5d8d909489505f8ebed2d17ec719176fd08ad95ff200e4422d53b9f8",
+   "bundle_sha": "8e25b44115ba90e666f74895c982dcbab19db95745ebe7136f1787d45c86b373",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -5682,7 +5687,7 @@
    "type": "story",
    "bundle_id": "49528db2-fab8-436c-9ed3-8c3235a9bd71",
    "bundle_revision": 1,
-   "bundle_sha": "fffc5fbd84eed62593defcd254763d5c28112aa2cbc0484fddd62691a9bc3a21",
+   "bundle_sha": "57791fbf34be2ddff47871b7f7a7113a950f399d31cc9ff9678f1465650ff441",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -5962,7 +5967,7 @@
    "type": "info",
    "bundle_id": "d2169bf8-e276-4096-9cd7-d4babac0d226",
    "bundle_revision": 1,
-   "bundle_sha": "f2a96c8ea74ae79eb5772f0930db1ddfbd52dbc39038882bbe3365276e8b5e30",
+   "bundle_sha": "5e6fab6e57d258985c2731d15a974b1987fb31f076720c3edf4118f55c392f2c",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -6169,7 +6174,7 @@
    "type": "info",
    "bundle_id": "1192cd4c-0dd8-42f8-8930-d47d46d4630c",
    "bundle_revision": 1,
-   "bundle_sha": "295c3db0078a0a078641d38fdc626639ee08ce231a7f4a2766f2e785882d11db",
+   "bundle_sha": "d9ba591bee998323f78785c5d792d2ab2986f0dd8ddd09c4e09748603ce8eaf4",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -6548,7 +6553,7 @@
    "type": "info",
    "bundle_id": "288279f6-eb08-44c9-af5a-3c8d03108165",
    "bundle_revision": 2,
-   "bundle_sha": "982af4b8792b3a2663d664feb0e354d7565e5ede76e55e42fb364a0a42eb99de",
+   "bundle_sha": "34ab842019d0336101b04ddb19ec84ee1edbe7c216d31e8907fff04009b37eab",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -6936,7 +6941,7 @@
    "type": "info",
    "bundle_id": "94aae23d-94d8-4da4-9e78-db825ab904b2",
    "bundle_revision": 1,
-   "bundle_sha": "adab0504fcb373b5cb365c9f65d36b00b23389fa412e824262e44494e2670001",
+   "bundle_sha": "3aea7de84f402ec1a44741e8bf43e178853c7a4851deb94622c4c80241ba933c",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -7174,7 +7179,7 @@
    "type": "story",
    "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
    "bundle_revision": 3,
-   "bundle_sha": "533c1afc1cfbbce3c929a2bb996b0723eba806a1fb11b17ac1c9717ee570d88f",
+   "bundle_sha": "c25fe79c43e0f4985e8f3bae1c36820f73f59ab9a5ef217048a16256912063bf",
    "skipped_reason": "이미 영어 질문 파일(book-question-lines/stem/corrections)에 있는 책 — 다른 작업 진행 중"
   },
   {
@@ -7185,7 +7190,7 @@
    "type": "story",
    "bundle_id": "bdf2ed5b-661c-4963-9d8f-99c9b7e55e3c",
    "bundle_revision": 1,
-   "bundle_sha": "a05a7f29e6bf9be55ed7e85e3108f269eb5017258e6d98d52a0a8c1497d52dda",
+   "bundle_sha": "d3414e6861039be8da90ef4c39398a27260a890d8ab4292875010cf7295f9a94",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -7406,7 +7411,7 @@
    "type": "story",
    "bundle_id": "f5fa3450-3e85-4727-8559-fa31609930c0",
    "bundle_revision": 1,
-   "bundle_sha": "2ede47cc154ef8d643fd9a01a972289f4a35283ee73e1072824f21426ee4a932",
+   "bundle_sha": "73a3e38a2c8ab28ce60f4b3e4b766ce78a8e64b3d2a074cb9d818311ee2eaf0e",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -7708,7 +7713,7 @@
    "type": "story",
    "bundle_id": "56447061-050f-4efd-95a8-1dd0f3ebb262",
    "bundle_revision": 1,
-   "bundle_sha": "5ab1c92cc6f0d63b736c7eab1501d56aed77cb34f27ef06e83eed54279610c47",
+   "bundle_sha": "8218030af0fec67f32b53d6ca3f82d3c5c66264db0db075131a8ae8cf47f98ef",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -8039,7 +8044,7 @@
    "type": "info",
    "bundle_id": "e484deba-5f26-4f69-a718-f53b357463e7",
    "bundle_revision": 1,
-   "bundle_sha": "29933dad7bf888f2c8ec8aedfa21819e2d56a2488a08a3dc20d7ff45b021be80",
+   "bundle_sha": "37fecf1c2beccd7e7218229fa31660cbad5e2342789c2a4bea45bb928abda245",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -8240,7 +8245,7 @@
    "type": "story",
    "bundle_id": "2886cb36-990e-4a23-a74b-661dc5bba995",
    "bundle_revision": 1,
-   "bundle_sha": "9b8f7339c691515f30d40d4570470a191daf206565fa3b8d2075d7124a7a8b85",
+   "bundle_sha": "29439b80bb834c84c76d9dc0862bf236a18d3ba41ac16abc89cf8a7e3d308d22",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -8558,7 +8563,7 @@
    "type": "info",
    "bundle_id": "b6cfb404-6387-4c3b-8975-6f6561cdc554",
    "bundle_revision": 2,
-   "bundle_sha": "345c7ced68cb247191d71f16810ddd1af69654c5694f32b04fb687f38db1052b",
+   "bundle_sha": "c9797f919a27877aeca24231c79de9c3a7dfa0a97cd013056a1fd8b9b4d08968",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -8812,7 +8817,7 @@
    "type": "story",
    "bundle_id": "b5be1ac8-b04a-4a9b-9d57-f4fcf46229ff",
    "bundle_revision": 2,
-   "bundle_sha": "b297cf8ba9259345939064ea24680b921f347c99d33a9e629f8abb5b435d8d27",
+   "bundle_sha": "0eb9a101c55a7b5a6d4c0bcf522f991a7686738c982544958de830e0df0b359b",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -9022,7 +9027,7 @@
    "type": "story",
    "bundle_id": "1ed24324-b1cc-4a40-9451-4e7dd63cb0b1",
    "bundle_revision": 1,
-   "bundle_sha": "0b0cf53ab72bb50f6f66fd6a50f550e3fe27602fb91a92fefb99c9e62fd65a59",
+   "bundle_sha": "5cb25528d8eeb6e3a721d4589570429ff8edd4dac3fe5a8d374495178924247d",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -9317,7 +9322,7 @@
    "type": "info",
    "bundle_id": "5e5f22a6-8a6f-4dc7-91d4-d61cca79f180",
    "bundle_revision": 2,
-   "bundle_sha": "60abf73d5ce1c5cf4a3da124dbb987b95fef575cba32d9bffa3d48674a99fafc",
+   "bundle_sha": "05475742c12832de693e9ef8f05856a1a1ab45acbe1d0484f44bc88211c25737",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -9602,7 +9607,7 @@
    "type": "story",
    "bundle_id": "377f5857-fe75-4701-96cd-c0da0fb61a45",
    "bundle_revision": 2,
-   "bundle_sha": "d38aa493093b3adba52a21c2b89b87a8f2b66d744be20ec0235833f4843c5408",
+   "bundle_sha": "0feaa9a4f09bf512a5de4fd363cd077c0d6ba077415bd493b2176fb0146160ca",
    "blank_illustrations": 4,
    "page_words": [
     {
@@ -9618,11 +9623,11 @@
     },
     {
      "page": 2,
-     "text": "me! Wait for",
+     "text": "Wait for me!",
      "words": [
-      "me",
       "wait",
-      "for"
+      "for",
+      "me"
      ]
     },
     {
@@ -9667,7 +9672,7 @@
     },
     {
      "page": 8,
-     "text": "I had a . good day",
+     "text": "I had a good day.",
      "words": [
       "i",
       "had",
@@ -9690,7 +9695,7 @@
      "choiceAlts": {
       "4": "Eeee! It’s cold!",
       "6": "Come eat!",
-      "8": "I had a . good day"
+      "8": "I had a good day."
      },
      "why_ko": "4쪽 바닷물 속에서 놀라는 사람들. 6쪽 모래 위 도시락, 8쪽 차 안"
     },
@@ -9704,7 +9709,7 @@
      "answerPage": 6,
      "evidence": "Come eat!",
      "choiceAlts": {
-      "2": "me! Wait for",
+      "2": "Wait for me!",
       "5": "Go away!",
       "6": "Come eat!"
      },
@@ -9807,7 +9812,7 @@
    "type": "story",
    "bundle_id": "926a4cb8-f735-43d9-a687-f474e575fee3",
    "bundle_revision": 1,
-   "bundle_sha": "5005ef1f864af098e983b023fbff3d7d2beee682a3a19a3f61b6dec5db5d9961",
+   "bundle_sha": "242bc50652fe91ad54cd6386d2afe17f1d7d0e49eced3e00757f1e72c33e63a7",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -10037,7 +10042,7 @@
    "type": "story",
    "bundle_id": "0f569456-1706-42e4-b40b-fdab9b98de10",
    "bundle_revision": 1,
-   "bundle_sha": "675b4402c99a68bc19a031322b64fd3db73c84ac2e39acb82b32609588c7dae4",
+   "bundle_sha": "efc56104f94112d239261efbb66e7a2ec942a21632cc29a82e7269ce9824e22b",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -10291,7 +10296,7 @@
    "type": "story",
    "bundle_id": "34a49ab7-56db-45b6-a528-9adaca00ccd1",
    "bundle_revision": 1,
-   "bundle_sha": "3411ca641f715be423f4aaf6138e059dbfe58557c905b266d6d0b33c946ad777",
+   "bundle_sha": "c5c85200c14210d1556f65a49eb7bf301899af6790345b1d1b591ef1ff4db96e",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -10509,7 +10514,7 @@
    "type": "info",
    "bundle_id": "6891eab2-85c0-47ee-a455-ef21688a2835",
    "bundle_revision": 1,
-   "bundle_sha": "ab7dced7d76b5861b3e79cdffaba5c1eddadbf3bc9a5268ead376a0a4803eb35",
+   "bundle_sha": "d0fc71fe11e2f27d10e473e2505d58675486c20778175471e718340748dd5717",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -10860,7 +10865,7 @@
    "type": "story",
    "bundle_id": "a312b674-b6b7-403e-b534-507b55b43a82",
    "bundle_revision": 2,
-   "bundle_sha": "30310749ecc202bc63f00c5db46e8ffacb3148a0f52f6f241cdd040c73236082",
+   "bundle_sha": "94270b5e117e08183a896f3cee821f003fb629ba510ef3a541bccec18b318683",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -11150,7 +11155,7 @@
    "type": "story",
    "bundle_id": "e7b7c424-1a30-4b59-a14f-75287be48dbc",
    "bundle_revision": 1,
-   "bundle_sha": "fee8d7e77388c0b3526147abc82176876ba7ec33be5dcc84ff88b384fb065daa",
+   "bundle_sha": "ecf957d265810b8af0af55f05680a44669624d7f3407fa7a6e5d3fed7d89da9b",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -11524,7 +11529,7 @@
    "type": "info",
    "bundle_id": "3cacd7fc-6584-41ca-88fb-fa31abfae6e8",
    "bundle_revision": 1,
-   "bundle_sha": "95f9dcad6666fa7d76c0a1a6b9fb76ce08ebe0cf82cc8e8695b4f1d77128b77e",
+   "bundle_sha": "980b7e6cc1763109d9aaed26c8de11d6330a78b658c852edf6d25b8d391eff55",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -11927,7 +11932,7 @@
    "type": "story",
    "bundle_id": "4daab998-4221-4e07-ba22-110c59e07327",
    "bundle_revision": 1,
-   "bundle_sha": "787e49e850f28383451c63f3965ca272bcb195caa4fd987dac35a625cf0e0a01",
+   "bundle_sha": "aad67e94778b0e278dee96bb24bbbafffb6c44eda7fc5e61fbb9ee4ebdd78161",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -12177,7 +12182,7 @@
    "type": "story",
    "bundle_id": "3dca8448-a7c9-4327-8892-ba9eddd57302",
    "bundle_revision": 1,
-   "bundle_sha": "56e835fd7e48eeccafe7bb3424057a2c7cc657966080840b93d187db9c9fede4",
+   "bundle_sha": "deb0890d0d7499dd0530c6dd0e8ccc107a7951bd71c5ead5758befb4845310c0",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -12589,7 +12594,7 @@
    "type": "info",
    "bundle_id": "418b78b9-f7d1-4195-965b-85c11825b347",
    "bundle_revision": 1,
-   "bundle_sha": "f8174aed9f2e9d510053b1cb68932993b6ce69cb2790694b329711e04a03c48b",
+   "bundle_sha": "f96ba58b83b7d37b19f237f2cf4d34b1d2985165a4d63cc22ac919e4167709b1",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -12862,7 +12867,7 @@
    "type": "story",
    "bundle_id": "e7cea29b-04f3-457a-8d06-ad48d2d9b21f",
    "bundle_revision": 2,
-   "bundle_sha": "868e3ca24d1871c531b2078147afeabeb8d51aedca0baf16baed843ca42367a5",
+   "bundle_sha": "905bfa21cc785333406e7d2a0a436e30f833ca2b1ed89cc5afc7ccb80aaf5e99",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -13160,7 +13165,7 @@
    "type": "story",
    "bundle_id": "4f9e383b-4758-4717-b385-677f37854f2d",
    "bundle_revision": 1,
-   "bundle_sha": "2962103ff3687c6357ffccfc4c6d53b621553bd072ec5c77a1b7634a3ba1065c",
+   "bundle_sha": "4a6b959fe1dae4ecd7e6c172482e69bd8ec68962d099a9228037c7bfd0d2dd87",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -13377,7 +13382,7 @@
    "type": "story",
    "bundle_id": "b9de01d5-cc44-4085-ad42-76e0a0f92847",
    "bundle_revision": 1,
-   "bundle_sha": "79f048e23d4a19ebab84c62b85b91932f2ebf41c1a7643ef92f691a3a1ab6214",
+   "bundle_sha": "4edaf157d891094fc14422c889f122191b60d0e0688ce397848c8dbd6c16f33a",
    "blank_illustrations": 2,
    "page_words": [
     {
@@ -13682,7 +13687,7 @@
    "type": "info",
    "bundle_id": "5d1e94dd-3272-4f93-a413-08b8eb7d51c0",
    "bundle_revision": 4,
-   "bundle_sha": "4393b6403cb18c2630b79b54cf7f2c2f7928af3af9e6b7692e34c8089649f230",
+   "bundle_sha": "3a296da1792996e0ac170e40c82269aa3518edadf822ee56fb63be45924fbdc5",
    "skipped_reason": "이미 영어 질문 파일(book-question-lines/stem/corrections)에 있는 책 — 다른 작업 진행 중"
   },
   {
@@ -13693,7 +13698,7 @@
    "type": "story",
    "bundle_id": "5b5a1a8c-07d8-44fe-bd23-0c01088e000d",
    "bundle_revision": 1,
-   "bundle_sha": "a2fd9ad67c96d873a8fc9d9634efd091481f0a8cc3964253aa6254b9f1dc2bc3",
+   "bundle_sha": "4fe5f32cecb2521a541736cade8f230932cdfad3c8cf58b202a95fe036d6ab71",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -14122,7 +14127,7 @@
    "type": "info",
    "bundle_id": "6f527280-71f4-43a2-8d8e-886f15f77eb4",
    "bundle_revision": 1,
-   "bundle_sha": "b3342cb667493ef7fd81b8719753f6ce366a7245a3d8e76445d64826355a9d09",
+   "bundle_sha": "c65c5463f5bd342246d297e11f557ca4ab4cf2790530eac5fe3d33edd938f0f0",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -14313,8 +14318,8 @@
    "stem": true,
    "type": "story",
    "bundle_id": "5ff50f6b-9fa0-4735-994b-cfb9d34f8422",
-   "bundle_revision": 2,
-   "bundle_sha": "f2152e0c9d310bfa6704cfe4c8e5ee60b714ce2fee1066145262ef6b7819165d",
+   "bundle_revision": 3,
+   "bundle_sha": "8eff0bae5b6eb99e680b81dc6bc1088709cface6781f4e1049c45de589bba3cf",
    "skipped_reason": "STEM 10권·승인된 책(Bed-Time Stories) — 다른 작업 진행 중"
   },
   {
@@ -14325,7 +14330,7 @@
    "type": "story",
    "bundle_id": "47254014-064a-4a0b-93fb-364aa976b8bf",
    "bundle_revision": 3,
-   "bundle_sha": "8ebb9647a98594ac19242a776b8f844b26762a1bb0c32f47d08a73cfb3f715d6",
+   "bundle_sha": "aaab310d0c3e3ef5906550beb6c50686cc324ac038b4d61f4310f8bf1ec20b66",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -14615,7 +14620,7 @@
    "type": "story",
    "bundle_id": "41ffc1a1-724b-4ffc-be27-bfe8243f42c4",
    "bundle_revision": 1,
-   "bundle_sha": "99604d42724f7a25b025e00c4cd43345c10abcb7e0977b81de82a30ec6a73c71",
+   "bundle_sha": "84baf4e1fd322d31ca37b83fa1de6f3da0453eb15575d976d0cc79eb7d153d46",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -14863,7 +14868,7 @@
    "type": "story",
    "bundle_id": "d78525cd-bf64-4b54-8b8f-c004befd4a93",
    "bundle_revision": 1,
-   "bundle_sha": "3ac1620bd8cc3a206a6830fc1c5a6d40be7f24a2744ab75a76dff2933864ad54",
+   "bundle_sha": "02ca8a0982d16df62af9c1d491bd7207bc567368ef354f57b16ea49e23d06cf6",
    "blank_illustrations": 2,
    "page_words": [
     {
@@ -14999,12 +15004,11 @@
     },
     {
      "page": 9,
-     "text": "Makhulu nodded. “T his stone is called a tiger’s eye. You see, this hill gives us special treasures, too.”",
+     "text": "Makhulu nodded. “This stone is called a tiger’s eye. You see, this hill gives us special treasures, too.”",
      "words": [
       "makhulu",
       "nodded",
-      "t",
-      "his",
+      "this",
       "stone",
       "is",
       "called",
@@ -15013,7 +15017,6 @@
       "eye",
       "you",
       "see",
-      "this",
       "hill",
       "gives",
       "us",
@@ -15024,7 +15027,7 @@
     },
     {
      "page": 10,
-     "text": "“Ga-Mohana really is a Hill of",
+     "text": "“Ga-Mohana really is a Hill of Wonders.”",
      "words": [
       "ga",
       "mohana",
@@ -15032,7 +15035,8 @@
       "is",
       "a",
       "hill",
-      "of"
+      "of",
+      "wonders"
      ]
     }
    ],
@@ -15172,7 +15176,7 @@
    "type": "info",
    "bundle_id": "2f82c15c-055f-4c90-aec1-2f5dd7a2a37c",
    "bundle_revision": 1,
-   "bundle_sha": "7b6f4efd3ad344254dca231adaaff7b70f3d4b621bf35a86c6760ba4ff498bbc",
+   "bundle_sha": "9196f50561c5796a4ffadbeee1a60bb33ebc34c62e97c4fef60d638056a23cf0",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -15521,7 +15525,7 @@
    "type": "story",
    "bundle_id": "f153a9cc-7e63-41ff-8f4e-40bed69cbbf9",
    "bundle_revision": 4,
-   "bundle_sha": "0559a039b0d6896582666298c62e4d2f328b1c796584b8e0bc18639d34132917",
+   "bundle_sha": "42d0d5e544c5fcab354b4f348502d1ca33126bfcc8eb2bac6b3dc42e25972e28",
    "skipped_reason": "이미 영어 질문 파일(book-question-lines/stem/corrections)에 있는 책 — 다른 작업 진행 중"
   },
   {
@@ -15532,7 +15536,7 @@
    "type": "story",
    "bundle_id": "b4b0b6f2-0e3a-4a8c-bedd-35caf5733a00",
    "bundle_revision": 1,
-   "bundle_sha": "7fef91cfc8bb051eb36f04f5f9865a38679cf7a392548a9269647dc3b8ff2d57",
+   "bundle_sha": "d76976ae31b49182bbb3e07443ded58f3c225e383921c67bd97a035d7ec3e579",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -15920,7 +15924,7 @@
    "type": "story",
    "bundle_id": "d9605ec1-256e-4ea6-81ef-eae760ae0351",
    "bundle_revision": 2,
-   "bundle_sha": "d18bc44ba02cdbff203af2312b537b8a4d71794ba0d380458c70f85526594c03",
+   "bundle_sha": "08c9346f42e9482759d287b661f776f94833bb12b2f43802811280b3157acf85",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -16208,7 +16212,7 @@
    "type": "story",
    "bundle_id": "0c22261b-ca02-4438-b7a7-0f6186f8749b",
    "bundle_revision": 1,
-   "bundle_sha": "453f17b2bf7e0c0d36863511bc1bd3adde4f5e4facacc9850655eae4a26b54c7",
+   "bundle_sha": "8f0dd78a27d1cf4b6e8acd0901deba3c5248d695c9b501c1d0603eadaeec93cf",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -16571,7 +16575,7 @@
    "type": "info",
    "bundle_id": "75e5be8c-89cf-42ef-b497-aaccc59ba34e",
    "bundle_revision": 2,
-   "bundle_sha": "180bdf1178a3da1f3374fff2511192f6c8cf83b1b3914a09e56c7111797a428d",
+   "bundle_sha": "cc5d785764a9ff69d0557e9012b9949e461fc499fa3c311101ec3ec9ed48c490",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -16782,7 +16786,7 @@
    "type": "story",
    "bundle_id": "cacb1294-9cdf-48c4-826e-91b7c6635e35",
    "bundle_revision": 2,
-   "bundle_sha": "0e59e13d3e469b8b55fb5b9dab13c0e828cdb4d905a7cb1d077a33699c1d0bf9",
+   "bundle_sha": "f15d580980a4bfe3f8baa49d4d465bdaf068ef30c9603ce8b9c154e9abd30b22",
    "blank_illustrations": 2,
    "page_words": [
     {
@@ -17032,7 +17036,7 @@
    "type": "story",
    "bundle_id": "951d2f79-25bf-4405-83e4-c4599e5e931f",
    "bundle_revision": 1,
-   "bundle_sha": "480db853a09fd921abf995fa5faa08a3bd5fa57ab406a7b2d20200271f4ed33a",
+   "bundle_sha": "df57a96a7e38b3cea9391ff5fba79ad92c2f10479229be3c8725237744d39387",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -17286,7 +17290,7 @@
    "type": "story",
    "bundle_id": "0ad6f247-7377-4ae0-b862-99e07849ef23",
    "bundle_revision": 2,
-   "bundle_sha": "7e1db730955ab2e268e3f21979135afadfc637b1c9d0dbbcf7279b958cff6329",
+   "bundle_sha": "579c35bf07101f4dcbb4d8a227fad8342b9c392be63f45f9aeab1b7afe79f15a",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -17605,7 +17609,7 @@
    "type": "story",
    "bundle_id": "2a939ed1-9f59-4b72-9b37-5cd086d53583",
    "bundle_revision": 2,
-   "bundle_sha": "c40bafbf2ae0167069612cffbc429ad1561f5db68326dabff1ad2548714e4ea7",
+   "bundle_sha": "fd8a181596f123836d37981bbceb3915fd29bd3fd548c8ce771ff3f65518068b",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -17889,7 +17893,7 @@
    "type": "story",
    "bundle_id": "c2e3a247-a6e9-41ef-9164-cc124cbecb7a",
    "bundle_revision": 1,
-   "bundle_sha": "a121859e7f0a8b1f3c1cbf0f3ecf61f464ec6b1558ad981d0e54f01e8e240791",
+   "bundle_sha": "3cba580908650602f2320033a5258aff43ca58f53d6aeed61188162b9f64e241",
    "blank_illustrations": 2,
    "page_words": [
     {
@@ -17969,9 +17973,33 @@
     },
     {
      "page": 7,
-     "text": "h",
+     "text": "“I want a Nandi-sized glass submarine to see the creatures at the bottom of the ocean! And a pet giant squid to do water ballet there with me!”",
      "words": [
-      "h"
+      "i",
+      "want",
+      "a",
+      "nandi",
+      "sized",
+      "glass",
+      "submarine",
+      "to",
+      "see",
+      "the",
+      "creatures",
+      "at",
+      "bottom",
+      "of",
+      "ocean",
+      "and",
+      "pet",
+      "giant",
+      "squid",
+      "do",
+      "water",
+      "ballet",
+      "there",
+      "with",
+      "me"
      ]
     },
     {
@@ -18167,7 +18195,7 @@
    "type": "info",
    "bundle_id": "7df3c6ce-fdfe-40cc-ad79-36faf8ccac36",
    "bundle_revision": 1,
-   "bundle_sha": "27e8d6910a62111c1e6c881f880d32b6b9c5af568bbcb4a1504c05b4aff4f8e6",
+   "bundle_sha": "bd3b46c6f2607e95c7f619d5a6ee0407ff56368806c0d8854440d337982220f3",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -18543,7 +18571,7 @@
    "type": "story",
    "bundle_id": "eb5d0736-1a55-45ee-9e6b-9e72cad62cee",
    "bundle_revision": 1,
-   "bundle_sha": "282b444274651e55fcb661b5713fb8104e06feed62f9a5bb284f673328e76bce",
+   "bundle_sha": "346865bbdc98efd3a767740bcd4a4f7694f4d847330b7bf8ed6434eb3978f354",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -18866,7 +18894,7 @@
    "type": "story",
    "bundle_id": "340e02c6-08bb-4440-bce6-71db50520dfb",
    "bundle_revision": 1,
-   "bundle_sha": "00c94a4639dff708ddecd91aace204b87fe2e2190f1c4467d4583d7602cf2658",
+   "bundle_sha": "2d7e6bdf9d4b336cab3a6ef094aa7ca3191db605de22749fafda2a943918d351",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -19219,7 +19247,7 @@
    "type": "story",
    "bundle_id": "36a68456-6040-442c-a8ff-fa8ab494f48a",
    "bundle_revision": 1,
-   "bundle_sha": "b21d72c0ae6555015da1f9472b15d94996f83345edb80a956ee1ccf4aaf15a14",
+   "bundle_sha": "0df1b669802a27a2a8b72af477c41303dd90733f26bae0733d30f69a01f5b290",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -19442,7 +19470,7 @@
    "type": "info",
    "bundle_id": "886ec118-8088-4773-9bb8-4efba4c6c34e",
    "bundle_revision": 1,
-   "bundle_sha": "4aac6febca931b400ed0cadbab06384fa6be8fd072b3a0bc0911afe777097e05",
+   "bundle_sha": "66fec14910a75babe5bdb57cbf950caf3a80cd510f0f2a011fef3610578caebb",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -19641,7 +19669,7 @@
    "type": "story",
    "bundle_id": "88a59c24-df59-43a6-bf1f-153c3f378c4d",
    "bundle_revision": 1,
-   "bundle_sha": "8a6b06ec769185969eaca7465818a282b4a6c3ba862d09f4bd78c90b759a11f2",
+   "bundle_sha": "168c2a036435fbf400f556782a4790d063112611dd80ebafff508f897da102bf",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -19935,7 +19963,7 @@
    "type": "story",
    "bundle_id": "eb755c50-9fcd-4983-a066-e9039a757fcc",
    "bundle_revision": 1,
-   "bundle_sha": "2f479e4ac4da8853e0e5a038c371a051812938db26467e56101426c4762e92ce",
+   "bundle_sha": "43eaaba4448c82fbd6425e8d02a59a628e164e60c6f599093aa01c7c204b5541",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -20137,7 +20165,7 @@
    "type": "info",
    "bundle_id": "8b75c212-3b8e-47d8-bf19-83246284d3fb",
    "bundle_revision": 1,
-   "bundle_sha": "ed8c999449ce9993ba58511b9c58270e31cb0375145c536555bb660115c23193",
+   "bundle_sha": "f576e0b16d94972d498e7f7741fb8bdc44fdd9ed655762a4fb6a99d1bb392b57",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -20321,7 +20349,7 @@
    "type": "info",
    "bundle_id": "032b6c95-d1d7-4d67-a1c2-433f17780575",
    "bundle_revision": 1,
-   "bundle_sha": "8f9baa67e3c9fcd2d523cd515444a52da8e8a7254d89447e30123e22237a1416",
+   "bundle_sha": "33d1a11c5acf38826811fa8121e465ac7164f43d385f1a05c04b3ecb91a9520d",
    "blank_illustrations": 1,
    "page_words": [
     {
@@ -20604,7 +20632,7 @@
    "type": "story",
    "bundle_id": "6d9fd62a-fb31-4a3a-b82f-58ec73c2f1fd",
    "bundle_revision": 1,
-   "bundle_sha": "90faee9687098a16b104d2e91fa5454c2e43ac56ffe2880582c087485dbe24b3",
+   "bundle_sha": "0a80906a4efc1ce74f7a3ecf2cb0faaae53e459dace3cf1dc7cc8d54244597da",
    "blank_illustrations": 2,
    "page_words": [
     {
@@ -20787,7 +20815,7 @@
    "type": "story",
    "bundle_id": "d22c354a-992b-4a8e-a11e-d26c472703fc",
    "bundle_revision": 1,
-   "bundle_sha": "442cc9f8978ec5f0965f1b86402db9f22a2f3e0e5dcc970e053ae54af37f9a5e",
+   "bundle_sha": "1fb9f60c9d0644e1ca0f30c37955ae1f7c16b8278ce0f0225ef000234cb5396d",
    "blank_illustrations": 0,
    "page_words": [
     {
@@ -21018,7 +21046,7 @@
    "type": "info",
    "bundle_id": "10c06096-24df-4526-a916-5c048bdaf587",
    "bundle_revision": 1,
-   "bundle_sha": "ca515b2261bf22e8f823a7978a2dac24bf06cdd91c75e47bd6c7ddf259c9533e",
+   "bundle_sha": "2187f4307206607ea9e174e8e078d2147f7de7d0dd3755f024cef1c0ef130f75",
    "blank_illustrations": 0,
    "page_words": [
     {

@@ -1,0 +1,2569 @@
+{
+ "generated_at": "2026-12-19T12:25:33.981Z",
+ "generator": "scripts/play/today-prep/20261219/source-textfix.mts",
+ "commit": true,
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "summary": {
+  "books": 50,
+  "written": 50,
+  "dry": 0,
+  "rolled_back": 0,
+  "skipped": 0,
+  "already_applied": 0,
+  "all_locked": 0,
+  "plan_error": 0,
+  "write_failed": 0,
+  "pages_changed": 113,
+  "rerecord_pages": 0
+ },
+ "rerecord_needed": [],
+ "results": [
+  {
+   "bookId": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+   "title": "The Great Tidy Up",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 8,
+     "idx": 7,
+     "before": "z z ‘Now we will polish the floor!’",
+     "after": "‘Now we will polish the floor!’",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "그림 속 코 고는 소리 글자(z z)가 쪽 글 앞에 붙음",
+       "from": "z z ‘Now",
+       "to": "‘Now"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "dae9c82f-f37e-43e7-9d88-7cda176b878c",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "a9ab65de2e6223417a37948c4932c1c2a7a7892caadff4d8e24de435c02617e7",
+    "after_sha": "bd00d3961896b4c2a84e1ed342cc8b3716e3e54c2f9e6be911dd9f5123cd64cb"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 1,
+     "idx": 0,
+     "before": "Transport This is a helicopter.",
+     "after": "This is a helicopter.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "책 제목이 1쪽 글 앞에 붙음",
+       "from": "Transport This is a helicopter.",
+       "to": "This is a helicopter."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "54f30f83-3128-452b-ad43-7c972dc46a98",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "aa2fa79da77a1d8f963b5cde443899736fb7235da20ca892c7dba0c9d76abad2",
+    "after_sha": "12bea69f1a362fac48ddac8edc1af6de814df24fb6b72564a21cef2ebcc0e007"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+   "title": "An Umbrella for Druvi",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 1,
+     "idx": 0,
+     "before": "Druvi the dragonfly has just learnt to fly. She flies near the pond with her friends. They tease the frogs and eat mosquitoes for lunch. 2/12",
+     "after": "Druvi the dragonfly has just learnt to fly. She flies near the pond with her friends. They tease the frogs and eat mosquitoes for lunch.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 2/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "In the evening, Druvi flies to the jungle nearby. She looks at the bird nests and spider webs. She does not see the clouds gather in the sky. 3/12",
+     "after": "In the evening, Druvi flies to the jungle nearby. She looks at the bird nests and spider webs. She does not see the clouds gather in the sky.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 3/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "Plop! A raindrop falls on Druvi’s head. Druvi wants to go back home. But she does not want her wings to get wet. 4/12",
+     "after": "Plop! A raindrop falls on Druvi’s head. Druvi wants to go back home. But she does not want her wings to get wet.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 4/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "idx": 3,
+     "before": "“I need an umbrella,” thinks Druvi. She flies to the Gulmohar tree. It looks like a strong, red umbrella. 5/12",
+     "after": "“I need an umbrella,” thinks Druvi. She flies to the Gulmohar tree. It looks like a strong, red umbrella.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 5/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "The leaves are too tiny. “Too small to even cover an ant,” thinks Druvi. “I need something bigger.” 6/12",
+     "after": "The leaves are too tiny. “Too small to even cover an ant,” thinks Druvi. “I need something bigger.”",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 6/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 6,
+     "idx": 5,
+     "before": "Druvi sees big, star-shaped leaves. “The Papaya tree leaves would make a lovely umbrella,” thinks Druvi. “Oh no, it is letting all the rain in.” 7/12",
+     "after": "Druvi sees big, star-shaped leaves. “The Papaya tree leaves would make a lovely umbrella,” thinks Druvi. “Oh no, it is letting all the rain in.”",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 7/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 7,
+     "idx": 6,
+     "before": "The wind blows strong but Druvi has still not found her umbrella. She perches under a plant but the thin leaves fold up! “How unkind you are,” Druvi says to the Touch-Me-Not plant. 8/12",
+     "after": "The wind blows strong but Druvi has still not found her umbrella. She perches under a plant but the thin leaves fold up! “How unkind you are,” Druvi says to the Touch-Me-Not plant.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 8/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 8,
+     "idx": 7,
+     "before": "Druvi is upset. The jungle is full of leaves. There are thin leaves and fat ones, big ones and small ones. But none are umbrella leaves. 9/12",
+     "after": "Druvi is upset. The jungle is full of leaves. There are thin leaves and fat ones, big ones and small ones. But none are umbrella leaves.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 9/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 9,
+     "idx": 8,
+     "before": "Suddenly Druvi sees a Banyan tree. It does not have star-shaped leaves or prickly leaves. The leaves are not too heavy or too small. 10/12",
+     "after": "Suddenly Druvi sees a Banyan tree. It does not have star-shaped leaves or prickly leaves. The leaves are not too heavy or too small.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 10/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 10,
+     "idx": 9,
+     "before": "Druvi flies towards the Banyan tree. She perches under the leaf. She has found her umbrella! 11/12",
+     "after": "Druvi flies towards the Banyan tree. She perches under the leaf. She has found her umbrella!",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 11/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 11,
+     "idx": 10,
+     "before": "More about dragonflies Dragonflies are great travellers! Some dragonflies – like the Wandering Glider that we find in our fields and gardens – travel across the open seas from India to Africa. They travel more than 16,000 kilometres to cross the Indian Ocean. They start their journey from India in October and reach countries like Tanzania in January. On the way, they stop at islands like the Maldives and Seychelles. Dragonflies cannot fly if they are too hot or too cold. In the morning, they spread their wings to get heat from the sun. In the afternoon, some dragonflies perch with their body raised and their stomach pointing to the sun, to stay cool. 12/12",
+     "after": "More about dragonflies Dragonflies are great travellers! Some dragonflies – like the Wandering Glider that we find in our fields and gardens – travel across the open seas from India to Africa. They travel more than 16,000 kilometres to cross the Indian Ocean. They start their journey from India in October and reach countries like Tanzania in January. On the way, they stop at islands like the Maldives and Seychelles. Dragonflies cannot fly if they are too hot or too cold. In the morning, they spread their wings to get heat from the sun. In the afternoon, some dragonflies perch with their body raised and their stomach pointing to the sun, to stay cool.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기(부록 쪽 자체 제거는 판단 목록)",
+       "from": " 12/12",
+       "to": ""
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "91c9f450-4b49-4b8a-9e2d-b49edb80894a",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "d714cf8b66c73bae1d1601d6bad3d33432a588bc10fe678e8506f96586341cf2",
+    "after_sha": "fa36554faa70b87643a8fd0c39842b26dc1c835b46a14542cb779c0e858c2910"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 1,
+     "idx": 0,
+     "before": "The coconut beetle loves to count. He is counting petals now. One, two, three, four – THUMP! 2/12",
+     "after": "The coconut beetle loves to count. He is counting petals now. One, two, three, four – THUMP!",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 2/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "“Ladybug!” he shouts. “Can you flip me over, please?” The ladybug pushes and huffs and puffs. But she can’t flip the coconut beetle over. 3/12",
+     "after": "“Ladybug!” he shouts. “Can you flip me over, please?” The ladybug pushes and huffs and puffs. But she can’t flip the coconut beetle over.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 3/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "“Cicadas!” she calls out. Three cicadas come to help. The coconut beetle counts his friends. “One, two, three, four. Four is an even number!” Four insects push and huff and puff. But they can’t flip the coconut beetle over. 1+3=4 4/12",
+     "after": "“Cicadas!” she calls out. Three cicadas come to help. The coconut beetle counts his friends. “One, two, three, four. Four is an even number!” Four insects push and huff and puff. But they can’t flip the coconut beetle over. 1+3=4",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기(그림 속 덧셈식은 판단 목록)",
+       "from": "1+3=4 4/12",
+       "to": "1+3=4"
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "idx": 3,
+     "before": "“Lily moths!” calls the ladybug. Five lily moths come to help. The coconut beetle counts his friends. “Nine of you to help me. Nine is an odd number!” Nine insects push and huff and puff. But they can’t flip the coconut beetle over. 4+5=9 5/12",
+     "after": "“Lily moths!” calls the ladybug. Five lily moths come to help. The coconut beetle counts his friends. “Nine of you to help me. Nine is an odd number!” Nine insects push and huff and puff. But they can’t flip the coconut beetle over. 4+5=9",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기(그림 속 덧셈식은 판단 목록)",
+       "from": "4+5=9 5/12",
+       "to": "4+5=9"
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "Seven jumping spiders come to help. TUP TUP TUP. The coconut beetle counts his friends. “Now there are sixteen. Even number!” Sixteen friends push and huff and PUFF. But they can’t flip the coconut beetle over. 9+7=16 6/12",
+     "after": "Seven jumping spiders come to help. TUP TUP TUP. The coconut beetle counts his friends. “Now there are sixteen. Even number!” Sixteen friends push and huff and PUFF. But they can’t flip the coconut beetle over. 9+7=16",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기(그림 속 덧셈식은 판단 목록)",
+       "from": "9+7=16 6/12",
+       "to": "9+7=16"
+      }
+     ]
+    },
+    {
+     "page": 6,
+     "idx": 6,
+     "before": "“Call the lacewings!” shouts the ladybug. Nine lacewings come to help. “Woohoo, that makes twenty-five,” says the tired coconut beetle. “Twenty-five is an...” “…ODD NUMBER!” shout the twenty-five friends. 16+9=25 8/12",
+     "after": "“Call the lacewings!” shouts the ladybug. Nine lacewings come to help. “Woohoo, that makes twenty-five,” says the tired coconut beetle. “Twenty-five is an...” “…ODD NUMBER!” shout the twenty-five friends. 16+9=25",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기(그림 속 덧셈식은 판단 목록)",
+       "from": "16+9=25 8/12",
+       "to": "16+9=25"
+      }
+     ]
+    },
+    {
+     "page": 7,
+     "idx": 8,
+     "before": "Twenty-five friends PUSH and HUFF and PUFF and… FLIP ! At last, they flip over the coconut beetle. 10/12",
+     "after": "Twenty-five friends PUSH and HUFF and PUFF and… FLIP ! At last, they flip over the coconut beetle.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기",
+       "from": " 10/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 8,
+     "idx": 9,
+     "before": "Even numbers end with any one of these digits 0, 2, 4, 6 or 8 Odd numbers end with any one of these digits 1, 3, 5, 7 or 9. 11/12",
+     "after": "Even numbers end with any one of these digits 0, 2, 4, 6 or 8 Odd numbers end with any one of these digits 1, 3, 5, 7 or 9.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기(설명 쪽 자체는 판단 목록)",
+       "from": " 11/12",
+       "to": ""
+      }
+     ]
+    },
+    {
+     "page": 9,
+     "idx": 10,
+     "before": "Count the number of odd things and even things on this page. Do you get an even number or an odd number when you add them? Odd number + Even number =? Even number + Even number =? Odd number + Odd number =? 12/12",
+     "after": "Count the number of odd things and even things on this page. Do you get an even number or an odd number when you add them? Odd number + Even number =? Even number + Even number =? Odd number + Odd number =?",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쪽번호 찌꺼기(활동 쪽 자체는 판단 목록)",
+       "from": " 12/12",
+       "to": ""
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "858e0ebc-7466-4d74-86d1-8ddff6c5f512",
+    "revision": 1,
+    "page_words": false,
+    "before_sha": "4c21a89eeaa9e94a6404abd3d7a0e54928e21cc1fa2d833539c0181b3bc8cd35",
+    "after_sha": "4c21a89eeaa9e94a6404abd3d7a0e54928e21cc1fa2d833539c0181b3bc8cd35"
+   },
+   "status": "written",
+   "bundle_written": false
+  },
+  {
+   "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
+   "title": "The Best Nest",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 1,
+     "idx": 0,
+     "before": "Blue Bird is bored. “I am tried of this nest,” he says. We need a new home.",
+     "after": "Blue Bird is bored. “I am tired of this nest,” he says. We need a new home.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 tried→tired",
+       "from": "I am tried of this nest",
+       "to": "I am tired of this nest"
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "“Look at this lovely next! It is soft and cozy. And we can each have our own bed. “This is the best next for us.”",
+     "after": "“Look at this lovely nest! It is soft and cozy. And we can each have our own bed. “This is the best nest for us.”",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 next→nest",
+       "from": "lovely next!",
+       "to": "lovely nest!"
+      },
+      {
+       "cls": "a",
+       "why": "철자 오류 next→nest",
+       "from": "best next for us",
+       "to": "best nest for us"
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "“Look at this beautiful next. It is so bright and colorful. This is the very best nest.”",
+     "after": "“Look at this beautiful nest. It is so bright and colorful. This is the very best nest.”",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 next→nest",
+       "from": "beautiful next.",
+       "to": "beautiful nest."
+      }
+     ]
+    },
+    {
+     "page": 9,
+     "idx": 8,
+     "before": "“Look at this large next! It even has its own door. This is the best nest of all.”",
+     "after": "“Look at this large nest! It even has its own door. This is the best nest of all.”",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 next→nest",
+       "from": "large next!",
+       "to": "large nest!"
+      }
+     ]
+    },
+    {
+     "page": 11,
+     "idx": 10,
+     "before": "“Look at this next. See how well it has been built. This is the best nest ever.”",
+     "after": "“Look at this nest. See how well it has been built. This is the best nest ever.”",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 next→nest",
+       "from": "Look at this next.",
+       "to": "Look at this nest."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "1eb947eb-766e-41c5-b09e-5e14b02db05d",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "26792c721e03689fa4c680470d2f6b320ab1f8c2bd98519f9f39957a7a2e443d",
+    "after_sha": "60166a4f27f478851fc5ec7e506a72cc3aa852a4fd90c1fc258c50375f6547e2"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "295504f6-bf1a-4be7-8af7-63ff1db09f54",
+   "title": "Rabbit Becomes a Chef",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "“W hat can I do to make these better?\"",
+     "after": "“What can I do to make these better?\"",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "낱말 가운데 띄어쓰기",
+       "from": "W hat can",
+       "to": "What can"
+      }
+     ]
+    },
+    {
+     "page": 11,
+     "idx": 10,
+     "before": "Then, she collected some sticks",
+     "after": "Then, she collected some sticks.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "끝 마침표 누락",
+       "from": "collected some sticks",
+       "to": "collected some sticks."
+      }
+     ]
+    },
+    {
+     "page": 13,
+     "idx": 12,
+     "before": "Hooray! Rabbit finally had a way too cook her carrots.",
+     "after": "Hooray! Rabbit finally had a way to cook her carrots.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 too→to",
+       "from": "a way too cook",
+       "to": "a way to cook"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "6cf93f02-9ee2-4825-b1d2-b9d834f8668f",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "af70aec5f65ce487af05a9bdafd3562fb2ef7ad7063eb20fab18a6ba9f0bc75c",
+    "after_sha": "c37bcdbbeda31baccab1b698a25cc09931425db9b4f766594b80f482beaf7eed"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "6b7c1520-0214-45be-ae87-86c928e77e50",
+   "title": "Have you ever seen?",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "This fish is ready to have it's meal. How best do you enjoy your meals?",
+     "after": "This fish is ready to have its meal. How best do you enjoy your meals?",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 it's→its",
+       "from": "have it's meal",
+       "to": "have its meal"
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "idx": 3,
+     "before": "What a cute girraffe! Tell me what you think?",
+     "after": "What a cute giraffe! Tell me what you think?",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 girraffe",
+       "from": "cute girraffe",
+       "to": "cute giraffe"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "65192a85-bdea-43dc-9566-b6e8e819618f",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "90b5d7010d9bdce4a06f8de5036ae2939aa483340e527b2815610da9489ecb50",
+    "after_sha": "faa34595569b649a2415ebad294fd5f1dc75d97036468276b42a46377f8bfa4f"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+   "title": "Lost and Found",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "I have looked in every room, l have looked under every book.",
+     "after": "I have looked in every room, I have looked under every book.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "대문자 I 가 소문자 l 로 추출",
+       "from": "room, l have",
+       "to": "room, I have"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "a10cc320-97b9-4d39-9b7f-273d6d5e76b3",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "194c6f3eb5940d092e106699542a0da1ef3a70f2286e67b42ebf70bcd8691f0c",
+    "after_sha": "f6c1c898005b9a217c60f15497c90bf22d1e0c6f6eb027335adb60ff7160dd14"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 8,
+     "idx": 11,
+     "before": "I had a . good day",
+     "after": "I had a good day.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "마침표 자리 오류",
+       "from": "I had a . good day",
+       "to": "I had a good day."
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "idx": 2,
+     "before": "me! Wait for",
+     "after": "Wait for me!",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: ",
+       "from": "me! Wait for",
+       "to": "Wait for me!"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "377f5857-fe75-4701-96cd-c0da0fb61a45",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "59348bbb3526a0e05332a7f2bedfccb5508b3391d379bda61a04b9e8e7a65b87",
+    "after_sha": "0feaa9a4f09bf512a5de4fd363cd077c0d6ba077415bd493b2176fb0146160ca"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+   "title": "Ga-Mohana – The Hill of Wonders",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 9,
+     "idx": 10,
+     "before": "Makhulu nodded. “T his stone is called a tiger’s eye. You see, this hill gives us special treasures, too.”",
+     "after": "Makhulu nodded. “This stone is called a tiger’s eye. You see, this hill gives us special treasures, too.”",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "낱말 가운데 띄어쓰기",
+       "from": "“T his stone",
+       "to": "“This stone"
+      }
+     ]
+    },
+    {
+     "page": 10,
+     "idx": 11,
+     "before": "“Ga-Mohana really is a Hill of",
+     "after": "“Ga-Mohana really is a Hill of Wonders.”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wonders.\"",
+       "from": "“Ga-Mohana really is a Hill of",
+       "to": "“Ga-Mohana really is a Hill of Wonders.”"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "d78525cd-bf64-4b54-8b8f-c004befd4a93",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "cba3aa0b0c20895e32e5d2b57607fa6aa5ee74a52f7b1c7d6698a2a0c64d2789",
+    "after_sha": "02ca8a0982d16df62af9c1d491bd7207bc567368ef354f57b16ea49e23d06cf6"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+   "title": "How Ant Saved Dove",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 24,
+     "idx": 26,
+     "before": "\"White Dove was startled and flew away to safety.",
+     "after": "White Dove was startled and flew away to safety.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "짝 없는 여는 따옴표(서술문)",
+       "from": "\"White Dove was startled",
+       "to": "White Dove was startled"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "30870cd7-0ee5-4d49-acfd-b6e6e158e376",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "91d65d0b194c813a5891c068bca477255816c6808d1f22fcf914ff4a68c54b55",
+    "after_sha": "c0211655e3cbcbcfe9df38022d615b57030ce0c2dc17a56aa03fcc432b2f6277"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+   "title": "How Heavy is Heavy",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 7,
+     "idx": 6,
+     "before": "We need to find something that weighs EXACTLY 1 kg. I know! A 1- litre bottle of water weighs exactly 1 kg! Now that we know this, let’s get back to our elephant. How heavy is an elephant in kgs? Around 4, 00 0k g! So if you could get an elephant to sit on one side of a pair of scales, you would need a whopping 4, 00 01 -litre water bottles to balance its weight.",
+     "after": "We need to find something that weighs EXACTLY 1 kg. I know! A 1-litre bottle of water weighs exactly 1 kg! Now that we know this, let’s get back to our elephant. How heavy is an elephant in kgs? Around 4,000 kg! So if you could get an elephant to sit on one side of a pair of scales, you would need a whopping 4,000 1-litre water bottles to balance its weight.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "숫자·단위 추출 띄어쓰기",
+       "from": "1- litre bottle",
+       "to": "1-litre bottle"
+      },
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기(4,000 kg)",
+       "from": "Around 4, 00 0k g!",
+       "to": "Around 4,000 kg!"
+      },
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기(4,000 1-litre)",
+       "from": "whopping 4, 00 01 -litre",
+       "to": "whopping 4,000 1-litre"
+      }
+     ]
+    },
+    {
+     "page": 8,
+     "idx": 7,
+     "before": "4, 00 0k g is also the weight of 10 cows, or 200 medium-sized dogs!",
+     "after": "4,000 kg is also the weight of 10 cows, or 200 medium-sized dogs!",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기",
+       "from": "4, 00 0k g is",
+       "to": "4,000 kg is"
+      }
+     ]
+    },
+    {
+     "page": 10,
+     "idx": 9,
+     "before": "... 5, 97 4, 00 0, 00 0, 00 0, 00 0, 00 0, 00 0, 000 kgs! Or as much as 5, 97 4, 00 0, 00 0, 00 0, 00 0, 00 0, 00 0, 00 01 -litre water bottles! That is very, VERY heavy! Even if we used all the water on earth, there would not be enough to fill them all!",
+     "after": "... 5,974,000,000,000,000,000,000 kgs! Or as much as 5,974,000,000,000,000,000,000 1-litre water bottles! That is very, VERY heavy! Even if we used all the water on earth, there would not be enough to fill them all!",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기(지구 질량 5.974×10^24 kg)",
+       "from": "... 5, 97 4, 00 0, 00 0, 00 0, 00 0, 00 0, 00 0, 000 kgs!",
+       "to": "... 5,974,000,000,000,000,000,000 kgs!"
+      },
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기",
+       "from": "as much as 5, 97 4, 00 0, 00 0, 00 0, 00 0, 00 0, 00 0, 00 01 -litre",
+       "to": "as much as 5,974,000,000,000,000,000,000 1-litre"
+      }
+     ]
+    },
+    {
+     "page": 11,
+     "idx": 10,
+     "before": "Uff. This conversation is getting too heavy! Let us bring the feather back. How light is a feather? It is roughly 2, 00 ,00 0t imes lighter than a kg. If you put a 1- litre water bottle on one side of a scale, you will need to put about 2, 00 ,00 0f eathers on the other side to make the two sides balance.",
+     "after": "Uff. This conversation is getting too heavy! Let us bring the feather back. How light is a feather? It is roughly 2,00,000 times lighter than a kg. If you put a 1-litre water bottle on one side of a scale, you will need to put about 2,00,000 feathers on the other side to make the two sides balance.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기(인도식 2,00,000)",
+       "from": "roughly 2, 00 ,00 0t imes",
+       "to": "roughly 2,00,000 times"
+      },
+      {
+       "cls": "a",
+       "why": "숫자·단위 추출 띄어쓰기",
+       "from": "put a 1- litre",
+       "to": "put a 1-litre"
+      },
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기",
+       "from": "about 2, 00 ,00 0f eathers",
+       "to": "about 2,00,000 feathers"
+      }
+     ]
+    },
+    {
+     "page": 12,
+     "idx": 11,
+     "before": "A raindrop is about 30 ,00 0t imes lighter than a kg. Roughly 30 ,00 0r aindrops will weigh as much as a 1- litre bottle of water! A grain of salt is about 2, 00 ,00 ,00 0( two crore) times lighter than a kg. That is very, VERY light!",
+     "after": "A raindrop is about 30,000 times lighter than a kg. Roughly 30,000 raindrops will weigh as much as a 1-litre bottle of water! A grain of salt is about 2,00,00,000 (two crore) times lighter than a kg. That is very, VERY light!",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기",
+       "from": "about 30 ,00 0t imes",
+       "to": "about 30,000 times"
+      },
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기",
+       "from": "Roughly 30 ,00 0r aindrops",
+       "to": "Roughly 30,000 raindrops"
+      },
+      {
+       "cls": "a",
+       "why": "숫자·단위 추출 띄어쓰기",
+       "from": "as a 1- litre",
+       "to": "as a 1-litre"
+      },
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기(2 crore = 2,00,00,000)",
+       "from": "about 2, 00 ,00 ,00 0( two crore)",
+       "to": "about 2,00,00,000 (two crore)"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "4b884d55-3ca5-4877-af53-d18b22387ad4",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "a6c2b227e1390708bfb5d8b14177a14a3c613b6e079c1d572d89d47cbd444ff0",
+    "after_sha": "4061ac1ab55ee3f92c1962393a7ce143120dd176ba7f880be79525eea2c30426"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "Moru liked numbers. Number 1 looked thin and lonely; 10 0w as fat and wealthy. How graceful 9 was, even more so when she stood next to 1 and became 19 . Numbers were like an unending staircase. Moru imagined climbing them one by one by one, racing up, sometimes two, sometimes three or four or more steps at a time.",
+     "after": "Moru liked numbers. Number 1 looked thin and lonely; 10 0w as fat and wealthy. How graceful 9 was, even more so when she stood next to 1 and became 19. Numbers were like an unending staircase. Moru imagined climbing them one by one by one, racing up, sometimes two, sometimes three or four or more steps at a time.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "마침표 앞 공백",
+       "from": "became 19 .",
+       "to": "became 19."
+      }
+     ]
+    },
+    {
+     "page": 15,
+     "idx": 14,
+     "before": "The teacher was passing by. Moru looked at the teacher. The teacher looked at Moru Neither smiled and neither frowned. The next day, at the same time and the same place, Moru looked down from the wall. The teacher looked up at him and smiled. It was a small smile. Moru jumped from the wall and ran away.",
+     "after": "The teacher was passing by. Moru looked at the teacher. The teacher looked at Moru. Neither smiled and neither frowned. The next day, at the same time and the same place, Moru looked down from the wall. The teacher looked up at him and smiled. It was a small smile. Moru jumped from the wall and ran away.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "문장 사이 마침표 누락",
+       "from": "looked at Moru Neither",
+       "to": "looked at Moru. Neither"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "8f39bb3a-16d1-40bf-86ea-7daccfbfc8a8",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "06bea020f7b003a8444f964cb3bd332f9b296a95de78d73dfa4eb98052bf328f",
+    "after_sha": "0ac2c4c7d5da225b6845e9205030cec9b6ca710ec896f7ea7e7f81ea3fbe7be0"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+   "title": "The Queen",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "Queen Shin Saw Pu made it to Bago, and her family gave her big hugs. They had missed her too. By 1454 ,all the men in her family had ruled as king of Bago. Shin Saw Pu was the only remaining heir, so it was her turn. She did a good job. Queen Shin Saw Pu's peaceful kingdom prospered, while the men in neighboring kingdoms fought one another.",
+     "after": "Queen Shin Saw Pu made it to Bago, and her family gave her big hugs. They had missed her too. By 1454, all the men in her family had ruled as king of Bago. Shin Saw Pu was the only remaining heir, so it was her turn. She did a good job. Queen Shin Saw Pu's peaceful kingdom prospered, while the men in neighboring kingdoms fought one another.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쉼표 띄어쓰기",
+       "from": "By 1454 ,all",
+       "to": "By 1454, all"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "83504a91-209c-4464-a88a-0d70f398eb98",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "d5fd89898b42f2047c7f0696de6565578e96c05dda9d3d458bc0226c7baf8023",
+    "after_sha": "63cda8b0d316b6efd549eaef5dfec91539fa6585f3b0d3deee673e17b998d1c1"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 6,
+     "idx": 5,
+     "before": "We have seen it ourselves When we went to Mumbai last summer. Remember How the sun lets go of the sky Each evening at dusk And slides soundlessly into the sea? That's were I think the sun goes at night To flood the underwater With golden light. I'm clever, aren't I sister?",
+     "after": "We have seen it ourselves When we went to Mumbai last summer. Remember How the sun lets go of the sky Each evening at dusk And slides soundlessly into the sea? That's where I think the sun goes at night To flood the underwater With golden light. I'm clever, aren't I sister?",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 were→where",
+       "from": "That's were I think",
+       "to": "That's where I think"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "99fa8f0b-0a54-4f67-9c17-6a4cf130892c",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "bc0926b584e0291902e8ca27497a07884e2c26060f24bde72224fbb7d13fc256",
+    "after_sha": "99c4b55b2fc48836133b22be79a1679d0b8d4022940ff0a417dcd3b3faffe577"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+   "title": "Sister Where Does the Sun Go at Night?",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 6,
+     "idx": 5,
+     "before": "We have seen it ourselves When we went to Mumbai last summer. Remember How the sun lets go of the sky Each evening at dusk And slides soundlessly into the sea? That’s were I think the sun goes at night To flood the underwater With golden light. I’m clever, aren’t I sister?",
+     "after": "We have seen it ourselves When we went to Mumbai last summer. Remember How the sun lets go of the sky Each evening at dusk And slides soundlessly into the sea? That’s where I think the sun goes at night To flood the underwater With golden light. I’m clever, aren’t I sister?",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 were→where",
+       "from": "That’s were I think",
+       "to": "That’s where I think"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "ec7ad4f8-5542-4b26-8938-fbfaa0de36d1",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "153254d07be8f5253282443296323b1ebe7a539ca8790c4548cfd06fb70a6f77",
+    "after_sha": "7ff74f2c5a3d2384cac5e83b8a0cc1acc1736629f8de6e10fd1ce4b03bf8a200"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+   "title": "How Hen Got Her Cluck",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "\"Hello, Duck!\" called Hen. \"I heard that your egg was bigger than mine. Can I please see it? \"Sure!\" said Duck, showing Hen her egg. \"Wow! It’s the smoothest and biggest egg I ever saw!\" exclaimed Hen. \"It’s not that big,\" said Duck. \"I have seen bigger eggs. In fact, Goose’s egg is bigger than mine!\" \"Bigger than YOURS?\" exclaimed Hen. \"Well, I’ll just have to see it for myself!\" So off Hen went to look for Goose.",
+     "after": "\"Hello, Duck!\" called Hen. \"I heard that your egg was bigger than mine. Can I please see it?\" \"Sure!\" said Duck, showing Hen her egg. \"Wow! It’s the smoothest and biggest egg I ever saw!\" exclaimed Hen. \"It’s not that big,\" said Duck. \"I have seen bigger eggs. In fact, Goose’s egg is bigger than mine!\" \"Bigger than YOURS?\" exclaimed Hen. \"Well, I’ll just have to see it for myself!\" So off Hen went to look for Goose.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "닫는 따옴표 누락",
+       "from": "see it? \"Sure!\"",
+       "to": "see it?\" \"Sure!\""
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "\"Hello, Goose!\" called Hen. \"I heard that your egg was bigger than Duck’s. Can I please see it? \"Of course!\" said Goose, showing Hen her egg. \"Wow! It’s the smoothest and biggest egg I ever saw!\" exclaimed Hen. \"It’s not that big,\" said Goose. \"I have seen bigger eggs. In fact, Turkey’s egg is bigger than mine!\" \"Bigger than YOURS?\" exclaimed Hen. \"Well, I’ll just have to see it for myself!\" So off Hen went to look for Turkey.",
+     "after": "\"Hello, Goose!\" called Hen. \"I heard that your egg was bigger than Duck’s. Can I please see it?\" \"Of course!\" said Goose, showing Hen her egg. \"Wow! It’s the smoothest and biggest egg I ever saw!\" exclaimed Hen. \"It’s not that big,\" said Goose. \"I have seen bigger eggs. In fact, Turkey’s egg is bigger than mine!\" \"Bigger than YOURS?\" exclaimed Hen. \"Well, I’ll just have to see it for myself!\" So off Hen went to look for Turkey.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "닫는 따옴표 누락",
+       "from": "see it? \"Of course!\"",
+       "to": "see it?\" \"Of course!\""
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "idx": 3,
+     "before": "\"Hello, Turkey!\" called Hen. \"I heard that your egg was bigger than mine. Can I please see it? \"Certainly!\" said Turkey, showing Hen her egg. \"Wow! It’s the smoothest and biggest egg I ever saw!\" exclaimed Hen. \"It’s not that big,\" said Turkey. \"I have seen bigger eggs. In fact, Ostrich’s egg is the BIGGEST egg that I have ever seen!\" \"Bigger than all of ours?\" Hen gasped. \"Well, I must see it for myself.\" So off Hen went to look for Ostrich.",
+     "after": "\"Hello, Turkey!\" called Hen. \"I heard that your egg was bigger than mine. Can I please see it?\" \"Certainly!\" said Turkey, showing Hen her egg. \"Wow! It’s the smoothest and biggest egg I ever saw!\" exclaimed Hen. \"It’s not that big,\" said Turkey. \"I have seen bigger eggs. In fact, Ostrich’s egg is the BIGGEST egg that I have ever seen!\" \"Bigger than all of ours?\" Hen gasped. \"Well, I must see it for myself.\" So off Hen went to look for Ostrich.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "닫는 따옴표 누락",
+       "from": "see it? \"Certainly!\"",
+       "to": "see it?\" \"Certainly!\""
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "\"Hello, Ostrich!\" called Hen. \"I heard that your egg was the biggest egg ever! Can I please see it? \"But of course!\" said Ostrich, showing Hen her egg. \"Oh wow! It’s the smoothest and biggest egg I have EVER seen!\" exclaimed Hen. \"Now it does seem that my egg is the smallest egg of all,\" sighed Hen sadly.",
+     "after": "\"Hello, Ostrich!\" called Hen. \"I heard that your egg was the biggest egg ever! Can I please see it?\" \"But of course!\" said Ostrich, showing Hen her egg. \"Oh wow! It’s the smoothest and biggest egg I have EVER seen!\" exclaimed Hen. \"Now it does seem that my egg is the smallest egg of all,\" sighed Hen sadly.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "닫는 따옴표 누락",
+       "from": "see it? \"But of course!\"",
+       "to": "see it?\" \"But of course!\""
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "9ae191d4-2ab9-4704-be37-5a1f497a4e79",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "141d400fa3dfef2eb8b58d9c4cc7b112a4aed627c1da8857db59a5ad394ef398",
+    "after_sha": "5ce308480f44f89ddd736452266184316d6758c989d5e612ac2f0002ac086c84"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "2ec1e781-a6be-458a-9615-25f330039358",
+   "title": "The Girl Who Could Not Stop Laughing",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 1,
+     "idx": 0,
+     "before": "An explosive sound erupted across the 4B classroom. Gundappan Sir, the maths teacher, knew exactly where the bomb had exploded.\"HAHAHAHAHAHAHAHA!!!\"",
+     "after": "An explosive sound erupted across the 4B classroom. Gundappan Sir, the maths teacher, knew exactly where the bomb had exploded. \"HAHAHAHAHAHAHAHA!!!\"",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "마침표 뒤 띄어쓰기",
+       "from": "exploded.\"HAHA",
+       "to": "exploded. \"HAHA"
+      }
+     ]
+    },
+    {
+     "page": 11,
+     "idx": 10,
+     "before": "Next day, during library, P. Manigantan moved behind a bookcase and let out a delicate sound right next to T. Sundari: Poot poot potrrrrrrrT. Sundari, who knew a fart when she heard one, erupted in laughter, forgetting all about her list! This was not going to work. It was time for plan B.",
+     "after": "Next day, during library, P. Manigantan moved behind a bookcase and let out a delicate sound right next to T. Sundari: Poot poot potrrrrrrr! T. Sundari, who knew a fart when she heard one, erupted in laughter, forgetting all about her list! This was not going to work. It was time for plan B.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "소리말과 이름이 붙음",
+       "from": "potrrrrrrrT. Sundari",
+       "to": "potrrrrrrr! T. Sundari"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "a049a82f-b087-451b-8930-fa6823dae9ab",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "fa155425370820810a7a4fc8b62ae7f510dc654ae08cc8fcc438d072ed4f2dec",
+    "after_sha": "be019bea6c6958ff829292b8e4997e52fda2feb43b949901d0c55fa4f36e17b0"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 6,
+     "idx": 5,
+     "before": "Papaya When we cut open a golden orange papaya, we find a lot of shiny, black seeds that look like whole black pepper. Can you imagine how many trees can grow from each fruit — at least 50 0! But not all the trees that grow from the seeds will give us fruit. This is because some trees have flowers that are male and other trees have flowers that are female. When we plant many papaya trees together, it ensures that cross-pollination takes place and the ‘female’ trees bear fruit. The fragrance of papaya flowers is very sweet. Insects and birds help in pollination and little papaya fruits begin to form.",
+     "after": "Papaya When we cut open a golden orange papaya, we find a lot of shiny, black seeds that look like whole black pepper. Can you imagine how many trees can grow from each fruit — at least 500! But not all the trees that grow from the seeds will give us fruit. This is because some trees have flowers that are male and other trees have flowers that are female. When we plant many papaya trees together, it ensures that cross-pollination takes place and the ‘female’ trees bear fruit. The fragrance of papaya flowers is very sweet. Insects and birds help in pollination and little papaya fruits begin to form.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기",
+       "from": "at least 50 0!",
+       "to": "at least 500!"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "39a0a2e4-881e-4a1a-9302-f8d2004a313b",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "9a41b3429e37af84dd5f1097630ae6e5ad4edef764e99a2661e7ca85ee81e588",
+    "after_sha": "f617a965df2857316f2459d3ee91cd0f13c3825d0fa119db54a7ecfb5aad7a6d"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+   "title": "The Nun",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 4,
+     "idx": 3,
+     "before": "Now that Ketu Mala is an adult, she rebels against the idea that men and women are different. Ketu Mala is ambitious and smart. She is also a nun. Ketu Mala became a nun because she cares about people and is devoted to her religion. She also wants to make a point: that women can chose to become nuns because men and women are equal. Ketu Mala lives at the Pau-Auk Forest Monastery in Mawlamyine. At this monastery, both men and women can walk anywhere.",
+     "after": "Now that Ketu Mala is an adult, she rebels against the idea that men and women are different. Ketu Mala is ambitious and smart. She is also a nun. Ketu Mala became a nun because she cares about people and is devoted to her religion. She also wants to make a point: that women can choose to become nuns because men and women are equal. Ketu Mala lives at the Pau-Auk Forest Monastery in Mawlamyine. At this monastery, both men and women can walk anywhere.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 chose→choose",
+       "from": "can chose to become",
+       "to": "can choose to become"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "0f5eb833-d7ab-4a8c-a798-4677fbf0e7d3",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "a897382ecc1e3ec964d676fe8e399f3cc61b5668ef0493ff89817bcc8edc40cb",
+    "after_sha": "f48c799869bc88332ecaf88320e5167f154d1fdb050803388c5e4ca030fea891"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "title": "The Fascinating Fibonaccis",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "Now for a slightly more tricky pattern: 0, 1, 3, 6, 10 ,15 ... How does this sequence work? Let's see. 0 + 1 = 1 1 + 2 = 3 3 + 3 = 6 6 + 4 = 1010 + 5 = 15 Do you see the pattern here? What will the next number in this sequence be? Yes, 21 ,because 15 + 6 = 21 .",
+     "after": "Now for a slightly more tricky pattern: 0, 1, 3, 6, 10, 15 ... How does this sequence work? Let's see. 0 + 1 = 1 1 + 2 = 3 3 + 3 = 6 6 + 4 = 10 10 + 5 = 15 Do you see the pattern here? What will the next number in this sequence be? Yes, 21, because 15 + 6 = 21.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쉼표 띄어쓰기",
+       "from": "10 ,15 ...",
+       "to": "10, 15 ..."
+      },
+      {
+       "cls": "a",
+       "why": "숫자 붙음(10·10)",
+       "from": "6 + 4 = 1010 + 5 = 15",
+       "to": "6 + 4 = 10 10 + 5 = 15"
+      },
+      {
+       "cls": "a",
+       "why": "쉼표·마침표 띄어쓰기",
+       "from": "Yes, 21 ,because 15 + 6 = 21 .",
+       "to": "Yes, 21, because 15 + 6 = 21."
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "If you found that interesting, it's time you were introduced to a beautiful number sequence called the Fibonacci (or Hemachandra) Sequence of numbers. The Fibonacci Sequence of numbers goes like this: 0, 1, 1, 2, 3, 5, 8, 13 ,21 ,34 ... Can you find the pattern that connects these numbers? Yes! Every number in the Fibonacci Sequence is the sum of the two numbers before it! Like this. 0+ 1 = 1 1+ 1 = 2 2+ 1 = 3 3+ 2 = 5 5+ 3 = 8 8+ 5 = 1313 +8 = 21 21 +13 = 34 Got it? Good. Now for the REALLY interesting part - linking this number pattern to patterns in nature.",
+     "after": "If you found that interesting, it's time you were introduced to a beautiful number sequence called the Fibonacci (or Hemachandra) Sequence of numbers. The Fibonacci Sequence of numbers goes like this: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34 ... Can you find the pattern that connects these numbers? Yes! Every number in the Fibonacci Sequence is the sum of the two numbers before it! Like this. 0+ 1 = 1 1+ 1 = 2 2+ 1 = 3 3+ 2 = 5 5+ 3 = 8 8+ 5 = 13 13 +8 = 21 21 +13 = 34 Got it? Good. Now for the REALLY interesting part - linking this number pattern to patterns in nature.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쉼표 띄어쓰기",
+       "from": "13 ,21 ,34 ...",
+       "to": "13, 21, 34 ..."
+      },
+      {
+       "cls": "a",
+       "why": "숫자 붙음(13·13)",
+       "from": "8+ 5 = 1313 +8 = 21",
+       "to": "8+ 5 = 13 13 +8 = 21"
+      }
+     ]
+    },
+    {
+     "page": 9,
+     "idx": 8,
+     "before": "There are even more complex and stunning patterns in nature that appear to be based on the Fibonacci numbers. If you are willing to do a little math, you can see it for yourself. Shall we try it out? Now, what would we get if we squared* each of the numbers in the Fibonacci sequence? Fibonacci Sequence: 1, 1, 2, 3, 5, 8, 13 ,etc. If we 'squared' each of these numbers, we would get: 1 x 1 = 1 Squared or 1^ 2 = 1 2 x 2 = 2 Squared or 2^ 2 = 4 3 x 3 = 3 Squared or 3^ 2 = 9 5 x 5 = 5 Squared or 5^ 2 = 25 8 x 8 = 8 Squared or 8^ 2 = 64 13 x 13 = 13 Squared or 13 ^2 = 16 9So the Fibonacci Sequence Squared: 1 - 4 - 9 - 25 - 64 - 16 9- etc. *When you multiply a number by itself, the number is 'squared'.",
+     "after": "There are even more complex and stunning patterns in nature that appear to be based on the Fibonacci numbers. If you are willing to do a little math, you can see it for yourself. Shall we try it out? Now, what would we get if we squared* each of the numbers in the Fibonacci sequence? Fibonacci Sequence: 1, 1, 2, 3, 5, 8, 13, etc. If we 'squared' each of these numbers, we would get: 1 x 1 = 1 Squared or 1^ 2 = 1 2 x 2 = 2 Squared or 2^ 2 = 4 3 x 3 = 3 Squared or 3^ 2 = 9 5 x 5 = 5 Squared or 5^ 2 = 25 8 x 8 = 8 Squared or 8^ 2 = 64 13 x 13 = 13 Squared or 13^2 = 169 So the Fibonacci Sequence Squared: 1 - 4 - 9 - 25 - 64 - 169 - etc. *When you multiply a number by itself, the number is 'squared'.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쉼표 띄어쓰기",
+       "from": "1, 1, 2, 3, 5, 8, 13 ,etc.",
+       "to": "1, 1, 2, 3, 5, 8, 13, etc."
+      },
+      {
+       "cls": "a",
+       "why": "숫자 끊김·낱말 붙음(169 · So)",
+       "from": "13 ^2 = 16 9So",
+       "to": "13^2 = 169 So"
+      },
+      {
+       "cls": "a",
+       "why": "숫자 끊김(169)",
+       "from": "64 - 16 9- etc.",
+       "to": "64 - 169 - etc."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "fb350d04-3787-49c2-8da5-0f16b7835ae6",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "88ca9ec7435128cb73922242466e41283272c288a342092c47037140eb6fa57e",
+    "after_sha": "018dab0089a89a8077a238e454df0610b9fb7813d6eed30b6b393087602f7a6e"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+   "title": "Devi and Bonda (gdl)",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "Hi. I'm Devi, and I'm from the year 20 85 AD. My grandfather is always going on about how much the world has changed since he was my age, back in 20 16 .It's more crowded now, but the air, thankfully, is less polluted, because a great many vehicles now run on electricity or solar power. There are fewer accidents too, because vehicles drive themselves, and they are very careful. There are fewer trees and forests than there used to be, but more are being planted all the time, which is good. But what has REALLY changed, says my grandfather, is technology. There was technology way back in 20 16 too, but nothing like what we have now. it has truly made life wonderful. Well, MY life, anyway. It was technology that gave me my best friend.",
+     "after": "Hi. I'm Devi, and I'm from the year 2085 AD. My grandfather is always going on about how much the world has changed since he was my age, back in 2016. It's more crowded now, but the air, thankfully, is less polluted, because a great many vehicles now run on electricity or solar power. There are fewer accidents too, because vehicles drive themselves, and they are very careful. There are fewer trees and forests than there used to be, but more are being planted all the time, which is good. But what has REALLY changed, says my grandfather, is technology. There was technology way back in 2016 too, but nothing like what we have now. It has truly made life wonderful. Well, MY life, anyway. It was technology that gave me my best friend.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기",
+       "from": "year 20 85 AD",
+       "to": "year 2085 AD"
+      },
+      {
+       "cls": "a",
+       "why": "숫자 띄어쓰기·마침표 띄어쓰기",
+       "from": "back in 20 16 .It's",
+       "to": "back in 2016. It's"
+      },
+      {
+       "cls": "a",
+       "why": "숫자 추출 띄어쓰기",
+       "from": "way back in 20 16 too",
+       "to": "way back in 2016 too"
+      },
+      {
+       "cls": "a",
+       "why": "문장 첫 글자 소문자",
+       "from": "have now. it has truly",
+       "to": "have now. It has truly"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "bf15f889-3e84-4f0d-81c5-7af6063ed984",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "7d240415a211358208d62b0c41b664b1b3aa649a517d5a4c031635b22f500acb",
+    "after_sha": "b59ffb1b97249b5acc167c8dd2ab494ce0f91e7d110b7f1f59815342b70f9ac1"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+   "title": "Devi and Bonda (lets_read)",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "I rev up my super-speedy turbo engine – vrooom, VROOM – and gun for it, coming in from the right this time. BAM! I crash through, shrieking with delight, as the tower explodes around me. Bonda laughs, clapping as loudly as he did the first time I did this. Dear Bonda. The best, most loyal friend anyone could have. Especially a 10 -year-old in a wheelchair.",
+     "after": "I rev up my super-speedy turbo engine – vrooom, VROOM – and gun for it, coming in from the right this time. BAM! I crash through, shrieking with delight, as the tower explodes around me. Bonda laughs, clapping as loudly as he did the first time I did this. Dear Bonda. The best, most loyal friend anyone could have. Especially a 10-year-old in a wheelchair.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "숫자 뒤 띄어쓰기",
+       "from": "a 10 -year-old",
+       "to": "a 10-year-old"
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "Hi. I'm Devi, and I'm from the year 2085 AD. My grandfather is always going on about how much the world has changed since he was my age, back in 2016 .It's more crowded now, but the air, thankfully, is less polluted, because a great many vehicles now run on electricity or solar power. There are fewer accidents too, because vehicles drive themselves, and they are very careful. There are fewer trees and forests than there used to be, but more are being planted all the time, which is good. But what has REALLY changed, says my grandfather, is technology. There was technology way back in 2016 too, but nothing like what we have now. it has truly made life wonderful. Well, MY life, anyway. It was technology that gave me my best friend.",
+     "after": "Hi. I'm Devi, and I'm from the year 2085 AD. My grandfather is always going on about how much the world has changed since he was my age, back in 2016. It's more crowded now, but the air, thankfully, is less polluted, because a great many vehicles now run on electricity or solar power. There are fewer accidents too, because vehicles drive themselves, and they are very careful. There are fewer trees and forests than there used to be, but more are being planted all the time, which is good. But what has REALLY changed, says my grandfather, is technology. There was technology way back in 2016 too, but nothing like what we have now. It has truly made life wonderful. Well, MY life, anyway. It was technology that gave me my best friend.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "마침표 띄어쓰기",
+       "from": "back in 2016 .It's",
+       "to": "back in 2016. It's"
+      },
+      {
+       "cls": "a",
+       "why": "문장 첫 글자 소문자",
+       "from": "have now. it has truly",
+       "to": "have now. It has truly"
+      }
+     ]
+    },
+    {
+     "page": 12,
+     "idx": 12,
+     "before": "\"Bonda! Are you okay? You're overheating, Bonda – you have a fever! And your auto shut-down is not working! \"But don't worry, my friend, I will take care of you like you have always taken care of me. Listen carefully now, Bonda – I'm going to shut you down now so that your system can recover, ok? Don't be scared – it will be like going to sleep, that's all. And when I start you up again, you'll be back, good as new, and we will be best friends again. Do you hear me?\" Bonda: Devi's eyes are all wet, like they are when she is sad, or scared. That makes me feel a sad feel. But my processor tells me that her wet eyes mean that she really cares about me. Now I feel a happy feel... So confused... sad-and-happy... happy-and-sad... And shutting dowww...",
+     "after": "\"Bonda! Are you okay? You're overheating, Bonda – you have a fever! And your auto shut-down is not working! But don't worry, my friend, I will take care of you like you have always taken care of me. Listen carefully now, Bonda – I'm going to shut you down now so that your system can recover, ok? Don't be scared – it will be like going to sleep, that's all. And when I start you up again, you'll be back, good as new, and we will be best friends again. Do you hear me?\" Bonda: Devi's eyes are all wet, like they are when she is sad, or scared. That makes me feel a sad feel. But my processor tells me that her wet eyes mean that she really cares about me. Now I feel a happy feel... So confused... sad-and-happy... happy-and-sad... And shutting dowww...",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "같은 대사 안 짝 없는 여는 따옴표",
+       "from": "not working! \"But don't worry",
+       "to": "not working! But don't worry"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "f6b43710-30ff-47a4-af80-952a1e61f20c",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "b3179fc866ba12d18c6f96818ae4f7343893b6f9251311c34a577d839d92e5cd",
+    "after_sha": "a291755ed84a6ce1133248c6b1a0595d17e8d713296791232d79ff0c5249e1bc"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+   "title": "My Big Sister Can See Dragons",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 6,
+     "idx": 6,
+     "before": "I turned my head, but I didn’t see anything. \"Where?\" \"Oh, you can’t see them. You need a dragon eye in order to see dragons.\" she said. \"Dragons?? You mean there are more that one?\"",
+     "after": "I turned my head, but I didn’t see anything. \"Where?\" \"Oh, you can’t see them. You need a dragon eye in order to see dragons.\" she said. \"Dragons?? You mean there are more than one?\"",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 that→than",
+       "from": "more that one",
+       "to": "more than one"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "ee2b0097-72af-4acc-b1f5-ee97d9f8e082",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "eb62a5e2c10866b1e97d622d25dc1f175da10faac7fcd294dae1f23c67234c2f",
+    "after_sha": "797206ba1690173a11c55b0f4e6bcd8234271bbcf9ab4e57d9c69165ee701c94"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "3778cc04-957e-4514-a562-091e1571ca13",
+   "title": "Ann-Nem-Oh-Nee finds Adventure",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 8,
+     "idx": 7,
+     "before": "“I’m Ann-Nem-Oh-Nee. I wish I had amazing adventures like you.” “But why don’t you?” He asked. “I’m stuck to my rock. And I don’t have legs!” She replied. “Well, I don’t have stings, but I do have an idea!”",
+     "after": "“I’m Ann-Nem-Oh-Nee. I wish I had amazing adventures like you.” “But why don’t you?” he asked. “I’m stuck to my rock. And I don’t have legs!” she replied. “Well, I don’t have stings, but I do have an idea!”",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "대사 뒤 말꼬리 대문자",
+       "from": "you?” He asked.",
+       "to": "you?” he asked."
+      },
+      {
+       "cls": "a",
+       "why": "대사 뒤 말꼬리 대문자",
+       "from": "legs!” She replied.",
+       "to": "legs!” she replied."
+      }
+     ]
+    },
+    {
+     "page": 10,
+     "idx": 9,
+     "before": "Herman gently picked her up and settled her on his shell. “Are you ready? I feel an adventure coming on.” He said.",
+     "after": "Herman gently picked her up and settled her on his shell. “Are you ready? I feel an adventure coming on,” he said.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "대사 뒤 말꼬리 대문자·문장부호",
+       "from": "coming on.” He said.",
+       "to": "coming on,” he said."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "517bd9e0-1bd9-43a6-bb06-c5e7560060df",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "3308c0d2c16f3cbbe774b998953b64df4775454080e5652f489e6369cc21d8c7",
+    "after_sha": "9f4c7fec0c4ea3661a9d6a058f41091b7461a75458655223c0faf8a719e26111"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+   "title": "And Also!",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 11,
+     "idx": 11,
+     "before": "Thabo says,“I had the best day playing pretend with you.” Keitu says, “And also! We should play again tomorrow!”",
+     "after": "Thabo says, “I had the best day playing pretend with you.” Keitu says, “And also! We should play again tomorrow!”",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "쉼표 뒤 띄어쓰기",
+       "from": "says,“I had",
+       "to": "says, “I had"
+      }
+     ]
+    },
+    {
+     "page": 8,
+     "idx": 7,
+     "before": "Thabo pretends to be a lion! Keitu also pretends to be a lion!",
+     "after": "Thabo pretends to be a lion! ROARR! Keitu also pretends to be a lion! ROARR!",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: ROARR! / ROARR!",
+       "from": "Thabo pretends to be a lion! Keitu also pretends to be a lion!",
+       "to": "Thabo pretends to be a lion! ROARR! Keitu also pretends to be a lion! ROARR!"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "a19e3e5c-f871-49fa-a220-727c81beb7be",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "8c9455b1d4be16b19bbf1414534067752cb958a5e62ac4483ef7642cd0d5dcc2",
+    "after_sha": "e8439bb6f1193f4c95d551bebbbf88533e5964d6f7fe7b301542e8a9d7ad668b"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
+   "title": "Bicycle Race",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "They practiced biking everyday after school.",
+     "after": "They practiced biking every day after school.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "부사 every day 띄어쓰기",
+       "from": "biking everyday after",
+       "to": "biking every day after"
+      }
+     ]
+    },
+    {
+     "page": 15,
+     "idx": 15,
+     "before": "They finally reached the finish line. “Hooray! Nula and Xay were very happy!”",
+     "after": "They finally reached the finish line. “Hooray!” Nula and Xay were very happy!",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "서술문이 따옴표 안에 들어감",
+       "from": "“Hooray! Nula and Xay were very happy!”",
+       "to": "“Hooray!” Nula and Xay were very happy!"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "562ffb8e-d581-431e-8b1a-e6446bab17e7",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "f2d7327f42b66dc98e40a6432ce84fb533725f28d0a32b0e90c170e1a89890b2",
+    "after_sha": "68aebf5b59ea5a908eb7915925a7ed0767e075ad982a3d3eab3449b5588bc7cb"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+   "title": "Baci Ceremony for Grandma",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 1,
+     "idx": 0,
+     "before": "Today Grandma turns 70 .We hold a baci ceremony for her.",
+     "after": "Today Grandma turns 70. We hold a baci ceremony for her.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "마침표 띄어쓰기",
+       "from": "turns 70 .We",
+       "to": "turns 70. We"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "10066ae6-80a4-41a6-b7fc-b3a7bce3651f",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "244536e23a08d8ed8debc395b5d3df62477ada8e64c64c29d331c5123d36f696",
+    "after_sha": "f784ce8ab51dec2b7169833f8d11d5c6e01cf61b0c4bbae471b876abcc848082"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+   "title": "Baby’s First Family Photo",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 7,
+     "idx": 6,
+     "before": "“ I love my blue shirt.” Papa bows.",
+     "after": "“I love my blue shirt.” Papa bows.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "여는 따옴표 뒤 공백",
+       "from": "“ I love",
+       "to": "“I love"
+      }
+     ]
+    },
+    {
+     "page": 11,
+     "idx": 10,
+     "before": "We are ready.",
+     "after": "We are ready. SNAP!",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: SNAP!",
+       "from": "We are ready.",
+       "to": "We are ready. SNAP!"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "bfeed7a4-a0ef-4797-b574-96c2fba93936",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "3399c9dba5a3778b2a371e9cbf9ed1081cfbe8f28b69c8b8d7e4552819340333",
+    "after_sha": "be6c22e44768aa642bdcc9989d03492bedfd47116315dfe27b31d697e5e571de"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "Teo started to brag about his new toy boat. \" My dad bought it in the city. This is the best toy boat in the world!\" Bon agreed. \"Your boat sure is a treasure!\"",
+     "after": "Teo started to brag about his new toy boat. \"My dad bought it in the city. This is the best toy boat in the world!\" Bon agreed. \"Your boat sure is a treasure!\"",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "여는 따옴표 뒤 공백",
+       "from": "boat. \" My dad",
+       "to": "boat. \"My dad"
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "Bo shook his head. \"I have so many better things! I have a whole loot of treasures!\" Teo and Tun weren't sure about that. \"Show us!\" they demanded.",
+     "after": "Bo shook his head. \"I have so many better things! I have a whole lot of treasures!\" Teo and Tun weren't sure about that. \"Show us!\" they demanded.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 loot→lot",
+       "from": "a whole loot of",
+       "to": "a whole lot of"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "af6b4e20-a5f7-45b2-9b74-404a365fc8c5",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "de2df92b628b3aed8240223af81e9ebccce07cb310600471b9cbc031642a9868",
+    "after_sha": "b9c4ec2cc987ee2cf778a274e1dcb7b0013e9cfff14ffa4bad4f1a469bdcaaf3"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+   "title": "Dira and Chaku",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 8,
+     "idx": 7,
+     "before": "\"Chaku! Chaku!\" Dira shouted. \"Climb a tree!\" T he elephants kept charging. Chaku scrambled up the nearest tree. He was breathing heavily. \"Dira!\" Chaku screamed. \"Brother! Please help me!\"",
+     "after": "\"Chaku! Chaku!\" Dira shouted. \"Climb a tree!\" The elephants kept charging. Chaku scrambled up the nearest tree. He was breathing heavily. \"Dira!\" Chaku screamed. \"Brother! Please help me!\"",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "낱말 가운데 띄어쓰기",
+       "from": "T he elephants",
+       "to": "The elephants"
+      }
+     ]
+    },
+    {
+     "page": 12,
+     "idx": 11,
+     "before": "But just as Chaku grasped Dira'shand, an elephant plucked Dira right off the branch. The elephant threw Dira to the ground!",
+     "after": "But just as Chaku grasped Dira's hand, an elephant plucked Dira right off the branch. The elephant threw Dira to the ground!",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "붙은 낱말",
+       "from": "Dira'shand",
+       "to": "Dira's hand"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "de196647-1f1c-44fc-a2a5-12d36667973c",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "e20912c659ea58d93e335e61530e581b9c91a28b1966ebbac0cad3b65397a71d",
+    "after_sha": "fa6efb9f0701fe5733445312e3c2dd55dfcddc66f4b360d2d6f2e5f94dd7f5bb"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+   "title": "The Biggest Pumpkin",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 16,
+     "idx": 16,
+     "before": "The nex morning, Cat told Musuku everything. Musuku was shocked!",
+     "after": "The next morning, Cat told Musuku everything. Musuku was shocked!",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "철자 오류 nex→next",
+       "from": "The nex morning",
+       "to": "The next morning"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "108a418a-2fec-4b7f-a706-3bd13b5762af",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "536eae1ac4ca06dc63622e2218b6c0b7e17ae47051ddb81aedbcbc48c3ae2689",
+    "after_sha": "0801c12e14a39a0488b9bdf221f0d535a2b12ece79054df73eb76a938fc14e09"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 4,
+     "idx": 4,
+     "before": "The small mouse walked and found a mango tree, then said, \"Oh! mangoes are so big. I will climb up to pick them.\"",
+     "after": "The small mouse walked and found a mango tree, then said, \"Oh! Mangoes are so big. I will climb up to pick them.\"",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "느낌표 뒤 문장 첫 글자 소문자",
+       "from": "\"Oh! mangoes",
+       "to": "\"Oh! Mangoes"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "1e98298f-c547-4e25-86d3-2496cec3cada",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "7f43f8c9a870d16ebb5b6235837010efcd85130440c8a840fbb421e09a3300b6",
+    "after_sha": "4b4eed6fca9f583b827ee697d245ad15c05319253d3fe2c5ac84ce6ec18e9551"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+   "title": "Drake the Magical Dragon",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 7,
+     "idx": 6,
+     "before": "With his new-found powers and the light of his fire, Drake could guide ships on the ocean. And from that day on, no ship was ever lost at sea. This made mother dragon VERY proud.",
+     "after": "With his new-found powers and the light of his fire, Drake could guide ships on the ocean. And from that day on, no ship was ever lost at sea. This made Mother Dragon VERY proud.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "인물 이름 대소문자(3쪽 Mother Dragon)",
+       "from": "made mother dragon VERY",
+       "to": "made Mother Dragon VERY"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "ee0df3f7-51bd-41c5-b7a6-2e7c3e97b70e",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "6da4e8486c017fc077b34c24594404a2f3475222e52c6d46987d66c1922b2c65",
+    "after_sha": "58ab8bd9046b16e74b01d6f331127325988bc5831b262aded773b6e6cf0fccc7"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+   "title": "Busy Mother Hen",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "Mother Goat passes by.“Will you go to the fair with me?” she asks Mother Hen. “I'm busy with my eggs,” Mother Hen answers.",
+     "after": "Mother Goat passes by. “Will you go to the fair with me?” she asks Mother Hen. “I'm busy with my eggs,” Mother Hen answers.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "마침표 뒤 띄어쓰기",
+       "from": "passes by.“Will",
+       "to": "passes by. “Will"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "914f496a-540d-4f19-aa41-8d40044ccf61",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "ad0659d8b9ed1676d711bae239a3e28faed5262cc1481020f91c4658672c169d",
+    "after_sha": "ce3785d00c82692b5b68aa543ef99c92d97a9fa7f70af6a0a33011a55566367e"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+   "title": "Bountong's New Hat",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 16,
+     "idx": 15,
+     "before": "Bountong and Buk-Le walk back across the fields.The rain falls like needles on their backs.",
+     "after": "Bountong and Buk-Le walk back across the fields. The rain falls like needles on their backs.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "마침표 뒤 띄어쓰기",
+       "from": "fields.The rain",
+       "to": "fields. The rain"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "8746eac0-588b-490b-a39a-0364d1abbd80",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "ff991fbfaaeeb5dc8e33f553b84af338d850658edab0800d325d8f19cbe390c0",
+    "after_sha": "cb82490a564c4979ce816bb5028273dd5e3d271db01853320477bfc05ccb44b3"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+   "title": "The Big Mess",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 4,
+     "idx": 3,
+     "before": "\"Hey, look at all that marcha.\" *Marcha is yeast.",
+     "after": "\"Hey, look at all that marcha.\"",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "각주 혼입(*Marcha is yeast.)",
+       "from": "marcha.\" *Marcha is yeast.",
+       "to": "marcha.\""
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "4ed55cdf-63c4-4fb2-a018-ab0bd6546800",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "fda05a0ba3652478735dd73842b9a5ca243a90717ed59a13e50e09826ae7dc20",
+    "after_sha": "03666d5fa7dd3b2aa3d2e3b1d31316251d8011b8dd16a2b865e5d4ec8c8d6c76"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "38215e15-e68d-45e1-85d9-31036008d353",
+   "title": "Grandma's Glasses",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 10,
+     "idx": 9,
+     "before": "The spectacles were wrapped in wool, kept next to her pen, under the phone, on her desk. And I found a half-eaten laddoo there, as well. For Nani's next birthday, I will save money for an extra pair of glasses! Nani: Hindi word for grandmother Masi: Hindi word for mother's sister",
+     "after": "The spectacles were wrapped in wool, kept next to her pen, under the phone, on her desk. And I found a half-eaten laddoo there, as well. For Nani's next birthday, I will save money for an extra pair of glasses!",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "낱말 풀이(각주) 혼입",
+       "from": " Nani: Hindi word for grandmother Masi: Hindi word for mother's sister",
+       "to": ""
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "ad3e714c-de54-4297-8b6a-b76e0dd36420",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "127224b2b7ad39a337b67743f71dfb4516adaff1c7d74fbb3391ab3bdfbc5711",
+    "after_sha": "7cbd449ac41fb8c174f73452f1d175b4eab16756b330c0dc8c41134a6c98a46c"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 6,
+     "idx": 5,
+     "before": "Matsa is surprised. She tells Ali, \"You are so good now. You can make all the stars you want.\" Ali smiles and is happy to have his new stars",
+     "after": "Matsa is surprised. She tells Ali, \"You are so good now. You can make all the stars you want.\" Ali smiles and is happy to have his new stars.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "끝 마침표 누락",
+       "from": "to have his new stars",
+       "to": "to have his new stars."
+      }
+     ]
+    },
+    {
+     "page": 7,
+     "idx": 6,
+     "before": "\"Thank you so much for teaching me how to make my own stars!\" Ali tells Matsa",
+     "after": "\"Thank you so much for teaching me how to make my own stars!\" Ali tells Matsa.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "끝 마침표 누락",
+       "from": "Ali tells Matsa",
+       "to": "Ali tells Matsa."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "87a7da7e-02d9-4fd4-b189-640e9c75c1fd",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "ce769675b9e4b7bb5d63dab62e0d190a35bf6bfe4cd491447a6e120413eba76f",
+    "after_sha": "3c8531c3f11595fa643d18ae453b2c344b467b58d179ce8db595d3774100ac9d"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "1ce1b505-7d8e-47e7-a05a-802a4ff154a3",
+   "title": "The fish that couldn’t swim",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 7,
+     "idx": 6,
+     "before": "So the fish showed the boy how to put his mouth in the water and",
+     "after": "So the fish showed the boy how to put his mouth in the water and blow.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: blow.",
+       "from": "So the fish showed the boy how to put his mouth in the water and",
+       "to": "So the fish showed the boy how to put his mouth in the water and blow."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "93bd3e60-cea5-4334-a3db-47e5012e3134",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "32306aacf4754a437dd882f91ec13cfdccb5852d9a8985b9097004a97fb87689",
+    "after_sha": "36ef84aed6884e7e66770d647078a36734ccab5906996464918c5f8814cc84a1"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "title": "Dudu’s Hat",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready. “One...” says Dudu slowly,",
+     "after": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready. “One...” says Dudu slowly, “two”... “THREE!”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “two”... / “THREE!”",
+       "from": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready. “One...” says Dudu slowly,",
+       "to": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready. “One...” says Dudu slowly, “two”... “THREE!”"
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. she says.",
+     "after": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. “Again!” she says.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “Again!”",
+       "from": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. she says.",
+       "to": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. “Again!” she says."
+      }
+     ]
+    },
+    {
+     "page": 7,
+     "idx": 6,
+     "before": "“Do it again,” Dumisani says to Dudu. Dudu gets her hat, balls it up in her hand and squints at the window. “One, two, three,” says Dumisani, and Dudu throws. But her hat bounces off the windowsill and slides down the wall again. says Dumisani.",
+     "after": "“Do it again,” Dumisani says to Dudu. Dudu gets her hat, balls it up in her hand and squints at the window. “One, two, three,” says Dumisani, and Dudu throws. But her hat bounces off the windowsill and slides down the wall again. “Again” says Dumisani.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “Again”",
+       "from": "“Do it again,” Dumisani says to Dudu. Dudu gets her hat, balls it up in her hand and squints at the window. “One, two, three,” says Dumisani, and Dudu throws. But her hat bounces off the windowsill and slides down the wall again. says Dumisani.",
+       "to": "“Do it again,” Dumisani says to Dudu. Dudu gets her hat, balls it up in her hand and squints at the window. “One, two, three,” says Dumisani, and Dudu throws. But her hat bounces off the windowsill and slides down the wall again. “Again” says Dumisani."
+      }
+     ]
+    },
+    {
+     "page": 10,
+     "idx": 9,
+     "before": "Dudu and Dumisani shout, lifting their arms in victory.",
+     "after": "“Yes!” Dudu and Dumisani shout, lifting their arms in victory.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “Yes!”",
+       "from": "Dudu and Dumisani shout, lifting their arms in victory.",
+       "to": "“Yes!” Dudu and Dumisani shout, lifting their arms in victory."
+      }
+     ]
+    },
+    {
+     "page": 11,
+     "idx": 11,
+     "before": "Dudu shouts to Teacher Lethabo.",
+     "after": "“TEACHER!” Dudu shouts to Teacher Lethabo. “Our hats fell out the window!”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “TEACHER!” / “Our hats fell out the window!”",
+       "from": "Dudu shouts to Teacher Lethabo.",
+       "to": "“TEACHER!” Dudu shouts to Teacher Lethabo. “Our hats fell out the window!”"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "9dc3e9aa-126e-49ac-83a8-86288a304de3",
+    "revision": 1,
+    "page_words": false,
+    "before_sha": "6106229e4d7df39c1537b8c79e78c423f3d8cdfc03ca04d04f73f7886c73f962",
+    "after_sha": "6106229e4d7df39c1537b8c79e78c423f3d8cdfc03ca04d04f73f7886c73f962"
+   },
+   "status": "written",
+   "bundle_written": false
+  },
+  {
+   "bookId": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+   "title": "Wiggle Jiggle",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 1,
+     "idx": 0,
+     "before": "I am a wiggly worm.",
+     "after": "Wiggle jiggle wriggle! I am a wiggly worm.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!",
+       "from": "I am a wiggly worm.",
+       "to": "Wiggle jiggle wriggle! I am a wiggly worm."
+      }
+     ]
+    },
+    {
+     "page": 2,
+     "idx": 2,
+     "before": "I am a wiggly worm.",
+     "after": "Wiggle jiggle wriggle! I am a wiggly worm.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!",
+       "from": "I am a wiggly worm.",
+       "to": "Wiggle jiggle wriggle! I am a wiggly worm."
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "idx": 4,
+     "before": "Watch me wiggle and dance.",
+     "after": "Watch me wiggle and dance. Wiggle jiggle wriggle!",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!",
+       "from": "Watch me wiggle and dance.",
+       "to": "Watch me wiggle and dance. Wiggle jiggle wriggle!"
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "idx": 5,
+     "before": "My magic poo makes plants",
+     "after": "POO!!! My magic poo makes plants grow BIG.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: POO!!! / grow BIG.",
+       "from": "My magic poo makes plants",
+       "to": "POO!!! My magic poo makes plants grow BIG."
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "idx": 6,
+     "before": "I love to see my plants grow.",
+     "after": "I love to see my plants grow. Yellow, red, blue and green.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Yellow, red, blue and green.",
+       "from": "I love to see my plants grow.",
+       "to": "I love to see my plants grow. Yellow, red, blue and green."
+      }
+     ]
+    },
+    {
+     "page": 6,
+     "idx": 7,
+     "before": "I am a wiggly worm.",
+     "after": "Wiggle jiggle wriggle! I am a wiggly worm.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!",
+       "from": "I am a wiggly worm.",
+       "to": "Wiggle jiggle wriggle! I am a wiggly worm."
+      }
+     ]
+    },
+    {
+     "page": 7,
+     "idx": 8,
+     "before": "Wiggle when you see me in the garden.",
+     "after": "Wiggle when you see me in the garden. Wiggle jiggle wriggle!",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!",
+       "from": "Wiggle when you see me in the garden.",
+       "to": "Wiggle when you see me in the garden. Wiggle jiggle wriggle!"
+      }
+     ]
+    },
+    {
+     "page": 8,
+     "idx": 11,
+     "before": "I am a butterfly!",
+     "after": "Flitter flutter flitter! I am a butterfly!",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Flitter flutter flitter!",
+       "from": "I am a butterfly!",
+       "to": "Flitter flutter flitter! I am a butterfly!"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "f3199240-7173-4598-92be-1a7ffeb82351",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "8e890a5692a8f040e59143b19b7f0904ccbd83c68ce70222d86e66cb7d6f9134",
+    "after_sha": "61f3f1985069a25d1f8a42cea34f061a601d445502f88827dd627b250a6d0c5d"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "0a2c67d8-01f9-46b4-9735-60d2446cd8d4",
+   "title": "The lost laugh",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "“Please help me find my laugh, Giraffe.”",
+     "after": "“Please help me find my laugh, Giraffe.” “I can’t hear a laugh up here.”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I can’t hear a laugh up here.”",
+       "from": "“Please help me find my laugh, Giraffe.”",
+       "to": "“Please help me find my laugh, Giraffe.” “I can’t hear a laugh up here.”"
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "idx": 3,
+     "before": "“Please help me find my laugh, Warthog.”",
+     "after": "“Please help me find my laugh, Warthog.” “I can’t hear a laugh in here.”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I can’t hear a laugh in here.”",
+       "from": "“Please help me find my laugh, Warthog.”",
+       "to": "“Please help me find my laugh, Warthog.” “I can’t hear a laugh in here.”"
+      }
+     ]
+    },
+    {
+     "page": 7,
+     "idx": 6,
+     "before": "“But you were looking in the wrong place.”",
+     "after": "“I can’t find it anywhere!” “But you were looking in the wrong place.”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I can’t find it anywhere!”",
+       "from": "“But you were looking in the wrong place.”",
+       "to": "“I can’t find it anywhere!” “But you were looking in the wrong place.”"
+      }
+     ]
+    },
+    {
+     "page": 8,
+     "idx": 7,
+     "before": "and picked up a feather. Then she began to tickle Spotty all over.",
+     "after": "Monkey jumped out of the tree and picked up a feather. Then she began to tickle Spotty all over.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Monkey jumped out of the tree",
+       "from": "and picked up a feather. Then she began to tickle Spotty all over.",
+       "to": "Monkey jumped out of the tree and picked up a feather. Then she began to tickle Spotty all over."
+      }
+     ]
+    },
+    {
+     "page": 12,
+     "idx": 11,
+     "before": "They all laughed and laughed so that their teeth showed too.",
+     "after": "They all laughed and laughed so that their teeth showed too. “I’ll never lose my laugh again,” said Spotty the happy Hyena.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I’ll never lose my laugh again,” said Spotty the happy Hyena. / HA (decorative, repeated ~8+ times; count not reliable)",
+       "from": "They all laughed and laughed so that their teeth showed too.",
+       "to": "They all laughed and laughed so that their teeth showed too. “I’ll never lose my laugh again,” said Spotty the happy Hyena."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "c5d1c481-270b-4e86-b0bd-f8d4455aecd9",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "5d39dbf0f7f181bc23d80460c260953bdaa267375d0e42766a23425fc3d865f5",
+    "after_sha": "53c37360033dfb25308711d3346081484200edc69b313cc1a8ecd225a1054243"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "0ef16b81-746b-4b52-b9e8-34fee9114538",
+   "title": "Dance, Khuzwayo, dance!",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 4,
+     "idx": 3,
+     "before": "“I can’t do it! It’s too scary.” He runs",
+     "after": "“I can’t do it! It’s too scary.” He runs away ...",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: away ...",
+       "from": "“I can’t do it! It’s too scary.” He runs",
+       "to": "“I can’t do it! It’s too scary.” He runs away ..."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "302175a2-0fbd-423d-bb72-36c5927c92e3",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "a13c4209b132a52941b239878bba56cb3f7a108cc635a38f3693f1da97f5c3b5",
+    "after_sha": "125a0483b447223c60fd88c79bd4744d78568bcf6ed62a2bb18f4fff301ecc78"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+   "title": "Grandpa’s Gold",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 7,
+     "idx": 6,
+     "before": "Well, come and see if you don’t believe me, said Monkey.",
+     "after": "No, he doesn’t! Yes, he does! No, he doesn’t! Well, come and see if you don’t believe me, said Monkey.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: No, he doesn’t! / Yes, he does! / No, he doesn’t!",
+       "from": "Well, come and see if you don’t believe me, said Monkey.",
+       "to": "No, he doesn’t! Yes, he does! No, he doesn’t! Well, come and see if you don’t believe me, said Monkey."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "04b3ca08-984b-488a-adb2-ce5f11f8b713",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "c22f94d9357f0c55c28d555c0ce48dee831dae54784aefa2c27e6b404aaf9c96",
+    "after_sha": "ea46ba0d6a756e714d8af02f1394bcc902d4600f927d3ff4cf58116a93a6d15b"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+   "title": "The boy who only ate pancakes",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 9,
+     "idx": 8,
+     "before": "Then, one day, Rekai caught Mom adding butternut to his pancakes and he was very surprised. “Your secret ingredient is a he cried.",
+     "after": "Then, one day, Rekai caught Mom adding butternut to his pancakes and he was very surprised. “Your secret ingredient is a vegetable?” he cried.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: vegetable?”",
+       "from": "Then, one day, Rekai caught Mom adding butternut to his pancakes and he was very surprised. “Your secret ingredient is a he cried.",
+       "to": "Then, one day, Rekai caught Mom adding butternut to his pancakes and he was very surprised. “Your secret ingredient is a vegetable?” he cried."
+      }
+     ]
+    },
+    {
+     "page": 12,
+     "idx": 11,
+     "before": "It’s a fun surprise",
+     "after": "It’s a fun surprise every single time.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: every single time.",
+       "from": "It’s a fun surprise",
+       "to": "It’s a fun surprise every single time."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "29a7a407-278e-45d6-84fc-a26c41320635",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "b8533e849b2fa0ef7c174331db84f808418db57749646eeac82cd55b670f69f3",
+    "after_sha": "7b784e95ddb3c7e6dff019b66492d597abf582063237457065f4c848d7f9178c"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+   "title": "Foxy Joxy Plays a Trick",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 6,
+     "idx": 5,
+     "before": "He sold his for a cheap price. Many animals bought from Foxy Joxy.",
+     "after": "He sold his watermelons for a cheap price. Many animals bought from Foxy Joxy.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: watermelons",
+       "from": "He sold his for a cheap price. Many animals bought from Foxy Joxy.",
+       "to": "He sold his watermelons for a cheap price. Many animals bought from Foxy Joxy."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "d2e58785-7036-40b8-8378-9bd2fb203ed2",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "009420d26fb240698f46922e651583ca5db519c142a7fc895dd58ddf5e71583b",
+    "after_sha": "e1df48d3abdb384de01d2fc04ef41d4c887746690d7cdc32c5fc43df7699b814"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
+   "title": "The Pumpkin Chase",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "They chased hi …but the crook was too quick. “I’m too fast and you’re too slow. You will never catch the pumpkin pie thief!”",
+     "after": "They chased him up the hill... …but the crook was too quick. “I’m too fast and you’re too slow. You will never catch the pumpkin pie thief!”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: m up the hill...",
+       "from": "They chased hi …but the crook was too quick. “I’m too fast and you’re too slow. You will never catch the pumpkin pie thief!”",
+       "to": "They chased him up the hill... …but the crook was too quick. “I’m too fast and you’re too slow. You will never catch the pumpkin pie thief!”"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "0923adf6-72fd-44e3-90de-a2fa677ed3ed",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "4386c62de5453118fa0cea961546ae4ee481081b3b419b72df992f464f056268",
+    "after_sha": "2b91dccfd0af497ac93a96d1920e255ae7aec6d252dcb4df52727233c6931015"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 8,
+     "idx": 10,
+     "before": "What is it?",
+     "after": "What is it? It’s a baby just like me!",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: It’s a baby just like me!",
+       "from": "What is it?",
+       "to": "What is it? It’s a baby just like me!"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "fa403f39-21e8-4bb1-908a-7fbefdfab27d",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "5494f3a060a64488ec85cc87a510196cece322fa97dcd502dfda1e15eee72d79",
+    "after_sha": "950d4292cfe2068446711bfb81e4b973cd054aa085ecd6d809899978e6e3f654"
+   },
+   "status": "written",
+   "bundle_written": true
+  },
+  {
+   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "title": "I don’t want to go to sleep!",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 7,
+     "idx": 7,
+     "before": "h",
+     "after": "“I want a Nandi-sized glass submarine to see the creatures at the bottom of the ocean! And a pet giant squid to do water ballet there with me!”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I want a Nandi-sized glass submarine to see the creatures at the bottom of the ocean! And a pet giant squid to do water ballet there with me!”",
+       "from": "h",
+       "to": "“I want a Nandi-sized glass submarine to see the creatures at the bottom of the ocean! And a pet giant squid to do water ballet there with me!”"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "c2e3a247-a6e9-41ef-9164-cc124cbecb7a",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "2e9997ac0ac9aef9a23eb4996d2d06448d04f4c2c619aa92a868d1957254b1a4",
+    "after_sha": "3cba580908650602f2320033a5258aff43ca58f53d6aeed61188162b9f64e241"
+   },
+   "status": "written",
+   "bundle_written": true
+  }
+ ]
+}

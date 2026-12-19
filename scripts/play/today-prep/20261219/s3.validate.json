@@ -1,9 +1,9 @@
 {
  "slice": "s3",
- "checked_at": "2026-12-19T11:36:32.720Z",
- "pass": 105,
+ "checked_at": "2026-12-19T12:28:21.828Z",
+ "pass": 102,
  "fail": 0,
- "skipped": 3,
+ "skipped": 6,
  "results": [
   {
    "bookId": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
@@ -110,13 +110,8 @@
   {
    "bookId": "8930eb45-b561-4949-8eef-d5e89f31137a",
    "title": "Adjoa and the Magic Bubble",
-   "status": "pass",
-   "issues": [],
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "slate_excluded: quality_20261219:rights_suspect (2026-12-19 사용자 결정 제외 — integrate.mts EXCLUDE_PENDING, 꾸러미 미연결)"
   },
   {
    "bookId": "416602f2-dedd-45af-9269-b917f83817fc",
@@ -171,13 +166,8 @@
   {
    "bookId": "8bff431a-7376-4213-82af-94bba46c3020",
    "title": "Amahi gets a Library",
-   "status": "pass",
-   "issues": [],
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "slate_excluded: quality_20261219:rights_suspect (2026-12-19 사용자 결정 제외 — integrate.mts EXCLUDE_PENDING, 꾸러미 미연결)"
   },
   {
    "bookId": "4cd652fa-d087-4bfa-9169-36f58ab38957",
@@ -250,13 +240,8 @@
   {
    "bookId": "6158b723-82ae-464e-afd2-7ffbc479ea1d",
    "title": "Anton goes to school",
-   "status": "pass",
-   "issues": [],
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "slate_excluded: quality_20261219:rights_suspect (2026-12-19 사용자 결정 제외 — integrate.mts EXCLUDE_PENDING, 꾸러미 미연결)"
   },
   {
    "bookId": "e618046f-459e-4c52-bf39-3ecc6c61afa8",

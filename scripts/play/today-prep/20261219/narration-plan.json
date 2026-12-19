@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-19T11:47:32.420Z",
+ "generated_at": "2026-12-19T12:28:32.797Z",
  "generator": "scripts/play/today-prep/narration-plan.mjs",
  "review": "ai_review",
  "ai_model": "claude-opus-5-5",
  "estimate": "추정 — 요청·초는 대기열 묶기(연출표 낱말 수 × PLAN_SECONDS)로 계산한 계획값이다. 실제 생성 길이·실패 재작업(12-16~17 조각 통과 324/1,141)은 넣지 않았다. 금액 = 오디오 출력 토큰만($9/1M·초당 25토큰, narration.ts NARRATION_PRICE); 입력 토큰·받아 적기(전사) 호출 비용은 빠져 있다.",
  "inputs": {
-  "directions_file": "slate-directions-20261219b.json",
-  "directions_sha256": "21b1e3fa44fb123e775b3c2c61c361763464fdfc6c39dc841aac5d914169c18f",
-  "directions_scope_sha": "5dd4f854fe7c16c8e05b7e240be31a5ba6e7ff2de1d194733ece73c26e4cc518",
+  "directions_file": "slate-directions-20261219c.json",
+  "directions_sha256": "c97f23c8945818e6eeef455e78eec09ede6943fb9b1de1e239189fd2f26628a0",
+  "directions_scope_sha": "8e9064caea903d52be5b98b1fae417f4e8e49b8a9da29fae16dec459cfa715bb",
   "readiness": "scripts/play/today-prep/20261219/readiness.json",
-  "readiness_generated_at": "2026-12-19T11:46:53.430Z",
+  "readiness_generated_at": "2026-12-19T12:02:09.518Z",
   "config": {
    "model": "gemini-3.8-flash-tts",
    "request_max_seconds": 180,
-   "sentences_per_request_max": 20,
+   "sentences_per_request_max": 14,
    "budget": {
     "production": 70,
     "fix": 20,
@@ -43,10 +43,10 @@
   "queue_books_pending": 22
  },
  "slate_directions": {
-  "ready_books": 449,
+  "ready_books": 443,
   "holds": {
+   "revision": 23,
    "wordless": 13,
-   "revision": 3,
    "existing_audio": 7,
    "science_review": 1,
    "text_check": 1
@@ -75,272 +75,272 @@
  "totals": {
   "all_ready": {
    "clear": {
-    "books": 449,
-    "sentences": 17684,
-    "reused": 637,
-    "requests": 1066,
-    "segments": 17047,
-    "seconds": 111073,
-    "minutes": 1851.2,
-    "audioTokens": 2776825,
-    "dollars": 24.99
+    "books": 443,
+    "sentences": 17509,
+    "reused": 623,
+    "requests": 1409,
+    "segments": 16886,
+    "seconds": 110211,
+    "minutes": 1836.9,
+    "audioTokens": 2755280,
+    "dollars": 24.8
    },
    "story": {
-    "books": 449,
-    "sentences": 17684,
-    "reused": 396,
-    "requests": 1236,
-    "segments": 17288,
-    "seconds": 90900,
-    "minutes": 1515,
-    "audioTokens": 2272508,
-    "dollars": 20.45
+    "books": 443,
+    "sentences": 17509,
+    "reused": 388,
+    "requests": 1555,
+    "segments": 17121,
+    "seconds": 90185,
+    "minutes": 1503.1,
+    "audioTokens": 2254618,
+    "dollars": 20.29
    },
    "all": {
-    "books": 449,
-    "sentences": 17684,
-    "reused": 1033,
-    "requests": 2302,
-    "segments": 34335,
-    "seconds": 201973,
-    "minutes": 3366.2,
-    "audioTokens": 5049332,
-    "dollars": 45.44
+    "books": 443,
+    "sentences": 17509,
+    "reused": 1011,
+    "requests": 2964,
+    "segments": 34007,
+    "seconds": 200396,
+    "minutes": 3339.9,
+    "audioTokens": 5009897,
+    "dollars": 45.09
    },
    "days_clear": {
-    "at_budget_production": 16,
-    "at_observed_429_cap_46": 24
+    "at_budget_production": 21,
+    "at_observed_429_cap_46": 31
    },
    "days_all": {
-    "at_budget_production": 33,
-    "at_observed_429_cap_46": 51
+    "at_budget_production": 43,
+    "at_observed_429_cap_46": 65
    }
   },
   "excluding_other_work": {
    "clear": {
-    "books": 445,
-    "sentences": 17653,
-    "reused": 637,
-    "requests": 1062,
-    "segments": 17016,
-    "seconds": 110938,
-    "minutes": 1849,
-    "audioTokens": 2773440,
-    "dollars": 24.96
+    "books": 439,
+    "sentences": 17478,
+    "reused": 623,
+    "requests": 1405,
+    "segments": 16855,
+    "seconds": 110076,
+    "minutes": 1834.6,
+    "audioTokens": 2751895,
+    "dollars": 24.77
    },
    "story": {
-    "books": 445,
-    "sentences": 17653,
-    "reused": 396,
-    "requests": 1232,
-    "segments": 17257,
-    "seconds": 90786,
-    "minutes": 1513.1,
-    "audioTokens": 2269658,
-    "dollars": 20.43
+    "books": 439,
+    "sentences": 17478,
+    "reused": 388,
+    "requests": 1551,
+    "segments": 17090,
+    "seconds": 90071,
+    "minutes": 1501.2,
+    "audioTokens": 2251768,
+    "dollars": 20.27
    },
    "all": {
-    "books": 445,
-    "sentences": 17653,
-    "reused": 1033,
-    "requests": 2294,
-    "segments": 34273,
-    "seconds": 201724,
-    "minutes": 3362.1,
-    "audioTokens": 5043097,
-    "dollars": 45.39
+    "books": 439,
+    "sentences": 17478,
+    "reused": 1011,
+    "requests": 2956,
+    "segments": 33945,
+    "seconds": 200146,
+    "minutes": 3335.8,
+    "audioTokens": 5003662,
+    "dollars": 45.03
    },
    "days_clear": {
-    "at_budget_production": 16,
-    "at_observed_429_cap_46": 24
+    "at_budget_production": 21,
+    "at_observed_429_cap_46": 31
    },
    "days_all": {
-    "at_budget_production": 33,
-    "at_observed_429_cap_46": 50
+    "at_budget_production": 43,
+    "at_observed_429_cap_46": 65
    }
   },
   "excluding_other_work_and_rights_hold": {
    "clear": {
-    "books": 445,
-    "sentences": 17653,
-    "reused": 637,
-    "requests": 1062,
-    "segments": 17016,
-    "seconds": 110938,
-    "minutes": 1849,
-    "audioTokens": 2773440,
-    "dollars": 24.96
+    "books": 439,
+    "sentences": 17478,
+    "reused": 623,
+    "requests": 1405,
+    "segments": 16855,
+    "seconds": 110076,
+    "minutes": 1834.6,
+    "audioTokens": 2751895,
+    "dollars": 24.77
    },
    "story": {
-    "books": 445,
-    "sentences": 17653,
-    "reused": 396,
-    "requests": 1232,
-    "segments": 17257,
-    "seconds": 90786,
-    "minutes": 1513.1,
-    "audioTokens": 2269658,
-    "dollars": 20.43
+    "books": 439,
+    "sentences": 17478,
+    "reused": 388,
+    "requests": 1551,
+    "segments": 17090,
+    "seconds": 90071,
+    "minutes": 1501.2,
+    "audioTokens": 2251768,
+    "dollars": 20.27
    },
    "all": {
-    "books": 445,
-    "sentences": 17653,
-    "reused": 1033,
-    "requests": 2294,
-    "segments": 34273,
-    "seconds": 201724,
-    "minutes": 3362.1,
-    "audioTokens": 5043097,
-    "dollars": 45.39
+    "books": 439,
+    "sentences": 17478,
+    "reused": 1011,
+    "requests": 2956,
+    "segments": 33945,
+    "seconds": 200146,
+    "minutes": 3335.8,
+    "audioTokens": 5003662,
+    "dollars": 45.03
    },
    "days_clear": {
-    "at_budget_production": 16,
-    "at_observed_429_cap_46": 24
+    "at_budget_production": 21,
+    "at_observed_429_cap_46": 31
    },
    "days_all": {
-    "at_budget_production": 33,
-    "at_observed_429_cap_46": 50
+    "at_budget_production": 43,
+    "at_observed_429_cap_46": 65
    }
   }
  },
  "clean_by_stage": {
   "stage1": {
    "clear": {
-    "books": 144,
-    "sentences": 2614,
-    "reused": 40,
-    "requests": 188,
-    "segments": 2574,
-    "seconds": 12947,
-    "minutes": 215.8,
-    "audioTokens": 323685,
-    "dollars": 2.91
+    "books": 140,
+    "sentences": 2535,
+    "reused": 37,
+    "requests": 241,
+    "segments": 2498,
+    "seconds": 12527,
+    "minutes": 208.8,
+    "audioTokens": 313175,
+    "dollars": 2.82
    },
    "story": {
-    "books": 144,
-    "sentences": 2614,
-    "reused": 3,
-    "requests": 220,
-    "segments": 2611,
-    "seconds": 10844,
-    "minutes": 180.7,
-    "audioTokens": 271110,
-    "dollars": 2.44
+    "books": 140,
+    "sentences": 2535,
+    "reused": 2,
+    "requests": 265,
+    "segments": 2533,
+    "seconds": 10495,
+    "minutes": 174.9,
+    "audioTokens": 262370,
+    "dollars": 2.36
    },
    "all": {
-    "books": 144,
-    "sentences": 2614,
-    "reused": 43,
-    "requests": 408,
-    "segments": 5185,
-    "seconds": 23792,
-    "minutes": 396.5,
-    "audioTokens": 594795,
-    "dollars": 5.35
+    "books": 140,
+    "sentences": 2535,
+    "reused": 39,
+    "requests": 506,
+    "segments": 5031,
+    "seconds": 23022,
+    "minutes": 383.7,
+    "audioTokens": 575545,
+    "dollars": 5.18
    }
   },
   "stage2": {
    "clear": {
-    "books": 145,
-    "sentences": 4721,
-    "reused": 122,
-    "requests": 300,
-    "segments": 4599,
-    "seconds": 26872,
-    "minutes": 447.9,
-    "audioTokens": 671805,
-    "dollars": 6.05
+    "books": 143,
+    "sentences": 4625,
+    "reused": 115,
+    "requests": 387,
+    "segments": 4510,
+    "seconds": 26467,
+    "minutes": 441.1,
+    "audioTokens": 661675,
+    "dollars": 5.96
    },
    "story": {
-    "books": 145,
-    "sentences": 4721,
+    "books": 143,
+    "sentences": 4625,
     "reused": 66,
-    "requests": 363,
-    "segments": 4655,
-    "seconds": 22164,
-    "minutes": 369.4,
-    "audioTokens": 554100,
-    "dollars": 4.99
+    "requests": 436,
+    "segments": 4559,
+    "seconds": 21810,
+    "minutes": 363.5,
+    "audioTokens": 545248,
+    "dollars": 4.91
    },
    "all": {
-    "books": 145,
-    "sentences": 4721,
-    "reused": 188,
-    "requests": 663,
-    "segments": 9254,
-    "seconds": 49036,
-    "minutes": 817.3,
-    "audioTokens": 1225905,
-    "dollars": 11.03
+    "books": 143,
+    "sentences": 4625,
+    "reused": 181,
+    "requests": 823,
+    "segments": 9069,
+    "seconds": 48277,
+    "minutes": 804.6,
+    "audioTokens": 1206922,
+    "dollars": 10.86
    }
   },
   "stage3": {
    "clear": {
     "books": 105,
-    "sentences": 6175,
-    "reused": 116,
-    "requests": 350,
-    "segments": 6059,
-    "seconds": 41239,
-    "minutes": 687.3,
-    "audioTokens": 1030970,
-    "dollars": 9.28
+    "sentences": 6174,
+    "reused": 118,
+    "requests": 483,
+    "segments": 6056,
+    "seconds": 41199,
+    "minutes": 686.7,
+    "audioTokens": 1029980,
+    "dollars": 9.27
    },
    "story": {
     "books": 105,
-    "sentences": 6175,
-    "reused": 75,
-    "requests": 400,
-    "segments": 6100,
-    "seconds": 33490,
-    "minutes": 558.2,
-    "audioTokens": 837255,
-    "dollars": 7.54
+    "sentences": 6174,
+    "reused": 76,
+    "requests": 530,
+    "segments": 6098,
+    "seconds": 33464,
+    "minutes": 557.7,
+    "audioTokens": 836610,
+    "dollars": 7.53
    },
    "all": {
     "books": 105,
-    "sentences": 6175,
-    "reused": 191,
-    "requests": 750,
-    "segments": 12159,
-    "seconds": 74729,
-    "minutes": 1245.5,
-    "audioTokens": 1868225,
-    "dollars": 16.81
+    "sentences": 6174,
+    "reused": 194,
+    "requests": 1013,
+    "segments": 12154,
+    "seconds": 74664,
+    "minutes": 1244.4,
+    "audioTokens": 1866590,
+    "dollars": 16.8
    }
   },
   "stage4": {
    "clear": {
     "books": 51,
-    "sentences": 4143,
-    "reused": 230,
-    "requests": 226,
+    "sentences": 4144,
+    "reused": 231,
+    "requests": 305,
     "segments": 3913,
-    "seconds": 30289,
-    "minutes": 504.8,
-    "audioTokens": 757225,
-    "dollars": 6.82
+    "seconds": 30275,
+    "minutes": 504.6,
+    "audioTokens": 756865,
+    "dollars": 6.81
    },
    "story": {
     "books": 51,
-    "sentences": 4143,
-    "reused": 185,
-    "requests": 250,
-    "segments": 3958,
-    "seconds": 24479,
+    "sentences": 4144,
+    "reused": 183,
+    "requests": 324,
+    "segments": 3961,
+    "seconds": 24478,
     "minutes": 408,
-    "audioTokens": 611963,
+    "audioTokens": 611955,
     "dollars": 5.51
    },
    "all": {
     "books": 51,
-    "sentences": 4143,
-    "reused": 415,
-    "requests": 476,
-    "segments": 7871,
-    "seconds": 54768,
-    "minutes": 912.8,
-    "audioTokens": 1369188,
+    "sentences": 4144,
+    "reused": 414,
+    "requests": 629,
+    "segments": 7874,
+    "seconds": 54753,
+    "minutes": 912.5,
+    "audioTokens": 1368820,
     "dollars": 12.32
    }
   }
@@ -348,213 +348,213 @@
  "clean_by_stem": {
   "non_stem": {
    "clear": {
-    "books": 315,
-    "sentences": 11080,
+    "books": 312,
+    "sentences": 11021,
     "reused": 312,
-    "requests": 682,
-    "segments": 10768,
-    "seconds": 67502,
-    "minutes": 1125,
-    "audioTokens": 1687540,
-    "dollars": 15.19
+    "requests": 903,
+    "segments": 10709,
+    "seconds": 67173,
+    "minutes": 1119.6,
+    "audioTokens": 1679330,
+    "dollars": 15.11
    },
    "story": {
-    "books": 315,
-    "sentences": 11080,
-    "reused": 175,
-    "requests": 793,
-    "segments": 10905,
-    "seconds": 55362,
-    "minutes": 922.7,
-    "audioTokens": 1384055,
-    "dollars": 12.46
+    "books": 312,
+    "sentences": 11021,
+    "reused": 173,
+    "requests": 1000,
+    "segments": 10848,
+    "seconds": 55103,
+    "minutes": 918.4,
+    "audioTokens": 1377580,
+    "dollars": 12.4
    },
    "all": {
-    "books": 315,
-    "sentences": 11080,
-    "reused": 487,
-    "requests": 1475,
-    "segments": 21673,
-    "seconds": 122864,
-    "minutes": 2047.7,
-    "audioTokens": 3071595,
-    "dollars": 27.64
+    "books": 312,
+    "sentences": 11021,
+    "reused": 485,
+    "requests": 1903,
+    "segments": 21557,
+    "seconds": 122276,
+    "minutes": 2037.9,
+    "audioTokens": 3056910,
+    "dollars": 27.51
    }
   },
   "stem": {
    "clear": {
-    "books": 130,
-    "sentences": 6573,
-    "reused": 262,
-    "requests": 383,
-    "segments": 6311,
-    "seconds": 43612,
-    "minutes": 726.9,
-    "audioTokens": 1090295,
-    "dollars": 9.81
+    "books": 127,
+    "sentences": 6457,
+    "reused": 254,
+    "requests": 504,
+    "segments": 6203,
+    "seconds": 43062,
+    "minutes": 717.7,
+    "audioTokens": 1076555,
+    "dollars": 9.69
    },
    "story": {
-    "books": 130,
-    "sentences": 6573,
-    "reused": 187,
-    "requests": 440,
-    "segments": 6386,
-    "seconds": 35502,
-    "minutes": 591.7,
-    "audioTokens": 887550,
-    "dollars": 7.99
+    "books": 127,
+    "sentences": 6457,
+    "reused": 185,
+    "requests": 553,
+    "segments": 6272,
+    "seconds": 35036,
+    "minutes": 583.9,
+    "audioTokens": 875893,
+    "dollars": 7.88
    },
    "all": {
-    "books": 130,
-    "sentences": 6573,
-    "reused": 449,
-    "requests": 823,
-    "segments": 12697,
-    "seconds": 79114,
-    "minutes": 1318.6,
-    "audioTokens": 1977845,
-    "dollars": 17.8
+    "books": 127,
+    "sentences": 6457,
+    "reused": 439,
+    "requests": 1057,
+    "segments": 12475,
+    "seconds": 78098,
+    "minutes": 1301.6,
+    "audioTokens": 1952448,
+    "dollars": 17.57
    }
   }
  },
  "clean_by_level": {
   "level2": {
    "clear": {
-    "books": 148,
-    "sentences": 2808,
-    "reused": 40,
-    "requests": 200,
-    "segments": 2768,
-    "seconds": 14164,
-    "minutes": 236.1,
-    "audioTokens": 354095,
-    "dollars": 3.19
+    "books": 144,
+    "sentences": 2729,
+    "reused": 37,
+    "requests": 257,
+    "segments": 2692,
+    "seconds": 13743,
+    "minutes": 229.1,
+    "audioTokens": 343585,
+    "dollars": 3.09
    },
    "story": {
-    "books": 148,
-    "sentences": 2808,
-    "reused": 3,
-    "requests": 233,
-    "segments": 2805,
-    "seconds": 11835,
-    "minutes": 197.2,
-    "audioTokens": 295867,
-    "dollars": 2.66
+    "books": 144,
+    "sentences": 2729,
+    "reused": 2,
+    "requests": 283,
+    "segments": 2727,
+    "seconds": 11485,
+    "minutes": 191.4,
+    "audioTokens": 287127,
+    "dollars": 2.58
    },
    "all": {
-    "books": 148,
-    "sentences": 2808,
-    "reused": 43,
-    "requests": 433,
-    "segments": 5573,
-    "seconds": 25998,
-    "minutes": 433.3,
-    "audioTokens": 649962,
-    "dollars": 5.85
+    "books": 144,
+    "sentences": 2729,
+    "reused": 39,
+    "requests": 540,
+    "segments": 5419,
+    "seconds": 25229,
+    "minutes": 420.5,
+    "audioTokens": 630713,
+    "dollars": 5.68
    }
   },
   "level3": {
    "clear": {
-    "books": 142,
-    "sentences": 4649,
-    "reused": 121,
-    "requests": 295,
-    "segments": 4528,
-    "seconds": 26335,
-    "minutes": 438.9,
-    "audioTokens": 658375,
-    "dollars": 5.93
+    "books": 140,
+    "sentences": 4553,
+    "reused": 114,
+    "requests": 380,
+    "segments": 4439,
+    "seconds": 25930,
+    "minutes": 432.2,
+    "audioTokens": 648245,
+    "dollars": 5.83
    },
    "story": {
-    "books": 142,
-    "sentences": 4649,
+    "books": 140,
+    "sentences": 4553,
     "reused": 66,
-    "requests": 357,
-    "segments": 4583,
-    "seconds": 21730,
-    "minutes": 362.2,
-    "audioTokens": 543250,
-    "dollars": 4.89
+    "requests": 428,
+    "segments": 4487,
+    "seconds": 21376,
+    "minutes": 356.3,
+    "audioTokens": 534400,
+    "dollars": 4.81
    },
    "all": {
-    "books": 142,
-    "sentences": 4649,
-    "reused": 187,
-    "requests": 652,
-    "segments": 9111,
-    "seconds": 48065,
-    "minutes": 801.1,
-    "audioTokens": 1201625,
-    "dollars": 10.81
+    "books": 140,
+    "sentences": 4553,
+    "reused": 180,
+    "requests": 808,
+    "segments": 8926,
+    "seconds": 47306,
+    "minutes": 788.4,
+    "audioTokens": 1182645,
+    "dollars": 10.64
    }
   },
   "level4": {
    "clear": {
     "books": 104,
-    "sentences": 6053,
-    "reused": 114,
-    "requests": 344,
-    "segments": 5939,
-    "seconds": 40567,
-    "minutes": 676.1,
-    "audioTokens": 1014170,
-    "dollars": 9.13
+    "sentences": 6052,
+    "reused": 116,
+    "requests": 474,
+    "segments": 5936,
+    "seconds": 40527,
+    "minutes": 675.5,
+    "audioTokens": 1013180,
+    "dollars": 9.12
    },
    "story": {
     "books": 104,
-    "sentences": 6053,
-    "reused": 73,
-    "requests": 393,
-    "segments": 5980,
-    "seconds": 32938,
-    "minutes": 549,
-    "audioTokens": 823450,
+    "sentences": 6052,
+    "reused": 74,
+    "requests": 520,
+    "segments": 5978,
+    "seconds": 32912,
+    "minutes": 548.5,
+    "audioTokens": 822805,
     "dollars": 7.41
    },
    "all": {
     "books": 104,
-    "sentences": 6053,
-    "reused": 187,
-    "requests": 737,
-    "segments": 11919,
-    "seconds": 73505,
-    "minutes": 1225.1,
-    "audioTokens": 1837620,
-    "dollars": 16.54
+    "sentences": 6052,
+    "reused": 190,
+    "requests": 994,
+    "segments": 11914,
+    "seconds": 73439,
+    "minutes": 1224,
+    "audioTokens": 1835985,
+    "dollars": 16.52
    }
   },
   "level5": {
    "clear": {
     "books": 51,
-    "sentences": 4143,
-    "reused": 230,
-    "requests": 226,
+    "sentences": 4144,
+    "reused": 231,
+    "requests": 305,
     "segments": 3913,
-    "seconds": 30289,
-    "minutes": 504.8,
-    "audioTokens": 757225,
-    "dollars": 6.82
+    "seconds": 30275,
+    "minutes": 504.6,
+    "audioTokens": 756865,
+    "dollars": 6.81
    },
    "story": {
     "books": 51,
-    "sentences": 4143,
-    "reused": 185,
-    "requests": 250,
-    "segments": 3958,
-    "seconds": 24479,
+    "sentences": 4144,
+    "reused": 183,
+    "requests": 324,
+    "segments": 3961,
+    "seconds": 24478,
     "minutes": 408,
-    "audioTokens": 611963,
+    "audioTokens": 611955,
     "dollars": 5.51
    },
    "all": {
     "books": 51,
-    "sentences": 4143,
-    "reused": 415,
-    "requests": 476,
-    "segments": 7871,
-    "seconds": 54768,
-    "minutes": 912.8,
-    "audioTokens": 1369188,
+    "sentences": 4144,
+    "reused": 414,
+    "requests": 629,
+    "segments": 7874,
+    "seconds": 54753,
+    "minutes": 912.5,
+    "audioTokens": 1368820,
     "dollars": 12.32
    }
   }
@@ -562,9 +562,9 @@
  "question_audio": {
   "basis": "stem-ten.mjs: 책마다 질문 3줄 = 요청 1(guide_lines_per_request 3). 질문 글은 아직 없다(무료 작성 뒤 제작).",
   "clean": {
-   "books": 445,
-   "lines": 1335,
-   "requests": 445
+   "books": 439,
+   "lines": 1317,
+   "requests": 439
   }
  },
  "next_paid_batch": {
@@ -575,14 +575,6 @@
     {
      "id": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
      "title": "Turtle Dove",
-     "stage": 1,
-     "level": 2,
-     "stem": true,
-     "sentences": 8
-    },
-    {
-     "id": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
-     "title": "Wiggle Jiggle",
      "stage": 1,
      "level": 2,
      "stem": true,
@@ -669,6 +661,14 @@
      "sentences": 16
     },
     {
+     "id": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+     "title": "Wiggle Jiggle",
+     "stage": 1,
+     "level": 2,
+     "stem": true,
+     "sentences": 16
+    },
+    {
      "id": "b610a058-76d0-46f2-af07-064fd7e37a90",
      "title": "One fruit, two fruits",
      "stage": 1,
@@ -683,14 +683,6 @@
      "level": 2,
      "stem": true,
      "sentences": 16
-    },
-    {
-     "id": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
-     "title": "Ga-Mohana – The Hill of Wonders",
-     "stage": 1,
-     "level": 2,
-     "stem": true,
-     "sentences": 17
     },
     {
      "id": "386316fb-2460-4342-afb1-8c7f080c7da9",
@@ -939,150 +931,46 @@
      "level": 2,
      "stem": false,
      "sentences": 10
-    },
-    {
-     "id": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
-     "title": "How Do You Feel?",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 10
-    },
-    {
-     "id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
-     "title": "Our home",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 10
-    },
-    {
-     "id": "fe881492-7c15-4aaa-8670-4f6d3d79952d",
-     "title": "Face",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 10
-    },
-    {
-     "id": "161650de-9cbc-4c32-a96b-98768c7badf7",
-     "title": "Granddad is Sick",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 11
-    },
-    {
-     "id": "19e020eb-4813-47cd-b602-a54854dcc72f",
-     "title": "Muna and Milan's Game",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 11
-    },
-    {
-     "id": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
-     "title": "Namu's bicycle",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
-     "title": "Tikky! Boom! Tish!",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
-     "title": "How do you want your eggs?",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "88fc47ae-f153-421b-a823-87ddef9b3117",
-     "title": "Maggy and Doris the Cat",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "a0879b4f-810c-470f-ac7d-037d25b54206",
-     "title": "Types of shoes",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
-     "title": "This is Mara's family",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "b5366dbb-5e51-446c-80cd-0466948b0f62",
-     "title": "Soccer skills",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
-     "title": "It Wasn’t Me!",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
     }
    ],
    "clear": {
-    "books": 59,
-    "sentences": 861,
-    "reused": 9,
+    "books": 45,
+    "sentences": 707,
+    "reused": 7,
     "requests": 70,
-    "segments": 852,
-    "seconds": 4174,
-    "minutes": 69.6,
-    "audioTokens": 104340,
-    "dollars": 0.94
+    "segments": 700,
+    "seconds": 3444,
+    "minutes": 57.4,
+    "audioTokens": 86110,
+    "dollars": 0.77
    },
    "question_audio": {
-    "books": 59,
-    "lines": 177,
-    "requests": 59
+    "books": 45,
+    "lines": 135,
+    "requests": 45
    },
-   "scope_sha": "62a11f0836881c60a09975f6eee4d40a35aadc4fb412bacab1d48e4e460e8e83"
+   "scope_sha": "37971e592f86d9a035d43fc67ab3b0f80f24b4f0fe6232638c2f38c585189f75"
   },
   "at_observed_cap_46": {
    "max_requests": 46,
-   "books": 35,
+   "books": 26,
    "clear": {
-    "books": 35,
-    "sentences": 610,
-    "reused": 8,
-    "requests": 46,
-    "segments": 602,
-    "seconds": 3012,
-    "minutes": 50.2,
-    "audioTokens": 75305,
-    "dollars": 0.68
+    "books": 26,
+    "sentences": 450,
+    "reused": 7,
+    "requests": 45,
+    "segments": 443,
+    "seconds": 2238,
+    "minutes": 37.3,
+    "audioTokens": 55940,
+    "dollars": 0.5
    },
    "question_audio": {
-    "books": 35,
-    "lines": 105,
-    "requests": 35
+    "books": 26,
+    "lines": 78,
+    "requests": 26
    },
-   "scope_sha": "6704038df61be998151b707a813e51424091b0fdd3b9597d93a4e373d79436bd"
+   "scope_sha": "1380cb6992a663a0a466fb6977d8ee566476c0b611f284feefb85423aa5d21e7"
   }
  },
  "per_book": [
@@ -1262,7 +1150,7 @@
    "stage": 2,
    "level": 3,
    "stem": false,
-   "sentences": 22,
+   "sentences": 26,
    "other_work": false,
    "rights_hold": false
   },
@@ -1312,7 +1200,7 @@
    "stage": 2,
    "level": 3,
    "stem": true,
-   "sentences": 51,
+   "sentences": 40,
    "other_work": false,
    "rights_hold": false
   },
@@ -1512,7 +1400,7 @@
    "stage": 4,
    "level": 5,
    "stem": true,
-   "sentences": 173,
+   "sentences": 174,
    "other_work": false,
    "rights_hold": false
   },
@@ -1857,16 +1745,6 @@
    "rights_hold": false
   },
   {
-   "id": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
-   "title": "One, Three, Five, HELP!",
-   "stage": 2,
-   "level": 3,
-   "stem": true,
-   "sentences": 55,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
    "title": "Where Is...?",
    "stage": 1,
@@ -1932,7 +1810,7 @@
    "stage": 2,
    "level": 3,
    "stem": false,
-   "sentences": 25,
+   "sentences": 28,
    "other_work": false,
    "rights_hold": false
   },
@@ -1972,7 +1850,7 @@
    "stage": 4,
    "level": 5,
    "stem": false,
-   "sentences": 110,
+   "sentences": 111,
    "other_work": false,
    "rights_hold": false
   },
@@ -2012,7 +1890,7 @@
    "stage": 2,
    "level": 3,
    "stem": false,
-   "sentences": 24,
+   "sentences": 25,
    "other_work": false,
    "rights_hold": false
   },
@@ -2052,7 +1930,7 @@
    "stage": 3,
    "level": 4,
    "stem": false,
-   "sentences": 40,
+   "sentences": 39,
    "other_work": false,
    "rights_hold": false
   },
@@ -2082,7 +1960,7 @@
    "stage": 2,
    "level": 3,
    "stem": false,
-   "sentences": 42,
+   "sentences": 41,
    "other_work": false,
    "rights_hold": false
   },
@@ -2093,16 +1971,6 @@
    "level": 2,
    "stem": true,
    "sentences": 19,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
-   "id": "38ceb721-7061-417e-a224-bafe783e78ba",
-   "title": "Dudu’s Hat",
-   "stage": 1,
-   "level": 2,
-   "stem": false,
-   "sentences": 38,
    "other_work": false,
    "rights_hold": false
   },
@@ -2142,7 +2010,7 @@
    "stage": 2,
    "level": 3,
    "stem": false,
-   "sentences": 38,
+   "sentences": 40,
    "other_work": false,
    "rights_hold": false
   },
@@ -2232,7 +2100,7 @@
    "stage": 1,
    "level": 2,
    "stem": true,
-   "sentences": 8,
+   "sentences": 16,
    "other_work": false,
    "rights_hold": false
   },
@@ -2642,7 +2510,7 @@
    "stage": 1,
    "level": 2,
    "stem": false,
-   "sentences": 16,
+   "sentences": 15,
    "other_work": false,
    "rights_hold": false
   },
@@ -2722,7 +2590,7 @@
    "stage": 2,
    "level": 3,
    "stem": false,
-   "sentences": 40,
+   "sentences": 41,
    "other_work": false,
    "rights_hold": false
   },
@@ -3762,7 +3630,7 @@
    "stage": 1,
    "level": 2,
    "stem": false,
-   "sentences": 18,
+   "sentences": 19,
    "other_work": false,
    "rights_hold": false
   },
@@ -4277,16 +4145,6 @@
    "rights_hold": false
   },
   {
-   "id": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
-   "title": "A Day Out",
-   "stage": 1,
-   "level": 2,
-   "stem": false,
-   "sentences": 12,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
    "title": "Abby and Layla",
    "stage": 1,
@@ -4722,7 +4580,7 @@
    "stage": 1,
    "level": 2,
    "stem": false,
-   "sentences": 21,
+   "sentences": 22,
    "other_work": false,
    "rights_hold": false
   },
@@ -4833,16 +4691,6 @@
    "level": 4,
    "stem": true,
    "sentences": 99,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
-   "id": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
-   "title": "Ga-Mohana – The Hill of Wonders",
-   "stage": 1,
-   "level": 2,
-   "stem": true,
-   "sentences": 17,
    "other_work": false,
    "rights_hold": false
   },
@@ -5147,16 +4995,6 @@
    "rights_hold": false
   },
   {
-   "id": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
-   "title": "I don’t want to go to sleep!",
-   "stage": 1,
-   "level": 2,
-   "stem": false,
-   "sentences": 21,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
    "title": "Coding Is Everywhere",
    "stage": 1,
@@ -5173,16 +5011,6 @@
    "level": 2,
    "stem": true,
    "sentences": 23,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
-   "id": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
-   "title": "Baby Giraffe and the Sun",
-   "stage": 2,
-   "level": 3,
-   "stem": true,
-   "sentences": 49,
    "other_work": false,
    "rights_hold": false
   },

@@ -12,7 +12,7 @@
    "stage": 1,
    "bundle_id": "40855012-d29e-490c-a138-ef37ea30d302",
    "bundle_revision": 1,
-   "bundle_sha": "a85011758f74dca8a5912d8ede0fd0f00711c768f7eb99cc523e42c603a01b40",
+   "bundle_sha": "6512c20a821a7ac2ddbeef4a1ce05284216b69675bf0a8b2765095aa06f2a60c",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -440,7 +440,7 @@
    "stage": 1,
    "bundle_id": "130df5de-6996-4970-8214-dca5d810181b",
    "bundle_revision": 1,
-   "bundle_sha": "86d4165653fc9630c511c408a41fb14f199079b18d609914b8c6c434cfaf3592",
+   "bundle_sha": "e7070b6f1522b5aa16489b867bc31bf66ae1ec0f8f9a51fd0bce7c59aff913d7",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -827,7 +827,7 @@
    "stage": 1,
    "bundle_id": "d2e2f40c-0846-42b4-a1b8-4febb2d2b2b0",
    "bundle_revision": 1,
-   "bundle_sha": "1032458b79b85435e376b1543f3ff614bec9417a0d70efd3562c791d182313d4",
+   "bundle_sha": "79a6abbb953a1bae0464bab5365b4aebd10f62c12a725b5fb2beb4743873f0b1",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -1154,7 +1154,7 @@
    "stage": 1,
    "bundle_id": "dae9c82f-f37e-43e7-9d88-7cda176b878c",
    "bundle_revision": 1,
-   "bundle_sha": "c8325f897f624b29e04c470ebab1f4325db0c08ca45a39b0747509db09546c3f",
+   "bundle_sha": "bd00d3961896b4c2a84e1ed342cc8b3716e3e54c2f9e6be911dd9f5123cd64cb",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
    "page_words": [
@@ -1298,9 +1298,8 @@
     },
     {
      "page": 8,
-     "text": "z z ‘Now we will polish the floor!’",
+     "text": "‘Now we will polish the floor!’",
      "words": [
-      "z",
       "now",
       "we",
       "will",
@@ -1493,7 +1492,7 @@
    "stage": 1,
    "bundle_id": "478e712b-ae65-493e-a950-387979d2f266",
    "bundle_revision": 2,
-   "bundle_sha": "4a032442bd8b255aa3fc1327ddb098deb96c9ca4733e745c6ecfc98bfc93af45",
+   "bundle_sha": "b303d671f7c7cd6ed56e873420a69b2b52ba93f5354503ee9ede1c3953e8552e",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -1730,7 +1729,7 @@
    "stage": 1,
    "bundle_id": "63851d44-58f8-4d9c-a84f-c53929e51512",
    "bundle_revision": 1,
-   "bundle_sha": "aafc6a35100f31ee3685ce461e370bddce2555ac7bb14ff9628a6697a753bf00",
+   "bundle_sha": "7ab4fb9a0171fc9bdd9563d55b094ea4fa15d9a8d1fce605116b13b8b5c569fc",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -2036,7 +2035,7 @@
    "stage": 1,
    "bundle_id": "a963c9fd-380c-4560-a135-54ccd49cd994",
    "bundle_revision": 1,
-   "bundle_sha": "75b8b94e40386c4ff480f8f1301d84b0912c823cde67142f9f31036e94f3a94f",
+   "bundle_sha": "8fb1ed7597829ce9592fa4db18db7d65184a9b6ad5f79bae85af4b749c1a73ea",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -2326,7 +2325,7 @@
    "stage": 1,
    "bundle_id": "0fa0d5ea-0d24-47e0-b9b5-fe1c4dc96916",
    "bundle_revision": 1,
-   "bundle_sha": "4762a055edca2dfa2a6f9a7f72f219c2e370cae4c61c321ab08c7dee83fa716b",
+   "bundle_sha": "9a4de92692fd5ad66020fade7b1d4f854e692d996cb4363c8cb76457c4f24d3f",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
    "page_words": [
@@ -2616,7 +2615,7 @@
    "stage": 1,
    "bundle_id": "d282e1d5-634e-434f-bda6-bd11692ee808",
    "bundle_revision": 2,
-   "bundle_sha": "3db8c379fbec26660c4aea9da899e57e7fa0f98b465d3b08cd1a19b70847f371",
+   "bundle_sha": "003e3d2caa97969a169f9d2ab7f0c05d5b2f7714948e010fc797b8ccac2c0a0f",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -2961,7 +2960,7 @@
    "stage": 1,
    "bundle_id": "cbaf831d-9ec6-4665-bf42-7bbffb7963db",
    "bundle_revision": 1,
-   "bundle_sha": "7c5f7fc539efc97255a1e914d2c9adb6612d51ed5b52942e8ed217eb3843260c",
+   "bundle_sha": "c84391ffd39e8395c1568647a6974ea890a7da626e9849f13493e328e2e1ceb5",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -3241,7 +3240,7 @@
    "stage": 1,
    "bundle_id": "1c1dbccb-3fcd-45fc-8d2d-d5c9f7cd14da",
    "bundle_revision": 1,
-   "bundle_sha": "bfe6ea52befdd106c45cf61d135158a3de84651c2eed4be6c189e148a5391ecf",
+   "bundle_sha": "467c2c7a4e2b93365202e75c842dcf3aebbeaa3af9f0616b3c7fe93bdc37237b",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -3516,7 +3515,7 @@
    "stage": 1,
    "bundle_id": "ed7d1937-5095-4839-9492-4a4b4834a0ef",
    "bundle_revision": 1,
-   "bundle_sha": "e1ef43428b03ef827b62801d1cf8cbdae03a6c0ecd46798f95195d1b85039a56",
+   "bundle_sha": "c7d6e4eff344e6a5d98ffe92031a4310a1b7041055a5b75fafbf0d1b5f257f7d",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -3789,7 +3788,7 @@
    "stage": 1,
    "bundle_id": "6a0f133c-b869-440e-8c64-a350d0a5b49f",
    "bundle_revision": 1,
-   "bundle_sha": "40628e67ea8bc7d7581593da4d04e5af05a943bac2128a3642ca87bbd74e8254",
+   "bundle_sha": "574c357d9d2ac7e1fe4ed445c1450f37d7ed0b39f8bcac2b2c9bb9336c4307a6",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
    "page_words": [
@@ -4031,7 +4030,7 @@
    "stage": 1,
    "bundle_id": "7fb108b6-b133-4389-8412-84c0acb82107",
    "bundle_revision": 1,
-   "bundle_sha": "e433acb47adc836521867a7cfe22c7cb95c7f8f41dddf880768100e7843e862b",
+   "bundle_sha": "5654b81acbff01e81000e06517d342bb89e22d5ff1452991e90a777a9d93b44b",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -4255,7 +4254,7 @@
    "stage": 1,
    "bundle_id": "126db567-4db8-4dd3-a1b8-262914903b70",
    "bundle_revision": 1,
-   "bundle_sha": "06ac88e7341cc28238a9c27327f67c0a204d348d7fa8c548527c474a108a0805",
+   "bundle_sha": "996569f1a344e4d543ff3c2d8af888b73d08f7ba84ded681e370489b73704c2e",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -4521,7 +4520,7 @@
    "stage": 1,
    "bundle_id": "c8cf7dc3-72ad-4d5b-9dc4-87c8b53c9cd4",
    "bundle_revision": 1,
-   "bundle_sha": "af2eca6fbea2bed441da0d7d8ca71429f166ae5b2e5af85804c07b925fd99144",
+   "bundle_sha": "e2509255145f8524cc5e6b57ead3e268b3378eb473e846ec7d4ada70ccc86f0a",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -4856,7 +4855,7 @@
    "stage": 1,
    "bundle_id": "a315ba1f-3d38-4108-9969-c69387c81d64",
    "bundle_revision": 1,
-   "bundle_sha": "a7a578306242fc964fca7c667738c4c7c50d944448f845b209fd9563c36f8040",
+   "bundle_sha": "4a122c21161e2b9247c9b7492a22fb5e9f5ae9ee8b7f71e34e176f2a0a62b068",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -5079,7 +5078,7 @@
    "stage": 1,
    "bundle_id": "1497a2d5-4c50-4372-a6ec-caf4e95a6d96",
    "bundle_revision": 1,
-   "bundle_sha": "06b5699998fcad2a033e48ead780c0cc1ae1a21623e25ed6a81d49505fe3ea29",
+   "bundle_sha": "da310d501eb20fedc75dab87e8998d2ffcbafa6782241f766f0d20455d9aa446",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -5351,8 +5350,8 @@
    "title": "Eat Fruit of All Colours!",
    "stage": 1,
    "bundle_id": "a006a832-3a2e-4e47-ad9a-4340cba60c56",
-   "bundle_revision": 2,
-   "bundle_sha": "b7a0d0ead6b49df3be7acba7b62406cac3d471d673bc649faae9f4379c8cdb8e",
+   "bundle_revision": 3,
+   "bundle_sha": "abd74b8d06a07ebb5389279c7ff45b4b5ce50df3412ec78886c82a521bc300cf",
    "skipped_reason": "fruit_book"
   },
   {
@@ -5361,7 +5360,7 @@
    "stage": 1,
    "bundle_id": "49bbd737-8c59-4e12-9c38-897fc898341a",
    "bundle_revision": 1,
-   "bundle_sha": "ca0b31cf7181b2bb6ae25ddae96d6cb079a436e83ddbb53cd46bdec5ab2c198c",
+   "bundle_sha": "2d82d1ed610d04932ed4e728977b3dd35a818c923aecba6efcf5e236ca3942a4",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -5719,7 +5718,7 @@
    "stage": 1,
    "bundle_id": "93bd3e60-cea5-4334-a3db-47e5012e3134",
    "bundle_revision": 1,
-   "bundle_sha": "12117f876cf41ae852bff1952f9a90741c15255a3885e42acdaece589b3b9eb6",
+   "bundle_sha": "36ef84aed6884e7e66770d647078a36734ccab5906996464918c5f8814cc84a1",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
    "page_words": [
@@ -5822,7 +5821,7 @@
     },
     {
      "page": 7,
-     "text": "So the fish showed the boy how to put his mouth in the water and",
+     "text": "So the fish showed the boy how to put his mouth in the water and blow.",
      "words": [
       "so",
       "the",
@@ -5836,7 +5835,8 @@
       "mouth",
       "in",
       "water",
-      "and"
+      "and",
+      "blow"
      ]
     },
     {
@@ -6031,7 +6031,7 @@
    "stage": 1,
    "bundle_id": "b971baa9-6e43-494f-94ee-81cb5489dd30",
    "bundle_revision": 1,
-   "bundle_sha": "ef568ca905c59da28fc1720656e8696813b9f8308e73a8d8c8c7f9dbce4abdc1",
+   "bundle_sha": "2f0a5a513edc5330c3fba19fc59403431648231be30e5997a8e5401a88047314",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -6473,7 +6473,7 @@
    "stage": 1,
    "bundle_id": "de06aac7-1555-4621-97af-c215e408ef04",
    "bundle_revision": 1,
-   "bundle_sha": "534f906e2f96312eac3d1862cbf0cb4378a8cd8bb74d6cd161cc03ed82f1d505",
+   "bundle_sha": "9481759355373232fe229754e0cb625b0aed30f3acdd1780190145068e006cf9",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -6708,7 +6708,7 @@
    "stage": 1,
    "bundle_id": "5fe2c3f4-77e5-47a9-94ee-4990725d34b3",
    "bundle_revision": 1,
-   "bundle_sha": "d267e11832ecb302f095d9c4a709028da2f0252179b8c6fef9e2b56c73d2d6db",
+   "bundle_sha": "0a39e6d3605536f33904d93205818bced48575db4306bb28d947f5977e462c88",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -7155,7 +7155,7 @@
    "stage": 1,
    "bundle_id": "3b2899e2-7853-40a9-ae2c-c794e5252978",
    "bundle_revision": 1,
-   "bundle_sha": "cd03ca46bfd5b5cf4545dae3d2ceead09112ba19c424e6ed96cf82f1e99432c4",
+   "bundle_sha": "7751aa36fe4caa3a7fe9a9f7eca8f77524e8681f4b4507c3509f660455044109",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -7450,7 +7450,7 @@
    "stage": 1,
    "bundle_id": "1ba000d1-27ed-4f27-96ec-b112d764cf08",
    "bundle_revision": 2,
-   "bundle_sha": "d2a13292a40a4e53eb2c797268337775bd23f2ad2bee80897daab4cff35a7abe",
+   "bundle_sha": "d233e74fa3243ecf71844d2b5d5fb5047d5a6f57af43cceeea3718d5f12da623",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -7683,7 +7683,7 @@
    "stage": 1,
    "bundle_id": "45884f7c-960b-48ee-9ee4-91454094fe4f",
    "bundle_revision": 1,
-   "bundle_sha": "725da6033b31b3007bf3964fa6f1d5be6ba0669f382431cf9f1fb383a2adaa35",
+   "bundle_sha": "0468d51bf0e5eeaf297dc5b5cd9aed8f331da866b55cd82f0e88535a55e978c4",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -7950,7 +7950,7 @@
    "stage": 1,
    "bundle_id": "6bad05d8-e1d0-4735-8ebe-d78404f6d9e9",
    "bundle_revision": 2,
-   "bundle_sha": "04291dd2e09ccd693ecf7926fd108aab2bdbe7cb738ad8f02a6fe0ffe9aae8b9",
+   "bundle_sha": "6e8064d857cb10e03ea55b883371ff8af7fb77c9a56123feba94183d8da15d9d",
    "skipped_reason": "stem_ten"
   },
   {
@@ -7959,7 +7959,7 @@
    "stage": 1,
    "bundle_id": "5ca50364-6d5f-433b-9209-25bfaa611ee8",
    "bundle_revision": 2,
-   "bundle_sha": "e678e12a3f1f6903120835ee91788e68ef58f30404951f8aad5dd7e4408ff5b8",
+   "bundle_sha": "9c356e68577967b9b0fd06e16d6379aae69d8a9aee6456463da15d08968a7f4b",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -8258,14 +8258,13 @@
    "stage": 1,
    "bundle_id": "54f30f83-3128-452b-ad43-7c972dc46a98",
    "bundle_revision": 1,
-   "bundle_sha": "533e4396109feafc71f2aa9e4b34be9321ed30e34fa915ca7e9c4e1f6b22f581",
+   "bundle_sha": "12bea69f1a362fac48ddac8edc1af6de814df24fb6b72564a21cef2ebcc0e007",
    "page_basis": "text_pages",
    "page_words": [
     {
      "page": 1,
-     "text": "Transport This is a helicopter.",
+     "text": "This is a helicopter.",
      "words": [
-      "transport",
       "this",
       "is",
       "a",
@@ -8649,7 +8648,7 @@
    "stage": 1,
    "bundle_id": "cf84fe57-b404-4c67-837e-68293fd4a171",
    "bundle_revision": 1,
-   "bundle_sha": "c4b45a521d618c09c8c760cfc6578cf45510f0d6b78b6775958e704160be6d76",
+   "bundle_sha": "672cd16ac7bbb53275fba59770e64718c6618c1136d36f6c67730684123a2f96",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
    "page_words": [
@@ -8924,7 +8923,7 @@
    "stage": 1,
    "bundle_id": "98b3709d-1053-4afc-9685-044823cca6ea",
    "bundle_revision": 1,
-   "bundle_sha": "0d41256c20c49b12b26edee20cb608b1c4d1afbb950f2cb4a5cbe0aa31581f24",
+   "bundle_sha": "46165780ce25332a9a02990f8fb8a7845ac79514b1cfaba49487949b2226b62a",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -9229,7 +9228,7 @@
    "stage": 1,
    "bundle_id": "677c8dbc-98b5-4f73-a963-7c3138c27cfa",
    "bundle_revision": 2,
-   "bundle_sha": "0f45b904a3239e35599da62e0df3ef7c66ec6a6dad64a678fc75c1e6113c7cba",
+   "bundle_sha": "0e98b3bd26110def35ec968691afb90c33767cd86eda22d24a8c144a12f073ff",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -9528,7 +9527,7 @@
    "stage": 1,
    "bundle_id": "71ad19d9-0d81-4365-9e4c-38300d075562",
    "bundle_revision": 1,
-   "bundle_sha": "20b3ebf405fd082779d13f3524dc74a9e6352b24e92c038210fecc6269b9a888",
+   "bundle_sha": "a0e544808840d83847640ba702495dc4abf66e934fb0e1235995fa5ff96fe3df",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -9986,7 +9985,7 @@
    "stage": 1,
    "bundle_id": "8f6cb372-c442-4a92-8202-a032b0318667",
    "bundle_revision": 2,
-   "bundle_sha": "1688904565cbe34c7ca745fdfe5ef43a45aaec819f3fd6a56df0c69119a5bc9e",
+   "bundle_sha": "c668c3bd48b0031d4abec29d13ab4bd42b2fd6e849b5bc5f16921267a12fb74f",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
    "page_words": [
@@ -10285,14 +10284,17 @@
    "stage": 1,
    "bundle_id": "f3199240-7173-4598-92be-1a7ffeb82351",
    "bundle_revision": 1,
-   "bundle_sha": "3c49234c99f955be34d23aee29dc690c71f8cba16bdb8844929586731e80156b",
+   "bundle_sha": "61f3f1985069a25d1f8a42cea34f061a601d445502f88827dd627b250a6d0c5d",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
    "page_words": [
     {
      "page": 1,
-     "text": "I am a wiggly worm.",
+     "text": "Wiggle jiggle wriggle! I am a wiggly worm.",
      "words": [
+      "wiggle",
+      "jiggle",
+      "wriggle",
       "i",
       "am",
       "a",
@@ -10302,8 +10304,11 @@
     },
     {
      "page": 2,
-     "text": "I am a wiggly worm.",
+     "text": "Wiggle jiggle wriggle! I am a wiggly worm.",
      "words": [
+      "wiggle",
+      "jiggle",
+      "wriggle",
       "i",
       "am",
       "a",
@@ -10313,29 +10318,33 @@
     },
     {
      "page": 3,
-     "text": "Watch me wiggle and dance.",
+     "text": "Watch me wiggle and dance. Wiggle jiggle wriggle!",
      "words": [
       "watch",
       "me",
       "wiggle",
       "and",
-      "dance"
+      "dance",
+      "jiggle",
+      "wriggle"
      ]
     },
     {
      "page": 4,
-     "text": "My magic poo makes plants",
+     "text": "POO!!! My magic poo makes plants grow BIG.",
      "words": [
+      "poo",
       "my",
       "magic",
-      "poo",
       "makes",
-      "plants"
+      "plants",
+      "grow",
+      "big"
      ]
     },
     {
      "page": 5,
-     "text": "I love to see my plants grow.",
+     "text": "I love to see my plants grow. Yellow, red, blue and green.",
      "words": [
       "i",
       "love",
@@ -10343,13 +10352,21 @@
       "see",
       "my",
       "plants",
-      "grow"
+      "grow",
+      "yellow",
+      "red",
+      "blue",
+      "and",
+      "green"
      ]
     },
     {
      "page": 6,
-     "text": "I am a wiggly worm.",
+     "text": "Wiggle jiggle wriggle! I am a wiggly worm.",
      "words": [
+      "wiggle",
+      "jiggle",
+      "wriggle",
       "i",
       "am",
       "a",
@@ -10359,7 +10376,7 @@
     },
     {
      "page": 7,
-     "text": "Wiggle when you see me in the garden.",
+     "text": "Wiggle when you see me in the garden. Wiggle jiggle wriggle!",
      "words": [
       "wiggle",
       "when",
@@ -10368,13 +10385,17 @@
       "me",
       "in",
       "the",
-      "garden"
+      "garden",
+      "jiggle",
+      "wriggle"
      ]
     },
     {
      "page": 8,
-     "text": "I am a butterfly!",
+     "text": "Flitter flutter flitter! I am a butterfly!",
      "words": [
+      "flitter",
+      "flutter",
       "i",
       "am",
       "a",
@@ -10393,9 +10414,9 @@
      "answerPage": 7,
      "evidence": "in the garden",
      "choiceAlts": {
-      "1": "I am a wiggly worm.",
-      "7": "Wiggle when you see me in the garden.",
-      "8": "I am a butterfly!"
+      "1": "Wiggle jiggle wriggle! I am a wiggly worm.",
+      "7": "Wiggle when you see me in the garden. Wiggle jiggle wriggle!",
+      "8": "Flitter flutter flitter! I am a butterfly!"
      }
     },
     {
@@ -10408,9 +10429,9 @@
      "answerPage": 5,
      "evidence": "plants grow",
      "choiceAlts": {
-      "2": "I am a wiggly worm.",
-      "5": "I love to see my plants grow.",
-      "6": "I am a wiggly worm."
+      "2": "Wiggle jiggle wriggle! I am a wiggly worm.",
+      "5": "I love to see my plants grow. Yellow, red, blue and green.",
+      "6": "Wiggle jiggle wriggle! I am a wiggly worm."
      }
     },
     {
@@ -10423,9 +10444,9 @@
      "answerPage": 8,
      "evidence": "butterfly",
      "choiceAlts": {
-      "3": "Watch me wiggle and dance.",
-      "6": "I am a wiggly worm.",
-      "8": "I am a butterfly!"
+      "3": "Watch me wiggle and dance. Wiggle jiggle wriggle!",
+      "6": "Wiggle jiggle wriggle! I am a wiggly worm.",
+      "8": "Flitter flutter flitter! I am a butterfly!"
      }
     }
    ],
@@ -10533,7 +10554,7 @@
    "stage": 1,
    "bundle_id": "97e70c4f-5467-41f4-97ec-6ac8a51eeebd",
    "bundle_revision": 1,
-   "bundle_sha": "efb99b646d3b7226f10d954f09e7ebe388c1752625fa15a5972042912e87afde",
+   "bundle_sha": "491b66b1f38c0037620235c2098fd4d3200b3bc6de07ea7804237184e60feece",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -10736,7 +10757,7 @@
    "stage": 1,
    "bundle_id": "d6a23301-26d0-4f68-ad2b-e109cb359705",
    "bundle_revision": 1,
-   "bundle_sha": "97ea8351ffd80a3fc2022285f4b711cf4990816b4fc26ec89dd0f73e448b71fe",
+   "bundle_sha": "2e0afe0d8a5287cbbf4f480dbeb99136c9ca53f905946b565d76377b69d69e45",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
    "page_words": [
@@ -11036,7 +11057,7 @@
    "stage": 1,
    "bundle_id": "86771423-bf5b-4b78-b9b5-3fc44dd350fe",
    "bundle_revision": 1,
-   "bundle_sha": "da51e50efe03a5233d98c1f0b6439418c6621412d15da09c12e50a3ecb2d27ce",
+   "bundle_sha": "9d7987a644ca02af8f4e963d73e0509dd906d03086c77b280e301b9f57049ac6",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -11290,7 +11311,7 @@
    "stage": 1,
    "bundle_id": "10a12e6a-73d9-4e98-85ab-4f1b99fa77c4",
    "bundle_revision": 1,
-   "bundle_sha": "f6ee0c66f0112ed32fc5c39873f3e869a8af44d6bf0b481a61d937f9aeb7ab9c",
+   "bundle_sha": "d802f15b9cbe9a221456b00fe4b89b1889668f65a40dcf4596e17b6c39df0500",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -11551,7 +11572,7 @@
    "stage": 1,
    "bundle_id": "40f8d047-d750-4e14-8c08-4fd83607b9d6",
    "bundle_revision": 1,
-   "bundle_sha": "0d7d2c4335c4d1b9abab0d6a515d4744a3a7e0c0ba9f86efa940089e5a819b76",
+   "bundle_sha": "3a742ef5cac865455bf2f4f8248536f6e664bb4aaaefe41779a8c1478c0e014d",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -11800,7 +11821,7 @@
    "stage": 1,
    "bundle_id": "efc232ae-588c-404d-8ce6-7012f2a73a12",
    "bundle_revision": 1,
-   "bundle_sha": "dc9da8522b3a9200d0691f6c5b041721d4d3e0b5a449ccba6e074a9b460caa17",
+   "bundle_sha": "0bc2c98ec3c924e4ee156c987f78850436684a41fd108ea97100e31e8955e7ce",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -12234,7 +12255,7 @@
    "stage": 1,
    "bundle_id": "24c266f2-f5f2-43f5-8114-95b6a6ce778b",
    "bundle_revision": 1,
-   "bundle_sha": "e731dba97010f5afa9eda50ea39adb1731105479ce209b68b01227da81da0ef0",
+   "bundle_sha": "2f02e61e54b9fb57b6780c3907225fa3142575cf4f9510037e7e6ae7e6ca513f",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -12522,7 +12543,7 @@
    "stage": 1,
    "bundle_id": "dbbec234-8a05-4892-91a8-7f5dea790520",
    "bundle_revision": 1,
-   "bundle_sha": "b8f0be46c20ba880573e00ca43330abf029b5fdbb21e0218155beeef35967cde",
+   "bundle_sha": "f5ec42df5ea11228240ce911dabfa0abedad6d45e6397014a9d6915c290f8ef8",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -12733,7 +12754,7 @@
    "stage": 1,
    "bundle_id": "45836c0e-f247-4503-ab23-a3ef7c3f866d",
    "bundle_revision": 1,
-   "bundle_sha": "b79866fb8930ef54705763033446a0a2bff4ffb1dbc96f4fc20a71e84359862f",
+   "bundle_sha": "cb910ee46197ee5d81e0d78d07b440b21dddd4d3f476657ae0b8d3aed9347fb1",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -13078,7 +13099,7 @@
    "stage": 1,
    "bundle_id": "637315ce-081a-4a10-8295-31f3d538646a",
    "bundle_revision": 2,
-   "bundle_sha": "d94a3a78c67785188e1b0862efdaf4b88d97d710b0e0639e720b6d45dcd78e58",
+   "bundle_sha": "e50711d7ca95d748693843e778f6b49e139e44febdb647efe71aada5b31820ae",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -13368,7 +13389,7 @@
    "stage": 1,
    "bundle_id": "efd74289-2835-4b9c-b2c6-3be85d3f69cd",
    "bundle_revision": 2,
-   "bundle_sha": "50d74bf67387803230fce91857b5747e432043f5ed86cf8cf992a52da967b3da",
+   "bundle_sha": "8ef30d89b50b945f509e561a3b636d8eed589b55bd813d82465f3afdf82353d4",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -13790,7 +13811,7 @@
    "stage": 1,
    "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
    "bundle_revision": 4,
-   "bundle_sha": "3c717dea8e091c093754cc68012e46c93e942c8303a77896fae2083e1eccb478",
+   "bundle_sha": "6a91a75c31e86e48a4bdcd3463c3eb9572b6994bc4fbf518348f77a20986a58d",
    "skipped_reason": "existing_questions"
   },
   {
@@ -13799,7 +13820,7 @@
    "stage": 1,
    "bundle_id": "e5fc45de-81c4-495f-8ff8-fd1df99ad87d",
    "bundle_revision": 1,
-   "bundle_sha": "61100b9b91b07f89fe3a245c7f2afbec980c311d6bcda7c01ff9b9ab806879c9",
+   "bundle_sha": "e2de9f3c76c91acbf2eadc2de15088e990fa30d83b7dd5c0d0ea764f766fcdfe",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -14079,7 +14100,7 @@
    "stage": 1,
    "bundle_id": "06ed36dd-3064-4642-b024-9ec1fc32ed0b",
    "bundle_revision": 1,
-   "bundle_sha": "e0fa061ea33e71e46f40159d32a546f86103aa32c099195a398f0722d7d3dbd7",
+   "bundle_sha": "0240a681e57bba002c427e62f7c9c25b7e2e11ef0f99b34361c0885fcbfdd1e5",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -14366,7 +14387,7 @@
    "stage": 1,
    "bundle_id": "63623a23-5a4c-4160-9062-8945c48d9e71",
    "bundle_revision": 2,
-   "bundle_sha": "31c96e366ea327935f354aabdd55879c2b3fb8ba48ded993fac15f78d4c0f5a3",
+   "bundle_sha": "4acb84806e648af4d7c7ee2e7fddc24af128d7a792886bbd146dd3124433b477",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -14643,7 +14664,7 @@
    "stage": 1,
    "bundle_id": "9edbce1c-3b24-44da-b23a-f38ad36d333b",
    "bundle_revision": 2,
-   "bundle_sha": "0fa8b417f0a5b86ce0db20932eb7d85b765c2e6b30c6ef438d8ad66212a7862b",
+   "bundle_sha": "137c3186501b7fd92a4e7d8499f9704c362b81c56e2bb51edf1c57f84179c42b",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -14956,7 +14977,7 @@
    "stage": 1,
    "bundle_id": "ca5f3c61-5957-4116-a78a-0803baf5af16",
    "bundle_revision": 1,
-   "bundle_sha": "febb6d800c9f0b690e4df2856be6b2613901c14284b8e44664c0ef2a9574298e",
+   "bundle_sha": "044384ba03f89c72958f6d447a153cdb7aa6bc8fc33e23dee7e14ba196dfb877",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -15295,7 +15316,7 @@
    "stage": 1,
    "bundle_id": "b4a0bb7d-f576-4856-8393-6cbe0ca1f10f",
    "bundle_revision": 1,
-   "bundle_sha": "7e0fb966554e1e12cbc1421c26b423386b4878388ba0d345fc510d7d1cd23e03",
+   "bundle_sha": "919d6a307c24045aed445e457752f17b7cd76be94b6cba6a0ba22937c0843a33",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
    "page_words": [
@@ -15554,7 +15575,7 @@
    "stage": 1,
    "bundle_id": "09834a61-f2a1-4099-bfd5-ea9ea6a7199c",
    "bundle_revision": 3,
-   "bundle_sha": "397e9693cb1585705b2a0d5eed60a64c9f91102ea66f28d0319915cb7b251d12",
+   "bundle_sha": "9bd382011b939f65153165d020bb9cb7dd19acbb507bf154a746987d230ecb2c",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -15811,7 +15832,7 @@
    "stage": 1,
    "bundle_id": "fbf9faa4-b0b8-4f90-8e7b-4e4d1035b5ce",
    "bundle_revision": 1,
-   "bundle_sha": "ec70903e8b244186301172345bf60b2777402cc98d5d01ee839837b75e493d28",
+   "bundle_sha": "0baed6a5c3090cc069f1f326cc5169601621dba26a075a6dc9320386ae974bbc",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -16030,7 +16051,7 @@
    "stage": 1,
    "bundle_id": "521c6d41-8061-4fd5-86e0-3d4dc1a7862e",
    "bundle_revision": 1,
-   "bundle_sha": "ea96b38b89219bf2f717e942cd0dbbbc8384464dd19232139f36428a32975446",
+   "bundle_sha": "39774e6fe933d7da29d2f1f1e8502b5370f845bf59fdbe7ae1418a0cccf92811",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -16349,7 +16370,7 @@
    "stage": 1,
    "bundle_id": "8050bf52-8e2c-49cd-8059-c84716984a66",
    "bundle_revision": 2,
-   "bundle_sha": "4fad40996dd92fb5ba6341e8593c08b6a19bf1206c03c3508a3347dd7a29d590",
+   "bundle_sha": "71829088a7a1fffbd662a905799640c0b705b5836f85da3a6730a61808177208",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -16712,7 +16733,7 @@
    "stage": 1,
    "bundle_id": "0b5a4ec9-cb84-4969-94eb-7528f7c5dd1f",
    "bundle_revision": 1,
-   "bundle_sha": "4c334eadb8d05611b14db10850c552d8b69bb59bb3b5c0cf9405ef06d2295fe5",
+   "bundle_sha": "c043f2cfa0cbf19f7126591a9480daf05d0ec997a1f82bc95aee0b42e08c7741",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -17147,7 +17168,7 @@
    "stage": 1,
    "bundle_id": "093f6912-d886-4782-b27e-657df07b0a94",
    "bundle_revision": 1,
-   "bundle_sha": "bf96ed1c1c775c0b3ed7a1aeac8e300069cc02d800b4e7273975b57e0f472996",
+   "bundle_sha": "640cc73d5267381103dc970e56aafe2c0f1c0fa9e4b90b7ba66d5f2e3b648360",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -17541,7 +17562,7 @@
    "stage": 1,
    "bundle_id": "0a912d82-def7-4958-ae04-67d062a200e4",
    "bundle_revision": 2,
-   "bundle_sha": "4337ba6096497363a53216fffeb4822e7c1a0b159ef6dbe10f51d0314a4bb8b4",
+   "bundle_sha": "a1d5e939f5180b8b01c4bfe2b779a2e8f097d2c99624a517d19d90f4ee76241e",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -17933,7 +17954,7 @@
    "stage": 1,
    "bundle_id": "1890b863-6950-4079-8e24-62fcc108a34d",
    "bundle_revision": 1,
-   "bundle_sha": "3183e6d1e1e7b623f6107e7a20bf97655b2011dbdda17b4abe8ae207ec751c43",
+   "bundle_sha": "4d0e550ca30e4a3560c81853f6fee3d7b7dc489ab3332fd154f287cdea225f75",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -18178,7 +18199,7 @@
    "stage": 1,
    "bundle_id": "905d8533-22aa-43d7-936b-f0d5b6c0e437",
    "bundle_revision": 2,
-   "bundle_sha": "0c6e796e5a2e5f04753c40ca0f619c68c707b8a644f5060e9d264b344854f2f3",
+   "bundle_sha": "c242189d65c9af8f5103252b80c0580dde75f96bc4118b5e075a231510c75b05",
    "page_basis": "text_pages",
    "page_words": [
     {

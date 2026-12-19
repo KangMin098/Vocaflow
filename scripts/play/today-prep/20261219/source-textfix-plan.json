@@ -1,0 +1,2163 @@
+{
+ "about": "source-textfix.mts 입력 — 쪽 글 조각 치환 목록(page = 글 있는 쪽 1부터). cls a = 기계적 정리, b = 그림 속 글자 복원(직접 판독 + 독립 재판독 일치분만). 판단 필요(c)는 judgment 에 목록만(적용 안 함).",
+ "review": {
+  "kind": "ai_review",
+  "ai_model": "claude-opus-5-5",
+  "at": "2026-12-19"
+ },
+ "books": [
+  {
+   "bookId": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+   "title": "The Great Tidy Up",
+   "edits": [
+    {
+     "page": 8,
+     "cls": "a",
+     "from": "z z ‘Now",
+     "to": "‘Now",
+     "why": "그림 속 코 고는 소리 글자(z z)가 쪽 글 앞에 붙음"
+    }
+   ]
+  },
+  {
+   "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "edits": [
+    {
+     "page": 1,
+     "cls": "a",
+     "from": "Transport This is a helicopter.",
+     "to": "This is a helicopter.",
+     "why": "책 제목이 1쪽 글 앞에 붙음"
+    }
+   ]
+  },
+  {
+   "bookId": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+   "title": "An Umbrella for Druvi",
+   "edits": [
+    {
+     "page": 1,
+     "cls": "a",
+     "from": " 2/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 2,
+     "cls": "a",
+     "from": " 3/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": " 4/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 4,
+     "cls": "a",
+     "from": " 5/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 5,
+     "cls": "a",
+     "from": " 6/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 6,
+     "cls": "a",
+     "from": " 7/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 7,
+     "cls": "a",
+     "from": " 8/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 8,
+     "cls": "a",
+     "from": " 9/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 9,
+     "cls": "a",
+     "from": " 10/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 10,
+     "cls": "a",
+     "from": " 11/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 11,
+     "cls": "a",
+     "from": " 12/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기(부록 쪽 자체 제거는 판단 목록)"
+    }
+   ]
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "edits": [
+    {
+     "page": 1,
+     "cls": "a",
+     "from": " 2/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 2,
+     "cls": "a",
+     "from": " 3/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "1+3=4 4/12",
+     "to": "1+3=4",
+     "why": "쪽번호 찌꺼기(그림 속 덧셈식은 판단 목록)"
+    },
+    {
+     "page": 4,
+     "cls": "a",
+     "from": "4+5=9 5/12",
+     "to": "4+5=9",
+     "why": "쪽번호 찌꺼기(그림 속 덧셈식은 판단 목록)"
+    },
+    {
+     "page": 5,
+     "cls": "a",
+     "from": "9+7=16 6/12",
+     "to": "9+7=16",
+     "why": "쪽번호 찌꺼기(그림 속 덧셈식은 판단 목록)"
+    },
+    {
+     "page": 6,
+     "cls": "a",
+     "from": "16+9=25 8/12",
+     "to": "16+9=25",
+     "why": "쪽번호 찌꺼기(그림 속 덧셈식은 판단 목록)"
+    },
+    {
+     "page": 7,
+     "cls": "a",
+     "from": " 10/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기"
+    },
+    {
+     "page": 8,
+     "cls": "a",
+     "from": " 11/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기(설명 쪽 자체는 판단 목록)"
+    },
+    {
+     "page": 9,
+     "cls": "a",
+     "from": " 12/12",
+     "to": "",
+     "why": "쪽번호 찌꺼기(활동 쪽 자체는 판단 목록)"
+    }
+   ]
+  },
+  {
+   "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
+   "title": "The Best Nest",
+   "edits": [
+    {
+     "page": 1,
+     "cls": "a",
+     "from": "I am tried of this nest",
+     "to": "I am tired of this nest",
+     "why": "철자 오류 tried→tired"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "lovely next!",
+     "to": "lovely nest!",
+     "why": "철자 오류 next→nest"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "best next for us",
+     "to": "best nest for us",
+     "why": "철자 오류 next→nest"
+    },
+    {
+     "page": 5,
+     "cls": "a",
+     "from": "beautiful next.",
+     "to": "beautiful nest.",
+     "why": "철자 오류 next→nest"
+    },
+    {
+     "page": 9,
+     "cls": "a",
+     "from": "large next!",
+     "to": "large nest!",
+     "why": "철자 오류 next→nest"
+    },
+    {
+     "page": 11,
+     "cls": "a",
+     "from": "Look at this next.",
+     "to": "Look at this nest.",
+     "why": "철자 오류 next→nest"
+    }
+   ]
+  },
+  {
+   "bookId": "295504f6-bf1a-4be7-8af7-63ff1db09f54",
+   "title": "Rabbit Becomes a Chef",
+   "edits": [
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "W hat can",
+     "to": "What can",
+     "why": "낱말 가운데 띄어쓰기"
+    },
+    {
+     "page": 11,
+     "cls": "a",
+     "from": "collected some sticks",
+     "to": "collected some sticks.",
+     "why": "끝 마침표 누락"
+    },
+    {
+     "page": 13,
+     "cls": "a",
+     "from": "a way too cook",
+     "to": "a way to cook",
+     "why": "철자 오류 too→to"
+    }
+   ]
+  },
+  {
+   "bookId": "6b7c1520-0214-45be-ae87-86c928e77e50",
+   "title": "Have you ever seen?",
+   "edits": [
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "have it's meal",
+     "to": "have its meal",
+     "why": "철자 오류 it's→its"
+    },
+    {
+     "page": 4,
+     "cls": "a",
+     "from": "cute girraffe",
+     "to": "cute giraffe",
+     "why": "철자 오류 girraffe"
+    }
+   ]
+  },
+  {
+   "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+   "title": "Lost and Found",
+   "edits": [
+    {
+     "page": 5,
+     "cls": "a",
+     "from": "room, l have",
+     "to": "room, I have",
+     "why": "대문자 I 가 소문자 l 로 추출"
+    }
+   ]
+  },
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "edits": [
+    {
+     "page": 8,
+     "cls": "a",
+     "from": "I had a . good day",
+     "to": "I had a good day.",
+     "why": "마침표 자리 오류"
+    },
+    {
+     "page": 2,
+     "cls": "b",
+     "from": "me! Wait for",
+     "to": "Wait for me!",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: "
+    }
+   ]
+  },
+  {
+   "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+   "title": "Ga-Mohana – The Hill of Wonders",
+   "edits": [
+    {
+     "page": 9,
+     "cls": "a",
+     "from": "“T his stone",
+     "to": "“This stone",
+     "why": "낱말 가운데 띄어쓰기"
+    },
+    {
+     "page": 10,
+     "cls": "b",
+     "from": "“Ga-Mohana really is a Hill of",
+     "to": "“Ga-Mohana really is a Hill of Wonders.”",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wonders.\""
+    }
+   ]
+  },
+  {
+   "bookId": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+   "title": "How Ant Saved Dove",
+   "edits": [
+    {
+     "page": 24,
+     "cls": "a",
+     "from": "\"White Dove was startled",
+     "to": "White Dove was startled",
+     "why": "짝 없는 여는 따옴표(서술문)"
+    }
+   ]
+  },
+  {
+   "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+   "title": "How Heavy is Heavy",
+   "edits": [
+    {
+     "page": 7,
+     "cls": "a",
+     "from": "1- litre bottle",
+     "to": "1-litre bottle",
+     "why": "숫자·단위 추출 띄어쓰기"
+    },
+    {
+     "page": 7,
+     "cls": "a",
+     "from": "Around 4, 00 0k g!",
+     "to": "Around 4,000 kg!",
+     "why": "숫자 추출 띄어쓰기(4,000 kg)"
+    },
+    {
+     "page": 7,
+     "cls": "a",
+     "from": "whopping 4, 00 01 -litre",
+     "to": "whopping 4,000 1-litre",
+     "why": "숫자 추출 띄어쓰기(4,000 1-litre)"
+    },
+    {
+     "page": 8,
+     "cls": "a",
+     "from": "4, 00 0k g is",
+     "to": "4,000 kg is",
+     "why": "숫자 추출 띄어쓰기"
+    },
+    {
+     "page": 10,
+     "cls": "a",
+     "from": "... 5, 97 4, 00 0, 00 0, 00 0, 00 0, 00 0, 00 0, 000 kgs!",
+     "to": "... 5,974,000,000,000,000,000,000 kgs!",
+     "why": "숫자 추출 띄어쓰기(지구 질량 5.974×10^24 kg)"
+    },
+    {
+     "page": 10,
+     "cls": "a",
+     "from": "as much as 5, 97 4, 00 0, 00 0, 00 0, 00 0, 00 0, 00 0, 00 01 -litre",
+     "to": "as much as 5,974,000,000,000,000,000,000 1-litre",
+     "why": "숫자 추출 띄어쓰기"
+    },
+    {
+     "page": 11,
+     "cls": "a",
+     "from": "roughly 2, 00 ,00 0t imes",
+     "to": "roughly 2,00,000 times",
+     "why": "숫자 추출 띄어쓰기(인도식 2,00,000)"
+    },
+    {
+     "page": 11,
+     "cls": "a",
+     "from": "put a 1- litre",
+     "to": "put a 1-litre",
+     "why": "숫자·단위 추출 띄어쓰기"
+    },
+    {
+     "page": 11,
+     "cls": "a",
+     "from": "about 2, 00 ,00 0f eathers",
+     "to": "about 2,00,000 feathers",
+     "why": "숫자 추출 띄어쓰기"
+    },
+    {
+     "page": 12,
+     "cls": "a",
+     "from": "about 30 ,00 0t imes",
+     "to": "about 30,000 times",
+     "why": "숫자 추출 띄어쓰기"
+    },
+    {
+     "page": 12,
+     "cls": "a",
+     "from": "Roughly 30 ,00 0r aindrops",
+     "to": "Roughly 30,000 raindrops",
+     "why": "숫자 추출 띄어쓰기"
+    },
+    {
+     "page": 12,
+     "cls": "a",
+     "from": "as a 1- litre",
+     "to": "as a 1-litre",
+     "why": "숫자·단위 추출 띄어쓰기"
+    },
+    {
+     "page": 12,
+     "cls": "a",
+     "from": "about 2, 00 ,00 ,00 0( two crore)",
+     "to": "about 2,00,00,000 (two crore)",
+     "why": "숫자 추출 띄어쓰기(2 crore = 2,00,00,000)"
+    }
+   ]
+  },
+  {
+   "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "edits": [
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "became 19 .",
+     "to": "became 19.",
+     "why": "마침표 앞 공백"
+    },
+    {
+     "page": 15,
+     "cls": "a",
+     "from": "looked at Moru Neither",
+     "to": "looked at Moru. Neither",
+     "why": "문장 사이 마침표 누락"
+    }
+   ]
+  },
+  {
+   "bookId": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+   "title": "The Queen",
+   "edits": [
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "By 1454 ,all",
+     "to": "By 1454, all",
+     "why": "쉼표 띄어쓰기"
+    }
+   ]
+  },
+  {
+   "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "edits": [
+    {
+     "page": 6,
+     "cls": "a",
+     "from": "That's were I think",
+     "to": "That's where I think",
+     "why": "철자 오류 were→where"
+    }
+   ]
+  },
+  {
+   "bookId": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+   "title": "Sister Where Does the Sun Go at Night?",
+   "edits": [
+    {
+     "page": 6,
+     "cls": "a",
+     "from": "That’s were I think",
+     "to": "That’s where I think",
+     "why": "철자 오류 were→where"
+    }
+   ]
+  },
+  {
+   "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+   "title": "How Hen Got Her Cluck",
+   "edits": [
+    {
+     "page": 2,
+     "cls": "a",
+     "from": "see it? \"Sure!\"",
+     "to": "see it?\" \"Sure!\"",
+     "why": "닫는 따옴표 누락"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "see it? \"Of course!\"",
+     "to": "see it?\" \"Of course!\"",
+     "why": "닫는 따옴표 누락"
+    },
+    {
+     "page": 4,
+     "cls": "a",
+     "from": "see it? \"Certainly!\"",
+     "to": "see it?\" \"Certainly!\"",
+     "why": "닫는 따옴표 누락"
+    },
+    {
+     "page": 5,
+     "cls": "a",
+     "from": "see it? \"But of course!\"",
+     "to": "see it?\" \"But of course!\"",
+     "why": "닫는 따옴표 누락"
+    }
+   ]
+  },
+  {
+   "bookId": "2ec1e781-a6be-458a-9615-25f330039358",
+   "title": "The Girl Who Could Not Stop Laughing",
+   "edits": [
+    {
+     "page": 1,
+     "cls": "a",
+     "from": "exploded.\"HAHA",
+     "to": "exploded. \"HAHA",
+     "why": "마침표 뒤 띄어쓰기"
+    },
+    {
+     "page": 11,
+     "cls": "a",
+     "from": "potrrrrrrrT. Sundari",
+     "to": "potrrrrrrr! T. Sundari",
+     "why": "소리말과 이름이 붙음"
+    }
+   ]
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "edits": [
+    {
+     "page": 6,
+     "cls": "a",
+     "from": "at least 50 0!",
+     "to": "at least 500!",
+     "why": "숫자 추출 띄어쓰기"
+    }
+   ]
+  },
+  {
+   "bookId": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+   "title": "The Nun",
+   "edits": [
+    {
+     "page": 4,
+     "cls": "a",
+     "from": "can chose to become",
+     "to": "can choose to become",
+     "why": "철자 오류 chose→choose"
+    }
+   ]
+  },
+  {
+   "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "title": "The Fascinating Fibonaccis",
+   "edits": [
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "10 ,15 ...",
+     "to": "10, 15 ...",
+     "why": "쉼표 띄어쓰기"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "6 + 4 = 1010 + 5 = 15",
+     "to": "6 + 4 = 10 10 + 5 = 15",
+     "why": "숫자 붙음(10·10)"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "Yes, 21 ,because 15 + 6 = 21 .",
+     "to": "Yes, 21, because 15 + 6 = 21.",
+     "why": "쉼표·마침표 띄어쓰기"
+    },
+    {
+     "page": 5,
+     "cls": "a",
+     "from": "13 ,21 ,34 ...",
+     "to": "13, 21, 34 ...",
+     "why": "쉼표 띄어쓰기"
+    },
+    {
+     "page": 5,
+     "cls": "a",
+     "from": "8+ 5 = 1313 +8 = 21",
+     "to": "8+ 5 = 13 13 +8 = 21",
+     "why": "숫자 붙음(13·13)"
+    },
+    {
+     "page": 9,
+     "cls": "a",
+     "from": "1, 1, 2, 3, 5, 8, 13 ,etc.",
+     "to": "1, 1, 2, 3, 5, 8, 13, etc.",
+     "why": "쉼표 띄어쓰기"
+    },
+    {
+     "page": 9,
+     "cls": "a",
+     "from": "13 ^2 = 16 9So",
+     "to": "13^2 = 169 So",
+     "why": "숫자 끊김·낱말 붙음(169 · So)"
+    },
+    {
+     "page": 9,
+     "cls": "a",
+     "from": "64 - 16 9- etc.",
+     "to": "64 - 169 - etc.",
+     "why": "숫자 끊김(169)"
+    }
+   ]
+  },
+  {
+   "bookId": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+   "title": "Devi and Bonda (gdl)",
+   "edits": [
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "year 20 85 AD",
+     "to": "year 2085 AD",
+     "why": "숫자 추출 띄어쓰기"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "back in 20 16 .It's",
+     "to": "back in 2016. It's",
+     "why": "숫자 띄어쓰기·마침표 띄어쓰기"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "way back in 20 16 too",
+     "to": "way back in 2016 too",
+     "why": "숫자 추출 띄어쓰기"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "have now. it has truly",
+     "to": "have now. It has truly",
+     "why": "문장 첫 글자 소문자"
+    }
+   ]
+  },
+  {
+   "bookId": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+   "title": "Devi and Bonda (lets_read)",
+   "edits": [
+    {
+     "page": 2,
+     "cls": "a",
+     "from": "a 10 -year-old",
+     "to": "a 10-year-old",
+     "why": "숫자 뒤 띄어쓰기"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "back in 2016 .It's",
+     "to": "back in 2016. It's",
+     "why": "마침표 띄어쓰기"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "have now. it has truly",
+     "to": "have now. It has truly",
+     "why": "문장 첫 글자 소문자"
+    },
+    {
+     "page": 12,
+     "cls": "a",
+     "from": "not working! \"But don't worry",
+     "to": "not working! But don't worry",
+     "why": "같은 대사 안 짝 없는 여는 따옴표"
+    }
+   ]
+  },
+  {
+   "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+   "title": "My Big Sister Can See Dragons",
+   "edits": [
+    {
+     "page": 6,
+     "cls": "a",
+     "from": "more that one",
+     "to": "more than one",
+     "why": "철자 오류 that→than"
+    }
+   ]
+  },
+  {
+   "bookId": "3778cc04-957e-4514-a562-091e1571ca13",
+   "title": "Ann-Nem-Oh-Nee finds Adventure",
+   "edits": [
+    {
+     "page": 8,
+     "cls": "a",
+     "from": "you?” He asked.",
+     "to": "you?” he asked.",
+     "why": "대사 뒤 말꼬리 대문자"
+    },
+    {
+     "page": 8,
+     "cls": "a",
+     "from": "legs!” She replied.",
+     "to": "legs!” she replied.",
+     "why": "대사 뒤 말꼬리 대문자"
+    },
+    {
+     "page": 10,
+     "cls": "a",
+     "from": "coming on.” He said.",
+     "to": "coming on,” he said.",
+     "why": "대사 뒤 말꼬리 대문자·문장부호"
+    }
+   ]
+  },
+  {
+   "bookId": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+   "title": "And Also!",
+   "edits": [
+    {
+     "page": 11,
+     "cls": "a",
+     "from": "says,“I had",
+     "to": "says, “I had",
+     "why": "쉼표 뒤 띄어쓰기"
+    },
+    {
+     "page": 8,
+     "cls": "b",
+     "from": "Thabo pretends to be a lion! Keitu also pretends to be a lion!",
+     "to": "Thabo pretends to be a lion! ROARR! Keitu also pretends to be a lion! ROARR!",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: ROARR! / ROARR!"
+    }
+   ]
+  },
+  {
+   "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
+   "title": "Bicycle Race",
+   "edits": [
+    {
+     "page": 5,
+     "cls": "a",
+     "from": "biking everyday after",
+     "to": "biking every day after",
+     "why": "부사 every day 띄어쓰기"
+    },
+    {
+     "page": 15,
+     "cls": "a",
+     "from": "“Hooray! Nula and Xay were very happy!”",
+     "to": "“Hooray!” Nula and Xay were very happy!",
+     "why": "서술문이 따옴표 안에 들어감"
+    }
+   ]
+  },
+  {
+   "bookId": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+   "title": "Baci Ceremony for Grandma",
+   "edits": [
+    {
+     "page": 1,
+     "cls": "a",
+     "from": "turns 70 .We",
+     "to": "turns 70. We",
+     "why": "마침표 띄어쓰기"
+    }
+   ]
+  },
+  {
+   "bookId": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+   "title": "Baby’s First Family Photo",
+   "edits": [
+    {
+     "page": 7,
+     "cls": "a",
+     "from": "“ I love",
+     "to": "“I love",
+     "why": "여는 따옴표 뒤 공백"
+    },
+    {
+     "page": 11,
+     "cls": "b",
+     "from": "We are ready.",
+     "to": "We are ready. SNAP!",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: SNAP!"
+    }
+   ]
+  },
+  {
+   "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "edits": [
+    {
+     "page": 2,
+     "cls": "a",
+     "from": "boat. \" My dad",
+     "to": "boat. \"My dad",
+     "why": "여는 따옴표 뒤 공백"
+    },
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "a whole loot of",
+     "to": "a whole lot of",
+     "why": "철자 오류 loot→lot"
+    }
+   ]
+  },
+  {
+   "bookId": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+   "title": "Dira and Chaku",
+   "edits": [
+    {
+     "page": 8,
+     "cls": "a",
+     "from": "T he elephants",
+     "to": "The elephants",
+     "why": "낱말 가운데 띄어쓰기"
+    },
+    {
+     "page": 12,
+     "cls": "a",
+     "from": "Dira'shand",
+     "to": "Dira's hand",
+     "why": "붙은 낱말"
+    }
+   ]
+  },
+  {
+   "bookId": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+   "title": "The Biggest Pumpkin",
+   "edits": [
+    {
+     "page": 16,
+     "cls": "a",
+     "from": "The nex morning",
+     "to": "The next morning",
+     "why": "철자 오류 nex→next"
+    }
+   ]
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "edits": [
+    {
+     "page": 4,
+     "cls": "a",
+     "from": "\"Oh! mangoes",
+     "to": "\"Oh! Mangoes",
+     "why": "느낌표 뒤 문장 첫 글자 소문자"
+    }
+   ]
+  },
+  {
+   "bookId": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+   "title": "Drake the Magical Dragon",
+   "edits": [
+    {
+     "page": 7,
+     "cls": "a",
+     "from": "made mother dragon VERY",
+     "to": "made Mother Dragon VERY",
+     "why": "인물 이름 대소문자(3쪽 Mother Dragon)"
+    }
+   ]
+  },
+  {
+   "bookId": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+   "title": "Busy Mother Hen",
+   "edits": [
+    {
+     "page": 2,
+     "cls": "a",
+     "from": "passes by.“Will",
+     "to": "passes by. “Will",
+     "why": "마침표 뒤 띄어쓰기"
+    }
+   ]
+  },
+  {
+   "bookId": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+   "title": "Bountong's New Hat",
+   "edits": [
+    {
+     "page": 16,
+     "cls": "a",
+     "from": "fields.The rain",
+     "to": "fields. The rain",
+     "why": "마침표 뒤 띄어쓰기"
+    }
+   ]
+  },
+  {
+   "bookId": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+   "title": "The Big Mess",
+   "edits": [
+    {
+     "page": 4,
+     "cls": "a",
+     "from": "marcha.\" *Marcha is yeast.",
+     "to": "marcha.\"",
+     "why": "각주 혼입(*Marcha is yeast.)"
+    }
+   ]
+  },
+  {
+   "bookId": "38215e15-e68d-45e1-85d9-31036008d353",
+   "title": "Grandma's Glasses",
+   "edits": [
+    {
+     "page": 10,
+     "cls": "a",
+     "from": " Nani: Hindi word for grandmother Masi: Hindi word for mother's sister",
+     "to": "",
+     "why": "낱말 풀이(각주) 혼입"
+    }
+   ]
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "edits": [
+    {
+     "page": 6,
+     "cls": "a",
+     "from": "to have his new stars",
+     "to": "to have his new stars.",
+     "why": "끝 마침표 누락"
+    },
+    {
+     "page": 7,
+     "cls": "a",
+     "from": "Ali tells Matsa",
+     "to": "Ali tells Matsa.",
+     "why": "끝 마침표 누락"
+    }
+   ]
+  },
+  {
+   "bookId": "1ce1b505-7d8e-47e7-a05a-802a4ff154a3",
+   "title": "The fish that couldn’t swim",
+   "edits": [
+    {
+     "page": 7,
+     "cls": "b",
+     "from": "So the fish showed the boy how to put his mouth in the water and",
+     "to": "So the fish showed the boy how to put his mouth in the water and blow.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: blow."
+    }
+   ]
+  },
+  {
+   "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "title": "Dudu’s Hat",
+   "edits": [
+    {
+     "page": 3,
+     "cls": "b",
+     "from": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready. “One...” says Dudu slowly,",
+     "to": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready. “One...” says Dudu slowly, “two”... “THREE!”",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “two”... / “THREE!”"
+    },
+    {
+     "page": 5,
+     "cls": "b",
+     "from": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. she says.",
+     "to": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. “Again!” she says.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “Again!”"
+    },
+    {
+     "page": 7,
+     "cls": "b",
+     "from": "“Do it again,” Dumisani says to Dudu. Dudu gets her hat, balls it up in her hand and squints at the window. “One, two, three,” says Dumisani, and Dudu throws. But her hat bounces off the windowsill and slides down the wall again. says Dumisani.",
+     "to": "“Do it again,” Dumisani says to Dudu. Dudu gets her hat, balls it up in her hand and squints at the window. “One, two, three,” says Dumisani, and Dudu throws. But her hat bounces off the windowsill and slides down the wall again. “Again” says Dumisani.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “Again”"
+    },
+    {
+     "page": 10,
+     "cls": "b",
+     "from": "Dudu and Dumisani shout, lifting their arms in victory.",
+     "to": "“Yes!” Dudu and Dumisani shout, lifting their arms in victory.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “Yes!”"
+    },
+    {
+     "page": 11,
+     "cls": "b",
+     "from": "Dudu shouts to Teacher Lethabo.",
+     "to": "“TEACHER!” Dudu shouts to Teacher Lethabo. “Our hats fell out the window!”",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “TEACHER!” / “Our hats fell out the window!”"
+    }
+   ]
+  },
+  {
+   "bookId": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+   "title": "Wiggle Jiggle",
+   "edits": [
+    {
+     "page": 1,
+     "cls": "b",
+     "from": "I am a wiggly worm.",
+     "to": "Wiggle jiggle wriggle! I am a wiggly worm.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!"
+    },
+    {
+     "page": 2,
+     "cls": "b",
+     "from": "I am a wiggly worm.",
+     "to": "Wiggle jiggle wriggle! I am a wiggly worm.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!"
+    },
+    {
+     "page": 3,
+     "cls": "b",
+     "from": "Watch me wiggle and dance.",
+     "to": "Watch me wiggle and dance. Wiggle jiggle wriggle!",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!"
+    },
+    {
+     "page": 4,
+     "cls": "b",
+     "from": "My magic poo makes plants",
+     "to": "POO!!! My magic poo makes plants grow BIG.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: POO!!! / grow BIG."
+    },
+    {
+     "page": 5,
+     "cls": "b",
+     "from": "I love to see my plants grow.",
+     "to": "I love to see my plants grow. Yellow, red, blue and green.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Yellow, red, blue and green."
+    },
+    {
+     "page": 6,
+     "cls": "b",
+     "from": "I am a wiggly worm.",
+     "to": "Wiggle jiggle wriggle! I am a wiggly worm.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!"
+    },
+    {
+     "page": 7,
+     "cls": "b",
+     "from": "Wiggle when you see me in the garden.",
+     "to": "Wiggle when you see me in the garden. Wiggle jiggle wriggle!",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Wiggle jiggle wriggle!"
+    },
+    {
+     "page": 8,
+     "cls": "b",
+     "from": "I am a butterfly!",
+     "to": "Flitter flutter flitter! I am a butterfly!",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Flitter flutter flitter!"
+    }
+   ]
+  },
+  {
+   "bookId": "0a2c67d8-01f9-46b4-9735-60d2446cd8d4",
+   "title": "The lost laugh",
+   "edits": [
+    {
+     "page": 2,
+     "cls": "b",
+     "from": "“Please help me find my laugh, Giraffe.”",
+     "to": "“Please help me find my laugh, Giraffe.” “I can’t hear a laugh up here.”",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I can’t hear a laugh up here.”"
+    },
+    {
+     "page": 4,
+     "cls": "b",
+     "from": "“Please help me find my laugh, Warthog.”",
+     "to": "“Please help me find my laugh, Warthog.” “I can’t hear a laugh in here.”",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I can’t hear a laugh in here.”"
+    },
+    {
+     "page": 7,
+     "cls": "b",
+     "from": "“But you were looking in the wrong place.”",
+     "to": "“I can’t find it anywhere!” “But you were looking in the wrong place.”",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I can’t find it anywhere!”"
+    },
+    {
+     "page": 8,
+     "cls": "b",
+     "from": "and picked up a feather. Then she began to tickle Spotty all over.",
+     "to": "Monkey jumped out of the tree and picked up a feather. Then she began to tickle Spotty all over.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: Monkey jumped out of the tree"
+    },
+    {
+     "page": 12,
+     "cls": "b",
+     "from": "They all laughed and laughed so that their teeth showed too.",
+     "to": "They all laughed and laughed so that their teeth showed too. “I’ll never lose my laugh again,” said Spotty the happy Hyena.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I’ll never lose my laugh again,” said Spotty the happy Hyena. / HA (decorative, repeated ~8+ times; count not reliable)"
+    }
+   ]
+  },
+  {
+   "bookId": "0ef16b81-746b-4b52-b9e8-34fee9114538",
+   "title": "Dance, Khuzwayo, dance!",
+   "edits": [
+    {
+     "page": 4,
+     "cls": "b",
+     "from": "“I can’t do it! It’s too scary.” He runs",
+     "to": "“I can’t do it! It’s too scary.” He runs away ...",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: away ..."
+    }
+   ]
+  },
+  {
+   "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+   "title": "Grandpa’s Gold",
+   "edits": [
+    {
+     "page": 7,
+     "cls": "b",
+     "from": "Well, come and see if you don’t believe me, said Monkey.",
+     "to": "No, he doesn’t! Yes, he does! No, he doesn’t! Well, come and see if you don’t believe me, said Monkey.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: No, he doesn’t! / Yes, he does! / No, he doesn’t!"
+    }
+   ]
+  },
+  {
+   "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+   "title": "The boy who only ate pancakes",
+   "edits": [
+    {
+     "page": 9,
+     "cls": "b",
+     "from": "Then, one day, Rekai caught Mom adding butternut to his pancakes and he was very surprised. “Your secret ingredient is a he cried.",
+     "to": "Then, one day, Rekai caught Mom adding butternut to his pancakes and he was very surprised. “Your secret ingredient is a vegetable?” he cried.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: vegetable?”"
+    },
+    {
+     "page": 12,
+     "cls": "b",
+     "from": "It’s a fun surprise",
+     "to": "It’s a fun surprise every single time.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: every single time."
+    }
+   ]
+  },
+  {
+   "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+   "title": "Foxy Joxy Plays a Trick",
+   "edits": [
+    {
+     "page": 6,
+     "cls": "b",
+     "from": "He sold his for a cheap price. Many animals bought from Foxy Joxy.",
+     "to": "He sold his watermelons for a cheap price. Many animals bought from Foxy Joxy.",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: watermelons"
+    }
+   ]
+  },
+  {
+   "bookId": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
+   "title": "The Pumpkin Chase",
+   "edits": [
+    {
+     "page": 5,
+     "cls": "b",
+     "from": "They chased hi …but the crook was too quick. “I’m too fast and you’re too slow. You will never catch the pumpkin pie thief!”",
+     "to": "They chased him up the hill... …but the crook was too quick. “I’m too fast and you’re too slow. You will never catch the pumpkin pie thief!”",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: m up the hill..."
+    }
+   ]
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "edits": [
+    {
+     "page": 8,
+     "cls": "b",
+     "from": "What is it?",
+     "to": "What is it? It’s a baby just like me!",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: It’s a baby just like me!"
+    }
+   ]
+  },
+  {
+   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "title": "I don’t want to go to sleep!",
+   "edits": [
+    {
+     "page": 7,
+     "cls": "b",
+     "from": "h",
+     "to": "“I want a Nandi-sized glass submarine to see the creatures at the bottom of the ocean! And a pet giant squid to do water ballet there with me!”",
+     "why": "그림 속 인쇄 글자 복원 — 직접 판독(claude-opus-5-5) · 독립 재판독(하위 에이전트 claude-opus-5-5) 일치: “I want a Nandi-sized glass submarine to see the creatures at the bottom of the ocean! And a pet giant squid to do water ballet there with me!”"
+    }
+   ]
+  }
+ ],
+ "judgment": [
+  {
+   "bookId": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+   "title": "Bathtub Safari",
+   "page": 2,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "DB text is only 'And then...'; the illustration also prints 'There's a SWOOSH. And a swish of a tail.'",
+   "proposal": "There's a SWOOSH. And a swish of a tail. And then..."
+  },
+  {
+   "bookId": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+   "title": "Bathtub Safari",
+   "page": 4,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Text ends 'It's a...'; the animal (elephant) appears only in the picture",
+   "proposal": null
+  },
+  {
+   "bookId": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+   "title": "Bathtub Safari",
+   "page": 5,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Text ends 'It's going up and...'; the giraffe appears only in the picture",
+   "proposal": null
+  },
+  {
+   "bookId": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+   "title": "Bathtub Safari",
+   "page": 6,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Text ends 'It's time to...' with no completion; hippo/sponge only in the picture",
+   "proposal": null
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "page": 2,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Text missing words shown in the picture (shape question and answer).",
+   "proposal": "Are samoosas square? No! laughs Amir."
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "page": 3,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Text truncated; question and answer only in the picture.",
+   "proposal": "Are they circles? No, Granny, they’re triangles!"
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "page": 6,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Sentence ends unfinished; its ending (...different.) is on the next spread picture only.",
+   "proposal": null
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "page": 7,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Missing picture text ...different. / They’re not triangles!",
+   "proposal": null
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "page": 8,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Bold word duplicated: differencedifference.",
+   "proposal": null
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "page": 9,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Text truncated.",
+   "proposal": "Hmmm, now that’s a tasty samoooosa!"
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "page": 9,
+   "kind": "c",
+   "problem": "non-standard plural 'corns' in original text (pp9-10)",
+   "why_judgment": "원서 표현(corns) — 비표준 복수형이지만 원작 글",
+   "proposal": "corn 으로 바꿀지 편집 판단(원문 유지 권장)"
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "page": 13,
+   "kind": "c",
+   "problem": "duplicate of p12 text on a basket-only illustration",
+   "why_judgment": "12쪽 글이 13쪽에 중복 — 쪽 글을 비우면 글 있는 쪽 번호가 밀린다",
+   "proposal": "원서 13쪽 실제 글 확인 후 교체, 없으면 글 없는 쪽으로(재내보내기 동반)"
+  },
+  {
+   "bookId": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+   "title": "Let’s Party!",
+   "page": 2,
+   "kind": "c",
+   "problem": "Garbled text: \"Or maybe even an\" and \"orange carrot\" from page 4 are mixed in",
+   "why_judgment": "다른 쪽(4쪽) 글 조각 혼입 — 다른 쪽 글 혼입",
+   "proposal": "“I’ve always wanted to dress like a superhero and save the day.” (혼입 조각 Or maybe even an / orange carrot 삭제)"
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "page": 1,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Words only in picture lettering are missing; sentence broken.",
+   "proposal": "In the wild, there are many different animals: big and small, fast and slow. But every animal has a part to play."
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "page": 2,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Sentence ends with a colon; the sound word toot-toot! is only in the picture.",
+   "proposal": null
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "page": 3,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Picture lettering (like routine, again and again, crash) partly missing from text.",
+   "proposal": null
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "page": 6,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Dash leads to missing picture words climbing, tumbling.",
+   "proposal": null
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "page": 7,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Sentence unfinished; upside-down only in picture.",
+   "proposal": "Monkeys dangle by their feet from trees, looking at the world upside-down."
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "page": 8,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Verb missing.",
+   "proposal": "They swing from branch to branch in groups of two, three and four at a time. What fun!"
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "page": 9,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Question unfinished.",
+   "proposal": "Mama monkeys can do it all with a baby clinging to their belly. What do the little ones see from down there?"
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "page": 10,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Verb phrase missing.",
+   "proposal": "When they want a snack, monkeys pick a flea straight from a chommie’s back."
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "page": 11,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "Verb missing.",
+   "proposal": "And when they’re hot and tired, they cannonball into the water."
+  },
+  {
+   "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "title": "Whose Voice is This?",
+   "page": 10,
+   "kind": "c",
+   "problem": "missing article 'the' before gecko",
+   "why_judgment": "관사 누락(낱말 추가)",
+   "proposal": "This is the gecko’s voice."
+  },
+  {
+   "bookId": "631d996a-2584-4b27-ab8a-3d721da35368",
+   "title": "Senses",
+   "page": 1,
+   "kind": "c",
+   "problem": "Subtitle/blurb text (\"How the human body receives sensory information\") rather than story text",
+   "why_judgment": "표지 부제·소개문 — 이야기 글 아님(쪽을 비우면 번호 밀림)",
+   "proposal": "1쪽을 글 없는 쪽으로 돌리고 재내보내기"
+  },
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "page": 11,
+   "kind": "c",
+   "problem": "publisher/NGO description page (Pum Anh Lao, UN agencies) is not story text; exclude from read-aloud",
+   "why_judgment": "이미 처리됨 — textfix.mts --batch2 가 뒷장(출판사 소개)을 쪽 목록에서 뺐다(지금 10쪽)",
+   "proposal": "조치 없음"
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "page": 1,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "ends mid-sentence; 'a monster.' only in illustration",
+   "proposal": "Lwando has a little sister named Oyiso. Sometimes she is very cute. But sometimes she turns into a monster."
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "page": 2,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "'monster tamer.' only in illustration",
+   "proposal": "That’s okay, because Lwando is a monster tamer."
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "page": 3,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "key words 'angry'/'hungry' missing",
+   "proposal": "On Monday, the monster looked angry. But Lwando knew she was just hungry."
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "page": 4,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "key words 'very angry'/'tired' missing",
+   "proposal": "On Tuesday, the monster looked very angry. But Lwando knew she was just tired."
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "page": 5,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "key words 'even angrier'/'sad' missing; stray 'SCHOOL' sign text",
+   "proposal": "On Wednesday, the monster looked even angrier. But Lwando knew she was just sad."
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "page": 7,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "'nothing worked.' missing",
+   "proposal": "But on Friday, nothing worked."
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "page": 10,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "truncated 'And bi'",
+   "proposal": "GRRRAWWWR! And bigger."
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "page": 12,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "'safe.' missing",
+   "proposal": "You can only tame monsters by helping them feel safe."
+  },
+  {
+   "bookId": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+   "title": "An Umbrella for Druvi",
+   "page": 11,
+   "kind": "c",
+   "problem": "Non-story appendix (facts about dragonflies) with page counter 12/12; far above stage level, keep out of tasks.",
+   "why_judgment": "쪽번호 찌꺼기는 (a)로 뺐다. 「More about dragonflies」 부록 쪽 자체는 이야기 아님 — 쪽 제거는 쪽 수·꾸러미 참조 변경",
+   "proposal": "부록 쪽을 쪽 목록에서 빼기(textfix 뒷장 방식) — 승인 후"
+  },
+  {
+   "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+   "title": "Goby's Noisy Best Friend",
+   "page": 11,
+   "kind": "c",
+   "problem": "non-story appendix (Spot the Pairs activity)",
+   "why_judgment": "부록(Spot the Pairs 활동) — 이야기 아님",
+   "proposal": "11~13쪽 뒷장 제거(textfix 뒷장 방식) — 승인 후"
+  },
+  {
+   "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+   "title": "Goby's Noisy Best Friend",
+   "page": 12,
+   "kind": "c",
+   "problem": "non-story appendix; mentions dead animals/dead meat",
+   "why_judgment": "부록(동물 짝 설명, dead meat 언급) — 이야기 아님",
+   "proposal": "뒷장 제거"
+  },
+  {
+   "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+   "title": "Goby's Noisy Best Friend",
+   "page": 13,
+   "kind": "c",
+   "problem": "non-story appendix (animal pairs facts)",
+   "why_judgment": "부록(동물 짝 설명) — 이야기 아님",
+   "proposal": "뒷장 제거"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 2,
+   "kind": "c",
+   "problem": "Speech-bubble lines appended after narration, out of order (doctor and parent dialogue).",
+   "why_judgment": "말풍선 대사가 서술 뒤에 순서 없이 붙음 — 어순·대사 배치",
+   "proposal": "그림 말풍선 순서대로 대사를 서술 앞/사이로 옮기고 따옴표 추가"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 3,
+   "kind": "c",
+   "problem": "Doctor speech bubble (TB in spine, wheelchair) appended after narration.",
+   "why_judgment": "의사 말풍선이 서술 뒤에 붙음(따옴표 없음)",
+   "proposal": "“We think Zanele has got TB in her spine…” 로 따옴표 처리"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 4,
+   "kind": "c",
+   "problem": "Teacher speech bubble appended after narration.",
+   "why_judgment": "교사 말풍선이 서술 뒤에 붙음",
+   "proposal": "“Zanele, how far can you throw this javelin?” 따옴표 처리"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 6,
+   "kind": "c",
+   "problem": "Speech bubble Well done, Zanele placed before narration.",
+   "why_judgment": "말풍선이 서술 앞에 붙음",
+   "proposal": "“Well done, Zanele – you are really improving!” 따옴표 처리"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 12,
+   "kind": "c",
+   "problem": "Out-of-date sentence about hoping to go to the 2016 Rio Paralympics.",
+   "why_judgment": "2016 리우 패럴림픽 희망 — 지난 사실(원작 글)",
+   "proposal": "원문 유지 또는 문장 삭제(편집 판단)"
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "page": 1,
+   "kind": "c",
+   "problem": "title/credit line, not story text",
+   "why_judgment": "표지 제목·지은이 글 — 이야기 아님(쪽을 비우면 번호 밀림)",
+   "proposal": "1쪽을 글 없는 쪽으로(재내보내기)"
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "page": 3,
+   "kind": "c",
+   "problem": "religious exclamation 'Oh my God!' — keep out of materials",
+   "why_judgment": "종교적 감탄사 Oh my God! — 원작 글",
+   "proposal": "재료에서 제외 유지(글 교체는 편집 판단: Oh my!)"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 3,
+   "kind": "c",
+   "problem": "Trailing equation and page label '1+3=4 4/12'",
+   "why_judgment": "쪽번호는 (a)로 뺐다. 그림 속 덧셈식(1+3=4)이 쪽 글 끝에 남음 — 그림 글자 혼입",
+   "proposal": "덧셈식을 쪽 글에서 뺄지(낭독이 식을 읽음) 판단"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 4,
+   "kind": "c",
+   "problem": "Trailing equation and page label '4+5=9 5/12'",
+   "why_judgment": "그림 속 덧셈식(4+5=9) 혼입",
+   "proposal": "덧셈식 제거 여부 판단"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 5,
+   "kind": "c",
+   "problem": "Trailing '9+7=16 6/12'; picture is background only",
+   "why_judgment": "그림 속 덧셈식(9+7=16) 혼입",
+   "proposal": "덧셈식 제거 여부 판단"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 6,
+   "kind": "c",
+   "problem": "Trailing '16+9=25 8/12'; picture is background only",
+   "why_judgment": "그림 속 덧셈식(16+9=25) 혼입",
+   "proposal": "덧셈식 제거 여부 판단"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 8,
+   "kind": "c",
+   "problem": "Math explanation page (odd/even digits) with '11/12', not story",
+   "why_judgment": "쪽번호는 (a)로 뺐다. 홀짝 설명 쪽 — 이야기 아님",
+   "proposal": "8~9쪽 뒷장 제거 — 승인 후"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 9,
+   "kind": "c",
+   "problem": "Workbook exercise page with '12/12', not story",
+   "why_judgment": "쪽번호는 (a)로 뺐다. 활동 문제 쪽 — 이야기 아님",
+   "proposal": "뒷장 제거"
+  },
+  {
+   "bookId": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+   "title": "Naughty Dog",
+   "page": 11,
+   "kind": "c",
+   "problem": "Workbook activity page (action-sentence exercise), not story text",
+   "why_judgment": "활동 쪽 — 이야기 아님",
+   "proposal": "11~12쪽 뒷장 제거 — 승인 후"
+  },
+  {
+   "bookId": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+   "title": "Naughty Dog",
+   "page": 12,
+   "kind": "c",
+   "problem": "Workbook activity/fact page, not story text",
+   "why_judgment": "활동·사실 쪽 — 이야기 아님",
+   "proposal": "뒷장 제거"
+  },
+  {
+   "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+   "title": "The boy who only ate pancakes",
+   "page": 13,
+   "kind": "c",
+   "problem": "recipe page stub ('Method: Enjoy!'), not story text",
+   "why_judgment": "요리법 자리 쪽(Method: Enjoy!) — 이야기 아님",
+   "proposal": "뒷장 제거 — 승인 후"
+  },
+  {
+   "bookId": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
+   "title": "The Pumpkin Chase",
+   "page": 8,
+   "kind": "c",
+   "problem": "page-break ellipses '...' and '…' left in text (readable)",
+   "why_judgment": "쪽 넘김 말줄임표(... …) — 읽을 수 있음",
+   "proposal": "조치 없음(원서 표기)"
+  },
+  {
+   "bookId": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+   "title": "I Spy!",
+   "page": 16,
+   "kind": "c",
+   "problem": "Workbook/maths lesson page (subtraction explanation), not story text",
+   "why_judgment": "뺄셈 설명 쪽 — 이야기 아님",
+   "proposal": "16~18쪽 뒷장 제거 — 승인 후"
+  },
+  {
+   "bookId": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+   "title": "I Spy!",
+   "page": 17,
+   "kind": "c",
+   "problem": "Workbook/maths lesson page (subtraction explanation), not story text",
+   "why_judgment": "뺄셈 설명 쪽",
+   "proposal": "뒷장 제거"
+  },
+  {
+   "bookId": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+   "title": "I Spy!",
+   "page": 18,
+   "kind": "c",
+   "problem": "Workbook exercise page with blanks (_____), not story text",
+   "why_judgment": "활동 문제(빈칸) 쪽",
+   "proposal": "뒷장 제거"
+  },
+  {
+   "bookId": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "title": "Is it salt or sugar",
+   "page": 7,
+   "kind": "c",
+   "problem": "7쪽 삽화가 4쪽 삽화와 같은 그림(설탕 통 붓는 장면 중복)",
+   "why_judgment": "7쪽 삽화가 4쪽과 같은 그림 — 삽화 문제(글 아님)",
+   "proposal": "원서 마지막 삽화 재수집·교체"
+  },
+  {
+   "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "title": "What shall I use to travel?",
+   "page": 13,
+   "kind": "c",
+   "problem": "13쪽 삽화가 다른 책 뒤표지(ISBN·출판사 표시가 든 사진)",
+   "why_judgment": "13쪽 삽화가 다른 책 뒤표지 사진 — 삽화 문제(글 아님)",
+   "proposal": "원서 해당 삽화 재수집·교체"
+  },
+  {
+   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "title": "I don’t want to go to sleep!",
+   "page": 10,
+   "kind": "c",
+   "problem": "\"Draw your dreams here.\" 그리기 활동 안내 — 이야기 쪽 아님",
+   "why_judgment": "그리기 활동 안내(Draw your dreams here.) — 이야기 아님",
+   "proposal": "글 없는 쪽으로(번호 밀림, 재내보내기)"
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "title": "Coding Is Everywhere",
+   "page": 1,
+   "kind": "c",
+   "problem": "표지 제목·지은이·그린이 글",
+   "why_judgment": "표지 제목·지은이 글",
+   "proposal": "글 없는 쪽으로(재내보내기)"
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "title": "Coding Is Everywhere",
+   "page": 17,
+   "kind": "c",
+   "problem": "웹 주소 www.hourofcode.com",
+   "why_judgment": "웹 주소 안내 쪽",
+   "proposal": "글 없는 쪽으로 또는 뒷장 제거"
+  },
+  {
+   "bookId": "c7685ea7-6764-482c-ba30-95dc6ce99c15",
+   "title": "Graca’s Dream",
+   "page": "idx6",
+   "kind": "c",
+   "problem": "그림 안에 \"Finally with the help of all her friends, Mozambique was free!\" 글이 있으나 alt 가 비어 쪽 글에서 빠짐(blank_illustrations [6])",
+   "why_judgment": "글 없는 삽화(idx 6)에 그림 글자 「Finally with the help of all her friends, Mozambique was free!」 — alt 를 채우면 6쪽 뒤 쪽 번호가 밀린다",
+   "proposal": "재내보내기와 함께 idx 6 에 글 넣기(질문·다시 말하기 쪽 번호 재계산)"
+  },
+  {
+   "bookId": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+   "title": "How Ant Saved Dove",
+   "page": 25,
+   "kind": "c",
+   "problem": "쪽 글이 \".\" 한 글자",
+   "why_judgment": "쪽 글이 \".\" 한 글자 — 원서 글 확인 필요",
+   "proposal": "원서 글이 없으면 글 없는 쪽으로(번호 밀림)"
+  },
+  {
+   "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "page": 3,
+   "kind": "c",
+   "problem": "'10 0w as fat and wealthy' — '10 was' 가 '0w as' 로 깨짐(추출 오류), '19 .' 앞 공백",
+   "why_judgment": "「19 .」 공백은 (a)로 고쳤다. 「10 0w as」 는 추출 깨짐 — 같은 책 숫자 추출 규칙상 100 was 로 보이나 검수 제안은 10 was(서로 다름)",
+   "proposal": "원서 확인 후 「100 was」 또는 「10 was」"
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "page": 6,
+   "kind": "c",
+   "problem": "본문 대신 삽화 설명 'Two turtles swimming in the sea ad some birds in the sky. Illustration'(오탈자 ad 포함)",
+   "why_judgment": "본문 대신 삽화 설명(Illustration) — 원문 본문 없음",
+   "proposal": "원서 6쪽 본문 확인 후 교체"
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "page": 18,
+   "kind": "c",
+   "problem": "본문 대신 삽화 설명 'A turtle laying eggs. Illustration'",
+   "why_judgment": "본문 대신 삽화 설명",
+   "proposal": "원서 18쪽 본문 확인"
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "page": 21,
+   "kind": "c",
+   "problem": "19쪽과 같은 글이 그대로 반복(쪽 글 중복)",
+   "why_judgment": "19쪽 글이 21쪽에 그대로 중복",
+   "proposal": "원서 21쪽 본문 확인"
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "page": 24,
+   "kind": "c",
+   "problem": "본문 대신 삽화 설명 'Many turtles and egg shells scattered around. Illustration'",
+   "why_judgment": "본문 대신 삽화 설명",
+   "proposal": "원서 24쪽 본문 확인"
+  },
+  {
+   "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+   "title": "How Hen Got Her Cluck",
+   "page": 1,
+   "kind": "c",
+   "problem": "1쪽과 6쪽 삽화가 뒤바뀜(1쪽 그림=끝 장면 BIG-GER 암탉, 6쪽 그림=염소와 암탉)",
+   "why_judgment": "1쪽·6쪽 삽화 순서 뒤바뀜 — 삽화 문제",
+   "proposal": "삽화 순서 교정(쪽 글은 그대로)"
+  },
+  {
+   "bookId": "38155502-537b-4a7f-89fa-56e63a849363",
+   "title": "Mother Nature's Bad Hair Day",
+   "page": 20,
+   "kind": "c",
+   "problem": "'swim and with fish' — fish 앞 동사 빠짐(swim and fish 의 오기로 보임)",
+   "why_judgment": "낱말 빠짐/오기(swim and with fish) — 낱말 추가·삭제",
+   "proposal": "swim and fish"
+  },
+  {
+   "bookId": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+   "title": "Skillful musicians",
+   "page": 3,
+   "kind": "c",
+   "problem": "'in times sorrow' — of 빠짐",
+   "why_judgment": "낱말 빠짐(in times sorrow)",
+   "proposal": "in times of sorrow"
+  },
+  {
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "page": 5,
+   "kind": "c",
+   "problem": "본문이 낱말 표지 'Cotton Flax' 뿐",
+   "why_judgment": "본문이 그림 이름표(Cotton Flax)뿐",
+   "proposal": "글 없는 쪽으로 또는 유지(문항 제외 유지)"
+  },
+  {
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "page": 9,
+   "kind": "c",
+   "problem": "본문 대신 삽화 설명 '...Illustration'",
+   "why_judgment": "본문 대신 삽화 설명",
+   "proposal": "원서 9쪽 본문 확인"
+  },
+  {
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "page": 12,
+   "kind": "c",
+   "problem": "본문 끝에 칠판 그림 글자 '1 metre 1,00,00,00,000 =1 nanometre' 가 섞임",
+   "why_judgment": "칠판 그림 글자(수식)가 본문 끝에 혼입 — 그림 글 혼입",
+   "proposal": "「1 metre 1,00,00,00,000 =1 nanometre」 제거"
+  },
+  {
+   "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+   "title": "Little mouse with fur",
+   "page": 5,
+   "kind": "c",
+   "problem": "'While cracking with laughter.' — 주어 없는 조각 문장, cracking 은 cracking up 의 어색한 꼴",
+   "why_judgment": "주어 없는 조각 문장 — 문장 재작성",
+   "proposal": "It said this while cracking up with laughter."
+  },
+  {
+   "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "page": 4,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "did'nt·knucling·tensed 철자·문법 오류, 'bag.' 로 시작(3쪽에서 끊긴 문장)",
+   "proposal": "Grandfather didn't notice it. … was cracking his knuckles …"
+  },
+  {
+   "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "page": 6,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "'sweets and hots' 오류, 쪽 끝에서 문장이 끊김('But now,')",
+   "proposal": "원문 확인 후 쪽 경계 정리"
+  },
+  {
+   "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "page": 7,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "allready 철자, 'Geeta was allready' 문장 불완전",
+   "proposal": "Geeta was already ready, but grandfather was not."
+  },
+  {
+   "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "page": 2,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "'bought everything what she wished to' 에서 끊겨 3쪽 'about the festival.' 로 이어짐",
+   "proposal": "쪽 경계 정리"
+  },
+  {
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "page": 1,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "'there are19.3 thousand elementary school', 'Sakura's birthday nearby next month' 문법 오류",
+   "proposal": "There are 19.3 thousand elementary schools … Sakura's birthday is next month."
+  },
+  {
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "page": 3,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "\"Sakura adopted pet's'! 따옴표·아포스트로피 오류",
+   "proposal": "Sakura adopted pets from a pet shelter."
+  },
+  {
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "page": 4,
+   "kind": "not_target",
+   "reason": "slate_not_active",
+   "problem": "stated→started, peaked→peeked, aperture 부적절",
+   "proposal": "Tango suddenly started to bark … they peeked through the window"
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "page": 1,
+   "kind": "c",
+   "problem": "1쪽과 2쪽 사이 글 없는 삽화(blank idx 1)에 후렴 'AAAAAHHH!!!! Mmawe!' 가 그림 글자로만 있고 쪽 글에 빠짐(소년이 두 손을 들고 소리치는 그림)",
+   "why_judgment": "후렴 AAAAAHHH!!!! Mmawe! 가 글 없는 삽화(idx 1·4·7·10)에만 있다 — 앞 쪽 글에 붙이면 다른 그림과 묶임, 그 삽화에 글을 넣으면 쪽 번호가 밀림",
+   "proposal": "재내보내기와 함께 글 없는 삽화 alt 로 넣기(질문·다시 말하기 쪽 번호 재계산) 또는 앞 쪽 끝에 붙이기 중 결정"
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "page": 3,
+   "kind": "c",
+   "problem": "3쪽과 4쪽 사이 글 없는 삽화(blank idx 4, 침대에서 두 손을 든 그림)에 'AAAAAHHH!!!! Mmawe!' 가 그림 글자로만 있고 쪽 글에 빠짐",
+   "why_judgment": "후렴 AAAAAHHH!!!! Mmawe! 가 글 없는 삽화(idx 1·4·7·10)에만 있다 — 앞 쪽 글에 붙이면 다른 그림과 묶임, 그 삽화에 글을 넣으면 쪽 번호가 밀림",
+   "proposal": "재내보내기와 함께 글 없는 삽화 alt 로 넣기(질문·다시 말하기 쪽 번호 재계산) 또는 앞 쪽 끝에 붙이기 중 결정"
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "page": 5,
+   "kind": "c",
+   "problem": "5쪽과 6쪽 사이 글 없는 삽화(blank idx 7)에 'AAAAAHHH!!!! Mmawe!' 가 그림 글자로만 있고 쪽 글에 빠짐",
+   "why_judgment": "후렴 AAAAAHHH!!!! Mmawe! 가 글 없는 삽화(idx 1·4·7·10)에만 있다 — 앞 쪽 글에 붙이면 다른 그림과 묶임, 그 삽화에 글을 넣으면 쪽 번호가 밀림",
+   "proposal": "재내보내기와 함께 글 없는 삽화 alt 로 넣기(질문·다시 말하기 쪽 번호 재계산) 또는 앞 쪽 끝에 붙이기 중 결정"
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "page": 7,
+   "kind": "c",
+   "problem": "7쪽과 8쪽 사이 글 없는 삽화(blank idx 10, 어두운 배경)에 'AAAAAHHH!!!! Mmawe!' 가 그림 글자로만 있고 쪽 글에 빠짐",
+   "why_judgment": "후렴 AAAAAHHH!!!! Mmawe! 가 글 없는 삽화(idx 1·4·7·10)에만 있다 — 앞 쪽 글에 붙이면 다른 그림과 묶임, 그 삽화에 글을 넣으면 쪽 번호가 밀림",
+   "proposal": "재내보내기와 함께 글 없는 삽화 alt 로 넣기(질문·다시 말하기 쪽 번호 재계산) 또는 앞 쪽 끝에 붙이기 중 결정"
+  },
+  {
+   "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "page": 2,
+   "kind": "c",
+   "problem": "'Bon agreed' — 등장인물은 Bo·Teo·Tun 뿐이고 그림에서 Teo 옆에 맞장구치는 아이는 Tun(줄무늬 옷). Tun 의 오기. 여는 따옴표 뒤 공백('\" My dad')도 있음",
+   "why_judgment": "인물 이름 오기(Bon → Tun) — 그림 판단. 따옴표 뒤 공백은 (a)로 고쳤다",
+   "proposal": "Tun agreed."
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 1,
+   "kind": "c",
+   "problem": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+   "why_judgment": "시 줄바꿈 소실(낱말 그대로) — 쉼·줄 구성 판단",
+   "proposal": "검수 제안대로 줄바꿈(\\n) 복원 — 낭독 연출표 분할 영향 확인 후"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 2,
+   "kind": "c",
+   "problem": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+   "why_judgment": "시 줄바꿈 소실(낱말 그대로) — 쉼·줄 구성 판단",
+   "proposal": "검수 제안대로 줄바꿈(\\n) 복원 — 낭독 연출표 분할 영향 확인 후"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 3,
+   "kind": "c",
+   "problem": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+   "why_judgment": "시 줄바꿈 소실(낱말 그대로) — 쉼·줄 구성 판단",
+   "proposal": "검수 제안대로 줄바꿈(\\n) 복원 — 낭독 연출표 분할 영향 확인 후"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 4,
+   "kind": "c",
+   "problem": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+   "why_judgment": "시 줄바꿈 소실(낱말 그대로) — 쉼·줄 구성 판단",
+   "proposal": "검수 제안대로 줄바꿈(\\n) 복원 — 낭독 연출표 분할 영향 확인 후"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 5,
+   "kind": "c",
+   "problem": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+   "why_judgment": "시 줄바꿈 소실(낱말 그대로) — 쉼·줄 구성 판단",
+   "proposal": "검수 제안대로 줄바꿈(\\n) 복원 — 낭독 연출표 분할 영향 확인 후"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 6,
+   "kind": "c",
+   "problem": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+   "why_judgment": "시 줄바꿈 소실(낱말 그대로) — 쉼·줄 구성 판단",
+   "proposal": "검수 제안대로 줄바꿈(\\n) 복원 — 낭독 연출표 분할 영향 확인 후"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 7,
+   "kind": "c",
+   "problem": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+   "why_judgment": "시 줄바꿈 소실(낱말 그대로) — 쉼·줄 구성 판단",
+   "proposal": "검수 제안대로 줄바꿈(\\n) 복원 — 낭독 연출표 분할 영향 확인 후"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 8,
+   "kind": "c",
+   "problem": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+   "why_judgment": "시 줄바꿈 소실(낱말 그대로) — 쉼·줄 구성 판단",
+   "proposal": "검수 제안대로 줄바꿈(\\n) 복원 — 낭독 연출표 분할 영향 확인 후"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 9,
+   "kind": "c",
+   "problem": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+   "why_judgment": "시 줄바꿈 소실(낱말 그대로) — 쉼·줄 구성 판단",
+   "proposal": "검수 제안대로 줄바꿈(\\n) 복원 — 낭독 연출표 분할 영향 확인 후"
+  },
+  {
+   "bookId": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+   "title": "The Biggest Pumpkin",
+   "page": 7,
+   "kind": "c",
+   "problem": "도둑 대명사 혼용 — 7쪽 'He', 12·13쪽 'She'. 같은 도둑(그림의 파란 원숭이)이므로 하나로 맞춰야 함(12·13쪽 She 기준 제안)",
+   "why_judgment": "도둑 대명사 혼용(7쪽 He · 12·13쪽 She) — 대명사",
+   "proposal": "She was going to climb… (12·13쪽 She 기준)"
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "page": 5,
+   "kind": "c",
+   "problem": "간접의문문 어순 오류(how would he get). 참고: 그림의 작은 생쥐는 분홍 옷·리본 차림인데 글은 he(5·7쪽)로 쓴다 — 원서 의도 확인 필요.",
+   "why_judgment": "간접의문문 어순(how would he get) — 어순",
+   "proposal": "wondered how he would get the mangoes"
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "page": 6,
+   "kind": "c",
+   "problem": "생쥐의 속말 'I have to find a new way!' 에 따옴표가 없다.",
+   "why_judgment": "속말에 따옴표 없음 — 문장부호 판단",
+   "proposal": "\"I have to find a new way!\""
+  },
+  {
+   "bookId": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+   "title": "Drake the Magical Dragon",
+   "page": 1,
+   "kind": "c",
+   "problem": "'didn't want win' — to 누락(교체 보고 지목, 직접 확인).",
+   "why_judgment": "낱말 빠짐(didn’t want win)",
+   "proposal": "didn’t want to win"
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "page": 3,
+   "kind": "c",
+   "problem": "의문문이 마침표로 끝나고 시제가 어긋난다('you said you’ll give me.').",
+   "why_judgment": "시제·문장부호(you said you’ll give me.) — 문장 재작성",
+   "proposal": "where’s the star you said you’d give me?"
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "page": 5,
+   "kind": "c",
+   "problem": "Ali 는 남자아이(he)인데 'the way her sister told her' 로 대명사가 틀렸다(교체 보고 지목, 직접 확인).",
+   "why_judgment": "대명사 오류(her sister told her — Ali 는 남자아이)",
+   "proposal": "his sister told him"
+  }
+ ]
+}
