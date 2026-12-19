@@ -136,7 +136,7 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
     }
     lines.forEach((l, i) => { heard[at + i] = l })
   }
-  const verdicts = verifyRequest(item, pieces, rate, heard, cfg)
+  const verdicts = verifyRequest(item, pieces, rate, heard, cfg, bookCorpus(q, item))
   const failed = []
   const made = now().toISOString().slice(0, 10)
   verdicts.forEach((v, i) => {
@@ -156,6 +156,14 @@ async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName
   // 쪽 소리: 한 쪽의 문장이 여러 요청(문장 상한으로 잘림·인물 목소리·고침 요청)에 갈릴 수 있으므로 두 벌 모두
   // 그 쪽의 모든 문장이 (어느 요청에서든) 통과해 장부에 들었을 때만 클립 파일을 문장 차례대로 잇는다(빠진 문장 있는 쪽 금지).
   if (item.group === 'narration' && (item.set === 'clear' || item.set === 'story')) writeSetPages(q, ledger, item, cfg)
+}
+
+/** 고유명사 말뭉치(순수): 대기열에서 같은 책의 모든 대본 문장(중복 없이). 책이 아니면 null — 요청 대본만 쓴다. */
+export function bookCorpus(q, item) {
+  if (!item?.book_id) return null
+  const out = new Set()
+  for (const it of q.items ?? []) if (it.book_id === item.book_id) for (const s of it.segments ?? []) if (s.text) out.add(s.text)
+  return [...out]
 }
 
 /** 받은 요청 소리 원본 보관(오프라인 다시 자르기·검증용, git 밖). 실패해도 진행은 막지 않는다. */

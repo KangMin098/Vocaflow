@@ -1,0 +1,4420 @@
+{
+ "generated_at": "2026-12-19T23:18:39.272Z",
+ "generator": "Claude Opus 5.5 (분석·재판정 — TTS·받아 적기·DB 호출 없음)",
+ "scope": {
+  "run": "scripts/play/today-prep/20261219/clear25-run.json (커밋 2ce2bf9a8)",
+  "requests": 44,
+  "segments": 433,
+  "passed_recorded": 203,
+  "failed_recorded": 230,
+  "judge_version": "6d540ef23(정규화·목소리별 흔들림·문장 상한 14)"
+ },
+ "method": [
+  "선례 fail-20261219.json 과 같은 방법: queue/raw/<요청>.wav 원본을 cutForTexts 로 다시 자르고 기록된 받아 적기 글(verdicts.heard)로 verifyRequest 재판정. 재현 429/433 같음(다른 4는 raw 16비트 재저장 탓 문턱 근처) · ce7b67ffebb12219 는 재자르기 무음 값이 0.6→0.8 로 바뀌어 재판정에서 뺌(14조각).",
+  "실패 조각마다 주 원인 하나: 받아 적기 불일치 중 이웃 문장(±2) 낱말이 섞였거나 자기 낱말이 이웃 받아 적기에 있으면 자르기 밀림, 아니면 받아 적기 불일치(낱말 유형). 받아 적기가 맞고 속도·길이·크기 절대 검사에 걸리면 속도, 그 밖에 흔들림만 걸리면 흔들림(같은 목소리 — 6d540ef23 뒤라 목소리 섞임 없음)."
+ ],
+ "totals": {
+  "failed": 230,
+  "by_cause": {
+   "drift": 110,
+   "drift:loudness+pace+pitch": 1,
+   "drift:loudness+pace": 1,
+   "drift:loudness+pitch": 3,
+   "drift:loudness": 8,
+   "drift:pace+pitch": 9,
+   "drift:pace": 48,
+   "drift:pitch": 40,
+   "pace": 18,
+   "split_shift": 82,
+   "transcript_word": 20,
+   "transcript_word:dropped_words": 1,
+   "transcript_word:extra_words": 1,
+   "transcript_word:other_word": 1,
+   "transcript_word:proper_noun": 13,
+   "transcript_word:sound_word": 4
+  }
+ },
+ "categories": [
+  {
+   "id": "drift_same_voice",
+   "label": "흔들림(같은 목소리) — 크기 3dB·높이 3반음·빠르기 1.35배",
+   "count": 110,
+   "sub": {
+    "pace": 48,
+    "pitch": 40,
+    "loudness+pitch": 3,
+    "pace+pitch": 9,
+    "loudness": 8,
+    "loudness+pace": 1,
+    "loudness+pace+pitch": 1
+   },
+   "why": "빠르기는 낱말당 길이 하나로 견줘 낱말 길이 구성(COVID-19 · hourofcode. · Rinse thoroughly. · I can see a cat.)만으로 1.35배를 넘고, 높이는 중앙값 하나로 견줘 물음·느낌 억양(Come on! +11.6 · Why is the sky blue? +3.9)만으로 3반음을 넘었다. 이번 1위 원인(12-19 은 21%).",
+   "fixed_by": "J2: 빠르기는 낱말당·글 길이 무게당 둘 다, 높이는 중앙값·아래 4분위 둘 다 문턱을 넘을 때만(문턱 값 그대로)",
+   "examples": [
+    {
+     "request": "07bd9bdc89565bde",
+     "seg": "8/14",
+     "text": "Horse started to run with the others.",
+     "heard": "Horse started to run with the others.",
+     "reasons": [
+      "drift_pace:0.65"
+     ]
+    },
+    {
+     "request": "07bd9bdc89565bde",
+     "seg": "11/14",
+     "text": "Donkey started running with them.",
+     "heard": "Donkey started running with them.",
+     "reasons": [
+      "drift_pace:0.72"
+     ]
+    },
+    {
+     "request": "07bd9bdc89565bde",
+     "seg": "13/14",
+     "text": "Cow was worried and started to run as well.",
+     "heard": "Cow was worried and started to run as well.",
+     "reasons": [
+      "drift_pace:0.66"
+     ]
+    },
+    {
+     "request": "0c3dc7ebaebe8751",
+     "seg": "1/14",
+     "text": "On Sunday, Manu’s parents got him a red raincoat.",
+     "heard": "On Sunday, Manu's parents got him a red raincoat.",
+     "reasons": [
+      "drift_pace:1.45"
+     ]
+    },
+    {
+     "request": "0c3dc7ebaebe8751",
+     "seg": "2/14",
+     "text": "“Ma, may I wear it now?”",
+     "heard": "\"Ma, may I wear it now?\"",
+     "reasons": [
+      "drift_pitch:3.9st"
+     ]
+    },
+    {
+     "request": "0c3dc7ebaebe8751",
+     "seg": "3/14",
+     "text": "asked Manu.",
+     "heard": "asked Manu.",
+     "reasons": [
+      "drift_pitch:-4.2st"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "split_shift",
+   "label": "자르기 밀림 — 조각 경계가 한두 문장 밀려 남의 문장을 받아 적음",
+   "count": 82,
+   "why": "요청 문장 수 13~14 에 몰림(아래 by_sentence_count). 대사 조각(「asked Frog.」「said the Snake.」「the cicada says」「No, Ant. / You are not big,」 said Squirrel.)·낱말 나열(one avocado two avocados)은 TTS 가 문장 사이를 쉬지 않고 이어 읽거나 문장 안에서 쉬어 무음 수가 맞아도(exact) 경계가 어긋난다.",
+   "fixed_by": "무료 등록 불가(새 경계 조각의 받아 적기가 없다 — 받아 적기 호출은 유료). 다음 묶음 문장 수 줄이기로 대응(권고 참조).",
+   "examples": [
+    {
+     "request": "36c581257f3e1f7d",
+     "seg": "1/14",
+     "text": "Knock!",
+     "heard": "Knock. Who is there?",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "36c581257f3e1f7d",
+     "seg": "2/14",
+     "text": "\"Who is there?\"",
+     "heard": "I ask, sleepily. \"It is me,\"",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "36c581257f3e1f7d",
+     "seg": "3/14",
+     "text": "I ask sleepily.",
+     "heard": "a shrill voice says. \"Who is me?\"",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "36c581257f3e1f7d",
+     "seg": "4/14",
+     "text": "\"It is me,\" a shrill voice says.",
+     "heard": "I ask.",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:0.16s/word"
+     ]
+    },
+    {
+     "request": "36c581257f3e1f7d",
+     "seg": "5/14",
+     "text": "\"Who is 'me'?\"",
+     "heard": "\"I told you, it is O-N-L-Y M-E,\"",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "36c581257f3e1f7d",
+     "seg": "6/14",
+     "text": "I ask.",
+     "heard": "the same voice says. \"I don't know",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pace",
+   "label": "속도·길이 절대 검사(낱말당 0.25~0.9초 · 한 낱말 2.5초 · 0.25초 미만)",
+   "count": 18,
+   "why": "「one pineapple two pineapples」처럼 긴 낱말·쉼표 나열은 낱말당 0.9초를 넘는다. 일부(Turtle Dove cannot crawl 0.03s · We need trees… 1.27s)는 경계 문제. 절대 문턱은 J3 금지로 건드리지 않음.",
+   "fixed_by": "없음(J3)",
+   "examples": [
+    {
+     "request": "2e4fe0933f4924de",
+     "seg": "1/7",
+     "text": "Look, fire!",
+     "heard": "Look, fire!",
+     "reasons": [
+      "pace:1.03s/word"
+     ]
+    },
+    {
+     "request": "390d8a7a0c9b5818",
+     "seg": "3/5",
+     "text": "Get started coding: www.",
+     "heard": "Get started coding. www.",
+     "reasons": [
+      "pace:1.11s/word"
+     ]
+    },
+    {
+     "request": "66ad83d83fdbb760",
+     "seg": "6/8",
+     "text": "But Turtle Dove cannot crawl.",
+     "heard": "but turtle dove cannot crawl.",
+     "reasons": [
+      "too_short",
+      "pace:0.03s/word",
+      "too_quiet"
+     ]
+    },
+    {
+     "request": "66ad83d83fdbb760",
+     "seg": "7/8",
+     "text": "Turtle Dove can sit on a tree branch.",
+     "heard": "Turtle dove can sit on a tree branch,",
+     "reasons": [
+      "pace:1.08s/word"
+     ]
+    },
+    {
+     "request": "7a11a1daab8cf5e0",
+     "seg": "14/14",
+     "text": "We need trees to keep our planet healthy.",
+     "heard": "We need trees to keep our planet healthy.",
+     "reasons": [
+      "pace:1.27s/word"
+     ]
+    },
+    {
+     "request": "85f98d5d886c0e59",
+     "seg": "1/14",
+     "text": "one apple two apples",
+     "heard": "One apple, two apples.",
+     "reasons": [
+      "pace:0.96s/word"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transcript_word",
+   "label": "받아 적기 불일치(밀림 아님) — 낱말 유형별",
+   "count": 20,
+   "sub": {
+    "proper_noun": 13,
+    "other_word": 1,
+    "sound_word": 4,
+    "extra_words": 1,
+    "dropped_words": 1
+   },
+   "why": "이름: Selemeng(이 요청에선 늘 문장 첫머리라 이름 말뭉치에 안 듦)↔Selaming/Celeming, Lirafi↔Lirophy(ph). 소리 낱말: Doodom/Haha/Guddu/POO!!! 받아 적기 철자. 그 밖: 낭독이 문장 일부를 빼거나(in and out 반복) 앞 조각 끝 낱말이 붙음.",
+   "fixed_by": "N3b: 이름 말뭉치를 같은 책 대본 전체로(run.mjs bookCorpus) · 뼈대에 ph→f, e·i·y 앞 c→s",
+   "examples": [
+    {
+     "request": "0f53f3e2278de952",
+     "seg": "1/14",
+     "text": "Selemeng loves cats.",
+     "heard": "Selaming loves cats.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "0f53f3e2278de952",
+     "seg": "3/14",
+     "text": "Selemeng has one black cat.",
+     "heard": "Selaming has one black cat.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "0f53f3e2278de952",
+     "seg": "5/14",
+     "text": "Selemeng has one fat cat.",
+     "heard": "Selaming has one fat cat.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "0f53f3e2278de952",
+     "seg": "9/14",
+     "text": "Selemeng climbs the tree.",
+     "heard": "Selaming climbs the tree.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "0f53f3e2278de952",
+     "seg": "11/14",
+     "text": "Selemeng's mother has to help them get down.",
+     "heard": "Celeming's mother has to help them get down.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "0f53f3e2278de952",
+     "seg": "12/14",
+     "text": "Selemeng has two lazy cats.",
+     "heard": "Celeming has two lazy cats.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "0f53f3e2278de952",
+     "seg": "14/14",
+     "text": "Selemeng has three busy cats.",
+     "heard": "Celeming has three busy cats.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "7f4dd9c59e28e584",
+     "seg": "2/2",
+     "text": "Where is Lirafi now?",
+     "heard": "Where is Giraffy now?",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "916c2da1ec4d00e2",
+     "seg": "10/14",
+     "text": "I breathe in and out, in and out.",
+     "heard": "I breathe in and out.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "a3e4d14a76754b2c",
+     "seg": "2/14",
+     "text": "Doodom, doodoom, dooo dooom.",
+     "heard": "Du-dum, du-dum, du-dum.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "a3e4d14a76754b2c",
+     "seg": "8/14",
+     "text": "Haha, haha, haaah, haaa!",
+     "heard": "Ha ha ha! Ha ha ha! Ha ha!",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "a3e4d14a76754b2c",
+     "seg": "14/14",
+     "text": "Guddu, guddu, guddu.",
+     "heard": "Goo-doo, goo-doo, goo-doo.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "label": "기타",
+   "count": 0
+  }
+ ],
+ "by_sentence_count": {
+  "13-14": {
+   "requests": 20,
+   "segments": 280,
+   "passed_recorded": 106,
+   "passed_after_fix": 155,
+   "exact": 13,
+   "aligned": 7,
+   "gaps_ne_n_minus_1": 7,
+   "split_shift": 74,
+   "shifted_requests": 9,
+   "fragment_segments": 49,
+   "pass_rate_recorded": 0.379,
+   "pass_rate_after_fix": 0.554,
+   "shift_per_segment": 0.264
+  },
+  "6-9": {
+   "requests": 12,
+   "segments": 94,
+   "passed_recorded": 59,
+   "passed_after_fix": 78,
+   "exact": 11,
+   "aligned": 1,
+   "gaps_ne_n_minus_1": 1,
+   "split_shift": 7,
+   "shifted_requests": 1,
+   "fragment_segments": 7,
+   "pass_rate_recorded": 0.628,
+   "pass_rate_after_fix": 0.83,
+   "shift_per_segment": 0.074
+  },
+  "10-12": {
+   "requests": 3,
+   "segments": 32,
+   "passed_recorded": 22,
+   "passed_after_fix": 26,
+   "exact": 3,
+   "aligned": 0,
+   "gaps_ne_n_minus_1": 0,
+   "split_shift": 0,
+   "shifted_requests": 0,
+   "fragment_segments": 4,
+   "pass_rate_recorded": 0.688,
+   "pass_rate_after_fix": 0.813,
+   "shift_per_segment": 0
+  },
+  "1-5": {
+   "requests": 9,
+   "segments": 27,
+   "passed_recorded": 16,
+   "passed_after_fix": 19,
+   "exact": 8,
+   "aligned": 1,
+   "gaps_ne_n_minus_1": 1,
+   "split_shift": 1,
+   "shifted_requests": 1,
+   "fragment_segments": 4,
+   "pass_rate_recorded": 0.593,
+   "pass_rate_after_fix": 0.704,
+   "shift_per_segment": 0.037
+  }
+ },
+ "by_split_how": {
+  "exact": {
+   "requests": 35,
+   "segments": 325,
+   "split_shift": 26
+  },
+  "aligned": {
+   "requests": 9,
+   "segments": 108,
+   "split_shift": 56
+  }
+ },
+ "dialogue_fragments": {
+  "requests_with_fragment": 16,
+  "segments": 170,
+  "split_shift": 79,
+  "requests_without_fragment": 28,
+  "segments_without": 263,
+  "split_shift_without": 3,
+  "note": "대사 조각 = 소문자·said/asked 로 시작하거나 닫는 따옴표로 시작하거나 끝 문장부호가 없는 문장."
+ },
+ "fix": {
+  "commit": "(이 파일과 같은 커밋) scripts/kids/voice/queue/verify.mjs · run.mjs · gemini-tts.mjs · __tests__/judge-norm.test.mjs",
+  "changes": [
+   "J2 흔들림 두 잣대 합의(빠르기: 낱말당 + 글 길이 무게당 / 높이: 중앙값 + 아래 4분위) — 문턱 drift_db 3 · drift_semitones 3 · drift_pace_ratio 1.35 그대로",
+   "N3b 이름 말뭉치 = 같은 책 대본(bookCorpus) · 자음 뼈대 ph→f, e·i·y 앞 c→s"
+  ],
+  "tests": "node --test scripts/kids/voice/queue/__tests__/*.test.mjs scripts/kids/voice/__tests__/*.test.mjs — 103/103 통과(새 5 포함)",
+  "not_done": [
+   "절대 속도 문턱(J3)",
+   "받아 적기 뒤 밀림 감지·원본 다시 자르기(새 조각 받아 적기가 필요해 이번 무료 범위 밖)"
+  ]
+ },
+ "rejudge": {
+  "by_cause": {
+   "drift": {
+    "failed": 110,
+    "registered": 64,
+    "still_fail": 43,
+    "not_reproduced": 3
+   },
+   "transcript_word": {
+    "failed": 20,
+    "registered": 11,
+    "still_fail": 9,
+    "not_reproduced": 0
+   },
+   "pace": {
+    "failed": 18,
+    "registered": 0,
+    "still_fail": 15,
+    "not_reproduced": 3
+   },
+   "split_shift": {
+    "failed": 82,
+    "registered": 0,
+    "still_fail": 74,
+    "not_reproduced": 8
+   }
+  },
+  "stats": {
+   "items": 44,
+   "failed": 216,
+   "split_changed": 1,
+   "new_pass": 75,
+   "new_fail_of_passed": 1,
+   "tail_noise": 0,
+   "already_in_ledger": 0,
+   "register": 75,
+   "still_fail": 141
+  },
+  "registered": 75,
+  "tail_noise_excluded": 0,
+  "backup": ".local/judge-fix-20261220/{queue,ledger}.json (sha256 queue e3d2de81… · ledger b566a092…)",
+  "fix_segments_trimmed": 75,
+  "fix_items_removed_empty": [
+   "6bdd83d824a7c91b",
+   "abda189713461fb1",
+   "e9a053a5b87a0322",
+   "ef0322b4792d7928",
+   "c14ea9570daf2186"
+  ],
+  "pages_rewritten": 142,
+  "new_fail_of_passed": [
+   {
+    "request": "66ad83d83fdbb760",
+    "n": 8,
+    "id": "narr/21b7d884-6bfd-4883-8f80-151d4798bdb3/p08s1-clear",
+    "now": [
+     "pace:1.12s/word"
+    ]
+   }
+  ]
+ },
+ "fix_queue_after": {
+  "this_run": {
+   "items": 34,
+   "segments": 155,
+   "before": {
+    "items": 39,
+    "segments": 230
+   }
+  },
+  "all_fix_lane": {
+   "items": 99,
+   "segments": 785
+  }
+ },
+ "recommendation_next_batch": [
+  "문장 수만 더 줄이는 것은 효과가 작다: 대사 조각·낱말 나열이 없는 13~14문장 요청 11개(154조각)는 밀림 2 · 기록 통과 84(55%) — 밀림 82 중 79 가 대사 조각/나열이 든 16요청(170조각)에서 났다(없는 28요청 263조각은 3).",
+  "권고 1: 대사 조각/나열 문장이 든 요청만 5문장 이하로(1~5문장 요청 밀림 1/27). 이번 고침 대기 34요청 중 15요청(114조각)이 해당 — 5문장으로 나누면 30요청(고침 몫 하루 20 초과 → 이틀). 나머지는 14 유지.",
+  "권고 2(설계 결정 필요): 따옴표 대사와 붙은 꼬리(「asked Frog.」「said the Snake.」「the cicada says」)를 한 조각으로 묶는 문장 나눔 — TTS 가 그 사이를 쉬지 않아 무음 자르기로는 경계를 못 찾는다. 문장 id·쪽 시각 계약이 바뀌므로 승인 뒤.",
+  "권고 3: 남은 흔들림 실패 43 은 두 잣대가 함께 넘은 것 — 문턱은 그대로 두고 다음 고침 요청으로 다시 만든다(귀 확인 없이 더 풀지 않는다).",
+  "정상 판정으로 고친 J2·N3b 는 다음 묶음부터 run.mjs 가 그대로 쓴다(이번 실측 기준 흔들림 실패 110 → 46 · 이름 불일치 13 → 2 추정)."
+ ],
+ "rows": [
+  {
+   "request": "07bd9bdc89565bde",
+   "n": 8,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Horse started to run with the others.",
+   "heard": "Horse started to run with the others.",
+   "reasons": [
+    "drift_pace:0.65"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "07bd9bdc89565bde",
+   "n": 11,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Donkey started running with them.",
+   "heard": "Donkey started running with them.",
+   "reasons": [
+    "drift_pace:0.72"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:0.72"
+  },
+  {
+   "request": "07bd9bdc89565bde",
+   "n": 13,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Cow was worried and started to run as well.",
+   "heard": "Cow was worried and started to run as well.",
+   "reasons": [
+    "drift_pace:0.66"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0c3dc7ebaebe8751",
+   "n": 1,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "On Sunday, Manu’s parents got him a red raincoat.",
+   "heard": "On Sunday, Manu's parents got him a red raincoat.",
+   "reasons": [
+    "drift_pace:1.45"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0c3dc7ebaebe8751",
+   "n": 2,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "“Ma, may I wear it now?”",
+   "heard": "\"Ma, may I wear it now?\"",
+   "reasons": [
+    "drift_pitch:3.9st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:3.9st"
+  },
+  {
+   "request": "0c3dc7ebaebe8751",
+   "n": 3,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "asked Manu.",
+   "heard": "asked Manu.",
+   "reasons": [
+    "drift_pitch:-4.2st"
+   ],
+   "fragment": true,
+   "rejudge": "drift_pitch:-4.2st"
+  },
+  {
+   "request": "0c3dc7ebaebe8751",
+   "n": 6,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "“WILL it rain today, Mummy?”",
+   "heard": "\"Will it rain today, Mummy?\"",
+   "reasons": [
+    "drift_pitch:3.3st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:3.1st"
+  },
+  {
+   "request": "0c3dc7ebaebe8751",
+   "n": 8,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "If you wear your raincoat, you will look quite funny!”",
+   "heard": "If you wear your raincoat, you will look quite funny,\"",
+   "reasons": [
+    "drift_pitch:3.7st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:3.7st"
+  },
+  {
+   "request": "0c3dc7ebaebe8751",
+   "n": 9,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "loudness+pitch",
+   "text": "said Ma.",
+   "heard": "said Ma.",
+   "reasons": [
+    "drift_loudness:-5.2dB",
+    "drift_pitch:-6.2st"
+   ],
+   "fragment": true,
+   "rejudge": "drift_loudness:-5.2dB,drift_pitch:-6.2st"
+  },
+  {
+   "request": "0c3dc7ebaebe8751",
+   "n": 11,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "“Ma, WHEN will my wish come true?”",
+   "heard": "Ma, when will my wish come true?",
+   "reasons": [
+    "drift_pitch:4.5st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:4.5st"
+  },
+  {
+   "request": "0c3dc7ebaebe8751",
+   "n": 12,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "“Not today, my dear, there is just one white cloud in the sky!”",
+   "heard": "Not today, my dear. There is just one white cloud in the sky.",
+   "reasons": [
+    "drift_pace:0.72"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:0.72"
+  },
+  {
+   "request": "0c3dc7ebaebe8751",
+   "n": 13,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Wednesday was hot.",
+   "heard": "Wednesday was hot.",
+   "reasons": [
+    "drift_pitch:-3.1st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0cc3a59922ed2b33",
+   "n": 1,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Water is life.",
+   "heard": "Water is life.",
+   "reasons": [
+    "drift_pitch:4.2st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0f53f3e2278de952",
+   "n": 1,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Selemeng loves cats.",
+   "heard": "Selaming loves cats.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "selemeng"
+   ],
+   "add": [
+    "selaming"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:2.09"
+  },
+  {
+   "request": "0f53f3e2278de952",
+   "n": 3,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Selemeng has one black cat.",
+   "heard": "Selaming has one black cat.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "selemeng"
+   ],
+   "add": [
+    "selaming"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0f53f3e2278de952",
+   "n": 5,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Selemeng has one fat cat.",
+   "heard": "Selaming has one fat cat.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "selemeng"
+   ],
+   "add": [
+    "selaming"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0f53f3e2278de952",
+   "n": 6,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "This cat eats everything.",
+   "heard": "This cat eats everything.",
+   "reasons": [
+    "drift_pace:1.54"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0f53f3e2278de952",
+   "n": 9,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Selemeng climbs the tree.",
+   "heard": "Selaming climbs the tree.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "selemeng"
+   ],
+   "add": [
+    "selaming"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0f53f3e2278de952",
+   "n": 11,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Selemeng's mother has to help them get down.",
+   "heard": "Celeming's mother has to help them get down.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "selemeng"
+   ],
+   "add": [
+    "celeming"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0f53f3e2278de952",
+   "n": 12,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Selemeng has two lazy cats.",
+   "heard": "Celeming has two lazy cats.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "selemeng"
+   ],
+   "add": [
+    "celeming"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "0f53f3e2278de952",
+   "n": 14,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Selemeng has three busy cats.",
+   "heard": "Celeming has three busy cats.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "selemeng"
+   ],
+   "add": [
+    "celeming"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "1d3ce587699195e1",
+   "n": 10,
+   "N": 10,
+   "split": "exact",
+   "gaps": 9,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "My aunt sells 10 fish.",
+   "heard": "My aunt sells 10 fish.",
+   "reasons": [
+    "drift_pitch:3.4st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:3.4st"
+  },
+  {
+   "request": "2e4fe0933f4924de",
+   "n": 1,
+   "N": 7,
+   "split": "exact",
+   "gaps": 6,
+   "cat": "pace",
+   "sub": null,
+   "text": "Look, fire!",
+   "heard": "Look, fire!",
+   "reasons": [
+    "pace:1.03s/word"
+   ],
+   "fragment": false,
+   "rejudge": "pace:1.03s/word"
+  },
+  {
+   "request": "2e4fe0933f4924de",
+   "n": 3,
+   "N": 7,
+   "split": "exact",
+   "gaps": 6,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Fire cooks.",
+   "heard": "Fire cooks.",
+   "reasons": [
+    "drift_pitch:3.3st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "2e4fe0933f4924de",
+   "n": 7,
+   "N": 7,
+   "split": "exact",
+   "gaps": 6,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "And it is powerful.",
+   "heard": "and it is powerful.",
+   "reasons": [
+    "drift_pace:0.74"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 1,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Knock!",
+   "heard": "Knock. Who is there?",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 2,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Who is there?\"",
+   "heard": "I ask, sleepily. \"It is me,\"",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 3,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "I ask sleepily.",
+   "heard": "a shrill voice says. \"Who is me?\"",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 4,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"It is me,\" a shrill voice says.",
+   "heard": "I ask.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.16s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:0.16s/word"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 5,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Who is 'me'?\"",
+   "heard": "\"I told you, it is O-N-L-Y M-E,\"",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 6,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "I ask.",
+   "heard": "the same voice says. \"I don't know",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 7,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"I told you, it is o-n-l-y m-e,\" the same voice says.",
+   "heard": "anyone called O-N-L-Y M-E,\"",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 8,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"I don't know anyone called, 'o-n-l-y m-e',\" I reply.",
+   "heard": "I reply.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.15s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:0.15s/word"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 9,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "I check that my mosquito net is tucked in around my bed.",
+   "heard": "I check that my mosquito net is",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 10,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Well, my name is Amos.\"",
+   "heard": "tucked in around my bed.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 11,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "The voice sounds more shrill than before.",
+   "heard": "Well, my name is Amos.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 12,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "It is very close to my ear.",
+   "heard": "The voice sounds more shrill than before.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 13,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Amos who?\"",
+   "heard": "It is very close to my ear.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.04s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.03s/word"
+  },
+  {
+   "request": "36c581257f3e1f7d",
+   "n": 14,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 16,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "I ask as I look under the net.",
+   "heard": "Amos who? I ask, as I look under the net,",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "390d8a7a0c9b5818",
+   "n": 1,
+   "N": 5,
+   "split": "exact",
+   "gaps": 4,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "All you need to start coding is a computer and your curiosity!",
+   "heard": "All you need to start coding is a computer and your curiosity.",
+   "reasons": [
+    "drift_pace:0.61"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "390d8a7a0c9b5818",
+   "n": 2,
+   "N": 5,
+   "split": "exact",
+   "gaps": 4,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "What will you code?",
+   "heard": "What will you code?",
+   "reasons": [
+    "drift_pace:0.61"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "390d8a7a0c9b5818",
+   "n": 3,
+   "N": 5,
+   "split": "exact",
+   "gaps": 4,
+   "cat": "pace",
+   "sub": null,
+   "text": "Get started coding: www.",
+   "heard": "Get started coding. www.",
+   "reasons": [
+    "pace:1.11s/word"
+   ],
+   "fragment": false,
+   "rejudge": "pace:1.11s/word"
+  },
+  {
+   "request": "390d8a7a0c9b5818",
+   "n": 4,
+   "N": 5,
+   "split": "exact",
+   "gaps": 4,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "hourofcode.",
+   "heard": "hourofcode",
+   "reasons": [
+    "drift_pace:3.05"
+   ],
+   "fragment": true,
+   "rejudge": "registered"
+  },
+  {
+   "request": "390d8a7a0c9b5818",
+   "n": 5,
+   "N": 5,
+   "split": "exact",
+   "gaps": 4,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "com",
+   "heard": ".com",
+   "reasons": [
+    "drift_pace:1.63"
+   ],
+   "fragment": true,
+   "rejudge": "drift_pace:1.63"
+  },
+  {
+   "request": "45d2328658f98cc2",
+   "n": 5,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "“It is not hard at all,” the bee says.",
+   "heard": "It is not hard at all, the bee says.",
+   "reasons": [
+    "drift_pitch:-3.5st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "45d2328658f98cc2",
+   "n": 8,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pace+pitch",
+   "text": "“Hooray!",
+   "heard": "Hooray!",
+   "reasons": [
+    "drift_pitch:4.7st",
+    "drift_pace:1.82"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "58efa98164ab74a3",
+   "n": 3,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Let us not be careless.",
+   "heard": "Let us not be careless.",
+   "reasons": [
+    "drift_pitch:3.2st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:3.2st"
+  },
+  {
+   "request": "58efa98164ab74a3",
+   "n": 5,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "A very dangerous one is COVID-19.",
+   "heard": "A very dangerous one is COVID-19.",
+   "reasons": [
+    "drift_pace:1.48"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "58efa98164ab74a3",
+   "n": 8,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "We should not put the serving spoon in our mouth.",
+   "heard": "We should not put the serving spoon in our mouth.",
+   "reasons": [
+    "drift_pace:0.72"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:0.72"
+  },
+  {
+   "request": "58efa98164ab74a3",
+   "n": 10,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Come on!",
+   "heard": "Come on.",
+   "reasons": [
+    "drift_pitch:11.6st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:11.6st"
+  },
+  {
+   "request": "58efa98164ab74a3",
+   "n": 13,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Rinse thoroughly.",
+   "heard": "Rinse thoroughly.",
+   "reasons": [
+    "drift_pace:1.68"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "66ad83d83fdbb760",
+   "n": 5,
+   "N": 8,
+   "split": "aligned",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Turtle Dove can walk.",
+   "heard": "Turtle dove can walk,",
+   "reasons": [
+    "drift_pitch:4.6st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "66ad83d83fdbb760",
+   "n": 6,
+   "N": 8,
+   "split": "aligned",
+   "gaps": 8,
+   "cat": "pace",
+   "sub": null,
+   "text": "But Turtle Dove cannot crawl.",
+   "heard": "but turtle dove cannot crawl.",
+   "reasons": [
+    "too_short",
+    "pace:0.03s/word",
+    "too_quiet"
+   ],
+   "fragment": false,
+   "rejudge": "too_short,pace:0.02s/word,too_quiet"
+  },
+  {
+   "request": "66ad83d83fdbb760",
+   "n": 7,
+   "N": 8,
+   "split": "aligned",
+   "gaps": 8,
+   "cat": "pace",
+   "sub": null,
+   "text": "Turtle Dove can sit on a tree branch.",
+   "heard": "Turtle dove can sit on a tree branch,",
+   "reasons": [
+    "pace:1.08s/word"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:0.56"
+  },
+  {
+   "request": "66e9a7d1b2fa830a",
+   "n": 6,
+   "N": 7,
+   "split": "exact",
+   "gaps": 6,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "There are five gates of consciousness: eyes, ears, nose, tongue and fingers.",
+   "heard": "There are five gates of consciousness: eyes, ears, nose, tongue, and fingers.",
+   "reasons": [
+    "drift_pace:1.77"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "6f28325836a98256",
+   "n": 1,
+   "N": 2,
+   "split": "exact",
+   "gaps": 1,
+   "cat": "drift",
+   "sub": "pace+pitch",
+   "text": "Why is salt white?",
+   "heard": "Why is salt white?",
+   "reasons": [
+    "drift_pitch:-5.1st",
+    "drift_pace:1.79"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:-5.1st,drift_pace:1.79"
+  },
+  {
+   "request": "6f28325836a98256",
+   "n": 2,
+   "N": 2,
+   "split": "exact",
+   "gaps": 1,
+   "cat": "drift",
+   "sub": "pace+pitch",
+   "text": "I don't know!",
+   "heard": "I don't know.",
+   "reasons": [
+    "drift_pitch:5.1st",
+    "drift_pace:0.56"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:5.1st,drift_pace:0.56"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 3,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "trunk roots bark branch twigs leaves fruit",
+   "heard": "trunk roots bark",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 4,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "We need trees.",
+   "heard": "branch twigs",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 5,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "We use the trunk of a tree.",
+   "heard": "leaves fruit",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 6,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "We use the leaves of a tree.",
+   "heard": "We need trees.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.24s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.24s/word"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 7,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "We use the bark from a tree.",
+   "heard": "We use the trunk of a tree.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 8,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "We eat the fruit from a tree.",
+   "heard": "We use the leaves of a tree.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 9,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Trees give us homes.",
+   "heard": "We use the bark from a tree.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 10,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Trees give us food.",
+   "heard": "We eat the fruit from a tree.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 11,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "We make medicine from trees.",
+   "heard": "Trees give us homes. Trees give us food.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 12,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "We make paper from trees.",
+   "heard": "We make medicine from trees. We make paper from trees.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "7a11a1daab8cf5e0",
+   "n": 14,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 18,
+   "cat": "pace",
+   "sub": null,
+   "text": "We need trees to keep our planet healthy.",
+   "heard": "We need trees to keep our planet healthy.",
+   "reasons": [
+    "pace:1.27s/word"
+   ],
+   "fragment": false,
+   "rejudge": "pace:1.27s/word"
+  },
+  {
+   "request": "7f4dd9c59e28e584",
+   "n": 2,
+   "N": 2,
+   "split": "exact",
+   "gaps": 1,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Where is Lirafi now?",
+   "heard": "Where is Giraffy now?",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "lirafi"
+   ],
+   "add": [
+    "giraffy"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "808ed2018883e936",
+   "n": 1,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Duck can swim, but it cannot jump.",
+   "heard": "Duck can swim, but it cannot jump.",
+   "reasons": [
+    "drift_pitch:3.3st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "808ed2018883e936",
+   "n": 3,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Butterfly can fly, but it cannot run.",
+   "heard": "Butterfly can fly, but it cannot run.",
+   "reasons": [
+    "drift_pitch:3.5st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "808ed2018883e936",
+   "n": 8,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Between them all, these animals can swim, jump, fly, run, slither, walk, and crawl.",
+   "heard": "Between them all, these animals can swim, jump, fly, run, slither, walk, and crawl.",
+   "reasons": [
+    "drift_pitch:3.5st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "836b66d21ab036ba",
+   "n": 2,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Hello Rain, pouring down.",
+   "heard": "Hello, rain, pouring down,",
+   "reasons": [
+    "drift_pace:1.48"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "836b66d21ab036ba",
+   "n": 5,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Your bright flashing light gives us a fright.",
+   "heard": "your bright, flashing light gives us a fright.",
+   "reasons": [
+    "drift_pitch:3.2st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "836b66d21ab036ba",
+   "n": 9,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "You make the ground soft and wet.",
+   "heard": "you make the ground soft and wet.",
+   "reasons": [
+    "drift_pitch:3.2st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "836b66d21ab036ba",
+   "n": 11,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "You give us shade and fruit to eat.",
+   "heard": "You give us shade and fruit to eat.",
+   "reasons": [
+    "drift_pace:0.70"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 1,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "pace",
+   "sub": null,
+   "text": "one apple two apples",
+   "heard": "One apple, two apples.",
+   "reasons": [
+    "pace:0.96s/word"
+   ],
+   "fragment": true,
+   "rejudge": "pace:0.96s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 3,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "pace",
+   "sub": null,
+   "text": "one pineapple two pineapples",
+   "heard": "One pineapple, two pineapples.",
+   "reasons": [
+    "pace:1.28s/word"
+   ],
+   "fragment": true,
+   "rejudge": "pace:1.01s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 4,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "pace",
+   "sub": null,
+   "text": "one watermelon two watermelons",
+   "heard": "One watermelon, two watermelons.",
+   "reasons": [
+    "pace:1.13s/word"
+   ],
+   "fragment": true,
+   "rejudge": "pace:1.00s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 5,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "pace",
+   "sub": null,
+   "text": "one papaya two papayas",
+   "heard": "One papaya, two papayas.",
+   "reasons": [
+    "pace:1.06s/word"
+   ],
+   "fragment": true,
+   "rejudge": "pace:1.06s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 6,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "pace",
+   "sub": null,
+   "text": "one mango two mangoes",
+   "heard": "One mango, two mangoes.",
+   "reasons": [
+    "pace:1.40s/word"
+   ],
+   "fragment": true,
+   "rejudge": "pace:1.40s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 7,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "one avocado two avocados",
+   "heard": "One avocado.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.42s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.18s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 8,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "one orange two oranges",
+   "heard": "Two avocados.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 9,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "one guava two guavas",
+   "heard": "One orange, two oranges.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 10,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "one granadilla two granadillas",
+   "heard": "",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.19s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.18s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 11,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "one lemon two lemons",
+   "heard": "One guava, two guavas.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.20s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.20s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 12,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "one strawberry two strawberries",
+   "heard": "One granadilla, two granadillas.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.47s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.47s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 13,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "one tangerine two tangerines",
+   "heard": "One lemon, two lemons.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.15s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.14s/word"
+  },
+  {
+   "request": "85f98d5d886c0e59",
+   "n": 14,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 23,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "one cherry two cherries three cherries",
+   "heard": "One strawberry, two strawberries, one tangerine, two tangerines, one cherry, two cherries, three cherries.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:3.18s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:3.09s/word"
+  },
+  {
+   "request": "8837b449a9f84c86",
+   "n": 2,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "I have many friends.",
+   "heard": "I have many friends.",
+   "reasons": [
+    "drift_pace:1.39"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:1.39"
+  },
+  {
+   "request": "8837b449a9f84c86",
+   "n": 3,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Come out with me to say hello!",
+   "heard": "Come out with me to say hello.",
+   "reasons": [
+    "drift_pace:0.59"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "8837b449a9f84c86",
+   "n": 7,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "You give us all a place to play.",
+   "heard": "You give us all a place to play.",
+   "reasons": [
+    "drift_pace:0.67"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "8837b449a9f84c86",
+   "n": 11,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "You make the night not so dark.",
+   "heard": "You make the night not so dark.",
+   "reasons": [
+    "drift_pace:0.74"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "8c30443535424ee1",
+   "n": 1,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Why is the sky blue?",
+   "heard": "Why is the sky blue?",
+   "reasons": [
+    "drift_pitch:3.9st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "8c30443535424ee1",
+   "n": 3,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "pace",
+   "sub": null,
+   "text": "Is it?",
+   "heard": "Is it?",
+   "reasons": [
+    "pace:0.25s/word"
+   ],
+   "fragment": false,
+   "rejudge": "pace:0.24s/word"
+  },
+  {
+   "request": "8c30443535424ee1",
+   "n": 6,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace+pitch",
+   "text": "Are they?",
+   "heard": "Are they?",
+   "reasons": [
+    "drift_pitch:5.4st",
+    "drift_pace:0.57"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:5.4st"
+  },
+  {
+   "request": "8c30443535424ee1",
+   "n": 8,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Ripe bananas are yellow.",
+   "heard": "Ripe bananas are yellow.",
+   "reasons": [
+    "drift_pitch:-3.3st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "8c30443535424ee1",
+   "n": 11,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "loudness",
+   "text": "Not all umbrellas are black.",
+   "heard": "Not all umbrellas are black.",
+   "reasons": [
+    "drift_loudness:3.8dB"
+   ],
+   "fragment": false,
+   "rejudge": "drift_loudness:3.8dB"
+  },
+  {
+   "request": "8c30443535424ee1",
+   "n": 13,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace+pitch",
+   "text": "There is iron in the blood.",
+   "heard": "There is iron in the blood.",
+   "reasons": [
+    "drift_pitch:-3.5st",
+    "drift_pace:0.61"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "8c30443535424ee1",
+   "n": 14,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "That makes it red.",
+   "heard": "That makes it red.",
+   "reasons": [
+    "drift_pace:0.72"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "916c2da1ec4d00e2",
+   "n": 2,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "It is a holiday!",
+   "heard": "It is a holiday.",
+   "reasons": [
+    "drift_pitch:5.3st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:5.4st"
+  },
+  {
+   "request": "916c2da1ec4d00e2",
+   "n": 4,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "There is no electricity anyway.",
+   "heard": "There is no electricity anyway.",
+   "reasons": [
+    "drift_pitch:4.5st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:4.7st"
+  },
+  {
+   "request": "916c2da1ec4d00e2",
+   "n": 5,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "What am I going to do?",
+   "heard": "What am I going to do?",
+   "reasons": [
+    "drift_pace:0.69"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "916c2da1ec4d00e2",
+   "n": 9,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "loudness",
+   "text": "Yes, now I can hear my breath.",
+   "heard": "Yes, now I can hear my breath.",
+   "reasons": [
+    "drift_loudness:-4.0dB"
+   ],
+   "fragment": false,
+   "rejudge": "drift_loudness:-4.0dB"
+  },
+  {
+   "request": "916c2da1ec4d00e2",
+   "n": 10,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "transcript_word",
+   "sub": "other_word",
+   "text": "I breathe in and out, in and out.",
+   "heard": "I breathe in and out.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [],
+   "add": [],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "916c2da1ec4d00e2",
+   "n": 11,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "And I can make my breath noisier.",
+   "heard": "In and out.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "916c2da1ec4d00e2",
+   "n": 12,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Sssssssssssss!",
+   "heard": "And I can make my breath noisier.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "916c2da1ec4d00e2",
+   "n": 13,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "And softer.",
+   "heard": "Sss and softer.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "916c2da1ec4d00e2",
+   "n": 14,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "loudness+pace",
+   "text": "Mmmmmmm.",
+   "heard": "Mmm.",
+   "reasons": [
+    "drift_loudness:-7.8dB",
+    "drift_pace:3.19"
+   ],
+   "fragment": false,
+   "rejudge": "drift_loudness:-7.9dB,drift_pace:3.15"
+  },
+  {
+   "request": "a179999b234c7f96",
+   "n": 1,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Coding Is Everywhere Author: Maggie Johnson Illustrator: Ma'ayan Rosenzweig",
+   "heard": "Coding is Everywhere. Author, Maggie Johnson.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "a179999b234c7f96",
+   "n": 2,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Everyone is talking about coding!",
+   "heard": "Illustrator, Maya Rosensweig.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "a179999b234c7f96",
+   "n": 3,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "So, what is it?",
+   "heard": "Everyone is talking about coding, so what is it?",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.07s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:1.07s/word"
+  },
+  {
+   "request": "a179999b234c7f96",
+   "n": 5,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "but you don't have to be a superhero or a secret agent to use it.",
+   "heard": "but you don't have to be a superhero or a secret agent to use it.",
+   "reasons": [
+    "drift_pace:0.72"
+   ],
+   "fragment": true,
+   "rejudge": "registered"
+  },
+  {
+   "request": "a179999b234c7f96",
+   "n": 7,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "loudness",
+   "text": "Everyone can code!",
+   "heard": "Everyone can code.",
+   "reasons": [
+    "drift_loudness:3.3dB"
+   ],
+   "fragment": false,
+   "rejudge": "drift_loudness:3.4dB"
+  },
+  {
+   "request": "a179999b234c7f96",
+   "n": 11,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "It helps design buildings, bridges, and amusement park rides.",
+   "heard": "It helps design buildings, bridges, and amusement park rides.",
+   "reasons": [
+    "drift_pace:1.39"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "a179999b234c7f96",
+   "n": 12,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Coding is even used to make flying robots, self-driving cars, and machines that help doctors save lives!",
+   "heard": "Coding is even used to make flying robots, self-driving cars, and machines that help doctors save lives.",
+   "reasons": [
+    "drift_pace:1.36"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "a179999b234c7f96",
+   "n": 13,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 14,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Want to know the real secret about coding?",
+   "heard": "Want to know the real secret about coding?",
+   "reasons": [
+    "drift_pace:0.63"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:0.63"
+  },
+  {
+   "request": "a3e4d14a76754b2c",
+   "n": 2,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "sound_word",
+   "text": "Doodom, doodoom, dooo dooom.",
+   "heard": "Du-dum, du-dum, du-dum.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "doodom",
+    "doodoom",
+    "doo",
+    "doom"
+   ],
+   "add": [
+    "du",
+    "dum",
+    "du",
+    "dum",
+    "du",
+    "dum"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "a3e4d14a76754b2c",
+   "n": 4,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Yes, by jumping up and down twenty times.",
+   "heard": "Yes, by jumping up and down 20 times.",
+   "reasons": [
+    "drift_pitch:3.8st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:3.8st"
+  },
+  {
+   "request": "a3e4d14a76754b2c",
+   "n": 8,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "sound_word",
+   "text": "Haha, haha, haaah, haaa!",
+   "heard": "Ha ha ha! Ha ha ha! Ha ha!",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "haha",
+    "haha",
+    "haah",
+    "haa"
+   ],
+   "add": [
+    "ha",
+    "ha",
+    "ha",
+    "ha",
+    "ha",
+    "ha",
+    "ha",
+    "ha"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "a3e4d14a76754b2c",
+   "n": 10,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Boohoooo hooo!",
+   "heard": "Boo-hoo-hoo.",
+   "reasons": [
+    "drift_pitch:8.0st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:8.0st"
+  },
+  {
+   "request": "a3e4d14a76754b2c",
+   "n": 14,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "sound_word",
+   "text": "Guddu, guddu, guddu.",
+   "heard": "Goo-doo, goo-doo, goo-doo.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "guddu",
+    "guddu",
+    "guddu"
+   ],
+   "add": [
+    "goo",
+    "doo",
+    "goo",
+    "doo",
+    "goo",
+    "doo"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 2,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "drift",
+   "sub": "loudness+pace+pitch",
+   "text": "“Oh!",
+   "heard": "Oh!",
+   "reasons": [
+    "drift_loudness:3.6dB",
+    "drift_pitch:8.9st",
+    "drift_pace:1.79"
+   ],
+   "fragment": false,
+   "rejudge": "drift_loudness:3.6dB,drift_pitch:8.9st,drift_pace:1.75"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 3,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "drift",
+   "sub": "loudness+pitch",
+   "text": "There are many flowers!”",
+   "heard": "There are many flowers.",
+   "reasons": [
+    "drift_loudness:3.1dB",
+    "drift_pitch:6.5st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_loudness:3.1dB,drift_pitch:6.5st"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 4,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "drift",
+   "sub": "loudness+pitch",
+   "text": "the butterfly says.",
+   "heard": "The butterfly says",
+   "reasons": [
+    "drift_loudness:-3.3dB",
+    "drift_pitch:-4.4st"
+   ],
+   "fragment": true,
+   "rejudge": "drift_loudness:-3.3dB"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 6,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“I am blue,” the cicada says.",
+   "heard": "I am blue",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.19s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.19s/word"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 7,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“I am red,” the dragonfly says.",
+   "heard": "the cicada says",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.20s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.20s/word"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 8,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“I am yellow,” the bee says.",
+   "heard": "I am red, the dragonfly says.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 9,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“I mix the red and the yellow,” the rhinoceros beetle says.",
+   "heard": "\"I am yellow,\" the bee says.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.24s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.24s/word"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 10,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“That makes orange.",
+   "heard": "I mix the red",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 11,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Now I am orange.”",
+   "heard": "and the yellow, the rhinoceros beetle says.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.23s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.23s/word"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 12,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“I mix the blue and the yellow,” the grasshopper says.",
+   "heard": "That makes orange. Now I am orange.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 13,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“That makes green.",
+   "heard": "I mix the blue and the yellow, the grasshopper says.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "a91dbc952c33262e",
+   "n": 14,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Now I am green.”",
+   "heard": "That makes green. Now I am green.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:3.13s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:3.13s/word"
+  },
+  {
+   "request": "ac199a08b20421e1",
+   "n": 1,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "A crocodile has sharp teeth.",
+   "heard": "A crocodile has sharp teeth.",
+   "reasons": [
+    "drift_pace:1.44"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "ac199a08b20421e1",
+   "n": 3,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "A shark has very sharp teeth!",
+   "heard": "A shark has very sharp teeth.",
+   "reasons": [
+    "drift_pace:1.36"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "ac199a08b20421e1",
+   "n": 6,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pace+pitch",
+   "text": "How does it eat?",
+   "heard": "How does it eat?",
+   "reasons": [
+    "drift_pitch:7.0st",
+    "drift_pace:0.58"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:6.9st"
+  },
+  {
+   "request": "ac199a08b20421e1",
+   "n": 8,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "I used to have front teeth.",
+   "heard": "I used to have front teeth.",
+   "reasons": [
+    "drift_pace:0.65"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "ac199a08b20421e1",
+   "n": 9,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "My front teeth fell out!",
+   "heard": "My front teeth fell out.",
+   "reasons": [
+    "drift_pitch:7.4st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:7.3st"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 3,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "he said.",
+   "heard": "he said.",
+   "reasons": [
+    "drift_pace:0.64"
+   ],
+   "fragment": true,
+   "rejudge": "registered"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 4,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"No, Ant.",
+   "heard": "No, ant. You are not big, said squirrel.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:2.40s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:2.40s/word"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 5,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "You are not big,\" said Squirrel.",
+   "heard": "No, squirrel.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.22s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.21s/word"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 6,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"No, Squirrel.",
+   "heard": "You are not big, said cat.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.35s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.34s/word"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 7,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "You are not big,\" said Cat.",
+   "heard": "No, cat.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.17s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.16s/word"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 8,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"No, Cat.",
+   "heard": "You are not big, said hyena.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.34s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.33s/word"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 9,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "You are not big,\" said Hyena, \"I am big!\"",
+   "heard": "I am big.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.16s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.16s/word"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 10,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"No, Hyena.",
+   "heard": "No, hyena. You are not big, said rhinoceros. I am big.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:3.17s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:3.16s/word"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 11,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "You are not big,\" said Rhinoceros, \"I am big!\"",
+   "heard": "\"No, Rhinoceros,",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.19s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.19s/word"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 12,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"No, Rhinoceros.",
+   "heard": "you are not big,\" said Elephant.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.54s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.54s/word"
+  },
+  {
+   "request": "bae2fcf9de348a76",
+   "n": 13,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "You are not big,\" said Elephant, \"I am big!\"",
+   "heard": "\"I am big.\"",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.15s/word"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch,pace:0.15s/word"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 2,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "loudness",
+   "text": "said the Frog.",
+   "heard": "said the frog.",
+   "reasons": [
+    "drift_loudness:-4.0dB"
+   ],
+   "fragment": true,
+   "rejudge": "drift_loudness:-4.0dB"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 3,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "\"Too bad for you!\"",
+   "heard": "\"Too bad for you,\"",
+   "reasons": [
+    "drift_pitch:6.8st"
+   ],
+   "fragment": true,
+   "rejudge": "registered"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 5,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Why?\"",
+   "heard": "\"Why?\" asked Frog.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 6,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "asked Frog.",
+   "heard": "\"Look behind you,\" said the wasp.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.35s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:1.35s/word"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 7,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Look behind you,\" said the Wasp.",
+   "heard": "\"Sss,\" said the snake.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 8,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "said the Snake.",
+   "heard": "\"Too bad for you,\" said the frog.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 9,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Too bad for you,\" said the Frog.",
+   "heard": "asked the snake.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.16s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:0.16s/word"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 10,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "asked the Snake.",
+   "heard": "\"Look behind you,\" said the frog.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 11,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Look behind you,\" said the Frog.",
+   "heard": "Sss, said the mongoose.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.18s/word"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch,pace:0.18s/word"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 12,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "said the Mongoose.",
+   "heard": "Too bad for you, said the snake.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 13,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Too bad for you,\" said the Snake.",
+   "heard": "asked the mongoose.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "c47bc0f3ec484cc9",
+   "n": 14,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "extra_words",
+   "text": "asked the Mongoose.",
+   "heard": "Why? asked the mongoose.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [],
+   "add": [
+    "why"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 1,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "pace",
+   "sub": null,
+   "text": "Seeing, hearing, smelling, tasting and touching.",
+   "heard": "seeing, hearing, smelling, tasting, and touching.",
+   "reasons": [
+    "pace:0.91s/word"
+   ],
+   "fragment": false,
+   "rejudge": "pace:0.91s/word"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 2,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "How the human body receives sensory information.",
+   "heard": "How the Human Body Receives Sensory Information",
+   "reasons": [
+    "drift_pace:1.48"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 4,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "I can see a cat.",
+   "heard": "I can see a cat.",
+   "reasons": [
+    "drift_pace:0.59"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 5,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "I can see a mouse.",
+   "heard": "I can see a mouse.",
+   "reasons": [
+    "drift_pace:0.63"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 6,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "I use my ears to hear.",
+   "heard": "I use my ears to hear.",
+   "reasons": [
+    "drift_pitch:4.1st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 7,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "I can hear the sound of the bus.",
+   "heard": "I can hear the sound of the bus.",
+   "reasons": [
+    "drift_pace:0.61"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 8,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "Beep!",
+   "heard": "Beep!",
+   "reasons": [
+    "drift_pitch:7.8st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:7.5st"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 9,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "pace",
+   "sub": null,
+   "text": "I can hear the sound of the car.",
+   "heard": "I can hear the sound of the car.",
+   "reasons": [
+    "pace:0.24s/word"
+   ],
+   "fragment": false,
+   "rejudge": "pace:0.24s/word"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 10,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace+pitch",
+   "text": "Vroom!",
+   "heard": "Vroom!",
+   "reasons": [
+    "drift_pitch:-3.2st",
+    "drift_pace:2.23"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:2.23"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 13,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace+pitch",
+   "text": "I can smell food.",
+   "heard": "I can smell food.",
+   "reasons": [
+    "drift_pitch:-3.1st",
+    "drift_pace:0.73"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "c58a6d159aca03cd",
+   "n": 14,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "I use my tongue to taste.",
+   "heard": "I use my tongue to taste.",
+   "reasons": [
+    "drift_pitch:3.4st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 2,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Selemeng has one dog.",
+   "heard": "Seleming has one dog.",
+   "reasons": [
+    "drift_pace:1.56"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 3,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "His name is Lirafi.",
+   "heard": "His name is Lirophy.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "lirafi"
+   ],
+   "add": [
+    "lirophy"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 4,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Lirafi has no friends.",
+   "heard": "Lirophy has no friends.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "lirafi"
+   ],
+   "add": [
+    "lirophy"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 5,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "He is sad.",
+   "heard": "He is sad.",
+   "reasons": [
+    "drift_pitch:-3.3st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 6,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Selemeng's cats do not like Lirafi.",
+   "heard": "Seleming's cats do not like Lirophy.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "selemeng",
+    "lirafi"
+   ],
+   "add": [
+    "seleming",
+    "lirophy"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 7,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "They chase him out of the house.",
+   "heard": "They chase him out of the house.",
+   "reasons": [
+    "drift_pace:0.73"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:0.68"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 8,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Lirafi runs away.",
+   "heard": "Lirophy runs away.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "lirafi"
+   ],
+   "add": [
+    "lirophy"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 9,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "transcript_word",
+   "sub": "proper_noun",
+   "text": "Selemeng finds Lirafi and brings him home.",
+   "heard": "Seleming finds Lirophy and brings him home.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "selemeng",
+    "lirafi"
+   ],
+   "add": [
+    "seleming",
+    "lirophy"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 11,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "They do not want to see Lirafi again.",
+   "heard": "They do not want to see Lirafi again.",
+   "reasons": [
+    "drift_pitch:3.9st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 12,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "How many cats does Selemeng have?",
+   "heard": "How many cats does Selemeng have?",
+   "reasons": [
+    "drift_pitch:7.2st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "cc8844dd928d5a06",
+   "n": 13,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "She has eight cats.",
+   "heard": "She has eight cats.",
+   "reasons": [
+    "drift_pitch:4.7st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 1,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "drift",
+   "sub": "loudness",
+   "text": "“Son, I think it will rain very soon.",
+   "heard": "Son, I think it will rain very soon.",
+   "reasons": [
+    "drift_loudness:4.0dB"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 2,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "drift",
+   "sub": "loudness",
+   "text": "Maybe even before it is noon,” said Ma.",
+   "heard": "Maybe even before it is noon, said Ma.",
+   "reasons": [
+    "drift_loudness:4.7dB"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 3,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "pace",
+   "sub": null,
+   "text": "On Thursday Manu went on a picnic.",
+   "heard": "On Thursday, Manu went on a picnic.",
+   "reasons": [
+    "pace:0.23s/word",
+    "too_quiet"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 4,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "pace",
+   "sub": null,
+   "text": "“Ma, WHAT if it rains?",
+   "heard": "Ma, what if it rains?",
+   "reasons": [
+    "pace:0.91s/word"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 5,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Shall I take the raincoat with me?”",
+   "heard": "",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 6,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“No my dear, it will not rain today.",
+   "heard": "Shall I take the raincoat with me? No, my dear. It will not rain today.",
+   "reasons": [
+    "transcript_mismatch",
+    "too_quiet"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 7,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "The little white clouds are too high in the sky,” said Ma.",
+   "heard": "",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 8,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Friday was cloudy.",
+   "heard": "The little white clouds are too high in the sky, said Ma.",
+   "reasons": [
+    "transcript_mismatch",
+    "too_quiet"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 9,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“Ma, will it rain today?”",
+   "heard": "Friday was cloudy.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 10,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "asked Manu loudly.",
+   "heard": "",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:1.01s/word"
+   ],
+   "fragment": true,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 11,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "“It might, my dear.",
+   "heard": "Ma, will it rain today? asked Manu loudly.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 12,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "There are some dark clouds low down in the sky,” said Ma.",
+   "heard": "It might, my dear. There are some dark clouds low down in the sky, said Ma.",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.24s/word"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 13,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "drift",
+   "sub": "loudness",
+   "text": "Saturday began with a bang!",
+   "heard": "Saturday began with a bang!",
+   "reasons": [
+    "drift_loudness:-4.0dB"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "ce7b67ffebb12219",
+   "n": 14,
+   "N": 14,
+   "split": "aligned",
+   "gaps": 20,
+   "cat": "pace",
+   "sub": null,
+   "text": "Badaboom!",
+   "heard": "Badaboom!",
+   "reasons": [
+    "single_word_too_long"
+   ],
+   "fragment": false,
+   "rejudge": "not_reproduced(split_changed)"
+  },
+  {
+   "request": "d1003dcc215d9c05",
+   "n": 5,
+   "N": 6,
+   "split": "exact",
+   "gaps": 5,
+   "cat": "drift",
+   "sub": "pace+pitch",
+   "text": "All of us are small!\"",
+   "heard": "All of us are small.",
+   "reasons": [
+    "drift_pitch:3.7st",
+    "drift_pace:0.59"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:3.7st"
+  },
+  {
+   "request": "d1003dcc215d9c05",
+   "n": 6,
+   "N": 6,
+   "split": "exact",
+   "gaps": 5,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "smiled Elephant.",
+   "heard": "smiled Elephant.",
+   "reasons": [
+    "drift_pitch:-3.9st"
+   ],
+   "fragment": true,
+   "rejudge": "registered"
+  },
+  {
+   "request": "da3979cb2e2d1f4c",
+   "n": 1,
+   "N": 6,
+   "split": "exact",
+   "gaps": 5,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Cat started running with the other animals.",
+   "heard": "Cat started running with the other animals.",
+   "reasons": [
+    "drift_pace:1.40"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "da3979cb2e2d1f4c",
+   "n": 4,
+   "N": 6,
+   "split": "exact",
+   "gaps": 5,
+   "cat": "drift",
+   "sub": "loudness",
+   "text": "he asked.",
+   "heard": "he asked.",
+   "reasons": [
+    "drift_loudness:-5.1dB"
+   ],
+   "fragment": true,
+   "rejudge": "drift_loudness:-5.1dB"
+  },
+  {
+   "request": "da3979cb2e2d1f4c",
+   "n": 5,
+   "N": 6,
+   "split": "exact",
+   "gaps": 5,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "“It was me who said, ‘Run Rabbit run!’",
+   "heard": "It was me who said, \"Run, rabbit, run!\"",
+   "reasons": [
+    "drift_pitch:4.2st"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pitch:4.2st"
+  },
+  {
+   "request": "da3979cb2e2d1f4c",
+   "n": 6,
+   "N": 6,
+   "split": "exact",
+   "gaps": 5,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "” laughed the boy.",
+   "heard": "laughed the boy.",
+   "reasons": [
+    "drift_pitch:-4.8st"
+   ],
+   "fragment": true,
+   "rejudge": "registered"
+  },
+  {
+   "request": "da71fe92d137baa7",
+   "n": 1,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "This is a helicopter.",
+   "heard": "This is a helicopter.",
+   "reasons": [
+    "drift_pace:1.61"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "da71fe92d137baa7",
+   "n": 3,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "This is a canoe.",
+   "heard": "This is a canoe.",
+   "reasons": [
+    "drift_pitch:-3.5st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "da71fe92d137baa7",
+   "n": 14,
+   "N": 14,
+   "split": "exact",
+   "gaps": 13,
+   "cat": "pace",
+   "sub": null,
+   "text": "Who is in the plane?",
+   "heard": "Who is in the plane?",
+   "reasons": [
+    "pace:0.23s/word"
+   ],
+   "fragment": false,
+   "rejudge": "pace:0.23s/word"
+  },
+  {
+   "request": "df89c002ad687f75",
+   "n": 1,
+   "N": 5,
+   "split": "exact",
+   "gaps": 4,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "\"Ma, is that thunder I hear?",
+   "heard": "Ma, is that thunder I hear?",
+   "reasons": [
+    "drift_pitch:3.9st"
+   ],
+   "fragment": true,
+   "rejudge": "drift_pitch:3.9st"
+  },
+  {
+   "request": "ebff7049d6a61a3e",
+   "n": 1,
+   "N": 2,
+   "split": "aligned",
+   "gaps": 3,
+   "cat": "transcript_word",
+   "sub": "dropped_words",
+   "text": "one grape two grapes many grapes!",
+   "heard": "one grape two grapes",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "many"
+   ],
+   "add": [],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "ebff7049d6a61a3e",
+   "n": 2,
+   "N": 2,
+   "split": "aligned",
+   "gaps": 3,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "How many fruit can you see?",
+   "heard": "many grapes How many fruit can you see?",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "f0615267991ff057",
+   "n": 1,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "I love water.",
+   "heard": "I love water.",
+   "reasons": [
+    "drift_pace:1.58"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:1.59"
+  },
+  {
+   "request": "f0615267991ff057",
+   "n": 5,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "I enjoy playing outside.",
+   "heard": "I enjoy playing outside.",
+   "reasons": [
+    "drift_pace:1.49"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "f0615267991ff057",
+   "n": 6,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "But it is raining.",
+   "heard": "But it is raining.",
+   "reasons": [
+    "drift_pitch:5.0st"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "f0615267991ff057",
+   "n": 8,
+   "N": 9,
+   "split": "exact",
+   "gaps": 8,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "My hair is wet from playing in the rain.",
+   "heard": "My hair is wet from playing in the rain.",
+   "reasons": [
+    "drift_pace:0.70"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "f1fd7ae949cb051b",
+   "n": 1,
+   "N": 10,
+   "split": "exact",
+   "gaps": 9,
+   "cat": "pace",
+   "sub": null,
+   "text": "Wiggle jiggle wriggle!",
+   "heard": "Wiggle, jiggle, wriggle.",
+   "reasons": [
+    "pace:0.95s/word"
+   ],
+   "fragment": false,
+   "rejudge": "pace:0.95s/word"
+  },
+  {
+   "request": "f1fd7ae949cb051b",
+   "n": 4,
+   "N": 10,
+   "split": "exact",
+   "gaps": 9,
+   "cat": "transcript_word",
+   "sub": "sound_word",
+   "text": "POO!!!",
+   "heard": "Poop!",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "miss": [
+    "poo"
+   ],
+   "add": [
+    "poop"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "f1fd7ae949cb051b",
+   "n": 7,
+   "N": 10,
+   "split": "exact",
+   "gaps": 9,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Yellow, red, blue and green.",
+   "heard": "yellow, red, blue, and green.",
+   "reasons": [
+    "drift_pace:1.72"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "f1fd7ae949cb051b",
+   "n": 8,
+   "N": 10,
+   "split": "exact",
+   "gaps": 9,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Wiggle when you see me in the garden.",
+   "heard": "Wiggle when you see me in the garden.",
+   "reasons": [
+    "drift_pace:0.69"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "f1fd7ae949cb051b",
+   "n": 9,
+   "N": 10,
+   "split": "exact",
+   "gaps": 9,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Flitter flutter flitter!",
+   "heard": "Flitter, flutter, flitter.",
+   "reasons": [
+    "drift_pace:1.68"
+   ],
+   "fragment": false,
+   "rejudge": "registered"
+  },
+  {
+   "request": "f74f03d605b0400a",
+   "n": 1,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Amos Quito,\" the voice finally says.",
+   "heard": "Amos-quito,",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "f74f03d605b0400a",
+   "n": 2,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "I feel a bite on my ear.",
+   "heard": "the voice finally says.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "f74f03d605b0400a",
+   "n": 3,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"Ouch!\"",
+   "heard": "I feel a bite on my ear.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "f74f03d605b0400a",
+   "n": 4,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "I jump up and begin to search.",
+   "heard": "Ouch!",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "f74f03d605b0400a",
+   "n": 5,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "\"You will pay for this!\"",
+   "heard": "I jump up and begin to search.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": true,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "f74f03d605b0400a",
+   "n": 6,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "I shout.",
+   "heard": "\"You will pay for this!\"",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "f74f03d605b0400a",
+   "n": 7,
+   "N": 8,
+   "split": "exact",
+   "gaps": 7,
+   "cat": "split_shift",
+   "sub": null,
+   "text": "Angrily, I get out of bed and switch on the light.",
+   "heard": "I shout angrily. I get out of bed and switch on the light.",
+   "reasons": [
+    "transcript_mismatch"
+   ],
+   "fragment": false,
+   "rejudge": "transcript_mismatch"
+  },
+  {
+   "request": "fd4d9a832a64e13f",
+   "n": 1,
+   "N": 12,
+   "split": "exact",
+   "gaps": 11,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "\"Look behind you,\" said the Mongoose.",
+   "heard": "Look behind you, said the mongoose.",
+   "reasons": [
+    "drift_pace:1.40"
+   ],
+   "fragment": true,
+   "rejudge": "registered"
+  },
+  {
+   "request": "fd4d9a832a64e13f",
+   "n": 3,
+   "N": 12,
+   "split": "exact",
+   "gaps": 11,
+   "cat": "drift",
+   "sub": "pitch",
+   "text": "\"Frog, let me go and I will save us all!\"",
+   "heard": "Frog, let me go and I will save us all.",
+   "reasons": [
+    "drift_pitch:6.3st"
+   ],
+   "fragment": true,
+   "rejudge": "drift_pitch:6.3st"
+  },
+  {
+   "request": "fd4d9a832a64e13f",
+   "n": 10,
+   "N": 12,
+   "split": "exact",
+   "gaps": 11,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "KER-SPLASH!",
+   "heard": "kersplash",
+   "reasons": [
+    "drift_pace:3.73"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:3.75"
+  },
+  {
+   "request": "fd4d9a832a64e13f",
+   "n": 11,
+   "N": 12,
+   "split": "exact",
+   "gaps": 11,
+   "cat": "drift",
+   "sub": "pace",
+   "text": "Everyone said, \"Thank you, Wasp!\"",
+   "heard": "Everyone said, thank you, Wasp,",
+   "reasons": [
+    "drift_pace:1.46"
+   ],
+   "fragment": false,
+   "rejudge": "drift_pace:1.46"
+  }
+ ]
+}

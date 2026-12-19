@@ -4,16 +4,21 @@
 import { properNouns, sameSpeech } from '../gemini-tts.mjs'
 import { endingRise, medianPitch, pitchTrack, semitones, speechLoudness } from '../tts-checks.mjs'
 import { speedApplies, wordCount } from '../voice-rules.mjs'
+import { textWeight } from './split.mjs'
 
-/** 조각 하나의 기계 지표. */
+const median = (a) => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : NaN }
+const lowQuarter = (a) => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 4)] : NaN }
+
+/**
+ * 조각 하나의 기계 지표. perWeight = 글 길이 무게(split textWeight: 글자 + 쉼) 하나당 초, pitchLow = 유성 틀 음높이 아래 4분위
+ * — 흔들림을 두 가지 잣대로 함께 보려고 둔다(J2 · 2026-12-20).
+ */
 export function metrics(samples, rate, text) {
   const seconds = samples.length / rate
   const track = pitchTrack(samples, rate)
   const w = Math.max(1, wordCount(text))
-  return { seconds: Math.round(seconds * 1000) / 1000, perWord: seconds / w, loudness: speechLoudness(samples, rate), pitch: medianPitch(track), endRise: endingRise(track).rise }
+  return { seconds: Math.round(seconds * 1000) / 1000, perWord: seconds / w, perWeight: seconds / textWeight(text), loudness: speechLoudness(samples, rate), pitch: medianPitch(track), pitchLow: lowQuarter(track.map((p) => p.hz)), endRise: endingRise(track).rise }
 }
-
-const median = (a) => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : NaN }
 
 /**
  * 흔들림: 조각을 기준 조각들의 중앙값과 견준다. ok[i] 가 주어지면 기준은 다른 검사(받아 적기·속도)를 통과한
@@ -21,6 +26,10 @@ const median = (a) => { const s = a.filter(Number.isFinite).sort((x, y) => x - y
  * 뒤 조각 모두에 흔들림을 퍼뜨리지 않게 한다. 기준이 자기 말고 없으면 보지 않는다. 반환 사유 배열의 배열.
  * J1(2026-12-19): voices[i] 가 주어지면 같은 목소리 조각끼리만 견준다 — 낭독자(Leda)와 인물(Zephyr)의 크기·높이 차는
  * 흔들림이 아니다. 문턱(cfg.drift_*)은 그대로다.
+ * J2(2026-12-20 실패 230 · 흔들림 108): 빠르기는 낱말당 길이와 글 길이 무게당 길이가 둘 다 문턱을 넘을 때만, 높이는 중앙값과
+ * 아래 4분위가 둘 다 넘을 때만 흔들림이다(지표가 있으면). 낱말당 길이 하나는 「COVID-19」「Rinse thoroughly.」「I can see a cat.」처럼
+ * 낱말 길이 구성만으로 1.35배를 넘고, 중앙 높이 하나는 물음·느낌 억양만으로 3반음을 넘는다 — 목소리 자체가 바뀌거나
+ * 빨라지면 두 잣대가 함께 움직인다. 문턱 값은 그대로다.
  */
 export function drift(list, cfg, ok = null, voices = null) {
   const good = list.map((_, i) => (ok ? !!ok[i] : true))
@@ -33,9 +42,20 @@ export function drift(list, cfg, ok = null, voices = null) {
     const dl = m.loudness - median(base.map((p) => p.loudness))
     if (Math.abs(dl) > cfg.drift_db) out.push(`drift_loudness:${dl.toFixed(1)}dB`)
     const p0 = median(base.map((p) => p.pitch))
-    if (Number.isFinite(m.pitch) && Number.isFinite(p0)) { const st = semitones(m.pitch, p0); if (Math.abs(st) > cfg.drift_semitones) out.push(`drift_pitch:${st.toFixed(1)}st`) }
+    if (Number.isFinite(m.pitch) && Number.isFinite(p0)) {
+      const st = semitones(m.pitch, p0)
+      const l0 = median(base.map((p) => p.pitchLow))
+      const lowAgrees = !(Number.isFinite(m.pitchLow) && Number.isFinite(l0) && l0 > 0) || Math.abs(semitones(m.pitchLow, l0)) > cfg.drift_semitones
+      if (Math.abs(st) > cfg.drift_semitones && lowAgrees) out.push(`drift_pitch:${st.toFixed(1)}st`)
+    }
+    const off = (r) => r > cfg.drift_pace_ratio || r < 1 / cfg.drift_pace_ratio
     const pw = median(base.map((p) => p.perWord))
-    if (Number.isFinite(pw) && pw > 0) { const r = m.perWord / pw; if (r > cfg.drift_pace_ratio || r < 1 / cfg.drift_pace_ratio) out.push(`drift_pace:${r.toFixed(2)}`) }
+    if (Number.isFinite(pw) && pw > 0) {
+      const r = m.perWord / pw
+      const ww = median(base.map((p) => p.perWeight))
+      const weightAgrees = !(Number.isFinite(m.perWeight) && Number.isFinite(ww) && ww > 0) || off(m.perWeight / ww)
+      if (off(r) && weightAgrees) out.push(`drift_pace:${r.toFixed(2)}`)
+    }
     return out
   })
 }
@@ -72,10 +92,14 @@ export function judgeSegment({ text, kind, m, heard, driftReasons = [], names = 
   return { pass: reasons.length === 0, reasons }
 }
 
-/** 한 요청의 조각 전부 판정. pieces=[{samples}], heard=[문자열|null]. 고유명사 말뭉치는 그 요청 대본 전체, 흔들림은 목소리별. */
-export function verifyRequest(req, pieces, rate, heard, cfg) {
+/**
+ * 한 요청의 조각 전부 판정. pieces=[{samples}], heard=[문자열|null]. 고유명사 말뭉치는 corpus(같은 책 대본 — run.mjs 가 준다)가 있으면
+ * 그것, 없으면 그 요청 대본 전체. 요청이 문장 상한으로 갈리면 이름이 늘 문장 첫머리에만 오는 요청이 생긴다(Selemeng · 2026-12-20).
+ * 흔들림은 목소리별.
+ */
+export function verifyRequest(req, pieces, rate, heard, cfg, corpus = null) {
   const ms = pieces.map((p, i) => metrics(p, rate, req.segments[i].text))
-  const names = properNouns(req.segments.map((s) => s.text))
+  const names = properNouns([...req.segments.map((s) => s.text), ...(corpus ?? [])])
   const base = req.segments.map((s, i) => judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], names }, cfg).pass)
   const dr = drift(ms, cfg, base, req.segments.map((s) => s.voice ?? null))
   return req.segments.map((s, i) => ({ id: s.id, key: s.key, n: s.n, m: ms[i], heard: heard[i], ...judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], driftReasons: dr[i], names }, cfg) }))

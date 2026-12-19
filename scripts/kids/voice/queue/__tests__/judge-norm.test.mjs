@@ -134,3 +134,54 @@ test('verifyRequest: 요청 대본에서 이름을 모으고 흔들림을 목소
   const bad = verifyRequest({ segments: segs }, pieces, RATE, ['Isuk asked the class.', 'We can fix it.', 'Then Sue smiled at them.', 'Yes, we can do it.'], cfg)
   assert.deepEqual(bad[2].reasons, ['transcript_mismatch'])
 })
+
+// 2026-12-20 실패 230(queue/analysis/fail-20261220.json) 판정 고침 회귀.
+test('N3b 뼈대: ph→f · e·i·y 앞 c→s 만 같은 소리로 — 다른 자음은 여전히 다르다', () => {
+  assert.equal(consonantSkeleton('lirafi'), consonantSkeleton('lirophy'))
+  assert.equal(consonantSkeleton('selemeng'), consonantSkeleton('celeming'))
+  assert.notEqual(consonantSkeleton('lirafi'), consonantSkeleton('giraffy'), 'L→G 는 오독')
+  assert.notEqual(consonantSkeleton('cara'), consonantSkeleton('sara'), 'a 앞 c 는 k 소리')
+  assert.notEqual(consonantSkeleton('socheat'), consonantSkeleton('soji'))
+})
+
+test('N3b 책 말뭉치: 이름이 이 요청에서 늘 문장 첫머리여도 같은 책 다른 문장에서 이름이면 이름으로 본다', () => {
+  const segs = [
+    { id: 'a', n: 1, text: 'Selemeng loves cats.', voice: 'V', kind: 'narration_clear' },
+    { id: 'b', n: 2, text: 'Selemeng has one fat cat.', voice: 'V', kind: 'narration_clear' },
+  ]
+  const pieces = [tone(3, 0.5), tone(5, 0.5)]
+  const heard = ['Selaming loves cats.', 'Celeming has one fat cat.']
+  assert.deepEqual(verifyRequest({ segments: segs }, pieces, RATE, heard, cfg).map((x) => x.reasons), [['transcript_mismatch'], ['transcript_mismatch']], '요청 대본만이면 첫머리 이름은 모른다')
+  const book = ['How many cats does Selemeng have?', ...segs.map((s) => s.text)]
+  assert.deepEqual(verifyRequest({ segments: segs }, pieces, RATE, heard, cfg, book).map((x) => x.reasons), [[], []])
+  // 반례: 이름이어도 일반 낱말 오독은 실패
+  assert.deepEqual(verifyRequest({ segments: segs }, pieces, RATE, ['Selaming loves dogs.', 'Celeming has one fat cat.'], cfg, book)[0].reasons, ['transcript_mismatch'])
+})
+
+test('J2 흔들림 빠르기: 낱말당 길이와 글 길이 무게당 길이가 둘 다 넘어야 — 문턱 그대로', () => {
+  // 낱말 길이 구성 차(긴 낱말 둘) — 낱말당은 1.7배지만 글자당은 같다
+  const norm = { loudness: -20, pitch: 200, pitchLow: 180, perWord: 0.4, perWeight: 0.1 }
+  const longWords = { ...norm, perWord: 0.68, perWeight: 0.1 }
+  assert.deepEqual(drift([norm, norm, norm, longWords], cfg, [true, true, true, true])[3], [])
+  // 진짜 느려짐 — 두 잣대 모두 1.7배
+  const slow = { ...norm, perWord: 0.68, perWeight: 0.17 }
+  assert.ok(drift([norm, norm, norm, slow], cfg, [true, true, true, true])[3].some((x) => x.startsWith('drift_pace')))
+  // 지표가 없던 옛 꼴은 예전처럼 낱말당만
+  const old = (pw) => ({ loudness: -20, pitch: 200, perWord: pw })
+  assert.ok(drift([old(0.4), old(0.4), old(0.4), old(0.68)], cfg, [true, true, true, true])[3].some((x) => x.startsWith('drift_pace')))
+  assert.equal(cfg.drift_pace_ratio, 1.35)
+})
+
+test('J2 흔들림 높이: 중앙값과 아래 4분위가 둘 다 넘어야 — 억양만 오른 물음은 통과, 목소리 높이가 통째로 바뀌면 실패', () => {
+  const norm = { loudness: -20, pitch: 200, pitchLow: 180, perWord: 0.4, perWeight: 0.1 }
+  const question = { ...norm, pitch: 260, pitchLow: 185 } // 중앙 +4.5반음, 바닥 그대로
+  assert.deepEqual(drift([norm, norm, norm, question], cfg, [true, true, true, true])[3], [])
+  const shifted = { ...norm, pitch: 260, pitchLow: 240 } // 통째로 +4.5·+5 반음
+  assert.ok(drift([norm, norm, norm, shifted], cfg, [true, true, true, true])[3].some((x) => x.startsWith('drift_pitch')))
+  assert.equal(cfg.drift_semitones, 3)
+})
+
+test('J2 metrics 는 perWeight·pitchLow 를 낸다', () => {
+  const m = verifyRequest({ segments: [{ id: 'a', n: 1, text: 'Hello there.', voice: 'V', kind: 'narration_clear' }] }, [tone(2, 0.5)], RATE, ['Hello there.'], cfg)[0].m
+  assert.ok(m.perWeight > 0 && Number.isFinite(m.pitchLow))
+})

@@ -216,8 +216,11 @@ export function properNouns(texts) {
   return new Set([...cap].filter((w) => !low.has(w)))
 }
 
-/** 자음 뼈대: 모음·y·h 를 빼고 겹자음은 하나로(Saroeun→srn, Sarun→srn · Socheat→sct, Soji→sj). */
-export const consonantSkeleton = (w) => String(w).replace(/[aeiouyh]/g, '').replace(/(.)\1+/g, '$1')
+/**
+ * 자음 뼈대: 모음·y·h 를 빼고 겹자음은 하나로(Saroeun→srn, Sarun→srn · Socheat→sct, Soji→sj).
+ * 같은 소리 다른 철자 둘은 먼저 맞춘다(2026-12-20 실패 230): ph→f(Lirafi↔Lirophy) · e·i·y 앞 c→s(Selemeng↔Celeming).
+ */
+export const consonantSkeleton = (w) => String(w).replace(/ph/g, 'f').replace(/c(?=[eiy])/g, 's').replace(/[aeiouyh]/g, '').replace(/(.)\1+/g, '$1')
 
 /**
  * 이름 낱말만 자음 뼈대로 견준다(N3). 대본 낱말을 이름 덩이(이어진 이름 낱말)와 글자 덩이로 나누고, 글자 덩이는
