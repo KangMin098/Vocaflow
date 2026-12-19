@@ -1,0 +1,333 @@
+{
+ "reviewer": {
+  "kind": "ai_review",
+  "ai_model": "claude-sonnet-5-5",
+  "independent_of": "claude-opus-5-5 producers",
+  "method": "26권 쪽 삽화 347장 직접 내려받아 열람 + 글 없는 삽화 14장 확인. 사람 검수 아님."
+ },
+ "items": [
+  {
+   "bookId": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+   "title": "The Magic Block",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "16쪽 alt 는 바히야가 바닥의 코코넛을 본다고 하나 그림에서 바히야는 침대 위 리마를 보며 입을 가리고 코코넛은 침대 아래 귀퉁이에 작게 있다. 키워드 floor 는 보이나 시선은 불일치.",
+     "evidence": "16쪽",
+     "suggestion": "alt 를 \"Bhaiya stands by the bed with his hand over his mouth; a coconut is on the floor\" 로 고친다."
+    }
+   ]
+  },
+  {
+   "bookId": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+   "title": "Devi and Bonda",
+   "slice": "s5",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": 3,
+     "problem": "\"Bonda has no feelings.\" 는 데비의 오해이고 책 결말(10·14쪽)은 본다가 감정(love)을 느낀다는 것이라 사실로 읽히면 책 뜻과 반대.",
+     "evidence": "10·14쪽 그림·글",
+     "suggestion": "삭제하거나 \"Devi says Bonda has no feelings.\" 로 바꾼다."
+    }
+   ]
+  },
+  {
+   "bookId": "3778cc04-957e-4514-a562-091e1571ca13",
+   "title": "Ann-Nem-Oh-Nee finds Adventure",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+   "title": "And Also!",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+   "title": "The Birthday Chocolate",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "16쪽은 큰 흰 여백 오른쪽에 장면이 모여 있는 작은 삽화(9·13·14·17쪽과 같은 형식). 장면(웃는 가게 주인이 변장한 투툴에게 사탕을 줌)은 읽히지만 약한 쪽.",
+     "evidence": "16쪽",
+     "suggestion": "가능하면 15쪽(할아버지 변장, 큰 그림) 등 더 큰 그림으로 바꿀 수 있다. 필수는 아님."
+    }
+   ]
+  },
+  {
+   "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
+   "title": "Bicycle Race",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "7e992739-0bd6-4482-8e56-597f9b279442",
+   "title": "Bon and Butter",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+   "title": "Billy to the Rescue",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "11쪽 alt 의 \"deer\" 는 영양류이며 손을 흔드는 것은 소방관이다(동물은 모여 서 있음).",
+     "evidence": "11쪽",
+     "suggestion": "alt 를 \"Firefighters wave and animals gather near the smiling fire engine\" 로 고친다."
+    }
+   ]
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 0,
+     "problem": "1쪽 그림은 가늘고 흰 여백이 많고 공은 덤불 오른쪽에 아주 작다. 읽히지만 약한 쪽.",
+     "evidence": "1쪽",
+     "suggestion": "가능하면 다른 쪽으로 바꾸거나 키워드를 bush 하나로 줄인다."
+    }
+   ]
+  },
+  {
+   "bookId": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+   "title": "Baci Ceremony for Grandma",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "level",
+     "index": null,
+     "problem": "stage 1 인데 12쪽 글이 50여 낱말의 설명 문단(celebration·chanting·wealth). 질문·retell 에는 12쪽을 쓰지 않아 문제 없음.",
+     "evidence": "12쪽 글",
+     "suggestion": "낭독·단계 표시 시 12쪽은 보조 설명임을 감안."
+    }
+   ]
+  },
+  {
+   "bookId": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+   "title": "Baby’s First Family Photo",
+   "slice": "s5",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 \"man in glasses with his arm up\": 오답이 둘 다 여자아이라 사실상 \"남자 찾기\"로 풀리고, 근거 문장(Papa bows.)은 \"팔 들기·안경\"을 뒷받침하지 않는다. 그림 속 팔은 옆으로 뻗은 모습. 제작자가 약하다고 한 곳이 맞다.",
+     "evidence": "7쪽(팔을 옆으로 뻗고 허리 굽힘), 5·10쪽(여자아이)",
+     "suggestion": "근거를 본문과 맞춘다: 질문을 \"Which picture shows a man who bows?\" 로 바꾸고 근거는 \"Papa bows.\" 유지, 오답은 어른 그림(예: 3쪽 제외 후 1쪽 Mama)을 넣어 남자 구별만으로 풀리지 않게 하거나, 질문을 뺀다."
+    }
+   ]
+  },
+  {
+   "bookId": "f5d27c64-3be8-4b19-8c6e-5c22f5461728",
+   "title": "Amahle wants to help!",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 \"lying down with a book\" 의 장면(엎드림)은 본문 근거가 없고 그림에서만 정해진다. 12쪽 글에는 book 이 없고 11쪽 글에 book. 답은 하나로 정해져 결함은 아니다.",
+     "evidence": "12쪽",
+     "suggestion": "근거를 \"Yes you can\" 대신 11쪽 \"grabs a book\" 와 함께 읽도록 둔다(선택)."
+    }
+   ]
+  },
+  {
+   "bookId": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+   "title": "The Day the Vegetables Came to School",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+   "title": "Dira and Chaku",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+   "title": "A Friend for Little Goat",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "source_text_issue",
+     "index": null,
+     "problem": "모든 쪽 글이 시의 줄바꿈 없이 이어져(\", Today\", \"Munnu La la la\") 낭독 쉼이 사라진다. 제작자는 source_text_issue 를 기록하지 않았다. 목욕하는 아기 그림은 만화체로 노출 문제 없음(1·2쪽 확인).",
+     "evidence": "1~9쪽 글",
+     "suggestion": "원문 줄바꿈 복원 건을 source_text_issue 로 한 줄 기록한다."
+    }
+   ]
+  },
+  {
+   "bookId": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+   "title": "The Biggest Pumpkin",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "\"What a ___!\" 의 feast 는 본문이 \"What a wonderful feast it was!\" 라 형태가 조금 다르다. 글 없는 삽화 idx 9(도둑이 호박을 미는 그림)는 확인했고 글자 없음.",
+     "evidence": "19쪽 글, blank idx 9",
+     "suggestion": "slot 을 pumpkin 만 두거나 frame 을 \"What a wonderful ___!\" 로."
+    }
+   ]
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "slice": "s5",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 0,
+     "problem": "1쪽 alt/키워드가 \"sick dad\" 라 하나 그림 속 아픈 쥐는 이마에 붕대를 두르고 치마 차림으로 성별이 분명치 않다. 문항 쪽 alt(\"a sick mouse in a chair\")와도 불일치.",
+     "evidence": "1쪽",
+     "suggestion": "alt 를 \"Three young mice stand by a sick mouse with a bandage\" 로 하고 키워드 dad 는 유지 시 본문 근거임을 둔다."
+    }
+   ]
+  },
+  {
+   "bookId": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
+   "title": "Brave Rima",
+   "slice": "s5",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 \"red merry-go-round\" 의 정답 그림(10쪽)에서 빨간 큰 놀이기구는 대관람차형 바퀴이고 회전목마는 분홍 기구다. 오답 두 장에는 놀이기구가 없어 답은 하나지만 학습자가 red=merry-go-round 로 잘못 연결할 수 있다.",
+     "evidence": "10쪽(빨간 X자 바퀴 + 분홍 회전 기구)",
+     "suggestion": "질문을 \"Which picture shows a fair ride?\" 로 하거나 alt/질문에서 red 를 뺀다."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo \"울지 않고\": 본문은 \"upset 했지만 용기를 잃지 않았다\" 이며 울지 않았다는 말이 없고 7쪽 그림에서는 크게 소리치며 운다.",
+     "evidence": "5·7쪽",
+     "suggestion": "\"용기를 잃지 않고\" 로 고친다."
+    },
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "제작자가 약하다 한 8·16쪽은 쓰지 않아 안전하다(8쪽은 삼촌 그림, 16쪽은 마이크 없음 확인). 7쪽도 본문 snake act 와 그림(가면 행렬)이 다르나 alt 는 그림만 설명해 문제 없음.",
+     "evidence": "7·8·16쪽",
+     "suggestion": "조치 불필요."
+    }
+   ]
+  },
+  {
+   "bookId": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+   "title": "Drake the Magical Dragon",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+   "title": "Busy Mother Hen",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+   "title": "Thato’s Birthday Surprise",
+   "slice": "s5",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": 4,
+     "problem": "\"Thato can swim like a fish.\" 는 본문에서 Thato 의 상상(Maybe I will get fins…)인데 사실 문장이 되어 거짓 정보.",
+     "evidence": "6쪽 글",
+     "suggestion": "\"Thato thinks about fins.\" 또는 \"Maybe I will get fins.\" 로 바꾼다."
+    }
+   ]
+  },
+  {
+   "bookId": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+   "title": "Bountong's New Hat",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "8·22쪽 그림은 주인공이 아주 작게 그려져 hat·boy 가 잘 안 보인다.",
+     "evidence": "8·22쪽",
+     "suggestion": "가능하면 7쪽(소년이 더 큼)으로 대체."
+    }
+   ]
+  },
+  {
+   "bookId": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+   "title": "The Big Mess",
+   "slice": "s5",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "source_text_issue",
+     "index": null,
+     "problem": "4쪽 글에 각주 표시 \"*Marcha is yeast.\" 가 본문으로 들어 있어 낭독에 별표·각주가 섞인다. 제작자는 기록하지 않았다.",
+     "evidence": "4쪽 글",
+     "suggestion": "source_text_issue 로 기록하고 낭독용 글에서 각주를 분리한다."
+    },
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "8쪽은 창틀 그림 안에 인물이 작고 마르차가 작은 알갱이로만 보인다.",
+     "evidence": "8쪽",
+     "suggestion": "11쪽/9쪽 등으로 바꾸는 것이 낫다."
+    }
+   ]
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "slice": "s5",
+   "verdict": "pass",
+   "issues": []
+  }
+ ]
+}
