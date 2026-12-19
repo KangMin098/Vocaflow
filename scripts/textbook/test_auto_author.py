@@ -164,7 +164,7 @@ class TestAutoAuthor(unittest.TestCase):
         self.run_cli.assert_called_once()
 
     def test_no_launch_on_invalid_request(self):
-        for spec in [{**SPEC, "count": n} for n in (0, True, 4, 1.0)] + [
+        for spec in [{**SPEC, "count": n} for n in (0, True, 13, 1.0)] + [
             {**SPEC, "grade": "초1"}, {**SPEC, "level": "특급"},
             {**SPEC, "secret": "token"}, {**SPEC, "topic": "정원\n중단"},
         ]:

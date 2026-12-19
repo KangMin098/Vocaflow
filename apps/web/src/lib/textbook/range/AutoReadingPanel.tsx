@@ -14,9 +14,10 @@ const stages = {
   done: '사람 반영 완료',
   paused: '일시정지됨',
   blocked: '제작 중단',
+  partial: '부분 완료',
 }
 const editions = { student: '학생용', teacher: '교사용', a: '확인 A', b: '확인 B' }
-const specs = { grade: ['중1', '중2', '중3'], level: ['기초', '표준', '심화'], count: [1, 2, 3] } as const
+const specs = { grade: ['중1', '중2', '중3'], level: ['기초', '표준', '심화'], count: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } as const
 const labels = { grade: '학년', level: '난이도', count: '단원 수' }
 const engines: Record<string, string> = { codex: 'Codex', claude: 'Claude Code', system: '자동 검사', admin: '다른 관리자' }
 type Origin =
@@ -47,6 +48,8 @@ type Job = {
   updated: string
   canAccept: boolean
   canManage: boolean
+  canRework?: boolean
+  units?: { number: number; title: string; status: string; label: string; major: number; minor: number; open: string[] }[]
   files: string[]
   checked: number
   total: number
@@ -59,22 +62,51 @@ type Job = {
 }
 type Metrics = {
   derived: boolean
-  firstReview: { round: number; passed: number; total: number } | null
+  firstReview: { round?: number; passed: number; total: number } | null
   repairs: number
-  holds: { round: number; item: string; kind: string; text: string }[]
+  holds: { round?: number; unit?: number; stage?: string; grade?: string; item: string; kind: string; text: string }[]
   holdKinds: Record<string, number>
   timing: Record<string, number>
   elapsed: number
+  // Phase 3 orders (unit-level confirmation) add these.
+  units?: { total: number; confirmed: number; unconfirmed: number[] }
+  major?: number
+  minor?: number
+  selfChanges?: number
+  rechecks?: number
+  crossRounds?: number
+  holdGrades?: Record<string, number>
 }
-const steps: Record<string, string> = { writing: '작성', checking: '구조 검사', reviewing: '검수', repairing: '교정', printing: '출력' }
+const steps: Record<string, string> = {
+  plan: '단원 구성', writing: '작성', self: '자기 점검', checking: '구조 검사', reviewing: '검수', repairing: '교정',
+  minor: '해설 교정', recheck: '해설 재검수', cross: '교차 검사', printing: '출력',
+}
 function metricLine(m: Metrics) {
   const first = m.firstReview ? '첫 검수 통과 ' + m.firstReview.passed + '/' + m.firstReview.total : '첫 검수 기록 없음'
   const kinds = Object.entries(m.holdKinds).map(([kind, n]) => kind + ' ' + n).join(', ')
   const times = Object.entries(m.timing).filter(([key]) => key in steps).map(([key, s]) => steps[key] + ' ' + clock(Math.round(s))).join(' · ')
-  return [first, '교정 ' + m.repairs + '회', m.holds.length ? '보류 ' + m.holds.length + '건(' + kinds + ')' : '보류 없음',
-    times ? '단계 시간 ' + times : '단계 시간 기록 없음(이전 주문 · 파일에서 역산)'].join(' · ')
+  const unitWise = m.units !== undefined
+  return [
+    ...(m.units ? ['단원 확정 ' + m.units.confirmed + '/' + m.units.total] : []),
+    first,
+    unitWise ? '교정 ' + m.repairs + '회(major ' + (m.major ?? 0) + ' · minor ' + (m.minor ?? 0) + ')' : '교정 ' + m.repairs + '회',
+    ...(unitWise ? ['자기 점검 수정 ' + (m.selfChanges ?? 0) + '건', '교차 검사 ' + (m.crossRounds ?? 0) + '회'] : []),
+    m.holds.length ? '보류 ' + m.holds.length + '건(' + kinds + ')' : '보류 없음',
+    times ? (unitWise ? '단계 시간(단원 누적) ' : '단계 시간 ') + times : '단계 시간 기록 없음(이전 주문 · 파일에서 역산)',
+  ].join(' · ')
 }
-type Command = { action: 'list' } | { action: 'create'; spec: Spec } | { action: 'pause' | 'resume' | 'accept'; id: string }
+function holdLine(h: Metrics['holds'][number]) {
+  const text = h.text.replace(/^hold:\s*/, '')
+  return h.unit !== undefined
+    ? h.unit + '단원 ' + h.item + ' · ' + h.stage + ' · ' + h.grade + ' · ' + h.kind + ' — ' + text
+    : ((h.round ?? 0) + 1) + '차 검수 ' + h.item + ' · ' + h.kind + ' — ' + text
+}
+// Same figures as auto_pipeline.estimate (2026-12-19 measurements): two units at a time.
+function estimate(count: number) {
+  const waves = Math.ceil(count / 2)
+  return { low: waves * 150, limit: waves * 350 + 180 }
+}
+type Command = { action: 'list' } | { action: 'create'; spec: Spec } | { action: 'pause' | 'resume' | 'accept' | 'rework'; id: string }
 
 const control = 'min-h-11 min-w-0 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 text-sm text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-50'
 const button = control + ' font-semibold hover:bg-[var(--bg2)]'
@@ -123,7 +155,7 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="min-w-0 font-semibold [overflow-wrap:anywhere]">{spec.topic} · {spec.grade} {spec.level} · {spec.count}단원</h3>
         <span role="status" className={'rounded-full px-2.5 py-1 text-xs font-bold ' + (
-          stage === 'blocked' ? 'bg-rose-100 text-rose-900' : waiting || pause ? 'bg-amber-100 text-amber-900' : 'bg-teal-100 text-teal-900'
+          stage === 'blocked' || stage === 'partial' ? 'bg-rose-100 text-rose-900' : waiting || pause ? 'bg-amber-100 text-amber-900' : 'bg-teal-100 text-teal-900'
         )}>{stages[stage]}</span>
       </div>
       {spec.origin && <p className="text-xs font-semibold text-[var(--t2)] [overflow-wrap:anywhere]" data-origin={spec.origin.kind}>{originText(spec)}</p>}
@@ -135,11 +167,23 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
         {working && <span>자동 갱신 중</span>}
       </div>
       {job.total > 0 && <progress className="block h-2 w-full accent-teal-700" aria-label="확인 진행률" max={job.total} value={job.checked} />}
+      {job.units && job.units.length > 0 && (
+        <ol className="grid gap-1 text-xs sm:grid-cols-2 lg:grid-cols-3" aria-label="단원별 확정 상태" data-units>
+          {job.units.map(u => (
+            <li key={u.number} data-status={u.status} className={'min-w-0 rounded-[var(--r-md)] border px-2 py-1 [overflow-wrap:anywhere] ' + (
+              u.status === 'confirmed' ? 'border-teal-700/40' : u.status === 'unconfirmed' ? 'border-rose-700/50 font-semibold' : 'border-[var(--bd)]'
+            )}>
+              {u.number}단원 · {u.label}{u.title ? ' · ' + u.title : ''}{u.major + u.minor > 0 ? ' · 교정 major ' + u.major + ' · minor ' + u.minor : ''}
+              {u.open.length > 0 && ' · 미해결 ' + u.open.join(', ')}
+            </li>
+          ))}
+        </ol>
+      )}
       {job.metrics && (
         <details className="text-xs text-[var(--t2)] [overflow-wrap:anywhere]" data-metrics>
           <summary className="cursor-pointer">품질 지표 · {metricLine(job.metrics)}</summary>
           <ul className="mt-1 space-y-1">
-            {job.metrics.holds.map((h, i) => <li key={i}>{h.round + 1}차 검수 {h.item} · {h.kind} — {h.text.replace(/^hold:\s*/, '')}</li>)}
+            {job.metrics.holds.map((h, i) => <li key={i}>{holdLine(h)}</li>)}
           </ul>
         </details>
       )}
@@ -169,6 +213,8 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
       )}
       {waiting && <p>{job.canAccept ? 'AI 검수 기록을 확인한 뒤 사람 반영을 기록해 주세요. 외부 발행·학습자 공급 심사는 사람 반영 뒤 별도 절차입니다.' : '내부 파일은 지금 받을 수 있습니다. 사람 반영은 제작자와 다른 관리자 계정에서 기록합니다.'}</p>}
       {waiting && job.canAccept && <button type="button" disabled={busy} className={primary} onClick={() => send({ action: 'accept', id })}>사람 반영 기록</button>}
+      {stage === 'partial' && <p>확정 단원만으로는 요청 수량을 채운 것으로 표시하지 않습니다. 미확정 단원만 새로 만들며 확정 단원은 그대로 둡니다.</p>}
+      {job.canRework && <button type="button" disabled={busy} className={primary} onClick={() => send({ action: 'rework', id })}>미확정 단원 재제작</button>}
       {job.canManage && (working || pause) && <button type="button" disabled={busy} className={button} onClick={() => send({ action: pause ? 'resume' : 'pause', id })}>{pause ? '제작 재개' : '일시정지'}</button>}
       {readable && job.fileMark && <p className="text-xs font-semibold text-[var(--t2)]">파일 표기 · {job.fileMark}</p>}
       {readable && (
@@ -270,7 +316,7 @@ export function AutoReadingPanel() {
   }, [send])
 
   useEffect(() => {
-    if (!selected || busy || !stage || stage === 'blocked' || stage === 'done') return
+    if (!selected || busy || !stage || stage === 'blocked' || stage === 'partial' || stage === 'done') return
     const controller = new AbortController()
     let timer: number
     async function poll() {
@@ -341,6 +387,9 @@ export function AutoReadingPanel() {
           ))}
         </div>
         <button className={primary} disabled={busy || Boolean(hint) || missing} type="submit">{pending === 'create' ? '접수 중…' : '자동 제작 시작'}</button>
+        <p className="text-xs tabular-nums text-[var(--t2)] lg:col-span-3" data-estimate>
+          예상 {clock(estimate(draft.count).low)}~{clock(estimate(draft.count).limit)}(한도) · 단원 2개씩 동시 제작 · 통과한 단원은 확정 후 다시 검수하지 않음
+        </p>
         {topic && hint && <p id={hintId} className="text-xs text-[var(--t2)] lg:col-span-3">{hint}</p>}
       </form>
       <div className="flex items-end gap-2 border-t border-[var(--bd)] pt-3">

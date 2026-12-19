@@ -2,8 +2,14 @@
 
 The web route supplies an authenticated actor via stdin. One bounded supervisor
 per active order watches for pauses even while a CLI is busy. Never auto-publish.
+
+Orders made from phase 3 on are written, reviewed and confirmed one unit at a time
+(design v2 §3). Every step of every unit is a signed file, so a paused or crashed
+order replays its finished steps and continues where it stopped.
 """
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from copy import deepcopy
 from datetime import datetime, timezone
 import json
 import os
@@ -14,21 +20,27 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import traceback
 from uuid import uuid4, UUID
 
-from auto_pipeline import (REVIEW, FILES, FILE_MARK, ROLES, STATES, check_votes, classify, digest,
-                           inspect, require, review, spec_of, tasks, verify_files, verify_generation)
-from functools import partial
+from auto_pipeline import (REVIEW, CONCURRENT, FILES, FILE_MARK, REPAIRS, ROLES, ROLES_3, STATES, check_votes,
+                           classify, cross, digest, estimate, grade, inspect, recheck, require, review,
+                           single, spec_of, tasks, verify_files, verify_generation)
 
 HERE = Path(__file__).resolve()
 STUDIO = HERE.parents[2] / "work" / "everyen-studio"
 ROOT = STUDIO / "reading-jobs"
-LIMIT = 900
+LIMIT = 900             # orders made before phase 3 keep this stored limit
 ACTIVE = {"queued","writing","checking","reviewing","repairing","printing"}
+ENDED = ("blocked", "partial")
 READ = REVIEW["verify"]
 WRITE = REVIEW["signed"]
+SLOTS = ("1", "2", "A", "B")
+UNIT_STATUS = {"waiting": "대기", "writing": "작성", "self": "자기 점검", "checking": "구조 검사",
+               "reviewing": "검수", "repairing": "교정", "minor": "해설 교정", "recheck": "해설 재검수",
+               "confirmed": "확정", "unconfirmed": "미확정"}
 
 
 def now():
@@ -84,28 +96,41 @@ def read_state(folder, secret):
     return s
 
 
+def unit_board(folder, secret):
+    path = folder/"units.json"
+    return READ(path, secret) if path.is_file() else None
+
+
 def public(s, actor, secret):
     result = {k:s[k] for k in ("id","spec","stage","attempt","detail","created","updated","checked","total","elapsed","limit")}
     # The AI-reviewed edition is readable inside the admin console. A human accept is a
     # separate record for publication review and never a condition of the internal copy.
     state, label = STATES.get(s["stage"], ("", ""))
     result.update(canManage=actor==s["owner"], canAccept=actor!=s["owner"] and s["stage"]=="awaiting",
-                  files=sorted(FILES) if state else [], roles=ROLES, state=state, stateLabel=label, fileMark="")
+                  canRework=actor==s["owner"] and s["stage"]=="partial",
+                  files=sorted(FILES) if state else [], roles=ROLES_3 if s.get("pipeline")==3 else ROLES, state=state, stateLabel=label, fileMark="")
+    board = unit_board(ROOT/s["id"], secret)
+    if board:
+        result["units"] = board
     if state:
         directory = run_path(ROOT/s["id"],s["run"])
         record = READ(directory/"result.json",secret)
         require(digest(record)==s["digest"])
         # Report the footer that is actually printed in this edition's files.
         result["fileMark"] = FILE_MARK if record.get("grading")=="sets" else "내부용 시안 · 권리 확인 전 · 외부 발행 보류"
-        votes = record["review"]["votes"]
         units = record["units"]
         lengths = [len(re.findall(r"[a-zA-Z]+(?:['’-][a-zA-Z]+)*",t["text"].splitlines()[0]))
                    for _,t in tasks(units)]
-        result["proof"] = dict(digest=s["digest"], sessions=len(votes), passes=s["checked"],
+        if record.get("format") == 3:
+            sessions = sum(len(e["record"]["votes"]) + len(e["minor"]) for e in record["unitReviews"]) + 1
+            reason = record["cross"]["record"]["result"].get("reason", "")
+        else:
+            sessions = len(record["review"]["votes"])
+            reason = record["review"]["votes"][-1]["result"].get("reason", "")
+        result["proof"] = dict(digest=s["digest"], sessions=sessions, passes=s["checked"],
                                titles=[u["title"] for u in units], lengths=lengths,
-                               reason=votes[-1]["result"].get("reason","")[:2000],
-                               review="ai_independent", accepted=s["stage"]=="done")
-    if s["stage"] in STATES or s["stage"]=="blocked":
+                               reason=reason[:2000], review="ai_independent", accepted=s["stage"]=="done")
+    if s["stage"] in STATES or s["stage"] in ENDED:
         result["metrics"] = metrics(ROOT/s["id"], s, secret)
     return result
 
@@ -162,19 +187,80 @@ def passages(volumes):
     return [t["text"].splitlines()[0] for units in volumes for _, t in tasks(units)]
 
 
+def unit_keys(n):
+    return [f"{n}-{s}" for s in SLOTS]
+
+
+def unit_items(n, unit):
+    return dict(zip(unit_keys(n), [*unit["steps"], unit["a"], unit["b"]]))
+
+
+def changes(n, before, after):
+    """{item: changed fields} and whether the unit header changed."""
+    header = any(before[k] != after[k] for k in ("id", "title", "goal", "teach", "follow"))
+    old, new = unit_items(n, before), unit_items(n, after)
+    return {k: {f for f in old[k] if old[k][f] != new[k].get(f)} | (set(new[k]) ^ set(old[k]))
+            for k in old if old[k] != new[k]}, header
+
+
+def only_why(n, before, after, items):
+    """True when exactly the explanations of `items` changed and nothing else."""
+    found, header = changes(n, before, after)
+    return not header and set(found) == set(items) and all(f == {"why"} for f in found.values())
+
+
+def inspect_unit(spec, n, unit, prior):
+    found = inspect({**spec, "count": 1}, [unit], prior)
+    return {f"{n}-{k.split('-', 1)[1]}": v for k, v in found.items()}
+
+
 def validate_result(folder, s, secret):
     run = run_path(folder,s["run"])
     record = READ(run/"result.json",secret)
     require(record["publication"] is False)
     require(record["job"]==s["id"] and record["run"]==s["run"] and record["spec"]==s["spec"])
     units = record["units"]
-    # Editions signed before answer lists existed keep their two-line keys valid.
-    require(not inspect(s["spec"], units, passages(prior_units(s["spec"], secret)),
-                        legacy=record.get("grading") != "sets"))
-    verify_generation(units,record["author"])
-    require(not check_votes(record["review"], [k for k,_ in tasks(units)]))
+    prior = passages(prior_units(s["spec"], secret))
+    if record.get("format") == 3:
+        validate_units(s["spec"], record, prior)
+    else:
+        # Editions signed before answer lists existed keep their two-line keys valid.
+        require(not inspect(s["spec"], units, prior, legacy=record.get("grading") != "sets"))
+        verify_generation(units,record["author"])
+        require(not check_votes(record["review"], [k for k,_ in tasks(units)]))
     verify_files(run/"files",record["files"])
     return digest(record)
+
+
+def validate_units(spec, record, prior):
+    """Phase 3 edition: every unit carries its own three-session review, the minor
+    explanation fixes made after it with a separate recheck each, and the volume
+    passed one cross check on exactly these units."""
+    units = record["units"]
+    require(not inspect(spec, units, prior))
+    verify_generation(record["plan"], record["planProof"])
+    require(len(record["unitReviews"]) == spec["count"] == len(record["plan"]))
+    sessions = set()
+    for n, (entry, unit) in enumerate(zip(record["unitReviews"], units), 1):
+        require(entry["number"] == n)
+        current = entry["reviewed"]
+        verify_generation(current, entry["author"])
+        holds = check_votes(entry["record"], unit_keys(n))
+        require(all(grade(v) == "minor" for v in holds.values()))
+        sessions |= {v["session"].lower() for v in entry["record"]["votes"]}
+        pending = set(holds)
+        for fix in entry["minor"]:
+            require(pending and set(fix["items"]) == pending)
+            verify_generation(fix["unit"], fix["proof"])
+            require(only_why(n, current, fix["unit"], pending))
+            left = single(fix["record"], sorted(pending), "checks")
+            require(fix["record"]["session"].lower() not in sessions)
+            sessions.add(fix["record"]["session"].lower())
+            current, pending = fix["unit"], set(left)
+        require(not pending and current == unit)
+    final = record["cross"]
+    require(final["units"] == digest(units) and final["record"]["session"].lower() not in sessions)
+    require(not single(final["record"], [k for k, _ in tasks(units)], "holds"))
 
 
 def arrange(folder,s,secret):
@@ -198,6 +284,15 @@ def recover(folder,s,secret):
                 save(folder,s,secret,stage="paused",detail="실행기 종료 감지. 저장된 단계부터 재개할 수 있습니다.")
         except TimeoutError:
             pass
+
+
+def busy(actor, secret):
+    for path in ROOT.glob("*/job.json"):
+        other = read_state(path.parent, secret)
+        recover(path.parent, other, secret)
+        if other["owner"] == actor and other["stage"] in ACTIVE:
+            return True
+    return False
 
 
 def request(actor, data):
@@ -244,8 +339,9 @@ def request(actor, data):
             uid = str(uuid4())
             folder = ROOT/uid
             folder.mkdir()
+            low, limit = estimate(spec["count"])
             s = dict(id=uid,owner=actor,created=now(),spec=spec,attempt=0,checked=0,total=4*spec["count"],
-                     elapsed=0,limit=LIMIT)
+                     elapsed=0,limit=limit,estimate=low,pipeline=3)
             arrange(folder,s,secret)
             return public(s,actor,secret)
         uid = data["id"]
@@ -259,11 +355,18 @@ def request(actor, data):
             save(folder,s,secret,detail="일시정지 요청을 처리하고 있습니다.")
         elif action=="resume":
             require(actor==s["owner"] and s["stage"]=="paused" and s["elapsed"]<s["limit"])
-            for path in ROOT.glob("*/job.json"):
-                other = read_state(path.parent, secret)
-                recover(path.parent, other, secret)
-                if other["owner"] == actor and other["stage"] in ACTIVE:
-                    return {"error":"이미 제작 중인 주문이 있습니다. 기존 주문을 확인하세요."}
+            if busy(actor, secret):
+                return {"error":"이미 제작 중인 주문이 있습니다. 기존 주문을 확인하세요."}
+            arrange(folder,s,secret)
+        elif action=="rework":
+            # Remake the unconfirmed units only. Confirmed units stay fixed in the edition.
+            require(actor==s["owner"] and s["stage"]=="partial" and s.get("pipeline")==3)
+            open_units = [u for u in unit_board(folder, secret) or [] if u["status"] != "confirmed"]
+            require(open_units)
+            if busy(actor, secret):
+                return {"error":"이미 제작 중인 주문이 있습니다. 기존 주문을 확인하세요."}
+            s["reworks"] = s.get("reworks", 0) + 1
+            s["limit"] = s["elapsed"] + estimate(len(open_units))[1]
             arrange(folder,s,secret)
         elif action=="accept":
             if actor==s["owner"]:
@@ -334,7 +437,11 @@ def supervise(folder, run):
                     if (work/"pause").exists() or elapsed>=s["limit"]:
                         if child:
                             terminate(child)
-                        if elapsed>=s["limit"]:
+                        if elapsed>=s["limit"] and s.get("pipeline")==3:
+                            # Confirmed units stay fixed; only the rest is remade on request.
+                            save(folder,s,secret,**update,stage="partial",
+                                 detail="실행 시간 한도에 도달했습니다 · 확정 단원은 보존 · 요청 수량 미충족 · 미확정 단원만 재제작할 수 있습니다.")
+                        elif elapsed>=s["limit"]:
                             save(folder,s,secret,**update,stage="blocked",detail="주문 실행 시간 한도에 도달했습니다.")
                         else:
                             save(folder,s,secret,**update,stage="paused",detail="일시정지됨 · 현재 원고와 완료한 검수 기록 보존")
@@ -350,11 +457,11 @@ def supervise(folder, run):
                             update.update(stage="awaiting",digest=validate_result(folder,s,secret),
                                           detail="AI 독립 검수 완료 · Claude 3세션 전 문항 통과와 출력 검사 통과. "
                                                  "내부 열람·다운로드 가능(내부용 · AI 검수 · 외부 발행 보류). 사람 반영은 별도")
-                        elif update.get("stage")!="blocked":
+                        elif not (ended==0 and update.get("stage") in ENDED):
                             update.update(stage="paused",detail="실행기 오류로 중지했습니다. 환경 확인 후 재개하세요.")
                         save(folder,s,secret,**update)
                         return
-                    if update.get("stage")=="blocked":
+                    if update.get("stage") in ENDED:
                         update.pop("stage")
                     save(folder,s,secret,**update)
                 time.sleep(1)
@@ -368,88 +475,373 @@ def supervise(folder, run):
             if child:
                 terminate(child)
 
-def produce(folder,run,secret,generate,render,judge=review):
-    work=run_path(folder,run)
-    state=read_state(folder,secret)
-    require(state["run"]==run)
-    spec=spec_of(state["spec"])
-    attempt=0
-    checked=0
 
-    # Seconds per stage, kept across pause and resume of the same order.
-    clock=folder/"timing.json"
-    timing=READ(clock,secret) if clock.is_file() else {}
-    mark=[None,time.monotonic()]
+class Steps:
+    """Append-only signed step files. A replay returns stored results in order."""
 
-    def lap():
-        stage,since=mark
-        if stage:
-            timing[stage]=timing.get(stage,0)+round(time.monotonic()-since,1)
-            WRITE(clock,timing,secret)
-        mark[1]=time.monotonic()
+    def __init__(self, directory, secret):
+        directory.mkdir(parents=True, exist_ok=True)
+        self.dir, self.secret, self.k = directory, secret, 0
 
-    def progress(stage,detail):
-        lap()
-        mark[0]=stage if stage!="blocked" else None
-        WRITE(work/"progress.json",dict(stage=stage,detail=detail,attempt=attempt,checked=checked),secret)
+    def __call__(self, kind, make):
+        path = self.dir/f"step-{self.k:03d}.json"
+        self.k += 1
+        if path.is_file():
+            found = READ(path, self.secret)
+            require(found["kind"] == kind, "step order changed")
+            return found["data"]
+        data = make()
+        WRITE(path, dict(kind=kind, data=data), self.secret)
+        return data
 
-    def record(stage):
-        lap()
-        found=derive_metrics(folder,dict(attempt=attempt,elapsed=0,stage=stage),secret,timing=dict(timing))
-        WRITE(folder/"metrics.json",found,secret)
+
+def steps_of(folder, n, secret):
+    """Stored steps of one unit (n) or of the order (0), oldest first."""
+    directory = folder/("order" if n == 0 else "units")/("" if n == 0 else f"{n:02d}")
+    return [READ(p, secret) for p in sorted(directory.glob("step-*.json"))]
+
+
+class Engine:
+    """The real authors and reviewers. Tests pass an object with the same methods."""
+
+    TRANSIENT = (ValueError, RuntimeError, OSError, subprocess.SubprocessError, json.JSONDecodeError)
+
+    def __init__(self, spec, folder, secret, avoid):
+        from auto_author import author_unit, plan_units, revise_why
+        self.spec, self.folder, self.secret, self.avoid = spec, folder, secret, avoid
+        self.calls = dict(plan=plan_units, write=author_unit, revise=revise_why)
+        self.retries = 0
+
+    def again(self, call, *args, **kwargs):
+        # Transport failures and malformed replies are retried twice (design v2 §3-6),
+        # apart from content repairs; only a usable reply becomes a step file.
+        for attempt in range(3):
+            try:
+                return call(*args, **kwargs)
+            except self.TRANSIENT:
+                if attempt == 2:
+                    raise
+                self.retries += 1
+
+    def plan(self):
+        def one():
+            proofs = []
+            found = self.calls["plan"](self.spec, on_proof=proofs.append, avoid=self.avoid)
+            return found, proofs[0]
+        return self.again(one)
+
+    def write(self, n, plan, previous=None, issues=None):
+        def one():
+            proofs = []
+            unit = self.calls["write"](self.spec, n, plan, previous, issues, on_proof=proofs.append, avoid=self.avoid)
+            return unit, proofs[0]
+        return self.again(one)
+
+    def revise(self, n, unit, notes=None):
+        def one():
+            proofs = []
+            found, changed = self.calls["revise"](self.spec, n, unit, notes, on_proof=proofs.append)
+            return found, changed, proofs[0]
+        return self.again(one)
+
+    def review(self, n, unit):
+        # The block holds unit n only; other positions are placeholders never sent.
+        return self.again(review, self.spec, [unit] * self.spec["count"], self.folder/"reviews", self.secret, numbers={n})
+
+    def recheck(self, n, unit, notes):
+        items = {k: t for k, t in unit_items(n, unit).items() if k in notes}
+        return self.again(recheck, self.spec, items, notes, self.folder/"reviews", self.secret)
+
+    def cross(self, units):
+        return self.again(cross, self.spec, units, self.folder/"reviews", self.secret)
+
+
+class Unit:
+    """One unit through write → self-check → checks → review → repairs → confirmed."""
+
+    def __init__(self, n, order):
+        self.n, self.order = n, order
+        self.steps = Steps(order.folder/"units"/f"{n:02d}", order.secret)
+        self.content = self.proof = self.entry = None
+        self.status, self.open = "waiting", {}
+        self.budget = {k: dict(major=0, minor=0) for k in unit_keys(n)}
+        self.reworks = 0
+        self.m = dict(selfChanges=0, firstReview=None, major=0, minor=0, reviews=0, rechecks=0, holds=[])
+
+    def keep(self, found):
+        verify_generation(found["unit"], found["proof"])
+        self.content, self.proof = found["unit"], found["proof"]
+
+    def note(self, stage, issues):
+        for k, text in issues.items():
+            self.m["holds"].append(dict(unit=self.n, item=k, stage=stage, grade=grade(text) if text.startswith("hold:") else "major",
+                                        kind=classify(text), text=text[:1200]))
+
+    def charge(self, issues, kind):
+        if any(self.budget[k][kind] >= REPAIRS for k in issues):
+            return False
+        for k in issues:
+            self.budget[k][kind] += 1
+        self.m[kind] += 1
+        return True
+
+    def rework(self, issues):
+        """After an admin asked for a remake, start the held items over with fresh budgets."""
+        if self.order.reworks <= self.reworks:
+            return False
+        self.steps("rework", lambda: dict(issues=issues))
+        self.reworks += 1
+        self.budget = {k: dict(major=0, minor=0) for k in unit_keys(self.n)}
+        return True
+
+    def mark(self, status):
+        self.status = status
+        self.order.mark(self.n, status)
+
+    def run(self, opening=None):
+        n, s, o = self.n, self.steps, self.order
+        if self.content is None:
+            self.mark("writing")
+            self.keep(s("write", lambda: dict(zip(("unit", "proof"), o.engine.write(n, o.plan)))))
+            self.mark("self")
+            before, made = self.content, self.proof
+            def check():
+                # The self-check has no pass authority. A failed or malformed one keeps the draft.
+                try:
+                    return dict(zip(("unit", "changes", "proof"), o.engine.revise(n, before)))
+                except (ValueError, RuntimeError, OSError, subprocess.SubprocessError):
+                    return dict(unit=before, changes={}, proof=made, failed=True)
+            found = s("self", check)
+            require(found["unit"] == before or only_why(n, before, found["unit"], found["changes"]))
+            self.keep(found)
+            self.m["selfChanges"] += len(found["changes"])
+            self.m["selfFailed"] = self.m.get("selfFailed", 0) + bool(found.get("failed"))
+        pending = dict(opening or {})
+        while True:
+            if pending:
+                if not self.charge(pending, "major"):
+                    if self.rework(pending):
+                        continue
+                    return self.fail(pending)
+                self.mark("repairing")
+                before, asked = self.content, dict(pending)
+                found = s("major", lambda: dict(zip(("unit", "proof"), o.engine.write(n, o.plan, before, asked))))
+                changed, header = changes(n, before, found["unit"])
+                # Items outside the holds never change. An unchanged rewrite is simply held again.
+                require(set(changed) <= set(asked) and (not header or len(asked) == 4), "unexpected repair scope")
+                self.keep(found)
+                pending = {}
+            self.mark("checking")
+            issues = s("inspect", lambda: inspect_unit(o.spec, n, self.content, o.prior))
+            if issues:
+                self.note("구조 검사", issues)
+                pending = issues
+                continue
+            self.mark("reviewing")
+            reviewed = self.content
+            found = s("review", lambda: dict(zip(("record", "holds"), o.engine.review(n, reviewed))))
+            holds = check_votes(found["record"], unit_keys(n))
+            require(holds == found["holds"])
+            self.m["reviews"] += 1
+            if self.m["firstReview"] is None:
+                self.m["firstReview"] = dict(passed=4 - len(holds), total=4)
+            self.note("검수", holds)
+            self.entry = dict(number=n, reviewed=reviewed, author=self.proof, record=found["record"], minor=[])
+            majors = {k: v for k, v in holds.items() if grade(v) == "major"}
+            notes = {k: v for k, v in holds.items() if k not in majors}
+            if majors:
+                # The whole unit is reviewed again after a major repair, so minor notes
+                # found in the same round ride along as part of that repair.
+                pending = holds
+                continue
+            escalate = False
+            while notes:
+                if not self.charge(notes, "minor"):
+                    break
+                self.mark("minor")
+                before, asked = self.content, dict(notes)
+                def fix():
+                    try:
+                        return dict(zip(("unit", "changes", "proof"), o.engine.revise(n, before, asked)))
+                    except (ValueError, RuntimeError, OSError, subprocess.SubprocessError):
+                        return dict(failed=True)
+                found = s("minor", fix)
+                if found.get("failed"):
+                    # No usable explanation fix: remake the item in full instead.
+                    escalate = True
+                    break
+                require(only_why(n, before, found["unit"], asked))
+                self.keep(found)
+                self.mark("recheck")
+                fixed = self.content
+                checked = s("recheck", lambda: dict(zip(("record", "holds"), o.engine.recheck(n, fixed, asked))))
+                left = single(checked["record"], sorted(asked), "checks")
+                require(left == checked["holds"])
+                self.m["rechecks"] += 1
+                self.entry["minor"].append(dict(items=sorted(asked), unit=fixed, proof=self.proof,
+                                                changes=found["changes"], record=checked["record"]))
+                # A recheck only looks at explanations, so what it holds stays minor.
+                notes = {k: f"hold: [minor] {re.sub(r'^hold:\s*(\[minor\]\s*)?', '', v, flags=re.I)}" for k, v in left.items()}
+                self.note("해설 재검수", notes)
+            else:
+                return self.ok()
+            if escalate:
+                pending = notes
+                continue
+            # Minor budget spent: the item is remade in full after an admin rework.
+            if self.rework(notes):
+                pending = notes
+                continue
+            return self.fail(notes)
+
+    def ok(self):
+        self.open = {}
+        self.mark("confirmed")
+        return True
+
+    def fail(self, issues):
+        self.open = dict(issues)
+        self.mark("unconfirmed")
+        return False
+
+
+class Order:
+    def __init__(self, folder, run, secret, engine, render):
+        self.folder, self.secret, self.engine, self.render = folder, secret, engine, render
+        state = read_state(folder, secret)
+        require(state["run"] == run and state.get("pipeline") == 3)
+        self.state, self.work = state, run_path(folder, run)
+        self.spec = spec_of(state["spec"])
+        self.reworks = state.get("reworks", 0)
+        self.prior = passages(prior_units(self.spec, secret))
+        self.lock = threading.Lock()
+        clock = folder/"timing.json"
+        self.timing = READ(clock, secret) if clock.is_file() else {}
+        self.since = {}
+        self.plan = None
+        self.units = []
+        self.cross_rounds = 0
+
+    def mark(self, n, status):
+        """Record a unit's activity, stage seconds and the public unit board."""
+        with self.lock:
+            stamp = time.monotonic()
+            last = self.since.get(n)
+            if last and last[0] not in ("confirmed", "unconfirmed", "waiting"):
+                self.timing[last[0]] = round(self.timing.get(last[0], 0) + stamp - last[1], 1)
+                WRITE(self.folder/"timing.json", self.timing, self.secret)
+            self.since[n] = (status, stamp)
+            self.publish()
+
+    def publish(self, stage=None, detail=None):
+        units = self.units
+        done = sum(u.status == "confirmed" for u in units)
+        if units:
+            board = [dict(number=u.n, title=(self.plan or [{}] * len(units))[u.n - 1].get("title", ""),
+                          status=u.status, label=UNIT_STATUS[u.status], major=u.m["major"], minor=u.m["minor"],
+                          open=sorted(u.open)) for u in units]
+            WRITE(self.folder/"units.json", board, self.secret)
+        if stage is None:
+            busy = {u.status for u in units}
+            stage = next((st for st, group in (("repairing", {"repairing", "minor"}), ("reviewing", {"reviewing", "recheck"}),
+                                                ("writing", {"writing", "self"}), ("checking", {"checking"}))
+                          if busy & group), "writing")
+            moving = [f"{u.n}단원 {UNIT_STATUS[u.status]}" for u in units if u.status not in ("waiting", "confirmed", "unconfirmed")]
+            detail = f"단원 확정 {done}/{self.spec['count']}" + (" · " + ", ".join(moving) if moving else "")
+        attempt = sum(u.m["major"] + u.m["minor"] for u in units)
+        WRITE(self.work/"progress.json", dict(stage=stage, detail=detail, attempt=attempt, checked=4 * done), self.secret)
+
+    def phase(self, name, detail):
+        with self.lock:
+            stamp = time.monotonic()
+            last = self.since.get(0)
+            if last:
+                self.timing[last[0]] = round(self.timing.get(last[0], 0) + stamp - last[1], 1)
+                WRITE(self.folder/"timing.json", self.timing, self.secret)
+            self.since[0] = (name, stamp) if name else None
+            if name:
+                self.publish({"plan": "writing", "cross": "reviewing", "printing": "printing"}[name], detail)
+
+    def metrics(self, finished):
+        holds = [h for u in self.units for h in u.m["holds"]] + self.cross_holds
+        kinds, grades = {}, {}
+        for h in holds:
+            kinds[h["kind"]] = kinds.get(h["kind"], 0) + 1
+            grades[h["grade"]] = grades.get(h["grade"], 0) + 1
+        firsts = [u.m["firstReview"] for u in self.units if u.m["firstReview"]]
+        total = lambda key: sum(u.m[key] for u in self.units)
+        found = dict(version=3, derived=False,
+                     units=dict(total=self.spec["count"], confirmed=sum(u.status == "confirmed" for u in self.units),
+                                unconfirmed=[u.n for u in self.units if u.status == "unconfirmed"]),
+                     firstReview=dict(passed=sum(f["passed"] for f in firsts), total=sum(f["total"] for f in firsts)) if firsts else None,
+                     repairs=total("major") + total("minor"), major=total("major"), minor=total("minor"),
+                     selfChanges=total("selfChanges"), selfFailed=sum(u.m.get("selfFailed", 0) for u in self.units),
+                     transientRetries=getattr(self.engine, "retries", 0),
+                     reviewRounds=total("reviews"), rechecks=total("rechecks"),
+                     crossRounds=self.cross_rounds, reworks=self.reworks, holds=holds, holdKinds=kinds, holdGrades=grades,
+                     timing=dict(self.timing), elapsed=0, finished=finished)
+        WRITE(self.folder/"metrics.json", found, self.secret)
         return found
 
-    previous=None
-    issues=None
-    prior=passages(prior_units(spec,secret))
-    while True:
-        draft=folder/f"draft-{attempt}.json"
-        if not draft.exists():
-            proofs=[]
-            if attempt:
-                progress("repairing",f"보류 항목 {len(issues)}개를 Codex가 수정 중입니다.")
-            else:
-                progress("writing","Codex가 새 영문 지문과 선택지, 근거 및 해설을 작성 중입니다.")
-            units=generate(spec,previous,issues,on_proof=proofs.append)
-            require(len(proofs)==1)
-            verify_generation(units,proofs[0])
-            if previous:
-                old=dict(tasks(previous))
-                current=dict(tasks(units))
-                require(set(old)==set(current))
-                require(all((old[k]!=current[k])==(k in issues) for k in old),"unexpected repair scope")
-            WRITE(draft,dict(job=state["id"],spec=spec,units=units,author=proofs[0]),secret)
-        saved=READ(draft,secret)
-        require(saved["job"]==state["id"] and saved["spec"]==spec)
-        units=saved["units"]
-        verify_generation(units,saved["author"])
-        progress("checking","수량·길이·중복·정답 기호와 지문 속 근거를 검사 중입니다.")
-        issues=inspect(spec,units,prior)
-        if not issues:
-            progress("reviewing","Claude Code가 정답을 가린 두 풀이와 원고를 대조합니다.")
-            review_record,issues=judge(spec,units,folder/"reviews",secret)
-            require(issues==check_votes(review_record,[k for k,_ in tasks(units)]))
-            checked=state["total"]-len(issues)
-            WRITE(folder/f"review-{attempt}.json",dict(units=digest(units),record=review_record),secret)
-        if not issues:
-            break
-        WRITE(folder/f"issues-{attempt}.json",dict(units=digest(units),issues=issues),secret)
-        if attempt==2:
-            progress("blocked","교정 2회 후 보류 · "+" / ".join(k+" "+v[:100] for k,v in issues.items())[:400])
-            record("blocked")
-            return
-        previous=units
-        attempt+=1
-        checked=0
-    progress("printing","인쇄용 PDF와 HTML을 만들고 학생용 정답 노출과 페이지를 확인합니다.")
-    output=work/"files"
-    output.mkdir()
-    files=render(spec,units,output)
-    verify_files(output,files)
-    found=record("awaiting")
-    WRITE(work/"result.json",dict(job=state["id"],run=run,spec=spec,units=units,
-          author=saved["author"],review=review_record,files=files,publication=False,roles=ROLES,
-          grading="sets",metrics=found),secret)
+    def produce(self):
+        orders = Steps(self.folder/"order", self.secret)
+        self.cross_holds = []
+        self.phase("plan", "Codex가 단원별 상황을 나눕니다.")
+        found = orders("plan", lambda: dict(zip(("plan", "proof"), self.engine.plan())))
+        verify_generation(found["plan"], found["proof"])
+        require(len(found["plan"]) == self.spec["count"])
+        self.plan, plan_proof = found["plan"], found["proof"]
+        self.units = [Unit(n, self) for n in range(1, self.spec["count"] + 1)]
+        self.phase(None, None)
+        self.publish()
+        openings = {u.n: None for u in self.units}
+        while True:
+            with ThreadPoolExecutor(CONCURRENT) as pool:
+                list(pool.map(lambda u: u.run(openings[u.n]), [u for u in self.units if u.n in openings]))
+            failed = [u.n for u in self.units if u.status == "unconfirmed"]
+            if failed:
+                self.publish("partial", f"부분 완료 · 확정 {self.spec['count'] - len(failed)}/{self.spec['count']}단원 · "
+                                        f"미확정 {', '.join(map(str, failed))}단원. 요청 수량 미충족 · 미확정 단원만 재제작할 수 있습니다.")
+                self.metrics(False)
+                return
+            contents = [u.content for u in self.units]
+            # Volume cross check once all units are confirmed (design v2 §3-5).
+            self.phase("cross", "모든 단원 확정 · 권 전체 중복·정답 누출·난도 흐름을 교차 검사합니다.")
+            holds = inspect(self.spec, contents, self.prior)
+            stage = "교차 구조"
+            if not holds:
+                checked = orders("cross", lambda: dict(zip(("record", "holds"), self.engine.cross(contents))))
+                holds = single(checked["record"], [k for k, _ in tasks(contents)], "holds")
+                require(holds == checked["holds"])
+                self.cross_rounds += 1
+                final = dict(units=digest(contents), record=checked["record"])
+                stage = "교차 검사"
+            for k, text in holds.items():
+                self.cross_holds.append(dict(unit=int(k.split("-")[0]), item=k, stage=stage, grade="major",
+                                             kind=classify(text), text=text[:1200]))
+            self.phase(None, None)
+            if not holds:
+                break
+            openings = {}
+            for k, text in holds.items():
+                openings.setdefault(int(k.split("-")[0]), {})[k] = text
+            for u in self.units:
+                if u.n in openings:
+                    u.status = "waiting"
+        self.phase("printing", "인쇄용 PDF와 HTML을 만들고 학생용 정답 노출과 페이지를 확인합니다.")
+        output = self.work/"files"
+        output.mkdir()
+        files = self.render(self.spec, contents, output)
+        verify_files(output, files)
+        self.phase(None, None)
+        found = self.metrics(True)
+        WRITE(self.work/"result.json", dict(job=self.state["id"], run=self.state["run"], spec=self.spec, units=contents,
+              plan=self.plan, planProof=plan_proof, unitReviews=[u.entry for u in self.units], cross=final,
+              files=files, publication=False, roles=ROLES_3, grading="sets", format=3, metrics=found), self.secret)
+
+
+def produce(folder, run, secret, engine, render):
+    Order(folder, run, secret, engine, render).produce()
 
 
 def backfill():
@@ -488,7 +880,6 @@ def main():
         supervise(folder,run)
     elif mode=="work":
         bind_descendants()
-        from auto_author import author
         from auto_print import render
         # Never run AI sessions in the application tree or in a secrets directory.
         with tempfile.TemporaryDirectory() as tmp:
@@ -496,10 +887,14 @@ def main():
             try:
                 os.chdir(tmp)
                 secret=key()
-                earlier=prior_units(read_state(folder,secret)["spec"],secret)
+                state=read_state(folder,secret)
+                earlier=prior_units(state["spec"],secret)
                 avoid=[dict(title=u["title"],texts=[t["text"] for t in (*u["steps"],u["a"],u["b"])])
                        for units in earlier for u in units]
-                produce(folder,run,secret,partial(author,avoid=avoid),render)
+                if state.get("pipeline")==3:
+                    produce(folder,run,secret,Engine(spec_of(state["spec"]),folder,secret,avoid),render)
+                else:
+                    raise RuntimeError("orders made before phase 3 cannot be resumed")
             finally:
                 os.chdir(cwd)
 
