@@ -1,0 +1,2197 @@
+{
+ "method": "tail-noise-trim-20261219",
+ "note": "TTS RIFF 응답의 data 뒤 덩이를 PCM 으로 읽어 붙은 끝 잡음(약 0.16초)을 잘라 낸 새 파일. 말소리 바이트는 그대로(다시 키우기 없음). 옛 파일은 남긴다.",
+ "verify": "keptSha=newDataSha(남긴 원본 바이트 그대로) · dataDelta=removedBytes · endsWithNoise=false · 남은 서명 0",
+ "files": [
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/0793464b-8211-455e-963f-045fc98ce301/p10s2-clear.wav",
+   "to": "/kids/media/narr/0793464b-8211-455e-963f-045fc98ce301/p10s2-clear-clean.wav",
+   "from_sha256": "ffc98b1f6fb6e196ac9c3f9df5d94e06b5abf33089330cd09993013ae16da5fa",
+   "to_sha256": "cf4aeead7787c0d10c1fac7b93f71a933f796439fce4c6a0809bc08c24e8a960",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     68474,
+     72332,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "578b07f9fc149daea2b3dfb3b7f8e0c9e06130b9824f2e9e9aa0ec459854158f",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/0793464b-8211-455e-963f-045fc98ce301/page-10-clear.wav",
+   "to": "/kids/media/narr/0793464b-8211-455e-963f-045fc98ce301/page-10-clear-clean.wav",
+   "from_sha256": "3bf7664872de900f87c2ab3118bb331f59b813bec47e87c136d2e70e173d210b",
+   "to_sha256": "dca10fbfa9835454dfdf08e5c7e20f7329892a39b7f00e830cff60f3e6ac59b7",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     68432,
+     72290,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "48474ed61be108e8d5c49b68e882a71c22e777129d8f04b708faf08fe115eb58",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p10s2-clear.wav",
+   "to": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p10s2-clear-clean.wav",
+   "from_sha256": "cae4a426b31e92cb6339624b9180957f90ddb73a1d714b5bb7ce6057aac1defb",
+   "to_sha256": "ccaf4025083f8d0e09c671340183e1c58a56d067ffb01180473460b1b7d3b84f",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     55632,
+     59490,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "708ac69cf9b6cadc2bd814e96243753bfcc051b5dce0d06f4908402c2ac3bd6b",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s3-clear.wav",
+   "to": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s3-clear-clean.wav",
+   "from_sha256": "afa789d48d36a28e83a811e6c26608be5dd0515a6cd0a511da3dee42c201e17e",
+   "to_sha256": "ae83f7153f97743982007d130258d0851f8f71184a3c867f2e7da1cd1556a1c9",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     29459,
+     33317,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "9cd3529ee3b0e7245ad0b5884ea5c466f4e14ae34276c3b4c9fee59f50180d23",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/page-10-clear.wav",
+   "to": "/kids/media/narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/page-10-clear-clean.wav",
+   "from_sha256": "bfd04929dd7fdde16b2c74e55f428185c8621b7e43375e7fbd952bf671dd90cf",
+   "to_sha256": "d574fc26a4d0b8fee36cdaab1e05af25356616a83e9c86bbbba5ac597aa08eeb",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     124159,
+     128017,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "6bc3d5ea357010dacae642c861609f78ad6c4658869a81d46ab1135901caffd8",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p11s5-clear.wav",
+   "to": "/kids/media/narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p11s5-clear-clean.wav",
+   "from_sha256": "00d8fbe6d1a49e3259b9d7bc194ef686de436be5a8669fe0e057cbb9323e4526",
+   "to_sha256": "1c867c490f2fbe35195982fe4556e936258c3f4c21fe0a9d6b364b544a016041",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     103269,
+     107127,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "2a98a70b30b8b9996a11cd0df1cc6ff5441e6eae68196152fc9e4895c476e52f",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p11s6-clear.wav",
+   "to": "/kids/media/narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p11s6-clear-clean.wav",
+   "from_sha256": "5949fba73d2f1c7843c813abea8b1fce3cd5558747ce1b08088371722521ebae",
+   "to_sha256": "3137766d4efbd431c3cc4a0c358736d14d6d65bb9a4521cd78491f2999da07a0",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     204629,
+     208487,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "dc54ad7e10b8e67739aeeefc411c4f57d427c0bd1e00294c8cfaa866e55d4648",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/p12s3-clear.wav",
+   "to": "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/p12s3-clear-clean.wav",
+   "from_sha256": "90214a09e5e7bcb1c66ae2ede806ba792d3fc5faa5ca92bd4062d2e98e300236",
+   "to_sha256": "cbc2916a9ea81519d820831fad8d08304981244636bd2af6117d45b6f2215594",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     64282,
+     68140,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "f0a75376c5330bf5861b280a9691171d4984cf5007637e1a13efe7b5d3797aa4",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/page-12-clear.wav",
+   "to": "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/page-12-clear-clean.wav",
+   "from_sha256": "ae892df3e232dfb866b392604e795d8e4e54bed7126732d8b15cdf1358210399",
+   "to_sha256": "153bd5a23a46e55aa66bfd05ae60c3c766faa1f0ea8623b302d871c49d2758f4",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     225409,
+     229267,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "e07c0a878967794ad9780ddee255824de319217585facfe5b508d4140d8d9949",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/p08s3-clear.wav",
+   "to": "/kids/media/narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/p08s3-clear-clean.wav",
+   "from_sha256": "e07e5cfa329ba72faad4d3d45ae59f7a6435e5ca71f01af5402ac336b25e9e21",
+   "to_sha256": "b7daa180bcd2ae50704ab266bc1a792f76c4c52bd411fd8639ef8e5a0768567b",
+   "removed_samples": 3114,
+   "removed_bytes": 6228,
+   "data_delta": 6228,
+   "ranges": [
+    [
+     55902,
+     59016,
+     "tail"
+    ]
+   ],
+   "kept_data_sha256": "94b5976d356048da43cb368c10ccda9a3a373b7494a8701cc78f1976b5d40de5",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/p10s4-clear.wav",
+   "to": "/kids/media/narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/p10s4-clear-clean.wav",
+   "from_sha256": "2ca4a49fc0679924fdd2df80155f70aca7934844c3adb4451589bde7d710e386",
+   "to_sha256": "390a7a3b44cd6dd80761ca78d5bd5a1bf3e9b8ba5a04caeecb287cd5fe271d81",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     92119,
+     95977,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "0a9f70a0fc23cc3526a604aa9a21003cccf77fb222e795f4812731405c6e02e0",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/page-08-clear.wav",
+   "to": "/kids/media/narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/page-08-clear-clean.wav",
+   "from_sha256": "72fdccd2d0c955264ecf22f49f92c6f596d8e15f7813e02642e2cd89a109150d",
+   "to_sha256": "f9e703d3fa63c292bf867b28357cad4cc84dd766613f5150a79d0fc0dc9a0e26",
+   "removed_samples": 3113,
+   "removed_bytes": 6226,
+   "data_delta": 6226,
+   "ranges": [
+    [
+     231258,
+     234371,
+     "tail"
+    ]
+   ],
+   "kept_data_sha256": "c4e2db1f1fcf9df502afde72b87476eb10b4f0dd41104c32fc65f275ebd2a8fe",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/page-10-clear.wav",
+   "to": "/kids/media/narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/page-10-clear-clean.wav",
+   "from_sha256": "0d60a9eab37aa26fd0fc97ae0a6c09cae7ad2df473ce7c653e2b81c8390e846f",
+   "to_sha256": "6ab76621f7362e560e3aee1db03ac3368f916044d32be8d019767f8197601863",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     467371,
+     471229,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "376726be2dc28e9aa2e1237c8d8211150c8ced0d7323b3453093b4e519aff1a8",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p08s2-clear.wav",
+   "to": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p08s2-clear-clean.wav",
+   "from_sha256": "c086f9a94b5fea3204aa7497b0053f95b411ee4121aa252b6cd5a47ccaaad9e2",
+   "to_sha256": "20f29dfb14a31951d6656d51347898bc3754668cec4ab7d9da7d6b42f2b8e50a",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     101772,
+     105630,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "b20fb53f0f04a936727af945c85d91ca3b414e902a160ec64a2ab9b3355427ae",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p09s1-clear.wav",
+   "to": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p09s1-clear-clean.wav",
+   "from_sha256": "f5bf8932ad5975bcaa44b6191896ff0d1976a9e25475191aef9cf2a898a3b322",
+   "to_sha256": "19e44fa205d1cccf6c14b3aa9c3c55d334652e1b82abeb78bc2c67363f042aa1",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     65967,
+     69825,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "6bbb56ded139cf9a719b7308b218c7908f3e49ebd8062af929e0dd440e871090",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p10s2-story.wav",
+   "to": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p10s2-story-clean.wav",
+   "from_sha256": "8d66b605939c93c3be9c491b1ecda073de698f0902d6948f68fad05a31e9c8e7",
+   "to_sha256": "04dd7b2a893f230a5f2813d3b6ad43f8f9876d0c8de2b6954d2ebb9051e66124",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     99272,
+     103130,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "cac46e37c1fc143f6678d8177b1a1b11d41cd0808cc4227d36a80f308e32d149",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p12s2-clear.wav",
+   "to": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p12s2-clear-clean.wav",
+   "from_sha256": "406f6730d895f3ffc11744ed2b97f2a035a1fb6042fed09c315495b17bee12e5",
+   "to_sha256": "f47c89ee1faa0b792ef61dde6a66efccfb901bfdb6aa66ec42bffb6f79a417f8",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     67627,
+     71485,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "6e303ec3fa0ef564c510ae65bb9912c384d0d3580d9c09aacdad53b5711d1737",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p12s2-story.wav",
+   "to": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/p12s2-story-clean.wav",
+   "from_sha256": "90e680f21f170ecc0eb83f7634927bef5993113e4960427329070d4abcece997",
+   "to_sha256": "45a0374abc2445a2505f9e7439be4b0aeb8e7cbcba2132bd8604fafcac0a96f5",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     53466,
+     57324,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "95caa379de51b1de7c7076049181f94232bb1469417b9892eb0af940330b2f76",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/page-08-clear.wav",
+   "to": "/kids/media/narr/8eac6478-452e-48ab-8373-567159745c22/page-08-clear-clean.wav",
+   "from_sha256": "da8206e6163be114c9a7ed7698de220b7ce112b8ab62cfea27afbda4ca6ed59f",
+   "to_sha256": "b315ca08546a1556b279c399189424731804f248a48471eb9106c0922c76ad76",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     157374,
+     161232,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "3865f96a286d74c9971a78094b4c03c68c6d707c9f3a93bfd79804b296a88d62",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s4-story.wav",
+   "to": "/kids/media/narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s4-story-clean.wav",
+   "from_sha256": "c798aff368e469462a4c2536580a6bad6360bf9b5bfa640590b96d06cfe36498",
+   "to_sha256": "51f6e04d0a3ae32c60f6e721bad018b90388a06af833428233a5dec5ee7651e8",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     139440,
+     143298,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "4193623fc8905fb752f3ee546fe7baae720d7e6ad6ef687e1436188325e428eb",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s5-story.wav",
+   "to": "/kids/media/narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s5-story-clean.wav",
+   "from_sha256": "888cd2bcaff113b2416653f5d864680d7e9d7b4cba2c63eac1bd09ab03003d63",
+   "to_sha256": "b07a48afa069be2746d7b196b015b052f238e4b765ba1b12420cee11fcc8caef",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     132240,
+     136098,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "3d2adb84831c64bbc56284b1b3618ee8e7681879fdc3e43e4c8cd03ab764e6ee",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p10s2-clear.wav",
+   "to": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p10s2-clear-clean.wav",
+   "from_sha256": "9faa8e2a7951143f119d97db9cd72ff58d89893fdb0c2cfc7cf4180c296bd364",
+   "to_sha256": "c303514c16a5589ab86881657a987a0b4e8f76c2a854d9581433553e5acb9899",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     47641,
+     51499,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "7a3acfcc109fb0fc7e1439d0ed8dca3455c233ddbd928c8d6d593ae072c8d002",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p10s2-story.wav",
+   "to": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p10s2-story-clean.wav",
+   "from_sha256": "80dea233e5217da11bd803bb611d534ebe03e1fbb0834af9b0a17115983b8fba",
+   "to_sha256": "ff3c24e2963d2946edaf3bd060a9b9632ed63a764734ba52bcd1bf2652552c7a",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     49807,
+     53665,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "e965eae4a6f371ec06ae630c439377b328c4a500baf51b691a523ca2a76e8f4e",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p12s2-clear.wav",
+   "to": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p12s2-clear-clean.wav",
+   "from_sha256": "43c78325530faaafac9af71157755a52620a1c20d4e56317716c8e93593d8ae8",
+   "to_sha256": "66ce8a6fafe33f5377a70f74457243d392b54ce0d2eb2c8f4ef89e3120e721c5",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     46713,
+     50571,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "485bbcef45319fd339781fc32520a356b9bb3bec75f32c9e08427b4f775cba57",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p12s2-story.wav",
+   "to": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p12s2-story-clean.wav",
+   "from_sha256": "23dede604fb08a830b2d13cf7659e148f98d52dc1ba59f09c20d58b694974d75",
+   "to_sha256": "465257360292b103c4e244504a0129c7e8fc87ee0d47a72cde2d58edf7dd8a8b",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     40469,
+     44327,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "a454c5af476e77d1d68d79f5cc9b70ac4346bfc04c9669eea2795ea582f8834f",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/page-10-clear.wav",
+   "to": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/page-10-clear-clean.wav",
+   "from_sha256": "72d2f26cf19a1a514d2ac0a3f625ba09ba4d6079acc2f4858b46af30073fa816",
+   "to_sha256": "f186a7666113ae0253b50c33e971b7e5feeaa99255deb696fc942915627c5396",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     98622,
+     102480,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "086694e1da14d11e227d8a5122577e34723bcfda7e9b4454f9d260d6d59f3110",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/page-10-story.wav",
+   "to": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/page-10-story-clean.wav",
+   "from_sha256": "b269e7130bfb4512b7c6afb3fd8cdba3bd9f2cf3880a00a84773023532b3323c",
+   "to_sha256": "1136fa57efcbfc8faba86dfe5258fac2894d013db95d0ce909d3a233b79a8cdf",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     103432,
+     107290,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "87b98237e80a83626cbcdb616bcaecd10eee02baf04b5c2cd8ad50cdb7c9af00",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/page-12-clear.wav",
+   "to": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/page-12-clear-clean.wav",
+   "from_sha256": "41366ed70d3b0d35c2465410b13930b3379af81e46e26b399681d84b2c833665",
+   "to_sha256": "0ed30c9c40a394e5180039d65510f9fb0b0ce04aff41ba34c07b2a3c6eee831a",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     188384,
+     192242,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "dca32e0b94cd80988dbf1798781d99f88a27194bc23ce10bd38ae2ce4a44665f",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p11s2-clear.wav",
+   "to": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p11s2-clear-clean.wav",
+   "from_sha256": "b93b94a036954c9f7bcd77f08a2525d9389b9cce9e7adc6b67f15c968aff9b9c",
+   "to_sha256": "550b7bef961d7f9c9467f8344a34219d8ce95aaef5ec51460eb345f7fa87acf5",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     76865,
+     80723,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "0a10d29cedbfe5f130e36e6da6ad4529c59790821397173f59b646e37ea44333",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p11s4-clear.wav",
+   "to": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p11s4-clear-clean.wav",
+   "from_sha256": "7090256be72910686196f973d1c09ed4fc46d381c6018fc8249e4d4877d6dde4",
+   "to_sha256": "775c25813b9749fa775929aee9f185c3d18b407b9857dcd9a9db501d0fb9d05a",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     89416,
+     93274,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "af0a2fa81ebb7e075ea711da60cbb60a96859c80f832c54e78b821e6de054963",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p12s1-clear.wav",
+   "to": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p12s1-clear-clean.wav",
+   "from_sha256": "fb09ee5b99d4ba4f9fcc51c7dcd5be4292339dddc50a1ecbabbf04d02aa06d40",
+   "to_sha256": "791e5ea1384d472351896ad500db11c4049194bc6653a12fd7f806c083a6e39a",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     57120,
+     60978,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "7aa9612163ba4af2503efca21625ada535f7dad5340a950422e3ce5616127100",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p12s2-clear.wav",
+   "to": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p12s2-clear-clean.wav",
+   "from_sha256": "77cd635ee41844515d7bf58ef71dcff9611577e91420a012d116172df32c454c",
+   "to_sha256": "4c7fdd709a1fa5b5143d92ef796295302d285d081c0cd9960ee51e8ad01fab1f",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     36722,
+     40580,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "3e9f598e42a57b9bb09bbbb7bd562dc1f5592d576ad913caca1a2d2c7539af3d",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/page-11-clear.wav",
+   "to": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/page-11-clear-clean.wav",
+   "from_sha256": "ddb94c46d9136f84abb50be58a8cc79ba6da341b35b9a74cc581f1a91e4659ba",
+   "to_sha256": "76cf5c81d06ea4f965a60aefd0dbf566884f91fc3fad11205c4e1bf52dbaf2ed",
+   "removed_samples": 7716,
+   "removed_bytes": 15432,
+   "data_delta": 15432,
+   "ranges": [
+    [
+     76837,
+     80695,
+     "sig"
+    ],
+    [
+     178511,
+     182369,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "5648e67616d67087f2c38d9e43bbc71ac2af9cfc71ed19c639d7bfc873342f0f",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/page-12-clear.wav",
+   "to": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/page-12-clear-clean.wav",
+   "from_sha256": "a6857e1d4a8c0f8e05abc6289a0c9efcad5be0a1c5d09090a316608ae7f1b6b8",
+   "to_sha256": "9357fda51a95e3034ec18af65856c865521baf04dc34b1435a0fd84248fbccd4",
+   "removed_samples": 7716,
+   "removed_bytes": 15432,
+   "data_delta": 15432,
+   "ranges": [
+    [
+     57120,
+     60978,
+     "sig"
+    ],
+    [
+     106100,
+     109958,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "c9599d8ed330f8867d6d843cbff0ad5e1160bf075a67c99d8690e5a0de9f511f",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/d2955483-4c51-4176-89bd-f1f1feaae2d8/p08s1-clear.wav",
+   "to": "/kids/media/narr/d2955483-4c51-4176-89bd-f1f1feaae2d8/p08s1-clear-clean.wav",
+   "from_sha256": "22a0823e34d40bdff82c3f7da9f72045abd965a68728782817d6ddf173ebd4e3",
+   "to_sha256": "6784e37a10738cde908427ab8c625b82baf86097512bc63d3a2308d48b00de53",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     77966,
+     81824,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "045a3628c25080f196b40b23206a984f79c0c1f5fb1445b83796b155b6656929",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/d2955483-4c51-4176-89bd-f1f1feaae2d8/page-08-clear.wav",
+   "to": "/kids/media/narr/d2955483-4c51-4176-89bd-f1f1feaae2d8/page-08-clear-clean.wav",
+   "from_sha256": "59292ae4ebb9a1b81169edf287ab4b5bd907893bed4dacfb912ae094211d400e",
+   "to_sha256": "d4c93c9275ac2d5d8565cc26ad3f124b12b04ece8c36deaf930b212468b9c862",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     77965,
+     81823,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "f9a6a69be7ba4143364f7ec04a3a0b48d9990a2c60ace914d80ec7df643c2d22",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4/p07s3-clear.wav",
+   "to": "/kids/media/narr/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4/p07s3-clear-clean.wav",
+   "from_sha256": "e8f15212c91cfbb81596c471316453b3dbd013418242fbe3e4a48c6fa1369a22",
+   "to_sha256": "ea0c9c37ad3de58d634b8a88d03f833e9abcd8a0c3c3aaf74301c32ece62cb00",
+   "removed_samples": 3954,
+   "removed_bytes": 7908,
+   "data_delta": 7908,
+   "ranges": [
+    [
+     102998,
+     106952,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "a323041f7f638b8d6e78868cf45e0347b827ecdcff759b6f5283dbcc005761ef",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4/p07s3-story.wav",
+   "to": "/kids/media/narr/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4/p07s3-story-clean.wav",
+   "from_sha256": "ec18931cca778bfec286a7f6dc9518e91d9180f4952ac9a2cddfee177a57102b",
+   "to_sha256": "fffa88782ebdd783b9c124b56abfba45cf6adb60303e25288582b6af3437f76c",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     97905,
+     101763,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "946aacd6c7d299bd9be1c003257cd7e87c29e33a27679beee1ba6cc0ff9734ad",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4/page-07-clear.wav",
+   "to": "/kids/media/narr/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4/page-07-clear-clean.wav",
+   "from_sha256": "500da2429a4cb3c20062ffb07e9d49f8c3973ae260518e64483f4db71a87d567",
+   "to_sha256": "2b0e38931a4e58877b362f23e4af2e53ddcdd2fabcb09671559fd0aa50821cc1",
+   "removed_samples": 3954,
+   "removed_bytes": 7908,
+   "data_delta": 7908,
+   "ranges": [
+    [
+     304045,
+     307999,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "cab1c2c03409c20a80e194e7816945bbcd86d370f4a4652c0fe7291043c1ff9a",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4/page-07-story.wav",
+   "to": "/kids/media/narr/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4/page-07-story-clean.wav",
+   "from_sha256": "c253207d1e0a6f27516d36900fcac48f29984fa16d4ac842e0651f656a818a64",
+   "to_sha256": "72c9b48ee5c702eb8e94760e7c905d5bf5d619fd27430c3172cbedf4261decc7",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     252854,
+     256712,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "4794eda65d801ba83074b0be4ac9b1aeffa181a91d2fe9376a61d752bfe6aeee",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p04s2-clear.wav",
+   "to": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p04s2-clear-clean.wav",
+   "from_sha256": "227a6b26652e5b2ab7eadf45fab89770a29ff1ad3b9f92256ad45130461ddd29",
+   "to_sha256": "b061643010b61314f3748ca4c0c36d333cd81841714fba53bdf2dd3ec4c49816",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     37174,
+     41032,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "12b485b6da4ebb3df6cdf8c0b117fbdeacc3cd42b0f7057a10abb7563a044273",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p09s4-story.wav",
+   "to": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p09s4-story-clean.wav",
+   "from_sha256": "5ebc61dbc86c2053257a6fe2f3365cd23611c8ff3b87d125b79ace6b836ca0b3",
+   "to_sha256": "f650b527d7ea7d1079bb1d3220282f0af129931b274009629644434f0d7abc8c",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     49060,
+     52918,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "8b8ac79dd149d2c1c1ab5e448749b79ded4262d4635295d08b4d2ef145916cca",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p11s1-clear.wav",
+   "to": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p11s1-clear-clean.wav",
+   "from_sha256": "def434c1e0d5386de11aa9e9e0abdba4c5ac8ddbcd8d2a2a5de8c3747f36a5b4",
+   "to_sha256": "d6e31d9c98b67f6ccde43c780018b05eb4cf89124e7741384421760cdd42c552",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     198001,
+     201859,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "e05405d774e3be438100caa56153cdc468f46ab74aed31210ff12704d021ae48",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p14s2-clear.wav",
+   "to": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p14s2-clear-clean.wav",
+   "from_sha256": "fba6001a592ac008121a93166952b7d984ce2d1dcaabec6fbd30246460a63f85",
+   "to_sha256": "3421a77ebd2d409ed2f7ebc8d0d1fac0fa49faca7bbb52a29bd0db99c5de4ad1",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     78843,
+     82701,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "6fceac93f5112da90d065fafbc51a0d6d4fbf8c2c78371e05b2ee331b3ff8ca2",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p15s24-clear.wav",
+   "to": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p15s24-clear-clean.wav",
+   "from_sha256": "6471a297d9652d1b8b5ab72ea8aa59dd5b55caa186876b51ccfe14051e254fe1",
+   "to_sha256": "5ff8520499aee1419eda604a7f96fd9be6120a253a0cf9b8b88224731323f5f0",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     66824,
+     70682,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "efba1e11301fab6d947ab2baebf713ea8ae8491bf71d21cb78e992e6639e90dd",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p15s24-story.wav",
+   "to": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p15s24-story-clean.wav",
+   "from_sha256": "9f7189eb9868a88f3f8ee85cbfd6512a5d3db873532795bc6ba11e1da3146c7b",
+   "to_sha256": "3b18dda93a06af45cb7ab69528ebc21cb539ecc1d1c36595060df26d4f10a000",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     45840,
+     49698,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "dc61002ca0ea137d0e764d3b95f29828579400873cc75bb739b56a064da2b31b",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/page-11-clear.wav",
+   "to": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/page-11-clear-clean.wav",
+   "from_sha256": "07b2ac3d9eb3aae3fbd4c0a9b9236e16bba5a3c54d4c0d9a7eb3fec72381ad86",
+   "to_sha256": "5e6bf4012b19fc88f3cddeddc59da33f5dadab05f77800005824485a0db8f586",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     198000,
+     201858,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "a8500f924e0d962e6c61e4459e58694eb2b0c1e903837017f1067a2a57fdcfd1",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/e4886200-0a88-4863-9324-b004f98238be/p06s2-clear.wav",
+   "to": "/kids/media/narr/e4886200-0a88-4863-9324-b004f98238be/p06s2-clear-clean.wav",
+   "from_sha256": "de09012ac54946c5ec724c9c8616b1d1ece40e27d164fcab0545174b75e9dc24",
+   "to_sha256": "c817a876b243247526d59713600988bbca2f2d1f02a5a406ee86e0b779c0c27a",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     72456,
+     76314,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "81db949b67a62ed9234ca6c4666c8cb88e5dd0e8b14097e8068639c56356dfa3",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/e4886200-0a88-4863-9324-b004f98238be/p06s2-story.wav",
+   "to": "/kids/media/narr/e4886200-0a88-4863-9324-b004f98238be/p06s2-story-clean.wav",
+   "from_sha256": "2d44cac2f9df17a29b00a23bff47f6ef00efe849d07dd49f5e4340847a58382d",
+   "to_sha256": "1c7f1832f0c2ebf4b2417e90cf8ccf6de357c36cbe3c0531955f0b880f799f1a",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     63775,
+     67633,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "e80e8353361b2c9ab1e39ccb852ffc7c046ea8ff34c5f91ab711778bd194d725",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/e4886200-0a88-4863-9324-b004f98238be/page-06-clear.wav",
+   "to": "/kids/media/narr/e4886200-0a88-4863-9324-b004f98238be/page-06-clear-clean.wav",
+   "from_sha256": "3049c3902d426a2fdd0e72d74bc5c89958e20097673c974941025f3abc012932",
+   "to_sha256": "f518ff338e701207e720a108b90a7d55de0613d0d2875c866d632d10a1d2960e",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     131182,
+     135040,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "14e2d9844d239cc3556b6e61ceeac78f033dd59be6aeeaa1f3a42cee5eb37d26",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/e4886200-0a88-4863-9324-b004f98238be/page-06-story.wav",
+   "to": "/kids/media/narr/e4886200-0a88-4863-9324-b004f98238be/page-06-story-clean.wav",
+   "from_sha256": "1541a5d4b4f4346d76a0ecdc5f8b2f7f897203820b635ed15dce66afd7d9313d",
+   "to_sha256": "516cd834a00d0381718bfc0fbd95c20688854cb06b9082320800c2095d4a407e",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     142668,
+     146526,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "257898b887a4570085a4164ac6d5537829163a0b7b19f3c6ef3ce408275aa319",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/ecf67ca5-42a2-4097-a154-627ef8640738/p12s1-clear.wav",
+   "to": "/kids/media/narr/ecf67ca5-42a2-4097-a154-627ef8640738/p12s1-clear-clean.wav",
+   "from_sha256": "8ef338569bdf0144edd1e58e3124e8ff7446fa0b8a1788bea54ab089067a7654",
+   "to_sha256": "d17dab1813f8715c1e1aed484a813e5f40ea572ecaafd5b84e59850f6a221140",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     106959,
+     110817,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "e6a5130e590d876ce29479a85475f64c05ed6f09b74f11291de841a82657642b",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/ecf67ca5-42a2-4097-a154-627ef8640738/page-12-clear.wav",
+   "to": "/kids/media/narr/ecf67ca5-42a2-4097-a154-627ef8640738/page-12-clear-clean.wav",
+   "from_sha256": "0df0a976ca283fd8f4f65602e210e89da84acf730e9dc651929f28b80073a4e7",
+   "to_sha256": "3ba1d379abb4e3b6e11b589a16fabec163de4d86dc263fafc34a66c21b9dcae8",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     106957,
+     110815,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "bb6f20288dc6883dd350bc48ef32d0f880dac0a9362b4d3af307a662d7af958e",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/p07s4-clear.wav",
+   "to": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/p07s4-clear-clean.wav",
+   "from_sha256": "4c0dc929207ad839edf50c0687b6e824b374cfcd3664da7abd6297f66501de76",
+   "to_sha256": "435bd6e327c5d2b2e8dacb79a70193cf306114eb0d1c66fec230189197a53b2d",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     55351,
+     59209,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "a7d6b0fc97e8c292c2ad20000c0f40202def9e74d5c085cf030351fc5bd0572a",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/p10s1-clear.wav",
+   "to": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/p10s1-clear-clean.wav",
+   "from_sha256": "d17f6ad5fa67b982fe2f3ac02b549d52c5bb8e7e4255aec88ab597a3b1875882",
+   "to_sha256": "e6168fa848fbe65bcd0d8fd8a4c3c08a890b3176739dce327053f5440d434345",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     195484,
+     199342,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "99f3dd2de65602eba32c170b1b3cd7ff48e77323723dd03cd6147848317cc440",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/p10s1-story.wav",
+   "to": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/p10s1-story-clean.wav",
+   "from_sha256": "e20e2a97d588ac6df3518acb8172df25986099c7842bddd1c5b4c7db4db1c59d",
+   "to_sha256": "62c9aa9bf1bcd9d51348e221175bb5446be96a8a068cf27723865e30773ac172",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     134894,
+     138752,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "15e4e5ce91c8bc5ae501a562822e4ab7a6951e5d9c3cf6cbbeb25e2d335a2a91",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/page-07-clear.wav",
+   "to": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/page-07-clear-clean.wav",
+   "from_sha256": "ced3332455353ef7d6c15a43a25ee917fcb09c949a6838d9639192d3d841d2a6",
+   "to_sha256": "0c87729c43f3a026a280b726be5346fa74f0dc42974ca2ed1c3b1e738a5dde99",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     255086,
+     258944,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "1ea4ad1432a926891d0ae09e20b255b6e3f3f1be4a4dcad5f06f1a7c9fb830d6",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/page-10-clear.wav",
+   "to": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/page-10-clear-clean.wav",
+   "from_sha256": "9890cf723a194c950d387a5f0d080efc3c22df89b833704f62f203595348daec",
+   "to_sha256": "a5194c18abaaf2ae70b36ea408391821c3d89d743f30bc4af2832a1d7b749e07",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     193780,
+     197638,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "664ab9fe068beb43c5ea2c50344def49cc00a62d7e693de8a5588986570e5446",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "page",
+   "from": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/page-10-story.wav",
+   "to": "/kids/media/narr/fbb32fc8-6c70-44a6-937b-1d249740b39e/page-10-story-clean.wav",
+   "from_sha256": "a1dfe3dca588ae03754b020edae9ffe23040a42c20d31a656807916ed0afd35c",
+   "to_sha256": "a292d50daa9c4fb4a4ce6063c7dc55627ef905125756ab8024de11c58b5ef6a4",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     134874,
+     138732,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "6a1452c196a90564a33d4366f39edf9368e84a0becf408cdb4201850266f4e75",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q1-clean.wav",
+   "from_sha256": "bd66f70c8029555d6c19215cdcf802a643365aa2c9b71f433aa39a03fbd3e5c8",
+   "to_sha256": "b8afcfbfec05f0cdd183cc2f52668a11f566abbff37670ff55a125d1919cb5e7",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     56373,
+     60231,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "aa800733f963a30175deb16eec78213ba641692fe71cd40420a511fbbe98e618",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q2-clean.wav",
+   "from_sha256": "7b1c8888b6dfbc72e0df103926767ff7f6b3de415d35a06f4c3e0198f2f1523b",
+   "to_sha256": "ec4a90d076afe5802de0032e8420bb9a1002b7c74b1822a55c4b82748badf894",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     54000,
+     57858,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "989c290d59ced00f5d25e046dae9fbb7e5968ea78eb2f7d527b760cf14ed6a26",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q3-v2.wav",
+   "to": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q3-v2-clean.wav",
+   "from_sha256": "cd05b925a32cea301140e4d24b69c0dd275c633835ec7942a1442f66388bdad2",
+   "to_sha256": "31afc47b99399f569deeb2ea46171872171f91b54ff2230f1acba812dcb477c7",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     102000,
+     105858,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "61dff987bb1c8a6e13a733c6966cda97674d843aabbfbdbc1a902e01e85f5dd5",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q3-clean.wav",
+   "from_sha256": "1352bb110201b2f480b2d7a044aa3e22f62deb367abbd5ce95d2864a4c5307ec",
+   "to_sha256": "710979e05d594fee1c3c42e8069c61268ec0e359a5156d3ff74b0d0a27c9ff4b",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     59040,
+     62898,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "c1b9bb6e946f939cc5419475b77f12420908fd0935dd5f1d397de35984cd5da2",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/1b061424-e11b-4b1b-955c-c09efff60681-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/1b061424-e11b-4b1b-955c-c09efff60681-q3-clean.wav",
+   "from_sha256": "5950ed46bde3cceefbf1c18f57585bf62ee7219b21b0ff8235ef847e8ad961d3",
+   "to_sha256": "2eaa8fc681a1fddb24a0a794ec1d184c3b639d1fcf9cb744c4f76b30c16f2c53",
+   "removed_samples": 4269,
+   "removed_bytes": 8538,
+   "data_delta": 8538,
+   "ranges": [
+    [
+     66865,
+     71134,
+     "tail"
+    ]
+   ],
+   "kept_data_sha256": "39ce5d8d0ae696d765f2451bfd3cd0d27d94370f0f22546a78c2cabed099348a",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/30ccd09b-db7f-4f91-84c2-b0b49192c1a3-q3-clean.wav",
+   "from_sha256": "a7b25290e339b6433fb3f9489b5b4755693b29395c74edcc207e3d26e16f9ce6",
+   "to_sha256": "83f890066a6e48945bd3d3a3524ed6e781b2d2de462d8bcbb1dcd2da64873294",
+   "removed_samples": 3823,
+   "removed_bytes": 7646,
+   "data_delta": 7646,
+   "ranges": [
+    [
+     62647,
+     66470,
+     "tail"
+    ]
+   ],
+   "kept_data_sha256": "b1994735f360cf4500bf0d23eb73e941e92c27763aa440487f923a5da4d252cb",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-q1-clean.wav",
+   "from_sha256": "1c2375778218177bd9b9b82c07ff3c479cb396b4f577b881742bb9bb2c6e5ce0",
+   "to_sha256": "7dc223b5f08d7def71a4810a77e86493c31430947d4db82bb0091cf34446e55f",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     88560,
+     92418,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "1b626998e211d3520c8be5c9eca2650c4569381a1c5ab7e53ea466659334b129",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-q2-clean.wav",
+   "from_sha256": "b5168c9ab05a474d43676824cbd0fa9e0266aea9b6f865e8082e34b04e6cfcea",
+   "to_sha256": "76412acc3d068f5aa41d3f122272ba092722ef47fda441c0408bd5eabe1cbbab",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     61920,
+     65778,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "46fc8cee317a636eaef9bed0c0a55c071379bf80f1890da49b04a43cb64a26c7",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94-q3-clean.wav",
+   "from_sha256": "6c5942b76eb79b2d8fb3e99c65becbf48eb98546ac54be94bdf966a906aafbdc",
+   "to_sha256": "08780783a1b67a5c1b5d5760fbb694a6bfb61fb72e6fcec2c48cb408b61583d7",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     90000,
+     93858,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "036a7a62b25cc09274651e5de7938fa6d1afcfb5e88be5f9d440eba31623c889",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/46c1c1b6-29bf-4771-bc12-d2250acac9d2-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/46c1c1b6-29bf-4771-bc12-d2250acac9d2-q1-clean.wav",
+   "from_sha256": "88b3d78569d392962c788763323610bf114a84c2e4ff3ef447b6b9c3be33b447",
+   "to_sha256": "7c029f2ed674e40a720443ec9990eecfeb4c149c9d8bdec1d3c6e8db488037a8",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     70560,
+     74418,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "a46458afa27ca98d91011e66172025dc8c8bdc089213d1c1f56cbb0eb5d77cd5",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/46c1c1b6-29bf-4771-bc12-d2250acac9d2-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/46c1c1b6-29bf-4771-bc12-d2250acac9d2-q2-clean.wav",
+   "from_sha256": "136281022e52145235efc3423486ea46df4571bbe9da5342b1f365f3f95608b5",
+   "to_sha256": "771b3960790b455b2aa9a94ccddb6ba329983ddf3668352543ef70d1465705ea",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     72480,
+     76338,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "89252a2d2c1f05e266cc9a65c88030f1814edab80702c1d6a11f01c4541b99f6",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/46c1c1b6-29bf-4771-bc12-d2250acac9d2-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/46c1c1b6-29bf-4771-bc12-d2250acac9d2-q3-clean.wav",
+   "from_sha256": "30a37ca11bb67b34bfa8ca9de045cdb1245f5eae1c34dca31c8b69bd2aed2a59",
+   "to_sha256": "cd0ea370bf5992da7359c08164a70c18b05f1788bc235ab47dd7f207a4cad646",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     80400,
+     84258,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "b9efe7f504a15a10e6abe822517cfea9da402a9e0172630b5dcd4c17b304785f",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q1-clean.wav",
+   "from_sha256": "a89c7d67f756852fc2b5524976409b222bcb7a6cf9a8a3acd1f8e7c210dfaef9",
+   "to_sha256": "ab6704614fdab76611c173259fb8ffd4dcc1abe09851ddd9d7a6248e06fa19bf",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     65520,
+     69378,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "8deb4fe3ea6793fdef28fce502c0ac247ffc8c14bcd59464f167ae91a6fcfec0",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q2-clean.wav",
+   "from_sha256": "6578d124cff23a7e0e852486bf9c1e749b19a851f9389085d2588cf2dbb83afe",
+   "to_sha256": "56cdc6274dacf714fd4dad0c616f83d7ec480784ee37bb8a9caa0a0e95d9fd42",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     78240,
+     82098,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "82912ee7f5c2faef08e1c313c6696882cc63e2b6d1d4577d3d712120bcd55382",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q3-clean.wav",
+   "from_sha256": "7677dac3be23b0be56da054e3538b793e178e1e6f176db6c47d5b5ad5cdc7a06",
+   "to_sha256": "48f65c7d2c7a880471d9b11a54793a704af3d7d24ddfdc96f5240940d8196697",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     89040,
+     92898,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "457fc5ee32af91b212c83400826e41684fb1a885401a277958c56f6da3f98704",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q2-v2.wav",
+   "to": "/kids/media/voice-g1/book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q2-v2-clean.wav",
+   "from_sha256": "c89de9a3ff35d387e98e5188bf609292a5f07effddff9bdbe0cbcd476fafcf0e",
+   "to_sha256": "68e8a46647e64a20381dd2e13d90cac75a21cf0ea80c420368f9c62233db0be9",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     71595,
+     75453,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "7f89ee38528bdcc97f9cffbd35edd808d51fb8a4d84dd877dbf5d14a94c54ab7",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/54a314dd-6261-40cf-996c-ffd9b65dc22c-q3-clean.wav",
+   "from_sha256": "82991b190135e4ef6fd48c021e358c301c0a198403dedecb4c60994b5f98880e",
+   "to_sha256": "62b6d637066231eee2ea6c190f484110e6e4ea27b4e4657cbbada61f7e7dc6e7",
+   "removed_samples": 3691,
+   "removed_bytes": 7382,
+   "data_delta": 7382,
+   "ranges": [
+    [
+     81466,
+     85157,
+     "tail"
+    ]
+   ],
+   "kept_data_sha256": "91783ea1428dbae4f6ba478e223d9bd01dd2fb44fa17214bbc0b59ff96c52454",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/5a487be3-9e43-4535-9898-d63e8ad68a01-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/5a487be3-9e43-4535-9898-d63e8ad68a01-q1-clean.wav",
+   "from_sha256": "e0c9e05c6253285c8a20e7d5fbeb3976587c2d51348fde2d8ced804a1ab63afd",
+   "to_sha256": "1334974cf4c5e28a542123eb19030e171bd7f97ecce617e71152f7f0794d8181",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     74880,
+     78738,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "d0833b9b747a00e15206a4e02a9905e6ba1db3e15cff49169572f2093253878f",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/5a487be3-9e43-4535-9898-d63e8ad68a01-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/5a487be3-9e43-4535-9898-d63e8ad68a01-q2-clean.wav",
+   "from_sha256": "d9d0280b11644dc6bda85b2659a9a15a905a5832708b50d292f7d66167c31c09",
+   "to_sha256": "6176f64fedcf53a7215c1817a6e03b8dd56942cb996fa7aabcab0833b06d9246",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     70320,
+     74178,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "40c68f8a97224d3ebd50063fea5cea04abe0a9e213ac1041e1b40d28c852df9a",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/5a487be3-9e43-4535-9898-d63e8ad68a01-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/5a487be3-9e43-4535-9898-d63e8ad68a01-q3-clean.wav",
+   "from_sha256": "ef7dd51626ac68355f9e6d706e834fc800c525dbbb17d45668975a831f93c776",
+   "to_sha256": "a75606fe58e8429ec7d7950742334431e57d4d53352d95a68d0a682c006a723b",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     80515,
+     84373,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "2b289052796aad62cc8c6657fa1b88f0739c1fc3e013d9a3fb60c2466ce3c58f",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/5c146c63-ae43-4283-a107-d102a0d080e3-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/5c146c63-ae43-4283-a107-d102a0d080e3-q3-clean.wav",
+   "from_sha256": "40ee3f673dffe163d99c0173e7cfb91170036abfcd0278e07f8bf003ceef16c7",
+   "to_sha256": "5e811d4610aa8d3115438b21140f5613b3414ce67382dfd7df4531cadbdb7051",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     74317,
+     78175,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "9aaf611504234bcf09eef6334a5ff6083ea8b10393f519386d600a22c513e263",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q1-v2.wav",
+   "to": "/kids/media/voice-g1/book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q1-v2-clean.wav",
+   "from_sha256": "e958c69024eddc79ec1ec98b0313d0cca35e067311415c26462b84c069f6f730",
+   "to_sha256": "06a9099c4515144266d4d234d75075a30be6f4005d9312c8457272e7b68e87f9",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     116880,
+     120738,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "c561ef92b60109572a67c5f0cf603f7a54ba35b13c73029329aa8f271c7538ed",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q3-clean.wav",
+   "from_sha256": "58e4f80f134feab0c4a592045cef06f872fd57a0ed261584dac93882b40b9780",
+   "to_sha256": "aeed9aca465bb2d6291259d4735cfae23a97776baf3cb8261d446e5b2faadd4f",
+   "removed_samples": 3974,
+   "removed_bytes": 7948,
+   "data_delta": 7948,
+   "ranges": [
+    [
+     85610,
+     89584,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "9d9a6c17f3e09ccbbfb5994551dd672611604072b27fe90e23faab90b2f99200",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/8eac6478-452e-48ab-8373-567159745c22-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/8eac6478-452e-48ab-8373-567159745c22-q1-clean.wav",
+   "from_sha256": "b64cdf42467bab207d6004a5f67be4fa117c28b847fe6180097a9f2a4913365a",
+   "to_sha256": "89de38db8afaabc27878da7bf55a8c80d1221fb7e5eb51e593209d499f055de7",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     69600,
+     73458,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "9175d1564a6e9b7f93fe51a1e0ddabb8cd321cd5a08e0a372b23599015c495d7",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/8eac6478-452e-48ab-8373-567159745c22-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/8eac6478-452e-48ab-8373-567159745c22-q2-clean.wav",
+   "from_sha256": "a6381fb005cb7bbdc716a690718e8dded8a241b9666cf024f287ddb4dc85b6c3",
+   "to_sha256": "c764946442ca8f5143d7bd0d88017cbd2941879dedbd1bf4504d520dd0597f75",
+   "removed_samples": 3950,
+   "removed_bytes": 7900,
+   "data_delta": 7900,
+   "ranges": [
+    [
+     74184,
+     78134,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "9eeccbeb05fb37a89eb41fc3755b753de794b607992a8aa959c953894844e1cb",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/8eac6478-452e-48ab-8373-567159745c22-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/8eac6478-452e-48ab-8373-567159745c22-q3-clean.wav",
+   "from_sha256": "f0ba5e7e6115b0b7d9b3e3e2074a8781725f1bdc664c2287d98c8a80fe8eddeb",
+   "to_sha256": "0228d25eb86bb8be528c1bfeac1a3a0f271b33516464a0af3612b21be5cf28a6",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     84240,
+     88098,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "9741d893d1ff544aec7a4ad7d8ed6b93f493feda0ea37504bdba7661069060be",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/9cd66f38-bb3b-4020-b298-19995ceffb0d-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/9cd66f38-bb3b-4020-b298-19995ceffb0d-q1-clean.wav",
+   "from_sha256": "735b6a438e6ce5a76be0dfd04ecf764a137fbc17ea9bac4d5b7db3b21964ac1e",
+   "to_sha256": "c0461154b3a0219cbbb232c14fa08bb5e26117cb00810bbf3d7da1d5982beae6",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     50400,
+     54258,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "ec212d822d82573b211ed651127099ebd4d4d6b503e93a84eee6911850d384f4",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/9cd66f38-bb3b-4020-b298-19995ceffb0d-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/9cd66f38-bb3b-4020-b298-19995ceffb0d-q2-clean.wav",
+   "from_sha256": "886e03746fa9862384e6d8ee058ad4b07d5a382bf935dcacac35e5907499ff6c",
+   "to_sha256": "26aa25f2929e18d38610341a7ae372150030b56f14fb7e26d6003ea425155fb6",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     62160,
+     66018,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "fd87f56a1378b9d0b6e474528e4d2c65700e0ae50a9f8f431964084baa23d5b7",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/9cd66f38-bb3b-4020-b298-19995ceffb0d-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/9cd66f38-bb3b-4020-b298-19995ceffb0d-q3-clean.wav",
+   "from_sha256": "41d90c02cd35cf64d987df35d47226b531bcffed8beff36e0c35240a78bbc0ca",
+   "to_sha256": "a608c38951152fdcd618842355b794b630913405c4b2f8a8df74129ae14afb1c",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     73920,
+     77778,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "0fba05e9952d03450e200a1c3345530e4ac4c88552d80ce445afe3eada2b0607",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/a19bfe12-cb12-4e24-907d-a8a6aecc636d-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/a19bfe12-cb12-4e24-907d-a8a6aecc636d-q3-clean.wav",
+   "from_sha256": "de085b4f2e8da62304268f57b8e03a9352e4fe8284bf33d6347b01345cc7c29a",
+   "to_sha256": "c20a157638e7d6bcc95e2242248a97c5a558b5830072e6d7ff1b34222bcb231e",
+   "removed_samples": 4231,
+   "removed_bytes": 8462,
+   "data_delta": 8462,
+   "ranges": [
+    [
+     112954,
+     117185,
+     "tail"
+    ]
+   ],
+   "kept_data_sha256": "2c97d4de0ff90aa27acab3b31bcd05c8a3bd0d299de62a36abfede258e2b87d4",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29-q3-clean.wav",
+   "from_sha256": "a1f4deba912dd537a6b08e3da8ba4661d30556fc1c771e518f24c3d16677c535",
+   "to_sha256": "a30160c3fb072ef6bba479ee77fa0359d8cfe890e9b80a9f10a60a6250d731dd",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     80257,
+     84115,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "be40b6d9aec424060c3535ce47c32f2eb8f3e81eca313184989739c00aa8e292",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/ac5eecf0-c1ce-440d-8b11-16725c042677-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/ac5eecf0-c1ce-440d-8b11-16725c042677-q1-clean.wav",
+   "from_sha256": "a163e773b9a58678b2c39d160dcabf2ad148cffe75b26d7128575f9617d359ba",
+   "to_sha256": "497971723c5e216dd208906a2506e41cfeb373de3eae811853ff6b94f2d3b522",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     79920,
+     83778,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "f7a996edf801641497592d21146dae75a961fdeadb047c38a558ff5413a0561e",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/ac5eecf0-c1ce-440d-8b11-16725c042677-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/ac5eecf0-c1ce-440d-8b11-16725c042677-q2-clean.wav",
+   "from_sha256": "d5531e0da08cfbfd2455bfa9112ec430464d15db0a70476ed9d102afecc42dcb",
+   "to_sha256": "9c9186349c93b2053b5d6dd5768c16cce80607d8ffa743c6307db06c80720e35",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     43200,
+     47058,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "f34767c1daa7bfed8c73d1747e59588627de436b6834afab53052a00e3bb3657",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/ac5eecf0-c1ce-440d-8b11-16725c042677-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/ac5eecf0-c1ce-440d-8b11-16725c042677-q3-clean.wav",
+   "from_sha256": "092726e7c34e1602ab0fee38774d41182875fb11cf4f0d1df67a9b1bae385991",
+   "to_sha256": "95b9a2a6b63993ac3bbff9ac2ebeda6d6b939fd1c17a48653b0887b267caf7e4",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     86160,
+     90018,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "37043b24489b5983a21a173cf7b1c663ccfc85b26376406b4404cf6c5e9db567",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/ad27fc90-c32e-44bd-b496-09755c5901d3-q3-clean.wav",
+   "from_sha256": "5c69f22a87366f9bec5ea986da2482b16fa57861c96655b9b6f7500ea6fbef0c",
+   "to_sha256": "011fabb87309446dabcc40a3a2983724b8fb025f8e9bb3d250f2fc5cde2ea2a1",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     67143,
+     71001,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "24da8a2cf7eaace29a40bc805e1f227f743729a5b825c8b0f5cc7116247accdc",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/d2955483-4c51-4176-89bd-f1f1feaae2d8-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/d2955483-4c51-4176-89bd-f1f1feaae2d8-q1-clean.wav",
+   "from_sha256": "4b63fc4ebe8e037dc85ccf30c09ec6f737bfa7303c8d43927db0e2199403606c",
+   "to_sha256": "3412d32997d04b005924a08fa1e77de1d80bceddc494b796dbec90c3ec639fc8",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     67920,
+     71778,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "4a8858b47168c42a9b7eb054e59a28aaf8ff5c7d12dca0a0b3bd870c6abfecf1",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/d2955483-4c51-4176-89bd-f1f1feaae2d8-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/d2955483-4c51-4176-89bd-f1f1feaae2d8-q2-clean.wav",
+   "from_sha256": "c84552ad0f668d767fc68a62a68607376b3a16155bc22b3c291a585771b7aa69",
+   "to_sha256": "039c2e500d43783bad28475955fc7ff96719b97ca6791ae8b517d4499b3e8b8a",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     72000,
+     75858,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "bf9d20f746d49e106203ad508dfe51b1e7203f87d7fc787394ea44fa10de8a75",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/d2955483-4c51-4176-89bd-f1f1feaae2d8-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/d2955483-4c51-4176-89bd-f1f1feaae2d8-q3-clean.wav",
+   "from_sha256": "f1ecfbd1b606a908c80361ccaa9ec0765cd570e89ffc056a1c711774ad0839d1",
+   "to_sha256": "89f31042dae4d22ef85112488a022af35c187c5622b582cf55164e9dd59ae5d3",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     76560,
+     80418,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "24030347b38c1429f335e09e50377f531eaa769336143949ff2730f7653ee371",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/d8ddc18e-ccdc-4d8a-8de1-15e4134903c4-q3-clean.wav",
+   "from_sha256": "be58c33aa95207c465cf28bac3ffd064d6140607392bc243024ba55ae98d90bf",
+   "to_sha256": "1c402dc67a4750371df5ed6d4c01b8a02b4826a03217bd24d3ff25e184a4dbb6",
+   "removed_samples": 2918,
+   "removed_bytes": 5836,
+   "data_delta": 5836,
+   "ranges": [
+    [
+     59875,
+     62793,
+     "tail"
+    ]
+   ],
+   "kept_data_sha256": "82b06edfa5a7c5a21e5de03a5ad5e75bcb3ee58891f30e0e419872c8ae98ad66",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/e298f9cb-03f5-4cec-b11f-080a00207e40-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/e298f9cb-03f5-4cec-b11f-080a00207e40-q1-clean.wav",
+   "from_sha256": "dbe9a6e6790f5fa70bb29d1085cf4e2eebdc58977176d66b952b6b27a42c171c",
+   "to_sha256": "121c67830c623cf00d6700b4e588d0fc0db55a2d1efbd5b57c22db7ab2ef255e",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     72240,
+     76098,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "19d7a800dc81313af510d940638c23ef6e85380220ac78b7d101d70b44bd3ea9",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/e298f9cb-03f5-4cec-b11f-080a00207e40-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/e298f9cb-03f5-4cec-b11f-080a00207e40-q2-clean.wav",
+   "from_sha256": "8e18ef9d75dba1274006fa5d6d5a4ca87dc514969ecda015ceeea7f4e02c0e3f",
+   "to_sha256": "b6b72c9cc892d07c9537d09f5af0600803a8e6cac6e4db678d0d184872e3d96f",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     70560,
+     74418,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "bc6d798d36ba42db841c05cc42285f436e5f32bb88c8c96d6ec132faecfe38c0",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/e298f9cb-03f5-4cec-b11f-080a00207e40-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/e298f9cb-03f5-4cec-b11f-080a00207e40-q3-clean.wav",
+   "from_sha256": "7d054fad0bd0badc13c757efe5d4392c8a8dcaae3447678c81f520d03a8c5ac2",
+   "to_sha256": "5b96eea7ddadfa4076bb0e0dd71bbfd7a6eccf4696f3c8746facab2639a8d242",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     73200,
+     77058,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "9727c43a30a84b1afa6aaa6504f791169cc0a915eb4e47c083a62f15e435f4a2",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/e4886200-0a88-4863-9324-b004f98238be-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/e4886200-0a88-4863-9324-b004f98238be-q1-clean.wav",
+   "from_sha256": "773adc24960faf153b279f5bd70f7dd54ce67ceea2833cd06f24a1df38efadd0",
+   "to_sha256": "7b639cf891122272edc86765933eb1446356723e1799e7efe9a45392c9c6b335",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     56648,
+     60506,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "ede06658a689a742c041e1c25d9f73f65b0c941636e9f85a24fd67253b1cb0e1",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/e4886200-0a88-4863-9324-b004f98238be-q2-v2.wav",
+   "to": "/kids/media/voice-g1/book-questions/e4886200-0a88-4863-9324-b004f98238be-q2-v2-clean.wav",
+   "from_sha256": "5109ef73889d61a669f73940e2cd00911ca2bfdf95bb4a53c659a97878c743ce",
+   "to_sha256": "ef1daa418c92d5d464dff62585b3054d3037a7c3b9a1df4112a9ee37b1b946b6",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     82800,
+     86658,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "c0589e041ff2ea994126165cb8dc8e21e9049a1bd539ae1d1a38ee7be5a32a48",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/e4886200-0a88-4863-9324-b004f98238be-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/e4886200-0a88-4863-9324-b004f98238be-q2-clean.wav",
+   "from_sha256": "ab4dc1b7bb6751e4196a309e05dbdfccf1aa063b408f996a2a01333f7eb83f75",
+   "to_sha256": "071d1d378e915072b78cb790655158c54996fe01748122a9ef68ac710cb73a2f",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     78960,
+     82818,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "7fc27b5dee777746a04faa8088f5710c8880975730e1539a11d92ca66d6571e7",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/e4886200-0a88-4863-9324-b004f98238be-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/e4886200-0a88-4863-9324-b004f98238be-q3-clean.wav",
+   "from_sha256": "2e964c662fb6bf1f8e10f5252df928f3797cd92845e6f42b300257964ec4f6b2",
+   "to_sha256": "56453fb715028e123a83af47ac4d1d1f366f537bd61fb008c55a2e1fe79708e0",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     82800,
+     86658,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "8f04053d30e7f78cdd23c0c7ff8bbbae7566736bddf5cedac62e8d238350b83e",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "clip",
+   "from": "/kids/media/voice-g1/book-questions/ecf67ca5-42a2-4097-a154-627ef8640738-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/ecf67ca5-42a2-4097-a154-627ef8640738-q3-clean.wav",
+   "from_sha256": "9377a4a5929a6f6fa6d9f6e82c623288e0b716a59db673ed351917c4585b31ef",
+   "to_sha256": "242973a8a80f7672b204f50006e1c452caf05ffa65f8888d9187a18fa1ab15f8",
+   "removed_samples": 3977,
+   "removed_bytes": 7954,
+   "data_delta": 7954,
+   "ranges": [
+    [
+     79300,
+     83277,
+     "tail"
+    ]
+   ],
+   "kept_data_sha256": "02876a33bdd6f61b516d38f3b00bdccda7b6bc606ae97cc4c166306f8e138c12",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/fbb32fc8-6c70-44a6-937b-1d249740b39e-q1.wav",
+   "to": "/kids/media/voice-g1/book-questions/fbb32fc8-6c70-44a6-937b-1d249740b39e-q1-clean.wav",
+   "from_sha256": "9c94c3443b3b7e16a5316abb63793826742ee8541ddc2d0ddb5a96d6bf3fe162",
+   "to_sha256": "c5ce1dff3cb92db718dd9f973a8015240f9daca2bc087016ce6071336c5b20c8",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     74880,
+     78738,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "25692915e0a0b2abca247da1a1da555c91b3ad1ec64a8a611a36fb1f3cf80b49",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/fbb32fc8-6c70-44a6-937b-1d249740b39e-q2.wav",
+   "to": "/kids/media/voice-g1/book-questions/fbb32fc8-6c70-44a6-937b-1d249740b39e-q2-clean.wav",
+   "from_sha256": "fb0abc9e2913ed6807794a139d795d889a026b8c40f667d732d688569c52e31c",
+   "to_sha256": "e9c804677202b53feca496ae46750a3bbefdb432f636c9794c8686279fda31e5",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     71760,
+     75618,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "3f68663b0ca1316d7bbed7932a90a3f7fe6464b81887fc8d3c1cefb8f826edb9",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  },
+  {
+   "kind": "question",
+   "from": "/kids/media/voice-g1/book-questions/fbb32fc8-6c70-44a6-937b-1d249740b39e-q3.wav",
+   "to": "/kids/media/voice-g1/book-questions/fbb32fc8-6c70-44a6-937b-1d249740b39e-q3-clean.wav",
+   "from_sha256": "31fbaaf3a186008fa3aa37dd9956cf4d79a89b3a395ad72558cce6259ccaed6e",
+   "to_sha256": "8856b67191effd2faf5b65bee10f38b3b2f0a2cf48e454284f617e42f615a08c",
+   "removed_samples": 3858,
+   "removed_bytes": 7716,
+   "data_delta": 7716,
+   "ranges": [
+    [
+     92400,
+     96258,
+     "sig"
+    ]
+   ],
+   "kept_data_sha256": "21b0abdf4f5dedcb34c24b48b946f60140583f504e5728c493c6f0c63725a71d",
+   "ends_with_noise": false,
+   "remaining_signatures": 0
+  }
+ ]
+}
