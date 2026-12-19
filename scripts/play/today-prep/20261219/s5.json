@@ -549,7 +549,7 @@
     {
      "page": 16,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-magic-block/5b64007be57b1087bc206b1fa3a2ba46e5e04b0e8a3f7d1140fc2033230e2c17.jpg",
-     "imageAlt": "Bhaiya comes home and looks at a coconut on the floor",
+     "imageAlt": "Bhaiya comes in with his bag as Rinky lies on the bed; a coconut is on the floor",
      "keywords": [
       "Bhaiya",
       "coconut",
@@ -596,6 +596,14 @@
      16
     ],
     "note": "16쪽 전부 열람. 그림 속 글자 없음. 고양이는 6쪽에만, 코코넛은 8·9·16쪽에 보여 코코넛 문항 오답은 1·4쪽(코코넛 없음)으로 골랐다. 침대 밑 문항은 침대가 보이는 7·9·11·12·13쪽을 오답에서 뺐다. 12쪽(다리만 보이는 장면)·13쪽(작은 그림 3개)은 쓰지 않았다. 원문 결함 없음."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "retell 16쪽 그림 설명을 그림대로 고침(바히야는 침대 위 린키 쪽, 코코넛은 바닥)"
+    ]
    }
   },
   {
@@ -1820,7 +1828,6 @@
     "Bonda is a robot.",
     "Bonda can build a tower.",
     "Devi is a lucky girl.",
-    "Bonda has no feelings.",
     "Devi and Bonda are friends."
    ],
    "source_text_issue": [
@@ -1862,6 +1869,14 @@
      16
     ],
     "note": "16쪽 전부 열람. 그림 속 글자 없음. 3쪽(빈 여백에 작은 의자 그림)·5쪽(선반과 팔 끝만)·10쪽(귀퉁이 로봇)은 여백·장식 그림이라 제외. 12쪽은 데비가 우는 장면이라 질문·다시말하기에서 뺐다. 상자 탑 문항은 상자가 날아다니는 2쪽을 오답에서 뺐고, 화면 문항은 로봇 몸에 초록 화면이 보이는 13쪽과 녹색 판을 든 6쪽을 오답에서 뺐다. 포옹 문항은 손을 잡은 15쪽·혼자 하트를 안은 14쪽을 오답에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "allowed_sentences 에서 데비의 오해 문장 \"Bonda has no feelings.\" 삭제"
+    ]
    }
   },
   {
@@ -2396,6 +2411,13 @@
      12
     ],
     "note": "12쪽 전부 열람. 모든 그림에 쪽 글이 통째로 인쇄돼 있어 질문 핵심어가 정답 그림 글자에 없도록 골랐다(crab·angry·flying 은 해당 쪽 인쇄 글에 없음). 큰 물고기가 이빨을 드러낸 5·6·7쪽은 무서운 장면이라 제외. 3쪽(주인공이 작게 보임)·11쪽(작은 동그라미 그림 여러 개)은 제외. 화난 얼굴 문항은 찡그린 7쪽을 오답에서 뺐고, 게 위에 탄 문항은 같은 장면인 12쪽을 오답에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -2810,6 +2832,13 @@
      11
     ],
     "note": "11쪽 전부 열람. 모든 그림에 쪽 글이 인쇄돼 있어 질문은 인쇄 글에 없는 낱말(van·stars·boat·waves·mane)로 장면을 묻게 했다. 상어(2쪽)·악어(9쪽)·공룡(10쪽) 장면은 이빨 드러낸 동물이라 질문·다시말하기에서 제외. 우주 문항은 창밖 우주가 보이는 4쪽을, 갈기 문항은 같은 갈기 장면 8쪽을 오답에서 뺐다. 8쪽 그림 글자 ROARR! 은 원문 결함 후보로 기록."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -3329,6 +3358,13 @@
      17
     ],
     "note": "17쪽 전부 열람. 그림 속 글자 없음. 할아버지 변장 문항은 할아버지 본인이 나오는 6·7·14쪽을 오답에서 뺐고, 초콜릿을 주는 문항은 인형이 사탕을 문 17쪽을 오답에서 뺐다. 9·14쪽은 생각 풍선·작은 그림이라 제외. 친구는 인형으로 그려져 있음(17쪽). 원문 결함 없음."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -3829,6 +3865,13 @@
      15
     ],
     "note": "15쪽 전부 열람. 그림 속 글자 없음. 넘어져 다친 6·7쪽과 병원 8·9쪽은 질문·다시말하기에서 제외. 돕는 문항은 같은 장면인 5쪽을, 결승선 문항은 흰 선이 보이는 12쪽 출발선을 오답에서 뺐다. 13쪽은 작은 칸 그림 3개라 제외."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -4302,6 +4345,13 @@
      14
     ],
     "note": "14쪽 전부 열람. 9쪽 날아가는 종이에 숫자 2~6 이 있으나 질문과 무관. 생일 문항은 같은 파티 장면인 14쪽과 버터가 보이는 7·8쪽을 오답에서 뺐다. 선물 문항은 물건을 든 3·10쪽을 오답에서 뺐다. 원문 결함 없음."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -4540,7 +4590,7 @@
      "choiceAlts": {
       "3": "A worried fire engine in the station as firefighters slide down a pole",
       "9": "The fire engine smiles a big happy smile",
-      "11": "Firefighters and deer wave at the smiling fire engine"
+      "11": "Firefighters wave at the smiling fire engine as animals gather"
      }
     },
     {
@@ -4627,6 +4677,14 @@
      11
     ],
     "note": "11쪽 전부 열람. 그림 속 글자 없음. 불길이 크게 보이는 2·5·6·7쪽(동물이 불을 피해 달아나는 장면 포함)은 질문·다시말하기에서 제외. 11쪽은 불이 꺼진 뒤 연기 조금만 남은 장면이라 사용. 원문 결함 없음."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "질문 2 선택지 11쪽 설명: 손 흔드는 쪽은 소방관, deer → animals"
+    ]
    }
   },
   {
@@ -4901,12 +4959,13 @@
    },
    "retell": [
     {
-     "page": 1,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/756e2918dc0f04ba75e81f7beca7728cef273f8c7b705e83130bbcdbe835624e.webp",
-     "imageAlt": "A leafy bush with a ball beside it under a big sun",
+     "page": 2,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/aaaaahhh-mmawe/a5c7724686cd4ee7d0f0662721bbe6a94b0697e4eb552a11e4402b1358d50b98.webp",
+     "imageAlt": "Tshedza pats an orange dog that wags its tail",
      "keywords": [
-      "bush",
-      "ball"
+      "Banda",
+      "dog",
+      "tail"
      ]
     },
     {
@@ -4981,6 +5040,14 @@
      8
     ],
     "note": "8쪽 전부 열람하고, 글 없는 삽화 4장(idx 1·4·7·10)도 공개 저장소 원본을 받아 직접 확인: 네 장 모두 소년이 두 손을 들고 'AAAAAHHH!!!! Mmawe!' 라고 외치는 그림 글자만 있음 → 원문 결함 4건 기록. 모든 그림에 쪽 글이 인쇄돼 있어 질문은 인쇄 글에 없는 낱말(animal·hug·sneakers)로 장면을 묻게 했다. 1쪽 덤불에 개 꼬리가 보여 동물 문항 오답에서 뺐고, 5쪽 상자에 빨간 끈이 보여 신발 문항 오답에서 뺐다. 어두운 빈집 7쪽은 무서운 분위기라 제외. 포옹 문항은 아빠가 안아 주는 8쪽을 오답에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "retell 첫 장면을 가는 띠 그림 1쪽 → 개 Banda 를 쓰다듬는 2쪽으로 교체"
+    ]
    }
   },
   {
@@ -5372,6 +5439,13 @@
      12
     ],
     "note": "12쪽 모두 열어 봄. 선물(안경·수건·치마·책·카드)이 쪽마다 하나씩이라 장면으로 답이 하나로 정해짐. 7쪽 카드에 라오 글자가 있어 카드 문항은 피함. 12쪽은 동그란 장식 그림(바시 나무)이라 선택지·retell 에서 뺌. 8쪽은 뒷모습 위주라 retell 은 9쪽 사용."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -5629,18 +5703,18 @@
      }
     },
     {
-     "text": "Which picture shows a man in glasses with his arm up?",
+     "text": "Which picture shows Big Sister high in the air?",
      "pages": [
-      7,
-      5,
-      10
+      4,
+      9,
+      8
      ],
-     "answerPage": 7,
-     "evidence": "Papa bows.",
+     "answerPage": 9,
+     "evidence": "Big Sister jumps up and down.",
      "choiceAlts": {
-      "5": "A little girl's face over a green and yellow dress",
-      "7": "A man in blue glasses waves one arm out and bends",
-      "10": "A little girl stands and claps her hands"
+      "4": "A girl with ribbons in her hair holds her hands up, face only",
+      "8": "A grandma in a yellow head wrap dances with her arms out",
+      "9": "A girl in a red dress jumps with her feet off the ground"
      }
     }
    ],
@@ -5729,6 +5803,14 @@
      11
     ],
     "note": "11쪽 모두 열어 봄. 모든 그림 왼쪽에 쪽 글이 통째로 인쇄돼 있어, 질문 핵심어가 그림 글자에 없도록 장면 낱말(whole family·dancing·arm up)로 물음. 'twirls'·'bows' 는 그림 글자에 있으나 질문에는 쓰지 않음. 춤추는 듯한 8쪽(Gogo)·9쪽(Big Sister)은 춤 문항 오답에서 뺌. 3쪽 Gogo 도 안경을 써서 안경 문항 오답에서 뺌."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "Q3 교체: \"man in glasses with his arm up\"(7쪽) → \"Big Sister high in the air?\"(정답 9쪽, 오답 4쪽 같은 언니 얼굴·8쪽 춤추는 할머니). 그림 글자 \"Big Sister\" 는 4·9쪽 모두에 있어 글자로 풀리지 않고, 인쇄된 \"jumps\" 대신 \"high in the air\" 로 물음"
+    ]
    }
   },
   {
@@ -6036,7 +6118,7 @@
      }
     },
     {
-     "text": "Which picture shows Amahle lying down with a book?",
+     "text": "Which picture shows Amahle reading to Teddy?",
      "pages": [
       9,
       1,
@@ -6047,7 +6129,7 @@
      "choiceAlts": {
       "1": "Mama holds a toothbrush over a girl with her hands up",
       "9": "A girl stands in a garden with carrots and butterflies",
-      "12": "A girl lies on her tummy with an open book and her teddy"
+      "12": "A girl lies on her tummy reading an open book next to her teddy"
      }
     }
    ],
@@ -6123,6 +6205,14 @@
      12
     ],
     "note": "12쪽 모두 열어 봄. 모든 그림 왼쪽에 쪽 글이 인쇄돼 있어, 그림 글자에 없는 낱말(birds·kettle·lying down)로 장면을 물음. 2·4·6·8·10쪽은 같은 '너무 어려' 얼굴 그림이 반복돼 선택지·retell 에서 뺌. 9쪽 물뿌리개는 주전자와 헷갈릴 수 있어 주전자 문항 오답에서 뺌. 11쪽은 종이(책)를 들고 있어 책 문항 오답에서 뺌."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "Q3 를 \"reading to Teddy\" 로 바꿔 11쪽 부탁(\"can I read to Teddy?\")에 대한 12쪽 허락 \"Yes you can, Amahle.\" 과 이어지게 함. 정답 12쪽 유지"
+    ]
    }
   },
   {
@@ -6778,6 +6868,13 @@
      13
     ],
     "note": "13쪽 모두 열어 봄. 그림 속 글자 없음. 11쪽에도 선생님처럼 보이는 여자가 있어 선생님 문항(12쪽) 선택지에서 11쪽을 뺌. 3쪽은 채소가 아주 작게 그려져 선택지·retell 에서 뺌. 오답 그림에 아이들 무리·선생님·침대가 보이지 않는 것을 확인."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -7475,6 +7572,13 @@
      19
     ],
     "note": "글 있는 19쪽 모두 열어 봄(끝의 글 없는 삽화 idx 19 는 view 에 없음). 6·8쪽 말풍선에 할아버지가 파이프를 문 그림이 있어 선택지·retell 에서 뺌. 12·13·14쪽은 가족이 화내는 장면이라 뺌. 4·11쪽 침대 위 책, 16쪽 의자 밑 개, 10·12·13쪽 화장품이 보여 해당 문항 오답에서 뺌."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -8104,6 +8208,13 @@
      14
     ],
     "note": "14쪽 모두 열어 봄. 7·8·9·10쪽(코끼리가 쫓음·나무를 흔듦), 12·13쪽(코끼리가 디라를 내던짐·추락)은 무서운 장면이라 질문·retell 에서 모두 뺌. 1쪽은 형제가 다투고 미는 장면이라 뺌. 3쪽 왼쪽 위 작은 동그라미 그림은 쓰지 않고 큰 인물만 설명. 1·2쪽에 장난감 코끼리, 6쪽 배경에 코끼리 떼가 있어 코끼리 문항 오답에서 뺌. 2쪽에도 엄마가 있어 엄마 문항 오답에서 뺌."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -8915,6 +9026,13 @@
      15
     ],
     "note": "15쪽 모두 열어 봄. 2쪽 학교 건물에 'SCHOOL', 6쪽 선생님 책에 'GAMES' 글자가 있어 그 낱말로 묻는 문항은 만들지 않음(retell 2쪽 핵심어 school 은 문항이 아님). 9쪽은 작은 타원 그림 둘이라 뺌. 1·8쪽 벽지 무늬가 나비처럼 보여 나비 문항 오답에서 뺌. 15쪽 꿈속 춤에도 피기가 있어 춤 문항 오답에서 뺌. 7쪽 우는 장면은 쓰지 않음."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -9270,6 +9388,61 @@
      9
     ],
     "note": "9쪽 모두 열어 봄. 그림 속 글자 없음. 4쪽은 벗은 아기가 뒤로 뛰는 장면이라 선택지·retell 에서 뺌. 5쪽은 엄마가 아기에게 뽀뽀해 뽀뽀 문항 오답에서 뺌. 8·9쪽 아기가 잠옷 바지를 입고 있어 잠옷 문항 오답에서 뺌. 'Dinner time is over'(8쪽)와 겹치지 않게 근거를 'It is dinner time'으로 잡음."
+   },
+   "source_text_issue": [
+    {
+     "page": 1,
+     "issue_ko": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+     "suggestion": "Yay! It is bath time for Chunnu and Munnu,\nToday,\nMama sings a new rhyme for Chunnu and Munnu\nLa la la la..."
+    },
+    {
+     "page": 2,
+     "issue_ko": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+     "suggestion": "It is bath time for Chunnu and Munnu,\nMama washes all the dirt off Chunnu and Munnu\nScrub-a-dub-a-dub…"
+    },
+    {
+     "page": 3,
+     "issue_ko": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+     "suggestion": "It is bath time for Chunnu and Munnu,\nSoap bubbles and fun for Chunnu and Munnu\nThup! Thup! Thup!"
+    },
+    {
+     "page": 4,
+     "issue_ko": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+     "suggestion": "It is bath time for Chunnu and Munnu,\nMama runs to catch naughty Chunnu and Munnu\nHa ha ha ha…"
+    },
+    {
+     "page": 5,
+     "issue_ko": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+     "suggestion": "Bath time is over for Chunnu and Munnu,\nMama hugs clean-clean Chunnu and Munnu\nMmmmm…"
+    },
+    {
+     "page": 6,
+     "issue_ko": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+     "suggestion": "Bath time is over for Chunnu and Munnu,\nBut tying up pyjamas is hard for Chunnu and Munnu\nOh oh aah…."
+    },
+    {
+     "page": 7,
+     "issue_ko": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+     "suggestion": "Bath time is over for Chunnu and Munnu,\nYay! It is dinner time for Chunnu and Munnu\nYum yum yum…"
+    },
+    {
+     "page": 8,
+     "issue_ko": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+     "suggestion": "Dinner time is over for Chunnu and Munnu,\nNana and Nani are waiting to kiss Chunnu and Munnu\nMwaah,\nMwaah,\nMwaah…"
+    },
+    {
+     "page": 9,
+     "issue_ko": "시의 줄바꿈이 사라져 한 줄로 이어짐(쉼표 뒤 다음 줄·마지막 의성어 줄) — 낭독 쉼이 사라진다. 낱말은 그대로",
+     "suggestion": "Today's play time is over for Chunnu and Munnu,\nSweet dreams now for Chunnu and Munnu\nZzzzz…"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "source_text_issue 9쪽 추가(시 줄바꿈 복원안)"
+    ]
    }
   },
   {
@@ -9767,9 +9940,8 @@
    ],
    "patterns": [
     {
-     "frame": "What a ___!",
+     "frame": "What a wonderful ___ it was!",
      "slot": [
-      "pumpkin",
       "feast"
      ]
     }
@@ -9819,6 +9991,14 @@
      19
     ],
     "note": "글 있는 19쪽 모두 열어 봄(9·10쪽 사이 글 없는 삽화 idx 9 는 view 에 없음). 12·13쪽(도둑이 지붕에서 떨어짐), 14쪽(쓰러진 도둑을 쫓아냄)은 질문·retell 에서 뺌. 17쪽은 칼을 든 그림이라 뺌. 3쪽은 여백에 호박만 있는 그림이라 뺌. 4쪽은 네 칸 그림이라 뺌. 2·16쪽 바닥에 사다리, 6쪽 사다리를 드는 도둑, 8쪽 사다리 위 도둑이 있어 사다리 문항 오답에서 뺌. 이 책은 6쪽 그림(사다리를 집는 도둑)이 7쪽 글('got a ladder')보다 한 장면 앞서 있어, 사다리 문항 정답은 글과 그림이 함께 맞는 7쪽(사다리를 오르는 도둑)으로 잡음. 고양이 문항 오답에는 고양이가 없는 그림만 씀."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "문형 \"What a ___!\" → 본문 형태 \"What a wonderful ___ it was!\"(slot feast)"
+    ]
    }
   },
   {
@@ -10233,10 +10413,10 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5335886e-1b8a-4b06-8e1d-5f1b970d89a1/d11a72229a9fd5dba21608ba65b4ad6e8532e12bd7de8b9557967122c4e45b92.png",
-     "imageAlt": "Three young mice stand by their sick dad in a cave",
+     "imageAlt": "Three young mice stand by a sick mouse with a bandage in a chair",
      "keywords": [
       "mice",
-      "dad"
+      "sick"
      ]
     },
     {
@@ -10310,6 +10490,14 @@
      12
     ],
     "note": "12쪽 그림 모두 열람. 막대(9쪽)·꼬리 사슬(11쪽)·잎 날개(6쪽)는 장면이 크고 분명하다. 오답 그림에 막대·꼬리 사슬·잎 날개 없음 확인. 8쪽은 바닥에 작은 나무토막이 있어 막대 문항 오답에서 뺐다. 작은 생쥐는 그림에서 분홍 옷 차림이라 질문에 he/she 를 쓰지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "retell 1쪽: 그림으로 성별을 정할 수 없어 \"dad\" 를 빼고 \"sick mouse with a bandage\" 로, keywords mice·sick"
+    ]
    }
   },
   {
@@ -10834,7 +11022,7 @@
      }
     },
     {
-     "text": "Which picture shows the red merry-go-round?",
+     "text": "Which picture shows the big rides at the fair?",
      "pages": [
       10,
       5,
@@ -10844,13 +11032,13 @@
      "evidence": "the red merry-go-round",
      "choiceAlts": {
       "5": "A worried girl stands in a big crowd",
-      "10": "A big red ride and a pink ride at a busy fair",
+      "10": "A big red wheel ride and a pink merry-go-round at a busy fair",
       "14": "A man with a mustache looks at a running girl"
      }
     }
    ],
    "guardian": {
-    "talkKo": "리마는 삼촌을 잃어버렸어도 울지 않고, 혼자 우는 아이를 안내 방송하는 곳으로 데려갔어. 너라면 어떻게 했을까?",
+    "talkKo": "리마는 삼촌을 잃어버려 속상했지만 용기를 잃지 않았고, 혼자 우는 아이도 도와줬어. 너라면 어떻게 했을까?",
     "missionKo": "사람 많은 곳에서 가족을 놓치면 어디로 가서 누구에게 도움을 청할지 가족과 함께 정해 보자."
    },
    "retell": [
@@ -10925,6 +11113,15 @@
      18
     ],
     "note": "18쪽 그림 모두 열람. 그림과 글이 느슨하게 맞는 책이다(8쪽 인형 가게, 16쪽 마이크가 그림에 보이지 않음) — 그 쪽은 질문에 쓰지 않았다. 1쪽(어른 품에 우는 아이)·7쪽(외치는 아이들)은 우는 소년 문항 오답에서 뺐다. 12·17쪽은 리마가 삼촌 쪽으로 뛰어드는 장면이라 포옹 문항 오답에서 뺐다. 원문 결함은 찾지 못했다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "Q3 \"red merry-go-round\" → \"big rides at the fair\"(그림의 빨간 기구는 대관람차형, 회전목마는 분홍) · 정답 10쪽 유지, 선택지 설명도 그림대로",
+     "guardian talkKo \"울지 않고\" → 본문대로 \"속상했지만 용기를 잃지 않았고\"(5쪽)"
+    ]
    }
   },
   {
@@ -11294,6 +11491,13 @@
      7
     ],
     "note": "7쪽 그림 모두 열람. 6쪽에도 고추 괴물이 보여 괴물 문항 오답에서 뺐다. 7쪽 회색 구름이 있어 회색 연기 문항 오답에서 뺐다. 2쪽 노란 불은 5쪽 괴물·1쪽 망고와 겹치지 않는다. 4쪽 우는 장면은 가벼운 슬픔이라 오답 그림으로만 썼다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -11769,6 +11973,13 @@
      14
     ],
     "note": "14쪽 그림 모두 열람. 2쪽 Mother Goat 는 분홍 양처럼 그려져 염소 문항은 만들지 않았다. 11·12쪽에는 깨진 껍데기가 보여 알 깨짐 문항 오답에서 빼고 알이 없는 2·6쪽을 썼다. 12·13·14쪽에도 병아리가 있어 병아리 문항 오답에서 뺐다. 13쪽 작은 돼지는 쓰지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   },
   {
@@ -12215,7 +12426,7 @@
     "Thato smiles and smiles.",
     "Kudzai has come to visit.",
     "It is the best present ever.",
-    "Thato can swim like a fish."
+    "Maybe I will get fins."
    ],
    "ai_review": {
     "kind": "ai_review",
@@ -12235,6 +12446,14 @@
      12
     ],
     "note": "12쪽 그림 모두 열람. Book Dash 형식으로 쪽 글이 그림 왼쪽에 통째로 인쇄돼 있어, 질문 핵심어를 인쇄 글에 없는 장면 낱말(space·ball·clouds)로 골랐다. 1쪽 선반의 작은 로켓, 4쪽 구름, 12쪽 장면 모음(로켓·공·날개 모두 있음)은 오답에서 뺐다. 그림 속 인쇄 글과 쪽 글이 일치하며 원문 결함은 없다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "allowed_sentences \"Thato can swim like a fish.\" → 본문 상상 그대로 \"Maybe I will get fins.\""
+    ]
    }
   },
   {
@@ -12813,22 +13032,23 @@
      ]
     },
     {
-     "page": 8,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/bbc063b0165a851e15757d3cf92bc4e1ad9c28b51534524616f7eb8e953e8f87.jpg",
-     "imageAlt": "A boy rides a buffalo under a smiling wind cloud",
+     "page": 9,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/18761c750792dd490ba48a44cc225650f0384740ec3736382c5f23ba8164d047.jpg",
+     "imageAlt": "A boy holds his horned hat as its long red tail blows in the wind",
      "keywords": [
-      "Bountong",
       "hat",
+      "tail",
       "wind"
      ]
     },
     {
-     "page": 22,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/7b3373f5aaf2578867331a999fc013dbe3f5690f875bbecd275768b4cd2e2903.jpg",
-     "imageAlt": "A boy in his hat rides a buffalo across the field",
+     "page": 21,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9656e991-681e-4896-8321-9a99a338601d/53cd3e11c37cacbb5bad1637aecbfd462e3aeb9d0ce1d6086046396fb19d9479.jpg",
+     "imageAlt": "A boy smiles in the rain at his hat hanging by the house",
      "keywords": [
       "Bountong",
-      "hat"
+      "hat",
+      "home"
      ]
     }
    ],
@@ -12884,6 +13104,14 @@
      22
     ],
     "note": "22쪽 그림 모두 열람. 떨어지는 장면(10쪽)·모자를 내던지는 장면(12쪽)은 질문·다시 말하기에 쓰지 않았다. 비는 15~21쪽에 이어져 비 문항 오답은 비 없는 2·6쪽만 썼다. 모자가 나는 장면은 13·14·19쪽이라 오답은 3·17쪽. 1·8쪽에는 집이 보여 '집에서 모자 찾기' 문항 오답에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "retell 8·22쪽(주인공이 아주 작음) → 9쪽(바람에 모자 꼬리)·21쪽(집에서 모자 찾음, 크게 그려짐)"
+    ]
    }
   },
   {
@@ -13178,12 +13406,11 @@
      ]
     },
     {
-     "page": 8,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/27f2a2a919e436d73d1d6e5fb67ddbe4ceffe680cf23957884cc567c0c5eb4c2.jpg",
-     "imageAlt": "Two grown-ups see green balls in the stream",
+     "page": 4,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/dc8fc95d-4fcd-4b68-90f4-703b101c198d/21fd255a5871e90aaf64c7c475fe331bfb05961fa77e1c7c31bc64898506c90c.jpg",
+     "imageAlt": "A girl laughs and points at big pots full of green marcha balls",
      "keywords": [
-      "marcha",
-      "water"
+      "marcha"
      ]
     },
     {
@@ -13229,6 +13456,22 @@
      11
     ],
     "note": "11쪽 그림 모두 열람. 2·3쪽도 바깥 장면이라 '밖에서 놀기' 문항 오답에서 뺐다. 마르차를 연못에 던지는 5쪽은 장난 장면이라 질문·다시 말하기에 쓰지 않았다. 4·7쪽에는 마르차 더미가 보여 '마르차 만들기' 문항 오답에서 뺐다. 그림에서 누가 Urmu 인지 알 수 없어 그림 설명에 이름을 붙이지 않았다. 원문 결함은 찾지 못했다."
+   },
+   "source_text_issue": [
+    {
+     "page": 4,
+     "issue_ko": "각주 \"*Marcha is yeast.\" 가 대사 뒤 본문에 섞여 낭독에 별표·각주가 들어감 — 쪽 글에서 각주를 떼어 낼 것(낭독 제외)",
+     "suggestion": "\"Hey, look at all that marcha.\""
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [
+     "source_text_issue 4쪽 각주 추가",
+     "retell 8쪽(창틀 안 작은 인물) → 4쪽(마르차 단지를 가리키는 아이, 크게 그려짐)"
+    ]
    }
   },
   {
@@ -13571,6 +13814,13 @@
      7
     ],
     "note": "7쪽 그림 모두 열람. 5쪽(별 하나를 보이는 알리·놀란 누나)과 6쪽(별 바구니) 그림이 쪽 글과 반쯤 엇갈려 5쪽은 질문에 쓰지 않았다. 7쪽은 별이 많이 보여 '별 바구니' 문항 오답에서 뺐다. 1·7쪽 바닥의 작은 장난감 블록은 점토 건네기 장면이 아니다."
+   },
+   "revised_after_review": {
+    "review_commit": "aa31bdf7e",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "changes": [],
+    "note": "검수 지적 없음 또는 기각(review-fixes-s5.json) — 변경 없음"
    }
   }
  ]

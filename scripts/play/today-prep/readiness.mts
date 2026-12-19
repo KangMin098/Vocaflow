@@ -55,8 +55,8 @@ const OTHER_WORK = {
   fruit: new Set(['1b061424-e11b-4b1b-955c-c09efff60681']),
 }
 // 영어 질문 글(무료 준비 재료) — 질문 형식이 질문 소리를 요구해 꾸러미에 못 넣고 검수 반영된 슬라이스 파일에만 있다(integrate.mts).
-// 슬라이스 항목 중 skipped_reason·replace_candidate 없고 질문 3개인 책 = 질문 글 준비됨. 작성 중 슬라이스(s5)는 넣지 않는다.
-const QUESTION_SLICES = ['s1a', 's1b', 's2a', 's2b', 's3', 's4']
+// 슬라이스 항목 중 skipped_reason·replace_candidate 없고 질문 3개인 책 = 질문 글 준비됨. s5 는 독립 검수(aa31bdf7e) 반영 뒤 포함.
+const QUESTION_SLICES = ['s1a', 's1b', 's2a', 's2b', 's3', 's4', 's5']
 const QUESTION_TEXT = new Set<string>(QUESTION_SLICES.flatMap((s) => (readJson(`scripts/play/today-prep/20261219/${s}.json`).items as { bookId: string; questions?: unknown[]; skipped_reason?: string; replace_candidate?: unknown }[])
   .filter((it) => !it.skipped_reason && !it.replace_candidate && it.questions?.length === 3).map((it) => it.bookId)))
 

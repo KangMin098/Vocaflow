@@ -1,6 +1,6 @@
 {
  "slice": "s5",
- "checked_at": "2026-12-19T11:45:02.370Z",
+ "checked_at": "2026-12-19T12:00:10.563Z",
  "pass": 26,
  "fail": 0,
  "skipped": 0,
@@ -10,6 +10,7 @@
    "title": "The Magic Block",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "8d92f617d121ede8e02a340addbb0c005d45485e83be69c8d9fdba16ae53c075",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -22,6 +23,7 @@
    "status": "pass",
    "issues": [],
    "needs_v2_numbering": true,
+   "integrated_draft_sha": "b3179fc866ba12d18c6f96818ae4f7343893b6f9251311c34a577d839d92e5cd",
    "source_text_issue": 3,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -34,6 +36,7 @@
    "title": "Ann-Nem-Oh-Nee finds Adventure",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "3308c0d2c16f3cbbe774b998953b64df4775454080e5652f489e6369cc21d8c7",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -47,6 +50,7 @@
    "status": "pass",
    "issues": [],
    "needs_v2_numbering": true,
+   "integrated_draft_sha": "8c9455b1d4be16b19bbf1414534067752cb958a5e62ac4483ef7642cd0d5dcc2",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -60,6 +64,7 @@
    "status": "pass",
    "issues": [],
    "needs_v2_numbering": true,
+   "integrated_draft_sha": "0bd429187b623afa78df44bffb0fcb62ea9f965fe34b27012337b63ed939ea31",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -72,6 +77,7 @@
    "status": "pass",
    "issues": [],
    "needs_v2_numbering": true,
+   "integrated_draft_sha": "f2d7327f42b66dc98e40a6432ce84fb533725f28d0a32b0e90c170e1a89890b2",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -84,6 +90,7 @@
    "title": "Bon and Butter",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "54407af4e6197b26c28a36f7d1aa861aedaeb7a0cb7fb053aeb1c0c92300401e",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -96,6 +103,7 @@
    "status": "pass",
    "issues": [],
    "needs_v2_numbering": true,
+   "integrated_draft_sha": "01595b8b7e32eb7f26a06cc0c04a825c834e5dc44a276d2d0fdfefa01761f4a4",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -108,6 +116,7 @@
    "status": "pass",
    "issues": [],
    "needs_v2_numbering": true,
+   "integrated_draft_sha": "710943eb5212a267e93375c66ba20edfab5af46f58392c721c975699b47e2ba2",
    "source_text_issue": 4,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -120,6 +129,7 @@
    "title": "Baci Ceremony for Grandma",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "244536e23a08d8ed8debc395b5d3df62477ada8e64c64c29d331c5123d36f696",
    "source_text_issue": 1,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -132,6 +142,7 @@
    "title": "Baby’s First Family Photo",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "3399c9dba5a3778b2a371e9cbf9ed1081cfbe8f28b69c8b8d7e4552819340333",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -144,6 +155,7 @@
    "title": "Amahle wants to help!",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "9ec92d9411934a4f8cebdfb3890046b895bba74d45cd8f0023b4ee4784a8d4f6",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -155,6 +167,7 @@
    "title": "The Day the Vegetables Came to School",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "e0c5245715042c719398681836ad1c6e338b69d65eebdde16bf41bc9f936b6ee",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -166,6 +179,7 @@
    "title": "Bo's Treasure",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "de2df92b628b3aed8240223af81e9ebccce07cb310600471b9cbc031642a9868",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -178,6 +192,7 @@
    "title": "Dira and Chaku",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "e20912c659ea58d93e335e61530e581b9c91a28b1966ebbac0cad3b65397a71d",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -190,6 +205,7 @@
    "title": "A Friend for Little Goat",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "6d59f3b16399a6a18b2f57b0fe747f904415e6fdf3e748519d2884287b40499c",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -201,6 +217,8 @@
    "title": "Bath Time for Chunnu and Munnu",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "a5f89e6616aebb495ac5dbe464bb6343faeec6fd47a5af5f3cc863de42d3ddea",
+   "source_text_issue": 9,
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -213,6 +231,7 @@
    "status": "pass",
    "issues": [],
    "needs_v2_numbering": true,
+   "integrated_draft_sha": "536eae1ac4ca06dc63622e2218b6c0b7e17ae47051ddb81aedbcbc48c3ae2689",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -226,6 +245,7 @@
    "status": "pass",
    "issues": [],
    "needs_v2_numbering": true,
+   "integrated_draft_sha": "7f43f8c9a870d16ebb5b6235837010efcd85130440c8a840fbb421e09a3300b6",
    "source_text_issue": 3,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -238,6 +258,7 @@
    "title": "Brave Rima",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "11dbde49ead91e90c4a33fd64de753dd4f304c6da69fd2af6cef976bf798a04c",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -249,6 +270,7 @@
    "title": "Drake the Magical Dragon",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "6da4e8486c017fc077b34c24594404a2f3475222e52c6d46987d66c1922b2c65",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -262,6 +284,7 @@
    "status": "pass",
    "issues": [],
    "needs_v2_numbering": true,
+   "integrated_draft_sha": "ad0659d8b9ed1676d711bae239a3e28faed5262cc1481020f91c4658672c169d",
    "source_text_issue": 1,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -274,6 +297,7 @@
    "title": "Thato’s Birthday Surprise",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "f7c6376ae68635835867d8c18c2f3a4a0127b2d4dcd5deedaad6aba9d85f79ff",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -285,6 +309,7 @@
    "title": "Bountong's New Hat",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "ff991fbfaaeeb5dc8e33f553b84af338d850658edab0800d325d8f19cbe390c0",
    "source_text_issue": 1,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -297,6 +322,8 @@
    "title": "The Big Mess",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "fda05a0ba3652478735dd73842b9a5ca243a90717ed59a13e50e09826ae7dc20",
+   "source_text_issue": 1,
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -308,6 +335,7 @@
    "title": "Ali’s Little Star",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "ce769675b9e4b7bb5d63dab62e0d190a35bf6bfe4cd491447a6e120413eba76f",
    "source_text_issue": 4,
    "missing_without_paid": [],
    "remaining_paid": [

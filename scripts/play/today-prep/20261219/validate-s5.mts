@@ -12,7 +12,9 @@
 //   · source_text_issue 는 쪽 범위·복원 문장 필수.
 //
 // 실행(apps/web 에서):
-//   pnpm exec tsx --tsconfig tsconfig.json --conditions react-server ../../scripts/play/today-prep/20261219/validate-s5.mts [--file <청크.json>]
+//   pnpm exec tsx --tsconfig tsconfig.json --conditions react-server ../../scripts/play/today-prep/20261219/validate-s5.mts [--file <청크.json>] [--db]
+// DB 대조(최신 꾸러미·쪽 글·삽화·선정표)는 늘 한다 — --db 는 다른 슬라이스 검증기와 같은 꼴로 받기만 한다.
+// integrate-result-s5.json 이 있으면 그 연결(before_sha=슬라이스 sha → after_sha=현재 sha)만 최신으로 인정한다.
 // --file 을 주면 그 파일(items 배열)만 검사하고 결과 파일을 쓰지 않는다(작성 중 자기 검사용).
 // 재실행 안전: DB 읽기만. 결과는 (기본 실행일 때만) s5.validate.json 에 쓴다.
 import fs from 'node:fs'
@@ -65,6 +67,10 @@ for (let i = 0; i < ids.length; i += 50) {
   bundles.push(...(u as Bundle[]))
 }
 
+const integratedFile = path.join(here, 'integrate-result-s5.json')
+const integrated = new Map<string, { before_sha: string; after_sha: string }>(fs.existsSync(integratedFile)
+  ? (JSON.parse(fs.readFileSync(integratedFile, 'utf8')).rows as { bookId: string; written?: boolean; before_sha: string; after_sha: string }[]).filter((r) => r.written).map((r) => [r.bookId, r])
+  : [])
 const PENDING_AUDIO = 'pending:tts-not-generated'
 const tokens = (t: string) => t.toLowerCase().replace(/[‘’ʼ]/g, "'").match(/[a-z]+/g) ?? []
 const norm = (t: string) => t.replace(/[‘’ʼ]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase()
@@ -78,7 +84,10 @@ for (const it of doc.items) {
   const slate = book.curation_metadata?.play_slate_p500
   if (!slate || 'excluded' in slate) issues.push('슬라이스: 활성 선정표 책이 아니다')
   if (slate && Number(slate.stage) !== it.stage) issues.push(`슬라이스: stage 표기 ${it.stage} ≠ 현재 ${slate.stage}`)
-  if (!latest || latest.id !== it.bundle_id || latest.revision !== it.bundle_revision || latest.elements_sha256 !== it.bundle_sha) issues.push('꾸러미: 최신 id·revision·sha 불일치(재내보내기 필요)')
+  // integrate.mts --slices s5 로 이 슬라이스 재료를 draft 에 연결한 뒤에는 sha 가 그 결과의 after_sha 로 바뀐다 — 그 연결만 인정한다.
+  const joined = integrated.get(it.bookId)
+  const shaOk = latest?.elements_sha256 === it.bundle_sha || (!!joined && joined.before_sha === it.bundle_sha && joined.after_sha === latest?.elements_sha256)
+  if (!latest || latest.id !== it.bundle_id || latest.revision !== it.bundle_revision || !shaOk) issues.push('꾸러미: 최신 id·revision·sha 불일치(재내보내기 필요)')
   if (latest?.status !== 'draft') issues.push(`꾸러미: 상태 ${latest?.status}(draft 여야 한다)`)
   if (latest?.elements?.motto_questions) issues.push('꾸러미: 이미 motto_questions 가 있다(다른 작업)')
   if (it.level !== undefined && it.level !== null && it.level !== latest?.elements?.level) issues.push(`level 표기 ${it.level} ≠ 꾸러미 ${latest?.elements?.level}`)
@@ -173,7 +182,7 @@ for (const it of doc.items) {
   { id: book.id, title: book.title, cover_image_url: book.cover_image_url, illustrations: pages })
   if (!sim) issues.push('bundleToTodayBook: 낭독·승인을 가정해도 오늘의 책이 되지 않는다')
   results.push({ bookId: it.bookId, title: it.title, status: issues.length ? 'fail' : 'pass', issues,
-    ...(midBlank ? { needs_v2_numbering: true } : {}), ...(it.source_text_issue?.length ? { source_text_issue: it.source_text_issue.length } : {}),
+    ...(midBlank ? { needs_v2_numbering: true } : {}), ...(joined && latest?.elements_sha256 === joined.after_sha ? { integrated_draft_sha: joined.after_sha } : {}), ...(it.source_text_issue?.length ? { source_text_issue: it.source_text_issue.length } : {}),
     missing_without_paid: ready.missing.filter((k) => k !== 'narration'), remaining_paid: ['narration', 'question_prompt_audio'] })
 }
 const pass = results.filter((r) => r.status === 'pass').length

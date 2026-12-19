@@ -1,7 +1,7 @@
 // scripts/play/today-prep/integrate.mts
 //
 // **Play 500 — 검사 통과한 무료 재료(오늘의 책 슬라이스)를 개발 초안(draft) 꾸러미에 연결. 기본 DRY-RUN.**
-// 입력: 20261219/ 의 s1a·s1b·s2a·s2b·s3·s4.json(독립 검수 반영 완료). s5 는 넣지 않는다(작성 중).
+// 입력: 20261219/ 의 s1a·s1b·s2a·s2b·s3·s4.json(독립 검수 반영 완료). --slices s5 처럼 따로 주면 그 슬라이스만(결과 파일 integrate-result-<슬라이스>.json).
 // 넣는 칸: page_words · retell · patterns · allowed_sentences · guardian — 질문 소리 없이도 checkBookMaterials 를 통과하는 형식(BookMaterials).
 // 넣지 않는 칸: motto_questions — 형식이 질문 소리(promptAudio)를 요구한다(checkBookMaterials 「질문 소리 필요」). 자리 값을 넣으면
 //   materialReadiness·slateProgress 가 질문을 준비됨으로 센다. 글 전용 칸은 기존 형식에 없다(새 형식 발명 금지) → 슬라이스 파일에 남긴다.
@@ -15,7 +15,7 @@
 // 재실행 안전: 이미 넣은 키는 「이미 있음」으로 건너뛰어 변화 없음.
 //
 // 실행(apps/web 에서):
-//   pnpm exec tsx --tsconfig tsconfig.json --conditions react-server ../../scripts/play/today-prep/integrate.mts [--commit] [--only <bookId,…>]
+//   pnpm exec tsx --tsconfig tsconfig.json --conditions react-server ../../scripts/play/today-prep/integrate.mts [--commit] [--only <bookId,…>] [--slices s5]
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -35,7 +35,10 @@ const args = process.argv.slice(2)
 const arg = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined }
 const COMMIT = args.includes('--commit')
 const ONLY = arg('only') ? new Set(arg('only')!.split(',')) : null
-const SLICES = ['s1a', 's1b', 's2a', 's2b', 's3', 's4']
+const DEFAULT_SLICES = ['s1a', 's1b', 's2a', 's2b', 's3', 's4']
+const SLICES = arg('slices') ? arg('slices')!.split(',') : DEFAULT_SLICES
+// 기본 묶음이 아니면 결과·기록 파일을 따로 둔다(기본 묶음의 integrate-result.json 을 덮지 않는다).
+const TAG = arg('slices') ? `-${SLICES.join('-')}` : ''
 const DIR = path.join(here, '20261219')
 const LOCAL = path.join(repo, '.local/today-prep-integrate-20261219')
 const KEYS = ['page_words', 'retell', 'patterns', 'allowed_sentences', 'guardian'] as const
@@ -214,7 +217,7 @@ async function commit(plans: Plan[]) {
  */
 async function rollback(ids: string[], reason: string) {
   const backup = fs.readFileSync(path.join(LOCAL, 'backup.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l) as { bookId: string; bundle_id: string; revision: number; elements_sha256: string; elements: PlayBookBundleElements })
-  const resFile = path.join(DIR, 'integrate-result.json')
+  const resFile = path.join(DIR, `integrate-result${TAG}.json`)
   const res = JSON.parse(fs.readFileSync(resFile, 'utf8')) as { summary: Record<string, unknown>; rows: (Plan & { written?: boolean })[] }
   for (const id of ids) {
     const b = backup.filter((x) => x.bookId === id).at(0) // 첫 백업 = 이 작업 전 원래 elements
@@ -264,8 +267,8 @@ const summary = {
 }
 const rows = plans.map(({ after: _a, before: _b, ...r }) => r)
 fs.mkdirSync(LOCAL, { recursive: true })
-fs.writeFileSync(path.join(LOCAL, COMMIT ? 'result.json' : 'dry.json'), JSON.stringify({ at: new Date().toISOString(), summary, rows }, null, 1) + '\n')
-if (COMMIT) fs.writeFileSync(path.join(DIR, 'integrate-result.json'), JSON.stringify({
+fs.writeFileSync(path.join(LOCAL, `${COMMIT ? 'result' : 'dry'}${TAG}.json`), JSON.stringify({ at: new Date().toISOString(), summary, rows }, null, 1) + '\n')
+if (COMMIT) fs.writeFileSync(path.join(DIR, `integrate-result${TAG}.json`), JSON.stringify({
   generated_at: new Date().toISOString(), generator: 'scripts/play/today-prep/integrate.mts', review: 'ai_review', ai_model: 'claude-opus-5-5',
   note: '무료 재료를 개발 초안 꾸러미에 연결(draft 만 · revision 유지 · sha 조건 갱신). 승인·제출·발행 없음. 백업은 .local/today-prep-integrate-20261219/backup.jsonl(저장소 밖).',
   summary, rows,
