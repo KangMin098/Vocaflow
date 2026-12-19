@@ -1,0 +1,198 @@
+{
+  "reviewer": {
+    "kind": "ai_review",
+    "ai_model": "claude-sonnet-5-5",
+    "independent_of": "claude-opus-5-5 producers",
+    "method": "s6 20권의 쪽 그림 245장을 모두 직접 열람하여 문항 정답 유일성·근거·alt 일치, 다시 말하기 3쪽, 허용 문장, 패턴, 보호자 안내, 본문 결함·제외쪽(Share it fair! 트럭 상표 9·10·15쪽, Spirit of Spring 1·14쪽)을 판정했다. 기계 검증(validate-s6)은 20/20 통과 상태에서 눈으로 확인했다."
+  },
+  "items": [
+    {
+      "bookId": "99444b9e-34de-4c72-b02f-f07fceb41853",
+      "title": "Lynne\\'s birthday surprise",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+      "title": "Share it fair!",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "3ac32861-1a32-44d2-ac2d-829590c8855c",
+      "title": "Thimba to the rescue!",
+      "slice": "s6",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "retell/questions",
+          "index": "p6",
+          "problem": "alt가 '긴 괭이를 들고 똑바로 선다'로 적혀 있으나 그림 속 남자는 여전히 앞으로 기울어 있어 1쪽 허리 굽힌 장면과 헷갈릴 수 있다",
+          "evidence": "6쪽 그림 직접 확인",
+          "suggestion": "alt를 '긴 괭이를 짚고 서 있다' 정도로 고치거나 자세 대비가 분명한 다른 쪽을 쓴다"
+        }
+      ]
+    },
+    {
+      "bookId": "0415e553-45f7-49aa-8fd5-a22e47cf60ff",
+      "title": "Aku the Sun Maker",
+      "slice": "s6",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "retell/questions",
+          "index": "p12",
+          "problem": "alt가 'People clap'(박수)인데 그림은 손바닥을 모아 붙인 기도 자세다",
+          "evidence": "12쪽 그림 직접 확인, 3번 문항과 다시 말하기에 사용",
+          "suggestion": "alt를 'People press their hands together'로 고친다"
+        }
+      ]
+    },
+    {
+      "bookId": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+      "title": "Anansi and Turtle",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+      "title": "Anansi and wisdom",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+      "title": "Anansi, the Crows, and the Crocodiles",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+      "title": "Eagle\\'s needle",
+      "slice": "s6",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "retell",
+          "index": "p3",
+          "problem": "3쪽은 키워드가 Hen/bush뿐이고 바늘·화난 장면이 없어 줄거리 흐름을 못 잇는다. 2번 문항 6쪽의 날아가는 독수리도 매우 작다",
+          "evidence": "3쪽·6쪽 그림 직접 확인",
+          "suggestion": "다시 말하기 3쪽을 5쪽으로 바꾸고 6쪽은 보조 오답으로만 쓴다"
+        }
+      ]
+    },
+    {
+      "bookId": "f097d5f0-5479-4106-a53c-73503b9262e4",
+      "title": "Counting cabbages",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "0dce36b7-d02a-4e41-9703-6016b14447e1",
+      "title": "Hen and Eagle",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "87db475d-762b-438f-9d68-6400b248008a",
+      "title": "King of the birds",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "d686d8c2-176f-493b-b2e4-6e9683074ea4",
+      "title": "Lion and Warthog",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+      "title": "Mme Maneo\\'s Pumpkin",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+      "title": "The King of Mkolokolo",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+      "title": "Grandma\\'s bananas",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+      "title": "How Stories Came to People",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    },
+    {
+      "bookId": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+      "title": "How Zebra got his stripes",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": [
+        {
+          "field": "questions",
+          "index": "Q2",
+          "problem": "2번 문항 근거 글('Surprised, Warthog turned around')은 3쪽 글인데 3쪽 그림은 도망가는 장면이라 4쪽 글과 맞는다. 정답은 유일해 결함은 아니다",
+          "evidence": "3·4쪽 그림 대조. 동일 그림 4=5, 8=9는 문항에 쓰이지 않음",
+          "suggestion": "근거 문장을 그림과 맞는 쪽 글로 옮기면 더 좋다"
+        }
+      ]
+    },
+    {
+      "bookId": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+      "title": "Little Jojo\\'s long tall tale",
+      "slice": "s6",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "patterns",
+          "index": "He looked into his ___",
+          "problem": "freezer는 얼음물을 꺼내려 연 것이지 뿔을 찾으려 들여다본 것이 아니라 본문과 어긋난다",
+          "evidence": "본문과 그림 대조",
+          "suggestion": "패턴 문장을 본문에서 실제로 쓰인 틀로 바꾸거나 freezer 슬롯을 뺀다"
+        }
+      ]
+    },
+    {
+      "bookId": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+      "title": "Refiloe and the washed chickens",
+      "slice": "s6",
+      "verdict": "minor",
+      "issues": [
+        {
+          "field": "retell/questions",
+          "index": "p9",
+          "problem": "본문은 닭을 풀밭에 눕혔다고 하나 9쪽 그림은 닭들이 선 채 줄 지어 있고 alt도 stand로 적혀 있다. 기절한 닭 표현이 어린 독자에게 다소 민감할 수 있다",
+          "evidence": "9쪽 그림 직접 확인. 12·15쪽 연결 쪽 누락은 생산자가 이미 source_text_issue로 기록함",
+          "suggestion": "alt를 그림 그대로 두되 본문 대비를 안내하거나 눕혀진 닭이 보이는 쪽으로 교체한다. 12·15쪽 연결 쪽 보충은 유지"
+        }
+      ]
+    },
+    {
+      "bookId": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+      "title": "Searching for the Spirit of Spring",
+      "slice": "s6",
+      "verdict": "pass",
+      "issues": []
+    }
+  ]
+}
