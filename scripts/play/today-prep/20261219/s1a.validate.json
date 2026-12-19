@@ -1,9 +1,9 @@
 {
  "slice": "s1a",
- "checked_at": "2026-12-19T10:44:41.804Z",
- "pass": 66,
+ "checked_at": "2026-12-19T11:12:36.459Z",
+ "pass": 60,
  "fail": 0,
- "skipped": 6,
+ "skipped": 12,
  "results": [
   {
    "bookId": "022d4269-e51f-41d3-a3f0-a69b397521ee",
@@ -86,13 +86,8 @@
   {
    "bookId": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
    "title": "Why Frog is so ugly",
-   "status": "pass",
-   "issues": [],
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "교체 후보: 9쪽 중 6~8쪽이 개구리가 끓는 물에 스스로 뛰어들어 살갗이 데고 꼬리가 떨어지는 결말로 이어져 줄거리의 중심이 자기 화상(모방 위험)임"
   },
   {
    "bookId": "0cf29784-ccba-4392-a6f9-a713e44da64c",
@@ -293,14 +288,8 @@
   {
    "bookId": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
    "title": "Bathtub Safari",
-   "status": "pass",
-   "issues": [],
-   "needs_v2_numbering": true,
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "교체 후보: 글이 'It's a...', 'going up and...', 'It's time to...'처럼 끊기고 동물(악어·기린·코끼리·하마)은 그림에만 있어 글만으로 줄거리를 따라갈 수 없음(p2·p4·p5·p6), p2 DB 글 누락"
   },
   {
    "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
@@ -344,14 +333,8 @@
   {
    "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
    "title": "Samoosas!",
-   "status": "pass",
-   "issues": [],
-   "needs_v2_numbering": true,
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "교체 후보: 본문 6쪽(2·3·6·7·8·9)이 그림 속 큰 글자 누락으로 깨져, 모양 이름(square·circles·triangles) 없이는 이야기를 따라갈 수 없음"
   },
   {
    "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
@@ -367,14 +350,8 @@
   {
    "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
    "title": "Dudu’s Hat",
-   "status": "pass",
-   "issues": [],
-   "needs_v2_numbering": true,
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "교체 후보: 그림 속 대사가 DB 글에서 빠져 낭독이 끊김 3쪽 이상(p3 'slowly,'로 끝남, p5 'she says.' 대사 없음, p7 'says Dumisani.' 대사 없음; p10·p11도 대사 누락) — 원문 보정 시 유지 가능"
   },
   {
    "bookId": "3b8d4d44-b42c-4420-8c63-041917daa64e",
@@ -559,13 +536,8 @@
   {
    "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
    "title": "Monkey business",
-   "status": "pass",
-   "issues": [],
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "교체 후보: 그림 속 큰 글자로만 있는 낱말(swing·cannonball·upside-down·pick a flea 등)이 본문에서 빠져 8쪽 이상 낭독 문장이 깨짐"
   },
   {
    "bookId": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
@@ -693,13 +665,8 @@
   {
    "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
    "title": "How to Tame a Monster",
-   "status": "pass",
-   "issues": [],
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "교체 후보: 12쪽 중 8쪽 본문이 잘려(핵심 감정 낱말이 그림 글자로만 있음) 글만으로 이야기를 따라갈 수 없음"
   },
   {
    "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",

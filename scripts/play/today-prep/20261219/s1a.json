@@ -320,7 +320,7 @@
      }
     },
     {
-     "text": "Who played with butterflies and birds?",
+     "text": "Which picture shows Odongo and Apiyo playing with butterflies?",
      "pages": [
       5,
       13,
@@ -388,15 +388,15 @@
      "frame": "Odongo and Apiyo played with ___.",
      "slot": [
       "butterflies",
-      "birds",
-      "cows"
+      "birds"
      ]
     },
     {
-     "frame": "They climbed ___.",
+     "frame": "They drove past ___.",
      "slot": [
-      "trees",
-      "mountains"
+      "mountains",
+      "wild animals",
+      "farms"
      ]
     }
    ],
@@ -415,6 +415,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 'Who played...'→'Which picture shows ... playing with butterflies?'",
+     "패턴: cows·mountains(오류) 제거, 'They drove past ___' 로 교체"
+    ]
    }
   },
   {
@@ -679,14 +698,14 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Mouse pushing the bun from the front?",
+     "text": "Which picture shows Mouse pulling the bun with a string?",
      "pages": [
-      7,
       3,
-      10
+      10,
+      7
      ],
-     "answerPage": 3,
-     "evidence": "from the front",
+     "answerPage": 7,
+     "evidence": "pulled and pulled",
      "choiceAlts": {
       "3": "He pushed it from the front. The bun did not move.",
       "7": "He went back and got a longer string. He tied the bun with the long string, then",
@@ -696,16 +715,16 @@
     {
      "text": "Which picture shows Mouse eating the bun?",
      "pages": [
+      5,
       8,
-      2,
-      10
+      2
      ],
      "answerPage": 8,
      "evidence": "ate a little",
      "choiceAlts": {
       "2": "He pushed the bun from the back. It did not move.",
-      "8": "Mouse sat down and ate a little bit of the bun. It was very good. He ate a littl",
-      "10": "Mouse pushed and pushed himself but he could not get into his house."
+      "5": "He ran around the bun and pushed it from the left, but it still did not move.",
+      "8": "Mouse sat down and ate a little bit of the bun. It was very good. He ate a littl"
      }
     },
     {
@@ -783,6 +802,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "major",
+    "decision": "revise",
+    "changes": [
+     "Q1 방향(앞에서 밀기) 질문→끈으로 빵 당기기(p7) 질문으로 교체, 오답 p3·p10(끈이 보이는 p6 제외)",
+     "Q2 오답 p10(문 앞에서 입에 무언가 댄 듯)→p5(빵을 미는 장면) 교체, p2(빵만) 유지"
+    ]
    }
   },
   {
@@ -987,32 +1025,32 @@
    ],
    "questions": [
     {
-     "text": "Who woke up really hungry?",
+     "text": "Which picture shows Bako's wife and son?",
      "pages": [
       5,
       2,
-      8
+      1
      ],
      "answerPage": 2,
-     "evidence": "hungry",
+     "evidence": "wife and son",
      "choiceAlts": {
+      "1": "There lived a hunter called Bako. He was tall, handsome and full of life. It was",
       "2": "One morning, his wife and son woke up really hungry. Bako was worried and decide",
-      "5": "He walked closer and noticed that the giraffe was tied to a tree. He wondered if",
-      "8": "Bako returned home sad and disappointed. He thought to himself, \"Tomorrow is ano"
+      "5": "He walked closer and noticed that the giraffe was tied to a tree. He wondered if"
      }
     },
     {
      "text": "Which picture shows the giraffe lying down?",
      "pages": [
-      3,
+      1,
       4,
       2
      ],
      "answerPage": 4,
      "evidence": "lying down",
      "choiceAlts": {
+      "1": "There lived a hunter called Bako. He was tall, handsome and full of life. It was",
       "2": "One morning, his wife and son woke up really hungry. Bako was worried and decide",
-      "3": "He whispered to himself, \"I will capture the biggest animal in the forest today.",
       "4": "Bako spotted a giraffe lying down. He was excited. \"But, how will I get hold of "
      }
     },
@@ -1066,19 +1104,12 @@
    ],
    "patterns": [
     {
-     "frame": "Bako spotted a ___ lying down.",
+     "frame": "Bako was ___.",
      "slot": [
-      "giraffe",
-      "lion",
-      "zebra"
-     ]
-    },
-    {
-     "frame": "He had no food for his ___.",
-     "slot": [
-      "family",
-      "wife",
-      "son"
+      "worried",
+      "excited",
+      "angry",
+      "sad"
      ]
     }
    ],
@@ -1097,6 +1128,26 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 \"Who woke up really hungry?\" → \"Which picture shows Bako's wife and son?\", 오답 p8(p3과 같은 그림) → p1",
+     "Q2 오답 p3(p8과 같은 그림) → p1",
+     "패턴 거짓 slot(lion·zebra, wife·son) 문제 — \"Bako was ___.\" (worried/excited/angry/sad, 2·4·7·8쪽)로 재구성"
+    ]
    }
   },
   {
@@ -1396,14 +1447,6 @@
       "windows",
       "clothes"
      ]
-    },
-    {
-     "frame": "First we will put the ___ away!",
-     "slot": [
-      "toys",
-      "books",
-      "shoes"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -1421,6 +1464,31 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "source_text_issue": [
+    {
+     "page": 8,
+     "problem": "Snoring \"z z\" from the illustration fused into the text start",
+     "suggested_text": "‘Now we will polish the floor!’"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 \"First we will put the ___ away!\"(books·shoes 책에 없음) 삭제"
+    ]
    }
   },
   {
@@ -1534,14 +1602,14 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Leela when she falls down?",
+     "text": "Which picture shows Leela crying?",
      "pages": [
       6,
       4,
       7
      ],
      "answerPage": 4,
-     "evidence": "falls down",
+     "evidence": "crying",
      "choiceAlts": {
       "4": "THUD! She falls down. “Boo-hoo!” She can’t stop crying!",
       "6": "Right pedal…Left pedal… one, two, three; Leela is riding! Whee!",
@@ -1616,15 +1684,12 @@
     {
      "frame": "I will learn to ___ the bicycle!",
      "slot": [
-      "ride",
-      "hold",
-      "push"
+      "ride"
      ]
     },
     {
-     "frame": "She ___ down.",
+     "frame": "She ___ on the bicycle.",
      "slot": [
-      "falls",
       "sits"
      ]
     }
@@ -1644,6 +1709,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 \"when she falls down\"→\"Which picture shows Leela crying?\"(p4 그림은 넘어진 뒤 우는 장면)",
+     "패턴 슬롯 hold·push 제거, \"She ___ down.\"→\"She ___ on the bicycle.\"(sits)"
+    ]
    }
   },
   {
@@ -1935,6 +2019,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -2166,6 +2267,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -2176,300 +2294,41 @@
    "bundle_revision": 1,
    "bundle_sha": "959f3f140038c796338e5230b5d1c24bed0ae9020e8e9dd9cb9d2f6198859b78",
    "page_basis": "text_pages",
-   "page_words": [
-    {
-     "page": 1,
-     "text": "Many years ago, the Lizard and the Frog were friends. One day they decided to look for girlfriends in the city.",
-     "words": [
-      "many",
-      "years",
-      "ago",
-      "the",
-      "lizard",
-      "and",
-      "frog",
-      "were",
-      "friends",
-      "one",
-      "day",
-      "they",
-      "decided",
-      "to",
-      "look",
-      "for",
-      "girlfriends",
-      "in",
-      "city"
-     ]
-    },
-    {
-     "page": 2,
-     "text": "The Frog was jealous of the Lizard's shining and brilliant skin.",
-     "words": [
-      "the",
-      "frog",
-      "was",
-      "jealous",
-      "of",
-      "lizard",
-      "s",
-      "shining",
-      "and",
-      "brilliant",
-      "skin"
-     ]
-    },
-    {
-     "page": 3,
-     "text": "He said, \"What did you do to look so beautiful? Look at me, I am so ugly. What can I do about my skin?\"",
-     "words": [
-      "he",
-      "said",
-      "what",
-      "did",
-      "you",
-      "do",
-      "to",
-      "look",
-      "so",
-      "beautiful",
-      "at",
-      "me",
-      "i",
-      "am",
-      "ugly",
-      "can",
-      "about",
-      "my",
-      "skin"
-     ]
-    },
-    {
-     "page": 4,
-     "text": "The Lizard said, \"Listen! Put some water in a pot and put it on the fire. Next, you......\"",
-     "words": [
-      "the",
-      "lizard",
-      "said",
-      "listen",
-      "put",
-      "some",
-      "water",
-      "in",
-      "a",
-      "pot",
-      "and",
-      "it",
-      "on",
-      "fire",
-      "next",
-      "you"
-     ]
-    },
-    {
-     "page": 5,
-     "text": "But the Frog said, \"I know already, I know. Shut up, my friend.\" And he left in a hurry.",
-     "words": [
-      "but",
-      "the",
-      "frog",
-      "said",
-      "i",
-      "know",
-      "already",
-      "shut",
-      "up",
-      "my",
-      "friend",
-      "and",
-      "he",
-      "left",
-      "in",
-      "a",
-      "hurry"
-     ]
-    },
-    {
-     "page": 6,
-     "text": "So he arrived home and put some water in a pot.",
-     "words": [
-      "so",
-      "he",
-      "arrived",
-      "home",
-      "and",
-      "put",
-      "some",
-      "water",
-      "in",
-      "a",
-      "pot"
-     ]
-    },
-    {
-     "page": 7,
-     "text": "When the water began to boil, he threw himself into it.",
-     "words": [
-      "when",
-      "the",
-      "water",
-      "began",
-      "to",
-      "boil",
-      "he",
-      "threw",
-      "himself",
-      "into",
-      "it"
-     ]
-    },
-    {
-     "page": 8,
-     "text": "His skin was burnt and his tail came off!",
-     "words": [
-      "his",
-      "skin",
-      "was",
-      "burnt",
-      "and",
-      "tail",
-      "came",
-      "off"
-     ]
-    },
-    {
-     "page": 9,
-     "text": "And instead of being brilliant and beautiful like the Lizard, he was even more ugly!",
-     "words": [
-      "and",
-      "instead",
-      "of",
-      "being",
-      "brilliant",
-      "beautiful",
-      "like",
-      "the",
-      "lizard",
-      "he",
-      "was",
-      "even",
-      "more",
-      "ugly"
-     ]
-    }
-   ],
-   "questions": [
-    {
-     "text": "Which picture shows the Lizard with shining skin?",
-     "pages": [
-      3,
-      2,
-      8
-     ],
-     "answerPage": 2,
-     "evidence": "shining",
-     "choiceAlts": {
-      "2": "The Frog was jealous of the Lizard's shining and brilliant skin.",
-      "3": "He said, \"What did you do to look so beautiful? Look at me, I am so ugly. What c",
-      "8": "His skin was burnt and his tail came off!"
-     }
-    },
-    {
-     "text": "Which picture shows the Frog saying, Shut up?",
-     "pages": [
-      5,
-      4,
-      9
-     ],
-     "answerPage": 5,
-     "evidence": "Shut up",
-     "choiceAlts": {
-      "4": "The Lizard said, \"Listen! Put some water in a pot and put it on the fire. Next, ",
-      "5": "But the Frog said, \"I know already, I know. Shut up, my friend.\" And he left in ",
-      "9": "And instead of being brilliant and beautiful like the Lizard, he was even more u"
-     }
-    },
-    {
-     "text": "Which picture shows the Frog jumping into the pot?",
-     "pages": [
-      9,
-      1,
-      7
-     ],
-     "answerPage": 7,
-     "evidence": "threw himself into it",
-     "choiceAlts": {
-      "1": "Many years ago, the Lizard and the Frog were friends. One day they decided to lo",
-      "7": "When the water began to boil, he threw himself into it.",
-      "9": "And instead of being brilliant and beautiful like the Lizard, he was even more u"
-     }
-    }
-   ],
-   "guardian": {
-    "talkKo": "개구리가 도마뱀의 말을 끝까지 들었다면 어땠을까요? 'Listen!'을 함께 말하며 이야기해 보세요.",
-    "missionKo": "가족이 말할 때 끝까지 듣고 'I listen.'이라고 답하는 놀이를 해 보세요. 뜨거운 물은 위험하다는 것도 꼭 짚어 주세요."
-   },
-   "retell": [
-    {
-     "page": 2,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/7205/0636c58362e1928e3d5828af6a1ed222bc2b6289f6771a64d781797cd59534cb.png",
-     "imageAlt": "The Frog was jealous of the Lizard's shining and brilliant skin.",
-     "keywords": [
-      "lizard",
-      "skin"
-     ]
-    },
-    {
-     "page": 6,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/7205/2581fbef4c6421d10a3f313df76c09f19450782d8b0f0621e9ae568899b096bc.png",
-     "imageAlt": "So he arrived home and put some water in a pot.",
-     "keywords": [
-      "water",
-      "pot"
-     ]
-    },
-    {
-     "page": 8,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/7205/f5f0f6d44226e7b74cf65a08f9ec09471c8b58f5394732ae9ed1df9daf7c06c9.png",
-     "imageAlt": "His skin was burnt and his tail came off!",
-     "keywords": [
-      "skin",
-      "tail"
-     ]
-    }
-   ],
-   "patterns": [
-    {
-     "frame": "Look at me, I am so ___.",
-     "slot": [
-      "ugly",
-      "beautiful",
-      "happy"
-     ]
-    },
-    {
-     "frame": "Put some water in a ___.",
-     "slot": [
-      "pot",
-      "cup"
-     ]
-    }
-   ],
-   "allowed_sentences": [
-    "The Lizard and the Frog were friends.",
-    "The Lizard has shining skin.",
-    "The Frog put water in a pot.",
-    "The water began to boil.",
-    "His tail came off!",
-    "The Frog did not listen."
-   ],
-   "notes": "끓는 물에 뛰어드는 장면이 있어 보호자 활동에 안전 안내를 넣음. 8쪽도 냄비 장면이라 Q3 오답에서 제외.",
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "notes": "끓는 물에 뛰어드는 장면이 있어 보호자 활동에 안전 안내를 넣음. 8쪽도 냄비 장면이라 Q3 오답에서 제외.",
+   "skipped_reason": "교체 후보: 9쪽 중 6~8쪽이 개구리가 끓는 물에 스스로 뛰어들어 살갗이 데고 꼬리가 떨어지는 결말로 이어져 줄거리의 중심이 자기 화상(모방 위험)임",
+   "replace_candidate": true,
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "major",
+    "decision": "replace_candidate",
+    "changes": [
+     "책 전체 교체 후보로 판정(자료 수정 안 함)"
+    ],
+    "cleared_fields": [
+     "page_words",
+     "questions",
+     "guardian",
+     "retell",
+     "patterns",
+     "allowed_sentences"
+    ]
    }
   },
   {
@@ -2660,7 +2519,7 @@
      }
     },
     {
-     "text": "Where is the funny dog?",
+     "text": "Which picture shows the funny dog?",
      "pages": [
       9,
       6,
@@ -2675,7 +2534,7 @@
      }
     },
     {
-     "text": "Where is Mr Dragon?",
+     "text": "Which picture shows Mr Dragon?",
      "pages": [
       1,
       10,
@@ -2732,14 +2591,6 @@
       "Geese",
       "Dragons"
      ]
-    },
-    {
-     "frame": "Susu loves to ___.",
-     "slot": [
-      "read",
-      "sing",
-      "draw"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -2757,6 +2608,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2·Q3 \"Where is …?\"→\"Which picture shows …?\"",
+     "패턴2 \"Susu loves to ___.\"(sing·draw 책에 없음, read만 남으면 무의미) 삭제"
+    ]
    }
   },
   {
@@ -2976,14 +2846,14 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Aama kneading the dough?",
+     "text": "Which picture shows Aama making dough?",
      "pages": [
       3,
       7,
       10
      ],
      "answerPage": 3,
-     "evidence": "kneads",
+     "evidence": "makes dough",
      "choiceAlts": {
       "3": "Aama makes dough with some buckwheat flour. She kneads and kneads it. She boils ",
       "7": "“Ouch!” I yell. “What is wrong, Yangjee?” Aama asks. “I burned my hand!” I say.",
@@ -3058,17 +2928,13 @@
     {
      "frame": "Aama quickly cuts up some ___.",
      "slot": [
-      "tomatoes",
-      "radish",
-      "apples"
+      "tomatoes"
      ]
     },
     {
      "frame": "Lucky and I try to make ___.",
      "slot": [
-      "aalum",
-      "daal",
-      "balls"
+      "aalum"
      ]
     }
    ],
@@ -3087,6 +2953,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 'kneading'→'making dough'(쉬운 말), 근거 'makes dough'",
+     "패턴: apples·radish·daal·balls 제거"
+    ]
    }
   },
   {
@@ -3351,6 +3236,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -3501,7 +3403,7 @@
    ],
    "questions": [
     {
-     "text": "Where is Grandmother?",
+     "text": "Which picture shows Grandmother?",
      "pages": [
       3,
       2,
@@ -3582,17 +3484,13 @@
     {
      "frame": "I wash my ___ with soap.",
      "slot": [
-      "hands",
-      "face",
-      "feet"
+      "hands"
      ]
     },
     {
      "frame": "We take a ___ to the hospital.",
      "slot": [
-      "taxi",
-      "bus",
-      "car"
+      "taxi"
      ]
     }
    ],
@@ -3611,6 +3509,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "revise",
+    "changes": [
+     "Q1 \"Where is Grandmother?\"→\"Which picture shows Grandmother?\"",
+     "패턴 슬롯 face·feet·bus·car(책에 없음·사실 아님) 제거"
+    ]
    }
   },
   {
@@ -3837,11 +3754,11 @@
    ],
    "patterns": [
     {
-     "frame": "Why is the sky ___?",
+     "frame": "Why is ___?",
      "slot": [
-      "blue",
-      "red",
-      "white"
+      "the sky blue",
+      "blood red",
+      "salt white"
      ]
     },
     {
@@ -3867,6 +3784,24 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 \"Why is the sky ___?\"(red·white 거짓 짝) → \"Why is ___?\" (the sky blue / blood red / salt white, 1·9·11쪽 문장)"
+    ]
    }
   },
   {
@@ -3990,7 +3925,7 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Sister with a ball?",
+     "text": "Which picture shows Sister?",
      "pages": [
       4,
       2,
@@ -4091,6 +4026,24 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 'Sister with a ball'(공은 본문에 없음)→'Which picture shows Sister?'"
+    ]
    }
   },
   {
@@ -4224,7 +4177,7 @@
      }
     },
     {
-     "text": "Who is fixing my hair?",
+     "text": "Which picture shows Father fixing her hair?",
      "pages": [
       8,
       6,
@@ -4279,14 +4232,6 @@
       "with water",
       "in the rain"
      ]
-    },
-    {
-     "frame": "I love ___.",
-     "slot": [
-      "water",
-      "rain",
-      "playing"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -4304,6 +4249,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 'Who is fixing my hair?'→'Which picture shows Father fixing her hair?'",
+     "패턴 'I love ___'(water 외 지어낸 칸) 삭제"
+    ]
    }
   },
   {
@@ -4527,17 +4491,14 @@
     {
      "frame": "Namu carries her ___ on her bicycle.",
      "slot": [
-      "brother",
-      "bag",
-      "friend"
+      "brother"
      ]
     },
     {
-     "frame": "The children ___ the monkey.",
+     "frame": "The monkey ___.",
      "slot": [
-      "chase",
-      "see",
-      "wave"
+      "swims",
+      "waves goodbye"
      ]
     }
    ],
@@ -4556,6 +4517,24 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴: bag·friend·see·wave(비문/사실 아님) 제거, 'The monkey ___.'(swims/waves goodbye) 틀로 교체"
+    ]
    }
   },
   {
@@ -4864,7 +4843,7 @@
     "The bee is yellow.",
     "Red and yellow make orange.",
     "Blue and yellow make green.",
-    "The caterpillar is seven colors."
+    "The caterpillar has seven colors."
    ],
    "notes": "9쪽 흰 애벌레는 일곱 색 질문 선택지에서 뺌",
    "ai_review": {
@@ -4873,6 +4852,24 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "허용 문장 \"The caterpillar is seven colors.\" → \"The caterpillar has seven colors.\""
+    ]
    }
   },
   {
@@ -5080,6 +5077,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -5230,37 +5244,37 @@
    ],
    "questions": [
     {
-     "text": "Who wants to paint the sky?",
+     "text": "Which picture shows Aapa painting?",
      "pages": [
+      1,
       2,
-      3,
-      5
+      3
      ],
      "answerPage": 2,
      "evidence": "paint",
      "choiceAlts": {
+      "1": "Baba is making coconut chutney. \"Huh! Where did the coconut shell go?\"",
       "2": "Aapa wants to paint the sky. \"Oh! Where did the blue paint go?\"",
-      "3": "Ammi is going to solve the crossword puzzle. \"Huh! Where did the newspaper go?\"",
-      "5": "\"The house is too quiet,\" says Baba. \"Ameena must be up to something.\""
+      "3": "Ammi is going to solve the crossword puzzle. \"Huh! Where did the newspaper go?\""
      }
     },
     {
-     "text": "Where did the buttons go?",
+     "text": "Which picture shows Daadi looking for the buttons?",
      "pages": [
-      1,
+      5,
       3,
       4
      ],
      "answerPage": 4,
      "evidence": "buttons",
      "choiceAlts": {
-      "1": "Baba is making coconut chutney. \"Huh! Where did the coconut shell go?\"",
       "3": "Ammi is going to solve the crossword puzzle. \"Huh! Where did the newspaper go?\"",
-      "4": "Daadi’s needle moves like magic through the clothes. \"Oh! Where did the buttons "
+      "4": "Daadi’s needle moves like magic through the clothes. \"Oh! Where did the buttons ",
+      "5": "\"The house is too quiet,\" says Baba. \"Ameena must be up to something.\""
      }
     },
     {
-     "text": "Who is making an alien?",
+     "text": "Which picture shows Ameena making an alien?",
      "pages": [
       5,
       7,
@@ -5334,6 +5348,26 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 Who → \"Which picture shows Aapa painting?\", 오답 p5(파란 물감 튜브가 떠 있음) → p1",
+     "Q2 Where → \"Which picture shows Daadi looking for the buttons?\", 오답 p1 → p5(Q1과 선택지 겹침 줄임)",
+     "Q3 Who → \"Which picture shows Ameena making an alien?\""
+    ]
    }
   },
   {
@@ -5576,20 +5610,20 @@
      "pages": [
       2,
       3,
-      13
+      1
      ],
      "answerPage": 3,
      "evidence": "green hat",
      "choiceAlts": {
+      "1": "This is Cat.",
       "2": "This is Dog.",
-      "3": "Cat and Dog have a hat. It is a new hat. It is a green hat.",
-      "13": "And Elephant... Elephant has to go to the toilet!"
+      "3": "Cat and Dog have a hat. It is a new hat. It is a green hat."
      }
     },
     {
      "text": "Which picture shows the wind blowing the hats in the water?",
      "pages": [
-      13,
+      5,
       2,
       7
      ],
@@ -5597,8 +5631,8 @@
      "evidence": "The wind blows the hats",
      "choiceAlts": {
       "2": "This is Dog.",
-      "7": "Then, the wind comes. The wind blows very hard. Oh! Oh! The wind blows the hats ",
-      "13": "And Elephant... Elephant has to go to the toilet!"
+      "5": "Cat and Dog go out. Cat and Dog go out for a walk. Cat and Dog walk to the water",
+      "7": "Then, the wind comes. The wind blows very hard. Oh! Oh! The wind blows the hats "
      }
     },
     {
@@ -5655,17 +5689,14 @@
      "frame": "It is a ___ hat.",
      "slot": [
       "green",
-      "new",
-      "red",
-      "big"
+      "new"
      ]
     },
     {
-     "frame": "Cat and Dog walk to the ___.",
+     "frame": "This is ___.",
      "slot": [
-      "water",
-      "house",
-      "tree"
+      "Cat",
+      "Dog"
      ]
     }
    ],
@@ -5684,6 +5715,26 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 오답 p13(코끼리 소변 장면) → p1 교체",
+     "Q2 오답 p13 → p5 교체",
+     "패턴 거짓 slot red·big 삭제, \"walk to the house/tree\" 패턴 → \"This is ___.\" (Cat/Dog)로 교체"
+    ]
    }
   },
   {
@@ -5915,7 +5966,7 @@
    ],
    "guardian": {
     "talkKo": "물고기가 소년에게 무엇을 가르쳐 주었나요? 아이가 누군가에게 배운 것이나 가르쳐 준 것을 이야기해 보세요.",
-    "missionKo": "목욕할 때 물에 입을 대고 '보글보글' 바람을 불어 보며 'blow'를 함께 말해 보세요."
+    "missionKo": "목욕할 때 물에 입을 대고 '보글보글' 해 보며 'swim like a fish!'를 함께 말해 보세요."
    },
    "retell": [
     {
@@ -5948,19 +5999,11 @@
    ],
    "patterns": [
     {
-     "frame": "The boy could run and jump and ___.",
+     "frame": "The boy could ___.",
      "slot": [
-      "climb",
-      "swim",
-      "sing"
-     ]
-    },
-    {
-     "frame": "He wanted to help the ___.",
-     "slot": [
-      "fish",
-      "boy",
-      "bird"
+      "run",
+      "jump",
+      "climb"
      ]
     }
    ],
@@ -5979,6 +6022,33 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "source_text_issue": [
+    {
+     "page": 7,
+     "problem": "Text truncated: ends with \"and\" (illustration shows \"blow.\")",
+     "suggested_text": "So the fish showed the boy how to put his mouth in the water and blow."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 \"could run and jump and ___\"(swim·sing 거짓) → \"The boy could ___.\" (run/jump/climb)",
+     "패턴 \"He wanted to help the ___.\"(boy·bird 거짓) 삭제",
+     "보호자 미션의 본문에 없는 'blow' → 'swim like a fish'"
+    ]
    }
   },
   {
@@ -6407,6 +6477,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -6625,6 +6712,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -6963,7 +7067,7 @@
      }
     },
     {
-     "text": "Who likes finding shiny things?",
+     "text": "Which picture shows Sally Doof with shiny things?",
      "pages": [
       2,
       4,
@@ -6978,17 +7082,17 @@
      }
     },
     {
-     "text": "Which picture shows Silly Doof dancing?",
+     "text": "Which picture shows a Doof-Doof dancing?",
      "pages": [
       9,
       1,
-      6
+      4
      ],
      "answerPage": 9,
      "evidence": "dance",
      "choiceAlts": {
       "1": "What is that?! What is that doof-doof-doof noise? A cat? A mouse? A visitor in t",
-      "6": "And here is Sally Doof, the smallest and sweetest Doof-Doof of the three. In a l",
+      "4": "Here is Solly Doof, the smart one, who is always thinking looooong and loud. He ",
       "9": "He loves to dance on his big silly foot, to the songs that Sally Doof sings."
      }
     }
@@ -7031,16 +7135,14 @@
      "frame": "He loves to ___ on his big silly foot.",
      "slot": [
       "dance",
-      "hop",
-      "jump"
+      "hop"
      ]
     },
     {
-     "frame": "She likes finding ___ things.",
+     "frame": "Here is ___ Doof.",
      "slot": [
-      "shiny",
-      "little",
-      "funny"
+      "Solly",
+      "Sally"
      ]
     }
    ],
@@ -7059,6 +7161,26 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 'Who likes…' 그림 선택형 어색 → 'Which picture shows Sally Doof with shiny things?'",
+     "Q3 'Silly Doof'(p9 본문에 이름 없음)→'a Doof-Doof', 오답 p6(한 발로 서서 노래, 춤처럼 보임)→p4",
+     "패턴1 슬롯 jump(책에 없음) 삭제, 패턴2 'She likes finding ___ things'→'Here is ___ Doof.'(Solly·Sally)"
+    ]
    }
   },
   {
@@ -7272,6 +7394,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -7283,252 +7422,60 @@
    "bundle_sha": "bd60251fb69fc5602fabf3fba650ebff973913c1d96748c8610187d3a4f99598",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
-   "page_words": [
-    {
-     "page": 1,
-     "text": "Bathtime is Jack’s favourite part of the day. ‘I’ll be back in a few moments,’ says his mom. ‘Make sure to clean behind your ears.’",
-     "words": [
-      "bathtime",
-      "is",
-      "jack",
-      "s",
-      "favourite",
-      "part",
-      "of",
-      "the",
-      "day",
-      "i",
-      "ll",
-      "be",
-      "back",
-      "in",
-      "a",
-      "few",
-      "moments",
-      "says",
-      "his",
-      "mom",
-      "make",
-      "sure",
-      "to",
-      "clean",
-      "behind",
-      "your",
-      "ears"
-     ]
-    },
-    {
-     "page": 2,
-     "text": "And then...",
-     "words": [
-      "and",
-      "then"
-     ]
-    },
-    {
-     "page": 3,
-     "text": "Jack’s bathtub safari begins!",
-     "words": [
-      "jack",
-      "s",
-      "bathtub",
-      "safari",
-      "begins"
-     ]
-    },
-    {
-     "page": 4,
-     "text": "Look at what’s coming! There’s a twist and a turn... Something’s growing... It’s a...",
-     "words": [
-      "look",
-      "at",
-      "what",
-      "s",
-      "coming",
-      "there",
-      "a",
-      "twist",
-      "and",
-      "turn",
-      "something",
-      "growing",
-      "it"
-     ]
-    },
-    {
-     "page": 5,
-     "text": "There’s a RUMBLE! UP UP It’s going up and...",
-     "words": [
-      "there",
-      "s",
-      "a",
-      "rumble",
-      "up",
-      "it",
-      "going",
-      "and"
-     ]
-    },
-    {
-     "page": 6,
-     "text": "There’s a SPLOSH. Something bubbles. It’s time to...",
-     "words": [
-      "there",
-      "s",
-      "a",
-      "splosh",
-      "something",
-      "bubbles",
-      "it",
-      "time",
-      "to"
-     ]
-    },
-    {
-     "page": 7,
-     "text": "But something’s lurking in the background...",
-     "words": [
-      "but",
-      "something",
-      "s",
-      "lurking",
-      "in",
-      "the",
-      "background"
-     ]
-    },
-    {
-     "page": 8,
-     "text": "‘Time to get out. I hope you’re clean and ready for bed.’",
-     "words": [
-      "time",
-      "to",
-      "get",
-      "out",
-      "i",
-      "hope",
-      "you",
-      "re",
-      "clean",
-      "and",
-      "ready",
-      "for",
-      "bed"
-     ]
-    }
-   ],
-   "questions": [
-    {
-     "text": "Which picture shows Jack's mom at the door?",
-     "pages": [
-      3,
-      1,
-      5
-     ],
-     "answerPage": 1,
-     "evidence": "his mom",
-     "choiceAlts": {
-      "1": "Bathtime is Jack’s favourite part of the day. ‘I’ll be back in a few moments,’ s",
-      "3": "Jack’s bathtub safari begins!",
-      "5": "There’s a RUMBLE! UP UP It’s going up and..."
-     }
-    },
-    {
-     "text": "Which picture shows something going UP UP?",
-     "pages": [
-      5,
-      3,
-      7
-     ],
-     "answerPage": 5,
-     "evidence": "UP UP",
-     "choiceAlts": {
-      "3": "Jack’s bathtub safari begins!",
-      "5": "There’s a RUMBLE! UP UP It’s going up and...",
-      "7": "But something’s lurking in the background..."
-     }
-    },
-    {
-     "text": "Which picture shows Mom saying, Time to get out?",
-     "pages": [
-      3,
-      6,
-      8
-     ],
-     "answerPage": 8,
-     "evidence": "Time to get out",
-     "choiceAlts": {
-      "3": "Jack’s bathtub safari begins!",
-      "6": "There’s a SPLOSH. Something bubbles. It’s time to...",
-      "8": "‘Time to get out. I hope you’re clean and ready for bed.’"
-     }
-    }
-   ],
-   "guardian": {
-    "talkKo": "욕조 속 상상 여행에서 어떤 동물들을 만났나요? 그림 속 동물을 영어로 함께 불러 보세요.",
-    "missionKo": "목욕할 때 장난감을 띄우고 'It's going up!', 'Splosh!'를 함께 말해 보세요."
-   },
-   "retell": [
-    {
-     "page": 1,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/bathtub-safari/92f379ad88a8da90d73efc5461fcb8c480dd02d0097363e27b51540998f32d86.webp",
-     "imageAlt": "Bathtime is Jack’s favourite part of the day. ‘I’ll be back in a few moments,’ s",
-     "keywords": [
-      "bathtime",
-      "mom"
-     ]
-    },
-    {
-     "page": 5,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/bathtub-safari/9c5a34cf045b36ed4f5f76bb40b803f9732985772afa793ac20e3964dc460314.webp",
-     "imageAlt": "There’s a RUMBLE! UP UP It’s going up and...",
-     "keywords": [
-      "rumble",
-      "up"
-     ]
-    },
-    {
-     "page": 8,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/bathtub-safari/ea01f896e95e848abf174822c8b374cc65799964b00d9e6d1b8ea1486d010b6d.webp",
-     "imageAlt": "‘Time to get out. I hope you’re clean and ready for bed.’",
-     "keywords": [
-      "clean",
-      "bed"
-     ]
-    }
-   ],
-   "patterns": [
-    {
-     "frame": "It's going ___.",
-     "slot": [
-      "up",
-      "down"
-     ]
-    },
-    {
-     "frame": "It's time to ___.",
-     "slot": [
-      "swim",
-      "sleep",
-      "play"
-     ]
-    }
-   ],
-   "allowed_sentences": [
-    "Bathtime is Jack's favourite part of the day.",
-    "Jack's bathtub safari begins!",
-    "It's going up.",
-    "Something bubbles.",
-    "Time to get out.",
-    "Jack is clean and ready for bed."
-   ],
-   "notes": "본문이 짧은 조각 문장이라 동물 이름(악어·기린·하마)이 글에 없음. 엄마 장면(1·8쪽)은 서로 오답으로 쓰지 않음. 1쪽은 표지가 아닌 첫 본문 장면.",
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "notes": "본문이 짧은 조각 문장이라 동물 이름(악어·기린·하마)이 글에 없음. 엄마 장면(1·8쪽)은 서로 오답으로 쓰지 않음. 1쪽은 표지가 아닌 첫 본문 장면.",
+   "skipped_reason": "교체 후보: 글이 'It's a...', 'going up and...', 'It's time to...'처럼 끊기고 동물(악어·기린·코끼리·하마)은 그림에만 있어 글만으로 줄거리를 따라갈 수 없음(p2·p4·p5·p6), p2 DB 글 누락",
+   "replace_candidate": true,
+   "source_text_issue": [
+    {
+     "page": 2,
+     "problem": "DB text is only 'And then...'; the illustration also prints 'There's a SWOOSH. And a swish of a tail.'",
+     "suggested_text": "There's a SWOOSH. And a swish of a tail. And then..."
+    },
+    {
+     "page": 4,
+     "problem": "Text ends 'It's a...'; the animal (elephant) appears only in the picture"
+    },
+    {
+     "page": 5,
+     "problem": "Text ends 'It's going up and...'; the giraffe appears only in the picture"
+    },
+    {
+     "page": 6,
+     "problem": "Text ends 'It's time to...' with no completion; hippo/sponge only in the picture"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "replace_candidate",
+    "changes": [
+     "책 전체 교체 후보로 판정(자료 수정 안 함)"
+    ],
+    "cleared_fields": [
+     "page_words",
+     "questions",
+     "guardian",
+     "retell",
+     "patterns",
+     "allowed_sentences"
+    ]
    }
   },
   {
@@ -7643,7 +7590,7 @@
    ],
    "questions": [
     {
-     "text": "Where is the bird?",
+     "text": "Which picture shows the bird?",
      "pages": [
       2,
       4,
@@ -7658,7 +7605,7 @@
      }
     },
     {
-     "text": "Where is the chicken?",
+     "text": "Which picture shows the chicken?",
      "pages": [
       7,
       1,
@@ -7673,7 +7620,7 @@
      }
     },
     {
-     "text": "Where is the pig?",
+     "text": "Which picture shows the pig?",
      "pages": [
       5,
       3,
@@ -7733,9 +7680,8 @@
     "Where is the ant?",
     "Where is the cat?",
     "Where is the dog?",
-    "I see the pig.",
-    "I see the goat.",
-    "The chicken is on the table."
+    "Where is the pig?",
+    "Where is the goat?"
    ],
    "notes": "새는 p5~10에 계속 나와 오답은 p2·3만. 닭은 p8~10에, 돼지는 p10에도 있어 오답에서 제외.",
    "ai_review": {
@@ -7744,6 +7690,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1~Q3 'Where is the …?'(그림 고르기와 어긋남)→'Which picture shows the …?'",
+     "허용 문장에서 책에 없는 'I see the pig/goat.'·'The chicken is on the table.' 삭제, 'Where is the pig/goat?' 추가"
+    ]
    }
   },
   {
@@ -7916,18 +7881,18 @@
      }
     },
     {
-     "text": "Which picture shows the dog in the car?",
+     "text": "Which picture shows Neo's green cow?",
      "pages": [
-      3,
-      5,
-      4
+      1,
+      4,
+      3
      ],
-     "answerPage": 5,
-     "evidence": "dog",
+     "answerPage": 3,
+     "evidence": "green as grass",
      "choiceAlts": {
+      "1": "Khotso rides a donkey. His donkey is blue. Khotso and his donkey eat together.",
       "3": "Neo's cow is as green as grass. The cow stands on Neo's foot. She drops her buck",
-      "4": "Ntate Phakane has a black horse. His horse is very strong. The horse pulls the p",
-      "5": "Thabang drives his car. He travels with his dog. Thabang's dog poops in the car!"
+      "4": "Ntate Phakane has a black horse. His horse is very strong. The horse pulls the p"
      }
     }
    ],
@@ -7966,19 +7931,16 @@
    ],
    "patterns": [
     {
-     "frame": "His donkey is ___.",
+     "frame": "___ eat together.",
      "slot": [
-      "blue",
-      "green",
-      "black"
+      "Khotso and his donkey",
+      "Grandmother Thabo and her cat"
      ]
     },
     {
-     "frame": "Khotso rides a ___.",
+     "frame": "Ntate Phakane has a ___ horse.",
      "slot": [
-      "donkey",
-      "horse",
-      "cow"
+      "black"
      ]
     }
    ],
@@ -7997,6 +7959,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 정답 p5(개가 차에서 똥 싸는 쪽·그림 흐림)→p3 초록 소 질문으로 교체",
+     "패턴: 사실과 다른 칸(green/black donkey, horse/cow 타기) 제거, 책 문장 틀로 재구성"
+    ]
    }
   },
   {
@@ -8189,9 +8170,7 @@
     {
      "frame": "The dog sees a ___.",
      "slot": [
-      "bird",
-      "cat",
-      "king"
+      "bird"
      ]
     },
     {
@@ -8216,6 +8195,24 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 'The dog sees a ___' 칸에서 cat·king(사실 아님) 제거"
+    ]
    }
   },
   {
@@ -8227,322 +8224,68 @@
    "bundle_sha": "a4e82188f2a6cb9bbaaa200ca4010dc9d27f0c1d07f8e45ad84355f4cf34d909",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
-   "page_words": [
-    {
-     "page": 1,
-     "text": "Amir loves Grandma Rabiya’s kitchen. He loves the spices… the smells… and the sizzling sounds. Amir wants to learn to fold Grandma’s famous samoosas.",
-     "words": [
-      "amir",
-      "loves",
-      "grandma",
-      "rabiya",
-      "s",
-      "kitchen",
-      "he",
-      "the",
-      "spices",
-      "smells",
-      "and",
-      "sizzling",
-      "sounds",
-      "wants",
-      "to",
-      "learn",
-      "fold",
-      "famous",
-      "samoosas"
-     ]
-    },
-    {
-     "page": 2,
-     "text": "Are samoosas laughs Amir.",
-     "words": [
-      "are",
-      "samoosas",
-      "laughs",
-      "amir"
-     ]
-    },
-    {
-     "page": 3,
-     "text": "Are they",
-     "words": [
-      "are",
-      "they"
-     ]
-    },
-    {
-     "page": 4,
-     "text": "They sing Great-Great-Great-Grandma’s samoosa song. chop, chop, chop! shake, shake, shake! fold, fold, fold!",
-     "words": [
-      "they",
-      "sing",
-      "great",
-      "grandma",
-      "s",
-      "samoosa",
-      "song",
-      "chop",
-      "shake",
-      "fold"
-     ]
-    },
-    {
-     "page": 5,
-     "text": "Amir copies Grandma. Fold the dough once… Fold the dough twice…",
-     "words": [
-      "amir",
-      "copies",
-      "grandma",
-      "fold",
-      "the",
-      "dough",
-      "once",
-      "twice"
-     ]
-    },
-    {
-     "page": 6,
-     "text": "Then fill it and fold it and paste it and done! But Amir’s samoosas look…",
-     "words": [
-      "then",
-      "fill",
-      "it",
-      "and",
-      "fold",
-      "paste",
-      "done",
-      "but",
-      "amir",
-      "s",
-      "samoosas",
-      "look"
-     ]
-    },
-    {
-     "page": 7,
-     "text": "I don’t know what shape they are. But they’re not the same! I give up!",
-     "words": [
-      "i",
-      "don",
-      "t",
-      "know",
-      "what",
-      "shape",
-      "they",
-      "are",
-      "but",
-      "re",
-      "not",
-      "the",
-      "same",
-      "give",
-      "up"
-     ]
-    },
-    {
-     "page": 8,
-     "text": "Things don’t have to be the same, Amir. It’s the differencedifference that makes the difference! Grandpa Farouk walks in and picks up a special-shaped samoosa …",
-     "words": [
-      "things",
-      "don",
-      "t",
-      "have",
-      "to",
-      "be",
-      "the",
-      "same",
-      "amir",
-      "it",
-      "s",
-      "differencedifference",
-      "that",
-      "makes",
-      "difference",
-      "grandpa",
-      "farouk",
-      "walks",
-      "in",
-      "and",
-      "picks",
-      "up",
-      "a",
-      "special",
-      "shaped",
-      "samoosa"
-     ]
-    },
-    {
-     "page": 9,
-     "text": "Hmmm, now that’s a",
-     "words": [
-      "hmmm",
-      "now",
-      "that",
-      "s",
-      "a"
-     ]
-    },
-    {
-     "page": 10,
-     "text": "You see! Your special-shaped samoosas are a hit.",
-     "words": [
-      "you",
-      "see",
-      "your",
-      "special",
-      "shaped",
-      "samoosas",
-      "are",
-      "a",
-      "hit"
-     ]
-    },
-    {
-     "page": 11,
-     "text": "From that day on Amir would chop, chop, chop! shake, shake, shake! fold, fold, fold! Just like Great-Great-Great-Grandma.",
-     "words": [
-      "from",
-      "that",
-      "day",
-      "on",
-      "amir",
-      "would",
-      "chop",
-      "shake",
-      "fold",
-      "just",
-      "like",
-      "great",
-      "grandma"
-     ]
-    },
-    {
-     "page": 12,
-     "text": "How many shapes did you find?",
-     "words": [
-      "how",
-      "many",
-      "shapes",
-      "did",
-      "you",
-      "find"
-     ]
-    }
-   ],
-   "questions": [
-    {
-     "text": "Which picture shows Amir folding the dough?",
-     "pages": [
-      10,
-      5,
-      2
-     ],
-     "answerPage": 5,
-     "evidence": "Fold the dough",
-     "choiceAlts": {
-      "2": "Are samoosas laughs Amir.",
-      "5": "Amir copies Grandma. Fold the dough once… Fold the dough twice…",
-      "10": "You see! Your special-shaped samoosas are a hit."
-     }
-    },
-    {
-     "text": "Who walks in and picks up a samoosa?",
-     "pages": [
-      8,
-      1,
-      7
-     ],
-     "answerPage": 8,
-     "evidence": "Grandpa Farouk",
-     "choiceAlts": {
-      "1": "Amir loves Grandma Rabiya’s kitchen. He loves the spices… the smells… and the si",
-      "7": "I don’t know what shape they are. But they’re not the same! I give up!",
-      "8": "Things don’t have to be the same, Amir. It’s the differencedifference that makes"
-     }
-    },
-    {
-     "text": "Which picture shows Amir cooking just like Grandma?",
-     "pages": [
-      9,
-      2,
-      11
-     ],
-     "answerPage": 11,
-     "evidence": "Just like",
-     "choiceAlts": {
-      "2": "Are samoosas laughs Amir.",
-      "9": "Hmmm, now that’s a",
-      "11": "From that day on Amir would chop, chop, chop! shake, shake, shake! fold, fold, f"
-     }
-    }
-   ],
-   "guardian": {
-    "talkKo": "모양이 달라도 괜찮다는 말은 무슨 뜻일까요? 서툴러서 포기하고 싶었던 때가 있었는지 아이에게 물어보세요.",
-    "missionKo": "종이나 반죽을 아이와 함께 fold 해서 세모·네모 등 여러 모양을 만들고 영어로 이름을 말해 보세요."
-   },
-   "retell": [
-    {
-     "page": 1,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/samoosas/7a2fdec6d096d356f041b40fef385beeba13500dc95b1b8dfd695330994e5dca.webp",
-     "imageAlt": "Amir loves Grandma Rabiya’s kitchen. He loves the spices… the smells… and the si",
-     "keywords": [
-      "kitchen",
-      "samoosas"
-     ]
-    },
-    {
-     "page": 7,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/samoosas/c8bf0a855c12412bdfe5f009683d13451d1aa922683beb81f1b329a98fd6ebd7.webp",
-     "imageAlt": "I don’t know what shape they are. But they’re not the same! I give up!",
-     "keywords": [
-      "shape",
-      "same"
-     ]
-    },
-    {
-     "page": 11,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/samoosas/bd9c790ba1a84d58de38ca3af14f9a9338db92c674f5b35136b5d92c7b60abae.webp",
-     "imageAlt": "From that day on Amir would chop, chop, chop! shake, shake, shake! fold, fold, f",
-     "keywords": [
-      "chop",
-      "fold"
-     ]
-    }
-   ],
-   "patterns": [
-    {
-     "frame": "Fold the ___ once.",
-     "slot": [
-      "dough",
-      "paper",
-      "towel"
-     ]
-    },
-    {
-     "frame": "Amir loves Grandma's ___.",
-     "slot": [
-      "kitchen",
-      "samoosas",
-      "song"
-     ]
-    }
-   ],
-   "allowed_sentences": [
-    "Amir loves Grandma's kitchen.",
-    "Amir copies Grandma.",
-    "Fold the dough once.",
-    "Chop, chop, chop!",
-    "Things don't have to be the same.",
-    "Amir's samoosas are a hit."
-   ],
-   "notes": "본문 일부가 그림 글자로만 남아 잘림(2·3·9쪽). 3쪽은 반죽 밀기라 q1 오답에서 제외, 6·9쪽에 할아버지가 보여 q2 오답에서 제외.",
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "notes": "본문 일부가 그림 글자로만 남아 잘림(2·3·9쪽). 3쪽은 반죽 밀기라 q1 오답에서 제외, 6·9쪽에 할아버지가 보여 q2 오답에서 제외.",
+   "skipped_reason": "교체 후보: 본문 6쪽(2·3·6·7·8·9)이 그림 속 큰 글자 누락으로 깨져, 모양 이름(square·circles·triangles) 없이는 이야기를 따라갈 수 없음",
+   "replace_candidate": true,
+   "source_text_issue": [
+    {
+     "page": 2,
+     "problem": "Text missing words shown in the picture (shape question and answer).",
+     "suggested_text": "Are samoosas square? No! laughs Amir."
+    },
+    {
+     "page": 3,
+     "problem": "Text truncated; question and answer only in the picture.",
+     "suggested_text": "Are they circles? No, Granny, they’re triangles!"
+    },
+    {
+     "page": 6,
+     "problem": "Sentence ends unfinished; its ending (...different.) is on the next spread picture only."
+    },
+    {
+     "page": 7,
+     "problem": "Missing picture text ...different. / They’re not triangles!"
+    },
+    {
+     "page": 8,
+     "problem": "Bold word duplicated: differencedifference."
+    },
+    {
+     "page": 9,
+     "problem": "Text truncated.",
+     "suggested_text": "Hmmm, now that’s a tasty samoooosa!"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "major",
+    "decision": "replace_candidate",
+    "changes": [],
+    "cleared_fields": [
+     "page_words",
+     "questions",
+     "guardian",
+     "retell",
+     "patterns",
+     "allowed_sentences"
+    ]
    }
   },
   {
@@ -8727,13 +8470,13 @@
      "text": "Which picture shows a canoe?",
      "pages": [
       3,
-      1,
+      2,
       5
      ],
      "answerPage": 3,
      "evidence": "canoe",
      "choiceAlts": {
-      "1": "Transport This is a helicopter.",
+      "2": "This is a plane.",
       "3": "This is a canoe.",
       "5": "This is a car."
      }
@@ -8812,11 +8555,11 @@
      ]
     },
     {
-     "frame": "I ride in a ___.",
+     "frame": "We are all in the ___.",
      "slot": [
-      "bus",
-      "car",
-      "boat"
+      "boat",
+      "plane",
+      "bus"
      ]
     }
    ],
@@ -8835,6 +8578,32 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "source_text_issue": [
+    {
+     "page": 1,
+     "problem": "book title fused into page text",
+     "suggested_text": "This is a helicopter."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 오답 p1(제목이 붙은 원문)→p2(비행기) 교체",
+     "패턴 'I ride in a ___'(car·boat 거짓)→'We are all in the ___.'(boat·plane·bus, p11~13)"
+    ]
    }
   },
   {
@@ -8846,437 +8615,68 @@
    "bundle_sha": "6106229e4d7df39c1537b8c79e78c423f3d8cdfc03ca04d04f73f7886c73f962",
    "page_basis": "text_pages",
    "needs_v2_numbering": true,
-   "page_words": [
-    {
-     "page": 1,
-     "text": "“Hey, Dudu,” Dumisani says. “I bet you can’t throw your hat through that window.”",
-     "words": [
-      "hey",
-      "dudu",
-      "dumisani",
-      "says",
-      "i",
-      "bet",
-      "you",
-      "can",
-      "t",
-      "throw",
-      "your",
-      "hat",
-      "through",
-      "that",
-      "window"
-     ]
-    },
-    {
-     "page": 2,
-     "text": "Dudu looks up at the open window. It’s so high up the classroom wall, she can’t see what’s on the other side.",
-     "words": [
-      "dudu",
-      "looks",
-      "up",
-      "at",
-      "the",
-      "open",
-      "window",
-      "it",
-      "s",
-      "so",
-      "high",
-      "classroom",
-      "wall",
-      "she",
-      "can",
-      "t",
-      "see",
-      "what",
-      "on",
-      "other",
-      "side"
-     ]
-    },
-    {
-     "page": 3,
-     "text": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready. “One...” says Dudu slowly,",
-     "words": [
-      "ok",
-      "says",
-      "dudu",
-      "i",
-      "ll",
-      "count",
-      "to",
-      "three",
-      "they",
-      "take",
-      "their",
-      "hats",
-      "off",
-      "and",
-      "stand",
-      "ready",
-      "one",
-      "slowly"
-     ]
-    },
-    {
-     "page": 4,
-     "text": "Dudu and Dumisani throw their hats towards the window. Dudu’s hat lands softly against the wall and slides down onto the shelf underneath. But Dumisani’s hat gets close. It hits the windowsill and rebounds, turning three times in the air before coming to rest on the head of the stuffed rhino below.",
-     "words": [
-      "dudu",
-      "and",
-      "dumisani",
-      "throw",
-      "their",
-      "hats",
-      "towards",
-      "the",
-      "window",
-      "s",
-      "hat",
-      "lands",
-      "softly",
-      "against",
-      "wall",
-      "slides",
-      "down",
-      "onto",
-      "shelf",
-      "underneath",
-      "but",
-      "gets",
-      "close",
-      "it",
-      "hits",
-      "windowsill",
-      "rebounds",
-      "turning",
-      "three",
-      "times",
-      "in",
-      "air",
-      "before",
-      "coming",
-      "to",
-      "rest",
-      "on",
-      "head",
-      "of",
-      "stuffed",
-      "rhino",
-      "below"
-     ]
-    },
-    {
-     "page": 5,
-     "text": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. she says.",
-     "words": [
-      "dudu",
-      "and",
-      "dumisani",
-      "laugh",
-      "so",
-      "hard",
-      "has",
-      "to",
-      "hold",
-      "her",
-      "tummy",
-      "she",
-      "says"
-     ]
-    },
-    {
-     "page": 6,
-     "text": "The friends fetch their hats, and Dumisani counts, “One, two, three!” Dumisani’s hat sails through the air, makes it past the windowsill, bumps against the frame and falls through the window. “YES!” he shouts. Dudu’s hat is on the shelf again.",
-     "words": [
-      "the",
-      "friends",
-      "fetch",
-      "their",
-      "hats",
-      "and",
-      "dumisani",
-      "counts",
-      "one",
-      "two",
-      "three",
-      "s",
-      "hat",
-      "sails",
-      "through",
-      "air",
-      "makes",
-      "it",
-      "past",
-      "windowsill",
-      "bumps",
-      "against",
-      "frame",
-      "falls",
-      "window",
-      "yes",
-      "he",
-      "shouts",
-      "dudu",
-      "is",
-      "on",
-      "shelf",
-      "again"
-     ]
-    },
-    {
-     "page": 7,
-     "text": "“Do it again,” Dumisani says to Dudu. Dudu gets her hat, balls it up in her hand and squints at the window. “One, two, three,” says Dumisani, and Dudu throws. But her hat bounces off the windowsill and slides down the wall again. says Dumisani.",
-     "words": [
-      "do",
-      "it",
-      "again",
-      "dumisani",
-      "says",
-      "to",
-      "dudu",
-      "gets",
-      "her",
-      "hat",
-      "balls",
-      "up",
-      "in",
-      "hand",
-      "and",
-      "squints",
-      "at",
-      "the",
-      "window",
-      "one",
-      "two",
-      "three",
-      "throws",
-      "but",
-      "bounces",
-      "off",
-      "windowsill",
-      "slides",
-      "down",
-      "wall"
-     ]
-    },
-    {
-     "page": 8,
-     "text": "“Uh uh,” says Dudu. “Let’s go outside to the swings.” She fetches her hat and puts it firmly on her head. “Ah, please, Dudu?” says Dumisani. “Here, I’ll help you.”",
-     "words": [
-      "uh",
-      "says",
-      "dudu",
-      "let",
-      "s",
-      "go",
-      "outside",
-      "to",
-      "the",
-      "swings",
-      "she",
-      "fetches",
-      "her",
-      "hat",
-      "and",
-      "puts",
-      "it",
-      "firmly",
-      "on",
-      "head",
-      "ah",
-      "please",
-      "dumisani",
-      "here",
-      "i",
-      "ll",
-      "help",
-      "you"
-     ]
-    },
-    {
-     "page": 9,
-     "text": "He takes Dudu’s hat from her head, balls it up, and puts it in her hand. “Point your other hand at the window,” he says. “Now throw from your shoulder.” Dudu takes a deep breath and throws. Her hat swoops up, opens like a gliding bird, flies through the window, and disappears.",
-     "words": [
-      "he",
-      "takes",
-      "dudu",
-      "s",
-      "hat",
-      "from",
-      "her",
-      "head",
-      "balls",
-      "it",
-      "up",
-      "and",
-      "puts",
-      "in",
-      "hand",
-      "point",
-      "your",
-      "other",
-      "at",
-      "the",
-      "window",
-      "says",
-      "now",
-      "throw",
-      "shoulder",
-      "a",
-      "deep",
-      "breath",
-      "throws",
-      "swoops",
-      "opens",
-      "like",
-      "gliding",
-      "bird",
-      "flies",
-      "through",
-      "disappears"
-     ]
-    },
-    {
-     "page": 10,
-     "text": "Dudu and Dumisani shout, lifting their arms in victory.",
-     "words": [
-      "dudu",
-      "and",
-      "dumisani",
-      "shout",
-      "lifting",
-      "their",
-      "arms",
-      "in",
-      "victory"
-     ]
-    },
-    {
-     "page": 11,
-     "text": "Dudu shouts to Teacher Lethabo.",
-     "words": [
-      "dudu",
-      "shouts",
-      "to",
-      "teacher",
-      "lethabo"
-     ]
-    }
-   ],
-   "questions": [
-    {
-     "text": "Which picture shows the hat on the stuffed rhino?",
-     "pages": [
-      4,
-      3,
-      8
-     ],
-     "answerPage": 4,
-     "evidence": "stuffed rhino",
-     "choiceAlts": {
-      "3": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready",
-      "4": "Dudu and Dumisani throw their hats towards the window. Dudu’s hat lands softly a",
-      "8": "“Uh uh,” says Dudu. “Let’s go outside to the swings.” She fetches her hat and pu"
-     }
-    },
-    {
-     "text": "Which picture shows Dudu's hat flying through the window?",
-     "pages": [
-      2,
-      9,
-      8
-     ],
-     "answerPage": 9,
-     "evidence": "flies through the window",
-     "choiceAlts": {
-      "2": "Dudu looks up at the open window. It’s so high up the classroom wall, she can’t ",
-      "8": "“Uh uh,” says Dudu. “Let’s go outside to the swings.” She fetches her hat and pu",
-      "9": "He takes Dudu’s hat from her head, balls it up, and puts it in her hand. “Point "
-     }
-    },
-    {
-     "text": "Which picture shows Dudu and Dumisani lifting their arms?",
-     "pages": [
-      5,
-      8,
-      10
-     ],
-     "answerPage": 10,
-     "evidence": "lifting their arms",
-     "choiceAlts": {
-      "5": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. she says.",
-      "8": "“Uh uh,” says Dudu. “Let’s go outside to the swings.” She fetches her hat and pu",
-      "10": "Dudu and Dumisani shout, lifting their arms in victory."
-     }
-    }
-   ],
-   "guardian": {
-    "talkKo": "Dudu가 여러 번 실패해도 다시 던졌을 때 기분이 어땠을까요? 다시 도전해 본 경험을 나눠 보세요.",
-    "missionKo": "양말을 공처럼 말아 바구니에 던지며 'One, two, three!'를 함께 세어 보세요."
-   },
-   "retell": [
-    {
-     "page": 1,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/1390afbcdb3d4637bcf2d38292893e1bd16690d6dffe47c301d1c3b06bb87904.webp",
-     "imageAlt": "“Hey, Dudu,” Dumisani says. “I bet you can’t throw your hat through that window.",
-     "keywords": [
-      "hat",
-      "window"
-     ]
-    },
-    {
-     "page": 4,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/8cbcf12e69f9c2675d0c387f2a50d7f53f052bb9ce4430b764e6a7048270f837.webp",
-     "imageAlt": "Dudu and Dumisani throw their hats towards the window. Dudu’s hat lands softly a",
-     "keywords": [
-      "throw",
-      "rhino"
-     ]
-    },
-    {
-     "page": 9,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/4841b1582965960a48591783ffe007d8ab3f834b8af626acdca2f17ebe3d2704.webp",
-     "imageAlt": "He takes Dudu’s hat from her head, balls it up, and puts it in her hand. “Point ",
-     "keywords": [
-      "window",
-      "bird"
-     ]
-    }
-   ],
-   "patterns": [
-    {
-     "frame": "I'll count to ___.",
-     "slot": [
-      "three",
-      "five",
-      "ten"
-     ]
-    },
-    {
-     "frame": "Dudu looks up at the open ___.",
-     "slot": [
-      "window",
-      "door"
-     ]
-    }
-   ],
-   "allowed_sentences": [
-    "Dudu throws her hat.",
-    "The hat flies through the window.",
-    "One, two, three!",
-    "Dudu and Dumisani laugh.",
-    "Dumisani helps Dudu.",
-    "Our hats fell out the window!"
-   ],
-   "notes": "5쪽에도 모자 쓴 코뿔소 인형이 있어 Q1 오답에서 제외, 6·7쪽은 창문으로 모자가 날아 Q2 오답에서 제외. 1단계치고 본문이 긴 편.",
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "notes": "5쪽에도 모자 쓴 코뿔소 인형이 있어 Q1 오답에서 제외, 6·7쪽은 창문으로 모자가 날아 Q2 오답에서 제외. 1단계치고 본문이 긴 편.",
+   "skipped_reason": "교체 후보: 그림 속 대사가 DB 글에서 빠져 낭독이 끊김 3쪽 이상(p3 'slowly,'로 끝남, p5 'she says.' 대사 없음, p7 'says Dumisani.' 대사 없음; p10·p11도 대사 누락) — 원문 보정 시 유지 가능",
+   "replace_candidate": true,
+   "source_text_issue": [
+    {
+     "page": 3,
+     "problem": "Text ends mid-speech (\"slowly,\"); count is printed in the picture",
+     "suggested_text": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready. “One...” says Dudu slowly, “two”... “THREE!”"
+    },
+    {
+     "page": 5,
+     "problem": "Speech missing before \"she says.\"",
+     "suggested_text": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. “Again!” she says."
+    },
+    {
+     "page": 7,
+     "problem": "Speech missing before \"says Dumisani.\"",
+     "suggested_text": "“Do it again,” Dumisani says to Dudu. Dudu gets her hat, balls it up in her hand and squints at the window. “One, two, three,” says Dumisani, and Dudu throws. But her hat bounces off the windowsill and slides down the wall again. “Again,” says Dumisani."
+    },
+    {
+     "page": 10,
+     "problem": "Shout \"Yes!\" printed in the picture is missing",
+     "suggested_text": "“Yes!” Dudu and Dumisani shout, lifting their arms in victory."
+    },
+    {
+     "page": 11,
+     "problem": "Dialogue printed in the picture is missing",
+     "suggested_text": "“TEACHER!” Dudu shouts to Teacher Lethabo. “Our hats fell out the window!”"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "replace_candidate",
+    "changes": [
+     "책 전체 교체 후보로 판정(자료 수정 안 함). 원문 보정안은 source_text_issue 에 기록"
+    ],
+    "cleared_fields": [
+     "page_words",
+     "questions",
+     "guardian",
+     "retell",
+     "patterns",
+     "allowed_sentences"
+    ]
    }
   },
   {
@@ -9437,7 +8837,7 @@
      }
     },
     {
-     "text": "Where do they count the sheep?",
+     "text": "Which picture shows them counting the sheep?",
      "pages": [
       2,
       11,
@@ -9452,14 +8852,14 @@
      }
     },
     {
-     "text": "Where does Jock sleep when it rains?",
+     "text": "Which picture shows Jock sleeping in the rain?",
      "pages": [
       8,
       1,
       4
      ],
      "answerPage": 8,
-     "evidence": "under the bakkie",
+     "evidence": "When it rains",
      "choiceAlts": {
       "1": "Jock is an old dog.",
       "4": "When the sun goes down he walks along the fence with Tatomkhulu.",
@@ -9505,9 +8905,7 @@
     {
      "frame": "They check the ___.",
      "slot": [
-      "gates",
-      "sheep",
-      "fence"
+      "gates"
      ]
     },
     {
@@ -9534,6 +8932,26 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 Where → \"Which picture shows them counting the sheep?\"",
+     "Q3 bakkie 의존 → \"Which picture shows Jock sleeping in the rain?\" (근거 When it rains)",
+     "패턴 \"They check the ___.\" 거짓 slot sheep·fence 삭제"
+    ]
    }
   },
   {
@@ -9744,7 +9162,7 @@
      }
     },
     {
-     "text": "Which picture shows the rabbit sleeping with his eyes open?",
+     "text": "Which picture shows the rabbit sleeping?",
      "pages": [
       4,
       6,
@@ -9761,7 +9179,7 @@
    ],
    "guardian": {
     "talkKo": "토끼와 뱀 중 누가 더 꾀가 많았을까요? 토끼가 왜 눈을 뜨고 자게 되었는지 물어보세요.",
-    "missionKo": "아이와 staring game(눈싸움)을 하고, 이긴 사람에게 'You win!'이라고 말해 주세요."
+    "missionKo": "아이와 '눈 깜빡이지 않기 놀이(staring game)'를 하고, 이긴 사람에게 'You win!'이라고 말해 주세요."
    },
    "retell": [
     {
@@ -9794,18 +9212,16 @@
    ],
    "patterns": [
     {
-     "frame": "The rabbit and the snake were good ___.",
+     "frame": "The rabbit and the snake began to ___.",
      "slot": [
-      "friends",
-      "animals"
+      "chat",
+      "stare"
      ]
     },
     {
      "frame": "Then the snake got ___.",
      "slot": [
-      "tired",
-      "sad",
-      "angry"
+      "tired"
      ]
     }
    ],
@@ -9823,6 +9239,26 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 'with his eyes open' 삭제(눈 뜬 모습이 거의 안 보임) → 잠자는 토끼",
+     "패턴: 지어낸 칸(animals, sad, angry) 제거, 'began to ___'(chat/stare) 추가",
+     "보호자 활동 '눈싸움'→'눈 깜빡이지 않기 놀이'"
+    ]
    }
   },
   {
@@ -9995,7 +9431,7 @@
      }
     },
     {
-     "text": "Which picture shows Toto planting corns?",
+     "text": "Which picture shows Toto planting corn?",
      "pages": [
       4,
       6,
@@ -10027,7 +9463,7 @@
    ],
    "guardian": {
     "talkKo": "토토는 할아버지에게 무엇을 배웠나요? 아이가 가족에게 배우고 싶은 일도 물어보세요.",
-    "missionKo": "화분에 씨앗이나 콩을 함께 심고 'I plant beans.'처럼 영어로 말해 보세요."
+    "missionKo": "화분에 씨앗이나 허브를 함께 심고 'I plant tomatoes.'처럼 영어로 말해 보세요."
    },
    "retell": [
     {
@@ -10062,26 +9498,25 @@
     {
      "frame": "Grandpa plants ___.",
      "slot": [
+      "herbs",
       "tomatoes",
-      "potatoes",
-      "corns",
-      "herbs"
+      "potatoes"
      ]
     },
     {
      "frame": "Toto learns to plant ___, too.",
      "slot": [
+      "herbs",
       "tomatoes",
-      "potatoes",
-      "corns"
+      "potatoes"
      ]
     }
    ],
    "allowed_sentences": [
     "Grandpa plants tomatoes.",
-    "Toto plants tomatoes, too.",
-    "Grandpa plants corns.",
-    "Toto learns to plant corns.",
+    "Toto learns to plant tomatoes, too.",
+    "Grandpa plants potatoes.",
+    "Toto learns to plant potatoes, too.",
     "Toto is happy.",
     "Grandpa is happy, too."
    ],
@@ -10092,6 +9527,37 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "source_text_issue": [
+    {
+     "page": 9,
+     "problem": "non-standard plural 'corns' in original text (pp9-10)"
+    },
+    {
+     "page": 13,
+     "problem": "duplicate of p12 text on a basket-only illustration"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 질문 낱말 corns→corn(근거 인용은 원문 유지)",
+     "패턴 슬롯에서 corns 제거(herbs·tomatoes·potatoes)",
+     "허용 문장 corns 두 문장→potatoes 문장으로 교체",
+     "보호자 미션 예문 'I plant beans.'(책에 없음)→'I plant tomatoes.'"
+    ]
    }
   },
   {
@@ -10472,7 +9938,7 @@
    ],
    "guardian": {
     "talkKo": "심부름보다 축구를 먼저 하면 어떤 일이 생겼나요? 해야 할 일과 놀이 중 무엇을 먼저 할지 아이와 이야기해 보세요.",
-    "missionKo": "아이와 해야 할 일 하나와 놀이 하나를 정해, 일을 먼저 끝낸 뒤 함께 ball 놀이를 해 보세요."
+    "missionKo": "아이와 해야 할 일 하나와 놀이 하나를 정해, 일을 먼저 끝낸 뒤 함께 공놀이를 해 보세요."
    },
    "retell": [
     {
@@ -10507,17 +9973,14 @@
     {
      "frame": "I like playing ___ very much.",
      "slot": [
-      "football",
-      "tag",
-      "games"
+      "football"
      ]
     },
     {
-     "frame": "We went to feed the ___.",
+     "frame": "Grandmother sent me to buy ___.",
      "slot": [
-      "ducks",
-      "hens",
-      "goats"
+      "salt",
+      "cooking oil"
      ]
     }
    ],
@@ -10536,6 +9999,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 슬롯에서 책에 없는 tag·games 제거, 'feed the ___'(hens·goats) 패턴→'Grandmother sent me to buy ___.'(salt·cooking oil)로 교체",
+     "보호자 미션 'ball 놀이'→'공놀이'"
+    ]
    }
   },
   {
@@ -10818,6 +10300,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -10925,22 +10424,22 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows the worm's magic poo?",
+     "text": "Which picture shows the worm in the garden?",
      "pages": [
       1,
-      4,
+      7,
       8
      ],
-     "answerPage": 4,
-     "evidence": "magic poo",
+     "answerPage": 7,
+     "evidence": "in the garden",
      "choiceAlts": {
       "1": "I am a wiggly worm.",
-      "4": "My magic poo makes plants",
+      "7": "Wiggle when you see me in the garden.",
       "8": "I am a butterfly!"
      }
     },
     {
-     "text": "Which picture shows the worm's plants grow?",
+     "text": "Which picture shows the worm's plants growing?",
      "pages": [
       5,
       2,
@@ -10985,12 +10484,12 @@
      ]
     },
     {
-     "page": 4,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/wiggle-jiggle/b5cacc9533ac52795c71a287505aa8a58d51fa2245086115a61e7e560ea54f89.webp",
-     "imageAlt": "My magic poo makes plants",
+     "page": 5,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/wiggle-jiggle/050e5a4e17a89cbc6691d096c349314e3bbbd56a03f7ad7cc1934a8247620c0d.webp",
+     "imageAlt": "The worm among yellow, red and blue flowers",
      "keywords": [
-      "poo",
-      "plants"
+      "plants",
+      "grow"
      ]
     },
     {
@@ -11009,13 +10508,6 @@
       "butterfly",
       "worm"
      ]
-    },
-    {
-     "frame": "I love to see my ___ grow.",
-     "slot": [
-      "plants",
-      "flowers"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -11033,6 +10525,46 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "source_text_issue": [
+    {
+     "page": 4,
+     "problem": "Sentence truncated; picture continues grow BIG, and POO!!! lettering is missing.",
+     "suggested_text": "My magic poo makes plants grow BIG."
+    },
+    {
+     "page": 5,
+     "problem": "Picture line Yellow, red, blue and green. missing from text."
+    },
+    {
+     "page": 8,
+     "problem": "Picture line Flitter flutter flitter! missing from text."
+    },
+    {
+     "page": 1,
+     "problem": "Refrain Wiggle jiggle wriggle! (pages 1, 2, 3, 6, 7) exists only as picture lettering."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1(똥 그림 p4, 본문 잘림)→\"Which picture shows the worm in the garden?\"(p7, 오답 p1·p8)",
+     "Q2 문구 \"plants grow\"→\"plants growing\"",
+     "다시말하기 p4(잘린 본문·똥)→p5",
+     "패턴2 슬롯 flowers(본문에 없음) 문제로 삭제"
+    ]
    }
   },
   {
@@ -11132,7 +10664,7 @@
      }
     },
     {
-     "text": "Where is the cat?",
+     "text": "Which picture shows the cat?",
      "pages": [
       3,
       8,
@@ -11218,6 +10750,24 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 'Where is the cat?'→'Which picture shows the cat?'"
+    ]
    }
   },
   {
@@ -11474,16 +11024,13 @@
     {
      "frame": "They ___ all day.",
      "slot": [
-      "play",
-      "sleep",
-      "dance"
+      "play"
      ]
     },
     {
      "frame": "Tendai Turtle lives in the ___.",
      "slot": [
-      "water",
-      "tree"
+      "water"
      ]
     }
    ],
@@ -11502,6 +11049,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴1 거짓 slot sleep·dance 삭제",
+     "패턴2 거짓 slot tree 삭제"
+    ]
    }
   },
   {
@@ -11626,22 +11192,22 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows the powerful cow pulling a plow?",
+     "text": "Which picture shows the other cattle grazing?",
      "pages": [
       8,
-      2,
-      4
+      6,
+      3
      ],
-     "answerPage": 4,
-     "evidence": "powerful",
+     "answerPage": 6,
+     "evidence": "graze",
      "choiceAlts": {
-      "2": "It has only one horn, and no tail.",
-      "4": "It is a powerful cow.",
+      "3": "It is fat, with a big stomach.",
+      "6": "When the other cattle graze, this one eats alone.",
       "8": "If you met such a cow, what would you do?"
      }
     },
     {
-     "text": "Which picture shows the shepherd hugging the cow?",
+     "text": "Which picture shows the shepherd hugging the cow he loves?",
      "pages": [
       6,
       5,
@@ -11660,13 +11226,13 @@
      "pages": [
       7,
       1,
-      4
+      3
      ],
      "answerPage": 7,
      "evidence": "fighter",
      "choiceAlts": {
       "1": "Heeeee! There is a beautiful cow at home.",
-      "4": "It is a powerful cow.",
+      "3": "It is fat, with a big stomach.",
       "7": "This cow is a fighter. Other cows leave it alone."
      }
     }
@@ -11715,8 +11281,7 @@
     {
      "frame": "It has only one ___.",
      "slot": [
-      "horn",
-      "tail"
+      "horn"
      ]
     }
    ],
@@ -11728,13 +11293,35 @@
     "The shepherd loves this cow.",
     "This cow is a fighter."
    ],
-   "notes": "plow·hug 는 본문에 없지만 4쪽(쟁기 끄는 소)·5쪽(안는 장면) 그림으로만 구별되어 질문에 씀",
+   "notes": "plow·hug 는 본문에 없지만 4쪽(쟁기 끄는 소)·5쪽(안는 장면) 그림으로만 구별되어 질문에 씀 쟁기(plow)·안기(hug)처럼 본문에 없는 말은 질문에서 뺌. 4쪽(소에 끌려가는 아이)은 선택지에서 제외.",
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "major",
+    "decision": "revise",
+    "changes": [
+     "Q1 \"powerful cow pulling a plow\"(본문에 없는 plow, 아이가 끌려가는 p4) → \"Which picture shows the other cattle grazing?\"(정답 p6, 오답 p8·p3)",
+     "Q2 hugging(본문에 없는 말) → \"Which picture shows how the shepherd loves the cow?\"로 바꿈",
+     "Q3 오답 p4(아이가 소에 끌려가는 장면) → p3 교체",
+     "패턴 \"It has only one ___.\" 에서 거짓 slot tail 삭제",
+     "(리드 확인) Q2 문구를 그림에 보이는 행동으로 다듬음: \"Which picture shows the shepherd hugging the cow he loves?\" — p5만 소를 껴안은 장면, p2·p6 목동은 떨어져 있음"
+    ]
    }
   },
   {
@@ -11900,7 +11487,7 @@
      }
     },
     {
-     "text": "Which picture shows the girl with the bat?",
+     "text": "Which picture shows the lost bat?",
      "pages": [
       8,
       1,
@@ -11948,19 +11535,17 @@
    ],
    "patterns": [
     {
-     "frame": "I looked under the ___.",
+     "frame": "I looked ___.",
      "slot": [
-      "bed",
-      "table",
-      "chair"
+      "behind the door",
+      "under the bed"
      ]
     },
     {
-     "frame": "I looked behind the ___.",
+     "frame": "I searched ___.",
      "slot": [
-      "door",
-      "box",
-      "bed"
+      "inside the box",
+      "the attic"
      ]
     }
    ],
@@ -11979,6 +11564,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 'the girl'(본문에 없음)→'Which picture shows the lost bat?'(방망이는 p8에만 보임)",
+     "패턴: 지어낸 칸 table·chair·box·bed 제거, looked/searched 틀로 재구성"
+    ]
    }
   },
   {
@@ -12180,11 +11784,11 @@
    ],
    "patterns": [
     {
-     "frame": "___ tried. The spear flew far.",
+     "frame": "___ tried.",
      "slot": [
+      "Elephant",
       "Warthog",
-      "Baboon",
-      "Elephant"
+      "Baboon"
      ]
     },
     {
@@ -12210,6 +11814,24 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 '___ tried. The spear flew far.'(Baboon·Elephant 거짓)→'___ tried.'(Elephant·Warthog·Baboon)"
+    ]
    }
   },
   {
@@ -12531,7 +12153,7 @@
      }
     },
     {
-     "text": "Which picture shows Aliza being so quiet?",
+     "text": "Which picture shows Aliza sitting and being quiet?",
      "pages": [
       2,
       12,
@@ -12595,17 +12217,19 @@
    ],
    "patterns": [
     {
-     "frame": "We are all ___.",
+     "frame": "We are ___.",
      "slot": [
-      "Nepali",
-      "friends"
+      "Sherpas",
+      "Newars",
+      "Maithils",
+      "Tamangs",
+      "Tharus"
      ]
     },
     {
      "frame": "We celebrate many different ___.",
      "slot": [
-      "festivals",
-      "games"
+      "festivals"
      ]
     }
    ],
@@ -12624,6 +12248,26 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 \"Aliza being so quiet\" → \"Which picture shows Aliza sitting and being quiet?\"(thinking은 12쪽 본문 thought와 겹쳐 쓰지 않음)",
+     "패턴1 \"We are all ___.\" (friends 거짓) → 책 문장 \"We are ___.\" 공동체 이름 5개로 다시 만듦",
+     "패턴2 slot games 삭제"
+    ]
    }
   },
   {
@@ -12815,17 +12459,17 @@
      }
     },
     {
-     "text": "Which picture shows everyone harvesting rice?",
+     "text": "Which picture shows everyone harvesting rice together?",
      "pages": [
       4,
-      7,
+      1,
       9
      ],
      "answerPage": 9,
      "evidence": "harvest",
      "choiceAlts": {
+      "1": "It is time to plant rice.",
       "4": "Dad uses the hoe to dig out the soil to make the banks of the rice field.",
-      "7": "Mom uses a machete to cut the stalks of rice.",
       "9": "Everyone uses the sickle to harvest rice together."
      }
     }
@@ -12865,18 +12509,17 @@
    ],
    "patterns": [
     {
-     "frame": "Mom uses a ___ to cut the stalks of rice.",
+     "frame": "Dad uses the ___.",
      "slot": [
-      "machete",
-      "sickle"
+      "rake",
+      "hoe"
      ]
     },
     {
-     "frame": "Big sister uses the ___ to dig up the soil.",
+     "frame": "Mom uses the machete to ___.",
      "slot": [
-      "trowel",
-      "hoe",
-      "shovel"
+      "cut the stalks of rice",
+      "clear grass"
      ]
     }
    ],
@@ -12894,6 +12537,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 오답 p7(엄마가 벼 줄기 베기 — 수확처럼 보임)→p1(빈 논) 교체, 질문에 together 추가",
+     "패턴 'Mom uses a ___…'(sickle 거짓)·'Big sister uses the ___…'(hoe·shovel 거짓)→'Dad uses the ___.'(rake·hoe), 'Mom uses the machete to ___.'(p7·p8)"
+    ]
    }
   },
   {
@@ -13088,6 +12750,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -13395,14 +13074,6 @@
       "superhero",
       "whale"
      ]
-    },
-    {
-     "frame": "But I also really love ___.",
-     "slot": [
-      "monsters",
-      "whales",
-      "bunnies"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -13414,13 +13085,37 @@
     "Let's party!"
    ],
    "notes": "2쪽 본문이 깨져 있어(orange carrot 섞임) 질문·회상에서 뺌, 11·12쪽은 모든 변장이 섞여 선택지에서 뺌",
-   "source_text_issue": "2쪽 원서 글이 깨져 있음(orange carrot 문구 섞임) — 낭독 전에 원서 쪽 글 교정 필요(질문·다시 말하기에는 안 씀)",
+   "source_text_issue": [
+    {
+     "page": 2,
+     "problem": "Garbled text: \"Or maybe even an\" and \"orange carrot\" from page 4 are mixed in",
+     "suggested_text": "I’ve always wanted to dress like a superhero and save the day."
+    }
+   ],
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 \"But I also really love ___.\"(whales·bunnies 거짓) 삭제"
+    ]
    }
   },
   {
@@ -13584,7 +13279,6 @@
     {
      "frame": "She is ___.",
      "slot": [
-      "tall",
       "short",
       "young",
       "old"
@@ -13595,7 +13289,7 @@
     "He is a man.",
     "She is a woman.",
     "He is fast.",
-    "She is tall.",
+    "He is tall.",
     "She is old.",
     "Everyone is different."
    ],
@@ -13606,6 +13300,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "allowed \"She is tall.\"→\"He is tall.\"(p5 키 큰 사람은 남자아이)",
+     "패턴 \"She is ___.\" 슬롯에서 tall 제거"
+    ]
    }
   },
   {
@@ -13616,368 +13329,83 @@
    "bundle_revision": 1,
    "bundle_sha": "4895068108a14c52a254352d2906445cd2c25afeb7750b642f5e05cea905b624",
    "page_basis": "text_pages",
-   "page_words": [
-    {
-     "page": 1,
-     "text": "In the wild, there are many different animals: and small, But every animal has a part to play.",
-     "words": [
-      "in",
-      "the",
-      "wild",
-      "there",
-      "are",
-      "many",
-      "different",
-      "animals",
-      "and",
-      "small",
-      "but",
-      "every",
-      "animal",
-      "has",
-      "a",
-      "part",
-      "to",
-      "play"
-     ]
-    },
-    {
-     "page": 2,
-     "text": "Elephants have long noses called trunks that sniff out water. They can find a drink even when it’s hard to see. And when they do, they trumpet to their friends:",
-     "words": [
-      "elephants",
-      "have",
-      "long",
-      "noses",
-      "called",
-      "trunks",
-      "that",
-      "sniff",
-      "out",
-      "water",
-      "they",
-      "can",
-      "find",
-      "a",
-      "drink",
-      "even",
-      "when",
-      "it",
-      "s",
-      "hard",
-      "to",
-      "see",
-      "and",
-      "do",
-      "trumpet",
-      "their",
-      "friends"
-     ]
-    },
-    {
-     "page": 3,
-     "text": "They follow the same paths and make wide trails as they crash through the bush.",
-     "words": [
-      "they",
-      "follow",
-      "the",
-      "same",
-      "paths",
-      "and",
-      "make",
-      "wide",
-      "trails",
-      "as",
-      "crash",
-      "through",
-      "bush"
-     ]
-    },
-    {
-     "page": 4,
-     "text": "Hippos love to eat sweet, green grass, and lots of it. They keep the grass next to the river short so the water is easier to reach.",
-     "words": [
-      "hippos",
-      "love",
-      "to",
-      "eat",
-      "sweet",
-      "green",
-      "grass",
-      "and",
-      "lots",
-      "of",
-      "it",
-      "they",
-      "keep",
-      "the",
-      "next",
-      "river",
-      "short",
-      "so",
-      "water",
-      "is",
-      "easier",
-      "reach"
-     ]
-    },
-    {
-     "page": 5,
-     "text": "Oh, monkeys have an especially important job.",
-     "words": [
-      "oh",
-      "monkeys",
-      "have",
-      "an",
-      "especially",
-      "important",
-      "job"
-     ]
-    },
-    {
-     "page": 6,
-     "text": "From sunrise to sunset, they’re on the go – and searching for food.",
-     "words": [
-      "from",
-      "sunrise",
-      "to",
-      "sunset",
-      "they",
-      "re",
-      "on",
-      "the",
-      "go",
-      "and",
-      "searching",
-      "for",
-      "food"
-     ]
-    },
-    {
-     "page": 7,
-     "text": "Monkeys dangle by their feet from trees, looking at the world",
-     "words": [
-      "monkeys",
-      "dangle",
-      "by",
-      "their",
-      "feet",
-      "from",
-      "trees",
-      "looking",
-      "at",
-      "the",
-      "world"
-     ]
-    },
-    {
-     "page": 8,
-     "text": "They from branch to branch in groups of two, three and four at a time.",
-     "words": [
-      "they",
-      "from",
-      "branch",
-      "to",
-      "in",
-      "groups",
-      "of",
-      "two",
-      "three",
-      "and",
-      "four",
-      "at",
-      "a",
-      "time"
-     ]
-    },
-    {
-     "page": 9,
-     "text": "Mama monkeys can do it all with a baby clinging to their belly. What do the little ones see from",
-     "words": [
-      "mama",
-      "monkeys",
-      "can",
-      "do",
-      "it",
-      "all",
-      "with",
-      "a",
-      "baby",
-      "clinging",
-      "to",
-      "their",
-      "belly",
-      "what",
-      "the",
-      "little",
-      "ones",
-      "see",
-      "from"
-     ]
-    },
-    {
-     "page": 10,
-     "text": "When they want a snack, monkeys straight from a chommie’s back.",
-     "words": [
-      "when",
-      "they",
-      "want",
-      "a",
-      "snack",
-      "monkeys",
-      "straight",
-      "from",
-      "chommie",
-      "s",
-      "back"
-     ]
-    },
-    {
-     "page": 11,
-     "text": "And when they’re hot and tired, they into the water.",
-     "words": [
-      "and",
-      "when",
-      "they",
-      "re",
-      "hot",
-      "tired",
-      "into",
-      "the",
-      "water"
-     ]
-    },
-    {
-     "page": 12,
-     "text": "What’s the important job that monkeys have? They play all day.",
-     "words": [
-      "what",
-      "s",
-      "the",
-      "important",
-      "job",
-      "that",
-      "monkeys",
-      "have",
-      "they",
-      "play",
-      "all",
-      "day"
-     ]
-    }
-   ],
-   "questions": [
-    {
-     "text": "Which picture shows elephants with long noses?",
-     "pages": [
-      4,
-      2,
-      6
-     ],
-     "answerPage": 2,
-     "evidence": "trunks",
-     "choiceAlts": {
-      "2": "Elephants have long noses called trunks that sniff out water. They can find a dr",
-      "4": "Hippos love to eat sweet, green grass, and lots of it. They keep the grass next ",
-      "6": "From sunrise to sunset, they’re on the go – and searching for food."
-     }
-    },
-    {
-     "text": "Which picture shows a baby monkey?",
-     "pages": [
-      9,
-      3,
-      6
-     ],
-     "answerPage": 9,
-     "evidence": "baby",
-     "choiceAlts": {
-      "3": "They follow the same paths and make wide trails as they crash through the bush.",
-      "6": "From sunrise to sunset, they’re on the go – and searching for food.",
-      "9": "Mama monkeys can do it all with a baby clinging to their belly. What do the litt"
-     }
-    },
-    {
-     "text": "Which picture shows monkeys jumping into the water?",
-     "pages": [
-      5,
-      7,
-      11
-     ],
-     "answerPage": 11,
-     "evidence": "water",
-     "choiceAlts": {
-      "5": "Oh, monkeys have an especially important job.",
-      "7": "Monkeys dangle by their feet from trees, looking at the world",
-      "11": "And when they’re hot and tired, they into the water."
-     }
-    }
-   ],
-   "guardian": {
-    "talkKo": "코끼리·하마·원숭이가 각각 무슨 일을 하는지 그림을 보며 아이에게 물어봐 주세요.",
-    "missionKo": "원숭이처럼 매달리기·뛰기 흉내를 내며 'Monkeys play all day.' 를 함께 말해 보세요."
-   },
-   "retell": [
-    {
-     "page": 2,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/monkey-business/945e8e30ecf617912568f3df5cae24942a281bea98b1d1ede4c3256e42594fe1.webp",
-     "imageAlt": "Elephants have long noses called trunks that sniff out water. They can find a dr",
-     "keywords": [
-      "elephants",
-      "trunks"
-     ]
-    },
-    {
-     "page": 7,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/monkey-business/fc9da1253244a7bce3f906676fcfc43fa833b4e841a4c11692ed425f9d1b8a43.webp",
-     "imageAlt": "Monkeys dangle by their feet from trees, looking at the world",
-     "keywords": [
-      "monkeys",
-      "dangle"
-     ]
-    },
-    {
-     "page": 11,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/monkey-business/384e09f4fde981ff4df36653ed1ab00dfd74ae375945c8d925ed93545d546a10.webp",
-     "imageAlt": "And when they’re hot and tired, they into the water.",
-     "keywords": [
-      "water",
-      "tired"
-     ]
-    }
-   ],
-   "patterns": [
-    {
-     "frame": "Hippos love to eat sweet, green ___.",
-     "slot": [
-      "grass",
-      "leaves"
-     ]
-    },
-    {
-     "frame": "They play all ___.",
-     "slot": [
-      "day",
-      "morning"
-     ]
-    }
-   ],
-   "allowed_sentences": [
-    "Elephants have long noses.",
-    "Hippos love to eat green grass.",
-    "Monkeys dangle from trees.",
-    "Mama monkeys have a baby.",
-    "Monkeys play all day.",
-    "They jump into the water."
-   ],
-   "notes": "본문 일부 낱말(big and small, swing, cannonball 등)이 그림 속 글자로만 있어 텍스트에서 빠짐. 1쪽 코끼리 코가 보여 코끼리 문항 오답에서 제외.",
-   "source_text_issue": "그림 속 글자(big and small, swing 등)가 쪽 글에서 빠짐 — 질문은 남은 쪽 글 근거로만 작성",
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "notes": "본문 일부 낱말(big and small, swing, cannonball 등)이 그림 속 글자로만 있어 텍스트에서 빠짐. 1쪽 코끼리 코가 보여 코끼리 문항 오답에서 제외.",
+   "skipped_reason": "교체 후보: 그림 속 큰 글자로만 있는 낱말(swing·cannonball·upside-down·pick a flea 등)이 본문에서 빠져 8쪽 이상 낭독 문장이 깨짐",
+   "replace_candidate": true,
+   "source_text_issue": [
+    {
+     "page": 1,
+     "problem": "Words only in picture lettering are missing; sentence broken.",
+     "suggested_text": "In the wild, there are many different animals: big and small, fast and slow. But every animal has a part to play."
+    },
+    {
+     "page": 2,
+     "problem": "Sentence ends with a colon; the sound word toot-toot! is only in the picture."
+    },
+    {
+     "page": 3,
+     "problem": "Picture lettering (like routine, again and again, crash) partly missing from text."
+    },
+    {
+     "page": 6,
+     "problem": "Dash leads to missing picture words climbing, tumbling."
+    },
+    {
+     "page": 7,
+     "problem": "Sentence unfinished; upside-down only in picture.",
+     "suggested_text": "Monkeys dangle by their feet from trees, looking at the world upside-down."
+    },
+    {
+     "page": 8,
+     "problem": "Verb missing.",
+     "suggested_text": "They swing from branch to branch in groups of two, three and four at a time. What fun!"
+    },
+    {
+     "page": 9,
+     "problem": "Question unfinished.",
+     "suggested_text": "Mama monkeys can do it all with a baby clinging to their belly. What do the little ones see from down there?"
+    },
+    {
+     "page": 10,
+     "problem": "Verb phrase missing.",
+     "suggested_text": "When they want a snack, monkeys pick a flea straight from a chommie’s back."
+    },
+    {
+     "page": 11,
+     "problem": "Verb missing.",
+     "suggested_text": "And when they’re hot and tired, they cannonball into the water."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "replace_candidate",
+    "changes": [],
+    "cleared_fields": [
+     "page_words",
+     "questions",
+     "guardian",
+     "retell",
+     "patterns",
+     "allowed_sentences"
+    ]
    }
   },
   {
@@ -14383,6 +13811,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -14545,35 +13990,35 @@
     {
      "text": "Which picture shows the squirrel?",
      "pages": [
+      6,
       2,
-      4,
-      6
+      1
      ],
      "answerPage": 2,
      "evidence": "Squirrel",
      "choiceAlts": {
+      "1": "Ant looked at the little plants and pebbles around him. \"I am big!\" he said.",
       "2": "\"No, Ant. You are not big,\" said Squirrel. \"I am big!\"",
-      "4": "\"No, Cat. You are not big,\" said Hyena, \"I am big!\"",
       "6": "\"No, Rhinoceros. You are not big,\" said Elephant, \"I am big!\""
      }
     },
     {
-     "text": "Which picture shows the hyena?",
+     "text": "Which picture shows the rhinoceros?",
      "pages": [
       3,
-      4,
+      5,
       1
      ],
-     "answerPage": 4,
-     "evidence": "Hyena",
+     "answerPage": 5,
+     "evidence": "said Rhinoceros",
      "choiceAlts": {
       "1": "Ant looked at the little plants and pebbles around him. \"I am big!\" he said.",
       "3": "\"No, Squirrel. You are not big,\" said Cat. \"I am big!\"",
-      "4": "\"No, Cat. You are not big,\" said Hyena, \"I am big!\""
+      "5": "\"No, Hyena. You are not big,\" said Rhinoceros, \"I am big!\""
      }
     },
     {
-     "text": "Where is the sky full of stars?",
+     "text": "Which picture shows the sky full of stars?",
      "pages": [
       5,
       2,
@@ -14625,8 +14070,7 @@
      "frame": "I am ___!",
      "slot": [
       "big",
-      "small",
-      "tall"
+      "small"
      ]
     },
     {
@@ -14641,7 +14085,6 @@
    "allowed_sentences": [
     "I am big!",
     "You are not big.",
-    "The elephant is big.",
     "The sky is big and wide.",
     "The sky is full of stars.",
     "All of us are small!"
@@ -14653,6 +14096,27 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 \"Where is the sky…\"→\"Which picture shows the sky full of stars?\"",
+     "이빨 드러낸 하이에나(p4)를 선택지에서 빼고 Q2를 코뿔소(p5) 문항으로, Q1 오답 p4→p1",
+     "패턴 슬롯 tall 제거",
+     "allowed \"The elephant is big.\" 삭제(결말과 모순)"
+    ]
    }
   },
   {
@@ -14844,15 +14308,15 @@
     {
      "text": "Which picture shows the cat behind the curtain?",
      "pages": [
-      5,
+      1,
       7,
       2
      ],
      "answerPage": 7,
      "evidence": "behind the curtain",
      "choiceAlts": {
+      "1": "Where is my cat? I can't find my cat. I can't find my cat anywhere.",
       "2": "Where is my cat? Is he under the bed? No, he's running out the room.",
-      "5": "Where is my cat? Is he next to the bin? No, he's jumping out the window.",
       "7": "Where is my cat? Is he outside in the yard? No, he's behind the curtain."
      }
     }
@@ -14892,11 +14356,10 @@
    ],
    "patterns": [
     {
-     "frame": "Is he under the ___?",
+     "frame": "Is he behind the ___?",
      "slot": [
-      "bed",
-      "table",
-      "chair"
+      "couch",
+      "curtain"
      ]
     },
     {
@@ -14923,6 +14386,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 오답 p5(창가에 파란 커튼) → p1(덤불 속 고양이), Q2와 같은 선택지 묶음도 피함",
+     "패턴 \"Is he under the ___?\"(table·chair 책에 없음) → \"Is he behind the ___?\" (couch/curtain)"
+    ]
    }
   },
   {
@@ -15158,14 +14640,6 @@
       "cow",
       "horse"
      ]
-    },
-    {
-     "frame": "How about the ___'s voice?",
-     "slot": [
-      "sheep",
-      "duck",
-      "cow"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -15183,6 +14657,37 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "source_text_issue": [
+    {
+     "page": 10,
+     "problem": "missing article 'the' before gecko"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 'How about the ___'s voice?'(duck·cow 책에 없음) 삭제"
+    ],
+    "rejected": [
+     {
+      "n": 0,
+      "field": "questions",
+      "reason": "p2 는 갓 깬 병아리지만 책 낱말이 chicken 이고 오답 p4(오리)·p8(말)이 확실히 달라 정답 유일 — 유지"
+     }
+    ]
    }
   },
   {
@@ -15482,6 +14987,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -15770,16 +15292,14 @@
      "frame": "I can see a ___.",
      "slot": [
       "cat",
-      "mouse",
-      "bus"
+      "mouse"
      ]
     },
     {
      "frame": "I can smell the ___.",
      "slot": [
       "flowers",
-      "food",
-      "soup"
+      "food"
      ]
     }
    ],
@@ -15798,6 +15318,31 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "source_text_issue": [
+    {
+     "page": 1,
+     "problem": "Subtitle/blurb text (\"How the human body receives sensory information\") rather than story text"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴1 slot bus 삭제(버스는 듣기 쪽)",
+     "패턴2 slot soup 삭제(수프는 맛보기 쪽)"
+    ]
    }
   },
   {
@@ -16009,18 +15554,16 @@
    ],
    "patterns": [
     {
-     "frame": "Come back, ___!",
+     "frame": "That's not ___.",
      "slot": [
-      "cat",
-      "dog"
+      "yours",
+      "your friend"
      ]
     },
     {
      "frame": "Stay in your ___.",
      "slot": [
-      "basket",
-      "bed",
-      "room"
+      "basket"
      ]
     }
    ],
@@ -16039,6 +15582,31 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴: 지어낸 칸 dog·bed·room 제거, 'That's not ___.'(yours/your friend) 틀 추가"
+    ],
+    "rejected": [
+     {
+      "n": 2,
+      "field": "questions",
+      "reason": "hen 은 본문에 없는 낱말이고 암탉도 bird 라 'bird'가 저학년에게 더 쉬움 — 유지"
+     }
+    ]
    }
   },
   {
@@ -16149,69 +15717,11 @@
       "sells",
       "fish"
      ]
-    },
-    {
-     "page": 11,
-     "text": "Pum Anh Lao is a nonprofit, social enterprise that publishes children’s books and promotes reading for disadvantaged groups. Pum Anh conducts writers’ workshops with children and adults to develop stories – including for children with disabilities and for ethnic minorities. Pum Anh has developed, designed and illustrated a wide range of teaching and reading materials for UN agencies and NGOs, working closely with the Ministry of Education and Sports and the Ministry of Information, Culture and Tourism.",
-     "words": [
-      "pum",
-      "anh",
-      "lao",
-      "is",
-      "a",
-      "nonprofit",
-      "social",
-      "enterprise",
-      "that",
-      "publishes",
-      "children",
-      "s",
-      "books",
-      "and",
-      "promotes",
-      "reading",
-      "for",
-      "disadvantaged",
-      "groups",
-      "conducts",
-      "writers",
-      "workshops",
-      "with",
-      "adults",
-      "to",
-      "develop",
-      "stories",
-      "including",
-      "disabilities",
-      "ethnic",
-      "minorities",
-      "has",
-      "developed",
-      "designed",
-      "illustrated",
-      "wide",
-      "range",
-      "of",
-      "teaching",
-      "materials",
-      "un",
-      "agencies",
-      "ngos",
-      "working",
-      "closely",
-      "the",
-      "ministry",
-      "education",
-      "sports",
-      "information",
-      "culture",
-      "tourism"
-     ]
     }
    ],
    "questions": [
     {
-     "text": "Which picture shows 2 fish?",
+     "text": "Which picture has 2 fish on the leaf?",
      "pages": [
       8,
       2,
@@ -16226,7 +15736,7 @@
      }
     },
     {
-     "text": "Which picture shows 5 fish?",
+     "text": "Which picture has 5 fish on the leaf?",
      "pages": [
       5,
       1,
@@ -16241,7 +15751,7 @@
      }
     },
     {
-     "text": "Which picture shows 9 fish?",
+     "text": "Which picture has 9 fish on the leaf?",
      "pages": [
       3,
       6,
@@ -16296,31 +15806,55 @@
       "2",
       "3"
      ]
-    },
-    {
-     "frame": "My ___ sells fish.",
-     "slot": [
-      "aunt",
-      "mom",
-      "dad"
-     ]
     }
    ],
    "allowed_sentences": [
     "My aunt sells fish.",
     "My aunt sells 2 fish.",
-    "My aunt sells 10 fish.",
-    "I see 3 fish.",
-    "I can count the fish."
+    "My aunt sells 5 fish.",
+    "My aunt sells 10 fish."
    ],
    "notes": "그림 차이가 생선 마릿수뿐이라 수 차이가 큰 쪽끼리 묶음. p11은 출판사 소개라 사용 안 함.",
-   "source_text_issue": "11쪽 글이 출판사(Pum Anh) 소개·로고 쪽 — 낭독·쪽 글 전에 원서 쪽 정리 필요(질문·다시 말하기에는 안 씀)",
+   "source_text_issue": [
+    {
+     "page": 11,
+     "problem": "publisher/NGO description page (Pum Anh Lao, UN agencies) is not story text; exclude from read-aloud"
+    }
+   ],
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1~Q3 질문을 '잎 위 생선' 기준으로 바꿈(뒤 그릇에도 생선이 있어 모호)",
+     "패턴 'My ___ sells fish.'(mom·dad 책에 없음) 삭제",
+     "허용 문장에서 책에 없는 'I see 3 fish.'·'I can count the fish.' 삭제",
+     "(리드) page_words 를 현재 DB 원문 10쪽으로 다시 맞춤 — 준비 뒤 출판사 소개 쪽이 DB에서 빠짐"
+    ],
+    "rejected": [
+     {
+      "n": 5,
+      "field": "guardian",
+      "reason": "리뷰도 문제 없음으로 판단 — 1~10 세기는 책 내용과 맞아 수정 불필요"
+     }
+    ]
    }
   },
   {
@@ -16503,9 +16037,8 @@
      "frame": "They are ___.",
      "slot": [
       "running",
-      "dancing",
-      "kicking",
-      "spinning"
+      "chasing",
+      "playing"
      ]
     },
     {
@@ -16532,6 +16065,24 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "revise",
+    "changes": [
+     "패턴1 \"They are ___.\" 슬롯을 두 사람이 함께 하는 그림(p4 running·chasing, p8 playing)으로 교체"
+    ]
    }
   },
   {
@@ -16641,18 +16192,18 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Kibale forest?",
+     "text": "Which picture shows owls and eagles?",
      "pages": [
+      3,
       5,
-      2,
-      7
+      1
      ],
-     "answerPage": 2,
-     "evidence": "Kibale",
+     "answerPage": 5,
+     "evidence": "eagles",
      "choiceAlts": {
-      "2": "Last week I went to Kibale forest.",
-      "5": "I saw different birds. I saw crested cranes, eagles, and owls.",
-      "7": "I saw so many different animals, birds, and plants."
+      "1": "I love forests!",
+      "3": "I saw many trees. I saw Fig, Muvule, Palm, and Ebony trees.",
+      "5": "I saw different birds. I saw crested cranes, eagles, and owls."
      }
     },
     {
@@ -16728,14 +16279,6 @@
       "owls",
       "eagles"
      ]
-    },
-    {
-     "frame": "I love ___!",
-     "slot": [
-      "forests",
-      "trees",
-      "birds"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -16753,6 +16296,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "revise",
+    "changes": [
+     "Q1 \"Kibale forest\"(표지판 글자로만 구별)→\"Which picture shows owls and eagles?\"(p5, 오답 p3·p1)",
+     "패턴2 \"I love ___!\"(trees·birds는 본문에 없는 주장) 삭제"
+    ]
    }
   },
   {
@@ -16763,310 +16325,83 @@
    "bundle_revision": 1,
    "bundle_sha": "4a93a87e90e536f65c4ed3bad3f0cf8f4bede8159fcd2e2bb172e88e6133b2a5",
    "page_basis": "text_pages",
-   "page_words": [
-    {
-     "page": 1,
-     "text": "Lwando has a little sister named Oyiso. Sometimes she is very cute. But sometimes she turns into",
-     "words": [
-      "lwando",
-      "has",
-      "a",
-      "little",
-      "sister",
-      "named",
-      "oyiso",
-      "sometimes",
-      "she",
-      "is",
-      "very",
-      "cute",
-      "but",
-      "turns",
-      "into"
-     ]
-    },
-    {
-     "page": 2,
-     "text": "That’s okay, because Lwando is a",
-     "words": [
-      "that",
-      "s",
-      "okay",
-      "because",
-      "lwando",
-      "is",
-      "a"
-     ]
-    },
-    {
-     "page": 3,
-     "text": "On Monday, the monster looked But Lwando knew she was just",
-     "words": [
-      "on",
-      "monday",
-      "the",
-      "monster",
-      "looked",
-      "but",
-      "lwando",
-      "knew",
-      "she",
-      "was",
-      "just"
-     ]
-    },
-    {
-     "page": 4,
-     "text": "On Tuesday, the monster looked But Lwando knew she was just",
-     "words": [
-      "on",
-      "tuesday",
-      "the",
-      "monster",
-      "looked",
-      "but",
-      "lwando",
-      "knew",
-      "she",
-      "was",
-      "just"
-     ]
-    },
-    {
-     "page": 5,
-     "text": "On Wednesday, the monster looked But Lwando knew she was just SCHOOL",
-     "words": [
-      "on",
-      "wednesday",
-      "the",
-      "monster",
-      "looked",
-      "but",
-      "lwando",
-      "knew",
-      "she",
-      "was",
-      "just",
-      "school"
-     ]
-    },
-    {
-     "page": 6,
-     "text": "On Thursday, the monster looked furious. But Lwando knew she just needed some quiet.",
-     "words": [
-      "on",
-      "thursday",
-      "the",
-      "monster",
-      "looked",
-      "furious",
-      "but",
-      "lwando",
-      "knew",
-      "she",
-      "just",
-      "needed",
-      "some",
-      "quiet"
-     ]
-    },
-    {
-     "page": 7,
-     "text": "But on Friday,",
-     "words": [
-      "but",
-      "on",
-      "friday"
-     ]
-    },
-    {
-     "page": 8,
-     "text": "Then there were two monsters.",
-     "words": [
-      "then",
-      "there",
-      "were",
-      "two",
-      "monsters"
-     ]
-    },
-    {
-     "page": 9,
-     "text": "The monsters got bigger. GRRRAWWWR!",
-     "words": [
-      "the",
-      "monsters",
-      "got",
-      "bigger",
-      "grrrawwwr"
-     ]
-    },
-    {
-     "page": 10,
-     "text": "GRRRAWWWR! And bi",
-     "words": [
-      "grrrawwwr",
-      "and",
-      "bi"
-     ]
-    },
-    {
-     "page": 11,
-     "text": "Luckily, Dad is the best monster tamer of all. He knows you can’t tame monsters by being bigger or angrier.",
-     "words": [
-      "luckily",
-      "dad",
-      "is",
-      "the",
-      "best",
-      "monster",
-      "tamer",
-      "of",
-      "all",
-      "he",
-      "knows",
-      "you",
-      "can",
-      "t",
-      "tame",
-      "monsters",
-      "by",
-      "being",
-      "bigger",
-      "or",
-      "angrier"
-     ]
-    },
-    {
-     "page": 12,
-     "text": "You can only tame monsters by helping them feel",
-     "words": [
-      "you",
-      "can",
-      "only",
-      "tame",
-      "monsters",
-      "by",
-      "helping",
-      "them",
-      "feel"
-     ]
-    }
-   ],
-   "questions": [
-    {
-     "text": "Which picture shows the school?",
-     "pages": [
-      1,
-      5,
-      8
-     ],
-     "answerPage": 5,
-     "evidence": "SCHOOL",
-     "choiceAlts": {
-      "1": "Lwando has a little sister named Oyiso. Sometimes she is very cute. But sometime",
-      "5": "On Wednesday, the monster looked But Lwando knew she was just SCHOOL",
-      "8": "Then there were two monsters."
-     }
-    },
-    {
-     "text": "Which picture shows two monsters?",
-     "pages": [
-      4,
-      12,
-      8
-     ],
-     "answerPage": 8,
-     "evidence": "two monsters",
-     "choiceAlts": {
-      "4": "On Tuesday, the monster looked But Lwando knew she was just",
-      "8": "Then there were two monsters.",
-      "12": "You can only tame monsters by helping them feel"
-     }
-    },
-    {
-     "text": "Which picture shows Dad, the best monster tamer?",
-     "pages": [
-      11,
-      1,
-      9
-     ],
-     "answerPage": 11,
-     "evidence": "Dad",
-     "choiceAlts": {
-      "1": "Lwando has a little sister named Oyiso. Sometimes she is very cute. But sometime",
-      "9": "The monsters got bigger. GRRRAWWWR!",
-      "11": "Luckily, Dad is the best monster tamer of all. He knows you can’t tame monsters "
-     }
-    }
-   ],
-   "guardian": {
-    "talkKo": "Oyiso는 화가 났을 때 사실 무엇이 필요했을까요? 아이가 화날 때 어떻게 도와주면 좋을지 물어보세요.",
-    "missionKo": "아이와 angry·tired·hungry 표정을 번갈아 지어 보고, 서로 어떤 기분인지 영어로 맞혀 보세요."
-   },
-   "retell": [
-    {
-     "page": 1,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/how-to-tame-a-monster/bb2b58ae1eb9473ca12d9bb91492563425d422af5783501e94610cccee4bca70.webp",
-     "imageAlt": "Lwando has a little sister named Oyiso. Sometimes she is very cute. But sometime",
-     "keywords": [
-      "sister",
-      "oyiso"
-     ]
-    },
-    {
-     "page": 6,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/how-to-tame-a-monster/288626edf507114ba369ed52dddaa380829b7e3d6c7ae1023d54d55a59e2f28a.webp",
-     "imageAlt": "On Thursday, the monster looked furious. But Lwando knew she just needed some qu",
-     "keywords": [
-      "furious",
-      "quiet"
-     ]
-    },
-    {
-     "page": 11,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/how-to-tame-a-monster/6c0d13bc9eb5bf60aec6b2943feda05484872c6d4721b4371a2482a0e31494fa.webp",
-     "imageAlt": "Luckily, Dad is the best monster tamer of all. He knows you can’t tame monsters ",
-     "keywords": [
-      "dad",
-      "tamer"
-     ]
-    }
-   ],
-   "patterns": [
-    {
-     "frame": "On ___, the monster looked furious.",
-     "slot": [
-      "Monday",
-      "Tuesday",
-      "Thursday",
-      "Friday"
-     ]
-    },
-    {
-     "frame": "Then there were two ___.",
-     "slot": [
-      "monsters",
-      "dogs",
-      "cats"
-     ]
-    }
-   ],
-   "allowed_sentences": [
-    "Lwando has a little sister named Oyiso.",
-    "Sometimes she is very cute.",
-    "The monster looked furious.",
-    "She just needed some quiet.",
-    "Then there were two monsters.",
-    "Dad is the best monster tamer of all."
-   ],
-   "notes": "본문 핵심 낱말(angry·hungry·tired·safe 등)이 그림 글자로만 있어 text 에서 잘림. 1쪽은 괴물 여럿이라 q2 오답에서 제외, 12쪽에도 아빠가 있어 q3 오답에서 제외.",
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "notes": "본문 핵심 낱말(angry·hungry·tired·safe 등)이 그림 글자로만 있어 text 에서 잘림. 1쪽은 괴물 여럿이라 q2 오답에서 제외, 12쪽에도 아빠가 있어 q3 오답에서 제외.",
+   "skipped_reason": "교체 후보: 12쪽 중 8쪽 본문이 잘려(핵심 감정 낱말이 그림 글자로만 있음) 글만으로 이야기를 따라갈 수 없음",
+   "replace_candidate": true,
+   "source_text_issue": [
+    {
+     "page": 1,
+     "problem": "ends mid-sentence; 'a monster.' only in illustration",
+     "suggested_text": "Lwando has a little sister named Oyiso. Sometimes she is very cute. But sometimes she turns into a monster."
+    },
+    {
+     "page": 2,
+     "problem": "'monster tamer.' only in illustration",
+     "suggested_text": "That’s okay, because Lwando is a monster tamer."
+    },
+    {
+     "page": 3,
+     "problem": "key words 'angry'/'hungry' missing",
+     "suggested_text": "On Monday, the monster looked angry. But Lwando knew she was just hungry."
+    },
+    {
+     "page": 4,
+     "problem": "key words 'very angry'/'tired' missing",
+     "suggested_text": "On Tuesday, the monster looked very angry. But Lwando knew she was just tired."
+    },
+    {
+     "page": 5,
+     "problem": "key words 'even angrier'/'sad' missing; stray 'SCHOOL' sign text",
+     "suggested_text": "On Wednesday, the monster looked even angrier. But Lwando knew she was just sad."
+    },
+    {
+     "page": 7,
+     "problem": "'nothing worked.' missing",
+     "suggested_text": "But on Friday, nothing worked."
+    },
+    {
+     "page": 10,
+     "problem": "truncated 'And bi'",
+     "suggested_text": "GRRRAWWWR! And bigger."
+    },
+    {
+     "page": 12,
+     "problem": "'safe.' missing",
+     "suggested_text": "You can only tame monsters by helping them feel safe."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "major",
+    "decision": "replace_candidate",
+    "changes": [
+     "교체 후보로 분류(자료 수정 없음)"
+    ],
+    "cleared_fields": [
+     "page_words",
+     "questions",
+     "guardian",
+     "retell",
+     "patterns",
+     "allowed_sentences"
+    ]
    }
   },
   {
@@ -17409,6 +16744,23 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
    }
   },
   {
@@ -17753,14 +17105,14 @@
      }
     },
     {
-     "text": "Which picture shows children swimming in the ocean?",
+     "text": "Which picture shows children swimming?",
      "pages": [
       8,
       13,
       3
      ],
      "answerPage": 13,
-     "evidence": "swim in the Indian Ocean",
+     "evidence": "swim",
      "choiceAlts": {
       "3": "She will see her Kenyan relatives.",
       "8": "Ariana will try to climb tall trees. She has never done that in America.",
@@ -17769,7 +17121,7 @@
     }
    ],
    "guardian": {
-    "talkKo": "여행을 간다면 어디에서 무엇을 보고 싶나요? 'I will see ___.'로 함께 말해 보세요.",
+    "talkKo": "아리아나는 케냐에서 무엇을 볼까요? 그림을 짚으며 'She will see ___.'로 함께 말해 보고, 가 보고 싶은 곳도 이야기해 보세요.",
     "missionKo": "집에 있는 과일을 하나씩 들고 orange, banana처럼 영어 이름을 말해 보세요."
    },
    "retell": [
@@ -17834,6 +17186,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 'in the ocean' 삭제(그림은 튜브 타고 노는 물만 보임)",
+     "보호자 대화 틀을 책 문장 'She will see ___.'로 변경"
+    ]
    }
   },
   {
@@ -18108,7 +17479,7 @@
    ],
    "questions": [
     {
-     "text": "Where is the sky blue with one white cloud?",
+     "text": "Which picture shows a blue sky with one white cloud?",
      "pages": [
       3,
       8,
@@ -18188,18 +17559,10 @@
    ],
    "patterns": [
     {
-     "frame": "On ___, the sky was blue.",
+     "frame": "Ma, will it rain ___?",
      "slot": [
-      "Tuesday",
-      "Monday",
-      "Sunday"
-     ]
-    },
-    {
-     "frame": "Ma, will it ___ today?",
-     "slot": [
-      "rain",
-      "snow"
+      "today",
+      "very soon"
      ]
     }
    ],
@@ -18217,6 +17580,26 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 Where → \"Which picture shows a blue sky with one white cloud?\"",
+     "패턴 \"On ___, the sky was blue.\"(Monday·Sunday 거짓) 삭제",
+     "패턴 \"Ma, will it ___ today?\"(snow) → \"Ma, will it rain ___?\" (today/very soon, 6·7쪽)"
+    ]
    }
   },
   {
@@ -18552,20 +17935,12 @@
    ],
    "patterns": [
     {
-     "frame": "___ started running with them.",
+     "frame": "___ started running.",
      "slot": [
-      "Donkey",
-      "Dog",
-      "Cat",
-      "Cow"
-     ]
-    },
-    {
-     "frame": "Run ___ run!",
-     "slot": [
-      "Rabbit",
       "Chicken",
-      "Dog"
+      "Dog",
+      "Donkey",
+      "Cat"
      ]
     }
    ],
@@ -18584,6 +17959,32 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴1 \"___ started running with them.\"→\"___ started running.\"(Chicken·Dog·Donkey·Cat 모두 본문 그대로 참)",
+     "패턴2 \"Run ___ run!\"(Chicken·Dog 지어냄) 삭제"
+    ],
+    "rejected": [
+     {
+      "n": 2,
+      "field": "guardian",
+      "reason": "talkKo는 보호자에게 주는 대화 질문이라 \"소문\" 개념이 보호자 수준에서 적절. 실제 줄거리(이유도 모르고 따라 달림)와 맞음"
+     }
+    ]
    }
   },
   {
@@ -18736,7 +18137,7 @@
      }
     },
     {
-     "text": "Which picture shows the baby with ice cream?",
+     "text": "Which picture shows the baby with ice?",
      "pages": [
       4,
       11,
@@ -18800,19 +18201,10 @@
    ],
    "patterns": [
     {
-     "frame": "Please, please! More ___!",
+     "frame": "The baby is ___.",
      "slot": [
-      "peas",
-      "ice",
-      "milk"
-     ]
-    },
-    {
-     "frame": "Time to ___.",
-     "slot": [
-      "wash",
-      "sleep",
-      "eat"
+      "sad",
+      "glad"
      ]
     }
    ],
@@ -18831,6 +18223,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 'ice cream'(책에 없는 말)→'ice'",
+     "패턴을 책의 'Baby sad / Baby glad' 기반 'The baby is ___.'(sad·glad) 하나로 교체(ice·milk·sleep·eat 슬롯 삭제)"
+    ]
    }
   },
   {
@@ -19031,20 +18442,12 @@
    ],
    "patterns": [
     {
-     "frame": "When you see a ___, like THIS,",
+     "frame": "I see a ___.",
      "slot": [
       "drum",
       "rattle",
       "cymbal",
       "keyboard"
-     ]
-    },
-    {
-     "frame": "This book is full of ___!",
-     "slot": [
-      "music",
-      "songs",
-      "fun"
      ]
     }
    ],
@@ -19063,6 +18466,25 @@
     "images_viewed": true,
     "at": "2026-12-19",
     "by": "claude-subagent(s1a chunk)"
+   },
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴1 \"When you see a ___, like THIS,\"(문장 조각)→\"I see a ___.\"",
+     "패턴2 \"This book is full of ___!\"(songs·fun 책에 없음, music만 남으면 무의미) 삭제"
+    ]
    }
   }
  ]

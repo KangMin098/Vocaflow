@@ -282,24 +282,24 @@
      }
     },
     {
-     "text": "Which picture shows Aruta at home with the ring?",
+     "text": "Which picture shows Aruta holding up the ring near the huts?",
      "pages": [
       1,
       6,
-      2
+      8
      ],
      "answerPage": 6,
      "evidence": "returned home with the ring",
      "choiceAlts": {
       "1": "A woman points and a girl stands by the houses.",
-      "2": "A girl carries a bowl on her head by a big pot.",
-      "6": "A girl holds up a ring near a bucket and huts."
+      "6": "A girl holds up a ring near a bucket and huts.",
+      "8": "One woman stands and another sits on a chair."
      }
     }
    ],
    "guardian": {
-    "talkKo": "아루타는 반지를 주웠을 때 왜 주인을 찾아 주려고 했을까? 물건을 주우면 어떻게 하면 좋을지 이야기해 보자.",
-    "missionKo": "오늘 집안일 한 가지(수저 놓기, 신발 정리 등)를 골라 함께 하고 \"I can help.\" 하고 말해 보기."
+    "talkKo": "아루타는 반지를 주웠을 때 왜 주인에게 돌려주려고 했을까? 물건을 주우면 어떻게 하면 좋을지 이야기해 보자.",
+    "missionKo": "집 안의 작은 물건을 숨겨 두고 아이가 찾아 돌려줄 때, 책처럼 \"Here is your ___.\" 하고 말해 보기."
    },
    "retell": [
     {
@@ -349,7 +349,26 @@
     "Aruta was happy.",
     "She could go to school."
    ],
-   "notes": "아동 그림풍 삽화라 인물 구분이 약함. p5 에도 목동이 있어 소 질문 오답에서 제외. 'wicked aunt'·'orphan' 표현은 동화 수준으로 판단해 유지하되 질문에는 쓰지 않음. 원문 'shinny' 오타는 문장 재료에 쓰지 않음."
+   "notes": "아동 그림풍 삽화라 인물 구분이 약함. p5 에도 목동이 있어 소 질문 오답에서 제외. 'wicked aunt'·'orphan' 표현은 동화 수준으로 판단해 유지하되 질문에는 쓰지 않음. 원문 'shinny' 오타는 문장 재료에 쓰지 않음.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 \"at home with the ring\"→\"holding up the ring near the huts\", 오답 p2(집안일 장면)→p8(반지 없음)",
+     "missionKo의 책에 없는 \"I can help.\"→4쪽 \"Here is your ring.\" 문형"
+    ]
+   }
   },
   {
    "bookId": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
@@ -677,7 +696,7 @@
      }
     },
     {
-     "text": "Who jumped into the stream?",
+     "text": "Which picture shows Abaron jumping into the stream?",
      "pages": [
       4,
       11,
@@ -692,7 +711,7 @@
      }
     },
     {
-     "text": "Where did Abaron hide the bag?",
+     "text": "Which picture shows Abaron hiding the bag in a tree?",
      "pages": [
       1,
       10,
@@ -764,7 +783,26 @@
     "Abaron jumped into the stream.",
     "A rooster came out of the bag."
    ],
-   "notes": "도둑질이 들통나는 교훈담(폭력 없음). 원문 3쪽 'Abaran' 철자 혼용."
+   "notes": "도둑질이 들통나는 교훈담(폭력 없음). 원문 3쪽 'Abaran' 철자 혼용.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 'Who jumped...'→'Which picture shows Abaron jumping into the stream?'",
+     "Q3 'Where did...'도 같은 이유로 'Which picture shows Abaron hiding the bag in a tree?'"
+    ]
+   }
   },
   {
    "bookId": "0374a2d8-1260-4198-b510-78abe4c318aa",
@@ -1087,7 +1125,24 @@
     "The cake is ready.",
     "They are very happy."
    ],
-   "notes": "타 버린 케이크가 3·4쪽 그림에도 있어 '맛있는 케이크' 질문 오답에서 뺌. 4쪽(케이크에 머리를 맞음)은 질문에 쓰지 않음."
+   "notes": "타 버린 케이크가 3·4쪽 그림에도 있어 '맛있는 케이크' 질문 오답에서 뺌. 4쪽(케이크에 머리를 맞음)은 질문에 쓰지 않음.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "03cb7789-291d-4e62-864a-68e653d7d1ac",
@@ -1471,7 +1526,24 @@
     "The animals laughed.",
     "Chameleon got the prize."
    ],
-   "notes": "카멜레온이 꼬리에 올라탄 장면이 5·6·8·9 에 반복되어 질문 1 오답에서 제외함."
+   "notes": "카멜레온이 꼬리에 올라탄 장면이 5·6·8·9 에 반복되어 질문 1 오답에서 제외함.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "06d57882-16fb-4000-8e44-db64d79e5eba",
@@ -1742,7 +1814,7 @@
      }
     },
     {
-     "text": "Where did the people end up after they fell off?",
+     "text": "In Dad's story, which picture shows people on Saturn?",
      "pages": [
       3,
       8,
@@ -1811,16 +1883,13 @@
     {
      "frame": "Tig has a ___.",
      "slot": [
-      "globe",
-      "mom",
-      "dad"
+      "globe"
      ]
     },
     {
      "frame": "They swing on ___.",
      "slot": [
-      "ropes",
-      "branches"
+      "ropes"
      ]
     }
    ],
@@ -1832,7 +1901,26 @@
     "In space, you float.",
     "They swing on ropes."
    ],
-   "notes": "Illustrations include the printed page text. Dad's story is playful make-believe and the book says so."
+   "notes": "Illustrations include the printed page text. Dad's story is playful make-believe and the book says so.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2를 아빠가 지어낸 이야기임을 밝힌 \"In Dad's story, which picture shows people on Saturn?\"로 변경",
+     "패턴 슬롯에서 mom·dad(문법 어색), branches(사실 아님) 제거"
+    ]
+   }
   },
   {
    "bookId": "0793464b-8211-455e-963f-045fc98ce301",
@@ -2101,18 +2189,18 @@
      }
     },
     {
-     "text": "What does Monkey pick up to tickle Spotty?",
+     "text": "Which picture shows the laugh inside Spotty?",
      "pages": [
-      8,
       5,
+      11,
       6
      ],
-     "answerPage": 8,
-     "evidence": "feather",
+     "answerPage": 11,
+     "evidence": "inside him",
      "choiceAlts": {
       "5": "A monkey hangs from a tree above Spotty",
       "6": "A monkey and a hyena stand in the grass",
-      "8": "A big yellow feather on the spotted hyena"
+      "11": "A hyena with HA letters inside its body and a big HA bubble"
      }
     },
     {
@@ -2147,12 +2235,12 @@
      ]
     },
     {
-     "page": 8,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-lost-laugh/d56e63da0b719c2feb31cb7cd510e5ff2d2b4aee07e73e73f730bec7cb32fb1b.webp",
-     "imageAlt": "A big yellow feather tickles the spotted hyena",
+     "page": 9,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-lost-laugh/980ea6b2528194ea80c08b7eca098b0b3a1690b907140a0c5a41a9a13952f7f9.webp",
+     "imageAlt": "The hyena laughs with big teeth among HA letters",
      "keywords": [
-      "feather",
-      "tickle"
+      "laugh",
+      "smiling"
      ]
     },
     {
@@ -2179,11 +2267,58 @@
    "allowed_sentences": [
     "Spotty is very sad.",
     "He lost his laugh.",
-    "Monkey picked up a feather.",
-    "Monkey tickled Spotty.",
+    "Please help me find my laugh.",
     "Spotty laughed and laughed.",
-    "All the animals laughed too."
-   ]
+    "All the animals laughed too.",
+    "His laugh was inside him."
+   ],
+   "source_text_issue": [
+    {
+     "page": 2,
+     "problem": "Missing reply printed in illustration",
+     "suggested_text": "“Please help me find my laugh, Giraffe.” “I can’t hear a laugh up here.”"
+    },
+    {
+     "page": 4,
+     "problem": "Missing reply printed in illustration",
+     "suggested_text": "“Please help me find my laugh, Warthog.” “I can’t hear a laugh in here.”"
+    },
+    {
+     "page": 7,
+     "problem": "Missing line printed in illustration",
+     "suggested_text": "“I can’t find it anywhere!” “But you were looking in the wrong place.”"
+    },
+    {
+     "page": 8,
+     "problem": "Sentence fragment: subject clause missing",
+     "suggested_text": "Monkey jumped out of the tree and picked up a feather. Then she began to tickle Spotty all over."
+    },
+    {
+     "page": 12,
+     "problem": "Missing final line printed in illustration",
+     "suggested_text": "They all laughed and laughed so that their teeth showed too. “I’ll never lose my laugh again,” said Spotty the happy Hyena."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 p8(본문 \"and picked up a feather.\"로 주어가 빠진 잘린 쪽) → p11 \"Which picture shows the laugh inside Spotty?\"로 교체",
+     "retell p8 → p9(크게 웃는 Spotty) 교체",
+     "허용 문장에서 8쪽 의존 문장 2개 → \"Please help me find my laugh.\" / \"His laugh was inside him.\" 교체"
+    ]
+   }
   },
   {
    "bookId": "0a36bf90-2883-4ed8-906a-98f0e36cab79",
@@ -2746,7 +2881,24 @@
     "Ape sat on Crocodile's back.",
     "Ape is in a tree."
    ],
-   "notes": "악어가 원숭이를 잡아먹으려는 전래 우화(심장 거짓말). 질문은 위치·행동만 다루고 잡아먹기·심장 내용은 피함. 6~13쪽은 모두 악어 등에 탄 그림이라 서로 오답으로 쓰지 않음."
+   "notes": "악어가 원숭이를 잡아먹으려는 전래 우화(심장 거짓말). 질문은 위치·행동만 다루고 잡아먹기·심장 내용은 피함. 6~13쪽은 모두 악어 등에 탄 그림이라 서로 오답으로 쓰지 않음.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
@@ -3136,7 +3288,7 @@
      }
     },
     {
-     "text": "Where does Druvi find her umbrella?",
+     "text": "Which picture shows Druvi under her umbrella leaf?",
      "pages": [
       5,
       10,
@@ -3200,10 +3352,75 @@
     "It is raining.",
     "Druvi needs an umbrella.",
     "The leaves are too small.",
-    "She finds a big leaf.",
+    "She has found her umbrella.",
     "She is under the leaf."
    ],
-   "notes": "p11은 잠자리 정보 부록이라 제외. / q3 오답 7쪽(글에 \"not found her umbrella\")을 5쪽(굴모하르 작은 잎)으로 교체 — 통합 검증에서 근거 낱말이 오답 쪽 글에 겹쳐 수정"
+   "notes": "p11은 잠자리 정보 부록이라 제외. / q3 오답 7쪽(글에 \"not found her umbrella\")을 5쪽(굴모하르 작은 잎)으로 교체 — 통합 검증에서 근거 낱말이 오답 쪽 글에 겹쳐 수정",
+   "source_text_issue": [
+    {
+     "page": 1,
+     "problem": "Page counter junk 2/12 appended to the text."
+    },
+    {
+     "page": 2,
+     "problem": "Page counter junk 3/12 appended to the text."
+    },
+    {
+     "page": 3,
+     "problem": "Page counter junk 4/12 appended to the text."
+    },
+    {
+     "page": 4,
+     "problem": "Page counter junk 5/12 appended to the text."
+    },
+    {
+     "page": 5,
+     "problem": "Page counter junk 6/12 appended to the text."
+    },
+    {
+     "page": 6,
+     "problem": "Page counter junk 7/12 appended to the text."
+    },
+    {
+     "page": 7,
+     "problem": "Page counter junk 8/12 appended to the text."
+    },
+    {
+     "page": 8,
+     "problem": "Page counter junk 9/12 appended to the text."
+    },
+    {
+     "page": 9,
+     "problem": "Page counter junk 10/12 appended to the text."
+    },
+    {
+     "page": 10,
+     "problem": "Page counter junk 11/12 appended to the text."
+    },
+    {
+     "page": 11,
+     "problem": "Non-story appendix (facts about dragonflies) with page counter 12/12; far above stage level, keep out of tasks."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 \"Where does Druvi find her umbrella?\"→\"Which picture shows Druvi under her umbrella leaf?\"",
+     "allowed \"She finds a big leaf.\"→\"She has found her umbrella.\"(10쪽 그대로)"
+    ]
+   }
   },
   {
    "bookId": "0c805b4b-b109-4376-9e83-42bc04ca6439",
@@ -3656,7 +3873,24 @@
     "Two fingers make letter V.",
     "I can make letter C with my hand."
    ],
-   "notes": "이야기 없는 알파벳 손 모양 책. 그림에 글자가 겹쳐 그려져 있어 정답 판별 확실. M/N, U/V/K 처럼 비슷한 손 모양은 같은 질문 선택지에 넣지 않음. retell 은 처음·가운데·끝 글자 순서로 대체."
+   "notes": "이야기 없는 알파벳 손 모양 책. 그림에 글자가 겹쳐 그려져 있어 정답 판별 확실. M/N, U/V/K 처럼 비슷한 손 모양은 같은 질문 선택지에 넣지 않음. retell 은 처음·가운데·끝 글자 순서로 대체.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "0d655f86-599e-4073-bf94-a6b5c6857d76",
@@ -3950,16 +4184,16 @@
     {
      "text": "Which picture shows the ghost when he is sick?",
      "pages": [
+      15,
       9,
-      6,
-      14
+      7
      ],
      "answerPage": 9,
      "evidence": "sick",
      "choiceAlts": {
-      "6": "A policeman runs from the ghost's big hands.",
+      "7": "People and animals run away under a big moon.",
       "9": "The ghost walks slowly with his head down.",
-      "14": "The ghost shows his teeth and raises his hands."
+      "15": "A mouse stands by the bed with his hands on his hips."
      }
     }
    ],
@@ -4014,7 +4248,26 @@
     "The ghost fell sick.",
     "The mouse was sleeping.",
     "The mouse went back to sleep."
-   ]
+   ],
+   "notes": "유령 그림이 어두운 편이라 무서운 장면(14쪽 이빨 드러낸 유령, 6쪽 총)은 선택지에서 뺌.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 오답 p6(경찰 권총)·p14(이빨 드러낸 유령, 빨간 배경) → p15(생쥐)·p7(달 아래 달아나는 실루엣)"
+    ]
+   }
   },
   {
    "bookId": "0d6f3491-56cc-4553-b223-b70ee5488561",
@@ -4274,7 +4527,7 @@
    ],
    "questions": [
     {
-     "text": "Which page shows a blue tongue?",
+     "text": "Which picture shows a blue tongue?",
      "pages": [
       4,
       1,
@@ -4289,7 +4542,7 @@
      }
     },
     {
-     "text": "Which page shows a forked tongue?",
+     "text": "Which picture shows a forked tongue?",
      "pages": [
       5,
       2,
@@ -4304,7 +4557,7 @@
      }
     },
     {
-     "text": "Which animal uses its tongue to brush its fur?",
+     "text": "Which picture shows a cat brushing its fur?",
      "pages": [
       8,
       11,
@@ -4355,13 +4608,13 @@
    ],
    "patterns": [
     {
-     "frame": "I see a ___ tongue.",
+     "frame": "___ tongue",
      "slot": [
-      "blue",
-      "long",
-      "sticky",
-      "forked",
-      "hairy"
+      "Blue",
+      "Long",
+      "Sticky",
+      "Forked",
+      "Hairy"
      ]
     }
    ],
@@ -4373,7 +4626,27 @@
     "The dog sticks out its tongue.",
     "What is your tongue like?"
    ],
-   "notes": "이야기형이 아닌 동물 혀 비교 그림책. retell 은 처음(1)·중간(5)·끝(7) 장면으로 구성. 8~11쪽은 앞 장면 동물이 반복돼 오답 쪽 선택 시 겹치지 않게 고름."
+   "notes": "이야기형이 아닌 동물 혀 비교 그림책. retell 은 처음(1)·중간(5)·끝(7) 장면으로 구성. 8~11쪽은 앞 장면 동물이 반복돼 오답 쪽 선택 시 겹치지 않게 고름.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 'Which animal...'→'Which picture shows a cat brushing its fur?'(오답 그림엔 고양이 없음)",
+     "Q1·Q2 'page'→'picture' 문구 통일",
+     "패턴 'I see a ___ tongue.'(책에 없는 틀)→책의 '___ tongue' 틀"
+    ]
+   }
   },
   {
    "bookId": "0ef16b81-746b-4b52-b9e8-34fee9114538",
@@ -4620,22 +4893,22 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Khuzwayo running away?",
+     "text": "Which picture shows Khuzwayo dancing next to a radio?",
      "pages": [
+      3,
       1,
-      4,
-      2
+      6
      ],
-     "answerPage": 4,
-     "evidence": "runs",
+     "answerPage": 1,
+     "evidence": "loves to dance",
      "choiceAlts": {
       "1": "A happy boy dances next to a music player.",
-      "2": "A smiling boy stands with dancers behind him.",
-      "4": "A boy runs away in a cloud of dust."
+      "3": "A small boy stands alone and looks worried.",
+      "6": "Three children stand and talk in the grass."
      }
     },
     {
-     "text": "Which picture shows friends practising together?",
+     "text": "Which picture shows three friends dancing together?",
      "pages": [
       8,
       3,
@@ -4646,22 +4919,22 @@
      "choiceAlts": {
       "3": "A small boy stands alone and looks worried.",
       "8": "Three friends dance together in a field.",
-      "10": "A boy in a grass skirt leads people forward."
+      "10": "A boy in a dance outfit leads people forward."
      }
     },
     {
-     "text": "Which picture shows Khuzwayo waving his arms?",
+     "text": "Which picture shows Khuzwayo dancing for a crowd?",
      "pages": [
       5,
       3,
       11
      ],
      "answerPage": 11,
-     "evidence": "waves his arms",
+     "evidence": "Everyone loves",
      "choiceAlts": {
       "3": "A small boy stands alone and looks worried.",
       "5": "Two friends smile and point the way.",
-      "11": "A boy in a grass skirt dances while people cheer."
+      "11": "A boy in a dance outfit dances while people cheer."
      }
     }
    ],
@@ -4680,18 +4953,18 @@
      ]
     },
     {
-     "page": 4,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dance-khuzwayo-dance/4979089452af85057e2f758fd1d65c5354e91e5932bd1407ebe9a923e793c65a.webp",
-     "imageAlt": "A boy runs away in a cloud of dust.",
+     "page": 8,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dance-khuzwayo-dance/69a8cfe9f27e538287f350e8757dbd05ae1d229c094db9a4f606d52cd32324ac.webp",
+     "imageAlt": "Three friends dance together in a field.",
      "keywords": [
-      "runs",
-      "scary"
+      "practise",
+      "help"
      ]
     },
     {
      "page": 11,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dance-khuzwayo-dance/48dc3b765ff220766dbbfc28540889fae4f6fd8361fd08772566eacc8e1b619f.webp",
-     "imageAlt": "A boy in a grass skirt dances while people cheer.",
+     "imageAlt": "A boy in a dance outfit dances while people cheer.",
      "keywords": [
       "stomps",
       "waves",
@@ -4701,19 +4974,17 @@
    ],
    "patterns": [
     {
-     "frame": "I am ___.",
+     "frame": "Khuzwayo is ___.",
      "slot": [
-      "nervous",
       "worried",
-      "proud",
-      "ready"
+      "nervous",
+      "confident"
      ]
     },
     {
      "frame": "He stomps his ___.",
      "slot": [
-      "legs",
-      "feet"
+      "legs"
      ]
     }
    ],
@@ -4724,7 +4995,36 @@
     "His friends help him.",
     "They practise together.",
     "He waves his arms."
-   ]
+   ],
+   "source_text_issue": [
+    {
+     "page": 4,
+     "problem": "Text truncated: ends with \"He runs\" (illustration shows \"He runs away ...\")",
+     "suggested_text": "“I can’t do it! It’s too scary.” He runs away ..."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 p4(본문 \"He runs\"에서 잘림, 그림은 다리 끝만) → p1 \"dancing next to a radio\" 질문으로 교체",
+     "Q2·Q3을 그림 속 인쇄 글자 맞추기 대신 행동(세 친구 춤, 군중 앞 춤) 질문으로 변경",
+     "choiceAlts·retell의 \"grass skirt\" → \"dance outfit\"",
+     "retell p4(잘린 쪽) → p8(친구들과 연습)로 교체",
+     "패턴 \"I am ___.\"(proud·ready 근거 약함) → \"Khuzwayo is ___.\" / \"He stomps his ___.\" slot feet 삭제"
+    ]
+   }
   },
   {
    "bookId": "0f22bcdf-f5b4-46c7-95de-9cf76d9ce52b",
@@ -5089,7 +5389,24 @@
     "Hi! I am Livhu.",
     "I can do it!"
    ],
-   "notes": "주인공 얼굴이 해 모양으로 그려진 양식화 그림. 휠체어 사용 아동의 자립 이야기로 적합."
+   "notes": "주인공 얼굴이 해 모양으로 그려진 양식화 그림. 휠체어 사용 아동의 자립 이야기로 적합.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "0f7b5b0c-cf1c-42fc-b1bd-dd326b2eba59",
@@ -5301,7 +5618,7 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows the rooster crowing at night?",
+     "text": "Which picture shows the rooster crowing under the moon?",
      "pages": [
       3,
       2,
@@ -5401,11 +5718,30 @@
    "allowed_sentences": [
     "The sun was lazy.",
     "The rooster crowed.",
-    "The moon was tired.",
+    "The moon and the star had to work hard.",
     "The sky helped the moon and the star.",
     "The moon and stars shined at night.",
     "The sun shined in the day."
-   ]
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 \"crowing at night\"→\"crowing under the moon\"(그림 그대로)",
+     "allowed \"The moon was tired.\"→\"The moon and the star had to work hard.\""
+    ]
+   }
   },
   {
    "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
@@ -5944,10 +6280,9 @@
    ],
    "patterns": [
     {
-     "frame": "Do I really need such a ___ best friend?",
+     "frame": "Snap had big, noisy ___.",
      "slot": [
-      "noisy",
-      "loud"
+      "claws"
      ]
     }
    ],
@@ -5959,7 +6294,39 @@
     "They are best friends.",
     "Goby hugged Snap."
    ],
-   "notes": "p7~p9 큰 농어가 고비를 먹으려는 장면은 질문에서 제외. p11~p13은 정보 부록이라 제외."
+   "notes": "p7~p9 큰 농어가 고비를 먹으려는 장면은 질문에서 제외. p11~p13은 정보 부록이라 제외.",
+   "source_text_issue": [
+    {
+     "page": 11,
+     "problem": "non-story appendix (Spot the Pairs activity)"
+    },
+    {
+     "page": 12,
+     "problem": "non-story appendix; mentions dead animals/dead meat"
+    },
+    {
+     "page": 13,
+     "problem": "non-story appendix (animal pairs facts)"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 'Do I really need such a ___ best friend?'(긴 인용)→'Snap had big, noisy ___.'(p2)"
+    ]
+   }
   },
   {
    "bookId": "11838814-3021-46a5-a0f4-d3933d683743",
@@ -6251,7 +6618,24 @@
     "The ball can float.",
     "I drink water when I am thirsty."
    ],
-   "notes": "p9(물에 빠진 아이 구조)·p13(가축 두개골)은 질문·재화에서 제외."
+   "notes": "p9(물에 빠진 아이 구조)·p13(가축 두개골)은 질문·재화에서 제외.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "129db02b-7be0-4c85-94d1-fac3f0c7824d",
@@ -6547,7 +6931,24 @@
     "The rats licked the oil.",
     "All the oil was gone."
    ],
-   "notes": "p9(배를 드러내고 누운 쥐)는 해석이 모호해 질문·재화에서 제외. p1·p8 둘 다 남자라 같은 질문에 함께 쓰지 않음."
+   "notes": "p9(배를 드러내고 누운 쥐)는 해석이 모호해 질문·재화에서 제외. p1·p8 둘 다 남자라 같은 질문에 함께 쓰지 않음.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
@@ -7151,7 +7552,45 @@
     "She flew in a plane.",
     "Never give up."
    ],
-   "notes": "실존 인물 전기, 수준 3치고 문장이 길고 병(결핵) 내용 포함 — 질문은 운동·비행기·상 장면만 사용."
+   "notes": "실존 인물 전기, 수준 3치고 문장이 길고 병(결핵) 내용 포함 — 질문은 운동·비행기·상 장면만 사용. 실존 인물(결핵으로 휠체어 생활) 이야기라 보호자가 병·장애를 담담히 설명해 주면 좋음. 12쪽 \"2016 리우\" 언급은 지난 일. 2·3·4·6쪽은 말풍선 대사가 서술 뒤에 붙어 있음.",
+   "source_text_issue": [
+    {
+     "page": 2,
+     "problem": "Speech-bubble lines appended after narration, out of order (doctor and parent dialogue)."
+    },
+    {
+     "page": 3,
+     "problem": "Doctor speech bubble (TB in spine, wheelchair) appended after narration."
+    },
+    {
+     "page": 4,
+     "problem": "Teacher speech bubble appended after narration."
+    },
+    {
+     "page": 6,
+     "problem": "Speech bubble Well done, Zanele placed before narration."
+    },
+    {
+     "page": 12,
+     "problem": "Out-of-date sentence about hoping to go to the 2016 Rio Paralympics."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "no_change",
+    "changes": []
+   }
   },
   {
    "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
@@ -7395,18 +7834,18 @@
    ],
    "questions": [
     {
-     "text": "Which nest has its own door?",
+     "text": "Which nest is large?",
      "pages": [
       5,
       9,
       3
      ],
      "answerPage": 9,
-     "evidence": "door",
+     "evidence": "large",
      "choiceAlts": {
       "3": "Two birds stand by a fuzzy slipper",
       "5": "Two birds stand by a striped bowl",
-      "9": "Two birds stand by a red dog house"
+      "9": "Two birds stand by a big red dog house"
      }
     },
     {
@@ -7500,7 +7939,48 @@
     "The old nest is the best nest.",
     "Brown Bird is happy."
    ],
-   "notes": "원문에 nest→'next' 오타 다수(3·5·9·11쪽), 1쪽 'tried'(tired). 질문 근거어는 오타 없는 낱말만 사용. 4·6·8·10쪽(But it isn't!)의 고양이·늑대 장면은 질문에 쓰지 않음."
+   "notes": "원문에 nest→'next' 오타 다수(3·5·9·11쪽), 1쪽 'tried'(tired). 질문 근거어는 오타 없는 낱말만 사용. 4·6·8·10쪽(But it isn't!)의 고양이·늑대 장면은 질문에 쓰지 않음.",
+   "source_text_issue": [
+    {
+     "page": 1,
+     "problem": "Typo tried (should be tired).",
+     "suggested_text": "“I am tired of this nest,” he says."
+    },
+    {
+     "page": 3,
+     "problem": "Typo next for nest (twice)."
+    },
+    {
+     "page": 5,
+     "problem": "Typo next for nest."
+    },
+    {
+     "page": 9,
+     "problem": "Typo next for nest."
+    },
+    {
+     "page": 11,
+     "problem": "Typo next for nest."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 \"Which nest has its own door?\"(그림에 문이 안 보임)→\"Which nest is large?\""
+    ]
+   }
   },
   {
    "bookId": "1ce5152a-ead4-4d06-8591-b5ca3be32842",
@@ -7734,7 +8214,7 @@
    ],
    "questions": [
     {
-     "text": "Who does Abebech ask for money?",
+     "text": "Which picture shows Abebech asking her parents for money?",
      "pages": [
       1,
       3,
@@ -7780,7 +8260,7 @@
     }
    ],
    "guardian": {
-    "talkKo": "아베베치는 '여자는 운전을 못 한다'는 말에 뭐라고 했지? 아베베치는 돈이 없는 사람들을 어떻게 도왔을까?",
+    "talkKo": "부모님이 '여자에게 좋은 일이 아니야'라고 했을 때 아베베치는 뭐라고 했지? 아베베치는 돈이 없는 사람들을 어떻게 도왔을까?",
     "missionKo": "우리 동네에서 남을 돕는 사람(버스 기사·간호사 등)을 한 명 떠올려 그림으로 그리고 영어 낱말 하나 써 보기"
    },
    "retell": [
@@ -7815,16 +8295,6 @@
      ]
     }
    ],
-   "patterns": [
-    {
-     "frame": "I have the ability to ___.",
-     "slot": [
-      "drive",
-      "help",
-      "do anything"
-     ]
-    }
-   ],
    "allowed_sentences": [
     "A bajaj has three wheels.",
     "Abebech wants to drive.",
@@ -7833,7 +8303,27 @@
     "She has a great idea.",
     "She helps mothers and children."
    ],
-   "notes": "원문 어휘(male-dominated, pregnant, transport)가 L3 치고 어려움 — 질문·문장은 쉬운 낱말로 제한. p2 그림(팔 벌린 여성)은 글과 직접 대응이 약해 정답으로 쓰지 않음."
+   "notes": "원문 어휘(male-dominated, pregnant, transport)가 L3 치고 어려움 — 질문·문장은 쉬운 낱말로 제한. p2 그림(팔 벌린 여성)은 글과 직접 대응이 약해 정답으로 쓰지 않음.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "보호자 대화 '여자는 운전을 못 한다'(본문과 다름)→부모님 말 '여자에게 좋은 일이 아니야'로",
+     "패턴 'I have the ability to ___.'(drive·help 거짓) 삭제 — 책 문장으로 만들 대안 없음",
+     "Q1 'Who does Abebech ask…' 그림 선택형 어색 → 'Which picture shows Abebech asking her parents for money?'"
+    ]
+   }
   },
   {
    "bookId": "1d66f456-e0f0-4cef-92ff-e257560f7293",
@@ -8054,7 +8544,24 @@
     "Do not throw the peel.",
     "Put it here."
    ],
-   "notes": "Sa는 원숭이 캐릭터."
+   "notes": "Sa는 원숭이 캐릭터.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "1e2448ba-a5b6-432c-8439-04d098209c8b",
@@ -8418,7 +8925,24 @@
     "Ballu has a basket.",
     "Avanti is on Ballu's shoulders."
    ],
-   "notes": "6·7쪽 모두 업힌 장면이라 질문 3 오답에서 7 제외. 5쪽(물이 차서 겁먹은 장면)은 질문 정답으로 쓰지 않음."
+   "notes": "6·7쪽 모두 업힌 장면이라 질문 3 오답에서 7 제외. 5쪽(물이 차서 겁먹은 장면)은 질문 정답으로 쓰지 않음.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "211f2b73-3f44-48c0-b5ac-d9430319e362",
@@ -8795,7 +9319,7 @@
      }
     },
     {
-     "text": "Who pushes the table to the shelf?",
+     "text": "Which picture shows a child pushing a table?",
      "pages": [
       10,
       7,
@@ -8861,7 +9385,25 @@
     "They could not reach the jar.",
     "Together, they reached the biscuit jar."
    ],
-   "notes": "삽화에 원문 글자가 함께 인쇄됨. p12(어깨 위 쌓기)는 p7 과 겹쳐 오답으로 쓰지 않음. 높은 곳 오르기 장면이 있어 보호자 대화는 안전 쪽으로."
+   "notes": "삽화에 원문 글자가 함께 인쇄됨. p12(어깨 위 쌓기)는 p7 과 겹쳐 오답으로 쓰지 않음. 높은 곳 오르기 장면이 있어 보호자 대화는 안전 쪽으로.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 'Who pushes the table to the shelf?'(이름 구분 불가)→'Which picture shows a child pushing a table?'"
+    ]
+   }
   },
   {
    "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
@@ -9093,18 +9635,18 @@
      "pages": [
       6,
       7,
-      2
+      12
      ],
      "answerPage": 7,
      "evidence": "standing at the door",
      "choiceAlts": {
-      "2": "The boy looks under the bed and sees yellow eyes",
       "6": "The boy hides his face under a pink blanket",
-      "7": "Ma stands at the door and looks at the boy in bed"
+      "7": "Ma stands at the door and looks at the boy in bed",
+      "12": "Ma hugs the boy in a pink blanket"
      }
     },
     {
-     "text": "What is the tiger really?",
+     "text": "Which picture shows what the tiger really is?",
      "pages": [
       10,
       5,
@@ -9119,7 +9661,7 @@
      }
     },
     {
-     "text": "Who pulls the tiger out from under the bed?",
+     "text": "Which picture shows Ma pulling something from under the bed?",
      "pages": [
       5,
       6,
@@ -9194,7 +9736,37 @@
     "It is my yellow and black sweater.",
     "Now I will sleep."
    ],
-   "notes": "p1 은 제목 쪽(사용 안 함). p11 그림(스웨터 입은 아이)은 글 'Ma gets me some water'와 어긋나 질문에 쓰지 않음. 원문 'Oh my God!'은 문장 재료에서 제외."
+   "notes": "p1 은 제목 쪽(사용 안 함). p11 그림(스웨터 입은 아이)은 글 'Ma gets me some water'와 어긋나 질문에 쓰지 않음. 원문 'Oh my God!'은 문장 재료에서 제외.",
+   "source_text_issue": [
+    {
+     "page": 1,
+     "problem": "title/credit line, not story text"
+    },
+    {
+     "page": 3,
+     "problem": "religious exclamation 'Oh my God!' — keep out of materials"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 오답 p2(어둠 속 노란 눈 — 무서운 장면)→p12 교체",
+     "Q2 'What is the tiger really?'→'Which picture shows what the tiger really is?'",
+     "Q3 'Who pulls the tiger out…'(잘못된 믿음 전제)→'Which picture shows Ma pulling something from under the bed?'"
+    ]
+   }
   },
   {
    "bookId": "25a1a127-719c-4834-a446-3c5617489b72",
@@ -9694,7 +10266,24 @@
     "The bat hung upside down.",
     "The owl lives in a tree.",
     "Tinku has many new friends."
-   ]
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
@@ -10181,7 +10770,24 @@
     "The children are having fun.",
     "Anaya pulls her thumb out of her mouth.",
     "Anaya swings high in the air."
-   ]
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
@@ -10194,368 +10800,74 @@
    "license": "CC BY 4.0",
    "blank_illustrations": 2,
    "images_viewed": true,
-   "page_words": [
+   "notes": "Pages 5, 6 and 8 have background-only pictures (no characters), and page 9 is an activity frame, so none are used. Page text includes source page labels like '2/12'.",
+   "skipped_reason": "교체 후보: 9쪽 모두 글 끝에 쪽 번호(2/12 등)가 붙고 p3~p6엔 덧셈식(1+3=4 등)까지 섞여 낭독이 3쪽 이상 깨짐, p8·p9는 수학 설명·문제 쪽, p5·p6 그림은 배경뿐 — 원문 정리 시 유지 가능",
+   "replace_candidate": true,
+   "source_text_issue": [
     {
      "page": 1,
-     "text": "The coconut beetle loves to count. He is counting petals now. One, two, three, four – THUMP! 2/12",
-     "words": [
-      "the",
-      "coconut",
-      "beetle",
-      "loves",
-      "to",
-      "count",
-      "he",
-      "is",
-      "counting",
-      "petals",
-      "now",
-      "one",
-      "two",
-      "three",
-      "four",
-      "thump"
-     ]
+     "problem": "Trailing page label '2/12'",
+     "suggested_text": "The coconut beetle loves to count. He is counting petals now. One, two, three, four – THUMP!"
     },
     {
      "page": 2,
-     "text": "“Ladybug!” he shouts. “Can you flip me over, please?” The ladybug pushes and huffs and puffs. But she can’t flip the coconut beetle over. 3/12",
-     "words": [
-      "ladybug",
-      "he",
-      "shouts",
-      "can",
-      "you",
-      "flip",
-      "me",
-      "over",
-      "please",
-      "the",
-      "pushes",
-      "and",
-      "huffs",
-      "puffs",
-      "but",
-      "she",
-      "t",
-      "coconut",
-      "beetle"
-     ]
+     "problem": "Trailing page label '3/12'"
     },
     {
      "page": 3,
-     "text": "“Cicadas!” she calls out. Three cicadas come to help. The coconut beetle counts his friends. “One, two, three, four. Four is an even number!” Four insects push and huff and puff. But they can’t flip the coconut beetle over. 1+3=4 4/12",
-     "words": [
-      "cicadas",
-      "she",
-      "calls",
-      "out",
-      "three",
-      "come",
-      "to",
-      "help",
-      "the",
-      "coconut",
-      "beetle",
-      "counts",
-      "his",
-      "friends",
-      "one",
-      "two",
-      "four",
-      "is",
-      "an",
-      "even",
-      "number",
-      "insects",
-      "push",
-      "and",
-      "huff",
-      "puff",
-      "but",
-      "they",
-      "can",
-      "t",
-      "flip",
-      "over"
-     ]
+     "problem": "Trailing equation and page label '1+3=4 4/12'"
     },
     {
      "page": 4,
-     "text": "“Lily moths!” calls the ladybug. Five lily moths come to help. The coconut beetle counts his friends. “Nine of you to help me. Nine is an odd number!” Nine insects push and huff and puff. But they can’t flip the coconut beetle over. 4+5=9 5/12",
-     "words": [
-      "lily",
-      "moths",
-      "calls",
-      "the",
-      "ladybug",
-      "five",
-      "come",
-      "to",
-      "help",
-      "coconut",
-      "beetle",
-      "counts",
-      "his",
-      "friends",
-      "nine",
-      "of",
-      "you",
-      "me",
-      "is",
-      "an",
-      "odd",
-      "number",
-      "insects",
-      "push",
-      "and",
-      "huff",
-      "puff",
-      "but",
-      "they",
-      "can",
-      "t",
-      "flip",
-      "over"
-     ]
+     "problem": "Trailing equation and page label '4+5=9 5/12'"
     },
     {
      "page": 5,
-     "text": "Seven jumping spiders come to help. TUP TUP TUP. The coconut beetle counts his friends. “Now there are sixteen. Even number!” Sixteen friends push and huff and PUFF. But they can’t flip the coconut beetle over. 9+7=16 6/12",
-     "words": [
-      "seven",
-      "jumping",
-      "spiders",
-      "come",
-      "to",
-      "help",
-      "tup",
-      "the",
-      "coconut",
-      "beetle",
-      "counts",
-      "his",
-      "friends",
-      "now",
-      "there",
-      "are",
-      "sixteen",
-      "even",
-      "number",
-      "push",
-      "and",
-      "huff",
-      "puff",
-      "but",
-      "they",
-      "can",
-      "t",
-      "flip",
-      "over"
-     ]
+     "problem": "Trailing '9+7=16 6/12'; picture is background only"
     },
     {
      "page": 6,
-     "text": "“Call the lacewings!” shouts the ladybug. Nine lacewings come to help. “Woohoo, that makes twenty-five,” says the tired coconut beetle. “Twenty-five is an...” “…ODD NUMBER!” shout the twenty-five friends. 16+9=25 8/12",
-     "words": [
-      "call",
-      "the",
-      "lacewings",
-      "shouts",
-      "ladybug",
-      "nine",
-      "come",
-      "to",
-      "help",
-      "woohoo",
-      "that",
-      "makes",
-      "twenty",
-      "five",
-      "says",
-      "tired",
-      "coconut",
-      "beetle",
-      "is",
-      "an",
-      "odd",
-      "number",
-      "shout",
-      "friends"
-     ]
+     "problem": "Trailing '16+9=25 8/12'; picture is background only"
     },
     {
      "page": 7,
-     "text": "Twenty-five friends PUSH and HUFF and PUFF and… FLIP ! At last, they flip over the coconut beetle. 10/12",
-     "words": [
-      "twenty",
-      "five",
-      "friends",
-      "push",
-      "and",
-      "huff",
-      "puff",
-      "flip",
-      "at",
-      "last",
-      "they",
-      "over",
-      "the",
-      "coconut",
-      "beetle"
-     ]
+     "problem": "Trailing page label '10/12'"
     },
     {
      "page": 8,
-     "text": "Even numbers end with any one of these digits 0, 2, 4, 6 or 8 Odd numbers end with any one of these digits 1, 3, 5, 7 or 9. 11/12",
-     "words": [
-      "even",
-      "numbers",
-      "end",
-      "with",
-      "any",
-      "one",
-      "of",
-      "these",
-      "digits",
-      "or",
-      "odd"
-     ]
+     "problem": "Math explanation page (odd/even digits) with '11/12', not story"
     },
     {
      "page": 9,
-     "text": "Count the number of odd things and even things on this page. Do you get an even number or an odd number when you add them? Odd number + Even number =? Even number + Even number =? Odd number + Odd number =? 12/12",
-     "words": [
-      "count",
-      "the",
-      "number",
-      "of",
-      "odd",
-      "things",
-      "and",
-      "even",
-      "on",
-      "this",
-      "page",
-      "do",
-      "you",
-      "get",
-      "an",
-      "or",
-      "when",
-      "add",
-      "them"
-     ]
+     "problem": "Workbook exercise page with '12/12', not story"
     }
    ],
-   "questions": [
-    {
-     "text": "Which picture shows the beetle counting petals?",
-     "pages": [
-      1,
-      2,
-      4
-     ],
-     "answerPage": 1,
-     "evidence": "counting petals",
-     "choiceAlts": {
-      "1": "A blue beetle holds a big pink flower",
-      "2": "The beetle lies on its back near a ladybug",
-      "4": "Cicadas and moths push the upside-down beetle"
-     }
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
     },
-    {
-     "text": "Which picture shows three cicadas helping?",
-     "pages": [
-      2,
-      1,
-      3
-     ],
-     "answerPage": 3,
-     "evidence": "Three cicadas",
-     "choiceAlts": {
-      "1": "A blue beetle holds a big pink flower",
-      "2": "The beetle lies on its back near a ladybug",
-      "3": "Three cicadas and a ladybug push the beetle"
-     }
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
     },
-    {
-     "text": "Which picture shows the beetle flipped over at last?",
-     "pages": [
-      4,
-      7,
-      2
-     ],
-     "answerPage": 7,
-     "evidence": "flip over",
-     "choiceAlts": {
-      "2": "The beetle lies on its back near a ladybug",
-      "4": "Cicadas and moths push the upside-down beetle",
-      "7": "The beetle stands up, smiling with many insects"
-     }
-    }
-   ],
-   "guardian": {
-    "talkKo": "친구들이 하나둘 더 모여서 결국 딱정벌레를 뒤집었어. 혼자 못 하는 일을 함께해서 해낸 적 있니?",
-    "missionKo": "숟가락이나 단추를 모아 2개씩 짝지어 보고, 하나 남으면 odd, 딱 맞으면 even이라고 말해 보기."
-   },
-   "retell": [
-    {
-     "page": 1,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/51422-one-three-five-help/b77d7d7bf18c651bfc870a899d2f5a51a48896473353cf9b2e33273a96018830.png",
-     "imageAlt": "A blue beetle counts petals on a pink flower",
-     "keywords": [
-      "beetle",
-      "count",
-      "petals"
-     ]
-    },
-    {
-     "page": 3,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/51422-one-three-five-help/45e93692bddae197101004fad1982fff80868c445338b73d4c36619892e452f0.png",
-     "imageAlt": "Three cicadas and a ladybug push the beetle",
-     "keywords": [
-      "cicadas",
-      "three",
-      "push"
-     ]
-    },
-    {
-     "page": 7,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/51422-one-three-five-help/888b000faa2911b31a29d51825d8b3c1b7887cbec18a772b347aebb816208b62.png",
-     "imageAlt": "The beetle stands up, surrounded by many insects",
-     "keywords": [
-      "flip",
-      "friends",
-      "beetle"
-     ]
-    }
-   ],
-   "patterns": [
-    {
-     "frame": "___ is an odd number.",
-     "slot": [
-      "Nine",
-      "Twenty-five"
-     ]
-    },
-    {
-     "frame": "___ is an even number.",
-     "slot": [
-      "Four",
-      "Sixteen"
-     ]
-    }
-   ],
-   "allowed_sentences": [
-    "The beetle loves to count.",
-    "The ladybug can't flip the beetle.",
-    "Three cicadas come to help.",
-    "Four is an even number.",
-    "Nine is an odd number.",
-    "At last, they flip over the beetle."
-   ],
-   "notes": "Pages 5, 6 and 8 have background-only pictures (no characters), and page 9 is an activity frame, so none are used. Page text includes source page labels like '2/12'."
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "replace_candidate",
+    "changes": [
+     "책 전체 교체 후보로 판정(자료 수정 안 함). 원문 정리안은 source_text_issue 에 기록"
+    ],
+    "cleared_fields": [
+     "page_words",
+     "questions",
+     "guardian",
+     "retell",
+     "patterns",
+     "allowed_sentences"
+    ]
+   }
   },
   {
    "bookId": "294f4ba2-305b-46ae-9965-7421250583a3",
@@ -10878,17 +11190,17 @@
    ],
    "questions": [
     {
-     "text": "Who is brown like Amanda?",
+     "text": "Which picture shows Amanda with her dog Porsha?",
      "pages": [
       4,
       2,
       5
      ],
      "answerPage": 2,
-     "evidence": "Porsha is brown",
+     "evidence": "Porsha is brown like me",
      "choiceAlts": {
-      "2": "Amanda hugs her brown dog",
-      "4": "Amanda holds Mummy's hand at a vegetable store",
+      "2": "Amanda leans on her big brown dog",
+      "4": "Amanda holds Mummy's hand at a vegetable stall",
       "5": "Amanda reaches for a ball held by an old man"
      }
     },
@@ -10964,9 +11276,7 @@
      "frame": "Is that your ___?",
      "slot": [
       "Aunty",
-      "Teacher",
-      "Mummy",
-      "Daddy"
+      "Teacher"
      ]
     },
     {
@@ -10986,7 +11296,26 @@
     "Mummy and Daddy make me smile.",
     "My teeth are white."
    ],
-   "notes": "Book is about a multiracial family and is positive overall. Pages 9 (Amanda smears black paint on her face and cries) and 10 (crying) are sensitive, so they are not used as answers, choices or retell."
+   "notes": "Book is about a multiracial family and is positive overall. Pages 9 (Amanda smears black paint on her face and cries) and 10 (crying) are sensitive, so they are not used as answers, choices or retell.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "major",
+    "decision": "revise",
+    "changes": [
+     "Q1 \"Who is brown like Amanda?\"→\"Which picture shows Amanda with her dog Porsha?\"(피부색 비교 문항 제거, 오답 p4·p5 유지)",
+     "패턴1 슬롯을 책 속 질문 낱말 Aunty·Teacher로 축소(Mummy·Daddy는 패턴2에 이미 있음)"
+    ]
+   }
   },
   {
    "bookId": "295504f6-bf1a-4be7-8af7-63ff1db09f54",
@@ -11267,24 +11596,24 @@
      }
     },
     {
-     "text": "What old thing does Rabbit find for a pot?",
+     "text": "Which picture shows Rabbit finding an old tortoise shell?",
      "pages": [
       10,
-      12,
+      8,
       11
      ],
      "answerPage": 10,
      "evidence": "tortoise shell",
      "choiceAlts": {
+      "8": "Rabbit holds a carrot next to a small fire",
       "10": "Rabbit rolls a big tortoise shell on a path",
-      "11": "Rabbit carries sticks in the woods",
-      "12": "Rabbit pulls three stones on a path"
+      "11": "Rabbit carries sticks in the woods"
      }
     }
    ],
    "guardian": {
     "talkKo": "토끼는 날당근이 지겨워서 어떤 방법들을 써 봤을까? 햇볕, 불, 그리고 마지막엔 무엇을 만들었지?",
-    "missionKo": "보호자와 함께 당근을 생으로 한 조각, 익혀서 한 조각 맛보고 어떻게 다른지 영어 낱말(raw, cooked)로 말해 보기"
+    "missionKo": "보호자와 함께 당근을 생으로 한 조각, 익혀서(어른이 익혀 주세요) 한 조각 맛보고 어떻게 다른지 영어 낱말(raw, cooked)로 말해 보기"
    },
    "retell": [
     {
@@ -11346,7 +11675,41 @@
     "Rabbit cooks her carrots.",
     "Her friends eat cooked carrots."
    ],
-   "notes": "p13 원문 'too cook' 오타는 문장 재료에 쓰지 않음. / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음"
+   "notes": "p13 원문 'too cook' 오타는 문장 재료에 쓰지 않음. / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음",
+   "source_text_issue": [
+    {
+     "page": 3,
+     "problem": "split word 'W hat'",
+     "suggested_text": "“What can I do to make these better?\""
+    },
+    {
+     "page": 13,
+     "problem": "typo 'too cook' for 'to cook'"
+    },
+    {
+     "page": 11,
+     "problem": "missing final period"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 'for a pot'(본문에 없음) 삭제해 'Which picture shows Rabbit finding an old tortoise shell?'로, 오답 p12(돌이 등껍데기 썰매 위에 있음)→p8 교체",
+     "보호자 미션에 '(어른이 익혀 주세요)' 추가"
+    ]
+   }
   },
   {
    "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
@@ -11596,14 +11959,14 @@
    ],
    "questions": [
     {
-     "text": "Whose Grandpa caught a whale?",
+     "text": "Which picture shows a whale in a bath?",
      "pages": [
       2,
       3,
       5
      ],
      "answerPage": 3,
-     "evidence": "caught a whale",
+     "evidence": "kept it in his bath",
      "choiceAlts": {
       "2": "A giraffe in red boots stacks a tall brick tower",
       "3": "A cheetah fishes next to a whale in a bathtub",
@@ -11611,7 +11974,7 @@
      }
     },
     {
-     "text": "Whose Grandpa can cook a feast?",
+     "text": "Which picture shows a Grandpa who can cook a feast?",
      "pages": [
       5,
       4,
@@ -11626,7 +11989,7 @@
      }
     },
     {
-     "text": "Whose Grandpa climbed the tallest mountain?",
+     "text": "Which picture shows a Grandpa on a tall mountain?",
      "pages": [
       3,
       5,
@@ -11642,7 +12005,7 @@
     }
    ],
    "guardian": {
-    "talkKo": "원숭이 할아버지의 '금'은 사실 무엇이었을까? 우리 할아버지·할머니가 잘하시는 것은 무엇인지 이야기해 보자.",
+    "talkKo": "원숭이 할아버지는 금을 어디에 숨겨 둘까? 입 속이야! 우리 할아버지·할머니가 잘하시는 것은 무엇인지 이야기해 보자.",
     "missionKo": "가족 어른 한 분이 잘하는 일을 그림으로 그리고 'My Grandpa can ___.' 문장을 함께 적어 보기."
    },
    "retell": [
@@ -11690,11 +12053,38 @@
     "My Grandpa can fish.",
     "Giraffe's Grandpa builds a tower.",
     "Elephant's Grandpa can cook.",
-    "Monkey's Grandpa has gold teeth.",
+    "Monkey's Grandpa hides gold in his mouth.",
     "The children go to see Grandpa.",
     "There is gold for everyone."
    ],
-   "notes": "11쪽 금니 빼는 장면은 본문에 행동 낱말이 없어 질문에서 제외."
+   "notes": "11쪽 금니 빼는 장면은 본문에 행동 낱말이 없어 질문에서 제외.",
+   "source_text_issue": [
+    {
+     "page": 7,
+     "problem": "DB text lacks the large printed dialogue in the illustration",
+     "suggested_text": "No, he doesn't! Yes, he does! No, he doesn't! Well, come and see if you don't believe me, said Monkey."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1~Q3 'Whose Grandpa...' →그림 속 대상(욕조 속 고래·요리·높은 산)을 묻는 Which picture 질문으로 변경",
+     "허용 문장 'gold teeth'(본문에 없음)→'hides gold in his mouth'",
+     "보호자 대화를 본문에 있는 \"금을 입 속에 숨김\"으로 변경"
+    ]
+   }
   },
   {
    "bookId": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
@@ -11953,7 +12343,7 @@
      }
     },
     {
-     "text": "Which picture shows Chinku's friend at the door?",
+     "text": "Which picture shows a girl at the door with the dog?",
      "pages": [
       1,
       10,
@@ -11964,13 +12354,13 @@
      "choiceAlts": {
       "1": "Chinku holds up a family drawing with the dog",
       "8": "Chinku on a stool gives sweets to the dog",
-      "10": "A smiling girl at the door hugs the dog"
+      "10": "A girl at the door hugs the happy dog"
      }
     }
    ],
    "guardian": {
     "talkKo": "강아지는 친쿠와 무엇을 함께 했지? 너는 가족과 어떤 일을 함께 하니?",
-    "missionKo": "'I like ___.' 문형으로 좋아하는 활동 3가지를 몸짓과 함께 말해 보기(dancing, drawing 등)"
+    "missionKo": "가족과 함께 하는 일 두 가지를 몸짓으로 보여 주며 'We play together.', 'We work together.' 말해 보기"
    },
    "retell": [
     {
@@ -12007,16 +12397,6 @@
       "work",
       "play"
      ]
-    },
-    {
-     "frame": "I like ___.",
-     "slot": [
-      "dancing",
-      "swimming",
-      "skipping",
-      "drawing",
-      "cycling"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -12024,10 +12404,40 @@
     "The dog follows Chinku.",
     "We play together.",
     "The dog keeps the crows away.",
-    "Chinku reads a book.",
+    "We work together.",
     "Chinku has a friend."
    ],
-   "notes": "화자는 강아지. 11~12쪽은 활동 안내(흑백) 쪽이라 제외. 2쪽 그림(연날리기)도 노는 장면이라 '놀이' 질문의 오답에서 뺌."
+   "notes": "화자는 강아지. 11~12쪽은 활동 안내(흑백) 쪽이라 제외. 2쪽 그림(연날리기)도 노는 장면이라 '놀이' 질문의 오답에서 뺌.",
+   "source_text_issue": [
+    {
+     "page": 11,
+     "problem": "Workbook activity page (action-sentence exercise), not story text"
+    },
+    {
+     "page": 12,
+     "problem": "Workbook activity/fact page, not story text"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "허용 문장 \"Chinku reads a book.\"(그림에만 있음) → \"We work together.\"",
+     "Q3 \"Chinku's friend at the door\" → \"Which picture shows a girl at the door with the dog?\"",
+     "11~12쪽 활동지에서 온 패턴 \"I like ___.\" 삭제, 보호자 미션도 이야기 문장(We play/work together)으로 교체"
+    ]
+   }
   },
   {
    "bookId": "317ba182-4ea9-4d94-ae85-348673881866",
@@ -12683,7 +13093,24 @@
     "The desert is much too hot.",
     "Yak gives her a sock tail.",
     "Pongal stays home."
-   ]
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
@@ -12949,7 +13376,7 @@
    ],
    "questions": [
     {
-     "text": "Who shakes his head and says no?",
+     "text": "Which picture shows Rekai saying no?",
      "pages": [
       4,
       5,
@@ -12964,7 +13391,7 @@
      }
     },
     {
-     "text": "Who has an idea?",
+     "text": "Which picture shows Mom having an idea?",
      "pages": [
       1,
       3,
@@ -12979,18 +13406,18 @@
      }
     },
     {
-     "text": "Which picture shows Rekai catching Mom adding butternut?",
+     "text": "Which picture shows Mom mixing extra pancakes?",
      "pages": [
-      7,
-      9,
-      12
+      3,
+      6,
+      7
      ],
-     "answerPage": 9,
-     "evidence": "adding butternut",
+     "answerPage": 6,
+     "evidence": "mixed up a batch",
      "choiceAlts": {
-      "7": "A boy gobbles up colorful pancakes",
-      "9": "A surprised boy points at Mom mixing batter",
-      "12": "A boy hugs a tall stack of rainbow pancakes"
+      "3": "Hands hold a plate of broccoli and other veggies",
+      "6": "Mom stirs batter in a bowl while Rekai peeks over the table",
+      "7": "A boy gobbles up colorful pancakes"
      }
     }
    ],
@@ -13047,7 +13474,42 @@
     "He eats the pancakes.",
     "It is a fun surprise."
    ],
-   "notes": "9쪽 원문 글에 'is a he cried' 로 낱말(vegetable?)이 빠져 있음(그림 속 글자에는 있음) — 9쪽 질문 근거는 'adding butternut' 로 영향 없음. 13쪽은 요리법 쪽이라 질문에 쓰지 않음."
+   "notes": "9쪽 원문 글에 'is a he cried' 로 낱말(vegetable?)이 빠져 있음(그림 속 글자에는 있음) — 9쪽 질문 근거는 'adding butternut' 로 영향 없음. 13쪽은 요리법 쪽이라 질문에 쓰지 않음.",
+   "source_text_issue": [
+    {
+     "page": 9,
+     "problem": "missing word before 'he cried' (only in illustration)",
+     "suggested_text": "Then, one day, Rekai caught Mom adding butternut to his pancakes and he was very surprised. “Your secret ingredient is a vegetable?” he cried."
+    },
+    {
+     "page": 12,
+     "problem": "truncated; illustration reads 'every single time.'",
+     "suggested_text": "It’s a fun surprise every single time."
+    },
+    {
+     "page": 13,
+     "problem": "recipe page stub ('Method: Enjoy!'), not story text"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 정답 p9(본문 'is a he cried' 잘림)→p6(엄마가 반죽 섞기) 새 질문으로 교체, 오답 p3·p7",
+     "Q1·Q2 'Who …?' 그림 선택형 → 'Which picture shows …?'로"
+    ]
+   }
   },
   {
    "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
@@ -13410,7 +13872,7 @@
      }
     },
     {
-     "text": "Where are the missing glasses at last?",
+     "text": "Which picture shows the desk with the phone?",
      "pages": [
       5,
       2,
@@ -13421,7 +13883,7 @@
      "choiceAlts": {
       "2": "Richa stands on the bed and smiles",
       "5": "Richa looks under the bed near an open cupboard",
-      "10": "Glasses wrapped in wool under an old phone on a desk"
+      "10": "An old phone, a pen and papers on a desk, tangled in wool"
      }
     }
    ],
@@ -13474,12 +13936,44 @@
    "allowed_sentences": [
     "Nani keeps losing her glasses.",
     "The glasses are on her head.",
-    "Richa looks under the bed.",
+    "I have looked everywhere.",
     "Nani drinks tea.",
     "Nani writes a letter.",
     "The glasses are under the phone."
    ],
-   "notes": "8·9쪽, 1·2쪽, 6·7쪽은 같은 장면을 자른 그림이라 한 질문에 함께 쓰지 않음. 4쪽도 머리 위 안경이 보여 1번 질문 오답에서 제외."
+   "notes": "8·9쪽, 1·2쪽, 6·7쪽은 같은 장면을 자른 그림이라 한 질문에 함께 쓰지 않음. 4쪽도 머리 위 안경이 보여 1번 질문 오답에서 제외.",
+   "source_text_issue": [
+    {
+     "page": 10,
+     "problem": "glossary lines ('Nani: Hindi word for grandmother…') fused into story text"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 'Where are the missing glasses at last?'(그림에서 안경 식별 어려움)→'Which picture shows the desk with the phone?'",
+     "허용 문장 'Richa looks under the bed.'(본문에 없음)→'I have looked everywhere.'"
+    ],
+    "rejected": [
+     {
+      "n": 2,
+      "field": "questions",
+      "reason": "p3 머리 위 안경이 주된 장면이라 정답 유일(리뷰도 유지 권고)"
+     }
+    ]
+   }
   },
   {
    "bookId": "38e3cd7e-b560-459d-b290-2197ef39b62b",
@@ -13697,7 +14191,7 @@
      }
     },
     {
-     "text": "Where does the aunt sell fruit?",
+     "text": "Which picture shows the aunt selling fruit?",
      "pages": [
       4,
       6,
@@ -13707,7 +14201,7 @@
      "evidence": "sells fruit",
      "choiceAlts": {
       "3": "A wooden house on stilts with children playing below",
-      "4": "An aunt sells bananas and mangoes at a cement house",
+      "4": "A cement house with a fruit stall in front",
       "6": "A house with a motorbike repair shop below"
      }
     }
@@ -13759,8 +14253,7 @@
     {
      "frame": "My aunt sells ___ at my house.",
      "slot": [
-      "fruit",
-      "groceries"
+      "fruit"
      ]
     }
    ],
@@ -13771,7 +14264,26 @@
     "My house is floating on water.",
     "We can always fish.",
     "There are different kinds of houses."
-   ]
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴2 거짓 slot groceries 삭제",
+     "Q3 Where → \"Which picture shows the aunt selling fruit?\""
+    ]
+   }
   },
   {
    "bookId": "3cb09564-f895-4872-b195-bf4208076210",
@@ -14054,7 +14566,7 @@
      }
     },
     {
-     "text": "Which animal hops the snail towards home?",
+     "text": "Which picture shows the rabbit hopping with the snail?",
      "pages": [
       9,
       5,
@@ -14122,7 +14634,7 @@
    ],
    "patterns": [
     {
-     "frame": "It's ___!",
+     "frame": "It's a ___!",
      "slot": [
       "rat",
       "rabbit",
@@ -14135,10 +14647,30 @@
     "The snail is slow.",
     "The frog carries the snail.",
     "The rabbit hops.",
-    "The deer is fast.",
+    "The deer carries the snail.",
     "The horse helps the snail.",
     "The snail is happy."
-   ]
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 \"It's ___!\"→\"It's a ___!\"(관사 보충)",
+     "allowed \"The deer is fast.\"→\"The deer carries the snail.\"",
+     "Q2 \"Which animal hops…\"→\"Which picture shows the rabbit hopping with the snail?\""
+    ]
+   }
   },
   {
    "bookId": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
@@ -14368,7 +14900,7 @@
      }
     },
     {
-     "text": "Which picture shows her very own style?",
+     "text": "Which picture shows her mixing clothes in front of the mirror?",
      "pages": [
       9,
       1,
@@ -14419,16 +14951,6 @@
      ]
     }
    ],
-   "patterns": [
-    {
-     "frame": "This ___ is too bright.",
-     "slot": [
-      "frock",
-      "T-shirt",
-      "shirt"
-     ]
-    }
-   ],
    "allowed_sentences": [
     "The shirt buttons trouble me.",
     "The pants feel too tight.",
@@ -14437,7 +14959,26 @@
     "I mix and match my clothes.",
     "I have my own style."
    ],
-   "notes": "lehenga·choli·salwar·zari·churidaar 등 인도 의상 낱말이 많아 질문은 shirt·sari·style 중심으로 구성. / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음"
+   "notes": "lehenga·choli·salwar·zari·churidaar 등 인도 의상 낱말이 많아 질문은 shirt·sari·style 중심으로 구성. / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 \"her very own style\"(추상)→\"her mixing clothes in front of the mirror\"",
+     "패턴 삭제(This ___ is too bright는 frock만 참, 다른 옷 문장은 모두 동사가 달라 한 틀로 못 묶음)"
+    ]
+   }
   },
   {
    "bookId": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
@@ -14624,7 +15165,7 @@
      }
     },
     {
-     "text": "What can the wind lift into the sky?",
+     "text": "Which picture shows the wind lifting a kite?",
      "pages": [
       6,
       2,
@@ -14633,7 +15174,7 @@
      "answerPage": 2,
      "evidence": "kites",
      "choiceAlts": {
-      "2": "A red kite flies high in the windy clouds",
+      "2": "A girl and a dog run after a red kite",
       "6": "Big wind turbines spinning in swirling wind",
       "7": "A spinning turbine with wires to a bright street lamp"
      }
@@ -14690,7 +15231,25 @@
     "We can use the electricity.",
     "Air is always around us."
    ],
-   "notes": "정보책. 연은 p1~p5·p8 여러 쪽에 나와 연 질문의 오답은 연 없는 p6·p7 만 사용."
+   "notes": "정보책. 연은 p1~p5·p8 여러 쪽에 나와 연 질문의 오답은 연 없는 p6·p7 만 사용.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 \"What can the wind lift into the sky?\" → \"Which picture shows the wind lifting a kite?\""
+    ]
+   }
   },
   {
    "bookId": "458dd71c-7055-493d-bc08-16905004d333",
@@ -15038,7 +15597,7 @@
     {
      "text": "Which picture shows the milk spilling?",
      "pages": [
-      6,
+      10,
       2,
       12
      ],
@@ -15046,7 +15605,7 @@
      "evidence": "milk spilled",
      "choiceAlts": {
       "2": "Kabir sneezes and milk splashes from his glass",
-      "6": "Kabir sneezes and flour flies from his bowl",
+      "10": "Kabir walks up to an open wardrobe",
       "12": "Kabir sneezes in a field and birds fly up"
      }
     },
@@ -15066,7 +15625,7 @@
      }
     },
     {
-     "text": "Who snuck into the house at night?",
+     "text": "Which picture shows a thief in the house at night?",
      "pages": [
       14,
       17,
@@ -15083,7 +15642,7 @@
    ],
    "guardian": {
     "talkKo": "카비르의 재채기는 처음엔 문제였지만 나중엔 도움이 됐어. 너는 어떤 일이 처음엔 싫었다가 좋아진 적 있니?",
-    "missionKo": "재채기할 때 팔꿈치로 입을 가리는 연습을 함께 해 보고, \"Bless you!\" 하고 말해 주기."
+    "missionKo": "재채기할 때 팔꿈치로 입을 가리는 연습을 함께 하고, 카비르처럼 \"Thank you, sneezes!\" 하고 따라 말해 보기."
    },
    "retell": [
     {
@@ -15128,8 +15687,7 @@
      "frame": "Thank you, ___!",
      "slot": [
       "sneezes",
-      "Kabir",
-      "Mama"
+      "Kabir"
      ]
     }
    ],
@@ -15141,7 +15699,28 @@
     "The birds flew away.",
     "Thank you, sneezes!"
    ],
-   "notes": "Page 13 text has a source typo (Aunite). Page 7 is a cricket scene without Kabir's face visible, so not used. / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음"
+   "notes": "Page 13 text has a source typo (Aunite). Page 7 is a cricket scene without Kabir's face visible, so not used. / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 오답 p6(밀가루 흩날림, 우유 쏟기와 비슷한 흰 장면)→p10(옷장 앞) 교체",
+     "Q3 \"Who snuck into the house at night?\"→\"Which picture shows a thief in the house at night?\"",
+     "패턴 \"Thank you, ___!\" 슬롯에서 Mama 제거",
+     "missionKo의 책에 없는 \"Bless you!\"→책 19쪽 \"Thank you, sneezes!\""
+    ]
+   }
   },
   {
    "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
@@ -15489,7 +16068,30 @@
     "Oliver Owl has an idea.",
     "Foxy Joxy never cheated again."
    ],
-   "notes": "여우를 수박에 넣어 공차기하는 장면(p11)은 질문에서 제외."
+   "notes": "여우를 수박에 넣어 공차기하는 장면(p11)은 질문에서 제외.",
+   "source_text_issue": [
+    {
+     "page": 6,
+     "problem": "Word missing: \"He sold his for a cheap price\" (illustration shows \"watermelons\")",
+     "suggested_text": "He sold his watermelons for a cheap price. Many animals bought from Foxy Joxy."
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "no_change",
+    "changes": []
+   }
   },
   {
    "bookId": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
@@ -15966,7 +16568,24 @@
     "Green Top grows every day.",
     "The frog jumps into the water.",
     "I tie a red ribbon."
-   ]
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
@@ -16301,7 +16920,24 @@
     "Everyone loved the party!",
     "Happy Birthday, puppy!"
    ],
-   "notes": "Page 3 picture does not show the market or cake, so it is not used. Source uses both 'He' and 'She' for the puppy and has a typo 'overhead' (overheard)."
+   "notes": "Page 3 picture does not show the market or cake, so it is not used. Source uses both 'He' and 'She' for the puppy and has a typo 'overhead' (overheard).",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "53c9cf47-187e-44cc-af62-1a01b64a8151",
@@ -16547,7 +17183,7 @@
     }
    ],
    "guardian": {
-    "talkKo": "골루가 뛰어오르자 무슨 일이 생겼지? 몸 크기가 다른 친구와 놀 때는 어떤 놀이가 좋을까?",
+    "talkKo": "골루가 '이번엔 내 차례'라며 쵸투처럼 해 보려 하자 무슨 일이 생겼지? 몸 크기가 다른 친구와 놀 때는 어떤 놀이가 좋을까?",
     "missionKo": "쿠션 두 개를 놓고 토끼처럼 '깡충' 뛰어 건너기, 안전하게 낮은 곳에서만."
    },
    "retell": [
@@ -16590,13 +17226,6 @@
       "ran away",
       "laughed"
      ]
-    },
-    {
-     "frame": "You sit down and I will leap on your ___.",
-     "slot": [
-      "back",
-      "head"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -16607,7 +17236,26 @@
     "Golu ran away.",
     "One small coconut fell on Chhotu."
    ],
-   "notes": "코코넛이 떨어지는 장면은 가벼운 익살이나 맞는 장면(7·9)은 질문에서 제외."
+   "notes": "코코넛이 떨어지는 장면은 가벼운 익살이나 맞는 장면(7·9)은 질문에서 제외.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "보호자 대화: 뛰어오른 것은 쵸투 — 골루가 따라 하려다 코코넛이 떨어진 내용으로 수정",
+     "패턴 'I will leap on your ___.'(head 는 거짓) 삭제"
+    ]
+   }
   },
   {
    "bookId": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
@@ -16901,14 +17549,14 @@
      }
     },
     {
-     "text": "Who won the prize?",
+     "text": "Which picture shows Baboon throwing the spear high and far?",
      "pages": [
       4,
       8,
       6
      ],
      "answerPage": 8,
-     "evidence": "Baboon was awarded the prize",
+     "evidence": "Baboon threw the spear so high",
      "choiceAlts": {
       "4": "King Leopard holds up a spear on a rock",
       "6": "Elephant throws a spear with his trunk",
@@ -16971,7 +17619,25 @@
     "Baboon won the prize.",
     "Baboon's team danced."
    ],
-   "notes": "Pages 3 and 5 reuse the same picture; page 5 text (laughing, scared, making fun) is not shown, so neither is used. The spear contest reads as a sports throw (like a javelin), with no harm shown. Baboon is drawn like a chimpanzee."
+   "notes": "Pages 3 and 5 reuse the same picture; page 5 text (laughing, scared, making fun) is not shown, so neither is used. The spear contest reads as a sports throw (like a javelin), with no harm shown. Baboon is drawn like a chimpanzee.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 \"Who won the prize?\"(그림에 상 없음)→\"Which picture shows Baboon throwing the spear high and far?\""
+    ]
+   }
   },
   {
    "bookId": "579fd9ec-0e4b-4121-8092-df0180caa841",
@@ -17315,17 +17981,17 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Abebe waving his arms?",
+     "text": "Which picture shows Abebe running and shouting?",
      "pages": [
       9,
       7,
       1
      ],
      "answerPage": 7,
-     "evidence": "waving his arms",
+     "evidence": "started shouting",
      "choiceAlts": {
-      "1": "Abebe walks with his father who carries a plough",
-      "7": "Abebe runs in the field with his arms up",
+      "1": "Abebe walks on a path with his father",
+      "7": "Abebe runs toward the boys with one arm up",
       "9": "Abebe and his father shake hands"
      }
     },
@@ -17333,15 +17999,15 @@
      "text": "Which picture shows the English boys standing still?",
      "pages": [
       2,
-      3,
+      9,
       8
      ],
      "answerPage": 8,
      "evidence": "stood still",
      "choiceAlts": {
       "2": "Abebe and his father work while boys play ball",
-      "3": "A boy runs into the teff field for the ball",
-      "8": "The boys stand and smile at Abebe"
+      "8": "The boys stand and smile at Abebe",
+      "9": "Abebe and his father shake hands"
      }
     },
     {
@@ -17354,7 +18020,7 @@
      "answerPage": 10,
      "evidence": "successful translator",
      "choiceAlts": {
-      "1": "Abebe walks with his father who carries a plough",
+      "1": "Abebe walks on a path with his father",
       "5": "Father points and talks to young Abebe",
       "10": "Grown-up Abebe in a graduation gown with an old man"
      }
@@ -17399,8 +18065,6 @@
     {
      "frame": "Abebe was ___.",
      "slot": [
-      "brave",
-      "clever",
       "surprised",
       "pleased"
      ]
@@ -17414,7 +18078,28 @@
     "The boys stop.",
     "Abebe is a brave boy."
    ],
-   "notes": "p9 본문이 'He said'로 시작해 화자가 아버지임이 그림(악수)으로만 드러남 — 질문에 쓰지 않음."
+   "notes": "p9 본문이 'He said'로 시작해 화자가 아버지임이 그림(악수)으로만 드러남 — 질문에 쓰지 않음.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "major",
+    "decision": "revise",
+    "changes": [
+     "Q2 오답 p3(뒤쪽에 가만히 선 소년들이 보임)→p9(아베베와 아버지 악수, 소년 없음) 교체",
+     "Q1 문구 \"waving his arms\"→\"running and shouting\"(그림은 한 팔만 듦), 근거 \"started shouting\"",
+     "p1 그림 설명에서 책에 없는 plough 삭제",
+     "패턴 \"Abebe was ___.\" 칸을 서술문에 있는 surprised/pleased 로만 축소"
+    ]
+   }
   },
   {
    "bookId": "582d036f-0dcf-4823-a569-aad0235345fa",
@@ -17666,7 +18351,7 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Banzi waving goodbye to the bees?",
+     "text": "Which picture shows Banzi waving at the flying bees?",
      "pages": [
       3,
       9,
@@ -17681,7 +18366,7 @@
      }
     },
     {
-     "text": "Which picture shows the bees back in the garden?",
+     "text": "Which picture shows big flowers and bees in the garden again?",
      "pages": [
       4,
       10,
@@ -17696,7 +18381,7 @@
      }
     },
     {
-     "text": "Which picture shows Gogo raising her hand?",
+     "text": "Which picture shows Gogo with one arm up high?",
      "pages": [
       1,
       8,
@@ -17712,7 +18397,7 @@
     }
    ],
    "guardian": {
-    "talkKo": "벌들이 다시 돌아오게 하려고 고고와 반지는 무엇을 했지? 꽃과 물이 왜 필요했을까?",
+    "talkKo": "벌들이 다시 돌아오게 하려고 고고와 반지(Banzi)는 무엇을 했지? 꽃과 물이 왜 필요했을까?",
     "missionKo": "창가 화분이나 컵에 씨앗 한 알 심고 물 주기, 매일 '아직 없네(Nothing yet)' 하며 관찰하기."
    },
    "retell": [
@@ -17772,7 +18457,26 @@
     "They plant sunflower seeds.",
     "The bees are back!"
    ],
-   "notes": "콜라주 그림. 양동이·씨앗 장면(6·7·9·10·11)이 비슷해 질문에는 한 장면만 씀."
+   "notes": "콜라주 그림. 양동이·씨앗 장면(6·7·9·10·11)이 비슷해 질문에는 한 장면만 씀.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "세 문항을 그림 속 인쇄 문장과 같은 말 대신 그림의 행동·사물로 묻도록 문구 변경(정답·선택지 그대로)",
+     "talkKo 이름을 \"반지(Banzi)\"로 표기"
+    ]
+   }
   },
   {
    "bookId": "59654648-761a-4d26-b9c4-b1a053b2749d",
@@ -18321,7 +19025,24 @@
     "Her nose was very long.",
     "She can pick fruit with her nose."
    ],
-   "notes": "악어가 코를 무는 장면(p14)은 가벼운 위기라 질문에서 제외."
+   "notes": "악어가 코를 무는 장면(p14)은 가벼운 위기라 질문에서 제외.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "59e51357-18a5-49e1-a6e5-020a5819c2a5",
@@ -18563,7 +19284,24 @@
     "Teddy is missing!",
     "There you are, Teddy!"
    ],
-   "notes": "3쪽에도 침대 장면이 있어 질문 3 선택지에서 제외."
+   "notes": "3쪽에도 침대 장면이 있어 질문 3 선택지에서 제외.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
@@ -18817,7 +19555,7 @@
    ],
    "questions": [
     {
-     "text": "Which animal is resting on a log?",
+     "text": "Which picture shows a frog under a leaf?",
      "pages": [
       3,
       4,
@@ -18832,14 +19570,14 @@
      }
     },
     {
-     "text": "Which animal is leaving his house?",
+     "text": "Which picture shows a mouse with a can on his head?",
      "pages": [
       5,
       4,
       1
      ],
      "answerPage": 5,
-     "evidence": "leaving his house",
+     "evidence": "Mighty the Mouse",
      "choiceAlts": {
       "1": "A yellow duckling holds a red polka-dot umbrella",
       "4": "A frog under a leaf talks to a yellow duckling",
@@ -18847,7 +19585,7 @@
      }
     },
     {
-     "text": "Who has Dolly's red umbrella at the end?",
+     "text": "Which picture shows Grandma with Dolly's red umbrella?",
      "pages": [
       3,
       2,
@@ -18914,7 +19652,34 @@
     "The rain stopped.",
     "Grandma has Dolly's umbrella."
    ],
-   "notes": "p6 그림에 출판 후원 로고 띠가 있음(내용 판별에는 지장 없음). / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음"
+   "notes": "p6 그림에 출판 후원 로고 띠가 있음(내용 판별에는 지장 없음). / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음 6쪽 그림 가장자리의 후원 로고 띠는 작은 출처 표기로 판별에 지장 없음.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 \"resting on a log\"(그림에 통나무 없음) → \"Which picture shows a frog under a leaf?\"",
+     "Q2 \"leaving his house\"(집 안 보임) → \"Which picture shows a mouse with a can on his head?\"",
+     "Q3 Who 질문 → \"Which picture shows Grandma with Dolly's red umbrella?\""
+    ],
+    "rejected": [
+     {
+      "n": 3,
+      "field": "page_words",
+      "reason": "2쪽 \"to her grandmother Dolly prepared to go\"는 운율을 위한 도치 문장이지 깨진 글이 아님. 허용 문장은 이미 짧음"
+     }
+    ]
+   }
   },
   {
    "bookId": "5c146c63-ae43-4283-a107-d102a0d080e3",
@@ -19450,13 +20215,6 @@
       "1",
       "9"
      ]
-    },
-    {
-     "frame": "Let’s buy ___!",
-     "slot": [
-      "potatoes",
-      "brinjal"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -19467,7 +20225,25 @@
     "Roja feeds Selvi.",
     "Amma is back at 9 o'clock."
    ],
-   "notes": "Selvi 는 강아지(8쪽 그림). 14~15쪽은 활동 안내 쪽이라 질문·다시말하기에서 제외. 11쪽은 음식 소품만 있는 그림이라 제외."
+   "notes": "Selvi 는 강아지(8쪽 그림). 14~15쪽은 활동 안내 쪽이라 질문·다시말하기에서 제외. 11쪽은 음식 소품만 있는 그림이라 제외.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "revise",
+    "changes": [
+     "패턴 'Let’s buy ___!'(brinjal 은 할아버지 제안) 삭제, 시각 틀만 유지"
+    ]
+   }
   },
   {
    "bookId": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
@@ -19841,7 +20617,7 @@
      }
     },
     {
-     "text": "Which picture shows row after row of shoes?",
+     "text": "Which picture shows many shoes on shelves?",
      "pages": [
       5,
       6,
@@ -19922,7 +20698,32 @@
     "She jumped around the room.",
     "She could not sleep.",
     "She wears her shoes in bed."
-   ]
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q2 \"row after row of shoes\"→\"many shoes on shelves\""
+    ],
+    "rejected": [
+     {
+      "n": 1,
+      "field": "content",
+      "reason": "p10 벽 그림자는 뛰는 아이 자신의 그림자(팔을 든 같은 자세)로 괴물처럼 보이지 않음. 점프 장면이 이 쪽뿐이라 유지"
+     }
+    ]
+   }
   },
   {
    "bookId": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
@@ -20236,16 +21037,16 @@
    ],
    "questions": [
     {
-     "text": "Where did the crook swim away?",
+     "text": "Which picture shows the chase under the bridge?",
      "pages": [
       8,
       7,
       9
      ],
      "answerPage": 7,
-     "evidence": "swam away",
+     "evidence": "under the bridge",
      "choiceAlts": {
-      "7": "The rose crook runs by a wooden bridge",
+      "7": "A dark shape runs by a wooden bridge over a river",
       "8": "The rose crook jumps over big orange flames",
       "9": "Shadows run around a tree with footprints"
      }
@@ -20254,19 +21055,19 @@
      "text": "Which picture shows the chase over the fires?",
      "pages": [
       8,
-      5,
+      6,
       9
      ],
      "answerPage": 8,
      "evidence": "fires",
      "choiceAlts": {
-      "5": "Officers chase the crook up an orange hill",
+      "6": "A dark shape rolls down a riverbank by blue water",
       "8": "The rose crook jumps over big orange flames",
       "9": "Shadows run around a tree with footprints"
      }
     },
     {
-     "text": "Who is crying about her pumpkin pie?",
+     "text": "Which picture shows Miss Sunflower crying?",
      "pages": [
       11,
       12,
@@ -20334,7 +21135,38 @@
     "They caught the crook.",
     "Miss Sunflower gets her pie back."
    ],
-   "notes": "5쪽 원문 'They chased hi …'가 잘림(그림 글자는 'up the hill'). 5·6쪽은 질문 근거로 쓰지 않음. 10쪽 벽 충돌은 가벼운 코믹 장면."
+   "notes": "5쪽 원문 'They chased hi …'가 잘림(그림 글자는 'up the hill'). 5·6쪽은 질문 근거로 쓰지 않음. 10쪽 벽 충돌은 가벼운 코믹 장면.",
+   "source_text_issue": [
+    {
+     "page": 5,
+     "problem": "truncated 'They chased hi …'",
+     "suggested_text": "They chased him up the hill… …but the crook was too quick. “I’m too fast and you’re too slow. You will never catch the pumpkin pie thief!”"
+    },
+    {
+     "page": 8,
+     "problem": "page-break ellipses '...' and '…' left in text (readable)"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 'Where did the crook swim away?'→'Which picture shows the chase under the bridge?'(근거 'under the bridge')",
+     "Q2 오답 p5(본문 잘린 쪽)→p6 교체",
+     "Q3 'Who is crying…' 그림 선택형 어색 → 'Which picture shows Miss Sunflower crying?'"
+    ]
+   }
   },
   {
    "bookId": "5edb2f85-d159-4c82-8f39-ce2e61e00136",
@@ -20568,14 +21400,14 @@
      "pages": [
       2,
       7,
-      10
+      4
      ],
      "answerPage": 7,
      "evidence": "dancing shoes",
      "choiceAlts": {
       "2": "A sad girl sits in the back seat of a car.",
-      "7": "An open box and a pair of gold dancing shoes.",
-      "10": "The girl sleeps under a blue spotted blanket."
+      "4": "The girl stands alone and looks worried.",
+      "7": "An open box and a pair of gold dancing shoes."
      }
     },
     {
@@ -20594,7 +21426,7 @@
      }
     },
     {
-     "text": "Who hugs Mihlali after the concert?",
+     "text": "Which picture shows Granny with Mihlali?",
      "pages": [
       1,
       9,
@@ -20666,9 +21498,36 @@
     "She has dancing shoes.",
     "She practises at home.",
     "Mihlali dances on the stage.",
-    "Granny hugs Mihlali."
+    "Granny came to watch Mihlali dance."
    ],
-   "notes": "p6 도 침대 장면이라 휴식 질문 오답에서 제외. p11 은 Granny 가 그림에 직접 보이지 않아 포옹 질문 오답에서 제외."
+   "notes": "p6 도 침대 장면이라 휴식 질문 오답에서 제외. p11 은 Granny 가 그림에 직접 보이지 않아 포옹 질문 오답에서 제외.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 오답 p10(담요 끝에 금색 신발이 보임)→p4 교체",
+     "Q3 'Who hugs...' →'Which picture shows Granny with Mihlali?'",
+     "허용 문장 'Granny hugs Mihlali.'(본문에 없음)→'Granny came to watch Mihlali dance.'"
+    ],
+    "rejected": [
+     {
+      "n": 3,
+      "field": "guardian",
+      "reason": "외래어 표기법상 모음 사이 l 은 'ㄹㄹ'(예: Dali→달리)로 적어 '미흘랄리'가 표기 원칙에 맞음 — 유지"
+     }
+    ]
+   }
   },
   {
    "bookId": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
@@ -20987,7 +21846,24 @@
     "She can bat.",
     "Our cricket team is ready."
    ],
-   "notes": "본문이 덧셈 대화 중심이라 그림 판별 가능한 장면(깨우기·방망이·경기)만 질문. p7 에도 방망이가 있어 방망이 질문 오답에서 제외."
+   "notes": "본문이 덧셈 대화 중심이라 그림 판별 가능한 장면(깨우기·방망이·경기)만 질문. p7 에도 방망이가 있어 방망이 질문 오답에서 제외.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
@@ -21165,24 +22041,24 @@
      }
     },
     {
-     "text": "Which picture shows the school?",
+     "text": "Which picture shows the boy happy with a new toothbrush?",
      "pages": [
-      4,
       2,
-      5
+      6,
+      4
      ],
-     "answerPage": 4,
-     "evidence": "school",
+     "answerPage": 6,
+     "evidence": "new tooth brush",
      "choiceAlts": {
       "2": "A bed with a blanket next to a door",
-      "4": "A school house with a tree and a boy walking",
-      "5": "A boy with a lion, an elephant and a bird"
+      "4": "A house with a tree and a boy walking",
+      "6": "A happy boy with a toothbrush, breakfast and a tap"
      }
     }
    ],
    "guardian": {
     "talkKo": "소년은 왜 갑자기 'I DON'T'에서 'I DO'로 바뀌었을까? 너는 어떤 날 아침에 일찍 일어나고 싶니?",
-    "missionKo": "아침에 할 일(세수·양치·밥)을 그림 카드로 그려 순서대로 놓고 'I DO want to ___!'로 말해 보세요."
+    "missionKo": "아침에 할 일(목욕·양치·아침밥)을 그림 카드로 그려 순서대로 놓고 'I DO want to ___!'로 말해 보세요."
    },
    "retell": [
     {
@@ -21239,7 +22115,26 @@
     "I go to school.",
     "We go to the zoo."
    ],
-   "notes": "p7 'big job'(화장실) 장면은 질문에서 제외. 흑백 선화, 인물이 일부 쪽에만 나옴."
+   "notes": "p7 'big job'(화장실) 장면은 질문에서 제외. 흑백 선화, 인물이 일부 쪽에만 나옴.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 정답 p4(학교로 보이는 표시 없는 집)→p6(새 칫솔 든 웃는 아이) 새 질문, 오답 p2·p4",
+     "보호자 미션 세수·양치·밥→목욕·양치·아침밥(책 내용)"
+    ]
+   }
   },
   {
    "bookId": "6485f1e5-3c3f-409e-9a22-67caabaac3cb",
@@ -21980,17 +22875,17 @@
      }
     },
     {
-     "text": "Where does Sania find Harpreet and Maria?",
+     "text": "Which picture shows Sania finding two girls in the garden?",
      "pages": [
       7,
-      9,
+      8,
       12
      ],
      "answerPage": 12,
      "evidence": "garden",
      "choiceAlts": {
       "7": "Sania trips over a rolled mat on the floor",
-      "9": "Sania looks behind mattresses and in a trunk",
+      "8": "A dog runs with a pink cloth and a girl chases it",
       "12": "Sania and two girls run from a bee in the garden"
      }
     }
@@ -22048,7 +22943,39 @@
     "Rohan sneezes in the cupboard.",
     "Sania gives Priya cake."
    ],
-   "notes": "16~18쪽은 뺄셈 설명(얼굴 줄·콩·동전)이라 질문·다시말하기에서 제외. 11쪽 삽화는 일부만 보이는 잘린 그림이라 사용 안 함."
+   "notes": "16~18쪽은 뺄셈 설명(얼굴 줄·콩·동전)이라 질문·다시말하기에서 제외. 11쪽 삽화는 일부만 보이는 잘린 그림이라 사용 안 함.",
+   "source_text_issue": [
+    {
+     "page": 16,
+     "problem": "Workbook/maths lesson page (subtraction explanation), not story text"
+    },
+    {
+     "page": 17,
+     "problem": "Workbook/maths lesson page (subtraction explanation), not story text"
+    },
+    {
+     "page": 18,
+     "problem": "Workbook exercise page with blanks (_____), not story text"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "major",
+    "decision": "revise",
+    "changes": [
+     "Q3 오답 p9(매트리스·트렁크에 숨은 아이 두 명이 보임)→p8(개와 조야) 교체, 질문을 \"Which picture shows Sania finding two girls in the garden?\"로 변경"
+    ]
+   }
   },
   {
    "bookId": "69985581-b57e-4f1a-ac58-04895ecb524d",
@@ -22299,7 +23226,7 @@
    ],
    "questions": [
     {
-     "text": "What does Muzi build for his animals?",
+     "text": "Which picture shows Muzi building a bridge?",
      "pages": [
       2,
       3,
@@ -22329,7 +23256,7 @@
      }
     },
     {
-     "text": "Who bakes for the hungry travellers?",
+     "text": "Which picture shows someone baking?",
      "pages": [
       10,
       4,
@@ -22340,7 +23267,7 @@
      "choiceAlts": {
       "4": "Muzi leaves his room with a backpack",
       "7": "A long road with cans, caps and sticks",
-      "10": "uGogo mixes food in a bowl at a table"
+      "10": "Two women make food at a table while Muzi builds"
      }
     }
    ],
@@ -22406,7 +23333,26 @@
     "He sees red things and blue things.",
     "uGogo bakes for the travellers.",
     "This is the best thing ever!"
-   ]
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q1 'What does Muzi build for his animals?'→'Which picture shows Muzi building a bridge?'(p2 쉼터에도 장난감 동물)",
+     "Q3 'Who bakes...'→'Which picture shows someone baking?'(두 여성 중 누가 uGogo인지 불분명)"
+    ]
+   }
   },
   {
    "bookId": "6b7c1520-0214-45be-ae87-86c928e77e50",
@@ -22723,15 +23669,6 @@
       "smile",
       "laugh"
      ]
-    },
-    {
-     "frame": "Have you ever seen a ___?",
-     "slot": [
-      "unicorn",
-      "dinosaur",
-      "frog",
-      "snail"
-     ]
     }
    ],
    "allowed_sentences": [
@@ -22742,7 +23679,35 @@
     "This frog is sitting on a leaf.",
     "Lions like to roar."
    ],
-   "notes": "Not a story: one animal per page with a question for the child. Retell uses beginning/middle/end pages only. Source spelling 'girraffe' (page 4) avoided. Illustrations look like generic clip art."
+   "notes": "Not a story: one animal per page with a question for the child. Retell uses beginning/middle/end pages only. Source spelling 'girraffe' (page 4) avoided. Illustrations look like generic clip art.",
+   "source_text_issue": [
+    {
+     "page": 3,
+     "problem": "typo 'it's meal' for 'its meal'"
+    },
+    {
+     "page": 4,
+     "problem": "typo 'girraffe' for 'giraffe'"
+    }
+   ],
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 'Have you ever seen a ___?'(책 문장 아님) 삭제"
+    ]
+   }
   },
   {
    "bookId": "6c2bc602-31d9-4cf3-b45d-7895dabd2ba8",
@@ -22920,14 +23885,14 @@
    ],
    "questions": [
     {
-     "text": "Where does Aliko take a rest?",
+     "text": "Which picture shows Aliko resting under a tree?",
      "pages": [
       3,
       6,
       5
      ],
      "answerPage": 6,
-     "evidence": "rest",
+     "evidence": "takes a rest",
      "choiceAlts": {
       "3": "Aliko rides a bike past huts",
       "5": "Aliko stands by bananas and coconuts",
@@ -22935,14 +23900,14 @@
      }
     },
     {
-     "text": "Which picture shows Aliko leaving the house early?",
+     "text": "Which picture shows Aliko going to his farm?",
      "pages": [
       6,
       4,
       3
      ],
      "answerPage": 3,
-     "evidence": "leaves the house",
+     "evidence": "go to his farm",
      "choiceAlts": {
       "3": "Aliko rides a bike past huts",
       "4": "Aliko holds up a cutlass and a hoe",
@@ -23001,12 +23966,10 @@
    ],
    "patterns": [
     {
-     "frame": "He has ___.",
+     "frame": "He grows ___.",
      "slot": [
       "plantain",
-      "banana",
       "cassava",
-      "yam",
       "tomatoes"
      ]
     }
@@ -23019,7 +23982,27 @@
     "He rests under a tree.",
     "Aliko is proud."
    ],
-   "notes": "7쪽 글의 시장 판매는 그림에 없어 질문에 쓰지 않음. 4쪽 칼(cutlass)·괭이는 농기구로 위협 장면 아님."
+   "notes": "7쪽 글의 시장 판매는 그림에 없어 질문에 쓰지 않음. 4쪽 칼(cutlass)·괭이는 농기구로 위협 장면 아님.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 'He has banana/yam'(비문)→'He grows ___.'(plantain/cassava/tomatoes)",
+     "Q2 'leaving the house early'(이른 시각 안 보임)→'going to his farm'",
+     "Q1 'Where does...'→Which picture 형식"
+    ]
+   }
   },
   {
    "bookId": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
@@ -23363,7 +24346,24 @@
     "A crow caws.",
     "A dog barks."
    ],
-   "notes": "11·12쪽은 동물 소리 낱말 학습 쪽이라 질문·다시 말하기에 쓰지 않음. / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음"
+   "notes": "11·12쪽은 동물 소리 낱말 학습 쪽이라 질문·다시 말하기에 쓰지 않음. / 권리 표기 'CC-BY-4.0' — slate-directions 의 CC BY 정규식과 달라 낭독 연출표 단계에서 rights_review 보류될 수 있음",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
@@ -23876,7 +24876,24 @@
     "Lindi rode on the elephant.",
     "They played at the lake."
    ],
-   "notes": "삽화 오른쪽에 본문 글이 함께 인쇄된 펼침면 그림. 1~3쪽은 코끼리가 크게 그려져 있어 정답·오답 모두 장면 차이(장소)로만 구분."
+   "notes": "삽화 오른쪽에 본문 글이 함께 인쇄된 펼침면 그림. 1~3쪽은 코끼리가 크게 그려져 있어 정답·오답 모두 장면 차이(장소)로만 구분.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
@@ -24107,25 +25124,36 @@
       "palm jaggery",
       "fine rice"
      ]
-    },
-    {
-     "frame": "I can smell ___.",
-     "slot": [
-      "kheer",
-      "milk",
-      "rice"
-     ]
     }
    ],
    "allowed_sentences": [
-    "I can smell something.",
+    "What is it that I smell?",
     "Hari Kaka is carrying milk.",
     "Abu Jetha is selling rice.",
     "Ma is making kheer.",
-    "The dog can smell it too.",
+    "It is kheer.",
     "Slurp, slurp!"
    ],
-   "notes": "5쪽(야자 설탕 만드는 장면)은 요리 장면이라 'Ma making kheer' 오답에서 제외."
+   "notes": "5쪽(야자 설탕 만드는 장면)은 요리 장면이라 'Ma making kheer' 오답에서 제외.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "허용 문장 'The dog can smell it too.'(그림에만)→'It is kheer.', 'I can smell something.'(본문 아님)→'What is it that I smell?'",
+     "패턴 'I can smell ___.'(본문 문장 아님) 삭제"
+    ]
+   }
   },
   {
    "bookId": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
@@ -24588,7 +25616,7 @@
    ],
    "questions": [
     {
-     "text": "Who does Mr Centipede meet first?",
+     "text": "Which picture shows Mr Centipede meeting Dame Damsel Fly?",
      "pages": [
       3,
       6,
@@ -24618,14 +25646,14 @@
      }
     },
     {
-     "text": "Who says something with a sigh?",
+     "text": "Which picture shows Elder Ant?",
      "pages": [
       7,
       6,
       1
      ],
      "answerPage": 6,
-     "evidence": "with a sigh",
+     "evidence": "says Elder Ant",
      "choiceAlts": {
       "1": "Many pairs of colorful boots on shelves",
       "6": "An ant with glasses shrugs on the ground",
@@ -24685,7 +25713,26 @@
     "Stick Insect laughs.",
     "Mr Centipede can run."
    ],
-   "notes": "본문이 길고 어휘가 어려운 편(초등 저학년에는 낭독 지원 필요). 11쪽은 해설 쪽이라 제외. 9쪽 블랙버드 위협은 장난(거짓)이라 무섭지 않으나 질문에는 쓰지 않음."
+   "notes": "본문이 길고 어휘가 어려운 편(초등 저학년에는 낭독 지원 필요). 11쪽은 해설 쪽이라 제외. 9쪽 블랙버드 위협은 장난(거짓)이라 무섭지 않으나 질문에는 쓰지 않음.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "Q3 'Who says something with a sigh?'(한숨은 그림에 안 보임)→'Which picture shows Elder Ant?'",
+     "Q1 'Who does Mr Centipede meet first?'→Which picture 형식"
+    ]
+   }
   },
   {
    "bookId": "78e1b240-246b-44f0-b461-3dce8708eac6",
@@ -25017,7 +26064,24 @@
     "They were very happy.",
     "They returned home."
    ],
-   "notes": "p1·p2 는 같은 삽화(URL 동일) — 한 질문에 함께 넣지 않음. p3 그림(장난감 가판대·아이스크림)은 글(아버지가 동물원 설명)과 어긋나 질문에 쓰지 않음. Q3 정답 그림은 아이스크림 카트로 판별."
+   "notes": "p1·p2 는 같은 삽화(URL 동일) — 한 질문에 함께 넣지 않음. p3 그림(장난감 가판대·아이스크림)은 글(아버지가 동물원 설명)과 어긋나 질문에 쓰지 않음. Q3 정답 그림은 아이스크림 카트로 판별.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "pass",
+    "decision": "no_change",
+    "changes": [],
+    "note": "검수 지적 없음(pass)"
+   }
   },
   {
    "bookId": "7af5ad7b-d782-4ecd-b955-d29e8d4a437a",
@@ -25303,7 +26367,7 @@
     }
    ],
    "guardian": {
-    "talkKo": "토끼가 '넌 못 달려!'라고 놀렸을 때 달팽이 기분은 어땠을까? 달팽이는 친구들과 어떻게 이겼지?",
+    "talkKo": "토끼가 '넌 못 달려!'라고 놀렸을 때 달팽이 기분은 어땠을까? 달팽이가 친구들과 이긴 방법은 공정했을까?",
     "missionKo": "가족과 숨바꼭질을 하며 찾으면 'I am the snail!' 외치기, 달팽이처럼 천천히 기어 보기"
    },
    "retell": [
@@ -25342,8 +26406,7 @@
     {
      "frame": "I am the ___.",
      "slot": [
-      "snail",
-      "rabbit"
+      "snail"
      ]
     }
    ],
@@ -25355,7 +26418,26 @@
     "The rabbit is tired.",
     "The snail won the race."
    ],
-   "notes": "토끼 색이 1쪽(갈색)과 6쪽 이후(파랑)에서 다름 — 질문에 색을 쓰지 않음. 8쪽도 덤불 뒤 달팽이가 있어 3번 질문 오답에서 제외."
+   "notes": "토끼 색이 1쪽(갈색)과 6쪽 이후(파랑)에서 다름 — 질문에 색을 쓰지 않음. 8쪽도 덤불 뒤 달팽이가 있어 3번 질문 오답에서 제외.",
+   "revised_after_review": {
+    "review_commit": "595d84a37",
+    "reviewer": {
+     "kind": "ai_review",
+     "ai_model": "claude-sonnet"
+    },
+    "revised_by": {
+     "kind": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "images_viewed": true
+    },
+    "at": "2026-12-19",
+    "review_verdict": "minor",
+    "decision": "revise",
+    "changes": [
+     "패턴 slot rabbit 삭제",
+     "보호자 대화에 \"이긴 방법이 공정했을까?\" 질문 추가"
+    ]
+   }
   }
  ]
 }
