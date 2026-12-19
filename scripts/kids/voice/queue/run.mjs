@@ -6,7 +6,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { loadKey, toWav } from '../gemini-tts.mjs'
+import { loadKey, riffPcm, toWav } from '../gemini-tts.mjs'
 import { requestBody } from './assemble.mjs'
 import { HERE, ROOT } from './config.mjs'
 import { canSend, dailyLine, day, enqueueFixes, halve, pickToday, quotaDay, recordCall, stopFor429 } from './queue.mjs'
@@ -32,11 +32,12 @@ async function listenModel(key) {
   return names.filter((n) => /^gemini-[\d.]+-flash$/.test(n)).sort().reverse()[0] || names.find((n) => /flash/.test(n) && !/tts|image|live|audio/.test(n))
 }
 
-function decodeAudio(json) {
+/** RIFF 는 data 덩이 크기만큼만 소리로 읽는다(riffPcm) — 44바이트 뒤 전부를 읽으면 뒤따르는 덩이가 끝 잡음이 된다(2026-12-19). */
+export function decodeAudio(json) {
   const audio = (json?.steps ?? []).flatMap((s) => s.content ?? []).find((c) => c.type === 'audio' && c.data)
   if (!audio) return null
   const buf = Buffer.from(audio.data, 'base64')
-  if (buf.subarray(0, 4).toString() === 'RIFF') return { pcm: buf.subarray(44), rate: buf.readUInt32LE(24) }
+  if (buf.subarray(0, 4).toString() === 'RIFF') return riffPcm(buf)
   return { pcm: buf, rate: Number(((audio.mime_type ?? '').match(/rate=(\d+)/) ?? [0, 24000])[1]) }
 }
 

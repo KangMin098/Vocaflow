@@ -42,7 +42,7 @@ function latestBySegment(queue) {
  * 올릴 쪽 고르기(순수). 반환 { pages:[{book_id,set,page,out,sha256,seconds,sentence_starts,model,style,request,path}], skipped:[{key,why}] }.
  * 쪽이 들어가려면: 쪽 문장 모두에 쪽을 만든 요청의 장부 조각이 있고, 문장마다 대기열의 최신 시도(고침 요청 포함)가 그 요청이며 판정 통과이고, 파일 sha 가 장부와 같다.
  */
-export function selectPages(ledger, queue, { set = 'clear', bookIds = null, fileSha = null } = {}) {
+export function selectPages(ledger, queue, { set = 'clear', bookIds = null, fileSha = null, tailNoise = null } = {}) {
   const latest = latestBySegment(queue)
   const clips = Object.values(ledger?.clips ?? {})
   const pages = [], skipped = []
@@ -57,10 +57,13 @@ export function selectPages(ledger, queue, { set = 'clear', bookIds = null, file
         // 문장별 최신 상태: 그 문장의 마지막 시도가 이 장부 조각을 만든 요청이고 그 판정이 통과여야 한다(고침 요청 통과 포함).
         const l = latest.get(c.id)
         if (l && (l.request !== c.request || !l.pass)) why.push(`clip_failed:${sentence}`)
+        // 문장 클립 끝에 소리 아닌 바이트(끝 잡음)가 붙었으면 이어 붙인 쪽 가운데에도 남는다.
+        else if (tailNoise?.(c.out)) why.push(`tail_noise:${sentence}`)
       }
     })
     if (!(p.sentences ?? []).length || (p.starts ?? []).length !== p.sentences.length) why.push('sentence_times_mismatch')
     if (fileSha) { const got = fileSha(p.out); if (got !== p.sha256) why.push(got ? 'file_sha_mismatch' : 'file_missing') }
+    if (!why.length && tailNoise?.(p.out)) why.push('tail_noise')
     if (why.length) { skipped.push({ key, why }); continue }
     const page = Number(pageNo)
     pages.push({ book_id, set: pset, page, out: p.out, sha256: p.sha256, seconds: p.seconds, sentence_starts: p.starts.map((s, i) => ({ sentence: p.sentences[i], start: s })), model: p.model ?? null, style: p.style ?? null, request: p.request, path: `${book_id}/${pset}/page-${String(page).padStart(2, '0')}-${p.sha256.slice(0, 12)}.wav` })
@@ -115,7 +118,7 @@ export const clipPath = (book_id, set, sha256) => `${book_id}/${set}/${sha256}.w
  * 들어가려면: 장부에 그 클립 id(또는 별칭)가 있고, 대기열 최신 시도가 그 장부 요청이며 통과, 파일 sha 가 장부와 같다.
  * 되풀이 구절(refrain_of)은 첫 문장의 클립을 그대로 쓴다(없으면 자기 클립).
  */
-export function selectSentenceClips(ledger, queue, direction, { fileSha = null, latest = latestBySegment(queue) } = {}) {
+export function selectSentenceClips(ledger, queue, direction, { fileSha = null, tailNoise = null, latest = latestBySegment(queue) } = {}) {
   const byId = new Map()
   for (const c of Object.values(ledger?.clips ?? {})) for (const id of [c.id, ...(c.aliases ?? [])]) if (!byId.has(id)) byId.set(id, c)
   const clips = new Map(), skipped = []
@@ -128,6 +131,7 @@ export function selectSentenceClips(ledger, queue, direction, { fileSha = null, 
     if (l && (l.request !== c.request || !l.pass)) { skipped.push({ id, why: 'clip_failed' }); return null }
     if (!/^[0-9a-f]{64}$/.test(c.sha256 ?? '') || !(c.seconds > 0)) { skipped.push({ id, why: 'clip_incomplete' }); return null }
     if (fileSha) { const got = fileSha(c.out); if (got !== c.sha256) { skipped.push({ id, why: got ? 'file_sha_mismatch' : 'file_missing' }); return null } }
+    if (tailNoise?.(c.out)) { skipped.push({ id, why: 'tail_noise' }); return null }
     return { id, out: c.out, sha256: c.sha256, seconds: c.seconds, model: c.model ?? null, voice: c.voice ?? null, style: c.style ?? null, made: c.made ?? null, path: clipPath(book, set, c.sha256) }
   }
   for (const s of direction.sentences ?? []) {
@@ -218,6 +222,29 @@ export function numberIndexClips(index, ledger, queue, numberWords) {
 
 const fileShaOf = (out) => { try { return crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'apps/web/public', out))).digest('hex') } catch { return null } }
 
+/**
+ * 끝 잡음(2026-12-19 확인): 요청 응답의 소리 뒤 바이트까지 PCM 으로 읽혀 마지막 조각 끝 약 0.18초에 넓은 대역 잡음이 붙었다.
+ * toWav 는 마지막 소리 뒤 0.06초 무음을 남기므로 정상 클립의 마지막 20ms 는 조용하다(장부 455개 중 403개 < 0.1, 잡음 52개 ≥ 0.6).
+ * 마지막 20ms 최고값이 0.3 이상이면 끝 잡음으로 본다. WAV 가 아니거나 data 가 없으면 false(다른 검사가 막는다).
+ */
+export function endsWithNoise(buf, { ms = 20, limit = 0.3 } = {}) {
+  if (!buf || buf.length < 44 || buf.toString('ascii', 0, 4) !== 'RIFF') return false
+  let at = 12, rate = 24000
+  while (at + 8 <= buf.length) {
+    const id = buf.toString('ascii', at, at + 4), size = buf.readUInt32LE(at + 4)
+    if (id === 'fmt ') rate = buf.readUInt32LE(at + 12)
+    if (id === 'data') {
+      const n = Math.floor(Math.min(size, buf.length - at - 8) / 2)
+      let peak = 0
+      for (let i = Math.max(0, n - Math.floor(rate * ms / 1000)); i < n; i++) peak = Math.max(peak, Math.abs(buf.readInt16LE(at + 8 + i * 2)) / 32768)
+      return peak >= limit
+    }
+    at += 8 + size + (size % 2)
+  }
+  return false
+}
+const tailNoiseOf = (out) => { try { return endsWithNoise(fs.readFileSync(path.join(ROOT, 'apps/web/public', out))) } catch { return false } }
+
 async function client() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key) throw new Error('NEXT_PUBLIC_SUPABASE_URL·SUPABASE_SERVICE_ROLE_KEY 필요(.env 로 넘긴다)')
@@ -239,13 +266,13 @@ async function loadBundles(db, bookIds) {
 }
 
 /** cli.mjs publish. deps 로 클라이언트·파일 해시·로그를 바꿔 끼운다(시험). */
-export async function publish({ ledger, queue, set = 'clear', bookIds = null, commit = false, directions = [] }, { env = process.env, log = console.log, connect = client, fileSha = fileShaOf, readFile = (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)) } = {}) {
-  const { pages, skipped } = selectPages(ledger, queue, { set, bookIds, fileSha })
+export async function publish({ ledger, queue, set = 'clear', bookIds = null, commit = false, directions = [] }, { env = process.env, log = console.log, connect = client, fileSha = fileShaOf, tailNoise = tailNoiseOf, readFile = (out) => fs.readFileSync(path.join(ROOT, 'apps/web/public', out)) } = {}) {
+  const { pages, skipped } = selectPages(ledger, queue, { set, bookIds, fileSha, tailNoise })
   const latest = latestBySegment(queue)
   const v2 = new Map(), clipSkipped = []
   for (const d of directions ?? []) {
     if (bookIds && !bookIds.includes(d.book_id)) continue
-    const r = selectSentenceClips(ledger, queue, d, { fileSha, latest })
+    const r = selectSentenceClips(ledger, queue, d, { fileSha, tailNoise, latest })
     clipSkipped.push(...r.skipped)
     if (r.clips.size) v2.set(d.book_id, { direction: d, clips: r.clips })
   }

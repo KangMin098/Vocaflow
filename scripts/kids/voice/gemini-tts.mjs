@@ -115,6 +115,26 @@ async function pickModels(key) {
 }
 
 /** PCM s16le 앞뒤 무음을 다듬고 -3 dBFS 로 맞춘 뒤 WAV 로 감싼다. */
+/**
+ * RIFF WAV 의 data 덩이만 PCM 으로 돌려준다(덩이 크기 존중). 머리 44바이트 뒤 전부를 PCM 으로 읽으면
+ * data 뒤에 붙은 덩이가 마지막 조각 끝 잡음(약 0.18초 넓은 대역)이 된다(2026-12-19 확인). data 가 없으면 null.
+ * 스트리밍 응답처럼 data 크기가 0 이거나 버퍼를 넘으면 남은 바이트(짝수 길이)를 쓴다.
+ */
+export function riffPcm(buf) {
+  if (!buf || buf.length < 12 || buf.toString('ascii', 0, 4) !== 'RIFF') return null
+  let at = 12, rate = 24000
+  while (at + 8 <= buf.length) {
+    const id = buf.toString('ascii', at, at + 4), size = buf.readUInt32LE(at + 4)
+    if (id === 'fmt ') rate = buf.readUInt32LE(at + 12)
+    if (id === 'data') {
+      const end = size > 0 && at + 8 + size <= buf.length ? at + 8 + size : buf.length - ((buf.length - at - 8) % 2)
+      return { pcm: buf.subarray(at + 8, end), rate }
+    }
+    at += 8 + size + (size % 2)
+  }
+  return null
+}
+
 export function toWav(pcm, rate = 24000) {
   const samples = new Int16Array(pcm.buffer, pcm.byteOffset, Math.floor(pcm.byteLength / 2))
   const floor = 300
@@ -161,8 +181,8 @@ export async function speak(clip, models, key) {
   const audio = (result.steps ?? []).flatMap(s => s.content ?? []).find(c => c.type === 'audio' && c.data)
   if (!audio) throw new Error('소리 없음')
   const buf = Buffer.from(audio.data, 'base64')
-  // 응답은 audio/wav(머리 44바이트) 또는 원시 PCM — 머리가 있으면 떼고 다시 다듬는다.
-  if (buf.subarray(0, 4).toString() === 'RIFF') return toWav(buf.subarray(44), buf.readUInt32LE(24))
+  // 응답은 audio/wav 또는 원시 PCM — wav 면 data 덩이만 떼고 다시 다듬는다(뒤 덩이를 소리로 읽으면 끝 잡음).
+  if (buf.subarray(0, 4).toString() === 'RIFF') { const r = riffPcm(buf); if (!r) throw new Error('소리 없음'); return toWav(r.pcm, r.rate) }
   const rate = Number(((audio.mime_type ?? '').match(/rate=(\d+)/) ?? [0, 24000])[1])
   return toWav(buf, rate)
 }
