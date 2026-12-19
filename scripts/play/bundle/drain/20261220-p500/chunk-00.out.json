@@ -1,0 +1,2243 @@
+{
+ "items": [
+  {
+   "bookId": "185fd3c6-c911-45b9-9b12-b92130e40f1d",
+   "opening": {
+    "illustration": 0,
+    "word": "meeting"
+   },
+   "words": [
+    "lion",
+    "animals",
+    "trees",
+    "elephant",
+    "land"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "사자가 혼자 있는 그림은 어느 걸까?",
+     "choices": [
+      0,
+      6,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "사람들이 나무를 베는 그림은 어느 걸까?",
+     "choices": [
+      0,
+      6,
+      3
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "물소와 코뿔소 사이에 코끼리가 있는 그림은 어느 걸까?",
+     "choices": [
+      0,
+      6,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "동물들 사이에서 코가 긴 코끼리를 찾아봐요."
+   },
+   "home_mission_ko": "창밖 나무에서 동물이 숨을 만한 곳을 찾아봐요.",
+   "talk_card": {
+    "question_ko": "동물들은 어떤 기분이었을까?",
+    "answer_en": "They were sad and worried."
+   },
+   "taught": [
+    "animals",
+    "trees",
+    "protect",
+    "land",
+    "problem",
+    "homes"
+   ],
+   "names": [
+    "Lion"
+   ]
+  },
+  {
+   "bookId": "17dd0de8-d50e-437c-93b0-2905bdf7d4a5",
+   "opening": {
+    "illustration": 0,
+    "word": "house"
+   },
+   "words": [
+    "house",
+    "garden",
+    "mother",
+    "tomatoes",
+    "plant"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "집 앞에 가족이 서 있는 그림은 어느 걸까?",
+     "choices": [
+      2,
+      5,
+      0
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "아이가 혼자 텃밭에 있는 그림은 어느 걸까?",
+     "choices": [
+      5,
+      2,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "탁자 위에 토마토가 있는 그림은 어느 걸까?",
+     "choices": [
+      5,
+      2,
+      0
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "텃밭에서 키운 토마토가 식탁에 오기까지 그림을 차례로 짚어 봐요."
+   },
+   "home_mission_ko": "집에서 채소를 하나 찾아 무슨 색인지 말해 봐요.",
+   "talk_card": {
+    "question_ko": "어떤 곳이 마음에 드니?",
+    "answer_en": "I like this house."
+   },
+   "taught": [
+    "garden",
+    "plant",
+    "tomatoes",
+    "mother",
+    "house"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "17c37f08-3c94-4d58-aa2e-f8e560513151",
+   "opening": {
+    "illustration": 5,
+    "word": "sad"
+   },
+   "words": [
+    "sad",
+    "angry",
+    "help",
+    "face",
+    "play",
+    "food"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "포크와 나이프를 쥔 아이는 어느 그림에 있을까?",
+     "choices": [
+      15,
+      9,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "양손 엄지를 치켜든 아이는 어느 그림에 있을까?",
+     "choices": [
+      15,
+      9,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "입꼬리가 아래로 처진 슬픈 아이는 어느 그림일까?",
+     "choices": [
+      15,
+      9,
+      5
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "양손 엄지를 들고 친구를 칭찬하는 말을 따라 해 봐요."
+   },
+   "home_mission_ko": "서로 표정을 지어 보이고 기분을 맞혀 봐요.",
+   "talk_card": {
+    "question_ko": "걱정될 때 뭘 할 수 있을까?",
+    "answer_en": "I can ask for help."
+   },
+   "taught": [
+    "sad",
+    "angry",
+    "help",
+    "face",
+    "fear",
+    "cry"
+   ],
+   "names": [
+    "Ada",
+    "Gisa",
+    "Yuadoo",
+    "Chidubem",
+    "Lushan",
+    "Eruro",
+    "Ayator",
+    "Hadiza",
+    "Ayo",
+    "Labake",
+    "Zege",
+    "Efe",
+    "Tega",
+    "Yebo",
+    "Sekyen",
+    "Vandefan"
+   ]
+  },
+  {
+   "bookId": "2321c86b-a6f0-4280-bf85-113c07070005",
+   "opening": {
+    "illustration": 1,
+    "word": "two"
+   },
+   "words": [
+    "one",
+    "two",
+    "three",
+    "giraffes",
+    "fish",
+    "water"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "물가에 기린 두 마리가 있는 그림은 어느 걸까?",
+     "choices": [
+      1,
+      2,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물소 세 마리가 있는 그림은 어느 걸까?",
+     "choices": [
+      1,
+      5,
+      2
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "개구리와 물고기가 함께 헤엄치는 그림은 어느 걸까?",
+     "choices": [
+      2,
+      5,
+      1
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "기린의 긴 목을 하나씩 짚으며 몇 마리인지 세어 봐요."
+   },
+   "home_mission_ko": "손가락 두 개와 세 개를 차례로 펴서 동물 수를 나타내 봐요.",
+   "talk_card": {
+    "question_ko": "물속에서 무엇이 헤엄치니?",
+    "answer_en": "Fish are swimming in the water."
+   },
+   "taught": [
+    "water",
+    "drink",
+    "giraffes",
+    "frogs",
+    "birds",
+    "buffaloes"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "1a0f7f9b-a097-49dc-84ff-e13dc136a77a",
+   "opening": {
+    "illustration": 1,
+    "word": "four"
+   },
+   "words": [
+    "friends",
+    "play",
+    "soccer",
+    "swim",
+    "read"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "친구 둘이 축구하는 그림은 어느 걸까?",
+     "choices": [
+      9,
+      15,
+      8
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "친구 둘이 수영하는 그림은 어느 걸까?",
+     "choices": [
+      15,
+      9,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "친구들이 함께 책을 읽는 그림은 어느 걸까?",
+     "choices": [
+      15,
+      8,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "축구와 수영 동작을 하며 친구를 부르는 말을 따라 해 봐요."
+   },
+   "home_mission_ko": "가족 한 명에게 함께 읽을 책을 골라 달라고 해 봐요.",
+   "talk_card": {
+    "question_ko": "친구와 뭘 하고 싶니?",
+    "answer_en": "I like to swim."
+   },
+   "taught": [
+    "friends",
+    "play",
+    "soccer",
+    "swim",
+    "read",
+    "hide",
+    "seek"
+   ],
+   "names": [
+    "Simo",
+    "Zizo",
+    "Lele",
+    "Sisa",
+    "Ayanda"
+   ]
+  },
+  {
+   "bookId": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+   "opening": {
+    "illustration": 0,
+    "word": "head"
+   },
+   "words": [
+    "head",
+    "hand",
+    "foot",
+    "nose",
+    "ear",
+    "finger"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "코를 가리키는 그림은 어느 걸까?",
+     "choices": [
+      9,
+      3,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "귀를 가리키는 그림은 어느 걸까?",
+     "choices": [
+      5,
+      3,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "발로 공을 건드리는 그림은 어느 걸까?",
+     "choices": [
+      3,
+      5,
+      9
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "머리와 손과 발을 차례로 가리키며 그림 속 말을 따라 해 봐요."
+   },
+   "home_mission_ko": "가족이 말하는 몸의 한 곳을 손가락으로 가리켜 봐요.",
+   "talk_card": {
+    "question_ko": "그림에서 어떤 신체 부위가 보이니?",
+    "answer_en": "I see a foot."
+   },
+   "taught": [
+    "head",
+    "hand",
+    "foot",
+    "nose",
+    "ear",
+    "finger"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "44e90ebc-345d-4336-b287-424df24b5547",
+   "opening": {
+    "illustration": 0,
+    "word": "mother"
+   },
+   "words": [
+    "mother",
+    "father",
+    "garden",
+    "flowers",
+    "small",
+    "large"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "손으로 풀을 뽑는 그림은 어느 걸까?",
+     "choices": [
+      2,
+      3,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "식물에 물을 붓는 그림은 어느 걸까?",
+     "choices": [
+      2,
+      5,
+      3
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "자루에 꽃과 완두콩이 담긴 그림은 어느 걸까?",
+     "choices": [
+      3,
+      5,
+      2
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "풀을 뽑고 물을 준 뒤 꽃과 완두콩을 거두는 그림을 순서대로 찾아봐요."
+   },
+   "home_mission_ko": "집에 있는 식물의 흙을 살펴보고 물이 필요한지 함께 이야기해 봐요.",
+   "talk_card": {
+    "question_ko": "어떤 크기의 밭이 보이니?",
+    "answer_en": "I see a small garden."
+   },
+   "taught": [
+    "garden",
+    "flowers",
+    "mother",
+    "father",
+    "large"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "28bd18d7-f163-4459-ac3e-3fd854521a80",
+   "opening": {
+    "illustration": 2,
+    "word": "garden"
+   },
+   "words": [
+    "bananas",
+    "leaves",
+    "flower",
+    "garden",
+    "market",
+    "truck"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "바나나를 가득 실은 트럭은 어느 그림일까?",
+     "choices": [
+      3,
+      7,
+      0
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "커다란 바나나 꽃봉오리는 어느 그림일까?",
+     "choices": [
+      7,
+      3,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "초록 바나나가 송이째 달린 그림은 어느 걸까?",
+     "choices": [
+      4,
+      3,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "꽃봉오리와 초록 바나나, 노란 바나나를 자라는 순서로 짚어 봐요."
+   },
+   "home_mission_ko": "집에 있는 과일 하나를 골라 오늘과 내일의 색을 비교해 봐요.",
+   "talk_card": {
+    "question_ko": "바나나를 싣고 가는 차는 얼마나 크니?",
+    "answer_en": "It is big."
+   },
+   "taught": [
+    "bananas",
+    "grow",
+    "leaves",
+    "flower",
+    "plants",
+    "market",
+    "truck"
+   ],
+   "names": [
+    "Luntha"
+   ]
+  },
+  {
+   "bookId": "5f21e71c-8555-4c88-9dc5-4781f569b964",
+   "opening": {
+    "illustration": 0,
+    "word": "girl"
+   },
+   "words": [
+    "girl",
+    "teacher",
+    "doctor",
+    "school",
+    "red",
+    "skirt"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "하얀 모자를 쓰고 경례하는 아이는 어느 그림일까?",
+     "choices": [
+      8,
+      2,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "교복 두 벌을 들고 있는 아이는 어느 그림일까?",
+     "choices": [
+      6,
+      2,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "남자아이가 빨간 치마를 들고 있는 그림은 어느 걸까?",
+     "choices": [
+      2,
+      6,
+      8
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "남자아이가 손에 든 빨간 치마를 찾아봐요."
+   },
+   "home_mission_ko": "옷장에서 빨간색이 들어간 옷을 한 벌 찾아봐요.",
+   "talk_card": {
+    "question_ko": "치마는 무슨 색이니?",
+    "answer_en": "It is red."
+   },
+   "taught": [
+    "skirt",
+    "wear",
+    "school",
+    "doctor",
+    "brother",
+    "ready"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "3ceacdef-a465-4cff-9ad7-7fc1204320ad",
+   "opening": {
+    "word": "dog",
+    "illustration": 0
+   },
+   "words": [
+    "wash",
+    "hands",
+    "brush",
+    "bath",
+    "clean",
+    "song"
+   ],
+   "questions": [
+    {
+     "answer": 0,
+     "choices": [
+      3,
+      4,
+      6
+     ],
+     "prompt_ko": "여자아이가 남자아이를 뒤쫓는 그림은 어느 걸까?"
+    },
+    {
+     "answer": 2,
+     "choices": [
+      3,
+      6,
+      4
+     ],
+     "prompt_ko": "아이들이 수도꼭지 앞에서 손을 씻는 그림은 어느 걸까?"
+    },
+    {
+     "answer": 1,
+     "choices": [
+      4,
+      6,
+      3
+     ],
+     "prompt_ko": "엄마가 아이 머리 위로 물을 붓는 그림은 어느 걸까?"
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "손바닥과 손가락 사이를 문지르는 동작을 따라 해 봐요."
+   },
+   "home_mission_ko": "손을 씻을 때 가족과 함께 짧은 노래를 흥얼거려 봐요.",
+   "talk_card": {
+    "question_ko": "손 씻기를 즐겁게 해 주는 건 뭘까?",
+    "answer_en": "A song can make it fun."
+   },
+   "taught": [
+    "wash",
+    "hands",
+    "brush",
+    "clean",
+    "bath",
+    "song",
+    "fingers"
+   ],
+   "names": [
+    "Rohan",
+    "Riya",
+    "Jimmy",
+    "Germy"
+   ]
+  },
+  {
+   "bookId": "88b1d706-0218-4d78-b90a-9c684478ab8d",
+   "opening": {
+    "illustration": 2,
+    "word": "blue"
+   },
+   "words": [
+    "green",
+    "brown",
+    "red",
+    "colours",
+    "trees",
+    "carrots"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "파란 하늘 아래 파란 집이 있는 그림은 어느 걸까?",
+     "choices": [
+      4,
+      11,
+      2
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "아이들과 당근과 사과가 함께 있는 그림은 어느 걸까?",
+     "choices": [
+      11,
+      4,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "눈물을 흘리는 커다란 얼굴 하나가 보이는 그림은 어느 걸까?",
+     "choices": [
+      11,
+      2,
+      4
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 주황색 당근과 빨간 사과를 각각 찾아봐요."
+   },
+   "home_mission_ko": "집에서 빨강, 초록, 주황 물건을 하나씩 찾아 나란히 놓아 봐요.",
+   "talk_card": {
+    "question_ko": "여름 하늘은 무슨 색일까?",
+    "answer_en": "It is blue."
+   },
+   "taught": [
+    "colours",
+    "trees",
+    "carrots",
+    "apples",
+    "disappear",
+    "cave",
+    "village"
+   ],
+   "names": [
+    "Mbambe",
+    "Grey"
+   ]
+  },
+  {
+   "bookId": "411320d6-bf84-4e7f-855a-4e3da47d6a5d",
+   "opening": {
+    "illustration": 0,
+    "word": "book"
+   },
+   "words": [
+    "book",
+    "seed",
+    "plant",
+    "water",
+    "grow",
+    "leaves"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "파란 책 옆에서 아이가 화분의 흙을 파는 그림은 어느 걸까?",
+     "choices": [
+      11,
+      1,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "나무 옆에서 식물에 물을 주는 그림은 어느 걸까?",
+     "choices": [
+      5,
+      1,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "키가 큰 초록 식물 옆에서 책을 읽는 그림은 어느 걸까?",
+     "choices": [
+      11,
+      1,
+      18
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "씨앗을 심고 물을 주고 싹이 난 그림을 차례로 찾아봐요."
+   },
+   "home_mission_ko": "집 근처 식물의 잎 색과 모양을 어제와 비교해 봐요.",
+   "talk_card": {
+    "question_ko": "무엇을 읽어 볼까?",
+    "answer_en": "I can read the book."
+   },
+   "taught": [
+    "plant",
+    "water",
+    "seed",
+    "grow",
+    "leaves",
+    "book",
+    "read",
+    "healthy"
+   ],
+   "names": [
+    "Tra"
+   ]
+  },
+  {
+   "bookId": "e2a0bd45-e138-4c4e-9e37-de1a7c8344bf",
+   "opening": {
+    "illustration": 1,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "goat",
+    "animals",
+    "wings",
+    "medicine",
+    "friends"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "암탉 두 마리 사이에 고양이가 있는 그림은 어느 걸까?",
+     "choices": [
+      1,
+      4,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아이 셋이 함께 비둘기를 들여다보며 돌보는 그림은 어느 걸까?",
+     "choices": [
+      2,
+      7,
+      4
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "아이가 부모님과 진료소에 있는 그림은 어느 걸까?",
+     "choices": [
+      2,
+      6,
+      1
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "동물들 사이에서 고양이와 염소를 찾아봐요."
+   },
+   "home_mission_ko": "산책할 때 멀리서 새가 날개를 움직이는 모습을 살펴봐요.",
+   "talk_card": {
+    "question_ko": "무슨 동물이 보이니?",
+    "answer_en": "I see a cat."
+   },
+   "taught": [
+    "animals",
+    "protect",
+    "wings",
+    "friends",
+    "medicine",
+    "help"
+   ],
+   "names": [
+    "Fana"
+   ]
+  },
+  {
+   "bookId": "6aa5d9a4-3aa6-437b-82d7-8d81e6d8133f",
+   "opening": {
+    "illustration": 0,
+    "word": "train"
+   },
+   "words": [
+    "train",
+    "dog",
+    "guard",
+    "fields",
+    "bridges",
+    "trip"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "소와 기차 근처에서 개가 달리는 그림은 어느 걸까?",
+     "choices": [
+      3,
+      10,
+      1
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "차장이 초록 깃발을 흔드는 그림은 어느 걸까?",
+     "choices": [
+      1,
+      3,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "기차가 물 위의 다리를 건너는 그림은 어느 걸까?",
+     "choices": [
+      10,
+      0,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "들판의 강아지, 깃발을 든 차장, 다리 위의 기차를 차례로 찾아봐요."
+   },
+   "home_mission_ko": "팔로 다리를 만들고 장난감 기차를 건너게 해 봐요.",
+   "talk_card": {
+    "question_ko": "들판에서 무엇이 보이니?",
+    "answer_en": "I see a train."
+   },
+   "taught": [
+    "guard",
+    "track",
+    "fields",
+    "bridges",
+    "afraid",
+    "journey",
+    "trains",
+    "trip"
+   ],
+   "names": [
+    "Loco",
+    "Babu"
+   ]
+  },
+  {
+   "bookId": "89e1a2e9-04a5-4a3d-8988-9ca971c906fd",
+   "opening": {
+    "illustration": 1,
+    "word": "doctor"
+   },
+   "words": [
+    "doctor",
+    "father",
+    "dream",
+    "hospital",
+    "baby",
+    "people"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "딸이 아빠를 안고 있는 그림은 어느 걸까?",
+     "choices": [
+      4,
+      1,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "의사가 보행기를 쓰는 여성을 돕는 그림은 어느 걸까?",
+     "choices": [
+      2,
+      1,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "의사가 아기를 안고 있는 그림은 어느 걸까?",
+     "choices": [
+      1,
+      2,
+      4
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "아빠와 딸 뒤에 그려진 청진기를 찾아봐요."
+   },
+   "home_mission_ko": "커서 해 보고 싶은 일을 그림으로 그려 봐요.",
+   "talk_card": {
+    "question_ko": "의사 선생님은 누구를 도울 수 있을까?",
+    "answer_en": "A doctor can help people."
+   },
+   "taught": [
+    "doctor",
+    "hospital",
+    "baby",
+    "dream",
+    "father",
+    "patients",
+    "helps"
+   ],
+   "names": [
+    "Khin",
+    "Win",
+    "Kyu"
+   ]
+  },
+  {
+   "bookId": "bb97b3bf-cc6d-4b0c-b58c-6aba726abd36",
+   "opening": {
+    "illustration": 0,
+    "word": "lunch"
+   },
+   "words": [
+    "lunch",
+    "bread",
+    "apple",
+    "share",
+    "parts",
+    "thirds"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아이 둘이 빵 덩어리를 떠올리는 그림은 어느 걸까?",
+     "choices": [
+      5,
+      10,
+      11
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "여자아이 둘이 사과 봉지를 함께 들고 가는 그림은 어느 걸까?",
+     "choices": [
+      5,
+      3,
+      10
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "초록 벤치에 사과가 늘어선 그림은 어느 걸까?",
+     "choices": [
+      3,
+      11,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "빵을 생각하는 모습, 사과를 들고 가는 모습, 벤치에 늘어놓은 모습을 순서대로 찾아봐요."
+   },
+   "home_mission_ko": "종이 한 장을 똑같은 크기의 세 부분으로 접어 봐요.",
+   "talk_card": {
+    "question_ko": "점심을 함께 나눌 수 있니?",
+    "answer_en": "I can share lunch."
+   },
+   "taught": [
+    "bread",
+    "apple",
+    "parts",
+    "thirds",
+    "share",
+    "count",
+    "whole",
+    "pieces"
+   ],
+   "names": [
+    "Nomsa",
+    "Jabu",
+    "Zodwa",
+    "Mkhize",
+    "Tebogo",
+    "Scelo",
+    "Motaung",
+    "Nkosi"
+   ]
+  },
+  {
+   "bookId": "21c1471d-5314-417c-93f8-e2c1e2fa5b79",
+   "opening": {
+    "illustration": 0,
+    "word": "cow"
+   },
+   "words": [
+    "cow",
+    "fly",
+    "queen",
+    "food",
+    "table",
+    "apple"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "소 한 마리가 풀밭에 서 있는 그림은 어느 걸까?",
+     "choices": [
+      1,
+      7,
+      0
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "음식이 가득한 탁자 뒤에 동물들이 있는 그림은 어느 걸까?",
+     "choices": [
+      7,
+      1,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "여왕이 소를 가리키는 그림은 어느 걸까?",
+     "choices": [
+      7,
+      0,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "파리가 내는 소리를 점점 더 크게 따라 해 봐요."
+   },
+   "home_mission_ko": "인형을 식탁에 둘러앉히고 한 자리씩 골고루 간식을 나눠 줘요.",
+   "talk_card": {
+    "question_ko": "탁자 위에 무엇이 보이니?",
+    "answer_en": "I see food on the table."
+   },
+   "taught": [
+    "fly",
+    "food",
+    "queen",
+    "table",
+    "apple",
+    "eat",
+    "ears",
+    "tiny"
+   ],
+   "names": [
+    "Fly",
+    "Cow",
+    "Sheep",
+    "Goat",
+    "Dog",
+    "Goose"
+   ]
+  },
+  {
+   "bookId": "d0f39472-519e-4f50-8d11-3915e4653df7",
+   "opening": {
+    "illustration": 0,
+    "word": "bus"
+   },
+   "words": [
+    "bus",
+    "family",
+    "kitchen",
+    "sleep",
+    "river",
+    "story"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "두 사람이 버스를 향해 손을 흔드는 그림은 어느 걸까?",
+     "choices": [
+      3,
+      0,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "소년과 할아버지 옆에서 할머니가 요리하는 그림은 어느 걸까?",
+     "choices": [
+      1,
+      0,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "소년이 돗자리에서 이불을 덮고 자는 그림은 어느 걸까?",
+     "choices": [
+      0,
+      1,
+      3
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "버스를 타고 부엌에 앉았다가 잠드는 순서로 그림을 짚어 봐요."
+   },
+   "home_mission_ko": "가족 중 한 사람에게 어릴 때 살던 곳 이야기를 들어 봐요.",
+   "talk_card": {
+    "question_ko": "무엇이 보이니?",
+    "answer_en": "I see a bus."
+   },
+   "taught": [
+    "family",
+    "grandfather",
+    "story",
+    "bus",
+    "kitchen",
+    "sleep",
+    "river",
+    "village"
+   ],
+   "names": [
+    "Farai",
+    "Mbuya",
+    "Sekuru",
+    "Mkuku",
+    "Dzivaguru",
+    "Nyamukoko",
+    "Kaluba",
+    "Luvhimbi"
+   ]
+  },
+  {
+   "bookId": "25c70240-3c88-447e-82e3-05836d986d23",
+   "opening": {
+    "illustration": 2,
+    "word": "paper"
+   },
+   "words": [
+    "butterflies",
+    "birds",
+    "paper",
+    "boats",
+    "castle",
+    "dream"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "나비와 노는 아이는 어느 그림에 있니?",
+     "choices": [
+      0,
+      2,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물 위에 종이배가 떠 있는 그림은 어느 걸까?",
+     "choices": [
+      0,
+      3,
+      2
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "모래성 옆에 아이가 있는 그림은 어느 걸까?",
+     "choices": [
+      2,
+      3,
+      0
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "나비와 새를 찾아 날개 색깔을 비교해 봐요."
+   },
+   "home_mission_ko": "함께 종이배를 접어 물에 띄워 봐요.",
+   "talk_card": {
+    "question_ko": "종이로 무엇을 만들 수 있을까?",
+    "answer_en": "I can make a paper boat."
+   },
+   "taught": [
+    "butterflies",
+    "birds",
+    "paper",
+    "boats",
+    "castle",
+    "dream",
+    "clean",
+    "king"
+   ],
+   "names": [
+    "Bunty",
+    "Bubbly"
+   ]
+  },
+  {
+   "bookId": "3bc9bf8f-3eaf-4ca5-98c1-84b11b188021",
+   "opening": {
+    "illustration": 6,
+    "word": "dancing"
+   },
+   "words": [
+    "goat",
+    "guitar",
+    "dogs",
+    "dancing",
+    "happy",
+    "free"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "늑대가 기타를 치는 그림은 어느 걸까?",
+     "choices": [
+      0,
+      7,
+      5
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "개들이 늑대를 쫓아가는 그림은 어느 걸까?",
+     "choices": [
+      5,
+      8,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "염소가 두 팔을 올려 춤추는 그림은 어느 걸까?",
+     "choices": [
+      9,
+      0,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "기타를 치는 흉내를 낸 다음 염소처럼 춤춰 봐요."
+   },
+   "home_mission_ko": "가족이 손뼉을 치면 박자에 맞춰 춤춰 봐요.",
+   "talk_card": {
+    "question_ko": "너도 춤추는 게 좋니?",
+    "answer_en": "I like dancing."
+   },
+   "taught": [
+    "guitar",
+    "dogs",
+    "afraid",
+    "away",
+    "free",
+    "happy"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "5c25657f-f52d-4e96-be8b-175c5df6c546",
+   "opening": {
+    "illustration": 0,
+    "word": "green"
+   },
+   "words": [
+    "soil",
+    "flowers",
+    "nest",
+    "crocodile",
+    "eggs",
+    "elephants"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "새가 둥지 쪽으로 날아가는 그림은 어느 걸까?",
+     "choices": [
+      8,
+      5,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "악어가 알 옆에 있는 그림은 어느 걸까?",
+     "choices": [
+      6,
+      5,
+      8
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "말과 코끼리가 함께 있는 그림은 어느 걸까?",
+     "choices": [
+      5,
+      6,
+      8
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "제비가 날아가는 곳에 있는 둥지를 찾아봐요."
+   },
+   "home_mission_ko": "산책하며 흙에서 자라는 식물 두 가지를 찾아봐요.",
+   "talk_card": {
+    "question_ko": "친구들과 무엇을 할 수 있니?",
+    "answer_en": "We can play and dance."
+   },
+   "taught": [
+    "soil",
+    "grow",
+    "nest",
+    "eggs",
+    "crocodile",
+    "mud",
+    "flowers",
+    "elephants"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "6d28e2d2-6f21-4112-bab1-fc530c664a09",
+   "opening": {
+    "illustration": 0,
+    "word": "two"
+   },
+   "words": [
+    "soccer",
+    "bicycle",
+    "taxi",
+    "dancing",
+    "tea",
+    "middle"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "할머니 발밑에 축구공이 있는 그림은 어느 걸까?",
+     "choices": [
+      4,
+      5,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "할머니가 자전거를 타는 그림은 어느 걸까?",
+     "choices": [
+      4,
+      7,
+      5
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "머리 위에 음표가 있는 할머니가 노래하는 그림은 어느 걸까?",
+     "choices": [
+      5,
+      7,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "공을 차고 자전거를 타고 노래하는 할머니를 따라 해 봐요."
+   },
+   "home_mission_ko": "가족의 취미를 몸으로 표현하고 서로 맞혀 봐요.",
+   "talk_card": {
+    "question_ko": "탁자에 무엇이 보이니?",
+    "answer_en": "I see tea."
+   },
+   "taught": [
+    "soccer",
+    "bicycle",
+    "taxi",
+    "tea",
+    "middle",
+    "farmer"
+   ],
+   "names": [
+    "Jo",
+    "Anna"
+   ]
+  },
+  {
+   "bookId": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+   "opening": {
+    "illustration": 7,
+    "word": "yellow"
+   },
+   "words": [
+    "bee",
+    "butterfly",
+    "yellow",
+    "red",
+    "roses",
+    "flowers"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "벌이 노란 꽃에 앉은 그림은 어디야?",
+     "choices": [
+      8,
+      9,
+      7
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "나비가 빨간 장미에 앉은 그림은 어디야?",
+     "choices": [
+      9,
+      8,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "두 기둥 위에 보라색 꽃이 핀 그림은 어디야?",
+     "choices": [
+      9,
+      7,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "꽃마다 어떤 곤충이 앉아 있는지 찾아봐요."
+   },
+   "home_mission_ko": "손을 나비처럼 팔랑이며 집에서 빨간 물건을 찾아봐요.",
+   "talk_card": {
+    "question_ko": "어떤 색 꽃이 좋아?",
+    "answer_en": "I like red."
+   },
+   "taught": [
+    "butterfly",
+    "flowers",
+    "roses",
+    "sunflowers",
+    "garden",
+    "fly"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "82961406-6392-4372-9a3f-6c2c3a589be7",
+   "opening": {
+    "illustration": 0,
+    "word": "run"
+   },
+   "words": [
+    "feet",
+    "run",
+    "hands",
+    "head",
+    "eyes",
+    "mouth"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아이들이 풀밭에서 달리는 그림은 어디야?",
+     "choices": [
+      6,
+      0,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "눈을 감고 공기 중의 냄새를 맡는 아이는 어디야?",
+     "choices": [
+      4,
+      0,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아이가 양손에 과일을 든 그림은 어디야?",
+     "choices": [
+      4,
+      0,
+      6
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "눈, 코, 귀를 차례로 짚으며 이름을 따라 말해요."
+   },
+   "home_mission_ko": "과일 하나를 골라 냄새를 맡고 맛도 봐요.",
+   "talk_card": {
+    "question_ko": "발로 뭘 할 수 있어?",
+    "answer_en": "I can run."
+   },
+   "taught": [
+    "kick",
+    "hands",
+    "eyes",
+    "nose",
+    "ears",
+    "mouth",
+    "tongue",
+    "head"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "843ea655-b8cb-4553-a736-2481c4fd27da",
+   "opening": {
+    "illustration": 4,
+    "word": "river"
+   },
+   "words": [
+    "water",
+    "river",
+    "rocks",
+    "bridges",
+    "clouds",
+    "rain"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "물이 커튼처럼 쏟아지는 사진은 어디야?",
+     "choices": [
+      1,
+      2,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "잔잔한 물에 산이 비치는 사진은 어디야?",
+     "choices": [
+      1,
+      4,
+      2
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "강 위로 다리가 놓인 사진은 어디야?",
+     "choices": [
+      2,
+      4,
+      1
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "폭포, 댐, 다리를 물이 지나가는 차례로 짚어 봐요."
+   },
+   "home_mission_ko": "손가락으로 물이 폭포에서 떨어졌다가 잔잔해지는 모습을 그려 봐요.",
+   "talk_card": {
+    "question_ko": "다리 아래에 뭐가 보여?",
+    "answer_en": "I see water."
+   },
+   "taught": [
+    "water",
+    "river",
+    "rocks",
+    "bridges",
+    "clouds",
+    "rain",
+    "journey",
+    "flows"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "84548a25-b29a-463e-a88b-d8324fdd6cdf",
+   "opening": {
+    "illustration": 0,
+    "word": "garden"
+   },
+   "words": [
+    "garden",
+    "vegetables",
+    "earth",
+    "sun",
+    "planet",
+    "care"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "두 사람이 텃밭에서 일하는 그림은 어디야?",
+     "choices": [
+      4,
+      6,
+      0
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "둥근 행성이 해 주위를 도는 그림은 어디야?",
+     "choices": [
+      6,
+      4,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "연기 나는 굴뚝 근처에 쓰레기 더미가 있는 그림은 어디야?",
+     "choices": [
+      6,
+      0,
+      4
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속에 떠오른 지구와 해를 찾아 손가락으로 짚어 봐요."
+   },
+   "home_mission_ko": "다 읽은 종이 뒷면에 우리만의 텃밭을 그려 봐요.",
+   "talk_card": {
+    "question_ko": "우리가 사는 곳은 어디야?",
+    "answer_en": "We live on the earth."
+   },
+   "taught": [
+    "earth",
+    "vegetables",
+    "planet",
+    "moves",
+    "force",
+    "care",
+    "paper",
+    "cans"
+   ],
+   "names": [
+    "Noah",
+    "Nathan"
+   ]
+  },
+  {
+   "bookId": "b3e9bd4f-c73b-4996-8975-2bcbcd534028",
+   "opening": {
+    "illustration": 6,
+    "word": "fish"
+   },
+   "words": [
+    "fish",
+    "river",
+    "village",
+    "friends",
+    "mud",
+    "shock"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "사람은 보이지 않고 강가에 마을이 보이는 그림은 어디야?",
+     "choices": [
+      6,
+      2,
+      5
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "친구들이 함께 낚시하는 그림은 어디야?",
+     "choices": [
+      5,
+      2,
+      6
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물속에 혼자 서서 물고기를 들어 올린 아이는 어디야?",
+     "choices": [
+      2,
+      5,
+      6
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "낚시를 하는 모습부터 물고기를 잡고 놓치는 모습까지 차례로 찾아봐요."
+   },
+   "home_mission_ko": "손바닥을 펴서 친구에게 멈추라는 신호를 보내 봐요.",
+   "talk_card": {
+    "question_ko": "물가에서 아이가 잡은 건 뭐야?",
+    "answer_en": "It is a fish."
+   },
+   "taught": [
+    "river",
+    "village",
+    "pond",
+    "friends",
+    "mud",
+    "shock",
+    "touch",
+    "alive"
+   ],
+   "names": [
+    "Abdou",
+    "Mama",
+    "Oussou",
+    "Noumbo"
+   ]
+  },
+  {
+   "bookId": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+   "opening": {
+    "illustration": 0,
+    "word": "garden"
+   },
+   "words": [
+    "caterpillar",
+    "garden",
+    "sunny",
+    "greens",
+    "corn"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "애벌레 위로 해가 떠 있는 그림은 어디야?",
+     "choices": [
+      1,
+      2,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "애벌레 위로 비가 내리는 그림은 어디야?",
+     "choices": [
+      1,
+      5,
+      2
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "애벌레가 옥수수를 먹는 그림은 어디야?",
+     "choices": [
+      2,
+      5,
+      1
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "애벌레처럼 몸을 꼬물거리며 먹는 흉내를 내 봐요."
+   },
+   "home_mission_ko": "종이에 잎사귀를 그리고 애벌레가 갉아 먹은 자리를 표시해 봐요.",
+   "talk_card": {
+    "question_ko": "애벌레는 어디에 살아?",
+    "answer_en": "In the garden."
+   },
+   "taught": [
+    "caterpillar",
+    "eats",
+    "garden",
+    "sunny",
+    "greens",
+    "corn"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "c33be27e-539f-41af-a4ad-f7cc341bec1f",
+   "opening": {
+    "illustration": 6,
+    "word": "school"
+   },
+   "words": [
+    "school",
+    "trees",
+    "jump",
+    "rope",
+    "juice",
+    "cups"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "친구들이 나무가 줄지어 선 길을 걷는 그림은 어디야?",
+     "choices": [
+      7,
+      8,
+      4
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "아이가 줄넘기를 하는 그림은 어디야?",
+     "choices": [
+      8,
+      7,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "분홍색 탁자에 컵이 놓인 그림은 어디야?",
+     "choices": [
+      8,
+      4,
+      7
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "나무를 세고 줄넘기를 하고 컵을 세는 순서로 그림을 짚어 봐요."
+   },
+   "home_mission_ko": "집에 있는 컵을 한 줄로 놓고 하나씩 세어 봐요.",
+   "talk_card": {
+    "question_ko": "학교 가는 길에 뭐가 보여?",
+    "answer_en": "I see a tree."
+   },
+   "taught": [
+    "count",
+    "numbers",
+    "friends",
+    "trees",
+    "rope",
+    "jump",
+    "juice",
+    "cups"
+   ],
+   "names": [
+    "Mitsa",
+    "Xay",
+    "Sone"
+   ]
+  },
+  {
+   "bookId": "d49c80e3-06fb-4c99-9913-1df6fefd2a3b",
+   "opening": {
+    "illustration": 6,
+    "word": "stairs"
+   },
+   "words": [
+    "mangoes",
+    "mom",
+    "sister",
+    "school",
+    "stairs",
+    "friends"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "엄마 앞에 망고가 담긴 그릇이 있는 그림은 어디야?",
+     "choices": [
+      9,
+      2,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "남자아이와 누나가 계단에 있는 그림은 어디야?",
+     "choices": [
+      6,
+      2,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "친구들이 밖에서 나무 아래 모여 먹는 그림은 어디야?",
+     "choices": [
+      2,
+      6,
+      9
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "줄마다 망고를 하나씩 짚으며 아홉까지 세어 봐요."
+   },
+   "home_mission_ko": "종이에 망고 아홉 개를 그려 세 줄로 나눠 봐요.",
+   "talk_card": {
+    "question_ko": "누나와 아이가 어디에 있어?",
+    "answer_en": "On the stairs."
+   },
+   "taught": [
+    "mangoes",
+    "sister",
+    "stairs",
+    "steps",
+    "school",
+    "counts",
+    "friends",
+    "eat"
+   ],
+   "names": [
+    "Keo"
+   ]
+  },
+  {
+   "bookId": "d77adddb-4e32-482e-b3fa-896a3330c2e9",
+   "opening": {
+    "illustration": 0,
+    "word": "sun"
+   },
+   "words": [
+    "sun",
+    "morning",
+    "puddle",
+    "run",
+    "wall",
+    "bed"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "지붕 위에 새가 있는 그림은 어디야?",
+     "choices": [
+      0,
+      2,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "물웅덩이에 해가 비치는 그림은 어디야?",
+     "choices": [
+      0,
+      7,
+      2
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "아이가 침대에 누워 해를 꿈꾸는 그림은 어디야?",
+     "choices": [
+      2,
+      7,
+      0
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "닭이 우는 아침부터 물웅덩이에 해가 비칠 때와 잠들 때까지 차례로 찾아봐요."
+   },
+   "home_mission_ko": "불빛 앞에서 손을 움직여 벽에 생기는 그림자를 관찰해 봐요.",
+   "talk_card": {
+    "question_ko": "아침에 하늘에 뭐가 보여?",
+    "answer_en": "I see the sun."
+   },
+   "taught": [
+    "rises",
+    "morning",
+    "puddle",
+    "friends",
+    "run",
+    "wall",
+    "bed",
+    "dream"
+   ],
+   "names": [
+    "Terfa"
+   ]
+  },
+  {
+   "bookId": "d7a36175-7d2b-4840-ad28-87c25bc32aef",
+   "opening": {
+    "illustration": 6,
+    "word": "moon"
+   },
+   "words": [
+    "sun",
+    "moon",
+    "trees",
+    "leaves",
+    "clouds",
+    "water"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "나무에서 잎이 날리는 그림은 어디야?",
+     "choices": [
+      5,
+      6,
+      2
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "나무줄기가 물에 잠긴 그림은 어디야?",
+     "choices": [
+      6,
+      5,
+      2
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "해가 달에게 뽀뽀하는 그림은 어디야?",
+     "choices": [
+      6,
+      2,
+      5
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "잎이 날리고 물이 차오르고 해가 달에게 작별하는 장면을 차례로 짚어 봐요."
+   },
+   "home_mission_ko": "두 팔을 나뭇가지처럼 뻗고 바람이 불 때와 멎을 때를 몸으로 보여 줘요.",
+   "talk_card": {
+    "question_ko": "해가 누구에게 뽀뽀를 할까?",
+    "answer_en": "The moon."
+   },
+   "taught": [
+    "sun",
+    "moon",
+    "clouds",
+    "wind",
+    "trees",
+    "leaves",
+    "tears",
+    "sky"
+   ],
+   "names": [
+    "Sun",
+    "Moon"
+   ]
+  },
+  {
+   "bookId": "f2b56fc2-d646-4e71-832d-0a0ea5b80482",
+   "opening": {
+    "illustration": 0,
+    "word": "blue"
+   },
+   "words": [
+    "bus",
+    "blue",
+    "red",
+    "small",
+    "mother",
+    "stop"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "마을에 큰 파란 버스가 보이는 그림은 어디야?",
+     "choices": [
+      13,
+      0,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "정류장에 아이와 엄마 둘만 기다리는 그림은 어디야?",
+     "choices": [
+      4,
+      0,
+      13
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "사람들이 빨간 버스를 뒤쫓아 뛰는 그림은 어디야?",
+     "choices": [
+      0,
+      4,
+      13
+     ],
+     "answer": 2
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "파란 버스가 보이는 마을부터 정류장과 빨간 버스까지 차례로 찾아봐요."
+   },
+   "home_mission_ko": "의자를 나란히 놓고 번갈아 버스 기사와 손님이 되어 봐요.",
+   "talk_card": {
+    "question_ko": "어떤 버스가 마을에 있었어?",
+    "answer_en": "A big blue bus."
+   },
+   "taught": [
+    "bus",
+    "village",
+    "mother",
+    "stop",
+    "wait",
+    "town",
+    "travel",
+    "late"
+   ],
+   "names": [
+    "Ebei"
+   ]
+  },
+  {
+   "bookId": "fd86b405-f943-45d6-9e2a-b62cbfefcec7",
+   "opening": {
+    "illustration": 6,
+    "word": "flying"
+   },
+   "words": [
+    "wind",
+    "kite",
+    "tree",
+    "sky",
+    "run",
+    "home"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "나뭇가지 사이에 빨간 연이 있는 그림은 어디야?",
+     "choices": [
+      5,
+      6,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "나무는 보이지 않고 하늘에 빨간 연이 떠 있는 그림은 어디야?",
+     "choices": [
+      5,
+      9,
+      6
+     ],
+     "answer": 2
+    },
+    {
+     "prompt_ko": "노란 옷을 입은 아이가 보이고 연은 보이지 않는 그림은 어디야?",
+     "choices": [
+      6,
+      9,
+      5
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "휘몰아치는 바람 사이로 빨간 연을 찾아 손가락으로 따라가 봐요."
+   },
+   "home_mission_ko": "손바닥을 연처럼 펴고 바람에 흔들리는 흉내를 내 봐요.",
+   "talk_card": {
+    "question_ko": "연은 뭘 하고 있니?",
+    "answer_en": "It is flying."
+   },
+   "taught": [
+    "kite",
+    "wind",
+    "blows",
+    "storm",
+    "sky",
+    "tree",
+    "find",
+    "home"
+   ],
+   "names": []
+  }
+ ]
+}

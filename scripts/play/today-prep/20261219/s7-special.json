@@ -1,0 +1,625 @@
+{
+ "generated_at": "2026-12-19T16:24:33.882Z",
+ "ai_model": "GPT-6",
+ "review": "ai_review",
+ "queue": false,
+ "items": [
+  {
+   "bookId": "6d28e2d2-6f21-4112-bab1-fc530c664a09",
+   "title": "Joanna’s Grannies",
+   "stage": 1,
+   "level": 2,
+   "bundle_id": "7086f9ff-fe93-4f3e-aeae-6cdeabc52799",
+   "bundle_revision": 1,
+   "bundle_sha": "3d4d5a8f8e4e5344605e9fe44b68a3dd3e59088d8936385b7ab8a996de094620",
+   "reason": "printed_answer",
+   "note": "모든 쪽에 본문이 있어 왼쪽 글자를 제외하고 오른쪽 그림의 축구공과 자전거와 음표만 보여야 해요.",
+   "guardian": {
+    "talkKo": "두 할머니와 함께라면 어떤 놀이를 하고 싶나요?",
+    "missionKo": "가족의 취미를 몸으로 표현하고 서로 맞혀 봐요."
+   },
+   "patterns": [
+    {
+     "frame": "I ___ in the middle.",
+     "slot": [
+      "sit",
+      "have tea"
+     ]
+    }
+   ],
+   "allowed_sentences": [
+    "I sit in the middle.",
+    "I have tea in the middle.",
+    "I have two grannies."
+   ],
+   "retell": [
+    {
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+     "imageAlt": "A granny has a soccer ball by her foot.",
+     "keywords": [
+      "soccer",
+      "granny"
+     ],
+     "page": 5
+    },
+    {
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+     "imageAlt": "A granny rides a bicycle with a basket.",
+     "keywords": [
+      "bicycle",
+      "granny"
+     ],
+     "page": 6
+    },
+    {
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+     "imageAlt": "A granny sings with musical notes above her head.",
+     "keywords": [
+      "singing",
+      "granny"
+     ],
+     "page": 8
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Which picture shows a granny with a soccer ball?",
+     "evidence": "Soccer granny",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+       "imageAlt": "A granny has a soccer ball by her foot.",
+       "idx": 4,
+       "sha256": "eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+       "imageAlt": "A granny rides a bicycle with a basket.",
+       "idx": 5,
+       "sha256": "c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b",
+       "text_page": 6
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+       "imageAlt": "A granny sings with musical notes above her head.",
+       "idx": 7,
+       "sha256": "ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a",
+       "text_page": 8
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows a granny riding a bicycle?",
+     "evidence": "Bicycle granny",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+       "imageAlt": "A granny has a soccer ball by her foot.",
+       "idx": 4,
+       "sha256": "eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+       "imageAlt": "A granny sings with musical notes above her head.",
+       "idx": 7,
+       "sha256": "ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+       "imageAlt": "A granny rides a bicycle with a basket.",
+       "idx": 5,
+       "sha256": "c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b",
+       "text_page": 6
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows a granny singing with music notes above her?",
+     "evidence": "Singing granny",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+       "imageAlt": "A granny rides a bicycle with a basket.",
+       "idx": 5,
+       "sha256": "c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b",
+       "text_page": 6
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+       "imageAlt": "A granny sings with musical notes above her head.",
+       "idx": 7,
+       "sha256": "ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+       "imageAlt": "A granny has a soccer ball by her foot.",
+       "idx": 4,
+       "sha256": "eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506",
+       "text_page": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "title": "Dudu’s Hat",
+   "stage": 2,
+   "level": 2,
+   "bundle_id": "9dc3e9aa-126e-49ac-83a8-86288a304de3",
+   "bundle_revision": 1,
+   "bundle_sha": "6106229e4d7df39c1537b8c79e78c423f3d8cdfc03ca04d04f73f7886c73f962",
+   "reason": "printed_answer",
+   "note": "삽화에 본문이 있어 글자 내용은 묻지 않고 코뿔소·손동작·표정을 비교했다.",
+   "guardian": {
+    "talkKo": "두두가 모자를 던지기 전에 친구가 어떤 도움을 줬지?",
+    "missionKo": "말랑한 양말을 뭉쳐 바닥에 놓은 바구니에 번갈아 넣어 봐."
+   },
+   "patterns": [
+    {
+     "frame": "They ___ their hats.",
+     "slot": [
+      "throw",
+      "fetch"
+     ]
+    }
+   ],
+   "allowed_sentences": [
+    "They take their hats off.",
+    "The friends fetch their hats.",
+    "Dudu takes a deep breath."
+   ],
+   "retell": [
+    {
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/8cbcf12e69f9c2675d0c387f2a50d7f53f052bb9ce4430b764e6a7048270f837.webp",
+     "imageAlt": "A blue hat rests on a toy rhino beside another hat",
+     "keywords": [
+      "hat",
+      "rhino"
+     ],
+     "page": 4
+    },
+    {
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/7cb7de27ae72fa1b025c23995ddba6ac67e434f542b73a167bba6e81a296f6e8.webp",
+     "imageAlt": "A girl pulls a blue hat onto her head with both hands",
+     "keywords": [
+      "head",
+      "hand"
+     ],
+     "page": 8
+    },
+    {
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8.webp",
+     "imageAlt": "Both children smile with eyes shut and arms spread wide",
+     "keywords": [
+      "friends",
+      "arms"
+     ],
+     "page": 10
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Which picture shows a hat on the rhino's head?",
+     "evidence": "head of the stuffed rhino",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/8cbcf12e69f9c2675d0c387f2a50d7f53f052bb9ce4430b764e6a7048270f837.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8.webp",
+       "imageAlt": "Both children smile with eyes shut and arms spread wide",
+       "idx": 9,
+       "sha256": "90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8",
+       "text_page": 10
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/8cbcf12e69f9c2675d0c387f2a50d7f53f052bb9ce4430b764e6a7048270f837.webp",
+       "imageAlt": "A blue hat rests on a toy rhino beside another hat",
+       "idx": 3,
+       "sha256": "8cbcf12e69f9c2675d0c387f2a50d7f53f052bb9ce4430b764e6a7048270f837",
+       "text_page": 4
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/91ff1c5e6f5d158d5bf095b37b84e7d5eab251a50dab1c5b6585c1d9aeb7867d.webp",
+       "imageAlt": "Two children in blue hats stand below a high window",
+       "idx": 1,
+       "sha256": "91ff1c5e6f5d158d5bf095b37b84e7d5eab251a50dab1c5b6585c1d9aeb7867d",
+       "text_page": 2
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows a girl putting her hat on?",
+     "evidence": "puts it firmly on her head",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/7cb7de27ae72fa1b025c23995ddba6ac67e434f542b73a167bba6e81a296f6e8.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/7cb7de27ae72fa1b025c23995ddba6ac67e434f542b73a167bba6e81a296f6e8.webp",
+       "imageAlt": "A girl pulls a blue hat onto her head with both hands",
+       "idx": 7,
+       "sha256": "7cb7de27ae72fa1b025c23995ddba6ac67e434f542b73a167bba6e81a296f6e8",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/ae4afb0181c9e87322a9d0d8da7768dde561831eaed661ba742866cc4318b2be.webp",
+       "imageAlt": "Both children hold blue hats in front of them",
+       "idx": 2,
+       "sha256": "ae4afb0181c9e87322a9d0d8da7768dde561831eaed661ba742866cc4318b2be",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/73b69a5493a166940bcc653c1bac6e3ebeddc095b83ab14ace28d4c1b677c3a9.webp",
+       "imageAlt": "Two wide-eyed children call out with one hand raised each",
+       "idx": 11,
+       "sha256": "73b69a5493a166940bcc653c1bac6e3ebeddc095b83ab14ace28d4c1b677c3a9",
+       "text_page": 11
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows both friends cheering with their eyes closed?",
+     "evidence": "lifting their arms in victory",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/91ff1c5e6f5d158d5bf095b37b84e7d5eab251a50dab1c5b6585c1d9aeb7867d.webp",
+       "imageAlt": "Two children in blue hats stand below a high window",
+       "idx": 1,
+       "sha256": "91ff1c5e6f5d158d5bf095b37b84e7d5eab251a50dab1c5b6585c1d9aeb7867d",
+       "text_page": 2
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/73b69a5493a166940bcc653c1bac6e3ebeddc095b83ab14ace28d4c1b677c3a9.webp",
+       "imageAlt": "Two wide-eyed children call out with one hand raised each",
+       "idx": 11,
+       "sha256": "73b69a5493a166940bcc653c1bac6e3ebeddc095b83ab14ace28d4c1b677c3a9",
+       "text_page": 11
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8.webp",
+       "imageAlt": "Both children smile with eyes shut and arms spread wide",
+       "idx": 9,
+       "sha256": "90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8",
+       "text_page": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+   "title": "Dum Dum-a-Dum Biryani!",
+   "stage": 4,
+   "level": 5,
+   "bundle_id": "1758e082-b9ba-4187-a915-5165ffc90c44",
+   "bundle_revision": 1,
+   "bundle_sha": "53b7f069041b57665871f2549d2cc4d681816336f91da623c9b4b929d38a66d9",
+   "reason": "facing_page",
+   "note": "글 다음 삽화가 한 장면이다. 원서 전체 시트 full36.jpg의 5·7·15번을 사용한다.",
+   "questions": [
+    {
+     "prompt": "Which picture shows someone asleep under a blanket?",
+     "evidence": "Ammi asleep",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+       "imageAlt": "A woman sleeps under a red cover as a boy talks on the phone.",
+       "idx": 4,
+       "sha256": "23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+       "imageAlt": "An open fridge holds carrots, cauliflower and other vegetables.",
+       "idx": 6,
+       "sha256": "7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185",
+       "text_page": 4
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+       "imageAlt": "Guests smile around a large pot of rice.",
+       "idx": 14,
+       "sha256": "5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979",
+       "text_page": 8
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows vegetables inside an open fridge?",
+     "evidence": "opens the fridge",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+       "imageAlt": "A woman sleeps under a red cover as a boy talks on the phone.",
+       "idx": 4,
+       "sha256": "23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+       "imageAlt": "Guests smile around a large pot of rice.",
+       "idx": 14,
+       "sha256": "5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+       "imageAlt": "An open fridge holds carrots, cauliflower and other vegetables.",
+       "idx": 6,
+       "sha256": "7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185",
+       "text_page": 4
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows guests gathered around the biryani?",
+     "evidence": "best Dum Biryani",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+       "imageAlt": "An open fridge holds carrots, cauliflower and other vegetables.",
+       "idx": 6,
+       "sha256": "7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185",
+       "text_page": 4
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+       "imageAlt": "Guests smile around a large pot of rice.",
+       "idx": 14,
+       "sha256": "5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+       "imageAlt": "A woman sleeps under a red cover as a boy talks on the phone.",
+       "idx": 4,
+       "sha256": "23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8",
+       "text_page": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "e18f8c0b-3a16-4012-ae6b-b00fc76c4036",
+   "title": "One Summer Afternoon",
+   "stage": 4,
+   "level": 5,
+   "bundle_id": "b6ff0087-888c-445e-a6be-df2a47658bce",
+   "bundle_revision": 1,
+   "bundle_sha": "c6405f2ffc461742b45661f5b5fbd4428e2f8cfac6a1508b8c606666e1f7a4a7",
+   "reason": "age_review",
+   "note": "8쪽 새끼 두루미의 죽음과 뒤이은 애도 장면은 보호자 동반 적합성 확인 전 발행 보류. 관찰 활동만 제시한다.",
+   "guardian": {
+    "talkKo": "두루미가 편히 쉴 수 있게 우리는 어디에서 지켜볼까?",
+    "missionKo": "멀리서 본 새의 날갯짓을 팔로 천천히 흉내 내 봐요."
+   },
+   "patterns": [
+    {
+     "frame": "We spotted ___.",
+     "slot": [
+      "a little crane",
+      "a pair of cranes"
+     ]
+    }
+   ],
+   "allowed_sentences": [
+    "We spotted a little crane.",
+    "The two cranes called at the break of dawn.",
+    "Everything seemed silent and still."
+   ],
+   "retell": [
+    {
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+     "imageAlt": "Two white cranes fly with their wings spread wide.",
+     "keywords": [
+      "pair",
+      "cranes"
+     ],
+     "page": 1
+    },
+    {
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+     "imageAlt": "Two red heads tilt up with open beaks.",
+     "keywords": [
+      "two",
+      "called"
+     ],
+     "page": 3
+    },
+    {
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+     "imageAlt": "A pink lotus blooms in the lower left corner.",
+     "keywords": [
+      "lotus",
+      "flowers"
+     ],
+     "page": 5
+    }
+   ],
+   "questions": [
+    {
+     "prompt": "Which picture shows two cranes with wings stretched out sideways?",
+     "evidence": "a pair of cranes",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+       "imageAlt": "Two red heads tilt up with open beaks.",
+       "idx": 2,
+       "sha256": "c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+       "imageAlt": "A pink lotus blooms in the lower left corner.",
+       "idx": 5,
+       "sha256": "62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+       "imageAlt": "Two white cranes fly with their wings spread wide.",
+       "idx": 0,
+       "sha256": "6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f",
+       "text_page": 1
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows two cranes calling with their beaks pointing up?",
+     "evidence": "called at the break of dawn",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+       "imageAlt": "A pink lotus blooms in the lower left corner.",
+       "idx": 5,
+       "sha256": "62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+       "imageAlt": "Two red heads tilt up with open beaks.",
+       "idx": 2,
+       "sha256": "c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+       "imageAlt": "Two white cranes fly with their wings spread wide.",
+       "idx": 0,
+       "sha256": "6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f",
+       "text_page": 1
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows a pink lotus flower?",
+     "evidence": "lotus flowers",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+       "imageAlt": "A pink lotus blooms in the lower left corner.",
+       "idx": 5,
+       "sha256": "62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+       "imageAlt": "Two white cranes fly with their wings spread wide.",
+       "idx": 0,
+       "sha256": "6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f",
+       "text_page": 1
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+       "imageAlt": "Two red heads tilt up with open beaks.",
+       "idx": 2,
+       "sha256": "c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3",
+       "text_page": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "0a567106-bcbe-483a-b62e-4a923ff87783",
+   "title": "Dog's Day",
+   "stage": 0,
+   "level": 1,
+   "bundle_id": "8472ce5e-3ce4-4e15-8724-26bda3ff0e18",
+   "bundle_revision": 1,
+   "bundle_sha": "f4fb5e673e2be099071fbf53e1b1f010d02dc16da78c97477381bb7c412ef94a",
+   "reason": "wordless",
+   "note": "글 없는 그림책으로 1부터 시작한 전체 그림 번호를 사용. 본문 인용 대신 보이는 동작을 근거로 삼는다.",
+   "questions": [
+    {
+     "prompt": "Which picture shows the dog running behind a yellow bus?",
+     "evidence": "yellow bus",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9.jpg",
+       "imageAlt": "A dog runs just behind a yellow bus.",
+       "idx": 6,
+       "sha256": "a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8.jpg",
+       "imageAlt": "A dog leaps toward a small orange animal by a dark fence.",
+       "idx": 11,
+       "sha256": "12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75.jpg",
+       "imageAlt": "The dog is licking the cheek of a boy wearing a green backpack.",
+       "idx": 16,
+       "sha256": "4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75"
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows the dog chasing a small orange animal?",
+     "evidence": "small orange animal",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9.jpg",
+       "imageAlt": "A dog runs just behind a yellow bus.",
+       "idx": 6,
+       "sha256": "a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75.jpg",
+       "imageAlt": "The dog is licking the cheek of a boy wearing a green backpack.",
+       "idx": 16,
+       "sha256": "4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8.jpg",
+       "imageAlt": "A dog leaps toward a small orange animal by a dark fence.",
+       "idx": 11,
+       "sha256": "12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8"
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows the dog licking the boy's face?",
+     "evidence": "licking",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8.jpg",
+       "imageAlt": "A dog leaps toward a small orange animal by a dark fence.",
+       "idx": 11,
+       "sha256": "12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75.jpg",
+       "imageAlt": "The dog is licking the cheek of a boy wearing a green backpack.",
+       "idx": 16,
+       "sha256": "4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9.jpg",
+       "imageAlt": "A dog runs just behind a yellow bus.",
+       "idx": 6,
+       "sha256": "a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

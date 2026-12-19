@@ -43,11 +43,14 @@ for (const line of fs.readFileSync(path.join(repo, 'apps/web/.env.local'), 'utf8
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } }) as unknown as SupabaseClient
 const args = process.argv.slice(2)
 const fi = args.indexOf('--file')
-const FILE = fi >= 0 ? path.resolve(args[fi + 1]) : path.join(here, 's6.json')
+// --s7 은 같은 검증 계약을 적용하고 연결 이력과 결과를 s6와 분리한다.
+const slice = args.includes('--s7') ? 's7' : 's6'
+const FILE = fi >= 0 ? path.resolve(args[fi + 1]) : path.join(here, `${slice}.json`)
 const words = pageWords as (t: string) => string[]
 
 type Q = { text: string; pages: number[]; answerPage: number; evidence: string; choiceAlts: Record<string, string> }
 type Item = {
+  paired_choices?: boolean
   bookId: string; title: string; stage: number; level?: number | null; bundle_id: string | null; bundle_revision: number | null; bundle_sha: string | null; skipped_reason?: string
   needs_v2_numbering?: boolean; blank_illustrations?: number[]; page_images?: { page: number; idx: number; image: string }[]
   page_words?: { page: number; text: string; words: string[] }[]; questions?: Q[]; guardian?: { talkKo?: string; missionKo?: string }
@@ -61,7 +64,7 @@ type Book = { id: string; title: string; cover_image_url: string | null; illustr
 type Bundle = { id: string; book_id: string; revision: number; status: string; elements: PlayBookBundleElements; elements_sha256: string }
 
 const doc = JSON.parse(fs.readFileSync(FILE, 'utf8')) as { slice?: string; items: Item[] }
-if (fi < 0 && doc.slice !== 's6') throw new Error('s6 파일이 아니다')
+if (fi < 0 && doc.slice !== slice) throw new Error(`${slice} 파일이 아니다`)
 const ids = doc.items.map((i) => i.bookId)
 const books: Book[] = [], bundles: Bundle[] = []
 for (let i = 0; i < ids.length; i += 50) {
@@ -74,7 +77,7 @@ for (let i = 0; i < ids.length; i += 50) {
   bundles.push(...(u as Bundle[]))
 }
 
-const integratedFile = path.join(here, 'integrate-result-s6.json')
+const integratedFile = path.join(here, `integrate-result-${slice}.json`)
 const integrated = new Map<string, { before_sha: string; after_sha: string }>(fs.existsSync(integratedFile)
   ? (JSON.parse(fs.readFileSync(integratedFile, 'utf8')).rows as { bookId: string; written?: boolean; before_sha: string; after_sha: string }[]).filter((r) => r.written).map((r) => [r.bookId, r])
   : [])
@@ -133,6 +136,20 @@ for (const it of doc.items) {
   const viewed = new Set(it.ai_review?.images_viewed ?? [])
   // 질문 — 앱 형식(BookQuestion)으로 바꿔 checkBookMaterials 에 넣는다(proposedBookQuestions 와 같은 대응)
   const qs = it.questions ?? []
+  // 같은 그림으로 함께 만든 한·영 문항만 대조한다. 한국어 보기는 idx가 아니라
+  // 빈 그림까지 포함한 정렬 위치이며 영어 문항의 쪽 번호는 글이 있는 그림만 센다.
+  if (it.paired_choices) {
+    const ko = latest?.elements.questions ?? []
+    if (ko.length !== qs.length) issues.push('한영 문항 수 불일치')
+    qs.forEach((q, i) => {
+      const k = ko[i]
+      if (!k || k.choices.length !== q.pages.length ||
+        k.choices.some((pos, j) => sorted[pos]?.url !== url(q.pages[j])) ||
+        sorted[k.choices[k.answer]]?.url !== url(q.answerPage)) {
+        issues.push(`질문 ${i + 1}: 한국어 보기·정답이 영어 그림과 다르다`)
+      }
+    })
+  }
   const motto: BookQuestion[] = []
   qs.forEach((q, i) => {
     const tag = `질문 ${i + 1}`
@@ -224,8 +241,8 @@ for (const it of doc.items) {
     missing_without_paid: ready.missing.filter((k) => k !== 'narration'), remaining_paid: ['narration', 'question_prompt_audio'] })
 }
 const pass = results.filter((r) => r.status === 'pass').length
-const out = { slice: 's6', checked_at: new Date().toISOString(), pass, fail: results.filter((r) => r.status === 'fail').length, skipped: results.filter((r) => r.status === 'skipped').length, results }
-if (fi < 0) fs.writeFileSync(path.join(here, 's6.validate.json'), JSON.stringify(out, null, 1) + '\n')
-console.log(`s6 검증${fi >= 0 ? `(${path.basename(FILE)})` : ''}: 통과 ${out.pass} · 실패 ${out.fail} · 건너뜀 ${out.skipped}`)
+const out = { slice, checked_at: new Date().toISOString(), pass, fail: results.filter((r) => r.status === 'fail').length, skipped: results.filter((r) => r.status === 'skipped').length, results }
+if (fi < 0) fs.writeFileSync(path.join(here, `${slice}.validate.json`), JSON.stringify(out, null, 1) + '\n')
+console.log(`${slice} 검증${fi >= 0 ? `(${path.basename(FILE)})` : ''}: 통과 ${out.pass} · 실패 ${out.fail} · 건너뜀 ${out.skipped}`)
 for (const r of results.filter((x) => x.status === 'fail')) console.log(`✗ ${r.title}: ${(r as { issues: string[] }).issues.join(' / ')}`)
 if (out.fail) process.exitCode = 1

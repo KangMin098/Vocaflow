@@ -54,11 +54,16 @@ const OTHER_WORK = {
   narration_directions: new Set<string>((readJson('apps/web/src/lib/play-content/narration-directions.json').directions as { book_id: string }[]).map((d) => d.book_id)),
   fruit: new Set(['1b061424-e11b-4b1b-955c-c09efff60681']),
 }
-// 영어 질문 글(무료 준비 재료) — 질문 형식이 질문 소리를 요구해 꾸러미에 못 넣고 검수 반영된 슬라이스 파일에만 있다(integrate.mts).
-// 슬라이스 항목 중 skipped_reason·replace_candidate 없고 질문 3개인 책 = 질문 글 준비됨. s6 는 독립 검수(41329b610) 반영 뒤 포함.
-const QUESTION_SLICES = ['s1a', 's1b', 's2a', 's2b', 's3', 's4', 's5', 's6']
+// 원고는 검수한 일반 묶음, 별도 질문 제작 목록, 이미 초안에 연결된 질문에서 중복 없이 센다.
+// 별도 그림 처리나 연령 검토가 필요한 s7-special은 제작 가능 건수에서 제외한다.
+const QUESTION_SLICES = ['s1a', 's1b', 's2a', 's2b', 's3', 's4', 's5', 's6', 's7']
 const QUESTION_TEXT = new Set<string>(QUESTION_SLICES.flatMap((s) => (readJson(`scripts/play/today-prep/20261219/${s}.json`).items as { bookId: string; questions?: unknown[]; skipped_reason?: string; replace_candidate?: unknown }[])
   .filter((it) => !it.skipped_reason && !it.replace_candidate && it.questions?.length === 3).map((it) => it.bookId)))
+const nextQuestions = readJson('scripts/kids/voice/book-question-next.json').clips as { bookId: string; text: string }[]
+for (const id of OTHER_WORK.question_next) {
+  const prompts = nextQuestions.filter((q) => q.bookId === id).map((q) => q.text?.trim()).filter(Boolean)
+  if (prompts.length === 3 && new Set(prompts).size === 3) QUESTION_TEXT.add(id)
+}
 
 async function pageAll<T>(q: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>, size = 200): Promise<T[]> {
   const out: T[] = []
@@ -199,7 +204,7 @@ async function main() {
       basic_check: basic,
       today_book: { ...today, if_approved: ifApproved },
       other_work: Object.entries(OTHER_WORK).filter(([, s]) => s.has(b.id)).map(([k]) => k),
-      question_text: QUESTION_TEXT.has(b.id),
+      question_text: QUESTION_TEXT.has(b.id) || (mq.length === 3 && mq.every((q) => q?.prompt?.trim())),
     })
     if (++n % 50 === 0) console.error(`… ${n}/${books.length}`)
   }
@@ -238,7 +243,7 @@ async function main() {
   })
   function paidOnly(x: R) {
     const free = !x.rights.hold && !x.wordless && x.other_work.length === 0 && x.bundle?.status === 'draft' && x.basic_check?.passed !== false
-    return free && x.page_words > 0 && !x.materials.missing.includes('guardian') && x.question_text &&
+    return free && x.page_words > 0 && !x.materials.missing.includes('guardian') && x.question_text && !x.materials.today &&
       x.materials.missing.filter((k) => ['narration', 'page_words', 'questions'].includes(k)).every((k) => k === 'narration' || k === 'questions')
   }
   const by = (f: (x: R) => string) => Object.fromEntries(Object.entries(rows.reduce((a, x) => { (a[f(x)] ??= []).push(x); return a }, {} as Record<string, R[]>)).sort().map(([k, v]) => [k, gates(v)]))

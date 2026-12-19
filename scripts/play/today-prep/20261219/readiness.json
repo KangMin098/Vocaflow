@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T16:01:15.625Z",
+ "generated_at": "2026-12-19T16:27:13.155Z",
  "generator": "scripts/play/today-prep/readiness.mts",
  "review": "ai_review",
  "ai_model": "GPT-6",
@@ -10,18 +10,18 @@
    "rights_hold": 0,
    "rights_code_block": 0,
    "book_not_published": 0,
-   "no_bundle": 34,
+   "no_bundle": 0,
    "bundle_not_approved": 494,
-   "level_missing": 34,
+   "level_missing": 0,
    "wordless": 1,
    "narration_none": 480,
    "narration_incomplete": 492,
    "narration_v2_none": 478,
    "narration_v2_clear_incomplete": 493,
-   "page_words_none": 43,
+   "page_words_none": 10,
    "motto_questions_lt3": 478,
    "prompt_audio_lt3": 478,
-   "guardian_none": 65,
+   "guardian_none": 32,
    "guide_none": 477,
    "picture_led": 3,
    "basic_check_fail": 0,
@@ -29,8 +29,8 @@
    "today_if_approved": 7,
    "today_dev": 6,
    "today_prod": 6,
-   "question_text_ready": 435,
-   "paid_audio_only": 435
+   "question_text_ready": 495,
+   "paid_audio_only": 468
   },
   "by_stage": {
    "stage0": {
@@ -65,18 +65,18 @@
     "rights_hold": 0,
     "rights_code_block": 0,
     "book_not_published": 0,
-    "no_bundle": 23,
+    "no_bundle": 0,
     "bundle_not_approved": 171,
-    "level_missing": 23,
+    "level_missing": 0,
     "wordless": 0,
     "narration_none": 166,
     "narration_incomplete": 169,
     "narration_v2_none": 165,
     "narration_v2_clear_incomplete": 170,
-    "page_words_none": 26,
+    "page_words_none": 4,
     "motto_questions_lt3": 165,
     "prompt_audio_lt3": 165,
-    "guardian_none": 34,
+    "guardian_none": 12,
     "guide_none": 161,
     "picture_led": 2,
     "basic_check_fail": 0,
@@ -84,26 +84,26 @@
     "today_if_approved": 3,
     "today_dev": 2,
     "today_prod": 2,
-    "question_text_ready": 139,
-    "paid_audio_only": 139
+    "question_text_ready": 172,
+    "paid_audio_only": 161
    },
    "stage2": {
     "books": 162,
     "rights_hold": 0,
     "rights_code_block": 0,
     "book_not_published": 0,
-    "no_bundle": 6,
+    "no_bundle": 0,
     "bundle_not_approved": 158,
-    "level_missing": 6,
+    "level_missing": 0,
     "wordless": 0,
     "narration_none": 149,
     "narration_incomplete": 158,
     "narration_v2_none": 148,
     "narration_v2_clear_incomplete": 158,
-    "page_words_none": 8,
+    "page_words_none": 2,
     "motto_questions_lt3": 148,
     "prompt_audio_lt3": 148,
-    "guardian_none": 22,
+    "guardian_none": 16,
     "guide_none": 152,
     "picture_led": 1,
     "basic_check_fail": 0,
@@ -111,26 +111,26 @@
     "today_if_approved": 4,
     "today_dev": 4,
     "today_prod": 4,
-    "question_text_ready": 140,
-    "paid_audio_only": 140
+    "question_text_ready": 161,
+    "paid_audio_only": 146
    },
    "stage3": {
     "books": 106,
     "rights_hold": 0,
     "rights_code_block": 0,
     "book_not_published": 0,
-    "no_bundle": 2,
+    "no_bundle": 0,
     "bundle_not_approved": 106,
-    "level_missing": 2,
+    "level_missing": 0,
     "wordless": 0,
     "narration_none": 106,
     "narration_incomplete": 106,
     "narration_v2_none": 106,
     "narration_v2_clear_incomplete": 106,
-    "page_words_none": 2,
+    "page_words_none": 0,
     "motto_questions_lt3": 106,
     "prompt_audio_lt3": 106,
-    "guardian_none": 2,
+    "guardian_none": 0,
     "guide_none": 105,
     "picture_led": 0,
     "basic_check_fail": 0,
@@ -138,26 +138,26 @@
     "today_if_approved": 0,
     "today_dev": 0,
     "today_prod": 0,
-    "question_text_ready": 104,
-    "paid_audio_only": 104
+    "question_text_ready": 106,
+    "paid_audio_only": 106
    },
    "stage4": {
     "books": 58,
     "rights_hold": 0,
     "rights_code_block": 0,
     "book_not_published": 0,
-    "no_bundle": 3,
+    "no_bundle": 0,
     "bundle_not_approved": 58,
-    "level_missing": 3,
+    "level_missing": 0,
     "wordless": 0,
     "narration_none": 58,
     "narration_incomplete": 58,
     "narration_v2_none": 58,
     "narration_v2_clear_incomplete": 58,
-    "page_words_none": 6,
+    "page_words_none": 3,
     "motto_questions_lt3": 58,
     "prompt_audio_lt3": 58,
-    "guardian_none": 6,
+    "guardian_none": 3,
     "guide_none": 58,
     "picture_led": 0,
     "basic_check_fail": 0,
@@ -165,8 +165,8 @@
     "today_if_approved": 0,
     "today_dev": 0,
     "today_prod": 0,
-    "question_text_ready": 52,
-    "paid_audio_only": 52
+    "question_text_ready": 56,
+    "paid_audio_only": 55
    }
   },
   "by_type": {
@@ -175,18 +175,18 @@
     "rights_hold": 0,
     "rights_code_block": 0,
     "book_not_published": 0,
-    "no_bundle": 11,
+    "no_bundle": 0,
     "bundle_not_approved": 119,
-    "level_missing": 11,
+    "level_missing": 0,
     "wordless": 0,
     "narration_none": 109,
     "narration_incomplete": 118,
     "narration_v2_none": 108,
     "narration_v2_clear_incomplete": 119,
-    "page_words_none": 15,
+    "page_words_none": 4,
     "motto_questions_lt3": 108,
     "prompt_audio_lt3": 108,
-    "guardian_none": 29,
+    "guardian_none": 18,
     "guide_none": 107,
     "picture_led": 1,
     "basic_check_fail": 0,
@@ -194,26 +194,26 @@
     "today_if_approved": 3,
     "today_dev": 3,
     "today_prod": 3,
-    "question_text_ready": 93,
-    "paid_audio_only": 93
+    "question_text_ready": 122,
+    "paid_audio_only": 104
    },
    "story": {
     "books": 378,
     "rights_hold": 0,
     "rights_code_block": 0,
     "book_not_published": 0,
-    "no_bundle": 23,
+    "no_bundle": 0,
     "bundle_not_approved": 375,
-    "level_missing": 23,
+    "level_missing": 0,
     "wordless": 1,
     "narration_none": 371,
     "narration_incomplete": 374,
     "narration_v2_none": 370,
     "narration_v2_clear_incomplete": 374,
-    "page_words_none": 28,
+    "page_words_none": 6,
     "motto_questions_lt3": 370,
     "prompt_audio_lt3": 370,
-    "guardian_none": 36,
+    "guardian_none": 14,
     "guide_none": 370,
     "picture_led": 2,
     "basic_check_fail": 0,
@@ -221,8 +221,8 @@
     "today_if_approved": 4,
     "today_dev": 3,
     "today_prod": 3,
-    "question_text_ready": 342,
-    "paid_audio_only": 342
+    "question_text_ready": 373,
+    "paid_audio_only": 364
    }
   },
   "by_stem": {
@@ -231,18 +231,18 @@
     "rights_hold": 0,
     "rights_code_block": 0,
     "book_not_published": 0,
-    "no_bundle": 19,
+    "no_bundle": 0,
     "bundle_not_approved": 343,
-    "level_missing": 19,
+    "level_missing": 0,
     "wordless": 1,
     "narration_none": 341,
     "narration_incomplete": 343,
     "narration_v2_none": 341,
     "narration_v2_clear_incomplete": 343,
-    "page_words_none": 25,
+    "page_words_none": 7,
     "motto_questions_lt3": 341,
     "prompt_audio_lt3": 341,
-    "guardian_none": 27,
+    "guardian_none": 9,
     "guide_none": 333,
     "picture_led": 0,
     "basic_check_fail": 0,
@@ -250,26 +250,26 @@
     "today_if_approved": 0,
     "today_dev": 0,
     "today_prod": 0,
-    "question_text_ready": 316,
-    "paid_audio_only": 316
+    "question_text_ready": 339,
+    "paid_audio_only": 334
    },
    "stem": {
     "books": 157,
     "rights_hold": 0,
     "rights_code_block": 0,
     "book_not_published": 0,
-    "no_bundle": 15,
+    "no_bundle": 0,
     "bundle_not_approved": 151,
-    "level_missing": 15,
+    "level_missing": 0,
     "wordless": 0,
     "narration_none": 139,
     "narration_incomplete": 149,
     "narration_v2_none": 137,
     "narration_v2_clear_incomplete": 150,
-    "page_words_none": 18,
+    "page_words_none": 3,
     "motto_questions_lt3": 137,
     "prompt_audio_lt3": 137,
-    "guardian_none": 38,
+    "guardian_none": 23,
     "guide_none": 144,
     "picture_led": 3,
     "basic_check_fail": 0,
@@ -277,15 +277,14 @@
     "today_if_approved": 7,
     "today_dev": 6,
     "today_prod": 6,
-    "question_text_ready": 119,
-    "paid_audio_only": 119
+    "question_text_ready": 156,
+    "paid_audio_only": 134
    }
   },
   "if_approved_blockers": {
-   "materials:narration+questions": 435,
-   "materials:narration+page_words+questions": 9,
+   "materials:narration+questions": 468,
+   "materials:narration+page_words+questions": 10,
    "page_without_narration": 12,
-   "no_bundle": 34,
    "ok": 7,
    "materials:narration": 2,
    "level12_clear_voice_incomplete": 1
@@ -297,17 +296,15 @@
    "published": 500
   },
   "bundle_status": {
-   "draft": 460,
-   "none": 34,
+   "draft": 494,
    "approved": 6
   },
   "level": {
    "1": 4,
-   "2": 156,
-   "3": 148,
-   "4": 103,
-   "5": 55,
-   "none": 34
+   "2": 179,
+   "3": 154,
+   "4": 105,
+   "5": 58
   },
   "rights_blocked": []
  },
@@ -1397,7 +1394,7 @@
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "0793464b-8211-455e-963f-045fc98ce301",
@@ -1480,7 +1477,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "080f1c44-33f4-4b14-a871-aa34e1b68def",
@@ -4033,8 +4030,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "41302abe-77d7-417f-983a-476e3d313d3d",
+    "revision": 1,
+    "status": "draft",
+    "sha": "fb84c3eb40e14b9dd855ca6374a653452f3f2d8b3fee994579fa20e72f7a72b9",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -4043,7 +4047,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 16,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -4055,26 +4059,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "17dd0de8-d50e-437c-93b0-2905bdf7d4a5",
@@ -4100,8 +4102,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "7df91cea-fb92-47a4-bbe8-4e135a5e134b",
+    "revision": 1,
+    "status": "draft",
+    "sha": "bf08b82e8b576eb400469c622c86319e4e8f0432c23d381630755fde7cae4280",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -4110,7 +4119,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 7,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -4122,26 +4131,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
@@ -4239,8 +4246,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "d67d89a4-8231-435c-a32b-4afd2bf6078f",
+    "revision": 1,
+    "status": "draft",
+    "sha": "8292676422cd5a4ecc87188ccb791660c35f2233627903f6baed2d14c0f72797",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -4249,7 +4263,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 12,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -4261,26 +4275,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "1874a123-392c-4cc5-a2f9-198af8fb2126",
@@ -4738,8 +4750,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "7157ba75-35e9-4ea0-9bb9-959fd081ad0e",
+    "revision": 1,
+    "status": "draft",
+    "sha": "564bcfd752f6abc807ef0a740f5b56afed540e646a3c666f44c1cf6b7a086eae",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -4748,7 +4767,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 16,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -4760,26 +4779,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
@@ -4863,7 +4880,7 @@
     "question_stem",
     "fruit"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
@@ -5754,8 +5771,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "6ad93e11-7cc6-4f26-91a0-8d565b8918f4",
+    "revision": 1,
+    "status": "draft",
+    "sha": "97d642a5dae6db770e858667c3ce3fcb60e11e7ed6e8943f7a6efd6f5fb45271",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -5764,7 +5788,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 10,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -5776,26 +5800,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "21f776d3-0004-46fd-80f4-e5da72b4e621",
@@ -5965,8 +5987,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "3a3192cd-2ecf-45fe-9a2d-a540c7f574b8",
+    "revision": 1,
+    "status": "draft",
+    "sha": "3fa0851cbaaf225607f1d3ca12d3a12c4f18e37462a05fffc9e42cb6b3d85e95",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -5975,7 +6004,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 8,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -5987,26 +6016,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
@@ -6320,8 +6347,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "166fd10a-514d-4f7b-9544-197fb42a3014",
+    "revision": 1,
+    "status": "draft",
+    "sha": "c1b4f19ae5f83e8cc52751da8799a4474c6fcee7a438d51be182eaa9be726402",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -6330,7 +6364,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 11,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -6342,26 +6376,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
@@ -6531,8 +6563,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "d8d91d3c-a17b-439e-9be0-fd667b3686bb",
+    "revision": 1,
+    "status": "draft",
+    "sha": "3a084f1229becdcf6006f101f7ad489eda11beb5c42ba933fc4d43038507348e",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 3,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -6541,7 +6580,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 8,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -6553,26 +6592,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "294f4ba2-305b-46ae-9965-7421250583a3",
@@ -7445,7 +7482,7 @@
     "stem_ten",
     "question_stem"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "317ba182-4ea9-4d94-ae85-348673881866",
@@ -7888,7 +7925,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "3778cc04-957e-4514-a562-091e1571ca13",
@@ -8641,8 +8678,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "c7eb25fd-2174-4a27-9813-df28dd00b00a",
+    "revision": 1,
+    "status": "draft",
+    "sha": "b1946fffef6d99b2d8ac0ec46777f1877a3752bb1ac51e3748f877f74dc34abc",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -8651,7 +8695,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 10,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -8663,26 +8707,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
@@ -8996,8 +9038,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "1395ede0-0381-4631-86b0-ad6c7744177e",
+    "revision": 2,
+    "status": "draft",
+    "sha": "c1e38125c2576a31912772a1fe7f125781f4091ecd63601e570b140718a6a868",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 3,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -9006,7 +9055,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 11,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -9018,26 +9067,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "3cecc35e-16fb-42bf-ad5f-b50a4a2e9e60",
@@ -9712,8 +9759,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "24466b31-0dc7-463a-a6f8-ea4b7de7dcfb",
+    "revision": 1,
+    "status": "draft",
+    "sha": "6906b1497177c9f38840c2145fb2c91858033259f5d9777fec9df3f1321f4e4a",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 3,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -9722,7 +9776,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 19,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -9734,26 +9788,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "41147272-6773-4441-99dd-b742efded9d9",
@@ -9923,8 +9975,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "1de3f79b-2eb3-4b20-82f8-6ba140e822f2",
+    "revision": 1,
+    "status": "draft",
+    "sha": "a53722c23d3d380c40006baaeef3cb85bfaa7828055f4be2cef554f5e3763a6b",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -9933,7 +9992,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 12,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -9945,26 +10004,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "44e90ebc-345d-4336-b287-424df24b5547",
@@ -9990,8 +10047,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "53cbd335-d6fb-4189-ae70-e1801ed94cda",
+    "revision": 1,
+    "status": "draft",
+    "sha": "79d6e833077df6e7c450b25aa25250db9466140f1a6249f7b68e0fee2c3a9664",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -10000,7 +10064,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 8,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -10012,26 +10076,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "45664c07-d4a6-4d91-af5b-be1ee4ffc621",
@@ -10402,7 +10464,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
@@ -11637,7 +11699,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "517afe70-3165-4256-9e04-651f4d7b8b32",
@@ -11934,7 +11996,7 @@
     "stem_ten",
     "question_stem"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
@@ -12881,7 +12943,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "5ab8286f-941a-49ce-97ca-a459d21baeac",
@@ -13180,7 +13242,7 @@
     "stem_ten",
     "question_stem"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "5c25657f-f52d-4e96-be8b-175c5df6c546",
@@ -13206,8 +13268,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "e2048797-a8a0-4942-9e9a-5ca8ef76061a",
+    "revision": 1,
+    "status": "draft",
+    "sha": "84e554bf5a45d61059eaaf2d4ba7560067093268b73e8d6b7348ad0d1f3eff92",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -13216,7 +13285,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 11,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -13228,26 +13297,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
@@ -13781,8 +13848,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "bafcb1c5-f06f-479b-b304-47aa0a0e1d75",
+    "revision": 1,
+    "status": "draft",
+    "sha": "1a16fb5b72d2e919424225f9bf0cc72477885fa3cab2bf423d4a0f3dc3a5c750",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 3,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -13791,7 +13865,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 10,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -13803,26 +13877,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
@@ -14693,7 +14765,7 @@
    "other_work": [
     "question_next"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "68ddeac1-3709-48f6-a962-cb94a571cf64",
@@ -14935,8 +15007,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "2e688476-7eb5-4447-8a24-b3d4c97ac672",
+    "revision": 1,
+    "status": "draft",
+    "sha": "9a4459d198854df4bcafe30f1390a9ec3f9f8f81f4afc688b4104eaba7f2adf4",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 4,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -14945,7 +15024,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 11,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -14957,26 +15036,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "6b7c1520-0214-45be-ae87-86c928e77e50",
@@ -15218,8 +15295,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "7086f9ff-fe93-4f3e-aeae-6cdeabc52799",
+    "revision": 1,
+    "status": "draft",
+    "sha": "3d4d5a8f8e4e5344605e9fe44b68a3dd3e59088d8936385b7ab8a996de094620",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -15249,13 +15333,16 @@
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+page_words+questions"
     }
    },
    "other_work": [],
@@ -15410,7 +15497,7 @@
    "other_work": [
     "question_next"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
@@ -15781,7 +15868,7 @@
     "stem_ten",
     "question_stem"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "6ef152b5-db3f-4246-a28c-83298b1328c7",
@@ -15879,8 +15966,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "9a1d770f-6455-478f-84a7-3204a2c8468b",
+    "revision": 1,
+    "status": "draft",
+    "sha": "92237727cf7474b0c365265bc9aa060e9204cf2df5da11c4b2edfc60f0bdc7f3",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -15889,7 +15983,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 10,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -15901,26 +15995,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "70744de7-e574-4399-b392-e3668bdeb9f5",
@@ -16215,7 +16307,7 @@
    "other_work": [
     "question_next"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "72e4f5b5-e8ae-4bdb-a70a-7d03d7ed5bcc",
@@ -17088,7 +17180,7 @@
    "other_work": [
     "question_next"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "7af5ad7b-d782-4ecd-b955-d29e8d4a437a",
@@ -18266,8 +18358,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "a7afc537-d4ba-46f6-8ead-9d537357ac61",
+    "revision": 1,
+    "status": "draft",
+    "sha": "ca2ef7ea91ad16894c11d8f3fda2c5ee638b271291d9bc3b6f075578da7506fa",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -18276,7 +18375,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 9,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -18288,26 +18387,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
@@ -18405,8 +18502,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "5aba6f94-b017-4d76-aae2-4b78af60e203",
+    "revision": 1,
+    "status": "draft",
+    "sha": "c84db5203c2fda803a43578e598e66bca8151334822dba121a5075b0ce541e91",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -18415,7 +18519,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 8,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -18427,26 +18531,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "84548a25-b29a-463e-a88b-d8324fdd6cdf",
@@ -18472,8 +18574,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "a8a80679-e8e9-47b6-8edf-d6b6204302f6",
+    "revision": 1,
+    "status": "draft",
+    "sha": "9a0dd93f72348cc3c8a241243292944470f473e01916fc8a0a8a5d06abb8d217",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -18482,7 +18591,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 9,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -18494,26 +18603,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "84ec641d-6266-4a10-853a-2b2608da2d21",
@@ -19261,8 +19368,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "ac3d1d53-0246-42da-86ba-84fcc38014a7",
+    "revision": 1,
+    "status": "draft",
+    "sha": "bd08cc7d66bec7b50003baec6b1a02c69d2ca969abd6bd2cd45af0ee1f901e9f",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 3,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -19271,7 +19385,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 16,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -19283,26 +19397,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
@@ -19760,8 +19872,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "04ec5d10-c562-473b-b50a-37422b5b0f82",
+    "revision": 1,
+    "status": "draft",
+    "sha": "7a531ee27d828d3f4d4f95053203a6a16bac3cea6b5d23f1bb8a9d16a5834453",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 4,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -19770,7 +19889,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 7,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -19782,26 +19901,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
@@ -20532,7 +20649,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
@@ -22346,7 +22463,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
@@ -23077,7 +23194,7 @@
     "stem_ten",
     "question_stem"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "a2b28136-e43a-44f0-bba5-a86c5c6f0eb1",
@@ -24458,7 +24575,7 @@
     "stem_ten",
     "question_stem"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
@@ -24690,7 +24807,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "ad27fc90-c32e-44bd-b496-09755c5901d3",
@@ -24772,7 +24889,7 @@
     "stem_ten",
     "question_stem"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "ad41a3ae-05e5-4069-8d56-63500541b120",
@@ -25807,8 +25924,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "0ae604b1-4a68-4b65-9ef7-edb2e94a39f9",
+    "revision": 1,
+    "status": "draft",
+    "sha": "0c827735a12ab172119117bdaed073f37b4ef6027367da3db22e8f835709d3b7",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -25817,7 +25941,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 12,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -25829,26 +25953,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "b3faaf04-b3c3-45d7-be61-9850a3de9479",
@@ -26378,8 +26500,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "11785d78-d43b-4e9c-8f3b-cf198309e614",
+    "revision": 1,
+    "status": "draft",
+    "sha": "5c7beae16474da7e5ccc63e3cdac56c58b34ea37833ab796850470f5629832d8",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -26388,7 +26517,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 6,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -26400,26 +26529,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
@@ -26877,8 +27004,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "ce3620c9-f704-41ea-8a41-48e292060a43",
+    "revision": 1,
+    "status": "draft",
+    "sha": "68f0801f7dc31a0b0d2e3fd7c8c2844827c28ca98037d8e5fb67b8a092c61fc2",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -26887,7 +27021,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 16,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -26899,26 +27033,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
@@ -27592,8 +27724,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "c0714fb6-fc75-43d6-948d-76539b6b4f5d",
+    "revision": 1,
+    "status": "draft",
+    "sha": "ec12746325a88d1efedf44c261ca1bd5a10c4f6a727810dbfc546c662e4769f0",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -27602,7 +27741,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 10,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -27614,26 +27753,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
@@ -29100,8 +29237,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "fcc191d0-3e12-4209-b7a1-32262e69bbb3",
+    "revision": 1,
+    "status": "draft",
+    "sha": "4eb88d4f768f2efa9a7d97a7ba1afb6e79bc8b1e9c645f17ba423d92f20b38fc",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -29110,7 +29254,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 10,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -29122,26 +29266,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
@@ -29656,7 +29798,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "d4637211-1f34-4978-a734-4f6c9faead69",
@@ -29826,8 +29968,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "b0268b6d-3f8a-4828-a687-b3c520964187",
+    "revision": 1,
+    "status": "draft",
+    "sha": "05712fd0010f64b826195e6af7eb33130ae86dc18fa1ae5fdf8ac25818932edc",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -29836,7 +29985,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 10,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -29848,26 +29997,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
@@ -30037,8 +30184,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "03d67300-ab1d-4629-847a-8814fc2e9502",
+    "revision": 1,
+    "status": "draft",
+    "sha": "e339ea0f2526d8424a66ef5589e2bea3a4de93c0da71a682eac073a0661ceffd",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -30047,7 +30201,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 8,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -30059,26 +30213,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "d7a36175-7d2b-4840-ad28-87c25bc32aef",
@@ -30104,8 +30256,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "acdc58f1-d878-4fb1-bc7c-08606e9e63cc",
+    "revision": 1,
+    "status": "draft",
+    "sha": "1806e18f3a9973fbbe6a079f096d9d6ff1aae85c56c635a17fea6214430f06b0",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -30114,7 +30273,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 12,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -30126,26 +30285,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
@@ -30372,7 +30529,7 @@
     "stem_ten",
     "question_stem"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
@@ -31540,7 +31697,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "e2a0bd45-e138-4c4e-9e37-de1a7c8344bf",
@@ -31566,8 +31723,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "9a26551e-7cb9-427c-b074-a484486b46c7",
+    "revision": 1,
+    "status": "draft",
+    "sha": "b699a96c893d1ac5f72020df049e22ac94408f061eb6ec1fa8d5e648c3ef71b4",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 3,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -31576,7 +31740,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 8,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -31588,26 +31752,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
@@ -31834,7 +31996,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
@@ -33863,7 +34025,7 @@
     "stem_ten",
     "question_stem"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
@@ -34826,8 +34988,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "805c0707-7b64-47a0-9a2a-1b62d218b75b",
+    "revision": 1,
+    "status": "draft",
+    "sha": "229685f50f207f82609e2fa772b30ceaa52664dd32d6db5b6f22b57d79801e1b",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -34836,7 +35005,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 16,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -34848,26 +35017,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "f46199a1-4415-45c2-97e9-a7f1982d5158",
@@ -36104,7 +36271,7 @@
     "question_lines",
     "narration_directions"
    ],
-   "question_text": false
+   "question_text": true
   },
   {
    "bookId": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
@@ -36418,8 +36585,15 @@
     "hold": false,
     "issues": []
    },
-   "bundle": null,
-   "level": null,
+   "bundle": {
+    "id": "8a2b1234-2f1b-4f12-a628-1119cca2c339",
+    "revision": 1,
+    "status": "draft",
+    "sha": "0adc0648b5dff39abe67905158e88419be893f3ac8b32dea0d32cf77d722d667",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 2,
    "wordless": false,
    "narration": {
     "entries": 0,
@@ -36428,7 +36602,7 @@
     "complete": false
    },
    "narration_v2": null,
-   "page_words": 0,
+   "page_words": 12,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -36440,26 +36614,24 @@
     "central": false,
     "missing": [
      "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
+     "questions"
     ],
     "format_issues": []
    },
-   "basic_check": null,
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
    "today_book": {
     "development": false,
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "no_bundle"
+     "blocker": "materials:narration+questions"
     }
    },
    "other_work": [],
-   "question_text": false
+   "question_text": true
   }
  ]
 }
