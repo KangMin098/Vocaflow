@@ -1,7 +1,7 @@
 // scripts/kids/voice/queue/verify.mjs
 // Q3 검증(설계 §2.2·§4): 조각마다 받아 적기(묶어서)·길이·크기·높이, 같은 요청 앞 조각과 견준 흔들림, 낱말 끝 기울기 → 통과·고침.
 // 순수 함수. 받아 적기 호출은 run.mjs 가 하고 여기서는 묶음 글 만들기·번호 읽기·판정만 한다.
-import { sameSpeech } from '../gemini-tts.mjs'
+import { properNouns, sameSpeech } from '../gemini-tts.mjs'
 import { endingRise, medianPitch, pitchTrack, semitones, speechLoudness } from '../tts-checks.mjs'
 import { speedApplies, wordCount } from '../voice-rules.mjs'
 
@@ -19,12 +19,15 @@ const median = (a) => { const s = a.filter(Number.isFinite).sort((x, y) => x - y
  * 흔들림: 조각을 기준 조각들의 중앙값과 견준다. ok[i] 가 주어지면 기준은 다른 검사(받아 적기·속도)를 통과한
  * 조각만이고, ok 가 아닌 조각은 흔들림을 보지 않는다 — 자르기가 어긋난 조각(남의 문장)이 기준을 흐리거나
  * 뒤 조각 모두에 흔들림을 퍼뜨리지 않게 한다. 기준이 자기 말고 없으면 보지 않는다. 반환 사유 배열의 배열.
+ * J1(2026-12-19): voices[i] 가 주어지면 같은 목소리 조각끼리만 견준다 — 낭독자(Leda)와 인물(Zephyr)의 크기·높이 차는
+ * 흔들림이 아니다. 문턱(cfg.drift_*)은 그대로다.
  */
-export function drift(list, cfg, ok = null) {
+export function drift(list, cfg, ok = null, voices = null) {
   const good = list.map((_, i) => (ok ? !!ok[i] : true))
+  const same = (i, j) => !voices || voices[i] === voices[j]
   return list.map((m, i) => {
     if (!good[i]) return []
-    const base = ok ? list.filter((_, j) => j !== i && good[j]) : list.slice(0, i)
+    const base = ok ? list.filter((_, j) => j !== i && good[j] && same(i, j)) : list.filter((_, j) => j < i && same(i, j))
     if (!base.length) return []
     const out = []
     const dl = m.loudness - median(base.map((p) => p.loudness))
@@ -55,11 +58,11 @@ export function parseNumbered(text, k) {
   return out.every((x) => x !== null) ? out : null
 }
 
-/** 조각 판정. kind 가 word 면 끝 올림을 본다. 반환 { pass, reasons }. */
-export function judgeSegment({ text, kind, m, heard, driftReasons = [] }, cfg) {
+/** 조각 판정. kind 가 word 면 끝 올림을 본다. names = 그 요청 대본의 고유명사(properNouns) — 이름만 자음 뼈대로 견준다. 반환 { pass, reasons }. */
+export function judgeSegment({ text, kind, m, heard, driftReasons = [], names = null }, cfg) {
   const reasons = []
   if (heard == null) reasons.push('transcript_missing')
-  else if (!sameSpeech(text, heard, 'en')) reasons.push('transcript_mismatch')
+  else if (!sameSpeech(text, heard, 'en', { names })) reasons.push('transcript_mismatch')
   if (m.seconds < 0.25) reasons.push('too_short')
   if (speedApplies(text)) { if (m.perWord < 0.25 || m.perWord > 0.9) reasons.push(`pace:${m.perWord.toFixed(2)}s/word`) }
   else if (m.seconds > 2.5) reasons.push('single_word_too_long')
@@ -69,10 +72,11 @@ export function judgeSegment({ text, kind, m, heard, driftReasons = [] }, cfg) {
   return { pass: reasons.length === 0, reasons }
 }
 
-/** 한 요청의 조각 전부 판정. pieces=[{samples}], heard=[문자열|null]. */
+/** 한 요청의 조각 전부 판정. pieces=[{samples}], heard=[문자열|null]. 고유명사 말뭉치는 그 요청 대본 전체, 흔들림은 목소리별. */
 export function verifyRequest(req, pieces, rate, heard, cfg) {
   const ms = pieces.map((p, i) => metrics(p, rate, req.segments[i].text))
-  const base = req.segments.map((s, i) => judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i] }, cfg).pass)
-  const dr = drift(ms, cfg, base)
-  return req.segments.map((s, i) => ({ id: s.id, key: s.key, n: s.n, m: ms[i], heard: heard[i], ...judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], driftReasons: dr[i] }, cfg) }))
+  const names = properNouns(req.segments.map((s) => s.text))
+  const base = req.segments.map((s, i) => judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], names }, cfg).pass)
+  const dr = drift(ms, cfg, base, req.segments.map((s) => s.voice ?? null))
+  return req.segments.map((s, i) => ({ id: s.id, key: s.key, n: s.n, m: ms[i], heard: heard[i], ...judgeSegment({ text: s.text, kind: s.kind, m: ms[i], heard: heard[i], driftReasons: dr[i], names }, cfg) }))
 }

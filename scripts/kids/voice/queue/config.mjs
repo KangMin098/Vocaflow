@@ -21,7 +21,7 @@ export const FALLBACK = Object.freeze({
   guide_lines_per_request: 20, // 이끎 영어 문장 한 요청에
   transcribe_batch: 10, // 받아 적기 한 번에 조각 수
   max_voices_per_request: 2,
-  sentences_per_request_max: 20, // 첫날 확인: 문장 10 은 10/10, 49 이상은 긴 쉼이 줄어 무음 자르기 실패
+  sentences_per_request_max: 14, // 첫날 확인: 문장 10 은 10/10, 49 이상은 긴 쉼이 줄어 무음 자르기 실패 · 12-19 실측 15~20문장 exact 33% vs 11~14문장 75% → 14
   silence_fallback_seconds: [0.5, 0.8], // 무음 조각 수가 문장 수와 안 맞으면 차례로 다시 자른다
   per_segment_style: true, // 첫날 확인 2가 「조각 수만큼 센다」면 false — 이야기 낭독도 책 한 줄 연출 하나로
   pause_mark: '<long pause>',

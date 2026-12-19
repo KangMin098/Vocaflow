@@ -157,20 +157,116 @@ export function toWav(pcm, rate = 24000) {
   return { wav: Buffer.concat([header, data]), seconds: body.length / rate, lead: start / rate }
 }
 
-// 영·미 철자 차이(grey/gray 등)와 숫자 표기(three/3)는 같은 발음이라 일치로 본다.
-const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
-export const normalize = text => text.toLowerCase().normalize('NFC').replace(/\bgrey\b/g, 'gray').replace(/\bcolour/g, 'color')
-  .replace(/\bfavourite(s?)\b/g, 'favorite$1')
-  // 붙임표로 이어진 수(twenty-one)는 바꾸지 않는다 — 바꾸면 「201」과 잘못 일치한다(독립 검토 지적).
-  .replace(/(?<![-\w])[a-z]+(?![-\w])/g, w => { const n = NUMBER_WORDS.indexOf(w); return n < 0 ? w : String(n) }).replace(/[^\p{L}\p{N}]+/gu, '')
-/** 받아 적은 말이 대본과 같은가(문장부호·띄어쓰기·대소문자 무시, 한국어는 한두 글자 오차 허용). */
-export function sameSpeech(expected, heard, lang) {
+// 받아 적기 판정 정규화(2026-12-19 실패 196 분석 N1·N2·N4 — scripts/kids/voice/queue/analysis/fail-20261219.json).
+// 같은 소리를 다르게 적은 표기만 맞춘다: 축약형·둥근 따옴표(N1), 영·미 철자(N2), 늘인 글자·숫자 표기(N4).
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 }
+// N1 축약형 — 양쪽을 펼친다. 's 는 「is」가 확실한 대명사·의문사 뒤만(소유격 Mama's 는 그대로).
+const CONTRACTIONS = [
+  [/\blet's\b/g, 'let us'], [/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'can not'], [/\bshan't\b/g, 'shall not'],
+  [/(?<=\p{L})n't\b/gu, ' not'], [/(?<=\p{L})'re\b/gu, ' are'], [/(?<=\p{L})'ll\b/gu, ' will'], [/(?<=\p{L})'ve\b/gu, ' have'], [/\bi'm\b/g, 'i am'],
+  [/\b(it|that|what|where|who|there|here|he|she|how|when|why|this|everyone|everything|nothing|something|someone|somebody|nobody)'s\b/g, '$1 is'],
+]
+// N2 영·미 철자 — 영국 쪽을 미국 쪽으로. 낱말 머리에서만(hour·four·rise·promise 같은 낱말은 목록에 없어 그대로).
+const SPELLINGS = [
+  [/\bgrey/g, 'gray'], [/\bcos(y|ier|iest|ily|iness)\b/g, 'coz$1'], [/\bpyjama/g, 'pajama'], [/\baeroplane/g, 'airplane'], [/\btyre(s?)\b/g, 'tire$1'],
+  [/\bjewell?ery\b/g, 'jewelry'], [/\bmould/g, 'mold'], [/\bmoustache/g, 'mustache'], [/\bplough/g, 'plow'], [/\bdoughnut/g, 'donut'], [/\bsceptic/g, 'skeptic'],
+  [/\bcatalogue/g, 'catalog'], [/\bprogramme/g, 'program'], [/\bageing\b/g, 'aging'], [/\b(defen|offen|licen|preten)ce(s?)\b/g, '$1se$2'], [/\bpractis/g, 'practic'],
+  [/\b(colo|flavo|neighbo|behavio|hono|humo|harbo|labo|favo|rumo|armo|vapo|odo|savo|parlo|endeavo|splendo|cando|clamo|glamo|rigo|tumo|vigo)ur/g, '$1r'],
+  [/\b(cent|met|theat|lit|fib|calib|somb|spect|lust|kilomet|centimet|millimet|manoeuv)re(s?)\b/g, '$1er$2'],
+  [/\b(travel|cancel|label|model|level|signal|fuel|quarrel|marvel|jewel|dial|tunnel|total|counsel|channel|shovel|snorkel|pedal|panel|rival|duel|equal)l(ed|ing|er|ers|ous)\b/g, '$1$2'],
+  [/\b(real|organ|recogn|apolog|categor|memor|emphas|summar|minim|maxim|optim|critic|special|standard|personal|visual|civil|colon|familiar|final|harmon|hospital|immun|legal|mobil|modern|neutral|normal|public|social|symbol|sympath|util|agon|author|capital|character|fertil|global|ideal|magnet|material|moral|patron|polar|popular|stabil|steril|theor|tranquil|energ|fantas|item|terror|vandal|vocal|central|natural|motor|priorit)is(e|es|ed|ing|ation|ations|er|ers)\b/g, '$1iz$2'],
+  [/\b(anal|paral|catal)ys(e|es|ed|ing)\b/g, '$1yz$2'],
+]
+const WORD_NUMBERS = new Map([...NUMBER_WORDS.map((w, i) => [w, String(i)]), ...Object.entries(TENS).map(([w, n]) => [w, String(n)])])
+/** 정규화한 낱말 목록(소문자·표기 맞춤). normalize 는 이것을 붙인 것 — 띄어쓰기·문장부호는 비교하지 않는다. */
+export function normalizeWords(text) {
+  let t = String(text ?? '').toLowerCase().normalize('NFC').replace(/[‘’ʼ`´]/g, "'")
+  for (const [re, to] of CONTRACTIONS) t = t.replace(re, to)
+  for (const [re, to] of SPELLINGS) t = t.replace(re, to)
+  // N4 늘인 글자: 같은 글자 셋 이상은 둘로(shhh→shh, hmmm→hmm), 「쉿」「흠」은 한 꼴로.
+  t = t.replace(/(\p{L})\1{2,}/gu, '$1$1').replace(/\bs+h+\b/g, 'shh').replace(/\bh+m+\b/g, 'hmm')
+  // N4 수: 붙임표·띄어 쓴 두 자리 수(twenty-one·twenty one)는 통째로 21 — 「201」과는 여전히 다르다.
+  t = t.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[-\s](one|two|three|four|five|six|seven|eight|nine)\b/g, (_, a, b) => String(TENS[a] + NUMBER_WORDS.indexOf(b)))
+  // 홀로 선 수 낱말만 숫자로(someone·one-way 처럼 붙은 것은 그대로).
+  t = t.replace(/(?<![-\w])[a-z]+(?![-\w])/g, (w) => WORD_NUMBERS.get(w) ?? w)
+  return t.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+}
+export const normalize = (text) => normalizeWords(text).join('')
+
+/**
+ * N3 고유명사 말뭉치: 대본(그 요청의 문장들)에서 문장 첫머리가 아닌 자리에 첫 글자 대문자로만 나오고
+ * 소문자로는 한 번도 나오지 않는 낱말. 전부 대문자(WHEELS)·한 글자(I)·문장 첫머리 대문자는 셈에 넣지 않는다.
+ * 반환 Set(소문자).
+ */
+export function properNouns(texts) {
+  const cap = new Set(), low = new Set()
+  for (const raw of texts ?? []) {
+    const t = String(raw ?? '').normalize('NFC')
+    for (const m of t.matchAll(/\p{L}+/gu)) {
+      const w = m[0]
+      if (/^\p{Ll}/u.test(w)) { low.add(w.toLowerCase()); continue }
+      if (w.length < 2 || !/^\p{Lu}\p{Ll}/u.test(w)) continue
+      const before = t.slice(0, m.index).replace(/\s+$/u, '')
+      // 첫머리: 글 처음, 문장 끝(. ! ? …) 뒤, 따옴표·괄호·쌍점·줄표·붙임표·아포스트로피 바로 뒤.
+      if (!before || /[.!?…:;"“”‘’'(\[—–-]$/u.test(before)) continue
+      cap.add(w.toLowerCase())
+    }
+  }
+  return new Set([...cap].filter((w) => !low.has(w)))
+}
+
+/** 자음 뼈대: 모음·y·h 를 빼고 겹자음은 하나로(Saroeun→srn, Sarun→srn · Socheat→sct, Soji→sj). */
+export const consonantSkeleton = (w) => String(w).replace(/[aeiouyh]/g, '').replace(/(.)\1+/g, '$1')
+
+/**
+ * 이름 낱말만 자음 뼈대로 견준다(N3). 대본 낱말을 이름 덩이(이어진 이름 낱말)와 글자 덩이로 나누고, 글자 덩이는
+ * 받아 적은 글과 글자 그대로 같아야 한다. 이름 덩이 자리의 받아 적은 글은 뼈대가 같고 길이가 비슷해야 한다.
+ */
+function sameWithNames(expected, heardCompact, names) {
+  const chunks = []
+  for (const w of normalizeWords(expected)) {
+    const kind = names.has(w) ? 'name' : 'lit'
+    const last = chunks[chunks.length - 1]
+    if (last && last.kind === kind) last.text += w
+    else chunks.push({ kind, text: w })
+  }
+  if (!chunks.some((c) => c.kind === 'name')) return false
+  const seen = new Set()
+  const go = (ci, pos) => {
+    if (ci === chunks.length) return pos === heardCompact.length
+    const memo = `${ci}:${pos}`
+    if (seen.has(memo)) return false
+    seen.add(memo)
+    const c = chunks[ci]
+    if (c.kind === 'lit') return heardCompact.startsWith(c.text, pos) && go(ci + 1, pos + c.text.length)
+    const want = consonantSkeleton(c.text)
+    const slack = Math.max(2, Math.ceil(c.text.length / 3))
+    for (let end = pos + 1; end <= heardCompact.length; end++) {
+      const x = heardCompact.slice(pos, end)
+      if (x.length > c.text.length + slack) break
+      if (x.length < c.text.length - slack) continue
+      const ok = want ? consonantSkeleton(x) === want : x === c.text
+      if (ok && go(ci + 1, end)) return true
+    }
+    return false
+  }
+  return go(0, 0)
+}
+
+/**
+ * 받아 적은 말이 대본과 같은가(문장부호·띄어쓰기·대소문자·축약형·영미 철자·늘인 글자·숫자 표기 무시, 한국어는 한두 글자 오차 허용).
+ * opts.names(properNouns 결과)가 있으면 그 이름 낱말만 자음 뼈대로 견준다 — 일반 낱말은 그대로 엄격하다.
+ */
+export function sameSpeech(expected, heard, lang, opts = {}) {
   const a = normalize(expected), b = normalize(heard)
   if (a === b) return true
-  if (lang !== 'ko') return false
-  const d = Array.from({ length: b.length + 1 }, (_, j) => j)
-  for (let i = 1; i <= a.length; i++) { let prev = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const tmp = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = tmp } }
-  return d[b.length] <= Math.floor(a.length * 0.05)
+  if (lang === 'ko') {
+    const d = Array.from({ length: b.length + 1 }, (_, j) => j)
+    for (let i = 1; i <= a.length; i++) { let prev = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const tmp = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = tmp } }
+    return d[b.length] <= Math.floor(a.length * 0.05)
+  }
+  return opts.names?.size ? sameWithNames(expected, b, opts.names) : false
 }
 
 export async function speak(clip, models, key) {
