@@ -1,0 +1,716 @@
+{
+ "reviewer": {
+  "kind": "ai_review",
+  "ai_model": "claude-sonnet",
+  "independent_of": "claude-opus-5-5 producers"
+ },
+ "reviewed_at": "2026-12-19",
+ "method": "원문 쪽 글·삽화를 DB(library_books)에서 직접 읽고, 질문 선택지 삽화는 내려받아 직접 보고 판정(제작 쪽 why_ko 판단은 복제하지 않음). page_words 는 원문 쪽 글과 전 쪽 일치 확인. 사람 검수 아님.",
+ "global_findings": [
+  "모든 76권의 page_words 텍스트는 원문 쪽 글과 일치(쪽 수·글 동일).",
+  "삽화 지시 정확도: 228개 질문 중 정답 쪽이 본문·그림으로 맞는 것 대부분 통과. 정답이 틀린 질문은 없고 모호함(분별 약함)이 major 3권.",
+  "page_words 토큰화가 curly 아포스트로피(’)에서 단어를 쪼개 s, t, m 같은 단일 문자 토큰이 만들어짐(약 36권: It’s→it,s / don’t→don,t). 낱말 목록·단어 노출에 쓰기 전 contraction 처리 필요.",
+  "낱말/그림 나열형 책(Fruits and Vegetables, Our home, Face, How Do You Feel?)의 allowed_sentences 는 책 글에 없는 틀 문장(\"It is a pumpkin.\", \"This is the kitchen.\", \"I feel happy.\")이다. 의도된 스캐폴드면 무시, 원문 문장만 허용하는 규칙이면 정리 필요.",
+  "질문 영어는 모두 짧고 초등 1단계로 적절. 다만 stage 1 로 분류된 일부 책(Baby Mosquito, Who Took My Shoe?, The Royal Toothache, Disobedience!, My Special Hair 등)은 원문 쪽 글이 길고 어휘가 어렵다(제작 판단 밖의 선정 이슈).",
+  "보호자 한국어(talkKo/missionKo)는 76권 모두 자연스럽고 정확하며 부적절 내용 없음. COVID-19(Keeping Clean)·불 다루기(Fire)는 교육적 맥락이며 Fire 에 어른 동반 문구 있음."
+ ],
+ "distribution": {
+  "pass": 60,
+  "major": 3,
+  "minor": 13
+ },
+ "items": [
+  {
+   "bookId": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "slice": "s1b",
+   "title": "How do you want your eggs?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "81f89d13-c1cb-41e1-a392-8875b9d94950",
+   "slice": "s1b",
+   "title": "Baby Mosquito",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "slice": "s1b",
+   "title": "Trees",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+   "slice": "s1b",
+   "title": "Lost and Found",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "\"Where is the child looking now?\" 는 \"now\"가 모호하다. 3쪽(상자에 머리를 넣음)과 6쪽(의자 뒤에서 의자 밑을 찾음)이 모두 아이가 무언가를 찾는 장면이라 그림만으로 정답이 하나로 정해지지 않는다. 근거 문구 \"Not in the box\"도 질문에 없다.",
+     "fix_suggestion": "\"Which picture shows the child looking in the box?\" 로 바꾸거나 6쪽을 아이가 찾지 않는 장면(1쪽·7쪽 등)으로 교체."
+    },
+    {
+     "field": "page_words",
+     "index": 4,
+     "problem": "원문 오타 \"l have looked\"(소문자 L) 때문에 단어 \"l\" 이 낱말로 들어감.",
+     "fix_suggestion": "단일 문자 토큰 \"l\" 제외."
+    }
+   ]
+  },
+  {
+   "bookId": "86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a",
+   "slice": "s1b",
+   "title": "A Very Tall Man",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+   "slice": "s1b",
+   "title": "Everyone Eats",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "88fc47ae-f153-421b-a823-87ddef9b3117",
+   "slice": "s1b",
+   "title": "Maggy and Doris the Cat",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "89029426-c127-407f-ba7d-ab1cce075831",
+   "slice": "s1b",
+   "title": "Who Took My Shoe?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "\"What flew away with the shoe?\" 는 신발이 실제로 날아갔다고 전제하지만 7쪽은 \"Maybe a bird picked it up…\" 라는 추측이다(신발은 끝에 룽기가 찾아 둠). 그림은 새가 신발을 물고 있어 정답은 하나지만 사실을 잘못 가르칠 수 있다.",
+     "fix_suggestion": "\"Which picture shows a bird with the shoe?\" 로 변경."
+    }
+   ]
+  },
+  {
+   "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+   "slice": "s1b",
+   "title": "A house for Mouse",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
+   "slice": "s1b",
+   "title": "Lazy Anansi",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "slice": "s1b",
+   "title": "The Rainbow",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "slice": "s1b",
+   "title": "Knock! Knock! Knock!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "9068c946-3273-4d20-9850-ea5a2e941174",
+   "slice": "s1b",
+   "title": "My red ball",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"Who climbs to look for the ball?\" 의 \"climbs\" 는 12쪽 글(\"Where is my red ball now?\")에 없고 그림(사다리)에서만 나온다. 본문으로 답이 정해지지 않는다.",
+     "fix_suggestion": "\"Which picture shows the child with a ladder?\" 처럼 그림 묘사형으로 바꾸거나 12쪽 글에 맞는 질문(\"Where is my red ball now?\")으로."
+    }
+   ]
+  },
+  {
+   "bookId": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+   "slice": "s1b",
+   "title": "Can Duck Jump?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+   "slice": "s1b",
+   "title": "What type of teeth?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "9409cb46-cce8-4572-abbb-d423daa5a7de",
+   "slice": "s1b",
+   "title": "That’s Not Thabi, That’s a Hippopotamus",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "97fe6567-83e1-497e-9531-205a10f40e58",
+   "slice": "s1b",
+   "title": "Bobby falls",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "98c15dac-6d2c-4081-bc58-0072dd474453",
+   "slice": "s1b",
+   "title": "Selemeng's cats",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "slice": "s1b",
+   "title": "What Is It?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "\"Who has a long trunk?\" 1쪽 그림은 코끼리가 아니라 긴 주둥이·긴 분홍 혀를 가진 동물이라 \"trunk\"로 읽히는지 불확실(저신뢰). 오답(부엉이·파란 원숭이)과는 확실히 다르다.",
+     "fix_suggestion": "혀가 아닌 코로 읽히지 않으면 질문을 \"Who has a long tail?\" 류의 확실한 특징으로 교체 검토."
+    }
+   ]
+  },
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "slice": "s1b",
+   "title": "The Box",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "a0879b4f-810c-470f-ac7d-037d25b54206",
+   "slice": "s1b",
+   "title": "Types of shoes",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "a2b28136-e43a-44f0-bba5-a86c5c6f0eb1",
+   "slice": "s1b",
+   "title": "Cheep Cheep Drip Drip",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "slice": "s1b",
+   "title": "Is it salt or sugar",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"making breakfast\" 정답 1쪽(아빠와 아이가 부엌에서 요리)과 3쪽(아이가 냄비 앞에서 죽 그릇을 듦)이 모두 아침 식사 준비로 읽힐 수 있다.",
+     "fix_suggestion": "3쪽 대신 아빠가 나오지 않는 장면이 아닌 확실한 오답(예: 6쪽 + 5쪽)으로 구성."
+    }
+   ]
+  },
+  {
+   "bookId": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+   "slice": "s1b",
+   "title": "Listen to my body",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+   "slice": "s1b",
+   "title": "Who is Faster?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "a95a8569-cf54-4828-b4ad-d1297a36dd14",
+   "slice": "s1b",
+   "title": "Buttons",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ad41a3ae-05e5-4069-8d56-63500541b120",
+   "slice": "s1b",
+   "title": "Animals, Animals",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+   "slice": "s1b",
+   "title": "Who is our friend?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "af176340-f002-487a-bd62-8d0fcc6c52e7",
+   "slice": "s1b",
+   "title": "I Hate Winter",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 4,
+     "problem": "5쪽 더듬는 말 \"r-r-ride\", \"b-b-bicycle\" 에서 단일 문자 토큰 r·b 가 낱말로 들어감.",
+     "fix_suggestion": "단일 문자 토큰 제외."
+    }
+   ]
+  },
+  {
+   "bookId": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+   "slice": "s1b",
+   "title": "This is Mara's family",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024",
+   "slice": "s1b",
+   "title": "Going Places",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+   "slice": "s1b",
+   "title": "Soccer skills",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "slice": "s1b",
+   "title": "It Wasn’t Me!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+   "slice": "s1b",
+   "title": "Is There Anyone Like Me?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "b610a058-76d0-46f2-af07-064fd7e37a90",
+   "slice": "s1b",
+   "title": "One fruit, two fruits",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "slice": "s1b",
+   "title": "A Day Out",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 1,
+     "problem": "원문 쪽 글이 어순이 섞여 있음(\"me! Wait for\"). page_words 는 원문과 같지만 학습자·낭독에 쓰면 깨진 문장이다.",
+     "fix_suggestion": "\"Wait for me!\" 로 쪽 글 보정 뒤 사용하거나 해당 쪽을 질문·낭독에서 제외."
+    },
+    {
+     "field": "page_words",
+     "index": 7,
+     "problem": "원문 쪽 글 \"I had a . good day\" 어순 오류.",
+     "fix_suggestion": "\"I had a good day.\" 로 보정."
+    }
+   ]
+  },
+  {
+   "bookId": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+   "slice": "s1b",
+   "title": "Abby and Layla",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ba9c8f31-9939-45fb-b766-a6448f316163",
+   "slice": "s1b",
+   "title": "Clever Pig",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "baddfef6-9fd9-4c2f-826d-869d0b8069d9",
+   "slice": "s1b",
+   "title": "Run, Run, Run!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "bafd3447-4b64-46a1-a924-13d8ff3049bc",
+   "slice": "s1b",
+   "title": "Fruits and Vegetables",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+   "slice": "s1b",
+   "title": "Aaloo-Maaloo-Kaaloo",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "\"Who is collecting vegetables?\" 5쪽 그림에도 마알루가 바구니를 들고 있어 1쪽(채소 따는 장면)과 구분이 약하다.",
+     "fix_suggestion": "5쪽 대신 바구니가 없는 장면(예: 4쪽·6쪽)으로 오답 교체."
+    }
+   ]
+  },
+  {
+   "bookId": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
+   "slice": "s1b",
+   "title": "Hello",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+   "slice": "s1b",
+   "title": "What’s In The Pot?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "c7232226-1e71-44fd-96ea-c6f72e323683",
+   "slice": "s1b",
+   "title": "The Bee and the Elephant",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+   "slice": "s1b",
+   "title": "Can We Eat a Rainbow?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+   "slice": "s1b",
+   "title": "Keeping Clean",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+   "slice": "s1b",
+   "title": "A Beautiful Day",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "cecc5f26-cade-4f2a-9623-4c70db9330fe",
+   "slice": "s1b",
+   "title": "Woof-woof!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "d21a7da3-4ae7-413b-bfbd-fd6659e502f1",
+   "slice": "s1b",
+   "title": "Catch That Cat!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+   "slice": "s1b",
+   "title": "My Special Hair",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+   "slice": "s1b",
+   "title": "How Do You Feel?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
+   "slice": "s1b",
+   "title": "My Egg",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+   "slice": "s1b",
+   "title": "Julia Loves Books",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+   "slice": "s1b",
+   "title": "Ga-Mohana – The Hill of Wonders",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 8,
+     "problem": "원문 \"T his stone\" 띄어쓰기 오류로 단어 \"t\", \"his\" 분리.",
+     "fix_suggestion": "\"This\" 로 보정."
+    },
+    {
+     "field": "page_words",
+     "index": 9,
+     "problem": "10쪽 글이 \"Ga-Mohana really is a Hill of\" 에서 끊김(그림에는 Wonders).",
+     "fix_suggestion": "\"Hill of Wonders\" 로 보정 후 사용."
+    }
+   ]
+  },
+  {
+   "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "slice": "s1b",
+   "title": "What shall I use to travel?",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"Which picture shows a boat?\" 오답 6쪽(여러 탈것 콜라주)에도 위쪽에 큰 배·작은 배가 그려져 있고, 정답 14쪽은 부두 위 세 사람이 주 피사체이고 배는 오른쪽 아래에 일부만 보인다. 그림만으로 정답이 확실히 하나로 정해지지 않는다.",
+     "fix_suggestion": "6쪽을 배가 없는 쪽(예: 12쪽 자전거·16쪽 트랙터 제외한 다른 쪽)으로 교체하고, 정답 14쪽보다 배가 뚜렷한 쪽이 있으면 그쪽을 사용."
+    }
+   ]
+  },
+  {
+   "bookId": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+   "slice": "s1b",
+   "title": "The Royal Toothache",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "slice": "s1b",
+   "title": "I Am Not Afraid!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "3쪽 고양이가 수풀 무늬에 숨어 왼쪽 아래 일부만 보여 어린 학습자가 찾기 어렵다(정답은 하나).",
+     "fix_suggestion": "가능하면 고양이가 더 크게 보이는 쪽을 정답으로 쓰거나 난이도를 감안해 유지."
+    }
+   ]
+  },
+  {
+   "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
+   "slice": "s1b",
+   "title": "Going to the city",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+   "slice": "s1b",
+   "title": "We Visit Siem Reap",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+   "slice": "s1b",
+   "title": "Who Ate My Hat?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+   "slice": "s1b",
+   "title": "Who's That Baby?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e71836df-f36a-4724-b618-a8806812fa04",
+   "slice": "s1b",
+   "title": "Disobedience!",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"Which picture shows the farmer with the animals at sleep time?\" 세 장(1·4·9쪽) 모두 농부와 동물이 같은 마당에 있고 \"sleep time\" 을 나타내는 단서가 그림에 없다. 질문 문장도 어색하다. 그림만으로 정답이 정해지지 않는다.",
+     "fix_suggestion": "질문을 본문이 정하는 행동으로 바꾼다(예: \"Which picture shows the farmer with a whip?\" 3쪽/4쪽 등 그림 차이가 확실한 쪽)."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "12쪽(우리 안에 웅크린 돼지) 정답은 맞지만 오답 5·7쪽에도 돼지가 같은 마당에 보여 구분이 약하다. 정답 근거가 \"ready for bed\" 자세인지 어린이에게 분명하지 않다.",
+     "fix_suggestion": "돼지가 보이지 않는 쪽을 오답으로 사용하거나 \"Where is Piggy?\" 류 질문으로 변경."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "2쪽 정답은 맞으나 오답 6·8쪽에도 농부가 팔을 올린 같은 마당 장면이 이어져 구분이 약하다(돼지가 2쪽에서만 크게 보임).",
+     "fix_suggestion": "오답에 돼지가 안 보이는 쪽이 있으면 그것으로 교체."
+    }
+   ]
+  },
+  {
+   "bookId": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+   "slice": "s1b",
+   "title": "Azizi the doll",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "slice": "s1b",
+   "title": "I don’t want to go to sleep!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 6,
+     "problem": "7쪽 원문 글이 \"h\" 한 글자뿐(그림 속 대사 추출 누락). 단어 \"h\" 가 낱말로 들어감.",
+     "fix_suggestion": "7쪽은 글 없는 쪽으로 처리하거나 쪽 글 보정."
+    },
+    {
+     "field": "page_words",
+     "index": 9,
+     "problem": "10쪽 \"Draw your dreams here.\" 는 그리기 활동 안내문이라 이야기 쪽 글이 아니다.",
+     "fix_suggestion": "낱말 집계에서 제외."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 1,
+     "problem": "\"I don't want to go to sleep!\" 는 그림 속 말풍선 문장이며 쪽 글에는 없다(3쪽 글은 Goodnight만).",
+     "fix_suggestion": "쪽 글에 있는 문장만 허용하거나 근거 쪽을 명시."
+    }
+   ]
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "slice": "s1b",
+   "title": "Coding Is Everywhere",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 0,
+     "problem": "1쪽은 제목·작가 정보(\"Coding Is Everywhere Author…\"), 17쪽은 웹 주소라 본문 낱말이 아니다.",
+     "fix_suggestion": "page_words 에서 1쪽·17쪽 제외."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"boy with a computer\" 정답 15쪽은 태블릿을 든 소년이다. 9쪽 그림에는 노트북과 소년이 같이 있어 \"computer\" 기준으로 약간 모호하다.",
+     "fix_suggestion": "\"Which picture shows a boy with a tablet?\" 또는 9쪽 대신 노트북·소년이 없는 쪽으로 교체."
+    }
+   ]
+  },
+  {
+   "bookId": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+   "slice": "s1b",
+   "title": "Annoying mosquito",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 4,
+     "problem": "5쪽 철자 말놀이 \"o-n-l-y m-e\" 에서 단일 문자 o,n,l,y,m,e 가 낱말로 들어감.",
+     "fix_suggestion": "단일 문자 토큰 제외."
+    }
+   ]
+  },
+  {
+   "bookId": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
+   "slice": "s1b",
+   "title": "\"My Fish!\" \"No, My Fish!\"",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+   "slice": "s1b",
+   "title": "I Dabble, Waddle, Wiggle, Quack",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+   "slice": "s1b",
+   "title": "Our home",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+   "slice": "s1b",
+   "title": "Teacher Akinyi",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+   "slice": "s1b",
+   "title": "I Like to Read",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+   "slice": "s1b",
+   "title": "Fire",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+   "slice": "s1b",
+   "title": "Alake loves visitors",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"Which picture shows the two mothers together?\" 본문에서 하산 부인이 엄마라는 표현은 없다(\"Alake's mum\" 와 \"Mrs Hassan\"). 그림은 확실히 구분된다.",
+     "fix_suggestion": "\"Which picture shows Alake's mum and Mrs Hassan?\" 로 변경."
+    }
+   ]
+  },
+  {
+   "bookId": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+   "slice": "s1b",
+   "title": "Hide-and-Seek",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+   "slice": "s1b",
+   "title": "When Mama is Away",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "fe881492-7c15-4aaa-8670-4f6d3d79952d",
+   "slice": "s1b",
+   "title": "Face",
+   "verdict": "pass",
+   "issues": []
+  }
+ ]
+}
