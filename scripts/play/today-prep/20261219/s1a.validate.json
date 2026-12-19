@@ -1,0 +1,783 @@
+{
+ "slice": "s1a",
+ "checked_at": "2026-12-19T10:44:41.804Z",
+ "pass": 66,
+ "fail": 0,
+ "skipped": 6,
+ "results": [
+  {
+   "bookId": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+   "title": "Visiting grandmother",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "02b2a7e2-1ecd-4f38-8ea5-d242e93e7d9c",
+   "title": "The Greedy Mouse",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "03ddf053-e972-4518-a73f-9f164dbde336",
+   "title": "Bako goes hunting",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+   "title": "The Great Tidy Up",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "0a8f8486-2705-4c86-a075-9db2e40d0ff5",
+   "title": "Leela Learns to Ride!",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+   "title": "Beam's break from brushing",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+   "title": "My school clothes",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+   "title": "Why Frog is so ugly",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "0cf29784-ccba-4392-a6f9-a713e44da64c",
+   "title": "It’s MY book!",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "11d3c43c-25fe-494b-b1f7-78cb4ac10dce",
+   "title": "Festival Food: Aalum",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
+   "title": "Gagan Visits Kamal",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "161650de-9cbc-4c32-a96b-98768c7badf7",
+   "title": "Granddad is Sick",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+   "title": "Colours",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+   "title": "Shhhhh!",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+   "title": "Rain",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+   "title": "Namu's bicycle",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+   "title": "How the Insects Got Their Colors",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "19e020eb-4813-47cd-b602-a54854dcc72f",
+   "title": "Muna and Milan's Game",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+   "title": "What's Ameena Up To?",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "title": "Eat Fruit of All Colours!",
+   "status": "skipped",
+   "reason": "fruit_book"
+  },
+  {
+   "bookId": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+   "title": "Cat & Dog and the Hat",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "1ce1b505-7d8e-47e7-a05a-802a4ff154a3",
+   "title": "The fish that couldn’t swim",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+   "title": "I Want That One!",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+   "title": "Turtle Dove",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "21f776d3-0004-46fd-80f4-e5da72b4e621",
+   "title": "The 3 Doof-Doofs",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+   "title": "Water",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+   "title": "Bathtub Safari",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "title": "Where Is...?",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+   "title": "Funny story",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "title": "Seven Colours in a Rainbow",
+   "status": "skipped",
+   "reason": "stem_ten"
+  },
+  {
+   "bookId": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+   "title": "Fat King Thin Dog",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "title": "Samoosas!",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "title": "Dudu’s Hat",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+   "title": "Jock and Me",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "3c9e9117-850c-4218-9c85-11d08aa7fef2",
+   "title": "The staring game",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+   "title": "Ah! Football!",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+   "title": "Safety",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+   "title": "Wiggle Jiggle",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "41147272-6773-4441-99dd-b742efded9d9",
+   "title": "Farm animals",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "469c59e5-a452-4d51-ae6f-398794bade2b",
+   "title": "Come stay with me",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+   "title": "Cow with one horn",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+   "title": "Where is my bat?",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "48fec0bc-6451-4e6e-b8c3-991843cd37ef",
+   "title": "How far?",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+   "title": "We Are All Nepali",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+   "title": "Tools for Rice Farming",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "50b0d840-42a3-40e3-9e54-d92c167367a4",
+   "title": "Body",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+   "title": "Let’s Party!",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+   "title": "Everyone is Different",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "title": "Monkey business",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+   "title": "Cat & Dog: Dog Is Cold",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "status": "skipped",
+   "reason": "existing_questions"
+  },
+  {
+   "bookId": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+   "title": "Who is big?",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+   "title": "My cat is hiding",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "title": "Whose Voice is This?",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+   "title": "Where is Thabo?",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "631d996a-2584-4b27-ab8a-3d721da35368",
+   "title": "Senses",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+   "title": "Come back, cat!",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+   "title": "The Lion Runs and the Cow Walks",
+   "status": "skipped",
+   "reason": "next_four"
+  },
+  {
+   "bookId": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+   "title": "What Are They Doing?",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+   "title": "I love forests",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "title": "How to Tame a Monster",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "title": "Now I've Got You!",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+   "title": "What are you doing?",
+   "status": "skipped",
+   "reason": "next_four"
+  },
+  {
+   "bookId": "6e6c6cad-6877-4570-9412-64458bfddba3",
+   "title": "Ariana wants to visit Kenya",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "7599d2a0-2404-4cad-8826-da6ee0288391",
+   "title": "The Red Raincoat",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+   "title": "Run Rabbit run!",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+   "title": "Palm tree",
+   "status": "skipped",
+   "reason": "next_four"
+  },
+  {
+   "bookId": "7d1d7aea-2e30-4ec5-9b06-52462948b18c",
+   "title": "Baby Babble",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+   "title": "Tikky! Boom! Tish!",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  }
+ ]
+}
