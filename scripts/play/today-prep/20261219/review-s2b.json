@@ -1,0 +1,979 @@
+{
+ "reviewer": {
+  "kind": "ai_review",
+  "ai_model": "claude-sonnet",
+  "independent_of": "claude-opus-5-5 producers"
+ },
+ "note": "원문은 DB(library_books.illustrations)에서, 질문 선택지 삽화는 직접 보고 판정. retell 전용 쪽 일부 삽화는 미제공이라 글만 대조. page_words 는 숫자 토큰 제외 외 원문 일치(fa183e0e p8 28th→th 1건 제외). 사람 검수 아님.",
+ "items": [
+  {
+   "bookId": "80bd46bd-8071-477f-b051-0295c1e1a014",
+   "title": "The Drawing Game",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "81d6bbec-84f2-4495-ae80-e98247108071",
+   "title": "Nema buys thread",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 정답 그림(11쪽)은 노점 안에서 남자와 마주한 장면이라 정답인 실(thread)이 그림에 보이지 않는다. 오답 그림(9쪽 나무 상자=체, 10쪽 빵)은 물건이 분명해서 그림만 보면 '물건 vs 가게'로 소거법 풀이가 된다.",
+     "fix_suggestion": "실이 보이는 쪽을 쓰거나 질문을 'Where does Nema buy thread?'처럼 가게 장면과 맞는 문장으로 바꾼다."
+    }
+   ]
+  },
+  {
+   "bookId": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+   "title": "Tone’s Big Drop",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+   "title": "Grandpa Farouk’s Garden",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "87dd160c-4b51-45f1-ba6c-ee1c8243eb51",
+   "title": "It's All the Cat's Fault!",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'It's all the ___'s fault!' 에 dog·monkey를 넣으면 원문에서 말하는 사람이 탓하는 대상은 cat 하나뿐이라 책 내용과 어긋난 문장이 된다.",
+     "fix_suggestion": "slot을 cat 하나로 두거나, 'The ___ eats the ...' 같이 dog·monkey가 실제로 한 행동 틀로 바꾼다."
+    }
+   ]
+  },
+  {
+   "bookId": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+   "title": "When We Are Home",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "DB 원문 쪽 글 1~5쪽 끝에 쪽번호 잔재 '2/7','3/7','4/7','5/7','6/7'이 붙어 있다.",
+     "fix_suggestion": "쪽 글에서 ' n/7' 꼬리를 제거한다."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'Our home smells like ___.' 의 slot에 tea가 있는데 원문에서 tea는 냄새가 아니라 'sip tea'(마시기)다.",
+     "fix_suggestion": "slot을 flowers, jackfruit 로 줄인다."
+    }
+   ]
+  },
+  {
+   "bookId": "88e1b262-12cf-439e-a051-f388be3c40d8",
+   "title": "Avani and the Pea Plant",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+   "title": "Topsy Turvy",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8e39e46a-c228-4a3e-ae32-beea952019a8",
+   "title": "Auntie Boi’s Gift",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+   "title": "Where is the kitten?",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "97e546ff-c82b-4da0-8bce-675718f87812",
+   "title": "Brave Bora",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "98f28883-74ec-4356-8666-dc444f22f4ab",
+   "title": "Why Hippos Have No Hair",
+   "slice": "s2b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Q1 'Who is walking by the riverside?' 는 정답이 하나로 정해지지 않는다. 1쪽 토끼도, 2쪽 하마(원문 'Hippo was there too, going for a stroll')도 강가를 걷는 장면이라 선택지 2쪽(하마가 강가에서 풀을 먹음)도 정답으로 읽힌다.",
+     "fix_suggestion": "질문을 'Which picture shows Rabbit by the river?' 처럼 한 인물로 못박거나, 오답 선택지를 하마가 나오지 않는 쪽(예: 5쪽 불 장면, 8쪽)으로 교체한다."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "하마의 털이 불에 타는 복수 이야기이며 토끼가 기뻐하며 끝난다. 초등 2단계 대상으로는 약간 어둡다(부적절까지는 아님).",
+     "fix_suggestion": "talkKo에 '토끼의 행동이 옳았는지'를 이야기해 보도록 유도하는 문장을 유지하고, 필요하면 보호자 참고 한 줄을 더한다."
+    }
+   ]
+  },
+  {
+   "bookId": "9940464d-4438-4ed5-bb1e-23a3f586c95e",
+   "title": "Get Down, Rocky!",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "슬롯 'rooster'는 본문에서 'Rocky wanted to eat the ___' 형태가 아니라 '수탉을 먹으려 했다'는 별개 문장이고, 염소가 닭을 먹는다는 부자연스러운 동물 먹기 표현이 된다(수탉은 사실 풍향계 조각).",
+     "fix_suggestion": "slot 을 ['banana leaves','boxes'] 로 줄이고 rooster 는 제거."
+    }
+   ]
+  },
+  {
+   "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "retell p13 은 이 책 자료에 삽화가 없고(제공 이미지는 p1~p6,p8,p9,p11) imageAlt 'Birds with many colourful feathers'를 삽화와 대조할 수 없다. 13쪽 글은 깃털 목록이다.",
+     "fix_suggestion": "삽화가 있는 쪽(예: p7 극락조 또는 p11)으로 바꾸거나 p13 삽화를 확인 후 alt 를 맞춘다."
+    }
+   ]
+  },
+  {
+   "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+   "title": "The Dream Pillow",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 'Who does the child tell about the dream?' 는 4쪽 글('I tell Mama about Pirate and Tree and Bear')에 dream 단어가 없고, 오답 그림 p3(이불 속 아이)·p10(빈 나무)은 인물 선택지로 약하다. 정답(Mama)은 p4 그림으로 정해지지만 그림 선택 문제로는 변별이 느슨하다.",
+     "fix_suggestion": "'Which picture shows the child telling Mama?' 로 바꾸기."
+    },
+    {
+     "field": "retell",
+     "index": 0,
+     "problem": "p2 keywords 에 teddy 가 있으나 p2 삽화에 곰 인형은 없다(해적 인형, 나무, 침대 속 아이).",
+     "fix_suggestion": "keywords 를 pirate,sword 로."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 1,
+     "problem": "'I tell Mama about the dream.' 은 본문('I tell Mama about Pirate and Tree and Bear.')과 다르다. 'We put stories in my pillow.' 도 본문은 'Can I put the stories in my pillow?' 질문형이다.",
+     "fix_suggestion": "'I tell Mama about Pirate and Tree and Bear.' 와 'A dream is a story.' 중심으로 정리."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo 가 '베개 밑'에 넣으라고 하지만 본문은 베개 '속(inside)'이다.",
+     "fix_suggestion": "'접은 종이를 베개 속(또는 곁)에 넣어 보세요'로."
+    }
+   ]
+  },
+  {
+   "bookId": "a2b6ac8f-e963-4452-8bae-c62e89db96be",
+   "title": "The Great Cake Contest",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "p8 keywords 'family' 는 p8 삽화(생각에 잠긴 럭키, 재료 목록)에 가족이 보이지 않는다. 가족은 p9 글.",
+     "fix_suggestion": "keywords 를 cake,ideas 로 바꾸거나 p9 로 쪽을 옮긴다."
+    }
+   ]
+  },
+  {
+   "bookId": "a307dc4e-b92d-44e1-bea1-0c6cb298294e",
+   "title": "Who Threw the Shoe?",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'Is this yours, ___?' 는 frog 에만 정확하다. ostrich 는 'Here's your shoe, ostrich', snake 는 'This shoe is yours, isn't it?' 로 본문 문형과 다르다.",
+     "fix_suggestion": "slot 을 ['frog'] 로 하거나 frame 을 'This shoe is yours, ___.' 등으로 맞춘다."
+    }
+   ]
+  },
+  {
+   "bookId": "a3f51da8-8d50-4b22-a311-ac996c5f448c",
+   "title": "Did You Steal My Chestnuts?",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "a6811909-b026-4dc1-9369-02ec2988f750",
+   "title": "A trip to the tap",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3(분홍 새 양동이) 오답 p11(노랑·파랑 병) 좌상단 모서리에 작은 분홍 양동이 장식이 보인다. 크기가 작고 정답 p8 의 큰 분홍 양동이와 구별되지만 엄격히는 오답 그림에 대상이 일부 보인다.",
+     "fix_suggestion": "p11 대신 분홍 양동이 장식이 없는 쪽(p5 외 p10·p12 등)을 오답으로 고려."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'She paints it ___.' 에서 yellow·blue 는 본문이 'paints their buckets yellow and blue' 라 문형이 약간 다르다.",
+     "fix_suggestion": "slot 을 ['pink'] 중심으로 하거나 frame 을 'The bucket is ___.' 로."
+    }
+   ]
+  },
+  {
+   "bookId": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+   "title": "Khalai talks to plants",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 오답 p7 에 풀밭의 작은 노란 꽃과 나비가 보여 '꽃' 대상이 약하게 보인다. 정답 p4 의 큰 꽃이 압도적이라 판별은 가능.",
+     "fix_suggestion": "p7 대신 꽃이 없는 쪽(p8 등)을 오답으로 쓰면 더 확실."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'Please ___, grow big.' 의 slot 'grass' 는 본문이 'Please grass, grow greener' 라 맞지 않는다.",
+     "fix_suggestion": "slot 에서 grass 제거(orange tree, tree 만)."
+    }
+   ]
+  },
+  {
+   "bookId": "a8d094fe-f44c-481b-aa70-d0bddce6214b",
+   "title": "Colorful Birds",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 0,
+     "problem": "p1 alt 'Grandfather Magic waves' 는 p1 삽화(붓을 든 할아버지, 흰 새들, 딱따구리)와 맞지 않는다(손 흔드는 장면 아님).",
+     "fix_suggestion": "alt 를 'Grandfather Magic holds a brush. The birds are white.' 로."
+    }
+   ]
+  },
+  {
+   "bookId": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
+   "title": "African Day at my School",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+   "title": "Akai's special mat",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "patterns 가 비어 있음(undefined).",
+     "fix_suggestion": "'Akai has a ___ mat.' 등 본문 근거 패턴을 하나 추가하거나 의도적 생략이면 그대로 둔다."
+    },
+    {
+     "field": "retell",
+     "index": 0,
+     "problem": "p1 alt 'baby Akai' 는 삽화(자는 어린 소녀)·본문('little girl')과 맞지 않는다.",
+     "fix_suggestion": "'Mother puts little Akai to sleep on the mat.' 로."
+    }
+   ]
+  },
+  {
+   "bookId": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+   "title": "Akadeli's Lucky Day",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 0,
+     "problem": "p1 keywords 'fruits' 는 p1 삽화(강을 건너는 네 소녀, 빈 바구니)에 과일이 보이지 않는다.",
+     "fix_suggestion": "keywords 를 river,girls 로."
+    }
+   ]
+  },
+  {
+   "bookId": "b1f9c641-444c-4a05-8f15-bb9b6e94693b",
+   "title": "All About Nepal",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "프레임 'A ___ came dancing.' 의 slot 'monal' 은 원문(p3 'A dancing monal joined the stage')에 없는 문장 'A monal came dancing.' 을 만든다. cow 만 원문과 일치(p5 'A cow came dancing').",
+     "fix_suggestion": "slot 에서 monal 을 빼거나 프레임을 'A dancing ___ joined the stage.' 로 바꿔 monal·cow 를 모두 쓰지 말고 원문에 맞춘다."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 4,
+     "problem": "'Everyone sang the national anthem.' 은 원문에 없다(p13 모두 일어섬, p14 소누가 노래를 시작함). 사실을 약간 부풀림.",
+     "fix_suggestion": "'Sonu sang with her parents.' 처럼 원문 p14 에 맞게 바꾼다."
+    }
+   ]
+  },
+  {
+   "bookId": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+   "title": "Mina and the Birthday Dress",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "b3faaf04-b3c3-45d7-be61-9850a3de9479",
+   "title": "Maddy Moona’s Menagerie",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": 2,
+     "problem": "'An elephant is too big.' 는 원문 근거가 없다. 원문은 코끼리가 감기 걸려 재채기하면 콧물을 닦을 휴지가 없다는 이유이다.",
+     "fix_suggestion": "'Maddy wants an elephant.' 또는 'The elephant can sneeze a lot.' 처럼 원문에 맞게 바꾼다."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'Which animal would live in the bathtub?' 는 가정형이라 2단계에는 약간 어렵다. 그림은 p3 악어가 욕조에 있어 정답은 명확하다.",
+     "fix_suggestion": "'Which picture shows the crocodile in the bathtub?' 처럼 장면형으로 바꾼다(선택)."
+    }
+   ]
+  },
+  {
+   "bookId": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+   "title": "The Walking Mountain",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "becf49ab-e277-42ce-a3b0-c29453997c31",
+   "title": "Rain for Nomvula",
+   "slice": "s2b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Q1 'Which picture shows Nomvula pouring water to drink?' 정답 p2 는 컵의 물을 그릇에 따르는 장면(마시는 장면이 아님)이고, 오답 p1 도 물을 붓는 장면이라 '물을 따르는 그림'이 둘이다. 'to drink' 로만 구분되는데 p2 그림이 마시는 모습이 아니어서 정답이 모호하다.",
+     "fix_suggestion": "질문을 'Which picture shows Nomvula pouring water from a bucket?' (answer p1, 선택지 p1·p2·p5 유지)로 바꾸거나, 이 질문을 삭제하고 'Which picture shows the hot day / Nomvula and her friend?' 등 원문 장면으로 교체한다."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 1,
+     "problem": "'Water is scarce.' 의 scarce 는 초등 2단계에 어렵다.",
+     "fix_suggestion": "문장을 'Nomvula is thirsty.' 등으로 교체하거나 제외한다(선택)."
+    }
+   ]
+  },
+  {
+   "bookId": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+   "title": "Grumpy Cloud",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "프레임 'Fafa woke up feeling ___.' 의 slot happy·sad 는 원문에 없다(원문은 grumpy 만). 'Fafa woke up feeling happy/sad' 는 책 내용과 맞지 않는다.",
+     "fix_suggestion": "slot 을 ['grumpy'] 하나로 두거나, 프레임을 'Fafa was ___.' 로 바꿔 cheerful·grumpy·happy 처럼 원문 낱말만 쓴다."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo 의 '파파' 는 Fafa 의 음역인데 한국어 아이에게는 '아빠(papa)' 로 들려 혼동될 수 있다.",
+     "fix_suggestion": "'주인공 Fafa(파파)' 또는 '파파라는 아이'처럼 한 번 풀어 쓴다."
+    }
+   ]
+  },
+  {
+   "bookId": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+   "title": "Elephant's nose",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+   "title": "Pig that wouldn't listen",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Q2 선택지 p2·p7·p5 모두 농부와 돼지가 함께 나오는 장면이라 인물 존재만으로는 가려지지 않고, 행동(농부가 돼지에게 말함)으로만 구분된다. 정답 p2 는 맞으나 변별이 약하다.",
+     "fix_suggestion": "오답을 농부가 없는 쪽(예: p1 또는 p12)으로 바꾸거나 질문을 'Which picture shows the farmer and the sheep?' 식으로 더 구별되게 바꾼다."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Q1 'Who is thirsty and says Moo?' 는 'Who' 질문인데 선택지가 여러 동물이 있는 장면 그림이다. 소는 p7 에만 있어 정답은 정해지나 p7 에는 농부·돼지·거위도 있다.",
+     "fix_suggestion": "'Which picture shows Milky Moo the cow?' 로 바꾼다."
+    }
+   ]
+  },
+  {
+   "bookId": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+   "title": "Small and Big",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Q1 오답 선택지 p3(왜가리) 에 부리에 물린 작은 동물과 물가의 작은 동물이 있어 수달처럼 보일 수 있다. 정답 p4 와 구분은 되나 오답 그림에도 수달 비슷한 대상이 보인다.",
+     "fix_suggestion": "오답을 p3 대신 p6(말)·p8(코끼리) 등 수달 비슷한 대상이 없는 쪽으로 바꾼다."
+    }
+   ]
+  },
+  {
+   "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+   "title": "The Magic Block",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "cb763542-a8dd-4233-9798-9220589cc919",
+   "title": "I Love My Planet",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "cc836a33-e9ea-473c-a232-9a65862c4126",
+   "title": "I Will Help You",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Q2 'Gogo holding a broom' 의 broom 은 원문에 없다(그림에만 있음). evidence 도 'until you find that money' 라서 질문 낱말과 글이 이어지지 않는다. 정답 p10 은 그림으로 확정된다.",
+     "fix_suggestion": "'Which picture shows Gogo shouting?' 로 바꾸거나 'Which picture shows Lungile sad about the money?'(p9) 처럼 원문 낱말로 바꾼다."
+    },
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "p5 imageAlt 'Lungile pulls Mama Heron in his toy cart' 는 p5 원문('I will help you,' says Lungile)에 cart 가 없고 p5 삽화는 확인용 자료에 없어 검증 불가.",
+     "fix_suggestion": "p5 삽화를 확인해 맞지 않으면 'Lungile promises to help Mama Heron.' 로 바꾼다."
+    }
+   ]
+  },
+  {
+   "bookId": "cdfd2b46-6ed5-4bbb-befc-017b99bee502",
+   "title": "Amara and the magic tree",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "cfb98590-fca4-455b-9b44-6835ac25c706",
+   "title": "Aki finds a kitten",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Q2 'Aki carrying the kitten to the mat': 오답 그림 p1(쪽1)도 Aki가 새끼 고양이를 안고 있어 정답 대상(안고 옮기기)이 보인다. 매트 유무로만 구별된다.",
+     "fix_suggestion": "질문에 mat 를 강조하거나(Which picture shows the kitten on the mat with Aki?) 선택지에서 p1 대신 p6/p8 같은 다른 쪽으로 교체."
+    }
+   ]
+  },
+  {
+   "bookId": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+   "title": "Tiger, Tiger, Where Are You?",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
+   "title": "There’s an alien in my house!",
+   "slice": "s2b",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Q2 'tiny baby in the crib': 정답 p9 그림에는 아기가 보이지 않고 상자 투구를 쓴 주인공 아이가 침대(난간) 뒤에 있다. 원문 쪽 글에도 baby/crib 단어가 없고 'tiny'만 있어, 그림만으로 질문 대상이 확인되지 않는다. 오답 p6/p3도 같은 아이/어른이라 혼동 가능.",
+     "fix_suggestion": "질문 사용 중단하거나 'Which picture shows the crib?' 처럼 그림에 실제로 보이는 대상으로 바꾸기(단, crib 단어는 본문에 없으므로 다른 질문, 예: Which picture shows the box helmet / the door?)로 교체."
+    },
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p11 imageAlt 'The boy and his baby sister look out the window.' — 그림은 쌍안경 든 어른 남자와 작은 여자아이이며 'baby sister'는 본문에 없는 추정이다. p1 imageAlt(spaceship light on teddy bear)는 p1 이미지가 제공되지 않아 확인 불가.",
+     "fix_suggestion": "p11 alt 를 'Two people look out of the window with binoculars.' 처럼 그림에 보이는 것만 쓰기; p1 alt 는 실제 그림 확인 후 재검토."
+    }
+   ]
+  },
+  {
+   "bookId": "d7fbca52-f443-4171-8950-f715744cf912",
+   "title": "Who is following Orok?",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+   "title": "You! Yes You!",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "patterns 가 undefined(없음). 참여형 책이라 'I need you to ___' 구조가 원문 근거 있음.",
+     "fix_suggestion": "[{\"frame\":\"I need you to ___.\",\"slot\":[\"shake the book\",\"blow them away\"]}] 같은 패턴 추가 또는 의도적 생략이면 그대로."
+    },
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p12 이미지가 제공되지 않아 alt 'A big hand gives a high five.' 확인 불가.",
+     "fix_suggestion": "실제 p12 삽화 확인 후 alt 정정."
+    }
+   ]
+  },
+  {
+   "bookId": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+   "title": "26 Letter Alphabet",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "df9fd7ef-7540-4466-a47f-81b4e333d948",
+   "title": "What’s happened to our water?",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+   "title": "Just Like Me",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "'I want to invite ___' 틀이 Zerina 에만 원문과 일치한다. Sikelele('I hope that ... can come too'), Susheela('Can we invite'), Yongnam('we must invite')는 원문 표현과 다르다.",
+     "fix_suggestion": "slot 을 [\"Zerina\"] 로 줄이거나 'Can we invite ___?' 등 원문 문형 사용."
+    }
+   ]
+  },
+  {
+   "bookId": "e09451b5-9d35-4b54-9481-694b2cac9951",
+   "title": "Leo's Planetary Parade",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 'Which planet says it is too cold for Leo?' 는 행성 이름을 알아야 하고 Neptune 삽화에 추위 표현이 없어 그림만으로는 판단이 어렵다(본문 읽기 필요). 정답은 하나로 정해짐.",
+     "fix_suggestion": "'Which picture shows Neptune?' 처럼 이름 제시, 또는 그대로 두되 본문 근거 표시 유지."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "'___ was next.' 에 Venus 가 slot 인데 원문은 'Bright Venus came after' 라 문형이 다르다(Earth 만 'was next').",
+     "fix_suggestion": "slot 을 [\"Earth\"] 로 하거나 'came after' 문형으로 교체."
+    },
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p10 alt 'Leo is back in her room.' 은 p10 원문(행성들이 노래함)에 근거가 없고 p10 이미지 확인 불가.",
+     "fix_suggestion": "'The planets sing to Leo.' 로 원문에 맞추기."
+    }
+   ]
+  },
+  {
+   "bookId": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+   "title": "Keeper and His Nursery",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p18 alt 'A monkey hides Keeper's glasses in a tree.' — 원문 쪽 글에 Lobolia 의 종(monkey)이 나오지 않아 근거 없는 추정이고 이미지도 제공되지 않아 확인 불가.",
+     "fix_suggestion": "'A naughty baby animal hides Keeper's glasses.' 로 쓰거나 실제 삽화 확인 후 정정."
+    }
+   ]
+  },
+  {
+   "bookId": "e4caa924-c01e-4acf-8111-b989d546b359",
+   "title": "How I Feel",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 0,
+     "problem": "p3 alt 'A child freezes at a hissing snake.' — 삽화는 머리카락이 곤두선 어른 모습의 인물과 뱀 두 마리이며 아이로 보이지 않는다.",
+     "fix_suggestion": "'A person freezes when two snakes hiss.' 처럼 그림에 맞게 수정."
+    },
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p9 alt 'A child waves goodbye as a car drives away.' — 삽화는 창가에서 눈물 흘리는 아이와 멀어지는 차이며 손 흔드는 모습은 없다.",
+     "fix_suggestion": "'A sad child watches a car drive away.'"
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "'I feel ___' slot(happy, sad, scared, angry)이 원문에 나오지 않는 단어다(본문은 감정 단어 없이 행동으로 묘사).",
+     "fix_suggestion": "원문 문형 'My shoes are ___' (stinky) 등 사용하거나 slot 이 의도된 확장이면 allowed 범위 확인."
+    }
+   ]
+  },
+  {
+   "bookId": "e7439829-20fa-44d8-8938-88d67b4beffe",
+   "title": "Annual Haircut Day",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+   "title": "This is How You Count Eggs",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "p8 삽화 파일이 검수 폴더에 없어 확인 불가. 대안 'Five baskets drawn on a chalkboard' 의 chalkboard 는 본문(p8은 대화)과 p7 삽화(바구니 다섯 개가 바닥에 놓임)에 근거가 없다.",
+     "fix_suggestion": "imageAlt 를 'Raghu stands with five baskets of eggs.' 처럼 실제 삽화에 맞추거나 p7 로 교체"
+    }
+   ]
+  },
+  {
+   "bookId": "e8d7609a-b683-4da4-a38e-a7ecea393683",
+   "title": "In My Garden",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'I look up and see ___' 의 슬롯 'grey clouds' 는 본문에서 'a blanket of grey clouds forms in the sky' 로 나오며 look up and see 문장은 새 떼에만 쓰임.",
+     "fix_suggestion": "슬롯을 'a flock of birds' 하나로 하거나 프레임을 'There is a ___ of ...' 로 변경"
+    }
+   ]
+  },
+  {
+   "bookId": "e94651f3-ed43-46c3-a581-8acded2a547c",
+   "title": "Baby Talk",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "p7 삽화 파일이 없어 'Family looks at baby Tinu in the cot.' 확인 불가(본문 p7은 사람들이 아기를 보러 오고 엄마가 방으로 데려감).",
+     "fix_suggestion": "p7 삽화 확인 후 alt 수정 또는 p11(침대 속 아기) 등 확인된 쪽 사용"
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "슬롯 'loud' 는 본문에 없음(본문은 'too noisy').",
+     "fix_suggestion": "슬롯을 noisy 만 두거나 'She looks ___ / smells ___' 로 교체"
+    }
+   ]
+  },
+  {
+   "bookId": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+   "title": "Baby Giraffe and the Sun",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 17,
+     "problem": "원문 17쪽이 19쪽과 같은 문장을 중복하고 'Mother Giraffe won't be so hot anymore. 20 /22' 같은 쪽번호 잡음이 섞였다. 'Uncle Bear'/'Mr. Bear' 표기도 혼재.",
+     "fix_suggestion": "17쪽은 'Mother Giraffe ... baked bread...' 등 실제 문장으로 정리, 잡음 제거"
+    },
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p18 삽화 파일이 없어 'A big loaf of bread floats up from the oven.' 확인 불가.",
+     "fix_suggestion": "p18 삽화 확인 후 확정"
+    }
+   ]
+  },
+  {
+   "bookId": "ec01da46-45ac-4907-ab42-f4bbf4ae59c7",
+   "title": "Amo and the missing mielies",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "슬롯 'three' 는 본문에 없다(본문은 one missing, two missing).",
+     "fix_suggestion": "슬롯을 ['one','two'] 로 하고 프레임은 'Now ___ mielies are missing!' 유지(one 은 단수 mielie 이므로 two 만 둬도 됨)"
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "problem": "p1·p8·p12 삽화 파일 없음 — alt 확인 불가.",
+     "fix_suggestion": "삽화 확인 후 확정"
+    }
+   ]
+  },
+  {
+   "bookId": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+   "title": "Kaushik, the Kind Detective",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'I could be a great ___' 슬롯 detective 는 본문에 없음(본문은 architect). 초등 2단계에 'architect' 도 어렵다.",
+     "fix_suggestion": "프레임을 'I am a ___.' 등으로 바꾸거나 슬롯을 architect/detective 로 하되 detective 근거 문장 확보"
+    },
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p10 삽화 파일이 없어 'Kaushik smiles at Lalitha on his hat.' 확인 불가.",
+     "fix_suggestion": "p10 확인 후 확정"
+    }
+   ]
+  },
+  {
+   "bookId": "eede8127-0c75-4323-bba4-1f18cacc260c",
+   "title": "The Hat Seller",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "p8 'Three monkeys try on the hats.' — 삽화 파일 없어 확인 불가, 본문은 'each monkey' 로 수가 정해져 있지 않다(p9 삽화는 7마리).",
+     "fix_suggestion": "'Monkeys try on the hats.' 로 수 표현 제거"
+    }
+   ]
+  },
+  {
+   "bookId": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+   "title": "Animals we saw",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "p3 'The bus drives past a lion and a giraffe.' — 삽화 파일이 없어 확인 불가. 본문 p3은 'We saw animals from the bus.' 뿐이며 사자·기린은 p4~p6 에 따로 나온다.",
+     "fix_suggestion": "'The family looks at animals from the bus.' 처럼 본문에 맞추고 삽화 확인"
+    }
+   ]
+  },
+  {
+   "bookId": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+   "title": "The Houses That Grew from the Earth",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo 의 '개미집' 은 본문(흰개미 집)과 다르게 읽힘.",
+     "fix_suggestion": "'흰개미집(흙집)' 으로 표현"
+    },
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p12 삽화 파일이 없어 'A grassy field with a wall.' 확인 불가.",
+     "fix_suggestion": "p12 확인 후 alt 확정"
+    }
+   ]
+  },
+  {
+   "bookId": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+   "title": "Animals of Uganda",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "프레임 'This is a ___' 에 elephant 를 넣으면 'a elephant' 문법 오류. 본문의 'This is an elephant' 와도 다름.",
+     "fix_suggestion": "프레임을 'This is ___.' 로 하고 슬롯을 'a lion','an elephant','a crocodile' 로, 또는 elephant 제외"
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 0,
+     "problem": "'This is a giraffe.' 는 본문('These are giraffes.')에 근거 없음.",
+     "fix_suggestion": "'Giraffes have long necks.' 만 두거나 'These are giraffes.' 로 수정"
+    }
+   ]
+  },
+  {
+   "bookId": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+   "title": "Spot and Spike",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p5 'Spike sees red spots on himself.' — 삽화에서 스파이크는 스팟의 빨간 점(케이크 위 점·상상 말풍선)에 겁먹은 모습이어서 'on himself' 는 부정확.",
+     "fix_suggestion": "'Spike is scared of the red spots.' 로 수정"
+    }
+   ]
+  },
+  {
+   "bookId": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+   "title": "Hatchu! Ha-aaa-tchu!",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 0,
+     "problem": "p1 alt 'Everyone flies away when Ram sneezes.' 는 1쪽 글(람이 큰 소리로 재채기함)에 없는 내용이다. 1쪽에서는 아무도 날아가지 않는다.",
+     "fix_suggestion": "alt 를 'Ram sneezes with a big sound.' 처럼 1쪽 글에 맞게 고친다."
+    },
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "p6 alt 'A peacock and a fish fly up.' 에서 'fly up'이 부정확하다. 삽화는 공작이 깃털을 떨구고 쓰러진 모습과 물 밖으로 튀어 오른 물고기다.",
+     "fix_suggestion": "'A peacock loses a feather and a fish jumps out of the water.' 로 바꾼다."
+    }
+   ]
+  },
+  {
+   "bookId": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+   "title": "Little Ant's Big Plan",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182",
+   "title": "Look Up",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "title": "The Ok Om Bok Festival",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 0,
+     "problem": "p2 alt 'Mum pats Nhay.' 는 2쪽 글(엄마가 초록 쌀을 만든다고 생각함)에 근거가 없다. 방망이로 찧는 장면은 1쪽 삽화다.",
+     "fix_suggestion": "'Nhay thinks Mum is making green rice.' 로 바꾼다."
+    },
+    {
+     "field": "retell",
+     "index": 2,
+     "problem": "p13 alt 'Nhay holds a plate of green rice.' 가 13쪽 글(넷째 껍질 제거, 다섯째 설탕·코코넛과 섞기)과 맞지 않는다. 초록 쌀 접시를 든 장면은 9쪽 삽화다.",
+     "fix_suggestion": "'Nhay remembers how to make green rice.' 로 바꾸거나 9쪽 장면으로 옮긴다."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'I wish for ___' 틀이 원문 문장('I wish that my family has lots of love and good health')과 다르다. 의미는 자연스럽지만 원문 근거가 약하다.",
+     "fix_suggestion": "원문 그대로 'I wish that my family has ___.' 로 하거나 허용 문장으로 한정한다."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 정답 p5 삽화는 앞쪽에 큰 초록 열매를 든 아이가 있고, 할머니와 바구니는 뒤쪽에 작게 있다. 답은 하나로 정해지지만 질문과 그림의 중심이 조금 어긋난다.",
+     "fix_suggestion": "질문을 'Which picture shows Granny with a basket?' 로 바꾸면 더 분명하다."
+    }
+   ]
+  },
+  {
+   "bookId": "f9a848e5-64a9-4c32-b8ae-db06d29a4033",
+   "title": "Best Friends",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": 1,
+     "problem": "p9 kw 'book' 이 alt('Zindzi hugs Tim Tam when he comes back')에 없다. 포옹은 왼쪽 그림이고 책 읽는 오스윈은 오른쪽 그림이다.",
+     "fix_suggestion": "kw 를 hug 로 하거나 alt 에 책 읽기를 함께 적는다."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 0,
+     "problem": "'Zindzi and Tim Tam were best friends.' 의 'best friends' 는 DB 1쪽 글에서 빠져 있다('were They did...'). 원문 6쪽의 'my best friend' 로 간접 근거만 있다.",
+     "fix_suggestion": "원문이 그대로 있는 'Tim Tam is my best friend.' 로 바꾸거나, 1쪽 글 누락을 먼저 복구한다."
+    }
+   ]
+  },
+  {
+   "bookId": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+   "title": "I Can See Clearly",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+   "title": "It’s my birthday!",
+   "slice": "s2b",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "fc83a0f0-33db-482c-ae76-5f8da9beb2dd",
+   "title": "Bhabho the Buffalo",
+   "slice": "s2b",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo 의 '바보의 뿔에...' 에서 주인공 이름 Bhabho 를 '바보'로 옮겼다. 한국어에서 '바보'는 어리석은 사람이라는 뜻의 낱말이라 부모가 읽으면 이름이 아니라 욕으로 보인다.",
+     "fix_suggestion": "'바부'(또는 '버보') 로 쓰거나 '물소 Bhabho의 뿔에 어떻게 나무가 자랐을까요?' 로 바꾼다. 'Bhabho는 왜...' 도 가능하다."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'Look, I have my own ___!' 의 slot 'tree' 는 원문 대사에 없다. 원문은 umbrella 만 말한다.",
+     "fix_suggestion": "slot 을 ['umbrella'] 로 하거나 tree 를 빼고 원문 근거를 유지한다."
+    }
+   ]
+  }
+ ]
+}
