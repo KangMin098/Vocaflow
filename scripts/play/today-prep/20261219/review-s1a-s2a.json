@@ -1,0 +1,2610 @@
+{
+ "reviewer": {
+  "kind": "ai_review",
+  "ai_model": "claude-sonnet",
+  "independent_of": "claude-opus-5-5 producers"
+ },
+ "reviewed_at": "2026-12-19",
+ "items": [
+  {
+   "bookId": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+   "slice": "s1a",
+   "title": "Visiting grandmother",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Slot 'cows' in 'Odongo and Apiyo played with ___' and slot 'mountains' in 'They climbed ___' are not true to the book (cows are taken to graze on p13; mountains are only driven past on p3; only trees are climbed on p9).",
+     "fix_suggestion": "Use slots butterflies, birds only; for 'They climbed ___' use trees only, or change the frame to 'They drove past ___' with mountains, farms."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Who played with butterflies and birds?' answered by a picture (p8) is correct and unambiguous, but a 'Who' question with picture choices is slightly odd.",
+     "fix_suggestion": "Optionally reword to 'Which picture shows children playing with butterflies and birds?'"
+    }
+   ]
+  },
+  {
+   "bookId": "02b2a7e2-1ecd-4f38-8ea5-d242e93e7d9c",
+   "slice": "s1a",
+   "title": "The Greedy Mouse",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Which picture shows Mouse eating the bun?' choices 8,2,10. p8 is correct, but the p10 picture shows Mouse sitting by the HOME door holding a crumb to his mouth, so it also looks like Mouse eating. Two choices plausibly fit.",
+     "fix_suggestion": "Replace p10 with a clearly different scene (p5 running around the bun, or p7 string) so only p8 shows eating."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'pushing the bun from the front' (answer p3): the p3 picture is a top-down view with Mouse against the bun; the direction (front vs back/right/left) cannot be seen and is not distinguishable from p2/p5. It is only unique because the other choices (p7 string, p10) are not pushing.",
+     "fix_suggestion": "Ask 'Which picture shows Mouse pulling the bun with a string?' (p7) or avoid direction-based questions."
+    }
+   ]
+  },
+  {
+   "bookId": "03ddf053-e972-4518-a73f-9f164dbde336",
+   "slice": "s1a",
+   "title": "Bako goes hunting",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "Pages p3 and p8 use the identical illustration (Bako walking under a tree); p8 text is 'returned home sad', so picture and text do not match. p8 is a distractor in Q1 and p3 in Q2 (no clash within one question).",
+     "fix_suggestion": "Do not use p3/p8 as choices; use p2/p4/p6 which have distinct scenes."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Slots 'lion' and 'zebra' in 'Bako spotted a ___ lying down' and 'wife/son' in 'He had no food for his ___' are not from the book.",
+     "fix_suggestion": "Keep giraffe only; second frame slot family only."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "English is above stage 1-2 (capture, disappointed, belonged, whispered).",
+     "fix_suggestion": "Keep allowed sentences very short; confirm stage."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "A hunter with a spear and hungry family; no violence shown, but the thin shirtless depiction of an African hunter may feel stereotyped.",
+     "fix_suggestion": "Acceptable; avoid questions about the spear."
+    }
+   ]
+  },
+  {
+   "bookId": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+   "slice": "s1a",
+   "title": "The Great Tidy Up",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "The illustrations (2:1 spreads) contain the page text ('First we will put the toys away!', 'wash the windows!', 'hang the clothes up!'), so the answer can be found by reading the picture instead of understanding it. Pictures and distractors are otherwise correct and distinct.",
+     "fix_suggestion": "Crop the text out of the images, or accept as reading-match."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Slots 'books' and 'shoes' in 'First we will put the ___ away!' are not in the book.",
+     "fix_suggestion": "Use toys only."
+    }
+   ]
+  },
+  {
+   "bookId": "0a8f8486-2705-4c86-a075-9db2e40d0ff5",
+   "slice": "s1a",
+   "title": "Leela Learns to Ride!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Answer p4: the p4 picture shows Leela sitting and crying while Didi comforts her; the actual fall (bicycle tumbling) is drawn on p3. The answer is unique among the choices (p6 riding, p7 riding to school) but the picture shows the aftermath, not the falling.",
+     "fix_suggestion": "Reword to 'Which picture shows Leela crying?' or use p3 art."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "'I will learn to ___ the bicycle!' with hold/push is not from the book; 'She ___ down' with 'sits' is not from the book ('sits on').",
+     "fix_suggestion": "Slot ride only; second frame 'She ___ on the bicycle.' with sits."
+    }
+   ]
+  },
+  {
+   "bookId": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+   "slice": "s1a",
+   "title": "Beam's break from brushing",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+   "slice": "s1a",
+   "title": "My school clothes",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+   "slice": "s1a",
+   "title": "Why Frog is so ugly",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "content",
+     "index": 2,
+     "problem": "The story ends with the Frog throwing himself into boiling water, skin burnt and tail coming off. Q3 (frog jumping into the pot) and allowed sentences 'The water began to boil.' / 'His tail came off!' make a child dwell on self-scalding; unsuitable (violence / imitable harm) for young learners.",
+     "fix_suggestion": "Drop this book from the kids set, or remove Q3 and the boil/tail allowed sentences."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Answer p7 shows an ORANGE animal diving head-first toward the pot. Orange is the Lizard's colour on p1/p4 while the Frog is green/olive/yellow elsewhere, so a child can read it as the Lizard.",
+     "fix_suggestion": "Use p8 (olive frog jumping at the pot) if the question is kept."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Question text uses 'Shut up', rude language for children.",
+     "fix_suggestion": "Ask 'Which picture shows the Lizard saying Listen?' (p4) instead."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "The hot-water safety warning is good, but talkKo/mission build on a gruesome event.",
+     "fix_suggestion": "If the book is kept, make the mission only about listening."
+    }
+   ]
+  },
+  {
+   "bookId": "0cf29784-ccba-4392-a6f9-a713e44da64c",
+   "slice": "s1a",
+   "title": "It’s MY book!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "Illustrations contain the page text ('Pigs can't read.', 'Dogs can't read.', 'Mr Dragon'), so answers can be read off the picture. Picture content is correct and distractors are clearly different (p2 goose, p4 pig, p6 dog, p8 dragon, p9 Susu alone, p10 boy with books).",
+     "fix_suggestion": "Accept or crop text."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "'Susu loves to ___' with sing/draw is not from the book (only read).",
+     "fix_suggestion": "Slot read only."
+    }
+   ]
+  },
+  {
+   "bookId": "11d3c43c-25fe-494b-b1f7-78cb4ac10dce",
+   "slice": "s1a",
+   "title": "Festival Food: Aalum",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "'apples' is not in the book; 'Lucky and I try to make balls' is not a natural sentence.",
+     "fix_suggestion": "Use tomatoes only; 'try to make ___' -> aalum only."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Level: 'kneading' is hard for stage 1-2, though p3 picture (hands kneading dough) is clear and distractors are distinct.",
+     "fix_suggestion": "Optionally ask 'making dough'."
+    }
+   ]
+  },
+  {
+   "bookId": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
+   "slice": "s1a",
+   "title": "Gagan Visits Kamal",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "161650de-9cbc-4c32-a96b-98768c7badf7",
+   "slice": "s1a",
+   "title": "Granddad is Sick",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'Where is Grandmother?' with picture choices is odd phrasing, though p2 is the only choice with an old woman.",
+     "fix_suggestion": "Optionally 'Which picture shows Grandmother?'"
+    }
+   ]
+  },
+  {
+   "bookId": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+   "slice": "s1a",
+   "title": "Colours",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Frame 'Why is the sky ___?' has slots red and white, which are not from the book for the sky (red is blood p9, white is salt p11). 'Why is the sky red?' teaches a false pairing; the book's p2 even says the sky is not always blue.",
+     "fix_suggestion": "Use slots limited to what the book says or reframe as 'Why is the ___ blue/green/yellow?' with sky, leaves, bananas; or keep only 'blue' for sky."
+    }
+   ]
+  },
+  {
+   "bookId": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+   "slice": "s1a",
+   "title": "Shhhhh!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'Sister with a ball' relies on a ball that is not in the page text (only the picture on p2 shows the girl kicking a ball). Unique and correct visually (p4 dog+tree, p6 radio have no sister), but not answerable from text.",
+     "fix_suggestion": "Accept, or ask 'Which picture shows Sister?' / 'Which picture has the girl in the orange shirt?' so the text and picture agree."
+    }
+   ]
+  },
+  {
+   "bookId": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+   "slice": "s1a",
+   "title": "Rain",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Who is fixing my hair?' uses 'my' while the other two questions say 'her'; as a question about a picture it is confusing (whose hair?). Answer p8 (father combing the girl's hair) is correct and distractors p6 (girl at window) and p1 (girl pouring water) are clearly different.",
+     "fix_suggestion": "Reword: 'Who is fixing her hair?' or 'Which picture shows Father fixing her hair?'"
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "'I love ___' with slot 'playing' is not from the book text (book has 'I love water'); slot 'rain' also not in the 'love' sentence.",
+     "fix_suggestion": "Use slots water, rain only if shown, or drop 'playing'."
+    }
+   ]
+  },
+  {
+   "bookId": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+   "slice": "s1a",
+   "title": "Namu's bicycle",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame 'The children ___ the monkey.' with slot 'wave' is ungrammatical ('The children wave the monkey'); book says 'wave back/goodbye'.",
+     "fix_suggestion": "Replace slot 'wave' with 'see' / 'help' / 'follow', or reframe 'The children ___ at the monkey.'"
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'Namu carries her ___ on her bicycle' slots 'bag' and 'friend' are not in the book (only brother); acceptable as practice but 'friend' conflicts with the story.",
+     "fix_suggestion": "Keep brother plus bag only, or drop friend."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Text is above stage-1 level on several pages (e.g. p7 'swims to an island in the middle of the lake'); questions themselves are simple and fine.",
+     "fix_suggestion": "No change needed for questions; consider confirming stage label."
+    }
+   ]
+  },
+  {
+   "bookId": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+   "slice": "s1a",
+   "title": "How the Insects Got Their Colors",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'The caterpillar is seven colors.' is ungrammatical English for a learner (book's line is 'I am seven colors' in quoted speech).",
+     "fix_suggestion": "Use 'The caterpillar has seven colors.' or 'I am seven colors.'"
+    }
+   ]
+  },
+  {
+   "bookId": "19e020eb-4813-47cd-b602-a54854dcc72f",
+   "slice": "s1a",
+   "title": "Muna and Milan's Game",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+   "slice": "s1a",
+   "title": "What's Ameena Up To?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'Who wants to paint the sky?' answer p2 (Aapa painting) is correct, but distractor p5 also shows Aapa (girl in pink) surrounded by floating blue paint tubes, so a child could connect p5 with paint as well. Text of p5 does not mention paint, so still resolvable from text.",
+     "fix_suggestion": "Swap distractor p5 for p1 (Baba/coconuts) or p6, or rephrase to 'Which picture shows Aapa painting?'"
+    }
+   ]
+  },
+  {
+   "bookId": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+   "slice": "s1a",
+   "title": "Cat & Dog and the Hat",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Distractor p13 illustration shows the elephant urinating on a tree (toilet joke), an unnecessary image to put in a quiz choice set for young children.",
+     "fix_suggestion": "Replace p13 with another page (e.g. p1 or p8) in Q1 and Q2."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "p10 picture shows Elephant looking at an empty dry lake bed with hats and stranded fish (after drinking), not the act of drinking; still the only page with the elephant among choices so it is workable.",
+     "fix_suggestion": "Accept, or reword to 'Which picture shows the water is all gone?'"
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "p13 'Elephant has to go to the toilet!' and its picture is potty humor; mild, but borderline for a quiz item.",
+     "fix_suggestion": "Keep out of questions and allowed_sentences (already out of allowed_sentences)."
+    }
+   ]
+  },
+  {
+   "bookId": "1ce1b505-7d8e-47e7-a05a-802a4ff154a3",
+   "slice": "s1a",
+   "title": "The fish that couldn’t swim",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "p7 text ends mid-sentence ('...put his mouth in the water and'); it equals the DB but the source sentence is truncated.",
+     "fix_suggestion": "Note the truncation; do not use p7 for questions or quoted guardian words."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo asks to say 'blow', but 'blow' does not appear anywhere in the page_words (p7 is cut off).",
+     "fix_suggestion": "Use a word from the book such as 'swim' or 'fun': e.g. '목욕할 때 물에 입을 대고 보글보글 해 보며 \"swim\"을 말해 보세요.'"
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'The boy could run and jump and ___' with slot 'swim' contradicts the book (he could not swim); 'sing' is also not in the book.",
+     "fix_suggestion": "Slots: climb only, or add 'run/jump' forms from the book; drop swim and sing."
+    }
+   ]
+  },
+  {
+   "bookId": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+   "slice": "s1a",
+   "title": "I Want That One!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+   "slice": "s1a",
+   "title": "Turtle Dove",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "21f776d3-0004-46fd-80f4-e5da72b4e621",
+   "slice": "s1a",
+   "title": "The 3 Doof-Doofs",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Text level is clearly above stage 1-2 for elementary beginners (furrier, thumping, creatures, snuggly, huggly, doof-doofs, long sentences); questions use simple words but must be answered from hard text.",
+     "fix_suggestion": "Confirm stage; consider moving to a higher stage or keeping questions picture-first."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Silly Doof dancing' - the name is only introduced on p8, and p9 text says 'He'; the distractor p6 shows Sally standing on one ballet-shoe foot singing, which could look like dancing.",
+     "fix_suggestion": "Reword to 'Which picture shows the orange Doof-Doof dancing?' or replace p6 with p1."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'She likes finding ___ things' slots 'little' and 'funny' are not from the book (only 'shiny').",
+     "fix_suggestion": "Use slots shiny only or add words actually in the book."
+    }
+   ]
+  },
+  {
+   "bookId": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+   "slice": "s1a",
+   "title": "Water",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+   "slice": "s1a",
+   "title": "Bathtub Safari",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo asks the child to name the animals in English, but the book text never names any animal (crocodile, giraffe, elephant, hippo appear only in pictures), so the English words are not supported by the book.",
+     "fix_suggestion": "Ask in Korean which animals Jack met in the tub, or keep the English part to words in the text (UP, SPLOSH, bubbles)."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Frames are incomplete in the book (p6 'It's time to...' has no ending) and slots 'down', 'swim', 'sleep', 'play' are invented. Only 'up' is in the book.",
+     "fix_suggestion": "Use 'It's going ___' with slot ['up'] only, or drop the 'time to' frame; keep 'It's time to get out' as a fixed sentence."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'Jack is clean and ready for bed.' is not true to the book: p8 is the mom saying 'I hope you're clean and ready for bed.'",
+     "fix_suggestion": "Remove it or change to 'Mom says, Time to get out.'"
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Question says 'at the door' but the page text has no 'door' (only 'his mom'). p1 picture does show mom at the door and p3/p5 do not, so the answer is unique.",
+     "fix_suggestion": "Use 'Which picture shows Jack's mom?'"
+    }
+   ]
+  },
+  {
+   "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "slice": "s1a",
+   "title": "Where Is...?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "All three questions are 'Where is the X?' copied from the page text, but the task is to pick the picture that contains X. Each picture is a hidden-animal scene with many animals (p4 shows bird, mouse, snail, ant; p7 shows chicken, cat, bird, lizard), so 'where' reads oddly as a picture-choice question. The answer is still unique: bird only on p4 (p2/p3 have none), chicken only on p7 (p1/p2 none), pig only on p9 (p3/p5 none).",
+     "fix_suggestion": "Reword as 'Which picture shows the bird/chicken/pig?'"
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'I see the pig.', 'I see the goat.' and 'The chicken is on the table.' are not in the book text, which has only 'Where is the ...?'. The goat page (p10) was not among the pictures supplied, so 'I see the goat' could not be checked; the chicken-on-table claim holds for p7.",
+     "fix_suggestion": "Limit to sentences present in the book ('Where is the cat?', 'Where is the dog?') or verify p10 and p7 before using the extras."
+    }
+   ]
+  },
+  {
+   "bookId": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+   "slice": "s1a",
+   "title": "Funny story",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "p5 (the answer) is a children's crayon drawing; the dog and the other animals inside the blue car are small and hard to read, so 'dog in the car' is only just identifiable. The other choices (p3 cow, p4 horse) clearly have no car, so the answer is still unique.",
+     "fix_suggestion": "Acceptable, or swap to a clearer question such as 'Which picture shows a car?'"
+    },
+    {
+     "field": "page_words",
+     "index": 4,
+     "problem": "p5 text contains 'Thabang's dog poops in the car!' (toilet humour). Not harmful, but it is not used in any question or allowed sentence, which is good.",
+     "fix_suggestion": "Keep it out of questions and allowed_sentences."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Slots 'green', 'black' for 'His donkey is ___' and 'horse', 'cow' for 'Khotso rides a ___' make false statements about this story (the donkey is blue; Khotso rides a donkey).",
+     "fix_suggestion": "Use frames built on the book: 'The cow is ___' [green], 'Ntate Phakane has a ___ horse' [black]."
+    }
+   ]
+  },
+  {
+   "bookId": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+   "slice": "s1a",
+   "title": "Fat King Thin Dog",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'The dog sees a ___' has slots 'cat' and 'king'. Neither is in the book (the dog sees a bird). 'The dog sees a king' is an odd sentence.",
+     "fix_suggestion": "Use slot ['bird'] or switch to 'The king runs after the ___' [dog]."
+    }
+   ]
+  },
+  {
+   "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+   "slice": "s1a",
+   "title": "Samoosas!",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "The stored original text is corrupted/incomplete compared with the illustrations. The p2 picture reads 'Are samoosas square? No! laughs Amir.' but page_words has 'Are samoosas laughs Amir.' (matches dbPages, so the DB itself is damaged). p3 'Are they' (picture has 'Are they ... ?'), p6 'But Amir's samoosas look…' (missing 'They're not triangles!' on p7), p8 'differencedifference' (bold word duplicated), p9 'Hmmm, now that's a' (missing 'tasty samoooosa!'). Bold or large words were lost during extraction.",
+     "fix_suggestion": "Repair the DB text from the book (p2 'Are samoosas square? No! laughs Amir.', p7 add 'They're not triangles!', p9 'Hmmm, now that's a tasty samoooosa!', p8 'difference'), then regenerate the packet; or exclude this book until repaired."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Question says 'just like Grandma' but p11 text says 'Just like Great-Great-Great-Grandma'. The question text and the evidence do not agree on who. Pictures: p11 (Amir cooking) is unique; p9 shows Grandpa and p2 shows Amir holding a samoosa, so the answer is still unique.",
+     "fix_suggestion": "Use 'Which picture shows Amir cooking every day?' or quote the great-great-great-grandma line."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Who walks in and picks up a samoosa?' is a 'who' question answered with a picture. p8 shows the grandpa at a window smelling the air (the picking-up happens on the next page), and also shows Grandma and Amir on the left, so a child sees three people.",
+     "fix_suggestion": "Reword to 'Which picture shows Grandpa Farouk?'"
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Slots 'paper', 'towel' ('Fold the ___ once') and 'samoosas', 'song' ('Amir loves Grandma's ___') are not from the book. The book says only the kitchen is loved.",
+     "fix_suggestion": "Use ['dough'] and ['kitchen']."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo 'fold 해서' mixes English into the verb awkwardly. The shape names (세모/네모) are not in the book, while triangles are, and 'square'.",
+     "fix_suggestion": "Rephrase to '종이를 접어 triangle(세모)나 square(네모)를 만들고 영어로 말해 보세요.'"
+    }
+   ]
+  },
+  {
+   "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "slice": "s1a",
+   "title": "Transport",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 0,
+     "problem": "p1 text is 'Transport This is a helicopter.' The book title has been fused into the page sentence.",
+     "fix_suggestion": "Remove the title prefix so p1 is 'This is a helicopter.'"
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Answer p14 is a church wedding with a priest wearing a cross stole. It is not inappropriate, but it carries religious imagery for a children's item.",
+     "fix_suggestion": "Acceptable; consider another question about p11-p13 if a neutral picture is preferred."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'I ride in a ___' slots 'car' and 'boat': the book has 'I ride in a bus' only (boat is for fishing).",
+     "fix_suggestion": "Use 'I fly in a ___' [plane], 'I fish in a ___' [boat], or 'I ride in a ___' [bus]."
+    }
+   ]
+  },
+  {
+   "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "slice": "s1a",
+   "title": "Dudu’s Hat",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'Our hats fell out the window!' is not true to the book. Dumisani's hat falls through the window on p6 and Dudu's hat flies through it on p9; the characters never say this.",
+     "fix_suggestion": "Replace with 'Dudu's hat flies through the window.' or remove."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Speech fragments were lost: p5 'Dudu has to hold her tummy. she says.' (picture has '\"Again!\"'), p7 '...slides down the wall again. says Dumisani.' Text is also well above stage 1-2 level (p4 'rebounds', 'windowsill'), though no question depends on it.",
+     "fix_suggestion": "Repair the missing quotes ('Again!'); keep questions on easy sentences (p9, p10)."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Slot 'door' for 'Dudu looks up at the open ___' is not in the book.",
+     "fix_suggestion": "Use ['window']."
+    }
+   ]
+  },
+  {
+   "bookId": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+   "slice": "s1a",
+   "title": "Jock and Me",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Where do they count the sheep?' asks for a place, but the choices are pictures and the answer p6 is simply the picture with sheep; p2 and p11 have no sheep so it is unique, but 'where' mismatches.",
+     "fix_suggestion": "Reword to 'Which picture shows them counting the sheep?'"
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Evidence 'under the bakkie': 'bakkie' (South African pickup truck) is a difficult regional word for Korean elementary learners; the picture (p8, rain and the back of a white truck) does support the answer and p1/p4 do not.",
+     "fix_suggestion": "Ask 'Which picture shows Jock sleeping in the rain?' and teach 'bakkie' as a note."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'They check the ___' with 'sheep', 'fence' is not in the book (the text has 'check the gates', 'count the sheep', 'walks along the fence').",
+     "fix_suggestion": "Use 'They count the ___' [sheep] or fix slots to ['gates']."
+    }
+   ]
+  },
+  {
+   "bookId": "3c9e9117-850c-4218-9c85-11d08aa7fef2",
+   "slice": "s1a",
+   "title": "The staring game",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Answer p7 shows a rabbit curled up under a tree with one small dot of an open eye; p6 (rabbit sitting upright looking at the skin) also shows open eyes. The 'eyes open' detail is weak and the 'sleeping' cue is posture only. A child who focuses on 'eyes open' could pick p6.",
+     "fix_suggestion": "Ask 'Which picture shows the rabbit sleeping?' (p7 only) or keep as is but accept the weakness."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "'staring game(눈싸움)': 눈싸움 is mainly read as a snowball fight in Korean and may mislead.",
+     "fix_suggestion": "Use '눈 깜빡이지 않기 놀이' or '오래 쳐다보기 놀이'."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Slots 'sad', 'angry' ('Then the snake got ___') and 'animals' are not from the book (the snake got tired).",
+     "fix_suggestion": "Use only ['tired'] or other frames from the text."
+    },
+    {
+     "field": "page_words",
+     "index": 6,
+     "problem": "p7 'his cleverness was ended' is above stage 1-2 level (also 'discussed', 'cleverest').",
+     "fix_suggestion": "Keep question wording simple, as the questions already do."
+    }
+   ]
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "slice": "s1a",
+   "title": "Toto Imitates Grandpa",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Evidence/question use 'corns', which is non-standard English (original book text). It would teach a wrong plural. Pictures are fine: p10 (Toto with corn stalks) is the only corn picture among p4 (tomatoes) and p6 (luffa).",
+     "fix_suggestion": "Write 'corn' in the question ('Which picture shows Toto planting corn?') and keep 'corns' only if quoting the evidence."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'Grandpa plants corns.' and 'Toto learns to plant corns.' repeat the non-standard plural.",
+     "fix_suggestion": "Use 'corn' or other vegetables (tomatoes, potatoes)."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Slot 'corns' in both frames repeats the non-standard form.",
+     "fix_suggestion": "Use ['tomatoes', 'potatoes', 'herbs']."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo quotes 'I plant beans.' but beans are not in the book (herbs, tomatoes, luffa-gourds, potatoes, corn).",
+     "fix_suggestion": "Use 'I plant tomatoes.' or 'Grandpa plants potatoes.'"
+    }
+   ]
+  },
+  {
+   "bookId": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+   "slice": "s1a",
+   "title": "Ah! Football!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Slots 'tag', 'games' (play), 'hens', 'goats' (feed) are not in the book (it says football, ducks). 'hens' is arguably visible on p16 but not named.",
+     "fix_suggestion": "Use ['football'] and ['ducks']."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo quotes English 'ball' although the book word is 'football'; mixing 'ball 놀이' is slightly unnatural.",
+     "fix_suggestion": "Use 'football' or '공놀이'."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Text is far longer and harder than stage 1-2 (16 pages, e.g. 'annoyed', 'permission', 'allow'). Questions only use easy words, so this is not blocking.",
+     "fix_suggestion": "Check the stage label for this book."
+    }
+   ]
+  },
+  {
+   "bookId": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+   "slice": "s1a",
+   "title": "Safety",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+   "slice": "s1a",
+   "title": "Wiggle Jiggle",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Wording 'the worm's plants grow' is awkward for a child. Picture p5 (flowers, 'Yellow, red, blue and green') is the only clear plants scene among p5/p2/p6, so the answer is unique.",
+     "fix_suggestion": "Reword: 'Which picture shows the worm's plants growing?' or 'Which picture has flowers?'"
+    },
+    {
+     "field": "page_words",
+     "index": 3,
+     "problem": "Page 4 text 'My magic poo makes plants' is truncated (the image continues 'grow BIG'), so the quoted sentence is unfinished.",
+     "fix_suggestion": "Do not use p4 text as a stand-alone sentence."
+    }
+   ]
+  },
+  {
+   "bookId": "41147272-6773-4441-99dd-b742efded9d9",
+   "slice": "s1a",
+   "title": "Farm animals",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Where is the cat?' does not match the picture-choice format ('Which picture shows...'). Answer p6 is unique.",
+     "fix_suggestion": "Reword to 'Which picture shows the cat?'."
+    }
+   ]
+  },
+  {
+   "bookId": "469c59e5-a452-4d51-ae6f-398794bade2b",
+   "slice": "s1a",
+   "title": "Come stay with me",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame 'They ___ all day.' with slots sleep/dance gives sentences untrue to the book (book: 'They play all day. They sleep all night.').",
+     "fix_suggestion": "Slots ['play'] only, or frame 'They ___ all night.' with sleep."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame 'Tendai Turtle lives in the ___.' slot 'tree' is false: Tendai lives in the water; Busi lives in the tree.",
+     "fix_suggestion": "Slots ['water'] only."
+    }
+   ]
+  },
+  {
+   "bookId": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+   "slice": "s1a",
+   "title": "Cow with one horn",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Question asks 'powerful cow pulling a plow' but no page text mentions a plow; answer p4 (text 'It is a powerful cow.') is chosen only by the picture. p4 art shows a boy lying face-down being dragged behind the cow and plow, ambiguous and slightly distressing; evidence 'powerful' does not establish 'pulling a plow'.",
+     "fix_suggestion": "Replace with a text-grounded question, e.g. 'Which picture shows two cows fighting?' is already q3; use 'Which picture shows the cow lying alone?' or drop the plow wording."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Shepherd hugging the cow': p5 text only says the shepherd loves the cow. p5 art shows a person with arms around the cow's neck (unique among p6/p5/p2) but hugging is inferred. Weak but workable.",
+     "fix_suggestion": "Reword 'Which picture shows the shepherd with the cow he loves most?'"
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame 'It has only one ___.' slot 'tail' is false (the cow has no tail).",
+     "fix_suggestion": "Slots ['horn'] only."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Correct: p7 two cows butting heads; p1/p4 differ. Vocabulary (powerful, shepherd, graze, cattle, fighter) is above stage 1.",
+     "fix_suggestion": "Keep; limit choice text to picture words."
+    }
+   ]
+  },
+  {
+   "bookId": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+   "slice": "s1a",
+   "title": "Where is my bat?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Which picture shows the girl with the bat?' - p8 text never mentions a girl; inferred from picture (p8 girl at window holding bat; p7 girl at window without bat; p1 no girl). Unique visually.",
+     "fix_suggestion": "Reword: 'Which picture shows who has the bat?' (evidence 'you have it')."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Slots table/chair not in the book (only bed).",
+     "fix_suggestion": "Slots ['bed']."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Slots box/bed for 'behind the ___' not in the book (only door).",
+     "fix_suggestion": "Slots ['door']."
+    }
+   ]
+  },
+  {
+   "bookId": "48fec0bc-6451-4e6e-b8c3-991843cd37ef",
+   "slice": "s1a",
+   "title": "How far?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame '___ tried. The spear flew far.' with slots Baboon/Elephant creates false sentences (Elephant's spear fell near; Baboon's flew farther).",
+     "fix_suggestion": "Slots ['Warthog'] only, or frame '___ tried.' with the four animals."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Correct (p8 antelope; p3 near, p4 far are clearly different), but 'farthest' is a superlative above stage 1.",
+     "fix_suggestion": "Acceptable."
+    }
+   ]
+  },
+  {
+   "bookId": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+   "slice": "s1a",
+   "title": "We Are All Nepali",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Aliza being so quiet': p9 shows Aliza seated, chin in hand, puzzled; p2 waving happily; p12 laughing. Answer unique, but 'quiet' is hard to see; page 9 text is long.",
+     "fix_suggestion": "Reword 'Which picture shows Aliza thinking?'."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Slot 'games' for 'We celebrate many different ___.' is not from the book.",
+     "fix_suggestion": "Slots ['festivals']."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Slot 'friends' for 'We are all ___.' not in the book.",
+     "fix_suggestion": "Slots ['Nepali']."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Level: pages are long (up to ~60 words) with high vocabulary (communities, introduce, celebrate) for stage 1.",
+     "fix_suggestion": "Keep questions on short key phrases only; consider stage 2."
+    }
+   ]
+  },
+  {
+   "bookId": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+   "slice": "s1a",
+   "title": "Tools for Rice Farming",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Everyone harvesting rice': p9 (group harvesting with sickles) correct, but distractor p7 (Mom cutting rice stalks with a machete) is also harvest-like; only the word 'Everyone' separates them.",
+     "fix_suggestion": "'Which picture shows people harvesting rice together?'"
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame 'Big sister uses the ___ to dig up the soil.' slots hoe/shovel are used by Dad/Big brother; only trowel is true.",
+     "fix_suggestion": "Slots ['trowel']."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Slot 'sickle' for Mom is false (Mom uses a machete).",
+     "fix_suggestion": "Slots ['machete']."
+    }
+   ]
+  },
+  {
+   "bookId": "50b0d840-42a3-40e3-9e54-d92c167367a4",
+   "slice": "s1a",
+   "title": "Body",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+   "slice": "s1a",
+   "title": "Let’s Party!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 1,
+     "problem": "Page 2 text is garbled in source/DB ('Or maybe even anI’ve always wanted to orange carrotdress like a superhero...'); equals DB so no mismatch but unusable for children.",
+     "fix_suggestion": "Do not use p2 text; repair source if shown."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "Pages 8 and 12 contain fart humour ('a fart ... loud and stinky', 'Pfffffffft!'). Not harmful; may be unsuitable in some classrooms. Not used in questions/guardian.",
+     "fix_suggestion": "Keep out of questions and allowed_sentences (currently is)."
+    }
+   ]
+  },
+  {
+   "bookId": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+   "slice": "s1a",
+   "title": "Everyone is Different",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'She is tall.' - the p5 'Tall' picture is a boy/man.",
+     "fix_suggestion": "Change to 'He is tall.'"
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame 'She is ___.' slot 'tall' mismatches p5 (male); short/young/old match female pictures.",
+     "fix_suggestion": "Drop 'tall' or use 'He is tall.' separately."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "Page 8 'Fat' picture is an overweight woman; guardian note already warns against teasing. Acceptable.",
+     "fix_suggestion": "none"
+    }
+   ]
+  },
+  {
+   "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+   "slice": "s1a",
+   "title": "Monkey business",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "page_words equals dbPages, but source text is visibly broken: p1 'many different animals: and small,', p8 'They from branch to branch', p10 'monkeys straight from a chommie's back', p11 'they into the water', p9 ends mid-sentence. The missing words (big, swing, cannonball) exist only as lettering inside the pictures. Fine for questions, but unsuitable for read-aloud or retell.",
+     "fix_suggestion": "Do not use p1, p8-p11 text for read-aloud or retell. Keep questions on p2, p4, p9, p11 (all verified correct)."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'They play all ___' with slot 'morning' is not from the book. The book says 'They play all day.'",
+     "fix_suggestion": "Use the slot set [day] only, or change the frame to 'Monkeys ___ all day.'"
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'They jump into the water.' is not literal. The missing word is cannonball and the picture shows monkeys falling or diving. Acceptable. 'Monkeys dangle from trees.' uses a hard word for a stage-1 reader.",
+     "fix_suggestion": "Optional: replace 'dangle' with 'hang'."
+    }
+   ]
+  },
+  {
+   "bookId": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+   "slice": "s1a",
+   "title": "Cat & Dog: Dog Is Cold",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+   "slice": "s1a",
+   "title": "Who is big?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Where is the sky full of stars?' does not match the 'Which picture shows...' format. The answer p7 (starry night sky) is unique; p5 is a rhino and p2 a squirrel.",
+     "fix_suggestion": "Reword to 'Which picture shows the sky full of stars?'"
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Slot 'tall' is not in the book. Only 'big' (and 'small' at the end) appear.",
+     "fix_suggestion": "Use [big, small] only."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 3,
+     "problem": "'The elephant is big.' contradicts the story's moral. In the book Elephant says 'I am not big, either! All of us are small!' The claim reads as true to the story only if the child ignores the ending.",
+     "fix_suggestion": "Drop it, or use 'The elephant says, I am big!'"
+    },
+    {
+     "field": "content",
+     "index": 1,
+     "problem": "The p4 hyena picture is snarling with bared teeth. It is mildly intimidating but a cartoon, so only a note.",
+     "fix_suggestion": "None required."
+    }
+   ]
+  },
+  {
+   "bookId": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+   "slice": "s1a",
+   "title": "My cat is hiding",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Answer p7 (cat behind the curtain) is correct. Distractor p5 also shows a blue curtain blowing at the window next to the leaping cat, but the cat is not behind it. A child could hesitate, though the answer stays unique.",
+     "fix_suggestion": "Prefer p2 and p6 as distractors (no curtain). Replace p5 with p6 so the choices are [7, 2, 6]."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Slots 'table' and 'chair' are not in the book. Only 'bed' under, and the cupboard, basket and box in 'in'.",
+     "fix_suggestion": "Use [bed] or change to 'Is he behind the ___?' [couch, curtain]. Both are from the book."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'bottom shelf' is a harder phrase for stage 1. The p3 picture (cat in the lowest part of the cupboard) is correct and p5 and p6 are clearly different scenes.",
+     "fix_suggestion": "Optionally accept as is."
+    }
+   ]
+  },
+  {
+   "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "slice": "s1a",
+   "title": "Whose Voice is This?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "The p2 picture shows a newly hatched chick with eggshell, while the question and text say 'chicken'. A child may call it a chick. The choices p4 (duck swimming) and p8 (horse jumping) are clearly different, so the answer is unique.",
+     "fix_suggestion": "Optionally reword to 'Which picture shows the chicken (chick)?' or accept as is."
+    },
+    {
+     "field": "page_words",
+     "index": 9,
+     "problem": "p10 'This is gecko's voice.' is missing 'the'. It matches the DB, but the pattern 'This is the ___'s voice' does not work for gecko.",
+     "fix_suggestion": "Do not list gecko in the sentence pattern slots (it is not listed, which is good)."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'How about the ___'s voice?' slots duck and cow do not occur in the book. Only sheep does.",
+     "fix_suggestion": "Use [sheep] only or add a different frame."
+    }
+   ]
+  },
+  {
+   "bookId": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+   "slice": "s1a",
+   "title": "Where is Thabo?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "631d996a-2584-4b27-ab8a-3d721da35368",
+   "slice": "s1a",
+   "title": "Senses",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'I can see a ___' slot 'bus' does not match the book. The bus appears under hearing (p5), not seeing.",
+     "fix_suggestion": "Use [cat, mouse] only."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'I can smell the ___' slot 'soup' is not true to the book. The soup is under taste (p9).",
+     "fix_suggestion": "Use [flowers, food]."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "p13-14 ('five gates of consciousness') is abstract, quasi-religious wording above a stage-1 level. It is not used in the questions, but it is in page_words.",
+     "fix_suggestion": "Exclude p1, p13 and p14 from read-aloud and retell."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Q2 (flowers, p7): the pictures are fine. p11 shows a monkey wearing or holding a star-patterned cloth, which does not show flowers. Fine.",
+     "fix_suggestion": "None."
+    }
+   ]
+  },
+  {
+   "bookId": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+   "slice": "s1a",
+   "title": "Come back, cat!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Slot 'dog' is not from the book (only 'cat'). Slots bed and room for 'Stay in your ___' are also not in the book. The book has only 'basket'.",
+     "fix_suggestion": "Use [cat] and [basket], or fall back to simple 'Come back, ___!' with cat only."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "The packet carries needs_v2_numbering: true. The page numbering basis must be checked: image p1 is a spread containing the text of p1, but p2 'Sit in your basket' was not viewed. All choice images matched their text on the pages I opened (p1, p3, p4, p5, p6, p7, p9).",
+     "fix_suggestion": "Confirm the v2 numbering before publishing."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Q2 'a bird that is not the cat's friend': p7 shows a hen with falling feathers. It is correct and unique. It is a hen, not a generic bird, so the wording is slightly loose.",
+     "fix_suggestion": "Optional: 'Which picture shows the hen that is not the cat's friend?'"
+    }
+   ]
+  },
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "slice": "s1a",
+   "title": "My Aunt Sells Fish",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Fish count on the leaf checked: p1=1, p2=2, p3=3, p5=5, p6=6, p8=8, p9=9. All three questions have a unique correct picture, and the distractors differ by at least 3 fish. However every page also shows a big bowl full of fish behind the counter, so 'Which picture shows 2 fish?' is ambiguous without 'on the leaf'.",
+     "fix_suggestion": "Reword to 'Which picture has 2 fish on the green leaf?' (and likewise for Q2 and Q3)."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "9 fish (p9) is dense for stage 1 counting, but the distractors p3 and p6 are far apart so it is workable.",
+     "fix_suggestion": "Optional: swap to 7 or 8, or accept as is."
+    },
+    {
+     "field": "page_words",
+     "index": 10,
+     "problem": "p11 is a publisher/NGO description (Pum Anh Lao, UN agencies, ministries, disabilities and ethnic minorities). It is inappropriate as reading text for children. It matches the DB, but must be excluded.",
+     "fix_suggestion": "Remove p11 from the read-aloud, retell and display text."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'My ___ sells fish' slots mom and dad are not in the book (only aunt).",
+     "fix_suggestion": "Use [aunt]; or change to 'My aunt sells ___ fish' with numerals only."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 3,
+     "problem": "'I see 3 fish.' and 'I can count the fish.' are not from the book. They are harmless and simple.",
+     "fix_suggestion": "Optional: drop."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo mentions counting objects 1 to 10 in English. Fine and doable.",
+     "fix_suggestion": "None."
+    }
+   ]
+  },
+  {
+   "bookId": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+   "slice": "s1a",
+   "title": "What Are They Doing?",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Minor note only. 'They are ___' with spinning, dancing and kicking does not match pictures of a single child (p10 girl dancing, p5 boy spinning a top). Not an error in the answers.",
+     "fix_suggestion": "Optionally change the frame to 'He/She is ___.'"
+    }
+   ]
+  },
+  {
+   "bookId": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+   "slice": "s1a",
+   "title": "I love forests",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Weak but workable. The only thing identifying 'Kibale' is the sign in p2. p3 (trees) and p7 (river savanna) also look like forest or nature, but they are not the one with a KIBALE sign. Unique.",
+     "fix_suggestion": "Optionally reword to 'Which picture has the KIBALE sign?'"
+    }
+   ]
+  },
+  {
+   "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+   "slice": "s1a",
+   "title": "How to Tame a Monster",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Which picture shows two monsters?' with answer p8. The p8 picture actually shows four or five monsters (a blue monster with raised hand, a blue open-mouthed monster, a huge blue T-rex-like one, a yellow monster, and a child in a box hat). The 'two' comes only from the text. A child who counts the picture will not find two in any choice (p4 has one monster, p12 has none).",
+     "fix_suggestion": "Replace with 'Which picture shows an angry monster?' (p4 'very angry' vs p5/p12) or a question based on 'sad'/'tired' text. Avoid number questions here."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'On ___, the monster looked furious.' lists Monday, Tuesday, Friday. Only Thursday has 'furious' in the book (Tuesday is 'very angry', Wednesday 'even angrier'). Not true to the book.",
+     "fix_suggestion": "Use 'On ___, the monster looked angry.' with slots Tuesday and Wednesday, or restrict to Thursday."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "page_words equals dbPages but is badly truncated. p1 ends 'turns into', p2 'because Lwando is a', p3-5 'looked But Lwando knew she was just', p7 'But on Friday,', p10 'And bi', p12 'help them feel'. The key words exist only in the pictures.",
+     "fix_suggestion": "Do not use for read-aloud or retell; fix the source text first."
+    },
+    {
+     "field": "content",
+     "index": 2,
+     "problem": "The Q3 distractor p9 shows monsters roaring with flames, smoke and a toppled house, which is more intense than the rest. Cartoon style, but it appears to young children as a choice picture.",
+     "fix_suggestion": "Prefer p1 and p4 as distractors instead of p9."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo asks what Oyiso needed. It is fine, but the book's actual answers (sad, tired, hungry, safe) are not in the page text, so the parent cannot verify from the text alone.",
+     "fix_suggestion": "Add 'sad, tired, safe' as hints."
+    }
+   ]
+  },
+  {
+   "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "slice": "s1a",
+   "title": "Now I've Got You!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "6e6c6cad-6877-4570-9412-64458bfddba3",
+   "slice": "s1a",
+   "title": "Ariana wants to visit Kenya",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Question asks for children swimming 'in the ocean', but p13 (the answer) shows children floating on black inner tubes in green, river/pond-like water with bushes; nothing signals an ocean. Only one choice fits (p8 tree, p3 relatives are clearly different), so it is workable but the 'ocean' cue is not visible.",
+     "fix_suggestion": "Reword to 'Which picture shows children swimming?' (evidence: swim) or 'Which picture shows Ariana swimming at the coast?'."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo frame 'I will see ___.' is not in the book (book uses 'She will see ___.'), and mixes first person for the parent/child, fine for conversation but not book-true.",
+     "fix_suggestion": "Use 'She will see ___.' or tell the child to answer in Korean."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "p7 answer picture shows Ariana (blue-skirt girl) holding an orange, with a cat and goldfish bowl - fine, only mild distraction; p1 and p15 clearly have no oranges.",
+     "fix_suggestion": "No change needed."
+    }
+   ]
+  },
+  {
+   "bookId": "7599d2a0-2404-4cad-8826-da6ee0288391",
+   "slice": "s1a",
+   "title": "The Red Raincoat",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Question is worded 'Where is the sky blue with one white cloud?' but the choices are pictures (should be 'Which picture shows'). p3 (blue sky, one white cloud) is the only correct choice; p6 and p8 are clearly dark/raining.",
+     "fix_suggestion": "Reword: 'Which picture shows a blue sky with one white cloud?'."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame 'On ___, the sky was blue.' with slots Monday/Sunday: the book says only Tuesday's sky was blue (Sunday 'clear', Monday 'bright and sunny'), so two of three slot fills are not book-true.",
+     "fix_suggestion": "Use 'Monday was ___.' [sunny/hot/cloudy] or 'On ___, Manu...' with weekday slots only for neutral sentences."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame 'Ma, will it ___ today?' slot 'snow' does not occur in the book.",
+     "fix_suggestion": "Limit slot to 'rain' or replace with book words."
+    }
+   ]
+  },
+  {
+   "bookId": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+   "slice": "s1a",
+   "title": "Run Rabbit run!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame '___ started running with them.' is only book-true for Donkey (p10). Dog = 'with Rabbit and Chicken', Cat = 'with the other animals', Cow = 'started to run as well'.",
+     "fix_suggestion": "Restrict slots to Donkey, or change frame to '___ started running.' / '___ started to run.' (Chicken, Dog, Horse, Donkey, Cat)."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame 'Run ___ run!' with slots Chicken/Dog is invented; the book only says 'Run Rabbit run!'.",
+     "fix_suggestion": "Drop this pattern or keep only the original sentence in allowed_sentences."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo is fine but the idea 'rumor' is slightly abstract for stage 1; acceptable.",
+     "fix_suggestion": "Optional: simplify to '왜 다들 도망갔을까요?'."
+    }
+   ]
+  },
+  {
+   "bookId": "7d1d7aea-2e30-4ec5-9b06-52462948b18c",
+   "slice": "s1a",
+   "title": "Baby Babble",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "The illustrations contain the printed page text with the target word in bold (peas, Ice, wash), so the child can match the word shown in the picture instead of reading the picture; pictures themselves are unambiguous (p2 peas on spoon, p6 ice cream cone, p11 bubble bath; distractors p5/p9/p4/p12/p8 clearly different).",
+     "fix_suggestion": "Acceptable for a read-along; if possible use text-free crops of the artwork."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Question says 'ice cream' but the book text only says 'Ice is nice'; evidence 'Ice is nice' is a stretch for a stage-1 child.",
+     "fix_suggestion": "Reword to 'Which picture shows the baby with ice?' or keep 'ice cream' and say evidence = ice."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame 'Please, please! More ___!' slots 'ice' and 'milk' are not in the book (only peas).",
+     "fix_suggestion": "Use slot ['peas'] only, or 'Ice is ___.' [nice]."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame 'Time to ___.' slots 'sleep' and 'eat' are not book-true (book says 'Time to wash.'; sleep page says 'sleep tight').",
+     "fix_suggestion": "Use 'Time to wash.' only, or 'Night night, ___ tight!' [sleep]."
+    }
+   ]
+  },
+  {
+   "bookId": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+   "slice": "s1a",
+   "title": "Tikky! Boom! Tish!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "Choice images are the book pages with the instrument name and 'like THIS' in text; answer word is visible in the picture. Pictures are otherwise unambiguous (drum p2 vs rattle p4 vs keyboard p8; cymbal p6 vs three drums p3 vs rattle p4).",
+     "fix_suggestion": "Acceptable; prefer text-free crops if available."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame 'When you see a ___, like THIS,' is a sentence fragment that depends on the picture; not natural for a speaking pattern.",
+     "fix_suggestion": "Use 'When you see a ___, say ___!' or 'I see a ___.'."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Slots 'songs' and 'fun' for 'This book is full of ___!' are not in the book (only MUSIC).",
+     "fix_suggestion": "Keep only 'music'."
+    }
+   ]
+  },
+  {
+   "bookId": "004d08b1-6b07-418c-b040-5d1a9d3e473c",
+   "slice": "s2a",
+   "title": "Aruta and the golden ring",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "p6 answer picture (two adult-looking women by huts, one holding up a small ring, a bucket in front) does not clearly show 'a girl at home'; distractor p2 (girl with bowl on head, big pot, hut) is also a home/chores scene. Only p6 shows the ring, so one answer is defensible, but the illustration is weak (Aruta not clearly a girl).",
+     "fix_suggestion": "Reword to 'Which picture shows the ring held up near the huts?' or replace p2 by a scene clearly without a ring/home (e.g. p3 river). Keep evidence 'returned home with the ring'."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "p4 shows a man with a stick, cattle and a girl carrying a basin - correct. Distractors p2/p8 contain no cattle. OK.",
+     "fix_suggestion": "No change."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo quotes 'I can help.' which is not in the book; talkKo question assumes Aruta wanted to find the owner, which matches p4 but 'wicked'/'orphan' themes are heavy for a quick home talk.",
+     "fix_suggestion": "Quote a book sentence (e.g. 'Take it. It's yours.') or say the sentence is a free extension."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "Text uses 'orphan', 'wicked woman', 'good spirit' (mild folk-tale themes). No violence; acceptable for kids but note child labor/neglect theme.",
+     "fix_suggestion": "Keep; avoid quoting these words in questions (already done)."
+    }
+   ]
+  },
+  {
+   "bookId": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
+   "slice": "s2a",
+   "title": "Secret Owner",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Question is worded 'Who jumped into the stream?' but the choices are pictures and the answer is a scene (p11, bag thrown and man diving, correct). A child cannot answer 'Who' with a scene; p4 and p8 clearly do not show jumping.",
+     "fix_suggestion": "Reword: 'Which picture shows Abaron jumping into the stream?'."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "Moral is mixed: Aaron and Baaron lie ('It's not ours') and threaten to cut the bag/rooster; the thief is outwitted. No violence shown, but the lesson is ambiguous for young kids. Names Aaron/Abaron/Baaron/Abaran are confusing to read.",
+     "fix_suggestion": "Keep questions on concrete scenes (already so); guardian talk could mention that taking things is wrong."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo is fine and uses a book sentence ('Whose bag is this?'); talkKo says Abaron could not say 'my bag' proudly - accurate.",
+     "fix_suggestion": "None."
+    }
+   ]
+  },
+  {
+   "bookId": "0374a2d8-1260-4198-b510-78abe4c318aa",
+   "slice": "s2a",
+   "title": "The Flying Cake",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+   "slice": "s2a",
+   "title": "Chameleon Races Rabbit",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "06d57882-16fb-4000-8e44-db64d79e5eba",
+   "slice": "s2a",
+   "title": "Tig’s World",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Where did the people end up after they fell off?' answered with Saturn (p8, correct, distractors p3 globe and p10 houses are clearly different). But Saturn is Dad's made-up story; stated as a plain fact it can teach a false idea to a young learner.",
+     "fix_suggestion": "Reword: 'In Dad's story, where did the people end up?' or 'Which picture shows Dad's story about Saturn?'."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'Tig has a ___.' slots 'mom' and 'dad' are grammatically odd for the pattern and not the book's pattern ('Tig has a globe.').",
+     "fix_suggestion": "Use slot ['globe'] only or 'Tig's ___ is a ___.' [mom scientist / dad writer]."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'They swing on ___.' slot 'branches' is not true to the book (they swing on ropes; branches caught them).",
+     "fix_suggestion": "Use slot ['ropes'] only."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'The world is round.' is true but is taken from the child's question; fine. 'In space, you float.' fine.",
+     "fix_suggestion": "None."
+    }
+   ]
+  },
+  {
+   "bookId": "0a2c67d8-01f9-46b4-9735-60d2446cd8d4",
+   "slice": "s2a",
+   "title": "The lost laugh",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "page_words equals dbPages exactly, but the DB text omits sentences that are printed in the illustrations: p2 'I can't hear a laugh up here.', p4 'I can't hear a laugh in here.', p7 'I can't find it anywhere!', and p8 begins 'and picked up a feather.' with no subject because 'Monkey jumped out of the tree' is only in the picture. Page 8 text alone is a fragment.",
+     "fix_suggestion": "Accept as is for the original, but do not rely on the omitted lines; consider adding the missing lines to the DB text if allowed. For Q2 the picture text ('Monkey jumped out of the tree and picked up a feather') supports the answer."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Question 'What does Monkey pick up to tickle Spotty?' is a 'What' question but choices are pictures; p8 (huge feather over Spotty) is the only correct one, p5/p6 show no feather. Format mismatch only.",
+     "fix_suggestion": "Reword: 'Which picture shows the feather?'."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "p2 (Spotty looks up at a tall spotted giraffe body) is correct; p4 shows Spotty with the warthog (a spiky grey blob, hard to recognise) and p3 a hippo silhouette - distinct, but warthog art is abstract.",
+     "fix_suggestion": "No change required."
+    }
+   ]
+  },
+  {
+   "bookId": "0a36bf90-2883-4ed8-906a-98f0e36cab79",
+   "slice": "s2a",
+   "title": "Ape and Crocodile",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+   "slice": "s2a",
+   "title": "An Umbrella for Druvi",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Where does Druvi find her umbrella?' is a where-question but the choices are pictures; p10 (Druvi under a big green leaf) is the only correct one and p5 (tiny-leaf Gulmohar branch) and p1 (pond) are clearly different, so it works, but the wording does not match the 'Which picture shows...' pattern and a child cannot tell from the p10 art that it is the Banyan tree.",
+     "fix_suggestion": "Reword to 'Which picture shows Druvi under her umbrella leaf?' (evidence: found her umbrella)."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Page text contains page-counter artifacts ('2/12' ... '12/12') and p11 is a long non-story fact page (16,000 kilometres, Indian Ocean) far above stage 2 level.",
+     "fix_suggestion": "Strip the 'N/12' markers from display text; do not use p11 for any task."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'She finds a big leaf.' - the text says the Banyan leaves are 'not too heavy or too small', never 'big'.",
+     "fix_suggestion": "Use 'She finds her umbrella.' or 'She is under the leaf.' only."
+    }
+   ]
+  },
+  {
+   "bookId": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+   "slice": "s2a",
+   "title": "26 Letter Sign Language Alphabet",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "0d655f86-599e-4073-bf94-a6b5c6857d76",
+   "slice": "s2a",
+   "title": "It's a Ghost!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "content",
+     "index": null,
+     "problem": "The ghost art is dark and scary: p14 (choice picture for Q3) shows a fanged ghost with raised hands on a red background; p3 has a snarling ghost lunging at a lion; p6 shows a policeman dropping a pistol (gun on the ground) next to a prisoner. Humorous story, but these choice pictures may frighten younger children.",
+     "fix_suggestion": "Prefer calmer distractor pages for Q3 (replace p14 and p6) or keep with a parental-guidance note."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Frame 'He frightened a ___.' has only three slots; the book says 'a savage lion', 'a giant elephant', 'a muscular wrestler' so the bare nouns are fine but thin.",
+     "fix_suggestion": "Optional: add a second frame such as 'The mouse was ___.' (sleeping) from p11."
+    }
+   ]
+  },
+  {
+   "bookId": "0d6f3491-56cc-4553-b223-b70ee5488561",
+   "slice": "s2a",
+   "title": "Stick Your Tongue Out",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Which animal uses its tongue to brush its fur?' asks for an animal, but the choice pictures (p8, p10, p11) are page spreads with three animals each; p10 shows cat, dog and snake together, so the child must pick a page, not an animal. The answer (p10, cat) is unique and evidence 'brush its fur' is in p10 text, but the wording does not fit the pictures.",
+     "fix_suggestion": "Reword to 'Which page has the animal that brushes its fur with its tongue?' or ask 'Which page shows a cat's tongue?'."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Frame 'I see a ___ tongue.' is not in the book; the adjectives are from the book but 'I see a' is invented.",
+     "fix_suggestion": "Use the book's own pattern ('___ tongue' / 'What is YOUR tongue like?') or label the frame as an extension."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Q2 answer p5 also shows a chameleon with a long tongue; correct only because forked = snake. Wrong choices (p2 pangolin/salamander, p6 whale/flamingo) are clearly different, so it is workable.",
+     "fix_suggestion": "Optionally ask 'Which page shows a snake's tongue?'."
+    }
+   ]
+  },
+  {
+   "bookId": "0ef16b81-746b-4b52-b9e8-34fee9114538",
+   "slice": "s2a",
+   "title": "Dance, Khuzwayo, dance!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "The p4 picture shows mostly page text ('He runs away...') and only a cut-off leg/shorts with a dust cloud at the bottom right corner; the running boy is barely visible, so the picture depicts the answer mostly through printed words.",
+     "fix_suggestion": "Accept (distractors p1 and p2 are clearly different) or swap to a clearer running image."
+    },
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "The images are full page spreads with the story text printed in them (p4 'He runs away', p8 'practise together', p11 'He waves his arms'), so each question can be solved by text matching without reading the illustration.",
+     "fix_suggestion": "Acceptable for this book; note it is a reading match rather than picture inference."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Alt text for p10 and p11 says 'grass skirt'; the book calls it a special outfit for the Ingoma dance.",
+     "fix_suggestion": "Say 'a dance outfit' to avoid a stereotyping tone."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "'He stomps his ___' slot 'feet' is not in the book (book says legs); 'I am ___' with 'ready/proud' is only loosely from the book.",
+     "fix_suggestion": "Keep 'legs'; drop 'feet' or mark it as an extension."
+    }
+   ]
+  },
+  {
+   "bookId": "0f22bcdf-f5b4-46c7-95de-9cf76d9ce52b",
+   "slice": "s2a",
+   "title": "I can do it!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "0f7b5b0c-cf1c-42fc-b1bd-dd326b2eba59",
+   "slice": "s2a",
+   "title": "Day and Night",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'Which picture shows the rooster crowing at night?' - 'at night' is an inference: p2 text says the rooster crowed but the sun did not come out, and p8 later says the rooster crows at sunrise and sunset. p2 (rooster on fence under the moon) is the only rooster picture so the answer is unique, but 'at night' conflicts with the later rule of the story.",
+     "fix_suggestion": "Reword to 'Which picture shows the rooster crowing?' (evidence cock-a-doodle-doo)."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'The moon was tired.' - the text says the star and moon 'had to work hard without getting any rest'; 'tired' comes only from the p3 art.",
+     "fix_suggestion": "Acceptable; or use 'The moon could not rest.'"
+    }
+   ]
+  },
+  {
+   "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+   "slice": "s2a",
+   "title": "Goby's Noisy Best Friend",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "content",
+     "index": null,
+     "problem": "Non-story pages p11-p13 (in page_words) mention 'dead animals' and 'dead meat as a home for their eggs' (storks and bees); mildly unpleasant and far above stage 2 level. Story p7 'Time for a goby fish sandwich' is a mild threat but resolved happily.",
+     "fix_suggestion": "Do not use p11-p13 for questions or sentences; consider trimming the stork/bee passage."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "problem": "Frame 'Do I really need such a ___ best friend?' is a long quotation, awkward as a speaking pattern for a young child.",
+     "fix_suggestion": "Use a simpler frame from p2 such as 'Snap has big ___.' (claws)."
+    }
+   ]
+  },
+  {
+   "bookId": "11838814-3021-46a5-a0f4-d3933d683743",
+   "slice": "s2a",
+   "title": "What Am I?",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "129db02b-7be0-4c85-94d1-fac3f0c7824d",
+   "slice": "s2a",
+   "title": "Rats!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "slice": "s2a",
+   "title": "Zanele Situ: My Story",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Speech-bubble lines are appended to the narration out of order (p2: '...I couldn't walk. My parents took me to the hospital. I don't know. We must do some special tests... What is wrong, doctor?'; p3 doctor lines after the narration), which reads confusingly; p3 mentions TB in the spine and 'wheelchair for the rest of her life'.",
+     "fix_suggestion": "Separate narration from bubble dialogue or omit bubble lines from the read-aloud text; add a gentle-topic note for guardians."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "Serious illness and disability narrative (three years in hospital, 'very sad') plus p12 'in 2016 I hope to go to the Paralympics in Rio' which is out of date. Not inappropriate but sensitive, and above stage 2 level (long sentences, Paralympics, javelin, discus).",
+     "fix_suggestion": "Keep as a sensitive true story; drop or footnote the 2016 sentence."
+    }
+   ]
+  },
+  {
+   "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
+   "slice": "s2a",
+   "title": "The Best Nest",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Answer p9 (red dog house) shows only the roof and side wall at the right edge; no door is visible, so the picture does not depict 'its own door'. The child can only pick it by elimination (p3 slipper, p5 striped bowl are clearly not doors).",
+     "fix_suggestion": "Reword to 'Which nest is a dog house?' / 'Which nest is large?' or use a picture where the door is visible."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "p5 'bright and colorful' nest is only a small striped bowl cropped at the bottom-right corner; the birds fill the picture, so the asked object is tiny. Works but weak.",
+     "fix_suggestion": "Acceptable; optionally ask 'Which picture has a striped nest?'."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Source typos kept in page text ('tried of this nest', 'lovely next', 'best next') even though the pictures/story are about a nest; learners may copy them.",
+     "fix_suggestion": "Keep (must equal DB) but do not reuse the typo forms in questions, patterns or allowed_sentences (they currently do not)."
+    }
+   ]
+  },
+  {
+   "bookId": "1ce5152a-ead4-4d06-8591-b5ca3be32842",
+   "slice": "s2a",
+   "title": "Abebech, the female bajaj driver",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo says Abebech answered the claim 'women cannot drive', but the text only has her parents say 'This work is not good for girls' and Abebech replies 'I have the ability to do anything other people do'. Slightly inaccurate.",
+     "fix_suggestion": "'부모님이 \"여자에게 좋은 일이 아니야\"라고 했을 때 아베베치는 뭐라고 말했지?'"
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame 'I have the ability to ___.' with slot 'help' is not from the book (book has 'do anything other people do'); 'drive' is also not in the sentence.",
+     "fix_suggestion": "Use slots like 'do anything' only, or switch to the frame 'Abebech drives a ___.' / 'I transport for free ___'."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "English is above stage 2 for the page text (male-dominated, convinced, permitted, transport, pregnant). Questions themselves are simple.",
+     "fix_suggestion": "Keep questions simple; no change needed to the question text."
+    }
+   ]
+  },
+  {
+   "bookId": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+   "slice": "s2a",
+   "title": "Put it Here",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "1e2448ba-a5b6-432c-8439-04d098209c8b",
+   "slice": "s2a",
+   "title": "The Day It Rained Fish",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "211f2b73-3f44-48c0-b5ac-d9430319e362",
+   "slice": "s2a",
+   "title": "The Biscuit Jar Must Fall",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Question is 'Who pushes the table to the shelf?' but the answer picture (p10) just shows an unnamed boy pushing a table; no choice shows who (name/identity), so it is really a 'which picture shows pushing the table' question. Also p10 is the only page of the three with a table.",
+     "fix_suggestion": "Reword: 'Which picture shows pushing a table?'"
+    },
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "The illustrations have the page text printed inside the image (p8 contains 'rope', p10 'push the table', p11 'throw a ball'), so a child can answer by word matching instead of reading the scene.",
+     "fix_suggestion": "Accept, or crop the text out of the choice images."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "The 'rope' in p8 is an abstract red ribbon swoosh around the jar (not a clearly drawn rope); the ball on p11 also has red swoosh lines. Workable because the other pictures (toy box, ball) differ.",
+     "fix_suggestion": "Acceptable."
+    }
+   ]
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "slice": "s2a",
+   "title": "Under My Bed",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "content",
+     "index": null,
+     "problem": "Page 3 text contains 'Oh my God!' (religious exclamation) and page 1 is only a credit line ('Written by ... Illustrated by'), not story text. The tiger-under-bed theme is mildly scary but resolves with a funny reveal.",
+     "fix_suggestion": "Do not quote p3 in allowed_sentences/questions (currently not quoted). Consider excluding p1 from reading pages."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Answer p9 shows Ma looking under the bed and tugging a striped cloth; the two wrong pictures (p5, p6) show only the boy, so it is answerable by elimination but the question premise 'the tiger' is the false belief.",
+     "fix_suggestion": "Optional: 'Who pulls the sweater out from under the bed?' is not possible before reveal; keep as is."
+    }
+   ]
+  },
+  {
+   "bookId": "25a1a127-719c-4834-a446-3c5617489b72",
+   "slice": "s2a",
+   "title": "Goodnight, Tinku!",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+   "slice": "s2a",
+   "title": "Anaya's Thumb",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "slice": "s2a",
+   "title": "One, Three, Five, HELP!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Page text contains layout artifacts ('2/12', '3/12', '1+3=4', '4+5=9' ...) and p8-p9 are a math lesson (digits, odd/even rules, exercise) rather than story; level is above stage 2.",
+     "fix_suggestion": "Keep to match DB; restrict questions/patterns to story pages 1-7 (they already are)."
+    }
+   ]
+  },
+  {
+   "bookId": "294f4ba2-305b-46ae-9965-7421250583a3",
+   "slice": "s2a",
+   "title": "I’m the Colour of Honey",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'Who is brown like Amanda?' (answer Porsha, p2). Wrong choice p4 shows the dark-brown-skinned woman at the store, who is also visibly brown, so a child can reasonably pick p4. Also the answer picture p2 shows Amanda herself plus the dog.",
+     "fix_suggestion": "Reword to 'Which picture shows Amanda with her brown dog?' (or 'Who is Porsha?') and keep p4/p5 as distractors."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame 'Is that your ___?' slots Mummy/Daddy are not in the book's question (book: Aunty, Teacher; Mummy/Daddy are the answers 'It's my Mummy!').",
+     "fix_suggestion": "Slots: Aunty, Teacher only; add frame 'It's my ___.' with Mummy/Daddy."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "Book is about skin colour/mixed family; p9 text has Amanda smear black paint on her face and people mistake her family. Appropriate and handled kindly, but sensitive; guardian prompts are fine.",
+     "fix_suggestion": "No change; keep guardian talk on 'what we share' (already so). Avoid colour-comparison quiz items."
+    }
+   ]
+  },
+  {
+   "bookId": "295504f6-bf1a-4be7-8af7-63ff1db09f54",
+   "slice": "s2a",
+   "title": "Rabbit Becomes a Chef",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'What old thing does Rabbit find for a pot?' - the text on p10 says only 'found an old tortoise shell' (no 'for a pot'). Wrong choice p12 (rabbit pulling three stones) shows the stones sitting on a pale shell-like sled, so a shell is arguably visible there too.",
+     "fix_suggestion": "Reword 'What old thing does Rabbit find?' and replace p12 with a page without the shell (e.g. p5 or p8)."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Source typos kept ('W hat can I do', 'way too cook', unbalanced quotes).",
+     "fix_suggestion": "Keep to match DB; do not reuse in patterns (they do not)."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo asks to taste cooked carrot; cooking requires heat at home.",
+     "fix_suggestion": "Add '(어른이 익혀 주세요)'."
+    }
+   ]
+  },
+  {
+   "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+   "slice": "s2a",
+   "title": "Grandpa’s Gold",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'Monkey's Grandpa has gold teeth.' - the word 'teeth' is not in the page text (only 'hides it in his mouth'); it is an inference.",
+     "fix_suggestion": "Use 'Monkey's Grandpa has gold in his mouth.'"
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo asks what Monkey's Grandpa's 'gold' really was; the answer (gold teeth) is not stated in the text.",
+     "fix_suggestion": "Ask 'Where does Monkey's Grandpa hide his gold?' (mouth)."
+    },
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "Page text is printed inside every illustration (p2-p5), so answers can be found by word matching; otherwise the three pictures per question are clearly different and each answer is unique.",
+     "fix_suggestion": "Acceptable."
+    }
+   ]
+  },
+  {
+   "bookId": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+   "slice": "s2a",
+   "title": "Naughty Dog",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "\"Chinku reads a book.\" is only in the p4 picture, not in the page text (p4 text is \"We do everything together. We work together.\").",
+     "fix_suggestion": "Replace with a sentence from the text, e.g. \"I help Ma.\" or \"We work together.\""
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"Chinku's friend at the door\": p10 text only asks \"Are you Chinku's friend?\"; the girl at the door is never named as the friend. Picture p10 (smiling girl hugging dog at door) is the only fit among p1/p8/p10, so workable but inferential.",
+     "fix_suggestion": "Reword to \"Which picture shows someone at the door with the dog?\" or keep as is."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "p11-p12 are workbook activity text (action-sentence exercise), not story; weak source for sentences.",
+     "fix_suggestion": "Do not draw patterns or questions from p11-12."
+    }
+   ]
+  },
+  {
+   "bookId": "317ba182-4ea9-4d94-ae85-348673881866",
+   "slice": "s2a",
+   "title": "The Pig With The Runaway Tail",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+   "slice": "s2a",
+   "title": "The boy who only ate pancakes",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": 9,
+     "problem": "p9 text is broken: \"Your secret ingredient is a he cried.\" (the word \"vegetable\" lives only in the image); p13 \"Pancake surprise recipe Method: Enjoy!\" is a stub. Matches DB so no mismatch, but source defect.",
+     "fix_suggestion": "Avoid using p9/p13 for allowed sentences; note source gap."
+    },
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "Choice illustrations (p4,p9,p11 etc.) carry the page text inside the image (e.g. p4 shows \"shook his head... NO!\", p9 shows \"adding butternut\"), so the answer is readable from the picture, not only by picture meaning.",
+     "fix_suggestion": "Acceptable if reading is the goal; otherwise prefer pictures without text."
+    }
+   ]
+  },
+  {
+   "bookId": "38215e15-e68d-45e1-85d9-31036008d353",
+   "slice": "s2a",
+   "title": "Grandma's Glasses",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Answer p10 shows phone, pen, papers and wool on a desk; the glasses are hard to spot (wool-wrapped shape at far left). Location is right (under/near the phone on desk) and distractors p5/p2 are clearly different, but the picture does not clearly show glasses.",
+     "fix_suggestion": "Ask \"Which picture shows the desk with the phone?\" or accept as weak-but-workable."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "\"Richa looks under the bed.\" is not in the text (p5 says under her favourite chair/inside cupboard); only the picture shows under the bed.",
+     "fix_suggestion": "Use \"Richa looks for the glasses.\" or \"I have looked everywhere.\""
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "p3 picture also shows a second pair of glasses lying on the bed (bottom left) plus glasses in the sink thought bubble; glasses on head is still clearly the main subject.",
+     "fix_suggestion": "Fine; keep."
+    }
+   ]
+  },
+  {
+   "bookId": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+   "slice": "s2a",
+   "title": "Different Houses",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame \"My aunt sells ___ at my house.\" with slot \"groceries\" contradicts the book: groceries are sold by Mum and Dad (p2), the aunt sells fruit (p4) and runs a tailor shop (p5).",
+     "fix_suggestion": "Slots: fruit only, or change frame to \"___ sell groceries at my house.\""
+    }
+   ]
+  },
+  {
+   "bookId": "3cb09564-f895-4872-b195-bf4208076210",
+   "slice": "s2a",
+   "title": "Snail Speeds Up!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "\"It's ___!\" with slots rat/rabbit/deer yields \"It's rat!\" which is ungrammatical (book copies it from the text, no article).",
+     "fix_suggestion": "Use frame \"It's a ___!\" or \"It's ___ !\" with names (Rat, Rabbit, Deer) capitalised."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "\"The deer is fast.\" is not stated; p12 says \"Your pace is perfect!\" and p14 \"one last quick friend\".",
+     "fix_suggestion": "Use \"The deer carries the snail.\" or \"The horse is quick.\""
+    }
+   ]
+  },
+  {
+   "bookId": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+   "slice": "s2a",
+   "title": "What Shall I Wear Today?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "Frame \"This ___ is too bright.\" slots T-shirt/shirt are not from the book; only \"This frock is too bright\" (p6). T-shirt is \"What a funny sight\" and shirt has buttons that trouble her.",
+     "fix_suggestion": "Use slot frock only, or frame \"The ___ trouble(s) me.\" (buttons, pants)."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"Which picture shows her very own style?\" is abstract; p9 (girl in mirror with sari as skirt) is correct and p1/p6 clearly different, but a child must infer style from the mirror scene.",
+     "fix_suggestion": "Reword: \"Which picture shows her mixing clothes in front of the mirror?\""
+    }
+   ]
+  },
+  {
+   "bookId": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+   "slice": "s2a",
+   "title": "How to Catch the Wind",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Level is high for stage 2 (resists, energy can build up, violent burst, transform, turbines, electrical energy).",
+     "fix_suggestion": "Keep questions concrete as they are; consider dropping p3-p4 from vocabulary patterns."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"What can the wind lift into the sky?\" is a what-question answered by picture p2; p6/p7 show turbines, clearly different, works.",
+     "fix_suggestion": "Optional: \"Which picture shows the wind lifting a kite?\""
+    }
+   ]
+  },
+  {
+   "bookId": "458dd71c-7055-493d-bc08-16905004d333",
+   "slice": "s2a",
+   "title": "ACHOO!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Milk (p2) vs flour (p6) are both white splashes from a sneeze; distinguishable (glass vs bowl, floor puddle) but visually similar for small children.",
+     "fix_suggestion": "Pick p12 (birds) or p4 as the third choice is fine; consider swapping p6 for a clearly different scene."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame \"Thank you, ___!\" slots Kabir/Mama: book only says \"Thank you, sneezes!\" (p19) and \"Dear Kabir! Thanks to your sneeze\"; Mama is never thanked.",
+     "fix_suggestion": "Slots: sneezes, Kabir."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo asks to say \"Bless you!\", not in the book (fine as cultural extension, but not from the text).",
+     "fix_suggestion": "Optional: use \"Thank you, sneezes!\" from p19."
+    }
+   ]
+  },
+  {
+   "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+   "slice": "s2a",
+   "title": "Foxy Joxy Plays a Trick",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "content",
+     "index": null,
+     "problem": "p11: animals stuff Foxy Joxy in a watermelon and play football with him (dizzy) as punishment; mild slapstick bullying, p3 fox grimace also a bit sinister. Acceptable for a fable but guardian talk should frame it.",
+     "fix_suggestion": "Keep guardian talk on fairness; do not add questions about p11."
+    },
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "Choice images embed the page text (answer readable from the picture); picture answers are otherwise correct (p5 sewing, p7 monkey, p10 owl).",
+     "fix_suggestion": "Acceptable."
+    }
+   ]
+  },
+  {
+   "bookId": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+   "slice": "s2a",
+   "title": "An A-maize-ing Story",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "517afe70-3165-4256-9e04-651f4d7b8b32",
+   "slice": "s2a",
+   "title": "Puppy's Birthday Party",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+   "slice": "s2a",
+   "title": "Playtime",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "talkKo says '골루가 뛰어오르자 무슨 일이 생겼지?' but it is Chhotu (the rabbit) who leaps on Golu's back; Golu's own attempt (shaking the coconut tree) is what brings the coconuts. The sentence misattributes the leap.",
+     "fix_suggestion": "'쵸투가 골루 등에 뛰어올랐더니 골루는 어떻게 했지? 크기가 다른 친구와는 어떤 놀이가 좋을까?'"
+    }
+   ]
+  },
+  {
+   "bookId": "54aa8425-c9fc-41a5-aa49-e3389723522c",
+   "slice": "s2a",
+   "title": "Animals compete",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Who won the prize?' is asked with picture choices, but p8's picture shows only a chimp-like figure flying after a spear; nothing shows a prize or the name Baboon (the drawing looks like a chimpanzee, and no label). p6 (Elephant) and p8 are both 'throwing' scenes, so a child cannot tell who won from the picture alone; the question does not say 'Which picture shows...'.",
+     "fix_suggestion": "Rephrase as 'Which picture shows Baboon throwing the spear high and far?' or replace the choices with pictures that make the winner identifiable."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "p2 text 'Some of the animals even betted against each other' mentions betting (gambling); mildly unsuitable for young children. Also Elephant 'started crying' after losing and 'made fun of' others (fine as a lesson).",
+     "fix_suggestion": "Keep betting out of questions, guardian text and allowed_sentences (currently it is); optionally flag for parent note."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'Warthog threw the spear very far.' is fine; no issue besides the Baboon/chimp identification.",
+     "fix_suggestion": "none"
+    }
+   ]
+  },
+  {
+   "bookId": "579fd9ec-0e4b-4121-8092-df0180caa841",
+   "slice": "s2a",
+   "title": "Abebe and the English boys",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Which picture shows the English boys standing still?' (answer p8). Distractor p3 also shows English boys standing still: in the background three boys stand with hands on head / arms out watching while only the yellow-shirt boy bends over the ball in the teff field. A child could reasonably pick p3. (p2 shows boys playing, fine.)",
+     "fix_suggestion": "Replace p3 with a picture where no boy stands still, e.g. p1 (Abebe with father on the path) or p7 (boys playing in the distance), or ask 'Which picture shows the boys smiling at Abebe?'"
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'waving his arms' - p7 shows Abebe running with one arm raised, acceptable but only one arm; weak not wrong.",
+     "fix_suggestion": "Optionally 'Which picture shows Abebe running and shouting?'"
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'Abebe was ___' with slots brave / clever: the book never says Abebe was brave or clever as narration; it is the father's praise (p9, 'He said'). surprised/pleased are narrated.",
+     "fix_suggestion": "Use 'Abebe was surprised/pleased/proud' or change the frame to 'You are a ___ boy.' with brave/clever."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Level is high for stage 2 (destruction, translator, communicating), and p9 begins 'He said' with an unclear speaker; p8 'They understood what Abebe was communicating'.",
+     "fix_suggestion": "Keep questions on p1-p8 concrete scenes only."
+    }
+   ]
+  },
+  {
+   "bookId": "582d036f-0dcf-4823-a569-aad0235345fa",
+   "slice": "s2a",
+   "title": "Banzi’s Busy Bees",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "Every illustration page contains the page text baked into the image (e.g. p3 'Banzi waves goodbye to each bee', p12 'The bees are back!', p8 'raises up her right hand'), so each answer can be found by matching words, not by reading the picture.",
+     "fix_suggestion": "Accept as reading support or use text-free crops of the artwork."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 'Gogo raising her hand': p8 also shows Banzi with an arm raised, but the question names Gogo and Gogo's raised arm is the large figure, so it is workable. p4 (Gogo holding Banzi's hand) and p1 are clearly different.",
+     "fix_suggestion": "none required"
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo quotes 'Nothing yet' from p10-11, fits the book; the seed-planting mission is doable. No issue other than Korean '반지' reading like the word 'ring'.",
+     "fix_suggestion": "Write the name as '반지(Banzi)' or '반지/반지이' once to avoid confusion."
+    }
+   ]
+  },
+  {
+   "bookId": "59654648-761a-4d26-b9c4-b1a053b2749d",
+   "slice": "s2a",
+   "title": "Curious baby elephant",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "59e51357-18a5-49e1-a6e5-020a5819c2a5",
+   "slice": "s2a",
+   "title": "Fifi and Teddy",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+   "slice": "s2a",
+   "title": "Dolly and Her Little Red Umbrella",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'Which animal is resting on a log?' - p4 shows the frog sitting on a lily-pad/green platform under a leaf umbrella, no log visible. Answer is still unique (squirrel in tree, mouse with can), but the picture does not show the log.",
+     "fix_suggestion": "Rephrase 'Which animal holds a leaf over his head?' or 'Who is Freckle?' (frog)."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'Which animal is leaving his house?' - p5 shows a mouse holding a sardine tin over his head in the rain; no house is visible, answer rests on the text. Unique among the choices.",
+     "fix_suggestion": "Rephrase 'Which animal holds a tin can over his head?'"
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "p6 (answer picture) has a sponsor/logo banner (NLB Public Libraries, 'Supported by') and Tamil text strip on the left edge.",
+     "fix_suggestion": "Crop the banner or confirm attribution rules; rights note already flags CC-BY-4.0 normalisation."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "p2 original text is garbled ('to her grandmother Dolly prepared to go'); rhymed verse is above stage 2 in places.",
+     "fix_suggestion": "Use only short sentences in allowed_sentences (already so)."
+    }
+   ]
+  },
+  {
+   "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+   "slice": "s2a",
+   "title": "When Will Amma Be Back?",
+   "verdict": "pass",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'Let's buy ___!' with brinjal: only 'potatoes' is said in the 'Let's buy' form; brinjal is Thaatha's suggestion ('How about brinjal today?'). Tiny.",
+     "fix_suggestion": "Optional: frame 'How about ___ today?' for brinjal."
+    }
+   ]
+  },
+  {
+   "bookId": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+   "slice": "s2a",
+   "title": "My first pair of shoes",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "'row after row' is advanced vocabulary for stage 2 and the story is first-person with words like longing, gaped, strutted, amazement. Picture p6 is clear.",
+     "fix_suggestion": "Ask 'Which picture shows many shoes on shelves?'"
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "p10 picture (answer to Q1) has a dark looming shadow on the right wall that can read as a monster/ghost to a young child.",
+     "fix_suggestion": "Prefer another night picture, or accept as the girl's shadow."
+    }
+   ]
+  },
+  {
+   "bookId": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
+   "slice": "s2a",
+   "title": "The Pumpkin Chase",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "p5 original text is truncated ('They chased hi …but the crook was too quick.') and p8 has ellipsis fragments; equal to DB but visibly broken.",
+     "fix_suggestion": "Do not display p5; keep p5/p6 out of allowed_sentences (already)."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'Where did the crook swim away?' - p7 picture shows a bridge over a river, the crook is on land; wording is odd versus the 'Which picture shows' pattern. Answer unique (fire, tree distractors).",
+     "fix_suggestion": "'Which picture shows the chase under the bridge?'"
+    },
+    {
+     "field": "questions",
+     "index": null,
+     "problem": "All pictures carry the text baked in (e.g. 'under the bridge', 'over the fires'), so answers can be matched by words.",
+     "fix_suggestion": "Accept as reading support or crop."
+    }
+   ]
+  },
+  {
+   "bookId": "5edb2f85-d159-4c82-8f39-ce2e61e00136",
+   "slice": "s2a",
+   "title": "Dance, Mihlali!",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "p10 (distractor for 'dancing shoes from Granny') shows golden shoes sticking out of the blanket at the foot, so the shoes are faintly visible; p7 is clearly the best answer.",
+     "fix_suggestion": "Swap p10 for p4 or p1 if you want zero overlap."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Who hugs Mihlali after the concert?' - the text of p12 never says hug; answer is picture-only (Granny hugging, p12). Workable but not text-derived; evidence 'Granny' is in p12 text.",
+     "fix_suggestion": "Ask 'Which picture shows Granny with Mihlali?'"
+    },
+    {
+     "field": "allowed_sentences",
+     "index": null,
+     "problem": "'Granny hugs Mihlali.' is not in the text (only in picture).",
+     "fix_suggestion": "Replace with 'Granny came to watch Mihlali dance.'"
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "Korean spelling '미흘랄리' likely wrong; Mihlali is pronounced about '미흘라리'.",
+     "fix_suggestion": "Use '미흘라리'."
+    }
+   ]
+  },
+  {
+   "bookId": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+   "slice": "s2a",
+   "title": "Let's Play Cricket",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
+   "slice": "s2a",
+   "title": "Do and don't",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 'Which picture shows the school?' - p4 shows a plain house with a girl at the door and a boy walking; nothing clearly says school (no sign/classroom), so the answer relies on matching text only.",
+     "fix_suggestion": "Add a clearer cue (e.g. 'the boy who does not want to go to school') or accept as weak-but-unique."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "problem": "missionKo says 세수·양치·밥, but the book has a bath (have a bath), not washing face.",
+     "fix_suggestion": "Change to 목욕·양치·아침밥."
+    }
+   ]
+  },
+  {
+   "bookId": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+   "slice": "s2a",
+   "title": "I Spy!",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 'Where does Sania find Harpreet and Maria?' (answer p12 garden). Distractor p9 clearly shows two girls in party hats hiding in a mattress pile and in a trunk, i.e. also a picture of girls hiding/being found, even though p9 text says no one was there. A child can reasonably pick p9.",
+     "fix_suggestion": "Replace p9 with a scene without hidden girls (e.g. p11 roof / p8 dog) or reword the question to 'with a bee'."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Q1 fine on pictures (p10 two boys in cupboard; p12 garden; p8 dog) but the cupboard picture shows boys, not 'kids' of both genders; acceptable. 'hiding' wording ok.",
+     "fix_suggestion": "No change needed; optionally 'Which picture shows two boys in a cupboard?'."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Level: long, number-heavy text (p16-18 subtraction lesson) is far above stage 1-2; questions only use p7-12 so fine.",
+     "fix_suggestion": "Keep questions on narrative pages only."
+    }
+   ]
+  },
+  {
+   "bookId": "69985581-b57e-4f1a-ac58-04895ecb524d",
+   "slice": "s2a",
+   "title": "The best thing ever",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Q1 'What does Muzi build for his animals?' - p2 (shelter 'for his toys') also shows his toy animals (elephant, zebra) under the shelter, so a wrong choice is semi-plausible; answer p3 bridge is correct. Illustrations also contain the book text, giving the answer away.",
+     "fix_suggestion": "Reword to 'What does Muzi build for his animals to cross?' or use 'yesterday'; keep."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 'Who bakes...' - p10 shows two women, one baking; which is uGogo is not clear from the picture.",
+     "fix_suggestion": "Ask 'Which picture shows someone baking?'."
+    }
+   ]
+  },
+  {
+   "bookId": "6b7c1520-0214-45be-ae87-86c928e77e50",
+   "slice": "s2a",
+   "title": "Have you ever seen?",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Original text typos (it's meal, girraffe) are in the source; fine for exactness but do not reuse in sentences.",
+     "fix_suggestion": "Do not quote these in questions/allowed sentences."
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "Frame 'Have you ever seen a ___?' is not in the book (book: 'Have you ever seen one before?'); 'a unicorn/dinosaur/frog/snail' grammatical but not from text.",
+     "fix_suggestion": "Use 'This ___ is ...' or keep with note."
+    }
+   ]
+  },
+  {
+   "bookId": "6c2bc602-31d9-4cf3-b45d-7895dabd2ba8",
+   "slice": "s2a",
+   "title": "Aliko the Farmer",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'He has ___.' with slots 'plantain','banana','cassava','yam' gives ungrammatical 'He has banana.' / 'He has yam.'",
+     "fix_suggestion": "Use plural/uncountable: 'He grows ___.' slots bananas, yams, tomatoes, cassava."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Q2 answer p3 shows a bike ride past huts; 'early' is not visible and text does not mention a bike, but other choices (rest, cutlass) clearly differ.",
+     "fix_suggestion": "Acceptable; optional wording 'going to his farm'."
+    }
+   ]
+  },
+  {
+   "bookId": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+   "slice": "s2a",
+   "title": "Noisy Crows",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "70744de7-e574-4399-b392-e3668bdeb9f5",
+   "slice": "s2a",
+   "title": "The Elephant in the Room",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+   "slice": "s2a",
+   "title": "I Can Smell...",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": 4,
+     "problem": "'The dog can smell it too.' is not in the page text (only in pictures).",
+     "fix_suggestion": "Remove or replace with 'It is kheer.'"
+    },
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'I can smell ___.' is not a frame from the book (book: 'What is it that I smell?').",
+     "fix_suggestion": "Use 'Is it the ___?' only or 'It is ___.'"
+    }
+   ]
+  },
+  {
+   "bookId": "77ac1259-9c45-4cdc-a2cc-2c9ff2fcfb3d",
+   "slice": "s2a",
+   "title": "Best Foot Forward",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 'Who says something with a sigh?' - a sigh is not visible; p6 ant shrugging vs p7 centipede also speaking. Answerable only from text.",
+     "fix_suggestion": "Ask 'Which picture shows the ant?' or 'Who is Elder Ant?'."
+    },
+    {
+     "field": "page_words",
+     "index": null,
+     "problem": "Level: p11 (Humphrey's Law, Centipede's Dilemma) and long dialogue are above stage 2.",
+     "fix_suggestion": "Keep questions on p1-10 only."
+    }
+   ]
+  },
+  {
+   "bookId": "78e1b240-246b-44f0-b461-3dce8708eac6",
+   "slice": "s2a",
+   "title": "Alidu's family visits the zoo",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "7af5ad7b-d782-4ecd-b955-d29e8d4a437a",
+   "slice": "s2a",
+   "title": "The race",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "problem": "'I am the ___' slot 'rabbit' is never said in the book (only 'I am the snail').",
+     "fix_suggestion": "Slots: snail only."
+    },
+    {
+     "field": "content",
+     "index": null,
+     "problem": "The snail wins by tricking the rabbit with look-alike snails ('won because he was clever'); mild cheating moral.",
+     "fix_suggestion": "Acceptable; guardian talk could ask whether it was fair."
+    }
+   ]
+  }
+ ]
+}
