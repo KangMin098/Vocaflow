@@ -1,15 +1,17 @@
 {
  "slice": "s5",
- "checked_at": "2026-12-19T12:27:30.185Z",
- "pass": 26,
- "fail": 0,
+ "checked_at": "2026-12-19T22:52:54.086Z",
+ "pass": 25,
+ "fail": 1,
  "skipped": 0,
  "results": [
   {
    "bookId": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
    "title": "The Magic Block",
-   "status": "pass",
-   "issues": [],
+   "status": "fail",
+   "issues": [
+    "슬라이스: 활성 선정표 책이 아니다"
+   ],
    "integrated_draft_sha": "8d92f617d121ede8e02a340addbb0c005d45485e83be69c8d9fdba16ae53c075",
    "missing_without_paid": [],
    "remaining_paid": [

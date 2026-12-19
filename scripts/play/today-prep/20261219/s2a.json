@@ -6964,7 +6964,7 @@
    "stage": 2,
    "bundle_id": "2cd235ff-ccce-4241-8189-5d0b6621ce28",
    "bundle_revision": 1,
-   "bundle_sha": "e71534c05db70251fa92ef3992c2f33b3966c303642d40a5d433bfca71189ea0",
+   "bundle_sha": "6e8c42933018c79bac00fb782b1a70a1eb7d190b1eaeac52c0b04c2ce7a7f2a3",
    "bundle_level": 3,
    "license": "CC BY 4.0",
    "blank_illustrations": 0,
@@ -7003,7 +7003,7 @@
     },
     {
      "page": 2,
-     "text": "My father was a builder and he moved from place to place to find work. We moved to Lesotho and that's where I started school. I was very happy. But when I was eleven years old, I grew tired and weak, and then I couldn't walk. My parents took me to the hospital. I don't know. We must do some special tests to find out. What is wrong, doctor?",
+     "text": "My father was a builder and he moved from place to place to find work. We moved to Lesotho and that's where I started school. I was very happy. But when I was eleven years old, I grew tired and weak, and then I couldn't walk. My parents took me to the hospital. “What is wrong, doctor?” “I don't know. We must do some special tests to find out.”",
      "words": [
       "my",
       "father",
@@ -7043,6 +7043,10 @@
       "me",
       "the",
       "hospital",
+      "what",
+      "is",
+      "wrong",
+      "doctor",
       "don't",
       "know",
       "must",
@@ -7050,16 +7054,12 @@
       "some",
       "special",
       "tests",
-      "out",
-      "what",
-      "is",
-      "wrong",
-      "doctor"
+      "out"
      ]
     },
     {
      "page": 3,
-     "text": "I had to stay in hospital for three years. I was very tired and I slept many hours every day. After three years the doctors told me I would not be able to walk again. I was very sad because I love sports. We think Zanele has got TB in her spine. It has attacked her nerves. I am very sorry, but she will be in a wheelchair for the rest of her life.",
+     "text": "I had to stay in hospital for three years. I was very tired and I slept many hours every day. After three years the doctors told me I would not be able to walk again. I was very sad because I love sports. “We think Zanele has got TB in her spine. It has attacked her nerves. I am very sorry, but she will be in a wheelchair for the rest of her life.”",
      "words": [
       "i",
       "had",
@@ -7119,7 +7119,7 @@
     },
     {
      "page": 4,
-     "text": "I went to a special school in Umtata, and my teachers encouraged me. It was a very busy school, with lots of activities like sport and sewing. On weekends we had tasks to do. We had to clean our rooms, polish our shoes and clean our wheelchairs. Zanele, how far can you throw this javelin?",
+     "text": "I went to a special school in Umtata, and my teachers encouraged me. It was a very busy school, with lots of activities like sport and sewing. On weekends we had tasks to do. We had to clean our rooms, polish our shoes and clean our wheelchairs. “Zanele, how far can you throw this javelin?”",
      "words": [
       "i",
       "went",

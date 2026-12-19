@@ -12754,7 +12754,7 @@
    "stage": 1,
    "bundle_id": "45836c0e-f247-4503-ab23-a3ef7c3f866d",
    "bundle_revision": 1,
-   "bundle_sha": "cb910ee46197ee5d81e0d78d07b440b21dddd4d3f476657ae0b8d3aed9347fb1",
+   "bundle_sha": "c4895ae9012f532eb9a91d5fa85776f389a798885f1570a18feeb214e78f6d03",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -12779,17 +12779,13 @@
     },
     {
      "page": 2,
-     "text": "Or maybe even anI’ve always wanted to orange carrotdress like a superhero and save the day.",
+     "text": "I’ve always wanted to dress like a superhero and save the day.",
      "words": [
-      "or",
-      "maybe",
-      "even",
-      "ani've",
+      "i've",
       "always",
       "wanted",
       "to",
-      "orange",
-      "carrotdress",
+      "dress",
       "like",
       "a",
       "superhero",
@@ -14387,7 +14383,7 @@
    "stage": 1,
    "bundle_id": "63623a23-5a4c-4160-9062-8945c48d9e71",
    "bundle_revision": 2,
-   "bundle_sha": "4acb84806e648af4d7c7ee2e7fddc24af128d7a792886bbd146dd3124433b477",
+   "bundle_sha": "e2191621322664181e7b14dfc01512ee98ca88d872037aa2615974267523d59a",
    "page_basis": "text_pages",
    "page_words": [
     {
@@ -14491,10 +14487,11 @@
     },
     {
      "page": 10,
-     "text": "This is gecko’s voice.",
+     "text": "This is the gecko’s voice.",
      "words": [
       "this",
       "is",
+      "the",
       "gecko's",
       "voice"
      ]
@@ -14565,7 +14562,7 @@
      "choiceAlts": {
       "4": "This is the duck’s voice.",
       "6": "This is the cow’s voice.",
-      "10": "This is gecko’s voice."
+      "10": "This is the gecko’s voice."
      }
     }
    ],

@@ -42,7 +42,10 @@ const cmd = args[0]
 const arg = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined }
 const COMMIT = args.includes('--commit')
 const ONLY = arg('only') ? new Set(arg('only')!.split(',')) : null
-const LOCAL = path.join(repo, '.local/source-textfix-20261219')
+// --plan <파일>(같은 폴더) · --local <저장소 기준 폴더>(백업·sync 기준) · --out <접두사>(결과 파일) — 후속 회차(2026-12-20 판단 필요 후속)용. 기본값은 첫 회차 그대로.
+const PLAN = arg('plan') ?? 'source-textfix-plan.json'
+const LOCAL = path.join(repo, arg('local') ?? '.local/source-textfix-20261219')
+const OUT = arg('out') ?? 'source-textfix'
 const AI = { kind: 'ai_review', ai_model: 'claude-opus-5-5' }
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } }) as unknown as SupabaseClient
 
@@ -118,7 +121,7 @@ function rebuildPageWords(ills: Ill[]) {
 }
 
 async function fix() {
-  const plan = JSON.parse(fs.readFileSync(path.join(D, 'source-textfix-plan.json'), 'utf8')) as PlanFile
+  const plan = JSON.parse(fs.readFileSync(path.join(D, PLAN), 'utf8')) as PlanFile
   const targets = plan.books.filter((b) => b.edits.length && (!ONLY || ONLY.has(b.bookId)))
   const { books, bundles } = await load(targets.map((b) => b.bookId))
   fs.mkdirSync(LOCAL, { recursive: true })
@@ -189,7 +192,7 @@ async function fix() {
     }
     Object.assign(row, { status: 'written', bundle_written: bundleWritten })
   }
-  const out = path.join(D, COMMIT ? 'source-textfix-result.json' : 'source-textfix-dry.json')
+  const out = path.join(D, COMMIT ? `${OUT}-result.json` : `${OUT}-dry.json`)
   const count = (k: string) => results.filter((r) => r.status === k).length
   const summary = {
     books: results.length, written: count('written'), dry: count('dry'), rolled_back: count('rolled_back'), skipped: count('skipped'),
@@ -229,7 +232,7 @@ async function syncSlices() {
     let changed = 0
     for (const it of doc.items) {
       const b = books.get(it.bookId), cur = latestOriginal(bundles.get(it.bookId))
-      if (!b) continue
+      if (!b || (ONLY && !ONLY.has(it.bookId))) continue
       const tp = textPages(b.illustrations ?? [])
       const notes: string[] = []
       if (Array.isArray(it.page_words) && it.page_words.length === tp.length) {

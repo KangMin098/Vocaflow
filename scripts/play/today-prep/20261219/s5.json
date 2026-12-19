@@ -6887,7 +6887,7 @@
    "level": 4,
    "bundle_id": "af6b4e20-a5f7-45b2-9b74-404a365fc8c5",
    "bundle_revision": 1,
-   "bundle_sha": "b9c4ec2cc987ee2cf778a274e1dcb7b0013e9cfff14ffa4bad4f1a469bdcaaf3",
+   "bundle_sha": "eec09612a40d82cc36c532175a69d99763682ef7a0766e58d20f3e78f9bbb16e",
    "page_numbering": "text_pages_v2",
    "needs_v2_numbering": false,
    "blank_illustrations": [
@@ -7014,7 +7014,7 @@
     },
     {
      "page": 2,
-     "text": "Teo started to brag about his new toy boat. \"My dad bought it in the city. This is the best toy boat in the world!\" Bon agreed. \"Your boat sure is a treasure!\"",
+     "text": "Teo started to brag about his new toy boat. \"My dad bought it in the city. This is the best toy boat in the world!\" Tun agreed. \"Your boat sure is a treasure!\"",
      "words": [
       "teo",
       "started",
@@ -7036,7 +7036,7 @@
       "is",
       "best",
       "world",
-      "bon",
+      "tun",
       "agreed",
       "your",
       "sure",
@@ -10011,7 +10011,7 @@
    "level": 3,
    "bundle_id": "1e98298f-c547-4e25-86d3-2496cec3cada",
    "bundle_revision": 1,
-   "bundle_sha": "f5b74328a401bdec58438a2d2e75b55c9e78912203df463f0434b07714f4dc08",
+   "bundle_sha": "2c706bcd18a39f61a7700082a7645499929e458411cfebee82eb89c42bb4ba2c",
    "page_numbering": "text_pages_v2",
    "needs_v2_numbering": true,
    "blank_illustrations": [
@@ -10213,7 +10213,7 @@
     },
     {
      "page": 6,
-     "text": "The small mouse tried to make wings to fly up to get the mangoes, but could not. I have to find a new way! The small mouse couldn't stop thinking about it.",
+     "text": "The small mouse tried to make wings to fly up to get the mangoes, but could not. \"I have to find a new way!\" The small mouse couldn't stop thinking about it.",
      "words": [
       "the",
       "small",
@@ -13482,7 +13482,7 @@
    "level": 2,
    "bundle_id": "87a7da7e-02d9-4fd4-b189-640e9c75c1fd",
    "bundle_revision": 1,
-   "bundle_sha": "3c8531c3f11595fa643d18ae453b2c344b467b58d179ce8db595d3774100ac9d",
+   "bundle_sha": "9b037b9c5ca869d0ade01ee1cee087dd72b750bcf48120343f6933412577d87e",
    "page_numbering": "text_pages_v2",
    "needs_v2_numbering": false,
    "blank_illustrations": [],
@@ -13570,7 +13570,7 @@
     },
     {
      "page": 3,
-     "text": "The next day Ali asks: \"So, where’s the star you said you’ll give me.\"",
+     "text": "The next day Ali asks: \"So, where’s the star you said you’ll give me?\"",
      "words": [
       "the",
       "next",
@@ -13607,7 +13607,7 @@
     },
     {
      "page": 5,
-     "text": "Ali pays attention to molding the stars the way her sister told her. Then, he makes many of them.",
+     "text": "Ali pays attention to molding the stars the way his sister told him. Then, he makes many of them.",
      "words": [
       "ali",
       "pays",
@@ -13617,9 +13617,10 @@
       "the",
       "stars",
       "way",
-      "her",
+      "his",
       "sister",
       "told",
+      "him",
       "then",
       "he",
       "makes",

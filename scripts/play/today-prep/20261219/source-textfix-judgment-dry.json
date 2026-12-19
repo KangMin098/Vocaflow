@@ -1,0 +1,275 @@
+{
+ "generated_at": "2026-12-19T22:51:39.115Z",
+ "generator": "scripts/play/today-prep/20261219/source-textfix.mts",
+ "commit": false,
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "summary": {
+  "books": 7,
+  "written": 0,
+  "dry": 7,
+  "rolled_back": 0,
+  "skipped": 0,
+  "already_applied": 0,
+  "all_locked": 0,
+  "plan_error": 0,
+  "write_failed": 0,
+  "pages_changed": 10,
+  "rerecord_pages": 0
+ },
+ "rerecord_needed": [],
+ "results": [
+  {
+   "bookId": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+   "title": "Let’s Party!",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "Or maybe even anI’ve always wanted to orange carrotdress like a superhero and save the day.",
+     "after": "I’ve always wanted to dress like a superhero and save the day.",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "4쪽 글 조각(Or maybe even an / orange carrot)이 섞임 — 그림 글자는 「I’ve always wanted to dress like a superhero and save the day.」",
+       "from": "Or maybe even anI’ve always wanted to orange carrotdress like",
+       "to": "I’ve always wanted to dress like"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "45836c0e-f247-4503-ab23-a3ef7c3f866d",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "cb910ee46197ee5d81e0d78d07b440b21dddd4d3f476657ae0b8d3aed9347fb1",
+    "after_sha": "c4895ae9012f532eb9a91d5fa85776f389a798885f1570a18feeb214e78f6d03"
+   },
+   "status": "dry"
+  },
+  {
+   "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "title": "Whose Voice is This?",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 10,
+     "idx": 9,
+     "before": "This is gecko’s voice.",
+     "after": "This is the gecko’s voice.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "관사 빠짐 — 같은 책 2·4·6·8쪽이 모두 「This is the X’s voice.」",
+       "from": "This is gecko’s voice.",
+       "to": "This is the gecko’s voice."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "63623a23-5a4c-4160-9062-8945c48d9e71",
+    "revision": 2,
+    "page_words": true,
+    "before_sha": "4acb84806e648af4d7c7ee2e7fddc24af128d7a792886bbd146dd3124433b477",
+    "after_sha": "e2191621322664181e7b14dfc01512ee98ca88d872037aa2615974267523d59a"
+   },
+   "status": "dry"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "My father was a builder and he moved from place to place to find work. We moved to Lesotho and that's where I started school. I was very happy. But when I was eleven years old, I grew tired and weak, and then I couldn't walk. My parents took me to the hospital. I don't know. We must do some special tests to find out. What is wrong, doctor?",
+     "after": "My father was a builder and he moved from place to place to find work. We moved to Lesotho and that's where I started school. I was very happy. But when I was eleven years old, I grew tired and weak, and then I couldn't walk. My parents took me to the hospital. “What is wrong, doctor?” “I don't know. We must do some special tests to find out.”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "말풍선 대사가 서술 뒤에 거꾸로 붙음 — 그림: 어머니 「What is wrong, doctor?」 → 의사 「I don't know…」. 순서 바로잡고 따옴표",
+       "from": "I don't know. We must do some special tests to find out. What is wrong, doctor?",
+       "to": "“What is wrong, doctor?” “I don't know. We must do some special tests to find out.”"
+      }
+     ]
+    },
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "I had to stay in hospital for three years. I was very tired and I slept many hours every day. After three years the doctors told me I would not be able to walk again. I was very sad because I love sports. We think Zanele has got TB in her spine. It has attacked her nerves. I am very sorry, but she will be in a wheelchair for the rest of her life.",
+     "after": "I had to stay in hospital for three years. I was very tired and I slept many hours every day. After three years the doctors told me I would not be able to walk again. I was very sad because I love sports. “We think Zanele has got TB in her spine. It has attacked her nerves. I am very sorry, but she will be in a wheelchair for the rest of her life.”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "의사 말풍선(그림 글자)이 서술처럼 이어짐 — 따옴표",
+       "from": "We think Zanele has got TB in her spine. It has attacked her nerves. I am very sorry, but she will be in a wheelchair for the rest of her life.",
+       "to": "“We think Zanele has got TB in her spine. It has attacked her nerves. I am very sorry, but she will be in a wheelchair for the rest of her life.”"
+      }
+     ]
+    },
+    {
+     "page": 4,
+     "idx": 3,
+     "before": "I went to a special school in Umtata, and my teachers encouraged me. It was a very busy school, with lots of activities like sport and sewing. On weekends we had tasks to do. We had to clean our rooms, polish our shoes and clean our wheelchairs. Zanele, how far can you throw this javelin?",
+     "after": "I went to a special school in Umtata, and my teachers encouraged me. It was a very busy school, with lots of activities like sport and sewing. On weekends we had tasks to do. We had to clean our rooms, polish our shoes and clean our wheelchairs. “Zanele, how far can you throw this javelin?”",
+     "edits": [
+      {
+       "cls": "b",
+       "why": "선생님 말풍선(그림 글자) — 따옴표",
+       "from": "Zanele, how far can you throw this javelin?",
+       "to": "“Zanele, how far can you throw this javelin?”"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "2cd235ff-ccce-4241-8189-5d0b6621ce28",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "e71534c05db70251fa92ef3992c2f33b3966c303642d40a5d433bfca71189ea0",
+    "after_sha": "6e8c42933018c79bac00fb782b1a70a1eb7d190b1eaeac52c0b04c2ce7a7f2a3"
+   },
+   "status": "dry"
+  },
+  {
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 12,
+     "idx": 11,
+     "before": "“Nanofibres...why are they called that?” asked Arnav. “Nanofibres are really thin fibres. When you divide one metre by a hundred crore, you get one nanometre. Nanofibres have a diameter of just a few nanometres,” said Papa. 1 metre 1,00,00,00,000 =1 nanometre",
+     "after": "“Nanofibres...why are they called that?” asked Arnav. “Nanofibres are really thin fibres. When you divide one metre by a hundred crore, you get one nanometre. Nanofibres have a diameter of just a few nanometres,” said Papa.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "칠판 그림 글자(1/1,00,00,00,000 분수)가 본문 끝에 섞임 — 같은 내용이 본문 문장에 이미 있다",
+       "from": " said Papa. 1 metre 1,00,00,00,000 =1 nanometre",
+       "to": " said Papa."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "7de271c8-1a82-4fd8-88e0-1af628a116d3",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "49d7c9728dcfbb371c65b5dc4294299856e0480ddfb56eb43d6cbd131e0da8e4",
+    "after_sha": "688205e394326f71bfd3a0b0fa8211aaf7f9ab759897a0e34b5a48ca8df42ce0"
+   },
+   "status": "dry"
+  },
+  {
+   "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 2,
+     "idx": 1,
+     "before": "Teo started to brag about his new toy boat. \"My dad bought it in the city. This is the best toy boat in the world!\" Bon agreed. \"Your boat sure is a treasure!\"",
+     "after": "Teo started to brag about his new toy boat. \"My dad bought it in the city. This is the best toy boat in the world!\" Tun agreed. \"Your boat sure is a treasure!\"",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "등장인물은 Bo·Teo·Tun 뿐(1쪽) · 3쪽에서 Bo 는 반대하므로 맞장구친 아이는 Tun — 그림에서도 Teo 옆 줄무늬 옷 아이가 맞장구",
+       "from": "Bon agreed.",
+       "to": "Tun agreed."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "af6b4e20-a5f7-45b2-9b74-404a365fc8c5",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "b9c4ec2cc987ee2cf778a274e1dcb7b0013e9cfff14ffa4bad4f1a469bdcaaf3",
+    "after_sha": "eec09612a40d82cc36c532175a69d99763682ef7a0766e58d20f3e78f9bbb16e"
+   },
+   "status": "dry"
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 6,
+     "idx": 6,
+     "before": "The small mouse tried to make wings to fly up to get the mangoes, but could not. I have to find a new way! The small mouse couldn't stop thinking about it.",
+     "after": "The small mouse tried to make wings to fly up to get the mangoes, but could not. \"I have to find a new way!\" The small mouse couldn't stop thinking about it.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "생쥐의 속말에 따옴표 없음 — 같은 책 2·4쪽처럼 곧은 따옴표",
+       "from": "but could not. I have to find a new way! The small",
+       "to": "but could not. \"I have to find a new way!\" The small"
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "1e98298f-c547-4e25-86d3-2496cec3cada",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "f5b74328a401bdec58438a2d2e75b55c9e78912203df463f0434b07714f4dc08",
+    "after_sha": "2c706bcd18a39f61a7700082a7645499929e458411cfebee82eb89c42bb4ba2c"
+   },
+   "status": "dry"
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "already": 0,
+   "locked": 0,
+   "changes": [
+    {
+     "page": 3,
+     "idx": 2,
+     "before": "The next day Ali asks: \"So, where’s the star you said you’ll give me.\"",
+     "after": "The next day Ali asks: \"So, where’s the star you said you’ll give me?\"",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "의문문이 마침표로 끝남 — 물음표(you’ll 은 원작 구어로 유지 · 독립 검수 최소안 채택)",
+       "from": "you said you’ll give me.\"",
+       "to": "you said you’ll give me?\""
+      }
+     ]
+    },
+    {
+     "page": 5,
+     "idx": 4,
+     "before": "Ali pays attention to molding the stars the way her sister told her. Then, he makes many of them.",
+     "after": "Ali pays attention to molding the stars the way his sister told him. Then, he makes many of them.",
+     "edits": [
+      {
+       "cls": "a",
+       "why": "Ali 는 남자아이(같은 쪽 he · 6쪽 his) — 대명사 오류",
+       "from": "the way her sister told her.",
+       "to": "the way his sister told him."
+      }
+     ]
+    }
+   ],
+   "bundle": {
+    "id": "87a7da7e-02d9-4fd4-b189-640e9c75c1fd",
+    "revision": 1,
+    "page_words": true,
+    "before_sha": "3c8531c3f11595fa643d18ae453b2c344b467b58d179ce8db595d3774100ac9d",
+    "after_sha": "9b037b9c5ca869d0ade01ee1cee087dd72b750bcf48120343f6933412577d87e"
+   },
+   "status": "dry"
+  }
+ ]
+}

@@ -1,0 +1,622 @@
+{
+ "about": "source-textfix.mts --plan 입력 — 2026-12-19 판단 필요(source-textfix-plan.json judgment kind=c) 69건 후속(2026-12-20). books[].edits = (가) 쪽 글 조각 치환(page = 글 있는 쪽 1부터): 제작자가 그림·원문을 직접 보고 만든 수정안 중 제작 미참여 하위 에이전트 독립 확인과 일치한 것만 남긴다. decisions = 69건 전부의 분류(가 적용·나 쪽 목록 구조 제안·다 재수집/원서 확인·유지·이미 해결·제외). 기록 ai_review / claude-opus-5-5.",
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "books": [
+  {
+   "bookId": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+   "title": "Let’s Party!",
+   "edits": [
+    {
+     "page": 2,
+     "cls": "b",
+     "from": "Or maybe even anI’ve always wanted to orange carrotdress like",
+     "to": "I’ve always wanted to dress like",
+     "why": "4쪽 글 조각(Or maybe even an / orange carrot)이 섞임 — 그림 글자는 「I’ve always wanted to dress like a superhero and save the day.」"
+    }
+   ]
+  },
+  {
+   "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "title": "Whose Voice is This?",
+   "edits": [
+    {
+     "page": 10,
+     "cls": "a",
+     "from": "This is gecko’s voice.",
+     "to": "This is the gecko’s voice.",
+     "why": "관사 빠짐 — 같은 책 2·4·6·8쪽이 모두 「This is the X’s voice.」"
+    }
+   ]
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "edits": [
+    {
+     "page": 2,
+     "cls": "b",
+     "from": "I don't know. We must do some special tests to find out. What is wrong, doctor?",
+     "to": "“What is wrong, doctor?” “I don't know. We must do some special tests to find out.”",
+     "why": "말풍선 대사가 서술 뒤에 거꾸로 붙음 — 그림: 어머니 「What is wrong, doctor?」 → 의사 「I don't know…」. 순서 바로잡고 따옴표"
+    },
+    {
+     "page": 3,
+     "cls": "b",
+     "from": "We think Zanele has got TB in her spine. It has attacked her nerves. I am very sorry, but she will be in a wheelchair for the rest of her life.",
+     "to": "“We think Zanele has got TB in her spine. It has attacked her nerves. I am very sorry, but she will be in a wheelchair for the rest of her life.”",
+     "why": "의사 말풍선(그림 글자)이 서술처럼 이어짐 — 따옴표"
+    },
+    {
+     "page": 4,
+     "cls": "b",
+     "from": "Zanele, how far can you throw this javelin?",
+     "to": "“Zanele, how far can you throw this javelin?”",
+     "why": "선생님 말풍선(그림 글자) — 따옴표"
+    }
+   ]
+  },
+  {
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "edits": [
+    {
+     "page": 12,
+     "cls": "a",
+     "from": " said Papa. 1 metre 1,00,00,00,000 =1 nanometre",
+     "to": " said Papa.",
+     "why": "칠판 그림 글자(1/1,00,00,00,000 분수)가 본문 끝에 섞임 — 같은 내용이 본문 문장에 이미 있다"
+    }
+   ]
+  },
+  {
+   "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "edits": [
+    {
+     "page": 2,
+     "cls": "a",
+     "from": "Bon agreed.",
+     "to": "Tun agreed.",
+     "why": "등장인물은 Bo·Teo·Tun 뿐(1쪽) · 3쪽에서 Bo 는 반대하므로 맞장구친 아이는 Tun — 그림에서도 Teo 옆 줄무늬 옷 아이가 맞장구"
+    }
+   ]
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "edits": [
+    {
+     "page": 6,
+     "cls": "a",
+     "from": "but could not. I have to find a new way! The small",
+     "to": "but could not. \"I have to find a new way!\" The small",
+     "why": "생쥐의 속말에 따옴표 없음 — 같은 책 2·4쪽처럼 곧은 따옴표"
+    }
+   ]
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "edits": [
+    {
+     "page": 3,
+     "cls": "a",
+     "from": "you said you’ll give me.\"",
+     "to": "you said you’ll give me?\"",
+     "why": "의문문이 마침표로 끝남 — 물음표(you’ll 은 원작 구어로 유지 · 독립 검수 최소안 채택)"
+    },
+    {
+     "page": 5,
+     "cls": "a",
+     "from": "the way her sister told her.",
+     "to": "the way his sister told him.",
+     "why": "Ali 는 남자아이(같은 쪽 he · 6쪽 his) — 대명사 오류"
+    }
+   ]
+  }
+ ],
+ "decisions_legend": {
+  "a": "(가) 쪽 글 수정 적용",
+  "b": "(나) 쪽 목록 구조 변경 제안 — 선례 textfix.mts 뒷장 처리는 삽화 칸을 잘라내는 방식(지우기)이고 「글 없음」으로 두는 기존 도구는 없어 적용하지 않음",
+  "c": "(다) 삽화 재수집·원서 확인",
+  "keep": "원문 유지·편집 결정 필요(조치 없음)",
+  "done": "이미 해결",
+  "rerecord": "유료 낭독 대기열 — 쪽 글 미변경",
+  "excluded": "선정표 밖"
+ },
+ "decisions_count": {
+  "keep": 15,
+  "c": 7,
+  "a": 10,
+  "rerecord": 4,
+  "b": 15,
+  "excluded": 14,
+  "done": 4
+ },
+ "decisions": [
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "page": 9,
+   "class": "keep",
+   "note": "원서 표기 corns 유지"
+  },
+  {
+   "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+   "title": "Toto Imitates Grandpa",
+   "page": 13,
+   "class": "c",
+   "note": "바구니만 있는 마지막 그림에 12쪽 글 중복 — 원서 13쪽 글 확인(글 없으면 글 없는 쪽)"
+  },
+  {
+   "bookId": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+   "title": "Let’s Party!",
+   "page": 2,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  },
+  {
+   "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+   "title": "Whose Voice is This?",
+   "page": 10,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  },
+  {
+   "bookId": "631d996a-2584-4b27-ab8a-3d721da35368",
+   "title": "Senses",
+   "page": 1,
+   "class": "rerecord",
+   "note": "유료 낭독 대기열(queue.json 미완료) — 쪽 글 바꾸지 않음, 낭독 전/재녹음 때 반영: 1쪽 부제를 글 없는 쪽으로"
+  },
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "page": 11,
+   "class": "rerecord",
+   "note": "유료 낭독 대기열 — 11쪽 출판사 소개 쪽 빼기(나)는 낭독 정리 때"
+  },
+  {
+   "bookId": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+   "title": "An Umbrella for Druvi",
+   "page": 11,
+   "class": "b",
+   "note": "부록(잠자리 이야기) — 쪽 목록 빼기 제안"
+  },
+  {
+   "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+   "title": "Goby's Noisy Best Friend",
+   "page": 11,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+   "title": "Goby's Noisy Best Friend",
+   "page": 12,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+   "title": "Goby's Noisy Best Friend",
+   "page": 13,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 2,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 3,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 4,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 6,
+   "class": "c",
+   "note": "따옴표는 양쪽 동의, 말풍선 위치(서술 앞/뒤)가 독립 확인과 달라 미적용 — 원서 판면 확인"
+  },
+  {
+   "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+   "title": "Zanele Situ: My Story",
+   "page": 12,
+   "class": "keep",
+   "note": "2016 Rio 문장은 원문(전기) — 유지"
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "page": 1,
+   "class": "b",
+   "note": "제목·지은이 쪽 — 글 없는 쪽 제안(쪽 번호 전부 밀림)"
+  },
+  {
+   "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+   "title": "Under My Bed",
+   "page": 3,
+   "class": "keep",
+   "note": "Oh my God! 원문 유지 — 재료 제외 유지(글 교체는 편집 결정 필요)"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 3,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 4,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 5,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 6,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 8,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "page": 9,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+   "title": "Naughty Dog",
+   "page": 11,
+   "class": "b",
+   "note": "활동 쪽 — 빼기 제안"
+  },
+  {
+   "bookId": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+   "title": "Naughty Dog",
+   "page": 12,
+   "class": "b",
+   "note": "활동·사실 쪽 — 빼기 제안"
+  },
+  {
+   "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+   "title": "The boy who only ate pancakes",
+   "page": 13,
+   "class": "b",
+   "note": "요리법 쪽 — 빼기 제안(3번 질문 선택지 그림 idx 12 가 이 쪽 — 꾸러미 질문 먼저 교체)"
+  },
+  {
+   "bookId": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
+   "title": "The Pumpkin Chase",
+   "page": 8,
+   "class": "keep",
+   "note": "원서 쪽 넘김 말줄임표 — 유지"
+  },
+  {
+   "bookId": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+   "title": "I Spy!",
+   "page": 16,
+   "class": "b",
+   "note": "수학 설명 부록 — 빼기 제안"
+  },
+  {
+   "bookId": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+   "title": "I Spy!",
+   "page": 17,
+   "class": "b",
+   "note": "부록 — 빼기 제안"
+  },
+  {
+   "bookId": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+   "title": "I Spy!",
+   "page": 18,
+   "class": "b",
+   "note": "연습 문제 부록 — 빼기 제안"
+  },
+  {
+   "bookId": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "title": "Is it salt or sugar",
+   "page": 7,
+   "class": "c",
+   "note": "7쪽 삽화가 4쪽과 같음 — 원서 삽화 재수집"
+  },
+  {
+   "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "title": "What shall I use to travel?",
+   "page": 13,
+   "class": "c",
+   "note": "13쪽 삽화가 다른 책 뒤표지 — 원서 삽화 재수집"
+  },
+  {
+   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "title": "I don’t want to go to sleep!",
+   "page": 10,
+   "class": "b",
+   "note": "그리기 활동 안내 — 빼기 제안"
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "title": "Coding Is Everywhere",
+   "page": 1,
+   "class": "rerecord",
+   "note": "유료 낭독 대기열 — 1쪽 표지·17쪽 웹 주소 빼기(나)는 낭독 정리 때"
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "title": "Coding Is Everywhere",
+   "page": 17,
+   "class": "rerecord",
+   "note": "유료 낭독 대기열 — 1쪽 표지·17쪽 웹 주소 빼기(나)는 낭독 정리 때"
+  },
+  {
+   "bookId": "c7685ea7-6764-482c-ba30-95dc6ce99c15",
+   "title": "Graca’s Dream",
+   "page": "idx6",
+   "class": "b",
+   "note": "글 없는 삽화 idx 6 에 그림 글자 문장 넣기 — 글 있는 쪽 수가 늘어 번호·질문 재계산 필요(제안)"
+  },
+  {
+   "bookId": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+   "title": "How Ant Saved Dove",
+   "page": 25,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "page": 3,
+   "class": "c",
+   "note": "100 was / 10 was — 독립 확인과 불일치, 원서 확인"
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "page": 6,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "page": 18,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "page": 21,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "page": 24,
+   "class": "excluded",
+   "note": "선정표 밖(slate_not_active)"
+  },
+  {
+   "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+   "title": "How Hen Got Her Cluck",
+   "page": 1,
+   "class": "c",
+   "note": "1·6쪽 삽화 뒤바뀜 — 삽화 순서 교정(원서 확인)"
+  },
+  {
+   "bookId": "38155502-537b-4a7f-89fa-56e63a849363",
+   "title": "Mother Nature's Bad Hair Day",
+   "page": 20,
+   "class": "done",
+   "note": "이미 swim with fish 로 정상"
+  },
+  {
+   "bookId": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+   "title": "Skillful musicians",
+   "page": 3,
+   "class": "done",
+   "note": "이미 in times of sorrow"
+  },
+  {
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "page": 5,
+   "class": "b",
+   "note": "낱말 표지 Cotton Flax 쪽 — 글 없는 쪽 제안(번호 밀림)"
+  },
+  {
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "page": 9,
+   "class": "c",
+   "note": "본문 대신 GDL 삽화 설명 — 원서 9쪽 글 확인(없으면 글 없는 쪽)"
+  },
+  {
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "page": 12,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  },
+  {
+   "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+   "title": "Little mouse with fur",
+   "page": 5,
+   "class": "keep",
+   "note": "원작 비문으로 판단(독립 확인 보류) — 고치려면 문장 재작성"
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "page": 1,
+   "class": "b",
+   "note": "글 없는 삽화 idx 1 에 후렴 넣기 — 번호 재계산 필요(제안)"
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "page": 3,
+   "class": "b",
+   "note": "idx 4 후렴 넣기(제안)"
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "page": 5,
+   "class": "b",
+   "note": "idx 7 후렴 넣기(제안)"
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "page": 7,
+   "class": "b",
+   "note": "idx 10 후렴 넣기(제안)"
+  },
+  {
+   "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "page": 2,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 1,
+   "class": "keep",
+   "note": "시 줄바꿈 — 낱말 결함 아님, 낭독 연출 단계에서 결정(제안만)"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 2,
+   "class": "keep",
+   "note": "시 줄바꿈 — 낱말 결함 아님, 낭독 연출 단계에서 결정(제안만)"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 3,
+   "class": "keep",
+   "note": "시 줄바꿈 — 낱말 결함 아님, 낭독 연출 단계에서 결정(제안만)"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 4,
+   "class": "keep",
+   "note": "시 줄바꿈 — 낱말 결함 아님, 낭독 연출 단계에서 결정(제안만)"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 5,
+   "class": "keep",
+   "note": "시 줄바꿈 — 낱말 결함 아님, 낭독 연출 단계에서 결정(제안만)"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 6,
+   "class": "keep",
+   "note": "시 줄바꿈 — 낱말 결함 아님, 낭독 연출 단계에서 결정(제안만)"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 7,
+   "class": "keep",
+   "note": "시 줄바꿈 — 낱말 결함 아님, 낭독 연출 단계에서 결정(제안만)"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 8,
+   "class": "keep",
+   "note": "시 줄바꿈 — 낱말 결함 아님, 낭독 연출 단계에서 결정(제안만)"
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "page": 9,
+   "class": "keep",
+   "note": "시 줄바꿈 — 낱말 결함 아님, 낭독 연출 단계에서 결정(제안만)"
+  },
+  {
+   "bookId": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+   "title": "The Biggest Pumpkin",
+   "page": 7,
+   "class": "keep",
+   "note": "He/She 불일치 — 독립 확인이 편집 선택(보류)으로 판정, 미적용"
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "page": 5,
+   "class": "done",
+   "note": "이미 how he would get"
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "page": 6,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  },
+  {
+   "bookId": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+   "title": "Drake the Magical Dragon",
+   "page": 1,
+   "class": "done",
+   "note": "이미 want to win"
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "page": 3,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "page": 5,
+   "class": "a",
+   "note": "적용(독립 확인 일치)"
+  }
+ ]
+}

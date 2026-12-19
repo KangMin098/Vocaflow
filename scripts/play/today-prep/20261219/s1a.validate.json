@@ -1,8 +1,8 @@
 {
  "slice": "s1a",
- "checked_at": "2026-12-19T12:27:00.295Z",
- "pass": 60,
- "fail": 0,
+ "checked_at": "2026-12-19T22:53:10.725Z",
+ "pass": 59,
+ "fail": 1,
  "skipped": 12,
  "results": [
   {
@@ -503,8 +503,10 @@
   {
    "bookId": "50b0d840-42a3-40e3-9e54-d92c167367a4",
    "title": "Body",
-   "status": "pass",
-   "issues": [],
+   "status": "fail",
+   "issues": [
+    "슬라이스: 활성 1단계·id 0~7 이 아니다"
+   ],
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
