@@ -1252,17 +1252,17 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Puchku reading in bed?",
+     "text": "Which picture shows Puchku crying?",
      "pages": [
       9,
-      4,
+      8,
       1
      ],
-     "answerPage": 4,
-     "evidence": "in bed",
+     "answerPage": 8,
+     "evidence": "wails Puchku",
      "choiceAlts": {
       "1": "\"Puchku! Have a bath!\" \"Puchku! Eat your food!\"",
-      "4": "Puchku is busy. She has a book to read. Puchku reads all the time — at home, in ",
+      "8": "\"What will I do? No more books to read!\" wails Puchku.",
       "9": "Wait! What’s that over there? Puchku looks up and sees not one, not two, but thr"
      }
     },
@@ -1303,13 +1303,12 @@
    },
    "retell": [
     {
-     "page": 4,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1f24c12b-4873-4aa1-b17c-d5495d268930/fb06de35c58e9310342b55e748460392ac80d75a7b59f56225d5dded4f26e204.jpg",
-     "imageAlt": "Puchku is busy. She has a book to read. Puchku reads all the time — at home, in ",
+     "page": 7,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1f24c12b-4873-4aa1-b17c-d5495d268930/f2cca20569a9b32450be71af1901998e1440828e8dfd4faa9b02feecb5d6b520.jpg",
+     "imageAlt": "But today, Puchku is in a fix. She has run out of books to read! All the books t",
      "keywords": [
-      "puchku",
-      "reads",
-      "book"
+      "books",
+      "library"
      ]
     },
     {
@@ -1387,6 +1386,17 @@
     "images_viewed": true,
     "at": "2026-12-19T10:44:53.116Z",
     "chunk": 9
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[0]: 정답 4쪽 그림은 빈 여백 귀퉁이의 작은 그림(내용 비율 4.5%) — 책 더미에서 우는 8쪽으로",
+     "retell: 작은 그림 4쪽 대신 7쪽"
+    ]
    }
   },
   {
@@ -5527,7 +5537,7 @@
      }
     },
     {
-     "text": "Which picture shows a car on a busy street?",
+     "text": "Which picture shows a car on the road?",
      "pages": [
       3,
       10,
@@ -5542,18 +5552,18 @@
      }
     },
     {
-     "text": "Which picture shows Adiza feeling sad?",
+     "text": "Which picture shows Adiza with her grandmother?",
      "pages": [
-      12,
-      6,
-      3
+      11,
+      4,
+      8
      ],
-     "answerPage": 6,
-     "evidence": "homesickness",
+     "answerPage": 11,
+     "evidence": "Adiza's grandmother had once told her",
      "choiceAlts": {
-      "3": "Undeterred, Adiza worked hard to excel in school, earning top grades and recogni",
-      "6": "Adiza's journey was not without its challenges. She faced financial struggles, h",
-      "12": "Young boys and girls in the community looked up to her and took their studies se"
+      "4": "As Adiza thought of traveling to Accra, she felt a mix of excitement and nerves.",
+      "8": "She launched her own social enterprise. Adiza's business focused on empowering w",
+      "11": "Adiza's grandmother had once told her, \"The journey of a thousand miles begins w"
      }
     }
    ],
@@ -5630,6 +5640,17 @@
     "images_viewed": true,
     "at": "2026-12-19T19:44:40+09:00",
     "chunk": 10
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[1]: 4쪽 그림은 한적한 도로의 초록 차 — \"busy street\" 를 빼고 그림 그대로 묻는다",
+     "questions[2]: 6쪽(머리 붕대·침대) 그림은 슬픔이 아니라 아픈 모습으로 읽힌다 — 할머니와 함께 앉은 11쪽으로 바꿈"
+    ]
    }
   },
   {
@@ -8485,7 +8506,7 @@
      }
     },
     {
-     "text": "Which picture shows the children at the muddy water?",
+     "text": "Which picture shows people by the muddy water?",
      "pages": [
       7,
       6,
@@ -8587,7 +8608,24 @@
     "images_viewed": true,
     "at": "2026-12-19T10:39:24.127Z",
     "chunk": 5
-   }
+   },
+   "replace_candidate": {
+    "reason_ko": "삽화가 AI 생성(6·8쪽 우하단 \"MINIMAX | Hailuo AI\" 워터마크)이고 1·3·4·5·7쪽 그림이 본문과 어긋난다",
+    "decided_by": "선정표 교체 에이전트(제외 여부 판단 중)",
+    "marked_at": "2026-12-19T21:00:00+09:00",
+    "status": "excluded_in_db"
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[1]: 6쪽 그림에 어른도 있어 \"children\" 을 \"people\" 로 — 오답 3·7쪽은 아마 혼자"
+    ]
+   },
+   "skipped_reason": "excluded_from_slate: quality_20261219:rights_suspect (선정표 교체 에이전트 판정, play-curation-20261219-replace) — 고친 재료는 참고용으로 남김"
   },
   {
    "bookId": "8bff431a-7376-4213-82af-94bba46c3020",
@@ -8839,7 +8877,7 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows a farming community?",
+     "text": "Which picture shows fruits and vegetables?",
      "pages": [
       5,
       1,
@@ -8953,6 +8991,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:44:55.213Z",
     "chunk": 8
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[0]: 1쪽 사진은 채소·과일 가판 — 「공동체」가 아니라 그림 요소로 묻는다(오답 5·8쪽엔 농산물 없음)"
+    ]
    }
   },
   {
@@ -9336,8 +9384,7 @@
      "frame": "Amara liked ___.",
      "slot": [
       "English",
-      "Science",
-      "football"
+      "Science"
      ]
     }
    ],
@@ -9367,6 +9414,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:38:28Z",
     "chunk": 4
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "patterns: 좋아한 과목은 English·Science(1쪽) — football 은 「놀 수 있었다」뿐이라 뺌"
+    ]
    }
   },
   {
@@ -15478,37 +15535,37 @@
     {
      "text": "Which picture shows the gemsbok walking in the heat?",
      "pages": [
-      5,
+      4,
       2,
-      10
+      1
      ],
      "answerPage": 2,
      "evidence": "staggering through the heat",
      "choiceAlts": {
+      "1": "On a cliff there lived a young vulture with his mother.",
       "2": "When he was old enough to fly, his mother took him high into the air and they ci",
-      "5": "The next week, they visited the dead buck. Its skeleton was clean and white, and",
-      "10": "The two of them flew back to their nest high up on the cliff."
+      "4": "“I know,” said his mother. “Death is very difficult, and very sad. But it is als"
      }
     },
     {
-     "text": "Which picture shows a clean white skeleton?",
+     "text": "Which picture shows the vultures flying back to their nest?",
      "pages": [
-      11,
-      5,
-      3
+      12,
+      10,
+      4
      ],
-     "answerPage": 5,
-     "evidence": "clean and white",
+     "answerPage": 10,
+     "evidence": "flew back to their nest",
      "choiceAlts": {
-      "3": "Sure enough, the buck collapsed right there and died. The two vultures flew down",
-      "5": "The next week, they visited the dead buck. Its skeleton was clean and white, and",
-      "11": "“It is not just our bodies we leave behind when we die,” said the mother vulture"
+      "4": "“I know,” said his mother. “Death is very difficult, and very sad. But it is als",
+      "10": "The two of them flew back to their nest high up on the cliff.",
+      "12": "“Where do we leave all those things?” asked the little vulture. “We leave them i"
      }
     },
     {
      "text": "Which picture shows a spider, a bee and a butterfly?",
      "pages": [
-      10,
+      12,
       1,
       9
      ],
@@ -15517,33 +15574,23 @@
      "choiceAlts": {
       "1": "On a cliff there lived a young vulture with his mother.",
       "9": "“Well?” said the vulture’s mother. “Look at the life one buck has given. He has ",
-      "10": "The two of them flew back to their nest high up on the cliff."
+      "12": "“Where do we leave all those things?” asked the little vulture. “We leave them i"
      }
     }
    ],
    "guardian": {
-    "talkKo": "죽은 영양 곁에서 어떤 생명들이 새로 자라났지?",
+    "talkKo": "영양이 남긴 자리에서 어떤 생명들이 새로 자라났지?",
     "missionKo": "산책하며 쓰러진 나무나 낙엽 옆에 자라는 새싹·벌레를 함께 찾아보세요."
    },
    "retell": [
     {
-     "page": 2,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/circles/1c545b9a4a51cd102e4bf877e34a39043e85be487518f7c8cf8ef5a8bf3fd117.webp",
-     "imageAlt": "When he was old enough to fly, his mother took him high into the air and they ci",
+     "page": 1,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/circles/864f8332441c07c8a0d946b9c5fe5889922dbbfad7385688515b08722320ca53.webp",
+     "imageAlt": "On a cliff there lived a young vulture with his mother.",
      "keywords": [
-      "gemsbok",
-      "heat",
+      "young",
+      "vulture",
       "mother"
-     ]
-    },
-    {
-     "page": 5,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/circles/933fc06974b1ce7333bde0961a470ddc0536980f522c57a65652aaa7030a06fd.webp",
-     "imageAlt": "The next week, they visited the dead buck. Its skeleton was clean and white, and",
-     "keywords": [
-      "skeleton",
-      "plants",
-      "bones"
      ]
     },
     {
@@ -15556,21 +15603,28 @@
       "bees",
       "smiled"
      ]
+    },
+    {
+     "page": 10,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/circles/26b6518aa942f6f2878f028cf36b4f0fff73376d7653ae77d68d3a45b16814c2.webp",
+     "imageAlt": "The two of them flew back to their nest high up on the cliff.",
+     "keywords": [
+      "flew",
+      "nest",
+      "cliff"
+     ]
     }
    ],
    "patterns": [
     {
      "frame": "They saw a young ___.",
      "slot": [
-      "gemsbok",
-      "vulture",
-      "buck"
+      "gemsbok"
      ]
     }
    ],
    "allowed_sentences": [
     "The young vulture lived on a cliff.",
-    "The old gemsbok died.",
     "Tiny plants started to grow.",
     "A butterfly sipped at the flowers.",
     "Bees were collecting pollen.",
@@ -15596,6 +15650,23 @@
     "images_viewed": true,
     "at": "2026-12-19T10:39:24.127Z",
     "chunk": 5
+   },
+   "notes": "죽음·생명 순환 그림책. 해골·쓰러지는 장면(3·5~8쪽)은 질문·다시 말하기에서 뺐다.",
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[0]: 오답 5쪽(해골) 제거 → 독수리만 나오는 1·4쪽",
+     "questions[1]: 해골 정답(5쪽)·쓰러져 죽는 오답(3쪽) 문항을 둥지로 날아가는 장면으로 바꿈",
+     "questions[2]: 오답을 해골이 없는 쪽으로 정리(10쪽은 1번 정답이라 12쪽으로)",
+     "retell: 5쪽(해골·뼈) 대신 1·9·10쪽 — 죽음 장면 없는 처음·중간·끝",
+     "patterns: vulture·buck 은 「They saw a young …」 본문 근거 없음(8쪽 gemsbok 만)",
+     "allowed_sentences: 죽음 문장 제거",
+     "guardian: 「죽은 영양」 표현 완화"
+    ]
    }
   },
   {
@@ -17159,7 +17230,7 @@
     "The clever Rabbit jumped into the basket.",
     "A dog chased the clever Rabbit.",
     "The lion was hungry.",
-    "The outside world is sweet."
+    "The outside world is sweet, but also bitter."
    ],
    "images_viewed": [
     1,
@@ -17187,6 +17258,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:34:36.186Z",
     "chunk": 3
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "allowed_sentences: 17쪽 결론 전체로(반쪽 사실 제거)"
+    ]
    }
   },
   {
@@ -20327,18 +20408,18 @@
      }
     },
     {
-     "text": "Which picture shows Thammi tearing the roll?",
+     "text": "Which picture shows Thammi taking out the snack?",
      "pages": [
-      4,
-      12,
-      9
+      9,
+      10,
+      6
      ],
-     "answerPage": 12,
-     "evidence": "Thammi tears a piece",
+     "answerPage": 10,
+     "evidence": "taking out my snack from a box",
      "choiceAlts": {
-      "4": "Trains have grilles too. I put each finger in one square and hold on tight as th",
+      "6": "​They put on make-up. Some even sleep, sitting up straight.",
       "9": "​…And she smiles back! Thammi was right. I turn to tell Thammi about my new smil",
-      "12": "​Thammi tears a piece of the luchi-jam roll. But it doesn’t go through the squar"
+      "10": "​But Thammi is busy. She’s taking out my snack from a box. Today, there’s luchi-"
      }
     }
    ],
@@ -20425,6 +20506,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:44:55.213Z",
     "chunk": 8
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[2]: 12쪽 그림에 롤 찢기가 안 보이고 오답 4쪽이 오히려 Thammi — 할머니가 상자에서 간식을 꺼내는 10쪽으로"
+    ]
    }
   },
   {
@@ -20952,17 +21043,17 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows a sick father in bed?",
+     "text": "Which picture shows Graça at school?",
      "pages": [
-      3,
-      2,
+      4,
+      1,
       7
      ],
-     "answerPage": 2,
-     "evidence": "father was dying",
+     "answerPage": 4,
+     "evidence": "worked hard at school",
      "choiceAlts": {
-      "2": "Baby Graça would be the sixth child. But with this joyous event there was great ",
-      "3": "Just weeks after their dad died, the new baby was born. She was given a name to ",
+      "1": "Graça was about to be born in a small village in Mozambique. The country was poo",
+      "4": "Graça worked hard at school and as a teenager she received a gift that would cha",
       "7": "The man chosen to lead the country was Graça’s special friend, Samora Machel. Th"
      }
     },
@@ -20982,18 +21073,18 @@
      }
     },
     {
-     "text": "Which picture shows an aeroplane crash?",
+     "text": "Which picture shows children holding books and a flag?",
      "pages": [
-      9,
-      11,
-      10
+      7,
+      8,
+      1
      ],
-     "answerPage": 9,
-     "evidence": "aeroplane crash",
+     "answerPage": 8,
+     "evidence": "putting books into",
      "choiceAlts": {
-      "9": "Graça and Samora had two children. They shared a dream to create good lives for ",
-      "10": "Graça mourned Samora for many years, but she found love again. She met a man who",
-      "11": "Graça’s dreams had come true. She had become a teacher. She had celebrated freed"
+      "1": "Graça was about to be born in a small village in Mozambique. The country was poo",
+      "7": "The man chosen to lead the country was Graça’s special friend, Samora Machel. Th",
+      "8": "Graça was given the important job of making sure that all children in Mozambique"
      }
     }
    ],
@@ -21003,13 +21094,12 @@
    },
    "retell": [
     {
-     "page": 2,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/gracas-dream/31f53248bd2b09c913151a40f62f34b33538f2fe2d610876bcfe823211e472c4.webp",
-     "imageAlt": "Baby Graça would be the sixth child. But with this joyous event there was great ",
+     "page": 4,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/gracas-dream/25f3ccb03278ba447706a0ef05d34fb04f85eef3cc0bc059958104d9c5111a3c.webp",
+     "imageAlt": "Graça worked hard at school and as a teenager she received a gift that would cha",
      "keywords": [
-      "father",
-      "dream",
-      "school"
+      "school",
+      "scholarship"
      ]
     },
     {
@@ -21018,18 +21108,17 @@
      "imageAlt": "Graça did her best in that city school and years later she was blessed again. It",
      "keywords": [
       "university",
-      "books",
-      "teacher"
+      "books"
      ]
     },
     {
-     "page": 10,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/gracas-dream/689c3c4daacab98bebd363de103ef78622d4bd4c0f650a384a07dd738a2d3e24.webp",
-     "imageAlt": "Graça mourned Samora for many years, but she found love again. She met a man who",
+     "page": 11,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/gracas-dream/434b859694701766e13dfa25d6697585a3cd0b3d8774729af53daf32ec2e0013.webp",
+     "imageAlt": "Graça’s dreams had come true. She had become a teacher. She had celebrated freed",
      "keywords": [
-      "married",
-      "mandela",
-      "children"
+      "teacher",
+      "children",
+      "freedom"
      ]
     }
    ],
@@ -21040,13 +21129,6 @@
       "an education",
       "skills",
       "hope"
-     ]
-    },
-    {
-     "frame": "They were ___.",
-     "slot": [
-      "happy",
-      "hopeful"
      ]
     }
    ],
@@ -21071,13 +21153,26 @@
     10,
     11
    ],
-   "notes": "전기 그림책이라 사망·추락 장면이 있으나 그림이 순하고 본문 핵심이라 한 문항에 사용.",
+   "notes": "전기 그림책. 아버지 임종·사망(2·3쪽)·추락 사망(9쪽)·애도(10쪽) 쪽은 질문·다시 말하기에서 뺐다.",
    "review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19T10:44:32Z",
     "chunk": 11
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[0]: 「죽어 가는 아버지」(2쪽) 대신 교실 장면 4쪽",
+     "questions[2]: 비행기 추락 사망(9쪽) 문항 제거 → 책·국기를 든 아이들 8쪽",
+     "retell: 2쪽(아버지 임종) 대신 4·5·11쪽",
+     "patterns: \"They were ___\" 는 9쪽(사망 쪽) 근거라 뺌"
+    ]
    }
   },
   {
@@ -25240,43 +25335,43 @@
      "pages": [
       6,
       1,
-      8
+      3
      ],
      "answerPage": 1,
      "evidence": "Here is a feather",
      "choiceAlts": {
       "1": "Here is a feather and here is a stone. Which is heavy and which is light? What a",
-      "6": "But how heavy is a kg? Let's see. You tell the vegetable vendor at the market, \"",
-      "8": "4, 00 0k g is also the weight of 10 cows, or 200 medium-sized dogs!"
+      "3": "Wait, didn’t you just say that the stone was heavy? Yes, that was because it was",
+      "6": "But how heavy is a kg? Let's see. You tell the vegetable vendor at the market, \""
      }
     },
     {
      "text": "Which picture shows onions on a scale?",
      "pages": [
-      8,
+      4,
       11,
       6
      ],
      "answerPage": 6,
      "evidence": "kg of onions",
      "choiceAlts": {
+      "4": "So maybe it is best not to say, \"This is heavy\" or \"This is light\". Maybe it is ",
       "6": "But how heavy is a kg? Let's see. You tell the vegetable vendor at the market, \"",
-      "8": "4, 00 0k g is also the weight of 10 cows, or 200 medium-sized dogs!",
       "11": "Uff. This conversation is getting too heavy! Let us bring the feather back. How "
      }
     },
     {
-     "text": "Which picture shows cows and dogs?",
+     "text": "Which picture shows an elephant holding a stone?",
      "pages": [
+      1,
       2,
-      8,
       11
      ],
-     "answerPage": 8,
-     "evidence": "10 cows",
+     "answerPage": 2,
+     "evidence": "Here is an elephant",
      "choiceAlts": {
+      "1": "Here is a feather and here is a stone. Which is heavy and which is light? What a",
       "2": "Here is an elephant and here is the same stone. Which is heavy and which is ligh",
-      "8": "4, 00 0k g is also the weight of 10 cows, or 200 medium-sized dogs!",
       "11": "Uff. This conversation is getting too heavy! Let us bring the feather back. How "
      }
     }
@@ -25364,6 +25459,18 @@
     "images_viewed": true,
     "at": "2026-12-19T10:38:26Z",
     "chunk": 6
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[0]: 숫자 깨진 8쪽을 오답에서 뺌",
+     "questions[1]: 숫자 깨진 8쪽(대체 글에 \"4, 00 0k g\")을 오답에서 뺌",
+     "questions[2]: 정답 8쪽 글이 숫자 깨짐 — 코끼리가 돌을 든 2쪽으로"
+    ]
    }
   },
   {
@@ -26542,16 +26649,16 @@
     {
      "text": "Which picture shows the kids meeting Nettikutti?",
      "pages": [
-      9,
+      5,
       2,
-      14
+      15
      ],
      "answerPage": 2,
      "evidence": "say hello",
      "choiceAlts": {
       "2": "Hi Nettikutti! Here is a group of kids to meet you! Come on out, come on out, wh",
-      "9": "Search – which helps you find useful – and useless! – information on a million d",
-      "14": "One of the scientists at CERN, Tim Berners-Lee, was getting a little fed up of t"
+      "5": "All these computers are connected with each other either by real wires and cable",
+      "15": "He felt his invention would benefit other people as well, and that it would be s"
      }
     },
     {
@@ -26615,9 +26722,9 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/inside-the-world-wide-web/6468efd11db9c9ffc602001b8046bb10b39bd3b5f7612fb02d0399dcabdb8521.jpg",
      "imageAlt": "One of the scientists at CERN, Tim Berners-Lee, was getting a little fed up of t",
      "keywords": [
-      "scientists",
+      "big",
       "idea",
-      "hypertext"
+      "computers"
      ]
     }
    ],
@@ -26674,6 +26781,22 @@
     "images_viewed": true,
     "at": "2026-12-19T10:38:28Z",
     "chunk": 4
+   },
+   "replace_candidate": {
+    "reason_ko": "설명형 논픽션으로 쪽 글이 길고 3단계에 어렵다(hypertext·CERN·Internet 정의); 글 있는 삽화 1·6·7·11·13·16쪽이 거의 빈 여백",
+    "decided_by": "선정표 교체 에이전트(제외 여부 판단 중)",
+    "marked_at": "2026-12-19T21:00:00+09:00"
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[0]: 오답 9쪽(컴퓨터 앞 춤추는 아이들)이 정답과 겹쳐 산(5)·어른들(15)로",
+     "retell: hypertext·scientists 대신 쉬운 낱말"
+    ]
    }
   },
   {
@@ -28401,7 +28524,7 @@
    ],
    "allowed_sentences": [
     "Jadav plants trees.",
-    "The snakes were dying.",
+    "The snakes came to the shade.",
     "Bamboo is strong.",
     "Jadav kept on planting.",
     "The birds came.",
@@ -28435,6 +28558,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:44:32Z",
     "chunk": 11
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "allowed_sentences: 죽음 문장 → 13쪽 근거 문장"
+    ]
    }
   },
   {
@@ -29102,33 +29235,33 @@
      }
     },
     {
-     "text": "Which picture shows colourful fish?",
+     "text": "Which picture shows Raghu Mama wearing big goggles?",
      "pages": [
-      3,
-      9,
-      7
-     ],
-     "answerPage": 7,
-     "evidence": "colourful fish",
-     "choiceAlts": {
-      "3": "Raghu Mama was so lazy that he could sit in his chair, for hours and hours and h",
-      "7": "Raghu Mama carefully put the goggles on Soni’s face. The goggles were dark and s",
-      "9": "“So, do you want to spend your summer vacation exploring Virtual Reality like me"
-     }
-    },
-    {
-     "text": "Which picture shows Amish wearing the goggles?",
-     "pages": [
-      8,
       1,
+      6,
       2
      ],
-     "answerPage": 8,
-     "evidence": "Amish put on the goggles",
+     "answerPage": 6,
+     "evidence": "wearing a pair of big black goggles",
      "choiceAlts": {
       "1": "Knock, knock! Amma opened the door. “Raghu Mama!” Amish and Soni cried, giving h",
       "2": "Raghu Mama was their mother’s only brother. He always told the best stories and ",
-      "8": "“Let me see, let me see!” said Amish, trying to take the goggles off a stunned S"
+      "6": "Raghu Mama was in his favourite chair, wearing a pair of big black goggles. Ther"
+     }
+    },
+    {
+     "text": "Which picture shows Amish and Soni hearing Mama talk?",
+     "pages": [
+      5,
+      3,
+      6
+     ],
+     "answerPage": 5,
+     "evidence": "overheard him talking",
+     "choiceAlts": {
+      "3": "Raghu Mama was so lazy that he could sit in his chair, for hours and hours and h",
+      "5": "The next day, when Raghu Mama was in his room, Amish and Soni overheard him talk",
+      "6": "Raghu Mama was in his favourite chair, wearing a pair of big black goggles. Ther"
      }
     }
    ],
@@ -29138,33 +29271,31 @@
    },
    "retell": [
     {
-     "page": 1,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/27124-lazy-mama/398facd1f9c26eac43c644fa5d1222acb9762b7dd2134e4010af1a0acdce5e98.jpg",
-     "imageAlt": "Knock, knock! Amma opened the door. “Raghu Mama!” Amish and Soni cried, giving h",
+     "page": 2,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/27124-lazy-mama/d157cb29065971fe0d85057fb45720f5528030044d92f80c6f58856c629fa3fb.jpg",
+     "imageAlt": "Raghu Mama was their mother’s only brother. He always told the best stories and ",
      "keywords": [
-      "mama",
-      "hug"
+      "stories",
+      "presents"
      ]
     },
     {
-     "page": 7,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/27124-lazy-mama/2372637cf69e32c90cdb666c83d65f956defd46dd5d8233a7c41313f4101b1a7.jpg",
-     "imageAlt": "Raghu Mama carefully put the goggles on Soni’s face. The goggles were dark and s",
+     "page": 3,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/27124-lazy-mama/2bc7db3bb468f94f14e47ff6d90e32d38a0ee33422619afd751c9356be8b3d0e.jpg",
+     "imageAlt": "Raghu Mama was so lazy that he could sit in his chair, for hours and hours and h",
+     "keywords": [
+      "lazy",
+      "chair",
+      "sleeping"
+     ]
+    },
+    {
+     "page": 6,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/27124-lazy-mama/08dc879fce38cd7f508c9214b46915b7cf6b80324ebf2063880f29c848c4955c.jpg",
+     "imageAlt": "Raghu Mama was in his favourite chair, wearing a pair of big black goggles. Ther",
      "keywords": [
       "goggles",
-      "ocean",
-      "turtle",
-      "shark"
-     ]
-    },
-    {
-     "page": 9,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/27124-lazy-mama/bed5e292dd89be5dc7fc31e8dc6cede00b26f51d0d8709cf588b5a020d729ae8.jpg",
-     "imageAlt": "“So, do you want to spend your summer vacation exploring Virtual Reality like me",
-     "keywords": [
-      "mango",
-      "kitchen",
-      "chair"
+      "heavy"
      ]
     }
    ],
@@ -29172,15 +29303,14 @@
     {
      "frame": "She saw a big ___ swimming beside her.",
      "slot": [
-      "turtle",
-      "shark"
+      "turtle"
      ]
     },
     {
-     "frame": "Raghu Mama was in his favourite ___.",
+     "frame": "Raghu Mama was in his ___.",
      "slot": [
-      "chair",
-      "room"
+      "room",
+      "chair"
      ]
     }
    ],
@@ -29205,13 +29335,26 @@
     10,
     11
    ],
-   "notes": "1쪽 원문(포옹)과 2쪽 그림(포옹)이 한 쪽 어긋나 포옹 질문은 쓰지 않았다. 부분 그림이 많아(4·9·10·11) 질문은 3·7·8쪽으로. 9쪽 그림은 가방뿐이라 retell 끝 쪽으로만 썼다.",
+   "notes": "펼침면 책: 글 있는 삽화 4·7·8·9·10·11쪽은 거의 빈 여백 조각이고 실제 장면(바다·숲·VR)은 글 없는 삽화(idx 8·10·12)에 있다. 질문·다시 말하기는 장면이 분명한 1·2·3·5·6쪽만 쓴다.",
    "review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19T10:45:47.465Z",
     "chunk": 12
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[1]: 정답 7쪽 그림은 빈 여백에 모서리 물고기뿐 — 고글 쓴 외삼촌이 크게 보이는 6쪽으로",
+     "questions[2]: 정답 8쪽 그림은 빈 여백에 작은 아이 — 커튼 뒤 두 아이가 보이는 5쪽으로(오답 3·6쪽엔 아이 없음)",
+     "retell: 7쪽(모서리 물고기)·9쪽(가방만) 빈 그림 대신 장면이 분명한 2·3·6쪽",
+     "patterns: shark 는 「beside her」 근거 없음, 「favourite room」 근거 없음 → 본문대로"
+    ]
    }
   },
   {
@@ -32211,7 +32354,7 @@
      "text": "Which snake sits alone with a book?",
      "pages": [
       1,
-      14,
+      12,
       7
      ],
      "answerPage": 7,
@@ -32219,7 +32362,7 @@
      "choiceAlts": {
       "1": "Come on, Anna. Get her out! Here comes Bhuvaneshwar’s yorker. And here comes Mit",
       "7": "Just like some people prefer to sit alone with a book, we like to be left alone ",
-      "14": "When I’m threatened, my first response is NOT to bite. I do everything I can to "
+      "12": "THE BIG FOUR 1. Spectacled Cobra I can easily be identified by my hood and chara"
      }
     },
     {
@@ -32242,12 +32385,12 @@
      "pages": [
       25,
       29,
-      19
+      6
      ],
      "answerPage": 25,
      "evidence": "use a torch at night",
      "choiceAlts": {
-      "19": "Wow. You’re the worst alarm clock ever invented, Krait! In my search for other s",
+      "6": "You know, snakes are just like people. Yeah. In so many ways. We’re beautiful. W",
       "25": "1. When working in open fields or playing in open areas, watch where you place y",
       "29": "I hope it never comes to that because I think you creatures are quite beautiful."
      }
@@ -32268,13 +32411,13 @@
      ]
     },
     {
-     "page": 14,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/93901-making-friends-with-snakes-but-from-a-distance/cb10e424ea3542bf7f559e9252ee6b81f099f9892f50c9faaa579d04da8c4a0c.jpg",
-     "imageAlt": "When I’m threatened, my first response is NOT to bite. I do everything I can to ",
+     "page": 12,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/93901-making-friends-with-snakes-but-from-a-distance/f2ded2edb77d532fbe56b74e16ddfb827186418b1e7566fbaccbc9dc62d7a24d.jpg",
+     "imageAlt": "THE BIG FOUR 1. Spectacled Cobra I can easily be identified by my hood and chara",
      "keywords": [
       "hood",
-      "hiss",
-      "bite"
+      "swimmer",
+      "water"
      ]
     },
     {
@@ -32352,6 +32495,18 @@
     "images_viewed": true,
     "at": "2026-12-19T19:45:00+09:00",
     "chunk": 2
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[0]: 오답 14쪽(물기·치명 독 설명) 대신 12쪽",
+     "questions[2]: 오답 19쪽(자는 사람을 무는 장면) 대신 6쪽",
+     "retell: 14쪽(bite·injures·lethal) 대신 12쪽"
+    ]
    }
   },
   {
@@ -33856,12 +34011,11 @@
    },
    "retell": [
     {
-     "page": 3,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b5e4cff4-7cf5-477f-ba74-3fc57b272cc4/4590524935661b3b7c74c00176d15d5194df2af8bf4cefbf0e669f4852606a70.jpg",
-     "imageAlt": "But one day he found a number of beautiful fish dying on the shore. His mother t",
+     "page": 2,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b5e4cff4-7cf5-477f-ba74-3fc57b272cc4/05c38ad099567b128dc22112e52daed5afba9d2abce6096087007b5f1fc72829.jpg",
+     "imageAlt": "Miguel lived near the beach and loved the sea.",
      "keywords": [
-      "fish",
-      "river",
+      "beach",
       "sea"
      ]
     },
@@ -33931,6 +34085,16 @@
     "images_viewed": true,
     "at": "2026-12-19T19:44:40+09:00",
     "chunk": 10
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "retell: 3쪽 \"fish dying on the shore\"(죽음) 대신 2쪽"
+    ]
    }
   },
   {
@@ -34586,32 +34750,32 @@
      }
     },
     {
-     "text": "Who is holding a candle?",
+     "text": "Which picture shows Helen with a postcard?",
      "pages": [
       10,
-      7,
+      3,
       5
      ],
-     "answerPage": 7,
-     "evidence": "a candle",
+     "answerPage": 3,
+     "evidence": "sent Helen a postcard",
      "choiceAlts": {
+      "3": "After her sisters left home, Helen lived alone with her parents. She loved her m",
       "5": "Helen loved books and stories so much that she decided to become a teacher. She ",
-      "7": "Helen was not happy. Her mother was so sick, and her father was so grumpy. She k",
       "10": "The people of Nieu Bethesda would walk past Helen’s garden and marvel at the cre"
      }
     },
     {
-     "text": "Which picture shows Helen in bed?",
+     "text": "Which picture shows a helper making a creature?",
      "pages": [
-      11,
-      5,
-      9
+      2,
+      8,
+      11
      ],
-     "answerPage": 9,
-     "evidence": "she slept",
+     "answerPage": 8,
+     "evidence": "made the things she imagined",
      "choiceAlts": {
-      "5": "Helen loved books and stories so much that she decided to become a teacher. She ",
-      "9": "During the day Helen made sculptures. At night, she practised catching light. Sh",
+      "2": "Most of Helen’s nine brothers and sisters were grown up and gone by the time she",
+      "8": "Helen decided she wanted brightness in her life. She began by changing the space",
       "11": "Miss Helen was tired now. Her hands were stiff and sore. Her eyes were going bli"
      }
     }
@@ -34641,13 +34805,13 @@
      ]
     },
     {
-     "page": 12,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/miss-helens-magical-world/c2cebc66a606af12558107edb50fdc913fa987c1743a11676170caf8c40ca710.webp",
-     "imageAlt": "But when she closed her eyes for the last time, Miss Helen didn’t see darkness. ",
+     "page": 10,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/miss-helens-magical-world/b2682b4ec9eecaac9407437c98c264345306164316aca026523bc52975690910.webp",
+     "imageAlt": "The people of Nieu Bethesda would walk past Helen’s garden and marvel at the cre",
      "keywords": [
-      "sun",
-      "moon",
-      "stars"
+      "children",
+      "glass",
+      "bottles"
      ]
     }
    ],
@@ -34684,13 +34848,25 @@
     12,
     13
    ],
-   "notes": "어머니의 죽음·부부 갈등 등 무거운 내용이 있어 질문은 자매·촛불·침대 장면만 골랐다.",
+   "notes": "어머니·아버지의 죽음(7·9쪽)·임종(12쪽)·부부 갈등이 있어 질문·다시 말하기는 1~5·8·10·11쪽만 쓴다.",
    "review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "images_viewed": true,
     "at": "2026-12-19T10:44:53.116Z",
     "chunk": 9
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[1]: 7쪽(어머니 사망 밤) 대신 3쪽",
+     "questions[2]: 9쪽 글에 아버지 사망 — 마을 일꾼이 조형물을 만드는 8쪽으로",
+     "retell: 12쪽(\"closed her eyes for the last time\") 대신 10쪽"
+    ]
    }
   },
   {
@@ -41020,7 +41196,7 @@
     "He crawls like a snake.",
     "Amma works on the farm.",
     "Thaatha bathes him.",
-    "Satya flies away in his dreams."
+    "Satya tries to fly like a vulture."
    ],
    "images_viewed": [
     1,
@@ -41048,6 +41224,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:37:49Z",
     "chunk": 7
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "allowed_sentences: 12쪽은 상상, 꿈은 16쪽(달리기) — 본문대로"
+    ]
    }
   },
   {
@@ -41526,18 +41712,18 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows the baby and her mom in jail?",
+     "text": "Which picture shows Miriam singing with musicians?",
      "pages": [
       6,
-      3,
-      1
+      1,
+      7
      ],
-     "answerPage": 3,
-     "evidence": "went to jail too",
+     "answerPage": 6,
+     "evidence": "sang with other musicians",
      "choiceAlts": {
       "1": "A long time ago, in the vast city of Johannesburg, a baby girl was born. That ba",
-      "3": "The laws of the land said that selling homemade beer was wrong. The police sent ",
-      "6": "People said my voice was a gift and my songs were special. I sang with other mus"
+      "6": "People said my voice was a gift and my songs were special. I sang with other mus",
+      "7": "My home was Sophiatown, a place of culture and music. Sophiatown, a place where "
      }
     },
     {
@@ -41625,7 +41811,7 @@
    "allowed_sentences": [
     "I loved to sing.",
     "I sang in my church.",
-    "My mom went to jail.",
+    "I sang with other musicians.",
     "Music can bring people together.",
     "I sang the truth.",
     "I went home with new hope."
@@ -41650,6 +41836,17 @@
     "images_viewed": true,
     "at": "2026-12-19T19:45:00+09:00",
     "chunk": 2
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[0]: 투옥 장면(3쪽) 대신 무대 6쪽",
+     "allowed_sentences: 투옥 문장 제거"
+    ]
    }
   },
   {
@@ -42361,8 +42558,7 @@
      "imageAlt": "This GREAT force, this GIGANTIC force With which the earth pulls us All of us, E",
      "keywords": [
       "earth",
-      "pulls",
-      "force"
+      "pulls"
      ]
     }
    ],
@@ -42387,7 +42583,7 @@
     "The earth pulls us towards itself.",
     "The old woman lives in the sky.",
     "Mother prayed to all her Gods.",
-    "My marbles fell down.",
+    "Things fall down.",
     "The demon waits inside the earth."
    ],
    "images_viewed": [
@@ -42415,6 +42611,17 @@
     "images_viewed": true,
     "at": "2026-12-19T10:34:36.186Z",
     "chunk": 3
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "retell: 추상어 force 제거",
+     "allowed_sentences: 9쪽 구슬은 「go right in」 — 3쪽 「fallen down」 근거로"
+    ]
    }
   },
   {
@@ -47751,7 +47958,7 @@
     "The animals came to the meeting.",
     "The pheasant was the Chairperson.",
     "The bee grumbled about the honey.",
-    "Pigeons are the emblems of peace.",
+    "The pigeons want peace.",
     "All the animals were happy."
    ],
    "images_viewed": [
@@ -47787,6 +47994,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:38:26Z",
     "chunk": 6
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "allowed_sentences: 쉬운 문장으로(12쪽 \"We want peace\")"
+    ]
    }
   },
   {
@@ -49014,7 +49231,7 @@
     {
      "text": "Which picture shows a big market?",
      "pages": [
-      5,
+      4,
       7,
       3
      ],
@@ -49022,7 +49239,7 @@
      "evidence": "big market",
      "choiceAlts": {
       "3": "Today is Saturday, and Kwabena is going to the big city with his mother. They fi",
-      "5": "Kwabena saw the city mall. It is the biggest building he had ever seen. He could",
+      "4": "They walked past the city park. Kwabena saw several parents playing with their c",
       "7": "When they returned home, Kwabena told his siblings about all the wonderful thing"
      }
     },
@@ -49109,6 +49326,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:44:55.213Z",
     "chunk": 8
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[1]: 오답 5쪽(쇼핑몰 앞 과일 가판) 대신 공원 4쪽"
+    ]
    }
   },
   {
@@ -53160,18 +53387,18 @@
      }
     },
     {
-     "text": "Which picture shows Yontrik flying away?",
+     "text": "Which picture shows the kids laughing?",
      "pages": [
-      7,
-      13,
-      18
+      11,
+      17,
+      3
      ],
-     "answerPage": 18,
-     "evidence": "zoom up to my world",
+     "answerPage": 17,
+     "evidence": "howling with laughter",
      "choiceAlts": {
-      "7": "The boys looked strangely at Aman. Razia looked at Aman strangely. Pema Gurung w",
-      "13": "Pema was looking at Aman carefully. “Do you have a headache?” she asked kindly. ",
-      "18": "“Aman, that sounds crazy! But, it does make sense! Maybe you should invent a... "
+      "3": "Aman and his schoolmates were on an excursion from their school in Tonk. Jantar ",
+      "11": "“No, no, I'm not a ghost! I'm a Yontrik. From the planet Yontra. I came in my sp",
+      "17": "“That's enough, Aman!” said Ranveer Sir, with a laugh. The kids were howling wit"
      }
     }
    ],
@@ -53201,13 +53428,13 @@
      ]
     },
     {
-     "page": 18,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-boink-mystery/e8630f6f8dba5bbc830b5f6792f29af52b3b032f1c3a0fcbfd332cf70d71355d.jpg",
-     "imageAlt": "“Aman, that sounds crazy! But, it does make sense! Maybe you should invent a... ",
+     "page": 17,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-boink-mystery/bcd498eff698d4cb682049526bdf357e74469b207b43f4307f4a7b86655f87d4.jpg",
+     "imageAlt": "“That's enough, Aman!” said Ranveer Sir, with a laugh. The kids were howling wit",
      "keywords": [
-      "idea",
-      "bye",
-      "meter"
+      "clean",
+      "places",
+      "happier"
      ]
     }
    ],
@@ -53258,6 +53485,22 @@
     "images_viewed": true,
     "at": "2026-12-19T10:44:32Z",
     "chunk": 11
+   },
+   "replace_candidate": {
+    "reason_ko": "코 파기(2쪽)·침 뱉기(4·6쪽)·노상 용변(9·10·16·18쪽)·paan 침(14쪽) 표현이 여러 쪽에 있어 질문 회피만으로는 낭독 본문에 남는다; 글 있는 삽화 다수가 펼침면 조각(거의 빈 여백)",
+    "decided_by": "선정표 교체 에이전트(제외 여부 판단 중)",
+    "marked_at": "2026-12-19T21:00:00+09:00"
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[2]: 정답 18쪽 글에 노상 용변·침 표현 — 버스 안 웃는 아이들 17쪽으로",
+     "retell: 18쪽 대신 17쪽(깨끗하면 행복하다)"
+    ]
    }
   },
   {
@@ -53862,18 +54105,18 @@
    ],
    "questions": [
     {
-     "text": "Who is pulling hair?",
+     "text": "Which picture shows Zoya hugging Armaan?",
      "pages": [
-      7,
-      1,
-      12
+      2,
+      12,
+      13
      ],
-     "answerPage": 1,
-     "evidence": "pulling my hair",
+     "answerPage": 12,
+     "evidence": "Zoya hugs Armaan",
      "choiceAlts": {
-      "1": "“STOP pulling my hair!” shouts Zoya. “First you stop calling me Fatso!” Armaan y",
-      "7": "“Where do you think this goes?” asks Zoya, picking up a big cage-like bone. “Um.",
-      "12": "“We’ve done it!” Zoya hugs Armaan. Ma walks in. “It is nice to see the two of yo"
+      "2": "“But Ma –” “Enough! If I hear another sound from either of you, I will punish yo",
+      "12": "“We’ve done it!” Zoya hugs Armaan. Ma walks in. “It is nice to see the two of yo",
+      "13": "“By the way, you were both very clever to put the skeleton back together correct"
      }
     },
     {
@@ -53913,22 +54156,22 @@
    },
    "retell": [
     {
-     "page": 1,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/32723-the-bone-puzzle/237700e2ca6a1b50e3082245faa247de051fa2a5bbb520ac706923c44b075d23.jpg",
-     "imageAlt": "“STOP pulling my hair!” shouts Zoya. “First you stop calling me Fatso!” Armaan y",
-     "keywords": [
-      "zoya",
-      "armaan",
-      "hair"
-     ]
-    },
-    {
      "page": 5,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/32723-the-bone-puzzle/0af8fc8b88e717aab2430c10d4bdf4dd80bb3e82c2c700e4a4de12a38f41ed8c.jpg",
      "imageAlt": "Oh, no! Zoya and Armaan stare at the pile of bones lying on the ground. “See wha",
      "keywords": [
       "bones",
       "skeleton"
+     ]
+    },
+    {
+     "page": 10,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/32723-the-bone-puzzle/74680109d3e57b50bdad88b9aca700fc8575c85b786b3eebc33c8489b8e4e74a.jpg",
+     "imageAlt": "In no time, Armaan finds the other arm bone and two leg bones. “The hand bones a",
+     "keywords": [
+      "arm",
+      "leg",
+      "bones"
      ]
     },
     {
@@ -53982,6 +54225,17 @@
     "images_viewed": true,
     "at": "2026-12-19T10:45:33.128Z",
     "chunk": 13
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[0]: 1쪽(머리 잡아당기기·\"Fatso\" 놀림) 대신 화해 12쪽",
+     "retell: 1쪽 대신 뼈 맞추기 흐름 5·10·12쪽"
+    ]
    }
   },
   {
@@ -55703,18 +55957,18 @@
      }
     },
     {
-     "text": "Where does Samuel climb up a tree?",
+     "text": "Which picture shows Samuel and Mary in a tree?",
      "pages": [
       4,
-      10,
+      11,
       2
      ],
-     "answerPage": 10,
-     "evidence": "Samuel climbed up",
+     "answerPage": 11,
+     "evidence": "pulled the rectangle up",
      "choiceAlts": {
       "2": "\"I made it for my mother. What do you think?\" Josana asked excitedly. \"I don’t t",
       "4": "For lunch, Mary had brought the dried fish curry that Josana loved. But Josana a",
-      "10": "Samuel climbed up and sat next to Mary. He gave her a rope to hold, and held one"
+      "11": "Samuel and Mary took a deep breath, and pulled the rectangle up with all their m"
      }
     }
    ],
@@ -55801,6 +56055,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:45:33.128Z",
     "chunk": 13
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[2]: 10쪽 그림은 거꾸로 된 작은 인물 — 둘이 나뭇가지에 앉은 11쪽으로"
+    ]
    }
   },
   {
@@ -56942,18 +57206,18 @@
      }
     },
     {
-     "text": "Which picture shows the bus on the road?",
+     "text": "Which picture shows the bird in its bed?",
      "pages": [
-      9,
-      7,
-      4
+      4,
+      11,
+      8
      ],
-     "answerPage": 7,
-     "evidence": "The old bus rumbles",
+     "answerPage": 11,
+     "evidence": "soft bed with some straw",
      "choiceAlts": {
       "4": "Crunch crunch, go the twigs and dry leaves under their feet. \"Cree ..ckrr..ckre!",
-      "7": "On the main road, the bus has just arrived. In the bus, Meera can feel the bird ",
-      "9": "When they reach the market, they buy Meera’s shoes. Ma also buys some hot jalebi"
+      "8": "The town is noisy and crowded. “Stay close to me, Meera and Rajesh!” Ma calls. T",
+      "11": "It is almost dark when they get home. Meera makes a soft bed with some straw for"
      }
     },
     {
@@ -57047,6 +57311,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:34:36.186Z",
     "chunk": 3
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[1]: 정답 7쪽 그림은 빈 여백 아래 길 위의 작은 버스(내용 비율 7%) — 창가 둥지의 새 11쪽으로"
+    ]
    }
   },
   {
@@ -57610,13 +57884,13 @@
      "text": "Where does Ijas hold the paper near a candle?",
      "pages": [
       11,
-      4,
+      3,
       10
      ],
      "answerPage": 10,
      "evidence": "close to the candle",
      "choiceAlts": {
-      "4": "On the day of Eid, an envelope from Vikram arrives. Ijas opens it and pulls out ",
+      "3": "Ijas had been sad when his best friend moved away, but Vikram’s letters always c",
       "10": "Ammi helps him light a candle with the flame from the stove. Ijas takes the pape",
       "11": "A few moments later, brown lines appear on the paper, as if by magic. “WOW! Look"
      }
@@ -57714,6 +57988,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:38:28Z",
     "chunk": 4
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "questions[1]: 오답 4쪽(편지 위 불꽃 그림) 대신 3쪽"
+    ]
    }
   },
   {
@@ -59105,7 +59389,7 @@
      "imageAlt": "No one knew Rehman Chacha could laugh so loudly. And no one knew till then that ",
      "keywords": [
       "laugh",
-      "dentures"
+      "loudly"
      ]
     }
    ],
@@ -59155,6 +59439,16 @@
     "images_viewed": true,
     "at": "2026-12-19T10:38:26Z",
     "chunk": 6
+   },
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19T21:00:00+09:00",
+    "review_commit": "54d263caa",
+    "review_file": "scripts/play/today-prep/20261219/review-s3.json",
+    "changes": [
+     "retell: dentures → laugh, loudly"
+    ]
    }
   },
   {

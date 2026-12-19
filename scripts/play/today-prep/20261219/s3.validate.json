@@ -1,9 +1,9 @@
 {
  "slice": "s3",
- "checked_at": "2026-12-19T10:51:51.292Z",
- "pass": 108,
+ "checked_at": "2026-12-19T11:24:50.909Z",
+ "pass": 107,
  "fail": 0,
- "skipped": 0,
+ "skipped": 1,
  "results": [
   {
    "bookId": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
@@ -165,13 +165,8 @@
   {
    "bookId": "5d893a79-698c-4b0e-abd2-fc7bd301c4c3",
    "title": "Ama and the Golden River",
-   "status": "pass",
-   "issues": [],
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "excluded_from_slate: quality_20261219:rights_suspect (선정표 교체 에이전트 판정, play-curation-20261219-replace) — 고친 재료는 참고용으로 남김"
   },
   {
    "bookId": "8bff431a-7376-4213-82af-94bba46c3020",
