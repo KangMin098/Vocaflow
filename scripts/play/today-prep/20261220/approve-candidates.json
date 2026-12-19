@@ -187,18 +187,14 @@
     "review_file": ".local/approve-candidates-20261220/e4886200-0a88-4863-9324-b004f98238be.review-v3.json"
    },
    "submit_approve": {
-    "status": "pending",
-    "reason": "제작 계정 savePlayBundle(submit=true) 실행이 Claude Code 자동 모드 권한 분류기에 거부됨(2026-12-20) — 사용자 권한 필요. 관문 점검(check)은 통과: gate 없음(guide 없음) · checkBundleAgainstBook passed · 저장 sha = 재검수 sha."
+    "status": "approved",
+    "reason": "첫 시도는 자동 모드 권한 분류기에 거부됨. 사용자 지시(2026-12-20 「조치, 승인」)로 실행. submit → r5 in_review(sha 일치) → 별도 검수 계정 approve(제작자≠검수자) · 메모 ai_review r5 9b953d31….",
+    "approved_revision": 5,
+    "approved_sha256": "9b953d3148ac845fdf553eaa0f51f3ee5dcbbdda7b875c9b771d7ba5bf689d6c",
+    "shelf_after": { "development": 7, "production": 6 },
+    "shelf_note": "release='dev' 이라 운영 선반에는 없음. 운영 노출은 release 변경 승인이 따로 필요."
    }
   }
  ],
- "approvable": [
-  {
-   "bookId": "e4886200-0a88-4863-9324-b004f98238be",
-   "title": "The Mango Tree",
-   "bundle_id": "f153a9cc-7e63-41ff-8f4e-40bed69cbbf9",
-   "revision": 4,
-   "elements_sha256": "a94ebdfb2d8c5da0e27c0774e4c6269a79b9bc4c63d12bb6f3ac023581d2b762"
-  }
- ]
+ "approvable": []
 }
