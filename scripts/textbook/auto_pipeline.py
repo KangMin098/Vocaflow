@@ -29,9 +29,33 @@ ROLES = [
          guard="지적 밖 문항이 바뀌면 거부. 최대 2회 뒤에도 보류면 중단"),
     dict(stage="printing", engine="system", task="HTML·PDF 제작과 쪽수·잘림·학생용 정답 노출 검사",
          why="확정 원고에서 기계적으로 출력하고 파일 자체를 다시 검사", guard="8개 파일 해시 고정"),
-    dict(stage="awaiting", engine="admin", task="검수 결과 반영",
-         why="AI 검수를 사람 검수로 표시하지 않고, 제작자가 아닌 관리자가 반영", guard="제작자 본인 반영과 반영 전 다운로드 차단"),
+    dict(stage="awaiting", engine="admin", task="사람 반영(외부 발행·학습자 공급 심사의 선행 조건)",
+         why="AI 독립 검수 완료 판본은 관리자 내부 열람·다운로드만 허용하고, 사람 반영은 제작자가 아닌 관리자가 별도로 기록",
+         guard="AI 검수를 사람 검수로 표시하지 않음. 제작자 본인 반영 차단, 판본 해시 대조, 변조 파일 차단"),
 ]
+# Completion states (design v2 §1). Stored stage names stay as they were so that
+# earlier orders read unchanged: "awaiting" is the AI-reviewed edition.
+STATES = {"awaiting": ("ai_reviewed", "AI 독립 검수 완료"), "done": ("human_accepted", "사람 반영 완료")}
+FILE_MARK = "내부용 · AI 검수 · 외부 발행 보류"
+# Hold reasons, first matching rule wins. Checked by eye against the 12 holds of the
+# 2026-12-19 orders. Reviewer wording is kept verbatim next to the class.
+HOLD_KINDS = (
+    ("채점 기준 누락", r"채점|인정할지|불인정 기준|감점"),
+    ("복수 정답", r"복수 정답|정답이 (?:둘|두 개)|둘 다 정답"),
+    ("정답", r"정답(?: 기호| 키)?(?:가|이)? (?:틀|잘못|오류)"),
+    ("선지", r"정답 제목|오답 제목|선지|선택지"),
+    ("지문", r"본문을 고치|본문 끝에|본문 표현을|문맥이"),
+    ("모호 어휘", r"모호|중의|오독"),
+    ("근거 초과", r"넘어서|넘어섭|일반화"),
+    ("해설 오역", r"옮겼|옮겨|옮긴|오역|해설[^.]{0,40}본문과 (?:맞지|다르)"),
+)
+ANSWER_LISTS = (3, 2)   # most accepted extra sentences, most rejected sentences
+
+
+def classify(reason):
+    if not reason.startswith("hold:"):
+        return "구조 검사"
+    return next((kind for kind, rule in HOLD_KINDS if re.search(rule, reason)), "기타")
 # Phase 2 origins. Unknown activities, tasks and roles are rejected, never approximated.
 ACTIVITY = {4: "답과 근거"}
 CAST_TASK = "r.central_meaning"
@@ -115,9 +139,51 @@ def tasks(units):
             yield f"{i}-{key}", task
 
 
-def inspect(spec, units, prior=()):
-    """Unparseable shapes fail closed. Repairable issues carry stable item IDs."""
+def answer_lists(answer):
+    """Parse an answer-and-evidence key: choice, example, accepted and rejected sentences.
+
+    Returns None when the layout is wrong. Activity orders written before 2.5
+    carry two lines only; callers decide whether that legacy layout is allowed.
+    """
+    lines = answer.split("\n")
+    head = re.fullmatch(r"([ABC]) · ([^\n]+)", lines[0])
+    example = len(lines) > 1 and re.fullmatch(r"근거 예시 · ([^\n]+)", lines[1])
+    if not head or not example:
+        return None
+    rest, also, rejected = lines[2:], [], []
+    while rest and rest[0].startswith("함께 인정 · "):
+        also.append(rest.pop(0)[len("함께 인정 · "):])
+    if rest[:1] == ["불인정 · 없음"]:
+        rest.pop(0)
+    else:
+        while len(rest) >= 2 and rest[0].startswith("불인정 · ") and rest[1].startswith("불인정 이유 · "):
+            rejected.append((rest.pop(0)[len("불인정 · "):], rest.pop(0)[len("불인정 이유 · "):]))
+        if not rejected:
+            return None
+    if rest or not also or (len(also) > 1 and "없음" in also):
+        return None
+    return dict(choice=head[1], title=head[2], example=example[1],
+                also=[] if also == ["없음"] else also, rejected=rejected)
+
+
+def _evidence_issue(passage, parsed):
+    quoted = [parsed["example"], *parsed["also"], *(s for s, _ in parsed["rejected"])]
+    if len(parsed["also"]) > ANSWER_LISTS[0] or len(parsed["rejected"]) > ANSWER_LISTS[1]:
+        return f"함께 인정은 {ANSWER_LISTS[0]}문장, 불인정은 {ANSWER_LISTS[1]}문장 이하로 고르세요."
+    if len(set(quoted)) != len(quoted) or not all(re.fullmatch(r"[^\n]+[.!?]", q) and q in passage for q in quoted):
+        return "근거 예시·함께 인정·불인정 문장은 서로 다른 본문 문장 번호로 고르세요."
+    if not all(re.search("[가-힣]", r) for _, r in parsed["rejected"]):
+        return "불인정 문장마다 오답 제목과 구분되지 않는 이유를 한국어로 쓰세요."
+    return None
+
+
+def inspect(spec, units, prior=(), legacy=False):
+    """Unparseable shapes fail closed. Repairable issues carry stable item IDs.
+
+    legacy=True re-reads editions made before answer lists existed (two-line keys).
+    """
     require(type(units) is list and len(units) == spec["count"])
+    activity = (spec.get("origin") or {}).get("kind") == "activity"
     issues, seen = {}, set()
     for u in units:
         require(type(u) is dict and set(u) == {"id", "title", "goal", "teach", "follow", "steps", "a", "b"})
@@ -141,6 +207,14 @@ def inspect(spec, units, prior=()):
             issues[k] = "전권 지문과 겹칩니다. 전권에 없는 새 소재와 문장으로 쓰세요."
         elif t["prompt"] != PROMPT:
             issues[k] = "지정된 표준 발문을 그대로 사용하세요."
+        elif activity and not (legacy and t["answer"].count("\n") == 1):
+            parsed = answer_lists(t["answer"])
+            if not parsed or parsed["title"] != lines["ABC".index(parsed["choice"])+1][3:]:
+                issues[k] = "정답 기호·제목·근거 예시·함께 인정·불인정 줄을 규격대로 쓰세요."
+            else:
+                problem = _evidence_issue(passage, parsed)
+                if problem:
+                    issues[k] = problem
         else:
             match = re.fullmatch(r"([ABC]) · ([^\n]+)\n근거 예시 · ([^\n]+)", t["answer"])
             if not match or match[2] != lines["ABC".index(match[1])+1][3:] or match[3] not in passage:
@@ -174,7 +248,8 @@ def review(spec, units, directory, secret):
     origin = spec.get("origin") or {}
     extra = {
         "series": " 시리즈 {volume}권(후속권): 전권에서 배운 제목 고르기·근거 인용을 새 소재에 적용하는지와 난도 연속성 확인.",
-        "activity": " 플랫폼 활동 '답과 근거': 답(기호)과 근거(인용 한 문장)를 따로 채점할 수 있는지, 근거 한 문장만으로 정답이 결정되고 오답 제목은 그 문장으로 정당화되지 않는지 확인.",
+        "activity": " 플랫폼 활동 '답과 근거': 답(기호)과 근거(인용 한 문장)를 따로 채점할 수 있는지, 근거 한 문장만으로 정답이 결정되고 오답 제목은 그 문장으로 정당화되지 않는지 확인."
+                    " 답안의 근거 예시·함께 인정·불인정 목록이 맞는지, 불인정 이유가 타당한지, 목록 밖 문장 중 근거로 인정해야 할 것이 있는가(있으면 hold로 그 문장을 적음) 확인.",
         "cast": " 학습지도 요청(중심 의미 · {role} {quantity}문항) 공급용: 연습과 독립 확인의 소재가 겹치지 않고 확인 문항이 연습의 답을 암시하지 않는지 확인.",
     }.get(origin.get("kind"), "").format(**origin)
     fn.__globals__["PROFILE"] = dict(id=22, **{k: spec[k] for k in sorted(BASE)},

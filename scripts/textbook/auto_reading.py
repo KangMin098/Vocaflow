@@ -18,8 +18,8 @@ import time
 import traceback
 from uuid import uuid4, UUID
 
-from auto_pipeline import (REVIEW, FILES, ROLES, check_votes, digest, inspect, require,
-                           review, spec_of, tasks, verify_files, verify_generation)
+from auto_pipeline import (REVIEW, FILES, FILE_MARK, ROLES, STATES, check_votes, classify, digest,
+                           inspect, require, review, spec_of, tasks, verify_files, verify_generation)
 from functools import partial
 
 HERE = Path(__file__).resolve()
@@ -86,9 +86,13 @@ def read_state(folder, secret):
 
 def public(s, actor, secret):
     result = {k:s[k] for k in ("id","spec","stage","attempt","detail","created","updated","checked","total","elapsed","limit")}
+    # The AI-reviewed edition is readable inside the admin console. A human accept is a
+    # separate record for publication review and never a condition of the internal copy.
+    state, label = STATES.get(s["stage"], ("", ""))
     result.update(canManage=actor==s["owner"], canAccept=actor!=s["owner"] and s["stage"]=="awaiting",
-                  files=sorted(FILES) if s["stage"]=="done" else [], roles=ROLES)
-    if s["stage"] in ("awaiting","done"):
+                  files=sorted(FILES) if state else [], roles=ROLES, state=state, stateLabel=label,
+                  fileMark=FILE_MARK if state else "")
+    if state:
         directory = run_path(ROOT/s["id"],s["run"])
         record = READ(directory/"result.json",secret)
         require(digest(record)==s["digest"])
@@ -97,10 +101,39 @@ def public(s, actor, secret):
         lengths = [len(re.findall(r"[a-zA-Z]+(?:['’-][a-zA-Z]+)*",t["text"].splitlines()[0]))
                    for _,t in tasks(units)]
         result["proof"] = dict(digest=s["digest"], sessions=len(votes), passes=s["checked"],
-                               titles=[u["title"] for u in units], lengths=lengths)
-        if s["stage"]=="done":
-            result["proof"]["reason"] = votes[-1]["result"].get("reason","")[:2000]
+                               titles=[u["title"] for u in units], lengths=lengths,
+                               reason=votes[-1]["result"].get("reason","")[:2000],
+                               review="ai_independent", accepted=s["stage"]=="done")
+    if s["stage"] in STATES or s["stage"]=="blocked":
+        result["metrics"] = metrics(ROOT/s["id"], s, secret)
     return result
+
+
+def metrics(folder, s, secret):
+    """Quality numbers of a finished order (design v2 §9). Written once by the run;
+    orders made before 2.5 are re-derived from their signed issues and review files.
+    Values that the files do not hold stay empty rather than estimated."""
+    path = folder/"metrics.json"
+    found = READ(path, secret) if path.is_file() else derive_metrics(folder, s, secret)
+    return {**found, "elapsed": s["elapsed"]}
+
+
+def derive_metrics(folder, s, secret, timing=None):
+    rounds = sorted(int(p.stem.split("-")[1]) for p in folder.glob("review-*.json"))
+    first = None
+    if rounds:
+        checks = READ(folder/f"review-{rounds[0]}.json", secret)["record"]["votes"][-1]["result"]["checks"]
+        first = dict(round=rounds[0], passed=sum(v=="pass" for v in checks.values()), total=len(checks))
+    holds = []
+    for p in sorted(folder.glob("issues-*.json"), key=lambda p: int(p.stem.split("-")[1])):
+        for item, text in READ(p, secret)["issues"].items():
+            holds.append(dict(round=int(p.stem.split("-")[1]), item=item, kind=classify(text), text=text[:1200]))
+    kinds = {}
+    for h in holds:
+        kinds[h["kind"]] = kinds.get(h["kind"], 0) + 1
+    return dict(version=1, derived=timing is None, firstReview=first, repairs=s["attempt"],
+                reviewRounds=len(rounds), holds=holds, holdKinds=kinds,
+                timing=timing or {}, elapsed=s["elapsed"], finished=s["stage"] in STATES)
 
 
 def run_path(folder, run):
@@ -134,7 +167,9 @@ def validate_result(folder, s, secret):
     require(record["publication"] is False)
     require(record["job"]==s["id"] and record["run"]==s["run"] and record["spec"]==s["spec"])
     units = record["units"]
-    require(not inspect(s["spec"], units, passages(prior_units(s["spec"], secret))))
+    # Editions signed before answer lists existed keep their two-line keys valid.
+    require(not inspect(s["spec"], units, passages(prior_units(s["spec"], secret)),
+                        legacy=record.get("grading") != "sets"))
     verify_generation(units,record["author"])
     require(not check_votes(record["review"], [k for k,_ in tasks(units)]))
     verify_files(run/"files",record["files"])
@@ -233,9 +268,13 @@ def request(actor, data):
             if actor==s["owner"]:
                 return {"error":"제작자와 다른 관리자가 검수 결과를 반영해야 합니다."}
             require(s["stage"]=="awaiting" and validate_result(folder,s,secret)==s["digest"])
-            save(folder,s,secret,stage="done",reviewer=actor,detail="검수 반영 및 출력 검사 완료 · 내부용, 외부 발행 보류")
+            save(folder,s,secret,stage="done",reviewer=actor,accepted=now(),
+                 detail="사람 반영 완료 · 제작자와 다른 관리자가 AI 검수 기록을 확인 · 내부용, 외부 발행 보류")
         elif action=="download":
-            require(s["stage"]=="done" and s["reviewer"]!=s["owner"] and data["file"] in FILES)
+            # Internal copies open from the AI-reviewed edition. Same digest and file
+            # checks as before; a recorded human accept must still come from another admin.
+            require(s["stage"] in STATES and data["file"] in FILES)
+            require(s["stage"]=="awaiting" or s["reviewer"]!=s["owner"])
             require(validate_result(folder,s,secret)==s["digest"])
             record=READ(folder/s["run"]/"result.json",secret)
             return {"run":s["run"],"sha256":record["files"][data["file"]]}
@@ -308,7 +347,8 @@ def supervise(folder, run):
                     if ended is not None:
                         if ended==0 and (work/"result.json").is_file():
                             update.update(stage="awaiting",digest=validate_result(folder,s,secret),
-                                          detail="Claude 검수·출력 검사 통과. 다른 관리자의 검수 결과 반영 대기")
+                                          detail="AI 독립 검수 완료 · Claude 3세션 전 문항 통과와 출력 검사 통과. "
+                                                 "내부 열람·다운로드 가능(내부용 · AI 검수 · 외부 발행 보류). 사람 반영은 별도")
                         elif update.get("stage")!="blocked":
                             update.update(stage="paused",detail="실행기 오류로 중지했습니다. 환경 확인 후 재개하세요.")
                         save(folder,s,secret,**update)
@@ -335,8 +375,28 @@ def produce(folder,run,secret,generate,render,judge=review):
     attempt=0
     checked=0
 
+    # Seconds per stage, kept across pause and resume of the same order.
+    clock=folder/"timing.json"
+    timing=READ(clock,secret) if clock.is_file() else {}
+    mark=[None,time.monotonic()]
+
+    def lap():
+        stage,since=mark
+        if stage:
+            timing[stage]=timing.get(stage,0)+round(time.monotonic()-since,1)
+            WRITE(clock,timing,secret)
+        mark[1]=time.monotonic()
+
     def progress(stage,detail):
+        lap()
+        mark[0]=stage if stage!="blocked" else None
         WRITE(work/"progress.json",dict(stage=stage,detail=detail,attempt=attempt,checked=checked),secret)
+
+    def record(stage):
+        lap()
+        found=derive_metrics(folder,dict(attempt=attempt,elapsed=0,stage=stage),secret,timing=dict(timing))
+        WRITE(folder/"metrics.json",found,secret)
+        return found
 
     previous=None
     issues=None
@@ -375,6 +435,7 @@ def produce(folder,run,secret,generate,render,judge=review):
         WRITE(folder/f"issues-{attempt}.json",dict(units=digest(units),issues=issues),secret)
         if attempt==2:
             progress("blocked","교정 2회 후 보류 · "+" / ".join(k+" "+v[:100] for k,v in issues.items())[:400])
+            record("blocked")
             return
         previous=units
         attempt+=1
@@ -384,8 +445,24 @@ def produce(folder,run,secret,generate,render,judge=review):
     output.mkdir()
     files=render(spec,units,output)
     verify_files(output,files)
+    found=record("awaiting")
     WRITE(work/"result.json",dict(job=state["id"],run=run,spec=spec,units=units,
-          author=saved["author"],review=review_record,files=files,publication=False,roles=ROLES),secret)
+          author=saved["author"],review=review_record,files=files,publication=False,roles=ROLES,
+          grading="sets",metrics=found),secret)
+
+
+def backfill():
+    """Persist derived metrics for finished orders that predate them. Adds metrics.json
+    only; never rewrites a job, draft, review or edition file."""
+    written=[]
+    with exclusive(ROOT/"queue.lock"):
+        secret=key()
+        for p in sorted(ROOT.glob("*/job.json")):
+            s=read_state(p.parent,secret)
+            if (s["stage"] in STATES or s["stage"]=="blocked") and not (p.parent/"metrics.json").exists():
+                WRITE(p.parent/"metrics.json",derive_metrics(p.parent,s,secret),secret)
+                written.append(s["id"])
+    return {"written":written}
 
 
 def main():
@@ -399,6 +476,9 @@ def main():
         except (OSError,TimeoutError):
             result={"error":"작업 저장소를 확인한 뒤 다시 시도하세요."}
         print(json.dumps(result,ensure_ascii=False))
+        return
+    if mode=="backfill-metrics":
+        print(json.dumps(backfill(),ensure_ascii=False))
         return
     uid,run=sys.argv[2:]
     require(str(UUID(uid))==uid and str(UUID(run))==run)

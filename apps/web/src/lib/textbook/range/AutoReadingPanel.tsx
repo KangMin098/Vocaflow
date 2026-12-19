@@ -10,8 +10,8 @@ const stages = {
   reviewing: '독립 검수 중',
   repairing: '원고 수정 중',
   printing: '파일 제작 중',
-  awaiting: '검수 결과 반영 대기',
-  done: '제작 완료',
+  awaiting: 'AI 독립 검수 완료',
+  done: '사람 반영 완료',
   paused: '일시정지됨',
   blocked: '제작 중단',
 }
@@ -53,7 +53,26 @@ type Job = {
   elapsed: number
   limit: number
   roles?: { stage: string; engine: string; task: string; why: string; guard: string }[]
-  proof?: { digest: string; sessions: number | string[]; passes: number | string[]; titles: string[]; lengths: number[]; reason?: string }
+  proof?: { digest: string; sessions: number | string[]; passes: number | string[]; titles: string[]; lengths: number[]; reason?: string; accepted?: boolean }
+  fileMark?: string
+  metrics?: Metrics
+}
+type Metrics = {
+  derived: boolean
+  firstReview: { round: number; passed: number; total: number } | null
+  repairs: number
+  holds: { round: number; item: string; kind: string; text: string }[]
+  holdKinds: Record<string, number>
+  timing: Record<string, number>
+  elapsed: number
+}
+const steps: Record<string, string> = { writing: '작성', checking: '구조 검사', reviewing: '검수', repairing: '교정', printing: '출력' }
+function metricLine(m: Metrics) {
+  const first = m.firstReview ? '첫 검수 통과 ' + m.firstReview.passed + '/' + m.firstReview.total : '첫 검수 기록 없음'
+  const kinds = Object.entries(m.holdKinds).map(([kind, n]) => kind + ' ' + n).join(', ')
+  const times = Object.entries(m.timing).filter(([key]) => key in steps).map(([key, s]) => steps[key] + ' ' + clock(Math.round(s))).join(' · ')
+  return [first, '교정 ' + m.repairs + '회', m.holds.length ? '보류 ' + m.holds.length + '건(' + kinds + ')' : '보류 없음',
+    times ? '단계 시간 ' + times : '단계 시간 기록 없음(이전 주문 · 파일에서 역산)'].join(' · ')
 }
 type Command = { action: 'list' } | { action: 'create'; spec: Spec } | { action: 'pause' | 'resume' | 'accept'; id: string }
 
@@ -98,6 +117,7 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
   const working = ['queued', 'writing', 'checking', 'reviewing', 'repairing', 'printing'].includes(stage)
   const pause = stage === 'paused'
   const waiting = stage === 'awaiting'
+  const readable = waiting || stage === 'done'
   return (
     <div className="min-w-0 space-y-3 rounded-[var(--r-md)] bg-[var(--bg2)] p-3" data-stage={stage}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -115,11 +135,20 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
         {working && <span>자동 갱신 중</span>}
       </div>
       {job.total > 0 && <progress className="block h-2 w-full accent-teal-700" aria-label="확인 진행률" max={job.total} value={job.checked} />}
-      {proof && (waiting || stage === 'done') && (
+      {job.metrics && (
+        <details className="text-xs text-[var(--t2)] [overflow-wrap:anywhere]" data-metrics>
+          <summary className="cursor-pointer">품질 지표 · {metricLine(job.metrics)}</summary>
+          <ul className="mt-1 space-y-1">
+            {job.metrics.holds.map((h, i) => <li key={i}>{h.round + 1}차 검수 {h.item} · {h.kind} — {h.text.replace(/^hold:\s*/, '')}</li>)}
+          </ul>
+        </details>
+      )}
+      {proof && readable && (
         <div className="space-y-2 [overflow-wrap:anywhere]">
           <p>요청 {spec.count}단원 · 제작 {proof.titles.length}단원 · 지문 {proof.lengths.length}개 · 지문당 {Math.min(...proof.lengths)}~{Math.max(...proof.lengths)}단어</p>
+          <p className="text-xs font-semibold">AI 독립 검수(Claude Code 세션 {amount(proof.sessions)}개)는 사람 검수가 아닙니다 · 사람 반영 {proof.accepted ? '완료' : '대기'}</p>
           <details className="text-[var(--t2)]">
-          <summary className="cursor-pointer">검수 기록 · 세션 {amount(proof.sessions)}개 · 통과 {amount(proof.passes)}건</summary>
+          <summary className="cursor-pointer">AI 검수 기록 · 세션 {amount(proof.sessions)}개 · 통과 {amount(proof.passes)}건</summary>
           {proof.titles.map((title, i) => <p key={i}>{i + 1}단원 · {title} · 연습 2문항, 확인 A·B 각 1문항</p>)}
           {proof.reason && <p className="mt-2 whitespace-pre-wrap">Claude Code 검수 근거 · {proof.reason}</p>}
           <p className="mt-1 text-xs">판본 식별값 <code className="break-all">{proof.digest}</code></p>
@@ -138,10 +167,11 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
           </ol>
         </details>
       )}
-      {waiting && <p>{job.canAccept ? '검수 기록을 확인한 뒤 결과를 반영해 주세요. 교재 발행은 별도 절차입니다.' : '제작자와 다른 관리자 계정에서 검수 결과를 반영해야 파일을 받을 수 있습니다.'}</p>}
-      {waiting && job.canAccept && <button type="button" disabled={busy} className={primary} onClick={() => send({ action: 'accept', id })}>검수 결과 반영</button>}
+      {waiting && <p>{job.canAccept ? 'AI 검수 기록을 확인한 뒤 사람 반영을 기록해 주세요. 외부 발행·학습자 공급 심사는 사람 반영 뒤 별도 절차입니다.' : '내부 파일은 지금 받을 수 있습니다. 사람 반영은 제작자와 다른 관리자 계정에서 기록합니다.'}</p>}
+      {waiting && job.canAccept && <button type="button" disabled={busy} className={primary} onClick={() => send({ action: 'accept', id })}>사람 반영 기록</button>}
       {job.canManage && (working || pause) && <button type="button" disabled={busy} className={button} onClick={() => send({ action: pause ? 'resume' : 'pause', id })}>{pause ? '제작 재개' : '일시정지'}</button>}
-      {stage === 'done' && (
+      {readable && job.files.length > 0 && <p className="text-xs font-semibold text-[var(--t2)]">파일 표기 · {job.fileMark || '내부용 · AI 검수 · 외부 발행 보류'}</p>}
+      {readable && (
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {Object.entries(editions).map(([key, label]) => (
             <div className="flex flex-wrap items-center gap-x-2" key={key}>
@@ -266,10 +296,10 @@ export function AutoReadingPanel() {
     <section aria-label="중등 독해 자동 제작" className="min-w-0 space-y-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-4 font-body text-sm text-[var(--t1)]">
       <header>
         <h2 className="font-display text-base font-extrabold">중등 독해 자동 제작</h2>
-        <p className="mt-1 break-keep text-[var(--t2)]">개인정보 없이 주제를 정하면 Codex가 원고를 쓰고 Claude Code가 검수합니다. 다른 관리자가 검수 결과를 반영하면 파일을 받을 수 있습니다.</p>
+        <p className="mt-1 break-keep text-[var(--t2)]">개인정보 없이 주제를 정하면 Codex가 원고를 쓰고 Claude Code가 독립 검수합니다. AI 독립 검수가 끝나면 관리자 내부 파일을 받을 수 있고, 다른 관리자의 사람 반영은 외부 발행·공급 심사 전에 따로 기록합니다.</p>
       </header>
       {inbox.length > 0 && <button className={button} type="button" disabled={busy} onClick={() => setSelected(inbox[0].id)}>
-        검수 반영 대기 {inbox.length}건 · 첫 주문 보기
+        사람 반영 대기 {inbox.length}건 · 첫 주문 보기
       </button>}
       <form className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-end" onSubmit={e => {
         e.preventDefault()
@@ -283,7 +313,7 @@ export function AutoReadingPanel() {
           </label>
           {mode === 'series' && <label className="grid min-w-0 gap-1">이어 만들 전권
             <select disabled={busy || !finished.length} aria-label="이어 만들 전권" className={control + ' w-full truncate'} value={previous} onChange={e => setPrevious(e.target.value)}>
-              <option value="">{finished.length ? '완료된 주문 선택' : '검수 반영까지 끝난 주문 없음'}</option>
+              <option value="">{finished.length ? '사람 반영 완료 주문 선택' : '사람 반영까지 끝난 주문 없음'}</option>
               {finished.map(j => <option key={j.id} value={j.id}>{j.spec.origin?.kind === 'series' ? j.spec.origin.volume + '권 · ' : ''}{j.spec.topic} · {j.spec.grade} {j.spec.level} · {j.id.slice(0, 6)}</option>)}
             </select>
           </label>}

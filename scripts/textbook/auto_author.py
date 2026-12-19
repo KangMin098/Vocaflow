@@ -66,13 +66,16 @@ def _object(**fields):
     return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
 
 
-def _schema(headers, targets):
+def _schema(headers, targets, activity=False):
     string = {"type": "string"}
+    integer = {"type": "integer"}
+    lists = dict(also={"type": "array", "items": integer},
+                 rejected={"type": "array", "items": _object(sentence=integer, reason=string)}) if activity else {}
     item = _object(
         sentences={"type": "array", "items": string},
         best=string, narrow=string, unsupported=string,
-        evidence={"type": "integer"}, best_reason=string, narrow_reason=string,
-        unsupported_reason=string,
+        evidence=integer, best_reason=string, narrow_reason=string,
+        unsupported_reason=string, **lists,
     )
     fields = {"tasks": _object(**{k: item for k in targets})}
     if headers:
@@ -88,7 +91,12 @@ _ORIGIN = {
 """,
     "activity": """플랫폼 고유 활동 '답과 근거' 규격이다. 답(제목 기호)과 근거(본문 한 문장)를 따로 채점한다.
 evidence 문장은 그 한 문장만으로 best 제목을 뒷받침해야 하고 narrow·unsupported 제목은 그 문장으로 정당화할 수 없어야 한다.
-best_reason에는 근거 문장이 왜 답을 결정하는지 쓴다.
+best_reason에는 근거 문장이 왜 답을 결정하는지 쓴다. 근거 채점 기준을 허용 집합으로 정한다.
+- also: evidence 말고도 그 한 문장만으로 best 제목을 고르게 하고 두 오답을 배제하는 문장 번호 목록(최대 3개, 없으면 빈 배열).
+  본문의 모든 문장을 검토해 빠뜨리지 않는다.
+- rejected: 학생이 근거로 고르기 쉽지만 그 문장만으로는 오답 제목과 구분되지 않아 인정하지 않는 문장 번호와 이유(최대 2개, 없으면 빈 배열).
+  reason은 어느 오답 제목과 구분되지 않는지 본문 사실로 밝힌 한국어 한 문장.
+evidence, also, rejected의 번호는 서로 겹치지 않는다. 인용문은 응용 프로그램이 번호로 조립하므로 문장을 다시 쓰지 않는다.
 """,
     "cast": """학습지도의 저장된 요청(중심 의미 과제)에 공급할 자료다. spec.origin의 role과 quantity가 요청 내용이다.
 guided_practice 요청이면 -1, -2 연습이 단계적으로 쉬움에서 표준으로 나아가게 하고,
@@ -238,9 +246,24 @@ def _shape(units, count):
                 _string(value, 2400, multiline=True)
 
 
-def _assemble(row, correct, reverse):
+def _answer_lists(row, sentences):
+    """Accepted and rejected evidence, quoted by the program from sentence numbers."""
+    _require(isinstance(row["also"], list) and isinstance(row["rejected"], list), "invalid_answer_lists")
+    for number in [*row["also"], *(r.get("sentence") if isinstance(r, dict) else None for r in row["rejected"])]:
+        _require(type(number) is int and 1 <= number <= len(sentences), "invalid_evidence_index")
+    lines = [f"함께 인정 · {sentences[n - 1].strip()}" for n in row["also"]] or ["함께 인정 · 없음"]
+    for r in row["rejected"]:
+        _keys(r, ("sentence", "reason"))
+        _string(r["reason"], 360)
+        _require(_KOREAN.search(r["reason"]), "invalid_korean_explanation")
+        lines += [f"불인정 · {sentences[r['sentence'] - 1].strip()}", f"불인정 이유 · {r['reason'].strip()}"]
+    return lines if row["rejected"] else [*lines, "불인정 · 없음"]
+
+
+def _assemble(row, correct, reverse, activity=False):
     roles = ("best", "narrow", "unsupported")
-    _keys(row, ["sentences", "evidence", *roles, *(k + "_reason" for k in roles)])
+    _keys(row, ["sentences", "evidence", *roles, *(k + "_reason" for k in roles),
+                *(("also", "rejected") if activity else ())])
     sentences = row["sentences"]
     evidence = row["evidence"]
     _require(isinstance(sentences, list) and 2 <= len(sentences) <= 40, "invalid_author_sentences")
@@ -264,10 +287,13 @@ def _assemble(row, correct, reverse):
     reasons = [f"{key} {'정답' if role == 'best' else '오답'} · {row[role + '_reason'].strip()}"
                for key, role in zip("ABC", order)]
     passage = " ".join(s.strip() for s in sentences)
+    answer = [f"{correct} · {row['best'].strip()}", f"근거 예시 · {sentences[evidence - 1].strip()}"]
+    if activity:
+        answer += _answer_lists(row, sentences)
     return {
         "text": "\n".join([passage, *titles]),
         "prompt": PROMPT,
-        "answer": f"{correct} · {row['best'].strip()}\n근거 예시 · {sentences[evidence - 1].strip()}",
+        "answer": "\n".join(answer),
         "why": "\n".join(reasons),
     }
 
@@ -281,6 +307,7 @@ def _compose(spec, data, previous, headers, targets):
     # Shuffle answer locations per request without moving other keys on repair.
     rng = random.Random(_sha(_encode(spec)))
     repeat = rng.sample("ABC", count)
+    activity = spec.get("origin", {}).get("kind") == "activity"
     for i in range(count):
         positions = list("ABC") + [repeat[i]]
         rng.shuffle(positions)
@@ -298,7 +325,7 @@ def _compose(spec, data, previous, headers, targets):
             key = f"{number}-{suffix}"
             reverse = rng.choice((False, True))
             if key in targets:
-                items.append(_assemble(data["tasks"][key], positions[j], reverse))
+                items.append(_assemble(data["tasks"][key], positions[j], reverse, activity))
             else:
                 items.append(_tasks(previous[i])[j].copy())
         result.append(dict(id=22, **header, steps=items[:2], a=items[2], b=items[3]))
@@ -324,7 +351,7 @@ def author(spec: dict, previous: list | None = None, issues: dict | None = None,
     headers = [str(i) for i in range(1, count + 1)
                if all(f"{i}-{s}" in targets for s in _SLOTS)]
     prompt = _instructions(spec, previous, issues, targets, headers, avoid)
-    data, proof = _run(prompt, _schema(headers, targets))
+    data, proof = _run(prompt, _schema(headers, targets, spec.get("origin", {}).get("kind") == "activity"))
     units = _compose(spec, data, previous, headers, targets)
     # auto_pipeline.inspect owns repairable length and duplication flags.
     if on_proof is not None:
