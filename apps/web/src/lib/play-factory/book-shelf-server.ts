@@ -13,6 +13,7 @@ import { pageNotesSha } from './dev-release'
 import { hasSupersededAudio } from './book-question-pilot'
 import { appendGuideReview, confirmPageNotes, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes, type GuideReviewInput } from './guide-review'
 import { PLAY_SHELF_LEVELS, PLAY_SHELF_TOPICS, measureBookFit, rankShelfCandidates, type BookFit, type ShelfCandidate, type ShelfCatalogRow } from './book-shelf'
+import { playLicenseOk } from './play-license'
 
 /** 「그 레벨까지의 낱말」 — Play V0 아이 기준으로 사전 V1 이하 kid_safe 낱말을 함께 안다고 본다. */
 export const PLAY_KNOWN_MAX_V = 1
@@ -261,7 +262,7 @@ export async function guideGateFor(bookId: string, elements: PlayBookBundleEleme
     guide: g,
     revision: guideContentRevision(g, bundleRevision),
     pageCount,
-    rightsOk: kids && /^CC BY [0-9.]+$/.test(String(book.license ?? '')),
+    rightsOk: kids && playLicenseOk(book.license as string | null),
     usageOk: kids && Number.isInteger(g.island) && g.island >= 1 && g.island <= 6,
     wordsOk,
     inCSample: inCSample(bookId),

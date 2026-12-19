@@ -1,0 +1,2744 @@
+{
+ "generated_at": "2026-12-19T10:45:45.386Z",
+ "generator": "scripts/play/today-prep/rights-fix.mts",
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "human_review": false,
+ "note": "StoryWeaver 41권 — 저장된 뒷장 출처 문장(ingestFromStoryWeaver)만 근거. 새 다운로드·StoryWeaver 호출 없음. 쓰기는 rights-sw.sql(jsonb 키 더하기 · 카탈로그 옛 rights 보존).",
+ "counts": {
+  "total": 41,
+  "fill": 41,
+  "hold": 0
+ },
+ "items": [
+  {
+   "bookId": "84ec641d-6266-4a10-853a-2b2608da2d21",
+   "title": "A Butterfly Smile",
+   "source_id": "11627-a-butterfly-smile",
+   "stage": 3,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "A Butterfly Smile (English), written by Mathangi Subramanian, illustrated by Lavanya Naidu, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/11627-a-butterfly-smile"
+    ],
+    "seed_id": "9cf07865-4a22-40d4-9f66-2223f4594dc3",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Mathangi Subramanian",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/11627-a-butterfly-smile",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "A Butterfly Smile (English), written by Mathangi Subramanian, illustrated by Lavanya Naidu, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "dc8d4101-6bb5-43ba-84ed-dccfec0c9d22",
+   "title": "ACT OF AMENDS",
+   "source_id": "484357-act-of-amends",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "ACT OF AMENDS (English), written by Richa, illustrated by Jupiter Pradhan, Diya Chopra, Catherine Groenewald, Andres Mendez, ROSH, Somesh Kumar, George Supreeth, published by Richa, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/484357-act-of-amends"
+    ],
+    "seed_id": "219ea28d-f510-4e2d-8a20-8521bb59a092",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Richa",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/484357-act-of-amends",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "ACT OF AMENDS (English), written by Richa, illustrated by Jupiter Pradhan, Diya Chopra, Catherine Groenewald, Andres Mendez, ROSH, Somesh Kumar, George Supreeth, published by Richa, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "b5c1341c-2cd5-487d-9e65-70686bb48ade",
+   "title": "All the Darkness that We See",
+   "source_id": "494772-all-the-darkness-that-we-see",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": false,
+   "credit": "All the Darkness that We See (English), written by Megan Grace, illustrated by Megan Grace, published by Megan Grace, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/494772-all-the-darkness-that-we-see"
+    ],
+    "seed_id": "1b583e55-d0bd-4436-8afc-efe903978e94",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Megan Grace",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/494772-all-the-darkness-that-we-see",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "All the Darkness that We See (English), written by Megan Grace, illustrated by Megan Grace, published by Megan Grace, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "source_id": "10118-ammachi-s-amazing-machines",
+   "stage": 2,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Ammachi's Amazing Machines (English), written by Rajiv Eipe, illustrated by Rajiv Eipe, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/10118-ammachi-s-amazing-machines"
+    ],
+    "seed_id": "22adf69b-2c9f-4ce0-b3fd-57617bf6313c",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Rajiv Eipe",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/10118-ammachi-s-amazing-machines",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Ammachi's Amazing Machines (English), written by Rajiv Eipe, illustrated by Rajiv Eipe, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "title": "Angry Akku",
+   "source_id": "12433-angry-akku",
+   "stage": 2,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Angry Akku (English), written by Vinayak Varma, illustrated by Vinayak Varma, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/12433-angry-akku"
+    ],
+    "seed_id": "0eed6805-3b2d-458b-af8b-ccb0b06933f3",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Vinayak Varma",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/12433-angry-akku",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Angry Akku (English), written by Vinayak Varma, illustrated by Vinayak Varma, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "title": "Bed-Time Stories",
+   "source_id": "12293-bed-time-stories",
+   "stage": 1,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Bed-Time Stories (English), written by Kanchan Bannerjee, illustrated by Harshvardhan Gantha, climbing on a long piece of cloth, by Harshvardhan Gantha, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/12293-bed-time-stories"
+    ],
+    "seed_id": "2d22cc7b-c227-446a-9c55-fa3fbd454af5",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Kanchan Bannerjee",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/12293-bed-time-stories",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Bed-Time Stories (English), written by Kanchan Bannerjee, illustrated by Harshvardhan Gantha, climbing on a long piece of cloth, by Harshvardhan Gantha, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "85a09f29-f626-488b-8bcf-a8536156989f",
+   "title": "CHOCOLATE COMPETION",
+   "source_id": "473627-chocolate-competion",
+   "stage": 2,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": false,
+   "credit": "CHOCOLATE COMPETION (English), written by ANINDITA MAHANTI, illustrated by Archana Sreenivasan, Chaaya Prabhat, Ashika Singh, Offei Tettey Eugene, Nivong Sengsakoun, Nompumelelo Mdluli, Mary Anne Hampton, Shaheen Sheriff, Ellen Heydenrych, Chathurika Jayasooriya, published by ANINDITA MAHANTI, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/473627-chocolate-competion"
+    ],
+    "seed_id": "a2e9054f-6722-4059-9c46-da397a722942",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "ANINDITA MAHANTI",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/473627-chocolate-competion",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "CHOCOLATE COMPETION (English), written by ANINDITA MAHANTI, illustrated by Archana Sreenivasan, Chaaya Prabhat, Ashika Singh, Offei Tettey Eugene, Nivong Sengsakoun, Nompumelelo Mdluli, Mary Anne Hampton, Shaheen Sheriff, Ellen Heydenrych, Chathurika Jayasooriya, published by ANINDITA MAHANTI, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "328f98f6-fa75-4dc7-a73a-2eaeab02a857",
+   "title": "Elemental Master",
+   "source_id": "472814-elemental-master",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": false,
+   "credit": "Elemental Master (English), written by Mrinal Srinivas, illustrated by Mrinal Srinivas, published by Mrinal Srinivas, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/472814-elemental-master"
+    ],
+    "seed_id": "ff4456bf-42c1-4ca3-92e2-b634096f3c49",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Mrinal Srinivas",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/472814-elemental-master",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Elemental Master (English), written by Mrinal Srinivas, illustrated by Mrinal Srinivas, published by Mrinal Srinivas, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "title": "Gappu Can't Dance",
+   "source_id": "48016-gappu-can-t-dance",
+   "stage": 1,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Gappu Can't Dance (English), written by Menaka Raman, illustrated by Krishna Chandran, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-dry-run.json credit(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/48016-gappu-can-t-dance"
+    ],
+    "seed_id": "fd1c95f6-e4b1-41e5-9d27-1792bf6b7fb2",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Menaka Raman",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/48016-gappu-can-t-dance",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Gappu Can't Dance (English), written by Menaka Raman, illustrated by Krishna Chandran, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-dry-run.json credit(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-dry-run.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": true
+  },
+  {
+   "bookId": "9940464d-4438-4ed5-bb1e-23a3f586c95e",
+   "title": "Get Down, Rocky!",
+   "source_id": "61394-get-down-rocky",
+   "stage": 2,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Get Down, Rocky! (English), written by Annie Besant, illustrated by Sandhya Prabhat, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/61394-get-down-rocky"
+    ],
+    "seed_id": "6a73545b-b882-403b-a7a7-0a12fc581802",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Annie Besant",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/61394-get-down-rocky",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Get Down, Rocky! (English), written by Annie Besant, illustrated by Sandhya Prabhat, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "25a1a127-719c-4834-a446-3c5617489b72",
+   "title": "Goodnight, Tinku!",
+   "source_id": "258-goodnight-tinku",
+   "stage": 2,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Goodnight, Tinku! (English), written by Preethi Nambiar, illustrated by Sonal Goyal, Sumit Sakhuja, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/258-goodnight-tinku"
+    ],
+    "seed_id": "e8ced136-bc55-478c-8e10-960623e68434",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Preethi Nambiar",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/258-goodnight-tinku",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Goodnight, Tinku! (English), written by Preethi Nambiar, illustrated by Sonal Goyal, Sumit Sakhuja, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "source_id": "351358-how-many",
+   "stage": 1,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "How Many? (English), written by Sudeshna Shome Ghosh, illustrated by Sayan Mukherjee, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/351358-how-many"
+    ],
+    "seed_id": "868c4c4b-61e0-428b-a1d1-c837bae120ec",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Sudeshna Shome Ghosh",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/351358-how-many",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "How Many? (English), written by Sudeshna Shome Ghosh, illustrated by Sayan Mukherjee, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "42070e98-efd0-490b-9d14-8d933bf64b24",
+   "title": "In the End, She is Dead",
+   "source_id": "480996-in-the-end-she-is-dead",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "In the End, She is Dead (English), written by annmary 9b, illustrated by Jean de Wet, Lavanya Naidu, Sunando C, published by annmary 9b, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/480996-in-the-end-she-is-dead"
+    ],
+    "seed_id": "932e59fb-0971-470b-befd-94dde985feb8",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "annmary 9b",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/480996-in-the-end-she-is-dead",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "In the End, She is Dead (English), written by annmary 9b, illustrated by Jean de Wet, Lavanya Naidu, Sunando C, published by annmary 9b, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "0a8f8486-2705-4c86-a075-9db2e40d0ff5",
+   "title": "Leela Learns to Ride!",
+   "source_id": "446500-leela-learns-to-ride",
+   "stage": 1,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Leela Learns to Ride! (English), translated by Sai Keskar from the original story 'सायकल' by Manjiri Nimbkar, illustrated by Karuna Subbiah, elder girl, by Karuna Subbiah, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/446500-leela-learns-to-ride"
+    ],
+    "seed_id": "8e1d1377-f0a5-41bb-8f62-9e0c9057052b",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Manjiri Nimbkar",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": "Sai Keskar",
+    "source_url": "https://storyweaver.org.in/stories/446500-leela-learns-to-ride",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Leela Learns to Ride! (English), translated by Sai Keskar from the original story 'सायकल' by Manjiri Nimbkar, illustrated by Karuna Subbiah, elder girl, by Karuna Subbiah, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6",
+   "title": "LONE WARRIOR",
+   "source_id": "480260-lone-warrior",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": false,
+   "credit": "LONE WARRIOR (English), written by Ramya, illustrated by Kaustubh Kamat, Lily Banerjee, Rijuta Ghate, Heather Jenkins, Adrija Ghosh, Sangeetha Kadur, Rohan Dahotre, Phạm Thu Thùy, Jeyanthi Manokaran, Sunaina Coelho, Lavanya Naidu, published by Ramya, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/480260-lone-warrior"
+    ],
+    "seed_id": "86a583f8-2db6-46e5-b973-4f9295acc215",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Ramya",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/480260-lone-warrior",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "LONE WARRIOR (English), written by Ramya, illustrated by Kaustubh Kamat, Lily Banerjee, Rijuta Ghate, Heather Jenkins, Adrija Ghosh, Sangeetha Kadur, Rohan Dahotre, Phạm Thu Thùy, Jeyanthi Manokaran, Sunaina Coelho, Lavanya Naidu, published by Ramya, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+   "title": "Lost and Found",
+   "source_id": "356-lost-and-found",
+   "stage": 1,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Lost and Found (English), written by Sukhada Rahalkar, illustrated by Sukhada Rahalkar, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/356-lost-and-found"
+    ],
+    "seed_id": "146c8073-fa65-4a70-a962-1796c087f5db",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Sukhada Rahalkar",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/356-lost-and-found",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Lost and Found (English), written by Sukhada Rahalkar, illustrated by Sukhada Rahalkar, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "source_id": "518147-manimaala",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": false,
+   "credit": "Manimaala (English), written by durgam shanmukha, illustrated by Siddhi Vartak, Jatin Nangia, Shivam Choudhary, Suvidha Mistry, Amalendu Kaushik, Vusi Malindi, Sukhada Rahalkar, Brian Wambi, happy family members, by Omkar Mahashabde, published by durgam shanmukha, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/518147-manimaala"
+    ],
+    "seed_id": "44f6360f-72b2-473b-ad38-21d68c08f53f",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "durgam shanmukha",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/518147-manimaala",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Manimaala (English), written by durgam shanmukha, illustrated by Siddhi Vartak, Jatin Nangia, Shivam Choudhary, Suvidha Mistry, Amalendu Kaushik, Vusi Malindi, Sukhada Rahalkar, Brian Wambi, happy family members, by Omkar Mahashabde, published by durgam shanmukha, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "4aa98a6f-7e2f-4fff-8e0e-fb193501374a",
+   "title": "Myriad of Possibilities",
+   "source_id": "484648-myriad-of-possibilities",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": false,
+   "credit": "Myriad of Possibilities (English), written by Ananya saraogi, illustrated by Ananya saraogi, published by Ananya saraogi, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/484648-myriad-of-possibilities"
+    ],
+    "seed_id": "175671d7-9d4f-447d-bd49-7bd0d237a95b",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Ananya saraogi",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/484648-myriad-of-possibilities",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Myriad of Possibilities (English), written by Ananya saraogi, illustrated by Ananya saraogi, published by Ananya saraogi, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "3688f9f0-057a-418b-abba-831a265f6f0e",
+   "title": "Not a dream",
+   "source_id": "484388-not-a-dream",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "Not a dream (English), written by Nvs Lakshmi priya, illustrated by Prabha Mallya, Kripa B, Nvs Lakshmi priya, published by Nvs Lakshmi priya, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/484388-not-a-dream"
+    ],
+    "seed_id": "91e75f0e-a82c-43bf-8793-7ea596b2a6c5",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Nvs Lakshmi priya",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/484388-not-a-dream",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Not a dream (English), written by Nvs Lakshmi priya, illustrated by Prabha Mallya, Kripa B, Nvs Lakshmi priya, published by Nvs Lakshmi priya, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "486237fd-371c-4395-9da4-dd0418b2af5f",
+   "title": "Otium : A sacrifice",
+   "source_id": "490136-otium-a-sacrifice",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "Otium : A sacrifice (English), written by ananta bhatnagar, illustrated by Maya Ramaswamy, Vridhhi Chaudhry, Henu, Shivam Choudhary, Jemma Jose, Mangkonephet Sayasane, Ankita Thakur, published by ananta bhatnagar, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/490136-otium-a-sacrifice"
+    ],
+    "seed_id": "156312be-3121-4c78-a1b6-ae0bfe178a32",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "ananta bhatnagar",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/490136-otium-a-sacrifice",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Otium : A sacrifice (English), written by ananta bhatnagar, illustrated by Maya Ramaswamy, Vridhhi Chaudhry, Henu, Shivam Choudhary, Jemma Jose, Mangkonephet Sayasane, Ankita Thakur, published by ananta bhatnagar, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "bb0bd7fd-f2d4-4aa4-a8be-de720d5b1ba0",
+   "title": "Ruthless king, Jake",
+   "source_id": "486550-ruthless-king-jake",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": false,
+   "credit": "Ruthless king, Jake (English), written by Niyati Bhardwaj, illustrated by Shwetha Sundararajan, Priya Kuriyan, Swarga Bhattacharya, Wiehan de Jager, Kawai`ola Wong, Megha Vishwanath, published by Niyati Bhardwaj, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/486550-ruthless-king-jake"
+    ],
+    "seed_id": "72afbac5-d6f0-4296-9c06-8968958d8e73",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Niyati Bhardwaj",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/486550-ruthless-king-jake",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Ruthless king, Jake (English), written by Niyati Bhardwaj, illustrated by Shwetha Sundararajan, Priya Kuriyan, Swarga Bhattacharya, Wiehan de Jager, Kawai`ola Wong, Megha Vishwanath, published by Niyati Bhardwaj, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "source_id": "489493-sakura-sato-s-mysterious-adventure-with-wonder-pets",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "Sakura Sato's Mysterious Adventure with Wonder Pets (English), written by Jonshi Bhaskar, illustrated by JP Brouard, Kalynne Vorster, Maithili Joshi, Shamim Ahmed, Kaanchan Prashanth, Priya Kuriyan, Nivong Sengsakoun, Ayati Sankhyadhar, Ana RoGu, Wiehan de Jager, Marleen Visser, published by Jonshi Bhaskar, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets"
+    ],
+    "seed_id": "32684061-6ac4-45f9-a97b-5e1bc8cf55bb",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Jonshi Bhaskar",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Sakura Sato's Mysterious Adventure with Wonder Pets (English), written by Jonshi Bhaskar, illustrated by JP Brouard, Kalynne Vorster, Maithili Joshi, Shamim Ahmed, Kaanchan Prashanth, Priya Kuriyan, Nivong Sengsakoun, Ayati Sankhyadhar, Ana RoGu, Wiehan de Jager, Marleen Visser, published by Jonshi Bhaskar, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "18a72f75-a6f7-48ad-bb28-1d8e1a417cdd",
+   "title": "Sweet Sunday",
+   "source_id": "355071-sweet-sunday",
+   "stage": 3,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Sweet Sunday (English), written by Geetha Rao, illustrated by Sanika Phawde, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/355071-sweet-sunday"
+    ],
+    "seed_id": "ab4906c4-45f1-4235-9836-725f7f60d740",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Geetha Rao",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/355071-sweet-sunday",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Sweet Sunday (English), written by Geetha Rao, illustrated by Sanika Phawde, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "source_id": "62772-tell-me-what-is-a-drone",
+   "stage": 2,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Tell Me, What is a Drone? (English), written by Shabnam Minwalla, illustrated by birds, animals, by Ruchi Bakshi, Ruchi Bakshi, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/62772-tell-me-what-is-a-drone"
+    ],
+    "seed_id": "5d746c43-3460-4bc2-a3f1-010e463d7f06",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Shabnam Minwalla",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/62772-tell-me-what-is-a-drone",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Tell Me, What is a Drone? (English), written by Shabnam Minwalla, illustrated by birds, animals, by Ruchi Bakshi, Ruchi Bakshi, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "e4a0f22b-7744-4dfd-8b00-697322eca512",
+   "title": "The Abominable",
+   "source_id": "480377-the-abominable",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "The Abominable (English), written by Simar Kaur, illustrated by Simar Kaur, published by Simar Kaur, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/480377-the-abominable"
+    ],
+    "seed_id": "e9566806-5edb-4b39-afc5-4d202449acbc",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Simar Kaur",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/480377-the-abominable",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Abominable (English), written by Simar Kaur, illustrated by Simar Kaur, published by Simar Kaur, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
+   "title": "The Case of the Missing Water",
+   "source_id": "34911-the-case-of-the-missing-water",
+   "stage": 4,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "The Case of the Missing Water (English), written by Shalini Srinivasan, illustrated by Upamanyu Bhattacharyya, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/34911-the-case-of-the-missing-water"
+    ],
+    "seed_id": "81d5bb59-b615-424f-97a0-7836b4404333",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Shalini Srinivasan",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/34911-the-case-of-the-missing-water",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Case of the Missing Water (English), written by Shalini Srinivasan, illustrated by Upamanyu Bhattacharyya, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "52ac5857-f96c-4446-b8bb-068443891f83",
+   "title": "The Deviants",
+   "source_id": "484410-the-deviants",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": false,
+   "credit": "The Deviants (English), written by Chaitra Kandukuri, illustrated by Chaitra Kandukuri, published by Chaitra Kandukuri, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/484410-the-deviants"
+    ],
+    "seed_id": "f6955b92-a150-4b02-8f8d-491b6c428e1e",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Chaitra Kandukuri",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/484410-the-deviants",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Deviants (English), written by Chaitra Kandukuri, illustrated by Chaitra Kandukuri, published by Chaitra Kandukuri, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "02b2a7e2-1ecd-4f38-8ea5-d242e93e7d9c",
+   "title": "The Greedy Mouse",
+   "source_id": "14406-the-greedy-mouse",
+   "stage": 1,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "The Greedy Mouse (English), written by Herminder Ohri, illustrated by Herminder Ohri, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/14406-the-greedy-mouse"
+    ],
+    "seed_id": "e7e4f82a-6c82-48e8-9bd5-67fde7a245d4",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Herminder Ohri",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/14406-the-greedy-mouse",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Greedy Mouse (English), written by Herminder Ohri, illustrated by Herminder Ohri, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "ed59866c-0955-415d-a449-3db29aa588a0",
+   "title": "THE KING OF THE GOLDEN MOUNTAIN",
+   "source_id": "513101-the-king-of-the-golden-mountain",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "THE KING OF THE GOLDEN MOUNTAIN (English), written by Majeed M, illustrated by Majeed M, Kripa B, published by Majeed M, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/513101-the-king-of-the-golden-mountain"
+    ],
+    "seed_id": "b7ae7aea-6213-429b-9fe3-eb7e7a580c6a",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Majeed M",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/513101-the-king-of-the-golden-mountain",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "THE KING OF THE GOLDEN MOUNTAIN (English), written by Majeed M, illustrated by Majeed M, Kripa B, published by Majeed M, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "b3326127-e2e1-4eb7-87d3-8a9db47e641a",
+   "title": "THE LIFE CHANGING LESSONS",
+   "source_id": "476525-the-life-changing-lessons",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "THE LIFE CHANGING LESSONS (English), written by PRASHANT SINGH, illustrated by PRASHANT SINGH, published by PRASHANT SINGH, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/476525-the-life-changing-lessons"
+    ],
+    "seed_id": "d4e8880a-b676-48da-98d4-a341ec281f93",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "PRASHANT SINGH",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/476525-the-life-changing-lessons",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "THE LIFE CHANGING LESSONS (English), written by PRASHANT SINGH, illustrated by PRASHANT SINGH, published by PRASHANT SINGH, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "289b569d-c728-493b-96f1-7b3d04c87243",
+   "title": "The Lottery",
+   "source_id": "413825-the-lottery",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "The Lottery (English), written by Aditi Singh, illustrated by Karen Vermeulen, Manisha Naskar, Niyati Makkithaya, Greystroke, Sonia Dearling, published by Aditi Singh, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/413825-the-lottery"
+    ],
+    "seed_id": "1781fc39-cc7a-46cb-9bc8-ebd3f5e421e1",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Aditi Singh",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/413825-the-lottery",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Lottery (English), written by Aditi Singh, illustrated by Karen Vermeulen, Manisha Naskar, Niyati Makkithaya, Greystroke, Sonia Dearling, published by Aditi Singh, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+   "title": "The Magic Block",
+   "source_id": "26650-the-magic-block",
+   "stage": 2,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "The Magic Block (English), written by Lavina Mahbubani, illustrated by Rohit Karandadi, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/26650-the-magic-block"
+    ],
+    "seed_id": "9a1fe999-4bc4-45be-a83a-51cf979a9046",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Lavina Mahbubani",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/26650-the-magic-block",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Magic Block (English), written by Lavina Mahbubani, illustrated by Rohit Karandadi, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+   "title": "The Mango Tree",
+   "source_id": "11537-the-mango-tree",
+   "stage": 1,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "The Mango Tree (English), written by Kanchan Bannerjee, illustrated by Kavya Singh, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/11537-the-mango-tree"
+    ],
+    "seed_id": "24e482d6-7956-45e3-aafd-d83f057d2736",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Kanchan Bannerjee",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/11537-the-mango-tree",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Mango Tree (English), written by Kanchan Bannerjee, illustrated by Kavya Singh, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "52e4a5cb-f0b2-4b8a-a8aa-d75f44c9b8ef",
+   "title": "The Night the Moon Went Missing",
+   "source_id": "37744-the-night-the-moon-went-missing",
+   "stage": 3,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "The Night the Moon Went Missing (English), written by Shreya Yadav, illustrated by Sunaina Coelho, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/37744-the-night-the-moon-went-missing"
+    ],
+    "seed_id": "ffbafa76-6bac-4e57-9cc0-1b06fc40172e",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Shreya Yadav",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/37744-the-night-the-moon-went-missing",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Night the Moon Went Missing (English), written by Shreya Yadav, illustrated by Sunaina Coelho, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "7599d2a0-2404-4cad-8826-da6ee0288391",
+   "title": "The Red Raincoat",
+   "source_id": "369-the-red-raincoat",
+   "stage": 1,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "The Red Raincoat (English), written by Kiran Kasturia, illustrated by Zainab Tambawalla, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": null,
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Kiran Kasturia",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/369-the-red-raincoat",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Red Raincoat (English), written by Kiran Kasturia, illustrated by Zainab Tambawalla, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "d0fd637b-c836-45db-a33a-8c7ce232f06a",
+   "title": "The Vindicate",
+   "source_id": "470945-the-vindicate",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "The Vindicate (English), written by Kishaan Vicente Sunder, illustrated by Annika Brandow, Promina Shreshtha, Kishaan Vicente Sunder, Anupam Arunachalam, Shreyas R Krishnan, published by Kishaan Vicente Sunder, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/470945-the-vindicate"
+    ],
+    "seed_id": "af7b9877-0d24-4555-97c6-44f10e1b6d99",
+    "prev_verdict": null,
+    "prev_reasons": null,
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Kishaan Vicente Sunder",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/470945-the-vindicate",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Vindicate (English), written by Kishaan Vicente Sunder, illustrated by Annika Brandow, Promina Shreshtha, Kishaan Vicente Sunder, Anupam Arunachalam, Shreyas R Krishnan, published by Kishaan Vicente Sunder, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "69814471-8933-43d9-b18e-873627fb5cd2",
+   "title": "The Voyage for the Sea Beast",
+   "source_id": "480360-the-voyage-for-the-sea-beast",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": false,
+   "credit": "The Voyage for the Sea Beast (English), written by Aashi Agrawal, illustrated by Aashi Agrawal, Suvidha Mistry, Soumya Menon, published by Aashi Agrawal, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/480360-the-voyage-for-the-sea-beast"
+    ],
+    "seed_id": "0c781973-abbc-4038-82b9-4b7351343610",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Aashi Agrawal",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/480360-the-voyage-for-the-sea-beast",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Voyage for the Sea Beast (English), written by Aashi Agrawal, illustrated by Aashi Agrawal, Suvidha Mistry, Soumya Menon, published by Aashi Agrawal, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "6f012016-832e-4256-8acc-029a3d3f0485",
+   "title": "The Weird Storyteller",
+   "source_id": "479925-the-weird-storyteller",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "The Weird Storyteller (English), written by Kanishika Bansal, illustrated by Swapnil Kapoor, Sahitya Rani, Tapas Guha, Sheena Deviah, Robert McEwan, Upamanyu Bhattacharyya, Isha Mangalmurti, Krishna Bala Shenoi, Aditi Kakade, Priya Kuriyan, Santosh Pujari, published by Kanishika Bansal, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/479925-the-weird-storyteller"
+    ],
+    "seed_id": "0a7cfdf9-82cf-46c0-8c3c-4d3f1b1b6408",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Kanishika Bansal",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/479925-the-weird-storyteller",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "The Weird Storyteller (English), written by Kanishika Bansal, illustrated by Swapnil Kapoor, Sahitya Rani, Tapas Guha, Sheena Deviah, Robert McEwan, Upamanyu Bhattacharyya, Isha Mangalmurti, Krishna Bala Shenoi, Aditi Kakade, Priya Kuriyan, Santosh Pujari, published by Kanishika Bansal, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+   "title": "When Will Amma Be Back?",
+   "source_id": "27121-when-will-amma-be-back",
+   "stage": 2,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "When Will Amma Be Back? (English), written by Prathiba Swaminathan, illustrated by Alankrita Amaya, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/27121-when-will-amma-be-back"
+    ],
+    "seed_id": "a8f94a5b-d351-4dfd-b698-92d3b616e25d",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Prathiba Swaminathan",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/27121-when-will-amma-be-back",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "When Will Amma Be Back? (English), written by Prathiba Swaminathan, illustrated by Alankrita Amaya, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "4a7d0990-4ec1-4925-91db-16b051062235",
+   "title": "Where the Grass Is Red",
+   "source_id": "495026-where-the-grass-is-red",
+   "stage": 4,
+   "publisher": "StoryWeaver Community",
+   "created_by_children": true,
+   "credit": "Where the grass is red (English), written by Vaishnavi Mahesh, illustrated by Natasha Sharma, Vaishnavi Mahesh, Raju Babu Shakya, Kanak Shashi, Mango Tree, Thea Nicole de Klerk, published by Vaishnavi Mahesh, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/495026-where-the-grass-is-red"
+    ],
+    "seed_id": "5a490eb6-7869-4238-bfc3-9af6618fb453",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Vaishnavi Mahesh",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/495026-where-the-grass-is-red",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Where the grass is red (English), written by Vaishnavi Mahesh, illustrated by Natasha Sharma, Vaishnavi Mahesh, Raju Babu Shakya, Kanak Shashi, Mango Tree, Thea Nicole de Klerk, published by Vaishnavi Mahesh, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": null,
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  },
+  {
+   "bookId": "eb4feef0-0bb3-44d9-b196-e2834430764d",
+   "title": "Who Stole Bhaiya's Smile?",
+   "source_id": "95649-who-stole-bhaiya-s-smile",
+   "stage": 4,
+   "publisher": "Pratham Books",
+   "created_by_children": false,
+   "credit": "Who Stole Bhaiya's Smile? (English), written by Sanjana Kapur, illustrated by Sunaina Coelho, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+   "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+   "licenses_seen": [
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0",
+    "CC BY 4.0"
+   ],
+   "verdict": "fill",
+   "problems": [],
+   "seed": {
+    "evidence_urls": [
+     "https://storyweaver.org.in/stories/95649-who-stole-bhaiya-s-smile"
+    ],
+    "seed_id": "4a57e43e-d880-43f4-afb4-357f32509800",
+    "prev_verdict": "hold",
+    "prev_reasons": [
+     "본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외"
+    ],
+    "next_verdict": "pass",
+    "next_reasons": [],
+    "already_verified_key": false,
+    "template_ok": true
+   },
+   "book_rights": {
+    "basis": "license_cc",
+    "territory": "global",
+    "kr_status": "licensed",
+    "us_status": "licensed",
+    "needs_legal_check": false,
+    "share_alike": false,
+    "takedown_on_request": false,
+    "decided_at": "2026-12-19T10:45:45.386Z",
+    "by": "play500-rights-20261219",
+    "regions": null,
+    "us": "free",
+    "kr": "free",
+    "candidate_verdict": {
+     "verdict": "pass",
+     "reasons": []
+    },
+    "license": "CC BY 4.0",
+    "author": "Sanjana Kapur",
+    "author_death_year": null,
+    "death_year_source_url": "",
+    "translator": null,
+    "source_url": "https://storyweaver.org.in/stories/95649-who-stole-bhaiya-s-smile",
+    "evidence": {
+     "review": "ai_review",
+     "ai_model": "claude-opus-5-5",
+     "human_review": false,
+     "checked_on": "2026-12-19",
+     "method": "stored_storyweaver_backpage_attribution",
+     "credit": "Who Stole Bhaiya's Smile? (English), written by Sanjana Kapur, illustrated by Sunaina Coelho, published by Pratham Books, under a CC BY 4.0 license, first released on StoryWeaver.",
+     "credit_source": "library_books.curation_metadata.attribution.text(StoryWeaver 뒷장 · ingestFromStoryWeaver)",
+     "backfill_run": "scripts/lcp/sourcing/runs/20261208-storyweaver-backfill-commit.json",
+     "new_download": false
+    }
+   },
+   "adds_attribution": false
+  }
+ ]
+}

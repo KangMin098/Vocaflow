@@ -6,6 +6,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createClient } from '@supabase/supabase-js'
 import { draftDirection } from '../../../apps/web/src/lib/play-content/narration.ts'
+import { playLicenseOk } from '../../../apps/web/src/lib/play-factory/play-license.ts'
 import { loadConfig, ROOT } from './queue/config.mjs'
 import { buildScope, scopeSha } from './queue/cli.mjs'
 import { totals } from './queue/assemble.mjs'
@@ -19,7 +20,7 @@ export function prepareDirections(books, existing, wanted) {
     const pages = [...(book.illustrations ?? [])].sort((a,b) => a.idx - b.idx).map(i => i.alt?.trim()).filter(Boolean)
     const reason = held.has(book.id) ? 'science_review'
       : !row || row.status !== 'draft' || row.elements.story?.source !== 'original' ? 'revision'
-      : book.age_band !== 'kids' || !/^CC BY [0-9.]+$/.test(book.license) ? 'rights_review'
+      : book.age_band !== 'kids' || !playLicenseOk(book.license) ? 'rights_review'
       : row.elements.wordless || !pages.length ? 'wordless'
       : row.elements.narration_v2 || row.elements.narration?.length ? 'existing_audio' : null
     if (reason) { holds.push({ id: book.id, reason }); continue }

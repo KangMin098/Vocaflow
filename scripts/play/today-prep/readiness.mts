@@ -4,7 +4,7 @@
 // DB 쓰기·유료 호출·발행 없음. 판정은 앱 코드를 그대로 부른다(읽기만):
 //   bundleToTodayBook(today-book-shelf.ts) · materialReadiness(motto.ts) · bundleMaterials/checkBookMaterials(book-bundle.ts)
 //   · readNarrationV2(narration.ts) · checkBundleAgainstBook(book-shelf-server.ts) · readableBundleRows 와 같은 개발 발행 필터.
-// 권리 관문은 코드 관문(rightsOk = kids + /^CC BY [0-9.]+$/ — guideGateFor·devGateFor·slate-directions 와 같은 식)과
+// 권리 관문은 코드 관문(rightsOk = kids + playLicenseOk — guideGateFor·devGateFor·slate-directions 와 같은 공용 함수)과
 // 권리 기록(curation_metadata.rights · library_seed_catalog.curation_meta.rights)을 따로 적는다.
 //
 // 실행(apps/web 에서):
@@ -20,6 +20,7 @@ import { readNarrationV2 } from '../../../apps/web/src/lib/play-content/narratio
 import { bundleMaterials, checkBookMaterials, type PlayBookBundleElements } from '../../../apps/web/src/lib/play-factory/book-bundle'
 import { bundleRelease, isReadableRelease, type ReleaseEnv } from '../../../apps/web/src/lib/play-factory/dev-release'
 import { checkBundleAgainstBook } from '../../../apps/web/src/lib/play-factory/book-shelf-server'
+import { playLicenseOk } from '../../../apps/web/src/lib/play-factory/play-license'
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 for (const line of fs.readFileSync(path.join(repo, 'apps/web/.env.local'), 'utf8').split(/\r?\n/)) {
@@ -121,7 +122,7 @@ async function main() {
     const att = b.curation_metadata.attribution
     const recordVerdict = (r?.candidate_verdict as { verdict?: string } | undefined)?.verdict ?? null
     const seedVerdict = (seed?.verdict as string | undefined) ?? null
-    const codeRightsOk = b.age_band === 'kids' && /^CC BY [0-9.]+$/.test(String(b.license ?? ''))
+    const codeRightsOk = b.age_band === 'kids' && playLicenseOk(b.license)
     const rightsIssues: string[] = []
     if (!codeRightsOk) rightsIssues.push(b.age_band !== 'kids' ? 'age_band_not_kids' : /^CC-BY-[0-9.]+$/.test(String(b.license)) ? `license_format(${b.license})` : `license(${b.license})`)
     if (!r) rightsIssues.push('no_rights_record')

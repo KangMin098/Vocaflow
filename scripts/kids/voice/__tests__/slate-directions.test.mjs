@@ -23,6 +23,14 @@ test('only active, unvoiced original drafts are prepared in narration order', ()
   assert.equal(prepareDirections(rows, new Set(), new Set(['old'])).directions[0].book_id, 'old')
 })
 
+test('GDL CC-BY-4.0 spelling passes the rights gate while NC/ND/SA spellings stay held', () => {
+  const rows = [{ ...book, id: 'gdl', license: 'CC-BY-4.0' }, { ...book, id: 'gdl-nc', license: 'CC-BY-NC-4.0' },
+    { ...book, id: 'nd', license: 'CC BY-ND 4.0' }, { ...book, id: 'sa', license: 'CC-BY-SA-4.0' }]
+  const result = prepareDirections(rows, new Set())
+  assert.deepEqual(result.directions.map(d => d.book_id), ['gdl'])
+  assert.deepEqual(result.holds, [{ id: 'gdl-nc', reason: 'rights_review' }, { id: 'nd', reason: 'rights_review' }, { id: 'sa', reason: 'rights_review' }])
+})
+
 const read = name => JSON.parse(readFileSync(new URL('../' + name, import.meta.url), 'utf8'))
 test('explicit STEM requests resolve the full direction without expanding the default batch', () => {
   const base = [{ book_id: 'pilot' }]

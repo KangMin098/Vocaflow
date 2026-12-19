@@ -12,6 +12,7 @@ import { devReleaseGate } from './dev-release'
 import { confirmRecords, devBoardRow, devReleaseClips, planDevRelease, type ConfirmRecord, type DevBoardRow, type DevReleaseAction } from './dev-release-action'
 import type { GateResult } from './guide-pack'
 import { guideContentRevision, inCSample } from './guide-review'
+import { playLicenseOk } from './play-license'
 
 const VOICE_GUIDE: Readonly<Record<string, string>> = (voiceIndex as { guide?: Record<string, string> }).guide ?? {}
 
@@ -30,7 +31,7 @@ export async function devGateFor(row: Pick<BundleRow, 'book_id' | 'revision' | '
     guide: g,
     revision: guideContentRevision(g, row.revision),
     pageCount: Array.isArray(book.illustrations) ? book.illustrations.length : undefined,
-    rightsOk: kids && /^CC BY [0-9.]+$/.test(String(book.license ?? '')),
+    rightsOk: kids && playLicenseOk(book.license as string | null),
     usageOk: kids && Number.isInteger(g.island) && g.island >= 1 && g.island <= 6,
     wordsOk: (await checkBundleAgainstBook(row.book_id, row.elements, client)).passed,
     inCSample: inCSample(row.book_id),
