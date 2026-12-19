@@ -1,0 +1,319 @@
+{
+ "slice": "s5",
+ "checked_at": "2026-12-19T11:45:02.370Z",
+ "pass": 26,
+ "fail": 0,
+ "skipped": 0,
+ "results": [
+  {
+   "bookId": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+   "title": "The Magic Block",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+   "title": "Devi and Bonda",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "source_text_issue": 3,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "3778cc04-957e-4514-a562-091e1571ca13",
+   "title": "Ann-Nem-Oh-Nee finds Adventure",
+   "status": "pass",
+   "issues": [],
+   "source_text_issue": 2,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+   "title": "And Also!",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "source_text_issue": 2,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+   "title": "The Birthday Chocolate",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
+   "title": "Bicycle Race",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "source_text_issue": 2,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "7e992739-0bd6-4482-8e56-597f9b279442",
+   "title": "Bon and Butter",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+   "title": "Billy to the Rescue",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "source_text_issue": 4,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+   "title": "Baci Ceremony for Grandma",
+   "status": "pass",
+   "issues": [],
+   "source_text_issue": 1,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+   "title": "Baby’s First Family Photo",
+   "status": "pass",
+   "issues": [],
+   "source_text_issue": 2,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "f5d27c64-3be8-4b19-8c6e-5c22f5461728",
+   "title": "Amahle wants to help!",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+   "title": "The Day the Vegetables Came to School",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "status": "pass",
+   "issues": [],
+   "source_text_issue": 2,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+   "title": "Dira and Chaku",
+   "status": "pass",
+   "issues": [],
+   "source_text_issue": 2,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+   "title": "A Friend for Little Goat",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+   "title": "The Biggest Pumpkin",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "source_text_issue": 2,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "source_text_issue": 3,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
+   "title": "Brave Rima",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+   "title": "Drake the Magical Dragon",
+   "status": "pass",
+   "issues": [],
+   "source_text_issue": 2,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+   "title": "Busy Mother Hen",
+   "status": "pass",
+   "issues": [],
+   "needs_v2_numbering": true,
+   "source_text_issue": 1,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+   "title": "Thato’s Birthday Surprise",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+   "title": "Bountong's New Hat",
+   "status": "pass",
+   "issues": [],
+   "source_text_issue": 1,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+   "title": "The Big Mess",
+   "status": "pass",
+   "issues": [],
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "status": "pass",
+   "issues": [],
+   "source_text_issue": 4,
+   "missing_without_paid": [],
+   "remaining_paid": [
+    "narration",
+    "question_prompt_audio"
+   ]
+  }
+ ]
+}
