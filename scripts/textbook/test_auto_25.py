@@ -14,7 +14,7 @@ import auto_print
 import auto_reading as ar
 from auto_author import _compose
 from test_auto_author import SPEC, SLOTS, fixture
-from test_auto_reading import ballots, fake_render, proof
+from test_auto_reading import FakeEngine, ballots, fake_render, proof, settle
 
 ACTIVITY = {**SPEC, "origin": dict(kind="activity", activity=4)}
 
@@ -40,22 +40,17 @@ class Base(unittest.TestCase):
         self.owner, self.other = "a"*64, "b"*64
         self.secret = ar.key()
 
-    def produce(self, spec, generate=None, judge=None):
+    def produce(self, spec, engine=None):
         job = ar.request(self.owner, dict(action="create", spec=spec))
         folder = ar.ROOT/job["id"]
         state = ar.read_state(folder, self.secret)
-        def default(spec, previous, issues, on_proof):
-            data = lists(fixture()) if spec.get("origin") else fixture()
-            units = _compose(spec, data, None, ["1"], SLOTS)
-            on_proof(proof(units))
-            return units
-        ar.produce(folder, state["run"], self.secret, generate or default, fake_render,
-                   judge or (lambda *a: (ballots(), {})))
+        ar.produce(folder, state["run"], self.secret,
+                   engine or FakeEngine(spec, shape=lists if spec.get("origin") else None), fake_render)
         return job["id"], folder, state
 
     def finish(self, folder, state):
         """What the supervisor does when the worker exits cleanly."""
-        ar.save(folder, state, self.secret, stage="awaiting", digest=ar.validate_result(folder, state, self.secret))
+        return settle(folder, state, self.secret)
 
     def call(self, action, uid, actor=None, **params):
         return ar.request(actor or self.owner, dict(action=action, id=uid, **params))
@@ -137,22 +132,18 @@ class AnswerSets(Base):
         self.assertIn("1-A", pipeline.inspect(ACTIVITY, forged, legacy=True))
 
     def test_legacy_activity_edition_stays_valid(self):
-        def old(spec, previous, issues, on_proof):
-            units = _compose(SPEC, fixture(), None, ["1"], SLOTS)
-            on_proof(proof(units))
-            return units
-        with self.assertRaises(ValueError):                              # strict check refuses two lines,
-            self.produce(ACTIVITY, generate=old)                         # an unchanged rewrite is no repair
-        uid = ar.request(self.owner, dict(action="list"))["jobs"][0]["id"]
-        folder = ar.ROOT/uid
-        state = ar.read_state(folder, self.secret)
+        # Two-line keys are refused for new activity orders: the unit ends unconfirmed.
+        uid, folder, state = self.produce(ACTIVITY, FakeEngine(ACTIVITY, compose=SPEC))
+        self.assertEqual(self.finish(folder, state)["stage"], "partial")
         self.assertFalse((folder/state["run"]/"result.json").exists())
-        self.assertIn("근거 예시·함께 인정", ar.READ(folder/"issues-0.json", self.secret)["issues"]["1-1"])
+        first = next(s for s in ar.steps_of(folder, 1, self.secret) if s["kind"] == "inspect")
+        self.assertIn("근거 예시·함께 인정", first["data"]["1-1"])
         units = _compose(SPEC, fixture(), None, ["1"], SLOTS)
         record = dict(job=uid, run=state["run"], spec=state["spec"], units=units, author=proof(units),
                       review=ballots(), files=fake_render(None, None, self.mkfiles(folder, state)),
                       publication=False, roles=ar.ROLES)              # written before "grading" existed
         ar.WRITE(folder/state["run"]/"result.json", record, self.secret)
+        state = ar.read_state(folder, self.secret)
         self.finish(folder, state)
         self.assertIn("sha256", self.call("download", uid, file="teacher.pdf"))
         self.assertEqual(self.call("status", uid)["fileMark"], "내부용 시안 · 권리 확인 전 · 외부 발행 보류")
@@ -247,55 +238,39 @@ class Metrics(Base):
             self.assertEqual(pipeline.classify(text), kind, text)
 
     def test_metrics_recorded_on_success_with_stage_times(self):
-        rounds = []
-        def judge(spec, units, directory, secret):
-            rounds.append(1)
-            v = ballots()
-            if len(rounds) == 1:
-                v["votes"][2]["result"]["checks"]["1-A"] = self.SAMPLES["해설 오역"]
-                return v, {"1-A": self.SAMPLES["해설 오역"]}
-            return v, {}
-        def generate(spec, previous, issues, on_proof):
-            units = _compose(spec, fixture(), None, ["1"], SLOTS)
-            if previous:
-                units[0]["a"]["why"] += " 고침."
-            on_proof(proof(units))
-            return units
-        uid, folder, state = self.produce(SPEC, generate, judge)
+        hold = "hold: [minor] " + self.SAMPLES["해설 오역"][5:]
+        engine = FakeEngine(SPEC, holds=lambda n, r, u: {"1-A": hold} if r == 0 else {})
+        uid, folder, state = self.produce(SPEC, engine)
         result = ar.READ(folder/state["run"]/"result.json", self.secret)
         stored = ar.READ(folder/"metrics.json", self.secret)
         self.assertEqual(result["metrics"], stored)
-        self.assertEqual(result["grading"], "sets")
+        self.assertEqual((result["grading"], result["format"]), ("sets", 3))
         self.assertEqual((stored["firstReview"]["passed"], stored["firstReview"]["total"], stored["repairs"]), (3, 4, 1))
-        self.assertEqual(stored["holds"][0]["kind"], "해설 오역")
-        self.assertEqual(stored["holds"][0]["text"], self.SAMPLES["해설 오역"])   # reviewer words verbatim
-        self.assertEqual(set(stored["timing"]), {"writing", "checking", "reviewing", "repairing", "printing"})
+        self.assertEqual((stored["minor"], stored["major"], stored["rechecks"], stored["reviewRounds"]), (1, 0, 1, 1))
+        self.assertEqual((stored["holds"][0]["kind"], stored["holds"][0]["grade"]), ("해설 오역", "minor"))
+        self.assertEqual(stored["holds"][0]["text"], hold)                 # reviewer words verbatim
+        self.assertLessEqual({"plan", "writing", "self", "checking", "reviewing", "minor", "recheck", "cross", "printing"},
+                             set(stored["timing"]))
         self.assertFalse(stored["derived"])
         self.finish(folder, state)
         shown = self.call("status", uid)["metrics"]
-        self.assertEqual((shown["holdKinds"], shown["elapsed"]), ({"해설 오역": 1}, 0))
+        self.assertEqual((shown["holdKinds"], shown["holdGrades"], shown["elapsed"]), ({"해설 오역": 1}, {"minor": 1}, 0))
 
-    def test_metrics_recorded_when_blocked(self):
-        def judge(*a):
-            v = ballots()
-            v["votes"][2]["result"]["checks"]["1-B"] = self.SAMPLES["모호 어휘"]
-            return v, {"1-B": self.SAMPLES["모호 어휘"]}
-        def generate(spec, previous, issues, on_proof):
-            units = _compose(spec, fixture(), None, ["1"], SLOTS)
-            if previous:
-                units[0]["b"]["why"] = previous[0]["b"]["why"] + "!"
-            on_proof(proof(units))
-            return units
-        uid, folder, state = self.produce(SPEC, generate, judge)
+    def test_metrics_recorded_when_partial(self):
+        engine = FakeEngine(SPEC, holds=lambda n, r, u: {"1-B": self.SAMPLES["모호 어휘"]})
+        uid, folder, state = self.produce(SPEC, engine)
         stored = ar.READ(folder/"metrics.json", self.secret)
         self.assertEqual((stored["repairs"], len(stored["holds"]), stored["finished"]), (2, 3, False))
-        self.assertEqual(stored["holdKinds"], {"모호 어휘": 3})
+        self.assertEqual((stored["holdKinds"], stored["holdGrades"]), ({"모호 어휘": 3}, {"major": 3}))
+        self.assertEqual(stored["units"], dict(total=1, confirmed=0, unconfirmed=[1]))
 
     def test_backfill_derives_old_orders_without_rewriting_them(self):
-        uid, folder, state = self.produce(SPEC)
-        self.finish(folder, state)
-        (folder/"metrics.json").unlink()                                # as an order made before 2.5
-        (folder/"timing.json").unlink()
+        job = ar.request(self.owner, dict(action="create", spec=SPEC))      # laid out as a 2.5 order
+        uid, folder = job["id"], ar.ROOT/job["id"]
+        state = ar.read_state(folder, self.secret)
+        units = _compose(SPEC, fixture(), None, ["1"], SLOTS)
+        ar.WRITE(folder/"review-0.json", dict(units=ar.digest(units), record=ballots()), self.secret)
+        ar.save(folder, state, self.secret, stage="blocked")
         before = {p.name: p.read_bytes() for p in folder.glob("*.json")}
         shown = self.call("status", uid)["metrics"]
         self.assertTrue(shown["derived"])

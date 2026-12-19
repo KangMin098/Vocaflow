@@ -10,7 +10,7 @@ import auto_print
 import auto_reading as ar
 from auto_author import _compose
 from test_auto_author import SPEC, SLOTS, fixture
-from test_auto_reading import ballots, fake_render, proof
+from test_auto_reading import FakeEngine, fake_render, settle
 
 LINE, DEMAND = str(uuid4()), str(uuid4())
 
@@ -32,18 +32,14 @@ class Origins(unittest.TestCase):
         self.owner, self.other = "a"*64, "b"*64
         self.secret = ar.key()
 
-    def finish(self, job, generate=None):
+    def finish(self, job, engine=None):
         """Drive one order through authoring, review, files and a second admin."""
         folder = ar.ROOT/job["id"]
         state = ar.read_state(folder, self.secret)
-        def default(spec, previous, issues, on_proof):
-            units = _compose(spec, fixture(), None, ["1"], SLOTS)
-            on_proof(proof(units))
-            return units
-        ar.produce(folder, state["run"], self.secret, generate or default, fake_render, lambda *a: (ballots(), {}))
+        ar.produce(folder, state["run"], self.secret, engine or FakeEngine(state["spec"], fixed=True), fake_render)
         if not (folder/state["run"]/"result.json").exists():
             return folder, state
-        ar.save(folder, state, self.secret, stage="awaiting", digest=ar.validate_result(folder, state, self.secret))
+        settle(folder, state, self.secret)
         done = ar.request(self.other, dict(action="accept", id=job["id"]))
         self.assertEqual(done["stage"], "done")
         return folder, state
@@ -72,10 +68,10 @@ class Origins(unittest.TestCase):
         second = self.create({**SPEC, "topic": "교내 정원 둘째 권", "origin": dict(kind="series", previous=first["id"])})
         folder = ar.ROOT/second["id"]
         state = ar.read_state(folder, self.secret)
-        with self.assertRaises(ValueError):                               # an unchanged rewrite is not a repair
-            self.finish(second)                                           # same fixture passages as volume 1
-        self.assertFalse((folder/state["run"]/"result.json").exists())
-        issue = ar.READ(folder/"issues-0.json", self.secret)["issues"]
+        self.finish(second)                                               # same fixture passages as volume 1
+        self.assertFalse((folder/state["run"]/"result.json").exists())   # held twice, then left unconfirmed
+        self.assertEqual(settle(folder, state, self.secret)["stage"], "partial")
+        issue = next(s for s in ar.steps_of(folder, 1, self.secret) if s["kind"] == "inspect")["data"]
         self.assertEqual(set(issue), set(SLOTS))
         self.assertIn("전권", issue["1-1"])
 
@@ -83,15 +79,7 @@ class Origins(unittest.TestCase):
         first = self.create(SPEC)
         first_folder, _ = self.finish(first)
         second = self.create({**SPEC, "topic": "교내 정원 둘째 권", "origin": dict(kind="series", previous=first["id"])})
-        def fresh(spec, previous, issues, on_proof):
-            data = fixture()
-            for i, row in enumerate(data["tasks"].values()):
-                row["sentences"] = [f"Volume two story {chr(97+i)} begins here.",
-                                    "Then " + " ".join(f"{chr(97+i)}new{n}" for n in range(48)) + "."]
-            units = _compose(spec, data, None, ["1"], SLOTS)
-            on_proof(proof(units))
-            return units
-        folder, state = self.finish(second, fresh)
+        folder, state = self.finish(second, FakeEngine(ar.read_state(ar.ROOT/second["id"], self.secret)["spec"], tag="r"))
         self.assertEqual(ar.request(self.owner, dict(action="status", id=second["id"]))["stage"], "done")
         self.assertEqual(len(ar.prior_units(state["spec"], self.secret)), 1)
         earlier = ar.read_state(first_folder, self.secret)

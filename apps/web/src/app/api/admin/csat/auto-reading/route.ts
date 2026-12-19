@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
     }
     input=JSON.parse(Buffer.concat(chunks).toString('utf8'))
   } catch { return reply({error:'invalid_json'},400) }
-  if (!['create','list','status','pause','resume','accept','demands'].includes(input?.action))
+  if (!['create','list','status','pause','resume','accept','rework','demands'].includes(input?.action))
     return reply({error:'invalid_action'},400)
   if (input.action === 'demands' || input.spec?.origin?.kind === 'cast') {
     if (who.role !== 'admin') return reply({error:'학습지도 요청은 관리자(admin) 계정에서만 연결할 수 있습니다.'},403)

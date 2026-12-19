@@ -260,7 +260,7 @@ def render(spec, units, dest):
     dest = Path(dest)
     if dest.is_symlink() or not dest.is_dir() or any(dest.iterdir()):
         raise ValueError("expected an existing empty directory")
-    if (type(spec["count"]) is not int or spec["count"] not in (1, 2, 3)
+    if (type(spec["count"]) is not int or not 1 <= spec["count"] <= 12
             or len(units) != spec["count"] or spec["grade"] not in ("중1", "중2", "중3")
             or spec["level"] not in ("기초", "표준", "심화")):
         raise ValueError("invalid short workbook specification")
@@ -269,7 +269,7 @@ def render(spec, units, dest):
     payload = json.dumps({"docs": docs, "blocked": blocked, "markers": _KEY_MARK.pattern},
                          ensure_ascii=False).encode("utf-8")
     job = subprocess.run(["node", "-e", _PRINT], cwd=_WEB, input=payload,
-                         capture_output=True, timeout=120)
+                         capture_output=True, timeout=120 + 20 * spec["count"])
     if job.returncode:
         raise RuntimeError("Print verification failed: " + job.stderr.decode("utf8", "replace")[:500])
     pdfs = json.loads(job.stdout)
