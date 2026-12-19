@@ -117,8 +117,8 @@ class Gates(unittest.TestCase):
         fingerprint=ar.validate_result(self.folder,self.state,self.secret)
         ar.save(self.folder,self.state,self.secret,stage="awaiting",digest=fingerprint)
         self.assertIn("error",self.call("accept"))
-        with self.assertRaises(ValueError):
-            self.call("download",file="student.pdf")
+        # 2.5: the AI-reviewed edition opens for internal download before any human accept.
+        self.assertIn("sha256",self.call("download",file="student.pdf"))
         self.assertEqual(self.call("accept",self.other)["stage"],"done")
         self.assertIn("sha256",self.call("download",file="student.pdf"))
         (self.folder/self.run/"files"/"teacher.pdf").write_bytes(b"changed")

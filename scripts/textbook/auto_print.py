@@ -12,6 +12,8 @@ import re
 import subprocess
 import unicodedata
 
+from auto_pipeline import FILE_MARK, origin_label
+
 
 _WEB = Path(__file__).resolve().parents[2] / "apps" / "web"
 _LABELS = {"student": "학생용", "teacher": "교사용", "a": "독립 평가 A", "b": "독립 평가 B"}
@@ -84,6 +86,8 @@ strong{color:var(--ink)}
 .choice{border-bottom:1px solid #c3cfd5;padding:1.7mm 2mm;font-size:11.5pt}
 .key{border:1px solid #899cab;padding:3mm;margin-bottom:3mm}
 .key p+p{margin-top:2mm}
+.key.sets{font-size:10pt;line-height:1.4;padding:2.4mm 3mm}
+.key.sets p+p{margin-top:1.4mm}
 .responses{flex:1;display:flex;flex-direction:column;min-height:55mm}
 .spaces{display:flex;flex:1;flex-direction:column;margin-bottom:3mm}
 .rule{flex:1;min-height:8mm;max-height:12mm;border-bottom:1px solid #8598a6}
@@ -123,14 +127,20 @@ def _body(role, spec, u, item, position, total):
         if slot == "1":
             context += '<p><strong>읽기 안내　</strong>' + escape(_plain(u["teach"])) + "</p>"
         context += "</aside>"
+    split = spec.get("origin", {}).get("kind") == "activity"
+    listed = split and "\n함께 인정 · " in task["answer"]
+    rule = ("기호 1점, 근거 1점을 따로 채점합니다. 근거는 근거 예시와 함께 인정 문장만 인정하고 불인정 문장은 0점입니다."
+            if listed else "기호 1점, 인용 문장 1점을 따로 채점합니다. 인용은 예시와 다른 문장이어도 선택을 뒷받침하면 인정합니다.")
     if teacher:
         response = (
-            '<div class="key"><p><strong>정답　</strong>' + escape(_plain(task["answer"]))
-            + '</p><p><strong>해설　</strong>' + escape(_plain(task["why"])) + "</p></div>"
+            '<div class="key' + (" sets" if listed else "") + '"><p><strong>정답　</strong>' + escape(_plain(task["answer"]))
+            + '</p><p><strong>해설　</strong>' + escape(_plain(task["why"])) + "</p>"
+            + ('<p><strong>채점　</strong>' + rule + '</p>' if split else "") + "</div>"
         )
         if slot == "2":
             response += '<aside><p><strong>후속 지도　</strong>' + escape(_plain(u["follow"])) + "</p></aside>"
-        response += '<div class="teacher-notes"><div class="memo">지도 기록</div>' + _lines(2) + "</div>"
+        if not listed:
+            response += '<div class="teacher-notes"><div class="memo">지도 기록</div>' + _lines(1 if split else 2) + "</div>"
     else:
         response = (
             '<div class="responses"><div class="answerline"><strong>선택한 기호</strong><div class="square"></div></div>'
@@ -138,14 +148,14 @@ def _body(role, spec, u, item, position, total):
             + _lines(5) + "</div></div>"
         )
     return (
-        '<section><header><span class="brand">everyEN</span><span>영어 독해 단기 워크북</span>'
+        '<section><header><span class="brand">everyEN</span><span>' + escape(origin_label(spec)) + '</span>'
         f'<span>{spec["grade"]} · {spec["level"]}　{_LABELS[role]}</span></header>'
         f'<div class="info"><span>{escape(_plain(spec["topic"]))}</span><span>{num:02d}단원　{part}</span></div>'
         f'<h1>{title}</h1>{context}<h2>{escape(_plain(task["prompt"]))}</h2>'
         f'<p class="passage" lang="en">{escape(passage)}</p><div class="choices">'
         + "".join(f'<p class="choice" lang="en">{escape(choice)}</p>' for choice in choices)
         + "</div>" + response
-        + '<footer><span>내부용 시안 · 권리 확인 전 · 외부 발행 보류</span>'
+        + '<footer><span>' + FILE_MARK + '</span>'
         + f'<span class="page">{position:02d} / {total:02d}</span></footer></section>'
     )
 
