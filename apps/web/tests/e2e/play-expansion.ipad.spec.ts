@@ -546,7 +546,8 @@ test('actual Play home: six-place dock, world map and five-question placement UI
   await expect(page.locator('.play-expansion-dock button')).toHaveCount(6)
   await expect(page.getByRole('link', { name: '오늘 코스 시작', exact: true })).toBeVisible()
   await expect.poll(() => page.locator('main img').evaluateAll(images => images.length > 0 && images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true)
-  expect(await page.locator('.play-expansion-dock button').evaluateAll(buttons => buttons.every(button => { const bounds = button.getBoundingClientRect(); return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight && bounds.width >= 64 && bounds.height >= 64 })), 'all six pictured destinations fit fully inside the tablet').toBe(true)
+  // Landscape pads hide the parent tile: the profile button is the parent door. Every shown destination fits fully.
+  expect(await page.locator('.play-expansion-dock button').evaluateAll(buttons => buttons.filter(button => button.checkVisibility()).every(button => { const bounds = button.getBoundingClientRect(); return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight && bounds.width >= 64 && bounds.height >= 64 })), 'all six pictured destinations fit fully inside the tablet').toBe(true)
   if (await page.evaluate(() => matchMedia('(orientation:landscape) and (min-width:960px)').matches)) {
     const cards = page.locator('.kids-course-card button')
     await expect(cards.first()).toBeVisible()
@@ -611,7 +612,7 @@ test('tablet touch and rotation preserve the first choice and keep home destinat
     await page.setViewportSize(size)
     const dock = page.locator('.play-expansion-dock button')
     await expect(dock).toHaveCount(6)
-    await expect.poll(() => dock.evaluateAll(buttons => buttons.every(button => {
+    await expect.poll(() => dock.evaluateAll(buttons => buttons.filter(button => button.checkVisibility()).every(button => {
       const bounds = button.getBoundingClientRect()
       return bounds.width >= 64 && bounds.height >= 64 && bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth + 1 && bounds.bottom <= innerHeight + 1
     }))).toBe(true)
@@ -681,4 +682,47 @@ test('factory my-room unit: five authored days, thirty activities and a public f
   expect(observed.errors).toEqual([]); expect(observation.errors).toEqual([]); expect(observation.unexpected).toEqual([])
   await page.screenshot({ path: info.outputPath('factory-unit-ui-completed.png') })
   await page.close({ runBeforeUnload: false })
+})
+
+// Landscape pads are the only Play layout (PLAY_VISUAL_STYLE §기기). Child screens on islands 1-3 show no Korean text;
+// Korean stays in aria-labels, screen-reader text and the guardian gate.
+async function visibleKorean(page: Page) {
+  return page.evaluate(() => {
+    const found: string[] = []
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent?.trim() ?? ''
+      if (!/[가-힣]/.test(text)) continue
+      const element = node.parentElement
+      if (!element || element.closest('.kids-sr')) continue
+      const style = getComputedStyle(element), box = element.getBoundingClientRect()
+      if (style.visibility === 'hidden' || style.display === 'none' || Number(style.fontSize.replace('px', '')) === 0 || box.width === 0 || box.height === 0 || element.closest('[hidden]')) continue
+      if (!element.checkVisibility?.({ visibilityProperty: true })) continue
+      found.push(text.slice(0, 30))
+    }
+    return found
+  })
+}
+test('landscape child screens show no Korean text', async ({ page }, info) => {
+  test.skip(!/landscape/.test(info.project.name), 'Play is designed for landscape pads only')
+  test.setTimeout(120_000)
+  await setup(page)
+  const report: Record<string, string[]> = {}
+  await mount(page, { home: true }); await expect(page.locator('.kids-home')).toBeVisible()
+  report.home = await visibleKorean(page)
+  for (const space of ['theater', 'chant', 'words', 'games', 'stickers', 'inbox']) {
+    await mount(page, { space }); await expect(page.locator(`dialog[data-space="${space}"]`)).toBeVisible()
+    report[space] = await visibleKorean(page)
+    if (space === 'games') { await page.getByRole('button', { name: /놀이 모두 보기/ }).click(); report['games-all'] = await visibleKorean(page) }
+    if (space === 'theater') { await page.getByRole('button', { name: '핍의 소풍 이야기 시작' }).click(); await expect(page.locator('.play-story-frame')).toBeVisible(); report['theater-story'] = await visibleKorean(page) }
+    if (space === 'words') { await page.getByRole('button', { name: '해 낱말 카드' }).click(); report['words-card'] = await visibleKorean(page) }
+  }
+  await mount(page, { home: true, fullMap: true })
+  await page.getByRole('button', { name: '세계 지도 열기' }).click()
+  await expect(page.locator('.play-map-island').first()).toBeVisible()
+  report.map = await visibleKorean(page)
+  await page.getByRole('button', { name: '소리 섬 길 보기' }).click(); await page.locator('.play-unit-tile').first().click()
+  report['map-island'] = await visibleKorean(page)
+  console.log('KOREAN', JSON.stringify(Object.fromEntries(Object.entries(report).map(([key, list]) => [key, { count: list.length, sample: list.slice(0, 40) }]))))
+  expect(Object.values(report).flat()).toEqual([])
 })

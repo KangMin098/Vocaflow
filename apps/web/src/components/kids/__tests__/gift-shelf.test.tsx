@@ -26,7 +26,7 @@ describe('gift shelf', () => {
     expect(cards).toHaveLength(2)
     expect(cards[0].getAttribute('data-new')).toBe('true')
     expect(cards[0].textContent).toContain(second)
-    expect(host.querySelector('.play-gift-shelf-goal')!.textContent).toContain('3장 더')
+    expect(host.querySelector('.play-gift-shelf-goal')!.textContent).toContain('3 more')
     act(() => cards[0].click())
     expect(played).toEqual([PLAY_WORDS[second].audio])
     expect(cards[0].getAttribute('data-playing')).toBe('true')

@@ -52,10 +52,12 @@ export interface PlayExpansionBindings {
 }
 const audio = (name: string) => `/kids/media/expansion/${name}.wav`
 const visit = (action: 'space_open'|'map_open'|'assessment_open'|'friends_open') => track({name:'kids_action',props:{action,activity:'none'}})
+// Landscape pads only: the visible sheet title is English; the dialog keeps the Korean name for screen readers.
+const SHEET_TITLE:Record<string,string>={'세계와 섬 지도':'World map','섬 친구 도감':'Island friends','처음 소리 여행':'First sound trip','레벨 소리 찾기':'Level check'}
 function Sheet({label,onClose,children}: {label:string;onClose:()=>void;children:ReactNode}) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(()=>{const node=dialog.current;node?.showModal();return()=>node?.close()},[])
-  return <dialog ref={dialog} className="play-map-dialog" aria-label={label} onCancel={onClose}><header className="play-map-head"><button className="kids-button play-map-close" aria-label="홈으로" onClick={onClose}><Home size={34}/></button><h2 className="play-map-title break-keep" aria-hidden="true">{label}</h2></header>{children}</dialog>
+  return <dialog ref={dialog} className="play-map-dialog" aria-label={label} onCancel={onClose}><header className="play-map-head"><button className="kids-button play-map-close" aria-label="홈으로" onClick={onClose}><Home size={34}/></button><h2 className="play-map-title break-keep" aria-hidden="true" lang="en">{SHEET_TITLE[label]??label}</h2></header>{children}</dialog>
 }
 export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult,canFree,audioRecovery,playingAudio,audioPosition,focusSkill}: {focusSkill?:Skill|null;bindings:PlayExpansionBindings;books:PlayLibraryBook[];play:(src:string)=>void;stop:()=>void;onBook:()=>void;onRoom:()=>void;onAdult:()=>void;canFree:boolean;audioRecovery?:ReactNode;playingAudio?:string|null;audioPosition?:()=>number}) {
   const [moreTools, setMoreTools] = useState(false)
@@ -112,7 +114,7 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
     {space&&<PlaySpaces key={space} kind={space} focusSkill={focusSkill} childId={bindings.childId} stories={bindings.stories} words={bindings.words} units={bindings.units} currentUnitId={bindings.currentUnitId} books={books} completedUnitIds={bindings.completedUnitIds} praise={praise} play={play} stop={stop} onClose={close} audioRecovery={audioRecovery} playingAudio={playingAudio} audioPosition={audioPosition} magazine={bindings.magazine} onMagazine={()=>{if(!canFree||!bindings.magazine?.available)return;stop();setMagazine(true);play(bindings.magazine.guideAudio);track({name:'kids_action',props:{action:'magazine_open',activity:'none'}})}} onOpenPraise={async id=>{const next=await bindings.onOpenPraise(id);if(mounted.current)setPraise(next.praise)}}/>}
     {magazine&&bindings.magazine?.available&&<PlayMagazine playingAudio={playingAudio} audioPosition={audioPosition} key={bindings.magazine.id} issue={bindings.magazine} stories={bindings.stories} books={books} canStart={canFree} play={play} stop={stop} onClose={close} onGuardian={()=>{close();onAdult()}} audioRecovery={audioRecovery}/>}
     {friends&&<Sheet label="섬 친구 도감" onClose={close}><PlayFriendsBook assessments={bindings.state.assessments}/></Sheet>}
-    {map&&<Sheet label="세계와 섬 지도" onClose={close}><div className="play-world-map">{!island?<>{['소리 섬','글자 섬','파닉스 섬','낱말 섬','문장 섬','이야기 섬'].map((name,index)=>{const entry=bindings.islands[index],Icon=icons[index];return <button className="play-map-island" data-ready={!!entry} key={name} aria-label={entry?`${name} 길 보기`:`${name} 준비 소식 듣기`} onClick={()=>{if(entry)setIsland(entry.id);else play(audio('map'))}}><Icon size={65}/><span className="play-map-name break-keep" aria-hidden="true">{name}</span>{entry&&<Play size={30}/>}</button>})}{(()=>{const sea=openSeaState(bindings.openSeaBooks??0);return <button className="play-map-island play-map-sea" data-ready={sea.open} data-zone="open-sea" key="open-sea" aria-label={sea.open?'열린 바다 책 보기':'열린 바다 곧 열려요'} onClick={()=>{if(sea.open)onBook();else play(audio('map'))}}><Waves size={65}/>{sea.open?<BookOpen size={30}/>:<Lock size={30}/>}</button>})()}</>:<><button className="kids-button" aria-label="세계 지도로" onClick={()=>{setIsland(null);setUnitPreview(null)}}><MapIcon/></button>{bindings.islands.find(i=>i.id===island)?.levels.map(level=><section className="play-level-path" key={level.id} aria-label={level.title}><span className="play-level-marker" aria-label={`여행 묶음 ${level.order}`}>{level.order}</span>{level.unitIds.map((id, index) => {
+    {map&&<Sheet label="세계와 섬 지도" onClose={close}><div className="play-world-map">{!island?<>{['소리 섬','글자 섬','파닉스 섬','낱말 섬','문장 섬','이야기 섬'].map((name,index)=>{const entry=bindings.islands[index],Icon=icons[index];return <button className="play-map-island" data-ready={!!entry} key={name} aria-label={entry?`${name} 길 보기`:`${name} 준비 소식 듣기`} onClick={()=>{if(entry)setIsland(entry.id);else play(audio('map'))}}><Icon size={65}/><span className="play-map-name break-keep" aria-hidden="true" lang="en">{['Sound','Letter','Phonics','Word','Sentence','Story'][index]} Island</span>{entry&&<Play size={30}/>}</button>})}{(()=>{const sea=openSeaState(bindings.openSeaBooks??0);return <button className="play-map-island play-map-sea" data-ready={sea.open} data-zone="open-sea" key="open-sea" aria-label={sea.open?'열린 바다 책 보기':'열린 바다 곧 열려요'} onClick={()=>{if(sea.open)onBook();else play(audio('map'))}}><Waves size={65}/>{sea.open?<BookOpen size={30}/>:<Lock size={30}/>}</button>})()}</>:<><button className="kids-button" aria-label="세계 지도로" onClick={()=>{setIsland(null);setUnitPreview(null)}}><MapIcon/></button>{bindings.islands.find(i=>i.id===island)?.levels.map(level=><section className="play-level-path" key={level.id} aria-label={level.title}><span className="play-level-marker" aria-label={`여행 묶음 ${level.order}`}>{level.order}</span>{level.unitIds.map((id, index) => {
         const cover = mapWords.get(id)?.[0]
         const done = bindings.completedUnitIds.includes(id)
         return <button key={id} className="kids-button play-unit-tile" aria-label={`${id} 유닛 소리 듣기`}
@@ -125,12 +127,12 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
       })}
       {unitPreview && level.unitIds.includes(unitPreview) && (
         <section className="play-unit-preview" ref={previewRef} aria-label="유닛에서 만날 그림 낱말">
-          <h2 className="break-keep">{bindings.units?.find(unit => unit.id === unitPreview)?.title}</h2>
+          <h2 className="kids-sr">{bindings.units?.find(unit => unit.id === unitPreview)?.title}</h2>
           {mapWords.get(unitPreview)?.length ? mapWords.get(unitPreview)?.map(word =>
             <button className="kids-button" aria-label={`${word.ko} 소리 미리 듣기`} key={word.word} onClick={() => play(word.audio)}>
               <KidsFigure word={word} size={64}/>
             </button>
-          ) : <span className="break-keep">아직 미리 들을 낱말이 없어요.</span>}
+          ) : <span className="break-keep" lang="en" aria-label="아직 미리 들을 낱말이 없어요.">No words yet</span>}
         </section>
       )}
       </section>)}</>}</div>{audioRecovery}</Sheet>}
