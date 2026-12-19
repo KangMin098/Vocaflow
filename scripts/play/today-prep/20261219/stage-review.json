@@ -1,0 +1,30 @@
+{
+ "kind": "play-slate-stage-review",
+ "generated_at": "2026-12-19T11:10:00.000Z",
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "scale": "play_slate_p500.stage 1~4(0 = 글 없는 책) · 꾸러미 level = stage+1. 원천 수준 대응은 apps/web/src/lib/play-factory/open-sea-stage.ts, 낱말 수 경계 145·320·740.",
+ "method": "원천 수준(library_seed_catalog.curation_meta reading_level·storyweaver.level)·word_count·쪽 글 전문을 읽고 문장 길이·어휘·본문 밖 쪽(출판사 소개·이해 질문) 비중을 보고 판정. 바꾼 책은 curation_metadata.play_slate_p500 에 stage_prev·stage·stage_basis(ai_text_review_20261219)·stage_review 키만 더함(조건부 갱신, stage_prev 없을 때만). 꾸러미는 fix-known-backup.json(tag relevel)에 옛 elements 백업 후 bundle-drain.mts relevel 로 새 draft revision.",
+ "items": [
+  { "id": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e", "title": "Mr Mkhize's quarters", "source": "african_storybook L5", "word_count": 679, "wc_stage": 3, "stage": 4, "decision": "keep 4", "why": "원천 ASB 5 → 4. 쪽당 45낱말 안팎의 긴 단락·대화, accusations·protests·overhears·disappointed·eventually 등 어휘 — 낱말 수(679)는 경계 740 바로 아래일 뿐 본문 난도는 4단계" },
+  { "id": "df514a71-9a30-4d25-be06-91000b96c385", "title": "Abike's day", "source": "african_storybook L5", "word_count": 582, "wc_stage": 3, "stage": 4, "decision": "keep 4", "why": "원천 ASB 5 → 4. 쪽마다 긴 단락과 수학 질문(rectangles·litres·altogether), 복문 많음" },
+  { "id": "7f38a7db-b3d9-495c-bd5c-e3490b52d908", "title": "How to help someone in water", "source": "african_storybook L5", "word_count": 177, "wc_stage": 2, "stage": 4, "decision": "keep 4", "why": "4쪽뿐이라 짧지만 쪽당 45낱말 조건문(If the person who needs help is too far away…)·rescue·drown·emergency·breathing·CPR 어휘 — 원천 수준과 문장 난도가 일치" },
+  { "id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9", "title": "Trees", "source": "lets_read L1", "word_count": 339, "wc_stage": 3, "stage": 1, "decision": "keep 1", "why": "이야기 본문은 'We use the leaves of a tree.' 같은 한 줄 반복(약 80낱말). 낱말 수는 끝의 이해 질문·출판사·후원 문구 때문에 부풀었다" },
+  { "id": "386316fb-2460-4342-afb1-8c7f080c7da9", "title": "Transport", "source": "lets_read L1", "word_count": 377, "wc_stage": 3, "stage": 1, "decision": "keep 1", "why": "'This is a bus.' 'I ride in a bus.' 반복 본문(약 90낱말). 낱말 수는 이해 질문·출판사·후원 문구 쪽 때문" },
+  { "id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b", "title": "The Moon and the Cap", "source": "lets_read L3", "word_count": 143, "wc_stage": 1, "stage": 3, "decision": "3 → 2", "why": "쪽당 13낱말, 'It blew my cap away.' 같은 짧은 과거 서술문·고빈도 낱말. 원천 LR3(중앙값 485낱말)보다 본문이 훨씬 쉽다. 과거 시제 이야기라 1단계보다는 2" },
+  { "id": "ada23d92-0008-4d36-817d-d9b263a6dc96", "title": "Sniffles", "source": "lets_read L5", "word_count": 310, "wc_stage": 2, "stage": 4, "decision": "4 → 3", "why": "이야기 부분(약 150낱말)은 'Sniffle, sniffle.' 반복 짧은 문장(2단계), 끝 2쪽 과학 설명(viruses·particles·utensils, 긴 복문)은 4단계 — 중간인 3" },
+  { "id": "7b4deb15-035a-4515-b3a7-69bc75e57524", "title": "The Nun", "source": "lets_read L4", "word_count": 248, "wc_stage": 2, "stage": 4, "decision": "keep 4", "why": "쪽당 35낱말 이상 긴 단락, rebels·ambitious·devoted·monastery·ceremony 등 추상 어휘와 성평등·종교 주제 — 원천 수준과 본문 난도 일치" },
+  { "id": "85a09f29-f626-488b-8bcf-a8536156989f", "title": "CHOCOLATE COMPETION", "source": "storyweaver L4", "word_count": 135, "wc_stage": 1, "stage": 4, "decision": "4 → 2", "why": "'ROUND AND YELLOW, 7 VOTES FOR HIM.' 같은 짧은 조각 문장·쉬운 낱말 — SW4 표기와 본문이 맞지 않는다. 경쟁·투표 구조와 participants·announcers 낱말이 있어 1보다 2", "quality_flag": "본문 전부 대문자 · 철자 오류 다수(COMPETION·PARTICIPENT·LOLIPOP·CLAPING·TOPPEST·HAS CAME) — 선정 유지 여부는 큐레이션에서 따로 보길 권함(이번에 제외하지 않음)" },
+  { "id": "cc836a33-e9ea-473c-a232-9a65862c4126", "title": "I Will Help You", "source": "lets_read L5", "word_count": 123, "wc_stage": 1, "stage": 4, "decision": "4 → 2", "why": "쪽당 8낱말의 짧은 대화('Please help me.' 'I will help you.'). 원천 LR5 와 본문이 크게 어긋난다. 도움을 주고받는 두 장면 구조라 1보다 2" },
+  { "id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d", "title": "Kaka and Munni: A Folktale from Punjab", "source": "lets_read L2", "word_count": 1155, "wc_stage": 4, "stage": 2, "decision": "2 → 4", "why": "쪽당 약 77낱말, 점점 길어지는 누적 반복 노래(This is Kaka here…)와 startled·refuse·monsoon·flurry·sickle·blacksmith·furnace·flung 등 어휘, 긴 복문. 원천 LR2 보다 본문이 훨씬 어렵다" }
+ ],
+ "changed": 5,
+ "kept": 6,
+ "bundles_releveled": [
+  { "id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b", "level": "4 → 3", "revision": "r1 → r2" },
+  { "id": "85a09f29-f626-488b-8bcf-a8536156989f", "level": "5 → 3", "revision": "r1 → r2" },
+  { "id": "cc836a33-e9ea-473c-a232-9a65862c4126", "level": "5 → 3", "revision": "r1 → r2" },
+  { "id": "ada23d92-0008-4d36-817d-d9b263a6dc96", "level": "5 → 4", "revision": "r1 → r2" },
+  { "id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d", "level": "3 → 5", "revision": "r1 → r2" }
+ ]
+}

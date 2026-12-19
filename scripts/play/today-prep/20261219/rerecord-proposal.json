@@ -1,0 +1,71 @@
+{
+ "kind": "rerecord-proposal",
+ "status": "draft — 요청 초안만. 유료 호출·queue.json 수정 없음. 실행은 사용자 승인(요청 수·범위 SHA) 뒤 기존 queue/cli.mjs 경로로.",
+ "generated_at": "2026-12-19T11:20:00.000Z",
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "checked_against": {
+  "queue": "scripts/kids/voice/queue/queue.json (읽기만, 2026-12-19 11시 UTC 기준)",
+  "draft_bundles": "play_book_bundles 최신 draft(읽기만)"
+ },
+ "summary": {
+  "paid_requests_needed": 2,
+  "paid_requests_max_with_retry": 4,
+  "audio_seconds_est": 10,
+  "note": "드론 q1-v2 · Clean Cat q1-v2/q2-v2 는 다른 세션이 2026-12-19 10:21 UTC 에 이미 녹음·검사 통과(재녹음 불필요). 남은 유료 항목은 How Do You Sleep? 의 Pula 두 클립뿐."
+ },
+ "items": [
+  {
+   "book_id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "what": "첫 문항 -v2",
+   "finding": "queue 요청 7a8794bb7748db36(lane fix) state=done · 2026-12-19T10:21:16Z sent · verdict pass(heard \"Which picture shows three drones above the rooftops?\"). 파일 apps/web/public/kids/media/voice-g1/book-questions/6e8b3442-1404-4172-865b-3dcd6c5848d9-q1-v2.wav 있음. 질문 글·삽화는 book-question-corrections.json(pages [3,10,8], answerPage 10).",
+   "paid_requests": 0,
+   "remaining_free_step": "draft r2 의 motto_questions[0] 은 아직 반려된 옛 q1.wav·옛 질문 글(\"…drone flying from roof to roof?\")을 가리킨다. q1-v2 글·promptAudio·선택지로 바꿔 끼우는 무료 연결(기존 publish/연결 경로, savePlayBundle submit=false)이 남음 — 이 슬라이스에서는 하지 않음(질문 연결은 다른 작업 범위)."
+  },
+  {
+   "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "what": "1·2번 삽화 문항 교체",
+   "finding": "queue 요청 8527db69b38b4abd state=done · 2026-12-19T10:21:39Z sent · q1-v2·q2-v2 verdict pass. 옛 q1/q2(2c1f29146e3a73f9)는 blocked(superseded after illustration review).",
+   "illustration_check": {
+    "how": "삽화 2·3·7·8(1부터 센 삽화 번호)을 내려받아 직접 봄",
+    "q1-v2": { "text": "Which picture shows the cat on a child's lap?", "pages": [3, 7, 2], "answerPage": 2, "ok": true, "why": "2=아이 무릎 위에 누운 고양이(본문 'sitting on the lap') · 3=창틀 위에서 기다리는 고양이 · 7=담 위로 뛰어오르는 고양이 — 오답 둘 다 무릎이 아님" },
+    "q2-v2": { "text": "Which picture shows the cat jumping?", "pages": [7, 2, 8], "answerPage": 7, "ok": true, "why": "7=공중에서 담으로 뛰는 고양이(본문 'I can jump') · 2=무릎 위 · 8=담 위에서 등을 세우고 선 고양이(산주가 놀림) — 뛰는 장면 아님" }
+   },
+   "new_text_needed": false,
+   "paid_requests": 0,
+   "remaining_free_step": "draft r1 에 motto_questions 가 아직 없음 — q1-v2·q2-v2·q3(기존 통과) 세 문항 연결은 무료(다른 작업 범위)."
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "title": "How Do You Sleep?",
+   "what": "Pula 발음(Paula 로 들림)",
+   "finding": "p11s1 \"How do you sleep, Pula?\" — clear 벌 두 번 transcript_mismatch(2026-12-17 heard \"How do you sleep, Paula?\"), story 벌은 drift_pitch 로 반려. 대기열에 같은 글 그대로 재시도 요청 f04b2eb1fdd7f5cf(clear)·6906e4e4fe82657f(story, 다른 문장 포함)가 queued — 글을 바꾸지 않고 다시 돌리면 같은 결과가 날 가능성이 높다.",
+   "cause_hypotheses": [
+    "TTS 가 낯선 이름 Pula 를 흔한 이름 Paula(/ˈpɔːlə/)로 읽음",
+    "TTS 는 바르게 읽었으나 받아 적기(전사) 모델이 익숙한 철자 Paula 로 적음 — sameSpeech 는 영어에서 정확 일치만 인정하므로 이 경우도 반려된다"
+   ],
+   "free_first_step": "scripts/kids/voice/queue/raw/2675c49b84c11174.wav(12-17 clear 시도, 첫 조각이 p11s1)를 사람(또는 별도 AI 청취 검수 ai_review)이 먼저 들어 1·2 중 어느 쪽인지 가른다. 2번이면 재녹음 없이 검사 쪽 이름 허용(아래 checker_alias)만으로 통과시킬 수 있다.",
+   "pronunciation": {
+    "target": "Pula = 세츠와나·소토어 낱말(‘비’), /ˈpuːlə/ ~ /ˈpʊla/, 'POO-lah'(pool + ah). Paula /ˈpɔːlə/ 와 첫 모음이 다르다.",
+    "method_A_say_as": {
+     "how": "narration-directions 의 이 책 say_as 에 { word: \"Pula\", say: \"Poola\" } 를 넣고 p11s1 의 say_text 를 \"How do you sleep, Poola?\" 로(화면 글 text 는 원문 Pula 그대로). 기존 계약(SayAs·say_text)과 textCheck 의 say_as_unapplied 검사를 그대로 쓰는 방법.",
+     "alt_respellings": ["Poola", "Pooh-la"],
+     "risk": "받아 적기가 Poola/Pula/Paula 어느 것으로 적을지 불확실 — 검사 기대글이 say_text 이므로 Poola 로 적혀야 통과. 하이픈 표기(Pooh-la)는 쉼이 생길 수 있어 2순위."
+    },
+    "method_B_style": {
+     "how": "speech_metadata.style 에 한 줄 추가: \"The name Pula is said POO-lah, rhyming with hula — not Paula.\"",
+     "risk": "말투 지시가 소리로 새어 나올 수 있음(tts-checks 의 leak 검사가 pronounce·rhym 을 잡는다). A 보다 후순위."
+    },
+    "checker_alias": "어느 방법이든 verify 의 transcript 비교가 say_as 를 알아야 안정적이다: 기대글에 Pula↔Poola 를 같은 말로 보는 별칭(say_as 의 word·say 양쪽 허용). scripts/kids/voice/queue/verify.mjs 는 다른 에이전트가 쓰는 중이라 이 초안에서는 고치지 않음 — 실행 전 선행 작업으로 제안."
+   },
+   "requests": [
+    { "draft_id": "pula-clear-v2", "segment": "narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s1-clear", "voice": "Sulafat", "set": "clear", "text_display": "How do you sleep, Pula?", "say_text": "How do you sleep, Poola?", "seconds_est": 4.6, "replaces_queued": "f04b2eb1fdd7f5cf" },
+    { "draft_id": "pula-story-v2", "segment": "narr/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/p11s1-story", "voice": "Sulafat", "set": "story", "text_display": "How do you sleep, Pula?", "say_text": "How do you sleep, Poola?", "seconds_est": 5, "note": "6906e4e4fe82657f 묶음 안의 p11s1-story 조각만 say_text 를 바꿔 보낸다(나머지 조각은 그대로)" }
+   ],
+   "paid_requests": 2,
+   "paid_requests_max_with_retry": 4
+  }
+ ]
+}
