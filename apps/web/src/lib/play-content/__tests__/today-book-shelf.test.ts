@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { bundleToTodayBook, todayBookShelf, type ShelfBook, type ShelfBundleRow } from '../today-book-shelf'
 import { pickTodayBook } from '../book-reads'
+import spreads from '../biryani-spreads.json'
 
 const q = (answer: string) => ({ promptAudio: '/a/q.wav', prompt: 'Which?', choices: [{ image: answer, imageAlt: 'a' }, { image: '/x/other.webp', imageAlt: 'b' }], answer })
 const elements = (over: Record<string, unknown> = {}) => ({
@@ -14,6 +15,30 @@ const elements = (over: Record<string, unknown> = {}) => ({
 const book: ShelfBook = { id: 'b1', title: 'Cat Book', illustrations: [{ idx: 1, url: '/i/2.webp', alt: 'cat running' }, { idx: 0, url: '/i/1.webp', alt: 'a cat' }] }
 const row = (over: Partial<ShelfBundleRow> = {}): ShelfBundleRow => ({ book_id: 'b1', status: 'approved', elements: elements(), ...over })
 const NOW = new Date('2026-12-14T00:00:00Z')
+
+describe('reviewed V2 picture mappings', () => {
+  const narration_v2 = { schema: 'vocaflow/play-narration@2', direction: {}, sentences: [] }
+  it('pairs each Biryani text page with its facing illustration only for the reviewed edition', () => {
+    const b = { ...book, id: spreads.bookId, illustrations: spreads.files.map((file, idx) =>
+      ({ idx, url: '/art/' + file, alt: idx === 0 || idx % 2 ? 'story' : '' })) }
+    const r = row({ book_id: b.id, elements: elements({ narration_v2 }) })
+    expect(bundleToTodayBook(r, b)?.pages.map(p => p.image)).toEqual([b.illustrations[0].url, b.illustrations[2].url])
+    b.illustrations[2].url = '/new.jpg'
+    expect(bundleToTodayBook(r, b)).toBeNull()
+  })
+  it('binds wordless narration to reviewed scenes and refuses mismatched descriptions', () => {
+    const b = { ...book, illustrations: [0, 1, 2, 3, 4].map(idx => ({ idx, url: '/art/' + idx })) }
+    const scenes = [2, 3, 4].map((illustration, i) => ({ illustration, words: ['cat'], describe_en: ['A cat.', 'The cat runs.', 'The cat rests.'][i] }))
+    const r = row({ elements: elements({ narration_v2,
+      wordless: { version: 1, scenes, judged: { kind: 'human', at: NOW.toISOString(), images_viewed: true } },
+      narration: scenes.map((_, i) => ({ page: i + 1, audio: '/a/voice.wav' })),
+      page_words: scenes.map((s, i) => ({ page: i + 1, text: s.describe_en, words: s.words })),
+    }) })
+    expect(bundleToTodayBook(r, b)?.pages.map(p => p.image)).toEqual(['/art/2', '/art/3', '/art/4'])
+    scenes[0].describe_en = 'Another cat.'
+    expect(bundleToTodayBook(r, b)).toBeNull()
+  })
+})
 
 describe('bundleToTodayBook', () => {
   it('carries only the matching, hash-bound sentence audio and protects early clear playback', () => {

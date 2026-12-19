@@ -1,0 +1,4307 @@
+{
+ "ai_model": "GPT-6",
+ "review": "ai_review",
+ "paid_scope": false,
+ "items": [
+  {
+   "bookId": "6d28e2d2-6f21-4112-bab1-fc530c664a09",
+   "title": "Joanna’s Grannies",
+   "bundle_sha": "3d4d5a8f8e4e5344605e9fe44b68a3dd3e59088d8936385b7ab8a996de094620",
+   "mode": "printed_answer",
+   "hold": null,
+   "images": [
+    {
+     "page": 1,
+     "idx": 0
+    },
+    {
+     "page": 2,
+     "idx": 1
+    },
+    {
+     "page": 3,
+     "idx": 2
+    },
+    {
+     "page": 4,
+     "idx": 3
+    },
+    {
+     "page": 5,
+     "idx": 4
+    },
+    {
+     "page": 6,
+     "idx": 5
+    },
+    {
+     "page": 7,
+     "idx": 6
+    },
+    {
+     "page": 8,
+     "idx": 7
+    },
+    {
+     "page": 9,
+     "idx": 8
+    },
+    {
+     "page": 10,
+     "idx": 9
+    },
+    {
+     "page": 11,
+     "idx": 10
+    },
+    {
+     "page": 12,
+     "idx": 11
+    }
+   ],
+   "materials": {
+    "page_words": [
+     {
+      "page": 1,
+      "text": "I have two grannies.",
+      "words": [
+       "i",
+       "have",
+       "two",
+       "grannies"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "Granny Jo",
+      "words": [
+       "granny",
+       "jo"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "Granny Anna",
+      "words": [
+       "granny",
+       "anna"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Farmer granny",
+      "words": [
+       "farmer",
+       "granny"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "Soccer granny",
+      "words": [
+       "soccer",
+       "granny"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Bicycle granny",
+      "words": [
+       "bicycle",
+       "granny"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "Taxi granny",
+      "words": [
+       "taxi",
+       "granny"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "Singing granny",
+      "words": [
+       "singing",
+       "granny"
+      ]
+     },
+     {
+      "page": 9,
+      "text": "Dancing granny",
+      "words": [
+       "dancing",
+       "granny"
+      ]
+     },
+     {
+      "page": 10,
+      "text": "Granny Jo and Granny Anna come to tea.",
+      "words": [
+       "granny",
+       "jo",
+       "and",
+       "anna",
+       "come",
+       "to",
+       "tea"
+      ]
+     },
+     {
+      "page": 11,
+      "text": "I sit in the middle.",
+      "words": [
+       "i",
+       "sit",
+       "in",
+       "the",
+       "middle"
+      ]
+     },
+     {
+      "page": 12,
+      "text": "There’s a bit of each granny in me.",
+      "words": [
+       "there's",
+       "a",
+       "bit",
+       "of",
+       "each",
+       "granny",
+       "in",
+       "me"
+      ]
+     }
+    ],
+    "guardian": {
+     "talkKo": "두 할머니와 함께라면 어떤 놀이를 하고 싶나요?",
+     "missionKo": "가족의 취미를 몸으로 표현하고 서로 맞혀 봐요."
+    },
+    "retell": [
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+      "imageAlt": "A granny has a soccer ball by her foot.",
+      "keywords": [
+       "soccer",
+       "granny"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+      "imageAlt": "A granny rides a bicycle with a basket.",
+      "keywords": [
+       "bicycle",
+       "granny"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+      "imageAlt": "A granny sings with musical notes above her head.",
+      "keywords": [
+       "singing",
+       "granny"
+      ]
+     }
+    ],
+    "patterns": [
+     {
+      "frame": "I ___ in the middle.",
+      "slot": [
+       "sit",
+       "have tea"
+      ]
+     }
+    ],
+    "allowed_sentences": [
+     "I sit in the middle.",
+     "I have tea in the middle.",
+     "I have two grannies."
+    ]
+   },
+   "questions": [
+    {
+     "prompt": "Which picture shows a granny with a soccer ball?",
+     "evidence": "Soccer granny",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+       "imageAlt": "A granny has a soccer ball by her foot.",
+       "idx": 4,
+       "sha256": "eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+       "imageAlt": "A granny rides a bicycle with a basket.",
+       "idx": 5,
+       "sha256": "c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b",
+       "text_page": 6
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+       "imageAlt": "A granny sings with musical notes above her head.",
+       "idx": 7,
+       "sha256": "ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a",
+       "text_page": 8
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows a granny riding a bicycle?",
+     "evidence": "Bicycle granny",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+       "imageAlt": "A granny has a soccer ball by her foot.",
+       "idx": 4,
+       "sha256": "eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+       "imageAlt": "A granny sings with musical notes above her head.",
+       "idx": 7,
+       "sha256": "ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+       "imageAlt": "A granny rides a bicycle with a basket.",
+       "idx": 5,
+       "sha256": "c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b",
+       "text_page": 6
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows a granny singing with music notes above her?",
+     "evidence": "Singing granny",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b.webp",
+       "imageAlt": "A granny rides a bicycle with a basket.",
+       "idx": 5,
+       "sha256": "c97a7d335a87689cc54aee53786f9cdd2003f99b9c970f1a1d9327a507b8a04b",
+       "text_page": 6
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a.webp",
+       "imageAlt": "A granny sings with musical notes above her head.",
+       "idx": 7,
+       "sha256": "ab7168d611312c1631de0a782aeb03802c105b4be0aa1e9e53687e2884540b0a",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/joannas-grannies/eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506.webp",
+       "imageAlt": "A granny has a soccer ball by her foot.",
+       "idx": 4,
+       "sha256": "eac9dcabfc7c3cb73ad3f09bd9d231d11c3f12124500be8c9ef37764c06b3506",
+       "text_page": 5
+      }
+     ]
+    }
+   ],
+   "direction": {
+    "schema": "vocaflow/play-narration@2",
+    "book_id": "6d28e2d2-6f21-4112-bab1-fc530c664a09",
+    "title": "Joanna’s Grannies",
+    "flavor": "everyday",
+    "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+    "narrator": "warm",
+    "pace": "slow",
+    "characters": [],
+    "sentences": [
+     {
+      "id": "p01s1",
+      "page": 1,
+      "text": "I have two grannies.",
+      "say_text": "I have two grannies.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s1",
+      "page": 2,
+      "text": "Granny Jo",
+      "say_text": "Granny Jo",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s1",
+      "page": 3,
+      "text": "Granny Anna",
+      "say_text": "Granny Anna",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s1",
+      "page": 4,
+      "text": "Farmer granny",
+      "say_text": "Farmer granny",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s1",
+      "page": 5,
+      "text": "Soccer granny",
+      "say_text": "Soccer granny",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s1",
+      "page": 6,
+      "text": "Bicycle granny",
+      "say_text": "Bicycle granny",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s1",
+      "page": 7,
+      "text": "Taxi granny",
+      "say_text": "Taxi granny",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s1",
+      "page": 8,
+      "text": "Singing granny",
+      "say_text": "Singing granny",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p09s1",
+      "page": 9,
+      "text": "Dancing granny",
+      "say_text": "Dancing granny",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p10s1",
+      "page": 10,
+      "text": "Granny Jo and Granny Anna come to tea.",
+      "say_text": "Granny Jo and Granny Anna come to tea.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p11s1",
+      "page": 11,
+      "text": "I sit in the middle.",
+      "say_text": "I sit in the middle.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p12s1",
+      "page": 12,
+      "text": "There’s a bit of each granny in me.",
+      "say_text": "There’s a bit of each granny in me.",
+      "kind": "statement",
+      "speaker": "narrator"
+     }
+    ],
+    "refrains": [],
+    "say_as": [],
+    "grade": "B",
+    "status": "draft",
+    "drafted_by": "auto"
+   },
+   "independent_review": {
+    "kind": "ai_review",
+    "scope": "manuscript_and_images",
+    "verdict": "pass",
+    "audio_checked": false,
+    "reason_ko": "정렬된 세 보기 모두 축구공·자전거·음표가 분명하며 가로 태블릿 검증에서 글자 단서가 보이지 않는다."
+   }
+  },
+  {
+   "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "title": "Dudu’s Hat",
+   "bundle_sha": "6106229e4d7df39c1537b8c79e78c423f3d8cdfc03ca04d04f73f7886c73f962",
+   "mode": "printed_answer",
+   "hold": null,
+   "images": [
+    {
+     "page": 1,
+     "idx": 0
+    },
+    {
+     "page": 2,
+     "idx": 1
+    },
+    {
+     "page": 3,
+     "idx": 2
+    },
+    {
+     "page": 4,
+     "idx": 3
+    },
+    {
+     "page": 5,
+     "idx": 4
+    },
+    {
+     "page": 6,
+     "idx": 5
+    },
+    {
+     "page": 7,
+     "idx": 6
+    },
+    {
+     "page": 8,
+     "idx": 7
+    },
+    {
+     "page": 9,
+     "idx": 8
+    },
+    {
+     "page": 10,
+     "idx": 9
+    },
+    {
+     "page": 11,
+     "idx": 11
+    }
+   ],
+   "materials": {
+    "page_words": [
+     {
+      "page": 1,
+      "text": "“Hey, Dudu,” Dumisani says. “I bet you can’t throw your hat through that window.”",
+      "words": [
+       "hey",
+       "dudu",
+       "dumisani",
+       "says",
+       "i",
+       "bet",
+       "you",
+       "can't",
+       "throw",
+       "your",
+       "hat",
+       "through",
+       "that",
+       "window"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "Dudu looks up at the open window. It’s so high up the classroom wall, she can’t see what’s on the other side.",
+      "words": [
+       "dudu",
+       "looks",
+       "up",
+       "at",
+       "the",
+       "open",
+       "window",
+       "it's",
+       "so",
+       "high",
+       "classroom",
+       "wall",
+       "she",
+       "can't",
+       "see",
+       "what's",
+       "on",
+       "other",
+       "side"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "“OK,” says Dudu. “I’ll count to three.” They take their hats off and stand ready. “One...” says Dudu slowly, “two”... “THREE!”",
+      "words": [
+       "ok",
+       "says",
+       "dudu",
+       "i'll",
+       "count",
+       "to",
+       "three",
+       "they",
+       "take",
+       "their",
+       "hats",
+       "off",
+       "and",
+       "stand",
+       "ready",
+       "one",
+       "slowly",
+       "two"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Dudu and Dumisani throw their hats towards the window. Dudu’s hat lands softly against the wall and slides down onto the shelf underneath. But Dumisani’s hat gets close. It hits the windowsill and rebounds, turning three times in the air before coming to rest on the head of the stuffed rhino below.",
+      "words": [
+       "dudu",
+       "and",
+       "dumisani",
+       "throw",
+       "their",
+       "hats",
+       "towards",
+       "the",
+       "window",
+       "dudu's",
+       "hat",
+       "lands",
+       "softly",
+       "against",
+       "wall",
+       "slides",
+       "down",
+       "onto",
+       "shelf",
+       "underneath",
+       "but",
+       "dumisani's",
+       "gets",
+       "close",
+       "it",
+       "hits",
+       "windowsill",
+       "rebounds",
+       "turning",
+       "three",
+       "times",
+       "in",
+       "air",
+       "before",
+       "coming",
+       "to",
+       "rest",
+       "on",
+       "head",
+       "of",
+       "stuffed",
+       "rhino",
+       "below"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy. “Again!” she says.",
+      "words": [
+       "dudu",
+       "and",
+       "dumisani",
+       "laugh",
+       "so",
+       "hard",
+       "has",
+       "to",
+       "hold",
+       "her",
+       "tummy",
+       "again",
+       "she",
+       "says"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "The friends fetch their hats, and Dumisani counts, “One, two, three!” Dumisani’s hat sails through the air, makes it past the windowsill, bumps against the frame and falls through the window. “YES!” he shouts. Dudu’s hat is on the shelf again.",
+      "words": [
+       "the",
+       "friends",
+       "fetch",
+       "their",
+       "hats",
+       "and",
+       "dumisani",
+       "counts",
+       "one",
+       "two",
+       "three",
+       "dumisani's",
+       "hat",
+       "sails",
+       "through",
+       "air",
+       "makes",
+       "it",
+       "past",
+       "windowsill",
+       "bumps",
+       "against",
+       "frame",
+       "falls",
+       "window",
+       "yes",
+       "he",
+       "shouts",
+       "dudu's",
+       "is",
+       "on",
+       "shelf",
+       "again"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "“Do it again,” Dumisani says to Dudu. Dudu gets her hat, balls it up in her hand and squints at the window. “One, two, three,” says Dumisani, and Dudu throws. But her hat bounces off the windowsill and slides down the wall again. “Again” says Dumisani.",
+      "words": [
+       "do",
+       "it",
+       "again",
+       "dumisani",
+       "says",
+       "to",
+       "dudu",
+       "gets",
+       "her",
+       "hat",
+       "balls",
+       "up",
+       "in",
+       "hand",
+       "and",
+       "squints",
+       "at",
+       "the",
+       "window",
+       "one",
+       "two",
+       "three",
+       "throws",
+       "but",
+       "bounces",
+       "off",
+       "windowsill",
+       "slides",
+       "down",
+       "wall"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "“Uh uh,” says Dudu. “Let’s go outside to the swings.” She fetches her hat and puts it firmly on her head. “Ah, please, Dudu?” says Dumisani. “Here, I’ll help you.”",
+      "words": [
+       "uh",
+       "says",
+       "dudu",
+       "let's",
+       "go",
+       "outside",
+       "to",
+       "the",
+       "swings",
+       "she",
+       "fetches",
+       "her",
+       "hat",
+       "and",
+       "puts",
+       "it",
+       "firmly",
+       "on",
+       "head",
+       "ah",
+       "please",
+       "dumisani",
+       "here",
+       "i'll",
+       "help",
+       "you"
+      ]
+     },
+     {
+      "page": 9,
+      "text": "He takes Dudu’s hat from her head, balls it up, and puts it in her hand. “Point your other hand at the window,” he says. “Now throw from your shoulder.” Dudu takes a deep breath and throws. Her hat swoops up, opens like a gliding bird, flies through the window, and disappears.",
+      "words": [
+       "he",
+       "takes",
+       "dudu's",
+       "hat",
+       "from",
+       "her",
+       "head",
+       "balls",
+       "it",
+       "up",
+       "and",
+       "puts",
+       "in",
+       "hand",
+       "point",
+       "your",
+       "other",
+       "at",
+       "the",
+       "window",
+       "says",
+       "now",
+       "throw",
+       "shoulder",
+       "dudu",
+       "a",
+       "deep",
+       "breath",
+       "throws",
+       "swoops",
+       "opens",
+       "like",
+       "gliding",
+       "bird",
+       "flies",
+       "through",
+       "disappears"
+      ]
+     },
+     {
+      "page": 10,
+      "text": "“Yes!” Dudu and Dumisani shout, lifting their arms in victory.",
+      "words": [
+       "yes",
+       "dudu",
+       "and",
+       "dumisani",
+       "shout",
+       "lifting",
+       "their",
+       "arms",
+       "in",
+       "victory"
+      ]
+     },
+     {
+      "page": 11,
+      "text": "“TEACHER!” Dudu shouts to Teacher Lethabo. “Our hats fell out the window!”",
+      "words": [
+       "teacher",
+       "dudu",
+       "shouts",
+       "to",
+       "lethabo",
+       "our",
+       "hats",
+       "fell",
+       "out",
+       "the",
+       "window"
+      ]
+     }
+    ],
+    "guardian": {
+     "talkKo": "두두가 모자를 던지기 전에 친구가 어떤 도움을 줬지?",
+     "missionKo": "말랑한 양말을 뭉쳐 바닥에 놓은 바구니에 번갈아 넣어 봐."
+    },
+    "retell": [
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/8cbcf12e69f9c2675d0c387f2a50d7f53f052bb9ce4430b764e6a7048270f837.webp",
+      "imageAlt": "A blue hat rests on a toy rhino beside another hat",
+      "keywords": [
+       "hat",
+       "rhino"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/7cb7de27ae72fa1b025c23995ddba6ac67e434f542b73a167bba6e81a296f6e8.webp",
+      "imageAlt": "A girl pulls a blue hat onto her head with both hands",
+      "keywords": [
+       "head",
+       "hand"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8.webp",
+      "imageAlt": "Both children smile with eyes shut and arms spread wide",
+      "keywords": [
+       "friends",
+       "arms"
+      ]
+     }
+    ],
+    "patterns": [
+     {
+      "frame": "They ___ their hats.",
+      "slot": [
+       "throw",
+       "fetch"
+      ]
+     }
+    ],
+    "allowed_sentences": [
+     "They take their hats off.",
+     "The friends fetch their hats.",
+     "Dudu takes a deep breath."
+    ]
+   },
+   "questions": [
+    {
+     "prompt": "Which picture shows a hat on the rhino's head?",
+     "evidence": "head of the stuffed rhino",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/8cbcf12e69f9c2675d0c387f2a50d7f53f052bb9ce4430b764e6a7048270f837.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8.webp",
+       "imageAlt": "Both children smile with eyes shut and arms spread wide",
+       "idx": 9,
+       "sha256": "90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8",
+       "text_page": 10
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/8cbcf12e69f9c2675d0c387f2a50d7f53f052bb9ce4430b764e6a7048270f837.webp",
+       "imageAlt": "A blue hat rests on a toy rhino beside another hat",
+       "idx": 3,
+       "sha256": "8cbcf12e69f9c2675d0c387f2a50d7f53f052bb9ce4430b764e6a7048270f837",
+       "text_page": 4
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/91ff1c5e6f5d158d5bf095b37b84e7d5eab251a50dab1c5b6585c1d9aeb7867d.webp",
+       "imageAlt": "Two children in blue hats stand below a high window",
+       "idx": 1,
+       "sha256": "91ff1c5e6f5d158d5bf095b37b84e7d5eab251a50dab1c5b6585c1d9aeb7867d",
+       "text_page": 2
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows a girl putting her hat on?",
+     "evidence": "puts it firmly on her head",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/7cb7de27ae72fa1b025c23995ddba6ac67e434f542b73a167bba6e81a296f6e8.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/7cb7de27ae72fa1b025c23995ddba6ac67e434f542b73a167bba6e81a296f6e8.webp",
+       "imageAlt": "A girl pulls a blue hat onto her head with both hands",
+       "idx": 7,
+       "sha256": "7cb7de27ae72fa1b025c23995ddba6ac67e434f542b73a167bba6e81a296f6e8",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/ae4afb0181c9e87322a9d0d8da7768dde561831eaed661ba742866cc4318b2be.webp",
+       "imageAlt": "Both children hold blue hats in front of them",
+       "idx": 2,
+       "sha256": "ae4afb0181c9e87322a9d0d8da7768dde561831eaed661ba742866cc4318b2be",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/73b69a5493a166940bcc653c1bac6e3ebeddc095b83ab14ace28d4c1b677c3a9.webp",
+       "imageAlt": "Two wide-eyed children call out with one hand raised each",
+       "idx": 11,
+       "sha256": "73b69a5493a166940bcc653c1bac6e3ebeddc095b83ab14ace28d4c1b677c3a9",
+       "text_page": 11
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows both friends cheering with their eyes closed?",
+     "evidence": "lifting their arms in victory",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8.webp",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/91ff1c5e6f5d158d5bf095b37b84e7d5eab251a50dab1c5b6585c1d9aeb7867d.webp",
+       "imageAlt": "Two children in blue hats stand below a high window",
+       "idx": 1,
+       "sha256": "91ff1c5e6f5d158d5bf095b37b84e7d5eab251a50dab1c5b6585c1d9aeb7867d",
+       "text_page": 2
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/73b69a5493a166940bcc653c1bac6e3ebeddc095b83ab14ace28d4c1b677c3a9.webp",
+       "imageAlt": "Two wide-eyed children call out with one hand raised each",
+       "idx": 11,
+       "sha256": "73b69a5493a166940bcc653c1bac6e3ebeddc095b83ab14ace28d4c1b677c3a9",
+       "text_page": 11
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/dudus-hat/90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8.webp",
+       "imageAlt": "Both children smile with eyes shut and arms spread wide",
+       "idx": 9,
+       "sha256": "90adbf7f61b367af265014fc457b3c918d20d22009cc14fe125d1a42f3280eb8",
+       "text_page": 10
+      }
+     ]
+    }
+   ],
+   "direction": {
+    "schema": "vocaflow/play-narration@2",
+    "book_id": "38ceb721-7061-417e-a224-bafe783e78ba",
+    "title": "Dudu’s Hat",
+    "flavor": "counting",
+    "line": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear.",
+    "narrator": "warm",
+    "pace": "slow",
+    "characters": [
+     {
+      "id": "c1",
+      "name": "인물 1",
+      "voice": "Puck"
+     },
+     {
+      "id": "c2",
+      "name": "인물 2",
+      "voice": "Leda"
+     },
+     {
+      "id": "c3",
+      "name": "인물 3",
+      "voice": "Zephyr"
+     }
+    ],
+    "sentences": [
+     {
+      "id": "p01s1",
+      "page": 1,
+      "text": "“Hey, Dudu,” Dumisani says.",
+      "say_text": "“Hey, Dudu,” Dumisani says.",
+      "kind": "statement",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p01s2",
+      "page": 1,
+      "text": "“I bet you can’t throw your hat through that window.”",
+      "say_text": "“I bet you can’t throw your hat through that window.”",
+      "kind": "statement",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p02s1",
+      "page": 2,
+      "text": "Dudu looks up at the open window.",
+      "say_text": "Dudu looks up at the open window.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s2",
+      "page": 2,
+      "text": "It’s so high up the classroom wall, she can’t see what’s on the other side.",
+      "say_text": "It’s so high up the classroom wall, she can’t see what’s on the other side.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s1",
+      "page": 3,
+      "text": "“OK,” says Dudu.",
+      "say_text": "“OK,” says Dudu.",
+      "kind": "statement",
+      "speaker": "c3",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p03s2",
+      "page": 3,
+      "text": "“I’ll count to three.”",
+      "say_text": "“I’ll count to three.”",
+      "kind": "statement",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p03s3",
+      "page": 3,
+      "text": "They take their hats off and stand ready.",
+      "say_text": "They take their hats off and stand ready.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s4",
+      "page": 3,
+      "text": "“One...”",
+      "say_text": "“One...”",
+      "kind": "statement",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p03s5",
+      "page": 3,
+      "text": "says Dudu slowly, “two”...",
+      "say_text": "says Dudu slowly, “two”...",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s6",
+      "page": 3,
+      "text": "“THREE!”",
+      "say_text": "“THREE!”",
+      "kind": "exclaim",
+      "speaker": "c3",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p04s1",
+      "page": 4,
+      "text": "Dudu and Dumisani throw their hats towards the window.",
+      "say_text": "Dudu and Dumisani throw their hats towards the window.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s2",
+      "page": 4,
+      "text": "Dudu’s hat lands softly against the wall and slides down onto the shelf underneath.",
+      "say_text": "Dudu’s hat lands softly against the wall and slides down onto the shelf underneath.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s3",
+      "page": 4,
+      "text": "But Dumisani’s hat gets close.",
+      "say_text": "But Dumisani’s hat gets close.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s4",
+      "page": 4,
+      "text": "It hits the windowsill and rebounds, turning three times in the air before coming to rest on the head of the stuffed rhino below.",
+      "say_text": "It hits the windowsill and rebounds, turning three times in the air before coming to rest on the head of the stuffed rhino below.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s1",
+      "page": 5,
+      "text": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy.",
+      "say_text": "Dudu and Dumisani laugh so hard, Dudu has to hold her tummy.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s2",
+      "page": 5,
+      "text": "“Again!”",
+      "say_text": "“Again!”",
+      "kind": "exclaim",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s3",
+      "page": 5,
+      "text": "she says.",
+      "say_text": "she says.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s1",
+      "page": 6,
+      "text": "The friends fetch their hats, and Dumisani counts, “One, two, three!”",
+      "say_text": "The friends fetch their hats, and Dumisani counts, “One, two, three!”",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p06s2",
+      "page": 6,
+      "text": "Dumisani’s hat sails through the air, makes it past the windowsill, bumps against the frame and falls through the window.",
+      "say_text": "Dumisani’s hat sails through the air, makes it past the windowsill, bumps against the frame and falls through the window.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s3",
+      "page": 6,
+      "text": "“YES!”",
+      "say_text": "“YES!”",
+      "kind": "exclaim",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s4",
+      "page": 6,
+      "text": "he shouts.",
+      "say_text": "he shouts.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s5",
+      "page": 6,
+      "text": "Dudu’s hat is on the shelf again.",
+      "say_text": "Dudu’s hat is on the shelf again.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s1",
+      "page": 7,
+      "text": "“Do it again,” Dumisani says to Dudu.",
+      "say_text": "“Do it again,” Dumisani says to Dudu.",
+      "kind": "statement",
+      "speaker": "c3",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p07s2",
+      "page": 7,
+      "text": "Dudu gets her hat, balls it up in her hand and squints at the window.",
+      "say_text": "Dudu gets her hat, balls it up in her hand and squints at the window.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s3",
+      "page": 7,
+      "text": "“One, two, three,” says Dumisani, and Dudu throws.",
+      "say_text": "“One, two, three,” says Dumisani, and Dudu throws.",
+      "kind": "statement",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p07s4",
+      "page": 7,
+      "text": "But her hat bounces off the windowsill and slides down the wall again.",
+      "say_text": "But her hat bounces off the windowsill and slides down the wall again.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s5",
+      "page": 7,
+      "text": "“Again” says Dumisani.",
+      "say_text": "“Again” says Dumisani.",
+      "kind": "statement",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s1",
+      "page": 8,
+      "text": "“Uh uh,” says Dudu.",
+      "say_text": "“Uh uh,” says Dudu.",
+      "kind": "statement",
+      "speaker": "c3",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s2",
+      "page": 8,
+      "text": "“Let’s go outside to the swings.”",
+      "say_text": "“Let’s go outside to the swings.”",
+      "kind": "statement",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s3",
+      "page": 8,
+      "text": "She fetches her hat and puts it firmly on her head.",
+      "say_text": "She fetches her hat and puts it firmly on her head.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s4",
+      "page": 8,
+      "text": "“Ah, please, Dudu?”",
+      "say_text": "“Ah, please, Dudu?”",
+      "kind": "yesno",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s5",
+      "page": 8,
+      "text": "says Dumisani.",
+      "say_text": "says Dumisani.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s6",
+      "page": 8,
+      "text": "“Here, I’ll help you.”",
+      "say_text": "“Here, I’ll help you.”",
+      "kind": "statement",
+      "speaker": "c3",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p09s1",
+      "page": 9,
+      "text": "He takes Dudu’s hat from her head, balls it up, and puts it in her hand.",
+      "say_text": "He takes Dudu’s hat from her head, balls it up, and puts it in her hand.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p09s2",
+      "page": 9,
+      "text": "“Point your other hand at the window,” he says.",
+      "say_text": "“Point your other hand at the window,” he says.",
+      "kind": "statement",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p09s3",
+      "page": 9,
+      "text": "“Now throw from your shoulder.”",
+      "say_text": "“Now throw from your shoulder.”",
+      "kind": "statement",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p09s4",
+      "page": 9,
+      "text": "Dudu takes a deep breath and throws.",
+      "say_text": "Dudu takes a deep breath and throws.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p09s5",
+      "page": 9,
+      "text": "Her hat swoops up, opens like a gliding bird, flies through the window, and disappears.",
+      "say_text": "Her hat swoops up, opens like a gliding bird, flies through the window, and disappears.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p10s1",
+      "page": 10,
+      "text": "“Yes!”",
+      "say_text": "“Yes!”",
+      "kind": "exclaim",
+      "speaker": "c3",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p10s2",
+      "page": 10,
+      "text": "Dudu and Dumisani shout, lifting their arms in victory.",
+      "say_text": "Dudu and Dumisani shout, lifting their arms in victory.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p11s1",
+      "page": 11,
+      "text": "“TEACHER!”",
+      "say_text": "“TEACHER!”",
+      "kind": "exclaim",
+      "speaker": "c1",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p11s2",
+      "page": 11,
+      "text": "Dudu shouts to Teacher Lethabo.",
+      "say_text": "Dudu shouts to Teacher Lethabo.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p11s3",
+      "page": 11,
+      "text": "“Our hats fell out the window!”",
+      "say_text": "“Our hats fell out the window!”",
+      "kind": "exclaim",
+      "speaker": "c2",
+      "style": "Answering happily in its own voice."
+     }
+    ],
+    "refrains": [],
+    "say_as": [],
+    "grade": "B",
+    "status": "draft",
+    "drafted_by": "auto"
+   },
+   "independent_review": {
+    "kind": "ai_review",
+    "scope": "manuscript_and_images",
+    "verdict": "pass",
+    "audio_checked": false,
+    "reason_ko": "코뿔소 모자·양손·두 아이 표정이 선명하고 가로 태블릿 검증에서 인쇄된 정답이 보이지 않는다."
+   }
+  },
+  {
+   "bookId": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+   "title": "Dum Dum-a-Dum Biryani!",
+   "bundle_sha": "53b7f069041b57665871f2549d2cc4d681816336f91da623c9b4b929d38a66d9",
+   "mode": "facing_page",
+   "hold": null,
+   "images": [
+    {
+     "page": 1,
+     "idx": 0
+    },
+    {
+     "page": 2,
+     "idx": 2
+    },
+    {
+     "page": 3,
+     "idx": 4
+    },
+    {
+     "page": 4,
+     "idx": 6
+    },
+    {
+     "page": 5,
+     "idx": 8
+    },
+    {
+     "page": 6,
+     "idx": 10
+    },
+    {
+     "page": 7,
+     "idx": 12
+    },
+    {
+     "page": 8,
+     "idx": 14
+    }
+   ],
+   "materials": {
+    "page_words": [
+     {
+      "page": 1,
+      "text": "Dum Dum-a-Dum Biryani! Author: Gayathri Tirthapura Illustrator: Kabini Amin",
+      "words": [
+       "dum",
+       "a",
+       "biryani",
+       "author",
+       "gayathri",
+       "tirthapura",
+       "illustrator",
+       "kabini",
+       "amin"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "Basha and his sister Sainabi live in Hyderabad with their parents. Basha loves food. What he loves more is to cook food. He helps his Ammi in the kitchen everyday. He likes to watch her hands as they chop the brightly-coloured vegetables — plump red tomatoes, crisp green capsicums, firm orange carrots, fleshy pink onions... \"Mmmm!\" Basha loves the tempting aromas that swirl around Ammi's kitchen as the dhals, rice, vegetables, meat, and spices change colour on the stove. He hopes that Ammi will give him a chance to cook a dish on his own someday.",
+      "words": [
+       "basha",
+       "and",
+       "his",
+       "sister",
+       "sainabi",
+       "live",
+       "in",
+       "hyderabad",
+       "with",
+       "their",
+       "parents",
+       "loves",
+       "food",
+       "what",
+       "he",
+       "more",
+       "is",
+       "to",
+       "cook",
+       "helps",
+       "ammi",
+       "the",
+       "kitchen",
+       "everyday",
+       "likes",
+       "watch",
+       "her",
+       "hands",
+       "as",
+       "they",
+       "chop",
+       "brightly",
+       "coloured",
+       "vegetables",
+       "plump",
+       "red",
+       "tomatoes",
+       "crisp",
+       "green",
+       "capsicums",
+       "firm",
+       "orange",
+       "carrots",
+       "fleshy",
+       "pink",
+       "onions",
+       "mmmm",
+       "tempting",
+       "aromas",
+       "that",
+       "swirl",
+       "around",
+       "ammi's",
+       "dhals",
+       "rice",
+       "meat",
+       "spices",
+       "change",
+       "colour",
+       "on",
+       "stove",
+       "hopes",
+       "will",
+       "give",
+       "him",
+       "a",
+       "chance",
+       "dish",
+       "own",
+       "someday"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "One day, Basha and Sainabi come back from school to find Ammi asleep with high fever. Baba is not yet back from his office. Ammi’s mobile rings. Basha sees that Ammi’s best friend Saira aunty is calling and answers it quickly. He does not want to wake Ammi up. \"I’m on my way back home from a wedding with lots of friends,\" Saira aunty explains. She sounds exhausted. \"We will be passing by your home in about two hours' time. Do you think we can have dinner at your place? There are 24 of us - and 4 are vegetarian.\" Basha knows that Ammi would love to see them. He and Sainabi are very fond of Saira aunty too. \"You are most welcome,\" Basha says.",
+      "words": [
+       "one",
+       "day",
+       "basha",
+       "and",
+       "sainabi",
+       "come",
+       "back",
+       "from",
+       "school",
+       "to",
+       "find",
+       "ammi",
+       "asleep",
+       "with",
+       "high",
+       "fever",
+       "baba",
+       "is",
+       "not",
+       "yet",
+       "his",
+       "office",
+       "ammi's",
+       "mobile",
+       "rings",
+       "sees",
+       "that",
+       "best",
+       "friend",
+       "saira",
+       "aunty",
+       "calling",
+       "answers",
+       "it",
+       "quickly",
+       "he",
+       "does",
+       "want",
+       "wake",
+       "up",
+       "i'm",
+       "on",
+       "my",
+       "way",
+       "home",
+       "a",
+       "wedding",
+       "lots",
+       "of",
+       "friends",
+       "explains",
+       "she",
+       "sounds",
+       "exhausted",
+       "we",
+       "will",
+       "be",
+       "passing",
+       "by",
+       "your",
+       "in",
+       "about",
+       "two",
+       "hours",
+       "time",
+       "do",
+       "you",
+       "think",
+       "can",
+       "have",
+       "dinner",
+       "at",
+       "place",
+       "there",
+       "are",
+       "us",
+       "vegetarian",
+       "knows",
+       "would",
+       "love",
+       "see",
+       "them",
+       "very",
+       "fond",
+       "too",
+       "most",
+       "welcome",
+       "says"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "He feels excited as he hangs up the phone. This is his chance to cook a dish on his own! But will he be able to do it? He feels nervous. He opens the fridge and sees many of his favourite vegetables - cauliflower, peas, beans. He can also see a bunch of fresh mint leaves peeking out from under the carrots. \"Yes!\" he thinks to himself. \"I have everything I need for a yummy Vegetable Dum Biryani!\" Basha has watched Ammi cook Vegetable Dum Biryani many times for their family of 4. But he now has to cook for 24 people! That is six times* the number of people Ammi usually cooks it for! *(4+ 4+ 4+ 4+ 4+ 4 = 24 .Or, 4x 6 = 24 )\"That means,\" thinks Basha to himself, feeling a little nervous, \"I have to cook the biryani six times!\" Would he have enough time to do that?",
+      "words": [
+       "he",
+       "feels",
+       "excited",
+       "as",
+       "hangs",
+       "up",
+       "the",
+       "phone",
+       "this",
+       "is",
+       "his",
+       "chance",
+       "to",
+       "cook",
+       "a",
+       "dish",
+       "on",
+       "own",
+       "but",
+       "will",
+       "be",
+       "able",
+       "do",
+       "it",
+       "nervous",
+       "opens",
+       "fridge",
+       "and",
+       "sees",
+       "many",
+       "of",
+       "favourite",
+       "vegetables",
+       "cauliflower",
+       "peas",
+       "beans",
+       "can",
+       "also",
+       "see",
+       "bunch",
+       "fresh",
+       "mint",
+       "leaves",
+       "peeking",
+       "out",
+       "from",
+       "under",
+       "carrots",
+       "yes",
+       "thinks",
+       "himself",
+       "i",
+       "have",
+       "everything",
+       "need",
+       "for",
+       "yummy",
+       "vegetable",
+       "dum",
+       "biryani",
+       "basha",
+       "has",
+       "watched",
+       "ammi",
+       "times",
+       "their",
+       "family",
+       "now",
+       "people",
+       "that",
+       "six",
+       "number",
+       "usually",
+       "cooks",
+       "or",
+       "x",
+       "means",
+       "feeling",
+       "little",
+       "would",
+       "enough",
+       "time"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "As he starts to lay out six of every vessel he needs for the cooking, Sainabi appears at the kitchen door. \"What are you up to?\" she asks, frowning. When Basha explains to her what he is doing, she starts to laugh loudly. \"Buddhu!\" she teases him. \"You don’t need to make the dish 6 times! You just have to have to make it ONCE, but with 6 times the quantities of all the ingredients needed.\" Basha doesn't like to be teased by his smart little sister. Of COURSE he doesn't have to make the biryani six times! He could kick himself for his silly mistake. \"I knew it all the time,\" he says quickly. \"I just wanted to see if YOU knew it.\" \"Of course you did, Bhai,\" Sainabi says soothingly, but her eyes twinkle mischievously. \"So, tell me, how much rice do we need for 4 people?\" \"1. 5 cups.\" \"Then you’ll need 1. 5 x 6 = 9 cups of rice for 24 people,\" Sainabi replies instantly.",
+      "words": [
+       "as",
+       "he",
+       "starts",
+       "to",
+       "lay",
+       "out",
+       "six",
+       "of",
+       "every",
+       "vessel",
+       "needs",
+       "for",
+       "the",
+       "cooking",
+       "sainabi",
+       "appears",
+       "at",
+       "kitchen",
+       "door",
+       "what",
+       "are",
+       "you",
+       "up",
+       "she",
+       "asks",
+       "frowning",
+       "when",
+       "basha",
+       "explains",
+       "her",
+       "is",
+       "doing",
+       "laugh",
+       "loudly",
+       "buddhu",
+       "teases",
+       "him",
+       "don't",
+       "need",
+       "make",
+       "dish",
+       "times",
+       "just",
+       "have",
+       "it",
+       "once",
+       "but",
+       "with",
+       "quantities",
+       "all",
+       "ingredients",
+       "needed",
+       "doesn't",
+       "like",
+       "be",
+       "teased",
+       "by",
+       "his",
+       "smart",
+       "little",
+       "sister",
+       "course",
+       "biryani",
+       "could",
+       "kick",
+       "himself",
+       "silly",
+       "mistake",
+       "i",
+       "knew",
+       "time",
+       "says",
+       "quickly",
+       "wanted",
+       "see",
+       "if",
+       "did",
+       "bhai",
+       "soothingly",
+       "eyes",
+       "twinkle",
+       "mischievously",
+       "so",
+       "tell",
+       "me",
+       "how",
+       "much",
+       "rice",
+       "do",
+       "we",
+       "people",
+       "cups",
+       "then",
+       "you'll",
+       "x",
+       "replies",
+       "instantly"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Basha stares at her. How does Sainabi work out those numbers so quickly in her head? \"That's right,\" he says gruffly, measuring out the rice into a big vessel. \"Now, why don't you tell me how much we need of all the other ingredients too, and I will tell you if you are right.\" \"Sure, Bhai!\" says Sainabi, running to get a pencil and paper. She loves it when her brother involves her in something he is doing. As Basha tells her the list of ingredients needed for four people, she calculates the quantities for 24 .\"15 green beans for 4 people,\" calls out Basha. \"That means... 15 x 6 = 90 green beans for 24 !\" says Sainabi. \"3/ 4 cup of curd for 4 people.\" \"That means 3/ 4 x 6 = 0. 75 x 6 = 4. 5 cups of curd for 24 ,\" says Sainabi, working it out on her paper quickly. \"I hope we have that much curd in the fridge.\" \"We do,\" says Basha. \"Next...\" Finally, they have measured out all the ingredients.",
+      "words": [
+       "basha",
+       "stares",
+       "at",
+       "her",
+       "how",
+       "does",
+       "sainabi",
+       "work",
+       "out",
+       "those",
+       "numbers",
+       "so",
+       "quickly",
+       "in",
+       "head",
+       "that's",
+       "right",
+       "he",
+       "says",
+       "gruffly",
+       "measuring",
+       "the",
+       "rice",
+       "into",
+       "a",
+       "big",
+       "vessel",
+       "now",
+       "why",
+       "don't",
+       "you",
+       "tell",
+       "me",
+       "much",
+       "we",
+       "need",
+       "of",
+       "all",
+       "other",
+       "ingredients",
+       "too",
+       "and",
+       "i",
+       "will",
+       "if",
+       "are",
+       "sure",
+       "bhai",
+       "running",
+       "to",
+       "get",
+       "pencil",
+       "paper",
+       "she",
+       "loves",
+       "it",
+       "when",
+       "brother",
+       "involves",
+       "something",
+       "is",
+       "doing",
+       "as",
+       "tells",
+       "list",
+       "needed",
+       "for",
+       "four",
+       "people",
+       "calculates",
+       "quantities",
+       "green",
+       "beans",
+       "calls",
+       "that",
+       "means",
+       "x",
+       "cup",
+       "curd",
+       "cups",
+       "working",
+       "on",
+       "hope",
+       "have",
+       "fridge",
+       "do",
+       "next",
+       "finally",
+       "they",
+       "measured"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "\"Can you help me with the chopping too?\" Basha asks, realizing that there are a lot of vegetables to be chopped. \"Of course, Bhai,\" grins Sainabi. Today is her lucky day! Basha first soaks the fine orange strands of saffron in milk and the rice in water. He then joins Sainabi in chopping the vegetables. Then he turns on the stove and starts roasting the spices - cinnamon, cloves, green cardamoms, black cardamoms - and all the chopped vegetables, in ghee. The familiar pleasant aromas of good food start to fill the house. Basha starts to gain confidence in himself. He can’t wait to get to his favourite part now - layering and slow-cooking the half-cooked rice, spices and vegetables in a handi. As Basha sets up the handi and starts to slow-cook it on the tawa, the doorbell rings. Before he and Sainabi can get to the door, Ammi has woken up and is greeting the guests with a surprised look on her face. Her surprise turns to worry as she realizes that they’re here for dinner and she hasn’t cooked anything.",
+      "words": [
+       "can",
+       "you",
+       "help",
+       "me",
+       "with",
+       "the",
+       "chopping",
+       "too",
+       "basha",
+       "asks",
+       "realizing",
+       "that",
+       "there",
+       "are",
+       "a",
+       "lot",
+       "of",
+       "vegetables",
+       "to",
+       "be",
+       "chopped",
+       "course",
+       "bhai",
+       "grins",
+       "sainabi",
+       "today",
+       "is",
+       "her",
+       "lucky",
+       "day",
+       "first",
+       "soaks",
+       "fine",
+       "orange",
+       "strands",
+       "saffron",
+       "in",
+       "milk",
+       "and",
+       "rice",
+       "water",
+       "he",
+       "then",
+       "joins",
+       "turns",
+       "on",
+       "stove",
+       "starts",
+       "roasting",
+       "spices",
+       "cinnamon",
+       "cloves",
+       "green",
+       "cardamoms",
+       "black",
+       "all",
+       "ghee",
+       "familiar",
+       "pleasant",
+       "aromas",
+       "good",
+       "food",
+       "start",
+       "fill",
+       "house",
+       "gain",
+       "confidence",
+       "himself",
+       "can't",
+       "wait",
+       "get",
+       "his",
+       "favourite",
+       "part",
+       "now",
+       "layering",
+       "slow",
+       "cooking",
+       "half",
+       "cooked",
+       "handi",
+       "as",
+       "sets",
+       "up",
+       "cook",
+       "it",
+       "tawa",
+       "doorbell",
+       "rings",
+       "before",
+       "door",
+       "ammi",
+       "has",
+       "woken",
+       "greeting",
+       "guests",
+       "surprised",
+       "look",
+       "face",
+       "surprise",
+       "worry",
+       "she",
+       "realizes",
+       "they're",
+       "here",
+       "for",
+       "dinner",
+       "hasn't",
+       "anything"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "She follows the pleasant smells and reaches the kitchen. \"Surprise!\" shout Basha and Sainabi as they whip the lid off the handi. Ammi is stunned. \"Basha is a great cook, Ammi. He has made biryani! I helped him make it,\" Sainabi says. Basha smiles proudly at Ammi, thinking that his little sister is not so bad after all. Ammi hugs Basha and Sainabi. \"Mashallah!\" she smiles. \"I have two really fine kids. I am so proud of you both.\" \"Why don't you join Saira aunty and the others, Ammi?\" says Basha. \"Sainabi and I will serve you all.\" Sainabi nods eagerly. Maybe Bhai will ask her to help him with more things from now on! She can't stop smiling at the thought. \"This is the best Dum Biryani we’ve ever had!\" say Saira aunty and her friends. \"I agree - 100 percent!\" says Ammi, licking her fingers.Basha and Sainabi are all smiles!",
+      "words": [
+       "she",
+       "follows",
+       "the",
+       "pleasant",
+       "smells",
+       "and",
+       "reaches",
+       "kitchen",
+       "surprise",
+       "shout",
+       "basha",
+       "sainabi",
+       "as",
+       "they",
+       "whip",
+       "lid",
+       "off",
+       "handi",
+       "ammi",
+       "is",
+       "stunned",
+       "a",
+       "great",
+       "cook",
+       "he",
+       "has",
+       "made",
+       "biryani",
+       "i",
+       "helped",
+       "him",
+       "make",
+       "it",
+       "says",
+       "smiles",
+       "proudly",
+       "at",
+       "thinking",
+       "that",
+       "his",
+       "little",
+       "sister",
+       "not",
+       "so",
+       "bad",
+       "after",
+       "all",
+       "hugs",
+       "mashallah",
+       "have",
+       "two",
+       "really",
+       "fine",
+       "kids",
+       "am",
+       "proud",
+       "of",
+       "you",
+       "both",
+       "why",
+       "don't",
+       "join",
+       "saira",
+       "aunty",
+       "others",
+       "will",
+       "serve",
+       "nods",
+       "eagerly",
+       "maybe",
+       "bhai",
+       "ask",
+       "her",
+       "to",
+       "help",
+       "with",
+       "more",
+       "things",
+       "from",
+       "now",
+       "on",
+       "can't",
+       "stop",
+       "smiling",
+       "thought",
+       "this",
+       "best",
+       "dum",
+       "we've",
+       "ever",
+       "had",
+       "say",
+       "friends",
+       "agree",
+       "percent",
+       "licking",
+       "fingers",
+       "are"
+      ]
+     }
+    ],
+    "guardian": {
+     "talkKo": "남매는 어떻게 일을 나눠 손님을 맞았을까?",
+     "missionKo": "불이나 칼을 쓰지 않고 그림 속 채소를 색깔별로 찾아봐요."
+    },
+    "retell": [
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+      "imageAlt": "A woman sleeps under a red cover as a boy talks on the phone.",
+      "keywords": [
+       "Ammi",
+       "asleep"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+      "imageAlt": "An open fridge holds carrots, cauliflower and other vegetables.",
+      "keywords": [
+       "fridge",
+       "vegetables"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+      "imageAlt": "Guests smile around a large pot of rice.",
+      "keywords": [
+       "biryani",
+       "friends"
+      ]
+     }
+    ],
+    "patterns": [
+     {
+      "frame": "Basha loves ___.",
+      "slot": [
+       "food",
+       "the tempting aromas"
+      ]
+     }
+    ],
+    "allowed_sentences": [
+     "Basha loves food.",
+     "Basha is a great cook, Ammi.",
+     "He has made biryani!"
+    ]
+   },
+   "questions": [
+    {
+     "prompt": "Which picture shows someone asleep under a blanket?",
+     "evidence": "Ammi asleep",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+       "imageAlt": "A woman sleeps under a red cover as a boy talks on the phone.",
+       "idx": 4,
+       "sha256": "23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+       "imageAlt": "An open fridge holds carrots, cauliflower and other vegetables.",
+       "idx": 6,
+       "sha256": "7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185",
+       "text_page": 4
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+       "imageAlt": "Guests smile around a large pot of rice.",
+       "idx": 14,
+       "sha256": "5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979",
+       "text_page": 8
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows vegetables inside an open fridge?",
+     "evidence": "opens the fridge",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+       "imageAlt": "A woman sleeps under a red cover as a boy talks on the phone.",
+       "idx": 4,
+       "sha256": "23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+       "imageAlt": "Guests smile around a large pot of rice.",
+       "idx": 14,
+       "sha256": "5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+       "imageAlt": "An open fridge holds carrots, cauliflower and other vegetables.",
+       "idx": 6,
+       "sha256": "7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185",
+       "text_page": 4
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows guests gathered around the biryani?",
+     "evidence": "best Dum Biryani",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+       "imageAlt": "An open fridge holds carrots, cauliflower and other vegetables.",
+       "idx": 6,
+       "sha256": "7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185",
+       "text_page": 4
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+       "imageAlt": "Guests smile around a large pot of rice.",
+       "idx": 14,
+       "sha256": "5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979",
+       "text_page": 8
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+       "imageAlt": "A woman sleeps under a red cover as a boy talks on the phone.",
+       "idx": 4,
+       "sha256": "23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8",
+       "text_page": 3
+      }
+     ]
+    }
+   ],
+   "direction": {
+    "schema": "vocaflow/play-narration@2",
+    "book_id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+    "title": "Dum Dum-a-Dum Biryani!",
+    "flavor": "counting",
+    "line": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear.",
+    "narrator": "warm",
+    "pace": "normal",
+    "characters": [],
+    "sentences": [
+     {
+      "id": "p01s1",
+      "page": 1,
+      "text": "Dum Dum-a-Dum Biryani!",
+      "say_text": "Dum Dum-a-Dum Biryani!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p01s2",
+      "page": 1,
+      "text": "Author: Gayathri Tirthapura Illustrator: Kabini Amin",
+      "say_text": "Author: Gayathri Tirthapura Illustrator: Kabini Amin",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s1",
+      "page": 2,
+      "text": "Basha and his sister Sainabi live in Hyderabad with their parents.",
+      "say_text": "Basha and his sister Sainabi live in Hyderabad with their parents.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s2",
+      "page": 2,
+      "text": "Basha loves food.",
+      "say_text": "Basha loves food.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s3",
+      "page": 2,
+      "text": "What he loves more is to cook food.",
+      "say_text": "What he loves more is to cook food.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s4",
+      "page": 2,
+      "text": "He helps his Ammi in the kitchen everyday.",
+      "say_text": "He helps his Ammi in the kitchen everyday.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s5",
+      "page": 2,
+      "text": "He likes to watch her hands as they chop the brightly-coloured vegetables — plump red tomatoes, crisp green capsicums, firm orange carrots, fleshy pink onions...",
+      "say_text": "He likes to watch her hands as they chop the brightly-coloured vegetables — plump red tomatoes, crisp green capsicums, firm orange carrots, fleshy pink onions...",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s6",
+      "page": 2,
+      "text": "\"Mmmm!\"",
+      "say_text": "\"Mmmm!\"",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p02s7",
+      "page": 2,
+      "text": "Basha loves the tempting aromas that swirl around Ammi's kitchen as the dhals, rice, vegetables, meat, and spices change colour on the stove.",
+      "say_text": "Basha loves the tempting aromas that swirl around Ammi's kitchen as the dhals, rice, vegetables, meat, and spices change colour on the stove.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s8",
+      "page": 2,
+      "text": "He hopes that Ammi will give him a chance to cook a dish on his own someday.",
+      "say_text": "He hopes that Ammi will give him a chance to cook a dish on his own someday.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s1",
+      "page": 3,
+      "text": "One day, Basha and Sainabi come back from school to find Ammi asleep with high fever.",
+      "say_text": "One day, Basha and Sainabi come back from school to find Ammi asleep with high fever.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s2",
+      "page": 3,
+      "text": "Baba is not yet back from his office.",
+      "say_text": "Baba is not yet back from his office.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s3",
+      "page": 3,
+      "text": "Ammi’s mobile rings.",
+      "say_text": "Ammi’s mobile rings.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s4",
+      "page": 3,
+      "text": "Basha sees that Ammi’s best friend Saira aunty is calling and answers it quickly.",
+      "say_text": "Basha sees that Ammi’s best friend Saira aunty is calling and answers it quickly.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s5",
+      "page": 3,
+      "text": "He does not want to wake Ammi up.",
+      "say_text": "He does not want to wake Ammi up.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s6",
+      "page": 3,
+      "text": "\"I’m on my way back home from a wedding with lots of friends,\" Saira aunty explains.",
+      "say_text": "\"I’m on my way back home from a wedding with lots of friends,\" Saira aunty explains.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p03s7",
+      "page": 3,
+      "text": "She sounds exhausted.",
+      "say_text": "She sounds exhausted.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s8",
+      "page": 3,
+      "text": "\"We will be passing by your home in about two hours' time.",
+      "say_text": "\"We will be passing by your home in about two hours' time.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p03s9",
+      "page": 3,
+      "text": "Do you think we can have dinner at your place?",
+      "say_text": "Do you think we can have dinner at your place?",
+      "kind": "yesno",
+      "speaker": "narrator",
+      "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+     },
+     {
+      "id": "p03s10",
+      "page": 3,
+      "text": "There are 24 of us - and 4 are vegetarian.\"",
+      "say_text": "There are 24 of us - and 4 are vegetarian.\"",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s11",
+      "page": 3,
+      "text": "Basha knows that Ammi would love to see them.",
+      "say_text": "Basha knows that Ammi would love to see them.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s12",
+      "page": 3,
+      "text": "He and Sainabi are very fond of Saira aunty too.",
+      "say_text": "He and Sainabi are very fond of Saira aunty too.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s13",
+      "page": 3,
+      "text": "\"You are most welcome,\" Basha says.",
+      "say_text": "\"You are most welcome,\" Basha says.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p04s1",
+      "page": 4,
+      "text": "He feels excited as he hangs up the phone.",
+      "say_text": "He feels excited as he hangs up the phone.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s2",
+      "page": 4,
+      "text": "This is his chance to cook a dish on his own!",
+      "say_text": "This is his chance to cook a dish on his own!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p04s3",
+      "page": 4,
+      "text": "But will he be able to do it?",
+      "say_text": "But will he be able to do it?",
+      "kind": "yesno",
+      "speaker": "narrator",
+      "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+     },
+     {
+      "id": "p04s4",
+      "page": 4,
+      "text": "He feels nervous.",
+      "say_text": "He feels nervous.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s5",
+      "page": 4,
+      "text": "He opens the fridge and sees many of his favourite vegetables - cauliflower, peas, beans.",
+      "say_text": "He opens the fridge and sees many of his favourite vegetables - cauliflower, peas, beans.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s6",
+      "page": 4,
+      "text": "He can also see a bunch of fresh mint leaves peeking out from under the carrots.",
+      "say_text": "He can also see a bunch of fresh mint leaves peeking out from under the carrots.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s7",
+      "page": 4,
+      "text": "\"Yes!\"",
+      "say_text": "\"Yes!\"",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p04s8",
+      "page": 4,
+      "text": "he thinks to himself.",
+      "say_text": "he thinks to himself.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s9",
+      "page": 4,
+      "text": "\"I have everything I need for a yummy Vegetable Dum Biryani!\"",
+      "say_text": "\"I have everything I need for a yummy Vegetable Dum Biryani!\"",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p04s10",
+      "page": 4,
+      "text": "Basha has watched Ammi cook Vegetable Dum Biryani many times for their family of 4.",
+      "say_text": "Basha has watched Ammi cook Vegetable Dum Biryani many times for their family of 4.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s11",
+      "page": 4,
+      "text": "But he now has to cook for 24 people!",
+      "say_text": "But he now has to cook for 24 people!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p04s12",
+      "page": 4,
+      "text": "That is six times* the number of people Ammi usually cooks it for!",
+      "say_text": "That is six times the number of people Ammi usually cooks it for!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p04s13",
+      "page": 4,
+      "text": "*(4+ 4+ 4+ 4+ 4+ 4 = 24 .Or, 4x 6 = 24 )\"That means,\" thinks Basha to himself, feeling a little nervous, \"I have to cook the biryani six times!\"",
+      "say_text": "Four plus four plus four plus four plus four plus four equals twenty-four. Or, four times six equals twenty-four. \"That means,\" thinks Basha to himself, feeling a little nervous, \"I have to cook the biryani six times!\"",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s15",
+      "page": 4,
+      "text": "Would he have enough time to do that?",
+      "say_text": "Would he have enough time to do that?",
+      "kind": "yesno",
+      "speaker": "narrator",
+      "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+     },
+     {
+      "id": "p05s1",
+      "page": 5,
+      "text": "As he starts to lay out six of every vessel he needs for the cooking, Sainabi appears at the kitchen door.",
+      "say_text": "As he starts to lay out six of every vessel he needs for the cooking, Sainabi appears at the kitchen door.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s2",
+      "page": 5,
+      "text": "\"What are you up to?\"",
+      "say_text": "\"What are you up to?\"",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s3",
+      "page": 5,
+      "text": "she asks, frowning.",
+      "say_text": "she asks, frowning.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s4",
+      "page": 5,
+      "text": "When Basha explains to her what he is doing, she starts to laugh loudly.",
+      "say_text": "When Basha explains to her what he is doing, she starts to laugh loudly.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s5",
+      "page": 5,
+      "text": "\"Buddhu!\"",
+      "say_text": "\"Buddhu!\"",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s6",
+      "page": 5,
+      "text": "she teases him.",
+      "say_text": "she teases him.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s7",
+      "page": 5,
+      "text": "\"You don’t need to make the dish 6 times!",
+      "say_text": "\"You don’t need to make the dish 6 times!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s8",
+      "page": 5,
+      "text": "You just have to have to make it ONCE, but with 6 times the quantities of all the ingredients needed.\"",
+      "say_text": "You just have to make it ONCE, but with 6 times the quantities of all the ingredients needed.\"",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s9",
+      "page": 5,
+      "text": "Basha doesn't like to be teased by his smart little sister.",
+      "say_text": "Basha doesn't like to be teased by his smart little sister.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s10",
+      "page": 5,
+      "text": "Of COURSE he doesn't have to make the biryani six times!",
+      "say_text": "Of COURSE he doesn't have to make the biryani six times!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p05s11",
+      "page": 5,
+      "text": "He could kick himself for his silly mistake.",
+      "say_text": "He could kick himself for his silly mistake.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s12",
+      "page": 5,
+      "text": "\"I knew it all the time,\" he says quickly.",
+      "say_text": "\"I knew it all the time,\" he says quickly.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s13",
+      "page": 5,
+      "text": "\"I just wanted to see if YOU knew it.\"",
+      "say_text": "\"I just wanted to see if YOU knew it.\"",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s14",
+      "page": 5,
+      "text": "\"Of course you did, Bhai,\" Sainabi says soothingly, but her eyes twinkle mischievously.",
+      "say_text": "\"Of course you did, Bhai,\" Sainabi says soothingly, but her eyes twinkle mischievously.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s15",
+      "page": 5,
+      "text": "\"So, tell me, how much rice do we need for 4 people?\"",
+      "say_text": "\"So, tell me, how much rice do we need for 4 people?\"",
+      "kind": "yesno",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s16",
+      "page": 5,
+      "text": "\"1. 5 cups.\"",
+      "say_text": "One and a half cups.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p05s18",
+      "page": 5,
+      "text": "\"Then you’ll need 1. 5 x 6 = 9 cups of rice for 24 people,\" Sainabi replies instantly.",
+      "say_text": "\"Then you’ll need one and a half times six equals nine cups of rice for twenty-four people,\" Sainabi replies instantly.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s1",
+      "page": 6,
+      "text": "Basha stares at her.",
+      "say_text": "Basha stares at her.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s2",
+      "page": 6,
+      "text": "How does Sainabi work out those numbers so quickly in her head?",
+      "say_text": "How does Sainabi work out those numbers so quickly in her head?",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+     },
+     {
+      "id": "p06s3",
+      "page": 6,
+      "text": "\"That's right,\" he says gruffly, measuring out the rice into a big vessel.",
+      "say_text": "\"That's right,\" he says gruffly, measuring out the rice into a big vessel.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s4",
+      "page": 6,
+      "text": "\"Now, why don't you tell me how much we need of all the other ingredients too, and I will tell you if you are right.\"",
+      "say_text": "\"Now, why don't you tell me how much we need of all the other ingredients too, and I will tell you if you are right.\"",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s5",
+      "page": 6,
+      "text": "\"Sure, Bhai!\"",
+      "say_text": "\"Sure, Bhai!\"",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s6",
+      "page": 6,
+      "text": "says Sainabi, running to get a pencil and paper.",
+      "say_text": "says Sainabi, running to get a pencil and paper.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s7",
+      "page": 6,
+      "text": "She loves it when her brother involves her in something he is doing.",
+      "say_text": "She loves it when her brother involves her in something he is doing.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s8",
+      "page": 6,
+      "text": "As Basha tells her the list of ingredients needed for four people, she calculates the quantities for 24 .\"15 green beans for 4 people,\" calls out Basha.",
+      "say_text": "As Basha tells her the list of ingredients needed for four people, she calculates the quantities for twenty-four. \"Fifteen green beans for four people,\" calls out Basha.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s10",
+      "page": 6,
+      "text": "\"That means...",
+      "say_text": "\"That means...",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s11",
+      "page": 6,
+      "text": "15 x 6 = 90 green beans for 24 !\"",
+      "say_text": "Fifteen times six equals ninety green beans for twenty-four!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p06s12",
+      "page": 6,
+      "text": "says Sainabi.",
+      "say_text": "says Sainabi.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s13",
+      "page": 6,
+      "text": "\"3/ 4 cup of curd for 4 people.\"",
+      "say_text": "Three quarters of a cup of curd for four people.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s14",
+      "page": 6,
+      "text": "\"That means 3/ 4 x 6 = 0. 75 x 6 = 4. 5 cups of curd for 24 ,\" says Sainabi, working it out on her paper quickly.",
+      "say_text": "\"That means three quarters times six equals zero point seven five times six equals four and a half cups of curd for twenty-four,\" says Sainabi, working it out on her paper quickly.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s17",
+      "page": 6,
+      "text": "\"I hope we have that much curd in the fridge.\"",
+      "say_text": "\"I hope we have that much curd in the fridge.\"",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s18",
+      "page": 6,
+      "text": "\"We do,\" says Basha.",
+      "say_text": "\"We do,\" says Basha.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s19",
+      "page": 6,
+      "text": "\"Next...\"",
+      "say_text": "\"Next...\"",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p06s20",
+      "page": 6,
+      "text": "Finally, they have measured out all the ingredients.",
+      "say_text": "Finally, they have measured out all the ingredients.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s1",
+      "page": 7,
+      "text": "\"Can you help me with the chopping too?\"",
+      "say_text": "\"Can you help me with the chopping too?\"",
+      "kind": "yesno",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p07s2",
+      "page": 7,
+      "text": "Basha asks, realizing that there are a lot of vegetables to be chopped.",
+      "say_text": "Basha asks, realizing that there are a lot of vegetables to be chopped.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s3",
+      "page": 7,
+      "text": "\"Of course, Bhai,\" grins Sainabi.",
+      "say_text": "\"Of course, Bhai,\" grins Sainabi.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p07s4",
+      "page": 7,
+      "text": "Today is her lucky day!",
+      "say_text": "Today is her lucky day!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p07s5",
+      "page": 7,
+      "text": "Basha first soaks the fine orange strands of saffron in milk and the rice in water.",
+      "say_text": "Basha first soaks the fine orange strands of saffron in milk and the rice in water.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s6",
+      "page": 7,
+      "text": "He then joins Sainabi in chopping the vegetables.",
+      "say_text": "He then joins Sainabi in chopping the vegetables.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s7",
+      "page": 7,
+      "text": "Then he turns on the stove and starts roasting the spices - cinnamon, cloves, green cardamoms, black cardamoms - and all the chopped vegetables, in ghee.",
+      "say_text": "Then he turns on the stove and starts roasting the spices - cinnamon, cloves, green cardamoms, black cardamoms - and all the chopped vegetables, in ghee.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s8",
+      "page": 7,
+      "text": "The familiar pleasant aromas of good food start to fill the house.",
+      "say_text": "The familiar pleasant aromas of good food start to fill the house.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s9",
+      "page": 7,
+      "text": "Basha starts to gain confidence in himself.",
+      "say_text": "Basha starts to gain confidence in himself.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s10",
+      "page": 7,
+      "text": "He can’t wait to get to his favourite part now - layering and slow-cooking the half-cooked rice, spices and vegetables in a handi.",
+      "say_text": "He can’t wait to get to his favourite part now - layering and slow-cooking the half-cooked rice, spices and vegetables in a handi.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s11",
+      "page": 7,
+      "text": "As Basha sets up the handi and starts to slow-cook it on the tawa, the doorbell rings.",
+      "say_text": "As Basha sets up the handi and starts to slow-cook it on the tawa, the doorbell rings.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s12",
+      "page": 7,
+      "text": "Before he and Sainabi can get to the door, Ammi has woken up and is greeting the guests with a surprised look on her face.",
+      "say_text": "Before he and Sainabi can get to the door, Ammi has woken up and is greeting the guests with a surprised look on her face.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s13",
+      "page": 7,
+      "text": "Her surprise turns to worry as she realizes that they’re here for dinner and she hasn’t cooked anything.",
+      "say_text": "Her surprise turns to worry as she realizes that they’re here for dinner and she hasn’t cooked anything.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s1",
+      "page": 8,
+      "text": "She follows the pleasant smells and reaches the kitchen.",
+      "say_text": "She follows the pleasant smells and reaches the kitchen.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s2",
+      "page": 8,
+      "text": "\"Surprise!\"",
+      "say_text": "\"Surprise!\"",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s3",
+      "page": 8,
+      "text": "shout Basha and Sainabi as they whip the lid off the handi.",
+      "say_text": "shout Basha and Sainabi as they whip the lid off the handi.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s4",
+      "page": 8,
+      "text": "Ammi is stunned.",
+      "say_text": "Ammi is stunned.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s5",
+      "page": 8,
+      "text": "\"Basha is a great cook, Ammi.",
+      "say_text": "\"Basha is a great cook, Ammi.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s6",
+      "page": 8,
+      "text": "He has made biryani!",
+      "say_text": "He has made biryani!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p08s7",
+      "page": 8,
+      "text": "I helped him make it,\" Sainabi says.",
+      "say_text": "I helped him make it,\" Sainabi says.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s8",
+      "page": 8,
+      "text": "Basha smiles proudly at Ammi, thinking that his little sister is not so bad after all.",
+      "say_text": "Basha smiles proudly at Ammi, thinking that his little sister is not so bad after all.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s9",
+      "page": 8,
+      "text": "Ammi hugs Basha and Sainabi.",
+      "say_text": "Ammi hugs Basha and Sainabi.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s10",
+      "page": 8,
+      "text": "\"Mashallah!\"",
+      "say_text": "\"Mashallah!\"",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s11",
+      "page": 8,
+      "text": "she smiles.",
+      "say_text": "she smiles.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s12",
+      "page": 8,
+      "text": "\"I have two really fine kids.",
+      "say_text": "\"I have two really fine kids.",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s13",
+      "page": 8,
+      "text": "I am so proud of you both.\"",
+      "say_text": "I am so proud of you both.\"",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s14",
+      "page": 8,
+      "text": "\"Why don't you join Saira aunty and the others, Ammi?\"",
+      "say_text": "\"Why don't you join Saira aunty and the others, Ammi?\"",
+      "kind": "wh",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s15",
+      "page": 8,
+      "text": "says Basha.",
+      "say_text": "says Basha.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s16",
+      "page": 8,
+      "text": "\"Sainabi and I will serve you all.\"",
+      "say_text": "\"Sainabi and I will serve you all.\"",
+      "kind": "statement",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s17",
+      "page": 8,
+      "text": "Sainabi nods eagerly.",
+      "say_text": "Sainabi nods eagerly.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s18",
+      "page": 8,
+      "text": "Maybe Bhai will ask her to help him with more things from now on!",
+      "say_text": "Maybe Bhai will ask her to help him with more things from now on!",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "A happy little exclamation, bright but gentle."
+     },
+     {
+      "id": "p08s19",
+      "page": 8,
+      "text": "She can't stop smiling at the thought.",
+      "say_text": "She can't stop smiling at the thought.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s20",
+      "page": 8,
+      "text": "\"This is the best Dum Biryani we’ve ever had!\"",
+      "say_text": "\"This is the best Dum Biryani we’ve ever had!\"",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s21",
+      "page": 8,
+      "text": "say Saira aunty and her friends.",
+      "say_text": "say Saira aunty and her friends.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s22",
+      "page": 8,
+      "text": "\"I agree - 100 percent!\"",
+      "say_text": "\"I agree - 100 percent!\"",
+      "kind": "exclaim",
+      "speaker": "narrator",
+      "style": "Answering happily in its own voice."
+     },
+     {
+      "id": "p08s23",
+      "page": 8,
+      "text": "says Ammi, licking her fingers.Basha and Sainabi are all smiles!",
+      "say_text": "says Ammi, licking her fingers. Basha and Sainabi are all smiles!",
+      "kind": "statement",
+      "speaker": "narrator"
+     }
+    ],
+    "refrains": [],
+    "say_as": [],
+    "grade": "B",
+    "status": "draft",
+    "drafted_by": "auto"
+   },
+   "independent_review": {
+    "kind": "ai_review",
+    "scope": "manuscript_and_images",
+    "verdict": "pass",
+    "audio_checked": false,
+    "reason_ko": "맞은편 그림 7장과 표지를 확인하고 4~6쪽 산수 발화, 한 명의 화자, 중복 발화 수정본을 대조했다."
+   }
+  },
+  {
+   "bookId": "e18f8c0b-3a16-4012-ae6b-b00fc76c4036",
+   "title": "One Summer Afternoon",
+   "bundle_sha": "c6405f2ffc461742b45661f5b5fbd4428e2f8cfac6a1508b8c606666e1f7a4a7",
+   "mode": "age_review",
+   "hold": "age_review",
+   "notice_ko": "8~11쪽에 새끼 두루미가 죽고 부모 새가 슬퍼하는 장면이 나와요. 보호자가 먼저 읽고 함께 볼지 정해 주세요.",
+   "images": [
+    {
+     "page": 1,
+     "idx": 0
+    },
+    {
+     "page": 2,
+     "idx": 1
+    },
+    {
+     "page": 3,
+     "idx": 2
+    },
+    {
+     "page": 4,
+     "idx": 3
+    },
+    {
+     "page": 5,
+     "idx": 5
+    },
+    {
+     "page": 6,
+     "idx": 6
+    },
+    {
+     "page": 7,
+     "idx": 8
+    },
+    {
+     "page": 8,
+     "idx": 10
+    },
+    {
+     "page": 9,
+     "idx": 11
+    },
+    {
+     "page": 10,
+     "idx": 12
+    },
+    {
+     "page": 11,
+     "idx": 13
+    }
+   ],
+   "materials": {
+    "page_words": [
+     {
+      "page": 1,
+      "text": "The large pond on the south-eastern side of our village was home to many species of birds and animals. Along with waterfowl and herons, there also lived a pair of cranes. They trawled from one end of the lake to the other looking for tasty food. We often spotted them with desperately flailing fish held in their beaks.",
+      "words": [
+       "the",
+       "large",
+       "pond",
+       "on",
+       "south",
+       "eastern",
+       "side",
+       "of",
+       "our",
+       "village",
+       "was",
+       "home",
+       "to",
+       "many",
+       "species",
+       "birds",
+       "and",
+       "animals",
+       "along",
+       "with",
+       "waterfowl",
+       "herons",
+       "there",
+       "also",
+       "lived",
+       "a",
+       "pair",
+       "cranes",
+       "they",
+       "trawled",
+       "from",
+       "one",
+       "end",
+       "lake",
+       "other",
+       "looking",
+       "for",
+       "tasty",
+       "food",
+       "we",
+       "often",
+       "spotted",
+       "them",
+       "desperately",
+       "flailing",
+       "fish",
+       "held",
+       "in",
+       "their",
+       "beaks"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "The water level in the pond fell every night and a small mound of earth that emerged was their home for the night. This mound was a safe haven as nocturnal predators such as fox, wild cats and mongoose could not reach them easily.",
+      "words": [
+       "the",
+       "water",
+       "level",
+       "in",
+       "pond",
+       "fell",
+       "every",
+       "night",
+       "and",
+       "a",
+       "small",
+       "mound",
+       "of",
+       "earth",
+       "that",
+       "emerged",
+       "was",
+       "their",
+       "home",
+       "for",
+       "this",
+       "safe",
+       "haven",
+       "as",
+       "nocturnal",
+       "predators",
+       "such",
+       "fox",
+       "wild",
+       "cats",
+       "mongoose",
+       "could",
+       "not",
+       "reach",
+       "them",
+       "easily"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "The two cranes called at the break of dawn. This was the signal for people to rise and begin their day.",
+      "words": [
+       "the",
+       "two",
+       "cranes",
+       "called",
+       "at",
+       "break",
+       "of",
+       "dawn",
+       "this",
+       "was",
+       "signal",
+       "for",
+       "people",
+       "to",
+       "rise",
+       "and",
+       "begin",
+       "their",
+       "day"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "I had never been able to see the pair of cranes at close quarters. Whenever we approached them, they would immediately move away with long-legged strides. Their bright red beaks and the velvety glimmer on their necks looked enchanting. Sometimes, we would run after them. When this mood seized us, they either moved to some place that was beyond our reach, or took a short flight that left us far behind in their wake. Often they would perch on the mound of earth inside the pond.",
+      "words": [
+       "i",
+       "had",
+       "never",
+       "been",
+       "able",
+       "to",
+       "see",
+       "the",
+       "pair",
+       "of",
+       "cranes",
+       "at",
+       "close",
+       "quarters",
+       "whenever",
+       "we",
+       "approached",
+       "them",
+       "they",
+       "would",
+       "immediately",
+       "move",
+       "away",
+       "with",
+       "long",
+       "legged",
+       "strides",
+       "their",
+       "bright",
+       "red",
+       "beaks",
+       "and",
+       "velvety",
+       "glimmer",
+       "on",
+       "necks",
+       "looked",
+       "enchanting",
+       "sometimes",
+       "run",
+       "after",
+       "when",
+       "this",
+       "mood",
+       "seized",
+       "us",
+       "either",
+       "moved",
+       "some",
+       "place",
+       "that",
+       "was",
+       "beyond",
+       "our",
+       "reach",
+       "or",
+       "took",
+       "a",
+       "short",
+       "flight",
+       "left",
+       "far",
+       "behind",
+       "in",
+       "wake",
+       "often",
+       "perch",
+       "mound",
+       "earth",
+       "inside",
+       "pond"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "At the end of the monsoon, we spotted a little crane along with the pair. He marched proudly between the long-legged ones, matching them step for step. I was utterly fascinated by the little crane. I would try very hard to get close to him but the older pair kept me firmly at bay. One day, some of us boys from the village entered the pond to pluck some lotus flowers. It was the middle of the afternoon. Everything seemed silent and still in the lazy heat of the sun. The people who worked their fields from dawn would go home by the afternoon.",
+      "words": [
+       "at",
+       "the",
+       "end",
+       "of",
+       "monsoon",
+       "we",
+       "spotted",
+       "a",
+       "little",
+       "crane",
+       "along",
+       "with",
+       "pair",
+       "he",
+       "marched",
+       "proudly",
+       "between",
+       "long",
+       "legged",
+       "ones",
+       "matching",
+       "them",
+       "step",
+       "for",
+       "i",
+       "was",
+       "utterly",
+       "fascinated",
+       "by",
+       "would",
+       "try",
+       "very",
+       "hard",
+       "to",
+       "get",
+       "close",
+       "him",
+       "but",
+       "older",
+       "kept",
+       "me",
+       "firmly",
+       "bay",
+       "one",
+       "day",
+       "some",
+       "us",
+       "boys",
+       "from",
+       "village",
+       "entered",
+       "pond",
+       "pluck",
+       "lotus",
+       "flowers",
+       "it",
+       "middle",
+       "afternoon",
+       "everything",
+       "seemed",
+       "silent",
+       "and",
+       "still",
+       "in",
+       "lazy",
+       "heat",
+       "sun",
+       "people",
+       "who",
+       "worked",
+       "their",
+       "fields",
+       "dawn",
+       "go",
+       "home"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "We spotted the pair of cranes in the pond, playing with the baby crane. All of us took it into our heads to chase the little crane.",
+      "words": [
+       "we",
+       "spotted",
+       "the",
+       "pair",
+       "of",
+       "cranes",
+       "in",
+       "pond",
+       "playing",
+       "with",
+       "baby",
+       "crane",
+       "all",
+       "us",
+       "took",
+       "it",
+       "into",
+       "our",
+       "heads",
+       "to",
+       "chase",
+       "little"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "As the pair of cranes ran pell-mell, they lost the little crane somewhere. All of us wanted to catch the little crane but he eluded us. He was not able to fly as yet but so swiftly did he move that none of us were able to keep up. He moved left and he moved right and we couldn't catch him. We were so intent on pursuing him that none of us stopped to think that even if we did manage to catch him, how would he survive without his parents?",
+      "words": [
+       "as",
+       "the",
+       "pair",
+       "of",
+       "cranes",
+       "ran",
+       "pell",
+       "mell",
+       "they",
+       "lost",
+       "little",
+       "crane",
+       "somewhere",
+       "all",
+       "us",
+       "wanted",
+       "to",
+       "catch",
+       "but",
+       "he",
+       "eluded",
+       "was",
+       "not",
+       "able",
+       "fly",
+       "yet",
+       "so",
+       "swiftly",
+       "did",
+       "move",
+       "that",
+       "none",
+       "were",
+       "keep",
+       "up",
+       "moved",
+       "left",
+       "and",
+       "right",
+       "we",
+       "couldn't",
+       "him",
+       "intent",
+       "on",
+       "pursuing",
+       "stopped",
+       "think",
+       "even",
+       "if",
+       "manage",
+       "how",
+       "would",
+       "survive",
+       "without",
+       "his",
+       "parents"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "We ran and we ran among the stalks of millet in the fields, hell-bent upon catching him. The hot sun beat down on our heads so that they fairly clicked and crackled. The little crane somehow managed to emerge from the field of millet. One of us aimed a stick at him. He fell down instantly! The moment he fell, we all froze in dismay. We ran to his side and tried to revive him. Someone tried to prop him up while someone else stroked his feathers. Another boy straightened his thin legs. One of us ran to the pond and brought some water in cupped palms and dribbled it on his beak. But he did not rise again.",
+      "words": [
+       "we",
+       "ran",
+       "and",
+       "among",
+       "the",
+       "stalks",
+       "of",
+       "millet",
+       "in",
+       "fields",
+       "hell",
+       "bent",
+       "upon",
+       "catching",
+       "him",
+       "hot",
+       "sun",
+       "beat",
+       "down",
+       "on",
+       "our",
+       "heads",
+       "so",
+       "that",
+       "they",
+       "fairly",
+       "clicked",
+       "crackled",
+       "little",
+       "crane",
+       "somehow",
+       "managed",
+       "to",
+       "emerge",
+       "from",
+       "field",
+       "one",
+       "us",
+       "aimed",
+       "a",
+       "stick",
+       "at",
+       "he",
+       "fell",
+       "instantly",
+       "moment",
+       "all",
+       "froze",
+       "dismay",
+       "his",
+       "side",
+       "tried",
+       "revive",
+       "someone",
+       "prop",
+       "up",
+       "while",
+       "else",
+       "stroked",
+       "feathers",
+       "another",
+       "boy",
+       "straightened",
+       "thin",
+       "legs",
+       "pond",
+       "brought",
+       "some",
+       "water",
+       "cupped",
+       "palms",
+       "dribbled",
+       "it",
+       "beak",
+       "but",
+       "did",
+       "not",
+       "rise",
+       "again"
+      ]
+     },
+     {
+      "page": 9,
+      "text": "His parents combed the boundary of the millet field and searched desperately among the stalks, calling all the while. They took short flights for an aerial survey and continued to call but to no avail. Their voices grew dim as they kept up their anxious search. We all stood in a huddle under the jamun tree and berated our friend as we watched this sad display of love from the little crane's parents. Finally, they found their baby. As soon as they saw him they stood facing each other and spread their wings as if to protect the little one and gently stroked him with their beaks. They stood and wailed and mourned their little one for a very long time, shielding him with the canopy of their wings. Sometimes they would raise their beaks heavenwards and cry. They would flap their wings and raise their voices together. Sometimes they cried separately. Their pain turned into tears dripping from our eyes.",
+      "words": [
+       "his",
+       "parents",
+       "combed",
+       "the",
+       "boundary",
+       "of",
+       "millet",
+       "field",
+       "and",
+       "searched",
+       "desperately",
+       "among",
+       "stalks",
+       "calling",
+       "all",
+       "while",
+       "they",
+       "took",
+       "short",
+       "flights",
+       "for",
+       "an",
+       "aerial",
+       "survey",
+       "continued",
+       "to",
+       "call",
+       "but",
+       "no",
+       "avail",
+       "their",
+       "voices",
+       "grew",
+       "dim",
+       "as",
+       "kept",
+       "up",
+       "anxious",
+       "search",
+       "we",
+       "stood",
+       "in",
+       "a",
+       "huddle",
+       "under",
+       "jamun",
+       "tree",
+       "berated",
+       "our",
+       "friend",
+       "watched",
+       "this",
+       "sad",
+       "display",
+       "love",
+       "from",
+       "little",
+       "crane's",
+       "finally",
+       "found",
+       "baby",
+       "soon",
+       "saw",
+       "him",
+       "facing",
+       "each",
+       "other",
+       "spread",
+       "wings",
+       "if",
+       "protect",
+       "one",
+       "gently",
+       "stroked",
+       "with",
+       "beaks",
+       "wailed",
+       "mourned",
+       "very",
+       "long",
+       "time",
+       "shielding",
+       "canopy",
+       "sometimes",
+       "would",
+       "raise",
+       "heavenwards",
+       "cry",
+       "flap",
+       "together",
+       "cried",
+       "separately",
+       "pain",
+       "turned",
+       "into",
+       "tears",
+       "dripping",
+       "eyes"
+      ]
+     },
+     {
+      "page": 10,
+      "text": "As the evening shadows lengthened, bereft of hope, the pair of cranes left.",
+      "words": [
+       "as",
+       "the",
+       "evening",
+       "shadows",
+       "lengthened",
+       "bereft",
+       "of",
+       "hope",
+       "pair",
+       "cranes",
+       "left"
+      ]
+     },
+     {
+      "page": 11,
+      "text": "I have never forgotten this incident from my childhood. Perhaps the crane family showed me how we must love all living beings without wanting to possess them.",
+      "words": [
+       "i",
+       "have",
+       "never",
+       "forgotten",
+       "this",
+       "incident",
+       "from",
+       "my",
+       "childhood",
+       "perhaps",
+       "the",
+       "crane",
+       "family",
+       "showed",
+       "me",
+       "how",
+       "we",
+       "must",
+       "love",
+       "all",
+       "living",
+       "beings",
+       "without",
+       "wanting",
+       "to",
+       "possess",
+       "them"
+      ]
+     }
+    ],
+    "guardian": {
+     "talkKo": "새를 놀라게 하지 않고 어떻게 지켜볼까?",
+     "missionKo": "두루미가 멀리 있다고 생각하고 팔로 날개 모양을 천천히 그려 봐요."
+    },
+    "retell": [
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+      "imageAlt": "One crane spreads its wings wide in front of another crane.",
+      "keywords": [
+       "pair",
+       "cranes"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+      "imageAlt": "Two red heads tilt up with open beaks.",
+      "keywords": [
+       "two",
+       "called"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+      "imageAlt": "A pink lotus blooms in the lower left corner.",
+      "keywords": [
+       "lotus",
+       "flowers"
+      ]
+     }
+    ],
+    "patterns": [
+     {
+      "frame": "We spotted ___.",
+      "slot": [
+       "a little crane",
+       "a pair of cranes"
+      ]
+     }
+    ],
+    "allowed_sentences": [
+     "We spotted a little crane.",
+     "The two cranes called at the break of dawn.",
+     "Everything seemed silent and still."
+    ]
+   },
+   "questions": [
+    {
+     "prompt": "Which picture shows a crane spreading its wings to both sides?",
+     "evidence": "a pair of cranes",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+       "imageAlt": "Two red heads tilt up with open beaks.",
+       "idx": 2,
+       "sha256": "c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+       "imageAlt": "A pink lotus blooms in the lower left corner.",
+       "idx": 5,
+       "sha256": "62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+       "imageAlt": "One crane spreads its wings wide in front of another crane.",
+       "idx": 0,
+       "sha256": "6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f",
+       "text_page": 1
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows two cranes calling with their beaks pointing up?",
+     "evidence": "called at the break of dawn",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+       "imageAlt": "A pink lotus blooms in the lower left corner.",
+       "idx": 5,
+       "sha256": "62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+       "imageAlt": "Two red heads tilt up with open beaks.",
+       "idx": 2,
+       "sha256": "c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3",
+       "text_page": 3
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+       "imageAlt": "One crane spreads its wings wide in front of another crane.",
+       "idx": 0,
+       "sha256": "6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f",
+       "text_page": 1
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows a pink lotus flower?",
+     "evidence": "lotus flowers",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702.jpg",
+       "imageAlt": "A pink lotus blooms in the lower left corner.",
+       "idx": 5,
+       "sha256": "62b95d7a4a977daed70b5d1820ac3865ecd3005de936ca59fcac8ecd31bbf702",
+       "text_page": 5
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f.jpg",
+       "imageAlt": "One crane spreads its wings wide in front of another crane.",
+       "idx": 0,
+       "sha256": "6f3ee15ce49020d054fbf54bb99f3c5e48df5ed7577dbf057abb74da3a4a990f",
+       "text_page": 1
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/bb8dd81c-abb8-47a8-93db-aa9890f0ddd0/c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3.jpg",
+       "imageAlt": "Two red heads tilt up with open beaks.",
+       "idx": 2,
+       "sha256": "c91886e35aa4ac4fa7cace77de295593ff88acae47f5d618db63c4b9bbf75db3",
+       "text_page": 3
+      }
+     ]
+    }
+   ],
+   "direction": null,
+   "independent_review": {
+    "kind": "ai_review",
+    "scope": "manuscript_and_images",
+    "verdict": "hold",
+    "audio_checked": false,
+    "reason_ko": "세 질문은 통과했으나 새끼 두루미의 죽음과 애도 장면이 있어 저학년 단독 노출을 보류한다."
+   }
+  },
+  {
+   "bookId": "0a567106-bcbe-483a-b62e-4a923ff87783",
+   "title": "Dog's Day",
+   "bundle_sha": "f4fb5e673e2be099071fbf53e1b1f010d02dc16da78c97477381bb7c412ef94a",
+   "mode": "wordless",
+   "hold": null,
+   "images": [
+    {
+     "page": 1,
+     "idx": 2
+    },
+    {
+     "page": 2,
+     "idx": 3
+    },
+    {
+     "page": 3,
+     "idx": 6
+    },
+    {
+     "page": 4,
+     "idx": 10
+    },
+    {
+     "page": 5,
+     "idx": 11
+    },
+    {
+     "page": 6,
+     "idx": 13
+    },
+    {
+     "page": 7,
+     "idx": 14
+    },
+    {
+     "page": 8,
+     "idx": 16
+    }
+   ],
+   "materials": {
+    "page_words": [
+     {
+      "page": 1,
+      "text": "A dog sleeps by a gate next to a red car.",
+      "words": [
+       "a",
+       "dog",
+       "sleeps",
+       "by",
+       "gate",
+       "next",
+       "to",
+       "red",
+       "car"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "A boy with a green bag walks with his mom past the dog.",
+      "words": [
+       "a",
+       "boy",
+       "with",
+       "green",
+       "bag",
+       "walks",
+       "his",
+       "mom",
+       "past",
+       "the",
+       "dog"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "The dog runs after a yellow bus.",
+      "words": [
+       "the",
+       "dog",
+       "runs",
+       "after",
+       "a",
+       "yellow",
+       "bus"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "An orange cat sits on a yellow sign.",
+      "words": [
+       "an",
+       "orange",
+       "cat",
+       "sits",
+       "on",
+       "a",
+       "yellow",
+       "sign"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "The dog runs after the orange cat.",
+      "words": [
+       "the",
+       "dog",
+       "runs",
+       "after",
+       "orange",
+       "cat"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Three dogs eat food on the street.",
+      "words": [
+       "three",
+       "dogs",
+       "eat",
+       "food",
+       "on",
+       "the",
+       "street"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "The dog sleeps on a big pile of sand.",
+      "words": [
+       "the",
+       "dog",
+       "sleeps",
+       "on",
+       "a",
+       "big",
+       "pile",
+       "of",
+       "sand"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "The dog licks the happy boy.",
+      "words": [
+       "the",
+       "dog",
+       "licks",
+       "happy",
+       "boy"
+      ]
+     }
+    ],
+    "guardian": {
+     "talkKo": "아이가 돌아왔을 때 개는 어떻게 반가움을 보여 줬니?",
+     "missionKo": "길에서 만난 개와는 거리를 두고, 집에서는 인형으로 반가운 인사를 해 봐요."
+    },
+    "retell": [
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9.jpg",
+      "imageAlt": "A dog runs just behind a yellow bus.",
+      "keywords": [
+       "dog",
+       "bus"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8.jpg",
+      "imageAlt": "A dog leaps toward a small orange cat by a dark fence.",
+      "keywords": [
+       "orange",
+       "cat"
+      ]
+     },
+     {
+      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75.jpg",
+      "imageAlt": "The dog licks the cheek of a boy wearing a green backpack.",
+      "keywords": [
+       "boy",
+       "dog"
+      ]
+     }
+    ],
+    "patterns": [
+     {
+      "frame": "The dog runs after ___.",
+      "slot": [
+       "a yellow bus",
+       "the orange cat"
+      ]
+     }
+    ],
+    "allowed_sentences": [
+     "A dog sleeps by a gate next to a red car.",
+     "The dog runs after a yellow bus.",
+     "The dog runs after the orange cat.",
+     "The dog licks the happy boy."
+    ]
+   },
+   "questions": [
+    {
+     "prompt": "Which picture shows the dog running behind a yellow bus?",
+     "evidence": "yellow bus",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9.jpg",
+       "imageAlt": "A dog runs just behind a yellow bus.",
+       "idx": 6,
+       "sha256": "a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8.jpg",
+       "imageAlt": "A dog leaps toward a small orange cat by a dark fence.",
+       "idx": 11,
+       "sha256": "12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75.jpg",
+       "imageAlt": "The dog licks the cheek of a boy wearing a green backpack.",
+       "idx": 16,
+       "sha256": "4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75"
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows the dog chasing a small orange animal?",
+     "evidence": "orange cat",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9.jpg",
+       "imageAlt": "A dog runs just behind a yellow bus.",
+       "idx": 6,
+       "sha256": "a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75.jpg",
+       "imageAlt": "The dog licks the cheek of a boy wearing a green backpack.",
+       "idx": 16,
+       "sha256": "4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8.jpg",
+       "imageAlt": "A dog leaps toward a small orange cat by a dark fence.",
+       "idx": 11,
+       "sha256": "12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8"
+      }
+     ]
+    },
+    {
+     "prompt": "Which picture shows the dog licking the boy's face?",
+     "evidence": "licks",
+     "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75.jpg",
+     "choices": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8.jpg",
+       "imageAlt": "A dog leaps toward a small orange cat by a dark fence.",
+       "idx": 11,
+       "sha256": "12c00b693bc1a6099e2000d3965653ef09da3d68a17d6317c67bf3bd6775a5d8"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75.jpg",
+       "imageAlt": "The dog licks the cheek of a boy wearing a green backpack.",
+       "idx": 16,
+       "sha256": "4a0749882d7e76fc239ae53db99f9715ee0e0d2be157e36cb118a885a71b8c75"
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/dogs-day/a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9.jpg",
+       "imageAlt": "A dog runs just behind a yellow bus.",
+       "idx": 6,
+       "sha256": "a15af645576ebab63e335b7205eda96790fbb016a7a463b30ad077f0b6df0fb9"
+      }
+     ]
+    }
+   ],
+   "direction": {
+    "schema": "vocaflow/play-narration@2",
+    "book_id": "0a567106-bcbe-483a-b62e-4a923ff87783",
+    "title": "Dog's Day",
+    "flavor": "everyday",
+    "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+    "narrator": "warm",
+    "pace": "slow",
+    "characters": [],
+    "sentences": [
+     {
+      "id": "p01s1",
+      "page": 1,
+      "text": "A dog sleeps by a gate next to a red car.",
+      "say_text": "A dog sleeps by a gate next to a red car.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p02s1",
+      "page": 2,
+      "text": "A boy with a green bag walks with his mom past the dog.",
+      "say_text": "A boy with a green bag walks with his mom past the dog.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p03s1",
+      "page": 3,
+      "text": "The dog runs after a yellow bus.",
+      "say_text": "The dog runs after a yellow bus.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p04s1",
+      "page": 4,
+      "text": "An orange cat sits on a yellow sign.",
+      "say_text": "An orange cat sits on a yellow sign.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p05s1",
+      "page": 5,
+      "text": "The dog runs after the orange cat.",
+      "say_text": "The dog runs after the orange cat.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p06s1",
+      "page": 6,
+      "text": "Three dogs eat food on the street.",
+      "say_text": "Three dogs eat food on the street.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p07s1",
+      "page": 7,
+      "text": "The dog sleeps on a big pile of sand.",
+      "say_text": "The dog sleeps on a big pile of sand.",
+      "kind": "statement",
+      "speaker": "narrator"
+     },
+     {
+      "id": "p08s1",
+      "page": 8,
+      "text": "The dog licks the happy boy.",
+      "say_text": "The dog licks the happy boy.",
+      "kind": "statement",
+      "speaker": "narrator"
+     }
+    ],
+    "refrains": [],
+    "say_as": [],
+    "grade": "B",
+    "status": "draft",
+    "drafted_by": "auto"
+   },
+   "independent_review": {
+    "kind": "ai_review",
+    "scope": "manuscript_and_images",
+    "verdict": "pass",
+    "audio_checked": false,
+    "reason_ko": "8장면 설명을 검수하고 확대 그림에서 주황색 고양이를 확인했다. 세 문항 모두 낭독문에서 근거를 확인했다."
+   }
+  }
+ ]
+}

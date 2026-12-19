@@ -5,7 +5,8 @@
  * 쪽마다 삽화(library_books.illustrations)가 있을 것. 하나라도 없으면 그 책은 오늘의 책 후보가 아니다(재고 패널에 부족으로 보인다).
  * 섬 1~2 의 「그림으로 이해되는 책」 표시는 elements.picture_led === true(큐레이터 표시, DB 변경 없음).
  */
-import { bundleMaterials, type PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
+import { bundleMaterials, checkWordlessLayer, type PlayBookBundleElements } from '@/lib/play-factory/book-bundle'
+import spreads from './biryani-spreads.json'
 import { readNarrationV2 } from './narration'
 import { materialReadiness } from './motto'
 import type { ReaderClip, TodayBook } from './book-reads'
@@ -33,7 +34,19 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const sorted = [...(book.illustrations ?? [])].sort((a, b) => (a.idx ?? 0) - (b.idx ?? 0))
   // V2 연출표는 글 없는 삽화를 빼고 낭독 쪽을 매긴다. 기존 판은 원서 순번 그대로다.
   const v2 = readNarrationV2(e)
-  const ills = v2 ? sorted.filter(ill => ill.alt?.trim()) : sorted
+  let ills = v2 ? sorted.filter(ill => ill.alt?.trim()) : sorted
+  if (v2 && e.wordless) {
+    if (checkWordlessLayer(e.wordless, { pageCount: sorted.length, bookTexts: sorted.map(i => i.alt ?? '') }).length) return null
+    // 글 없는 원서는 검수된 장면 설명만 읽는다. 표지·로고가 낭독 쪽을 밀지 않게 한다.
+    ills = e.wordless.scenes.map(s => ({ ...sorted[s.illustration], alt: s.describe_en }))
+    if (ills.length !== e.page_words?.length || ills.some((ill, i) =>
+      e.page_words?.find(p => p.page === i + 1)?.text !== ill.alt)) return null
+  } else if (v2 && book.id === spreads.bookId) {
+    // 이 판은 표지 뒤 글과 맞은편 그림이 한 장면이다. 다른 판에는 적용하지 않는다.
+    if (sorted.length !== spreads.files.length || sorted.some((ill, i) =>
+      ill.url?.split('/').pop() !== spreads.files[i] || !!ill.alt?.trim() !== (i === 0 || i % 2 === 1))) return null
+    ills = ills.map((ill, i) => i === 0 ? ill : { ...ill, url: sorted[i * 2].url })
+  }
   const clip = (c?: ReaderClip) => c && /^https?:\/\//.test(c.url) && Number.isFinite(c.seconds)
     ? { url: c.url, sha256: c.sha256, seconds: c.seconds } : null
   const narration = new Map((e.narration ?? []).map(item => [item.page, item.audio]))

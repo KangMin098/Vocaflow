@@ -15,6 +15,7 @@ import { flatArt } from '@/lib/play-content/flat-art'
 import { useKidsAudio } from './useKidsAudio'
 import { rememberArtRatio } from './guide/ReaderArt'
 import { TodayBookReader } from './guide/TodayBookReader'
+import { TodayChoiceArt } from './TodayChoiceArt'
 import { koreanChildText } from '@/lib/play-content/scope'
 import './today-book.css'
 
@@ -94,7 +95,7 @@ export function PlayTodayBook({ pick, childId = null, onRecord, onCheck }: { pic
       <div role="group" aria-label="그림 고르기" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
         {question.choices.map(choice => <button key={choice.image} type="button" className="kids-button" aria-label={choice.imageAlt} disabled={!!picked} data-picked={picked === choice.image} data-correct={picked && shown ? choice.image === shown : undefined} style={{ padding: 8, outline: picked && shown && choice.image === shown ? '4px solid #2E7D5A' : undefined }} onClick={() => choose(choice.image)}>
           {picked && shown === choice.image && <Check size={32} aria-hidden />}
-          <Image src={flatArt(choice.image)} alt="" width={200} height={140} />
+          <TodayChoiceArt image={choice.image} />
         </button>)}
       </div>
       <p aria-live="polite" className={korean ? 'break-keep' : 'kids-sr'} style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 24 }}>{picked && shown ? (picked === shown ? '맞았어요!' : '이 그림이었어요.') : ''}</p>
