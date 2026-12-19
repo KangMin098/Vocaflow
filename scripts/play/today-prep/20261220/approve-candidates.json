@@ -1,0 +1,103 @@
+{
+ "generated_at": "2026-12-20",
+ "generator": ".local/approve-candidates-20261220 (packet.mts → codex exec read-only)",
+ "review": "ai_review",
+ "ai_model": "codex-cli 0.169.0 / gpt-6.3-astra (reasoning medium)",
+ "note": "승인 전 독립 검수(승인·발행·DB 쓰기 없음). readiness 재실행 결과 today_if_approved=7 중 6권은 이미 approved(오늘의 책 노출 중), 승인만 남은 draft 는 1권(The Mango Tree). 검수 대상 sha 는 검수 전후 DB 재확인으로 불변.",
+ "readiness": {
+  "run_at": "2026-12-19T22:46:00.577Z",
+  "today_if_approved": 7,
+  "today_dev": 6,
+  "today_prod": 6
+ },
+ "already_approved": [
+  {
+   "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "title": "Eat Fruit of All Colours!",
+   "stage": 1,
+   "level": 2,
+   "bundle_id": "a006a832-3a2e-4e47-ad9a-4340cba60c56",
+   "revision": 3,
+   "elements_sha256": "abd74b8d06a07ebb5389279c7ff45b4b5ce50df3412ec78886c82a521bc300cf"
+  },
+  {
+   "bookId": "5c146c63-ae43-4283-a107-d102a0d080e3",
+   "title": "Walking Together",
+   "stage": 2,
+   "level": 3,
+   "bundle_id": "e87560ec-7008-4864-9780-8cf7fe9c460f",
+   "revision": 3,
+   "elements_sha256": "0790b3b9e45fb229aff53ddadb69791354821c8b86efaf99e36886a6cd0e6a9c"
+  },
+  {
+   "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "title": "Tell Me, What is a Drone?",
+   "stage": 2,
+   "level": 3,
+   "bundle_id": "5b71f99b-837e-4ee6-bc66-a3e71edd9870",
+   "revision": 3,
+   "elements_sha256": "75ae9010d490384e534954904e01cf192a783995d7e44040ce341556be7f6b92"
+  },
+  {
+   "bookId": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+   "title": "Different Occupations",
+   "stage": 2,
+   "level": 3,
+   "bundle_id": "6f5f8351-49c3-4a83-94c0-49b5a477542b",
+   "revision": 4,
+   "elements_sha256": "f0794d1742ef236175418dc0f171abe1c2ec08362bcedc7f43b022f475c59ac6"
+  },
+  {
+   "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "title": "Bed-Time Stories",
+   "stage": 1,
+   "level": 2,
+   "bundle_id": "5ff50f6b-9fa0-4735-994b-cfb9d34f8422",
+   "revision": 3,
+   "elements_sha256": "8eff0bae5b6eb99e680b81dc6bc1088709cface6781f4e1049c45de589bba3cf"
+  },
+  {
+   "bookId": "ecf67ca5-42a2-4097-a154-627ef8640738",
+   "title": "Let’s have an inside day!",
+   "stage": 2,
+   "level": 3,
+   "bundle_id": "19448578-fbd8-4f9d-91b1-96e26f38587f",
+   "revision": 5,
+   "elements_sha256": "7d217aa8cfbe085a52b85aab99977cf266b7efb22d5756e91e3a394682b00a5d"
+  }
+ ],
+ "candidates": [
+  {
+   "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+   "title": "The Mango Tree",
+   "stage": 1,
+   "level": 2,
+   "bundle_id": "f153a9cc-7e63-41ff-8f4e-40bed69cbbf9",
+   "revision": 4,
+   "status": "draft",
+   "elements_sha256": "42d0d5e544c5fcab354b4f348502d1ca33126bfcc8eb2bac6b3dc42e25972e28",
+   "reviewed_sha": "42d0d5e544c5fcab354b4f348502d1ca33126bfcc8eb2bac6b3dc42e25972e28",
+   "sha_matches_stored": true,
+   "sha_unchanged_after_review": true,
+   "verdict": "fail",
+   "approvable": false,
+   "defects": [
+    "The guide incorrectly identifies p1 as the mango-tree illustration in loop.evidence_page, loop.reason, loop.signals, moments.point.parentKo and page_notes.page. P1 shows the family greeting Grandma. P2 contains the eight birds and gray mouse, and all eight stored coordinates align with p2. The Korean instruction '1쪽 나무를 봐' directs the learner to the wrong picture.",
+    "Page_words on p1 and p5 splits 'Grandma’s' into 'grandma' and 's'. Both pages require the single lowercase token 'grandma’s'.",
+    "Motto question 1, 'Where do the birds gather?', has two valid pictures. Both p2 and p4 visibly show multiple birds gathered in a mango tree. A child selecting p4 would have a defensible answer.",
+    "Thirteen of seventeen sentence recordings lack a heard transcript in the supplied evidence. All eight page narration records consequently lack complete transcript coverage. Their recorded pass flags alone cannot establish word-for-word accuracy. Direct auditory verification was unavailable."
+   ],
+   "minor_notes": [
+    "Partial story coverage is acceptable because the complete clear set is present.",
+    "The p2 illustration contains three blue birds, five red or orange birds and one gray mouse. The color-grouping answer 'different' is appropriate.",
+    "The four available heard transcripts match their intended sentences.",
+    "All three question recordings have matching index_text and index_sha256 records. These establish prompt intent and file identity, without independently establishing spoken wording.",
+    "The p4 imageAlt used in all three motto questions ends mid-sentence at 'But no '. A complete concise description would improve accessibility.",
+    "The guide's 'Blue birds are the same.' would be clearer as 'The blue birds are the same color.'"
+   ],
+   "review_file": ".local/approve-candidates-20261220/e4886200-0a88-4863-9324-b004f98238be.review.json",
+   "claude_check": "Opus 5.5 가 결함 1~3을 원본으로 재확인: page_words p1·p5 에 \"grandma\",\"s\" 분리 확인 · 1쪽 그림은 가족 도착 장면(새 없음), 새·쥐는 2쪽 · 4쪽에도 망고나무에 파랑·빨강 새가 있어 질문1 정답 비고유. 결함4(전사 heard 기록 13/17 누락)는 큐 기록에 heard 가 비어 있는 증거 공백이며 pass=true 플래그는 모두 있음."
+  }
+ ],
+ "approvable": []
+}
