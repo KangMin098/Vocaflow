@@ -1,8 +1,7 @@
 // apps/web/src/lib/play-content/sfx.ts
 
 /**
- * everyEn Play 효과음: 파일 없이 Web Audio 로 짧은 음을 만든다(외부 음원·저작물 없음).
- * 낭독·안내 음성보다 작게, 0.6초 안에 끝난다. 보호자가 이 기기에서 끌 수 있다.
+ * everyEn Play 효과음 — 녹음과 합성을 섞은 AAC를 우선하고 준비 전에는 Web Audio로 보완한다.
  */
 export const PLAY_SFX_KEY = 'everyen-play-sfx'
 
@@ -31,8 +30,8 @@ function shimmer(root: number, at: number, d: number, g = 0.025): Note[] {
 
 // 음 높이(Hz): C5 523 · D5 587 · E5 659 · G5 784 · A5 880 · C6 1047 · E6 1319 · G6 1568
 export const SFX: Record<SfxName, Note[]> = {
-  tap: [{ f: 880, at: 0, d: 0.05, wave: 'triangle', g: 0.05 }],
-  correct: [{ f: 784, at: 0, d: 0.1 }, { f: 1047, at: 0.09, d: 0.12 }, { f: 1319, at: 0.19, d: 0.2 }],
+  tap: [{ f: 520, at: 0, d: 0.075, slide: 330, g: 0.065, harm: { ratio: 2.57, g: 0.22 } }, { f: 1450, at: 0, d: 0.026, noise: true, g: 0.04 }],
+  correct: [{ f: 392, at: 0, d: 0.15, harm: { ratio: 3.93, g: 0.16 } }, { f: 523, at: 0.094, d: 0.24 }, { f: 1047, at: 0.108, d: 0.16, g: 0.018 }],
   // 다시 해 보기: 벌주는 버저 대신 낮고 부드러운 나무 두 번 두드림(같은 음 반복 = 「한 번 더」), 하강·불협 없음
   retry: [{ f: 392, at: 0, d: 0.07, wave: 'triangle', g: 0.05, env: { a: 0.003, dcy: 0.03, s: 0.3 } }, { f: 392, at: 0.11, d: 0.09, wave: 'triangle', g: 0.04, env: { a: 0.003, dcy: 0.04, s: 0.3 } }, { f: 900, at: 0, d: 0.03, noise: true, g: 0.02 }],
   hint: [{ f: 1568, at: 0, d: 0.08, g: 0.05 }, { f: 1319, at: 0.07, d: 0.08, g: 0.05 }, { f: 1568, at: 0.14, d: 0.1, g: 0.05 }],
@@ -160,12 +159,12 @@ export function sfxGain(level: SfxLevel, speaking: boolean): number {
 const shapeState = createSfxState()
 
 let context: AudioContext | null = null
-function audio(): AudioContext | null {
+function audio(wake = true): AudioContext | null {
   if (typeof window === 'undefined') return null
   const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
   if (!Ctor) return null
   try { context ??= new Ctor() } catch { return null }
-  if (context.state === 'suspended') void context.resume().catch(() => {})
+  if (wake && context.state === 'suspended') void context.resume().catch(() => {})
   return context
 }
 
@@ -186,11 +185,11 @@ function bus(ctx: AudioContext): AudioNode {
     return volume
   }
   const comp = ctx.createDynamicsCompressor()
-  comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15
+  comp.threshold.value = -10; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15
   const tone = ctx.createBiquadFilter()
   tone.type = 'lowpass'; tone.frequency.value = 5200; tone.Q.value = 0.4
   const echo = ctx.createDelay(0.5), feedback = ctx.createGain(), wet = ctx.createGain()
-  echo.delayTime.value = 0.11; feedback.gain.value = 0.28; wet.gain.value = 0.22
+  echo.delayTime.value = 0.11; feedback.gain.value = 0.28; wet.gain.value = 0.045
   tone.connect(comp)
   tone.connect(echo); echo.connect(feedback).connect(echo); echo.connect(wet).connect(comp)
   comp.connect(ctx.destination)
@@ -260,7 +259,6 @@ export function sfx(name: SfxName): void {
   if (!sfxEnabled()) return
   const ctx = audio()
   if (!ctx) return
-  preloadSfxFiles(ctx)
   const notes = shapeSfx(name, SFX[name], ctx.currentTime, shapeState)
   if (!notes) return
   if (!playFile(ctx, name, notes)) play(notes)
@@ -288,36 +286,58 @@ export function fileCue(name: SfxName, shaped: readonly Note[]): { variant: numb
   return { variant: VARIANT_BY_CENTS[cents] ?? 1, rate: now.f / base.f }
 }
 
-const buffers = new Map<string, AudioBuffer | 'loading' | 'failed'>()
-let preloaded: AudioContext | null = null
-function preloadSfxFiles(ctx: AudioContext): void {
-  if (preloaded === ctx || typeof fetch !== 'function') return
-  preloaded = ctx
-  for (const [name, count] of Object.entries(SFX_FILES) as [SfxName, number][]) for (let v = 1; v <= count; v++) {
-    const url = sfxFileUrl(name, v)
-    if (buffers.has(url)) continue
-    buffers.set(url, 'loading')
-    fetch(url)
-      .then(res => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(String(res.status)))))
-      .then(data => ctx.decodeAudioData(data))
-      .then(buffer => { buffers.set(url, buffer) }, () => { buffers.set(url, 'failed') })
+const buffers = new Map<string, AudioBuffer | 'loading'>()
+
+function requestClip(ctx: AudioContext, name: SfxName, variant: number): void {
+  if (!SFX_FILES[name] || typeof fetch !== 'function') return
+  const url = sfxFileUrl(name, variant)
+  if (buffers.has(url)) return
+  buffers.set(url, 'loading')
+  fetch(url)
+    .then(res => res.ok ? res.arrayBuffer() : Promise.reject(new Error(String(res.status))))
+    .then(data => ctx.decodeAudioData(data))
+    .then(buffer => buffers.set(url, buffer))
+    .catch(() => buffers.delete(url))
+}
+
+/** 화면 진입 때 첫 소리만 준비한다. 사용자 입력 전에는 장치를 깨우지 않는다. */
+export function warmPlaySounds(): (() => void) | undefined {
+  if (!sfxEnabled()) return
+  const ctx = audio(false)
+  if (!ctx) return
+  const queue = Array.from(new Set<SfxName>([
+    'tap', 'correct', 'retry', 'open', 'flip', 'start', ...Object.keys(SFX_FILES) as SfxName[],
+  ]))
+  const next = () => {
+    if (!sfxEnabled() || document.hidden) return
+    for (const name of queue.splice(0, 3)) requestClip(ctx, name, 1)
+    if (queue.length) timer = window.setTimeout(next, 160)
   }
+  let timer = 0
+  next()
+  return () => window.clearTimeout(timer)
 }
 
 function playFile(ctx: AudioContext, name: SfxName, shaped: readonly Note[]): boolean {
-  if (!SFX_FILES[name]) return false
+  const count = SFX_FILES[name]
+  if (!count) return false
   const { variant, rate } = fileCue(name, shaped)
-  const buffer = buffers.get(sfxFileUrl(name, variant))
-  if (!buffer || typeof buffer === 'string') return false
-  try {
-    const src = ctx.createBufferSource(), gain = ctx.createGain()
-    src.buffer = buffer
-    src.playbackRate.value = rate
-    gain.gain.value = sfxGain(sfxLevel(), speechPlaying())
-    src.connect(gain).connect(ctx.destination)
-    src.start()
-    return true
-  } catch { return false }
+  requestClip(ctx, name, variant)
+  requestClip(ctx, name, variant % count + 1)
+  for (let offset = 0; offset < count; offset++) {
+    const index = (variant - 1 + offset) % count + 1
+    const buffer = buffers.get(sfxFileUrl(name, index))
+    if (!buffer || buffer === 'loading') continue
+    try {
+      const src = ctx.createBufferSource()
+      src.buffer = buffer
+      src.playbackRate.value = rate * 2 ** ((JITTER[variant - 1]! - JITTER[index - 1]!) / 1200)
+      src.connect(bus(ctx))
+      src.start()
+      return true
+    } catch { return false }
+  }
+  return false
 }
 
 /**

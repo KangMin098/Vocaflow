@@ -1,0 +1,38 @@
+[
+  {
+    "file": "bar.pcm",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav",
+    "original_sha256": "4af539d47a452d7fad26e171b1c8adcca272cee97191f040d192680462c880b8",
+    "processed_sha256": "f553a682aa5355ef661b998e064a47e8de5ae04f3020c69cae820c3102b3416a"
+  },
+  {
+    "file": "harp.pcm",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_A4_mf.wav",
+    "original_sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23",
+    "processed_sha256": "92d31638fe30ca5e48b810818c3e31aa9761b4764bb87f3b7ee8b85424904d59"
+  },
+  {
+    "file": "pluck.pcm",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/Pizz/VlnEns_Pizz_C4_v2_rr1.wav",
+    "original_sha256": "909eb79fc2c9076909680fa3c2dabdbbd15870f674a883ddab33bbcd0dac965a",
+    "processed_sha256": "165ce30be9d1f4ce5064289b405074ad897c2c006148bd07f13d52be51afa13a"
+  },
+  {
+    "file": "glass.pcm",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Glock/glock_medium_C5.wav",
+    "original_sha256": "635f898e0bcb6975b96b18efd9c896f6f1b97ff12174a339ada4814e49675660",
+    "processed_sha256": "e2b9944b0d0eca487595939cd7ca42ed36d382c26281e4e7f13d5c30ce061b0c"
+  },
+  {
+    "file": "log.pcm",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/LogDrumHi_MedM_v2_rr1_Sum.wav",
+    "original_sha256": "8c4f61b36a13a8559f1777845ee9795bec52e07d2e86f05d50097bee6abd08b0",
+    "processed_sha256": "6f5658d79544bc66808474100373f30c80da70a913f541845e9a5784e243b477"
+  },
+  {
+    "file": "bells.pcm",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Percussion/Sleighbells_Hit_v1_rr1_Mid.wav",
+    "original_sha256": "cc424c298ac98a783ebf37ce6f2152a19b227ff89c5c20bc2462ddc8261fefc5",
+    "processed_sha256": "b6f694cdd2da127d593b5aa5e6c15465473480053d7cfee2c765c71afe153149"
+  }
+]
