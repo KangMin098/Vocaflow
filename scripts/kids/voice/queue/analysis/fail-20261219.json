@@ -1,0 +1,1571 @@
+{
+ "generated_at": "2026-12-19",
+ "generator": "Claude Opus 5.5 (Claude Code) · 무료 오프라인 분석 — TTS·받아 적기·DB 호출 없음",
+ "scope": {
+  "day": "2026-12-19",
+  "status_line": "요청 28(생산 20·고침 8) · 받아 적기 79 · 통과 조각 100 · 실패 조각 196",
+  "next_paid_batch_scope_sha": "62a11f0836881c60a09975f6eee4d40a35aadc4fb412bacab1d48e4e460e8e83"
+ },
+ "sources": {
+  "queue": {
+   "path": "scripts/kids/voice/queue/queue.json",
+   "sha256": "3fa4e8409ab578c6af654e179e88cdd2e73a3eff0d2df58242fb22dbc3fe7d1a",
+   "note": "items[].verdicts(조각별 pass·reasons·heard)·split·history — 실패 조각 기록의 실제 위치(장부 ledger.json 은 통과 조각만)"
+  },
+  "raw_audio": {
+   "path": "scripts/kids/voice/queue/raw/<request>.wav",
+   "note": "요청 원본 소리(git 밖) 25개 — 오늘 실행(19:21~19:44 KST)은 88bb99e5a(19:55) 이전이라 끝 잡음이 남은 원본"
+  },
+  "plan": {
+   "path": "scripts/play/today-prep/20261219/narration-plan.json",
+   "sha256": "cb50a895bcb4c4e1ccaeb942dce1550086fc104821980df1e06982994474b1ca"
+  },
+  "fix_commit": "88bb99e5a"
+ },
+ "method": [
+  "오늘 보낸 요청 28개 중 소리를 받은 25개(조각 296)를 raw 원본으로 다시 자르고 verifyRequest 로 다시 판정해 기록과 대조(재현).",
+  "실패 조각마다 주 원인 하나로 분류: 대본 전체 ↔ 받아 적기 전체를 낱말 정렬해 그 조각 낱말이 다른 조각 받아 적기에서 나왔으면 자르기 밀림, 자기 받아 적기가 제안 정규화/고유명사 관용으로 같아지면 판정 엄격, 남은 낱말 차이는 실제 오독/받아 적기 오류.",
+  "재판정 시나리오 S1~S6 — 새 받아 적기 없이 기존 받아 적기 글로 판정(경계가 바뀐 조각은 요청 단위 정렬로 추정, 길이·흔들림은 새 조각을 실제 측정)."
+ ],
+ "reproduction": {
+  "segments": 296,
+  "same_pass_fail": 291,
+  "same_reasons_exact": 254,
+  "note": "사유 수치 차이는 raw 가 toWav 로 크기 맞춤·16비트 재저장된 탓(소수점 둘째 자리). 통과/실패 5개 차이 — 모두 흔들림 문턱 근처."
+ },
+ "totals": {
+  "requests_sent": 28,
+  "requests_with_audio": 25,
+  "segments_judged": 296,
+  "passed": 100,
+  "failed": 196,
+  "copyright_blocked_requests": 3,
+  "copyright_blocked_segments": 50,
+  "note": "HTTP 400 저작권 차단 3요청(50조각)은 halve 로 6개 반쪽 요청이 다시 대기 — 실패 조각 196 에 들어가지 않는다."
+ },
+ "recorded_reasons_overlapping": {
+  "reasons": {
+   "drift_pace": 25,
+   "drift_pitch": 15,
+   "transcript_mismatch": 139,
+   "pace": 45,
+   "drift_loudness": 17,
+   "single_word_too_long": 1
+  },
+  "drift_detail": {
+   "drift_pace": 25,
+   "drift_pitch": 15,
+   "drift_loudness": 17
+  },
+  "combos": {
+   "drift_pace": 17,
+   "drift_pace+drift_pitch": 8,
+   "transcript_mismatch": 103,
+   "pace+transcript_mismatch": 35,
+   "drift_loudness": 15,
+   "pace": 10,
+   "drift_loudness+drift_pitch": 2,
+   "drift_pitch": 5,
+   "single_word_too_long+transcript_mismatch": 1
+  }
+ },
+ "categories": [
+  {
+   "id": "split_shift",
+   "label": "자르기 밀림 — 소리는 대본대로 읽었는데 조각 경계가 한두 문장 밀려 남의 문장을 받아 적음",
+   "count": 108,
+   "share": 55.1,
+   "recur_next_batch": "YES",
+   "why": "88bb99e5a(끝 잡음)와 무관. 「aligned」(무음 수≠문장 수 → 글 길이 맞춤 DP) 요청과 일부 「exact」 요청에서 문장 안 쉼/문장 사이 쉼 누락이 경계를 민다. 고침 길은 이 조각들을 TTS 로 다시 만든다(낭비).",
+   "fix_where": "scripts/kids/voice/queue/split.mjs cutForTexts·cutAligned / run.mjs finishItem(받아 적기 뒤 밀림 감지 → 원본 소리 다시 자르기)",
+   "by_set": {
+    "clear": 42,
+    "story": 66
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 0,
+    "S2_norm": 0,
+    "S3_norm_names": 0,
+    "S4_plus_drift_per_voice": 0,
+    "S5a_recut_only": 44,
+    "S5_recut_norm_names_voice": 53,
+    "S6_plus_drift_relax": 79
+   },
+   "examples": [
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "8/17",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "4 green.",
+     "heard": "Three. Yellow.",
+     "per_word_s": 0.85
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "9/17",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "What is green in this picture?",
+     "heard": "Four. Green.",
+     "per_word_s": 0.3
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "10/17",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:1.21s/word"
+     ],
+     "text": "5 blue.",
+     "heard": "What is green in this picture?",
+     "per_word_s": 1.2
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "11/17",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "What is blue in this picture?",
+     "heard": "Five. Blue.",
+     "per_word_s": 0.32
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "12/17",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:1.14s/word"
+     ],
+     "text": "6 indigo.",
+     "heard": "What is blue in this picture?",
+     "per_word_s": 1.13
+    }
+   ]
+  },
+  {
+   "id": "drift_same_voice",
+   "label": "흔들림(같은 목소리) — 크기 3dB·높이 3반음·낱말당 길이 1.35배 초과",
+   "count": 42,
+   "share": 21.4,
+   "recur_next_batch": "YES(판정 그대로면)",
+   "why": "기준이 「통과한 다른 조각 중앙값」이라 짧은 낱말 줄(「1 red.」)·물음/느낌표 문장·속삭임 문장이 걸리고, 다른 조각 판정이 바뀌면 기준도 바뀐다(정규화 후 「1 red.」 등이 새로 drift_pace 실패 — S2). 실제 이상인지는 귀 확인 필요.",
+   "fix_where": "scripts/kids/voice/queue/verify.mjs drift·judgeSegment",
+   "by_set": {
+    "clear": 19,
+    "story": 23
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 4,
+    "S2_norm": 4,
+    "S3_norm_names": 4,
+    "S4_plus_drift_per_voice": 4,
+    "S5a_recut_only": 5,
+    "S5_recut_norm_names_voice": 4,
+    "S6_plus_drift_relax": 37
+   },
+   "examples": [
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "2/17",
+     "set": "clear",
+     "reasons": [
+      "drift_pace:2.09"
+     ],
+     "text": "1 red.",
+     "heard": "One. Red.",
+     "per_word_s": 0.84
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "4/17",
+     "set": "clear",
+     "reasons": [
+      "drift_pitch:-4.5st",
+      "drift_pace:0.53"
+     ],
+     "text": "2 orange.",
+     "heard": "Two. Orange.",
+     "per_word_s": 0.27
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "5/17",
+     "set": "clear",
+     "reasons": [
+      "drift_pace:1.85"
+     ],
+     "text": "What is orange in this picture?",
+     "heard": "What is orange in this picture?",
+     "per_word_s": 0.76
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "6/17",
+     "set": "clear",
+     "reasons": [
+      "drift_pace:2.08"
+     ],
+     "text": "3 yellow.",
+     "heard": "Three. Yellow.",
+     "per_word_s": 0.85
+    },
+    {
+     "request": "d55d06e96f052d8f",
+     "seg": "10/20",
+     "set": "clear",
+     "reasons": [
+      "drift_loudness:-3.3dB"
+     ],
+     "text": "He is cooking.",
+     "heard": "He is cooking.",
+     "per_word_s": 0.39
+    }
+   ]
+  },
+  {
+   "id": "judge_proper_noun_strict",
+   "label": "판정기 엄격 — 고유명사 받아 적기 철자(Esuuk↔Isuk, Saroeun↔Sarun, Rany↔Rani, Cheena↔China)",
+   "count": 15,
+   "share": 7.7,
+   "recur_next_batch": "YES(판정 그대로면)",
+   "why": "받아 적는 모델이 처음 듣는 이름을 다른 철자로 쓴다. 다시 만들어도 같은 철자 차이가 난다.",
+   "fix_where": "scripts/kids/voice/gemini-tts.mjs sameSpeech(이름 낱말만 자음 뼈대 비교)",
+   "by_set": {
+    "clear": 7,
+    "story": 8
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 0,
+    "S2_norm": 0,
+    "S3_norm_names": 13,
+    "S4_plus_drift_per_voice": 13,
+    "S5a_recut_only": 0,
+    "S5_recut_norm_names_voice": 13,
+    "S6_plus_drift_relax": 15
+   },
+   "examples": [
+    {
+     "request": "d55d06e96f052d8f",
+     "seg": "9/20",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "Uncle Saroeun is a chef.",
+     "heard": "Uncle Sarun is a chef.",
+     "per_word_s": 0.37
+    },
+    {
+     "request": "d55d06e96f052d8f",
+     "seg": "11/20",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "Sister Rany is a pediatrician.",
+     "heard": "Sister Rani is a pediatrician.",
+     "per_word_s": 0.43
+    },
+    {
+     "request": "d55d06e96f052d8f",
+     "seg": "15/20",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "Sister Tepy is a Tae Kwon Do athlete.",
+     "heard": "Sister Teppy is a taekwondo athlete.",
+     "per_word_s": 0.35,
+     "word_diff": [
+      "tae→∅",
+      "kwon→∅",
+      "do→taekwondo"
+     ]
+    },
+    {
+     "request": "d55d06e96f052d8f",
+     "seg": "17/20",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "Brother Khiev is an engineer.",
+     "heard": "Brother Kiev is an engineer.",
+     "per_word_s": 0.39
+    },
+    {
+     "request": "4ae9473372eacb76",
+     "seg": "3/20",
+     "set": "story",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "Aunt Sopha is a first grade teacher.",
+     "heard": "Aunt Sopa is a first grade teacher.",
+     "per_word_s": 0.37
+    }
+   ]
+  },
+  {
+   "id": "judge_norm_strict",
+   "label": "판정기 엄격 — 축약형(What is↔What's, you are↔you're)·영미 철자(cosy↔cozy) 차이",
+   "count": 9,
+   "share": 4.6,
+   "recur_next_batch": "YES(판정 그대로면)",
+   "why": "normalize 가 축약형을 펼치지 않고 영미 철자는 grey·colour·favourite 만 맞춘다. 소리는 맞다.",
+   "fix_where": "scripts/kids/voice/gemini-tts.mjs normalize·sameSpeech",
+   "by_set": {
+    "story": 8,
+    "clear": 1
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 0,
+    "S2_norm": 1,
+    "S3_norm_names": 1,
+    "S4_plus_drift_per_voice": 1,
+    "S5a_recut_only": 0,
+    "S5_recut_norm_names_voice": 2,
+    "S6_plus_drift_relax": 7
+   },
+   "examples": [
+    {
+     "request": "2e574c8f12a5548b",
+     "seg": "1/20",
+     "set": "story",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "Did you know, when you eat fruits you are eating colours?",
+     "heard": "Did you know when you eat fruits, you're eating colors?",
+     "per_word_s": 0.43
+    },
+    {
+     "request": "349659052c4307e3",
+     "seg": "3/17",
+     "set": "story",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "What is red in this picture?",
+     "heard": "What's red in this picture?",
+     "per_word_s": 0.25
+    },
+    {
+     "request": "349659052c4307e3",
+     "seg": "5/17",
+     "set": "story",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "What is orange in this picture?",
+     "heard": "What's orange in this picture?",
+     "per_word_s": 0.28
+    },
+    {
+     "request": "349659052c4307e3",
+     "seg": "7/17",
+     "set": "story",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "What is yellow in this picture?",
+     "heard": "What's yellow in this picture?",
+     "per_word_s": 0.26
+    },
+    {
+     "request": "349659052c4307e3",
+     "seg": "9/17",
+     "set": "story",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "What is green in this picture?",
+     "heard": "What's green in this picture?",
+     "per_word_s": 0.27
+    }
+   ]
+  },
+  {
+   "id": "pace_rushed",
+   "label": "길이·속도 — 낱말당 0.2초 미만(뭉개 읽기 또는 경계 오차)",
+   "count": 5,
+   "share": 2.6,
+   "recur_next_batch": "PARTLY",
+   "why": "대부분 자르기 밀림 요청(aligned)에 몰려 있다. 경계를 바로잡아도 남는 것은 TTS 가 빨리 뭉갠 것 — 귀 확인 필요.",
+   "fix_where": "다시 만들기 / 다시 자르기",
+   "by_set": {
+    "story": 2,
+    "clear": 3
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 0,
+    "S2_norm": 0,
+    "S3_norm_names": 0,
+    "S4_plus_drift_per_voice": 0,
+    "S5a_recut_only": 0,
+    "S5_recut_norm_names_voice": 0,
+    "S6_plus_drift_relax": 0
+   },
+   "examples": [
+    {
+     "request": "3ec0b6239f7a8854",
+     "seg": "5/11",
+     "set": "story",
+     "reasons": [
+      "pace:0.12s/word"
+     ],
+     "text": "By then I am quietly in bed.",
+     "heard": "By then, I am quietly in bed.",
+     "per_word_s": 0.11
+    },
+    {
+     "request": "3ec0b6239f7a8854",
+     "seg": "7/11",
+     "set": "story",
+     "reasons": [
+      "pace:0.19s/word"
+     ],
+     "text": "Did you know how animals and birds tell us something by using their tails?",
+     "heard": "Did you know how animals and birds tell us something by using their tails?",
+     "per_word_s": 0.14
+    },
+    {
+     "request": "2bcf0ccc2e051573",
+     "seg": "1/20",
+     "set": "clear",
+     "reasons": [
+      "pace:0.07s/word"
+     ],
+     "text": "Hello, I am the fourth one in the line.",
+     "heard": "Hello, I am the fourth one in the line.",
+     "per_word_s": 0.07
+    },
+    {
+     "request": "2bcf0ccc2e051573",
+     "seg": "6/20",
+     "set": "clear",
+     "reasons": [
+      "pace:0.13s/word"
+     ],
+     "text": "I am going to get a set of WHEELS to move faster!",
+     "heard": "I am going to get a set of wheels to move faster.",
+     "per_word_s": 0.13
+    },
+    {
+     "request": "2bcf0ccc2e051573",
+     "seg": "9/20",
+     "set": "clear",
+     "reasons": [
+      "pace:0.19s/word"
+     ],
+     "text": "One kind of smell says, \"Follow me this way for a feast.\"",
+     "heard": "One kind of smell says, follow me this way for a feast.",
+     "per_word_s": 0.19
+    }
+   ]
+  },
+  {
+   "id": "drift_cross_voice",
+   "label": "흔들림(목소리 섞인 요청) — 다른 목소리(Leda/Zephyr) 조각끼리 크기·높이를 견줌",
+   "count": 5,
+   "share": 2.6,
+   "recur_next_batch": "NO(다음 묶음)",
+   "why": "판정 결함이지만 다음 묶음은 또렷한(clear) 한 목소리라 해당 없음. 이야기 묶음에는 재발.",
+   "fix_where": "scripts/kids/voice/queue/verify.mjs verifyRequest(목소리별 drift)",
+   "by_set": {
+    "story": 5
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 0,
+    "S2_norm": 0,
+    "S3_norm_names": 0,
+    "S4_plus_drift_per_voice": 2,
+    "S5a_recut_only": 0,
+    "S5_recut_norm_names_voice": 2,
+    "S6_plus_drift_relax": 5
+   },
+   "examples": [
+    {
+     "request": "e9a90799ecbfe9cb",
+     "seg": "1/5",
+     "set": "story",
+     "reasons": [
+      "drift_loudness:5.6dB"
+     ],
+     "text": "\"First, we need to plan!\"",
+     "heard": "First, we need to plan.",
+     "per_word_s": 0.45
+    },
+    {
+     "request": "e9a90799ecbfe9cb",
+     "seg": "2/5",
+     "set": "story",
+     "reasons": [
+      "drift_loudness:-6.1dB"
+     ],
+     "text": "\"Does this work?\"",
+     "heard": "Does this work?",
+     "per_word_s": 0.37
+    },
+    {
+     "request": "e9a90799ecbfe9cb",
+     "seg": "3/5",
+     "set": "story",
+     "reasons": [
+      "drift_loudness:5.2dB"
+     ],
+     "text": "\"It is strong, but it's bumpy!\"",
+     "heard": "It is strong, but it's bumpy.",
+     "per_word_s": 0.43
+    },
+    {
+     "request": "e9a90799ecbfe9cb",
+     "seg": "4/5",
+     "set": "story",
+     "reasons": [
+      "drift_loudness:-5.2dB"
+     ],
+     "text": "\"This is perfect!\"",
+     "heard": "This is perfect.",
+     "per_word_s": 0.54
+    },
+    {
+     "request": "e9a90799ecbfe9cb",
+     "seg": "5/5",
+     "set": "story",
+     "reasons": [
+      "drift_loudness:5.2dB"
+     ],
+     "text": "\"Solving problems is about asking, testing, and fixing.",
+     "heard": "Solving problems is about asking, testing, and fixing.",
+     "per_word_s": 0.56
+    }
+   ]
+  },
+  {
+   "id": "tail_noise_shift",
+   "label": "끝 잡음(이번 버그) — 요청 끝 0.17초 잡음이 무음 하나를 더 만들어 경계를 밀었다",
+   "count": 4,
+   "share": 2,
+   "recur_next_batch": "NO",
+   "why": "88bb99e5a 로 riffPcm 이 data 덩이만 읽어 잡음이 생기지 않는다. 원본에서 잡음을 떼고 다시 자르면 경계가 바뀐다(시뮬레이션 S1).",
+   "fix_where": "고쳐짐(88bb99e5a)",
+   "by_set": {
+    "clear": 4
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 1,
+    "S2_norm": 3,
+    "S3_norm_names": 3,
+    "S4_plus_drift_per_voice": 3,
+    "S5a_recut_only": 1,
+    "S5_recut_norm_names_voice": 3,
+    "S6_plus_drift_relax": 4
+   },
+   "examples": [
+    {
+     "request": "ad8075dadcd19b48",
+     "seg": "2/5",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:1.03s/word"
+     ],
+     "text": "\"We did it!\"",
+     "heard": "We did it! Isuk cheered.",
+     "per_word_s": 1.03
+    },
+    {
+     "request": "ad8075dadcd19b48",
+     "seg": "3/5",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:2.62s/word"
+     ],
+     "text": "Esuuk cheered.",
+     "heard": "Solving problems is about asking, testing, and fixing.",
+     "per_word_s": 2.61
+    },
+    {
+     "request": "ad8075dadcd19b48",
+     "seg": "4/5",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "\"Solving problems is about asking, testing, and fixing.",
+     "heard": "Together, we can fix anything.",
+     "per_word_s": 0.36
+    },
+    {
+     "request": "ad8075dadcd19b48",
+     "seg": "5/5",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "Together we can fix anything.\"",
+     "heard": "",
+     "per_word_s": 0.04
+    }
+   ]
+  },
+  {
+   "id": "tts_or_listen_mismatch",
+   "label": "실제 낱말 차이 — TTS 오독 또는 받아 적기 오류(crossing→croaking, Socheat→Soji, pancake→pancakes, 받아 적기 중복)",
+   "count": 3,
+   "share": 1.5,
+   "recur_next_batch": "PARTLY",
+   "why": "무작위 오독은 다시 만들면 대개 고쳐지지만 같은 낱말에서 되풀이될 수 있다(이름 Socheat·Tae Kwon Do). 일부는 자르기 밀림이 섞인 것.",
+   "fix_where": "다시 만들기(고침 길) — 단 Tae Kwon Do·이름은 판정 정규화로 통과",
+   "by_set": {
+    "clear": 1,
+    "story": 2
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 0,
+    "S2_norm": 0,
+    "S3_norm_names": 0,
+    "S4_plus_drift_per_voice": 0,
+    "S5a_recut_only": 0,
+    "S5_recut_norm_names_voice": 0,
+    "S6_plus_drift_relax": 0
+   },
+   "examples": [
+    {
+     "request": "ad8075dadcd19b48",
+     "seg": "1/5",
+     "set": "clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "He said, crossing happily.",
+     "heard": "He said, croaking happily.",
+     "per_word_s": 0.65,
+     "word_diff": [
+      "crossing→croaking"
+     ]
+    },
+    {
+     "request": "6dfe9b7acc42e3b0",
+     "seg": "1/4",
+     "set": "story",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "Uncle Socheat is an astronaut.",
+     "heard": "Uncle Soji is an astronaut.",
+     "per_word_s": 0.44,
+     "word_diff": [
+      "socheat→soji"
+     ]
+    },
+    {
+     "request": "fd0f24aaa3c2c667",
+     "seg": "2/13",
+     "set": "story",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "text": "A pancake, syrup and berries day.",
+     "heard": "a pancakes, syrup, and berries day,",
+     "per_word_s": 0.52,
+     "word_diff": [
+      "pancake→pancakes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pace_borderline_fast",
+   "label": "길이·속도 — 0.20~0.25초/낱말(짧은 단음절 문장 「Can you see me?」 등)",
+   "count": 3,
+   "share": 1.5,
+   "recur_next_batch": "YES(판정 그대로면)",
+   "why": "단음절 4~6낱말 문장은 또렷이 읽어도 0.22~0.25초/낱말이 나온다. 하한 0.25 는 낱말 수 기준이라 짧은 낱말에 엄격.",
+   "fix_where": "scripts/kids/voice/queue/verify.mjs judgeSegment(pace 하한을 음절·글자 기준으로)",
+   "by_set": {
+    "story": 2,
+    "clear": 1
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 0,
+    "S2_norm": 0,
+    "S3_norm_names": 0,
+    "S4_plus_drift_per_voice": 0,
+    "S5a_recut_only": 0,
+    "S5_recut_norm_names_voice": 0,
+    "S6_plus_drift_relax": 0
+   },
+   "examples": [
+    {
+     "request": "0eb5e5c1ca0c98c9",
+     "seg": "2/20",
+     "set": "story",
+     "reasons": [
+      "pace:0.23s/word"
+     ],
+     "text": "Can you see me?",
+     "heard": "Can you see me?",
+     "per_word_s": 0.22
+    },
+    {
+     "request": "349659052c4307e3",
+     "seg": "16/17",
+     "set": "story",
+     "reasons": [
+      "pace:0.24s/word"
+     ],
+     "text": "What colour do you like?",
+     "heard": "What color do you like?",
+     "per_word_s": 0.23
+    },
+    {
+     "request": "2bcf0ccc2e051573",
+     "seg": "3/20",
+     "set": "clear",
+     "reasons": [
+      "pace:0.23s/word"
+     ],
+     "text": "Left, right, left, right.",
+     "heard": "Left, right, left, right.",
+     "per_word_s": 0.23
+    }
+   ]
+  },
+  {
+   "id": "pace_slow",
+   "label": "길이·속도 — 0.9초/낱말 초과(긴 쉼·느린 낭독)",
+   "count": 2,
+   "share": 1,
+   "recur_next_batch": "PARTLY",
+   "why": "「Boma tested it first.」처럼 앞뒤 긴 쉼이 조각에 남은 경우 — 경계 오차 또는 실제 느림.",
+   "fix_where": "다시 자르기 후 판단",
+   "by_set": {
+    "story": 2
+   },
+   "sim_pass": {
+    "S1_tail_fixed": 0,
+    "S2_norm": 0,
+    "S3_norm_names": 0,
+    "S4_plus_drift_per_voice": 0,
+    "S5a_recut_only": 0,
+    "S5_recut_norm_names_voice": 0,
+    "S6_plus_drift_relax": 0
+   },
+   "examples": [
+    {
+     "request": "8e033aa29c02b8fc",
+     "seg": "15/20",
+     "set": "story",
+     "reasons": [
+      "pace:0.93s/word"
+     ],
+     "text": "Boma tested it first.",
+     "heard": "Boma tested it first.",
+     "per_word_s": 0.93
+    },
+    {
+     "request": "8e033aa29c02b8fc",
+     "seg": "20/20",
+     "set": "story",
+     "reasons": [
+      "pace:0.96s/word"
+     ],
+     "text": "Together we can fix anything.\"",
+     "heard": "Together, we can fix anything.",
+     "per_word_s": 0.96
+    }
+   ]
+  }
+ ],
+ "copyright_400": {
+  "requests": [
+   {
+    "id": "7263b1a74d8c17f9",
+    "n": 20,
+    "set": "story",
+    "book": "Tell Me, What is a Drone?",
+    "why": "HTTP 400 {\"error\":{\"message\":\"Request blocked due to copyright/recitation content. Please modify your input and retry.\",\"code\":\"recitation\"}}"
+   },
+   {
+    "id": "c82f7daf9073d01b",
+    "n": 10,
+    "set": "story",
+    "book": "Tell Me, What is a Drone?",
+    "why": "HTTP 400 {\"error\":{\"message\":\"Request blocked due to copyright/recitation content. Please modify your input and retry.\",\"code\":\"recitation\"}}"
+   },
+   {
+    "id": "efa302f53eaa21a9",
+    "n": 20,
+    "set": "story",
+    "book": "Walking Together",
+    "why": "HTTP 400 {\"error\":{\"message\":\"Request blocked due to copyright/recitation content. Please modify your input and retry.\",\"code\":\"recitation\"}}"
+   }
+  ],
+  "recur_next_batch": "LOW",
+  "why": "지금까지 보낸 133요청 중 3개, 모두 이야기(story) 연출 요청. 같은 두 책의 또렷한(clear) 낭독은 통과(장부 Drone clear 30·Walking Together clear 20). 다음 묶음은 clear 만이고 두 책은 포함되지 않음. 단 대기 중인 반쪽 요청 6개(5~10문장)는 같은 글이라 다시 막힐 수 있다 — 한 문장까지 반으로 나누면 최대 약 40요청을 쓸 수 있으니 이야기 연출을 빼고 clear 연출로 보내거나 보류를 권함."
+ },
+ "tail_noise": {
+  "raw_requests_with_tail": [
+   {
+    "request": "ad8075dadcd19b48",
+    "n": 5,
+    "tail_seconds": 0.171,
+    "tail_peak": 0.71,
+    "boundaries_changed": 4
+   },
+   {
+    "request": "d55d06e96f052d8f",
+    "n": 20,
+    "tail_seconds": 0.171,
+    "tail_peak": 0.71,
+    "boundaries_changed": 0
+   },
+   {
+    "request": "a9979a29f18fd122",
+    "n": 10,
+    "tail_seconds": 0.171,
+    "tail_peak": 0.71,
+    "boundaries_changed": 0
+   },
+   {
+    "request": "7a8794bb7748db36",
+    "n": 1,
+    "tail_seconds": 0.171,
+    "tail_peak": 0.71,
+    "boundaries_changed": 0
+   }
+  ],
+  "verify_failures_caused": 4,
+  "passed_clips_flagged_by_publish_check": 0,
+  "note": "오늘 원본 25개 중 4개에 0.171초 잡음(최고 0.71). 판정 실패로 이어진 것은 ad8075dadcd19b48 하나(무음 하나가 늘어 경계 4개 밀림). 오늘 통과 100조각 중 publish endsWithNoise 에 걸리는 것 0."
+ },
+ "normalization_proposal": {
+  "where": {
+   "transcript": "scripts/kids/voice/gemini-tts.mjs normalize()·sameSpeech() (verify.mjs judgeSegment 가 부름)",
+   "drift": "scripts/kids/voice/queue/verify.mjs drift()·verifyRequest()",
+   "pace": "scripts/kids/voice/queue/verify.mjs judgeSegment() pace 0.25~0.9초/낱말",
+   "split": "scripts/kids/voice/queue/split.mjs cutForTexts()·cutAligned(), run.mjs finishItem()"
+  },
+  "proposals": [
+   {
+    "id": "N1",
+    "what": "축약형 펼치기(양쪽): what's/it's/that's/X's→X is, 're→are, 'll→will, n't→not, 'm→am, 've→have, let's→let us, won't→will not, can't→can not. 둥근 따옴표 ’ 를 ' 로 먼저.",
+    "effect": "오늘 판정 엄격 9조각 받아 적기 모두 통과(What's 7·you're 1·cosy 1) — 단 그중 7(「What's … in this picture?」)은 통과 조각이 늘며 흔들림 중앙값이 바뀌어 drift_pace 에 새로 걸린다(S2 회수 1, S6 회수 7). N1 만으로는 부족하고 J3 와 함께 봐야 한다.",
+    "risk": "낮음 — 소리 차이가 아닌 받아 적기 표기 차이"
+   },
+   {
+    "id": "N2",
+    "what": "영미 철자 목록 넓히기: cosy→cozy, centre, metre, neighbour, behaviour, flavour, honour, humour, harbour, -ise→-ize(realise·organise·recognise), jewellery, travell-, pyjama, aeroplane, tyre",
+    "effect": "오늘 1(cosy)",
+    "risk": "낮음"
+   },
+   {
+    "id": "N3",
+    "what": "고유명사 관용: 말뭉치에서 대문자로만 나오는 낱말(이름)만 자음 뼈대(모음·y·h 제거·겹자음 하나)로 비교. 일반 낱말은 지금처럼 정확히.",
+    "effect": "오늘 13조각(Esuuk/Isuk·Saroeun/Sarun·Rany/Rani·Khiev/Kiev·Sopha/Sopa·San/Son·Channa/Chana·Cheena/China) + Tepy/Teppy(Tae Kwon Do) 2",
+    "risk": "중간 — 이름 오독(Socheat→Soji, Firi→Fifi)은 뼈대가 달라 그대로 실패. 이름 표기 목록(say_as)을 쓰는 책은 그쪽 우선."
+   },
+   {
+    "id": "N4",
+    "what": "늘인 글자 줄이기 shhh→shh, hmmm→hmm(3글자 이상 반복을 2로) · 하이픈 수 twenty-one→21 통째로 바꿈(지금은 일부러 안 바꿈 — 통째 변환이면 201 혼동 없음)",
+    "effect": "오늘 0(Shhh 는 자르기 밀림이 함께라 실패 유지) — 다음 묶음 대비",
+    "risk": "낮음"
+   },
+   {
+    "id": "J1",
+    "what": "흔들림을 목소리별로 계산(verifyRequest 에서 voice 별 drift)",
+    "effect": "오늘 목소리 섞인 요청 5조각 중 2~5(S4~S6)",
+    "risk": "낮음 — 다른 목소리를 견주는 것은 판정 결함"
+   },
+   {
+    "id": "J2",
+    "what": "자르기 밀림 감지 → 원본 소리 다시 자르기: 받아 적기 뒤 k번 조각 받아 적기가 k±1 대본과 맞으면 그 요청은 실패로 보내기 전에 timesPrompt(rangesFromTimes) 또는 받아 적기 정렬로 경계를 다시 잡고 그 조각만 다시 받아 적기(TTS 없음, 받아 적기 1~2회).",
+    "effect": "오늘 자르기 밀림 조각 대부분(S5a: 196→146 남음)",
+    "risk": "중간 — 받아 적기 시각 정확도에 기대. 새 경계 조각은 반드시 다시 받아 적어 통과해야 장부에 넣는다(지금 원칙 유지)."
+   },
+   {
+    "id": "J3",
+    "what": "(귀 확인 전제) 흔들림 문턱 완화: 4낱말 이하 drift_pace 면제, 낱말당 비 1.35→1.6, ?/! 문장 높이 6반음(그 외 3→4), 크기 3→6dB · pace 하한을 낱말 대신 음절/글자 기준으로",
+    "effect": "S5→S6 추가 70조각",
+    "risk": "높음 — 실제로 튀는 소리를 놓칠 수 있다. 오늘 drift 실패 조각 표본 10~20개를 사람/AI 귀로 들어 보고 정한다."
+   }
+  ]
+ },
+ "simulation": {
+  "scenarios": {
+   "S1_tail_fixed": {
+    "pass_of_296": 104,
+    "pass_rate": 35.1,
+    "failed_recovered_of_196": 5,
+    "still_fail_of_196": 191,
+    "recorded_pass_now_fail": 1,
+    "transcript_estimated": 4,
+    "desc": "원본 소리(raw)에서 끝 잡음(0.35초 이하·끝 20ms 최고 0.3 이상)을 떼고 지금 자르기·판정 그대로. 경계가 그대로인 조각은 실제 받아 적기 재사용, 바뀐 조각(4)은 요청 단위 정렬로 추정."
+   },
+   "S2_norm": {
+    "pass_of_296": 101,
+    "pass_rate": 34.1,
+    "failed_recovered_of_196": 8,
+    "still_fail_of_196": 188,
+    "recorded_pass_now_fail": 7,
+    "transcript_estimated": 4,
+    "desc": "S1 + 정규화 제안(축약형 펼침·영미 철자 목록·늘인 글자 shhh→shh·하이픈 수 twenty-one→21·둥근 따옴표)."
+   },
+   "S3_norm_names": {
+    "pass_of_296": 112,
+    "pass_rate": 37.8,
+    "failed_recovered_of_196": 21,
+    "still_fail_of_196": 175,
+    "recorded_pass_now_fail": 9,
+    "transcript_estimated": 4,
+    "desc": "S2 + 고유명사 관용(말뭉치에서 대문자로만 나오는 낱말은 자음 뼈대 비교: 모음·y·h 빼고 겹자음 하나로)."
+   },
+   "S4_plus_drift_per_voice": {
+    "pass_of_296": 114,
+    "pass_rate": 38.5,
+    "failed_recovered_of_196": 23,
+    "still_fail_of_196": 173,
+    "recorded_pass_now_fail": 9,
+    "transcript_estimated": 4,
+    "desc": "S3 + 흔들림을 목소리별로 계산."
+   },
+   "S5a_recut_only": {
+    "pass_of_296": 146,
+    "pass_rate": 49.3,
+    "failed_recovered_of_196": 50,
+    "still_fail_of_196": 146,
+    "recorded_pass_now_fail": 4,
+    "transcript_estimated": 296,
+    "desc": "판정 그대로(지금 정규화) + 이미 받은 받아 적기 글로 경계 다시 찾기(원본 소리 재사용·TTS 없음). 받아 적기 통과는 요청 단위 정렬로 추정, 길이·흔들림은 새 조각을 실제 측정."
+   },
+   "S5_recut_norm_names_voice": {
+    "pass_of_296": 167,
+    "pass_rate": 56.4,
+    "failed_recovered_of_196": 77,
+    "still_fail_of_196": 119,
+    "recorded_pass_now_fail": 10,
+    "transcript_estimated": 296,
+    "desc": "S5a + 정규화·고유명사·목소리별 흔들림 — 코드로 고칠 수 있는 판정 제안 전부, 흔들림 문턱은 그대로(보수 추정)."
+   },
+   "S6_plus_drift_relax": {
+    "pass_of_296": 247,
+    "pass_rate": 83.4,
+    "failed_recovered_of_196": 147,
+    "still_fail_of_196": 49,
+    "recorded_pass_now_fail": 0,
+    "transcript_estimated": 296,
+    "desc": "S5 + 흔들림 문턱 완화 제안(4낱말 이하 drift_pace 면제·낱말당 비 1.6·?/! 문장 높이 6반음(그 외 4)·크기 6dB) — 귀 표본 확인 전제."
+   }
+  },
+  "by_split_mode": {
+   "clear/aligned": {
+    "segments": 57,
+    "recorded": 9,
+    "S1": 9,
+    "S5": 26,
+    "S6": 41
+   },
+   "clear/exact": {
+    "segments": 68,
+    "recorded": 38,
+    "S1": 39,
+    "S5": 46,
+    "S6": 63
+   },
+   "story/multi_voice/aligned": {
+    "segments": 40,
+    "recorded": 3,
+    "S1": 3,
+    "S5": 19,
+    "S6": 27
+   },
+   "story/aligned": {
+    "segments": 71,
+    "recorded": 16,
+    "S1": 18,
+    "S5": 45,
+    "S6": 64
+   },
+   "story/exact": {
+    "segments": 52,
+    "recorded": 31,
+    "S1": 32,
+    "S5": 26,
+    "S6": 44
+   },
+   "story/multi_voice/exact": {
+    "segments": 5,
+    "recorded": 0,
+    "S1": 0,
+    "S5": 2,
+    "S6": 5
+   },
+   "guide/exact": {
+    "segments": 3,
+    "recorded": 3,
+    "S1": 3,
+    "S5": 3,
+    "S6": 3
+   }
+  },
+  "note": "추정이다. 경계가 바뀐 조각의 받아 적기 통과는 새 받아 적기 없이 「기존 받아 적기 글을 대본과 낱말 정렬해 그 조각 몫에 오류가 없으면 통과」로 본 것. S2 가 S1 보다 3 적은 것은 정규화로 통과 조각이 늘면 흔들림 기준(중앙값)이 바뀌어 짧은 줄 「1 red.」 등이 새로 drift_pace 에 걸린 탓 — 흔들림 판정이 불안정하다는 증거."
+ },
+ "remake": {
+  "conservative": {
+   "scenario": "S5_recut_norm_names_voice",
+   "segments": 119,
+   "by_reason": {
+    "drift_pace": 43,
+    "drift_pitch+drift_pace": 9,
+    "pace": 29,
+    "transcript_mismatch+pace": 3,
+    "transcript_mismatch": 4,
+    "drift_pitch": 13,
+    "drift_loudness+drift_pitch": 3,
+    "drift_loudness": 11,
+    "drift_loudness+drift_pace": 1,
+    "drift_loudness+drift_pitch+drift_pace": 1,
+    "too_quiet": 1,
+    "too_short+too_quiet": 1
+   },
+   "note": "정규화·고유명사·목소리별 흔들림·다시 자르기를 하고도 남는 조각 — 실제로 TTS 로 다시 만들어야 할 것(흔들림 문턱은 그대로)"
+  },
+  "with_drift_relax": {
+   "scenario": "S6_plus_drift_relax",
+   "segments": 49,
+   "by_reason": {
+    "drift_pitch": 6,
+    "pace": 29,
+    "transcript_mismatch+pace": 3,
+    "transcript_mismatch": 4,
+    "drift_pace": 2,
+    "drift_loudness": 3,
+    "too_quiet": 1,
+    "too_short+too_quiet": 1
+   },
+   "list": [
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "4/17",
+     "text": "2 orange.",
+     "reasons": [
+      "drift_pitch:-4.5st"
+     ]
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "8/17",
+     "text": "4 green.",
+     "reasons": [
+      "pace:2.28s/word"
+     ]
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "10/17",
+     "text": "5 blue.",
+     "reasons": [
+      "pace:0.96s/word"
+     ]
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "12/17",
+     "text": "6 indigo.",
+     "reasons": [
+      "pace:0.99s/word"
+     ]
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "14/17",
+     "text": "7 violet.",
+     "reasons": [
+      "pace:0.98s/word"
+     ]
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "15/17",
+     "text": "Violet is the best colour!",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:0.96s/word"
+     ]
+    },
+    {
+     "request": "a6c27acc216c615e",
+     "seg": "16/17",
+     "text": "What colour do you like?",
+     "reasons": [
+      "pace:0.98s/word"
+     ]
+    },
+    {
+     "request": "ad8075dadcd19b48",
+     "seg": "1/5",
+     "text": "He said, crossing happily.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "0eb5e5c1ca0c98c9",
+     "seg": "2/20",
+     "text": "Can you see me?",
+     "reasons": [
+      "pace:0.22s/word"
+     ]
+    },
+    {
+     "request": "0eb5e5c1ca0c98c9",
+     "seg": "11/20",
+     "text": "Do not go there.\"",
+     "reasons": [
+      "pace:0.23s/word"
+     ]
+    },
+    {
+     "request": "0eb5e5c1ca0c98c9",
+     "seg": "13/20",
+     "text": "Want to see my muscles at work?",
+     "reasons": [
+      "pace:0.21s/word"
+     ]
+    },
+    {
+     "request": "0eb5e5c1ca0c98c9",
+     "seg": "15/20",
+     "text": "Never mind if the door is shut.",
+     "reasons": [
+      "pace:0.21s/word"
+     ]
+    },
+    {
+     "request": "0eb5e5c1ca0c98c9",
+     "seg": "18/20",
+     "text": "LET US LEARN SOME NEW WORDS.",
+     "reasons": [
+      "drift_pitch:4.9st"
+     ]
+    },
+    {
+     "request": "0eb5e5c1ca0c98c9",
+     "seg": "19/20",
+     "text": "Small - Big Slow - Fast Short - Tall Thin - Fat Hard - Soft Noisy - Quiet Here are some words with their opposites.",
+     "reasons": [
+      "drift_pace:1.90"
+     ]
+    },
+    {
+     "request": "349659052c4307e3",
+     "seg": "3/17",
+     "text": "What is red in this picture?",
+     "reasons": [
+      "pace:0.25s/word"
+     ]
+    },
+    {
+     "request": "349659052c4307e3",
+     "seg": "11/17",
+     "text": "What is blue in this picture?",
+     "reasons": [
+      "pace:0.25s/word"
+     ]
+    },
+    {
+     "request": "349659052c4307e3",
+     "seg": "12/17",
+     "text": "6 indigo.",
+     "reasons": [
+      "drift_pitch:6.0st"
+     ]
+    },
+    {
+     "request": "349659052c4307e3",
+     "seg": "16/17",
+     "text": "What colour do you like?",
+     "reasons": [
+      "pace:0.23s/word"
+     ]
+    },
+    {
+     "request": "3ec0b6239f7a8854",
+     "seg": "5/11",
+     "text": "By then I am quietly in bed.",
+     "reasons": [
+      "pace:0.11s/word"
+     ]
+    },
+    {
+     "request": "3ec0b6239f7a8854",
+     "seg": "7/11",
+     "text": "Did you know how animals and birds tell us something by using their tails?",
+     "reasons": [
+      "pace:0.14s/word"
+     ]
+    },
+    {
+     "request": "5f38bd8c161af006",
+     "seg": "9/20",
+     "text": "Shhh...",
+     "reasons": [
+      "drift_loudness:-12.8dB"
+     ]
+    },
+    {
+     "request": "5f38bd8c161af006",
+     "seg": "11/20",
+     "text": "1.",
+     "reasons": [
+      "drift_loudness:-6.9dB"
+     ]
+    },
+    {
+     "request": "5f38bd8c161af006",
+     "seg": "12/20",
+     "text": "2.",
+     "reasons": [
+      "drift_pitch:13.2st"
+     ]
+    },
+    {
+     "request": "5f38bd8c161af006",
+     "seg": "13/20",
+     "text": "3.",
+     "reasons": [
+      "too_quiet"
+     ]
+    },
+    {
+     "request": "5f38bd8c161af006",
+     "seg": "14/20",
+     "text": "Got you!",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "6dfe9b7acc42e3b0",
+     "seg": "1/4",
+     "text": "Uncle Socheat is an astronaut.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "6dfe9b7acc42e3b0",
+     "seg": "3/4",
+     "text": "These sisters, brothers, uncles, and aunts have different jobs.",
+     "reasons": [
+      "drift_pitch:5.9st"
+     ]
+    },
+    {
+     "request": "8e033aa29c02b8fc",
+     "seg": "3/20",
+     "text": "I don't want to cross it anymore.\"",
+     "reasons": [
+      "drift_pitch:4.1st"
+     ]
+    },
+    {
+     "request": "8e033aa29c02b8fc",
+     "seg": "10/20",
+     "text": "Firi added, \"It should not be slippery.\"",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:0.12s/word"
+     ]
+    },
+    {
+     "request": "8e033aa29c02b8fc",
+     "seg": "11/20",
+     "text": "Esuuk drew a picture of the bridge.",
+     "reasons": [
+      "pace:0.19s/word"
+     ]
+    },
+    {
+     "request": "8e033aa29c02b8fc",
+     "seg": "12/20",
+     "text": "She asked.",
+     "reasons": [
+      "pace:0.16s/word"
+     ]
+    },
+    {
+     "request": "8e033aa29c02b8fc",
+     "seg": "15/20",
+     "text": "Boma tested it first.",
+     "reasons": [
+      "pace:0.93s/word"
+     ]
+    },
+    {
+     "request": "8e033aa29c02b8fc",
+     "seg": "18/20",
+     "text": "\"We did it!\"",
+     "reasons": [
+      "pace:0.24s/word"
+     ]
+    },
+    {
+     "request": "8e033aa29c02b8fc",
+     "seg": "20/20",
+     "text": "Together we can fix anything.\"",
+     "reasons": [
+      "pace:0.96s/word"
+     ]
+    },
+    {
+     "request": "fd0f24aaa3c2c667",
+     "seg": "2/13",
+     "text": "A pancake, syrup and berries day.",
+     "reasons": [
+      "transcript_mismatch"
+     ]
+    },
+    {
+     "request": "fd0f24aaa3c2c667",
+     "seg": "8/13",
+     "text": "But whisper when we pass Mama’s room.",
+     "reasons": [
+      "drift_loudness:-6.1dB"
+     ]
+    },
+    {
+     "request": "2bcf0ccc2e051573",
+     "seg": "1/20",
+     "text": "Hello, I am the fourth one in the line.",
+     "reasons": [
+      "pace:0.07s/word"
+     ]
+    },
+    {
+     "request": "2bcf0ccc2e051573",
+     "seg": "3/20",
+     "text": "Left, right, left, right.",
+     "reasons": [
+      "pace:0.23s/word"
+     ]
+    },
+    {
+     "request": "2bcf0ccc2e051573",
+     "seg": "6/20",
+     "text": "I am going to get a set of WHEELS to move faster!",
+     "reasons": [
+      "pace:0.13s/word"
+     ]
+    },
+    {
+     "request": "2bcf0ccc2e051573",
+     "seg": "9/20",
+     "text": "One kind of smell says, \"Follow me this way for a feast.\"",
+     "reasons": [
+      "pace:0.19s/word"
+     ]
+    },
+    {
+     "request": "2bcf0ccc2e051573",
+     "seg": "10/20",
+     "text": "Another smell says, \"Danger!",
+     "reasons": [
+      "pace:1.81s/word"
+     ]
+    },
+    {
+     "request": "85f9e58b6a8ac6f4",
+     "seg": "3/20",
+     "text": "I don't want to cross it anymore.\"",
+     "reasons": [
+      "pace:0.18s/word"
+     ]
+    },
+    {
+     "request": "85f9e58b6a8ac6f4",
+     "seg": "4/20",
+     "text": "Zuri had a great idea.",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:0.10s/word"
+     ]
+    },
+    {
+     "request": "85f9e58b6a8ac6f4",
+     "seg": "10/20",
+     "text": "Ataisi replied, \"It must be strong!\"",
+     "reasons": [
+      "pace:0.19s/word"
+     ]
+    },
+    {
+     "request": "85f9e58b6a8ac6f4",
+     "seg": "12/20",
+     "text": "Esuuk drew a picture of the bridge.",
+     "reasons": [
+      "pace:0.24s/word"
+     ]
+    },
+    {
+     "request": "19265ce8bc68bbb0",
+     "seg": "8/15",
+     "text": "Shhh...",
+     "reasons": [
+      "too_short",
+      "too_quiet"
+     ]
+    },
+    {
+     "request": "19265ce8bc68bbb0",
+     "seg": "9/15",
+     "text": "don’t tell anyone that I am hiding here.",
+     "reasons": [
+      "pace:0.08s/word"
+     ]
+    },
+    {
+     "request": "19265ce8bc68bbb0",
+     "seg": "10/15",
+     "text": "Got you!",
+     "reasons": [
+      "pace:1.23s/word"
+     ]
+    },
+    {
+     "request": "52a94488d1092622",
+     "seg": "2/2",
+     "text": "\"As busy as an ant\" is a nice way to describe someone who is very hard working.",
+     "reasons": [
+      "drift_pace:0.59"
+     ]
+    }
+   ]
+  },
+  "current_pipeline": {
+   "segments": 196,
+   "note": "지금 코드는 196 전부를 고침 길에서 TTS 로 다시 만든다."
+  }
+ },
+ "next_batch_forecast": {
+  "estimate": true,
+  "batch": {
+   "requests": 70,
+   "segments": 852,
+   "dollars": 0.94,
+   "set": "clear(또렷한 낭독, 한 목소리)",
+   "request_sizes_assumed": "73요청(책마다 20문장 이하로 고르게 나눔 — 실제 assemble 과 다를 수 있음)",
+   "size_buckets": {
+    "6-10": 30,
+    "11-14": 22,
+    "15-20": 21
+   }
+  },
+  "p_exact_by_request_size": {
+   "15-20": {
+    "requests": 24,
+    "exact": 8
+   },
+   "1-5": {
+    "requests": 31,
+    "exact": 31
+   },
+   "6-10": {
+    "requests": 11,
+    "exact": 9
+   },
+   "11-14": {
+    "requests": 4,
+    "exact": 3
+   }
+  },
+  "scenarios": {
+   "current_code": {
+    "rates": {
+     "exact": {
+      "segments": 244,
+      "pass_rate": 47.1
+     },
+     "aligned": {
+      "segments": 225,
+      "pass_rate": 18.7
+     }
+    },
+    "note": "12-17·12-19 또렷한(clear) 요청 실측(끝 잡음 버그 포함 — 영향 작음, S1 참고)",
+    "first_pass_rate": 36,
+    "first_pass_segments": 306,
+    "first_fail_segments": 546,
+    "expected_extra_segment_sends": 1517,
+    "expected_fix_requests": 110,
+    "fix_lane_days_at_20": 6,
+    "expected_retry_dollars": 1.67
+   },
+   "code_fixes": {
+    "rates": {
+     "exact": {
+      "segments": 68,
+      "pass_rate": 67.6
+     },
+     "aligned": {
+      "segments": 57,
+      "pass_rate": 45.6
+     }
+    },
+    "note": "오늘 clear 시뮬레이션 S5 — N1~N3·J1 + J2 다시 자르기(받아 적기 호출 필요)",
+    "first_pass_rate": 59,
+    "first_pass_segments": 503,
+    "first_fail_segments": 349,
+    "expected_extra_segment_sends": 592,
+    "expected_fix_requests": 43,
+    "fix_lane_days_at_20": 3,
+    "expected_retry_dollars": 0.65
+   },
+   "code_fixes_plus_drift_relax": {
+    "rates": {
+     "exact": {
+      "segments": 68,
+      "pass_rate": 92.6
+     },
+     "aligned": {
+      "segments": 57,
+      "pass_rate": 71.9
+     }
+    },
+    "note": "오늘 clear 시뮬레이션 S6 — S5 + J3 흔들림 완화(귀 확인 전제)",
+    "first_pass_rate": 84.5,
+    "first_pass_segments": 720,
+    "first_fail_segments": 132,
+    "expected_extra_segment_sends": 156,
+    "expected_fix_requests": 12,
+    "fix_lane_days_at_20": 1,
+    "expected_retry_dollars": 0.17
+   }
+  },
+  "assumptions": [
+   "조각 통과율은 요청 크기에 따라 exact/aligned 비율(12-17·12-19 실측)로 섞는다. 15~20문장 요청은 aligned 가 2/3 — 큰 요청일수록 자르기 밀림이 커진다.",
+   "고침 길도 같은 통과율로 되풀이한다고 보고(기하급수) 고침 요청 평균 13.8조각, 하루 고침 몫 20요청.",
+   "돈은 계획 추정($0.94/852조각)을 조각 비례로 늘린 값 — 실제 병목은 돈이 아니라 하루 요청 한도.",
+   "다음 묶음은 1~2섬 STEM 낮은 단계라 이름·긴 대사가 오늘보다 적을 것 — 실제 통과율은 이 추정보다 조금 높을 수 있다(근거 없음, 방향만).",
+   "흔들림 실패가 실제 들리는 문제인지는 확인하지 않았다(귀 확인 전).",
+   "pace_rushed(0.07~0.19초/낱말인데 받아 적기는 문장 전체) 5조각은 TTS 가 빨리 뭉갠 것인지 받아 적기 모델이 앞뒤 맥락으로 채운 것인지 가리지 못했다 — 귀 확인 대상."
+  ]
+ },
+ "recommendation_before_approval": [
+  "승인 전 무료로 할 수 있는 것: N1~N3·J1 판정 고침(+ 기존 실패 196 을 raw·기존 받아 적기로 재판정하는 오프라인 명령). 오늘 판정 엄격 24조각은 소리가 맞다(받아 적기 기준 통과) — 흔들림까지 통과하는 것은 S3 기준 14조각.",
+  "J2(다시 자르기)는 받아 적기 호출을 쓰므로(유료 · TTS 보다 훨씬 쌈) 따로 승인. 오늘 자르기 밀림 108조각은 TTS 없이 회수 가능성이 크다.",
+  "다음 묶음 요청 크기를 15문장 이하로 낮추면 exact 자르기 비율이 오른다(12-17·12-19 실측 15~20문장 exact 33% vs 11~14문장 75%) — 요청 수는 늘어난다(한도와 맞바꿈).",
+  "저작권 400 반쪽 요청 6개는 이야기 연출을 빼거나 보류."
+ ]
+}
