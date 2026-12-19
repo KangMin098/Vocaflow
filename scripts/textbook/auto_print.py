@@ -12,6 +12,8 @@ import re
 import subprocess
 import unicodedata
 
+from auto_pipeline import origin_label
+
 
 _WEB = Path(__file__).resolve().parents[2] / "apps" / "web"
 _LABELS = {"student": "학생용", "teacher": "교사용", "a": "독립 평가 A", "b": "독립 평가 B"}
@@ -123,14 +125,17 @@ def _body(role, spec, u, item, position, total):
         if slot == "1":
             context += '<p><strong>읽기 안내　</strong>' + escape(_plain(u["teach"])) + "</p>"
         context += "</aside>"
+    split = spec.get("origin", {}).get("kind") == "activity"
     if teacher:
         response = (
             '<div class="key"><p><strong>정답　</strong>' + escape(_plain(task["answer"]))
-            + '</p><p><strong>해설　</strong>' + escape(_plain(task["why"])) + "</p></div>"
+            + '</p><p><strong>해설　</strong>' + escape(_plain(task["why"])) + "</p>"
+            + ('<p><strong>채점　</strong>기호 1점, 인용 문장 1점을 따로 채점합니다. 인용은 예시와 다른 문장이어도 선택을 뒷받침하면 인정합니다.</p>'
+               if split else "") + "</div>"
         )
         if slot == "2":
             response += '<aside><p><strong>후속 지도　</strong>' + escape(_plain(u["follow"])) + "</p></aside>"
-        response += '<div class="teacher-notes"><div class="memo">지도 기록</div>' + _lines(2) + "</div>"
+        response += '<div class="teacher-notes"><div class="memo">지도 기록</div>' + _lines(1 if split else 2) + "</div>"
     else:
         response = (
             '<div class="responses"><div class="answerline"><strong>선택한 기호</strong><div class="square"></div></div>'
@@ -138,7 +143,7 @@ def _body(role, spec, u, item, position, total):
             + _lines(5) + "</div></div>"
         )
     return (
-        '<section><header><span class="brand">everyEN</span><span>영어 독해 단기 워크북</span>'
+        '<section><header><span class="brand">everyEN</span><span>' + escape(origin_label(spec)) + '</span>'
         f'<span>{spec["grade"]} · {spec["level"]}　{_LABELS[role]}</span></header>'
         f'<div class="info"><span>{escape(_plain(spec["topic"]))}</span><span>{num:02d}단원　{part}</span></div>'
         f'<h1>{title}</h1>{context}<h2>{escape(_plain(task["prompt"]))}</h2>'

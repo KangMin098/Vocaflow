@@ -18,8 +18,9 @@ import time
 import traceback
 from uuid import uuid4, UUID
 
-from auto_pipeline import (REVIEW, FILES, check_votes, digest, inspect, require,
+from auto_pipeline import (REVIEW, FILES, ROLES, check_votes, digest, inspect, require,
                            review, spec_of, tasks, verify_files, verify_generation)
+from functools import partial
 
 HERE = Path(__file__).resolve()
 STUDIO = HERE.parents[2] / "work" / "everyen-studio"
@@ -86,7 +87,7 @@ def read_state(folder, secret):
 def public(s, actor, secret):
     result = {k:s[k] for k in ("id","spec","stage","attempt","detail","created","updated","checked","total","elapsed","limit")}
     result.update(canManage=actor==s["owner"], canAccept=actor!=s["owner"] and s["stage"]=="awaiting",
-                  files=sorted(FILES) if s["stage"]=="done" else [])
+                  files=sorted(FILES) if s["stage"]=="done" else [], roles=ROLES)
     if s["stage"] in ("awaiting","done"):
         directory = run_path(ROOT/s["id"],s["run"])
         record = READ(directory/"result.json",secret)
@@ -107,13 +108,33 @@ def run_path(folder, run):
     return folder / run
 
 
+def prior_units(spec, secret):
+    """Accepted earlier volumes of a series order, oldest first. Unchanged editions only."""
+    found = []
+    origin = spec.get("origin")
+    while origin and origin["kind"] == "series":
+        require(len(found) < 20)
+        folder = ROOT/origin["previous"]
+        earlier = read_state(folder, secret)
+        require(earlier["stage"] == "done" and earlier["digest"] == origin["digest"])
+        record = READ(run_path(folder, earlier["run"])/"result.json", secret)
+        require(digest(record) == origin["digest"])
+        found.insert(0, record["units"])
+        origin = earlier["spec"].get("origin")
+    return found
+
+
+def passages(volumes):
+    return [t["text"].splitlines()[0] for units in volumes for _, t in tasks(units)]
+
+
 def validate_result(folder, s, secret):
     run = run_path(folder,s["run"])
     record = READ(run/"result.json",secret)
     require(record["publication"] is False)
     require(record["job"]==s["id"] and record["run"]==s["run"] and record["spec"]==s["spec"])
     units = record["units"]
-    require(not inspect(s["spec"], units))
+    require(not inspect(s["spec"], units, passages(prior_units(s["spec"], secret))))
     verify_generation(units,record["author"])
     require(not check_votes(record["review"], [k for k,_ in tasks(units)]))
     verify_files(run/"files",record["files"])
@@ -158,7 +179,27 @@ def request(actor, data):
             jobs.sort(key=lambda j:j["created"],reverse=True)
             if action=="list":
                 return {"jobs":[public(j,actor,secret) for j in jobs]}
-            spec = spec_of(data["spec"])
+            draft = data["spec"]
+            origin = draft.get("origin") if type(draft) is dict else None
+            if type(origin) is dict and origin.get("kind") == "series":
+                # The client names the earlier order only. Volume and edition come from the store.
+                require(set(origin) == {"kind", "previous"})
+                earlier = next((j for j in jobs if j["id"] == origin["previous"]), None)
+                if not earlier or earlier["stage"] != "done":
+                    return {"error":"전권은 검수 반영까지 끝난 주문이어야 합니다."}
+                if (earlier["spec"]["grade"], earlier["spec"]["level"]) != (draft.get("grade"), draft.get("level")):
+                    return {"error":"후속권은 전권과 같은 학년·난이도로 제작합니다."}
+                before = earlier["spec"].get("origin") or {}
+                volume = before["volume"] + 1 if before.get("kind") == "series" else 2
+                if volume > 20:
+                    return {"error":"시리즈 권수 한도에 도달했습니다."}
+                draft = {**draft, "origin": dict(kind="series", previous=earlier["id"], volume=volume, digest=earlier["digest"])}
+            spec = spec_of(draft)
+            if spec.get("origin", {}).get("kind") == "cast":
+                # One order per saved learning-map demand line, whoever asks.
+                for j in jobs:
+                    if j["spec"].get("origin", {}).get("line") == spec["origin"]["line"] and j["stage"] != "blocked":
+                        return public(j,actor,secret)
             for j in jobs:
                 if j["owner"]==actor and j["spec"]==spec and j["stage"]!="blocked":
                     return public(j,actor,secret)
@@ -299,6 +340,7 @@ def produce(folder,run,secret,generate,render,judge=review):
 
     previous=None
     issues=None
+    prior=passages(prior_units(spec,secret))
     while True:
         draft=folder/f"draft-{attempt}.json"
         if not draft.exists():
@@ -321,7 +363,7 @@ def produce(folder,run,secret,generate,render,judge=review):
         units=saved["units"]
         verify_generation(units,saved["author"])
         progress("checking","수량·길이·중복·정답 기호와 지문 속 근거를 검사 중입니다.")
-        issues=inspect(spec,units)
+        issues=inspect(spec,units,prior)
         if not issues:
             progress("reviewing","Claude Code가 정답을 가린 두 풀이와 원고를 대조합니다.")
             review_record,issues=judge(spec,units,folder/"reviews",secret)
@@ -343,7 +385,7 @@ def produce(folder,run,secret,generate,render,judge=review):
     files=render(spec,units,output)
     verify_files(output,files)
     WRITE(work/"result.json",dict(job=state["id"],run=run,spec=spec,units=units,
-          author=saved["author"],review=review_record,files=files,publication=False),secret)
+          author=saved["author"],review=review_record,files=files,publication=False,roles=ROLES),secret)
 
 
 def main():
@@ -372,7 +414,11 @@ def main():
             cwd=Path.cwd()
             try:
                 os.chdir(tmp)
-                produce(folder,run,key(),author,render)
+                secret=key()
+                earlier=prior_units(read_state(folder,secret)["spec"],secret)
+                avoid=[dict(title=u["title"],texts=[t["text"] for t in (*u["steps"],u["a"],u["b"])])
+                       for units in earlier for u in units]
+                produce(folder,run,secret,partial(author,avoid=avoid),render)
             finally:
                 os.chdir(cwd)
 

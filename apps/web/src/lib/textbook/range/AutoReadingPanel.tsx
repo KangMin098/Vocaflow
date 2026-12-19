@@ -18,7 +18,25 @@ const stages = {
 const editions = { student: '학생용', teacher: '교사용', a: '확인 A', b: '확인 B' }
 const specs = { grade: ['중1', '중2', '중3'], level: ['기초', '표준', '심화'], count: [1, 2, 3] } as const
 const labels = { grade: '학년', level: '난이도', count: '단원 수' }
-type Spec = { topic: string; grade: string; level: string; count: number }
+const engines: Record<string, string> = { codex: 'Codex', claude: 'Claude Code', system: '자동 검사', admin: '다른 관리자' }
+type Origin =
+  | { kind: 'series'; previous: string; volume?: number }
+  | { kind: 'activity'; activity: number }
+  | { kind: 'cast'; line: string; role?: string; quantity?: number }
+type Spec = { topic: string; grade: string; level: string; count: number; origin?: Origin }
+type Demand = { id: string; line_no: number; role: string; quantity: number }
+const modes = { new: '새 교재', series: '시리즈 후속권', activity: '플랫폼 활동 · 답과 근거', cast: '학습지도 요청' }
+const roles: Record<string, string> = { guided_practice: '안내 연습', independent_check: '독립 확인' }
+function originText(spec: Spec) {
+  const o = spec.origin
+  if (!o) return ''
+  if (o.kind === 'series') return '시리즈 ' + (o.volume ?? '?') + '권 · 전권 주문 ' + o.previous.slice(0, 6) + ' · 전권 지문과 겹치면 자동 보류'
+  if (o.kind === 'activity') return '플랫폼 활동 · 답과 근거 · 기호와 인용 문장을 따로 채점'
+  const supplied = spec.count * 2
+  const asked = o.quantity ?? 0
+  return '학습지도 요청 ' + o.line.slice(0, 8) + ' · ' + (roles[o.role ?? ''] ?? '역할 미확인') + ' 요청 ' + asked + '문항 → 공급 ' + supplied + '문항'
+    + (supplied > asked ? ' (여분 ' + (supplied - asked) + '문항)' : '') + ' · 학습자 공급은 별도 절차'
+}
 type Job = {
   id: string
   spec: Spec
@@ -34,6 +52,7 @@ type Job = {
   total: number
   elapsed: number
   limit: number
+  roles?: { stage: string; engine: string; task: string; why: string; guard: string }[]
   proof?: { digest: string; sessions: number | string[]; passes: number | string[]; titles: string[]; lengths: number[]; reason?: string }
 }
 type Command = { action: 'list' } | { action: 'create'; spec: Spec } | { action: 'pause' | 'resume' | 'accept'; id: string }
@@ -87,6 +106,7 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
           stage === 'blocked' ? 'bg-rose-100 text-rose-900' : waiting || pause ? 'bg-amber-100 text-amber-900' : 'bg-teal-100 text-teal-900'
         )}>{stages[stage]}</span>
       </div>
+      {spec.origin && <p className="text-xs font-semibold text-[var(--t2)] [overflow-wrap:anywhere]" data-origin={spec.origin.kind}>{originText(spec)}</p>}
       <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{job.detail}</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums text-[var(--t2)]">
         {job.attempt > 0 && <span>자동 교정 {job.attempt}회</span>}
@@ -105,6 +125,18 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
           <p className="mt-1 text-xs">판본 식별값 <code className="break-all">{proof.digest}</code></p>
           </details>
         </div>
+      )}
+      {job.roles && job.roles.length > 0 && (
+        <details className="text-[var(--t2)]">
+          <summary className="cursor-pointer">역할 분담{(() => { const now = job.roles.find(r => r.stage === stage); return now ? ' · 지금 단계 담당 ' + (engines[now.engine] ?? now.engine) : '' })()}</summary>
+          <ol className="mt-1 space-y-1">
+            {job.roles.map(r => (
+              <li key={r.stage} className={'[overflow-wrap:anywhere] ' + (r.stage === stage ? 'font-semibold text-[var(--t1)]' : '')}>
+                {engines[r.engine] ?? r.engine} · {r.task} — {r.why} ({r.guard})
+              </li>
+            ))}
+          </ol>
+        </details>
       )}
       {waiting && <p>{job.canAccept ? '검수 기록을 확인한 뒤 결과를 반영해 주세요. 교재 발행은 별도 절차입니다.' : '제작자와 다른 관리자 계정에서 검수 결과를 반영해야 파일을 받을 수 있습니다.'}</p>}
       {waiting && job.canAccept && <button type="button" disabled={busy} className={primary} onClick={() => send({ action: 'accept', id })}>검수 결과 반영</button>}
@@ -133,6 +165,11 @@ export function AutoReadingPanel() {
   const topic = spec.topic.trim().replace(/\s+/g, ' ')
   const hint = topicHint(topic)
   const hintId = useId()
+  const [mode, setMode] = useState<keyof typeof modes>('new')
+  const [previous, setPrevious] = useState('')
+  const [line, setLine] = useState('')
+  const [demands, setDemands] = useState<Demand[] | null>(null)
+  const [demandError, setDemandError] = useState('')
   const [jobs, setJobs] = useState<Job[]>([])
   const [selected, setSelected] = useState('')
   const [pending, setPending] = useState<Command['action'] | null>('list')
@@ -143,6 +180,29 @@ export function AutoReadingPanel() {
   const inbox = jobs.filter(job => job.canAccept)
   const stage = current?.stage
   const busy = pending !== null
+  const finished = jobs.filter(job => job.stage === 'done')
+  const earlier = finished.find(job => job.id === previous)
+  const demand = demands?.find(d => d.id === line)
+  const missing = mode === 'series' ? !earlier : mode === 'cast' ? !demand || demand.quantity > 6 : false
+  const draft: Spec = mode === 'series' && earlier ? { ...spec, topic, grade: earlier.spec.grade, level: earlier.spec.level, origin: { kind: 'series', previous } }
+    : mode === 'activity' ? { ...spec, topic, origin: { kind: 'activity', activity: 4 } }
+    : mode === 'cast' && demand ? { ...spec, topic, count: Math.ceil(demand.quantity / 2), origin: { kind: 'cast', line } }
+    : { ...spec, topic }
+
+  useEffect(() => {
+    if (mode !== 'cast' || demands) return
+    const controller = new AbortController()
+    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'demands' }), cache: 'no-store', signal: controller.signal })
+      .then(async response => {
+        const data = await response.json() as { demands?: Demand[]; error?: string }
+        if (!response.ok || !Array.isArray(data.demands)) throw Error(data.error && /[가-힣]/.test(data.error) ? data.error : '학습지도 요청을 불러오지 못했습니다.')
+        setDemands(data.demands)
+        setLine(id => id || data.demands?.[0]?.id || '')
+        setDemandError('')
+      })
+      .catch(e => { if (!controller.signal.aborted) setDemandError(e instanceof Error ? e.message : '학습지도 요청을 불러오지 못했습니다.') })
+    return () => controller.abort()
+  }, [mode, demands])
 
   const send = useCallback(async (command: Command) => {
     if (active.current) return
@@ -213,21 +273,44 @@ export function AutoReadingPanel() {
       </button>}
       <form className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-end" onSubmit={e => {
         e.preventDefault()
-        if (!busy && !hint) void send({ action: 'create', spec: { ...spec, topic } })
+        if (!busy && !hint && !missing) void send({ action: 'create', spec: draft })
       }}>
+        <div className="grid min-w-0 gap-2 lg:col-span-3 lg:grid-cols-2">
+          <label className="grid min-w-0 gap-1">제작 방식
+            <select disabled={busy} aria-label="제작 방식" className={control + ' w-full'} value={mode} onChange={e => setMode(e.target.value as keyof typeof modes)}>
+              {Object.entries(modes).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+            </select>
+          </label>
+          {mode === 'series' && <label className="grid min-w-0 gap-1">이어 만들 전권
+            <select disabled={busy || !finished.length} aria-label="이어 만들 전권" className={control + ' w-full truncate'} value={previous} onChange={e => setPrevious(e.target.value)}>
+              <option value="">{finished.length ? '완료된 주문 선택' : '검수 반영까지 끝난 주문 없음'}</option>
+              {finished.map(j => <option key={j.id} value={j.id}>{j.spec.origin?.kind === 'series' ? j.spec.origin.volume + '권 · ' : ''}{j.spec.topic} · {j.spec.grade} {j.spec.level} · {j.id.slice(0, 6)}</option>)}
+            </select>
+          </label>}
+          {mode === 'cast' && <label className="grid min-w-0 gap-1">저장된 학습지도 요청 (중심 의미)
+            <select disabled={busy || !demands?.length} aria-label="저장된 학습지도 요청" className={control + ' w-full truncate'} value={line} onChange={e => setLine(e.target.value)}>
+              {!demands?.length && <option value="">{demandError ? '불러오지 못함' : demands ? '연결할 요청 없음' : '불러오는 중…'}</option>}
+              {demands?.map(d => <option key={d.id} value={d.id}>{roles[d.role] ?? d.role} {d.quantity}문항 · 요청 줄 {d.line_no} · {d.id.slice(0, 8)}{d.quantity > 6 ? ' · 한도 초과(지원 준비 필요)' : ''}</option>)}
+            </select>
+          </label>}
+          {mode === 'series' && earlier && <p className="text-xs text-[var(--t2)] lg:col-span-2">전권과 같은 학년·난이도({earlier.spec.grade} {earlier.spec.level})로 제작합니다. 전권 지문·제목은 다시 쓰지 않습니다.</p>}
+          {mode === 'activity' && <p className="text-xs text-[var(--t2)] lg:col-span-2">답(기호)과 근거(인용 문장)를 따로 채점하는 규격으로 제작합니다. 안내 연습이며 독립 평가 자격은 별도입니다.</p>}
+          {mode === 'cast' && demand && <p className="text-xs text-[var(--t2)] lg:col-span-2">{roles[demand.role] ?? demand.role} {demand.quantity}문항 요청 → {Math.ceil(demand.quantity / 2)}단원(역할별 {Math.ceil(demand.quantity / 2) * 2}문항) 제작. 단원 수는 요청 수량으로 정해집니다.</p>}
+          {mode === 'cast' && demandError && <p role="alert" className="text-xs text-rose-900 lg:col-span-2">{demandError}</p>}
+        </div>
         <label className="grid min-w-0 gap-1">독해 주제
           <input disabled={busy} aria-label="독해 주제" aria-describedby={topic && hint ? hintId : undefined} aria-invalid={Boolean(topic && hint)} className={control} required placeholder="예) 학교 정원에서 만나는 곤충" value={spec.topic} onChange={e => setSpec({ ...spec, topic: e.target.value })} />
         </label>
         <div className="grid min-w-0 grid-cols-3 gap-2">
           {(['grade', 'level', 'count'] as const).map(key => (
             <label className="grid min-w-0 gap-1" key={key}>{labels[key]}
-              <select disabled={busy} aria-label={labels[key]} className={control + ' w-full'} value={spec[key]} onChange={e => setSpec({ ...spec, [key]: key === 'count' ? Number(e.target.value) : e.target.value })}>
+              <select disabled={busy || (mode === 'series' && key !== 'count') || (mode === 'cast' && key === 'count')} aria-label={labels[key]} className={control + ' w-full'} value={draft[key]} onChange={e => setSpec({ ...spec, [key]: key === 'count' ? Number(e.target.value) : e.target.value })}>
                 {specs[key].map(v => <option key={v} value={v}>{v}{key === 'count' && '단원'}</option>)}
               </select>
             </label>
           ))}
         </div>
-        <button className={primary} disabled={busy || Boolean(hint)} type="submit">{pending === 'create' ? '접수 중…' : '자동 제작 시작'}</button>
+        <button className={primary} disabled={busy || Boolean(hint) || missing} type="submit">{pending === 'create' ? '접수 중…' : '자동 제작 시작'}</button>
         {topic && hint && <p id={hintId} className="text-xs text-[var(--t2)] lg:col-span-3">{hint}</p>}
       </form>
       <div className="flex items-end gap-2 border-t border-[var(--bd)] pt-3">

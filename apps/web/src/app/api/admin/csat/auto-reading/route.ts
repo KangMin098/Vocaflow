@@ -3,7 +3,9 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { NextRequest, NextResponse } from 'next/server'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -21,7 +23,22 @@ async function actor(request: NextRequest) {
       !['localhost', '127.0.0.1', '[::1]'].includes(request.nextUrl.hostname))
     return reply({error:'실제 관리자 인증을 사용하는 로컬 환경에서만 실행할 수 있습니다.'}, 403)
   const admin = await requireAdminApi()
-  return admin instanceof NextResponse ? admin : hash(admin.id)
+  return admin instanceof NextResponse ? admin : { owner: hash(admin.id), role: admin.role }
+}
+
+// Saved learning-map demand lines this factory can supply. Only fields that do not
+// identify a learner leave the database. The browser never supplies role or quantity.
+const CAST_TASK = 'r.central_meaning'
+type DemandLine = { id: string; demand_id: string; line_no: number; role: string; task_id: string; quantity: number }
+async function demandLines(id?: string): Promise<DemandLine[]> {
+  const db = createAdminClient() as unknown as SupabaseClient
+  const base = db.from('workspace_content_demand_line').select('id, demand_id, line_no, role, task_id, quantity')
+    .eq('task_id', CAST_TASK).in('role', ['guided_practice', 'independent_check'])
+  const { data, error } = await (id ? base.eq('id', id).limit(2) : base.order('demand_id', { ascending: false }).limit(30))
+  if (error || !Array.isArray(data)) throw Error('demand_unavailable')
+  const rows = data as DemandLine[]
+  if (!rows.every(r => uuid.test(r.id) && uuid.test(r.demand_id) && Number.isInteger(r.quantity) && r.quantity > 0)) throw Error('demand_shape')
+  return rows
 }
 
 // Only the server chooses the executable, script, actor and storage root.
@@ -41,8 +58,9 @@ function invoke(owner: string, data: unknown): Promise<Record<string, unknown>> 
 }
 
 export async function POST(request: NextRequest) {
-  const owner = await actor(request)
-  if (typeof owner !== 'string') return owner
+  const who = await actor(request)
+  if (who instanceof NextResponse) return who
+  const owner = who.owner
   if (request.headers.get('origin') !== request.nextUrl.origin) return reply({error:'origin_required'},403)
   if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') return reply({error:'json_required'},415)
   const body = request.body?.getReader()
@@ -63,8 +81,21 @@ export async function POST(request: NextRequest) {
     }
     input=JSON.parse(Buffer.concat(chunks).toString('utf8'))
   } catch { return reply({error:'invalid_json'},400) }
-  if (!['create','list','status','pause','resume','accept'].includes(input?.action))
+  if (!['create','list','status','pause','resume','accept','demands'].includes(input?.action))
     return reply({error:'invalid_action'},400)
+  if (input.action === 'demands' || input.spec?.origin?.kind === 'cast') {
+    if (who.role !== 'admin') return reply({error:'학습지도 요청은 관리자(admin) 계정에서만 연결할 수 있습니다.'},403)
+    try {
+      if (input.action === 'demands') return reply({demands: await demandLines()})
+      const id = input.spec.origin.line
+      if (input.action !== 'create' || typeof id !== 'string' || !uuid.test(id)) return reply({error:'invalid_request'},400)
+      const [line] = await demandLines(id)
+      if (!line) return reply({error:'저장된 학습지도 요청 줄을 찾지 못했습니다. 목록을 새로고침해 주세요.'},422)
+      if (line.quantity > 6) return reply({error:'요청 '+line.quantity+'문항은 한 주문 한도(6문항)를 넘습니다. 나누어 제작하는 기능은 지원 준비가 필요합니다.'},422)
+      input.spec = {...input.spec, count: Math.ceil(line.quantity / 2),
+        origin: {kind:'cast', line: line.id, demand: line.demand_id, role: line.role, task: line.task_id, quantity: line.quantity}}
+    } catch { return reply({error:'학습지도 요청을 조회하지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.'},503) }
+  }
   try {
     const result=await invoke(owner,input)
     return reply(result,result.error ? 422 : 200)
@@ -74,8 +105,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
-  const owner = await actor(request)
-  if (typeof owner !== 'string') return owner
+  const who = await actor(request)
+  if (who instanceof NextResponse) return who
+  const owner = who.owner
   const id=request.nextUrl.searchParams.get('id') || ''
   const file=request.nextUrl.searchParams.get('file') || ''
   if (!uuid.test(id) || !/^(student|teacher|a|b)\.(html|pdf)$/.test(file))
