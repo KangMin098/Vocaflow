@@ -35,8 +35,7 @@
      "page": 2,
      "text": "It’s time for breakfast.",
      "words": [
-      "it",
-      "s",
+      "it's",
       "time",
       "for",
       "breakfast"
@@ -258,7 +257,16 @@
     "I like fried eggs.",
     "I want a bowl of porridge.",
     "Do you want scrambled eggs?"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 1쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "81f89d13-c1cb-41e1-a392-8875b9d94950",
@@ -1030,20 +1038,20 @@
      "why_ko": "9쪽 할머니가 요요를 들고 아이가 안김. 2쪽 아이 혼자, 5쪽 책 더미"
     },
     {
-     "text": "Where is the child looking now?",
+     "text": "Which picture shows the child looking in the box?",
      "pages": [
-      6,
-      3,
-      4
+      2,
+      11,
+      3
      ],
      "answerPage": 3,
-     "evidence": "in the box",
+     "evidence": "Not in the box",
      "choiceAlts": {
+      "2": "Not on the sofa. Not under the cot.",
       "3": "Not in the box. Not under my sister's frock.",
-      "4": "Not under the pillow. Not in my bag. Sob, sob, where have you gone?",
-      "6": "I have looked under the chair, I have looked under the stool. Where have you…"
+      "11": "Giggle, giggle, giggling away, Granny played, with my little toy. For the rest…"
      },
-     "why_ko": "3쪽 아이가 상자에 머리를 넣음. 6쪽 의자, 4쪽 서랍 앞에서 울음"
+     "why_ko": "3쪽 아이가 상자 속에 머리를 넣고 찾음. 2쪽 손가락 문 얼굴, 11쪽 팔짱 낀 아이 — 상자 없음(6쪽 의자 장면은 뺌)"
     },
     {
      "text": "Who came back from a walk?",
@@ -1115,7 +1123,26 @@
     "Not on the sofa.",
     "Not under the pillow.",
     "You have found my dear yo-yo!"
-   ]
+   ],
+   "source_text_issue": [
+    {
+     "page": 5,
+     "issue_ko": "\"l have looked\" — 대문자 I 가 소문자 l 로 추출됨",
+     "suggestion": "I have looked under every book."
+    }
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "questions[1]: \"now\" 모호 — 상자 장면을 묻는 질문으로 바꾸고 찾는 장면(6쪽)을 오답에서 뺐다"
+    ],
+    "rejected": [
+     "page_words[4]: 낱말 목록은 쪽 글 규칙 그대로 만든다(한 글자 빼기 규칙을 따로 두지 않음). \"l\" 은 원문 오타라 원문 쪽 글 보정 대상(source_text_issue) — 보정 뒤 regen-words 로 다시 만든다"
+    ]
+   }
   },
   {
    "bookId": "86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a",
@@ -1496,11 +1523,11 @@
      "text": "But Lion’s food is different. Lion eats meat while the other animals eat plants.",
      "words": [
       "but",
-      "lion",
-      "s",
+      "lion's",
       "food",
       "is",
       "different",
+      "lion",
       "eats",
       "meat",
       "while",
@@ -1613,7 +1640,16 @@
     "Chicken eats corn.",
     "Elephant eats sugarcane.",
     "Lion eats raw meat."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 1쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "88fc47ae-f153-421b-a823-87ddef9b3117",
@@ -1847,17 +1883,16 @@
       "ma",
       "says",
       "why",
-      "aren",
-      "t",
+      "aren't",
       "you",
       "ready",
-      "ll",
+      "you'll",
       "be",
       "late",
       "for",
       "school",
       "i",
-      "can",
+      "can't",
       "find",
       "my",
       "shoe"
@@ -1875,8 +1910,7 @@
       "bed",
       "says",
       "ma",
-      "it",
-      "s",
+      "it's",
       "not",
       "my",
       "jabulani",
@@ -1898,17 +1932,17 @@
       "shoe",
       "is",
       "giggles",
-      "jabulani",
-      "s",
+      "jabulani's",
       "sister",
       "lungi",
+      "jabulani",
       "asks",
-      "m",
+      "i'm",
       "not",
       "telling",
       "you",
       "says",
-      "somebody",
+      "somebody's",
       "taken",
       "it"
      ]
@@ -1924,16 +1958,14 @@
       "one",
       "shoe",
       "when",
-      "they",
-      "ve",
+      "they've",
       "got",
       "two",
       "feet",
       "says",
       "lungi",
       "i",
-      "don",
-      "t",
+      "don't",
       "know",
       "maybe",
       "hidden",
@@ -2036,11 +2068,9 @@
      "page": 9,
      "text": "“Don’t worry, we’ll find your shoe,” says Ma. “Everyone look for Jabulani’s shoe.” But the shoe is nowhere to be found.",
      "words": [
-      "don",
-      "t",
+      "don't",
       "worry",
-      "we",
-      "ll",
+      "we'll",
       "find",
       "your",
       "shoe",
@@ -2049,8 +2079,7 @@
       "everyone",
       "look",
       "for",
-      "jabulani",
-      "s",
+      "jabulani's",
       "but",
       "the",
       "is",
@@ -2064,8 +2093,7 @@
      "page": 10,
      "text": "“It’s all right,” says Ma. “You can wear your takkies to school today.”",
      "words": [
-      "it",
-      "s",
+      "it's",
       "all",
       "right",
       "says",
@@ -2113,7 +2141,7 @@
    ],
    "questions": [
     {
-     "text": "What flew away with the shoe?",
+     "text": "Which picture shows a bird with the shoe?",
      "pages": [
       8,
       7,
@@ -2126,7 +2154,7 @@
       "7": "“Maybe a bird picked it up and flew away with your shoe,” laughs Lungi.",
       "8": "“Maybe a monkey took it and left it up in a tree,” says Jabulani."
      },
-     "why_ko": "7쪽 새가 신발을 물고 날아감. 8쪽 나무 숲, 6쪽 개"
+     "why_ko": "7쪽 신발을 문 흰 새(추측 장면을 그림 그대로 묻는다). 8쪽 나무 숲, 6쪽 개"
     },
     {
      "text": "Who wags her tail?",
@@ -2213,7 +2241,17 @@
     "Did you take my shoe?",
     "It's not under my bed.",
     "Your shoes are too big for me."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 6쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)",
+     "questions[0]: 「날아갔다」를 사실처럼 전제 — 그림 묘사형으로 바꿈"
+    ]
+   }
   },
   {
    "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
@@ -2274,8 +2312,7 @@
      "words": [
       "that",
       "night",
-      "mouse",
-      "s",
+      "mouse's",
       "dreams",
       "were",
       "bouncy",
@@ -2306,8 +2343,7 @@
      "words": [
       "that",
       "night",
-      "mouse",
-      "s",
+      "mouse's",
       "dreams",
       "were",
       "noisy",
@@ -2338,8 +2374,7 @@
      "words": [
       "that",
       "night",
-      "mouse",
-      "s",
+      "mouse's",
       "dreams",
       "were",
       "cold",
@@ -2493,7 +2528,16 @@
     "Mouse needed somewhere warm and dry.",
     "Mouse found a bookshelf nearby.",
     "Good night, Mouse."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 3쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
@@ -3465,20 +3509,20 @@
      "why_ko": "5쪽 다리가 공을 참. 1쪽 공만, 13쪽 하늘의 공"
     },
     {
-     "text": "Who climbs to look for the ball?",
+     "text": "Which picture shows the ball high up?",
      "pages": [
+      5,
       4,
-      15,
-      12
+      14
      ],
-     "answerPage": 12,
-     "evidence": "Where is my red ball now?",
+     "answerPage": 14,
+     "evidence": "It is high up.",
      "choiceAlts": {
       "4": "My big red ball.",
-      "12": "Where is my red ball now?",
-      "15": "It is high up in the sky."
+      "5": "I kick.",
+      "14": "It is high up."
      },
-     "why_ko": "12쪽 아이가 사다리를 들고 찾음. 4쪽 공을 받쳐 듦, 15쪽 멀리 작은 공과 새들"
+     "why_ko": "14쪽 하늘 높이 작은 공(달·새). 5쪽 공을 차는 발, 4쪽 두 손으로 받친 큰 공 — 공이 낮다(13·15·16쪽 하늘 장면은 뺌)"
     }
    ],
    "guardian": {
@@ -3536,7 +3580,16 @@
     "Where is my ball?",
     "It is high up in the sky.",
     "It is gone!"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "questions[2]: \"climbs\" 가 본문에 없음 — 사다리 그림 대신 본문 근거(It is high up.)로 답이 정해지는 질문으로 교체(검수 제안의 그림 묘사형은 본문 근거 원칙과 어긋나 쓰지 않음)"
+    ]
+   }
   },
   {
    "bookId": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
@@ -4000,8 +4053,7 @@
       "her",
       "sister",
       "thabi",
-      "wasn",
-      "t",
+      "wasn't",
       "in",
       "bed"
      ]
@@ -4010,12 +4062,12 @@
      "page": 2,
      "text": "“Where’s Thabi?” Lucy asked Ma. “Thabi’s in the kitchen eating breakfast.”",
      "words": [
-      "where",
-      "s",
+      "where's",
       "thabi",
       "lucy",
       "asked",
       "ma",
+      "thabi's",
       "in",
       "the",
       "kitchen",
@@ -4027,8 +4079,7 @@
      "page": 3,
      "text": "“That’s not Thabi!” “That’s a hippopotamus!”",
      "words": [
-      "that",
-      "s",
+      "that's",
       "not",
       "thabi",
       "a",
@@ -4051,12 +4102,12 @@
      "page": 5,
      "text": "“Where’s Thabi?” Lucy asked Pa. “Thabi’s swimming in the pool.”",
      "words": [
-      "where",
-      "s",
+      "where's",
       "thabi",
       "lucy",
       "asked",
       "pa",
+      "thabi's",
       "swimming",
       "in",
       "the",
@@ -4067,8 +4118,7 @@
      "page": 6,
      "text": "“That’s not Thabi!” “That’s a hippopotamus!”",
      "words": [
-      "that",
-      "s",
+      "that's",
       "not",
       "thabi",
       "a",
@@ -4091,13 +4141,13 @@
      "page": 8,
      "text": "“Where’s Thabi?” Lucy asked the neighbour. “Thabi’s playing in the park.”",
      "words": [
-      "where",
-      "s",
+      "where's",
       "thabi",
       "lucy",
       "asked",
       "the",
       "neighbour",
+      "thabi's",
       "playing",
       "in",
       "park"
@@ -4107,8 +4157,7 @@
      "page": 9,
      "text": "“That’s not Thabi! That’s a hippopotamus!”",
      "words": [
-      "that",
-      "s",
+      "that's",
       "not",
       "thabi",
       "a",
@@ -4137,8 +4186,7 @@
      "page": 11,
      "text": "“There’s Thabi!”",
      "words": [
-      "there",
-      "s",
+      "there's",
       "thabi"
      ]
     },
@@ -4149,8 +4197,7 @@
       "thanks",
       "said",
       "thabi",
-      "it",
-      "s",
+      "it's",
       "very",
       "boring",
       "inside",
@@ -4256,7 +4303,16 @@
     "That's not Thabi!",
     "That's a hippopotamus!",
     "Lucy looked all over the house."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 9쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "97fe6567-83e1-497e-9531-205a10f40e58",
@@ -4894,12 +4950,11 @@
       "what",
       "is",
       "it",
-      "hasn",
-      "t",
+      "hasn't",
       "got",
       "a",
       "trunk",
-      "s",
+      "it's",
       "not",
       "like",
       "me"
@@ -4912,12 +4967,11 @@
       "what",
       "is",
       "it",
-      "hasn",
-      "t",
+      "hasn't",
       "got",
       "a",
       "tail",
-      "s",
+      "it's",
       "not",
       "like",
       "me"
@@ -4935,7 +4989,7 @@
       "are",
       "its",
       "feathers",
-      "s",
+      "it's",
       "not",
       "like",
       "me"
@@ -4953,7 +5007,7 @@
       "those",
       "tiny",
       "feet",
-      "s",
+      "it's",
       "not",
       "like",
       "us"
@@ -4966,8 +5020,7 @@
       "do",
       "you",
       "think",
-      "it",
-      "s",
+      "it's",
       "dangerous"
      ]
     },
@@ -5107,7 +5160,26 @@
     "It's not like me.",
     "Be careful.",
     "Come back."
-   ]
+   ],
+   "source_text_issue": [
+    {
+     "page": 8,
+     "issue_ko": "쪽 글이 \"What is it?\" 뿐 — 그림 속 큰 글 \"It’s a baby just like me!\" 가 빠짐(마지막 반전 문장)",
+     "suggestion": "What is it? It’s a baby just like me!"
+    }
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 5쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ],
+    "rejected": [
+     "questions[0]: 1쪽 그림의 긴 코(혀가 나온 긴 주둥이)가 본문이 말하는 trunk — 말하는 동물이 아기에게 trunk 가 없다고 자기와 비교한다(2쪽 tail·3쪽 feathers 와 같은 짜임). 오답(부엉이·파란 원숭이 얼굴)에는 긴 코가 없어 정답이 하나로 정해진다"
+    ]
+   }
   },
   {
    "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
@@ -5146,8 +5218,7 @@
      "page": 2,
      "text": "“What’s in the box, Dad?”",
      "words": [
-      "what",
-      "s",
+      "what's",
       "in",
       "the",
       "box",
@@ -5158,8 +5229,7 @@
      "page": 3,
      "text": "It’s only fruit and vegetables.",
      "words": [
-      "it",
-      "s",
+      "it's",
       "only",
       "fruit",
       "and",
@@ -5351,7 +5421,16 @@
     "What's in the box, Dad?",
     "It's only fruit and vegetables.",
     "What a cool box!"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 2쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "a0879b4f-810c-470f-ac7d-037d25b54206",
@@ -5999,18 +6078,18 @@
     {
      "text": "Which picture shows them making breakfast?",
      "pages": [
-      3,
       6,
+      5,
       1
      ],
      "answerPage": 1,
      "evidence": "making breakfast",
      "choiceAlts": {
       "1": "Shokoyagi and father are making breakfast.",
-      "3": "This needs sugar!",
+      "5": "Yuck! This is salty!",
       "6": "What could be the problem? 'S' for Sugar. 'S' for Salt."
      },
-     "why_ko": "1쪽 아빠와 아이가 부엌에서 요리. 3쪽 냄비 앞 아이, 6쪽 고민하는 아빠"
+     "why_ko": "1쪽 부엌에서 아빠와 아이가 냄비로 요리. 6쪽 그릇 앞에서 입 가린 아빠, 5쪽 놀란 얼굴 — 요리 아님(3쪽 냄비 장면은 뺌)"
     }
    ],
    "guardian": {
@@ -6064,7 +6143,23 @@
     "This needs sugar!",
     "Yuck! This is salty!",
     "Shokoyagi eats a spoonful."
-   ]
+   ],
+   "source_text_issue": [
+    {
+     "page": 7,
+     "issue_ko": "7쪽 삽화가 4쪽 삽화와 같은 그림(설탕 통 붓는 장면 중복)",
+     "suggestion": "원서 마지막 삽화 확인"
+    }
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "questions[2]: 3쪽(냄비 앞 아이)이 요리로 읽힘 — 오답을 6·5쪽으로"
+    ]
+   }
   },
   {
    "bookId": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
@@ -7326,8 +7421,7 @@
       "best",
       "friend",
       "is",
-      "he",
-      "s",
+      "he's",
       "not",
       "like",
       "us",
@@ -7377,8 +7471,7 @@
       "i",
       "am",
       "crocodile",
-      "can",
-      "t",
+      "can't",
       "brush",
       "my",
       "teeth"
@@ -7402,8 +7495,7 @@
       "i",
       "am",
       "giraffe",
-      "can",
-      "t",
+      "can't",
       "scratch",
       "my",
       "head"
@@ -7429,8 +7521,7 @@
       "i",
       "am",
       "zebra",
-      "can",
-      "t",
+      "can't",
       "see",
       "things",
       "far",
@@ -7447,11 +7538,9 @@
       "eyes",
       "so",
       "when",
-      "he",
-      "s",
+      "he's",
       "watching",
-      "i",
-      "m",
+      "i'm",
       "safe"
      ]
     },
@@ -7464,8 +7553,7 @@
       "be",
       "different",
       "but",
-      "that",
-      "s",
+      "that's",
       "no",
       "problem"
      ]
@@ -7475,8 +7563,7 @@
      "text": "We don’t even mind when he sings!",
      "words": [
       "we",
-      "don",
-      "t",
+      "don't",
       "even",
       "mind",
       "when",
@@ -7602,7 +7689,16 @@
     "I am Rhino.",
     "I can't scratch my head.",
     "Will you be my friend?"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 7쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "af176340-f002-487a-bd62-8d0fcc6c52e7",
@@ -7730,8 +7826,7 @@
       "they",
       "arrive",
       "at",
-      "ugogo",
-      "s",
+      "ugogo's",
       "house",
       "thembeka",
       "is",
@@ -7759,7 +7854,7 @@
      "words": [
       "i",
       "guess",
-      "ll",
+      "i'll",
       "try",
       "some",
       "thembeka",
@@ -7922,7 +8017,19 @@
     "The wind is freezing.",
     "uGogo serves them bowls of soup.",
     "The soup warms her up."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 2쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ],
+    "rejected": [
+     "page_words[4]: \"r-r-ride\" \"b-b-bicycle\" 은 의도된 떨리는 말 — 쪽 글에 실제로 적힌 낱자라 규칙대로 남긴다(알파벳 책 등 낱자가 내용인 책과 같은 규칙)"
+    ]
+   }
   },
   {
    "bookId": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
@@ -8260,8 +8367,7 @@
       "the",
       "safety",
       "of",
-      "gogo",
-      "s",
+      "gogo's",
       "warm",
       "kitchen"
      ]
@@ -8317,8 +8423,7 @@
       "it",
       "sounds",
       "like",
-      "you",
-      "ve",
+      "you've",
       "been",
       "reading",
       "again",
@@ -8326,6 +8431,7 @@
       "which",
       "book",
       "do",
+      "you",
       "want",
       "to",
       "read",
@@ -8433,7 +8539,16 @@
     "I swam with a shark!",
     "I flew to outer space!",
     "I rode an elephant!"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 2쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "b5366dbb-5e51-446c-80cd-0466948b0f62",
@@ -8705,8 +8820,7 @@
      "text": "I won’t be long. Be good!",
      "words": [
       "i",
-      "won",
-      "t",
+      "won't",
       "be",
       "long",
       "good"
@@ -8784,8 +8898,7 @@
      "text": "It wasn’t me!",
      "words": [
       "it",
-      "wasn",
-      "t",
+      "wasn't",
       "me"
      ]
     }
@@ -8890,7 +9003,16 @@
     "Oh, no!",
     "Crash!",
     "It wasn't me!"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 2쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "b5f5c650-84af-4c4b-8287-84af8570ce71",
@@ -8910,8 +9032,7 @@
       "i",
       "wonder",
       "if",
-      "there",
-      "s",
+      "there's",
       "another",
       "me",
       "somewhere",
@@ -8974,8 +9095,7 @@
      "text": "… and can’t do what I can’t.",
      "words": [
       "and",
-      "can",
-      "t",
+      "can't",
       "do",
       "what",
       "i"
@@ -8985,8 +9105,7 @@
      "page": 7,
      "text": "I’ve looked and looked everywhere to find another me. I went down to the park and looked behind the trees.",
      "words": [
-      "i",
-      "ve",
+      "i've",
       "looked",
       "and",
       "everywhere",
@@ -8994,6 +9113,7 @@
       "find",
       "another",
       "me",
+      "i",
       "went",
       "down",
       "the",
@@ -9029,8 +9149,7 @@
      "text": "I couldn’t find another me in any single place.",
      "words": [
       "i",
-      "couldn",
-      "t",
+      "couldn't",
       "find",
       "another",
       "me",
@@ -9044,19 +9163,17 @@
      "page": 11,
      "text": "There’s only one me in the world! I’m special, oh it’s true!",
      "words": [
-      "there",
-      "s",
+      "there's",
       "only",
       "one",
       "me",
       "in",
       "the",
       "world",
-      "i",
-      "m",
+      "i'm",
       "special",
       "oh",
-      "it",
+      "it's",
       "true"
      ]
     },
@@ -9068,12 +9185,10 @@
       "not",
       "just",
       "me",
-      "don",
-      "t",
+      "don't",
       "you",
       "see",
-      "there",
-      "s",
+      "there's",
       "only",
       "one",
       "of"
@@ -9183,7 +9298,16 @@
     "I'm special!",
     "There's only one of you!",
     "I looked behind the trees."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 6쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "b610a058-76d0-46f2-af07-064fd7e37a90",
@@ -9513,8 +9637,7 @@
      "text": "Eeee! It’s cold!",
      "words": [
       "eeee",
-      "it",
-      "s",
+      "it's",
       "cold"
      ]
     },
@@ -9649,7 +9772,32 @@
     "Come eat!",
     "Got it!",
     "I had a good day."
-   ]
+   ],
+   "source_text_issue": [
+    {
+     "page": 2,
+     "issue_ko": "어순 뒤섞임 \"me! Wait for\"",
+     "suggestion": "Wait for me!"
+    },
+    {
+     "page": 8,
+     "issue_ko": "\"I had a . good day\" 마침표 위치 오류",
+     "suggestion": "I had a good day."
+    }
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 1쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ],
+    "rejected": [
+     "page_words[1]: page_words 는 원문 쪽 글과 같아야 한다(낭독·검증 계약) — 슬라이스에서 글을 고치지 않고 원문 보정 대상으로 넘김",
+     "page_words[7]: 같은 이유 — 원문 보정 대상"
+    ]
+   }
   },
   {
    "bookId": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
@@ -9898,8 +10046,7 @@
      "words": [
       "come",
       "pig",
-      "let",
-      "s",
+      "let's",
       "play",
       "can",
       "you",
@@ -9913,8 +10060,7 @@
      "text": "No, it’s not under there. No, it’s not inside.",
      "words": [
       "no",
-      "it",
-      "s",
+      "it's",
       "not",
       "under",
       "there",
@@ -10007,8 +10153,7 @@
      "words": [
       "come",
       "pigs",
-      "let",
-      "s",
+      "let's",
       "play"
      ]
     },
@@ -10127,7 +10272,16 @@
     "Pig is gone.",
     "I miss my friend.",
     "Goodnight, pigs."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 3쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "baddfef6-9fd9-4c2f-826d-869d0b8069d9",
@@ -10783,8 +10937,7 @@
       "dadi",
       "the",
       "potatoes",
-      "aren",
-      "t",
+      "aren't",
       "ready",
       "yet",
       "said",
@@ -10837,8 +10990,7 @@
       "running",
       "behind",
       "him",
-      "don",
-      "t",
+      "don't",
       "spoil",
       "the",
       "garden",
@@ -10885,18 +11037,18 @@
     {
      "text": "Who is collecting vegetables?",
      "pages": [
-      5,
+      6,
       1,
-      6
+      4
      ],
      "answerPage": 1,
      "evidence": "collecting vegetables",
      "choiceAlts": {
       "1": "For the very first time, Maaloo is collecting vegetables from the garden. He…",
-      "5": "Maaloo went into the garden once more. Kaaloo followed him. Maaloo was looking…",
+      "4": "\"Dadi, the potatoes aren’t ready yet,\" said Maaloo, putting the empty basket…",
       "6": "\"Kaaloo! Stop, Kaaloo!\" yelled Maaloo, running behind him. \"Don’t spoil the…"
      },
-     "why_ko": "1쪽 텃밭에서 바구니에 채소를 담음. 5쪽 개와 달림, 6쪽 개가 땅을 팜"
+     "why_ko": "1쪽 채소밭에서 가지를 따는 마알루. 6쪽 개를 쫓아 달림, 4쪽 할머니와 이야기(빈 바구니는 바닥) — 따는 장면 아님"
     },
     {
      "text": "Which picture shows lots of potatoes?",
@@ -10978,7 +11130,17 @@
     "Look carefully.",
     "You found the potatoes!",
     "Big fat potatoes!"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 2쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)",
+     "questions[0]: 5쪽(바구니 든 마알루) 대신 6·4쪽 오답"
+    ]
+   }
   },
   {
    "bookId": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
@@ -11231,7 +11393,7 @@
       "this",
       "book",
       "now",
-      "ve",
+      "you've",
       "met",
       "my",
       "friends",
@@ -11343,7 +11505,16 @@
     "Hello Sun.",
     "Hello Rain.",
     "Hello Bird, flying in the sky."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 1쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "c6e38829-1d9c-4bf3-930e-b855822f768d",
@@ -11360,13 +11531,12 @@
      "page": 1,
      "text": "“ “What’s for supper?” asked Sam. “It’s a surprise”, said Mama, putting a big pot on the stove.",
      "words": [
-      "what",
-      "s",
+      "what's",
       "for",
       "supper",
       "asked",
       "sam",
-      "it",
+      "it's",
       "a",
       "surprise",
       "said",
@@ -11399,8 +11569,7 @@
       "supper",
       "he",
       "wailed",
-      "it",
-      "s",
+      "it's",
       "surprise",
       "wait",
       "and",
@@ -11452,8 +11621,7 @@
       "onion",
       "please",
       "this",
-      "doesn",
-      "t",
+      "doesn't",
       "smell",
       "very",
       "nice",
@@ -11533,8 +11701,7 @@
       "these",
       "no",
       "we",
-      "won",
-      "t",
+      "won't",
       "need",
       "biscuits",
       "save",
@@ -11548,12 +11715,11 @@
      "page": 8,
      "text": "“What’s in the pot?” “It’s a surprise. Wait and see.”",
      "words": [
-      "what",
-      "s",
+      "what's",
       "in",
       "the",
       "pot",
-      "it",
+      "it's",
       "a",
       "surprise",
       "wait",
@@ -11601,8 +11767,7 @@
       "bread",
       "no",
       "it",
-      "won",
-      "t",
+      "won't",
       "go",
       "into",
       "the",
@@ -11626,8 +11791,7 @@
       "started",
       "dish",
       "up",
-      "what",
-      "s",
+      "what's",
       "in",
       "asked",
       "sam"
@@ -11744,7 +11908,16 @@
     "It's a surprise.",
     "Can I help?",
     "What's in the pot?"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 7쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "c7232226-1e71-44fd-96ea-c6f72e323683",
@@ -11808,8 +11981,7 @@
       "this",
       "is",
       "a",
-      "bird",
-      "s",
+      "bird's",
       "home"
      ]
     },
@@ -11836,8 +12008,7 @@
       "this",
       "is",
       "a",
-      "bat",
-      "s",
+      "bat's",
       "home"
      ]
     },
@@ -11987,7 +12158,16 @@
     "Is this nest your home?",
     "This is my home.",
     "Thank you for helping me."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 2쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
@@ -12022,8 +12202,8 @@
       "find",
       "rainbow",
       "with",
-      "s",
-      "let",
+      "boo's",
+      "let's",
       "go"
      ]
     },
@@ -12043,7 +12223,7 @@
       "we",
       "eat",
       "no",
-      "s",
+      "boo's",
       "nose",
       "some"
      ]
@@ -12089,7 +12269,7 @@
       "this",
       "soapy",
       "no",
-      "s",
+      "boo's",
       "nose",
       "some"
      ]
@@ -12134,7 +12314,7 @@
       "eat",
       "a",
       "no",
-      "s",
+      "boo's",
       "nose"
      ]
     },
@@ -12177,7 +12357,7 @@
       "can",
       "we",
       "eat",
-      "s",
+      "boo's",
       "no",
       "nose",
       "some"
@@ -12390,7 +12570,16 @@
     "No!",
     "Our rainbow tastes good!",
     "You can eat a rainbow too!"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 5쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
@@ -12700,14 +12889,13 @@
      "page": 2,
      "text": "“It’s a lovely day,” says Dad. “Let’s have a picnic by the river.” “Can my friend Jacob come?” asks Nicholas.",
      "words": [
-      "it",
-      "s",
+      "it's",
       "a",
       "lovely",
       "day",
       "says",
       "dad",
-      "let",
+      "let's",
       "have",
       "picnic",
       "by",
@@ -12726,8 +12914,7 @@
      "page": 3,
      "text": "“Don’t forget me. I love picnics!” says Donkey. “And me. I want to come too!” says Dog. “Follow us,” say the birds.",
      "words": [
-      "don",
-      "t",
+      "don't",
       "forget",
       "me",
       "i",
@@ -12752,8 +12939,7 @@
      "page": 4,
      "text": "“I’ll race you to that tree,” Nicholas says.",
      "words": [
-      "i",
-      "ll",
+      "i'll",
       "race",
       "you",
       "to",
@@ -12774,8 +12960,7 @@
       "not",
       "fair",
       "nicholas",
-      "you",
-      "ve",
+      "you've",
       "got",
       "four",
       "legs"
@@ -12794,7 +12979,7 @@
       "nicholas",
       "bet",
       "you",
-      "t",
+      "can't",
       "this",
       "jacob"
      ]
@@ -12803,8 +12988,7 @@
      "page": 7,
      "text": "“Here’s our picnic spot,” says Dad.",
      "words": [
-      "here",
-      "s",
+      "here's",
       "our",
       "picnic",
       "spot",
@@ -12957,7 +13141,16 @@
     "Race you to the water!",
     "I won!",
     "Time to go home."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 6쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "cecc5f26-cade-4f2a-9623-4c70db9330fe",
@@ -12981,8 +13174,7 @@
      "page": 2,
      "text": "Don’t be scared.",
      "words": [
-      "don",
-      "t",
+      "don't",
       "be",
       "scared"
      ]
@@ -13000,8 +13192,7 @@
      "text": "Look, Doggy’s bringing the ball.",
      "words": [
       "look",
-      "doggy",
-      "s",
+      "doggy's",
       "bringing",
       "the",
       "ball"
@@ -13046,8 +13237,7 @@
      "text": "Look, Daddy’s playing.",
      "words": [
       "look",
-      "daddy",
-      "s",
+      "daddy's",
       "playing"
      ]
     },
@@ -13168,7 +13358,16 @@
     "Catch the ball.",
     "Doggy wants to play.",
     "Now you play."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 3쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "d21a7da3-4ae7-413b-bfbd-fd6659e502f1",
@@ -13222,7 +13421,7 @@
       "come",
       "on",
       "climb",
-      "s",
+      "she's",
       "in",
       "the",
       "tree",
@@ -13299,8 +13498,7 @@
      "words": [
       "clever",
       "cat",
-      "we",
-      "ll",
+      "we'll",
       "catch",
       "you",
       "yet",
@@ -13315,10 +13513,10 @@
      "words": [
       "shhh",
       "quiet",
-      "let",
-      "s",
+      "let's",
       "hide",
       "here",
+      "here's",
       "our",
       "chance",
       "to",
@@ -13353,8 +13551,7 @@
       "all",
       "those",
       "cats",
-      "we",
-      "ll",
+      "we'll",
       "bring",
       "them",
       "home",
@@ -13466,7 +13663,16 @@
     "She's in the tree.",
     "She stole my sock.",
     "What sweet kittens!"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 4쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
@@ -13529,7 +13735,7 @@
       "hair",
       "does",
       "things",
-      "s",
+      "it's",
       "magic",
       "you",
       "see"
@@ -13583,8 +13789,7 @@
       "grows",
       "very",
       "long",
-      "i",
-      "m",
+      "i'm",
       "wrapped",
       "from",
       "top",
@@ -13689,8 +13894,7 @@
       "full",
       "of",
       "curls",
-      "it",
-      "s",
+      "it's",
       "twisted",
       "tangled",
       "tough",
@@ -13899,7 +14103,16 @@
     "My special hair is rare.",
     "It's magic hair, you see.",
     "My hair is full of fun."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 3쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
@@ -14736,8 +14949,7 @@
       "here",
       "makhulu",
       "said",
-      "let",
-      "s",
+      "let's",
       "go",
       "and",
       "see"
@@ -14750,8 +14962,7 @@
       "outside",
       "ga",
       "mohana",
-      "hill",
-      "s",
+      "hill's",
       "rocky",
       "slopes",
       "glowed",
@@ -14798,8 +15009,7 @@
       "is",
       "called",
       "a",
-      "tiger",
-      "s",
+      "tiger's",
       "eye",
       "you",
       "see",
@@ -14927,7 +15137,32 @@
     "Many birds live here, too.",
     "No lions here."
    ],
-   "notes_ko": "9쪽 원문 'T his' 띄어쓰기 오류, 10쪽 글이 'Hill of'에서 끊김(그림에는 Wonders). 낭독 전 쪽 글 보정 필요."
+   "notes_ko": "9쪽 원문 'T his' 띄어쓰기 오류, 10쪽 글이 'Hill of'에서 끊김(그림에는 Wonders). 낭독 전 쪽 글 보정 필요.",
+   "source_text_issue": [
+    {
+     "page": 9,
+     "issue_ko": "\"T his stone\" 띄어쓰기 오류 → 낱말 t·his 로 나뉨",
+     "suggestion": "This stone is called a tiger’s eye."
+    },
+    {
+     "page": 10,
+     "issue_ko": "\"Ga-Mohana really is a Hill of\" 에서 끊김(그림에 Wonders)",
+     "suggestion": "“Ga-Mohana really is a Hill of Wonders!”"
+    }
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 3쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ],
+    "rejected": [
+     "page_words[8]: 원문 보정 대상(쪽 글을 슬라이스에서 고치지 않음)",
+     "page_words[9]: 원문 보정 대상"
+    ]
+   }
   },
   {
    "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
@@ -15193,18 +15428,18 @@
     {
      "text": "Which picture shows a boat?",
      "pages": [
+      2,
       14,
-      6,
-      11
+      9
      ],
      "answerPage": 14,
      "evidence": "use a boat",
      "choiceAlts": {
-      "6": "Should I perhaps use a train?",
-      "11": "But lorries are used for carrying heavy luggage.",
+      "2": "Should I use a plane?",
+      "9": "Our village has only one bus!",
       "14": "Perhaps I will try to use a boat?"
      },
-     "why_ko": "14쪽 부두의 배. 6쪽 기차, 11쪽 화물차"
+     "why_ko": "14쪽 부두 옆 큰 나무배(가운데). 2쪽 공항 창가 아이, 9쪽 빨간 버스와 사람들 — 배 없음(6쪽 탈것 콜라주·15쪽 작은 배는 뺌)"
     }
    ],
    "guardian": {
@@ -15260,7 +15495,23 @@
     "Should I use a plane?",
     "I am afraid of flying!",
     "I shall use a tractor to travel."
-   ]
+   ],
+   "source_text_issue": [
+    {
+     "page": 13,
+     "issue_ko": "13쪽 삽화가 다른 책 뒤표지(ISBN·출판사 표시가 든 사진)",
+     "suggestion": "원서 해당 삽화 확인·교체"
+    }
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "questions[2]: 오답 6쪽 콜라주에 배가 있음 — 배 없는 2·9쪽으로 교체. 14쪽 배는 가운데 크게 보여 정답 유지(본문 근거 쪽)"
+    ]
+   }
   },
   {
    "bookId": "e4886200-0a88-4863-9324-b004f98238be",
@@ -15338,8 +15589,7 @@
       "would",
       "extract",
       "the",
-      "lion",
-      "s",
+      "lion's",
       "tooth",
       "they",
       "were",
@@ -15475,8 +15725,8 @@
       "he",
       "cleaned",
       "out",
+      "lion's",
       "lion",
-      "s",
       "felt",
       "much",
       "better"
@@ -15513,8 +15763,7 @@
       "right",
       "but",
       "please",
-      "don",
-      "t",
+      "don't",
       "tell",
       "anybody",
       "or",
@@ -15523,7 +15772,7 @@
       "say",
       "their",
       "king",
-      "doesn",
+      "doesn't",
       "keep",
       "clean",
       "pleaded",
@@ -15652,7 +15901,16 @@
     "Should I take a look?",
     "The lion felt much better.",
     "Clean your teeth every day."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 3쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
@@ -15930,7 +16188,17 @@
     "Who is it?",
     "I am not afraid.",
     "It is only the cat."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [],
+    "rejected": [
+     "questions[0]: 본문에 고양이가 나오는 쪽은 3쪽뿐이고 고양이는 왼쪽 아래 흰 무늬로 보인다. 11쪽 고양이는 글 근거가 없어 정답으로 못 쓴다 — 오답(우물·엄마)과 확실히 달라 유지(검수 제안도 유지 허용)"
+    ]
+   }
   },
   {
    "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
@@ -16179,8 +16447,7 @@
       "to",
       "find",
       "my",
-      "uncle",
-      "s",
+      "uncle's",
       "house"
      ]
     }
@@ -16285,7 +16552,16 @@
     "I sat at the window.",
     "I will miss home.",
     "I fell fast asleep."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 1쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
@@ -16541,8 +16817,7 @@
       "my",
       "hat",
       "i",
-      "don",
-      "t",
+      "don't",
       "hats",
       "crunch",
       "on",
@@ -16559,8 +16834,7 @@
       "my",
       "hat",
       "i",
-      "don",
-      "t",
+      "don't",
       "hats",
       "nibble",
       "on",
@@ -16577,8 +16851,7 @@
       "my",
       "hat",
       "i",
-      "don",
-      "t",
+      "don't",
       "hats",
       "munch",
       "on",
@@ -16595,8 +16868,7 @@
       "my",
       "hat",
       "i",
-      "don",
-      "t",
+      "don't",
       "hats",
       "feast",
       "on",
@@ -16607,8 +16879,7 @@
      "page": 7,
      "text": "That’s my hat! You ate my hat.",
      "words": [
-      "that",
-      "s",
+      "that's",
       "my",
       "hat",
       "you",
@@ -16619,8 +16890,7 @@
      "page": 8,
      "text": "I’m sorry. We can make a new hat.",
      "words": [
-      "i",
-      "m",
+      "i'm",
       "sorry",
       "we",
       "can",
@@ -16743,7 +17013,16 @@
     "Did you eat my hat?",
     "I don't eat hats.",
     "We can make a new hat."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 6쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
@@ -16760,8 +17039,7 @@
      "page": 1,
      "text": "Who’s that baby?",
      "words": [
-      "who",
-      "s",
+      "who's",
       "that",
       "baby"
      ]
@@ -16787,8 +17065,7 @@
       "wiggly",
       "toes",
       "that",
-      "baby",
-      "s"
+      "baby's"
      ]
     },
     {
@@ -16797,8 +17074,7 @@
      "words": [
       "oh",
       "that",
-      "baby",
-      "s",
+      "baby's",
       "gone"
      ]
     },
@@ -16806,8 +17082,7 @@
      "page": 5,
      "text": "Who’s that baby?",
      "words": [
-      "who",
-      "s",
+      "who's",
       "that",
       "baby"
      ]
@@ -16820,8 +17095,7 @@
       "waving",
       "hands",
       "that",
-      "baby",
-      "s"
+      "baby's"
      ]
     },
     {
@@ -16840,8 +17114,7 @@
       "oh",
       "no",
       "that",
-      "baby",
-      "s",
+      "baby's",
       "gone"
      ]
     },
@@ -16863,8 +17136,7 @@
       "cute",
       "nose",
       "that",
-      "baby",
-      "s"
+      "baby's"
      ]
     },
     {
@@ -16995,7 +17267,16 @@
     "Want to play?",
     "I make a funny face.",
     "That baby is me!"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 7쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "e71836df-f36a-4724-b618-a8806812fa04",
@@ -17126,8 +17407,7 @@
       "clear",
       "water",
       "cried",
-      "don",
-      "t",
+      "don't",
       "drink",
       "me",
       "i",
@@ -17146,8 +17426,7 @@
       "shouted",
       "no",
       "you",
-      "won",
-      "t",
+      "won't",
       "i",
       "will",
       "burn",
@@ -17163,8 +17442,7 @@
       "whip",
       "cried",
       "please",
-      "don",
-      "t",
+      "don't",
       "burn",
       "me",
       "i",
@@ -17208,50 +17486,50 @@
     {
      "text": "Which picture shows Piggy ready for bed?",
      "pages": [
-      5,
-      7,
+      10,
+      3,
       12
      ],
      "answerPage": 12,
      "evidence": "ready for bed",
      "choiceAlts": {
-      "5": "Clear Water disobeyed the farmer by not putting out Fiery Fire.",
-      "7": "Milky Moo said, “I will drink the water. I am thirsty.”",
+      "3": "The farmer asked Trusty Whip to whip Piggy. He refused.",
+      "10": "Trusty Whip cried, “Please don’t burn me. I will whip Piggy.”",
       "12": "Piggy went into her pen and was ready for bed."
      },
-     "why_ko": "12쪽 우리 안에 누운 돼지. 5쪽 넘어지는 농부, 7쪽 소에게 팔 뻗는 농부"
+     "why_ko": "12쪽 우리 안에 동그랗게 누워 잠든 돼지. 10쪽·3쪽 돼지는 크게 선 채 울타리 앞 — 눕지 않음"
     },
     {
      "text": "Which picture shows the farmer asking Piggy to go into the pen?",
      "pages": [
+      8,
       2,
-      6,
-      8
+      7
      ],
      "answerPage": 2,
      "evidence": "asked Piggy to go into the pen",
      "choiceAlts": {
       "2": "The farmer asked Piggy to go into the pen. She refused.",
-      "6": "The farmer asked Milky Moo to drink Clear Water.",
+      "7": "Milky Moo said, “I will drink the water. I am thirsty.”",
       "8": "Clear Water cried, “Don’t drink me. I will put out Fire.”"
      },
-     "why_ko": "2쪽 양 떼 앞 돼지를 가리키는 농부. 6쪽 소를 올려다봄, 8쪽 소와 물통"
+     "why_ko": "2쪽 양 떼 한가운데 앞에 큰 돼지, 농부가 돼지를 가리킴. 8쪽·7쪽 농부는 소를 향해 팔을 듦, 돼지는 작게 뒤쪽"
     },
     {
-     "text": "Which picture shows the farmer with the animals at sleep time?",
+     "text": "Which picture shows the farmer asking Milky Moo to drink?",
      "pages": [
-      9,
       1,
-      4
+      5,
+      6
      ],
-     "answerPage": 1,
-     "evidence": "It was time for animals to sleep",
+     "answerPage": 6,
+     "evidence": "asked Milky Moo to drink Clear Water",
      "choiceAlts": {
       "1": "It was time for animals to sleep. One did not obey.",
-      "4": "Fiery Fire refused to burn Trusty Whip for disobeying.",
-      "9": "Fiery Fire shouted, “No, you won’t. I will burn Trusty Whip.”"
+      "5": "Clear Water disobeyed the farmer by not putting out Fiery Fire.",
+      "6": "The farmer asked Milky Moo to drink Clear Water."
      },
-     "why_ko": "1쪽 양 떼를 모으는 첫 장면. 9쪽·4쪽 채찍 든 농부"
+     "why_ko": "6쪽 농부가 큰 소(Milky Moo)를 올려다보며 손을 듦. 1쪽 양 몰기, 5쪽 양 위로 넘어지는 농부 — 소 없음"
     }
    ],
    "guardian": {
@@ -17305,7 +17583,19 @@
     "Don't drink me.",
     "Please don't burn me."
    ],
-   "notes_ko": "삽화 대부분이 같은 마당 장면이라 선택지 구분이 약함(돼지·소·농부가 거의 모든 쪽에 나옴). 사람 확인 때 우선 볼 책."
+   "notes_ko": "삽화 대부분이 같은 마당 장면이라 선택지 구분이 약함(돼지·소·농부가 거의 모든 쪽에 나옴). 사람 확인 때 우선 볼 책.",
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 3쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)",
+     "questions[0]: 오답을 돼지가 선 채 크게 보이는 10·3쪽으로 — 누운 돼지(12쪽)와 자세 대조",
+     "questions[1]: 오답을 농부가 소를 향한 8·7쪽으로(돼지가 작게 뒤쪽)",
+     "questions[2]: 「sleep time」 단서 없는 질문을 버리고 소가 있는 장면/없는 장면으로 갈리는 Milky Moo 질문으로 교체"
+    ]
+   }
   },
   {
    "bookId": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
@@ -17614,8 +17904,7 @@
      "page": 2,
      "text": "“That’s enough now. Goodnight, Nandi.”",
      "words": [
-      "that",
-      "s",
+      "that's",
       "enough",
       "now",
       "goodnight",
@@ -17634,8 +17923,7 @@
      "page": 4,
      "text": "“It’s time to go to sleep now. Goodnight, Nandi.”",
      "words": [
-      "it",
-      "s",
+      "it's",
       "time",
       "to",
       "go",
@@ -17699,8 +17987,7 @@
       "own",
       "adventure",
       "boat",
-      "it",
-      "s",
+      "it's",
       "waiting",
       "to",
       "take",
@@ -17711,11 +17998,10 @@
       "see",
       "put",
       "head",
-      "that",
+      "that's",
       "right",
       "and",
-      "i",
-      "ll",
+      "i'll",
       "just",
       "tuck",
       "in",
@@ -17841,11 +18127,37 @@
    ],
    "allowed_sentences": [
     "Goodnight, Nandi.",
-    "I don't want to go to sleep!",
+    "That's enough now.",
     "It's time to go to sleep now.",
     "Do you want an adventure?"
    ],
-   "notes_ko": "7쪽 쪽 글이 'h' 한 글자뿐(그림 속 잠수함·오징어 문장 추출 누락), 그림 속 난디의 말도 쪽 글에 없음. 10쪽은 그리기 활동 안내. 낭독 전 쪽 글 보정 필요."
+   "notes_ko": "7쪽 쪽 글이 'h' 한 글자뿐(그림 속 잠수함·오징어 문장 추출 누락), 그림 속 난디의 말도 쪽 글에 없음. 10쪽은 그리기 활동 안내. 낭독 전 쪽 글 보정 필요.",
+   "source_text_issue": [
+    {
+     "page": 7,
+     "issue_ko": "쪽 글이 \"h\" 한 글자(그림 속 문장 추출 누락)",
+     "suggestion": "그림 속 문장 추출 또는 글 없는 삽화로 처리"
+    },
+    {
+     "page": 10,
+     "issue_ko": "\"Draw your dreams here.\" 그리기 활동 안내 — 이야기 쪽 아님",
+     "suggestion": "글 없는 삽화(활동 쪽)로 처리"
+    }
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 3쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)",
+     "allowed_sentences[1]: 쪽 글에 없는 제목·말풍선 문장 → 2쪽 글 \"That's enough now.\" 로 교체"
+    ],
+    "rejected": [
+     "page_words[6]: 쪽 수·순번은 낭독 연출표와 같아야 해 슬라이스에서 쪽을 빼지 않는다 — 원문 보정 대상",
+     "page_words[9]: 같은 이유 — 활동 안내 쪽은 원문(삽화 글) 정리로 처리"
+    ]
+   }
   },
   {
    "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
@@ -18047,8 +18359,7 @@
      "text": "It isn’t a secret at all!",
      "words": [
       "it",
-      "isn",
-      "t",
+      "isn't",
       "a",
       "secret",
       "at",
@@ -18197,7 +18508,32 @@
     "Code is written on a computer.",
     "What will you code?"
    ],
-   "notes_ko": "1쪽 글은 제목·작가 정보(그림은 'Level 2' 띠), 17쪽은 웹 주소. 12쪽 글(로봇·자동차·의료)과 13쪽 그림(나는 로봇)이 한 쪽 어긋남. 낭독 전 쪽 글 정리 필요."
+   "notes_ko": "1쪽 글은 제목·작가 정보(그림은 'Level 2' 띠), 17쪽은 웹 주소. 12쪽 글(로봇·자동차·의료)과 13쪽 그림(나는 로봇)이 한 쪽 어긋남. 낭독 전 쪽 글 정리 필요.",
+   "source_text_issue": [
+    {
+     "page": 1,
+     "issue_ko": "표지 제목·지은이·그린이 글",
+     "suggestion": "글 없는 삽화(표지)로 처리"
+    },
+    {
+     "page": 17,
+     "issue_ko": "웹 주소 www.hourofcode.com",
+     "suggestion": "글 없는 삽화(뒤 안내)로 처리"
+    }
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 1쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ],
+    "rejected": [
+     "page_words[0]: 쪽 수·순번 계약상 슬라이스에서 쪽을 빼지 않는다 — 원문 보정 대상",
+     "questions[2]: 검수가 든 9쪽은 이 질문 선택지가 아니다(선택지 15·7·10). 7쪽 얼굴들·10쪽 가리키는 두 아이에는 기기가 없어 정답(15쪽 기기를 든 소년)이 하나로 정해진다. 본문 근거가 \"a computer\" 라 tablet 으로 바꾸지 않음"
+    ]
+   }
   },
   {
    "bookId": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
@@ -18510,7 +18846,17 @@
     "Who is there?",
     "It is me.",
     "Ouch!"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [],
+    "rejected": [
+     "page_words[4]: 철자 말놀이 o-n-l-y m-e 는 의도된 나열 — 쪽 글에 실제로 적힌 낱자라 규칙대로 남긴다"
+    ]
+   }
   },
   {
    "bookId": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
@@ -18605,8 +18951,7 @@
       "for",
       "sometime",
       "please",
-      "don",
-      "t",
+      "don't",
       "do",
       "that",
       "she",
@@ -18682,8 +19027,7 @@
       "is",
       "bigger",
       "than",
-      "appa",
-      "s",
+      "appa's",
       "feet"
      ]
     },
@@ -18856,7 +19200,16 @@
     "My fish!",
     "No, my fish!",
     "Both the rods broke."
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "page_words.words 2쪽 재생성(둥근 ’ 축약형 한 낱말 — publish.mjs pageWords 고침)"
+    ]
+   }
   },
   {
    "bookId": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
@@ -20167,7 +20520,7 @@
      "why_ko": "2쪽 문 앞에서 폴짝. 6쪽 두 어른, 7쪽 복도의 알라케"
     },
     {
-     "text": "Which picture shows the two mothers together?",
+     "text": "Which picture shows Alake's mum and Mrs Hassan?",
      "pages": [
       6,
       3,
@@ -20180,7 +20533,7 @@
       "3": "\"Okay,\" her mum replies. \"That would be Mrs Hassan. Please open the door for…",
       "6": "\"Good day, Mrs Hassan,\" says Alake's mum. \"Sorry I kept you waiting.\" \"No…"
      },
-     "why_ko": "6쪽 엄마와 하산 부인. 3쪽 복도의 엄마 혼자, 1쪽 문"
+     "why_ko": "6쪽 흰 옷 엄마와 주황 옷 하산 부인이 함께. 3쪽 엄마 혼자, 1쪽 문만"
     }
    ],
    "guardian": {
@@ -20232,7 +20585,16 @@
     "Who is there?",
     "Welcome, please come in.",
     "Can I get you anything to drink?"
-   ]
+   ],
+   "revised_after_review": {
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "at": "2026-12-19",
+    "review_file": "scripts/play/today-prep/20261219/review-s1b.json",
+    "changes": [
+     "questions[2]: \"two mothers\" 는 본문에 없는 표현 — 이름으로 바꿈"
+    ]
+   }
   },
   {
    "bookId": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
@@ -20836,5 +21198,12 @@
     "Touch your nose!"
    ]
   }
- ]
+ ],
+ "review_fixes": {
+  "kind": "ai_review",
+  "ai_model": "claude-opus-5-5",
+  "at": "2026-12-19",
+  "images_viewed": true,
+  "note": "독립 검수(review-s1b.json) 반영. 지적 쪽 삽화를 직접 열어 보고 판정. 사람 검수 아님. 원서 글 결함은 source_text_issue(DB 고치지 않음)."
+ }
 }

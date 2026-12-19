@@ -1,0 +1,828 @@
+{
+ "slice": "s1b",
+ "reviewed_at": "2026-12-19",
+ "by": {
+  "kind": "ai_review",
+  "ai_model": "claude-opus-5-5"
+ },
+ "input_review": "scripts/play/today-prep/20261219/review-s1b.json",
+ "review_distribution": {
+  "pass": 60,
+  "minor": 13,
+  "major": 3
+ },
+ "word_rule": {
+  "file": "scripts/kids/voice/queue/publish.mjs",
+  "function": "pageWords",
+  "cause": "정규식 /[a-z]+(?:'[a-z]+)?/ 이 곧은 ' 만 낱말 안으로 보고 둥근 ’ 를 경계로 봐 It’s → it, s 처럼 쪼갬",
+  "fix": "’ ‘ ʼ 를 곧은 ' 로 바꾼 뒤 /[a-z]+(?:'[a-z]+)*/ — 축약형 한 낱말, 곧은 ' 책 결과는 불변",
+  "books_words_regenerated": 32,
+  "pages_words_regenerated": 112
+ },
+ "counts": {
+  "issues_total": 24,
+  "accepted": 11,
+  "rejected": 13
+ },
+ "replace_candidates": [],
+ "source_text_issue": [
+  {
+   "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+   "title": "Lost and Found",
+   "issues": [
+    {
+     "page": 5,
+     "issue_ko": "\"l have looked\" — 대문자 I 가 소문자 l 로 추출됨",
+     "suggestion": "I have looked under every book."
+    }
+   ]
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "issues": [
+    {
+     "page": 8,
+     "issue_ko": "쪽 글이 \"What is it?\" 뿐 — 그림 속 큰 글 \"It’s a baby just like me!\" 가 빠짐(마지막 반전 문장)",
+     "suggestion": "What is it? It’s a baby just like me!"
+    }
+   ]
+  },
+  {
+   "bookId": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "title": "Is it salt or sugar",
+   "issues": [
+    {
+     "page": 7,
+     "issue_ko": "7쪽 삽화가 4쪽 삽화와 같은 그림(설탕 통 붓는 장면 중복)",
+     "suggestion": "원서 마지막 삽화 확인"
+    }
+   ]
+  },
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "issues": [
+    {
+     "page": 2,
+     "issue_ko": "어순 뒤섞임 \"me! Wait for\"",
+     "suggestion": "Wait for me!"
+    },
+    {
+     "page": 8,
+     "issue_ko": "\"I had a . good day\" 마침표 위치 오류",
+     "suggestion": "I had a good day."
+    }
+   ]
+  },
+  {
+   "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+   "title": "Ga-Mohana – The Hill of Wonders",
+   "issues": [
+    {
+     "page": 9,
+     "issue_ko": "\"T his stone\" 띄어쓰기 오류 → 낱말 t·his 로 나뉨",
+     "suggestion": "This stone is called a tiger’s eye."
+    },
+    {
+     "page": 10,
+     "issue_ko": "\"Ga-Mohana really is a Hill of\" 에서 끊김(그림에 Wonders)",
+     "suggestion": "“Ga-Mohana really is a Hill of Wonders!”"
+    }
+   ]
+  },
+  {
+   "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "title": "What shall I use to travel?",
+   "issues": [
+    {
+     "page": 13,
+     "issue_ko": "13쪽 삽화가 다른 책 뒤표지(ISBN·출판사 표시가 든 사진)",
+     "suggestion": "원서 해당 삽화 확인·교체"
+    }
+   ]
+  },
+  {
+   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "title": "I don’t want to go to sleep!",
+   "issues": [
+    {
+     "page": 7,
+     "issue_ko": "쪽 글이 \"h\" 한 글자(그림 속 문장 추출 누락)",
+     "suggestion": "그림 속 문장 추출 또는 글 없는 삽화로 처리"
+    },
+    {
+     "page": 10,
+     "issue_ko": "\"Draw your dreams here.\" 그리기 활동 안내 — 이야기 쪽 아님",
+     "suggestion": "글 없는 삽화(활동 쪽)로 처리"
+    }
+   ]
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "title": "Coding Is Everywhere",
+   "issues": [
+    {
+     "page": 1,
+     "issue_ko": "표지 제목·지은이·그린이 글",
+     "suggestion": "글 없는 삽화(표지)로 처리"
+    },
+    {
+     "page": 17,
+     "issue_ko": "웹 주소 www.hourofcode.com",
+     "suggestion": "글 없는 삽화(뒤 안내)로 처리"
+    }
+   ]
+  }
+ ],
+ "books": [
+  {
+   "bookId": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "title": "How do you want your eggs?",
+   "words_pages_regenerated": 1
+  },
+  {
+   "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+   "title": "Lost and Found",
+   "words_pages_regenerated": 0,
+   "question_changes": [
+    {
+     "index": 1,
+     "before": {
+      "text": "Where is the child looking now?",
+      "pages": [
+       6,
+       3,
+       4
+      ],
+      "answerPage": 3,
+      "evidence": "in the box"
+     },
+     "after": {
+      "text": "Which picture shows the child looking in the box?",
+      "pages": [
+       2,
+       11,
+       3
+      ],
+      "answerPage": 3,
+      "evidence": "Not in the box"
+     }
+    }
+   ],
+   "accepted": [
+    "questions[1]: \"now\" 모호 — 상자 장면을 묻는 질문으로 바꾸고 찾는 장면(6쪽)을 오답에서 뺐다"
+   ],
+   "rejected": [
+    {
+     "field": "page_words",
+     "index": 4,
+     "why_ko": "낱말 목록은 쪽 글 규칙 그대로 만든다(한 글자 빼기 규칙을 따로 두지 않음). \"l\" 은 원문 오타라 원문 쪽 글 보정 대상(source_text_issue) — 보정 뒤 regen-words 로 다시 만든다"
+    }
+   ],
+   "source_text_issue": [
+    {
+     "page": 5,
+     "issue_ko": "\"l have looked\" — 대문자 I 가 소문자 l 로 추출됨",
+     "suggestion": "I have looked under every book."
+    }
+   ]
+  },
+  {
+   "bookId": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+   "title": "Everyone Eats",
+   "words_pages_regenerated": 1
+  },
+  {
+   "bookId": "89029426-c127-407f-ba7d-ab1cce075831",
+   "title": "Who Took My Shoe?",
+   "words_pages_regenerated": 6,
+   "question_changes": [
+    {
+     "index": 0,
+     "before": {
+      "text": "What flew away with the shoe?",
+      "pages": [
+       8,
+       7,
+       6
+      ],
+      "answerPage": 7,
+      "evidence": "bird"
+     },
+     "after": {
+      "text": "Which picture shows a bird with the shoe?",
+      "pages": [
+       8,
+       7,
+       6
+      ],
+      "answerPage": 7,
+      "evidence": "bird"
+     }
+    }
+   ],
+   "accepted": [
+    "questions[0]: 「날아갔다」를 사실처럼 전제 — 그림 묘사형으로 바꿈"
+   ],
+   "rejected": []
+  },
+  {
+   "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+   "title": "A house for Mouse",
+   "words_pages_regenerated": 3
+  },
+  {
+   "bookId": "9068c946-3273-4d20-9850-ea5a2e941174",
+   "title": "My red ball",
+   "words_pages_regenerated": 0,
+   "question_changes": [
+    {
+     "index": 2,
+     "before": {
+      "text": "Who climbs to look for the ball?",
+      "pages": [
+       4,
+       15,
+       12
+      ],
+      "answerPage": 12,
+      "evidence": "Where is my red ball now?"
+     },
+     "after": {
+      "text": "Which picture shows the ball high up?",
+      "pages": [
+       5,
+       4,
+       14
+      ],
+      "answerPage": 14,
+      "evidence": "It is high up."
+     }
+    }
+   ],
+   "accepted": [
+    "questions[2]: \"climbs\" 가 본문에 없음 — 사다리 그림 대신 본문 근거(It is high up.)로 답이 정해지는 질문으로 교체(검수 제안의 그림 묘사형은 본문 근거 원칙과 어긋나 쓰지 않음)"
+   ],
+   "rejected": []
+  },
+  {
+   "bookId": "9409cb46-cce8-4572-abbb-d423daa5a7de",
+   "title": "That’s Not Thabi, That’s a Hippopotamus",
+   "words_pages_regenerated": 9
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "words_pages_regenerated": 5,
+   "question_changes": [],
+   "accepted": [],
+   "rejected": [
+    {
+     "field": "questions",
+     "index": 0,
+     "why_ko": "1쪽 그림의 긴 코(혀가 나온 긴 주둥이)가 본문이 말하는 trunk — 말하는 동물이 아기에게 trunk 가 없다고 자기와 비교한다(2쪽 tail·3쪽 feathers 와 같은 짜임). 오답(부엉이·파란 원숭이 얼굴)에는 긴 코가 없어 정답이 하나로 정해진다"
+    }
+   ],
+   "source_text_issue": [
+    {
+     "page": 8,
+     "issue_ko": "쪽 글이 \"What is it?\" 뿐 — 그림 속 큰 글 \"It’s a baby just like me!\" 가 빠짐(마지막 반전 문장)",
+     "suggestion": "What is it? It’s a baby just like me!"
+    }
+   ]
+  },
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "words_pages_regenerated": 2
+  },
+  {
+   "bookId": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "title": "Is it salt or sugar",
+   "words_pages_regenerated": 0,
+   "question_changes": [
+    {
+     "index": 2,
+     "before": {
+      "text": "Which picture shows them making breakfast?",
+      "pages": [
+       3,
+       6,
+       1
+      ],
+      "answerPage": 1,
+      "evidence": "making breakfast"
+     },
+     "after": {
+      "text": "Which picture shows them making breakfast?",
+      "pages": [
+       6,
+       5,
+       1
+      ],
+      "answerPage": 1,
+      "evidence": "making breakfast"
+     }
+    }
+   ],
+   "accepted": [
+    "questions[2]: 3쪽(냄비 앞 아이)이 요리로 읽힘 — 오답을 6·5쪽으로"
+   ],
+   "rejected": [],
+   "source_text_issue": [
+    {
+     "page": 7,
+     "issue_ko": "7쪽 삽화가 4쪽 삽화와 같은 그림(설탕 통 붓는 장면 중복)",
+     "suggestion": "원서 마지막 삽화 확인"
+    }
+   ]
+  },
+  {
+   "bookId": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+   "title": "Who is our friend?",
+   "words_pages_regenerated": 7
+  },
+  {
+   "bookId": "af176340-f002-487a-bd62-8d0fcc6c52e7",
+   "title": "I Hate Winter",
+   "words_pages_regenerated": 2,
+   "question_changes": [],
+   "accepted": [],
+   "rejected": [
+    {
+     "field": "page_words",
+     "index": 4,
+     "why_ko": "\"r-r-ride\" \"b-b-bicycle\" 은 의도된 떨리는 말 — 쪽 글에 실제로 적힌 낱자라 규칙대로 남긴다(알파벳 책 등 낱자가 내용인 책과 같은 규칙)"
+    }
+   ]
+  },
+  {
+   "bookId": "b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024",
+   "title": "Going Places",
+   "words_pages_regenerated": 2
+  },
+  {
+   "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "title": "It Wasn’t Me!",
+   "words_pages_regenerated": 2
+  },
+  {
+   "bookId": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+   "title": "Is There Anyone Like Me?",
+   "words_pages_regenerated": 6
+  },
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "words_pages_regenerated": 1,
+   "question_changes": [],
+   "accepted": [],
+   "rejected": [
+    {
+     "field": "page_words",
+     "index": 1,
+     "why_ko": "page_words 는 원문 쪽 글과 같아야 한다(낭독·검증 계약) — 슬라이스에서 글을 고치지 않고 원문 보정 대상으로 넘김"
+    },
+    {
+     "field": "page_words",
+     "index": 7,
+     "why_ko": "같은 이유 — 원문 보정 대상"
+    }
+   ],
+   "source_text_issue": [
+    {
+     "page": 2,
+     "issue_ko": "어순 뒤섞임 \"me! Wait for\"",
+     "suggestion": "Wait for me!"
+    },
+    {
+     "page": 8,
+     "issue_ko": "\"I had a . good day\" 마침표 위치 오류",
+     "suggestion": "I had a good day."
+    }
+   ]
+  },
+  {
+   "bookId": "ba9c8f31-9939-45fb-b766-a6448f316163",
+   "title": "Clever Pig",
+   "words_pages_regenerated": 3
+  },
+  {
+   "bookId": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+   "title": "Aaloo-Maaloo-Kaaloo",
+   "words_pages_regenerated": 2,
+   "question_changes": [
+    {
+     "index": 0,
+     "before": {
+      "text": "Who is collecting vegetables?",
+      "pages": [
+       5,
+       1,
+       6
+      ],
+      "answerPage": 1,
+      "evidence": "collecting vegetables"
+     },
+     "after": {
+      "text": "Who is collecting vegetables?",
+      "pages": [
+       6,
+       1,
+       4
+      ],
+      "answerPage": 1,
+      "evidence": "collecting vegetables"
+     }
+    }
+   ],
+   "accepted": [
+    "questions[0]: 5쪽(바구니 든 마알루) 대신 6·4쪽 오답"
+   ],
+   "rejected": []
+  },
+  {
+   "bookId": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
+   "title": "Hello",
+   "words_pages_regenerated": 1
+  },
+  {
+   "bookId": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+   "title": "What’s In The Pot?",
+   "words_pages_regenerated": 7
+  },
+  {
+   "bookId": "c7232226-1e71-44fd-96ea-c6f72e323683",
+   "title": "The Bee and the Elephant",
+   "words_pages_regenerated": 2
+  },
+  {
+   "bookId": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+   "title": "Can We Eat a Rainbow?",
+   "words_pages_regenerated": 5
+  },
+  {
+   "bookId": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+   "title": "A Beautiful Day",
+   "words_pages_regenerated": 6
+  },
+  {
+   "bookId": "cecc5f26-cade-4f2a-9623-4c70db9330fe",
+   "title": "Woof-woof!",
+   "words_pages_regenerated": 3
+  },
+  {
+   "bookId": "d21a7da3-4ae7-413b-bfbd-fd6659e502f1",
+   "title": "Catch That Cat!",
+   "words_pages_regenerated": 4
+  },
+  {
+   "bookId": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+   "title": "My Special Hair",
+   "words_pages_regenerated": 3
+  },
+  {
+   "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+   "title": "Ga-Mohana – The Hill of Wonders",
+   "words_pages_regenerated": 3,
+   "question_changes": [],
+   "accepted": [],
+   "rejected": [
+    {
+     "field": "page_words",
+     "index": 8,
+     "why_ko": "원문 보정 대상(쪽 글을 슬라이스에서 고치지 않음)"
+    },
+    {
+     "field": "page_words",
+     "index": 9,
+     "why_ko": "원문 보정 대상"
+    }
+   ],
+   "source_text_issue": [
+    {
+     "page": 9,
+     "issue_ko": "\"T his stone\" 띄어쓰기 오류 → 낱말 t·his 로 나뉨",
+     "suggestion": "This stone is called a tiger’s eye."
+    },
+    {
+     "page": 10,
+     "issue_ko": "\"Ga-Mohana really is a Hill of\" 에서 끊김(그림에 Wonders)",
+     "suggestion": "“Ga-Mohana really is a Hill of Wonders!”"
+    }
+   ]
+  },
+  {
+   "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "title": "What shall I use to travel?",
+   "words_pages_regenerated": 0,
+   "question_changes": [
+    {
+     "index": 2,
+     "before": {
+      "text": "Which picture shows a boat?",
+      "pages": [
+       14,
+       6,
+       11
+      ],
+      "answerPage": 14,
+      "evidence": "use a boat"
+     },
+     "after": {
+      "text": "Which picture shows a boat?",
+      "pages": [
+       2,
+       14,
+       9
+      ],
+      "answerPage": 14,
+      "evidence": "use a boat"
+     }
+    }
+   ],
+   "accepted": [
+    "questions[2]: 오답 6쪽 콜라주에 배가 있음 — 배 없는 2·9쪽으로 교체. 14쪽 배는 가운데 크게 보여 정답 유지(본문 근거 쪽)"
+   ],
+   "rejected": [],
+   "source_text_issue": [
+    {
+     "page": 13,
+     "issue_ko": "13쪽 삽화가 다른 책 뒤표지(ISBN·출판사 표시가 든 사진)",
+     "suggestion": "원서 해당 삽화 확인·교체"
+    }
+   ]
+  },
+  {
+   "bookId": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+   "title": "The Royal Toothache",
+   "words_pages_regenerated": 3
+  },
+  {
+   "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "title": "I Am Not Afraid!",
+   "words_pages_regenerated": 0,
+   "question_changes": [],
+   "accepted": [],
+   "rejected": [
+    {
+     "field": "questions",
+     "index": 0,
+     "why_ko": "본문에 고양이가 나오는 쪽은 3쪽뿐이고 고양이는 왼쪽 아래 흰 무늬로 보인다. 11쪽 고양이는 글 근거가 없어 정답으로 못 쓴다 — 오답(우물·엄마)과 확실히 달라 유지(검수 제안도 유지 허용)"
+    }
+   ]
+  },
+  {
+   "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
+   "title": "Going to the city",
+   "words_pages_regenerated": 1
+  },
+  {
+   "bookId": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+   "title": "Who Ate My Hat?",
+   "words_pages_regenerated": 6
+  },
+  {
+   "bookId": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+   "title": "Who's That Baby?",
+   "words_pages_regenerated": 7
+  },
+  {
+   "bookId": "e71836df-f36a-4724-b618-a8806812fa04",
+   "title": "Disobedience!",
+   "words_pages_regenerated": 3,
+   "question_changes": [
+    {
+     "index": 0,
+     "before": {
+      "text": "Which picture shows Piggy ready for bed?",
+      "pages": [
+       5,
+       7,
+       12
+      ],
+      "answerPage": 12,
+      "evidence": "ready for bed"
+     },
+     "after": {
+      "text": "Which picture shows Piggy ready for bed?",
+      "pages": [
+       10,
+       3,
+       12
+      ],
+      "answerPage": 12,
+      "evidence": "ready for bed"
+     }
+    },
+    {
+     "index": 1,
+     "before": {
+      "text": "Which picture shows the farmer asking Piggy to go into the pen?",
+      "pages": [
+       2,
+       6,
+       8
+      ],
+      "answerPage": 2,
+      "evidence": "asked Piggy to go into the pen"
+     },
+     "after": {
+      "text": "Which picture shows the farmer asking Piggy to go into the pen?",
+      "pages": [
+       8,
+       2,
+       7
+      ],
+      "answerPage": 2,
+      "evidence": "asked Piggy to go into the pen"
+     }
+    },
+    {
+     "index": 2,
+     "before": {
+      "text": "Which picture shows the farmer with the animals at sleep time?",
+      "pages": [
+       9,
+       1,
+       4
+      ],
+      "answerPage": 1,
+      "evidence": "It was time for animals to sleep"
+     },
+     "after": {
+      "text": "Which picture shows the farmer asking Milky Moo to drink?",
+      "pages": [
+       1,
+       5,
+       6
+      ],
+      "answerPage": 6,
+      "evidence": "asked Milky Moo to drink Clear Water"
+     }
+    }
+   ],
+   "accepted": [
+    "questions[0]: 오답을 돼지가 선 채 크게 보이는 10·3쪽으로 — 누운 돼지(12쪽)와 자세 대조",
+    "questions[1]: 오답을 농부가 소를 향한 8·7쪽으로(돼지가 작게 뒤쪽)",
+    "questions[2]: 「sleep time」 단서 없는 질문을 버리고 소가 있는 장면/없는 장면으로 갈리는 Milky Moo 질문으로 교체"
+   ],
+   "rejected": []
+  },
+  {
+   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "title": "I don’t want to go to sleep!",
+   "words_pages_regenerated": 3,
+   "question_changes": [],
+   "allowed_change": {
+    "from": "I don't want to go to sleep!",
+    "to": "That's enough now."
+   },
+   "accepted": [
+    "allowed_sentences[1]: 쪽 글에 없는 제목·말풍선 문장 → 2쪽 글 \"That's enough now.\" 로 교체"
+   ],
+   "rejected": [
+    {
+     "field": "page_words",
+     "index": 6,
+     "why_ko": "쪽 수·순번은 낭독 연출표와 같아야 해 슬라이스에서 쪽을 빼지 않는다 — 원문 보정 대상"
+    },
+    {
+     "field": "page_words",
+     "index": 9,
+     "why_ko": "같은 이유 — 활동 안내 쪽은 원문(삽화 글) 정리로 처리"
+    }
+   ],
+   "source_text_issue": [
+    {
+     "page": 7,
+     "issue_ko": "쪽 글이 \"h\" 한 글자(그림 속 문장 추출 누락)",
+     "suggestion": "그림 속 문장 추출 또는 글 없는 삽화로 처리"
+    },
+    {
+     "page": 10,
+     "issue_ko": "\"Draw your dreams here.\" 그리기 활동 안내 — 이야기 쪽 아님",
+     "suggestion": "글 없는 삽화(활동 쪽)로 처리"
+    }
+   ]
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "title": "Coding Is Everywhere",
+   "words_pages_regenerated": 1,
+   "question_changes": [],
+   "accepted": [],
+   "rejected": [
+    {
+     "field": "page_words",
+     "index": 0,
+     "why_ko": "쪽 수·순번 계약상 슬라이스에서 쪽을 빼지 않는다 — 원문 보정 대상"
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "why_ko": "검수가 든 9쪽은 이 질문 선택지가 아니다(선택지 15·7·10). 7쪽 얼굴들·10쪽 가리키는 두 아이에는 기기가 없어 정답(15쪽 기기를 든 소년)이 하나로 정해진다. 본문 근거가 \"a computer\" 라 tablet 으로 바꾸지 않음"
+    }
+   ],
+   "source_text_issue": [
+    {
+     "page": 1,
+     "issue_ko": "표지 제목·지은이·그린이 글",
+     "suggestion": "글 없는 삽화(표지)로 처리"
+    },
+    {
+     "page": 17,
+     "issue_ko": "웹 주소 www.hourofcode.com",
+     "suggestion": "글 없는 삽화(뒤 안내)로 처리"
+    }
+   ]
+  },
+  {
+   "bookId": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+   "title": "Annoying mosquito",
+   "words_pages_regenerated": 0,
+   "question_changes": [],
+   "accepted": [],
+   "rejected": [
+    {
+     "field": "page_words",
+     "index": 4,
+     "why_ko": "철자 말놀이 o-n-l-y m-e 는 의도된 나열 — 쪽 글에 실제로 적힌 낱자라 규칙대로 남긴다"
+    }
+   ]
+  },
+  {
+   "bookId": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
+   "title": "\"My Fish!\" \"No, My Fish!\"",
+   "words_pages_regenerated": 2
+  },
+  {
+   "bookId": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+   "title": "Alake loves visitors",
+   "words_pages_regenerated": 0,
+   "question_changes": [
+    {
+     "index": 2,
+     "before": {
+      "text": "Which picture shows the two mothers together?",
+      "pages": [
+       6,
+       3,
+       1
+      ],
+      "answerPage": 6,
+      "evidence": "Good day, Mrs Hassan"
+     },
+     "after": {
+      "text": "Which picture shows Alake's mum and Mrs Hassan?",
+      "pages": [
+       6,
+       3,
+       1
+      ],
+      "answerPage": 6,
+      "evidence": "Good day, Mrs Hassan"
+     }
+    }
+   ],
+   "accepted": [
+    "questions[2]: \"two mothers\" 는 본문에 없는 표현 — 이름으로 바꿈"
+   ],
+   "rejected": []
+  }
+ ],
+ "approved_books_word_impact": {
+  "checked_at": "2026-12-19",
+  "method": "개발 DB play_book_bundles status=approved 읽기 전용 대조(고치지 않음)",
+  "books": [
+   {
+    "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+    "revision": 2,
+    "pages": 7,
+    "pages_differ": 0,
+    "note": "영향 없음"
+   },
+   {
+    "bookId": "ecf67ca5-42a2-4097-a154-627ef8640738",
+    "revision": 4,
+    "elements_sha256_prefix": "4738200d5566",
+    "pages": 12,
+    "pages_differ": 6,
+    "note": "같은 결함 — 1·5·9·11쪽 Let’s → let,s · 6쪽 We’ll → we,ll · 8쪽 Mama’s → mama,s (고친 규칙: let's · we'll · mama's). 오늘의 책 화면은 words 를 쓰지 않아 노출 영향 없음, 승인본이라 고치지 않음"
+   }
+  ],
+  "other_approved": "b0cfe86a-9950-41d5-a574-729bf69e4221 r1 은 page_words 없음"
+ },
+ "regen_other_slices_dry_run": {
+  "script": "scripts/play/today-prep/regen-words.mts",
+  "pages": {
+   "s1a": 115,
+   "s2a": 131,
+   "s2b": 243,
+   "s3": 408,
+   "s4": 237
+  },
+  "note": "모두 둥근 ’ 축약형 차이. 다른 에이전트 작업 중이라 쓰지 않음 — 통합 단계에서 --write"
+ }
+}

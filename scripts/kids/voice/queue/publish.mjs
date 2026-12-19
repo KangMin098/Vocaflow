@@ -150,7 +150,13 @@ function uniqueClipUploads(clips) {
 }
 
 const asClip = (c, origin) => ({ url: publicUrl(origin, c.path), sha256: c.sha256, seconds: c.seconds, model: c.model, voice: c.voice, style: c.style, made_at: c.made })
-const pageWords = (text) => [...new Set(text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [])]
+/**
+ * 쪽 글 → 낱말 목록(소문자·중복 없음·나온 순서). 둥근 아포스트로피(’ ‘ ʼ)는 곧은 ' 로 바꾼 뒤 자른다 —
+ * 예전 규칙은 ’ 를 경계로 봐 It’s → it, s · don’t → don, t 처럼 한 글자 조각을 만들었다(review-s1b 2026-12-19).
+ * 축약형은 한 낱말로 둔다(it's · don't · i'm · can't · o'clock — 곧은 ' 쓰던 책의 기존 결과와 같다).
+ * 철자 말놀이(o, n, l, y)처럼 글에 실제로 낱자로 적힌 것은 그대로 남긴다.
+ */
+export const pageWords = (text) => [...new Set(String(text ?? '').toLowerCase().replace(/[‘’ʼ]/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? [])]
 
 /**
  * 꾸러미 narration_v2 · page_words 새 값(순수). 이번에 없는 벌의 클립은 이전 값을 그대로 둔다(한 벌씩 올려도 다른 벌이 지워지지 않는다).
