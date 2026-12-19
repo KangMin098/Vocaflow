@@ -199,6 +199,15 @@ export function asbLicenseFromBack(backHtml: string): string | null {
 
 const RESTRICTED_EXTRA = /non[\s-]*commercial|no[\s-]*deriv|share[\s-]*alike|\bBY-(?:NC|ND|SA)\b/i
 
+/**
+ * 끝쪽 문답 부록(2026-12-19 실측 — Bohlale's adventure 마지막 쪽 「Questions 1. How many siblings does Bohlale have? 2. …」 ·
+ * Let's Read·GDL 의 「Comprehension Questions」 「Answers:」 와 같은 꼴). 끝 3쪽 또는 뒤 1/4 안에서, 쪽 글 머리가 번호 목록일 때만.
+ */
+const ASB_TAIL_BACK = /^(?:(?:Comprehension |Discussion )?Questions?|Answers?|Think about it!?)\s*:?\s*1\s*[.)]/i
+export function isAsbTailBackMatter(text: string, i: number, n: number): boolean {
+  return i >= n - Math.max(3, Math.ceil(n / 4)) && ASB_TAIL_BACK.test(text.trim())
+}
+
 /** readbook.php HTML → RawBook. 순수 함수(고정 자료로 시험). */
 export function asbRawBook(html: string, id: string, fetchedAt: Date): RawBook {
   const slides = slidesOf(html)
@@ -239,14 +248,16 @@ export function asbRawBook(html: string, id: string, fetchedAt: Date): RawBook {
   const rights = backRights(back.html)
   const holder = rights.copyright?.replace(/^©\s*/, '').replace(/[,.]?\s*\d{4}\s*$/, '').trim() || null
 
-  // ── 본문 + 삽화: 표지·뒷표지 제외, 쪽 순서 그대로 ──
+  // ── 본문 + 삽화: 표지·뒷표지 제외, 쪽 순서 그대로 · 끝쪽 문답 부록부터는 뺀다 ──
+  const pages = slides.filter((s) => s.kind === 'page').map((s) => ({
+    text: asbText(s.html.match(/<div[^>]*class="[^"]*\bpage-text-story\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? ''),
+    img: imageOf(s.html),
+  }))
+  const firstText = pages.findIndex((p) => p.text)
+  const tailBack = pages.findIndex((p, i) => i > firstText && isAsbTailBackMatter(p.text, i, pages.length))
   const paragraphs: string[] = []
   const illustrations: BookIllustration[] = []
-  for (const s of slides) {
-    if (s.kind !== 'page') continue
-    const textHtml = s.html.match(/<div[^>]*class="[^"]*\bpage-text-story\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? ''
-    const text = asbText(textHtml)
-    const img = imageOf(s.html)
+  for (const { text, img } of tailBack < 0 ? pages : pages.slice(0, tailBack)) {
     if (!text && !img) continue
     const idx = paragraphs.length
     paragraphs.push(text || ' ') // 그림만 있는 쪽 — idx 정합 유지

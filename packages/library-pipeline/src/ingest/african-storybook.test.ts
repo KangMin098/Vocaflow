@@ -50,6 +50,18 @@ describe('asbRawBook — 쪽과 삽화', () => {
     expect(b.illustrations![0]!.idx).toBe(0)
   })
 
+  it('끝쪽 번호 문답(「Questions 1. …」 — Bohlale\'s adventure 실측)은 본문이 아니다 · 이야기 속 질문 문장과 앞쪽은 그대로', () => {
+    const quiz = ndalo.replace(/(<div id="t-12"[^>]*>)[\s\S]*?(<\/div>)/, '$1Questions 1. How many siblings does Bohlale have? 2. What was in the bottle in her dream?$2')
+    const r = asbRawBook(quiz, '20299', NOW)
+    expect(r.raw_content.split('\n\n')).toHaveLength(11)
+    expect(r.raw_content).not.toMatch(/Questions 1\./)
+    expect(r.illustrations!.at(-1)!.idx).toBe(10)
+    const asked = ndalo.replace(/(<div id="t-12"[^>]*>)[\s\S]*?(<\/div>)/, '$1Questions filled his head. 1 cow, 2 goats.$2')
+    expect(asbRawBook(asked, '20299', NOW).raw_content.split('\n\n')).toHaveLength(12)
+    const early = ndalo.replace(/(<div id="t-3"[^>]*>)[\s\S]*?(<\/div>)/, '$1Questions 1. and 2. were on the board.$2')
+    expect(asbRawBook(early, '20299', NOW).raw_content.split('\n\n')).toHaveLength(12)
+  })
+
   it('그림만 있는 쪽은 ' + "' '" + ' 자리표시로 idx 를 지킨다', () => {
     // 2쪽(t-2)의 글을 비운다 → 문단 수는 그대로, 해당 문단은 공백, 삽화는 alt 없이 남는다
     const html = ndalo.replace(/(<div id="t-2"[^>]*>)[\s\S]*?(<\/div>)/, '$1$2')

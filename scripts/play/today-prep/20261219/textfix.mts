@@ -13,7 +13,9 @@
 // 재실행 안전: 이미 정리된 책은 바뀔 것이 없어 건너뛴다.
 // 실행(apps/web 에서):
 //   pnpm exec tsx --tsconfig tsconfig.json --conditions react-server ../../scripts/play/today-prep/20261219/textfix.mts fix [--commit]
+//   … textfix.mts fix --batch2 [--commit] — 2차 5권(Let's Read 2 · GDL 2 · ASB 1, 각 적재기 판정). 산출 textfix2-*.json
 //   … textfix.mts measure   — 선정표의 다른 Let's Read 책 중 같은 뒷장 누수가 있는 책을 센다(읽기만)
+// 꾸러미가 빠지는 쪽을 가리키면(여는 장면·질문 선택지) 쪽 글을 쓰지 않고 needs_bundle_fix 로 남긴다.
 import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
@@ -21,6 +23,8 @@ import { fileURLToPath } from 'node:url'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { checkBundleAgainstBook, latestOriginalBundle } from '../../../../apps/web/src/lib/play-factory/book-shelf-server'
 import { isLetsReadBackMatterText } from '../../../../packages/library-pipeline/src/ingest/lets-read'
+import { isGdlAppendixHead } from '../../../../packages/library-pipeline/src/ingest/gdl'
+import { isAsbTailBackMatter } from '../../../../packages/library-pipeline/src/ingest/african-storybook'
 
 const D = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.resolve(D, '../../../..')
@@ -57,15 +61,34 @@ const LETS_READ = [
 ]
 
 const sha = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex')
+/** 2차(2026-12-19 조정자 지시): 첫 10권 밖에서 같은 뒷장 누수가 확인된 5권(textfix-measure.json · 전 원천 훑기). */
+const BATCH2 = [
+  '68763f98-394f-43eb-bff6-3b5c1387e806', // My Aunt Sells Fish (lets_read) — Pum Anh Lao 소개
+  '6e008663-b074-453e-ab01-475ec2012b84', // How Heavy is Heavy (lets_read) — Think About It! · Answers:
+  '6585e1cc-da30-4230-b057-0e11cfb8d7e2', // Peter's Peanuts (gdl) — Comprehension Questions
+  '9d7e925c-62ea-4f62-995e-147a074582a7', // Papa and the Snake (gdl) — Comprehension Questions
+  '099fec28-3982-455e-a66c-1dc3daa8e0b6', // Bohlale's adventure (african_storybook) — Questions 1.
+]
+const BATCH = args.includes('--batch2') ? 2 : 1
+const PREFIX = BATCH === 2 ? 'textfix2' : 'textfix'
+
 const sorted = (ills: Ill[]) => [...ills].sort((a, b) => a.idx - b.idx)
 
+/** 원천별 적재기 판정(i = 쪽 순서, n = 쪽 수). GDL 은 적재기처럼 뒤쪽 절반에서만 부록 머리를 본다. */
+function isBack(source: string, text: string, i: number, n: number): boolean {
+  if (source === 'lets_read') return isLetsReadBackMatterText(text, i, n)
+  if (source === 'gdl') return i >= n / 2 && isGdlAppendixHead(text)
+  if (source === 'african_storybook') return isAsbTailBackMatter(text, i, n)
+  return false
+}
+
 /** 적재기와 같은 판정: 첫 글 쪽 뒤 첫 뒷장 쪽부터 끝까지 뺀다. 반환 = 남길 삽화와 뺀 삽화. */
-export function cutBackMatter(ills: Ill[]): { keep: Ill[]; dropped: Ill[] } {
+export function cutBackMatter(ills: Ill[], source = 'lets_read'): { keep: Ill[]; dropped: Ill[] } {
   const s = sorted(ills)
   const n = s.length
-  const start = s.findIndex((x, i) => (x.alt ?? '').trim() && !isLetsReadBackMatterText((x.alt ?? '').trim(), i, n))
+  const start = s.findIndex((x, i) => (x.alt ?? '').trim() && !isBack(source, (x.alt ?? '').trim(), i, n))
   if (start < 0) return { keep: s, dropped: [] }
-  const cut = s.findIndex((x, i) => i > start && isLetsReadBackMatterText((x.alt ?? '').trim(), i, n))
+  const cut = s.findIndex((x, i) => i > start && isBack(source, (x.alt ?? '').trim(), i, n))
   return cut < 0 ? { keep: s, dropped: [] } : { keep: s.slice(0, cut), dropped: s.slice(cut) }
 }
 
@@ -82,8 +105,8 @@ async function loadBooks(ids: string[]): Promise<Book[]> {
 function plan(b: Book): { next: Ill[]; note: string[] } | null {
   const note: string[] = []
   let next = sorted(b.illustrations ?? []).map((x) => ({ ...x }))
-  if (b.source === 'lets_read') {
-    const { keep, dropped } = cutBackMatter(next)
+  if (['lets_read', 'gdl', 'african_storybook'].includes(b.source)) {
+    const { keep, dropped } = cutBackMatter(next, b.source)
     if (dropped.length) {
       next = keep
       for (const d of dropped) note.push(`뒷장 뺌 idx ${d.idx}: ${(d.alt ?? '(글 없음)').slice(0, 70)}`)
@@ -101,9 +124,9 @@ function plan(b: Book): { next: Ill[]; note: string[] } | null {
 }
 
 async function fix() {
-  const ids = [...LETS_READ, ...Object.keys(BRACKETS)]
+  const ids = BATCH === 2 ? BATCH2 : [...LETS_READ, ...Object.keys(BRACKETS)]
   const books = await loadBooks(ids)
-  const backupFile = path.join(D, 'textfix-backup.json')
+  const backupFile = path.join(D, `${PREFIX}-backup.json`)
   const backup = fs.existsSync(backupFile) ? JSON.parse(fs.readFileSync(backupFile, 'utf8')) : { generated_by: 'textfix.mts', entries: [] as unknown[] }
   const results: unknown[] = []
   for (const id of ids) {
@@ -113,7 +136,12 @@ async function fix() {
     const before = { pages: b.illustrations.length, sha: sha(b.illustrations) }
     if (!p) { results.push({ bookId: id, title: b.title, status: 'unchanged', ...before }); continue }
     const row = { bookId: id, title: b.title, source: b.source, before, after: { pages: p.next.length, sha: sha(p.next) }, changes: p.note }
-    if (!COMMIT) { results.push({ ...row, status: 'dry' }); continue }
+    // 꾸러미가 빠지는 쪽(삽화 번호 = 쪽 순서)을 가리키면 쪽 글을 쓰지 않고 꾸러미부터 고치도록 멈춘다.
+    const current = await latestOriginalBundle(id, db)
+    const refs = current ? [current.elements.opening?.illustration, ...(current.elements.questions ?? []).flatMap((q) => q.choices ?? [])].filter((n): n is number => Number.isInteger(n)) : []
+    const outOfRange = refs.filter((n) => n >= p.next.length)
+    if (outOfRange.length) { results.push({ ...row, status: 'needs_bundle_fix', refs_out_of_range: outOfRange }); continue }
+    if (!COMMIT) { results.push({ ...row, status: 'dry', bundle_refs_max: refs.length ? Math.max(...refs) : null }); continue }
     backup.entries.push({ at: new Date().toISOString(), bookId: id, title: b.title, column: 'library_books.illustrations', sha: before.sha, value: b.illustrations })
     fs.writeFileSync(backupFile, JSON.stringify(backup, null, 1) + '\n')
     const { error } = await db.from('library_books').update({ illustrations: p.next }).eq('id', id)
@@ -127,7 +155,7 @@ async function fix() {
     }
     results.push({ ...row, status: 'written', bundle: bundle ? { id: bundle.id, revision: bundle.revision, check: 'passed' } : null })
   }
-  const out = path.join(D, COMMIT ? 'textfix-result.json' : 'textfix-dry.json')
+  const out = path.join(D, COMMIT ? `${PREFIX}-result.json` : `${PREFIX}-dry.json`)
   fs.writeFileSync(out, JSON.stringify({ generated_at: new Date().toISOString(), generator: 'scripts/play/today-prep/20261219/textfix.mts', commit: COMMIT, review: 'ai_review', ai_model: 'claude-opus-5-5', results }, null, 1) + '\n')
   for (const r of results as { title?: string; status: string; changes?: string[]; issues?: string[] }[]) console.log(r.status, r.title, r.changes?.length ?? 0, r.issues?.join(' | ') ?? '')
   console.log('→', path.relative(repo, out))

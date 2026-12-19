@@ -1,0 +1,533 @@
+{
+ "generated_by": "textfix.mts",
+ "entries": [
+  {
+   "at": "2026-12-19T10:49:34.581Z",
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "column": "library_books.illustrations",
+   "sha": "a2bbeba8708adf8703c08438067193120c5a21a0a5288bc4b35261591319354d",
+   "value": [
+    {
+     "alt": "My aunt sells 1 fish.",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/ed23a78f8c79b11ca6bec52cd138908019a1f27b78a4ce7c034e906e49d319cc.png",
+     "sha256": "ed23a78f8c79b11ca6bec52cd138908019a1f27b78a4ce7c034e906e49d319cc",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-1.jpg"
+    },
+    {
+     "alt": "My aunt sells 2 fish.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/d0c85e86862c371fbf4ad90d42ba7df5259ee05237bf03e67e4d3fedc45f067c.png",
+     "sha256": "d0c85e86862c371fbf4ad90d42ba7df5259ee05237bf03e67e4d3fedc45f067c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-2.jpg"
+    },
+    {
+     "alt": "My aunt sells 3 fish.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/8076ff08928caa1878421d02e64d7d905da8cff3c1b464200cc0f9c23dc0e19b.png",
+     "sha256": "8076ff08928caa1878421d02e64d7d905da8cff3c1b464200cc0f9c23dc0e19b",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-3.jpg"
+    },
+    {
+     "alt": "My aunt sells 4 fish.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/916b0ef89dd231cbdd7e324a6ba6ba30d806690eeb42e607719a09c32f560ebd.png",
+     "sha256": "916b0ef89dd231cbdd7e324a6ba6ba30d806690eeb42e607719a09c32f560ebd",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-4.jpg"
+    },
+    {
+     "alt": "My aunt sells 5 fish.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/b47259fff314c6144fab1b86d8f93b810104806e8f976b3723da84f721676a2a.png",
+     "sha256": "b47259fff314c6144fab1b86d8f93b810104806e8f976b3723da84f721676a2a",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-5.jpg"
+    },
+    {
+     "alt": "My aunt sells 6 fish.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/00500ede656299091a0486ff6f0fbd415d929ede2da667dfb1c5170c7daf81c0.png",
+     "sha256": "00500ede656299091a0486ff6f0fbd415d929ede2da667dfb1c5170c7daf81c0",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-6.jpg"
+    },
+    {
+     "alt": "My aunt sells 7 fish.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/224239984901e9651c0c46557a0bb2d1686a267446728cc0414dea9b0aeae32f.png",
+     "sha256": "224239984901e9651c0c46557a0bb2d1686a267446728cc0414dea9b0aeae32f",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-7.jpg"
+    },
+    {
+     "alt": "My aunt sells 8 fish.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/3150746677615d39731e22cf1dc6bb9352d6a2459cefa7117f1b28dc1453b2fc.png",
+     "sha256": "3150746677615d39731e22cf1dc6bb9352d6a2459cefa7117f1b28dc1453b2fc",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-8.jpg"
+    },
+    {
+     "alt": "My aunt sells 9 fish.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/a06a94f981fa4c81b78a4ab2ee90732564ed2591058836905aac0ca2578404a3.png",
+     "sha256": "a06a94f981fa4c81b78a4ab2ee90732564ed2591058836905aac0ca2578404a3",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-9.jpg"
+    },
+    {
+     "alt": "My aunt sells 10 fish.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/7d7b4f1e06f1431aca708bf7158a83655f2741d599ca3afc102c0600ff6da842.png",
+     "sha256": "7d7b4f1e06f1431aca708bf7158a83655f2741d599ca3afc102c0600ff6da842",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-10.jpg"
+    },
+    {
+     "alt": "Pum Anh Lao is a nonprofit, social enterprise that publishes children’s books and promotes reading for disadvantaged groups. Pum Anh conducts writers’ workshops with children and adults to develop stories – including for children with disabilities and for ethnic minorities. Pum Anh has developed, designed and illustrated a wide range of teaching and reading materials for UN agencies and NGOs, working closely with the Ministry of Education and Sports and the Ministry of Information, Culture and Tourism.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/efce4a5a-7563-4e35-a42b-ae15ec7c900d/dcf62199112bbfdc8f711963e8fc82a9ae527974b9505a69dc7af305733a7cd2.png",
+     "sha256": "dcf62199112bbfdc8f711963e8fc82a9ae527974b9505a69dc7af305733a7cd2",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/efce4a5a-7563-4e35-a42b-ae15ec7c900d/p-11.jpg"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:49:34.813Z",
+   "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+   "title": "How Heavy is Heavy",
+   "column": "library_books.illustrations",
+   "sha": "5e073f70b27aa0c02ff8df5892dcd1c3d2402c8d5404cdae5dfccc1d54d519c0",
+   "value": [
+    {
+     "alt": "Here is a feather and here is a stone. Which is heavy and which is light? What a silly question, you say. The stone is heavy and the feather is light, of course!",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/39bdeb3461318815872c2eb73ca41eff4ad50b93e3c96d1f74d1e91f05269903.jpg",
+     "sha256": "39bdeb3461318815872c2eb73ca41eff4ad50b93e3c96d1f74d1e91f05269903",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_2.jpg"
+    },
+    {
+     "alt": "Here is an elephant and here is the same stone. Which is heavy and which is light? What an absurd question, you say. The elephant is heavy and the stone is light, of course!",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/3aa78a64e158e000b6f1b3b761bf92a808b37bc8d27f89e303c68aa62270c3b5.jpg",
+     "sha256": "3aa78a64e158e000b6f1b3b761bf92a808b37bc8d27f89e303c68aa62270c3b5",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_3.jpg"
+    },
+    {
+     "alt": "Wait, didn’t you just say that the stone was heavy? Yes, that was because it was heavier than the feather! But it is MUCH lighter than an elephant.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/1d0734f01fa6f72784992917022cb778e0a8e37958aa52add73c706c64afeeb9.jpg",
+     "sha256": "1d0734f01fa6f72784992917022cb778e0a8e37958aa52add73c706c64afeeb9",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_4.jpg"
+    },
+    {
+     "alt": "So maybe it is best not to say, \"This is heavy\" or \"This is light\". Maybe it is better to ask: Is this heaviER than something else? Is this lightER than something else?",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/8aacfa538be4435304a18b25b5e655eafe4147396bab71f49a649d7d1542e4d7.jpg",
+     "sha256": "8aacfa538be4435304a18b25b5e655eafe4147396bab71f49a649d7d1542e4d7",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_5.jpg"
+    },
+    {
+     "alt": "But what about the question - How heavy is this stone? Can we find the answer without talking about elephants or feathers? Yes, we can! We can compare the stone to something called a kilogram*. A kilogram is used to find out how heavy or light a thing is. A good question to ask then is - How much heavier than a kilogram is the stone? Or How much lighter than a kilogram is our stone? *A ‘kilogram’ is the same thing as ‘kilo’ or ‘kg’. From now on, let’s say kg when we mean kilogram - it’s shorter.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/81972ed4920db9ae372f9649e10116ea4e53130a368c9f66498e74e371b53de7.jpg",
+     "sha256": "81972ed4920db9ae372f9649e10116ea4e53130a368c9f66498e74e371b53de7",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_6.jpg"
+    },
+    {
+     "alt": "But how heavy is a kg? Let's see. You tell the vegetable vendor at the market, \"Please give me 1 kg of onions.\" The vendor puts a 1- kg weight on one side of the scale and piles onions on the other side until the two sides are level. You count the onions on the scale. There are 13 onions. That tells you that 1 kg is as heavy as 13 onions. But this is not entirely reliable. When the onions are small, 1 kg may be as heavy as 16 onions. When they are big, 1 kg may be only as heavy as 10 onions.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/96f9417505456d94be5d3705688157ef8c2fbd4c4ba18dc5d1e3a9c8c2ca1605.jpg",
+     "sha256": "96f9417505456d94be5d3705688157ef8c2fbd4c4ba18dc5d1e3a9c8c2ca1605",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_7.jpg"
+    },
+    {
+     "alt": "We need to find something that weighs EXACTLY 1 kg. I know! A 1- litre bottle of water weighs exactly 1 kg! Now that we know this, let’s get back to our elephant. How heavy is an elephant in kgs? Around 4, 00 0k g! So if you could get an elephant to sit on one side of a pair of scales, you would need a whopping 4, 00 01 -litre water bottles to balance its weight.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/85dfac8f2fb2ba5d889542b9381c083cf44f477c0e2286c4ebed037da15e6f14.jpg",
+     "sha256": "85dfac8f2fb2ba5d889542b9381c083cf44f477c0e2286c4ebed037da15e6f14",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_8.jpg"
+    },
+    {
+     "alt": "4, 00 0k g is also the weight of 10 cows, or 200 medium-sized dogs!",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/7326b83697349fd41d768717ae98d27a015fdce7ee13b3420e362c5aee363c7f.jpg",
+     "sha256": "7326b83697349fd41d768717ae98d27a015fdce7ee13b3420e362c5aee363c7f",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_9.jpg"
+    },
+    {
+     "alt": "Now that we have talked about some Very Heavy things, let us ask a bolder question - How heavy is the earth? The earth, including all the creatures in it, weighs ...",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/0f0a6dba2fa386afa267af4d3529a2d74c83264eb0b67336e36a88444fd459ed.jpg",
+     "sha256": "0f0a6dba2fa386afa267af4d3529a2d74c83264eb0b67336e36a88444fd459ed",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_10.jpg"
+    },
+    {
+     "alt": "... 5, 97 4, 00 0, 00 0, 00 0, 00 0, 00 0, 00 0, 000 kgs! Or as much as 5, 97 4, 00 0, 00 0, 00 0, 00 0, 00 0, 00 0, 00 01 -litre water bottles! That is very, VERY heavy! Even if we used all the water on earth, there would not be enough to fill them all!",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/5225d70fa8674fdd4209f8bf4f641a22eb02527a356b20c5432235784a236320.jpg",
+     "sha256": "5225d70fa8674fdd4209f8bf4f641a22eb02527a356b20c5432235784a236320",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_11.jpg"
+    },
+    {
+     "alt": "Uff. This conversation is getting too heavy! Let us bring the feather back. How light is a feather? It is roughly 2, 00 ,00 0t imes lighter than a kg. If you put a 1- litre water bottle on one side of a scale, you will need to put about 2, 00 ,00 0f eathers on the other side to make the two sides balance.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/822e07ca095a0a56c6841a05304de7905884cc31f342666f0fe0fd9b2abaf3ae.jpg",
+     "sha256": "822e07ca095a0a56c6841a05304de7905884cc31f342666f0fe0fd9b2abaf3ae",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_12.jpg"
+    },
+    {
+     "alt": "A raindrop is about 30 ,00 0t imes lighter than a kg. Roughly 30 ,00 0r aindrops will weigh as much as a 1- litre bottle of water! A grain of salt is about 2, 00 ,00 ,00 0( two crore) times lighter than a kg. That is very, VERY light!",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/1505fd7640eafe74487c4c7a37a67a3fe50f38cb6e96e84ba6133a79c8d85777.jpg",
+     "sha256": "1505fd7640eafe74487c4c7a37a67a3fe50f38cb6e96e84ba6133a79c8d85777",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_13.jpg"
+    },
+    {
+     "alt": "Phew! You must be feeling quite light-headed now. And your brain must be buzzing with questions. Questions like: How do we weigh a grain of sand? How on earth did people weigh the earth? Who decided the weight of 1 kg? Bet you can’t wait to find the answers when you grow up!",
+     "idx": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/1ef1ab92d0dd2b72aeb848aa22db2c7ee8ea16d094b9e09c148d4b5dcf26748d.jpg",
+     "sha256": "1ef1ab92d0dd2b72aeb848aa22db2c7ee8ea16d094b9e09c148d4b5dcf26748d",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_14.jpg"
+    },
+    {
+     "alt": "Think About It! 1. On page 8, you found out that a 1- litre bottle of water weighs exactly 1 kg. How many water bottles would add up to YOUR weight? 2. You now know that an average-sized Indian elephant weighs about 4, 000 kgs. If we told you that a train loaded with passengers weighs the same as 250 elephants, can you find out how many kgs it weighs? 3. Which is heavier – 1 kg of iron or 1 kg of cotton wool?",
+     "idx": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/d73bfed9a4c29197676683421c9cae3fda0b3656b9cef3ca2e7dc12fe3e9d43e.jpg",
+     "sha256": "d73bfed9a4c29197676683421c9cae3fda0b3656b9cef3ca2e7dc12fe3e9d43e",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_16.jpg"
+    },
+    {
+     "alt": "Answers: 2. 10 ,00 ,00 0( ten lakh) kgs (25 0x 40 00 = 10 ,00 ,00 0) 3. They are both EQUALLY heavy because both weigh the same – 1 kg! But 1 kg of cotton wool would take up a LOT more space than 1 kg of iron.",
+     "idx": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9338072e-661b-4327-a69d-c456b4940ae1/d2383eb61fadb9274acd31507f92079d3bc6f52a97d7037ac000ff745cd81325.jpg",
+     "sha256": "d2383eb61fadb9274acd31507f92079d3bc6f52a97d7037ac000ff745cd81325",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/9338072e-661b-4327-a69d-c456b4940ae1/image_17.jpg"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:49:35.039Z",
+   "bookId": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+   "title": "Peter's Peanuts",
+   "column": "library_books.illustrations",
+   "sha": "b0b6ac010e69eab2c93d91a1956211d9b4538475258ef68bac29e2df91c4ef11",
+   "value": [
+    {
+     "alt": "In the school holidays Peter stayed with his Uncle Joe. Peter helped Uncle Joe in his garden. He helped his uncle dig up some peanuts. \"Yum!\" said Peter. \"I like peanuts!\"",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/7865be39ffd953ef1d1afc40cacdd0b71dc9e33a266983573e1034244b2ccacb.png",
+     "sha256": "7865be39ffd953ef1d1afc40cacdd0b71dc9e33a266983573e1034244b2ccacb",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_2.png"
+    },
+    {
+     "alt": "Peter took the peanuts. He gave them to his Aunty Kila. \"Let’s cook them together,\" she said.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/9304db05384a3b74ce587b8621db8cf167dac1ee4d61a74bcfbacce0a230d7b8.png",
+     "sha256": "9304db05384a3b74ce587b8621db8cf167dac1ee4d61a74bcfbacce0a230d7b8",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_3.png"
+    },
+    {
+     "alt": "Peter’s aunty put the peanuts on her fire. She roasted them.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/2c9062a1a094cd2f12555935c7ff5de97d7c66d87efb6ab1def23ee1a10a1394.png",
+     "sha256": "2c9062a1a094cd2f12555935c7ff5de97d7c66d87efb6ab1def23ee1a10a1394",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_4.png"
+    },
+    {
+     "alt": "When the peanuts were cooked Aunty Kila took them from the fire. Peter helped her take off the shells. \"Ouch!\" said Peter. \"They’re hot!\"",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/2f6ddac2c6f5091d21c2e09b3a94f0925f3b543a3b0773a5b990c42f35551173.png",
+     "sha256": "2f6ddac2c6f5091d21c2e09b3a94f0925f3b543a3b0773a5b990c42f35551173",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_5.png"
+    },
+    {
+     "alt": "\"I am going to make something yummy,\" said his aunty. She put the peanuts into a big pot.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/62d2e32ccddc27b80988ed4df2f616bd388486c50bee21c92254bb602bacd4c6.png",
+     "sha256": "62d2e32ccddc27b80988ed4df2f616bd388486c50bee21c92254bb602bacd4c6",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_6.png"
+    },
+    {
+     "alt": "Aunty Kila put some oil and salt into the pot. Next she put in some ginger and herbs.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/f899ceecdf6eeb3b7fdd7956e6494ca64eac7f56cfe725132509a226d5cef03b.png",
+     "sha256": "f899ceecdf6eeb3b7fdd7956e6494ca64eac7f56cfe725132509a226d5cef03b",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_7.png"
+    },
+    {
+     "alt": "Peter helped stir the pot. He took a peanut from the pot. He put it in his mouth. \"Yum!\" he said.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/681bd7e9a4a84e1e761f48ed7f24f9f9bd97b90520e5271383564e8db178dfab.png",
+     "sha256": "681bd7e9a4a84e1e761f48ed7f24f9f9bd97b90520e5271383564e8db178dfab",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_8.png"
+    },
+    {
+     "alt": "\"Aunty Kila, can I please take some peanuts home? I will grow them in my garden.\" \"Of course you can,\" said his aunty. Peter went home with his bilum full of peanuts.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/3db33a059b1b45e0d1a62bdf5e64b4b86bf76044c21a8ca77b1c3eb8c3622222.png",
+     "sha256": "3db33a059b1b45e0d1a62bdf5e64b4b86bf76044c21a8ca77b1c3eb8c3622222",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_9.png"
+    },
+    {
+     "alt": "At home, Peter planted the peanuts. He gave them water. He watched the leaves grow. Then he watched the flowers grow. He watched the peanuts grow.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/5a6943d5a9ed8bb85dbe900cd4a8958d5e2da6a3d2685038a879aaffc516873f.png",
+     "sha256": "5a6943d5a9ed8bb85dbe900cd4a8958d5e2da6a3d2685038a879aaffc516873f",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_10.png"
+    },
+    {
+     "alt": "At last it was time to dig them up. Peter cooked the peanuts in the fire. He added oil, salt, ginger and herbs. He put the peanuts into bags.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/ed5f20c335e6c36bf707f75d7c7a55bc215eaf568d9fd7712ff14608a667696f.png",
+     "sha256": "ed5f20c335e6c36bf707f75d7c7a55bc215eaf568d9fd7712ff14608a667696f",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_11.png"
+    },
+    {
+     "alt": "On Saturday, Peter sold them at his mother’s stall.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/5b77cccf412c1a99b551c0558512bb45e40afc1707c0a576b5999d086164f982.png",
+     "sha256": "5b77cccf412c1a99b551c0558512bb45e40afc1707c0a576b5999d086164f982",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_12.png"
+    },
+    {
+     "alt": "Comprehension Questions 1. How did Peter help his Uncle Joe? 2. What did Peter do to help his Aunty Kila? 3. What did Aunty Kila do with the peanuts? 4. Why did Peter say ‘Ouch!’? 5. What did Aunty Kila add to the pot with the peanuts? Why?6. Why does Peter want to take some peanuts home? 7. What did Peter do with the peanuts when he got home? 8. What did Peter put his peanuts into, when they were cooked? Why? 9. What did he do with the bags of peanuts? 10 . Do you like peanuts? Has your mum ever cooked peanuts for you? Activity If Peter sold 13 bags of peanuts, how much money would he get?",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/peters-peanuts/681bd7e9a4a84e1e761f48ed7f24f9f9bd97b90520e5271383564e8db178dfab.png",
+     "sha256": "681bd7e9a4a84e1e761f48ed7f24f9f9bd97b90520e5271383564e8db178dfab",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/404#OEBPS/item_image_13.png"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:49:35.253Z",
+   "bookId": "9d7e925c-62ea-4f62-995e-147a074582a7",
+   "title": "Papa and the Snake",
+   "column": "library_books.illustrations",
+   "sha": "9bd2bb44a60b640792222ea1d910c547c3e9f4d835a40eb048e3c7069ab8d731",
+   "value": [
+    {
+     "alt": "One day Papa was sitting at home. \"Help!\" said Papa. \"I see a snake!\"",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/96231c0af765a2fb516fd3eed292ad9ab7b34f280456ca2a8fb0d2ec0ce56522.png",
+     "sha256": "96231c0af765a2fb516fd3eed292ad9ab7b34f280456ca2a8fb0d2ec0ce56522",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_2.png"
+    },
+    {
+     "alt": "Papa got on top of the table. The snake got on top of the table too.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/fa4c4eae578874e1c8a67fad6983be39eae5580fae24d45c45a835e56bec8889.png",
+     "sha256": "fa4c4eae578874e1c8a67fad6983be39eae5580fae24d45c45a835e56bec8889",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_3.png"
+    },
+    {
+     "alt": "Papa fell down from the table. The snake fell down from the table too.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/612c59cef08f83e4d26a4812d96494966d3af2be9927e187e7596b3681b8d81e.png",
+     "sha256": "612c59cef08f83e4d26a4812d96494966d3af2be9927e187e7596b3681b8d81e",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_4.png"
+    },
+    {
+     "alt": "Papa went out of the house. The snake went out of the house too.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/18797e6fce6bc229b240cc3387b68ba9129fc56d48cccc3823f88f8cbb16df7b.png",
+     "sha256": "18797e6fce6bc229b240cc3387b68ba9129fc56d48cccc3823f88f8cbb16df7b",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_5.png"
+    },
+    {
+     "alt": "Papa got into the car. The snake got into the car too.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/46e7ace052c0f1cc46c424a173b0c4c8007b042953fdb4a4d4403d4c9547b7fa.png",
+     "sha256": "46e7ace052c0f1cc46c424a173b0c4c8007b042953fdb4a4d4403d4c9547b7fa",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_6.png"
+    },
+    {
+     "alt": "Papa got out of the car. The snake got out of the car too.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/70fc216783e87eec40238f38380831ff8939c68349f0793aca9852b4d102130e.png",
+     "sha256": "70fc216783e87eec40238f38380831ff8939c68349f0793aca9852b4d102130e",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_7.png"
+    },
+    {
+     "alt": "Papa climbed up a tree. The snake climbed up a tree too.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/d0e712946a378b0b9035facdb51893b5245d085ca76aaf499521c24b54760a7b.png",
+     "sha256": "d0e712946a378b0b9035facdb51893b5245d085ca76aaf499521c24b54760a7b",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_8.png"
+    },
+    {
+     "alt": "Papa jumped down. The snake jumped down too.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/8049c451b654e6dd14d7f18f2cabba1d345598b57f1a7a547ef65e23b92ea568.png",
+     "sha256": "8049c451b654e6dd14d7f18f2cabba1d345598b57f1a7a547ef65e23b92ea568",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_9.png"
+    },
+    {
+     "alt": "Papa went back to the house. He got an axe.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/d31d0ea0320827e242b6c90d3953e4e9686cf45048fa9050c5dd01a9c71e3cb8.png",
+     "sha256": "d31d0ea0320827e242b6c90d3953e4e9686cf45048fa9050c5dd01a9c71e3cb8",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_10.png"
+    },
+    {
+     "alt": "\"Oh, oh,\" said the snake. \"I’m out of here… now!\"",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/8aa876e939d1b364189ab7fedf679b47f93d625e3affd5fdbee1d6ec8c2c63cc.png",
+     "sha256": "8aa876e939d1b364189ab7fedf679b47f93d625e3affd5fdbee1d6ec8c2c63cc",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_11.png"
+    },
+    {
+     "alt": "Snake bite What to do if you are bitten by a snake Step 1. Wrap a bandage around the bite. Start from the fingers or toes. Keep bandaging as far as you can reach.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/c3366a3948fa0224b282b92187491443197349eb097fc868556c975aad102943.png",
+     "sha256": "c3366a3948fa0224b282b92187491443197349eb097fc868556c975aad102943",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_12.png"
+    },
+    {
+     "alt": "Step 2. Put a splint (a long stick) on the arm of leg. The splint will keep the arm or leg still. This will slow the spreading of the snake venom through the body.",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/146a5908d60a5ff6fe14364eaf3e8e17a6236e7ff42096dca210f957b70d819f.png",
+     "sha256": "146a5908d60a5ff6fe14364eaf3e8e17a6236e7ff42096dca210f957b70d819f",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_13.png"
+    },
+    {
+     "alt": "Step 3. Wait for help or carry the person to help.",
+     "idx": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/5440cd32e05f4f07347216f89010d735d0c232e00989e6d1a1e338f85112d0fd.png",
+     "sha256": "5440cd32e05f4f07347216f89010d735d0c232e00989e6d1a1e338f85112d0fd",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_14.png"
+    },
+    {
+     "alt": "What NOT to do if you are bitten by a snake Do not cut or wash the bite. Do not try to suck the venom out of the wound. Do not try to catch the snake.",
+     "idx": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/d992141cbf329dd9fa268925dca8628ee2a396a22f1fe9273f0cc3d24f003b15.png",
+     "sha256": "d992141cbf329dd9fa268925dca8628ee2a396a22f1fe9273f0cc3d24f003b15",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_15.png"
+    },
+    {
+     "alt": "Comprehension Questions 1. What did Papa see on the veranda? 2. How did he feel? How do you know? 3. Why did Papa get on top of the table? 4. What did the snake do? 5. What happened when Papa got into the car? 6. Why did Papa climb up a tree? 7. What did Papa get from the house? Why? 8. Why did the snake go away? 9. What would you do if you saw a snake? Why? 10 .What should you do if someone is bitten by a snake? Activity Draw a funny picture of an animal chasing you!",
+     "idx": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/papa-and-the-snake/70fc216783e87eec40238f38380831ff8939c68349f0793aca9852b4d102130e.png",
+     "sha256": "70fc216783e87eec40238f38380831ff8939c68349f0793aca9852b4d102130e",
+     "source_url": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/396#OEBPS/item_image_16.png"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:49:35.523Z",
+   "bookId": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+   "title": "Bohlale's adventure",
+   "column": "library_books.illustrations",
+   "sha": "b566f76ebe4e699ba1b72b20c2bdc7ba5b8f8b700cd509dafe8314126569be5a",
+   "value": [
+    {
+     "alt": "Hello, nice to meet you! My name is Bohlale. I am nine years old. How old are you?",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/40b6358007873a7a9f6f2f1c8913d82f7c4b33071b93c31f99d74e09dbfe6296.png",
+     "sha256": "40b6358007873a7a9f6f2f1c8913d82f7c4b33071b93c31f99d74e09dbfe6296",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741129.png"
+    },
+    {
+     "alt": "This is my family. I am the youngest and my Gogo is the oldest. I have one brother. He is two years older than me. I also have a sister. She is three years older than my brother. What are the ages of my brother and sister?",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/592937e0c2ff94c8f5e0ecf8d4d4a7209e1063b8af57ed69dba4235668057fe5.png",
+     "sha256": "592937e0c2ff94c8f5e0ecf8d4d4a7209e1063b8af57ed69dba4235668057fe5",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741126.png"
+    },
+    {
+     "alt": "My siblings are allowed to go to the mountains to collect fruit, and to go to the river. I would love to do those things as well. Everyone always tells me that I am too young, too small, too weak, and not brave enough yet.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/cd55f83faffe4eeb3a20ab86878ef60e5f508959a016ef6630c46562b3a677ab.png",
+     "sha256": "cd55f83faffe4eeb3a20ab86878ef60e5f508959a016ef6630c46562b3a677ab",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741131.png"
+    },
+    {
+     "alt": "I wish my family would believe in me! Gogo comes into my room. She kisses me and says, \"Goodnight.\" Then she whispers in my ear, \"Always remember that I believe in you.\"",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/d3d5181521193c84bf4e4369f6d767a60d36f52304ffd12e55c29e0214beeecf.png",
+     "sha256": "d3d5181521193c84bf4e4369f6d767a60d36f52304ffd12e55c29e0214beeecf",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741137.png"
+    },
+    {
+     "alt": "I fall asleep. In my dream, I find a message in a bottle. The message is: \"If you want to be brave, follow the map to the highest mountain. There you will find a special drink. One sip of that drink will make you the bravest girl in the world.\"",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/575384c8d5def1e1513b9d0a0219cb0a02f80f0a953ad5b7906cbbd1fddfa613.png",
+     "sha256": "575384c8d5def1e1513b9d0a0219cb0a02f80f0a953ad5b7906cbbd1fddfa613",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741114.png"
+    },
+    {
+     "alt": "I am not as wise as my Gogo. I am not as strong as my brother nor as brave as my sister. But if I find this drink, then I will be able to do anything. Help me to follow the map, count 50 steps straight ahead. 1, 2, 3,",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/49ccebafba938c24792f5ee9691e5f2bf14e53a83d42692839f5ceeb391595a3.png",
+     "sha256": "49ccebafba938c24792f5ee9691e5f2bf14e53a83d42692839f5ceeb391595a3",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741118.png"
+    },
+    {
+     "alt": "47, 48, 49, 50 steps! Oh no, a river! How will I make it to the other side? I think I will give up because I cannot swim. Look at that leaf floating on the water! I have got an idea.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/e0059660e9026685f725fee1cdb47712e26b0c064420f962b895669e3591ddb3.png",
+     "sha256": "e0059660e9026685f725fee1cdb47712e26b0c064420f962b895669e3591ddb3",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741110.png"
+    },
+    {
+     "alt": "I can build a raft! Here are five tree branches. How many more branches do I need to build a raft with eleven branches? After building the raft, I can cross the river without swimming. Where will I go next?",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/8179238be3e7d3379ad7910af6f5225778df739afc76bae6290b29febb33f19d.png",
+     "sha256": "8179238be3e7d3379ad7910af6f5225778df739afc76bae6290b29febb33f19d",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741112.png"
+    },
+    {
+     "alt": "After 100 steps, I think am lost! Where is the mountain? I will never find the way to the highest mountain. I think I have to give up because I am too small.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/92a1223379336a7d07351a4b743fb4aa6724fc556415d79bca3ecaa513bc7fbf.png",
+     "sha256": "92a1223379336a7d07351a4b743fb4aa6724fc556415d79bca3ecaa513bc7fbf",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741130.png"
+    },
+    {
+     "alt": "The giraffe can see the mountain because it is very tall. If I climb this tree, I will be as tall as a giraffe! I can see how far away the mountain is.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/38fa615605c60ca453002182446ef051bbdb1c0c1dac52a00cea4e135159e17e.png",
+     "sha256": "38fa615605c60ca453002182446ef051bbdb1c0c1dac52a00cea4e135159e17e",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741124.png"
+    },
+    {
+     "alt": "I climb down from the tree. After 200 steps, I am at the foot of the highest mountain. There is a cave, with scary eyes looking at me! I think I will give up because I am afraid.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/176a9605aa20447599f7e1e03584d31b44775ec84bb725f9c3a6cd5db050e3b4.png",
+     "sha256": "176a9605aa20447599f7e1e03584d31b44775ec84bb725f9c3a6cd5db050e3b4",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741133.png"
+    },
+    {
+     "alt": "Look again carefully, those scary eyes are only fireflies. The fireflies could help to guide me through the cave to the top of the mountain.",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/98d095c0b3e7c68acff6c7681d93654b97e569097583f163712bddd9b200cc1b.png",
+     "sha256": "98d095c0b3e7c68acff6c7681d93654b97e569097583f163712bddd9b200cc1b",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741119.png"
+    },
+    {
+     "alt": "Here I am at the top of the mountain! How many steps did I walk in total? I can see the special drink of bravery! I am going to drink it now.",
+     "idx": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/57b7078b360b61349ce0668be9de3277d354687f8eba5287a968b8e6d362ae84.png",
+     "sha256": "57b7078b360b61349ce0668be9de3277d354687f8eba5287a968b8e6d362ae84",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741108.png"
+    },
+    {
+     "alt": "\"Good mooooorning!\" says Gogo. I wake up suddenly! \"Gogo, I had a dream.\" I tell Gogo about the message and my journey. \"I am still not as wise as you. I am still not as strong as my brother nor as brave as my sister.\"",
+     "idx": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/e21b6590f8b98bd84db2d035b8fe26f37f30d2b2d4e79663d53984eb85c1b4c0.png",
+     "sha256": "e21b6590f8b98bd84db2d035b8fe26f37f30d2b2d4e79663d53984eb85c1b4c0",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741136.png"
+    },
+    {
+     "alt": "Gogo smiles and says, \"Are you telling me that you are not brave enough? How did you get to the highest mountain? How did you walk through the cave? You do not need that special drink, because you ARE brave!\"",
+     "idx": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/448f9689770fb94c316642c6cd3c12b85795e386796b11ace3f54f066c46699e.png",
+     "sha256": "448f9689770fb94c316642c6cd3c12b85795e386796b11ace3f54f066c46699e",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741134.png"
+    },
+    {
+     "alt": "Questions 1. How many siblings does Bohlale have? 2. What was in the bottle in her dream? 3. How did she cross the river? 4. Which animal gave her the idea to climb a tree? 5. What did she see in the cave? 6. What did she find on top of the mountain?",
+     "idx": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/37033/f46dcefbcd85055865fc2e859062dfc2b23b65187ba959c0f55d35d140c48a3e.png",
+     "sha256": "f46dcefbcd85055865fc2e859062dfc2b23b65187ba959c0f55d35d140c48a3e",
+     "source_url": "https://www.africanstorybook.org/illustrations/pages/93741192.png"
+    }
+   ]
+  }
+ ]
+}

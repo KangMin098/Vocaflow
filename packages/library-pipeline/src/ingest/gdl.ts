@@ -46,6 +46,8 @@ const BACK_MATTER =
  */
 const APPENDIX_HEAD =
   /^(?:CAN YOU FIND OUT|DID YOU KNOW|Did you know\b|The Secret of\b|Experiment\b|Activit(?:y|ies)\b|Glossary\b|Fun facts?\b|Things to (?:do|think about)\b|Find out more\b|Try this\b|(?:\S+ ){0,3}facts from\b|Comprehension Questions\b|Questions?(?:\s*$|\s+1\.)|Think [Aa]bout [Ii]t!|Answers?\s*:)/
+/** 부록 머리인가(쪽 첫 줄) — 기존 책 쪽 글 정리(scripts/play/today-prep/20261219/textfix.mts)가 같은 판정을 쓴다. */
+export const isGdlAppendixHead = (firstLine: string): boolean => APPENDIX_HEAD.test(firstLine)
 /** 표지 뒤 「이 책의 주인」 쪽 — 원천이 공백 없이 「Thisbookbelongsto」 로 담기도 한다. */
 const OWNER_PAGE = /^this\s*book\s*belongs\s*to\b/i
 /** 쪽 끝 각주 줄(「*Cicada : A large insect」). */
