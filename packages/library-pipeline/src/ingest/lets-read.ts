@@ -87,7 +87,15 @@ export function letsReadPageText(html: string | null | undefined): string {
  * 「A Note on the Book」 「Life & Times of Anna: A Timeline」 「Wonderful Weather Words」 「Use your imagination and colour this picture」 「FIND OUT MORE」.
  */
 const TAIL_BACK_MATTER =
-  /^(?:A Note (?:on|about) (?:the|this) (?:Book|Story)\b|Use your imagination\b|Colou?r (?:in )?(?:this|the) (?:picture|page)\b|Find out more\b|Fun facts?\b|Word ?list\b|Words to know\b|Wonderful(?: [\w’']+){1,2} Words\b|More (?:about|facts)\b|[^.!?\n]{0,60}\bTime ?line\b)/i
+  /^(?:A Note (?:on|about) (?:the|this) (?:Book|Story)\b|Use your imagination\b|Colou?r (?:in )?(?:this|the) (?:picture|page)\b|Find out more\b|Fun facts?\b|Word ?list\b|Words to know\b|Wonderful(?: [\w’']+){1,2} Words\b|More (?:about|facts)\b|[^.!?\n]{0,60}\bTime ?line\b|Dedicat(?:ion|ed to)\b|Think about it!|Answers?\s*:)/i
+
+/**
+ * 끝쪽 구간에서 쪽 글 어디에 있어도 뒷장으로 보는 표현(2026-12-19 실측 — 선정표 500권 낭독 글 검사에서 본문으로 샜다):
+ * 출판사 소개「Bilum Books publishes quality educational resources …」「Pum Anh Lao is a nonprofit, social enterprise that publishes children’s books …」,
+ * 요리법 부록「Ingredients (for a biryani that serves 4) : … 2 tbsp …」.
+ */
+const TAIL_BACK_MATTER_ANY =
+  /\bpublishes (?:quality )?(?:educational resources|children['’]s books|books for children)\b|\bis a (?:non-?profit|not-for-profit)\b|\bIngredients\b[^.]{0,40}\bserves\b|\b\d+(?:\s*\/\s*\d+)?\s*(?:tbsp|tsp)\b/i
 
 /** 끝쪽 구간 = 마지막 5쪽 또는 뒤 1/4 중 넓은 쪽. */
 const inTail = (i: number, n: number) => i >= n - Math.max(5, Math.ceil(n / 4))
@@ -95,12 +103,19 @@ const inTail = (i: number, n: number) => i >= n - Math.max(5, Math.ceil(n / 4))
 /**
  * 뒷부분(또는 앞쪽 교재 안내) 쪽 — 본문이 아니다. 실측 표제: 「Questions」 「Wonderful Words」 「Let’s explore the world!」
  * 「Book 19 Level 5 - Growing Reader … Focus sounds」 「This book was developed as part of …」.
+ * 2026-12-19 실측 추가: 「Comprehension Questions 1. …」, ACR GCD 후원 안내「This product is made possible through the support of
+ * the All Children Reading: …」「This work was created with the support of …」(이 쪽 글의 [USAID] 가 낭독 글 검사에 걸렸다).
  */
 const BACK_MATTER =
-  /^(?:Questions?\b|Discussion\b|Activit(?:y|ies)\b|Wonderful Words|Glossary|Let['’]s explore|About the (?:author|illustrator|story|book)|Book \d+\b.*\bLevel\b|Focus sounds|Notes? (?:to|for) )|This book was (?:developed|made|produced|created|published|written)|Creative Commons|licen[cs]ed under|released under|letsreadasia\.org/i
+  /^(?:(?:Comprehension )?Questions?\b|Discussion\b|Activit(?:y|ies)\b|Wonderful Words|Glossary|Let['’]s explore|About the (?:author|illustrator|story|book)|Book \d+\b.*\bLevel\b|Focus sounds|Notes? (?:to|for) )|This book was (?:developed|made|produced|created|published|written)|This (?:work|product|publication) (?:is|was) (?:made possible|created with the support|developed with the support)\b|All Children Reading: A Grand Challenge|Creative Commons|licen[cs]ed under|released under|letsreadasia\.org/i
 
 /** 글 없는 그림책으로 받는 최소 그림 쪽 수. */
 export const MIN_WORDLESS_PAGES = 2
+
+/** 뒷부분 쪽 글인가 — i 는 쪽 순서(0부터), n 은 쪽 수. 적재와 기존 책 쪽 글 정리(scripts/play/today-prep/20261219/textfix.mts)가 같은 판정을 쓴다. */
+export function isLetsReadBackMatterText(text: string, i: number, n: number): boolean {
+  return BACK_MATTER.test(text) || (inTail(i, n) && (TAIL_BACK_MATTER.test(text) || TAIL_BACK_MATTER_ANY.test(text)))
+}
 
 const isBackCoverImage = (p: LetsReadPage) => /(?:^|\/)back\.(?:jpe?g|png|gif|webp)$/i.test(p.imageUrl ?? '') || /^back\./i.test(p.imageName ?? '')
 
@@ -135,7 +150,7 @@ export function letsReadRawBook(detail: LetsReadDetail, fetchedAt: Date): RawBoo
   const rows = pages.map((p, i) => {
     const text = letsReadPageText(p.extractedLongContentValue)
     const back =
-      isBackCoverImage(p) || BACK_MATTER.test(text) || (inTail(i, pages.length) && TAIL_BACK_MATTER.test(text))
+      isBackCoverImage(p) || isLetsReadBackMatterText(text, i, pages.length)
     return { page: p, text, img: httpUrl(p.imageUrl), back }
   })
   let start = rows.findIndex((r) => r.text && !r.back)

@@ -1,0 +1,113 @@
+{
+ "generated_at": "2026-12-19T10:42:23.451Z",
+ "generator": "scripts/play/today-prep/20261219/textfix.mts measure",
+ "lets_read_active": 145,
+ "leaking": 9,
+ "leaking_outside_textfix": 2,
+ "books": [
+  {
+   "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "in_textfix": true,
+   "pages": 17,
+   "keep": 14,
+   "dropped": [
+    "14: Comprehension Questions 1. What different types of transport",
+    "15: Bilum Books publishes quality educational resources for scho",
+    "16: This product is made possible through the support of the All"
+   ]
+  },
+  {
+   "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "title": "My Aunt Sells Fish",
+   "in_textfix": false,
+   "pages": 11,
+   "keep": 10,
+   "dropped": [
+    "10: Pum Anh Lao is a nonprofit, social enterprise that publishes"
+   ]
+  },
+  {
+   "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+   "title": "How Heavy is Heavy",
+   "in_textfix": false,
+   "pages": 15,
+   "keep": 13,
+   "dropped": [
+    "14: Think About It! 1. On page 8, you found out that a 1- litre ",
+    "15: Answers: 2. 10 ,00 ,00 0( ten lakh) kgs (25 0x 40 00 = 10 ,0"
+   ]
+  },
+  {
+   "bookId": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+   "title": "City of Stories",
+   "in_textfix": true,
+   "pages": 29,
+   "keep": 28,
+   "dropped": [
+    "29: Dedication by Rukmini Banerji For all the young people of Pr"
+   ]
+  },
+  {
+   "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "title": "Trees",
+   "in_textfix": true,
+   "pages": 14,
+   "keep": 11,
+   "dropped": [
+    "11: Comprehension Questions 1. Can you name the different parts ",
+    "12: Bilum Books publishes quality educational resources for scho",
+    "13: This product is made possible through the support of the All"
+   ]
+  },
+  {
+   "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "in_textfix": true,
+   "pages": 17,
+   "keep": 14,
+   "dropped": [
+    "14: Comprehension Questions 1. Are birds the only animals that h",
+    "15: Bilum Books publishes quality educational resources for scho",
+    "16: This product is made possible through the support of the All"
+   ]
+  },
+  {
+   "bookId": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+   "title": "Dum Dum-a-Dum Biryani!",
+   "in_textfix": true,
+   "pages": 20,
+   "keep": 15,
+   "dropped": [
+    "15: Cook with Basha and Sainabi! Guess what! Basha and Sainabi's",
+    "16: Spice powders (Garam masala - 1 tsp; Haldi powder - 1/ 2 tsp",
+    "17: 6. Take the pan off the stove and add mint and coriander lea",
+    "18: Are you a food math wiz? Can you cook up a delicious biryani",
+    "19: Answers: 1. 6 onions 2. 9 florets 3. 6 cups 4. 40 people 5. "
+   ]
+  },
+  {
+   "bookId": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+   "title": "Keeping Clean",
+   "in_textfix": true,
+   "pages": 12,
+   "keep": 10,
+   "dropped": [
+    "10: Pum Anh Lao is a nonprofit, social enterprise that publishes",
+    "11: This work was created with the support of the All Children R"
+   ]
+  },
+  {
+   "bookId": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+   "title": "When Mama is Away",
+   "in_textfix": true,
+   "pages": 12,
+   "keep": 9,
+   "dropped": [
+    "9: Comprehension Questions 1. Where is Mama going on the bus? W",
+    "10: Bilum Books publishes quality educational resources for scho",
+    "11: This product is made possible through the support of the All"
+   ]
+  }
+ ]
+}

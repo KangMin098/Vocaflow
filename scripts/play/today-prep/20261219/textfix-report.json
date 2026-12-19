@@ -1,0 +1,39 @@
+{
+ "generated_at": "2026-12-19",
+ "generator": "scripts/play/today-prep/20261219/textfix.mts",
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "input": "narration-plan.json slate_directions.text_check_books (10권, 커밋 b90b69f3e)",
+ "verify": {
+  "slate_directions_after": "node scripts/kids/voice/slate-directions.mjs --out <scratch> — 10권 중 9권 READY, City of Stories 만 text_check(too_long) 유지. 전체 text_check 보류 2권(City of Stories · Inside the World Wide Web). scope sha 92592e644da0f231292f698cb42aa9f1ea5667172fc7931978022ab119f7ab9f",
+  "bundle_check": "textfix.mts 가 쓴 직후 10권 최신 원서 꾸러미 checkBundleAgainstBook 통과 · bundle-drain.mts measure 500/500 pass",
+  "tests": "packages/library-pipeline lets-read.test.ts 21 · gdl-cleanup.test.ts 7 · gdl-illustrations.test.ts 8 통과 · 바꾼 파일 tsc 오류 0"
+ },
+ "books": [
+  { "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9", "title": "Transport", "cause": "Let's Read 뒷장 누수 — Comprehension Questions·Bilum Books 소개·ACR GCD 후원 안내([USAID]) 3쪽이 쪽 글로 적재", "action": "적재기 뒷장 판정 보강 후 같은 판정으로 끝 3쪽 뺌(17→14)", "result": "READY" },
+  { "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9", "title": "Trees", "cause": "같음", "action": "끝 3쪽 뺌(14→11)", "result": "READY" },
+  { "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a", "title": "About Birds", "cause": "같음", "action": "끝 3쪽 뺌(17→14)", "result": "READY" },
+  { "bookId": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca", "title": "Keeping Clean", "cause": "Let's Read 뒷장 누수 — Pum Anh Lao 소개·ACR GCD 후원 안내", "action": "끝 2쪽 뺌(12→10)", "result": "READY" },
+  { "bookId": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad", "title": "When Mama is Away", "cause": "Transport 와 같음", "action": "끝 3쪽 뺌(12→9)", "result": "READY" },
+  { "bookId": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8", "title": "Dum Dum-a-Dum Biryani!", "cause": "too_long 이었으나 본문이 아니라 요리법 부록(재료 목록 485자)·셈 퀴즈·정답 5쪽이 쪽 글로 적재", "action": "끝 5쪽 뺌(20→15)", "result": "READY" },
+  { "bookId": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065", "title": "City of Stories", "cause": "too_long — 11쪽이 459자 한 문장(쉼표 나열, 실제 본문). 규칙(한 클립 400자)은 정상 판정. 한 쪽 = 한 문장이라 쪽 분할로 풀 수 없다. 끝 헌사(Dedication) 쪽 누수는 별도", "action": "헌사 1쪽만 뺌(29→28). 긴 문장은 손대지 않음", "result": "HOLD text_check", "next": "낭독 쪽에서 400자 넘는 한 문장을 절 단위로 나눠 읽는 기능(apps/web/src/lib/play-content/narration.ts — 앱 소유) 또는 선정표 교체" },
+  { "bookId": "96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6", "title": "LONE WARRIOR", "cause": "작가 덧말 대괄호 [from another universe] (추출 잡음 아님)", "action": "둥근 괄호로만 바꿈", "result": "READY", "replacement_candidate": "전부 대문자·오탈자(SRORY·FROMA·THIVES) — Play 낭독 품질 낮음" },
+  { "bookId": "ed59866c-0955-415d-a449-3db29aa588a0", "title": "THE KING OF THE GOLDEN MOUNTAIN", "cause": "작가 덧말 중괄호 {clothes of a King}", "action": "둥근 괄호로만 바꿈", "result": "READY", "replacement_candidate": "문법 오류 다수(didn't allowed 등)·쪽 글이 쪽 경계에서 문장 중간에 잘림(and his father. / infront him.)" },
+  { "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8", "title": "Sakura Sato's Mysterious Adventure with Wonder Pets", "cause": "작가 덧말 [kitty:-Cleo &puppy:-Tango] · [c223]", "action": "둥근 괄호·콜론 띄어쓰기만 바꿈", "result": "READY", "replacement_candidate": "깨진 글(An d also lived happily ever afte · THANK YOUFOR READING)·문법 오류·씨앗 권리 보류(StoryWeaver /read 401) 이력" }
+ ],
+ "same_defect_outside_10": [
+  { "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806", "title": "My Aunt Sells Fish", "source": "lets_read", "leak": "끝 1쪽 Pum Anh Lao 소개(idx 10)", "status": "DB 미수정 — fix-known.mts(다른 세션)가 같은 책 꾸러미를 고치는 중" },
+  { "bookId": "6e008663-b074-453e-ab01-475ec2012b84", "title": "How Heavy is Heavy", "source": "lets_read", "leak": "끝 2쪽 Think About It!·Answers:", "status": "DB 미수정(보고만)" },
+  { "title": "Peter's Peanuts", "bookId": "6585e1cc-da30-4230-b057-0e11cfb8d7e2", "source": "gdl", "leak": "끝 1쪽 Comprehension Questions", "status": "적재기 규칙만 보강 · DB 미수정" },
+  { "title": "Papa and the Snake", "bookId": "9d7e925c-62ea-4f62-995e-147a074582a7", "source": "gdl", "leak": "끝 1쪽 Comprehension Questions", "status": "적재기 규칙만 보강 · DB 미수정" },
+  { "title": "Bohlale's adventure", "bookId": "099fec28-3982-455e-a66c-1dc3daa8e0b6", "source": "african_storybook", "leak": "끝 1쪽 Questions 1. …", "status": "보고만(ASB 적재기는 글 기반 뒷장 판정 없음)" }
+ ],
+ "other_text_check_hold": [
+  { "bookId": "4922e16a-0030-4027-afeb-4843e414758a", "title": "Inside the World Wide Web", "source": "gdl", "stage": 3, "cause": "4쪽 한 문장 400자 초과(실제 본문 나열) — 권리 보류가 풀리며 새로 드러남. City of Stories 와 같은 처리 필요" }
+ ],
+ "slices_affected": [
+  "s1b.json Trees page_words 12~14쪽(뒷장) — 이제 책 쪽 범위 밖(11쪽). 소유 세션이 빼야 한다",
+  "s2b.json About Birds page_words 15~17쪽(뒷장) — 이제 범위 밖(14쪽)"
+ ],
+ "not_done": "library_chapters_master(서재 본문 챕터)의 같은 뒷장 글은 그대로 — reprocess-book.mjs 는 챕터·어휘를 지우고 다시 넣는 경로라 이번 비삭제 범위 밖. library_books.word_count 도 그대로."
+}

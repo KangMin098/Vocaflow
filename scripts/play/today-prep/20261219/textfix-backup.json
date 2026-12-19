@@ -1,0 +1,1112 @@
+{
+ "generated_by": "textfix.mts",
+ "entries": [
+  {
+   "at": "2026-12-19T10:42:41.795Z",
+   "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "column": "library_books.illustrations",
+   "sha": "516d21428fea282e679c59efd9cd8aa9a055ee69655d79fa7ba45940c57d2294",
+   "value": [
+    {
+     "alt": "Transport This is a helicopter.",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/335b547d8b373f2f98c3364da5bab7a0bcb1e4a99d63c456882d0419fe3ef5c3.png",
+     "sha256": "335b547d8b373f2f98c3364da5bab7a0bcb1e4a99d63c456882d0419fe3ef5c3",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-1.png"
+    },
+    {
+     "alt": "This is a plane.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/af1aaba58e6c73f575c9b7a1db79a0c700bd166efe9952425f2f6ca7e445297b.png",
+     "sha256": "af1aaba58e6c73f575c9b7a1db79a0c700bd166efe9952425f2f6ca7e445297b",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-2.png"
+    },
+    {
+     "alt": "This is a canoe.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/eba0d0e62b3618698a7c12aa9087dfce5123db24484affef8c732901a6107dbe.png",
+     "sha256": "eba0d0e62b3618698a7c12aa9087dfce5123db24484affef8c732901a6107dbe",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-3.png"
+    },
+    {
+     "alt": "This is a boat.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/5a7a4541b75e2cfe2172f94c0bd22b0660cd574954718feb5438d980978169e6.png",
+     "sha256": "5a7a4541b75e2cfe2172f94c0bd22b0660cd574954718feb5438d980978169e6",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-4.png"
+    },
+    {
+     "alt": "This is a car.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/e59714a38f4d40ef1b9d3d07d5d76515b5f6f97d63446a2f50829aeb06c544cb.png",
+     "sha256": "e59714a38f4d40ef1b9d3d07d5d76515b5f6f97d63446a2f50829aeb06c544cb",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-5.png"
+    },
+    {
+     "alt": "This is a bus.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/ffaaa8ad44c30643f8e8e637e9880529f3df4bf95317fbcd4232d65e471eb6e4.png",
+     "sha256": "ffaaa8ad44c30643f8e8e637e9880529f3df4bf95317fbcd4232d65e471eb6e4",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-6.png"
+    },
+    {
+     "alt": "I ride in a bus.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/b70fe57ecc12465b4b5fd7a406d8e67525884bba202b32c526fdb6988ff60bdb.png",
+     "sha256": "b70fe57ecc12465b4b5fd7a406d8e67525884bba202b32c526fdb6988ff60bdb",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-7.png"
+    },
+    {
+     "alt": "I fly in a plane.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/bae1ba9f4c16a8c4a249befed7bb2a199c4c90b62cfbd66264da08b01eecaecb.png",
+     "sha256": "bae1ba9f4c16a8c4a249befed7bb2a199c4c90b62cfbd66264da08b01eecaecb",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-8.png"
+    },
+    {
+     "alt": "I fish in a boat.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/641337f08c8ea59cfb9e43679a0485f03fcc4d80ceb5fd97865daa7462d0b2a0.png",
+     "sha256": "641337f08c8ea59cfb9e43679a0485f03fcc4d80ceb5fd97865daa7462d0b2a0",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-9.png"
+    },
+    {
+     "alt": "I walk to school.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/abd2477b6455d5e68ecc28f67e44be836aacd4e0a3a7e1d854d9bd810c3ff788.png",
+     "sha256": "abd2477b6455d5e68ecc28f67e44be836aacd4e0a3a7e1d854d9bd810c3ff788",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-10.png"
+    },
+    {
+     "alt": "Where are we going? Who is in the boat? We are all in the boat.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/0f4281c0f1df32c5d1b24a990dbe60023090482dbfaff6a6d8711485315967a3.png",
+     "sha256": "0f4281c0f1df32c5d1b24a990dbe60023090482dbfaff6a6d8711485315967a3",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-11.png"
+    },
+    {
+     "alt": "Who is in the plane? We are all in the plane.",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/693935a706635f97508c55e922848da5b9aa212736ff065d2f1c4694dbe48008.png",
+     "sha256": "693935a706635f97508c55e922848da5b9aa212736ff065d2f1c4694dbe48008",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-12.png"
+    },
+    {
+     "alt": "Who is in the bus? We are all in the bus.",
+     "idx": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/93d2437f81e8b278f8dfa961da83dbd6704debad0780732849ac66b90ba60615.png",
+     "sha256": "93d2437f81e8b278f8dfa961da83dbd6704debad0780732849ac66b90ba60615",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-13.png"
+    },
+    {
+     "alt": "We are going to see Aunty in the village. She is getting married.",
+     "idx": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/ab3be1ff24b9576f6b5dc5614125482ed0fc2b0b40c98739159e8e5635afd98f.png",
+     "sha256": "ab3be1ff24b9576f6b5dc5614125482ed0fc2b0b40c98739159e8e5635afd98f",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-14.png"
+    },
+    {
+     "alt": "Comprehension Questions 1. What different types of transport can you see? 2. What transport do we use on a river? 3. What transport do we use on a road? 4. What transport do we use in the air? 5. How does the girl get to school? Does she use transport? 6. How do you get to school? Do you use transport? 7. What different transport does the family use to travel to the village? 8. Why are they travelling to the village? 9. Is the village close or far away? How do you know? 10. What is your favorite type of transport? Why? Activity Draw a picture of yourself using transport you have never been on before (e.g. a rocket, a helicopter, a hot-air balloon…). Use your imagination.",
+     "idx": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/abd2477b6455d5e68ecc28f67e44be836aacd4e0a3a7e1d854d9bd810c3ff788.png",
+     "sha256": "abd2477b6455d5e68ecc28f67e44be836aacd4e0a3a7e1d854d9bd810c3ff788",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/400289b9-0215-4b31-86ae-1d0f28dcc111/Images/p-10a.png"
+    },
+    {
+     "alt": "Bilum Books publishes quality educational resources for schools in Papua New Guinea. Our publishing priority is literacy. Our commitment is to help raise the standards by producing quality books at reasonable prices and in line with the PNG Department of Education Syllabus. Bilum Books runs teacher-training workshops to assist the professional development of Elementary teachers, in particular. Visit our website: www.bilumbooks.com or Facebook.",
+     "idx": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/54d1bd4c6016a288723b26f0d9f0f4b8cc7cc1ba69d19e809e3731b749cbfd12.jpg",
+     "sha256": "54d1bd4c6016a288723b26f0d9f0f4b8cc7cc1ba69d19e809e3731b749cbfd12",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/91629185-3fef-4139-9fd4-fb887ed16bcb.jpg"
+    },
+    {
+     "alt": "This product is made possible through the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in collaboration with the Global Book Alliance. It was prepared by The Asia Foundation and does not necessarily reflect the views of the ACR GCD Founding Partners or the Global Book Alliance. Any adaptation or translation of this work should not be considered an official ACR GCD translation, and ACR GCD shall not be liable for any content or errors in this translation.",
+     "idx": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/400289b9-0215-4b31-86ae-1d0f28dcc111/77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975.png",
+     "sha256": "77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/05e4e36b-8f83-48d9-94fb-c4ccee7f8dfb.png"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:42:42.059Z",
+   "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "title": "Trees",
+   "column": "library_books.illustrations",
+   "sha": "58d9043156a3246d8cf5b9eac408dffcbfdc0376087a253308ee5695021d8b06",
+   "value": [
+    {
+     "alt": "Look at the tree. Point to these parts of the tree. trunk roots bark branch twigs leaves fruit",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/71975dbe40e38b730b96e9d5c3a0544bd61d17eef4833a44170c3af2be640f60.png",
+     "sha256": "71975dbe40e38b730b96e9d5c3a0544bd61d17eef4833a44170c3af2be640f60",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-1.png"
+    },
+    {
+     "alt": "We need trees. We use the trunk of a tree.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/234dece8d50f354292c159c796156c84873ee30faee18dd85e8aa09a489c038a.png",
+     "sha256": "234dece8d50f354292c159c796156c84873ee30faee18dd85e8aa09a489c038a",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-2.png"
+    },
+    {
+     "alt": "We use the leaves of a tree.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/bd5e48f9afcf8548e52105840b5561b094e1cfa1335b3691dcfd6f151f6a87a6.png",
+     "sha256": "bd5e48f9afcf8548e52105840b5561b094e1cfa1335b3691dcfd6f151f6a87a6",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-3.png"
+    },
+    {
+     "alt": "We use the bark from a tree.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/7642693271734925cbb479f1690193963d8550f28c467844a14be3da0b9ae452.png",
+     "sha256": "7642693271734925cbb479f1690193963d8550f28c467844a14be3da0b9ae452",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-4.png"
+    },
+    {
+     "alt": "We eat the fruit from a tree.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/8c9897dbcc23ff9ccffadde86ce198c96af2a26d93ef7bdf9d21e0b22fc40a86.png",
+     "sha256": "8c9897dbcc23ff9ccffadde86ce198c96af2a26d93ef7bdf9d21e0b22fc40a86",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-5.png"
+    },
+    {
+     "alt": "Trees give us homes.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/8e357d9ae9cdb240aa05eec2887b1510e2d6afa4ddadd0d82245ba8fcf49ea7c.png",
+     "sha256": "8e357d9ae9cdb240aa05eec2887b1510e2d6afa4ddadd0d82245ba8fcf49ea7c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-6.png"
+    },
+    {
+     "alt": "Trees give us food.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/0d09e0972534ae7027aac3576f4e568d3f517a004aa58c29eb2265e6944d61f0.png",
+     "sha256": "0d09e0972534ae7027aac3576f4e568d3f517a004aa58c29eb2265e6944d61f0",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-7.png"
+    },
+    {
+     "alt": "We make medicine from trees.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/9a1c9eac6171fda1c430f89923f7e4ef65d5d81c0afb6553093f3e48fc40fd98.png",
+     "sha256": "9a1c9eac6171fda1c430f89923f7e4ef65d5d81c0afb6553093f3e48fc40fd98",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-8.png"
+    },
+    {
+     "alt": "We make paper from trees.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/846729e3d8cd1be8665a47d1f421d0bffe3c417b070c9d6057f73d2baeb64091.png",
+     "sha256": "846729e3d8cd1be8665a47d1f421d0bffe3c417b070c9d6057f73d2baeb64091",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-9.png"
+    },
+    {
+     "alt": "We need trees for shade and play.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/f7bd3e54886cb33ef50d1ef2db44be45eb402855d6d76d2bcec17240f0443173.png",
+     "sha256": "f7bd3e54886cb33ef50d1ef2db44be45eb402855d6d76d2bcec17240f0443173",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-10.png"
+    },
+    {
+     "alt": "We need trees to keep our planet healthy.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/dba250b3ef561b6071124d2ad9b097be8adcb9fc2f9654fbe350a4a9c56c21af.png",
+     "sha256": "dba250b3ef561b6071124d2ad9b097be8adcb9fc2f9654fbe350a4a9c56c21af",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-11.png"
+    },
+    {
+     "alt": "Comprehension Questions 1. Can you name the different parts of a tree? 2. What can we make using the trunk of a tree? 3. What can we make using the leaves of a tree? 4. What can we make using the bark from a tree? 5. What part of a tree can we eat? 6. What other things can we make using a tree? 7. Why is the family sitting under the tree? 8. What are the children doing in the tree? 9. Why do we need trees? 10. Do you have a favorite tree near your home? Activity Draw your favorite tree.",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/8e357d9ae9cdb240aa05eec2887b1510e2d6afa4ddadd0d82245ba8fcf49ea7c.png",
+     "sha256": "8e357d9ae9cdb240aa05eec2887b1510e2d6afa4ddadd0d82245ba8fcf49ea7c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/Images/p-6a.png"
+    },
+    {
+     "alt": "Bilum Books publishes quality educational resources for schools in Papua New Guinea. Our publishing priority is literacy. Our commitment is to help raise the standards by producing quality books at reasonable prices and in line with the PNG Department of Education Syllabus. Bilum Books runs teacher-training workshops to assist the professional development of Elementary teachers, in particular. Visit our website: www.bilumbooks.com or Facebook.",
+     "idx": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/54d1bd4c6016a288723b26f0d9f0f4b8cc7cc1ba69d19e809e3731b749cbfd12.jpg",
+     "sha256": "54d1bd4c6016a288723b26f0d9f0f4b8cc7cc1ba69d19e809e3731b749cbfd12",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/91629185-3fef-4139-9fd4-fb887ed16bcb.jpg"
+    },
+    {
+     "alt": "This product is made possible through the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in collaboration with the Global Book Alliance. It was prepared by The Asia Foundation and does not necessarily reflect the views of the ACR GCD Founding Partners or the Global Book Alliance. Any adaptation or translation of this work should not be considered an official ACR GCD translation, and ACR GCD shall not be liable for any content or errors in this translation.",
+     "idx": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/3bdbc0fe-43cf-44a4-9a0e-2785af001caa/77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975.png",
+     "sha256": "77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/05e4e36b-8f83-48d9-94fb-c4ccee7f8dfb.png"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:42:42.253Z",
+   "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "column": "library_books.illustrations",
+   "sha": "77a92e418711ffa8ef721733f91cbe5f0bf92cf8f1a7faa7c0883f7e28bc33d3",
+   "value": [
+    {
+     "alt": "What is different about birds? This eagle has wings that are long and wide. Are birds the only animals with wings?",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/f709b3e56e858e2ea01dfb68021d26c5f9d81d027c9db09b04b12d025577ef41.png",
+     "sha256": "f709b3e56e858e2ea01dfb68021d26c5f9d81d027c9db09b04b12d025577ef41",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-1.png"
+    },
+    {
+     "alt": "No. Some insects have wings. This dragonfly has wings. Flying fish have fins that look like wings.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/7498f9d3dcd893925c36e00768c93ffe187aca73bbe35f50da084a982a77c9d0.png",
+     "sha256": "7498f9d3dcd893925c36e00768c93ffe187aca73bbe35f50da084a982a77c9d0",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-2.png"
+    },
+    {
+     "alt": "This parrot and hornbill have a bill. A bill can also be called a beak. Are birds the only animals with a bill?",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/90ca7c8913f8ac0e50e661ae5880faa51640010c4a505da2ddb140bd2c45a513.png",
+     "sha256": "90ca7c8913f8ac0e50e661ae5880faa51640010c4a505da2ddb140bd2c45a513",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-3.png"
+    },
+    {
+     "alt": "No. A platypus has a bill.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/24b52f84b86cf9cf75d4ac46f0501105e5baee917387687868ab42f75c6a7deb.png",
+     "sha256": "24b52f84b86cf9cf75d4ac46f0501105e5baee917387687868ab42f75c6a7deb",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-4.png"
+    },
+    {
+     "alt": "Are birds the only animals that lay eggs?",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/9ffad44a8cba97f02d15cff5a02cf160542b26f38bb65d929a6260afaa8f9654.png",
+     "sha256": "9ffad44a8cba97f02d15cff5a02cf160542b26f38bb65d929a6260afaa8f9654",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-5.png"
+    },
+    {
+     "alt": "No. Fish, frogs, snakes and turtles lay eggs.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/d01d93eaf557a5f573d1c6deeb47f744c5fd8484e240980c1f9ef7d21c6f512f.png",
+     "sha256": "d01d93eaf557a5f573d1c6deeb47f744c5fd8484e240980c1f9ef7d21c6f512f",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-6.png"
+    },
+    {
+     "alt": "The male bird of paradise has bright colours. Are birds the only animals with bright colours?",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/286e1eb0c093ff29f08fed59840d3e89b4fcda77dcedff2beb9cb158a0e6fc71.png",
+     "sha256": "286e1eb0c093ff29f08fed59840d3e89b4fcda77dcedff2beb9cb158a0e6fc71",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-7.png"
+    },
+    {
+     "alt": "No. Beetles, ladybugs, butterflies and fish have bright colours.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/1c2aaac721e8c25a8a3ab6e588e7430bfeefc1c9fe78061a29a858d970c676bb.png",
+     "sha256": "1c2aaac721e8c25a8a3ab6e588e7430bfeefc1c9fe78061a29a858d970c676bb",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-8.png"
+    },
+    {
+     "alt": "This eagle and seagull have sharp eyes. Are birds the only animals with sharp eyes?",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/3274ea4e29c5180474c75846bfc7081b76f728624189aba782e1b92b0e9aeff5.png",
+     "sha256": "3274ea4e29c5180474c75846bfc7081b76f728624189aba782e1b92b0e9aeff5",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-9.png"
+    },
+    {
+     "alt": "No. Many animals, such as cats and crocodiles, have sharp eyes.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/93d569ce6dec20a5ddcdd8b31e53cc297b1915be45a9eba94f4103bb70107404.png",
+     "sha256": "93d569ce6dec20a5ddcdd8b31e53cc297b1915be45a9eba94f4103bb70107404",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-10.png"
+    },
+    {
+     "alt": "This cassowary and owl have sharp claws. Are birds the only animals with sharp claws?",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/b62310d5a96593ca57a6a9d02d9bc4cd7b02c41b93bcb8fadc29422afb8e871d.png",
+     "sha256": "b62310d5a96593ca57a6a9d02d9bc4cd7b02c41b93bcb8fadc29422afb8e871d",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-11.png"
+    },
+    {
+     "alt": "No. Cuscus, kangaroos and many other animals have sharp claws.",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/1cbd344b763baf0ceb1446fce3078d67f19531aa8c9fa3cfca946699f110cc6c.png",
+     "sha256": "1cbd344b763baf0ceb1446fce3078d67f19531aa8c9fa3cfca946699f110cc6c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-12.png"
+    },
+    {
+     "alt": "What makes birds different from other animals? Birds are the only animals with feathers.",
+     "idx": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/d63bb9a47d8f9fd15ea6003734bf11ee8059ff3556a338220ac76d2e1b0571a1.png",
+     "sha256": "d63bb9a47d8f9fd15ea6003734bf11ee8059ff3556a338220ac76d2e1b0571a1",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-13.png"
+    },
+    {
+     "alt": "Feathers are very useful. • They keep the bird warm. • They help the bird fly. • Tail feathers help the bird to steer. • The colour of their feathers helps birds to hide. • The colour of their feathers also helps birds to find a mate.",
+     "idx": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/72f3a8338b81bfda08840be2c3140a686691e480b5be6a304bb2785eff48915c.png",
+     "sha256": "72f3a8338b81bfda08840be2c3140a686691e480b5be6a304bb2785eff48915c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-14.png"
+    },
+    {
+     "alt": "Comprehension Questions 1. Are birds the only animals that have wings? 2. What other animals have wings? 3. Are birds the only animals what lay eggs? 4. What other animals lay eggs? 5. Which PNG birds and insects are brightly coloured? 6. Why do animals need sharp eyes? 7. Why do birds and some other animals need sharp claws? 8. What makes birds different from other animals? 9. In what ways are feathers useful? 10 .Would you like to be a bird? Why? Activity Draw your favourite bird.",
+     "idx": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/9ffad44a8cba97f02d15cff5a02cf160542b26f38bb65d929a6260afaa8f9654.png",
+     "sha256": "9ffad44a8cba97f02d15cff5a02cf160542b26f38bb65d929a6260afaa8f9654",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/829a8341-2eb2-4d50-8b6f-bd079e089495/Images/p-5a.png"
+    },
+    {
+     "alt": "Bilum Books publishes quality educational resources for schools in Papua New Guinea. Our publishing priority is literacy. Our commitment is to help raise the standards by producing quality books at reasonable prices and in line with the PNG Department of Education Syllabus. Bilum Books runs teacher-training workshops to assist the professional development of Elementary teachers, in particular. Visit our website: www.bilumbooks.com or Facebook.",
+     "idx": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/54d1bd4c6016a288723b26f0d9f0f4b8cc7cc1ba69d19e809e3731b749cbfd12.jpg",
+     "sha256": "54d1bd4c6016a288723b26f0d9f0f4b8cc7cc1ba69d19e809e3731b749cbfd12",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/91629185-3fef-4139-9fd4-fb887ed16bcb.jpg"
+    },
+    {
+     "alt": "This product is made possible through the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in collaboration with the Global Book Alliance. It was prepared by The Asia Foundation and does not necessarily reflect the views of the ACR GCD Founding Partners or the Global Book Alliance. Any adaptation or translation of this work should not be considered an official ACR GCD translation, and ACR GCD shall not be liable for any content or errors in this translation.",
+     "idx": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/829a8341-2eb2-4d50-8b6f-bd079e089495/77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975.png",
+     "sha256": "77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/05e4e36b-8f83-48d9-94fb-c4ccee7f8dfb.png"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:42:42.511Z",
+   "bookId": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+   "title": "Keeping Clean",
+   "column": "library_books.illustrations",
+   "sha": "b11c9c7eb09e610058f70cdafe62301fa9f78c35419a6d46a9d637220fa20eeb",
+   "value": [
+    {
+     "alt": "Let us clean our house.",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/0caa2a289d0197c86577a4fa4d6981bc5a62ed4cb0403a8a71eb01056afa5eac.jpg",
+     "sha256": "0caa2a289d0197c86577a4fa4d6981bc5a62ed4cb0403a8a71eb01056afa5eac",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-1.jpg"
+    },
+    {
+     "alt": "Let us tidy up outside.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/35e51fc4137a0e1e92a432fd377912eb3d6a733e322bd2e79a2164e1bd7a4731.jpg",
+     "sha256": "35e51fc4137a0e1e92a432fd377912eb3d6a733e322bd2e79a2164e1bd7a4731",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-2.jpg"
+    },
+    {
+     "alt": "Let us not be careless. There are many diseases. A very dangerous one is COVID-19.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/81a8be40b1c6c1f956181ad652ed39da3d1a537aa57293342cd8744be5da20c7.jpg",
+     "sha256": "81a8be40b1c6c1f956181ad652ed39da3d1a537aa57293342cd8744be5da20c7",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-3.jpg"
+    },
+    {
+     "alt": "Let us wear a face mask properly when we go out.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/02403b413c05f730bba42b50a82a3f6fb9f32442737038fb52b0fc7e2af9174c.jpg",
+     "sha256": "02403b413c05f730bba42b50a82a3f6fb9f32442737038fb52b0fc7e2af9174c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-4.jpg"
+    },
+    {
+     "alt": "When we share food with others, we should use a serving spoon to put food on our own plate. We should not put the serving spoon in our mouth.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/728118095e9ece5439510a381790c5d1575e996eda6a791e0f01be1c4aa527a2.jpg",
+     "sha256": "728118095e9ece5439510a381790c5d1575e996eda6a791e0f01be1c4aa527a2",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-5.jpg"
+    },
+    {
+     "alt": "We should wash our hands after we touch dirty things.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/b4616967318440fec6c38e1ac66f6ce19148e845f414e79129eab2a759041c8d.jpg",
+     "sha256": "b4616967318440fec6c38e1ac66f6ce19148e845f414e79129eab2a759041c8d",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-6.jpg"
+    },
+    {
+     "alt": "Come on! Let us wash our hands.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/d8ce476db0b05be7a3a5d845e941ba9d4fe561b71b8710f3dbce24a577597995.jpg",
+     "sha256": "d8ce476db0b05be7a3a5d845e941ba9d4fe561b71b8710f3dbce24a577597995",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-7.jpg"
+    },
+    {
+     "alt": "Wash your hands with soap. Rinse thoroughly.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/8199db5481f8f93b946f0817605149c3138be580da9e7d69de025771c58bbcc7.jpg",
+     "sha256": "8199db5481f8f93b946f0817605149c3138be580da9e7d69de025771c58bbcc7",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-8.jpg"
+    },
+    {
+     "alt": "Let us not be lazy. Let us make sure we clean up right.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/f6090c450231a731f2d8d36971c38aaaef4e865f3542c30f1b625c4e3278dbef.jpg",
+     "sha256": "f6090c450231a731f2d8d36971c38aaaef4e865f3542c30f1b625c4e3278dbef",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-9.jpg"
+    },
+    {
+     "alt": "Then we will be safe from diseases.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/42fdabea299b882744722ed2ec044a1268cd8109a72178b7dcfbc7167f986c9a.jpg",
+     "sha256": "42fdabea299b882744722ed2ec044a1268cd8109a72178b7dcfbc7167f986c9a",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/ac0a8004-6955-406a-a8b3-bb7ee558f596/Images/p-10.jpg"
+    },
+    {
+     "alt": "Pum Anh Lao is a nonprofit, social enterprise that publishes children’s books and promotes reading for disadvantaged groups. Pum Anh conducts writers’ workshops with children and adults to develop stories – including for children with disabilities and for ethnic minorities. Pum Anh has developed, designed and illustrated a wide range of teaching and reading materials for UN agencies and NGOs, working closely with the Ministry of Education and Sports and the Ministry of Information, Culture and Tourism.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/3c7cff670cd8650cc93275fc08c3dd912823023a775e0deed6d0766d088b7b22.png",
+     "sha256": "3c7cff670cd8650cc93275fc08c3dd912823023a775e0deed6d0766d088b7b22",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/55f8483c-522d-489d-b444-42b3bf226853.png"
+    },
+    {
+     "alt": "This work was created with the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in partnership with the Global Book Alliance. This work was prepared by The Asia Foundation and does not necessarily reflect the views of ACR GCD Founding Partners or the Global Book Alliance. Such modifications or translations are not an official translation of the ACR GCD, and ACR GCD will not be liable for any content or errors in this translation.",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ac0a8004-6955-406a-a8b3-bb7ee558f596/77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975.png",
+     "sha256": "77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/4eb68085-7ad3-4c62-8cc4-586ad5611935.png"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:42:42.695Z",
+   "bookId": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+   "title": "When Mama is Away",
+   "column": "library_books.illustrations",
+   "sha": "70482beeceb3ecfabea7b26fd7d73ac957ce580f4f5c1eeab3f1683fef6acf90",
+   "value": [
+    {
+     "alt": "Bubu lives in a village. She is sick. Mama is going to look after her.",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/c9dbfb6caa18e819f96f863baa296090694a51e7c04518c02edd98e2fb9367f2.png",
+     "sha256": "c9dbfb6caa18e819f96f863baa296090694a51e7c04518c02edd98e2fb9367f2",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-1.png"
+    },
+    {
+     "alt": "Who will clean the house? Who will work in the garden?",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/968c001ab41dfa57a2d8ca393407b4ee8d312289edfee7dabee377891588f0a2.png",
+     "sha256": "968c001ab41dfa57a2d8ca393407b4ee8d312289edfee7dabee377891588f0a2",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-2.png"
+    },
+    {
+     "alt": "Who will cook the food? Who will wash the clothes?",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/525c53801f356cb52194b30752015b52ba7e0a146b5db046c71d4ebb05837605.png",
+     "sha256": "525c53801f356cb52194b30752015b52ba7e0a146b5db046c71d4ebb05837605",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-3.png"
+    },
+    {
+     "alt": "I will work in the garden.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/92cd00419756055f53dc701cd7e588d216e6eed793fe4768632cd0796cbf2aaa.png",
+     "sha256": "92cd00419756055f53dc701cd7e588d216e6eed793fe4768632cd0796cbf2aaa",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-4.png"
+    },
+    {
+     "alt": "I will clean the house.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/0f5a3d3321d097b3b20c7d12d41915adbb751cb5e1569b72ba9b63f1f79bdded.png",
+     "sha256": "0f5a3d3321d097b3b20c7d12d41915adbb751cb5e1569b72ba9b63f1f79bdded",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-5.png"
+    },
+    {
+     "alt": "I will cook some food.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/6bdfcf90aebff7026eb001eeafc150cdc33ce1f1d81a22f49843647d6c6b0214.png",
+     "sha256": "6bdfcf90aebff7026eb001eeafc150cdc33ce1f1d81a22f49843647d6c6b0214",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-6.png"
+    },
+    {
+     "alt": "I will wash some clothes.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/34c223199b0f70c1e24a091341bd7f80b0d152a8b6ae710f70449b39a6a440a5.png",
+     "sha256": "34c223199b0f70c1e24a091341bd7f80b0d152a8b6ae710f70449b39a6a440a5",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-7.png"
+    },
+    {
+     "alt": "Who will look after baby?",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/a29711aef8b2e72ddab5a90a129445921f513e2911d794a4aec2ac5371be2650.png",
+     "sha256": "a29711aef8b2e72ddab5a90a129445921f513e2911d794a4aec2ac5371be2650",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-8.png"
+    },
+    {
+     "alt": "We will all look after baby.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/488b47eebdc64ee5af2e20e409f684488375556701e36de69900aa4d56b87927.png",
+     "sha256": "488b47eebdc64ee5af2e20e409f684488375556701e36de69900aa4d56b87927",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-9.png"
+    },
+    {
+     "alt": "Comprehension Questions 1. Where is Mama going on the bus? Why? 2. Is the family happy to see mom go? How do you know? 3. Why do you think dad looks worried? 4. Who helps dad? 5. How does the boy help in the garden? 6. How does the girl help clean the house? 7. Who does the cooking? 8. Who looks after the baby? 9. Will mom be pleased when she gets home? Why? 10 .What things do you do to help at home? Activity Draw things that you do to help at home.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/6bdfcf90aebff7026eb001eeafc150cdc33ce1f1d81a22f49843647d6c6b0214.png",
+     "sha256": "6bdfcf90aebff7026eb001eeafc150cdc33ce1f1d81a22f49843647d6c6b0214",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/4ce4076e-6f3a-4528-88d8-dad94c5f2738/Images/p-6a.png"
+    },
+    {
+     "alt": "Bilum Books publishes quality educational resources for schools in Papua New Guinea. Our publishing priority is literacy. Our commitment is to help raise the standards by producing quality books at reasonable prices and in line with the PNG Department of Education Syllabus. Bilum Books runs teacher-training workshops to assist the professional development of Elementary teachers, in particular. Visit our website: www.bilumbooks.com or Facebook.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/54d1bd4c6016a288723b26f0d9f0f4b8cc7cc1ba69d19e809e3731b749cbfd12.jpg",
+     "sha256": "54d1bd4c6016a288723b26f0d9f0f4b8cc7cc1ba69d19e809e3731b749cbfd12",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/91629185-3fef-4139-9fd4-fb887ed16bcb.jpg"
+    },
+    {
+     "alt": "This product is made possible through the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in collaboration with the Global Book Alliance. It was prepared by The Asia Foundation and does not necessarily reflect the views of the ACR GCD Founding Partners or the Global Book Alliance. Any adaptation or translation of this work should not be considered an official ACR GCD translation, and ACR GCD shall not be liable for any content or errors in this translation.",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4ce4076e-6f3a-4528-88d8-dad94c5f2738/77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975.png",
+     "sha256": "77478c6be6535a3bcb5246d24478743d7156c7116a26c8117445348e44692975",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/assets/images/05e4e36b-8f83-48d9-94fb-c4ccee7f8dfb.png"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:42:42.895Z",
+   "bookId": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+   "title": "Dum Dum-a-Dum Biryani!",
+   "column": "library_books.illustrations",
+   "sha": "f46236a8ffecfc47803a59ca0eb4f91c2fcbb03f14141b4d5856bd98d9d478c3",
+   "value": [
+    {
+     "alt": "Dum Dum-a-Dum Biryani! Author: Gayathri Tirthapura Illustrator: Kabini Amin",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/c538113c245571a3b910be5d4ade53f6d3214bbb2833241a9775c8a8be7be99c.jpg",
+     "sha256": "c538113c245571a3b910be5d4ade53f6d3214bbb2833241a9775c8a8be7be99c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_1.jpg"
+    },
+    {
+     "alt": "Basha and his sister Sainabi live in Hyderabad with their parents. Basha loves food. What he loves more is to cook food. He helps his Ammi in the kitchen everyday. He likes to watch her hands as they chop the brightly-coloured vegetables — plump red tomatoes, crisp green capsicums, firm orange carrots, fleshy pink onions... \"Mmmm!\" Basha loves the tempting aromas that swirl around Ammi's kitchen as the dhals, rice, vegetables, meat, and spices change colour on the stove. He hopes that Ammi will give him a chance to cook a dish on his own someday.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/c42e4ccc15b6207b75eab8f005c2363ccba9cf65ace94cf5b34910f0c1a97f42.jpg",
+     "sha256": "c42e4ccc15b6207b75eab8f005c2363ccba9cf65ace94cf5b34910f0c1a97f42",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_2.jpg"
+    },
+    {
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/e8dbd3af1363619563fd9ad38c6744c8fc40286887002cb141e1f91026711c07.jpg",
+     "sha256": "e8dbd3af1363619563fd9ad38c6744c8fc40286887002cb141e1f91026711c07",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_3.jpg"
+    },
+    {
+     "alt": "One day, Basha and Sainabi come back from school to find Ammi asleep with high fever. Baba is not yet back from his office. Ammi’s mobile rings. Basha sees that Ammi’s best friend Saira aunty is calling and answers it quickly. He does not want to wake Ammi up. \"I’m on my way back home from a wedding with lots of friends,\" Saira aunty explains. She sounds exhausted. \"We will be passing by your home in about two hours' time. Do you think we can have dinner at your place? There are 24 of us - and 4 are vegetarian.\" Basha knows that Ammi would love to see them. He and Sainabi are very fond of Saira aunty too. \"You are most welcome,\" Basha says.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/a88a9b825cdd1ad3b0cef4b9783f5a760ee8284d893f0ad1e80e39e6ab0a84c2.jpg",
+     "sha256": "a88a9b825cdd1ad3b0cef4b9783f5a760ee8284d893f0ad1e80e39e6ab0a84c2",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_4.jpg"
+    },
+    {
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8.jpg",
+     "sha256": "23242e600c19ed60f6834ba987caa7116cf417b790a05ef19f142c49c561b9a8",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_5.jpg"
+    },
+    {
+     "alt": "He feels excited as he hangs up the phone. This is his chance to cook a dish on his own! But will he be able to do it? He feels nervous. He opens the fridge and sees many of his favourite vegetables - cauliflower, peas, beans. He can also see a bunch of fresh mint leaves peeking out from under the carrots. \"Yes!\" he thinks to himself. \"I have everything I need for a yummy Vegetable Dum Biryani!\" Basha has watched Ammi cook Vegetable Dum Biryani many times for their family of 4. But he now has to cook for 24 people! That is six times* the number of people Ammi usually cooks it for! *(4+ 4+ 4+ 4+ 4+ 4 = 24 .Or, 4x 6 = 24 )\"That means,\" thinks Basha to himself, feeling a little nervous, \"I have to cook the biryani six times!\" Would he have enough time to do that?",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/977be99dfea86a3f9438c542b2149f026265a5112d14496beb24a260ea9a3501.jpg",
+     "sha256": "977be99dfea86a3f9438c542b2149f026265a5112d14496beb24a260ea9a3501",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_6.jpg"
+    },
+    {
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185.jpg",
+     "sha256": "7148b6bb643b80c1c21885b86cca859c017cc16492575540ef8c0e5b324cd185",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_7.jpg"
+    },
+    {
+     "alt": "As he starts to lay out six of every vessel he needs for the cooking, Sainabi appears at the kitchen door. \"What are you up to?\" she asks, frowning. When Basha explains to her what he is doing, she starts to laugh loudly. \"Buddhu!\" she teases him. \"You don’t need to make the dish 6 times! You just have to have to make it ONCE, but with 6 times the quantities of all the ingredients needed.\" Basha doesn't like to be teased by his smart little sister. Of COURSE he doesn't have to make the biryani six times! He could kick himself for his silly mistake. \"I knew it all the time,\" he says quickly. \"I just wanted to see if YOU knew it.\" \"Of course you did, Bhai,\" Sainabi says soothingly, but her eyes twinkle mischievously. \"So, tell me, how much rice do we need for 4 people?\" \"1. 5 cups.\" \"Then you’ll need 1. 5 x 6 = 9 cups of rice for 24 people,\" Sainabi replies instantly.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/a5a6122743fa2233d8e9ac01d8bed6caad909e16ed445beddda838367b397199.jpg",
+     "sha256": "a5a6122743fa2233d8e9ac01d8bed6caad909e16ed445beddda838367b397199",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_8.jpg"
+    },
+    {
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/0330f83cfd5a287a569651719229fc8a54d7324105978c8f4b0167d41c94a78f.jpg",
+     "sha256": "0330f83cfd5a287a569651719229fc8a54d7324105978c8f4b0167d41c94a78f",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_9.jpg"
+    },
+    {
+     "alt": "Basha stares at her. How does Sainabi work out those numbers so quickly in her head? \"That's right,\" he says gruffly, measuring out the rice into a big vessel. \"Now, why don't you tell me how much we need of all the other ingredients too, and I will tell you if you are right.\" \"Sure, Bhai!\" says Sainabi, running to get a pencil and paper. She loves it when her brother involves her in something he is doing. As Basha tells her the list of ingredients needed for four people, she calculates the quantities for 24 .\"15 green beans for 4 people,\" calls out Basha. \"That means... 15 x 6 = 90 green beans for 24 !\" says Sainabi. \"3/ 4 cup of curd for 4 people.\" \"That means 3/ 4 x 6 = 0. 75 x 6 = 4. 5 cups of curd for 24 ,\" says Sainabi, working it out on her paper quickly. \"I hope we have that much curd in the fridge.\" \"We do,\" says Basha. \"Next...\" Finally, they have measured out all the ingredients.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/977be99dfea86a3f9438c542b2149f026265a5112d14496beb24a260ea9a3501.jpg",
+     "sha256": "977be99dfea86a3f9438c542b2149f026265a5112d14496beb24a260ea9a3501",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_10.jpg"
+    },
+    {
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/24b9e3883b8b9345e2f0f1534df587aaf42011b0d1f828203b55a3194e7a6e0c.jpg",
+     "sha256": "24b9e3883b8b9345e2f0f1534df587aaf42011b0d1f828203b55a3194e7a6e0c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_11.jpg"
+    },
+    {
+     "alt": "\"Can you help me with the chopping too?\" Basha asks, realizing that there are a lot of vegetables to be chopped. \"Of course, Bhai,\" grins Sainabi. Today is her lucky day! Basha first soaks the fine orange strands of saffron in milk and the rice in water. He then joins Sainabi in chopping the vegetables. Then he turns on the stove and starts roasting the spices - cinnamon, cloves, green cardamoms, black cardamoms - and all the chopped vegetables, in ghee. The familiar pleasant aromas of good food start to fill the house. Basha starts to gain confidence in himself. He can’t wait to get to his favourite part now - layering and slow-cooking the half-cooked rice, spices and vegetables in a handi. As Basha sets up the handi and starts to slow-cook it on the tawa, the doorbell rings. Before he and Sainabi can get to the door, Ammi has woken up and is greeting the guests with a surprised look on her face. Her surprise turns to worry as she realizes that they’re here for dinner and she hasn’t cooked anything.",
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/3c8a1cf88251ea904a31f7bc8a934b24aafe6058f300ebf792c623f77b643237.jpg",
+     "sha256": "3c8a1cf88251ea904a31f7bc8a934b24aafe6058f300ebf792c623f77b643237",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_12.jpg"
+    },
+    {
+     "idx": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/092fcd6d477f7e0aab0b8ec1fcb3ed4cbff067796a1708da34be28e741c32455.jpg",
+     "sha256": "092fcd6d477f7e0aab0b8ec1fcb3ed4cbff067796a1708da34be28e741c32455",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_13.jpg"
+    },
+    {
+     "alt": "She follows the pleasant smells and reaches the kitchen. \"Surprise!\" shout Basha and Sainabi as they whip the lid off the handi. Ammi is stunned. \"Basha is a great cook, Ammi. He has made biryani! I helped him make it,\" Sainabi says. Basha smiles proudly at Ammi, thinking that his little sister is not so bad after all. Ammi hugs Basha and Sainabi. \"Mashallah!\" she smiles. \"I have two really fine kids. I am so proud of you both.\" \"Why don't you join Saira aunty and the others, Ammi?\" says Basha. \"Sainabi and I will serve you all.\" Sainabi nods eagerly. Maybe Bhai will ask her to help him with more things from now on! She can't stop smiling at the thought. \"This is the best Dum Biryani we’ve ever had!\" say Saira aunty and her friends. \"I agree - 100 percent!\" says Ammi, licking her fingers.Basha and Sainabi are all smiles!",
+     "idx": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/977be99dfea86a3f9438c542b2149f026265a5112d14496beb24a260ea9a3501.jpg",
+     "sha256": "977be99dfea86a3f9438c542b2149f026265a5112d14496beb24a260ea9a3501",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_14.jpg"
+    },
+    {
+     "idx": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979.jpg",
+     "sha256": "5a306559d7ed6e92c3f2c8f663a016847f99ce7b5b9a5179735dad726a040979",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_15.jpg"
+    },
+    {
+     "alt": "Cook with Basha and Sainabi! Guess what! Basha and Sainabi's Ammi sweetly agreed to share her Dum Biryani recipe with us! Be sure there is an adult around when you try it. Ingredients (for a biryani that serves 4) : - Basmati rice - 1 1/ 2 cups, soaked in water - Hot milk with 3 strands of saffron soaking in it - 2 tbsp* - Water - 4 cups - Ghee - 4 tbsp - Onion - 1, sliced - Shahi Jeera - 1/ 2 tsp** - Bay leaf - 1 - Cinnamon - 2 inch stick - Cloves - 8 - Ginger-garlic paste - 1 1/ 2 tbsp - Mixed vegetables (cauliflower, beans, carrots, peas) - 3 cups, chopped - Tomato - 2 small, chopped - Green chilli - 1, chopped *tbsp = tablespoon **tsp = teaspoon",
+     "idx": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/4a617ef7f382310040cc48b9c961715a97482cd894ea027cf2823547e03cb7b4.jpg",
+     "sha256": "4a617ef7f382310040cc48b9c961715a97482cd894ea027cf2823547e03cb7b4",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_16.jpg"
+    },
+    {
+     "alt": "Spice powders (Garam masala - 1 tsp; Haldi powder - 1/ 2 tsp; Dhaniya powder - 1 tbsp) - Curd - 3/ 4 cup - Mint leaves - 2 tbsp, chopped - Coriander leaves - 1 tbsp, chopped - Cashews and raisins - 5 each - Green cardamom - 5 - Black cardamom - 1 - Milk - 2 tbsp - Salt - 1 1/ 2 tsp Start cooking! 1. Heat half the ghee in a pan and fry the onions until browny-gold. Keep aside. 2. In the same pan, heat the rest of the ghee. Fry shahi jeera, bay leaves, cinnamon and cloves in it. Add ginger garlic paste and fry for 2 minutes. 3. Add the mixed vegetables, tomato and green chilli and fry for 3 minutes. 4. Add all the spice powders. Fry well for 2 minutes. 5. Pour the curd and half the salt into the pan and mix well. Cover and cook on low flame for about 10 minutes, until the vegetables are soft but not mushy. Footnotes to go with recipe 1\u0002 A vessel with small holes at the bottom to drain water 2\u0002 A deep and wide mouth cooking vessel",
+     "idx": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/8401d069a64dfa787ee79dbf2e3ad988e60b9ca2a0d0fb7579114db268995f3b.jpg",
+     "sha256": "8401d069a64dfa787ee79dbf2e3ad988e60b9ca2a0d0fb7579114db268995f3b",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_17.jpg"
+    },
+    {
+     "alt": "6. Take the pan off the stove and add mint and coriander leaves into it. 7. In a separate pan, boil the water. Add the rest of the salt, black cardamoms and the green cardamoms. 8. Drain the soaked rice, add it to the boiling water, and cook for 8 minutes with the pan uncovered. When the rice is almost cooked, drain it through a colander* . 9. In a handi** whose size is just right to hold the biryani, begin layering. In Layer 1, put 1/ 3r d of the cooked vegetable mix (from step 5) and 1/ 3r d of the cashews and raisins. In Layer 2, put 1/ 3r d of the cooked rice (step 8) , topped with 1/ 3r d of the fried onions (step 1) and 1/ 3r d of saffron milk. Keep alternating Layers 1 and 2 until you have six layers. 10 .Cover the handi and place it on a hot tava. Cook for 5 minutes on a medium flame and another 7 minutes on a low flame. 11 .Remove the handi from the stove and mix the biryani until the colours of the spices are uniformly distributed. 12 .The Vegetable Dum Biryani is now ready to serve!! *Colander: A vessel with small holes at the bottom to drain water **Handi: A deep and wide-mouthed cooking vessel",
+     "idx": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/7441d6447102b515495ad90a7cccb838657f1f11bda38b87e439ea8eb66f1e11.jpg",
+     "sha256": "7441d6447102b515495ad90a7cccb838657f1f11bda38b87e439ea8eb66f1e11",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_18.jpg"
+    },
+    {
+     "alt": "Are you a food math wiz? Can you cook up a delicious biryani for 24 like Basha did? No? Never mind. Maybe you can help him calculate the quantities of various ingredients he needs, like Sainabi did. Go on, try it! 1. If Basha needs 1 onion for a biryani for 4 people, how many will he need for a biryani for 24 people? 2. If Basha needs 72 florets of cauliflower for biryani that serves 24 ,how many florets should he put into a biryani that serves 3? 3. If the recipe says to put in 3/ 4 cups of curd for a biryani for 6 people, how much curd should we put into a biryani for 48 people? 4. To make biryani for 5 people, you need 4 tbsp of ghee. If Basha puts in 32 tbsps, how many people is he cooking for? 5. A biryani that serves 8 needs 2 two-inch sticks of cinnamon. How many two-inch sticks are required for a biryani that serves 64 ?Once you're done calculating, check for answers in the next page. No cheating, okay?",
+     "idx": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/234f7991a5e045a7cc086008ceed166736a24e938a56e729aaed5baab81c334a.jpg",
+     "sha256": "234f7991a5e045a7cc086008ceed166736a24e938a56e729aaed5baab81c334a",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_19.jpg"
+    },
+    {
+     "alt": "Answers: 1. 6 onions 2. 9 florets 3. 6 cups 4. 40 people 5. 16 sticks",
+     "idx": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/969e6d63f3d5f2301702cbc0ff6502a64b3823350d38336fc069a220c26dc929.jpg",
+     "sha256": "969e6d63f3d5f2301702cbc0ff6502a64b3823350d38336fc069a220c26dc929",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f45e17ea-9bfb-4515-a4ca-b73892d94bc6/image_20.jpg"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:42:43.343Z",
+   "bookId": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+   "title": "City of Stories",
+   "column": "library_books.illustrations",
+   "sha": "551cf240db38a5cec178019b846859127ac38e049e53cdfd6757ed51b0e0f1d8",
+   "value": [
+    {
+     "alt": "There was once a little girl who lived in one of the BIGGEST and BUSIEST cities in the world.",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/1e1cce75183c66df34d22fd966363c2b6449abd3bbe07a49dab3033c616aa334.jpg",
+     "sha256": "1e1cce75183c66df34d22fd966363c2b6449abd3bbe07a49dab3033c616aa334",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/oHralBuS.jpg"
+    },
+    {
+     "alt": "She really loved stories. But everyone she knew was too busy to tell her stories. Her mother said, \"I have to finish my work.\" Her father said, \"I am reading the newspaper.\"",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/d7de480a211001b28936fb53cea348f746723674b32415174996d0efdf8cec1d.jpg",
+     "sha256": "d7de480a211001b28936fb53cea348f746723674b32415174996d0efdf8cec1d",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/ZJfxXbfj.jpg"
+    },
+    {
+     "alt": "Her brother said, \"Can't you see I am playing cricket?\" Her neighbour said, \"I have to go to the market to buy things.\"",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/552056e2b54fb88f5ad5461fa1cb3baa163dcc6b73bb32eb8c2e9d155ffdcd6d.jpg",
+     "sha256": "552056e2b54fb88f5ad5461fa1cb3baa163dcc6b73bb32eb8c2e9d155ffdcd6d",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/KZdSUbjB.jpg"
+    },
+    {
+     "alt": "Her teacher said, \"First, let us do sums.\" Everyone was very busy. Everyone was always behind time. Many people were always tired and irritated and certainly had no time at all for stories.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/85644681eb8df67a730b217a935b7b60fb564755aa3e75ef8a48ecd0710b674c.jpg",
+     "sha256": "85644681eb8df67a730b217a935b7b60fb564755aa3e75ef8a48ecd0710b674c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/OpQI3ulp.jpg"
+    },
+    {
+     "alt": "One day Didi came to the little girl's school. Didi was not a teacher, and she was not a student. She was older than the children and she was younger than the teachers. She had warm eyes and a soft smile. She was a friend of the children, and she was a friend of the teachers.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/7dbf04543da1ee99f7b4bf94372de7e40cfa7daf19ca15c56732819f9dc7135b.jpg",
+     "sha256": "7dbf04543da1ee99f7b4bf94372de7e40cfa7daf19ca15c56732819f9dc7135b",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/SWBLI7b5.jpg"
+    },
+    {
+     "alt": "The little girl wondered if Didi knew any stories. She went up to Didi shyly. \"Do you have a few minutes? Can you tell me a story?\" Didi looked at the little girl very seriously. \"Of course,\" she said. \"I can tell you a story. What kind of story would you like?\" The little girl's eyes grew big with anticipation. \"Can you tell me a story about a lion?\"",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/8cd897f8479997fb1f4815db5487b303adeffe1325eee699d8d92bf3723dc3f4.jpg",
+     "sha256": "8cd897f8479997fb1f4815db5487b303adeffe1325eee699d8d92bf3723dc3f4",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/i4yup0jH.jpg"
+    },
+    {
+     "alt": "Didi sat down in the verandah of the school, and started telling the little girl a story about a small lion who was lost in the jungle. The little girl sat still and listened intently.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/2afb71c285f6ce26e0dfe0054ff41d5e7c9c6d5f19408c1da1694f44d2a68341.jpg",
+     "sha256": "2afb71c285f6ce26e0dfe0054ff41d5e7c9c6d5f19408c1da1694f44d2a68341",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/y13YxZvV.jpg"
+    },
+    {
+     "alt": "Didi's story was so vivid that she could feel the wind through the branches of the huge trees in the jungle, the soft swaying sounds of the tall grass, and the velvety fur of the small cub.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/275fd20e504df70d56e1dcc753410dd237f63e2aa17c0cb4817f9292a91be09a.jpg",
+     "sha256": "275fd20e504df70d56e1dcc753410dd237f63e2aa17c0cb4817f9292a91be09a",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/12dkiexQ.jpg"
+    },
+    {
+     "alt": "The little girl's friends who were playing nearby came to find out what Didi was saying. Soon, they were absorbed in the tale too.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/adae7ae81c6db0007e0382a302131994aea7ad4c88c1be9b112b33841017fcff.jpg",
+     "sha256": "adae7ae81c6db0007e0382a302131994aea7ad4c88c1be9b112b33841017fcff",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/c2g9tiZ5.jpg"
+    },
+    {
+     "alt": "Before long, the little girl's entire class was around them, listening and imagining, and demanding more stories. The little girl, her friends and the teachers soon found out that Didi knew lots and lots of stories.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/ff19596190c700804a68d2331db470df8ca7813b99cd412b3d6e15704be44968.jpg",
+     "sha256": "ff19596190c700804a68d2331db470df8ca7813b99cd412b3d6e15704be44968",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/sqwDVd5j.jpg"
+    },
+    {
+     "alt": "She could tell stories about monkeys and birds, about ferocious dogs and mean cats, about fish in blue rivers and deep oceans, about high mountains and green valleys, about children in big cities and children in small villages, about adventures and mysteries, about handsome kings and lovely queens, about what to do when you were scared, and what to do when you were sad, about finding lost treasures, and about knowing wonderful secrets, and much much more.",
+     "idx": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/5c21917da7eed6d636165a17726b172233b52458b9c8f957113c678b94c2150a.jpg",
+     "sha256": "5c21917da7eed6d636165a17726b172233b52458b9c8f957113c678b94c2150a",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/4steYHno.jpg"
+    },
+    {
+     "idx": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/0e7818260b9e1e570c02b01caeb294b48bcd68953d127ba39763915b481717c4.jpg",
+     "sha256": "0e7818260b9e1e570c02b01caeb294b48bcd68953d127ba39763915b481717c4",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/zZvwPBwA.jpg"
+    },
+    {
+     "alt": "Everyday the little girl and her friends sat with Didi. Children from other classes came. The teachers of the school came. Children from neighbouring schools came. Children who were not in school came. Children who had left school came. Children who were too young to go to school came.",
+     "idx": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/e6a7f726fa27906439baf4a0537e5a5ec536336bf5b6e2ad650620711edb4018.jpg",
+     "sha256": "e6a7f726fa27906439baf4a0537e5a5ec536336bf5b6e2ad650620711edb4018",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/GeuyIOc6.jpg"
+    },
+    {
+     "alt": "Some sat and listened. Some stood and listened. The youngest children lay down on their stomachs, cupping their faces in their hands, and listened. As they listened, they learned how to tell stories to each other.",
+     "idx": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/8965fb8f905b8ef356ab2084715fc2d7766153236d8096086c32051b512d1acd.jpg",
+     "sha256": "8965fb8f905b8ef356ab2084715fc2d7766153236d8096086c32051b512d1acd",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/0052QXvh.jpg"
+    },
+    {
+     "alt": "They learned how to build stories, how to spin stories, how to weave stories, how to embroider stories, how to cook stories and how to fly stories like kites in a big blue sky. They all learned how to tell them so that the listeners could not blink or move and would remain mesmerized till the story ended.",
+     "idx": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/327957b58bb0da7134a77d9ab19acc43d04b66faf441a8ff56787b6300351ea2.jpg",
+     "sha256": "327957b58bb0da7134a77d9ab19acc43d04b66faf441a8ff56787b6300351ea2",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/dUOVtLw6.jpg"
+    },
+    {
+     "alt": "Slowly, through Didi, the little girl, and the children, stories began to spread through the city. People began to tell stories and people began to listen to stories. Mothers stopped work; fathers put away newspapers and teachers put aside the arithmetic textbooks; neighbours did not go shopping. They began to tell stories. The big brothers stopped playing cricket, and the little sisters stopped skipping rope. They began to listen to stories.",
+     "idx": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/d2bd4e19ced2d481eba8148f6f3dfa25f8291b1f61d199426f7d8d7c24778819.jpg",
+     "sha256": "d2bd4e19ced2d481eba8148f6f3dfa25f8291b1f61d199426f7d8d7c24778819",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/TFTtARHN.jpg"
+    },
+    {
+     "idx": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/005ffcc62e2f47ad1de1d7c4305d5a50a316ca58971973691b5a14695dbe11c5.jpg",
+     "sha256": "005ffcc62e2f47ad1de1d7c4305d5a50a316ca58971973691b5a14695dbe11c5",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/sBQLN8v6.jpg"
+    },
+    {
+     "alt": "The bhajiwala stopped selling bhaji. The doodhwala stopped delivering milk. The paanwala put aside all the paan and supari. They all started listening to each other's stories.",
+     "idx": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/27788d62c4eba4a2204051bcdcbd13274bf2928fdfa9d75b31d18c73931a8a35.jpg",
+     "sha256": "27788d62c4eba4a2204051bcdcbd13274bf2928fdfa9d75b31d18c73931a8a35",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/FEKIWM7Y.jpg"
+    },
+    {
+     "alt": "The bus driver left his bus and came to listen. The conductor forgot his bag of tickets and money in the bus - he was in such a hurry to tell the passengers his stories. Trains did not run in the city, because the drivers were too busy with stories. Newspapers were not printed. Buildings could not be built, the flyovers could not be completed. No restaurants served pau-bhaji, no bhelwala made bhel-puri. No fisherman went out to fish. No one was willing to do anything but tell stories and listen to stories.",
+     "idx": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/d5d96ce905fc14f7c8754f419d373ab0a1ba1ee53dbfd8976831b1d099f079e7.jpg",
+     "sha256": "d5d96ce905fc14f7c8754f419d373ab0a1ba1ee53dbfd8976831b1d099f079e7",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/dypZIyUw.jpg"
+    },
+    {
+     "idx": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/abd467a43d97a21b731b22cc78fa14c082710b1a1b081bd28f6941f6d6c4065c.jpg",
+     "sha256": "abd467a43d97a21b731b22cc78fa14c082710b1a1b081bd28f6941f6d6c4065c",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/565TFI31.jpg"
+    },
+    {
+     "alt": "The postmen did not deliver letters because they were busy with stories.",
+     "idx": 20,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/79e200580ca9a5376d0074a7469dc7559025c72452110461eac35ca034954daf.jpg",
+     "sha256": "79e200580ca9a5376d0074a7469dc7559025c72452110461eac35ca034954daf",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/b9L24btm.jpg"
+    },
+    {
+     "alt": "The policeman sat in the middle of the busy intersection telling stories to all the drivers around him. All the televisions in the city were switched off because people were listening to stories.",
+     "idx": 21,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/e7539c900a2eb5dcb1972d178cc1c344d4d147521a426b619fdbb1895b55bb58.jpg",
+     "sha256": "e7539c900a2eb5dcb1972d178cc1c344d4d147521a426b619fdbb1895b55bb58",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/QNS8tBWf.jpg"
+    },
+    {
+     "alt": "The entire city came to a complete halt. The Mayor of the city was worried. \"What is to be done now?\" he said to his Council of Ministers as he paced up and down the big room, in the Mayor's mansion by the sea. \"No one is working, and nothing is happening in the city.\"",
+     "idx": 22,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/d7fa6707f8ab97b3d196bb9ce1a0d984313fadf777e6118d7a5e17b8628ea7bd.jpg",
+     "sha256": "d7fa6707f8ab97b3d196bb9ce1a0d984313fadf777e6118d7a5e17b8628ea7bd",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/qsUihbrW.jpg"
+    },
+    {
+     "alt": "The Council of Ministers worked feverishly making plans and strategies. But nothing worked, no one listened.",
+     "idx": 23,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/47dad33f5373e4735d09f6b393b4c814215fdfbd58553671eb67d656a4bc5cbd.jpg",
+     "sha256": "47dad33f5373e4735d09f6b393b4c814215fdfbd58553671eb67d656a4bc5cbd",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/eW9q4OQe.jpg"
+    },
+    {
+     "alt": "Finally, Didi and the little girl were summoned to the Mayor's mansion by the sea. The Council of Ministers had been told that these two had flooded the city with an ocean of stories. The little girl looked very little in the large room with high ceilings and tall pillars. She held on to Didi's hand tightly. Didi too looked small, surrounded by the fat and tall men and women of the Council of Ministers. No one smiled. Everyone looked at them with frowns and scowls.",
+     "idx": 24,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/98829a607c215ef9cc7ab07d0e22de44017ef73cc5d1f369614addb0585a25c2.jpg",
+     "sha256": "98829a607c215ef9cc7ab07d0e22de44017ef73cc5d1f369614addb0585a25c2",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/JOh1ABrp.jpg"
+    },
+    {
+     "idx": 25,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/0c9974560aff060c66185a837f638207e07923967eed5cbc410779be0ec657e6.jpg",
+     "sha256": "0c9974560aff060c66185a837f638207e07923967eed5cbc410779be0ec657e6",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/8lRW3JjG.jpg"
+    },
+    {
+     "idx": 27,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/fd3c15fbb38dba04d6b92a825524824c222d07f64d2cc659a8e169be9fab363b.jpg",
+     "sha256": "fd3c15fbb38dba04d6b92a825524824c222d07f64d2cc659a8e169be9fab363b",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/mTRhPtrl.jpg"
+    },
+    {
+     "alt": "The whole city heaved a sigh of relief. From that day on, in the big city, one story is told in the morning, and another one before going to sleep at night. From that day on, the little girl and Didi's big, busy city is called the City of Stories.",
+     "idx": 28,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/9d06f081687328380853ec3ab860295d4e8f2b69c96a6ebb8d0a141451e07c03.jpg",
+     "sha256": "9d06f081687328380853ec3ab860295d4e8f2b69c96a6ebb8d0a141451e07c03",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/uZM9r4lm.jpg"
+    },
+    {
+     "alt": "Dedication by Rukmini Banerji For all the young people of Pratham who work with children. Dedication by Bindia Thapar Especially for Nui. Also for Smitu, Amma, Tariq, Suvir and Amit. And... for Maow. Acknowledgements by Bindia Thapar For Manisha, Sampurna and Rinki, for waiting and believing.",
+     "idx": 29,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/d87c04f2efbd3128aa5e154f4c7e8396c80d3207739f583e4ec4c7750a887912.jpg",
+     "sha256": "d87c04f2efbd3128aa5e154f4c7e8396c80d3207739f583e4ec4c7750a887912",
+     "source_url": "https://storage.googleapis.com/lets-read-asia/f15d6c7b-06ef-4991-80fa-5b13f0e07e76/ncoHMAgt.jpg"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:42:44.064Z",
+   "bookId": "96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6",
+   "title": "LONE WARRIOR",
+   "column": "library_books.illustrations",
+   "sha": "96b750c9d4c24acec846453827f3a0da31c26f51460d479249ccdbc24a5261f6",
+   "value": [
+    {
+     "alt": "THE SRORY STARTS IN A FINE CITY.BUT THE MAIN CHARACTER IS NOT FINE HIS NAME JAY . HE IS GOOD BOY AND VERY TALENTED . BUT IN HIS SCHOOL, HE GETS APPRECIATION ONLY FOR MARKS BUT ALWAYS ISOLATED , HE HAD NO GOOD FRIENDS , HE ALWAYS PERFORM WELL IN SPORTS AND OTHER ACTIVITIES BUT NEVER GETS RECOGNISATION . HE THOUGHT A BOY AS HIS BEST FRIEND BUT HE ALWAYS BETRAY HIM . JAY CAME TO KNOW THAT ONLY AT LAST . JAY WAS DEPPRESSED AND HE WAS TALENTED IN GAMES . HE ALSO TRIED TO SUCEED IN THAT , BUT DUE TO HIS FAMILY SITUATION HE CANT. HE WORRIED DAILY ABOUT THFFE MISSED OPPURTUNITIES . HE IS INTELEGENT AND MORE TALENTED IN MATHS AN D ALMOST EVERYTHING HE KNEW. IN HIS FAMILY HE",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/d24c17e8d65c2a90e124f129839f5e37e599abdc31103ab95888fc881e18aeb1.jpg",
+     "sha256": "d24c17e8d65c2a90e124f129839f5e37e599abdc31103ab95888fc881e18aeb1",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550088/size7/ecf8ad7a83e2c709574d7d699c31bc56.jpg"
+    },
+    {
+     "alt": "HAD MANY PROBLEMS . HIS FATHER GOT MORE LOANS AND THEN BETRAYED HIS MOTHER. NOW HE ALSO WITH HIS BROTHER IS THE ONLY SUPPORT TO HIS MOTHER AND HE ALWAYS WANTED TO SAVE HIS MOTHER FROM THIS TRAGEDY . BUT BAT THAT SMALL AGE 16 OR 17 HE WAS NOT ABLE TO DO ANYTHING. HE WISHED IF HE WAS GIVEN A OPPURTUNITY HE WOULD OBVIOUSLY USE IT .HE LAID ON THE BED AND STARTED SLEPT . NOW WE ARE MOVING TO ANOTHER UNIVERSE . THERE WHAT JAY WANTED HAPPENED . ITS A NEW WORLD. ALL HIS CLASS MATES IN DIFFERENT CHARACTERS FELL THERE . ALL HIS CLASSMATES AND SOME NEW FACES . THE UNIQUE THING IS THAT EVERYONE FELL IN DIFFERENT PLACES. ALMOST 120",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/f7332d3f032c21cbedd7d5064a599d4c96b5023267921c6e015c7f41aa301ef1.jpg",
+     "sha256": "f7332d3f032c21cbedd7d5064a599d4c96b5023267921c6e015c7f41aa301ef1",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550120/size7/5287c1bc9329c5ef1d871ff4d5ee20fb.jpg"
+    },
+    {
+     "alt": "MEMBERS . NOW ONE BY ONE THEY ARE FINDING THEIR MATES AND EVERYONE REUNITED.SOME OF THEM WERE JACK THE ONE WHO BEYRAYED JAY. JAY HAD SOME ENEIES ALEX,SARA THEY WERE ALSO THERE 119 MEMBERS UNITED BUT JAY WAS MISSING. THEY KNEW THAT AND THEY THOUGHT HE MIGHT BE LOST SOMEWHERE. THER FOUNG THEY STUCK IN A GAME AND IF THEY WANT TO EXIT THEY NEED TO COMPLETE THE GAME . THEY FOUND THAT THEY GOT A DEVICE EXACTLY LIKE MOBILE. THEY WILL BE ASIGNED TASK AND THEY SHOULD COMPLETE IT AND EARN GEMS TO SURVIVE AND COMPLETE THE GAMES . THEY CONTINUED THEIR JOURNEY AND JAYS BEST FRIEND JHON READ AN INFORATION IN CAVE . THE",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/c21828edffc42d3ba60f5f0882b833f1ecaa7bb0609e7e6ba8bd77330234ab4e.jpg",
+     "sha256": "c21828edffc42d3ba60f5f0882b833f1ecaa7bb0609e7e6ba8bd77330234ab4e",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550122/size7/03a330cf82862d955f856b791db18a3d.jpg"
+    },
+    {
+     "alt": "INFORMATION IS THAT A MAN NAMED BRACE ALSO STUCK IN THIS GAME BEFORE 100 YEARS . HE WITH HIS INTELEGENCE BECAME THE GOD OF PARALLEL UNIVERSE AND WAS NOT ABLE TO LEAVE THE GAME . THE FRIENDS ENJOYING THE COOL BREEZE AT NIGHT SITTING NEAR A CAMPFIRE AND ENJOYING THE WARMNESS. SUDDENLY KEZIA FOUND A PAPER PLANE AND GAVE IT TO JACK . JACK AFTER SEEING THAT HE FOUND JAY IS ALIVE HE SEARCHED HERE AND THERE TO FIND JAY AT THAT TIME THE CAMPFIRE LIGHT THE FORESTR AND THIEVES SORROUNDED THEM . SUDDENLY A SNOW LEAPORD AND FALCON WITH A BRAVE WARRIOR SAVED THEM . HE WORE A MASK. AFTER THE FIGHT HE CATCH THE PAPER PLANE AND REVEALED HIS FACE.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/81e4e748dca06874df94939bc5115f9c22e34cbf2e68d275205a902fc5dd06af.jpg",
+     "sha256": "81e4e748dca06874df94939bc5115f9c22e34cbf2e68d275205a902fc5dd06af",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550149/size7/5194fc1db35f9dd6f9104d6ae98928ed.jpg"
+    },
+    {
+     "alt": "YES JAY CAME TO SAVE THEM . BY THIS HE COMPLETED A TASK AND UNLOCKED A FALCON AND HE ALSO HAD A SNOW LEAPORD. EVERYONE WAS FINE BUT HOW JACK FOUND THE PRESENCE OF JAY. WHEN JACK NOTICED THAT IN THE PLANE IT WAS WRITTEN THAT 'I AM LONE' IT WAS THE HANDWRITTING OF JAY . BY THAT HE FOUND THE PRESENCE OF JAY.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/704bb23f436aee9a6df802bfa391c8128afc2162259b7d0cc5900a936fd1d624.jpg",
+     "sha256": "704bb23f436aee9a6df802bfa391c8128afc2162259b7d0cc5900a936fd1d624",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550158/size7/921ae4a8c607a7cac4eaaaf0dde815a1.jpg"
+    },
+    {
+     "alt": "HE WITH HIS FALCON HUNT ANIMALS AND DO THE TASKS AND EARN GEMS .HE USES HIS FALCON FOR NAVIGATION PURPOSE AND LEAPORD AS A SOLDIER. HE SPENT HIS GEMS TO EARN PET BUT HIS FRIENDS WERE NOT THAT MUCH TALENTED TO FINISH THE TASK. SO THEY WERE NOT ABE TO FINISH THE TASKS .",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/ae081858fae2d5937e6a258d313c2acb00afd5488b8b42ffa67a96ad1a7569da.jpg",
+     "sha256": "ae081858fae2d5937e6a258d313c2acb00afd5488b8b42ffa67a96ad1a7569da",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550172/size7/73e3e920cec9794f1098980db5602529.jpg"
+    },
+    {
+     "alt": "BUT HIS FRIENDS ARE POOR IN EARNING GEMS THEY WERE ARRESTED AND JAY ,SARA,ALEX THREE OF THEM WERE LEFT AND THEY NRRD TO TRAVEL AND FIND THE KEYS TO UNLOCK THEM. IN THE JOURNEY JAY WHILE CATCHING FISH ALEX AND SARA PUSHED HIM IN THE RIVER AND KILLED HIM. LAYER THEY KILLED HIS PETS BY ROD AND THEN GOT THE KEY AND SA VE HIS FRIENDS. THEY ASKED ABOUT JAY BUT ALEX TOLD LIE THAT HE SLIPPED AND FELL FROM A MOUNTAIN AND DIED . BUT JACJ SUPECTED ALEX BECAUSE IF JAY DIED THEN WHAT ABOUT HIS PETS. SO JACK SILENTLY FOLLOWED THED THE ACTIVITIES OF ALEX AND SARA.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/ac1d95148a42d0ee15fb4fdfeb13dbd885408beba21aa619f0964efa42c6dd35.jpg",
+     "sha256": "ac1d95148a42d0ee15fb4fdfeb13dbd885408beba21aa619f0964efa42c6dd35",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550180/size7/8ee49fac2a8e8fe3d7e7085385c6e1dc.jpg"
+    },
+    {
+     "alt": "THE FRIENDS WERE ONCE MORE SURROUNDED BY THIEVES BUT NOW THEY HAVE NO IDEA WHAT TO DO. A BOOMERANG CAME AND ATTACKED THE THIEVES. THEY SAW BACK , BRACE THE GOD OF PARALLEL UNIVERSE WITH JAY [from another universe] CAME FROMA MAGIC HOLE AND SAVED HIS FRIENDS FROM THIVES.",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/f11b37876cf172542805885c896d925f6fdd9bc0d6640a7c2214923b94d25c36.jpg",
+     "sha256": "f11b37876cf172542805885c896d925f6fdd9bc0d6640a7c2214923b94d25c36",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550196/size7/29c5891130e45dd9f13cce27f0e6060a.jpg"
+    },
+    {
+     "alt": "JAY ALONG WITH HIS FRIENDS STARTED THE JOURNEY . HE NOW SAID THE TRUTH ABOUT ALEX AND SARA AND JACK ASKED IF YOU ESCAPED FROM THE RIVER THEN WHY YOU LEFT US TO SUFFER. WHAY YOU DID THIS. JAY DID THIS AND RICKED HIS LIFE TO SAVE HIS MOTHER. HE FOUND TIME MACHINE AND ASKED HELP TO BRACE TO RETURN TO HIS UNIVERSE AND REVERSED THE TIME AND SAVED HIS MOTHER FROM HIS FATHER. BUT AFTER THAT IN THAT UNIVERSE HE WILL NOT BE BORN AS HIS MOTHER'S SON. SO HE WAS LOST THERE AND BRACE IN ORDER TO SAVE HIS FRIENDS HE ALONG WITH JAY FROM ANOTHER UNIVERSE CAME TO SVAE THEM.",
+     "idx": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/cd07619a3f730766fdd6e9e513c2fb55d4ba919570fc398d1e84fdd2a8ef25c6.jpg",
+     "sha256": "cd07619a3f730766fdd6e9e513c2fb55d4ba919570fc398d1e84fdd2a8ef25c6",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550205/size7/f0df5175a6436189ac3c0c2671c1651c.jpg"
+    },
+    {
+     "alt": "ALL HE DID ONLY FOR HIS MOTHER AND NOW MADE A WAY FOR HIS FRIENDS TO ESCAPE . THEY FOUND A WAY TP ESCAPE AND THEY FOLLOWED IT. BUT ONLY 119 MEMBERS CAN TRAVEL THROUGH THAT . JAY KNEW THIS ALREADY AND HE PUSHED THEM AND LOCKED HIS 119 FRIENDS AND HELPED THEM TO ESCAPE. THE FRIENDS THROUGH THE OPENING FEELING FOR JAY BUT HE SACRIFICED HIS LIFE TO SAVE HIS FRIENDS AND HE STUCK THERE WITH HIS PETS . NOW HE PROVED HIS WORTH TO HID FRIENDS BUT NIOW HE IS ACTUALLY LONE.",
+     "idx": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/480260-lone-warrior/dffa84e7864a9b4d90712f9f9c69deedbeea085a59a622272a122786e006ccea.jpg",
+     "sha256": "dffa84e7864a9b4d90712f9f9c69deedbeea085a59a622272a122786e006ccea",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/550209/size7/65e257d1f505f61e91119c22f320a6fa.jpg"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:42:44.428Z",
+   "bookId": "ed59866c-0955-415d-a449-3db29aa588a0",
+   "title": "THE KING OF THE GOLDEN MOUNTAIN",
+   "column": "library_books.illustrations",
+   "sha": "489059efb216e1c0e99b6e1282e2f1f1a385ca1193dfdc80d4011e853c52b9c2",
+   "value": [
+    {
+     "alt": "Once upon a time there was a merchant who loaded all his wealth in a ship for travelling to another distant land. But Alas! his ship was drowned. He lost all his wealth, nothing was left with him except his son and some piece of land. One day he was sitting under a tree on his leftover land, one dwarf named Mannikin appeared infront of him. And he said \"Why are you feeling sorrowful and sad my friend\". The merchant replied \"I lost all my wealth when i was on my ship, and it drowned\". Dwarf \"Oh I have a great plan for you, I will give you more money than you have lost. But there is a condition. After 12 years on this date, on this land, you have to give me what you love the most\". The merchant agreed with the condition, After returning",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/513101-the-king-of-the-golden-mountain/80e9ac121bbab8038ea4282c8a814202036dfe4bb386a92497b3389cde838b31.jpg",
+     "sha256": "80e9ac121bbab8038ea4282c8a814202036dfe4bb386a92497b3389cde838b31",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/589905/size7/2d492eae5ac00968165fdf7b6772fdc5.jpg"
+    },
+    {
+     "alt": "to the home, his son grabbed his leg with love. Merchant thought that he loved his son the most. After this thought came in his mind, the fear gripped him. Then he went to his attic to check if money came or not. But money didn't come. The next day, when he went to his attic to check the chest. he found gold in huge amount. As per the condition he was more richer than before. 12 years passed and the date arrived when he has to give his son to the Dwarf. He worried and asked his son \"Son, I have to tell you a bad news\". His son Alex replied \"No, father nothing bad will happen to us\". He said this with confident. Because yesterday night the fairy came in the Alex's dream and told him about the fortune. They went to that place where Alex is",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/513101-the-king-of-the-golden-mountain/feabe0de352e5fb38c74cec5fb9dc775b375e225b8c22761beb2eee3d2aac7e2.jpg",
+     "sha256": "feabe0de352e5fb38c74cec5fb9dc775b375e225b8c22761beb2eee3d2aac7e2",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/590079/size7/401d1df36d3f3b7e8b9296a43938ae30.jpg"
+    },
+    {
+     "alt": "supposed to be given to the Dwarf. He made his father sit and draw a circle around him and his father. Then the Dwarf had appeared and tried to pass the circle, but he didn't, because a magical force was stopping the him. Dwarf said \"You silly merchant you have cheated on me\". Give your son to me according to the condition\". He raged a rampage on them. Alex replied \"No one have cheated on you Dwarf, we will find another solution for it\". They found a solution that Alex will be sent in a boat on the sea shore. The waves of the sea will decide the luck of Alex. Then he was sent on a boat, after sometime his boat entered the rough waters and turned the boat upside down. The merchant and the dwarf thought Alex was dead by drowning into the sea.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/513101-the-king-of-the-golden-mountain/02c0a902258016072ebdb50226e57ccbea56941f624329d4c31c8ec5a17d247c.jpg",
+     "sha256": "02c0a902258016072ebdb50226e57ccbea56941f624329d4c31c8ec5a17d247c",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/590085/size7/9005137efcc0f2891aaef7cdaa2de0e5.jpg"
+    },
+    {
+     "alt": "but he was alive. After some days he came to a shore seeing a huge palace and a golden mountain behind the palace. He was curious to know what's inside the palace. He went inside the palace and found a white coiled snake. The snake told \"Hey Alex I am the queen Maria of this palace. I am caged with a spell. If you suffered the bet from these 12 mens for three nights, the spell shall be broken and I shall revive you and marry you. He agreed. As per the condition he suffered the beatings of the mens for three nights. And the spell of the queen broken and she revived him and got marry to him. Then they ruled the people of the land happily. After 7 years, he remembered his father and told his queen about the story of his",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/513101-the-king-of-the-golden-mountain/a16c950fe5c0db12f613421d2c55cbab0adf6304ff3058382342edbbf349df56.jpg",
+     "sha256": "a16c950fe5c0db12f613421d2c55cbab0adf6304ff3058382342edbbf349df56",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/590110/size7/73107d40b6b163ee1479c606f4207c3a.jpg"
+    },
+    {
+     "alt": "and his father. The queen felt sorrow for him, and gave him a magical ring and said \"King, ask anything from this ring, except me. The king agreed and asked for the town where his father lived. Then he closed his eyes, as soon as he opened his eyes he was in the town where his father is living. Then he entered the town and asked the address of his father from a shepherd. But the shepherd didn't allowed him by seeing his clothes {clothes of a King}. Then he gave the shepherd some money. The shepherd took him to his father's house. He met his father and told him that he is his son, Alex and he got married to a queen of a distant land. But his father didn't recognize him. So, to make his father recognize him he wished for his queen. The queen appeared",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/513101-the-king-of-the-golden-mountain/312ca8664a97d13fa2b37d2da3a31ca472a609e91a5adccfd4325ac455b4d02b.jpg",
+     "sha256": "312ca8664a97d13fa2b37d2da3a31ca472a609e91a5adccfd4325ac455b4d02b",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/590249/size7/bb8f0aac3e408d42908e4facd3b9cbbe.jpg"
+    },
+    {
+     "alt": "infront him. As per the condition the king should not wish the queen. But he did. The queen was very angry but she kept herself calm. But now also his father didn't recognize him. So, they left the town and sat under a tree. The king fall asleep and the queen took his ring and left. After some time, when he woke up and found himself alone. He thought there is no way that he would go for his father's home. So, he decided to walk to his land, where he ruled. After travelling some distance point he found three giants fighting for the cloak, which makes the wearer invisible, a pair of shoes, which makes the user go anywhere. And a sword, by which holding it and telling \"All Heads Off\". And it would kill the people except him. So, he fooled the giants by saying",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/513101-the-king-of-the-golden-mountain/a2244bd460451fc96327f5a357b9173a1855e31f13291c20494829675c19e757.jpg",
+     "sha256": "a2244bd460451fc96327f5a357b9173a1855e31f13291c20494829675c19e757",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/590403/size7/f69e4b41f2c7653a7bf3eaf3be8910c3.jpg"
+    },
+    {
+     "alt": "he would try them and will give it back. After wearing the cloak, he became invisible and took other the sword and shoes and went to the land where he ruled. After reaching there, he found that there are celebrations going on in his palace. He entered the castle and found his queen getting married to another person. The king was very angry seeing this. After sometime, the queen was going to her room. Seeing this, the king followed her wearing the cloak which made him invisible. He removed his cloak. The queen was shocked to see him. The king raged a rampage on queen with loud voice and started breaking this. He came outside the room and went to the hall where party was going on. He told with a loud voice to the",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/513101-the-king-of-the-golden-mountain/cdc9924ee19530aa0007a473ae51301c1b406b1aaeb7ab97613881c68ac0cd98.jpg",
+     "sha256": "cdc9924ee19530aa0007a473ae51301c1b406b1aaeb7ab97613881c68ac0cd98",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/590405/size7/c3f8b90dec800875a9b3f8f883c04291.jpg"
+    },
+    {
+     "alt": "crowd \"I am Alex the king of this land and the Golden Mountain, now I am back and the wedding is cancelled\". The crowd laughed at him loudly. This made him furious, he took out his sword and told \"All Heads Off\" except mine. And the crowd standing in the hall were dead including his beloved queen. After a matter of seconds the king got a shock at what he had done. He got sorrow, and feeling guilty upon him, he went and sat upon the throne. MORAL: \"DECISIONS MADE IN ANGER ARE ALWAYS A HARM TO US\".",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/513101-the-king-of-the-golden-mountain/490c7df974d48f158b7b6dec09ad8b55aa633f91a7804eec46fbcd4d022dad78.jpg",
+     "sha256": "490c7df974d48f158b7b6dec09ad8b55aa633f91a7804eec46fbcd4d022dad78",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/590404/size7/774af7f8d11d7769fd460ad3e75f37a8.jpg"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-19T10:42:44.768Z",
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "column": "library_books.illustrations",
+   "sha": "f45eb2744cc574a83167d3f5bd208e1c0985bee0d29b63c217a23471a237eadb",
+   "value": [
+    {
+     "alt": "There was a city Tokyo, in Japan. In Japan there are19.3 thousand elementary school in one of them, there is a girl named Sakura Sato. She lives with her parents and grandmother. She always tops in studies. Sakura also got many prizes World Wide. Now, Sakura is in 6th grade. Sakura's birthday nearby next month.",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets/543b3e444376cab739c3ad9c7348157abd59480b8347a4d489818e9134597f17.jpg",
+     "sha256": "543b3e444376cab739c3ad9c7348157abd59480b8347a4d489818e9134597f17",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/564931/size7/dedc8037c72a026981df2603b87b0bb5.jpg"
+    },
+    {
+     "alt": "Sakura has listed all her wishes in a wish note for every year/festival. On her birthday her parents bought her a new book it was the 1st edition of her book. Sakura also adopted cute pet animals, as Sakura in an independent kid.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets/c2c94e8c156e51624a3a4addfa67803a1a59b9dc6bb974ab938512175af2a202.jpg",
+     "sha256": "c2c94e8c156e51624a3a4addfa67803a1a59b9dc6bb974ab938512175af2a202",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/564995/size7/472f49d413900e613f85303ba1f4da28.jpg"
+    },
+    {
+     "alt": "\"Sakura adopted pet's'! from pet Shelter. And the pet she adopted were a kitty and little puppy. And the names were \"[kitty:-Cleo &puppy:-Tango]\"",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets/317220319467f7cfba4d023fad1dd1b2dbf7d6774f016f60f29bea9da7f87b48.jpg",
+     "sha256": "317220319467f7cfba4d023fad1dd1b2dbf7d6774f016f60f29bea9da7f87b48",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/565144/size7/8161b90e7995ea1774476337f4d9e584.jpg"
+    },
+    {
+     "alt": "When Sakura was slumbering on her bed at night, Tango suddenly stated to bark. And pointing his mouth towards the window. When all were awaken they peaked through the aperture, they all saw sparkling stones, a man with a black cloth wrapped around him. But could not see the face.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets/71ef36771eb74f0fe2e7b7040d37f6c137e04cd7cf34c11cdf06b71ed79ffa01.jpg",
+     "sha256": "71ef36771eb74f0fe2e7b7040d37f6c137e04cd7cf34c11cdf06b71ed79ffa01",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/565360/size7/f2a6fb466dfdfad9f1ec35576d526926.jpg"
+    },
+    {
+     "alt": "On the next morning every thing was fine, until the evening. Sakura went to school. Her teacher Ms. Midori Yoshinaga announced to the class for a reason schools are going to be closed. when Sakura reached home, at evening. Again lights went off, the sparkling stones. And at mid night the black man appeared. Late night in the society, everyone heard \"Boom\", \"Crash\". The lights turned 'on' in every house. They looked in their horror, that car, and bikes were crashed.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets/d7bf09ba065e9595d2fd0ec082e4df5b901c80708f21ba995e18045731cabdb8.jpg",
+     "sha256": "d7bf09ba065e9595d2fd0ec082e4df5b901c80708f21ba995e18045731cabdb8",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/566018/size7/fb4615165014ae9fe378c15b17056868.jpg"
+    },
+    {
+     "alt": "Sakura was returning home from school thinking that \"day's are gone in this hustle and bustle of the man, in 'T.V.' in our 'streets' doing crazy things. She talked about this to her mom and dad. They also made a decision with their society members. They all decided to find the truth.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets/9e005d129f6a24fb5a96123e022db66af3da4d78f92612195d90e7536991476f.jpg",
+     "sha256": "9e005d129f6a24fb5a96123e022db66af3da4d78f92612195d90e7536991476f",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/566076/size7/62c89dad4d7f460ac39e5a5f83dbf589.jpg"
+    },
+    {
+     "alt": "They all went in a group, for truth. Sakura took Cleo and Tango for searching and walk. then they searched and searched till they saw group of tin cans, they removed it and saw a strange thing like a tunnel. Cleo started to go in and pulled Tango and Sakura in the tunnel,when they stepped in they feel cold and saw a laboratory.",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets/f2f14c64c45de7b927dad9c5e82d52eca0d43aa96fcaf247faae5da2aa5af236.jpg",
+     "sha256": "f2f14c64c45de7b927dad9c5e82d52eca0d43aa96fcaf247faae5da2aa5af236",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/566218/size7/d4cf86b907a659dc3fbf766c1bd11e7c.jpg"
+    },
+    {
+     "alt": "Cleo sniffed the computer near by, and \"meowed\" to call Sakura. She was shocked to see that this all things was only for our safe, then she hear some foot steps walking in ,she thought that it was her dad. But no there was the strange man staring to Sakura. She told are you the strange man? ,he replied yeah! kid why are you here. Sakura told I am here for the truth. \"Why were you doing all kind of things?\" \"I was doing all things because in other country's there is a widely spreading virus [c223] and I'm a scientist and our team worked on the anti-virus all over world we help not to spread the virus, and the car crash was not by me, by chemical effects so, I wore that black coat. Sakura went out and told all things to society members mom and dad too. then all were relieved. And stayed safe of virus. An d also lived happily ever afte. \"THANK YOUFOR READING\"",
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/489493-sakura-sato-s-mysterious-adventure-with-wonder-pets/65c0fe707eda9f700a24cc7755cef5b14416d2a8dcb218dcfdd518eabd20a8e2.jpg",
+     "sha256": "65c0fe707eda9f700a24cc7755cef5b14416d2a8dcb218dcfdd518eabd20a8e2",
+     "source_url": "https://storage.googleapis.com/static.storyweaver.org.in/illustration_crops/566302/size7/44d84452796e63ece412f3efe47130d9.jpg"
+    }
+   ]
+  }
+ ]
+}

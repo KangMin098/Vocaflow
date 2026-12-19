@@ -1,0 +1,193 @@
+{
+ "generated_at": "2026-12-19T10:39:31.385Z",
+ "generator": "scripts/play/today-prep/20261219/textfix.mts",
+ "commit": false,
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "results": [
+  {
+   "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "source": "lets_read",
+   "before": {
+    "pages": 17,
+    "sha": "516d21428fea282e679c59efd9cd8aa9a055ee69655d79fa7ba45940c57d2294"
+   },
+   "after": {
+    "pages": 14,
+    "sha": "0e9fb6d07d38c5c4f4b6a2f402b6428369aa6aad142f72debad8de80a7a319ff"
+   },
+   "changes": [
+    "뒷장 뺌 idx 14: Comprehension Questions 1. What different types of transport can you s",
+    "뒷장 뺌 idx 15: Bilum Books publishes quality educational resources for schools in Pap",
+    "뒷장 뺌 idx 16: This product is made possible through the support of the All Children "
+   ],
+   "status": "dry"
+  },
+  {
+   "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "title": "Trees",
+   "source": "lets_read",
+   "before": {
+    "pages": 14,
+    "sha": "58d9043156a3246d8cf5b9eac408dffcbfdc0376087a253308ee5695021d8b06"
+   },
+   "after": {
+    "pages": 11,
+    "sha": "fef2bf7c2ff5dbe7c5819725fc6997afee9ecb2155f8361930d979eafc892cc0"
+   },
+   "changes": [
+    "뒷장 뺌 idx 11: Comprehension Questions 1. Can you name the different parts of a tree?",
+    "뒷장 뺌 idx 12: Bilum Books publishes quality educational resources for schools in Pap",
+    "뒷장 뺌 idx 13: This product is made possible through the support of the All Children "
+   ],
+   "status": "dry"
+  },
+  {
+   "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "source": "lets_read",
+   "before": {
+    "pages": 17,
+    "sha": "77a92e418711ffa8ef721733f91cbe5f0bf92cf8f1a7faa7c0883f7e28bc33d3"
+   },
+   "after": {
+    "pages": 14,
+    "sha": "59b2cd7c45cd2f96eaea9e1308067be019fbce1723ea85e7645f60ef57dcfa85"
+   },
+   "changes": [
+    "뒷장 뺌 idx 14: Comprehension Questions 1. Are birds the only animals that have wings?",
+    "뒷장 뺌 idx 15: Bilum Books publishes quality educational resources for schools in Pap",
+    "뒷장 뺌 idx 16: This product is made possible through the support of the All Children "
+   ],
+   "status": "dry"
+  },
+  {
+   "bookId": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+   "title": "Keeping Clean",
+   "source": "lets_read",
+   "before": {
+    "pages": 12,
+    "sha": "b11c9c7eb09e610058f70cdafe62301fa9f78c35419a6d46a9d637220fa20eeb"
+   },
+   "after": {
+    "pages": 10,
+    "sha": "1873a6e6bc454a0bb73cbeecfaf3b4bb24894d3357643a2acec110389646ad57"
+   },
+   "changes": [
+    "뒷장 뺌 idx 10: Pum Anh Lao is a nonprofit, social enterprise that publishes children’",
+    "뒷장 뺌 idx 11: This work was created with the support of the All Children Reading: A "
+   ],
+   "status": "dry"
+  },
+  {
+   "bookId": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+   "title": "When Mama is Away",
+   "source": "lets_read",
+   "before": {
+    "pages": 12,
+    "sha": "70482beeceb3ecfabea7b26fd7d73ac957ce580f4f5c1eeab3f1683fef6acf90"
+   },
+   "after": {
+    "pages": 9,
+    "sha": "6eefa5247626a1900102fdeb1930241257cbb800c62cd0b72604fbc844dac27f"
+   },
+   "changes": [
+    "뒷장 뺌 idx 9: Comprehension Questions 1. Where is Mama going on the bus? Why? 2. Is ",
+    "뒷장 뺌 idx 10: Bilum Books publishes quality educational resources for schools in Pap",
+    "뒷장 뺌 idx 11: This product is made possible through the support of the All Children "
+   ],
+   "status": "dry"
+  },
+  {
+   "bookId": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+   "title": "Dum Dum-a-Dum Biryani!",
+   "source": "lets_read",
+   "before": {
+    "pages": 20,
+    "sha": "f46236a8ffecfc47803a59ca0eb4f91c2fcbb03f14141b4d5856bd98d9d478c3"
+   },
+   "after": {
+    "pages": 15,
+    "sha": "ba9f103605d591c4974654b848d096a3e5c0b833894e1514a886acfab7d09780"
+   },
+   "changes": [
+    "뒷장 뺌 idx 15: Cook with Basha and Sainabi! Guess what! Basha and Sainabi's Ammi swee",
+    "뒷장 뺌 idx 16: Spice powders (Garam masala - 1 tsp; Haldi powder - 1/ 2 tsp; Dhaniya ",
+    "뒷장 뺌 idx 17: 6. Take the pan off the stove and add mint and coriander leaves into i",
+    "뒷장 뺌 idx 18: Are you a food math wiz? Can you cook up a delicious biryani for 24 li",
+    "뒷장 뺌 idx 19: Answers: 1. 6 onions 2. 9 florets 3. 6 cups 4. 40 people 5. 16 sticks"
+   ],
+   "status": "dry"
+  },
+  {
+   "bookId": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+   "title": "City of Stories",
+   "source": "lets_read",
+   "before": {
+    "pages": 29,
+    "sha": "551cf240db38a5cec178019b846859127ac38e049e53cdfd6757ed51b0e0f1d8"
+   },
+   "after": {
+    "pages": 28,
+    "sha": "2d791015a12324e18ef392d713125cc10668f77f37c46a88b830790ebd5233e7"
+   },
+   "changes": [
+    "뒷장 뺌 idx 29: Dedication by Rukmini Banerji For all the young people of Pratham who "
+   ],
+   "status": "dry"
+  },
+  {
+   "bookId": "96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6",
+   "title": "LONE WARRIOR",
+   "source": "storyweaver",
+   "before": {
+    "pages": 10,
+    "sha": "96b750c9d4c24acec846453827f3a0da31c26f51460d479249ccdbc24a5261f6"
+   },
+   "after": {
+    "pages": 10,
+    "sha": "94377cc35b0cc89b6d0184eea2c977b5bb84f0ca929ab419e43058d3e4b25e16"
+   },
+   "changes": [
+    "괄호 idx 7: JAY [from another universe] CAME → JAY (from another universe) CAME"
+   ],
+   "status": "dry"
+  },
+  {
+   "bookId": "ed59866c-0955-415d-a449-3db29aa588a0",
+   "title": "THE KING OF THE GOLDEN MOUNTAIN",
+   "source": "storyweaver",
+   "before": {
+    "pages": 8,
+    "sha": "489059efb216e1c0e99b6e1282e2f1f1a385ca1193dfdc80d4011e853c52b9c2"
+   },
+   "after": {
+    "pages": 8,
+    "sha": "531d98db7bb0658c3dec4e91a0382ec7cef4c1124ef28b497a8c5a645be1e7f5"
+   },
+   "changes": [
+    "괄호 idx 4: his clothes {clothes of a King}. → his clothes (clothes of a King)."
+   ],
+   "status": "dry"
+  },
+  {
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "source": "storyweaver",
+   "before": {
+    "pages": 8,
+    "sha": "f45eb2744cc574a83167d3f5bd208e1c0985bee0d29b63c217a23471a237eadb"
+   },
+   "after": {
+    "pages": 8,
+    "sha": "8ae7d91df05470d86cd0698d9f1994b0ebc00bf5fd6f376328210e47e8d5a62f"
+   },
+   "changes": [
+    "괄호 idx 2: \"[kitty:-Cleo &puppy:-Tango]\" → \"(kitty: Cleo & puppy: Tango)\"",
+    "괄호 idx 7: spreading virus [c223] and → spreading virus (c223) and"
+   ],
+   "status": "dry"
+  }
+ ]
+}

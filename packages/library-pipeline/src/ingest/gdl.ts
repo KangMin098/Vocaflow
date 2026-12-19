@@ -45,7 +45,7 @@ const BACK_MATTER =
  * 책 뒤쪽 절반에서 이 머리로 시작하는 쪽(또는 「•」 목록 쪽)을 처음 만나면 거기서부터 본문을 끝낸다.
  */
 const APPENDIX_HEAD =
-  /^(?:CAN YOU FIND OUT|DID YOU KNOW|Did you know\b|The Secret of\b|Experiment\b|Activit(?:y|ies)\b|Glossary\b|Fun facts?\b|Things to (?:do|think about)\b|Find out more\b|Try this\b|(?:\S+ ){0,3}facts from\b)/
+  /^(?:CAN YOU FIND OUT|DID YOU KNOW|Did you know\b|The Secret of\b|Experiment\b|Activit(?:y|ies)\b|Glossary\b|Fun facts?\b|Things to (?:do|think about)\b|Find out more\b|Try this\b|(?:\S+ ){0,3}facts from\b|Comprehension Questions\b|Questions?(?:\s*$|\s+1\.)|Think [Aa]bout [Ii]t!|Answers?\s*:)/
 /** 표지 뒤 「이 책의 주인」 쪽 — 원천이 공백 없이 「Thisbookbelongsto」 로 담기도 한다. */
 const OWNER_PAGE = /^this\s*book\s*belongs\s*to\b/i
 /** 쪽 끝 각주 줄(「*Cicada : A large insect」). */

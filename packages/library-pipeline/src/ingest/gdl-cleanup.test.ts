@@ -77,6 +77,21 @@ describe('GDL 본문 정리', () => {
     expect(raw.illustrations![0]!.url).toMatch(/p2\.jpg$/)
   })
 
+  it('책 뒤쪽 「Comprehension Questions」 · 「Think About It!」 · 「Answers:」 쪽은 본문이 아니다(2026-12-19 Peter’s Peanuts · How Heavy is Heavy 실측)', () => {
+    const story = ['Peter helped his Uncle Joe.', 'He planted the peanuts.', 'He watched the leaves grow.', 'On Saturday, Peter sold them at his mother’s stall.']
+    for (const tail of [
+      [['Comprehension Questions 1. How did Peter help his Uncle Joe? 2. What did Peter do?']],
+      [['Comprehension Questions', '1. How did Peter help his Uncle Joe?']],
+      [['Think About It! 1. How many water bottles?'], ['Answers: 2. 10 kgs 3. They are both equally heavy.']],
+    ]) {
+      const raw = gdlRawBook(item, book([COVER, ...story.map((s) => [s]), ...tail, BACK]), NOW)
+      expect(raw.raw_content.split('\n\n')).toEqual(story)
+    }
+    // 이야기 속 질문 문장은 그대로
+    const asked = gdlRawBook(item, book([COVER, ...story.map((s) => [s]), ['Questions filled his head all night.'], BACK]), NOW)
+    expect(asked.raw_content.split('\n\n').at(-1)).toBe('Questions filled his head all night.')
+  })
+
   it('책 뒤쪽 부록(실험 · 사실 · 「CAN YOU FIND OUT?」 · 설명 · • 목록)과 Let’s Read 크레딧은 본문이 아니다', () => {
     const story = ['Aditi and Aarav love pooris.', 'Ma fries them and they puff.', 'Pa made dough.', 'Why are some pooris not puffed?']
     const poori = gdlRawBook(

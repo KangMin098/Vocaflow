@@ -222,6 +222,55 @@ describe("Let's Read — 2026-12-13 QA 결함(녹화한 실제 응답)", () => {
   })
 })
 
+describe("Let's Read — 2026-12-19 뒷장 누수(선정표 낭독 글 검사)", () => {
+  const withTail = (texts: string[]): LetsReadDetail => {
+    const d = book(MY_FISH)
+    const last = Math.max(...d.pages!.map((p) => p.pageNum))
+    texts.forEach((t, k) => d.pages!.push({ pageNum: last + 1 + k, extractedLongContentValue: t, imageUrl: `https://storage.googleapis.com/lets-read-asia/x/tail_${k}.jpg`, imageName: `tail-${k}.jpg`, deleted: false }))
+    return d
+  }
+  const base = () => letsReadRawBook(book(MY_FISH), NOW).raw_content.split('\n\n').length
+
+  it('Comprehension Questions · 출판사 소개 · ACR GCD 후원 안내 쪽은 본문이 아니다(Transport·Trees·About Birds 실측 글)', () => {
+    const raw = letsReadRawBook(withTail([
+      'Comprehension Questions 1. What different types of transport can you see? 2. What transport do you use?',
+      'Bilum Books publishes quality educational resources for schools in Papua New Guinea.',
+      'This product is made possible through the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners (the United States Agency for International Development [USAID], World Vision, and the Australian Government) in collaboration with the Global Book Alliance.',
+    ]), NOW)
+    const paras = assertAligned(raw)
+    expect(paras).toHaveLength(base())
+    expect(raw.raw_content).not.toMatch(/Comprehension|Bilum Books|All Children Reading|\[USAID\]/)
+  })
+
+  it('후원 안내가 홀로 끝에 붙어도(「This work was created with the support …」) · 비영리 출판사 소개도 뺀다', () => {
+    const one = letsReadRawBook(withTail(['This work was created with the support of the All Children Reading: A Grand Challenge for Development (ACR GCD) Founding Partners.']), NOW)
+    expect(assertAligned(one)).toHaveLength(base())
+    const two = letsReadRawBook(withTail(['Pum Anh Lao is a nonprofit, social enterprise that publishes children’s books and promotes reading.']), NOW)
+    expect(assertAligned(two)).toHaveLength(base())
+  })
+
+  it('끝쪽 요리법 부록과 헌사는 뺀다(Dum Dum-a-Dum Biryani! · City of Stories 실측 글)', () => {
+    const recipe = letsReadRawBook(withTail([
+      "Cook with Basha and Sainabi! Guess what! Ammi agreed to share her recipe with us! Ingredients (for a biryani that serves 4) : - Basmati rice - 1 1/ 2 cups - Ghee - 4 tbsp",
+      'Answers: 1. 6 onions 2. 9 florets',
+    ]), NOW)
+    expect(assertAligned(recipe)).toHaveLength(base())
+    expect(recipe.raw_content).not.toMatch(/Ingredients|tbsp|Answers/)
+    const dedication = letsReadRawBook(withTail(['Dedication by Rukmini Banerji For all the young people of Pratham who work with children.']), NOW)
+    expect(assertAligned(dedication)).toHaveLength(base())
+    const quiz = letsReadRawBook(withTail(['Think About It! 1. How many water bottles weigh as much as you?', 'Answers: 2. 10 kgs 3. They are both EQUALLY heavy.']), NOW)
+    expect(assertAligned(quiz)).toHaveLength(base())
+  })
+
+  it('본문 앞쪽의 같은 낱말(questions · ingredients)은 뒷장으로 보지 않는다', () => {
+    const d = book(MY_FISH)
+    d.pages![2]!.extractedLongContentValue = 'She asked many questions. Grandma wrote the ingredients on a card.'
+    const raw = letsReadRawBook(d, NOW)
+    expect(raw.raw_content).toContain('She asked many questions.')
+    expect(assertAligned(raw)).toHaveLength(base())
+  })
+})
+
 describe('repairSplitNumbers', () => {
   it('연도·경계 밀림만 잇고 수 세기·서수·시각은 두다', async () => {
     const { repairSplitNumbers } = await import('./_picture-book')
