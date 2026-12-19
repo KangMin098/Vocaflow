@@ -1,0 +1,593 @@
+{
+ "slice": "s1b",
+ "input": "scripts/play/today-prep/20261219/s1b.json",
+ "checked_at": "2026-12-19T10:49:04.828Z",
+ "pass": 76,
+ "fail": 0,
+ "skipped": 5,
+ "results": [
+  {
+   "bookId": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+   "title": "How do you want your eggs?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "81f89d13-c1cb-41e1-a392-8875b9d94950",
+   "title": "Baby Mosquito",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "title": "Trees",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+   "title": "Lost and Found",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a",
+   "title": "A Very Tall Man",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+   "title": "Everyone Eats",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "88fc47ae-f153-421b-a823-87ddef9b3117",
+   "title": "Maggy and Doris the Cat",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "89029426-c127-407f-ba7d-ab1cce075831",
+   "title": "Who Took My Shoe?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+   "title": "A house for Mouse",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
+   "title": "Lazy Anansi",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "title": "The Rainbow",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+   "title": "Knock! Knock! Knock!",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "9068c946-3273-4d20-9850-ea5a2e941174",
+   "title": "My red ball",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+   "title": "Can Duck Jump?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+   "title": "What type of teeth?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "9409cb46-cce8-4572-abbb-d423daa5a7de",
+   "title": "That’s Not Thabi, That’s a Hippopotamus",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "97fe6567-83e1-497e-9531-205a10f40e58",
+   "title": "Bobby falls",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "98c15dac-6d2c-4081-bc58-0072dd474453",
+   "title": "Selemeng's cats",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+   "title": "What Is It?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "title": "Can We Count Our Cats?",
+   "passed": false,
+   "skipped": "이미 영어 질문 파일(book-question-lines/stem/corrections)에 있는 책 — 다른 작업 진행 중",
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "a0879b4f-810c-470f-ac7d-037d25b54206",
+   "title": "Types of shoes",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "a2b28136-e43a-44f0-bba5-a86c5c6f0eb1",
+   "title": "Cheep Cheep Drip Drip",
+   "passed": true,
+   "issues": [],
+   "warnings": [
+    "연출표 초안 문장 이음이 쪽 글과 다른 쪽 8,11 — 낭독 연결 때 연출표 수정 필요"
+   ]
+  },
+  {
+   "bookId": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+   "title": "Is it salt or sugar",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+   "title": "Listen to my body",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+   "title": "Who is Faster?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "a95a8569-cf54-4828-b4ad-d1297a36dd14",
+   "title": "Buttons",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "title": "Gappu Can't Dance",
+   "passed": false,
+   "skipped": "이미 영어 질문 파일(book-question-lines/stem/corrections)에 있는 책 — 다른 작업 진행 중",
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "ad41a3ae-05e5-4069-8d56-63500541b120",
+   "title": "Animals, Animals",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+   "title": "Who is our friend?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "af176340-f002-487a-bd62-8d0fcc6c52e7",
+   "title": "I Hate Winter",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+   "title": "This is Mara's family",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024",
+   "title": "Going Places",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+   "title": "Soccer skills",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+   "title": "It Wasn’t Me!",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+   "title": "Is There Anyone Like Me?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "b610a058-76d0-46f2-af07-064fd7e37a90",
+   "title": "One fruit, two fruits",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+   "title": "Abby and Layla",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "ba9c8f31-9939-45fb-b766-a6448f316163",
+   "title": "Clever Pig",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "baddfef6-9fd9-4c2f-826d-869d0b8069d9",
+   "title": "Run, Run, Run!",
+   "passed": true,
+   "issues": [],
+   "warnings": [
+    "차단 위험: 글자 없는 쪽 9(낭독 문장이 생기지 않는다 — 원서 쪽 글 정리 필요)",
+    "연출표 초안 문장 이음이 쪽 글과 다른 쪽 9 — 낭독 연결 때 연출표 수정 필요"
+   ]
+  },
+  {
+   "bookId": "bafd3447-4b64-46a1-a924-13d8ff3049bc",
+   "title": "Fruits and Vegetables",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+   "title": "Aaloo-Maaloo-Kaaloo",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
+   "title": "Hello",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+   "title": "What’s In The Pot?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "c7232226-1e71-44fd-96ea-c6f72e323683",
+   "title": "The Bee and the Elephant",
+   "passed": true,
+   "issues": [],
+   "warnings": [
+    "연출표 초안 문장 이음이 쪽 글과 다른 쪽 7 — 낭독 연결 때 연출표 수정 필요"
+   ]
+  },
+  {
+   "bookId": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+   "title": "Can We Eat a Rainbow?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+   "title": "Keeping Clean",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+   "title": "A Beautiful Day",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "cecc5f26-cade-4f2a-9623-4c70db9330fe",
+   "title": "Woof-woof!",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "d21a7da3-4ae7-413b-bfbd-fd6659e502f1",
+   "title": "Catch That Cat!",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "title": "Let's Count Legs",
+   "passed": false,
+   "skipped": "이미 영어 질문 파일(book-question-lines/stem/corrections)에 있는 책 — 다른 작업 진행 중",
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+   "title": "My Special Hair",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+   "title": "How Do You Feel?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+   "title": "Bed-Time Stories",
+   "passed": false,
+   "skipped": "STEM 10권·승인된 책(Bed-Time Stories) — 다른 작업 진행 중",
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
+   "title": "My Egg",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+   "title": "Julia Loves Books",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+   "title": "Ga-Mohana – The Hill of Wonders",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
+   "title": "What shall I use to travel?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+   "title": "The Mango Tree",
+   "passed": false,
+   "skipped": "이미 영어 질문 파일(book-question-lines/stem/corrections)에 있는 책 — 다른 작업 진행 중",
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+   "title": "The Royal Toothache",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "title": "I Am Not Afraid!",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
+   "title": "Going to the city",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+   "title": "We Visit Siem Reap",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+   "title": "Who Ate My Hat?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+   "title": "Who's That Baby?",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "e71836df-f36a-4724-b618-a8806812fa04",
+   "title": "Disobedience!",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+   "title": "Azizi the doll",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "title": "I don’t want to go to sleep!",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "title": "Coding Is Everywhere",
+   "passed": true,
+   "issues": [],
+   "warnings": [
+    "연출표 초안 문장 이음이 쪽 글과 다른 쪽 5,17 — 낭독 연결 때 연출표 수정 필요"
+   ]
+  },
+  {
+   "bookId": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+   "title": "Annoying mosquito",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
+   "title": "\"My Fish!\" \"No, My Fish!\"",
+   "passed": true,
+   "issues": [],
+   "warnings": [
+    "연출표 초안 문장 이음이 쪽 글과 다른 쪽 1 — 낭독 연결 때 연출표 수정 필요"
+   ]
+  },
+  {
+   "bookId": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+   "title": "I Dabble, Waddle, Wiggle, Quack",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+   "title": "Our home",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+   "title": "Teacher Akinyi",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+   "title": "I Like to Read",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+   "title": "Fire",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+   "title": "Alake loves visitors",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+   "title": "Hide-and-Seek",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+   "title": "When Mama is Away",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  },
+  {
+   "bookId": "fe881492-7c15-4aaa-8670-4f6d3d79952d",
+   "title": "Face",
+   "passed": true,
+   "issues": [],
+   "warnings": []
+  }
+ ]
+}
