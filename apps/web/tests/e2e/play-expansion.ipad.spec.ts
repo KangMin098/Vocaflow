@@ -86,14 +86,20 @@ async function setup(page: Page) {
   return { errors, unexpected }
 }
 test('home controls are reachable and all thirty unit previews open beside their level', async ({ page }, info) => {
+  test.slow() // four viewports × thirty unit tiles; WebKit needs more than the default 30s.
   const observation = await setup(page)
   await mount(page, { home: true, fullMap: true, missionDays: 1 })
   for (const [width, height] of [[1440, 740], [1024, 768], [768, 1024], [390, 844]]) {
     await page.setViewportSize({ width, height })
     await expect(page.locator('.play-dock-place')).toHaveCount(6)
-    for (const button of await page.locator('.kids-home-footer nav button, .kids-start').all()) {
-      await button.click({ trial: true })
+    // Landscape pads keep one navigation edge: practice and extra tools open from More, and the profile button is the parent door.
+    const more = page.locator('.world-more')
+    if (await more.isVisible()) await more.click()
+    for (const button of await page.locator('.kids-home-footer nav button:not(.world-more), .kids-start').all()) {
+      if (await button.isVisible()) await button.click({ trial: true })
+      else expect(await button.getAttribute('aria-label')).toBe('보호자 안내')
     }
+    if (await more.isVisible()) await more.click()
     await page.getByRole('button', { name: '세계 지도 열기' }).click()
     await page.getByRole('button', { name: '소리 섬 길 보기' }).click()
     await expect(page.locator('.play-unit-tile .kids-word-art')).toHaveCount(30)
@@ -111,6 +117,8 @@ test('practice home entrances preserve the main course and six destinations', as
   const observation = await setup(page)
   await mount(page, { home: true })
   await expect(page.locator('.kids-home')).toBeVisible()
+  const more = page.locator('.world-more')
+  if (await more.isVisible()) await more.click()
   for (const label of ['자유 활동 고르기', '세 걸음 소리 도전']) {
     const button = page.getByRole('button', { name: label, exact: true })
     await expect(button).toBeInViewport(); const box = await button.boundingBox()
@@ -394,7 +402,7 @@ test('daily mission and five weekly footprints preserve the home actions', async
   await expect(page.locator('.play-mission-steps>[data-earned=true]')).toHaveCount(2)
   await expect(page.getByRole('link', { name: '오늘 코스 시작', exact: true })).toBeVisible()
   await expect.poll(() => page.locator('main img').evaluateAll(images => images.length > 0 && images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0))).toBe(true)
-  for (const control of await page.locator('.kids-home-header button,.play-expansion-dock button').all()) await expect(control).toBeInViewport()
+  for (const control of await page.locator('.kids-home-header button,.play-expansion-dock button:visible').all()) await expect(control).toBeInViewport()
   await page.screenshot({ path: info.outputPath('mission-home-two-days.png') })
   await page.getByRole('button', { name: '보호자와 프로필 보기', exact: true }).click()
   const gateWords = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉']
