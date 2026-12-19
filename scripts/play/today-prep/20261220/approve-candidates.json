@@ -75,7 +75,7 @@
    "bundle_id": "f153a9cc-7e63-41ff-8f4e-40bed69cbbf9",
    "revision": 4,
    "status": "draft",
-   "elements_sha256": "a94ebdfb2d8c5da0e27c0774e4c6269a79b9bc4c63d12bb6f3ac023581d2b762",
+   "elements_sha256": "9b953d3148ac845fdf553eaa0f51f3ee5dcbbdda7b875c9b771d7ba5bf689d6c",
    "approvable": true,
    "first_review": {
     "elements_sha256": "42d0d5e544c5fcab354b4f348502d1ca33126bfcc8eb2bac6b3dc42e25972e28",
@@ -147,7 +147,49 @@
      "details": "The page 4 choice alt text in questions 2 and 3 shortens 'Mother looks for me near the cowshed.' to 'Mother looks near the cowshed.' The meaning remains consistent with the illustration."
     }
    ],
-   "review_file": ".local/approve-candidates-20261220/e4886200-0a88-4863-9324-b004f98238be.review-v2.json"
+   "review_file": ".local/approve-candidates-20261220/e4886200-0a88-4863-9324-b004f98238be.review-v2.json",
+   "guide_removal": {
+    "decision": "2026-12-20 사용자 결정: 이끎(guide) 빼고 새 sha 로 재검수·승인 — a94ebdfb… 그대로는 savePlayBundle(submit)의 guideGateFor 가 거부(ready.page_notes.ai_confirmed_only · review.english · review.tone_safety · review.similarity · ready.voice.pip* · ready.variant.pip)",
+    "at": "2026-12-20",
+    "by": "claude-opus-5-5 (draft elements.guide 키만 제거, sha 조건 갱신, revision 4·status draft 유지)",
+    "before_sha": "a94ebdfb2d8c5da0e27c0774e4c6269a79b9bc4c63d12bb6f3ac023581d2b762",
+    "after_sha": "9b953d3148ac845fdf553eaa0f51f3ee5dcbbdda7b875c9b771d7ba5bf689d6c",
+    "removed_keys": [
+     "guide"
+    ],
+    "guide_backup": ".local/mango-approve-20261220/guide-backup.json (elements 전체 — guide 재부착용)",
+    "post_check": "sha 재계산 일치 · checkBookMaterials 0 · checkBundleAgainstBook passed",
+    "release_note": "elements.release='dev' 유지(임의 변경 금지). 승인된 6권에는 release 키가 없음(=prod). 그대로 승인되면 개발 환경 선반에만 보이고 운영 선반엔 안 보인다."
+   },
+   "third_review": {
+    "review": "ai_review",
+    "ai_model": "codex-cli 0.169.0 / gpt-6.3-astra (reasoning medium)",
+    "session_id": "01a2909a-1f21-7282-8555-c185733bff48",
+    "sandbox": "read-only",
+    "packet": ".local/approve-candidates-20261220/review-packet-v3 (+ previous-elements.json)",
+    "prompt": ".local/approve-candidates-20261220/review-prompt-v3.md",
+    "reviewed_sha": "9b953d3148ac845fdf553eaa0f51f3ee5dcbbdda7b875c9b771d7ba5bf689d6c",
+    "sha_matches_stored": true,
+    "verdict": "pass",
+    "defects": [],
+    "diff_vs_previous": {
+     "removed_keys": [
+      "guide"
+     ],
+     "added_keys": [],
+     "modified_remaining_keys": [],
+     "remaining_keys_deep_equal": true
+    },
+    "minor_notes": [
+     "evidence_gap 13: 13 of 17 individual sentence clips have pass=true without stored heard text. These comprise 8 clear and 5 story clips. The corresponding page-level evidence also contains incomplete transcripts. All four available individual heard transcripts match exactly. No concrete mismatch was found.",
+     "partial_story_coverage: Story narration is available for 2 of 6 complete pages and 5 of 12 individual sentences. Clear narration is complete."
+    ],
+    "review_file": ".local/approve-candidates-20261220/e4886200-0a88-4863-9324-b004f98238be.review-v3.json"
+   },
+   "submit_approve": {
+    "status": "pending",
+    "reason": "제작 계정 savePlayBundle(submit=true) 실행이 Claude Code 자동 모드 권한 분류기에 거부됨(2026-12-20) — 사용자 권한 필요. 관문 점검(check)은 통과: gate 없음(guide 없음) · checkBundleAgainstBook passed · 저장 sha = 재검수 sha."
+   }
   }
  ],
  "approvable": [
