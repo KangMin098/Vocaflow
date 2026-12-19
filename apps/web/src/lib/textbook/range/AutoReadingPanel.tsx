@@ -170,7 +170,7 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
       {waiting && <p>{job.canAccept ? 'AI 검수 기록을 확인한 뒤 사람 반영을 기록해 주세요. 외부 발행·학습자 공급 심사는 사람 반영 뒤 별도 절차입니다.' : '내부 파일은 지금 받을 수 있습니다. 사람 반영은 제작자와 다른 관리자 계정에서 기록합니다.'}</p>}
       {waiting && job.canAccept && <button type="button" disabled={busy} className={primary} onClick={() => send({ action: 'accept', id })}>사람 반영 기록</button>}
       {job.canManage && (working || pause) && <button type="button" disabled={busy} className={button} onClick={() => send({ action: pause ? 'resume' : 'pause', id })}>{pause ? '제작 재개' : '일시정지'}</button>}
-      {readable && job.files.length > 0 && <p className="text-xs font-semibold text-[var(--t2)]">파일 표기 · {job.fileMark || '내부용 · AI 검수 · 외부 발행 보류'}</p>}
+      {readable && job.fileMark && <p className="text-xs font-semibold text-[var(--t2)]">파일 표기 · {job.fileMark}</p>}
       {readable && (
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {Object.entries(editions).map(([key, label]) => (

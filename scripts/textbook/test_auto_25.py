@@ -155,6 +155,7 @@ class AnswerSets(Base):
         ar.WRITE(folder/state["run"]/"result.json", record, self.secret)
         self.finish(folder, state)
         self.assertIn("sha256", self.call("download", uid, file="teacher.pdf"))
+        self.assertEqual(self.call("status", uid)["fileMark"], "내부용 시안 · 권리 확인 전 · 외부 발행 보류")
         record["grading"] = "sets"
         ar.WRITE(folder/state["run"]/"result.json", record, self.secret)
         with self.assertRaises(ValueError):

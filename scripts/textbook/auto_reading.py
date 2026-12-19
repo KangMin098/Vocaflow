@@ -90,12 +90,13 @@ def public(s, actor, secret):
     # separate record for publication review and never a condition of the internal copy.
     state, label = STATES.get(s["stage"], ("", ""))
     result.update(canManage=actor==s["owner"], canAccept=actor!=s["owner"] and s["stage"]=="awaiting",
-                  files=sorted(FILES) if state else [], roles=ROLES, state=state, stateLabel=label,
-                  fileMark=FILE_MARK if state else "")
+                  files=sorted(FILES) if state else [], roles=ROLES, state=state, stateLabel=label, fileMark="")
     if state:
         directory = run_path(ROOT/s["id"],s["run"])
         record = READ(directory/"result.json",secret)
         require(digest(record)==s["digest"])
+        # Report the footer that is actually printed in this edition's files.
+        result["fileMark"] = FILE_MARK if record.get("grading")=="sets" else "내부용 시안 · 권리 확인 전 · 외부 발행 보류"
         votes = record["review"]["votes"]
         units = record["units"]
         lengths = [len(re.findall(r"[a-zA-Z]+(?:['’-][a-zA-Z]+)*",t["text"].splitlines()[0]))
