@@ -18,6 +18,8 @@ import { bundleMaterials, checkBookMaterials, type PlayBookBundleElements } from
 import { checkBundleAgainstBook } from '../../../../apps/web/src/lib/play-factory/book-shelf-server'
 import { materialReadiness, type BookQuestion } from '../../../../apps/web/src/lib/play-content/motto'
 import { bundleToTodayBook } from '../../../../apps/web/src/lib/play-content/today-book-shelf'
+// 낱말 규칙 정본 = 낭독 저장(publish.mjs)의 pageWords — 둥근 ’ 축약형을 한 낱말로(2026-12-19 고침)
+import { pageWords } from '../../../kids/voice/queue/publish.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.resolve(here, '../../../..')
@@ -53,8 +55,6 @@ for (let i = 0; i < ids.length; i += 50) {
 }
 
 const PENDING_AUDIO = 'pending:tts-not-generated'
-// = scripts/kids/voice/queue/publish.mjs pageWords
-const pageWords = (t: string) => [...new Set(t.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [])]
 const tokens = (t: string) => t.toLowerCase().match(/[a-z]+/g) ?? []
 const results = []
 for (const it of doc.items) {

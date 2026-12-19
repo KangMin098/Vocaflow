@@ -1,9 +1,9 @@
 {
  "slice": "s3",
- "checked_at": "2026-12-19T11:24:50.909Z",
- "pass": 107,
+ "checked_at": "2026-12-19T11:36:32.720Z",
+ "pass": 105,
  "fail": 0,
- "skipped": 1,
+ "skipped": 3,
  "results": [
   {
    "bookId": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
@@ -496,14 +496,8 @@
   {
    "bookId": "4922e16a-0030-4027-afeb-4843e414758a",
    "title": "Inside the World Wide Web",
-   "status": "pass",
-   "issues": [],
-   "needs_v2_numbering": true,
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "선정표 제외(quality_20261219:content_unfit · 2026-12-19 재선정 gen2) — 통합 대상 아님"
   },
   {
    "bookId": "b0041690-5994-46aa-b46f-eff9bf36173b",
@@ -913,14 +907,8 @@
   {
    "bookId": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
    "title": "The Boink Mystery",
-   "status": "pass",
-   "issues": [],
-   "needs_v2_numbering": true,
-   "missing_without_paid": [],
-   "remaining_paid": [
-    "narration",
-    "question_prompt_audio"
-   ]
+   "status": "skipped",
+   "reason": "선정표 제외(quality_20261219:content_unfit · 2026-12-19 재선정 gen2) — 통합 대상 아님"
   },
   {
    "bookId": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",

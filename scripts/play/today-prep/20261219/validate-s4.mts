@@ -14,6 +14,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bundleMaterials, checkBookMaterials, type PlayBookBundleElements } from '../../../../apps/web/src/lib/play-factory/book-bundle'
 import { materialReadiness, type BookQuestion } from '../../../../apps/web/src/lib/play-content/motto'
+// 낱말 규칙 정본 = 낭독 저장(publish.mjs)의 pageWords — 둥근 ’ 축약형을 한 낱말로(2026-12-19 고침)
+import { pageWords } from '../../../kids/voice/queue/publish.mjs'
 
 const D = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.resolve(D, '../../../..')
@@ -32,7 +34,6 @@ interface Item {
   ai_review?: { kind: string; ai_model?: string; images_viewed?: number[] }; skipped_reason?: string
 }
 
-const pageWords = (text: string) => [...new Set(text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [])]
 const eq = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 export function checkItem(it: Item): { issues: string[]; paidPending: string[] } {

@@ -21,6 +21,8 @@ import { materialReadiness, type BookQuestion } from '../../../apps/web/src/lib/
 import { bundleMaterials } from '../../../apps/web/src/lib/play-factory/book-bundle'
 import { bundleToTodayBook } from '../../../apps/web/src/lib/play-content/today-book-shelf'
 import { draftDirection, NARRATION_SCHEMA } from '../../../apps/web/src/lib/play-content/narration'
+// 낱말 규칙 정본 = 낭독 저장(publish.mjs)의 pageWords — 둥근 ’ 축약형을 한 낱말로(2026-12-19 고침)
+import { pageWords } from '../../kids/voice/queue/publish.mjs'
 
 const SLICE = 's2a'
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
@@ -48,7 +50,6 @@ interface Item {
 type Ill = { url?: string; alt?: string; idx?: number }
 
 const clean = (t: string) => t.trim().replace(/\s+/g, ' ')
-const pageWords = (text: string) => [...new Set(text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) ?? [])]
 const FAKE = (k: string) => ({ url: `https://example.invalid/${k}.wav`, sha256: '0'.repeat(64), seconds: 1 })
 
 const file = JSON.parse(fs.readFileSync(IN, 'utf8')) as { slice: string; items: Item[] }

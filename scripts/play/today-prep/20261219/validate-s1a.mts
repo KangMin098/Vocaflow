@@ -17,6 +17,8 @@ import { bundleMaterials, checkBookMaterials, type PlayBookBundleElements } from
 import { checkBundleAgainstBook } from '../../../../apps/web/src/lib/play-factory/book-shelf-server'
 import { materialReadiness, type BookQuestion } from '../../../../apps/web/src/lib/play-content/motto'
 import { bundleToTodayBook } from '../../../../apps/web/src/lib/play-content/today-book-shelf'
+// 낱말 규칙 정본 = 낭독 저장(publish.mjs)의 pageWords — 둥근 ’ 축약형을 한 낱말로(2026-12-19 고침)
+import { pageWords } from '../../../kids/voice/queue/publish.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.resolve(here, '../../../..')
@@ -66,7 +68,7 @@ for (const it of doc.items) {
   if (pw.length !== n) issues.push(`쪽별 글: ${pw.length}쪽 ≠ 글 있는 삽화 ${n}`)
   pw.forEach((p, i) => {
     if (p.page !== i + 1 || p.text !== pages[i]?.alt?.trim()) issues.push(`쪽별 글 ${p.page}: 원서 글·순번 불일치`)
-    if (JSON.stringify(p.words) !== JSON.stringify(words(p.text))) issues.push(`쪽별 글 ${p.page}: 낱말 목록 규칙 불일치`)
+    if (JSON.stringify(p.words) !== JSON.stringify(pageWords(p.text))) issues.push(`쪽별 글 ${p.page}: 낱말 목록 규칙 불일치`)
   })
   // 질문 — 앱 형식(BookQuestion)으로 바꿔 checkBookMaterials 에 넣는다
   const qs = it.questions ?? []
