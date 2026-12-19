@@ -1,6 +1,6 @@
 {
  "slice": "s2b",
- "checked_at": "2026-12-19T10:49:09.552Z",
+ "checked_at": "2026-12-19T11:20:36.396Z",
  "pass": 68,
  "fail": 0,
  "skipped": 9,
@@ -495,9 +495,7 @@
    "title": "You! Yes You!",
    "status": "pass",
    "issues": [],
-   "missing_without_paid": [
-    "patterns"
-   ],
+   "missing_without_paid": [],
    "remaining_paid": [
     "narration",
     "question_prompt_audio"

@@ -1,0 +1,5870 @@
+{
+ "slice": "s2b",
+ "review_commit": "270b53b58",
+ "kind": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "generated_at": "2026-12-19T11:20:31.386Z",
+ "note": "독립 검수(review-s2b.json) issue 를 삽화·원문을 다시 보고 반영/기각. retell 은 retell 에 쓴 모든 쪽 삽화를 열어 대조. 사람 검수 아님. DB 미반영.",
+ "summary": {
+  "books": 68,
+  "books_changed": 58,
+  "review_issues": 75,
+  "accepted": 59,
+  "rejected": 16,
+  "self_found": 2,
+  "retell_books_changed": 54,
+  "replace_candidates": 0
+ },
+ "replace_candidates": [],
+ "source_text_issues": [
+  {
+   "bookId": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+   "title": "When We Are Home",
+   "issue": "1~5쪽 끝 쪽번호 잔재 \"2/7\"~\"6/7\" — 원서 글 정정 필요(DB, 이 작업 범위 밖)."
+  },
+  {
+   "bookId": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+   "title": "When We Are Home",
+   "issue": "쪽 글 끝에 쪽 번호 잡음(2/7, 4/7)이 붙어 있다"
+  },
+  {
+   "bookId": "a2b6ac8f-e963-4452-8bae-c62e89db96be",
+   "title": "The Great Cake Contest",
+   "issue": "p1 그림 속 제목 \"Lucky loves cake.\" 이 쪽 글에서 빠져 있다"
+  },
+  {
+   "bookId": "a3f51da8-8d50-4b22-a311-ac996c5f448c",
+   "title": "Did You Steal My Chestnuts?",
+   "issue": "글 잡음: 'This is will be', 'h e realised'(띄어쓰기 깨짐)"
+  },
+  {
+   "bookId": "becf49ab-e277-42ce-a3b0-c29453997c31",
+   "title": "Rain for Nomvula",
+   "issue": "p7 글 대부분이 영어가 아닌 isiXhosa 구절"
+  },
+  {
+   "bookId": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
+   "title": "There’s an alien in my house!",
+   "issue": "p11 글은 \"army of two\" 뿐이라 그림에 보이는 키워드가 two 하나뿐."
+  },
+  {
+   "bookId": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+   "title": "26 Letter Alphabet",
+   "issue": "전 26쪽 삽화가 아이+큰 글자뿐이고 글의 낱말(ant·monkey·zebra 등) 그림이 없다."
+  },
+  {
+   "bookId": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+   "title": "Baby Giraffe and the Sun",
+   "issue": "17쪽이 19쪽 문장을 중복하고 \"20 /22\" 쪽번호 잡음, Uncle Bear/Mr. Bear 혼재 — 원서 글 정정 필요."
+  },
+  {
+   "bookId": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+   "title": "The Houses That Grew from the Earth",
+   "issue": "p12 글(흰개미가 지었다)과 달리 삽화는 빈 풀밭·블록 담장 사진이다."
+  },
+  {
+   "bookId": "f9a848e5-64a9-4c32-b8ae-db06d29a4033",
+   "title": "Best Friends",
+   "issue": "1쪽 글 \"Zindzi and Tim Tam were They did everything together.\" — \"best friends.\" 누락."
+  }
+ ],
+ "items": [
+  {
+   "bookId": "80bd46bd-8071-477f-b051-0295c1e1a014",
+   "title": "The Drawing Game",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": []
+  },
+  {
+   "bookId": "81d6bbec-84f2-4495-ae80-e98247108071",
+   "title": "Nema buys thread",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 2,
+     "decision": "accepted",
+     "reason": "11쪽 그림은 노점의 남자와 네마 — 물건(실)이 아니라 가게 장면이라 질문을 「남자에게 실을 사는 그림」으로 바꿨다. 오답 9쪽(체)·10쪽(빵)에는 사람·노점이 없다."
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[2]",
+     "before": {
+      "text": "What does Nema buy at the end?",
+      "pages": [
+       11,
+       9,
+       10
+      ],
+      "answerPage": 11,
+      "evidence": "Nema buys thread"
+     },
+     "after": {
+      "text": "Which picture shows Nema buying thread from a man?",
+      "pages": [
+       11,
+       9,
+       10
+      ],
+      "answerPage": 11,
+      "evidence": "The man is selling thread"
+     }
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "A red skirt, a needle and an empty spool of thread.",
+       "keywords": [
+        "thread",
+        "money"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Nema carries a basket of papayas to the market.",
+       "keywords": [
+        "market",
+        "papayas"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Nema buys thread from a man at a stall.",
+       "keywords": [
+        "thread",
+        "man"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "A red cloth, a needle and an empty spool.",
+       "keywords": [
+        "thread"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Nema carries a bowl of papayas on her head to the market.",
+       "keywords": [
+        "market",
+        "papayas"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Nema buys thread from a man at a stall.",
+       "keywords": [
+        "thread",
+        "man"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 2,
+       "field": "imageAlt",
+       "before": "A red skirt, a needle and an empty spool of thread.",
+       "after": "A red cloth, a needle and an empty spool.",
+       "reason": "그림은 붉은 천 조각·바늘·빈 실패. 치마인지 알 수 없다"
+      },
+      {
+       "page": 2,
+       "field": "keywords",
+       "before": "thread,money",
+       "after": "thread",
+       "reason": "그림에 돈이 없다(money 제거). 바늘에 실이 보인다"
+      },
+      {
+       "page": 5,
+       "field": "imageAlt",
+       "before": "Nema carries a basket of papayas to the market.",
+       "after": "Nema carries a bowl of papayas on her head to the market.",
+       "reason": "머리에 인 것은 바구니가 아니라 나무 그릇"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+   "title": "Tone’s Big Drop",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": []
+  },
+  {
+   "bookId": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+   "title": "Grandpa Farouk’s Garden",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 5,
+       "imageAlt": "Grandpa's garden is dry and dying.",
+       "keywords": [
+        "garden",
+        "pests"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Amir finds ladybirds and shows Grandpa his jar.",
+       "keywords": [
+        "jar",
+        "bugs"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Ladybirds, bees and flowers fill the garden.",
+       "keywords": [
+        "ladybirds",
+        "garden"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 5,
+       "imageAlt": "Grandpa's garden is dry and dying.",
+       "keywords": [
+        "garden",
+        "plants"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Amir finds ladybirds and shows Grandpa his jar.",
+       "keywords": [
+        "jar",
+        "bugs"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Ladybirds, bees and flowers fill the garden.",
+       "keywords": [
+        "ladybirds",
+        "garden"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 5,
+       "field": "keywords",
+       "before": "garden,pests",
+       "after": "garden,plants",
+       "reason": "그림에 해충이 보이지 않는다. 마른 화분·식물은 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "87dd160c-4b51-45f1-ba6c-ee1c8243eb51",
+   "title": "It's All the Cat's Fault!",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "본문에서 탓하는 대상은 cat 뿐 — slot 을 cat 하나로."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "It's all the ___'s fault!",
+       "slot": [
+        "cat",
+        "dog",
+        "monkey"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "It's all the ___'s fault!",
+       "slot": [
+        "cat"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "The boy carries a ladder to the tree with the cat.",
+       "keywords": [
+        "tree",
+        "ladder"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "The monkey eats the food in the kitchen.",
+       "keywords": [
+        "monkey",
+        "food"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "The dog bites the boy's homework book.",
+       "keywords": [
+        "dog",
+        "homework"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "The boy carries a ladder to the tree with the cat.",
+       "keywords": [
+        "tree",
+        "ladder"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "The monkey eats the food. Jars and pots are spilled.",
+       "keywords": [
+        "monkey",
+        "food"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "The dog bites the boy's homework book.",
+       "keywords": [
+        "dog",
+        "homework"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 5,
+       "field": "imageAlt",
+       "before": "The monkey eats the food in the kitchen.",
+       "after": "The monkey eats the food. Jars and pots are spilled.",
+       "reason": "부엌은 글에 없음. 그림은 쏟아진 병·냄비·양파 사이에서 먹는 원숭이"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+   "title": "When We Are Home",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "page_words",
+     "index": null,
+     "decision": "rejected",
+     "reason": "쪽 글은 DB 원서 글과 글자 그대로 같아야 한다(검증기 규칙·DB 쓰기 금지). 꼬리 \"n/7\" 은 원문 문제로 source_text_issue 에 넘긴다."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "tea 는 냄새가 아니라 sip tea — slot 에서 뺐다."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "Our home smells like ___.",
+       "slot": [
+        "flowers",
+        "jackfruit",
+        "tea"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "Our home smells like ___.",
+       "slot": [
+        "flowers",
+        "jackfruit"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Anaideo makes til pitha in the kitchen.",
+       "keywords": [
+        "kitchen"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "Ma weaves on the loom while two children wrestle.",
+       "keywords": [
+        "ma",
+        "loom"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "A family waits by flood water near their home.",
+       "keywords": [
+        "home"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Anaideo makes til pitha in the kitchen.",
+       "keywords": [
+        "kitchen"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "Ma weaves on the loom while two children wrestle.",
+       "keywords": [
+        "loom",
+        "wrestle"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "A family waits on dry land. Their home is under water.",
+       "keywords": [
+        "home"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 3,
+       "field": "keywords",
+       "before": "ma,loom",
+       "after": "loom,wrestle",
+       "reason": "'ma' 대신 그림에 보이는 동작(두 아이 씨름)"
+      },
+      {
+       "page": 6,
+       "field": "imageAlt",
+       "before": "A family waits by flood water near their home.",
+       "after": "A family waits on dry land. Their home is under water.",
+       "reason": "집은 물에 잠겨 지붕만 보이고 가족은 높은 땅에 있다(near their home 부정확)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "88e1b262-12cf-439e-a051-f388be3c40d8",
+   "title": "Avani and the Pea Plant",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "Avani holds a bowl of dried peas.",
+       "keywords": [
+        "pea",
+        "bowl"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "An earthworm looks at the pea on the ground.",
+       "keywords": [
+        "earthworm",
+        "hole"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Avani and Amma look at the pea plant.",
+       "keywords": [
+        "pea",
+        "plant"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "Avani holds a bowl of dried peas.",
+       "keywords": [
+        "pea",
+        "bowl"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "An earthworm looks at the pea on the ground.",
+       "keywords": [
+        "earthworm",
+        "pea"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Avani and Amma look at the pea plant.",
+       "keywords": [
+        "pea",
+        "plant"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 6,
+       "field": "keywords",
+       "before": "earthworm,hole",
+       "after": "earthworm,pea",
+       "reason": "구멍은 그림에 안 보인다. 지렁이와 완두콩은 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+   "title": "Topsy Turvy",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 3,
+       "imageAlt": "The cot climbs up the wall and the clock grows tall.",
+       "keywords": [
+        "cot",
+        "clock"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "The fan is a purple octopus.",
+       "keywords": [
+        "fan",
+        "octopus"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "The magic man puts the room back in order.",
+       "keywords": [
+        "room"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 3,
+       "imageAlt": "The cot climbs up the wall and the clock grows tall.",
+       "keywords": [
+        "cot",
+        "clock"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "The fan is a purple octopus. A doll eats rice.",
+       "keywords": [
+        "octopus",
+        "doll"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "The magic man puts the room back in order.",
+       "keywords": [
+        "room"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 6,
+       "field": "imageAlt",
+       "before": "The fan is a purple octopus.",
+       "after": "The fan is a purple octopus. A doll eats rice.",
+       "reason": "오른쪽 칸에 접시를 든 인형이 보인다(글과 일치)"
+      },
+      {
+       "page": 6,
+       "field": "keywords",
+       "before": "fan,octopus",
+       "after": "octopus,doll",
+       "reason": "선풍기 모습은 안 보이고 문어가 보인다. 인형 추가"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "8e39e46a-c228-4a3e-ae32-beea952019a8",
+   "title": "Auntie Boi’s Gift",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "A yellow car and a seatbelt picture.",
+       "keywords": [
+        "gift",
+        "post",
+        "office"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Rea shakes the box with the gift.",
+       "keywords": [
+        "box"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Two Maasai dolls in the open box.",
+       "keywords": [
+        "dolls"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "A yellow car. Hands fasten a seatbelt.",
+       "keywords": [
+        "seatbelts"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "A girl shakes the box.",
+       "keywords": [
+        "box",
+        "shakes"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Two Maasai dolls in the open box.",
+       "keywords": [
+        "dolls"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 2,
+       "field": "imageAlt",
+       "before": "A yellow car and a seatbelt picture.",
+       "after": "A yellow car. Hands fasten a seatbelt.",
+       "reason": "그림은 노란 차와 안전띠 채우는 손"
+      },
+      {
+       "page": 2,
+       "field": "keywords",
+       "before": "gift,post,office",
+       "after": "seatbelts",
+       "reason": "gift/post/office 는 그림에 없다. 안전띠는 보인다"
+      },
+      {
+       "page": 9,
+       "field": "imageAlt",
+       "before": "Rea shakes the box with the gift.",
+       "after": "A girl shakes the box.",
+       "reason": "이 쪽 글에서 상자를 흔드는 것은 Kopano, 냄새 맡는 것은 Rea 라 그림 속 소녀 이름을 단정할 수 없다"
+      },
+      {
+       "page": 9,
+       "field": "keywords",
+       "before": "box",
+       "after": "box,shakes",
+       "reason": "SHAKE! 표시와 흔드는 동작이 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+   "title": "Where is the kitten?",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": []
+  },
+  {
+   "bookId": "97e546ff-c82b-4da0-8bce-675718f87812",
+   "title": "Brave Bora",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Bora and Baba sit at the clinic.",
+       "keywords": [
+        "clinic",
+        "baba"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "The doctor gives the toy monkey an injection.",
+       "keywords": [
+        "doctor",
+        "injection"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Bora holds a red lollipop.",
+       "keywords": [
+        "lollipop",
+        "brave"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Bora and Baba sit at the clinic.",
+       "keywords": [
+        "clinic",
+        "baba"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "The doctor gives the toy monkey an injection.",
+       "keywords": [
+        "doctor",
+        "injection"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Bora holds a red lollipop.",
+       "keywords": [
+        "lollipop",
+        "red"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 12,
+       "field": "keywords",
+       "before": "lollipop,brave",
+       "after": "lollipop,red",
+       "reason": "'brave' 는 그림에 안 보이는 추상어. 붉은 막대사탕이 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "98f28883-74ec-4356-8666-dc444f22f4ab",
+   "title": "Why Hippos Have No Hair",
+   "review_verdict": "major",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "삽화 확인: 1쪽은 강가의 토끼 혼자, 2쪽은 강가에서 풀 먹는 하마, 7쪽은 물속 하마. \"Who is walking\" 은 하마도 걷는(stroll) 장면이라 모호 — 토끼로 못박았다. 2·7쪽에는 토끼가 없다."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted(self)",
+     "reason": "본문에서 \"walking by the riverside\" 는 Rabbit 뿐(Hippo 는 going for a stroll) — Hippo 를 slot 에서 뺐다."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "decision": "rejected",
+     "reason": "talkKo 가 이미 \"토끼는 어떻게 했으면 좋았을까요?\" 로 토끼 행동을 되묻는다. 120자 제한 안에서 추가 문장 없이 유지."
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[0]",
+     "before": {
+      "text": "Who is walking by the riverside?",
+      "pages": [
+       2,
+       1,
+       7
+      ],
+      "answerPage": 1,
+      "evidence": "Rabbit was walking"
+     },
+     "after": {
+      "text": "Which picture shows Rabbit walking by the riverside?",
+      "pages": [
+       2,
+       1,
+       7
+      ],
+      "answerPage": 1,
+      "evidence": "Rabbit was walking by the riverside"
+     }
+    },
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "___ was walking by the riverside.",
+       "slot": [
+        "Rabbit",
+        "Hippo"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "___ was walking by the riverside.",
+       "slot": [
+        "Rabbit"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 3,
+       "imageAlt": "Hippo steps on Rabbit's foot while eating grass.",
+       "keywords": [
+        "hippo",
+        "rabbit",
+        "foot"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "Hippo runs from the fire.",
+       "keywords": [
+        "fire",
+        "hair"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Hippo goes into the water.",
+       "keywords": [
+        "water",
+        "hair"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 3,
+       "imageAlt": "Hippo steps on Rabbit's foot while eating grass.",
+       "keywords": [
+        "hippo",
+        "rabbit",
+        "foot"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "Hippo runs from the fire.",
+       "keywords": [
+        "fire",
+        "hair"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Hippo cries in the water. Her hair is gone.",
+       "keywords": [
+        "water",
+        "cry"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 7,
+       "field": "imageAlt",
+       "before": "Hippo goes into the water.",
+       "after": "Hippo cries in the water. Her hair is gone.",
+       "reason": "눈물 흘리는 털 없는 하마가 물속에 있다"
+      },
+      {
+       "page": 7,
+       "field": "keywords",
+       "before": "water,hair",
+       "after": "water,cry",
+       "reason": "그림에 털이 없다(hair 제거), 우는 모습은 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "9940464d-4438-4ed5-bb1e-23a3f586c95e",
+   "title": "Get Down, Rocky!",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "본문 \"Rocky wanted to eat the ___\" 는 banana leaves·boxes 뿐. rooster 제거."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "Rocky wanted to eat the ___.",
+       "slot": [
+        "banana leaves",
+        "boxes",
+        "rooster"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "Rocky wanted to eat the ___.",
+       "slot": [
+        "banana leaves",
+        "boxes"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "p13 삽화(retell_sheet)를 직접 열어 확인함: 긴 주황 깃털의 극락조와 갈색 새가 가지에 앉아 있다. alt·keywords(feathers) 모두 그림·글과 맞는다",
+     "problem": "p13 삽화가 없어 alt 를 대조할 수 없다는 지적"
+    }
+   ],
+   "changes": []
+  },
+  {
+   "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+   "title": "The Dream Pillow",
+   "review_verdict": "minor",
+   "review_issue_count": 4,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 2,
+     "decision": "accepted",
+     "reason": "삽화 확인: 4쪽 침대에서 엄마에게 말하는 아이, 3쪽 이불 속 아이 혼자, 10쪽 빈 방. 장면형 질문으로 바꿨다(근거 \"I tell Mama\")."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 1,
+     "decision": "accepted",
+     "reason": "본문 그대로 \"I tell Mama about Pirate and Tree and Bear.\" · \"Can I put the stories in my pillow?\" 로 바꿨다."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "decision": "accepted",
+     "reason": "본문은 베개 \"속\"(tuck it inside the pillow) — missionKo 정정."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p2 그림에 해적 인형·칼·망고나무·침대 속 아이만 있고 곰 인형은 없다. pirate,sword 로 교체",
+     "problem": "p2 keywords teddy 는 그림에 없다"
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[2]",
+     "before": {
+      "text": "Who does the child tell about the dream?",
+      "pages": [
+       4,
+       3,
+       10
+      ],
+      "answerPage": 4,
+      "evidence": "I tell Mama"
+     },
+     "after": {
+      "text": "Which picture shows the child telling Mama?",
+      "pages": [
+       4,
+       3,
+       10
+      ],
+      "answerPage": 4,
+      "evidence": "I tell Mama"
+     }
+    },
+    {
+     "field": "allowed_sentences",
+     "before": [
+      "The pirate puppet waves his sword.",
+      "I tell Mama about the dream.",
+      "A dream is a story.",
+      "We put stories in my pillow."
+     ],
+     "after": [
+      "The pirate puppet waves his sword.",
+      "I tell Mama about Pirate and Tree and Bear.",
+      "A dream is a story.",
+      "Can I put the stories in my pillow?"
+     ]
+    },
+    {
+     "field": "guardian",
+     "before": {
+      "talkKo": "밤에 무서운 꿈을 꾼 적이 있나요? 꿈은 '베개 속 이야기'라는 생각을 함께 나눠 보세요.",
+      "missionKo": "좋아하는 이야기를 그림이나 한 줄 글로 적어 접은 뒤 베개 밑에 넣어 보세요."
+     },
+     "after": {
+      "talkKo": "밤에 무서운 꿈을 꾼 적이 있나요? 꿈은 '베개 속 이야기'라는 생각을 함께 나눠 보세요.",
+      "missionKo": "좋아하는 이야기를 그림이나 한 줄 글로 적어 접은 뒤 베개 속(또는 곁)에 넣어 보세요."
+     }
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "A pirate puppet waves his sword at night.",
+       "keywords": [
+        "pirate",
+        "teddy"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Mama talks to the child about the bad dream.",
+       "keywords": [
+        "dream"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Hands tuck a paper story into the pillow.",
+       "keywords": [
+        "pillow",
+        "paper"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "A pirate puppet waves his sword at night.",
+       "keywords": [
+        "pirate",
+        "sword"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "The child points at the tree and tells Mama.",
+       "keywords": [
+        "mama",
+        "tree"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Hands tuck a paper story into the pillow.",
+       "keywords": [
+        "pillow",
+        "paper"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 2,
+       "field": "keywords",
+       "before": "pirate,teddy",
+       "after": "pirate,sword",
+       "reason": "그림에 곰 인형이 없다(해적 인형·칼·나무·침대 속 아이)"
+      },
+      {
+       "page": 4,
+       "field": "page",
+       "before": "5",
+       "after": "4",
+       "reason": "p5 는 Mama 가 글에 없고 키워드 dream 이 그림에 안 보인다. p4 는 침대의 아이가 나무를 가리키며 엄마에게 말하는 장면"
+      },
+      {
+       "page": 4,
+       "field": "imageAlt",
+       "before": "Mama talks to the child about the bad dream.",
+       "after": "The child points at the tree and tells Mama.",
+       "reason": "p4 그림 근거"
+      },
+      {
+       "page": 4,
+       "field": "keywords",
+       "before": "dream",
+       "after": "mama,tree",
+       "reason": "p4 글의 Mama·Tree, 그림에 엄마와 나무가 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "a2b6ac8f-e963-4452-8bae-c62e89db96be",
+   "title": "The Great Cake Contest",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p8 그림은 턱을 괸 럭키와 재료 목록뿐 가족 없음. 제안된 ideas 도 추상어라 쪽을 p10(무너지는 케이크)으로 교체",
+     "problem": "p8 keywords family 가 그림에 없다"
+    }
+   ],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Lucky reads about the cake contest.",
+       "keywords": [
+        "cake"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Lucky thinks about what cake to bake.",
+       "keywords": [
+        "family"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Lucky holds the winner's cup.",
+       "keywords": [
+        "winner"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A boy reads a newspaper. He thinks about cake.",
+       "keywords": [
+        "thinks"
+       ]
+      },
+      {
+       "page": 10,
+       "imageAlt": "A very big, tall cake wobbles and falls.",
+       "keywords": [
+        "cake",
+        "fall"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Lucky holds the winner's cup.",
+       "keywords": [
+        "winner"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "Lucky reads about the cake contest.",
+       "after": "A boy reads a newspaper. He thinks about cake.",
+       "reason": "p1 쪽 글에 Lucky 이름이 없다(그림 속 제목에만 있음). 신문 읽는 소년과 생각 풍선"
+      },
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "cake",
+       "after": "thinks",
+       "reason": "케이크 그림은 없다. 생각 풍선이 보인다"
+      },
+      {
+       "page": 10,
+       "field": "page",
+       "before": "8",
+       "after": "10",
+       "reason": "p8 은 가족이 안 보이고 생각하는 얼굴뿐. p10 은 거대한 케이크가 기울며 무너지는 장면(가운데 흐름)"
+      },
+      {
+       "page": 10,
+       "field": "imageAlt",
+       "before": "Lucky thinks about what cake to bake.",
+       "after": "A very big, tall cake wobbles and falls.",
+       "reason": "p10 그림 근거"
+      },
+      {
+       "page": 10,
+       "field": "keywords",
+       "before": "family",
+       "after": "cake,fall",
+       "reason": "케이크와 무너지는 동작이 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "a307dc4e-b92d-44e1-bea1-0c6cb298294e",
+   "title": "Who Threw the Shoe?",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "\"Is this yours, ___?\" 는 frog 에만 본문 그대로."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "Is this yours, ___?",
+       "slot": [
+        "frog",
+        "ostrich",
+        "snake"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "Is this yours, ___?",
+       "slot": [
+        "frog"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "A shoe hits Crocodile on the head.",
+       "keywords": [
+        "shoe",
+        "crocodile"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Crocodile shows the shoe to Snake.",
+       "keywords": [
+        "snake",
+        "feet"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Lion asks Crocodile about a shoe.",
+       "keywords": [
+        "lion",
+        "shoe"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A shoe hits Crocodile on the head.",
+       "keywords": [
+        "shoe",
+        "crocodile"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Crocodile shows the shoe to Snake.",
+       "keywords": [
+        "snake",
+        "shoe"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Lion asks Crocodile about a shoe.",
+       "keywords": [
+        "lion",
+        "shoe"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 9,
+       "field": "keywords",
+       "before": "snake,feet",
+       "after": "snake,shoe",
+       "reason": "뱀은 발이 없다는 장면이라 feet 는 그림에 없다. 악어가 든 신발이 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "a3f51da8-8d50-4b22-a311-ac996c5f448c",
+   "title": "Did You Steal My Chestnuts?",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "A big tree with a hollow home.",
+       "keywords": [
+        "chestnuts",
+        "tree"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "Squirrel looks into the beehive.",
+       "keywords": [
+        "beehive"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Chestnuts lie by the hole near Mole's house.",
+       "keywords": [
+        "hole",
+        "chestnuts"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A big tree with a hollow home.",
+       "keywords": [
+        "tree",
+        "hollow"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "Squirrel looks into the beehive.",
+       "keywords": [
+        "beehive"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Chestnuts lie by the hole near Mole's house.",
+       "keywords": [
+        "hole",
+        "chestnuts"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "chestnuts,tree",
+       "after": "tree,hollow",
+       "reason": "그림에 밤이 보이지 않는다. 나무 구멍과 작은 집들이 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "a6811909-b026-4dc1-9369-02ec2988f750",
+   "title": "A trip to the tap",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 2,
+     "decision": "accepted",
+     "reason": "삽화 확인: 11쪽 왼쪽 위 모서리에 작은 분홍 양동이 장식. 분홍 양동이·가방이 없는 2쪽(길에서 뛰는 아이들)으로 교체. 선택지 8·2·5."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "\"She paints it ___\" 는 pink 뿐(yellow·blue 는 \"paints their buckets\")."
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[2]",
+     "before": {
+      "text": "Which picture shows the new pink bucket?",
+      "pages": [
+       8,
+       11,
+       5
+      ],
+      "answerPage": 8,
+      "evidence": "paints it pink"
+     },
+     "after": {
+      "text": "Which picture shows the new pink bucket?",
+      "pages": [
+       8,
+       2,
+       5
+      ],
+      "answerPage": 8,
+      "evidence": "paints it pink"
+     }
+    },
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "She paints it ___.",
+       "slot": [
+        "pink",
+        "yellow",
+        "blue"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "She paints it ___.",
+       "slot": [
+        "pink"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Oluhle and Mama get ready to fetch water.",
+       "keywords": [
+        "water",
+        "mama"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "Oluhle is sad. She can't find her bucket.",
+       "keywords": [
+        "bucket"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "A pink bucket made from a bottle.",
+       "keywords": [
+        "bucket",
+        "pink"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Oluhle and Mama get ready to fetch water.",
+       "keywords": [
+        "mama"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "Oluhle is sad. She can't find her bucket.",
+       "keywords": [
+        "bucket"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "A pink bucket made from a bottle.",
+       "keywords": [
+        "bucket",
+        "pink"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "water,mama",
+       "after": "mama",
+       "reason": "물은 그림에 안 보인다(빈 양동이). 엄마는 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+   "title": "Khalai talks to plants",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 2,
+     "decision": "accepted",
+     "reason": "삽화 확인: 7쪽 풀밭에 작은 노란 꽃. 꽃이 없는 8쪽(오렌지 가지와 얼굴)으로 교체. 선택지 8·6·4."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "decision": "accepted(self)",
+     "reason": "삽화 확인: Q1 오답 1쪽도 풀밭에 선 칼라이라 \"풀\" 대상이 보인다. 풀이 없는 2쪽(오렌지나무)으로 교체. 선택지 2·3·8."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "\"grow big\" 은 orange tree 뿐(grass 는 grow greener, tree 는 put out big branches)."
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[0]",
+     "before": {
+      "text": "Which picture shows Khalai talking to the grass?",
+      "pages": [
+       6,
+       3,
+       1
+      ],
+      "answerPage": 3,
+      "evidence": "talks to the grass"
+     },
+     "after": {
+      "text": "Which picture shows Khalai talking to the grass?",
+      "pages": [
+       2,
+       3,
+       8
+      ],
+      "answerPage": 3,
+      "evidence": "talks to the grass"
+     }
+    },
+    {
+     "field": "questions[2]",
+     "before": {
+      "text": "Which picture shows the flowers?",
+      "pages": [
+       7,
+       6,
+       4
+      ],
+      "answerPage": 4,
+      "evidence": "flowers"
+     },
+     "after": {
+      "text": "Which picture shows the flowers?",
+      "pages": [
+       8,
+       6,
+       4
+      ],
+      "answerPage": 4,
+      "evidence": "flowers"
+     }
+    },
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "Please ___, grow big.",
+       "slot": [
+        "orange tree",
+        "tree",
+        "grass"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "Please ___, grow big.",
+       "slot": [
+        "orange tree"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "a8d094fe-f44c-481b-aa70-d0bddce6214b",
+   "title": "Colorful Birds",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "원본 p1 에서 붓을 들고 흰 새들에게 뻗은 모습 확인. 붓을 든 장면으로 수정",
+     "problem": "p1 alt 'Grandfather Magic waves' 가 그림과 다르다"
+    }
+   ],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "All the birds are white. Grandfather Magic waves.",
+       "keywords": [
+        "birds",
+        "white"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "Colours mix as the birds fight.",
+       "keywords": [
+        "orange",
+        "oriole"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Birds of many colours on a rainbow.",
+       "keywords": [
+        "colours"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Grandfather Magic holds a brush. All the birds are white.",
+       "keywords": [
+        "birds",
+        "white"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "Colours mix as the birds fight.",
+       "keywords": [
+        "orange",
+        "oriole"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Birds of many colours on a rainbow.",
+       "keywords": [
+        "colours"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "All the birds are white. Grandfather Magic waves.",
+       "after": "Grandfather Magic holds a brush. All the birds are white.",
+       "reason": "p1 원본 확대: 할아버지가 물감 떨어지는 붓을 들고 있고 손 흔드는 장면이 아니다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
+   "title": "African Day at my School",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": []
+  },
+  {
+   "bookId": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+   "title": "Akai's special mat",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": null,
+     "decision": "rejected",
+     "reason": "문형은 선택 재료다. 본문에서 아이가 바꿔 말할 수 있는 반복 틀을 찾지 못해 의도적으로 비워 둔다."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "깔개 위 잠든 아이는 소녀 크기이며 글은 little girl. little Akai 로 수정",
+     "problem": "p1 alt 'baby Akai' 가 그림·글과 다르다"
+    }
+   ],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Mother puts baby Akai to sleep on the mat.",
+       "keywords": [
+        "mat"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Akai is lost among the rocks.",
+       "keywords": [
+        "lost",
+        "hills"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Akai follows a small blue bird.",
+       "keywords": [
+        "bird"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Mother puts little Akai to sleep on the mat.",
+       "keywords": [
+        "mat"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Akai is lost among the rocks.",
+       "keywords": [
+        "lost",
+        "hills"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Akai follows a small blue bird.",
+       "keywords": [
+        "bird"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "Mother puts baby Akai to sleep on the mat.",
+       "after": "Mother puts little Akai to sleep on the mat.",
+       "reason": "그림은 무늬 깔개 위에 잠든 어린 소녀(아기 아님), 글도 little girl"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+   "title": "Akadeli's Lucky Day",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "네 소녀가 빈 바구니를 들고 손잡고 강을 건넌다. 제안 'girls' 는 쪽 글에 없어 'hands'(held hands)로 대체",
+     "problem": "p1 keywords fruits 가 그림에 없다"
+    }
+   ],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Four girls hold hands in the river.",
+       "keywords": [
+        "river",
+        "fruits"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Akadeli grabs a big fish in the water.",
+       "keywords": [
+        "fish"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Akadeli comes home with a bull.",
+       "keywords": [
+        "bull",
+        "home"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Four girls hold hands in the river.",
+       "keywords": [
+        "river",
+        "hands"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Akadeli grabs a big fish in the water.",
+       "keywords": [
+        "fish"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Akadeli comes home with a bull.",
+       "keywords": [
+        "bull",
+        "home"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "river,fruits",
+       "after": "river,hands",
+       "reason": "과일은 그림에 없다(빈 바구니). 손잡고 강을 건너는 모습. 'girls' 는 쪽 글에 없어 hands 사용"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "b1f9c641-444c-4a05-8f15-bb9b6e94693b",
+   "title": "All About Nepal",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "\"A ___ came dancing\" 는 cow 뿐(monal 은 \"A dancing monal joined the stage\")."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 4,
+     "decision": "accepted",
+     "reason": "본문 p14 \"Sonu stood up with her parents\" 로 교체."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "A ___ came dancing.",
+       "slot": [
+        "cow",
+        "monal"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "A ___ came dancing.",
+       "slot": [
+        "cow"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "allowed_sentences",
+     "before": [
+      "Sonu watched a play.",
+      "Two children played the drum.",
+      "A cow came dancing.",
+      "A girl raised the flag of Nepal.",
+      "Everyone sang the national anthem."
+     ],
+     "after": [
+      "Sonu watched a play.",
+      "Two children played the drum.",
+      "A cow came dancing.",
+      "A girl raised the flag of Nepal.",
+      "Sonu stood up with her parents."
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "A boy and a girl play the damphu drum.",
+       "keywords": [
+        "drum"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "A girl raises the flag of Nepal.",
+       "keywords": [
+        "flag"
+       ]
+      },
+      {
+       "page": 14,
+       "imageAlt": "Sonu stands and sings with her parents.",
+       "keywords": [
+        "sonu",
+        "singing"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "A boy and a girl play the damphu drum.",
+       "keywords": [
+        "drum"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "A girl raises the flag of Nepal.",
+       "keywords": [
+        "flag"
+       ]
+      },
+      {
+       "page": 14,
+       "imageAlt": "Sonu stands up with her parents.",
+       "keywords": [
+        "stood",
+        "parents"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 14,
+       "field": "imageAlt",
+       "before": "Sonu stands and sings with her parents.",
+       "after": "Sonu stands up with her parents.",
+       "reason": "서 있는 가족은 보이나 노래하는 모습은 분명하지 않다"
+      },
+      {
+       "page": 14,
+       "field": "keywords",
+       "before": "sonu,singing",
+       "after": "stood,parents",
+       "reason": "singing 은 그림으로 확인 불가. 일어선 부모와 아이는 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+   "title": "Mina and the Birthday Dress",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "Mina and Mum walk to the shops.",
+       "keywords": [
+        "shops",
+        "dress"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "Mina folds her arms.",
+       "keywords": [
+        "pink",
+        "dress"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Mina raises her arms, happy.",
+       "keywords": [
+        "yellow"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "Mina and Mum walk to the shops.",
+       "keywords": [
+        "shops",
+        "mum"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "Mina folds her arms.",
+       "keywords": [
+        "folds",
+        "arms"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Mina raises her arms, happy.",
+       "keywords": [
+        "yellow"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 2,
+       "field": "keywords",
+       "before": "shops,dress",
+       "after": "shops,mum",
+       "reason": "생일 드레스는 그림에 없다. 가게 앞을 걷는 엄마가 보인다"
+      },
+      {
+       "page": 6,
+       "field": "keywords",
+       "before": "pink,dress",
+       "after": "folds,arms",
+       "reason": "분홍 드레스는 그림에 없다. 팔짱 낀 모습이 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "b3faaf04-b3c3-45d7-be61-9850a3de9479",
+   "title": "Maddy Moona’s Menagerie",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "allowed_sentences",
+     "index": 2,
+     "decision": "accepted",
+     "reason": "\"An elephant is too big.\" 는 근거 없음 — 본문 \"I’m going to get an elephant.\" 으로."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "삽화 확인: 3쪽 욕조 속 악어, 2쪽 코끼리, 9쪽 기린. 가정형 대신 장면형으로."
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[0]",
+     "before": {
+      "text": "Which animal would live in the bathtub?",
+      "pages": [
+       2,
+       3,
+       9
+      ],
+      "answerPage": 3,
+      "evidence": "bathtub"
+     },
+     "after": {
+      "text": "Which picture shows the crocodile in the bathtub?",
+      "pages": [
+       2,
+       3,
+       9
+      ],
+      "answerPage": 3,
+      "evidence": "bathtub"
+     }
+    },
+    {
+     "field": "allowed_sentences",
+     "before": [
+      "Maddy is turning five.",
+      "Maddy wants a pet.",
+      "An elephant is too big.",
+      "Maddy gets a dog.",
+      "Bandit is her best pet."
+     ],
+     "after": [
+      "Maddy is turning five.",
+      "Maddy wants a pet.",
+      "I'm going to get an elephant.",
+      "Maddy gets a dog.",
+      "Bandit is her best pet."
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Maddy has a birthday party.",
+       "keywords": [
+        "pet"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Maddy and a big lion.",
+       "keywords": [
+        "lion"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Maddy hugs her dog Bandit.",
+       "keywords": [
+        "bandit"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "A girl rides an elephant. The elephant sneezes.",
+       "keywords": [
+        "elephant",
+        "ride",
+        "sneeze"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Maddy and a big lion.",
+       "keywords": [
+        "lion"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "A girl hugs her dog, Bandit.",
+       "keywords": [
+        "bandit",
+        "pup"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 2,
+       "field": "page",
+       "before": "1",
+       "after": "2",
+       "reason": "p1 은 생일 장면뿐이라 pet 등 글 낱말이 그림에 없다. p2 는 코끼리를 타고 재채기하는 장면(첫 애완동물 후보)"
+      },
+      {
+       "page": 2,
+       "field": "imageAlt",
+       "before": "Maddy has a birthday party.",
+       "after": "A girl rides an elephant. The elephant sneezes.",
+       "reason": "p2 쪽 글에 Maddy 이름이 없어 A girl"
+      },
+      {
+       "page": 2,
+       "field": "keywords",
+       "before": "pet",
+       "after": "elephant,ride,sneeze",
+       "reason": "코끼리·타기·재채기 모두 보인다"
+      },
+      {
+       "page": 12,
+       "field": "imageAlt",
+       "before": "Maddy hugs her dog Bandit.",
+       "after": "A girl hugs her dog, Bandit.",
+       "reason": "p12 쪽 글에 Maddy 이름이 없다"
+      },
+      {
+       "page": 12,
+       "field": "keywords",
+       "before": "bandit",
+       "after": "bandit,pup",
+       "reason": "강아지가 보인다(글 pup)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+   "title": "The Walking Mountain",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "Sand covers the camel. Only two humps show.",
+       "keywords": [
+        "sand",
+        "humps"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Two frogs have a picnic on the humps in the lake.",
+       "keywords": [
+        "lake",
+        "frogs"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "The camel stands up and the mice jump off.",
+       "keywords": [
+        "mountain"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "Sand covers the camel. Only two humps show.",
+       "keywords": [
+        "sand",
+        "humps"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Two frogs have a picnic on the humps in the lake.",
+       "keywords": [
+        "lake",
+        "frogs"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "The camel stands up and the mice jump off.",
+       "keywords": [
+        "camel",
+        "mice"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 12,
+       "field": "keywords",
+       "before": "mountain",
+       "after": "camel,mice",
+       "reason": "눈 덮인 산은 그림에 없다. 낙타와 뛰어내리는 생쥐 둘이 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "becf49ab-e277-42ce-a3b0-c29453997c31",
+   "title": "Rain for Nomvula",
+   "review_verdict": "major",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "삽화 확인: 2쪽 유리병에서 컵으로 물을 따르고 컵·물병이 놓인 장면, 1쪽은 양동이 물을 대야에 붓는 장면(물 붓기 중복). 1쪽을 물이 없는 6쪽(창가에서 턱 괸 아이)으로 바꾸고 질문을 \"마실 물\" 로. 선택지 2·5·6, 근거 \"drink cold water\"."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 1,
+     "decision": "accepted",
+     "reason": "scarce 는 2단계에 어렵다 — 본문 \"I’m thirsty\" 근거 \"Nomvula is thirsty.\" 로."
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[0]",
+     "before": {
+      "text": "Which picture shows Nomvula pouring water to drink?",
+      "pages": [
+       1,
+       2,
+       5
+      ],
+      "answerPage": 2,
+      "evidence": "drink cold water"
+     },
+     "after": {
+      "text": "Which picture shows Nomvula getting a cold drink?",
+      "pages": [
+       2,
+       5,
+       6
+      ],
+      "answerPage": 2,
+      "evidence": "drink cold water"
+     }
+    },
+    {
+     "field": "allowed_sentences",
+     "before": [
+      "It is hot.",
+      "Water is scarce.",
+      "It is raining.",
+      "The vegetables are growing.",
+      "Nomvula plays in the rain."
+     ],
+     "after": [
+      "It is hot.",
+      "Nomvula is thirsty.",
+      "It is raining.",
+      "The vegetables are growing.",
+      "Nomvula plays in the rain."
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Nomvula pours water into a basin.",
+       "keywords": [
+        "water",
+        "hot"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "Rain fills the buckets near the vegetables.",
+       "keywords": [
+        "vegetables",
+        "buckets"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Nomvula dances in the rain.",
+       "keywords": [
+        "rain",
+        "play"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Nomvula pours water into a basin.",
+       "keywords": [
+        "water"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "Rain fills the buckets near the vegetables.",
+       "keywords": [
+        "vegetables",
+        "buckets"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "A girl plays and splashes in the rain.",
+       "keywords": [
+        "rain",
+        "play"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "water,hot",
+       "after": "water",
+       "reason": "'hot' 은 그림에 안 보인다"
+      },
+      {
+       "page": 7,
+       "field": "imageAlt",
+       "before": "Nomvula dances in the rain.",
+       "after": "A girl plays and splashes in the rain.",
+       "reason": "p7 쪽 글에 Nomvula 이름이 없다. 빗속에서 웅덩이를 차며 노는 소녀"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+   "title": "Grumpy Cloud",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "본문은 grumpy 만 — slot 을 grumpy 하나로."
+    },
+    {
+     "field": "guardian",
+     "index": null,
+     "decision": "accepted",
+     "reason": "\"파파\" 가 아빠로 들리지 않게 \"주인공 Fafa(파파)\" 로."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "Fafa woke up feeling ___.",
+       "slot": [
+        "grumpy",
+        "happy",
+        "sad"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "Fafa woke up feeling ___.",
+       "slot": [
+        "grumpy"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "guardian",
+     "before": {
+      "talkKo": "기분이 나쁠 때 파파에게 먹구름이 따라다녔어요. 너는 기분이 안 좋을 때 무엇을 하면 웃음이 돌아와요?",
+      "missionKo": "오늘 기분을 날씨 그림(해·구름·비)으로 그리고 happy·sad 처럼 영어로 말해 보세요."
+     },
+     "after": {
+      "talkKo": "기분이 나쁠 때 주인공 Fafa(파파)에게 먹구름이 따라다녔어요. 너는 기분이 안 좋을 때 무엇을 하면 웃음이 돌아와요?",
+      "missionKo": "오늘 기분을 날씨 그림(해·구름·비)으로 그리고 happy·sad 처럼 영어로 말해 보세요."
+     }
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 4,
+       "imageAlt": "A grumpy grey cloud follows Fafa.",
+       "keywords": [
+        "grumpy",
+        "cloud"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Mama tries to tickle Grumpy Cloud.",
+       "keywords": [
+        "mama",
+        "tickle"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Fafa smiles happily.",
+       "keywords": [
+        "smile",
+        "joy"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 4,
+       "imageAlt": "A grumpy grey cloud follows Fafa.",
+       "keywords": [
+        "grumpy",
+        "cloud"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Mama tries to tickle Grumpy Cloud.",
+       "keywords": [
+        "mama",
+        "tickle"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Fafa smiles happily.",
+       "keywords": [
+        "smile",
+        "happy"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 11,
+       "field": "keywords",
+       "before": "smile,joy",
+       "after": "smile,happy",
+       "reason": "'joy' 는 추상어. 웃는 얼굴이 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+   "title": "Elephant's nose",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": []
+  },
+  {
+   "bookId": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+   "title": "Pig that wouldn't listen",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "삽화 확인: 7쪽에만 소가 크게 있고 1·5쪽에는 소가 없다. 장면형으로 바꿨다(근거 \"thirsty Milky Moo\")."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "decision": "rejected",
+     "reason": "삽화 확인: 2쪽은 농부가 돼지 앞에서 말하는 장면, 5쪽은 농부가 양 사이로 넘어지는 장면, 7쪽은 농부가 소를 향해 팔을 든 장면 — 돼지에게 말하는 그림은 2쪽 하나라 답이 정해진다. 유지."
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[0]",
+     "before": {
+      "text": "Who is thirsty and says Moo?",
+      "pages": [
+       1,
+       7,
+       5
+      ],
+      "answerPage": 7,
+      "evidence": "thirsty Milky Moo"
+     },
+     "after": {
+      "text": "Which picture shows Milky Moo the cow?",
+      "pages": [
+       1,
+       7,
+       5
+      ],
+      "answerPage": 7,
+      "evidence": "thirsty Milky Moo"
+     }
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "The farmer tells Miss Piggy to go to bed.",
+       "keywords": [
+        "piggy",
+        "pen"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Milky Moo the cow comes to the farmer.",
+       "keywords": [
+        "moo",
+        "water"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Miss Piggy sleeps in her pen.",
+       "keywords": [
+        "pen",
+        "bed"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "The farmer tells Miss Piggy to go to bed.",
+       "keywords": [
+        "piggy",
+        "farmer"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Milky Moo the cow comes to the farmer.",
+       "keywords": [
+        "moo",
+        "water"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Miss Piggy sleeps in her pen.",
+       "keywords": [
+        "pen",
+        "piggy"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 2,
+       "field": "keywords",
+       "before": "piggy,pen",
+       "after": "piggy,farmer",
+       "reason": "우리(pen)는 이 그림에서 분명하지 않다. 농부와 팔짱 낀 돼지가 보인다"
+      },
+      {
+       "page": 12,
+       "field": "keywords",
+       "before": "pen,bed",
+       "after": "pen,piggy",
+       "reason": "'bed' 는 그림에 침대가 없다. 우리 안에 웅크린 돼지"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+   "title": "Small and Big",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "삽화 확인: 3쪽 왜가리 부리에 작은 동물이 물려 있다. 수달 비슷한 대상이 없는 5쪽(소)으로 교체. 선택지 5·4·6."
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[0]",
+     "before": {
+      "text": "Which picture shows a small otter and a big otter?",
+      "pages": [
+       3,
+       4,
+       6
+      ],
+      "answerPage": 4,
+      "evidence": "otter"
+     },
+     "after": {
+      "text": "Which picture shows a small otter and a big otter?",
+      "pages": [
+       5,
+       4,
+       6
+      ],
+      "answerPage": 4,
+      "evidence": "otter"
+     }
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "A big red butterfly and a small blue one.",
+       "keywords": [
+        "butterfly",
+        "small",
+        "big"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "A small cow and a big cow in the grass.",
+       "keywords": [
+        "cow"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "A big elephant and a baby elephant.",
+       "keywords": [
+        "elephant"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A big red butterfly and a small blue one.",
+       "keywords": [
+        "butterfly",
+        "small",
+        "big"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "A small cow and a big cow in the grass.",
+       "keywords": [
+        "cow"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "A big elephant and a small elephant.",
+       "keywords": [
+        "elephant"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 8,
+       "field": "imageAlt",
+       "before": "A big elephant and a baby elephant.",
+       "after": "A big elephant and a small elephant.",
+       "reason": "글은 'small elephant'. 'baby' 는 관계 추정"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+   "title": "The Magic Block",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 4,
+       "imageAlt": "Rinky finds the pen with a black block.",
+       "keywords": [
+        "pen",
+        "block"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Rinky sneezes and the pen flies away.",
+       "keywords": [
+        "coconut",
+        "pen"
+       ]
+      },
+      {
+       "page": 13,
+       "imageAlt": "Rinky reaches under the bed with the ruler and block.",
+       "keywords": [
+        "block",
+        "ruler"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 4,
+       "imageAlt": "Rinky finds the pen with a black block.",
+       "keywords": [
+        "pen",
+        "block"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Rinky jumps on the bed. The pen falls under the bed.",
+       "keywords": [
+        "coconut",
+        "pen"
+       ]
+      },
+      {
+       "page": 13,
+       "imageAlt": "Rinky reaches under the bed with the ruler and block.",
+       "keywords": [
+        "block",
+        "ruler"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 9,
+       "field": "imageAlt",
+       "before": "Rinky sneezes and the pen flies away.",
+       "after": "Rinky jumps on the bed. The pen falls under the bed.",
+       "reason": "재채기는 그림으로 분명하지 않다. 침대 위 소녀, 떨어지는 코코넛, 침대 밑으로 들어가는 펜이 보인다"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "cb763542-a8dd-4233-9798-9220589cc919",
+   "title": "I Love My Planet",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 3,
+       "imageAlt": "A girl carries a cloth bag.",
+       "keywords": [
+        "bags"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "A boy sorts rubbish into bins.",
+       "keywords": [
+        "rubbish",
+        "bins"
+       ]
+      },
+      {
+       "page": 19,
+       "imageAlt": "A girl plants flowers in the garden.",
+       "keywords": [
+        "flowers",
+        "garden"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 3,
+       "imageAlt": "A girl carries a cloth bag.",
+       "keywords": [
+        "bags"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "A boy sorts rubbish into bins.",
+       "keywords": [
+        "rubbish",
+        "bins"
+       ]
+      },
+      {
+       "page": 19,
+       "imageAlt": "A girl plants a small plant in the garden.",
+       "keywords": [
+        "plant",
+        "garden"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 19,
+       "field": "imageAlt",
+       "before": "A girl plants flowers in the garden.",
+       "after": "A girl plants a small plant in the garden.",
+       "reason": "p19 삽화: 모종삽을 든 아이가 초록 새싹(작은 식물)을 심는다. 꽃을 심는 모습은 보이지 않음(위 나무의 흰 꽃무늬뿐)."
+      },
+      {
+       "page": 19,
+       "field": "keywords",
+       "before": "flowers, garden",
+       "after": "plant, garden",
+       "reason": "p19 삽화: 모종삽을 든 아이가 초록 새싹(작은 식물)을 심는다. 꽃을 심는 모습은 보이지 않음(위 나무의 흰 꽃무늬뿐)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "cc836a33-e9ea-473c-a232-9a65862c4126",
+   "title": "I Will Help You",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 1,
+     "decision": "accepted",
+     "reason": "broom 은 본문에 없다. 10쪽 글(\"Don’t come home until you find that money!\")에 맞춰 질문을 바꿨다. 삽화: 10쪽 화난 고고, 9쪽 혼자 선 룽길레, 3쪽 버스·자전거."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "p5 삽화를 열어 보니 Lungile 이 바퀴 달린 장난감 수레에 Mama Heron 을 태워 끌고 있다. 그림에 보이는 사실이고 글(\"I will help you\")과 어긋나지 않아 유지.",
+     "problem": "p5 alt 의 toy cart 가 p5 글에 없고 삽화 미확인"
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[1]",
+     "before": {
+      "text": "Which picture shows Gogo holding a broom?",
+      "pages": [
+       9,
+       10,
+       3
+      ],
+      "answerPage": 10,
+      "evidence": "until you find that money"
+     },
+     "after": {
+      "text": "Which picture shows Gogo telling Lungile to find the money?",
+      "pages": [
+       9,
+       10,
+       3
+      ],
+      "answerPage": 10,
+      "evidence": "until you find that money"
+     }
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Mama Heron is hurt by the river.",
+       "keywords": [
+        "heron",
+        "wing"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Lungile pulls Mama Heron in his toy cart.",
+       "keywords": [
+        "help"
+       ]
+      },
+      {
+       "page": 13,
+       "imageAlt": "Mama Heron finds the coins in the water.",
+       "keywords": [
+        "coins",
+        "water"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Mama Heron is hurt by the river.",
+       "keywords": [
+        "heron",
+        "wing"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Lungile pulls Mama Heron in his toy cart.",
+       "keywords": [
+        "help"
+       ]
+      },
+      {
+       "page": 13,
+       "imageAlt": "Mama Heron looks down into the water.",
+       "keywords": [
+        "heron",
+        "water"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 13,
+       "field": "imageAlt",
+       "before": "Mama Heron finds the coins in the water.",
+       "after": "Mama Heron looks down into the water.",
+       "reason": "p13 삽화: 왜가리가 물속을 내려다보고 소년은 팔을 벌림. 동전은 그림에 보이지 않음."
+      },
+      {
+       "page": 13,
+       "field": "keywords",
+       "before": "coins, water",
+       "after": "heron, water",
+       "reason": "p13 삽화: 왜가리가 물속을 내려다보고 소년은 팔을 벌림. 동전은 그림에 보이지 않음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "cdfd2b46-6ed5-4bbb-befc-017b99bee502",
+   "title": "Amara and the magic tree",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "One tree in the park is brown and dry.",
+       "keywords": [
+        "tree",
+        "dry"
+       ]
+      },
+      {
+       "page": 2,
+       "imageAlt": "Amara waters the tree and it turns green.",
+       "keywords": [
+        "water"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Amara thinks of her brother, Dad and Mum.",
+       "keywords": [
+        "bicycle",
+        "radio",
+        "earrings"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "One tree in the park is brown and dry.",
+       "keywords": [
+        "tree",
+        "dry"
+       ]
+      },
+      {
+       "page": 2,
+       "imageAlt": "Amara waters the tree and it turns green.",
+       "keywords": [
+        "water"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Amara thinks of her brother, Dad and Mum.",
+       "keywords": [
+        "brother",
+        "dad",
+        "mum"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 8,
+       "field": "keywords",
+       "before": "bicycle, radio, earrings",
+       "after": "brother, dad, mum",
+       "reason": "p8 삽화: 생각 풍선 속 오빠·아빠·엄마만 보이고 bicycle·radio·earrings 는 그림에 없음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "cfb98590-fca4-455b-9b44-6835ac25c706",
+   "title": "Aki finds a kitten",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 1,
+     "decision": "accepted",
+     "reason": "삽화 확인: 1쪽도 고양이를 안은 아키(6쪽도 안음). 안는 장면이 없는 8쪽(옆에 선 고양이)·5쪽(매트 위 고양이만, 아키 없음)으로. 선택지 4·8·5."
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[1]",
+     "before": {
+      "text": "Which picture shows Aki carrying the kitten to the mat?",
+      "pages": [
+       4,
+       1,
+       8
+      ],
+      "answerPage": 4,
+      "evidence": "carried the kitten to the mat"
+     },
+     "after": {
+      "text": "Which picture shows Aki carrying the kitten to the mat?",
+      "pages": [
+       4,
+       8,
+       5
+      ],
+      "answerPage": 4,
+      "evidence": "carried the kitten to the mat"
+     }
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Aki holds a little kitten on his way home.",
+       "keywords": [
+        "kitten",
+        "school"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "Aki's friends play with the kitten on a mat.",
+       "keywords": [
+        "friends"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Aki stands next to the kitten.",
+       "keywords": [
+        "happy"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Aki holds a little kitten in his arms.",
+       "keywords": [
+        "kitten"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "Aki's friends play with the kitten on a mat.",
+       "keywords": [
+        "friends"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Aki stands next to the kitten.",
+       "keywords": [
+        "kitten"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "Aki holds a little kitten on his way home.",
+       "after": "Aki holds a little kitten in his arms.",
+       "reason": "p1 삽화: 소년이 고양이를 안고 서 있음. 집에 가는 길·학교는 그림에 없음."
+      },
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "kitten, school",
+       "after": "kitten",
+       "reason": "p1 삽화: 소년이 고양이를 안고 서 있음. 집에 가는 길·학교는 그림에 없음."
+      },
+      {
+       "page": 8,
+       "field": "keywords",
+       "before": "happy",
+       "after": "kitten",
+       "reason": "p8 삽화: 소년 옆에 고양이가 앉아 있음. happy 는 추상어라 보이는 명사로 교체."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+   "title": "Tiger, Tiger, Where Are You?",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "A lake in the forest with a watery trail.",
+       "keywords": [
+        "lake",
+        "water"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "Scratch marks on a tree trunk.",
+       "keywords": [
+        "claws"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "The tiger comes out. You found me.",
+       "keywords": [
+        "found"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A boy looks at wet marks by the lake.",
+       "keywords": [
+        "lake",
+        "water"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "Scratch marks on a tree trunk.",
+       "keywords": [
+        "scratch",
+        "tree"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "A big tiger lies in the tall grass.",
+       "keywords": [
+        "tiger"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "A lake in the forest with a watery trail.",
+       "after": "A boy looks at wet marks by the lake.",
+       "reason": "p1 삽화: 소년이 호숫가의 젖은 자국을 허리 굽혀 보고 있음(나무 위 표범, 물 마시는 새·사슴)."
+      },
+      {
+       "page": 3,
+       "field": "keywords",
+       "before": "claws",
+       "after": "scratch, tree",
+       "reason": "p3 삽화: 나무 줄기의 긁힌 자국(다람쥐 두 마리)만 보이고 발톱(claws)은 보이지 않음."
+      },
+      {
+       "page": 9,
+       "field": "imageAlt",
+       "before": "The tiger comes out. You found me.",
+       "after": "A big tiger lies in the tall grass.",
+       "reason": "p9 삽화: 호랑이가 풀숲에 엎드려 정면을 봄. found 는 추상어."
+      },
+      {
+       "page": 9,
+       "field": "keywords",
+       "before": "found",
+       "after": "tiger",
+       "reason": "p9 삽화: 호랑이가 풀숲에 엎드려 정면을 봄. found 는 추상어."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
+   "title": "There’s an alien in my house!",
+   "review_verdict": "major",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 1,
+     "decision": "accepted",
+     "reason": "삽화 확인: 9쪽엔 아기가 안 보이고(난간 뒤 상자 투구 아이) 본문에 baby·crib 도 없다. 질문을 교체 — 2쪽 롤러로 벽을 노랗게 칠하는 아이, 6쪽 행진하는 아이들, 9쪽 난간. 선택지 2·6·9."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p11 삽화는 쌍안경 든 둘이 창밖을 봄 — baby sister 를 빼고 보이는 것만 씀. 다만 큰 쪽은 p3 와 같은 아이로 보여 어른이라 단정하지 않음. p1 삽화는 우주선 빛이 곰 인형을 비추는 장면으로 alt 가 맞아 유지.",
+     "problem": "p11 baby sister 추정, p1 미확인"
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[1]",
+     "before": {
+      "text": "Which picture shows the tiny baby in the crib?",
+      "pages": [
+       3,
+       6,
+       9
+      ],
+      "answerPage": 9,
+      "evidence": "It is tiny"
+     },
+     "after": {
+      "text": "Which picture shows the walls changing colour?",
+      "pages": [
+       2,
+       6,
+       9
+      ],
+      "answerPage": 2,
+      "evidence": "The walls are changing colour"
+     }
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "A spaceship light shines on a teddy bear.",
+       "keywords": [
+        "alien",
+        "house"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "The boy builds a fort under a blanket.",
+       "keywords": [
+        "fort"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "The boy and his baby sister look out the window.",
+       "keywords": [
+        "army",
+        "two"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A spaceship light shines on a teddy bear.",
+       "keywords": [
+        "alien"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "A child plays inside a fort with a flag.",
+       "keywords": [
+        "fort"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Two kids look out the window with binoculars.",
+       "keywords": [
+        "two"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "alien, house",
+       "after": "alien",
+       "reason": "p1 삽화: 우주선(안에 작은 외계인) 빛이 곰 인형을 비춤. 집(house)은 그림에 없음."
+      },
+      {
+       "page": 4,
+       "field": "imageAlt",
+       "before": "The boy builds a fort under a blanket.",
+       "after": "A child plays inside a fort with a flag.",
+       "reason": "p4 삽화: 깃발 달린 천 요새 안에 아이 그림자가 보임. blanket 밑에서 짓는 동작은 확인 안 됨."
+      },
+      {
+       "page": 11,
+       "field": "imageAlt",
+       "before": "The boy and his baby sister look out the window.",
+       "after": "Two kids look out the window with binoculars.",
+       "reason": "p11 삽화: 창가에서 쌍안경을 든 아이 둘(p3 의 그 아이와 더 작은 여자아이). baby sister 는 글에 없는 추정, army 는 그림에 안 보이는 추상어."
+      },
+      {
+       "page": 11,
+       "field": "keywords",
+       "before": "army, two",
+       "after": "two",
+       "reason": "p11 삽화: 창가에서 쌍안경을 든 아이 둘(p3 의 그 아이와 더 작은 여자아이). baby sister 는 글에 없는 추정, army 는 그림에 안 보이는 추상어."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "d7fbca52-f443-4171-8950-f715744cf912",
+   "title": "Who is following Orok?",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": []
+  },
+  {
+   "bookId": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+   "title": "You! Yes You!",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": null,
+     "decision": "accepted",
+     "reason": "본문 p3 \"I need you to shake this book\", p4 \"I need you to blow them away!\" 근거로 문형 추가."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "p12 삽화에 큰 초록 손 하이파이브가 실제로 보여 alt 는 맞았다. 다만 키워드 규칙(글 낱말·그림 일치) 때문에 p11 로 옮김.",
+     "problem": "p12 alt high five 미확인"
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": null,
+     "after": [
+      {
+       "frame": "I need you to ___.",
+       "slot": [
+        "shake this book",
+        "blow them away"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "A warrior asks you for help.",
+       "keywords": [
+        "warrior",
+        "monster"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "The warrior stands at the door of a cave.",
+       "keywords": [
+        "door",
+        "cave"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "A big hand gives a high five.",
+       "keywords": [
+        "scared"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "A warrior asks you for help.",
+       "keywords": [
+        "warrior"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "The warrior stands at the door of a cave.",
+       "keywords": [
+        "door",
+        "cave"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "The warrior makes a scary face at the monster.",
+       "keywords": [
+        "face"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 2,
+       "field": "keywords",
+       "before": "warrior, monster",
+       "after": "warrior",
+       "reason": "p2 삽화: 전사만 보이고 monster 는 그림에 없음."
+      },
+      {
+       "page": 11,
+       "field": "page",
+       "before": "12",
+       "after": "11",
+       "reason": "p12 그림(큰 손 하이파이브)은 맞지만 p12 글(We did it! We scared it away!)에 그림에 보이는 낱말이 없음. p11 삽화: 전사가 혀를 내밀고 무서운 얼굴을 짓고 오른쪽에 빨간 괴물 — 글에 face 가 있어 p11 로 교체."
+      },
+      {
+       "page": 11,
+       "field": "imageAlt",
+       "before": "A big hand gives a high five.",
+       "after": "The warrior makes a scary face at the monster.",
+       "reason": "p12 그림(큰 손 하이파이브)은 맞지만 p12 글(We did it! We scared it away!)에 그림에 보이는 낱말이 없음. p11 삽화: 전사가 혀를 내밀고 무서운 얼굴을 짓고 오른쪽에 빨간 괴물 — 글에 face 가 있어 p11 로 교체."
+      },
+      {
+       "page": 11,
+       "field": "keywords",
+       "before": "scared",
+       "after": "face",
+       "reason": "p12 그림(큰 손 하이파이브)은 맞지만 p12 글(We did it! We scared it away!)에 그림에 보이는 낱말이 없음. p11 삽화: 전사가 혀를 내밀고 무서운 얼굴을 짓고 오른쪽에 빨간 괴물 — 글에 face 가 있어 p11 로 교체."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+   "title": "26 Letter Alphabet",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "A child stands by a big letter A.",
+       "keywords": [
+        "ant"
+       ]
+      },
+      {
+       "page": 13,
+       "imageAlt": "A child stands by a big letter M.",
+       "keywords": [
+        "monkey"
+       ]
+      },
+      {
+       "page": 26,
+       "imageAlt": "A child stands by a big letter Z.",
+       "keywords": [
+        "zebra"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A child stands by a big letter A.",
+       "keywords": [
+        "a"
+       ]
+      },
+      {
+       "page": 13,
+       "imageAlt": "A child stands by a big letter M.",
+       "keywords": [
+        "m"
+       ]
+      },
+      {
+       "page": 26,
+       "imageAlt": "A child stands by a big letter Z.",
+       "keywords": [
+        "z"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "ant",
+       "after": "a",
+       "reason": "p1 삽화: 아이와 큰 글자 A 만 있고 ant 는 그림에 없음. 그림에 보이는 글자 a 로 교체."
+      },
+      {
+       "page": 13,
+       "field": "keywords",
+       "before": "monkey",
+       "after": "m",
+       "reason": "p13 삽화: 아이와 큰 글자 M 만 있고 monkey 없음."
+      },
+      {
+       "page": 26,
+       "field": "keywords",
+       "before": "zebra",
+       "after": "z",
+       "reason": "p26 삽화: 아이와 큰 글자 Z 만 있고 zebra 없음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "df9fd7ef-7540-4466-a47f-81b4e333d948",
+   "title": "What’s happened to our water?",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "The hippo sits in dirty water full of rubbish.",
+       "keywords": [
+        "dirty",
+        "water"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "The animals find rubbish near where people live.",
+       "keywords": [
+        "people",
+        "river"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "The hippo, heron and elephant are happy again.",
+       "keywords": [
+        "cleaner"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "The hippo sits in dirty water full of rubbish.",
+       "keywords": [
+        "dirty",
+        "water"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "The animals see rubbish in the river.",
+       "keywords": [
+        "river"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "The hippo, heron and elephant are happy again.",
+       "keywords": [
+        "water"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 7,
+       "field": "imageAlt",
+       "before": "The animals find rubbish near where people live.",
+       "after": "The animals see rubbish in the river.",
+       "reason": "p7 삽화: 코끼리·하마·왜가리가 쓰레기 가득한 강을 봄. 사람(people)은 그림에 없음."
+      },
+      {
+       "page": 7,
+       "field": "keywords",
+       "before": "people, river",
+       "after": "river",
+       "reason": "p7 삽화: 코끼리·하마·왜가리가 쓰레기 가득한 강을 봄. 사람(people)은 그림에 없음."
+      },
+      {
+       "page": 11,
+       "field": "keywords",
+       "before": "cleaner",
+       "after": "water",
+       "reason": "p11 삽화: 하마·왜가리·코끼리가 물을 튀기며 기뻐함. cleaner 는 추상어라 보이는 water 로."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+   "title": "Just Like Me",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": null,
+     "decision": "accepted",
+     "reason": "\"I want to invite ___\" 는 Zerina 만 본문과 같다."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "I want to invite ___.",
+       "slot": [
+        "Zerina",
+        "Sikelele",
+        "Susheela",
+        "Yongnam"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "I want to invite ___.",
+       "slot": [
+        "Zerina"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Rahah mixes a bowl for her birthday.",
+       "keywords": [
+        "birthday",
+        "party"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Rahah and Sikelele sing together.",
+       "keywords": [
+        "sings"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Rahah smiles and asks you to her party.",
+       "keywords": [
+        "books"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Rahah mixes something in a big bowl.",
+       "keywords": [
+        "rahah"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Rahah and Sikelele sing together.",
+       "keywords": [
+        "sings"
+       ]
+      },
+      {
+       "page": 10,
+       "imageAlt": "Pink, yellow and blue cupcakes sit on a stand.",
+       "keywords": [
+        "cupcakes",
+        "pink"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "Rahah mixes a bowl for her birthday.",
+       "after": "Rahah mixes something in a big bowl.",
+       "reason": "p1 삽화: 라하가 큰 그릇을 젓고 있음. birthday·party 는 그림에 안 보임. \"mixes a bowl\" 어색한 표현 수정."
+      },
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "birthday, party",
+       "after": "rahah",
+       "reason": "p1 삽화: 라하가 큰 그릇을 젓고 있음. birthday·party 는 그림에 안 보임. \"mixes a bowl\" 어색한 표현 수정."
+      },
+      {
+       "page": 10,
+       "field": "page",
+       "before": "12",
+       "after": "10",
+       "reason": "p12 삽화(라하 미소·컵케이크)는 글(books·party)과 보이는 낱말이 없음. p10 삽화: 케이크 스탠드 위 분홍·노랑·파랑 컵케이크, 글에 cupcakes·pink 있음."
+      },
+      {
+       "page": 10,
+       "field": "imageAlt",
+       "before": "Rahah smiles and asks you to her party.",
+       "after": "Pink, yellow and blue cupcakes sit on a stand.",
+       "reason": "p12 삽화(라하 미소·컵케이크)는 글(books·party)과 보이는 낱말이 없음. p10 삽화: 케이크 스탠드 위 분홍·노랑·파랑 컵케이크, 글에 cupcakes·pink 있음."
+      },
+      {
+       "page": 10,
+       "field": "keywords",
+       "before": "books",
+       "after": "cupcakes, pink",
+       "reason": "p12 삽화(라하 미소·컵케이크)는 글(books·party)과 보이는 낱말이 없음. p10 삽화: 케이크 스탠드 위 분홍·노랑·파랑 컵케이크, 글에 cupcakes·pink 있음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "e09451b5-9d35-4b54-9481-694b2cac9951",
+   "title": "Leo's Planetary Parade",
+   "review_verdict": "minor",
+   "review_issue_count": 3,
+   "decisions": [
+    {
+     "field": "questions",
+     "index": 2,
+     "decision": "rejected",
+     "reason": "검수도 정답은 하나로 정해진다고 했다. 본문 근거(\"too cold\")를 듣고 고르는 문항이라 유지(행성 이름만 묻는 질문은 그림만으로도 같은 지식이 필요)."
+    },
+    {
+     "field": "patterns",
+     "index": null,
+     "decision": "accepted",
+     "reason": "\"was next\" 는 Earth 뿐(Venus 는 came after)."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p10 삽화는 레오가 없는 빈 방과 행성 깔개라 alt 를 고침. 단 제안 \"The planets sing to Leo.\" 는 노래·레오가 그림에 없어 쓰지 않음.",
+     "problem": "p10 alt 가 글 근거 없음·미확인"
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "___ was next.",
+       "slot": [
+        "Earth",
+        "Venus"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "___ was next.",
+       "slot": [
+        "Earth"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Leo sits in a rocket made from a box.",
+       "keywords": [
+        "rocket",
+        "box"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "Leo floats next to smiling Earth.",
+       "keywords": [
+        "earth"
+       ]
+      },
+      {
+       "page": 10,
+       "imageAlt": "Leo is back in her room.",
+       "keywords": [
+        "planets"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Leo sits in a rocket made from a box.",
+       "keywords": [
+        "rocket",
+        "box"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "Leo floats next to smiling Earth.",
+       "keywords": [
+        "earth"
+       ]
+      },
+      {
+       "page": 10,
+       "imageAlt": "Planets are on the rug in the empty room.",
+       "keywords": [
+        "planets"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 10,
+       "field": "imageAlt",
+       "before": "Leo is back in her room.",
+       "after": "Planets are on the rug in the empty room.",
+       "reason": "p10 삽화: 레오는 없고 방 바닥 깔개에 태양계 행성 그림이 있음. \"Leo is back in her room\" 은 레오가 보이지 않아 틀림."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+   "title": "Keeper and His Nursery",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "p18 삽화에 원숭이가 나뭇가지 위에서 안경을 들고 있고 Keeper 가 올려다본다. 그림에 실제로 보이는 동물이라 유지.",
+     "problem": "p18 monkey 는 글 근거 없는 추정"
+    }
+   ],
+   "changes": []
+  },
+  {
+   "bookId": "e4caa924-c01e-4acf-8111-b989d546b359",
+   "title": "How I Feel",
+   "review_verdict": "minor",
+   "review_issue_count": 3,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": null,
+     "decision": "accepted",
+     "reason": "happy·sad·scared·angry 는 본문에 없다. 본문 p5 \"My shoes are stinky.\" 로."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p3 삽화 인물은 아이로 단정 어려움 → \"a person\". 뱀 수는 단정하지 않음.",
+     "problem": "p3 아이가 아닌 어른 인물·뱀 두 마리"
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p9 삽화: 창가에서 우는 아이와 떠나는 차, 손 흔들기 없음.",
+     "problem": "p9 손 흔드는 모습 없음"
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "I feel ___.",
+       "slot": [
+        "happy",
+        "sad",
+        "scared",
+        "angry"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "My shoes are ___.",
+       "slot": [
+        "stinky"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 3,
+       "imageAlt": "A child freezes at a hissing snake.",
+       "keywords": [
+        "hissing"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "A child jumps with joy. Nani is coming.",
+       "keywords": [
+        "nani"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "A child waves goodbye as a car drives away.",
+       "keywords": [
+        "leaving"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 3,
+       "imageAlt": "A snake hisses and a person freezes.",
+       "keywords": [
+        "freeze"
+       ]
+      },
+      {
+       "page": 4,
+       "imageAlt": "A child jumps with joy, arms up.",
+       "keywords": [
+        "jump"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "A sad child watches a car drive away.",
+       "keywords": [
+        "cry",
+        "leaving"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 3,
+       "field": "imageAlt",
+       "before": "A child freezes at a hissing snake.",
+       "after": "A snake hisses and a person freezes.",
+       "reason": "p3 삽화: 머리털이 곤두선 사람(아이로 단정 불가)이 바구니를 떨어뜨리고 얼어붙음, 아래 뱀. hissing 은 소리라 보이지 않음."
+      },
+      {
+       "page": 3,
+       "field": "keywords",
+       "before": "hissing",
+       "after": "freeze",
+       "reason": "p3 삽화: 머리털이 곤두선 사람(아이로 단정 불가)이 바구니를 떨어뜨리고 얼어붙음, 아래 뱀. hissing 은 소리라 보이지 않음."
+      },
+      {
+       "page": 4,
+       "field": "imageAlt",
+       "before": "A child jumps with joy. Nani is coming.",
+       "after": "A child jumps with joy, arms up.",
+       "reason": "p4 삽화: 아이가 두 팔을 들고 기뻐함. Nani 는 그림에 없음."
+      },
+      {
+       "page": 4,
+       "field": "keywords",
+       "before": "nani",
+       "after": "jump",
+       "reason": "p4 삽화: 아이가 두 팔을 들고 기뻐함. Nani 는 그림에 없음."
+      },
+      {
+       "page": 9,
+       "field": "imageAlt",
+       "before": "A child waves goodbye as a car drives away.",
+       "after": "A sad child watches a car drive away.",
+       "reason": "p9 삽화: 창가에서 눈물 흘리는 아이와 멀어지는 차. 손 흔드는 모습 없음."
+      },
+      {
+       "page": 9,
+       "field": "keywords",
+       "before": "leaving",
+       "after": "cry, leaving",
+       "reason": "p9 삽화: 창가에서 눈물 흘리는 아이와 멀어지는 차. 손 흔드는 모습 없음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "e7439829-20fa-44d8-8938-88d67b4beffe",
+   "title": "Annual Haircut Day",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": []
+  },
+  {
+   "bookId": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+   "title": "This is How You Count Eggs",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "p8 삽화를 열어 보니 실제로 칠판에 바구니 다섯 개(+ 기호)가 그려져 있어 alt 는 맞음. 키워드만 보이는 낱말로 바꿈.",
+     "problem": "p8 chalkboard 근거 없음·미확인"
+    }
+   ],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "Kavya runs to help on the farm.",
+       "keywords": [
+        "grandma",
+        "eggs"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Five baskets drawn on a chalkboard.",
+       "keywords": [
+        "fifty"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Ajji sells eggs at the market.",
+       "keywords": [
+        "market"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "Kavya runs to help on the farm.",
+       "keywords": [
+        "grandma"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Five baskets drawn on a chalkboard.",
+       "keywords": [
+        "baskets",
+        "five"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Ajji sells eggs at the market.",
+       "keywords": [
+        "market"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 2,
+       "field": "keywords",
+       "before": "grandma, eggs",
+       "after": "grandma",
+       "reason": "p2 삽화: 닭 사이로 달리는 카비야, 뒤에서 손짓하는 할머니. 달걀은 보이지 않음."
+      },
+      {
+       "page": 8,
+       "field": "keywords",
+       "before": "fifty",
+       "after": "baskets, five",
+       "reason": "p8 삽화: 칠판에 바구니 다섯 개 그림. fifty 는 그림에 직접 보이지 않음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "e8d7609a-b683-4da4-a38e-a7ecea393683",
+   "title": "In My Garden",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "\"I look up and see\" 는 a flock of birds 뿐."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "I look up and see ___.",
+       "slot": [
+        "a flock of birds",
+        "grey clouds"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "I look up and see ___.",
+       "slot": [
+        "a flock of birds"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "A girl stands among the garden plants.",
+       "keywords": [
+        "garden",
+        "water"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Leaves blow over the fence.",
+       "keywords": [
+        "leaves",
+        "wind"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Grey rain clouds fill the sky.",
+       "keywords": [
+        "clouds",
+        "rain"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A girl with a watering can stands among the plants.",
+       "keywords": [
+        "garden",
+        "plants"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Leaves blow over the fence.",
+       "keywords": [
+        "leaves",
+        "wind"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Grey rain clouds fill the sky.",
+       "keywords": [
+        "clouds",
+        "rain"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "A girl stands among the garden plants.",
+       "after": "A girl with a watering can stands among the plants.",
+       "reason": "p1 삽화: 빨간 물뿌리개를 든 아이가 식물 사이에 섬. 물(water) 자체는 보이지 않음."
+      },
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "garden, water",
+       "after": "garden, plants",
+       "reason": "p1 삽화: 빨간 물뿌리개를 든 아이가 식물 사이에 섬. 물(water) 자체는 보이지 않음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "e94651f3-ed43-46c3-a581-8acded2a547c",
+   "title": "Baby Talk",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "loud 는 본문에 없다(too noisy)."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "p7 삽화: 어른 넷이 아기 침대(cot) 안 아기를 들여다봄 — alt 가 그림과 맞아 유지.",
+     "problem": "p7 alt 미확인"
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "She is too ___.",
+       "slot": [
+        "noisy",
+        "loud"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "She is too ___.",
+       "slot": [
+        "noisy"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Tayo touches Mama's tummy.",
+       "keywords": [
+        "sister"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Family looks at baby Tinu in the cot.",
+       "keywords": [
+        "family"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Tayo plays with Tinu and a toy plane.",
+       "keywords": [
+        "play"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Tayo touches Mama's tummy.",
+       "keywords": [
+        "mama",
+        "tummy"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Family looks at baby Tinu in the cot.",
+       "keywords": [
+        "family"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Tayo plays with Tinu and a toy plane.",
+       "keywords": [
+        "play"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "sister",
+       "after": "mama, tummy",
+       "reason": "p1 삽화: 타요가 엄마 배를 만짐. 여동생(sister)은 아직 보이지 않음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+   "title": "Baby Giraffe and the Sun",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "page_words",
+     "index": 17,
+     "decision": "rejected",
+     "reason": "쪽 글은 DB 원서 글과 같아야 한다(검증기·DB 쓰기 금지). 17쪽 중복·\"20 /22\" 잡음은 source_text_issue 로 넘긴다."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p18 삽화에 빵이 떠오르는 것은 맞지만 oven 은 보이지 않아 \"to the roof\" 로 고침.",
+     "problem": "p18 alt 미확인"
+    }
+   ],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "A small house on a green hill.",
+       "keywords": [
+        "house"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Chairs and tables stand in a row.",
+       "keywords": [
+        "chairs",
+        "tables"
+       ]
+      },
+      {
+       "page": 18,
+       "imageAlt": "A big loaf of bread floats up from the oven.",
+       "keywords": [
+        "bread"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A small house on a green hill.",
+       "keywords": [
+        "house"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "Chairs and tables stand in a row.",
+       "keywords": [
+        "chairs",
+        "tables"
+       ]
+      },
+      {
+       "page": 18,
+       "imageAlt": "A big round loaf of bread floats up to the roof.",
+       "keywords": [
+        "bread"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 18,
+       "field": "imageAlt",
+       "before": "A big loaf of bread floats up from the oven.",
+       "after": "A big round loaf of bread floats up to the roof.",
+       "reason": "p18 삽화: 아기 기린이 불을 뿜고 큰 빵이 천장 구멍 쪽으로 떠오름, 곰이 봄. 오븐(oven)은 보이지 않음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "ec01da46-45ac-4907-ab42-f4bbf4ae59c7",
+   "title": "Amo and the missing mielies",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "three 는 본문에 없다(p10 \"Now two mielies are missing!\")."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "세 쪽 삽화를 모두 열어 봄: p1 옥수수밭의 아모와 새들, p8 아모와 코코, p12 옥수수밭을 보는 둘 — alt 는 그림과 맞아 유지(키워드만 보이는 낱말로 교체).",
+     "problem": "p1·p8·p12 삽화 없음"
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "Now ___ mielies are missing!",
+       "slot": [
+        "two",
+        "three"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "Now ___ mielies are missing!",
+       "slot": [
+        "two"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Amo plays in the mielie garden.",
+       "keywords": [
+        "garden",
+        "birds"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Amo tells Koko a mielie is missing.",
+       "keywords": [
+        "missing"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Amo and Koko look at the safe mielies.",
+       "keywords": [
+        "safe"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Amo plays in the mielie garden.",
+       "keywords": [
+        "garden",
+        "birds"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Amo tells Koko a mielie is missing.",
+       "keywords": [
+        "koko"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "Amo and Koko look at the safe mielies.",
+       "keywords": [
+        "mielies"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 8,
+       "field": "keywords",
+       "before": "missing",
+       "after": "koko",
+       "reason": "p8 삽화: 왼쪽 아모, 오른쪽 꽃을 든 코코. missing 은 추상어."
+      },
+      {
+       "page": 12,
+       "field": "keywords",
+       "before": "safe",
+       "after": "mielies",
+       "reason": "p12 삽화: 아모와 코코가 옥수수(mielies)밭을 봄. safe 는 추상어."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+   "title": "Kaushik, the Kind Detective",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "detective 슬롯은 본문 근거 없음·architect 는 어렵다. 본문 p7 \"I want to be your friend.\" 로 바꿨다."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p10 삽화는 모자 위 작은 소녀를 보며 웃는 카우식이지만 Lalitha 이름이 p10 글에 없고 키워드 house 가 그림에 없음 → 같은 장면이고 이름이 글에 있는 p9 로 옮김.",
+     "problem": "p10 alt 미확인"
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "I could be a great ___.",
+       "slot": [
+        "detective",
+        "architect"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "I want to be your ___.",
+       "slot": [
+        "friend"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Kaushik walks in the forest with a torch.",
+       "keywords": [
+        "torch",
+        "magnifying"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "A tiny girl sits under a red umbrella.",
+       "keywords": [
+        "mushrooms",
+        "umbrella"
+       ]
+      },
+      {
+       "page": 10,
+       "imageAlt": "Kaushik smiles at Lalitha on his hat.",
+       "keywords": [
+        "house"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Kaushik walks in the forest with a torch.",
+       "keywords": [
+        "torch"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "A tiny girl sits under a red umbrella.",
+       "keywords": [
+        "mushrooms",
+        "umbrella"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Lalitha stands on Kaushik's hat with her umbrella.",
+       "keywords": [
+        "hat"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "torch, magnifying",
+       "after": "torch",
+       "reason": "p1 삽화: 숲을 걷는 소년이 손에 손전등을 듦. 돋보기는 이 쪽 그림에서 보이지 않음."
+      },
+      {
+       "page": 9,
+       "field": "page",
+       "before": "10",
+       "after": "9",
+       "reason": "p10 글(집 짓기·건축가)에 그림에 보이는 낱말이 없음. p9 삽화: 엎드린 카우식 앞 모자 위에 우산 든 작은 소녀, 글에 Lalitha·hat 있음."
+      },
+      {
+       "page": 9,
+       "field": "imageAlt",
+       "before": "Kaushik smiles at Lalitha on his hat.",
+       "after": "Lalitha stands on Kaushik's hat with her umbrella.",
+       "reason": "p10 글(집 짓기·건축가)에 그림에 보이는 낱말이 없음. p9 삽화: 엎드린 카우식 앞 모자 위에 우산 든 작은 소녀, 글에 Lalitha·hat 있음."
+      },
+      {
+       "page": 9,
+       "field": "keywords",
+       "before": "house",
+       "after": "hat",
+       "reason": "p10 글(집 짓기·건축가)에 그림에 보이는 낱말이 없음. p9 삽화: 엎드린 카우식 앞 모자 위에 우산 든 작은 소녀, 글에 Lalitha·hat 있음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "eede8127-0c75-4323-bba4-1f18cacc260c",
+   "title": "The Hat Seller",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p8 삽화에는 세 마리가 보이나 글은 each monkey 이고 다른 쪽엔 더 많아 수를 뺌.",
+     "problem": "p8 three 수 단정"
+    }
+   ],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "The hat seller walks to the village.",
+       "keywords": [
+        "hats",
+        "village"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Three monkeys try on the hats.",
+       "keywords": [
+        "monkey",
+        "hats"
+       ]
+      },
+      {
+       "page": 18,
+       "imageAlt": "The hat seller puts the hats back in his bag.",
+       "keywords": [
+        "bag",
+        "laughing"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "The hat seller walks to the village.",
+       "keywords": [
+        "hats",
+        "village"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Monkeys try on the hats.",
+       "keywords": [
+        "monkey",
+        "hats"
+       ]
+      },
+      {
+       "page": 18,
+       "imageAlt": "The hat seller puts the hats back in his bag.",
+       "keywords": [
+        "bag",
+        "monkeys"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 8,
+       "field": "imageAlt",
+       "before": "Three monkeys try on the hats.",
+       "after": "Monkeys try on the hats.",
+       "reason": "수 표현 제거(책 전체에서 원숭이 수가 쪽마다 다름)."
+      },
+      {
+       "page": 18,
+       "field": "keywords",
+       "before": "bag, laughing",
+       "after": "bag, monkeys",
+       "reason": "p18 삽화: 모자를 자루에 담는 모자 장수, 나무 위 원숭이들. laughing 은 그림에서 분명하지 않음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+   "title": "Animals we saw",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "p3 삽화에 버스 아래 사자, 위쪽에 코끼리와 기린이 실제로 그려져 있어 alt 가 그림과 맞고 글(animals from the bus)과도 어긋나지 않음.",
+     "problem": "p3 lion·giraffe 는 p3 글에 없음"
+    }
+   ],
+   "changes": []
+  },
+  {
+   "bookId": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+   "title": "The Houses That Grew from the Earth",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "guardian",
+     "index": null,
+     "decision": "accepted",
+     "reason": "본문은 흰개미(termites) — \"개미집\" → \"흰개미집(흙집)\"."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p12 삽화는 풀밭과 콘크리트 블록뿐이라 alt 는 맞지만 키워드 termites 가 그림에 없어 p11 로 옮김.",
+     "problem": "p12 alt 미확인"
+    }
+   ],
+   "changes": [
+    {
+     "field": "guardian",
+     "before": {
+      "talkKo": "이 '집'들은 누가 지었나요? 흰개미가 흙으로 집을 짓는다는 걸 알고 어떤 생각이 들었나요?",
+      "missionKo": "모래나 찰흙으로 작은 개미집을 만들어 보고 'This house is tall.' 처럼 크기를 말해 보세요."
+     },
+     "after": {
+      "talkKo": "이 '집'들은 누가 지었나요? 흰개미가 흙으로 집을 짓는다는 걸 알고 어떤 생각이 들었나요?",
+      "missionKo": "모래나 찰흙으로 작은 흰개미집(흙집)을 만들어 보고 'This house is tall.' 처럼 크기를 말해 보세요."
+     }
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "A small mound with a wide top like a mushroom.",
+       "keywords": [
+        "mushrooms"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "A mound full of small holes.",
+       "keywords": [
+        "windows"
+       ]
+      },
+      {
+       "page": 12,
+       "imageAlt": "A grassy field with a wall.",
+       "keywords": [
+        "termites"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "A small mound with a wide top like a mushroom.",
+       "keywords": [
+        "mushrooms"
+       ]
+      },
+      {
+       "page": 7,
+       "imageAlt": "A mound full of small holes.",
+       "keywords": [
+        "windows"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "A big mound of soil has many small holes.",
+       "keywords": [
+        "soil"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 11,
+       "field": "page",
+       "before": "12",
+       "after": "11",
+       "reason": "p12 삽화는 블록 담장과 풀밭 사진으로 termites 가 보이지 않음. p11 삽화: 작은 구멍이 많은 흙더미, 글에 soil 있음."
+      },
+      {
+       "page": 11,
+       "field": "imageAlt",
+       "before": "A grassy field with a wall.",
+       "after": "A big mound of soil has many small holes.",
+       "reason": "p12 삽화는 블록 담장과 풀밭 사진으로 termites 가 보이지 않음. p11 삽화: 작은 구멍이 많은 흙더미, 글에 soil 있음."
+      },
+      {
+       "page": 11,
+       "field": "keywords",
+       "before": "termites",
+       "after": "soil",
+       "reason": "p12 삽화는 블록 담장과 풀밭 사진으로 termites 가 보이지 않음. p11 삽화: 작은 구멍이 많은 흙더미, 글에 soil 있음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+   "title": "Animals of Uganda",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "\"a elephant\" 관사 오류 — 틀을 \"This is ___.\" 로, 슬롯에 관사 포함(본문 그대로)."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "본문은 \"These are giraffes.\" — 교체."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "This is a ___.",
+       "slot": [
+        "lion",
+        "crocodile",
+        "elephant"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "This is ___.",
+       "slot": [
+        "an elephant",
+        "a crocodile",
+        "a lion"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "allowed_sentences",
+     "before": [
+      "This is a giraffe.",
+      "Giraffes have long necks.",
+      "This is a crocodile.",
+      "Zebras have black and white stripes.",
+      "The crested crane is the symbol of Uganda."
+     ],
+     "after": [
+      "These are giraffes.",
+      "Giraffes have long necks.",
+      "This is a crocodile.",
+      "Zebras have black and white stripes.",
+      "The crested crane is the symbol of Uganda."
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+   "title": "Spot and Spike",
+   "review_verdict": "minor",
+   "review_issue_count": 1,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p5 삽화에서 빨간 점은 케이크 위에 있고 몸의 점은 생각 풍선 속 상상뿐.",
+     "problem": "p5 on himself 부정확"
+    }
+   ],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Spike eats cake next to Spot.",
+       "keywords": [
+        "cake"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "Spot hides a red gel tube.",
+       "keywords": [
+        "shark"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Spike sees red spots on himself.",
+       "keywords": [
+        "spots"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Spike eats cake next to Spot.",
+       "keywords": [
+        "cake"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "Spot hides a red gel tube.",
+       "keywords": [
+        "tube"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Spike is scared of the red spots on the cake.",
+       "keywords": [
+        "spots"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 3,
+       "field": "keywords",
+       "before": "shark",
+       "after": "tube",
+       "reason": "p3 삽화: 스팟이 손에 빨간 튜브를 들고 있음. 상어(shark)는 그림에 없음."
+      },
+      {
+       "page": 5,
+       "field": "imageAlt",
+       "before": "Spike sees red spots on himself.",
+       "after": "Spike is scared of the red spots on the cake.",
+       "reason": "p5 삽화: 케이크에 빨간 점, 스파이크는 겁먹고 생각 풍선에 자기 몸에 점이 난 상상. 실제 몸에는 점이 없음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+   "title": "Hatchu! Ha-aaa-tchu!",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p1 삽화에는 사람들이 실제로 날아오르지만 글 근거가 약해 재채기를 앞에 두고 보이는 것만 짧게 덧붙임.",
+     "problem": "p1 flies away 는 p1 글에 없음"
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p6 삽화: 공작은 쓰러지며 깃털을 떨구고 물고기가 튀어 오름.",
+     "problem": "p6 fly up 부정확"
+    }
+   ],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Everyone flies away when Ram sneezes.",
+       "keywords": [
+        "sneezed"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "A peacock and a fish fly up.",
+       "keywords": [
+        "peacock",
+        "fish"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Everyone sneezes loudly together.",
+       "keywords": [
+        "sneezing"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Ram sneezes with a big sound. People fly up.",
+       "keywords": [
+        "sneezed"
+       ]
+      },
+      {
+       "page": 6,
+       "imageAlt": "A peacock loses a feather and a fish jumps up.",
+       "keywords": [
+        "peacock",
+        "fish"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Everyone sneezes loudly together.",
+       "keywords": [
+        "sneezing"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "Everyone flies away when Ram sneezes.",
+       "after": "Ram sneezes with a big sound. People fly up.",
+       "reason": "p1 글(큰 재채기)을 앞에 두고 삽화에 실제로 보이는 사람들이 날아오르는 모습만 덧붙임."
+      },
+      {
+       "page": 6,
+       "field": "imageAlt",
+       "before": "A peacock and a fish fly up.",
+       "after": "A peacock loses a feather and a fish jumps up.",
+       "reason": "p6 삽화: 깃털이 날아간 공작과 튀어 오른 큰 물고기. fly up 은 부정확."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+   "title": "Little Ant's Big Plan",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Little Ant reads on a big red book.",
+       "keywords": [
+        "read"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Little Ant thinks of a book about a restaurant.",
+       "keywords": [
+        "restaurant"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "The ants carry a burger and a bun.",
+       "keywords": [
+        "burger",
+        "bun"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Little Ant lies on a big red book.",
+       "keywords": [
+        "ant",
+        "food"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Little Ant thinks of a book about a restaurant.",
+       "keywords": [
+        "restaurant"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "The ants carry a burger and a bun.",
+       "keywords": [
+        "burger",
+        "bun"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "Little Ant reads on a big red book.",
+       "after": "Little Ant lies on a big red book.",
+       "reason": "p1 삽화: 안경 쓴 작은 개미가 빨간 책 위에 누움, 다른 개미들이 딸기·컵케이크를 나름. 읽는 동작은 분명하지 않음."
+      },
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "read",
+       "after": "ant, food",
+       "reason": "p1 삽화: 안경 쓴 작은 개미가 빨간 책 위에 누움, 다른 개미들이 딸기·컵케이크를 나름. 읽는 동작은 분명하지 않음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182",
+   "title": "Look Up",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Many purple birds fly across the sky.",
+       "keywords": [
+        "birds",
+        "worm"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Many white clouds; one is rainy.",
+       "keywords": [
+        "clouds",
+        "rainy"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Many planets shine in space.",
+       "keywords": [
+        "planets",
+        "ring"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Many purple birds fly. One has a worm.",
+       "keywords": [
+        "birds",
+        "worm"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Many white clouds; one is rainy.",
+       "keywords": [
+        "clouds",
+        "rainy"
+       ]
+      },
+      {
+       "page": 11,
+       "imageAlt": "Many planets shine. One has a ring.",
+       "keywords": [
+        "planets",
+        "ring"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "imageAlt",
+       "before": "Many purple birds fly across the sky.",
+       "after": "Many purple birds fly. One has a worm.",
+       "reason": "p1 삽화: 보라색 새 떼 중 한 마리가 벌레를 물고 있음(키워드 worm 과 맞춤)."
+      },
+      {
+       "page": 11,
+       "field": "imageAlt",
+       "before": "Many planets shine in space.",
+       "after": "Many planets shine. One has a ring.",
+       "reason": "p11 삽화: 오른쪽 위 고리 달린 행성 하나(키워드 ring 과 맞춤)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+   "title": "The Ok Om Bok Festival",
+   "review_verdict": "minor",
+   "review_issue_count": 4,
+   "decisions": [
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "본문 그대로 \"I wish that my family has ___.\" 로, green rice 는 다른 문장이라 슬롯에서 뺐다."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "decision": "accepted",
+     "reason": "삽화 확인: 5쪽 뒤쪽 할머니와 바구니, 3쪽 아버지와 아이, 8쪽 뛰는 아이(바구니 없음). 질문 중심을 할머니·바구니로."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "p2 삽화에서 엄마가 절굿공이를 잡은 채 아이 머리를 쓰다듬는 모습이 실제로 보임. 그림 근거가 있어 유지하되 p2 글에 없는 이름만 뺌.",
+     "problem": "p2 Mum pats 는 글 근거 없음, 찧는 장면은 p1"
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "rejected",
+     "reason": "p13 삽화에 냬이가 초록 쌀 체를 들고 아래 코코넛·초록 쌀 접시가 실제로 있음. alt 와 키워드 coconut 모두 그림에 보임.",
+     "problem": "p13 green rice 접시는 p9 장면"
+    }
+   ],
+   "changes": [
+    {
+     "field": "questions[2]",
+     "before": {
+      "text": "Which picture shows Granny showing food in her basket?",
+      "pages": [
+       3,
+       5,
+       8
+      ],
+      "answerPage": 5,
+      "evidence": "special food in her basket"
+     },
+     "after": {
+      "text": "Which picture shows Granny with a basket?",
+      "pages": [
+       3,
+       5,
+       8
+      ],
+      "answerPage": 5,
+      "evidence": "special food in her basket"
+     }
+    },
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "I wish for ___.",
+       "slot": [
+        "love",
+        "good health",
+        "green rice"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "I wish that my family has ___.",
+       "slot": [
+        "lots of love",
+        "good health"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "Mum pats Nhay. She is making green rice.",
+       "keywords": [
+        "green",
+        "rice"
+       ]
+      },
+      {
+       "page": 8,
+       "imageAlt": "Nhay runs to get flowers for the gate.",
+       "keywords": [
+        "flowers"
+       ]
+      },
+      {
+       "page": 13,
+       "imageAlt": "Nhay holds a plate of green rice.",
+       "keywords": [
+        "coconut"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "Mum pats the girl and pounds green rice.",
+       "keywords": [
+        "green",
+        "rice"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Granny shows Nhay the food in her basket.",
+       "keywords": [
+        "basket",
+        "food"
+       ]
+      },
+      {
+       "page": 13,
+       "imageAlt": "Nhay holds a plate of green rice.",
+       "keywords": [
+        "coconut"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 2,
+       "field": "imageAlt",
+       "before": "Mum pats Nhay. She is making green rice.",
+       "after": "Mum pats the girl and pounds green rice.",
+       "reason": "p2 삽화: 엄마가 절굿공이를 잡고 아이 머리를 쓰다듬음, 절구에 초록 쌀. p2 글에 Nhây 이름이 없어 이름을 뺌."
+      },
+      {
+       "page": 5,
+       "field": "page",
+       "before": "8",
+       "after": "5",
+       "reason": "p8 삽화(잎을 쓰고 달리는 아이·고양이)에 flowers 가 보이지 않음. p5 삽화: 할머니가 바구니 음식을 보여 주고 냬이가 큰 열매를 듦, 글에 basket·food 있음."
+      },
+      {
+       "page": 5,
+       "field": "imageAlt",
+       "before": "Nhay runs to get flowers for the gate.",
+       "after": "Granny shows Nhay the food in her basket.",
+       "reason": "p8 삽화(잎을 쓰고 달리는 아이·고양이)에 flowers 가 보이지 않음. p5 삽화: 할머니가 바구니 음식을 보여 주고 냬이가 큰 열매를 듦, 글에 basket·food 있음."
+      },
+      {
+       "page": 5,
+       "field": "keywords",
+       "before": "flowers",
+       "after": "basket, food",
+       "reason": "p8 삽화(잎을 쓰고 달리는 아이·고양이)에 flowers 가 보이지 않음. p5 삽화: 할머니가 바구니 음식을 보여 주고 냬이가 큰 열매를 듦, 글에 basket·food 있음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "f9a848e5-64a9-4c32-b8ae-db06d29a4033",
+   "title": "Best Friends",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "allowed_sentences",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "1쪽 DB 글에 \"best friends\" 가 빠져 있다 — 본문 p6 \"Tim Tam is my best friend.\" 로."
+    },
+    {
+     "field": "retell",
+     "index": null,
+     "decision": "accepted",
+     "reason": "p9 오른쪽 그림에 책 읽는 오스윈이 있어 alt 에 함께 적음.",
+     "problem": "p9 kw book 이 alt 에 없음"
+    }
+   ],
+   "changes": [
+    {
+     "field": "allowed_sentences",
+     "before": [
+      "Zindzi and Tim Tam were best friends.",
+      "Do you want to play dress-up?",
+      "No thank you.",
+      "Tim Tam is sick.",
+      "Should we all play together?"
+     ],
+     "after": [
+      "Tim Tam is my best friend.",
+      "Do you want to play dress-up?",
+      "No thank you.",
+      "Tim Tam is sick.",
+      "Should we all play together?"
+     ]
+    },
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 2,
+       "imageAlt": "Oswin asks Zindzi to play dress-up.",
+       "keywords": [
+        "dress"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Zindzi hugs Tim Tam when he comes back.",
+       "keywords": [
+        "book"
+       ]
+      },
+      {
+       "page": 10,
+       "imageAlt": "Oswin shows Tim Tam the card.",
+       "keywords": [
+        "card"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 2,
+       "imageAlt": "Oswin asks Zindzi to play dress-up.",
+       "keywords": [
+        "dress"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Zindzi hugs Tim Tam. Oswin reads a book.",
+       "keywords": [
+        "book"
+       ]
+      },
+      {
+       "page": 10,
+       "imageAlt": "Oswin shows Tim Tam the card.",
+       "keywords": [
+        "card"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 9,
+       "field": "imageAlt",
+       "before": "Zindzi hugs Tim Tam when he comes back.",
+       "after": "Zindzi hugs Tim Tam. Oswin reads a book.",
+       "reason": "p9 삽화: 왼쪽 포옹, 오른쪽 책 읽는 오스윈 — 키워드 book 이 alt 에 드러나게."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+   "title": "I Can See Clearly",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "A boy looks at a girl's writing.",
+       "keywords": [
+        "writing"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "A boy sings into a can phone.",
+       "keywords": [
+        "sing"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Two children point at flying birds.",
+       "keywords": [
+        "birds"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "A boy looks at a girl's writing.",
+       "keywords": [
+        "writing"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "A boy sings into a can phone.",
+       "keywords": [
+        "sing"
+       ]
+      },
+      {
+       "page": 5,
+       "imageAlt": "Two children look up at flying birds.",
+       "keywords": [
+        "birds"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 5,
+       "field": "imageAlt",
+       "before": "Two children point at flying birds.",
+       "after": "Two children look up at flying birds.",
+       "reason": "p5 삽화: 소년만 손가락으로 가리키고 소녀는 올려다봄."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+   "title": "It’s my birthday!",
+   "review_verdict": "pass",
+   "review_issue_count": 0,
+   "decisions": [],
+   "changes": [
+    {
+     "field": "retell",
+     "before": [
+      {
+       "page": 1,
+       "imageAlt": "Zingisile wakes up on his birthday.",
+       "keywords": [
+        "birthday"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "Mama gives him birthday porridge.",
+       "keywords": [
+        "porridge"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Lots of food on the table.",
+       "keywords": [
+        "food",
+        "garden"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "page": 1,
+       "imageAlt": "Zingisile wakes up on his birthday.",
+       "keywords": [
+        "wake"
+       ]
+      },
+      {
+       "page": 3,
+       "imageAlt": "A woman gives the boy a bowl of porridge.",
+       "keywords": [
+        "porridge"
+       ]
+      },
+      {
+       "page": 9,
+       "imageAlt": "Lots of food on the table.",
+       "keywords": [
+        "food",
+        "pumpkin"
+       ]
+      }
+     ],
+     "detail": [
+      {
+       "page": 1,
+       "field": "keywords",
+       "before": "birthday",
+       "after": "wake",
+       "reason": "p1 삽화: 침대에서 두 팔을 들고 일어나는 아이, 수탉. birthday 는 그림에 직접 보이지 않음."
+      },
+      {
+       "page": 3,
+       "field": "imageAlt",
+       "before": "Mama gives him birthday porridge.",
+       "after": "A woman gives the boy a bowl of porridge.",
+       "reason": "p3 삽화: 아기를 업은 여자가 김 나는 그릇을 아이에게 내밂. Mama 는 p3 글에 없음."
+      },
+      {
+       "page": 9,
+       "field": "keywords",
+       "before": "food, garden",
+       "after": "food, pumpkin",
+       "reason": "p9 삽화: 식탁 위 여러 음식(주황 호박 요리 등). garden 은 그림에 없음."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "bookId": "fc83a0f0-33db-482c-ae76-5f8da9beb2dd",
+   "title": "Bhabho the Buffalo",
+   "review_verdict": "minor",
+   "review_issue_count": 2,
+   "decisions": [
+    {
+     "field": "guardian",
+     "index": null,
+     "decision": "accepted",
+     "reason": "이름을 \"바보\" 로 옮기면 욕으로 읽힌다 — 원어 표기 Bhabho 유지."
+    },
+    {
+     "field": "patterns",
+     "index": 0,
+     "decision": "accepted",
+     "reason": "원문 대사는 umbrella 만."
+    }
+   ],
+   "changes": [
+    {
+     "field": "patterns",
+     "before": [
+      {
+       "frame": "Look, I have my own ___!",
+       "slot": [
+        "umbrella",
+        "tree"
+       ]
+      }
+     ],
+     "after": [
+      {
+       "frame": "Look, I have my own ___!",
+       "slot": [
+        "umbrella"
+       ]
+      }
+     ]
+    },
+    {
+     "field": "guardian",
+     "before": {
+      "talkKo": "바보의 뿔에 어떻게 나무가 자랐을까요? 바보는 왜 계속 그 자리에 앉아 있기로 했을까요?",
+      "missionKo": "화분에 씨앗을 심거나 사진을 보며 seed → sapling → tree 순서로 자라는 모습을 영어로 말해 보세요."
+     },
+     "after": {
+      "talkKo": "물소 Bhabho의 뿔에 어떻게 나무가 자랐을까요? Bhabho는 왜 계속 그 자리에 앉아 있기로 했을까요?",
+      "missionKo": "화분에 씨앗을 심거나 사진을 보며 seed → sapling → tree 순서로 자라는 모습을 영어로 말해 보세요."
+     }
+    }
+   ]
+  }
+ ]
+}

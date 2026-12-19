@@ -447,6 +447,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "도형 찾기 3문항. 4쪽(해 얼굴)·9쪽(창문)은 답과 겹쳐 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     8,
+     11
+    ],
+    "changes": []
    }
   },
   {
@@ -705,14 +716,14 @@
      }
     },
     {
-     "text": "What does Nema buy at the end?",
+     "text": "Which picture shows Nema buying thread from a man?",
      "pages": [
       11,
       9,
       10
      ],
      "answerPage": 11,
-     "evidence": "Nema buys thread",
+     "evidence": "The man is selling thread",
      "choiceAlts": {
       "9": "In the market she sees a sieve. She does not buy the sieve.",
       "10": "In the market she sees bread. She does not buy bread.",
@@ -728,16 +739,15 @@
     {
      "page": 2,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/31612/3f43c393dc6c95cedff2f0c41e1974b716451077a43fab3578a38322826d3f65.png",
-     "imageAlt": "A red skirt, a needle and an empty spool of thread.",
+     "imageAlt": "A red cloth, a needle and an empty spool.",
      "keywords": [
-      "thread",
-      "money"
+      "thread"
      ]
     },
     {
      "page": 5,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/31612/47faef6280122e10cf1d8e1d61bb8f87b1b0f3533b7c8d68d59b887026ec88a1.png",
-     "imageAlt": "Nema carries a basket of papayas to the market.",
+     "imageAlt": "Nema carries a bowl of papayas on her head to the market.",
      "keywords": [
       "market",
       "papayas"
@@ -776,6 +786,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "5·6쪽에도 파파야 바구니가 있어 1번 문항 선택지는 바나나·토마토 쪽과 대조."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     5,
+     11
+    ],
+    "changes": [
+     "questions[2]",
+     "retell"
+    ]
    }
   },
   {
@@ -1182,6 +1206,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "1쪽 구석에도 해가 있어 Ms Sun 문항에서 뺐다. 7쪽은 우산 위를 내려다본 그림이라 우산·무지개 문항에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     4,
+     11
+    ],
+    "changes": []
    }
   },
   {
@@ -1731,7 +1766,7 @@
      "imageAlt": "Grandpa's garden is dry and dying.",
      "keywords": [
       "garden",
-      "pests"
+      "plants"
      ]
     },
     {
@@ -1776,6 +1811,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "배 그림은 2·11쪽에도 작게 있어 선택지에서 뺐다. 7·8·9쪽은 장소(운동장·가게와 공원·TV 뒤)가 그림으로 구별된다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     5,
+     9,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -2053,7 +2101,7 @@
     {
      "page": 5,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/e656833a-587d-4bb9-841e-c36fded011df/dbabb5ed6bf02bd407fba22762c6845585591eea7023f7fb6430dcb806d5c652.jpg",
-     "imageAlt": "The monkey eats the food in the kitchen.",
+     "imageAlt": "The monkey eats the food. Jars and pots are spilled.",
      "keywords": [
       "monkey",
       "food"
@@ -2073,9 +2121,7 @@
     {
      "frame": "It's all the ___'s fault!",
      "slot": [
-      "cat",
-      "dog",
-      "monkey"
+      "cat"
      ]
     }
    ],
@@ -2091,6 +2137,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "4쪽에도 원숭이가 있어 1번 선택지에서 뺐다. 9쪽 고양이는 덤불 위라 3번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     5,
+     7
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -2297,14 +2357,14 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/329920-when-we-are-home/905c835c1999e09856e814ee8f98aef8eab96c4a993d00b211e077835bd87578.png",
      "imageAlt": "Ma weaves on the loom while two children wrestle.",
      "keywords": [
-      "ma",
-      "loom"
+      "loom",
+      "wrestle"
      ]
     },
     {
      "page": 6,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/329920-when-we-are-home/482f3d860709a9691032d538a2d7514c8a619bb28af4d9848a786a2c05b15611.png",
-     "imageAlt": "A family waits by flood water near their home.",
+     "imageAlt": "A family waits on dry land. Their home is under water.",
      "keywords": [
       "home"
      ]
@@ -2315,8 +2375,7 @@
      "frame": "Our home smells like ___.",
      "slot": [
       "flowers",
-      "jackfruit",
-      "tea"
+      "jackfruit"
      ]
     }
    ],
@@ -2332,6 +2391,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "원문 쪽 글 끝에 쪽수 표기(2/7 등)가 붙어 있다(원문 그대로 둠). 6쪽은 홍수로 집을 떠난 장면이라 질문에서 피했다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     3,
+     6
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -2733,7 +2806,7 @@
      "imageAlt": "An earthworm looks at the pea on the ground.",
      "keywords": [
       "earthworm",
-      "hole"
+      "pea"
      ]
     },
     {
@@ -2768,6 +2841,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "4쪽 문간에도 고양이가 있어 1번 선택지에서 뺐다. 10쪽도 두 사람과 콩 나무라 3번 선택지에서 뺐다. 11쪽은 활동 안내라 쓰지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     6,
+     9
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -3094,10 +3180,10 @@
     {
      "page": 6,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/a96c323a-3590-4169-a0a5-b6e9ba224b40/ed9e1d156ffa01dde7f2b8576619cf73f5609f7fa75fbd2f1e71720d598c6c8c.jpg",
-     "imageAlt": "The fan is a purple octopus.",
+     "imageAlt": "The fan is a purple octopus. A doll eats rice.",
      "keywords": [
-      "fan",
-      "octopus"
+      "octopus",
+      "doll"
      ]
     },
     {
@@ -3133,6 +3219,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "마술사는 9~11쪽에 모두 나와 3번 선택지는 9쪽만 넣었다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     3,
+     6,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -3503,19 +3602,18 @@
     {
      "page": 2,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/auntie-bois-gift/d64bd74ffcc4ca1ac9c9b260142240d9ffb9b2a65015e197eaef96b41cf31f0b.webp",
-     "imageAlt": "A yellow car and a seatbelt picture.",
+     "imageAlt": "A yellow car. Hands fasten a seatbelt.",
      "keywords": [
-      "gift",
-      "post",
-      "office"
+      "seatbelts"
      ]
     },
     {
      "page": 9,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/auntie-bois-gift/e3cb2b4d59d055a83a73a6291a7046f78ede9331314f5607bfeef11be29274cf.webp",
-     "imageAlt": "Rea shakes the box with the gift.",
+     "imageAlt": "A girl shakes the box.",
      "keywords": [
-      "box"
+      "box",
+      "shakes"
      ]
     },
     {
@@ -3550,6 +3648,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "6쪽 전통 옷 가게·9쪽 닫힌 상자를 선물 문항 오답으로 두었다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     9,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -3832,6 +3943,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "위치 낱말 대조(위/아래, 안/밖)를 그림으로 바로 구별할 수 있는 쪽끼리 묶었다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     7,
+     12
+    ],
+    "changes": []
    }
   },
   {
@@ -4196,7 +4318,7 @@
      "imageAlt": "Bora holds a red lollipop.",
      "keywords": [
       "lollipop",
-      "brave"
+      "red"
      ]
     }
    ],
@@ -4222,6 +4344,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "5쪽 글에도 red lollipop 이 있으나 그림에 사탕이 없어 오답으로 넣지 않고 12쪽만 정답 근거로 썼다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     8,
+     12
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -4465,14 +4600,14 @@
    ],
    "questions": [
     {
-     "text": "Who is walking by the riverside?",
+     "text": "Which picture shows Rabbit walking by the riverside?",
      "pages": [
       2,
       1,
       7
      ],
      "answerPage": 1,
-     "evidence": "Rabbit was walking",
+     "evidence": "Rabbit was walking by the riverside",
      "choiceAlts": {
       "1": "One day, Rabbit was walking by the riverside.",
       "2": "Hippo was there too, going for a stroll and eating some nice green grass.",
@@ -4537,10 +4672,10 @@
     {
      "page": 7,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/493dedac-aee0-4edd-82b4-3b6a65ab373b/635fd14ad5255af828f77880dadae8bce75b9e060beab924a58777ab8bfc2663.png",
-     "imageAlt": "Hippo goes into the water.",
+     "imageAlt": "Hippo cries in the water. Her hair is gone.",
      "keywords": [
       "water",
-      "hair"
+      "cry"
      ]
     }
    ],
@@ -4548,8 +4683,7 @@
     {
      "frame": "___ was walking by the riverside.",
      "slot": [
-      "Rabbit",
-      "Hippo"
+      "Rabbit"
      ]
     }
    ],
@@ -4566,6 +4700,21 @@
     "at": null,
     "images_viewed": true,
     "notes": "4쪽도 하마와 토끼가 함께 있어 2번 선택지에서 뺐다. 5쪽도 불 장면이라 3번 선택지에서 뺐다. 옛이야기 속 불 장면은 질문에서 짧게만 다뤘다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     3,
+     6,
+     7
+    ],
+    "changes": [
+     "questions[0]",
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -4894,8 +5043,7 @@
      "frame": "Rocky wanted to eat the ___.",
      "slot": [
       "banana leaves",
-      "boxes",
-      "rooster"
+      "boxes"
      ]
     }
    ],
@@ -4911,6 +5059,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "4·6·7·8쪽 지붕 위에도 로키가 작게 보여 1번 오답은 5·10쪽으로 골랐다. 2번 오답 6쪽 로키는 지붕 위에 서 있을 뿐 미끄러지지 않는다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     7,
+     9
+    ],
+    "changes": [
+     "patterns"
+    ]
    }
   },
   {
@@ -5285,6 +5446,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "작성 중 다른 작업이 원서 뒤표지 글(이해 질문·출판사 소개·후원 문구) 3쪽을 글 없는 쪽으로 바꿔 본문이 14쪽이 됐다 — 재내보내기한 14쪽 기준이며 문항·다시 말하기는 1~14쪽만 쓴다. 14쪽에도 올빼미가 있어 3번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     6,
+     13
+    ],
+    "changes": []
    }
   },
   {
@@ -5574,7 +5746,7 @@
      }
     },
     {
-     "text": "Who does the child tell about the dream?",
+     "text": "Which picture shows the child telling Mama?",
      "pages": [
       4,
       3,
@@ -5591,7 +5763,7 @@
    ],
    "guardian": {
     "talkKo": "밤에 무서운 꿈을 꾼 적이 있나요? 꿈은 '베개 속 이야기'라는 생각을 함께 나눠 보세요.",
-    "missionKo": "좋아하는 이야기를 그림이나 한 줄 글로 적어 접은 뒤 베개 밑에 넣어 보세요."
+    "missionKo": "좋아하는 이야기를 그림이나 한 줄 글로 적어 접은 뒤 베개 속(또는 곁)에 넣어 보세요."
    },
    "retell": [
     {
@@ -5600,15 +5772,16 @@
      "imageAlt": "A pirate puppet waves his sword at night.",
      "keywords": [
       "pirate",
-      "teddy"
+      "sword"
      ]
     },
     {
-     "page": 5,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-dream-pillow/ffdd7d73911eba603749fd22a4cb5c5f663bc7122f957804648934222a93ed85.webp",
-     "imageAlt": "Mama talks to the child about the bad dream.",
+     "page": 4,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-dream-pillow/292f92bdbd55bafd7bb0e46a87d93b3b639d9dd3f7d27f082ee263536faa9b5d.webp",
+     "imageAlt": "The child points at the tree and tells Mama.",
      "keywords": [
-      "dream"
+      "mama",
+      "tree"
      ]
     },
     {
@@ -5631,9 +5804,9 @@
    ],
    "allowed_sentences": [
     "The pirate puppet waves his sword.",
-    "I tell Mama about the dream.",
+    "I tell Mama about Pirate and Tree and Bear.",
     "A dream is a story.",
-    "We put stories in my pillow."
+    "Can I put the stories in my pillow?"
    ],
    "ai_review": {
     "kind": "ai_review",
@@ -5641,6 +5814,23 @@
     "at": null,
     "images_viewed": true,
     "notes": "6·8쪽 꿈 구름에도 해적이 작게 보여 1번 선택지에서 뺐다. 5쪽도 엄마와 아이라 3번 선택지에서 뺐다. 쪽 글에 굽은 따옴표가 있어 근거 구절은 따옴표 없는 부분만 썼다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     4,
+     5,
+     9
+    ],
+    "changes": [
+     "questions[2]",
+     "allowed_sentences",
+     "guardian",
+     "retell"
+    ]
    }
   },
   {
@@ -6033,17 +6223,18 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-great-cake-contest/8af59fc4c1460280c8df45de63fb8085f5d49b6a7ec7d1587e50ce07b005a4fa.webp",
-     "imageAlt": "Lucky reads about the cake contest.",
+     "imageAlt": "A boy reads a newspaper. He thinks about cake.",
      "keywords": [
-      "cake"
+      "thinks"
      ]
     },
     {
-     "page": 8,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-great-cake-contest/f61f449dc29073d35353dee59c9799ff2b82e4adf10cb77215698ccae5d2f26e.webp",
-     "imageAlt": "Lucky thinks about what cake to bake.",
+     "page": 10,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-great-cake-contest/2d5b0b8778813ac5ccdef52399c4d7e373c173b7d4c3f9c171958902a08066dc.webp",
+     "imageAlt": "A very big, tall cake wobbles and falls.",
      "keywords": [
-      "family"
+      "cake",
+      "fall"
      ]
     },
     {
@@ -6079,6 +6270,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "쪽마다 다른 케이크가 그려져 있어 케이크 이름 문항은 그림으로 바로 구별된다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     8,
+     10,
+     12
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -6494,7 +6699,7 @@
      "imageAlt": "Crocodile shows the shoe to Snake.",
      "keywords": [
       "snake",
-      "feet"
+      "shoe"
      ]
     },
     {
@@ -6511,9 +6716,7 @@
     {
      "frame": "Is this yours, ___?",
      "slot": [
-      "frog",
-      "ostrich",
-      "snake"
+      "frog"
      ]
     }
    ],
@@ -6529,6 +6732,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "2쪽 연못에도 개구리가 있어 1번 선택지에서 뺐다. 8쪽에도 뱀이 있어 2번 선택지에서 뺐다. 11쪽에도 사자가 있어 3번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     9,
+     12
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -6989,8 +7206,8 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/did-you-steal-my-chestnuts/c0711f94dbb34e5dec364c5cb64416e94d853555b22e982e1370bf47ca9be3f0.jpg",
      "imageAlt": "A big tree with a hollow home.",
      "keywords": [
-      "chestnuts",
-      "tree"
+      "tree",
+      "hollow"
      ]
     },
     {
@@ -7035,6 +7252,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "5쪽도 벌 장면이라 2번 선택지에서 뺐다. 10쪽은 나무 구멍이 보여 3번 선택지에서 뺐다. 원문에 띄어쓰기 누락(Birdshook 등)이 있으나 원서 글은 고치지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     4,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -7364,15 +7594,15 @@
      "text": "Which picture shows the new pink bucket?",
      "pages": [
       8,
-      11,
+      2,
       5
      ],
      "answerPage": 8,
      "evidence": "paints it pink",
      "choiceAlts": {
+      "2": "On the way they meet Nathi and Unathi. They are going to the tap with their moth",
       "5": "In the afternoon Makhulu starts to make supper. She needs more water. She calls ",
-      "8": "Makhulu makes a bucket from the water bottle. She paints it pink. “Here’s a recy",
-      "11": "Makhulu paints their buckets yellow and blue, their favourite colours. Nathi and"
+      "8": "Makhulu makes a bucket from the water bottle. She paints it pink. “Here’s a recy"
      }
     }
    ],
@@ -7386,7 +7616,6 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/a-trip-to-the-tap/7bccc9e8aa59576b391d0ff7f6c8a65f01ebb4a1760571097c7876d5e2867bc6.webp",
      "imageAlt": "Oluhle and Mama get ready to fetch water.",
      "keywords": [
-      "water",
       "mama"
      ]
     },
@@ -7412,9 +7641,7 @@
     {
      "frame": "She paints it ___.",
      "slot": [
-      "pink",
-      "yellow",
-      "blue"
+      "pink"
      ]
     }
    ],
@@ -7430,6 +7657,21 @@
     "at": null,
     "images_viewed": true,
     "notes": "11쪽에도 병과 물감이 있어 2번 선택지에서 뺐다. 5쪽 노란 양동이·11쪽 노랑·파랑 병은 분홍 양동이와 색으로 구별된다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     6,
+     8
+    ],
+    "changes": [
+     "questions[2]",
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -7637,16 +7879,16 @@
     {
      "text": "Which picture shows Khalai talking to the grass?",
      "pages": [
-      6,
+      2,
       3,
-      1
+      8
      ],
      "answerPage": 3,
      "evidence": "talks to the grass",
      "choiceAlts": {
-      "1": "This is Khalai. She is seven years old. In her language, Lubukusu, her name mean",
+      "2": "Khalai wakes up and talks to the orange tree. \"Please orange tree, grow big and ",
       "3": "Khalai walks to school. On the way, she talks to the grass. \"Please grass, grow ",
-      "6": "Khalai talks to the hedge round her school. \"Please, grow strong and protect us "
+      "8": "\"The oranges are still green,\" sighs Khalai. \"I will see you tomorrow orange tre"
      }
     },
     {
@@ -7667,7 +7909,7 @@
     {
      "text": "Which picture shows the flowers?",
      "pages": [
-      7,
+      8,
       6,
       4
      ],
@@ -7676,7 +7918,7 @@
      "choiceAlts": {
       "4": "Khalai sees flowers. \"Please flowers, keep blooming so I can put you in my hair.",
       "6": "Khalai talks to the hedge round her school. \"Please, grow strong and protect us ",
-      "7": "When Khalai returns home, she visits the orange tree. \"Are your oranges ripe yet"
+      "8": "\"The oranges are still green,\" sighs Khalai. \"I will see you tomorrow orange tre"
      }
     }
    ],
@@ -7717,9 +7959,7 @@
     {
      "frame": "Please ___, grow big.",
      "slot": [
-      "orange tree",
-      "tree",
-      "grass"
+      "orange tree"
      ]
     }
    ],
@@ -7735,6 +7975,21 @@
     "at": null,
     "images_viewed": true,
     "notes": "초록 오렌지는 2·7·8쪽에 모두 있어 문항으로 쓰지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     5,
+     8
+    ],
+    "changes": [
+     "questions[0]",
+     "questions[2]",
+     "patterns"
+    ]
    }
   },
   {
@@ -8094,7 +8349,7 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/069960e2-8c31-4abe-9037-a66b91a525a6/a5c00bb45d335e39d3a1e799312ffdb535107b31b1208c0106e9f0427f2d6bdf.jpg",
-     "imageAlt": "All the birds are white. Grandfather Magic waves.",
+     "imageAlt": "Grandfather Magic holds a brush. All the birds are white.",
      "keywords": [
       "birds",
       "white"
@@ -8143,6 +8398,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "9쪽에도 초록 앵무새가 있어 2번 선택지에서 뺐다. 12쪽 무지개에 보라 띠가 있어 3번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     6,
+     12
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -8504,6 +8772,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "1·3쪽 단체 그림에 여러 옷이 함께 있어 옷 문항 선택지에서 뺐다. 옷마다 색이 달라 그림으로 구별된다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     5,
+     10
+    ],
+    "changes": []
    }
   },
   {
@@ -8985,7 +9264,7 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/6008/b88dbef4bcaf30f2c43976bb0c130907dc12e2247087f06afb9a19a28bcf1294.png",
-     "imageAlt": "Mother puts baby Akai to sleep on the mat.",
+     "imageAlt": "Mother puts little Akai to sleep on the mat.",
      "keywords": [
       "mat"
      ]
@@ -9020,6 +9299,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "파란 새는 10·12쪽에도 있어 2번 선택지에서 뺐다. 3쪽(전갈·뱀)·14쪽(염소 잡기) 서술은 질문으로 쓰지 않았다. 문형은 자연스러운 틀이 없어 넣지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     7,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -9373,7 +9665,7 @@
      "imageAlt": "Four girls hold hands in the river.",
      "keywords": [
       "river",
-      "fruits"
+      "hands"
      ]
     },
     {
@@ -9416,6 +9708,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "9쪽(매가 물고기를 채 감)에도 물고기가 있어 2번 선택지에서 뺐다. 12쪽에도 황소가 있어 3번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     8,
+     12
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -9746,10 +10051,10 @@
     {
      "page": 14,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f48b1fb8-0b94-426e-b020-80db3be0a090/e7b3f718a9f6c61c9eadcfa7a4e4ef4424528fd7c85f793551423452bf349f09.png",
-     "imageAlt": "Sonu stands and sings with her parents.",
+     "imageAlt": "Sonu stands up with her parents.",
      "keywords": [
-      "sonu",
-      "singing"
+      "stood",
+      "parents"
      ]
     }
    ],
@@ -9757,8 +10062,7 @@
     {
      "frame": "A ___ came dancing.",
      "slot": [
-      "cow",
-      "monal"
+      "cow"
      ]
     }
    ],
@@ -9767,7 +10071,7 @@
     "Two children played the drum.",
     "A cow came dancing.",
     "A girl raised the flag of Nepal.",
-    "Everyone sang the national anthem."
+    "Sonu stood up with her parents."
    ],
    "ai_review": {
     "kind": "ai_review",
@@ -9775,6 +10079,21 @@
     "at": null,
     "images_viewed": true,
     "notes": "모날·소는 7·9·12쪽 단체 장면에도 있어 선택지에서 뺐다. 11쪽 이후는 군인이 다른 공연자와 섞여 있어 3번은 8쪽만 정답으로 했다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     11,
+     14
+    ],
+    "changes": [
+     "patterns",
+     "allowed_sentences",
+     "retell"
+    ]
    }
   },
   {
@@ -10026,7 +10345,7 @@
      "imageAlt": "Mina and Mum walk to the shops.",
      "keywords": [
       "shops",
-      "dress"
+      "mum"
      ]
     },
     {
@@ -10034,8 +10353,8 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/mina-and-the-birthday-dress/5a21e56b80c6e195aa26afd47d367ca06740ca23058e1d8adbf54c735829af67.webp",
      "imageAlt": "Mina folds her arms.",
      "keywords": [
-      "pink",
-      "dress"
+      "folds",
+      "arms"
      ]
     },
     {
@@ -10070,6 +10389,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "옷 색이 쪽마다 달라 그림으로 바로 구별된다. 4·8쪽은 고개 젓기·찡그림, 11쪽만 기뻐하는 얼굴."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     6,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -10637,7 +10969,7 @@
    ],
    "questions": [
     {
-     "text": "Which animal would live in the bathtub?",
+     "text": "Which picture shows the crocodile in the bathtub?",
      "pages": [
       2,
       3,
@@ -10688,11 +11020,13 @@
    },
    "retell": [
     {
-     "page": 1,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/maddy-moonas-menagerie/09d14cc9fa248c43721d208edf783d3a691c79ef791e5891f6bf3d58ba9c9ce9.webp",
-     "imageAlt": "Maddy has a birthday party.",
+     "page": 2,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/maddy-moonas-menagerie/c9c15494ca235002c26af526ffc622bb57fe3cba531f718b78e5db800eb3bac4.webp",
+     "imageAlt": "A girl rides an elephant. The elephant sneezes.",
      "keywords": [
-      "pet"
+      "elephant",
+      "ride",
+      "sneeze"
      ]
     },
     {
@@ -10706,9 +11040,10 @@
     {
      "page": 12,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/maddy-moonas-menagerie/d0fb414e45115b0ad80a2fc3e885bf55bd75b2d9ad1651fba782eba3cca82f3a.webp",
-     "imageAlt": "Maddy hugs her dog Bandit.",
+     "imageAlt": "A girl hugs her dog, Bandit.",
      "keywords": [
-      "bandit"
+      "bandit",
+      "pup"
      ]
     }
    ],
@@ -10726,7 +11061,7 @@
    "allowed_sentences": [
     "Maddy is turning five.",
     "Maddy wants a pet.",
-    "An elephant is too big.",
+    "I'm going to get an elephant.",
     "Maddy gets a dog.",
     "Bandit is her best pet."
    ],
@@ -10736,6 +11071,22 @@
     "at": null,
     "images_viewed": true,
     "notes": "쪽 글이 길고 운율이 있는 책(2단계 상한). 11쪽에도 개가 있어 3번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     2,
+     7,
+     12
+    ],
+    "changes": [
+     "questions[0]",
+     "allowed_sentences",
+     "retell"
+    ]
    }
   },
   {
@@ -11200,7 +11551,8 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-walking-mountain/67d0899c22c25ab9845e2afe898dd033301c5abfc4923c4129d0e88e6638ae3b.jpg",
      "imageAlt": "The camel stands up and the mice jump off.",
      "keywords": [
-      "mountain"
+      "camel",
+      "mice"
      ]
     }
    ],
@@ -11225,6 +11577,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "4쪽(거북이 떨어짐)도 거북이 장면이라 1번 선택지에서 뺐다. 눈 장면은 10~13쪽이라 3번 오답은 모래·호수 쪽으로 골랐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     5,
+     12
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -11457,18 +11822,18 @@
    ],
    "questions": [
     {
-     "text": "Which picture shows Nomvula pouring water to drink?",
+     "text": "Which picture shows Nomvula getting a cold drink?",
      "pages": [
-      1,
       2,
-      5
+      5,
+      6
      ],
      "answerPage": 2,
      "evidence": "drink cold water",
      "choiceAlts": {
-      "1": "\"No Nomvula, don't play with water. It is so scarce!\" \"But it's hot, Mama! I fee",
       "2": "\"No, Nomvula. Don't play with water. Water is scarce.\" \"But it's hot, Mama, I'm ",
-      "5": "It has stopped raining. Now we can play! Look how beautiful everything is after "
+      "5": "It has stopped raining. Now we can play! Look how beautiful everything is after ",
+      "6": "Oh no! There the rain is again! When are we going to play? Oh no, me! I'm going "
      }
     },
     {
@@ -11512,8 +11877,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/9830/0f386a2e09ed22f93ed25e06192a1b49e8a509925b20504173317944a8e1ddfc.jpg",
      "imageAlt": "Nomvula pours water into a basin.",
      "keywords": [
-      "water",
-      "hot"
+      "water"
      ]
     },
     {
@@ -11528,7 +11892,7 @@
     {
      "page": 7,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/9830/95b5ad7831bfbfa3d7a8a44ac193ab0ce6eb9549ffd8f1c4994c480cfd119d55.png",
-     "imageAlt": "Nomvula dances in the rain.",
+     "imageAlt": "A girl plays and splashes in the rain.",
      "keywords": [
       "rain",
       "play"
@@ -11546,7 +11910,7 @@
    ],
    "allowed_sentences": [
     "It is hot.",
-    "Water is scarce.",
+    "Nomvula is thirsty.",
     "It is raining.",
     "The vegetables are growing.",
     "Nomvula plays in the rain."
@@ -11557,6 +11921,21 @@
     "at": null,
     "images_viewed": true,
     "notes": "7·8쪽에 isiXhosa 구절이 섞여 있다(원문 그대로). 5쪽은 비가 그친 뒤 노는 장면이라 3번 오답으로 구별된다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     4,
+     7
+    ],
+    "changes": [
+     "questions[0]",
+     "allowed_sentences",
+     "retell"
+    ]
    }
   },
   {
@@ -11839,7 +12218,7 @@
     }
    ],
    "guardian": {
-    "talkKo": "기분이 나쁠 때 파파에게 먹구름이 따라다녔어요. 너는 기분이 안 좋을 때 무엇을 하면 웃음이 돌아와요?",
+    "talkKo": "기분이 나쁠 때 주인공 Fafa(파파)에게 먹구름이 따라다녔어요. 너는 기분이 안 좋을 때 무엇을 하면 웃음이 돌아와요?",
     "missionKo": "오늘 기분을 날씨 그림(해·구름·비)으로 그리고 happy·sad 처럼 영어로 말해 보세요."
    },
    "retell": [
@@ -11867,7 +12246,7 @@
      "imageAlt": "Fafa smiles happily.",
      "keywords": [
       "smile",
-      "joy"
+      "happy"
      ]
     }
    ],
@@ -11875,9 +12254,7 @@
     {
      "frame": "Fafa woke up feeling ___.",
      "slot": [
-      "grumpy",
-      "happy",
-      "sad"
+      "grumpy"
      ]
     }
    ],
@@ -11893,6 +12270,21 @@
     "at": null,
     "images_viewed": true,
     "notes": "간지럼은 8~10쪽 모두라 2번 선택지는 8쪽만 넣었다. 4·6쪽은 찡그린 얼굴, 11쪽은 웃는 얼굴로 그림 구별이 뚜렷하다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     4,
+     8,
+     11
+    ],
+    "changes": [
+     "patterns",
+     "guardian",
+     "retell"
+    ]
    }
   },
   {
@@ -12328,6 +12720,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "13쪽도 악어가 코를 문 장면이라 2번 선택지에서 뺐다. 옛이야기식 설명(코가 늘어난 까닭)은 사실 질문으로 쓰지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     12,
+     16
+    ],
+    "changes": []
    }
   },
   {
@@ -12646,7 +13049,7 @@
    ],
    "questions": [
     {
-     "text": "Who is thirsty and says Moo?",
+     "text": "Which picture shows Milky Moo the cow?",
      "pages": [
       1,
       7,
@@ -12702,7 +13105,7 @@
      "imageAlt": "The farmer tells Miss Piggy to go to bed.",
      "keywords": [
       "piggy",
-      "pen"
+      "farmer"
      ]
     },
     {
@@ -12720,7 +13123,7 @@
      "imageAlt": "Miss Piggy sleeps in her pen.",
      "keywords": [
       "pen",
-      "bed"
+      "piggy"
      ]
     }
    ],
@@ -12736,6 +13139,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "돼지가 거의 모든 쪽에 나와 행동(소가 다가옴·농부가 돼지를 마주함·우리 안에서 잠)으로 구별되는 쪽만 골랐다. 1·5쪽에는 소가 없다. 12쪽만 돼지가 우리 안에서 잔다. 3·4·9쪽 채찍·불 장면은 질문에서 피했다. 문형은 넣지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     7,
+     12
+    ],
+    "changes": [
+     "questions[0]",
+     "retell"
+    ]
    }
   },
   {
@@ -12851,15 +13268,15 @@
     {
      "text": "Which picture shows a small otter and a big otter?",
      "pages": [
-      3,
+      5,
       4,
       6
      ],
      "answerPage": 4,
      "evidence": "otter",
      "choiceAlts": {
-      "3": "A small heron is like a big heron.",
       "4": "A small otter is like a big otter.",
+      "5": "A small cow is like a big cow.",
       "6": "A small horse is like a big horse."
      }
     },
@@ -12920,7 +13337,7 @@
     {
      "page": 8,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/190a62f6-1cf6-492d-8751-696ce8818d36/579c6ae7655101626df37a2b62dee95c0b85bd99d7bcda613e7d786cbb2117a4.png",
-     "imageAlt": "A big elephant and a baby elephant.",
+     "imageAlt": "A big elephant and a small elephant.",
      "keywords": [
       "elephant"
      ]
@@ -12949,6 +13366,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "쪽마다 동물 한 종류라 동물 이름 문항이 그림으로 바로 갈린다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     5,
+     8
+    ],
+    "changes": [
+     "questions[0]",
+     "retell"
+    ]
    }
   },
   {
@@ -13468,7 +13899,7 @@
     {
      "page": 9,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/26650-the-magic-block/b6e6485f759fa7afcf16c1ce00b997bf09ce207de0bb1e960d6c6b5a650d4b26.jpg",
-     "imageAlt": "Rinky sneezes and the pen flies away.",
+     "imageAlt": "Rinky jumps on the bed. The pen falls under the bed.",
      "keywords": [
       "coconut",
       "pen"
@@ -13505,6 +13936,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "고양이는 17쪽, 코코넛은 9·16쪽에도 있어 선택지에서 뺐다. 17·18쪽은 자석 설명·활동 쪽(원서 일부)이다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     4,
+     9,
+     13
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -13943,9 +14387,9 @@
     {
      "page": 19,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/i-love-my-planet/9d028fa00a7ea040143c4b51055cdf7f1b59d4c72deae91b2989de56f9f17b7c.jpg",
-     "imageAlt": "A girl plants flowers in the garden.",
+     "imageAlt": "A girl plants a small plant in the garden.",
      "keywords": [
-      "flowers",
+      "plant",
       "garden"
      ]
     }
@@ -13972,6 +14416,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "주의: 1쪽은 표지 크레디트 글(제목·작가·그린이)이고 삽화는 'Level 2' 띠뿐이다. 쪽별 글에는 원서대로 넣었지만 낭독·오늘의 책 쪽에서 빼는 판 교정이 필요할 수 있다. 버스·자전거·걷기(15~17쪽)는 그림으로 구별된다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     3,
+     5,
+     19
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -14212,7 +14669,7 @@
      }
     },
     {
-     "text": "Which picture shows Gogo holding a broom?",
+     "text": "Which picture shows Gogo telling Lungile to find the money?",
      "pages": [
       9,
       10,
@@ -14267,9 +14724,9 @@
     {
      "page": 13,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/420a834b-d8f9-4660-80d4-eae7f810ce44/9cfffb467545f9827b5b179cd2ddc83266e4180ebeaa06720f0d35165282f97e.png",
-     "imageAlt": "Mama Heron finds the coins in the water.",
+     "imageAlt": "Mama Heron looks down into the water.",
      "keywords": [
-      "coins",
+      "heron",
       "water"
      ]
     }
@@ -14296,6 +14753,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "단계 재판정(stage 4→2)으로 작성 중 슬라이스에 새로 들어온 책. 7쪽에도 할머니가 있어 2번 선택지에서 뺐다. 11·13쪽에도 강물이 있지만 아이들이 노는 장면은 8쪽뿐이다. 10쪽은 할머니가 꾸짖는 장면(빗자루를 들고 있을 뿐 때리지 않음)."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     5,
+     13
+    ],
+    "changes": [
+     "questions[1]",
+     "retell"
+    ]
    }
   },
   {
@@ -14594,9 +15065,9 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/34656/e0528a4e9523fd1622034bb1f1acb7722edfa10bd017a0029855d3879f333dae.png",
      "imageAlt": "Amara thinks of her brother, Dad and Mum.",
      "keywords": [
-      "bicycle",
-      "radio",
-      "earrings"
+      "brother",
+      "dad",
+      "mum"
      ]
     }
    ],
@@ -14622,6 +15093,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "8쪽 말풍선 그림에 자전거·라디오·귀걸이가 모두 있어 물건 문항 선택지에서 뺐다. 7쪽도 물건이 함께 그려져 있을 수 있어 빼고 1·3쪽(공원·말하는 나무)을 오답으로 썼다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     2,
+     8
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -14803,14 +15287,14 @@
      "text": "Which picture shows Aki carrying the kitten to the mat?",
      "pages": [
       4,
-      1,
-      8
+      8,
+      5
      ],
      "answerPage": 4,
      "evidence": "carried the kitten to the mat",
      "choiceAlts": {
-      "1": "Aki found a little kitten on his way from school. He looked for the kitten's mot",
       "4": "Aki carried the kitten to the mat to sleep.",
+      "5": "When the kitten woke up it started crying, \"Meaw, Meaw.\"",
       "8": "Aki was always seen with the kitten. They were happy together."
      }
     },
@@ -14838,10 +15322,9 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/50407/c3887d97c57f35167ee2a2f52548abcd5baaa3c2249bac31815f8482d393b750.png",
-     "imageAlt": "Aki holds a little kitten on his way home.",
+     "imageAlt": "Aki holds a little kitten in his arms.",
      "keywords": [
-      "kitten",
-      "school"
+      "kitten"
      ]
     },
     {
@@ -14857,7 +15340,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/50407/8e5a79c911c19f7725fbd689ebef878877008102dfb6f8bdf3332163e6329059.png",
      "imageAlt": "Aki stands next to the kitten.",
      "keywords": [
-      "happy"
+      "kitten"
      ]
     }
    ],
@@ -14883,6 +15366,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "연필·색연필 그림이라 단순하다. 고양이 혼자 매트 위에 있는 5·7쪽은 서로 비슷해 선택지에서 뺐다. 6쪽(안고 있는 모습)은 4쪽과 비슷해 2번 선택지에서 빼고 3번 오답으로만 썼다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     3,
+     8
+    ],
+    "changes": [
+     "questions[1]",
+     "retell"
+    ]
    }
   },
   {
@@ -15267,7 +15764,7 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/103863-tiger-tiger-where-are-you/bce836c89916185b4a88e955360831dd01da2034d230ca9986e407bd194ab826.png",
-     "imageAlt": "A lake in the forest with a watery trail.",
+     "imageAlt": "A boy looks at wet marks by the lake.",
      "keywords": [
       "lake",
       "water"
@@ -15278,15 +15775,16 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/103863-tiger-tiger-where-are-you/6cf4d0c6c59c447938e3fe3e4b16e31641e7e591a36e49f5318d88abada9a55f.png",
      "imageAlt": "Scratch marks on a tree trunk.",
      "keywords": [
-      "claws"
+      "scratch",
+      "tree"
      ]
     },
     {
      "page": 9,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/103863-tiger-tiger-where-are-you/e62dc7a856c6109b5fa1d779bd869f9aa88352aded94a4ddff34e7069602483b.png",
-     "imageAlt": "The tiger comes out. You found me.",
+     "imageAlt": "A big tiger lies in the tall grass.",
      "keywords": [
-      "found"
+      "tiger"
      ]
     }
    ],
@@ -15312,6 +15810,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "10쪽은 연구팀 소개 뒷부분(Meet Mujahid…)이라 본문이 아니다 — 낭독·선택지에서 빼야 하며 판본 보정 필요. 문항은 1~9쪽만 썼다. 호랑이 전신은 9쪽에만 뚜렷해 3번 정답으로 했다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     3,
+     9
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -15532,16 +16043,16 @@
      }
     },
     {
-     "text": "Which picture shows the tiny baby in the crib?",
+     "text": "Which picture shows the walls changing colour?",
      "pages": [
-      3,
+      2,
       6,
       9
      ],
-     "answerPage": 9,
-     "evidence": "It is tiny",
+     "answerPage": 2,
+     "evidence": "The walls are changing colour",
      "choiceAlts": {
-      "3": "Strangers keep coming. It must be the alien.",
+      "2": "The walls are changing colour. It must be the alien. The air is getting warmer. ",
       "6": "1 step, 2 step... I am the army. 3 step, 4 step... Ready for battle.",
       "9": "9 step, 10 step... I am by its head. Woah! I get a fright. It is tiny and it... "
      }
@@ -15572,14 +16083,13 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/theres-an-alien-in-my-house/b9ef57d0b36bdad604bf910053869d2dd1554d6cfc2f2ad8425be3e253bbdb1a.webp",
      "imageAlt": "A spaceship light shines on a teddy bear.",
      "keywords": [
-      "alien",
-      "house"
+      "alien"
      ]
     },
     {
      "page": 4,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/theres-an-alien-in-my-house/020aa26679499a7f3198fa5b461364bfaf19b6253c730a29a2a8a613971f50fc.webp",
-     "imageAlt": "The boy builds a fort under a blanket.",
+     "imageAlt": "A child plays inside a fort with a flag.",
      "keywords": [
       "fort"
      ]
@@ -15587,9 +16097,8 @@
     {
      "page": 11,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/theres-an-alien-in-my-house/bdaa08df594f6cd03334739a05ce66475e606128bf33bdb176aa21fceadf3c1b.webp",
-     "imageAlt": "The boy and his baby sister look out the window.",
+     "imageAlt": "Two kids look out the window with binoculars.",
      "keywords": [
-      "army",
       "two"
      ]
     }
@@ -15616,6 +16125,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "10쪽에도 아기 침대가 있어 2번 선택지에서 뺐다. 5쪽(혼자 상자 투구)과 11쪽(창가의 두 아이)이 '하나·둘' 대조가 된다. 쪽 글이 그림 속 글과 같다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     4,
+     11
+    ],
+    "changes": [
+     "questions[1]",
+     "retell"
+    ]
    }
   },
   {
@@ -15897,6 +16420,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "6·7쪽에도 빗자루가 있어 2번 선택지에서 뺐다. 8쪽에도 엄마가 있어 3번 선택지에서 뺐다. 그림자 개념(빛이 만든다)은 책의 설명 그대로다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     5,
+     8
+    ],
+    "changes": []
    }
   },
   {
@@ -16262,8 +16796,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/you-yes-you/acd88e30e8b851e072e61f767b6fc0bcbd7c141ab23c3a34e76f55a8c474aa38.webp",
      "imageAlt": "A warrior asks you for help.",
      "keywords": [
-      "warrior",
-      "monster"
+      "warrior"
      ]
     },
     {
@@ -16276,11 +16809,11 @@
      ]
     },
     {
-     "page": 12,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/you-yes-you/d2d6146f6cc35842ef7f406bc027bd3826043074bbaa301c16213db455951888.webp",
-     "imageAlt": "A big hand gives a high five.",
+     "page": 11,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/you-yes-you/a72b9bc65c1ef05857b6c16e26ab2c8ce52b9fc0bf453ff4916d3b2fa73eb3ab.webp",
+     "imageAlt": "The warrior makes a scary face at the monster.",
      "keywords": [
-      "scared"
+      "face"
      ]
     }
    ],
@@ -16291,12 +16824,38 @@
     "Knock to open it!",
     "We scared it away!"
    ],
+   "patterns": [
+    {
+     "frame": "I need you to ___.",
+     "slot": [
+      "shake this book",
+      "blow them away"
+     ]
+    }
+   ],
    "ai_review": {
     "kind": "ai_review",
     "ai_model": "claude-opus-5-5",
     "at": null,
     "images_viewed": true,
     "notes": "독자 참여형 책: 책 흔들기·뒤집기(6쪽)·'두 쪽 건너뛰기'(7쪽→8쪽 '먹혔다, 처음부터')처럼 종이책 조작을 전제한다 — 순서대로 낭독하는 오늘의 책과 맞는지 편집 판정 필요. 쪽 글이 그림 속 큰 글자를 빠뜨린다(10쪽 'Say' 뒤 'you're a smelly monster!' 누락, 4쪽 'blooooow', 11쪽 'Yaaaargh'). 1·13~15쪽은 앞뒤 안내 쪽. 문형은 자연스러운 틀이 없어 넣지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     5,
+     10,
+     11,
+     12,
+     13
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -16979,7 +17538,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/35408/fa4117f77497951b1557722c3561dd7d05e1cdab53d3cfeda6810285705c23a0.png",
      "imageAlt": "A child stands by a big letter A.",
      "keywords": [
-      "ant"
+      "a"
      ]
     },
     {
@@ -16987,7 +17546,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/35408/5bc7e9d284b7633ae333d42ba5bb3888a4d0ed404499b742490f703ca0c4fe77.png",
      "imageAlt": "A child stands by a big letter M.",
      "keywords": [
-      "monkey"
+      "m"
      ]
     },
     {
@@ -16995,7 +17554,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/35408/d0c7a9fac1cc7968bc1a922721307aeb219a425ec29f4cc1e1d55c213bc82934.png",
      "imageAlt": "A child stands by a big letter Z.",
      "keywords": [
-      "zebra"
+      "z"
      ]
     }
    ],
@@ -17022,6 +17581,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "그림은 모든 쪽이 '큰 입체 글자 + 아이' 같은 꼴이라 낱말 그림이 없다 — 문항은 글자 모양 구별(B·M·Z, 비슷한 D·P·N·V·S·G 를 오답)로만 만들었다. 사실 점검 필요: 20쪽 'Kenya grows the most tea'(케냐는 최대 수출국이지 최대 생산국이 아님), 17쪽 'q is always with u'(예외 있음). 3단계 이상 정보 문장이 섞여 2단계로는 길다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     13,
+     26
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -17349,9 +17921,8 @@
     {
      "page": 7,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/whats-happened-to-our-water/546a5a85d58c41ddbb638de4d4dae37e4476d1105e4ee5e87195ac052a2f7ae1.webp",
-     "imageAlt": "The animals find rubbish near where people live.",
+     "imageAlt": "The animals see rubbish in the river.",
      "keywords": [
-      "people",
       "river"
      ]
     },
@@ -17360,7 +17931,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/whats-happened-to-our-water/db3c1e03c842ee7c9591197b5f4e3f1251d2250fc3909edaadbca03e31951d81.webp",
      "imageAlt": "The hippo, heron and elephant are happy again.",
      "keywords": [
-      "cleaner"
+      "water"
      ]
     }
    ],
@@ -17386,6 +17957,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "왜가리·코끼리는 4쪽 이후 여러 쪽에 함께 나와, 혼자 그려진 3쪽(왜가리)·5쪽(코끼리)만 정답으로 하고 다른 동물이 섞인 쪽은 선택지에서 뺐다. 8쪽에도 아이들이 있어 3번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     7,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -17721,10 +18305,9 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/just-like-me/8f992f297a14b85d85c24dc831b19f77f0c52885d4702afff74ac6be84db2f89.webp",
-     "imageAlt": "Rahah mixes a bowl for her birthday.",
+     "imageAlt": "Rahah mixes something in a big bowl.",
      "keywords": [
-      "birthday",
-      "party"
+      "rahah"
      ]
     },
     {
@@ -17736,11 +18319,12 @@
      ]
     },
     {
-     "page": 12,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/just-like-me/a51596d97feef0cbc364b1616f0a9e109269dda0f45652c1ba5f5ecfa02d75cb.webp",
-     "imageAlt": "Rahah smiles and asks you to her party.",
+     "page": 10,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/just-like-me/8f0024029ced027d9f8d1cd6a53542054b76201580e41a28424af3e7719d6c87.webp",
+     "imageAlt": "Pink, yellow and blue cupcakes sit on a stand.",
      "keywords": [
-      "books"
+      "cupcakes",
+      "pink"
      ]
     }
    ],
@@ -17748,10 +18332,7 @@
     {
      "frame": "I want to invite ___.",
      "slot": [
-      "Zerina",
-      "Sikelele",
-      "Susheela",
-      "Yongnam"
+      "Zerina"
      ]
     }
    ],
@@ -17768,6 +18349,21 @@
     "at": null,
     "images_viewed": true,
     "notes": "7쪽에도 고양이가 있어 2번 선택지에서 뺐다. 컵케이크는 2·9·12쪽에도 있어 3번 선택지에서 뺐다. 3쪽 친구는 휠체어를 탄 발레리나로 그려져 있다(긍정적 묘사)."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     5,
+     10,
+     12
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -18145,7 +18741,7 @@
     {
      "page": 10,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/51686/1c8cef36e5a27af62f554099b27f06a946f8ff6b38f7a8948b1168a0ed0f453b.png",
-     "imageAlt": "Leo is back in her room.",
+     "imageAlt": "Planets are on the rug in the empty room.",
      "keywords": [
       "planets"
      ]
@@ -18155,8 +18751,7 @@
     {
      "frame": "___ was next.",
      "slot": [
-      "Earth",
-      "Venus"
+      "Earth"
      ]
     }
    ],
@@ -18173,6 +18768,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "과학 검토 보류 대상: 3쪽 'the hottest planet in this galaxy'(태양계 안에서 가장 뜨거운 행성이 맞는 표현) — 문항·다시 말하기·문형에서 3쪽과 '가장 뜨겁다'를 모두 뺐다. 8쪽 천왕성은 토성처럼 큰 고리로 그려져 있어 1번 선택지에서 뺐다. 10쪽도 방 그림이라 2번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     4,
+     10
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -18815,6 +19424,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "7쪽에도 헬리콥터가 있어 1번 선택지에서 뺐다. 3번은 젖병 먹이기 세 장면(코끼리 8·기린 13·새끼 맹수 16)을 대조해 '높이 든 병'으로 구별한다. 15쪽(새끼 영양 Abei 의 죽음)은 문항·다시 말하기에서 쓰지 않았다. 19쪽 분량이라 2단계로는 길다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     3,
+     10,
+     18
+    ],
+    "changes": []
    }
   },
   {
@@ -19213,36 +19833,34 @@
     {
      "page": 3,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/118183-how-i-feel/92a31e655a3080b0b7a2c1dec10645eb53f05a2ce18785c7292022f441105613.jpg",
-     "imageAlt": "A child freezes at a hissing snake.",
+     "imageAlt": "A snake hisses and a person freezes.",
      "keywords": [
-      "hissing"
+      "freeze"
      ]
     },
     {
      "page": 4,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/118183-how-i-feel/73b16b56787f0dc92cec7f7159020f15e21822f5d053eb237a32c8c93c6627b4.jpg",
-     "imageAlt": "A child jumps with joy. Nani is coming.",
+     "imageAlt": "A child jumps with joy, arms up.",
      "keywords": [
-      "nani"
+      "jump"
      ]
     },
     {
      "page": 9,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/118183-how-i-feel/10a22d8a1a06c6b31c9877348416c99210c8bd4905713f79a1e54844ffeffa87.jpg",
-     "imageAlt": "A child waves goodbye as a car drives away.",
+     "imageAlt": "A sad child watches a car drive away.",
      "keywords": [
+      "cry",
       "leaving"
      ]
     }
    ],
    "patterns": [
     {
-     "frame": "I feel ___.",
+     "frame": "My shoes are ___.",
      "slot": [
-      "happy",
-      "sad",
-      "scared",
-      "angry"
+      "stinky"
      ]
     }
    ],
@@ -19259,6 +19877,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "1·2쪽은 작은 얼굴 낙서 테두리뿐이라 선택지에서 뺐다. 그림이 감정을 몸짓으로 보여 줘 감정 대신 장면 단서(선물 상자·신발·침대)로 물었다. 8쪽(거짓말·부끄러움)은 문항에 쓰지 않았다. 문형 낱말 happy·sad 등은 책에 없는 보충 낱말이다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     3,
+     4,
+     9
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -19718,6 +20350,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "재단사는 6쪽 액자·10쪽 네 칸 그림에도 있어 2번 선택지에서 뺐고 이발사(3쪽)·목수(9쪽)를 오답으로 대조했다. 호랑이는 13·15·16쪽에도 있어 1번 선택지에서 뺐다. 17쪽(머리카락이 터지듯 빠짐)은 3번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     12,
+     18
+    ],
+    "changes": []
    }
   },
   {
@@ -20166,8 +20809,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/58665-this-is-how-you-count-eggs/9c5b669c0ca7af75b38331942ef05625a264a5fbb5b57d3168104b0e73debc55.png",
      "imageAlt": "Kavya runs to help on the farm.",
      "keywords": [
-      "grandma",
-      "eggs"
+      "grandma"
      ]
     },
     {
@@ -20175,7 +20817,8 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/58665-this-is-how-you-count-eggs/aa2d552b74457c2e8a72956290390169c7d3740e31916b91b76a7c98d178a06c.png",
      "imageAlt": "Five baskets drawn on a chalkboard.",
      "keywords": [
-      "fifty"
+      "baskets",
+      "five"
      ]
     },
     {
@@ -20210,6 +20853,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "쪽 글에 쪽 번호 잔여물('4/13'·'10/13', 3·9쪽)이 섞여 있다 — 낭독 전 판본 글 보정 필요. 11·12쪽은 '일과 십' 설명 뒷부분(본문 아님). 1쪽은 하늘만, 5쪽은 바구니 하나뿐인 빈 그림이라 선택지에서 뺐다. 9쪽 시장에도 달걀 바구니가 많아 2번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     8,
+     9
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -20483,10 +21139,10 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/324045-in-my-garden/996c188a1d317e5b7cd368d1eec2089403fb8cd6a347b0f2fb897adb4a840ca0.jpg",
-     "imageAlt": "A girl stands among the garden plants.",
+     "imageAlt": "A girl with a watering can stands among the plants.",
      "keywords": [
       "garden",
-      "water"
+      "plants"
      ]
     },
     {
@@ -20512,8 +21168,7 @@
     {
      "frame": "I look up and see ___.",
      "slot": [
-      "a flock of birds",
-      "grey clouds"
+      "a flock of birds"
      ]
     }
    ],
@@ -20530,6 +21185,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "9쪽은 '무늬 모음' 설명 뒷부분('3 4 3 4' 숫자 포함)이라 낭독·선택지에서 빼야 한다(판본 보정 필요). 그림마다 무리 하나만 크게 있어 구별이 쉽다. 7·8쪽은 같은 구름 배경이라 8쪽은 1번 선택지에 쓰지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     5,
+     7
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -20849,7 +21518,8 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/baby-talk/d9d78ae50c0fa8af579d50a83231cfcd84cd1d6f9acc1e14399b301a7793d962.webp",
      "imageAlt": "Tayo touches Mama's tummy.",
      "keywords": [
-      "sister"
+      "mama",
+      "tummy"
      ]
     },
     {
@@ -20873,8 +21543,7 @@
     {
      "frame": "She is too ___.",
      "slot": [
-      "noisy",
-      "loud"
+      "noisy"
      ]
     }
    ],
@@ -20891,6 +21560,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "8쪽에도 장난감 비행기가 있지만 형이 날리는 장면이라 '씹는' 9쪽과 대조되는 오답으로 썼다. 4쪽(엄마가 안음)은 5쪽(젖 먹이기)과 비슷해 1번 선택지에서 뺐다. 5쪽은 모유 수유 장면(일상 묘사)."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     7,
+     8
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -21318,7 +22001,7 @@
     {
      "page": 18,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/ce27f895-b20a-4fd2-b3e6-a9e725ba2da9/63d23cc10fea3c1b66f59a1fef68fd3c4927b2365e3a63ebe97401d32b461040.jpg",
-     "imageAlt": "A big loaf of bread floats up from the oven.",
+     "imageAlt": "A big round loaf of bread floats up to the roof.",
      "keywords": [
       "bread"
      ]
@@ -21346,6 +22029,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "17쪽이 19쪽과 글·그림이 같은 중복 쪽이다(글에 '20 /22' 잔여물) — 판본 보정 필요, 두 쪽 모두 문항에서 쓰지 않았다. 16쪽에도 빵집이 있어 2번 선택지에서 뺐다. 15쪽도 우는 장면이라 3번 선택지에서 뺐다. 11·12쪽은 어둠을 나타낸 선 그림."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     7,
+     18
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -21633,7 +22329,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amo-and-the-missing-mielies/b3d54aa61dead856f0ff1a6264dfebf3fb735d1f4ddad2f7fd3519d616324d3b.webp",
      "imageAlt": "Amo tells Koko a mielie is missing.",
      "keywords": [
-      "missing"
+      "koko"
      ]
     },
     {
@@ -21641,7 +22337,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/amo-and-the-missing-mielies/5ccbbc1999a4508f6a44e261386d759dfefa8b92af14549acfbbfd02c93eb7da.webp",
      "imageAlt": "Amo and Koko look at the safe mielies.",
      "keywords": [
-      "safe"
+      "mielies"
      ]
     }
    ],
@@ -21649,8 +22345,7 @@
     {
      "frame": "Now ___ mielies are missing!",
      "slot": [
-      "two",
-      "three"
+      "two"
      ]
     }
    ],
@@ -21667,6 +22362,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "새는 1·9·12쪽에도 있어 2번 선택지에서 뺐다. 5쪽 선반에도 병이 있어 3번 선택지에서 뺐다. mielie(옥수수, 남아공 말)는 낯선 낱말이라 보호자 안내에 '옥수수'로 풀었다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     8,
+     12
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -22131,8 +22840,7 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b2b102ff-0998-4dd2-ac3d-1154dc1c63bd/1855e14720e27a3138e603446bdc88533d225cfc9eac7c8885e84a6256191151.jpg",
      "imageAlt": "Kaushik walks in the forest with a torch.",
      "keywords": [
-      "torch",
-      "magnifying"
+      "torch"
      ]
     },
     {
@@ -22145,20 +22853,19 @@
      ]
     },
     {
-     "page": 10,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b2b102ff-0998-4dd2-ac3d-1154dc1c63bd/c1ea1e0c3867a2410abcc4932fede324d6fa5aa7f9473a3365de3cecfe0df529.jpg",
-     "imageAlt": "Kaushik smiles at Lalitha on his hat.",
+     "page": 9,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/b2b102ff-0998-4dd2-ac3d-1154dc1c63bd/5b93c7399c7e168e94f169d6d8b2885a42038e55ce8b94029251e7c6aead2168.jpg",
+     "imageAlt": "Lalitha stands on Kaushik's hat with her umbrella.",
      "keywords": [
-      "house"
+      "hat"
      ]
     }
    ],
    "patterns": [
     {
-     "frame": "I could be a great ___.",
+     "frame": "I want to be your ___.",
      "slot": [
-      "detective",
-      "architect"
+      "friend"
      ]
     }
    ],
@@ -22175,6 +22882,25 @@
     "at": null,
     "images_viewed": true,
     "notes": "10쪽에도 모자 위 소녀가 있어 2번 선택지에서 뺐다. 1·2쪽은 걷는 장면이 비슷해 3번 정답 2쪽의 선택지에서 1쪽을 뺐다. 쪽 글이 길어(5·6·9쪽 40낱말 이상) 2단계 상한에 가깝다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10
+    ],
+    "changes": [
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -22624,7 +23350,7 @@
     {
      "page": 8,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9b6722ab-f47a-48a2-b6e1-4c7c02e96e8e/c1000253b93e3e235a70c239e1cfa80397c1c75022ff10f139bfd3218d144c1f.jpg",
-     "imageAlt": "Three monkeys try on the hats.",
+     "imageAlt": "Monkeys try on the hats.",
      "keywords": [
       "monkey",
       "hats"
@@ -22636,7 +23362,7 @@
      "imageAlt": "The hat seller puts the hats back in his bag.",
      "keywords": [
       "bag",
-      "laughing"
+      "monkeys"
      ]
     }
    ],
@@ -22664,6 +23390,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "17쪽(원숭이들이 모자를 던짐)은 15쪽과 헷갈려 3번 선택지에서 뺐다. 8쪽에도 모자 쓴 원숭이가 있어 1번 선택지에서 뺐다. 18쪽 분량이지만 쪽 글은 짧다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     8,
+     18
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -22901,6 +23640,17 @@
     "at": null,
     "images_viewed": true,
     "notes": "아이가 그린 크레용 그림. 3쪽에도 버스·기린이 있어 1·2번 선택지에서 뺐다. 7쪽(코끼리만)과 8쪽(코끼리+나무)을 대조했다. 8쪽은 '나무에 똥을 쌌다'는 웃음 장면."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     3,
+     6
+    ],
+    "changes": []
    }
   },
   {
@@ -23187,7 +23937,7 @@
    ],
    "guardian": {
     "talkKo": "이 '집'들은 누가 지었나요? 흰개미가 흙으로 집을 짓는다는 걸 알고 어떤 생각이 들었나요?",
-    "missionKo": "모래나 찰흙으로 작은 개미집을 만들어 보고 'This house is tall.' 처럼 크기를 말해 보세요."
+    "missionKo": "모래나 찰흙으로 작은 흰개미집(흙집)을 만들어 보고 'This house is tall.' 처럼 크기를 말해 보세요."
    },
    "retell": [
     {
@@ -23207,11 +23957,11 @@
      ]
     },
     {
-     "page": 12,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/53177/4381567334befa648e9c1c9912edd0c2ae7e6d6ec46f1930ec03b196af1743f1.png",
-     "imageAlt": "A grassy field with a wall.",
+     "page": 11,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/53177/68be1f7d6b42d5c17cc835011996a1bb41cfd346ad0a7dd8117345ca226941d5.png",
+     "imageAlt": "A big mound of soil has many small holes.",
      "keywords": [
-      "termites"
+      "soil"
      ]
     }
    ],
@@ -23237,6 +23987,22 @@
     "at": null,
     "images_viewed": true,
     "notes": "흰개미 집 실사 사진 책이라 쪽마다 흙더미가 비슷하다 — 크기·개수·들판처럼 눈에 뚜렷한 차이만 물었다. 12쪽도 들판이라 1번 선택지에서, 6쪽도 두 덩이라 2번 선택지에서, 5·9·11쪽도 큰 흙더미라 3번 선택지에서 뺐다. 5쪽 글('눈 두 개와 입')과 맞는 얼굴 모양은 3쪽 사진이라 글·그림 짝이 어긋나 보여 쓰지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     7,
+     8,
+     11,
+     12
+    ],
+    "changes": [
+     "guardian",
+     "retell"
+    ]
    }
   },
   {
@@ -23583,16 +24349,16 @@
    ],
    "patterns": [
     {
-     "frame": "This is a ___.",
+     "frame": "This is ___.",
      "slot": [
-      "lion",
-      "crocodile",
-      "elephant"
+      "an elephant",
+      "a crocodile",
+      "a lion"
      ]
     }
    ],
    "allowed_sentences": [
-    "This is a giraffe.",
+    "These are giraffes.",
     "Giraffes have long necks.",
     "This is a crocodile.",
     "Zebras have black and white stripes.",
@@ -23604,6 +24370,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "동물마다 한 쪽이라 구별이 쉽다. 글 점검 필요: 6쪽 'They eats'(문법 오류), 6쪽 그림은 아프리카물소인데 글은 'water buffalo'(사실 어긋남), 9쪽 그림은 개구리·물고기인데 글은 'Which one would you eat?'(질문 부적절). 6·9쪽은 문항·다시 말하기에서 쓰지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     2,
+     8
+    ],
+    "changes": [
+     "patterns",
+     "allowed_sentences"
+    ]
    }
   },
   {
@@ -23838,13 +24618,13 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/05b3ad59-591d-437a-b09e-63e28b1c6619/2b8d23cee7daf954fc4487cf34624269d539a53ad41d162c9f6e089e6dc815a5.jpg",
      "imageAlt": "Spot hides a red gel tube.",
      "keywords": [
-      "shark"
+      "tube"
      ]
     },
     {
      "page": 5,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/05b3ad59-591d-437a-b09e-63e28b1c6619/944634f0f8a8aef72cc43778842c1b25fae32b39811dce9af91e41588504ffaf.jpg",
-     "imageAlt": "Spike sees red spots on himself.",
+     "imageAlt": "Spike is scared of the red spots on the cake.",
      "keywords": [
       "spots"
      ]
@@ -23872,6 +24652,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "6쪽 모두 같은 바닷속 생일 자리라 표정·소품(젤 튜브·물음표·케이크 던지기)으로만 구별된다 — 정답 쪽 소품이 뚜렷한지 낭독 화면에서 한 번 더 볼 것. 놀림·겁주기 주제이며 마지막에 놀린 쪽이 겁먹는 구조."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     3,
+     5
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -24180,7 +24973,7 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/222fab11-87b7-4128-b9e4-4fafac21f9ea/c4bf46c1b07277b99d1c965b79c4685d7378bd0c8b3897569c9c05e5f99e5282.jpg",
-     "imageAlt": "Everyone flies away when Ram sneezes.",
+     "imageAlt": "Ram sneezes with a big sound. People fly up.",
      "keywords": [
       "sneezed"
      ]
@@ -24188,7 +24981,7 @@
     {
      "page": 6,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/222fab11-87b7-4128-b9e4-4fafac21f9ea/404be2082ebe417a7c6a4febc723bd03d63fe9e34420cc8121a6889bf10ef859.jpg",
-     "imageAlt": "A peacock and a fish fly up.",
+     "imageAlt": "A peacock loses a feather and a fish jumps up.",
      "keywords": [
       "peacock",
       "fish"
@@ -24216,6 +25009,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "그림이 매우 번잡해 쪽마다 크게 그려진 동물(4쪽 까마귀·5쪽 쥐·8쪽 대관람차)만 정답으로 썼다. 6쪽은 공작·물고기, 7쪽은 물소·광대. 3쪽(노인이 기절함)은 문항에 쓰지 않았다. 반복 문장이 길어(쪽당 30~40낱말) 2단계 상한. 문형은 자연스러운 틀이 없어 넣지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     6,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -24551,9 +25357,10 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/24355-little-ant-s-big-plan/a2c1a4073be604bbe4b58770800d91f582ebfa164bdf6b0d875d3086a94b258a.jpg",
-     "imageAlt": "Little Ant reads on a big red book.",
+     "imageAlt": "Little Ant lies on a big red book.",
      "keywords": [
-      "read"
+      "ant",
+      "food"
      ]
     },
     {
@@ -24596,6 +25403,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "5쪽은 낙엽 점 몇 개뿐인 빈 그림, 3·12쪽도 작은 그림이라 선택지에서 뺐다. 11쪽도 행진 장면이라 3번 선택지에서 뺐고 해가 있는 9쪽만 정답으로 했다. 12쪽 'Queen is glad' 그림은 여왕이 아니어서 2번 선택지에서 뺐다. 14쪽에도 책 읽는 아이가 있어 1번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     8,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -24966,7 +25786,7 @@
     {
      "page": 1,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/69bd5e94-15cd-4b82-b2e9-04ca819527fd/185637856bd9733b62b5b6e4aeb4f6bbc564d723e1a8055ed751b44f56ca116e.jpg",
-     "imageAlt": "Many purple birds fly across the sky.",
+     "imageAlt": "Many purple birds fly. One has a worm.",
      "keywords": [
       "birds",
       "worm"
@@ -24984,7 +25804,7 @@
     {
      "page": 11,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/69bd5e94-15cd-4b82-b2e9-04ca819527fd/9fb2eff1652041aa6b4dd2b16b7666ade766272af35503ff19e6526fa667219f.jpg",
-     "imageAlt": "Many planets shine in space.",
+     "imageAlt": "Many planets shine. One has a ring.",
      "keywords": [
       "planets",
       "ring"
@@ -25014,6 +25834,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "숨은 그림(다른 하나 찾기) 책이라 쪽마다 같은 무늬가 가득하다 — 무리의 종류(연·박쥐·비행기)로만 물었다. 책 본래의 '다른 하나 찾기' 활동은 그림 확대·짚기가 있어야 살아나므로 오늘의 책 문항으로는 담지 못했다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     8,
+     11
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -25448,7 +26281,7 @@
      }
     },
     {
-     "text": "Which picture shows Granny showing food in her basket?",
+     "text": "Which picture shows Granny with a basket?",
      "pages": [
       3,
       5,
@@ -25471,18 +26304,19 @@
     {
      "page": 2,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/c16c0d76-7c03-4f06-a31c-1b82904869fb/6bc5dc92b73d3a25228324c836a7382e175707f29a21226234ac0b2da4bbf771.jpg",
-     "imageAlt": "Mum pats Nhay. She is making green rice.",
+     "imageAlt": "Mum pats the girl and pounds green rice.",
      "keywords": [
       "green",
       "rice"
      ]
     },
     {
-     "page": 8,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/c16c0d76-7c03-4f06-a31c-1b82904869fb/1abbf45c9466027d4ab84b8d45adfa1fb8fb152a7b88a6d695bf803786c684e4.jpg",
-     "imageAlt": "Nhay runs to get flowers for the gate.",
+     "page": 5,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/c16c0d76-7c03-4f06-a31c-1b82904869fb/f8e127315822edf91b159cbc26d62394b22f562292d4eb7f1fd46ba6bb8b7fb3.jpg",
+     "imageAlt": "Granny shows Nhay the food in her basket.",
      "keywords": [
-      "flowers"
+      "basket",
+      "food"
      ]
     },
     {
@@ -25496,11 +26330,10 @@
    ],
    "patterns": [
     {
-     "frame": "I wish for ___.",
+     "frame": "I wish that my family has ___.",
      "slot": [
-      "love",
-      "good health",
-      "green rice"
+      "lots of love",
+      "good health"
      ]
     }
    ],
@@ -25517,6 +26350,24 @@
     "at": null,
     "images_viewed": true,
     "notes": "2·12쪽에도 절굿공이가 있어 1번 선택지에서, 4쪽(할머니가 바구니를 이고 옴)은 3번 선택지에서 뺐다. 10쪽은 꽃가지뿐인 빈 그림. 글 점검: 12·13쪽 순서말이 'Second … Last' 뒤에 'Fourth, Fifth' 로 이어진다(원문 오류 추정). 16쪽 분량이라 2단계로는 길다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     2,
+     5,
+     8,
+     9,
+     13
+    ],
+    "changes": [
+     "questions[2]",
+     "patterns",
+     "retell"
+    ]
    }
   },
   {
@@ -25855,7 +26706,7 @@
     {
      "page": 9,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/best-friends/78e2a36f15c25b1131898a24c617447ded1c40acbf6bc7da3545041b7e99e611.webp",
-     "imageAlt": "Zindzi hugs Tim Tam when he comes back.",
+     "imageAlt": "Zindzi hugs Tim Tam. Oswin reads a book.",
      "keywords": [
       "book"
      ]
@@ -25879,7 +26730,7 @@
     }
    ],
    "allowed_sentences": [
-    "Zindzi and Tim Tam were best friends.",
+    "Tim Tam is my best friend.",
     "Do you want to play dress-up?",
     "No thank you.",
     "Tim Tam is sick.",
@@ -25891,6 +26742,20 @@
     "at": null,
     "images_viewed": true,
     "notes": "쪽 글이 그림 속 글을 빠뜨린다 — 1쪽 'were [best friends].', 7쪽 'Dip dip, dab dab' 누락, 12쪽 'Let's all be best friends!' 누락. 낭독 전 판본 글 보정 필요, 1·7·12쪽은 문항·다시 말하기에서 쓰지 않았다. 4쪽에도 스쿠터가 있어 2번 선택지에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     9,
+     10
+    ],
+    "changes": [
+     "allowed_sentences",
+     "retell"
+    ]
    }
   },
   {
@@ -26121,7 +26986,7 @@
     {
      "page": 5,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/069f7745-6802-4f52-8851-14f5a811718b/e0ec15ccafedc821c2b9b0591ea1bacd4841729f0a7f50cacc24fbd764dbab79.png",
-     "imageAlt": "Two children point at flying birds.",
+     "imageAlt": "Two children look up at flying birds.",
      "keywords": [
       "birds"
      ]
@@ -26150,6 +27015,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "쪽마다 한 장면이라 구별이 쉽다. 2·3쪽은 깡통 전화(듣기), 나머지는 보기 장면. 8쪽 고양이는 문 앞에 작게 있고 말풍선에 호랑이 얼굴이 있어 '고양이'로 물었다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     3,
+     5
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -26531,13 +27409,13 @@
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/its-my-birthday/cf22cce36735684fc426b18570524edc13a76313e59510ef83496d930461b81d.webp",
      "imageAlt": "Zingisile wakes up on his birthday.",
      "keywords": [
-      "birthday"
+      "wake"
      ]
     },
     {
      "page": 3,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/its-my-birthday/373b6ce636d282cd990b6a9c405be449098bc6c237ab8a106a7e691b56b8e126.webp",
-     "imageAlt": "Mama gives him birthday porridge.",
+     "imageAlt": "A woman gives the boy a bowl of porridge.",
      "keywords": [
       "porridge"
      ]
@@ -26548,7 +27426,7 @@
      "imageAlt": "Lots of food on the table.",
      "keywords": [
       "food",
-      "garden"
+      "pumpkin"
      ]
     }
    ],
@@ -26575,6 +27453,19 @@
     "at": null,
     "images_viewed": true,
     "notes": "쪽 글이 그림 속 글 일부를 빠뜨린다 — 1쪽 'Kurukukuuu!', 2쪽 'Mama, Mama!', 4쪽 'I love mealie porridge when it's runny…' 누락(4쪽은 'Mmmhhh.' 만 남음). 판본 글 보정 필요, 4쪽은 문항에 쓰지 않았다. 12쪽도 아버지 대신 식탁 장면이라 3번 오답으로 썼다. 10쪽에 코사어 'Mini emnandi kuwe' 가 있다."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     1,
+     3,
+     9
+    ],
+    "changes": [
+     "retell"
+    ]
    }
   },
   {
@@ -27046,7 +27937,7 @@
     }
    ],
    "guardian": {
-    "talkKo": "바보의 뿔에 어떻게 나무가 자랐을까요? 바보는 왜 계속 그 자리에 앉아 있기로 했을까요?",
+    "talkKo": "물소 Bhabho의 뿔에 어떻게 나무가 자랐을까요? Bhabho는 왜 계속 그 자리에 앉아 있기로 했을까요?",
     "missionKo": "화분에 씨앗을 심거나 사진을 보며 seed → sapling → tree 순서로 자라는 모습을 영어로 말해 보세요."
    },
    "retell": [
@@ -27082,8 +27973,7 @@
     {
      "frame": "Look, I have my own ___!",
      "slot": [
-      "umbrella",
-      "tree"
+      "umbrella"
      ]
     }
    ],
@@ -27100,7 +27990,22 @@
     "at": null,
     "images_viewed": true,
     "notes": "8쪽에도 먹이를 나르는 새가 있어 3번 선택지에서 뺐다. 5쪽은 해와 우산 쓴 사람뿐인 거의 빈 그림. 2쪽(씨앗이 떨어짐)과 3쪽(새싹)을 대조했다. 11쪽 글이 길다(70낱말)."
+   },
+   "revised_after_review": {
+    "review_commit": "270b53b58",
+    "kind": "ai_review",
+    "ai_model": "claude-opus-5-5",
+    "retell_images_viewed": [
+     2,
+     6,
+     10
+    ],
+    "changes": [
+     "patterns",
+     "guardian"
+    ]
    }
   }
- ]
+ ],
+ "revised_at": "2026-12-19T11:20:31.389Z"
 }
