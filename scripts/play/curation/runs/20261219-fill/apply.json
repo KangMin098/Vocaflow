@@ -1,0 +1,1337 @@
+[
+ {
+  "id": "38ceb721-7061-417e-a224-bafe783e78ba",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present",
+   "play_slate_p500.stage": 1
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "reason": "text_damaged",
+    "why": "그림 속 대사가 DB 글에서 빠져 낭독이 끊긴다 — 3쪽 'says Dudu slowly,'로 끝남, 5쪽 'she says.'·7쪽 'says Dumisani.' 앞 대사 없음, 11쪽 빈 쪽, 12쪽 따옴표 대사 없음(2026-12-19 DB 재확인). review-fixes-s1a-s2a replace_candidates 이며 20261219-replace 에서 「보충 후보 부족으로 제외 대신 원문 보정 후 유지」했으나 보정되지 않았다 → 4단계 비율 복구로 교체",
+    "ratio_restore": true,
+    "replaced_by": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+    "file": "scripts/play/curation/runs/20261219-fill/ratio.json",
+    "source_review": "scripts/play/today-prep/20261219/review-fixes-s1a-s2a.json"
+   }
+  }
+ },
+ {
+  "id": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present",
+   "play_slate_p500.stage": 2
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "reason": "text_damaged",
+    "why": "모든 쪽 글 끝에 쪽 번호 잡음(2/12~12/12), 4~8쪽에 덧셈식(1+3=4 등)이 본문에 섞이고 11·12쪽은 짝수·홀수 설명과 문제 쪽(2026-12-19 DB 재확인). review-fixes-s1a-s2a replace_candidates 이며 20261219-replace 에서 「보충 후보 부족으로 원문 정리 후 유지」했으나 정리되지 않았다 → 4단계 비율 복구로 교체",
+    "ratio_restore": true,
+    "replaced_by": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+    "file": "scripts/play/curation/runs/20261219-fill/ratio.json",
+    "source_review": "scripts/play/today-prep/20261219/review-fixes-s1a-s2a.json"
+   }
+  }
+ },
+ {
+  "id": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present",
+   "play_slate_p500.stage": 1
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "reason": "text_damaged",
+    "why": "본문 24낱말 중 어순이 뒤섞인 'me! Wait for'·마침표가 끼인 'I had a . good day' 가 남아 있고 12쪽 중 5쪽이 빈 쪽(2026-12-19 DB 재확인). review-fixes-s1b source_text_issue 2건 → 4단계 비율 복구로 교체",
+    "ratio_restore": true,
+    "replaced_by": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+    "file": "scripts/play/curation/runs/20261219-fill/ratio.json",
+    "source_review": "scripts/play/today-prep/20261219/review-fixes-s1b.json"
+   }
+  }
+ },
+ {
+  "id": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present",
+   "play_slate_p500.stage": 2
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "reason": "text_damaged",
+    "why": "17쪽이 19쪽 문장을 그대로 중복하고 '20 /22' 쪽 번호 잡음, Uncle Bear/Mr. Bear 이름 혼재(2026-12-19 DB 재확인). review-fixes-s2b source_text_issues 「원서 글 정정 필요」 → 4단계 비율 복구로 교체",
+    "ratio_restore": true,
+    "replaced_by": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+    "file": "scripts/play/curation/runs/20261219-fill/ratio.json",
+    "source_review": "scripts/play/today-prep/20261219/review-fixes-s2b.json"
+   }
+  }
+ },
+ {
+  "id": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present",
+   "play_slate_p500.stage": 1
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "reason": "text_damaged",
+    "why": "'T his stone' 띄어쓰기 깨짐(낱말 t·his), 마지막 문장 'Ga-Mohana really is a Hill of' 에서 끊김(그림 글자 Wonders), 빈 쪽 2(2026-12-19 DB 재확인). review-fixes-s1b source_text_issue 2건 → 4단계 비율 복구로 교체",
+    "ratio_restore": true,
+    "replaced_by": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+    "file": "scripts/play/curation/runs/20261219-fill/ratio.json",
+    "source_review": "scripts/play/today-prep/20261219/review-fixes-s1b.json"
+   }
+  }
+ },
+ {
+  "id": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+  "absent": "play_slate_p500.excluded",
+  "expect": {
+   "play_slate_p500": "present",
+   "play_slate_p500.stage": 1
+  },
+  "set": {
+   "play_slate_p500.excluded": "quality_20261219:text_damaged",
+   "play_slate_p500.excluded_basis": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "reason": "text_damaged",
+    "why": "쪽 글이 'h' 한 글자(그림 속 문장 추출 누락)인 쪽, 빈 쪽 2, 끝 쪽 'Draw your dreams here.' 그리기 활동 안내(2026-12-19 DB 재확인). review-fixes-s1b source_text_issue 2건 → 4단계 비율 복구로 교체",
+    "ratio_restore": true,
+    "replaced_by": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+    "file": "scripts/play/curation/runs/20261219-fill/ratio.json",
+    "source_review": "scripts/play/today-prep/20261219/review-fixes-s1b.json"
+   }
+  }
+ },
+ {
+  "id": "99444b9e-34de-4c72-b02f-f07fceb41853",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "린의 생일 준비 중 케이크 재료 무게를 더하고(k3·k5), 크기와 무게가 다른 선물들(깃털 베개·돌 문진·'1kg 깃털 대 1kg 돌')을 비교하다 케이크를 태우지만 이모의 케이크 선물로 끝나는 이야기로, 무게 어림·비교가 이야기 전체를 이끈다. 표지 k1(장식하는 집)·k5(케이크 반죽을 붓는 장면)·k12(연기 나는 부엌)·k16(케이크와 생일 파티)을 봤고 일관된 Marleen Visser 손그림 질감 화풍으로 본문과 맞으며 AI·워터마크 흔적이 없다. 16쪽 글이 모두 온전하다.",
+     "pictures_seen": [
+      1,
+      5,
+      12,
+      16
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "생일 케이크 재료와 선물의 무게를 비교하며 그램과 킬로그램을 배우는 동화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "99444b9e-34de-4c72-b02f-f07fceb41853",
+  "age_band": "kids"
+ },
+ {
+  "id": "99444b9e-34de-4c72-b02f-f07fceb41853",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": "compare_explain",
+    "basis": "fill_20261219:cand-review-1.json+codex",
+    "fills": "a09fa07e-c136-4fff-a419-0ab444ce4e53"
+   }
+  }
+ },
+ {
+  "id": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "세 아이가 둥근 케이크를 똑같이 셋으로 나누는 방법을 차례로 시도하고 비교하다 아빠 트럭 엠블럼에서 Y자 삼등분을 떠올리는 수학 이야기다(형식은 서사). k1·k4·k7·k10·k11·k14·k16을 봤으며 Magriet Brink의 부드러운 디지털 채색으로 일관되고 AI·워터마크 없음. 수학 확인: k7 두쑤의 '가로 한 번+세로 반 번'은 그림상 반쪽+4분의 1 두 조각이라 불공평 판정이 맞고, k11 Y자 세 줄은 삼등분과 일치하며 k14 겹쳐 쌓기로 크기 확인까지 맞다. k10 트럭 엠블럼이 메르세데스 세 꼭짓점 별과 닮았으나 이름·로고 글자는 없다(참고). k16은 글 없는 3·6등분 케이크 그림 쪽.",
+     "pictures_seen": [
+      1,
+      4,
+      7,
+      10,
+      11,
+      14,
+      16
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "세 아이가 둥근 케이크를 똑같이 나누고 조각을 포개 확인하는 수학 동화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+  "age_band": "kids"
+ },
+ {
+  "id": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": "compare_explain",
+    "basis": "fill_20261219:cand-review-2.json+codex",
+    "fills": "475d9b8c-d563-4cca-a37f-599f51363613"
+   }
+  }
+ },
+ {
+  "id": "3ac32861-1a32-44d2-ac2d-829590c8855c",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "키 2.5m 거인 고바니를 위해 소년 팀바와 마을 사람들이 괭이·문·침대·자전거·식탁을 몸에 맞게 새로 만들어 주며 길이를 어림·비교하는 측정 이야기다. k1·k3·k6·k7·k10·k11을 봤고 단순한 평면 디지털 그림으로 일관되며 AI·워터마크 없음; k1 짧은 괭이↔k6 긴 괭이, k3 매트리스 밖으로 1m 넘게 나온 다리, k7 키보다 높은 문틀, k10 사다리 가로대가 글과 맞는다. 수 계산(1.5m+1m 이상=2.5m 이상)은 맞다. 다만 소수점이 남아공식 쉼표('2,5m'·'1,5m', k3·k7·k10)라 표기 정리가 필요하고 'peddling/peddles'(k4·k9) 철자 오류, k6·k7·k10 끝에 독자 질문이 붙어 있다(본문과 이어진 질문이라 활동 쪽으로 보지 않음).",
+     "pictures_seen": [
+      1,
+      3,
+      6,
+      7,
+      10,
+      11
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "키 큰 이웃을 위한 문과 가구의 높이를 독자가 직접 어림해 보는 초등 학습동화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "3ac32861-1a32-44d2-ac2d-829590c8855c",
+  "age_band": "kids"
+ },
+ {
+  "id": "3ac32861-1a32-44d2-ac2d-829590c8855c",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": "compare_explain",
+    "basis": "fill_20261219:cand-review-2.json+codex",
+    "fills": "ed59866c-0955-415d-a449-3db29aa588a0"
+   }
+  }
+ },
+ {
+  "id": "0415e553-45f7-49aa-8fd5-a22e47cf60ff",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "다리가 길어 따돌림받던 아쿠가 해가 뜨지 않은 날 팜유 묻은 공을 하늘로 차 올려 해를 되찾는 이야기. 표지 k1·k4(수탉과 춤)·k7(쏟아진 팜유와 공)·k10(하늘을 올려다보는 마을 사람들)·k12(해가 돌아온 마을)를 직접 봤고 모두 같은 디지털 만화 화풍의 손그림으로 AI·워터마크 흔적 없이 본문 장면과 일치한다. 글은 12쪽 모두 온전하고 k6 'Maybe the sun is dead' 정도의 표현만 있어 초등에 걸림이 없다.",
+     "pictures_seen": [
+      1,
+      4,
+      7,
+      10,
+      12
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "친구들에게 놀림받던 아쿠가 긴 다리로 찬 공이 해가 되는 어린이 판타지다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "0415e553-45f7-49aa-8fd5-a22e47cf60ff",
+  "age_band": "kids"
+ },
+ {
+  "id": "0415e553-45f7-49aa-8fd5-a22e47cf60ff",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-1.json+codex",
+    "fills": "d0fd637b-c836-45db-a33a-8c7ce232f06a"
+   }
+  }
+ },
+ {
+  "id": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "얌을 나누지 않으려고 거북이를 속인 아난시가 강바닥 저녁 초대에서 똑같이 당하는 가나 민담. 표지 k1(얌을 굽는 거미)·k5(강가의 거북이)·k8(주머니에 돌을 넣고 가라앉은 아난시)·k10(물 위로 떠오른 아난시)을 봤고 Wiehan de Jager 의 일관된 평면 벡터 화풍으로 본문과 맞고 AI·워터마크 흔적이 없다. 10쪽 글 모두 온전하고 꾀·다툼은 가벼운 민담 수준이다.",
+     "pictures_seen": [
+      1,
+      5,
+      8,
+      10
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "거북과 거미가 서로 저녁을 대접하는 반전으로 나눔을 가르치는 동물 우화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+  "age_band": "kids"
+ },
+ {
+  "id": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-1.json+codex",
+    "fills": "b5c1341c-2cd5-487d-9e65-70686bb48ade"
+   }
+  }
+ },
+ {
+  "id": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "지혜 단지를 독차지하려던 아난시가 아들보다 덜 영리했다는 데 화가 나 단지를 던져 깨뜨리면서 지혜가 모두에게 퍼졌다는 유래담. 표지 k1(하늘신 냐메와 사람들)·k3(단지를 배에 묶고 나무를 오르는 아난시와 아들)·k5(단지를 던지는 장면)·k6(깨진 단지에서 퍼지는 농사·대장일·베짜기)을 봤고 같은 작가의 일관된 벡터 화풍으로 글과 정확히 맞는다. 6쪽 짧은 글이 모두 온전하다.",
+     "pictures_seen": [
+      1,
+      3,
+      5,
+      6
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "아들이 알려 준 꾀와 깨진 항아리를 통해 지혜를 함께 나누는 까닭을 들려주는 옛이야기다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+  "age_band": "kids"
+ },
+ {
+  "id": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-1.json+codex",
+    "fills": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8"
+   }
+  }
+ },
+ {
+  "id": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "기근 속에 까마귀의 무화과를 욕심내다 강물에 떨어진 아난시가 악어의 친척인 척 꾀를 부려 빠져나가는 가나 민담. 표지 k1(까마귀와 무화과)·k5(악어 사이로 떨어지는 아난시)·k7(진흙 수프를 마시는 척)·k11(기다리는 악어)을 봤고 일관된 벡터 화풍에 글-그림이 맞으며 악어도 만화체라 무섭지 않다. 거짓말·꾀(k2 엉덩이에 밀랍, k6 'tasty morsel')는 가벼운 민담 수준이고 11쪽 글이 모두 온전하다.",
+     "pictures_seen": [
+      1,
+      5,
+      7,
+      11
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "무화과를 독차지한 거미가 악어를 속여 무사히 돌아오는 익살스러운 동물 모험담이다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+  "age_band": "kids"
+ },
+ {
+  "id": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-1.json+codex",
+    "fills": "ab37f9a3-72fd-46f0-871a-ecf52669a619"
+   }
+  }
+ },
+ {
+  "id": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "독수리에게 빌린 할머니 유품 바늘을 잃어버린 암탉이 지금도 땅을 헤집으며 찾는다는 유래담. 표지 k1·k2(바늘을 빌려주는 독수리)·k3(바늘을 잃고 놀란 암탉)·k5(화난 독수리)·k6(병아리를 감싸는 암탉과 나는 독수리)를 봤고 Stephen Wallace 의 일관된 손그림 만화체로 AI·워터마크 흔적이 없다. 글은 6쪽 모두 온전하나 k3·k4 가 같은 그림을 재사용하고 k6 '독수리가 잡아간다'는 경고는 가벼운 수준이다.",
+     "pictures_seen": [
+      1,
+      2,
+      3,
+      5,
+      6
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "빌린 바늘을 잃어버린 암탉 이야기로 닭이 땅을 긁는 습성을 어린이에게 설명한다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+  "age_band": "kids"
+ },
+ {
+  "id": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-1.json+codex",
+    "fills": "ff645f6e-3b02-4bd5-b154-ff1db929ba52"
+   }
+  }
+ },
+ {
+  "id": "f097d5f0-5479-4106-a53c-73503b9262e4",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "세 아이가 양배추를 2·3·4씩 세어 상자당 12통씩 20상자에 담고, 사과 17개를 셋이 나누는 셈·나눗셈 이야기다(서사 형식, 독자 질문 포함). k1·k4·k5·k7·k12·k13·k16을 봤고 Magriet Brink의 디지털 채색으로 일관되며 AI·워터마크 없음. 수학 확인: 7+7+6=20상자, 20×12=240통이며 k16 양배추 격자는 16×15+5=245통이라 남은 5통과 맞고, k12 사과 17개(2씩 세어 16+1)와 17÷3=5 나머지 2(k13 탁자 위 사과 2개)도 그림·글과 맞다. k5·k7·k13·k14 끝 독자 질문은 본문과 이어져 있고 k15 따옴표 위치 오류 1건만 있다.",
+     "pictures_seen": [
+      1,
+      4,
+      5,
+      7,
+      12,
+      13,
+      16
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "양배추를 묶어 세고 사과를 똑같이 나누며 곱셈과 나눗셈을 익히는 초등 동화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "f097d5f0-5479-4106-a53c-73503b9262e4",
+  "age_band": "kids"
+ },
+ {
+  "id": "f097d5f0-5479-4106-a53c-73503b9262e4",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "과학·자연",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": "investigate",
+    "basis": "fill_20261219:cand-review-2.json+codex",
+    "fills": "4922e16a-0030-4027-afeb-4843e414758a"
+   }
+  }
+ },
+ {
+  "id": "0dce36b7-d02a-4e41-9703-6016b14447e1",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "날지 못하던 새들이 깃털을 꿰매 날개를 만들던 중 암탉이 독수리에게 빌린 바늘을 잃어버려, 독수리가 병아리를 채 가고 암탉은 지금도 땅을 헤집는다는 유래담이다. k1·k4·k8·k9·k10을 봤고 판화풍 검정·금색 그래픽 그림으로 일관되며 AI·워터마크 없음. k9 독수리가 병아리를 채 가는 장면은 작은 실루엣이고 피·상해 묘사는 없다; 글은 짧고 깔끔하다.",
+     "pictures_seen": [
+      1,
+      4,
+      8,
+      9,
+      10
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "독수리가 병아리를 채 가는 일을 상해 묘사 없이 들려주며 암탉이 땅을 긁는 이유를 설명하는 설화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "0dce36b7-d02a-4e41-9703-6016b14447e1",
+  "age_band": "kids"
+ },
+ {
+  "id": "0dce36b7-d02a-4e41-9703-6016b14447e1",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-2.json+codex",
+    "fills": "ce7fe65c-ca85-444d-ba99-61c9dab36354"
+   }
+  }
+ },
+ {
+  "id": "87db475d-762b-438f-9d68-6400b248008a",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "가장 높이 나는 새를 왕으로 삼기로 하자 작은 새 은체데가 독수리(Vulture) 깃털에 숨어 이기고, 지키던 올빼미가 잠든 틈에 달아나 올빼미가 밤에만 다니게 됐다는 남아공 민담이다. k1·k5·k6·k9·k12를 봤고 같은 판화풍 그래픽(Wiehan de Jager)으로 일관되며 k5 거위·독수리·대머리수리 세 칸이 글과 맞고 AI·워터마크 없음. 'pluck out all his feathers' 위협은 말로만 나오고 실행되지 않는다.",
+     "pictures_seen": [
+      1,
+      5,
+      6,
+      9,
+      12
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "작은 새가 큰 새의 날개에 숨어 높이 날기 시합을 하고 무사히 달아나는 동물 우화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "87db475d-762b-438f-9d68-6400b248008a",
+  "age_band": "kids"
+ },
+ {
+  "id": "87db475d-762b-438f-9d68-6400b248008a",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-2.json+codex",
+    "fills": "6158b723-82ae-464e-afd2-7ffbc479ea1d"
+   }
+  }
+ },
+ {
+  "id": "d686d8c2-176f-493b-b2e4-6e9683074ea4",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "덫에서 풀어 준 사자가 은혜를 잊고 새끼를 내놓으라 하자 혹멧돼지가 꾀로 사자를 다시 덫에 걸고 가족과 달아나, 혹멧돼지가 꼬리를 세우고 뛰게 됐다는 민담이다. k1·k2·k9·k10·k13·k16을 봤고 질감 있는 평면 디지털 그림으로 일관되며 AI·워터마크 없음. k1·k2·k13 덫 줄 아래 작은 붉은 핏자국과 k10 이빨 드러낸 사자 위협 장면이 있으나 만화풍이고 잔혹 묘사는 없다(참고).",
+     "pictures_seen": [
+      1,
+      2,
+      9,
+      10,
+      13,
+      16
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "사자가 새끼를 먹겠다고 위협하지만 아빠 혹멧돼지가 꾀로 가족을 구하며 실제로 잡아먹히는 장면은 없다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "d686d8c2-176f-493b-b2e4-6e9683074ea4",
+  "age_band": "kids"
+ },
+ {
+  "id": "d686d8c2-176f-493b-b2e4-6e9683074ea4",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-2.json+codex",
+    "fills": "8930eb45-b561-4949-8eef-d5e89f31137a"
+   }
+  }
+ },
+ {
+  "id": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "마네오 아주머니의 거대한 호박이 굴러 내려가 목동들이 깨려 하자 외눈·외팔·외다리 호박 정령(moloi)이 나와 막고, 이듬해 씨를 골짜기에 뿌려 온 마을이 호박을 얻는 민담이다. k1·k7·k9·k12·k13을 봤고 작가가 직접 그린 펜·색연필 혼합 손그림으로 일관되며 AI·워터마크 없음. k9·k12 정령은 이빨 보이는 외눈 얼굴이라 다소 기괴하지만 해치지 않고 결말은 선물이다(참고). 'moloi'는 본문에 설명 없는 지역어다.",
+     "pictures_seen": [
+      1,
+      7,
+      9,
+      12,
+      13
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "호박 속 존재가 목동들을 잠시 놀라게 한 뒤 마을에 씨앗을 뿌려 풍작을 가져오는 환상동화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+  "age_band": "kids"
+ },
+ {
+  "id": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-2.json+codex",
+    "fills": "8bff431a-7376-4213-82af-94bba46c3020"
+   }
+  }
+ },
+ {
+  "id": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "들판에서 사람들이 사라지는 뱀 소동에 왕이 왕좌를 걸자, 남루한 소녀가 죽을 들고 가 뱀과 친구가 되어 사라졌던 사람들을 모두 데리고 돌아와 여왕이 되는 민담이다. 표지 k1·k4·k13·k14를 열어 봤고 한 사람의 수채화풍으로 일관되며 AI·스톡 흔적은 없다. k13 그림에서 뱀은 소녀 목에 감긴 순한 모습이다. k4~k6의 '돌아오지 않았다'는 긴장은 k13에서 모두 살아 돌아오며 풀려서 무섭지 않다. 글은 깨끗하고, k5의 '*kraal' 각주 한 줄만 본문에 섞여 있다.",
+     "pictures_seen": [
+      1,
+      4,
+      13,
+      14
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-3.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "마을 사람들이 사라져 긴장감을 주지만 소녀가 뱀과 친구가 되어 모두 무사히 돌아오는 동화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+  "age_band": "kids"
+ },
+ {
+  "id": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 3,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-3.json+codex",
+    "fills": "d7fbca52-f443-4171-8950-f715744cf912"
+   }
+  }
+ },
+ {
+  "id": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "할머니의 바나나 익히는 비밀 장소를 찾아낸 소녀가 바나나를 몰래 먹었다가 가족 앞에서 다시는 훔치지 않겠다고 다짐하는 일인칭 생활 이야기. 표지 k1(할머니와 포옹)·k5(바나나 잎을 들추는 소녀)·k7(몰래 바나나를 먹는 소녀)·k8(밭의 할머니 옆을 지나는 소녀)·k10(부모·할머니와 마주한 소녀)을 봤고 Catherine Groenewald 의 일관된 수채풍 디지털 그림으로 본문과 맞는다(k5 는 실내 장면인데 그림이 바깥 잎사귀로 단순화된 정도). 훔침은 반성으로 끝나 교훈적이며 10쪽 글이 모두 온전하다.",
+     "pictures_seen": [
+      1,
+      5,
+      7,
+      8,
+      10
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "할머니가 숨겨 둔 바나나를 몰래 먹은 아이가 잘못을 깨닫는 생활동화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+  "age_band": "kids"
+ },
+ {
+  "id": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "생활",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-1.json+codex+ratio",
+    "fills": "38ceb721-7061-417e-a224-bafe783e78ba"
+   }
+  }
+ },
+ {
+  "id": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "하늘신 냐메의 이야기 상자를 얻기 위해 아난시가 꾀로 표범·말벌·뱀을 잡아 바치고 이야기를 모두에게 나눈 가나 민담. 표지 k1(냐메와 사람들, 아난시)·k4(함정에 빠진 표범)·k8(조롱박 속 말벌과 묶인 표범을 바치는 장면)·k12(이야기를 나누는 마을)를 봤고 Wiehan de Jager 의 일관된 벡터 화풍으로 글과 맞는다. k3 'snake that swallows people whole' 같은 표현과 포획 장면은 피 없이 묶는 수준의 가벼운 민담이며 12쪽 글이 모두 온전하다.",
+     "pictures_seen": [
+      1,
+      4,
+      8,
+      12
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "거미가 세 가지 난제를 꾀로 풀어 사람들에게 이야기를 선물하는 반복 구조의 설화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+  "age_band": "kids"
+ },
+ {
+  "id": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-1.json+codex+ratio",
+    "fills": "26a80bc5-3d73-41ec-a9f2-623f781364e4"
+   }
+  }
+ },
+ {
+  "id": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "가뭄에 물웅덩이를 독차지한 개코원숭이에게 맞선 흰 얼룩말이 불을 뚫고 달려가 줄무늬가 생겼다는 유래담. 표지 k1(목마른 세 동물)·k4(바나나를 굽는 개코원숭이)·k6(불을 지나 돌진하는 얼룩말)·k7(뜨거운 바위에 엉덩이를 데는 개코원숭이)·k9(모두의 물웅덩이)를 봤고 Stephen Wallace 의 일관된 손그림 만화체로 본문과 맞는다. 'heads will roll'·발차기·엉덩이 털이 탄다는 장면은 슬랩스틱 수준이고 글 9쪽이 모두 온전하나 k4·k5, k8·k9 가 같은 그림을 재사용한다.",
+     "pictures_seen": [
+      1,
+      4,
+      6,
+      7,
+      9
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "발길질과 불에 그을리는 장면을 얼룩말의 줄무늬와 개코원숭이의 생김새를 설명하는 익살로 풀어낸다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+  "age_band": "kids"
+ },
+ {
+  "id": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-1.json+codex+ratio",
+    "fills": "b968a32d-1584-445c-9e26-8d6bd9b556b7"
+   }
+  }
+ },
+ {
+  "id": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "도형 마을의 촌장이 잃어버린 봄 뿔피리를 꼬마 조조가 찾아다니다 결국 촌장 머리 위에 있었음을 알게 되는 이야기로, 거리 계산(k8)·육각형 세기(k10) 같은 수학 요소가 곁들여 있지만 줄거리 중심은 찾기 모험이다. 표지 k1(도형 집들이 있는 마을)·k8(머리를 긁으며 거리를 계산하는 조조와 두두)·k10(거미줄을 가리키는 장면)·k16(뿔피리를 부는 조조)을 봤고 Marleen Visser 의 일관된 디지털 채색으로 글과 맞는다. 16쪽 글이 모두 온전하고 4단계 길이로 적당하다.",
+     "pictures_seen": [
+      1,
+      8,
+      10,
+      16
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-1.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "나팔을 찾는 여정에서 거리 계산과 도형의 변 세기를 익히는 초등 수학 동화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+  "age_band": "kids"
+ },
+ {
+  "id": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-1.json+codex+ratio",
+    "fills": "eb3680ba-b854-4a55-ad6c-01d92c7fc117"
+   }
+  }
+ },
+ {
+  "id": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "결혼식 전 닭 여덟 마리를 씻기다 기절시킨 레필로에, 사이 나쁜 두 이모가 그 닭을 몰래 챙기다 잔칫날 깨어난 닭들이 소동을 벌이는 유머 이야기다. k1·k7·k9·k12·k14·k15·k17을 봤으며 Wiehan de Jager의 굵은 선 디지털 만화체로 일관되고 AI·스톡 흔적은 없다(k14 배경 장식 글자에 'BMW'가 있으나 상표 장면은 아님). k12(페디 이모가 닭 꾸러미를 찾는 대목 없이 시작)·k15(먼저 깨어난 두 마리 장면 없이 'the first two') 두 쪽은 앞 연결 쪽이 빠져 문장이 끊기지만 그림이 줄거리를 이어 주고 3쪽 미만이다. 닭이 축 늘어지는 장면은 기절로 처리되어 끝에 모두 살아난다.",
+     "pictures_seen": [
+      1,
+      7,
+      9,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-2.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "씻긴 뒤 축 늘어졌던 닭들이 결혼식에서 다시 움직여 웃음을 자아내는 어린이 소동극이다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+  "age_band": "kids"
+ },
+ {
+  "id": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-2.json+codex+ratio",
+    "fills": "dd23aaed-f90c-48f4-997e-1bacd97f103a"
+   }
+  }
+ },
+ {
+  "id": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+  "absent": "kid_judge_replace_20261219",
+  "set": {
+   "kid_judge_replace_20261219": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "agree": "kids",
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "claude": {
+     "actor": "ai:claude-subagent:fill-review",
+     "ai_model": "claude-opus-5-5",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "축제의 마음을 잃은 마을을 위해 소녀 은카녜지가 여행을 떠나 다른 마을들에서 물감·북·향신료를 선물로 받아 돌아와 봄 축제를 되살리는 이야기다. 표지 k1·k4·k9·k13·k14를 열어 봤고 Book Dash의 일관된 디지털 만화풍이며 AI·스톡 흔적은 없다. 본문 k2~k13은 깨끗하다. 다만 k1은 제목·지은이 쪽이고 k14는 감사 글과 판권(CC BY 4.0) 쪽이라 읽기 쪽에서는 빼야 한다. 쪽 글이 짧아 길이 문제도 없다.",
+     "pictures_seen": [
+      1,
+      4,
+      9,
+      13,
+      14
+     ],
+     "file": "scripts/play/curation/runs/20261219-fill/cand-review-3.json"
+    },
+    "codex": {
+     "actor": "ai:codex-cli:kid-judge",
+     "ai_model": "codex",
+     "model": "gpt-6.3-astra",
+     "review": "ai_review",
+     "verdict": "kids",
+     "reasons": "소녀가 이웃 마을에서 물감과 북과 향신료를 얻어 봄 축제의 즐거움을 되찾는 동화다.",
+     "flag_pages": [],
+     "file": "scripts/play/curation/runs/20261219-fill/judge-codex.json"
+    }
+   }
+  }
+ },
+ {
+  "id": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+  "age_band": "kids"
+ },
+ {
+  "id": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+  "absent": "play_slate_p500",
+  "ready_kids": true,
+  "set": {
+   "play_slate_p500": {
+    "at": "2026-12-19T18:00:00.000Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "세계·사람",
+    "stage": 4,
+    "review": "ai_review",
+    "approval": "play-curation-20261219-fill",
+    "stem_loop": null,
+    "basis": "fill_20261219:cand-review-3.json+codex+ratio",
+    "fills": "ea69e739-f365-49dc-af11-7bdbb0c26af3"
+   }
+  }
+ }
+]

@@ -1,0 +1,1065 @@
+{
+ "items": [
+  {
+   "id": "a27e3f6a-2f6e-4d8d-94cb-b500a953ac6b",
+   "title": "Jungle Brew",
+   "source": "lets_read",
+   "source_id": "10c1538e-5b98-4132-ad5e-c8203d7af65f",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC BY 4.0",
+   "word_count": 3028,
+   "attribution": "Jungle Brew (English), written by Tanya Luther Agarwal, illustrated by Sanjay Sarkar, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/10c1538e-5b98-4132-ad5e-c8203d7af65f?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/140-jungle-brew.",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 3029,
+   "maxSentence": 176,
+   "plan": {
+    "slot": "s4_story",
+    "stage_rule": 4,
+    "source_level": 4,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "정글 속 신비한 곳에 대한 소문을 들은 불불리, 직접 그곳을 찾아 나선다."
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/52131e0763a74b31bbda2be97f478975b3609f1596cf28d6bc723e52d92188ef.jpg",
+     "text": "In a little hilly hamlet of southern India, lived a young girl called Bulbuli. She lived in a hut with her mother. Her house was surrounded by the tallest and greenest trees you would have ever seen. On misty days, the leaves of plants and trees held the biggest dewdrops you could imagine. Bulbuli was as sprightly as her name. She, along with her friends, would prance through the endless forests around her village. She loved to take in deep breaths every morning as the air carried all kinds of different aromas. Sometimes she could smell a sweet, sweet fragrance. At other times it was a strong and sharp scent. Then there were days when all she could smell was a familiar bouquet."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/126d37d4f418c132dc7d73f78130d8d771315a6b22c18a85ee4f40af4916b619.jpg",
+     "text": "Waking up to those refreshing scents was the best way for Bulbuli to begin her day. Then there was Totaram the parrot, who would fly in to the village every morning, perch himself atop a tree facing Bulbuli’s hut, and tell her of the entire buzz in the forest. He would also tell her of his flights to different lands and of people who lived there. Bulbuli loved to hear Totaram’s tales. She longed to visit these lands and see their different sights. Her heart would race and thump loudly as Totaram would speak but it would always end with a deep sigh. She had to stop dreaming of faraway lands when she had never even been to Senseless Point."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/763e230463e17c78aa1da3f374f05bbd5696cd83a1041ea8e47033f250d82eb6.jpg",
+     "text": "Everybody in the village talked of Senseless Point. A few people from the neighbouring villages had been there but no one from her own village. From all the talk around, it seemed like a mysterious place promising an experience of a lifetime. Bulbuli believed that if she ever had the chance to go to Senseless Point, she would return to her hamlet and describe it to everyone. She would tell everyone about this mysterious place."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/41300a3c09b6d071605a028da1401a897d3cd1c1effd461515870da77f8bd96c.jpg",
+     "text": "On this particular morning, Bulbuli waited for Totaram’s whistle. She fed the hens and collected their eggs. Next she fed the cows and then milked them. All the while she paused from time to time to listen to Totaram’s call. Tired of waiting, she left for her school. All the students in her school sat under a huge banyan tree."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/75d85cb6d671da59b3ee926f2aaca0abd580de2814bfab6999c11d06b305d5b5.jpg",
+     "text": "Bulbuli could hardly pay attention to what was being taught. Her eyes searched for Totaram, who had never missed visiting her ever since the time they became friends. Several days passed and Bulbuli grew more concerned about Totaram. She worried that Totaram might be hurt. She had no way of knowing if he was safe. Bulbuli grew more despondent with each day. After school, she would walk through the forests calling out to Totaram. \"Hello! Are you here somewhere Totaram?\" she would yell cupping her mouth with her hands. But there was no response."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/7aa3d76df021f2b60c3669bd2ed8ed29713850c64c092e784de46e30ebda06af.jpg",
+     "text": "Then one very early morning, even before the sun had risen, she heard a very noisy and distressed bird call. She leapt out of bed and rushed out to look. It was Totaram. \"Bulbuli! Wake up! I need to talk to you!\" Bulbuli stretched out her arm so that Totaram could perch on it. \"Where have you been, Totaram? I have been so worried about you. What is the matter? You seem very upset!\" \"There is trouble at Senseless Point. War has broken out in the forest.\" \"Calm down Totaram or you will wake the entire village. What kind of trouble are you talking about? And who is at war?\" asked a puzzled Bulbuli. \"The jungle... Oops! Sorry, Bulbuli. I do need to stop screaming. The jungles are at war. Senseless Point is not what it used to be. All the animals are frightened. They do not know what is going to happen next. Bulbuli, we have to think of something,\" cried Totaram anxiously. \"I still do not understand. How can jungles be at war? Why don’t you take me to Senseless Point?\" said Bulbuli."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/7b03328953a3a90be0c839616a59ee93babf322c62d737b2e8373a2e81a9d913.jpg",
+     "text": "Totaram grew even more agitated. \"Senseless Point is two sunrises and two dusks away. Your small feet will not be able to carry you there.\" \"My mind is bigger than my feet, Totaram. Don’t let the size of my feet fool you. I’m not afraid to do difficult things. Besides, the least I can do is try.\" \"The journey is long and hard, Bulbuli. I’m not sure…\" mused Totaram. \"Well, I cannot think of any other way to help. You must take me to Senseless Point,\" pleaded Bulbuli. Totaram thought for a long time. Reluctantly, he agreed. \"All right then, but we must leave immediately,\" he said."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/fe28de083152f5d9ea1b1ce871bb4c48de40608cdbe352bb28fe024e77ddf345.jpg",
+     "text": "Just then Bulbuli realised that she could not leave without telling her mother. Totaram suggested that they stop on the way to get Koyal, his friend to tell her mother first thing in the morning. \"Hurry now. We must not lose any time,\" Totaram urged. So off they went. Totaram flew just above Bulbuli’s head and led the way. Bulbuli walked and walked for several hours. She was not unused to walking through thickets and tall grass. But then she grew hungry and tired. Totaram could see that she needed to eat and drink. \"Just a little longer Bulbuli. There are coconut trees up ahead,\" said Totaram. When they reached the coconut plantations, Totaram let out a shrill whistle. \"Whoeeeee…\" From nowhere swung a frisky monkey. He was so full of beans that Totaram had to chide him. \"Calm down, Bandaroo! I have work for you. Stop prancing around.\""
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/2caec343f45870e2357285a6f628bada2b86b39c00cf9ef414cf67c7ab1c761e.jpg",
+     "text": "\"Alright Totaram. What is it?\" asked Bandaroo. \"Pluck a couple of coconuts and toss them below. My friend Bulbuli here is hungry,\" informed Totaram. Bandaroo obliged. He threw three green coconuts down. They split open as they crashed to the ground. Bulbuli hungrily reached out for them and scooped out the creamy kernel. She ate quickly when all the while Bandaroo squealed with delight from the tree above. \"Thanks Bandaroo. That was filling,\" said Bulbuli. \"Call me anytime folks. I’m the best thrower in the jungle,\" said Bandaroo chirpily."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/46ce4a712515c0a96ce4cdf5eb8887520a2e86eda053537412f81c6a82a5a490.jpg",
+     "text": "Totaram and Bulbuli carried on with their journey. After several hours, Bulbuli grew weary and exhausted. However, she was not going to give up. She had an opportunity of a lifetime here. A visit to Senseless Point for people around her village was like a pilgrimage. Each time that she felt fatigued, Bulbuli tried to picture Senseless Point in her mind. She imagined a beautiful place that could fill people’s hearts with happiness. That scene in her mind was enough to make her forget how footsore she was. The first dusk of their journey set in. ‘Another day to go,’ thought Bulbuli. Bulbuli rested under a tree while Totaram found a comfortable spot on a branch above. Soon it was dawn. Bulbuli was awakened by the chattering of what seemed like a million birds in the jungle. Bulbuli took several big breaths and stretched her arms out to wake up her body. The morning felt different. She could smell all the familiar scents that she used to every morning, but somehow, they were stronger and more refreshing."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/921b75aec10c8ffb8bd33fed5ad785f24feabebffb68f4cca4d6ad12070dc7e9.jpg",
+     "text": "\"Totaram! Can you smell the freshness in the air? I love it!\" she told the parrot. \"You have all day to take your whiffs. Let us get moving,\" ordered Totaram. Totaram and she talked little the next day. He could see that Bulbuli was tired, hungry and thirsty. Totaram flew down to perch on her shoulder. \"There is a stream nearby. We will rest there for a while.\" In a little while, Bulbuli heard the sound of rushing water. In no time they arrived at the stream. The clear water glistened in the sunlight. The water seemed to be racing with itself to get somewhere. It was a beautiful sight. Bulbuli leaned over and cupped the water in her hands and drank all that she could. She splashed water on her face and refreshed herself. Just as she was done, Totaram landed on her shoulder once again and nudged her to stretch out her palms. He then dropped red, delicious berries in them."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/85a0a2a6b295efa6abd9c7724c55a2b66bf310637bfd5fac55eeceb0cf974e98.jpg",
+     "text": "\"Oh Totaram! You are the nicest friend I know. Thank you so much,\" smiled Bulbuli. \"Go ahead and eat them. Berries are my favourite food. I have already eaten too many today!\" gushed Totaram. They rested for a while and then set out once again. Bulbuli walked and walked while Totaram flew just above her talking to her all the while. After several hours, Bulbuli sat down. \"I need to rest Totaram. I am really very exhausted. Totaram let out a loud whistle. Within minutes, an elephant strolled up to them. Totaram introduced Hathi to Bulbuli and told him of their journey to Senseless Point. \"I believe only a human can help the war in the jungle. Animals are running away from what is paradise for us,\" said a concerned Hathi. \"Will you give Bulbuli a ride, Hathi?\" asked Totaram. \"Her will is strong but her strength is failing.\""
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/9396877d5d130b83b9496417815c08a6d33a32e3ae06a125fd10b95ef75648b9.jpg",
+     "text": "\"Of course. Climb up, little girl, but I can only take you up to the trail. After that you are on your own. I cannot be away from my group for long,\" said Hathi. Bulbuli was relieved. Her small legs needed rest and she was able to get a spectacular view of the jungle from atop Hathi’s back. Hathi, like Totaram, had many tales to tell. The day passed easily. At dusk, the trio settled by a cave. Totaram and Hathi gathered dried leaves and straw and made a bed for Bulbuli. As soon as Bulbuli lay down, she dozed off. At the third sunrise, Totaram did not have to wake Bulbuli. She was up at the crack of dawn. Totaram brought her some purple berries this time, which she ate with delight. The young girl, the parrot and the elephant began the last leg of their journey. Bulbuli was becoming more uncertain of what to expect. First there was the anticipation of Senseless Point. Then there was the uneasiness of the jungles at war. As she was getting closer to her destination, her heart began to fill with thrill and excitement but with a tinge of apprehension."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/22bf159335b45f7d8a2499cae3a4f4e3bc087e71a9d49ed7a0e7c1e1630d17b2.jpg",
+     "text": "Shortly, Hathi stopped. He said, \"It is time for me to say goodbye. I must return to my family. All the animals will be grateful to you if you could help end the war of the jungles. We cannot bear to live anywhere else. These jungles have been our home for generations.\" Bulbuli thanked Hathi for carrying her as far as he did. \"I hope the jungles hear me out, Hathi. I promise to do my best.\" Totaram sat on Bulbuli’s shoulder and asked her to slow down. \"Look at that trail going downward. That will lead us to Senseless Point,\" instructed Totaram. At this point, a strange humming sound enveloped the jungle. As they walked further, the noise grew louder and louder. \"Where is that noise coming from?\" asked Bulbuli covering her ears. \"That is the sound of three jungles at war, and it is only going to get louder as we approach Senseless Point,\" hollered Totaram."
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/38619c24f18066584d373eda56aa78b7ccd4241a2bbc3c1cb041d4606bc2c395.jpg",
+     "text": "Bulbuli could barely believe what was going on. Never before had she encountered such a scene. As she climbed down the trail and looked around, she saw nothing out of the ordinary. But the clamour was ear splitting. Totaram pecked at her ear to get her attention. With the shrieks of the jungles, Bulbuli could hardly hear Totaram. With three more steps, Bulbuli found herself amidst a clearing. It was as if all the trees of the jungle had suddenly disappeared. There were hillocks stretching as far as her eyes could see. \"This is Senseless Point. This is a place where everything grows wild. Humans hardly ever come here,\" said Totaram. Then Totaram began screaming, \"A human being is here, a human being!\" But in the deafening din of the jungles, his voice went unheard. Bulbuli could not get herself to remove her hands from her ears. She could not understand what the jungles were saying, but by now it was clear that there were three jungles involved."
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/0e71d765162d9e77624a39bc2a5470d292ecc707313b82f313c4327ce205b141.jpg",
+     "text": "In the distance, just in front of her, she could see green beds. On her right, were hundreds and hundreds of shrubs with magenta flowers. On her left, she could see very tall plants. The sight before her was breathtaking. And the aroma was stunning. Bulbuli’s face lit up with wonder. She turned towards each jungle several times over, to take in the splendour. Almost instantly, the noise of the jungles began to die down, as if the jungles had spotted her. That was when Bulbuli took her first deep breath. She could smell the aroma of tea. Then in the next breath, she was drawn to the fragrance on her right. It was a spicy fragrance- something she was familiar with. Unsure, she breathed in some more and said to herself, \"Ah! Elaichi!\""
+    },
+    {
+     "k": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/da198b15bbb0ccf063ce7aba0c55eaeff81a44258ddd970d20599b773ea989a5.jpg",
+     "text": "A gentle breeze pushed her to her left. Her head turned and she smiled when she took in her next deep breath. It was an attractive and pure smell. Instantly, she recognised the plant. Bulbuli joined her hands and bowed with reverence. \"You are Tulsi!\" Bulbuli was overwhelmed by the fragrances. They smelled like three octaves of the same musical note – Sa, Sa, Sa. Bulbuli felt joyful. She stretched her arms and twirled around with her eyes closed."
+    },
+    {
+     "k": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/e219affeeaa0d1d453902d25d76ecedc5cf44722eb5750bf47122455be454616.jpg",
+     "text": "The fragrances and the musical notes played in her head, over and over again. All her senses were alive. This was a magical moment for her. Never before had she felt so delighted. Just then, the elaichi plant spoke, \"Maybe this little girl could punish the tea bushes.\" \"Maybe. Little girl, can you stop the tea bushes from stealing our fragrance?\" asked a Tulsi plant. Bulbuli was stunned to hear the jungles speak to her. Before she could respond, a tea bush spoke up. \"Maybe if these two were not around, humans might be able to ap-preciate our aroma.\""
+    },
+    {
+     "k": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/d259c1c9288cb7d46107a7dc1e37298a7548271dc4928042eb57dd912f77484a.jpg",
+     "text": "\"Is that what this war is all about, worrying about your smells getting stolen?\" asked a puzzled Bulbuli. She smiled to herself. \"Do you have any idea what you all smell like from where I stand? I can smell each of you distinctly.\" \"It really is not our fault. We are not fragrance thieves. Our leaves take on the smell of anything that grows around us. In fact, with tulsi and elaichi around us, we have to work extra hard to keep our identity. It is not as if the tulsi jungle and the elaichi jungle have lost their perfume to me. You just said that you can smell their individual whiff,\" said a tea bush. Bulbuli took several deep breaths to calm down. She discovered that every time she took in a collected breath of tea, elaichi and tulsi, it helped her relax. There was something very soothing about the three of them together."
+    },
+    {
+     "k": 20,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/c0369f6784a192344475cefd71624825dfd012c3f26956d2067c067e6a808df8.jpg",
+     "text": "\"My mother has taught me important things from the Vedas. Do you know what they have to say?\" asked Bulbuli. \"The sun should be a giver of happiness, the sky should be a giver of happiness, and all trees and plants should be givers of happiness. All these should give us peace of mind. Do you think you are doing that?\" The jungles fell silent. They were listening to Bulbuli. Bulbuli had an idea. She whispered something to Totaram. He flew off from her shoulder almost immediately. A tulsi plant spoke. \"The elaichi and tulsi grow wild. We have no control over where and how we grow. And neither do we tell the wind which way to blow.\" Bulbuli thought for a moment. \"In that case, how can you blame the tea? Maybe you ought to blame the wind.\""
+    },
+    {
+     "k": 21,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/c224ea45c119c3b8a0e5cdd3439a7a0096fdd135c14b392e001aeaaf4bf2d53a.jpg",
+     "text": "\"The wind! Tulsi and Elaichi fight constantly with the wind too. They do not want the wind to take their perfume out of here,\" said a tea bush. Bulbuli was aghast. \"Is that true?\" she asked. Neither of the two guilty jungles replied. Bulbuli sighed deeply. Just then Totaram returned. He carried a few tulsi leaves, some elaichi seeds and tea leaves in his beak and placed them on Bulbuli’s palm. Bulbuli gently rubbed them together. She raised her palm to smell them. She let out a loud delighted shriek. The jungles screamed back in unison, \"What is the matter, little girl? Are you all right?\""
+    },
+    {
+     "k": 22,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/12ce7ffb8a8d4d5a39dc6ec37536849d582561186ea6b1fa48853e5dd46ea64a.jpg",
+     "text": "Bulbuli laughed with joy. \"You can now wave the white flag for peace. I have a bit of all three of you in my hand and together you smell like nothing else in the world. One whiff of all of you together is so relaxing.\" Totatram whispered in Bulbuli’s ear. She smiled. \"Totaram tells me that the animals in the jungles have known just which leaf to eat when they are unwell. Even the birds have eaten your fruit and leaves together to know how quickly you can make them better again. Did you jungles even know that?\" asked Bulbuli. \"These animals eat your leaves to relieve all kinds of sickness. They even come here to Senseless Point to rejuvenate themselves. Totaram, get me a bunch of tea, elaichi and tulsi. I am going back home to brew a warm cup of tea with tulsi and elaichi for my mother. Celebrate, jungles! The world is going to know how well you taste together. Which means that you have to get on well with each other. Can you do that?\" asked Bulbuli."
+    },
+    {
+     "k": 23,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/10c1538e-5b98-4132-ad5e-c8203d7af65f/5683aa73e0b2c5c6bb3186cdb5c778beb755a321eb4744696c65001e8410dda4.jpg",
+     "text": "Bulbuli and Totaram giggled. So did the jungles. This time the noise level rose not because of the fighting, but with laughter. Bulbuli was relieved to see the war coming to an end. She realised that the jungles had each been able to feel pride in their uniqueness. Bulbuli asked Totaram to collect bunches of tea, tulsi leaves along with elaichi seeds. \"Jungles, I am now going to return to my village with the most exquisite and refreshing tea, one with tulsi and elaichi. And I promise to return with people from my village to introduce them to Senseless Point. The most refreshing place on earth!\" That is how tulsi and elaichi flavoured tea was discovered. Have you tried it yet?"
+    }
+   ]
+  },
+  {
+   "id": "285ce216-de21-48a9-9e93-498a27bad99d",
+   "title": "Long Live Friendship! A Humorous Play for Children",
+   "source": "lets_read",
+   "source_id": "757f3d60-3eab-489d-80cb-a28cd8d6c016",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC BY 4.0",
+   "word_count": 2792,
+   "attribution": "Long Live Friendship! A Humorous Play for Children (English), written by Meera Dixit, illustrated by Shailja Jain Chougule, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/757f3d60-3eab-489d-80cb-a28cd8d6c016?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/3787-long-live-friendship-a-humorous-play-for-children.",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 391,
+   "maxSentence": 134,
+   "plan": {
+    "slot": "s4_story",
+    "stage_rule": 4,
+    "source_level": 4,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "아픈 친구를 데려가려는 죽음 앞에서 친구들은 물러서지 않는다."
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/757f3d60-3eab-489d-80cb-a28cd8d6c016/611c095b642a5fd7b1b6364878d2c2d4686e6a73d0d90c5df2c68304dc2d534d.jpg",
+     "text": "Rita Rakesh Yash Sheela Rohan A gang of friends between the ages of 11 and 14 ."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/757f3d60-3eab-489d-80cb-a28cd8d6c016/f38acd78a9ef961c3f202a221b53a0ca46db6ba83c0f499c6d73c67a290cad63.jpg",
+     "text": "Vikram Yamdoot Yamraja Watchman Vikram - very popular in the gang, captain of their cricket team. Yamdoot - Yamraja’s messenger, has been instructed by Yamraja to bring Vikram to him. Yamraja - God of death, but here he is shown to be funny and childish, loves watching TV. Watchman - Stands outside Yamraja’s palace and guards it."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/757f3d60-3eab-489d-80cb-a28cd8d6c016/29b972cda5d5767bf5b0663bb4993ed7d44c0a701dd7199364c476f0aa59c7cb.jpg",
+     "text": "Vikram: (Looks confused) What do you mean come with me to my world? Who, may I know, has sent you? (pointing to the paper) And what is that? (Vikram is trying to look at the paper, Yamdoot is trying to pull him out of the bed and all the while gazing at the clock. The children are watching all this and are trying to figure out what is happening)."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/757f3d60-3eab-489d-80cb-a28cd8d6c016/28837a088c93c621d71c4726e1029b0610da3e018149230483704bf043ec95c6.jpg",
+     "text": "Rohan: Besides, there are medicines available now to cure malaria which Vikram is taking. Sheela: It is only a matter of time before he gets better. Here, look at his medicines (Drags Yamdoot to the medicines. He is worried.)"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/757f3d60-3eab-489d-80cb-a28cd8d6c016/0c3edf3c1dd2300abceec3af0023c75b28e1db4b497519ccfd94895f118183c4.jpg",
+     "text": "Scene 3 (They now enter Yamraj’s darbar. They are continuously screaming and shouting. There is a gate keeper standing there.) Gatekeeper: Hoi! (Sees Yamdoot) Ah! Yamdoot ji, why have you picked up so many children? (Looks at something that looks like a register)"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/757f3d60-3eab-489d-80cb-a28cd8d6c016/4ac4fd4d832ca7eccffffc1cf80c5e83f5e07d73b7fa4b82174c085e1f1caf64.jpg",
+     "text": "Scene 4 Sheela: Eee... Yamraj! The real Yamraj! Wait till I tell everyone when we get back home! Rohan: (On seeing Yamraj) Wow, I can’t believe this. You actually exist! Rakesh: (Puts his hand on Yamraj’s shoulder. Yamraj is stunned. Nobody has had the guts to do this before.) Hi Yamraj, how are you?"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/757f3d60-3eab-489d-80cb-a28cd8d6c016/192a3c611ad3fdedfa42190ec2a613574ed24fc403f43b6959e4f726bfd99993.jpg",
+     "text": "Yamdoot: Yamraj, I had gone to Vikram’s house and just as I was about to take him away these kids came and insisted on coming with me. When I said I wanted only Vikram, they pounced on me and beat me up. Look at my cheeks, they are so red. They said that I could not take Vikram alone (Yamraj is trying to pull Vikram towards him. The kids are pulling him towards them.)"
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/757f3d60-3eab-489d-80cb-a28cd8d6c016/a9e7fd1da6d702c5dd3d4b04e4e41d8b641b44e18f1fb30b945e9cd38cb17abb.jpg",
+     "text": "Yamraj: (Putting his hands on his ears) Noise, so much noise, I hate noise. Now I get it. India is a noisy country, so naturally these kids are also a noisy lot. Hurry up and leave or else..."
+    }
+   ]
+  },
+  {
+   "id": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+   "title": "Searching for the Spirit of Spring",
+   "source": "lets_read",
+   "source_id": "63cf9e92-cfc2-49bd-b6d5-171c84c40d40",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC BY 4.0",
+   "word_count": 719,
+   "attribution": "Searching for the Spirit of Spring (English), written by Mosa Mahlaba, illustrated by Selina Morulane, published by Book Dash, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/63cf9e92-cfc2-49bd-b6d5-171c84c40d40?bookLang=4846240843956224, originally published at https://bookdash.org/books/searching-for-the-spirit-of-spring-by-mosa-mahlaba-selina-morulane-and-sibusiso-mkhwanazi/.",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 719,
+   "maxSentence": 164,
+   "plan": {
+    "slot": "s4_story",
+    "stage_rule": 4,
+    "source_level": 5,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "축제의 마음을 잃은 마을을 위해 은카녜지는 무엇을 찾을까?"
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/d30359ed58167481614a22a127195933768ea462fe5be55c522da14656ea7b2b.png",
+     "text": "Searching for the Spirit of Spring Written by Mosa Mahlaba Illustrated by Selina Morulane"
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/527ea41d4ec0e652c07ee35f36cda9a123b690944e90eb193ba354aef1294d7f.png",
+     "text": "The Winter cold had passed. Spring was coming to Nkanyezi’s village. Soon the villagers would gather to celebrate the new season. Nkanyezi looked forward to the Spring festival more than any other day in the year."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/3ef040ae919102e684983fd655c43ae4b3e36ccbf8d92cc7f3c005f44211d94f.png",
+     "text": "One warm morning, Nkanyezi overheard two village elders talking about the festival. “The people of Ndlovu have lost their spirit of celebration,” one sighed. “How can we have a Spring festival in a village that has forgotten how to celebrate?” asked another"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/6eb56540f8b3a97b849227256315dacd2fa75ec89f522464b52be5a405b41d22.png",
+     "text": "Nkanyezi was worried. “How will the sun shine again unless we sing to wake it from its winter slumber?” she asked herself. Nkanyezi thought for a long time. “I must find what we have lost,” she decided. “I must go in search of things that will bring back the spirit of celebration to my village.”"
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/816baf8d152a7222b61490cd5aff86cc77e0791e787ef2a04bba632db0d36329.png",
+     "text": "The elders gave Nkanyezi their blessing for the journey. They gave her a bag to carry the things she would find. Nkanyezi was afraid, but she believed she would succeed."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/385a8e0d0befcfbde3bbd496eec9d2a3833b9953f12ac7066043191be2e51f0e.png",
+     "text": "Nkanyezi walked all day. She hiked up a hill, and down into a valley. She sailed across the great river, and climbed between sharp rocks. She marched across the plains until she reached the shadow of the red mountains"
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/3c2036b21a3a48090621d0cccbf77cda5d3c38c71a5d03d7fa920257ccc3a9a4.png",
+     "text": "As night was closing in, Nkanyezi arrived at a village of patterns and colors as she had never seen before. She told the village elders about her journey to bring back the spirit of celebration to her people. The mother of this tribe gave Nkanyezi a gift. She told the girl, “With love we give to you this paint to restore color to a village that has gone dull.” Nkanyezi thanked the elders and put the paint in her bag. Early the next morning she went on her way again, excited with this gift of color."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/c16c8564d8b58bb3d113e4abcb10be02142f6f91afe68ff818b3abffb41ddcd6.png",
+     "text": "Nkanyezi walked all day, through a vast forest of giant trees. As the sky became too dark for her to see, she heard the sound of beating drums. She hurried towards the drumming, feeling the spirit of dance coming to her tired feet"
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/f483b5f06f7523489e1a902111a5feec2ad3e681c0b3b73c834af8eb2387e4ac.png",
+     "text": "Nkanyezi found herself in the village of the Bhubezi. People were sitting around a fire, drumming and singing. She had never before heard such wonderful music. She told the village elders about her journey to bring back the spirit of celebration to her people. The Bhubezi invited her to rest and stay the night."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/f96c77b9331050bac8e636073dc88a883c3e5e952f7e506a2e6010ffe964fd7d.png",
+     "text": "In the morning, the chief called on Nkanyezi. \"My child,\" he said, \"here is a special drum. It plays a new song every time you beat it.\" Nkanyezi thanked the elders and put the drum in her bag. She went on her way again, delighted with this gift of music and dance."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/c2432b2ffb4843fdcf255e73997e0647f618d46877b2b3a3ce2224e409710b0e.png",
+     "text": "On the third day of her journey, as she passed a field of fat cows, her nose started to tingle. An aroma tickled her taste buds and her mouth started to water. She followed the scent, and arrived in a village to find people standing over steaming pots of stew. This tribe was famous for its feasts and Nkanyezi had never before tasted such flavors. After she had eaten her fill, she told the village elders about her journey to bring back the spirit of celebration to her people"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/1b40d649fa779e105583040d1bcbbeff8bd49dc73d723f51b7680ab9b60102e9.png",
+     "text": "The next day, the council of cooks gave her a secret spice blend. “Our daughter,” they said, “with these spices, happy tummies are guaranteed! We give you the gift of good food.” Nkanyezi thanked the elders and put the spices in her bag. She knew she had everything she needed. With new energy, she started the long journey back to the village of Ndlovu."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/f7fb18d7106841d58f1608cf6564b00f88567e2ddf1bd0249fa214ba75548d4c.png",
+     "text": "When she arrived home the villagers gathered around her to hear of her adventures. She told them the tales of what she had seen, heard, and eaten. Then she opened her bag to share the gifts given. The people rejoiced to receive these treasures. Through the generosity of others and the courage of Nkanyezi, the villagers again found the color, song, and dance in their lives. And so the spirit of celebration was restored to the village of Ndlovu."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/63cf9e92-cfc2-49bd-b6d5-171c84c40d40/75ac0159b3e1d22dbbb487054c072cd35d4a9c87cc4a4abc651362e1b60ba70d.png",
+     "text": "We thank the staff and volunteers of Book Dash for the creation and publishing of this storybook and the team at Dunlop for their audio recording."
+    }
+   ]
+  },
+  {
+   "id": "392db7b5-f945-4cb3-b659-179767046ec9",
+   "title": "Paplu the giant",
+   "source": "gdl",
+   "source_id": "paplu-the-giant",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC-BY-4.0",
+   "word_count": 1199,
+   "attribution": "“Paplu the giant”. Author: Ramendra Kumar · Illustrator: Zainab Tambawalla. Publisher: StoryWeaver. This story: Paplu, the Giant is written by Ramendra Kumar . © Pratham Books , 2011. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/paplu-the-giant/) — CC-BY-4.0",
+   "rightsIssues": [],
+   "textOk": false,
+   "textWords": 0,
+   "maxSentence": 0,
+   "plan": {
+    "slot": "s3_story",
+    "stage_rule": 3,
+    "source_level": 3,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "싸움도 겁주기도 싫어하는 착한 거인 파플루. 그런데 사랑하는 마을이 위험에 빠지면, 그는 어떻게 할까?"
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/paplu-the-giant/858fbdf001e2684629b2b139c68c77d2107c6cc4c867931dc867421c9a5a7e40.jpg",
+     "text": ""
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/paplu-the-giant/08737ad44eb18572a947e683e00190a52a30927df004ee494b6f52ae138a0898.jpg",
+     "text": ""
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/paplu-the-giant/2b9afb88795350f69605e596cecba9ff5974a86c9439fa328bbf806e12c5a6fa.jpg",
+     "text": ""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/paplu-the-giant/e76508e76b340422d02383cde8281cfc44bdf0ba6fb3343d7b1c82d42551aa07.jpg",
+     "text": ""
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/paplu-the-giant/da40bee38166de5124d136b83a4494646c324cfdc583758d7000d30a42724150.jpg",
+     "text": ""
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/paplu-the-giant/0b12f5d261a80415d8b800bf98db8dcee25e09233d3fcb22fee7cc1ddcc470e3.jpg",
+     "text": ""
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/paplu-the-giant/8eb8f96984e27c3340d7cdc814bf0a2e24f8eb9e12efb970a98f54a4337c3b01.jpg",
+     "text": ""
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/paplu-the-giant/a82593d8e459b8097c09862efe02c8d2c52080291d39a88af603faf53656c7eb.jpg",
+     "text": ""
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/paplu-the-giant/b70673647027bdd58c6a6ee7bc586a090c6e5c5bf145af43f8f2bddd2b12b123.jpg",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "564d4506-a0b6-4c27-a09a-053b70f6b32e",
+   "title": "Princess Bahati",
+   "source": "gdl",
+   "source_id": "princess-bahati",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC-BY-4.0",
+   "word_count": 301,
+   "attribution": "“Princess Bahati”. Author: Deogratias Simba · Illustrator: Michael Sagikwa · Translator: Sanjana Khoobchandani. Publisher: StoryWeaver. This story:Princess Bahatiis translated bySanjana Khoobchandani. The © for this translation lies with Room to Read, 2015. Some rights reserved. Released under CC BY 4.0 license.Based on Original story:'Bahati Binti Mfalme', byDeogratias Simba. © Room to Read , 2015. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/princess-bahati/) — CC-BY-4.0",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 301,
+   "maxSentence": 152,
+   "plan": {
+    "slot": "s3_story",
+    "stage_rule": 3,
+    "source_level": 3,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "왕국에 큰 문제가 생겼고, 어린 공주 바하티에게 해결책이 떠올랐다. 하지만 어른들이 공주의 말을 들어 줄까?"
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/0acd2a8c07623d621f72538b5899342f681cce80fdaf1ed651c9c45de33b2169.jpg",
+     "text": "Bahati was the Princess of the land of Sushusa."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/9ba1d5f7f3d0dbba42f206b3a9deb0d5f0e40b2185f0ef272d26cc1b801b5263.jpg",
+     "text": "For many years, Sushusa didn’t receive a singledrop of rain. Famine struck the land. All sources of water dried out. As a result, peoplehad no food or water. Plants started to die and animals suffered."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/e3355238164e6cdb6f36bfd1345f10b9af71274fdd9aff66ca161a6dcf118d84.jpg",
+     "text": "Princess Bahati’s father, the King of Sushusa , worked hard with hisadvisors to find a solution."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/03c57e67c1133d782b278d0e9fd219561940f036aafb847e863d37d9c46a8802.jpg",
+     "text": "Princess Bahati liked sitting with her father during these meetings. She listened as advisors made one suggestion after another."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/e21c2902171686f00a77efc0a9e8e7f1294c0d012f660823ab17c8edb7d4d2ac.jpg",
+     "text": "Princess Bahati started to think about a possible solutionas well. She couldn’t stand to see the people, plants, and animals suffer."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/1f0318a41e39fdbe3bc656d6980d85e255a935e30565c47fd654fc86af070bc9.jpg",
+     "text": "She wanted to share her ideas with her father, buthe considered Princess Bahati far too young to be taken seriously in the matters of running a kingdom."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/7f4c32954d4e7b36aa0be4c0bb34c79b88bc6251bf31454fac2142dd1f700931.jpg",
+     "text": "She went to her mother, the Queen. The Queen listenedto her proposal, and promised to help Princess Bahati get a fair hearing from the King."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/eda79bfb2bc37729684f4c0be4b7ccaed00e934052d00a7f2652b070d2801040.jpg",
+     "text": "The Queen pleaded with the King and his advisorsto hear out Princess Bahati."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/a15a445f2831f5a2bf050f1b87e83ce18099a2371153686d206b4739d4d75a85.jpg",
+     "text": "Finally, the King agreed and granted Princess Bahati thechance to explain her plan. Princess Bahati stood before the royal court and started explaining her idea."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/922055a1611a70d4a7268bb49494a2c77b807ba5a231c3c9286280357a7bce8c.jpg",
+     "text": "She advised that the people of Sushusa could harvestrain water the next time it rains, by digging a big water reservoir."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/e961f1b09cacac23da736e799d2ffab84b26fa0535aa38161d9a5ed7be8fb69d.jpg",
+     "text": "They can also direct water from the river into thereservoir. The King and his advisors were impressed. They accepted her plan, andexecuted it with the citizens of Sushusa."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/dff07591d9c6bc870a0582fcb4499ff9a6b01dfe2c9e76d32566390ddb987eeb.jpg",
+     "text": "Princess Bahati led the youth of Sushusu to help execute the plan. Together, theydug a big reservoir."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/5504991d431c2a9e48e239ff51e1c2469f3b732dfce901da837dfe71765c9604.jpg",
+     "text": "The next time it rained, all of the rain water wasdirected into the reservoir. The river water was also channeled into it."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/princess-bahati/f57838b18f7bd209290038367e2a755b43dedd26ec2fe84745b6485cd52360a0.jpg",
+     "text": "Eventually, there was abundant water for people,animals and plants alike. Thanks to Princess Bahati, new life now flourished in the land of Sushusa."
+    }
+   ]
+  },
+  {
+   "id": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+   "title": "The King of Mkolokolo",
+   "source": "lets_read",
+   "source_id": "f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC BY 4.0",
+   "word_count": 494,
+   "attribution": "The King of Mkolokolo (English), written by Ntombikayise Malaza, illustrated by Vusi Malindi, published by Room to Read, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/34325-inkhosi-yase-mkolokolo.",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 494,
+   "maxSentence": 160,
+   "plan": {
+    "slot": "s3_story",
+    "stage_rule": 3,
+    "source_level": 3,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "마을을 괴롭히는 뱀을 잡는 사람에게 왕관을 주겠다는 왕 — 겁 없는 소녀가 도전한다."
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/810a0b4ff23165403a7e3d7e91f6518718d16fe910d14b844c1d6fd2d17122a3.jpg",
+     "text": "The King of Mkolokolo was a rich man. He had everything that his heart desired, but he was not happy. He was worried about his people."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/f31a442f2ec82bcd9e28a355891a6a2536357007122d418d6183dafc8e06b93f.jpg",
+     "text": "The people of his village, who worked in the fields, had started disappearing. The king was afraid that the snake of Mkolokolo was back."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/7a4ce3889a75a8b07f88f2f07eef63f6531bea11fe692a3daac232ee9034346f.jpg",
+     "text": "He called a village meeting. He called grandfathers and grandmothers, mothers and fathers, and boys and girls. Everyone came to hear what he had to say."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/bb4b24b899956a59d43927e78c377f74bb36905a38fd32810d61d1abb9b1201b.jpg",
+     "text": "\"I will catch that snake!\" shouted one man in the crowd. His name was Sello, and next to him was his big dog. Sello and his dog went to the fields. They never came back again."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/2cb2aad232a26e03c6179e0173cb142f110b454a830335b8dbd177fd15d6873d.jpg",
+     "text": "A few days later, Tjuma the farmer arrived at the king’s kraal* with a big cage. \"I will catch that snake!\" he told the king confidently. Tjuma went to the fields with his big cage. He never came back again. *A native village or collection of huts"
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/35a768f8afefa91b6b316c7e4d1b92ed0b5723fa27da2d173eba26b30f5fa5bf.jpg",
+     "text": "A few weeks later, Heshane, who was a well-known rugby player, arrived at the palace. With a deep voice he told the king, \"I can catch the snake.\" Heshane went off into the field showing off his strong muscles. He never came back again."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/9de2693bc1f8745f42472f0ba7b8aeb744eccb737a582ec517833438902f9285.jpg",
+     "text": "The king called another village meeting. He called grandfathers and grandmothers, mothers and fathers, and boys and girls. Everyone came to hear what he had to say."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/b23da5d8c914b0ca3e83f6822804b3d9bd0949b015c44d29afbf9dd27fea8b88.jpg",
+     "text": "\"I will give my throne to anyone who catches the snake of Mkolokolo,\" declared the king."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/dc509a3ba88c55ae34e528bbd43ba130a80e1656b304235fe47befb41b6dfbe4.jpg",
+     "text": "A soft voice was heard from the crowd. The king looked out to see who had spoken. A small girl emerged from the crowd and approached his throne. She was wearing torn clothes, shoes with holes, and a dirty hat. She told the king, \"I can catch the snake.\""
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/764b18f98e4c231c073b7203a91287489f54b899e30e9395bade4ec88eb152fb.jpg",
+     "text": "The crowd roared with laughter. No one could believe that a small girl like her could accomplish such a huge feat. But the king reassured her: \"If you catch the snake, I will surrender my throne to you.\""
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/3ce88b8ec39559be483b10042ced8a8a1975d86dacc0970a7a42fad4a2e93b53.jpg",
+     "text": "The following morning, the girl left her hut while it was still dark. She carried a clay pot full of porridge on her head and left for the fields. The whole village waited for her to come back."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/db0ff43b55b69c587cf46d313fe5a91df885318b863cff8a813521d6bb7c3817.jpg",
+     "text": "When the sun was about to set, the people in the village heard a loud sound coming from the fields. \"SHW-SHW-SHW!\" They all fled and hid, but peeped through the windows and key holes. They were terrified of the snake!"
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/becbf46e47d007683978bc65c800e9234a1f8542c8b0cbc4b25d8288ee4b9c4b.jpg",
+     "text": "From the field emerged the small girl with her torn clothes, shoes with holes, and her dirty hat, carrying an empty pot in one arm-- and the snake on the other! She was followed by Heshane, Tjuma, Sello and his dog, and all the other people in the village who had disappeared."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa/59682379a51705e630be3dcef3b72b33ee85b34ca28239763adcde769e2758cb.jpg",
+     "text": "The king asked her how she had managed to catch the snake. She said, \"I became its friend.\" The girl was made Queen of Mkolokolo and the snake became her pet."
+    }
+   ]
+  },
+  {
+   "id": "cc01a0c2-28b0-4c43-9614-822754830146",
+   "title": "The Sparrow and The Fruit",
+   "source": "gdl",
+   "source_id": "the-sparrow-and-the-fruit",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC-BY-4.0",
+   "word_count": 596,
+   "attribution": "“The Sparrow and The Fruit”. Author: Venkatramana Gowda · Illustrator: Padmanabh · Translator: Divaspathy Hegde. Publisher: StoryWeaver. This story: The Sparrow and The Fruit is translated by Divaspathy Hegde . The © for this translation lies with Pratham Books, 2004. Some rights reserved. Released under CC BY 4.0 license. Based on Original story: ' ಗುಬ್ಬಿ ಮತ್ತು ಹಣ್ಣು ' , by Venkatramana Gowda . © Pratham Books , 2004. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/the-sparrow-and-the-fruit/) — CC-BY-4.0",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 596,
+   "maxSentence": 137,
+   "plan": {
+    "slot": "s3_story",
+    "stage_rule": 3,
+    "source_level": 3,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "통통한 구아바가 가시덤불에 떨어졌다! 참새 구비는 온갖 꾀를 써서 열매를 되찾는다."
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/619d3ced5d552d050dd83ab6045fe93d71ff3e6f102c4615306fc9837eade3b4.jpg",
+     "text": "There was once a sparrow called Gubbi. One day, Gubbi went off to the market and bought herself a nice juicy guava. On the way back, the guava slipped from Gubbi’s beak and fell into a clump of thorns. Gubbi couldn’t bear the thought of losing her fruit. She decided she would get it back at any cost."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/2c61916cb49b2b2febab39bfad36f9eb0d66491011d0cbcdccd8db75c172b023.jpg",
+     "text": "First she went to a boy working nearby. “Little boy, little boy, please get my guava back for me,” she begged. “Can’t do it,” replied the boy. “Go away!”"
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/b9f45f478bb1352196009c3cc3c0547e0aa503d3684d862510b6b0c78c041ed7.jpg",
+     "text": "Gubbi was furious. She went straight to the farmer. She said, “I dropped my fruit in a clump of thorns. I asked the boy to help me but he didn’t. Now I want you to give him a good beating.” “Won’t do it,” said the farmer. “Go away!”"
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/5a92281c376ef32a06dd1a4539bbe1b9d9296723c721ee85d68d5d0dd0442b84.jpg",
+     "text": "Gubbi went straight to a cow that was grazing in the farmer’s pasture. She said, “I dropped my fruit in a clump of thorns. I asked the boy to help me but he didn’t. I asked the farmer to give the boy a beating but he didn’t. Now I want you to go and eat up the farmer’s crops.” “Can’t do it,” said the cow, and turned her head away."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/65f4485483af91c2bb4ab01f5ceae70fa13c9e6576a700ad3bc8805e3705b29b.jpg",
+     "text": "Gubbi flew straight to the fisherman. She said, “I dropped my fruit in a clump of thorns. The boy did not help me, the farmer did not help me, and the cow did not help me. Now I want you to whip the cow.” “Won’t do it,” said the fisherman and cast his net again."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/f15ce4e4f1787c4bcc1dec1f25708d112e354f24b9ac8b0542b1cfec72783625.jpg",
+     "text": "Gubbi went straight to the rat. She said, “I dropped my fruit in a clump of thorns. The boy did not help me, the farmer did not help me, the cow did not help me, and the fisherman did not help me. Now I want you to chew up the fisherman’s net.” “Can’t do it,” said the rat, and scurried away."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/821480a3976c804350717e8a2522362ce3bc05a79f88f1099b7c5395cf51f271.jpg",
+     "text": "Gubbi flew straight to the cat. She said, “I dropped my fruit in a clump of thorns. The boy did not help me, the farmer did not help me, the cow did not help me, the fisherman did not help me, and the rat did not help me. Now I want you to catch the rat.” “Won’t do it,” said the cat."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/d66b589e1a9f760061b023ba494d49b2f04046abd1bdd87b3c6559b7b4663c0b.jpg",
+     "text": "Gubbi did not know what to do. She wished someone would do as she said. Suddenly, she remembered her friend, the ant. Gubbi knew he could help her get her fruit back."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/c056d60c2bef1d2bb17f4a9d0122f1aadb4122f9e7ca4f69560aa15a34e8c46a.jpg",
+     "text": "Gubbi flew straight to the ant’s house. When she saw him, she asked simply, “Will you bite a cat for me?” “Sure!” said the ant. “Show me where she is!”"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/10589abe3605a00f7f01937bd2ea26bad9a75d54363c961e81c0851a633deb17.jpg",
+     "text": "The ant kept his word and bit the cat. The cat went chasing after the rat and caught him. The rat quickly chewed up the fisherman’s net. The fisherman whipped the cow. The cow ate up all the farmer’s crops."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/51458f367e59cf9f7fc07b0faa516f309e11e85f1809a4769b84e855f77fe1c3.jpg",
+     "text": "The farmer gave the boy a beating. The boy picked up the guava that had fallen into the clump of thorns and gave it back to Gubbi. Gubbi was thrilled. She thanked her friend the ant with all her heart."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-sparrow-and-the-fruit/49d6cf63dc0bfb9c63d6cfecf126e7690035b7265cd6267ad59b56938be40a6b.jpg",
+     "text": "Greedy Gubbi wanted to eat the guava immediately. She settled down on a branch for a feast. She had only had a small bite of it when something heavy fell on her head. A crow flying overhead with a big chunk of firewood in his beak had dropped it on Gubbi by accident. Gubbi fainted. And that is how naughty Gubbi was punished. And that is the end of the story."
+    }
+   ]
+  },
+  {
+   "id": "6aa5d9a4-3aa6-437b-82d7-8d81e6d8133f",
+   "title": "The Timid Train",
+   "source": "lets_read",
+   "source_id": "4667843e-60d1-40ae-a1c2-11a80a3da8a7",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC BY 4.0",
+   "word_count": 619,
+   "attribution": "The Timid Train (English), written by Bharati Jagannathan, illustrated by Preeti Krishnamurthy, published by Pratham Books, under a CC BY 4.0 license, via Let's Read (The Asia Foundation), https://www.letsreadasia.org/book/4667843e-60d1-40ae-a1c2-11a80a3da8a7?bookLang=4846240843956224, originally published at https://storyweaver.org.in/stories/209-the-timid-train.",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 621,
+   "maxSentence": 202,
+   "plan": {
+    "slot": "s3_story",
+    "stage_rule": 3,
+    "source_level": 3,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "겁낼 때 낸 소리가 멋진 기적이 됐다. 꼬마 기차 로코의 첫 운행."
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/8265b45982dd8a23955e662cadbcb341cc48c7050c8a31f6527fcc9e94c9ab77.jpg",
+     "text": "When Loco, the lovely new train was rolled into the railway shed, all the older trains admired its fine face and figure. \"Oh, you will soon go to all kinds of strange and new places. What wonderful adventures you will have!\" they promised. But Loco did not want any adventures — it was, you see, a frightened little train — not little at all, of course, but it was so scared of everything that it felt tiny!"
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/9df3749391988a5ba36489b41f6903ad939a7b5cde40fd413c642ef14ff1805a.jpg",
+     "text": "It didn't want to leave the railway shed. It shrank when the cows in the fields bellowed, but felt comforted by the friendly, older trains around. It was scared even when a dog ran barking towards it, and wished it could hide somewhere safer! But how was it to hide anywhere, and how could it always stay in the shed?"
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/24c2f30bedf02245c06c5c3e883d35413490af883bc6b9ea54d6e55698e2ac64.jpg",
+     "text": "A wise old train who had been all over the country saw how frightened Loco looked, and pointed out that it was much bigger than dogs and cows. But Loco was not sure. \"Oh, but they are all so strong and fierce. I don’t want to go anywhere alone,\" it said. So the old train said, \"But you won’t be alone, dear Loco. The engine driver and the guard will be with you.\""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/aa3c6c12bdf3c465d35091a871bb6c71a61b450c0e227c9e4f893f416b9c2675.jpg",
+     "text": "Loco knew the guard. He was a pleasant fellow who waved the flag when trains had to leave. Loco saw that he was quite small. It didn't think the guard could protect it from anything. Loco also knew the engine driver Babu and it trusted his kind face."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/3ceab05fd7ca8683a77cc0d0dc6f13ddca6ea82d3288b17748b4b702c1abe53a.jpg",
+     "text": "Soon the big day arrived when Loco was rolled out of the yard for its maiden journey. Loco was to go all the way across from Tamil Nadu near the sea to Jammu next to the mountains. Babu, the engine driver pushed some buttons, and twisted some knobs, and off chugged Loco from the station, its heart in its mouth."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/11a60d415fa47bedce5041ac8a14989acd4763120067ae34beae69202760011b.jpg",
+     "text": "\"Oooo,\" it cried in fright but what do you suppose happened? It came out sounding exactly like a sharp train whistle! Some mynahs pecking nearby quickly flew off cackling. And as it thundered on, off flew all the crows and sparrows and other birds perched on wires along the railway track in great fright. Loco was really surprised that anybody could be frightened of it, and laughed."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/119a64f989dc3ded955dd2b009ccd0ffc78f16e13d6257a7f7ef90ffce0b5409.jpg",
+     "text": "At once, the ground shuddered, and dogs nearby took to their heels! Soon Loco was far from its home. Seeing a big bull sitting on the track, Loco was so scared that it let out a piercing shriek, \"Oooo!\" And the bull lifted its tail and sprang away, its legs flaying about wildly as it ran for dear life."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/b0e49560e9f8eb236770aa007eedee46e451927945d72e36c7da65b04fb19387.jpg",
+     "text": "Loco could hardly believe that such a big, powerful creature could be afraid of it, a mere train! It felt much braver and decided that now it wouldn't even fear lions and tigers. But guess where Loco had to go next?"
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/17950ead7632a70be3cb981b219df02abd769b77943f69a3d1e52d68f6e05624.jpg",
+     "text": "Deep inside a dark cave in the mountains. Babu, the driver didn’t even flinch as he merrily punched some buttons to switch on the engine lights, but Loco was horrified. \"Noooo, I don’t want to go in there,\" it wailed, but it just came out as a great long whistle. Through the deep cavern hurtled dear Loco, its great beams lighting the pitch black tunnel."
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/87b6ab3291231fdf761278838d6f884f0ab0e3ce73005c213f396dffaf6559a9.jpg",
+     "text": "When it emerged on the other side, it let out a big sigh of relief \"Oooo!\" It came out as another long whistle of course, but then, it was never afraid of anything anymore."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/4667843e-60d1-40ae-a1c2-11a80a3da8a7/14de5ad217eb626cc2dd1af158e233aeacc80101858f27209c05760b0a4c6511.jpg",
+     "text": "Now Loco chugs merrily across fields and over bridges, over mountains and through forests, whistling when it feels happy, and to tell everyone else to move out of its way. Have you taken a trip on Loco?"
+    }
+   ]
+  },
+  {
+   "id": "53464a99-9071-4faa-be50-75172590bbcd",
+   "title": "The Village of Five Poles",
+   "source": "gdl",
+   "source_id": "the-village-of-five-poles",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC-BY-4.0",
+   "word_count": 233,
+   "attribution": "“The Village of Five Poles”. Author: Mukesh Malviya · Illustrator: Proiti Roy · Translator: Sanjana Khoobchandani. Publisher: StoryWeaver. This story:The Village of Five Polesis translated bySanjana Khoobchandani. The © for this translation lies with Room to Read, 2014. Some rights reserved. Released under CC BY 4.0 license.Based on Original story:'पाँच खंबों वाला गाँव', byMukesh Malviya. © Room to Read , 2014. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/the-village-of-five-poles/) — CC-BY-4.0",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 235,
+   "maxSentence": 113,
+   "plan": {
+    "slot": "s3_story",
+    "stage_rule": 3,
+    "source_level": 3,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "마을에 처음 전봇대 다섯 개가 섰다! 들뜬 마을 사람들에게 뜻밖의 일이 생기는데, 무슨 일일까?"
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/9d78de2a4fddd2f663701a9fc27357b1c3bfaeb225e4c1b8076565e558c77b0f.jpg",
+     "text": "One day, in a sleepy village with no electricity, the Electricity Department decided to put up electricity poles. The villagers were excited."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/52c6a980738f568aec83af3b3d00059acade0e204767cd39fcb22073dc08b577.jpg",
+     "text": "Every day, a big pit was dug out for each pole. The entire village would gather and watch."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/1d2302169410bdff1a055e6535fd05fd324a54ef0fd637aa7c5176d106cdd177.jpg",
+     "text": "Ropes were used to pull up the poles. The villagers helped lift the poles into the pits. Even the kids pulled the ropes with all their might. \" HAYYIIISHHHHAAAAAA !\""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/187b7cfce4c77adb6929236275fa234672ac390c6ce44340f277d9d5c5366875.jpg",
+     "text": "Once the poles were up, the Electricity Department team vanished. Every day, the villagers would wait for them to come back and finish their work. All they could talk about was how excited they were to get electricity."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/445497c92b7b5ddfff497c4cd04186f5df295a8b58619bf1d7246c00d03b0867.jpg",
+     "text": ""
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/d3ca86862605f7c041e5c66066222d28efc61572639a0aa76733b71b9a123443.jpg",
+     "text": "The villagers began climbing up the poles. The poles gave them a perfect view of their surroundings and far away villages. Days passed, with no sign of the Electricity Department team."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/c7d8e5cbb2ef6a8cc0a1d598c15b95d5953da22b5b6d4a76df786a0267197230.jpg",
+     "text": "One evening, a little child took a lantern from her house. She climbed up one of the poles and hung the lantern on top."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/428124785cdcf8fa696c5e467d113cd488e0051891f866fc772c2f5b9d78acfe.jpg",
+     "text": "Every one noticed the lovely bright lantern on top of the pole."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/613d0fae1c3a7daad1fdc4951781ee24d2547da77b3a0e4bd83035614566a8df.jpg",
+     "text": ""
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/92ae51d51440dba3ce79c8de3188b4813b5552a47c5c6c97508b25684b885ea1.jpg",
+     "text": "The next evening, the villagers hung lanterns from all five poles. Every day, lanterns were taken down, refueled, and hung back up again. The villagers made a game of it and had lots of fun."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/284cbe722aee3336675f86c96800e1cd66644e153452e047b86ed15e22c18b10.jpg",
+     "text": "Then, even without electricity, the nearby villages could spot this little village from afar at night. They began calling it ‘The Village of Five Poles.’"
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/the-village-of-five-poles/86969b763efa0c7b07e6bf0727122b2e034e20ae1df44779a0fe1c40b289e273.jpg",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "id": "dc27ee1b-8a5e-43df-862a-3755d75ee01d",
+   "title": "Uncle Owl",
+   "source": "gdl",
+   "source_id": "uncle-owl",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC-BY-4.0",
+   "word_count": 642,
+   "attribution": "“Uncle Owl”. Author: Binoy Barman · Illustrator: Ariful Islam · Translator: Magdalena Cooper. Publisher: StoryWeaver. This story:Uncle Owlis translated byMagdalena Cooper. The © for this translation lies with Room to Read, 2014. Some rights reserved. Released under CC BY 4.0 license.Based on Original story:'হুতোম চাচা', byBinoy Barman. © Room to Read , 2014. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/uncle-owl/) — CC-BY-4.0",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 644,
+   "maxSentence": 168,
+   "plan": {
+    "slot": "s3_story",
+    "stage_rule": 3,
+    "source_level": 3,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "마을이 쥐 떼로 난리다! 부엉이 아저씨가 도와줄 수 있을까?"
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/2d3c499567a0b01075a22f8f82d036c2ccbbc22191601bfeda87a89f1e1ae8a6.jpg",
+     "text": "In a big field next to the village, the villagers gather for a meeting. “Rats have become a big nuisance for the whole village,\" says one of the villagers. \"They are spoiling our wheat and stealing our crops.”"
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/490fc7e034b8dccdc57d121b2fc88fca0b993a5b686687a7d613a8b7c42a180c.jpg",
+     "text": "Another villager adds, “These rats are chewing holes in our clothes and leaving garbage in our yards.” “What can we do? What can we do?” they all murmur."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/deeebb28ec5ca6d7c4abba6b0829f5dcd2cfaafef0d6889326748e879d637260.jpg",
+     "text": "Two young men push through the crowd. “We need to ask Uncle Owl for his help. Only he can save us!\" they say. \"He lives far away in the hills beyond the river, but we can find him if you let us.\" The villagers quickly talk among themselves. “You must go and bring Uncle Owl to our village right away!\""
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/cb35fd075e0c65c2baaf6e17fd18831f3060c902917485e32cfc913158e9806f.jpg",
+     "text": "The young men cross the big river climb up and down many hills. Finally, they come across a villager. “Do you know where Uncle Owl lives?\" they ask. The villager tells them that they must search for a big banyan tree called the Banyan of Owls. There, they will find Uncle Owl."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/c9bd88654811cb7cbddd49ce18414405f3364a3dbd8f7eac97b3ed4bb6fc128d.jpg",
+     "text": "After many hours, the two men find an old man sitting under a huge banyan tree. There are owls sitting on the branches all around him. \"This must be Uncle Owl,\" whisper the men."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/523a0a97eb7f4a4465e6b28b2da77d13739324fec3cc2c612e10eba6254beb4c.jpg",
+     "text": "The men tell Uncle Owl how their village has been besieged by rats. Uncle Owl listens to them carefully. Once they finish, he asks them a question. “Do you have a banyan tree in your village?” \"Yes!\" exclaim the men. \"We have one right in the middle of our village.” Uncle Owl promises he will come to their village soon. Relieved, the two men begin their journey back."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/6d0739ff8eb1d258c4d2df074436aefb57f1436d9bb22538135d42b94a2c5764.jpg",
+     "text": "HOO HOO HOOOOO! What's that noise? The next evening, the banyan tree in the middle of the village is full of owls."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/1b6a88a07e387f3d03d494c6cba1e6af3b37dbec2409865d31ee045c0183eb64.jpg",
+     "text": "The villagers find an old man in a yellow shawl standing under the tree. The villagers gather around him as the owls hoot loudly from the branches. \"This must be Uncle Owl,\" they whisper. “When did Uncle Owl come to the village? Nobody saw him coming along the village road.\" Uncle Owl raises his hand. The owls and people fall silent."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/41236001ddc667259054c6724447e17d337c73f6d8bbb498b94437a84300a237.jpg",
+     "text": ""
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/098c2a5935f2d9a06b22deb04e63931ae9cbce45ab51e3faa7ddb8aad083647f.jpg",
+     "text": "Uncle Owl addresses the gathering. “Tonight, all the rats will disappear from this village. But remember, everyone must stay inside their homes. If anyone steps out,” he warns the villagers, “they will be in great danger.” As the night spreads itself across the sky, two young men are too curious to stay at home. They climb up the branches of a mango tree and wait for darkness to come."
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/bc863a6b147c56ac1a8b1ff756e63e5c5cbb9c4bd90ca07bd2477ab22c1fd3ac.jpg",
+     "text": "In the dead of night, Uncle Owl hoots loudly. Hundreds of owls fly from the banyan tree filling the night sky with the rush of their wings."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/797ddaa3c950f86f3710c487f836b2538732c8f50c0b71e4c9117e42cb61d5d3.jpg",
+     "text": "At the end of the night, the owls return to the banyan tree, each with a rat clutched between its claws. Uncle Owl’s orange shawl has dropped to the ground and Uncle Owl stands beneath the tree. His body is covered with bird’s feathers. His legs look like a bird’s, and head like an owl's. He has two big wings instead of hands. ' HOO HOO HOOOO ', h e calls to the owls."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/9e0374286b00700db27004ca89cf73b0a1a39280ae6e3aa5e6a4df3d86d0bb11.jpg",
+     "text": "The owls drop their rats on the orange shawl. As if by magic it folds up and the rats disappear into the soil. Uncle Owl stretches his wings and flies silently into the sky."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/ef4eb5cc7dcc31167411444d891afa5ba029d3fcb2add5ac257953d91c850f8d.jpg",
+     "text": "Suddenly, he dives down at the mango tree where the two young men have been watching him secretly."
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/uncle-owl/6b5a5f8f0120dab1df5094b4c4d34ad38b9a976c962f7edf5444388a2606ca24.jpg",
+     "text": "The next morning, the villagers are delighted to find that there is not a single rat in the village! But where are the two young men? The villagers search high and low, but the two men are never to be found again. Some say Uncle Owl turned them into owls and took them with him. What do you think?"
+    }
+   ]
+  },
+  {
+   "id": "58a060bf-0013-48ac-9d39-4a8649efa3ee",
+   "title": "Up World, down world",
+   "source": "gdl",
+   "source_id": "up-world-down-world",
+   "source_url": null,
+   "status": "ready",
+   "age_band": null,
+   "license": "CC-BY-4.0",
+   "word_count": 1406,
+   "attribution": "“Up World, down world”. Author: Padmaparna Ghosh · Illustrator: Sunaina Coelho. Publisher: StoryWeaver. This story: Up World, Down World is written by Padmaparna Ghosh . © Pratham Books , 2016. Some rights reserved. Released under CC BY 4.0 license.. Via Global Digital Library (https://content.digitallibrary.io/en/book/up-world-down-world/) — CC-BY-4.0",
+   "rightsIssues": [],
+   "textOk": true,
+   "textWords": 1410,
+   "maxSentence": 162,
+   "plan": {
+    "slot": "s3_story",
+    "stage_rule": 3,
+    "source_level": 3,
+    "type_guess": "story",
+    "stem_guess": false,
+    "appeal_ko": "숲의 위쪽 세계와 아래쪽 세계는 늘 서로를 의심해 왔어요. 두 세계가 힘을 합쳐야 할 때가 온다면?"
+   },
+   "pages": [
+    {
+     "k": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/20569d6e3bc9a25b7ddd4638b19b4b82787165c6e241c94072569210bbed5944.jpg",
+     "text": "Fatima loved Sunday afternoons. After a lunch of beans and kofta, Maa would read the newspaper on her favourite chair and Baba would sneak away to take a nap."
+    },
+    {
+     "k": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/f584f67ce5b306639373202b854a7c0bb867d909ef906e0402ad210e2bf6d998.jpg",
+     "text": "Fatima could patter away with her book into the lively green forest near her house. The forest creatures would be sleeping, so it would be just her, curled up in the quiet hug of the forest trees."
+    },
+    {
+     "k": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/ae549d26b8d5cc3e121666ca95b166f7942c9d0c43031f914ffe41b64e12c677.jpg",
+     "text": "Fatima would sit down in the shade of the Arjuna tree and gaze into the leafy Up World. Maa had warned her not to climb the tree’s branches. It was safe down below. Fatima didn’t know what was in the scary Up World. But that day, Fatima was in for a surprise. As she turned a page, Fatima felt a dull THUMP! on her head. “Ouch!” she yelled, rubbing her sore head. It was a tiny book, barely the size of a pea."
+    },
+    {
+     "k": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/ff3fbb5f00a6f6b20327fc937b28147cc830d088cb6a8e76e6f16f0721ee56f3.jpg",
+     "text": "Fatima looked up and saw a furry animal trying to hide behind a bough of leaves. “Hello! Is this book yours?” she asked, peering into the Up World. But she got no answer."
+    },
+    {
+     "k": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/86120d7efe957c0aeb99068585a4939cd243e3adcdda4a2d032989aa57b71bc3.jpg",
+     "text": "The pea-sized book belonged to Gopa, a young dormouse who lived in the Up World. Gopa’s little house, made of soft dry leaves and twigs, was in the Arjuna tree as well. The dormouse had often seen Fatima reading, and loved the yellow ribbons in her hair."
+    },
+    {
+     "k": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/677577bc0cd289fbc6e0843eca6e318f6e8fd4ef0f7c6276aad3982e8f992e4d.jpg",
+     "text": "But Gopa’s Amma had warned her about the terrors of the Down World. All the animals were fearful of Fatima and other human beings and tried to remain invisible to the Down World."
+    },
+    {
+     "k": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/8d2951889fcdd041c487b3ca869a30b4a32b1e7bc176690c579a54c866789b83.jpg",
+     "text": "That Sunday, Gopa had been swinging on her green, leafy hammock and reading. She was about to turn the last page when a strong breeze blew the book out of her small, furry paws. Down it went! It bounced on the branches and floated away. The book fell THWACK! and hit Fatima on her head. Gopa’s tail quivered and ears twitched. The Up and Down World should never meet, she thought and bolted home."
+    },
+    {
+     "k": 8,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/228c0502cdd972dedb603e6a3ee965b810aaba34002dcda6f81b2f3681bd4eab.jpg",
+     "text": "Fatima didn’t climb the tree but kept squinting and trying to read the book. The letters were too small! Finally, she decided to return the book to the shadowy, furry creature. Fatima was really clever – next Sunday she tied five shiny, red balloons around her waist and suddenly, she was floating up. To the Up World! Up , Up , and Up went Fatima, until she reached the tree tops."
+    },
+    {
+     "k": 9,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/c06cca098e24b961cf61d321dda01337056dc72d4ea5739200b1c949eb554280.jpg",
+     "text": "Gopa was brushing her bushy tail when she spotted five, shiny red balloons! “Oh, balloons! Maybe it is someone’s birthday,” she thought excitedly. But what was this? There was the girl with the yellow ribbons attached to the shiny, red balloons. “Run, run away!” squeaked Gopa, “The Down World humans are here!”"
+    },
+    {
+     "k": 10,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/6357546ea4651921f82e82fd31bb15ba4622d657f98afb811894ea32f961cb1c.jpg",
+     "text": "But Fatima was faster. Fatima offered Gopa the book and asked, “Is this yours?” Gopa grabbed the book quickly and smiled. Fatima giggled. She caught Gopa staring at her ribbons and tied one in a neat bow around her tail. Fatima and Gopa held hands and went off exploring!"
+    },
+    {
+     "k": 11,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/3e5131325afbe7e69e771cebd46fec7d41f4f0ce10b2e2061ef0edee656bb492.jpg",
+     "text": "Fatima and Gopa ran and skipped over the gaps in the trees of the canopy forest. They bugged Baankey the fruit bat, who was sleeping upside down. Baankey did not like being poked. He grunted grumpily, and flapped away to the next branch. “These kids will never let me rest,” he thought. Soon he was away in Dreamsville, where he was hanging out in a fig tree, biting into the fleshy, sweet fruits."
+    },
+    {
+     "k": 12,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/e16f33d726c3b9dc37af4c5de8f400fd4e2b76f8021e176c265480824eb90a65.jpg",
+     "text": "Gopa helped Fatima hop over the long lines of weaver ants who were too busy to even stop and say hello. With long spindly legs and bubble-shaped bodies, the weaver ants scampered all over the tree. These ants love teams! They work together to stitch large leaves into cozy nests."
+    },
+    {
+     "k": 13,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/a5c00bfdd88b65bbe042031d12a56fce9e1cfb8ee501bdf41d0993bb089dc965.jpg",
+     "text": "Next, they bumped into Firki the canopy frog. “He looks like a rainbow,” thought Fatima. “Yellow feet, red eyes, and a blue body!” Firki was so surprised to see a human in his canopy that he almost let go of his strong grip on the branch! He croaked a weak hello and turned to pounce on his lunch – a grasshopper! “I thought only the Down World had frogs,” said Fatima, who loved chasing frogs around her house pond."
+    },
+    {
+     "k": 14,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/b0ccf0493a2a0e1a2db03f864d31861a9e7bd18dc319b89db7cba612aa923503.jpg",
+     "text": "Hari the Hornbill was watching them from a distance. He really wanted to be friends with them! Hari was a friendly bird but he made very loud noises, which is why some animals kept him at a distance. But Gopa and Fatima didn’t mind at all."
+    },
+    {
+     "k": 15,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/36b00129a107b9389a6c9da07bf340ad9697f0ba75f373f05b053804bb0a2b8e.jpg",
+     "text": "“The Up World isn’t so scary after all,” thought Fatima. “How silly I was.” “The people from the Down World are pretty cool,” thought Gopa. “I am not frightened anymore.”"
+    },
+    {
+     "k": 16,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/e22c8fb4c4a9b3023813b9115c4b2acb0aed70bdaee43fc33acda1f66016130f.jpg",
+     "text": "“Sob! Sniff.” “Uh, oh, I think Vaidya is crying,” said Gopa. Her sharp ears picked up sounds easily. The two friends hurried towards Vaidya, a green vine snake, who was very shy."
+    },
+    {
+     "k": 17,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/15aaec6db370ad751a7d24ddb7a52cdfa7f401686cd3e2c24f72e557cf7402e1.jpg",
+     "text": "“What is wrong, Vaidya?” asked Gopa. Vaidya sobbed, looking greener than usual. “They cut down the tree that was my home. Now I don’t know where to go,” he cried. Baankey, Dipu and other animals also popped out of their homes. Vaidya was homeless. “A new, concrete road is going to be built and humans cut down my tree,” wailed Vaidya. Cutting down their home! The Up World was alarmed and upset."
+    },
+    {
+     "k": 18,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/03f0ef39c0b23925817bb3ccb7c19a503e530e49c142f2d903318d57e39b833a.jpg",
+     "text": "“We must help Vaidya,” said Gopa. Fatima, Gopa and their new friends formed a search party. They searched and searched and found a snug tree-hole home for Vaidya. Fatima layered the home with soft leaves and orange flowers, Vaidya’s favourite colour. Vaidya loved his new home. “I can’t believe I have so many friends! We need to have a party,” he said."
+    },
+    {
+     "k": 19,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/b2c776b96694f58c40e2705315f52099e925513d46da728df8afae63ac7a09f0.jpg",
+     "text": "And what a party it was. Everyone got their favourite food. Gopa got nuts, Hari got fruits, Baankey was too sleepy to get anything, the ants brought home-stitched, leafy cushions to sit on! Nobody wanted Firki’s grasshoppers. As for Fatima, she had to get the balloons. For the first time ever, the Up World and the Down World were just One World."
+    },
+    {
+     "k": 20,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/238866ae8d9f67ee310ef5f2df59eb5db548874d87ce8ec57f03b776775f6fb3.jpg",
+     "text": ""
+    },
+    {
+     "k": 21,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/ebb8ea537d73bb878b24c4c01229a4e6b6a4343cf943845d8e4428b73997bbdf.jpg",
+     "text": "Meet Fatima’s Friends in the Up World Gopa and her friends live in the vast forest canopies of India. That means they don’t live in the Down World, like us human beings. Instead they live in the Up World, in the swinging branches and swaying leaves of trees. Many creatures that live in forest canopies are now used to living in tree tops. If you’re lucky you will spot some of them, but most of these animals know how to hide themselves cleverly. So you have to be patient! When scientists go to learn about these canopies, they have to use ropes or ladders, because the trees are very tall. Some even use very large hot-air balloons to get up there. You can imagine just how Up Fatima had to go with her balloons."
+    },
+    {
+     "k": 22,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/5dfa2c74211e3656045637825805f4f0d333ba2176f05a429526f3c86ba40fe6.jpg",
+     "text": "Here are some of the animals who living in forest canopies: Malabar spiny dormouse: This bushy-tailed animal likes to live in trees in quiet, undisturbed forests. It loves to eat fruits and nibbles on pepper sometimes. This dormouse sleeps like a hedgehog, curled up with its tail protruding OUT. Hornbill: These birds are vividly coloured with long and strong beaks. These sociable birds love to eat fruits, insects and even small animals. They make nests in holes in trees and when they have babies, they make a mud wall to cover up the hole, much like making a house!"
+    },
+    {
+     "k": 23,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/gdl/up-world-down-world/69d8ab67f148c0571bf8129c2e7183df864e47eedd58812f77416c7e41fd103f.jpg",
+     "text": "Green vine snake: A bright green, slender tree snake that hides in the leaves of a canopy. It moves very slowly. You can find them not only in India but also Sri Lanka, Bangladesh, Burma, Thailand, Cambodia and Vietnam. Tree frog: There are several kinds of tree frogs and they come in various colours. They can have white lips or red or yellow eyes and brown feet. They are usually very small, half the size of your palm, because they have to jump around delicate branches. They spend most of their lives up in the trees. Fruit bat (aka Megabat): They hang upside down. Try to imagine what the world looks like to them! They love to eat fruits and being busy in the trees. They can be super noisy too. You can hear them from a long way off. They have keen senses of sight and smell and are very helpful to us because they pollinate the flowers and fruits we love."
+    }
+   ]
+  }
+ ]
+}

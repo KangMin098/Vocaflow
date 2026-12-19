@@ -1,0 +1,61 @@
+{
+  "committed_at": "2026-12-19T12:00:25.438Z",
+  "seed": [
+    {
+      "source": "lets_read",
+      "inserted": 0,
+      "skipped": 6,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "jungle brew|agarwal",
+      "title": "Jungle Brew",
+      "source": "lets_read",
+      "source_id": "10c1538e-5b98-4132-ad5e-c8203d7af65f",
+      "book_id": "a27e3f6a-2f6e-4d8d-94cb-b500a953ac6b",
+      "state": "신규"
+    },
+    {
+      "key": "long live friendship a humorous play for children|dixit",
+      "title": "Long Live Friendship! A Humorous Play for Children",
+      "source": "lets_read",
+      "source_id": "757f3d60-3eab-489d-80cb-a28cd8d6c016",
+      "book_id": "285ce216-de21-48a9-9e93-498a27bad99d",
+      "state": "신규"
+    },
+    {
+      "key": "searching for the spirit of spring|mahlaba",
+      "title": "Searching for the Spirit of Spring",
+      "source": "lets_read",
+      "source_id": "63cf9e92-cfc2-49bd-b6d5-171c84c40d40",
+      "book_id": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+      "state": "신규"
+    },
+    {
+      "key": "blue jay bird and the green forest|",
+      "title": "Blue Jay Bird and the Green Forest",
+      "source": "lets_read",
+      "source_id": "0bd2f977-eec3-49e6-bc5e-148e904945f0",
+      "book_id": "bcc301a3-3bad-40ae-8d6c-0a23cff63cc8",
+      "state": "신규"
+    },
+    {
+      "key": "king of mkolokolo|malaza",
+      "title": "The King of Mkolokolo",
+      "source": "lets_read",
+      "source_id": "f2917dc3-8b5f-4c15-b9e6-5d8b4549aafa",
+      "book_id": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+      "state": "신규"
+    },
+    {
+      "key": "timid train|jagannathan",
+      "title": "The Timid Train",
+      "source": "lets_read",
+      "source_id": "4667843e-60d1-40ae-a1c2-11a80a3da8a7",
+      "book_id": "6aa5d9a4-3aa6-437b-82d7-8d81e6d8133f",
+      "state": "신규"
+    }
+  ]
+}

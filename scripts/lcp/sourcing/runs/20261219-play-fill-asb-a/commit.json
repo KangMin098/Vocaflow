@@ -1,0 +1,117 @@
+{
+  "committed_at": "2026-12-19T12:00:16.741Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 13,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "aku the sun maker|nelson",
+      "title": "Aku the Sun Maker",
+      "source": "african_storybook",
+      "source_id": "22552",
+      "book_id": "0415e553-45f7-49aa-8fd5-a22e47cf60ff",
+      "state": "신규"
+    },
+    {
+      "key": "anansi and turtle|storybook",
+      "title": "Anansi and Turtle",
+      "source": "african_storybook",
+      "source_id": "40170",
+      "book_id": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+      "state": "신규"
+    },
+    {
+      "key": "anansi and wisdom|folktale",
+      "title": "Anansi and wisdom",
+      "source": "african_storybook",
+      "source_id": "1938",
+      "book_id": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+      "state": "신규"
+    },
+    {
+      "key": "anansi the crows and the crocodiles|folktale",
+      "title": "Anansi, the Crows, and the Crocodiles",
+      "source": "african_storybook",
+      "source_id": "1946",
+      "book_id": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+      "state": "신규"
+    },
+    {
+      "key": "eagle s needle|jacobs",
+      "title": "Eagle\\'s needle",
+      "source": "african_storybook",
+      "source_id": "19260",
+      "book_id": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+      "state": "신규"
+    },
+    {
+      "key": "grandma s bananas|nafula",
+      "title": "Grandma\\'s bananas",
+      "source": "african_storybook",
+      "source_id": "2094",
+      "book_id": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+      "state": "신규"
+    },
+    {
+      "key": "hare and hyena fight|tsharane",
+      "title": "Hare and Hyena fight",
+      "source": "african_storybook",
+      "source_id": "13086",
+      "book_id": "64441baa-6b3d-412a-9d80-6a3dab3c85ba",
+      "state": "신규"
+    },
+    {
+      "key": "how stories came to people|folktale",
+      "title": "How Stories Came to People",
+      "source": "african_storybook",
+      "source_id": "1943",
+      "book_id": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+      "state": "신규"
+    },
+    {
+      "key": "how zebra got his stripes|jacobs",
+      "title": "How Zebra got his stripes",
+      "source": "african_storybook",
+      "source_id": "19262",
+      "book_id": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+      "state": "신규"
+    },
+    {
+      "key": "little jojo s long tall tale|daly",
+      "title": "Little Jojo\\'s long tall tale",
+      "source": "african_storybook",
+      "source_id": "19923",
+      "book_id": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+      "state": "신규"
+    },
+    {
+      "key": "lynne s birthday surprise|daly",
+      "title": "Lynne\\'s birthday surprise",
+      "source": "african_storybook",
+      "source_id": "20158",
+      "book_id": "99444b9e-34de-4c72-b02f-f07fceb41853",
+      "state": "신규"
+    },
+    {
+      "key": "magezi and the finger of millet|gulere",
+      "title": "Magezi and the finger of millet",
+      "source": "african_storybook",
+      "source_id": "15504",
+      "book_id": "5ed911ea-7d74-4537-b271-598d3339b6d1",
+      "state": "신규"
+    },
+    {
+      "key": "mr motaung s thirds|storybook",
+      "title": "Mr Motaung\\'s thirds",
+      "source": "african_storybook",
+      "source_id": "19183",
+      "book_id": "bb97b3bf-cc6d-4b0c-b58c-6aba726abd36",
+      "state": "신규"
+    }
+  ]
+}

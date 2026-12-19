@@ -1,0 +1,117 @@
+{
+ "generated_at": "2026-12-19",
+ "slots": [
+  {
+   "id": "ed59866c-0955-415d-a449-3db29aa588a0",
+   "title": "THE KING OF THE GOLDEN MOUNTAIN",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-replace/changes.json"
+  },
+  {
+   "id": "d0fd637b-c836-45db-a33a-8c7ce232f06a",
+   "title": "The Vindicate",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-replace/changes.json"
+  },
+  {
+   "id": "b5c1341c-2cd5-487d-9e65-70686bb48ade",
+   "title": "All the Darkness that We See",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-replace/changes.json"
+  },
+  {
+   "id": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-replace/changes.json"
+  },
+  {
+   "id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+   "title": "Ann interviews AI",
+   "stage": 4,
+   "type": "info",
+   "stem": true,
+   "from": "20261219-replace/changes.json"
+  },
+  {
+   "id": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-replace/changes.json"
+  },
+  {
+   "id": "4922e16a-0030-4027-afeb-4843e414758a",
+   "title": "Inside the World Wide Web",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-replace/changes-2.json"
+  },
+  {
+   "id": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+   "title": "The Boink Mystery",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-replace/changes-2.json"
+  },
+  {
+   "id": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
+   "title": "Reitumetse teaches her mother about AI",
+   "stage": 4,
+   "type": "info",
+   "stem": false,
+   "from": "20261219-fill/changes-exclude.json"
+  },
+  {
+   "id": "6158b723-82ae-464e-afd2-7ffbc479ea1d",
+   "title": "Anton goes to school",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-fill/changes-exclude.json"
+  },
+  {
+   "id": "8930eb45-b561-4949-8eef-d5e89f31137a",
+   "title": "Adjoa and the Magic Bubble",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-fill/changes-exclude.json"
+  },
+  {
+   "id": "8bff431a-7376-4213-82af-94bba46c3020",
+   "title": "Amahi gets a Library",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-fill/changes-exclude.json"
+  },
+  {
+   "id": "d7fbca52-f443-4171-8950-f715744cf912",
+   "title": "Who is following Orok?",
+   "stage": 2,
+   "type": "story",
+   "stem": false,
+   "from": "20261219-fill/changes-exclude.json"
+  },
+  {
+   "id": "475d9b8c-d563-4cca-a37f-599f51363613",
+   "title": "Why do we need bees?",
+   "stage": 4,
+   "type": "info",
+   "stem": true,
+   "from": "20261219-fill/changes-exclude.json"
+  }
+ ]
+}

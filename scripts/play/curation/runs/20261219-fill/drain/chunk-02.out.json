@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "bookId": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+      "opening": { "illustration": 0, "word": "problem" },
+      "words": ["spring", "horn", "mountain", "water", "ice"],
+      "questions": [
+        { "prompt_ko": "잃어버린 봄 나팔이 어디 있었는지 밝혀지는 장면은?", "choices": [14, 3, 11], "answer": 0 },
+        { "prompt_ko": "조조가 집에서 얼음물을 마시며 쉬는 장면은?", "choices": [8, 5, 9], "answer": 1 },
+        { "prompt_ko": "산 중턱에서 거미줄의 변을 세어 보는 장면은?", "choices": [2, 10, 9], "answer": 2 }
+      ],
+      "try": { "kind": "order", "note_ko": "조조가 들른 곳을 차례대로 말해 보기: 직사각형 아저씨 집 → 조조네 집 → 다이아몬드 아주머니 집 → 산 위 세모 아주머니 집" },
+      "home_mission_ko": "집 안에서 네모·세모·동그라미 모양 물건을 하나씩 찾아보기",
+      "talk_card": { "question_ko": "족장의 봄 나팔은 어디에 있었나요?", "answer_en": "It is on the head." },
+      "taught": ["horn", "spring", "problem", "mountain", "find", "party", "shapes", "square"],
+      "names": ["Jojo", "Chief Short and Round", "Tata Rectangle", "Mama Triangle", "Dudu Diamond"]
+    },
+    {
+      "bookId": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+      "opening": { "illustration": 0, "word": "earth" },
+      "words": ["stories", "leopard", "snake", "box", "earth"],
+      "questions": [
+        { "prompt_ko": "표범이 숨겨 둔 구덩이에 빠진 장면은?", "choices": [3, 6, 9], "answer": 0 },
+        { "prompt_ko": "비가 온다는 말에 말벌들이 박 속으로 들어가는 장면은?", "choices": [1, 6, 11], "answer": 1 },
+        { "prompt_ko": "막대에 묶인 뱀을 하늘로 데려가는 장면은?", "choices": [11, 3, 10], "answer": 2 }
+      ],
+      "try": { "kind": "order", "note_ko": "아난시가 하늘 신에게 데려간 동물을 차례대로 말해 보기: 표범 → 말벌 → 뱀" },
+      "home_mission_ko": "잠들기 전 가족에게 오늘 들은 이야기 하나 들려주기",
+      "talk_card": { "question_ko": "하늘 신은 이야기 값이 어떻다고 했나요?", "answer_en": "It is very expensive." },
+      "taught": ["stories", "leopard", "box", "web", "sky", "price", "pay", "plan"],
+      "names": ["Nyame", "Anansi"]
+    },
+    {
+      "bookId": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+      "opening": { "illustration": 0, "word": "dress" },
+      "words": ["chickens", "wash", "dirty", "roof", "bucket"],
+      "questions": [
+        { "prompt_ko": "레필로에가 닭을 양동이에 넣어 씻기는 장면은?", "choices": [6, 0, 3], "answer": 0 },
+        { "prompt_ko": "씻긴 닭들을 풀밭에 한 줄로 눕혀 말리는 장면은?", "choices": [0, 8, 3], "answer": 1 },
+        { "prompt_ko": "닭들을 초가지붕 위에 올려놓는 장면은?", "choices": [6, 10, 11], "answer": 2 }
+      ],
+      "try": { "kind": "order", "note_ko": "닭들에게 일어난 일을 차례대로 말해 보기: 양동이 목욕 → 풀밭에서 말리기 → 지붕 위에 올라감" },
+      "home_mission_ko": "인형이나 장난감에게 오늘 있었던 일을 이야기해 주기",
+      "talk_card": { "question_ko": "레필로에의 닭들은 어떤 모습이었나요?", "answer_en": "They are dirty." },
+      "taught": ["chickens", "wash", "bucket", "roof", "dirty", "feather", "dress", "present"],
+      "names": ["Refiloe", "Palesa", "Mme Ngwe", "Mme Pedi"]
+    },
+    {
+      "bookId": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+      "opening": { "illustration": 0, "word": "garden" },
+      "words": ["turtle", "river", "dinner", "coat", "stones"],
+      "questions": [
+        { "prompt_ko": "거북이 식탁에 앉아 얌을 먹으려는 장면은?", "choices": [2, 0, 5], "answer": 0 },
+        { "prompt_ko": "아난시가 주머니에 돌을 넣고 강바닥까지 내려간 장면은?", "choices": [9, 7, 0], "answer": 1 },
+        { "prompt_ko": "겉옷을 벗은 아난시가 물 위로 떠오르는 장면은?", "choices": [5, 7, 9], "answer": 2 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "강바닥 저녁 식탁 그림에서 거북이 차린 초록 잎사귀 음식을 찾아보기" },
+      "home_mission_ko": "대야에 돌과 장난감을 넣어 무엇이 가라앉는지 함께 보기",
+      "talk_card": { "question_ko": "거북의 저녁 식탁은 어디에 있었나요?", "answer_en": "It is in the river." },
+      "taught": ["turtle", "river", "dinner", "share", "dirty", "stones", "coat", "pockets"],
+      "names": ["Anansi", "Turtle"]
+    },
+    {
+      "bookId": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+      "opening": { "illustration": 0, "word": "river" },
+      "words": ["crows", "crocodiles", "river", "feather", "soup"],
+      "questions": [
+        { "prompt_ko": "까마귀 깃털을 달고 강 가운데 무화과나무로 날아간 장면은?", "choices": [3, 0, 7], "answer": 0 },
+        { "prompt_ko": "아난시가 나무에서 뛰어내려 강물에 떨어지는 장면은?", "choices": [6, 4, 9], "answer": 1 },
+        { "prompt_ko": "아난시가 악어 등을 타고 강을 건너는 장면은?", "choices": [7, 3, 9], "answer": 2 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "악어들이 진흙 수프를 주는 그림에서 수프가 새어 나가는 구멍을 찾아보기" },
+      "home_mission_ko": "간식을 먹을 때 가족과 똑같이 나누어 먹어 보기",
+      "talk_card": { "question_ko": "아난시는 나무에서 뛰어내려 어디에 떨어졌나요?", "answer_en": "He fell in the river." },
+      "taught": ["crows", "crocodiles", "river", "feather", "soup", "mud", "plan", "tree"],
+      "names": ["Anansi"]
+    },
+    {
+      "bookId": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+      "opening": { "illustration": 0, "word": "play" },
+      "words": ["needle", "hen", "lost", "find", "angry"],
+      "questions": [
+        { "prompt_ko": "암탉이 찢어진 바지를 들고 바늘을 빌리러 온 장면은?", "choices": [4, 1, 5], "answer": 1 },
+        { "prompt_ko": "암탉과 병아리들이 사라진 바늘을 찾아다니는 장면은?", "choices": [0, 3, 4], "answer": 1 },
+        { "prompt_ko": "바늘을 잃어버렸다는 말에 독수리가 화를 내는 장면은?", "choices": [1, 5, 4], "answer": 2 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "마지막 쪽을 다시 들으며 암탉처럼 병아리를 불러 날개 밑에 숨는 놀이 해 보기" },
+      "home_mission_ko": "빌린 물건을 하나 골라 주인에게 잘 돌려주기",
+      "talk_card": { "question_ko": "바늘을 잃어버렸다는 말에 독수리 기분은 어땠나요?", "answer_en": "She is angry." },
+      "taught": ["needle", "friends", "grandmother", "chickens", "wings", "hide", "angry", "sorry"],
+      "names": ["Eagle", "Hen", "Rooster"]
+    }
+  ]
+}

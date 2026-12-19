@@ -1,0 +1,61 @@
+{
+  "committed_at": "2026-12-19T12:00:23.273Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 6,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "paplu the giant|",
+      "title": "Paplu the giant",
+      "source": "gdl",
+      "source_id": "paplu-the-giant",
+      "book_id": "392db7b5-f945-4cb3-b659-179767046ec9",
+      "state": "신규"
+    },
+    {
+      "key": "princess bahati|",
+      "title": "Princess Bahati",
+      "source": "gdl",
+      "source_id": "princess-bahati",
+      "book_id": "564d4506-a0b6-4c27-a09a-053b70f6b32e",
+      "state": "신규"
+    },
+    {
+      "key": "sparrow and the fruit|",
+      "title": "The Sparrow and The Fruit",
+      "source": "gdl",
+      "source_id": "the-sparrow-and-the-fruit",
+      "book_id": "cc01a0c2-28b0-4c43-9614-822754830146",
+      "state": "신규"
+    },
+    {
+      "key": "village of five poles|",
+      "title": "The Village of Five Poles",
+      "source": "gdl",
+      "source_id": "the-village-of-five-poles",
+      "book_id": "53464a99-9071-4faa-be50-75172590bbcd",
+      "state": "신규"
+    },
+    {
+      "key": "uncle owl|",
+      "title": "Uncle Owl",
+      "source": "gdl",
+      "source_id": "uncle-owl",
+      "book_id": "dc27ee1b-8a5e-43df-862a-3755d75ee01d",
+      "state": "신규"
+    },
+    {
+      "key": "up world down world|",
+      "title": "Up World, down world",
+      "source": "gdl",
+      "source_id": "up-world-down-world",
+      "book_id": "58a060bf-0013-48ac-9d39-4a8649efa3ee",
+      "state": "신규"
+    }
+  ]
+}

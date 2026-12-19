@@ -1,0 +1,183 @@
+{
+  "reviewer": "fill-3",
+  "ai_model": "claude-opus-5-5",
+  "review": "ai_review",
+  "items": [
+    {
+      "id": "a27e3f6a-2f6e-4d8d-94cb-b500a953ac6b",
+      "title": "Jungle Brew",
+      "use": false,
+      "reason": "too_long",
+      "kid_band": "kids",
+      "stage": 4,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "이야기",
+      "max_sentence": 176,
+      "why": "소녀 불불리가 앵무새 토타람과 사흘을 걸어 '센스리스 포인트'에 가서 향을 두고 다투는 차·엘라이치·툴시 숲을 화해시키고 툴시·엘라이치 차를 발견하는 이야기다. 표지 k1·k6·k12·k17·k23을 열어 봤고 손으로 그린 과슈풍 한 화풍으로 일관되며 AI·스톡 흔적은 없다. 문장은 최대 176자로 괜찮지만 23쪽 3,029낱말로 쪽당 평균 약 130낱말이고 k6·k10·k13·k15·k19·k22가 830~1,063자(약 150~190낱말)라 그림 한 장에 글이 너무 많아 그림책으로 읽기 어렵다. 글 자체는 k18 'ap-preciate' 하이픈, k22 'Totatram' 오타, k12 닫는 따옴표 누락 정도의 경미한 흠만 있다."
+      ,
+      "pictures_seen": [1, 6, 12, 17, 23]
+    },
+    {
+      "id": "285ce216-de21-48a9-9e93-498a27bad99d",
+      "title": "Long Live Friendship! A Humorous Play for Children",
+      "use": false,
+      "reason": "text_damaged",
+      "kid_band": "kids",
+      "stage": 4,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "이야기",
+      "max_sentence": 134,
+      "why": "말라리아에 걸린 친구 비크람을 저승사자 얌두트가 데려가려 하자 친구들이 함께 얌라지 궁전까지 따라가는 희극(희곡)이다. k1·k3·k5·k8을 열어 봤고 한 사람의 깔끔한 벡터 만화풍으로 일관되며 AI·스톡 흔적은 없다. 그러나 원본은 2,792낱말인데 쪽 글은 8쪽 391낱말뿐이다. k1·k2는 등장인물 소개, k3·k4는 대사 중간에서 시작하고, 1·2장이 빠졌으며, k8 'leave or else...'에서 끝나 결말이 없다. 3쪽 이상이 끊겨 글만으로는 이야기를 따라갈 수 없다."
+      ,
+      "pictures_seen": [1, 3, 5, 8]
+    },
+    {
+      "id": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+      "title": "Searching for the Spirit of Spring",
+      "use": true,
+      "reason": null,
+      "kid_band": "kids",
+      "stage": 4,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "세계·사람",
+      "max_sentence": 164,
+      "why": "축제의 마음을 잃은 마을을 위해 소녀 은카녜지가 여행을 떠나 다른 마을들에서 물감·북·향신료를 선물로 받아 돌아와 봄 축제를 되살리는 이야기다. 표지 k1·k4·k9·k13·k14를 열어 봤고 Book Dash의 일관된 디지털 만화풍이며 AI·스톡 흔적은 없다. 본문 k2~k13은 깨끗하다. 다만 k1은 제목·지은이 쪽이고 k14는 감사 글과 판권(CC BY 4.0) 쪽이라 읽기 쪽에서는 빼야 한다. 쪽 글이 짧아 길이 문제도 없다."
+      ,
+      "pictures_seen": [1, 4, 9, 13, 14]
+    },
+    {
+      "id": "392db7b5-f945-4cb3-b659-179767046ec9",
+      "title": "Paplu the giant",
+      "use": false,
+      "reason": "text_damaged",
+      "kid_band": "kids",
+      "stage": 3,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "이야기",
+      "max_sentence": 0,
+      "why": "싸움을 싫어하는 착한 거인 파플루가 마을을 지키는 민담이지만, 9쪽(k1~k9) 모두 쪽 글이 비어 있다. 원본은 1,199낱말이다. k1·k3·k5·k9를 열어 봤는데 그림에도 글자가 없어서 본문이 그림에 들어 있는 것도 아니다. 삽화는 한 사람이 그린 아크릴 회화풍이고 장면도 온순하며 AI·스톡 흔적은 없다. 그러나 글만으로는 읽을 수 없어 text_damaged로 판정한다."
+      ,
+      "pictures_seen": [1, 3, 5, 9]
+    },
+    {
+      "id": "564d4506-a0b6-4c27-a09a-053b70f6b32e",
+      "title": "Princess Bahati",
+      "use": false,
+      "reason": "text_damaged",
+      "kid_band": "kids",
+      "stage": 3,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "이야기",
+      "max_sentence": 152,
+      "why": "가뭄 든 왕국에서 어린 공주 바하티가 빗물을 모을 저수지를 제안해 백성과 함께 파는 이야기다. k1·k6·k10·k14를 열어 봤고 굵은 선의 한 가지 만화풍으로 일관되며 AI·스톡 흔적은 없다. 그러나 줄바꿈 자리에서 낱말이 붙어 버렸다. k2 'singledrop'·'peoplehad', k3 'hisadvisors', k5 'solutionas', k6 'buthe', k7 'listenedto', k8 'advisorsto', k9 'thechance', k10 'harvestrain', k11 'thereservoir'·'andexecuted', k12 'theydug', k13 'wasdirected', k14 'people,animals'처럼 12쪽이 깨졌고 k12에는 'Sushusu' 오타도 있다. 3쪽 이상이 깨져 text_damaged로 판정한다. 기계적으로 띄어쓰기만 바로잡으면 복구할 수 있는 유형이다."
+      ,
+      "pictures_seen": [1, 6, 10, 14]
+    },
+    {
+      "id": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+      "title": "The King of Mkolokolo",
+      "use": true,
+      "reason": null,
+      "kid_band": "kids",
+      "stage": 3,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "이야기",
+      "max_sentence": 160,
+      "why": "들판에서 사람들이 사라지는 뱀 소동에 왕이 왕좌를 걸자, 남루한 소녀가 죽을 들고 가 뱀과 친구가 되어 사라졌던 사람들을 모두 데리고 돌아와 여왕이 되는 민담이다. 표지 k1·k4·k13·k14를 열어 봤고 한 사람의 수채화풍으로 일관되며 AI·스톡 흔적은 없다. k13 그림에서 뱀은 소녀 목에 감긴 순한 모습이다. k4~k6의 '돌아오지 않았다'는 긴장은 k13에서 모두 살아 돌아오며 풀려서 무섭지 않다. 글은 깨끗하고, k5의 '*kraal' 각주 한 줄만 본문에 섞여 있다."
+      ,
+      "pictures_seen": [1, 4, 13, 14]
+    },
+    {
+      "id": "cc01a0c2-28b0-4c43-9614-822754830146",
+      "title": "The Sparrow and The Fruit",
+      "use": true,
+      "reason": null,
+      "kid_band": "kids",
+      "stage": 3,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "이야기",
+      "max_sentence": 137,
+      "why": "가시덤불에 떨어진 구아바를 되찾으려는 참새 구비가 소년·농부·소·어부·쥐·고양이에게 차례로 부탁하다가 개미 덕에 연쇄로 일이 풀리고, 욕심부리다 까마귀가 떨어뜨린 장작에 맞아 기절하는 누적형 민담이다. 표지 k1·k3·k10·k11·k12를 열어 봤고 밝은 단일 카툰풍으로 일관되며 AI·스톡 흔적은 없다. 글은 깨끗하다. 다만 k3 '소년을 때려 달라', k5 '소를 채찍질해 달라', k11 'The farmer gave the boy a beating', k10 그림의 어부가 막대를 든 장면처럼 민담식 매질 표현이 있다. 묘사는 한 줄 공식구이고 k11 그림에는 매질 장면이 없어 가벼운 다툼 수준으로 본다."
+      ,
+      "pictures_seen": [1, 3, 10, 11, 12]
+    },
+    {
+      "id": "6aa5d9a4-3aa6-437b-82d7-8d81e6d8133f",
+      "title": "The Timid Train",
+      "use": true,
+      "reason": null,
+      "kid_band": "kids",
+      "stage": 3,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "이야기",
+      "max_sentence": 202,
+      "why": "겁 많은 새 기차 로코가 첫 운행에서 무서워 낸 '우우' 소리가 기적 소리가 되어 새·개·황소가 달아나는 것을 보고 용기를 얻고, 터널까지 지나는 이야기다. 표지 k1·k6·k9·k11을 열어 봤고 한 사람의 색연필화로 일관되며 AI·스톡 흔적은 없다. 글은 11쪽 모두 깨끗하다. 최장 문장은 202자(k1)이고 쪽 글은 400자 이하라 3단계에서 읽을 만하다."
+      ,
+      "pictures_seen": [1, 6, 9, 11]
+    },
+    {
+      "id": "53464a99-9071-4faa-be50-75172590bbcd",
+      "title": "The Village of Five Poles",
+      "use": true,
+      "reason": null,
+      "kid_band": "kids",
+      "stage": 3,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "생활",
+      "max_sentence": 113,
+      "why": "전기 없는 마을에 전봇대 다섯 개만 세워지고 공사가 멈추자, 한 아이가 전봇대 위에 등불을 걸고 마을 사람들이 날마다 등불을 걸어 '전봇대 다섯 개 마을'로 불리게 되는 이야기다. 표지 k1·k4·k5·k9·k12를 열어 봤고 한 사람의 수채 펜화로 일관되며 AI·스톡 흔적은 없다. 글이 빈 k5(전봇대에 오르는 아이)·k9(밤하늘 아래 등불 하나)·k12(등불 그림)는 그림에도 글자가 없는 글 없는 장면 쪽이다. 앞뒤 문맥(k4→k6, k8→k10)도 끊기지 않아 훼손으로 보지 않는다. k6에는 아이가 전봇대에 오르는 장면이 있어 모방 위험을 짚을 수 있지만 위험 행동을 부추기는 묘사는 아니다."
+      ,
+      "pictures_seen": [1, 4, 5, 9, 12]
+    },
+    {
+      "id": "dc27ee1b-8a5e-43df-862a-3755d75ee01d",
+      "title": "Uncle Owl",
+      "use": true,
+      "reason": null,
+      "kid_band": "kids",
+      "stage": 3,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "이야기",
+      "max_sentence": 168,
+      "why": "쥐 떼로 고생하는 마을에 부엉이 아저씨가 와서 밤새 부엉이들이 쥐를 잡아 없애는데, 몰래 엿본 두 청년은 사라져 부엉이가 됐다는 말이 남는 민담이다. 표지 k1·k7·k9·k12·k14·k15를 열어 봤고 한 사람의 수채 실루엣풍으로 일관되며 AI·스톡 흔적은 없다. k14의 덮쳐 오는 부엉이와 k15의 날아가는 두 부엉이는 잔혹 묘사 없이 은은한 신비 결말이다. 글이 빈 k9는 글 없는 장면 쪽(두 청년이 나무에 숨은 실루엣)이고, k12에 'h e calls' 띄어쓰기 오류와 숄 색 불일치(k8 yellow, k12 orange)가 있어 1쪽만 경미하다."
+      ,
+      "pictures_seen": [1, 7, 9, 12, 14, 15]
+    },
+    {
+      "id": "58a060bf-0013-48ac-9d39-4a8649efa3ee",
+      "title": "Up World, down world",
+      "use": true,
+      "reason": null,
+      "kid_band": "kids",
+      "stage": 3,
+      "type": "story",
+      "stem": false,
+      "stem_loop": null,
+      "shelf": "과학·자연",
+      "max_sentence": 162,
+      "why": "나무 아래에서 책을 읽던 파티마가 겨울잠쥐 고파의 작은 책을 돌려주려고 풍선을 달고 숲 꼭대기 '위 세계'에 올라가 친구가 되고, 도로 공사로 집을 잃은 덩굴뱀에게 새집을 찾아 주는 이야기다. 끝(k21~k23)에는 숲 지붕층 동물 소개가 붙어 있다. 표지 k1·k8·k13·k17·k20·k23을 열어 봤고 한 사람의 색연필·디지털 채색풍으로 일관되며 AI·스톡 흔적은 없다(k8·k17은 글을 얹는 여백 장식 쪽). 글은 대체로 깨끗하고 k20은 글 없는 파티 장면이다. 다만 k17에 소개되지 않은 'Dipu'가 등장하고 k22에 'who living' 비문이 1곳 있어 경미하다. 부록 k23이 864자로 길지만 정보 쪽이라 읽기 부담은 이야기 쪽보다 덜하다."
+      ,
+      "pictures_seen": [1, 8, 13, 17, 20, 23]
+    }
+  ]
+}

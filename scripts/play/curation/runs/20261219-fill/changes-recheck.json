@@ -1,0 +1,65 @@
+{
+ "at": "2026-12-19T20:00:00.000Z",
+ "approval": "play-curation-20261219-fill",
+ "review": "ai_review",
+ "changes": [
+  {
+   "op": "relabel_exclusion",
+   "id": "38ceb721-7061-417e-a224-bafe783e78ba",
+   "title": "Dudu’s Hat",
+   "stage": 1,
+   "from": "quality_20261219:text_damaged",
+   "to": "rebalance_20261219",
+   "replaced_by": "Grandma\\'s bananas",
+   "why": "원문 정리(91ece6258)로 3쪽 “two”... “THREE!”·5쪽 “Again!”·12쪽 “TEACHER!” 대사 등이 복원돼 기록된 대사 누락이 해소됐다(남은 것: 11쪽 글 없는 장면 쪽, 7쪽 “Again” 뒤 쉼표 없음 — 경미)."
+  },
+  {
+   "op": "relabel_exclusion",
+   "id": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "stage": 1,
+   "from": "quality_20261219:text_damaged",
+   "to": "rebalance_20261219",
+   "replaced_by": "How Zebra got his stripes",
+   "why": "원문 정리로 2쪽 “Wait for me!”·12쪽 “I had a good day.” 가 바로잡혀 기록된 어순·마침표 결함이 해소됐다(12쪽 중 5쪽은 글 없는 장면 쪽 — 결함 아님)."
+  },
+  {
+   "op": "relabel_exclusion",
+   "id": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+   "title": "Ga-Mohana – The Hill of Wonders",
+   "stage": 1,
+   "from": "quality_20261219:text_damaged",
+   "to": "rebalance_20261219",
+   "replaced_by": "Refiloe and the washed chickens",
+   "why": "원문 정리로 “This stone”·“Ga-Mohana really is a Hill of Wonders.” 가 복원돼 기록된 띄어쓰기·끊긴 끝 문장이 해소됐다(글 없는 장면 쪽 2)."
+  },
+  {
+   "op": "relabel_exclusion",
+   "id": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+   "title": "I don’t want to go to sleep!",
+   "stage": 1,
+   "from": "quality_20261219:text_damaged",
+   "to": "rebalance_20261219",
+   "replaced_by": "Searching for the Spirit of Spring",
+   "why": "원문 정리로 8쪽 “h” 가 그림 속 대사(“I want a Nandi-sized glass submarine …”)로 복원됐다. 끝 쪽 “Draw your dreams here.” 활동 안내 1쪽은 (c) 미적용으로 남았으나 1쪽뿐이라 text_damaged(3쪽 이상) 기준에 못 미친다."
+  },
+  {
+   "op": "keep_exclusion",
+   "id": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+   "title": "One, Three, Five, HELP!",
+   "stage": 2,
+   "marker": "quality_20261219:text_damaged",
+   "replaced_by": "How Stories Came to People",
+   "why": "원문 정리로 쪽 번호(2/12~)는 지워졌으나 3~7쪽 본문 끝 덧셈식(1+3=4 · 4+5=9 · 9+7=16 · 16+9=25)과 11·12쪽 짝수·홀수 설명·문제 쪽이 (c) 미적용으로 남아 낭독 3쪽 이상이 깨진다 — text_damaged 유지."
+  },
+  {
+   "op": "keep_exclusion",
+   "id": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+   "title": "Baby Giraffe and the Sun",
+   "stage": 2,
+   "marker": "quality_20261219:text_damaged",
+   "replaced_by": "Little Jojo\\'s long tall tale",
+   "why": "원문 정리 대상 밖(source-textfix-result.json 에 없음) — 17쪽·19쪽 문장 중복, “20 /22” 쪽 번호, Uncle Bear/Mr. Bear 혼재가 그대로 남았다 — text_damaged 유지."
+  }
+ ]
+}

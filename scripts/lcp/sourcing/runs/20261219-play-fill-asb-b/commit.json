@@ -1,0 +1,117 @@
+{
+  "committed_at": "2026-12-19T12:00:20.220Z",
+  "seed": [
+    {
+      "source": "african_storybook",
+      "inserted": 0,
+      "skipped": 13,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "refiloe and the washed chickens|drew",
+      "title": "Refiloe and the washed chickens",
+      "source": "african_storybook",
+      "source_id": "1024",
+      "book_id": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+      "state": "신규"
+    },
+    {
+      "key": "sekuru mkuku|nemadziva",
+      "title": "Sekuru Mkuku",
+      "source": "african_storybook",
+      "source_id": "15747",
+      "book_id": "d0f39472-519e-4f50-8d11-3915e4653df7",
+      "state": "신규"
+    },
+    {
+      "key": "share it fair|smith",
+      "title": "Share it fair!",
+      "source": "african_storybook",
+      "source_id": "16510",
+      "book_id": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+      "state": "신규"
+    },
+    {
+      "key": "sisanda s gift|mhlophe",
+      "title": "Sisanda\\'s gift",
+      "source": "african_storybook",
+      "source_id": "17470",
+      "book_id": "8017bfc9-7ca6-4ace-a1ae-445abc21d66a",
+      "state": "신규"
+    },
+    {
+      "key": "thimba to the rescue|smith",
+      "title": "Thimba to the rescue!",
+      "source": "african_storybook",
+      "source_id": "20302",
+      "book_id": "3ac32861-1a32-44d2-ac2d-829590c8855c",
+      "state": "신규"
+    },
+    {
+      "key": "who can count to ten|gertrude",
+      "title": "Who can count to ten?",
+      "source": "african_storybook",
+      "source_id": "21413",
+      "book_id": "c8e0b448-5cb9-404d-8fc1-11e9237d209a",
+      "state": "신규"
+    },
+    {
+      "key": "why fly pesters cow|jacobs",
+      "title": "Why Fly pesters Cow",
+      "source": "african_storybook",
+      "source_id": "19258",
+      "book_id": "21c1471d-5314-417c-93f8-e2c1e2fa5b79",
+      "state": "신규"
+    },
+    {
+      "key": "counting cabbages|smith",
+      "title": "Counting cabbages",
+      "source": "african_storybook",
+      "source_id": "19421",
+      "book_id": "f097d5f0-5479-4106-a53c-73503b9262e4",
+      "state": "신규"
+    },
+    {
+      "key": "hen and eagle|nduku",
+      "title": "Hen and Eagle",
+      "source": "african_storybook",
+      "source_id": "2084",
+      "book_id": "0dce36b7-d02a-4e41-9703-6016b14447e1",
+      "state": "신규"
+    },
+    {
+      "key": "king of the birds|folktale",
+      "title": "King of the birds",
+      "source": "african_storybook",
+      "source_id": "920",
+      "book_id": "87db475d-762b-438f-9d68-6400b248008a",
+      "state": "신규"
+    },
+    {
+      "key": "lion and warthog|baker",
+      "title": "Lion and Warthog",
+      "source": "african_storybook",
+      "source_id": "10201",
+      "book_id": "d686d8c2-176f-493b-b2e4-6e9683074ea4",
+      "state": "신규"
+    },
+    {
+      "key": "mme maneo s pumpkin|ranoosi",
+      "title": "Mme Maneo\\'s Pumpkin",
+      "source": "african_storybook",
+      "source_id": "10674",
+      "book_id": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+      "state": "신규"
+    },
+    {
+      "key": "mulongo and the hyenas|nangobi",
+      "title": "Mulongo and the Hyenas",
+      "source": "african_storybook",
+      "source_id": "2136",
+      "book_id": "a355697c-aab2-4d2a-8888-b6f5a53eafb6",
+      "state": "신규"
+    }
+  ]
+}

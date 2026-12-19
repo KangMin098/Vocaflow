@@ -1,0 +1,73 @@
+{
+ "at": "2026-12-19T16:00:00.000Z",
+ "approval": "play-curation-20261219-fill",
+ "review": "ai_review",
+ "changes": [
+  {
+   "op": "exclude",
+   "id": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
+   "title": "Reitumetse teaches her mother about AI",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "info",
+   "stem": false,
+   "reason": "quality_20261219:rights_suspect",
+   "why": "출처 표기에 「illustrated by AI Gemini」 — 삽화가 생성형 AI 산출물로 명시(© African Storybook Initiative 2026). 생성형 그림 제외 기준·AI 산출물의 CC BY 원저작 근거 약함. review-fixes-s4 open_notes 「그림이 AI 생성풍」과 일치(원서 ready 는 그대로)"
+  },
+  {
+   "op": "exclude",
+   "id": "6158b723-82ae-464e-afd2-7ffbc479ea1d",
+   "title": "Anton goes to school",
+   "source": "african_storybook",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "reason": "quality_20261219:rights_suspect",
+   "why": "출처 표기에 「illustrated by AI Gemini」(© African Storybook Initiative 2025) — 생성형 AI 삽화 크레디트. 같은 근거로 제외된 Ama and the Golden River(Hailuo AI)와 일관(원서 ready 는 그대로)"
+  },
+  {
+   "op": "exclude",
+   "id": "8930eb45-b561-4949-8eef-d5e89f31137a",
+   "title": "Adjoa and the Magic Bubble",
+   "source": "african_storybook",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "reason": "quality_20261219:rights_suspect",
+   "why": "출처 표기에 「illustrated by AI Gemini」(© African Storybook Initiative 2026) — 생성형 AI 삽화 크레디트(원서 ready 는 그대로)"
+  },
+  {
+   "op": "exclude",
+   "id": "8bff431a-7376-4213-82af-94bba46c3020",
+   "title": "Amahi gets a Library",
+   "source": "african_storybook",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "reason": "quality_20261219:rights_suspect",
+   "why": "출처 표기에 「illustrated by Evans Korletey-Tene, Meta AI」(© African Storybook Initiative 2026) — 생성형 AI(Meta AI) 삽화 크레디트(원서 ready 는 그대로)"
+  },
+  {
+   "op": "exclude",
+   "id": "d7fbca52-f443-4171-8950-f715744cf912",
+   "title": "Who is following Orok?",
+   "source": "african_storybook",
+   "stage": 2,
+   "type": "story",
+   "stem": false,
+   "reason": "quality_20261219:rights_suspect",
+   "why": "출처 표기에 「illustrated by AI Gemini」(© African Storybook Initiative 2026) — 생성형 AI 삽화 크레디트(원서 ready 는 그대로)"
+  },
+  {
+   "op": "exclude",
+   "id": "475d9b8c-d563-4cca-a37f-599f51363613",
+   "title": "Why do we need bees?",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "info",
+   "stem": true,
+   "reason": "quality_20261219:content_unfit",
+   "why": "권리는 문제없음(CC BY 4.0 · Pratham Books images). 그러나 Why Do Bees Buzz? 삽화를 재사용한 판으로 본문의 남매가 그림에 없고 맞는 쪽이 5·6·8쪽 정도뿐(글-그림 불일치, review-fixes-s4 open_notes 16). 같은 삽화 책 Why Do Bees Buzz?(0b36c65c, 활성 4단계 info STEM why)와 중복(원서 ready 는 그대로)"
+  }
+ ]
+}

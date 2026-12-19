@@ -1,0 +1,109 @@
+{
+  "items": [
+    {
+      "bookId": "f097d5f0-5479-4106-a53c-73503b9262e4",
+      "opening": { "illustration": 0, "word": "garden" },
+      "words": ["garden", "count", "share", "truck", "apple"],
+      "questions": [
+        { "prompt_ko": "아이들이 사과를 2개씩 세는 장면은 어디일까요?", "choices": [11, 0, 6], "answer": 0 },
+        { "prompt_ko": "상자를 트럭 양쪽에 나눠 싣는 장면은 어디일까요?", "choices": [12, 6, 0], "answer": 1 },
+        { "prompt_ko": "사과를 셋이 똑같이 나눠 가방에 넣는 장면은 어디일까요?", "choices": [4, 0, 12], "answer": 2 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "사과를 2개씩 세는 쪽에서 two, four, six… 를 아이와 함께 소리 내어 세어 보세요." },
+      "home_mission_ko": "집에 있는 과일을 가족 수만큼 똑같이 나눠 보기",
+      "talk_card": { "question_ko": "아이들은 사과를 어떻게 했니?", "answer_en": "We can share." },
+      "taught": ["count", "apples", "boxes", "share", "fair", "truck", "market", "sell"],
+      "names": ["Mama K", "Baba K", "Doobie", "Maya", "Duksie"]
+    },
+    {
+      "bookId": "0dce36b7-d02a-4e41-9703-6016b14447e1",
+      "opening": { "illustration": 3, "word": "high" },
+      "words": ["high", "kitchen", "needle", "wings", "sand", "feathers"],
+      "questions": [
+        { "prompt_ko": "독수리가 새 날개를 달고 높이 날아오른 장면은 어디일까요?", "choices": [9, 3], "answer": 1 },
+        { "prompt_ko": "암탉이 모래를 헤집으며 바늘을 찾는 장면은 어디일까요?", "choices": [8, 0, 3], "answer": 0 },
+        { "prompt_ko": "암탉이 병아리들에게 도망치라고 알리는 장면은 어디일까요?", "choices": [0, 9], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "마지막 쪽 그림에서 독수리 그림자 위를 달리는 병아리 세 마리를 찾아보세요." },
+      "home_mission_ko": "빌린 물건을 어디에 둘지 가족과 함께 정해 보기",
+      "talk_card": { "question_ko": "날개를 단 독수리는 어떻게 됐니?", "answer_en": "It is flying high." },
+      "taught": ["needle", "feathers", "wings", "sew", "sand", "fly", "birds", "fix"],
+      "names": ["Hen", "Eagle"]
+    },
+    {
+      "bookId": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+      "opening": { "illustration": 0, "word": "big" },
+      "words": ["big", "move", "stop", "seed", "hill", "eye"],
+      "questions": [
+        { "prompt_ko": "목동들이 큰 돌로 호박을 깨려는 장면은 어디일까요?", "choices": [6, 0, 12], "answer": 0 },
+        { "prompt_ko": "호박 정령이 씨앗을 골짜기에 뿌리는 장면은 어디일까요?", "choices": [0, 11, 12], "answer": 1 },
+        { "prompt_ko": "마을 사람들이 큰 호박을 안고 고마워하는 장면은 어디일까요?", "choices": [8, 12], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "아주머니들이 'pushed and pushed' 하며 호박을 미는 대목에서 아이와 함께 미는 시늉을 하며 따라 말해 보세요." },
+      "home_mission_ko": "과일이나 채소 속 씨앗을 찾아보고 무엇이 자랄지 이야기하기",
+      "talk_card": { "question_ko": "마네오 아주머니의 호박은 얼마나 컸니?", "answer_en": "It is very big." },
+      "taught": ["seed", "move", "help", "stop", "hill", "seeds", "eye", "thank"],
+      "names": ["Mme Maneo", "Mme Mapalesa", "Mme Masello"]
+    },
+    {
+      "bookId": "87db475d-762b-438f-9d68-6400b248008a",
+      "opening": { "illustration": 0, "word": "bird" },
+      "words": ["bird", "king", "high", "owl", "sleep", "feathers"],
+      "questions": [
+        { "prompt_ko": "거위·독수리·대머리수리가 차례로 높이 나는 장면은 어디일까요?", "choices": [0, 4, 11], "answer": 1 },
+        { "prompt_ko": "화난 새들이 내려오는 작은 새를 기다리는 장면은 어디일까요?", "choices": [8, 11], "answer": 0 },
+        { "prompt_ko": "올빼미가 밤에만 나오게 된 장면은 어디일까요?", "choices": [4, 11], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "작은 새가 외치는 'Tink, tink, tink! I am the highest, I am king.'을 아이와 번갈아 따라 말해 보세요." },
+      "home_mission_ko": "새들의 왕을 뽑는 다른 방법을 가족과 함께 생각해 보기",
+      "talk_card": { "question_ko": "왕이 된 새는 어떤 새였니?", "answer_en": "It is a little bird." },
+      "taught": ["king", "birds", "fly", "high", "feathers", "owl", "hole", "asleep"],
+      "names": ["Eagle", "Ostrich", "Peacock", "Owl", "Goose", "Vulture", "Ncede"]
+    },
+    {
+      "bookId": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+      "opening": { "illustration": 0, "word": "rich" },
+      "words": ["rich", "snake", "dog", "pot", "village", "friend"],
+      "questions": [
+        { "prompt_ko": "셀로가 큰 개와 함께 뱀을 잡겠다고 외치는 장면은 어디일까요?", "choices": [3, 10, 13], "answer": 0 },
+        { "prompt_ko": "소녀가 죽 단지를 머리에 이고 밭으로 가는 장면은 어디일까요?", "choices": [0, 10, 13], "answer": 1 },
+        { "prompt_ko": "소녀가 뱀을 두르고 사라졌던 사람들과 돌아오는 장면은 어디일까요?", "choices": [8, 12], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "소녀가 돌아오는 쪽 그림에서 셀로의 하얀 개를 찾아보세요." },
+      "home_mission_ko": "겉모습만 보고 판단했다가 생각이 바뀐 일을 가족과 이야기하기",
+      "talk_card": { "question_ko": "소녀에게 뱀은 무엇이 되었니?", "answer_en": "It is a friend." },
+      "taught": ["catch", "king", "queen", "friend", "pet", "pot", "village", "afraid"],
+      "names": ["Sello", "Tjuma", "Heshane"]
+    },
+    {
+      "bookId": "d686d8c2-176f-493b-b2e4-6e9683074ea4",
+      "opening": { "illustration": 0, "word": "catch" },
+      "words": ["catch", "help", "free", "trap", "family", "run"],
+      "questions": [
+        { "prompt_ko": "사자가 덫에서 빠져나오려고 줄을 당기며 포효하는 장면은 어디일까요?", "choices": [15, 1], "answer": 1 },
+        { "prompt_ko": "사자가 이빨을 드러내며 새끼를 내놓으라고 하는 장면은 어디일까요?", "choices": [9, 15, 0], "answer": 0 },
+        { "prompt_ko": "혹멧돼지 가족이 꼬리를 세우고 달아나는 장면은 어디일까요?", "choices": [12, 15], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "사자가 덫에 걸리고, 풀려나고, 다시 덫에 걸리는 차례를 그림으로 짚어 보세요." },
+      "home_mission_ko": "약속을 지킨 일 하나를 가족에게 이야기하기",
+      "talk_card": { "question_ko": "혹멧돼지 가족은 마지막에 어떻게 했니?", "answer_en": "They run away." },
+      "taught": ["trap", "free", "save", "help", "friend", "hungry", "tails", "safe"],
+      "names": ["Lion", "Warthog"]
+    },
+    {
+      "bookId": "3ac32861-1a32-44d2-ac2d-829590c8855c",
+      "opening": { "illustration": 0, "word": "garden" },
+      "words": ["garden", "door", "bed", "bike", "table", "tall"],
+      "questions": [
+        { "prompt_ko": "고바니가 침대에 누웠는데 다리가 밖으로 나온 장면은 어디일까요?", "choices": [2, 10, 9], "answer": 0 },
+        { "prompt_ko": "새로 만든 긴 괭이로 밭을 가는 장면은 어디일까요?", "choices": [0, 5], "answer": 1 },
+        { "prompt_ko": "팀바가 사다리를 타고 높은 의자에 앉은 장면은 어디일까요?", "choices": [6, 9, 2], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "식탁 쪽 그림에서 팀바가 올라간 사다리 가로대가 몇 개인지 함께 세어 보세요." },
+      "home_mission_ko": "발걸음이나 줄자로 집 문 높이와 침대 길이를 재어 보기",
+      "talk_card": { "question_ko": "고바니는 어떤 사람이었니?", "answer_en": "He is a big man." },
+      "taught": ["giant", "door", "bed", "bicycle", "table", "help", "size", "twice"],
+      "names": ["Gobani", "Thimba", "Choke"]
+    }
+  ]
+}

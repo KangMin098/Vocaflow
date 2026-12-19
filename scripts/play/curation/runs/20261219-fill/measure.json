@@ -1,0 +1,45 @@
+{
+ "byStage": {
+  "0": {
+   "n": 13,
+   "bundle": 13,
+   "pass": 13,
+   "premeet": 0,
+   "fail": []
+  },
+  "1": {
+   "n": 151,
+   "bundle": 151,
+   "pass": 151,
+   "premeet": 144,
+   "fail": []
+  },
+  "2": {
+   "n": 159,
+   "bundle": 159,
+   "pass": 159,
+   "premeet": 156,
+   "fail": []
+  },
+  "3": {
+   "n": 112,
+   "bundle": 112,
+   "pass": 112,
+   "premeet": 111,
+   "fail": []
+  },
+  "4": {
+   "n": 65,
+   "bundle": 65,
+   "pass": 65,
+   "premeet": 65,
+   "fail": []
+  }
+ },
+ "total": {
+  "n": 500,
+  "bundle": 500,
+  "pass": 500,
+  "premeet": 476
+ }
+}
