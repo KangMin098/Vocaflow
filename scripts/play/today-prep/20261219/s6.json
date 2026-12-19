@@ -2,7 +2,7 @@
  "slice": "s6",
  "generated_at": "2026-12-19",
  "ai_model": "claude-opus-5-5",
- "review": "ai_review — 사람 검수 아님. 유료(낭독 소리·질문 소리) 없음, DB 쓰기 없음. 독립 검수 전 초안.",
+ "review": "ai_review · 독립 검수 41329b610 지적 5건 반영. 사람 검수와 음성 제작 전.",
  "source": "scripts/play/curation/runs/20261219-fill/new-books.json (커밋 5f70d6422) — 선정표 보충으로 새로 들어온 20권(빈 칸 14·비율 교체 6) · 내보내기 s6-export.mjs",
  "rules": {
   "page": "page_words·질문 pages/answerPage·retell page 는 1부터, 글(alt) 있는 삽화만 센 번호(narration_v2 규칙). page_images 가 쪽→삽화(idx·URL) 대응. needs_v2_numbering=true 는 글 없는 삽화가 중간에 있어 연출표 V2 가 있어야 번호가 맞는 책.",
@@ -2595,7 +2595,7 @@
      "evidence": "His hoe was very short",
      "choiceAlts": {
       "1": "A tall man bends low over a small hoe in the garden",
-      "6": "A tall man stands up straight with a long hoe",
+      "6": "A tall man leans forward slightly as he holds a long hoe",
       "7": "A tall man stands in a tall red doorway near a chicken"
      }
     },
@@ -2737,6 +2737,14 @@
      11
     ],
     "note": "11쪽 전부 열람. 그림 속 글자 없음. 짧은 괭이 문항은 고바니가 문 앞에서 허리를 숙인 2쪽을 오답에서 뺐다(숙인 자세가 보임). 다리 문항 오답은 같은 침대 장면인 8쪽(발까지 덮임)으로 골랐다. 4쪽 작은 자전거는 9쪽 큰 자전거와 같은 행동이라 한 문항에 넣지 않았다. 11쪽은 인물이 없는 집 그림이라 다시 말하기에서 뺐다."
+   },
+   "revised_after_review": {
+    "review_commit": "41329b610",
+    "kind": "ai_review",
+    "ai_model": "GPT-6",
+    "changes": [
+     "1번 보기 6쪽은 긴 괭이를 잡고 몸을 약간 기울인 모습으로 설명했다."
+    ]
    }
   },
   {
@@ -3432,7 +3440,7 @@
      "choiceAlts": {
       "6": "A girl talks to a laughing crowd",
       "9": "A girl swings her leg and a ball flies up",
-      "12": "People clap for the girl under a bright sun"
+      "12": "People press their palms together as they face Aku under the sun"
      }
     }
    ],
@@ -3465,7 +3473,7 @@
     {
      "page": 12,
      "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/22552/4fd11042397f8af592fa11663b1021575f5b242d67258d959a8839e6d3461df9.png",
-     "imageAlt": "People clap for the girl under a bright sun",
+     "imageAlt": "People press their palms together as they face Aku under the sun",
      "keywords": [
       "Aku",
       "sun",
@@ -3527,6 +3535,14 @@
      12
     ],
     "note": "12쪽 전부 열람. 그림 속 글자 없음. 7쪽은 쏟아진 붉은 야자유가 피처럼 보이고 아쿠가 우는 장면이라 쓰지 않았다. 차기 문항은 공을 들고 달리는 8쪽·공을 든 소년이 있는 3쪽을 오답에서 뺐다(공이 보임). 춤 문항은 다리를 뻗어 공을 차는 9쪽을 오답에서 뺐다. 10쪽은 사람들 뒷모습만이라 다시 말하기에서 뺐다. 6쪽 사람들 말('해가 죽었다')은 허용 문장에 넣지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "41329b610",
+    "kind": "ai_review",
+    "ai_model": "GPT-6",
+    "changes": [
+     "12쪽에서 두 손을 모은 모습을 질문과 다시 말하기에 반영했다."
+    ]
    }
   },
   {
@@ -5749,16 +5765,16 @@
      }
     },
     {
-     "text": "Which picture shows an eagle flying in the air?",
+     "text": "Which picture shows Eagle and Hen watching their chicks play?",
      "pages": [
+      6,
       1,
-      5,
-      6
+      5
      ],
-     "answerPage": 6,
-     "evidence": "an eagle flying in the air",
+     "answerPage": 1,
+     "evidence": "play with them",
      "choiceAlts": {
-      "1": "Eagle stands on a rock and Hen watches the chicks play",
+      "1": "Eagle and Hen watch the chicks play together by a rock",
       "5": "Eagle stands on a rock with wings on hips and Hen looks worried",
       "6": "Hen calls her chicks near a red barn as a bird flies above"
      }
@@ -5796,12 +5812,14 @@
      ]
     },
     {
-     "page": 3,
-     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/19260/3b721410efaab629076d904627ed7fbc1efabf50d92df97476fb0f9460ebad5f.png",
-     "imageAlt": "Hen looks shocked by a wooden hen house and a green bush",
+     "page": 5,
+     "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/african_storybook/19260/78b7704c3b75fb6e724ed7c0a32bb44be260c3e194b1653bc8036a1204744d42.png",
+     "imageAlt": "Eagle stands on a rock with wings on hips and Hen looks worried",
      "keywords": [
+      "Eagle",
       "Hen",
-      "bush"
+      "angry",
+      "needle"
      ]
     },
     {
@@ -5844,6 +5862,14 @@
      6
     ],
     "note": "6쪽 전부 열람. 3쪽과 4쪽은 같은 그림이라 질문에는 둘 다 쓰지 않고 다시 말하기에는 3쪽만 넣었다. 그림 속 글자 없음. 바늘 문항은 바늘이 안 보이는 1·5쪽(같은 독수리·암탉)을 오답으로, 나는 독수리 문항은 독수리가 바위에 서 있는 1·5쪽을 오답으로, 화난 독수리 문항은 웃는 1쪽·바늘 건네는 2쪽을 오답으로 골랐다."
+   },
+   "revised_after_review": {
+    "review_commit": "41329b610",
+    "kind": "ai_review",
+    "ai_model": "GPT-6",
+    "changes": [
+     "다시 말하기는 2·5·6쪽으로 바꾸고, 2번은 1쪽 새끼들이 노는 장면을 묻는다. 독수리가 작게 그려진 6쪽은 오답으로만 쓴다."
+    ]
    }
   },
   {
@@ -13085,8 +13111,7 @@
     {
      "frame": "He looked into his ___.",
      "slot": [
-      "fridge",
-      "freezer"
+      "fridge"
      ]
     }
    ],
@@ -13120,6 +13145,14 @@
      16
     ],
     "note": "16쪽 전부 열람. 5쪽 표지판에 「3km」 글자가 있으나 어느 문항 답과도 무관해 쓰지 않았다. 침대 문항 오답은 같은 소년이 집 안에 있는 6·7쪽(침대 장면은 4쪽뿐 — 7쪽 침대는 빈 침대라 소년이 밑을 보지 않음). 샌드위치 문항은 소년과 두두가 함께 나오는 10·11쪽을 오답으로. 뿔피리 문항은 뿔피리가 보이지만 소년이 불지 않는 3·15쪽을 오답으로(불어서 풀리지 않게 같은 물건을 둠). 1쪽(마을 전경·인물 작음)은 쓰지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "41329b610",
+    "kind": "ai_review",
+    "ai_model": "GPT-6",
+    "changes": [
+     "4쪽에서 실제로 들여다본 fridge만 남겼다."
+    ]
    }
   },
   {
@@ -13952,7 +13985,7 @@
     }
    ],
    "guardian": {
-    "talkKo": "레필로에는 닭을 깨끗하게 해 주고 싶었는데 닭은 목욕을 싫어했어. 동물을 돌볼 때는 무엇을 조심해야 할까?",
+    "talkKo": "9쪽 그림에는 닭들이 나란히 서 있어. 이야기에서는 닭들이 꼼짝도 하지 않았대. 레필로에는 닭들이 괜찮은지 어떻게 살펴볼 수 있을까?",
     "missionKo": "인형이나 장난감 하나를 골라 살살 닦아 주며 「괜찮아」라고 말해 보기"
    },
    "retell": [
@@ -14048,6 +14081,14 @@
      17
     ],
     "note": "17쪽 전부 열람. 14쪽은 배경에 BMW 상표 글자가 있어 avoid. 13쪽은 세로로 좁은 띠 그림(지붕 위 닭 셋), 2·4·6쪽은 인물·소품 하나뿐인 흰 바탕 그림이라 질문·다시 말하기에서 뺐다. 축 늘어진 닭(8·9쪽)은 기절로 처리되고 끝에 모두 살아나므로 9쪽(나란히 선 닭)은 썼다. 목욕 문항 오답은 같은 소녀·닭이 나오는 3·17쪽. 줄 세우기 문항은 지붕 위 한 줄(12쪽)과 닭 무리(8쪽)를 오답으로 — 풀밭이냐 지붕이냐로 가른다. 지붕 문항은 같은 이모들과 닭이 나오는 11·16쪽을 오답으로. 9쪽 낱말 sleep 은 기절을 잠으로 착각한 것이라 허용 문장에 넣지 않았다."
+   },
+   "revised_after_review": {
+    "review_commit": "41329b610",
+    "kind": "ai_review",
+    "ai_model": "GPT-6",
+    "changes": [
+     "9쪽 그림과 본문을 구분해 보호자에게 안내하고 동물을 돌보는 질문을 남겼다. 12·15쪽 원문 보완 기록은 유지했다."
+    ]
    }
   },
   {

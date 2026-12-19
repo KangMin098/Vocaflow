@@ -1,6 +1,6 @@
 {
  "slice": "s6",
- "checked_at": "2026-12-19T12:51:47.144Z",
+ "checked_at": "2026-12-19T14:58:22.992Z",
  "pass": 20,
  "fail": 0,
  "skipped": 0,
@@ -10,6 +10,7 @@
    "title": "Lynne\\'s birthday surprise",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "49576834151bb1f107f88d039b725c3e2f3c8ea357662f2bd6818351d581f9c2",
    "source_text_issue": 1,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -22,6 +23,7 @@
    "title": "Share it fair!",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "820471bc65593e8d188d19940afd6468177d4075d987b4e585904eba94729150",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -34,6 +36,7 @@
    "title": "Thimba to the rescue!",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "907109301b169133e3bde65d6d59e372e574a152e668896bc27e4e61a5b6ba9b",
    "source_text_issue": 5,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -46,6 +49,7 @@
    "title": "Aku the Sun Maker",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "4b9db69d9a5bce0dbda85a47ba4e6ba362129a1a4523b2835bb2d5d6c65b4a21",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -58,6 +62,7 @@
    "title": "Anansi and Turtle",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "579ada43fd18e6f6fa92402564ff81993b965beaea402067799a96f16594313d",
    "source_text_issue": 1,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -70,6 +75,7 @@
    "title": "Anansi and wisdom",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "76a109936622087489ab53b06c42683a45ac7ef74ced66fb68753e8812b59492",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -81,6 +87,7 @@
    "title": "Anansi, the Crows, and the Crocodiles",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "5e74c87c931874579231f8dc5dbbbbe0c4a71b73628dccab17800658b24b81e1",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -92,6 +99,7 @@
    "title": "Eagle\\'s needle",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "3bdb87c5318153eeb48d8395f29704f5d02844524945a3bafa3468acf86eebfc",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -103,6 +111,7 @@
    "title": "Counting cabbages",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "6515f055a600ae69b8485bf6d05f53eebc955ed106536fc0f45ce20d6a9f3167",
    "source_text_issue": 2,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -115,6 +124,7 @@
    "title": "Hen and Eagle",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "b36285c4e78d95edba116ba0394680d8f22715185ae884f31c3b16211f46cd4e",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -126,6 +136,7 @@
    "title": "King of the birds",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "931cfc8f0da00090be8abf761f305dc315116e515638abd6ef4d7134d13b4bf9",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -137,6 +148,7 @@
    "title": "Lion and Warthog",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "6b1f7589e7c9a6c1ee939591cc1905660cdcf3ff6dd67c5f86deb6fb062f542f",
    "source_text_issue": 1,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -149,6 +161,7 @@
    "title": "Mme Maneo\\'s Pumpkin",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "e3c9a19bf8fafad31317a4e385e189ce78f2baeac06f69eb601e0b64839e6f7f",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -160,6 +173,7 @@
    "title": "The King of Mkolokolo",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "bfb4b90155da2fd391e238657d1c4c7202d33db7bc68f50c3ca59bfdae95d7c0",
    "source_text_issue": 3,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -172,6 +186,7 @@
    "title": "Grandma\\'s bananas",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "17d1b20d47287e65ebb4fa4baff2882b3646e022ac9fb5f0c420ef46dc0a10fc",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -183,6 +198,7 @@
    "title": "How Stories Came to People",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "3dc8479cfd2fbee79f21091aade536eb74da85ac38ed9856d3ec44ff12fe9adb",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -194,6 +210,7 @@
    "title": "How Zebra got his stripes",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "c01c9c960df5d1ff0ca5174325a0135546c703dc7adaae33c8ded52f95e60f7b",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -205,6 +222,7 @@
    "title": "Little Jojo\\'s long tall tale",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "2a1bb1d1e3975528b22c4273c8c444d7198c471c0abf2b50655b34fc60af3bda",
    "missing_without_paid": [],
    "remaining_paid": [
     "narration",
@@ -216,6 +234,7 @@
    "title": "Refiloe and the washed chickens",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "9b6ed52e06ffb24293b20af9b5fac78724f761288251237dbaa38dde59b7ce61",
    "source_text_issue": 3,
    "missing_without_paid": [],
    "remaining_paid": [
@@ -228,6 +247,7 @@
    "title": "Searching for the Spirit of Spring",
    "status": "pass",
    "issues": [],
+   "integrated_draft_sha": "65e574ae920cbc4cbcc5fb827065bfcf780a0e4ffe50461f6d388c458eca7c5d",
    "source_text_issue": 6,
    "missing_without_paid": [],
    "remaining_paid": [

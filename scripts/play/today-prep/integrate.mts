@@ -269,7 +269,7 @@ const rows = plans.map(({ after: _a, before: _b, ...r }) => r)
 fs.mkdirSync(LOCAL, { recursive: true })
 fs.writeFileSync(path.join(LOCAL, `${COMMIT ? 'result' : 'dry'}${TAG}.json`), JSON.stringify({ at: new Date().toISOString(), summary, rows }, null, 1) + '\n')
 if (COMMIT) fs.writeFileSync(path.join(DIR, `integrate-result${TAG}.json`), JSON.stringify({
-  generated_at: new Date().toISOString(), generator: 'scripts/play/today-prep/integrate.mts', review: 'ai_review', ai_model: 'claude-opus-5-5',
+  generated_at: new Date().toISOString(), generator: 'scripts/play/today-prep/integrate.mts', review: 'ai_review', ai_model: arg('ai-model') ?? 'claude-opus-5-5',
   note: '무료 재료를 개발 초안 꾸러미에 연결(draft 만 · revision 유지 · sha 조건 갱신). 승인·제출·발행 없음. 백업은 .local/today-prep-integrate-20261219/backup.jsonl(저장소 밖).',
   summary, rows,
 }, null, 1) + '\n')

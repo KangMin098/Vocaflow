@@ -1,36 +1,36 @@
 {
- "generated_at": "2026-12-19T12:02:09.518Z",
+ "generated_at": "2026-12-19T15:10:48.729Z",
  "generator": "scripts/play/today-prep/readiness.mts",
  "review": "ai_review",
- "ai_model": "claude-opus-5-5",
+ "ai_model": "GPT-6",
  "note": "읽기 전용 실측. today_book.development/production = loadTodayBookShelf 와 같은 규칙(approved 최신 개정 + 개발 발행 필터 + bundleToTodayBook). if_approved = 최신 꾸러미를 승인했다고 가정했을 때 재료 관문만 본 결과(승인 아님).",
  "summary": {
   "total": {
-   "books": 486,
+   "books": 500,
    "rights_hold": 0,
    "rights_code_block": 0,
-   "book_not_published": 403,
+   "book_not_published": 417,
    "no_bundle": 0,
-   "bundle_not_approved": 483,
+   "bundle_not_approved": 494,
    "level_missing": 0,
    "wordless": 13,
-   "narration_none": 466,
-   "narration_incomplete": 480,
-   "narration_v2_none": 464,
-   "narration_v2_clear_incomplete": 481,
-   "page_words_none": 22,
-   "motto_questions_lt3": 464,
-   "prompt_audio_lt3": 464,
-   "guardian_none": 44,
-   "guide_none": 463,
+   "narration_none": 480,
+   "narration_incomplete": 492,
+   "narration_v2_none": 478,
+   "narration_v2_clear_incomplete": 493,
+   "page_words_none": 20,
+   "motto_questions_lt3": 478,
+   "prompt_audio_lt3": 478,
+   "guardian_none": 42,
+   "guide_none": 477,
    "picture_led": 3,
    "basic_check_fail": 0,
    "materials_today_ok": 20,
-   "today_if_approved": 5,
-   "today_dev": 3,
-   "today_prod": 3,
-   "question_text_ready": 442,
-   "paid_audio_only": 442
+   "today_if_approved": 7,
+   "today_dev": 6,
+   "today_prod": 6,
+   "question_text_ready": 458,
+   "paid_audio_only": 458
   },
   "by_stage": {
    "stage0": {
@@ -61,112 +61,112 @@
     "paid_audio_only": 0
    },
    "stage1": {
-    "books": 155,
+    "books": 151,
     "rights_hold": 0,
     "rights_code_block": 0,
-    "book_not_published": 121,
+    "book_not_published": 117,
     "no_bundle": 0,
-    "bundle_not_approved": 153,
+    "bundle_not_approved": 149,
     "level_missing": 0,
     "wordless": 0,
-    "narration_none": 148,
-    "narration_incomplete": 151,
-    "narration_v2_none": 147,
-    "narration_v2_clear_incomplete": 152,
-    "page_words_none": 4,
-    "motto_questions_lt3": 147,
-    "prompt_audio_lt3": 147,
-    "guardian_none": 12,
-    "guide_none": 143,
+    "narration_none": 144,
+    "narration_incomplete": 147,
+    "narration_v2_none": 143,
+    "narration_v2_clear_incomplete": 148,
+    "page_words_none": 3,
+    "motto_questions_lt3": 143,
+    "prompt_audio_lt3": 143,
+    "guardian_none": 11,
+    "guide_none": 139,
     "picture_led": 2,
     "basic_check_fail": 0,
     "materials_today_ok": 7,
     "today_if_approved": 3,
     "today_dev": 2,
     "today_prod": 2,
-    "question_text_ready": 143,
-    "paid_audio_only": 143
+    "question_text_ready": 140,
+    "paid_audio_only": 140
    },
    "stage2": {
-    "books": 161,
+    "books": 159,
     "rights_hold": 0,
     "rights_code_block": 0,
-    "book_not_published": 127,
+    "book_not_published": 125,
     "no_bundle": 0,
-    "bundle_not_approved": 160,
+    "bundle_not_approved": 155,
     "level_missing": 0,
     "wordless": 0,
-    "narration_none": 148,
-    "narration_incomplete": 159,
-    "narration_v2_none": 147,
-    "narration_v2_clear_incomplete": 159,
-    "page_words_none": 2,
-    "motto_questions_lt3": 147,
-    "prompt_audio_lt3": 147,
-    "guardian_none": 16,
-    "guide_none": 151,
+    "narration_none": 146,
+    "narration_incomplete": 155,
+    "narration_v2_none": 145,
+    "narration_v2_clear_incomplete": 155,
+    "page_words_none": 1,
+    "motto_questions_lt3": 145,
+    "prompt_audio_lt3": 145,
+    "guardian_none": 15,
+    "guide_none": 149,
     "picture_led": 1,
     "basic_check_fail": 0,
     "materials_today_ok": 13,
-    "today_if_approved": 2,
-    "today_dev": 1,
-    "today_prod": 1,
-    "question_text_ready": 145,
-    "paid_audio_only": 145
+    "today_if_approved": 4,
+    "today_dev": 4,
+    "today_prod": 4,
+    "question_text_ready": 144,
+    "paid_audio_only": 144
    },
    "stage3": {
-    "books": 106,
+    "books": 112,
     "rights_hold": 0,
     "rights_code_block": 0,
-    "book_not_published": 94,
+    "book_not_published": 100,
     "no_bundle": 0,
-    "bundle_not_approved": 106,
+    "bundle_not_approved": 112,
     "level_missing": 0,
     "wordless": 0,
-    "narration_none": 106,
-    "narration_incomplete": 106,
-    "narration_v2_none": 106,
-    "narration_v2_clear_incomplete": 106,
+    "narration_none": 112,
+    "narration_incomplete": 112,
+    "narration_v2_none": 112,
+    "narration_v2_clear_incomplete": 112,
     "page_words_none": 0,
-    "motto_questions_lt3": 106,
-    "prompt_audio_lt3": 106,
+    "motto_questions_lt3": 112,
+    "prompt_audio_lt3": 112,
     "guardian_none": 0,
-    "guide_none": 105,
+    "guide_none": 111,
     "picture_led": 0,
     "basic_check_fail": 0,
     "materials_today_ok": 0,
     "today_if_approved": 0,
     "today_dev": 0,
     "today_prod": 0,
-    "question_text_ready": 106,
-    "paid_audio_only": 106
+    "question_text_ready": 112,
+    "paid_audio_only": 112
    },
    "stage4": {
-    "books": 51,
+    "books": 65,
     "rights_hold": 0,
     "rights_code_block": 0,
-    "book_not_published": 48,
+    "book_not_published": 62,
     "no_bundle": 0,
-    "bundle_not_approved": 51,
+    "bundle_not_approved": 65,
     "level_missing": 0,
     "wordless": 0,
-    "narration_none": 51,
-    "narration_incomplete": 51,
-    "narration_v2_none": 51,
-    "narration_v2_clear_incomplete": 51,
+    "narration_none": 65,
+    "narration_incomplete": 65,
+    "narration_v2_none": 65,
+    "narration_v2_clear_incomplete": 65,
     "page_words_none": 3,
-    "motto_questions_lt3": 51,
-    "prompt_audio_lt3": 51,
+    "motto_questions_lt3": 65,
+    "prompt_audio_lt3": 65,
     "guardian_none": 3,
-    "guide_none": 51,
+    "guide_none": 65,
     "picture_led": 0,
     "basic_check_fail": 0,
     "materials_today_ok": 0,
     "today_if_approved": 0,
     "today_dev": 0,
     "today_prod": 0,
-    "question_text_ready": 48,
-    "paid_audio_only": 48
+    "question_text_ready": 62,
+    "paid_audio_only": 62
    }
   },
   "by_type": {
@@ -176,13 +176,13 @@
     "rights_code_block": 0,
     "book_not_published": 88,
     "no_bundle": 0,
-    "bundle_not_approved": 119,
+    "bundle_not_approved": 117,
     "level_missing": 0,
     "wordless": 2,
     "narration_none": 107,
-    "narration_incomplete": 117,
+    "narration_incomplete": 116,
     "narration_v2_none": 106,
-    "narration_v2_clear_incomplete": 118,
+    "narration_v2_clear_incomplete": 117,
     "page_words_none": 6,
     "motto_questions_lt3": 106,
     "prompt_audio_lt3": 106,
@@ -191,101 +191,101 @@
     "picture_led": 1,
     "basic_check_fail": 0,
     "materials_today_ok": 13,
-    "today_if_approved": 2,
-    "today_dev": 1,
-    "today_prod": 1,
+    "today_if_approved": 3,
+    "today_dev": 3,
+    "today_prod": 3,
     "question_text_ready": 100,
     "paid_audio_only": 100
    },
    "story": {
-    "books": 366,
+    "books": 380,
     "rights_hold": 0,
     "rights_code_block": 0,
-    "book_not_published": 315,
+    "book_not_published": 329,
     "no_bundle": 0,
-    "bundle_not_approved": 364,
+    "bundle_not_approved": 377,
     "level_missing": 0,
     "wordless": 11,
-    "narration_none": 359,
-    "narration_incomplete": 363,
-    "narration_v2_none": 358,
-    "narration_v2_clear_incomplete": 363,
-    "page_words_none": 16,
-    "motto_questions_lt3": 358,
-    "prompt_audio_lt3": 358,
-    "guardian_none": 24,
-    "guide_none": 358,
+    "narration_none": 373,
+    "narration_incomplete": 376,
+    "narration_v2_none": 372,
+    "narration_v2_clear_incomplete": 376,
+    "page_words_none": 14,
+    "motto_questions_lt3": 372,
+    "prompt_audio_lt3": 372,
+    "guardian_none": 22,
+    "guide_none": 372,
     "picture_led": 2,
     "basic_check_fail": 0,
     "materials_today_ok": 7,
-    "today_if_approved": 3,
-    "today_dev": 2,
-    "today_prod": 2,
-    "question_text_ready": 342,
-    "paid_audio_only": 342
+    "today_if_approved": 4,
+    "today_dev": 3,
+    "today_prod": 3,
+    "question_text_ready": 358,
+    "paid_audio_only": 358
    }
   },
   "by_stem": {
    "non_stem": {
-    "books": 333,
+    "books": 346,
     "rights_hold": 0,
     "rights_code_block": 0,
-    "book_not_published": 289,
+    "book_not_published": 302,
     "no_bundle": 0,
-    "bundle_not_approved": 333,
+    "bundle_not_approved": 346,
     "level_missing": 0,
     "wordless": 12,
-    "narration_none": 331,
-    "narration_incomplete": 333,
-    "narration_v2_none": 331,
-    "narration_v2_clear_incomplete": 333,
-    "page_words_none": 17,
-    "motto_questions_lt3": 331,
-    "prompt_audio_lt3": 331,
-    "guardian_none": 19,
-    "guide_none": 323,
+    "narration_none": 344,
+    "narration_incomplete": 346,
+    "narration_v2_none": 344,
+    "narration_v2_clear_incomplete": 346,
+    "page_words_none": 16,
+    "motto_questions_lt3": 344,
+    "prompt_audio_lt3": 344,
+    "guardian_none": 18,
+    "guide_none": 336,
     "picture_led": 0,
     "basic_check_fail": 0,
     "materials_today_ok": 2,
     "today_if_approved": 0,
     "today_dev": 0,
     "today_prod": 0,
-    "question_text_ready": 314,
-    "paid_audio_only": 314
+    "question_text_ready": 328,
+    "paid_audio_only": 328
    },
    "stem": {
-    "books": 153,
+    "books": 154,
     "rights_hold": 0,
     "rights_code_block": 0,
-    "book_not_published": 114,
+    "book_not_published": 115,
     "no_bundle": 0,
-    "bundle_not_approved": 150,
+    "bundle_not_approved": 148,
     "level_missing": 0,
     "wordless": 1,
-    "narration_none": 135,
-    "narration_incomplete": 147,
-    "narration_v2_none": 133,
-    "narration_v2_clear_incomplete": 148,
-    "page_words_none": 5,
-    "motto_questions_lt3": 133,
-    "prompt_audio_lt3": 133,
-    "guardian_none": 25,
-    "guide_none": 140,
+    "narration_none": 136,
+    "narration_incomplete": 146,
+    "narration_v2_none": 134,
+    "narration_v2_clear_incomplete": 147,
+    "page_words_none": 4,
+    "motto_questions_lt3": 134,
+    "prompt_audio_lt3": 134,
+    "guardian_none": 24,
+    "guide_none": 141,
     "picture_led": 3,
     "basic_check_fail": 0,
     "materials_today_ok": 18,
-    "today_if_approved": 5,
-    "today_dev": 3,
-    "today_prod": 3,
-    "question_text_ready": 128,
-    "paid_audio_only": 128
+    "today_if_approved": 7,
+    "today_dev": 6,
+    "today_prod": 6,
+    "question_text_ready": 130,
+    "paid_audio_only": 130
    }
   },
   "if_approved_blockers": {
-   "materials:narration+questions": 442,
-   "materials:narration+page_words+questions": 22,
-   "page_without_narration": 14,
-   "ok": 5,
+   "materials:narration+questions": 458,
+   "materials:narration+page_words+questions": 20,
+   "page_without_narration": 12,
+   "ok": 7,
    "materials:narration": 2,
    "level12_clear_voice_incomplete": 1
   },
@@ -293,19 +293,19 @@
    "no_seed_catalog_row": 1
   },
   "book_status": {
-   "ready": 403,
+   "ready": 417,
    "published": 83
   },
   "bundle_status": {
-   "draft": 483,
-   "approved": 3
+   "draft": 494,
+   "approved": 6
   },
   "level": {
    "1": 16,
-   "2": 160,
-   "3": 154,
-   "4": 105,
-   "5": 51
+   "2": 156,
+   "3": 152,
+   "4": 111,
+   "5": 65
   },
   "rights_blocked": []
  },
@@ -383,6 +383,78 @@
    "question_text": true
   },
   {
+   "bookId": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+   "title": "Anansi and wisdom",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 6,
+   "text_pages": 6,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=1938",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "404cf316-2fcf-4904-849c-732af8623f52",
+    "revision": 1,
+    "status": "draft",
+    "sha": "76a109936622087489ab53b06c42683a45ac7ef74ced66fb68753e8812b59492",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 6,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 6,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
    "title": "Bicycle Race",
    "source": "lets_read",
@@ -410,7 +482,7 @@
     "id": "562ffb8e-d581-431e-8b1a-e6446bab17e7",
     "revision": 1,
     "status": "draft",
-    "sha": "f2d7327f42b66dc98e40a6432ce84fb533725f28d0a32b0e90c170e1a89890b2",
+    "sha": "68aebf5b59ea5a908eb7915925a7ed0767e075ad982a3d3eab3449b5588bc7cb",
     "release": "prod",
     "approved_revisions": []
    },
@@ -1033,6 +1105,78 @@
    "question_text": true
   },
   {
+   "bookId": "0415e553-45f7-49aa-8fd5-a22e47cf60ff",
+   "title": "Aku the Sun Maker",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 12,
+   "text_pages": 12,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=22552",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "6f48f187-ce6c-4d0c-8c34-3de066a3fc8c",
+    "revision": 1,
+    "status": "draft",
+    "sha": "4b9db69d9a5bce0dbda85a47ba4e6ba362129a1a4523b2835bb2d5d6c65b4a21",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 12,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 12,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
    "title": "Chameleon Races Rabbit",
    "source": "african_storybook",
@@ -1436,7 +1580,7 @@
     "id": "dae9c82f-f37e-43e7-9d88-7cda176b878c",
     "revision": 1,
     "status": "draft",
-    "sha": "a9ab65de2e6223417a37948c4932c1c2a7a7892caadff4d8e24de435c02617e7",
+    "sha": "bd00d3961896b4c2a84e1ed342cc8b3716e3e54c2f9e6be911dd9f5123cd64cb",
     "release": "prod",
     "approved_revisions": []
    },
@@ -1652,7 +1796,7 @@
     "id": "c5d1c481-270b-4e86-b0bd-f8d4455aecd9",
     "revision": 1,
     "status": "draft",
-    "sha": "5d39dbf0f7f181bc23d80460c260953bdaa267375d0e42766a23425fc3d865f5",
+    "sha": "53c37360033dfb25308711d3346081484200edc69b313cc1a8ecd225a1054243",
     "release": "prod",
     "approved_revisions": []
    },
@@ -2089,7 +2233,7 @@
     "id": "91c9f450-4b49-4b8a-9e2d-b49edb80894a",
     "revision": 1,
     "status": "draft",
-    "sha": "d714cf8b66c73bae1d1601d6bad3d33432a588bc10fe678e8506f96586341cf2",
+    "sha": "fa36554faa70b87643a8fd0c39842b26dc1c835b46a14542cb779c0e858c2910",
     "release": "prod",
     "approved_revisions": []
    },
@@ -2638,6 +2782,78 @@
    "question_text": true
   },
   {
+   "bookId": "0dce36b7-d02a-4e41-9703-6016b14447e1",
+   "title": "Hen and Eagle",
+   "source": "african_storybook",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 10,
+   "text_pages": 10,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=2084",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "c7130e22-0c93-467b-9ea2-b34d1c8e8cb7",
+    "revision": 1,
+    "status": "draft",
+    "sha": "b36285c4e78d95edba116ba0394680d8f22715185ae884f31c3b16211f46cd4e",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 4,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 10,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 10,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "0ef16b81-746b-4b52-b9e8-34fee9114538",
    "title": "Dance, Khuzwayo, dance!",
    "source": "book_dash",
@@ -2665,7 +2881,7 @@
     "id": "302175a2-0fbd-423d-bb72-36c5927c92e3",
     "revision": 1,
     "status": "draft",
-    "sha": "a13c4209b132a52941b239878bba56cb3f7a108cc635a38f3693f1da97f5c3b5",
+    "sha": "125a0483b447223c60fd88c79bd4744d78568bcf6ed62a2bb18f4fff301ecc78",
     "release": "prod",
     "approved_revisions": []
    },
@@ -3529,7 +3745,7 @@
     "id": "8f39bb3a-16d1-40bf-86ea-7daccfbfc8a8",
     "revision": 2,
     "status": "draft",
-    "sha": "06bea020f7b003a8444f964cb3bd332f9b296a95de78d73dfa4eb98052bf328f",
+    "sha": "0ac2c4c7d5da225b6845e9205030cec9b6ca710ec896f7ea7e7f81ea3fbe7be0",
     "release": "prod",
     "approved_revisions": []
    },
@@ -4700,7 +4916,7 @@
     "id": "1eb947eb-766e-41c5-b09e-5e14b02db05d",
     "revision": 2,
     "status": "draft",
-    "sha": "26792c721e03689fa4c680470d2f6b320ab1f8c2bd98519f9f39957a7a2e443d",
+    "sha": "60166a4f27f478851fc5ec7e506a72cc3aa852a4fd90c1fc258c50375f6547e2",
     "release": "prod",
     "approved_revisions": []
    },
@@ -4916,7 +5132,7 @@
     "id": "93bd3e60-cea5-4334-a3db-47e5012e3134",
     "revision": 1,
     "status": "draft",
-    "sha": "32306aacf4754a437dd882f91ec13cfdccb5852d9a8985b9097004a97fb87689",
+    "sha": "36ef84aed6884e7e66770d647078a36734ccab5906996464918c5f8814cc84a1",
     "release": "prod",
     "approved_revisions": []
    },
@@ -5781,7 +5997,7 @@
     "id": "83504a91-209c-4464-a88a-0d70f398eb98",
     "revision": 1,
     "status": "draft",
-    "sha": "d5fd89898b42f2047c7f0696de6565578e96c05dda9d3d458bc0226c7baf8023",
+    "sha": "63cda8b0d316b6efd549eaef5dfec91539fa6585f3b0d3deee673e17b998d1c1",
     "release": "prod",
     "approved_revisions": []
    },
@@ -5925,7 +6141,7 @@
     "id": "99fa8f0b-0a54-4f67-9c17-6a4cf130892c",
     "revision": 2,
     "status": "draft",
-    "sha": "bc0926b584e0291902e8ca27497a07884e2c26060f24bde72224fbb7d13fc256",
+    "sha": "99c4b55b2fc48836133b22be79a1679d0b8d4022940ff0a417dcd3b3faffe577",
     "release": "prod",
     "approved_revisions": []
    },
@@ -6186,83 +6402,6 @@
    "question_text": true
   },
   {
-   "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
-   "title": "One, Three, Five, HELP!",
-   "source": "storyweaver",
-   "stage": 2,
-   "type": "story",
-   "stem": true,
-   "shelf": "이야기",
-   "book_status": "ready",
-   "age_band": "kids",
-   "illustrations": 11,
-   "text_pages": 9,
-   "rights": {
-    "license": "CC BY 4.0",
-    "code_rights_ok": true,
-    "record_verdict": "pass",
-    "seed_verdict": "pass",
-    "seed_reasons": [],
-    "kr_status": "licensed",
-    "attribution": true,
-    "source_url": "https://storyweaver.org.in/stories/51422-one-three-five-help",
-    "hold": false,
-    "issues": []
-   },
-   "bundle": {
-    "id": "858e0ebc-7466-4d74-86d1-8ddff6c5f512",
-    "revision": 1,
-    "status": "draft",
-    "sha": "4c21a89eeaa9e94a6404abd3d7a0e54928e21cc1fa2d833539c0181b3bc8cd35",
-    "release": "prod",
-    "approved_revisions": []
-   },
-   "level": 3,
-   "wordless": false,
-   "narration": {
-    "entries": 0,
-    "pages": 0,
-    "expected_pages": 9,
-    "complete": false
-   },
-   "narration_v2": null,
-   "page_words": 0,
-   "motto_questions": {
-    "count": 0,
-    "prompt_audio": 0
-   },
-   "guide": null,
-   "picture_led": false,
-   "materials": {
-    "today": false,
-    "central": false,
-    "missing": [
-     "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
-    ],
-    "format_issues": []
-   },
-   "basic_check": {
-    "passed": true,
-    "first": null
-   },
-   "today_book": {
-    "development": false,
-    "production": false,
-    "if_approved": {
-     "ok": false,
-     "blocker": "materials:narration+page_words+questions"
-    }
-   },
-   "other_work": [],
-   "question_text": false
-  },
-  {
    "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
    "title": "Where Is...?",
    "source": "african_storybook",
@@ -6434,7 +6573,7 @@
     "id": "6cf93f02-9ee2-4825-b1d2-b9d834f8668f",
     "revision": 1,
     "status": "draft",
-    "sha": "af70aec5f65ce487af05a9bdafd3562fb2ef7ad7063eb20fab18a6ba9f0bc75c",
+    "sha": "c37bcdbbeda31baccab1b698a25cc09931425db9b4f766594b80f482beaf7eed",
     "release": "prod",
     "approved_revisions": []
    },
@@ -6722,7 +6861,7 @@
     "id": "04b3ca08-984b-488a-adb2-ce5f11f8b713",
     "revision": 1,
     "status": "draft",
-    "sha": "c22f94d9357f0c55c28d555c0ce48dee831dae54784aefa2c27e6b404aaf9c96",
+    "sha": "ea46ba0d6a756e714d8af02f1394bcc902d4600f927d3ff4cf58116a93a6d15b",
     "release": "prod",
     "approved_revisions": []
    },
@@ -6866,7 +7005,7 @@
     "id": "9ae191d4-2ab9-4704-be37-5a1f497a4e79",
     "revision": 2,
     "status": "draft",
-    "sha": "141d400fa3dfef2eb8b58d9c4cc7b112a4aed627c1da8857db59a5ad394ef398",
+    "sha": "5ce308480f44f89ddd736452266184316d6758c989d5e612ac2f0002ac086c84",
     "release": "prod",
     "approved_revisions": []
    },
@@ -7087,7 +7226,7 @@
     "id": "a049a82f-b087-451b-8930-fa6823dae9ab",
     "revision": 1,
     "status": "draft",
-    "sha": "fa155425370820810a7a4fc8b62ae7f510dc654ae08cc8fcc438d072ed4f2dec",
+    "sha": "be019bea6c6958ff829292b8e4997e52fda2feb43b949901d0c55fa4f36e17b0",
     "release": "prod",
     "approved_revisions": []
    },
@@ -7231,21 +7370,21 @@
     "id": "6bad05d8-e1d0-4735-8ebe-d78404f6d9e9",
     "revision": 2,
     "status": "draft",
-    "sha": "6e8064d857cb10e03ea55b883371ff8af7fb77c9a56123feba94183d8da15d9d",
+    "sha": "a7e2d95090ddb8691bfc7150c386071e655e7b20cc77158611c72a21d8982276",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 9,
-    "pages": 9,
+    "entries": 10,
+    "pages": 10,
     "expected_pages": 16,
     "complete": false
    },
    "narration_v2": {
     "sentences": 17,
-    "clear": 3,
+    "clear": 4,
     "story": 6
    },
    "page_words": 16,
@@ -7456,7 +7595,7 @@
     "id": "29a7a407-278e-45d6-84fc-a26c41320635",
     "revision": 2,
     "status": "draft",
-    "sha": "b8533e849b2fa0ef7c174331db84f808418db57749646eeac82cd55b670f69f3",
+    "sha": "7b784e95ddb3c7e6dff019b66492d597abf582063237457065f4c848d7f9178c",
     "release": "prod",
     "approved_revisions": []
    },
@@ -7755,7 +7894,7 @@
     "id": "39a0a2e4-881e-4a1a-9302-f8d2004a313b",
     "revision": 2,
     "status": "draft",
-    "sha": "9a41b3429e37af84dd5f1097630ae6e5ad4edef764e99a2661e7ca85ee81e588",
+    "sha": "f617a965df2857316f2459d3ee91cd0f13c3825d0fa119db54a7ecfb5aad7a6d",
     "release": "prod",
     "approved_revisions": []
    },
@@ -7827,7 +7966,7 @@
     "id": "517bd9e0-1bd9-43a6-bb06-c5e7560060df",
     "revision": 1,
     "status": "draft",
-    "sha": "3308c0d2c16f3cbbe774b998953b64df4775454080e5652f489e6369cc21d8c7",
+    "sha": "9f4c7fec0c4ea3661a9d6a058f41091b7461a75458655223c0faf8a719e26111",
     "release": "prod",
     "approved_revisions": []
    },
@@ -8043,7 +8182,7 @@
     "id": "ad3e714c-de54-4297-8b6a-b76e0dd36420",
     "revision": 1,
     "status": "draft",
-    "sha": "127224b2b7ad39a337b67743f71dfb4516adaff1c7d74fbb3391ab3bdfbc5711",
+    "sha": "7cbd449ac41fb8c174f73452f1d175b4eab16756b330c0dc8c41134a6c98a46c",
     "release": "prod",
     "approved_revisions": []
    },
@@ -8115,7 +8254,7 @@
     "id": "54f30f83-3128-452b-ad43-7c972dc46a98",
     "revision": 1,
     "status": "draft",
-    "sha": "aa2fa79da77a1d8f963b5cde443899736fb7235da20ca892c7dba0c9d76abad2",
+    "sha": "12bea69f1a362fac48ddac8edc1af6de814df24fb6b72564a21cef2ebcc0e007",
     "release": "prod",
     "approved_revisions": []
    },
@@ -8158,83 +8297,6 @@
    },
    "other_work": [],
    "question_text": true
-  },
-  {
-   "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
-   "title": "Dudu’s Hat",
-   "source": "book_dash",
-   "stage": 1,
-   "type": "story",
-   "stem": false,
-   "shelf": "세계·사람",
-   "book_status": "ready",
-   "age_band": "kids",
-   "illustrations": 12,
-   "text_pages": 11,
-   "rights": {
-    "license": "CC BY 4.0",
-    "code_rights_ok": true,
-    "record_verdict": "pass",
-    "seed_verdict": "pass",
-    "seed_reasons": [],
-    "kr_status": "licensed",
-    "attribution": true,
-    "source_url": "https://bookdash.org/books/dudus-hat/",
-    "hold": false,
-    "issues": []
-   },
-   "bundle": {
-    "id": "9dc3e9aa-126e-49ac-83a8-86288a304de3",
-    "revision": 1,
-    "status": "draft",
-    "sha": "6106229e4d7df39c1537b8c79e78c423f3d8cdfc03ca04d04f73f7886c73f962",
-    "release": "prod",
-    "approved_revisions": []
-   },
-   "level": 2,
-   "wordless": false,
-   "narration": {
-    "entries": 0,
-    "pages": 0,
-    "expected_pages": 11,
-    "complete": false
-   },
-   "narration_v2": null,
-   "page_words": 0,
-   "motto_questions": {
-    "count": 0,
-    "prompt_audio": 0
-   },
-   "guide": null,
-   "picture_led": false,
-   "materials": {
-    "today": false,
-    "central": false,
-    "missing": [
-     "narration",
-     "page_words",
-     "questions",
-     "retell",
-     "patterns",
-     "allowed_sentences",
-     "guardian"
-    ],
-    "format_issues": []
-   },
-   "basic_check": {
-    "passed": true,
-    "first": null
-   },
-   "today_book": {
-    "development": false,
-    "production": false,
-    "if_approved": {
-     "ok": false,
-     "blocker": "materials:narration+page_words+questions"
-    }
-   },
-   "other_work": [],
-   "question_text": false
   },
   {
    "bookId": "38e3cd7e-b560-459d-b290-2197ef39b62b",
@@ -8352,6 +8414,78 @@
    },
    "narration_v2": null,
    "page_words": 14,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "3ac32861-1a32-44d2-ac2d-829590c8855c",
+   "title": "Thimba to the rescue!",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": true,
+   "shelf": "과학·자연",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 11,
+   "text_pages": 11,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=20302",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "ec73b43b-d72f-4923-932f-4d771d773b03",
+    "revision": 1,
+    "status": "draft",
+    "sha": "907109301b169133e3bde65d6d59e372e574a152e668896bc27e4e61a5b6ba9b",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 11,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 11,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -8559,7 +8693,7 @@
     "id": "a19e3e5c-f871-49fa-a220-727c81beb7be",
     "revision": 1,
     "status": "draft",
-    "sha": "8c9455b1d4be16b19bbf1414534067752cb958a5e62ac4483ef7642cd0d5dcc2",
+    "sha": "e8439bb6f1193f4c95d551bebbbf88533e5964d6f7fe7b301542e8a9d7ad668b",
     "release": "prod",
     "approved_revisions": []
    },
@@ -9181,6 +9315,78 @@
    "question_text": true
   },
   {
+   "bookId": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+   "title": "How Zebra got his stripes",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 9,
+   "text_pages": 9,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=19262",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "4f2a0343-0bbb-4c12-9dd1-c8956ff1def0",
+    "revision": 1,
+    "status": "draft",
+    "sha": "c01c9c960df5d1ff0ca5174325a0135546c703dc7adaae33c8ded52f95e60f7b",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 9,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 9,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
    "title": "Wiggle Jiggle",
    "source": "book_dash",
@@ -9208,7 +9414,7 @@
     "id": "f3199240-7173-4598-92be-1a7ffeb82351",
     "revision": 1,
     "status": "draft",
-    "sha": "8e890a5692a8f040e59143b19b7f0904ccbd83c68ce70222d86e66cb7d6f9134",
+    "sha": "61f3f1985069a25d1f8a42cea34f061a601d445502f88827dd627b250a6d0c5d",
     "release": "prod",
     "approved_revisions": []
    },
@@ -9280,7 +9486,7 @@
     "id": "ee0df3f7-51bd-41c5-b7a6-2e7c3e97b70e",
     "revision": 1,
     "status": "draft",
-    "sha": "6da4e8486c017fc077b34c24594404a2f3475222e52c6d46987d66c1922b2c65",
+    "sha": "58ab8bd9046b16e74b01d6f331127325988bc5831b262aded773b6e6cf0fccc7",
     "release": "prod",
     "approved_revisions": []
    },
@@ -9939,7 +10145,7 @@
     "id": "108a418a-2fec-4b7f-a706-3bd13b5762af",
     "revision": 1,
     "status": "draft",
-    "sha": "536eae1ac4ca06dc63622e2218b6c0b7e17ae47051ddb81aedbcbc48c3ae2689",
+    "sha": "0801c12e14a39a0488b9bdf221f0d535a2b12ece79054df73eb76a938fc14e09",
     "release": "prod",
     "approved_revisions": []
    },
@@ -10227,7 +10433,7 @@
     "id": "d2e58785-7036-40b8-8378-9bd2fb203ed2",
     "revision": 2,
     "status": "draft",
-    "sha": "009420d26fb240698f46922e651583ca5db519c142a7fc895dd58ddf5e71583b",
+    "sha": "e1df48d3abdb384de01d2fc04ef41d4c887746690d7cdc32c5fc43df7699b814",
     "release": "prod",
     "approved_revisions": []
    },
@@ -11611,21 +11817,21 @@
     "id": "fc05c30d-ce00-4a47-b8ef-db4f47fea210",
     "revision": 1,
     "status": "draft",
-    "sha": "811a26463cc4a574dc1dfd22b140ade427689cd9caf517cfbc6a7d055639464d",
+    "sha": "ab2f207efddddc4d378388ccd0b6cfeaaf5bd407467319963526a590b1f97968",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 3,
    "wordless": false,
    "narration": {
-    "entries": 5,
-    "pages": 4,
+    "entries": 11,
+    "pages": 10,
     "expected_pages": 11,
     "complete": false
    },
    "narration_v2": {
     "sentences": 31,
-    "clear": 17,
+    "clear": 28,
     "story": 5
    },
    "page_words": 11,
@@ -11850,6 +12056,78 @@
    },
    "narration_v2": null,
    "page_words": 10,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+   "title": "Searching for the Spirit of Spring",
+   "source": "lets_read",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "세계·사람",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 14,
+   "text_pages": 14,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.letsreadasia.org/book/searching-for-the-spirit-of-spring?bookLang=4846240843956224",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "dcca3761-85b1-4c31-b8f2-b5bedeb73e16",
+    "revision": 1,
+    "status": "draft",
+    "sha": "65e574ae920cbc4cbcc5fb827065bfcf780a0e4ffe50461f6d388c458eca7c5d",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 14,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 14,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -12484,7 +12762,7 @@
     "id": "4ed55cdf-63c4-4fb2-a018-ab0bd6546800",
     "revision": 1,
     "status": "draft",
-    "sha": "fda05a0ba3652478735dd73842b9a5ca243a90717ed59a13e50e09826ae7dc20",
+    "sha": "03666d5fa7dd3b2aa3d2e3b1d31316251d8011b8dd16a2b865e5d4ec8c8d6c76",
     "release": "prod",
     "approved_revisions": []
    },
@@ -12853,23 +13131,25 @@
    },
    "bundle": {
     "id": "e87560ec-7008-4864-9780-8cf7fe9c460f",
-    "revision": 2,
-    "status": "draft",
-    "sha": "c3e666317c999b2bf266729668e3357ffe43a60694e8a8249d2763f7ca8c22d3",
+    "revision": 3,
+    "status": "approved",
+    "sha": "0790b3b9e45fb229aff53ddadb69791354821c8b86efaf99e36886a6cd0e6a9c",
     "release": "prod",
-    "approved_revisions": []
+    "approved_revisions": [
+     3
+    ]
    },
    "level": 3,
    "wordless": false,
    "narration": {
-    "entries": 9,
-    "pages": 8,
+    "entries": 13,
+    "pages": 12,
     "expected_pages": 12,
-    "complete": false
+    "complete": true
    },
    "narration_v2": {
     "sentences": 26,
-    "clear": 20,
+    "clear": 26,
     "story": 5
    },
    "page_words": 12,
@@ -12895,11 +13175,11 @@
     "first": null
    },
    "today_book": {
-    "development": false,
-    "production": false,
+    "development": true,
+    "production": true,
     "if_approved": {
-     "ok": false,
-     "blocker": "page_without_narration"
+     "ok": true,
+     "blocker": null
     }
    },
    "other_work": [
@@ -13228,7 +13508,7 @@
     "id": "0923adf6-72fd-44e3-90de-a2fa677ed3ed",
     "revision": 1,
     "status": "draft",
-    "sha": "4386c62de5453118fa0cea961546ae4ee481081b3b419b72df992f464f056268",
+    "sha": "2b91dccfd0af497ac93a96d1920e255ae7aec6d252dcb4df52727233c6931015",
     "release": "prod",
     "approved_revisions": []
    },
@@ -14680,7 +14960,7 @@
     "id": "65192a85-bdea-43dc-9566-b6e8e819618f",
     "revision": 1,
     "status": "draft",
-    "sha": "90b5d7010d9bdce4a06f8de5036ae2939aa483340e527b2815610da9489ecb50",
+    "sha": "faa34595569b649a2415ebad294fd5f1dc75d97036468276b42a46377f8bfa4f",
     "release": "prod",
     "approved_revisions": []
    },
@@ -15119,7 +15399,7 @@
     "id": "4b884d55-3ca5-4877-af53-d18b22387ad4",
     "revision": 2,
     "status": "draft",
-    "sha": "a6c2b227e1390708bfb5d8b14177a14a3c613b6e079c1d572d89d47cbd444ff0",
+    "sha": "4061ac1ab55ee3f92c1962393a7ce143120dd176ba7f880be79525eea2c30426",
     "release": "prod",
     "approved_revisions": []
    },
@@ -15236,6 +15516,78 @@
    "question_text": true
   },
   {
+   "bookId": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+   "title": "Mme Maneo\\'s Pumpkin",
+   "source": "african_storybook",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 13,
+   "text_pages": 13,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=10674",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "103d77b4-e703-41d0-9945-0b63fb1a84dd",
+    "revision": 1,
+    "status": "draft",
+    "sha": "e3c9a19bf8fafad31317a4e385e189ce78f2baeac06f69eb601e0b64839e6f7f",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 4,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 13,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 13,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
    "title": "Tell Me, What is a Drone?",
    "source": "storyweaver",
@@ -15261,11 +15613,13 @@
    },
    "bundle": {
     "id": "5b71f99b-837e-4ee6-bc66-a3e71edd9870",
-    "revision": 2,
-    "status": "draft",
-    "sha": "28c421a9b678c9eaf23a93983b58d86488b58b7ade247924bbfd642cfc5a258b",
+    "revision": 3,
+    "status": "approved",
+    "sha": "75ae9010d490384e534954904e01cf192a783995d7e44040ce341556be7f6b92",
     "release": "prod",
-    "approved_revisions": []
+    "approved_revisions": [
+     3
+    ]
    },
    "level": 3,
    "wordless": false,
@@ -15303,8 +15657,8 @@
     "first": null
    },
    "today_book": {
-    "development": false,
-    "production": false,
+    "development": true,
+    "production": true,
     "if_approved": {
      "ok": true,
      "blocker": null
@@ -15560,7 +15914,7 @@
     "id": "ec7ad4f8-5542-4b26-8938-fbfaa0de36d1",
     "revision": 1,
     "status": "draft",
-    "sha": "153254d07be8f5253282443296323b1ebe7a539ca8790c4548cfd06fb70a6f77",
+    "sha": "7ff74f2c5a3d2384cac5e83b8a0cc1acc1736629f8de6e10fd1ce4b03bf8a200",
     "release": "prod",
     "approved_revisions": []
    },
@@ -15574,6 +15928,78 @@
    },
    "narration_v2": null,
    "page_words": 15,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+   "title": "Grandma\\'s bananas",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "생활",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 10,
+   "text_pages": 10,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=2094",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "4909c7d1-6fea-412f-a379-573e6ce54ec7",
+    "revision": 1,
+    "status": "draft",
+    "sha": "17d1b20d47287e65ebb4fa4baff2882b3646e022ac9fb5f0c420ef46dc0a10fc",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 10,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 10,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -16810,7 +17236,7 @@
     "id": "0f5eb833-d7ab-4a8c-a798-4677fbf0e7d3",
     "revision": 1,
     "status": "draft",
-    "sha": "a897382ecc1e3ec964d676fe8e399f3cc61b5668ef0493ff89817bcc8edc40cb",
+    "sha": "f48c799869bc88332ecaf88320e5167f154d1fdb050803388c5e4ca030fea891",
     "release": "prod",
     "approved_revisions": []
    },
@@ -17117,6 +17543,78 @@
    },
    "narration_v2": null,
    "page_words": 4,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+   "title": "Share it fair!",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": true,
+   "shelf": "과학·자연",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 16,
+   "text_pages": 15,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=16510",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "62a26953-6a88-44e2-aee9-1cf7e655375c",
+    "revision": 1,
+    "status": "draft",
+    "sha": "820471bc65593e8d188d19940afd6468177d4075d987b4e585904eba94729150",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 15,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 15,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -17895,7 +18393,7 @@
     "id": "a10cc320-97b9-4d39-9b7f-273d6d5e76b3",
     "revision": 1,
     "status": "draft",
-    "sha": "194c6f3eb5940d092e106699542a0da1ef3a70f2286e67b42ebf70bcd8691f0c",
+    "sha": "f6c1c898005b9a217c60f15497c90bf22d1e0c6f6eb027335adb60ff7160dd14",
     "release": "prod",
     "approved_revisions": []
    },
@@ -18257,7 +18755,7 @@
     "id": "fb350d04-3787-49c2-8da5-0f16b7835ae6",
     "revision": 2,
     "status": "draft",
-    "sha": "88ca9ec7435128cb73922242466e41283272c288a342092c47037140eb6fa57e",
+    "sha": "018dab0089a89a8077a238e454df0610b9fb7813d6eed30b6b393087602f7a6e",
     "release": "prod",
     "approved_revisions": []
    },
@@ -18415,6 +18913,78 @@
    },
    "narration_v2": null,
    "page_words": 14,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "87db475d-762b-438f-9d68-6400b248008a",
+   "title": "King of the birds",
+   "source": "african_storybook",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 12,
+   "text_pages": 12,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=920",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "517ca813-41e6-4711-ad20-6223d16bcb18",
+    "revision": 1,
+    "status": "draft",
+    "sha": "931cfc8f0da00090be8abf761f305dc315116e515638abd6ef4d7134d13b4bf9",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 4,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 12,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 12,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -20862,7 +21432,7 @@
     "id": "1e98298f-c547-4e25-86d3-2496cec3cada",
     "revision": 1,
     "status": "draft",
-    "sha": "7f43f8c9a870d16ebb5b6235837010efcd85130440c8a840fbb421e09a3300b6",
+    "sha": "4b4eed6fca9f583b827ee697d245ad15c05319253d3fe2c5ac84ce6ec18e9551",
     "release": "prod",
     "approved_revisions": []
    },
@@ -21123,6 +21693,78 @@
    "question_text": true
   },
   {
+   "bookId": "99444b9e-34de-4c72-b02f-f07fceb41853",
+   "title": "Lynne\\'s birthday surprise",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": true,
+   "shelf": "생활",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 16,
+   "text_pages": 16,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=20158",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "4f0a1c1c-4a36-411f-ac06-065d071e8d65",
+    "revision": 1,
+    "status": "draft",
+    "sha": "49576834151bb1f107f88d039b725c3e2f3c8ea357662f2bd6818351d581f9c2",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 16,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 16,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
    "title": "A Book for Puchku",
    "source": "lets_read",
@@ -21294,7 +21936,7 @@
     "id": "fa403f39-21e8-4bb1-908a-7fbefdfab27d",
     "revision": 2,
     "status": "draft",
-    "sha": "5494f3a060a64488ec85cc87a510196cece322fa97dcd502dfda1e15eee72d79",
+    "sha": "950d4292cfe2068446711bfb81e4b973cd054aa085ecd6d809899978e6e3f654",
     "release": "prod",
     "approved_revisions": []
    },
@@ -21308,6 +21950,78 @@
    },
    "narration_v2": null,
    "page_words": 8,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+   "title": "The King of Mkolokolo",
+   "source": "lets_read",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 14,
+   "text_pages": 14,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.letsreadasia.org/book/the-king-of-mkolokolo?bookLang=4846240843956224",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "354b1b85-2df2-47c3-bfa0-29a4bb69bfda",
+    "revision": 1,
+    "status": "draft",
+    "sha": "bfb4b90155da2fd391e238657d1c4c7202d33db7bc68f50c3ca59bfdae95d7c0",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 4,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 14,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 14,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -22001,6 +22715,78 @@
    "question_text": true
   },
   {
+   "bookId": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+   "title": "Little Jojo\\'s long tall tale",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 16,
+   "text_pages": 16,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=19923",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "0bd08f1d-7692-4b3c-93ea-6ff4d1faa4e6",
+    "revision": 1,
+    "status": "draft",
+    "sha": "2a1bb1d1e3975528b22c4273c8c444d7198c471c0abf2b50655b34fc60af3bda",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 16,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 16,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
    "title": "The Dream Pillow",
    "source": "book_dash",
@@ -22100,21 +22886,21 @@
     "id": "f600de16-8489-4a52-9f40-d0c9c1194d23",
     "revision": 2,
     "status": "draft",
-    "sha": "666d90c5a37a97b0bd32082990632139d8df242f8ce7122c38c0a65f27d2f5b8",
+    "sha": "b3b4341ccdb1e7caaefdf916eaf1ddf0d1758ccc1a25364202be33de91755db5",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 3,
    "wordless": false,
    "narration": {
-    "entries": 1,
-    "pages": 1,
+    "entries": 3,
+    "pages": 3,
     "expected_pages": 11,
     "complete": false
    },
    "narration_v2": {
     "sentences": 22,
-    "clear": 5,
+    "clear": 7,
     "story": 3
    },
    "page_words": 11,
@@ -22325,7 +23111,7 @@
     "id": "bf15f889-3e84-4f0d-81c5-7af6063ed984",
     "revision": 1,
     "status": "draft",
-    "sha": "7d240415a211358208d62b0c41b664b1b3aa649a517d5a4c031635b22f500acb",
+    "sha": "b59ffb1b97249b5acc167c8dd2ab494ce0f91e7d110b7f1f59815342b70f9ac1",
     "release": "prod",
     "approved_revisions": []
    },
@@ -22469,7 +23255,7 @@
     "id": "f6b43710-30ff-47a4-af80-952a1e61f20c",
     "revision": 1,
     "status": "draft",
-    "sha": "b3179fc866ba12d18c6f96818ae4f7343893b6f9251311c34a577d839d92e5cd",
+    "sha": "a291755ed84a6ce1133248c6b1a0595d17e8d713296791232d79ff0c5249e1bc",
     "release": "prod",
     "approved_revisions": []
    },
@@ -22627,6 +23413,78 @@
    },
    "narration_v2": null,
    "page_words": 13,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+   "title": "How Stories Came to People",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 12,
+   "text_pages": 12,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=1943",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "6700087f-3657-4365-905a-b767fad9cd02",
+    "revision": 1,
+    "status": "draft",
+    "sha": "3dc8479cfd2fbee79f21091aade536eb74da85ac38ed9856d3ec44ff12fe9adb",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 12,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 12,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -22906,7 +23764,7 @@
     "id": "ee2b0097-72af-4acc-b1f5-ee97d9f8e082",
     "revision": 1,
     "status": "draft",
-    "sha": "eb62a5e2c10866b1e97d622d25dc1f175da10faac7fcd294dae1f23c67234c2f",
+    "sha": "797206ba1690173a11c55b0f4e6bcd8234271bbcf9ab4e57d9c69165ee701c94",
     "release": "prod",
     "approved_revisions": []
    },
@@ -23050,7 +23908,7 @@
     "id": "de196647-1f1c-44fc-a2a5-12d36667973c",
     "revision": 1,
     "status": "draft",
-    "sha": "e20912c659ea58d93e335e61530e581b9c91a28b1966ebbac0cad3b65397a71d",
+    "sha": "fa6efb9f0701fe5733445312e3c2dd55dfcddc66f4b360d2d6f2e5f94dd7f5bb",
     "release": "prod",
     "approved_revisions": []
    },
@@ -23410,7 +24268,7 @@
     "id": "914f496a-540d-4f19-aa41-8d40044ccf61",
     "revision": 1,
     "status": "draft",
-    "sha": "ad0659d8b9ed1676d711bae239a3e28faed5262cc1481020f91c4658672c169d",
+    "sha": "ce3785d00c82692b5b68aa543ef99c92d97a9fa7f70af6a0a33011a55566367e",
     "release": "prod",
     "approved_revisions": []
    },
@@ -23626,24 +24484,26 @@
    },
    "bundle": {
     "id": "6f5f8351-49c3-4a83-94c0-49b5a477542b",
-    "revision": 3,
-    "status": "draft",
-    "sha": "a527b0a5ab7ccf3efd557c03315a680f803ef5f3dee61b5110395bfbc2e9f715",
+    "revision": 4,
+    "status": "approved",
+    "sha": "f0794d1742ef236175418dc0f171abe1c2ec08362bcedc7f43b022f475c59ac6",
     "release": "prod",
-    "approved_revisions": []
+    "approved_revisions": [
+     4
+    ]
    },
    "level": 3,
    "wordless": false,
    "narration": {
-    "entries": 10,
-    "pages": 8,
+    "entries": 14,
+    "pages": 12,
     "expected_pages": 12,
-    "complete": false
+    "complete": true
    },
    "narration_v2": {
     "sentences": 24,
-    "clear": 18,
-    "story": 13
+    "clear": 24,
+    "story": 20
    },
    "page_words": 12,
    "motto_questions": {
@@ -23668,11 +24528,11 @@
     "first": null
    },
    "today_book": {
-    "development": false,
-    "production": false,
+    "development": true,
+    "production": true,
     "if_approved": {
-     "ok": false,
-     "blocker": "page_without_narration"
+     "ok": true,
+     "blocker": null
     }
    },
    "other_work": [
@@ -23941,7 +24801,7 @@
     "id": "5133a945-0df2-45c7-aa4b-0ba77ea2c38d",
     "revision": 2,
     "status": "draft",
-    "sha": "1436d53a5e5383345f033470846b9f90ca64e71f50bf0199f222b732c0228764",
+    "sha": "04f7ba33379a0f59d44d0e719985a25bbbb07bd5fe64b982da79c5ba9f9ecc19",
     "release": "prod",
     "approved_revisions": []
    },
@@ -23955,8 +24815,8 @@
    },
    "narration_v2": {
     "sentences": 25,
-    "clear": 1,
-    "story": 2
+    "clear": 9,
+    "story": 4
    },
    "page_words": 8,
    "motto_questions": {
@@ -25509,78 +26369,6 @@
    "question_text": true
   },
   {
-   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
-   "title": "A Day Out",
-   "source": "book_dash",
-   "stage": 1,
-   "type": "story",
-   "stem": false,
-   "shelf": "생활",
-   "book_status": "ready",
-   "age_band": "kids",
-   "illustrations": 12,
-   "text_pages": 8,
-   "rights": {
-    "license": "CC BY 4.0",
-    "code_rights_ok": true,
-    "record_verdict": "pass",
-    "seed_verdict": "pass",
-    "seed_reasons": [],
-    "kr_status": "licensed",
-    "attribution": true,
-    "source_url": "https://bookdash.org/books/a-day-out/",
-    "hold": false,
-    "issues": []
-   },
-   "bundle": {
-    "id": "377f5857-fe75-4701-96cd-c0da0fb61a45",
-    "revision": 2,
-    "status": "draft",
-    "sha": "59348bbb3526a0e05332a7f2bedfccb5508b3391d379bda61a04b9e8e7a65b87",
-    "release": "prod",
-    "approved_revisions": []
-   },
-   "level": 2,
-   "wordless": false,
-   "narration": {
-    "entries": 0,
-    "pages": 0,
-    "expected_pages": 8,
-    "complete": false
-   },
-   "narration_v2": null,
-   "page_words": 8,
-   "motto_questions": {
-    "count": 0,
-    "prompt_audio": 0
-   },
-   "guide": null,
-   "picture_led": false,
-   "materials": {
-    "today": false,
-    "central": false,
-    "missing": [
-     "narration",
-     "questions"
-    ],
-    "format_issues": []
-   },
-   "basic_check": {
-    "passed": true,
-    "first": null
-   },
-   "today_book": {
-    "development": false,
-    "production": false,
-    "if_approved": {
-     "ok": false,
-     "blocker": "materials:narration+questions"
-    }
-   },
-   "other_work": [],
-   "question_text": true
-  },
-  {
    "bookId": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
    "title": "Abby and Layla",
    "source": "african_storybook",
@@ -26040,7 +26828,7 @@
     "id": "8746eac0-588b-490b-a39a-0364d1abbd80",
     "revision": 1,
     "status": "draft",
-    "sha": "ff991fbfaaeeb5dc8e33f553b84af338d850658edab0800d325d8f19cbe390c0",
+    "sha": "cb82490a564c4979ce816bb5028273dd5e3d271db01853320477bfc05ccb44b3",
     "release": "prod",
     "approved_revisions": []
    },
@@ -26203,6 +26991,78 @@
    },
    "narration_v2": null,
    "page_words": 13,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+   "title": "Refiloe and the washed chickens",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 17,
+   "text_pages": 17,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=1024",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "f588b4a9-4d22-416d-98cc-d62e91d1bd5c",
+    "revision": 1,
+    "status": "draft",
+    "sha": "9b6ed52e06ffb24293b20af9b5fac78724f761288251237dbaa38dde59b7ce61",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 17,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 17,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -27486,7 +28346,7 @@
     "id": "30870cd7-0ee5-4d49-acfd-b6e6e158e376",
     "revision": 1,
     "status": "draft",
-    "sha": "91d65d0b194c813a5891c068bca477255816c6808d1f22fcf914ff4a68c54b55",
+    "sha": "c0211655e3cbcbcfe9df38022d615b57030ce0c2dc17a56aa03fcc432b2f6277",
     "release": "prod",
     "approved_revisions": []
    },
@@ -28611,6 +29471,78 @@
    "question_text": true
   },
   {
+   "bookId": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+   "title": "Anansi and Turtle",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 10,
+   "text_pages": 10,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=40170",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "93f84426-21ec-4d15-a743-88167fd6833a",
+    "revision": 1,
+    "status": "draft",
+    "sha": "579ada43fd18e6f6fa92402564ff81993b965beaea402067799a96f16594313d",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 10,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 10,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
    "title": "There’s an alien in my house!",
    "source": "book_dash",
@@ -28782,7 +29714,7 @@
     "id": "bfeed7a4-a0ef-4797-b574-96c2fba93936",
     "revision": 1,
     "status": "draft",
-    "sha": "3399c9dba5a3778b2a371e9cbf9ed1081cfbe8f28b69c8b8d7e4552819340333",
+    "sha": "be6c22e44768aa642bdcc9989d03492bedfd47116315dfe27b31d697e5e571de",
     "release": "prod",
     "approved_revisions": []
    },
@@ -29244,6 +30176,78 @@
    },
    "narration_v2": null,
    "page_words": 12,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "d686d8c2-176f-493b-b2e4-6e9683074ea4",
+   "title": "Lion and Warthog",
+   "source": "african_storybook",
+   "stage": 3,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 16,
+   "text_pages": 16,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=10201",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "993b3faf-69b3-4d4e-8b1f-dbd81626851c",
+    "revision": 1,
+    "status": "draft",
+    "sha": "6b1f7589e7c9a6c1ee939591cc1905660cdcf3ff6dd67c5f86deb6fb062f542f",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 4,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 16,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 16,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -29939,78 +30943,6 @@
    "question_text": true
   },
   {
-   "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
-   "title": "Ga-Mohana – The Hill of Wonders",
-   "source": "book_dash",
-   "stage": 1,
-   "type": "story",
-   "stem": true,
-   "shelf": "과학·자연",
-   "book_status": "ready",
-   "age_band": "kids",
-   "illustrations": 12,
-   "text_pages": 10,
-   "rights": {
-    "license": "CC BY 4.0",
-    "code_rights_ok": true,
-    "record_verdict": "pass",
-    "seed_verdict": "pass",
-    "seed_reasons": [],
-    "kr_status": "licensed",
-    "attribution": true,
-    "source_url": "https://bookdash.org/books/ga-mohana-the-hill-of-wonders/",
-    "hold": false,
-    "issues": []
-   },
-   "bundle": {
-    "id": "d78525cd-bf64-4b54-8b8f-c004befd4a93",
-    "revision": 1,
-    "status": "draft",
-    "sha": "cba3aa0b0c20895e32e5d2b57607fa6aa5ee74a52f7b1c7d6698a2a0c64d2789",
-    "release": "prod",
-    "approved_revisions": []
-   },
-   "level": 2,
-   "wordless": false,
-   "narration": {
-    "entries": 0,
-    "pages": 0,
-    "expected_pages": 10,
-    "complete": false
-   },
-   "narration_v2": null,
-   "page_words": 10,
-   "motto_questions": {
-    "count": 0,
-    "prompt_audio": 0
-   },
-   "guide": null,
-   "picture_led": false,
-   "materials": {
-    "today": false,
-    "central": false,
-    "missing": [
-     "narration",
-     "questions"
-    ],
-    "format_issues": []
-   },
-   "basic_check": {
-    "passed": true,
-    "first": null
-   },
-   "today_book": {
-    "development": false,
-    "production": false,
-    "if_approved": {
-     "ok": false,
-     "blocker": "materials:narration+questions"
-    }
-   },
-   "other_work": [],
-   "question_text": true
-  },
-  {
    "bookId": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
    "title": "26 Letter Alphabet",
    "source": "african_storybook",
@@ -30110,7 +31042,7 @@
     "id": "af6b4e20-a5f7-45b2-9b74-404a365fc8c5",
     "revision": 1,
     "status": "draft",
-    "sha": "de2df92b628b3aed8240223af81e9ebccce07cb310600471b9cbc031642a9868",
+    "sha": "b9c4ec2cc987ee2cf778a274e1dcb7b0013e9cfff14ffa4bad4f1a469bdcaaf3",
     "release": "prod",
     "approved_revisions": []
    },
@@ -30918,7 +31850,7 @@
     "id": "87a7da7e-02d9-4fd4-b189-640e9c75c1fd",
     "revision": 1,
     "status": "draft",
-    "sha": "ce769675b9e4b7bb5d63dab62e0d190a35bf6bfe4cd491447a6e120413eba76f",
+    "sha": "3c8531c3f11595fa643d18ae453b2c344b467b58d179ce8db595d3774100ac9d",
     "release": "prod",
     "approved_revisions": []
    },
@@ -32416,78 +33348,6 @@
    "question_text": true
   },
   {
-   "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
-   "title": "I don’t want to go to sleep!",
-   "source": "book_dash",
-   "stage": 1,
-   "type": "story",
-   "stem": false,
-   "shelf": "이야기",
-   "book_status": "ready",
-   "age_band": "kids",
-   "illustrations": 12,
-   "text_pages": 10,
-   "rights": {
-    "license": "CC BY 4.0",
-    "code_rights_ok": true,
-    "record_verdict": "pass",
-    "seed_verdict": "pass",
-    "seed_reasons": [],
-    "kr_status": "licensed",
-    "attribution": true,
-    "source_url": "https://bookdash.org/books/i-dont-want-to-go-to-sleep/",
-    "hold": false,
-    "issues": []
-   },
-   "bundle": {
-    "id": "c2e3a247-a6e9-41ef-9164-cc124cbecb7a",
-    "revision": 1,
-    "status": "draft",
-    "sha": "2e9997ac0ac9aef9a23eb4996d2d06448d04f4c2c619aa92a868d1957254b1a4",
-    "release": "prod",
-    "approved_revisions": []
-   },
-   "level": 2,
-   "wordless": false,
-   "narration": {
-    "entries": 0,
-    "pages": 0,
-    "expected_pages": 10,
-    "complete": false
-   },
-   "narration_v2": null,
-   "page_words": 10,
-   "motto_questions": {
-    "count": 0,
-    "prompt_audio": 0
-   },
-   "guide": null,
-   "picture_led": false,
-   "materials": {
-    "today": false,
-    "central": false,
-    "missing": [
-     "narration",
-     "questions"
-    ],
-    "format_issues": []
-   },
-   "basic_check": {
-    "passed": true,
-    "first": null
-   },
-   "today_book": {
-    "development": false,
-    "production": false,
-    "if_approved": {
-     "ok": false,
-     "blocker": "materials:narration+questions"
-    }
-   },
-   "other_work": [],
-   "question_text": true
-  },
-  {
    "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
    "title": "Coding Is Everywhere",
    "source": "gdl",
@@ -32601,78 +33461,6 @@
    },
    "narration_v2": null,
    "page_words": 12,
-   "motto_questions": {
-    "count": 0,
-    "prompt_audio": 0
-   },
-   "guide": null,
-   "picture_led": false,
-   "materials": {
-    "today": false,
-    "central": false,
-    "missing": [
-     "narration",
-     "questions"
-    ],
-    "format_issues": []
-   },
-   "basic_check": {
-    "passed": true,
-    "first": null
-   },
-   "today_book": {
-    "development": false,
-    "production": false,
-    "if_approved": {
-     "ok": false,
-     "blocker": "materials:narration+questions"
-    }
-   },
-   "other_work": [],
-   "question_text": true
-  },
-  {
-   "bookId": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
-   "title": "Baby Giraffe and the Sun",
-   "source": "lets_read",
-   "stage": 2,
-   "type": "story",
-   "stem": true,
-   "shelf": "과학·자연",
-   "book_status": "ready",
-   "age_band": "kids",
-   "illustrations": 20,
-   "text_pages": 19,
-   "rights": {
-    "license": "CC BY 4.0",
-    "code_rights_ok": true,
-    "record_verdict": "pass",
-    "seed_verdict": "pass",
-    "seed_reasons": [],
-    "kr_status": "licensed",
-    "attribution": true,
-    "source_url": "https://www.letsreadasia.org/book/ce27f895-b20a-4fd2-b3e6-a9e725ba2da9?bookLang=4846240843956224",
-    "hold": false,
-    "issues": []
-   },
-   "bundle": {
-    "id": "3e6d2db7-c1af-4088-9c7d-b3e68759ac10",
-    "revision": 1,
-    "status": "draft",
-    "sha": "fe0e34f54535262d46e9dfd544978fa8172ed995454fb8477328623adfd425af",
-    "release": "prod",
-    "approved_revisions": []
-   },
-   "level": 3,
-   "wordless": false,
-   "narration": {
-    "entries": 0,
-    "pages": 0,
-    "expected_pages": 19,
-    "complete": false
-   },
-   "narration_v2": null,
-   "page_words": 19,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0
@@ -33723,6 +34511,78 @@
    "question_text": true
   },
   {
+   "bookId": "f097d5f0-5479-4106-a53c-73503b9262e4",
+   "title": "Counting cabbages",
+   "source": "african_storybook",
+   "stage": 3,
+   "type": "story",
+   "stem": true,
+   "shelf": "과학·자연",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 16,
+   "text_pages": 15,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=19421",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "d228aee2-35e7-4a96-94ef-2f65abc5f9a5",
+    "revision": 1,
+    "status": "draft",
+    "sha": "6515f055a600ae69b8485bf6d05f53eebc955ed106536fc0f45ce20d6a9f3167",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 4,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 15,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 15,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
    "title": "Animals we saw",
    "source": "african_storybook",
@@ -34329,7 +35189,7 @@
     "id": "10066ae6-80a4-41a6-b7fc-b3a7bce3651f",
     "revision": 1,
     "status": "draft",
-    "sha": "244536e23a08d8ed8debc395b5d3df62477ada8e64c64c29d331c5123d36f696",
+    "sha": "f784ce8ab51dec2b7169833f8d11d5c6e01cf61b0c4bbae471b876abcc848082",
     "release": "prod",
     "approved_revisions": []
    },
@@ -34662,6 +35522,78 @@
    "question_text": true
   },
   {
+   "bookId": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+   "title": "Anansi, the Crows, and the Crocodiles",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 11,
+   "text_pages": 11,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=1946",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "e1d9db38-8adc-417a-98ac-b4b99bc53654",
+    "revision": 1,
+    "status": "draft",
+    "sha": "5e74c87c931874579231f8dc5dbbbbe0c4a71b73628dccab17800658b24b81e1",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 11,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 11,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
    "bookId": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
    "title": "The Ok Om Bok Festival",
    "source": "lets_read",
@@ -34919,6 +35851,78 @@
    },
    "narration_v2": null,
    "page_words": 8,
+   "motto_questions": {
+    "count": 0,
+    "prompt_audio": 0
+   },
+   "guide": null,
+   "picture_led": false,
+   "materials": {
+    "today": false,
+    "central": false,
+    "missing": [
+     "narration",
+     "questions"
+    ],
+    "format_issues": []
+   },
+   "basic_check": {
+    "passed": true,
+    "first": null
+   },
+   "today_book": {
+    "development": false,
+    "production": false,
+    "if_approved": {
+     "ok": false,
+     "blocker": "materials:narration+questions"
+    }
+   },
+   "other_work": [],
+   "question_text": true
+  },
+  {
+   "bookId": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+   "title": "Eagle\\'s needle",
+   "source": "african_storybook",
+   "stage": 4,
+   "type": "story",
+   "stem": false,
+   "shelf": "이야기",
+   "book_status": "ready",
+   "age_band": "kids",
+   "illustrations": 6,
+   "text_pages": 6,
+   "rights": {
+    "license": "CC BY 4.0",
+    "code_rights_ok": true,
+    "record_verdict": "pass",
+    "seed_verdict": "pass",
+    "seed_reasons": [],
+    "kr_status": "licensed",
+    "attribution": true,
+    "source_url": "https://www.africanstorybook.org/read/readbook.php?id=19260",
+    "hold": false,
+    "issues": []
+   },
+   "bundle": {
+    "id": "916fbffb-de17-476a-b83f-1fa80ff94382",
+    "revision": 1,
+    "status": "draft",
+    "sha": "3bdb87c5318153eeb48d8395f29704f5d02844524945a3bafa3468acf86eebfc",
+    "release": "prod",
+    "approved_revisions": []
+   },
+   "level": 5,
+   "wordless": false,
+   "narration": {
+    "entries": 0,
+    "pages": 0,
+    "expected_pages": 6,
+    "complete": false
+   },
+   "narration_v2": null,
+   "page_words": 6,
    "motto_questions": {
     "count": 0,
     "prompt_audio": 0

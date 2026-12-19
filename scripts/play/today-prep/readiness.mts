@@ -55,8 +55,8 @@ const OTHER_WORK = {
   fruit: new Set(['1b061424-e11b-4b1b-955c-c09efff60681']),
 }
 // 영어 질문 글(무료 준비 재료) — 질문 형식이 질문 소리를 요구해 꾸러미에 못 넣고 검수 반영된 슬라이스 파일에만 있다(integrate.mts).
-// 슬라이스 항목 중 skipped_reason·replace_candidate 없고 질문 3개인 책 = 질문 글 준비됨. s5 는 독립 검수(aa31bdf7e) 반영 뒤 포함.
-const QUESTION_SLICES = ['s1a', 's1b', 's2a', 's2b', 's3', 's4', 's5']
+// 슬라이스 항목 중 skipped_reason·replace_candidate 없고 질문 3개인 책 = 질문 글 준비됨. s6 는 독립 검수(41329b610) 반영 뒤 포함.
+const QUESTION_SLICES = ['s1a', 's1b', 's2a', 's2b', 's3', 's4', 's5', 's6']
 const QUESTION_TEXT = new Set<string>(QUESTION_SLICES.flatMap((s) => (readJson(`scripts/play/today-prep/20261219/${s}.json`).items as { bookId: string; questions?: unknown[]; skipped_reason?: string; replace_candidate?: unknown }[])
   .filter((it) => !it.skipped_reason && !it.replace_candidate && it.questions?.length === 3).map((it) => it.bookId)))
 
@@ -253,7 +253,7 @@ async function main() {
     })),
   }
   const out = {
-    generated_at: new Date().toISOString(), generator: 'scripts/play/today-prep/readiness.mts', review: 'ai_review', ai_model: 'claude-opus-5-5',
+    generated_at: new Date().toISOString(), generator: 'scripts/play/today-prep/readiness.mts', review: 'ai_review', ai_model: arg('ai-model') ?? 'claude-opus-5-5',
     note: '읽기 전용 실측. today_book.development/production = loadTodayBookShelf 와 같은 규칙(approved 최신 개정 + 개발 발행 필터 + bundleToTodayBook). if_approved = 최신 꾸러미를 승인했다고 가정했을 때 재료 관문만 본 결과(승인 아님).',
     summary, items: rows,
   }

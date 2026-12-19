@@ -1,0 +1,472 @@
+{
+ "generated_at": "2026-12-19T14:57:18.722Z",
+ "generator": "scripts/play/today-prep/integrate.mts",
+ "review": "ai_review",
+ "ai_model": "GPT-6",
+ "note": "무료 재료를 개발 초안 꾸러미에 연결(draft 만 · revision 유지 · sha 조건 갱신). 승인·제출·발행 없음. 백업은 .local/today-prep-integrate-20261219/backup.jsonl(저장소 밖).",
+ "summary": {
+  "mode": "COMMIT",
+  "items": 20,
+  "update": 20,
+  "written": 20,
+  "update_with_sha_drift": 0,
+  "skip_by_reason": {},
+  "added_keys": {
+   "page_words": 20,
+   "retell": 20,
+   "patterns": 20,
+   "allowed_sentences": 20,
+   "guardian": 20
+  },
+  "kept_existing": {},
+  "kept_existing_differs": {},
+  "by_slice": {
+   "s6": 20
+  },
+  "not_inserted": {
+   "motto_questions": "질문 소리(promptAudio) 필수 형식 — 글 전용 칸 없음. 영어 질문 글은 슬라이스 파일에 남김(유료 질문 소리 제작 입력)."
+  }
+ },
+ "rows": [
+  {
+   "bookId": "99444b9e-34de-4c72-b02f-f07fceb41853",
+   "title": "Lynne\\'s birthday surprise",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "595466414da0b428fef6e14e1987202a40ad8d014d683a454e67b9c0aed107a2",
+   "bundle_id": "4f0a1c1c-4a36-411f-ac06-065d071e8d65",
+   "revision": 1,
+   "before_sha": "595466414da0b428fef6e14e1987202a40ad8d014d683a454e67b9c0aed107a2",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "49576834151bb1f107f88d039b725c3e2f3c8ea357662f2bd6818351d581f9c2",
+   "written": true
+  },
+  {
+   "bookId": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+   "title": "Share it fair!",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "c0b078bbaac389acc1992071e7053b5f58b426328ec0b65abb1fb86767816863",
+   "bundle_id": "62a26953-6a88-44e2-aee9-1cf7e655375c",
+   "revision": 1,
+   "before_sha": "c0b078bbaac389acc1992071e7053b5f58b426328ec0b65abb1fb86767816863",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "820471bc65593e8d188d19940afd6468177d4075d987b4e585904eba94729150",
+   "written": true
+  },
+  {
+   "bookId": "3ac32861-1a32-44d2-ac2d-829590c8855c",
+   "title": "Thimba to the rescue!",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "0e5d1fa21698750ef28c919bac58de53dfa61f6b0f4fbfd25661226d553d95b4",
+   "bundle_id": "ec73b43b-d72f-4923-932f-4d771d773b03",
+   "revision": 1,
+   "before_sha": "0e5d1fa21698750ef28c919bac58de53dfa61f6b0f4fbfd25661226d553d95b4",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "907109301b169133e3bde65d6d59e372e574a152e668896bc27e4e61a5b6ba9b",
+   "written": true
+  },
+  {
+   "bookId": "0415e553-45f7-49aa-8fd5-a22e47cf60ff",
+   "title": "Aku the Sun Maker",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "26963b93a0f9622a95e7141c34c7b8b82d53818b66677128011c60f7da223801",
+   "bundle_id": "6f48f187-ce6c-4d0c-8c34-3de066a3fc8c",
+   "revision": 1,
+   "before_sha": "26963b93a0f9622a95e7141c34c7b8b82d53818b66677128011c60f7da223801",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "4b9db69d9a5bce0dbda85a47ba4e6ba362129a1a4523b2835bb2d5d6c65b4a21",
+   "written": true
+  },
+  {
+   "bookId": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+   "title": "Anansi and Turtle",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "0c4940a694293b890f7489c24d496df7bb71b6397f67d5269882d8107ce089a5",
+   "bundle_id": "93f84426-21ec-4d15-a743-88167fd6833a",
+   "revision": 1,
+   "before_sha": "0c4940a694293b890f7489c24d496df7bb71b6397f67d5269882d8107ce089a5",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "579ada43fd18e6f6fa92402564ff81993b965beaea402067799a96f16594313d",
+   "written": true
+  },
+  {
+   "bookId": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+   "title": "Anansi and wisdom",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "429da1787f1a454c634070ff406ee0a4bd4224fb46460017a674b0f7046908dd",
+   "bundle_id": "404cf316-2fcf-4904-849c-732af8623f52",
+   "revision": 1,
+   "before_sha": "429da1787f1a454c634070ff406ee0a4bd4224fb46460017a674b0f7046908dd",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "76a109936622087489ab53b06c42683a45ac7ef74ced66fb68753e8812b59492",
+   "written": true
+  },
+  {
+   "bookId": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+   "title": "Anansi, the Crows, and the Crocodiles",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "4305038292aa380d73a3459299d869d81f073029b5a8b16c1486994d85716255",
+   "bundle_id": "e1d9db38-8adc-417a-98ac-b4b99bc53654",
+   "revision": 1,
+   "before_sha": "4305038292aa380d73a3459299d869d81f073029b5a8b16c1486994d85716255",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "5e74c87c931874579231f8dc5dbbbbe0c4a71b73628dccab17800658b24b81e1",
+   "written": true
+  },
+  {
+   "bookId": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+   "title": "Eagle\\'s needle",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "5f9c41ef9b8ec2c3183685054306e10fd8f440e1a5d294377abf9c76803ce850",
+   "bundle_id": "916fbffb-de17-476a-b83f-1fa80ff94382",
+   "revision": 1,
+   "before_sha": "5f9c41ef9b8ec2c3183685054306e10fd8f440e1a5d294377abf9c76803ce850",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "3bdb87c5318153eeb48d8395f29704f5d02844524945a3bafa3468acf86eebfc",
+   "written": true
+  },
+  {
+   "bookId": "f097d5f0-5479-4106-a53c-73503b9262e4",
+   "title": "Counting cabbages",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "3387c2aeb0fc1975e3c45c664074572f06e8e21cc7dd908d406adb6a3d3b714a",
+   "bundle_id": "d228aee2-35e7-4a96-94ef-2f65abc5f9a5",
+   "revision": 1,
+   "before_sha": "3387c2aeb0fc1975e3c45c664074572f06e8e21cc7dd908d406adb6a3d3b714a",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "6515f055a600ae69b8485bf6d05f53eebc955ed106536fc0f45ce20d6a9f3167",
+   "written": true
+  },
+  {
+   "bookId": "0dce36b7-d02a-4e41-9703-6016b14447e1",
+   "title": "Hen and Eagle",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "4732227d111218893d6c7e42327679f2b4de5ec10d4c1a5908f172479e8cc966",
+   "bundle_id": "c7130e22-0c93-467b-9ea2-b34d1c8e8cb7",
+   "revision": 1,
+   "before_sha": "4732227d111218893d6c7e42327679f2b4de5ec10d4c1a5908f172479e8cc966",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "b36285c4e78d95edba116ba0394680d8f22715185ae884f31c3b16211f46cd4e",
+   "written": true
+  },
+  {
+   "bookId": "87db475d-762b-438f-9d68-6400b248008a",
+   "title": "King of the birds",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "55d540913e03ee95ae3af504aeadaffb759b6ed8028551714f89d0ab51d2c008",
+   "bundle_id": "517ca813-41e6-4711-ad20-6223d16bcb18",
+   "revision": 1,
+   "before_sha": "55d540913e03ee95ae3af504aeadaffb759b6ed8028551714f89d0ab51d2c008",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "931cfc8f0da00090be8abf761f305dc315116e515638abd6ef4d7134d13b4bf9",
+   "written": true
+  },
+  {
+   "bookId": "d686d8c2-176f-493b-b2e4-6e9683074ea4",
+   "title": "Lion and Warthog",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "17984d7ca53abc636bee1413e9e0f455fa1609b8dabedf0213275f939c47016e",
+   "bundle_id": "993b3faf-69b3-4d4e-8b1f-dbd81626851c",
+   "revision": 1,
+   "before_sha": "17984d7ca53abc636bee1413e9e0f455fa1609b8dabedf0213275f939c47016e",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "6b1f7589e7c9a6c1ee939591cc1905660cdcf3ff6dd67c5f86deb6fb062f542f",
+   "written": true
+  },
+  {
+   "bookId": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+   "title": "Mme Maneo\\'s Pumpkin",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "0add9efe86d28d29588392e274ffef454741662e8d9a60aae61f5922d84ceb82",
+   "bundle_id": "103d77b4-e703-41d0-9945-0b63fb1a84dd",
+   "revision": 1,
+   "before_sha": "0add9efe86d28d29588392e274ffef454741662e8d9a60aae61f5922d84ceb82",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "e3c9a19bf8fafad31317a4e385e189ce78f2baeac06f69eb601e0b64839e6f7f",
+   "written": true
+  },
+  {
+   "bookId": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+   "title": "The King of Mkolokolo",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "a523823fb0065d8a8981fd5a337f05a4b54a9f6a03ae25f58f0f0c7daf87ee40",
+   "bundle_id": "354b1b85-2df2-47c3-bfa0-29a4bb69bfda",
+   "revision": 1,
+   "before_sha": "a523823fb0065d8a8981fd5a337f05a4b54a9f6a03ae25f58f0f0c7daf87ee40",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "bfb4b90155da2fd391e238657d1c4c7202d33db7bc68f50c3ca59bfdae95d7c0",
+   "written": true
+  },
+  {
+   "bookId": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+   "title": "Grandma\\'s bananas",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "2b82fdd9522061a3ca84b074971b75272b3d789233e3d2fa8897bb9ae038a205",
+   "bundle_id": "4909c7d1-6fea-412f-a379-573e6ce54ec7",
+   "revision": 1,
+   "before_sha": "2b82fdd9522061a3ca84b074971b75272b3d789233e3d2fa8897bb9ae038a205",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "17d1b20d47287e65ebb4fa4baff2882b3646e022ac9fb5f0c420ef46dc0a10fc",
+   "written": true
+  },
+  {
+   "bookId": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+   "title": "How Stories Came to People",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "a4ed1236748f0d1b15b8af662e562ff26e1814f7ec75b93110f22bc3b70d9157",
+   "bundle_id": "6700087f-3657-4365-905a-b767fad9cd02",
+   "revision": 1,
+   "before_sha": "a4ed1236748f0d1b15b8af662e562ff26e1814f7ec75b93110f22bc3b70d9157",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "3dc8479cfd2fbee79f21091aade536eb74da85ac38ed9856d3ec44ff12fe9adb",
+   "written": true
+  },
+  {
+   "bookId": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+   "title": "How Zebra got his stripes",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "44f4b24861e04190aaa7e12da68348516b800afcd3db6a3d47e027985554557b",
+   "bundle_id": "4f2a0343-0bbb-4c12-9dd1-c8956ff1def0",
+   "revision": 1,
+   "before_sha": "44f4b24861e04190aaa7e12da68348516b800afcd3db6a3d47e027985554557b",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "c01c9c960df5d1ff0ca5174325a0135546c703dc7adaae33c8ded52f95e60f7b",
+   "written": true
+  },
+  {
+   "bookId": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+   "title": "Little Jojo\\'s long tall tale",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "1e59e52ead6449c75bbb616ff75dd7805b31cb235b21a10c3ea0f4b570fe78c6",
+   "bundle_id": "0bd08f1d-7692-4b3c-93ea-6ff4d1faa4e6",
+   "revision": 1,
+   "before_sha": "1e59e52ead6449c75bbb616ff75dd7805b31cb235b21a10c3ea0f4b570fe78c6",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "2a1bb1d1e3975528b22c4273c8c444d7198c471c0abf2b50655b34fc60af3bda",
+   "written": true
+  },
+  {
+   "bookId": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+   "title": "Refiloe and the washed chickens",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "3655d9463ba3adc071171d4939ef7b1f199d64671c7ea251cbdd8f139f10ce00",
+   "bundle_id": "f588b4a9-4d22-416d-98cc-d62e91d1bd5c",
+   "revision": 1,
+   "before_sha": "3655d9463ba3adc071171d4939ef7b1f199d64671c7ea251cbdd8f139f10ce00",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "9b6ed52e06ffb24293b20af9b5fac78724f761288251237dbaa38dde59b7ce61",
+   "written": true
+  },
+  {
+   "bookId": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+   "title": "Searching for the Spirit of Spring",
+   "slice": "s6",
+   "action": "update",
+   "sha_in_slice": "1ab1b2721eec4e974d408546cd86985f79a5e0516b5d0d537e738d700f079099",
+   "bundle_id": "dcca3761-85b1-4c31-b8f2-b5bedeb73e16",
+   "revision": 1,
+   "before_sha": "1ab1b2721eec4e974d408546cd86985f79a5e0516b5d0d537e738d700f079099",
+   "sha_drift": false,
+   "added": [
+    "page_words",
+    "retell",
+    "patterns",
+    "allowed_sentences",
+    "guardian"
+   ],
+   "kept_existing": [],
+   "kept_differs": [],
+   "after_sha": "65e574ae920cbc4cbcc5fb827065bfcf780a0e4ffe50461f6d388c458eca7c5d",
+   "written": true
+  }
+ ]
+}
