@@ -342,6 +342,20 @@ class Authoring(unittest.TestCase):
         self.assertIn("권 전체 교차 검사", prompt)
         self.assertIn(json.dumps("2-B"), prompt)
 
+    def test_single_vote_shape_accepts_real_answers(self):
+        # Regression (real preflight 2026-12-20): the shape gate given to full-review.vote refused every answer.
+        seen = []
+        def vote(directory, secret, role, prompt, expected):
+            seen.extend(expected(r) for r in (
+                {"holds": {}, "reason": "중복 없음"}, {"holds": {"1-A": "hold: 정답 노출"}, "reason": "r"},
+                {"holds": {"9-Z": "hold: x"}, "reason": "r"}, {"holds": {"1-A": "pass?"}, "reason": "r"}, {"holds": {}}))
+            return one_vote("holds", {})
+        with patch.dict(pipeline.REVIEW, vote=vote), tempfile.TemporaryDirectory() as tmp:
+            units = [{"title": "t", **{k: {"text": "x", "answer": "A"} for k in ("1", "2")}}]
+            with patch.object(pipeline, "tasks", lambda u: [(k, {"text": "x", "answer": "A"}) for k in ("1-1", "1-2", "1-A", "1-B")]):
+                self.assertEqual(pipeline.cross(SPEC, units, Path(tmp), b"0"*32)[1], {})
+        self.assertEqual(seen, [True, True, False, False, False])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -302,17 +302,23 @@ def verify_files(folder, files):
 # Single-session checks (design v2 §3-2 minor recheck, §3-5 volume cross check). The prompt
 # is a pure function of the edition so a stored vote can be re-bound to its content.
 
-def single(vote, ids, field):
-    """Shape of one Claude vote holding {field: {id: "pass"|"hold: ..."}} or only holds."""
-    require(UUID(vote["session"]).version is not None and vote["models"] and all(
-        m.lower().startswith("claude") for m in vote["models"]) and re.fullmatch("[a-f0-9]{64}", vote["promptHash"]))
-    found = vote["result"][field]
+def _found(result, ids, field):
+    """Answer shape {field: {id: "pass"|"hold: ..."}, reason}; returns the holds."""
+    require(isinstance(result, dict) and isinstance(result.get("reason"), str))
+    found = result[field]
     require(isinstance(found, dict) and set(found) <= set(ids))
     if field == "checks":
         require(set(found) == set(ids))
     require(all(isinstance(v, str) and (v == "pass" or (v.startswith("hold:") and v[5:].strip()))
                 for v in found.values()))
     return {k: v for k, v in found.items() if v != "pass"}
+
+
+def single(vote, ids, field):
+    """One Claude vote: a real session, Claude models, a prompt hash and a valid answer."""
+    require(UUID(vote["session"]).version is not None and vote["models"] and all(
+        m.lower().startswith("claude") for m in vote["models"]) and re.fullmatch("[a-f0-9]{64}", vote["promptHash"]))
+    return _found(vote["result"], ids, field)
 
 
 def recheck_prompt(spec, items, notes):
@@ -339,8 +345,7 @@ def cross_prompt(spec, units):
 def _ask(directory, secret, role, prompt, ids, field):
     def expected(result):
         try:
-            return isinstance(result, dict) and isinstance(result.get("reason"), str) and single(
-                dict(session=str(UUID(int=1)), models=["claude"], promptHash="0"*64, result=result), ids, field) is not None
+            return _found(result, ids, field) is not None
         except (ValueError, KeyError, TypeError, AttributeError):
             return False
     directory.mkdir(exist_ok=True)
