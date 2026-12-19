@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-19T16:27:13.155Z",
+ "generated_at": "2026-12-19T22:59:23.867Z",
  "generator": "scripts/play/today-prep/readiness.mts",
  "review": "ai_review",
- "ai_model": "GPT-6",
+ "ai_model": "claude-opus-5-5",
  "note": "읽기 전용 실측. today_book.development/production = loadTodayBookShelf 와 같은 규칙(approved 최신 개정 + 개발 발행 필터 + bundleToTodayBook). if_approved = 최신 꾸러미를 승인했다고 가정했을 때 재료 관문만 본 결과(승인 아님).",
  "summary": {
   "total": {
@@ -14,10 +14,10 @@
    "bundle_not_approved": 494,
    "level_missing": 0,
    "wordless": 1,
-   "narration_none": 480,
-   "narration_incomplete": 492,
-   "narration_v2_none": 478,
-   "narration_v2_clear_incomplete": 493,
+   "narration_none": 457,
+   "narration_incomplete": 491,
+   "narration_v2_none": 453,
+   "narration_v2_clear_incomplete": 492,
    "page_words_none": 10,
    "motto_questions_lt3": 478,
    "prompt_audio_lt3": 478,
@@ -69,10 +69,10 @@
     "bundle_not_approved": 171,
     "level_missing": 0,
     "wordless": 0,
-    "narration_none": 166,
-    "narration_incomplete": 169,
-    "narration_v2_none": 165,
-    "narration_v2_clear_incomplete": 170,
+    "narration_none": 143,
+    "narration_incomplete": 168,
+    "narration_v2_none": 140,
+    "narration_v2_clear_incomplete": 169,
     "page_words_none": 4,
     "motto_questions_lt3": 165,
     "prompt_audio_lt3": 165,
@@ -179,10 +179,10 @@
     "bundle_not_approved": 119,
     "level_missing": 0,
     "wordless": 0,
-    "narration_none": 109,
-    "narration_incomplete": 118,
-    "narration_v2_none": 108,
-    "narration_v2_clear_incomplete": 119,
+    "narration_none": 95,
+    "narration_incomplete": 117,
+    "narration_v2_none": 92,
+    "narration_v2_clear_incomplete": 118,
     "page_words_none": 4,
     "motto_questions_lt3": 108,
     "prompt_audio_lt3": 108,
@@ -206,9 +206,9 @@
     "bundle_not_approved": 375,
     "level_missing": 0,
     "wordless": 1,
-    "narration_none": 371,
+    "narration_none": 362,
     "narration_incomplete": 374,
-    "narration_v2_none": 370,
+    "narration_v2_none": 361,
     "narration_v2_clear_incomplete": 374,
     "page_words_none": 6,
     "motto_questions_lt3": 370,
@@ -262,10 +262,10 @@
     "bundle_not_approved": 151,
     "level_missing": 0,
     "wordless": 0,
-    "narration_none": 139,
-    "narration_incomplete": 149,
-    "narration_v2_none": 137,
-    "narration_v2_clear_incomplete": 150,
+    "narration_none": 116,
+    "narration_incomplete": 148,
+    "narration_v2_none": 112,
+    "narration_v2_clear_incomplete": 149,
     "page_words_none": 3,
     "motto_questions_lt3": 137,
     "prompt_audio_lt3": 137,
@@ -282,9 +282,10 @@
    }
   },
   "if_approved_blockers": {
-   "materials:narration+questions": 468,
+   "materials:narration+questions": 445,
    "materials:narration+page_words+questions": 10,
    "page_without_narration": 12,
+   "materials:questions": 23,
    "ok": 7,
    "materials:narration": 2,
    "level12_clear_voice_incomplete": 1
@@ -3888,19 +3889,23 @@
     "id": "ed7d1937-5095-4839-9492-4a4b4834a0ef",
     "revision": 1,
     "status": "draft",
-    "sha": "c7d6e4eff344e6a5d98ffe92031a4310a1b7041055a5b75fafbf0d1b5f257f7d",
+    "sha": "9cb69fb5959c816cbbd593f42fbfdbf838486a8f6ccf55f1177c14387d168961",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 4,
+    "pages": 4,
     "expected_pages": 12,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 16,
+    "clear": 7,
+    "story": 0
+   },
    "page_words": 12,
    "motto_questions": {
     "count": 0,
@@ -3914,7 +3919,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -3928,7 +3932,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -3962,7 +3966,7 @@
     "id": "2cd235ff-ccce-4241-8189-5d0b6621ce28",
     "revision": 1,
     "status": "draft",
-    "sha": "e71534c05db70251fa92ef3992c2f33b3966c303642d40a5d433bfca71189ea0",
+    "sha": "6e8c42933018c79bac00fb782b1a70a1eb7d190b1eaeac52c0b04c2ce7a7f2a3",
     "release": "prod",
     "approved_revisions": []
    },
@@ -4322,19 +4326,23 @@
     "id": "7fb108b6-b133-4389-8412-84c0acb82107",
     "revision": 1,
     "status": "draft",
-    "sha": "5654b81acbff01e81000e06517d342bb89e22d5ff1452991e90a777a9d93b44b",
+    "sha": "512eeb792e6b7ee4779c3dc7c0a9396d91d9a4e471fa256d2130b7478fe85b27",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 4,
+    "pages": 4,
     "expected_pages": 8,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 9,
+    "clear": 5,
+    "story": 0
+   },
    "page_words": 8,
    "motto_questions": {
     "count": 0,
@@ -4346,7 +4354,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -4360,7 +4367,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -4538,19 +4545,23 @@
     "id": "c8cf7dc3-72ad-4d5b-9dc4-87c8b53c9cd4",
     "revision": 1,
     "status": "draft",
-    "sha": "e2509255145f8524cc5e6b57ead3e268b3378eb473e846ec7d4ada70ccc86f0a",
+    "sha": "6be485fcd08cc89cc9927f08792533b1d8dfe917e85165f492e7c904db11b64e",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 3,
+    "pages": 3,
     "expected_pages": 12,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 24,
+    "clear": 9,
+    "story": 0
+   },
    "page_words": 12,
    "motto_questions": {
     "count": 0,
@@ -4562,7 +4573,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -4576,7 +4586,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -5703,19 +5713,23 @@
     "id": "de06aac7-1555-4621-97af-c215e408ef04",
     "revision": 1,
     "status": "draft",
-    "sha": "9481759355373232fe229754e0cb625b0aed30f3acdd1780190145068e006cf9",
+    "sha": "40bf5da201c404b2016c7ec0e510b0e20389b6e67fdc1aa7f14bea32f4d6776b",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 5,
+    "pages": 5,
     "expected_pages": 8,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 8,
+    "clear": 5,
+    "story": 0
+   },
    "page_words": 8,
    "motto_questions": {
     "count": 0,
@@ -5727,7 +5741,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -5741,7 +5754,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -6207,19 +6220,23 @@
     "id": "3b2899e2-7853-40a9-ae2c-c794e5252978",
     "revision": 1,
     "status": "draft",
-    "sha": "7751aa36fe4caa3a7fe9a9f7eca8f77524e8681f4b4507c3509f660455044109",
+    "sha": "b6dc736453ac5f36918e5f72ce222875feccfe6388895bb2b40388c8ce11bd87",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 7,
+    "pages": 7,
     "expected_pages": 9,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 9,
+    "clear": 7,
+    "story": 0
+   },
    "page_words": 9,
    "motto_questions": {
     "count": 0,
@@ -6231,7 +6248,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -6245,7 +6261,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -8243,19 +8259,23 @@
     "id": "54f30f83-3128-452b-ad43-7c972dc46a98",
     "revision": 1,
     "status": "draft",
-    "sha": "12bea69f1a362fac48ddac8edc1af6de814df24fb6b72564a21cef2ebcc0e007",
+    "sha": "8d284bb7333dcc508069170f031e685b98952428ff7703f2dce8c126bbba04d7",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 11,
+    "pages": 11,
     "expected_pages": 14,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 19,
+    "clear": 16,
+    "story": 0
+   },
    "page_words": 14,
    "motto_questions": {
     "count": 0,
@@ -8267,7 +8287,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -8281,7 +8300,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -9547,7 +9566,7 @@
     "id": "f3199240-7173-4598-92be-1a7ffeb82351",
     "revision": 1,
     "status": "draft",
-    "sha": "61f3f1985069a25d1f8a42cea34f061a601d445502f88827dd627b250a6d0c5d",
+    "sha": "ff37cf51f73332eb731c4a8354489972f8a6576d47ede6c7637b978a3e40b89b",
     "release": "prod",
     "approved_revisions": []
    },
@@ -9559,7 +9578,11 @@
     "expected_pages": 8,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 16,
+    "clear": 7,
+    "story": 0
+   },
    "page_words": 8,
    "motto_questions": {
     "count": 0,
@@ -11286,19 +11309,23 @@
     "id": "24c266f2-f5f2-43f5-8114-95b6a6ce778b",
     "revision": 1,
     "status": "draft",
-    "sha": "2f02e61e54b9fb57b6780c3907225fa3142575cf4f9510037e7e6ae7e6ca513f",
+    "sha": "3db9696094c8885f169fbe0614f47fa172179551c7c72acfb37775c90a118732",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 9,
+    "pages": 9,
     "expected_pages": 9,
-    "complete": false
+    "complete": true
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 9,
+    "clear": 9,
+    "story": 0
+   },
    "page_words": 9,
    "motto_questions": {
     "count": 0,
@@ -11310,7 +11337,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -11324,7 +11350,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -12026,7 +12052,7 @@
     "id": "45836c0e-f247-4503-ab23-a3ef7c3f866d",
     "revision": 1,
     "status": "draft",
-    "sha": "cb910ee46197ee5d81e0d78d07b440b21dddd4d3f476657ae0b8d3aed9347fb1",
+    "sha": "c4895ae9012f532eb9a91d5fa85776f389a798885f1570a18feeb214e78f6d03",
     "release": "prod",
     "approved_revisions": []
    },
@@ -12674,7 +12700,7 @@
     "id": "7de271c8-1a82-4fd8-88e0-1af628a116d3",
     "revision": 1,
     "status": "draft",
-    "sha": "49d7c9728dcfbb371c65b5dc4294299856e0480ddfb56eb43d6cbd131e0da8e4",
+    "sha": "688205e394326f71bfd3a0b0fa8211aaf7f9ab759897a0e34b5a48ca8df42ce0",
     "release": "prod",
     "approved_revisions": []
    },
@@ -12973,7 +12999,7 @@
     "id": "e5fc45de-81c4-495f-8ff8-fd1df99ad87d",
     "revision": 1,
     "status": "draft",
-    "sha": "e2de9f3c76c91acbf2eadc2de15088e990fa30d83b7dd5c0d0ea764f766fcdfe",
+    "sha": "fcd5b497767ef772b73de232d35ffa909873bcbe2dba119f2eb03cb0566e9291",
     "release": "prod",
     "approved_revisions": []
    },
@@ -12985,7 +13011,11 @@
     "expected_pages": 7,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 22,
+    "clear": 9,
+    "story": 0
+   },
    "page_words": 7,
    "motto_questions": {
     "count": 0,
@@ -13344,7 +13374,7 @@
     "id": "63623a23-5a4c-4160-9062-8945c48d9e71",
     "revision": 2,
     "status": "draft",
-    "sha": "4acb84806e648af4d7c7ee2e7fddc24af128d7a792886bbd146dd3124433b477",
+    "sha": "e2191621322664181e7b14dfc01512ee98ca88d872037aa2615974267523d59a",
     "release": "dev",
     "approved_revisions": []
    },
@@ -14140,19 +14170,23 @@
     "id": "ca5f3c61-5957-4116-a78a-0803baf5af16",
     "revision": 1,
     "status": "draft",
-    "sha": "044384ba03f89c72958f6d447a153cdb7aa6bc8fc33e23dee7e14ba196dfb877",
+    "sha": "430ecd3cce41baf4386dc7b15c7a101683bc9868b6155f436832280e8aed21ad",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 7,
+    "pages": 7,
     "expected_pages": 14,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 23,
+    "clear": 9,
+    "story": 0
+   },
    "page_words": 14,
    "motto_questions": {
     "count": 0,
@@ -14164,7 +14198,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -14178,7 +14211,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -14644,19 +14677,23 @@
     "id": "09834a61-f2a1-4099-bfd5-ea9ea6a7199c",
     "revision": 3,
     "status": "draft",
-    "sha": "9bd382011b939f65153165d020bb9cb7dd19acbb507bf154a746987d230ecb2c",
+    "sha": "9956925bb58035600981eb053631c01aad36b460d91c2d4b1381b940113b77f1",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 9,
+    "pages": 9,
     "expected_pages": 10,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 10,
+    "clear": 9,
+    "story": 0
+   },
    "page_words": 10,
    "motto_questions": {
     "count": 0,
@@ -14668,7 +14705,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -14682,7 +14718,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -15376,19 +15412,23 @@
     "id": "8050bf52-8e2c-49cd-8059-c84716984a66",
     "revision": 2,
     "status": "draft",
-    "sha": "71829088a7a1fffbd662a905799640c0b705b5836f85da3a6730a61808177208",
+    "sha": "4b1f6a68d2e450f29dd6c85d4beec4a95f35563f85298668ae28d0f5e2d1c66b",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 5,
+    "pages": 5,
     "expected_pages": 15,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 31,
+    "clear": 13,
+    "story": 0
+   },
    "page_words": 15,
    "motto_questions": {
     "count": 0,
@@ -15400,7 +15440,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -15414,7 +15453,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -16555,19 +16594,23 @@
     "id": "093f6912-d886-4782-b27e-657df07b0a94",
     "revision": 1,
     "status": "draft",
-    "sha": "640cc73d5267381103dc970e56aafe2c0f1c0fa9e4b90b7ba66d5f2e3b648360",
+    "sha": "3eb6a16a7c1a154607c8ae357276b8e129f329fe520f56919ac4fae3b7071a0c",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 2,
+    "pages": 2,
     "expected_pages": 9,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 39,
+    "clear": 9,
+    "story": 0
+   },
    "page_words": 9,
    "motto_questions": {
     "count": 0,
@@ -16579,7 +16622,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -16593,7 +16635,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -16699,19 +16741,23 @@
     "id": "0a912d82-def7-4958-ae04-67d062a200e4",
     "revision": 2,
     "status": "draft",
-    "sha": "a1d5e939f5180b8b01c4bfe2b779a2e8f097d2c99624a517d19d90f4ee76241e",
+    "sha": "ea19b370cbf60a32c2e0c6002955e720c4942d6d8b6b1d072a8c9922a8ccfd73",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 10,
+    "pages": 10,
     "expected_pages": 16,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 20,
+    "clear": 13,
+    "story": 0
+   },
    "page_words": 16,
    "motto_questions": {
     "count": 0,
@@ -16723,7 +16769,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -16737,7 +16782,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -18146,19 +18191,23 @@
     "id": "97b93b5f-2d08-4769-81da-0dbafcb0f1af",
     "revision": 2,
     "status": "draft",
-    "sha": "a174073f9575de9708bcdb203cfb95aaa91c17b1e82deb0477af515e1c235c20",
+    "sha": "7d03b28b4de168fa2ca30c20a65893c874df2f4e2cb238ef26d2cafba4d084ec",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 1,
+    "pages": 1,
     "expected_pages": 11,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 14,
+    "clear": 3,
+    "story": 0
+   },
    "page_words": 11,
    "motto_questions": {
     "count": 0,
@@ -18170,7 +18219,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -18184,7 +18232,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -20967,19 +21015,23 @@
     "id": "c7025d80-b54c-4f67-abb5-db00259673c2",
     "revision": 3,
     "status": "draft",
-    "sha": "420f3e25d0cfb92d53b8a17326772fed84e6ba63ed36c42cd76e31a960b6b090",
+    "sha": "83d1a3b15e8f6f573fe0dfe6c1e3b2d70b3f761760521f3b89a2c00664f91a96",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 5,
+    "pages": 5,
     "expected_pages": 8,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 8,
+    "clear": 5,
+    "story": 0
+   },
    "page_words": 8,
    "motto_questions": {
     "count": 0,
@@ -20993,7 +21045,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -21007,7 +21058,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -21041,19 +21092,23 @@
     "id": "6cbed16f-e863-4bd2-8702-98b957a8b186",
     "revision": 1,
     "status": "draft",
-    "sha": "6d78982d9561d57097941127fd70e3e73ce48e6ba0a7824bc27e1b51c09df581",
+    "sha": "b8d182841ea217c58b04e8ae206d3375e75e2b009082ccf91bd57657ba31dc82",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 3,
+    "pages": 3,
     "expected_pages": 8,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 9,
+    "clear": 4,
+    "story": 0
+   },
    "page_words": 8,
    "motto_questions": {
     "count": 0,
@@ -21065,7 +21120,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -21079,7 +21133,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -21689,7 +21743,7 @@
     "id": "1e98298f-c547-4e25-86d3-2496cec3cada",
     "revision": 1,
     "status": "draft",
-    "sha": "f5b74328a401bdec58438a2d2e75b55c9e78912203df463f0434b07714f4dc08",
+    "sha": "2c706bcd18a39f61a7700082a7645499929e458411cfebee82eb89c42bb4ba2c",
     "release": "prod",
     "approved_revisions": []
    },
@@ -21761,19 +21815,23 @@
     "id": "43b532a8-02cd-4fcf-8bd6-518a0741930b",
     "revision": 1,
     "status": "draft",
-    "sha": "a5f42974d4cca30bc12dcd46f82ee724e9f523d6bc1d442b7ed77be829c4c029",
+    "sha": "61c3cbaa7c0145d63a981e620c4a3263b260a011dfda8c9d21f58deedf20e5f3",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 1,
+    "pages": 1,
     "expected_pages": 12,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 30,
+    "clear": 10,
+    "story": 0
+   },
    "page_words": 12,
    "motto_questions": {
     "count": 0,
@@ -21785,7 +21843,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -21799,7 +21856,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -23728,19 +23785,23 @@
     "id": "1192cd4c-0dd8-42f8-8930-d47d46d4630c",
     "revision": 1,
     "status": "draft",
-    "sha": "d9ba591bee998323f78785c5d792d2ab2986f0dd8ddd09c4e09748603ce8eaf4",
+    "sha": "95f4c91a71fae352892a5ea170ba4a77d8a12aea3c478daee9d41c33f1314428",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 6,
+    "pages": 6,
     "expected_pages": 16,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 31,
+    "clear": 17,
+    "story": 0
+   },
    "page_words": 16,
    "motto_questions": {
     "count": 0,
@@ -23752,7 +23813,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -23766,7 +23826,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -26360,19 +26420,23 @@
     "id": "5e5f22a6-8a6f-4dc7-91d4-d61cca79f180",
     "revision": 2,
     "status": "draft",
-    "sha": "05475742c12832de693e9ef8f05856a1a1ab45acbe1d0484f44bc88211c25737",
+    "sha": "ca77d05db3e4659c0121af596598e9d1ecfebc04b102f801e76b310a2e15fe28",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 1,
+    "pages": 1,
     "expected_pages": 16,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 16,
+    "clear": 1,
+    "story": 0
+   },
    "page_words": 16,
    "motto_questions": {
     "count": 0,
@@ -26384,7 +26448,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -26398,7 +26461,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -27873,19 +27936,23 @@
     "id": "e7b7c424-1a30-4b59-a14f-75287be48dbc",
     "revision": 1,
     "status": "draft",
-    "sha": "ecf957d265810b8af0af55f05680a44669624d7f3407fa7a6e5d3fed7d89da9b",
+    "sha": "ad2f5f93a5dd363008084306edc0083dd2242f545b9680ba61f3cee3b399356b",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 6,
+    "pages": 6,
     "expected_pages": 13,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 29,
+    "clear": 21,
+    "story": 0
+   },
    "page_words": 13,
    "motto_questions": {
     "count": 0,
@@ -27897,7 +27964,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -27911,7 +27977,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -28521,19 +28587,23 @@
     "id": "418b78b9-f7d1-4195-965b-85c11825b347",
     "revision": 1,
     "status": "draft",
-    "sha": "f96ba58b83b7d37b19f237f2cf4d34b1d2985165a4d63cc22ac919e4167709b1",
+    "sha": "2f7ddd33d123578382e903e8e8ac966549c9fd64c31036e3a6f18de3d92ca4b9",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 6,
+    "pages": 6,
     "expected_pages": 10,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 16,
+    "clear": 11,
+    "story": 0
+   },
    "page_words": 10,
    "motto_questions": {
     "count": 0,
@@ -28545,7 +28615,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -28559,7 +28628,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -30991,7 +31060,7 @@
     "id": "af6b4e20-a5f7-45b2-9b74-404a365fc8c5",
     "revision": 1,
     "status": "draft",
-    "sha": "b9c4ec2cc987ee2cf778a274e1dcb7b0013e9cfff14ffa4bad4f1a469bdcaaf3",
+    "sha": "eec09612a40d82cc36c532175a69d99763682ef7a0766e58d20f3e78f9bbb16e",
     "release": "prod",
     "approved_revisions": []
    },
@@ -31871,7 +31940,7 @@
     "id": "87a7da7e-02d9-4fd4-b189-640e9c75c1fd",
     "revision": 1,
     "status": "draft",
-    "sha": "3c8531c3f11595fa643d18ae453b2c344b467b58d179ce8db595d3774100ac9d",
+    "sha": "9b037b9c5ca869d0ade01ee1cee087dd72b750bcf48120343f6933412577d87e",
     "release": "prod",
     "approved_revisions": []
    },
@@ -31943,7 +32012,7 @@
     "id": "f153a9cc-7e63-41ff-8f4e-40bed69cbbf9",
     "revision": 4,
     "status": "draft",
-    "sha": "42d0d5e544c5fcab354b4f348502d1ca33126bfcc8eb2bac6b3dc42e25972e28",
+    "sha": "a94ebdfb2d8c5da0e27c0774e4c6269a79b9bc4c63d12bb6f3ac023581d2b762",
     "release": "dev",
     "approved_revisions": []
    },
@@ -33324,19 +33393,23 @@
     "id": "7df3c6ce-fdfe-40cc-ad79-36faf8ccac36",
     "revision": 1,
     "status": "draft",
-    "sha": "bd3b46c6f2607e95c7f619d5a6ee0407ff56368806c0d8854440d337982220f3",
+    "sha": "ee286b43961e70a3a58fcfad2bf334b0e6c699d5635c1f2211dc5ee14f80b0da",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 6,
+    "pages": 6,
     "expected_pages": 17,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 19,
+    "clear": 6,
+    "story": 0
+   },
    "page_words": 17,
    "motto_questions": {
     "count": 0,
@@ -33348,7 +33421,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -33362,7 +33434,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -33396,19 +33468,23 @@
     "id": "eb5d0736-1a55-45ee-9e6b-9e72cad62cee",
     "revision": 1,
     "status": "draft",
-    "sha": "346865bbdc98efd3a767740bcd4a4f7694f4d847330b7bf8ed6434eb3978f354",
+    "sha": "a2b2376d71c64d3e0c29311937fb971ed86b7de32ca9ce0a4ef1c838b7711f4f",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 1,
+    "pages": 1,
     "expected_pages": 12,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 23,
+    "clear": 1,
+    "story": 0
+   },
    "page_words": 12,
    "motto_questions": {
     "count": 0,
@@ -33420,7 +33496,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -33434,7 +33509,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
@@ -35714,19 +35789,23 @@
     "id": "8b75c212-3b8e-47d8-bf19-83246284d3fb",
     "revision": 1,
     "status": "draft",
-    "sha": "f576e0b16d94972d498e7f7741fb8bdc44fdd9ed655762a4fb6a99d1bb392b57",
+    "sha": "9ede4da1c98e397ba38486edc25bc5e90086fa9f5c6da3c28d6637164b18d50e",
     "release": "prod",
     "approved_revisions": []
    },
    "level": 2,
    "wordless": false,
    "narration": {
-    "entries": 0,
-    "pages": 0,
+    "entries": 4,
+    "pages": 4,
     "expected_pages": 8,
     "complete": false
    },
-   "narration_v2": null,
+   "narration_v2": {
+    "sentences": 8,
+    "clear": 4,
+    "story": 0
+   },
    "page_words": 8,
    "motto_questions": {
     "count": 0,
@@ -35738,7 +35817,6 @@
     "today": false,
     "central": false,
     "missing": [
-     "narration",
      "questions"
     ],
     "format_issues": []
@@ -35752,7 +35830,7 @@
     "production": false,
     "if_approved": {
      "ok": false,
-     "blocker": "materials:narration+questions"
+     "blocker": "materials:questions"
     }
    },
    "other_work": [],
