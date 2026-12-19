@@ -1,0 +1,928 @@
+{
+ "reviewer": {
+  "kind": "ai_review",
+  "ai_model": "claude-sonnet",
+  "independent_of": "claude-opus-5-5 producers"
+ },
+ "page_words_db_check": "108권 현재 DB 원문과 일치(불일치 0, 뒷장 정리 4권 포함)",
+ "items": [
+  {
+   "bookId": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "84ec641d-6266-4a10-853a-2b2608da2d21",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "5d8c292f-2cdf-414c-acab-90716d09f4ce",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "adac154e-ecad-4785-b932-da4571da49aa",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "정답 p4 그림은 한적한 도로의 초록 자동차와 걷는 두 아이로, 질문의 'busy street'(붐비는 거리)·본문 honking horns와 장면이 다름. 정답은 유일하나 그림-질문 결속이 느슨함.",
+     "fix_suggestion": "질문을 'Which picture shows a car on the road?'로 완화하거나 다른 쪽으로 교체."
+    },
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "p6 정답 그림은 침대에 누운 노년 여성(머리 붕대)으로 Adiza의 슬픔(homesickness)과 직접 연결되지 않고 아픈 모습으로 읽힐 수 있음. 오답은 모두 웃는 장면이라 정답은 가려지나 근거 약함.",
+     "fix_suggestion": "질문을 'Which picture looks sad?' 등 그림 기준으로 바꾸거나 다른 쪽 사용."
+    },
+    {
+     "field": "page_words",
+     "index": -1,
+     "problem": "본문 어휘(undeterred, excel, financial struggles, homesickness)가 초등 3단계보다 어려움.",
+     "fix_suggestion": "retell/패턴 키워드는 쉬운 낱말만 유지(현재는 대체로 양호)."
+    }
+   ]
+  },
+  {
+   "bookId": "8930eb45-b561-4949-8eef-d5e89f31137a",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "416602f2-dedd-45af-9269-b917f83817fc",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "73f7a0c5-a99e-4792-ab4c-ed2eaac9c3a1",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "5d893a79-698c-4b0e-abd2-fc7bd301c4c3",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "정답 p6·p8 그림 우하단에 'MINIMAX | Hailuo AI' 워터마크가 보임. p6은 흙더미 주변 인물 장면이라 'children at the muddy water'와 근거가 약함(어른도 보임).",
+     "fix_suggestion": "워터마크 없는 쪽으로 바꾸거나 질문을 'Which picture shows people near the river?' 정도로 완화."
+    }
+   ]
+  },
+  {
+   "bookId": "8bff431a-7376-4213-82af-94bba46c3020",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "'farming community' 정답 p1은 채소·과일 시장 가판 사진이라 p5·p8(마을 집이 보이는 사진)과도 공동체로 읽힐 수 있어 근거가 약함.",
+     "fix_suggestion": "질문을 'Which picture shows fruits and vegetables?'처럼 그림 요소 기준으로 바꾸기."
+    }
+   ]
+  },
+  {
+   "bookId": "4cd652fa-d087-4bfa-9169-36f58ab38957",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": 1,
+     "problem": "'Amara liked ___ (English/Science/football)': 본문에 좋아한 것은 English·Science·Social Studies이고 football은 '놀 수 있었다'일 뿐이라 slot 근거가 맞지 않음.",
+     "fix_suggestion": "slot을 English/Science로 제한."
+    }
+   ]
+  },
+  {
+   "bookId": "785b82a2-93bc-46e1-8b26-158411b3c29a",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "c7bd71c5-a3a1-4308-864c-78d7b4825ffd",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8d3528ac-193a-455b-a9e5-ce759074d289",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ef7302a3-bc1f-4ea7-a090-78f1ac683132",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "6158b723-82ae-464e-afd2-7ffbc479ea1d",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "dc6ec1fd-1cc1-4546-bc8c-10be2f9d56ed",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "11b79b03-08cb-4343-9306-d1367e051a48",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "50d06c38-8a96-44c3-9199-f9a828f0e548",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "죽음 주제 책인데 질문 1·2 선택지에 죽은 영양/해골(p3 쓰러져 죽는 장면, p5 해골)이 들어가 어린이에게 다소 무거움. 정답 p5도 해골 그림.",
+     "fix_suggestion": "오답에서 p3(죽는 장면) 제외하고 p1·p10 등으로 교체 검토; allowed_sentences 'The old gemsbok died.'도 필요시 완화."
+    }
+   ]
+  },
+  {
+   "bookId": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "3487bfc6-2afd-427e-a84e-3eec4d0cf887",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": 5,
+     "problem": "'The outside world is sweet.'는 본문 결론 'sweet, but also bitter'의 반쪽만 담아 사실이 왜곡됨.",
+     "fix_suggestion": "'The outside world is sweet but bitter.' 또는 문장 삭제."
+    }
+   ]
+  },
+  {
+   "bookId": "49114885-94d2-467a-806e-a28d846d81ce",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "d4637211-1f34-4978-a734-4f6c9faead69",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "87c3c351-dbc1-49b4-aa78-5ee0613bfcda",
+   "slice": "s3",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "'Which picture shows Thammi tearing the roll?' 정답 p12 그림은 둥근 얼굴의 여자아이(Goplu)와 뒤의 아줌마들, 아이를 향한 손뿐이고 루치-잼 롤을 찢는 장면이 전혀 없음. 오답 p4(창살에 선 할머니)가 오히려 Thammi로 읽혀 정답이 모호/틀리게 판정될 수 있음.",
+     "fix_suggestion": "이 문항 삭제하거나 롤·간식 박스가 그림에 보이는 쪽으로 교체(예: 다른 쪽 확인 후), 안 되면 질문을 그림 요소(girl, hands)에 맞게 변경."
+    }
+   ]
+  },
+  {
+   "bookId": "c7685ea7-6764-482c-ba30-95dc6ce99c15",
+   "slice": "s3",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"Which picture shows an aeroplane crash?\" - 정답 쪽(p9)은 아빠 사망(비행기 추락으로 사망) 장면이다. 아이 대상 퀴즈에서 죽음/추락 사고 그림을 고르게 하는 것은 부적절.",
+     "fix_suggestion": "Q3를 사망과 무관한 장면(예: p11 선생님이 책을 건네는 장면, p10 가족 그림 등)으로 교체. 단 Q2의 책 그림과 겹치지 않게 선택."
+    },
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "\"sick father in bed\" 정답 쪽 본문은 \"father was dying\". 죽음 암시가 있으나 그림은 순해 사용 가능.",
+     "fix_suggestion": "가능하면 p3(엄마가 아기 안고 책 읽기) 등 죽음 무관 장면으로 교체 권장."
+    }
+   ]
+  },
+  {
+   "bookId": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "4a41bf84-47de-4ea5-a0d5-311d1293eaaa",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": -1,
+     "problem": "p24 본문이 따옴표로 시작하는 오탈자('\"White Dove was startled...'), p25는 \".\" 한 글자뿐 — 원문 정리 흔적.",
+     "fix_suggestion": "page_words p24 앞 따옴표 제거, p25 빈 쪽 처리."
+    }
+   ]
+  },
+  {
+   "bookId": "d026c878-88b5-4215-9085-68fdd1982dcb",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "d618616f-429a-4f55-8dea-3a00b0cdd3e1",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "page_words",
+     "index": -1,
+     "problem": "p8·p10~p12 본문에 숫자 OCR 깨짐(\"4, 00 0k g\", \"2, 00 ,00 0t imes\" 등)이 있다. 질문·그림은 문제 없음.",
+     "fix_suggestion": "깨진 숫자 쪽 글을 정리하거나 해당 쪽을 질문/문장 근거로 쓰지 않도록 유지."
+    }
+   ]
+  },
+  {
+   "bookId": "4922e16a-0030-4027-afeb-4843e414758a",
+   "slice": "s3",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "\"Which picture shows the kids meeting Nettikutti?\" - 정답 p2(아이들+선생님+컴퓨터)와 오답 p9(아이들이 컴퓨터 주위에서 춤추는 그림)가 모두 \"아이들과 컴퓨터\"라 정답이 둘로 읽힌다. 넷티쿠티 캐릭터도 두 그림 모두 뚜렷하지 않다.",
+     "fix_suggestion": "오답 쪽을 아이와 컴퓨터가 없는 그림(p5 산, p15 어른들 등)으로 교체하거나 질문을 p2에만 있는 요소(선생님 포함)로 바꾼다."
+    },
+    {
+     "field": "retell",
+     "index": -1,
+     "problem": "retell 키워드 hypertext/scientists 등은 3단계 초등에 어렵다. 설명형 본문도 길다.",
+     "fix_suggestion": "keywords를 web, pages, computer 등 쉬운 말로."
+    }
+   ]
+  },
+  {
+   "bookId": "b0041690-5994-46aa-b46f-eff9bf36173b",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": 1,
+     "problem": "\"The snakes were dying.\" 뱀이 죽어 간다는 죽음 암시 문장이다(본문 근거는 있음).",
+     "fix_suggestion": "\"Jadav plants trees.\" 등 긍정 문장으로 대체 권장."
+    }
+   ]
+  },
+  {
+   "bookId": "d11b9e75-0b2a-4382-a400-92f0a7634d54",
+   "slice": "s3",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "\"Which picture shows Amish wearing the goggles?\" 정답 p8 그림이 빈 칸(거의 흰 바탕)이라 질문 요소가 보이지 않고, 오답 p1(아이들이 달려 오는 장면)에서도 아미시가 머리띠 같은 것을 쓴 듯 보여 정답을 가릴 수 없다. 본문도 p8은 소니에게서 고글을 벗기려는 장면이다.",
+     "fix_suggestion": "Q3를 그림이 분명한 쪽(p6 고글 낀 마마 등)으로 바꾸거나 질문을 교체. blank_illustrations에 있는 p8·p1은 정답/선택지에서 제외."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "정답 p7 그림이 대부분 비어 있고 오른쪽 끝에 물고기만 보인다(그림-본문 어긋나는 책).",
+     "fix_suggestion": "물고기가 크게 보이는 다른 쪽이 없으면 이 질문도 교체 검토."
+    }
+   ]
+  },
+  {
+   "bookId": "4d83e570-9438-44c7-8904-5c189bcea7cc",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "72e4f5b5-e8ae-4bdb-a70a-7d03d7ed5bcc",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "1d3a80f9-86fa-40b9-9c3b-e12dbbdc42ec",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "Q3 오답 p19 그림은 뱀이 자는 사람을 무는 장면이라 아이에게 불편할 수 있다.",
+     "fix_suggestion": "오답 쪽을 p19 대신 다른 쪽(예: p7)으로 교체."
+    },
+    {
+     "field": "retell",
+     "index": -1,
+     "problem": "본문 p11 등에 연 5만 명 사망 통계가 있다(질문에는 쓰이지 않음). retell 14의 bite 키워드는 괜찮음.",
+     "fix_suggestion": "p11은 질문/문장에서 계속 제외."
+    }
+   ]
+  },
+  {
+   "bookId": "2a531db8-c4d7-4f2c-81b5-efcfe58608eb",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "b11f28f9-baa9-4312-84bd-c652bd979eeb",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "94b26c7e-7435-4632-a0ab-aa8284525545",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": -1,
+     "problem": "retell 12쪽 본문은 \"closed her eyes for the last time\"(죽음 암시). 3번째 retell 근거로 쓰기엔 부담.",
+     "fix_suggestion": "retell 마지막 쪽을 p9/p10(빛 모으기·정원)로 교체."
+    },
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "Q2 정답 p7 본문에 어머니의 죽음(\"The night her mother died\")이 있다. 질문 자체는 촛불이라 사용 가능.",
+     "fix_suggestion": "가능하면 p8·p9 등 죽음 언급 없는 쪽에서 질문 구성."
+    }
+   ]
+  },
+  {
+   "bookId": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "9d7e925c-62ea-4f62-995e-147a074582a7",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "5ee9e949-a241-43e0-afb9-acc2ad9ace03",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "08997361-f0ff-4379-abff-4be5d28953e7",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "9596ecf5-efe0-4044-9519-f08e1e5b8ad6",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "863d9314-232a-4915-b9ce-b845bfc83eba",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": 5,
+     "problem": "\"Satya flies away in his dreams.\" 본문 p12는 날아가는 상상(imagines), 꿈은 p16 \"In his dreams, Satya runs and jumps...\" 이라 사실이 어긋난다.",
+     "fix_suggestion": "\"Satya imagines he is a vulture.\" 또는 \"Satya runs and jumps in his dreams.\""
+    }
+   ]
+  },
+  {
+   "bookId": "14864840-f6f9-4b15-9e8e-f139c4354967",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "Q1 \"baby and her mom in jail\" - 투옥 장면(아이가 감옥에 감)을 질문 소재로 삼는다. 책 내용상 정확하나 아이용으로 무겁다.",
+     "fix_suggestion": "Q1을 p6(무대에서 노래)처럼 밝은 장면으로 교체 권장."
+    },
+    {
+     "field": "allowed_sentences",
+     "index": 2,
+     "problem": "\"My mom went to jail.\" 도 같은 이유로 부담.",
+     "fix_suggestion": "\"I sang in my church.\" 등으로 대체."
+    }
+   ]
+  },
+  {
+   "bookId": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": 4,
+     "problem": "\"My marbles fell down.\" 본문 p9는 구슬이 \"go right in\"(악마 이론) 이라 본문 근거가 정확하지 않다.",
+     "fix_suggestion": "\"Things fall down.\" 처럼 p3/p6 근거 문장으로."
+    },
+    {
+     "field": "retell",
+     "index": -1,
+     "problem": "운율시라 3단계 초등에 추상적(gravity 등).",
+     "fix_suggestion": "keywords를 old woman, demon, earth 정도로 유지."
+    }
+   ]
+  },
+  {
+   "bookId": "ada23d92-0008-4d36-817d-d9b263a6dc96",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "1405cec3-121e-4249-928e-24eda19ef1fe",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "18a72f75-a6f7-48ad-bb28-1d8e1a417cdd",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "d46b3d1c-9ca8-4007-926b-f2e47d10ca3d",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "51359b7a-99ef-4efc-98da-42971f07caa6",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "cfafc275-8cd3-4032-8f23-26cd21f31f59",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "6069c13f-8217-4e71-9218-1710c2c9c229",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": -1,
+     "problem": "\"Pigeons are the emblems of peace\" 는 초3 수준보다 어려움",
+     "fix_suggestion": "쉬운 문장으로 교체(예: The bee grumbled about the honey 유지)"
+    }
+   ]
+  },
+  {
+   "bookId": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": -1,
+     "problem": "\"felt strong\" 은 본문 근거 없음(frustrated 만 근거 있음)",
+     "fix_suggestion": "choices 를 frustrated 중심으로"
+    }
+   ]
+  },
+  {
+   "bookId": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "8fc3c188-0c24-479d-a560-c551c6aa93ca",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "오답 p5(쇼핑몰) 그림에도 앞쪽에 과일 가판이 있어 시장처럼 읽힐 여지가 조금 있음",
+     "fix_suggestion": "오답을 p7 외에 가판이 없는 쪽으로 교체하거나 현 상태 유지(사용 가능)"
+    }
+   ]
+  },
+  {
+   "bookId": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "b9ef7bdf-6fb9-4262-a104-174222254081",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+   "slice": "s3",
+   "verdict": "major",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "정답 쪽(p18) 글에 \"defecate or urinate in public, spit\" 가 그대로 있어 초3 아동에게 부적절. 다시 말하기 keyword 18쪽도 같은 쪽을 씀",
+     "fix_suggestion": "Q3 정답 쪽을 이 문장이 없는 쪽으로 바꾸거나(날아가는 장면이 이 쪽뿐이면 질문 삭제) retell 18쪽 제거, 책 자체를 오늘의 책에서 제외 검토"
+    },
+    {
+     "field": "retell",
+     "index": -1,
+     "problem": "retell 3쪽 중 18쪽이 위 부적절 문장 쪽",
+     "fix_suggestion": "11쪽 등 다른 쪽으로 교체"
+    }
+   ]
+  },
+  {
+   "bookId": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 0,
+     "problem": "정답 쪽(p1)에 \"calling me Fatso\" 외모 놀림 표현이 있음",
+     "fix_suggestion": "가능하면 다른 쪽으로 교체. 유지해도 사용은 가능"
+    }
+   ]
+  },
+  {
+   "bookId": "1e608cea-13ac-4a16-ad77-a5b918f9dd91",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "67fa7124-e200-4f1e-8c86-7f574a2cb124",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 2,
+     "problem": "질문의 \"a tree\" 가 정답 쪽(p10) 글에 없고(Samuel climbed up…) 그림도 거꾸로 작은 인물이라 알아보기 어려움",
+     "fix_suggestion": "질문을 \"Which picture shows Samuel and Mary pulling the rope?\"류로 바꾸거나 p9/p10 그림 중 더 분명한 쪽 사용"
+    }
+   ]
+  },
+  {
+   "bookId": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "3cecc35e-16fb-42bf-ad5f-b50a4a2e9e60",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "4b200f47-8aa1-493a-af10-f2a8d793c79c",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "오답 p4 그림의 편지 위 노란 불꽃 모양 두 개가 촛불처럼 보여 \"촛불 가까이 종이\" 문항과 헷갈릴 수 있음",
+     "fix_suggestion": "오답을 p3·p12 등 불꽃 없는 쪽으로 교체"
+    }
+   ]
+  },
+  {
+   "bookId": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "63da0bb6-8d1b-4401-ba91-cdf57f18776d",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "retell",
+     "index": -1,
+     "problem": "retell keyword 10쪽 \"dentures\" 는 초3 수준보다 어려움",
+     "fix_suggestion": "laugh,loudly 로 교체"
+    }
+   ]
+  },
+  {
+   "bookId": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "52e4a5cb-f0b2-4b8a-a8aa-d75f44c9b8ef",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": -1,
+     "problem": "본문이 여러 이야기 표지·긴 노래 글이라 어렵고 문장이 본문 문구와 약간 거리가 있음",
+     "fix_suggestion": "사용 가능. 정답 근거 쪽(4·6·8쪽) 위주로 유지"
+    }
+   ]
+  },
+  {
+   "bookId": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "1effbe88-337f-4151-ac5c-614c31ad0968",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "0dbd25b2-1b28-4f7a-8149-7ee655de1a30",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "c30e21db-b9ee-4e45-935b-8cabd703118f",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "patterns",
+     "index": -1,
+     "problem": "\"Unni wants a ___\" 의 fan·tv 는 본문에 없고 본문 근거는 fridge 뿐",
+     "fix_suggestion": "choices 를 fridge 만 또는 본문 낱말로 한정"
+    }
+   ]
+  },
+  {
+   "bookId": "9c2a5650-e605-45dc-bf2a-ca84b0d17732",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "questions",
+     "index": 1,
+     "problem": "정답 p13 에서 머리 땋기 동작이 작아 잘 안 보임(제작자도 인정). 오답 p26·p18 은 머리 손동작이 없어 구분은 가능",
+     "fix_suggestion": "사용 가능. 더 분명한 쪽이 있으면 교체"
+    }
+   ]
+  },
+  {
+   "bookId": "45664c07-d4a6-4d91-af5b-be1ee4ffc621",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "97722ec6-3c7f-41b3-a5d8-11c6d2e54c92",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "97746e60-ec7d-4432-bd2f-080452c288b9",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+   "slice": "s3",
+   "verdict": "minor",
+   "issues": [
+    {
+     "field": "allowed_sentences",
+     "index": -1,
+     "problem": "정보책이라 본문이 어렵고(luciferase 등) 문장은 쉬운 요약 위주",
+     "fix_suggestion": "현 상태 사용 가능. 낱말은 glow/dark/light 중심 유지"
+    }
+   ]
+  },
+  {
+   "bookId": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  },
+  {
+   "bookId": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1",
+   "slice": "s3",
+   "verdict": "pass",
+   "issues": []
+  }
+ ]
+}
