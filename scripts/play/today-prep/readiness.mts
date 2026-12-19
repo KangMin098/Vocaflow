@@ -54,6 +54,11 @@ const OTHER_WORK = {
   narration_directions: new Set<string>((readJson('apps/web/src/lib/play-content/narration-directions.json').directions as { book_id: string }[]).map((d) => d.book_id)),
   fruit: new Set(['1b061424-e11b-4b1b-955c-c09efff60681']),
 }
+// 영어 질문 글(무료 준비 재료) — 질문 형식이 질문 소리를 요구해 꾸러미에 못 넣고 검수 반영된 슬라이스 파일에만 있다(integrate.mts).
+// 슬라이스 항목 중 skipped_reason·replace_candidate 없고 질문 3개인 책 = 질문 글 준비됨. 작성 중 슬라이스(s5)는 넣지 않는다.
+const QUESTION_SLICES = ['s1a', 's1b', 's2a', 's2b', 's3', 's4']
+const QUESTION_TEXT = new Set<string>(QUESTION_SLICES.flatMap((s) => (readJson(`scripts/play/today-prep/20261219/${s}.json`).items as { bookId: string; questions?: unknown[]; skipped_reason?: string; replace_candidate?: unknown }[])
+  .filter((it) => !it.skipped_reason && !it.replace_candidate && it.questions?.length === 3).map((it) => it.bookId)))
 
 async function pageAll<T>(q: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>, size = 200): Promise<T[]> {
   const out: T[] = []
@@ -188,6 +193,7 @@ async function main() {
       basic_check: basic,
       today_book: { ...today, if_approved: ifApproved },
       other_work: Object.entries(OTHER_WORK).filter(([, s]) => s.has(b.id)).map(([k]) => k),
+      question_text: QUESTION_TEXT.has(b.id),
     })
     if (++n % 50 === 0) console.error(`… ${n}/${books.length}`)
   }
@@ -219,7 +225,16 @@ async function main() {
     today_if_approved: xs.filter((x) => x.today_book.if_approved.ok).length,
     today_dev: xs.filter((x) => x.today_book.development).length,
     today_prod: xs.filter((x) => x.today_book.production).length,
+    // 유료 음성만 남은 책 — 권리 깨끗·다른 작업 아님·초안·기본 검사 통과·쪽별 글·보호자 한 줄·영어 질문 글(슬라이스) 준비,
+    // 오늘의 책 재료 중 빠진 것이 낭독(narration)·질문(소리)뿐. 승인(사람/독립 검수)은 따로 남는다.
+    question_text_ready: xs.filter((x) => x.question_text).length,
+    paid_audio_only: xs.filter(paidOnly).length,
   })
+  function paidOnly(x: R) {
+    const free = !x.rights.hold && !x.wordless && x.other_work.length === 0 && x.bundle?.status === 'draft' && x.basic_check?.passed !== false
+    return free && x.page_words > 0 && !x.materials.missing.includes('guardian') && x.question_text &&
+      x.materials.missing.filter((k) => ['narration', 'page_words', 'questions'].includes(k)).every((k) => k === 'narration' || k === 'questions')
+  }
   const by = (f: (x: R) => string) => Object.fromEntries(Object.entries(rows.reduce((a, x) => { (a[f(x)] ??= []).push(x); return a }, {} as Record<string, R[]>)).sort().map(([k, v]) => [k, gates(v)]))
   const summary = {
     total: gates(rows),

@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-19T10:27:43.255Z",
+ "generated_at": "2026-12-19T11:47:32.420Z",
  "generator": "scripts/play/today-prep/narration-plan.mjs",
  "review": "ai_review",
  "ai_model": "claude-opus-5-5",
  "estimate": "추정 — 요청·초는 대기열 묶기(연출표 낱말 수 × PLAN_SECONDS)로 계산한 계획값이다. 실제 생성 길이·실패 재작업(12-16~17 조각 통과 324/1,141)은 넣지 않았다. 금액 = 오디오 출력 토큰만($9/1M·초당 25토큰, narration.ts NARRATION_PRICE); 입력 토큰·받아 적기(전사) 호출 비용은 빠져 있다.",
  "inputs": {
-  "directions_file": "slate-directions-20261219.json",
-  "directions_sha256": "61d01e4700367d3392e289b9837167877e4688584eaa14249cfef1b5a256a850",
-  "directions_scope_sha": "e4c3900a6639d4108923d27f572ba134c008f76964a0aec9e7e6d01d1e9a06f8",
+  "directions_file": "slate-directions-20261219b.json",
+  "directions_sha256": "21b1e3fa44fb123e775b3c2c61c361763464fdfc6c39dc841aac5d914169c18f",
+  "directions_scope_sha": "5dd4f854fe7c16c8e05b7e240be31a5ba6e7ff2de1d194733ece73c26e4cc518",
   "readiness": "scripts/play/today-prep/20261219/readiness.json",
-  "readiness_generated_at": "2026-12-19T10:26:19.368Z",
+  "readiness_generated_at": "2026-12-19T11:46:53.430Z",
   "config": {
    "model": "gemini-3.8-flash-tts",
    "request_max_seconds": 180,
@@ -39,38 +39,19 @@
     ]
    }
   },
-  "ledger_clips": 380,
+  "ledger_clips": 455,
   "queue_books_pending": 22
  },
  "slate_directions": {
-  "ready_books": 407,
+  "ready_books": 449,
   "holds": {
-   "rights_review": 51,
-   "wordless": 12,
-   "existing_audio": 5,
-   "revision": 2,
+   "wordless": 13,
+   "revision": 3,
+   "existing_audio": 7,
    "science_review": 1,
-   "text_check": 10
+   "text_check": 1
   },
   "text_check_books": [
-   {
-    "id": "386316fb-2460-4342-afb1-8c7f080c7da9",
-    "title": "Transport",
-    "issues": [
-     {
-      "id": "narr/386316fb-2460-4342-afb1-8c7f080c7da9/p17s1-clear",
-      "why": [
-       "markup_in_text"
-      ]
-     },
-     {
-      "id": "narr/386316fb-2460-4342-afb1-8c7f080c7da9/p17s1-story",
-      "why": [
-       "markup_in_text"
-      ]
-     }
-    ]
-   },
    {
     "id": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
     "title": "City of Stories",
@@ -88,652 +69,502 @@
       ]
      }
     ]
-   },
-   {
-    "id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
-    "title": "Trees",
-    "issues": [
-     {
-      "id": "narr/822f3a3f-79ea-4115-a9ac-f272e7f5e9e9/p14s1-clear",
-      "why": [
-       "markup_in_text"
-      ]
-     },
-     {
-      "id": "narr/822f3a3f-79ea-4115-a9ac-f272e7f5e9e9/p14s1-story",
-      "why": [
-       "markup_in_text"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6",
-    "title": "LONE WARRIOR",
-    "issues": [
-     {
-      "id": "narr/96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6/p08s3-clear",
-      "why": [
-       "markup_in_text"
-      ]
-     },
-     {
-      "id": "narr/96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6/p08s3-story",
-      "why": [
-       "markup_in_text"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
-    "title": "About Birds",
-    "issues": [
-     {
-      "id": "narr/a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a/p17s1-clear",
-      "why": [
-       "markup_in_text"
-      ]
-     },
-     {
-      "id": "narr/a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a/p17s1-story",
-      "why": [
-       "markup_in_text"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
-    "title": "Dum Dum-a-Dum Biryani!",
-    "issues": [
-     {
-      "id": "narr/ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8/p09s5-clear",
-      "why": [
-       "too_long"
-      ]
-     },
-     {
-      "id": "narr/ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8/p09s5-story",
-      "why": [
-       "too_long"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
-    "title": "Keeping Clean",
-    "issues": [
-     {
-      "id": "narr/cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca/p12s1-clear",
-      "why": [
-       "markup_in_text"
-      ]
-     },
-     {
-      "id": "narr/cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca/p12s1-story",
-      "why": [
-       "markup_in_text"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ed59866c-0955-415d-a449-3db29aa588a0",
-    "title": "THE KING OF THE GOLDEN MOUNTAIN",
-    "issues": [
-     {
-      "id": "narr/ed59866c-0955-415d-a449-3db29aa588a0/p05s6-clear",
-      "why": [
-       "markup_in_text"
-      ]
-     },
-     {
-      "id": "narr/ed59866c-0955-415d-a449-3db29aa588a0/p05s6-story",
-      "why": [
-       "markup_in_text"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
-    "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
-    "issues": [
-     {
-      "id": "narr/f560ced9-f718-41ae-9f2f-3c3350ba2aa8/p03s4-clear",
-      "why": [
-       "markup_in_text"
-      ]
-     },
-     {
-      "id": "narr/f560ced9-f718-41ae-9f2f-3c3350ba2aa8/p03s4-story",
-      "why": [
-       "markup_in_text"
-      ]
-     },
-     {
-      "id": "narr/f560ced9-f718-41ae-9f2f-3c3350ba2aa8/p08s9-clear",
-      "why": [
-       "markup_in_text"
-      ]
-     }
-    ]
-   },
-   {
-    "id": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
-    "title": "When Mama is Away",
-    "issues": [
-     {
-      "id": "narr/fc68bd07-db60-466a-b6fb-8ee95d1db7ad/p12s1-clear",
-      "why": [
-       "markup_in_text"
-      ]
-     },
-     {
-      "id": "narr/fc68bd07-db60-466a-b6fb-8ee95d1db7ad/p12s1-story",
-      "why": [
-       "markup_in_text"
-      ]
-     }
-    ]
    }
   ]
  },
  "totals": {
   "all_ready": {
    "clear": {
-    "books": 407,
-    "sentences": 15301,
-    "reused": 318,
-    "requests": 948,
-    "segments": 14983,
-    "seconds": 99066,
-    "minutes": 1651.1,
-    "audioTokens": 2476645,
-    "dollars": 22.29
+    "books": 449,
+    "sentences": 17684,
+    "reused": 637,
+    "requests": 1066,
+    "segments": 17047,
+    "seconds": 111073,
+    "minutes": 1851.2,
+    "audioTokens": 2776825,
+    "dollars": 24.99
    },
    "story": {
-    "books": 407,
-    "sentences": 15301,
-    "reused": 109,
-    "requests": 1090,
-    "segments": 15192,
-    "seconds": 80983,
-    "minutes": 1349.7,
-    "audioTokens": 2024573,
-    "dollars": 18.22
+    "books": 449,
+    "sentences": 17684,
+    "reused": 396,
+    "requests": 1236,
+    "segments": 17288,
+    "seconds": 90900,
+    "minutes": 1515,
+    "audioTokens": 2272508,
+    "dollars": 20.45
    },
    "all": {
-    "books": 407,
-    "sentences": 15301,
-    "reused": 427,
-    "requests": 2038,
-    "segments": 30175,
-    "seconds": 180049,
-    "minutes": 3000.8,
-    "audioTokens": 4501217,
-    "dollars": 40.51
+    "books": 449,
+    "sentences": 17684,
+    "reused": 1033,
+    "requests": 2302,
+    "segments": 34335,
+    "seconds": 201973,
+    "minutes": 3366.2,
+    "audioTokens": 5049332,
+    "dollars": 45.44
    },
    "days_clear": {
-    "at_budget_production": 14,
-    "at_observed_429_cap_46": 21
+    "at_budget_production": 16,
+    "at_observed_429_cap_46": 24
    },
    "days_all": {
-    "at_budget_production": 30,
-    "at_observed_429_cap_46": 45
+    "at_budget_production": 33,
+    "at_observed_429_cap_46": 51
    }
   },
   "excluding_other_work": {
    "clear": {
-    "books": 400,
-    "sentences": 15206,
-    "reused": 309,
-    "requests": 940,
-    "segments": 14897,
-    "seconds": 98619,
-    "minutes": 1643.7,
-    "audioTokens": 2465480,
-    "dollars": 22.19
+    "books": 445,
+    "sentences": 17653,
+    "reused": 637,
+    "requests": 1062,
+    "segments": 17016,
+    "seconds": 110938,
+    "minutes": 1849,
+    "audioTokens": 2773440,
+    "dollars": 24.96
    },
    "story": {
-    "books": 400,
-    "sentences": 15206,
-    "reused": 109,
-    "requests": 1080,
-    "segments": 15097,
-    "seconds": 80577,
-    "minutes": 1343,
-    "audioTokens": 2014433,
-    "dollars": 18.13
+    "books": 445,
+    "sentences": 17653,
+    "reused": 396,
+    "requests": 1232,
+    "segments": 17257,
+    "seconds": 90786,
+    "minutes": 1513.1,
+    "audioTokens": 2269658,
+    "dollars": 20.43
    },
    "all": {
-    "books": 400,
-    "sentences": 15206,
-    "reused": 418,
-    "requests": 2020,
-    "segments": 29994,
-    "seconds": 179196,
-    "minutes": 2986.6,
-    "audioTokens": 4479912,
-    "dollars": 40.32
+    "books": 445,
+    "sentences": 17653,
+    "reused": 1033,
+    "requests": 2294,
+    "segments": 34273,
+    "seconds": 201724,
+    "minutes": 3362.1,
+    "audioTokens": 5043097,
+    "dollars": 45.39
    },
    "days_clear": {
-    "at_budget_production": 14,
-    "at_observed_429_cap_46": 21
+    "at_budget_production": 16,
+    "at_observed_429_cap_46": 24
    },
    "days_all": {
-    "at_budget_production": 29,
-    "at_observed_429_cap_46": 44
+    "at_budget_production": 33,
+    "at_observed_429_cap_46": 50
    }
   },
   "excluding_other_work_and_rights_hold": {
    "clear": {
-    "books": 369,
-    "sentences": 13117,
-    "reused": 274,
-    "requests": 814,
-    "segments": 12843,
-    "seconds": 83116,
-    "minutes": 1385.3,
-    "audioTokens": 2077905,
-    "dollars": 18.7
+    "books": 445,
+    "sentences": 17653,
+    "reused": 637,
+    "requests": 1062,
+    "segments": 17016,
+    "seconds": 110938,
+    "minutes": 1849,
+    "audioTokens": 2773440,
+    "dollars": 24.96
    },
    "story": {
-    "books": 369,
-    "sentences": 13117,
-    "reused": 94,
-    "requests": 946,
-    "segments": 13023,
-    "seconds": 68068,
-    "minutes": 1134.5,
-    "audioTokens": 1701705,
-    "dollars": 15.32
+    "books": 445,
+    "sentences": 17653,
+    "reused": 396,
+    "requests": 1232,
+    "segments": 17257,
+    "seconds": 90786,
+    "minutes": 1513.1,
+    "audioTokens": 2269658,
+    "dollars": 20.43
    },
    "all": {
-    "books": 369,
-    "sentences": 13117,
-    "reused": 368,
-    "requests": 1760,
-    "segments": 25866,
-    "seconds": 151184,
-    "minutes": 2519.7,
-    "audioTokens": 3779610,
-    "dollars": 34.02
+    "books": 445,
+    "sentences": 17653,
+    "reused": 1033,
+    "requests": 2294,
+    "segments": 34273,
+    "seconds": 201724,
+    "minutes": 3362.1,
+    "audioTokens": 5043097,
+    "dollars": 45.39
    },
    "days_clear": {
-    "at_budget_production": 12,
-    "at_observed_429_cap_46": 18
+    "at_budget_production": 16,
+    "at_observed_429_cap_46": 24
    },
    "days_all": {
-    "at_budget_production": 26,
-    "at_observed_429_cap_46": 39
+    "at_budget_production": 33,
+    "at_observed_429_cap_46": 50
    }
   }
  },
  "clean_by_stage": {
   "stage1": {
    "clear": {
-    "books": 126,
-    "sentences": 2180,
-    "reused": 30,
-    "requests": 159,
-    "segments": 2150,
-    "seconds": 10808,
-    "minutes": 180.1,
-    "audioTokens": 270200,
-    "dollars": 2.43
+    "books": 144,
+    "sentences": 2614,
+    "reused": 40,
+    "requests": 188,
+    "segments": 2574,
+    "seconds": 12947,
+    "minutes": 215.8,
+    "audioTokens": 323685,
+    "dollars": 2.91
    },
    "story": {
-    "books": 126,
-    "sentences": 2180,
-    "reused": 2,
-    "requests": 182,
-    "segments": 2178,
-    "seconds": 9043,
-    "minutes": 150.7,
-    "audioTokens": 226068,
-    "dollars": 2.03
+    "books": 144,
+    "sentences": 2614,
+    "reused": 3,
+    "requests": 220,
+    "segments": 2611,
+    "seconds": 10844,
+    "minutes": 180.7,
+    "audioTokens": 271110,
+    "dollars": 2.44
    },
    "all": {
-    "books": 126,
-    "sentences": 2180,
-    "reused": 32,
-    "requests": 341,
-    "segments": 4328,
-    "seconds": 19851,
-    "minutes": 330.8,
-    "audioTokens": 496267,
-    "dollars": 4.47
+    "books": 144,
+    "sentences": 2614,
+    "reused": 43,
+    "requests": 408,
+    "segments": 5185,
+    "seconds": 23792,
+    "minutes": 396.5,
+    "audioTokens": 594795,
+    "dollars": 5.35
    }
   },
   "stage2": {
    "clear": {
-    "books": 119,
-    "sentences": 3811,
-    "reused": 45,
-    "requests": 248,
-    "segments": 3766,
-    "seconds": 22623,
-    "minutes": 377.1,
-    "audioTokens": 565585,
-    "dollars": 5.09
+    "books": 145,
+    "sentences": 4721,
+    "reused": 122,
+    "requests": 300,
+    "segments": 4599,
+    "seconds": 26872,
+    "minutes": 447.9,
+    "audioTokens": 671805,
+    "dollars": 6.05
    },
    "story": {
-    "books": 119,
-    "sentences": 3811,
-    "reused": 17,
-    "requests": 297,
-    "segments": 3794,
-    "seconds": 18559,
-    "minutes": 309.3,
-    "audioTokens": 463965,
-    "dollars": 4.18
+    "books": 145,
+    "sentences": 4721,
+    "reused": 66,
+    "requests": 363,
+    "segments": 4655,
+    "seconds": 22164,
+    "minutes": 369.4,
+    "audioTokens": 554100,
+    "dollars": 4.99
    },
    "all": {
-    "books": 119,
-    "sentences": 3811,
-    "reused": 62,
-    "requests": 545,
-    "segments": 7560,
-    "seconds": 41182,
-    "minutes": 686.4,
-    "audioTokens": 1029550,
-    "dollars": 9.27
+    "books": 145,
+    "sentences": 4721,
+    "reused": 188,
+    "requests": 663,
+    "segments": 9254,
+    "seconds": 49036,
+    "minutes": 817.3,
+    "audioTokens": 1225905,
+    "dollars": 11.03
    }
   },
   "stage3": {
    "clear": {
-    "books": 84,
-    "sentences": 4695,
-    "reused": 51,
-    "requests": 270,
-    "segments": 4644,
-    "seconds": 31948,
-    "minutes": 532.5,
-    "audioTokens": 798690,
-    "dollars": 7.19
+    "books": 105,
+    "sentences": 6175,
+    "reused": 116,
+    "requests": 350,
+    "segments": 6059,
+    "seconds": 41239,
+    "minutes": 687.3,
+    "audioTokens": 1030970,
+    "dollars": 9.28
    },
    "story": {
-    "books": 84,
-    "sentences": 4695,
-    "reused": 16,
-    "requests": 307,
-    "segments": 4679,
-    "seconds": 25938,
-    "minutes": 432.3,
-    "audioTokens": 648460,
-    "dollars": 5.84
+    "books": 105,
+    "sentences": 6175,
+    "reused": 75,
+    "requests": 400,
+    "segments": 6100,
+    "seconds": 33490,
+    "minutes": 558.2,
+    "audioTokens": 837255,
+    "dollars": 7.54
    },
    "all": {
-    "books": 84,
-    "sentences": 4695,
-    "reused": 67,
-    "requests": 577,
-    "segments": 9323,
-    "seconds": 57886,
-    "minutes": 964.8,
-    "audioTokens": 1447150,
-    "dollars": 13.02
+    "books": 105,
+    "sentences": 6175,
+    "reused": 191,
+    "requests": 750,
+    "segments": 12159,
+    "seconds": 74729,
+    "minutes": 1245.5,
+    "audioTokens": 1868225,
+    "dollars": 16.81
    }
   },
   "stage4": {
    "clear": {
-    "books": 40,
-    "sentences": 2431,
-    "reused": 56,
-    "requests": 140,
-    "segments": 2375,
-    "seconds": 18039,
-    "minutes": 300.7,
-    "audioTokens": 450980,
-    "dollars": 4.06
+    "books": 51,
+    "sentences": 4143,
+    "reused": 230,
+    "requests": 226,
+    "segments": 3913,
+    "seconds": 30289,
+    "minutes": 504.8,
+    "audioTokens": 757225,
+    "dollars": 6.82
    },
    "story": {
-    "books": 40,
-    "sentences": 2431,
-    "reused": 13,
-    "requests": 160,
-    "segments": 2418,
-    "seconds": 14670,
-    "minutes": 244.5,
-    "audioTokens": 366750,
-    "dollars": 3.3
+    "books": 51,
+    "sentences": 4143,
+    "reused": 185,
+    "requests": 250,
+    "segments": 3958,
+    "seconds": 24479,
+    "minutes": 408,
+    "audioTokens": 611963,
+    "dollars": 5.51
    },
    "all": {
-    "books": 40,
-    "sentences": 2431,
-    "reused": 69,
-    "requests": 300,
-    "segments": 4793,
-    "seconds": 32709,
-    "minutes": 545.2,
-    "audioTokens": 817730,
-    "dollars": 7.36
+    "books": 51,
+    "sentences": 4143,
+    "reused": 415,
+    "requests": 476,
+    "segments": 7871,
+    "seconds": 54768,
+    "minutes": 912.8,
+    "audioTokens": 1369188,
+    "dollars": 12.32
    }
   }
  },
  "clean_by_stem": {
   "non_stem": {
    "clear": {
-    "books": 261,
-    "sentences": 8286,
-    "reused": 124,
-    "requests": 526,
-    "segments": 8162,
-    "seconds": 51334,
-    "minutes": 855.6,
-    "audioTokens": 1283345,
-    "dollars": 11.55
+    "books": 315,
+    "sentences": 11080,
+    "reused": 312,
+    "requests": 682,
+    "segments": 10768,
+    "seconds": 67502,
+    "minutes": 1125,
+    "audioTokens": 1687540,
+    "dollars": 15.19
    },
    "story": {
-    "books": 261,
-    "sentences": 8286,
-    "reused": 33,
-    "requests": 607,
-    "segments": 8253,
-    "seconds": 42056,
-    "minutes": 700.9,
-    "audioTokens": 1051390,
-    "dollars": 9.46
+    "books": 315,
+    "sentences": 11080,
+    "reused": 175,
+    "requests": 793,
+    "segments": 10905,
+    "seconds": 55362,
+    "minutes": 922.7,
+    "audioTokens": 1384055,
+    "dollars": 12.46
    },
    "all": {
-    "books": 261,
-    "sentences": 8286,
-    "reused": 157,
-    "requests": 1133,
-    "segments": 16415,
-    "seconds": 93389,
-    "minutes": 1556.5,
-    "audioTokens": 2334735,
-    "dollars": 21.01
+    "books": 315,
+    "sentences": 11080,
+    "reused": 487,
+    "requests": 1475,
+    "segments": 21673,
+    "seconds": 122864,
+    "minutes": 2047.7,
+    "audioTokens": 3071595,
+    "dollars": 27.64
    }
   },
   "stem": {
    "clear": {
-    "books": 108,
-    "sentences": 4831,
-    "reused": 104,
-    "requests": 293,
-    "segments": 4727,
-    "seconds": 31918,
-    "minutes": 532,
-    "audioTokens": 797945,
-    "dollars": 7.18
+    "books": 130,
+    "sentences": 6573,
+    "reused": 262,
+    "requests": 383,
+    "segments": 6311,
+    "seconds": 43612,
+    "minutes": 726.9,
+    "audioTokens": 1090295,
+    "dollars": 9.81
    },
    "story": {
-    "books": 108,
-    "sentences": 4831,
-    "reused": 40,
-    "requests": 340,
-    "segments": 4791,
-    "seconds": 26061,
-    "minutes": 434.3,
-    "audioTokens": 651515,
-    "dollars": 5.86
+    "books": 130,
+    "sentences": 6573,
+    "reused": 187,
+    "requests": 440,
+    "segments": 6386,
+    "seconds": 35502,
+    "minutes": 591.7,
+    "audioTokens": 887550,
+    "dollars": 7.99
    },
    "all": {
-    "books": 108,
-    "sentences": 4831,
-    "reused": 144,
-    "requests": 633,
-    "segments": 9518,
-    "seconds": 57978,
-    "minutes": 966.3,
-    "audioTokens": 1449460,
-    "dollars": 13.05
+    "books": 130,
+    "sentences": 6573,
+    "reused": 449,
+    "requests": 823,
+    "segments": 12697,
+    "seconds": 79114,
+    "minutes": 1318.6,
+    "audioTokens": 1977845,
+    "dollars": 17.8
    }
   }
  },
  "clean_by_level": {
   "level2": {
    "clear": {
-    "books": 130,
-    "sentences": 2374,
-    "reused": 30,
-    "requests": 171,
-    "segments": 2344,
-    "seconds": 12024,
-    "minutes": 200.4,
-    "audioTokens": 300610,
-    "dollars": 2.71
+    "books": 148,
+    "sentences": 2808,
+    "reused": 40,
+    "requests": 200,
+    "segments": 2768,
+    "seconds": 14164,
+    "minutes": 236.1,
+    "audioTokens": 354095,
+    "dollars": 3.19
    },
    "story": {
-    "books": 130,
-    "sentences": 2374,
-    "reused": 2,
-    "requests": 195,
-    "segments": 2372,
-    "seconds": 10033,
-    "minutes": 167.2,
-    "audioTokens": 250825,
-    "dollars": 2.26
+    "books": 148,
+    "sentences": 2808,
+    "reused": 3,
+    "requests": 233,
+    "segments": 2805,
+    "seconds": 11835,
+    "minutes": 197.2,
+    "audioTokens": 295867,
+    "dollars": 2.66
    },
    "all": {
-    "books": 130,
-    "sentences": 2374,
-    "reused": 32,
-    "requests": 366,
-    "segments": 4716,
-    "seconds": 22057,
-    "minutes": 367.6,
-    "audioTokens": 551435,
-    "dollars": 4.96
+    "books": 148,
+    "sentences": 2808,
+    "reused": 43,
+    "requests": 433,
+    "segments": 5573,
+    "seconds": 25998,
+    "minutes": 433.3,
+    "audioTokens": 649962,
+    "dollars": 5.85
    }
   },
   "level3": {
    "clear": {
-    "books": 116,
-    "sentences": 3739,
-    "reused": 44,
-    "requests": 243,
-    "segments": 3695,
-    "seconds": 22086,
-    "minutes": 368.1,
-    "audioTokens": 552155,
-    "dollars": 4.97
+    "books": 142,
+    "sentences": 4649,
+    "reused": 121,
+    "requests": 295,
+    "segments": 4528,
+    "seconds": 26335,
+    "minutes": 438.9,
+    "audioTokens": 658375,
+    "dollars": 5.93
    },
    "story": {
-    "books": 116,
-    "sentences": 3739,
-    "reused": 17,
-    "requests": 291,
-    "segments": 3722,
-    "seconds": 18125,
-    "minutes": 302.1,
-    "audioTokens": 453115,
-    "dollars": 4.08
+    "books": 142,
+    "sentences": 4649,
+    "reused": 66,
+    "requests": 357,
+    "segments": 4583,
+    "seconds": 21730,
+    "minutes": 362.2,
+    "audioTokens": 543250,
+    "dollars": 4.89
    },
    "all": {
-    "books": 116,
-    "sentences": 3739,
-    "reused": 61,
-    "requests": 534,
-    "segments": 7417,
-    "seconds": 40211,
-    "minutes": 670.2,
-    "audioTokens": 1005270,
-    "dollars": 9.05
+    "books": 142,
+    "sentences": 4649,
+    "reused": 187,
+    "requests": 652,
+    "segments": 9111,
+    "seconds": 48065,
+    "minutes": 801.1,
+    "audioTokens": 1201625,
+    "dollars": 10.81
    }
   },
   "level4": {
    "clear": {
-    "books": 83,
-    "sentences": 4573,
-    "reused": 49,
-    "requests": 264,
-    "segments": 4524,
-    "seconds": 31276,
-    "minutes": 521.3,
-    "audioTokens": 781890,
-    "dollars": 7.04
+    "books": 104,
+    "sentences": 6053,
+    "reused": 114,
+    "requests": 344,
+    "segments": 5939,
+    "seconds": 40567,
+    "minutes": 676.1,
+    "audioTokens": 1014170,
+    "dollars": 9.13
    },
    "story": {
-    "books": 83,
-    "sentences": 4573,
-    "reused": 14,
-    "requests": 300,
-    "segments": 4559,
-    "seconds": 25386,
-    "minutes": 423.1,
-    "audioTokens": 634655,
-    "dollars": 5.71
+    "books": 104,
+    "sentences": 6053,
+    "reused": 73,
+    "requests": 393,
+    "segments": 5980,
+    "seconds": 32938,
+    "minutes": 549,
+    "audioTokens": 823450,
+    "dollars": 7.41
    },
    "all": {
-    "books": 83,
-    "sentences": 4573,
-    "reused": 63,
-    "requests": 564,
-    "segments": 9083,
-    "seconds": 56662,
-    "minutes": 944.4,
-    "audioTokens": 1416545,
-    "dollars": 12.75
+    "books": 104,
+    "sentences": 6053,
+    "reused": 187,
+    "requests": 737,
+    "segments": 11919,
+    "seconds": 73505,
+    "minutes": 1225.1,
+    "audioTokens": 1837620,
+    "dollars": 16.54
    }
   },
   "level5": {
    "clear": {
-    "books": 40,
-    "sentences": 2431,
-    "reused": 56,
-    "requests": 140,
-    "segments": 2375,
-    "seconds": 18039,
-    "minutes": 300.7,
-    "audioTokens": 450980,
-    "dollars": 4.06
+    "books": 51,
+    "sentences": 4143,
+    "reused": 230,
+    "requests": 226,
+    "segments": 3913,
+    "seconds": 30289,
+    "minutes": 504.8,
+    "audioTokens": 757225,
+    "dollars": 6.82
    },
    "story": {
-    "books": 40,
-    "sentences": 2431,
-    "reused": 13,
-    "requests": 160,
-    "segments": 2418,
-    "seconds": 14670,
-    "minutes": 244.5,
-    "audioTokens": 366750,
-    "dollars": 3.3
+    "books": 51,
+    "sentences": 4143,
+    "reused": 185,
+    "requests": 250,
+    "segments": 3958,
+    "seconds": 24479,
+    "minutes": 408,
+    "audioTokens": 611963,
+    "dollars": 5.51
    },
    "all": {
-    "books": 40,
-    "sentences": 2431,
-    "reused": 69,
-    "requests": 300,
-    "segments": 4793,
-    "seconds": 32709,
-    "minutes": 545.2,
-    "audioTokens": 817730,
-    "dollars": 7.36
+    "books": 51,
+    "sentences": 4143,
+    "reused": 415,
+    "requests": 476,
+    "segments": 7871,
+    "seconds": 54768,
+    "minutes": 912.8,
+    "audioTokens": 1369188,
+    "dollars": 12.32
    }
   }
  },
  "question_audio": {
   "basis": "stem-ten.mjs: 책마다 질문 3줄 = 요청 1(guide_lines_per_request 3). 질문 글은 아직 없다(무료 작성 뒤 제작).",
   "clean": {
-   "books": 369,
-   "lines": 1107,
-   "requests": 369
+   "books": 445,
+   "lines": 1335,
+   "requests": 445
   }
  },
  "next_paid_batch": {
@@ -819,15 +650,15 @@
      "stage": 1,
      "level": 2,
      "stem": true,
-     "sentences": 13
+     "sentences": 10
     },
     {
-     "id": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
-     "title": "Why Frog is so ugly",
+     "id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+     "title": "Trees",
      "stage": 1,
      "level": 2,
      "stem": true,
-     "sentences": 16
+     "sentences": 14
     },
     {
      "id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
@@ -846,12 +677,12 @@
      "sentences": 16
     },
     {
-     "id": "58ea5bac-5712-410d-ab71-453ec7c0243e",
-     "title": "Monkey business",
+     "id": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+     "title": "Keeping Clean",
      "stage": 1,
      "level": 2,
      "stem": true,
-     "sentences": 17
+     "sentences": 16
     },
     {
      "id": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
@@ -860,6 +691,22 @@
      "level": 2,
      "stem": true,
      "sentences": 17
+    },
+    {
+     "id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+     "title": "Transport",
+     "stage": 1,
+     "level": 2,
+     "stem": true,
+     "sentences": 19
+    },
+    {
+     "id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+     "title": "Coding Is Everywhere",
+     "stage": 1,
+     "level": 2,
+     "stem": true,
+     "sentences": 19
     },
     {
      "id": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
@@ -894,6 +741,14 @@
      "sentences": 23
     },
     {
+     "id": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+     "title": "How the Insects Got Their Colors",
+     "stage": 1,
+     "level": 2,
+     "stem": true,
+     "sentences": 24
+    },
+    {
      "id": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
      "title": "Hello",
      "stage": 1,
@@ -924,6 +779,14 @@
      "level": 2,
      "stem": true,
      "sentences": 31
+    },
+    {
+     "id": "7599d2a0-2404-4cad-8826-da6ee0288391",
+     "title": "The Red Raincoat",
+     "stage": 1,
+     "level": 2,
+     "stem": true,
+     "sentences": 39
     },
     {
      "id": "c6e38829-1d9c-4bf3-930e-b855822f768d",
@@ -1180,94 +1043,46 @@
      "level": 2,
      "stem": false,
      "sentences": 12
-    },
-    {
-     "id": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
-     "title": "A Day Out",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "cecc5f26-cade-4f2a-9623-4c70db9330fe",
-     "title": "Woof-woof!",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
-     "title": "Julia Loves Books",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
-     "title": "I Dabble, Waddle, Wiggle, Quack",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 12
-    },
-    {
-     "id": "48fec0bc-6451-4e6e-b8c3-991843cd37ef",
-     "title": "How far?",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 13
-    },
-    {
-     "id": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
-     "title": "Whose Voice is This?",
-     "stage": 1,
-     "level": 2,
-     "stem": false,
-     "sentences": 13
     }
    ],
    "clear": {
-    "books": 61,
-    "sentences": 844,
+    "books": 59,
+    "sentences": 861,
     "reused": 9,
     "requests": 70,
-    "segments": 835,
-    "seconds": 4112,
-    "minutes": 68.5,
-    "audioTokens": 102790,
-    "dollars": 0.93
+    "segments": 852,
+    "seconds": 4174,
+    "minutes": 69.6,
+    "audioTokens": 104340,
+    "dollars": 0.94
    },
    "question_audio": {
-    "books": 61,
-    "lines": 183,
-    "requests": 61
+    "books": 59,
+    "lines": 177,
+    "requests": 59
    },
-   "scope_sha": "1601d354a61717ef123d46d1d791bd48257cce7701cfd865fee8b466835119e1"
+   "scope_sha": "62a11f0836881c60a09975f6eee4d40a35aadc4fb412bacab1d48e4e460e8e83"
   },
   "at_observed_cap_46": {
    "max_requests": 46,
-   "books": 37,
+   "books": 35,
    "clear": {
-    "books": 37,
-    "sentences": 581,
-    "reused": 7,
+    "books": 35,
+    "sentences": 610,
+    "reused": 8,
     "requests": 46,
-    "segments": 574,
-    "seconds": 2920,
-    "minutes": 48.7,
-    "audioTokens": 73000,
-    "dollars": 0.66
+    "segments": 602,
+    "seconds": 3012,
+    "minutes": 50.2,
+    "audioTokens": 75305,
+    "dollars": 0.68
    },
    "question_audio": {
-    "books": 37,
-    "lines": 111,
-    "requests": 37
+    "books": 35,
+    "lines": 105,
+    "requests": 35
    },
-   "scope_sha": "03184c9da0ed389be5108dbdc869737022ff62259070bece222e176c48812c16"
+   "scope_sha": "6704038df61be998151b707a813e51424091b0fdd3b9597d93a4e373d79436bd"
   }
  },
  "per_book": [
@@ -1278,6 +1093,16 @@
    "level": 3,
    "stem": false,
    "sentences": 25,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "01f46367-a8e3-4351-a171-cfa3546cda97",
+   "title": "Bicycle Race",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 28,
    "other_work": false,
    "rights_hold": false
   },
@@ -1309,7 +1134,17 @@
    "stem": false,
    "sentences": 25,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
+  },
+  {
+   "id": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+   "title": "AAAAAHHH!!!! Mmawe!",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 22,
+   "other_work": false,
+   "rights_hold": false
   },
   {
    "id": "0374a2d8-1260-4198-b510-78abe4c318aa",
@@ -1332,12 +1167,12 @@
    "rights_hold": false
   },
   {
-   "id": "03cb7789-291d-4e62-864a-68e653d7d1ac",
-   "title": "Akatope",
-   "stage": 2,
-   "level": 3,
+   "id": "03c8ab1a-1c26-4b24-93fb-0f22effeaf0b",
+   "title": "The Scavenger Hunt",
+   "stage": 4,
+   "level": 5,
    "stem": false,
-   "sentences": 23,
+   "sentences": 110,
    "other_work": false,
    "rights_hold": false
   },
@@ -1402,12 +1237,22 @@
    "rights_hold": false
   },
   {
+   "id": "08997361-f0ff-4379-abff-4be5d28953e7",
+   "title": "Pranav the Pattern Detective",
+   "stage": 3,
+   "level": 4,
+   "stem": true,
+   "sentences": 71,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
    "title": "Bohlale's adventure",
    "stage": 3,
    "level": 4,
    "stem": false,
-   "sentences": 79,
+   "sentences": 67,
    "other_work": false,
    "rights_hold": false
   },
@@ -1439,7 +1284,7 @@
    "stem": false,
    "sentences": 17,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
@@ -1492,16 +1337,6 @@
    "rights_hold": false
   },
   {
-   "id": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
-   "title": "Why Frog is so ugly",
-   "stage": 1,
-   "level": 2,
-   "stem": true,
-   "sentences": 16,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "0cf29784-ccba-4392-a6f9-a713e44da64c",
    "title": "It’s MY book!",
    "stage": 1,
@@ -1514,8 +1349,8 @@
   {
    "id": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
    "title": "The Moon and the Cap",
-   "stage": 3,
-   "level": 4,
+   "stage": 2,
+   "level": 3,
    "stem": false,
    "sentences": 20,
    "other_work": false,
@@ -1542,6 +1377,16 @@
    "rights_hold": false
   },
   {
+   "id": "0dbd25b2-1b28-4f7a-8149-7ee655de1a30",
+   "title": "Thembi and the Singing Tree",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 71,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "0ef16b81-746b-4b52-b9e8-34fee9114538",
    "title": "Dance, Khuzwayo, dance!",
    "stage": 2,
@@ -1558,6 +1403,16 @@
    "level": 3,
    "stem": false,
    "sentences": 20,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+   "title": "Why Can't We Glow Like Fireflies?",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 55,
    "other_work": false,
    "rights_hold": false
   },
@@ -1588,6 +1443,16 @@
    "level": 3,
    "stem": false,
    "sentences": 17,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "11b79b03-08cb-4343-9306-d1367e051a48",
+   "title": "Cat & Dog and the Yam",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 52,
    "other_work": false,
    "rights_hold": false
   },
@@ -1638,6 +1503,26 @@
    "level": 3,
    "stem": false,
    "sentences": 16,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "stage": 4,
+   "level": 5,
+   "stem": true,
+   "sentences": 173,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "1405cec3-121e-4249-928e-24eda19ef1fe",
+   "title": "Stage Fright",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 85,
    "other_work": false,
    "rights_hold": false
   },
@@ -1719,7 +1604,17 @@
    "stem": true,
    "sentences": 21,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
+  },
+  {
+   "id": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+   "title": "How the Insects Got Their Colors",
+   "stage": 1,
+   "level": 2,
+   "stem": true,
+   "sentences": 24,
+   "other_work": false,
+   "rights_hold": false
   },
   {
    "id": "19e020eb-4813-47cd-b602-a54854dcc72f",
@@ -1762,12 +1657,42 @@
    "rights_hold": false
   },
   {
+   "id": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+   "title": "Bath Time for Chunnu and Munnu",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 13,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+   "title": "Cat & Dog and the Hat",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 36,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "1ce1b505-7d8e-47e7-a05a-802a4ff154a3",
    "title": "The fish that couldn’t swim",
    "stage": 1,
    "level": 2,
    "stem": false,
    "sentences": 14,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+   "title": "I Want That One!",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 57,
    "other_work": false,
    "rights_hold": false
   },
@@ -1808,6 +1733,16 @@
    "level": 3,
    "stem": true,
    "sentences": 28,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "stage": 4,
+   "level": 5,
+   "stem": true,
+   "sentences": 155,
    "other_work": false,
    "rights_hold": false
   },
@@ -1909,16 +1844,6 @@
    "stem": false,
    "sentences": 77,
    "other_work": false,
-   "rights_hold": true
-  },
-  {
-   "id": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
-   "title": "Bathtub Safari",
-   "stage": 1,
-   "level": 2,
-   "stem": false,
-   "sentences": 17,
-   "other_work": false,
    "rights_hold": false
   },
   {
@@ -1952,22 +1877,22 @@
    "rights_hold": false
   },
   {
-   "id": "289b569d-c728-493b-96f1-7b3d04c87243",
-   "title": "The Lottery",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 26,
-   "other_work": false,
-   "rights_hold": true
-  },
-  {
    "id": "294f4ba2-305b-46ae-9965-7421250583a3",
    "title": "I’m the Colour of Honey",
    "stage": 2,
    "level": 3,
    "stem": false,
    "sentences": 38,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "295504f6-bf1a-4be7-8af7-63ff1db09f54",
+   "title": "Rabbit Becomes a Chef",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 20,
    "other_work": false,
    "rights_hold": false
   },
@@ -2042,6 +1967,16 @@
    "rights_hold": false
   },
   {
+   "id": "2ec1e781-a6be-458a-9615-25f330039358",
+   "title": "The Girl Who Could Not Stop Laughing",
+   "stage": 4,
+   "level": 5,
+   "stem": false,
+   "sentences": 110,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
    "title": "Every Minute Counts",
    "stage": 3,
@@ -2049,16 +1984,6 @@
    "stem": true,
    "sentences": 45,
    "other_work": false,
-   "rights_hold": false
-  },
-  {
-   "id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
-   "title": "Seven Colours in a Rainbow",
-   "stage": 1,
-   "level": 2,
-   "stem": true,
-   "sentences": 17,
-   "other_work": true,
    "rights_hold": false
   },
   {
@@ -2080,16 +2005,6 @@
    "sentences": 10,
    "other_work": false,
    "rights_hold": false
-  },
-  {
-   "id": "328f98f6-fa75-4dc7-a73a-2eaeab02a857",
-   "title": "Elemental Master",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 53,
-   "other_work": false,
-   "rights_hold": true
   },
   {
    "id": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
@@ -2122,22 +2037,22 @@
    "rights_hold": false
   },
   {
-   "id": "3688f9f0-057a-418b-abba-831a265f6f0e",
-   "title": "Not a dream",
+   "id": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
    "stage": 4,
    "level": 5,
-   "stem": false,
-   "sentences": 103,
+   "stem": true,
+   "sentences": 286,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
-   "id": "377135ae-9190-43dd-8583-6846a180ed57",
-   "title": "Samoosas!",
-   "stage": 1,
-   "level": 2,
+   "id": "3778cc04-957e-4514-a562-091e1571ca13",
+   "title": "Ann-Nem-Oh-Nee finds Adventure",
+   "stage": 3,
+   "level": 4,
    "stem": false,
-   "sentences": 27,
+   "sentences": 40,
    "other_work": false,
    "rights_hold": false
   },
@@ -2168,6 +2083,16 @@
    "level": 3,
    "stem": false,
    "sentences": 42,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "title": "Transport",
+   "stage": 1,
+   "level": 2,
+   "stem": true,
+   "sentences": 19,
    "other_work": false,
    "rights_hold": false
   },
@@ -2212,6 +2137,16 @@
    "rights_hold": false
   },
   {
+   "id": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+   "title": "And Also!",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 38,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "3c9e9117-850c-4218-9c85-11d08aa7fef2",
    "title": "The staring game",
    "stage": 1,
@@ -2248,6 +2183,16 @@
    "level": 4,
    "stem": true,
    "sentences": 66,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+   "title": "What Shall I Wear Today?",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 20,
    "other_work": false,
    "rights_hold": false
   },
@@ -2292,6 +2237,16 @@
    "rights_hold": false
   },
   {
+   "id": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+   "title": "Drake the Magical Dragon",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 25,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
    "title": "Anansi and Vulture",
    "stage": 3,
@@ -2322,14 +2277,24 @@
    "rights_hold": false
   },
   {
-   "id": "42070e98-efd0-490b-9d14-8d933bf64b24",
-   "title": "In the End, She is Dead",
-   "stage": 4,
-   "level": 5,
+   "id": "45664c07-d4a6-4d91-af5b-be1ee4ffc621",
+   "title": "Welcome to the Forest",
+   "stage": 3,
+   "level": 4,
    "stem": false,
-   "sentences": 107,
+   "sentences": 120,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
+  },
+  {
+   "id": "458dd71c-7055-493d-bc08-16905004d333",
+   "title": "ACHOO!",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 40,
+   "other_work": false,
+   "rights_hold": false
   },
   {
    "id": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1",
@@ -2352,12 +2317,12 @@
    "rights_hold": false
   },
   {
-   "id": "475d9b8c-d563-4cca-a37f-599f51363613",
-   "title": "Why do we need bees?",
-   "stage": 4,
-   "level": 5,
-   "stem": true,
-   "sentences": 61,
+   "id": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+   "title": "The Biggest Pumpkin",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 36,
    "other_work": false,
    "rights_hold": false
   },
@@ -2382,16 +2347,6 @@
    "rights_hold": false
   },
   {
-   "id": "486237fd-371c-4395-9da4-dd0418b2af5f",
-   "title": "Otium : A sacrifice",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 49,
-   "other_work": false,
-   "rights_hold": true
-  },
-  {
    "id": "48fec0bc-6451-4e6e-b8c3-991843cd37ef",
    "title": "How far?",
    "stage": 1,
@@ -2408,6 +2363,16 @@
    "level": 3,
    "stem": false,
    "sentences": 18,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "49114885-94d2-467a-806e-a28d846d81ce",
+   "title": "DIVE!",
+   "stage": 3,
+   "level": 4,
+   "stem": true,
+   "sentences": 51,
    "other_work": false,
    "rights_hold": false
   },
@@ -2440,26 +2405,6 @@
    "sentences": 40,
    "other_work": false,
    "rights_hold": false
-  },
-  {
-   "id": "4a7d0990-4ec1-4925-91db-16b051062235",
-   "title": "Where the Grass Is Red",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 76,
-   "other_work": false,
-   "rights_hold": true
-  },
-  {
-   "id": "4aa98a6f-7e2f-4fff-8e0e-fb193501374a",
-   "title": "Myriad of Possibilities",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 80,
-   "other_work": false,
-   "rights_hold": true
   },
   {
    "id": "4b200f47-8aa1-493a-af10-f2a8d793c79c",
@@ -2562,16 +2507,6 @@
    "rights_hold": false
   },
   {
-   "id": "52ac5857-f96c-4446-b8bb-068443891f83",
-   "title": "The Deviants",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 185,
-   "other_work": false,
-   "rights_hold": true
-  },
-  {
    "id": "52e4a5cb-f0b2-4b8a-a8aa-d75f44c9b8ef",
    "title": "The Night the Moon Went Missing",
    "stage": 3,
@@ -2579,7 +2514,7 @@
    "stem": true,
    "sentences": 100,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "53c9cf47-187e-44cc-af62-1a01b64a8151",
@@ -2662,22 +2597,32 @@
    "rights_hold": false
   },
   {
-   "id": "58ea5bac-5712-410d-ab71-453ec7c0243e",
-   "title": "Monkey business",
-   "stage": 1,
-   "level": 2,
-   "stem": true,
-   "sentences": 17,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "59654648-761a-4d26-b9c4-b1a053b2749d",
    "title": "Curious baby elephant",
    "stage": 2,
    "level": 3,
    "stem": false,
    "sentences": 52,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+   "title": "Cat & Dog: Dog Is Cold",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 46,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "stage": 4,
+   "level": 5,
+   "stem": true,
+   "sentences": 95,
    "other_work": false,
    "rights_hold": false
   },
@@ -2692,12 +2637,32 @@
    "rights_hold": false
   },
   {
+   "id": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+   "title": "The Big Mess",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 16,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "5ab8286f-941a-49ce-97ca-a459d21baeac",
    "title": "Who is big?",
    "stage": 1,
    "level": 2,
    "stem": true,
    "sentences": 22,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+   "title": "Dolly and Her Little Red Umbrella",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 27,
    "other_work": false,
    "rights_hold": false
   },
@@ -2722,16 +2687,6 @@
    "rights_hold": false
   },
   {
-   "id": "5d893a79-698c-4b0e-abd2-fc7bd301c4c3",
-   "title": "Ama and the Golden River",
-   "stage": 3,
-   "level": 4,
-   "stem": false,
-   "sentences": 24,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "5d8c292f-2cdf-414c-acab-90716d09f4ce",
    "title": "A Dancer’s Tale",
    "stage": 3,
@@ -2749,7 +2704,7 @@
    "stem": true,
    "sentences": 90,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
@@ -2812,16 +2767,6 @@
    "rights_hold": false
   },
   {
-   "id": "6158b723-82ae-464e-afd2-7ffbc479ea1d",
-   "title": "Anton goes to school",
-   "stage": 3,
-   "level": 4,
-   "stem": false,
-   "sentences": 52,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
    "title": "Let's Play Cricket",
    "stage": 2,
@@ -2842,6 +2787,16 @@
    "rights_hold": false
   },
   {
+   "id": "63da0bb6-8d1b-4401-ba91-cdf57f18776d",
+   "title": "The Missing Bat",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 51,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "6471807e-d008-4d99-85f2-37687f8c49a7",
    "title": "Do and don't",
    "stage": 2,
@@ -2852,12 +2807,12 @@
    "rights_hold": false
   },
   {
-   "id": "6485f1e5-3c3f-409e-9a22-67caabaac3cb",
-   "title": "Cockroaches Fighting Humans",
-   "stage": 2,
-   "level": 3,
+   "id": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+   "title": "Peter's Peanuts",
+   "stage": 3,
+   "level": 4,
    "stem": true,
-   "sentences": 23,
+   "sentences": 39,
    "other_work": false,
    "rights_hold": false
   },
@@ -2897,7 +2852,7 @@
    "stage": 1,
    "level": 2,
    "stem": true,
-   "sentences": 13,
+   "sentences": 10,
    "other_work": false,
    "rights_hold": false
   },
@@ -2920,16 +2875,6 @@
    "sentences": 10,
    "other_work": false,
    "rights_hold": false
-  },
-  {
-   "id": "69814471-8933-43d9-b18e-873627fb5cd2",
-   "title": "The Voyage for the Sea Beast",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 95,
-   "other_work": false,
-   "rights_hold": true
   },
   {
    "id": "69985581-b57e-4f1a-ac58-04895ecb524d",
@@ -2962,16 +2907,6 @@
    "rights_hold": false
   },
   {
-   "id": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
-   "title": "How to Tame a Monster",
-   "stage": 1,
-   "level": 2,
-   "stem": false,
-   "sentences": 18,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "6b7c1520-0214-45be-ae87-86c928e77e50",
    "title": "Have you ever seen?",
    "stage": 2,
@@ -2988,6 +2923,16 @@
    "level": 3,
    "stem": false,
    "sentences": 13,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "6c3687fb-67cb-4760-99bf-0bb9bea36959",
+   "title": "Lost in the Internet",
+   "stage": 4,
+   "level": 5,
+   "stem": true,
+   "sentences": 91,
    "other_work": false,
    "rights_hold": false
   },
@@ -3012,12 +2957,22 @@
    "rights_hold": false
   },
   {
+   "id": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+   "title": "Noisy Crows",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 24,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "6e008663-b074-453e-ab01-475ec2012b84",
    "title": "How Heavy is Heavy",
    "stage": 3,
    "level": 4,
    "stem": true,
-   "sentences": 77,
+   "sentences": 64,
    "other_work": false,
    "rights_hold": false
   },
@@ -3042,16 +2997,6 @@
    "rights_hold": false
   },
   {
-   "id": "6f012016-832e-4256-8acc-029a3d3f0485",
-   "title": "The Weird Storyteller",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 30,
-   "other_work": false,
-   "rights_hold": true
-  },
-  {
    "id": "70744de7-e574-4399-b392-e3668bdeb9f5",
    "title": "The Elephant in the Room",
    "stage": 2,
@@ -3068,6 +3013,16 @@
    "level": 3,
    "stem": false,
    "sentences": 12,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+   "title": "Sister Where Does the Sun Go at Night?",
+   "stage": 4,
+   "level": 5,
+   "stem": true,
+   "sentences": 55,
    "other_work": false,
    "rights_hold": false
   },
@@ -3119,7 +3074,7 @@
    "stem": true,
    "sentences": 39,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "76fa3ea7-2765-4b7a-ad33-990305daa297",
@@ -3162,12 +3117,32 @@
    "rights_hold": false
   },
   {
+   "id": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+   "title": "Billy to the Rescue",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 18,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "78e1b240-246b-44f0-b461-3dce8708eac6",
    "title": "Alidu's family visits the zoo",
    "stage": 2,
    "level": 3,
    "stem": false,
    "sentences": 16,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "7a251404-9fc9-4787-99e7-195dc3560675",
+   "title": "Tine and the Faraway Mountain",
+   "stage": 4,
+   "level": 5,
+   "stem": false,
+   "sentences": 93,
    "other_work": false,
    "rights_hold": false
   },
@@ -3208,6 +3183,16 @@
    "level": 2,
    "stem": false,
    "sentences": 21,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "7e992739-0bd6-4482-8e56-597f9b279442",
+   "title": "Bon and Butter",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 46,
    "other_work": false,
    "rights_hold": false
   },
@@ -3282,6 +3267,16 @@
    "rights_hold": false
   },
   {
+   "id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "title": "Trees",
+   "stage": 1,
+   "level": 2,
+   "stem": true,
+   "sentences": 14,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
    "title": "Tone’s Big Drop",
    "stage": 2,
@@ -3309,7 +3304,7 @@
    "stem": false,
    "sentences": 26,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "84ec641d-6266-4a10-853a-2b2608da2d21",
@@ -3319,17 +3314,7 @@
    "stem": true,
    "sentences": 98,
    "other_work": false,
-   "rights_hold": true
-  },
-  {
-   "id": "85a09f29-f626-488b-8bcf-a8536156989f",
-   "title": "CHOCOLATE COMPETION",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 22,
-   "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "863d9314-232a-4915-b9ce-b845bfc83eba",
@@ -3462,16 +3447,6 @@
    "rights_hold": false
   },
   {
-   "id": "8930eb45-b561-4949-8eef-d5e89f31137a",
-   "title": "Adjoa and the Magic Bubble",
-   "stage": 3,
-   "level": 4,
-   "stem": false,
-   "sentences": 45,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
    "title": "Tortoise Finds His Home",
    "stage": 4,
@@ -3522,16 +3497,6 @@
    "rights_hold": false
   },
   {
-   "id": "8bff431a-7376-4213-82af-94bba46c3020",
-   "title": "Amahi gets a Library",
-   "stage": 3,
-   "level": 4,
-   "stem": false,
-   "sentences": 19,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
    "id": "8d3528ac-193a-455b-a9e5-ce759074d289",
    "title": "Anina makes lemonade juice",
    "stage": 3,
@@ -3552,12 +3517,32 @@
    "rights_hold": false
   },
   {
+   "id": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+   "title": "The Day the Vegetables Came to School",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 50,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "8e39e46a-c228-4a3e-ae32-beea952019a8",
    "title": "Auntie Boi’s Gift",
    "stage": 2,
    "level": 3,
    "stem": false,
    "sentences": 35,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+   "title": "The Birthday Chocolate",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 32,
    "other_work": false,
    "rights_hold": false
   },
@@ -3662,6 +3647,16 @@
    "rights_hold": false
   },
   {
+   "id": "9596ecf5-efe0-4044-9519-f08e1e5b8ad6",
+   "title": "Rhyming Grandpa",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 68,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "97722ec6-3c7f-41b3-a5d8-11c6d2e54c92",
    "title": "What Does The Firefly Have?",
    "stage": 3,
@@ -3702,6 +3697,16 @@
    "rights_hold": false
   },
   {
+   "id": "98856c27-de2a-4e66-8e05-c178d87ba375",
+   "title": "The Adventure of the Three Mice",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 22,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "98c15dac-6d2c-4081-bc58-0072dd474453",
    "title": "Selemeng's cats",
    "stage": 1,
@@ -3729,7 +3734,7 @@
    "stem": false,
    "sentences": 31,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "99a29068-b598-42c1-a4f2-b0eeda53e930",
@@ -3782,6 +3787,16 @@
    "rights_hold": false
   },
   {
+   "id": "9d7e925c-62ea-4f62-995e-147a074582a7",
+   "title": "Papa and the Snake",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 35,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "9dda6f2a-ae40-4136-9aae-823e056b3df7",
    "title": "The Cat in the Ghat!",
    "stage": 4,
@@ -3812,12 +3827,12 @@
    "rights_hold": false
   },
   {
-   "id": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
-   "title": "Ann interviews AI",
-   "stage": 4,
-   "level": 5,
-   "stem": true,
-   "sentences": 67,
+   "id": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+   "title": "About Birds",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 35,
    "other_work": false,
    "rights_hold": false
   },
@@ -3842,16 +3857,6 @@
    "rights_hold": false
   },
   {
-   "id": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
-   "title": "Busy Ants",
-   "stage": 2,
-   "level": 3,
-   "stem": true,
-   "sentences": 22,
-   "other_work": true,
-   "rights_hold": false
-  },
-  {
    "id": "a2b28136-e43a-44f0-bba5-a86c5c6f0eb1",
    "title": "Cheep Cheep Drip Drip",
    "stage": 1,
@@ -3872,12 +3877,52 @@
    "rights_hold": false
   },
   {
+   "id": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+   "title": "Devi and Bonda",
+   "stage": 4,
+   "level": 5,
+   "stem": false,
+   "sentences": 131,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "a307dc4e-b92d-44e1-bea1-0c6cb298294e",
+   "title": "Who Threw the Shoe?",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 47,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+   "title": "Devi and Bonda",
+   "stage": 4,
+   "level": 5,
+   "stem": false,
+   "sentences": 131,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
    "title": "Is it salt or sugar",
    "stage": 1,
    "level": 2,
    "stem": false,
    "sentences": 10,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "a3f51da8-8d50-4b22-a311-ac996c5f448c",
+   "title": "Did You Steal My Chestnuts?",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 62,
    "other_work": false,
    "rights_hold": false
   },
@@ -3922,12 +3967,32 @@
    "rights_hold": false
   },
   {
+   "id": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+   "title": "Dira and Chaku",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 60,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
    "title": "Polygon family",
    "stage": 4,
    "level": 5,
    "stem": true,
    "sentences": 82,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+   "title": "Who is Faster?",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 23,
    "other_work": false,
    "rights_hold": false
   },
@@ -3948,6 +4013,16 @@
    "level": 5,
    "stem": false,
    "sentences": 79,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+   "title": "Busy Mother Hen",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 41,
    "other_work": false,
    "rights_hold": false
   },
@@ -3982,23 +4057,13 @@
    "rights_hold": false
   },
   {
-   "id": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
-   "title": "Manimaala",
+   "id": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+   "title": "Dum Dum-a-Dum Biryani!",
    "stage": 4,
    "level": 5,
    "stem": false,
-   "sentences": 50,
+   "sentences": 114,
    "other_work": false,
-   "rights_hold": true
-  },
-  {
-   "id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
-   "title": "Esuuk Builds a Bridge",
-   "stage": 2,
-   "level": 3,
-   "stem": true,
-   "sentences": 25,
-   "other_work": true,
    "rights_hold": false
   },
   {
@@ -4024,8 +4089,8 @@
   {
    "id": "ada23d92-0008-4d36-817d-d9b263a6dc96",
    "title": "Sniffles",
-   "stage": 4,
-   "level": 5,
+   "stage": 3,
+   "level": 4,
    "stem": true,
    "sentences": 49,
    "other_work": false,
@@ -4082,6 +4147,16 @@
    "rights_hold": false
   },
   {
+   "id": "b0041690-5994-46aa-b46f-eff9bf36173b",
+   "title": "Is This My Home?",
+   "stage": 3,
+   "level": 4,
+   "stem": true,
+   "sentences": 95,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
    "title": "This is Mara's family",
    "stage": 1,
@@ -4132,16 +4207,6 @@
    "rights_hold": false
   },
   {
-   "id": "b3326127-e2e1-4eb7-87d3-8a9db47e641a",
-   "title": "THE LIFE CHANGING LESSONS",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 72,
-   "other_work": false,
-   "rights_hold": true
-  },
-  {
    "id": "b3faaf04-b3c3-45d7-be61-9850a3de9479",
    "title": "Maddy Moona’s Menagerie",
    "stage": 2,
@@ -4180,16 +4245,6 @@
    "sentences": 12,
    "other_work": false,
    "rights_hold": false
-  },
-  {
-   "id": "b5c1341c-2cd5-487d-9e65-70686bb48ade",
-   "title": "All the Darkness that We See",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 6,
-   "other_work": false,
-   "rights_hold": true
   },
   {
    "id": "b5f5c650-84af-4c4b-8287-84af8570ce71",
@@ -4292,14 +4347,14 @@
    "rights_hold": false
   },
   {
-   "id": "bb0bd7fd-f2d4-4aa4-a8be-de720d5b1ba0",
-   "title": "Ruthless king, Jake",
-   "stage": 4,
-   "level": 5,
+   "id": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+   "title": "Bountong's New Hat",
+   "stage": 2,
+   "level": 3,
    "stem": false,
-   "sentences": 74,
+   "sentences": 55,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
@@ -4308,6 +4363,16 @@
    "level": 4,
    "stem": true,
    "sentences": 113,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+   "title": "The Walking Mountain",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 52,
    "other_work": false,
    "rights_hold": false
   },
@@ -4372,6 +4437,16 @@
    "rights_hold": false
   },
   {
+   "id": "c30e21db-b9ee-4e45-935b-8cabd703118f",
+   "title": "Unni's Wish",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 107,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
    "title": "Pig that wouldn't listen",
    "stage": 2,
@@ -4429,7 +4504,7 @@
    "stem": true,
    "sentences": 64,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "c7685ea7-6764-482c-ba30-95dc6ce99c15",
@@ -4482,6 +4557,16 @@
    "rights_hold": false
   },
   {
+   "id": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+   "title": "Keeping Clean",
+   "stage": 1,
+   "level": 2,
+   "stem": true,
+   "sentences": 16,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
    "title": "A Beautiful Day",
    "stage": 1,
@@ -4492,10 +4577,20 @@
    "rights_hold": false
   },
   {
+   "id": "cb763542-a8dd-4233-9798-9220589cc919",
+   "title": "I Love My Planet",
+   "stage": 2,
+   "level": 3,
+   "stem": true,
+   "sentences": 25,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "cc836a33-e9ea-473c-a232-9a65862c4126",
    "title": "I Will Help You",
-   "stage": 4,
-   "level": 5,
+   "stage": 2,
+   "level": 3,
    "stem": false,
    "sentences": 20,
    "other_work": false,
@@ -4508,6 +4603,16 @@
    "level": 4,
    "stem": true,
    "sentences": 69,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+   "title": "How Does the Toothpaste Get into the Tube?",
+   "stage": 3,
+   "level": 4,
+   "stem": true,
+   "sentences": 44,
    "other_work": false,
    "rights_hold": false
   },
@@ -4562,6 +4667,16 @@
    "rights_hold": false
   },
   {
+   "id": "d026c878-88b5-4215-9085-68fdd1982dcb",
+   "title": "How Do Aeroplanes Fly?",
+   "stage": 3,
+   "level": 4,
+   "stem": true,
+   "sentences": 67,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
    "title": "The Case of the Missing Water",
    "stage": 4,
@@ -4569,17 +4684,7 @@
    "stem": true,
    "sentences": 128,
    "other_work": false,
-   "rights_hold": true
-  },
-  {
-   "id": "d0fd637b-c836-45db-a33a-8c7ce232f06a",
-   "title": "The Vindicate",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 24,
-   "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "d11b9e75-0b2a-4382-a400-92f0a7634d54",
@@ -4608,6 +4713,16 @@
    "level": 2,
    "stem": false,
    "sentences": 37,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+   "title": "Baby’s First Family Photo",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 21,
    "other_work": false,
    "rights_hold": false
   },
@@ -4652,12 +4767,12 @@
    "rights_hold": false
   },
   {
-   "id": "d7fbca52-f443-4171-8950-f715744cf912",
-   "title": "Who is following Orok?",
-   "stage": 2,
-   "level": 3,
+   "id": "d74daf84-0582-4c06-917d-c2587ae6dd7e",
+   "title": "The Golden Bird",
+   "stage": 4,
+   "level": 5,
    "stem": false,
-   "sentences": 33,
+   "sentences": 121,
    "other_work": false,
    "rights_hold": false
   },
@@ -4722,16 +4837,6 @@
    "rights_hold": false
   },
   {
-   "id": "dc8d4101-6bb5-43ba-84ed-dccfec0c9d22",
-   "title": "ACT OF AMENDS",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 46,
-   "other_work": false,
-   "rights_hold": true
-  },
-  {
    "id": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
    "title": "Ga-Mohana – The Hill of Wonders",
    "stage": 1,
@@ -4748,6 +4853,16 @@
    "level": 3,
    "stem": false,
    "sentences": 69,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+   "title": "Bo's Treasure",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 63,
    "other_work": false,
    "rights_hold": false
   },
@@ -4792,6 +4907,16 @@
    "rights_hold": false
   },
   {
+   "id": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+   "title": "Thato’s Birthday Surprise",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 17,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "e18f8c0b-3a16-4012-ae6b-b00fc76c4036",
    "title": "One Summer Afternoon",
    "stage": 4,
@@ -4812,14 +4937,24 @@
    "rights_hold": false
   },
   {
-   "id": "e4a0f22b-7744-4dfd-8b00-697322eca512",
-   "title": "The Abominable",
-   "stage": 4,
-   "level": 5,
+   "id": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
+   "title": "Brave Rima",
+   "stage": 2,
+   "level": 3,
    "stem": false,
-   "sentences": 281,
+   "sentences": 60,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
+  },
+  {
+   "id": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 16,
+   "other_work": false,
+   "rights_hold": false
   },
   {
    "id": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
@@ -4842,6 +4977,26 @@
    "rights_hold": false
   },
   {
+   "id": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+   "title": "The Royal Toothache",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 29,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "title": "I Am Not Afraid!",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 23,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "e596178a-4034-4e84-b328-20eea27e73ee",
    "title": "Going to the city",
    "stage": 1,
@@ -4858,6 +5013,16 @@
    "level": 4,
    "stem": false,
    "sentences": 37,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+   "title": "The Magic Block",
+   "stage": 2,
+   "level": 3,
+   "stem": true,
+   "sentences": 57,
    "other_work": false,
    "rights_hold": false
   },
@@ -4902,6 +5067,16 @@
    "rights_hold": false
   },
   {
+   "id": "e7439829-20fa-44d8-8938-88d67b4beffe",
+   "title": "Annual Haircut Day",
+   "stage": 2,
+   "level": 3,
+   "stem": false,
+   "sentences": 23,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
    "title": "The Bone Puzzle",
    "stage": 3,
@@ -4914,8 +5089,8 @@
   {
    "id": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
    "title": "Kaka and Munni: A Folktale from Punjab",
-   "stage": 2,
-   "level": 3,
+   "stage": 4,
+   "level": 5,
    "stem": false,
    "sentences": 64,
    "other_work": false,
@@ -4982,6 +5157,16 @@
    "rights_hold": false
   },
   {
+   "id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "title": "Coding Is Everywhere",
+   "stage": 1,
+   "level": 2,
+   "stem": true,
+   "sentences": 19,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
    "title": "Annoying mosquito",
    "stage": 1,
@@ -5009,7 +5194,7 @@
    "stem": false,
    "sentences": 102,
    "other_work": false,
-   "rights_hold": true
+   "rights_hold": false
   },
   {
    "id": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
@@ -5018,6 +5203,16 @@
    "level": 2,
    "stem": false,
    "sentences": 30,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+   "title": "The Grand Patch Up",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 51,
    "other_work": false,
    "rights_hold": false
   },
@@ -5058,6 +5253,26 @@
    "level": 3,
    "stem": false,
    "sentences": 39,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+   "title": "A Friend for Little Goat",
+   "stage": 3,
+   "level": 4,
+   "stem": false,
+   "sentences": 92,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+   "title": "Why Does A Poori Puff Up?",
+   "stage": 3,
+   "level": 4,
+   "stem": true,
+   "sentences": 77,
    "other_work": false,
    "rights_hold": false
   },
@@ -5182,6 +5397,26 @@
    "rights_hold": false
   },
   {
+   "id": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+   "title": "Baci Ceremony for Grandma",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 14,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
+   "id": "f5d27c64-3be8-4b19-8c6e-5c22f5461728",
+   "title": "Amahle wants to help!",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 25,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
    "title": "Teacher Akinyi",
    "stage": 1,
@@ -5302,6 +5537,16 @@
    "rights_hold": false
   },
   {
+   "id": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+   "title": "When Mama is Away",
+   "stage": 1,
+   "level": 2,
+   "stem": false,
+   "sentences": 13,
+   "other_work": false,
+   "rights_hold": false
+  },
+  {
    "id": "fc83a0f0-33db-482c-ae76-5f8da9beb2dd",
    "title": "Bhabho the Buffalo",
    "stage": 2,
@@ -5328,16 +5573,6 @@
    "level": 2,
    "stem": false,
    "sentences": 10,
-   "other_work": false,
-   "rights_hold": false
-  },
-  {
-   "id": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
-   "title": "Reitumetse teaches her mother about AI",
-   "stage": 4,
-   "level": 5,
-   "stem": false,
-   "sentences": 23,
    "other_work": false,
    "rights_hold": false
   }
