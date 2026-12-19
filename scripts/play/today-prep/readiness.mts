@@ -104,10 +104,16 @@ async function main() {
     bundles.push(...((data ?? []) as BundleRow[]))
   }
   const seeds = new Map<string, Record<string, unknown> | null>()
-  for (let i = 0; i < ids.length; i += 100) {
-    const { data, error } = await db.from('library_seed_catalog').select('imported_book_id,curation_meta').in('imported_book_id', ids.slice(i, i + 100))
-    if (error) throw new Error(error.message)
-    for (const r of (data ?? []) as { imported_book_id: string; curation_meta: { rights?: Record<string, unknown> } | null }[]) seeds.set(r.imported_book_id, r.curation_meta?.rights ?? null)
+  // 대규모 카탈로그에 긴 IN 조건을 반복하면 시간 초과가 발생한다. 입고된 행의 권리만 순서대로 읽는다.
+  const selected = new Set(ids)
+  const linked = await pageAll<{ imported_book_id: string; rights: Record<string, unknown> | null }>(
+    (f, t) => db.from('library_seed_catalog').select('imported_book_id,rights:curation_meta->rights')
+      .not('imported_book_id', 'is', null).order('imported_book_id').order('id').range(f, t), 500)
+  for (const { imported_book_id: id, rights } of linked) {
+    if (!selected.has(id)) continue
+    const verdict = seeds.get(id)?.verdict
+    // 같은 책에 여러 기록이 있으면 보류·거절을 뒤의 통과 기록으로 덮지 않는다.
+    if (!verdict || (verdict === 'pass' && rights?.verdict)) seeds.set(id, rights)
   }
 
   const rows = []

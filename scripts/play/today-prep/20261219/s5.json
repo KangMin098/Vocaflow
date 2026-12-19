@@ -10011,7 +10011,7 @@
    "level": 3,
    "bundle_id": "1e98298f-c547-4e25-86d3-2496cec3cada",
    "bundle_revision": 1,
-   "bundle_sha": "4b4eed6fca9f583b827ee697d245ad15c05319253d3fe2c5ac84ce6ec18e9551",
+   "bundle_sha": "f5b74328a401bdec58438a2d2e75b55c9e78912203df463f0434b07714f4dc08",
    "page_numbering": "text_pages_v2",
    "needs_v2_numbering": true,
    "blank_illustrations": [
@@ -10190,7 +10190,7 @@
     },
     {
      "page": 5,
-     "text": "The small mouse tried to climb up the mango tree but couldn’t. The small mouse wondered how would he get the mangoes.",
+     "text": "The small mouse tried to climb up the mango tree but couldn’t. The small mouse wondered how he would get the mangoes.",
      "words": [
       "the",
       "small",
@@ -10205,8 +10205,8 @@
       "couldn't",
       "wondered",
       "how",
-      "would",
       "he",
+      "would",
       "get",
       "mangoes"
      ]
@@ -11134,7 +11134,7 @@
    "level": 3,
    "bundle_id": "ee0df3f7-51bd-41c5-b7a6-2e7c3e97b70e",
    "bundle_revision": 1,
-   "bundle_sha": "58ab8bd9046b16e74b01d6f331127325988bc5831b262aded773b6e6cf0fccc7",
+   "bundle_sha": "4bea619ce2cb3cd6e49db0c8b19faa99d71e55a6299a66271c67df80c042957b",
    "page_numbering": "text_pages_v2",
    "needs_v2_numbering": false,
    "blank_illustrations": [],
@@ -11178,7 +11178,7 @@
    "page_words": [
     {
      "page": 1,
-     "text": "All the dragons in town were getting ready for the Annual Fire-breathing Contest. Except Drake. Drake was soaking in the summer sun and feasting on juicy mangoes. Seeing him, you'd think he didn't want win the contest. But guess what? He did want to win it. Very, very badly. It was just that he was a little... just a little... lazy.",
+     "text": "All the dragons in town were getting ready for the Annual Fire-breathing Contest. Except Drake. Drake was soaking in the summer sun and feasting on juicy mangoes. Seeing him, you'd think he didn't want to win the contest. But guess what? He did want to win it. Very, very badly. It was just that he was a little... just a little... lazy.",
      "words": [
       "all",
       "the",
@@ -11211,12 +11211,12 @@
       "he",
       "didn't",
       "want",
+      "to",
       "win",
       "but",
       "guess",
       "what",
       "did",
-      "to",
       "it",
       "very",
       "badly",

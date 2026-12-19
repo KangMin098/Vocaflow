@@ -128,9 +128,9 @@ API 키를 기다리며 "막혔다" 고 보고하지 않는다 — **지금 돌�
 **공급 측**
 
 - `shared_dictionary` **50,974** row · meaning_ko 100%
-- `library_books` **1,182** — published 756 · ready 241 · archived 89 · queued 50 · failed 42 · curating 4
+- `library_books` **1,220** — published 802 · ready 234 · archived 89 · queued 49 · failed 42 · curating 4
 - `library_articles` **95,884** — ready 84,661 · queued 6,953 · archived 3,655 · published 607 · failed 7 · analyzing 1
-- `shared_word_sets` 17,315 (published 9,388) · `library_chapter_quiz` 2,453
+- `shared_word_sets` 17,361 (published 9,434) · `library_chapter_quiz` 2,453
 - `texts` 1,950 · `vocabularies` 6,846
 - 만화: `pd_comic_issues` 969 · 시리즈 101 · 발행 `comic_books` ?
 
