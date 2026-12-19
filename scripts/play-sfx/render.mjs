@@ -78,6 +78,23 @@ Object.assign(RECIPES, {
   'wear-3': { layer: 'reward', len: 0.9, ev: [pop(N.G5, 0, 0.6), ...gl([N.C6, N.E6, N.G6, N.C7], 0.06, 0.045, 0.3)] },
   'wear-4': { layer: 'reward', len: 1.2, ev: [{ i: 'marimba', f: N.C5, at: 0, g: 0.88 }, whoosh(0, 0.15, 0.13, 700, 4), pop(1036, 0.105, 0.47), { i: 'bell', f: N.C6, at: 0.1, g: 0.3 }, { i: 'bell', f: N.E6, at: 0.12, g: 0.25 }, ...gl([N.G6, N.A6, N.C7, 2637], 0.23, 0.082, 0.46)] },
   unwear: { layer: 'ui', len: 0.35, ev: [{ fx: 'pop', f: N.C5, at: 0, g: 0.5, down: true }] },
+  // 조작물 손맛(2026-12-20): 집기 = 나무 톡 + 위로 뜨는 방울 · 놓기 = 부드러운 쿵 + 마림바 · 제자리 = 종이 사르르 + 칼림바
+  lift: { layer: 'ui', len: 0.2, ev: [{ i: 'wood', f: 1400, at: 0, g: 0.35 }, pop(N.G5, 0.015, 0.4)] },
+  drop: { layer: 'ui', len: 0.28, ev: [{ noise: 'thump', at: 0, d: 0.06, g: 0.22, hz: 340 }, { i: 'marimba', f: N.G5, at: 0, g: 0.6 }, { i: 'wood', f: 1100, at: 0, g: 0.2 }] },
+  back: { layer: 'ui', len: 0.3, ev: [whoosh(0, 0.12, 0.22, 1300, 1.2), { i: 'kalimba', f: N.E5, at: 0.09, g: 0.5 }] },
+  // 파트너 악기 목소리(2026-12-20 · §2 파트너 줄): 사람마다 악기 하나 + 고유 리듬. 말소리 흉내가 아니라 「악기로 말하기」.
+  //  세라(고학년 여) 하프 매끄러운 상행 · 준(고학년 남) 낮은 피치카토 옥타브 도약 · 미나(저학년 여) 글로켄 통통 오르내림
+  //  도하(저학년 남) 마림바 + 스프링 장난 · 아라(고학년 여) 칼림바 따뜻하게 내려앉음 · 리오(저학년 남) 나무 또박또박 + 유리 삑
+  'voice-sera': { layer: 'feedback', len: 0.36, ev: [{ i: 'kalimba', f: N.E5, at: 0, g: 0.55 }, { i: 'kalimba', f: N.G5, at: 0.07, g: 0.6 }, { i: 'kalimba', f: N.C6, at: 0.14, g: 0.7 }] },
+  'voice-jun': { layer: 'feedback', len: 0.36, ev: [{ i: 'pizz', f: N.G4, at: 0, g: 0.8 }, { i: 'pizz', f: N.G5, at: 0.1, g: 0.85 }, { i: 'wood', f: 900, at: 0.1, g: 0.15 }] },
+  'voice-mina': { layer: 'feedback', len: 0.36, ev: [{ i: 'bell', f: N.E6, at: 0, g: 0.4 }, { i: 'bell', f: N.A6, at: 0.06, g: 0.4 }, { i: 'bell', f: N.E6, at: 0.12, g: 0.35 }, { i: 'bell', f: N.C7, at: 0.18, g: 0.45 }] },
+  'voice-doha': { layer: 'feedback', len: 0.36, ev: [{ i: 'marimba', f: N.A5, at: 0, g: 0.6 }, boing(N.E5, 0.08, 0.35), { i: 'marimba', f: N.D6, at: 0.16, g: 0.55 }] },
+  'voice-ara': { layer: 'feedback', len: 0.36, ev: [{ i: 'kalimba', f: N.C5, at: 0, g: 0.7 }, { i: 'kalimba', f: N.E5, at: 0.09, g: 0.65 }, { i: 'marimba', f: N.D5, at: 0.18, g: 0.5 }] },
+  'voice-rio': { layer: 'feedback', len: 0.36, ev: [{ i: 'wood', f: 1500, at: 0, g: 0.4 }, { i: 'wood', f: 1700, at: 0.05, g: 0.4 }, { i: 'wood', f: 1900, at: 0.1, g: 0.4 }, { i: 'bell', f: N.G6, at: 0.16, g: 0.3 }] },
+  // 마지막 진화 포효: 톱니파 대신 낮은 피치카토 쿵 + 스프링 + 오르는 마림바(무섭지 않게 「으쌰!」)
+  roar: { layer: 'reward', len: 1.0, ev: [{ noise: 'thump', at: 0, d: 0.1, g: 0.3, hz: 300 }, { i: 'pizz', f: N.G4, at: 0, g: 0.8 }, boing(N.C5, 0.06, 0.4), ...gl([N.C5, N.G5, N.C6, N.E6, N.G6], 0.2, 0.07, 0.7, 'marimba'), { i: 'bell', f: N.C7, at: 0.55, g: 0.3 }] },
+  // 따라 쓰기 진행음: 한 음(칼림바 + 유리 배음) — 앱이 도·레·미·솔로 재생 속도를 올린다
+  ink: { layer: 'ui', len: 0.28, ev: [{ i: 'kalimba', f: N.C6, at: 0, g: 0.6 }, { i: 'bell', f: N.C7, at: 0.008, g: 0.12 }] },
 })
 
 // 층 기준 피크(dBFS) — 조작 < 판정 < 보상 (믹스 규칙 §3)
@@ -99,6 +116,7 @@ function strike(buf, instr, f, at, g) {
   const settings = {
     marimba: ['bar', 525, 0.17], kalimba: ['harp', 440, 0.21],
     bell: ['glass', 1054, 0.19], wood: ['log', 530, 0.04],
+    pizz: ['pluck', 261.63, 0.12],
   }
   const [clip, root, decay] = settings[instr]
   let rate = f / root

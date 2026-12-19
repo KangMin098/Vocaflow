@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { ArrowDown, Check, Hand, Ship } from 'lucide-react'
 import type { KidsWord } from '../contracts'
 import { KidsFigure } from '../KidsFigure'
+import { sfx } from '@/lib/play-content/sfx'
 
 type Drag = { pointer: number; word: KidsWord; x: number; y: number; moved: boolean }
 
@@ -36,7 +37,7 @@ export function ListenMoveScene({ choices, solved, hint, onChoose }: { choices: 
   function move(event: PointerEvent<HTMLButtonElement>) {
     const current = drag.current
     if (!current || current.pointer !== event.pointerId) return
-    current.moved ||= Math.hypot(event.clientX - current.x, event.clientY - current.y) >= 10
+    if (!current.moved && Math.hypot(event.clientX - current.x, event.clientY - current.y) >= 10) { current.moved = true; sfx('lift') }
     if (!current.moved) return
     setFloating({ word: current.word, x: event.clientX, y: event.clientY }); setOver(inside(event.clientX, event.clientY))
   }
@@ -46,6 +47,8 @@ export function ListenMoveScene({ choices, solved, hint, onChoose }: { choices: 
     suppressClick.current = current.moved
     const accepted = current.moved && inside(event.clientX, event.clientY)
     clear()
+    // 손맛: 배에 닿으면 폭 내려앉고, 빗나가면 사르르 부두로 돌아간다(맞고 틀림은 뒤따르는 판정음이 알린다)
+    if (current.moved) sfx(accepted ? 'drop' : 'back')
     if (accepted) choose(current.word)
   }
   return <div className="play-delivery-scene">

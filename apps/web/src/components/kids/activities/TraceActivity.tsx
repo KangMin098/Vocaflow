@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { RotateCcw, Volume2 } from 'lucide-react'
 import { TRACE_GUIDES } from '../trace-guides'
-import { densify, inkWidth, traceCoverage, traceRadius, TRACE_DONE_RATIO, type Point } from '../trace-coverage'
+import { densify, inkWidth, traceCoverage, traceMilestone, traceRadius, TRACE_DONE_RATIO, type Point } from '../trace-coverage'
 import { Next } from './Next'
-import { sfx } from '@/lib/play-content/sfx'
+import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import { haptic } from '@/lib/play-device/haptics'
 import type { KidsActivityProps as Props, OfKind } from './types'
 
@@ -52,6 +52,14 @@ export function TraceActivity({ activity, play, onComplete }: Props & { activity
   const allLit = !!lit && lit.ratio >= TRACE_DONE_RATIO
   // 길을 다 밝힌 순간 한 번: 별 소리 + 톡톡(지웠다 다시 밝히면 다시 축하).
   const celebrated = useRef(false)
+  // 길을 밝혀 가는 동안: 4분의 1을 넘을 때마다 칼림바 한 음이 도→레→미→솔로 오른다(지우면 처음부터).
+  const inked = useRef(0)
+  useEffect(() => {
+    const reached = traceMilestone(lit?.ratio ?? 0)
+    if (reached < inked.current) inked.current = reached
+    else if (reached > inked.current && !allLit) { inked.current = reached; sfxStep('ink', reached - 1) }
+    else if (allLit) inked.current = reached
+  }, [lit, allLit])
   useEffect(() => {
     if (allLit && !celebrated.current) { celebrated.current = true; sfx('star'); haptic('star') }
     if (!allLit) celebrated.current = false

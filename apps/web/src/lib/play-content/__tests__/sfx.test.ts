@@ -122,6 +122,34 @@ describe('학습 효과 소리 규칙', () => {
     expect(top(12)).toBeCloseTo(a, 5)
   })
 
+  it('진행 사다리 칸은 도·레·미·솔·라로 오르고 범위 밖은 끝 칸에 멈추며, 정답 연속은 건드리지 않는다', async () => {
+    const { stepNotes, shapeSfx, createSfxState } = await import('../sfx')
+    const base = SFX.ink[0]!.f
+    expect([0, 1, 2, 3, 4].map(s => stepNotes(SFX.ink, s)[0]!.f / base)).toEqual([1, 9 / 8, 5 / 4, 3 / 2, 5 / 3])
+    expect(stepNotes(SFX.ink, -3)[0]!.f).toBe(base)
+    expect(stepNotes(SFX.ink, 99)[0]!.f / base).toBeCloseTo(5 / 3, 5)
+    const lift = stepNotes(SFX.lift, 2)
+    expect(lift.find(n => n.noise)!.f).toBe(SFX.lift.find(n => n.noise)!.f)
+    const st = createSfxState()
+    shapeSfx('ink', SFX.ink, 0, st); shapeSfx('ink', SFX.ink, 0.5, st)
+    expect(st.streak).toBe(0)
+  })
+
+  it('파트너 목소리와 마지막 진화음은 녹음 악기 파일이 있고, 단계가 오를수록 화음 층이 늘어난다', async () => {
+    const { SFX_FILES, voiceLayers } = await import('../sfx')
+    for (const name of [...VOICES, 'roar'] as const) expect(SFX_FILES[name], name).toBe(3)
+    expect([1, 2, 3, 4, 5].map(s => voiceLayers(s).length)).toEqual([0, 0, 1, 1, 2])
+  })
+
+  it('조작물 소리(집기·놓기·제자리)는 판정음보다 작고 짧으며 버저·하강 슬라이드가 없다', () => {
+    for (const name of ['lift', 'drop', 'back'] as const) for (const n of SFX[name]) {
+      expect(n.at + n.d, name).toBeLessThanOrEqual(0.12)
+      expect(n.g ?? 0.07, name).toBeLessThanOrEqual(0.05)
+      expect(n.wave === 'square' || n.wave === 'sawtooth', name).toBe(false)
+      if (n.slide) expect(n.slide, name).toBeGreaterThan(n.f)
+    }
+  })
+
   it('60ms 안 같은 소리는 한 번만, 1초 4개 넘으면 장식음은 빠지되 판정음은 남는다', async () => {
     const { shapeSfx, createSfxState } = await import('../sfx')
     const st = createSfxState()

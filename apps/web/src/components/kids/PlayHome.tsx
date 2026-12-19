@@ -352,7 +352,7 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
     const start = press.current
     if (!start || start.pointer !== event.pointerId) return
     if (!start.moved && Math.hypot(event.clientX - start.x, event.clientY - start.y) < 8) return
-    if (!start.moved) { start.moved = true; setHolding(null); setSelected(null); sfx('tap') }
+    if (!start.moved) { start.moved = true; setHolding(null); setSelected(null); sfx('lift') }
     setDrag({ id: start.id, x: event.clientX, y: event.clientY, over: cellAt(event.clientX, event.clientY) })
   }
   const dragEnd = (event: ReactPointerEvent<HTMLButtonElement>, drop: boolean) => {
@@ -364,7 +364,7 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
     const cell = drop ? cellAt(event.clientX, event.clientY) : null
     setDrag(null)
     // 맞지 않는 면에 떨어뜨리면 손에 든 채로 남겨 놓을 수 있는 칸을 밝혀 준다
-    if (cell !== null && !putAt(cell, start.id)) { setHolding(start.id); sfx('tap') }
+    if (cell !== null && !putAt(cell, start.id)) { setHolding(start.id); sfx('back') }
   }
   /** 칸 누르기: 들고 있으면 놓기. 아니면 위 가구 → 아래 러그 → 고르기 그만 순서로 고른다 */
   const tapCell = (cell: number) => {

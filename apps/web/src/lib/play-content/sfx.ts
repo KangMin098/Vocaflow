@@ -11,6 +11,7 @@ export type SfxName =
   | 'water' | 'sun' | 'feed' | 'rustle' | 'grow' | 'chirp' | 'hatch' | 'roar' | 'chime' | 'page' | 'swish' | 'evolve'
   | 'wear-1' | 'wear-2' | 'wear-3' | 'wear-4' | 'unwear'
   | 'voice-sera' | 'voice-jun' | 'voice-mina' | 'voice-doha' | 'voice-ara' | 'voice-rio' | 'coin'
+  | 'lift' | 'drop' | 'back' | 'ink'
 
 /** noise: 음 대신 대역 통과 잡음(f = 중심 주파수) — 종이·바람·쿵 같은 질감 층 */
 /**
@@ -85,6 +86,12 @@ export const SFX: Record<SfxName, Note[]> = {
   // 리오(저학년 남): 사각파 · 중고음 · 비브라토 없이 살짝 어긋난 또박또박 기계음
   'voice-rio': [{ f: 988, at: 0, d: 0.05, wave: 'square', g: 0.02, detune: 8, env: { a: 0.003, dcy: 0.01, s: 0.9 } }, { f: 1175, at: 0.07, d: 0.05, wave: 'square', g: 0.02, detune: 8, env: { a: 0.003, dcy: 0.01, s: 0.9 } }, { f: 1319, at: 0.14, d: 0.05, wave: 'square', g: 0.02, detune: 8, env: { a: 0.003, dcy: 0.01, s: 0.9 } }, { f: 1568, at: 0.22, d: 0.12, wave: 'square', g: 0.018, detune: -8, env: { a: 0.003, dcy: 0.02, s: 0.8 } }, { f: 4000, at: 0.2, d: 0.05, noise: true, g: 0.02 }],
   // 금화: 짤랑 — 높은 두 음 + 금속성 잡음
+  // 조작물(토도수학식 손맛): 집으면 톡 들리고, 목적지에 놓으면 폭 내려앉고, 빗나가면 사르르 제자리로 — 셋 다 판정음이 아니다
+  lift: [{ f: 784, at: 0, d: 0.06, wave: 'triangle', g: 0.04, slide: 1047 }, { f: 1600, at: 0, d: 0.02, noise: true, g: 0.02 }],
+  drop: [{ f: 523, at: 0, d: 0.08, wave: 'triangle', g: 0.05 }, { f: 400, at: 0, d: 0.05, noise: true, g: 0.04 }],
+  back: [{ f: 659, at: 0, d: 0.1, wave: 'triangle', g: 0.035 }, { f: 1200, at: 0, d: 0.1, noise: true, g: 0.015 }],
+  // 따라 쓰기: 길이 밝혀질수록 같은 칼림바 한 음이 도·레·미·솔로 오른다(sfxStep)
+  ink: [{ f: 1047, at: 0, d: 0.12, g: 0.045, env: { a: 0.004, dcy: 0.04, s: 0.5 } }],
   coin: [{ f: 1976, at: 0, d: 0.07, g: 0.05 }, { f: 2637, at: 0.06, d: 0.18, g: 0.05 }, { f: 7000, at: 0, d: 0.06, noise: true, g: 0.02 }, { f: 2637, at: 0.2, d: 0.14, g: 0.03 }, ...shimmer(1976, 0.12, 0.2, 0.02)],
 }
 
@@ -256,12 +263,28 @@ function noise(ctx: AudioContext, out: AudioNode, note: Note, now: number): void
 
 /** 효과음 하나를 낸다. 꺼져 있거나 소리를 낼 수 없는 기기면 조용히 넘어간다(오류를 아이에게 보이지 않는다). */
 export function sfx(name: SfxName): void {
+  sfxStep(name, 0)
+}
+
+/**
+ * 진행 사다리 위의 한 칸(0 = 도 · 1 = 레 · 2 = 미 · 3 = 솔 · 4 = 라)으로 소리를 낸다.
+ * 따라 쓰기처럼 「얼마나 왔는지」를 귀로 들려줄 때 쓴다. 정답 연속 사다리(shapeSfx)와는 따로 논다.
+ */
+export function sfxStep(name: SfxName, step: number): void {
   if (!sfxEnabled()) return
   const ctx = audio()
   if (!ctx) return
-  const notes = shapeSfx(name, SFX[name], ctx.currentTime, shapeState)
-  if (!notes) return
+  const shaped = shapeSfx(name, SFX[name], ctx.currentTime, shapeState)
+  if (!shaped) return
+  const notes = stepNotes(shaped, step)
   if (!playFile(ctx, name, notes)) play(notes)
+}
+
+/** 음표를 사다리 칸 높이로 올린다(잡음 층은 그대로). 칸은 0~4로 자른다. */
+export function stepNotes(notes: readonly Note[], step: number): Note[] {
+  const ratio = LADDER[Math.max(0, Math.min(LADDER.length - 1, Math.floor(step) || 0))]!
+  if (ratio === 1) return [...notes]
+  return notes.map(n => n.noise ? n : { ...n, f: n.f * ratio, slide: n.slide ? n.slide * ratio : undefined })
 }
 
 /**
@@ -272,6 +295,8 @@ export const SFX_FILES: Partial<Record<SfxName, number>> = {
   tap: 3, open: 3, flip: 3, page: 3, correct: 3, retry: 3, hint: 3, combo: 3, finish: 3, coin: 3, star: 3, stamp: 3,
   'combo-hot': 3, best: 3, burst: 3, start: 3, half: 3, last: 3, again: 3, gift: 3, mail: 3, water: 3, sun: 3, feed: 3,
   rustle: 3, grow: 3, evolve: 3, hatch: 3, chirp: 3, chime: 3, swish: 3, 'wear-1': 3, 'wear-2': 3, 'wear-3': 3, 'wear-4': 3, unwear: 3,
+  lift: 3, drop: 3, back: 3, ink: 3,
+  'voice-sera': 3, 'voice-jun': 3, 'voice-mina': 3, 'voice-doha': 3, 'voice-ara': 3, 'voice-rio': 3, roar: 3,
 }
 export const sfxFileUrl = (name: SfxName, variant: number) => `/audio/play-sfx/${name}-${variant}.m4a`
 
@@ -318,7 +343,7 @@ export function warmPlaySounds(): (() => void) | undefined {
   return () => window.clearTimeout(timer)
 }
 
-function playFile(ctx: AudioContext, name: SfxName, shaped: readonly Note[]): boolean {
+function playFile(ctx: AudioContext, name: SfxName, shaped: readonly Note[], gain = 1): boolean {
   const count = SFX_FILES[name]
   if (!count) return false
   const { variant, rate } = fileCue(name, shaped)
@@ -332,7 +357,8 @@ function playFile(ctx: AudioContext, name: SfxName, shaped: readonly Note[]): bo
       const src = ctx.createBufferSource()
       src.buffer = buffer
       src.playbackRate.value = rate * 2 ** ((JITTER[variant - 1]! - JITTER[index - 1]!) / 1200)
-      src.connect(bus(ctx))
+      if (gain === 1) src.connect(bus(ctx))
+      else { const layer = ctx.createGain(); layer.gain.value = gain; src.connect(layer).connect(bus(ctx)) }
       src.start()
       return true
     } catch { return false }
@@ -346,11 +372,25 @@ function playFile(ctx: AudioContext, name: SfxName, shaped: readonly Note[]): bo
  */
 export function voiceNotes(name: SfxName, stage: number): Note[] {
   const base = SFX[name]
-  const layers = stage >= 5 ? [1.26, 1.5] : stage >= 3 ? [1.26] : []
+  const layers = voiceLayers(stage)
   return [...base, ...layers.flatMap(ratio => base.map(note => ({ ...note, f: note.f * ratio, slide: note.slide ? note.slide * ratio : undefined, g: (note.g ?? 0.07) * 0.5, harm: undefined })))]
 }
 
+/** 단계별로 겹칠 화음 배율: 1~2단계 없음 · 3~4단계 장3도 · 5단계 장3도 + 완전5도 */
+export function voiceLayers(stage: number): number[] {
+  return stage >= 5 ? [1.26, 1.5] : stage >= 3 ? [1.26] : []
+}
+
+/** 녹음 악기 목소리가 준비됐으면 파일로(화음 층은 같은 파일을 높여 절반 음량으로 겹친다), 아니면 합성으로. */
 export function sfxVoice(name: SfxName, stage: number): void {
+  if (!sfxEnabled()) return
+  const ctx = audio()
+  if (!ctx) return
+  const base = SFX[name]
+  if (playFile(ctx, name, base)) {
+    for (const ratio of voiceLayers(stage)) playFile(ctx, name, base.map(n => n.noise ? n : { ...n, f: n.f * ratio }), 0.5)
+    return
+  }
   play(voiceNotes(name, stage))
 }
 

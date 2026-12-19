@@ -5,6 +5,7 @@
 
 ## 0. 적용 상태(2026-12-18)
 
+- 2026-12-20: 조작물 손맛 `lift`·`drop`·`back`, 따라 쓰기 진행음 `ink`(`sfxStep` 사다리), 파트너 6명 녹음 악기 목소리와 `roar`를 더해 47종 141파일(`evaluate.mjs` 47/47 · 품질 4.94 · 재미 4.90). 비교표는 6-1절.
 - 36종 × 3변주를 AAC로 렌더한다. VSCO CE의 마림바·하프·바이올린 피치카토·글로켄슈필·통나무 드럼·방울과 자체 합성을 사용한다. 출처와 SHA-256은 `public/audio/play-sfx/LEDGER.json`에 있다.
 - 같은 두 음을 정답에서 들려준 뒤 콤보·뜨거운 콤보·완주에서 이어 연주한다. 재시도는 낮은 나무와 현을 두 번 짧게 튕긴다.
 - [토도수학](https://www.todoclassroom.com/todomath/intro)의 조작 피드백, [토도영어](https://todoschool.com/kr/english/)의 다양한 놀이, [Khan Academy Kids](https://en.khanacademy.org/kids)의 캐릭터 안내, [Duolingo 제작자 사례](https://ambroseyu.com/work/duolingo-core-product-sounds)의 보상 단계별 편곡을 비교 기준으로 삼았다. 공개 설명에 근거한 설계 비교이며 앱 간 청취 순위는 미검증이다.
@@ -153,6 +154,31 @@ AI 역할 배정 정책에 따라 제작(Claude)과 독립 검수(Codex)를 나�
 | P2 보상·키우기 | gift·mail·water·sun·feed·grow·evolve·wear-1~4 등 | 같은 기준 |
 | P3 정체성 | 파트너 악기 목소리 6종·대표 보상음(D 갈래 또는 C) + 장면 환경 소리 | 사용자 결정 후 |
 | P4 음악 | 배경 음악은 기존 결정대로 나중 일괄(음성·음악 파일 후순위) | 별도 |
+
+## 6-1. 타 플랫폼 비교 평가표(2026-12-20 · 재미 요소 11항목)
+
+개별 소리 품질은 자동 평가로 상한에 가깝다(`evaluate.mjs` 40/40 · 품질 4.93 · 재미 4.89). 비교 우위는 **소리 체계의 재미 요소**로 잰다.
+타 앱 칸은 공개 자료로 확인한 것만 「확인」, 나머지는 「미확인」이다 — 앱을 직접 듣고 매긴 순위가 아니다.
+근거: Khan Academy Kids [공식 블로그](https://blog.khanacademy.org/supporting-english-language-acquisition-with-khan-academy-kids/)(정답 ding·오답 부드러운 bong·Kodi 반응) ·
+토도수학 공개 리뷰 [Getting Smart](https://www.gettingsmart.com/2016/07/18/todo-math-is-a-great-daily-adventure/)·[Common Sense](https://www.commonsensemedia.org/app-reviews/todo-math)(오답 때 조각이 흔들리거나 제자리로 미끄러지며 소리, 다시 시도) ·
+Duolingo [캐릭터 목소리](https://blog.duolingo.com/character-voices)·[제작자 사례](https://ambroseyu.com/work/duolingo-core-product-sounds)(보상 단계 편곡).
+
+| # | 재미 요소 | KA Kids | 토도 | Duolingo | everyEn Play | 구현 |
+|---|---|---|---|---|---|---|
+| E1 | 맞음/다시 귀로 바로 구별 | 확인 | 미확인 | 확인 | ✅ | `correct`·`retry` 1옥타브 대비 |
+| E2 | 벌주지 않는 오답 | 확인 | 확인 | 미확인 | ✅ | 낮은 나무 두 번, 버저·하강 금지(회귀) |
+| E3 | 연속 정답 음 사다리 | 미확인 | 미확인 | 미확인 | ✅ | `shapeSfx` 도·레·미·솔·라 |
+| E4 | 보상 단계별 편곡 | 미확인 | 미확인 | 확인 | ✅ | 정답 두 음 → 콤보 → 뜨거운 콤보 → 완주 |
+| E5 | 캐릭터 고유 소리·반응 | 확인 | 미확인 | 확인 | ✅ | 파트너 6명 녹음 악기 목소리(하프·피치카토·글로켄·마림바+스프링·칼림바·나무) — 고르기·쓰다듬기, 단계마다 화음 층 |
+| E6 | 조작물 손맛(집기·놓기·제자리) | 미확인 | 부분 확인 | — | ✅ | `lift`·`drop`·`back` — 배 옮기기·펫 장난감 |
+| E7 | 쓰기 진행이 음으로 오름 | 미확인 | 미확인 | — | ✅ | `ink` + `sfxStep` — 4분의 1마다 도→레→미, 완성은 별 |
+| E8 | 반복 피로·소리 홍수 방지 | 미확인 | 미확인 | 미확인 | ✅ | 3변주·±30센트·60ms·1초 4개 |
+| E9 | 영어 음성 우선 감쇠 | 미확인 | 미확인 | 미확인 | ✅ | 말소리 중 효과음 약 −9dB |
+| E10 | 장면 환경음 | 미확인 | 미확인 | — | ✗ | 7절 사용자 결정(기본값) 대기 |
+| E11 | 둘러보기 탭 반응 | 미확인 | 미확인 | — | ✅ | 홈 하늘·빛·물 누르기 |
+
+점수(✅=1·△=0.5): **2026-12-20 전 7.5/11(68%) → 10/11(91%)**. 공개 확인 항목 수는 KA Kids 3 · 토도 1.5 · Duolingo 3.
+남은 격차: E10(장면 환경음 — 사용자 결정 후). 청취 순위·학습 효과는 실제 패드 청취·학습자 검증 전에는 주장하지 않는다.
 
 ## 7. 사용자 결정이 필요한 것
 

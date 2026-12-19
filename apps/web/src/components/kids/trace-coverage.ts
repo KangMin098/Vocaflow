@@ -12,6 +12,12 @@ export function traceCoverage(road: readonly Point[], ink: readonly Point[], rad
 
 /** 이만큼 밝히면 「길을 다 밝혔어요」 — 손가락은 굵고 흔들리므로 조금 덜 엄격하다. */
 export const TRACE_DONE_RATIO = 0.8
+
+/** 완성까지 몇 번째 4분의 1에 왔는가(0~4). 1·2·3 은 진행음, 4 는 완성(별)이다. */
+export function traceMilestone(ratio: number): number {
+  if (!(ratio > 0)) return 0
+  return Math.max(0, Math.min(4, Math.floor(ratio / TRACE_DONE_RATIO * 4 + 1e-9)))
+}
 export const traceRadius = (pointerType: string) => (pointerType === 'pen' ? 24 : 32)
 
 /** 펜은 누르는 힘에 따라 굵게(6~16), 손가락·마우스는 고른 굵기. */

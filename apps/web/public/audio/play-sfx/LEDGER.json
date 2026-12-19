@@ -13,9 +13,9 @@
       "original_sha256": "26f29e670226ed4b978d423f8903b997ad81ca65b1215b034f5a273d5b96c5c8",
       "processed_sha256": "82b382daa7288b4fdf0290c3fda989ae69250a5d51d508af0d4d40ebf4df7288",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "again-2.m4a",
@@ -29,9 +29,9 @@
       "original_sha256": "3494c5cff7eb23569b38d119ed5af0d672871facce93b026544dba5fee0b03db",
       "processed_sha256": "b68dfeaa4bd010477a88b28a7ed222beba56155d461eb4f8dea010a7e509ef88",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "again-3.m4a",
@@ -45,9 +45,57 @@
       "original_sha256": "614ca6753ffd70379f7f139a9da1f35f78eeb6382c4cacdcfe3dfa06e972fb9b",
       "processed_sha256": "74b735e36fe712d2b7dc423a79ff3efc1f7ec116f6fd9bbff60094e0e11fc438",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
+    },
+    {
+      "file": "back-1.m4a",
+      "name": "back",
+      "variant": 1,
+      "layer": "ui",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "c94df9f6deb41526c491eb23e1d9ce7bec3e4b9faf4cf3bc7d027856bbaf52ce",
+      "processed_sha256": "290a2ab5671590c27413f4711d296f7c560ad8b0ae1f35d5db7c9c587aed5393",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "back-2.m4a",
+      "name": "back",
+      "variant": 2,
+      "layer": "ui",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "8215b52d98fb5d87888c177cfcdbe06dd1e07eb057edf65f33b16a93a34dace5",
+      "processed_sha256": "4969bea474af6a4b47006882036237b8e175d50f276323d28b196e87373abb87",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "back-3.m4a",
+      "name": "back",
+      "variant": 3,
+      "layer": "ui",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "b3a400cfc1e0c3efb03c3d8d1302ed10466a1119334c6632f9754065da0c7a6d",
+      "processed_sha256": "85a8a8b8efbf165dbfd20c7de95642bfd756994dac2015814525d9d41d98cbce",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
     },
     {
       "file": "best-1.m4a",
@@ -61,9 +109,9 @@
       "original_sha256": "6f3f6fac9d6c397d097a22e9b509e754174a614370c36bc0b06e8fb286acadc1",
       "processed_sha256": "5abc74ff807bf83dbf5823b53373270ec35d5f1ae0bd2828bd20e235535ff7a2",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "best-2.m4a",
@@ -77,9 +125,9 @@
       "original_sha256": "75653134df49d7d5b9dbbc608dbfd85223699e4b9f9b132637f901833c0cb6f8",
       "processed_sha256": "aaa70dfffa887c181811120f3d66fc80e55434522d91b465858b152bd095066c",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "best-3.m4a",
@@ -93,9 +141,9 @@
       "original_sha256": "4ccb06869b4f16a4c8854e6794842b860a87fcd0b529048c24621211d9916f5d",
       "processed_sha256": "c7f4b8ffdcd1314bdf62d6fc971c24bbfb4462870b228e287f5af1032af00f1d",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "burst-1.m4a",
@@ -109,9 +157,9 @@
       "original_sha256": "c30480fe2c46870ffe4375ee522f107f95dd09a05ff90e59ea187e15e35cf50d",
       "processed_sha256": "7d686a7d6aadae7bb38315a27eb3d47e3f4241c1f0f45ef1d5dd488dbd95991f",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "burst-2.m4a",
@@ -125,9 +173,9 @@
       "original_sha256": "81355e541dd662c9a1bd2fd797e3db06e2830a10d5f9d467f2c45650e5824cc1",
       "processed_sha256": "3b0b562be3c91abf891b7d9748544ef82372f50e7e08666a82aa39895acfcb5b",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "burst-3.m4a",
@@ -141,9 +189,9 @@
       "original_sha256": "95d060222ac9c831218ea2dec1ea503cb1124c7737efd02a00cb6fc972f72f8f",
       "processed_sha256": "804a074b167157ffee70e0fd4746c7f060daa39d361e9fe43ea583e0aa24140d",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "chime-1.m4a",
@@ -157,9 +205,9 @@
       "original_sha256": "09741993807f7f0a7ad04d19c797e787e544f48baca36755d9eb34cac9f6b741",
       "processed_sha256": "4dad98bb7e878095cd7549e8c7a31d62adf1a46ff7f6e6b0f4ed99c13ed441d7",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "chime-2.m4a",
@@ -173,9 +221,9 @@
       "original_sha256": "01da63bb8fbe3b6e425c2e31025efcfe348abc46bec0003f12db791507bd7071",
       "processed_sha256": "9bf272c64570bb0b64284557b41e4c28f37f41caf7582d29127a9b4037b6df07",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "chime-3.m4a",
@@ -189,9 +237,9 @@
       "original_sha256": "fa08d76060267a1b5398a6e13ed75187dc83723ed3af01f43bd02dc73249ba42",
       "processed_sha256": "b335d9126193aa9852f9f047c4eeedcc14316e3e63b6c95a94ad7928f0f03c6a",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "chirp-1.m4a",
@@ -205,9 +253,9 @@
       "original_sha256": "c5663efeb3e803e9dd7fad8e7228f0aa7e21a6b121eb78f25a8dac011f5ebf82",
       "processed_sha256": "7be31e2a96ff9e832651392e5168e3e3c82937f6366fbdc902610a37e957ce8a",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "chirp-2.m4a",
@@ -221,9 +269,9 @@
       "original_sha256": "bd5a9421a882945cd65824f478d03d6147260e38a5acbc8c1c251d2d1b5f4808",
       "processed_sha256": "4fb27586a257316504bdda60c09bffae1e2fed39a1efe1bf014f24b55475a752",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "chirp-3.m4a",
@@ -237,9 +285,9 @@
       "original_sha256": "31aec7c639805af7410400efea2c779aa55f949543e61037fe73ccf487777cab",
       "processed_sha256": "18e84564a8894588189c97b22621b82e3cc5900e6110cf1919e11c1ce36bec1d",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "coin-1.m4a",
@@ -253,9 +301,9 @@
       "original_sha256": "a8d70f57e0f56dc15663906f1391809421b2b57a0f6efb62c83165a6565ec1cf",
       "processed_sha256": "38772bc54bfb3a259258821e6a23adb51ab874b5db7d14d3e5d7af4477a48585",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "coin-2.m4a",
@@ -269,9 +317,9 @@
       "original_sha256": "e50ca8927cfba67679eb478a0a20fda8a23b353da7b176e2a5242fa0eccd00de",
       "processed_sha256": "4203ffa29f46497a09bc3dba467ddb30ce52cd6fa6bbdfd0e85440f5c9c18698",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "coin-3.m4a",
@@ -285,9 +333,9 @@
       "original_sha256": "4add5e445b63b350e7118cee192727a877f801f521751267de1695650cb62546",
       "processed_sha256": "7bef3ea652f97ac5c908a283c93724aebfeb02f2409c97cdcd8a11870b24f8bc",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "combo-1.m4a",
@@ -301,9 +349,9 @@
       "original_sha256": "9e2d55cdb7376cb38ffea5f319f3e0ff4a1602deb915dff933c8a8e6fd534b1c",
       "processed_sha256": "2ceb658ca96e750e5e53cc0664a4a32f914d002ba40334684c91c2d42c69148c",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "combo-2.m4a",
@@ -317,9 +365,9 @@
       "original_sha256": "86e19837b17b6ebf126a1bf482d324101612fd260538c2d29bc8070827f8e7ce",
       "processed_sha256": "849c37a55ffc7abb7261f53dae8c7336f2adc079586644733bbbd23a0434b8d5",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "combo-3.m4a",
@@ -333,9 +381,9 @@
       "original_sha256": "1c18efba60050f248cc7e7d2997484b5dedfbb225ebbf64e3abe44f763dd77bf",
       "processed_sha256": "0afe2f14ae305c2c7fb594de85636415b3db5ac4f967bf0ab2d43c255e24d747",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "combo-hot-1.m4a",
@@ -349,9 +397,9 @@
       "original_sha256": "24c8e5180a01eb54d6411a378a2e4754054dda58629781bf662851e6e8fc8506",
       "processed_sha256": "f78c22e2b51869196573342f3ba6e10ed7d1dff0e0aab974a73c0b1dc0a3cf2d",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "combo-hot-2.m4a",
@@ -365,9 +413,9 @@
       "original_sha256": "bedf270ea05211c8a91b4e5900272cf2471acf74d7a43f5c7cb176563b1a7ddd",
       "processed_sha256": "d7f686145df24fec00cb095bb12a469ea6c9b66f950b15914e04c874eca4358d",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "combo-hot-3.m4a",
@@ -381,9 +429,9 @@
       "original_sha256": "b47d2825fdfe89fcd54c26a7b25ed7f4abce5c51e83a42a1356e608bce5f80bd",
       "processed_sha256": "90598748daa250bc0b7c4990452167e3e6cd7a33036962a5ca06e7616d3bedcd",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "correct-1.m4a",
@@ -397,9 +445,9 @@
       "original_sha256": "84f86ee675b16bc4cb71072ac78fd87da7f27d8a6e445b3454904a6aa17a3ef7",
       "processed_sha256": "08a4221def7b52960ac4b75ee5fea957fe7e42049bbed21ce611a86534cdfd73",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "correct-2.m4a",
@@ -413,9 +461,9 @@
       "original_sha256": "6baea6a7aae249df051799b7dafa5063f4e10277ba3c49c13826064339af9e6c",
       "processed_sha256": "1eab9c2f99d80f761986bbe146d1c29bd526801490812c7d318bdb19e12affbd",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "correct-3.m4a",
@@ -429,9 +477,57 @@
       "original_sha256": "dd4767e0167d916af230ba9cd403be074dc739ba99cd84c7bb5cbd0c8bd809d8",
       "processed_sha256": "413fc3a26dee61908746dfb32c8ba8aab05ca327bd4b078e3a41be4017074355",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
+    },
+    {
+      "file": "drop-1.m4a",
+      "name": "drop",
+      "variant": 1,
+      "layer": "ui",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "c0fe60a2cc53e39883c6c29955c4722d1ab5fb9e5d333bda347c3de95ae169b3",
+      "processed_sha256": "e381d9e1a59bd5a4579efb2a9f1a39d75de2023bd4098861daeb3b5aaae231d5",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "drop-2.m4a",
+      "name": "drop",
+      "variant": 2,
+      "layer": "ui",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "bea3f6d2cd1dda19e9f6f2bedeabe8c1b203abe52ba11dd1b3cc816105438484",
+      "processed_sha256": "4cce2a3fc7c19457e681394c0e9d6ea4c450285c1dd5785c0c64614c4f760608",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "drop-3.m4a",
+      "name": "drop",
+      "variant": 3,
+      "layer": "ui",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "f9621b38fa6ce0e68f17e5582fafa1eb334a8bf7b642b511dc4392ba38a533e5",
+      "processed_sha256": "714c51cd17309c5ad6f2edda85d1cf3d9015c81ab6041d296031268af9b6a96c",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
     },
     {
       "file": "evolve-1.m4a",
@@ -445,9 +541,9 @@
       "original_sha256": "6aadc129152e460caffcd9c6f372c6972fa6f67b7a82dabf822f6a63f5cfe7b9",
       "processed_sha256": "3cae4acd08c175004eb579bb4522f85d89abad351eb78e2b6df0558078e97b10",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "evolve-2.m4a",
@@ -461,9 +557,9 @@
       "original_sha256": "7bea812b07c5c9d3264572b6db70c140cdd01a3f9dad3872c9a53fa0aee18a13",
       "processed_sha256": "6c152e8348ace47e6819aa5c9fb4b2f29b0117764181c09902528ace72202eda",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "evolve-3.m4a",
@@ -477,9 +573,9 @@
       "original_sha256": "80efea81c1831f26989932ea0b74cff4b97796229ff9f958ff23fe60f29567ac",
       "processed_sha256": "d6f78babef9e401942c8975d0c3ae004d1de82ba0a27ac741459b5fccf2e338b",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "feed-1.m4a",
@@ -493,9 +589,9 @@
       "original_sha256": "c9849a89e642ea0b132b193ebd497d118a8232f5e08de339f786f5c4913d0b6f",
       "processed_sha256": "8e1d54110149ee67982e3318a99898d6e6d4719387ec48a29371a56d3daa9f5a",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "feed-2.m4a",
@@ -509,9 +605,9 @@
       "original_sha256": "b17a49760f7f35817a1902e83980d3e80be53d5c27e11c54a0bf2d97c69eaf83",
       "processed_sha256": "1b442bc02312cf1b07105a304f9b1ace984dcb8b32f04d4a70b369e7a45c0519",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "feed-3.m4a",
@@ -525,9 +621,9 @@
       "original_sha256": "556f9d47595619e98fb3b0ad48cf7166cc8b87599c3437d6fc9fafd2f31ce495",
       "processed_sha256": "c034e2c1e165572b3109b7f02f9c7e2ec540d7dec2912691496ce0cbe8f22044",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "finish-1.m4a",
@@ -541,9 +637,9 @@
       "original_sha256": "e4deb0370d90094423e7c3db734ae0228a1e6b1ad6c36927c2ec875e78e8a68c",
       "processed_sha256": "da2792568a55c291c2f4bfee055b4f54d3f5fa32ca65fbf4f1c7fe962ed71b8a",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "finish-2.m4a",
@@ -557,9 +653,9 @@
       "original_sha256": "d197e79196a15b738bf195596afba80eb1d64cf552260e5566e173b01c5007b9",
       "processed_sha256": "ae024a73f1fe74ef9b33eb0bae525a59639e773090c4dc172062efe7bcecca51",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "finish-3.m4a",
@@ -573,9 +669,9 @@
       "original_sha256": "3c90e3362f6df9c1a6c94cd35e3e16025839725a747a12b189155bb50446daf9",
       "processed_sha256": "096d4b0119aa3fdf58501a181c9cda3585175f7e28166ebd103e1675194aaf77",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "flip-1.m4a",
@@ -589,9 +685,9 @@
       "original_sha256": "92ffb1b506196d6f0c003f97f8b9721ccf9761770c76682beb6e38fe094631c5",
       "processed_sha256": "20a15b8ba3acce0e49150d20a535393d9df6d5ec115c262efeae732ddc234f3b",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "flip-2.m4a",
@@ -605,9 +701,9 @@
       "original_sha256": "d45d01de118195a19ac1282ecc7fd77ad76c5d4197d1582fc8f25baa9341e09d",
       "processed_sha256": "ba6f2afe2a77f1b73c3e1014f9f8c51b962f61a28fc2f83194a670c4391cc446",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "flip-3.m4a",
@@ -621,9 +717,9 @@
       "original_sha256": "a61887e0a619c534586e5f1ccd638577fc09e1364ad9e2634f4e1714f6d69e11",
       "processed_sha256": "c7ddf2d94dd0abc930f1eb353088d3ded1fed02f71eaedb0c49af0021a058e09",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "gift-1.m4a",
@@ -637,9 +733,9 @@
       "original_sha256": "42cf0a9fcfa120f93d26938a0e0eb10818d228defd45dae747410f81fd407057",
       "processed_sha256": "484ce0664497142f099fd2b60d967527b7a669f5cb41afb93724b3a6968827ba",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "gift-2.m4a",
@@ -653,9 +749,9 @@
       "original_sha256": "e74c06bb316f75438f6a8b4e7805aadac3f982d358dc4a557e9e77dace729987",
       "processed_sha256": "1249871bc03affa09a043e9f7d868d1081fedf55b2648c24d868d5ca73ea1735",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "gift-3.m4a",
@@ -669,9 +765,9 @@
       "original_sha256": "4dc25a2a0aa8947f6693b574e0237200fbd55655d55328fb13d638c08f11ad97",
       "processed_sha256": "4d13a5a620a0a131bd6025a37d564282b813cb73967ce9c26ef63b4e16997299",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "grow-1.m4a",
@@ -685,9 +781,9 @@
       "original_sha256": "ebc710e2ace05c09c32141f71b5a544d49e595d6ed09fcea30ad75ea21a5baf8",
       "processed_sha256": "2046abc60defb1178504af78ed4419a125d6bf8fed4833f0cd00e509979a6878",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "grow-2.m4a",
@@ -701,9 +797,9 @@
       "original_sha256": "5ef5513fda6715ca95c33d3116366beede65d04b12aa8fd9a4f91d88aa8d91af",
       "processed_sha256": "879dec575246339edcae1109d0a1d3837c4aa5405688517fd6edb2ecabb92d7f",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "grow-3.m4a",
@@ -717,9 +813,9 @@
       "original_sha256": "c630750c7c074523f8568b9b95f2bdd6e97f3d51ed339e0527d8113f64850a8b",
       "processed_sha256": "810500c445e4fb7a2435a68cff4d0c90cd536340da8c34c1c171d38bccf0f6e2",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "half-1.m4a",
@@ -733,9 +829,9 @@
       "original_sha256": "8fb69760fedda1efb1750e7b7e9224ddb8f48acc5d5c18b69195688ce6407c3b",
       "processed_sha256": "43defb55d5d2614f90aa12ab35361d4f7195ed21013fb95c108a85e369c47d02",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "half-2.m4a",
@@ -749,9 +845,9 @@
       "original_sha256": "557a8d0e8146c369492bed4ae8faa8ad836ac502996dec64c2860dbc997e4b62",
       "processed_sha256": "fb33f8fbe8d9308170ff980969e0686f79f9a051046f159ae69d2c2cee0e6e35",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "half-3.m4a",
@@ -765,9 +861,9 @@
       "original_sha256": "136ab8cd7175acdf47de9e3969a1fa164bc6b99cb82090485b665d676dd170cd",
       "processed_sha256": "002fef61ec8649bdae93a8c2257d6c3af5ea4412ce8f570ae5a1f2c775e58534",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "hatch-1.m4a",
@@ -781,9 +877,9 @@
       "original_sha256": "84c68347f31323fd620673144cd46700d0dd060d1f79ffd3adf6dd7e7d9a7593",
       "processed_sha256": "486bd3aee6f570f1d1494bc5503e162abfff00bf574f9213c06590bb14e646c2",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "hatch-2.m4a",
@@ -797,9 +893,9 @@
       "original_sha256": "45e0202b964d1b2c475eb53af8554dd44570e5ccb3f93d2ba920fefc7fe88de3",
       "processed_sha256": "abd9437b31a535a7e1e2c4db00401e28d7b5bcf0a7228712225841e30572a97e",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "hatch-3.m4a",
@@ -813,9 +909,9 @@
       "original_sha256": "160dd292f5930f653c2e2fa1a072eeeba52963d629c640f184fedcd8ac11cb65",
       "processed_sha256": "4da87d9ebb9d36650385aff8f016f035ecf5a239f07fe8f00bdc865a7bb50adb",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "hint-1.m4a",
@@ -829,9 +925,9 @@
       "original_sha256": "a82f9cc1900b5fc4eda5743c1072eef510f525534e72f6a88d0952d00c60ddf5",
       "processed_sha256": "cd071a4b81769c1eb2f95d67ad455848c154dae15d1d7be821fac659b57984af",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "hint-2.m4a",
@@ -845,9 +941,9 @@
       "original_sha256": "22505373c7d830ffe00ea5a521a041c1fa055244c97952ab19c7a2ad41d2e55c",
       "processed_sha256": "9289c2566b58fd830288d68173bd7932c2df50a25268f0ae1a13c80e3cbcb888",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "hint-3.m4a",
@@ -861,9 +957,57 @@
       "original_sha256": "391d042c0e2339c2a667e3a628361f72ef875c9333ea8697db3d4413290ab5e5",
       "processed_sha256": "33eac72cf70c762af66db9ba38ece7b127d7f96c47588468e245985e9d6353b4",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
+    },
+    {
+      "file": "ink-1.m4a",
+      "name": "ink",
+      "variant": 1,
+      "layer": "ui",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "582887be3fa5453373d9c557a6887c4644259a8f62f4e6e9f3edfc9bd99ea919",
+      "processed_sha256": "d257fd188ff2d33f2821c3e18fdb1a3bb303502941bcf824f894d68ac992092d",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "ink-2.m4a",
+      "name": "ink",
+      "variant": 2,
+      "layer": "ui",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "6dbb9bf98993834833d66eda55497f00bbcb7c4b0d6a66758ed49604a062ce22",
+      "processed_sha256": "0785132ee269e718d1ef60f4aa3055fdfb0cbec6b6c8fd9541f7742cab4b974f",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "ink-3.m4a",
+      "name": "ink",
+      "variant": 3,
+      "layer": "ui",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "a78414701f7e941d3de0ac71b6740c2baa64ac0a272d7df9b3ccabb6057e43ad",
+      "processed_sha256": "a49349f75b2f2ded96dc8f2997de96c9c1a4a0003eb1bf8d494a1d4ec2f9f2b5",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
     },
     {
       "file": "last-1.m4a",
@@ -877,9 +1021,9 @@
       "original_sha256": "23de7f43f413469ce6def1b8dd0b7f6fa379227b08e65cbee279cce9b5626f76",
       "processed_sha256": "6c1bb565ccb35f913d339d40a20da62c20fafaed7e0b08dc05303c28a8545430",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "last-2.m4a",
@@ -893,9 +1037,9 @@
       "original_sha256": "69851ad9518e2fbc0687ec26e875339ca8cb84da232e2a17da191736e606796b",
       "processed_sha256": "57b5bc98c157c4eff6c947b6800423cafdb68f4e7aecbc8d0af6d5a75460fdb7",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "last-3.m4a",
@@ -909,9 +1053,57 @@
       "original_sha256": "f051c18171eb61adf65ffeb6ea0b2e0527be0a90e04f5d732702fc4732335337",
       "processed_sha256": "bf35e546c89bc79326fe97c0c084209b4ae8a898a71ed7f7163fe7b3a178c9f6",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
+    },
+    {
+      "file": "lift-1.m4a",
+      "name": "lift",
+      "variant": 1,
+      "layer": "ui",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "49c94935599f9c811a2e6078309635242cf9f40ac29a6d865092f82fdb9dda1d",
+      "processed_sha256": "ec06209a024f87fd41169aab20d31ccd39ce8f4048ef148b721ab536d4a469e7",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "lift-2.m4a",
+      "name": "lift",
+      "variant": 2,
+      "layer": "ui",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "7cfe9e5bc65e403fca04e586894134a8589904aadd3bfdd056aa89787a7fb842",
+      "processed_sha256": "2132bdf7b13162a4938d7adf3c51bc1cfd202a85fc8d21e66478eaa22fff81b6",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "lift-3.m4a",
+      "name": "lift",
+      "variant": 3,
+      "layer": "ui",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "466b99b9352c0908290529c971dbc301411e22eb4f2cb166c8e6c12b35c40760",
+      "processed_sha256": "b4f78d82a79aeb4e626c9eb0bbc908b8278612399284f850ca20612d21353561",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
     },
     {
       "file": "mail-1.m4a",
@@ -925,9 +1117,9 @@
       "original_sha256": "02defb9568d64045cebc76e5552d6b33139db2e5a625a31ebde061e58db16cd2",
       "processed_sha256": "b8305ffe7411460d582246580221814fee87187e2a34d24579b6f99f34dc8552",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "mail-2.m4a",
@@ -941,9 +1133,9 @@
       "original_sha256": "856aedb055d78d91e7cf6774ed49380f954eab564b360ede69186342b0b85170",
       "processed_sha256": "2a7a6c7f32f6b3016ac38b690e59ff83171b6e688ee737fdd84a3160082076cb",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "mail-3.m4a",
@@ -957,9 +1149,9 @@
       "original_sha256": "d01568d90b6950c20fdf1c040a2696de8cf79673e4d19c00566a957329ae61d4",
       "processed_sha256": "09a963a5654769a5eef381d5b05a4526342545870184e840d2ccfc721c4cda3e",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "open-1.m4a",
@@ -973,9 +1165,9 @@
       "original_sha256": "e4bb29c9310ca187745739f645191069fac9067a548f70b373111beaebd9c675",
       "processed_sha256": "08079281197f9a1d5e18415940ec88b1e5af3177b6ccf4dbe741dfa552296861",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "open-2.m4a",
@@ -989,9 +1181,9 @@
       "original_sha256": "590448105d78341be57339b08f8f069cac9094ebd5cdc39e7381d30fbba425c1",
       "processed_sha256": "db71e18de235b2c16d40d7a99b765424d973a14b07fe20b4c2832cc324b94368",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "open-3.m4a",
@@ -1005,9 +1197,9 @@
       "original_sha256": "67a7ccd3b5f26acfba27349a884ce146dfef19290f45a9cd3e7e137e0a5b2965",
       "processed_sha256": "d29ec852c7b08155d425326ae2acc7a97b6764cfbf52a5ae976bfda32b14c2e1",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "page-1.m4a",
@@ -1021,9 +1213,9 @@
       "original_sha256": "88b5d4467af762718f1a6714e40fb135e82d68acba314dd1f56dccfdfa3e4404",
       "processed_sha256": "12c1ff77675a5be392409650a5b5d944e6051a07c0962caf1ea065ed94de3db0",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "page-2.m4a",
@@ -1037,9 +1229,9 @@
       "original_sha256": "cf00d3fc62ba086b491f888f1bbda910fe2a9b5b844325fac5eb128d915f09d8",
       "processed_sha256": "66f712e76820bfddb4a4caa6f00ca25a6721d3db6e38e2d9e496a65fe22c82fd",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "page-3.m4a",
@@ -1053,9 +1245,9 @@
       "original_sha256": "b94fc8062e42affd64872c3ce97d04823d9285e1773d305cc323487f3d817a69",
       "processed_sha256": "429a788fe75fa3962f0fb9e25f8d8b57ce02a88e0a504a71145f254619ea4b16",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "retry-1.m4a",
@@ -1069,9 +1261,9 @@
       "original_sha256": "6bfc6c78ca2b0851849ed2395249cb70654fada99527b2bd07c53b237f410b27",
       "processed_sha256": "600274dd0cb1e41e86b6eb1abe48be99aa65914b38d9d3bfaffac8dcadeef345",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "retry-2.m4a",
@@ -1085,9 +1277,9 @@
       "original_sha256": "23798ce80cb966c35ed33c9d1e7e0c30b7962b92bf814fa70d254badc59a11a2",
       "processed_sha256": "401714422505e9092c807ae33cf5e608a5d8e5443495c78dce6eda70de28e762",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "retry-3.m4a",
@@ -1101,9 +1293,57 @@
       "original_sha256": "c8ddf237365e63989600c58652eaf0e68f87e41ba375c530e911db8a970d0ec3",
       "processed_sha256": "ec1ef3c4484d8a6e7dc3ab6298a976ef7918db9b0a17021a80aea85a346ed36c",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
+    },
+    {
+      "file": "roar-1.m4a",
+      "name": "roar",
+      "variant": 1,
+      "layer": "reward",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "40b029899216e1e3f8559fa58f646e7911498679b86991167c2c6c0ad4461eae",
+      "processed_sha256": "21e1c5e7baeb20886d6734afafbe7f0964772fb1e40571dce58c7a29c2fc206d",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "roar-2.m4a",
+      "name": "roar",
+      "variant": 2,
+      "layer": "reward",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "6c2bc372d23056610991a1ccb0530c93428ab23270aaddbda76e5b6dc2a312d1",
+      "processed_sha256": "f2b01aad521270960ea565187d3860f21f647dffe4a309397e040978dd7b4b08",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "roar-3.m4a",
+      "name": "roar",
+      "variant": 3,
+      "layer": "reward",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "9b2c10adffb1e5e3f70b46012365c524f4c3ee767d2f8b8b3560de6874a135a8",
+      "processed_sha256": "332391b3b04a1333e28b560f793bd8cb8330eae2cdfe7f863a478bfd33ed23dd",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
     },
     {
       "file": "rustle-1.m4a",
@@ -1117,9 +1357,9 @@
       "original_sha256": "2e55a4da02bb9c1accc3346def667ed270e356544e59334501755602a6812790",
       "processed_sha256": "035107880b6ebbbf298ab036b4fe95712a20d68a9447257ef58a3c394afd1ae4",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "rustle-2.m4a",
@@ -1133,9 +1373,9 @@
       "original_sha256": "1c6b68a28485463c45fc87bd0bc2a7643d0d019547f81e934d13b8946604c9b8",
       "processed_sha256": "9eb2cb2117799514580e9da93eaa47a65d86c0fd0385f0ced1149b81467d62eb",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "rustle-3.m4a",
@@ -1149,9 +1389,9 @@
       "original_sha256": "5f5ef24fa3485d201ee32d1faaa9d5dec4b1e9bcbddcf14584400d8d780349b2",
       "processed_sha256": "ac8829f81215da2131d933449d1793ac7dca65e73c5c2dec7dbf3e0ef85f1480",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "stamp-1.m4a",
@@ -1165,9 +1405,9 @@
       "original_sha256": "941a908f4a41beb7ee454147831492fc8d8d3923a4679230a7f9c420325ef9f8",
       "processed_sha256": "2534c8621866c400b2e7116c5e85cfd9f315ff11dcc22b26233f332a8f828655",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "stamp-2.m4a",
@@ -1181,9 +1421,9 @@
       "original_sha256": "66f0b57547c1920a5f11c5eb6511377f026e83c58000cc9fb2ce4cd2a9b116e4",
       "processed_sha256": "5b91666bd525a0397e137609f24831c773b6a4f62be0236fe7bf2fa6094ad917",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "stamp-3.m4a",
@@ -1197,9 +1437,9 @@
       "original_sha256": "eb0092d7fa6b5b73e9d628f7e7a01594ffe7549833169eb60e81585324684aef",
       "processed_sha256": "e1e5eeb561e6ae06ff3d5216350e43244687650ccf170b4504c4108abdfb6fd3",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "star-1.m4a",
@@ -1213,9 +1453,9 @@
       "original_sha256": "63ca429c3f7bd7f38b3bca6b6d1f727bfe9a035c50f88637ab144e0aa95aae82",
       "processed_sha256": "1cf9c3242c2f7c4299c51a7981ef074c89279e9922db314062fe07a8709f3b65",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "star-2.m4a",
@@ -1229,9 +1469,9 @@
       "original_sha256": "d69e42ce06567f5fbe2fd7bd06613df9f5826a414700b18c0a1daf813fd4673a",
       "processed_sha256": "9b3fdcf5d3c99485dfd2e1a68e1551caf4450965e36d9e5ca7bb142347812f1e",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "star-3.m4a",
@@ -1245,9 +1485,9 @@
       "original_sha256": "172ee66df8ed681b0b679244bb01aefc5f9a12b085615743e1a85632af50d3aa",
       "processed_sha256": "28f94a2a2f0adf028f4eb2a75467a47d44871983384a581e30b5d827345674fb",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "start-1.m4a",
@@ -1261,9 +1501,9 @@
       "original_sha256": "7b1e8606af80b28c0242a49eff4cd19d36d38d835fb7073d4160e12af8c3c035",
       "processed_sha256": "217687e33d757749ab6dbf775d24d038f76cb0363b9f01a1bce9341bbe4ca072",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "start-2.m4a",
@@ -1277,9 +1517,9 @@
       "original_sha256": "bfb8ea31f1b2cca600ebcf1ffd90d70f71813d45d21ae4bc199288cbb7c3b9d5",
       "processed_sha256": "91be96f8f5a5dda5360096cee99560e795b756f73077b42334146f68bb13ea1c",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "start-3.m4a",
@@ -1293,9 +1533,9 @@
       "original_sha256": "31d4153b8402de602ce6df916c0cd27f7d94d1fd373bd8d76360879e453dd163",
       "processed_sha256": "1d6e3fdd0492f6b547b72eb7c81e0da8d94b4785342e94e431b2a0dec4b90612",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "sun-1.m4a",
@@ -1309,9 +1549,9 @@
       "original_sha256": "b6df0cf9bf57b82cc79fece09bd7d43a1395f11d8db4a9e5777816d3806f6711",
       "processed_sha256": "d0bac39d99a649797fb733dc7c3e3404cf0bbd3dbc9f50733d715332078b5c4b",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "sun-2.m4a",
@@ -1325,9 +1565,9 @@
       "original_sha256": "55eb2efb0eb3cb34c04d5212ea99d9ca307a3fdc8fb9f865bd5e9ce9340cfb24",
       "processed_sha256": "3038e7ad510044aa2b44ec660d8249a7c5161248f2d5ea7a520440a75beb9c4f",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "sun-3.m4a",
@@ -1341,9 +1581,9 @@
       "original_sha256": "80041de8493734d345a89ae0c664d9a52d10192b8cc0a6f4b9e94d942e00aff6",
       "processed_sha256": "2cdf2a0efc79c651e64995534dcddd4bf19df3abbe0c425116d50b5c7266628b",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "swish-1.m4a",
@@ -1357,9 +1597,9 @@
       "original_sha256": "4d48138044a2e99c230a0c1ddb6765e45f895cd7523d3d225c853c8023680c91",
       "processed_sha256": "ce3ffd8c6af5a65930266ed5883d70cbf58b7df631b0ba70e4a9416df9e494a9",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "swish-2.m4a",
@@ -1373,9 +1613,9 @@
       "original_sha256": "8f15cb3874d2d1c024a56532afba2af14d44c541cdc92eb7cd2d6ecfb74d56f1",
       "processed_sha256": "bd39c8850b71be01ced894cfa29465adb3f1cce0feb4804fde25ee7583a1105b",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "swish-3.m4a",
@@ -1389,9 +1629,9 @@
       "original_sha256": "f387a2ccac6890cad4343f1b002ffaf2327211b4a168c98ff3e7dd6e45117160",
       "processed_sha256": "11a613febc9094fd7fdd0a59041e846aefa08eb391b515f20a31c3edc074cb9a",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "tap-1.m4a",
@@ -1405,9 +1645,9 @@
       "original_sha256": "bb9a5ffb8f2d44174b73901e25ba1f470e4521fef2a5c534b59cd6282382c400",
       "processed_sha256": "09d8a93866ee2ff3806b4fabe430ba5cc91d1335b1b62175efc0adb3846bcbce",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "tap-2.m4a",
@@ -1421,9 +1661,9 @@
       "original_sha256": "257e4ca77fe82167bc41573a4c2b7a7a0088ebeb069e0b8572acf20f569dbeac",
       "processed_sha256": "b66b143852677e1a4161fb3b9ce3c41fec22b64cfcf06890b223b0d3230c600b",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "tap-3.m4a",
@@ -1437,9 +1677,9 @@
       "original_sha256": "5338fd3bb1ba098a6da9de7d6eff1c8115501234db89e6f448047068a2a6a762",
       "processed_sha256": "49527b4354ae2edf91e7d047ee5ff6fc8e40dc0cdd8873da00e908ad68f6b340",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "unwear-1.m4a",
@@ -1453,9 +1693,9 @@
       "original_sha256": "36ce7bb618516fd8323e18580773acf3cd83ee669de801d7cac30f7b38d9ba10",
       "processed_sha256": "77f8897755b2c4434faf763c6d10c41a6aa531995bf1f4db0637661b41f7a89d",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "unwear-2.m4a",
@@ -1469,9 +1709,9 @@
       "original_sha256": "647296d673f0d9c0dba62309e5d2f6907d16d3bed23fe486d8df5b6cdffa12a0",
       "processed_sha256": "7c80ffcd59b44d824ae03ea69190cf4b69c6d2f06d1efbfd1f0d53445394611f",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "unwear-3.m4a",
@@ -1485,9 +1725,297 @@
       "original_sha256": "27db7c175fb9218313ec672081e812ffe08a3ed600116b2923f08b9fe24cfaf7",
       "processed_sha256": "b68bbea77f2688c2bd7d5bc401ecc2e21ed226c2bdafceb75422561e1278ce70",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-ara-1.m4a",
+      "name": "voice-ara",
+      "variant": 1,
+      "layer": "feedback",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "98a62d4c48b4d1d66dba61d77780df7d24539e56c7d321fb8f6d5868ccf6364b",
+      "processed_sha256": "eb80d3945d71075a4c1e9ae291c3ea487248b7d4dd6a765aa706faea9c2a48cb",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-ara-2.m4a",
+      "name": "voice-ara",
+      "variant": 2,
+      "layer": "feedback",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "c3ad2dd6acec9cde57b21ba7bf50af5f969e0a0c2155d59e17549f87ed5ae1d0",
+      "processed_sha256": "f46317933a45bcd943bd4cd81cce78ac1713716a637ff208f49e555b94036d86",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-ara-3.m4a",
+      "name": "voice-ara",
+      "variant": 3,
+      "layer": "feedback",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "0b43b928ce7598a0f00a30588b1f62ffabffb9248feff1c933e98d054138923f",
+      "processed_sha256": "04932b9f28b8f3706c08042f4fff017e6cb53cc95a299dec4277cf2d13bebb94",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-doha-1.m4a",
+      "name": "voice-doha",
+      "variant": 1,
+      "layer": "feedback",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "5767c81cc745e5c108adfa230ea6b8fa3ab5989757c2279378e9fc2fbe657db3",
+      "processed_sha256": "d22f95556567adab2d28d11697aae729ba52da69ba6e68e579ff67dc3e644ae3",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-doha-2.m4a",
+      "name": "voice-doha",
+      "variant": 2,
+      "layer": "feedback",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "7cecd58c524a304658b268a1ecddee1cf8e818b3eacf3719d0c4ce702da182f7",
+      "processed_sha256": "82cbf190112a83a01569e273cf804c04aa58000c8b7f0be368836c9ea8e54d9c",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-doha-3.m4a",
+      "name": "voice-doha",
+      "variant": 3,
+      "layer": "feedback",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "c5709361e77a96cba7b2690eaca3ce2491f44e3c01126d5587a0359b8afd35fe",
+      "processed_sha256": "5df615f376137f5ebbd8dad41bc1a0fa0f5f3df2dd5186867426f3f103ab64e9",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-jun-1.m4a",
+      "name": "voice-jun",
+      "variant": 1,
+      "layer": "feedback",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "21f9402df4e41937dd543859fc5874e6696ba523de63a41fa7d397b116459f44",
+      "processed_sha256": "a44107e3b6c3027b6f2293cc21e9f326b82466cb858473d5e7c831d396b50966",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-jun-2.m4a",
+      "name": "voice-jun",
+      "variant": 2,
+      "layer": "feedback",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "892c6aaeb512cfcb15416162d25e478d2a47cc8b6c6e7c12fbee46980b198257",
+      "processed_sha256": "8daefb53c7983457f4a0762a2ffedb63fb8733c70da093627d8fb5daacc802bc",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-jun-3.m4a",
+      "name": "voice-jun",
+      "variant": 3,
+      "layer": "feedback",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "fbc4cfdb37ad62b79c7ddc85ca313465a290428504567a43f8132dc74ed7faf1",
+      "processed_sha256": "be554d977c2126b2e55db632332d20b62a682cfddb87b5c77be319d89d887616",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-mina-1.m4a",
+      "name": "voice-mina",
+      "variant": 1,
+      "layer": "feedback",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "6b795ffc66ccf372aaa6a8e6e8c7baaa0afb838ff060726b0adaa964277be65a",
+      "processed_sha256": "1d15fa73249df065e614dcc6cc1a7fbf5693ba7397adb1132a3cb386ace97e9d",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-mina-2.m4a",
+      "name": "voice-mina",
+      "variant": 2,
+      "layer": "feedback",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "5948c007c75e8a937c4a4036a665ddddb2d5970c5e021338d8189979a59cdf5a",
+      "processed_sha256": "3b53017a11e2007f04246fabc7c9d1fdfb2c7b5af82d4349cfda6f57d879d24c",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-mina-3.m4a",
+      "name": "voice-mina",
+      "variant": 3,
+      "layer": "feedback",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "1b1d1cf7088b7f566084c8b54249848a082119985cc24675a1294ec7a1f8701b",
+      "processed_sha256": "50d6fbf2cd2f5a6bce006ed3de7ed6c6dee12b923e6b60cad7d1bf864c000923",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-rio-1.m4a",
+      "name": "voice-rio",
+      "variant": 1,
+      "layer": "feedback",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "76b09db2d8dc7078e876ae596f18b3c1eff3e2757cfd4d7fe179ace68c8d9c77",
+      "processed_sha256": "599faaa0094416979d9d153af5730e474ef9c73f52660181774df0f99473b86d",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-rio-2.m4a",
+      "name": "voice-rio",
+      "variant": 2,
+      "layer": "feedback",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "caa5aec72cf1ed8d3849d1f7fdd958a7cc8904b8dd6c2d605345a622327a9941",
+      "processed_sha256": "fea242b1b6da3d8021e64c5a6872988131cdefc99b00095697c956a8df12c1db",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-rio-3.m4a",
+      "name": "voice-rio",
+      "variant": 3,
+      "layer": "feedback",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "257aa680a5f577073267ffed83f5619a39401d0075fb18bdf6cca624e33466c6",
+      "processed_sha256": "e8d8ff9c549562a4f5a345f4a9afe10f448b6d9af4d6cb19f0ac0c9e6cc5e71d",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-sera-1.m4a",
+      "name": "voice-sera",
+      "variant": 1,
+      "layer": "feedback",
+      "cents": 0,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "6f4ac0b3e91ad601fc1ef2158091f0749e458351192029a6ca13fac05efe9176",
+      "processed_sha256": "77a33d7dd71cf5f259e8f03fc152bac715373af903085083973c39c39529442c",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-sera-2.m4a",
+      "name": "voice-sera",
+      "variant": 2,
+      "layer": "feedback",
+      "cents": 30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "000638f2d1a8d0856ad7dcf40b37d60c178ce0ee413f147e8b469ec62d771aaf",
+      "processed_sha256": "9cb0f58be9d3fc34bc6545aa60eeee3555aed2829d807d16adf3027ea7f0eb5c",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
+    },
+    {
+      "file": "voice-sera-3.m4a",
+      "name": "voice-sera",
+      "variant": 3,
+      "layer": "feedback",
+      "cents": -30,
+      "source": "Play studio",
+      "license": "VSCO CE CC0 1.0 + Vocaflow",
+      "url": "https://github.com/sgossner/VSCO-2-CE",
+      "original_sha256": "c640d4b729d2ed3adb48cea35f05c820ee4194272cf27a2866cf2a9897b3bed4",
+      "processed_sha256": "46020ac682d427163383d35836a7d5c24643d2c7eb6ed894069c6057fe2bc5cb",
+      "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
+      "recipe": "175915d0b7bd570e",
+      "editor": "codex",
+      "date": "2026-12-19"
     },
     {
       "file": "water-1.m4a",
@@ -1501,9 +2029,9 @@
       "original_sha256": "2f4f07f786f0faaee4e4fd9df600437c0ad5ca3d3a20d915ab41fe67f209f4bc",
       "processed_sha256": "6ebae0eec2aee40b8d09cd721181940167ae3475c91883e767fcb69f3180cd86",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "water-2.m4a",
@@ -1517,9 +2045,9 @@
       "original_sha256": "15a3128feef726b09623302750cb9d821d95fba2f7c90bef2a70a53b30f050c8",
       "processed_sha256": "50c363a553eb49e2732f67ebbdf0747de4179c2c6edba9554eaa0c2fd95c8481",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "water-3.m4a",
@@ -1533,9 +2061,9 @@
       "original_sha256": "31268763ae7629afcba021f0f9898b6af80754877b897bc1de253d5ed0c06978",
       "processed_sha256": "98836dd2454c38f6c8775cddba3023b68252c02c5ecce43755aca6ba25e9bcc3",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-1-1.m4a",
@@ -1549,9 +2077,9 @@
       "original_sha256": "77c71ba0b0c4d372d851ecfd451696f4c79533f177d58b7e6782cadebaedb752",
       "processed_sha256": "c423ff6fe3470b234099ea08416b85641daeb4edb192e39395d1131dd0c3453b",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-1-2.m4a",
@@ -1565,9 +2093,9 @@
       "original_sha256": "d28cae448c35311d002dfc67c34213e8bd94e745d2d4db20eea8bcc7235837c8",
       "processed_sha256": "b0ac42fd2628dc44bee7541d58b7d37f3f3b560da1d5e71ea3dc200c414c83fe",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-1-3.m4a",
@@ -1581,9 +2109,9 @@
       "original_sha256": "2c0cf7a52ee6782e5ffdeae89f312a7820674c054051ea45f3dd18f13b257888",
       "processed_sha256": "b4394f867e0ab3f4bbc0596e15c7861d630f4200cc1635ca18fb973ea8a05280",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-2-1.m4a",
@@ -1597,9 +2125,9 @@
       "original_sha256": "a1d4d9df44633bbdbf3ce463b9a151375364f2f02fe19026683b97be973b3fee",
       "processed_sha256": "40dd2a12e6cd9845f87ecb995961e5a56d2579d5fc2559caaf225c4416e92d1e",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-2-2.m4a",
@@ -1613,9 +2141,9 @@
       "original_sha256": "95ab2f11f9c592bf165bc258d840f096d5f9e52520d7ff0248850a612d35e3e8",
       "processed_sha256": "2cd5193d9df9ffec279f0513206b7349fa199588538f3d1832ed35ff9db344e0",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-2-3.m4a",
@@ -1629,9 +2157,9 @@
       "original_sha256": "5b3798e455ce4a8f22696df5e2b0edb410c90fe7c25bb25901bbe4ef04a3e472",
       "processed_sha256": "5b5654c51890a0de0a9318ba14bd45cae77a1758b024953871bc764f0dcfaf44",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-3-1.m4a",
@@ -1645,9 +2173,9 @@
       "original_sha256": "d7c70364740dbe308dd458f5d4dbb3436be9b16399895c1c7e5c06b652b5bb48",
       "processed_sha256": "45677e18631dcd754364047817a396bfc465819c4c1d0583fc3db362c535e793",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-3-2.m4a",
@@ -1661,9 +2189,9 @@
       "original_sha256": "72de5f5a15bb6f13d28e724dd23218141c2c06999ccfcbb75a3ffd0f538a0da4",
       "processed_sha256": "caab9887a654e6bae2ef04c1eadb86d5be7571a7b54f77f229527db94f997f59",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-3-3.m4a",
@@ -1677,9 +2205,9 @@
       "original_sha256": "1928b08298647cb276dffa02827ff1eead5f8741db68098da98bf620cca794c8",
       "processed_sha256": "1b66ac3e7e36683ae5392badbcfa85e5e0b627f753dae1be45aa18c2ee4ab7a3",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-4-1.m4a",
@@ -1693,9 +2221,9 @@
       "original_sha256": "dceb6a9d7e46fb4674ef51dbc9def3097dce28df2a514874e7bb96cae57c1367",
       "processed_sha256": "709d0705226f21bb28e8fea74a0724b4f997361f65c3fa0bf6eb2871802931e3",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-4-2.m4a",
@@ -1709,9 +2237,9 @@
       "original_sha256": "cf6b1f9d16e1aec75a519c49ed589e84ad22f645b358dd775c6c3a8892384be7",
       "processed_sha256": "5b80fa41a05227848120154ac7ad1693109c5e4ca3cf603bb8381e6f6e3d2aa4",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     },
     {
       "file": "wear-4-3.m4a",
@@ -1725,9 +2253,9 @@
       "original_sha256": "ea35d5d545fc7b363078c0891c31166746f3806ca3234bc0339d9fe5dc361495",
       "processed_sha256": "b469ce2108697c8d90b45e57ff5aabf7b211fd04a5d48d4b80a4bf1c36209271",
       "tool_plan": "scripts/play-sfx/render.mjs 실연·합성 + ffmpeg highpass/aac",
-      "recipe": "0d4c3fd9b4b35839",
+      "recipe": "175915d0b7bd570e",
       "editor": "codex",
-      "date": "2026-12-17"
+      "date": "2026-12-19"
     }
   ],
   "sources": [

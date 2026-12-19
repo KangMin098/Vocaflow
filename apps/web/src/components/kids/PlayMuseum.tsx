@@ -293,6 +293,7 @@ function DonationCeremony({ words, placed, canSpeak, counted, say, onPlace, onDo
     if (!g) return
     const dx = event.clientX - g.x, dy = event.clientY - g.y
     if (!g.moved && Math.hypot(dx, dy) < 8) return
+    if (!g.moved) sfx('lift')
     const next = { ...g, dx, dy, moved: true, over: dropTarget(event.clientX, event.clientY, rects()) }
     gesture.current = next
     setDrag(next); setHeld(g.word)
@@ -305,7 +306,7 @@ function DonationCeremony({ words, placed, canSpeak, counted, say, onPlace, onDo
     setDrag(null)
     const at = dropTarget(event.clientX, event.clientY, rects())
     if (at !== null) place(g.word, at)
-    else sfx('tap')
+    else sfx('back')
   }
   const cardCancel = () => { gesture.current = null; setDrag(null) }
   const cardClick = (word: string, event: ReactMouseEvent<HTMLButtonElement>) => {

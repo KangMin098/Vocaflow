@@ -201,7 +201,7 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose, keyboard = fa
     if (!current) return
     const at = localPoint(field.current, event)
     if (!at) return
-    if (Math.hypot(at.point.x - current.from.x, at.point.y - current.from.y) > 0.03) current.moved = true
+    if (!current.moved && Math.hypot(at.point.x - current.from.x, at.point.y - current.from.y) > 0.03) { current.moved = true; sfx('lift') }
     if (!current.moved) return
     if (toy === 'yarn') rollYarn(at.point.x)
     else setItem(clampPoint(at.point))
@@ -215,7 +215,7 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose, keyboard = fa
     if (!current.moved || !at) { if (toy === 'ball') setPhase('ready'); return }
     swallowClick.current = true
     if (toy === 'ball') { const thrownBall = throwLanding(current.from, at.point); throwBall(thrownBall.landing, thrownBall.power) }
-    else if (toy === 'duck') { if (inZone(at.point, TUB)) duckIntoTub(); else setItem(DUCK_HOME) }
+    else if (toy === 'duck') { if (inZone(at.point, TUB)) duckIntoTub(); else { setItem(DUCK_HOME); sfx('back') } }
   }
   const onItemCancel = () => { drag.current = null; setHeld(false); if (toy === 'ball' && phase === 'drag') { setPhase('ready'); setItem(BALL_HOME) } }
 

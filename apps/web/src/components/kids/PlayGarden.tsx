@@ -615,6 +615,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
     const dx = event.clientX - start.x
     const dy = event.clientY - start.y
     if (!canMoved.current && Math.hypot(dx, dy) < 8) return
+    if (!canMoved.current) sfx('lift')
     canMoved.current = true
     const over = plotAt(event.clientX, event.clientY)
     if (over !== null && thirsty.includes(over) && !canPath.current.includes(over)) { canPath.current = [...canPath.current, over]; sfx('rustle') }
@@ -629,7 +630,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
     if (over !== null && thirsty.includes(over) && !canPath.current.includes(over)) canPath.current = [...canPath.current, over]
     const path = canPath.current
     canPath.current = []; setDrag(null)
-    if (path.length) startWatering(path); else sfx('retry')
+    if (path.length) startWatering(path); else sfx('back')
   }
   const canCancel = () => { canStart.current = null; canPath.current = []; canMoved.current = false; setDrag(null) }
   const canClick = (event: { detail: number }) => {
