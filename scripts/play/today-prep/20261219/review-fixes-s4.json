@@ -1,0 +1,2624 @@
+{
+ "slice": "s4",
+ "reviewed_at": "2026-12-19",
+ "by": {
+  "kind": "ai_review",
+  "ai_model": "claude-opus-5-5",
+  "note": "청크 3개(01~18·19~36·37~53)를 같은 지침으로 나눠 삽화·원문을 직접 다시 보고 판정. 사람 검수 아님."
+ },
+ "input_review": "scripts/play/today-prep/20261219/review-s4.json",
+ "review_commit": "a3e962640",
+ "review_distribution": {
+  "major": 15,
+  "pass": 5,
+  "minor": 33
+ },
+ "counts": {
+  "issues_total": 166,
+  "accepted": 162,
+  "rejected": 4,
+  "books_revised": 53
+ },
+ "rules": [
+  "삽화 속 글자가 정답을 노출하면 그 쪽을 정답·선택지에서 빼거나 그림 내용으로 답하는 문항으로",
+  "답이 하나로 안 정해지는 문항(같은 장면 오답·두 대상 근거·의문사-그림 불일치) 교체",
+  "retell imageAlt 는 그 그림 설명(≤80자), keywords 는 쪽 글에 있고 그림에 보이는 것만, 빈 여백·뒷표지·뒤바뀐 쪽 제외",
+  "patterns slot 은 본문 낱말만",
+  "체벌·괴물(06·10)·CPR 상반신 노출(25 p4) 장면은 질문·retell 에서 제외",
+  "page_words.words 는 손대지 않음(공용 regen-words.mts 로 통합 때 재생성) — 원문 결함은 source_text_issue"
+ ],
+ "replace_candidates": [
+  {
+   "bookId": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+   "title": "Why are flamingos pink?",
+   "reason_ko": "지정 교체 후보 — 실사 사진 정보책이라 사진 사용권 확인이 필요하고 그림 선택지 변별도가 낮다",
+   "slate_status": "active"
+  },
+  {
+   "bookId": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+   "title": "Ann interviews AI",
+   "reason_ko": "본문이 특정 상용 서비스(ChatGPT)를 AI 대표로 소개하고 삽화에 ChatGPT·Wikipedia·Facebook 상표가 그려짐. 글자 없는 그림이 대부분 같은 진행자 장면이라 문항 다양성이 낮음(Q3 선택지 2장)",
+   "slate_status": "excluded"
+  },
+  {
+   "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "reason_ko": "삽화가 여러 출처를 섞은 것으로 보여 권리 확인이 어렵고(1·5·7·8·9쪽 화풍 불일치) 본문 영어 오류가 많다. 재료는 그림과 맞는 쪽만 쓰도록 고쳐 둠.",
+   "slate_status": "excluded"
+  },
+  {
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "reason_ko": "삽화 화풍이 쪽마다 달라 출처·권리 불명(6쪽은 상업 애니 장면 의심), 제목의 Wonder Pets 상표, 본문 오류 다수. 재료는 고쳐 둠.",
+   "slate_status": "excluded"
+  }
+ ],
+ "slate_excluded_after_review": [
+  {
+   "bookId": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+   "title": "Ann interviews AI",
+   "skipped_reason": "slate_excluded: quality_20261219:trademark — 선정표 교체 판단(play-curation-20261219-replace)으로 활성 선정표에서 빠짐(DB 2026-12-19 확인). 재료는 검수 반영으로 고쳐 둠(ai_review)."
+  },
+  {
+   "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "skipped_reason": "slate_excluded: quality_20261219:text_damaged — 선정표 교체 판단(play-curation-20261219-replace)으로 활성 선정표에서 빠짐(DB 2026-12-19 확인). 재료는 검수 반영으로 고쳐 둠(ai_review)."
+  },
+  {
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "skipped_reason": "slate_excluded: quality_20261219:text_damaged — 선정표 교체 판단(play-curation-20261219-replace)으로 활성 선정표에서 빠짐(DB 2026-12-19 확인). 재료는 검수 반영으로 고쳐 둠(ai_review)."
+  }
+ ],
+ "source_text_issue": [
+  {
+   "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "issues": [
+    {
+     "page": 3,
+     "issue_ko": "'10 0w as fat and wealthy' — '10 was' 가 '0w as' 로 깨짐(추출 오류), '19 .' 앞 공백",
+     "suggestion": "Number 1 looked thin and lonely; 10 was fat and wealthy. ... became 19."
+    },
+    {
+     "page": 15,
+     "issue_ko": "'The teacher looked at Moru Neither smiled' — 마침표 빠짐",
+     "suggestion": "looked at Moru. Neither smiled"
+    }
+   ]
+  },
+  {
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "issues": [
+    {
+     "page": 6,
+     "issue_ko": "본문 대신 삽화 설명 'Two turtles swimming in the sea ad some birds in the sky. Illustration'(오탈자 ad 포함)",
+     "suggestion": "원문 6쪽 본문 확인 후 교체"
+    },
+    {
+     "page": 18,
+     "issue_ko": "본문 대신 삽화 설명 'A turtle laying eggs. Illustration'",
+     "suggestion": "원문 18쪽 본문(둥지 파기) 확인"
+    },
+    {
+     "page": 21,
+     "issue_ko": "19쪽과 같은 글이 그대로 반복(쪽 글 중복)",
+     "suggestion": "원문 21쪽 본문 확인"
+    },
+    {
+     "page": 24,
+     "issue_ko": "본문 대신 삽화 설명 'Many turtles and egg shells scattered around. Illustration'",
+     "suggestion": "원문 24쪽 본문 확인"
+    }
+   ]
+  },
+  {
+   "bookId": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+   "title": "The Queen",
+   "issues": [
+    {
+     "page": 3,
+     "issue_ko": "'By 1454 ,all' — 쉼표 앞 공백·뒤 공백 없음",
+     "suggestion": "By 1454, all"
+    }
+   ]
+  },
+  {
+   "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "issues": [
+    {
+     "page": 6,
+     "issue_ko": "'That's were I think' — where 오탈자",
+     "suggestion": "That's where I think"
+    }
+   ]
+  },
+  {
+   "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+   "title": "How Hen Got Her Cluck",
+   "issues": [
+    {
+     "page": 1,
+     "issue_ko": "1쪽과 6쪽 삽화가 뒤바뀜(1쪽 그림=끝 장면 BIG-GER 암탉, 6쪽 그림=염소와 암탉)",
+     "suggestion": "1·6쪽 삽화 순서 교정"
+    },
+    {
+     "page": 2,
+     "issue_ko": "'Can I please see it?' 뒤 닫는 따옴표 빠짐(2~5쪽 같은 형태)",
+     "suggestion": "Can I please see it?\""
+    }
+   ]
+  },
+  {
+   "bookId": "2ec1e781-a6be-458a-9615-25f330039358",
+   "title": "The Girl Who Could Not Stop Laughing",
+   "issues": [
+    {
+     "page": 1,
+     "issue_ko": "'exploded.\"HAHA' — 마침표 뒤 공백 없음",
+     "suggestion": "exploded. \"HAHA..."
+    },
+    {
+     "page": 11,
+     "issue_ko": "'potrrrrrrrT. Sundari' — 소리말과 이름이 붙음",
+     "suggestion": "Poot poot potrrrrrrr! T. Sundari"
+    }
+   ]
+  },
+  {
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "issues": [
+    {
+     "page": 6,
+     "issue_ko": "'at least 50 0!' — 500 이 '50 0' 으로 끊김",
+     "suggestion": "at least 500!"
+    }
+   ]
+  },
+  {
+   "bookId": "38155502-537b-4a7f-89fa-56e63a849363",
+   "title": "Mother Nature's Bad Hair Day",
+   "issues": [
+    {
+     "page": 20,
+     "issue_ko": "'swim and with fish' — fish 앞 동사 빠짐(swim and fish 의 오기로 보임)",
+     "suggestion": "where you can swim and fish from sunrise to sunset"
+    }
+   ]
+  },
+  {
+   "bookId": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+   "title": "Skillful musicians",
+   "issues": [
+    {
+     "page": 3,
+     "issue_ko": "'in times sorrow' — of 빠짐",
+     "suggestion": "in times of sorrow"
+    }
+   ]
+  },
+  {
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "issues": [
+    {
+     "page": 5,
+     "issue_ko": "본문이 낱말 표지 'Cotton Flax' 뿐",
+     "suggestion": "그림 이름표 쪽 — 문항 제외 유지"
+    },
+    {
+     "page": 9,
+     "issue_ko": "본문 대신 삽화 설명 '...Illustration'",
+     "suggestion": "원문 9쪽 본문 확인"
+    },
+    {
+     "page": 12,
+     "issue_ko": "본문 끝에 칠판 그림 글자 '1 metre 1,00,00,00,000 =1 nanometre' 가 섞임",
+     "suggestion": "그림 속 수식은 본문에서 분리"
+    }
+   ]
+  },
+  {
+   "bookId": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+   "title": "Sister Where Does the Sun Go at Night?",
+   "issues": [
+    {
+     "page": 6,
+     "issue_ko": "'That’s were I think' — where 오탈자",
+     "suggestion": "That’s where I think"
+    }
+   ]
+  },
+  {
+   "bookId": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+   "title": "The Nun",
+   "issues": [
+    {
+     "page": 4,
+     "issue_ko": "'women can chose to become nuns' — choose 오탈자",
+     "suggestion": "women can choose to become nuns"
+    }
+   ]
+  },
+  {
+   "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+   "title": "Little mouse with fur",
+   "issues": [
+    {
+     "page": 5,
+     "issue_ko": "'While cracking with laughter.' — 주어 없는 조각 문장, cracking 은 cracking up 의 어색한 꼴",
+     "suggestion": "It said this while cracking up with laughter."
+    }
+   ]
+  },
+  {
+   "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "title": "The Fascinating Fibonaccis",
+   "issues": [
+    {
+     "page": 3,
+     "issue_ko": "'6 + 4 = 1010 + 5 = 15' — 10 과 다음 식이 붙음",
+     "suggestion": "6 + 4 = 10, 10 + 5 = 15"
+    },
+    {
+     "page": 5,
+     "issue_ko": "'8+ 5 = 1313 +8 = 21' — 13 과 다음 식이 붙음",
+     "suggestion": "8 + 5 = 13, 13 + 8 = 21"
+    },
+    {
+     "page": 9,
+     "issue_ko": "'13 ^2 = 16 9So', '64 - 16 9-' — 169 가 끊기고 So 가 붙음",
+     "suggestion": "13^2 = 169. So … 1 - 4 - 9 - 25 - 64 - 169 - etc."
+    }
+   ]
+  },
+  {
+   "bookId": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+   "title": "Devi and Bonda",
+   "issues": [
+    {
+     "page": 3,
+     "issue_ko": "'20 85 AD', '20 16 .It's' — 연도 숫자가 띄어지고 마침표 뒤 공백 없음, 'it has truly' 소문자 시작",
+     "suggestion": "2085 AD · 2016. It's · It has truly"
+    }
+   ]
+  },
+  {
+   "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+   "title": "My Big Sister Can See Dragons",
+   "issues": [
+    {
+     "page": 6,
+     "issue_ko": "'more that one' — than 오탈자",
+     "suggestion": "more than one"
+    }
+   ]
+  },
+  {
+   "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "issues": [
+    {
+     "page": 4,
+     "issue_ko": "did'nt·knucling·tensed 철자·문법 오류, 'bag.' 로 시작(3쪽에서 끊긴 문장)",
+     "suggestion": "Grandfather didn't notice it. … was cracking his knuckles …"
+    },
+    {
+     "page": 6,
+     "issue_ko": "'sweets and hots' 오류, 쪽 끝에서 문장이 끊김('But now,')",
+     "suggestion": "원문 확인 후 쪽 경계 정리"
+    },
+    {
+     "page": 7,
+     "issue_ko": "allready 철자, 'Geeta was allready' 문장 불완전",
+     "suggestion": "Geeta was already ready, but grandfather was not."
+    },
+    {
+     "page": 2,
+     "issue_ko": "'bought everything what she wished to' 에서 끊겨 3쪽 'about the festival.' 로 이어짐",
+     "suggestion": "쪽 경계 정리"
+    }
+   ]
+  },
+  {
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "issues": [
+    {
+     "page": 1,
+     "issue_ko": "'there are19.3 thousand elementary school', 'Sakura's birthday nearby next month' 문법 오류",
+     "suggestion": "There are 19.3 thousand elementary schools … Sakura's birthday is next month."
+    },
+    {
+     "page": 3,
+     "issue_ko": "\"Sakura adopted pet's'! 따옴표·아포스트로피 오류",
+     "suggestion": "Sakura adopted pets from a pet shelter."
+    },
+    {
+     "page": 4,
+     "issue_ko": "stated→started, peaked→peeked, aperture 부적절",
+     "suggestion": "Tango suddenly started to bark … they peeked through the window"
+    }
+   ]
+  }
+ ],
+ "books": [
+  {
+   "n": 1,
+   "bookId": "03b46439-cbee-4386-805c-9493300e6719",
+   "title": "Ghum-Ghum Gharial’s Glorious Adventure",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p14 그림은 흰 여백에 오른쪽 아래 나뭇가지 위 작은 가비알뿐 — 아빠·귀향 장면이 안 보인다",
+     "change_ko": "retell 3번째를 p13(모래톱에 지쳐 누운 굼굼)으로 교체, 키워드 sand·bank·tired"
+    },
+    {
+     "issue": 1,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "'Have you seen my ___?' 는 책에 family 만 나오고 friend 는 책에 없음. 2번 문형 slot river·bank 도 책 'swam towards the sound' 와 다름",
+     "change_ko": "문형을 'Have you seen my family, ___?'(Mr. Otter·Grandpa Gharial)과 'Ghum-Ghum swam towards the ___.'(sound)로 책 그대로"
+    }
+   ],
+   "changes": [
+    "retell p14(여백 그림) → p13 모래톱 장면으로 교체",
+    "retell imageAlt 3장 그림 설명으로, p6 키워드 dolphin·leapt(그림에 없는 fish·family 제거)",
+    "문형 slot 을 책 그대로(family 문형 Mr. Otter·Grandpa Gharial, swam towards the sound)"
+   ],
+   "fields_replaced": [
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 2,
+   "bookId": "03c8ab1a-1c26-4b24-93fb-0f22effeaf0b",
+   "title": "The Scavenger Hunt",
+   "review_verdict": "pass",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "책에서 'fill the bucket with' 는 gravel 뿐(p13), sand 는 p9 'fills it with sand'·p12 pours — 문형 사실과 slot 어긋남",
+     "change_ko": "2번 문형 slot 을 gravel 하나로"
+    }
+   ],
+   "changes": [
+    "문형 'fill the bucket with ___' slot 을 gravel 로 한정",
+    "retell imageAlt 3장 그림 설명으로, 키워드를 그림에 보이는 낱말로(p2 rain·river → flooded·water, p12 sand → hammer, p15 filter·clean → glass·bucket)"
+   ],
+   "fields_replaced": [
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 3,
+   "bookId": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+   "title": "Why are flamingos pink?",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p2 지도는 아프리카 말고도 남미·유럽·서아시아에 분홍 칠 — 'Africa' 로 안 정해지고, 물가 사진 오답도 lakes and lagoons 에 맞음",
+     "change_ko": "Q1 을 '세계 어디에 사는지 보여 주는 지도' 를 고르는 문항으로 바꾸고 오답은 지도가 아닌 사진(p6 비행·p3 걷기)"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p3·p5 오답도 플라밍고 무리 — 이름(colony)은 그림으로 변별 불가",
+     "change_ko": "Q2 를 '사냥할 때 무엇을 하나'(머리를 진흙에 숙임, p5)로 교체, 오답 p2 지도·p6 나는 무리"
+    },
+    {
+     "issue": 2,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "전부 실사 사진 — 사용권은 책 단위 확인 사항이라 기록만(제외 판단은 교체 쪽). 변별도 문제는 Q1·Q2 교체로 반영",
+     "change_ko": "교체 후보 표시에 사용권 확인 필요 기록"
+    },
+    {
+     "issue": 3,
+     "field": "guardian",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "책 어디에도 한 발 서기 내용 없음(p3 은 다리·물갈퀴·목)",
+     "change_ko": "missionKo 를 긴 다리·긴 목·물갈퀴 발 그리기와 영어로 말하기로"
+    }
+   ],
+   "changes": [
+    "Q1 교체: Africa 단정 → 세계 서식지 지도 고르기",
+    "Q2 교체: colony 이름 묻기 → 사냥할 때 머리 숙이기(p5)",
+    "guardian missionKo: 책에 없는 한 발 서기 → 다리·목·물갈퀴 그리기",
+    "retell imageAlt 3장 그림 설명으로, 키워드를 그림에 보이는 것으로(food·algae 제거)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "guardian"
+   ]
+  },
+  {
+   "n": 4,
+   "bookId": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+   "title": "Why Do Bees Buzz?",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p9 는 날아가는 벌·꽃·벌집이 함께 있어 alt 가 실제와 다름. 동그라미 숫자 4·5 는 항목 번호 장식이라 답(hives)을 드러내지 않음 — 노출은 아님. 오답 p4·p7 엔 벌집 없음이라 답은 하나",
+     "change_ko": "Q3 p9 choiceAlt 를 실제 구성(나는 벌·꽃·벌집)으로"
+    },
+    {
+     "issue": 1,
+     "field": "guardian",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "'가까이 다가가지 말고 꽃가루를 살펴본다' 가 서로 모순",
+     "change_ko": "'벌을 건드리지 말고 가까이에서 살펴본 뒤' 로 수정"
+    },
+    {
+     "issue": 2,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "trees 는 책 문맥(fly to other flowers)에 없음",
+     "change_ko": "slot 을 flowers·plants 로"
+    },
+    {
+     "issue": 3,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p7 은 아이들이 꽃밭을 달리는 장면 — 벌→새 식물 연결이 그림에 약함",
+     "change_ko": "retell 을 p2(나는 벌)·p5(꽃에 앉은 벌)·p6(빛 속 춤)으로"
+    }
+   ],
+   "changes": [
+    "Q3 p9 그림 설명을 실제 구성(나는 벌·꽃·벌집)으로",
+    "guardian missionKo 모순 수정(건드리지 말고 가까이에서 관찰)",
+    "문형 slot 에서 책에 없는 trees 제거",
+    "retell p7 → p2·p5·p6 로, imageAlt 3장 그림 설명으로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns",
+    "guardian"
+   ]
+  },
+  {
+   "n": 5,
+   "bookId": "12167955-503d-45ca-a5b3-3293b16369b9",
+   "title": "The Boy Who Always Hears \"Don't!\"",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "본문이 긴 1인칭 서술·어려운 어휘(dread, forbidden, console, scoured)로 4단계에 무겁다는 지적은 맞음. 단계 조정은 기록만",
+     "change_ko": "문항·retell 을 쉬운 쪽(4·11·12·13·14·15)으로 한정, page_words 는 손대지 않음"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p6 은 소년이 빨간 공을 안은 그림이라 정답 p4 의 빨간 풍선과 헷갈림. p16 도 하늘에 뜬 낙하산이라 '나는 것' 으로 헷갈릴 수 있음",
+     "change_ko": "Q1 오답을 p13(밤에 책상 앞 소년)·p12(엄마가 안아 줌)로 교체"
+    },
+    {
+     "issue": 2,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p21 은 부모와 소년이 비행기를 올려다보는 그림 — doctor·dreams 가 안 보임. p4 의 birds 도 그림에 없음",
+     "change_ko": "retell 을 p4·p14·p15(낙하산 꿈)로, 키워드를 그림에 보이는 낱말로"
+    }
+   ],
+   "changes": [
+    "Q1 오답 교체: 빨간 공(p6)·낙하산(p16) → p13·p12",
+    "retell p21 → p15 낙하산 꿈 장면, imageAlt 3장 그림 설명으로, 키워드 그림에 맞게(birds·doctor·dreams 제거)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 6,
+   "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+   "title": "Counting on Moru",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "8~9쪽 막대·뺨 체벌, 13쪽 새총으로 행인 공격 서술 확인. 6·8·9쪽 그림도 화난 교사·막대. 어휘 난이도도 높음. 단계·노출 제한 판단은 기록만",
+     "change_ko": "질문·retell 에서 6·8·9·13쪽 계속 제외, guardian talkKo 에 8~9쪽 체벌 장면 안내 추가"
+    },
+    {
+     "issue": 1,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "big·small ones 는 책에 없고(animal ones 만), 'Moru liked books' 문장도 없음",
+     "change_ko": "문형을 'Moru liked ___.'(numbers·going to school — p3·p5 그대로)와 'Moru loved flying ___.'(kites — p2)로"
+    },
+    {
+     "issue": 2,
+     "field": "retell",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p2 그림에 연 없음(망고·나비만) — 맞음. 다만 p26 은 오른쪽 초록 줄무늬 옷의 곱슬머리·큰 귀 소년(모루)이 공책 앞에 분명히 보여 교체 불필요, alt 만 그림 설명으로",
+     "change_ko": "p2 키워드 mangoes·trees·butterfly, p26 alt·키워드를 그림대로"
+    },
+    {
+     "issue": 3,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "망고가 왼쪽 위 모서리에 작게 있음. 오답(개미 벽·책)과 대조는 분명",
+     "change_ko": "Q1 p2 alt 에 small green mangoes 명시"
+    }
+   ],
+   "changes": [
+    "Q1 p2 그림 설명에 small green mangoes 명시",
+    "retell imageAlt 3장 그림 설명으로, p2 키워드 kites → butterfly, p26 키워드 notebook·mother·children",
+    "문형 slot 을 책 문장 그대로(numbers·going to school / flying kites)",
+    "guardian talkKo 에 8~9쪽 체벌 장면 보호자 안내 추가"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns",
+    "guardian"
+   ]
+  },
+  {
+   "n": 7,
+   "bookId": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+   "title": "Creatures of Old",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p10 본문은 몽골에서 알과 어른 공룡 뼈를 함께 발견 — 오답 p5(뼈 발굴)도 맞을 수 있음. p10 그림엔 알 더미 위 빨간 암탉이 있어 alt 와 다름",
+     "change_ko": "Q3 을 '아기 공룡이 든 채로 발견된 것'(eggs, p10)으로 바꾸고 뼈 그림(p5)은 오답에서 뺌, alt 에 hen 명시"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p6 그림에 T-Rex(두 다리)와 Diplodocus(네 다리) 골격이 함께 있어 그림으로 정답이 안 갈림",
+     "change_ko": "Q2 를 'Grab a shovel!'(p11 삽으로 파는 아이)로 교체, 오답 p9 식물·p13 바다 파충류"
+    },
+    {
+     "issue": 2,
+     "field": "retell",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p4 그림은 흰 바탕에 익룡 실루엣 세 개뿐 — 뼈·흙·화석이 안 보임",
+     "change_ko": "retell p4 → p5(땅속 거대한 뼈 발굴), 키워드 bones·skulls"
+    },
+    {
+     "issue": 3,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "paleontologist·fossilized·ferocious 등 어휘와 긴 문장 — 4단계보다 높음. 단계 판단은 기록만",
+     "change_ko": "page_words 는 손대지 않음, 문항은 그림이 분명한 1·10·11쪽에 둠"
+    }
+   ],
+   "changes": [
+    "Q2 교체: 두 골격이 한 그림인 T-Rex 문항 → 'Grab a shovel!'(p11)",
+    "Q3 교체: 몽골 발견(뼈와 겹침) → 아기 공룡이 든 알(p10), alt 에 hen",
+    "retell p4(익룡 실루엣) → p5 뼈 발굴, imageAlt 3장 그림 설명으로, p11 키워드 eggs → digging",
+    "문형 'Is it a ___?' 의 'a egg' 어긋남 → 'Is it ___?'(a football·a cannonball·an egg)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 8,
+   "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+   "title": "Turtle Story",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p17 은 바다 쪽으로 모래를 기어가는 작은 거북이라 새끼 거북(hatchlings)으로 보일 수 있음",
+     "change_ko": "Q3 오답 p17 → p3(산호초의 큰 거북들)로 교체, p12 유지"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "정답 p5·오답 p14 모두 깊은 바다라 장소 대조가 약하고, p14 는 상어가 피를 흘리며 물고기를 무는 그림(4번 지적)인데 실제로 Q1 오답에 쓰이고 있었음",
+     "change_ko": "Q1 오답을 모래사장 그림 p17·p8 로 교체(p14·p19 제거)"
+    },
+    {
+     "issue": 2,
+     "field": "retell",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p15 그림엔 그물 속 거북뿐(sharks·beach 없음), p26 은 바다 위 작은 거북 한 마리(eggs·beach 없음)",
+     "change_ko": "p15 키워드 fishing·nets, p26 → p23(알껍데기와 새끼 거북들)로 교체"
+    },
+    {
+     "issue": 3,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "'I swam towards the ___' 는 책에 reef 만 나옴",
+     "change_ko": "slot 을 reef 로 줄이고, 책 문장 'We only nest on soft ___.'(beaches) 추가"
+    },
+    {
+     "issue": 4,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "1인칭 장문·전문어로 4단계보다 어려움(기록만). p14 상어·피 그림 확인 — 선택지에서 제외해야 함",
+     "change_ko": "p14 를 Q1 선택지에서 제거, retell 에도 쓰지 않음"
+    }
+   ],
+   "changes": [
+    "Q1 오답 교체: 깊은 바다 p14(상어·피)·p19 → 모래사장 p17·p8",
+    "Q3 오답 p17(새끼처럼 보임) → p3",
+    "retell p26 → p23, imageAlt 3장 그림 설명으로, 키워드 그림에 맞게",
+    "문형 slot reef 로 한정 + 'We only nest on soft ___.'(beaches)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 9,
+   "bookId": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+   "title": "The Queen",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p5 는 금빛 탑 앞에서 합장한 여성 — 금박을 입히는 장면은 아님. 오답 p3 에도 금 왕관·옥좌가 있어 '금' 으로 갈리지 않음",
+     "change_ko": "Q3 을 '평생 기도하러 간 곳'(합장한 여성과 탑, p5)으로 바꾸고 오답은 옥좌 p4·숲 p2"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 1,
+     "verdict": "reject",
+     "reason_ko": "p2 의 둥근 주황빛은 어두운 하늘 가장자리에 걸린 해로 읽혀 'When the sun came up' 과 어긋나지 않음(1쪽 달은 작고 노란 원). alt 에도 시간대 표기가 없어 대조에 쓰이지 않음"
+    },
+    {
+     "issue": 2,
+     "field": "retell",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p3 그림은 왕관을 씌우는 장면 — 가족·포옹·king 이 안 보임",
+     "change_ko": "retell p3 → p4(왕관을 들어 올리고 사람들이 놀람), 키워드 crown·people·surprised"
+    },
+    {
+     "issue": 3,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "friends 는 책에 없음(missed her home and family). 2번 문형 slot boat·house 도 책에 없는 낱말",
+     "change_ko": "slot 을 home·family / jungle 로"
+    }
+   ],
+   "changes": [
+    "Q3 교체: 금박(금빛 오답과 겹침) → 기도하러 간 곳(p5), 오답 p4·p2",
+    "retell p3 → p4(왕관 내려놓기), imageAlt 3장 그림 설명으로, 키워드 그림에 맞게",
+    "문형 slot 에서 책에 없는 friends·boat·house 제거"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 10,
+   "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p2 는 빨간 눈·날카로운 이빨의 검은 괴물이 화면 가득, 본문에 'his blood'·'mouth of a monster'(2~3쪽) — 지정 지시대로 괴물 장면 제외",
+     "change_ko": "Q1(괴물)·retell p2 삭제, guardian talkKo 에 2쪽 괴물 그림 안내"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "정답 p12 만 지구 그림이라 '지구 나온 그림' 고르기로 풀림, 공 비유는 그림으로 확인 불가",
+     "change_ko": "Q3 을 '밤에 코 고는 것은 누구'(눈 감은 해 p9)로 교체, 오답 누나 p4·소년 p8"
+    },
+    {
+     "issue": 2,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "Who 질문에 지구·해 그림 오답 — 의문사와 선택지 종류 어긋남(해당 Q1 은 괴물 제외로 삭제)",
+     "change_ko": "Who 문항(인어·코 고는 해)은 인물·생물 그림끼리, Where 문항(해가 지는 바다)은 장소 그림끼리 구성"
+    },
+    {
+     "issue": 3,
+     "field": "guardian",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "'세 가지' 가 책 속 지구 설명까지 넣어 4가지로 읽힐 수 있음",
+     "change_ko": "talkKo 를 '남동생이 상상한 세 이야기(괴물·바닷속·아빠 같은 해)' 로 구체화"
+    }
+   ],
+   "changes": [
+    "괴물 장면 제외: Q1(괴물)·retell p2 삭제",
+    "질문 3개 재구성: 인어(p5)·해가 지는 바다(p6)·코 고는 해(p9), Who 는 인물 그림끼리",
+    "retell p2·p6·p14 → p5·p10·p14, imageAlt 그림 설명으로",
+    "guardian talkKo: 괴물 그림 안내 + 세 이야기 구체화",
+    "문형 'The earth is like a ___' slot 에서 책과 다른 top 제거"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns",
+    "guardian"
+   ]
+  },
+  {
+   "n": 11,
+   "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+   "title": "How Hen Got Her Cluck",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p1 그림은 끝 장면(둥지의 암탉과 'BIG, BIG, BIG, BIG-GER!' 글씨) — 1쪽 글(첫 알 자랑·염소)과 맞지 않고 그림 속 글씨도 있음",
+     "change_ko": "retell 에서 p1 제외, p2·p3·p5 로 구성"
+    },
+    {
+     "issue": 1,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p6 그림은 암탉과 염소(1쪽 장면)에 타밀어 띠 글씨 — 6쪽 글(cluck 기원)과 다름",
+     "change_ko": "retell 에서 p6 제외"
+    },
+    {
+     "issue": 2,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "모든 쪽 아래에 'Supported by tote board'·'NLB Public Libraries Singapore' 후원 로고 확인 — 모든 쪽이라 문항에서 피할 수 없음. 책 전체 권리·크레디트 판단은 기록만",
+     "change_ko": "변경 없음(기록) — 타밀어 띠가 있는 p6 는 선택지·retell 에서 제외"
+    },
+    {
+     "issue": 3,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "반복 구조 우화라 4단계에 쉬움 — 단계 판단은 기록만",
+     "change_ko": "page_words·단계는 그대로"
+    }
+   ],
+   "changes": [
+    "retell 에서 그림이 뒤바뀐 p1·p6 제외 → p2·p3·p5, imageAlt 그림 설명으로, 키워드 그림에 보이는 새·알로"
+   ],
+   "fields_replaced": [
+    "retell"
+   ]
+  },
+  {
+   "n": 12,
+   "bookId": "2ec1e781-a6be-458a-9615-25f330039358",
+   "title": "The Girl Who Could Not Stop Laughing",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "세 alt 가 'T.' 마침표에서 잘림('\"T.', 'Skandu Anna, T.', '\"So, T.')",
+     "change_ko": "imageAlt 를 그림 설명으로, p19(웃음 단서가 그림에 약함) → p20(보나 접시를 들고 웃는 소녀)"
+    },
+    {
+     "issue": 1,
+     "field": "images",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p11 은 책장 뒤 소년의 방귀(연기 표시) 장면 — 실제로는 Q2(index 1, scientist) 오답에 쓰임",
+     "change_ko": "Q2 오답 p11 → p4(혼자 크게 웃는 소녀), guardian talkKo 에 방귀·화장실 농담 소재 안내"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "웃음의 과학(17~18쪽 zygomaticus·vocal cords) 어휘가 4단계보다 어려움 — 단계 판단은 기록만",
+     "change_ko": "문항·retell·문형을 2·4·8·12·16·20쪽 쉬운 장면으로 한정"
+    },
+    {
+     "issue": 3,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "책에는 'almost tea time' 만 — play·lunch 없음",
+     "change_ko": "slot 을 tea 로 한정"
+    }
+   ],
+   "changes": [
+    "retell 잘린 alt 3개 → 그림 설명, p19 → p20(보나와 차)",
+    "Q2 오답 p11(방귀 장면) → p4",
+    "문형 'almost ___ time' slot tea 로 한정",
+    "guardian talkKo 에 방귀·화장실 농담 소재 안내"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns",
+    "guardian"
+   ]
+  },
+  {
+   "n": 13,
+   "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+   "title": "A Walk Among Trees",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p12(새와 작은 열매)·p22(늘어진 나무) 오답은 무슨 과일인지 알아보기 어려움",
+     "change_ko": "Q2 오답을 과일이 분명한 p14(코코넛)·p4(잭프루트)로, alt 에 과일 이름"
+    },
+    {
+     "issue": 1,
+     "field": "retell",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "책의 모든 그림에 사람이 없음 — p1 주황 선화 나무·p16 열매 나무·p25 망고 가지에 prince·father·palace 가 안 보임",
+     "change_ko": "retell 을 열매가 분명한 p4(잭프루트)·p8(바나나)·p23(망고)으로, 키워드 그림에 보이는 열매·나무"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "과일 설명 쪽이 길고 어휘(foliage, oblong, auspicious)가 4단계보다 어려움 — 단계 판단은 기록만",
+     "change_ko": "문항·retell 을 4·8·18·23·24쪽 중심으로"
+    },
+    {
+     "issue": 3,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "'waved to the young ___ tree' 는 mango 만 사실(banana·orange 는 틀린 문장)",
+     "change_ko": "slot 을 mango 로 한정"
+    }
+   ],
+   "changes": [
+    "Q2 오답을 알아보기 쉬운 코코넛(p14)·잭프루트(p4)로, alt 에 과일 이름",
+    "retell p1·p16·p25(사람 없는 그림에 prince 키워드) → p4·p8·p23 열매 그림, imageAlt 그림 설명으로",
+    "문형 'waved to the young ___ tree' slot mango 로 한정"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 14,
+   "bookId": "38155502-537b-4a7f-89fa-56e63a849363",
+   "title": "Mother Nature's Bad Hair Day",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "책에는 'I painted mine green' 만 — blue·red 없음. 1번 문형의 coral 도 책은 'a crown of coral'(made of 아님)",
+     "change_ko": "slot 을 green 으로 한정, 1번 문형 slot 을 책 그대로 flowers·clouds·boulders·light and fire 로"
+    },
+    {
+     "issue": 1,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "양면 펼침 그림이라 한쪽이 여백 — 표시 자르기는 화면 쪽 사항(기록). p8 은 문어 다리·이빨 장식 왕관이 강렬해 굳이 쓸 필요 없음",
+     "change_ko": "Q1 오답 p8 → p13(난쟁이들의 작은 왕관)으로 교체"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "reject",
+     "reason_ko": "어휘(accentuated, forged)가 다소 높으나 지적 자체가 '유지' 권고이고 질문은 her/the queen 으로 우회돼 고칠 것이 없음"
+    }
+   ],
+   "changes": [
+    "문형 slot 을 책 그대로(green 만, coral → light and fire)",
+    "Q1 오답 p8(강렬한 문어·이빨 왕관) → p13",
+    "retell imageAlt 3장 그림 설명으로, 키워드 그림에 맞게(angels·mirror 제거)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 15,
+   "bookId": "3819a121-ff22-47af-a52a-60585a61b52f",
+   "title": "Our environment, our responsibility!",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p7 은 춤추는 사람들 — 노래 내용(Long live Baraka)을 그림으로 확인 못 하고 '행복한 장면' 고르기로 풀림",
+     "change_ko": "Q3 을 '샘이 사라졌을 때 언덕 모습'(마른 언덕·마른 나무·야윈 염소, p4)으로 교체, 오답은 초록 언덕·강 p6·p1"
+    },
+    {
+     "issue": 1,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p6 은 초록 언덕·강·꽃 — 사슴이 안 보임",
+     "change_ko": "p6 키워드 grass·river·plains"
+    },
+    {
+     "issue": 2,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "pine·cedar 는 선물로 가져온 것이지 'plant a ___' 가 아님",
+     "change_ko": "slot 을 flower 로 한정"
+    }
+   ],
+   "changes": [
+    "Q3 교체: 노래 내용(그림 확인 불가) → 샘이 사라진 마른 언덕(p4)",
+    "retell imageAlt 3장 그림 설명으로, 키워드 그림에 맞게(p4 goats·thinner, p6 grass·river·plains)",
+    "문형 'plant a ___' slot flower 로 한정"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 16,
+   "bookId": "475d9b8c-d563-4cca-a37f-599f51363613",
+   "title": "Why do we need bees?",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p4 그림에 'BZZZZZ' 글자가 크게 있어 buzzing 답을 글자로 풀 수 있음. 날개와의 연결도 약함",
+     "change_ko": "Q1 을 '공상하며 지켜보는 것'(꽃에 앉은 벌, p6)으로 교체, 글자 있는 p4 는 모든 선택지에서 제외"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "세 가지 산물을 한 그림으로 확인 못 함",
+     "change_ko": "Q3 을 '스콘과 함께 먹고 싶은 것'(honey — 벌집 그림 p8) 하나로 좁힘, 오답 p1·p2"
+    },
+    {
+     "issue": 2,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "그림에 남매가 전혀 없고 'Why Do Bees Buzz?' 와 같은 만화 벌 삽화 재사용 확인. 글-그림 대응이 맞는 쪽은 5·6·8쪽 정도",
+     "change_ko": "문항·retell 을 벌·꽃·벌집이 보이는 쪽으로, 키워드도 그림에 보이는 것만"
+    },
+    {
+     "issue": 3,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p8 scones·p1 sister 는 그림에 없음",
+     "change_ko": "p1 키워드 honeybees·plants, p8 키워드 honey·wax"
+    }
+   ],
+   "changes": [
+    "Q1 교체: 그림 속 BZZZZZ 글자 노출 → 꽃에 앉은 벌 지켜보기(p6)",
+    "Q2 오답에서 글자 있는 p4 제거(→ p7)",
+    "Q3 교체: 세 산물 → 스콘과 먹을 honey(p8 벌집)",
+    "retell imageAlt 3장 그림 설명으로, 키워드 그림에 보이는 것만(sister·scones 제거)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 17,
+   "bookId": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+   "title": "Skillful musicians",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "본문에 Gwara 가 어떤 악기인지 없고 오답 p2·p7 에도 뿔피리가 보여 '누구' 로는 답이 안 정해짐",
+     "change_ko": "Q2 를 정체 대신 행동으로: '큰 소리(blast)가 나는 그림'(빛줄기 같은 소리를 내뿜는 p6), 오답은 소리 표현이 없는 p4·p3"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "정답 p1 과 오답 p3·p4 차이가 배경 언덕 유무뿐 — 다만 p3·p4 엔 언덕이 전혀 없어 대조는 성립. 실내 그림은 책에 없음",
+     "change_ko": "Q1 alt 에 hills 를 명시하고 오답 alt 에 언덕 없음이 드러나게"
+    },
+    {
+     "issue": 2,
+     "field": "retell",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p6 그림은 뿔피리가 소리를 내뿜는 장면 — bul·greatest·king 이 안 보임",
+     "change_ko": "p6 키워드 blast·loud, imageAlt 그림 설명으로"
+    },
+    {
+     "issue": 3,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "pitches·communal 등 어휘와 아촐리어 가사(3쪽)가 4단계에 어려움 — 단계 판단은 기록만",
+     "change_ko": "문항·retell 을 1·6·8쪽 중심으로"
+    }
+   ],
+   "changes": [
+    "Q2 교체: Gwara 정체 추정 → 큰 소리가 나는 그림 고르기(p6)",
+    "Q1 alt 에 hills/언덕 없음 명시",
+    "retell imageAlt 3장 그림 설명으로, 키워드 그림에 맞게(p6 blast·loud, p8 bul·king)",
+    "문형 slot 을 사실만(왕은 Bul, loud and clear)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 18,
+   "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+   "title": "Under the Invisibility Cloak",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "nanofibres·e-textile·radiation·1,00,00,00,000 등 과학 어휘·수치가 4단계보다 어려움 — 단계 판단은 기록만",
+     "change_ko": "문항·retell·문형을 1·4·8·17쪽 쉬운 장면으로 한정"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "질문이 망토를 묻는 것이라 망토가 보이는 것은 정답 근거로 타당하나, 오답 p12 의 콧수염 남자(Papa, 칠판에 숫자 글씨)는 선생님으로 읽힐 수 있음",
+     "change_ko": "Q3 오답 p12 → p7(누에·고치·대나무·야자 — 사람 없음), 정답 alt 에 Kelkar Sir 명시"
+    },
+    {
+     "issue": 2,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p17 alt 가 쪽 첫 문장이고 그림(망토 쓴 선생님과 두 아이)과 다름. p8 의 silk·wool·polyester 는 그림으로 구분 불가",
+     "change_ko": "imageAlt 3장 그림 설명으로, p8 키워드 sari·frock·shirt, p17 키워드 cloak·invisibility"
+    },
+    {
+     "issue": 3,
+     "field": "patterns",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "머플러는 wool 만 사실(cotton·silk 틀림). 2번 문형 slot games 도 책 그대로가 아님",
+     "change_ko": "slot 을 wool / hide-and-seek 로 한정"
+    }
+   ],
+   "changes": [
+    "Q3 오답 p12(선생님처럼 보이는 남자) → p7, 정답 alt 에 Kelkar Sir",
+    "retell imageAlt 3장 그림 설명으로, 키워드 그림에 보이는 것만(p8 sari·frock·shirt, p17 cloak·invisibility)",
+    "문형 slot 을 사실만(wool, hide-and-seek)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 19,
+   "bookId": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+   "title": "Three Gifts",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p6 그림 확인 — 아버지와 세 딸·집 세 채의 뒷표지형 그림, 왼쪽에 타밀어 띠 글자. 마을·책 읽기 장면 아님",
+     "change_ko": "retell 에서 p6 제외, p5(세 자매가 웃으며 안은 그림)로 교체"
+    },
+    {
+     "issue": 1,
+     "field": "retell",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p1 그림은 책장 앞에서 책을 안고 아버지를 떠올리는 막내 — 세 집·선물 alt 와 안 맞음",
+     "change_ko": "retell 을 p2(아버지와 세 딸, 집·책 생각 풍선)로 바꾸고 alt·keywords 를 그림 기준으로"
+    },
+    {
+     "issue": 2,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "모든 쪽 아래에 Supported by tote board·NLB Public Libraries 로고 확인. 모든 쪽 공통이라 선택지로 피할 수 없음",
+     "change_ko": "변경 없음 — 책 전체 권리·표기 문제로 기록만(제외 판단은 선정 측)"
+    },
+    {
+     "issue": 3,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "Who 질문인데 선택지가 집 그림, 오답 p4(물건 가득한 집)는 둘째 딸 '움직일 공간 없음'과 겹쳐 헷갈림",
+     "change_ko": "Q2 를 'Which picture shows the eldest daughter stuck in her house?'로, 선택지 p1·p3·p2(p4 제외)"
+    },
+    {
+     "issue": 4,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p2 그림에 쌀·금 집 풍선과 책 풍선이 함께 있어 '막내가 받는 집'을 그림만으로 고르기 어려움",
+     "change_ko": "Q1 을 'Who gives the house of books to his youngest daughter?'(노인이 보이는 유일한 그림 p2)로, 오답 p4·p3"
+    },
+    {
+     "issue": 5,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p5 책 표지 'Guide to Healthy Diet/Storage' 글자는 정답(sisters)을 직접 노출하지 않지만, 첫째 딸 체형이 강조된 그림이라 문항 정답으로 쓰지 않는 편이 안전",
+     "change_ko": "Q3 을 p4(금의 집, 물건이 넘쳐 나온 그림) 정답 문항으로 교체, 문항에서 p5 제외"
+    }
+   ],
+   "changes": [
+    "Q1 교체: 노인이 막내에게 책의 집을 주는 장면(p2)으로",
+    "Q2 교체: Who→Which picture, 헷갈리는 오답 p4 제외",
+    "Q3 교체: 체형 강조 p5 대신 물건이 넘친 금의 집 p4 정답",
+    "retell p1·p3·p6 → p2·p3·p5, imageAlt 그림 설명으로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 20,
+   "bookId": "6c3687fb-67cb-4760-99bf-0bb9bea36959",
+   "title": "Lost in the Internet",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p3 그림에 'MEWTUBE'·'ACEBOOK' 패러디 상표 글자 확인 — 풀이 영향은 없지만 상표 유사 노출",
+     "change_ko": "Q2 오답 p3 → p7(로봇과 빛나는 지구본, 글자 없음)"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p1 기기가 버튼 달린 게임기 모양이라 본문 'phone'과 그림이 어긋남",
+     "change_ko": "Q1 을 'Who warns Kunal not to watch for too long?'(손가락을 들고 경고하는 엄마가 보이는 p1)으로 교체 — 기기 모양에 기대지 않음"
+    }
+   ],
+   "changes": [
+    "Q1 교체: 기기 모양 대신 경고하는 엄마(p1)를 고르는 문항",
+    "Q2 오답 p3(MEWTUBE 상표 유사 글자) → p7",
+    "retell imageAlt 3장 그림 설명으로, keywords 그림에 보이는 낱말로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 21,
+   "bookId": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+   "title": "Sister Where Does the Sun Go at Night?",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p15 그림은 흰 빛줄기만 있는 추상 화면 — half·books 가 보이지 않음",
+     "change_ko": "retell 3번째를 p14(빛을 받는 지구 반쪽)로 교체, keywords earth·half"
+    },
+    {
+     "issue": 1,
+     "field": "patterns",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "moon·cat 은 본문에 없음(본문 확인). sun 하나뿐이라 틀로 쓸 수 없음",
+     "change_ko": "첫 패턴 삭제, 'The earth is like a ___.'(ball·top, 둘 다 본문 낱말)만 남김"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p2 그림이 이빨 드러낸 검은 괴물 얼굴, 글도 피·괴물 묘사 — 어린 학습자에게 무서움. 시어 난이도는 단계 판단으로 기록만",
+     "change_ko": "문항·retell 에서 p2·p3 계속 제외(retell 도 해당 쪽 없음 확인)"
+    }
+   ],
+   "changes": [
+    "retell p15(추상 빛 그림) → p14(지구 반쪽), 3장 imageAlt 그림 설명·keywords 그림에 보이는 낱말로",
+    "본문에 없는 moon·cat 슬롯 패턴 삭제"
+   ],
+   "fields_replaced": [
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 22,
+   "bookId": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+   "title": "Sentence Street",
+   "review_verdict": "pass",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "patterns",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "본문 확인 — Colon 은 'Call me: Colon', 'My name is' 꼴은 Comma(p4)·Period(p11)만",
+     "change_ko": "'My name is ___.' slot 에서 Colon 제외(Comma·Period)"
+    }
+   ],
+   "changes": [
+    "패턴 'My name is ___.'에서 본문 꼴이 다른 Colon 제외",
+    "retell imageAlt 3장 그림 설명으로, keywords 그림에 보이는 낱말로"
+   ],
+   "fields_replaced": [
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 23,
+   "bookId": "7a251404-9fc9-4787-99e7-195dc3560675",
+   "title": "Tine and the Faraway Mountain",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p8 그림의 짐꾼들은 남장 여부가 보이지 않음. 더구나 p8 안에 'PORTER' 표지판 글자가 있어 짐꾼 질문은 그림 글자로 노출됨 — 제안안(carry as a porter)도 쓸 수 없음",
+     "change_ko": "Q2 를 'What did Tine watch about Mount Everest?'(TV 로 설산 영화를 보는 p11)로 교체, 오답 p4·p12"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "그림 p14 는 텐트·가방이 날아가는 장면이라 'What blew'(바람)와 대응이 어긋남",
+     "change_ko": "Q3 를 'What flew away in the wind?'로, 오답 p12 → p10(바위 훈련 장면, 날아가는 것 없음)"
+    },
+    {
+     "issue": 2,
+     "field": "patterns",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "본문은 'ran through the jungle', 'went fishing' 꼴이라 loved to run/fish 와 다름",
+     "change_ko": "패턴을 'Tine loved eating ___.'(apples·oranges·berries, p5 본문 그대로)로 교체"
+    }
+   ],
+   "changes": [
+    "Q2 교체: PORTER 표지판 글자가 있는 p8 대신 TV 로 에베레스트 영화를 보는 p11 정답",
+    "Q3 질문을 'What flew away in the wind?'로, 오답 p12 → p10",
+    "패턴 'Tine loved to ___'(run·fish 본문 꼴 아님) → 'Tine loved eating ___'",
+    "retell imageAlt 3장 그림 설명으로, keywords 그림에 보이는 낱말로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 24,
+   "bookId": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+   "title": "The Nun",
+   "review_verdict": "pass",
+   "decisions": [],
+   "changes": [
+    "retell imageAlt 3장 그림 설명으로(기계 추출 첫 문장 교체), keywords 그림에 보이는 낱말로"
+   ],
+   "fields_replaced": [
+    "retell"
+   ]
+  },
+  {
+   "n": 25,
+   "bookId": "7f38a7db-b3d9-495c-bd5c-e3490b52d908",
+   "title": "How to help someone in water",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p1 'USE A STICK'·p2 'THROW A BALL'·p3 'CALL 112' 큰 제목 확인 — 기존 Q1~Q3(stick·ball·112)은 제목만 읽어도 풀림. 4쪽뿐이고 p4 를 못 써 글자 없는 쪽이 없음",
+     "change_ko": "세 문항을 제목 글자에 없는 그림 내용(누가 끌어내나·누가 너무 먼가·어른은 누구인가)으로 재설계. 질문에 stick·ball·call·112·phone 낱말을 쓰지 않음"
+    },
+    {
+     "issue": 1,
+     "field": "images",
+     "index": 3,
+     "verdict": "accept",
+     "reason_ko": "p4 그림에 상반신 노출 남성 CPR 장면과 'between the nipples' 글 확인",
+     "change_ko": "p4 를 모든 선택지·retell 에서 제외(retell p4 → p3)"
+    },
+    {
+     "issue": 2,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "막대·공 외 구분 단서가 제목 글자뿐이었음",
+     "change_ko": "선택지를 p1·p2·p3 세 장면 인물 비교로 바꿔 행동(끌어냄)·거리(멀리)·인물(어른)로 판별"
+    },
+    {
+     "issue": 3,
+     "field": "guardian",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "본문 112(남아공)와 미션 119 차이 설명이 없음",
+     "change_ko": "missionKo 에 '책 속 112는 남아공 번호, 우리나라는 119' 명시"
+    }
+   ],
+   "changes": [
+    "세 문항 재설계: 그림 제목 글자(USE A STICK·THROW A BALL·CALL 112)와 무관한 인물·행동·거리 판별",
+    "CPR 상반신 노출 p4 를 선택지·retell 에서 제외",
+    "retell p1·p2·p4 → p1·p2·p3, imageAlt 그림 설명으로",
+    "보호자 미션에 112(남아공)·119(한국) 차이 명시"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "guardian"
+   ]
+  },
+  {
+   "n": 26,
+   "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+   "title": "Little mouse with fur",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p5 그림은 구멍 뚫린 노란 치즈 덩어리 — 글의 'cheese cake'와 모양이 다름. 오답 p7(연필)·p10(고양이)엔 음식이 없어 '음식'으로 물으면 답이 하나로 정해짐",
+     "change_ko": "Q2 를 'What food does the mouse steal from the kitchen?'로, evidence 'stole a piece of cheese cake'"
+    },
+    {
+     "issue": 1,
+     "field": "patterns",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "본문 확인 — 'Can you dance?'만 있고 run·eat cake 꼴 없음, 'do to wood'만 있고 cake·cable 꼴 없음",
+     "change_ko": "패턴을 'It started chewing the ___.'(cable·pencil)·'The computer mouse showed a ___.'(cake·dog)로 교체 — 슬롯 모두 본문 낱말"
+    }
+   ],
+   "changes": [
+    "Q2 질문을 'What food does…'로, evidence 를 'stole a piece of cheese cake'로(그림이 치즈 덩어리)",
+    "패턴 2개 본문 낱말 슬롯으로 교체",
+    "retell imageAlt 3장 그림 설명으로, keywords 그림에 보이는 낱말로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 27,
+   "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+   "title": "The Fascinating Fibonaccis",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p19 그림은 흰 바탕 아래 풀과 무당벌레뿐 — nature·scientists·answer 와 무관",
+     "change_ko": "retell 3번째를 p18(폭풍 소용돌이와 은하)로 교체"
+    },
+    {
+     "issue": 1,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p3 '1010', p5 '1313', p9 '16 9' 등 숫자 붙음/끊김 확인. 3~5·9~11쪽 수열·제곱 계산은 초등 4단계에 어려움",
+     "change_ko": "숫자 오류는 source_text_issue 로 기록(page_words 미수정). 수학 쪽 p4 정답 문항(삼각형)을 자연 그림(p15 조개) 문항으로 교체 — 문항·retell 에 p3~5·p9~11 없음"
+    },
+    {
+     "issue": 2,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p18 은 폭풍·은하가 함께 있고 오답 p13(나선 격자)·p16(달팽이 나선)도 나선이라 소재가 겹침. 폭풍은 p18 에만 있음",
+     "change_ko": "Q3 오답을 나선 없는 p8(데이지)·p6(여러 꽃)로 교체"
+    }
+   ],
+   "changes": [
+    "Q2 교체: 수학 쪽 p4(점 삼각형) → 자연 그림 p15(나선 조개)",
+    "Q3 오답을 나선 없는 꽃 그림(p8·p6)으로",
+    "retell p19(빈 풀 그림) → p18, 3장 imageAlt 그림 설명으로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 28,
+   "bookId": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+   "title": "Tortoise Finds His Home",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p5 왼쪽 아래에 거북 머리와 등 위 달팽이가 보임 확인. 정답(p9 쥐)과 겹치지 않아 문항 판별엔 문제 없음",
+     "change_ko": "Q2 p5 choiceAlt 를 'A sparrow on a branch, a tortoise and snail below'로"
+    },
+    {
+     "issue": 1,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "반복 누적 구조의 유아 그림책이라 4단계엔 쉬움 — 단계 판단은 선정 측 몫이라 기록만",
+     "change_ko": "변경 없음(기록만)"
+    }
+   ],
+   "changes": [
+    "Q2 오답 p5 choiceAlt 를 그림 전체(참새·거북·달팽이) 설명으로",
+    "retell imageAlt 3장 그림 설명으로, keywords 그림에 보이는 낱말로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 29,
+   "bookId": "8ae9af8f-0299-4af5-a55f-5759c70f2710",
+   "title": "Gul in Space",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p11 그림은 휠체어 탄 다른 아이가 로켓을 향해 손을 드는 장면, 고양이 없음 — 다만 p11 글 'some child… Raise your hand'와는 맞는 그림",
+     "change_ko": "p11 유지, alt 를 그림 설명으로·keywords 를 child·hand(글·그림 모두 있음)로"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p2 그림은 불꽃을 뿜으며 날아오르는 로켓 — 'waiting outside'와 어긋남",
+     "change_ko": "Q1 을 'What shoots up into the sky?', evidence 'it roars and shoots up'으로"
+    },
+    {
+     "issue": 2,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p10 노트북 화면에 여자·남자 두 사람이 보임 — Who 로 물으면 Ammi 한 명과 어긋남",
+     "change_ko": "Q3 을 'What does Gul use to talk to Ammi?'(노트북), evidence 'My laptop'으로"
+    },
+    {
+     "issue": 3,
+     "field": "patterns",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "본문 확인 — my friend·my dad·moon('beautiful' 틀)·stars 꼴 없음",
+     "change_ko": "패턴을 'I want the ___ to wish me.'(stars·moon·sun, p1 본문 낱말) 하나로 교체"
+    }
+   ],
+   "changes": [
+    "Q1 질문을 날아오르는 로켓에 맞게 'What shoots up into the sky?'로",
+    "Q3 을 Who → 'What does Gul use to talk to Ammi?'(노트북)로",
+    "패턴을 본문 낱말 슬롯 'I want the ___ to wish me.'로 교체",
+    "retell imageAlt 3장 그림 설명으로, p11 keywords child·hand"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 30,
+   "bookId": "93dfbdba-83aa-4034-b100-35b09eed6494",
+   "title": "Animal Hide-and-Seek",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p15 그림은 도마뱀이 혀를 내밀며 코뿔소 뿔에서 호수로 뛰어내리는 장면(물보라) 확인. 뿔 위치는 그대로라 정답 판별엔 문제 없음",
+     "change_ko": "Q3 p15 choiceAlt 를 'A green gecko jumps off Rhino's horn into the lake'로"
+    },
+    {
+     "issue": 1,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p5 왼쪽 위 작은 코뿔소, p10 아래 고슴도치(꽃 덮임 없음) 확인",
+     "change_ko": "Q1 의 p5·p10 choiceAlt 에 보이는 동물 포함"
+    },
+    {
+     "issue": 2,
+     "field": "patterns",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "본문은 'I can see your fluffy tail!'·'you have a long tail'뿐, feathers·shell 대사 없음",
+     "change_ko": "패턴을 'I can see your ___ tail!'(fluffy·long, 본문 낱말)로"
+    }
+   ],
+   "changes": [
+    "Q3 p15 choiceAlt 를 그림(뿔에서 호수로 뛰는 도마뱀)대로",
+    "Q1·Q2 p5·p10 choiceAlt 에 보이는 동물 포함",
+    "패턴 'I can see your ___ tail!'(fluffy·long)로",
+    "retell imageAlt 3장 그림 설명으로, keywords 그림에 보이는 낱말로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 31,
+   "bookId": "9dda6f2a-ae40-4136-9aae-823e056b3df7",
+   "title": "The Cat in the Ghat!",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "Where 질문인데 답은 동물 이름, 선택지도 동물·인물 그림 — 의문사 불일치. p11 그림엔 나무도 없음(주황 갈기 얼굴의 회색 원숭이만)",
+     "change_ko": "Q2 를 'Which animal has a lion-like face?'로, 오답을 동물 그림 p10(사슴)·p15(보라 개구리)로"
+    },
+    {
+     "issue": 1,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p11 그림에 잭프루트 없음 확인. p3 그림은 잎 사이 검은 큰 고양이 — 책의 회색 고양이와 달라 오해 소지",
+     "change_ko": "retell p3 → p1(삼각대 카메라를 든 남자), p11 keywords 에서 jackfruit·trees 삭제"
+    },
+    {
+     "issue": 2,
+     "field": "patterns",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "개구리는 purple 뿐 — grey·green 은 책 사실과 틀린 문장을 만듦",
+     "change_ko": "'The frog was ___ in color.' 패턴 삭제, 'Then he saw a ___.'만 남김"
+    },
+    {
+     "issue": 3,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "elusive·perplexed·expedition 등 어휘가 어렵고 p18 '얼굴을 검게 칠한' 부족민 묘사는 민감 — 단계 판단은 기록만",
+     "change_ko": "문항·retell 에 p19 미사용 유지, p18 은 오답 그림(바위에 앉은 남자)으로만 쓰며 해당 글은 질문에 쓰지 않음"
+    }
+   ],
+   "changes": [
+    "Q2 교체: Where → 'Which animal has a lion-like face?', 오답을 동물 그림 p10·p15로",
+    "retell p3(검은 고양이) → p1, p11 keywords 에서 그림에 없는 jackfruit 삭제, imageAlt 3장 그림 설명으로",
+    "틀린 슬롯(grey·green) 개구리 색 패턴 삭제"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 32,
+   "bookId": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+   "title": "Ann interviews AI",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p11 화면에 'I do not have personal feelings.' 원문이 그대로 적혀 있음 확인, p8 화면도 본문 문장",
+     "change_ko": "Q3 을 p12(진행자가 인사하며 마무리) 정답 문항으로 교체, 글자 화면 p8·p11 은 모든 선택지에서 제외"
+    },
+    {
+     "issue": 1,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p3 ChatGPT 로고, p7 WIKIPEDIA·Facebook·PDF, p8 ChatGPT 화면 확인 — 상표 노출",
+     "change_ko": "p3·p7·p8 을 문항·retell 에서 모두 제외(Q2 정답 p7 → p1). 책 전체 상표·홍보 문제는 교체 후보로 기록"
+    },
+    {
+     "issue": 2,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p7 그림은 웹페이지·기사·SNS 화면이고 책 그림이 없어 evidence 'books'와 어긋남(게다가 상표 노출 쪽)",
+     "change_ko": "Q2 를 'Which picture shows a man filming Ann's show?'(카메라맨이 보이는 p1)로 교체"
+    },
+    {
+     "issue": 3,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "본문이 ChatGPT 를 AI 대표로 소개(p4 'I am ChatGPT'), language program·data 등 개념이 어려움 — 제외 판단은 선정 측 몫",
+     "change_ko": "기록만, replace_candidate 표시"
+    }
+   ],
+   "changes": [
+    "Q2 교체: 상표·책 불일치 p7 → 카메라맨이 보이는 p1",
+    "Q3 교체: 그림에 답 문장이 적힌 p11 → 마무리 인사 p12",
+    "상표(ChatGPT·Wikipedia·Facebook)와 글자 화면 쪽 p3·p7·p8·p11 을 선택지·retell 에서 제외",
+    "retell p1·p7·p12 → p1·p2·p12, imageAlt 그림 설명으로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 33,
+   "bookId": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+   "title": "Waiting for baby",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p1·p3·p5·p6·p11 에 달력·키·시간 수학 문제 문장 확인(원작의 의도된 수학 활동 문장이라 오탈자 아님). page_words 는 손대지 않음",
+     "change_ko": "문항 evidence 는 이야기 문장만 유지(p3 'on his shoulders' 등), retell 에서 수학 문장 쪽 p1 → p3 이야기 장면으로 교체. p5·p6·p11 은 문항·retell 미사용"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p12 확대 확인 — 아빠 품 파란 옷 아기 + 엄마 왼쪽 어깨 주황 포대기 속 작은 아기, 두 아기 맞음. 다만 엄마 쪽 아기가 작아 alt 가 '둘 다 안고' 꼴이 더 정확",
+     "change_ko": "Q3 p12 choiceAlt 를 'Mom and Dad come in, each holding a baby'로(정답 유지)"
+    }
+   ],
+   "changes": [
+    "Q3 p12 choiceAlt 를 두 아기가 보이는 그림대로",
+    "retell p1(수학 문장·달력) → p3, 3장 imageAlt 그림 설명으로, keywords 그림에 보이는 낱말로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 34,
+   "bookId": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+   "title": "Devi and Bonda",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p15 그림은 로봇이 휠체어 소녀를 잡고 빙글 돌리는 장면 — 포옹·상자 아님, 포옹은 p16",
+     "change_ko": "retell 을 p1·p13·p16 으로(p12 도 과열·열·잠 낱말이 그림에 안 보여 p13 재부팅 장면으로 교체)"
+    },
+    {
+     "issue": 1,
+     "field": "patterns",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "본문에 ball·book 없음(balls 만), helper 도 본문에 없음",
+     "change_ko": "패턴을 'Bonda is a ___.'(robot·friend·builder)·'I'm feeling ___.'(mad·sad, p11 본문)로 교체"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "logical·processor·programming 등 어휘와 긴 분량 확인 — 단계 판단은 기록만",
+     "change_ko": "변경 없음(기록만)"
+    }
+   ],
+   "changes": [
+    "retell p1·p12·p15 → p1·p13·p16, imageAlt 그림 설명으로, keywords 그림에 보이는 낱말로",
+    "패턴 2개를 본문 낱말 슬롯으로 교체"
+   ],
+   "fields_replaced": [
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 35,
+   "bookId": "a5108dec-b1e6-4a17-b27a-2e50fee8dcb4",
+   "title": "Sister! Sister! Where Does Thunder Come From?",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "본문에서 거인(p3)·폭주족(p6~7 'There's your thunder')·주사위(p10)도 동생의 천둥 원인 상상 — 오답 p5(폭주족)가 책 안에선 정답이 될 수 있음",
+     "change_ko": "Q3 을 'What do the books say makes the thunder?'로 한정, evidence 'It is the lightning That makes the thunder.', 오답을 천둥 원인으로 나오지 않는 p1(비 맞는 소년)·p9(심술 난 아이들)로"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p2(=p3 같은 그림) 녹색 거인이 눈을 부릅뜨고 입에 붉은 것을 문 무서운 그림 확인 — 괴물 장면",
+     "change_ko": "Q1 을 'What do the bikers ride in the rain?'(오토바이 p6)으로 교체, p2·p3 을 문항·retell 에서 모두 제외(retell p2 → p6)"
+    },
+    {
+     "issue": 2,
+     "field": "patterns",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "'where the ___ comes from'은 thunder 꼴뿐 — lightning·rain 은 본문 문장이 아님",
+     "change_ko": "패턴을 'What do you ___, little brother?'(think·wonder, 둘 다 본문 그대로) 하나로"
+    },
+    {
+     "issue": 3,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p3 'Mother would have spanked me. Hard.' 체벌 언급, Kumbhakarna·chaupad·Diwali·크리켓 선수 이름 확인 — 단계·문화 주석 판단은 기록만",
+     "change_ko": "체벌·괴물 쪽 p2·p3 을 문항·retell 에서 제외"
+    }
+   ],
+   "changes": [
+    "Q1 교체: 무서운 거인 p2 → 오토바이 p6",
+    "Q3 을 '책이 말하는 천둥 원인'으로 한정하고 오답을 천둥 원인 아닌 그림으로",
+    "retell p2(괴물) → p6, 3장 imageAlt 그림 설명으로",
+    "패턴을 본문 꼴 'What do you ___, little brother?'로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 36,
+   "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+   "title": "My Big Sister Can See Dragons",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p12 분홍 용은 'The little one is dancing'의 작은 용 — baby dragon 으로 읽혀 정답과 겹칠 수 있음",
+     "change_ko": "Q2 오답 p12 → p8(턱을 괸 소녀, 용 없음)"
+    },
+    {
+     "issue": 1,
+     "field": "retell",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p4 는 초록 무늬 배경뿐. p16 도 푸른 무늬 배경에 작은 침대만 있는 판이라 같은 문제",
+     "change_ko": "retell p4·p10·p16 → p9(흰 용과 두 자매)·p10(용 파티)·p15(침대 위 자매와 용들)"
+    },
+    {
+     "issue": 2,
+     "field": "patterns",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "화자가 본 용은 흰 용(흐릿하게)뿐, purple·green 은 언니가 가리킨 용",
+     "change_ko": "패턴을 'My sister saw a ___ dragon.'(white·purple·green·grey, 모두 본문 낱말)으로"
+    }
+   ],
+   "changes": [
+    "Q2 오답 p12(작은 춤추는 용) → p8(용 없음)",
+    "retell 무늬 배경 p4·p16 제외, p9·p10·p15 로 imageAlt 그림 설명",
+    "패턴 'I saw a ___ dragon' → 'My sister saw a ___ dragon'"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 37,
+   "bookId": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
+   "title": "Polygon family",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p10 확인: 앞 노란 세모는 가방을 메고, 머리에 짐을 인 것은 주황·분홍 둘 — '머리에 가방을 인 세 세모'는 부정확",
+     "change_ko": "p10 설명을 'Three triangles with bags come in at the door'로"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p13 의 서클은 작은 파란 원 — 정답은 하나로 정해지나 설명에 서클이 드러나야 함",
+     "change_ko": "Q3 정답 설명에 'a blue round Circle' 명시, 질문은 유지"
+    },
+    {
+     "issue": 2,
+     "field": "patterns",
+     "index": 0,
+     "verdict": "reject",
+     "reason_ko": "friends 는 11쪽 'Friends and family are always welcome here' 에 나오는 본문 낱말이라 slot 규칙에 맞음"
+    }
+   ],
+   "changes": [
+    "Q2 오답 p10 그림 설명 정정(가방 든 세모 셋)",
+    "Q3 정답 그림 설명에 파란 둥근 Circle 명시",
+    "retell 설명 3장을 그림 설명으로, 키워드를 그림에 보이는 것만(family / triangle·door / circle·polygons·played)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 38,
+   "bookId": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+   "title": "The Generous Crow",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p8 은 까마귀 한 마리뿐(공작 없음), p12 는 날아가는 까마귀 셋뿐(음식·나눔 안 보임) — 지적 맞음",
+     "change_ko": "retell 을 p3(코엘)·p7(비 오는 날 춤추는 공작)·p12(함께 나는 까마귀들, kw crows)로"
+    }
+   ],
+   "changes": [
+    "retell p8(공작 없음)→p7, p12 키워드를 crows 로, 설명 3장을 그림 설명으로",
+    "patterns slot 에서 본문에 없는 fly·'build a nest'(본문은 couldn't … build) 제외"
+   ],
+   "fields_replaced": [
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 39,
+   "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+   "title": "Manimaala",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "삽화 9장 화풍이 제각각(1쪽 폭죽 사진풍, 5쪽 아프리카풍 마을, 7쪽 해변 군중, 8쪽 남자아이를 안는 할아버지, 9쪽 고양이와 할머니) — 여러 출처를 모은 것으로 보이고 본문과 어긋남",
+     "change_ko": "교체 후보 표시, 재료는 그림과 맞는 쪽만 쓰도록 수정"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p8 은 할아버지가 남자아이를 안는 장면, 새 옷 입히기가 보이지 않음",
+     "change_ko": "Q3 을 '축제의 빛' 그림(p1 폭죽) 고르기로 교체"
+    },
+    {
+     "issue": 2,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p6 은 가족이 차에서 내려 흰 집에 도착하는 장면이라 '마을에 감'과 겹침",
+     "change_ko": "오답을 p4(집 안에서 가방 싸기)·p7(해변 잔치)로"
+    },
+    {
+     "issue": 3,
+     "field": "retell",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p4 설명이 'bag.' 한 낱말로 잘렸고 lost·ring·upset 는 그림에 없음",
+     "change_ko": "retell 을 p2 시장·p5 마을·p8 할아버지로, 설명·키워드를 그림에 맞춤"
+    },
+    {
+     "issue": 4,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "did'nt·knucling·hots·allready, 쪽 중간 끊김 확인 — 원문 결함",
+     "change_ko": "source_text_issue 기록(page_words 는 손대지 않음)"
+    }
+   ],
+   "changes": [
+    "Q2 오답 p6(도착 장면, 마을과 겹침)→p4·p7",
+    "Q3(새 옷 — 그림에 없음)을 축제의 빛 p1 고르기로 교체",
+    "retell p4(잘린 'bag.')를 빼고 p2·p5·p8 그림 설명·키워드로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 40,
+   "bookId": "b28326dd-a4e3-4098-987f-2dc209dda889",
+   "title": "Sister! Sister! Why is the Sky So Blue?",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p2 는 구름을 올려다보는 소년 얼굴뿐, 바다가 그림에 없음",
+     "change_ko": "Q1 을 'Who washes her blue saree each night?'(p5 할머니, 오답은 소년 p7·누나 p10)로"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "오답 p5·p2 가 빛 그림이 아니라 비교가 색뿐인 것은 맞음. 다만 질문 자체가 '어떤 색 빛' 이라 색 대비가 핵심",
+     "change_ko": "오답을 빛 그림끼리(p15 빨강·노랑 빛줄기, p13 해와 무지개 띠)로 바꿔 파란 빛 하나만 답이 되게 함"
+    },
+    {
+     "issue": 2,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "그림 대부분이 추상 하늘·빛. p5 는 할머니 얼굴과 화면을 가로지르는 큰 파란 천이 분명함",
+     "change_ko": "선명한 인물 장면(p4·p5·p7·p10)과 대비가 분명한 빛 그림만 사용, p5 설명 보완"
+    },
+    {
+     "issue": 3,
+     "field": "retell",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p2 의 sea·plastic 은 그림에 없음",
+     "change_ko": "retell 을 p4(책 읽은 누나와 동생)·p5(파란 사리 할머니)·p17(파란 빛)로"
+    }
+   ],
+   "changes": [
+    "Q1(거꾸로 된 바다 — 그림에 없음)을 사리 빠는 할머니 Who 질문(인물 그림 선택지)으로 교체",
+    "Q2 를 누나가 책에서 읽음(p4)으로 교체",
+    "Q3 오답을 빛 그림(p13·p15)으로 바꿔 파란 빛만 답",
+    "retell p2→p4, 설명·키워드를 그림에 보이는 것으로",
+    "patterns slot 에서 본문에 없는 big·bright 제외"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 41,
+   "bookId": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+   "title": "Together We're Strong",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p7 시험지 점수는 20/20, p12 는 모자 쓴 여자가 정원에 꽃을 심는 장면, p3 은 아기와 어른 둘이 검은 솥 옆",
+     "change_ko": "세 설명 정정"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "그림은 결혼식 장면, Walter Sisulu 라는 사람을 그림으로 가릴 수 없음",
+     "change_ko": "Q3 을 'Which picture shows Albertina's wedding day?'(evidence 'on their wedding day')로"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "글이 길고 줄루·코사어 낱말이 많으며 12~13쪽에 경찰 수색·투옥 — 단계 조정은 선정표 몫이라 기록, 재료는 쉬운 장면만",
+     "change_ko": "질문·retell 에서 12~13쪽 제외(retell p13→p10)"
+    },
+    {
+     "issue": 3,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p13 그림은 행진하는 여성들, jail 은 그림에 없음",
+     "change_ko": "retell 에서 p13 을 빼고 p10(병원 간호사)로"
+    }
+   ],
+   "changes": [
+    "선택지 설명 정정: p7 20/20, p12 정원에 꽃 심는 여자, p3 아기와 어른 둘",
+    "Q3 을 Who(Walter Sisulu)에서 결혼식 날 그림 고르기로",
+    "retell p13(행진·투옥)을 p10(병원)으로, 설명·키워드를 그림에 맞춤"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 42,
+   "bookId": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+   "title": "Mr Mkhize\\'s quarters",
+   "review_verdict": "pass",
+   "decisions": [],
+   "changes": [
+    "retell 설명 3장을 그림 설명으로, 키워드를 그림에 보이는 것만(five·complain 제외)"
+   ],
+   "fields_replaced": [
+    "retell"
+   ]
+  },
+  {
+   "n": 43,
+   "bookId": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+   "title": "The Humanitarian",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p1 그림은 방 안에서 소년 한 명이 손가락질 — '문간에서 쳐다보는 소년 무리'와 다름",
+     "change_ko": "Q1 을 'Who tells her to get out of her new room?'으로, 오답은 바깥 장면(p4·p5)"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 1,
+     "verdict": "reject",
+     "reason_ko": "문패 글자는 그녀의 이름(Lahpai Seng Raw)이고 질문의 답은 '문(door)'이라는 장소 — 글자가 답 낱말을 노출하지 않고, '이름이 문에 붙은 모습' 자체가 그림 내용. 오답 p3·p5 에는 문이 없음"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "conflict·intimidated 등 어휘가 어렵고 본문 5쪽 — 단계 조정은 선정표 몫이라 기록만",
+     "change_ko": "변경 없음(기록)"
+    },
+    {
+     "issue": 3,
+     "field": "guardian",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "'셍 로'는 이름 일부만",
+     "change_ko": "talkKo 를 '라파이 셍 로'로"
+    }
+   ],
+   "changes": [
+    "Q1 을 그림(방 안 손가락질 소년)에 맞춰 'Who tells her to get out of her new room?'으로",
+    "guardian 이름 표기 '라파이 셍 로'",
+    "retell p5 를 p4(농부·의사)로, 설명·키워드를 그림에 맞춤"
+   ],
+   "fields_replaced": [
+    "questions",
+    "guardian",
+    "retell"
+   ]
+  },
+  {
+   "n": 44,
+   "bookId": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+   "title": "Let's fly!",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "'Which picture shows …' 는 그림을 되묻는 꼴 — 그림(p3 비행 기계들)은 정확",
+     "change_ko": "'What flying machines did I see in pictures?'(evidence 'different flying machines')로"
+    },
+    {
+     "issue": 1,
+     "field": "allowed_sentences",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "본문은 과거형 'I went to the library'",
+     "change_ko": "'I went to the library.'로"
+    }
+   ],
+   "changes": [
+    "Q2 를 'What flying machines did I see in pictures?'로, p3 설명 보완",
+    "allowed_sentences 시제를 본문(과거)에 맞춤",
+    "patterns slot 에서 본문에 없는 tree·kite 제외",
+    "retell 설명을 그림 설명으로, p6 키워드에서 그림에 없는 seatbelt 제외"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns",
+    "allowed_sentences"
+   ]
+  },
+  {
+   "n": 45,
+   "bookId": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
+   "title": "The Case of the Missing Water",
+   "review_verdict": "pass",
+   "decisions": [],
+   "changes": [
+    "retell 설명 3장을 그림 설명으로, 키워드를 그림에 보이는 것만"
+   ],
+   "fields_replaced": [
+    "retell"
+   ]
+  },
+  {
+   "n": 46,
+   "bookId": "d74daf84-0582-4c06-917d-c2587ae6dd7e",
+   "title": "The Golden Bird",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p16 은 큰 보라 건물 사이로 줄지어 걷는 사람들과 작은 왕 일행, p3 retell 은 왕과 점성술사뿐(황금새 없음)",
+     "change_ko": "p16 설명 정정, retell p3→p6(지붕 위 황금새와 공주)"
+    },
+    {
+     "issue": 1,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "29쪽으로 길고 깃털을 뽑는 26쪽·harem 언급 확인 — 단계 조정은 선정표 몫",
+     "change_ko": "문항·retell 은 6·9·14·29쪽만, 보호자 한 줄에 26쪽 슬픈 장면 함께 읽기 안내 추가"
+    }
+   ],
+   "changes": [
+    "Q3 오답 p16 설명 정정(건물 사이 줄 선 사람들)",
+    "retell p3(새 없음)→p6, 설명 3장을 그림 설명으로",
+    "보호자 미션에 26쪽 슬픈 장면 함께 읽기 안내"
+   ],
+   "fields_replaced": [
+    "questions",
+    "guardian",
+    "retell"
+   ]
+  },
+  {
+   "n": 47,
+   "bookId": "df514a71-9a30-4d25-be06-91000b96c385",
+   "title": "Abike\\'s day",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p11 은 매트 위에서 그릇을 든 아이뿐, 새 없음",
+     "change_ko": "kw 를 mat·bowl·food 로"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p9 는 새가 매트 조각을 이미 떨어뜨리는 장면",
+     "change_ko": "Q3 을 'What does the bird drop on the path?'(evidence 'dropped the piece of mat')로"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "2~6쪽에 수학 활동 질문이 섞임 — 원작 의도라 원문 결함은 아님",
+     "change_ko": "문항은 이야기 쪽(1·5·9)만 유지, retell 은 1·7·11"
+    }
+   ],
+   "changes": [
+    "Q3 을 '부리에 문 것'에서 '길에 떨어뜨린 것'으로(그림과 일치)",
+    "retell p11 키워드에서 bird 제외(mat·bowl·food), 설명 3장을 그림 설명으로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 48,
+   "bookId": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
+   "title": "Kaka and Munni: A Folktale from Punjab",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "'Which picture shows the buffalo?' 는 낱말-그림 짝짓기라 이야기 질문이 아님",
+     "change_ko": "'Who is munching on some straw?'(evidence 'buffalo munching on some straw')로"
+    },
+    {
+     "issue": 1,
+     "field": "retell",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p1 은 하늘의 까마귀 한 마리뿐, 알·참새 없음. p2 에 둥지 든 나무와 작은 새가 있음",
+     "change_ko": "retell p1→p2(kw sparrow), p14(날아가는 까마귀)→p13(아궁이 불)"
+    },
+    {
+     "issue": 2,
+     "field": "allowed_sentences",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "본문은 무니가 '씻고 오라' 부탁 — must 단정은 사실과 다름",
+     "change_ko": "'Kaka goes to wash his beak.'로"
+    },
+    {
+     "issue": 3,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "4~11쪽 누적 반복이 길다 — 원작 형식이라 원문 결함은 아님, 단계 조정은 선정표 몫",
+     "change_ko": "기록만"
+    }
+   ],
+   "changes": [
+    "Q2 를 'Who is munching on some straw?'로",
+    "retell p1(까마귀만)→p2(둥지 속 참새), p14→p13(아궁이), 설명·키워드를 그림에 맞춤",
+    "allowed_sentences 'must' 단정 문장 수정"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "allowed_sentences"
+   ]
+  },
+  {
+   "n": 49,
+   "bookId": "eb4feef0-0bb3-44d9-b196-e2834430764d",
+   "title": "Who Stole Bhaiya's Smile?",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p15 는 휴대폰 화면 속 아주 작은 케이크 — 그림으로 확인 어려움",
+     "change_ko": "Q3 을 'Who helps Bhaiya now?'(p19 의사 선생님, 오답은 아이들만 있는 p9·p13)로"
+    },
+    {
+     "issue": 1,
+     "field": "guardian",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "우울을 괴물에 빗댄 무거운 주제 — 함께 읽기 안내가 있어야 함",
+     "change_ko": "missionKo 앞에 '혼자 읽히지 말고 함께 읽어 주세요' 추가"
+    }
+   ],
+   "changes": [
+    "Q3(휴대폰 속 작은 케이크)을 'Who helps Bhaiya now?'(의사 선생님)로 교체",
+    "보호자 미션에 함께 읽기 안내",
+    "retell 설명·키워드를 그림에 맞춤",
+    "patterns slot 에서 본문에 없는 pie·cookie, 그 문장에 없는 tired 제외"
+   ],
+   "fields_replaced": [
+    "questions",
+    "guardian",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 50,
+   "bookId": "ec67c339-60b2-426f-b6ad-38baa97eb238",
+   "title": "The Auto That Flew",
+   "review_verdict": "minor",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p23 확대 확인: 두 사람 손이 닿을 뿐 돈이 보이지 않음",
+     "change_ko": "Q3 을 'Who sells cold water in the traffic?'(p8 물 파는 소년)로, Q1·Q2 오답 p8 은 p11(위에서 본 도로)로"
+    },
+    {
+     "issue": 1,
+     "field": "retell",
+     "index": 2,
+     "verdict": "accept",
+     "reason_ko": "p23 에 손주 없음",
+     "change_ko": "kw 를 auto 로, 설명을 그림대로"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "quenched·hotch-potch 등 어려운 어휘 — 단계 조정은 선정표 몫",
+     "change_ko": "기록만"
+    }
+   ],
+   "changes": [
+    "Q3(돈 건넴 — 그림에 없음)을 물 파는 소년 Who 질문으로 교체, Q1·Q2 오답 p8→p11",
+    "retell p13→p14(새 떼), p23 키워드를 그림에 보이는 auto 로(grandchildren·fare·journey 제외), 설명 3장을 그림 설명으로"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 51,
+   "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+   "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "8장 화풍이 모두 다름(클립아트 고양이 p3, 연필 스케치 개 p4, 애니 영화풍 자전거 소녀 p6, 화난 깡통 p7) — 출처·권리 불명, 제목 Wonder Pets 는 기존 상표",
+     "change_ko": "교체 후보 표시, p6 은 선택지·retell 에서 제외"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "질문은 복수(pets)인데 정답 그림은 고양이 한 마리",
+     "change_ko": "'What kind of pet is Cleo?'(evidence 'kitty: Cleo')로"
+    },
+    {
+     "issue": 2,
+     "field": "page_words",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "stated·peaked·aperture·pet's' 등 오류 확인",
+     "change_ko": "source_text_issue 기록"
+    }
+   ],
+   "changes": [
+    "Q1 을 복수 pets 에서 'What kind of pet is Cleo?'로",
+    "Q3 오답 p6(애니풍 그림) 제외 → p5",
+    "retell 잘린 설명(\"Sakura adopted pet's'!)과 그림에 없는 키워드 정리, p8→p7"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell"
+   ]
+  },
+  {
+   "n": 52,
+   "bookId": "fb67ff70-19c9-4a2b-900b-33c209ef2e12",
+   "title": "The Cottonwool Doctor",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "12장 모두 왼쪽에 그 쪽 본문 전문이 들어 있는 펼침면 이미지 확인 — 문항 낱말이 그림 속 글과 그대로 겹치면 글자 찾기로 풀림. 모든 선택지에 글이 있어 특정 정답만 드러나지는 않음",
+     "change_ko": "세 문항을 그림 내용(서가·옷걸이 코트·등불)으로 답하게 바꾸고 질문 낱말을 본문 표현(library 소유자·cottonwool doctor·Lady with the Lamp)과 겹치지 않게 함. 삽화에서 글 영역을 잘라낸 재가공본이 필요(기록)"
+    },
+    {
+     "issue": 1,
+     "field": "questions",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p3 확대 확인: 사다리에 올라 책을 꺼내는 사람은 치마 입은 소녀 Margaret — General Miranda 가 아님, 정답 그림 인물 불일치",
+     "change_ko": "'Where does Margaret find lots of books to read?'(evidence 'His library had more than 6000 books!')로"
+    },
+    {
+     "issue": 2,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p7 은 창가의 의사 한 명 — 호칭을 그림으로 고를 수 없고 글자로만 풀림",
+     "change_ko": "'What does Margaret wear to look like a boy?'(p4 옷걸이 코트)로 교체"
+    },
+    {
+     "issue": 3,
+     "field": "retell",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "retell 그림도 글 든 펼침면 — 재가공 전에는 피할 수 없음",
+     "change_ko": "설명을 그림 부분 설명으로 바꾸고 p3·p4·p10 장면으로, 재가공 필요 기록"
+    }
+   ],
+   "changes": [
+    "Q1 정답 그림 인물 불일치(소녀 Margaret) → 'Where does Margaret find lots of books to read?'로",
+    "Q2(호칭 — 글자로만 풀림)를 남장 옷(p4 코트) 질문으로 교체",
+    "Q3 을 본문 문구 'Lady with the Lamp' 대신 행동(밤에 다친 병사 돌봄)으로 묻고 오답에서 p4·p11 대신 p6·p12",
+    "retell 을 p3·p4·p10 그림 설명으로, patterns slot 에서 본문에 없는 lawyers 제외",
+    "삽화가 글 든 펼침면 — 글 영역을 잘라낸 재가공본 필요(기록)"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  },
+  {
+   "n": 53,
+   "bookId": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
+   "title": "Reitumetse teaches her mother about AI",
+   "review_verdict": "major",
+   "decisions": [
+    {
+     "issue": 0,
+     "field": "questions",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "p4 태블릿에 'GENERAL AI CHATBOT - NOT FOR EDUCATION' 글자 확인 — 정답 노출",
+     "change_ko": "Q2 를 'How does Reitumetse feel when Mom opens AI?'(p2 찌푸린 얼굴, 오답 p7 웃으며 포옹·p8 통화하는 엄마)로"
+    },
+    {
+     "issue": 1,
+     "field": "images",
+     "index": null,
+     "verdict": "accept",
+     "reason_ko": "p1 CLASS NOTES·HISTORY/MATH/ENGLISH, p3~p5 노트 글자 확인. p1 글자는 과목 이름이라 답 낱말(school work)을 직접 쓰지 않음. 그림은 AI 생성풍 — 출처 표기 확인 필요(기록)",
+     "change_ko": "글자로 답이 드러나는 p4 를 선택지에서 제외, 출처 확인은 기록"
+    },
+    {
+     "issue": 2,
+     "field": "retell",
+     "index": 0,
+     "verdict": "accept",
+     "reason_ko": "p1 은 노트에 쓰는 아이뿐, 휴대폰 없음",
+     "change_ko": "kw 를 school·work 로"
+    },
+    {
+     "issue": 3,
+     "field": "patterns",
+     "index": 1,
+     "verdict": "accept",
+     "reason_ko": "girl·class 는 'She thanked the ___' 사실과 안 맞음",
+     "change_ko": "slot 을 teacher 로, 첫 문형의 본문에 없는 book 도 제외"
+    }
+   ],
+   "changes": [
+    "Q2(태블릿 글자 'NOT FOR EDUCATION' 노출)를 엄마가 AI 를 열 때 기분(p2 찌푸림) 질문으로 교체",
+    "retell 키워드를 그림에 보이는 것만, 설명 3장을 그림 설명으로",
+    "patterns slot 을 본문 사실(question·teacher)로 한정"
+   ],
+   "fields_replaced": [
+    "questions",
+    "retell",
+    "patterns"
+   ]
+  }
+ ],
+ "validation": {
+  "command": "validate-s4.mts --db",
+  "items": 73,
+  "written": 50,
+  "pass": 50,
+  "failed": 0,
+  "skipped": 23,
+  "note": "skipped 23 = 기존 20(내용·권리 플래그 등) + 선정표에서 빠진 3권(Manimaala·Ann interviews AI·Sakura Sato). 유료 재료(낭독·질문 소리)는 아직 없음."
+ },
+ "open_notes": [
+  "25 How to help someone in water: 4쪽 모두 큰 제목·설명 글이 그림에 박힌 안내 포스터형 — p4(CPR) 제외, 질문은 제목 낱말을 쓰지 않게 바꿨으나 그림 속 글은 남음",
+  "52 The Cottonwool Doctor: 12장 모두 본문 전문이 든 펼침면 이미지 — 질문 낱말을 본문 표현과 겹치지 않게 했으나 글 영역을 잘라낸 삽화 재가공본이 필요",
+  "16 Why do we need bees?: 남매가 그림에 없고 04 Why Do Bees Buzz? 삽화 재사용 — 맞는 쪽이 5·6·8 정도라 교체 후보 검토 권장",
+  "11 How Hen Got Her Cluck · 19 Three Gifts: 모든 쪽에 NLB·Tote Board 후원 로고 — 피할 수 없어 기록만",
+  "53 Reitumetse: 그림이 AI 생성풍 — 출처 표기 확인 필요(기록)"
+ ]
+}
