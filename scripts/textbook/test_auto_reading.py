@@ -158,6 +158,14 @@ class Gates(unittest.TestCase):
         self.call("resume")
         self.assertNotEqual(ar.read_state(self.folder,self.secret)["run"],self.run)
 
+    def test_roles_follow_pipeline(self):
+        stages = [r["stage"] for r in self.call("status")["roles"]]
+        self.assertEqual(stages[:3], ["plan", "writing", "self"])
+        self.assertIn("cross", stages)
+        legacy = {k: v for k, v in self.state.items() if k != "pipeline"}
+        ar.save(self.folder, legacy, self.secret)
+        self.assertEqual(self.call("status")["roles"], ar.ROLES)              # earlier orders keep their text
+
     def test_overlap(self):
         self.call("pause")
         ar.supervise(self.folder,self.run)

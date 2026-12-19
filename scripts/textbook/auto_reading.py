@@ -25,7 +25,7 @@ import time
 import traceback
 from uuid import uuid4, UUID
 
-from auto_pipeline import (REVIEW, CONCURRENT, FILES, FILE_MARK, REPAIRS, ROLES, STATES, check_votes,
+from auto_pipeline import (REVIEW, CONCURRENT, FILES, FILE_MARK, REPAIRS, ROLES, ROLES_3, STATES, check_votes,
                            classify, cross, digest, estimate, grade, inspect, recheck, require, review,
                            single, spec_of, tasks, verify_files, verify_generation)
 
@@ -108,7 +108,7 @@ def public(s, actor, secret):
     state, label = STATES.get(s["stage"], ("", ""))
     result.update(canManage=actor==s["owner"], canAccept=actor!=s["owner"] and s["stage"]=="awaiting",
                   canRework=actor==s["owner"] and s["stage"]=="partial",
-                  files=sorted(FILES) if state else [], roles=ROLES, state=state, stateLabel=label, fileMark="")
+                  files=sorted(FILES) if state else [], roles=ROLES_3 if s.get("pipeline")==3 else ROLES, state=state, stateLabel=label, fileMark="")
     board = unit_board(ROOT/s["id"], secret)
     if board:
         result["units"] = board
@@ -837,7 +837,7 @@ class Order:
         found = self.metrics(True)
         WRITE(self.work/"result.json", dict(job=self.state["id"], run=self.state["run"], spec=self.spec, units=contents,
               plan=self.plan, planProof=plan_proof, unitReviews=[u.entry for u in self.units], cross=final,
-              files=files, publication=False, roles=ROLES, grading="sets", format=3, metrics=found), self.secret)
+              files=files, publication=False, roles=ROLES_3, grading="sets", format=3, metrics=found), self.secret)
 
 
 def produce(folder, run, secret, engine, render):

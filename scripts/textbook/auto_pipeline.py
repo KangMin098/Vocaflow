@@ -33,6 +33,37 @@ ROLES = [
          why="AI 독립 검수 완료 판본은 관리자 내부 열람·다운로드만 허용하고, 사람 반영은 제작자가 아닌 관리자가 별도로 기록",
          guard="AI 검수를 사람 검수로 표시하지 않음. 제작자 본인 반영 차단, 판본 해시 대조, 변조 파일 차단"),
 ]
+# Phase 3 (unit-wise) orders. ROLES stays as earlier orders recorded it.
+ROLES_3 = [
+    dict(stage="plan", engine="codex", task="단원 구성",
+         why="권 전체의 단원 제목과 장면을 먼저 정해 단원 사이 소재 중복을 줄임",
+         guard="단원마다 서로 다른 장면이어야 통과"),
+    dict(stage="writing", engine="codex", task="단원별 원고 작성(동시 2단원)",
+         why="단원 하나씩 JSON 스키마에 묶인 비대화 실행으로 지문·제목·근거 번호·해설을 작성",
+         guard="도구·셸·웹·파일 접근 차단. 정답 기호와 인용문은 모델이 아니라 프로그램이 조립"),
+    dict(stage="self", engine="codex", task="해설 자기 점검",
+         why="검수 전에 작성 엔진이 해설만 다시 읽고 고쳐 검수 보류를 줄임",
+         guard="지문·선택지·정답은 바꿀 수 없음. 실패하면 초안 유지"),
+    dict(stage="checking", engine="system", task="수량·길이·중복·정답 대응·전권 중복 검사",
+         why="규칙으로 판정되는 항목은 모델을 쓰지 않고 먼저 걸러 검수 호출을 줄임",
+         guard="고칠 수 있는 항목만 문항 번호로 교정 요청"),
+    dict(stage="reviewing", engine="claude", task="단원별 정답을 가린 풀이 2회와 최종 대조 1회",
+         why="작성에 참여하지 않은 서로 다른 세션이 문항을 직접 풀고 보류를 중대·경미로 나눔",
+         guard="서로 다른 Claude 세션 3개의 기록이 모두 있어야 통과. 원고를 고칠 권한 없음"),
+    dict(stage="repairing", engine="codex", task="중대 보류 문항 재작성",
+         why="지적된 문항만 다시 쓰고 그 단원을 다시 검수",
+         guard="지적 밖 문항이 바뀌면 거부. 문항마다 최대 2회"),
+    dict(stage="minor", engine="codex", task="경미 보류 해설 교정",
+         why="해설 표현 결함은 해설만 고쳐 단원 전체 재검수를 피함",
+         guard="해설 밖이 바뀌면 거부. 교정 실패는 중대로 올림"),
+    dict(stage="recheck", engine="claude", task="고친 해설 재검수",
+         why="교정에 참여하지 않은 Claude 세션 하나가 지적 해소 여부만 확인",
+         guard="앞선 세션과 다른 세션이어야 통과. 문항마다 최대 2회"),
+    dict(stage="cross", engine="claude", task="권 전체 교차 검사",
+         why="단원 사이 중복·정답 노출·난도 흐름을 한 세션이 권 단위로 확인",
+         guard="걸린 문항의 단원만 다시 열어 재작성. 한도를 넘긴 단원은 미확정으로 남고 부분 완료로 표시"),
+    ROLES[4], ROLES[5],
+]
 # Completion states (design v2 §1). Stored stage names stay as they were so that
 # earlier orders read unchanged: "awaiting" is the AI-reviewed edition.
 STATES = {"awaiting": ("ai_reviewed", "AI 독립 검수 완료"), "done": ("human_accepted", "사람 반영 완료")}
