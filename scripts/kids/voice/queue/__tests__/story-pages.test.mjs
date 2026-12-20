@@ -1,15 +1,42 @@
 // scripts/kids/voice/queue/__tests__/story-pages.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 
 import { toWav } from '../../gemini-tts.mjs'
-import { readWav, readyStoryPages, shiftStarts, storyPageRecords, wavSeconds } from '../run.mjs'
+import { readWav, readyStoryPages, refrainPageRecords, shiftStarts, storyPageRecords, wavSeconds } from '../run.mjs'
 import { selectPages } from '../publish.mjs'
 
 const cfg = { page_gap_seconds: 0.35, model: 'm' }
 const seg = (sentence, order, o = {}) => ({ key: `k-${sentence}`, id: `id-${sentence}`, book_id: 'b1', set: 'story', group: 'narration', sentence, order, style: 'S', ...o })
 const clip = (sentence, request) => ({ id: `id-${sentence}`, book_id: 'b1', set: 'story', sentence, request, out: `/x/${sentence}.wav`, style: 'S' })
 const tone = (n) => { const pcm = Buffer.alloc(n * 2); for (let i = 0; i < n; i++) pcm.writeInt16LE(i % 2 ? 8000 : -8000, i * 2); return toWav(pcm, 24000).wav }
+
+test('되풀이 쪽은 발화·원본 해시·최신 판정이 맞아야 하며 쪽 안의 반복도 순서대로 둔다', () => {
+  const wav = tone(24000)
+  const source = { ...clip('p01s1', 'r'), set: 'clear', sha256: createHash('sha256').update(wav).digest('hex') }
+  const request = { id: 'r', state: 'done', segments: [{ id: source.id, text: 'Hi!' }], verdicts: [{ id: source.id, pass: true }] }
+  const queue = { items: [request] }
+  const direction = { book_id: 'b1', sentences: [
+    { page: 1, id: 'p01s1', say_text: 'Hi!' },
+    { page: 2, id: 'p02s1', say_text: 'Hi!', refrain_of: 'p01s1' },
+    { page: 2, id: 'p02s2', say_text: 'Hi!', refrain_of: 'p01s1' },
+  ] }
+  const ledger = { clips: { one: source }, pages: {} }
+  const build = () => refrainPageRecords(queue, ledger, direction, cfg, () => wav)
+  const [page] = build()
+  ledger.pages[page.key] = page.record
+  const select = () => selectPages(ledger, queue, { directions: [direction] }).pages
+  assert.deepEqual(select()[0].sentence_starts.map(t => t.sentence), ['p02s1', 'p02s2'])
+  assert.ok(page.record.starts[1] > page.record.starts[0])
+  direction.sentences[1].say_text = 'Bye!'
+  assert.deepEqual(build(), [])
+  assert.deepEqual(select(), [])
+  direction.sentences[1].say_text = 'Hi!'
+  assert.throws(() => refrainPageRecords(queue, ledger, direction, cfg, () => tone(12000)), /hash_mismatch/)
+  queue.items.push({ ...request, id: 'later', state: 'fix', verdicts: [{ id: source.id, pass: false }] })
+  assert.deepEqual(select(), [])
+})
 
 // 쪽 1: 문장 3개가 두 요청(r1 해설자, r2 인물)으로 갈림 · 쪽 2: 아직 하나 빠짐
 const q = { items: [

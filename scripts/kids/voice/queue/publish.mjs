@@ -53,12 +53,24 @@ export function selectPages(ledger, queue, { set = 'clear', bookIds = null, file
     if (pset !== set || (bookIds && !bookIds.includes(book_id))) continue
     const why = []
     // 재시도 묶음에 없던 문장이나 되풀이 구절이 빠진 쪽을 완성본으로 올리지 않는다.
-    const expected = byBook.get(book_id)?.sentences.filter(s => s.page === page).map(s => s.id)
+    const direction = byBook.get(book_id)
+    const lines = direction?.sentences.filter(s => s.page === page)
+    const expected = lines?.map(s => s.id)
     if (expected && (expected.length !== p.sentences?.length || expected.some((id, i) => p.sentences[i] !== id))) {
       why.push('page_sentence_mismatch')
     }
     ;(p.sentences ?? []).forEach((sentence, i) => {
-      const c = clips.find((x) => x.request === (p.requests?.[i] ?? p.request) && x.book_id === book_id && x.set === pset && x.sentence === sentence)
+      const source = p.sourceSentences?.[i] ?? sentence
+      if (source !== sentence) {
+        const first = direction?.sentences.find(s => s.id === source)
+        const repeat = lines?.[i]
+        if (!first?.say_text || first.refrain_of || repeat?.refrain_of !== source ||
+          first.say_text !== repeat.say_text || direction.sentences.indexOf(first) >= direction.sentences.indexOf(repeat)) {
+          why.push(`invalid_refrain:${sentence}`)
+          return
+        }
+      }
+      const c = clips.find((x) => x.request === (p.requests?.[i] ?? p.request) && x.book_id === book_id && x.set === pset && x.sentence === source)
       if (!c) why.push(`clip_missing:${sentence}`)
       else {
         // 문장별 최신 상태: 그 문장의 마지막 시도가 이 장부 조각을 만든 요청이고 그 판정이 통과여야 한다(고침 요청 통과 포함).

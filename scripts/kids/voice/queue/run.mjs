@@ -230,17 +230,53 @@ export function shiftStarts(starts, lead = 0) {
 export function storyPageRecords(q, ledger, item, cfg, read) {
   const set = item.set ?? 'story'
   const touched = new Set(item.segments.map((s) => pageOf(s.sentence)))
-  return readyStoryPages(q, ledger, item.book_id, set, touched).map(({ page, clips }) => {
-    let rate = 24000
-    const pieces = clips.map((c) => { const w = readWav(read(c.out)); rate = w.rate; return w.samples })
-    const joined = joinPage(pieces, rate, cfg.page_gap_seconds)
-    const { wav, lead } = toWav(floatToPcm(joined.samples), rate)
-    // toWav 가 앞 무음을 깎으면 문장 시작도 그만큼 당긴다(쓴 파일 기준 · 0 미만은 0).
-    const starts = shiftStarts(joined.starts, lead)
-    const out = `/kids/media/narr/${item.book_id}/page-${String(page).padStart(2, '0')}-${set}.wav`
-    const record = { out, sha256: sha(wav), seconds: Math.round(wavSeconds(wav) * 100) / 100, sentences: clips.map((c) => c.sentence), starts, requests: clips.map((c) => c.request), request: item.id, model: cfg.model, style: clips[0].style }
-    return { key: `${item.book_id}/${set}/${page}`, record, wav }
-  })
+  return readyStoryPages(q, ledger, item.book_id, set, touched).map(({ page, clips }) =>
+    joinRecord(item, set, page, clips, cfg, read))
+}
+
+/** 되풀이 문장은 승인된 연출표의 앞 문장을 다시 사용한다. 합성·저장 없이 완전한 쪽만 반환한다.
+ * 반환한 record는 selectPages에서 같은 연출표와 최신 판정으로 다시 검사한다. */
+export function refrainPageRecords(q, ledger, direction, cfg, read) {
+  const book = direction.book_id
+  const lines = direction.sentences
+  const clips = new Map(Object.values(ledger.clips).filter(c => c.book_id === book && c.set === 'clear').map(c => [c.sentence, c]))
+  const records = []
+  for (const page of new Set(lines.filter(s => s.refrain_of).map(s => s.page))) {
+    const wanted = lines.filter(s => s.page === page)
+    const sources = wanted.map(s => {
+      const first = s.refrain_of ? lines.find(t => t.id === s.refrain_of) : s
+      if (!first?.say_text || first.refrain_of || first.say_text !== s.say_text || (s.refrain_of && lines.indexOf(first) >= lines.indexOf(s))) return null
+      const c = clips.get(first.id)
+      if (!c || !c.sha256 || !c.request) return null
+      const request = q.items.find(t => t.id === c.request)
+      const seg = request?.segments.find(t => t.id === c.id)
+      if (seg?.text !== first.say_text || request.verdicts?.find(v => v.id === c.id)?.pass !== true) return null
+      return c
+    })
+    if (!sources.every(Boolean)) continue
+    const rec = joinRecord({ book_id: book, id: sources[0].request }, 'clear', page, sources, cfg, out => {
+      const buf = read(out)
+      if (sha(buf) !== sources.find(c => c.out === out).sha256) throw Error('refrain_clip_hash_mismatch')
+      return buf
+    })
+    rec.record.sourceSentences = rec.record.sentences
+    rec.record.sentences = wanted.map(s => s.id)
+    rec.record.out = rec.record.out.replace(/\.wav$/, '-' + rec.record.sha256.slice(0, 12) + '.wav')
+    records.push(rec)
+  }
+  return records
+}
+
+function joinRecord(item, set, page, clips, cfg, read) {
+  let rate = 24000
+  const pieces = clips.map((c) => { const w = readWav(read(c.out)); rate = w.rate; return w.samples })
+  const joined = joinPage(pieces, rate, cfg.page_gap_seconds)
+  const { wav, lead } = toWav(floatToPcm(joined.samples), rate)
+  // toWav 가 앞 무음을 깎으면 문장 시작도 그만큼 당긴다(쓴 파일 기준 · 0 미만은 0).
+  const starts = shiftStarts(joined.starts, lead)
+  const out = `/kids/media/narr/${item.book_id}/page-${String(page).padStart(2, '0')}-${set}.wav`
+  const record = { out, sha256: sha(wav), seconds: Math.round(wavSeconds(wav) * 100) / 100, sentences: clips.map((c) => c.sentence), starts, requests: clips.map((c) => c.request), request: item.id, model: cfg.model, style: clips[0].style }
+  return { key: `${item.book_id}/${set}/${page}`, record, wav }
 }
 
 function writeSetPages(q, ledger, item, cfg) {
