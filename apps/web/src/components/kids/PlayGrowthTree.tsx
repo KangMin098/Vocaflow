@@ -8,7 +8,7 @@ import { itemCount, itemTotal, TREE_ITEMS, type TreeItem, type TreeItemId } from
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { PartyPopper } from 'lucide-react'
 import { nextSpecies, speciesArt, speciesForLevel, type LevelProgress } from '@/lib/play-content/tree-species'
-import { courseGrowth, LISTEN_STAGE_GATE, growthCelebrations, growthMarks, learnedCount, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, todayGoal, todayGoalCheer, treeNext, weekActivity, weekGoalCheer, weekSkillGains, weekTrend, wordsSinceLastWeek, wordsSinceYesterday, type WeekGoalSeen, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
+import { courseGrowth, LISTEN_STAGE_GATE, growthCelebrations, growthMarks, learnedCount, nextSkillToGrow, seoulDay, skillStage, STAGE_NAMES, STAGE_NAMES_EN, todayGoal, todayGoalCheer, treeNext, weekActivity, weekGoalCheer, weekSkillGains, weekTrend, wordsSinceLastWeek, wordsSinceYesterday, type WeekGoalSeen, type WordsSeen, WEEKLY_DAY_GOAL, SKILLS, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { treeLayout, TREE_BASE } from '@/lib/play-content/growth-tree-layout'
 import { stairLabel } from '@/lib/play-content/motto'
 import { graduationEligible } from '@/lib/play-content/graduation'
@@ -273,6 +273,10 @@ export function GrowthTabs({ childId, panels, growth, now }: { childId?: string;
   </div>
 }
 
+/** 보이는 글은 영어, 화면 읽기는 한국어 — 섬 1~3 아이 화면 언어 규칙 */
+const EnKo = ({ en, ko }: { en: ReactNode; ko: ReactNode }) => <><span lang="en" aria-hidden="true">{en}</span><span className="kids-sr">{ko}</span></>
+const SKILL_EN: Record<Skill, string> = { listen: 'Listen', speak: 'Speak', read: 'Read', write: 'Write' }
+
 const SKILL_VIEW: Record<Skill, { label: string; verb: string; icon: ReactNode }> = {
   listen: { label: '듣기', verb: '들었어요', icon: <Ear size={28} aria-hidden /> },
   speak: { label: '말하기', verb: '말했어요', icon: <Mic size={28} aria-hidden /> },
@@ -422,9 +426,9 @@ function HubGlance({ growth }: { growth: PlayGrowth }) {
   const gained = gains.reduce((total, gain) => total + gain.n, 0)
   if (learned <= 0 && fading <= 0 && gained <= 0) return null
   return <p className="play-hub-glance break-keep">
-    {learned > 0 && <span data-stat="words">기억한 낱말 <b>{learned}</b></span>}
-    {fading > 0 && <span data-stat="fading">다시 만날 낱말 <b>{fading}</b></span>}
-    {gained > 0 && <span data-stat="week">지난주보다 4기능 <b>+{gained}</b><span className="sr-only"> ({gains.map(gain => `${SKILL_VIEW[gain.skill].label} +${gain.n}번`).join(', ')})</span></span>}
+    {learned > 0 && <span data-stat="words"><EnKo en="Words I know" ko="기억한 낱말" /> <b>{learned}</b></span>}
+    {fading > 0 && <span data-stat="fading"><EnKo en="Meet again" ko="다시 만날 낱말" /> <b>{fading}</b></span>}
+    {gained > 0 && <span data-stat="week"><EnKo en="Since last week" ko="지난주보다 4기능" /> <b>+{gained}</b><span className="sr-only"> ({gains.map(gain => `${SKILL_VIEW[gain.skill].label} +${gain.n}번`).join(', ')})</span></span>}
   </p>
 }
 
@@ -629,7 +633,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
     {childId && <GrowthCelebration childId={childId} growth={growth} levelOrder={levelOrder} />}
     {childId && <WeekGoalCheer childId={childId} growth={growth} />}
     {childId && <StairUpCheer childId={childId} growth={growth} />}
-    <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> 나의 영어 나무</h2>
+    <h2 id="play-growth-title" className="play-growth-title"><Sprout size={30} aria-hidden /> <EnKo en="My English Tree" ko="나의 영어 나무" /></h2>
     <div className="play-hub">
     <div className="play-hub-hero">
     {childId && <GrowthGain childId={childId} growth={growth} />}
@@ -637,8 +641,8 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
     {/* 「다음 놀이 1번」은 돌보기 단추(물·햇빛·영양제)와 한 덩어리(play-hub-dock)로 장면 바로 아래 — 패드 가로는 왼쪽 열 아래에 붙어 늘 보인다 */}
     <GrowthStageArt growth={growth} childId={childId} levelOrder={levelOrder} levelProgress={levelProgress} companion={companions.active} equipped={companions.equipped} cheer={companions.cheer} glance={<HubGlance growth={growth} />} onGate={goNext} dock={<div className="play-hub-next">
       {onNextPlay
-        ? <button type="button" className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} onClick={onNextPlay}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</button>
-        : <a className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} href={nextPlayHref ?? KIDS_PLAY_ROUTE}><Play size={30} aria-hidden /><span>다음 놀이 1번</span>{suggest && <small>{SKILL_VIEW[suggest].label} 키우기</small>}</a>}
+        ? <button type="button" className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} onClick={onNextPlay}><Play size={30} aria-hidden /><span><EnKo en="Next play" ko="다음 놀이 1번" /></span>{suggest && <small><EnKo en={`Grow ${SKILL_EN[suggest]}`} ko={`${SKILL_VIEW[suggest].label} 키우기`} /></small>}</button>
+        : <a className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} href={nextPlayHref ?? KIDS_PLAY_ROUTE}><Play size={30} aria-hidden /><span><EnKo en="Next play" ko="다음 놀이 1번" /></span>{suggest && <small><EnKo en={`Grow ${SKILL_EN[suggest]}`} ko={`${SKILL_VIEW[suggest].label} 키우기`} /></small>}</a>}
     </div>} />
     <GraduationEntry growth={growth} />
     {growth.stairs && !SKILLS.some(skill => growth.stairs?.[skill]?.measured) && <p className="play-growth-firstday break-keep" role="status">{(growth.playDays ?? 0) <= 1 ? '오늘 만난 낱말' : '지금까지 만난 낱말'} <b>{growth.words.met}</b>개</p>}
@@ -789,21 +793,21 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
   return <div className="play-tree-live" data-item={active?.id} data-species={species.id} style={{ '--sp-petal': species.petal, '--sp-fruit': species.fruit, '--sp-glow': species.glow } as React.CSSProperties} data-stage={stage} data-grew={grewToday || undefined} data-watered={watered || undefined} data-goal-cheer={goalTurn || undefined}>
     <div className="play-today-goal" data-complete={goal.complete || undefined} role="group" aria-label={`오늘의 미션 ${goal.total}개 중 ${goal.done}개 완료 · 이번 주 ${goal.days}일`}>
       <p className="play-today-goal-line break-keep">
-        <span className="play-today-goal-today">오늘 <b>{goal.done}</b><small>/{goal.total}</small>{goal.complete && <Check size={26} aria-hidden="true" />}</span>
+        <span className="play-today-goal-today"><EnKo en="Today" ko="오늘" /> <b>{goal.done}</b><small>/{goal.total}</small>{goal.complete && <Check size={26} aria-hidden="true" />}</span>
         <span className="play-today-goal-sep" aria-hidden="true">·</span>
-        <span className="play-today-goal-week">이번 주 <b>{goal.days}</b>일</span>
+        <span className="play-today-goal-week"><EnKo en="This week" ko="이번 주" /> <b>{goal.days}</b><EnKo en={goal.days === 1 ? ' day' : ' days'} ko="일" /></span>
         <span className="play-today-goal-dots" role="img" aria-label={`이번 주 ${goal.days}일 놀았어요`}>{Array.from({ length: 7 }, (_, index) => <i key={index} data-on={index < goal.days || undefined} />)}</span>
       </p>
       <ul className="play-today-missions">{TREE_ITEMS.map(item => {
         const done = item.skills.some(skill => growth.skills[skill].today > 0)
-        return <li key={item.id} data-item={item.id} data-done={done || undefined} className="break-keep">{done ? <Check size={18} aria-hidden /> : ITEM_ICON[item.id]}{MISSION_TEXT[item.id].play}<span className="kids-sr"> 1번 하면 {MISSION_TEXT[item.id].item}</span></li>
+        return <li key={item.id} data-item={item.id} data-done={done || undefined} className="break-keep">{done ? <Check size={18} aria-hidden /> : ITEM_ICON[item.id]}<EnKo en={MISSION_TEXT[item.id].en} ko={MISSION_TEXT[item.id].play} /><span className="kids-sr"> 1번 하면 {MISSION_TEXT[item.id].item}</span></li>
       })}</ul>
       {glance}
-      {goalTurn && <p className="play-today-goal-cheer break-keep" role="status">오늘 미션을 다 했어요! 나무가 기뻐해요</p>}
+      {goalTurn && <p className="play-today-goal-cheer break-keep" role="status"><EnKo en="All done today! Your tree is happy" ko="오늘 미션을 다 했어요! 나무가 기뻐해요" /></p>}
     </div>
-    <p className="play-tree-species break-keep"><b>레벨 {species.level}</b> {species.name}{upcoming && <small>다음 레벨: {upcoming.name}</small>}</p>
+    <p className="play-tree-species break-keep"><b><EnKo en={`Level ${species.level}`} ko={`레벨 ${species.level}`} /></b> <EnKo en={species.en} ko={species.name} />{upcoming && <small><EnKo en={`Next: ${upcoming.en}`} ko={`다음 레벨: ${upcoming.name}`} /></small>}</p>
     {upcoming && levelProgress && <div className="play-tree-level">
-      <p className="play-tree-level-text break-keep">{levelProgress.left > 0 ? <>{upcoming.name}까지</> : <>레벨 {species.level} 코스를 모두 마쳤어요</>}<small>{levelProgress.done}/{levelProgress.total}</small></p>
+      <p className="play-tree-level-text break-keep">{levelProgress.left > 0 ? <EnKo en={`To ${upcoming.en}`} ko={`${upcoming.name}까지`} /> : <EnKo en={`Level ${species.level} all done`} ko={`레벨 ${species.level} 코스를 모두 마쳤어요`} />}<small>{levelProgress.done}/{levelProgress.total}</small></p>
       <span className="play-tree-level-bar" role="progressbar" aria-label={`다음 레벨 ${upcoming.name}까지 코스`} aria-valuemin={0} aria-valuemax={levelProgress.total} aria-valuenow={levelProgress.done} style={{ '--level': `${levelProgress.percent}%` } as React.CSSProperties}><i /></span>
     </div>}
     <div className="play-tree-stage-box" data-tapped={shake || undefined}>
@@ -845,6 +849,8 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
         {SKILLS.map(skill => {
           const today = growth.skills[skill].today
           const given = fed.includes(skill)
+          // 오늘 0번인 가지는 줄 것이 없다 — 누를 수 없는 단추를 남기지 않는다(자리는 nth-child 배치 때문에 빈 hidden 칸으로 지킨다)
+          if (today === 0) return <li key={skill} data-skill={skill} hidden />
           return <li key={skill} data-skill={skill} data-on={today > 0 || undefined} data-fed={given || undefined} style={{ '--orb': SKILL_COLOR[skill] } as React.CSSProperties}>
             <button type="button" disabled={today === 0 || given} aria-label={`${SKILL_VIEW[skill].label} 오늘 ${today}번${today > 0 && !given ? ' — 나무에 주기' : ''}`} onClick={() => setFed(list => [...list, skill])}>
               {SKILL_VIEW[skill].icon}{today > 0 && <b aria-hidden="true">+{today}</b>}
@@ -852,20 +858,20 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
           </li>
         })}
       </ul>
-      {grewToday && <p className="play-tree-ribbon break-keep" aria-hidden="true">오늘도 자랐어요!</p>}
+      {grewToday && <p className="play-tree-ribbon break-keep" aria-hidden="true" lang="en">You grew today!</p>}
     </div>
     <ol className="play-growth-stage-path" aria-label="나무가 자라는 다섯 단계" style={{ '--path-fill': `${fill}%` } as React.CSSProperties}>
       {STAGE_NAMES.map((name, index) => <li key={name} data-state={index + 1 < stage ? 'done' : index + 1 === stage ? 'now' : 'next'} aria-current={index + 1 === stage ? 'step' : undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={speciesArt(species, index + 1)} alt="" aria-hidden="true" draggable={false} /><span>{name}</span>
+        <img src={speciesArt(species, index + 1)} alt="" aria-hidden="true" draggable={false} /><EnKo en={STAGE_NAMES_EN[index]} ko={name} />
       </li>)}
     </ol>
     <div className="play-tree-care" data-go={(listenGate && onGate) ? 'listen' : undefined}>
       <div className="play-tree-gauge" data-gate={listenGate ? 'listen' : undefined} role="progressbar" aria-label={`다음 「${STAGE_NAMES[Math.min(stage, STAGE_NAMES.length - 1)]}」 단계까지`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
         <span style={{ '--gauge': `${percent}%` } as React.CSSProperties} />
-        <p className="break-keep">{nextAt === null ? <>나무가 다 자랐어요!</>
-          : listenGate ? <>{toGo > 0 && <>놀이 {toGo}번 더 · </>}듣고 바로 맞히기 <b>{listenGate.need}%</b> 넘으면 「{STAGE_NAMES[stage]}」{josaIGa(STAGE_NAMES[stage])} 돼요<small className="play-tree-gate-now">{listenGate.rate !== null ? <>지금 {listenGate.rate}%</> : <>듣기 5번 넘게 하면 재요</>}{onGate && <span className="play-tree-gate-go"> · 눌러서 듣기 놀이</span>}</small></>
-          : <>「{STAGE_NAMES[stage]}」까지 <b>{percent}%</b> · 놀이 {toGo}번 더</>}</p>
+        <p className="break-keep">{nextAt === null ? <EnKo en="Fully grown!" ko="나무가 다 자랐어요!" />
+          : listenGate ? <><EnKo en={<>{toGo > 0 && <>{toGo} more · </>}Listen right <b>{listenGate.need}%</b> → {STAGE_NAMES_EN[stage]}</>} ko={<>{toGo > 0 && <>놀이 {toGo}번 더 · </>}듣고 바로 맞히기 {listenGate.need}% 넘으면 「{STAGE_NAMES[stage]}」{josaIGa(STAGE_NAMES[stage])} 돼요</>} /><small className="play-tree-gate-now">{listenGate.rate !== null ? <EnKo en={`Now ${listenGate.rate}%`} ko={`지금 ${listenGate.rate}%`} /> : <EnKo en="Listen 5 times to check" ko="듣기 5번 넘게 하면 재요" />}{onGate && <span className="play-tree-gate-go"><EnKo en=" · Tap to listen" ko=" · 눌러서 듣기 놀이" /></span>}</small></>
+          : <EnKo en={<>{STAGE_NAMES_EN[stage]} <b>{percent}%</b> · {toGo} more {toGo === 1 ? 'play' : 'plays'}</>} ko={`「${STAGE_NAMES[stage]}」까지 ${percent}% · 놀이 ${toGo}번 더`} />}</p>
       </div>
       {/* 막힌 단계 바로 연습: 게이지 위에 겹친 단추(높이를 늘리지 않는다) — 기존 「다음 놀이 1번」 입구로 가서 첫 시도 정답률이 쌓이는 듣기 놀이를 한다 */}
       {listenGate && onGate && nextAt !== null && <button type="button" className="play-tree-gauge-go" data-skill="listen" onClick={onGate}
@@ -876,8 +882,10 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
         {TREE_ITEMS.map(item => {
           const count = itemCount(item, growth, used[item.id])
           const done = active?.id === item.id
+          // 0개인 아이템은 줄 수 없다 — 얻는 방법은 위 미션 줄(화면 읽기 포함)이 이미 알려 준다
+          if (count === 0 && !done) return null
           return <button key={item.id} type="button" className={`kids-button play-tree-item${item.id === 'water' ? ' play-tree-water' : ''}`} data-item={item.id} disabled={count === 0 || done} onClick={() => applyItem(item)} aria-label={done ? item.done : count > 0 ? `${item.label} 주기 ${count}개` : `${item.label}은 ${item.source}로 생겨요`}>
-            {ITEM_ICON[item.id]}<span className="break-keep">{done ? item.done : `${item.label} ${count}`}</span>
+            {ITEM_ICON[item.id]}<span className="break-keep" lang="en">{done ? item.doneEn : `${item.en} ${count}`}</span>
           </button>
         })}
       </div>
@@ -891,7 +899,7 @@ const josaIGa = (word: string) => (((word.charCodeAt(word.length - 1) - 0xac00) 
 
 /** 오늘의 미션 — 아이템을 얻는 놀이 그대로(실제 오늘 기록으로 체크) */
 // 보이는 글은 놀이 이름만(아이템은 앞 아이콘이 보여 준다) — 「1번 → 아이템」 설명은 화면 읽기에만 남긴다.
-const MISSION_TEXT: Record<TreeItemId, { play: string; item: string }> = { water: { play: '듣기·쓰기', item: '물' }, sun: { play: '말하기', item: '햇빛' }, feed: { play: '책 읽기', item: '영양제' } }
+const MISSION_TEXT: Record<TreeItemId, { play: string; item: string; en: string }> = { water: { play: '듣기·쓰기', item: '물', en: 'Listen · Write' }, sun: { play: '말하기', item: '햇빛', en: 'Speak' }, feed: { play: '책 읽기', item: '영양제', en: 'Read' } }
 
 const SKILL_COLOR: Record<Skill, string> = { listen: '#2f80ed', speak: '#ff8a1f', read: '#22b573', write: '#7b3fe4' }
 

@@ -23,6 +23,10 @@ describe('레벨별 나무 종', () => {
   it('renders the species of the child’s level with the next one teased', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth} levelOrder={2} />))
     expect(host.querySelector('.play-tree-live')?.getAttribute('data-species')).toBe('cherry')
-    expect(host.querySelector('.play-tree-species')?.textContent).toBe('레벨 2 벚나무다음 레벨: 단풍나무')
+    const species = host.querySelector('.play-tree-species')!.cloneNode(true) as Element
+    const spoken = species.cloneNode(true) as Element
+    species.querySelectorAll('.kids-sr').forEach(node => node.remove()); spoken.querySelectorAll('[aria-hidden="true"]').forEach(node => node.remove())
+    expect(species.textContent).toBe('Level 2 Cherry treeNext: Maple tree') // 아이 눈에는 영어
+    expect(spoken.textContent).toBe('레벨 2 벚나무다음 레벨: 단풍나무') // 화면 읽기는 한국어
   })
 })

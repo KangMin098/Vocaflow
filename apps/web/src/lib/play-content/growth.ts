@@ -230,6 +230,8 @@ export function thenAndNow<T extends { createdAt: number }>(clips: readonly T[])
  * 단계 기술은 2022 개정 초등 3–4학년 성취기준의 흐름(소리·낱말 → 어구 → 쉬운 문장)을 따른다(PLAY_GROWTH_DESIGN §9).
  */
 export const STAGE_NAMES = ['씨앗', '새싹', '줄기', '꽃', '열매'] as const
+/** 가로 패드 아이 화면에 보이는 단계 이름(한국어는 화면 읽기용) */
+export const STAGE_NAMES_EN = ['Seed', 'Sprout', 'Stem', 'Flower', 'Fruit'] as const
 export const STAGE_AT = [0, 10, 40, 100, 200] as const
 /** 듣기 4단계(꽃) 이상은 이번 주 첫 시도 정답률이 이 값 이상일 때만 — 횟수만으로 듣기 실력을 올리지 않는다. */
 export const LISTEN_STAGE_GATE = 70

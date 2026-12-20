@@ -6,12 +6,12 @@ import type { PlayGrowth, Skill } from './growth'
 
 export type TreeItemId = 'water' | 'sun' | 'feed'
 
-export interface TreeItem { id: TreeItemId; label: string; done: string; skills: readonly Skill[]; source: string }
+export interface TreeItem { id: TreeItemId; label: string; done: string; /** 아이 화면에 보이는 영어(한국어는 화면 읽기용) */ en: string; doneEn: string; skills: readonly Skill[]; source: string }
 
 export const TREE_ITEMS: readonly TreeItem[] = [
-  { id: 'water', label: '물', done: '물 줬어요!', skills: ['listen', 'write'], source: '듣기·쓰기 놀이' },
-  { id: 'sun', label: '햇빛', done: '햇빛 쬐었어요!', skills: ['speak'], source: '말하기·따라하기' },
-  { id: 'feed', label: '영양제', done: '영양제 줬어요!', skills: ['read'], source: '도서·읽기' },
+  { id: 'water', label: '물', done: '물 줬어요!', en: 'Water', doneEn: 'Watered!', skills: ['listen', 'write'], source: '듣기·쓰기 놀이' },
+  { id: 'sun', label: '햇빛', done: '햇빛 쬐었어요!', en: 'Sun', doneEn: 'Sunny!', skills: ['speak'], source: '말하기·따라하기' },
+  { id: 'feed', label: '영양제', done: '영양제 줬어요!', en: 'Plant food', doneEn: 'Fed!', skills: ['read'], source: '도서·읽기' },
 ]
 
 const sum = (growth: PlayGrowth, skills: readonly Skill[], key: 'total' | 'today') => skills.reduce((total, skill) => total + growth.skills[skill][key], 0)
