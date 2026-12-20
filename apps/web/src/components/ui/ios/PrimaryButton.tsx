@@ -70,7 +70,7 @@ const TONE: Record<PrimaryButtonTone, ToneStyle> = {
   },
   warning: {
     bg: 'bg-[var(--warning)]',
-    text: 'text-[#231a09]',
+    text: 'text-hl-ink',
     hoverBg: 'hover:brightness-95',
     glow: 'shadow-ios-glow-orange',
   },

@@ -29,6 +29,7 @@ import {
   NAV_GROUPS,
   PICTURE_BOOK_ITEM,
   learnerSlots,
+  mobileSlots,
   shellBandForPath,
   type NavItem,
 } from '../sidebar-config'
@@ -125,7 +126,7 @@ function sidebarCovers(route: string): boolean {
 /** 하단 탭(모바일)이 이 경로에서 켜지는가 — 어느 구간의 탭 줄에서든(과정 칸은 구간마다 다르다). */
 function tabBarCovers(route: string): boolean {
   return [...AUDIENCE_BANDS, null].some((band) =>
-    learnerSlots(band).some((s) => under(route, s.href) || s.owns.some((p) => under(route, p))),
+    mobileSlots(band).some((s) => under(route, s.href) || s.owns.some((p) => under(route, p))),
   )
 }
 

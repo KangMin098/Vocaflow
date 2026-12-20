@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상단 메뉴</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="주 메뉴" onMouseLeave="{{close}}" style="position: relative; z-index: 20; font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #14171A; background: #F4F5F1">
+<div style="max-width: 1264px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; min-height: 68px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+<a href="Main.dc.html" aria-label="everyEn 홈" style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 300; letter-spacing: -0.02em; color: #14171A; text-decoration: none">every<span style="font-weight: 800">En</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 2px; flex: 1 1 420px">
+<sc-for list="{{menus}}" as="m" hint-placeholder-count="6">
+<a href="{{m.href}}" aria-current="{{m.current}}" onMouseEnter="{{m.enter}}" onFocus="{{m.enter}}" style="padding: 11px 15px; border-radius: 999px; font-size: 16px; line-height: 22px; color: #14171A; text-decoration: none; font-weight: {{m.weight}}; background: {{m.bg}}">{{m.label}}</a>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button type="button" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #D5D9D0; background: #FFFFFF; font: inherit; font-size: 15px; color: #4A5057; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span>단어·책 검색</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; padding: 2px 7px; border-radius: 6px; background: #ECEEE7; color: #4A5057">Ctrl K</span>
+</button>
+<a href="Library.dc.html" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 8px; border-radius: 999px; border: 1px solid #D5D9D0; background: #FFFFFF; font-size: 15px; color: #14171A; text-decoration: none">
+<span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(#14171A 0 62%, #DDE0DA 62% 100%); display: grid; place-items: center"><span style="width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></span></span>
+<span>이어 읽기 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600">The Soil</span></span>
+</a>
+<a href="Session.dc.html" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: #E3F35A; font-size: 15px; font-weight: 600; color: #14171A; text-decoration: none">복습 <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 800">12</span></a>
+<button type="button" aria-label="내 계정" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #14171A; color: #FFFFFF; font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">V4</button>
+</div>
+</div>
+<sc-if value="{{hasPanel}}" hint-placeholder-val="{{ true }}">
+<div class="pop" style="position: absolute; left: 0; right: 0; top: 100%; padding: 4px 32px 0">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 12px; background: #FFFFFF; border: 1px solid #DDE0DA; border-radius: 24px; box-shadow: 0 24px 60px rgba(20,23,26,.14); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px">
+<div style="padding: 24px; border-radius: 16px; display: flex; flex-direction: column; gap: 10px; background: {{panel.tint}}">
+<div style="font-size: 13px; font-weight: 600; color: #2B3035">{{panel.eyebrow}}</div>
+<div style="font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance">{{panel.title}}</div>
+<div style="font-size: 15px; line-height: 22px; color: #2B3035">{{panel.sub}}</div>
+<div aria-hidden="true" style="display: flex; gap: 4px; height: 10px; margin: 6px 0 8px">
+<sc-for list="{{panel.bar}}" as="s" hint-placeholder-count="4">
+<span style="border-radius: 5px; flex: {{s.f}}; background: {{s.c}}"></span>
+</sc-for>
+</div>
+<a href="{{panel.href}}" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; background: #14171A; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">{{panel.cta}}<span aria-hidden="true">→</span></a>
+</div>
+<div style="display: flex; flex-direction: column; padding: 8px 4px">
+<div style="padding: 6px 12px 8px; font-size: 13px; font-weight: 600; color: #646A71">바로 가기</div>
+<sc-for list="{{panel.rows}}" as="r" hint-placeholder-count="4">
+<a href="{{r.href}}" class="hov" style="display: flex; align-items: baseline; gap: 12px; padding: 10px 12px; border-radius: 12px; color: #14171A; text-decoration: none">
+<span style="font-size: 16px; font-weight: 600; white-space: nowrap">{{r.label}}</span>
+<span style="flex: 1; font-size: 13px; color: #646A71">{{r.says}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">{{r.meta}}</span>
+</a>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; padding: 8px 4px">
+<div style="padding: 6px 12px 8px; font-size: 13px; font-weight: 600; color: #646A71">{{panel.sideTitle}}</div>
+<sc-for list="{{panel.side}}" as="r" hint-placeholder-count="3">
+<a href="{{r.href}}" class="hov" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: #14171A; text-decoration: none">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: {{r.c}}"></span>
+<span style="flex: 1; font-size: 15px; font-weight: 500">{{r.label}}</span>
+<span style="font-size: 13px; color: #646A71">{{r.meta}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["today","course","library","words","practice","record"],"default":"library"},"peek":{"editor":"enum","options":["","course","library","words","practice","record"],"default":"library"},"$preview":{"width":1440,"height":420}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: props.peek ?? 'library' }; }
+  renderVals() {
+    const INK = '#14171A', REST = '#DDE0DA', LIME = '#E3F35A', MINT = '#9FE8C8', AMBER = '#FFD27A', PINK = '#FFB3CF', SKY = '#A6D6FF';
+    const active = this.props.active ?? 'library';
+    const open = this.state.open;
+    const panels = {
+      course: { tint: '#FFE9BD', eyebrow: '고등 과정 · Cast', title: '이번 주 할 일 6개 중 3개를 끝냈어요', sub: '목표 2등급까지 남은 길을 학습지도에서 봐요.', bar: [1,1,1,0,0,0].map((v) => ({ f: 1, c: v ? INK : '#F2D391' })), cta: '학습지도 열기', href: 'Main.dc.html',
+        rows: [ { label: '기출분석', says: '문항에서 근거를 찾는 연습', meta: '', href: 'Main.dc.html' }, { label: '학습지도', says: '목표까지의 지도', meta: '3/6', href: 'Main.dc.html' }, { label: '시험 기록 입력', says: '모의고사·학평 응답', meta: '', href: 'Record.dc.html' }, { label: '전체 커리큘럼', says: '미취학부터 일반까지', meta: '', href: 'Main.dc.html' } ],
+        sideTitle: '다른 구간의 과정', side: [ { label: '중등 · 구문독해', meta: '', c: SKY, href: 'Main.dc.html' }, { label: '초등 · 파닉스', meta: '', c: MINT, href: 'Main.dc.html' }, { label: '일반 · 목적 트랙', meta: '', c: PINK, href: 'Main.dc.html' } ] },
+      library: { tint: '#D9F4E8', eyebrow: '읽던 책', title: 'The Soil', sub: 'Shannon David · A2 · 다 읽기까지 3분 정도 남았어요.', bar: [ { f: 62, c: INK }, { f: 38, c: '#B5DCCB' } ], cta: '이어 읽기', href: 'Library.dc.html',
+        rows: [ { label: '도서', says: '고전·그림책 원서', meta: '802', href: 'Library.dc.html' }, { label: '글', says: '짧은 기사와 이야기', meta: '607', href: 'Library.dc.html' }, { label: '단어장', says: '구독해서 익히는 묶음', meta: '40', href: 'Words.dc.html' }, { label: '교재', says: '학년에 맞춘 시리즈', meta: '', href: 'Library.dc.html' }, { label: '만화', says: '같은 이야기를 그림으로', meta: '', href: 'Library.dc.html' } ],
+        sideTitle: '내 책장', side: [ { label: 'Emotions come and go', meta: '다 읽음', c: MINT, href: 'Library.dc.html' }, { label: 'Waters of Mulunguzi River', meta: '담아 둠', c: SKY, href: 'Library.dc.html' }, { label: 'The Day All Colours Disappeared', meta: '담아 둠', c: SKY, href: 'Library.dc.html' } ] },
+      words: { tint: '#F1F8B8', eyebrow: '오늘 다시 볼 단어', title: '12개가 기다리고 있어요', sub: '5분이면 끝나요. 굵어진 단어는 다음에 더 늦게 만나요.', bar: [ { f: 96, c: MINT }, { f: 71, c: AMBER }, { f: 33, c: PINK }, { f: 48, c: SKY } ], cta: '복습 시작', href: 'Session.dc.html',
+        rows: [ { label: '내 단어', says: '모은 단어 전체', meta: '248', href: 'Words.dc.html' }, { label: '카드', says: '뜻을 떠올려 보기', meta: '', href: 'Session.dc.html' }, { label: '구독 단어장', says: '수능·교과서 묶음', meta: '3', href: 'Words.dc.html' } ],
+        sideTitle: '기억 상태', side: [ { label: '단단함', meta: '96', c: MINT, href: 'Words.dc.html' }, { label: '흔들림', meta: '71', c: AMBER, href: 'Words.dc.html' }, { label: '흐릿함', meta: '33', c: PINK, href: 'Words.dc.html' }, { label: '새 단어', meta: '48', c: SKY, href: 'Words.dc.html' } ] },
+      practice: { tint: '#FFDCE9', eyebrow: '추천 연습', title: '뜻 보고 단어 고르기', sub: '흐릿한 단어 33개 중 10개로 만든 5분 연습이에요.', bar: [ { f: 10, c: INK }, { f: 23, c: '#F4B4CB' } ], cta: '연습 시작', href: 'Session.dc.html',
+        rows: [ { label: '연습 고르기', says: '약한 쪽부터', meta: '', href: 'Session.dc.html' }, { label: '아케이드', says: '단어 게임', meta: '19', href: 'Session.dc.html' }, { label: '본문 퀴즈', says: '읽은 글로 확인', meta: '', href: 'Session.dc.html' }, { label: '받아쓰기', says: '듣고 통째로 쓰기', meta: '', href: 'Session.dc.html' } ],
+        sideTitle: '최근에 한 연습', side: [ { label: '카드 복습', meta: '어제', c: LIME, href: 'Session.dc.html' }, { label: 'WordBlitz', meta: '3일 전', c: PINK, href: 'Session.dc.html' }, { label: '받아쓰기', meta: '지난주', c: SKY, href: 'Session.dc.html' } ] },
+      record: { tint: '#D8ECFF', eyebrow: '이번 주', title: '7일 중 4일 공부했어요', sub: '단단해진 단어가 지난주보다 18개 늘었어요.', bar: [1,1,0,1,1,0,0].map((v) => ({ f: 1, c: v ? INK : '#AED2F5' })), cta: '기록 보기', href: 'Record.dc.html',
+        rows: [ { label: '학습 기록', says: '단어·읽기·리듬', meta: '', href: 'Record.dc.html' }, { label: '단계 점검', says: '5분 진단', meta: 'V4', href: 'Record.dc.html' }, { label: '주간 리포트', says: '한 주 돌아보기', meta: '', href: 'Record.dc.html' }, { label: '계획', says: '요일별 할 일', meta: '', href: 'Record.dc.html' } ],
+        sideTitle: '최근 기록', side: [ { label: 'The Soil 4쪽 읽음', meta: '오늘', c: MINT, href: 'Record.dc.html' }, { label: '단어 9개 복습', meta: '어제', c: LIME, href: 'Record.dc.html' }, { label: '11월 학평 입력', meta: '12월 2일', c: AMBER, href: 'Record.dc.html' } ] }
+    };
+    const defs = [ ['today','오늘','Main.dc.html'], ['course','과정','Main.dc.html'], ['library','서재','Library.dc.html'], ['words','단어','Words.dc.html'], ['practice','연습','Session.dc.html'], ['record','기록','Record.dc.html'] ];
+    const mark = 'linear-gradient(' + LIME + ',' + LIME + ') no-repeat 50% 76%/calc(100% - 22px) 36%';
+    const menus = defs.map(([key, label, href]) => ({ key, label, href,
+      current: key === active ? 'page' : 'false',
+      weight: key === active ? 700 : 500,
+      bg: key === open && key !== 'today' ? '#E6E9E0' : (key === active ? mark : 'transparent'),
+      enter: () => this.setState({ open: key === 'today' ? '' : key }) }));
+    const panel = panels[open] ?? null;
+    return { menus, hasPanel: !!panel, panel: panel ?? panels.library, close: () => this.setState({ open: '' }) };
+  }
+}
+</script>
+</body>
+</html>

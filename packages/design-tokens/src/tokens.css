@@ -328,6 +328,61 @@
   --dur-loop-slow: 30s;
 
   /* ═══════════════════════════════════════════════════════
+     2026-12-20 리뉴얼 「형광펜과 글자 굵기」(docs/design/renewal-20261220/SPEC.md §3).
+     기본값은 학습자 스킨(skins/learner-pc.css)과 같다 — 스킨 밖(공개·CSAT)에서 부품을 써도 색을 잃지 않게.
+     ═══════════════════════════════════════════════════════ */
+  /* 형광 — 먹색 글자 **뒤에 깔리는 면**으로만 쓴다. 위 글자는 언제나 --hl-ink. */
+  --hl: #E3F35A;
+  --hl-mint: #9FE8C8;
+  --hl-amber: #FFD27A;
+  --hl-pink: #FFB3CF;
+  --hl-sky: #A6D6FF;
+  --hl-soft: #F1F8B8;
+  --hl-mint-soft: #D9F4E8;
+  --hl-amber-soft: #FFE9BD;
+  --hl-pink-soft: #FFDCE9;
+  --hl-sky-soft: #D8ECFF;
+  /* 형광 면 위 글자 — 어두운 화면에서도 바뀌지 않는다 */
+  --hl-ink: #14171A;
+  --hl-ink-2: #2B3035;
+  /* 형광 면 위 비어 있는 칸(진행 칸 · 막대의 남은 쪽) — 면 색의 짙은 짝 */
+  --hl-mint-rest: #B5DCCB;
+  --hl-amber-rest: #F2D391;
+  --hl-pink-rest: #F4B4CB;
+  --hl-sky-rest: #AED2F5;
+  /* 기억 굵기 — 새 단어는 가늘고 복습할수록 굵어진다(가변 글꼴 wght 축) */
+  --wght-new: 220;
+  --wght-risk: 340;
+  --wght-shaky: 540;
+  --wght-stable: 780;
+  /* 기억 상태의 면 — 색 + 이름 + 굵기 셋이 같이 말한다(--memory-* 글자색은 그대로) */
+  --memory-new-surface: var(--hl-sky);
+  --memory-risk-surface: var(--hl-pink);
+  --memory-shaky-surface: var(--hl-amber);
+  --memory-stable-surface: var(--hl-mint);
+  /* 표시용 크기 둘 — 오늘 제목 · 복습 카드 단어 */
+  --fs-56: 56px;
+  --fs-120: 120px;
+  /* 모서리 — 카드 · 작은 카드 · 알약 · 표지 */
+  --r-card: 24px;
+  --r-card-sm: 16px;
+  --r-pill: 999px;
+  --r-cover: 14px;
+  /* 그림자 둘 — 뜬 패널 · hover. 가만히 있는 카드는 선만. */
+  --sh-panel: 0 24px 60px rgba(20, 23, 26, .14);
+  --sh-hover: 0 14px 32px rgba(20, 23, 26, .12);
+  /* 모션 일곱 — 상태가 바뀐 순간에만. 끝 상태가 기본 스타일이고 애니메이션은 from 만 갖는다. */
+  --ease-mark: cubic-bezier(.2, .8, .2, 1);
+  --dur-mark: 800ms;
+  --dur-settle: 1200ms;
+  --dur-thicken: 550ms;
+  --dur-rise: 600ms;
+  --dur-pop: 220ms;
+  --dur-grow: 900ms;
+  --dur-lift: 200ms;
+  --rise-step: 60ms;
+
+  /* ═══════════════════════════════════════════════════════
      iOS / iPadOS HIG 토큰 (v06.36)
      SF Symbols · System Colors · Materials · Motion 정합
      ═══════════════════════════════════════════════════════ */

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>기록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F1}
+@keyframes mark{from{background-size:0 42%}}
+.mark{background:linear-gradient(#E3F35A,#E3F35A) no-repeat 0 86%/100% 42%;animation:mark .8s .35s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes settle{from{font-weight:200;letter-spacing:.03em}}
+.settle{animation:settle 1.2s .3s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.pop{animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+.grow{transform-origin:left;animation:grow .9s .4s cubic-bezier(.2,.8,.2,1) backwards}
+.hov:hover{background:#ECEEE7}
+.wt{transition:font-weight .55s cubic-bezier(.2,.8,.2,1)}
+.lift{transition:transform .2s,box-shadow .2s}.lift:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(20,23,26,.12)}
+@media (prefers-reduced-motion:reduce){.mark,.rise,.settle,.pop,.grow{animation:none}.lift,.wt{transition:none}}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #14171A; background: #F4F5F1; min-height: 100vh">
+<dc-import name="TopBar" active="record" peek="" hint-size="100%,68px"></dc-import>
+<main style="max-width: 1264px; margin: 0 auto; padding: 40px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-direction: column; gap: 10px">
+<div class="rise" style="font-size: 15px; font-weight: 500; color: #4A5057">12월 14일 – 20일</div>
+<h1 class="rise" style="margin: 0; font-size: 44px; line-height: 56px; font-weight: 700; letter-spacing: -0.03em; animation-delay: .08s">이번 주에 단어 <span class="mark" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">18개</span>가 단단해졌어요</h1>
+</header>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 20px">
+<div class="rise" style="padding: 28px; border-radius: 24px; background: #FFFFFF; border: 1px solid #DDE0DA; display: flex; flex-direction: column; gap: 20px; animation-delay: .14s">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px; font-weight: 600">단어 굵기의 변화</span><span style="font-size: 13px; color: #4A5057">최근 4주</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 56px; font-size: 13px; color: #4A5057; font-weight: {{w.lw}}">{{w.label}}</span>
+<div aria-hidden="true" class="grow" style="flex: 1; display: flex; gap: 4px; height: 32px; animation-delay: {{w.delay}}">
+<span style="flex: {{w.a}}; border-radius: 8px; background: #9FE8C8"></span><span style="flex: {{w.b}}; border-radius: 8px; background: #FFD27A"></span><span style="flex: {{w.c}}; border-radius: 8px; background: #FFB3CF"></span><span style="flex: {{w.d}}; border-radius: 8px; background: #A6D6FF"></span>
+</div>
+<span style="width: 72px; text-align: right; font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums">{{w.a}}<span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 13px; font-weight: 400; color: #4A5057"> 단단함</span></span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: #4A5057">
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 4px; background: #9FE8C8"></span>단단함</span><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 4px; background: #FFD27A"></span>흔들림</span><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 4px; background: #FFB3CF"></span>흐릿함</span><span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 4px; background: #A6D6FF"></span>새 단어</span>
+</div>
+</div>
+<div class="rise" style="padding: 28px; border-radius: 24px; background: #D8ECFF; display: flex; flex-direction: column; gap: 20px; animation-delay: .2s">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px; font-weight: 600">공부한 시간</span><span style="font-size: 13px; color: #2B3035">7일 중 4일 · 모두 52분</span></div>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 10px; min-height: 180px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; height: 100%">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700">{{d.min}}</span>
+<span aria-hidden="true" style="width: 100%; border-radius: 12px; height: {{d.h}}; background: {{d.c}}"></span>
+<span style="font-size: 13px; color: #2B3035">{{d.day}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section class="rise" style="padding: 28px; border-radius: 24px; background: #FFFFFF; border: 1px solid #DDE0DA; display: flex; flex-direction: column; gap: 18px; animation-delay: .26s">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 600">어휘 단계 · 지금 V4</span><span style="font-size: 15px; color: #4A5057">V0부터 V11까지 열두 칸 중 다섯 번째 칸이에요.</span></div>
+<a href="Record.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #C9CEC3; color: #14171A; font-size: 15px; font-weight: 600; text-decoration: none">5분 단계 점검 다시 하기</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ladder}}" as="s" hint-placeholder-count="12">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<span aria-hidden="true" style="width: 100%; height: 44px; border-radius: 10px; background: {{s.c}}"></span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: {{s.w}}; color: #14171A">{{s.label}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
+<a href="Library.dc.html" class="lift rise" style="padding: 24px; border-radius: 24px; background: #D9F4E8; color: #14171A; text-decoration: none; display: flex; flex-direction: column; gap: 6px; animation-delay: .3s"><span style="font-size: 13px; font-weight: 600; color: #2B3035">읽기</span><span style="font-size: 24px; line-height: 32px; font-weight: 700">책 1권을 끝내고, 1권을 읽는 중</span><span style="font-size: 15px; color: #2B3035">Emotions come and go · The Soil 62%</span></a>
+<a href="Main.dc.html" class="lift rise" style="padding: 24px; border-radius: 24px; background: #FFE9BD; color: #14171A; text-decoration: none; display: flex; flex-direction: column; gap: 6px; animation-delay: .36s"><span style="font-size: 13px; font-weight: 600; color: #2B3035">Cast 학습지도</span><span style="font-size: 24px; line-height: 32px; font-weight: 700">11월 학평 3등급, 목표는 2등급</span><span style="font-size: 15px; color: #2B3035">이번 주 할 일 6개 중 3개 완료</span></a>
+<a href="Record.dc.html" class="lift rise" style="padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #DDE0DA; color: #14171A; text-decoration: none; display: flex; flex-direction: column; gap: 6px; animation-delay: .42s"><span style="font-size: 13px; font-weight: 600; color: #4A5057">주간 리포트</span><span style="font-size: 24px; line-height: 32px; font-weight: 700">한 주를 한 장으로 돌아보기</span><span style="font-size: 15px; color: #4A5057">일요일 밤에 새 리포트가 만들어져요.</span></a>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1220}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const weeks = [['3주 전',52,64,58,40],['2주 전',66,70,46,44],['지난주',78,72,38,50],['이번 주',96,71,33,48]].map(([label, a, b, c, d], i) => ({ label, a, b, c, d, lw: i === 3 ? 700 : 400, delay: (0.3 + i * 0.1) + 's' }));
+    const mins = [14, 11, 0, 15, 12, 0, 0];
+    const days = ['월','화','수','목','금','토','일'].map((day, i) => ({ day, min: mins[i] ? mins[i] + '분' : '·', h: mins[i] ? (mins[i] * 8) + 'px' : '10px', c: mins[i] ? '#14171A' : '#AED2F5' }));
+    const ladder = Array.from({ length: 12 }, (_, i) => ({ label: i === 4 ? '지금 V4' : 'V' + i, c: i < 4 ? '#14171A' : (i === 4 ? '#E3F35A' : '#ECEEE7'), w: i === 4 ? 800 : 500 }));
+    return { weeks, days, ladder };
+  }
+}
+</script>
+</body>
+</html>

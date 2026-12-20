@@ -16,6 +16,8 @@ import type { SearchGroups, SearchHit } from '@/lib/search/global'
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]'
 const GROUP_LABEL: Record<keyof SearchGroups, string> = { pages: '화면', books: '도서', words: '단어', videos: '영상' }
 const GROUP_ORDER: (keyof SearchGroups)[] = ['pages', 'books', 'words', 'videos']
+/** 학습자 막대에서 연 창 — 단어 · 책 · 화면 순(SPEC §4 「검색 Ctrl K」) */
+const LEARNER_ORDER: (keyof SearchGroups)[] = ['words', 'books', 'pages', 'videos']
 
 type State =
   | { kind: 'idle' }
@@ -45,7 +47,11 @@ export function SearchErrorRetry({ retrying, onRetry }: { retrying: boolean; onR
   )
 }
 
-export function SearchButton() {
+/**
+ * 열기 단추. `variant="bar"` = 학습자 상단 막대의 알약(「단어·책 검색 Ctrl K」 · 2026-12-20 리뉴얼 SPEC §4).
+ * 공개 화면은 그대로 원형 단추. 둘 다 같은 창 · 같은 API · 같은 Ctrl/⌘+K 다.
+ */
+export function SearchButton({ variant = 'icon' }: { variant?: 'icon' | 'bar' } = {}) {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
 
@@ -67,16 +73,27 @@ export function SearchButton() {
         aria-label="검색 (Ctrl+K)"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className={`inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg3)] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--tint-lavender)] ${FOCUS}`}
+        className={
+          variant === 'bar'
+            ? `inline-flex h-11 min-w-11 items-center justify-center gap-2.5 rounded-pill border border-bd-strong bg-bg2 px-3.5 font-display text-fs-15 text-[var(--t2)] transition-colors duration-[var(--dur-quick)] hover:text-[var(--t1)] ${FOCUS}`
+            : `inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg3)] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--tint-lavender)] ${FOCUS}`
+        }
       >
-        <Search size={17} aria-hidden />
+        <Search size={variant === 'bar' ? 16 : 17} aria-hidden />
+        {variant === 'bar' && (
+          <>
+            <span aria-hidden className="hidden xl:inline">단어·책 검색</span>
+            <kbd aria-hidden className="hidden rounded-md bg-bg3 px-1.5 py-0.5 font-en text-fs-13 text-[var(--t2)] lg:inline">Ctrl K</kbd>
+          </>
+        )}
       </button>
-      {open && <SearchDialog onClose={close} />}
+      {open && <SearchDialog onClose={close} learner={variant === 'bar'} />}
     </>
   )
 }
 
-function SearchDialog({ onClose }: { onClose: () => void }) {
+function SearchDialog({ onClose, learner = false }: { onClose: () => void; learner?: boolean }) {
+  const order = learner ? LEARNER_ORDER : GROUP_ORDER
   const [q, setQ] = useState('')
   const [state, setState] = useState<State>({ kind: 'idle' })
   const panel = useRef<HTMLDivElement>(null)
@@ -129,7 +146,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
   }
 
-  const total = state.kind === 'done' ? GROUP_ORDER.reduce((n, g) => n + state.groups[g].length, 0) : 0
+  const total = state.kind === 'done' ? order.reduce((n, g) => n + state.groups[g].length, 0) : 0
 
   return (
     <div
@@ -158,7 +175,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
             value={q}
             onChange={(e) => { retryRun.current = false; setQ(e.target.value) }}
             onKeyDown={(e) => { if (e.key === 'Enter' && state.kind === 'error') { e.preventDefault(); retry() } }}
-            placeholder="화면 · 도서 · 단어 · 영상 검색"
+            placeholder={learner ? '단어 · 책 · 화면 이름으로 찾기' : '화면 · 도서 · 단어 · 영상 검색'}
             autoComplete="off"
             className="h-14 min-w-0 flex-1 bg-transparent font-display text-[17px] text-[var(--t1)] outline-none placeholder:text-[var(--t2)] focus:outline-none focus-visible:outline-none"
           />
@@ -182,7 +199,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
               </div>
             </div>
           )}
-          {state.kind === 'done' && total > 0 && GROUP_ORDER.filter((g) => state.groups[g].length > 0).map((g) => (
+          {state.kind === 'done' && total > 0 && order.filter((g) => state.groups[g].length > 0).map((g) => (
             <section key={g} className="mb-2">
               <p className="px-3 pb-1 pt-3 font-display text-[12px] font-[700] tracking-[0.06em] text-[var(--ju)]">{GROUP_LABEL[g]}</p>
               <ul>{state.groups[g].map((h) => <Hit key={`${g}-${h.href ?? h.title}`} hit={h} group={g} onNavigate={onClose} />)}</ul>

@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils/cn";
 // ══════════════════════════════════════════════════════════════
 // Types
 // ══════════════════════════════════════════════════════════════
-export type CardVariant = "default" | "bordered" | "elevated" | "interactive";
+export type CardVariant = "default" | "bordered" | "elevated" | "interactive" | "tint";
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant;
@@ -25,12 +25,15 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 // ══════════════════════════════════════════════════════════════
 // Variants
 // ══════════════════════════════════════════════════════════════
+// 2026-12-20 리뉴얼(SPEC §3) — 가만히 있는 카드는 선만, 누를 수 있는 카드는 뜬다(lift), 뜬 패널만 그림자.
+// tint — 형광의 옅은 짝 면(위 글자 먹). 어느 짝인지는 className(bg-hl-*-soft)으로 준다.
 const variantStyles: Record<CardVariant, string> = {
   default: "bg-bg2 border border-bd",
-  bordered: "bg-bg border-2 border-bd",
-  elevated: "bg-bg shadow-md border border-bd",
+  bordered: "bg-bg2 border border-bd-strong",
+  elevated: "bg-bg2 border border-bd shadow-panel",
   interactive:
-    "bg-bg2 border border-bd cursor-pointer transition-all duration-normal hover:shadow-md hover:border-p hover:-translate-y-[2px]",
+    "bg-bg2 border border-bd cursor-pointer hl-lift",
+  tint: "bg-hl-soft text-hl-ink",
 };
 
 const paddingStyles = {
@@ -49,7 +52,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-lg",
+          "rounded-card",
           variantStyles[variant],
           paddingStyles[padding],
           className,

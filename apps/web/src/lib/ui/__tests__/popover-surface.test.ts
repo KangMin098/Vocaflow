@@ -38,7 +38,8 @@ describe('팝오버 껍데기', () => {
     // 2a3bb663e 가 학습자 PC 스킨의 색 훅(`vf-popover-menu` · `vf-popover-card`)을 맨 앞에 붙였다 — 실측값(10 · 16)은 그대로 잠근다.
     const kit = read('ui/tines-kit.ts')
     expect(kit).toMatch(/POPOVER_MENU = '(?:vf-popover-menu )?rounded-\[10px\]/)
-    expect(kit).toMatch(/POPOVER_CARD =\s*'(?:vf-popover-card )?rounded-\[16px\]/)
+    // 2026-12-20 리뉴얼 — 떠 있는 내용 면은 작은 카드 모서리 토큰(--r-card-sm = 16px)으로 잇는다.
+    expect(kit).toMatch(/POPOVER_CARD =\s*'(?:vf-popover-card )?rounded-card-sm /)
   })
 })
 

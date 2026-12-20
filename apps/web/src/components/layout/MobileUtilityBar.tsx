@@ -53,8 +53,8 @@ export function MobileUtilityBar({ signedIn }: MobileUtilityBarProps) {
   return (
     <nav
       aria-label="클래스·설정"
-      // md 이상은 상단 메뉴(「더 보기」 패널)가 같은 일을 한다 — 둘을 동시에 띄우면 같은 링크가 두 번이다.
-      className="flex items-center justify-end gap-1 border-b border-[var(--bd)] bg-[var(--bg)] px-2 md:hidden"
+      // lg(1024) 이상은 상단 막대의 계정 메뉴가 같은 일을 한다 — 둘을 동시에 띄우면 같은 링크가 두 번이다.
+      className="flex items-center justify-end gap-1 border-b border-[var(--bd)] bg-[var(--bg)] px-2 lg:hidden"
     >
       {FOOTER_ITEMS.map((item) => {
         const Icon = item.icon
