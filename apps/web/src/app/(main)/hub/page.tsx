@@ -75,7 +75,7 @@ export default async function HubPage() {
   return (
     <Screen width="full" background="bg" padX="none">
       <div className={"hub-reference " + atlas.today}>
-        <section className={atlas.todayBody}>
+        <section className={`${atlas.todayBody} hl-stagger`}>
           <HubBandTop data={band} />
           <AtlasHeader scene="today">
             {/* 기출 한 줄 — 할 차례인 기출 일(다시 확인 · 대조 · 적용)이 있으면 그 줄, 없으면 기존 「기출 이어서」(멈춘 세트 · 오늘 복습이 있을 때만) */}

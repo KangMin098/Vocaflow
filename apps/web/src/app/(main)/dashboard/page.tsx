@@ -139,7 +139,7 @@ export default async function DashboardPage() {
 
   return (
     <Screen width="shelf" background="bg2" padX="md">
-      <div className="dashboard-reference flex flex-col gap-4 py-6 md:py-8">
+      <div className="dashboard-reference hl-stagger flex flex-col gap-4 py-6 md:py-8">
         {/* 1. 헤더 — 날짜와 이름만. 오늘 진행·연속일은 셸 상태 띠가 이미 판다.
             v07 — 이름을 `--p`(딥 잉크)로 칠하던 것을 주묵 표식으로 바꿨다. 한 화면에서
             "여기가 당신" 이라고 말하는 자리는 하나이고, 그 표식은 브랜드 색이 맡는다. */}
