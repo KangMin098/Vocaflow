@@ -118,7 +118,10 @@ describe.each(SCHOOL_BANDS)('학습자 막대 — %s', (band) => {
     expect(items[0]).toBe(COURSE_BY_BAND[band].href)
     const next = { elementary: '/reading-lab', middle: '/csat', high: '/track', general: null }[band]
     if (next) expect(items).toContain(next)
-    else expect(items).toHaveLength(1)
+    else expect(course?.kind === 'menu' && course.panel.links).toBeFalsy()
+    // 구간별 과정 다섯(각 구간 안내) · 내 지도 — 2026-12-20 상세화
+    for (const b of BANDS) expect(items).toContain('/for/' + b.slug)
+    expect(items).toContain('/curriculum')
   })
 
   it('같은 주소를 두 번 팔지 않는다', () => {
@@ -214,11 +217,14 @@ describe('학습자 막대 — 미취학', () => {
 })
 
 describe('학습자 막대 — 구간 없음', () => {
-  it('과정 자리에 「커리큘럼」(/curriculum) 링크가 서고, 기록에는 내 지도가 겹치지 않는다', () => {
+  it('과정 자리에 「커리큘럼」 패널이 서고(첫 카드 /curriculum · 구간별 과정 다섯), 기록에는 내 지도가 겹치지 않는다', () => {
     const navNone = learnerNav(null)
     expect(navNone.bar.map((e) => e.label)).toEqual(['Today', 'Curriculum', 'Library', 'Practice', 'Progress'])
     const course = navNone.bar[1]
-    expect(course.kind === 'link' && course.item.href).toBe('/curriculum')
+    expect(course.kind).toBe('menu')
+    const items = allEntryItems([course]).map((i) => i.href)
+    expect(items[0]).toBe('/curriculum')
+    for (const b of BANDS) expect(items).toContain('/for/' + b.slug)
     const hrefs = allEntryItems(navEntries(navNone)).map((i) => i.href)
     expect(hrefs.filter((h) => h === '/curriculum')).toHaveLength(1)
   })

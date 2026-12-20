@@ -16,7 +16,9 @@
 //   · 패널 = 옅은 면 **한 장**(메뉴마다 색이 다르다) 안에 2~3열, 열 사이 얇은 세로선,
 //            첫 열은 큰 블록(제목 + 한 줄 + 그림), 나머지는 선 아이콘 목록(행 사이 얇은 가로선),
 //            맨 아래 텍스트 링크 줄(참조 Resources 의 Events · Podcast … 자리).
-//   · 원색 카드(1차 구현)는 쓰지 않는다 — 참조의 이 메뉴들은 **면 하나 + 구분선**이다.
+//   · 2026-12-20 재참조(tines 메가메뉴 캡처 Product · Solutions · Discover): 패널은 막대 아래 **왼쪽에
+//     내용 폭만큼** 붙고, 묶음마다 옅은 면 프레임 안에 진한 원색 카드(제목 · 한 줄 · 큰 그림 · ↗)나
+//     아이콘 칩 행이 앉는다. 묶음은 열릴 때 차례로 올라온다(hl-stagger — 줄이기는 페이드만).
 //
 // ── 지킨 것 ──────────────────────────────────────────────────────────────
 // · 항목·주소·순서·`owns` 의 정본은 `sidebar-config.ts`(여기서 목록을 새로 적지 않는다).
@@ -31,7 +33,6 @@
 
 'use client'
 
-import { CourseIndex } from '@/components/curriculum/Atlas'
 import atlas from '@/components/curriculum/atlas.module.css'
 import { Sun, Map, Library, Layers, ChartNoAxesColumn, ArrowRight, ArrowUpRight, ChevronDown, type LucideIcon } from 'lucide-react'
 import Image from 'next/image'
@@ -44,7 +45,6 @@ import { SearchButton } from '@/components/marketing/site/SearchDialog'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
 import type { AudienceBand } from '@/lib/learner/audience'
 
-import { DEEP_CLASS } from '@/lib/design/tone'
 
 import { pickCurrent } from './nav-match'
 import { ShortcutsHelp } from './ShortcutsHelp'
@@ -223,7 +223,7 @@ export function AppHeader({ band = null }: AppHeaderProps) {
             id={`${baseId}-${e.key}`}
             hidden={open !== e.key}
             onMouseEnter={() => hoverOpen(e.key)}
-            className="absolute inset-x-0 top-full px-4 pb-6 lg:px-10"
+            className="absolute inset-x-0 top-full mx-auto w-full max-w-[1360px] px-4 pb-6 pt-2 lg:px-10"
           >
             <Panel
               menuKey={e.key}
@@ -331,12 +331,11 @@ function BarEntry({
   )
 }
 
-// ── 패널 — 옅은 면 한 장 + 열 + 얇은 선(참조 Solutions · Resources · Company 공통 골격) ──
+// ── 패널 — 묶음 프레임들이 막대 아래 왼쪽에 나란히(참조 Product · Solutions · Discover 공통 골격) ──
 function Panel({
   menuKey,
   panel,
   label,
-  says,
   current,
   onNavigate,
 }: {
@@ -347,73 +346,67 @@ function Panel({
   current: string | null
   onNavigate: () => void
 }) {
+  const last = panel.columns.length - 1
   return (
     <div
       data-learner-megamenu={menuKey}
-      className={`${
-        menuKey === 'profile' ? 'ml-auto max-w-[320px]' : 'mx-auto max-w-[1080px]'
-      } w-full rounded-[22px] bg-[var(--bg)] p-2 shadow-[0_18px_48px_-24px_color-mix(in_srgb,var(--p)_45%,transparent)] motion-safe:animate-[vf-dropdown-in_var(--dur-slow)_var(--ease-out-quint)_both]`}
+      className={`hl-stagger flex w-fit max-w-full items-start gap-2 ${
+        panel.align === 'end' ? 'ml-auto' : ''
+      } motion-safe:animate-[vf-dropdown-in_var(--dur-slow)_var(--ease-out-quint)_both]`}
     >
-      {menuKey === 'course' && <CourseIndex onNavigate={onNavigate} />}
-      {/* 참조(tines) 골격 — 열마다 따로 선 카드. 첫 열은 진한 면(구역의 얼굴), 나머지는 옅은 면이 번갈아. */}
-      <div className="flex items-stretch gap-2">
-        {panel.columns.map((c, i) => {
-          const many = panel.columns.length > 1
-          const tone = i === 0 && many ? DEEP_CLASS.purple : i <= 1 ? panel.tone : panel.alt ?? panel.tone
-          return (
-            <div
-              key={c.eyebrow}
-              className={`${tone} min-w-0 rounded-[16px] p-4 ${c.wide ? 'flex-[1.5]' : 'flex-1'}`}
-            >
-              <p className={`${EYEBROW} flex items-center gap-1.5 px-1 opacity-80 ${i === 0 && says ? '' : 'mb-2'}`}>
-                {c.step && <StepBadge step={c.step} />}
-                {c.eyebrow}
-                {/* 열만 훑는 스크린리더가 어느 메뉴 안인지 잃지 않게 — 화면에는 나오지 않는다. */}
-                <span className="sr-only">{` — ${label}`}</span>
-              </p>
-              {i === 0 && says && (
-                <p className="mb-2 mt-1 break-keep px-1 font-body text-[12.5px] leading-snug text-[var(--t1)] opacity-80">
-                  {says}
-                </p>
-              )}
+      {panel.columns.map((c, i) => (
+        <section
+          key={c.eyebrow}
+          aria-label={`${label} · ${c.eyebrow}`}
+          className={`${c.frame ?? panel.tone} min-w-0 rounded-[20px] border border-[color-mix(in_srgb,var(--t1)_12%,transparent)] p-2 shadow-[0_18px_40px_-28px_color-mix(in_srgb,var(--t1)_55%,transparent)]`}
+        >
+          <p className={`${EYEBROW} flex items-center gap-1.5 px-2 pb-2 pt-1.5 opacity-80`}>
+            {c.step && <StepBadge step={c.step} />}
+            {c.eyebrow}
+            {/* 묶음만 훑는 스크린리더가 어느 메뉴 안인지 잃지 않게 — 화면에는 나오지 않는다. */}
+            <span className="sr-only">{` — ${label}`}</span>
+          </p>
+          {c.features.length > 0 && (
+            <div className="flex gap-2">
               {c.features.map((f) => (
                 <Feature key={f.item.href} feature={f} current={current} onNavigate={onNavigate} />
               ))}
-              {c.rows.length > 0 && (
-                <ul className="flex flex-col gap-0.5">
-                  {c.rows.map((r) => (
-                    <li key={r.item.href}>
-                      <Row row={r} current={current} onNavigate={onNavigate} />
-                    </li>
-                  ))}
-                </ul>
-              )}
             </div>
-          )
-        })}
-      </div>
-
-      {/* 하단 텍스트 링크 줄 — 열 밖 · 번호 밖이라 흐름 단계로 읽히지 않는다(만화가 여기 산다). */}
-      {panel.links && (
-        <div className={`${panel.tone} mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 rounded-[14px] px-4 py-1`}>
-          <span className={`${EYEBROW} opacity-70`}>{panel.links.eyebrow}</span>
-          {panel.links.items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={current === item.href ? 'page' : undefined}
-              aria-label={item.ariaLabel ?? item.label}
-              onClick={onNavigate}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 font-display text-[13.5px] text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_10%,transparent)] ${
-                current === item.href ? 'font-[700]' : 'font-[500]'
-              } ${FOCUS}`}
-            >
-              {item.label}
-              <ArrowRight size={13} aria-hidden className="shrink-0 opacity-70" />
-            </Link>
-          ))}
-        </div>
-      )}
+          )}
+          {c.rows.length > 0 && (
+            <ul className="flex w-[288px] flex-col gap-0.5">
+              {c.rows.map((r) => (
+                <li key={r.item.href}>
+                  <Row row={r} current={current} onNavigate={onNavigate} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {/* 하단 링크 줄 — 마지막 묶음 아래. 열 밖 · 번호 밖이라 흐름 단계로 읽히지 않는다(만화 · 다음 구간). */}
+          {i === last && panel.links && (
+            <div className="mt-2 border-t border-[color-mix(in_srgb,var(--t1)_14%,transparent)] px-2 pt-2">
+              <p className={`${EYEBROW} opacity-70`}>{panel.links.eyebrow}</p>
+              <div className="flex flex-wrap gap-x-1">
+                {panel.links.items.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={current === item.href ? 'page' : undefined}
+                    aria-label={item.ariaLabel ?? item.label}
+                    onClick={onNavigate}
+                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 font-display text-[13.5px] text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_10%,transparent)] ${
+                      current === item.href ? 'font-[700]' : 'font-[500]'
+                    } ${FOCUS}`}
+                  >
+                    {item.label}
+                    <ArrowRight size={13} aria-hidden className="shrink-0 opacity-70" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      ))}
     </div>
   )
 }
@@ -440,7 +433,7 @@ function StepBadge({ step }: { step: Step }) {
   )
 }
 
-/** 큰 블록 — 제목 + 한 줄 + 그림(참조 첫 열의 「By product」 자리). */
+/** 카드 — 진한 원색 면 · 제목 · 한 줄 · 아래 왼쪽 큰 그림 · 아래 오른쪽 화살표(참조 Solutions 의 IT · Security). */
 function Feature({
   feature,
   current,
@@ -451,50 +444,54 @@ function Feature({
   onNavigate: () => void
 }) {
   const isCurrent = current === feature.item.href
+  const Arrow = feature.arrow === 'out' ? ArrowUpRight : ArrowRight
   return (
     <Link
       href={feature.item.href}
       aria-current={isCurrent ? 'page' : undefined}
       aria-label={feature.item.ariaLabel ?? feature.title}
       onClick={onNavigate}
-      className={`group relative flex min-h-[112px] items-start gap-3 rounded-[14px] p-3 pr-2 text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_8%,transparent)] ${
-        isCurrent ? 'bg-[color-mix(in_srgb,var(--t1)_10%,transparent)]' : ''
-      } ${FOCUS}`}
+      className={`${feature.deep} group relative flex h-[244px] w-[222px] shrink-0 flex-col overflow-hidden rounded-[14px] p-4 text-[var(--t1)] transition-[filter] duration-[var(--dur-quick)] hover:brightness-[1.06] ${FOCUS}`}
     >
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5">
+      {(feature.step || feature.tag || isCurrent) && (
+        <span className="mb-1.5 flex items-center gap-1.5">
           {feature.step && <StepBadge step={feature.step} />}
-          <span className="break-keep font-serif text-[21px] font-[500] leading-tight">
-            {feature.title}
-          </span>
+          {feature.tag && (
+            <span className="inline-flex h-[20px] items-center rounded-full bg-[color-mix(in_srgb,var(--t1)_18%,transparent)] px-2 font-mono text-[10px] font-[700] uppercase tracking-[0.04em]">
+              {feature.tag}
+            </span>
+          )}
           {isCurrent && (
-            <span className="ml-1 inline-flex h-[18px] items-center rounded-full bg-[color-mix(in_srgb,var(--t1)_18%,transparent)] px-1.5 font-mono text-[9.5px] font-[700] uppercase tracking-[0.04em]">
+            <span className="inline-flex h-[20px] items-center rounded-full bg-[color-mix(in_srgb,var(--t1)_18%,transparent)] px-2 font-mono text-[10px] font-[700] uppercase tracking-[0.04em]">
               지금
             </span>
           )}
         </span>
-        <span className="mt-1.5 block max-w-[30ch] break-keep font-body text-[12.5px] leading-snug opacity-85">
-          {feature.body}
-        </span>
-        <span className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-[700] uppercase tracking-[0.04em] opacity-0 transition-opacity duration-[var(--dur-quick)] group-hover:opacity-80">
-          열기 {feature.arrow === 'out' ? <ArrowUpRight size={12} /> : <ArrowRight size={12} />}
-        </span>
+      )}
+      <span className="break-keep font-display text-[22px] font-[500] leading-[1.15] tracking-[-0.01em]">
+        {feature.title}
       </span>
+      <span className="mt-1.5 block break-keep font-body text-[12.5px] leading-snug opacity-90">{feature.body}</span>
       {feature.art && (
         <Image
           loading="eager"
           src={`${ILLO}/${feature.art}.webp`}
           alt=""
-          width={1328}
-          height={1328}
-          className="mt-1 w-[76px] shrink-0 select-none rounded-[12px]"
+          width={1024}
+          height={1024}
+          className="pointer-events-none absolute bottom-2 left-2 w-[108px] select-none transition-transform duration-[var(--dur-normal)] ease-out group-hover:-translate-y-1 motion-reduce:transition-none"
         />
       )}
+      <Arrow
+        size={18}
+        aria-hidden
+        className="absolute bottom-4 right-4 transition-transform duration-[var(--dur-quick)] group-hover:translate-x-0.5 motion-reduce:transition-none"
+      />
     </Link>
   )
 }
 
-/** 목록 행 — 선 아이콘 + 제목 + 한 줄. 행 사이 얇은 가로선(참조와 같다). 누르는 자리 44px. */
+/** 행 — 아이콘 칩 + 제목 + 한 줄(참조 BY INDUSTRY). 누르는 자리 44px. */
 function Row({
   row,
   current,
@@ -512,26 +509,25 @@ function Row({
       aria-current={isCurrent ? 'page' : undefined}
       aria-label={row.item.ariaLabel ?? row.title}
       onClick={onNavigate}
-      className={`flex min-h-[44px] items-center gap-2.5 rounded-[10px] px-2 py-2 text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_9%,transparent)] ${
+      className={`flex min-h-[44px] items-start gap-3 rounded-[12px] px-2 py-2 text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_9%,transparent)] ${
         isCurrent ? 'bg-[color-mix(in_srgb,var(--t1)_11%,transparent)]' : ''
       } ${FOCUS}`}
     >
-      <span className="inline-flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[8px] bg-[color-mix(in_srgb,var(--t1)_12%,transparent)]">
-        {row.step ? <StepBadge step={row.step} /> : <Icon size={15} strokeWidth={1.75} aria-hidden />}
+      <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[color-mix(in_srgb,var(--t1)_12%,transparent)]">
+        {row.step ? <StepBadge step={row.step} /> : <Icon size={16} strokeWidth={1.75} aria-hidden />}
       </span>
       <span className="min-w-0">
-        <span
-          className={`block font-display text-[13.5px] leading-tight ${
-            isCurrent ? 'font-[700]' : 'font-[600]'
-          }`}
-        >
+        <span className={`flex items-center gap-1.5 font-display text-[14px] leading-tight ${isCurrent ? 'font-[700]' : 'font-[600]'}`}>
           {row.title}
+          {row.tag && (
+            <span className="inline-flex h-[18px] items-center rounded-full border border-[color-mix(in_srgb,var(--t1)_40%,transparent)] px-1.5 font-mono text-[9.5px] font-[700] uppercase tracking-[0.04em]">
+              {row.tag}
+            </span>
+          )}
           {isCurrent && <span className="sr-only"> (현재 화면)</span>}
         </span>
         {row.body && (
-          <span className="mt-0.5 block break-keep font-body text-[12px] leading-snug opacity-80">
-            {row.body}
-          </span>
+          <span className="mt-0.5 block break-keep font-body text-[12.5px] leading-snug opacity-80">{row.body}</span>
         )}
       </span>
     </Link>

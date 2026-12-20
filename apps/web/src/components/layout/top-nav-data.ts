@@ -17,12 +17,20 @@
 //   · 기록  = 이전 Growth 패널 + 내 지도 + 단계 점검. 설정 · 전체 보기는 프로필 메뉴로 갔다.
 //   · 미취학 = 오늘 · 소리 놀이 · 그림책 세 링크뿐이다.
 //
+// ── 2026-12-20 tines 메가메뉴 문법으로 상세화(사용자 지시 · 참조 캡처 Product · Solutions · Discover) ──
+//
+//   · 패널은 막대 아래 **왼쪽에 내용 폭만큼** 붙는다. 묶음마다 옅은 면 **프레임**이 있고,
+//     그 안에 진한 원색 **카드**(제목 · 한 줄 · 큰 그림 · 오른쪽 아래 화살표) 또는 아이콘 칩 **행**이 앉는다.
+//   · 커리큘럼(과정)은 구간이 없어도 링크가 아니라 패널이다 — 내 길(과정 · 사다리 지도) + 구간별 과정 다섯.
+//   · 「내 지도」(/curriculum)는 기록이 아니라 과정 패널이 판다(같은 주소를 두 번 팔지 않는다).
+//
 // 번호는 여전히 순서일 뿐 진도·자격·잠금이 아니다(LEARNING_FRAMEWORK §4①).
 // 한 줄 설명(`blurb`)은 면 안에서 읽히는 copy 라 여기 산다. 이미 정본이 있는 것
 // (서가 · 내 책장 면)은 `lib/library/tabs.ts` 의 `says` 를 그대로 읽는다.
 
+import { BANDS } from '@/lib/curriculum/bands'
 import { routeArt } from '@/lib/design/route-art'
-import { TINT_CLASS } from '@/lib/design/tone'
+import { DEEP_CLASS, TINT_CLASS } from '@/lib/design/tone'
 import type { AudienceBand } from '@/lib/learner/audience'
 import { LIBRARY_TABS, MY_LIBRARY_TABS } from '@/lib/library/tabs'
 
@@ -78,9 +86,17 @@ const TAB_SAYS = new Map<string, string>(
 
 export const blurb = (href: string): string => TAB_SAYS.get(href) ?? BLURB[href] ?? ''
 
-/** 그림 — 타일(앱 아이콘 모양)과 소품(투명 물건). 경로가 이미 가진 것을 쓴다. */
-const tileOf = (href: string): string | null => routeArt(href.split('?')[0])?.tile ?? null
-const spotOf = (href: string): string | null => routeArt(href.split('?')[0])?.spot ?? null
+/** 그림 — 카드 아래에 앉는 투명 소품. 메뉴 얼굴 카드는 전용 그림(`menu-*`, 2026-12-20 생성), 나머지는 경로의 소품. */
+const MENU_ART: Record<string, string> = {
+  '/hub': 'menu-today',
+  '/curriculum': 'menu-curriculum',
+  '/library': 'menu-library',
+  '/practice': 'menu-practice',
+  '/dashboard': 'menu-progress',
+  '/diagnostic': 'menu-check',
+}
+const spotOf = (href: string): string | null =>
+  MENU_ART[href] ?? routeArt(href.split('?')[0])?.spot ?? null
 
 /** 흐름 번호 표식 — 순서이지 진도가 아니다. */
 export interface Step {
@@ -90,27 +106,35 @@ export interface Step {
   accent: string
 }
 
-/** 큰 블록 — 제목 + 한 줄 + 그림. */
+/** 카드 — 진한 원색 면 + 제목 + 한 줄 + 큰 그림(참조 Solutions 의 IT · Security 카드). */
 export interface PanelFeature {
   item: NavItem
   title: string
   body: string
   art: string | null
+  /** 카드 면 색(DEEP_CLASS) */
+  deep: string
   step?: Step
   arrow: 'in' | 'out'
+  /** 카드 위에 작게 붙는 꼬리표(「중등 과정」 등) */
+  tag?: string
 }
 
-/** 목록 행 — 선 아이콘 + 제목 + 한 줄. 행 사이는 얇은 가로선. */
+/** 목록 행 — 아이콘 칩 + 제목 + 한 줄(참조 BY INDUSTRY). */
 export interface PanelRow {
   item: NavItem
   title: string
   body: string
   step?: Step
+  /** 「내 구간」 같은 꼬리표 */
+  tag?: string
 }
 
-/** 열 — 눈썹 하나 + 큰 블록들 + 목록. 열 사이는 얇은 세로선. */
+/** 묶음 — 옅은 면 프레임 하나 + 눈썹 + 카드들 + 행 목록(참조 BY FUNCTION · BY INDUSTRY). */
 export interface PanelColumn {
   eyebrow: string
+  /** 프레임 면 색(TINT_CLASS) — 없으면 패널 tone */
+  frame?: string
   /** 눈썹 자체가 그 구역의 입구가 되기도 한다(부모 주소를 잃지 않으려고) */
   eyebrowHref?: string
   step?: Step
@@ -126,8 +150,10 @@ export interface MenuPanel {
   /** 셋째 열 이후 카드 색 — 참조(tines)처럼 열마다 면이 갈린다. 없으면 tone. */
   alt?: string
   columns: PanelColumn[]
-  /** 하단 텍스트 링크 줄 */
+  /** 하단 텍스트 링크 줄 — 열 밖 · 번호 밖 */
   links?: { eyebrow: string; items: NavItem[] }
+  /** 막대 오른쪽 끝에 붙일지(프로필) */
+  align?: 'start' | 'end'
 }
 
 export type TopEntry =
@@ -151,14 +177,17 @@ const stepOf = (g: (typeof NAV_GROUPS)[number]): Step => ({
 
 const feature = (
   item: NavItem,
-  opts: { step?: Step; arrow?: 'in' | 'out'; art?: string } = {},
+  deep: string,
+  opts: { step?: Step; arrow?: 'in' | 'out'; art?: string; tag?: string; body?: string } = {},
 ): PanelFeature => ({
   item,
   title: item.label,
-  body: blurb(item.href),
-  art: opts.art ?? tileOf(item.href),
+  body: opts.body ?? blurb(item.href),
+  art: opts.art ?? spotOf(item.href),
+  deep,
   step: opts.step,
   arrow: opts.arrow ?? 'in',
+  tag: opts.tag,
 })
 
 const row = (item: NavItem, step?: Step): PanelRow => ({
@@ -211,8 +240,15 @@ function todayEntry(band: AudienceBand | null): TopEntry {
       {
         tone: TINT_CLASS.teal,
         columns: [
-          { eyebrow: 'Today', wide: true, features: [feature(today)], rows: [] },
-          { eyebrow: '오늘의 계획', features: [], rows: [row(PLAN)] },
+          {
+            eyebrow: 'Today',
+            frame: TINT_CLASS.teal,
+            features: [
+              feature(today, DEEP_CLASS.green, { body: '이어 할 것 · 다시 볼 단어 · 읽을 책을 한 화면에.' }),
+              feature(PLAN, DEEP_CLASS.purple),
+            ],
+            rows: [],
+          },
         ],
       },
       band,
@@ -220,24 +256,50 @@ function todayEntry(band: AudienceBand | null): TopEntry {
   }
 }
 
-/** 과정 — 구간의 과정 하나 + 아래 줄에 다음 구간의 과정. */
-function courseEntry(band: Exclude<AudienceBand, 'preschool'>): TopEntry {
-  const course = COURSE_BY_BAND[band]
-  const next = NEXT_BAND[band]
+const STAGE_BLURB: Record<AudienceBand, string> = {
+  preschool: '소리를 듣고 따라 하며 놀아요.',
+  elementary: '글자와 소리의 규칙을 하나씩.',
+  middle: '긴 문장을 덩어리로 끊어 읽어요.',
+  high: '기출 두 문항으로 출제 설계를 읽어요.',
+  general: '여행 · 일 · 시험 — 목적에 맞춰.',
+}
+
+/** 구간별 과정 다섯 — 각 구간 안내(/for/…)로 간다. 내 구간에는 꼬리표가 붙는다. */
+const stageRows = (band: AudienceBand | null): PanelRow[] =>
+  BANDS.map((b) => ({
+    item: {
+      label: `${b.label} · ${b.course.label}`,
+      href: `/for/${b.slug}`,
+      icon: COURSE_BY_BAND[b.band].icon,
+      ariaLabel: `${b.label} 구간 안내 — ${b.course.label}`,
+    },
+    title: `${b.label} · ${b.course.label}`,
+    body: STAGE_BLURB[b.band],
+    tag: b.band === band ? '내 구간' : undefined,
+  }))
+
+/**
+ * 과정(커리큘럼) — 구간이 있으면 내 과정 + 내 지도, 없으면 커리큘럼 지도 하나.
+ * 오른쪽 묶음은 구간별 과정 다섯, 아래 줄은 다음 구간의 과정.
+ */
+function courseEntry(band: Exclude<AudienceBand, 'preschool'> | null): TopEntry {
+  const mine: PanelFeature[] = band
+    ? [
+        feature(COURSE_BY_BAND[band], DEEP_CLASS.purple, { tag: `${BAND_LABEL[band]} 과정` }),
+        feature(MY_MAP_ITEM, DEEP_CLASS.ink, { art: MENU_ART['/curriculum'] }),
+      ]
+    : [feature(CURRICULUM_ITEM, DEEP_CLASS.purple, { body: '열두 칸 사다리 · 구간별 과정 · 내가 설 칸을 한 지도에.' })]
+  const next = band ? NEXT_BAND[band] : null
   return {
     kind: 'menu',
     key: 'course',
-    label: '과정',
-    says: `${BAND_LABEL[band]} 구간의 과정`,
+    label: band ? '과정' : '커리큘럼',
+    says: band ? `${BAND_LABEL[band]} 구간의 과정` : '열두 칸 사다리와 구간별 과정',
     panel: {
       tone: TINT_CLASS.yellow,
       columns: [
-        {
-          eyebrow: `${BAND_LABEL[band]} 과정`,
-          wide: true,
-          features: [feature(course, { art: spotOf(course.href) ?? undefined })],
-          rows: [],
-        },
+        { eyebrow: band ? 'My course' : 'Curriculum', frame: TINT_CLASS.lavender, features: mine, rows: [] },
+        { eyebrow: 'By stage', frame: TINT_CLASS.yellow, features: [], rows: stageRows(band) },
       ],
       links: next ? { eyebrow: `다음 구간 · ${BAND_LABEL[next]}`, items: [COURSE_BY_BAND[next]] } : undefined,
     },
@@ -257,14 +319,17 @@ function libraryEntry(band: AudienceBand | null): TopEntry {
         alt: TINT_CLASS.peach,
         columns: [
           {
-            eyebrow: '읽을 곳',
-            wide: true,
-            features: [feature(library), feature(myLibrary, { art: 'spot-reading' })],
+            eyebrow: 'Read',
+            frame: TINT_CLASS.green,
+            features: [
+              feature(library, DEEP_CLASS.green),
+              feature(myLibrary, DEEP_CLASS.purple, { art: 'spot-reading' }),
+            ],
             rows: [],
           },
-          // 눈썹에 링크를 달지 않는다 — 부모 주소(/library · /text)는 첫 열의 큰 블록이 이미 판다.
-          { eyebrow: '서가', features: [], rows: (library.children ?? []).map((c) => row(c)) },
-          { eyebrow: '내 책장', features: [], rows: (myLibrary.children ?? []).map((c) => row(c)) },
+          // 눈썹에 링크를 달지 않는다 — 부모 주소(/library · /text)는 첫 묶음의 카드가 이미 판다.
+          { eyebrow: '서가', frame: TINT_CLASS.peach, features: [], rows: (library.children ?? []).map((c) => row(c)) },
+          { eyebrow: '내 책장', frame: TINT_CLASS.lavender, features: [], rows: (myLibrary.children ?? []).map((c) => row(c)) },
         ],
         // 만화는 열 밖 · 번호 밖 — 단계가 아니라 읽는 방식이다(2026-08-16 결정).
         links: { eyebrow: ASIDE_GROUP.says, items: [...ASIDE_GROUP.items] },
@@ -288,26 +353,23 @@ function practiceEntry(band: AudienceBand | null): TopEntry {
         columns: [
           {
             eyebrow: '모으고 익히기',
-            wide: true,
+            frame: TINT_CLASS.lavender,
             features: [
-              feature(pick(WORDS.items, '/wordvault'), { step: stepOf(WORDS) }),
-              feature(pick(PRACTICE.items, '/practice'), { step: stepOf(PRACTICE) }),
+              feature(pick(WORDS.items, '/wordvault'), DEEP_CLASS.green, { step: stepOf(WORDS) }),
+              feature(pick(PRACTICE.items, '/practice'), DEEP_CLASS.purple, { step: stepOf(PRACTICE) }),
             ],
             rows: [],
           },
           // ⚠️ 열 순서 = 번호 순서. 놀이(③)를 ④⑤ 뒤에 두면 번호가 되돌아간다(회귀가 잡는다).
           {
             eyebrow: '놀이로',
-            features: [
-              feature(pick(PRACTICE.items, '/arcade'), {
-                step: stepOf(PRACTICE),
-                art: spotOf('/arcade') ?? undefined,
-              }),
-            ],
+            frame: TINT_CLASS.peach,
+            features: [feature(pick(PRACTICE.items, '/arcade'), DEEP_CLASS.orange, { step: stepOf(PRACTICE) })],
             rows: [],
           },
           {
             eyebrow: '확인하고 완성하기',
+            frame: TINT_CLASS.yellow,
             features: [],
             rows: [
               row(pick(CONQUER.items, '/scriptquiz'), stepOf(CONQUER)),
@@ -323,7 +385,10 @@ function practiceEntry(band: AudienceBand | null): TopEntry {
 
 /** 기록 — 이전 Growth 패널 + 내 지도 + 단계 점검. 구간이 없으면 내 지도는 과정 자리가 판다. */
 function recordsEntry(band: AudienceBand | null): TopEntry {
-  const manage = [...(growth.children ?? []).filter((c) => c.href !== PLAN.href), ...(band ? [MY_MAP_ITEM] : [])]
+  // 「내 지도」 는 과정 패널이 판다(2026-12-20). 단계 점검은 그림 카드로, 나머지(리포트)는 행으로.
+  const kids = (growth.children ?? []).filter((c) => c.href !== PLAN.href)
+  const check = kids.filter((c) => c.href === '/diagnostic')
+  const manage = kids.filter((c) => c.href !== '/diagnostic')
   return {
     kind: 'menu',
     key: 'records',
@@ -333,8 +398,13 @@ function recordsEntry(band: AudienceBand | null): TopEntry {
       {
         tone: TINT_CLASS.pink,
         columns: [
-          { eyebrow: '기록', wide: true, features: [feature(growth)], rows: [] },
-          { eyebrow: '학습 관리', features: [], rows: manage.map((c) => row(c)) },
+          {
+            eyebrow: 'Progress',
+            frame: TINT_CLASS.pink,
+            features: [feature(growth, DEEP_CLASS.magenta), ...check.map((c) => feature(c, DEEP_CLASS.ink))],
+            rows: [],
+          },
+          { eyebrow: '학습 관리', frame: TINT_CLASS.teal, features: [], rows: manage.map((c) => row(c)) },
         ],
       },
       band,
@@ -350,7 +420,8 @@ export const PROFILE_ENTRY: TopEntry = {
   says: '설정과 전체 화면 지도',
   panel: {
     tone: TINT_CLASS.lavender,
-    columns: [{ eyebrow: '내 계정', features: [], rows: PROFILE_ITEMS.map((i) => row(i)) }],
+    align: 'end',
+    columns: [{ eyebrow: '내 계정', frame: TINT_CLASS.lavender, features: [], rows: PROFILE_ITEMS.map((i) => row(i)) }],
   },
 }
 
@@ -374,7 +445,7 @@ export function learnerNav(band: AudienceBand | null): LearnerNav {
   } else {
     bar = [
       todayEntry(band),
-      band ? courseEntry(band) : link('course', CURRICULUM_ITEM),
+      courseEntry(band),
       libraryEntry(band),
       practiceEntry(band),
       recordsEntry(band),
