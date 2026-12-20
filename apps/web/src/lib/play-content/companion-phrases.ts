@@ -148,15 +148,16 @@ export interface CareMoodInput {
 /** 말풍선 표정(CSS data-mood 와 같은 이름 — 배고픔은 쓰지 않는다) */
 export type CareMood = 'happy' | 'sleepy' | 'excited' | 'calm'
 
-export function careMoodLine(input: CareMoodInput): { mood: CareMood; bubble: string } {
+/** bubble = 화면 읽기용 한국어 · en = 가로 패드 아이 화면에 보이는 영어 말풍선 */
+export function careMoodLine(input: CareMoodInput): { mood: CareMood; bubble: string; en: string } {
   const hearts = Number.isFinite(input.hearts) ? Math.max(0, Math.floor(input.hearts)) : 0
   // 방금 준 돌봄 반응은 하트가 이미 하나 이상이다(주는 순간 기록된다)
-  if (input.recent === 'toy') return { mood: 'excited', bubble: '신나요!' }
-  if (input.recent === 'snack') return { mood: 'happy', bubble: '냠냠, 맛있어요!' }
-  if (hearts === 0) return { mood: 'calm', bubble: '같이 놀자!' }
-  if (input.levelledUp) return { mood: 'excited', bubble: '신나요!' }
-  if (input.sleepy) return { mood: 'sleepy', bubble: '쿨쿨, 졸려요' }
-  if (hearts >= 4) return { mood: 'excited', bubble: '오늘 최고로 행복해요!' }
-  if (hearts >= 2) return { mood: 'happy', bubble: '기분 좋아요' }
-  return { mood: 'happy', bubble: '고마워요! 또 놀자' }
+  if (input.recent === 'toy') return { mood: 'excited', bubble: '신나요!', en: 'Yay!' }
+  if (input.recent === 'snack') return { mood: 'happy', bubble: '냠냠, 맛있어요!', en: 'Yum, yummy!' }
+  if (hearts === 0) return { mood: 'calm', bubble: '같이 놀자!', en: "Let's play!" }
+  if (input.levelledUp) return { mood: 'excited', bubble: '신나요!', en: 'Yay!' }
+  if (input.sleepy) return { mood: 'sleepy', bubble: '쿨쿨, 졸려요', en: 'Zzz… sleepy' }
+  if (hearts >= 4) return { mood: 'excited', bubble: '오늘 최고로 행복해요!', en: 'Best day ever!' }
+  if (hearts >= 2) return { mood: 'happy', bubble: '기분 좋아요', en: 'I feel good!' }
+  return { mood: 'happy', bubble: '고마워요! 또 놀자', en: 'Thanks! Play again!' }
 }

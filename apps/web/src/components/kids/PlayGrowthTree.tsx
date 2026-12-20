@@ -38,8 +38,8 @@ import { HubWalletProvider } from './HubWalletContext'
 import './kids-motto.css'
 
 const GROWTH_TABS = [
-  { id: 'buddy', label: '동료', icon: <img className="play-art-icon" src="/kids/icons/companions.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'home', label: '집', icon: <img className="play-art-icon" src="/kids/icons/home.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'garden', label: '정원', icon: <img className="play-art-icon" src="/kids/icons/garden.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'market', label: '시장', icon: <img className="play-art-icon" src="/kids/icons/market.webp" alt="" width={28} height={28} draggable={false} /> },
-  { id: 'trip', label: '탐험', icon: <img className="play-art-icon" src="/kids/icons/expedition.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'museum', label: '박물관', icon: <img className="play-art-icon" src="/kids/icons/museum.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'event', label: '이벤트', icon: <img className="play-art-icon" src="/kids/icons/event.webp" alt="" width={28} height={28} draggable={false} /> },
+  { id: 'buddy', label: '동료', en: 'Buddies', icon: <img className="play-art-icon" src="/kids/icons/companions.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'home', label: '집', en: 'Home', icon: <img className="play-art-icon" src="/kids/icons/home.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'garden', label: '정원', en: 'Garden', icon: <img className="play-art-icon" src="/kids/icons/garden.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'market', label: '시장', en: 'Market', icon: <img className="play-art-icon" src="/kids/icons/market.webp" alt="" width={28} height={28} draggable={false} /> },
+  { id: 'trip', label: '탐험', en: 'Trip', icon: <img className="play-art-icon" src="/kids/icons/expedition.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'museum', label: '박물관', en: 'Museum', icon: <img className="play-art-icon" src="/kids/icons/museum.webp" alt="" width={28} height={28} draggable={false} /> }, { id: 'event', label: '이벤트', en: 'Events', icon: <img className="play-art-icon" src="/kids/icons/event.webp" alt="" width={28} height={28} draggable={false} /> },
 ] as const
 type GrowthTabId = typeof GROWTH_TABS[number]['id']
 const tabKey = (childId?: string) => `everyen-play-growth-tab:${childId ?? 'guest'}`
@@ -260,7 +260,7 @@ export function GrowthTabs({ childId, panels, growth, now }: { childId?: string;
         const count = alertOf(entry.id)
         return <button key={entry.id} type="button" role="tab" id={`play-growth-tab-${entry.id}`} aria-selected={entry.id === shown} aria-controls={entry.id === shown ? `play-growth-panel-${entry.id}` : undefined} tabIndex={entry.id === tab ? 0 : -1} className="play-hub-tab break-keep" data-alert={count > 0 || undefined}
           aria-label={count > 0 ? `${entry.label} — ${HUB_ALERT_LABEL[entry.id as keyof HubAlerts]} ${count}` : undefined} onClick={() => { choose(entry.id); setPoke(n => n + 1); if (!wide) setSheet(true) }}>
-          <span className="play-hub-tab-icon" aria-hidden>{entry.icon}</span><span className="play-hub-tab-label">{entry.label}</span>
+          <span className="play-hub-tab-icon" aria-hidden>{entry.icon}</span><span className="play-hub-tab-label"><EnKo en={entry.en} ko={entry.label} /></span>
           {count > 0 && <span className="play-hub-tab-dot" key={count} aria-hidden="true">{count > 99 ? '99+' : count}</span>}
         </button>
       })}
@@ -551,6 +551,11 @@ function useBadgeFloor(record: ReturnType<typeof badgeRecord>, childId: string |
   return { floor, fresh, clear: () => setFresh([]) }
 }
 
+/** 배지판에 보이는 영어 한 줄(배지 이름·단위는 화면 읽기의 한국어 nextText 가 맡는다) */
+function nextTextEn(next: BadgeNext): ReactNode {
+  return next.gate ? <>Next badge: listen right <b>{LISTEN_STAGE_GATE}%</b></> : <>Next badge: <b>{next.left}</b> more</>
+}
+
 function nextText(next: BadgeNext): ReactNode {
   return next.gate
     ? <>듣고 바로 맞히기 <b>{LISTEN_STAGE_GATE}%</b> 넘으면 「{next.badge.name}」</>
@@ -570,8 +575,8 @@ function GrowthBadges({ growth, childId, recallCorrect }: { growth: PlayGrowth; 
     <details className="play-badges">
       <summary className="break-keep">
         <span className="play-badges-medal" aria-hidden="true"><Award size={26} /></span>
-        <span className="play-badges-count">업적 배지 <b>{board.earned}</b><small>/{board.total}</small></span>
-        {board.next && <small className="play-badges-next">다음 배지까지 {nextText(board.next)}</small>}
+        <span className="play-badges-count"><EnKo en="Badges" ko="업적 배지" /> <b>{board.earned}</b><small>/{board.total}</small></span>
+        {board.next && <small className="play-badges-next"><EnKo en={nextTextEn(board.next)} ko={<>다음 배지까지 {nextText(board.next)}</>} /></small>}
       </summary>
       <ul className="play-badges-families">
         {board.families.map(view => <li key={view.family} data-family={view.family}>
@@ -585,7 +590,7 @@ function GrowthBadges({ growth, childId, recallCorrect }: { growth: PlayGrowth; 
               </li>
             })}
           </ul>
-          {view.next ? <p className="play-badges-left break-keep">다음 배지까지 {nextText(view.next)}</p> : <p className="play-badges-left break-keep" data-done="true">이 묶음 배지를 모두 받았어요</p>}
+          {view.next ? <p className="play-badges-left break-keep"><EnKo en={nextTextEn(view.next)} ko={<>다음 배지까지 {nextText(view.next)}</>} /></p> : <p className="play-badges-left break-keep" data-done="true"><EnKo en="All badges here!" ko="이 묶음 배지를 모두 받았어요" /></p>}
         </li>)}
       </ul>
     </details>
@@ -650,7 +655,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
     <WeekTrend growth={growth} />
     <GrowthBadges growth={growth} childId={childId} recallCorrect={recallCorrect} />
     <details className="play-growth-more">
-      <summary className="break-keep">가지별 기록 보기</summary>
+      <summary className="break-keep"><EnKo en="My branches" ko="가지별 기록 보기" /></summary>
     <ul className="play-growth-branches">
       {SKILLS.map(skill => {
         const view = SKILL_VIEW[skill]
@@ -692,7 +697,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
       <span className="play-growth-days-text" aria-hidden>이번 주 {growth.daysThisWeek}일 · {goalMet ? '이번 주 목표 달성!' : `목표 ${WEEKLY_DAY_GOAL}일`}</span>
     </p>
     </details>
-    {suggest && <div className="play-buddy-say"><p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} 이번 주는 <b>{SKILL_VIEW[suggest].label}</b> 가지를 키워요!</p></div>}
+    {suggest && <div className="play-buddy-say"><p className="play-growth-suggest" data-skill={suggest}>{SKILL_VIEW[suggest].icon} <EnKo en={<>This week, grow <b>{SKILL_EN[suggest]}</b>!</>} ko={`이번 주는 ${SKILL_VIEW[suggest].label} 가지를 키워요!`} /></p></div>}
     {lines.length > 0 && <ul className="play-growth-cando" aria-label="할 수 있게 된 것">{lines.map(line => <li key={line}>{line}</li>)}</ul>}
     </div>
     <GrowthTabs childId={childId} growth={growth} now={now} panels={{
@@ -845,16 +850,16 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
       {companion && <CompanionPet state={companion} childId={childId} equipped={equipped} cheer={cheer} growth={growth} idle />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="play-tree-pip" data-pose={watered ? 'cheer' : grewToday ? 'point' : 'think'} data-form={stage} src={`/kids/pip-evo-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
-      <ul className="play-tree-orbs" aria-label="오늘 자란 가지 — 눌러서 나무에 주기">
+      <ul className="play-tree-orbs" aria-label="오늘 자란 가지 — 아래 돌보기 단추로 나무에 줘요">
         {SKILLS.map(skill => {
           const today = growth.skills[skill].today
           const given = fed.includes(skill)
           // 오늘 0번인 가지는 줄 것이 없다 — 누를 수 없는 단추를 남기지 않는다(자리는 nth-child 배치 때문에 빈 hidden 칸으로 지킨다)
           if (today === 0) return <li key={skill} data-skill={skill} hidden />
           return <li key={skill} data-skill={skill} data-on={today > 0 || undefined} data-fed={given || undefined} style={{ '--orb': SKILL_COLOR[skill] } as React.CSSProperties}>
-            <button type="button" disabled={today === 0 || given} aria-label={`${SKILL_VIEW[skill].label} 오늘 ${today}번${today > 0 && !given ? ' — 나무에 주기' : ''}`} onClick={() => setFed(list => [...list, skill])}>
+            <span className="play-tree-orb" role="img" aria-label={`${SKILL_VIEW[skill].label} 오늘 ${today}번${given ? ' · 나무에 줬어요' : ''}`}>
               {SKILL_VIEW[skill].icon}{today > 0 && <b aria-hidden="true">+{today}</b>}
-            </button>
+            </span>
           </li>
         })}
       </ul>

@@ -79,7 +79,7 @@ describe('기억 회상 「Remember ___?」 — 흐려진 낱말만, 근거 있�
 
 describe('기분 한 줄 — 돌봄 하트 하나의 근거', () => {
   it('하트 0이면 「같이 놀자!」 초대만(배고픔·탓 없음)', () => {
-    expect(careMoodLine({ hearts: 0 })).toEqual({ mood: 'calm', bubble: '같이 놀자!' })
+    expect(careMoodLine({ hearts: 0 })).toEqual({ mood: 'calm', bubble: '같이 놀자!', en: "Let's play!" })
     expect(careMoodLine({ hearts: 0, sleepy: true }).bubble).toBe('같이 놀자!')
     expect(careMoodLine({ hearts: 0, levelledUp: true }).bubble).toBe('같이 놀자!')
     expect(careMoodLine({ hearts: Number.NaN }).bubble).toBe('같이 놀자!')

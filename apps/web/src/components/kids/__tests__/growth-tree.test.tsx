@@ -418,10 +418,11 @@ describe('성장 허브 묶음 B — 배지판 · 막힌 단계 바로 연습 ·
     expect(earned()).toEqual(['words-10', 'words-30', 'days-7'])
     expect(board.querySelector('li[data-badge=words-60]')?.getAttribute('aria-label')).toBe('낱말 60개 아직')
     expect(board.querySelector('li[data-badge=words-30]')?.getAttribute('aria-label')).toBe('낱말 30개 받았어요')
-    expect(board.querySelector('.play-badges-count')?.textContent).toBe('업적 배지 3/23') // 떠올리기 기록이 없으면 그 묶음(2개)은 세지 않는다
+    expect(spoken(board.querySelector('.play-badges-count'))).toBe('업적 배지 3/23') // 떠올리기 기록이 없으면 그 묶음(2개)은 세지 않는다
     // 다음 배지까지: 논 날 14일까지 6일(6/14) · 낱말 60개까지 27개(27/60) · 듣기 꽃까지 놀이 80번(80/100) · 듣기 70% 주 1주(1/1) → 남은 비율이 가장 작은 것
-    expect(board.querySelector('.play-badges-next')?.textContent).toBe('다음 배지까지 6일 · 논 날 14일')
-    expect([...board.querySelectorAll('.play-badges-families > li')].map(li => [li.getAttribute('data-family'), li.querySelector('.play-badges-left')?.textContent])).toEqual([
+    expect(spoken(board.querySelector('.play-badges-next'))).toBe('다음 배지까지 6일 · 논 날 14일')
+    expect(shown(board.querySelector('.play-badges-next'))).toBe('Next badge: 6 more')
+    expect([...board.querySelectorAll('.play-badges-families > li')].map(li => [li.getAttribute('data-family'), spoken(li.querySelector('.play-badges-left'))])).toEqual([
       ['words', '다음 배지까지 27개 · 낱말 60개'], ['days', '다음 배지까지 6일 · 논 날 14일'], ['skills', '다음 배지까지 80번 · 듣기 꽃'], ['listen', '다음 배지까지 1주 · 듣기 70% 첫 주'],
     ])
     expect(JSON.parse(localStorage.getItem('everyen-local-play-badges:kid-badges')!)).toMatchObject({ v: 1, words: 33, days: 8 })
@@ -431,7 +432,7 @@ describe('성장 허브 묶음 B — 배지판 · 막힌 단계 바로 연습 ·
     // 떠올리기 정답 기록이 오면 그 묶음을 그린다
     await act(async () => root.render(<PlayGrowthTree growth={rich} childId="kid-badges" recallCorrect={11} />))
     expect(earned()).toContain('recall-10')
-    expect(board.querySelector('.play-badges-count')?.textContent).toBe('업적 배지 4/25')
+    expect(spoken(board.querySelector('.play-badges-count'))).toBe('업적 배지 4/25')
   })
 
   it('L8: cheers a badge once through the celebration queue at the moment it is earned (not on the first visit)', async () => {

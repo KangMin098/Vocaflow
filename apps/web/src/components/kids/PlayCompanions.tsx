@@ -501,7 +501,7 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth, 
   }
   const playedToday = growth ? (growth.skills.listen.today + growth.skills.speak.today + growth.skills.read.today + growth.skills.write.today) > 0 : state.today > 0
   // 기분은 돌봄 칸 하트(오늘 받은 돌봄 n/4)와 같은 근거 하나로만 정한다 — 하트 0이면 「같이 놀자!」 초대만(배고픔·탓 없음)
-  const { mood, bubble } = careMoodLine({
+  const { mood, bubble, en: bubbleEn } = careMoodLine({
     hearts: clock ? moodToday(care, clock.day) : 0,
     recent: eating ? CARE_ITEMS.find(entry => entry.id === eating.item)!.kind : null,
     levelledUp: !!evolveTurn,
@@ -517,7 +517,7 @@ export function CompanionPet({ state, childId, equipped, tapped, cheer, growth, 
     {stroke && <span className="play-stroke-eyes" data-part={stroke.part} aria-hidden="true"><i /><i /></span>}
     {stroke && stroke.level >= 2 && <span className="play-dragon-hearts play-stroke-hearts" key={`stroke-${stroke.n}`} aria-hidden="true">{Array.from({ length: stroke.level === 3 ? 7 : 5 }, (_, index) => <Heart key={index} size={20} style={{ '--ht-x': `${6 + index * (stroke.level === 3 ? 13 : 18)}%`, '--ht-d': `${index * 70}ms` } as React.CSSProperties} />)}</span>}
     {idleShow?.act.toy && <span className="play-idle-toy" key={`idle-${idleShow.turn}`} data-toy={idleShow.act.toy} aria-hidden="true"><CareArt id={idleShow.act.toy} /></span>}
-    {!said && !spoken?.shown && !stroke && !idleShow && <span className="play-mood-bubble break-keep" data-mood={mood}>{bubble}</span>}
+    {!said && !spoken?.shown && !stroke && !idleShow && <span className="play-mood-bubble break-keep" data-mood={mood}><span lang="en" aria-hidden="true">{bubbleEn}</span><span className="kids-sr">{bubble}</span></span>}
     {eating && <span className="play-care-fly" key={eating.n} data-kind={CARE_ITEMS.find(entry => entry.id === eating.item)!.kind} aria-hidden="true"><CareArt id={eating.item} /></span>}
     {said
       ? typeof said === 'string'

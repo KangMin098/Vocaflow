@@ -1322,11 +1322,11 @@ html[data-reduced-motion=on] .kids-root .play-tree-live *{animation:none!importa
 .kids-root .play-tree-rain i{position:absolute;left:var(--rain-x);top:8%;width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#5ec8ff;box-shadow:inset -3px -3px 0 #2f80ed;opacity:0}
 .kids-root .play-tree-orbs{pointer-events:none}
 .kids-root .play-tree-orbs li{background:none;box-shadow:none;width:auto;height:auto;opacity:1;pointer-events:auto}
-.kids-root .play-tree-orbs button{position:relative;display:grid;place-items:center;width:60px;height:60px;border:0;border-radius:50%;background:var(--orb);color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25),0 0 0 4px rgba(255,255,255,.18);opacity:.45}
-.kids-root .play-tree-orbs li[data-on] button{opacity:1;box-shadow:0 5px 0 rgba(0,0,0,.25),0 0 0 5px #fff,0 0 24px 8px var(--orb)}
-.kids-root .play-tree-orbs button:focus-visible{outline:4px solid #ffc93c;outline-offset:4px}
-.kids-root .play-tree-orbs button:disabled{cursor:default}
-.kids-root .play-tree-orbs li[data-fed] button{opacity:0;transform:translate(var(--fly-x,0),var(--fly-y,0)) scale(.2);transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s}
+.kids-root .play-tree-orbs .play-tree-orb{position:relative;display:grid;place-items:center;width:60px;height:60px;border:0;border-radius:50%;background:var(--orb);color:#fff;cursor:default;box-shadow:0 5px 0 rgba(0,0,0,.25),0 0 0 4px rgba(255,255,255,.18);opacity:.45}
+.kids-root .play-tree-orbs li[data-on] .play-tree-orb{opacity:1;box-shadow:0 5px 0 rgba(0,0,0,.25),0 0 0 5px #fff,0 0 24px 8px var(--orb)}
+.kids-root .play-tree-orbs .play-tree-orb:focus-visible{outline:4px solid #ffc93c;outline-offset:4px}
+.kids-root .play-tree-orbs .play-tree-orb:disabled{cursor:default}
+.kids-root .play-tree-orbs li[data-fed] .play-tree-orb{opacity:0;transform:translate(var(--fly-x,0),var(--fly-y,0)) scale(.2);transition:transform .7s cubic-bezier(.5,-.3,.6,1),opacity .7s}
 .kids-root .play-tree-orbs li:nth-child(1){--fly-x:180px;--fly-y:90px}
 .kids-root .play-tree-orbs li:nth-child(2){--fly-x:-180px;--fly-y:90px}
 .kids-root .play-tree-orbs li:nth-child(3){--fly-x:160px;--fly-y:-40px;left:6%;bottom:auto;top:52%}
