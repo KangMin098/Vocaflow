@@ -89,6 +89,13 @@ create table public.funnel_events(event text constraint funnel_events_event_chec
       if (f.startsWith('20261220')) baseline = await beforeFunctions()
       await db.exec('begin;' + read('supabase/migrations/' + f + '.sql') + 'commit;')
     }
+    stage = 'unit lookup'
+    const beforeLookup = await beforeFunctions()
+    const lookup = read('supabase/migrations/20261220190000_story_reader_unit_lookup.sql')
+    await db.exec('begin;' + lookup + 'commit;')
+    await db.exec('begin')
+    await denied(() => db.exec(lookup), /unit_lookup_definition_drift/)
+    await db.exec('rollback')
     stage = 'verify'
     console.log('compiled')
     await db.exec(`    insert into public.user_profiles values
@@ -187,6 +194,14 @@ create table public.funnel_events(event text constraint funnel_events_event_chec
     const validate = async (a: unknown) =>
       one('select story.require_publishable_illustrations($1)', [json(a)])
     await validate(art)
+    await validate({ ...art, assets: [] })
+    for (const units of [[], [...art.units, art.units[0]], [{ ...art.units[0], text: null }]]) {
+      await denied(() => validate({ ...art, units }), /asset_position_invalid/)
+    }
+    await denied(
+      () => validate({ ...art, assets: [{ ...asset, unit_ids: [...asset.unit_ids, 'missing'] }] }),
+      /asset_position_invalid/
+    )
     for (const bad of [
       { origin: 'other' },
       { kind: 'audio' },
@@ -374,6 +389,8 @@ create table public.funnel_events(event text constraint funnel_events_event_chec
     }
     console.log('checks passed')
     stage = 'recovery'
+    await db.exec('begin;' + read('scripts/db/lcp-story-inherited-illustrations/rollback-unit-lookup.sql') + 'commit;')
+    assert.deepEqual(await beforeFunctions(), beforeLookup)
     const recover = read('scripts/db/lcp-story-inherited-illustrations/rollback.sql')
     await db.exec('begin')
     await denied(() => db.exec(captionRollback), /caption_recovery_definition_drift/)

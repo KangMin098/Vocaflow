@@ -1,0 +1,1313 @@
+{
+  "schema": "classic-draft@1",
+  "bookId": "a545d48b-7ce5-49c1-8ea1-f1f61e33595e",
+  "sourceHash": "25e55ffc4bd90fb354062831229d7ef693a7bc9742cd82288f363de6197b4aa8",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "Treasure Island",
+  "hook": "I can tell you how a sailor with a mark on his cheek came to our inn. But why must I keep the island’s position a secret?",
+  "units": [
+    {
+      "title": "A Coin for Bad Dreams",
+      "observation": "긴 회상은 여관으로 들어온 손님으로 시작하고 한쪽 다리의 선원을 찾는 조건과 의사의 침착함을 살렸다.",
+      "rationale": "모두가 겁내는 손님도 누군가를 피한다는 사실을 짐의 작은 일자리로 드러낸다.",
+      "reader_expectation": "한쪽 다리의 선원이 도착하면 누구에게 먼저 알려야 할까?",
+      "paragraphs": [
+        "My name is Jim Hawkins. I can tell you nearly everything about the island except where to find it. Some treasure is still there. It began at the Admiral Benbow, my father’s inn by the sea. A big sailor filled our doorway. A long white mark ran down one cheek. Behind him came a man pulling a heavy chest.",
+        "He liked our quiet road. We could call him Captain. Every evening he asked if any sailors had passed. He offered me a silver coin each month to watch for one sailor in particular, a man with one leg. From then on that man came looking for me every night in my dreams.",
+        "After a few glasses of rum our guest liked to sing. Everyone had to join in. One evening Doctor Livesey came down from my father’s room. Father was very ill. The doctor sat talking quietly to a neighbor. When the captain hit the table for silence, the doctor went right on talking.",
+        "A knife flashed open. The doctor never moved. He told the captain to put it away unless he wanted to meet him again in court. Besides looking after the sick, Doctor Livesey was a judge. For once the captain did as he was told. For several evenings we had peace."
+      ],
+      "first_paragraph": 0,
+      "last_paragraph": 28
+    },
+    {
+      "title": "An Old Friend of Bill’s",
+      "observation": "낯선 이의 외양은 사라진 손가락으로 좁히고 칼자국과 쓰러진 선장으로 싸움의 결과를 보여 주었다.",
+      "rationale": "기다리던 한쪽 다리 선원이 아닌데도 왜 선장이 두려워하는지 궁금하게 한다.",
+      "reader_expectation": "낯선 손님이 알고 있는 선장의 진짜 이름은 무엇일까?",
+      "paragraphs": [
+        "One cold morning the captain went out with his long glass to look at the sea. I was laying the table when a stranger called me over. I checked his legs first. Two. But two fingers were missing from one hand. Was his old friend Bill staying here, he wanted to know.",
+        "He pulled me behind the door. We waited until the captain came in and went to his breakfast. “Bill!” said the stranger. The captain turned white. I had seen him frighten a room full of men. Now he could hardly get two words out. “Black Dog!” The two old friends wanted a private talk.",
+        "Their voices rose. Something broke. Out ran Black Dog with blood on his shoulder. The captain swung his sword. It cut deep into our inn sign, and Black Dog got away down the road. The captain asked me for rum. Before I could bring it, he fell on his face.",
+        "Luckily the doctor came to see Father just then. The captain had suffered a sudden attack that left his body weak. We got him upstairs to bed. Another attack would kill him, the doctor warned. One drink would lead to another. He must leave the bottle alone if he wanted to live."
+      ],
+      "first_paragraph": 29,
+      "last_paragraph": 79
+    },
+    {
+      "title": "A Message by Hand",
+      "observation": "선장의 과거는 플린트에게 받은 비밀로 줄이고 지팡이 소리를 말보다 먼저 들려주었다.",
+      "rationale": "도움이 필요한 사람과 강제로 도움을 받아내는 사람의 손을 짐의 경험으로 비교하게 한다.",
+      "reader_expectation": "손바닥에 놓인 작은 쪽지가 칼보다 더 두려운 까닭은 뭘까?",
+      "paragraphs": [
+        "As soon as the doctor left, the captain begged for rum. He talked of ships and storms as if he could fight the sea itself. Then he tried to stand. He put his weight on my shoulder. He had to get away, he said. Black Dog would be back with worse men.",
+        "He had served under Captain Flint. Before he died, Flint gave him a secret. His old crew wanted that chest. If they sent a black spot, I must get the doctor. That night we lost my father, and I forgot my orders. Next day the captain stood in the doorway smelling the sea. He could hardly walk.",
+        "Soon after, a stick came tapping along the road. A blind man asked kindly for a little help. I held out my hand. His fingers closed round my wrist so hard I cried out. He made me lead him to the captain. Something passed from one hand to another. Then the tapping went away.",
+        "The captain looked at his palm. He had until ten o’clock! He jumped up to act and fell heavily to the floor. I cried beside the old sailor. He had made our lives terrible. Now he was dead, and I couldn’t stop crying. It was so very soon after Father."
+      ],
+      "first_paragraph": 80,
+      "last_paragraph": 118
+    },
+    {
+      "title": "Only What He Owed",
+      "observation": "항구 마을의 변명은 줄이고 외국 동전 때문에 늦어지는 계산과 열 시의 기한을 맞물렸다.",
+      "rationale": "어머니가 정당한 몫을 세는 매 순간 이웃에게 버림받은 두 사람의 시간이 줄어든다.",
+      "reader_expectation": "동전을 다 세기 전에 그 소리가 돌아오면 무엇을 집어야 할까?",
+      "paragraphs": [
+        "Mother and I ran to the village. Everyone knew Flint’s name. Nobody would come back with us. Someone would ride for help, but what about the money for all those months at our inn? Mother faced the frightened neighbors. She would get what belonged to her son, even if she had to go alone. I went with her.",
+        "We locked the inn door behind us. The black spot lay on the floor. On the other side was the warning about ten. Our clock began to strike. Only six! Around the captain’s neck we found a key. Mother turned it in the old lock. I hardly dared look inside.",
+        "Under the clothes and old things we found a bag of coins and a flat packet wrapped in cloth that kept out water. Mother knew only English money. The bag held coins from everywhere. Her hand stopped halfway through the count. Tap, tap, tap. She took less than we were owed. I grabbed the packet.",
+        "We slipped outside. Lights were already moving along the road when Mother said she couldn’t go another step. She fell against me. I pulled her down under a little bridge. There was room to hide her, but part of me stuck out. We were still close enough to hear every word at the inn."
+      ],
+      "first_paragraph": 119,
+      "last_paragraph": 146
+    },
+    {
+      "title": "The Wrong Treasure",
+      "observation": "수색의 혼란은 선원들의 외침과 흩어진 동전으로 압축하고 길에 남은 퓨를 짐과 대조했다.",
+      "rationale": "돈이 아닌 물건을 노린다는 사실로 꾸러미의 값을 짐작하게 한다.",
+      "reader_expectation": "돈이 그대로인데도 선원들은 왜 화를 내는 걸까?",
+      "paragraphs": [
+        "I had to see what happened. I watched through a bush as the men rushed inside. The blind man stood outside giving orders. They called him Pew. Someone shouted that Bill was dead. Someone else found money in the chest. Where were Flint’s papers? Pew knew at once that the boy must have them.",
+        "They were still arguing when horses came fast down the road. The men ran in every direction. Pew stood alone calling for help. He turned the wrong way, straight under the horses. The riders tried to stop. When they passed, he lay dead in the road. Their arrival had saved our lives.",
+        "The riders were officers looking for men who brought goods ashore in secret. Mother was safe. Our clock lay among the broken furniture. I told the officer I thought I had what the men wanted. I would give it only to the doctor. Soon I was on a horse behind one of his men, holding my packet tight."
+      ],
+      "first_paragraph": 147,
+      "last_paragraph": 192
+    },
+    {
+      "title": "A Most Secret Voyage",
+      "observation": "장부의 지명 목록은 줄이고 암호 같은 숫자를 표시 세 개가 있는 지도와 연결했다.",
+      "rationale": "단서를 해석하는 즐거움 뒤 들뜬 지주가 비밀을 지킬 수 있을지 의문을 남긴다.",
+      "reader_expectation": "지주가 배를 구하는 동안 보물 이야기를 들을 사람이 또 있을까?",
+      "paragraphs": [
+        "Doctor Livesey was visiting Squire Trelawney, a rich gentleman who owned much of the land near us. I put the packet into the doctor’s hands. At the name of Flint the squire’s eyes shone. He knew all about that terrible pirate. What he didn’t know was where Flint had hidden his money.",
+        "We found a book and a folded paper. We looked over the doctor’s shoulder as he turned the pages. There were dates, sums of money and rows of little crosses. An ordinary account book, except that the crosses seemed to stand for ships the pirates had robbed. The last figures showed Bill’s share.",
+        "The doctor opened the paper. A map of an island lay before us. It showed a tall hill called Spyglass and three red crosses. Beside one was a note about the treasure. The squire knew at once what to do. He would go to Bristol, buy a ship and take us both to sea.",
+        "The doctor agreed on one condition. Flint’s men knew about the papers. If they learned where we were going, we could expect company. Nobody must say a word. The squire made a very serious promise. The doctor looked at him for a moment. Of all the men in the room, the squire loved talking most."
+      ],
+      "first_paragraph": 193,
+      "last_paragraph": 245
+    },
+    {
+      "title": "A Boy in My Place",
+      "observation": "편지의 준비 목록을 요리사가 선원을 모은 일로 좁히고 일자리를 대신한 아이와의 작별을 넣었다.",
+      "rationale": "꿈꾸던 여행이 시작되는 날 집이 그리워지는 짐의 두 마음을 보여 준다.",
+      "reader_expectation": "처음 배를 본 짐이 가장 먼저 묻고 싶은 말은 무엇일까?",
+      "paragraphs": [
+        "Old Redruth, who looked after the squire’s land, had to stay with me while we waited. At last I read him a letter from Bristol. The squire had bought a fine ship, the Hispaniola. Finding good sailors had been hard until he met a cook called Long John Silver. Silver had found him a whole crew.",
+        "I went home to say goodbye. The sign was painted again. Mother had a fine new chair and a boy to help her. I showed him what to do and suddenly disliked him very much. This was my place he was taking. I held on to Mother until it really was time to go.",
+        "After a long ride through the night we reached Bristol. Rows of tall ships filled the harbor. I could smell the sea on every street. There was the squire, dressed like a sailor and as happy as a boy. I hardly gave him time to welcome us. When did we sail? Tomorrow!"
+      ],
+      "first_paragraph": 246,
+      "last_paragraph": 276
+    },
+    {
+      "title": "An Honest Laugh",
+      "observation": "은화 이야기는 줄이고 실버의 첫인상과 블랙 독의 도주 뒤 함께 웃게 되는 순간을 이었다.",
+      "rationale": "짐이 다리 하나라는 경고를 얼마나 쉽게 접는지 보고 독자는 판단을 유보할 수 있다.",
+      "reader_expectation": "도망친 손님을 정말 처음 보았다면 실버가 가장 아까워할 것은 무엇일까?",
+      "paragraphs": [
+        "I took a note to Silver’s inn. A tall man came across the room on one leg, moving easily with a wooden support under his arm. For a second I remembered my bad dreams. Then he shook my hand in his great strong one. How could this clean, cheerful fellow be the sailor Bill had feared?",
+        "A customer slipped out. Black Dog! I shouted his name. Silver waved his men after him. Who was the fellow? A pirate, I said. Silver questioned a sailor who had been drinking with him. I watched closely. If Silver knew Black Dog, he was the finest actor I had ever seen.",
+        "The men came back without him. Silver was very serious until he remembered that Black Dog hadn’t paid for his drinks. We sat laughing together until the tears came. On the way to meet the squire he told me about every ship we passed. I wanted him for a friend already."
+      ],
+      "first_paragraph": 277,
+      "last_paragraph": 324
+    },
+    {
+      "title": "The Captain Knows Too Much",
+      "observation": "선원 불신과 무기 재배치의 이유를 지도 좌표 유출로 연결했다. 짐은 경고보다 대포에 집중한다.",
+      "rationale": "짐이 싫어하는 사람의 말이 오히려 정확하다는 사실을 독자가 먼저 파악하게 한다.",
+      "reader_expectation": "선장에게도 알려 주지 않은 목적지를 누가 갑판에서 떠들었을까?",
+      "paragraphs": [
+        "Captain Smollett didn’t share my good opinion of the crew. He disliked the voyage, the men and even his own position. The squire grew red in the face. Doctor Livesey held up a hand. Before we threw the captain off his own ship, perhaps we should hear what he had to say.",
+        "The crew knew more about our treasure hunt than he did. The captain named the very spot on the map where the island lay. He wanted our weapons moved near our own beds and the squire’s servants close together. He was responsible for every life aboard. He preferred to be ready for trouble.",
+        "The doctor thought the squire had found two honest men, Captain Smollett and John Silver. I agreed about one of them. When I stopped to look at the great brass gun, the captain ordered me away to help the cook. By the time I got to the kitchen I hated him as much as the squire did."
+      ],
+      "first_paragraph": 325,
+      "last_paragraph": 383
+    },
+    {
+      "title": "The Last Apple",
+      "observation": "선상 생활은 익숙한 노래와 요리사의 앵무새로 줄이고 사과 한 알이 사건을 바꾸는 계기를 살렸다.",
+      "rationale": "친숙하게 들리던 목소리를 짐이 갑자기 두려워하게 되는 순간에서 다음 말을 기다리게 한다.",
+      "reader_expectation": "선원들이 짐이 듣고 있다는 걸 모른다면 무슨 말을 꺼낼까?",
+      "paragraphs": [
+        "We worked all night getting ready. In the light of the lamps the men began to lift the anchor. Silver led a song. My skin went cold. It was the very song our old captain used to sing at the inn. Then the sails filled, the land slipped away, and we were at sea.",
+        "Mr. Arrow, our captain’s assistant, drank in secret and disappeared one dark night. We thought he had fallen overboard. Silver seemed able to manage anything. He cooked as the floor rolled under him. His green parrot, Captain Flint, shouted for silver coins. I spent happy hours listening to the strange places that bird had been.",
+        "Near the end of our voyage I wanted an apple. I climbed inside the big apple barrel. There was hardly a thing left. The sound of the sea nearly put me to sleep. Then a man sat down outside. I knew the voice. After a few words I was afraid even to breathe."
+      ],
+      "first_paragraph": 384,
+      "last_paragraph": 417
+    },
+    {
+      "title": "The Cook’s Other Crew",
+      "observation": "해적의 경력을 한 사람에게만 해 주던 칭찬이 반복되는 장면으로 바꿨다. 사과 심부름이 대화의 절정이다.",
+      "rationale": "다정한 말이 사람을 끌어들이는 방법이었다는 것을 짐과 동시에 깨닫게 한다.",
+      "reader_expectation": "통 속에 손이 들어오기 전에 무슨 일이 짐을 구해 줄까?",
+      "paragraphs": [
+        "It was Silver. He had sailed with Flint too. Even Flint had been afraid of him! Now Silver was talking to a young sailor called Dick. What a fine, clever lad Dick was. I knew those words. Silver had said exactly the same things to me, and I had been so proud.",
+        "Silver shook hands with Dick. He had won another man for the pirates. Israel Hands, who knew how to use the big gun, wanted to take the ship now. Silver wanted to wait. Let Smollett find the treasure and get them well on the way home first. Then they could kill us all.",
+        "“Dick, get me an apple.” I pressed myself against the wood. I could almost feel his fingers reaching down to find me. Then Hands asked for a drink instead. Silver gave Dick a key and sent him for rum. At last I knew where our missing officer had got his drinks.",
+        "A pale light came through a crack. The moon rose and lit the sails. A moment before I had thought the worst thing in the world would be for someone to look into my hiding place. Now I wanted everyone on deck. Suddenly a voice high above us called out that land was in sight."
+      ],
+      "first_paragraph": 418,
+      "last_paragraph": 457
+    },
+    {
+      "title": "Six Against Nineteen",
+      "observation": "새로 그린 해도와 원본의 차이를 밝히고 작전 회의는 두 편의 인원수와 짐의 역할로 줄였다.",
+      "rationale": "위험을 알면서 실버의 손이 닿았을 때 표정을 숨겨야 하는 부담을 느끼게 한다.",
+      "reader_expectation": "정보를 알아냈어도 수가 모자란 사람들은 먼저 움직일 수 있을까?",
+      "paragraphs": [
+        "I got out while everyone ran to look. Silver knew the island well. Smollett handed him a copy of the map and asked about a safe place to stop. Silver searched the paper with hungry eyes. There were no red crosses on this copy. When he laid a friendly hand on my arm, I nearly shook it off.",
+        "He promised me a wonderful time exploring. I smiled as well as I could. Then I whispered to the doctor that he must get the captain and the squire together. They should find some ordinary reason to send for me. The doctor didn’t even change his expression. A little later I was called below.",
+        "The three men listened to my story. The squire told Smollett how wrong he had been. The captain would wait until the pirates made the first move. Meanwhile I could keep my eyes open. Men talked freely around a boy. On our side we could count six grown men for certain. On theirs, nineteen."
+      ],
+      "first_paragraph": 458,
+      "last_paragraph": 501
+    },
+    {
+      "title": "The First Boat In",
+      "observation": "섬에 도착한 기쁨보다 냄새와 선원들의 동요를 앞세우고 짐의 충동적인 승선을 마지막에 두었다.",
+      "rationale": "가장 안전해야 할 배를 떠나는 결정이 얼마나 위험한지 독자가 먼저 알게 한다.",
+      "reader_expectation": "실버가 짐을 발견한 뒤에도 짐은 숲속으로 먼저 들어갈 수 있을까?",
+      "paragraphs": [
+        "By morning I could see the island clearly. Gray woods ran down to the water. A bare hill stood above them. The ship rolled from side to side. Even after we reached still water, a sick smell came from the shore. I had dreamed of this place for weeks. Now I hated it.",
+        "The men hardly bothered to obey orders. Even Silver had trouble keeping them busy. Smollett offered them the afternoon ashore. A shot before sunset would call them back. That gave the pirates something pleasant to think about. It also gave our little party a chance to be alone with fewer enemies on board.",
+        "At the last moment I slipped into a boat. I can’t give you a good reason. Silver saw me from the other boat and called out. Mine was a little faster. Before we touched the beach I caught a branch and swung ashore. I ran into the trees with Silver calling my name behind me."
+      ],
+      "first_paragraph": 502,
+      "last_paragraph": 530
+    },
+    {
+      "title": "A Choice in the Woods",
+      "observation": "지형 설명은 방울 소리를 내는 뱀으로 좁히고 앨런의 외침과 톰의 거절로 선원들의 선택을 보여 주었다.",
+      "rationale": "갑판에서 듣기만 했던 살해 계획이 실제로 벌어질 때 짐의 판단이 바뀌게 한다.",
+      "reader_expectation": "배로도 해변으로도 갈 수 없다면 어디로 달아나야 할까?",
+      "paragraphs": [
+        "For a few minutes it was wonderful. I was the first of our party to see those strange plants. A little snake raised its head and made a dry noise like a baby’s toy. I didn’t yet know how dangerous that sound was. Then birds rose from the grass. I heard two men coming.",
+        "Silver was trying to win another sailor over. A cry came from far away. Alan, said Silver. Another honest man gone. Tom stood his ground. Silver could kill him too before he would join such men. He turned his back. Silver caught a branch and threw his wooden crutch hard between Tom’s shoulders.",
+        "Tom fell. Silver jumped on him with his knife and killed him. I nearly fainted. Then he gave a whistle. Others would come running. I fled into the open woods, looking back every few steps. The air was better here. I could breathe again. Just then something jumped behind a tree in front of me."
+      ],
+      "first_paragraph": 531,
+      "last_paragraph": 560
+    },
+    {
+      "title": "Three Years Without Cheese",
+      "observation": "벤의 긴 신세 이야기는 옷감과 치즈로 드러내고 혼자 한 일은 눈짓으로 남겼다.",
+      "rationale": "도움을 구하는 사람이 오히려 짐에게 가장 유리한 조건을 가진 듯한 반전을 준다.",
+      "reader_expectation": "아무도 찾지 못한 보물섬에서 벤은 삼 년 동안 무슨 일을 했을까?",
+      "paragraphs": [
+        "It ran like an animal but kept getting up on two feet. Then a man fell on his knees in front of me. His clothes were made of bits of old cloth and goat skin. His name was Ben Gunn. Three years ago a ship had left him alone on this island.",
+        "He felt the cloth of my coat as if it were something precious. He lived on goats and fruit. At night he dreamed of cheese. Then he told me he was rich. When I mentioned Silver, all his pleasure went out of him. I told him the whole story, from our inn to Tom’s death.",
+        "Ben had seen Flint come back alone after taking six men ashore to bury his money. Years later Ben had brought another crew to look for it. They found nothing and left him behind. But he had been busy ever since. Ben gave me a great wink. Would my squire give him a thousand pounds and take him home?",
+        "Ben had made a little boat. I could find it under a white rock. Before he could say more, a gun shook the air. More shots followed. A British flag rose above the trees. The fight had started without me. To tell you how that flag came there, I must let the doctor speak."
+      ],
+      "first_paragraph": 561,
+      "last_paragraph": 617
+    },
+    {
+      "title": "The Doctor’s Account",
+      "observation": "원작의 화자 전환을 첫 문장으로 알리고 식수와 인원 문제를 보트의 마지막 선택으로 묶었다.",
+      "rationale": "짐은 숲에서 동맹을 찾고 의사는 배에서 한 사람을 더 기다리는 평행 관계가 보인다.",
+      "reader_expectation": "선장이 마지막 순간까지 기다린 그레이는 어느 편을 택할까?",
+      "paragraphs": [
+        "I am Doctor Livesey. When we learned that Jim had gone ashore, I took Hunter in a small boat to look at the island. A strong wooden fence stood in a clearing. Inside was a house with holes for firing through and a spring of clean water. Then I heard a terrible cry. My first thought was Jim.",
+        "We could hold that house better than the ship. Back on board Redruth guarded the narrow passage from behind a pile of beds. The six doubtful men stayed at the other end of the ship. Trip after trip we carried food and weapons to the shore. Hunter and Joyce stayed to guard the house.",
+        "We were ready to make our last trip. Captain Smollett called for Abraham Gray. He believed there was still some good in that young sailor. He took out his watch and waited. A sudden fight broke out. Gray ran toward us with a cut on his cheek. We left the ship together."
+      ],
+      "first_paragraph": 618,
+      "last_paragraph": 654
+    },
+    {
+      "title": "An Inch Above Water",
+      "observation": "조류와 짐의 무게를 뱃전 높이로 보여 주고 싸움의 대가를 물 위에 남은 총으로 세었다.",
+      "rationale": "총알을 피하는 일과 배의 균형을 지키는 일이 동시에 가능할지 따져보게 한다.",
+      "reader_expectation": "다섯 사람이 물속에서 건질 수 있는 물건은 몇 개일까?",
+      "paragraphs": [
+        "The captain, the squire, Redruth, Gray and I made five. With all our supplies the boat sat terribly low in the water. We moved a little here and there to keep her level. The tide pushed us away from our landing place. Then we saw the men on the ship getting the big gun ready.",
+        "Hands knew how to aim that gun. The squire was our best shot. He raised his gun while we leaned to one side. Hands bent down at just the right moment. Another man fell. From the trees came answering cries. The big gun fired. We threw our weight back, and our little boat went under.",
+        "The water was shallow enough to stand in. We came up coughing. Two guns were held high and dry. The others were wet or lost. Half our food and much of our powder lay under the water. We hurried toward the trees. The pirates on shore were already running for the same house."
+      ],
+      "first_paragraph": 655,
+      "last_paragraph": 693
+    },
+    {
+      "title": "A Flag to Aim At",
+      "observation": "피격과 깃발을 내리지 않는 결정을 연결하고 의사의 첫 걱정을 짐의 목소리로 회수했다.",
+      "rationale": "적에게도 보이는 표식이 실종된 소년에게는 유일한 길잡이가 된다는 양면을 보여 준다.",
+      "reader_expectation": "깃발을 보고 길을 찾아온 사람은 적일까 친구일까?",
+      "paragraphs": [
+        "We reached the fence just as the pirates came out of the trees. We drove them back, but one more shot came from the bushes. Redruth fell. The squire went down on his knees and kissed his old servant’s hand. He begged the man to forgive him. Redruth died among us a little later.",
+        "Smollett put up the British flag over our low roof. From the ship it made a splendid mark for the big gun. Wouldn’t it be better to take it down? The captain wouldn’t hear of it. Balls hit the sand around us. We had a strong house, but much too little food.",
+        "The captain was writing down what had happened. I was wondering again what we ought to tell Jim’s mother. Then somebody called my name outside. I ran to the door. Jim Hawkins was climbing over the fence, safe and sound. He can take up his own story from here."
+      ],
+      "first_paragraph": 694,
+      "last_paragraph": 737
+    },
+    {
+      "title": "Two Different Flags",
+      "observation": "짐의 시점으로 돌아가 두 깃발과 흰 바위를 길잡이로 삼고 치즈를 부탁했던 벤의 소원을 되살렸다.",
+      "rationale": "총성이 그친 밤에 아군과 적군이 어디에 있는지 위치를 스스로 그리게 한다.",
+      "reader_expectation": "아침에 우리 울타리까지 가져온 깃발은 어느 편의 것일까?",
+      "paragraphs": [
+        "It’s Jim again. Ben knew that Silver would never fly the British flag. He would talk to one of our gentlemen alone, he said, and slipped away. From behind a tree I looked out at the ship. A black pirate flag flew above her now. The last shot went over my head.",
+        "I waited until the firing stopped. There was a white rock standing by itself farther along the shore. I made sure I could find it again. Then I hurried to the house. How glad I was to see the doctor! Inside, under our flag, lay old Redruth. Now I understood what that fight had cost.",
+        "The captain kept everyone working. I told the doctor about Ben and his strange hints. At the word cheese the doctor showed me a little piece he had brought along. He liked to carry a bit with him. On the whole island I couldn’t think of a better present for Ben Gunn.",
+        "I slept as heavily as I had ever slept in my life. A cry woke me next morning. A white flag! Somebody wanted to talk. I rubbed my eyes and ran to a hole in the wall. I knew the name the men were calling out. I wanted to see his face for myself."
+      ],
+      "first_paragraph": 738,
+      "last_paragraph": 779
+    },
+    {
+      "title": "Captain Silver Makes an Offer",
+      "observation": "협상은 지도와 배라는 서로 다른 요구에 집중하고 일어설 손을 구하는 장면으로 끝냈다.",
+      "rationale": "새로 얻은 선장 칭호가 얼마나 힘이 있는지 사소한 부탁 하나로 드러낸다.",
+      "reader_expectation": "둘 중 누가 정말로 배를 움직여 집으로 데려갈 수 있을까?",
+      "paragraphs": [
+        "Silver stood in the cold morning mist. A man beside him waved a white cloth. He called himself Captain Silver now. Smollett let him come inside the fence alone. It took him a long time to get over it with one leg. At last he sat down in the sand outside our door.",
+        "Silver wanted the map. Give it to him and he would take us home safely or leave us food and send help. Smollett quietly filled his pipe. Who would sail the ship for Silver? The captain had another offer. Come in one by one without weapons and he would take them to England for a fair trial.",
+        "Silver was done talking. He put out a hand for help getting up. The captain refused. So did the doctor. I turned my back. He had to crawl to the wall and pull himself up. From the other side of the fence he promised to kill every one of us. We had an hour at most."
+      ],
+      "first_paragraph": 780,
+      "last_paragraph": 829
+    },
+    {
+      "title": "The Hole in the Wall",
+      "observation": "사격과 돌격의 순서를 좁은 총구와 문 앞으로 모아 지키던 위치가 거꾸로 약점이 되는 순간을 살렸다.",
+      "rationale": "공격이 끝난 뒤 남은 사람의 수를 다시 세며 승리의 대가를 확인하게 한다.",
+      "reader_expectation": "숲이 조용해진 뒤에도 선장이 직접 서 있지 못하는 까닭은 뭘까?",
+      "paragraphs": [
+        "All of us except Gray had left our places to watch Silver. The captain made us wish we hadn’t. Now each man had a place by the wall and extra guns ready. The doctor took the door. I helped load. The sun climbed higher. Sweat ran into my eyes. Waiting was almost worse than hearing the first shot.",
+        "Shots came from the trees. Men rushed over the fence. A pirate caught Hunter’s gun from outside, pulled it through the very hole we used to fire from and struck him down with it. Joyce fell too. A man reached the door with his sword raised over the doctor. Smoke filled the room.",
+        "We ran out to fight in the open. Gray saved me from a swinging sword. The men still on their feet ran for the trees. When I could see clearly again, the captain was leaning against the squire. He had been hit twice. His first question was whether the pirates had run away."
+      ],
+      "first_paragraph": 830,
+      "last_paragraph": 879
+    },
+    {
+      "title": "My Second Bad Idea",
+      "observation": "의사가 나가는 모습을 탈출의 계기로 삼고 비스킷과 바위 밑 배로 짐의 몰래 떠나는 준비를 보여 주었다.",
+      "rationale": "첫 번째 이탈을 무사히 넘긴 짐이 이번에도 돌아올 수 있을지 긴장하게 한다.",
+      "reader_expectation": "한 사람도 겨우 앉는 배로 큰 배를 어떻게 옮길까?",
+      "paragraphs": [
+        "Joyce was dead. Hunter would never wake again. The captain needed weeks of rest. When I saw the doctor leave with his gun, probably to visit Ben, I envied him. I was tired of washing that hot, bloody room. I filled both pockets with hard biscuits. For the second time I slipped away without asking.",
+        "I walked beside the breaking waves in the bright sun. What a pleasure after that terrible house! Beyond the rocks I could see the Hispaniola. If I could cut her free after dark, the tide might carry her away. Then the pirates couldn’t take the treasure and leave us behind.",
+        "Near the white rock I found a little shelter. Under it lay a tiny round boat made of skin stretched over a light frame. It hardly looked big enough for me. Ben had made it himself. I had never tried to manage anything like it. I sat down to wait for dark.",
+        "At last only two lights showed on the water, one from the pirates’ fire on shore and one from the ship. The tide was running out. I carried the little boat through the wet sand, set it down and climbed in. I had no idea how to make it go straight."
+      ],
+      "first_paragraph": 880,
+      "last_paragraph": 911
+    },
+    {
+      "title": "Where the Tide Goes",
+      "observation": "조종의 어려움을 줄의 팽팽함과 물살로 보여 주고 선실을 한 번만 더 보려는 짐의 호기심을 남겼다.",
+      "rationale": "줄을 끊었다고 위험이 끝나지 않는 이유를 함께 떠가는 두 배로 읽게 한다.",
+      "reader_expectation": "큰 배가 갈 곳을 정하지 못한다면 작은 배는 누가 이끌까?",
+      "paragraphs": [
+        "The little boat spun like a top. Luckily the tide took me straight to the thick rope that held the ship. I felt the pull on the rope. If it broke suddenly, one end could throw me into the sea. I waited for the wind to turn the ship a little and give the rope some room to move.",
+        "I got the ship free and caught another line near the back. I had to have just one look. I looked up through the lighted cabin window. Hands and a man in a red cap were fighting like wild animals. Neither had noticed what I had done. Both boats were already moving fast toward the open sea.",
+        "Waves lifted me so high that I could see the white line of water breaking on the rocks. The next moment I could see nothing. I curled up in the bottom of the boat. I expected every wave to be the last. After hours of that I fell asleep and dreamed of our old inn."
+      ],
+      "first_paragraph": 912,
+      "last_paragraph": 942
+    },
+    {
+      "title": "A Ship With No Driver",
+      "observation": "해안을 따라가는 묘사 대신 바다사자와 흰 돛을 차례로 보여 주고 두 배가 충돌하는 순간을 살렸다.",
+      "rationale": "피하고 싶은 바위와 잡고 싶은 배의 거리를 작은 배 높이에서 가늠하게 한다.",
+      "reader_expectation": "큰 배가 바람을 타고 돌아올 때 짐은 올라탈 수 있을까?",
+      "paragraphs": [
+        "Daylight showed me a shore much too close for comfort. Great sea lions lay on the rocks. Others fell into the water with loud cries. They looked like soft black hills that had suddenly come alive. I decided that even if I could get through the breaking waves, I would rather land somewhere else.",
+        "By keeping low and moving my paddle very gently, I could help the little boat along. Then a white sail appeared ahead. The Hispaniola came toward me, turned and went away, then came back again. Nobody was steering! If I could get aboard, perhaps I could give the captain back his ship.",
+        "I was so thirsty I could hardly think. Then I saw the great front of the ship coming straight over me. I jumped. My hands caught the long pole that ran out from the front. My foot found a rope. Below me the ship struck my little boat and sank it. There was no going back."
+      ],
+      "first_paragraph": 943,
+      "last_paragraph": 971
+    },
+    {
+      "title": "Captain Hawkins",
+      "observation": "선장 흉내와 살아남은 적을 돌봐야 하는 처지를 묶고 손수건으로 맺은 임시 협력을 강조했다.",
+      "rationale": "배를 가졌지만 움직일 방법은 적에게 배워야 한다는 불균형을 드러낸다.",
+      "reader_expectation": "핸즈는 짐의 도움이 필요 없어져도 약속을 지킬까?",
+      "paragraphs": [
+        "I pulled myself along the pole and looked down. The man in the red cap lay dead on the deck. Hands leaned against the side, too weak even to turn around. Blood ran from a wound in his leg. He asked me for a drink. I went below to find something for both of us.",
+        "After bread and water I felt quite ready to give orders. I pulled down the black flag and threw it into the sea. Hands could call me Captain Hawkins now. He smiled. If I would cover his wound and give him food, he would show me how to sail the ship. I chose a quiet place on the north side of the island.",
+        "I tied Mother’s silk cloth around his leg. Under his orders I got the great ship moving beautifully. I was proud of every little turn I made. Hands sat eating and drinking. Once in a while I looked his way. He never seemed to look anywhere except at me."
+      ],
+      "first_paragraph": 972,
+      "last_paragraph": 1008
+    },
+    {
+      "title": "Two Can Play That Game",
+      "observation": "핸즈가 술을 부탁하는 순간부터 짐이 몰래 지켜본 칼과 물에 젖은 총을 차례로 공개했다.",
+      "rationale": "상대의 계획을 먼저 알아도 배의 갑작스러운 움직임이 둘의 운명을 바꿀 수 있음을 보여 준다.",
+      "reader_expectation": "달아날 갑판이 끝나면 짐은 어느 쪽으로 움직일까?",
+      "paragraphs": [
+        "Hands decided that he needed wine. There must be some below. Why did he want me off the deck so badly? I went down the steps making as much noise as I could. Then I slipped off my shoes, ran forward and looked out through another opening.",
+        "Hands crawled quickly across the deck. The man who could hardly move a moment before reached into a pile of rope, found a long knife and hid it inside his clothes. I went back for the wine. When I gave it to him, we both acted as if nothing had happened.",
+        "We entered a narrow stretch of quiet water. Flowers grew on the remains of an old ship. Hands talked me through the last few turns. I was so busy watching the shore that I forgot my teacher. When I turned, he was halfway across the deck with his knife out.",
+        "I jumped aside and pulled the trigger. My wet pistol made no sound. We went round the great wooden pole that held the sails, each trying to guess the other’s next move. Then the ship hit the sand and rolled over on one side. Hands lost his balance. I climbed for my life.",
+        "I got my pistols ready again. Hands stopped halfway up the rope ladder. He would have to give in, he said. I was pleased enough to smile. His arm flew back. I felt a sharp pain in my shoulder. Both pistols went off in my hands. Hands fell headfirst into the sea."
+      ],
+      "first_paragraph": 1009,
+      "last_paragraph": 1050
+    },
+    {
+      "title": "The Wrong Welcome",
+      "observation": "해안으로 돌아가는 길은 기울어진 배와 어둠 속의 소리로 줄였다. 앞서 요리실에 있던 새가 먼저 인사를 건넨다.",
+      "rationale": "안전하다고 믿은 집의 소리를 하나씩 의심하게 한다.",
+      "reader_expectation": "친구들이 잠든 곳에서 나무를 쪼는 소리가 왜 들릴까?",
+      "paragraphs": [
+        "The knife had pinned me to the wood. I was more afraid of falling than of the pain. When I moved, the knife came free. Below deck I looked at my shoulder. The cut wasn’t deep. There was nobody left to share my good news. I had taken a ship, and I was quite alone.",
+        "The tide was going out. I held the cut end of the thick rope and dropped into water up to my waist. The ship lay safely on her side. I set off across the island. The captain might be angry that I had left. But what would he say when he heard where the ship was?",
+        "The moon came up as I reached the fence. A red fire still burned beside the house. That was odd. The captain didn’t like wasting wood. I got down on my hands and knees and went closer. Somebody was making a little tapping sound inside. Then I heard a loud snore.",
+        "I felt my way in among the sleeping men. A foot moved under mine. Suddenly a green bird screamed above my head. “Pieces of eight!” I knew that terrible voice. It was Silver’s parrot, Captain Flint. Men jumped up all around me. A voice I knew even better asked someone to bring a light."
+      ],
+      "first_paragraph": 1051,
+      "last_paragraph": 1084
+    },
+    {
+      "title": "A Deal in the Dark",
+      "observation": "실버가 들려준 거점 교환과 짐의 고백을 두 사람이 서로 필요한 상황으로 연결했다.",
+      "rationale": "누구의 편이라는 말보다 서로를 살려 두려는 실제 이유를 짚어 보게 한다.",
+      "reader_expectation": "배가 사라졌다는 소식을 들은 실버는 짐을 살려 둘까?",
+      "paragraphs": [
+        "Silver sat on a barrel. I stood with my back to the wall. My friends had gone. When they saw the ship was missing, the doctor had given Silver the house and supplies in exchange for peace. Silver said my friends had had enough of me. Would I like to join his crew?",
+        "I thought I was going to die. I might as well tell them everything. I put a hand to my chest. I was the boy in the apple barrel. I had warned the captain. I had cut the ship free and hidden her. Keep me alive and I might speak for them in court someday.",
+        "Morgan drew his knife. Silver stopped him without even getting off his barrel. Who was captain here? Anyone who wanted to fight him could step forward. Nobody moved. I could see, though, that he was nearly as much in danger as I was. The men went outside to talk without him.",
+        "Silver leaned close and spoke very low. He knew the game was nearly over. He would keep me alive if I would help save his neck when we got home. I gave him my word to do my best. One thing still worried him. Why had the doctor been so generous?",
+        "The house and food were only part of the deal. Silver watched my face as he told me the rest. Doctor Livesey had given him Flint’s real treasure map! My surprise was so great he could see I knew nothing about it. He shook his head. For once he couldn’t work the doctor out."
+      ],
+      "first_paragraph": 1085,
+      "last_paragraph": 1140
+    },
+    {
+      "title": "Another Black Spot",
+      "observation": "검은 표식을 받았던 빌의 반응과 대조되도록 실버가 제기된 불만을 하나씩 되받아치는 장면을 살렸다.",
+      "rationale": "같은 물건이 누군가에게는 죽음이고 다른 사람에게는 단순한 종이가 되는 까닭을 생각하게 한다.",
+      "reader_expectation": "선장 자리에서 쫓겨날 사람이 마지막으로 꺼낼 물건은 무엇일까?",
+      "paragraphs": [
+        "The pirates came back. One of them stepped up and handed Silver a round piece of paper. I remembered the captain at our inn. The black spot! On the back was a word that meant Silver was no longer captain. George Merry wanted a vote. Silver wanted to hear the reasons first.",
+        "They had lost the ship. He had let our friends go and kept me alive. Silver wiped his forehead. Who had wanted to wait until they were on the way home? Who had insisted on fighting early? George himself! The doctor would treat their sick men, and I was a prisoner they could trade.",
+        "And what had Silver got in return for letting our friends go? He threw down one piece of paper. Every hand reached for the map. The men passed it from one to another as if they could feel gold through it. Now Silver offered to give up his job. They shouted that he must stay.",
+        "He gave me the little black spot. It left a dark mark on my fingers. Someone had cut the paper from Dick’s Bible. The others slept. Silver sat watching over me with a loaded gun. If I died, he lost his best chance of escaping the rope. Neither of us could rest easily."
+      ],
+      "first_paragraph": 1141,
+      "last_paragraph": 1183
+    },
+    {
+      "title": "My Word to a Pirate",
+      "observation": "치료를 계속하는 의사와 탈출을 거절하는 짐을 한 장면에 묶고 배의 위치를 의사에게만 전했다.",
+      "rationale": "약속을 지킨다는 공통점이 적의 집에서 만난 두 사람을 어떻게 연결하는지 보여 준다.",
+      "reader_expectation": "의사가 바로 옆에 있는데도 짐은 왜 울타리를 넘지 않을까?",
+      "paragraphs": [
+        "At first light a familiar voice called from outside. The doctor came in to see his patients. He stopped for just a second when he saw me. I looked down while he treated the wounded men. He took their illness as seriously as Father’s. When he had finished, he asked to speak with me alone.",
+        "The pirates didn’t like that. Silver made me promise I wouldn’t run away. Then we walked slowly toward the fence. He asked me not to hurry. At any moment the men might turn against us both. He stopped close enough to see us but far enough away to let us talk.",
+        "The doctor was angry I had left. Then he saw me crying. He held out his hands. One jump and we could run for it. I shook my head. I had given Silver my word. If they hurt me I might tell them where the ship was. So I told the doctor first, before that could happen.",
+        "We shook hands through the fence. He had been looking for that ship. He called Silver over and warned him to expect trouble when he reached the treasure. Whatever happened, he must keep me close. Then the doctor hurried away into the trees. What could be wrong with the treasure?"
+      ],
+      "first_paragraph": 1184,
+      "last_paragraph": 1237
+    },
+    {
+      "title": "Flint’s Last Directions",
+      "observation": "아침 식량 낭비와 밧줄로 묶인 짐을 함께 놓고 나침반을 대는 순간까지 표지의 정체를 미뤘다.",
+      "rationale": "사람도 도구로 쓴 플린트의 방식이 살아남은 해적에게 얼마나 큰 공포인지 느끼게 한다.",
+      "reader_expectation": "지도에 없는 길잡이를 플린트는 어떻게 남겨 놓았을까?",
+      "paragraphs": [
+        "There was enough breakfast for three times our number. When we had finished, Morgan threw the rest into the fire. Why save food when we would soon be rich? Silver ate calmly. I wondered what would happen to our deal once he had the money. It would be just us two against five strong men.",
+        "We took boats across the water. The men carried guns and tools for digging. A rope around my waist joined me to Silver. He held the other end like a man walking a dog. The others rushed up the hill ahead of us. Suddenly one of them gave a cry that brought everyone running.",
+        "Under a tree lay the bones of a man. His legs were straight, and both arms reached above his head. Silver checked the direction with a compass. The bones pointed exactly where the map told us to look. Flint had made one of his own dead men into a sign for the others.",
+        "They thought they knew his name. Allardyce. They even remembered things they had lent him. Now the men walked close together, speaking very softly. The sun was hot, but I felt cold. Flint had killed six men here. Every pirate in our party seemed to wonder if he might still be near."
+      ],
+      "first_paragraph": 1238,
+      "last_paragraph": 1277
+    },
+    {
+      "title": "The Singer in the Trees",
+      "observation": "유령을 둘러싼 추론은 메아리 하나로 줄이고 다시 욕심을 낸 일행에게 풀 자란 구덩이를 보여 주었다.",
+      "rationale": "유령이 아니라면 누군가 먼저 왔다는 더 현실적인 위험을 독자가 알아차릴 수 있게 한다.",
+      "reader_expectation": "살아 있는 사람이 부르는 노래라면 왜 하필 지금 숲에서 들릴까?",
+      "paragraphs": [
+        "A thin voice began to sing among the trees. It was the song I had heard at the inn and on the ship. Morgan dropped to the ground. George jumped up. Even Silver went pale. Then came the very words Flint had called out as he lay dying, asking someone to bring him rum.",
+        "Silver had heard an echo. If a ghost had no shadow, why should it have an echo? Someone recognized Ben Gunn’s voice. They could face Ben, dead or alive. Dick followed with his Bible in his hand, shaking with fever. The nearer we got, the faster Silver moved. He pulled me roughly along behind him.",
+        "The men in front stopped. Then they cried out together. A great hole lay open in the ground. Grass grew at the bottom. There was a broken handle from a digging tool and a board from a box. Someone had been here long ago. The treasure, worth seven hundred thousand pounds, was gone."
+      ],
+      "first_paragraph": 1278,
+      "last_paragraph": 1325
+    },
+    {
+      "title": "What Ben Did for Three Years",
+      "observation": "구덩이까지 온 두 편을 합친 뒤 벤의 지난 노동을 드러내 지도와 유령의 수수께끼에 함께 답했다.",
+      "rationale": "총을 든 사람보다 혼자 오래 걸은 사람이 먼저 보물을 찾았다는 반전을 느끼게 한다.",
+      "reader_expectation": "이미 비어 있는 곳을 표시한 지도라면 의사는 무엇을 얻은 걸까?",
+      "paragraphs": [
+        "Silver put a pistol in my hand and moved until the hole lay between us and his men. He had changed sides again. George was ready to attack when shots came from the bushes. Two pirates fell and three ran. The doctor, Gray and Ben Gunn came out with smoke still rising from their guns.",
+        "We hurried to get to the boats first. On the way the doctor told us the answer. Ben had found the bones and then the treasure. He had carried it on his back, load by load, to a cave. The doctor traded the useless map for a safe move to the cave. Ben’s singing had given our friends time to reach us.",
+        "We kept one boat and broke the other so the pirates couldn’t follow by water. We found our ship where I had left her. Then we entered a great cave with a spring and a fire. The captain lay beside it. Beyond him were heaps of gold and bags of coins. After all our trouble the captain still had enough strength to ask Silver what he was doing here.",
+        "That night I had supper with my friends and laughed as I hadn’t laughed in days. Silver sat a little way back in the dark. He ate the same food and was ready with a helpful word whenever anyone wanted anything. He might almost have been our old cook on the way out from Bristol."
+      ],
+      "first_paragraph": 1326,
+      "last_paragraph": 1369
+    },
+    {
+      "title": "What Stayed on the Island",
+      "observation": "화폐의 긴 목록과 귀국 후 근황은 줄이고 섬에 남은 세 사람과 실버의 도주와 짐의 악몽을 남겼다.",
+      "rationale": "처음부터 섬의 위치를 밝히지 않은 짐의 목소리를 마지막 파도 소리로 다시 듣게 한다.",
+      "reader_expectation": "돈을 찾아 돌아온 짐이 다시 그 섬을 찾지 않는 까닭은 무엇일까?",
+      "paragraphs": [
+        "For days we carried treasure to the ship. I sorted coins of every size and packed them into bags. Some were square. Others had holes in the middle. Each came from a different land. I had plenty of time to wonder how many lives had been lost to bring all that money together.",
+        "We left food, tools and weapons for the three pirates. As we sailed past, they raised their arms from a strip of sand. The doctor called out where to find the supplies. I can still hear them begging us by name. We couldn’t risk another fight for the ship. It hurt all the same.",
+        "Lights came on in a friendly harbor. We bought fruit and looked for more sailors. Ben let Silver escape with a bag of coins. Only five of us who had sailed from Bristol came back with the ship. Ben spent his share in nineteen days. Some silver still lies on the island. I won’t go back. In my dreams the waves still break and that bird still screams, “Pieces of eight!”"
+      ],
+      "first_paragraph": 1370,
+      "last_paragraph": 1397
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 1,
+      "unit": 0,
+      "after": 0,
+      "reveal": "A big sailor filled our doorway"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 2,
+      "unit": 0,
+      "after": 1,
+      "reveal": "He offered me a silver coin"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 3,
+      "unit": 0,
+      "after": 2,
+      "reveal": "Doctor Livesey came down from my father’s room"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 4,
+      "unit": 0,
+      "after": 3,
+      "reveal": "The doctor never moved"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 1,
+      "unit": 1,
+      "after": 0,
+      "reveal": "a stranger called me over"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 2,
+      "unit": 1,
+      "after": 1,
+      "reveal": "The captain turned white"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 3,
+      "unit": 1,
+      "after": 2,
+      "reveal": "It cut deep into our inn sign"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 4,
+      "unit": 1,
+      "after": 3,
+      "reveal": "We got him upstairs to bed"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 1,
+      "unit": 2,
+      "after": 0,
+      "reveal": "He put his weight on my shoulder"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 2,
+      "unit": 2,
+      "after": 1,
+      "reveal": "the captain stood in the doorway smelling the sea"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 3,
+      "unit": 2,
+      "after": 2,
+      "reveal": "His fingers closed round my wrist"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 4,
+      "unit": 2,
+      "after": 3,
+      "reveal": "I cried beside the old sailor"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 1,
+      "unit": 3,
+      "after": 0,
+      "reveal": "Mother faced the frightened neighbors"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 2,
+      "unit": 3,
+      "after": 1,
+      "reveal": "Mother turned it in the old lock"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 3,
+      "unit": 3,
+      "after": 2,
+      "reveal": "Her hand stopped halfway through the count"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 4,
+      "unit": 3,
+      "after": 3,
+      "reveal": "I pulled her down under a little bridge"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 1,
+      "unit": 4,
+      "after": 0,
+      "reveal": "I watched through a bush"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 2,
+      "unit": 4,
+      "after": 1,
+      "reveal": "Pew stood alone calling for help"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 3,
+      "unit": 4,
+      "after": 2,
+      "reveal": "Our clock lay among the broken furniture"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 1,
+      "unit": 5,
+      "after": 0,
+      "reveal": "I put the packet into the doctor’s hands"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 2,
+      "unit": 5,
+      "after": 1,
+      "reveal": "We looked over the doctor’s shoulder"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 3,
+      "unit": 5,
+      "after": 2,
+      "reveal": "A map of an island lay before us"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 4,
+      "unit": 5,
+      "after": 3,
+      "reveal": "The squire made a very serious promise"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 1,
+      "unit": 6,
+      "after": 0,
+      "reveal": "I read him a letter from Bristol"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 2,
+      "unit": 6,
+      "after": 1,
+      "reveal": "I held on to Mother"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 3,
+      "unit": 6,
+      "after": 2,
+      "reveal": "Rows of tall ships filled the harbor"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 1,
+      "unit": 7,
+      "after": 0,
+      "reveal": "he shook my hand in his great strong one"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 2,
+      "unit": 7,
+      "after": 1,
+      "reveal": "Silver waved his men after him"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 3,
+      "unit": 7,
+      "after": 2,
+      "reveal": "We sat laughing together"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 1,
+      "unit": 8,
+      "after": 0,
+      "reveal": "Doctor Livesey held up a hand"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 2,
+      "unit": 8,
+      "after": 1,
+      "reveal": "The captain named the very spot on the map"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 3,
+      "unit": 8,
+      "after": 2,
+      "reveal": "I stopped to look at the great brass gun"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 1,
+      "unit": 9,
+      "after": 0,
+      "reveal": "the men began to lift the anchor"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 2,
+      "unit": 9,
+      "after": 1,
+      "reveal": "He cooked as the floor rolled under him"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 3,
+      "unit": 9,
+      "after": 2,
+      "reveal": "I climbed inside the big apple barrel"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 1,
+      "unit": 10,
+      "after": 0,
+      "reveal": "Silver was talking to a young sailor"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 2,
+      "unit": 10,
+      "after": 1,
+      "reveal": "Silver shook hands with Dick"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 3,
+      "unit": 10,
+      "after": 2,
+      "reveal": "I pressed myself against the wood"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 4,
+      "unit": 10,
+      "after": 3,
+      "reveal": "The moon rose and lit the sails"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 1,
+      "unit": 11,
+      "after": 0,
+      "reveal": "Silver searched the paper with hungry eyes"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 2,
+      "unit": 11,
+      "after": 1,
+      "reveal": "I whispered to the doctor"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 3,
+      "unit": 11,
+      "after": 2,
+      "reveal": "The three men listened to my story"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 1,
+      "unit": 12,
+      "after": 0,
+      "reveal": "Gray woods ran down to the water"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 2,
+      "unit": 12,
+      "after": 1,
+      "reveal": "Smollett offered them the afternoon ashore"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 3,
+      "unit": 12,
+      "after": 2,
+      "reveal": "I caught a branch and swung ashore"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 1,
+      "unit": 13,
+      "after": 0,
+      "reveal": "A little snake raised its head"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 2,
+      "unit": 13,
+      "after": 1,
+      "reveal": "Tom stood his ground"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 3,
+      "unit": 13,
+      "after": 2,
+      "reveal": "I fled into the open woods"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 1,
+      "unit": 14,
+      "after": 0,
+      "reveal": "a man fell on his knees in front of me"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 2,
+      "unit": 14,
+      "after": 1,
+      "reveal": "He felt the cloth of my coat"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 3,
+      "unit": 14,
+      "after": 2,
+      "reveal": "Ben gave me a great wink"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 4,
+      "unit": 14,
+      "after": 3,
+      "reveal": "A British flag rose above the trees"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 1,
+      "unit": 15,
+      "after": 0,
+      "reveal": "A strong wooden fence stood in a clearing"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 2,
+      "unit": 15,
+      "after": 1,
+      "reveal": "Redruth guarded the narrow passage"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 3,
+      "unit": 15,
+      "after": 2,
+      "reveal": "Gray ran toward us with a cut on his cheek"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 1,
+      "unit": 16,
+      "after": 0,
+      "reveal": "the boat sat terribly low in the water"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 2,
+      "unit": 16,
+      "after": 1,
+      "reveal": "He raised his gun while we leaned to one side"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 3,
+      "unit": 16,
+      "after": 2,
+      "reveal": "Two guns were held high and dry"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 1,
+      "unit": 17,
+      "after": 0,
+      "reveal": "The squire went down on his knees"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 2,
+      "unit": 17,
+      "after": 1,
+      "reveal": "Smollett put up the British flag"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 3,
+      "unit": 17,
+      "after": 2,
+      "reveal": "Jim Hawkins was climbing over the fence"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 1,
+      "unit": 18,
+      "after": 0,
+      "reveal": "From behind a tree I looked out at the ship"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 2,
+      "unit": 18,
+      "after": 1,
+      "reveal": "a white rock standing by itself"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 3,
+      "unit": 18,
+      "after": 2,
+      "reveal": "the doctor showed me a little piece"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 4,
+      "unit": 18,
+      "after": 3,
+      "reveal": "I rubbed my eyes and ran to a hole in the wall"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 1,
+      "unit": 19,
+      "after": 0,
+      "reveal": "Silver stood in the cold morning mist"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 2,
+      "unit": 19,
+      "after": 1,
+      "reveal": "Smollett quietly filled his pipe"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 3,
+      "unit": 19,
+      "after": 2,
+      "reveal": "He put out a hand"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 1,
+      "unit": 20,
+      "after": 0,
+      "reveal": "each man had a place by the wall"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 2,
+      "unit": 20,
+      "after": 1,
+      "reveal": "A pirate caught Hunter’s gun from outside"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 3,
+      "unit": 20,
+      "after": 2,
+      "reveal": "the captain was leaning against the squire"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 1,
+      "unit": 21,
+      "after": 0,
+      "reveal": "I filled both pockets with hard biscuits"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 2,
+      "unit": 21,
+      "after": 1,
+      "reveal": "I walked beside the breaking waves"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 3,
+      "unit": 21,
+      "after": 2,
+      "reveal": "a tiny round boat made of skin"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 4,
+      "unit": 21,
+      "after": 3,
+      "reveal": "only two lights showed on the water"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 1,
+      "unit": 22,
+      "after": 0,
+      "reveal": "I felt the pull on the rope"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 2,
+      "unit": 22,
+      "after": 1,
+      "reveal": "I looked up through the lighted cabin window"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 3,
+      "unit": 22,
+      "after": 2,
+      "reveal": "I curled up in the bottom of the boat"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 1,
+      "unit": 23,
+      "after": 0,
+      "reveal": "Great sea lions lay on the rocks"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 2,
+      "unit": 23,
+      "after": 1,
+      "reveal": "a white sail appeared ahead"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 3,
+      "unit": 23,
+      "after": 2,
+      "reveal": "My hands caught the long pole"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 1,
+      "unit": 24,
+      "after": 0,
+      "reveal": "Hands leaned against the side"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 2,
+      "unit": 24,
+      "after": 1,
+      "reveal": "I pulled down the black flag"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 3,
+      "unit": 24,
+      "after": 2,
+      "reveal": "I tied Mother’s silk cloth around his leg"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 1,
+      "unit": 25,
+      "after": 0,
+      "reveal": "looked out through another opening"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 2,
+      "unit": 25,
+      "after": 1,
+      "reveal": "Hands crawled quickly across the deck"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 3,
+      "unit": 25,
+      "after": 2,
+      "reveal": "a narrow stretch of quiet water"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 4,
+      "unit": 25,
+      "after": 3,
+      "reveal": "My wet pistol made no sound"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 5,
+      "unit": 25,
+      "after": 4,
+      "reveal": "Hands stopped halfway up the rope ladder"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 1,
+      "unit": 26,
+      "after": 0,
+      "reveal": "I looked at my shoulder"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 2,
+      "unit": 26,
+      "after": 1,
+      "reveal": "I held the cut end of the thick rope"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 3,
+      "unit": 26,
+      "after": 2,
+      "reveal": "A red fire still burned beside the house"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 4,
+      "unit": 26,
+      "after": 3,
+      "reveal": "a green bird screamed above my head"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 1,
+      "unit": 27,
+      "after": 0,
+      "reveal": "Silver sat on a barrel"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 2,
+      "unit": 27,
+      "after": 1,
+      "reveal": "I put a hand to my chest"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 3,
+      "unit": 27,
+      "after": 2,
+      "reveal": "Morgan drew his knife"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 4,
+      "unit": 27,
+      "after": 3,
+      "reveal": "Silver leaned close and spoke very low"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 5,
+      "unit": 27,
+      "after": 4,
+      "reveal": "Silver watched my face"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 1,
+      "unit": 28,
+      "after": 0,
+      "reveal": "a round piece of paper"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 2,
+      "unit": 28,
+      "after": 1,
+      "reveal": "Silver wiped his forehead"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 3,
+      "unit": 28,
+      "after": 2,
+      "reveal": "Every hand reached for the map"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 4,
+      "unit": 28,
+      "after": 3,
+      "reveal": "the little black spot"
+    },
+    {
+      "chapterIndex": 30,
+      "pageNumber": 1,
+      "unit": 29,
+      "after": 0,
+      "reveal": "I looked down while he treated the wounded men"
+    },
+    {
+      "chapterIndex": 30,
+      "pageNumber": 2,
+      "unit": 29,
+      "after": 1,
+      "reveal": "we walked slowly toward the fence"
+    },
+    {
+      "chapterIndex": 30,
+      "pageNumber": 3,
+      "unit": 29,
+      "after": 2,
+      "reveal": "He held out his hands"
+    },
+    {
+      "chapterIndex": 30,
+      "pageNumber": 4,
+      "unit": 29,
+      "after": 3,
+      "reveal": "We shook hands through the fence"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 1,
+      "unit": 30,
+      "after": 0,
+      "reveal": "Morgan threw the rest into the fire"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 2,
+      "unit": 30,
+      "after": 1,
+      "reveal": "A rope around my waist joined me to Silver"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 3,
+      "unit": 30,
+      "after": 2,
+      "reveal": "both arms reached above his head"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 4,
+      "unit": 30,
+      "after": 3,
+      "reveal": "the men walked close together"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 1,
+      "unit": 31,
+      "after": 0,
+      "reveal": "Morgan dropped to the ground"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 2,
+      "unit": 31,
+      "after": 1,
+      "reveal": "Dick followed with his Bible in his hand"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 3,
+      "unit": 31,
+      "after": 2,
+      "reveal": "A great hole lay open in the ground"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 1,
+      "unit": 32,
+      "after": 0,
+      "reveal": "The doctor, Gray and Ben Gunn came out"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 2,
+      "unit": 32,
+      "after": 1,
+      "reveal": "He had carried it on his back"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 3,
+      "unit": 32,
+      "after": 2,
+      "reveal": "we entered a great cave with a spring and a fire"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 4,
+      "unit": 32,
+      "after": 3,
+      "reveal": "I had supper with my friends"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 1,
+      "unit": 33,
+      "after": 0,
+      "reveal": "I sorted coins of every size"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 2,
+      "unit": 33,
+      "after": 1,
+      "reveal": "they raised their arms from a strip of sand"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 3,
+      "unit": 33,
+      "after": 2,
+      "reveal": "Lights came on in a friendly harbor"
+    }
+  ]
+}

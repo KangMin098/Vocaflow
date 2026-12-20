@@ -1,5 +1,9 @@
 # DB Schema
 
+## 2026-12-20 Story 장편 회차 조회
+
+개발 DB 원장 `20261220084533`에 [회차 조회 SQL](../supabase/migrations/20261220190000_story_reader_unit_lookup.sql)을 적용했다. SHA-256은 `e8ecb6964589dd63b292c8bfc5f6db8e90ede665d4ed6537873933cadc4109ca`이다. `story.readable_artifact`는 순서에 따라 발행 회차와 원본 배열을 대조하고, `story.require_publishable_illustrations`는 회차별 문단 수를 한 번 집계한다. 삽화가 있으면 중복 ID와 문자열이 아닌 ID·본문도 거부한다. 기존 권리·해시 검사와 접근 권한은 유지한다. [조회 변경 복구 SQL](../scripts/db/lcp-story-inherited-illustrations/rollback-unit-lookup.sql)은 기존 원화 상속 SQL을 복구하기 전에 먼저 적용하며 별도 승인이 필요하다.
+
 ## 2026-12-20 Story 판본 미디어와 원화 권리
 
 개발 DB에 승인된 두 변경을 순서대로 적용했다. 적용 전과 두 변경 직후 활성 발행본 396개를 유지했고, 두 번째 적용 직후 기존 396개 모두 권리 검사와 카탈로그 조회를 통과했다.

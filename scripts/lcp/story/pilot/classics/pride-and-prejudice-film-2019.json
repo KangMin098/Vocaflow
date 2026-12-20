@@ -1,0 +1,2476 @@
+{
+  "schema": "classic-draft@1",
+  "bookId": "ac506006-6147-4d23-8dba-72698eb7e9ae",
+  "sourceHash": "296b4683e02f89b9ca9352a0a6bb55a979f202038ad7e2d0c0aa4e2814c4c5ed",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "Pride and Prejudice",
+  "hook": "A rich single man has come to the neighborhood. Everyone knows he must want a wife. Has anyone thought to ask him?",
+  "units": [
+    {
+      "title": "A House at Last",
+      "observation": "보편적 진리라는 첫 문장의 반어를 집을 빌린 청년에게 딸을 짝지어 주려는 문답으로 풀었다.",
+      "rationale": "아직 얼굴도 못 본 사람의 결혼을 이웃이 정하는 우스움을 보인다.",
+      "reader_expectation": "만날 생각조차 없어 보이는 베넷 씨는 정말 집에만 있을까?",
+      "paragraphs": [
+        "A rich young man named Bingley had taken Netherfield Park. Mrs. Bennet hurried to tell her husband. He said nothing. She opened her hands. “Don’t you even want to know who he is?” “You want to tell me. I’m ready to listen.” He was single. He had four or five thousand pounds a year. What wonderful news for a family with five daughters! “How does it concern them?” asked their father.",
+        "“He may marry one of them! You must visit him so we can meet him too.” Mr. Bennet offered to send a note giving the young man permission to take whichever girl he liked. He might put in a good word for Lizzy. Mrs. Bennet put on a hurt face. “You always prefer Elizabeth. You have no feeling for my poor nerves.” “My dear, I’ve known them for twenty years.”"
+      ],
+      "first_paragraph": 0,
+      "last_paragraph": 42
+    },
+    {
+      "title": "A Very Private Visit",
+      "observation": "방문 사실을 일부러 숨긴 남편의 농담을 모자와 기침으로 재구성했다.",
+      "rationale": "아내가 아이를 탓하던 이유가 사라지는 순간을 행동으로 전달한다.",
+      "reader_expectation": "다섯 딸 중 무도회에서 눈에 띄는 사람은 누구일까?",
+      "paragraphs": [
+        "Several evenings later Elizabeth stopped tying a ribbon on a hat. “I hope Mr. Bingley likes it,” her father said. “We shall never know,” said her mother. “Kitty, do stop coughing! Have some pity on my nerves.” They argued about who might introduce them. At last Mr. Bennet sighed. “If you have so little hope of meeting him I’m sorry I went to see him this morning.”",
+        "How clever her husband was! Mrs. Bennet had known all along he would go. Why, he was the best father in the world! Mr. Bennet turned toward the door. “You may cough as much as you like now, Kitty.” By the time he reached the quiet of his library his wife and daughters had begun to plan the dinner they would give a man they’d never seen."
+      ],
+      "first_paragraph": 43,
+      "last_paragraph": 74
+    },
+    {
+      "title": "A Poor Choice of Words",
+      "observation": "무도회 참석자 명단을 줄이고 두 남자의 첫인상과 엘리자베스가 들은 말을 남겼다.",
+      "rationale": "돈이 많은 사람부터 주목한 이웃들이 말투 하나로 평가를 바꾸는 과정을 보인다.",
+      "reader_expectation": "제인과 엘리자베스가 본 두 친구는 서로 얼마나 다를까?",
+      "paragraphs": [
+        "When Bingley returned the visit the girls saw a blue coat on a black horse from an upstairs window. At the local dance they saw much more. He smiled easily and danced almost every dance. His tall friend Mr. Darcy had twice the money. Everyone admired him for half an hour. Then it became clear he thought most people in the room hardly worth speaking to.",
+        "Elizabeth had to sit out two dances. Close by she heard Bingley urge Darcy to dance. “Look at Jane Bennet’s sister over there. I can introduce you.” Darcy glanced at Elizabeth and turned away. “She’ll do, I suppose. But she isn’t pretty enough to tempt me. Why should I dance with a girl nobody else wants?” Within minutes Elizabeth was making her friends laugh with the story.",
+        "Back home Mrs. Bennet began naming all Bingley’s partners in order. Mr. Bennet held up a hand. “For heaven’s sake, leave out some of his dances!” But he must hear the important part. Bingley had danced twice with Jane, their eldest. And that awful Darcy had refused to dance with Lizzy. Mrs. Bennet hoped Elizabeth would have a chance to tell him exactly what she thought of him."
+      ],
+      "first_paragraph": 75,
+      "last_paragraph": 104
+    },
+    {
+      "title": "Two Different Evenings",
+      "observation": "자매와 친구들의 무도회 뒷이야기를 쌍으로 묶고 빙리 자매의 평가를 짧게 남겼다.",
+      "rationale": "같은 저녁에도 각자가 고른 장면이 다르다는 점을 드러낸다.",
+      "reader_expectation": "이웃 친구 샬럿은 그날을 어떻게 해석했을까?",
+      "paragraphs": [
+        "Alone with Elizabeth at last, Jane smiled down at her hands. “I was surprised he asked me a second time.” Elizabeth raised an eyebrow. “I wasn’t. He has eyes. You were the prettiest girl there.” Jane liked his sisters too. Elizabeth laughed. “Have you ever disliked anybody? You find something good in everyone.” For her part she’d noticed how often Bingley’s sisters looked down their noses at the neighbors.",
+        "At Netherfield Bingley spread his hands. Wonderful people! Beautiful girls! Had Darcy ever seen anything as lovely as Jane Bennet? Darcy could remember very few pretty faces and even less interesting conversation. Still, he had to agree that Jane was pretty. His friend’s sisters thought her a sweet girl who smiled a little too much. With that much agreement Bingley felt free to think as highly of her as he pleased."
+      ],
+      "first_paragraph": 105,
+      "last_paragraph": 123
+    },
+    {
+      "title": "A Little Pride",
+      "observation": "무도회 해석을 첫 파트너와 두 번째 파트너의 차이로 압축하고 자존심에 관한 엘리자베스의 농담을 살렸다.",
+      "rationale": "웃어넘긴 모욕이 사실 마음에 남았음을 보여 준다.",
+      "reader_expectation": "샬럿은 제인이 빙리의 호감을 얻으려면 어떻게 해야 한다고 볼까?",
+      "paragraphs": [
+        "The next morning the Lucas family came to discuss every dance over again. “Well, Charlotte,” Mrs. Bennet began as politely as she could, “you had the first dance with Mr. Bingley.” Charlotte Lucas smiled. “Yes, but he seemed to like his second partner better.” That was exactly what Mrs. Bennet wanted to hear. Charlotte was Elizabeth’s closest friend. She understood Mrs. Bennet almost as well as Elizabeth did.",
+        "As for Darcy, Charlotte thought a man so rich and important had some reason to be proud. Elizabeth put a hand to her heart. “I could easily forgive him for being proud if he hadn’t hurt my own pride.” Her sister Mary had read a great deal about pride and began to explain it to everyone. By the time the visit ended the neighbors had settled very little except Jane’s beauty."
+      ],
+      "first_paragraph": 124,
+      "last_paragraph": 152
+    },
+    {
+      "title": "Who Is Watching Whom?",
+      "observation": "샬럿의 현실적 연애관과 다아시가 몰래 주의를 기울이기 시작한 변화를 한 장면에 둔다.",
+      "rationale": "호감을 겉으로 읽기 어렵다는 주제가 두 자매에게 다르게 나타난다.",
+      "reader_expectation": "엘리자베스는 다아시의 시선을 어떻게 받아들일까?",
+      "paragraphs": [
+        "“Jane is falling in love,” Elizabeth told Charlotte. “Luckily she’s so calm that most people won’t notice.” Charlotte held out a hand. “What if Bingley doesn’t notice either? She ought to show a little more than she feels.” “But she hardly knows him!” “She’ll have plenty of time to know him after they marry.” Elizabeth laughed. Surely her friend didn’t really mean to leave happiness so much to chance.",
+        "Meanwhile Darcy was beginning to notice how much life there was in Elizabeth’s dark eyes. He even stood near enough to listen to her talking. Elizabeth was sure he was looking for faults. At a party at the Lucases’ she turned to question him about something he’d heard her say. If he meant to listen to every word, why shouldn’t he be made to join the conversation?",
+        "Charlotte soon got Elizabeth to sit down at the piano. She sang easily and gave everyone pleasure, though Mary could play much harder pieces. Later Sir William Lucas tried to bring Darcy and Elizabeth together for a dance. Darcy was ready. Elizabeth stepped away with a smile. “Please don’t think I came over here to ask for a partner.” For once it was Darcy who had been refused.",
+        "Bingley’s sister Caroline found Darcy standing alone. Surely he was thinking how dull these country parties were. “Actually I was thinking what pleasure a fine pair of eyes can give.” Caroline searched his face. Whose eyes? “Miss Elizabeth Bennet’s.” In a moment Caroline had planned his wedding and wished him joy of his future mother-in-law. Darcy listened so calmly that she decided there was no danger in the joke."
+      ],
+      "first_paragraph": 153,
+      "last_paragraph": 212
+    },
+    {
+      "title": "A Useful Shower",
+      "observation": "상속의 제약과 장교를 좋아하는 동생들을 짚고 제인의 초대를 어머니가 날씨와 엮는 꾀에 집중했다.",
+      "rationale": "딸을 좋은 집에 머물게 할 계획과 아픈 딸을 걱정하는 행동의 차이를 보인다.",
+      "reader_expectation": "먼 길을 걸어온 엘리자베스를 네더필드 사람들은 어떻게 볼까?",
+      "paragraphs": [
+        "When Mr. Bennet died, their home at Longbourn would pass to a male relative. No daughter could have it. Little wonder their mother watched for husbands. Kitty and Lydia, the youngest, cared mostly about the officers newly arrived in nearby Meryton. Their father called them the two silliest girls in England. Mrs. Bennet insisted she’d liked a smart red coat herself when she was young.",
+        "A note arrived inviting Jane to dine with Bingley’s sisters. “May I have the carriage?” “Take your horse,” said Mother. “It looks like rain. They’ll have to keep you overnight.” Jane pointed out that her hosts had a carriage too. Mother found reasons why it wouldn’t be available. Jane rode away. Soon rain soaked her dress, and Mrs. Bennet sat at home enjoying every drop of it.",
+        "By morning Jane had a bad cold and a fever. Elizabeth wanted to see her. The carriage was still needed at home, so she walked three miles across wet fields. She arrived at Netherfield with mud on her stockings and a face bright from the exercise. The ladies could hardly believe she’d walked so far alone. Darcy had difficulty deciding whether to admire her bright eyes or question her good sense.",
+        "Upstairs nobody cared about the state of Elizabeth’s skirt. Jane held her hand and looked so glad to see her that Elizabeth would gladly have walked another three miles. A doctor came and ordered rest. By midafternoon Elizabeth felt she ought to leave. Jane looked so unhappy at the idea that Caroline had to invite her to stay. A message went home for clean clothes."
+      ],
+      "first_paragraph": 213,
+      "last_paragraph": 268
+    },
+    {
+      "title": "A Remarkable Woman",
+      "observation": "비난하는 자매와 책을 내주는 빙리를 대비하고 숙녀의 조건을 두고 벌이는 논쟁을 문답으로 줄였다.",
+      "rationale": "다아시가 관찰하는 여성의 기준을 엘리자베스가 되묻는 수평적 대화를 만든다.",
+      "reader_expectation": "딸들을 보러 온 어머니는 이 대화에 어떤 영향을 줄까?",
+      "paragraphs": [
+        "Once Elizabeth was upstairs the sisters agreed that her muddy skirt was a disgrace. “I suppose the walk rather spoiled those fine eyes?” Caroline studied Darcy as she spoke. “Quite the opposite. The exercise made them brighter.” The sisters moved on to the Bennets’ relatives. One uncle was in trade in London. Bingley couldn’t see how a room full of uncles would make Jane any less pleasant.",
+        "In the evening Elizabeth came down while Jane rested. The others were playing cards for more money than she cared to lose. She picked up a book instead. Bingley offered to fetch her anything in the house worth reading. There wasn’t much, he admitted. Caroline sighed over the wonderful library at Darcy’s home, Pemberley. And how beautifully his younger sister Georgiana played the piano! Such a talented girl.",
+        "Soon Caroline was listing everything a truly talented woman must do. Music, drawing, dancing, foreign languages. Even the way she walked and spoke must be special. “And she must read a great deal,” added Darcy. “Just how many women do you know like that?” asked Elizabeth. “Perhaps six.” “Six! I’m surprised you know any. I’ve never met a woman with all those gifts together.” Caroline was ready to argue."
+      ],
+      "first_paragraph": 269,
+      "last_paragraph": 332
+    },
+    {
+      "title": "A Promise to Lydia",
+      "observation": "베넷 부인의 방문에서 퇴원 반대와 이웃 자랑을 남기고 리디아의 약속으로 끝냈다.",
+      "rationale": "제인의 조용한 매력과 가족의 공개적인 요구가 한 자리에서 어떻게 보이는지 드러낸다.",
+      "reader_expectation": "집안의 태도를 지켜본 다아시는 엘리자베스에게 계속 관심을 보일까?",
+      "paragraphs": [
+        "At Elizabeth’s request Mrs. Bennet came to see Jane. Kitty and Lydia came too. One look at the patient was enough. “It would be quite impossible to move her,” Mother announced. Bingley was shocked that anybody should think of it. Jane must stay as long as she needed. Delighted with him and his beautiful house, Mrs. Bennet hoped he’d never think of leaving the country for London.",
+        "Darcy remarked that in the country you could study only a small number of different people. Mrs. Bennet heard an attack on the whole neighborhood. “I’ll have you know we dine with twenty-four families!” Elizabeth lowered her eyes. Every attempt to change the subject only gave Mother another chance to say something worse. Darcy turned away. The ladies were having considerable trouble hiding their smiles.",
+        "Before they left, fifteen-year-old Lydia stepped forward. Hadn’t Mr. Bingley promised a dance at Netherfield? It was quite wrong to keep them waiting so long. The gentlemen raised their eyebrows. Bingley answered as kindly as if she’d been perfectly polite. “As soon as your sister is well, you shall name the day.” Lydia went home planning to invite every officer she knew. Elizabeth stayed behind with Jane."
+      ],
+      "first_paragraph": 333,
+      "last_paragraph": 374
+    },
+    {
+      "title": "A Letter Interrupted",
+      "observation": "편지 쓰는 다아시를 칭찬하는 캐럴라인과 친구에게 쉽게 설득되는 빙리를 한 대화로 묶었다.",
+      "rationale": "가벼운 농담 속에서 훗날 친구의 결정에 다른 사람이 개입할 가능성을 보여 준다.",
+      "reader_expectation": "다아시의 판단이 언제나 맞다고 엘리자베스도 믿게 될까?",
+      "paragraphs": [
+        "Darcy held his pen steady while Caroline leaned toward him. How beautifully he wrote! How happy his sister would be to get such a long letter! Could she send a message? Did he need a fresh pen? Elizabeth wondered how anybody could finish a letter in that room. “My own writing goes so fast I leave out half the words,” Bingley said. “Nobody can read it.”",
+        "“If I decided to leave Netherfield I could be gone in five minutes,” Bingley added proudly. Darcy doubted it. A friend had only to say one word and Bingley would change his plans. “Well, suppose a friend did ask me to stay?” Bingley said. Elizabeth thought giving way to a friend rather sweet. Darcy preferred a good reason. Bingley begged them to stop arguing about his character for one evening.",
+        "Later Caroline played some lively music. Darcy asked if Elizabeth felt like dancing. At first she only smiled. When he asked again she explained. “You wanted me to say yes so you could make fun of my taste. I’ve decided to say no. Now you may dislike me as much as you please.” “I wouldn’t dare.” He was beginning to like her rather more than he thought wise.",
+        "Caroline was less amused. Next day in the garden she walked beside Darcy, making jokes about Elizabeth’s family. When they met Elizabeth on a narrow path there wasn’t room for everyone side by side. Darcy suggested a wider walk. Elizabeth looked back laughing. “No, you make such a perfect picture as you are. One more person would spoil it.” Off she went, delighted to be free."
+      ],
+      "first_paragraph": 375,
+      "last_paragraph": 448
+    },
+    {
+      "title": "A Fault Too Serious for Laughter",
+      "observation": "벽난로와 실내 산책 대화로 관심의 방향을 보이고 서로 지적한 결점으로 방문을 정리했다.",
+      "rationale": "농담처럼 던진 두 가지 판단이 앞으로 실제로 맞을지 독자가 확인할 수 있다.",
+      "reader_expectation": "롱본으로 돌아온 자매를 기다릴 낯선 손님은 누구일까?",
+      "paragraphs": [
+        "At last Jane felt well enough to come downstairs. Bingley stirred the fire and made sure she had a warm seat away from the door. Elizabeth was happy to watch him giving her sister all his attention. Caroline was having less success getting Darcy’s. She tried reading a book because he was reading one. Unfortunately she’d chosen it only because it belonged to the same set as his.",
+        "“Come and walk around the room with me, Miss Elizabeth.” This worked perfectly. Darcy closed his book. Would he like to join them? No, he could think of two reasons for their walk. Either they had secrets to share, in which case he’d be in the way, or they knew how well they looked walking together. In that case he could see them much better from his chair.",
+        "“Can nobody laugh at you?” Elizabeth turned away to hide a smile. Darcy admitted one serious fault. Once somebody lost his good opinion, they never got it back. “That’s a fault I really can’t laugh at. Your trouble is that you want to hate everybody.” “And yours,” he answered with a smile, “is that you choose to misunderstand them.” Caroline suddenly felt they’d all enjoy some music.",
+        "By Sunday Elizabeth was determined to get home. Their mother wanted them to stay longer so they borrowed Bingley’s carriage. Caroline shook hands with Elizabeth and gave Jane a much warmer farewell. Darcy took great care to show Elizabeth no special attention. He was beginning to worry about how often he thought of her. At Longbourn their father was so glad to see them that even he admitted it."
+      ],
+      "first_paragraph": 449,
+      "last_paragraph": 495
+    },
+    {
+      "title": "The Next Owner",
+      "observation": "상속 편지의 관례적인 문구를 줄여 아버지의 다툼과 그 보상을 말하는 모순을 드러냈다.",
+      "rationale": "집을 물려받을 사람이 집안 물건을 하나하나 칭찬할 때 생기는 불편을 살린다.",
+      "reader_expectation": "콜린스 씨가 딸들에게 해 주려는 보상은 무엇일까?",
+      "paragraphs": [
+        "At breakfast Mr. Bennet held up an open letter. A gentleman was coming to dinner. His wife immediately thought of Bingley. “No, my cousin Mr. Collins. The man who may turn you all out of this house when I die.” Mrs. Bennet lost her appetite. How could the law let a stranger take a house away from five girls who’d lived there all their lives?",
+        "Mr. Collins was a young minister. Lady Catherine de Bourgh had given him a church near her great house. Now he wished to end an old family quarrel. He’d waited because he wasn’t sure his late father would approve of making peace with someone he’d disliked. Elizabeth raised an eyebrow. “Is he quite sensible, Papa?” Her father folded the letter with pleasure. “I have great hopes for him.”",
+        "Mr. Collins arrived exactly on time. He sat very straight and praised the beauty of all five girls. He hoped to make up for the trouble he might cause them one day. Mrs. Bennet liked that. He admired the rooms and furniture too. She liked that less. Then he asked which daughter had cooked dinner. They could afford a cook! It took him a quarter of an hour to apologize."
+      ],
+      "first_paragraph": 496,
+      "last_paragraph": 528
+    },
+    {
+      "title": "Words for Every Occasion",
+      "observation": "캐서린 부인과 딸에게 바친 찬사를 하나로 묶고 훈화 낭독을 리디아의 말로 끊었다.",
+      "rationale": "귀족에게 하는 말과 자기보다 어린 여성에게 기대하는 태도의 차이를 보인다.",
+      "reader_expectation": "다섯 딸 가운데 콜린스 씨는 누구에게 관심을 보일까?",
+      "paragraphs": [
+        "Mr. Bennet asked one question about Lady Catherine and settled back to listen. Mr. Collins spoke at length about her kindness, her house and her delicate daughter, who was surely born to be a duchess. “Do these beautiful little speeches come to you naturally?” his host asked. Sometimes, Mr. Collins admitted. But he also enjoyed preparing a few in advance and making them sound quite fresh.",
+        "After dinner the visitor offered to read aloud. A novel? Certainly not. He chose a book of serious advice for young women. He’d hardly got through three pages when Lydia opened her mouth to tell Mother the latest news about the officers. Mr. Collins shut the book. How strange that young women had so little interest in advice written especially for them! He went to play a game with their father."
+      ],
+      "first_paragraph": 529,
+      "last_paragraph": 551
+    },
+    {
+      "title": "A Greeting in the Street",
+      "observation": "제인에서 엘리자베스로 바뀐 구혼 계획을 짧게 알리고 장교들 사이의 낯선 표정을 포착했다.",
+      "rationale": "호감 가는 첫 만남에 설명되지 않는 인사를 넣어 다음 이야기의 동기를 만든다.",
+      "reader_expectation": "위컴과 다아시가 길에서 서로 알아보자 얼굴빛이 변한 까닭은 무엇일까?",
+      "paragraphs": [
+        "In the morning Mrs. Bennet discovered how her visitor meant to make everything right. He’d marry one of the girls! He spoke with particular warmth of her eldest daughter. “Jane may very soon be engaged,” she told him. The second daughter, however, was quite free. Mr. Collins needed only a moment to move his hopes from Jane to Elizabeth. He joined the girls on a walk into Meryton.",
+        "They met an officer who introduced a handsome young man about to join his regiment. Mr. Wickham had hardly begun to charm them when Bingley and Darcy rode up. Bingley had eyes only for Jane. Elizabeth happened to be looking at Darcy. At the sight of Wickham one man went white and the other red. Wickham touched his hat. Darcy barely returned the greeting before riding away.",
+        "Their aunt Mrs. Phillips lived close by. She invited everyone for the next evening and promised to get Wickham there too. On the walk home Elizabeth told Jane about that extraordinary meeting in the street. Had she any idea what it meant? Jane looked thoughtful but could suggest nothing. Elizabeth found herself looking forward to her aunt’s party with more interest than she usually felt in cards and tea."
+      ],
+      "first_paragraph": 552,
+      "last_paragraph": 567
+    },
+    {
+      "title": "Wickham’s Account",
+      "observation": "카드놀이의 세목을 줄이고 위컴이 들려준 과거를 그 사람의 설명으로만 전달한다.",
+      "rationale": "매력적인 대화 상대가 들려준 사연을 사실로 믿게 되는 과정을 따라간다.",
+      "reader_expectation": "다아시가 아버지의 뜻까지 어겼다는 말은 어떤 근거가 있을까?",
+      "paragraphs": [
+        "At her aunt’s house Wickham took the seat beside Elizabeth. She listened with her hands folded in her lap while he talked about the weather. Really, how interesting the weather could be when the right person spoke about it! She wanted very much to hear about Darcy but couldn’t think of a polite way to ask. Luckily Wickham was just as ready to talk about him.",
+        "“How long has Darcy been staying here?” Elizabeth looked up in surprise. Wickham knew him well, then? “From the time we were boys. His father was the best friend I ever had. My own father managed his land at Pemberley.” Lydia was busy with a game and some little tickets. Elizabeth could have told nobody what game was being played. Every word beside her was much too interesting.",
+        "“Old Mr. Darcy meant me to have a place in the church when one came open. A house and a good income. When the time came his son gave it to somebody else.” Elizabeth was shocked. Couldn’t the law help? Wickham said the words in the will weren’t clear enough. “People ought to know!” “Never from me,” he answered quietly. “I loved his father too much for that.”"
+      ],
+      "first_paragraph": 568,
+      "last_paragraph": 602
+    },
+    {
+      "title": "A Family Connection",
+      "observation": "질투라는 추측과 다아시의 여동생에 대한 평가를 분리하고 캐서린 부인의 관계를 식탁에서 밝혔다.",
+      "rationale": "엘리자베스가 적극적으로 빈틈을 메우며 설명을 믿어 가는 과정을 보여 준다.",
+      "reader_expectation": "사람을 좋게 보는 제인도 이 설명에 동의할까?",
+      "paragraphs": [
+        "Elizabeth rested her chin on her hand. “But why would he do that to you?” Wickham believed the old gentleman’s love for him had made Darcy jealous. “And yet I hear he’s a wonderful brother.” Yes, Wickham said, Darcy was proud of his sister. He’d known Georgiana as a sweet little girl. Now he was sorry to say she was growing quite as proud as her brother.",
+        "Across the room Mr. Collins was telling everyone how little money he’d lost at cards. Wickham turned at once when he heard the name of Lady Catherine. “Is that young man connected with her? She’s Darcy’s aunt. People expect him to marry her daughter one day.” Elizabeth thought of Caroline Bingley, working so hard to please Darcy. What would she say to this little piece of news?",
+        "On the way home Lydia talked about her little adventures at cards and Mr. Collins about everything his kind hosts had done for him. Elizabeth sat quiet in the carriage, quite content to let them talk. How well Wickham had explained a very strange business. She could hardly remember a young man who’d made so pleasant an impression in one evening. Even his sadness seemed to become him."
+      ],
+      "first_paragraph": 603,
+      "last_paragraph": 634
+    },
+    {
+      "title": "The First Two Dances",
+      "observation": "제인의 조심스러운 가설과 엘리자베스가 기대한 무도회 약속을 나란히 놓았다.",
+      "rationale": "위컴과 대화할 기회를 기다리는 독자가 비와 선약 때문에 생긴 지연을 함께 느낀다.",
+      "reader_expectation": "무도회장에서 위컴을 기다리는 엘리자베스는 누구와 춤추게 될까?",
+      "paragraphs": [
+        "Jane listened with concern the next morning. She couldn’t believe Wickham would invent such a story. But could Bingley be so fond of a man who’d done such a cruel thing? Perhaps they’d both been misled by somebody else. “You’ll need a very clever somebody to make them both innocent,” Elizabeth said. Just then Bingley and his sisters arrived with invitations to the long promised dance at Netherfield.",
+        "Elizabeth began to imagine the pleasure of dancing with Wickham. Could Mr. Collins even go to a ball, she wondered aloud, given his work in the church? Certainly he could. In fact he hoped she’d do him the honor of saving him the first two dances. Elizabeth closed her lips into a polite smile and put her hands together. What a foolish question to have asked!",
+        "From then until the ball Lydia watched the rain fall day after day. Her walking gloves lay unused. No visits to Meryton. No news of the officers. At least there were little flowers to get ready for the dancing shoes. Without the work of deciding what to wear, Kitty and Lydia felt they could never have lived through those long wet days. Elizabeth had a question of her own. Would Wickham come?"
+      ],
+      "first_paragraph": 635,
+      "last_paragraph": 652
+    },
+    {
+      "title": "A Partner She Hadn’t Expected",
+      "observation": "무도회에서 사라진 위컴과 콜린스의 서투른 발을 거쳐 다아시와의 대화를 남겼다.",
+      "rationale": "수수께끼를 풀고 싶던 춤이 오히려 다른 연인의 앞날에 의문을 남긴다.",
+      "reader_expectation": "다아시가 제인과 빙리를 유심히 지켜본 이유는 무엇일까?",
+      "paragraphs": [
+        "No Wickham. A friend explained he’d gone to town, probably to avoid a certain gentleman. Elizabeth looked across the bright room at Darcy with fresh dislike. Mr. Collins took another wrong step and apologized to quite the wrong person. When the two painful dances ended she was glad to get away. Then somebody else asked her to dance. Before she knew it she’d said yes to Mr. Darcy.",
+        "For a while they moved in perfect silence. Elizabeth made a remark about the dance. “Now it’s your turn to speak, Mr. Darcy. You might say something about the size of the room.” They managed a little conversation until she mentioned meeting Wickham. Darcy’s face changed. “He makes friends easily. Keeping them is another matter.” “He’s certainly lost your friendship,” she said. “And he’s suffered for it.”",
+        "Sir William Lucas stopped to admire their dancing. With a look at Jane and Bingley he spoke of another happy event he hoped would come soon. Darcy’s eyes went straight to the smiling couple. Elizabeth tried to bring him back to the question of his character. “Perhaps you should wait until you know more,” he suggested. When the dance ended they turned away from each other without a smile."
+      ],
+      "first_paragraph": 653,
+      "last_paragraph": 701
+    },
+    {
+      "title": "Two Warnings Ignored",
+      "observation": "빙리가 전한 말과 캐럴라인의 집안 평가를 구분하고 콜린스에게 예절을 설명하는 소동을 이어 붙였다.",
+      "rationale": "남의 충고를 가볍게 여기는 두 사람이 같은 자리에서 다른 방식으로 행동한다.",
+      "reader_expectation": "가족 중 또 누가 엘리자베스를 난처하게 만들까?",
+      "paragraphs": [
+        "Caroline drew Elizabeth aside. “I hear you like Wickham. Did he tell you his father worked for the Darcys?” “Yes. Is that what he did wrong?” Jane brought a more serious warning. Bingley believed Wickham had behaved badly and the church position had depended on certain conditions. Had Bingley seen it happen himself? No, he’d heard it from Darcy. Elizabeth saw no reason to change her mind.",
+        "There was Mr. Collins coming toward her with an important discovery. Lady Catherine’s own nephew was in the room! He must introduce himself at once. Elizabeth raised a warning hand. A stranger couldn’t simply walk up to Darcy like that. He ought to wait for a proper introduction. Mr. Collins thanked her for her opinion. A minister, he explained, knew quite well what was proper in such matters.",
+        "Away he went. Elizabeth watched him make a very low bow. Darcy looked surprised at the first speech and rather less pleased with each one that followed. At last he turned away. Mr. Collins returned in great spirits. “A most pleasant gentleman! He was very glad to hear his aunt was well.” Elizabeth wondered what Darcy would have had to do to make Mr. Collins think the meeting had gone badly."
+      ],
+      "first_paragraph": 702,
+      "last_paragraph": 719
+    },
+    {
+      "title": "A Successful Evening",
+      "observation": "어머니의 공개적인 결혼 계획과 메리의 독창을 대비하고 샬럿이 콜린스를 맡는 행동을 남겼다.",
+      "rationale": "한 무도회의 성공을 어머니와 딸이 다르게 평가하는 이유를 누적한다.",
+      "reader_expectation": "베넷 부인이 예상한 두 결혼 중 먼저 청혼이 오는 쪽은 어디일까?",
+      "paragraphs": [
+        "At supper Mother spoke loudly about Jane’s wonderful marriage. What money! What a house! How useful it would be for her younger sisters to meet rich men there! Elizabeth made a little sign for her to lower her voice. Just across the supper table sat Darcy. “What does he matter?” Mother asked, quite loud enough for him to hear. Darcy looked steadily at his plate.",
+        "After supper Mary was invited to play and sing. She needed very little asking. One long song ended and another began. Elizabeth looked desperately at her father. At last he spoke. “That will do, my dear. Leave a little time for the other young ladies.” Mary shut her music, looking hurt. Elizabeth wished her father had found some way to stop one performance without giving another himself.",
+        "Mr. Collins kept coming back to Elizabeth, ready to spend every remaining minute at her side. What a relief when Charlotte began talking to him! Her friend listened with such interest that he forgot to follow Elizabeth about the room. Jane and Bingley seemed quietly happy together. Elizabeth tried to enjoy that sight and forget how many members of her family had worked so hard to embarrass her.",
+        "At last the Bennets moved from the warm doorway out into the cold night. Mrs. Bennet could hardly have been happier. Bingley was going to London tomorrow but only for a short visit. He’d soon come to dinner and surely ask for Jane. And from the way Mr. Collins had been looking at Elizabeth she felt quite sure of a second wedding. What a very successful evening!"
+      ],
+      "first_paragraph": 720,
+      "last_paragraph": 736
+    },
+    {
+      "title": "Reasons for Marriage",
+      "observation": "구혼의 장황한 서론을 세 가지 이유로 추리고 거절을 왜 받아들이지 않는지 말로 드러냈다.",
+      "rationale": "사실을 자기 기대에 맞춰 듣는 사람의 우스움과 답답함을 동시에 전달한다.",
+      "reader_expectation": "엘리자베스가 뜻을 분명히 하려면 어떤 말이 더 필요할까?",
+      "paragraphs": [
+        "After breakfast Mr. Collins asked to speak to Elizabeth alone. Her mother hurried everyone else out. “Before my feelings carry me away,” he began, “let me explain my reasons for getting married.” Elizabeth bent over her sewing to hide a laugh. A minister ought to set a good example. Marriage would make him happy. Most important of all, Lady Catherine had told him to find a wife.",
+        "By choosing a Bennet daughter he could also make up for getting their house one day. Elizabeth finally managed to interrupt. “Thank you for the honor. But I can’t accept.” Mr. Collins gave a little wave. Young ladies often said no to the very man they meant to marry. Sometimes they even refused him twice. He was quite prepared to hear her say it all over again."
+      ],
+      "first_paragraph": 737,
+      "last_paragraph": 751
+    },
+    {
+      "title": "The Plainest Answer",
+      "observation": "거절을 예의로 돌리는 논리를 두 번 반복하게 하고 설득을 포기한 퇴장으로 끝낸다.",
+      "rationale": "두 사람이 이해하는 말의 의미가 어긋나는 효과를 행동으로 확인한다.",
+      "reader_expectation": "이번엔 부모가 엘리자베스의 대답을 있는 그대로 들어 줄까?",
+      "paragraphs": [
+        "Elizabeth stood up straight. “You could never make me happy. And I’m sure I couldn’t make you happy either. Your friend Lady Catherine would probably think me a very poor choice.” He remained comfortably in his chair. A young woman with so little money might never get another offer. Surely she knew that. He could only admire the charming way she was making him ask again.",
+        "“Please listen to me as a person who knows her own mind and is telling you the truth.” Mr. Collins smiled. Perhaps after another talk with her parents she’d give him what he called a better answer. Elizabeth saw there was only one way to end the conversation. She turned and walked out of the room. She left behind a man who still expected to marry her."
+      ],
+      "first_paragraph": 752,
+      "last_paragraph": 761
+    },
+    {
+      "title": "Two Impossible Parents",
+      "observation": "부모의 정반대 통보와 콜린스의 체면을 지키는 말을 짧은 대사로 담았다.",
+      "rationale": "같은 거절을 들은 사람이 각자 무엇을 잃는다고 느끼는지 비교하게 한다.",
+      "reader_expectation": "엘리자베스가 거절한 기회가 누군가에게는 반가울까?",
+      "paragraphs": [
+        "Mrs. Bennet rushed into the library. “You must come at once! Lizzy says she won’t have Mr. Collins and he says he’ll have her.” Her husband looked up from his book. “What do you expect me to do about it?” “Make her marry him. Tell her I’ll never see her again if she doesn’t.” He considered this interesting problem and sent for Elizabeth to join them.",
+        "“My dear Lizzy, you’re going to lose one of your parents. Your mother will never see you again if you don’t marry Mr. Collins. And I will never see you again if you do.” Elizabeth couldn’t help smiling. Her mother looked from father to daughter in disbelief. What was the use of a husband if he could see a perfectly good marriage disappearing and make jokes about it?",
+        "Mr. Collins came in with a hand on his coat and a new view of the situation. Perhaps Miss Elizabeth wouldn’t have made him happy after all. He was ready to accept her answer. Mrs. Bennet was in no state to enjoy the long speech that followed. Fortunately Charlotte Lucas had come to visit. Once again she proved willing to listen to everything Mr. Collins had to say."
+      ],
+      "first_paragraph": 762,
+      "last_paragraph": 801
+    },
+    {
+      "title": "Nobody Coming Back?",
+      "observation": "위컴과의 산책과 제인이 받은 편지에 서로 다른 전달자의 말을 놓았다.",
+      "rationale": "타인의 마음을 직접 알 수 없을 때 자매가 각기 내리는 해석을 비교한다.",
+      "reader_expectation": "빙리가 정말 런던에 남을지 어떤 소식이 결정을 내릴까?",
+      "paragraphs": [
+        "The next day the girls met Wickham in Meryton. He walked with Elizabeth through the autumn fields on the way home. Yes, he’d stayed away from the ball to avoid Darcy. Why risk an unpleasant meeting in front of everyone? Elizabeth thought him very wise and introduced him to her parents. While she was enjoying his company a letter arrived for Jane. It took all the pleasure out of Jane’s face.",
+        "“They’re all gone to London,” Jane said. She and Elizabeth went upstairs together. Jane read the letter again. Caroline wrote that nobody expected to return to Netherfield this winter. Her brother had so many friends in town. And what a joy it would be to see dear Georgiana Darcy again! How happy Caroline would be if one day she could call Georgiana her sister. Jane’s voice grew very low.",
+        "“That only tells us what Caroline wants,” Elizabeth said. “She sees her brother falling in love with you and wants a richer wife for him.” Jane shook her head. “Surely she wouldn’t try to keep him from somebody he loved. She must know him better than I do.” “Did you see the way he looked at you? Even his sisters can’t make him forget you by taking him to London.”",
+        "A small hopeful smile passed between the sisters. Perhaps he’d come back after all. They agreed to tell Mother only that the ladies had gone away. Even that news gave her plenty to complain about. Just when they’d been getting so friendly too! Luckily there was Bingley’s visit to plan for. She’d promised a simple family dinner, but now she rather thought she’d give him two full courses."
+      ],
+      "first_paragraph": 802,
+      "last_paragraph": 834
+    },
+    {
+      "title": "Charlotte’s Answer",
+      "observation": "샬럿이 친구를 돕는다고 보였던 행동의 목적과 경제적 조건을 밝혀 두 번째 청혼을 보여 준다.",
+      "rationale": "같은 조건을 두 여성이 다르게 해석할 현실적인 이유를 준다.",
+      "reader_expectation": "서로 다른 선택을 한 친구들은 예전처럼 마음을 나눌 수 있을까?",
+      "paragraphs": [
+        "Charlotte had been quite happy to take Mr. Collins off Elizabeth’s hands. She meant to keep him there. When she saw him coming toward her house she went out to meet him in the lane as if by chance. Before he’d finished explaining why he’d come she knew she’d succeeded. Less than three days after asking Elizabeth to marry him Mr. Collins had found a lady who said yes.",
+        "Her parents were delighted. Her younger sisters began to hope they’d get more attention at parties. Charlotte sat quietly considering the future. She was twenty-seven. She had very little money. Mr. Collins was silly and his company was often tiring. But he could give her a comfortable home of her own. She asked no more of marriage. The only part she dreaded was telling her closest friend.",
+        "“Engaged to Mr. Collins? Charlotte, you can’t mean it!” Elizabeth’s hand flew up before she could stop herself. Charlotte looked hurt. “Why are you surprised? I’ve never wanted a great love story. I think my chances of being comfortable are as good as most people’s.” Elizabeth offered her congratulations as warmly as she could. She’d laughed when Charlotte had said much the same thing about Jane. She wasn’t laughing now."
+      ],
+      "first_paragraph": 835,
+      "last_paragraph": 862
+    },
+    {
+      "title": "Whispers about Longbourn",
+      "observation": "이웃이 전한 약혼 소식과 제인의 기다림을 한집에서 엮고 어머니의 의심으로 끝낸다.",
+      "rationale": "집의 소유권에 대한 불안이 평범한 속삭임까지 바꾸어 듣게 만든다.",
+      "reader_expectation": "다음에 런던에서 올 편지는 제인의 기다림을 끝내 줄까?",
+      "paragraphs": [
+        "Sir William Lucas came to announce the happy news himself. At first the Bennets tried to explain to him that he must be mistaken about his own daughter. When he’d gone, Mother turned on Elizabeth. She’d thrown away her chance and handed their home to Charlotte! Mother was quite sure the wedding would never happen. She was equally sure the couple would be miserable when it did.",
+        "A week passed without Bingley. Every day Mrs. Bennet asked the same questions. When was he coming? Why hadn’t he written to anyone? Wasn’t it strange that a man could say one thing and do another? Jane kept her hands still in her lap and answered as gently as she could. She didn’t tell Mother how many times she’d asked herself those questions before breakfast.",
+        "Mr. Collins came back to stay with the Lucases and spent long happy hours with Charlotte. Whenever the two came to Longbourn Mother watched them closely. If Charlotte spoke in a low voice, Mrs. Bennet was certain she was making plans for the furniture after Mr. Bennet died. And all the while the man she’d counted on to give Jane a splendid home stayed away in London."
+      ],
+      "first_paragraph": 863,
+      "last_paragraph": 892
+    },
+    {
+      "title": "A Winter in Town",
+      "observation": "런던 체류가 확정된 뒤 제인의 판단과 엘리자베스의 실망을 병치했다. 위컴의 비밀이 마을에 퍼진 변화도 남겼다.",
+      "rationale": "처음 말한 원칙과 이후 행동이 달라지는 단서를 독자가 기억하도록 한다.",
+      "reader_expectation": "제인이 런던에 가서 직접 만날 사람은 누구일까?",
+      "paragraphs": [
+        "At last Caroline wrote again. Her brother was settled in London for the winter. The two families were often together. Jane lowered the letter. “I shall get over it. We weren’t engaged. Nobody has done me any wrong.” Elizabeth took her hand. “You’re so busy finding excuses for everyone else. Who’s going to notice that nobody has been half as good to you as you’ve been to them?”",
+        "Jane begged her to think better of people. Surely Charlotte had chosen what suited her. Surely Bingley’s sisters only wanted him to be happy. Elizabeth frowned. “A month ago I thought I understood my friends. Now Charlotte’s going to marry a fool, and a man I liked has let his sisters and his friend decide who he ought to love.” There was very little laughter in her voice.",
+        "Mr. Bennet looked amused. Wasn’t it Elizabeth’s turn to be disappointed in love? Wickham would do very well. “Thank you, Papa. Somebody less pleasant would do just as well for me.” Wickham came often now. With Darcy gone, the story he’d promised never to tell was suddenly known everywhere. Everyone was delighted to remember how much they’d disliked Darcy from the start. Only Jane still wondered what they didn’t know."
+      ],
+      "first_paragraph": 893,
+      "last_paragraph": 926
+    },
+    {
+      "title": "An Aunt Who Listens",
+      "observation": "가디너 부인의 방문에서 두 자매를 돕는 서로 다른 방법과 펨벌리에 대한 기억을 남겼다.",
+      "rationale": "같은 친척이라도 눈여겨보는 이는 부모가 놓친 관계의 위험을 알아챈다.",
+      "reader_expectation": "가디너 부인은 위컴과 가까워지는 조카에게 무슨 말을 해 줄까?",
+      "paragraphs": [
+        "At Christmas Mrs. Bennet’s brother and his wife came from London. Within minutes they’d heard how two girls had missed two excellent husbands. Mrs. Gardiner gently changed the subject. Later she asked Elizabeth if a visit to town might help Jane. London was big enough for Jane to have a pleasant time without ever seeing Bingley. And if he did come to call, so much the better.",
+        "During the family parties that week her aunt watched Elizabeth and Wickham together. They always seemed to find seats close to each other. A joke began at one end of the table and finished at the other with a look between them. Were they in love? Probably not yet. But Mrs. Gardiner had lived long enough to know how quickly a pleasant evening could grow into something much more serious.",
+        "Mrs. Gardiner liked Wickham herself. They both knew Derbyshire and soon discovered people and places they could talk about for hours. She’d seen Pemberley and remembered the late Mr. Darcy with respect. Wickham seemed glad to meet somebody who could understand his loss. All this made it harder to give Elizabeth the little warning her aunt thought necessary. Still, she meant to give it before she left."
+      ],
+      "first_paragraph": 927,
+      "last_paragraph": 953
+    },
+    {
+      "title": "A Very Small Heartbreak",
+      "observation": "형편을 고려하라는 이모의 충고와 샬럿의 초대, 제인의 방문 결과를 위컴의 변심과 함께 놓았다.",
+      "rationale": "돈을 보고 선택한 위컴에게는 샬럿과 다른 잣대를 쓰는지 보게 한다.",
+      "reader_expectation": "런던에서 만난 이모는 엘리자베스의 설명을 받아들일까?",
+      "paragraphs": [
+        "“Don’t let yourself fall too far in love with Wickham, Lizzy. Neither of you has enough money. Think how hard life could be for you both.” Elizabeth gave her aunt a little smile of understanding. “I’ll try to be sensible. Though I don’t think I can promise to turn him out of the house.” Such advice was easy to take from somebody who knew how to give it kindly.",
+        "Jane left with the Gardiners. Soon afterward Charlotte married Mr. Collins. Before she went away she stopped Elizabeth on the stairs. “You will come to see me? Father and Maria are coming to Kent in March. Come with them.” Elizabeth promised. Their talks hadn’t been quite the same since the engagement. Still, her friend was leaving for a place where she hardly knew anyone. Elizabeth wanted to see her settled.",
+        "In London Jane had gone to see Caroline. Weeks passed before Caroline finally came to return the visit. She sat stiffly, said little and left without suggesting another meeting. Jane gave her every kindness until the door closed. Then she wrote to Elizabeth. “I was wrong about our friendship. You saw that before I did.” There’d been no visit from Bingley. Jane could only hope he didn’t know she was there.",
+        "At home Wickham had suddenly begun paying attention to Miss King. She’d just inherited ten thousand pounds. Elizabeth wrote back to her aunt with a smile. “I’m afraid I can’t have been in love. I still like him and I can’t even bring myself to hate Miss King.” Kitty and Lydia took it much harder. They hadn’t yet discovered that handsome young men needed money to live on too."
+      ],
+      "first_paragraph": 954,
+      "last_paragraph": 987
+    },
+    {
+      "title": "Further Than Kent",
+      "observation": "런던을 거치는 여정과 여름 여행 약속으로 시선을 바깥세상으로 넓혔다.",
+      "rationale": "위컴의 선택을 변호하던 엘리자베스가 새로운 경험을 기다리는 모습을 보인다.",
+      "reader_expectation": "샬럿이 고른 집에서 엘리자베스는 무엇을 발견할까?",
+      "paragraphs": [
+        "In March Elizabeth set off with Sir William Lucas and Charlotte’s young sister Maria. They stopped in London to see the Gardiners. Jane came into the passage to welcome them. Elizabeth searched her face and felt a great relief. Her sister looked well. As for Caroline, Jane had quietly given up the friendship. They had plenty of other things to talk about before the evening’s trip to the theater.",
+        "Had Wickham even looked at Miss King before she got her money? Mrs. Gardiner wondered. Elizabeth argued that a poor man had to be practical. Her aunt still had doubts. Later, in the theater box, she had a much pleasanter question. Would Elizabeth join them on a summer trip north, perhaps as far as the famous lakes? Elizabeth opened her arms in delight. Mountains, water, long walks! Who needed young men?"
+      ],
+      "first_paragraph": 988,
+      "last_paragraph": 1014
+    },
+    {
+      "title": "Charlotte’s House",
+      "observation": "목사관의 자랑을 현관과 정원으로 압축하고 남편이 없을 때 보이는 샬럿의 편안함을 살렸다.",
+      "rationale": "안락한 집이라는 선택이 실제로 어떻게 가능한지 발견하게 한다.",
+      "reader_expectation": "다들 두려워하는 로징스의 안주인은 어떤 손님을 기대할까?",
+      "paragraphs": [
+        "At Hunsford Charlotte welcomed Elizabeth with real warmth. Mr. Collins stood at the neat front door ready to show exactly what Elizabeth had lost by refusing him. Here was the path. Here was the garden. Here was the very handsome way the house stood beside the road. Elizabeth admired everything she could and tried to look at her friend only when she felt sure she wouldn’t laugh.",
+        "Once Mr. Collins went outside Charlotte looked perfectly content in the little house she’d arranged so well. She encouraged her husband to spend as much time as possible in the garden. How healthy it was for him! Across the road stood the great park of Rosings. One day a small carriage stopped at the gate. Maria ran upstairs in wild excitement. Lady Catherine’s daughter had come to speak to Charlotte.",
+        "Miss de Bourgh looked thin and rather cross. “Just the wife for Darcy,” Elizabeth thought, watching Charlotte stand talking in the wind while the visitor stayed in her carriage. Mr. Collins came in almost unable to express his delight. They were all invited to dinner at Rosings! Elizabeth must understand what an unusual honor this was. Elizabeth was quite ready to see the woman she’d heard about since the day he arrived."
+      ],
+      "first_paragraph": 1015,
+      "last_paragraph": 1042
+    },
+    {
+      "title": "Questions at Rosings",
+      "observation": "대저택의 수치 자랑은 덜고 모녀의 대비와 교육·사교에 대한 문답을 남겼다.",
+      "rationale": "직접 묻는 질문에 다른 방식으로 답하는 엘리자베스의 성격을 보인다.",
+      "reader_expectation": "이 집에서 다음으로 만날 친척들은 누구일까?",
+      "paragraphs": [
+        "By the time they walked into Rosings Mr. Collins had told them what seemed to be the price of every window in the house. At the far end of the room a tall woman rose to receive them. Maria could scarcely speak. Elizabeth found she could breathe quite easily. She had heard too much about Lady Catherine to be surprised that the lady herself thought she was important.",
+        "Beside Lady Catherine sat her small pale daughter Anne. The mother had enough voice for both of them. She told the guests what to eat and explained which dishes were especially good. Mr. Collins praised every bite. Anne spoke so quietly to the lady looking after her that Elizabeth could hardly hear a word. It was difficult to imagine this little figure managing a house the size of Pemberley.",
+        "After dinner Lady Catherine pointed her questions straight at Elizabeth. Did she play? Did she draw? Who had taught the girls? No teacher living in the house with five daughters? “Then whoever took care of your education?” “Those of us who wanted to learn had books and lessons. Those who preferred doing nothing were free to do that too.” Lady Catherine had never heard of such an arrangement.",
+        "All five girls went to dances? Before the eldest married? Elizabeth thought it unfair to make younger girls wait. “How old are you to have such decided opinions?” “With three grown sisters younger than I am, you can hardly expect me to tell you.” Later Mr. Collins bowed over his cards and apologized whenever Lady Catherine corrected his play. He left quite certain everybody had enjoyed a perfect evening."
+      ],
+      "first_paragraph": 1043,
+      "last_paragraph": 1087
+    },
+    {
+      "title": "Visitors from London",
+      "observation": "샬럿이 고른 방의 방향과 다아시가 대답하기 어려운 질문을 이어 붙였다.",
+      "rationale": "자리를 고르는 일과 말을 멈추는 일이 속마음을 드러내게 한다.",
+      "reader_expectation": "대화가 끊긴 뒤에도 다아시는 왜 다시 찾아올까?",
+      "paragraphs": [
+        "Charlotte spent her days in the little back room. Why not use the better one facing the road? Then Elizabeth noticed how often Mr. Collins looked out from his study at the front. Give him another good view of the road and he’d spend all day with the ladies. She caught Charlotte’s eye. A small smile passed between them. Her friend had planned her own comfort very well indeed.",
+        "Two nephews came to visit Lady Catherine at Easter. One was Colonel Fitzwilliam, who made friends easily. The other was Mr. Darcy. When they called at Charlotte’s house Darcy sat silent until he thought of asking about Elizabeth’s family. “My eldest sister has been in London three months. Did you happen to meet her?” Darcy hesitated. No, he hadn’t had that pleasure. Elizabeth thought his answer cost him some effort."
+      ],
+      "first_paragraph": 1088,
+      "last_paragraph": 1109
+    },
+    {
+      "title": "Practice at the Piano",
+      "observation": "피아노 앞에서 처음 무도회 이야기를 다시 꺼내고 낯가림과 연습 부족을 연결했다.",
+      "rationale": "처음엔 모욕으로만 보였던 행동에 다른 가능성을 열면서도 책임을 묻는다.",
+      "reader_expectation": "말주변이 없는 다아시가 혼자 방문하면 어떤 대화가 가능할까?",
+      "paragraphs": [
+        "At Rosings the colonel sat down beside Elizabeth. They talked of books, music, places they’d been and people they knew. He leaned closer to hear her answers. Before long they were both laughing. Lady Catherine disliked being too far away to direct the conversation. “What are you talking about?” she called across the room. On hearing it was music she immediately explained how much she knew about it.",
+        "After coffee Elizabeth played for the colonel. Darcy came to stand by the piano. She turned from the keys. “Are you trying to frighten me? Your cousin should hear what you did at our first dance. You left half the girls sitting down.” Darcy admitted he might have asked for introductions. “I don’t find it easy to talk to strangers.” The colonel laughed. “He won’t take the trouble.”",
+        "“My fingers don’t move as fast as some people’s,” Elizabeth said. “I’ve always blamed myself for doing too little practice.” Darcy smiled. “I think you’ve spent your time very well.” Lady Catherine came over to explain exactly how Elizabeth ought to play. Elizabeth listened politely. It was a pity, she thought, that the one person here with no difficulty talking to strangers had so little interest in listening to them."
+      ],
+      "first_paragraph": 1110,
+      "last_paragraph": 1142
+    },
+    {
+      "title": "Fifty Miles",
+      "observation": "독대 중 달라지는 의자 거리와 신문을 남기고 샬럿의 추측을 불확실하게 제시했다.",
+      "rationale": "같은 거리가 돈과 가족에 따라 달리 읽히는 점이 두 사람의 차이를 드러낸다.",
+      "reader_expectation": "다아시의 사촌이 알고 있는 다른 친구 이야기는 무엇일까?",
+      "paragraphs": [
+        "The next morning Elizabeth was putting away a half-finished letter to Jane when Darcy appeared alone in the doorway. He’d expected to find all the ladies in. After an uncomfortable silence she asked about Netherfield. Would Bingley give up the house? Darcy thought he might if he found another he liked as well. Somehow the conversation turned to Charlotte and the advantages of living near her family.",
+        "“Near? It’s fifty miles!” “On a good road. Surely you wouldn’t mind living fifty miles from home?” He moved his chair closer. Elizabeth explained that distance mattered less to people who could afford to travel often. Charlotte couldn’t. Something in her surprised look made him draw back. A minute later he was behind a newspaper. Elizabeth wondered what on earth he’d really come to say.",
+        "The two cousins kept coming to the house. The colonel always had plenty to say. Charlotte watched Darcy on these visits. He often spent half an hour looking at Elizabeth without saying anything at all. “He must be in love with you,” she suggested. Elizabeth described their conversation about roads. Even Charlotte had to admit it was difficult to tell whether the gentleman was deeply in love or simply bored."
+      ],
+      "first_paragraph": 1143,
+      "last_paragraph": 1178
+    },
+    {
+      "title": "A Friend Saved",
+      "observation": "숲길의 우연한 만남에서 익명으로 전해진 혼사 개입을 제인의 편지와 연결했다.",
+      "rationale": "이름을 듣지 않고도 엘리자베스가 결론에 이른 과정과 정서적 대가를 보여 준다.",
+      "reader_expectation": "이런 소식을 들은 직후 옛일의 당사자가 찾아오면 어떤 말을 하게 될까?",
+      "paragraphs": [
+        "One morning Elizabeth was reading Jane’s latest letter again as she walked. Something in the cheerful words troubled her. The colonel appeared on the path. She put the letter away and managed a smile. They talked about money. As a younger son even a colonel couldn’t always marry the person he liked best. Darcy, on the other hand, could generally do exactly as he pleased.",
+        "“He takes good care of his friends,” the colonel added. “He told me he’d saved one from a very foolish marriage. I rather think it was Bingley.” “What was wrong with the lady?” There’d been serious objections. Darcy hadn’t given names or details. Elizabeth looked straight ahead and said absolutely nothing. The colonel wondered what had made his pleasant companion so quiet all at once.",
+        "Back at the house she read Jane’s letters one after another. No complaints. Just a little less life in every line. So Darcy had separated two people who loved each other and was proud of it! Had her family been too ordinary for his friend? Tears came. Elizabeth pressed her fingers to her aching head. When the others went to Rosings that evening she stayed behind alone."
+      ],
+      "first_paragraph": 1179,
+      "last_paragraph": 1222
+    },
+    {
+      "title": "A Most Unexpected Offer",
+      "observation": "사랑의 고백과 집안에 대한 평가를 한 호흡에 담고 제인과 위컴을 둘러싼 항의를 구분했다.",
+      "rationale": "결혼의 장애물을 극복했다는 자랑이 듣는 상대에겐 모욕으로 들리는 이유를 보인다.",
+      "reader_expectation": "다아시는 신사답지 못했다는 말에 어떻게 답할까?",
+      "paragraphs": [
+        "A ring at the door. Elizabeth expected the colonel. Instead Darcy stood before her. He asked about her health, sat down, got up and walked about the room. Suddenly he stopped. “I’ve tried to fight it. I can’t. I love you. Will you marry me?” Elizabeth could only stare. Encouraged by her silence he explained just how hard he’d fought against marrying into a family so far below his own.",
+        "He waited for an answer, leaning against the fireplace. He looked certain of it. “I never wanted your good opinion,” Elizabeth began. “Why should I marry the man who ruined my sister’s happiness?” He admitted he’d done everything he could to separate Jane and Bingley. “And what about Mr. Wickham? You left him nothing!” “You take a great interest in that gentleman,” Darcy said, his voice suddenly cold.",
+        "Would she have liked him better if he’d hidden his feelings about her family? “You might have spared me some pain by behaving like a gentleman.” At that he stopped short. “But I’d still have said no. Before I’d known you a month I knew you were the last man I’d ever marry.” For a moment he simply looked at her. Then he quietly wished her every happiness."
+      ],
+      "first_paragraph": 1223,
+      "last_paragraph": 1253
+    },
+    {
+      "title": "The Morning After",
+      "observation": "그가 떠난 뒤의 눈물과 다음 날 공원 경계에서 편지를 건네는 손을 묶었다.",
+      "rationale": "감정이 가라앉기도 전에 상대의 목소리를 다시 만날지 선택해야 한다.",
+      "reader_expectation": "다아시가 글로 해명하려는 두 가지는 무엇일까?",
+      "paragraphs": [
+        "The door shut. Elizabeth sank into a chair with her handkerchief and looked at the empty doorway. Darcy loved her. He’d wanted her for his wife! For a moment she could almost feel sorry for him. Then she remembered Jane’s letters and Wickham’s face when he spoke of the old gentleman. By the time she heard Charlotte returning from Rosings she’d barely got her tears under control.",
+        "In the morning she took a different walk to avoid meeting Darcy. Near the edge of the park she heard her name. Too late. He came toward her holding a folded letter. “I’ve been walking here hoping to see you. Will you please read this?” He put it in her hand, bowed and walked away. Elizabeth broke the seal. Two sheets, covered on every side with very close writing."
+      ],
+      "first_paragraph": 1254,
+      "last_paragraph": 1262
+    },
+    {
+      "title": "Two Charges",
+      "observation": "하나의 긴 편지를 네 시점으로 나눠 제인의 표정과 런던의 비밀, 위컴의 금전 거래와 조지애나 사건을 구분했다.",
+      "rationale": "관찰과 추측, 인정한 행동과 증언으로 확인할 수 있는 일을 구별해 읽게 한다.",
+      "reader_expectation": "엘리자베스가 직접 기억하는 장면은 누구의 설명과 맞을까?",
+      "paragraphs": [
+        "There was no second offer of marriage inside. Darcy meant to answer two charges. He’d watched Jane at the ball after Sir William’s hint. Bingley was clearly in love. Jane smiled and talked pleasantly to him. But she smiled and talked pleasantly to everybody. Darcy had seen no sign of a special feeling for his friend. If he’d been mistaken, he was sorry for the pain he’d caused.",
+        "Her mother, her younger sisters and sometimes even her father had behaved badly that night. Still, the important point was Jane’s heart. Once in London Darcy persuaded Bingley to stay by telling him Jane didn’t love him. Bingley trusted Darcy’s judgment more than his own. There was one more thing Darcy had to admit. He’d known Jane was in London and kept that news from his friend.",
+        "Elizabeth read on with a frown. Wickham had told Darcy he didn’t want to enter the church. He wanted to study law. Instead of a church position he’d asked for money and accepted three thousand pounds. In a few years the money was gone. When the position became free he asked for that too. Darcy refused. There was a way to check this story. The colonel knew the details of the will.",
+        "Then came a secret. Last summer Wickham had nearly run away with Georgiana Darcy. The woman looking after her had helped him. Georgiana was fifteen. She’d known him since childhood and believed she loved him. Darcy had arrived by chance and she’d told him everything. Her thirty thousand pounds, he believed, were Wickham’s real object. Elizabeth looked up from the two sheets. Could any of this be true?"
+      ],
+      "first_paragraph": 1263,
+      "last_paragraph": 1266
+    },
+    {
+      "title": "Reading It Twice",
+      "observation": "편지의 재독과 위컴이 스스로 어긴 침묵의 약속을 연결하고 제인의 표정에 대한 샬럿의 경고를 회수했다.",
+      "rationale": "자신의 첫 판단을 뒤집는 근거가 외부 주장과 스스로 기억한 경험에서 모두 나오게 한다.",
+      "reader_expectation": "사실을 알아낸 뒤 제인과 다른 사람들에게 어디까지 말해야 할까?",
+      "paragraphs": [
+        "“Impossible!” Elizabeth folded the letter. A few minutes later she opened it again. This time she stood still and read every line about Wickham carefully. Darcy had named dates, money and people she could ask. Would he really have put his cousin’s name there if one question could prove him a liar? She tried to remember some good action of Wickham’s that would answer all those facts.",
+        "She lowered the paper. What did she really know about Wickham? He spoke well. He had beautiful manners. He’d told a stranger his private troubles the first evening they met. He’d promised never to speak against Darcy in public. Yet as soon as Darcy left, all Meryton knew the story. And why had he discovered Miss King’s charms exactly when she came into her money?",
+        "Elizabeth stood with her hand on the rail and her head bent. Wickham had liked her. Darcy had hurt her pride. On that small foundation she’d built two whole characters and congratulated herself on being clever. “I didn’t even know myself.” Back she went to the pages about Jane. Hadn’t Charlotte warned her that Jane’s feelings were too well hidden? Even the account of her family at supper was painfully familiar.",
+        "After two hours outside she came back and smiled at Charlotte as if she’d had an ordinary walk. The gentlemen had called to say goodbye. She’d missed them both. What a relief! Yet she kept wondering what she would have said to Darcy if she’d seen him. All through Charlotte’s cheerful conversation she felt the weight of the letter she couldn’t share with her friend."
+      ],
+      "first_paragraph": 1267,
+      "last_paragraph": 1287
+    },
+    {
+      "title": "How to Pack a Dress",
+      "observation": "다아시가 떠난 뒤에도 남은 편지와 숙모의 여행 지시를 병치했다.",
+      "rationale": "도움을 준다고 믿는 간섭과 스스로 판단하는 어려움을 함께 보여 준다.",
+      "reader_expectation": "샬럿의 결혼을 보는 엘리자베스의 생각도 달라졌을까?",
+      "paragraphs": [
+        "The two gentlemen left Rosings the next morning. At dinner Lady Catherine raised a hand against the idea of Elizabeth and Maria leaving too. They must stay another month. Elizabeth politely held to their plan. Looking across the table she had the strangest thought. If she’d given a different answer the other evening, this lady might now be hearing that Elizabeth was about to become her niece.",
+        "Alone on her walks Elizabeth kept the folded letter close and read it so often she knew whole parts by heart. Darcy had written some proud, angry things. But how must he have felt when he wrote them? And how much of Jane’s pain had come from the careless behavior of the very people who loved her? She could remember every minute of that supper at Netherfield.",
+        "On their last evening Lady Catherine had a final piece of advice. There was only one proper way to pack a dress. She explained it with such power that poor Maria went home and took everything out of her carefully packed box to start again. Elizabeth was glad there was one thing Lady Catherine knew nothing about. She could hardly imagine the instructions she’d have received about answering a proposal."
+      ],
+      "first_paragraph": 1288,
+      "last_paragraph": 1314
+    },
+    {
+      "title": "A Friend’s Own Choice",
+      "observation": "만족을 떠벌리는 남편의 말과 친구끼리 나누는 짧은 작별을 대비했다.",
+      "rationale": "샬럿에 대한 걱정을 남기되 본인이 선택한 생활의 장점도 인정한다.",
+      "reader_expectation": "집으로 돌아가는 길에 자매들은 어떤 소식을 듣게 될까?",
+      "paragraphs": [
+        "Mr. Collins paced across the room describing the happiness of his marriage. He and his dear Charlotte had been made for each other. He was sure Elizabeth must have noticed. Elizabeth thanked him for a pleasant visit, which she could do quite honestly. He seemed especially anxious to hear how deeply the wonders of Rosings had impressed her. Luckily he knew enough about those wonders to supply most of the answer himself.",
+        "When the carriage came the friends held hands a moment longer than usual. Elizabeth was sorry to leave Charlotte with so little company she could truly enjoy. Yet Charlotte had chosen with open eyes. She had her own house, her garden and work she liked. Elizabeth touched her shoulder and promised to write. For the first time she could imagine her friend being reasonably happy there."
+      ],
+      "first_paragraph": 1315,
+      "last_paragraph": 1337
+    },
+    {
+      "title": "A Hat Nobody Wanted",
+      "observation": "마중 나온 동생들의 점심값과 모자, 메리 킹 소식으로 집안의 익숙한 활기를 되돌렸다.",
+      "rationale": "같은 위컴을 두고 안전하다는 말의 뜻이 자매 사이에서 달라졌다.",
+      "reader_expectation": "제인과 단둘이 되면 엘리자베스는 무엇을 털어놓을까?",
+      "paragraphs": [
+        "After a short stop in London the travelers came on with Jane. Kitty and Lydia met them at an inn. “Lunch is our treat! Only you’ll have to lend us the money. Look what I bought!” Lydia held up a hat so ugly she meant to take it apart. Better news followed. Miss King had gone away. “Wickham’s safe!” “And so is Miss King,” Elizabeth said quietly.",
+        "Somehow they fitted five young women, their bags and the unfortunate hat into the carriage. At Longbourn Mrs. Bennet wanted news of everything Charlotte had said and done. The younger girls wanted the whole family to follow the officers to Brighton. At dinner her father caught her eye across the table. “I’m glad you’re home, Lizzy.” Their little smile made her feel she’d been away a very long time.",
+        "Lydia was telling yet another story about all the fun she and Kitty had had on the way to meet the travelers. Mary began to explain how much more pleasure she found in a good book than in noisy adventures. She gave her answer serious thought. That was a pity. Lydia had already turned to somebody else and was telling the entire story over again from the beginning."
+      ],
+      "first_paragraph": 1338,
+      "last_paragraph": 1366
+    },
+    {
+      "title": "A Secret between Sisters",
+      "observation": "편지를 전할 때 빙리 부분을 뺀 이유를 밝히고 위컴에 대해 알리지 않기로 한 판단을 남겼다.",
+      "rationale": "남을 보호하려던 비밀이 다른 결과를 불러올 가능성을 심는다.",
+      "reader_expectation": "아무도 위컴을 경계하지 않은 채 연대가 떠나면 누가 따라갈까?",
+      "paragraphs": [
+        "At last Elizabeth got Jane alone. She began with Darcy’s offer of marriage. Jane put a hand to her throat. Poor man! How badly he must have felt! Then came the letter and the strange history of Wickham. Elizabeth left out what Darcy had done about Bingley. What good would it do Jane to know how close she’d come to happiness if Bingley never came back?",
+        "Should they tell the neighbors about Wickham? Jane sat with lowered eyes for a little while. “Must we bring all that shame on him?” Elizabeth had reached the same answer. Darcy had told her in private. She couldn’t prove the story without speaking about his sister. Besides, the officers would soon be gone. They decided to keep quiet. Surely there was little harm he could do now.",
+        "There was no keeping Mrs. Bennet quiet. Bingley had treated Jane terribly. What a sad thing to have a daughter disappointed in love! And there was Charlotte living comfortably at Hunsford, thinking about the day she could take over Longbourn. Mother threw up her hands. Elizabeth had a great many thoughts about both those subjects. Very few of them would have given her mother any comfort."
+      ],
+      "first_paragraph": 1367,
+      "last_paragraph": 1408
+    },
+    {
+      "title": "An Invitation to Brighton",
+      "observation": "브라이턴 초대로 들뜬 리디아와 아버지의 낙관적 판단을 살리고 위컴과의 마지막 대화를 대조했다.",
+      "rationale": "가족의 안전을 보는 아버지의 판단을 독자가 가진 정보와 비교하게 한다.",
+      "reader_expectation": "아버지가 웃어넘긴 위험은 실제로 어떤 결과를 낳을까?",
+      "paragraphs": [
+        "The officers were leaving. Life in Meryton was over. Then young Mrs. Forster, the wife of the colonel in charge, invited Lydia to Brighton. Lydia danced with delight. Kitty sat down and refused to be happy for anybody. Wasn’t she older? Hadn’t she as much right to go? Elizabeth was thinking of something quite different. She went straight to the library and asked her father to refuse permission.",
+        "“She’s only fifteen, Papa. She thinks of nothing but getting men to notice her. She’ll make herself ridiculous and hurt us all.” Mr. Bennet took her hand. “Colonel Forster is a sensible man. He’ll look after her. Perhaps among so many pretty girls she’ll learn she isn’t quite as important as she thinks.” Besides, he added, if Lydia stayed, the family would never have a moment’s peace all summer.",
+        "Before he left, Wickham tried to be as friendly with Elizabeth as before. How had she liked Darcy in Kent? “I think he improves as you get to know him.” Wickham’s hand stopped in the middle of a movement. Had Darcy changed so much? “Oh, I think he’s much as he always was. I understand him better now.” For once the young man who talked so easily had trouble finding words.",
+        "Lydia waved goodbye as if she were sailing off to rule a country. Mother called after her to have a wonderful time. Kitty cried because she wasn’t going too. Elizabeth had done what she could. She watched her youngest sister go with an uneasy feeling she couldn’t explain away. At least the noisy days of following officers up and down the streets of Meryton were over at last."
+      ],
+      "first_paragraph": 1409,
+      "last_paragraph": 1455
+    },
+    {
+      "title": "A Change of Direction",
+      "observation": "부모의 관계를 돌아보는 대목에서 호수 여행 단축과 펨벌리 방문 결정까지 이었다.",
+      "rationale": "원래 가려던 곳과 달라진 여행이 다아시의 생활을 보는 기회로 바뀐다.",
+      "reader_expectation": "주인이 없는 집에서 그의 어떤 면을 발견할 수 있을까?",
+      "paragraphs": [
+        "The summer grew quiet. Watching her father behind a book, Elizabeth thought about her parents’ marriage. He’d fallen for a pretty face. Later he’d found it easier to laugh at his wife than help her guide their daughters. Elizabeth loved his clever jokes. Now she could see what they’d cost the family. She looked forward more than ever to traveling with two people who enjoyed and respected each other.",
+        "A letter from Mrs. Gardiner brought a change of plans. Her husband’s business would leave them less time than they’d hoped. They couldn’t go as far as the lakes. Would Derbyshire do instead? Elizabeth was disappointed. Then a familiar name came to mind. Pemberley was in Derbyshire. Still, a whole county was a large place. There was no reason she should come anywhere near Mr. Darcy’s house.",
+        "At a little town near the end of their journey Mrs. Gardiner had a suggestion. Why not visit Pemberley tomorrow? The gardens were famous. Mr. Gardiner liked the idea. Elizabeth found several reasons why they might have seen enough large houses already. That night she asked a woman at the inn whether the family was at home. Away until tomorrow’s visit was safely over? Then of course she’d love to go."
+      ],
+      "first_paragraph": 1456,
+      "last_paragraph": 1477
+    },
+    {
+      "title": "The Man in the Picture",
+      "observation": "대저택의 목록을 강과 창으로 좁히고 오래 일한 가정부의 증언을 초상화와 잇는다.",
+      "rationale": "위컴의 이야기에서 빠져 있던 고용주와 오빠로서의 다아시를 만난다.",
+      "reader_expectation": "초상화 속 사람이 갑자기 눈앞에 나타나면 어떤 인사를 해야 할까?",
+      "paragraphs": [
+        "The road climbed through trees and suddenly the house appeared across a valley. A river ran in front of it. Nobody had tried to make the water run in a prettier direction. From the tall windows every room gave them a different picture of the hills. Elizabeth found herself thinking a very dangerous thought. She might have lived here. She might have welcomed her aunt and uncle in these rooms. Or would Darcy even have let her invite them?",
+        "Then the housekeeper began to speak about her master. She’d known him since he was four. She’d never heard a sharp word from him. A better man to work for you wouldn’t find anywhere. Ask the farmers who rented his land. Ask his sister, for whom he’d do anything. Elizabeth raised her eyebrows. This was a very different Darcy from the one she’d described to half of Hertfordshire.",
+        "In the long room full of family pictures Elizabeth found him. She knew the smile in the portrait. She’d seen it sometimes when he’d looked at her. For a long time she stood quite still. How many people depended on the kindness of the man whose offer she’d thrown back at him! She could remember the warmth of his words now as clearly as she’d remembered the proud ones.",
+        "Outside they’d just turned a corner near the house when Darcy himself stood before them. Both stopped. Both went red. If only the ground would open! But he came forward, asked about her family and spoke with a gentleness she’d never heard from him before. He’d come ahead of the others. Elizabeth could hardly answer. What must he think of finding her here after everything she’d said to him?"
+      ],
+      "first_paragraph": 1478,
+      "last_paragraph": 1533
+    },
+    {
+      "title": "Beside the River",
+      "observation": "정원 산책을 따라 친척 소개와 낚시 제안, 여동생 소개 요청을 단계적으로 놓았다.",
+      "rationale": "런던에서 장사하는 외삼촌을 대하는 행동으로 집안에 대한 태도 변화를 가늠하게 한다.",
+      "reader_expectation": "오빠가 직접 소개하고 싶어 하는 조지애나는 위컴의 말처럼 거만할까?",
+      "paragraphs": [
+        "The Gardiners tried to show Elizabeth the loveliest views as they walked along the river. She saw almost nothing. Why had he been so different? Why had they come a day too late? Then across a little bridge she saw Darcy coming toward them again. This time he asked to be introduced to her friends. Wait until he heard who they were and where they lived in London!",
+        "Darcy heard that Mr. Gardiner was her uncle and in trade. He turned to him with every sign of pleasure. Soon the two men were talking about the river. Darcy invited him to fish whenever he liked and offered to lend him everything he needed. Elizabeth and her aunt exchanged a look. There went another thing Elizabeth had been quite certain she knew about Mr. Darcy.",
+        "As they walked on Elizabeth found herself beside Darcy. She explained quickly that they’d been told he was away. “My friends arrive tomorrow,” he said. Bingley would be among them. Then came a question he seemed almost afraid to ask. “Would you allow me to introduce my sister to you while you’re here?” Elizabeth was surprised into a happy yes. He wanted Georgiana to know her after all that had passed!",
+        "Back in the carriage the Gardiners wondered how such a pleasant man could have treated Wickham so badly. This time Elizabeth spoke in Darcy’s defense. She told them about the money Wickham had accepted in place of the church position. Her information had come from somebody who knew the facts. She kept Georgiana’s secret. There was another secret too. She was beginning to care very much what Darcy thought of her."
+      ],
+      "first_paragraph": 1534,
+      "last_paragraph": 1559
+    },
+    {
+      "title": "The Proud Young Lady",
+      "observation": "첫인사와 빙리가 기억한 날짜를 남기고 긴 감정 분석을 잠 못 드는 질문으로 바꾸었다.",
+      "rationale": "엘리자베스가 사교 자리에서 함부로 추측했던 두 사람을 다시 보게 한다.",
+      "reader_expectation": "다아시를 다시 만날 기회를 이제는 엘리자베스가 기다리는 걸까?",
+      "paragraphs": [
+        "Almost as soon as Georgiana reached Pemberley her brother brought her to the inn where the Gardiners were staying. Elizabeth was ready to meet a proud young lady. Instead the tall girl lowered her eyes and could hardly get a word out. How often had Elizabeth mistaken fear for pride? She did her best to make the visit easy. Soon another familiar face appeared. Bingley had come too.",
+        "He asked after her family, then more quietly after all her sisters. “It’s over eight months since we met. The last time was the twenty-sixth of November at the Netherfield ball.” He remembered the very day! Elizabeth answered carefully, wishing Jane could hear. And there was Darcy making himself pleasant to the very relatives he’d once thought such a disadvantage. Nothing here was quite as she’d expected.",
+        "With a little help from her brother Georgiana invited them to dinner. Mrs. Gardiner was happy to accept. Elizabeth looked down, wondering what her aunt had noticed. Quite a lot, as it happened. The Gardiners might still have questions about Elizabeth’s feelings, but they had very few about Darcy’s. He hadn’t traveled straight from a long journey to their inn for the pleasure of discussing fishing with Mr. Gardiner.",
+        "That night Elizabeth lay wide awake on her pillow. Gratitude, certainly. She’d treated him badly and he’d welcomed her friends. Respect, too. She knew him better now. But how would she feel if she were never to see him again? She turned over and tried another question. If he asked her again what he’d asked at Hunsford, what answer would she give? Two hours passed before she could sleep."
+      ],
+      "first_paragraph": 1560,
+      "last_paragraph": 1584
+    },
+    {
+      "title": "Caroline Tries Again",
+      "observation": "캐럴라인의 빈정거림을 연대와 외모 두 가지로 줄이고 각각 기대와 반대되는 반응을 보여 준다.",
+      "rationale": "위컴의 이름을 모르는 자리와 아는 자리에서 말 한마디가 다르게 들린다.",
+      "reader_expectation": "마음이 바뀌었다는 말이 엘리자베스에게 직접 전해질 기회가 올까?",
+      "paragraphs": [
+        "Next morning Elizabeth and her aunt went to return Georgiana’s visit. Caroline and her married sister greeted them from across a wide space in the room. Neither seemed anxious to make the space smaller. Georgiana wanted very much to be a good host and was almost too shy to speak. Elizabeth had just begun to feel comfortable when Darcy came in from the river. Suddenly every eye was on her.",
+        "“Have all those officers left Meryton?” Caroline asked sweetly. “Your family must miss them terribly.” Elizabeth gave a short, quiet answer. Georgiana looked down, unable to speak. Caroline had hoped to remind Darcy that Elizabeth once liked Wickham. She knew nothing about the girl in the next chair. Darcy saw how carefully Elizabeth had kept that name out of the conversation. He seemed more pleased with her than ever.",
+        "After the visitors left, Caroline tried again. How brown Elizabeth had grown! How thin her face was! Hadn’t Darcy himself once thought her rather plain? “I did,” he admitted. “That was before I knew her. For some time now I’ve thought her one of the most beautiful women I know.” Darcy turned to leave. Caroline had succeeded in getting his attention. She’d have been happier without his answer."
+      ],
+      "first_paragraph": 1585,
+      "last_paragraph": 1607
+    },
+    {
+      "title": "Two Letters at Once",
+      "observation": "편지의 도착 지연을 활용해 스코틀랜드로 갔다는 믿음이 런던 수색 요청으로 바뀌게 했다.",
+      "rationale": "첫 편지의 안도감을 둘째 편지가 흔들며 긴급함을 전달한다.",
+      "reader_expectation": "막 도착한 방문객에게 이 소식을 어디까지 털어놓을까?",
+      "paragraphs": [
+        "Back at the inn Elizabeth received two letters from Jane together. The first had gone to the wrong place. Halfway down the page the writing changed. Lydia had left Brighton in the night with Wickham! They were going to Scotland, where they could marry quickly. A terrible shock, but surely they’d soon hear from the young couple. Elizabeth put the first letter down and seized the second letter.",
+        "Jane’s steady writing took a little more effort with every line. Colonel Forster had followed the pair toward London. There the trail ended. Nobody believed they’d gone on to Scotland. One of Wickham’s friends doubted he meant to marry Lydia at all. Father was going to London to search. “Please come home. I hardly dare ask more, but if Uncle could help Father I would be so very grateful.”"
+      ],
+      "first_paragraph": 1608,
+      "last_paragraph": 1614
+    },
+    {
+      "title": "A Visit Cut Short",
+      "observation": "내용을 알아차린 다아시가 조용히 떠나는 행동만 보이고 이모 부부가 짐을 챙기는 행동으로 마무리했다.",
+      "rationale": "도움이 필요한 순간의 침묵을 주인공의 불안에 비추어 해석하게 한다.",
+      "reader_expectation": "런던으로 가는 길에서 외삼촌은 어떤 가능성을 제시할까?",
+      "paragraphs": [
+        "Elizabeth rushed to the door and nearly ran into Darcy. He saw the loose letter and the handkerchief to her cheek. “Are you ill? What can I do?” She sent for her uncle and aunt. Then the whole story came out. “Lydia’s only sixteen. She has no money. You know what Wickham is. Why didn’t I tell my family what I knew? I might have stopped this!”",
+        "Darcy walked across the room in silence. She thought she could see his feelings for her changing before her eyes. When he stood in the doorway promising to keep her news private, she could hardly look at him. He expressed his sorrow and went away. Only now, when she believed she’d lost him forever, did Elizabeth know how happy she might have been as his wife.",
+        "The Gardiners hurried in. Elizabeth held out both letters, hardly able to explain where to begin. She took a breath and read both aloud. Of course they’d go. He’d help in any way he could. In a very short time the visit to Derbyshire was over. No dinner at Pemberley, no chance of speaking to Darcy again. How much had changed since the morning when she’d been afraid of meeting him at all."
+      ],
+      "first_paragraph": 1615,
+      "last_paragraph": 1645
+    },
+    {
+      "title": "On the Road Home",
+      "observation": "런던에서 결혼할 가능성과 위컴의 경제적 동기를 마차 안 문답으로 맞세웠다.",
+      "rationale": "결혼을 약속한 쪽과 믿은 쪽의 생각이 다를 수 있음을 보인다.",
+      "reader_expectation": "집에서 확인할 수 있는 리디아 본인의 말은 무엇일까?",
+      "paragraphs": [
+        "“Perhaps they mean to marry in London,” Mr. Gardiner suggested in the carriage. Elizabeth looked up hopefully. Would a man throw away his good name among all his friends in the army? Surely Wickham had too much sense. For a few minutes the thought brought some comfort. Then she remembered how little his good name had cost him the last time he’d nearly run away with a girl.",
+        "“Would Lydia really go with him without a wedding?” Her aunt looked at her in concern. Elizabeth felt her eyes fill. Lydia would follow anybody who gave her enough attention. She’d had no reason to doubt Wickham. “Jane and I knew things about him that nobody else did. We thought we were being kind by keeping quiet.” The miles home seemed to go on forever after that.",
+        "At Longbourn the Gardiner children rushed out to meet their parents. A moment later Jane’s arms were around her sister. Was there news? None. Father had gone to London. Mother was upstairs in bed, unable to think of anything but the many terrible things that might happen. Jane had been looking after the whole house. She looked tired enough to sleep standing up, but she could still smile at Elizabeth."
+      ],
+      "first_paragraph": 1646,
+      "last_paragraph": 1680
+    },
+    {
+      "title": "Lydia’s Own Words",
+      "observation": "어머니와 메리의 논평 뒤 리디아가 남긴 쪽지를 읽고 혼자 버틴 제인을 살핀다.",
+      "rationale": "실제 편지의 가벼운 말투가 위기감을 더하고 언니들의 돌봄 부담도 보인다.",
+      "reader_expectation": "런던으로 떠난 가디너 씨가 소녀의 행방을 찾을 수 있을까?",
+      "paragraphs": [
+        "Mother waved her handkerchief from the bed. Mr. Bennet would fight Wickham and get himself killed. Then Mr. Collins could turn them all out before the funeral! Mr. Gardiner asked her to rest. He would join her husband in London and bring him back as soon as he could. “And when you find them,” Mother added, “tell Lydia to order nothing for her wedding until she’s spoken to me.”",
+        "At dinner Mary leaned across the table with a serious thought for Elizabeth. They could all learn an important lesson from this. A girl could lose her good name in a moment and never get it back. Elizabeth stared at her. Had Mary no idea how tired they were of hearing what the world would think? She wanted only to be alone with Jane and hear exactly what Lydia had said.",
+        "Jane took a note from her pocket. Lydia had left it for Mrs. Forster. What a wonderful joke! By the time they read this she’d be on the road to Scotland with the only man she’d ever loved. There were even instructions about a dress she wanted finished. Elizabeth read it twice. Lydia had gone in all the happy certainty that she’d soon be Mrs. Wickham.",
+        "Kitty had known from Lydia’s letters that something was going on. Nobody had guessed how far it would go. Elizabeth put her hand on Jane’s arm. “And you’ve hardly had a moment to think of yourself. How many nights have you been sitting up with Mother?” Jane tried to say it was nothing. With her sister home at last some of the strength seemed to go out of her."
+      ],
+      "first_paragraph": 1681,
+      "last_paragraph": 1723
+    },
+    {
+      "title": "The Wrong Kind of Comfort",
+      "observation": "수색 진행과 콜린스가 보낸 위로 편지의 내용을 대비하고 돌아온 아버지가 인정한 책임을 남겼다.",
+      "rationale": "상대를 돕는 말과 자신을 위로하는 말의 차이를 느끼게 한다.",
+      "reader_expectation": "두 사람을 찾지 못한 상황에서 어떤 편지가 다음으로 도착할까?",
+      "paragraphs": [
+        "The first letter from London brought little comfort. Mrs. Gardiner read aloud while Elizabeth tried to find some hope between the lines. Mr. Bennet had been searching places where people went to get married. No luck. Mr. Gardiner would try to discover whether Wickham had any old friends who might know where he was. Every day brought fresh stories of money he owed. Nobody knew where the money had gone.",
+        "Another letter came, this one from Mr. Collins. Elizabeth read over Jane’s shoulder. He was very sorry for them. He’d discussed Lydia with Lady Catherine and they agreed no sensible man would marry any of the other girls now. How lucky he’d escaped sharing their shame himself! His advice was to forget they’d ever had a daughter called Lydia. Jane looked hurt. Elizabeth could hardly believe what she was reading.",
+        "At last their uncle persuaded Mr. Bennet to leave the search to him. When Father came down to tea Elizabeth tried to say something comforting. He looked down. “Let me feel I’ve done wrong for once. I expect I’ll get over it soon enough.” He remembered the warning she’d given him before Brighton. It was a poor sort of pleasure to find he now thought she’d been right.",
+        "Kitty happened to mention Brighton. “Brighton! No more officers in this house. No dances unless you dance with your sisters. You won’t go outside until you can prove you’ve spent ten sensible minutes every day.” Kitty burst into tears. Her father tried to calm her. “There now. Be good for the next ten years and I’ll take you to see the soldiers march.” Elizabeth wished she knew how serious he was."
+      ],
+      "first_paragraph": 1724,
+      "last_paragraph": 1764
+    },
+    {
+      "title": "An Answer Needed Today",
+      "observation": "속달의 결혼 조건을 쉽게 풀고 아버지와 두 딸이 생각하는 비용을 구분했다.",
+      "rationale": "뜻밖에 적은 요구 금액을 단서로 내세워 누가 도운 것인지 질문하게 한다.",
+      "reader_expectation": "실제 결혼 비용을 낸 사람은 누구일까?",
+      "paragraphs": [
+        "Two days later the housekeeper brought word of a special messenger from London. The sisters ran through the house and out across the grass. There was Father walking quietly toward the trees with a letter in his hand. “Read it aloud, Lizzy. I hardly know what to make of it.” She was still out of breath. Their uncle had found them! “They’re married!” Jane cried. “I knew it!”",
+        "“Wait, Jane. They aren’t married yet.” Wickham would marry Lydia if Father promised her a hundred pounds a year and her proper share of the family money later on. Elizabeth hurried him back toward the house. “You must answer at once!” Of course he’d agree. The strange thing was how little they were asking. Someone must have given Wickham a great deal more. Who but their uncle could it be?",
+        "“So we’re actually glad our sister must marry a man like that!” Elizabeth could hardly believe it. Jane reached out a hand. Perhaps Wickham cared for Lydia after all. Perhaps their uncle had found his debts smaller than people thought. They could still hope for a better future for both of them. Whatever it had cost their uncle they’d never be able to thank him enough.",
+        "Upstairs Mother sat up in delight. Her Lydia married at sixteen! What news for the neighbors! She must get up and go out herself. No, first there were clothes to order. Jane held a pen ready and gently suggested they wait until they knew when and where the wedding would be. Mother had entirely forgotten the man she’d expected to kill her husband a few days earlier."
+      ],
+      "first_paragraph": 1765,
+      "last_paragraph": 1827
+    },
+    {
+      "title": "Too Late for Elizabeth?",
+      "observation": "아버지의 저축 후회와 신부 옷 논쟁을 넣고 엘리자베스가 결혼에 필요하다고 생각하는 자질을 재평가했다.",
+      "rationale": "리디아와 위컴의 장래를 두고 한 걱정에서 다아시와의 가능성을 돌아보게 한다.",
+      "reader_expectation": "새 부부가 방문하면 런던에서 있었던 어떤 비밀이 드러날까?",
+      "paragraphs": [
+        "Mr. Bennet took up his pen and sent his agreement. How many years he’d let go by without saving anything for his daughters! He’d always expected a son to help settle the problem of the house. Now his wife’s brother seemed to have paid for his failure. He asked for a full account of the cost. Somehow he must find a way to pay it back.",
+        "Of one thing he was certain. He wouldn’t pay for beautiful new wedding clothes. Nor did he want the couple in his house. To her mother’s astonishment he stuck to the first decision however much she argued. Elizabeth had another worry. Why had she told Darcy everything? Even if Wickham married Lydia, could Darcy ever want the man who’d tried to run off with Georgiana as his brother?",
+        "As her hands lay still in her lap Elizabeth tried to picture the life she might have had with Darcy. She could have taught him to laugh a little more. He could have helped her think more carefully before she judged people. How well they might have suited each other! She’d discovered the one man she could happily marry just when she felt sure he’d never ask her again.",
+        "Wickham was to leave his old friends and join another group of soldiers in the north. Before the young couple went, could they come to Longbourn as husband and wife? Jane and Elizabeth asked gently. For Lydia’s sake the family ought to receive them. Their father finally agreed. Now Mother could show off a married daughter to all the neighbors before sending her away to Newcastle."
+      ],
+      "first_paragraph": 1828,
+      "last_paragraph": 1855
+    },
+    {
+      "title": "A Name at the Wedding",
+      "observation": "리디아의 반지 자랑과 언니보다 먼저 갈 권리 주장을 살려 무심코 나온 하객 이름의 충격을 키웠다.",
+      "rationale": "자랑이 목적이었던 결혼 이야기가 당사자도 모르는 수수께끼를 푸는 계기가 된다.",
+      "reader_expectation": "다아시가 결혼식까지 간 이유를 누가 알고 있을까?",
+      "paragraphs": [
+        "The front door opened. Mother caught Lydia in her arms. Wickham stood smiling behind her with all his old easy confidence. Had either of them spent one minute thinking of what the family had suffered? Lydia was busy telling how she’d made sure a neighbor noticed her wedding ring on the road. She’d put her hand right up to the carriage window and smiled and bowed for all she was worth.",
+        "“Jane, that’s my place now. I’m a married woman!” Lydia moved past her eldest sister with a happy little show of the ring. Jane stepped aside without a word. Mother was delighted. Wouldn’t it be wonderful to get the other girls married too? Lydia offered to find husbands for them all among the officers in the north. Elizabeth thanked her. She’d rather take care of that business herself.",
+        "A few days later Lydia insisted on telling Elizabeth about her wedding. Uncle nearly had to go out on business. What would they have done with nobody to give her away? “Of course Mr. Darcy was there. He could have done it. Oh!” Elizabeth’s eyes widened. “Mr. Darcy?” Lydia put a hand to her mouth. “I promised I wouldn’t tell.” Jane quickly promised they’d ask no more questions.",
+        "Lydia was grateful. “If you asked I’d certainly tell you. Then Wickham would be so angry!” Elizabeth had to leave the room to keep her promise. She could still write to her aunt. Why had Darcy been at the wedding of all people in the world? She paused with her pen above the page. Mrs. Gardiner must tell her only what she was free to tell. Surely that allowed for something!"
+      ],
+      "first_paragraph": 1856,
+      "last_paragraph": 1899
+    },
+    {
+      "title": "Who Found Lydia?",
+      "observation": "이모의 긴 편지를 수색의 실마리와 비용 부담, 리디아의 태도 세 대목으로 나눴다.",
+      "rationale": "펨벌리에서 다아시의 침묵을 오해했다는 사실이 뒤늦게 밝혀진다.",
+      "reader_expectation": "큰 빚을 진 위컴은 엘리자베스가 무엇까지 알게 됐다고 생각할까?",
+      "paragraphs": [
+        "The answer came on two long sheets. Mrs. Gardiner was surprised Elizabeth had to ask. Darcy had left Derbyshire the day after they did. He knew where to begin. Mrs. Younge, who’d once looked after Georgiana, was still a friend of Wickham’s. It took several days to get an address from her. Darcy found Lydia and offered to take her home. She wouldn’t hear of leaving Wickham.",
+        "Wickham had hoped to marry somebody with money. He had debts everywhere. Darcy offered to pay them, provide money for Lydia and buy him a place in another regiment. Then he went to Mr. Gardiner. On one point the two men disagreed for hours. Mr. Gardiner wanted to pay. Darcy insisted his own pride in keeping quiet about Wickham had caused the trouble. He must put it right himself.",
+        "Lydia had stayed with the Gardiners until the wedding. When her aunt tried to explain how much pain she’d caused, Lydia hardly listened. Darcy came back as promised for the wedding. “I like him more than ever,” Mrs. Gardiner wrote. “He might laugh a little more. Perhaps if he chooses the right wife she’ll teach him.” Elizabeth put the letter down. How much did her aunt suspect?"
+      ],
+      "first_paragraph": 1900,
+      "last_paragraph": 1907
+    },
+    {
+      "title": "A Former Friend",
+      "observation": "위컴의 떠보기와 엘리자베스의 대답을 처음의 교회 이야기로 되돌렸다.",
+      "rationale": "그의 말을 믿던 때와 달리 내용을 알고도 동생을 위해 다툼을 멈추는 선택이 보인다.",
+      "reader_expectation": "다아시를 다시 만난다면 이제 꼭 하고 싶은 말은 무엇일까?",
+      "paragraphs": [
+        "Wickham found Elizabeth walking alone. She folded the letter away just as he came up. Had she enjoyed Pemberley? Had the dear old housekeeper remembered him? “Yes. She’s afraid you haven’t turned out very well. But at such a distance it’s easy to get things wrong.” He had the grace to look uncomfortable. Then he mentioned seeing Darcy several times in London. What could have taken him there?",
+        "“Perhaps he was preparing for his wedding to Miss de Bourgh,” Elizabeth suggested. Wickham bit his lip. They got back to the church position he said he’d lost. Hadn’t he once decided against the church and accepted something else instead? He thought he’d told her that himself. Elizabeth held out a hand. “We’re family now. Let’s leave the past alone.” He kissed her hand without quite meeting her eyes."
+      ],
+      "first_paragraph": 1908,
+      "last_paragraph": 1942
+    },
+    {
+      "title": "Back to Netherfield",
+      "observation": "리디아의 출발 뒤 빙리의 귀환을 반기는 어머니와 다시 소문이 날까 두려운 제인의 반응을 대비했다.",
+      "rationale": "기다려 온 방문이 제인에게는 상처를 다시 드러낼 위험이 된다.",
+      "reader_expectation": "빙리가 혼자 오지 않았다는 사실에 엘리자베스는 어떻게 반응할까?",
+      "paragraphs": [
+        "The Wickhams left for the north. Mother was quite lost without her dear married daughter until wonderful news arrived. Bingley was coming back to Netherfield! Jane looked down at her work. Mrs. Bennet began planning how soon he could be brought to dinner. Mr. Bennet firmly refused to call on him again. If Bingley wanted to see the girls he knew his way to the house by now.",
+        "“I almost wish he weren’t coming,” Jane said when the sisters were alone. She held her own wrist so tightly Elizabeth could see the marks of her fingers. “I can meet him quite calmly. But everybody watching to see how I feel! Must we go through all that again?” A few days later two gentlemen rode toward the house. One was Bingley. Elizabeth recognized the other before anyone said his name."
+      ],
+      "first_paragraph": 1943,
+      "last_paragraph": 1975
+    },
+    {
+      "title": "Two Different Welcomes",
+      "observation": "다아시가 도운 사실을 모르는 어머니의 인사와 자매의 대화를 대조했다.",
+      "rationale": "아는 사람과 모르는 사람이 한자리에 있을 때 감사 인사조차 하기 어려운 상황을 만든다.",
+      "reader_expectation": "한 번 더 만난다면 다아시와 말할 기회가 생길까?",
+      "paragraphs": [
+        "Mrs. Bennet had a warm smile for Bingley. For Darcy she could just manage a bow. Elizabeth knew exactly how much they owed the man her mother could hardly bear to see. Worse still, Mother began talking about Lydia’s marriage. Such a good match! Such a pity the news in the paper hadn’t mentioned Mr. Bennet’s position! Elizabeth wished she could disappear into the carpet.",
+        "Darcy asked after the Gardiners. She answered. And there their conversation ended. Across a large empty space of carpet he looked as serious as he’d ever looked at Netherfield. For a moment her needle hung still. Where was the man who’d walked beside her at Pemberley? She decided she never wanted to spend another hour in the company of either of these two gentlemen again.",
+        "Almost at once she began to feel better. Bingley turned toward Jane. He’d said little to her at first but now each answer brought a fresh question. Jane lifted her eyes and smiled. Elizabeth knew that look on his face. She’d seen it at their very first dance. By the time the gentlemen got up to leave they’d accepted an invitation to dinner on Tuesday."
+      ],
+      "first_paragraph": 1976,
+      "last_paragraph": 2006
+    },
+    {
+      "title": "No Room for a Chair",
+      "observation": "만찬의 자리와 커피잔으로 대화가 이어지거나 끊기는 과정을 보이고 제인의 자기 확신으로 닫았다.",
+      "rationale": "마음과 달리 말을 못 하는 엘리자베스가 언니의 태도도 새로 읽게 한다.",
+      "reader_expectation": "빙리와 제인만 남겨 두려는 어머니의 계획은 성공할까?",
+      "paragraphs": [
+        "On Tuesday Bingley stopped for a moment behind Jane’s chair. There was an empty place beside her. She turned and smiled. He sat down in the chair beside her as naturally as if he’d never been away. Darcy sat at the other end of the table by Mother. Elizabeth listened to every word she could hear from that direction. Unfortunately there were very few of them.",
+        "After dinner the ladies crowded so close around Elizabeth that Darcy couldn’t get a chair near her. At last he brought back his coffee cup himself. Was Georgiana still at Pemberley? Yes, until Christmas. Was she alone? No. There was a pause long enough to think of twenty clever things to say. Elizabeth thought of none. Then her mother carried him off to play cards at another table.",
+        "Later Jane assured Elizabeth she was in no danger at all. Now that the first meeting was over, she and Bingley could be pleasant friends. Elizabeth raised an eyebrow. “Yes, you were both so quiet and so perfectly careless about each other that I noticed you for half the evening.” Jane thought her sister very cruel. Elizabeth thought a few more such evenings would make Jane very happy indeed."
+      ],
+      "first_paragraph": 2007,
+      "last_paragraph": 2047
+    },
+    {
+      "title": "Mother’s Wink",
+      "observation": "빙리의 반복 방문과 어머니의 서툰 눈짓을 짧게 잇고 두 사람의 약혼을 벽난로 앞 모습으로 알렸다.",
+      "rationale": "기다림이 길었던 청혼 자체는 두 사람에게 남겨 두고 가족의 기쁨을 공유한다.",
+      "reader_expectation": "제인을 지켜본 엘리자베스에게도 새 소식이 올까?",
+      "paragraphs": [
+        "Darcy went back to London for a few days. Bingley came alone, then came again for dinner. That evening Mother winked at Elizabeth. Elizabeth went on sewing with great care. Mother winked harder. “What is it, Mamma?” Kitty asked. “Why do you keep looking at Lizzy?” In the end Mother had to take the girls away herself. Even then nothing happened. Bingley promised to come back in the morning.",
+        "On another visit Elizabeth left the room for a little while. When she came back Jane and Bingley were standing very close together by the fireplace. They turned at the sound of the door. One look at those two bright, shy faces was enough. Elizabeth was going to leave again, but Bingley was quicker. He hurried off to find Mr. Bennet. Jane flew straight into her sister’s arms.",
+        "“How can I possibly deserve this much happiness?” Jane cried. A little later Father took Jane’s hand. “You’ll be a very happy woman. You’re both so easy to please you may never decide anything. So generous that everybody will cheat you. I expect you’ll spend more than you have.” Mother knew exactly what Bingley had. Spending all that money was a problem she was perfectly ready to face.",
+        "“He loved me even last November,” Jane told Elizabeth. “He thought I didn’t care. He never knew I was in London!” Jane hoped to be friendly with his sisters again, though never quite as close as before. Elizabeth laughed. “That’s the hardest thing I’ve ever heard you say about anybody.” Soon the neighbors who’d lately been so sorry for the Bennets decided they were the luckiest family in the world."
+      ],
+      "first_paragraph": 2048,
+      "last_paragraph": 2106
+    },
+    {
+      "title": "One Question Too Many",
+      "observation": "갑작스러운 방문과 두 어머니가 어릴 때 정했다는 약속의 차이를 살려 요구의 허점을 드러냈다.",
+      "rationale": "엘리자베스에게 불리한 소문이 사실은 상대가 두려워할 만큼 그럴듯하다는 점을 보인다.",
+      "reader_expectation": "약혼 사실을 부인하는 것과 미래까지 포기하는 것은 같을까?",
+      "paragraphs": [
+        "One morning a grand carriage stopped at Longbourn. Lady Catherine sat down in their little room with her chin high. Mrs. Bennet felt very important to have such a visitor. Elizabeth could think of no possible reason for the visit. After a few remarks about the small garden and the inconvenient windows, Lady Catherine announced that she wished to take a walk alone with Miss Bennet.",
+        "When they were out of hearing Lady Catherine stopped on the path. “A shocking report has reached me. Your sister will marry Mr. Bingley and you will marry my nephew. I’ve come to hear you say it’s false.” Elizabeth stared. “If you’re sure it’s false, why come so far?” “Because Mr. Darcy is engaged to my daughter!” “Then you can have no fear he’ll ask me.”",
+        "The engagement turned out to be a plan made by two mothers when their children were babies. Would Elizabeth dare marry so far above her family and ruin that lovely plan? Elizabeth stood quite straight. “Your nephew is a gentleman. My father is a gentleman. In that we’re equal.” And her mother’s relatives? “If Mr. Darcy has no objection to my relations, why should they trouble you?”"
+      ],
+      "first_paragraph": 2107,
+      "last_paragraph": 2163
+    },
+    {
+      "title": "A Promise Refused",
+      "observation": "현재와 미래에 관한 답을 분리하고 돌아온 딸에게 어머니가 묻는 엉뚱한 방문 목적을 남겼다.",
+      "rationale": "같은 대답을 듣고 다른 의미를 발견할 가능성을 열어 둔다.",
+      "reader_expectation": "이 대화가 다아시 귀에 들어가면 어떻게 들릴까?",
+      "paragraphs": [
+        "“Are you engaged to him? Yes or no?” After a moment Elizabeth answered. “No.” Lady Catherine looked pleased. “And will you promise me never to accept him?” “I’ll promise nothing of the kind.” Not even when reminded of Wickham, of Lydia and the shame they’d brought on everyone? Elizabeth turned to go. Her happiness was hers to decide. Lady Catherine followed in a fury, still demanding an answer she’d never get.",
+        "The carriage drove away without Lady Catherine saying goodbye to anyone else. Mother was full of questions. Had Charlotte sent a message? Had Lady Catherine come all this way just to pay them a visit? What a fine woman she was! Elizabeth managed a little smile and very few answers. She was far more interested in where Lady Catherine might go next and whom she might speak to."
+      ],
+      "first_paragraph": 2164,
+      "last_paragraph": 2189
+    },
+    {
+      "title": "The Funniest News",
+      "observation": "콜린스의 편지를 둘러싼 아버지의 즐거움을 전날 방문의 진짜 사정을 아는 딸의 시점에서 풀었다.",
+      "rationale": "함께 웃어 온 아버지의 농담이 처음으로 딸을 아프게 하는 이유를 보인다.",
+      "reader_expectation": "다아시의 무관심을 믿는 아버지와 달리 엘리자베스의 기대에는 근거가 있을까?",
+      "paragraphs": [
+        "Next morning Elizabeth was coming downstairs when her father appeared with a letter in one hand. “Lizzy, come into the library. I have something for you.” Had Lady Catherine written to him already? Elizabeth followed with a very good idea of what he might ask and no idea at all how she’d answer. Instead of looking angry, however, he seemed to be enjoying himself enormously.",
+        "It was Mr. Collins. He’d heard the news about Jane and another, even greater marriage in the family. As Mr. Bennet read aloud his daughter kept her eyes down. Mr. Collins felt it his duty to warn Elizabeth against accepting Mr. Darcy. He’d told Lady Catherine what he’d heard from the Lucases. Her answer had been so strong he thought it only fair to let his cousin know.",
+        "“Of all the men to choose! A man you can hardly bear and who’s probably never given you a thought.” Mr. Bennet could hardly finish for laughing. “Did his aunt come yesterday to refuse her permission?” Elizabeth forced a laugh when she felt much closer to tears. How could her father see so little? Then a worse thought came. Perhaps she’d been seeing a great deal too much."
+      ],
+      "first_paragraph": 2190,
+      "last_paragraph": 2215
+    },
+    {
+      "title": "A Different Answer",
+      "observation": "산책의 첫 감사와 거절할 자유가 있는 두 번째 청혼을 살리고 숙모의 의도와 결과를 뒤집었다.",
+      "rationale": "다아시가 바꾼 말투와 행동으로 첫 청혼 이후의 성장을 확인한다.",
+      "reader_expectation": "친구인 빙리에게 다아시는 어떤 잘못을 바로잡았을까?",
+      "paragraphs": [
+        "When Darcy came back the young people went walking. At last Elizabeth was alone with him. “I know what you did for Lydia. Thank you.” “I was thinking of you,” he said. “I still love you and want to marry you. If you feel as you did in April, say so and I’ll never mention it again.” Her quiet answer brought a smile of pure relief. She’d be very happy to marry him.",
+        "They walked on without looking where they were going. Lady Catherine had gone straight to Darcy to repeat every rude word Elizabeth had said. “That gave me hope,” he told her. “If you’d made up your mind against me you’d have told her so very clearly.” Elizabeth laughed and blushed. To think of all the trouble his aunt had taken to bring about the one thing she most wanted to prevent!",
+        "About that first offer Darcy spoke very seriously. “I was taught good principles as a boy. But I was allowed to be proud of myself and look down on other people. I came to you quite certain you’d say yes. You showed me how little I deserved it.” At Pemberley he’d wanted to show her he’d listened. He’d also wanted her to know he could take a lesson without hating his teacher.",
+        "They’d walked several miles before they looked at their watches. On the way back Darcy explained he’d told Bingley how badly he’d judged Jane’s feelings. He’d admitted hiding her London visit too. Bingley had been quite angry for a while but had forgiven him. Elizabeth nearly made a joke about the advantages of having such an easy friend. There’d be time enough to teach Darcy to laugh at himself later."
+      ],
+      "first_paragraph": 2216,
+      "last_paragraph": 2266
+    },
+    {
+      "title": "Convincing the Family",
+      "observation": "가족의 놀람을 네 반응으로 나누고 아버지의 걱정에 답할 때 존경을 강조했다.",
+      "rationale": "돈보다 함께 살아갈 사람을 존경하는지 묻는 아버지의 경험을 결말에 반영한다.",
+      "reader_expectation": "다아시와 엘리자베스는 서로를 좋아하게 된 때를 기억할까?",
+      "paragraphs": [
+        "That night Jane looked alarmed. “But you’ve always disliked him. Please don’t marry a man you don’t love!” “I’m afraid I love him even better than I love Bingley.” “Lizzy, be serious. When did this begin?” “Perhaps when I first saw his beautiful gardens.” At last Elizabeth stopped teasing. She told Jane everything she’d been afraid to say about Pemberley. The sisters talked for half the night.",
+        "Next day Bingley shook her hand with a smile that told her Darcy had shared the news too. Mother was still quite in the dark. She was sorry Lizzy had to walk with that disagreeable man to give Jane and Bingley some time together. “You needn’t talk to him much, dear.” On that very walk the disagreeable man and Elizabeth decided he would speak to her father that evening.",
+        "“He’s rich enough,” Father said when Elizabeth came into the library. “But will you be happy? I couldn’t bear to see you married to a man you can’t respect.” With tears in her eyes Elizabeth explained how wrong she’d been about Darcy. She told him what Darcy had done for Lydia. For once Mr. Bennet had no joke ready. Then he was very glad he wouldn’t have to pay back his brother-in-law.",
+        "Upstairs Elizabeth took a deep breath and told Mother. For several wonderful seconds Mother’s hands lay still in her lap and she couldn’t speak. Then came the carriages, the jewels, the great house and the ten thousand pounds a year. “How long have you liked him? What does he enjoy for dinner? Oh, Lizzy, I hope he’ll forgive me for thinking so little of him!” Elizabeth could breathe again."
+      ],
+      "first_paragraph": 2267,
+      "last_paragraph": 2319
+    },
+    {
+      "title": "When Did It Begin?",
+      "observation": "사랑이 시작된 순간에 답하지 못하는 두 사람과 축하 편지를 대조하고 콜린스의 재등장을 살렸다.",
+      "rationale": "초반의 말다툼이 애정 어린 농담으로 바뀐 모습을 보여 준다.",
+      "reader_expectation": "새 가정을 꾸린 뒤 두 사람이 특히 반갑게 맞이할 손님은 누구일까?",
+      "paragraphs": [
+        "“When did you first fall in love with me?” Elizabeth raised one eyebrow. “You weren’t impressed with my looks at our first dance. Was it all the rude things I said afterward?” “I liked the way your mind worked. As for when it began, by the time I noticed what was happening I was already deeply in love.” “You were tired of people agreeing with you. How lucky you found me!”",
+        "Letters went out in every direction. Mr. Bennet advised Mr. Collins to comfort Lady Catherine but take her nephew’s side. He had more to give away. Caroline wrote to Jane as if they’d always been the closest friends. Jane sent a kinder answer than Caroline deserved. At Pemberley four sides of paper weren’t enough for Georgiana to tell Elizabeth how happy she was and how much she wanted a sister.",
+        "Before a letter could come from Charlotte, Charlotte herself arrived at her parents’ house. Lady Catherine was in such a temper that a visit home seemed wise. Elizabeth was delighted to see her friend. She was less delighted when Mr. Collins leaned forward with both hands out to offer Darcy his most important congratulations. Darcy took it very well. Elizabeth had to admit that she’d given him plenty of practice."
+      ],
+      "first_paragraph": 2320,
+      "last_paragraph": 2351
+    },
+    {
+      "title": "An Open Door",
+      "observation": "결혼 뒤의 가족 이야기는 불시 방문과 리디아의 부탁으로 줄이고 가디너 부부에게 감사를 돌렸다.",
+      "rationale": "처음에 장애물로 여겨진 친척들이 두 사람을 이어 준 가장 가까운 가족이 된다.",
+      "reader_expectation": "처음 무도회에서 두 사람이 보지 못했던 서로의 장점은 무엇이었을까?",
+      "paragraphs": [
+        "After the weddings Mr. Bennet missed Elizabeth so much that she’d often look up to find her father in the doorway at Pemberley without a word of warning. Jane and Bingley soon found a home nearby. Kitty grew more sensible in her sisters’ company. Lydia wrote asking if Darcy could find Wickham a comfortable job. Elizabeth wrote back firmly that they must expect no such favor. From her own pocket she often sent what she could.",
+        "Georgiana grew used to hearing Elizabeth tease the brother she’d hardly dared to question. Even Lady Catherine came to visit in time. But there were two guests Darcy and Elizabeth were always especially glad to see at the tea table. The Gardiners had once changed their summer plans and suggested a walk through a beautiful park. Neither of their hosts ever forgot what they owed to that small change of direction."
+      ],
+      "first_paragraph": 2352,
+      "last_paragraph": 2370
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 1,
+      "unit": 0,
+      "after": 0,
+      "reveal": "opened her hands"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 2,
+      "unit": 0,
+      "after": 1,
+      "reveal": "put on a hurt face"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 1,
+      "unit": 1,
+      "after": 0,
+      "reveal": "stopped tying a ribbon"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 2,
+      "unit": 1,
+      "after": 1,
+      "reveal": "turned toward the door"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 1,
+      "unit": 2,
+      "after": 0,
+      "reveal": "blue coat on a black horse"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 2,
+      "unit": 2,
+      "after": 1,
+      "reveal": "Darcy glanced at Elizabeth"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 3,
+      "unit": 2,
+      "after": 2,
+      "reveal": "held up a hand"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 1,
+      "unit": 3,
+      "after": 0,
+      "reveal": "Jane smiled down"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 2,
+      "unit": 3,
+      "after": 1,
+      "reveal": "Bingley spread his hands"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 1,
+      "unit": 4,
+      "after": 0,
+      "reveal": "Charlotte Lucas smiled"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 2,
+      "unit": 4,
+      "after": 1,
+      "reveal": "a hand to her heart"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 1,
+      "unit": 5,
+      "after": 0,
+      "reveal": "Charlotte held out a hand"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 2,
+      "unit": 5,
+      "after": 1,
+      "reveal": "turned to question him"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 3,
+      "unit": 5,
+      "after": 2,
+      "reveal": "at the piano"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 4,
+      "unit": 5,
+      "after": 3,
+      "reveal": "Caroline searched his face"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 1,
+      "unit": 6,
+      "after": 0,
+      "reveal": "Mrs. Bennet insisted"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 2,
+      "unit": 6,
+      "after": 1,
+      "reveal": "rain soaked her dress"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 3,
+      "unit": 6,
+      "after": 2,
+      "reveal": "mud on her stockings"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 4,
+      "unit": 6,
+      "after": 3,
+      "reveal": "Jane held her hand"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 1,
+      "unit": 7,
+      "after": 0,
+      "reveal": "Caroline studied Darcy"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 2,
+      "unit": 7,
+      "after": 1,
+      "reveal": "picked up a book"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 3,
+      "unit": 7,
+      "after": 2,
+      "reveal": "how many women"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 1,
+      "unit": 8,
+      "after": 0,
+      "reveal": "quite impossible to move her"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 2,
+      "unit": 8,
+      "after": 1,
+      "reveal": "Elizabeth lowered her eyes"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 3,
+      "unit": 8,
+      "after": 2,
+      "reveal": "Lydia stepped forward"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 1,
+      "unit": 9,
+      "after": 0,
+      "reveal": "Darcy held his pen"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 2,
+      "unit": 9,
+      "after": 1,
+      "reveal": "ask me to stay"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 3,
+      "unit": 9,
+      "after": 2,
+      "reveal": "she only smiled"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 4,
+      "unit": 9,
+      "after": 3,
+      "reveal": "looked back laughing"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 1,
+      "unit": 10,
+      "after": 0,
+      "reveal": "Bingley stirred the fire"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 2,
+      "unit": 10,
+      "after": 1,
+      "reveal": "Darcy closed his book"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 3,
+      "unit": 10,
+      "after": 2,
+      "reveal": "turned away to hide a smile"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 1,
+      "unit": 10,
+      "after": 3,
+      "reveal": "Caroline shook hands"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 1,
+      "unit": 11,
+      "after": 0,
+      "reveal": "held up an open letter"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 2,
+      "unit": 11,
+      "after": 1,
+      "reveal": "Elizabeth raised an eyebrow"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 3,
+      "unit": 11,
+      "after": 2,
+      "reveal": "sat very straight"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 1,
+      "unit": 12,
+      "after": 0,
+      "reveal": "Mr. Collins spoke at length"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 2,
+      "unit": 12,
+      "after": 1,
+      "reveal": "Lydia opened her mouth"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 1,
+      "unit": 13,
+      "after": 0,
+      "reveal": "her eldest daughter"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 2,
+      "unit": 13,
+      "after": 1,
+      "reveal": "Wickham touched his hat"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 3,
+      "unit": 13,
+      "after": 2,
+      "reveal": "Jane looked thoughtful"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 1,
+      "unit": 14,
+      "after": 0,
+      "reveal": "hands folded in her lap"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 2,
+      "unit": 14,
+      "after": 1,
+      "reveal": "Elizabeth looked up in surprise"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 3,
+      "unit": 14,
+      "after": 2,
+      "reveal": "a place in the church"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 4,
+      "unit": 15,
+      "after": 0,
+      "reveal": "rested her chin on her hand"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 5,
+      "unit": 15,
+      "after": 1,
+      "reveal": "heard the name of Lady Catherine"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 6,
+      "unit": 15,
+      "after": 2,
+      "reveal": "quiet in the carriage"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 1,
+      "unit": 16,
+      "after": 0,
+      "reveal": "Jane listened with concern"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 2,
+      "unit": 16,
+      "after": 1,
+      "reveal": "the first two dances"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 3,
+      "unit": 16,
+      "after": 2,
+      "reveal": "Lydia watched the rain"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 1,
+      "unit": 17,
+      "after": 0,
+      "reveal": "another wrong step"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 2,
+      "unit": 17,
+      "after": 1,
+      "reveal": "your turn to speak"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 3,
+      "unit": 17,
+      "after": 2,
+      "reveal": "turned away from each other"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 4,
+      "unit": 18,
+      "after": 0,
+      "reveal": "Caroline drew Elizabeth aside"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 5,
+      "unit": 18,
+      "after": 1,
+      "reveal": "Elizabeth raised a warning hand"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 6,
+      "unit": 18,
+      "after": 2,
+      "reveal": "a very low bow"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 7,
+      "unit": 19,
+      "after": 0,
+      "reveal": "across the supper table"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 8,
+      "unit": 19,
+      "after": 1,
+      "reveal": "Mary shut her music"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 9,
+      "unit": 19,
+      "after": 2,
+      "reveal": "Charlotte began talking to him"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 10,
+      "unit": 19,
+      "after": 3,
+      "reveal": "out into the cold night"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 1,
+      "unit": 20,
+      "after": 0,
+      "reveal": "over her sewing"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 2,
+      "unit": 20,
+      "after": 1,
+      "reveal": "a little wave"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 3,
+      "unit": 21,
+      "after": 0,
+      "reveal": "stood up straight"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 4,
+      "unit": 21,
+      "after": 1,
+      "reveal": "walked out of the room"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 1,
+      "unit": 22,
+      "after": 0,
+      "reveal": "looked up from his book"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 2,
+      "unit": 22,
+      "after": 1,
+      "reveal": "Elizabeth couldn’t help smiling"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 3,
+      "unit": 22,
+      "after": 2,
+      "reveal": "a hand on his coat"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 1,
+      "unit": 23,
+      "after": 0,
+      "reveal": "through the autumn fields"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 2,
+      "unit": 23,
+      "after": 1,
+      "reveal": "Jane read the letter"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 3,
+      "unit": 23,
+      "after": 2,
+      "reveal": "Jane shook her head"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 4,
+      "unit": 23,
+      "after": 3,
+      "reveal": "A small hopeful smile"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 1,
+      "unit": 24,
+      "after": 0,
+      "reveal": "meet him in the lane"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 2,
+      "unit": 24,
+      "after": 1,
+      "reveal": "sat quietly considering"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 3,
+      "unit": 24,
+      "after": 2,
+      "reveal": "Elizabeth’s hand flew up"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 1,
+      "unit": 25,
+      "after": 0,
+      "reveal": "Mother turned on Elizabeth"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 2,
+      "unit": 25,
+      "after": 1,
+      "reveal": "Jane kept her hands still"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 3,
+      "unit": 25,
+      "after": 2,
+      "reveal": "Mother watched them"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 1,
+      "unit": 26,
+      "after": 0,
+      "reveal": "Jane lowered the letter"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 2,
+      "unit": 26,
+      "after": 1,
+      "reveal": "Elizabeth frowned"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 3,
+      "unit": 26,
+      "after": 2,
+      "reveal": "Mr. Bennet looked amused"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 1,
+      "unit": 27,
+      "after": 0,
+      "reveal": "Mrs. Gardiner gently changed the subject"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 2,
+      "unit": 27,
+      "after": 1,
+      "reveal": "her aunt watched"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 3,
+      "unit": 27,
+      "after": 2,
+      "reveal": "both knew Derbyshire"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 1,
+      "unit": 28,
+      "after": 0,
+      "reveal": "a little smile of understanding"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 2,
+      "unit": 28,
+      "after": 1,
+      "reveal": "on the stairs"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 3,
+      "unit": 28,
+      "after": 2,
+      "reveal": "Caroline finally came"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 4,
+      "unit": 28,
+      "after": 3,
+      "reveal": "Elizabeth wrote back"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 1,
+      "unit": 29,
+      "after": 0,
+      "reveal": "Jane came into the passage"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 2,
+      "unit": 29,
+      "after": 1,
+      "reveal": "in the theater box"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 1,
+      "unit": 30,
+      "after": 0,
+      "reveal": "at the neat front door"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 2,
+      "unit": 30,
+      "after": 1,
+      "reveal": "Charlotte looked perfectly content"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 3,
+      "unit": 30,
+      "after": 2,
+      "reveal": "invited to dinner"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 1,
+      "unit": 31,
+      "after": 0,
+      "reveal": "a tall woman rose"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 2,
+      "unit": 31,
+      "after": 1,
+      "reveal": "her small pale daughter"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 3,
+      "unit": 31,
+      "after": 2,
+      "reveal": "Lady Catherine pointed"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 4,
+      "unit": 31,
+      "after": 3,
+      "reveal": "over his cards"
+    },
+    {
+      "chapterIndex": 30,
+      "pageNumber": 1,
+      "unit": 32,
+      "after": 0,
+      "reveal": "the little back room"
+    },
+    {
+      "chapterIndex": 30,
+      "pageNumber": 2,
+      "unit": 32,
+      "after": 1,
+      "reveal": "Darcy hesitated"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 1,
+      "unit": 33,
+      "after": 0,
+      "reveal": "leaned closer to hear"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 2,
+      "unit": 33,
+      "after": 1,
+      "reveal": "turned from the keys"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 3,
+      "unit": 33,
+      "after": 2,
+      "reveal": "Lady Catherine came over"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 1,
+      "unit": 34,
+      "after": 0,
+      "reveal": "a half-finished letter"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 2,
+      "unit": 34,
+      "after": 1,
+      "reveal": "behind a newspaper"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 3,
+      "unit": 34,
+      "after": 2,
+      "reveal": "Charlotte watched Darcy"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 1,
+      "unit": 35,
+      "after": 0,
+      "reveal": "put the letter away"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 2,
+      "unit": 35,
+      "after": 1,
+      "reveal": "Elizabeth looked straight ahead"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 3,
+      "unit": 35,
+      "after": 2,
+      "reveal": "her fingers to her aching head"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 1,
+      "unit": 36,
+      "after": 0,
+      "reveal": "Darcy stood before her"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 2,
+      "unit": 36,
+      "after": 1,
+      "reveal": "against the fireplace"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 3,
+      "unit": 36,
+      "after": 2,
+      "reveal": "he stopped short"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 4,
+      "unit": 37,
+      "after": 0,
+      "reveal": "the empty doorway"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 1,
+      "unit": 37,
+      "after": 1,
+      "reveal": "a folded letter"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 2,
+      "unit": 38,
+      "after": 0,
+      "reveal": "watched Jane at the ball"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 3,
+      "unit": 38,
+      "after": 1,
+      "reveal": "persuaded Bingley to stay"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 4,
+      "unit": 38,
+      "after": 2,
+      "reveal": "three thousand pounds"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 5,
+      "unit": 38,
+      "after": 3,
+      "reveal": "looked up from the two sheets"
+    },
+    {
+      "chapterIndex": 36,
+      "pageNumber": 1,
+      "unit": 39,
+      "after": 0,
+      "reveal": "opened it again"
+    },
+    {
+      "chapterIndex": 36,
+      "pageNumber": 2,
+      "unit": 39,
+      "after": 1,
+      "reveal": "lowered the paper"
+    },
+    {
+      "chapterIndex": 36,
+      "pageNumber": 3,
+      "unit": 39,
+      "after": 2,
+      "reveal": "her hand on the rail"
+    },
+    {
+      "chapterIndex": 36,
+      "pageNumber": 4,
+      "unit": 39,
+      "after": 3,
+      "reveal": "smiled at Charlotte"
+    },
+    {
+      "chapterIndex": 37,
+      "pageNumber": 1,
+      "unit": 40,
+      "after": 0,
+      "reveal": "Lady Catherine raised a hand"
+    },
+    {
+      "chapterIndex": 37,
+      "pageNumber": 2,
+      "unit": 40,
+      "after": 1,
+      "reveal": "the folded letter close"
+    },
+    {
+      "chapterIndex": 37,
+      "pageNumber": 3,
+      "unit": 40,
+      "after": 2,
+      "reveal": "a final piece of advice"
+    },
+    {
+      "chapterIndex": 38,
+      "pageNumber": 1,
+      "unit": 41,
+      "after": 0,
+      "reveal": "paced across the room"
+    },
+    {
+      "chapterIndex": 38,
+      "pageNumber": 2,
+      "unit": 41,
+      "after": 1,
+      "reveal": "the friends held hands"
+    },
+    {
+      "chapterIndex": 39,
+      "pageNumber": 1,
+      "unit": 42,
+      "after": 0,
+      "reveal": "held up a hat"
+    },
+    {
+      "chapterIndex": 39,
+      "pageNumber": 2,
+      "unit": 42,
+      "after": 1,
+      "reveal": "her father caught her eye"
+    },
+    {
+      "chapterIndex": 39,
+      "pageNumber": 3,
+      "unit": 42,
+      "after": 2,
+      "reveal": "Mary began to explain"
+    },
+    {
+      "chapterIndex": 40,
+      "pageNumber": 1,
+      "unit": 43,
+      "after": 0,
+      "reveal": "Jane put a hand to her throat"
+    },
+    {
+      "chapterIndex": 40,
+      "pageNumber": 2,
+      "unit": 43,
+      "after": 1,
+      "reveal": "Jane sat with lowered eyes"
+    },
+    {
+      "chapterIndex": 40,
+      "pageNumber": 3,
+      "unit": 43,
+      "after": 2,
+      "reveal": "Mother threw up her hands"
+    },
+    {
+      "chapterIndex": 41,
+      "pageNumber": 1,
+      "unit": 44,
+      "after": 0,
+      "reveal": "Lydia danced with delight"
+    },
+    {
+      "chapterIndex": 41,
+      "pageNumber": 2,
+      "unit": 44,
+      "after": 1,
+      "reveal": "Mr. Bennet took her hand"
+    },
+    {
+      "chapterIndex": 41,
+      "pageNumber": 3,
+      "unit": 44,
+      "after": 2,
+      "reveal": "Wickham’s hand stopped"
+    },
+    {
+      "chapterIndex": 41,
+      "pageNumber": 4,
+      "unit": 44,
+      "after": 3,
+      "reveal": "Lydia waved goodbye"
+    },
+    {
+      "chapterIndex": 42,
+      "pageNumber": 1,
+      "unit": 45,
+      "after": 0,
+      "reveal": "her father behind a book"
+    },
+    {
+      "chapterIndex": 42,
+      "pageNumber": 2,
+      "unit": 45,
+      "after": 1,
+      "reveal": "a change of plans"
+    },
+    {
+      "chapterIndex": 42,
+      "pageNumber": 3,
+      "unit": 45,
+      "after": 2,
+      "reveal": "visit Pemberley"
+    },
+    {
+      "chapterIndex": 43,
+      "pageNumber": 1,
+      "unit": 46,
+      "after": 0,
+      "reveal": "From the tall windows"
+    },
+    {
+      "chapterIndex": 43,
+      "pageNumber": 2,
+      "unit": 46,
+      "after": 1,
+      "reveal": "the housekeeper began to speak"
+    },
+    {
+      "chapterIndex": 43,
+      "pageNumber": 3,
+      "unit": 46,
+      "after": 2,
+      "reveal": "the smile in the portrait"
+    },
+    {
+      "chapterIndex": 43,
+      "pageNumber": 4,
+      "unit": 46,
+      "after": 3,
+      "reveal": "Darcy himself stood"
+    },
+    {
+      "chapterIndex": 43,
+      "pageNumber": 5,
+      "unit": 47,
+      "after": 0,
+      "reveal": "along the river"
+    },
+    {
+      "chapterIndex": 43,
+      "pageNumber": 6,
+      "unit": 47,
+      "after": 1,
+      "reveal": "invited him to fish"
+    },
+    {
+      "chapterIndex": 43,
+      "pageNumber": 7,
+      "unit": 47,
+      "after": 2,
+      "reveal": "to introduce my sister"
+    },
+    {
+      "chapterIndex": 43,
+      "pageNumber": 8,
+      "unit": 47,
+      "after": 3,
+      "reveal": "in the carriage"
+    },
+    {
+      "chapterIndex": 44,
+      "pageNumber": 1,
+      "unit": 48,
+      "after": 0,
+      "reveal": "the tall girl lowered her eyes"
+    },
+    {
+      "chapterIndex": 44,
+      "pageNumber": 2,
+      "unit": 48,
+      "after": 1,
+      "reveal": "the twenty-sixth of November"
+    },
+    {
+      "chapterIndex": 44,
+      "pageNumber": 3,
+      "unit": 48,
+      "after": 2,
+      "reveal": "invited them to dinner"
+    },
+    {
+      "chapterIndex": 44,
+      "pageNumber": 4,
+      "unit": 48,
+      "after": 3,
+      "reveal": "wide awake on her pillow"
+    },
+    {
+      "chapterIndex": 45,
+      "pageNumber": 1,
+      "unit": 49,
+      "after": 0,
+      "reveal": "across a wide space"
+    },
+    {
+      "chapterIndex": 45,
+      "pageNumber": 2,
+      "unit": 49,
+      "after": 1,
+      "reveal": "Georgiana looked down"
+    },
+    {
+      "chapterIndex": 45,
+      "pageNumber": 3,
+      "unit": 49,
+      "after": 2,
+      "reveal": "Darcy turned to leave"
+    },
+    {
+      "chapterIndex": 46,
+      "pageNumber": 1,
+      "unit": 50,
+      "after": 0,
+      "reveal": "the second letter"
+    },
+    {
+      "chapterIndex": 46,
+      "pageNumber": 2,
+      "unit": 50,
+      "after": 1,
+      "reveal": "Please come home"
+    },
+    {
+      "chapterIndex": 46,
+      "pageNumber": 3,
+      "unit": 51,
+      "after": 0,
+      "reveal": "the handkerchief to her cheek"
+    },
+    {
+      "chapterIndex": 46,
+      "pageNumber": 4,
+      "unit": 51,
+      "after": 1,
+      "reveal": "stood in the doorway"
+    },
+    {
+      "chapterIndex": 46,
+      "pageNumber": 5,
+      "unit": 51,
+      "after": 2,
+      "reveal": "held out both letters"
+    },
+    {
+      "chapterIndex": 47,
+      "pageNumber": 1,
+      "unit": 52,
+      "after": 0,
+      "reveal": "Elizabeth looked up hopefully"
+    },
+    {
+      "chapterIndex": 47,
+      "pageNumber": 2,
+      "unit": 52,
+      "after": 1,
+      "reveal": "Her aunt looked at her"
+    },
+    {
+      "chapterIndex": 47,
+      "pageNumber": 3,
+      "unit": 52,
+      "after": 2,
+      "reveal": "Jane’s arms were around her"
+    },
+    {
+      "chapterIndex": 47,
+      "pageNumber": 4,
+      "unit": 53,
+      "after": 0,
+      "reveal": "Mother waved her handkerchief"
+    },
+    {
+      "chapterIndex": 47,
+      "pageNumber": 5,
+      "unit": 53,
+      "after": 1,
+      "reveal": "Mary leaned across the table"
+    },
+    {
+      "chapterIndex": 47,
+      "pageNumber": 6,
+      "unit": 53,
+      "after": 2,
+      "reveal": "a note from her pocket"
+    },
+    {
+      "chapterIndex": 47,
+      "pageNumber": 7,
+      "unit": 53,
+      "after": 3,
+      "reveal": "her hand on Jane’s arm"
+    },
+    {
+      "chapterIndex": 48,
+      "pageNumber": 1,
+      "unit": 54,
+      "after": 0,
+      "reveal": "Mrs. Gardiner read aloud"
+    },
+    {
+      "chapterIndex": 48,
+      "pageNumber": 2,
+      "unit": 54,
+      "after": 1,
+      "reveal": "over Jane’s shoulder"
+    },
+    {
+      "chapterIndex": 48,
+      "pageNumber": 3,
+      "unit": 54,
+      "after": 2,
+      "reveal": "Father came down to tea"
+    },
+    {
+      "chapterIndex": 48,
+      "pageNumber": 4,
+      "unit": 54,
+      "after": 3,
+      "reveal": "Kitty burst into tears"
+    },
+    {
+      "chapterIndex": 49,
+      "pageNumber": 1,
+      "unit": 55,
+      "after": 0,
+      "reveal": "a letter in his hand"
+    },
+    {
+      "chapterIndex": 49,
+      "pageNumber": 2,
+      "unit": 55,
+      "after": 1,
+      "reveal": "back toward the house"
+    },
+    {
+      "chapterIndex": 49,
+      "pageNumber": 3,
+      "unit": 55,
+      "after": 2,
+      "reveal": "Jane reached out a hand"
+    },
+    {
+      "chapterIndex": 49,
+      "pageNumber": 4,
+      "unit": 55,
+      "after": 3,
+      "reveal": "Mother sat up in delight"
+    },
+    {
+      "chapterIndex": 50,
+      "pageNumber": 1,
+      "unit": 56,
+      "after": 0,
+      "reveal": "Mr. Bennet took up his pen"
+    },
+    {
+      "chapterIndex": 50,
+      "pageNumber": 2,
+      "unit": 56,
+      "after": 1,
+      "reveal": "her mother’s astonishment"
+    },
+    {
+      "chapterIndex": 50,
+      "pageNumber": 3,
+      "unit": 56,
+      "after": 2,
+      "reveal": "her hands lay still"
+    },
+    {
+      "chapterIndex": 50,
+      "pageNumber": 4,
+      "unit": 56,
+      "after": 3,
+      "reveal": "Jane and Elizabeth asked gently"
+    },
+    {
+      "chapterIndex": 51,
+      "pageNumber": 1,
+      "unit": 57,
+      "after": 0,
+      "reveal": "Mother caught Lydia in her arms"
+    },
+    {
+      "chapterIndex": 51,
+      "pageNumber": 2,
+      "unit": 57,
+      "after": 1,
+      "reveal": "my place now"
+    },
+    {
+      "chapterIndex": 51,
+      "pageNumber": 3,
+      "unit": 57,
+      "after": 2,
+      "reveal": "Mr. Darcy was there"
+    },
+    {
+      "chapterIndex": 51,
+      "pageNumber": 4,
+      "unit": 57,
+      "after": 3,
+      "reveal": "her pen above the page"
+    },
+    {
+      "chapterIndex": 52,
+      "pageNumber": 1,
+      "unit": 58,
+      "after": 0,
+      "reveal": "two long sheets"
+    },
+    {
+      "chapterIndex": 52,
+      "pageNumber": 2,
+      "unit": 58,
+      "after": 1,
+      "reveal": "the two men disagreed"
+    },
+    {
+      "chapterIndex": 52,
+      "pageNumber": 3,
+      "unit": 58,
+      "after": 2,
+      "reveal": "Lydia hardly listened"
+    },
+    {
+      "chapterIndex": 52,
+      "pageNumber": 4,
+      "unit": 59,
+      "after": 0,
+      "reveal": "folded the letter away"
+    },
+    {
+      "chapterIndex": 52,
+      "pageNumber": 5,
+      "unit": 59,
+      "after": 1,
+      "reveal": "bit his lip"
+    },
+    {
+      "chapterIndex": 53,
+      "pageNumber": 1,
+      "unit": 60,
+      "after": 0,
+      "reveal": "Jane looked down"
+    },
+    {
+      "chapterIndex": 53,
+      "pageNumber": 2,
+      "unit": 60,
+      "after": 1,
+      "reveal": "held her own wrist"
+    },
+    {
+      "chapterIndex": 53,
+      "pageNumber": 3,
+      "unit": 61,
+      "after": 0,
+      "reveal": "a warm smile for Bingley"
+    },
+    {
+      "chapterIndex": 53,
+      "pageNumber": 4,
+      "unit": 61,
+      "after": 1,
+      "reveal": "her needle hung still"
+    },
+    {
+      "chapterIndex": 53,
+      "pageNumber": 5,
+      "unit": 61,
+      "after": 2,
+      "reveal": "Bingley turned toward Jane"
+    },
+    {
+      "chapterIndex": 54,
+      "pageNumber": 1,
+      "unit": 62,
+      "after": 0,
+      "reveal": "chair beside her"
+    },
+    {
+      "chapterIndex": 54,
+      "pageNumber": 2,
+      "unit": 62,
+      "after": 1,
+      "reveal": "his coffee cup"
+    },
+    {
+      "chapterIndex": 54,
+      "pageNumber": 3,
+      "unit": 62,
+      "after": 2,
+      "reveal": "Jane assured Elizabeth"
+    },
+    {
+      "chapterIndex": 55,
+      "pageNumber": 1,
+      "unit": 63,
+      "after": 0,
+      "reveal": "Mother winked at Elizabeth"
+    },
+    {
+      "chapterIndex": 55,
+      "pageNumber": 2,
+      "unit": 63,
+      "after": 1,
+      "reveal": "by the fireplace"
+    },
+    {
+      "chapterIndex": 55,
+      "pageNumber": 3,
+      "unit": 63,
+      "after": 2,
+      "reveal": "Father took Jane’s hand"
+    },
+    {
+      "chapterIndex": 55,
+      "pageNumber": 4,
+      "unit": 63,
+      "after": 3,
+      "reveal": "Jane told Elizabeth"
+    },
+    {
+      "chapterIndex": 56,
+      "pageNumber": 1,
+      "unit": 64,
+      "after": 0,
+      "reveal": "Lady Catherine sat down"
+    },
+    {
+      "chapterIndex": 56,
+      "pageNumber": 2,
+      "unit": 64,
+      "after": 1,
+      "reveal": "stopped on the path"
+    },
+    {
+      "chapterIndex": 56,
+      "pageNumber": 3,
+      "unit": 64,
+      "after": 2,
+      "reveal": "Elizabeth stood quite straight"
+    },
+    {
+      "chapterIndex": 56,
+      "pageNumber": 4,
+      "unit": 65,
+      "after": 0,
+      "reveal": "Elizabeth turned to go"
+    },
+    {
+      "chapterIndex": 56,
+      "pageNumber": 5,
+      "unit": 65,
+      "after": 1,
+      "reveal": "Mother was full of questions"
+    },
+    {
+      "chapterIndex": 57,
+      "pageNumber": 1,
+      "unit": 66,
+      "after": 0,
+      "reveal": "a letter in one hand"
+    },
+    {
+      "chapterIndex": 57,
+      "pageNumber": 2,
+      "unit": 66,
+      "after": 1,
+      "reveal": "his daughter kept her eyes down"
+    },
+    {
+      "chapterIndex": 57,
+      "pageNumber": 3,
+      "unit": 66,
+      "after": 2,
+      "reveal": "Elizabeth forced a laugh"
+    },
+    {
+      "chapterIndex": 58,
+      "pageNumber": 1,
+      "unit": 67,
+      "after": 0,
+      "reveal": "a smile of pure relief"
+    },
+    {
+      "chapterIndex": 58,
+      "pageNumber": 2,
+      "unit": 67,
+      "after": 1,
+      "reveal": "Elizabeth laughed and blushed"
+    },
+    {
+      "chapterIndex": 58,
+      "pageNumber": 3,
+      "unit": 67,
+      "after": 2,
+      "reveal": "Darcy spoke very seriously"
+    },
+    {
+      "chapterIndex": 58,
+      "pageNumber": 4,
+      "unit": 67,
+      "after": 3,
+      "reveal": "looked at their watches"
+    },
+    {
+      "chapterIndex": 59,
+      "pageNumber": 1,
+      "unit": 68,
+      "after": 0,
+      "reveal": "Jane looked alarmed"
+    },
+    {
+      "chapterIndex": 59,
+      "pageNumber": 2,
+      "unit": 68,
+      "after": 1,
+      "reveal": "Bingley shook her hand"
+    },
+    {
+      "chapterIndex": 59,
+      "pageNumber": 3,
+      "unit": 68,
+      "after": 2,
+      "reveal": "tears in her eyes"
+    },
+    {
+      "chapterIndex": 59,
+      "pageNumber": 4,
+      "unit": 68,
+      "after": 3,
+      "reveal": "Mother’s hands lay still"
+    },
+    {
+      "chapterIndex": 60,
+      "pageNumber": 1,
+      "unit": 69,
+      "after": 0,
+      "reveal": "Elizabeth raised one eyebrow"
+    },
+    {
+      "chapterIndex": 60,
+      "pageNumber": 2,
+      "unit": 69,
+      "after": 1,
+      "reveal": "four sides of paper"
+    },
+    {
+      "chapterIndex": 60,
+      "pageNumber": 3,
+      "unit": 69,
+      "after": 2,
+      "reveal": "Mr. Collins leaned forward"
+    },
+    {
+      "chapterIndex": 61,
+      "pageNumber": 1,
+      "unit": 70,
+      "after": 0,
+      "reveal": "her father in the doorway"
+    },
+    {
+      "chapterIndex": 61,
+      "pageNumber": 2,
+      "unit": 70,
+      "after": 1,
+      "reveal": "at the tea table"
+    }
+  ],
+  "entryEnd": 2
+}

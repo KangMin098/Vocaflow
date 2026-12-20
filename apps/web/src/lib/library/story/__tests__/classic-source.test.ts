@@ -1,4 +1,5 @@
 // apps/web/src/lib/library/story/__tests__/classic-source.test.ts
+import corrections from '../classic-alt.json'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -48,6 +49,8 @@ describe('loadClassicSource', () => {
       buildParagraphsFromContent(scarlet.content, scarlet.paragraph_offsets))
     const scarletBook = { bookId: SCARLET_BOOK_ID, chapters: [{ chapter: 1, sourceHash, pages }, ...scarletChapters] }
     const books = new Map<string, { origin: string; illustration: { sha256: string; alt_ko: string; width: number; height: number } }[]>()
+    const expected = new Map(Object.entries(corrections).map(([id, entries]) => [id, new Map(Object.entries(entries))]))
+    const seen = new Set<string>()
     let count = 0
     try {
       for (const { bookId, name } of artIndex.editions) {
@@ -71,16 +74,17 @@ describe('loadClassicSource', () => {
           illustration: { sha256: readerWebpEvidence(p.imageBase, 720).sha256, alt_ko: p.alt, width: 720, height: 1080 },
         }] : []))
         count += assets.length
-        if (bookId === '7a154ba3-57f1-45c6-b09a-d456bb5de9d1') {
+        const edits = assets.map(({ illustration }) => {
+          const hash = createHash('sha256').update(illustration.alt_ko).digest('hex')
+          const alt = expected.get(bookId)?.get(hash)
+          if (alt) seen.add(bookId + hash)
+          return alt
+        })
+        if (edits.some(Boolean)) {
           expect(matchesClassicArt(bookId, assets)).toBe(false)
-          const revised = resolveClassicArt(
-            { ...defaults, bookId, chapters, illustrations, sourceHash, sourceId: null, sourceUrl: null, attribution: null },
-            illustrations.map((p, unit) => ({ ...p, unit, after: 0 })),
-          )
-          expect(revised.filter((p, i) => p.alt !== assets[i]!.illustration.alt_ko)).toHaveLength(15)
-          revised.forEach(({ alt }, i) => {
-            expect(alt).not.toContain('Birdalone')
-            assets[i]!.illustration.alt_ko = alt
+          assets.forEach(({ illustration }, i) => {
+            const alt = edits[i]
+            if (alt) illustration.alt_ko = alt
           })
         }
         expect(matchesClassicArt(bookId, assets), name).toBe(true)
@@ -97,6 +101,7 @@ describe('loadClassicSource', () => {
         expect(matchesClassicArt(null, [{ origin: 'newly_produced', illustration: { ...assets[0]!.illustration, sha256: small } }])).toBe(false)
         expect(classicArtUrl(small)).toBeNull()
       }
+      expect(seen.size).toBe([...expected.values()].reduce((sum, entries) => sum + entries.size, 0))
       expect([books.size, artIndex.editions.length, count]).toEqual([35, 40, 5071])
     } finally {
       vi.unstubAllEnvs()

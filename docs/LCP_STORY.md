@@ -14,7 +14,7 @@
 6. 캐럴 원화 48점은 검수한 Reader 720 WebP 그대로 사용한다. 원화는 `inherited_from_source`로 기록하며 등록 검사와 증인에서 책·순서·실제 파일 해시·규격·대체 텍스트를 대조한다. [다른 34권의 사용 범위](lcp-story/CLASSIC_ART_RIGHTS.md)는 책별로 한정한다. 서버 색인은 `scripts/books/generate-classic-art.py`로 생성하며 등록 여부만으로 사용을 승인하지 않는다. 합계 900,000바이트를 넘는 서버 생성 후보는 서버 내부 `registerLocalStoryEdition`에 원천·정책·판본 객체를 전달한다. 웹 업로드 한도와 동일한 스태프 인증·후보 검사·독립 검수·발행 절차는 유지한다. 판본의 해시 경로는 식별자다. 읽기 권한 검사 후 해당 회차에만 원서 저장소 URL을 연결한다.
 7. [회차 미디어 SQL](../supabase/migrations/20261129040000_story_caption_illustration_reader.sql)과 [상속 삽화 SQL](../supabase/migrations/20261220160000_story_inherited_illustrations.sql)을 순서대로 적용한 뒤에만 원화 재사용 판본을 등록한다. 기존 상속판이 있으면 새 SQL 적용이 중단된다. 원화 재사용 판본만 원서 공개 상태와 최신 삽화 권리 결정까지 요구한다. 본문 권리, 자산별 증빙과 정합 확인, 독립 검수, 증인, 제출자와 다른 관리자의 발행은 그대로 필요하다. 권리 보류는 판본의 후속 조회를 막는다. 원서 공개 파일 자체를 삭제하거나 이미 전달된 파일을 회수하지 않는다. 아래 과거 신규 삽화 전용 계약보다 이 절이 우선한다.
 
-격리 검증은 저장소 루트에서 `pnpm exec tsx scripts/db/lcp-story-inherited-illustrations/verify-isolated.ts`로 실행한다. 복구는 별도 승인 뒤 [상속 삽화](../scripts/db/lcp-story-inherited-illustrations/rollback.sql), [회차 미디어](../scripts/db/lcp-story-inherited-illustrations/rollback-caption.sql) 순으로 진행한다. 활성 상속판이 있으면 먼저 정상 철회해야 하며 기존 형식과 호환되지 않는 판본 자리가 남으면 복구를 중단한다.
+격리 검증은 저장소 루트에서 `pnpm exec tsx scripts/db/lcp-story-inherited-illustrations/verify-isolated.ts`로 실행한다. 복구는 별도 승인 뒤 [장편 회차 조회](../scripts/db/lcp-story-inherited-illustrations/rollback-unit-lookup.sql), [상속 삽화](../scripts/db/lcp-story-inherited-illustrations/rollback.sql), [회차 미디어](../scripts/db/lcp-story-inherited-illustrations/rollback-caption.sql) 순으로 진행한다. 활성 상속판이 있으면 먼저 정상 철회해야 하며 기존 형식과 호환되지 않는 판본 자리가 남으면 복구를 중단한다.
 
 ## 2026-11-16 독서 서가 개정 — 아래 과거 단계 기록보다 우선
 

@@ -39,6 +39,6 @@
 | Far from the Madding Crowd | a1400815-1c2a-4fae-a966-cf449f0fd043 | 57 | [standard_ebooks](https://standardebooks.org/ebooks/thomas-hardy/far-from-the-madding-crowd/text/chapter-1) |
 | Great Expectations | 4e5376a7-16e6-4591-ab7f-763b70b862ad | 290 | [standard_ebooks](https://standardebooks.org/ebooks/charles-dickens/great-expectations/text/chapter-1) |
 | The Three Musketeers | 84a04c2d-d9aa-411c-af6f-a627fc94c20f | 333 | [standard_ebooks](https://standardebooks.org/ebooks/alexandre-dumas/the-three-musketeers/william-robson/text/chapter-1) |
-| Lost Illusions | 1caae460-89ae-428a-a53f-20a1f4b50e79 | 392 | standard_ebooks |
+| Lost Illusions | 1caae460-89ae-428a-a53f-20a1f4b50e79 | 392 | [Standard Ebooks · Ellen Marriage 번역](https://standardebooks.org/ebooks/honore-de-balzac/lost-illusions/ellen-marriage) |
 | Twenty Years After | 9124af41-6254-4b6e-b921-3c7a74cc4b97 | 421 | [gutenberg](https://www.gutenberg.org/cache/epub/1259/pg1259.txt) |
 | Les Misérables | 2ee87d41-2fd1-4017-9156-d5c861d17b1b | 364 | [standard_ebooks](https://standardebooks.org/ebooks/victor-hugo/les-miserables/isabel-f-hapgood/text/single-page) |

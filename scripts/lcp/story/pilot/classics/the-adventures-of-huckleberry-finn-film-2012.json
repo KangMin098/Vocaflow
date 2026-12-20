@@ -1,0 +1,2101 @@
+{
+  "schema": "classic-draft@1",
+  "bookId": "0aa30fe1-f1b3-4f48-8777-e431b130f920",
+  "sourceHash": "12b7398a563bfe9acbe17efea0e7e20ecb1988b2e10d18768377a0ba7a7b7d0e",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "The Adventures of Huckleberry Finn",
+  "hook": "Mr. Twain told the truth about me and Tom, mostly. I reckon you might want to hear the rest from me.",
+  "units": [
+    {
+      "title": "A Rich Boy in a Barrel",
+      "observation": "전편 보물 결말은 돈의 액수만 남기고 과부의 집과 빈 통의 자유를 허크 목소리로 비교했다.",
+      "rationale": "집과 부를 얻고도 불편한 이유를 밤중 창가의 작은 소리로 느끼게 한다.",
+      "reader_expectation": "모두가 잠든 시간 누가 허크를 다시 부를까?",
+      "paragraphs": [
+        "You might know Tom Sawyer already. Mr. Mark Twain wrote about us, and he told the truth mostly. We found six thousand dollars each. Widow Douglas took me home to make a proper boy of me. Well, I got back into my old clothes and my old sugar barrel, and that felt a good deal better than being rich.",
+        "Tom said I couldn’t join his new band of robbers unless I went back. So I went. The widow’s sister, Miss Watson, spent the evening teaching me how to sit and where to put my feet. Upstairs I sat by the window feeling so lonely I wished for somebody to talk to, even if they did correct me.",
+        "The clock struck twelve. I heard a cat down in the yard. I knew that cat, so I answered him in his own language. Then I climbed out over the roof of the little shed. Tom Sawyer was waiting under the trees. A body could stand a good deal of school for a night like this."
+      ],
+      "first_paragraph": 0,
+      "last_paragraph": 8
+    },
+    {
+      "title": "Rules for Robbers",
+      "observation": "짐의 모자 장난은 짧게 두고 강도단 입단에 가족이 필요하다는 규칙을 부각했다.",
+      "rationale": "톰이 당연히 여기는 가족이 허크에게는 말하기 어려운 빈자리임을 알게 한다.",
+      "reader_expectation": "가족이 없는 아이는 강도 놀이에도 낄 수 없을까?",
+      "paragraphs": [
+        "We made a little noise getting past the kitchen. Jim came to listen. He was a grown man Miss Watson held as a slave. He stood right between us. I got an awful itch on my nose. If you ever want a thing to itch, just get somewhere you can’t scratch it.",
+        "Jim sat down to wait and fell asleep. Tom put Jim’s hat on a branch above him for a joke. I wished he would leave it alone. Soon we looked down at the village lights from the hill. Other boys were waiting. We took a boat to a cave and started our band.",
+        "Tom read the rules from a paper. If a boy told our secrets, the others must kill his family. That nearly kept me out. My mother was dead and nobody knew where Pap was. Then I offered Miss Watson. The boys thought that would do fine, and I was in.",
+        "We had a long talk about what robbers did with people they caught. Tom knew the words from books, only he wasn’t sure what the words meant. I climbed back through my window a little before daylight. My good clothes were full of dirt. I was too tired to think up an excuse."
+      ],
+      "first_paragraph": 9,
+      "last_paragraph": 50
+    },
+    {
+      "title": "Testing a Magic Lamp",
+      "observation": "기도의 효력과 마법의 효력을 낚싯바늘과 낡은 등으로 직접 시험하는 두 행동으로 모았다.",
+      "rationale": "들은 말을 눈앞의 증거로 확인하려는 허크의 유머를 살린다.",
+      "reader_expectation": "모래 위에 남은 물건은 마법의 흔적일까 소풍의 흔적일까?",
+      "paragraphs": [
+        "Miss Watson said I could ask for things when I prayed. Once I had a fishing line but no hooks. I asked for hooks three or four times. Nothing. The widow explained I was supposed to ask for things that would help other people. I thought it over. I could see what they got out of it.",
+        "We played at robbers for about a month. Tom promised us a great crowd of rich travelers with elephants and jewels. All we found was a Sunday school picnic. I asked Tom about the missing diamonds. He said some magician had changed everything just before we came. That was a handy sort of answer.",
+        "Tom told me about a great spirit that came when you rubbed a lamp or ring. I rubbed an old lamp and an iron ring in the woods until my arms ached. I wanted a palace, if only to see one. Nothing came. As far as I could tell, that picnic had always been a picnic."
+      ],
+      "first_paragraph": 51,
+      "last_paragraph": 67
+    },
+    {
+      "title": "A Cross in the Snow",
+      "observation": "학교 적응 기간을 줄이고 발자국에서 재산을 넘기는 행동으로 이어 갔다. 짐의 예언은 위로와 불안을 함께 남겼다.",
+      "rationale": "방문객을 보기 전부터 허크가 돈을 버리는 이유를 발뒤꿈치 표식에서 찾게 한다.",
+      "reader_expectation": "돈을 가진 적 없다고 말할 수 있으면 아버지를 막을 수 있을까?",
+      "paragraphs": [
+        "By winter I could read some and was getting used to a bed. Then I saw tracks in the snow. Nails made a cross in the left heel. I knew who put them there to keep the devil off. I ran straight to Judge Thatcher. Would he please take my six thousand dollars? Every bit of it.",
+        "The judge bought my share for a dollar so I could say it wasn’t mine. Then I went to Jim. He had a ball of hair that he said could tell what was coming. Jim put his ear against it. There was trouble ahead, he told me, but there would be good times too.",
+        "I would have liked the good times first. That night I lit a candle and carried it upstairs. I had been looking out for the owner of that boot all day. It never came to me to look inside my room. There sat Pap himself, waiting for me."
+      ],
+      "first_paragraph": 68,
+      "last_paragraph": 91
+    },
+    {
+      "title": "Pap Makes His Mark",
+      "observation": "부자가 글을 대하는 태도와 재판관의 신뢰를 서명 장면으로 묶었다.",
+      "rationale": "글을 읽는 아들을 비난한 아버지에게 어른들이 어떤 기대를 걸었는지 보게 한다.",
+      "reader_expectation": "증인 앞에서 약속한 아버지는 혼자 있을 때도 약속을 지킬까?",
+      "paragraphs": [
+        "He was nearly fifty. Long black hair hung over his eyes. He didn’t like my clothes. He liked my schooling even less. Could I really read? I opened a book about George Washington. He stopped me after a few words. Nobody in our family ever could read. Who did I think I was?",
+        "He wanted my money. I told him to ask Judge Thatcher. Then he asked what I had in my pocket. He bit my one dollar to make sure it was good and went off to buy a drink. Next day he told the judge he meant to have every dollar I owned.",
+        "A new judge thought no one should separate a boy from his father. He took Pap home, gave him clean clothes and listened to him promise to give up drinking. Pap made his mark on a paper. That night he traded the coat for drink and fell off the roof. The judge had tried everything he knew."
+      ],
+      "first_paragraph": 92,
+      "last_paragraph": 126
+    },
+    {
+      "title": "A Door Behind a Blanket",
+      "observation": "집 안의 폭력과 법원의 지체를 아이가 고른 출구와 연결하고 아버지의 차별적인 말은 허크가 관찰한 모순으로 전했다.",
+      "rationale": "아버지의 말보다 몸을 숨길 자리와 밤중 소리에 신경 쓰는 아이의 처지를 느끼게 한다.",
+      "reader_expectation": "열쇠를 내주지 않는다면 허크는 어디에 문을 만들까?",
+      "paragraphs": [
+        "I went to school now mostly because Pap said I couldn’t. One spring day he caught me and took me up the river in a little boat. We crossed to a cabin in the woods. He kept the key. At first I liked fishing all day and never having to wash for supper.",
+        "But he beat me more and more. When he went away he locked me in, once for three days. I found an old saw. Behind a blanket under the table I worked on the bottom log of the wall. If I could get a piece out, I would have a door of my own.",
+        "Pap came back before I finished. I carried up the supplies and sat on the front of his boat. He was still trying to get my money through the courts. He was also angry that a free Black man he had seen could vote. That man taught college. Pap couldn’t even write his name.",
+        "I hoped he would fall asleep so I could get his key. He fell down on his blankets all right. Only he kept waking up, seeing things that weren’t there. He called out that snakes were crawling over him. Then he thought I was the angel of death and came after me with a knife.",
+        "I kept out of his way till he was quiet. I sat behind a barrel with the old gun, afraid he might wake up like that again. It was a long time till morning. I knew now I had to get away so completely that nobody, not even the widow, could bring me back."
+      ],
+      "first_paragraph": 127,
+      "last_paragraph": 144
+    },
+    {
+      "title": "The Trail to the Lake",
+      "observation": "일상적인 심부름에서 통나무배를 발견하는 순간을 살리고 사라진 아이와 도둑의 흔적을 두 길로 나누었다.",
+      "rationale": "남들이 어느 길을 따라갈지 허크와 함께 추리하며 마지막에 강을 바라보게 한다.",
+      "reader_expectation": "강에서 허크를 찾을 때 그는 어디서 그 모습을 보게 될까?",
+      "paragraphs": [
+        "In the morning Pap remembered nothing. He sent me out to see about the fish. The river was up and all kinds of things were floating by. Here came a beautiful empty canoe. I hid it under some hanging branches. When Pap went to town I finished my little door.",
+        "I carried a sack of cornmeal to the canoe. Then blankets and the other things I would need. I wanted it to look like thieves had come and killed me. A wild pig came near the cabin. I shot it and used its blood to make the floor tell my story.",
+        "I made marks where something heavy seemed to have been dragged to the river. Then a little trail of meal led to the lake. They would think the thieves had gone that way with the food. They could search the river for me and the lake for them. I would be on Jackson’s Island.",
+        "I lay down in the canoe to wait for dark and fell asleep. When I woke there was a boat coming. Pap passed so close I could almost touch him. He was coming home earlier than I had expected. The leaves hid me. As soon as he passed I went out into the current.",
+        "A canoe knows how to go down a river with very little help. By and by I got to the island and hid her again. I sat on a log looking across the black water. There was the town, quiet and still. I had a whole island and nobody to tell me when to get up."
+      ],
+      "first_paragraph": 145,
+      "last_paragraph": 174
+    },
+    {
+      "title": "Breakfast With a Ghost",
+      "observation": "빵으로 시신을 찾는 풍습과 사람을 피하던 허크가 재를 발견하는 순간을 연결했다.",
+      "rationale": "죽은 사람을 찾는 이들이 산 아이의 아침을 차려 주는 유머 뒤 새로운 불안을 느끼게 한다.",
+      "reader_expectation": "섬에 숨어 있는 사람이 오히려 허크를 무서워하면 왜 그럴까?",
+      "paragraphs": [
+        "A big gun woke me. They were looking for my body from the river boat. Folks put bread on the water too, believing it would float to a drowned person. It worked fine, except for the drowning. I ate the bread among the leaves and watched the people looking for me.",
+        "I saw the judge and Tom and some of the other boys. It was lonely after they went away. For a few days I fished and walked about as free as I pleased. Then one morning I stepped right into the warm ashes of a fire. A little smoke was still coming up.",
+        "I spent two hours up a tree. I saw nothing and heard nothing, except for about a thousand things I only thought I saw and heard. By night I was tired of being afraid. I decided to find the other fellow. Making up my mind was a great help already.",
+        "I found Jim! He thought I was a ghost and asked me kindly to go back into the river. When I had him sure I was alive, we went to the canoe for food. Jim cooked a big fish I caught. It was the first good meal he had had in days."
+      ],
+      "first_paragraph": 175,
+      "last_paragraph": 214
+    },
+    {
+      "title": "A Man Worth Eight Hundred Dollars",
+      "observation": "도망 이유를 매각 소식과 약속으로 먼저 밝히고 돈을 잃은 일화에서 스스로의 주인이라는 짐의 말로 이어 갔다.",
+      "rationale": "남이 붙인 값과 자기 삶을 결정하는 자유 사이의 차이를 짐의 말로 듣게 한다.",
+      "reader_expectation": "돈을 하나도 못 챙긴 짐은 왜 자신을 부자라고 할까?",
+      "paragraphs": [
+        "How did he get here? Jim asked if I could keep a secret. I gave him my word. He had run away. People at home would call me terrible names for keeping quiet about a man escaping slavery. Well, I had said I wouldn’t tell, and I wasn’t going to.",
+        "He had heard Miss Watson talking about selling him far down the river for eight hundred dollars. That very night he left. He swam behind a floating log until he could hide among the wood on a passing raft. Later he slipped into the water again and came to the island.",
+        "Jim knew signs for rain and all kinds of luck. I asked if he had ever been rich. He gave me a little smile. Once he had fourteen dollars. He had tried to make more by putting some into a bank another man started. There wasn’t much left when the bank shut down.",
+        "Then he thought it over. Jim sat up with a new answer. He was rich this very minute, he said. He belonged to himself now. If they thought he was worth eight hundred dollars, there was his fortune. He would have liked to have the money too. I don’t think he asked too much."
+      ],
+      "first_paragraph": 215,
+      "last_paragraph": 260
+    },
+    {
+      "title": "The House That Came Downriver",
+      "observation": "동굴의 안전한 식사와 떠내려온 집을 대비하고 짐이 시신을 가리는 이유는 아직 밝히지 않았다.",
+      "rationale": "위험한 물건을 발견했을 때 짐이 먼저 허크의 눈을 가려 주는 행동을 기억하게 한다.",
+      "reader_expectation": "홍수에 떠내려온 집에서 짐은 무엇을 혼자 보았을까?",
+      "paragraphs": [
+        "We found a cave high up on the island. Jim wanted everything moved there at once. Birds had told him rain was coming. We spread our blankets on the floor and sat down to eat. Then the rain came down so hard you could hardly see the trees. There wasn’t a better dining room anywhere.",
+        "The water rose for days. One night we caught part of a raft. Another time a whole house floated by. We went out to look inside. A man lay dead on the floor. Jim covered him with old clothes. He told me to stay back. I didn’t need telling twice.",
+        "There were useful clothes in the house, a lamp, tools and even a hat. We loaded the canoe. By the time we finished it was too light for Jim to be seen. He lay down and I covered him. I took the canoe close along the quiet bank. Nobody saw us go home."
+      ],
+      "first_paragraph": 261,
+      "last_paragraph": 281
+    },
+    {
+      "title": "The Worst Joke on the Island",
+      "observation": "뱀의 허물에 얽힌 논쟁을 짧게 하고 허크의 장난과 숨긴 책임을 남겼다. 주운 옷은 다음 계획에 활용했다.",
+      "rationale": "짐이 말한 불운을 만든 사람이 누구였는지 독자만 알게 한다.",
+      "reader_expectation": "짐이 알아본 어색한 버릇을 마을 사람들도 눈치챌까?",
+      "paragraphs": [
+        "Jim had warned me about bad luck after I touched a snake skin. I thought I knew better. One evening I left a dead snake on his blanket for a joke. Another snake had come looking for it. It bit Jim’s foot. I got rid of both snakes without telling him how they got there.",
+        "It was four days before he could walk well again. By then I wanted news from town. Jim suggested I wear some of the clothes from the floating house. I practiced walking in a dress. I kept reaching for a pocket in my trousers that wasn’t there. Jim noticed every time.",
+        "At dark I crossed in the canoe. I had to find somebody who wouldn’t know me. There was a light in a little house that used to be empty. I looked in through the window. A woman I had never seen was working inside. All I had to do was remember I was a girl."
+      ],
+      "first_paragraph": 282,
+      "last_paragraph": 294
+    },
+    {
+      "title": "What Did You Say Your Name Was?",
+      "observation": "현상금 소식을 듣는 사이 이름과 손동작이 차례로 실마리가 되는 대화를 남겼다.",
+      "rationale": "허크가 들은 소식에 집중할수록 상대방도 허크의 행동을 살피고 있음을 알게 한다.",
+      "reader_expectation": "정체를 알아챈 여자가 정말 찾고 있는 소년까지 알아낼까?",
+      "paragraphs": [
+        "I said my name was Sarah and asked about the news. Mrs. Loftus knew plenty. Some people thought Pap had killed me. Others blamed Jim because he had disappeared the same night. I decided to keep my mouth shut. There was a reward for Jim, and a smaller one for Pap.",
+        "She had seen smoke on Jackson’s Island. Her husband and another man would go there tonight to catch Jim. I had to do something with my hands. I tried to put thread through a needle. When she asked my name again, I said Mary. She had a pretty good memory for names.",
+        "I explained that Sarah Mary was the whole of it. She kept talking while she looked for something to throw at the rats. Suddenly she dropped a little piece of metal into my lap. My knees came together to catch it. She asked me very kindly what my name was when I was a boy.",
+        "She had been watching how I used the needle and how I caught things. I told her I had run away from a cruel man and was looking for my uncle. She packed me something to eat. Her advice was good. Next time I tried being a girl I ought to remember my name.",
+        "I never stopped running till I reached the canoe. Back on the island I made a bright fire away from our camp. Let them look over there first. I woke Jim and told him they were coming. We slipped away on the raft in the dark under the trees. Neither of us needed to say another word."
+      ],
+      "first_paragraph": 295,
+      "last_paragraph": 363
+    },
+    {
+      "title": "A Wreck in the Rain",
+      "observation": "여러 밤의 여행은 뗏목 위 생활로 압축하고 난파선에서 톰이라면 어땠을지 묻는 허크의 판단과 결과를 붙였다.",
+      "rationale": "구경하려는 마음이 두 사람의 안전한 집을 어떻게 잃게 만드는지 보여 준다.",
+      "reader_expectation": "남의 배에 올라간 사이 자신들의 배는 어디에 있을까?",
+      "paragraphs": [
+        "We traveled at night and hid in the trees by day. Jim put a raised floor under our little shelter to keep the blankets dry. There was room to lie down and room to make a small fire. We tied the canoe alongside. I never had a house before that went everywhere with me.",
+        "We had several lovely quiet nights. Sometimes I went ashore to buy food. Sometimes I took a little from a field. Pap called that borrowing. The widow had another name for it. Jim and I talked it over and picked two things we would never borrow again. I didn’t much like either one.",
+        "One stormy night lightning showed a big river boat stuck on a rock. Jim wanted to go by. Would Tom Sawyer pass up a chance like that? I talked Jim into stopping. We felt our way along the wet deck. A light moved ahead. Then a man begged somebody not to kill him.",
+        "I should have turned back. Instead I climbed into an upper bed and listened. Two thieves had tied up a third. One wanted to shoot him. The other had a quieter plan. Leave him where he was. The boat would soon break up and the river would do the rest.",
+        "I crawled back to Jim. If we could take the thieves’ little boat, we could leave them here till we found somebody to arrest them. Jim had his eyes on the river. He had something to tell me first. Our raft had broken loose. We were on the wreck with them."
+      ],
+      "first_paragraph": 364,
+      "last_paragraph": 409
+    },
+    {
+      "title": "Three Men on a Wreck",
+      "observation": "도둑들의 대화를 줄이고 배를 빼앗은 허크가 구조를 청하는 반전을 남겼다.",
+      "rationale": "도망에 성공한 뒤에도 남을 걱정하는 변화를 행동으로 보여 준다.",
+      "reader_expectation": "허크의 거짓말로 구조선이 제때 도착할까?",
+      "paragraphs": [
+        "We felt along the side of the wreck till we found a little boat. Two men got in it. There went our last chance! Then one remembered some money they’d left aboard. Both went back for it. Jim stepped in, I cut the rope, and the river took us away.",
+        "Soon I got to thinking about those three fellows. There might come a day when I’d be a thief myself. I’d want somebody to help me. Just then something low and black came up ahead. We climbed back onto our raft. I left Jim there and went looking for help.",
+        "I found a ferry captain and cried about my poor family stuck on the wreck. I made one of them a rich man’s niece. That helped. He ran to get his crew. I got back in the little boat and waited to see them go to work.",
+        "The wreck came floating down so low in the water a cat couldn’t have lived aboard her. I saw the ferry go looking all the same. By the time I caught Jim, the sky was turning gray. We hid behind an island with a fine load of things from that boat and went straight to sleep."
+      ],
+      "first_paragraph": 410,
+      "last_paragraph": 461
+    },
+    {
+      "title": "A King and a Baby",
+      "observation": "책에서 읽은 솔로몬의 판결과 프랑스어 논쟁을 짐의 반문 두 개로 묶었다.",
+      "rationale": "허크의 설명보다 짐의 생활 경험에 독자가 귀를 기울이게 한다.",
+      "reader_expectation": "짐에게 좋은 임금의 첫 조건은 무엇일까?",
+      "paragraphs": [
+        "We had dry clothes and books and enough good things to keep us easy a long time. We spent the afternoon in the woods. I read Jim about kings. They got paid a fine lot for sitting about. Jim said he’d take a job like that any day.",
+        "I told him how wise King Solomon offered to cut a baby in two to find out which woman was its mother. Jim shook his head. What use would either woman have for half a baby? A man with a house full of children might forget what one child was worth.",
+        "I tried another subject. A Frenchman, I said, had words of his own. A cat didn’t talk like a cow, did it? Jim asked if a cat was a cow. No. Well, was a Frenchman a man? Yes. Then why didn’t he talk like one? I gave it up."
+      ],
+      "first_paragraph": 462,
+      "last_paragraph": 519
+    },
+    {
+      "title": "What the Fog Left Behind",
+      "observation": "안개 속 추격을 줄이고 꿈이라는 거짓말을 깨는 부러진 가지를 남겼다.",
+      "rationale": "짐의 걱정을 놀이로 여긴 허크가 사과하기까지의 거리를 느끼게 한다.",
+      "reader_expectation": "허크가 늘어놓은 꿈 이야기에서 설명할 수 없는 것은 무엇일까?",
+      "paragraphs": [
+        "We meant to get off at Cairo and go up the Ohio River into the free states. Then a fog came. I took the canoe ahead to tie up the raft. The little tree I picked pulled clean out of the bank. My hands shook getting the canoe loose again.",
+        "I called and heard Jim answer. Sometimes he was behind me and sometimes ahead. I paddled till I couldn’t lift my arms. I only meant to shut my eyes a minute. When I opened them the stars were out. Way down the river I made out a raft.",
+        "There was Jim asleep with his head on his arm. I lay down close beside him and gave a good long stretch. He woke up near crazy with joy. Where had I been? Right here, I said. Fog? What fog? He must have dreamed the whole thing.",
+        "Jim told me his wonderful dream. Then he saw the broken branches on deck. He’d near worn his heart out worrying over me, he said, and I’d made a fool of him for it. It took me fifteen minutes before I told Jim I was sorry. I was, too."
+      ],
+      "first_paragraph": 520,
+      "last_paragraph": 568
+    },
+    {
+      "title": "The Men in the Skiff",
+      "observation": "허크의 긴 양심 논쟁을 짐의 가족 계획과 외투를 내주는 동작 사이에 놓았다.",
+      "rationale": "노예제를 옳다고 배운 소년이 실제로 누구를 보호하는지 따라가게 한다.",
+      "reader_expectation": "짐을 신고하러 나선 허크는 남자들의 질문에 어떻게 답할까?",
+      "paragraphs": [
+        "Every light looked like Cairo to Jim. He trembled at the thought of freedom. First he’d work and save enough to buy his wife’s freedom. Then together they’d get their children back. I’d grown up hearing that helping a man escape was stealing. Now here I was doing it.",
+        "I couldn’t stand it. I said I’d go ashore and ask what town that was. Really I meant to tell on Jim. He laid his coat in the canoe for me to sit on. As I pushed away he called after me that I was the best friend he’d ever had.",
+        "Two men hunting people who’d escaped slavery asked who was aboard. My mouth went dry. My father, I said. Please come help him. He’s sick. They guessed it was smallpox and backed away fast. Each man put a gold piece on a board and they floated it over to me."
+      ],
+      "first_paragraph": 569,
+      "last_paragraph": 609
+    },
+    {
+      "title": "Water Over My Head",
+      "observation": "카이로를 놓친 까닭을 강물 색으로 짚고 증기선 충돌을 허크의 감각으로 좁혔다.",
+      "rationale": "앞날을 준비하던 두 사람이 순식간에 떨어지는 충격을 전한다.",
+      "reader_expectation": "물 위로 돌아왔을 때 짐의 대답이 들릴까?",
+      "paragraphs": [
+        "I felt bad about lying, but I’d have felt just as bad telling. So much for doing right. Jim packed our things in bundles. Then we saw clear water running beside muddy water. That clear water came from the Ohio. We’d gone past Cairo in the fog.",
+        "We could paddle back in the canoe, only now the canoe was gone. We kept on downriver till we could buy another. One dark night a great steamboat came straight at us. Bells rang. Steam screamed. Jim jumped over one side and I went over the other.",
+        "I swam down deep enough to let the wheels pass over me. When I came up I called Jim till my throat hurt. Nothing. I caught a floating plank and worked my way to shore. I’d hardly put my foot on land before a whole pack of dogs came at me."
+      ],
+      "first_paragraph": 610,
+      "last_paragraph": 642
+    },
+    {
+      "title": "Spell My Name",
+      "observation": "낯선 집의 긴 문답에서 가명의 철자를 묻는 꾀와 벅의 수수께끼를 남겼다.",
+      "rationale": "경계하던 두 소년이 농담을 주고받으며 가까워지는 과정을 보여 준다.",
+      "reader_expectation": "지어낸 자기 이름을 잊은 허크는 어떻게 위기를 넘길까?",
+      "paragraphs": [
+        "A voice asked if I was a Shepherdson. I told them I was George Jackson, a boy who’d fallen off a steamboat. They called off the dogs. I pushed the door open a crack. A candle stood on the floor, and behind it I could see men with guns.",
+        "Once they saw me, nothing in that house was too good for me. Buck Grangerford, a boy about my size, lent me dry clothes. He told me a riddle. Why couldn’t Moses see when the light went out? Because it was dark! I began to like Buck.",
+        "Next morning I had a terrible trouble. I’d forgot my own name. I tried to remember it all through breakfast. Finally I said, “Buck, I bet you can’t spell my name.” He spelled George Jackson his own way. That was near enough. I wrote it down to keep it safe."
+      ],
+      "first_paragraph": 643,
+      "last_paragraph": 698
+    },
+    {
+      "title": "The Girl Who Wrote Poems",
+      "observation": "집 안 장식 목록에서 소리 나는 개와 죽은 소녀의 그림 및 시를 골랐다.",
+      "rationale": "웃음을 주던 집 안 물건이 허크에게 슬픔을 불러오는 순서를 살린다.",
+      "reader_expectation": "남들의 죽음을 써 주던 소녀의 시는 누가 쓸까?",
+      "paragraphs": [
+        "I never saw a finer house. You could tell where to put your feet by the carpet, and the clock had friends all around it. There were bright birds and a china cat. When I pressed down on the little china dog, it gave a squeak without moving an inch.",
+        "A daughter of the family named Emmeline had died. She’d made pictures at fifteen. I looked at her dark pictures. Mostly they showed girls crying over graves. If you came into that room feeling a little low, one look at those pictures would finish the job for you.",
+        "Emmeline used to write a poem every time somebody died. Sometimes she’d have it ready before the doctor got back. Now who’d written one for her? Nobody. It didn’t seem fair. I took a pencil and tried. I couldn’t get the words right, though I surely wanted to."
+      ],
+      "first_paragraph": 699,
+      "last_paragraph": 730
+    },
+    {
+      "title": "Guns in Church",
+      "observation": "집안의 친절과 대물림된 싸움을 교회의 사랑 설교 옆에 배치했다.",
+      "rationale": "악의 없는 벅도 총을 쏘게 만드는 집안 규칙의 모순을 드러낸다.",
+      "reader_expectation": "소피아가 교회에 남겨 둔 책 안에는 어떤 비밀이 있을까?",
+      "paragraphs": [
+        "Colonel Grangerford was Buck’s father. When he spoke kindly to me out on the porch I felt I could trust him with anything. Everybody stood up when he came in. The people forced to work for the family had to wait on us boys, too. I wasn’t used to that.",
+        "One day Buck shot at young Harney Shepherdson and missed. We ran and hid. I asked what Harney had done to him. Nothing, Buck said. Our families have been shooting each other for thirty years. What started it? Buck didn’t know. He could name a heap of dead men, though.",
+        "On Sunday both families went to the same church. The men held guns between their knees. Buck did, too. The preacher gave a fine long talk about loving one another. All the way home everybody agreed it was about the best sermon they’d ever heard.",
+        "Miss Sophia, Buck’s sister, asked me very quietly to fetch the little Bible she’d left in church. I wondered why she wanted it so bad. Back in the empty church I shook it. A slip of paper fell out. Half past two. She looked mighty happy when I gave it to her."
+      ],
+      "first_paragraph": 731,
+      "last_paragraph": 773
+    },
+    {
+      "title": "A Place for Supper",
+      "observation": "매복 전투의 동선을 덜고 짐의 수리와 벅을 덮어 주는 손길을 잇는다.",
+      "rationale": "총격 뒤 뗏목의 작은 식탁이 왜 집처럼 느껴지는지 보여 준다.",
+      "reader_expectation": "친구를 잃은 허크에게 짐은 어떤 자리를 마련해 두었을까?",
+      "paragraphs": [
+        "Jack, who worked for the family, led me to a patch of thick vines and went away. Somebody was asleep in there. Jim! He nearly cried when he saw me. He’d watched me get safely into the house. Some men had found our raft, and Jim had been fixing it up.",
+        "At daybreak I found the house empty. Jack gave me the news by the woodpile. Miss Sophia had run away to marry Harney Shepherdson. The two families were out with guns. Buck had gone without waking me. I ran down toward the river, wishing I’d told somebody about that paper.",
+        "From a tree I saw Buck and another boy fighting grown men. The boys jumped into the river. The shooting went on. Later I found both boys dead in the shallow water. I covered Buck’s face and cried. He’d been a mighty good friend to me.",
+        "I ran through the dark calling for Jim. This time he answered. He got us out into the current and we sat down to supper on the boards he’d mended. Nobody asking my name. Nobody shooting. I reckon there never was a home quite like a raft."
+      ],
+      "first_paragraph": 774,
+      "last_paragraph": 813
+    },
+    {
+      "title": "Two Passengers in a Hurry",
+      "observation": "강의 아침 풍경을 낚싯줄로 줄이고 달아나는 두 남자의 합작 제안을 붙였다.",
+      "rationale": "평온한 일상에 들인 손님들이 곧 위험이 될 가능성을 심는다.",
+      "reader_expectation": "서로 처음 만난 두 사람은 왜 한패가 되려 할까?",
+      "paragraphs": [
+        "For a couple of days we had that whole big river pretty much to ourselves. Just before daylight we’d slip in under some trees. We put out our fishing lines. Then came a swim and breakfast. Sometimes we could smell a boat’s breakfast cooking before we could see the boat.",
+        "One morning I found a canoe and went up a creek for berries. Here came two men running with bags in their hands. They begged me to save them. I stopped them short. Run through the water first, I said, or the dogs will follow your tracks right to us.",
+        "One fellow sold a way to clean teeth that took the teeth along with the dirt. The old one gave talks against drinking till folks caught him drinking. They’d never met before. Sitting safe on our raft, the younger one suggested they work together. That river was getting crowded."
+      ],
+      "first_paragraph": 814,
+      "last_paragraph": 833
+    },
+    {
+      "title": "Royal Trouble",
+      "observation": "두 사기꾼의 이력을 접고 작위를 따라 높아지는 요구와 허크의 침묵을 대비했다.",
+      "rationale": "거짓말을 알아차리고도 모른 척하는 소년의 생존 방식을 이해시킨다.",
+      "reader_expectation": "허크가 둘의 정체를 바로 밝히지 않는 이유는 무엇일까?",
+      "paragraphs": [
+        "The younger man got to looking sad. His family had robbed him of a great name, he said. He was really a duke. It would ease his pain if we served him dinner first and called him Your Grace. Jim and I did what we could for the poor fellow.",
+        "The old man looked worse every minute. Finally he told us why. He was the lost son of the king of France! Now we had to bow to him, too. The duke looked sour till the king asked they be friends. They shook hands. Jim and I could breathe again.",
+        "I knew about how much royal blood there was between those two. I’d seen Pap get his way often enough to know when to hold my tongue. I kept my opinion to myself. If calling a man Your Majesty kept him quiet, it was cheap enough. Or so I thought."
+      ],
+      "first_paragraph": 834,
+      "last_paragraph": 867
+    },
+    {
+      "title": "Shakespeare on the River",
+      "observation": "야간 항해의 변명과 잠자리 다툼 뒤에 셰익스피어 연습을 배치했다.",
+      "rationale": "잠자리부터 가로챈 두 사람이 다정한 연인을 연기하는 우스움을 살린다.",
+      "reader_expectation": "이 두 배우가 마을에서 얻으려는 것은 무엇일까?",
+      "paragraphs": [
+        "They wanted to know why we traveled at night. I made up a story about Jim working for my family and folks stopping us to ask questions. The duke promised to fix that. First, the king picked out the softer bed. Funny how it happened to be mine.",
+        "A storm blew up. Jim took some of my watch besides his own and let me sleep. By morning the river had settled down. Our two guests played cards for five cents a game. Pretty soon they got to studying how to get some money that didn’t belong to either of them.",
+        "The duke had a book full of plays. He held it up and began to act, waving his free arm all over the river. He’d be Romeo and the king would be Juliet. The king thought his white beard might give him trouble. The duke said it would be dark."
+      ],
+      "first_paragraph": 868,
+      "last_paragraph": 891
+    },
+    {
+      "title": "The Pirate’s Hat",
+      "observation": "야외 예배 모금과 가짜 전단 제작을 모자와 종이라는 소품으로 연결했다.",
+      "rationale": "같은 속임수가 누군가에겐 수입이고 짐에게는 신체를 묶는 위험임을 느끼게 한다.",
+      "reader_expectation": "전단 한 장으로 낮에도 안전하게 갈 수 있을까?",
+      "paragraphs": [
+        "The next town seemed empty. The duke found a printing shop and stayed to do business. The king and I followed everybody else out to the woods. We found rows of rough benches under a roof of branches. A preacher was calling on folks to come forward and change their ways.",
+        "The king went up crying. He’d been a pirate for thirty years, he said. Now he wanted to go save the other pirates if only he could pay his way back to sea. He passed his hat around. I never saw so many folks ready to help a pirate.",
+        "Back aboard, the duke showed us a paper he’d printed. It offered money for catching Jim. Now we could travel by day. If a boat came near we’d tie Jim up and say we were taking him back for the reward. Jim looked hard at that piece of paper."
+      ],
+      "first_paragraph": 892,
+      "last_paragraph": 913
+    },
+    {
+      "title": "A Town Waiting for a Show",
+      "observation": "거리 풍경을 진흙길과 돼지로 줄이고 공연 광고를 붙이는 허크의 걸음을 따른다.",
+      "rationale": "구경거리를 기다리는 마을의 분위기를 일상의 느린 움직임으로 전한다.",
+      "reader_expectation": "심심한 구경꾼들은 다음에 무엇을 보러 몰려들까?",
+      "paragraphs": [
+        "By breakfast we had two more parts in our play. The king was going to fight the duke to the death every night. They practiced with wooden swords. When they got too excited I had to mind where I stood or get knocked clean off the raft.",
+        "We stopped in an Arkansas town where a circus was coming. That meant plenty of customers. The duke rented the courthouse and we put up our show bills. You’d have thought from the size of those letters that Mr. Shakespeare himself had just come in on our raft.",
+        "I took a walk to see the town. The houses stood up on tall posts, with the old bare boards going gray in the sun. The river was eating the bank away. One good bite and it looked like a whole house might go in.",
+        "There wasn’t much hurry about anything. A muddy pig lay right in the street feeding her little ones. I stepped around her. Men sat about on boxes waiting for something to happen. Then a voice came shouting down the road, and everybody sat up and looked pleased."
+      ],
+      "first_paragraph": 914,
+      "last_paragraph": 994
+    },
+    {
+      "title": "One O’Clock",
+      "observation": "살해 장면의 세부를 덜고 경고와 약국 창가의 구경꾼들로 시선을 옮겼다.",
+      "rationale": "구경을 오락처럼 여기던 사람들이 폭력에 가담하는 순간을 알아차리게 한다.",
+      "reader_expectation": "몰려가는 사람들은 혼자서도 같은 일을 할 수 있을까?",
+      "paragraphs": [
+        "It was Boggs, drunk again, riding in to tell Colonel Sherburn what he thought of him. People laughed. Boggs never hurt anybody. Sherburn came out of his store dressed fine and neat. He’d give Boggs till one o’clock to stop, he said. After that he’d kill him.",
+        "Somebody ran for Boggs’s daughter. She came a minute too late. Sherburn shot him in the street. They carried him into a drugstore, where he died. Everybody pushed to see in. I slipped away from the window. A fellow outside was already acting out the shooting for a crowd.",
+        "Folks made him do it again to see if he had it right. Then somebody said they ought to hang Sherburn without waiting for a trial. That idea went through the street quicker than fire. A man brought a coil of rope. Away they went, shouting louder every step."
+      ],
+      "first_paragraph": 995,
+      "last_paragraph": 1019
+    },
+    {
+      "title": "Under the Canvas",
+      "observation": "군중을 해산시킨 연설을 줄이고 서커스에서 혼자 웃지 못한 허크의 느낌을 살렸다.",
+      "rationale": "실제 위험과 공연의 차이를 분간하기 어려운 아이의 시선을 따른다.",
+      "reader_expectation": "관객이 웃는 이유를 허크는 언제 알게 될까?",
+      "paragraphs": [
+        "The crowd broke down Sherburn’s fence. He stepped out on his porch roof with a gun. He looked them over slow. Each man had come because the next man was coming, he said. Now which man wanted to go first? Nobody did. I left about as fast as anybody.",
+        "I was glad there was a circus in town. I waited round the back till the watchman went by. Then I slipped under the tent. There were horses flying round a ring and ladies riding like they weighed no more than the flowers on their dresses.",
+        "A man who could hardly stand up wanted to ride. They let him. Soon he was hanging on to the horse’s neck for dear life. Folks laughed. I held tight to my seat. Then up he stood and off came his old clothes. He was the finest rider of them all!",
+        "That night hardly anybody came to see our fine play. The few who did laughed in all the wrong places. Next morning the duke painted a new sign. The Royal Nonesuch. No ladies or children allowed. That last bit, he said, would fill every seat in town."
+      ],
+      "first_paragraph": 1020,
+      "last_paragraph": 1051
+    },
+    {
+      "title": "A Show Worth Keeping Quiet",
+      "observation": "세 차례의 흥행을 관객의 체면과 보복으로 압축하고 짐의 새벽 이야기를 이어 붙였다.",
+      "rationale": "남을 속여 웃기는 왕과 가족에게 준 상처를 아파하는 짐의 차이를 보여 준다.",
+      "reader_expectation": "다른 사람보다 일찍 깬 짐은 무슨 일을 떠올리고 있을까?",
+      "paragraphs": [
+        "The king came out painted every color you could think of and went hopping across the stage. The men laughed till they hurt. Then the duke bowed in front of the curtain. Show over! They wanted their money back till one man asked if they wanted the whole town laughing at them.",
+        "Better tell the others what a fine show it was. So the next night their friends paid to get fooled, too. The third night both crowds came carrying rotten eggs and worse. Once we had the money the duke hurried me round the corner. The king was already on the raft.",
+        "We got away with a heap of money. Jim asked if all kings were as bad as ours. I told him about some I’d read of and he looked sorry he’d asked. Jim wished we could find a country without kings. I’d have settled for one raft without any.",
+        "At dawn Jim sat with his head down, crying for his family. Once he’d hit his little girl for refusing to shut a door. Then a door slammed in the wind and she never jumped. A fever had taken away her hearing. He’d give anything to ask her forgiveness again."
+      ],
+      "first_paragraph": 1052,
+      "last_paragraph": 1089
+    },
+    {
+      "title": "Two Brothers from England",
+      "observation": "윌크스 집안의 계보를 가방 든 청년이 건넨 소식과 두 사기꾼의 배역으로 정리했다.",
+      "rationale": "길에서 들은 사실이 거짓 신분의 증거로 바뀌는 과정을 추적하게 한다.",
+      "reader_expectation": "형제를 기다리는 마을 사람들은 무엇을 보고 두 사람을 믿게 될까?",
+      "paragraphs": [
+        "Jim was tired of lying tied up whenever we went ashore. The duke tried his theater tricks. Jim wore blue paint and a white wig. A sign warned visitors to stay away from a dangerous sick man. Jim figured he’d scare off anybody foolish enough to come close.",
+        "The king put on store clothes and took me along as his servant. On the bank we met a young fellow in a hurry to catch a boat. I helped him with his bag. In ten minutes the king knew more about that town than some folks born in it.",
+        "Peter Wilks had died. His three nieces were waiting for their English uncles, Harvey the preacher and William, who couldn’t hear or speak. Neither had ever been here. After we dropped the fellow off, the king told the duke every detail. Guess who was going to be the preacher.",
+        "We caught a steamboat for the short ride into town so we’d look like real travelers. When somebody told us Peter was dead, the king cried on the man’s shoulder. The duke wiped his eyes. Everybody round us started crying, too. I wished I could get off that landing."
+      ],
+      "first_paragraph": 1090,
+      "last_paragraph": 1138
+    },
+    {
+      "title": "A Bag of Gold",
+      "observation": "유언장 목록을 금화 자루 하나로 좁히고 돈을 보태는 사기단의 계산을 드러냈다.",
+      "rationale": "같은 행동을 순수한 선물과 사기의 수단으로 읽는 차이를 만든다.",
+      "reader_expectation": "의사가 경고해도 메리 제인이 왕에게 돈을 맡기는 이유는 무엇일까?",
+      "paragraphs": [
+        "At the house the oldest girl came running, her red hair shining. The king opened his arms to Mary Jane. Her sisters Susan and Joanna crowded close. He knew their names and their friends and even little things about their neighbors. That young fellow at the landing had done a thorough job.",
+        "Peter had left a letter. Three thousand dollars in gold for the girls and three thousand for his brothers, all hidden in the cellar. I held the candle while they emptied the bag onto the floor. You’d have thought the king’s dear brother had come back to life, he looked so pleased.",
+        "But the money came up short. The duke had an idea. He added coins from his own pocket. They’d make it six thousand with our show money and give the whole lot to the girls in public. Who’d suspect a pair of gentlemen that generous?",
+        "The neighbors were just about ready to carry those two on their shoulders when Doctor Robinson came in. He refused the king’s hand. He’d heard Englishmen talk and this fellow couldn’t fool him. For their father’s sake, he begged the girls to think twice before trusting a stranger.",
+        "Mary Jane stood up. She’d show the doctor just how much she trusted her uncle. She put the heavy bag into the king’s hands and asked him to keep it safe for them. I watched the doctor walk out. I wished I could have walked right along with him."
+      ],
+      "first_paragraph": 1139,
+      "last_paragraph": 1185
+    },
+    {
+      "title": "A Very Poor Englishman",
+      "observation": "영국 풍습 문답을 교회와 사전으로 압축하고 조애나의 사과에 허크의 결심을 붙였다.",
+      "rationale": "거짓말을 의심한 아이가 오히려 사과하는 불편함을 행동의 계기로 삼는다.",
+      "reader_expectation": "허크가 되찾은 금화 자루를 어디에 숨길 수 있을까?",
+      "paragraphs": [
+        "After supper Joanna questioned me about England in the kitchen. Did I ever see the king there? Every Sunday in church, I told her. I’d just remembered that particular king had been dead for years. Now I had to find a seat for him and everything.",
+        "She kept after me till I had that poor king going to church in two different places. Finally she made me swear on a book that I’d told the truth. I saw it was only a dictionary. I put my hand on it and swore easy enough.",
+        "Mary Jane and Susan came in. Here was a boy far from home, they said. Was that any way to treat him? Joanna said she was sorry, so kindly I wanted to sink through the floor. I made up my mind to get their money back that very night.",
+        "I went looking in the king’s room. Footsteps! I hid behind a curtain among some dresses. The duke wanted to take the gold and leave. The king wanted to sell the house and everything else first. While they argued I learned just where the money was going to sleep.",
+        "They pushed the bag deep into a hole in the straw under the feather bed. I waited till they turned their backs. I pulled the bag out before they were halfway down the stairs. Now I had six thousand dollars and couldn’t think of a safe place for a cent of it."
+      ],
+      "first_paragraph": 1186,
+      "last_paragraph": 1285
+    },
+    {
+      "title": "A Secret at the Funeral",
+      "observation": "장례 소동과 금화의 행방을 허크가 볼 수 있는 관 뚜껑 하나에 묶었다.",
+      "rationale": "금화를 되찾았다는 안도감이 관이 닫히는 순간 불안으로 바뀌게 한다.",
+      "reader_expectation": "왕과 공작이 사라진 돈을 찾으러 오면 허크는 어떻게 답할까?",
+      "paragraphs": [
+        "Late that night I carried the money downstairs. Somebody was coming. There was just one place close enough. I slipped the bag inside the coffin with Peter Wilks and ducked away. Mary Jane came in alone. When I heard her crying I couldn’t stay another minute.",
+        "At the funeral a dog made such a noise in the cellar that nobody could hear a thing. The tall man in charge went down and put a stop to it. Then he whispered to the preacher, loud enough for everybody to hear, that the dog had caught a rat.",
+        "That settled the dog question. What about the money? I couldn’t see inside from where I stood. The man screwed the lid down tight. Had anybody found the bag? The king was busy selling everything, even separating a mother from her sons by selling them to different people.",
+        "The girls begged him to keep the family together. He said the sale was done. Next morning the king woke me up wanting to know if I’d been in his room. Had anybody else been there? I said I’d seen the people he’d just sold going in and out.",
+        "They figured the money was gone for good. To go after it they’d have to give back the money from the sale. They went away arguing. I sat there glad they couldn’t go after that family. Only I kept remembering how the mother and the boys had cried."
+      ],
+      "first_paragraph": 1286,
+      "last_paragraph": 1333
+    },
+    {
+      "title": "Trying the Truth",
+      "observation": "노예 가족의 이별에 우는 메리 제인 앞에서 허크가 진실을 택하는 순간을 살렸다.",
+      "rationale": "가짜 이름으로 살던 화자가 처음으로 진실에 안전을 거는 긴장을 만든다.",
+      "reader_expectation": "메리 제인은 삼촌 행세를 하는 두 사람을 한동안 모른 척할 수 있을까?",
+      "paragraphs": [
+        "Mary Jane was packing for England. She sat crying over a folded dress. She couldn’t bear to think of that mother never seeing her boys again. Out came the words before I could stop them. They’d be together again in less than two weeks. Now how did I know that?",
+        "I tried something new. I told the truth. Those men were thieves and their sales wouldn’t stand. Mary Jane jumped up ready to have them arrested. I said a friend of mine would be in danger if I couldn’t get away first. She laid her hand on mine and listened.",
+        "I told her where to find people who’d seen our show in Arkansas. They’d know those men all right. Then I tried to tell her how I’d got her gold into an awful fix. She told me to quit blaming myself. Well, I could put the rest on paper."
+      ],
+      "first_paragraph": 1334,
+      "last_paragraph": 1379
+    },
+    {
+      "title": "Four Uncles at the Auction",
+      "observation": "메리 제인과의 작별 뒤 동생들에게 둘러대는 병 이야기와 경매장의 반전을 잇는다.",
+      "rationale": "한 사람에게 털어놓은 진실을 지키기 위해 다른 거짓말이 필요한 상황을 보여 준다.",
+      "reader_expectation": "같은 이름을 쓰는 두 쌍의 삼촌 중 누구를 믿어야 할까?",
+      "paragraphs": [
+        "I wrote where I’d hidden the money. She was to stay with friends till late, then come back and put a light in her window. If I got away safe I’d see it from the river. She shook my hand hard. She said she’d pray for me. Imagine that.",
+        "Susan and Joanna wanted to know where their sister was. I told them about a terrible sickness somebody might have caught. Best keep Mary Jane away from visitors, especially her uncles, or somebody might have to miss the trip to England. There I was back on familiar ground.",
+        "Late that afternoon the auction began in the public square. The king looked sorry to part with every chair. Just as the house was sold a crowd came up from the river bringing two travelers. Somebody called out that we had another pair of uncles fresh from England.",
+        "One was a fine old gentleman. The younger man had his arm in a sling. They said they were Harvey and William Wilks. The king smiled like he’d been expecting this entertainment. People laughed. I didn’t. By now I knew what this town could do with a good show."
+      ],
+      "first_paragraph": 1380,
+      "last_paragraph": 1443
+    },
+    {
+      "title": "Two Kinds of Proof",
+      "observation": "검증 절차를 편지 필체와 몸의 문신으로 좁혀 두 단서의 함정을 짚었다.",
+      "rationale": "확인할수록 증거가 어긋나며 무덤까지 가게 되는 인과를 드러낸다.",
+      "reader_expectation": "진짜 형제만 안다는 표시를 찾으려면 어디까지 가야 할까?",
+      "paragraphs": [
+        "The lawyer wanted everybody down at the tavern to settle this thing. The doctor took me by the hand. Kind as he could be about it, too. Only he never once turned me loose. I began to think I’d better have stayed at home in England.",
+        "They brought out letters from England. The king wrote a few words. The duke took the pen and wrote some more. Neither hand matched. Neither did the new gentleman’s writing. His brother copied his letters for him, he explained. And that brother’s writing arm was the one in the sling.",
+        "The new Harvey turned to our king. Could he say what was marked on Peter’s chest? One said it was the letters P, B and W. The other said it was a blue arrow. The men who’d washed Peter for burial hadn’t seen either. Somebody shouted they’d better go look."
+      ],
+      "first_paragraph": 1444,
+      "last_paragraph": 1495
+    },
+    {
+      "title": "A Flash of Lightning",
+      "observation": "폭풍과 발굴의 세부를 번개 속 자루가 보이는 한순간으로 모았다.",
+      "rationale": "풀린 손목과 다시 붙잡히는 옷깃으로 허크의 짧은 자유를 느끼게 한다.",
+      "reader_expectation": "무덤에서 드러난 자루를 보고 왕은 누구를 의심할까?",
+      "paragraphs": [
+        "A big fellow held me by the wrist all the way to the graveyard. Rain came down in sheets. They dug up the coffin and took off the lid. Lightning flashed. Somebody yelled there was gold on Peter’s chest. That big hand opened and I was gone.",
+        "I saw a light in Mary Jane’s window as I ran. I got to the raft so fast I forgot about Jim’s blue face and white hair. He scared me right into the river. Jim pulled me out. We were free! Then through the rain came two voices calling us back.",
+        "The king got aboard and caught me by the collar for running out on him. The duke reminded him he’d run pretty fast himself. The king let go of me. Then each got busy proving the other had hidden the money in the coffin to dig up later.",
+        "The duke finally got the king to say he’d done it. I reckon that was the first time I ever saw a man lie to prove himself a thief. When both of them were asleep I told Jim the whole story. We agreed we’d had enough of royal company."
+      ],
+      "first_paragraph": 1496,
+      "last_paragraph": 1562
+    },
+    {
+      "title": "A Letter to Miss Watson",
+      "observation": "노예제를 정당화하는 긴 내면 독백을 짐의 작은 배려와 편지 한 장 사이의 선택으로 압축했다.",
+      "rationale": "배운 규칙과 경험이 어긋날 때 허크가 무엇을 믿는지 스스로 판단하게 한다.",
+      "reader_expectation": "기도하려고 쓴 편지를 허크는 우체통에 넣을 수 있을까?",
+      "paragraphs": [
+        "Every trick those two tried after that went wrong. At last they took to whispering together at the far end of the raft. Jim and I got uneasy. Next time both men went ashore I slipped away from them and ran back to tell Jim to push off.",
+        "I called out the good news. The little hut was empty. A boy on shore told me an old stranger had sold Jim for forty dollars to Silas Phelps, using that paper the duke printed. Forty dollars! I sat down and cried till I couldn’t cry any more.",
+        "What if I wrote Miss Watson where to find Jim? At least he’d go home. But they might sell him again. I’d been taught I’d go to hell for helping him escape. I got down on my knees. I couldn’t pray while I still meant to help him.",
+        "I wrote her the letter. I felt clean and good. Then I remembered Jim taking my watch so I could sleep, and how he’d called me his best friend. I picked up the letter. Well then, I’d go to hell. I tore it in two. I was going to get Jim out."
+      ],
+      "first_paragraph": 1563,
+      "last_paragraph": 1588
+    },
+    {
+      "title": "The Wrong Road",
+      "observation": "공작을 다시 만나는 대화에서 허크가 아는 농장 이름만 감춰 둔다.",
+      "rationale": "독자는 지명을 알고 사기꾼은 허크가 속은 줄 아는 정보 차이를 활용한다.",
+      "reader_expectation": "공작이 가리킨 방향으로 걸어간 허크는 언제 길을 바꿀까?",
+      "paragraphs": [
+        "First I moved the raft to a safe place and got some sleep. In the morning I put on my good clothes. I filled the canoe with rocks and sank it in shallow water where I could get it again. Then I went to town to find out about the Phelps farm.",
+        "Who should I meet but the duke, getting ready for another show. I cried about losing Jim and the raft. He stood there with his papers blowing about and nearly told me the truth. Then he sent me looking for Jim on a farm a good forty miles away.",
+        "He needed me out of the way till he’d finished that show. I thanked him and walked off looking as sad as I knew how. As soon as he couldn’t see me I turned back through the woods. I had the right name and a whole day ahead of me."
+      ],
+      "first_paragraph": 1589,
+      "last_paragraph": 1617
+    },
+    {
+      "title": "Someone Else’s Aunt",
+      "observation": "농장 길의 풍경을 개 짖는 소리로 줄이고 손님 이름이 나올 때까지 허크의 불안을 따른다.",
+      "rationale": "독자도 허크와 동시에 엉뚱한 환대의 이유를 알게 한다.",
+      "reader_expectation": "진짜 톰이 도착하기 전에 허크가 해야 할 일은 무엇일까?",
+      "paragraphs": [
+        "There was a sound round that farm like flies buzzing in an empty house. It made me lonesome right down to my toes. Then one dog came out and another and another. I stood perfectly still. Pretty soon there were enough noses round me to find anything I might have hidden.",
+        "A woman ran out, smiling all over. I’d got here at last! She sat me down and held both my hands. How was everybody at home? Why was I so late? I made up a little trouble with the boat. That gave me time to wonder who I was.",
+        "She called herself Aunt Sally. Good. One name settled. Then here came Uncle Silas from the landing, where he’d been looking for me. Aunt Sally wanted to surprise him. She hid me behind the bed. I was mighty willing to stay there till I found out a little more.",
+        "Out she pulled me and told him this was Tom Sawyer! Uncle Silas shook my hand. After that I could tell them every bit of news about the family. Then I heard a wagon coming. I offered to go meet my baggage. It might have the real Tom along with it."
+      ],
+      "first_paragraph": 1618,
+      "last_paragraph": 1670
+    },
+    {
+      "title": "One Boy Too Many",
+      "observation": "가짜 조카 둘의 장난 뒤에 사기단이 당한 군중 폭력을 짧게 남겼다.",
+      "rationale": "속임수를 즐기던 소년들이 구경거리의 대가를 깨닫는 지점을 만든다.",
+      "reader_expectation": "톰은 허크가 이미 자기 이름을 쓰고 있는 집에 어떻게 들어갈까?",
+      "paragraphs": [
+        "Tom took one look at me and begged me to get back in my grave. I let him feel my arm. When he believed I was alive I told him about Aunt Sally. Then I told him the part I thought would finish our friendship. I meant to help Jim escape. Tom wanted in!",
+        "I went back first. Pretty soon a strange boy arrived who thought he’d come to the wrong house. He lifted his hat to Aunt Sally as polite as a prince. They asked him to dinner. By and by he gave her a kiss. You should have seen her face.",
+        "She wanted to know how he dared. Why, he was Sid Sawyer, Tom’s brother, come along to surprise her! Now she wanted to kiss him herself. Tom held up a hand. She’d have to ask him first. I was glad he’d come. Keeping up with him was going to be work.",
+        "That night we went to warn the king and duke that folks knew their tricks. Too late. A crowd carried them past covered in hot tar and feathers. We walked home quiet. I’d wanted to get rid of those two worse than anything. Now I felt sick for them."
+      ],
+      "first_paragraph": 1671,
+      "last_paragraph": 1742
+    },
+    {
+      "title": "The Easy Way Out",
+      "observation": "짐이 갇힌 곳을 찾는 추리를 식사와 창의 판자로 좁히고 손을 잡는 재회를 남겼다.",
+      "rationale": "누군가의 자유가 걸린 문제를 톰이 놀이로 바꾸려는 징후를 보인다.",
+      "reader_expectation": "판자 하나만 떼면 되는데 톰은 왜 다른 방법을 찾을까?",
+      "paragraphs": [
+        "On the way Tom and I talked things over. He’d seen a man taking food to a little cabin. Good food, on a plate, with a piece of watermelon. You wouldn’t lock up a dog and take it watermelon. That sounded like a good piece of thinking to me.",
+        "Behind the cabin we found a high square window. Just one board nailed across it. We could pull the nails, get Jim’s chain off the bed, and be on the river tomorrow night. Tom said my plan would work. He said it like that was the worst thing about it.",
+        "Next day we went in with Nat, who brought the food. Nat wore little bunches of thread in his hair to keep witches away. Jim saw us beside his breakfast and called our names. Tom acted surprised. Had Nat heard something? Nat blamed those witches. That gave us a minute to talk.",
+        "We promised Jim we’d get him out. He was to pretend he didn’t know us till then. Jim squeezed our hands just as Nat came back. It did me good to feel that grip again. I only wished I could have told him exactly when we’d be leaving."
+      ],
+      "first_paragraph": 1743,
+      "last_paragraph": 1814
+    },
+    {
+      "title": "How to Make Trouble",
+      "observation": "탈옥 소설의 규칙을 사다리와 식사용 나이프 두 가지로 모았다.",
+      "rationale": "위험을 줄이는 허크와 위험을 꾸며 내는 톰의 목적 차이를 보인다.",
+      "reader_expectation": "식사용 나이프로 땅을 파면 짐은 언제 나올 수 있을까?",
+      "paragraphs": [
+        "We had nearly an hour before breakfast. We hid an armful of branches in the weeds for the work ahead. Tom was troubled. There were no guards to fight, hardly any locks to open. If we wanted a proper escape we’d have to make most of the trouble ourselves.",
+        "Take the rope ladder. Every famous prisoner had one sent to him inside a pie. I asked what Jim needed a ladder for. He was on the ground floor. Tom said he could put it away and leave folks wondering how in the world he’d used it.",
+        "That ladder had to be made out of sheets. I took a sheet and a white shirt off Aunt Sally’s line. I called it borrowing. Tom said prisoners had a right to steal things they needed. I wondered how far that right would go with a good ripe watermelon.",
+        "We sat down by the wall to talk about the tunnel. I knew where to get a pick and a shovel. Tom wanted two table knives. A fellow in a book had taken thirty-seven years to dig out with a knife. We could pretend we’d taken that long.",
+        "I figured if we spent thirty-seven years digging Jim would be old enough to come out and retire. Tom agreed to hurry a little. I slipped the knives into a bag. Three of them, in case we needed a spare. I reckon that was the easiest digging we did all day."
+      ],
+      "first_paragraph": 1815,
+      "last_paragraph": 1885
+    },
+    {
+      "title": "A Knife with a Handle",
+      "observation": "굴착 도구 이름을 바꾸는 농담에서 음식에 숨긴 쇠 조각으로 장면을 이었다.",
+      "rationale": "놀이의 규칙이 짐의 잠과 식사에 미치는 영향을 눈에 보이게 한다.",
+      "reader_expectation": "짐은 왜 이제 먹기 전에 포크로 음식을 찔러 볼까?",
+      "paragraphs": [
+        "A table knife will do fine work on butter. We weren’t digging through butter. Pretty soon both our hands were full of sore places. I handed Tom a pick. He said we could call it a knife. That was a great help. We got along splendid with our new knife.",
+        "The next night we got under the wall and up through the cabin floor. We woke Jim up gently. He was glad enough to see us and wanted to leave right away. Tom sat down to explain all the things a prisoner had to do before getting out.",
+        "We’d make pens from bits of metal and send them in with his dinner. The first one near cost Jim a tooth. After that he poked his food with a fork three or four times before every bite. He said he wished folks could just leave him in peace.",
+        "Nat was worried about the tricks those witches were playing. Tom said a special pie would drive them away. With Jim listening by the door, Tom told Nat to turn his back when we brought it so the magic would work. That settled how to get the ladder in. Now we only had to bake it."
+      ],
+      "first_paragraph": 1886,
+      "last_paragraph": 1920
+    },
+    {
+      "title": "Nine Spoons or Ten",
+      "observation": "없어진 살림살이 목록을 숟가락 다시 세기로 모으고 사다리 파이를 완성한다.",
+      "rationale": "숨기는 소년들과 찾아내는 샐리 사이에 계산이 어긋나는 재미를 만든다.",
+      "reader_expectation": "숟가락이 셀 때마다 달라지는 까닭을 샐리가 알아낼까?",
+      "paragraphs": [
+        "Tom slipped a spoon into Uncle Silas’s coat pocket to carry it out for us. At breakfast I had a mouth full of cornbread when Aunt Sally came looking for that shirt. I near choked. Then she asked about a missing spoon. I quit eating altogether.",
+        "Uncle Silas thought rats might have taken the candles. Maybe so, said Aunt Sally, but no rat had taken a spoon. Just then he pulled the spoon out of his pocket. He looked at it like he’d never seen one before. We’d have to get that spoon all over again.",
+        "Aunt Sally laid out the spoons to count them. I slipped one up my sleeve. Nine. Next time I put it back. Ten. Tom helped a little and pretty soon she wouldn’t have counted another spoon for all the money in the bank. We got ours.",
+        "We twisted strips of sheet into a rope and rolled it up flat. It took a heap of dough to cover it. I held the long handle over the fire while our pie baked. Jim got the ladder out all right. I don’t reckon anybody cared to eat the pie."
+      ],
+      "first_paragraph": 1921,
+      "last_paragraph": 1970
+    },
+    {
+      "title": "A Prisoner with Plenty to Do",
+      "observation": "죄수의 문장 설계와 동물 목록을 맷돌과 뱀과 꽃 이야기로 추렸다.",
+      "rationale": "탈출을 늦추는 상상력에 짐이 직접 반론을 내는 자리를 준다.",
+      "reader_expectation": "이미 밖으로 나온 짐이 다시 안으로 들어가야 하는 까닭은 무엇일까?",
+      "paragraphs": [
+        "Tom had more work for us. Every famous prisoner left a sad story on the wall and a fine picture to show what family he belonged to. While Jim and I rubbed the metal pens on bits of brick, Tom worked out a family history fit for a prince.",
+        "A wooden wall wouldn’t do. We found a big round stone for grinding tools. It was so heavy we had to get Jim out through the tunnel to help roll it round to the door. Then back he went and we worked on the stone with a nail and an iron bolt.",
+        "Now Jim needed company. Tom suggested a snake he could train to come when he called. Jim put up a hand. What if the snake came before he called? What if it came into his bed? Tom had read a great many books without finding a good answer to that.",
+        "There ought to be a flower, too. Jim could keep it alive with his tears. Jim said he had plenty of spring water. That wouldn’t do for Tom. I reckon if somebody had made Tom do half the work he’d have watered the flower himself easy enough."
+      ],
+      "first_paragraph": 1971,
+      "last_paragraph": 2036
+    },
+    {
+      "title": "An Invitation to Trouble",
+      "observation": "경고 편지 여러 통을 첫 쪽지와 구체적인 마지막 협박으로 나눴다.",
+      "rationale": "장난이 실제로 무장한 사람들을 부르는 과정에서 위험의 크기를 가늠하게 한다.",
+      "reader_expectation": "샐리가 편지에 적힌 대로 이웃에게 도움을 청하면 어떻게 될까?",
+      "paragraphs": [
+        "We caught some rats and spiders for Jim. The trouble was keeping them caught. One box came open in the house. When we got there Aunt Sally was standing on the bed telling us just what she thought of boys who collected things. Some snakes got loose, too.",
+        "Between the animals running over him at night and the writing and digging by day, Jim could hardly keep his eyes open. Then we heard Uncle Silas might advertise him in the papers down in New Orleans. We had to go. I figured even Tom could see that.",
+        "He could. Only the family had to be warned first. What glory was there in escaping when nobody tried to stop you? Tom wrote a letter with no name on it. At night I pushed it under the front door. I’d have been happier dropping it down a well.",
+        "The first warning scared them. A few more had them jumping at shadows. Then Tom wrote one last letter. A gang of dangerous men would come to take Jim that very night. The family had better get their friends together and wait with guns. He even put in the time."
+      ],
+      "first_paragraph": 2037,
+      "last_paragraph": 2064
+    },
+    {
+      "title": "Butter Under My Hat",
+      "observation": "버터가 녹는 기다림과 울타리 추격을 잇고 총상 뒤 결정을 짐에게 넘겼다.",
+      "rationale": "웃음을 주던 시간 끌기가 짐의 자유와 톰의 목숨을 동시에 위협하게 한다.",
+      "reader_expectation": "자유를 눈앞에 둔 짐은 총에 맞은 톰을 두고 떠날까?",
+      "paragraphs": [
+        "I was fetching bread and butter for the trip when I heard Aunt Sally coming. I hid the food under my hat. She took me into a room full of men with guns. I counted till I got too scared to count any more. They’d come early.",
+        "Something warm ran down my neck. Aunt Sally thought my brains were coming out. She pulled off my hat and there was supper, pretty well melted. She was so glad it was only butter she sent me straight to bed. I went straight out the window.",
+        "We got through the tunnel just as the men came in the cabin door. We crawled past them in the dark. Then Tom caught his trousers on the fence. A bit of wood broke off with a crack. Guns went off behind us. We ran all the way to the canoe.",
+        "On the raft Tom showed us a bullet hole in his leg. He was pleased as anything and wanted to sail on. Jim said he wouldn’t move without a doctor. Would Tom leave a wounded friend behind? Well then. Jim knew what staying might cost him. I went for help."
+      ],
+      "first_paragraph": 2065,
+      "last_paragraph": 2114
+    },
+    {
+      "title": "The Boy Who Didn’t Come Home",
+      "observation": "이웃들의 추측은 줄이고 창밖에서 지켜본 샐리의 밤으로 기다림을 그렸다.",
+      "rationale": "허크가 집에 남기로 한 선택과 짐이 섬에 남은 선택을 나란히 놓는다.",
+      "reader_expectation": "허크는 샐리와의 약속을 지키면서 두 친구의 안부를 알 수 있을까?",
+      "paragraphs": [
+        "I told an old doctor my brother had shot himself hunting on an island. He put a foot on the edge of the canoe and rocked it. Too small for two, he said. Off he went alone. I meant to wait a minute and fell asleep till morning.",
+        "I was looking for another boat when Uncle Silas found me. I said Sid was out after news and I’d slept waiting for him. Home we went. Aunt Sally hugged me, laughing and crying together. It was good to see her. I wished I’d brought two boys home.",
+        "Neighbors sat round that table telling how many robbers must have carried the stone into the cabin. Some figured there’d been a whole gang just to make the pie. Aunt Sally looked over at me. It seemed a fine time to get some fresh air.",
+        "By supper nobody had seen Sid. Uncle Silas went looking again. When I went up to bed Aunt Sally sat beside me and squeezed my hand. She had one boy missing already. Would I please stay home tonight? I said I would. I meant every word.",
+        "I couldn’t sleep for thinking about Tom and Jim. Twice I climbed down as far as the window to see how Aunt Sally was doing. First she was looking down the road. Later she was asleep with her head on her hand. I climbed back up to bed."
+      ],
+      "first_paragraph": 2115,
+      "last_paragraph": 2162
+    },
+    {
+      "title": "What the Doctor Saw",
+      "observation": "짐을 붙잡은 경위와 의사의 증언을 이어 놓고 톰은 뒤늦게 소식을 묻게 했다.",
+      "rationale": "독자는 자신을 구한 친구의 처지를 톰보다 먼저 알게 된다.",
+      "reader_expectation": "짐이 붙잡혔다는 사실을 들은 톰은 무엇을 털어놓을까?",
+      "paragraphs": [
+        "Next day a crowd came up the road. Tom lay on a mattress with a blanket over him. The doctor was there. So was Jim, with his hands tied and men holding him on both sides. Aunt Sally ran to Tom. I could see he was alive. He was sleeping.",
+        "Some men talked of hanging Jim. The doctor spoke up for him. He’d needed help getting the bullet out. Jim had come out of hiding and worked beside him all night, knowing he’d be caught. They quit shouting at Jim. They still locked him up in chains.",
+        "I kept close to the bed till Tom opened his eyes. How’d he get home? Where was the raft? He thought Jim had sailed away free. Before I could stop him he told Aunt Sally every bit of our grand escape, right down to the missing spoon."
+      ],
+      "first_paragraph": 2163,
+      "last_paragraph": 2204
+    },
+    {
+      "title": "The Secret Tom Kept",
+      "observation": "유언장과 폴리 이모의 등장으로 오해를 풀고 물 위의 집과 문명화 농담을 회수했다.",
+      "rationale": "짐이 감춘 사실과 톰이 감춘 사실의 차이를 돌아보며 허크의 목소리로 끝낸다.",
+      "reader_expectation": "짐은 떠내려온 집에서 허크가 무엇을 보지 않도록 막았을까?",
+      "paragraphs": [
+        "Aunt Sally told him Jim was locked up again. Tom sat right up in bed. They had to let him go! Miss Watson had died two months ago and set Jim free in her will. Tom had known all along. All that time Jim could have walked out the front door.",
+        "A voice at the door made me dive for cover. It was Aunt Polly, come to find out how her sister could have both Sawyer boys when Sid was home. She called me out from under the bed. She knew Tom and she knew me and she knew about that will, too.",
+        "Off came Jim’s chains. Tom gave Jim forty dollars for all his trouble. My own money was safe, Tom said. What about Pap? Jim told me at last. The dead man he’d kept me from seeing in that floating house was Pap. Well, Aunt Sally wants to take me in and make me civilized. I reckon I’ll head west before she gets started. I’ve tried that once already."
+      ],
+      "first_paragraph": 2205,
+      "last_paragraph": 2249
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 1,
+      "unit": 0,
+      "after": 0,
+      "reveal": "my old clothes and my old sugar barrel"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 2,
+      "unit": 0,
+      "after": 1,
+      "reveal": "I sat by the window"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 3,
+      "unit": 0,
+      "after": 2,
+      "reveal": "Tom Sawyer was waiting under the trees"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 1,
+      "unit": 1,
+      "after": 0,
+      "reveal": "He stood right between us"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 2,
+      "unit": 1,
+      "after": 1,
+      "reveal": "we looked down at the village lights"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 3,
+      "unit": 1,
+      "after": 2,
+      "reveal": "Tom read the rules from a paper"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 4,
+      "unit": 1,
+      "after": 3,
+      "reveal": "I climbed back through my window"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 1,
+      "unit": 2,
+      "after": 0,
+      "reveal": "I had a fishing line but no hooks"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 2,
+      "unit": 2,
+      "after": 1,
+      "reveal": "I asked Tom about the missing diamonds"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 3,
+      "unit": 2,
+      "after": 2,
+      "reveal": "I rubbed an old lamp and an iron ring"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 1,
+      "unit": 3,
+      "after": 0,
+      "reveal": "Nails made a cross in the left heel"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 2,
+      "unit": 3,
+      "after": 1,
+      "reveal": "Jim put his ear against it"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 3,
+      "unit": 3,
+      "after": 2,
+      "reveal": "There sat Pap himself"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 1,
+      "unit": 4,
+      "after": 0,
+      "reveal": "I opened a book about George Washington"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 2,
+      "unit": 4,
+      "after": 1,
+      "reveal": "He bit my one dollar"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 3,
+      "unit": 4,
+      "after": 2,
+      "reveal": "Pap made his mark on a paper"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 1,
+      "unit": 5,
+      "after": 0,
+      "reveal": "he caught me and took me up the river"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 2,
+      "unit": 5,
+      "after": 1,
+      "reveal": "Behind a blanket under the table"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 3,
+      "unit": 5,
+      "after": 2,
+      "reveal": "sat on the front of his boat"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 4,
+      "unit": 5,
+      "after": 3,
+      "reveal": "He fell down on his blankets"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 5,
+      "unit": 5,
+      "after": 4,
+      "reveal": "I sat behind a barrel with the old gun"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 1,
+      "unit": 6,
+      "after": 0,
+      "reveal": "I hid it under some hanging branches"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 2,
+      "unit": 6,
+      "after": 1,
+      "reveal": "I carried a sack of cornmeal to the canoe"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 3,
+      "unit": 6,
+      "after": 2,
+      "reveal": "a little trail of meal led to the lake"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 4,
+      "unit": 6,
+      "after": 3,
+      "reveal": "Pap passed so close I could almost touch him"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 5,
+      "unit": 6,
+      "after": 4,
+      "reveal": "I sat on a log looking across the black water"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 1,
+      "unit": 7,
+      "after": 0,
+      "reveal": "I ate the bread among the leaves"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 2,
+      "unit": 7,
+      "after": 1,
+      "reveal": "I stepped right into the warm ashes of a fire"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 3,
+      "unit": 7,
+      "after": 2,
+      "reveal": "I spent two hours up a tree"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 4,
+      "unit": 7,
+      "after": 3,
+      "reveal": "Jim cooked a big fish I caught"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 5,
+      "unit": 8,
+      "after": 0,
+      "reveal": "I gave him my word"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 6,
+      "unit": 8,
+      "after": 1,
+      "reveal": "He swam behind a floating log"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 7,
+      "unit": 8,
+      "after": 2,
+      "reveal": "He gave me a little smile"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 8,
+      "unit": 8,
+      "after": 3,
+      "reveal": "Jim sat up with a new answer"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 1,
+      "unit": 9,
+      "after": 0,
+      "reveal": "We spread our blankets on the floor"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 2,
+      "unit": 9,
+      "after": 1,
+      "reveal": "Jim covered him with old clothes"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 3,
+      "unit": 9,
+      "after": 2,
+      "reveal": "I took the canoe close along the quiet bank"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 1,
+      "unit": 10,
+      "after": 0,
+      "reveal": "Another snake had come looking for it"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 2,
+      "unit": 10,
+      "after": 1,
+      "reveal": "I practiced walking in a dress"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 3,
+      "unit": 10,
+      "after": 2,
+      "reveal": "I looked in through the window"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 1,
+      "unit": 11,
+      "after": 0,
+      "reveal": "I decided to keep my mouth shut"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 2,
+      "unit": 11,
+      "after": 1,
+      "reveal": "I tried to put thread through a needle"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 3,
+      "unit": 11,
+      "after": 2,
+      "reveal": "she dropped a little piece of metal into my lap"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 4,
+      "unit": 11,
+      "after": 3,
+      "reveal": "She packed me something to eat"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 5,
+      "unit": 11,
+      "after": 4,
+      "reveal": "We slipped away on the raft"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 1,
+      "unit": 12,
+      "after": 0,
+      "reveal": "Jim put a raised floor under our little shelter"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 2,
+      "unit": 12,
+      "after": 1,
+      "reveal": "We had several lovely quiet nights"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 3,
+      "unit": 12,
+      "after": 2,
+      "reveal": "We felt our way along the wet deck"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 4,
+      "unit": 12,
+      "after": 3,
+      "reveal": "I climbed into an upper bed"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 5,
+      "unit": 12,
+      "after": 4,
+      "reveal": "Jim had his eyes on the river"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 1,
+      "unit": 13,
+      "after": 0,
+      "reveal": "I cut the rope"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 2,
+      "unit": 13,
+      "after": 1,
+      "reveal": "We climbed back onto our raft"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 3,
+      "unit": 13,
+      "after": 2,
+      "reveal": "I got back in the little boat"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 4,
+      "unit": 13,
+      "after": 3,
+      "reveal": "went straight to sleep"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 1,
+      "unit": 14,
+      "after": 0,
+      "reveal": "We spent the afternoon in the woods"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 2,
+      "unit": 14,
+      "after": 1,
+      "reveal": "Jim shook his head"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 3,
+      "unit": 14,
+      "after": 2,
+      "reveal": "I gave it up"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 1,
+      "unit": 15,
+      "after": 0,
+      "reveal": "My hands shook"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 2,
+      "unit": 15,
+      "after": 1,
+      "reveal": "the stars were out"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 3,
+      "unit": 15,
+      "after": 2,
+      "reveal": "I lay down close beside him"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 4,
+      "unit": 15,
+      "after": 3,
+      "reveal": "I told Jim I was sorry"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 1,
+      "unit": 16,
+      "after": 0,
+      "reveal": "He trembled at the thought of freedom"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 2,
+      "unit": 16,
+      "after": 1,
+      "reveal": "He laid his coat in the canoe"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 3,
+      "unit": 16,
+      "after": 2,
+      "reveal": "put a gold piece on a board"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 4,
+      "unit": 17,
+      "after": 0,
+      "reveal": "Jim packed our things in bundles"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 5,
+      "unit": 17,
+      "after": 1,
+      "reveal": "Jim jumped over one side"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 6,
+      "unit": 17,
+      "after": 2,
+      "reveal": "I caught a floating plank"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 1,
+      "unit": 18,
+      "after": 0,
+      "reveal": "I pushed the door open a crack"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 2,
+      "unit": 18,
+      "after": 1,
+      "reveal": "He told me a riddle"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 3,
+      "unit": 18,
+      "after": 2,
+      "reveal": "I bet you can’t spell my name"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 4,
+      "unit": 19,
+      "after": 0,
+      "reveal": "I pressed down on the little china dog"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 5,
+      "unit": 19,
+      "after": 1,
+      "reveal": "I looked at her dark pictures"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 6,
+      "unit": 19,
+      "after": 2,
+      "reveal": "I took a pencil and tried"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 1,
+      "unit": 20,
+      "after": 0,
+      "reveal": "he spoke kindly to me"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 2,
+      "unit": 20,
+      "after": 1,
+      "reveal": "I asked what Harney had done to him"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 3,
+      "unit": 20,
+      "after": 2,
+      "reveal": "The men held guns between their knees"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 4,
+      "unit": 20,
+      "after": 3,
+      "reveal": "A slip of paper fell out"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 5,
+      "unit": 21,
+      "after": 0,
+      "reveal": "He nearly cried when he saw me"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 6,
+      "unit": 21,
+      "after": 1,
+      "reveal": "Jack gave me the news"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 7,
+      "unit": 21,
+      "after": 2,
+      "reveal": "I covered Buck’s face"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 8,
+      "unit": 21,
+      "after": 3,
+      "reveal": "we sat down to supper"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 1,
+      "unit": 22,
+      "after": 0,
+      "reveal": "We put out our fishing lines"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 2,
+      "unit": 22,
+      "after": 1,
+      "reveal": "I stopped them short"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 3,
+      "unit": 22,
+      "after": 2,
+      "reveal": "the younger one suggested they work together"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 4,
+      "unit": 23,
+      "after": 0,
+      "reveal": "He was really a duke"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 5,
+      "unit": 23,
+      "after": 1,
+      "reveal": "They shook hands"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 6,
+      "unit": 23,
+      "after": 2,
+      "reveal": "I kept my opinion to myself"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 1,
+      "unit": 24,
+      "after": 0,
+      "reveal": "the king picked out the softer bed"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 2,
+      "unit": 24,
+      "after": 1,
+      "reveal": "Our two guests played cards"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 3,
+      "unit": 24,
+      "after": 2,
+      "reveal": "He held it up and began to act"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 4,
+      "unit": 25,
+      "after": 0,
+      "reveal": "We found rows of rough benches"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 5,
+      "unit": 25,
+      "after": 1,
+      "reveal": "He passed his hat around"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 6,
+      "unit": 25,
+      "after": 2,
+      "reveal": "the duke showed us a paper he’d printed"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 1,
+      "unit": 26,
+      "after": 0,
+      "reveal": "They practiced with wooden swords"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 2,
+      "unit": 26,
+      "after": 1,
+      "reveal": "we put up our show bills"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 3,
+      "unit": 26,
+      "after": 2,
+      "reveal": "The houses stood up on tall posts"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 4,
+      "unit": 26,
+      "after": 3,
+      "reveal": "A muddy pig lay right in the street"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 5,
+      "unit": 27,
+      "after": 0,
+      "reveal": "Sherburn came out of his store"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 6,
+      "unit": 27,
+      "after": 1,
+      "reveal": "I slipped away from the window"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 7,
+      "unit": 27,
+      "after": 2,
+      "reveal": "A man brought a coil of rope"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 1,
+      "unit": 28,
+      "after": 0,
+      "reveal": "He stepped out on his porch roof"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 2,
+      "unit": 28,
+      "after": 1,
+      "reveal": "I slipped under the tent"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 3,
+      "unit": 28,
+      "after": 2,
+      "reveal": "I held tight to my seat"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 4,
+      "unit": 28,
+      "after": 3,
+      "reveal": "the duke painted a new sign"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 1,
+      "unit": 29,
+      "after": 0,
+      "reveal": "the duke bowed in front of the curtain"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 2,
+      "unit": 29,
+      "after": 1,
+      "reveal": "the duke hurried me round the corner"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 3,
+      "unit": 29,
+      "after": 2,
+      "reveal": "Jim wished we could find a country without kings"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 4,
+      "unit": 29,
+      "after": 3,
+      "reveal": "Jim sat with his head down"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 1,
+      "unit": 30,
+      "after": 0,
+      "reveal": "Jim wore blue paint and a white wig"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 2,
+      "unit": 30,
+      "after": 1,
+      "reveal": "I helped him with his bag"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 3,
+      "unit": 30,
+      "after": 2,
+      "reveal": "the king told the duke every detail"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 4,
+      "unit": 30,
+      "after": 3,
+      "reveal": "the king cried on the man’s shoulder"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 1,
+      "unit": 31,
+      "after": 0,
+      "reveal": "The king opened his arms to Mary Jane"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 2,
+      "unit": 31,
+      "after": 1,
+      "reveal": "they emptied the bag onto the floor"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 3,
+      "unit": 31,
+      "after": 2,
+      "reveal": "He added coins from his own pocket"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 4,
+      "unit": 31,
+      "after": 3,
+      "reveal": "He refused the king’s hand"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 5,
+      "unit": 31,
+      "after": 4,
+      "reveal": "She put the heavy bag into the king’s hands"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 1,
+      "unit": 32,
+      "after": 0,
+      "reveal": "Joanna questioned me about England"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 2,
+      "unit": 32,
+      "after": 1,
+      "reveal": "I put my hand on it"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 3,
+      "unit": 32,
+      "after": 2,
+      "reveal": "Joanna said she was sorry"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 4,
+      "unit": 32,
+      "after": 3,
+      "reveal": "I hid behind a curtain"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 5,
+      "unit": 32,
+      "after": 4,
+      "reveal": "I pulled the bag out"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 1,
+      "unit": 33,
+      "after": 0,
+      "reveal": "I slipped the bag inside the coffin"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 2,
+      "unit": 33,
+      "after": 1,
+      "reveal": "he whispered to the preacher"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 3,
+      "unit": 33,
+      "after": 2,
+      "reveal": "The man screwed the lid down tight"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 4,
+      "unit": 33,
+      "after": 3,
+      "reveal": "the king woke me up"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 5,
+      "unit": 33,
+      "after": 4,
+      "reveal": "They went away arguing"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 1,
+      "unit": 34,
+      "after": 0,
+      "reveal": "She sat crying over a folded dress"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 2,
+      "unit": 34,
+      "after": 1,
+      "reveal": "She laid her hand on mine"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 3,
+      "unit": 34,
+      "after": 2,
+      "reveal": "She told me to quit blaming myself"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 4,
+      "unit": 35,
+      "after": 0,
+      "reveal": "She shook my hand hard"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 5,
+      "unit": 35,
+      "after": 1,
+      "reveal": "I told them about a terrible sickness"
+    },
+    {
+      "chapterIndex": 28,
+      "pageNumber": 6,
+      "unit": 35,
+      "after": 2,
+      "reveal": "the auction began in the public square"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 1,
+      "unit": 35,
+      "after": 3,
+      "reveal": "The younger man had his arm in a sling"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 2,
+      "unit": 36,
+      "after": 0,
+      "reveal": "The doctor took me by the hand"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 3,
+      "unit": 36,
+      "after": 1,
+      "reveal": "The duke took the pen"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 4,
+      "unit": 36,
+      "after": 2,
+      "reveal": "what was marked on Peter’s chest"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 5,
+      "unit": 37,
+      "after": 0,
+      "reveal": "held me by the wrist"
+    },
+    {
+      "chapterIndex": 29,
+      "pageNumber": 6,
+      "unit": 37,
+      "after": 1,
+      "reveal": "Jim pulled me out"
+    },
+    {
+      "chapterIndex": 30,
+      "pageNumber": 1,
+      "unit": 37,
+      "after": 2,
+      "reveal": "The king let go of me"
+    },
+    {
+      "chapterIndex": 30,
+      "pageNumber": 2,
+      "unit": 37,
+      "after": 3,
+      "reveal": "I told Jim the whole story"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 1,
+      "unit": 38,
+      "after": 0,
+      "reveal": "Jim and I got uneasy"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 2,
+      "unit": 38,
+      "after": 1,
+      "reveal": "The little hut was empty"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 3,
+      "unit": 38,
+      "after": 2,
+      "reveal": "I got down on my knees"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 4,
+      "unit": 38,
+      "after": 3,
+      "reveal": "I tore it in two"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 5,
+      "unit": 39,
+      "after": 0,
+      "reveal": "I filled the canoe with rocks"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 6,
+      "unit": 39,
+      "after": 1,
+      "reveal": "He stood there with his papers blowing about"
+    },
+    {
+      "chapterIndex": 31,
+      "pageNumber": 7,
+      "unit": 39,
+      "after": 2,
+      "reveal": "I turned back through the woods"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 1,
+      "unit": 40,
+      "after": 0,
+      "reveal": "I stood perfectly still"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 2,
+      "unit": 40,
+      "after": 1,
+      "reveal": "held both my hands"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 3,
+      "unit": 40,
+      "after": 2,
+      "reveal": "She hid me behind the bed"
+    },
+    {
+      "chapterIndex": 32,
+      "pageNumber": 4,
+      "unit": 40,
+      "after": 3,
+      "reveal": "Uncle Silas shook my hand"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 1,
+      "unit": 41,
+      "after": 0,
+      "reveal": "I let him feel my arm"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 2,
+      "unit": 41,
+      "after": 1,
+      "reveal": "He lifted his hat to Aunt Sally"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 3,
+      "unit": 41,
+      "after": 2,
+      "reveal": "Tom held up a hand"
+    },
+    {
+      "chapterIndex": 33,
+      "pageNumber": 4,
+      "unit": 41,
+      "after": 3,
+      "reveal": "We walked home quiet"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 1,
+      "unit": 42,
+      "after": 0,
+      "reveal": "Tom and I talked things over"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 2,
+      "unit": 42,
+      "after": 1,
+      "reveal": "we found a high square window"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 3,
+      "unit": 42,
+      "after": 2,
+      "reveal": "Jim saw us beside his breakfast"
+    },
+    {
+      "chapterIndex": 34,
+      "pageNumber": 4,
+      "unit": 42,
+      "after": 3,
+      "reveal": "Jim squeezed our hands"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 1,
+      "unit": 43,
+      "after": 0,
+      "reveal": "We hid an armful of branches in the weeds"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 2,
+      "unit": 43,
+      "after": 1,
+      "reveal": "I asked what Jim needed a ladder for"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 3,
+      "unit": 43,
+      "after": 2,
+      "reveal": "I took a sheet and a white shirt"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 4,
+      "unit": 43,
+      "after": 3,
+      "reveal": "Tom wanted two table knives"
+    },
+    {
+      "chapterIndex": 35,
+      "pageNumber": 5,
+      "unit": 43,
+      "after": 4,
+      "reveal": "I slipped the knives into a bag"
+    },
+    {
+      "chapterIndex": 36,
+      "pageNumber": 1,
+      "unit": 44,
+      "after": 0,
+      "reveal": "I handed Tom a pick"
+    },
+    {
+      "chapterIndex": 36,
+      "pageNumber": 2,
+      "unit": 44,
+      "after": 1,
+      "reveal": "We woke Jim up gently"
+    },
+    {
+      "chapterIndex": 36,
+      "pageNumber": 3,
+      "unit": 44,
+      "after": 2,
+      "reveal": "he poked his food with a fork"
+    },
+    {
+      "chapterIndex": 36,
+      "pageNumber": 4,
+      "unit": 44,
+      "after": 3,
+      "reveal": "Jim listening by the door"
+    },
+    {
+      "chapterIndex": 37,
+      "pageNumber": 1,
+      "unit": 45,
+      "after": 0,
+      "reveal": "she asked about a missing spoon"
+    },
+    {
+      "chapterIndex": 37,
+      "pageNumber": 2,
+      "unit": 45,
+      "after": 1,
+      "reveal": "he pulled the spoon out of his pocket"
+    },
+    {
+      "chapterIndex": 37,
+      "pageNumber": 3,
+      "unit": 45,
+      "after": 2,
+      "reveal": "I slipped one up my sleeve"
+    },
+    {
+      "chapterIndex": 37,
+      "pageNumber": 4,
+      "unit": 45,
+      "after": 3,
+      "reveal": "I held the long handle over the fire"
+    },
+    {
+      "chapterIndex": 38,
+      "pageNumber": 1,
+      "unit": 46,
+      "after": 0,
+      "reveal": "rubbed the metal pens on bits of brick"
+    },
+    {
+      "chapterIndex": 38,
+      "pageNumber": 2,
+      "unit": 46,
+      "after": 1,
+      "reveal": "we worked on the stone"
+    },
+    {
+      "chapterIndex": 38,
+      "pageNumber": 3,
+      "unit": 46,
+      "after": 2,
+      "reveal": "Jim put up a hand"
+    },
+    {
+      "chapterIndex": 38,
+      "pageNumber": 4,
+      "unit": 46,
+      "after": 3,
+      "reveal": "Jim said he had plenty of spring water"
+    },
+    {
+      "chapterIndex": 39,
+      "pageNumber": 1,
+      "unit": 47,
+      "after": 0,
+      "reveal": "Aunt Sally was standing on the bed"
+    },
+    {
+      "chapterIndex": 39,
+      "pageNumber": 2,
+      "unit": 47,
+      "after": 1,
+      "reveal": "Jim could hardly keep his eyes open"
+    },
+    {
+      "chapterIndex": 39,
+      "pageNumber": 3,
+      "unit": 47,
+      "after": 2,
+      "reveal": "I pushed it under the front door"
+    },
+    {
+      "chapterIndex": 39,
+      "pageNumber": 4,
+      "unit": 47,
+      "after": 3,
+      "reveal": "Tom wrote one last letter"
+    },
+    {
+      "chapterIndex": 40,
+      "pageNumber": 1,
+      "unit": 48,
+      "after": 0,
+      "reveal": "I hid the food under my hat"
+    },
+    {
+      "chapterIndex": 40,
+      "pageNumber": 2,
+      "unit": 48,
+      "after": 1,
+      "reveal": "She pulled off my hat"
+    },
+    {
+      "chapterIndex": 40,
+      "pageNumber": 3,
+      "unit": 48,
+      "after": 2,
+      "reveal": "Tom caught his trousers on the fence"
+    },
+    {
+      "chapterIndex": 40,
+      "pageNumber": 4,
+      "unit": 48,
+      "after": 3,
+      "reveal": "Jim said he wouldn’t move without a doctor"
+    },
+    {
+      "chapterIndex": 41,
+      "pageNumber": 1,
+      "unit": 49,
+      "after": 0,
+      "reveal": "He put a foot on the edge of the canoe"
+    },
+    {
+      "chapterIndex": 41,
+      "pageNumber": 2,
+      "unit": 49,
+      "after": 1,
+      "reveal": "Aunt Sally hugged me"
+    },
+    {
+      "chapterIndex": 41,
+      "pageNumber": 3,
+      "unit": 49,
+      "after": 2,
+      "reveal": "Aunt Sally looked over at me"
+    },
+    {
+      "chapterIndex": 41,
+      "pageNumber": 4,
+      "unit": 49,
+      "after": 3,
+      "reveal": "squeezed my hand"
+    },
+    {
+      "chapterIndex": 41,
+      "pageNumber": 5,
+      "unit": 49,
+      "after": 4,
+      "reveal": "she was asleep with her head on her hand"
+    },
+    {
+      "chapterIndex": 42,
+      "pageNumber": 1,
+      "unit": 50,
+      "after": 0,
+      "reveal": "Tom lay on a mattress"
+    },
+    {
+      "chapterIndex": 42,
+      "pageNumber": 2,
+      "unit": 50,
+      "after": 1,
+      "reveal": "The doctor spoke up for him"
+    },
+    {
+      "chapterIndex": 42,
+      "pageNumber": 3,
+      "unit": 50,
+      "after": 2,
+      "reveal": "Tom opened his eyes"
+    },
+    {
+      "chapterIndex": 42,
+      "pageNumber": 4,
+      "unit": 51,
+      "after": 0,
+      "reveal": "Tom sat right up in bed"
+    },
+    {
+      "chapterIndex": 42,
+      "pageNumber": 5,
+      "unit": 51,
+      "after": 1,
+      "reveal": "She called me out from under the bed"
+    },
+    {
+      "chapterIndex": 43,
+      "pageNumber": 1,
+      "unit": 51,
+      "after": 2,
+      "reveal": "Tom gave Jim forty dollars"
+    }
+  ]
+}

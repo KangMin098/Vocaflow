@@ -2,7 +2,7 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import data from './classic-art.generated.json'
-import woodAlt from './wood-alt.json'
+import altCorrections from './classic-alt.json'
 import type { ClassicSource } from './classic-source'
 
 interface Placement {
@@ -25,10 +25,10 @@ type Edition = typeof data.editions[number]
 const stride = 102
 const altHash = (text: string) => createHash('sha256').update(text).digest('hex')
 
-// 원서의 이름 없는 인물을 Birdalone으로 잘못 부른 설명만 원본 해시에 묶어 교정한다.
-const corrections = new Map(Object.entries(woodAlt))
+// 원화는 보존하고 원문 대조로 확인한 설명 오류만 도서 ID와 원본 설명 해시에 묶어 교정한다.
+const corrections = new Map(Object.entries(altCorrections).map(([id, entries]) => [id, new Map(Object.entries(entries))]))
 function correctedAlt(bookId: string, hash: string) {
-  return bookId === '7a154ba3-57f1-45c6-b09a-d456bb5de9d1' ? corrections.get(hash) : undefined
+  return corrections.get(bookId)?.get(hash)
 }
 
 function pagesOf(edition: Edition) {

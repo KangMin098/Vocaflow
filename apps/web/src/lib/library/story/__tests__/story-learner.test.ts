@@ -182,6 +182,7 @@ const DEFAULT_RPC: Record<string, RpcHandler> = {
   story_reader_context: (args) => ok(contextData(Number(args?.p_unit_index ?? 0))),
   story_read_unit: (args) => ok(unitRow(Number(args?.p_unit_index))),
   story_unit_context_notes: (args) => ok({ release_key: args?.p_release_key, unit_index: args?.p_unit_index, notes: [] }),
+  story_unit_media: () => ok(null),
   story_unit_reading_supports: (args) => ok({ release_key: args?.p_release_key, unit_index: args?.p_unit_index, glosses: [], context_notes: [] }),
   story_record_position: (args) =>
     ok([
@@ -332,6 +333,24 @@ function reader(f: Fake, unitParam: string | string[] | undefined = undefined, r
 }
 
 describe('source caption reader media boundary', () => {
+  it('retries temporary media failures once for the same unit and respects a subsequent denial', async () => {
+    for (const allowed of [true, false]) {
+      const mediaRpc = vi.fn().mockReturnValueOnce(dbError('gateway unavailable')).mockReturnValue(
+        allowed ? ok({ release_key: RK, unit_index: 1, format: null, fps: null, attribution: null, cues: [], illustrations: [] })
+          : dbError('story:release_unavailable'),
+      )
+      const f = fake({ rpc: { story_unit_media: mediaRpc } })
+      const result = await reader(f, '1')
+      expect(result).toMatchObject(allowed ? { status: 'ready', unit: { media: { unitIndex: 1 } } }
+        : { status: 'unavailable', failure: { code: 'release_unavailable' } })
+      expect(mediaRpc).toHaveBeenCalledTimes(2)
+      expect(mediaRpc.mock.calls[0]).toEqual(mediaRpc.mock.calls[1])
+    }
+    const denied = fake({ rpc: { story_unit_media: () => dbError('story:release_unavailable') } })
+    await reader(denied, '1')
+    expect(rpcNames(denied).filter(name => name === 'story_unit_media')).toHaveLength(1)
+  })
+
   it('허가된 회차만 원서의 720 WebP로 연결하고 접근 철회 시 본문도 숨긴다', async () => {
     const hash = readerWebpEvidence('/reading-illustrations/a-christmas-carol/ch01-p01', 720).sha256
     const image = { asset_id: 'illustration-1', url: '/reading-illustrations/' + hash + '.webp',
@@ -339,7 +358,7 @@ describe('source caption reader media boundary', () => {
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co')
     try {
       const f = fake({ rpc: { story_unit_media: () => ok({ release_key: RK, unit_index: 1,
-        format: null, fps: null, attribution: null, cues: [], illustrations: [image] }) } })
+        format: null, fps: null, attribution: null, cues: [], illustrations: [image, { ...image, asset_id: 'illustration-2' }] }) } })
       expect(await reader(f, '1')).toMatchObject({ status: 'ready', unit: { media: {
         illustrations: [{ inherited: true, sha256: hash, url: expect.stringMatching(/^https:\/\/example\.supabase\.co\/.+-720\.webp$/) }],
       } } })

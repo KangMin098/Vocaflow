@@ -1,0 +1,1586 @@
+{
+  "schema": "classic-draft@1",
+  "bookId": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
+  "sourceHash": "bdc9c44947f403a3558e821a1f5c61159e16aae1cc17b040b65dfc25c4b26a37",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "Anne of Avonlea",
+  "hook": "Anne sat on the red stone step with a book of Latin poetry and the best of intentions. How long could she keep her mind on the page?",
+  "units": [
+    {
+      "title": "The Wrong Kind of Visitor",
+      "observation": "교사가 될 앤의 먼 미래 상상을 울타리를 넘는 이웃이 끊는다. 소문은 불규칙한 식사와 접시 두 사례로 줄였다.",
+      "rationale": "화난 어른을 상대로도 당황하고 발끈하는 예비 선생님의 성격을 먼저 보여 준다.",
+      "reader_expectation": "학생을 침착하게 대하겠다던 앤은 이웃의 화를 가라앉힐까?",
+      "paragraphs": [
+        "At sixteen and a half Anne Shirley had serious plans for that August afternoon. She would read Virgil in Latin. Instead she was forty years in the future, listening to a famous man thank her for being such a wonderful teacher. Back at Green Gables a little brown cow came running into the yard. Five seconds later a man jumped the fence. Anne jumped up too. This was her new neighbor, Mr. Harrison.",
+        "While Mr. Harrison got his breath back, Anne remembered what she’d heard about him. He lived alone except for a parrot and a boy who helped on the farm. According to John Henry, the boy, breakfast might come at almost any hour. On Mondays his mother sent him back to work with a basket of food. As for the dishes, Mr. Harrison saved them up for a rainy Sunday.",
+        "“Your cow’s been in my oats three times!” he shouted. “She’s walked all over the field!” Anne was sorry, but she did point out that the broken fence was on his side. “Why don’t you watch your cow instead of reading books, you little redhead?” That did it. “I’d rather have red hair than hardly any hair at all!” Mr. Harrison’s fingers might have counted the hairs on his head. For once he had no answer."
+      ],
+      "first_paragraph": 0,
+      "last_paragraph": 22
+    },
+    {
+      "title": "A Secret in Avonlea",
+      "observation": "젖소를 가둔 뒤 들키고 싶지 않은 이야기가 이미 이웃에게 알려졌음을 웃음으로 보여 준다. 새 교사의 소식으로 끝낸다.",
+      "rationale": "마을에 소식이 퍼지는 속도가 때로는 반가운 이유를 제시한다.",
+      "reader_expectation": "학교생활을 나눌 친구가 가까이 오면 앤의 걱정도 줄어들까?",
+      "paragraphs": [
+        "Anne was sorry almost at once. She knew what it felt like to be teased about your hair. And she could imagine how angry she’d be if a cow walked through her oats. “I promise you Dolly won’t do it again.” Mr. Harrison went off grumbling. Anne shut Dolly in the milking pen. “Marilla, please don’t tell Mrs. Lynde about this,” she begged the woman who’d brought her up.",
+        "In came Rachel Lynde. “I saw Mr. Harrison chasing your cow. Did he make much noise about it?” Anne and Marilla exchanged a smile. If you shut yourself in your room at midnight and gave a single sneeze, Mrs. Lynde would ask about your cold next morning. Now she had news of the children who’d be in Anne’s first class. One boy, Paul Irving, had even come from the United States.",
+        "Mrs. Lynde had her doubts about American boys. Anne was rather looking forward to meeting one. “And the school at Carmody has a new teacher,” Mrs. Lynde went on. “Priscilla Grant. Didn’t you know her at Queen’s?” “Priscilla Grant is coming here!” Anne’s face lit up. One of her own school friends, near enough to visit! Marilla smiled. For once Anne had no objection to the speed at which news traveled in Avonlea."
+      ],
+      "first_paragraph": 23,
+      "last_paragraph": 58
+    },
+    {
+      "title": "An Improvement in the Oat Field",
+      "observation": "마을 회관을 고치려는 큰 계획과 코앞의 울타리를 고치지 못한 사정을 나란히 놓았다. 어느 집 소인지는 관찰자의 추측으로 남겼다.",
+      "rationale": "소를 먼저 알아보았다고 믿는 앤이 왜 실수를 확인하지 않았는지 독자도 따라가게 한다.",
+      "reader_expectation": "돌리가 다시 나왔다면 닫힌 우리는 어떻게 된 걸까?",
+      "paragraphs": [
+        "As Anne and her best friend Diana Barry drove past the shabby village hall, they made plans. Their new club would make Avonlea a prettier place. “We’ll start with fresh paint,” Diana said. Anne could already see roses climbing the walls. On the way back from Carmody she saw something much less lovely. A brown Jersey cow stood in Mr. Harrison’s oats. “Dolly! Oh, my promise! Run, Diana! Get in front of her!”",
+        "Diana ran. Anne tried to run, but her wet skirt wrapped itself round her legs. Every time one girl got near enough to turn her, the cow ran in a circle and started again. At last they drove her toward the gap in the fence. Along the road came Mr. Shearer with Jim. “Well, Anne,” he called, “aren’t you sorry you didn’t sell me that cow last week?”"
+      ],
+      "first_paragraph": 59,
+      "last_paragraph": 81
+    },
+    {
+      "title": "A Very Expensive Cake",
+      "observation": "팔아 버린 소의 정체는 집에 돌아온 뒤에 밝히고 손에 쥔 돈과 사과 선물을 한 장면에 남겼다.",
+      "rationale": "제 손으로 문제를 해결했다고 믿은 기쁨이 책임져야 할 실수로 바뀐다.",
+      "reader_expectation": "엉뚱한 소를 판 돈과 케이크를 들고 가면 주인은 어떻게 나올까?",
+      "paragraphs": [
+        "“I’ll sell her to you right now!” said Anne. She was hot, wet and very tired of cows. Mr. Shearer paid her the twenty dollars he’d offered before. Jim led the cow away. That was that. Dolly would never get into Mr. Harrison’s oats again. At home Anne had her tea and went out to the milking pen. A familiar brown face looked out at her. Dolly was still inside.",
+        "“Marilla! I’ve sold Mr. Harrison’s cow!” For a moment Anne hoped the earth might open and take her in. It didn’t. She got her hat and the twenty dollars. In the kitchen she spotted a nut cake with pink icing. She’d made it for the club meeting. “I can always make another,” she told Marilla. She packed up the cake. Going next door had never felt like such a long journey."
+      ],
+      "first_paragraph": 82,
+      "last_paragraph": 103
+    },
+    {
+      "title": "Ginger Has an Opinion",
+      "observation": "앵무새가 주인의 모욕을 반복하게 하고 앤이 소를 바꿔 주겠다는 제안으로 사건을 수습한다.",
+      "rationale": "눈앞의 사람보다 더 거침없는 새를 통해 주인의 부끄러움과 바뀐 태도를 드러낸다.",
+      "reader_expectation": "돈 대신 돌리를 받은 해리슨은 케이크도 나눠 먹을까?",
+      "paragraphs": [
+        "Mr. Harrison saw Anne coming and hurried indoors. When at last she was sitting in a dusty chair, a parrot in a cage looked down at her. “What’s that little redhead doing here?” Mr. Harrison gave the bird a terrible look. “Pay no attention to Ginger. I got him from my brother. Sailors teach birds all sorts of nonsense.” Anne rather doubted that a sailor had taught Ginger those particular words.",
+        "“It’s about Dolly,” Anne began. She told him about the chase. “When I got home I found my own cow in our pen. So you see, Mr. Harrison, I sold your cow.” He sat perfectly still. Ginger began again and had to be carried out. Anne offered the twenty dollars or Dolly herself. Was there any chance he could forgive her? “Well,” he said at last, “I think I’d rather have the cow.”"
+      ],
+      "first_paragraph": 104,
+      "last_paragraph": 134
+    },
+    {
+      "title": "A Place at the Table",
+      "observation": "합의 뒤의 다과에서 설거지 농담을 되살리고 오래 걸린 방문을 기다린 마릴라의 시선으로 돌아온다.",
+      "rationale": "화를 내는 이웃도 차 한 잔 동안 친구가 될 수 있음을 생활 속 행동으로 보여 준다.",
+      "reader_expectation": "앤의 첫인상 중 끝까지 바뀌지 않은 것은 무엇일까?",
+      "paragraphs": [
+        "“And this,” said Anne, “is a cake.” Mr. Harrison thought it would be a pity to eat a cake like that alone. Soon Anne poured the tea while her neighbor cut generous slices. Even Ginger was back to watch. They talked about everything that was wrong with Avonlea and several things that were right. Anne offered to wash the dishes. No need, he said. He still had enough clean ones to last for weeks.",
+        "The sky was growing dark when Anne ran home. Marilla looked up in relief. Whatever had kept her so long? “We’ve been having tea! I think Mr. Harrison and I are going to be very good friends.” Anne had learned two important things. Never sell a cow until you know who owns it. And whatever people might say about the cleverness of birds, she did not like parrots."
+      ],
+      "first_paragraph": 135,
+      "last_paragraph": 158
+    },
+    {
+      "title": "A Teacher’s Promise",
+      "observation": "체벌에 대한 교육론을 세 친구의 토론과 앤과 길버트의 오래된 벌로 압축한다. 등교 전날의 자신감과 아침의 얼굴을 맞댄다.",
+      "rationale": "옳다고 생각하는 방식이 실제 교실에서 유지될지 질문을 남긴다.",
+      "reader_expectation": "한 아이도 때리지 않고 반 전체의 마음을 얻을 수 있을까?",
+      "paragraphs": [
+        "One evening Anne, Gilbert Blythe and Jane Andrews stopped at the fence by the Birch Path. All three were about to become teachers. Jane knew just what she’d do if a child wouldn’t behave. “Jane! You wouldn’t hit a pupil!” Anne cried. She meant to win her children over with kindness. “And what about the girls?” Jane asked. “Will you punish them by making them sit with the boys?”",
+        "Gilbert and Anne smiled at each other, a little shyly. Once a teacher had made Anne sit beside Gilbert as a punishment. How bitterly she’d hated him then! Jane noticed their smiles. Anne still meant to keep her promise, even after Mr. Harrison told her that people with hair like hers could have very quick tempers. For the last few days before school she had an excellent opinion of her own patience.",
+        "On the first morning of school Anne looked so pale that Marilla made her drink a cup of hot ginger tea. Anne wished it were a magic drink that could turn a frightened girl into a wise teacher. “Marilla, what if I fail?” “You’re likely to ask too much of yourself,” Marilla said. Anne took another sip. In a very short time a whole roomful of children would be looking at her for answers."
+      ],
+      "first_paragraph": 159,
+      "last_paragraph": 202
+    },
+    {
+      "title": "Across the Front Desk",
+      "observation": "첫 출석에서 기억하기 힘든 이름은 줄이고 폴의 표정과 귀뚜라미를 모는 아이를 나란히 둔다.",
+      "rationale": "말이 없어도 통하는 첫 제자와 예상 밖으로 손이 많이 가는 제자가 한 교실에 공존한다.",
+      "reader_expectation": "서로 웃어 준 두 사람에게는 무슨 공통점이 있을까?",
+      "paragraphs": [
+        "When Anne opened the schoolhouse door, rows of curious faces turned her way. How different the room looked from this end! She got the children started on their morning reading and tried to put her thoughts in order. There were some familiar faces, some entirely new ones and at least one boy who seemed to have decided against her already. Then her eyes came to a little fellow near the front.",
+        "Paul Irving was ten, though he looked younger. Brown curls fell over his forehead. There was something almost grown up about his dark blue eyes. Anne smiled, and a smile came back so bright that she felt they were old friends already. Then the business of school began. By the time she’d done sums, heard lessons and taken away a pair of trained crickets Morley Andrews was driving down the aisle, Anne’s head ached."
+      ],
+      "first_paragraph": 203,
+      "last_paragraph": 215
+    },
+    {
+      "title": "A Matter of Names",
+      "observation": "학부모 항의를 아이가 알려 준 자기 이름으로 받아넘기고 폴의 꽃이 앤의 첫날 평가를 바꾸게 했다.",
+      "rationale": "말의 크기보다 한 아이의 작은 마음이 오래 남는 짜임을 만든다.",
+      "reader_expectation": "아침에 두려워하던 일과 첫날 저녁 기억에 남은 일은 어떻게 다를까?",
+      "paragraphs": [
+        "After school Anne was trying to decide whether to cry here or at home when in swept a lady in a pale blue silk dress and a hat full of white feathers. Mrs. Donnell had a complaint. The family name was DonNELL, please. And why was Anne calling her boy Jacob? “He told me it was his name!” It was. But his mother had always liked the much grander name of St. Clair.",
+        "At the foot of the hill Paul Irving was waiting for her with a handful of rice lilies. He held them out rather shyly. Anne took the sweet little flowers. A few minutes ago she’d been wondering how anybody could stand forty years of teaching. Now she wanted very much to come back tomorrow. At her gate Mrs. Lynde was already asking the children what they thought of their new teacher."
+      ],
+      "first_paragraph": 216,
+      "last_paragraph": 232
+    },
+    {
+      "title": "A Fine Day for Asking",
+      "observation": "모금 순서를 길 위의 두 사람과 지난 회의로 재배치한다. 마을의 농담과 낡은 지붕이라는 실제 목표를 붙인다.",
+      "rationale": "좋은 뜻만으로는 이웃 모두가 반기지 않는다는 상황을 먼저 공유한다.",
+      "reader_expectation": "첫 번째 집에서 동아리 계획에 얼마를 보탤까?",
+      "paragraphs": [
+        "On a lovely September day Anne and Diana rode down a red island road behind a plump brown pony. The woods were full of music and the girls were perfectly happy. In a few hours they might feel quite different. They were going from house to house to ask people for money. Some neighbors already had strange ideas about the Avonlea Improvement Society. Would the club make them put lace curtains in the cows’ windows?",
+        "Nothing quite so grand had been suggested at the meeting in the Barrys’ front room. The village hall needed a new roof and fresh paint. Anne wrote down the vote. Everyone agreed. Now came the hard part. The members divided up the roads and set out in pairs to collect money. It was one thing to ask a roomful of friends to raise their hands. It was another to ask Miss Eliza Andrews to open her purse."
+      ],
+      "first_paragraph": 233,
+      "last_paragraph": 247
+    },
+    {
+      "title": "Two Coins from the Pasture",
+      "observation": "부정적인 언니와 웃음을 숨기는 동생의 바느질을 대비하고 길에서 내미는 동전의 출처를 남긴다.",
+      "rationale": "문전에서 거절당한 줄 알았던 모금이 어떻게 이뤄지는지 기다리게 한다.",
+      "reader_expectation": "누구도 모르게 준 돈까지 모이면 회관을 고칠 수 있을까?",
+      "paragraphs": [
+        "Eliza frowned over her sewing while her sister Catherine smiled over a piece of lace. Each time Eliza looked up, Catherine’s smile disappeared. Anne explained what the club hoped to do. Eliza had lived fifty-seven years to Anne’s sixteen and had very little hope of anybody improving Avonlea. By the time she finished explaining why, the girls were thankful to be out of the house and back behind their pony.",
+        "Suddenly somebody waved. Catherine came running across the field, calling for them to stop. She could hardly get her breath. “Here!” She pressed two little silver coins into Anne’s hand. “I’d give a whole dollar, but Eliza would notice if I took any more of my egg money.” Fifty cents! It felt like a fortune. How lucky it was that the pony hadn’t been in any particular hurry to get away."
+      ],
+      "first_paragraph": 248,
+      "last_paragraph": 268
+    },
+    {
+      "title": "What Five Dollars Bought",
+      "observation": "도움과 기부를 맞바꾸려다 생각을 바꾸는 장면을 살리고 아이를 자랑하는 아버지와 빈 주머니를 지키는 이웃을 붙였다.",
+      "rationale": "같은 요청에 사람들이 응하는 이유가 다르다는 모금의 재미를 살린다.",
+      "reader_expectation": "마을을 좋게 바꾸자는 말에 동의해도 지갑을 열지 않는 이유는 뭘까?",
+      "paragraphs": [
+        "Mr. Blair was alone in his kitchen, trying to make a cake for a visitor. Anne nearly offered to mix it if he’d give them something for the hall. Then she thought how mean it would be to bargain with a neighbor in trouble. Diana beat the eggs, Anne mixed the cake and Mr. Blair ran for supplies, his apron flying behind him. When they finished, he put his name down for four dollars.",
+        "“A dollar more than your biggest gift!” promised Lorenzo White at their last stop. Five dollars! After seven daughters he was so pleased with his new baby boy that he had to show them. Their delight was worth every penny to him. That evening Anne tried Mr. Harrison too. “But you said you liked our club!” “I do,” he said. “Just not quite as far down as my pocket.”"
+      ],
+      "first_paragraph": 269,
+      "last_paragraph": 295
+    },
+    {
+      "title": "A Name for School",
+      "observation": "앤의 개인 글쓰기를 길버트가 목격한 뒤 이름 때문에 벌어진 교실 이야기를 들려준다. 앤서니의 반감은 해결하지 않고 남긴다.",
+      "rationale": "아이마다 마음을 얻는 방식이 달라야 한다는 문제를 두 학생의 대조로 보여 준다.",
+      "reader_expectation": "제이컵에게 통한 방법이 앤서니에게도 통할까?",
+      "paragraphs": [
+        "“What’s wrong?” Gilbert stood at the open kitchen door. Anne had just given a great sigh. She hid her papers under a pile of schoolwork. “I’m trying to write down my thoughts. In my head they dance. On paper they stand still and look silly.” At school there was another problem. Anthony Pye thought a girl couldn’t teach. Nothing Anne tried had changed his mind. Gilbert asked about young Mr. Donnell.",
+        "“I kept him after school,” Anne said. “He wouldn’t answer to St. Clair. I explained that his mother had asked me to call him that. He thought it over and said I could. But if any of the boys tried it, he’d knock them flat.” Anne had to give him another little talk about that. Now she called him St. Clair, the boys called him Jake and everybody was happy."
+      ],
+      "first_paragraph": 296,
+      "last_paragraph": 316
+    },
+    {
+      "title": "Two for the Winter",
+      "observation": "쌍둥이를 당장 맡을 수 없는 친척 이야기와 앤의 어린 시절을 붙였다. 기쁨을 감추는 이유로 돌봄의 수고를 보인다.",
+      "rationale": "앤이 과거에 받았던 기회를 다른 아이에게도 주려 한다는 동기를 전달한다.",
+      "reader_expectation": "두 아이 중 돌보기 어려운 쪽이 오히려 도움이 더 필요할까?",
+      "paragraphs": [
+        "When Marilla came home from visiting Mary Keith, she hardly looked at her supper. Mary was very ill. Who would look after her six-year-old twins if she died? Their uncle couldn’t take them till spring. Mary wanted to know if they could spend the winter at Green Gables. Anne clasped her hands. “Oh, Marilla! Of course we’ll take them, won’t we?” Marilla looked as if she’d expected that answer.",
+        "“Dora seems quiet enough. But Davy!” “Then he needs us even more,” said Anne. She knew what it meant to be a child nobody wanted. “If we don’t take them, who will? It’s our duty, Marilla.” “I suppose we must.” Anne tried hard to hide her delight. There would be clothes to make and twice as much washing. It would never do to look too happy at the thought of somebody else’s duty."
+      ],
+      "first_paragraph": 317,
+      "last_paragraph": 330
+    },
+    {
+      "title": "Mr. Davy Keith",
+      "observation": "마차에서 식탁까지 데이비가 어른의 규칙에 질문하는 장면을 묶었다. 도라가 가만히 앉아 있는 모습을 반복해 대비한다.",
+      "rationale": "얌전한 아이와 착한 아이가 같은지 데이비의 말로 생각하게 한다.",
+      "reader_expectation": "신사가 되기를 미룬 아이는 다음에 무슨 규칙을 시험할까?",
+      "paragraphs": [
+        "From her window Mrs. Lynde saw Marilla coming back from Mary Keith’s funeral. Dora sat beside her, every curl in place. Davy reached for the pony and Marilla pulled him back. For ten miles she’d been trying to keep him still. “I promised Mother I’d be good,” he explained. “But can’t you be good moving about?” Then he gave Dora’s hair a pull to make the ride more interesting.",
+        "At the gate Anne knelt to welcome them. Dora stood still to be kissed. Davy threw both arms round Anne’s neck. “I’m Mr. Davy Keith!” he announced. He had a head full of yellow curls and two eyes that were always looking for something new to try. In the few minutes it took to get everybody inside, Anne could see why Marilla looked as if she’d walked the whole way home.",
+        "At supper Davy ate two pieces of cake and forgot to say thank you. When Marilla said there’d be no more, he leaned across the table and grabbed Dora’s piece of plum cake. “Davy!” Anne put on her best teacher’s voice. “Gentlemen don’t do things like that.” “I know. I’m not one.” Didn’t he want to be a gentleman? Davy thought about all the fun he’d miss. “I’ll wait till I’m grown up.”"
+      ],
+      "first_paragraph": 331,
+      "last_paragraph": 360
+    },
+    {
+      "title": "A Secret at Bedtime",
+      "observation": "예배 중 소동과 진흙 사건을 거쳐 침대에서 들려주는 사과 아닌 고백으로 끝낸다. 젖은 옷의 원인은 물펌프로 밝힌다.",
+      "rationale": "야단을 맞아도 사랑받는지 알고 싶은 아이가 솔직해지는 순간에 또 다른 웃음을 준다.",
+      "reader_expectation": "데이비가 어른의 말을 숨김없이 믿고 있는 걸까?",
+      "paragraphs": [
+        "On Sunday Davy washed his face because Anne said Paul Irving did it every day. At church he tried to decide which boy was Paul. Then he noticed the back of Lauretta White’s neck, right between her two long braids. Out of his pocket came a big furry caterpillar. Marilla saw it too late. In the middle of a prayer Lauretta began to scream. “It’s going farther down!”",
+        "Another afternoon the ladies of the church came to tea. Dora looked lovely in her best dress until Davy called her outside. When she came back, Dora stood dripping on Marilla’s new rug. Anne knelt beside her. “He dared me to walk on the fence. I fell in with the pig!” Davy had thought of a way to clean her up. He’d made her stand under the water pump, dress and all.",
+        "That evening Anne sat on Davy’s bed and held his hand. “Do you like me even a little when I’m bad?” Of course she did. Davy put his face against her shoulder. Now he had a secret to share. “I put a toad in Marilla’s bed. You can take it out. But wouldn’t it be fun to leave it?” It took Anne several tries with a shovel to carry that toad downstairs."
+      ],
+      "first_paragraph": 361,
+      "last_paragraph": 394
+    },
+    {
+      "title": "The Rest of the Truth",
+      "observation": "있는 대로 말한다는 이웃에게 장점도 사실이라고 반박한다. 어둠의 위치를 묻는 데이비는 다음 우물 소동으로 잇는다.",
+      "rationale": "어른이 무심코 던진 설명을 아이가 그대로 시험한다는 점을 미리 보여 준다.",
+      "reader_expectation": "말 한마디가 예상 밖의 결과를 낳는 일은 또 어디에서 생길까?",
+      "paragraphs": [
+        "One November evening Anne sat with Mr. Harrison on the front steps of his house. He was proud of always telling the truth. “Only the unpleasant half,” Anne said. “You’ve told me a dozen times that my hair is red. You’ve never once told me I have a nice nose.” He folded his arms and smiled. “I thought you knew.” “I know about the hair too!”",
+        "Davy wanted to know where the dark went when the sun came up. Anne told him it went round to the other side of the world. That gave him an idea. Perhaps you could reach it through a deep enough hole. For the fourth time that day he leaned over the well. Marilla caught him by the back of his clothes. She had sewing to do. When was she supposed to find time for it?"
+      ],
+      "first_paragraph": 395,
+      "last_paragraph": 419
+    },
+    {
+      "title": "Ten Numbers Apart",
+      "observation": "페인트 번호를 전한 부자의 진술이 다르다는 점을 살리고 누가 틀렸는지 확정하지 않는다. 지붕과 벽을 나누어 평가한다.",
+      "rationale": "도저히 고칠 수 없는 일에서 이웃이 찾아낸 위로가 앤이 지적했던 나머지 진실이 된다.",
+      "reader_expectation": "이웃들은 실수한 사람보다 바뀐 회관에 먼저 익숙해질까?",
+      "paragraphs": [
+        "Mrs. Lynde went to see the newly painted hall. Within hours the news had traveled all over Avonlea. Gilbert found his friends gathered under the bare willows by the Green Gables gate. “Blue!” cried Jane. “They’ve painted it bright blue!” The club had ordered green, number 147. John Andrew said he’d passed that number on to his father. Mr. Pye was just as sure he’d heard 157. The painter had simply opened the cans.",
+        "There stood the hall among the dark trees, with blue walls and a red roof. “Every village on the island will laugh at us,” Anne said. Mr. Harrison pointed out that at least the roof was fixed. “Most colors get uglier as they fade. That blue’s as ugly as it can get. Every year it’s bound to look better.” Anne had to admit it was one way of looking at the matter."
+      ],
+      "first_paragraph": 420,
+      "last_paragraph": 438
+    },
+    {
+      "title": "A Quiet Day",
+      "observation": "나뭇길에서 느낀 평온을 짧게 끊고 우물과 공구 창고를 나란히 놓았다. 여동생을 찾기 전 데이비의 표정이 먼저 보인다.",
+      "rationale": "심각한 결과를 예상하는 어른과 놀이로 여기는 아이의 차이를 하나의 수색으로 경험한다.",
+      "reader_expectation": "도라는 무사해도 앤의 마음을 아프게 한 일은 무엇일까?",
+      "paragraphs": [
+        "One afternoon Anne walked slowly home, a schoolbook under her arm. The white trunks of the birches stood out against the fallen leaves. What a peaceful November! Nobody had fought about St. Clair’s name today. Even Davy had been wonderfully good lately. Perhaps she really was getting the hang of looking after children. She reached the yard and saw Marilla’s face. Something had gone terribly wrong.",
+        "“Anne! Dora’s missing!” Davy swung on the gate. No, he hadn’t seen his sister. “Maybe she fell in the well.” They searched it in terror. No Dora. Had she gone to visit Ginger? Anne ran next door. The house was locked, but a sound came from Mr. Harrison’s little tool shed. Inside sat a cold, hungry child. “Davy brought me here and shut the door. I couldn’t get out!”"
+      ],
+      "first_paragraph": 439,
+      "last_paragraph": 479
+    },
+    {
+      "title": "How Big Is a Lie?",
+      "observation": "말썽보다 거짓말에 실망하는 앤과 뜻보다 단어 크기를 따지는 데이비를 대조한다. 기도에 관한 반론은 밤까지 미뤘다.",
+      "rationale": "가르치는 말과 아이가 받아들이는 말 사이의 어긋남을 보며 신뢰에 필요한 설명을 생각하게 한다.",
+      "reader_expectation": "데이비가 어른의 말에서 거짓을 발견했다고 생각한 이유는 뭘까?",
+      "paragraphs": [
+        "Davy stood with his hands behind his back. Anne sat by the west window. He gave her a little look that seemed to say they could still laugh about the joke, even if he had to go to bed for it. “You knew where she was and told us you didn’t,” Anne said. The tears came into her eyes. Davy ran across the room, threw himself into her lap and began to cry too.",
+        "“What’s a falsehood?” Davy asked through his tears. “Do you mean a whopper?” Anne raised a finger. She’d rather he said falsehood. “Why? Whopper’s just as big a word!” They had a long talk about telling the truth. Nobody had ever quite explained it to Davy before. He promised he’d give up telling lies, though he was sorry to lose something that came in so handy. That night he had another question.",
+        "“Marilla said something awful would happen if I didn’t say my prayers. I stopped for a week to see. Nothing happened! Was she telling a whopper?” Anne bent over the end of his bed. “Something awful did happen. Today you told a lie.” Davy hugged his knees. “I thought it would be something exciting.” Downstairs Marilla wondered why Anne loved him so much. “Because he needs us,” Anne said."
+      ],
+      "first_paragraph": 480,
+      "last_paragraph": 529
+    },
+    {
+      "title": "Letters to Miss Shirley",
+      "observation": "편지 과제를 받은 아이들의 글 중 베껴 쓴 연애편지와 폴의 상상 항해를 골랐다.",
+      "rationale": "남의 말을 그대로 옮긴 글과 지어냈지만 자기 세계를 보여 주는 글을 구분한다.",
+      "reader_expectation": "앤이 아이들의 글에서 찾은 것은 정확한 사실뿐일까?",
+      "paragraphs": [
+        "“Jane says teaching is always the same,” Anne wrote to an old school friend. “I wish she could read my pupils’ letters!” She’d asked the children to write about anything they liked. Quiet little Annetta Bell had sent her a grand letter of love. Anne asked her about it after class. Annetta had never written a letter before. She’d copied one a young man had sent her mother years ago. Mother hadn’t married him.",
+        "Then there was Paul’s letter. Down by the sea he had friends nobody else knew. Two sailors, twins, came to meet him on the rocks. One evening the older twin took him to the sunset in a boat that shone like the inside of a shell. They were away for ages. Or so Paul thought. His friend said only a few minutes had passed. Time was different in the land of the sunset."
+      ],
+      "first_paragraph": 530,
+      "last_paragraph": 572
+    },
+    {
+      "title": "A Day of Broken Promises",
+      "observation": "치통과 부서진 석판에서 시작한 짜증이 꾸러미 오판과 체벌로 커지게 했다. 아이의 뒤바뀐 반응과 앤의 후회를 함께 남겼다.",
+      "rationale": "아이의 호의를 벌이 옳았다는 결론으로 연결하지 않고 교사가 끝까지 남기는 의문을 따라가게 한다.",
+      "reader_expectation": "원하던 신뢰를 얻었는데도 앤은 왜 마음껏 기뻐하지 못할까?",
+      "paragraphs": [
+        "A tooth had kept Anne awake all night. At school the stove smoked, the room was cold and every pencil seemed to squeak. Barbara Shaw came up with a sum and fell over the coal bucket. Her slate broke. Coal rolled everywhere. Anne stood with one hand against her swollen cheek. “If you can’t walk without falling, stay in your seat!” Barbara went back in tears. Never before had Anne spoken to her like that.",
+        "Then St. Clair passed Joe a parcel wrapped in the familiar paper from the cake shop. “Throw those cakes into the stove!” Joe tried to explain. Anne wouldn’t listen. There was a bang inside the stove. Then another. Fireworks! Wheels of fire spun across the room. Children climbed onto desks. One girl fainted. Joe stood frozen. St. Clair laughed so hard he could hardly sit up. The cakes had been fireworks all along.",
+        "After lunch Anne reached into her desk for chalk and a mouse jumped out. Anthony Pye laughed. He’d put it there. Anne lost her temper and struck him with her wooden pointer. The look of disappointment on Paul’s face stayed with her. At home she cried over her broken promise. Next morning Anthony offered to carry her books. At last he respected her, he said later, because she could hit as hard as a man. It wasn’t how she’d hoped to win him."
+      ],
+      "first_paragraph": 573,
+      "last_paragraph": 629
+    },
+    {
+      "title": "A Birthday in May",
+      "observation": "늦은 생일을 정하는 앤의 논리와 연못 이름을 뽑는 친구들의 규칙을 짝지었다.",
+      "rationale": "상상하기를 즐기는 인물과 친구들의 취향 차이를 실제 이름을 고르는 과정으로 보여 준다.",
+      "reader_expectation": "이름을 붙이기도 전에 이미 주인이 있었던 정원을 발견하면 어떨까?",
+      "paragraphs": [
+        "“Come and help me celebrate my birthday on Saturday,” Anne told Diana. They sat on a mossy log that made a little bridge over the brook. “But your birthday was in March!” “I know. I’ve always wanted to be born in May, with the violets. I can’t change my birthday, but I can choose when to celebrate it.” Priscilla and Jane would join them. They’d spend the whole day getting to know spring.",
+        "In the woods on Saturday they came upon a round pool as clear as glass. Everybody wanted to name it. “Birch Pool,” suggested Diana. “Crystal Lake,” said Jane. They wrote the choices on little pieces of bark and drew one. Jane won. It was a rather small lake, and by summer it would be full of ferns. Beyond it they climbed a steep hill and found a garden without a house."
+      ],
+      "first_paragraph": 630,
+      "last_paragraph": 677
+    },
+    {
+      "title": "Roses for Hester",
+      "observation": "헤스터의 이야기를 꽃밭에 누운 마지막 모습으로 좁힌다. 이튿날 같은 정원의 꽃을 묘지에 놓는 행동을 이어 준다.",
+      "rationale": "오래전에 사라진 집과 여전히 피는 꽃의 차이로 기억이 지속되는 방식을 느끼게 한다.",
+      "reader_expectation": "앤이 시라고 부른 풍경에서 제인은 무엇을 봤을까?",
+      "paragraphs": [
+        "“Hester Gray’s garden!” Diana knew the story from her mother. Hester had come here from a noisy city. Her husband Jordan made this garden for her. When she grew too ill to walk, he carried her outside every day. One morning he covered her with roses. She smiled at him and closed her eyes forever. Anne wiped her eyes. The little house had been moved away long ago. Every spring the flowers came back.",
+        "At their picnic by the brook Anne pointed to a place where a sunbeam fell across a log. “Isn’t that a beautiful poem?” “A picture,” Jane corrected her. “Poems have lines and verses.” Anne drank from a cup made of bark. It leaked, but it seemed right for the day. From that spring on, whenever she visited Matthew’s grave, she brought flowers for Hester too."
+      ],
+      "first_paragraph": 678,
+      "last_paragraph": 707
+    },
+    {
+      "title": "A Word for Jam",
+      "observation": "시력 호전 소식에 정교한 일은 어려운 상태를 남기고 자선 행사에 빌릴 접시 이야기를 넣었다. 데이비가 잘못 끊어 읽은 교리 문답은 쉬운 말로 풀었다.",
+      "rationale": "보존한다는 동사와 잼이라는 명사의 소리가 겹치는 재미를 아이의 관심사로 설명한다.",
+      "reader_expectation": "잼보다 더 달콤한 말로 동네 사람들을 설득할 수 있을까?",
+      "paragraphs": [
+        "“What did the eye doctor say?” Rachel asked as Anne walked home with the mail. Good news! He no longer expected Marilla to go blind, though she’d never be able to read much or do fine sewing again. Rachel was busy planning a meal to raise money for the church. Could Anne borrow some lovely old dishes for it? At home somebody else was interested in what was on the table.",
+        "Davy had been helping himself to a jar of plum jam meant for visitors. Now he had a question about his Sunday lesson. The book said God made them and kept them safe. The word for keeping them safe was “preserves.” Davy had put two words together and got “makes preserves.” “That’s just a holy way of saying he makes jam!” he explained. Marilla looked very serious. Anne had to hide her smile."
+      ],
+      "first_paragraph": 708,
+      "last_paragraph": 741
+    },
+    {
+      "title": "An Offer for the Fence",
+      "observation": "동네가 얻은 실제 변화 뒤에 새 광고 계획을 끼워 넣었다. 앞서 실패했던 파란 페인트를 반론으로 되돌린다.",
+      "rationale": "무엇이 마을을 더 살기 좋게 만드는지 생각하면서 개인의 이익과 나란히 보게 한다.",
+      "reader_expectation": "손해를 보게 될 사람에게 어떤 설득이 통할까?",
+      "paragraphs": [
+        "All over Avonlea people were busy with the club’s spring plans. Neighbors were clearing the roadside by Mr. Spencer’s farm and putting down grass seed. At the crossroads Anne’s flowers stood safely in the middle of a little green triangle. No cow had eaten them yet. The members gathered to talk about trees and a fence for the school. They were just getting started when Gertie Pye had something to say.",
+        "Gertie threw up her hands. “I’ve just heard something perfectly awful!” Judson Parker planned to rent out his long fence on the road to Newbridge. A company would pay him to cover it with advertisements for medicine. Half a mile of pills! Nobody cared to talk about trees after that. The club decided to send Anne, Jane and Diana to ask Mr. Parker to change his mind.",
+        "Anne made her best speech. Jane and Diana added everything they could think of. Mr. Parker shrugged. Why should he turn down good money? “But I’ll do one thing for you,” he said. “I’ll tell them to use pretty colors. Red and yellow, perhaps. No blue. We know how you feel about blue.” The girls left wishing they’d never mentioned the hall. In a few days the whole village was angry with him. He didn’t mind a bit."
+      ],
+      "first_paragraph": 742,
+      "last_paragraph": 769
+    },
+    {
+      "title": "What Anne Heard",
+      "observation": "대출 증서를 돌려받는 현장을 먼저 보여 주고 침묵을 거래로 삼지 않는 앤의 입장을 분명히 했다. 당사자의 해명은 검증 없이 인용한다.",
+      "rationale": "기대한 결과를 얻어도 수단을 불편하게 여기는 마음을 살린다.",
+      "reader_expectation": "앤이 소문을 퍼뜨릴 뜻이 없었다면 울타리 계획은 왜 바뀌었을까?",
+      "paragraphs": [
+        "One evening Anne came round a bend under the trees and heard two men talking. Jerry Corcoran held out a piece of paper. It was a promise Mr. Parker had signed to pay for some farm tools. “Vote for Amesbury,” Jerry offered, “and you can have this back.” Mr. Parker took it with a grin. Then both men saw Anne. She went on her way with her nose a little higher than usual.",
+        "Mr. Parker drove up beside her. Would she like a ride? No, thank you. He’d decided against the advertisements, he said. Perhaps she needn’t mention what she’d heard. “I wasn’t going to tell anybody in any case.” Anne wouldn’t trade her silence for a fence. He claimed he’d only been testing Jerry. The club was delighted with the news about the road. Anne was less sure what to think of her success."
+      ],
+      "first_paragraph": 770,
+      "last_paragraph": 783
+    },
+    {
+      "title": "People of the Shore",
+      "observation": "매슈와 어머니를 기리는 두 방문을 합치고 폴의 잠긴 서랍과 바닷가 상상 친구 이야기를 잇는다. 대학은 아직 결정할 수 없는 일로 둔다.",
+      "rationale": "같은 상실을 다른 방식으로 겪은 두 사람이 각자 지닌 상상의 힘을 알아보게 한다.",
+      "reader_expectation": "폴의 아버지가 아들이 가장 좋아할 거라고 생각한 선물은 무엇일까?",
+      "paragraphs": [
+        "After the last day of school before the holidays, Anne went to visit Matthew’s grave. He was the gentle man who’d first brought her to Green Gables. Paul was waiting. He had flowers to put on his grandfather’s grave for Grandma. In his other hand Paul held white roses. “These are for my little mother. She died three years ago today. Her grave’s too far away.” Anne could hardly remember her own mother. How glad she was that Paul could talk about his.",
+        "As they walked up the sunny hill, Paul had a mystery for her. His birthday was next week. His father had written that he was sending the very thing Paul would like best. “I believe it’s here already. Grandma’s locked the drawer in the bookcase. She never did that before!” Did Anne think he might guess? She asked instead about the people who lived among the rocks by the sea.",
+        "On the way to the graveyard Anne imagined them walking hand in hand along the shore. “Could I see your rock people?” Anne asked. “No. Only I can see mine. But you could see people of your own. You’re one of that kind.” Anne counted it a very fine thing to be. Later Mrs. Allan asked if she’d ever get to college. Anne wasn’t sure. There was so much to keep her here. She could still find whole worlds on a walk with Paul."
+      ],
+      "first_paragraph": 784,
+      "last_paragraph": 834
+    },
+    {
+      "title": "Somewhere Upstairs",
+      "observation": "데이비가 들은 천국의 위치와 앤이 받은 방문 소식을 대비했다. 상상에 빠지는 두 사람의 표정을 대사로 풀었다.",
+      "rationale": "아이의 엉뚱한 말을 웃던 앤도 유명 작가의 소식 앞에서는 어린 독자가 된다.",
+      "reader_expectation": "소설을 쓴 작가도 작품 속 주인공처럼 행동할까?",
+      "paragraphs": [
+        "Anne had a letter on her lap and could hardly take her eyes off it. Davy knelt on the leather sofa and pointed at the ceiling. “I don’t want to go to heaven. It’s in Simon Fletcher’s attic. I don’t like Simon.” Anne covered her mouth. Milty Boulter had explained it all on the way home from Sunday school. Milty, Davy said, was wonderful at explaining things. Even when he knew nothing about them.",
+        "By the time Marilla came in, Anne had managed to get heaven out of the attic. Now for her own news. “A letter from Priscilla! Charlotte Morgan is on the island! If it’s fine on Thursday, Priscilla’s bringing her here for dinner!” Mrs. Morgan had written some of the books Anne and Diana loved best. Marilla rested her chin on one hand. “I expect she’s a good deal like other people.”"
+      ],
+      "first_paragraph": 835,
+      "last_paragraph": 854
+    },
+    {
+      "title": "Fit for a Heroine",
+      "observation": "방문 준비의 규모를 두 수탉과 코의 주근깨로 보여 준다. 앤이 독자로서 배운 완벽한 여주인공의 조건을 기억시킨다.",
+      "rationale": "실제 준비에 동원되는 수고를 알고 다음 날 일의 어긋남을 기대하게 한다.",
+      "reader_expectation": "주인공들이 겪지 않는 실수를 앤도 피할 수 있을까?",
+      "paragraphs": [
+        "Anne had no intention of showing off. A nice simple dinner would do. She looked out at the two white roosters in the yard. She’d been fond of them since the day they’d come out of their shells. If they had to end up on the dinner table, what greater honor could there be than feeding Mrs. Morgan? John Henry would have to help. Anne couldn’t bring herself to do that part.",
+        "In the hammock under the willow Anne touched the freckles on her nose. Mrs. Morgan’s heroines never had freckles. Diana could hardly see them, she said. Perhaps a little lemon juice would help. They’d both wear white, of course. In the books the girls in white always knew exactly what to say. They never got into trouble. Anne hoped a little of that luck might come with the dresses."
+      ],
+      "first_paragraph": 855,
+      "last_paragraph": 876
+    },
+    {
+      "title": "The Empty Place",
+      "observation": "장미 봉오리의 의미와 초대한 손님들을 식탁에 모으고 두 사람의 지각은 수프의 상태로 잰다. 빌린 접시를 놓는 위치를 기억시킨다.",
+      "rationale": "기다리느라 놓친 것들이 이후 사고의 원인이 되도록 복선을 깐다.",
+      "reader_expectation": "정오가 지나도 손님이 오지 않으면 완벽한 식사는 어떻게 될까?",
+      "paragraphs": [
+        "On Thursday morning Diana put the last roses in place while Anne carried in a bowl of white flowers as round as snowballs. Even the serious old sitting room looked ready for a party. At dinner everybody would find a rose on the table. Only Mrs. Morgan would have a whole bunch of little rosebuds. Would she guess why? They’d named the flowers after one of her stories, The Rosebud Garden.",
+        "By half past twelve Miss Stacy and the Allans had arrived. Anne and Diana, both in white, waited at the gate. The lane stayed empty. Inside, Anne showed the guests the lovely blue and white plate she’d borrowed from Miss Barry for the church supper. Then she put it down on a step of the stairs and hurried back to the kitchen. The soup was perfect. It couldn’t stay perfect forever."
+      ],
+      "first_paragraph": 877,
+      "last_paragraph": 903
+    },
+    {
+      "title": "Two Pies and Three Spoons",
+      "observation": "손님을 기다리다 망친 파이는 실수와 불복종을 구분하는 마릴라의 판단을 살렸다. 설탕은 같은 질문을 세 번 돌리는 구조로 정리했다.",
+      "rationale": "혼나는 아이와 세 어른의 실수를 나란히 보여 주어 웃음을 만든다.",
+      "reader_expectation": "아무도 탓하기 어려운 실수가 또 남아 있을까?",
+      "paragraphs": [
+        "A crash brought them running. There was Davy on the table with yellow filling down his shirt and two ruined lemon pies under him. He’d climbed up after Marilla had told him not to. “It was an accident!” “You didn’t climb up by accident,” Marilla said. Upstairs he must go. Davy had one last request. Since the pies were spoiled anyway, could he take some of the pieces with him?",
+        "At last they had to serve dinner without their two special guests. Anne tasted the peas and made a face. “Diana, did you put sugar in these?” “One spoonful. Don’t you like it?” “But I put one in too!” Marilla looked at the bowl. She’d been quite sure Anne would forget the sugar, so she’d put in a third. The guests heard laughter coming from the kitchen. Nobody ever told them why."
+      ],
+      "first_paragraph": 904,
+      "last_paragraph": 933
+    },
+    {
+      "title": "The Step She Forgot",
+      "observation": "소라가 떨어진 곳에 접시를 놓았던 앤이 자기 몫의 책임을 인정하게 한다. 작가가 못 온 이유와 내일의 소풍을 연결했다.",
+      "rationale": "하루를 망친 아쉬움과 다음 날 바로잡을 수 있는 일을 구분하게 한다.",
+      "reader_expectation": "앤은 빌린 물건을 어떻게 돌려줄 수 있을까?",
+      "paragraphs": [
+        "Then came a terrible sound from the hall. At the foot of the stairs lay a large pink shell among the broken pieces of Miss Barry’s plate. A frightened Davy looked down from above. “My fault,” Anne said, kneeling to gather the pieces. “I put it there and forgot it.” Miss Barry had paid twenty dollars for that old plate. Where could Anne ever find another one like it?",
+        "At sunset a letter explained everything. Mrs. Morgan had hurt her ankle so badly she couldn’t leave her room. Anne sat beside Marilla on the red stone step and watched a bright star above the trees. Well, tomorrow she’d take the twins to the shore as promised. Davy had tried to be good. “Come with us, Marilla. Let’s shut up the house and spend one whole day by the sea.”"
+      ],
+      "first_paragraph": 934,
+      "last_paragraph": 956
+    },
+    {
+      "title": "Five Flashes in the Dark",
+      "observation": "잠이 드는 곳을 묻는 아이의 대화를 다섯 번의 신호로 끊고 접시를 찾으러 가는 목적을 밝힌다.",
+      "rationale": "구경하고 싶은 마음과 빈집에 들어가면 안 된다는 생각이 만나는 지점까지 독자를 데려간다.",
+      "reader_expectation": "문이 잠겨 있어도 그 집에 같은 접시가 있는지 볼 수 있을까?",
+      "paragraphs": [
+        "“Where is sleep?” Davy sat up under his quilt. Anne was on her knees by the window watching the sunset. “We go there every night,” he explained. “How do we get back?” He didn’t care much for Anne’s answer. Later a light flashed in Diana’s window. Five flashes together, over and over. Their old secret message! Come at once. Diana had heard of a blue and white plate in Spencervale.",
+        "The next afternoon the wheels raised a cloud of dust. “How I wish it would rain!” Anne sighed. Ten hot miles later they reached the home of the Copp sisters. Nobody was in. What if they waited for hours and it was the wrong plate? “I could see into the pantry from the roof of that old duck house,” Anne said. She climbed up. She leaned toward the window."
+      ],
+      "first_paragraph": 957,
+      "last_paragraph": 991
+    },
+    {
+      "title": "A Writer on the Roof",
+      "observation": "지붕을 뚫은 이유를 기쁨의 뜀뛰기로 두고 기다리는 동안 글쓰기를 회복하는 반전을 살린다. 실제로 접시를 사는 값까지 남겼다.",
+      "rationale": "아침에 바라던 비가 엉뚱한 순간에 오고 낭패를 글로 바꿀 기회를 준다.",
+      "reader_expectation": "완벽하지 못한 하루라도 앤은 이야기로 만들 수 있을까?",
+      "paragraphs": [
+        "There on a shelf was the very plate she wanted. Anne gave a little jump of joy. Crack! Down she went. There she was, stuck in the roof with her head and shoulders outside. She couldn’t pull herself up or squeeze through. Diana couldn’t find an axe. Thunder rolled. “There’s your rain,” Diana said. She got the pony into a shed and handed Anne her little sun umbrella. The ducks had long since moved away. Anne began to wish she could join them.",
+        "When the rain stopped, the wet garden looked so lovely Anne simply had to write about it. Diana found a pencil and a sheet of wrapping paper. She passed up a flat piece of wood for a desk. Anne wrote a little story right there in the roof. Diana loved it. Then Miss Sarah Copp came home and found a young writer growing out of her duck house.",
+        "Miss Sarah fetched an axe and cut Anne free. She was glad to see the end of the old duck house. As for the plate, Anne offered twenty dollars before Miss Sarah could name a price. Miss Sarah thought twenty-five would be better. Anne agreed. All the way home Diana drove while Anne held the plate safely on her lap. Their laughter filled the green road. The rain had settled the dust beautifully."
+      ],
+      "first_paragraph": 992,
+      "last_paragraph": 1025
+    },
+    {
+      "title": "A Place for a Picture",
+      "observation": "잔잔한 물가에서 놀던 하루를 폴의 걱정과 생일 선물에 대한 답으로 묶었다. 이웃의 질문에 대답한 말을 남겼다.",
+      "rationale": "다른 사람과 세상을 다르게 보는 소년이 마음을 열 사람을 어떻게 고르는지 보게 한다.",
+      "reader_expectation": "폴의 방에서 아침마다 가장 먼저 보이는 것은 무엇일까?",
+      "paragraphs": [
+        "Some days at Green Gables were so ordinary nobody thought to write them down. They were often the best days. One August morning Anne and Diana took the twins out in a boat. At the edge of the pond the twins stood in the water with their hands full of sweet grass. Later Anne found Paul reading fairy tales on a grassy bank. He shut the book. “Teacher, will you tell me the truth about something?”",
+        "“Is there something wrong with my head?” “Goodness, no, Paul!” He’d heard Mary Joe say there must be something wrong upstairs because he talked so strangely. He’d hardly slept for worrying. How good it felt to tell Anne! There was something else he wanted to share. Would she come in and see what his father had sent for his birthday? He didn’t show it to just anybody.",
+        "In the warm evening light Paul pointed to the picture at the foot of his bed. “My little mother. I can see her the minute I open my eyes. And I don’t mind the dark now.” His father had guessed exactly right. Mrs. Lynde had asked how he’d like a new mother. Paul had told her that Father had chosen the first one so well he could trust him to choose again."
+      ],
+      "first_paragraph": 1026,
+      "last_paragraph": 1051
+    },
+    {
+      "title": "Two Different Places",
+      "observation": "폴과 데이비가 각각 기대어 앉는 자세로 서로 다른 애정을 보여 준다. 길버트가 꿈꾸는 미래는 앤이 모르는 사실로만 꺼낸다.",
+      "rationale": "좋아하는 사람을 하나만 고르려는 질문 뒤에 여러 관계가 놓인다는 것을 편안한 장면 속에 담는다.",
+      "reader_expectation": "앤이 내일 할 일을 세는 동안 길버트는 어떤 미래를 생각할까?",
+      "paragraphs": [
+        "“My eyes are Father’s color,” Paul said. “His hair is grey. He’s almost fifty. But he’s young inside.” He piled cushions on the window seat and rested his head on Anne’s knee. She stroked his curls as they watched the light fade over the water. It was easy to sit quietly with Paul. Back at Green Gables there was another little boy who found sitting quietly almost impossible.",
+        "Davy sat up in bed. Did Anne like Paul better than she liked him? “I like you just as much, only in a different way,” she said. A place in somebody’s heart was a difficult thing to measure. Davy liked to have all his questions settled before he went to sleep. Anne sat beside him until he was satisfied that whatever place Paul had, there was still one that belonged to Davy.",
+        "At dusk Gilbert found Anne by the pond with her cheek against a white birch. He teased her about being a spirit who lived in a tree. Then they talked about real trees. The ones the club had planted were doing beautifully. Anne had plans for the school grounds too. Gilbert had plans he didn’t talk about. Whenever he pictured his future, there was a girl in it with clear grey eyes.",
+        "Anne’s own plans went just as far as tomorrow. Sitting on the porch with Marilla, she counted on her fingers all the things she’d do while Marilla was in town. For one thing she’d move the feathers from an old bed cover into a new one. She’d put that job off quite long enough. “You won’t get half of it done,” said Marilla. “Whenever I make a long list, something happens.”"
+      ],
+      "first_paragraph": 1052,
+      "last_paragraph": 1090
+    },
+    {
+      "title": "Trouble Comes Calling",
+      "observation": "데이비가 실수로 나쁘게 구는 경우를 묻고 정작 앤이 실수를 하는 순서로 놓았다. 깨끗한 모습으로 맞으려던 방문객을 가장 분주한 순간에 부른다.",
+      "rationale": "완벽하게 손님을 기다린 지난번과 반대 조건에서 준비가 시작되는 즐거움을 준다.",
+      "reader_expectation": "하얀 깃털보다 손님들의 시선을 끈 것은 무엇일까?",
+      "paragraphs": [
+        "“Be good and don’t bother Anne,” Marilla said next morning. Dora was ready for her promised trip to town. Davy held up both hands. “But suppose I’m bad by accident?” Anne smiled. Davy planned to visit Mr. Harrison and hoped to be invited to dinner. Good. With only a cold ham bone for lunch, Anne would be free to work all morning. What could possibly interrupt her?",
+        "First Anne remembered the seven freckles on her nose. She hurried into the pantry, put on some of her special face lotion and went back to work. Soon white feathers floated everywhere. They covered her old dress and the spotted cloth she’d tied over her hair. A knock! On the step stood Priscilla, a small lady in grey and a beautiful tall woman. One of these ladies was Mrs. Morgan. Both were staring at Anne."
+      ],
+      "first_paragraph": 1091,
+      "last_paragraph": 1117
+    },
+    {
+      "title": "The Day They Had No Dinner",
+      "observation": "거울에 보인 염료의 정체와 다이애나가 차린 점심을 잇고 예상과 달랐던 작가의 반응을 보여 준다.",
+      "rationale": "꾸며 낸 완벽한 하루보다 함께 웃은 경험을 간직하는 결론이 빈 병에 담긴다.",
+      "reader_expectation": "다음번 주근깨가 눈에 띄면 앤은 어떤 하루를 기억할까?",
+      "paragraphs": [
+        "Anne got her visitors into the sitting room and found Diana. “Stop staring! You couldn’t move feathers without getting a few on you!” “It isn’t the feathers,” Diana said. “It’s your nose.” “What’s wrong with my nose?” One look in the little mirror answered that. Bright red! She’d used the dye Marilla kept for marking patterns on rugs. “When I dyed my hair Marilla cut it off. That won’t work this time!”",
+        "The red washed off. Diana came back with chicken. There was fresh bread, cake and golden plum jam. Mrs. Morgan turned out to be the little lady in grey. On their walk she laughed till she cried over the story of the Haunted Wood. It was a better visit than either girl could have planned. That evening Anne opened the window and poured the lotion out. Those seven freckles could stay."
+      ],
+      "first_paragraph": 1118,
+      "last_paragraph": 1139
+    },
+    {
+      "title": "The Wrong Turning",
+      "observation": "가을 지름길에서 길을 잃고 묻고자 한 것은 방향뿐이었다는 점을 남겼다. 초대를 받기 전 집이 먼저 눈에 들어온다.",
+      "rationale": "계획에 없던 만남의 장소를 그림책 속으로 걸어 들어가는 감각으로 기억하게 한다.",
+      "reader_expectation": "이렇게 외딴집에는 누가 살고 있을까?",
+      "paragraphs": [
+        "One October afternoon Anne and Diana took a shortcut through the woods to have tea with Ella Kimball. At least it had started out as a shortcut. At a fork in the road Diana looked at her watch. They were miles from Ella’s house. “We can’t afford another wrong turn.” Anne pointed to a gate down one path. “Let’s ask the people who live there.” Gold and red leaves whispered over their heads.",
+        "Beyond a low wall green with moss stood a little red stone house. Ivy climbed nearly to the roof. Two small windows looked down at them like friendly eyes. For a moment both girls forgot to be late. “It’s like walking into a picture book,” Anne breathed. Diana thought this must be Echo Lodge. She’d heard of the lady who lived here, Miss Lavendar Lewis. A young girl came to the door."
+      ],
+      "first_paragraph": 1140,
+      "last_paragraph": 1179
+    },
+    {
+      "title": "Guests Who Came True",
+      "observation": "아무도 초대하지 않은 다과회를 먼저 차린 까닭을 설득력 있게 보여 준다. 몇 번째 샬로타인지는 다음 장면으로 넘긴다.",
+      "rationale": "상상력을 숨기지 않아도 되는 친구를 만나며 나이 차이보다 공통점이 커지는 순간을 담는다.",
+      "reader_expectation": "두 사람만의 상상 잔치에 또 어떤 놀이가 기다릴까?",
+      "paragraphs": [
+        "They’d hardly finished asking for directions when a lady with snow-white hair appeared in the doorway. She wore a cream dress with little pink roses. Her brown eyes and the dimples in her cheeks when she smiled made her look wonderfully young. “By the time you get there, tea will be over. Won’t you stay here instead? Charlotta the Fourth and I would be so pleased.”",
+        "Inside, the table was set for a party. Were other guests coming? Miss Lavendar turned pink. “We were lonely today. So I pretended I was having a party. I cooked for it and dressed for it. Now you’ll think me a silly woman of forty-five!” Anne reached across the table. “I think it’s lovely! I do that sort of thing myself.” Miss Lavendar put a hand to her heart. Her guests had come true."
+      ],
+      "first_paragraph": 1180,
+      "last_paragraph": 1207
+    },
+    {
+      "title": "A Name Across the River",
+      "observation": "메아리를 직접 들은 뒤 폴의 이름에 대한 반응으로 전환한다. 혼자 남은 모습이 다과회에 담긴 마음을 다시 비춘다.",
+      "rationale": "웃음이 되돌아오는 집에서 주인이 왜 외로운지 느끼고 오래된 사연을 궁금해하게 한다.",
+      "reader_expectation": "스티븐 어빙은 이 집과 무슨 인연일까?",
+      "paragraphs": [
+        "Why Echo Lodge? Fourteen-year-old Charlotta blew a little tin horn. Across the river the trees answered. “Now laugh!” Charlotta stood on the stone bench and laughed as loudly as she could. Back came the sweetest music. She was the fourth of four sisters to work here. Only the first had been named Charlotta. They looked so much alike that Miss Lavendar had given up trying to remember the other names.",
+        "“Time to tear ourselves away, as Paul Irving says,” Anne announced. Miss Lavendar bent over the flowers. “Is he Stephen Irving’s son?” Yes, he was. She said very little more about Paul. At the gate the girls turned for one last look. There sat Miss Lavendar alone on the bench, her head resting on one hand. “She does look lonely,” Diana whispered. They’d have to come back soon."
+      ],
+      "first_paragraph": 1208,
+      "last_paragraph": 1232
+    },
+    {
+      "title": "For Good",
+      "observation": "아침에 새어 나온 옛 약혼 이야기를 시럽 소동으로 끊고 기다리던 편지로 쌍둥이의 거취를 매듭짓는다.",
+      "rationale": "언제 떠날지 모르는 아이들의 어수선한 생활 자체가 이미 가족의 일상이 되었음을 보여 준다.",
+      "reader_expectation": "앤은 스티븐과 라벤더의 약혼이 끝난 까닭을 직접 듣게 될까?",
+      "paragraphs": [
+        "“Stephen Irving and Lavendar Lewis were engaged once,” Marilla said at breakfast. “That was twenty-five years ago. I’ve always wondered what went wrong.” Anne would have liked to hear more. Just then Davy lifted his plate to lick off the last of the maple syrup. Anne held up both hands in horror. “Well, none of it gets wasted that way!” How empty this table would be if their uncle sent for the twins.",
+        "As Dora scattered wheat for the hens, Davy looked hopefully at the white rooster’s fine tail. Anne offered to color some feathers from an old brush instead. A month later the letter they’d been expecting finally came. Uncle Richard had died. He’d left two thousand dollars for the twins, with Marilla to take care of it. Now she could afford to keep them. “For good?” Yes. For good, feathers and all."
+      ],
+      "first_paragraph": 1233,
+      "last_paragraph": 1261
+    },
+    {
+      "title": "Too Soon to Say Sorry",
+      "observation": "겨울 방문에서 앤에게만 꺼낸 고백을 두 사람의 시간이 조금 어긋난 일로 압축한다.",
+      "rationale": "사소한 다툼은 잊어도 아직 풀리지 않은 마음이 남을 수 있음을 보여 준다.",
+      "reader_expectation": "스티븐과 닮았을지도 모르는 아이를 라벤더는 만나고 싶을까?",
+      "paragraphs": [
+        "By December Anne knew the way to Echo Lodge very well. One Friday she found Miss Lavendar under a snowy tree in a red dress and a silver shawl. “The queen of the forest!” Anne cried, opening her arms. Charlotta was away with her sick mother. “I’m glad you came,” Miss Lavendar said. “Tonight even my dreams and all my echoes wouldn’t have been company enough for me.”",
+        "They sat by the fire with a plate of sweets between them. Had Anne heard about Stephen? “My wedding dress was ready. Then we had a silly quarrel. I can’t even remember what started it. He came back to make peace. But he came too soon.” Too soon? “I was still enjoying being angry. I wouldn’t listen. Then he went away.” Outside the snow fell quietly. At last she asked, “What’s his little boy like?”"
+      ],
+      "first_paragraph": 1262,
+      "last_paragraph": 1283
+    },
+    {
+      "title": "A Month to Get Ready",
+      "observation": "한 달을 기다려 달라는 이유를 닮아도 닮지 않아도 걱정이라는 말로 보였다. 첫 입맞춤은 폴의 허락에서 시작한다.",
+      "rationale": "과거의 연인과 다른 사람으로 폴을 만나고 우정이 생기는 순간을 강조한다.",
+      "reader_expectation": "상상 친구가 있는 폴은 에코 로지에서 얼마나 편하게 지낼까?",
+      "paragraphs": [
+        "Anne told her about Paul, his warm heart and the marvelous things he saw among the rocks. “Shall I bring him to visit?” Miss Lavendar smiled, one hand near her heart. It might hurt if he looked too much like Stephen. And it might hurt just as much if he didn’t look enough like him. “Give me a month, Anne. Then I think I’d like very much to see him.”",
+        "A month later she took Paul’s hand in the snowy lane. “So this is Stephen’s boy.” Paul studied her for a moment. “You may kiss me if you like,” he said quite seriously. She bent and kissed his cheek. As a rule he didn’t care for kisses, he explained. But she’d looked at him just the way his little mother used to. On the way home he told Anne he’d like to come again."
+      ],
+      "first_paragraph": 1284,
+      "last_paragraph": 1298
+    },
+    {
+      "title": "Two Predictions",
+      "observation": "신문 장난 두 가지를 같은 단락에 두고 폭풍 예고의 날짜만 길버트와 앤이 지어낸 것임을 밝혔다. 교실에서 실제 폭풍으로 이어진다.",
+      "rationale": "지어낸 날짜가 맞아떨어지는 놀라움 뒤에 두 번째 소문이 불러올 일도 기억하게 한다.",
+      "reader_expectation": "농담으로 쓴 다른 소식은 누가 읽게 될까?",
+      "paragraphs": [
+        "In May Gilbert and Anne played a little joke. They sent the paper news of a possible wedding for a new neighbor. They also said Uncle Abe expected a terrible storm on May 23 at seven. He’d really only said sometime this spring. On the lovely evening of May 22 Anne pointed out the apple trees in flower to Marilla. “We ought to have Thanksgiving in May. You can’t help being thankful!”",
+        "Next afternoon at school Annetta Bell caught Anne’s hand. Over the hills rolled a huge black cloud with a horrible white edge. Uncle Abe’s storm had come early! There was just time to get under cover. Lightning flashed. Balls of ice fell so thick and fast that you couldn’t see across the yard. Branches struck the house. Windows broke. Then the sun came out on a white world in the middle of May."
+      ],
+      "first_paragraph": 1299,
+      "last_paragraph": 1335
+    },
+    {
+      "title": "One Voice Less",
+      "observation": "폭풍 피해 목록을 진저와 과수원에 집중했다. 못된 말이 그리워지는 이웃과 다시 심을 수 있는 나무를 구별했다.",
+      "rationale": "웃기던 새가 사라진 빈자리를 통해 한집에서 보낸 시간의 가치를 느끼게 한다.",
+      "reader_expectation": "진저 없이 홀로 남은 해리슨에게 어떤 변화가 찾아올까?",
+      "paragraphs": [
+        "John Henry brought the news. Lightning had come down Mr. Harrison’s chimney, knocked over the cage and torn a hole in the floor. Anne found her neighbor at the table, stroking Ginger’s feathers. The bird lay quite still. “He won’t call you names again, Anne. He was all the company I had.” Once she’d thought nothing would please her more than a quiet Ginger. Now she had tears in her eyes.",
+        "At Green Gables they’d covered the broken windows with cloth. Outside lay the broken trees and all the little hopes of fruit and flowers. The storm had done one job for the club. It had burned down an empty old house they’d never managed to get removed. And now everybody believed in Uncle Abe. Anne turned to Marilla and Gilbert. “We’ll have to plant things again. There’ll be other springs.”"
+      ],
+      "first_paragraph": 1336,
+      "last_paragraph": 1355
+    },
+    {
+      "title": "The Lady with the Trunk",
+      "observation": "두 번째 기사가 표시된 신문과 가방을 지닌 방문객을 등장시킨다. 앵무새와 결혼 여부가 왜 함께 나오는지는 조금 뒤에 푼다.",
+      "rationale": "이미 아는 농담을 외부인이 진지하게 읽었을 때의 결과를 목격하게 한다.",
+      "reader_expectation": "부인의 소식을 아무도 몰랐던 이유는 무엇일까?",
+      "paragraphs": [
+        "Two weeks later a wagon with a large trunk came up the lane. Out jumped a lady in a flowered hat. “Does James A. Harrison live here?” Anne pointed to the white house next door. “I thought this place looked much too tidy for James,” said the lady. “And does that parrot still use such dreadful language?” Anne had to tell her what had happened to Ginger.",
+        "The lady seemed remarkably pleased. Was it true James meant to get married? A friend had sent her a newspaper with his name written above the story about a new neighbor. “Oh, that was a joke!” Anne cried. “He isn’t going to marry anyone.” “I’m glad to hear it. I’m his wife.” Anne stared. “Emily Harrison,” said the lady as she climbed back into the wagon. “I can manage James if that bird’s gone.”",
+        "By the next school day everybody had a story about the Harrisons. Davy came home, planted his feet and put his hands on his hips. “Marilla, Mr. Harrison has a new wife! Well, she isn’t exactly new. They just stopped being married for a while.” Marilla put up a hand. Anne tried very hard not to laugh. There was clearly only one way to find out what had really happened."
+      ],
+      "first_paragraph": 1356,
+      "last_paragraph": 1402
+    },
+    {
+      "title": "The Minister Comes to Tea",
+      "observation": "해리슨의 고백에서 형제의 선물과 약속을 잊은 일을 남겼다. 같은 결론에 거의 도달했던 부부가 헤어진 이유를 편지로 설명한다.",
+      "rationale": "거친 말 한마디보다 자존심 때문에 길어진 다툼을 라벤더 이야기와 견주게 한다.",
+      "reader_expectation": "뜻밖의 재회 소식을 들은 앤 자신의 미래는 어떻게 달라질까?",
+      "paragraphs": [
+        "“You’re glad she’s here!” Anne pointed across the shining kitchen table. Mr. Harrison scratched his head. “Did I ever say I wasn’t married? Nobody asked.” Ginger had been a gift from his dying brother. Emily couldn’t stand the bird’s language. One day two ministers came to tea. James promised to move the cage and forgot. Right in the middle of the prayer Ginger let everybody know exactly what he thought of a passing turkey.",
+        "James had finally decided to give up Ginger when he found a note. Emily had left. He must choose between them. Now he was too angry to do what he’d just decided to do. So they’d lived apart until Saturday. “I came in from the field and Emily was washing the floor. Dinner was on the table. She said I’d better eat before we talked.” This time they’d both agreed she should stay.",
+        "Emily liked the redheaded girl next door. Even Mrs. Lynde approved of Emily. What a lot had come of two little jokes in a newspaper! Then Rachel mentioned that Gilbert had given up his teaching job. College in the fall, she supposed. She looked closely at Anne. But Anne was busy carrying a sleepy Davy upstairs. He put an arm round her neck and gave her a sticky kiss. He knew a poem that said exactly how sweet she was."
+      ],
+      "first_paragraph": 1403,
+      "last_paragraph": 1431
+    },
+    {
+      "title": "Room for One More",
+      "observation": "토머스의 죽음과 남은 빚으로 레이철이 떠나야 하는 상황을 먼저 설명하고 두 집의 필요가 만나는 제안을 들려준다.",
+      "rationale": "진학이 가족을 돌보는 일과 양립할 수 있게 되는 현실적 이유를 이해하게 한다.",
+      "reader_expectation": "기다리던 대학에 갈 수 있게 된 밤에 앤은 무엇을 아쉬워할까?",
+      "paragraphs": [
+        "Thomas Lynde died quietly. After the funeral Marilla went to see Rachel. When she came back, Anne was marking schoolwork in her room. Marilla sat on the bed. “Gilbert’s going to college this fall, isn’t he? How would you like to go too?” Anne looked up in surprise. She’d wanted it for so long. But how could Marilla manage the house and the twins with her poor eyes?",
+        "Thomas had left debts. Rachel would have to sell the farm and leave Avonlea. “Unless she came here,” Marilla said. “She’d be company for me. And she could do the things I can’t do for the twins.” Did Marilla really want her? A little smile settled that question. “Ask her to come!” Anne clasped her hands. Here at last was the turn in the road she’d been wondering about. Just round it lay Redmond College.",
+        "That night Anne sat at her window watching the moon over Avonlea. To go round a turn in the road meant leaving something behind. She’d have to give up her school. Next day she sent in her notice. Rachel accepted Marilla’s offer with relief. She’d help with the twins, though she drew the line at answering all Davy’s questions. Of everyone who heard Anne was leaving, only Gilbert seemed entirely pleased."
+      ],
+      "first_paragraph": 1432,
+      "last_paragraph": 1468
+    },
+    {
+      "title": "A Friend for the Garden",
+      "observation": "학기 중 돌봐 줄 무덤을 부탁하는 밤과 헤스터에게 말을 거는 상상을 구분해 그린다.",
+      "rationale": "누군가를 기억하는 일을 친구에게 맡기는 방식으로 우정의 지속을 보여 준다.",
+      "reader_expectation": "새로운 친구들을 만나도 예전처럼 가까울 수 있을까?",
+      "paragraphs": [
+        "“It’ll be terribly lonely here next winter.” Diana sat on the bed with her legs crossed. Anne rocked slowly by the window. They’d spent so many evenings talking in that little room. Now they tried to think of all the things that would go on happening when Anne wasn’t there to see them. Diana would put flowers on Matthew’s grave. “And on Hester Gray’s too?” Anne asked. “Please don’t forget hers.”",
+        "Sometimes in her dreams Anne found the little house back in the garden, with a young woman beside the roses. In the dream she held out her hands to Hester. “Will you let me play with you? I love roses too.” They’d sit on the bench under the cherry tree, saying very little. Then the moon would rise. Only the wild grass and white flowers would be there. Diana moved a little closer to the wall."
+      ],
+      "first_paragraph": 1469,
+      "last_paragraph": 1477
+    },
+    {
+      "title": "A Question About Gilbert",
+      "observation": "길버트를 친구로만 여기는 앤의 현재 대답과 새 친구를 걱정하는 다이애나의 마음을 잇는다. 미래의 딸 이름을 마지막 약속으로 둔다.",
+      "rationale": "대학에서 멀어질까 두려운 이가 아주 먼 훗날까지 이어지는 대답으로 안심한다.",
+      "reader_expectation": "지금은 친구라고 확신한 관계도 세월이 지나면 달라질까?",
+      "paragraphs": [
+        "“There’ll be so many clever girls at Redmond,” Diana said. How could a country girl compare with them? Anne promised that new friends could never take her place. Diana leaned forward. “Now tell me something. Do you care for Gilbert?” “Very much as a friend. Not a bit in the way you mean.” Anne answered without a moment’s doubt. As far as she knew, she’d told the exact truth.",
+        "Before Green Gables, Anne had had to invent friends. Then she’d met a real girl with dark hair who’d given her all the warm friendship she’d dreamed of. Anne laid her hand over Diana’s on the pillow. “You’ve always given me just what I needed.” “And I always will!” Diana was laughing and crying at once. “And someday, if I have a little girl of my own, I’m going to call her Anne.”"
+      ],
+      "first_paragraph": 1478,
+      "last_paragraph": 1494
+    },
+    {
+      "title": "Tall as Father",
+      "observation": "데이비가 질투하던 폴에게 마음을 연 소식과 오랜만의 방문을 연결한다. 키 이야기는 아버지의 기억을 불러오는 계기로 남긴다.",
+      "rationale": "같은 키 이야기가 소년의 자랑과 라벤더의 그리움으로 달리 들린다.",
+      "reader_expectation": "폴의 눈에 비친 라벤더는 젊은 사람일까 나이 든 사람일까?",
+      "paragraphs": [
+        "“Where are you going dressed up like that?” Davy looked with great interest at Anne in her pale green dress. She was going to Echo Lodge with Paul. Much too far for eight-year-old legs, she said. Besides, Davy didn’t care for Paul’s company. Davy took a big bite of pudding. Actually he liked Paul much better these days. It seemed the two boys could have adventures without Anne after all.",
+        "When Anne and Paul arrived, Miss Lavendar dropped her garden scissors among the flowers and hurried to meet them. Charlotta the Fourth gave them her widest smile. “Why, Paul! You’re half a head taller than you were last time!” Grandma said the morning bowls of hot cereal were finally doing their work. Paul hoped to grow as tall as his father. “He’s six feet tall, you know, Miss Lavendar.”",
+        "Yes, Miss Lavendar knew. Her cheeks turned pink. She walked toward the little stone house with one hand in each of theirs. Paul had an important question. Would there be echoes today? The wind had been too strong on his first visit. Today the air was still, and there were good things to eat between meals. Here, Paul discovered, nobody felt too strongly about waiting for supper."
+      ],
+      "first_paragraph": 1495,
+      "last_paragraph": 1528
+    },
+    {
+      "title": "Only Echoes",
+      "observation": "메아리가 처음인 폴과 그것뿐이라고 느끼는 라벤더를 대비했다. 딸기 따는 자리에서 샬로타가 털어놓는 걱정과 앤의 약속을 묶었다.",
+      "rationale": "상상 속 아이와 실제로 기댄 아이의 거리를 좁히고 오래 머물 계기를 마련한다.",
+      "reader_expectation": "앤이 여름에 다시 오면 적막한 돌집에 또 누가 찾아올까?",
+      "paragraphs": [
+        "While Paul tried every noise he could think of, Anne sat with Miss Lavendar on the stone bench. “College won’t take me away forever. There are letters and holidays.” Her friend looked pale and tired. Across the river the trees sang back Paul’s call. “I’m tired of everything,” Miss Lavendar said softly. “Even the echoes. Sometimes I think that’s all I have left. Echoes of things I once hoped for.”",
+        "Later Charlotta led Anne out among the strawberry plants. With nobody else to hear, she could say what had been worrying her. Miss Lavendar wasn’t well. She’d been different ever since that first day Anne had brought Paul. Perhaps she’d caught cold that night. “She never complains, Miss Shirley, ma’am. And she’s got nobody to look after her but me.” Charlotta kept her eyes on the berries as she spoke.",
+        "Tears filled Charlotta’s eyes. Anne patted the hand holding a cracked pink cup. “When school closes, I’ll come for a week.” Back in the garden Miss Lavendar was telling Paul about a boy she’d made up long ago. She always kept him twelve. Otherwise he might grow up and leave her. Paul put his head on her shoulder. “Like this?” When Anne mentioned her visit, Miss Lavendar smiled. “Come for a week and I’ll keep you for two.”"
+      ],
+      "first_paragraph": 1529,
+      "last_paragraph": 1564
+    },
+    {
+      "title": "A Note for Stephen Irving",
+      "observation": "마지막 수업과 첫날을 같은 책상으로 연결한다. 스티븐이 아들의 편지로 소식을 알고 앤이 허락받아 전갈을 보내는 순서를 지켰다.",
+      "rationale": "오래 기다린 두 사람의 결정을 엿보는 샬로타와 앤의 마음으로 다시 만나게 한다.",
+      "reader_expectation": "돌집에서 만난 두 사람은 이번에는 서로의 말을 끝까지 들어 줄까?",
+      "paragraphs": [
+        "At the end of the school year the children gave Anne a writing desk. After two years she sat alone in the schoolroom again. The first day she’d nearly cried because she had to teach. Now she wanted to cry because she couldn’t stay. She could still feel Annetta’s arms round her neck. “I’ll never love another teacher as much as you!” For a moment even Redmond seemed a poor exchange.",
+        "Anne spent two happy weeks at Echo Lodge. Then on a visit to Paul she saw him sitting on somebody’s knee. “Father’s home!” Stephen Irving thanked Anne for understanding his son. When Paul had gone out, he turned to the window. Paul had written about an old friend at a stone house. Did Anne know Miss Lewis well? Would she ask if an old friend might come to see her?",
+        "Miss Lavendar guessed his name before Anne could tell her. Yes, he could come. Anne wrote a note and hurried to catch the mail carrier. That evening Miss Lavendar put on her new dress and tried to look interested in a hole in the curtain. Stephen came down the lane. When Anne and Charlotta saw him outside again, they rushed to the window. Was he leaving already? No. Two people were walking slowly toward the stone bench."
+      ],
+      "first_paragraph": 1565,
+      "last_paragraph": 1643
+    },
+    {
+      "title": "Two Very Different Engagements",
+      "observation": "여러 해 결혼한 줄 알았던 오해가 풀린 이유를 폴의 편지로 설명했다. 드라마틱한 재회와 평범한 동네 청년을 고른 다이애나를 함께 둔다.",
+      "rationale": "낭만적인 연애에 대한 앤의 기준이 친한 친구의 행복 앞에서 조금씩 흔들린다.",
+      "reader_expectation": "앤이 원하는 사랑과 실제로 만날 사랑은 얼마나 비슷할까?",
+      "paragraphs": [
+        "There was going to be a wedding at Echo Lodge! For fifteen years Stephen had believed a story that Lavendar was getting married. Paul’s letter had brought him back just as he was leaving on a business trip. Now Paul hoped his new mother would keep all her wonderful ideas. Charlotta would join them in Boston. Anne thought how different everything might have been if she and Diana had taken the right path that autumn afternoon.",
+        "Then Anne came upon Diana and Fred Wright under the willow. One look was enough. How terribly grown up they were! Next day Diana came to say they were engaged. Would Anne be her bridesmaid? Of course. The wedding was at least three years away, but Diana was already planning their house. Fred looked nothing like the tall, sad hero she’d once described. Diana didn’t mind. There was only one Fred.",
+        "Anne had to try hard to see the world through Diana’s eyes. Could she still tell her everything? What if Diana told Fred? Yet when she teased Diana about all the little cloths she meant to make for her tables, Diana looked so hurt that Anne hugged her. Soon they were planning a dream house together. That evening Anne wondered what her own story might be. She hoped it would be a little more exciting."
+      ],
+      "first_paragraph": 1644,
+      "last_paragraph": 1675
+    },
+    {
+      "title": "Hand in Hand",
+      "observation": "결혼식의 장소와 예전 청혼의 자리를 포갰다. 소란스러운 배웅 뒤 앤의 달라진 감정은 약혼이나 고백으로 앞당기지 않았다.",
+      "rationale": "처음부터 둘이 함께 걸었으면 어땠을까 하는 질문이 오랜 우정의 가능성을 조용히 열게 한다.",
+      "reader_expectation": "학교를 떠나 레드먼드로 함께 가는 두 사람의 관계가 어떻게 달라질까?",
+      "paragraphs": [
+        "On the last Wednesday in August the sky threatened rain. Charlotta had hardly slept. What if the wedding had to be indoors? But the clouds held back. Stephen took Lavendar’s hand and they walked out to the flowers in the garden. There Mr. Allan married them in the very spot where Stephen had asked her to be his wife twenty-five years earlier. Between Anne and Diana, Charlotta held tight to both their hands.",
+        "There was rice to throw and a train to catch. Then Anne and Charlotta came back to wash the dishes and close the little house. “A wedding feels an awful lot like a funeral when it’s over,” Charlotta said. Anne locked the door and sat under the silver tree to wait for Gilbert. In a week Rachel would move to Green Gables. In two weeks Anne and Gilbert would leave for Redmond.",
+        "“Isn’t it lovely that they found each other again?” Anne asked when Gilbert came. “Yes. But wouldn’t it have been lovelier to walk hand in hand all the way?” For once Anne couldn’t meet his eyes. What if love came quietly, beside you on a road you’d walked together for years? Gilbert said nothing more. Behind them the little stone house waited for other summers. Across the river the echoes could wait too."
+      ],
+      "first_paragraph": 1676,
+      "last_paragraph": 1721
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 1,
+      "unit": 0,
+      "after": 0,
+      "reveal": "a man jumped the fence"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 2,
+      "unit": 0,
+      "after": 1,
+      "reveal": "a basket of food"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 3,
+      "unit": 0,
+      "after": 2,
+      "reveal": "I’d rather have red hair"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 4,
+      "unit": 1,
+      "after": 0,
+      "reveal": "shut Dolly in the milking pen"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 5,
+      "unit": 1,
+      "after": 1,
+      "reveal": "Anne and Marilla exchanged a smile"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 6,
+      "unit": 1,
+      "after": 2,
+      "reveal": "Priscilla Grant is coming"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 1,
+      "unit": 2,
+      "after": 0,
+      "reveal": "the shabby village hall"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 2,
+      "unit": 2,
+      "after": 1,
+      "reveal": "the cow ran in a circle"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 3,
+      "unit": 3,
+      "after": 0,
+      "reveal": "Jim led the cow away"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 4,
+      "unit": 3,
+      "after": 1,
+      "reveal": "a nut cake with pink icing"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 1,
+      "unit": 4,
+      "after": 0,
+      "reveal": "a parrot in a cage"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 2,
+      "unit": 4,
+      "after": 1,
+      "reveal": "I sold your cow"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 3,
+      "unit": 5,
+      "after": 0,
+      "reveal": "Anne poured the tea"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 4,
+      "unit": 5,
+      "after": 1,
+      "reveal": "Marilla looked up in relief"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 1,
+      "unit": 6,
+      "after": 0,
+      "reveal": "the fence by the Birch Path"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 2,
+      "unit": 6,
+      "after": 1,
+      "reveal": "Gilbert and Anne smiled"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 3,
+      "unit": 6,
+      "after": 2,
+      "reveal": "a cup of hot ginger tea"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 1,
+      "unit": 7,
+      "after": 0,
+      "reveal": "rows of curious faces"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 2,
+      "unit": 7,
+      "after": 1,
+      "reveal": "a smile came back"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 3,
+      "unit": 8,
+      "after": 0,
+      "reveal": "a pale blue silk dress"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 4,
+      "unit": 8,
+      "after": 1,
+      "reveal": "a handful of rice lilies"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 1,
+      "unit": 9,
+      "after": 0,
+      "reveal": "a plump brown pony"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 2,
+      "unit": 9,
+      "after": 1,
+      "reveal": "Anne wrote down the vote"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 3,
+      "unit": 10,
+      "after": 0,
+      "reveal": "Eliza frowned over her sewing"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 4,
+      "unit": 10,
+      "after": 1,
+      "reveal": "Catherine came running across the field"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 5,
+      "unit": 11,
+      "after": 0,
+      "reveal": "Diana beat the eggs"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 6,
+      "unit": 11,
+      "after": 1,
+      "reveal": "his new baby boy"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 1,
+      "unit": 12,
+      "after": 0,
+      "reveal": "hid her papers"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 2,
+      "unit": 12,
+      "after": 1,
+      "reveal": "kept him after school"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 3,
+      "unit": 13,
+      "after": 0,
+      "reveal": "Anne clasped her hands"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 4,
+      "unit": 13,
+      "after": 1,
+      "reveal": "I suppose we must"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 1,
+      "unit": 14,
+      "after": 0,
+      "reveal": "Davy reached for the pony"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 2,
+      "unit": 14,
+      "after": 1,
+      "reveal": "I’m Mr. Davy Keith"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 3,
+      "unit": 14,
+      "after": 2,
+      "reveal": "Dora’s piece of plum cake"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 4,
+      "unit": 15,
+      "after": 0,
+      "reveal": "a big furry caterpillar"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 5,
+      "unit": 15,
+      "after": 1,
+      "reveal": "Dora stood dripping"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 6,
+      "unit": 15,
+      "after": 2,
+      "reveal": "sat on Davy’s bed"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 1,
+      "unit": 16,
+      "after": 0,
+      "reveal": "on the front steps"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 2,
+      "unit": 16,
+      "after": 1,
+      "reveal": "leaned over the well"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 3,
+      "unit": 17,
+      "after": 0,
+      "reveal": "under the bare willows"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 4,
+      "unit": 17,
+      "after": 1,
+      "reveal": "blue walls and a red roof"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 1,
+      "unit": 18,
+      "after": 0,
+      "reveal": "The white trunks of the birches"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 2,
+      "unit": 18,
+      "after": 1,
+      "reveal": "Dora’s missing"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 3,
+      "unit": 19,
+      "after": 0,
+      "reveal": "his hands behind his back"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 4,
+      "unit": 19,
+      "after": 1,
+      "reveal": "What’s a falsehood"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 5,
+      "unit": 19,
+      "after": 2,
+      "reveal": "hugged his knees"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 1,
+      "unit": 21,
+      "after": 0,
+      "reveal": "one hand against her swollen cheek"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 2,
+      "unit": 21,
+      "after": 1,
+      "reveal": "a bang inside the stove"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 3,
+      "unit": 21,
+      "after": 2,
+      "reveal": "a mouse jumped out"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 1,
+      "unit": 22,
+      "after": 0,
+      "reveal": "on a mossy log"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 2,
+      "unit": 22,
+      "after": 1,
+      "reveal": "a round pool"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 3,
+      "unit": 23,
+      "after": 0,
+      "reveal": "Anne wiped her eyes"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 4,
+      "unit": 23,
+      "after": 1,
+      "reveal": "a sunbeam fell across a log"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 1,
+      "unit": 24,
+      "after": 0,
+      "reveal": "Anne walked home with the mail"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 2,
+      "unit": 24,
+      "after": 1,
+      "reveal": "a jar of plum jam"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 3,
+      "unit": 25,
+      "after": 0,
+      "reveal": "clearing the roadside"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 4,
+      "unit": 25,
+      "after": 1,
+      "reveal": "Gertie threw up her hands"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 5,
+      "unit": 25,
+      "after": 2,
+      "reveal": "Mr. Parker shrugged"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 6,
+      "unit": 26,
+      "after": 0,
+      "reveal": "a piece of paper"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 7,
+      "unit": 26,
+      "after": 1,
+      "reveal": "Mr. Parker drove up beside her"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 1,
+      "unit": 27,
+      "after": 0,
+      "reveal": "Paul held white roses"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 2,
+      "unit": 27,
+      "after": 1,
+      "reveal": "up the sunny hill"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 3,
+      "unit": 27,
+      "after": 2,
+      "reveal": "hand in hand along the shore"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 1,
+      "unit": 28,
+      "after": 0,
+      "reveal": "pointed at the ceiling"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 2,
+      "unit": 28,
+      "after": 1,
+      "reveal": "A letter from Priscilla"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 3,
+      "unit": 29,
+      "after": 0,
+      "reveal": "the two white roosters"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 4,
+      "unit": 29,
+      "after": 1,
+      "reveal": "the freckles on her nose"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 1,
+      "unit": 30,
+      "after": 0,
+      "reveal": "a bowl of white flowers"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 2,
+      "unit": 30,
+      "after": 1,
+      "reveal": "waited at the gate"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 3,
+      "unit": 31,
+      "after": 0,
+      "reveal": "two ruined lemon pies"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 4,
+      "unit": 31,
+      "after": 1,
+      "reveal": "Anne tasted the peas"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 5,
+      "unit": 32,
+      "after": 0,
+      "reveal": "a large pink shell"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 6,
+      "unit": 32,
+      "after": 1,
+      "reveal": "a bright star above the trees"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 1,
+      "unit": 33,
+      "after": 0,
+      "reveal": "Where is sleep"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 2,
+      "unit": 33,
+      "after": 1,
+      "reveal": "a cloud of dust"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 3,
+      "unit": 34,
+      "after": 0,
+      "reveal": "stuck in the roof"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 4,
+      "unit": 34,
+      "after": 1,
+      "reveal": "a sheet of wrapping paper"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 5,
+      "unit": 34,
+      "after": 2,
+      "reveal": "the plate safely on her lap"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 1,
+      "unit": 35,
+      "after": 0,
+      "reveal": "the twins stood in the water"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 2,
+      "unit": 35,
+      "after": 1,
+      "reveal": "Is there something wrong with my head"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 3,
+      "unit": 35,
+      "after": 2,
+      "reveal": "the picture at the foot of his bed"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 4,
+      "unit": 36,
+      "after": 0,
+      "reveal": "his head on Anne’s knee"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 5,
+      "unit": 36,
+      "after": 1,
+      "reveal": "Davy sat up in bed"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 6,
+      "unit": 36,
+      "after": 2,
+      "reveal": "her cheek against a white birch"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 7,
+      "unit": 36,
+      "after": 3,
+      "reveal": "counted on her fingers"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 1,
+      "unit": 37,
+      "after": 0,
+      "reveal": "Davy held up both hands"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 2,
+      "unit": 37,
+      "after": 1,
+      "reveal": "white feathers floated everywhere"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 3,
+      "unit": 38,
+      "after": 0,
+      "reveal": "What’s wrong with my nose"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 4,
+      "unit": 38,
+      "after": 1,
+      "reveal": "poured the lotion out"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 1,
+      "unit": 39,
+      "after": 0,
+      "reveal": "a gate down one path"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 2,
+      "unit": 39,
+      "after": 1,
+      "reveal": "a little red stone house"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 3,
+      "unit": 40,
+      "after": 0,
+      "reveal": "a lady with snow-white hair"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 4,
+      "unit": 40,
+      "after": 1,
+      "reveal": "the table was set for a party"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 5,
+      "unit": 41,
+      "after": 0,
+      "reveal": "Charlotta stood on the stone bench"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 6,
+      "unit": 41,
+      "after": 1,
+      "reveal": "alone on the bench"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 1,
+      "unit": 42,
+      "after": 0,
+      "reveal": "Davy lifted his plate"
+    },
+    {
+      "chapterIndex": 22,
+      "pageNumber": 2,
+      "unit": 42,
+      "after": 1,
+      "reveal": "Dora scattered wheat"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 1,
+      "unit": 43,
+      "after": 0,
+      "reveal": "under a snowy tree"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 2,
+      "unit": 43,
+      "after": 1,
+      "reveal": "a plate of sweets"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 3,
+      "unit": 44,
+      "after": 0,
+      "reveal": "Anne told her about Paul"
+    },
+    {
+      "chapterIndex": 23,
+      "pageNumber": 4,
+      "unit": 44,
+      "after": 1,
+      "reveal": "You may kiss me"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 1,
+      "unit": 45,
+      "after": 0,
+      "reveal": "the apple trees in flower"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 2,
+      "unit": 45,
+      "after": 1,
+      "reveal": "a huge black cloud"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 3,
+      "unit": 46,
+      "after": 0,
+      "reveal": "stroking Ginger’s feathers"
+    },
+    {
+      "chapterIndex": 24,
+      "pageNumber": 4,
+      "unit": 46,
+      "after": 1,
+      "reveal": "the broken trees"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 1,
+      "unit": 47,
+      "after": 0,
+      "reveal": "a lady in a flowered hat"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 2,
+      "unit": 47,
+      "after": 1,
+      "reveal": "I’m his wife"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 3,
+      "unit": 47,
+      "after": 2,
+      "reveal": "his hands on his hips"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 4,
+      "unit": 48,
+      "after": 0,
+      "reveal": "the shining kitchen table"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 5,
+      "unit": 48,
+      "after": 1,
+      "reveal": "Emily was washing the floor"
+    },
+    {
+      "chapterIndex": 25,
+      "pageNumber": 6,
+      "unit": 48,
+      "after": 2,
+      "reveal": "a sticky kiss"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 1,
+      "unit": 49,
+      "after": 0,
+      "reveal": "Marilla sat on the bed"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 2,
+      "unit": 49,
+      "after": 1,
+      "reveal": "Ask her to come"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 3,
+      "unit": 49,
+      "after": 2,
+      "reveal": "the moon over Avonlea"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 4,
+      "unit": 50,
+      "after": 0,
+      "reveal": "Diana sat on the bed"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 5,
+      "unit": 50,
+      "after": 1,
+      "reveal": "held out her hands to Hester"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 6,
+      "unit": 51,
+      "after": 0,
+      "reveal": "Do you care for Gilbert"
+    },
+    {
+      "chapterIndex": 26,
+      "pageNumber": 7,
+      "unit": 51,
+      "after": 1,
+      "reveal": "her hand over Diana’s"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 1,
+      "unit": 52,
+      "after": 0,
+      "reveal": "her pale green dress"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 2,
+      "unit": 52,
+      "after": 1,
+      "reveal": "dropped her garden scissors"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 3,
+      "unit": 52,
+      "after": 2,
+      "reveal": "one hand in each of theirs"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 4,
+      "unit": 53,
+      "after": 0,
+      "reveal": "on the stone bench"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 5,
+      "unit": 53,
+      "after": 1,
+      "reveal": "among the strawberry plants"
+    },
+    {
+      "chapterIndex": 27,
+      "pageNumber": 6,
+      "unit": 53,
+      "after": 2,
+      "reveal": "a cracked pink cup"
+    }
+  ]
+}
