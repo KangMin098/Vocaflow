@@ -1,0 +1,39 @@
+/* apps/web/src/components/kids/play-rotate.css */
+/*
+ * 가로 패드 전용 문(2026-12-20 사용자 지시 「가로 패드가 아닌 것은 조치」).
+ * 가로 패드 범위는 play-landscape.css 와 같다: (orientation:landscape) and (min-width:960px).
+ * 그 밖(세로 · 960px 미만)에서는 이 문만 보이고, 뒤따르는 형제(앱 화면 전체)는 가려진다.
+ */
+.play-rotate-gate { display: none; }
+
+@media (orientation: portrait), (max-width: 959.98px) {
+  .play-rotate-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 28px;
+    padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+    background: #252441;
+    color: #fffaf0;
+    text-align: center;
+  }
+  .play-rotate-gate ~ * { visibility: hidden !important; }
+  html:has(.play-rotate-gate) { overflow: hidden; }
+  .play-rotate-pad { width: min(42vw, 200px); height: auto; overflow: visible; }
+  .play-rotate-device rect { fill: #343358; stroke: #ffcf55; stroke-width: 6; }
+  .play-rotate-device circle { fill: #ffcf55; }
+  .play-rotate-arc { fill: none; stroke: #148571; stroke-width: 6; stroke-linecap: round; }
+  .play-rotate-device { transform-box: fill-box; transform-origin: center; }
+  .play-rotate-text { margin: 0; font: 400 clamp(26px, 6vw, 40px)/1.2 Jua, system-ui, sans-serif; letter-spacing: .01em; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-reduced-motion=on]) .play-rotate-device { animation: play-rotate-turn 2.4s var(--play-spring, ease-in-out) infinite; }
+  }
+}
+
+@keyframes play-rotate-turn {
+  0%, 25% { rotate: 0deg; }
+  55%, 100% { rotate: 90deg; }
+}
