@@ -68,6 +68,7 @@ describe('play-motion.css contract', () => {
     expect(noPref).toContain('var(--play-spring-bouncy)')
     expect(noPref).toMatch(/@starting-style\s*\{\s*\.kids-root dialog\[open\] \{ opacity: 0; scale: \.94; translate: 0 28px; \}/)
     expect(noPref).toContain('::view-transition-new(play-hub-panel)')
+    expect(noPref).toMatch(/::view-transition \{ pointer-events: none; \}/)
     const outside = CSS.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}\n/, '')
     expect(outside).not.toContain('view-transition-name')
     expect(outside).not.toMatch(/translate: 0 28px/)

@@ -854,6 +854,10 @@ test('landscape motion coverage: spaces, activities and growth tabs', async ({ p
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
     tabVT = await page.evaluate(() => (document as Document & { vtCount?: number }).vtCount ?? 0)
     expect(tabVT).toBe(1)
+    // 전환 중 빠른 연타 — 마지막으로 누른 탭이 남는다
+    await tabs.nth(2).click(); await tabs.nth(3).click(); await tabs.nth(0).click()
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true')
+    await expect(page.locator('.play-hub-tabs [role=tab][aria-selected=true]')).toHaveCount(1)
   }
   let total = 0, springy = 0
   for (const entry of Object.values(report)) { total += entry.total; springy += entry.springy }

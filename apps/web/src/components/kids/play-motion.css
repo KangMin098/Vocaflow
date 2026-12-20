@@ -57,6 +57,8 @@
   }
 
   /* ③ 화면 안 전환 — 전체는 짧은 교차 페이드, 성장 패널은 옆에서 스프링으로 들어온다 */
+  /* 전환 중에도 아이의 다음 탭이 먹히게 — 겹친 전환 그림이 누름을 가로채지 않는다 */
+  ::view-transition { pointer-events: none; }
   ::view-transition-old(root) { animation: 160ms var(--ease-out, ease-out) both play-vt-fade-out; }
   ::view-transition-new(root) { animation: 260ms var(--ease-out, ease-out) both play-vt-fade-in; }
   .kids-root .play-hub-main > .play-hub-panel { view-transition-name: play-hub-panel; }
