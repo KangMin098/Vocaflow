@@ -1,0 +1,112 @@
+{
+ "generated_at": "2026-12-20",
+ "source": "readiness.json (같은 날 실측)",
+ "purpose": "17:23 유료 묶음 생산 몫의 첫 순서 — 질문 소리·재료는 이미 갖춰졌고 clear 낭독만 모자란 책(완성 시 검수→승인 후보)",
+ "total_clear_missing": 258,
+ "books": [
+  {
+   "bookId": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "title": "How Do You Sleep?",
+   "stage": 2,
+   "blocker": "page_without_narration",
+   "clear_missing": 1,
+   "sentences": 23
+  },
+  {
+   "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "title": "Let's Count Legs",
+   "stage": 1,
+   "blocker": "level12_clear_voice_incomplete",
+   "clear_missing": 1,
+   "sentences": 8
+  },
+  {
+   "bookId": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "title": "Clean Cat",
+   "stage": 2,
+   "blocker": "page_without_narration",
+   "clear_missing": 3,
+   "sentences": 31
+  },
+  {
+   "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "title": "Hugs in the City",
+   "stage": 2,
+   "blocker": "page_without_narration",
+   "clear_missing": 6,
+   "sentences": 24
+  },
+  {
+   "bookId": "8eac6478-452e-48ab-8373-567159745c22",
+   "title": "How Do You Eat?",
+   "stage": 2,
+   "blocker": "page_without_narration",
+   "clear_missing": 7,
+   "sentences": 28
+  },
+  {
+   "bookId": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "title": "Seven Colours in a Rainbow",
+   "stage": 1,
+   "blocker": "page_without_narration",
+   "clear_missing": 13,
+   "sentences": 17
+  },
+  {
+   "bookId": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+   "title": "Busy Ants",
+   "stage": 2,
+   "blocker": "page_without_narration",
+   "clear_missing": 15,
+   "sentences": 22
+  },
+  {
+   "bookId": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "title": "Gappu Can't Dance",
+   "stage": 1,
+   "blocker": "page_without_narration",
+   "clear_missing": 15,
+   "sentences": 34
+  },
+  {
+   "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "title": "How Many?",
+   "stage": 1,
+   "blocker": "page_without_narration",
+   "clear_missing": 17,
+   "sentences": 22
+  },
+  {
+   "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "stage": 2,
+   "blocker": "page_without_narration",
+   "clear_missing": 22,
+   "sentences": 33
+  },
+  {
+   "bookId": "0793464b-8211-455e-963f-045fc98ce301",
+   "title": "Sleepy Mr Sloth",
+   "stage": 2,
+   "blocker": "page_without_narration",
+   "clear_missing": 24,
+   "sentences": 39
+  },
+  {
+   "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "stage": 2,
+   "blocker": "page_without_narration",
+   "clear_missing": 36,
+   "sentences": 42
+  },
+  {
+   "bookId": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "title": "Angry Akku",
+   "stage": 2,
+   "blocker": "page_without_narration",
+   "clear_missing": 98,
+   "sentences": 120
+  }
+ ]
+}
