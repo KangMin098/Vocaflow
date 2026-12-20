@@ -54,7 +54,7 @@ import {
   visibleTo,
   type NavItem,
 } from '../sidebar-config'
-import { allEntryItems, learnerNav, navEntries, type TopEntry } from '../top-nav-data'
+import { allEntryItems, learnerNav, navEntries, sectionTrail, type TopEntry } from '../top-nav-data'
 
 const render = (band: AudienceBand | null, pathname = '/hub', search = new URLSearchParams()) => {
   nav.pathname = pathname
@@ -276,5 +276,25 @@ describe('학습자 막대 — 현재 위치를 정확히 한 번 말한다', ()
     const html = render('middle')
     expect(html).toContain('aria-label="검색 (Ctrl+K)"')
     expect(html).toContain('aria-haspopup="dialog"')
+  })
+})
+
+describe('두 번째 줄 — 구역 ▸ 지금 화면 · 같은 묶음의 형제', () => {
+  it('서가 화면은 Library 구역, 형제는 서가 묶음(도서 · 글 · …)이다', () => {
+    const t = sectionTrail(navEntries(learnerNav('middle')), '/library/books')
+    expect(t?.section).toBe('Library')
+    expect(t?.here.href).toBe('/library/books')
+    const shelf = NAV_GROUPS[0].items.find((i) => i.href === '/library')!.children!.map((c) => c.href)
+    expect(t?.siblings.map((s) => s.href)).toEqual(shelf)
+  })
+  it('연습 화면의 형제는 흐름 순서를 지킨다', () => {
+    const t = sectionTrail(navEntries(learnerNav('high')), '/scriptquiz')
+    expect(t?.section).toBe('Practice')
+    expect(t?.siblings.map((s) => s.href)).toEqual(['/scriptquiz', '/dictate'])
+  })
+  it('메뉴 밖 주소 · 미취학 링크 칸 · 프로필은 그리지 않는다', () => {
+    expect(sectionTrail(navEntries(learnerNav('middle')), null)).toBeNull()
+    expect(sectionTrail(navEntries(learnerNav('preschool')), '/play')).toBeNull()
+    expect(sectionTrail(navEntries(learnerNav('middle')), '/settings')).toBeNull()
   })
 })

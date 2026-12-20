@@ -17,6 +17,7 @@ import { ModuleBanner } from '@/components/layout/ModuleBanner'
 import { SessionFrame } from '@/components/layout/SessionFrame'
 import { AppHeader } from '@/components/layout/AppHeader'
 import { LadderRibbon } from '@/components/layout/LadderRibbon'
+import { SectionBar } from '@/components/layout/SectionBar'
 import { computeTodayStatus } from '@/lib/learner/today-status'
 import { fetchShellBand } from '@/lib/learner/shell-band-query'
 import { fetchWayfinder } from '@/lib/learner/wayfinder-query'
@@ -64,6 +65,8 @@ export default async function MainLayout({ children }: { children: React.ReactNo
             폰에서는 이 줄이 없으면 두 화면으로 가는 길이 아예 없다. 상태 띠 위에 둔다:
             띠 안에 넣으면 ADR 0006 D2(띠는 상태 표면 하나)가 되돌아간다. */}
         <MobileUtilityBar signedIn={wayfinder !== null} />
+        {/* 두 번째 줄 — 구역 알약 ▸ 지금 화면 · 같은 묶음의 형제 화면(2026-12-20 · 참조 tines 하위 화면). 데스크톱만. */}
+        <SectionBar band={band} />
         {/* 2026-12-05 — 나침반 띠 자리에 12칸 사다리 띠(segment-design ⑤-5). */}
         <LadderRibbon data={shellBand} />
         {/* `tabIndex={-1}` 이 있어야 건너뛰기 링크가 실제로 여기에 포커스를 놓는다 —

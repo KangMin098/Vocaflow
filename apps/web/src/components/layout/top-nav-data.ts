@@ -483,3 +483,37 @@ export function allEntryItems(entries: readonly TopEntry[]): NavItem[] {
   }
   return out
 }
+
+/** 두 번째 줄(참조 tines 하위 화면의 「Solutions ▸ Security · 형제 링크」) — 지금 화면이 속한 구역과 같은 묶음. */
+export interface SectionTrail {
+  /** 막대 칸 key */
+  key: string
+  /** 구역 이름(막대 칸 라벨) */
+  section: string
+  /** 구역 알약이 가는 곳 — 그 패널의 첫 카드 */
+  sectionHref: string
+  /** 지금 화면 */
+  here: NavItem
+  /** 같은 묶음의 형제(지금 화면 포함, 패널 차례) */
+  siblings: NavItem[]
+}
+
+/**
+ * 지금 주소(`pickCurrent` 결과)가 어느 패널의 어느 묶음에 있는지 — 없으면 null(두 번째 줄을 그리지 않는다).
+ * 링크 칸(미취학 · 역할)은 형제가 없으니 null 이다.
+ */
+export function sectionTrail(entries: readonly TopEntry[], current: string | null): SectionTrail | null {
+  if (!current) return null
+  for (const e of entries) {
+    if (e.kind !== 'menu' || e.key === 'profile') continue
+    const first = e.panel.columns[0]?.features[0]?.item ?? e.panel.columns[0]?.rows[0]?.item
+    if (!first) continue
+    const groups: NavItem[][] = e.panel.columns.map((c) => [...c.features.map((f) => f.item), ...c.rows.map((r) => r.item)])
+    if (e.panel.links) groups.push(e.panel.links.items)
+    for (const g of groups) {
+      const here = g.find((i) => i.href === current)
+      if (here) return { key: e.key, section: e.label, sectionHref: first.href, here, siblings: g }
+    }
+  }
+  return null
+}
