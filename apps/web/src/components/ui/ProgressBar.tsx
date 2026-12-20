@@ -104,6 +104,7 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           <div
             className={cn(
               "h-full rounded-full",
+              !animated && "hl-grow",
               "transition-[width] duration-slow ease-out",
               colorStyles[color],
               animated && "animate-pulse",
