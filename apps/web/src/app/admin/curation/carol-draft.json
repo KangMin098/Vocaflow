@@ -1,0 +1,597 @@
+{
+  "schema": "classic-draft@1",
+  "bookId": "66b084a0-72a1-414a-98ea-3c27308772fc",
+  "sourceHash": "4c3529908545a1ee71ecf0f244547e9b7d03da467c7b6f3ec2295db088863e3d",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "A Christmas Carol",
+  "hook": "Seven years after his partner died, Scrooge saw his face again. What could a dead man want with him?",
+  "units": [
+    {
+      "first_paragraph": 0,
+      "last_paragraph": 47,
+      "title": "A Cold Christmas Eve",
+      "observation": "말리의 사망을 증명하는 긴 설명은 서명과 그대로 남은 간판으로 줄였다. 거리에서 혼자 걷는 모습과 밥의 박수를 이어 붙였다.",
+      "rationale": "사람을 멀리하는 습관이 사무실에서 어떤 침묵을 만드는지 보여 준다.",
+      "reader_expectation": "박수 한 번에도 얼어붙는 사무실에서 누가 다시 스크루지에게 부탁할 수 있을까?",
+      "paragraphs": [
+        "Jacob Marley had been dead for seven years. His partner, Ebenezer Scrooge, had signed the papers himself. But above their office door, the sign still said Scrooge and Marley. People sometimes called the old man Marley. He answered to either name. Most people never called to him at all. On cold winter days, Scrooge pulled his shoulders up and walked alone. People in the street kept well away from him. Even the dogs knew better than to come too close.",
+        "That suited Scrooge very well. On Christmas Eve he sat counting money with his office door open. From his desk he could watch Bob Cratchit, his clerk, copying letters in the next room. Bob had a white scarf round his neck. His fire was so small that he tried to warm his fingers over a candle. The coal was in his master’s room. Just then a cheerful voice wished Scrooge a merry Christmas. His nephew Fred had come to visit.",
+        "“Merry?” said Scrooge. “What have you got to be merry about? You’re poor enough.” Fred grinned. “Then what have you got to be sad about, Uncle? You’re rich enough.” At Christmas, Fred said, people opened their hearts to others. It had never put money in his pocket, but it had done him good. Bob clapped before he could stop himself. Scrooge turned sharply towards him. Bob hurried back to his fire. Fred invited his uncle to dinner, but Scrooge sent him away."
+      ]
+    },
+    {
+      "first_paragraph": 48,
+      "last_paragraph": 89,
+      "title": "A Face at the Door",
+      "observation": "가난한 사람을 도울 제도에 관한 논쟁은 감옥과 구빈원, 비용을 대는 사람의 답변으로 압축했다. 캐럴을 부르는 아이와 말리의 얼굴은 서로 다른 문 앞에 남겼다.",
+      "rationale": "낮에는 스크루지가 방문객을 내쫓지만 밤에는 자기 집 앞에서 물러선다. 문을 사이에 둔 두 사람의 위치가 바뀐다.",
+      "reader_expectation": "얼굴이 사라지고 문을 두 번 잠그면 말리를 정말 밖에 둘 수 있을까?",
+      "paragraphs": [
+        "Two gentlemen came in as Fred went out. They were collecting money for food and warm clothes. One of them held his pen ready. “How much shall I put you down for, Mr Scrooge?” “Nothing. Were the prisons closed? Did the workhouses shut down?” Scrooge paid taxes to keep those places open. The gentleman explained that some people would rather die than go there. “Then let them die,” said Scrooge. “There would be fewer people to feed.” The men put away their papers and left.",
+        "Outside, the fog grew thicker. A little boy bent down to the keyhole and began to sing a Christmas song. Scrooge grabbed his ruler. The boy ran off in fright, leaving the cold air to come through the keyhole alone. At closing time Scrooge agreed to give Bob Christmas Day off with pay. He made sure Bob knew how unfair he thought it was. Then he went to his usual place for supper and walked home alone.",
+        "Scrooge lived in the rooms that had once belonged to Marley. He put his key in the lock. There, in place of the heavy door knocker, was Marley’s pale face. His glasses rested on his forehead, just as they used to. Scrooge let go of the key. When he looked again, he saw only the knocker. He lit a candle inside and searched the rooms. Nothing. He locked his door twice and sat by the fire with a bowl of thin porridge."
+      ]
+    },
+    {
+      "first_paragraph": 90,
+      "last_paragraph": 150,
+      "title": "Who Made the Chain?",
+      "observation": "벽난로 타일의 여러 형상과 소화 불량에 대한 농담은 줄였다. 투명한 몸과 앉는 동작의 모순, 말리의 허리를 감은 쇠사슬과 직업 도구는 살렸다.",
+      "rationale": "유령을 의심하는 독자도 사슬의 재료를 보고 어떤 삶을 살았는지 먼저 추리할 수 있다.",
+      "reader_expectation": "말리가 평생 만든 사슬이라면 같은 사무실에서 일한 스크루지에게도 사슬이 있을까?",
+      "paragraphs": [
+        "A bell on the wall began to move. Soon every bell in the house was ringing. They stopped together. Then came the sound of a heavy chain, first below him, then on the stairs, then right outside his room. A man walked straight through the locked door. A long chain hung round his waist. On it were keys, heavy boxes for money, and books of business accounts. Scrooge knew those glasses. He knew that voice too.",
+        "The visitor said he had once been Jacob Marley, his partner. Scrooge could see right through him. Could a man with a body like that sit down? Scrooge watched closely as Marley took the chair across the fire from him. Perhaps something he had eaten had upset his stomach. Perhaps there was no ghost at all. Then Marley gave a terrible cry and shook his chain. Scrooge fell to his knees and begged him to explain why he was there.",
+        "Marley lifted his chain. He had made it himself, he said, one link at a time, while he was alive. Scrooge looked down at the heavy rings and shook with fear. His own chain, Marley warned him, had been just as long seven years ago. And it had grown since then. “But you were so good at business, Jacob!” “Business?” The chain shook. “The people who needed my help were my business!”"
+      ]
+    },
+    {
+      "first_paragraph": 151,
+      "last_paragraph": 172,
+      "title": "Two Locks",
+      "observation": "세 유령의 방문 시각 중 첫 방문의 한 시를 남기고 배회하는 유령 무리에서 아이를 안은 여인에게 손을 쓰지 못하는 한 명을 골랐다.",
+      "rationale": "후회하는 유령과 아직 문을 잠글 수 있는 산 사람의 행동을 연이어 본다.",
+      "reader_expectation": "잠긴 문을 그대로 통과한 방문자가 또 온다면 이번에는 무엇으로 막을 수 있을까?",
+      "paragraphs": [
+        "There was still a chance for Scrooge. Three spirits would visit him, Marley said. The first would come when the clock struck one. The window rose as Marley moved towards it. He floated out into the fog. Scrooge went to the window and saw the air full of ghosts, each dragging a chain. One was crying over a poor woman with a baby below. He wanted to help her now. He no longer could.",
+        "The voices grew faint. Soon the street was as quiet as it had been when Scrooge came home. He shut the window and went back to the door. By the light of his candle he checked the lock. The door was still locked twice. The bolts had not moved. Nobody had opened that door. Scrooge tried to say that the whole thing was nonsense. He got only halfway through the word. Too tired even to take off his clothes, he went to bed and fell asleep at once."
+      ]
+    },
+    {
+      "first_paragraph": 173,
+      "last_paragraph": 226,
+      "title": "The Boy by the Fire",
+      "observation": "시간을 거꾸로 센 듯한 혼란은 열두 번의 종과 한 시의 방문으로 줄였다. 유령의 머리에서 나오는 빛과 큰 모자는 처음부터 함께 보인다.",
+      "rationale": "어두운 침대에서 밝은 길로 장소가 바뀌어도 빛의 출처를 놓치지 않게 한다. 빈 교실에 남은 아이를 본 뒤 어른의 눈물로 정체를 확인한다.",
+      "reader_expectation": "늘 혼자가 편하던 노인은 왜 혼자 책을 읽는 아이를 보고 울었을까?",
+      "paragraphs": [
+        "When Scrooge woke up, the room was dark. He heard the church clock strike twelve. Twelve? It had been past two when he went to bed. He lay there trying to work it out. Then he remembered Marley’s promise. He waited for one o’clock. The bell sounded once. A light flashed. A hand pulled back the curtain right beside his face. Scrooge sat halfway up in bed. There was his visitor, almost nose to nose with him.",
+        "The stranger was the size of a child, with white hair like an old man’s. There was not a line on its face. It wore a white robe and held a branch of green holly. A clear light shone from the top of its head. Under one arm it carried a great cap that could cover the light. This was the Ghost of Christmas Past. Whose past? Scrooge’s own. It took his arm and led him towards the window.",
+        "Scrooge was afraid he would fall. The spirit touched his heart, and together they passed through the wall. They stood on a snowy road. Scrooge knew every tree. Boys were riding home for Christmas, calling to one another as they went. At the end of the road stood his old school. In a long, empty room, one boy sat reading by a weak little fire. Scrooge sat down on a bench and cried. That forgotten boy was himself."
+      ]
+    },
+    {
+      "first_paragraph": 227,
+      "last_paragraph": 257,
+      "title": "Someone Came for Him",
+      "observation": "책에서 나온 수많은 인물은 알리바바로 대표했다. 캐럴 소년을 떠올리는 후회와 팬이 찾아오는 훗날의 크리스마스를 나누고 조카와의 관계를 남겼다.",
+      "rationale": "가난했던 아이를 안타까워하는 마음이 자신이 쫓아낸 아이와 거절한 가족에게 옮겨 가는 과정을 따라간다.",
+      "reader_expectation": "자신을 집에 데려간 동생의 아들이 식사에 초대했을 때 스크루지는 어떻게 대했는가?",
+      "paragraphs": [
+        "There was Ali Baba outside the window! Scrooge remembered him from the boy’s book. On lonely days, the people in those stories had been his friends. Suddenly he thought of the little singer at his office door. He wished he had given the boy something. The room changed. It was another Christmas. The schoolboy was older now, and still alone. Then the door flew open. A little girl ran in, threw her arms round his neck and kissed him. His sister Fan had come to take him home.",
+        "Their father had grown kinder, Fan explained. She had asked once more if her brother could come home. This time he had said yes. The boy’s trunk was tied to the top of a carriage. The two children climbed in and drove away through the snow. The spirit reminded Scrooge that Fan had died and left one child. Scrooge knew who that child was. Fred, the very nephew whose dinner invitation he had refused."
+      ]
+    },
+    {
+      "first_paragraph": 258,
+      "last_paragraph": 282,
+      "title": "What the Party Cost",
+      "observation": "무도회 손님과 음식의 긴 목록을 창고를 비우는 두 견습생과 춤추는 고용주 부부로 좁혔다. 돈을 세는 질문은 그대로 남겼다.",
+      "rationale": "고용주를 두둔하는 스크루지의 말이 자신에게도 적용되는 순간을 밥의 이름으로 짚는다.",
+      "reader_expectation": "작은 말 한마디로 밥의 하루를 바꿀 수 있다는 사실을 깨달은 스크루지는 무슨 말을 하고 싶었을까?",
+      "paragraphs": [
+        "Now they were in a busy city street. Scrooge knew the building at once. It was the warehouse where he had learned his trade. Behind a high desk sat old Mr Fezziwig. At seven he put down his pen and called to young Ebenezer and Dick. Work was over. They needed room for a party! The two young men moved everything out of the way. They swept the floor, lit the lamps and built up the fire. The warehouse was ready for dancing.",
+        "In came a man with a fiddle, then the guests. Soon Mr and Mrs Fezziwig were dancing together. Everyone watched their feet fly through the steps. “All this for a few pounds,” said the spirit. “Why thank him so much?” Scrooge had an answer ready. A few words from a master could make work a joy or a great trouble. He stopped. He wished he could say a word to Bob Cratchit just then."
+      ]
+    },
+    {
+      "first_paragraph": 283,
+      "last_paragraph": 323,
+      "title": "The Light Under the Cap",
+      "observation": "벨의 이별 사유는 빈손인 자신을 지금도 선택하겠느냐는 질문에 모았다. 딸을 벨로 착각하는 순간과 남편이 본 불 켜진 사무실을 나란히 놓았다.",
+      "rationale": "가족이 모여 있는 불빛에서 혼자 남은 사무실의 촛불을 거쳐 끝내 가릴 수 없는 과거의 빛으로 연결한다.",
+      "reader_expectation": "모자를 눌러도 빛이 남는다면 기억 속 자신의 선택을 외면할 수 있을까?",
+      "paragraphs": [
+        "The young man Scrooge saw next had grown older. His eyes had a hungry look. Beside him sat Belle, dressed in black because someone had died. Tears filled her eyes. When they had promised to marry, they had both been poor. Now money came first with him. If he were free today, would he choose a girl with no money? He could not say he would. Belle set him free from his promise. She wished him well and left.",
+        "Scrooge begged the spirit to stop. Instead, it showed him a room full of children. There was Belle by the fire. No, that young woman was her daughter. Belle herself was older now. When her husband came home, the children rushed at him and his presents. Later, the little ones went to bed. Belle sat smiling by the fire with her husband and their grown daughter. Scrooge watched alone. A daughter like that might once have called him father.",
+        "Belle’s husband had seen Scrooge that very evening, alone in his office by candlelight. His partner was close to death. Scrooge could bear no more. He turned on the spirit and pulled its great cap down over its head. The whole figure disappeared under the cap. He pressed down hard, but light still poured out across the floor. He was back in his own room. His hands grew weak. He reached his bed and fell into a deep sleep."
+      ]
+    },
+    {
+      "first_paragraph": 324,
+      "last_paragraph": 344,
+      "title": "The Room Next Door",
+      "observation": "한 시가 지나도 방문자가 오지 않는 기다림을 문틈의 빛으로 좁힌다. 음식 목록 대신 평소 방과 오늘의 불길을 대비한다.",
+      "rationale": "침대 안의 사람이 먼저 문을 열게 해 두려움에서 호기심으로 넘어가는 선택을 보인다.",
+      "reader_expectation": "거인이 방을 채운 까닭은 무엇이며 스크루지는 그와 어디까지 갈까?",
+      "paragraphs": [
+        "One o’clock came and went. Scrooge sat up in bed, ready for almost anything. Nothing happened. Then he noticed a light on his bed. It came from the next room. He got up and put his hand on the door. A voice called his name. Was this really his room? Green holly covered the walls. A great fire burned, and on a mountain of fruit and meat sat a giant holding a bright torch.",
+        "Scrooge stepped inside and bowed his head. The giant wore a green coat with white fur along the edges. His feet were bare. On his head was a crown of holly. He was the Ghost of Christmas Present. Last night Scrooge had argued with his visitor. Now he asked this one to teach him. He took hold of the green coat. The warm room vanished. They stood in a cold street full of cheerful people."
+      ]
+    },
+    {
+      "first_paragraph": 345,
+      "last_paragraph": 364,
+      "title": "Baskets at the Door",
+      "observation": "가게 진열을 줄이고 바구니끼리 부딪히는 장난스러운 소동과 빵집 앞의 다툼을 이어 놓는다. 안식일 논쟁은 덜었다.",
+      "rationale": "같은 거리에서도 웃음과 다툼이 갈릴 때 횃불이 하는 일을 먼저 보여 준다.",
+      "reader_expectation": "가장 작은 저녁상이 놓인 밥의 집에서는 횃불이 무엇을 바꿀까?",
+      "paragraphs": [
+        "Men on the roofs threw snow down into the street. Now and then they threw a snowball at a friend. Down below, the shops were full of oranges, nuts and sweet spices. Everyone wanted to get home with the best things for dinner. Two people hurried through a shop door at once, and their baskets crashed together. Some shoppers even left their food on the counter. Back they came, laughing at their own mistakes.",
+        "Church bells rang. Families who had no oven of their own carried their dinners to the baker’s shop. At the door, the Spirit held his torch over the pots and shook a little of its sweet smoke onto the food. If anyone began to argue, a little more smoke soon stopped the quarrel. The poorest dinners needed his gift most. Soon he stood outside the small home of Bob Cratchit, the clerk Scrooge paid just fifteen shillings a week."
+      ]
+    },
+    {
+      "first_paragraph": 365,
+      "last_paragraph": 406,
+      "title": "A Place by the Fire",
+      "observation": "마사의 숨바꼭질과 식사 준비를 줄이고 팀을 어깨에 태운 밥, 푸딩을 든 어머니, 아들의 손을 잡은 아버지를 차례로 보인다.",
+      "rationale": "음식의 양보다 누가 함께 있느냐에 시선을 옮겨 팀이 없는 미래의 무게를 키운다.",
+      "reader_expectation": "축복을 받은 스크루지는 가족의 걱정을 듣고 자신이 했던 말을 어떻게 받아들일까?",
+      "paragraphs": [
+        "Martha came home from work just in time to hide from her father for fun. In came Bob in his old coat and long scarf, with Tiny Tim on his shoulder. The boy had a small crutch and an iron support on one leg. When Bob looked sad to find Martha away, she ran out to hug him. At church, Tim had hoped that seeing him would remind people of the One who made others walk again.",
+        "They heard Tim’s crutch tap across the floor. Then came the goose. The children watched every move of their mother’s knife. With potatoes and apple sauce, there was enough for everyone. But what about the pudding? Mrs. Cratchit went out alone to fetch it. What if it fell apart? In she came, her face hot and proud, carrying a small pudding covered in blue flames. No one said a word about its size.",
+        "The family sat in a half circle by the fire. Bob raised his drink, and Tim added a blessing for everyone. Bob held the boy’s thin hand. “Will Tim live?” asked Scrooge. “If nothing changes, I see an empty seat.” “Oh, no! Please!” The Spirit looked at him. “There would be fewer people to feed.” Scrooge looked down. Then Bob raised his drink to his employer. Even his wife drank to Scrooge, but the room went quiet."
+      ]
+    },
+    {
+      "first_paragraph": 407,
+      "last_paragraph": 418,
+      "title": "Where the Wind Blows",
+      "observation": "불을 밝히는 거리에서 광산과 등대, 배까지 이어지는 긴 이동을 빛과 소리로 묶는다.",
+      "rationale": "집집마다 비슷한 저녁이 반복되는 대신 고립이 커져도 함께하는 방법이 남는지 보여 준다.",
+      "reader_expectation": "바람 소리를 뚫고 다음에 들리는 목소리는 누구의 것일까?",
+      "paragraphs": [
+        "Soon the children were talking again. Tim sang a little song in a clear voice. Their clothes were old and their shoes let in water, but Scrooge kept turning to look at them, especially Tim. Outside, snow was falling. Fires shone through the windows, and people hurried off to visit friends. Ahead of them ran the man lighting the street lamps. As the Spirit passed him, he laughed out loud, though he could see no one beside him.",
+        "Suddenly there were no streets. Cold wind swept over the empty land. One small light came from a house of stone and mud. Inside, a family of miners sang around a fire. An old man led the song, and the children knew the words. Then the Spirit took Scrooge out over the sea. Two men in a lonely lighthouse sang together. Even on a ship far from land, the sailors thought of people at home who remembered them."
+      ]
+    },
+    {
+      "first_paragraph": 419,
+      "last_paragraph": 443,
+      "title": "An Invisible Guest",
+      "observation": "프레드의 웃음과 해마다 초대하겠다는 뜻을 남기고 손님들의 연애 농담을 줄였다. 하프 선율은 앞 장의 동생과 연결한다.",
+      "rationale": "보이지 않는 손님이 소리만으로 가족의 일원이 되어 가는 순서를 따라간다.",
+      "reader_expectation": "함께 놀고 싶어진 스크루지는 자신이 놀이의 주제가 되면 어떤 기분일까?",
+      "paragraphs": [
+        "Above the sound of the wind came a laugh that Scrooge knew well. There was his nephew, in a warm room with his friends. Fred was holding his sides with laughter. His wife joined in, and soon the whole room was laughing. Uncle Scrooge had called Christmas a waste of time, and he meant it! Fred’s wife was angry with the old man. Fred felt sorry for him. What good was all his money if he never enjoyed it?",
+        "Fred would invite his uncle to dinner again next year, and the year after that. Perhaps one day the old man would be a little kinder to his clerk. After tea, Fred’s wife played the harp. One tune was so simple that Scrooge could have learned it in a minute. His little sister had known it too. As he listened, he remembered the day she came to take him home from school. His heart grew softer.",
+        "Then the games began. One man had his eyes covered, but somehow he always found the same young woman. When everyone sat down to play guessing games, Scrooge leaned in to play too. He called out answers that no one could hear. He was quite good at this! The Spirit was ready to go, but Scrooge begged him to stay. Another game was just starting. Could they have another half hour, just this once?"
+      ]
+    },
+    {
+      "first_paragraph": 444,
+      "last_paragraph": 471,
+      "title": "A Game of Questions",
+      "observation": "맞히기 놀이와 유령의 노화를 한 단락에 담고 소년과 소녀의 이름, 감옥과 구빈원에 관한 반문을 남긴다.",
+      "rationale": "가벼운 질문에 웃던 사람이 자신의 답을 돌려받는 무거운 질문 앞에 서게 한다.",
+      "reader_expectation": "자정에 나타난 말 없는 손님은 스크루지가 외면했던 것 중 무엇을 보여 줄까?",
+      "paragraphs": [
+        "Was it an animal? Yes. Did it growl? Yes. Was it a horse? No. Fred jumped up from the sofa and stamped his feet, laughing at every question. At last someone guessed it. Uncle Scrooge! Fred wished his uncle a merry Christmas, and Scrooge almost thanked him. But they were already moving on, through hospitals and prisons and homes of every kind. The Spirit’s hair was turning grey. His life would end at midnight, only fifteen minutes away.",
+        "Something like a foot showed below the old Spirit’s coat. Out came two thin children in torn clothes. A boy and a girl held on to the cloth. They belonged to all of us, the Spirit said. The boy was Ignorance. The girl was Want. “Can’t anyone help them?” Scrooge asked. “Are there no prisons?” said the Spirit. “No workhouses?” Again the answers were his own. Midnight struck. The Spirit was gone. A dark figure in a hood came closer through the mist."
+      ]
+    },
+    {
+      "first_paragraph": 472,
+      "last_paragraph": 512,
+      "title": "The Empty Corner",
+      "observation": "유령의 모습을 묘사한 비유와 사업가들의 외모를 덜고, 유령의 손에서 사람들이 모인 곳으로 시선을 옮긴다. 거래소에서 늘 서던 자리가 다른 사람에게 넘어가는 순간을 남긴다.",
+      "rationale": "말하지 않는 유령 대신 사람들이 하는 말과 비어 있는 자리로 죽은 사람의 정체를 추론하게 한다.",
+      "reader_expectation": "동료들은 누구의 죽음을 이렇게 가볍게 말할까. 늘 같은 시간에 나타나던 스크루지는 어디 있을까.",
+      "paragraphs": [
+        "A dark figure came near. Scrooge fell to his knees. A black robe covered the stranger from head to foot. All Scrooge could see was one hand. Was this the last spirit? Had it come to show him the future? The hand pointed ahead. Scrooge was more afraid of this spirit than of the other two. Still, he followed it. Soon they stood among a group of businessmen. Someone had died last night. Who would get his money?",
+        "One man said he might go to the funeral if he got a free lunch. The others laughed. Scrooge knew these men. He knew the place too. He looked at the clock. At this hour he always stood in a certain corner to do business. Another man stood in his place. Scrooge searched the crowd for his own face. He could not find it. The spirit led him away, through narrow streets where the air smelled terrible."
+      ]
+    },
+    {
+      "first_paragraph": 513,
+      "last_paragraph": 560,
+      "title": "What the Dead Man Left",
+      "observation": "고물상에 쌓인 물건의 목록과 가격 흥정을 줄인다. 서로 아는 세 사람이 웃고, 침대 커튼을 팔고, 커튼이 없는 침대가 나타나는 순서를 유지한다.",
+      "rationale": "돈을 받을 사람이 누구냐는 앞의 물음을, 남의 물건을 떼어 팔아 돈을 받는 사람들의 모습으로 되받는다. 시신의 얼굴은 독자에게도 감춘다.",
+      "reader_expectation": "죽은 사람의 곁에서 돈을 챙긴 사람들 말고, 그의 죽음을 슬퍼한 사람은 없을까.",
+      "paragraphs": [
+        "Old Joe bought and sold all kinds of old things in a dirty little shop. A woman slipped in with a heavy bag. A second woman came in, followed by a man who helped at funerals. The three looked at each other and laughed. They had all come to sell things from the same house. Why should they worry about the owner now? If he had been kinder, someone might have stayed with him when he died.",
+        "Joe counted out what he would pay for each lot. Then he opened the first woman's bundle. Bed curtains! Had she really climbed up and taken them down with the dead man still in the bed? She had. She had even taken the fine shirt they had put on him for his funeral. Scrooge watched in horror. Here were three people making money from a man who could no longer say a word.",
+        "The shop was gone. Now Scrooge stood beside a bed without curtains. A thin sheet covered the dead man's face. The spirit pointed to his head. Scrooge had only to lift the sheet to see who it was. He could not do it. Was there anyone in the whole city who felt anything about this death? Scrooge begged the spirit to show him. The black robe passed before his eyes, and daylight filled the room."
+      ]
+    },
+    {
+      "first_paragraph": 561,
+      "last_paragraph": 602,
+      "title": "Two Children on His Knees",
+      "observation": "빚진 부부의 안도와 크래칫 집의 적막을 붙인다. 성경 구절과 직장 이야기 일부를 덜고, 팀을 업고 빨리 걷던 아버지와 두 아이가 아버지를 감싸는 행동을 남긴다.",
+      "rationale": "슬퍼하는 사람이 없던 죽음과 사랑받던 아이의 죽음을 설명 없이 나란히 둔다. 남은 아이들의 몸짓이 빈자리를 느끼게 한다.",
+      "reader_expectation": "두 집의 죽음은 왜 이렇게 다르게 기억될까. 스크루지는 자기 이름이 어디에 남았는지 찾게 될까.",
+      "paragraphs": [
+        "A young mother was waiting for her husband. They owed money to the dead man. Now they had more time to pay. His death had brought them relief! Scrooge asked to see a death that made people feel love for one another. At once he knew the little room around him. How quiet the Cratchits were! Peter had a book open. His mother and sisters were sewing. Mrs. Cratchit put down her work and rubbed her eyes.",
+        "Bob was late. He used to walk so fast with Tiny Tim on his shoulder. Today he had stopped to see the green place where they would lay Tim to rest on Sunday. When Bob came home, two little children climbed onto his knees. Each pressed a cheek against his face. For a while he tried to be brave. Then he cried for his little boy. Upstairs, he sat beside Tim before he could come down and talk to them again."
+      ]
+    },
+    {
+      "first_paragraph": 603,
+      "last_paragraph": 637,
+      "title": "The Name on the Stone",
+      "observation": "아이들이 팀을 기억하겠다는 약속과 서명이 바뀐 사무실을 짧게 이어 묘비로 간다. 유령이 침대 기둥으로 변하는 모습은 옷자락을 붙잡은 그림 다음으로 미룬다.",
+      "rationale": "사람들 기억에 남는 이름과 돌에만 남는 이름을 대비한다. 간청하는 순간에는 미래를 고칠 수 있는지 아직 알려 주지 않는다.",
+      "reader_expectation": "지금부터 다르게 살면 묘비까지 이르는 길도 달라질 수 있을까.",
+      "paragraphs": [
+        "The family promised never to forget Tiny Tim. Scrooge still had a question. Where was his future self? They passed his office, but the name above the door was different. At last they came to a churchyard. Long grass grew over the graves. The spirit pointed to a stone. Could a man change his future by changing the way he lived? No answer came. Shaking, Scrooge stepped closer and read his own name on the stone. Ebenezer Scrooge.",
+        "So he was the man on the bed! Scrooge dropped to his knees and caught hold of the spirit's robe. There must still be time. Why else would the spirit have shown him all this? He would keep Christmas in his heart every day of the year. He would remember what all three spirits had taught him. He held out his hands. “Please! Tell me I can still change the words on that stone!”"
+      ]
+    },
+    {
+      "first_paragraph": 638,
+      "last_paragraph": 677,
+      "title": "A Secret for Christmas Morning",
+      "observation": "검은 형체가 줄어 침대 기둥으로 돌아오는 순간을 이 화의 첫머리로 옮긴다. 종소리 묘사와 소년에게 주는 심부름 값은 줄이고 커튼을 확인한 뒤 옷을 뒤집어 입는 행동을 남긴다.",
+      "rationale": "직전 화의 커튼 없는 침대와 반대로 커튼이 남아 있음을 확인한 다음, 살 기회를 얻은 사람이 무엇을 하는지 보여 준다.",
+      "reader_expectation": "그토록 큰 칠면조를 누구에게 보낼까. 돈을 모으던 사람은 자선 기금을 걷던 신사에게 얼마를 내겠다고 했을까.",
+      "paragraphs": [
+        "The dark robe grew smaller and smaller until Scrooge was holding a post of his own bed. His curtains were still there! He had time to change. He laughed through his tears and pulled his clothes on inside out and upside down. Bells rang outside. He opened the window. “You there, boy! What day is it?” “Today? Why, it’s Christmas Day!” He had not missed it. Was the biggest turkey still in the shop down the street?",
+        "The boy knew the bird. It was almost as big as he was! Scrooge sent him to buy it. He would send it to Bob's house and never tell Bob who sent it. When the man arrived with the huge turkey, Scrooge bent over laughing. The man would need a cab to carry it! Later, in the street, Scrooge met one of the gentlemen who had asked him for money for the poor. He apologized and whispered a sum in his ear."
+      ]
+    },
+    {
+      "first_paragraph": 678,
+      "last_paragraph": 708,
+      "title": "Late for Work",
+      "observation": "교회와 거리에서 보낸 시간을 줄여 조카가 내민 손과 스크루지가 밥의 등을 두드리는 손을 잇는다. 지각을 다그치는 말 뒤에 임금 인상을 밝히는 순서를 살린다.",
+      "rationale": "환대를 먼저 받은 사람이 다음 아침 직장에서 환대하는 쪽으로 바뀐다. 놀라운 말에 이어 약속을 지킨 결과까지 남긴다.",
+      "reader_expectation": "예전처럼 화를 내는 듯한 스크루지를 밥은 어떻게 받아들일까. 달라진 태도가 하루를 넘겨 팀의 미래까지 바꿀까.",
+      "paragraphs": [
+        "The gentleman could hardly believe the amount. Scrooge had many years to make up for. That afternoon he walked past Fred's door several times before he dared to knock. Could he still come to dinner? Fred took his arm and shook it so hard it almost came off. What a wonderful evening they had! The next morning Scrooge got to work early. Bob was late. Scrooge put on his old angry voice. Bob began to apologize.",
+        "“I won’t put up with this any longer, Bob. So I’m going to…” Scrooge paused. “…raise your pay!” Bob could hardly believe his ears. Scrooge gave him a friendly pat on the back and wished him a merry Christmas. They would talk about how to help his family. Scrooge kept his word and did even more. Tiny Tim lived, and Scrooge became a second father to him. As Tim would say, “God bless us, every one!”"
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 1,
+      "unit": 0,
+      "after": 0,
+      "reveal": "People in the street kept well away from him"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 2,
+      "unit": 0,
+      "after": 1,
+      "reveal": "Bob had a white scarf round his neck"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 3,
+      "unit": 0,
+      "after": 2,
+      "reveal": "Scrooge turned sharply towards him"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 4,
+      "unit": 1,
+      "after": 0,
+      "reveal": "Nothing. Were the prisons closed?"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 5,
+      "unit": 1,
+      "after": 1,
+      "reveal": "The boy ran off in fright"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 6,
+      "unit": 1,
+      "after": 2,
+      "reveal": "His glasses rested on his forehead"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 7,
+      "unit": 2,
+      "after": 0,
+      "reveal": "books of business accounts"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 8,
+      "unit": 2,
+      "after": 1,
+      "reveal": "Marley took the chair across the fire from him"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 9,
+      "unit": 2,
+      "after": 2,
+      "reveal": "Scrooge looked down at the heavy rings and shook with fear"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 10,
+      "unit": 3,
+      "after": 0,
+      "reveal": "the air full of ghosts"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 11,
+      "unit": 3,
+      "after": 1,
+      "reveal": "The bolts had not moved"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 1,
+      "unit": 4,
+      "after": 0,
+      "reveal": "There was his visitor"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 2,
+      "unit": 4,
+      "after": 1,
+      "reveal": "A clear light shone from the top of its head"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 3,
+      "unit": 4,
+      "after": 2,
+      "reveal": "Scrooge sat down on a bench and cried"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 4,
+      "unit": 5,
+      "after": 0,
+      "reveal": "threw her arms round his neck and kissed him"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 5,
+      "unit": 5,
+      "after": 1,
+      "reveal": "The two children climbed in and drove away through the snow"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 6,
+      "unit": 6,
+      "after": 0,
+      "reveal": "The warehouse was ready for dancing"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 7,
+      "unit": 6,
+      "after": 1,
+      "reveal": "Everyone watched their feet fly through the steps"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 8,
+      "unit": 7,
+      "after": 0,
+      "reveal": "Belle set him free from his promise"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 9,
+      "unit": 7,
+      "after": 1,
+      "reveal": "Belle sat smiling by the fire with her husband and their grown daughter"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 10,
+      "unit": 7,
+      "after": 2,
+      "reveal": "light still poured out across the floor"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 1,
+      "unit": 8,
+      "after": 0,
+      "reveal": "a giant holding a bright torch"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 2,
+      "unit": 8,
+      "after": 1,
+      "reveal": "a crown of holly"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 3,
+      "unit": 9,
+      "after": 0,
+      "reveal": "their baskets crashed together"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 4,
+      "unit": 9,
+      "after": 1,
+      "reveal": "the Spirit held his torch over the pots"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 5,
+      "unit": 10,
+      "after": 0,
+      "reveal": "Tiny Tim on his shoulder"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 6,
+      "unit": 10,
+      "after": 1,
+      "reveal": "a small pudding covered in blue flames"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 7,
+      "unit": 10,
+      "after": 2,
+      "reveal": "Tim added a blessing for everyone"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 8,
+      "unit": 11,
+      "after": 0,
+      "reveal": "the man lighting the street lamps"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 9,
+      "unit": 11,
+      "after": 1,
+      "reveal": "a family of miners sang around a fire"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 10,
+      "unit": 12,
+      "after": 0,
+      "reveal": "Fred was holding his sides with laughter"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 11,
+      "unit": 12,
+      "after": 1,
+      "reveal": "Fred’s wife played the harp"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 12,
+      "unit": 12,
+      "after": 2,
+      "reveal": "Scrooge leaned in to play too"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 13,
+      "unit": 13,
+      "after": 0,
+      "reveal": "Fred jumped up from the sofa"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 14,
+      "unit": 13,
+      "after": 1,
+      "reveal": "two thin children in torn clothes"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 1,
+      "unit": 14,
+      "after": 0,
+      "reveal": "The hand pointed ahead."
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 2,
+      "unit": 14,
+      "after": 1,
+      "reveal": "Another man stood in his place."
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 3,
+      "unit": 15,
+      "after": 0,
+      "reveal": "The three looked at each other and laughed."
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 4,
+      "unit": 15,
+      "after": 1,
+      "reveal": "Scrooge watched in horror."
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 5,
+      "unit": 15,
+      "after": 2,
+      "reveal": "He could not do it."
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 6,
+      "unit": 16,
+      "after": 0,
+      "reveal": "His mother and sisters were sewing."
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 7,
+      "unit": 16,
+      "after": 1,
+      "reveal": "Each pressed a cheek against his face."
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 8,
+      "unit": 17,
+      "after": 0,
+      "reveal": "read his own name on the stone"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 9,
+      "unit": 17,
+      "after": 1,
+      "reveal": "caught hold of the spirit's robe"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 1,
+      "unit": 18,
+      "after": 0,
+      "reveal": "pulled his clothes on inside out and upside down"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 2,
+      "unit": 18,
+      "after": 1,
+      "reveal": "Scrooge bent over laughing."
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 3,
+      "unit": 19,
+      "after": 0,
+      "reveal": "Fred took his arm and shook it so hard"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 4,
+      "unit": 19,
+      "after": 1,
+      "reveal": "a friendly pat on the back"
+    }
+  ]
+}

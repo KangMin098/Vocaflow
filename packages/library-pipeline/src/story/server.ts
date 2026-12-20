@@ -7,6 +7,7 @@
 // 브라우저 번들 금지: canonical.ts 가 node:crypto 를 쓴다. 클라이언트 컴포넌트는 `import type` 만 한다.
 
 export { CanonicalError, canonicalJson, canonicalPrettyJson, sha256Canonical, sha256Hex } from './canonical'
+export * from './classic-rewrite'
 export {
   TEXT_NORMALIZATION,
   checkEditionSpan,

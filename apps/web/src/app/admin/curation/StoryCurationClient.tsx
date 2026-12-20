@@ -20,6 +20,7 @@ import {
   type ReactNode,
 } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { ClassicRewritePanel } from './ClassicRewritePanel'
 
 import {
   attestStoryValidationAction,
@@ -444,6 +445,7 @@ export function StoryCandidatePanel({
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const [files, setFiles] = useState<Record<StoryUploadSlot, File | null>>({ source: null, policy: null, edition: null })
+  const [selection, setSelection] = useState(0)
   const [check, setCheck] = useState<StoryCandidateCheck | null>(null)
   const [steps, setSteps] = useState<StepResults>({})
   const [pending, setPending] = useState<'check' | StoryRegisterStep | null>(null)
@@ -543,7 +545,15 @@ export function StoryCandidatePanel({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <ClassicRewritePanel disabled={pending !== null} onPrepare={(next) => {
+        setFiles(next)
+        setSelection(value => value + 1)
+        setCheck(null)
+        setNotice(null)
+        setSteps({})
+        lastRun.current = null
+      }} />
+      <div key={selection} className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <FileInput
           label="원천 스냅숏 (필수)"
           hint="source.snapshot.json"

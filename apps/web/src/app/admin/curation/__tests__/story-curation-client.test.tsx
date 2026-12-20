@@ -25,6 +25,7 @@ const actions = vi.hoisted(() => ({
 const search = vi.hoisted(() => ({ value: 'line=story' }))
 
 vi.mock('@/app/admin/curation/story-actions', () => actions)
+vi.mock('@/app/admin/curation/classic-actions', () => ({ openClassicAction: vi.fn(), prepareClassicAction: vi.fn() }))
 vi.mock('@/app/admin/curation/redesign-actions', () => ({ arrangeStorySeriesAction: vi.fn(), storeStoryMeasurementAction: vi.fn(), measureStoryVersionAction: vi.fn() }))
 vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(search.value) }))
 
@@ -163,6 +164,7 @@ describe('라인 진입은 읽기만 한다', () => {
     const markup = text(html(createElement(StoryCurationClient)))
     expect(markup).toContain('후보 파일 검사 · 등록')
     expect(markup).toContain('원천 스냅숏 (필수)')
+    expect(markup).toContain('고전 리라이팅')
     expect(markup).toContain('파일 패널 닫기')
   })
 
