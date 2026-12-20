@@ -9,6 +9,8 @@
 // 지금은 `lib/wordvault/hub-query.ts` 가 허브가 이미 읽은 lemma 로 사전만 친다.
 // 남은 것은 그리기뿐이라 상태 분기도 세 갈래에서 두 갈래(못 셌다 / 분류된 게 없다)로 준다.
 
+import type { CSSProperties } from 'react'
+
 import { Capsule, Frame, InsetGroup, InsetRow } from '@/components/ui/ios'
 import type { LevelMapData } from '@/lib/wordvault/hub-query'
 
@@ -94,9 +96,11 @@ export function VocabularyLevelMap({ data }: VocabularyLevelMapProps) {
           return (
             <div key={lv} className="flex flex-1 flex-col items-center gap-2">
               <div className="flex w-full flex-1 items-end justify-center">
+                {/* 내용 모션 — 낮은 칸부터 차례로 바닥에서 자란다(`--i` = 칸 번호). 사다리는 아래에서 오른다. */}
                 <div
-                  className="w-full rounded-full transition-[height] duration-[var(--dur-ios-slow)] ease-ios-emphasized"
+                  className="hl-grow-up w-full rounded-full transition-[height] duration-[var(--dur-ios-slow)] ease-ios-emphasized"
                   style={{
+                    '--i': lv,
                     height: `${Math.max(4, heightPct)}%`,
                     backgroundColor: bg,
                     opacity: count === 0 ? 0.35 : 1,
@@ -104,7 +108,7 @@ export function VocabularyLevelMap({ data }: VocabularyLevelMapProps) {
                       isCurrent || isIPlusOne
                         ? `0 2px 8px ${isCurrent ? 'rgba(88,86,214,0.30)' : 'rgba(52,199,89,0.22)'}`
                         : 'none',
-                  }}
+                  } as CSSProperties}
                   title={`V${lv} · ${NF.format(count)}개`}
                 />
               </div>

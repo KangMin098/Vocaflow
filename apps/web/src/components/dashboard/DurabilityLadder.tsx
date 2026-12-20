@@ -26,6 +26,9 @@
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
+
+import { CountUp } from '@/components/ui/CountUp'
 
 import { RUNGS, formatDuration, type Ladder } from '@/lib/learner/growth-math'
 
@@ -94,8 +97,10 @@ export function DurabilityLadder({ ladder }: { ladder: Ladder }) {
       </div>
 
       {/* 사다리 — 누적 막대 하나. 게이지·퍼센트 없음(철학 ④). */}
+      {/* 내용 모션 — 하루 → 계절, 순서 있는 축을 앞에서부터 훑어 채운다(`vf-wipe`). */}
       <div
-        className="mt-6 flex h-3 w-full overflow-hidden rounded-[var(--r-full)] bg-[var(--bg)]"
+        className="vf-wipe mt-6 flex h-3 w-full overflow-hidden rounded-[var(--r-full)] bg-[var(--bg)]"
+        style={{ '--wipe-delay': '200ms' } as CSSProperties}
         role="img"
         aria-label={rungs
           .filter((r) => r.count > 0)
@@ -120,7 +125,7 @@ export function DurabilityLadder({ ladder }: { ladder: Ladder }) {
           라벨과 숫자를 같은 줄 양끝에 두면 5열 데스크톱에서 둘 사이가 100px 넘게 벌어져
           서로 다른 항목처럼 읽힌다(라운드 1 실측). 숫자를 아래로 내려 한 덩어리로 묶는다. */}
       <dl className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
-        {rungs.map((r) => (
+        {rungs.map((r, i) => (
           <div key={r.key} className="flex min-w-0 flex-col gap-1">
             <dt className="flex flex-col gap-1">
               <span className="flex items-center gap-2">
@@ -140,7 +145,7 @@ export function DurabilityLadder({ ladder }: { ladder: Ladder }) {
                   r.count > 0 ? 'text-[var(--t1)]' : 'text-[var(--t3)]'
                 }`}
               >
-                {r.count.toLocaleString()}
+                <CountUp value={r.count} delayMs={300 + i * 180} />
               </span>
             </dt>
             <dd className="font-body text-[11px] leading-snug text-[var(--t2)] [word-break:keep-all]">
@@ -169,7 +174,7 @@ export function DurabilityLadder({ ladder }: { ladder: Ladder }) {
           이전 화면을 비판한 것과 똑같은 결함이다(개수는 있고 단어가 없다). 회고에서 남는 것은
           수치가 아니라 "언제 처음 만나 몇 번을 다시 만났나" 라는 자기 이력이다. */}
       {champion && (
-        <aside className="mt-4 rounded-[var(--r-lg)] bg-[var(--bg)] px-4 py-4">
+        <aside className="vf-rise mt-4 rounded-[var(--r-lg)] bg-[var(--bg)] px-4 py-4" style={{ '--rise-delay': '1300ms' } as CSSProperties}>
           <p className="font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t3)]">
             가장 멀리 온 단어
           </p>

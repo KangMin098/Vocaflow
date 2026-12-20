@@ -10,7 +10,7 @@
 
 'use client'
 
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { subscribeSet } from '@/app/(main)/library/vocab/actions'
@@ -933,7 +933,8 @@ export function DiagnosticClient({
       const p = TEST_PRESENTATION[presoKey(t)]
       if (!p) return null
       return (
-        <div className="rounded-[var(--r-2xl)] bg-gradient-to-br from-[var(--p-dark)] to-[var(--p)] p-6 text-[var(--on-p)] shadow-[var(--sh-md)]">
+        // Tines 진한 면 — 그라데이션 없이 단색 한 장(참조 보라 통판).
+        <div className="rounded-[var(--r-2xl)] bg-[var(--p)] p-6 text-[var(--on-p)] shadow-[var(--sh-md)]">
           <span className="inline-flex items-center gap-1 rounded-[var(--r-full)] bg-[var(--active)] px-3 py-1 font-display text-[11px] font-[700] text-[var(--on-active)]">
             처음이라면 여기서 시작
           </span>
@@ -944,6 +945,7 @@ export function DiagnosticClient({
           <p className="mt-3 inline-block rounded-[var(--r-full)] bg-white/15 px-3 py-1 font-body text-[12px]">
             {t.question_count}문항 · 약 {t.estimated_minutes}분
           </p>
+          <ScanRungs last={personalOk && lastLevel ? lastLevel.level : null} />
           <div className="mt-5 flex gap-2">
             <button
               onClick={() => void startTest(t)}
@@ -1583,6 +1585,37 @@ export function DiagnosticClient({
 }
 
 // ── 유형별 안내 팝업 (배경 클릭 / X / Esc 닫기) ──
+/**
+ * 칸 훑기 — 진단이 하는 일(열두 칸을 훑어 내 칸을 찾는다)을 시작 전에 미리 보여 준다.
+ * 눈금이 V0→V11 로 한 번씩 밝아지고(`vf-scan`), 지난 결과가 있으면 그 칸만 밝게 남는다.
+ * 같은 사실(지난 결과 V)은 아래 요약 줄이 글로 말하므로 그림은 화면 읽기에서 숨긴다.
+ */
+function ScanRungs({ last }: { last: number | null }) {
+  return (
+    <div aria-hidden data-scan-rungs className="mt-5 flex items-end gap-1">
+      {Array.from({ length: 12 }, (_, lv) => (
+        <span key={lv} className="flex flex-1 flex-col items-center gap-1">
+          <span
+            // 지난 결과 칸은 훑기가 끝난 뒤(12칸 × 70ms + 한 박자) 찍힌다.
+            className={`w-full rounded-[3px] ${lv === last ? 'vf-pop' : 'vf-scan'}`}
+            style={{
+              height: `${10 + lv * 2.5}px`,
+              '--i': lv,
+              '--pop-delay': '1150ms',
+              '--scan-off': 'rgba(255,255,255,0.18)',
+              '--scan-on': 'var(--active)',
+              ...(lv === last ? { backgroundColor: 'var(--active)' } : null),
+            } as CSSProperties}
+          />
+          <span className={`font-mono text-[10px] tabular-nums ${lv === last ? 'font-[700]' : 'opacity-60'}`}>
+            {lv === last ? `V${lv}` : lv}
+          </span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function InfoModal({
   test,
   onClose,

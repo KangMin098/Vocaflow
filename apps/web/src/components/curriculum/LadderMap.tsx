@@ -11,7 +11,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 
 import { track } from '@/lib/analytics/client'
 import { BANDS, isTypical, type BandSlug } from '@/lib/curriculum/bands'
@@ -111,7 +111,11 @@ export function LadderMap({
                   </span>
                 </span>
                 {mine && (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--p)] px-2 py-0.5 font-display text-[11px] font-[700] text-[var(--on-p)]">
+                  <span
+                    className="vf-pop inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--p)] px-2 py-0.5 font-display text-[11px] font-[700] text-[var(--on-p)]"
+                    // 사다리가 다 오른 뒤(가장 높은 칸 + 한 박자) 찍힌다 — 결론은 마지막에.
+                    style={{ '--pop-delay': `${ordered.length * 40 + 280}ms` } as CSSProperties}
+                  >
                     <span aria-hidden="true">●</span> 내 칸
                   </span>
                 )}
@@ -126,7 +130,12 @@ export function LadderMap({
               </>
             )
             return (
-              <li key={r.level}>
+              // 내용 모션 — 사다리는 아래에서 오른다: 낮은 칸이 먼저 올라온다(`--rise-delay` = 칸 번호 × 40ms).
+              <li
+                key={r.level}
+                className="vf-rise"
+                style={{ '--rise-delay': `${(r.level - (ordered[ordered.length - 1]?.level ?? 0)) * 40}ms`, '--rise-y': '10px' } as CSSProperties}
+              >
                 {interactive ? (
                   <button
                     type="button"
@@ -164,6 +173,8 @@ export function LadderMap({
 
       {interactive && selected && (
         <StepCard
+          // 칸을 바꾸면 새로 그린다 — 밑줄(새 낱말)이 그 칸 기준으로 다시 그어진다.
+          key={selected.level}
           rung={selected}
           supplyAvailable={supplyAvailable}
           excerpt={excerpts.find((e) => e.level === selected.level) ?? null}
@@ -199,6 +210,11 @@ function StepCard({
   showDraft: boolean
   onClose: () => void
 }) {
+  // 밑줄이 그어지는 차례 — 새 낱말끼리만 센다(토큰 번호를 쓰면 사이 낱말 수만큼 늦어진다).
+  const newOrder = new Map<number, number>()
+  excerpt?.tokens.forEach((t, i) => {
+    if (t.state === 'new') newOrder.set(i, newOrder.size)
+  })
   const provisional = rung.level <= 5
   const areas = rung.canDo.kind === 'areas' ? rung.canDo.areas : []
   const [area, setArea] = useState<string | null>(null)
@@ -230,9 +246,15 @@ function StepCard({
         {excerpt ? (
           <>
             <blockquote lang="en" className="font-serif text-[16px] leading-[1.7] text-[var(--t1)]">
+              {/* 내용 모션 — 이 칸에서 아직 모르는 낱말에 밑줄이 차례로 그어진다(`vf-newword`).
+                  끝 상태는 지금과 같은 2px 밑줄이라 줄이기에서도 무엇이 새 낱말인지 그대로 보인다. */}
               {excerpt.tokens.map((t, i) =>
                 t.state === 'new' ? (
-                  <mark key={i} className="rounded-[3px] bg-transparent px-0.5 text-[var(--t1)] underline decoration-[var(--ju)] decoration-2 underline-offset-4">
+                  <mark
+                    key={i}
+                    className="vf-newword rounded-[3px] bg-transparent px-0.5 text-[var(--t1)]"
+                    style={{ '--i': newOrder.get(i) ?? 0 } as CSSProperties}
+                  >
                     {t.text}
                   </mark>
                 ) : t.state === 'known' ? (
