@@ -89,7 +89,7 @@ function metricLine(m: Metrics) {
   return [
     ...(m.units ? ['단원 확정 ' + m.units.confirmed + '/' + m.units.total] : []),
     first,
-    unitWise ? '교정 ' + m.repairs + '회(major ' + (m.major ?? 0) + ' · minor ' + (m.minor ?? 0) + ')' : '교정 ' + m.repairs + '회',
+    unitWise ? '교정 ' + m.repairs + '회(중대 ' + (m.major ?? 0) + ' · 경미 ' + (m.minor ?? 0) + ')' : '교정 ' + m.repairs + '회',
     ...(unitWise ? ['자기 점검 수정 ' + (m.selfChanges ?? 0) + '건', '교차 검사 ' + (m.crossRounds ?? 0) + '회'] : []),
     m.holds.length ? '보류 ' + m.holds.length + '건(' + kinds + ')' : '보류 없음',
     times ? (unitWise ? '단계 시간(단원 누적) ' : '단계 시간 ') + times : '단계 시간 기록 없음(이전 주문 · 파일에서 역산)',
@@ -173,7 +173,7 @@ function JobInfo({ job, busy, send }: { job: Job; busy: boolean; send: (command:
             <li key={u.number} data-status={u.status} className={'min-w-0 rounded-[var(--r-md)] border px-2 py-1 [overflow-wrap:anywhere] ' + (
               u.status === 'confirmed' ? 'border-teal-700/40' : u.status === 'unconfirmed' ? 'border-rose-700/50 font-semibold' : 'border-[var(--bd)]'
             )}>
-              {u.number}단원 · {u.label}{u.title ? ' · ' + u.title : ''}{u.major + u.minor > 0 ? ' · 교정 major ' + u.major + ' · minor ' + u.minor : ''}
+              {u.number}단원 · {u.label}{u.title ? ' · ' + u.title : ''}{u.major + u.minor > 0 ? ' · 교정 중대 ' + u.major + ' · 경미 ' + u.minor : ''}
               {u.open.length > 0 && ' · 미해결 ' + u.open.join(', ')}
             </li>
           ))}
