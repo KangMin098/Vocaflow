@@ -120,15 +120,22 @@
     height:clamp(76px,11vh,112px);border-radius:18px!important;
     background:var(--place,#494966)!important;box-shadow:none;
   }
-  .kids-root .kids-home.play-board .play-dock-place[data-place="0"] {--place:#157863}
-  .kids-root .kids-home.play-board .play-dock-place[data-place="1"] {--place:#b94638}
-  .kids-root .kids-home.play-board .play-dock-place[data-place="2"] {--place:#6851ad}
-  .kids-root .kids-home.play-board .play-dock-place[data-place="3"] {--place:#116990}
-  .kids-root .kids-home.play-board .play-dock-place[data-place="4"] {--place:#9b426d}
+  .kids-root .kids-home.play-board .play-dock-place[data-place="0"] {--place:#0e9474}
+  .kids-root .kids-home.play-board .play-dock-place[data-place="1"] {--place:#e0402f}
+  .kids-root .kids-home.play-board .play-dock-place[data-place="2"] {--place:#7b3fe4}
+  .kids-root .kids-home.play-board .play-dock-place[data-place="3"] {--place:#1478c8}
+  .kids-root .kids-home.play-board .play-dock-place[data-place="4"] {--place:#d6336c}
   .kids-root .kids-home.play-board .play-dock-place::after {display:none}
   .kids-root .kids-home.play-board .play-dock-place .play-tile-title {font-size:0;text-shadow:none}
   .kids-root .kids-home.play-board .play-tile-title small {font:800 clamp(15px,1.6vw,23px) system-ui;opacity:1}
-  .kids-root .kids-home.play-board .play-tile-mark {opacity:.24}
+  .kids-root .kids-home.play-board .play-tile-mark {opacity:.72;width:clamp(48px,4.6vw,64px);height:clamp(48px,4.6vw,64px);stroke-width:2.4}
+  /* Every activity kind gets a themed scene, grouped by skill family (listen, letters, say, read, write, word games). */
+  .kids-root .kids-course:is([data-scene="listen-color"],[data-scene="listen-story"],[data-scene="sound-compare"],[data-scene="rhyme-match"],[data-scene="listen-find"],[data-scene="listen-move"],[data-scene="listen-order"]) {background:url(/kids/scene/listen-stump.webp) center 70%/cover no-repeat #43b8f0}
+  .kids-root .kids-course:is([data-scene="letter-tiles"],[data-scene="missing-letter"],[data-scene="spell-pick"],[data-scene="word-change"]) {background:url(/kids/scene/letter-raft.webp) center 70%/cover no-repeat #43b8f0}
+  .kids-root .kids-course:is([data-scene="say-picture"],[data-scene="say-frame"]) {background:#2c2a4a url(/kids/scene/repeat-stage.webp) center 70%/cover no-repeat}
+  .kids-root .kids-course:is([data-scene="read-alone"],[data-scene="read-match"],[data-scene="read-pick"],[data-scene="sentence-picture"],[data-scene="sentence-blank"],[data-scene="sentence-build"],[data-scene="scene-order"]) {background:url(/kids/scene/book-nook.webp) center/cover no-repeat #ffd66b}
+  .kids-root .kids-course:is([data-scene="write-picture"],[data-scene="write-frame"]) {background:url(/kids/scene/trace-desk.webp) center/cover no-repeat #e8a35a}
+  .kids-root .kids-course:is([data-scene="sight-pop"],[data-scene="odd-one-out"],[data-scene="word-sort"],[data-scene="word-find"],[data-scene="word-bingo"],[data-scene="picture-match"],[data-scene="picture-card"]) {background:url(/kids/scene/place-word-forest.webp) center/cover no-repeat #3f9a5c}
   /* Give picture choices the same quiet ground on practice, review and quiz pages. */
   .kids-root .kids-world.kids-course:not([data-scene]) {
     background:radial-gradient(ellipse 75% 25% at 100% 104%,#62b89e 99%,transparent 100%),

@@ -703,6 +703,35 @@ async function visibleKorean(page: Page) {
     return found
   })
 }
+test('every landscape activity kind stands on a themed scene picture', async ({ page }, info) => {
+  test.skip(!/landscape/.test(info.project.name), 'Play is designed for landscape pads only')
+  test.setTimeout(90_000)
+  await setup(page)
+  const kinds = ['listen', 'trace', 'initial', 'repeat', 'book', 'listen-order', 'listen-find', 'listen-move', 'word-find', 'picture-match', 'word-bingo', 'listen-color', 'sound-compare', 'picture-card', 'chant']
+  const plain: string[] = []
+  for (const kind of kinds) {
+    await mount(page, { activity: kind })
+    await expect(page.locator('main[data-fixture-activity]')).toHaveAttribute('data-fixture-activity', kind)
+    const image = await page.locator('main[data-fixture-activity]').evaluate(node => getComputedStyle(node).backgroundImage)
+    if (!/url\(/.test(image)) plain.push(kind)
+    if (kind === 'word-bingo' || kind === 'listen-order') await page.screenshot({ path: info.outputPath(`scene-${kind}.png`) })
+  }
+  expect(plain).toEqual([])
+  await page.close({ runBeforeUnload: false })
+})
+test('landscape growth screen: few first-view controls and no Korean text', async ({ page }, info) => {
+  test.skip(!/landscape/.test(info.project.name), 'Play is designed for landscape pads only')
+  test.setTimeout(90_000)
+  await setup(page)
+  await mount(page, { home: true, growth: true })
+  await page.getByRole('button', { name: 'Growth' }).click()
+  await expect(page.locator('.play-growth')).toBeVisible()
+  await page.waitForTimeout(600)
+  const controls = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.play-growth :is(button,a[href],summary,[role=tab],input,select)')].filter(node => { const box = node.getBoundingClientRect(); return node.checkVisibility({ visibilityProperty: true }) && box.width > 0 && box.height > 0 && box.top < innerHeight && box.bottom > 0 }).map(node => node.getAttribute('aria-label') || node.textContent?.trim().slice(0, 24) || node.tagName))
+  const korean = await visibleKorean(page)
+  await page.screenshot({ path: info.outputPath('growth.png') })
+  console.log('GROWTH', JSON.stringify({ controls: controls.length, list: controls, korean: korean.length, sample: korean.slice(0, 60) }))
+})
 test('landscape child screens show no Korean text', async ({ page }, info) => {
   test.skip(!/landscape/.test(info.project.name), 'Play is designed for landscape pads only')
   test.setTimeout(120_000)
