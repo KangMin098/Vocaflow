@@ -3,10 +3,10 @@
 // 애니풍 동료들: 고른 동료가 나무 옆 둥지에 살고(쓰다듬기·변신), 아래 도감에서 동료 고르기·훈련 현황·둥지 꾸미기.
 // 단계·해금은 실제 기록에서만 계산한다(lib/play-content/companions.ts · decorations.ts). 쓰다듬기·꾸미기는 성장에 산입하지 않는다.
 // 설계: docs/vocaflow-2.0/PLAY_GROWTH_EVENTS.md §4
-import { BookOpen, Check, Gift, Heart, Lock, Sparkles, Stamp } from 'lucide-react'
+import { BookOpen, Check, Gift, Heart, Lock, PawPrint, Stamp } from 'lucide-react'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { AGE_LABEL, COMPANIONS, companionState, type CompanionId, type CompanionState } from '@/lib/play-content/companions'
-import { cleanEquipped, DECORATIONS, decorationStates, MAX_EQUIPPED, PLACE_LABEL, ruleText, TIER_NAMES, toggleEquipped, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
+import { cleanEquipped, DECORATION_EN, DECORATIONS, decorationStates, MAX_EQUIPPED, PLACE_LABEL, ruleText, ruleTextEn, TIER_NAMES, TIER_NAMES_EN, toggleEquipped, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import { sfx, sfxVoice } from '@/lib/play-content/sfx'
 import { CHEER_CARDS, cleanOpened, weeklyBox } from '@/lib/play-content/weekly-box'
@@ -36,6 +36,8 @@ import { useHubWallet } from './HubWalletContext'
 
 const DECORATIONS_BY_ID = Object.fromEntries(DECORATIONS.map(decoration => [decoration.id, decoration])) as Record<DecorationId, (typeof DECORATIONS)[number]>
 /** 받거나 산 뒤 어디서 쓰는지 안내 */
+const PLACE_EN: Record<DecorPlace, string> = { wear: 'Wear', home: 'Home', garden: 'Garden' }
+const USE_WHERE_EN: Record<DecorPlace, string> = { wear: 'Try it on in Dress up.', home: 'Put it in the buddy home.', garden: 'Put it in your garden.' }
 const USE_WHERE: Record<DecorPlace, string> = { wear: '동료 꾸미기에서 입혀 보세요', home: '동료의 집에 놓아 보세요', garden: '나의 정원에 놓아 보세요' }
 
 /** 도장 선물로 고른 아이템 — 기기 저장, 도감·장착·선물 칸이 같은 값을 본다 */
@@ -571,9 +573,9 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
   const met = states.filter(state => state.stage > 0).length
   const [bookOpen, setBookOpen] = useState(false)
   return <section className="play-companions" aria-labelledby="play-companions-title">
-    <h3 id="play-companions-title" className="break-keep">동료 도감 <em>{met}/{states.length}</em></h3>
+    <h3 id="play-companions-title" className="break-keep"><EnKo en="Buddy book" ko="동료 도감" /> <em>{met}/{states.length}</em></h3>
     <button type="button" className="play-book-toggle break-keep" aria-expanded={bookOpen} aria-controls="play-companion-book" onClick={() => setBookOpen(open => !open)}>
-      <BookOpen size={20} aria-hidden="true" />{bookOpen ? '동료 도감 닫기' : '동료 도감 열기'}{active && !bookOpen && <small>지금 {active.companion.name}{josa(active.companion.name, '과', '와')} 함께해요</small>}
+      <BookOpen size={20} aria-hidden="true" />{bookOpen ? <EnKo en="Close buddy book" ko="동료 도감 닫기" /> : <EnKo en="Open buddy book" ko="동료 도감 열기" />}{active && !bookOpen && <small><EnKo en={`Now with ${COMPANION_EN[active.companion.id] ?? active.companion.name}`} ko={`지금 ${active.companion.name}${josa(active.companion.name, '과', '와')} 함께해요`} /></small>}
     </button>
     <ul className="play-companion-list" id="play-companion-book" hidden={!bookOpen}>
       {states.map(state => {
@@ -602,22 +604,22 @@ export function CompanionBook({ growth, states, active, onPick, equipped, onTogg
         </li>
       })}
     </ul>
-    <h4 className="break-keep">동료 꾸미기 <em>{open}/{wearable.length}</em> <small>최대 {MAX_EQUIPPED}개</small></h4>
-    <p className="play-decor-where break-keep">집 아이템은 동료의 집, 정원 아이템은 나의 정원에 놓아요</p>
+    <h4 className="break-keep"><EnKo en="Dress up" ko="동료 꾸미기" /> <em>{open}/{wearable.length}</em> <small><EnKo en={`Up to ${MAX_EQUIPPED}`} ko={`최대 ${MAX_EQUIPPED}개`} /></small></h4>
+    <p className="play-decor-where break-keep"><EnKo en="Home items go in the buddy home, garden items in your garden" ko="집 아이템은 동료의 집, 정원 아이템은 나의 정원에 놓아요" /></p>
     <ul className="play-decor-list">
       {wearable.map(({ decoration, unlocked, left }) => {
         const on = equipped.includes(decoration.id)
         return <li key={decoration.id} data-tier={decoration.tier} data-unlocked={unlocked || undefined}>
           <button type="button" data-on={on || undefined} disabled={!unlocked} aria-pressed={unlocked ? on : undefined} onClick={() => { onToggle(decoration.id); sfx(on ? 'unwear' : `wear-${decoration.tier}`) }} aria-label={unlocked ? `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} ${on ? '벗기' : '입히기'}` : `${TIER_NAMES[decoration.tier]} 등급 ${decoration.name} — ${decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)}, ${left} 남음`}`}>
             <span className="play-decor-icon">{unlocked ? <DecorArt id={decoration.id} /> : <Lock size={18} aria-hidden="true" />}</span>
-            <b className="break-keep">{decoration.name}</b>
-            <span className="play-decor-tier">{TIER_NAMES[decoration.tier]}</span>
-            <small className="break-keep">{unlocked ? on ? '입었어요' : '입히기' : (decoration.rule.kind === 'event' ? ruleText(decoration.rule) : `${ruleText(decoration.rule)} · ${left} 남음`)}</small>
+            <b className="break-keep" lang="en">{DECORATION_EN[decoration.id]}</b>
+            <span className="play-decor-tier" lang="en">{TIER_NAMES_EN[decoration.tier]}</span>
+            <small className="break-keep" lang="en">{unlocked ? on ? 'Wearing' : 'Wear' : (decoration.rule.kind === 'event' ? ruleTextEn(decoration.rule) : `${ruleTextEn(decoration.rule)} · ${left} left`)}</small>
           </button>
         </li>
       })}
     </ul>
-    <p className="play-companions-note break-keep"><BookOpen size={16} aria-hidden="true" /> 동료는 담당 놀이를 할 때만 자라요. 쓰다듬기와 꾸미기는 언제든 할 수 있어요.</p>
+    <p className="play-companions-note break-keep"><BookOpen size={16} aria-hidden="true" /> <EnKo en="Buddies grow when you play their games. Pet and dress them up anytime." ko="동료는 담당 놀이를 할 때만 자라요. 쓰다듬기와 꾸미기는 언제든 할 수 있어요." /></p>
   </section>
 }
 
@@ -711,12 +713,12 @@ function GiftPick({ growth, childId }: { growth: PlayGrowth; childId?: string })
     ? <p className="play-gift-done break-keep" role="status"><DecorArt id={last} /> {DECORATIONS_BY_ID[last].name}{josa(DECORATIONS_BY_ID[last].name, '을', '를')} 받았어요! {USE_WHERE[DECORATIONS_BY_ID[last].place]}</p>
     : null
   return <div className="play-gift-pick" role="group" aria-labelledby="play-gift-pick-title">
-    <p id="play-gift-pick-title" className="break-keep"><Gift size={18} aria-hidden="true" /> 도장 선물 고르기{pending > 1 && <small> {pending}개</small>}</p>
+    <p id="play-gift-pick-title" className="break-keep"><Gift size={18} aria-hidden="true" /> <EnKo en="Pick a stamp gift" ko="도장 선물 고르기" />{pending > 1 && <small> {pending}</small>}</p>
     <div className="play-gift-options">
       {offer.map(id => <button key={id} type="button" data-tier={DECORATIONS_BY_ID[id].tier} onClick={() => { grant(id); setLast(id); sfx(`wear-${DECORATIONS_BY_ID[id].tier}`) }} aria-label={`${TIER_NAMES[DECORATIONS_BY_ID[id].tier]} 등급 ${DECORATIONS_BY_ID[id].name} 고르기`}>
         <DecorArt id={id} />
-        <b className="break-keep">{DECORATIONS_BY_ID[id].name}</b>
-        <small className="break-keep">{TIER_NAMES[DECORATIONS_BY_ID[id].tier]}</small>
+        <b className="break-keep" lang="en">{DECORATION_EN[id]}</b>
+        <small className="break-keep" lang="en">{TIER_NAMES_EN[DECORATIONS_BY_ID[id].tier]}</small>
       </button>)}
     </div>
   </div>
@@ -818,7 +820,7 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
         {sale.map(({ id, price, salePrice }) => { const affordable = balance >= salePrice; return <li key={id} data-tier={DECORATIONS_BY_ID[id].tier}>
           <button type="button" disabled={!affordable} onClick={() => purchase(id, salePrice)} aria-label={affordable ? `이번 주 특가 ${DECORATIONS_BY_ID[id].name} 금화 ${salePrice}개로 사기(원래 ${price}개)` : `이번 주 특가 ${DECORATIONS_BY_ID[id].name} — 금화 ${salePrice - balance}개 더 모으면 살 수 있어요`}>
             <span className="play-shop-art"><DecorArt id={id} /></span>
-            <b className="break-keep">{DECORATIONS_BY_ID[id].name}</b>
+            <b className="break-keep" lang="en">{DECORATION_EN[id]}</b>
             <span className="play-sale-price"><s>{price}</s><CoinMark size={16} />{salePrice}</span>
           </button>
         </li> })}
@@ -829,16 +831,16 @@ export function CoinShop({ growth, childId }: { growth: PlayGrowth; childId?: st
           {items.map(({ id, price, affordable }) => <li key={id} data-tier={DECORATIONS_BY_ID[id].tier}>
             <button type="button" disabled={!affordable} onClick={() => purchase(id, price)} aria-label={affordable ? `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} 금화 ${price}개로 사기` : `${PLACE_LABEL[DECORATIONS_BY_ID[id].place]} 아이템 ${DECORATIONS_BY_ID[id].name} — 금화 ${price - balance}개 더 모으면 살 수 있어요`}>
               <span className="play-shop-art"><DecorArt id={id} /></span>
-              <b className="break-keep">{DECORATIONS_BY_ID[id].name}</b>
-              <span className="play-shop-place break-keep" data-place={DECORATIONS_BY_ID[id].place}>{PLACE_LABEL[DECORATIONS_BY_ID[id].place]}</span>
+              <b className="break-keep" lang="en">{DECORATION_EN[id]}</b>
+              <span className="play-shop-place break-keep" data-place={DECORATIONS_BY_ID[id].place} lang="en">{PLACE_EN[DECORATIONS_BY_ID[id].place]}</span>
               <span className="play-shop-price"><CoinMark size={16} />{price}</span>
             </button>
           </li>)}
         </ul>
-      : <p className="play-shop-empty break-keep">상점의 아이템을 모두 모았어요!</p>}
+      : <p className="play-shop-empty break-keep"><EnKo en="You got every item in the shop!" ko="상점의 아이템을 모두 모았어요!" /></p>}
     {justBought && <div className="play-shop-got" role="status">
       <span className="play-shop-got-art"><DecorArt id={justBought} /></span>
-      <p className="break-keep"><b>{DECORATIONS_BY_ID[justBought].name}</b>{josa(DECORATIONS_BY_ID[justBought].name, '을', '를')} 샀어요! {USE_WHERE[DECORATIONS_BY_ID[justBought].place]}</p>
+      <p className="break-keep"><EnKo en={<>You got <b>{DECORATION_EN[justBought]}</b>! {USE_WHERE_EN[DECORATIONS_BY_ID[justBought].place]}</>} ko={`${DECORATIONS_BY_ID[justBought].name}${josa(DECORATIONS_BY_ID[justBought].name, '을', '를')} 샀어요! ${USE_WHERE[DECORATIONS_BY_ID[justBought].place]}`} /></p>
       <PlayBurst pieces={12} />
     </div>}
   </section>
@@ -989,7 +991,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
     </div>}
     <div className="play-care-dock" role="group" aria-label={`${petName ?? companionName}${josa(petName ?? companionName, '과', '와')} 할 일`}>
       {CARE_DOCK.map(entry => <button key={entry.id} type="button" className="play-care-dock-btn" data-dock={entry.id} data-open={openPane === entry.id || undefined} data-done={(entry.id === 'wish' && wish.done) || undefined} aria-expanded={openPane === entry.id} aria-controls={`play-care-pane-${entry.id}`} disabled={entry.id === 'wish' && !hasWish} onClick={() => { setPane(openPane === entry.id ? null : entry.id); sfx('flip') }}>
-        <span className="play-care-dock-art" aria-hidden="true">{entry.id === 'snack' ? <CareArt id="cookie" /> : entry.id === 'toy' ? <CareArt id="ball" /> : entry.id === 'trick' ? <Sparkles size={34} /> : <Gift size={34} />}</span>
+        <span className="play-care-dock-art" aria-hidden="true">{entry.id === 'snack' ? <CareArt id="cookie" /> : entry.id === 'toy' ? <CareArt id="ball" /> : entry.id === 'trick' ? <PawPrint size={34} /> : <Gift size={34} />}</span>
         <b className="break-keep"><EnKo en={entry.en} ko={entry.label} /></b>
         <small className="break-keep"><EnKo en={dockHintEn[entry.id]} ko={dockHint[entry.id]} /></small>
       </button>)}
@@ -1035,7 +1037,7 @@ export function PetCare({ growth, childId, companionName }: { growth: PlayGrowth
         const entries = diaryEntries(diary, care, today)
         return entries.length === 0
           ? <p className="break-keep"><EnKo en="Play or give a snack, and a day is written here." ko="놀이를 하거나 간식을 주면 여기에 하루씩 적혀요." /></p>
-          : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b>{entry.date}</b> <q className="play-diary-voice">{entry.voice}</q><small>{entry.sentence}</small></li>)}</ol>
+          : <ol>{entries.map(entry => <li key={entry.day} className="break-keep"><b><EnKo en={entry.dateEn} ko={entry.date} /></b> <q className="play-diary-voice"><EnKo en={entry.voiceEn} ko={entry.voice} /></q><small className="kids-sr">{entry.sentence}</small></li>)}</ol>
       })()}
     </section>
     <p className="play-care-note break-keep"><EnKo en={`Care makes ${nameEn} happy. Playing in English makes ${nameEn} grow.`} ko={`돌봄은 기분만 올려요. ${companionName}${josa(companionName, '이', '가')} 자라는 건 영어 놀이를 할 때예요.`} /></p>

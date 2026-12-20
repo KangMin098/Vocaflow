@@ -113,3 +113,21 @@ export function toggleEquipped(list: readonly DecorationId[], id: DecorationId):
   const kept = slot ? list.filter(item => DECORATIONS.find(other => other.id === item)?.wear !== slot) : list
   return [...kept, id].slice(-MAX_EQUIPPED)
 }
+
+// ── 가로 패드 아이 화면에 보이는 영어(한국어 name·TIER_NAMES·ruleText 는 화면 읽기용으로 그대로) ──
+export const DECORATION_EN: Record<DecorationId, string> = {
+  'star-lamp': 'Star lamp', 'ribbon-cushion': 'Ribbon cushion', 'flower-pot': 'Flower pot', 'mic-flag': 'Mic flag', 'pencil-fence': 'Pencil fence',
+  'note-mobile': 'Music mobile', 'rainbow-mat': 'Rainbow mat', 'book-tower': 'Book tower', 'star-cape': 'Star cape', 'moon-bell': 'Moon bell',
+  crown: 'Sparkle crown', treasure: 'Jewel box', 'explorer-hat': 'Explorer hat', 'red-glasses': 'Red glasses', 'green-scarf': 'Striped scarf',
+  'abc-bag': 'ABC bag', headphones: 'Music headphones', 'wizard-hat': 'Moon wizard hat', laurel: 'Gold laurel', tiara: 'Rainbow tiara',
+  'blossom-crown': 'Blossom crown', 'straw-hat': 'Shell straw hat', 'maple-scarf': 'Maple scarf', 'snow-beanie': 'Snowflake beanie',
+  'moon-lantern': 'Full moon lantern', 'new-year-kite': 'New Year kite', 'holiday-tree': 'Starry tree', 'pumpkin-lantern': 'Purple pumpkin lamp',
+}
+export const TIER_NAMES_EN: Record<DecorationTier, string> = { 1: 'Common', 2: 'Shiny', 3: 'Glowing', 4: 'Legend' }
+const SKILL_EN: Record<string, string> = { listen: 'Listen', speak: 'Speak', read: 'Read', write: 'Write' }
+export function ruleTextEn(rule: Rule): string {
+  if (rule.kind === 'words') return `Know ${rule.at} words`
+  if (rule.kind === 'days') return `Play ${rule.at} days`
+  if (rule.kind === 'event') return 'Season gift'
+  return `${SKILL_EN[rule.skill] ?? rule.skill} ${rule.at} times`
+}

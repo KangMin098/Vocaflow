@@ -27,7 +27,7 @@ describe('나의 영어 나무', () => {
     const none = { stair: 1 as const, ready: false, measured: false, independentCount: 0, nextNeed: { count: 10, rate: null } }
     const stairs = { listen: none, read: { ...none, stair: 2 as const }, speak: { ...none, ready: true, nextNeed: null }, write: { ...none, ready: true, nextNeed: null } }
     await act(async () => root.render(<PlayGrowthTree growth={growth({ stairs, playDays: 1 })} />))
-    expect(host.querySelector('.play-growth-firstday')?.textContent).toMatch(/^오늘 만난 낱말 \d+개$/)
+    expect(spoken(host.querySelector('.play-growth-firstday'))).toMatch(/^오늘 만난 낱말 \d+개$/)
     const branches = [...host.querySelectorAll('.play-growth-branch')]
     expect(branches[0].querySelector('.play-growth-stage')?.textContent).toContain('1계단 · 씨앗')
     expect(branches[0].querySelector('.play-growth-stage')?.textContent).not.toContain('아직 재지 않음')
@@ -195,12 +195,12 @@ describe('나의 영어 나무', () => {
     localStorage.setItem('everyen-play-words-learned-week:kid-stats', JSON.stringify({ day: 93, known: 10, base: null }))
     await act(async () => root.render(<PlayGrowthTree growth={growth({ weeks })} childId="kid-stats" />))
     const chips = [...host.querySelectorAll<HTMLLIElement>('.play-hub-stats li')]
-    expect(chips.map(li => [li.dataset.stat, li.textContent])).toEqual([['words', '기억한 낱말 18지난주보다 +8'], ['plays', '이번 주 놀이 9번지난주보다 +5']])
+    expect(chips.map(li => [li.dataset.stat, spoken(li)])).toEqual([['words', '기억한 낱말 18지난주보다 +8'], ['plays', '이번 주 놀이 9번지난주보다 +5']])
     expect(host.querySelector('.play-hub-hero > .play-tree-live + .play-hub-stats')).not.toBeNull() // 다음 놀이 1번(장면 덩어리) 바로 아래
     // 주간 성장 카드의 자기 비교 한 줄: 늘어난 가지와 기억 낱말만
     const self = host.querySelector('.play-hub-stats + .play-week-self')!
-    expect([...self.querySelectorAll('b')].map(b => b.textContent)).toEqual(['듣기 +2번', '말하기 +1번', '읽기 +1번', '쓰기 +1번', '낱말 +8'])
-    expect(self.textContent?.startsWith('지난주보다')).toBe(true)
+    expect([...self.querySelectorAll('b')].map(b => spoken(b))).toEqual(['듣기 +2번', '말하기 +1번', '읽기 +1번', '쓰기 +1번', '낱말 +8'])
+    expect(spoken(self).startsWith('지난주보다')).toBe(true)
     await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 0, met: 0, next: 10, previous: 0 } })} />))
     expect(host.querySelector('.play-hub-stats')).toBeNull()
     expect(host.querySelector('.play-week-self')).toBeNull() // 주별 기록이 없으면 숨긴다
@@ -216,7 +216,7 @@ describe('나의 영어 나무', () => {
     // 같은 값이 아래 주간 칩과 자기 비교 줄에도 — 숫자가 서로 어긋나지 않는다(말하기는 줄었으니 늘어난 가지만 더한다: 듣기 2 + 읽기 1 + 쓰기 1)
     expect(host.querySelector('.play-hub-stats li[data-stat=words] b')?.textContent).toBe('38')
     expect(host.querySelector('.play-hub-stats li[data-stat=fading] b')?.textContent).toBe('8')
-    expect([...host.querySelectorAll('.play-week-self b')].map(b => b.textContent)).toEqual(['듣기 +2번', '읽기 +1번', '쓰기 +1번'])
+    expect([...host.querySelectorAll('.play-week-self b')].map(b => spoken(b))).toEqual(['듣기 +2번', '읽기 +1번', '쓰기 +1번'])
     expect(glance.querySelector('[data-stat=week] .sr-only')?.textContent).toBe(' (듣기 +2번, 읽기 +1번, 쓰기 +1번)')
     expect(glance.querySelector('button')).toBeNull() // 누르는 칸은 아래 「다시 만날 낱말」 칩 하나
     await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 18, learned: 18, fading: 0, met: 40, next: 30, previous: 10 } })} />))
@@ -289,9 +289,9 @@ describe('나의 영어 나무', () => {
   it('shows once-remembered words as the reward number and a gentle 「다시 만날 낱말」 chip when some have faded', async () => {
     const faded = growth({ words: { known: 10, learned: 35, fading: 25, met: 40, next: 60, previous: 30 } })
     await act(async () => root.render(<PlayGrowthTree growth={faded} />))
-    expect(host.querySelector('.play-hub-stats li[data-stat=words]')?.textContent).toBe('기억한 낱말 35')
+    expect(spoken(host.querySelector('.play-hub-stats li[data-stat=words]'))).toBe('기억한 낱말 35')
     const chip = host.querySelector<HTMLButtonElement>('.play-hub-stats li[data-stat=fading] button')!
-    expect(chip.textContent).toBe('다시 만날 낱말 25다시 만나면 반짝여요')
+    expect(chip.textContent).toBe('Meet again 25They sparkle when you meet them')
     expect(chip.getAttribute('aria-label')).toContain('흐려진 낱말을 다시 만나면 반짝여요')
     expect(host.textContent).not.toMatch(/잃|잊어버/)
     const bar = host.querySelector('.play-growth-bar[role=progressbar]')!
@@ -323,10 +323,10 @@ describe('나의 영어 나무', () => {
   })
   it('shows first-try reading on the weekly card only when it was measured', async () => {
     await act(async () => root.render(<PlayGrowthTree growth={growth({ reading: { week: 80, lastWeek: 60 } })} />))
-    expect(host.querySelector('.play-hub-stats li[data-stat=reading]')?.textContent).toBe('읽기 한 번에 맞힘 80%지난주보다 올랐어요')
+    expect(spoken(host.querySelector('.play-hub-stats li[data-stat=reading]'))).toBe('읽기 한 번에 맞힘 80%지난주보다 올랐어요')
     expect(host.querySelector('.play-growth-read')?.textContent).toBe('읽고 한 번에 맞힘: 이번 주 80% · 지난주 60%')
     await act(async () => root.render(<PlayGrowthTree growth={growth({ reading: { week: 50, lastWeek: 60 } })} />))
-    expect(host.querySelector('.play-hub-stats li[data-stat=reading]')?.textContent).toBe('읽기 한 번에 맞힘 50%') // 내려간 것은 말하지 않는다
+    expect(spoken(host.querySelector('.play-hub-stats li[data-stat=reading]'))).toBe('읽기 한 번에 맞힘 50%') // 내려간 것은 말하지 않는다
     await act(async () => root.render(<PlayGrowthTree growth={growth({ reading: { week: null, lastWeek: 60 } })} />))
     expect(host.querySelector('.play-hub-stats li[data-stat=reading]')).toBeNull()
     await act(async () => root.render(<PlayGrowthTree growth={growth()} />))
@@ -340,7 +340,7 @@ describe('나의 영어 나무', () => {
       localStorage.setItem('everyen-play-words-seen:kid-gain', JSON.stringify({ day: today - 1, known: 5, base: null })) // 옛 칸(지금 기억 기준)은 읽지 않는다
       localStorage.setItem('everyen-play-words-learned-seen:kid-gain', JSON.stringify({ day: today - 1, known: 30, base: null }))
       await act(async () => root.render(<PlayGrowthTree growth={growth({ words: { known: 12, learned: 33, fading: 21, met: 40, next: 60, previous: 30 } })} childId="kid-gain" />))
-      expect(host.querySelector('.play-words-gain')?.textContent).toBe('어제보다 기억한 낱말 +3')
+      expect(spoken(host.querySelector('.play-words-gain'))).toBe('어제보다 기억한 낱말 +3')
       localStorage.setItem('everyen-play-words-learned-seen:kid-gain', JSON.stringify({ day: today - 1, known: 40, base: null }))
       await act(async () => root.unmount())
       root = createRoot(host)

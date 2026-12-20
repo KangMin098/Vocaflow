@@ -55,12 +55,34 @@ export function sameDiary(a: DiaryLog, b: DiaryLog): boolean {
   return ka.length === kb.length && ka.every((key, i) => key === kb[i] && a[key].word === b[key].word && SKILLS.every(skill => a[key][skill] === b[key][skill]))
 }
 
-export interface DiaryEntry { day: number; date: string; parts: string[]; sentence: string; voice: string; word?: string }
+/** date·voice·sentence 는 한국어(화면 읽기), dateEn·voiceEn 은 가로 패드 아이 화면에 보이는 영어 */
+export interface DiaryEntry { day: number; date: string; dateEn: string; parts: string[]; sentence: string; voice: string; voiceEn: string; word?: string }
 
 /** 일 번호(로컬 자정 기준, pet-care dayNumber) → 「12월 11일」 */
 export function dayLabel(day: number): string {
   const date = new Date(day * 86_400_000)
   return `${date.getUTCMonth() + 1}월 ${date.getUTCDate()}일`
+}
+
+const MONTH_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+/** 일 번호 → 「Dec 11」 */
+export function dayLabelEn(day: number): string {
+  const date = new Date(day * 86_400_000)
+  return `${MONTH_EN[date.getUTCMonth()]} ${date.getUTCDate()}`
+}
+
+const SKILL_EN: Record<Skill, string> = { listen: 'Listen', speak: 'Speak', read: 'Read', write: 'Write' }
+
+/** diaryVoice 의 영어 한 줄(같은 실제 기록만) */
+export function diaryVoiceEn(counts: DayCounts | undefined, given: readonly string[]): string {
+  const plays = counts ? SKILLS.filter(skill => counts[skill] > 0).map(skill => `${SKILL_EN[skill]} ${counts[skill]}`) : []
+  const snacks = given.some(id => CARE_ITEMS.find(entry => entry.id === id)?.kind === 'snack')
+  const lines: string[] = []
+  if (plays.length) lines.push(`Today we did ${plays.join(', ')}. So fun!`)
+  if (counts?.word) lines.push(`I'll remember "${counts.word}" too.`)
+  if (snacks) lines.push('Thanks for the snack. Yummy!')
+  if (!lines.length) lines.push('Thanks for playing today!')
+  return lines.join(' ')
 }
 
 /** 최근 7일 일기(최신 날 먼저). 놀이·돌봄이 없는 날은 넣지 않는다. */
@@ -75,7 +97,7 @@ export function diaryEntries(log: DiaryLog, care: readonly CareRecord[], today: 
       const item = CARE_ITEMS.find(entry => entry.id === id)
       if (item) parts.push(`${item.kind === 'snack' ? '간식' : '장난감'} ${item.name}`)
     }
-    if (parts.length) out.push({ day, date: dayLabel(day), parts, sentence: diarySentence(counts, given), voice: diaryVoice(counts, given), ...(counts?.word ? { word: counts.word } : {}) })
+    if (parts.length) out.push({ day, date: dayLabel(day), dateEn: dayLabelEn(day), parts, sentence: diarySentence(counts, given), voice: diaryVoice(counts, given), voiceEn: diaryVoiceEn(counts, given), ...(counts?.word ? { word: counts.word } : {}) })
   }
   return out
 }

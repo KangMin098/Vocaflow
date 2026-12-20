@@ -56,7 +56,7 @@ it('처음에는 소리를 저절로 내지 않고 「듣기」 버튼만 보이
   const wish = wishFor(DAY, PET)
   act(() => { root.render(<Harness />) })
   expect(spoken).toEqual([])
-  expect(listenButton().textContent).toContain('듣기')
+  expect(listenButton().textContent).toContain('Listen'); expect(listenButton().getAttribute('aria-label')).toContain('듣기')
   expect(listenButton().textContent).not.toContain('다시')
   expect(bubble()).not.toContain(wish.en)
   // 듣기 전에는 고를 카드가 잠겨 있다(읽거나 찍어서 고르지 않게)
@@ -73,7 +73,7 @@ it('「듣기」를 누르면 영어로 들려주고 들은 것으로 남지만,
   expect(spoken.map(entry => entry.text)).toEqual([wish.en])
   expect(stored()).toContain(wishToken(DAY, PET, 'heard'))
   expect(bubble()).not.toContain(wish.en)
-  expect(listenButton().textContent).toContain('다시 듣기')
+  expect(listenButton().textContent).toContain('Again'); expect(listenButton().getAttribute('aria-label')).toContain('다시 듣기')
   // 같은 날 다시 열면 이미 들었으니 바로 고를 수 있다 — 소리는 저절로 나지 않는다
   act(() => { root.unmount() })
   root = createRoot(host)
@@ -91,7 +91,7 @@ it('고를 카드 네 장은 금화 없이 「이거예요!」로 고른다', ()
   const cards = [...host.querySelectorAll('.play-wish-choices button')]
   expect(cards).toHaveLength(4)
   for (const card of cards) {
-    expect(card.textContent).toContain('이거예요!')
+    expect(card.textContent).toContain('This one!')
     expect((card as HTMLButtonElement).disabled).toBe(false)
   }
   expect(host.textContent).toContain('금화는 쓰지 않아요')

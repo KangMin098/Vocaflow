@@ -359,7 +359,7 @@ function WordsGain({ childId, count }: { childId: string; count: number }) {
     } catch { setGain(null) }
   }, [childId, count])
   if (gain === null || gain <= 0) return null
-  return <p className="play-words-gain break-keep" role="status">어제보다 기억한 낱말 <b>+{gain}</b></p>
+  return <p className="play-words-gain break-keep" role="status"><EnKo en="New words since yesterday" ko="어제보다 기억한 낱말" /> <b>+{gain}</b></p>
 }
 
 /** 「다시 만날 낱말」을 누르면: 홈에 이미 있는 다시 만나기 칸(PlayReview — 잊을 때가 된 낱말)의 첫 낱말로 그 놀이를 바로 연다.
@@ -399,19 +399,20 @@ function HubStats({ growth, childId, onMeetAgain }: { growth: PlayGrowth; childI
   const showReading = reading !== null
   const gains = weekSkillGains(growth) ?? []
   const self = [...gains.map(gain => `${SKILL_VIEW[gain.skill].label} +${gain.n}번`), ...(wordGain !== null && wordGain > 0 ? [`낱말 +${wordGain}`] : [])]
+  const selfEn = [...gains.map(gain => `${SKILL_EN[gain.skill]} +${gain.n}`), ...(wordGain !== null && wordGain > 0 ? [`Words +${wordGain}`] : [])]
   if (!showWords && !showActivity && !showReading && !self.length) return null
   return <>
     {(showWords || showActivity || showReading) && <ul className="play-hub-stats" aria-label="이번 주 기록">
-      {showWords && <li data-stat="words" className="break-keep">기억한 낱말 <b>{learned}</b>{wordGain !== null && wordGain > 0 && <small>지난주보다 +{wordGain}</small>}</li>}
+      {showWords && <li data-stat="words" className="break-keep"><EnKo en="Words I know" ko="기억한 낱말" /> <b>{learned}</b>{wordGain !== null && wordGain > 0 && <small><EnKo en={`+${wordGain} this week`} ko={`지난주보다 +${wordGain}`} /></small>}</li>}
       {fading > 0 && <li data-stat="fading" className="break-keep">
         <button type="button" className="play-hub-fading" onClick={onMeetAgain} aria-label={`다시 만날 낱말 ${fading}개. 흐려진 낱말을 다시 만나면 반짝여요. 눌러서 다시 만나기`}>
-          <span aria-hidden="true">다시 만날 낱말 <b>{fading}</b></span><small aria-hidden="true">다시 만나면 반짝여요</small>
+          <span aria-hidden="true" lang="en">Meet again <b>{fading}</b></span><small aria-hidden="true" lang="en">They sparkle when you meet them</small>
         </button>
       </li>}
-      {showActivity && <li data-stat="plays" className="break-keep">이번 주 놀이 <b>{activity.now}</b>번{activity.now > activity.last && <small>지난주보다 +{activity.now - activity.last}</small>}</li>}
-      {showReading && <li data-stat="reading" className="break-keep">읽기 한 번에 맞힘 <b>{reading}</b>%{readingLast !== null && reading > readingLast && <small>지난주보다 올랐어요</small>}</li>}
+      {showActivity && <li data-stat="plays" className="break-keep"><EnKo en="Plays this week" ko="이번 주 놀이" /> <b>{activity.now}</b><span className="kids-sr">번</span>{activity.now > activity.last && <small><EnKo en={`+${activity.now - activity.last} vs last week`} ko={`지난주보다 +${activity.now - activity.last}`} /></small>}</li>}
+      {showReading && <li data-stat="reading" className="break-keep"><EnKo en="Read right first try" ko="읽기 한 번에 맞힘" /> <b>{reading}</b>%{readingLast !== null && reading > readingLast && <small><EnKo en="Up from last week" ko="지난주보다 올랐어요" /></small>}</li>}
     </ul>}
-    {self.length > 0 && <p className="play-week-self break-keep"><span>지난주보다</span>{self.map(text => <b key={text}>{text}</b>)}</p>}
+    {self.length > 0 && <p className="play-week-self break-keep"><span><EnKo en="Since last week" ko="지난주보다" /></span>{self.map((text, index) => <b key={text}><EnKo en={selfEn[index]} ko={text} /></b>)}</p>}
   </>
 }
 
@@ -650,7 +651,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
         : <a className="kids-button play-hub-next-play break-keep" data-skill={suggest ?? undefined} href={nextPlayHref ?? KIDS_PLAY_ROUTE}><Play size={30} aria-hidden /><span><EnKo en="Next play" ko="다음 놀이 1번" /></span>{suggest && <small><EnKo en={`Grow ${SKILL_EN[suggest]}`} ko={`${SKILL_VIEW[suggest].label} 키우기`} /></small>}</a>}
     </div>} />
     <GraduationEntry growth={growth} />
-    {growth.stairs && !SKILLS.some(skill => growth.stairs?.[skill]?.measured) && <p className="play-growth-firstday break-keep" role="status">{(growth.playDays ?? 0) <= 1 ? '오늘 만난 낱말' : '지금까지 만난 낱말'} <b>{growth.words.met}</b>개</p>}
+    {growth.stairs && !SKILLS.some(skill => growth.stairs?.[skill]?.measured) && <p className="play-growth-firstday break-keep" role="status">{(growth.playDays ?? 0) <= 1 ? <EnKo en="Words met today" ko="오늘 만난 낱말" /> : <EnKo en="Words met so far" ko="지금까지 만난 낱말" />} <b>{growth.words.met}</b><span className="kids-sr">개</span></p>}
     <HubStats growth={growth} childId={childId} onMeetAgain={meetAgain} />
     <WeekTrend growth={growth} />
     <GrowthBadges growth={growth} childId={childId} recallCorrect={recallCorrect} />
@@ -840,7 +841,7 @@ export function GrowthStageArt({ growth, childId, levelOrder, levelProgress = nu
         <img className="play-tree-reward-pip" src={`/kids/pip-evo-${stage}.webp`} alt="" aria-hidden="true" draggable={false} />
         <b className="break-keep">{TREE_ITEMS.find(item => item.id === active.id)?.label} {active.given}개 · 나무가 쑥쑥!</b>
         <ul>{active.skills.map(skill => <li key={skill} data-skill={skill}>{SKILL_VIEW[skill].label} <em>+{growth.skills[skill].today}</em></li>)}</ul>
-        {learnedCount(growth) > 0 && <p className="break-keep"><i style={{ background: species.fruit }} aria-hidden="true" />기억한 낱말 열매 <em>{learnedCount(growth)}</em>개</p>}
+        {learnedCount(growth) > 0 && <p className="break-keep"><i style={{ background: species.fruit }} aria-hidden="true" /><EnKo en="Word fruits" ko="기억한 낱말 열매" /> <em>{learnedCount(growth)}</em><span className="kids-sr">개</span></p>}
       </div>}
       {active?.id === 'sun' && <span className="play-tree-sunbeam" aria-hidden="true" />}
       {watered && <span className="play-tree-can" aria-hidden="true"><i /></span>}

@@ -88,6 +88,9 @@ function subject(word: string): string {
   return `${word}${code >= 0 && code <= 11171 && code % 28 ? '이' : '가'}`
 }
 
+/** 보이는 글은 영어, 화면 읽기는 한국어 — 섬 1~3 아이 화면 언어 규칙(가로 패드) */
+const EnKo = ({ en, ko }: { en: React.ReactNode; ko: React.ReactNode }) => <><span lang="en" aria-hidden="true">{en}</span><span className="kids-sr">{ko}</span></>
+
 /** 오늘의 부탁 카드 — 먼저 듣고(영어 글자 숨김), 고른 뒤에 글자를 본다 */
 export function PetWishCard({ state, petName, petArt, color }: { state: PetWishState; petName: string; petArt: string; color: string }) {
   const { wish, choices, heard, done, joy } = state
@@ -103,7 +106,7 @@ export function PetWishCard({ state, petName, petArt, color }: { state: PetWishS
   }
   const nameOf = (id: CareId) => CARE_ITEMS.find(item => item.id === id)!.name
   return <section className="play-wish" aria-labelledby="play-wish-title" data-done={done || undefined} data-heard={heard || undefined} style={{ '--cp-color': color } as React.CSSProperties}>
-    <h4 id="play-wish-title" className="break-keep"><Gift size={20} aria-hidden="true" /> 오늘의 부탁</h4>
+    <h4 id="play-wish-title" className="break-keep"><Gift size={20} aria-hidden="true" /> <EnKo en="Today’s wish" ko="오늘의 부탁" /></h4>
     <div className="play-wish-talk">
       <span className="play-wish-pet" data-joy={joy ?? undefined} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -112,29 +115,29 @@ export function PetWishCard({ state, petName, petArt, color }: { state: PetWishS
       </span>
       <p className="play-wish-bubble" role="status" aria-live="polite">
         {joy !== null
-          ? <span key={`thanks-${joy}`} className="play-wish-line"><b lang="en">{wish.thanks.en}</b><small className="break-keep">{wish.thanks.ko}</small></span>
+          ? <span key={`thanks-${joy}`} className="play-wish-line"><b lang="en">{wish.thanks.en}</b><small className="kids-sr">{wish.thanks.ko}</small></span>
           : shown
-            ? <span className="play-wish-line"><b lang="en">{wish.en}</b>{done && <small className="break-keep">{wish.ko}</small>}</span>
-            : <span className="play-wish-line play-wish-hidden"><span className="play-wish-wave" aria-hidden="true"><i /><i /><i /><i /></span><small className="break-keep">{heard ? '무엇을 원했는지 떠올리며 골라요' : `${subject(petName)} 영어로 부탁하고 있어요`}</small></span>}
+            ? <span className="play-wish-line"><b lang="en">{wish.en}</b>{done && <small className="kids-sr">{wish.ko}</small>}</span>
+            : <span className="play-wish-line play-wish-hidden"><span className="play-wish-wave" aria-hidden="true"><i /><i /><i /><i /></span><small className="break-keep">{heard ? <EnKo en="What did your buddy want?" ko="무엇을 원했는지 떠올리며 골라요" /> : <EnKo en="Your buddy is asking in English" ko={`${subject(petName)} 영어로 부탁하고 있어요`} />}</small></span>}
       </p>
       <button type="button" className="play-wish-replay break-keep" data-first={!heard || undefined} onClick={() => listen(false)} aria-label={heard ? `${petName}의 부탁 다시 듣기` : `${petName}의 부탁 듣기`}>
-        {heard ? <Volume2 size={20} aria-hidden="true" /> : <Ear size={22} aria-hidden="true" />}{heard ? '다시 듣기' : '듣기'}
+        {heard ? <Volume2 size={20} aria-hidden="true" /> : <Ear size={22} aria-hidden="true" />}<span lang="en" aria-hidden="true">{heard ? 'Again' : 'Listen'}</span>
       </button>
     </div>
     {done
-      ? <p className="play-wish-done break-keep"><Check size={18} aria-hidden="true" /> 오늘 부탁을 들어줬어요! 내일 {subject(petName)} 또 부탁할 거예요.</p>
+      ? <p className="play-wish-done break-keep"><Check size={18} aria-hidden="true" /> <EnKo en="Wish done! Another one tomorrow." ko={`오늘 부탁을 들어줬어요! 내일 ${subject(petName)} 또 부탁할 거예요.`} /></p>
       : <>
           <p className="play-wish-how break-keep" aria-live="polite">{missed.length > 0
-            ? <button type="button" className="play-wish-again break-keep" onClick={() => listen(true)}><Volume2 size={18} aria-hidden="true" />다시 들어 봐요</button>
+            ? <button type="button" className="play-wish-again break-keep" onClick={() => listen(true)}><Volume2 size={18} aria-hidden="true" /><EnKo en="Listen again" ko="다시 들어 봐요" /></button>
             : heard
-              ? <>{subject(petName)} 무엇을 원하는지 듣고 골라요. 고르기만 하면 돼요 — 금화는 쓰지 않아요.</>
-              : <>「듣기」를 눌러 {petName}의 부탁을 먼저 들어 봐요. 금화는 쓰지 않아요.</>}</p>
+              ? <EnKo en="Listen and pick. It’s free — no coins." ko={`${subject(petName)} 무엇을 원하는지 듣고 골라요. 고르기만 하면 돼요 — 금화는 쓰지 않아요.`} />
+              : <EnKo en="Tap Listen first. It’s free — no coins." ko={`「듣기」를 눌러 ${petName}의 부탁을 먼저 들어 봐요. 금화는 쓰지 않아요.`} />}</p>
           <ul className="play-wish-choices">
             {choices.map(id => <li key={id}>
               <button type="button" disabled={!heard} data-missed={missed.includes(id) || undefined} onClick={() => pick(id)} aria-label={heard ? `${nameOf(id)} — 이거예요!` : `${nameOf(id)} — 먼저 부탁을 들어요`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/kids/care-${id}.webp`} alt="" aria-hidden="true" draggable={false} />
-                <b className="break-keep">이거예요!</b>
+                <b className="break-keep" lang="en" aria-hidden="true">This one!</b>
               </button>
             </li>)}
           </ul>
