@@ -826,7 +826,13 @@ async function loadUnitMedia(client: StoryLearnerClient, body: StoryUnitBody, ki
   if (!media) return kind === 'source_reader' || result.data !== null
     ? fail('reader_data_invalid') : { ok: true, data: body }
   // 본문과 같은 발행·권리 검사를 거친 해당 회차에만 실제 Reader 원화 주소를 전달한다.
-  for (const image of media.illustrations) image.url = classicArtUrl(image.sha256) ?? image.url
+  for (const image of media.illustrations) {
+    const original = classicArtUrl(image.sha256)
+    if (original) {
+      image.url = original
+      image.inherited = true
+    }
+  }
   return { ok: true, data: { ...body, media } }
 }
 

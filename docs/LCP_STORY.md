@@ -2,6 +2,8 @@
 
 ## 공개 영어 고전의 B1 리라이팅
 
+2026-12-20 개발 DB에서 [캐럴 1회차](http://localhost:3000/library/stories/lsr_38abad8e26dacd7bd84da6294afbb71f?unit=0)를 발행했다. 독립 AI 검수자가 수정된 판본의 14개 항목을 확인했다. [원문 및 원화 근거](lcp-story/A_CHRISTMAS_CAROL_RIGHTS.md)와 관리자 결정을 별도로 기록했다. 원화는 학습자 리더에서 ‘원서 삽화’로 표시한다.
+
 `/admin/curation?line=story&story_panel=files`의 **고전 리라이팅**은 활성 curator/admin 세션으로 공개 영어 원서와 검수된 Reader 삽화를 다시 읽는다. [분석 기준](lcp-story/CLASSIC_REWRITE.md)에 따라 사람이 검토할 각색 초안을 만든다. [캐럴 시안](../apps/web/src/app/admin/curation/carol-draft.json)은 해당 원서를 열 때 불러온다. 다른 책은 장별 빈 양식으로 시작한다.
 
 1. 원서와 초안을 저장한다. 원문은 대조용으로만 사용한다. 원작 언어와 번역자, 제목과 결말을 숨긴 도입 질문을 채운다. 장면 경계는 인물의 선택과 그 결과를 기준으로 정한다. 원서의 모든 문단을 순서대로 한 번씩 배정한다. 장 표식을 제외한 책 전체에서 0부터 시작하며 끝 문단도 포함한다.

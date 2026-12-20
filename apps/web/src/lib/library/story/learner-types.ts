@@ -194,6 +194,7 @@ export interface StoryCaptionCue {
 
 export interface StoryIllustration {
   assetId: string
+  inherited?: boolean
   url: string
   sha256: string
   altKo: string

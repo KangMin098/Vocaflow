@@ -34,6 +34,13 @@ describe('source caption presentation', () => {
     expect(html.indexOf('data-story-illustration="scene"')).toBeGreaterThan(html.indexOf('[thunder rumbling]'))
   })
 
+  it('labels inherited illustrations without claiming a new production', () => {
+    const inherited = { ...media, illustrations: media.illustrations.map(pic => ({ ...pic, inherited: true })) }
+    const html = renderToString(<StoryUnitText text={text} media={inherited} tracing={false} />)
+    expect(html).toContain('원서 삽화')
+    expect(html).not.toContain('새로 제작한 삽화')
+  })
+
   it('keeps the same word numbering when captions and illustrations are present', () => {
     const withMedia = renderToString(<StoryUnitText text={text} media={media} tracing={false} defaultWordMode />)
     const legacy = renderToString(<StoryUnitText text={text} tracing={false} defaultWordMode />)

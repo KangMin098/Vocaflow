@@ -270,7 +270,7 @@ function IllustrationFigure({ image }: { image: StoryIllustration }) {
       {failed ? <p role="status" className={styles.mediaAttribution}>삽화를 불러오지 못했어요. {image.altKo}</p> : (
         <Image src={image.url} alt={image.altKo} width={image.width} height={image.height} unoptimized onError={() => setFailed(true)} />
       )}
-      <figcaption>{image.role === 'character_reference' ? '인물 기준화 · ' : '새로 제작한 삽화 · '}{image.altKo}</figcaption>
+      <figcaption>{image.inherited ? '원서 삽화 · ' : image.role === 'character_reference' ? '인물 기준화 · ' : '새로 제작한 삽화 · '}{image.altKo}</figcaption>
     </figure>
   )
 }

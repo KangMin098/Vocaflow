@@ -341,7 +341,7 @@ describe('source caption reader media boundary', () => {
       const f = fake({ rpc: { story_unit_media: () => ok({ release_key: RK, unit_index: 1,
         format: null, fps: null, attribution: null, cues: [], illustrations: [image] }) } })
       expect(await reader(f, '1')).toMatchObject({ status: 'ready', unit: { media: {
-        illustrations: [{ sha256: hash, url: expect.stringMatching(/^https:\/\/example\.supabase\.co\/.+-720\.webp$/) }],
+        illustrations: [{ inherited: true, sha256: hash, url: expect.stringMatching(/^https:\/\/example\.supabase\.co\/.+-720\.webp$/) }],
       } } })
       const revoked = fake({ rpc: { story_unit_media: () => dbError('story:release_unavailable') } })
       expect((await reader(revoked, '1')).status).toBe('unavailable')

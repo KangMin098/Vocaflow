@@ -5,7 +5,7 @@
   "originalLanguage": "en",
   "translator": null,
   "title": "A Christmas Carol",
-  "hook": "Seven years after his partner died, Scrooge saw his face again. What could a dead man want with him?",
+  "hook": "Marley was dead. Scrooge had signed the papers himself. So why is it so important that we believe him?",
   "units": [
     {
       "first_paragraph": 0,
@@ -129,7 +129,7 @@
       "reader_expectation": "가장 작은 저녁상이 놓인 밥의 집에서는 횃불이 무엇을 바꿀까?",
       "paragraphs": [
         "Men on the roofs threw snow down into the street. Now and then they threw a snowball at a friend. Down below, the shops were full of oranges, nuts and sweet spices. Everyone wanted to get home with the best things for dinner. Two people hurried through a shop door at once, and their baskets crashed together. Some shoppers even left their food on the counter. Back they came, laughing at their own mistakes.",
-        "Church bells rang. Families who had no oven of their own carried their dinners to the baker’s shop. At the door, the Spirit held his torch over the pots and shook a little of its sweet smoke onto the food. If anyone began to argue, a little more smoke soon stopped the quarrel. The poorest dinners needed his gift most. Soon he stood outside the small home of Bob Cratchit, the clerk Scrooge paid just fifteen shillings a week."
+        "Church bells rang. Families who had no oven of their own carried their dinners to the baker’s shop. At the door, the Spirit held his torch over the pots and shook a little of its sweet smoke onto the food. If anyone began to argue, a few drops of water from the torch soon stopped the quarrel. The poorest dinners needed his gift most. Soon he stood outside the small home of Bob Cratchit, the clerk Scrooge paid just fifteen shillings a week."
       ]
     },
     {
@@ -141,7 +141,7 @@
       "reader_expectation": "축복을 받은 스크루지는 가족의 걱정을 듣고 자신이 했던 말을 어떻게 받아들일까?",
       "paragraphs": [
         "Martha came home from work just in time to hide from her father for fun. In came Bob in his old coat and long scarf, with Tiny Tim on his shoulder. The boy had a small crutch and an iron support on one leg. When Bob looked sad to find Martha away, she ran out to hug him. At church, Tim had hoped that seeing him would remind people of the One who made others walk again.",
-        "They heard Tim’s crutch tap across the floor. Then came the goose. The children watched every move of their mother’s knife. With potatoes and apple sauce, there was enough for everyone. But what about the pudding? Mrs. Cratchit went out alone to fetch it. What if it fell apart? In she came, her face hot and proud, carrying a small pudding covered in blue flames. No one said a word about its size.",
+        "They heard Tim’s crutch tap across the floor. Then came the goose. The children watched every move of their mother’s knife. With potatoes and apple sauce, there was enough for everyone. But what about the pudding? Mrs. Cratchit went out alone to fetch it. What if it fell apart? In she came, her face hot and proud, carrying a small pudding covered in flames. No one said a word about its size.",
         "The family sat in a half circle by the fire. Bob raised his drink, and Tim added a blessing for everyone. Bob held the boy’s thin hand. “Will Tim live?” asked Scrooge. “If nothing changes, I see an empty seat.” “Oh, no! Please!” The Spirit looked at him. “There would be fewer people to feed.” Scrooge looked down. Then Bob raised his drink to his employer. Even his wife drank to Scrooge, but the room went quiet."
       ]
     },
@@ -179,7 +179,7 @@
       "reader_expectation": "자정에 나타난 말 없는 손님은 스크루지가 외면했던 것 중 무엇을 보여 줄까?",
       "paragraphs": [
         "Was it an animal? Yes. Did it growl? Yes. Was it a horse? No. Fred jumped up from the sofa and stamped his feet, laughing at every question. At last someone guessed it. Uncle Scrooge! Fred wished his uncle a merry Christmas, and Scrooge almost thanked him. But they were already moving on, through hospitals and prisons and homes of every kind. The Spirit’s hair was turning grey. His life would end at midnight, only fifteen minutes away.",
-        "Something like a foot showed below the old Spirit’s coat. Out came two thin children in torn clothes. A boy and a girl held on to the cloth. They belonged to all of us, the Spirit said. The boy was Ignorance. The girl was Want. “Can’t anyone help them?” Scrooge asked. “Are there no prisons?” said the Spirit. “No workhouses?” Again the answers were his own. Midnight struck. The Spirit was gone. A dark figure in a hood came closer through the mist."
+        "Something like a foot showed below the old Spirit’s coat. Out came two thin children in torn clothes. A boy and a girl held on to the cloth. They belonged to all of us, the Spirit said. The boy was Ignorance. The girl was Want. She stood for people who did not have enough to live on. “Can’t anyone help them?” Scrooge asked. “Are there no prisons?” said the Spirit. “No workhouses?” Again the answers were his own. Midnight struck. The Spirit was gone. A dark figure in a hood came closer through the mist."
       ]
     },
     {
@@ -444,7 +444,7 @@
       "pageNumber": 6,
       "unit": 10,
       "after": 1,
-      "reveal": "a small pudding covered in blue flames"
+      "reveal": "a small pudding covered in flames"
     },
     {
       "chapterIndex": 3,

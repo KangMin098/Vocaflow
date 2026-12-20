@@ -1,5 +1,16 @@
 # DB Schema
 
+## 2026-12-20 Story 판본 미디어와 원화 권리
+
+개발 DB에 승인된 두 변경을 순서대로 적용했다. 적용 전과 두 변경 직후 활성 발행본 396개를 유지했고, 두 번째 적용 직후 기존 396개 모두 권리 검사와 카탈로그 조회를 통과했다.
+
+| 적용 원장 | 원본 SQL | SHA-256 |
+| --- | --- | --- |
+| 20261220065855 | [회차 미디어](../supabase/migrations/20261129040000_story_caption_illustration_reader.sql) | `40f3cc833f93e9e4c6a5a391785df96e1a9feacaa710c01a532e04c7c8d2365d` |
+| 20261220065938 | [원화 상속](../supabase/migrations/20261220160000_story_inherited_illustrations.sql) | `2647f4cba1a2c58850e79e868ab1a303fa618cfa3ae789236b42effce8b2289c` |
+
+검증기는 `lcp-story/s2@2`다. `story.edition_slots`의 판본 종류·변환 제약을 확장하고 `public.story_unit_media(text,integer)`가 열람이 허용된 회차의 자막과 삽화 정보를 반환한다. 원서 삽화를 쓰는 판본은 `story.edition_rights_ok(uuid,uuid)`로 원서의 공개·국내 적합성·원천 일치와 최신 삽화 권리 결정까지 확인한다. 익명은 첫 회차만 허용한다. [등록 및 복구 절차](./LCP_STORY.md#공개-영어-고전의-b1-리라이팅)를 따른다.
+
 Story 회차별 읽기 도움(2026-11-17): 승인 SQL `20261117095000_story_unit_reading_supports.sql`은 `public.story_unit_reading_supports(text,integer)` 읽기 전용 RPC를 추가한다(개발 DB 적용 원장 version `20261117095308`, name `story_unit_reading_supports`). 반환은 `{release_key,unit_index,glosses:[{id,text}],context_notes:[{id,text}]}`이며 해당 회차의 저장된 학습자 문구만 포함한다. 익명은 index 0만, 인증 사용자는 `story.require_learner`를 거친다. `story.readable_artifact`의 미철회·권리·발행/해시 검사를 그대로 사용한다. PUBLIC·service_role 실행 권한은 없고 anon/authenticated에만 부여한다. 기존 판·검수·발행 데이터와 발행·검수 함수는 변경하지 않는다. 복구는 새 함수의 anon/authenticated EXECUTE 회수로 한정하며 데이터 삭제는 없다.
 
 Story 계측/정렬 후속(2026-11-16): `20261116132856_lcp_story_measurement_decimal.sql`은 새 보고의 소수 커버리지·평균값만 PostgreSQL jsonb 표준 문자열 해시로 저장해 정수 전용 콘텐츠 해시와 분리한다. `20261116133152_lcp_story_source_alignment.sql`은 extras에 원천 본문 해시를 추가한다. 해시가 다른 원천 사이의 문단 번호는 대응 위치로 간주하지 않는다. 세 원장 적용 후 기존 Story 12개 표의 내용 지문은 불변이며 정상 개발 curator 인증으로 계측 보고 2건·홈스 편성 1건을 추가했다. 기존 발행·검수·진도는 덮어쓰지 않았다. 복구는 새 RPC 권한 회수다.

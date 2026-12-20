@@ -18,7 +18,7 @@ export function ClassicReaderPreview({ edition, urls }: { edition: EditionArtifa
     illustrations: edition.assets.flatMap((a, i) => {
       const pic = a.illustration
       if (!pic || !a.unit_ids.includes(unit.unit_id)) return []
-      return [{ assetId: a.asset_id, url: urls[i] ?? pic.url, sha256: pic.sha256, altKo: pic.alt_ko,
+      return [{ assetId: a.asset_id, inherited: a.origin === 'inherited_from_source', url: urls[i] ?? pic.url, sha256: pic.sha256, altKo: pic.alt_ko,
         width: pic.width, height: pic.height, role: pic.role, afterParagraph: pic.after_paragraph }]
     }),
   }
