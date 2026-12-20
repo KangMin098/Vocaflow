@@ -48,7 +48,9 @@ export function LadderMap({
   my = null,
   from = 'map',
 }: LadderMapProps) {
-  const [open, setOpen] = useState<number | null>(null)
+  const [open, setOpen] = useState<number | null>(() =>
+    from === 'map' && mode === 'full' && !visible ? my?.level ?? null : null,
+  )
   const focus = focusBand ? BANDS.find((b) => b.slug === focusBand) ?? null : null
   const ordered = [...rungs]
     .filter((r) => !visible || (r.level >= visible.min && r.level <= visible.max))
@@ -100,7 +102,7 @@ export function LadderMap({
                     {supplyAvailable ? (
                       <>
                         <span aria-hidden="true">{READINESS_MARK[r.readiness]} </span>
-                        {PUBLIC_READINESS_LABEL[r.readiness]}
+                        {r.level === 0 && r.readiness === 'pending' ? '아직 자료 없음' : PUBLIC_READINESS_LABEL[r.readiness]}
                       </>
                     ) : (
                       PUBLIC_SUPPLY_UNKNOWN
@@ -252,13 +254,19 @@ function StepCard({
             </figcaption>
           </>
         ) : (
-          <p className="break-keep font-body text-[13px] text-[var(--t2)]">이 칸에서 읽히는 발행 글은 아직 없어요.</p>
+          <p className="break-keep font-body text-[13px] text-[var(--t2)]">이 칸의 예문은 아직 없어요.
+            {rung.level === 0 && (
+              <Link href="/library/books" className="ml-3 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2">
+                서재에서 그림책 찾기
+              </Link>
+            )}
+          </p>
         )}
       </figure>
 
       {/* ② 지금 준비된 자료 */}
       <h4 className="mt-5 font-display text-[13px] font-[700] text-[var(--t1)]">
-        지금 준비된 자료 <span className="font-[500] text-[var(--t2)]">· {supplyAvailable ? PUBLIC_READINESS_LABEL[rung.readiness] : PUBLIC_SUPPLY_UNKNOWN}</span>
+        지금 준비된 자료 <span className="font-[500] text-[var(--t2)]">· {supplyAvailable ? (rung.level === 0 && rung.readiness === 'pending' ? '아직 자료 없음' : PUBLIC_READINESS_LABEL[rung.readiness]) : PUBLIC_SUPPLY_UNKNOWN}</span>
       </h4>
       {bars ? (
         <ul className="mt-2 space-y-1.5">

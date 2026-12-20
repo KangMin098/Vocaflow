@@ -112,9 +112,14 @@ function FrameRail({ model, facts }: { model: WayfinderModel | null; facts: HubP
         <>
           <div className="flex items-center justify-between px-2 pb-1 pt-1">
             <span className="font-display text-[length:var(--fs-13)] font-[600] text-[var(--ju)]">오늘의 흐름</span>
-            <span data-today-flow className="font-mono text-[length:var(--fs-13)] font-[700] tabular-nums text-[var(--ju)]">
-              {model.done}/{model.total}
+            <span className="font-mono text-[length:var(--fs-13)] font-[700] tabular-nums text-[var(--ju)]">
+              <span data-today-flow>{model.done}/{model.total}</span> 완료
             </span>
+          </div>
+          <div aria-hidden className="mb-2 flex gap-1 px-2">
+            {model.steps.map(step => (
+              <span key={step.key} className={`h-1.5 flex-1 rounded-full ${step.done ? 'bg-[var(--p)]' : step.current ? 'border border-[var(--p)]' : 'bg-[var(--bd)]'}`} />
+            ))}
           </div>
           <ol className="relative flex flex-col gap-0.5">
             {/* 오늘의 흐름을 잇는 선 — 점선이 아래로 흐른다(`.vf-flow`). 참조가 연결선에

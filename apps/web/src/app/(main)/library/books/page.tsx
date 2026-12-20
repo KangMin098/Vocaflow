@@ -239,18 +239,22 @@ export default async function LibraryBooksPage({
       });
     }
 
-    // 사용자 enrolled 도서들의 texts row 한 번에 fetch (chapter_idx ASC).
+    // 사용자 enrolled 도서들의 texts 행을 도서 ID 묶음별로 조회 (chapter_idx ASC).
     if (user) {
       let texts: unknown[] | null = null;
       try {
-        const res = await client
-          .from('texts')
-          .select('id, library_book_id, chapter_idx, status')
-          .eq('user_id', user.id)
-          .in('library_book_id', ids)
-          .order('chapter_idx', { ascending: true });
-        if (res.error) progressUnavailable = true;
-        else texts = res.data;
+        texts = await pagedSelectIn(
+          ids,
+          (chunk, from, to) => client
+            .from('texts')
+            .select('id, library_book_id, chapter_idx, status')
+            .eq('user_id', user.id)
+            .in('library_book_id', chunk)
+            .order('chapter_idx', { ascending: true })
+            .order('id')
+            .range(from, to),
+          '도서별 학습 진행',
+        );
       } catch {
         progressUnavailable = true;
       }
@@ -394,12 +398,16 @@ export default async function LibraryBooksPage({
       const panelsByBook = new Map(comicCatalog.map((c) => [c.bookId, c.panelsTotal]));
       let prog: unknown[] | null = null;
       try {
-        const res = await client
-          .from('comic_read_progress')
-          .select('library_book_id, last_index, panels_total, completed_at')
-          .in('library_book_id', Array.from(comicBookIds));
-        if (res.error) progressUnavailable = true;
-        else prog = res.data;
+        prog = await pagedSelectIn(
+          Array.from(comicBookIds),
+          (chunk, from, to) => client
+            .from('comic_read_progress')
+            .select('library_book_id, last_index, panels_total, completed_at')
+            .in('library_book_id', chunk)
+            .order('library_book_id')
+            .range(from, to),
+          '만화별 학습 진행',
+        );
       } catch {
         progressUnavailable = true;
       }

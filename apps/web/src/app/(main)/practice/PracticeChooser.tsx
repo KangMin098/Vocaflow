@@ -160,7 +160,7 @@ export function PracticeChooser({
             않으면 안 보였다. 조용하되 **보이는 곳**에 둔다.
             글자는 12px, 누를 곳은 44px(프로젝트 하한). */}
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-4">
-          <h2 className="font-body text-[13px] text-[var(--t2)]">다른 쪽도 연습할 수 있어요</h2>
+          <h2 className="font-display text-[20px] font-semibold text-[var(--t1)]">다른 연습 고르기</h2>
           <Link
             href={GAME_LAB_HREF}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-2 font-body text-[13px] text-[var(--t2)] no-underline transition-colors hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
@@ -216,14 +216,14 @@ function LeadCard({
       data-learner-tone={ACTIVITY_TINT[FACET_ACTIVITY[facet]]}
       data-learner-facet={facet}
       data-learner-lead
-      className={`${DEEP_CLASS[MODULE_TONE[FACET_ART[facet].module].deep]} grid items-center gap-6 overflow-hidden rounded-[var(--r-2xl)] px-6 py-7 md:grid-cols-[1fr_auto] md:px-8 md:py-8`}
+      className={`${DEEP_CLASS[MODULE_TONE[FACET_ART[facet].module].deep]} grid items-center gap-6 overflow-hidden lg:px-12 lg:grid-cols-[1.4fr_1fr] lg:justify-items-center rounded-[var(--r-2xl)] px-6 py-7 md:grid-cols-[1fr_auto] md:px-8 md:py-8`}
     >
-      <div className="min-w-0">
+      <div className="w-full min-w-0">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         {/* 자간을 주지 않는다 — 라틴 eyebrow 관습(0.16em)을 한글에 그대로 쓰면
             "지 금  가 장  무 른  곳" 으로 벌어져 낱글자로 읽힌다(실측). */}
         <p className="font-body text-[13px] font-[700] text-[var(--t3)]">
-          {isMeasured ? '지금 가장 무른 곳' : '여기서부터'}
+          {isMeasured ? '통과율이 낮은 연습' : '추천 연습'}
         </p>
         {progress && (
           <p className="font-mono text-[13px] tabular-nums text-[var(--t2)]">
@@ -233,11 +233,9 @@ function LeadCard({
       </div>
 
       <h2 className="mt-2.5 font-editorial text-[26px] font-[500] leading-[1.2] tracking-[-0.012em] text-[var(--t1)] md:text-[32px]">
-        {def.name}
+        <span className="block text-[16px] font-semibold">{def.name}</span>
+        <span className="mt-2 block break-keep font-display text-[var(--t1)]">{def.says}</span>
       </h2>
-      <p className="mt-1.5 max-w-[44ch] font-body text-[14.5px] leading-[1.7] text-[var(--t2)] [word-break:keep-all]">
-        {def.says}
-      </p>
 
       {/* 「왜 이것부터」를 수치로 보인다 — 통과 비율 막대(색만이 아니라 숫자와 함께). */}
       {progress && (
@@ -337,9 +335,9 @@ function FacetCard({
         />
         <Image src={PRACTICE_EDITORIAL_ART[facet]} alt="" width={1536} height={1024} sizes="156px" className="pointer-events-none absolute right-3 top-4 hidden h-auto w-[156px] select-none object-contain lg:block" />
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span data-facet-label className="font-display text-[15px] font-[700] text-[var(--t1)]">{def.name}</span>
+          <span data-facet-label className="font-display text-[20px] font-[700] text-[var(--t1)]">{def.name}</span>
           {progress && (
-            <span className="font-mono text-[10.5px] tabular-nums text-[var(--t2)]">
+            <span className="font-mono text-[13px] tabular-nums text-[var(--t2)]">
               {progress.passed}/{progress.tried}
             </span>
           )}
@@ -347,13 +345,13 @@ function FacetCard({
             숫자가 제목에서 700px 떨어져 어느 면의 수인지 끊긴다. */}
           {amount != null && amount > 0 && (
             <span
-              className={`font-mono text-[10.5px] tabular-nums text-[var(--t2)] ${wide ? '' : 'ml-auto'}`}
+              className={`font-mono text-[13px] tabular-nums text-[var(--t2)] ${wide ? '' : 'ml-auto'}`}
             >
               대기 {amount}
             </span>
           )}
         </div>
-        <p className="mt-1 max-w-[34ch] font-body text-[12.5px] leading-[1.6] text-[var(--t2)] [word-break:keep-all]">
+        <p className="mt-1 max-w-[34ch] font-body text-[15px] leading-[1.6] text-[var(--t2)] [word-break:keep-all]">
           {def.says}
         </p>
         {tools.length > 0 ? (
@@ -361,7 +359,7 @@ function FacetCard({
         ) : (
           // 도구가 없는 면은 **없다고 말한다.** 빈 카드를 두거나 목록에서 지우지 않는다 —
           // 학습자가 "왜 이 면은 없지" 를 화면에서 답 받게.
-          <p className="mt-2.5 font-body text-[11.5px] leading-[1.6] text-[var(--t3)] [word-break:keep-all]">
+          <p className="mt-2.5 font-body text-[13px] leading-[1.6] text-[var(--t3)] [word-break:keep-all]">
             아직 전용 연습이 없어요. 읽기와 따라읽기에서 쌓여요.
           </p>
         )}
@@ -384,7 +382,7 @@ function ToolRow({ tools, className = '' }: { tools: PracticeTool[]; className?:
         <li key={t.href}>
           <Link
             href={t.href}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--t2)_12%,transparent)] px-3 font-mono text-[13px] text-[var(--t2)] no-underline hover:text-[var(--t1)] hover:ring-1 hover:ring-[var(--t2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] motion-safe:transition-colors"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--t2)_12%,transparent)] px-3 font-display text-[14px] font-medium text-[var(--t1)] no-underline hover:text-[var(--t1)] hover:ring-1 hover:ring-[var(--t2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] motion-safe:transition-colors"
           >
             {t.isGame && <Gamepad2 size={12} aria-hidden className="shrink-0" />}
             {t.label}

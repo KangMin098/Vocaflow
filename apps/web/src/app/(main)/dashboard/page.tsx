@@ -150,9 +150,16 @@ export default async function DashboardPage() {
               {kstDateLabel(now)}
             </span>
             <h1 className="mt-3 break-keep font-display text-[36px] font-[400] leading-[1.2] tracking-[-0.03em] text-[var(--t1)] md:text-[52px]">
-              <span className="[overflow-wrap:anywhere]">{overview.userName}</span>
-              <span>님의 학습 기록</span>
+              학습 기록
             </h1>
+            <div className="mt-1 flex flex-wrap items-center gap-x-5 text-[15px] text-[var(--t2)]">
+              <span className="min-w-0 [overflow-wrap:anywhere]">{overview.userName}님</span>
+              {horizon && (
+                <a href="#activity-history" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4 focus-visible:outline-2">
+                  {horizon.activeDays > 0 ? `최근 28일 중 ${horizon.activeDays}일 학습 · 활동 보기` : '최근 28일 활동 보기'}
+                </a>
+              )}
+            </div>
           </div>
           <Image
             src="/illustrations/tines/spot-dashboard.webp"
@@ -207,7 +214,7 @@ export default async function DashboardPage() {
 
         {/* 3·4. 되찾은 단어 + 28일 흐름 — 한 줄에 나란히 (좌: 결과 · 우: 노정) */}
         {horizon && (
-          <div className="dashboard-reference__history">
+          <div id="activity-history" tabIndex={-1} className="dashboard-reference__history scroll-mt-32">
             <SectionTitle icon={History}>되찾은 것과 지나온 날</SectionTitle>
             <div className="grid gap-4 lg:grid-cols-2">
               <RescuedWords rescued={horizon.rescued} />

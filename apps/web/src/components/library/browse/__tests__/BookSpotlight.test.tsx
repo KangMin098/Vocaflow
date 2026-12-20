@@ -120,3 +120,14 @@ it('keeps a long title and both action rows separate on a short desktop', async 
   expect(bounds.actions).toBeLessThan(bounds.controls)
   expect(bounds.end).toBeLessThanOrEqual(639)
 })
+
+it('shows named desktop recommendations and opens the selected title', async () => {
+  const target = page.getByRole('button', { name: 'First book 추천 보기' })
+  expect(await target.locator('strong').isVisible()).toBe(true)
+  await target.click()
+  expect(await target.getAttribute('aria-pressed')).toBe('true')
+  expect(await page.locator('h2').textContent()).toBe('First book')
+  await page.setViewportSize({ width: 390, height: 844 })
+  expect(await target.locator('strong').isVisible()).toBe(false)
+  expect(await target.isVisible()).toBe(true)
+})

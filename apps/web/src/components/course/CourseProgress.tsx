@@ -68,10 +68,27 @@ export function CourseProgress({ snapshot, variant, onReload, onInteraction }: C
   return <section className={shell} aria-labelledby={headingId} data-testid="course-progress" data-variant={variant}>
     <header className="flex flex-wrap items-start justify-between gap-5">
       <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[.12em] text-[var(--t2)]">{variant === 'map' ? 'Course' : 'Growth'}</p><h2 id={headingId} className="mt-2 font-display text-2xl leading-snug md:text-3xl">{course?.title ?? '고를 수 있는 과정'}</h2></div>
-      {!course && <Image src="/illustrations/tines/spot-welcome.webp" alt="" width={112} height={112} className="hidden shrink-0 select-none lg:block" />}
+      {!course && variant !== 'map' && <Image src="/illustrations/tines/spot-welcome.webp" alt="" width={112} height={112} className="hidden shrink-0 select-none lg:block" />}
       {course && <Link href="/hub" className={`${CONTROL} shrink-0 bg-[var(--p)] text-[var(--on-p)]`} onClick={() => onInteraction?.('continue')}>{course.next ? '오늘에서 이어하기' : '오늘에서 과정 고르기'}<ArrowRight size={17} aria-hidden="true" /></Link>}
     </header>
-    {!course ? <div className="mt-5">
+    {!course && variant === 'map' && snapshot.catalog.length > 0 ? (
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+        <ul className="grid min-w-0 flex-1 gap-3 md:grid-cols-3">
+          {snapshot.catalog.map(item => (
+            <li key={item.id} className="border-l-2 border-[var(--bd)] pl-3 text-[15px] font-medium">
+              {item.title}
+            </li>
+          ))}
+        </ul>
+        <Link
+          className={`${CONTROL} bg-[var(--p)] text-[var(--on-p)]`}
+          href={snapshot.viewerId ? '/hub' : '/login?next=%2Fhub'}
+          onClick={() => onInteraction?.('catalog')}
+        >
+          오늘에서 과정 고르기 <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+    ) : !course ? <div className="mt-5">
       <p className="text-sm text-[var(--t2)]">{snapshot.viewerId ? '아래 과정 하나를 고르면 지금 위치와 걸음 기록이 여기 쌓여요.' : '로그인하면 고른 과정의 위치와 기록을 함께 볼 수 있어요.'}</p>
       {snapshot.catalog.length > 0 ? <ul className="mt-5 divide-y divide-[var(--bd)]">{snapshot.catalog.map(item => <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><span className="font-medium">{item.title}</span><Link className={CONTROL} href={snapshot.viewerId ? '/hub' : '/login?next=%2Fhub'} onClick={() => onInteraction?.('catalog')}>오늘에서 선택<ArrowRight size={16} aria-hidden="true" /></Link></li>)}</ul> : <p className="mt-4 text-sm text-[var(--t2)]">발행된 자료로 과정을 준비하고 있어요.</p>}
     </div> : <>

@@ -100,6 +100,15 @@ describe('Course progress shared projection view', () => {
     expect(container.textContent).not.toContain('문장과 문장 잇기')
     await act(async () => container.querySelector('button')!.click()); expect(mocks.refresh).toHaveBeenCalledTimes(1)
   })
+  it('lists available courses with a single destination for choosing one', async () => {
+    const data = snapshot()
+    data.course = null
+    data.catalog = [...data.catalog, { ...data.catalog[0], id: 'second', title: '다른 과정' }]
+    await render(data)
+    expect(container.textContent).toContain('다른 과정')
+    expect(container.textContent).toContain('발행된 읽기 과정')
+    expect(container.querySelectorAll('a[href="/hub"]')).toHaveLength(1)
+  })
   it('offers an actual catalog without fabricated personal progress when signed out', async () => {
     const data = snapshot(); data.viewerId = null; data.course = null
     await render(data)

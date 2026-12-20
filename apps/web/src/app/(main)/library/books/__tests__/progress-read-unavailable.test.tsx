@@ -31,14 +31,17 @@ vi.mock('@/lib/supabase/server', () => ({
         return { data: null, error: null }
       }
       const chain: Record<string, unknown> = {}
-      for (const m of ['select', 'eq', 'in', 'order', 'not', 'is', 'neq', 'limit']) chain[m] = () => chain
+      for (const m of ['select', 'eq', 'in', 'order', 'not', 'is', 'neq', 'limit', 'range']) chain[m] = () => chain
       chain.maybeSingle = async () => res()
       chain.then = (ok: (v: unknown) => unknown, bad?: (e: unknown) => unknown) => { try { return Promise.resolve(res()).then(ok, bad) } catch (e) { return Promise.reject(e).then(ok, bad) } }
       return chain
     },
   }),
 }))
-vi.mock('@/lib/supabase/paged-select', () => ({ pagedSelect: async () => BOOKS.map((b) => ({ ...b })), pagedSelectIn: async () => [] }))
+vi.mock('@/lib/supabase/paged-select', async (importOriginal) => ({
+  ...await importOriginal<typeof import('@/lib/supabase/paged-select')>(),
+  pagedSelect: async () => BOOKS.map((b) => ({ ...b })),
+}))
 vi.mock('@/lib/library/publish-gate', () => ({ applyBookCatalogGate: (q: unknown) => q }))
 vi.mock('@/lib/library/word-set-counts', () => ({ fetchPublishedBookWordSetCounts: async () => new Map() }))
 vi.mock('@/lib/comic/catalog', () => ({
@@ -84,7 +87,20 @@ describe('/library/books — 진행 조회 실패 (T-0423)', () => {
     const h = await html()
     expect(h).not.toContain('books-progress-unavailable')
     expect(h).toContain('data-state="in_progress"')
-    expect(h).toContain('1권 · 진행 1')
+    expect(h).toContain('1권 읽는 중')
+  })
+  it('splits a large book catalog across several progress reads', async () => {
+    const original = BOOKS.length
+    try {
+      for (let i = 0; i < 400; i++) {
+        BOOKS.push({ ...BOOKS[0], id: String(i).padStart(36, '0') })
+      }
+      const rendered = await html()
+      expect(ctl.reads.filter(table => table === 'texts').length).toBeGreaterThan(1)
+      expect(rendered).not.toContain('books-progress-unavailable')
+    } finally {
+      BOOKS.length = original
+    }
   })
   it('비로그인 → 진행 조회 0회, 안내 없음', async () => {
     ctl.user = null

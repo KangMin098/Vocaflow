@@ -111,7 +111,10 @@ export function BookSpotlight({ books, recommended, artwork, onOpen }: Props) {
         </button>
         <div className="book-spotlight__pagination" aria-label="추천 화면 선택">
           {Array.from({ length: slideCount }, (_, slide) => <button type="button" key={slide} aria-pressed={index === slide}
-            aria-label={slide === 0 ? '삽화 모아보기' : `${featured[slide - 1].title} 추천 보기`} onClick={() => selectSlide(slide)}><span /></button>)}
+            aria-label={slide === 0 ? '삽화 모아보기' : `${featured[slide - 1].title} 추천 보기`} onClick={() => selectSlide(slide)}>
+            <span />
+            <strong>{slide === 0 ? '삽화 모아보기' : featured[slide - 1].title}</strong>
+          </button>)}
         </div>
         <div className="book-spotlight__arrows">
           <button type="button" onClick={() => selectSlide(index - 1)} aria-label="이전 추천 화면"><ChevronLeft size={20} aria-hidden /></button>

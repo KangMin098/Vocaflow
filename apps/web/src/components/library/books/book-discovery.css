@@ -211,6 +211,24 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
 .books-reference-page :is(a, button, input, select):focus-visible,
 :is(.book-detail-sheet, .book-preview-sheet, .book-confirm-sheet) :is(a, button, input, select):focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; }
 
+.book-spotlight__pagination strong { display: none; }
+@media (min-width: 1024px) {
+  .book-spotlight__pagination { width: min(72%, 1000px); gap: 16px; }
+  .book-spotlight__pagination button {
+    flex: 1; min-width: 0; gap: 8px; padding-inline: 12px;
+    background: rgb(0 0 0 / 56%);
+    backdrop-filter: blur(12px);
+  }
+  .book-spotlight__pagination button span { flex-shrink: 0; }
+  .book-spotlight__pagination strong {
+    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font: 600 14px/1.4 var(--font-display);
+  }
+  .book-spotlight__pagination button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+}
+
 /* Let a long title increase the height instead of clipping the action row. */
 @media (min-width: 701px) {
   .book-spotlight {

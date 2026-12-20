@@ -97,6 +97,11 @@ export default async function HubPage() {
                 </span>
               </PromoLink>
             )}
+            {model && (
+              <p className="font-display text-[15px] font-semibold text-[var(--t2)]">
+                오늘의 학습
+              </p>
+            )}
             <h1 className="mt-4 max-w-[22ch] break-keep text-balance font-display text-[32px] font-[500] leading-[1.22] tracking-[-0.03em] text-[var(--t1)] md:text-[44px]">
               {model ? model.now.headline : '내가 읽을 수 있는 영어책을 찾아보세요'}
             </h1>
@@ -109,9 +114,9 @@ export default async function HubPage() {
               <PromoLink href={primary.href} slot="hero" index={1} className={`${BTN.primary} lg:min-h-[52px] lg:px-7 lg:text-[16px]`}>
                 {primary.label}
               </PromoLink>
-              <Link href="/library/books" className={BTN.text}>
+              {primary.href !== '/library/books' && <Link href="/library/books" className={BTN.text}>
                 서가 둘러보기
-              </Link>
+              </Link>}
             </div>
           </section>
 

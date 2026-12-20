@@ -56,7 +56,7 @@ export default async function CurriculumPage() {
             열두 칸의 사다리
           </h1>
           <p className="mt-4 break-keep font-serif text-[18px] leading-[1.5] text-[var(--t2)]">
-            글 속 낱말의 95%를 알면 그 칸의 글을 읽을 수 있어요. 칸을 골라 예문과 읽을거리를 확인하세요.
+            각 칸은 글 속 낱말의 95%를 안다는 기준으로 나눴어요. 칸을 눌러 예문과 읽을거리를 확인하세요.
           </p>
           {my?.signedIn && my.level === null && (
             <p className="mt-4 break-keep font-body text-[14px] text-[var(--t1)]">
@@ -67,7 +67,7 @@ export default async function CurriculumPage() {
             </p>
           )}
         </div>
-        <SceneArt src="/illustrations/tines/scene-journey-v5.png" sizes="320px" priority className="hidden max-h-[200px] w-full object-contain md:block" />
+        <SceneArt src="/illustrations/tines/scene-journey-v5.png" sizes="320px" priority className="hidden max-h-[152px] w-full object-contain md:block" />
       </header>
 
       {courseProgress.viewerId && <CourseProgressSurface snapshot={courseProgress} variant="map" />}
