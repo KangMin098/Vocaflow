@@ -379,14 +379,14 @@ class SurfaceCues(Base):
         spec = {**SPEC, "count": 2}
         engine = FakeEngine(spec, shape=self.copying({1}))
         uid, folder, state = self.order(spec)
-        self.assertEqual(state["cues"], 1)
+        self.assertEqual(state["cues"], 2)
         ar.produce(folder, state["run"], self.secret, engine, fake_render)
         self.assertEqual(settle(folder, state, self.secret)["stage"], "awaiting")
         writes = [c for c in engine.calls if c[0] == "write"]
         self.assertEqual(writes[2:], [("write", 1, ["1-1", "1-2", "1-A", "1-B"])])  # all four copied → one repair
         self.assertEqual(self.reviews(engine), {1: 1, 2: 1})                 # the copy never reached a reviewer
         record = ar.READ(ar.run_path(folder, state["run"])/"result.json", self.secret)
-        self.assertEqual(record["cues"], 1)
+        self.assertEqual(record["cues"], 2)
         ar.validate_result(folder, ar.read_state(folder, self.secret), self.secret)
 
     def test_editions_made_before_the_rule_stay_valid(self):
@@ -399,8 +399,36 @@ class SurfaceCues(Base):
         with self.assertRaises(ValueError):
             ar.validate_units(spec, record, ())
 
+    def test_keyword_only_in_the_right_title(self):
+        passage = ("Our class tested where to stand for the ring toss. From the far line, the rings kept missing. "
+                   "We moved the line closer, and the toss became fun. Every player landed at least one ring.")
+        cue = pipeline.exclusive_cue(passage, "Finding the Best Line for the Ring Toss",
+                                     ["Painting the Posts Blue", "Counting the Missed Throws"])
+        self.assertIn("Ring(본문 3회)", cue)
+        self.assertIn("Toss(본문 2회)", cue)
+        self.assertIsNone(pipeline.exclusive_cue(passage, "Finding the Best Line for the Ring Toss",
+                                                 ["A Ring Toss Line With Blue Posts", "Counting Missed Ring Toss Throws"]))
+        self.assertIsNone(pipeline.exclusive_cue(passage, "A Game Everyone Could Win",       # paraphrase: no cue
+                                                 ["Painting the Posts Blue", "Counting the Missed Throws"]))
+        self.assertTrue(pipeline._same(pipeline._root("readable"), pipeline._root("read")))
+        self.assertEqual(pipeline._root("grew"), pipeline._root("grow"))
+
+    def test_cue_levels_are_bound_to_the_edition(self):
+        spec = {**SPEC, "count": 1}
+        def exclusive(data):
+            for row in data["tasks"].values():
+                row["best"] = "Story " + row["best"]       # 'story' (opening sentence) only in the right title
+            return data
+        engine = FakeEngine(spec, shape=exclusive)
+        unit, _ = engine.write(1, engine.plan()[0])
+        self.assertEqual(pipeline.inspect(spec, [unit], cues=1), {})
+        found = pipeline.inspect(spec, [unit], cues=2)
+        self.assertEqual(set(found), {"1-1", "1-2", "1-A", "1-B"})
+        self.assertIn("본문 핵심어", found["1-1"])
+
     def test_writer_and_reviewer_are_told(self):
         self.assertIn("표면 단서 금지", authoring._UNIT)
+        self.assertIn("단원명이 가리키는 핵심 개념", authoring._UNIT)
         self.assertIn("표면 단서", pipeline.CUE_NOTE)
 
 

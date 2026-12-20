@@ -209,7 +209,10 @@ def only_why(n, before, after, items):
     return not header and set(found) == set(items) and all(f == {"why"} for f in found.values())
 
 
-def inspect_unit(spec, n, unit, prior, cues=False):
+# Surface-cue level for new orders: 1 = evidence copy (2026-12-20), 2 = also keyword exclusivity.
+CUES = 2
+
+def inspect_unit(spec, n, unit, prior, cues=0):
     found = inspect({**spec, "count": 1}, [unit], prior, cues=cues)
     return {f"{n}-{k.split('-', 1)[1]}": v for k, v in found.items()}
 
@@ -239,8 +242,8 @@ def validate_units(spec, record, prior):
     passed one cross check on exactly these units."""
     units = record["units"]
     # Editions made with the surface-cue rule record it; older ones stay valid without it.
-    require(record.get("cues") in (None, 1))
-    require(not inspect(spec, units, prior, cues=record.get("cues") == 1))
+    require(record.get("cues") in (None, 1, 2))
+    require(not inspect(spec, units, prior, cues=record.get("cues") or 0))
     verify_generation(record["plan"], record["planProof"])
     require(len(record["unitReviews"]) == spec["count"] == len(record["plan"]))
     sessions = set()
@@ -344,7 +347,7 @@ def request(actor, data):
             folder.mkdir()
             low, limit = estimate(spec["count"])
             s = dict(id=uid,owner=actor,created=now(),spec=spec,attempt=0,checked=0,total=4*spec["count"],
-                     elapsed=0,limit=limit,estimate=low,pipeline=3,cues=1)
+                     elapsed=0,limit=limit,estimate=low,pipeline=3,cues=CUES)
             arrange(folder,s,secret)
             return public(s,actor,secret)
         uid = data["id"]
@@ -716,7 +719,7 @@ class Order:
         self.state, self.work = state, run_path(folder, run)
         self.spec = spec_of(state["spec"])
         self.reworks = state.get("reworks", 0)
-        self.cues = state.get("cues") == 1
+        self.cues = state.get("cues") or 0
         self.prior = passages(prior_units(self.spec, secret))
         self.lock = threading.Lock()
         clock = folder/"timing.json"
@@ -841,7 +844,7 @@ class Order:
         found = self.metrics(True)
         WRITE(self.work/"result.json", dict(job=self.state["id"], run=self.state["run"], spec=self.spec, units=contents,
               plan=self.plan, planProof=plan_proof, unitReviews=[u.entry for u in self.units], cross=final,
-              files=files, publication=False, roles=ROLES_3, grading="sets", format=3, metrics=found, **({"cues": 1} if self.cues else {})), self.secret)
+              files=files, publication=False, roles=ROLES_3, grading="sets", format=3, metrics=found, **({"cues": self.cues} if self.cues else {})), self.secret)
 
 
 def produce(folder, run, secret, engine, render):
