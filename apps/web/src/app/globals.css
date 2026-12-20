@@ -275,10 +275,11 @@ body:has([data-illustrated-book]) [data-reader-book-header] > div {
   }
 }
 
-/* md 이상 = 사이드바가 내비를 맡는다 → 하단 탭이 없고, 그 자리를 비켜 줄 이유도 없다.
+/* lg(1024) 이상 = 상단 막대가 내비를 맡는다(2026-12-20 리뉴얼 SPEC §4 — 그 아래 폭은 하단 탭).
+   예전 주석: md 이상 = 사이드바가 내비를 맡는다 → 하단 탭이 없고, 그 자리를 비켜 줄 이유도 없다.
    `@layer base` 밖에 둔다 — layer 안의 미디어 쿼리는 같은 layer 의 :root 와
    우선순위가 같아 선언 순서에 의존하게 되고, 그건 조용히 깨지는 종류의 의존이다. */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   :root {
     --tabbar-h: 0px;
   }

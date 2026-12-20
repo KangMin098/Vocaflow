@@ -120,6 +120,8 @@
   --deep-magenta: #262B31;
   --on-deep: #F4F5F1;
   --learner-brief-surface: #262B31;
+  /* 형광 밑칠 위 글자가 밝은 색이다 — 띠를 옅게 깔아 글자가 묻히지 않게(밝은 화면은 원색 그대로). */
+  --hl-mark-color: color-mix(in srgb, var(--hl) 38%, transparent);
 }
 
 /* 제목은 먹 — 면 위 제목도 같은 먹(형광 위 글자는 언제나 --hl-ink). */

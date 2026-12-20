@@ -56,3 +56,46 @@ main 작업 공간에는 다른 세션의 미커밋 변경(AppHeader · hub · l
 ### 막힌 것
 
 - 없음.
+
+---
+
+## P1 셸 — 상단 메뉴 「바로 보기」
+
+### 바꾼 것
+
+| 파일 | 내용 |
+|---|---|
+| `components/layout/sidebar-config.ts`(IA 정본) | 칸 이름 한국어 여섯(오늘 · 과정 · 서재 · **단어** · 연습 · 기록). `SlotKey` 에 `words` 신설, 연습 칸 `owns` 에서 `/wordvault` 제거. 항목 이름 한국어(내 단어 · 연습 고르기 · 아케이드 · 본문 퀴즈 · 받아쓰기 · 책 만화 · 옛 만화). 연습 도구 넷은 `owns` → `children`(카드 · 철자 쓰기 · 짝 맞추기 · 빠른 뜻 고르기), 내 단어에 「단어 전체」(`/wordvault/browse`). `WORD_STATE_ITEMS`(기억 네 상태 목록 — 이름은 `MEMORY_LABEL` 정본), `mobileSlots`(하단 다섯 칸), `SHELL_ACTIONS`(복습 · 첫 책 · 단계 점검 주소). 계획은 기록 칸 소유 |
+| `components/layout/top-nav-data.ts` | 배치를 새 구조로: 칸 = 대표 화면 링크(`item`) + 패널(① 지금 면 · ② 바로 가기 · ③ 보조 목록). 오늘은 패널 없는 링크. 보호자·교사 · 설정 · 전체 보기는 `account`. 흐름 번호 표식 삭제 |
+| `components/layout/menu-now.ts`(신설) | 패널 ① 「지금」 순수 함수 — 과정(오늘 할 일 n/m) · 서재(읽던 글 · 진행률 · 이어 읽기) · 단어(복습 수 · 기억 분포 막대 · 복습 시작) · 연습(흐릿함+흔들림 추천) · 기록(최근 7일 칸). 값이 없으면 첫 행동(「5분 단계 점검부터」「첫 책 고르기」「첫 단어 모으기」) — 0 · 빈 막대를 그리지 않는다 |
+| `components/layout/AppHeader.tsx` | 시안 TopBar 로 재작성: 68px · 로고 `every`(300)`En`(800) · 지금 칸 `hl-mark` 형광 밑칠(화면이 바뀌면 다시 그어짐) · 칸 누르면 이동 · 패널은 올려놓기/포커스로 `hl-pop` · 패널이 칸 링크 바로 뒤라 Tab 한 번에 패널 안 · 막대 밖으로 포커스/마우스가 나가면 닫힘 · Esc 포커스 복귀 · 오른쪽 검색(Ctrl K) · 이어 읽기(진행 고리) · 복습 N(0 이면 숨김) · 계정(V단계) 메뉴. 1024 미만은 가운데 칸 · 계정을 숨기고 로고 · 검색 · 칩만 |
+| `lib/learner/shell-now.ts`(신설) · `wayfinder-query.ts` · `prescription-actions.ts` | 「지금」 값 — **새 조회 0**. 셸이 이미 부르는 `fetchWayfinder` 가 든 처방 · 기억 분포 · 28일 활동을 접어 `now` 로 싣는다. 이어 읽기는 처방이 `listeningTextId` 를 고르던 **같은 행**(`texts` 최근 `last_opened`)에서 `title · progress_percent` 만 더 읽는다 |
+| `components/marketing/site/SearchDialog.tsx` | 기존 검색 단추를 흡수 — `variant="bar"` 알약(「단어·책 검색」 + `Ctrl K` 글쇠). 학습자 창은 결과 순서 단어 → 도서 → 화면 · 자리표시 「단어 · 책 · 화면 이름으로 찾기」. 같은 API · 같은 단축키(`ShortcutsHelp` 의 `?` 와 충돌 없음 — 수식키 조합이 다르다) |
+| `app/(main)/layout.tsx` | `LadderRibbon`(어휘 단계 12칸 띠) 셸에서 제거 · `AppHeader` 에 `now` 전달 |
+| `MobileTabBar.tsx` · `MobileUtilityBar.tsx` · `globals.css` | 하단 탭 = `mobileSlots` 다섯 칸(연습 화면에선 단어 탭이 켜짐) · 흰 알약 막대 + 선택 칸 형광 면 + 굵게 · 경계 768 → **1024**(`--tabbar-h` 도 같이). 유틸리티 줄(보호자·교사 · 설정 · 전체 보기)도 1024 미만에서만 |
+| `skins/learner-pc.css` | 어두운 화면의 형광 밑칠은 옅게(`--hl-mark-color` 38%) — 밝은 글자가 띠에 묻히지 않게 |
+| 테스트 | `top-nav.test.tsx` 재작성(여섯 칸 한국어 · 칸 = 대표 주소 · 정본 항목 전부 · 중복 주소 0 · 단어는 단어 칸에만 · 패널 세 칸 · 계정 메뉴 · 칩 숨김 규칙 · 첫 행동 · 하단 다섯 칸 · 현재 위치 하나 · 형광 밑칠 하나) · `wayfinding.test.ts` 는 하단 탭 판정을 `mobileSlots` 로 |
+
+### 래칫(design-health) P0 → P1
+
+hexLiterals 7974 → 7974 · learner hex 1277 → 1277 · arbitraryRadius 32 → 32 · arbitrarySpacing 30 → 30 · arbitraryFontSize 108 → 108 · importantRules 201 → 201 · canonReferences 4 → 4. 늘어난 것 없음(새 파일은 토큰만 쓴다).
+
+### 검증
+
+- vitest `src/components/layout`(11파일) **136/136 통과**. `lib/framework` 의 실패 2건(`learner-routes` CSAT 라우트 · `memory-labels` WordRail/DiagnosisMapV2 직접 라벨)은 P0 때와 같은 기존 실패.
+- `tsc --noEmit`: 이번 변경 파일 오류 0(남은 4건은 P0 보고의 기존 오류).
+- eslint(변경 13파일) 오류 0 · `ai-slop-scan --changed` 발견 없음(로고 · 복습 수의 굵기 양 끝은 「굵기 = 기억」 표식이라 파일 머리에 의도 주석).
+
+### 캡처
+
+- **미실행(차단)** — 아래 「막힌 것」. 캡처 계정은 정했다: `VFC_STORY_DEV_LEARNER_B`(단어 219 · 도서 본문 3 · V8 — 단어 · 책이 이미 있어 데이터 추가 불필요).
+
+### 시안과 다른 점
+
+- 과정 ① 은 시안의 「이번 주 할 일 n/m」 대신 **오늘 할 일 n/m**(처방 블록) — 주간 할 일 집계는 셸이 읽는 값에 없고, 새 조회를 만들지 않는다는 데이터 규칙을 따랐다.
+- ③ 은 SPEC 의 「최근에 연 것 3~4개(기존 이력)」 대신 시안처럼 칸별 보조 목록(다른 구간의 과정 · 내 책장 · 기억 상태 + 개수 · 방식 고르기). 셸이 쓸 수 있는 「최근 연 화면」 이력이 저장소에 없다 — 새로 만들면 새 저장소 · 계측이 된다. 기록 칸은 ③ 이 없다(② 단계 점검 · 계획 · 리포트).
+- 시안 연습 ② 의 「연습 고르기」는 칸 자체가 그 주소라 패널에서 반복하지 않는다(같은 주소 두 번 금지).
+
+### 막힌 것
+
+- **캡처**: 작업 공간(`Vocaflow-renewal-20261220`)에 `.env.local` 이 없어 개발 서버를 띄울 수 없다. main 의 `.env.local` 을 복사 · 읽어 쓰는 것은 권한 규칙이 막았다(비밀값 보호). 사용자가 ① 이 작업 공간 `apps/web/.env.local` 을 놓아 주거나 ② 이 가지를 main 작업 공간(3000)에서 볼 수 있게 허락하면 P1 · P2 캡처를 같이 찍는다.
