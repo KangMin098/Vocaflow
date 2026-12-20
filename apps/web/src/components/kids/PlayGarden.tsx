@@ -36,6 +36,7 @@ import { dayNumber } from '@/lib/play-content/pet-care'
 import { DECORATIONS, decorationsFor, type DecorationId } from '@/lib/play-content/decorations'
 import { nextSkillToGrow, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { sfx } from '@/lib/play-content/sfx'
+import { PlayAmbience } from './PlayAmbience'
 // 꽃 영어 이름 들려주기 — 브라우저 음성(en-US). 음성이 없는 기기에서는 글자로만 보인다.
 import { speakEnglish } from '@/lib/play-content/speak'
 import { CoinMark, DecorArt, useGarden, useGranted, useWallet } from './PlayCompanions'
@@ -690,6 +691,7 @@ export function PlayGarden({ growth, childId, day: dayProp }: { growth: PlayGrow
     })}</ul>
   </div>
   return <section className="play-garden" aria-labelledby="play-garden-title">
+    <PlayAmbience kind="meadow" />
     <h3 id="play-garden-title" className="break-keep">나의 정원{!hubWallet && <> <span className="play-garden-coins" data-wallet-chip=""><CoinMark size={16} />{balance}</span></>}</h3>
     <div className="play-garden-status">
       <p className="play-garden-rhythm break-keep" data-done={(tally.planted > 0 && tally.watered === tally.planted) || undefined}>

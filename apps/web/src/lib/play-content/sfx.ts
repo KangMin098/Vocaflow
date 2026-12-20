@@ -148,7 +148,7 @@ export function shapeSfx(name: SfxName, notes: readonly Note[], t: number, state
 }
 
 /** 낱말 소리·안내 음성이 나오는 동안 효과음을 낮춘다(영어 소리를 가리지 않는다) */
-function speechPlaying(): boolean {
+export function speechPlaying(): boolean {
   try {
     if (typeof window !== 'undefined' && window.speechSynthesis?.speaking) return true
     if (typeof document === 'undefined') return false
@@ -166,6 +166,8 @@ export function sfxGain(level: SfxLevel, speaking: boolean): number {
 const shapeState = createSfxState()
 
 let context: AudioContext | null = null
+/** 효과음과 같은 소리 장치(환경음이 함께 쓴다). 깨우지 않고 돌려준다 — 첫 입력 전에는 멈춰 있을 수 있다. */
+export function sfxContext(): AudioContext | null { return audio(false) }
 function audio(wake = true): AudioContext | null {
   if (typeof window === 'undefined') return null
   const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext

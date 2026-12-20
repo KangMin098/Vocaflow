@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "file": "meadow.m4a",
+      "name": "meadow",
+      "layer": "ambience",
+      "seconds": 16,
+      "source": "Vocaflow self-synthesis",
+      "license": "Vocaflow original (no third-party material)",
+      "original_sha256": "5c68731198e515777cf0e3354fb68b19550be9d5ee18b59ccc653fd36aa89321",
+      "processed_sha256": "494f74021f31930fc153124954887023313c434141f77ae3ff8ff16133ff07fb",
+      "tool_plan": "scripts/play-sfx/ambience.mjs 합성 + ffmpeg highpass/aac",
+      "recipe": "1:b58ecc2cb4607102",
+      "editor": "claude"
+    },
+    {
+      "file": "hearth.m4a",
+      "name": "hearth",
+      "layer": "ambience",
+      "seconds": 16,
+      "source": "Vocaflow self-synthesis",
+      "license": "Vocaflow original (no third-party material)",
+      "original_sha256": "12c60460a4a7fd5879b692c4ac7ffa0049b693470c09324beed96e2e6fa21a8c",
+      "processed_sha256": "6377f10a472f65b4eba0ce737849a58e44d708f3f4550357812585990bfa31d6",
+      "tool_plan": "scripts/play-sfx/ambience.mjs 합성 + ffmpeg highpass/aac",
+      "recipe": "1:b58ecc2cb4607102",
+      "editor": "claude"
+    }
+  ]
+}

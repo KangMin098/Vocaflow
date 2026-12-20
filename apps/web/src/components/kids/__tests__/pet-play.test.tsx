@@ -10,7 +10,7 @@ import { commandsFor, listenTarget, ORDER_PRAISE, TOY_GAMES, TOY_GOODBYE_MS, TOY
 
 const spoken: string[] = []
 vi.mock('@/lib/play-content/speak', () => ({ speakEnglish: (text: string) => { spoken.push(text) } }))
-vi.mock('@/lib/play-content/sfx', () => ({ sfx: () => {} }))
+vi.mock('@/lib/play-content/sfx', () => ({ sfx: () => {}, sfxContext: () => null, sfxLevel: () => 'off', speechPlaying: () => false }))
 
 let host: HTMLDivElement
 let root: Root

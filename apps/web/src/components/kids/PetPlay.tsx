@@ -19,6 +19,7 @@ import type { PlayGrowth } from '@/lib/play-content/growth'
 import { PLAY_WORDS } from '@/lib/play-content/words'
 import { finish as finishCelebration, useCelebrationTurn } from '@/lib/play-content/celebrate-queue'
 import { sfx } from '@/lib/play-content/sfx'
+import { PlayAmbience } from './PlayAmbience'
 import { speakEnglish } from '@/lib/play-content/speak'
 import { createRecognizer, type Recognizer } from '@/lib/workspace/speech-recognition'
 import { PLAY_VOICE_COMMAND_KEY, VOICE_COMMAND_LANG, voiceCommandsEnabled, voiceCommandsOnDevice } from '@/lib/play-device/voice-commands'
@@ -263,6 +264,7 @@ export function PetToyPlay({ toy, petArt, petName, color, onClose, keyboard = fa
 
   // 바깥 onKeyDown 은 키보드 사용을 알아채기만 한다(동작은 안쪽 단추가 한다)
   return <div className="play-toy" role="group" aria-labelledby={`play-toy-title-${toy}`} data-ended={ended || undefined} data-relaxed={relaxed || undefined} onKeyDown={onPlayKey} style={{ '--cp-color': color } as React.CSSProperties}>
+    <PlayAmbience kind="meadow" />
     <div className="play-toy-head">
       <p id={`play-toy-title-${toy}`} className="break-keep"><b>{petName}{josa(petName, '과', '와')} {game.title}</b><small>{game.how}</small></p>
       <button type="button" className="play-toy-close break-keep" onClick={() => close.current()}><X size={18} aria-hidden="true" />그만 놀기</button>

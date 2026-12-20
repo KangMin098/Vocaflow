@@ -32,6 +32,7 @@ import { decorationsFor } from '@/lib/play-content/decorations'
 import { availableCompanions, type CompanionState } from '@/lib/play-content/companions'
 import { learnedCount, type PlayGrowth } from '@/lib/play-content/growth'
 import { sfx, sfxTone } from '@/lib/play-content/sfx'
+import { PlayAmbience } from './PlayAmbience'
 import { speakEnglish } from '@/lib/play-content/speak'
 import { CoinMark, useGranted, useHome, useWallet } from './PlayCompanions'
 import { useHubWallet } from './HubWalletContext'
@@ -495,6 +496,7 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
     : null
 
   return <section className="play-home" aria-labelledby="play-home-title">
+    <PlayAmbience kind={open ? (light.night ? 'hearth' : 'meadow') : null} />
     <h3 id="play-home-title" className="break-keep">{companion ? `${companion.companion.name}의 집` : '동료의 집'}</h3>
     <div className="play-home-stage">
       <div className="play-home-tabs" role="tablist" aria-label="방 고르기">
