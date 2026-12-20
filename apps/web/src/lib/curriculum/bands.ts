@@ -23,15 +23,15 @@ export interface BandDef {
   /** 흔히 서는 칸(포함) — null 이면 진하게 칠할 칸이 없다(일반) */
   typical: { min: number; max: number } | null
   /** 이 구간의 과정 — 화면이 있는 것만 href */
-  course: { label: string; href: string | null }
+  course: { label: string; href: string }
 }
 
 export const BANDS: readonly BandDef[] = [
-  { band: 'preschool', slug: 'preschool', label: '미취학', min: 0, max: 2, typical: { min: 0, max: 1 }, course: { label: '소리 놀이', href: null } },
-  { band: 'elementary', slug: 'elementary', label: '초등', min: 1, max: 6, typical: { min: 1, max: 3 }, course: { label: '파닉스', href: null } },
-  { band: 'middle', slug: 'middle', label: '중등', min: 2, max: 7, typical: { min: 4, max: 5 }, course: { label: '구문독해', href: null } },
+  { band: 'preschool', slug: 'preschool', label: '미취학', min: 0, max: 2, typical: { min: 0, max: 1 }, course: { label: '소리 놀이', href: '/play' } },
+  { band: 'elementary', slug: 'elementary', label: '초등', min: 1, max: 6, typical: { min: 1, max: 3 }, course: { label: '파닉스', href: '/phonics' } },
+  { band: 'middle', slug: 'middle', label: '중등', min: 2, max: 7, typical: { min: 4, max: 5 }, course: { label: '구문독해', href: '/reading-lab' } },
   { band: 'high', slug: 'high', label: '고등', min: 3, max: 9, typical: { min: 6, max: 8 }, course: { label: 'Cast', href: '/csat' } },
-  { band: 'general', slug: 'adult', label: '일반', min: 0, max: MAX_LEVEL, typical: null, course: { label: '목적 트랙', href: null } },
+  { band: 'general', slug: 'adult', label: '일반', min: 0, max: MAX_LEVEL, typical: null, course: { label: '목적 트랙', href: '/track' } },
 ]
 
 export function bandBySlug(slug: string | null | undefined): BandDef | null {

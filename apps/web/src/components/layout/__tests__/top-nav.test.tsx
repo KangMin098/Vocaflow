@@ -38,6 +38,8 @@ vi.mock('next/image', () => ({
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
 }))
 
+import { BANDS } from '@/lib/curriculum/bands'
+import { CourseIndex } from '@/components/curriculum/Atlas'
 import { AppHeader } from '../AppHeader'
 import {
   ASIDE_GROUP,
@@ -62,6 +64,14 @@ const render = (band: AudienceBand | null, pathname = '/hub', search = new URLSe
 
 const hrefsIn = (html: string) =>
   [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'))
+
+it.each(BANDS)('$slug 안내와 학습 메뉴의 도착지가 일치하고 현재 과정이 하나다', (band) => {
+  expect(band.course.href).toBe(COURSE_BY_BAND[band.band].href)
+  const html = renderToString(<CourseIndex current={band.slug} />)
+  expect(hrefsIn(html)).toEqual(['/curriculum', ...BANDS.map((b) => '/for/' + b.slug)])
+  expect(html.match(/aria-current="location"/g)).toHaveLength(1)
+  expect(html).toContain('href="/for/' + band.slug + '" aria-current="location"')
+})
 
 const marksIn = (html: string) =>
   [...html.matchAll(/href="([^"]+)"[^>]*aria-current="page"/g)].map((m) =>

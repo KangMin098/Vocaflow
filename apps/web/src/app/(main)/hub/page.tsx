@@ -20,14 +20,13 @@
 //   · 「오늘」 정본은 셸 나침반 모델(`buildWayfinder`) 하나 — 액자 레일은 같은 모델을 그린다(e2e 22-H · 23-②).
 //   · 수치 · 표지 · 제목은 발행 게이트를 지난 DB 실물(I5 · `hub-portal-query`). 못 센 수는 문장째 뺀다.
 
-import { SceneArt } from '@/components/layout/SceneArt'
+import { AtlasHeader, CourseIndex } from '@/components/curriculum/Atlas'
+import atlas from '@/components/curriculum/atlas.module.css'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { editorialScene } from '@/lib/design/editorial-art'
 
 import { Screen } from '@/components/ui/ios'
 import { ToneTabs } from '@/components/ui/ToneTabs'
-import { BTN } from '@/components/ui/tines-kit'
 import { PromoLink } from '@/components/hub/portal/PromoLink'
 import { CsatTodayLine } from '@/components/csat/home/CsatTodayLine'
 import { CauseLine } from '@/components/home/CauseLine'
@@ -75,11 +74,10 @@ export default async function HubPage() {
 
   return (
     <Screen width="full" background="bg" padX="none">
-      <div className="hub-reference mx-auto flex w-full max-w-[1360px] flex-col gap-16 px-4 pb-24 pt-6 md:gap-24 md:pt-10 lg:px-10">
-        {/* ── 히어로 + 서명 줄 + 제품 액자 (참조 ThreeBHero 세 칸) ── */}
-        <div className="flex flex-col gap-6 md:gap-8">
+      <div className={"hub-reference " + atlas.today}>
+        <section className={atlas.todayBody}>
           <HubBandTop data={band} />
-          <section aria-label="오늘" className="hub-reference__intro">
+          <AtlasHeader scene="today">
             {/* 기출 한 줄 — 할 차례인 기출 일(다시 확인 · 대조 · 적용)이 있으면 그 줄, 없으면 기존 「기출 이어서」(멈춘 세트 · 오늘 복습이 있을 때만) */}
             <CsatTodayLine line={csatTodayLine(csatHead)} />
             {/* 반복 오답 원인 — 「지금 블록」과 상관없이 한 줄(같은 원인 14일 안 2회 · 처방 조회가 이미 읽은 값) */}
@@ -102,7 +100,7 @@ export default async function HubPage() {
                 오늘의 학습
               </p>
             )}
-            <h1 className="mt-4 max-w-[22ch] break-keep text-balance font-display text-[32px] font-[500] leading-[1.22] tracking-[-0.03em] text-[var(--t1)] md:text-[44px]">
+            <h1>
               {model ? model.now.headline : '내가 읽을 수 있는 영어책을 찾아보세요'}
             </h1>
             {!model && (
@@ -110,24 +108,21 @@ export default async function HubPage() {
                 아는 단어의 비율로 지금 읽기 좋은 책을 골라 드려요.
               </p>
             )}
-            <div className="mt-6 flex flex-wrap gap-3">
-              <PromoLink href={primary.href} slot="hero" index={1} className={`${BTN.primary} lg:min-h-[52px] lg:px-7 lg:text-[16px]`}>
+            <div className={atlas.actions}>
+              <PromoLink href={primary.href} slot="hero" index={1}>
                 {primary.label}
               </PromoLink>
-              {primary.href !== '/library/books' && <Link href="/library/books" className={BTN.text}>
+              {primary.href !== '/library/books' && <Link href="/library/books">
                 서가 둘러보기
               </Link>}
             </div>
-          </section>
-
-          <div aria-hidden className="hub-reference__art hidden lg:block">
-            <SceneArt src={editorialScene('scene-journey-v4')} sizes="(min-width: 1024px) 440px, 100px" className="h-full w-full object-contain [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)]" priority />
-          </div>
+          </AtlasHeader>
 
           <ProductFrame model={model} books={portal.newBooks} facts={portal.facts} />
           <CourseToday />
           {!model && <TitleMarquee books={portal.newBooks} />}
-        </div>
+          <CourseIndex />
+        </section>
 
         {/* 아래 띠는 방문자용 홍보다 — 로그인 학습자에게는 그리지 않는다(act6 #14 · hub-sections.ts). */}
         {sections.marketing && (<>

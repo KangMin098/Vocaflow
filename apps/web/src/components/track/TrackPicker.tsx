@@ -5,6 +5,7 @@
 
 'use client'
 
+import { useChoiceMotion } from '@/components/curriculum/useChoiceMotion'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -44,6 +45,7 @@ export function TrackPicker({
 }) {
   // 고르기 전 빈 화면을 두지 않는다 — 처음부터 한 목적을 펼쳐 둔다(6막 결함 #8).
   const [chosen, setChosen] = useState<Purpose | null>(() => initialPurpose(purposes, requested))
+  const panel = useChoiceMotion<HTMLElement>(purposes.findIndex(p => p.id === chosen))
   const current = purposes.find((p) => p.id === chosen) ?? null
 
   useEffect(() => {
@@ -81,7 +83,7 @@ export function TrackPicker({
       </div>
 
       {current ? (
-        <section key={current.id} aria-live="polite" className="mt-6 animate-[fadeIn_var(--dur-base,200ms)_ease-out]">
+        <section ref={panel} key={current.id} aria-live="polite" className="mt-6">
           <p className="text-sm text-[var(--t2)] break-keep">{PURPOSE_DEFS[current.id].line}</p>
 
           <Link

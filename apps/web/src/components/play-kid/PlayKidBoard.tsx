@@ -6,6 +6,10 @@
 
 'use client'
 
+import { useChoiceMotion } from '@/components/curriculum/useChoiceMotion'
+import { Volume2 } from 'lucide-react'
+import { CourseHead } from '@/components/curriculum/Atlas'
+import atlas from '@/components/curriculum/atlas.module.css'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { track } from '@/lib/analytics/client'
@@ -91,7 +95,7 @@ function PickBoard({
       <div className="flex min-h-[120px] items-center justify-center">
         {mode === 'hear' ? (
           <button type="button" onClick={say} className={`${btn} px-8 py-4 text-xl`} aria-label="소리 듣기">
-            🔊 다시 듣기
+            <Volume2 className="inline-block" size={22} aria-hidden /> 다시 듣기
             {!speech.available && (
               <span className="ml-3 font-[Lora,serif] text-2xl" lang="en">
                 {round.target.word}
@@ -222,7 +226,7 @@ function LineBoard({ pool, speech }: { pool: KidWord[]; speech: ReturnType<typeo
 
       <div className="flex gap-3">
         <button type="button" onClick={play} disabled={playing} className={`${btn} px-6 py-3 text-lg disabled:opacity-60`}>
-          🔊 들으며 따라가기
+          <Volume2 className="inline-block" size={22} aria-hidden /> 들으며 따라가기
         </button>
         <button type="button" onClick={advance} className={`${btn} px-6 py-3 text-lg`}>
           다른 줄 →
@@ -245,19 +249,17 @@ export function PlayKidBoard({ words }: { words: KidWord[] }) {
     return () => clearTimeout(t)
   }, [words.length])
 
+  const panel = useChoiceMotion<HTMLDivElement>(BOARDS.findIndex(b => b.id === board))
   const pick = (id: BoardId) => {
     setBoard(id)
     track({ name: 'play_kid_action', props: { board: id, act: 'board' } })
   }
 
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className={`break-keep text-2xl font-semibold ${INK}`}>소리 놀이</h1>
-        <span className={`${ONE_LINE} rounded-full border border-[var(--bd)] px-3 py-1 text-sm ${INK_2}`}>
-          {speech.available ? '임시 음성 · 기기 목소리' : '임시 음성 · 글자로 보여요'}
-        </span>
-      </header>
+    <section className={atlas.stage}>
+      <CourseHead slug="preschool" title="소리 놀이">
+        <p>{speech.available ? '임시 음성 · 기기 목소리' : '임시 음성 · 글자로 보여요'}</p>
+      </CourseHead>
 
       <div role="tablist" aria-label="놀이 고르기" className="grid grid-cols-3 gap-3">
         {BOARDS.map((b) => (
@@ -276,7 +278,7 @@ export function PlayKidBoard({ words }: { words: KidWord[] }) {
         ))}
       </div>
 
-      <div role="tabpanel" id={`panel-${board}`} aria-labelledby={`tab-${board}`}>
+      <div ref={panel} role="tabpanel" id={`panel-${board}`} aria-labelledby={`tab-${board}`}>
         <p className={`mb-4 text-center ${ONE_LINE} ${INK_2}`}>{BOARDS.find((b) => b.id === board)?.hint}</p>
         {board === 'line' ? (
           <LineBoard key="line" pool={words} speech={speech} />

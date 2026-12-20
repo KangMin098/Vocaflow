@@ -5,6 +5,8 @@
 // 뼈대: 약속 한 문장 → 그 구간에서 하는 것 시연(글자·도형 모션) → 근처 칸 사다리 → 지금 열린 자료(실측) → 다음 구간.
 // 숫자는 DB 실측만이다. 0 이면 0 이라고 쓴다. 없는 자산(영상·그림·보호자 기능)을 있는 것처럼 꾸미지 않는다.
 
+import { AtlasHeader, CourseIndex } from '@/components/curriculum/Atlas'
+import atlas from '@/components/curriculum/atlas.module.css'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
@@ -13,7 +15,6 @@ import { BandReadingLines } from '@/components/curriculum/BandReadingLines'
 import { BandLink, CurriculumViewBeacon } from '@/components/curriculum/CurriculumTrack'
 import { LadderMap } from '@/components/curriculum/LadderMap'
 import { ExplainerPlayer } from '@/components/explainer-video/ExplainerPlayer'
-import { WRAP } from '@/components/marketing/sections'
 import { bandBySlug, nearRange, nextBand, shelfRange, typicalLabel, type BandSlug } from '@/lib/curriculum/bands'
 import {
   loadBandOpenCounts,
@@ -91,21 +92,26 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
     : null
 
   return (
-    <div className={`${WRAP} py-10 lg:py-14`}>
+    <div className={atlas.band}>
       <CurriculumViewBeacon page="band" band={def.band} signedIn={!!my?.signedIn} />
 
-      <header className="max-w-[46rem]">
-        <p className="font-display text-[14px] font-[700] text-[var(--ju)]">
-          {def.label} · {typicalLabel(def)}
-        </p>
-        <h1 className="mt-3 break-keep font-display text-[32px] font-[500] leading-[1.15] text-[var(--t1)] md:text-[44px]">{PROMISE[def.slug]}</h1>
-      </header>
+      <CourseIndex current={def.slug} />
+      <AtlasHeader scene={def.slug}>
+        <p>{def.label} · {typicalLabel(def)} · {def.course.label}</p>
+        <h1>{PROMISE[def.slug]}</h1>
+        <div className={atlas.actions}>
+          <BandLink href={def.course.href} band={def.band} from="band" target="course">{def.course.label} 열기</BandLink>
+          <a href="#band-map">단계 살펴보기</a>
+        </div>
+      </AtlasHeader>
 
-      <section aria-label="이 구간에서 하는 것" className="mt-8">
+      <section aria-label="이 구간에서 하는 것" className={atlas.demo}>
+        <h2 className={atlas.sectionTitle}>이렇게 배워요</h2>
         <BandDemo slug={def.slug} />
       </section>
 
       {/* 설명 영상 ③~⑦ 자리 — 등록(components/explainer-video/registry.ts)이 없으면 아무것도 그리지 않는다 */}
+      <div className={atlas.bandLayout}>
       <ExplainerPlayer videoKey={def.slug} input={buildExplainerInput(data, excerpts)} className="mt-8 max-w-[42rem]" />
 
       <section aria-labelledby="band-map" className={SECTION}>
@@ -141,6 +147,7 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
         </div>
       </section>
 
+      </div>
       <section aria-labelledby="band-open" className={SECTION}>
         <h2 id="band-open" className={H2}>
           지금 열린 자료 <span className="font-body text-[14px] font-[400] text-[var(--t2)]">· {typicalLabel(def)}에서 읽히는 것</span>
@@ -181,21 +188,6 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
             ))}
           </ul>
         )}
-        <p className="mt-4 break-keep font-body text-[14px] text-[var(--t2)]">
-          {def.course.href ? (
-            <BandLink
-              href={def.course.href}
-              band={def.band}
-              from="band"
-              target="course"
-              className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
-            >
-              {def.course.label} 열기
-            </BandLink>
-          ) : (
-            `${def.course.label} 과정 화면은 아직 없어요 — 아래 칸 자료로 바로 시작할 수 있어요`
-          )}
-        </p>
         {GUARDIAN_BANDS.includes(def.slug) && (
           <p className="mt-1 break-keep font-body text-[14px] text-[var(--t2)]">보호자 주간 요약·동의 관리는 아직 열리지 않았어요 — 지금은 학습자의 「기록」 화면에서 함께 봐요</p>
         )}
@@ -223,13 +215,13 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
           전체 지도
         </BandLink>
         <BandLink
-          href="/signup"
+          href={my?.signedIn ? "/hub" : "/signup"}
           band={def.band}
           from="band"
           target="start"
           className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--p)] px-5 font-display text-[14px] font-[700] text-[var(--on-p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
         >
-          시작하기
+          {my?.signedIn ? '오늘의 학습' : '시작하기'}
         </BandLink>
       </section>
     </div>

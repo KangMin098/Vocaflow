@@ -31,7 +31,9 @@
 
 'use client'
 
-import { ArrowRight, ArrowUpRight, ChevronDown, type LucideIcon } from 'lucide-react'
+import { CourseIndex } from '@/components/curriculum/Atlas'
+import atlas from '@/components/curriculum/atlas.module.css'
+import { Sun, Map, Library, Layers, ChartNoAxesColumn, ArrowRight, ArrowUpRight, ChevronDown, type LucideIcon } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
@@ -263,6 +265,10 @@ interface BarEntryProps {
   onNavigate: () => void
 }
 
+const sectionIcons: Partial<Record<string, LucideIcon>> = {
+  today: Sun, course: Map, library: Library, practice: Layers, records: ChartNoAxesColumn,
+}
+
 function BarEntry({
   entry,
   current,
@@ -273,6 +279,7 @@ function BarEntry({
   onToggle,
   onNavigate,
 }: BarEntryProps) {
+  const Icon = sectionIcons[entry.key]
   const here = hereKey === entry.key
   // 지금 있는 구역은 **면**이 찬다(참조도 고른 알약만 면을 갖는다). 색만으로 알리지 않으므로
   // 글자도 굵어지고, 메뉴 칸에는 sr-only 「(현재 구역)」 이 붙는다.
@@ -290,8 +297,10 @@ function BarEntry({
         title={entry.says}
         onMouseEnter={() => onToggle(() => null)}
         onClick={onNavigate}
-        className={base}
+        className={base + " " + atlas.navItem}
+        data-active={here}
       >
+        {Icon && <Icon size={17} aria-hidden />}
         {entry.label}
       </Link>
     )
@@ -305,8 +314,10 @@ function BarEntry({
       aria-controls={`${baseId}-${entry.key}`}
       onMouseEnter={() => onOpen(entry.key)}
       onClick={() => onToggle((o) => (o === entry.key ? null : entry.key))}
-      className={base}
+      className={base + " " + atlas.navItem}
+      data-active={here}
     >
+      {Icon && <Icon size={17} aria-hidden />}
       {entry.label}
       {here && <span className="sr-only">(현재 구역)</span>}
       <ChevronDown
@@ -343,6 +354,7 @@ function Panel({
         menuKey === 'profile' ? 'ml-auto max-w-[320px]' : 'mx-auto max-w-[1080px]'
       } w-full rounded-[22px] bg-[var(--bg)] p-2 shadow-[0_18px_48px_-24px_color-mix(in_srgb,var(--p)_45%,transparent)] motion-safe:animate-[vf-dropdown-in_var(--dur-slow)_var(--ease-out-quint)_both]`}
     >
+      {menuKey === 'course' && <CourseIndex onNavigate={onNavigate} />}
       {/* 참조(tines) 골격 — 열마다 따로 선 카드. 첫 열은 진한 면(구역의 얼굴), 나머지는 옅은 면이 번갈아. */}
       <div className="flex items-stretch gap-2">
         {panel.columns.map((c, i) => {

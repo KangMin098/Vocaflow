@@ -6,11 +6,18 @@ import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 
 /** Only animate decorative artwork. Titles and actions remain in the server layout. */
-export function SceneArt({ src, className, sizes, priority = false }: {
+export function SceneArt({
+  src,
+  className,
+  sizes,
+  priority = false,
+  squareSize,
+}: {
   src: string
   className: string
   sizes: string
   priority?: boolean
+  squareSize?: number
 }) {
   const ref = useRef<HTMLImageElement>(null)
   useEffect(() => {
@@ -20,10 +27,14 @@ export function SceneArt({ src, className, sizes, priority = false }: {
     const duration = getComputedStyle(image).getPropertyValue('--dur-slower').trim()
     const seconds = parseFloat(duration) / (duration.endsWith('ms') ? 1000 : 1)
     if (!(seconds > 0)) return
-    const animation = animate(image, {
-      opacity: [0.55, 1],
-      ...(!reduced.matches && { transform: ['translateY(12px)', 'translateY(0)'] }),
-    }, { duration: seconds, ease: 'easeOut' })
+    const animation = animate(
+      image,
+      {
+        opacity: [0.55, 1],
+        ...(!reduced.matches && { transform: ['translateY(12px)', 'translateY(0)'] }),
+      },
+      { duration: seconds, ease: 'easeOut' }
+    )
     const cancel = () => animation.cancel()
     reduced.addEventListener('change', cancel)
     return () => {
@@ -32,5 +43,17 @@ export function SceneArt({ src, className, sizes, priority = false }: {
     }
   }, [src])
 
-  return <Image ref={ref} src={src} alt="" width={1536} height={1024} sizes={sizes} priority={priority} className={className} />
+  return (
+    <Image
+      ref={ref}
+      src={src}
+      alt=""
+      width={squareSize ?? 1536}
+      height={squareSize ?? 1024}
+      unoptimized={Boolean(squareSize)}
+      sizes={sizes}
+      priority={priority}
+      className={className}
+    />
+  )
 }

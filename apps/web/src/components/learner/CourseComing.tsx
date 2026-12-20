@@ -4,6 +4,8 @@
 // 과정 칸이 이 화면으로 온다 — 빈 화면이나 404 대신, 그 구간이 어디로 가는지(도착점 한 줄)와
 // **지금 바로 쓸 수 있는 화면**으로 가는 길을 보인다. 수치·효과 약속은 쓰지 않는다.
 
+import { CourseHead } from '@/components/curriculum/Atlas'
+import atlas from '@/components/curriculum/atlas.module.css'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
@@ -61,20 +63,11 @@ export function CourseComing({ band }: { band: ComingBand }) {
   return (
     <section
       aria-labelledby="course-coming-title"
-      className="mx-auto w-full max-w-[880px] px-4 py-10 lg:px-10"
+      className={atlas.stage}
     >
-      <p className="break-keep font-mono text-[11px] font-[700] uppercase tracking-[0.07em] text-[var(--t2)]">
-        {BAND_LABEL[band]} 과정 · V{from}~V{to}
-      </p>
-      <h1
-        id="course-coming-title"
-        className="mt-2 break-keep font-display text-[30px] font-[600] leading-tight text-[var(--ju)]"
-      >
-        {course.label}
-        <span className="ml-3 inline-flex translate-y-[-4px] items-center rounded-full border border-[var(--bd)] px-2.5 py-0.5 align-middle font-display text-[13px] font-[600] text-[var(--t2)]">
-          준비 중
-        </span>
-      </h1>
+      <CourseHead slug={band === 'general' ? 'adult' : band} title={course.label} headingId="course-coming-title">
+        <p>{BAND_LABEL[band]} 과정 · V{from}~V{to} · 준비 중</p>
+      </CourseHead>
       <p className="mt-4 max-w-[52ch] break-keep font-body text-[16px] leading-relaxed text-[var(--t1)]">
         {DESTINATION[band]}
       </p>
