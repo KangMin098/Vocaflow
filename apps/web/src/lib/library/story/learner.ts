@@ -83,6 +83,7 @@ export interface StoryLearnerProfileResponse {
 
 /** 학습자 라인이 부르는 RPC 전부(관리 · 증인 RPC 는 이 라인에서 부를 수 없다). */
 export type StoryLearnerRpcName =
+  | 'story_reader_unit_packet'
   | 'story_catalog'
   | 'story_my_progress'
   | 'story_reader_context'
@@ -112,6 +113,7 @@ export interface StoryLearnerClient {
 
 export interface StoryLearnerDeps {
   client: StoryLearnerClient
+  useUnitPacket?: boolean
 }
 
 // ── 실패 ───────────────────────────────────────────────────────────────
@@ -226,6 +228,7 @@ function isMissingFunction(error: StoryLearnerDbError, text: string): boolean {
 
 /** 이 환경에 아직 없을 수 있는(제안 SQL 미적용) 읽기 RPC — 함수가 없으면 reader_not_ready 다. */
 const MAY_BE_MISSING: readonly StoryLearnerRpcName[] = [
+  'story_reader_unit_packet',
   'story_reader_context',
   'story_release_guidance',
   'story_unit_context_notes',
@@ -959,6 +962,24 @@ export async function loadStoryCatalogPage(deps: StoryLearnerDeps): Promise<Stor
 
 // ── 독서 화면(GET) ─────────────────────────────────────────────────────
 
+// 한 요청의 결과만 기존 파서에 전달한다. 다른 판본의 대응 회차는 그 판본의 권리로 별도 조회한다.
+function packetReader(source: StoryLearnerClient, data: unknown, key: string, index: number): StoryLearnerClient | null {
+  const fields: StoryLearnerRpcName[] = ['story_reader_context', 'story_read_unit', 'story_unit_media',
+    'story_unit_context_notes', 'story_unit_reading_supports', 'story_release_extras', 'story_discovery']
+  if (!isRecord(data) || fields.some(fn => !Object.hasOwn(data, fn)) || !isRecord(data.story_unit_media)) return null
+  return {
+    auth: source.auth,
+    from: table => source.from(table),
+    rpc: (fn, args) => {
+      if (fields.includes(fn) && (fn === 'story_discovery' ||
+        (args?.p_release_key === key && (fn === 'story_release_extras' || args.p_unit_index === index)))) {
+        return Promise.resolve({ data: data[fn], error: null })
+      }
+      return source.rpc(fn, args)
+    },
+  }
+}
+
 export interface StoryReaderRequest {
   releaseKey: string
   unitParam: string | string[] | undefined
@@ -1064,7 +1085,7 @@ function catalogMatchesContext(row: StoryCatalogRelease, ctx: StoryReaderContext
  */
 export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryReaderRequest): Promise<StoryReaderPageState> {
   try {
-    const client = deps.client
+    let client = deps.client
     const releaseKey = req.releaseKey
     if (!isStoryReleaseKey(releaseKey)) return { status: 'unavailable', failure: fail('invalid_input') }
     const unitParsed = parseStoryUnitParam(req.unitParam)
@@ -1091,6 +1112,19 @@ export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryRead
     }
     if (!learner.ok) return readerFailureState(client, learner, ctxReq)
 
+    if (deps.useUnitPacket && unit !== null) {
+      const packet = await callRpc(client, 'story_reader_unit_packet', { p_release_key: releaseKey, p_unit_index: unit })
+      if (!packet.ok && packet.code !== 'reader_not_ready' && !packet.retryable) {
+        return readerFailureState(client, packet, ctxReq)
+      }
+      // 부가 정보 장애(null), 이전 DB, 일시 오류는 개별 조회에서 권리부터 다시 확인한다.
+      if (packet.ok && packet.data !== null) {
+        const scoped = packetReader(deps.client, packet.data, releaseKey, unit)
+        if (!scoped) return { status: 'unavailable', failure: fail('reader_data_invalid') }
+        client = scoped
+      }
+    }
+
     const ctxRes = await callRpc(client, 'story_reader_context', { p_release_key: releaseKey, p_unit_index: unitIndex })
     if (!ctxRes.ok) return readerFailureState(client, ctxRes, ctxReq)
     const context = parseStoryReaderContext(ctxRes.data, { releaseKey, unitIndex })
@@ -1115,8 +1149,10 @@ export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryRead
       body = withMedia.data
     }
     // 맥락 설명은 본문을 받은 단위 화면에서만 · 본문 뒤에 부른다. 실패해도 본문 · 진도 판정은 그대로다(unavailable 로만 남는다).
-    const contextNotes = body === null ? null : await loadContextNotes(client, releaseKey, body.unitIndex)
-    const readingSupports = body === null ? null : await loadReadingSupports(client, releaseKey, body.unitIndex)
+    const [contextNotes, readingSupports] = body === null ? [null, null] : await Promise.all([
+      loadContextNotes(client, releaseKey, body.unitIndex),
+      loadReadingSupports(client, releaseKey, body.unitIndex),
+    ])
 
     // 마지막 서가 조회 = 이용 가능 재관찰. 조회는 됐는데 이 발행본이 없으면(읽는 사이 철회 · 권리 보류) 앞서 읽은 본문을 보이지 않고 닫는다.
     // 조회 실패는 「정보를 불러오지 못함」(release · siblings 모두 null)이다.

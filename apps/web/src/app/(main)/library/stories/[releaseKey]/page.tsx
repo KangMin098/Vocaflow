@@ -46,7 +46,7 @@ export default async function LibraryStoryReaderPage({
   const unitParam = searchParams?.unit
   const client = (await createClient()) as unknown as StoryLearnerClient
   const state = await loadStoryReaderPage(
-    { client },
+    { client, useUnitPacket: true },
     { releaseKey, unitParam, returnPath: returnPathOf(releaseKey, unitParam) },
   )
 
