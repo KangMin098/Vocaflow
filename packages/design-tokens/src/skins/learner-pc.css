@@ -119,25 +119,7 @@
   :root[data-skin="tines"]:not([data-theme="dark"]) .auth-reference__form { background: #fff; }
   :root[data-skin="tines"]:not([data-theme="dark"]) .auth-reference__form input:not([type="checkbox"]) { background: #fff; }
   :root[data-skin="tines"][data-theme="dark"] .auth-reference__form { background: var(--bg2); }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu] {
-    border: 1px solid color-mix(in srgb, var(--t1) 14%, transparent);
-    --bdf: var(--t1);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="library"] {
-    --t1: var(--tint-lavender-ink); --t2: var(--t1); --t3: var(--t1);
-    background: var(--tint-lavender);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="practice"] {
-    --t1: var(--tines-cream); --t2: var(--t1); --t3: var(--t1); --p: var(--t1); --menu-step-ink: var(--t1);
-    background: var(--tines-purple-50);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="practice"] > div:first-child > div {
-    background: var(--tines-purple-60);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="growth"] {
-    --t1: var(--tint-green-ink); --t2: var(--t1); --t3: var(--t1);
-    background: var(--tint-green);
-  }
+  /* 메가메뉴 덧칠(library · practice · growth)은 2026-12-20 제거 — 묶음 프레임 · 카드가 면 색을 직접 갖는다(AppHeader). */
   :root:has([data-learner-pc-color="tines"]) header[aria-label="주 메뉴"] :is(button[aria-controls], button[aria-label="검색 (Ctrl+K)"]):is(:hover, [aria-expanded="true"]) { background: var(--tint-lavender); }
   :root:has([data-learner-pc-color="tines"]) header[aria-label="주 메뉴"] { --ju: var(--t1); }
   :root:has([data-learner-pc-color="tines"]) header[aria-label="주 메뉴"] button[aria-label="검색 (Ctrl+K)"] { background: var(--tint-lavender); }

@@ -54,7 +54,7 @@ import {
   visibleTo,
   type NavItem,
 } from '../sidebar-config'
-import { allEntryItems, learnerNav, navEntries, type TopEntry } from '../top-nav-data'
+import { allEntryItems, learnerNav, navEntries, sectionTrail, type TopEntry } from '../top-nav-data'
 
 const render = (band: AudienceBand | null, pathname = '/hub', search = new URLSearchParams()) => {
   nav.pathname = pathname
@@ -118,7 +118,10 @@ describe.each(SCHOOL_BANDS)('학습자 막대 — %s', (band) => {
     expect(items[0]).toBe(COURSE_BY_BAND[band].href)
     const next = { elementary: '/reading-lab', middle: '/csat', high: '/track', general: null }[band]
     if (next) expect(items).toContain(next)
-    else expect(items).toHaveLength(1)
+    else expect(course?.kind === 'menu' && course.panel.links).toBeFalsy()
+    // 구간별 과정 다섯(각 구간 안내) · 내 지도 — 2026-12-20 상세화
+    for (const b of BANDS) expect(items).toContain('/for/' + b.slug)
+    expect(items).toContain('/curriculum')
   })
 
   it('같은 주소를 두 번 팔지 않는다', () => {
@@ -214,11 +217,14 @@ describe('학습자 막대 — 미취학', () => {
 })
 
 describe('학습자 막대 — 구간 없음', () => {
-  it('과정 자리에 「커리큘럼」(/curriculum) 링크가 서고, 기록에는 내 지도가 겹치지 않는다', () => {
+  it('과정 자리에 「커리큘럼」 패널이 서고(첫 카드 /curriculum · 구간별 과정 다섯), 기록에는 내 지도가 겹치지 않는다', () => {
     const navNone = learnerNav(null)
     expect(navNone.bar.map((e) => e.label)).toEqual(['Today', 'Curriculum', 'Library', 'Practice', 'Progress'])
     const course = navNone.bar[1]
-    expect(course.kind === 'link' && course.item.href).toBe('/curriculum')
+    expect(course.kind).toBe('menu')
+    const items = allEntryItems([course]).map((i) => i.href)
+    expect(items[0]).toBe('/curriculum')
+    for (const b of BANDS) expect(items).toContain('/for/' + b.slug)
     const hrefs = allEntryItems(navEntries(navNone)).map((i) => i.href)
     expect(hrefs.filter((h) => h === '/curriculum')).toHaveLength(1)
   })
@@ -270,5 +276,25 @@ describe('학습자 막대 — 현재 위치를 정확히 한 번 말한다', ()
     const html = render('middle')
     expect(html).toContain('aria-label="검색 (Ctrl+K)"')
     expect(html).toContain('aria-haspopup="dialog"')
+  })
+})
+
+describe('두 번째 줄 — 구역 ▸ 지금 화면 · 같은 묶음의 형제', () => {
+  it('서가 화면은 Library 구역, 형제는 서가 묶음(도서 · 글 · …)이다', () => {
+    const t = sectionTrail(navEntries(learnerNav('middle')), '/library/books')
+    expect(t?.section).toBe('Library')
+    expect(t?.here.href).toBe('/library/books')
+    const shelf = NAV_GROUPS[0].items.find((i) => i.href === '/library')!.children!.map((c) => c.href)
+    expect(t?.siblings.map((s) => s.href)).toEqual(shelf)
+  })
+  it('연습 화면의 형제는 흐름 순서를 지킨다', () => {
+    const t = sectionTrail(navEntries(learnerNav('high')), '/scriptquiz')
+    expect(t?.section).toBe('Practice')
+    expect(t?.siblings.map((s) => s.href)).toEqual(['/scriptquiz', '/dictate'])
+  })
+  it('메뉴 밖 주소 · 미취학 링크 칸 · 프로필은 그리지 않는다', () => {
+    expect(sectionTrail(navEntries(learnerNav('middle')), null)).toBeNull()
+    expect(sectionTrail(navEntries(learnerNav('preschool')), '/play')).toBeNull()
+    expect(sectionTrail(navEntries(learnerNav('middle')), '/settings')).toBeNull()
   })
 })
