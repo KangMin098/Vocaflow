@@ -1,8 +1,7 @@
 // apps/web/src/components/layout/MobileTabBar.tsx
 //
-// 좁은 화면(1024px 미만) 전역 내비 — 하단 탭. 2026-12-20 리뉴얼(SPEC §4)부터 데스크톱 막대와 **같은 이름**의
-// 다섯 칸(오늘 · 과정 · 서재 · 단어 · 기록 — 연습은 단어 · 오늘에서 진입, 미취학은 오늘 · 소리 놀이 · 그림책 셋)을
-// `mobileSlots` 에서 읽는다.
+// 모바일 전역 내비 — 하단 탭. 2026-12-05 부터 데스크톱 막대와 **같은 다섯 칸**
+// (오늘 · 과정 · 서재 · 연습 · 기록, 미취학은 오늘 · 소리 놀이 · 그림책 셋)을 `learnerSlots` 에서 읽는다.
 //
 // 왜 이것이 먼저인가 (docs/VOCAB_FRAMEWORK_PROPOSAL.md §4):
 //   실측 **모바일 전역 내비 링크 0개**. 사이드바가 `hidden md:flex` 라 좁은 화면에서는
@@ -21,7 +20,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-import { mobileSlots, shellBandForPath } from '@/components/layout/sidebar-config'
+import { learnerSlots, shellBandForPath } from '@/components/layout/sidebar-config'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
 import type { AudienceBand } from '@/lib/learner/audience'
 import type { TodayStatus } from '@/lib/learner/today-status'
@@ -51,7 +50,7 @@ export interface MobileTabBarProps {
 
 export function MobileTabBar({ status = null, band = null }: MobileTabBarProps) {
   const pathname = usePathname()
-  const slots = mobileSlots(shellBandForPath(pathname, band))
+  const slots = learnerSlots(shellBandForPath(pathname, band))
 
   // 학습 세션은 셸을 걷어낸다 — 작업기억 보호(§학습원칙6). 사이드바·StatusRibbon 과 같은 판정.
   if (isFullScreenRoute(pathname)) return null
@@ -71,10 +70,10 @@ export function MobileTabBar({ status = null, band = null }: MobileTabBarProps) 
       <div aria-hidden className="h-[var(--tabbar-h)] shrink-0" />
       <nav
         aria-label="주요 화면"
-        // lg(1024) 이상은 상단 막대가 같은 일을 한다 — 둘을 동시에 띄우면 같은 링크가 두 번이다.
-        // 2026-12-20 리뉴얼 — 떠 있는 흰 알약 막대 · 선택 칸 = 형광 면 + 굵게(색만으로 말하지 않는다).
+        // md 이상은 사이드바가 같은 일을 한다 — 둘을 동시에 띄우면 같은 링크가 두 번이다.
+        // DD-68 · tines-mapping §14 — 참조의 떠 있는 유리 막대(라벤더 반투명 · blur 12px · 50px 모서리 · 선택 = 흰 알약).
         //   가장자리에서 12px 띄운다 — 높이 합은 --tabbar-h(globals.css)가 같이 센다.
-        className="fixed inset-x-3 z-40 overflow-hidden rounded-card border border-bd bg-bg2 p-1 shadow-panel lg:hidden"
+        className="fixed inset-x-3 z-40 overflow-hidden rounded-[28px] border border-[var(--bd)] bg-[color-mix(in_srgb,var(--tint-lavender)_82%,transparent)] p-1 backdrop-blur-[12px] md:hidden"
         style={{
           // 홈 인디케이터에 탭이 깔리지 않게 (iOS)
           bottom: 'calc(12px + env(safe-area-inset-bottom, 0px))',
@@ -84,7 +83,7 @@ export function MobileTabBar({ status = null, band = null }: MobileTabBarProps) 
         {ratio > 0 && (
           <span
             aria-hidden
-            className="absolute inset-x-0 top-0 h-[2px] origin-left bg-[var(--t1)] transition-transform duration-[var(--dur-normal)] ease-[var(--ease)]"
+            className="absolute inset-x-0 top-0 h-[2px] origin-left bg-[var(--ju)] transition-transform duration-[var(--dur-normal)] ease-[var(--ease)]"
             style={{ transform: `scaleX(${ratio})` }}
           />
         )}
@@ -105,8 +104,8 @@ export function MobileTabBar({ status = null, band = null }: MobileTabBarProps) 
                       : undefined
                   }
                   // 44px 하한은 프로젝트 절대 규칙 — h-14(56px)로 여유를 둔다.
-                  className={`flex h-14 flex-col break-keep items-center justify-center gap-1 rounded-card-sm transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--t1)] focus-visible:ring-inset ${
-                    active ? 'bg-hl text-hl-ink' : 'text-[var(--t2)]'
+                  className={`flex h-14 flex-col break-keep items-center justify-center gap-1 rounded-[24px] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-inset ${
+                    active ? 'bg-[var(--bg)] text-[var(--ju-ink)]' : 'text-[var(--t2)]'
                   }`}
                 >
                   <span className="relative">
@@ -114,13 +113,13 @@ export function MobileTabBar({ status = null, band = null }: MobileTabBarProps) 
                     {id === 'today' && hasRemaining && (
                       <span
                         aria-hidden
-                        className="absolute -right-1 -top-0.5 h-1.5 w-1.5 rounded-full bg-[var(--t1)]"
+                        className="absolute -right-1 -top-0.5 h-[6px] w-[6px] rounded-full bg-[var(--ju)]"
                       />
                     )}
                   </span>
                   {/* 색만으로 현재 위치를 알리지 않는다 — 굵기로도 구분(색맹 대응) */}
                   <span
-                    className={`font-display text-fs-12 leading-none ${active ? 'font-bold' : 'font-medium'}`}
+                    className={`font-body text-[11px] leading-none ${active ? 'font-[700]' : 'font-[500]'}`}
                   >
                     {surface.label}
                   </span>

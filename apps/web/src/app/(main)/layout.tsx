@@ -16,6 +16,7 @@ import { MobileUtilityBar } from '@/components/layout/MobileUtilityBar'
 import { ModuleBanner } from '@/components/layout/ModuleBanner'
 import { SessionFrame } from '@/components/layout/SessionFrame'
 import { AppHeader } from '@/components/layout/AppHeader'
+import { LadderRibbon } from '@/components/layout/LadderRibbon'
 import { computeTodayStatus } from '@/lib/learner/today-status'
 import { fetchShellBand } from '@/lib/learner/shell-band-query'
 import { fetchWayfinder } from '@/lib/learner/wayfinder-query'
@@ -57,14 +58,14 @@ export default async function MainLayout({ children }: { children: React.ReactNo
       <ScreenViewTracker group="main" />
       {/* 주 메뉴 — v08.6 부터 **상단 막대 + 메가메뉴**다(왼쪽 240px 레일 폐지 · DD-68 §27).
           IA 정본은 그대로 `sidebar-config.ts` 이고, 배치만 `top-nav-data.ts` 가 맡는다. */}
-      <AppHeader band={band} now={wayfinder?.now ?? null} />
+      <AppHeader band={band} />
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* 레일 밖 유틸리티(보호자·교사 · 설정 · 전체 보기)의 좁은 화면 통로 — 상단 막대의 계정 메뉴는
-            1024px 이상에서만 보인다(SPEC §4 「패드 · 좁은 화면」). 이 줄이 없으면 그 아래 폭에서는 길이 없다. 상태 띠 위에 둔다:
+        {/* 레일 밖 유틸리티(Class·Settings)의 모바일 유일 통로 — 상단 막대는 `hidden md:block` 이라
+            폰에서는 이 줄이 없으면 두 화면으로 가는 길이 아예 없다. 상태 띠 위에 둔다:
             띠 안에 넣으면 ADR 0006 D2(띠는 상태 표면 하나)가 되돌아간다. */}
         <MobileUtilityBar signedIn={wayfinder !== null} />
-        {/* 2026-12-20 리뉴얼 — 「어휘 단계」 12칸 띠를 셸에서 뺐다(SPEC §4 · 라벨 없는 사다리).
-            단계는 계정 단추의 V단계와 기록 화면의 이름표 있는 사다리가 말한다. */}
+        {/* 2026-12-05 — 나침반 띠 자리에 12칸 사다리 띠(segment-design ⑤-5). */}
+        <LadderRibbon data={shellBand} />
         {/* `tabIndex={-1}` 이 있어야 건너뛰기 링크가 실제로 여기에 포커스를 놓는다 —
             없으면 주소만 바뀌고 포커스는 그대로라, 다음 Tab 이 다시 셸로 돌아간다. */}
         <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">

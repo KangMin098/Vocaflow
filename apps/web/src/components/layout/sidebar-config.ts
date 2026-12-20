@@ -64,8 +64,6 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-import { MEMORY_LABEL } from '@/lib/framework/memory-labels'
-import type { MemoryState } from '@/lib/srs/types'
 import { AUDIENCE_BANDS, type AudienceBand } from '@/lib/learner/audience'
 import { LIBRARY_TABS, MY_LIBRARY_TABS } from '@/lib/library/tabs'
 
@@ -96,8 +94,6 @@ export interface NavItem {
    * 접두사 매칭이므로 `/diagnostic/history` 같은 하위도 함께 잡힌다.
    */
   owns?: string[]
-  /** 기억 상태로 거른 목록 항목이면 그 상태 — 메뉴가 굵기 · 면 색 · 개수를 붙인다(WORD_STATE_ITEMS). */
-  memoryState?: MemoryState
   /**
    * 이 항목이 보이는 구간(`user_profiles.audience_band`). 비우면 그 칸을 보는 모든 구간이다.
    * 구간 없음(미입장)은 `general` 과 같은 목록을 본다 — `visibleTo` 가 정본이다.
@@ -231,15 +227,11 @@ export const NAV_GROUPS: NavGroup[] = [
     says: '만난 단어를 내 것으로 모아요',
     items: [
       {
-        label: '내 단어',
+        label: 'WordVault',
         href: '/wordvault',
         icon: Layers,
         ariaLabel: '내 단어 자산 — 가져오기 진입점 포함',
         stages: SCHOOL_AND_UP,
-        // 2026-12-20 — 단어 칸 패널 ② 「바로 가기」. 기억 상태로 거른 목록은 `WORD_STATE_ITEMS`(③).
-        children: [
-          { label: '단어 전체', href: '/wordvault/browse', icon: Layers, ariaLabel: '단어 전체 — 모은 단어를 거르고 찾기', stages: SCHOOL_AND_UP },
-        ],
       },
     ],
   },
@@ -267,25 +259,19 @@ export const NAV_GROUPS: NavGroup[] = [
       // 라우트는 지우지 않는다 — 딥링크와 기존 회귀 스펙(`18-hub-real-queue` ·
       // `25-practice-pool` 등)이 그 주소를 쓴다. 사이드바에서만 한 칸으로 접는다.
       {
-        label: '연습 고르기',
+        label: 'Practice',
         href: '/practice',
         icon: Layers,
         ariaLabel: '연습 — 어느 쪽을 연습할지 고르기',
         stages: SCHOOL_AND_UP,
-        // v06.202 가 도구 4개를 이 한 칸으로 **접었다**. 2026-12-20 리뉴얼 — 메뉴 패널 셋째 칸
-        // 「방식」이 그 넷을 이름으로 판다(소유 선언 `owns` → 펼침 `children`). 같은 주소를
-        // owns 와 children 에 같이 두면 「owns 가 남의 href 를 가로챈다」 회귀가 잡는다.
-        children: [
-          { label: '카드', href: '/flashcard', icon: Layers, ariaLabel: '카드 — 뜻을 떠올리고 넘겨 보기', stages: SCHOOL_AND_UP },
-          { label: '철자 쓰기', href: '/spellforge', icon: SpellCheck, ariaLabel: '철자 쓰기 — 듣고 철자를 짜 맞추기', stages: SCHOOL_AND_UP },
-          { label: '짝 맞추기', href: '/pairflip', icon: Layers, ariaLabel: '짝 맞추기 — 뒤집어 단어와 뜻 짝 찾기', stages: SCHOOL_AND_UP },
-          { label: '빠른 뜻 고르기', href: '/wordblitz', icon: Gamepad2, ariaLabel: '빠른 뜻 고르기 — 제한 시간 안에 뜻 고르기', stages: SCHOOL_AND_UP },
-        ],
+        // v06.202 가 도구 4개를 이 한 칸으로 **접었다**. 접힌 것들의 주소는 살아 있고
+        // (딥링크·회귀 스펙이 쓴다) 학습자도 거기 착지한다 — 그때 이 칸이 대신 불을 켠다.
+        owns: ['/flashcard', '/spellforge', '/pairflip', '/wordblitz'],
       },
       // Arcade — 게임 스위트(L4a~L5). 이전에는 /hub 의 진입 카드 하나가 유일한 통로라
       // 허브를 스크롤해 내려가지 않으면 존재 자체를 발견할 수 없었다. Practice 상시 노출로 승격.
       {
-        label: '아케이드',
+        label: 'Game Lab',
         href: '/arcade',
         icon: Gamepad2,
         // v08.3 — "큐레이션 세계" 는 v07.8 에 사라진 분류축이다(전 게임이 학습자 단어를 쓴다).
@@ -302,7 +288,7 @@ export const NAV_GROUPS: NavGroup[] = [
     says: '읽던 본문으로 되돌아가 확인해요',
     items: [
       {
-        label: '본문 퀴즈',
+        label: 'ScriptQuiz',
         href: '/scriptquiz',
         icon: ScrollText,
         ariaLabel: '스크립트 독해 검증',
@@ -318,7 +304,7 @@ export const NAV_GROUPS: NavGroup[] = [
     says: '들은 것을 통째로 다시 써 봐요',
     items: [
       {
-        label: '받아쓰기',
+        label: 'Dictation',
         href: '/dictate',
         icon: Mic2,
         ariaLabel: '받아쓰기 — 다중 채널 통합',
@@ -342,14 +328,14 @@ export const ASIDE_GROUP: { label: string; says: string; accent: string; items: 
   accent: 'var(--p)',
   items: [
     {
-      label: '책 만화',
+      label: 'Book Comics',
       href: '/comics/adapted',
       icon: BookImage,
       ariaLabel: 'Book Comics — 읽는 책을 만화로',
       stages: SCHOOL_AND_UP,
     },
     {
-      label: '옛 만화',
+      label: 'Vintage Comics',
       href: '/comics/restored',
       icon: ScanLine,
       ariaLabel: 'Vintage Comics — 1940~50년대 옛 영어 만화책',
@@ -420,7 +406,7 @@ export const FOOTER_ITEMS: NavItem[] = [
 // 미취학은 오늘 · 소리 놀이 · 그림책 세 칸만 본다(`learnerSlots`).
 
 /** 막대 칸 키 — 코드 식별자. */
-export type SlotKey = 'today' | 'course' | 'library' | 'words' | 'practice' | 'records'
+export type SlotKey = 'today' | 'course' | 'library' | 'practice' | 'records'
 
 /**
  * 구간별 과정. 고등은 기존 Cast(`/csat`)를 그대로 쓰고, 나머지는 과정 본체가 생기기 전까지
@@ -497,6 +483,7 @@ export interface SlotHead {
 }
 
 const PRACTICE_OWNS = [
+  '/wordvault',
   '/arcade',
   '/flashcard',
   '/spellforge',
@@ -518,15 +505,9 @@ export function shellBandForPath(pathname: string | null | undefined, band: Audi
   return p && PRESCHOOL_ROUTES.includes(p) ? 'preschool' : band
 }
 
-/**
- * 구간별 막대 칸 — 미취학 셋, 나머지 여섯. 순서가 곧 화면 순서다.
- *
- * 2026-12-20 리뉴얼(docs/design/renewal-20261220/SPEC.md §4) — 이름은 전부 한국어
- * (오늘 · 과정 · 서재 · 단어 · 연습 · 기록). 「단어」 칸을 새로 세우고 연습 칸에서는 단어장을 뺐다
- * (같은 주소를 두 번 팔지 않는다). 계획(/plan)은 기록 칸이 판다 — 오늘 칸은 패널 없는 링크다.
- */
+/** 구간별 막대 칸 — 미취학 셋, 나머지 다섯. 순서가 곧 화면 순서다. */
 export function learnerSlots(band: AudienceBand | null): SlotHead[] {
-  const today: SlotHead = { key: 'today', label: '오늘', href: '/hub', icon: Home, owns: [] }
+  const today: SlotHead = { key: 'today', label: 'Today', href: '/hub', icon: Home, owns: band === 'preschool' ? [] : ['/plan'] }
   if (band === 'preschool') {
     const play = COURSE_BY_BAND.preschool
     return [
@@ -536,57 +517,16 @@ export function learnerSlots(band: AudienceBand | null): SlotHead[] {
     ]
   }
   const course = band ? COURSE_BY_BAND[band] : CURRICULUM_ITEM
-  const recordsOwns = ['/reports', '/diagnostic', '/plan', '/guardian']
+  const recordsOwns = ['/reports', '/diagnostic', '/guardian']
   // 구간이 있으면 「내 지도」(/curriculum)가 기록 칸에 산다. 없으면 과정 칸이 그 주소다.
   if (band) recordsOwns.push('/curriculum')
   // 고등이 아니면 Cast 는 과정 칸이 아니다 — 전체 보기·다음 구간으로 닿아도 위치를 잃지 않게 기록이 맡는다.
   if (band !== 'high') recordsOwns.push('/csat')
   return [
     today,
-    { key: 'course', label: band ? '과정' : '커리큘럼', href: course.href, icon: course.icon, owns: [] },
-    { key: 'library', label: '서재', href: '/library', icon: BookOpen, owns: ['/text', '/comics', '/my/books'] },
-    { key: 'words', label: '단어', href: '/wordvault', icon: Layers, owns: [] },
-    { key: 'practice', label: '연습', href: '/practice', icon: Gamepad2, owns: PRACTICE_OWNS },
-    { key: 'records', label: '기록', href: '/dashboard', icon: BarChart3, owns: recordsOwns },
+    { key: 'course', label: band ? 'Course' : 'Curriculum', href: course.href, icon: course.icon, owns: [] },
+    { key: 'library', label: 'Library', href: '/library', icon: BookOpen, owns: ['/text', '/comics', '/my/books'] },
+    { key: 'practice', label: 'Practice', href: '/practice', icon: Layers, owns: PRACTICE_OWNS },
+    { key: 'records', label: 'Progress', href: '/dashboard', icon: BarChart3, owns: recordsOwns },
   ]
 }
-
-/**
- * 하단 탭(1024px 미만) — 다섯 칸: 오늘 · 과정 · 서재 · 단어 · 기록(SPEC §4 「패드 · 좁은 화면」).
- * 연습은 단어 · 오늘에서 들어간다 — 연습 화면에 서면 **단어** 탭이 켜진다(위치를 잃지 않게).
- * 미취학은 데스크톱과 같은 세 칸.
- */
-export function mobileSlots(band: AudienceBand | null): SlotHead[] {
-  const slots = learnerSlots(band)
-  const practice = slots.find((s) => s.key === 'practice')
-  if (!practice) return slots
-  return slots
-    .filter((s) => s !== practice)
-    .map((s) => (s.key === 'words' ? { ...s, owns: [...s.owns, practice.href, ...practice.owns] } : s))
-}
-
-/**
- * 단어 패널 셋째 칸 — 기억 네 상태로 거른 단어 목록. 주소 형식은 `lib/wordvault/state-filter.ts`
- * (`?filter=state:<상태>`)가 정본이고, 여기는 그 주소를 메뉴 항목으로 선언만 한다.
- */
-export const WORD_STATE_ITEMS: NavItem[] = (['stable', 'shaky', 'risk', 'new'] as const).map((state) => ({
-  label: MEMORY_LABEL[state].label,
-  memoryState: state,
-  href: `/wordvault/browse?filter=state:${state}`,
-  icon: Layers,
-  ariaLabel: `${MEMORY_LABEL[state].label} — 그 상태의 단어만 보기`,
-  stages: SCHOOL_AND_UP,
-}))
-
-/**
- * 셸이 「지금」 칸 · 오른쪽 칩에서 거는 **행동 주소** — 메뉴 항목이 아니라 버튼의 도착지다.
- * 주소는 이 파일에만 적는다(top-nav-data · menu-now · AppHeader 는 이 값을 읽는다).
- */
-export const SHELL_ACTIONS = {
-  /** 오늘 다시 볼 단어 — 복습 세션(today-blocks 의 복습 블록과 같은 도착지) */
-  review: '/flashcard/play',
-  /** 첫 책 고르기 */
-  firstBook: '/library/books',
-  /** 5분 단계 점검 */
-  checkup: '/diagnostic',
-} as const

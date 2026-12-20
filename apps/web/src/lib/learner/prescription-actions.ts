@@ -52,11 +52,6 @@ export interface TodayPrescription {
   /** ② 듣기(EchoMatch) 진입용 최근 텍스트(없으면 도서 라이브러리로 폴백). */
   listeningTextId: string | null
   /**
-   * 마지막으로 연 본문 — 셸의 「이어 읽기」 칩 · 서재 패널(2026-12-20 리뉴얼).
-   * 위 `listeningTextId` 를 고르던 **같은 행**에서 제목 · 진행률을 더 읽는다(추가 왕복 0).
-   */
-  lastText?: { id: string; title: string; percent: number } | null
-  /**
    * 처방을 **계산하지 못했는가**. true 면 아래 값들은 계산 결과가 아니라 폴백이다.
    *
    * 왜 필요한가: 이 플래그가 없어서 실패가 조용히 정상처럼 보였다. 2026-07-19 에
@@ -121,7 +116,7 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
     loose.rpc('prescribe_today', { p_user_id: user.id }),
     client
       .from('texts')
-      .select('id, title, progress_percent')
+      .select('id')
       .eq('user_id', user.id)
       .not('last_opened', 'is', null)
       .order('last_opened', { ascending: false })
@@ -143,15 +138,7 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
 
   const vLevel = effectiveVLevel(profileRes.data as { current_v_level: number | null; v_level_diagnosed_at: string | null } | null)
   const isDiagnosed = vLevel !== null
-  const latest = latestTextRes.data as unknown as { id: string; title: string | null; progress_percent: number | null } | null
-  const listeningTextId = latest?.id ?? null
-  const lastText = latest
-    ? {
-        id: latest.id,
-        title: (latest.title ?? '').trim(),
-        percent: Math.max(0, Math.min(100, Math.round(latest.progress_percent ?? 0))),
-      }
-    : null
+  const listeningTextId = (latestTextRes.data as { id: string } | null)?.id ?? null
 
   const p = (rpcRes.data ?? null) as { stage?: string; blocks?: unknown; total_minutes?: number } | null
   if (rpcRes.error || !p) {
@@ -173,7 +160,6 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
       practiceActive: false,
       practiceCount: 0,
       listeningTextId,
-      lastText,
       unavailable: true,
       causeFocus: null,
     }
@@ -200,7 +186,6 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
     practiceActive: practice?.active === true && practiceCount > 0,
     practiceCount,
     listeningTextId,
-    lastText,
     unavailable: false,
     causeFocus,
   }

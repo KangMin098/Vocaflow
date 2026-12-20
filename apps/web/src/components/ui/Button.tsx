@@ -2,9 +2,7 @@
 // Vocaflow Button — Parts Kit v06 §Buttons 기준
 // CLAUDE.md §🔘 Buttons (8종 × 3크기) 완전 구현
 // ───────────────────────────────────────────────────
-// 10 variants: primary · secondary · outline · highlight · danger · ghost · icon · link · social · text-link
-// 2026-12-20 리뉴얼(SPEC §3) — 버튼은 알약. 주 행동 = 먹색 채움 알약 하나(화면의 주 행동 하나에만),
-//   보조 = 외곽선 알약(outline), 「지금」 표시 = 형광 알약(highlight · 위 글자는 언제나 먹).
+// 8 variants: primary · secondary · danger · ghost · icon · link · social · text-link
 // 3 sizes:    sm · md (default) · lg
 // 추가 props: loading · disabled · leftIcon · rightIcon · fullWidth
 // 접근성:     WCAG AA · 최소 터치 타겟 44×44px · :focus-visible
@@ -22,8 +20,6 @@ import { cn } from "@/lib/utils/cn";
 export type ButtonVariant =
   | "primary"
   | "secondary"
-  | "outline"
-  | "highlight"
   | "danger"
   | "ghost"
   | "icon"
@@ -50,28 +46,16 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const variantStyles: Record<ButtonVariant, string> = {
   // ── Primary: 메인 액션 ──
   primary: cn(
-    "bg-p text-on-p font-display font-semibold",
-    "hover:bg-p-hover active:scale-[0.98]",
+    "bg-p text-ti font-display font-semibold",
+    "hover:bg-p-hover active:scale-[0.97]",
+    "shadow-sm hover:shadow-md",
   ),
 
-  // ── Secondary: 보조 액션 (외곽선 알약 — outline 과 같다) ──
+  // ── Secondary: 보조 액션 (테두리) ──
   secondary: cn(
-    "bg-bg2 text-t1 font-display font-semibold",
-    "border border-bd-strong",
-    "hover:bg-bg3 active:scale-[0.98]",
-  ),
-
-  // ── Outline: 보조 액션 — 흰 면 + 진한 선 ──
-  outline: cn(
-    "bg-bg2 text-t1 font-display font-semibold",
-    "border border-bd-strong",
-    "hover:bg-bg3 active:scale-[0.98]",
-  ),
-
-  // ── Highlight: 「지금」 — 형광 면 + 먹 글자(어두운 화면에서도 먹) ──
-  highlight: cn(
-    "bg-hl text-hl-ink font-display font-semibold",
-    "hover:brightness-95 active:scale-[0.98]",
+    "bg-transparent text-p font-display font-semibold",
+    "border-2 border-p",
+    "hover:bg-p-light active:scale-[0.97]",
   ),
 
   // ── Danger: 삭제·되돌릴 수 없는 액션 ──
@@ -121,9 +105,9 @@ const variantStyles: Record<ButtonVariant, string> = {
 // Size Styles
 // ══════════════════════════════════════════════════════════════
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "px-s-4 py-s-2 text-fs-15 rounded-pill min-h-[44px]",
-  md: "px-s-6 py-s-3 text-fs-15 rounded-pill min-h-[48px]", // 기본 (WCAG AA)
-  lg: "px-7 text-fs-17 rounded-pill min-h-[56px]", // 화면의 주 행동(T1~T5 첫 화면)
+  sm: "px-s-4 py-s-2 text-sm rounded-sm min-h-[44px]",
+  md: "px-s-6 py-s-3 text-base rounded-md min-h-[44px]", // 기본 (WCAG AA)
+  lg: "px-s-8 py-s-4 text-lg rounded-lg min-h-[52px]",
 };
 
 // 'icon' variant 전용 사이즈 (정사각형)
