@@ -53,7 +53,7 @@ test.beforeAll(async () => {
   const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-expansion-entry.tsx')], outfile: 'play-expansion-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
   const tokens = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8')
-  css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'play-board.css', 'kids-course-trail.css', 'kids-home-dock.css', 'play-library.css', 'play-screens.css', 'play-landscape.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
+  css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'play-board.css', 'kids-course-trail.css', 'kids-home-dock.css', 'play-library.css', 'play-screens.css', 'play-landscape.css', 'play-motion.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
   css = tokens + css
 })
 test.afterAll(async () => {
@@ -757,4 +757,62 @@ test('landscape child screens show no Korean text', async ({ page }, info) => {
   report['map-island'] = await visibleKorean(page)
   console.log('KOREAN', JSON.stringify(Object.fromEntries(Object.entries(report).map(([key, list]) => [key, { count: list.length, sample: list.slice(0, 40) }]))))
   expect(Object.values(report).flat()).toEqual([])
+})
+test('landscape motion layer: real spring, dialog entry and view transitions', async ({ page }, info) => {
+  test.skip(!/landscape/.test(info.project.name), 'Play is designed for landscape pads only')
+  test.setTimeout(90_000)
+  await setup(page)
+  await page.evaluate(() => {
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown; vtCount?: number }
+    doc.vtCount = 0
+    const native = doc.startViewTransition?.bind(doc)
+    if (native) doc.startViewTransition = (cb: () => void) => { doc.vtCount = (doc.vtCount ?? 0) + 1; return native(cb) }
+  })
+  const vtCount = () => page.evaluate(() => (document as Document & { vtCount?: number }).vtCount ?? 0)
+  const supportsVT = await page.evaluate(() => typeof (document as Document & { startViewTransition?: unknown }).startViewTransition === 'function')
+  await mount(page, { home: true, fullMap: true })
+  await expect(page.locator('.kids-home')).toBeVisible()
+  const report: Record<string, unknown> = {}
+  // ① 실제 스프링 — linear() 토큰이 누름 단추의 transition 에 실린다
+  report.spring = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--play-spring').trim().slice(0, 10))
+  const springCoverage = () => page.evaluate(() => {
+    const nodes = [...document.querySelectorAll<HTMLElement>('.kids-button,.kids-answer,.play-space-card,.play-dock-place,.play-choice-grid>button,.play-map-island,.play-game-tile,[role=tab]')].filter(node => { const box = node.getBoundingClientRect(); return box.width > 0 && box.height > 0 && box.top < innerHeight && box.bottom > 0 })
+    const springy = (node: HTMLElement) => { const style = getComputedStyle(node); const props = style.transitionProperty.split(',').map(value => value.trim()); const index = props.indexOf('scale'); return index >= 0 && /^linear\(/.test(style.transitionTimingFunction.split(/,(?![^(]*\))/)[index]?.trim() ?? '') }
+    const miss = nodes.filter(node => !springy(node)).map(node => `${node.tagName.toLowerCase()}.${[...node.classList].join('.')}|${node.parentElement?.className ?? ''}`.slice(0, 90))
+    return { total: nodes.length, springy: nodes.length - miss.length, miss: [...new Set(miss)] }
+  })
+  report.homeSpring = await springCoverage()
+  expect(report.spring).toMatch(/^linear\(/)
+  // ② 대화상자 진입 — 지도를 열면 scale/translate 전환이 실제로 돈다
+  await page.getByRole('button', { name: '세계 지도 열기' }).click()
+  const dialog = page.locator('dialog.play-map-dialog[open]')
+  await expect(dialog).toBeVisible()
+  report.dialogEntry = await dialog.evaluate(node => node.getAnimations().map(animation => (animation as CSSTransition).transitionProperty).filter(Boolean))
+  expect(report.dialogEntry).toEqual(expect.arrayContaining(['scale', 'translate']))
+  await page.waitForTimeout(700)
+  report.mapSpring = await springCoverage()
+  // ③ 화면 안 전환 — 섬 → 길, 길 → 지도
+  await page.locator('.play-map-island[data-ready="true"]').first().click()
+  await expect(page.locator('.play-level-path').first()).toBeVisible()
+  await page.getByRole('button', { name: '세계 지도로' }).click()
+  await expect(page.locator('.play-map-island').first()).toBeVisible()
+  report.vtMap = await vtCount()
+  if (supportsVT) expect(report.vtMap).toBe(2)
+  // 움직임 줄이기 — 전환 없이 바로 바뀌고 대화상자는 페이드만
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.locator('.play-map-island[data-ready="true"]').first().click()
+  await expect(page.locator('.play-level-path').first()).toBeVisible()
+  report.vtReduced = await vtCount()
+  expect(report.vtReduced).toBe(report.vtMap)
+  report.reducedSpring = await springCoverage()
+  // 앱 토글(설정의 「움직임 줄이기」)만 켠 경우도 같다
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.evaluate(() => document.documentElement.setAttribute('data-reduced-motion', 'on'))
+  report.toggleSpring = await springCoverage()
+  expect((report.toggleSpring as { springy: number }).springy).toBe(0)
+  console.log('MOTION', info.project.name, JSON.stringify({ supportsVT, ...report }))
+  const home = report.homeSpring as { total: number; springy: number }, map = report.mapSpring as { total: number; springy: number }
+  expect(home.springy).toBe(home.total)
+  expect(map.springy).toBe(map.total)
+  expect((report.reducedSpring as { springy: number }).springy).toBe(0)
 })

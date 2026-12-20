@@ -50,6 +50,7 @@
 
 - 터치 대상 44px 이상(아이 조작부는 64px 이상), 보이는 포커스 표시, 색만으로 상태를 전달하지 않음(체크·번호 병기).
 - `prefers-reduced-motion` 은 끄기가 아니라 낮추기.
+- **모션 층**(`components/kids/play-motion.css`, 2026-12-20): 누름→뗌은 `linear()` 실제 스프링(`--play-spring` · `--play-spring-bouncy`, 미지원은 cubic-bezier), 대화상자는 `@starting-style` 로 떠오르며 진입, 같은 화면 안 전환(성장 탭·지도 섬↔길)은 `playTransition()`(View Transitions). 움직임 줄이기(OS·앱 토글)에서는 페이드만. 새 탭 대상은 이 공용 규칙을 덮지 않는다 — 더 구체적인 `transition` 을 두면 `var(--play-press-transition)` 을 쓴다(e2e `motion layer` 가 보이는 탭 대상 전부를 센다).
 - 노출 ≠ 숙달. 화면 수치는 계산값만.
 
 ## 현재 적용

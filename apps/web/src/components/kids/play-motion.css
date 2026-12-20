@@ -1,0 +1,74 @@
+/* apps/web/src/components/kids/play-motion.css */
+/*
+ * Play 모션 층(2026-12-20) — 가로 패드 전용 아이 화면.
+ *  ① 실제 스프링: linear() 로 감쇠 진동을 그린 이징(미지원 브라우저는 cubic-bezier 근사).
+ *     누를 때는 짧게(90ms) 들어가고, 뗄 때 스프링으로 튀어 오른다.
+ *  ② 대화상자 진입: @starting-style 로 아래에서 떠오르며 커진다(배경은 페이드).
+ *  ③ 화면 안 전환: View Transitions(play-view-transition.ts) — 성장 탭·지도 섬 전환.
+ * 움직임 줄이기(OS 설정 · 앱 토글 data-reduced-motion=on)에서는 이동·크기 변화를 없애고 페이드만 남긴다.
+ * 곡선 값: 감쇠비 0.62/0.42 · 고유진동 16/18 rad/s 를 0.55s/0.6s 동안 표본화했다.
+ */
+:root {
+  --play-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --play-spring-bouncy: cubic-bezier(.5, 1.6, .5, 1);
+  --play-spring-ms: 550ms;
+  --play-bounce-ms: 600ms;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --play-spring: linear(0, 0.043, 0.15, 0.291, 0.445, 0.593, 0.727, 0.84, 0.929, 0.996, 1.041, 1.068, 1.081, 1.083, 1.078, 1.068, 1.056, 1.043, 1.031, 1.02, 1.011, 1.004, 0.999, 0.996, 0.994, 0.993, 0.993, 0.994, 1);
+    --play-spring-bouncy: linear(0, 0.051, 0.183, 0.363, 0.561, 0.753, 0.922, 1.057, 1.153, 1.21, 1.233, 1.227, 1.2, 1.16, 1.115, 1.069, 1.028, 0.994, 0.969, 0.953, 0.946, 0.946, 0.951, 0.96, 0.97, 0.981, 0.991, 1, 1.006, 1.01, 1.012, 1.013, 1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ① 누름 → 뗌 스프링(탭 단추 포함). transform·box-shadow 는 기존 들림 효과를 그대로 잇는다 */
+  :root {
+    --play-press-transition: scale var(--play-bounce-ms) var(--play-spring-bouncy), translate var(--play-spring-ms) var(--play-spring), transform var(--dur-fast, 120ms) var(--ease-out, ease), box-shadow var(--dur-fast, 120ms) var(--ease-out, ease), background-color var(--dur-fast, 120ms) var(--ease-out, ease);
+    --play-press-down: 90ms, 90ms, var(--dur-fast, 120ms), var(--dur-fast, 120ms), var(--dur-fast, 120ms);
+  }
+  .kids-root :is(.kids-button, .play-space-card, .play-dock-place, .play-choice-grid > button, .play-map-island, .kids-answer, .play-hub-tabs [role=tab]) { transition: var(--play-press-transition); }
+  .kids-root :is(.kids-button, .play-space-card, .play-dock-place, .play-choice-grid > button, .play-map-island, .kids-answer, .play-hub-tabs [role=tab]):not(:disabled):active { transition-duration: var(--play-press-down); }
+  /* 홈 보드는 독 타일·도구 단추에 더 구체적인 transition 을 둔다(play-board.css) — 같은 구체성으로 뒤에서 잇는다 */
+  .kids-home.play-board .play-expansion-dock .play-dock-place,
+  .kids-home.play-board :is(.play-world-tools, .play-practice-launchers) .kids-button:nth-child(n) { transition: var(--play-press-transition); }
+  .kids-home.play-board .play-expansion-dock .play-dock-place:not(:disabled):active,
+  .kids-home.play-board :is(.play-world-tools, .play-practice-launchers) .kids-button:nth-child(n):not(:disabled):active { transition-duration: var(--play-press-down); }
+  .kids-root .play-hub-tabs [role=tab]:active { scale: .95; }
+
+  /* ② 대화상자 진입 */
+  .kids-root dialog[open] {
+    transition: opacity 220ms var(--ease-out, ease-out), scale var(--play-spring-ms) var(--play-spring), translate var(--play-spring-ms) var(--play-spring);
+  }
+  @starting-style {
+    .kids-root dialog[open] { opacity: 0; scale: .94; translate: 0 28px; }
+  }
+  .kids-root dialog[open]::backdrop { transition: opacity 260ms var(--ease-out, ease-out); }
+  @starting-style {
+    .kids-root dialog[open]::backdrop { opacity: 0; }
+  }
+
+  /* ③ 화면 안 전환 — 전체는 짧은 교차 페이드, 성장 패널은 옆에서 스프링으로 들어온다 */
+  ::view-transition-old(root) { animation: 160ms var(--ease-out, ease-out) both play-vt-fade-out; }
+  ::view-transition-new(root) { animation: 260ms var(--ease-out, ease-out) both play-vt-fade-in; }
+  .kids-root .play-hub-main > .play-hub-panel { view-transition-name: play-hub-panel; }
+  ::view-transition-old(play-hub-panel) { animation: 150ms var(--ease-out, ease-out) both play-vt-panel-out; }
+  ::view-transition-new(play-hub-panel) { animation: var(--play-spring-ms) var(--play-spring) both play-vt-panel-in; }
+}
+@keyframes play-vt-fade-out { to { opacity: 0; } }
+@keyframes play-vt-fade-in { from { opacity: 0; } }
+@keyframes play-vt-panel-out { to { opacity: 0; translate: -24px 0; } }
+@keyframes play-vt-panel-in { from { opacity: 0; translate: 40px 0; scale: .985; } }
+
+/* 움직임 줄이기 — 대화상자는 페이드만 */
+@media (prefers-reduced-motion: reduce) {
+  .kids-root dialog[open] { transition: opacity 200ms var(--ease-out, ease-out); }
+  @starting-style {
+    .kids-root dialog[open] { opacity: 0; }
+  }
+}
+html[data-reduced-motion=on] .kids-root :is(.kids-button, .play-space-card, .play-dock-place, .play-choice-grid > button, .play-map-island, .kids-answer, .play-hub-tabs [role=tab]) { transition-property: opacity; }
+html[data-reduced-motion=on] .kids-root .play-hub-tabs [role=tab]:active { scale: 1; }
+html[data-reduced-motion=on] .kids-root dialog[open] { transition: opacity 200ms var(--ease-out, ease-out); scale: none; translate: none; }
+html[data-reduced-motion=on] .kids-home.play-board .play-expansion-dock .play-dock-place,
+html[data-reduced-motion=on] .kids-home.play-board :is(.play-world-tools, .play-practice-launchers) .kids-button:nth-child(n) { transition-property: opacity; }

@@ -35,6 +35,7 @@ import { buildMuseum, donatedFromSeenSlots, museumDonatedKey, museumSeenKey, new
 import { dayNumber } from '@/lib/play-content/pet-care'
 import './play-growth-tabs.css'
 import { HubWalletProvider } from './HubWalletContext'
+import { playTransition } from './play-view-transition'
 import './kids-motto.css'
 
 const GROWTH_TABS = [
@@ -208,7 +209,7 @@ export function GrowthTabs({ childId, panels, growth, now }: { childId?: string;
     const onGo = (event: Event) => {
       const id = (event as CustomEvent<unknown>).detail
       if (!GROWTH_TABS.some(entry => entry.id === id)) return
-      setTab(id as GrowthTabId)
+      playTransition(() => setTab(id as GrowthTabId))
       try { localStorage.setItem(tabKey(childId), id as string) } catch { /* 저장소 없음 */ }
       if (!wide) setSheet(true)
       requestAnimationFrame(() => {
@@ -221,7 +222,7 @@ export function GrowthTabs({ childId, panels, growth, now }: { childId?: string;
     return () => window.removeEventListener(GROWTH_TAB_EVENT, onGo)
   }, [childId, wide])
   const choose = (id: GrowthTabId, focus = false) => {
-    setTab(id)
+    if (id !== tab) playTransition(() => setTab(id))
     try { localStorage.setItem(tabKey(childId), id) } catch { /* 저장소 없음 */ }
     if (focus) document.getElementById(`play-growth-tab-${id}`)?.focus()
   }
