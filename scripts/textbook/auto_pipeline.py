@@ -266,11 +266,95 @@ def surface_cue(title, evidence):
             "글 전체를 묶는 다른 말로 제목을 쓰고, 본문 핵심어는 오답 제목에도 고르게 넣어 문구 대조만으로 풀리지 않게 하세요.")
 
 
-def inspect(spec, units, prior=(), legacy=False, cues=False):
+# Keyword exclusivity (cue level 2, calibrated 2026-12-20 on orders 8b000bea and 70d5a3e3 against
+# ChatGPT and Claude review labels, rule C5): a salient passage word (seen at least twice, or in the
+# opening sentence) appears in the right title and in neither distractor, so students can match words
+# instead of reading. After an audit 89% of its flags were real cues; the looser evidence-sentence path
+# flagged 55% of all items and is left to reviewers.
+CUE_KEY_MIN = 2
+CUE_GENERIC = frozenset("""make keep help turn check show take get give use set try put move add tell come look pass
+find right new one two first last back time way thing kind part side place day lot good better best big small little
+long short more less much many very just also could would should can will need want like start begin end ready again
+even still every other another same different never room which where whose whom while""".split())
+CUE_IRREGULAR = {"grew": "grow", "grown": "grow", "chose": "choose", "chosen": "choose", "bent": "bend",
+                 "made": "make", "took": "take", "taken": "take", "drew": "draw", "drawn": "draw", "wrote": "write",
+                 "written": "write", "found": "find", "held": "hold", "kept": "keep", "left": "leave",
+                 "brought": "bring", "bought": "buy", "thought": "think", "told": "tell", "saw": "see",
+                 "seen": "see", "went": "go", "gone": "go", "gave": "give", "given": "give", "came": "come",
+                 "ran": "run", "sang": "sing", "sung": "sing", "began": "begin", "begun": "begin",
+                 "built": "build", "caught": "catch", "taught": "teach", "shrank": "shrink", "shrunk": "shrink",
+                 "hid": "hide", "hidden": "hide", "fell": "fall", "fallen": "fall", "felt": "feel", "heard": "hear",
+                 "met": "meet", "paid": "pay", "sold": "sell", "sent": "send", "spent": "spend", "stood": "stand",
+                 "won": "win", "lost": "lose", "children": "child", "men": "man", "women": "woman", "feet": "foot",
+                 "teeth": "tooth", "mice": "mouse", "leaves": "leaf", "better": "good", "best": "good"}
+CUE_DERIV = ("e", "y", "ly", "ily", "er", "ier", "est", "iest", "able", "ible", "ful", "ness", "ment", "ion", "en", "d", "abl", "ibl")
+
+
+def _root(word):
+    """_stem plus irregular forms, silent e, doubled consonant and y/i folded (make/making, tidy/tidier)."""
+    low = word.lower().strip("'’")
+    if low in CUE_IRREGULAR:
+        return CUE_IRREGULAR[low]
+    w = _stem(low)
+    if len(w) > 3 and w.endswith("e"):
+        w = w[:-1]
+    if len(w) > 3 and w[-1] == w[-2] and w[-1] not in "aeiouls":
+        w = w[:-1]
+    if len(w) > 3 and w.endswith("i"):
+        w = w[:-1] + "y"
+    return w
+
+
+def _same(a, b):
+    """One word in two forms: equal roots, or one root plus a derivational ending (read/readable)."""
+    if a == b:
+        return True
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    return len(short) >= 3 and long_.startswith(short) and long_[len(short):] in CUE_DERIV
+
+
+def _keys(text):
+    """(root, surface) for each content word, with _content's stop list and length rule."""
+    return [(_root(t), t) for t in re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?", text)
+            if _stem(t) not in CUE_STOP and len(_stem(t)) > 2]
+
+
+GENERIC_ROOTS = frozenset(_root(w) for w in CUE_GENERIC)
+
+
+def exclusive_cue(passage, right, wrongs):
+    """Issue text when a salient passage word appears in the right title and in no distractor."""
+    body = [r for r, _ in _keys(passage)]
+    opening = [r for r, _ in _keys(re.split(r"(?<=[.!?])\s+", passage.strip())[0])]
+    other = [r for o in wrongs for r, _ in _keys(o)]
+    hits, seen = [], set()
+    for word, surface in _keys(right):
+        if word in seen or word in GENERIC_ROOTS or any(_same(word, x) for x in other):
+            continue
+        seen.add(word)
+        count = sum(_same(word, x) for x in body)
+        if count and (count >= CUE_KEY_MIN or any(_same(word, x) for x in opening)):
+            hits.append(f"{surface}(본문 {count}회)")
+    if not hits:
+        return None
+    return (f"정답 제목에만 본문 핵심어 {', '.join(hits)}이(가) 있고 두 오답 제목에는 없습니다. "
+            "본문과 낱말만 맞춰 봐도 정답이 드러나니, 이 핵심어를 오답 제목에도 고르게 넣거나 정답 제목을 다른 말로 바꾸세요.")
+
+
+def cue_issue(level, passage, options, key, evidence):
+    """Surface-cue issue for cue level 1 (copy) or 2 (copy and keyword exclusivity)."""
+    right = options["ABC".index(key)]
+    found = level >= 1 and surface_cue(right, evidence)
+    if not found and level >= 2:
+        found = exclusive_cue(passage, right, [o for c, o in zip("ABC", options) if c != key])
+    return found or None
+
+
+def inspect(spec, units, prior=(), legacy=False, cues=0):
     """Unparseable shapes fail closed. Repairable issues carry stable item IDs.
 
     legacy=True re-reads editions made before answer lists existed (two-line keys).
-    cues=True adds the surface-cue rule; editions record whether they were made with it.
+    cues is the surface-cue level (0 none, 1 copy, 2 copy and keyword exclusivity); editions record theirs.
     """
     require(type(units) is list and len(units) == spec["count"])
     activity = (spec.get("origin") or {}).get("kind") == "activity"
@@ -302,15 +386,16 @@ def inspect(spec, units, prior=(), legacy=False, cues=False):
             if not parsed or parsed["title"] != lines["ABC".index(parsed["choice"])+1][3:]:
                 issues[k] = "정답 기호·제목·근거 예시·함께 인정·불인정 줄을 규격대로 쓰세요."
             else:
-                problem = _evidence_issue(passage, parsed) or (cues and surface_cue(parsed["title"], parsed["example"]))
+                problem = _evidence_issue(passage, parsed) or cue_issue(cues, passage, [v[3:] for v in lines[1:]],
+                                                                       parsed["choice"], parsed["example"])
                 if problem:
                     issues[k] = problem
         else:
             match = re.fullmatch(r"([ABC]) · ([^\n]+)\n근거 예시 · ([^\n]+)", t["answer"])
             if not match or match[2] != lines["ABC".index(match[1])+1][3:] or match[3] not in passage:
                 issues[k] = "정답 기호와 제목을 대조하고 본문의 근거 문장 전체를 정확히 인용하세요."
-            elif cues and surface_cue(match[2], match[3]):
-                issues[k] = surface_cue(match[2], match[3])
+            elif cue_issue(cues, passage, [v[3:] for v in lines[1:]], match[1], match[3]):
+                issues[k] = cue_issue(cues, passage, [v[3:] for v in lines[1:]], match[1], match[3])
         seen.add(norm)
     return issues
 
