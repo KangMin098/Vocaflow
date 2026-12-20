@@ -357,5 +357,52 @@ class Authoring(unittest.TestCase):
         self.assertEqual(seen, [True, True, False, False, False])
 
 
+class SurfaceCues(Base):
+    """2026-12-20: a right title copying its evidence sentence is a repairable structural issue."""
+
+    def test_rule_flags_copied_titles_only(self):
+        evidence = "Mina fixed the broken bike chain before the race."
+        self.assertIn("내용어 4개 중 4개", pipeline.surface_cue("Fixing the Broken Bike Chain", evidence))
+        self.assertIsNone(pipeline.surface_cue("A Quick Repair Saves the Day", evidence))
+        self.assertIsNone(pipeline.surface_cue("Chain", evidence))              # one content word is no cue
+
+    def copying(self, units):
+        def shape(data):
+            for row in data["tasks"].values():
+                if 1 in units:
+                    row["best"] = row["sentences"][0].rstrip(".")
+            units.discard(1)
+            return data
+        return shape
+
+    def test_copied_title_is_rewritten_before_review_and_edition_records_rule(self):
+        spec = {**SPEC, "count": 2}
+        engine = FakeEngine(spec, shape=self.copying({1}))
+        uid, folder, state = self.order(spec)
+        self.assertEqual(state["cues"], 1)
+        ar.produce(folder, state["run"], self.secret, engine, fake_render)
+        self.assertEqual(settle(folder, state, self.secret)["stage"], "awaiting")
+        writes = [c for c in engine.calls if c[0] == "write"]
+        self.assertEqual(writes[2:], [("write", 1, ["1-1", "1-2", "1-A", "1-B"])])  # all four copied → one repair
+        self.assertEqual(self.reviews(engine), {1: 1, 2: 1})                 # the copy never reached a reviewer
+        record = ar.READ(ar.run_path(folder, state["run"])/"result.json", self.secret)
+        self.assertEqual(record["cues"], 1)
+        ar.validate_result(folder, ar.read_state(folder, self.secret), self.secret)
+
+    def test_editions_made_before_the_rule_stay_valid(self):
+        spec = {**SPEC, "count": 1}
+        engine = FakeEngine(spec, shape=self.copying({1}))
+        unit, _ = engine.write(1, engine.plan()[0])
+        self.assertEqual(pipeline.inspect(spec, [unit]), {})
+        self.assertEqual(set(pipeline.inspect(spec, [unit], cues=True)), {"1-1", "1-2", "1-A", "1-B"})
+        record = {"units": [unit], "cues": 2}
+        with self.assertRaises(ValueError):
+            ar.validate_units(spec, record, ())
+
+    def test_writer_and_reviewer_are_told(self):
+        self.assertIn("표면 단서 금지", authoring._UNIT)
+        self.assertIn("표면 단서", pipeline.CUE_NOTE)
+
+
 if __name__ == "__main__":
     unittest.main()

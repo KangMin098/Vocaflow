@@ -224,8 +224,8 @@ class Gates(unittest.TestCase):
             return data
         engine = FakeEngine(SPEC, shape=shape)
         original = ar.inspect
-        def broken(spec, units, prior=(), legacy=False):            # first draft quotes a wrong key
-            found = original(spec, units, prior, legacy)
+        def broken(spec, units, prior=(), legacy=False, cues=False):  # first draft quotes a wrong key
+            found = original(spec, units, prior, legacy, cues)
             if engine.count == 1:
                 found["1-A"] = "정답 기호와 제목을 대조하고 본문의 근거 문장 전체를 정확히 인용하세요."
             return found

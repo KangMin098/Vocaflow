@@ -209,8 +209,8 @@ def only_why(n, before, after, items):
     return not header and set(found) == set(items) and all(f == {"why"} for f in found.values())
 
 
-def inspect_unit(spec, n, unit, prior):
-    found = inspect({**spec, "count": 1}, [unit], prior)
+def inspect_unit(spec, n, unit, prior, cues=False):
+    found = inspect({**spec, "count": 1}, [unit], prior, cues=cues)
     return {f"{n}-{k.split('-', 1)[1]}": v for k, v in found.items()}
 
 
@@ -222,6 +222,7 @@ def validate_result(folder, s, secret):
     units = record["units"]
     prior = passages(prior_units(s["spec"], secret))
     if record.get("format") == 3:
+        require(record.get("cues") == s.get("cues"))
         validate_units(s["spec"], record, prior)
     else:
         # Editions signed before answer lists existed keep their two-line keys valid.
@@ -237,7 +238,9 @@ def validate_units(spec, record, prior):
     explanation fixes made after it with a separate recheck each, and the volume
     passed one cross check on exactly these units."""
     units = record["units"]
-    require(not inspect(spec, units, prior))
+    # Editions made with the surface-cue rule record it; older ones stay valid without it.
+    require(record.get("cues") in (None, 1))
+    require(not inspect(spec, units, prior, cues=record.get("cues") == 1))
     verify_generation(record["plan"], record["planProof"])
     require(len(record["unitReviews"]) == spec["count"] == len(record["plan"]))
     sessions = set()
@@ -341,7 +344,7 @@ def request(actor, data):
             folder.mkdir()
             low, limit = estimate(spec["count"])
             s = dict(id=uid,owner=actor,created=now(),spec=spec,attempt=0,checked=0,total=4*spec["count"],
-                     elapsed=0,limit=limit,estimate=low,pipeline=3)
+                     elapsed=0,limit=limit,estimate=low,pipeline=3,cues=1)
             arrange(folder,s,secret)
             return public(s,actor,secret)
         uid = data["id"]
@@ -632,7 +635,7 @@ class Unit:
                 self.keep(found)
                 pending = {}
             self.mark("checking")
-            issues = s("inspect", lambda: inspect_unit(o.spec, n, self.content, o.prior))
+            issues = s("inspect", lambda: inspect_unit(o.spec, n, self.content, o.prior, o.cues))
             if issues:
                 self.note("구조 검사", issues)
                 pending = issues
@@ -713,6 +716,7 @@ class Order:
         self.state, self.work = state, run_path(folder, run)
         self.spec = spec_of(state["spec"])
         self.reworks = state.get("reworks", 0)
+        self.cues = state.get("cues") == 1
         self.prior = passages(prior_units(self.spec, secret))
         self.lock = threading.Lock()
         clock = folder/"timing.json"
@@ -807,7 +811,7 @@ class Order:
             contents = [u.content for u in self.units]
             # Volume cross check once all units are confirmed (design v2 §3-5).
             self.phase("cross", "모든 단원 확정 · 권 전체 중복·정답 누출·난도 흐름을 교차 검사합니다.")
-            holds = inspect(self.spec, contents, self.prior)
+            holds = inspect(self.spec, contents, self.prior, cues=self.cues)
             stage = "교차 구조"
             if not holds:
                 checked = orders("cross", lambda: dict(zip(("record", "holds"), self.engine.cross(contents))))
@@ -837,7 +841,7 @@ class Order:
         found = self.metrics(True)
         WRITE(self.work/"result.json", dict(job=self.state["id"], run=self.state["run"], spec=self.spec, units=contents,
               plan=self.plan, planProof=plan_proof, unitReviews=[u.entry for u in self.units], cross=final,
-              files=files, publication=False, roles=ROLES_3, grading="sets", format=3, metrics=found), self.secret)
+              files=files, publication=False, roles=ROLES_3, grading="sets", format=3, metrics=found, **({"cues": 1} if self.cues else {})), self.secret)
 
 
 def produce(folder, run, secret, engine, render):
