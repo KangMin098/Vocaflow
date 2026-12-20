@@ -83,6 +83,8 @@ import "@fontsource/space-mono/latin-400.css";
 import "@fontsource/space-mono/latin-700.css";
 // Admin 앱 스킨(DD-82) — 레퍼런스 앱의 InterVariable 은 Inter(OFL) 그대로다. 변수는 skins/admin-app.css 가 읽는다.
 import "@fontsource-variable/inter/wght.css";
+// 2026-12-20 리뉴얼 — 영어 단어 · 책 제목 · 숫자(가변 wght 200–800 = 기억의 단단함). 변수는 ./fonts.css `.vf-font-en`.
+import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "./fonts.css";
 
 /** html 에 붙는 변수 클래스(./fonts.css) — 이전 next/font 의 `.variable` 자리 */
@@ -94,6 +96,7 @@ const FONT_VARIABLE_CLASSES = [
   "vf-font-tines-sans",
   "vf-font-tines-serif",
   "vf-font-tines-mono",
+  "vf-font-en",
   "vf-font-admin-sans",
   "vf-font-admin-mono",
 ].join(" ");

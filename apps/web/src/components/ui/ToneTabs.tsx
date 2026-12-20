@@ -9,10 +9,19 @@
 
 'use client'
 
-import Image from 'next/image'
 import { useId, useRef, useState } from 'react'
 
-import { DEEP_CLASS, type Deep } from '@/lib/design/tone'
+import type { Deep } from '@/lib/design/tone'
+
+/** 탭 패널 면 — 진한 원색 대신 형광의 옅은 짝(위 글자 먹). 모듈 정체는 이름이 말한다. */
+const TONE_SURFACE: Record<Deep, string> = {
+  green: 'bg-hl-mint-soft',
+  orange: 'bg-hl-amber-soft',
+  magenta: 'bg-hl-pink-soft',
+  purple: 'bg-hl-soft',
+  ink: 'bg-hl-sky-soft',
+  charcoal: 'bg-hl-sky-soft',
+}
 
 export type ToneTab = {
   id: string
@@ -50,7 +59,13 @@ export function ToneTabs({ items, label, quiet = false }: { items: ToneTab[]; la
 
   return (
     <div>
-      <div role="tablist" aria-label={label} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      {/* 2026-12-20 리뉴얼(SPEC §3) — 알약 탭: 옅은 홈 안에 알약들, 고른 알약만 흰 면 + 굵게.
+          색만으로 선택을 알리지 않는다(면 + 굵기 + aria-selected). 탭의 그림(spot)은 그리지 않는다 — 제목이 머리다. */}
+      <div
+        role="tablist"
+        aria-label={label}
+        className="inline-flex max-w-full flex-wrap gap-1.5 rounded-pill bg-bg3 p-1.5"
+      >
         {items.map((t, i) => {
           const on = i === active
           return (
@@ -63,18 +78,15 @@ export function ToneTabs({ items, label, quiet = false }: { items: ToneTab[]; la
               aria-selected={on}
               aria-controls={`${base}-panel`}
               tabIndex={on ? 0 : -1}
+              title={t.summary}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKey(e, i)}
               data-shape="keep"
-              className={`${quiet && !on ? 'border border-[var(--bd)] bg-[var(--bg2)]' : DEEP_CLASS[t.tone]} relative flex min-h-[150px] flex-col overflow-hidden p-5 text-left text-[var(--t1)] transition-[filter] duration-[var(--dur-quick)] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] lg:min-h-[167px] ${
-                on ? 'rounded-t-[14px] rounded-b-none lg:-mb-2 lg:pb-7' : 'rounded-[14px]'
+              className={`inline-flex min-h-[44px] items-center rounded-pill px-5 font-display text-fs-15 text-[var(--t1)] transition-colors duration-[var(--dur-quick)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t1)] ${
+                on ? 'bg-bg2 font-bold' : `font-semibold ${quiet ? 'hover:bg-bg2/60' : 'hover:bg-bg2/70'}`
               }`}
             >
-              <span className={`font-serif text-[22px] leading-[1.15] ${on ? 'underline decoration-2 underline-offset-[6px]' : ''}`}>{t.label}</span>
-              <span className="mt-2 max-w-[22ch] break-keep font-body text-[14px] leading-[1.45]">{t.summary}</span>
-              {t.spot && (
-                <Image src={t.spot.startsWith('/') ? t.spot : `/illustrations/tines/${t.spot}.webp`} alt="" width={1328} height={1328} className="pointer-events-none mt-auto h-auto w-[112px] self-end select-none" />
-              )}
+              {t.label}
             </button>
           )
         })}
@@ -84,10 +96,9 @@ export function ToneTabs({ items, label, quiet = false }: { items: ToneTab[]; la
         id={`${base}-panel`}
         aria-labelledby={`${base}-tab-${cur.id}`}
         tabIndex={0}
-        className={`${DEEP_CLASS[cur.tone]} mt-2 rounded-[14px] p-6 text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] md:p-10 lg:mt-0 ${
-          active === 0 ? 'lg:rounded-tl-none' : active === items.length - 1 ? 'lg:rounded-tr-none' : ''
-        }`}
+        className={`${TONE_SURFACE[cur.tone]} mt-4 rounded-card p-6 text-hl-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t1)] md:p-10`}
       >
+        <p className="mb-4 break-keep font-display text-fs-15 text-hl-ink-2">{cur.summary}</p>
         {cur.panel}
       </div>
     </div>

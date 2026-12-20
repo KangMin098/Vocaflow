@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>서재</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F1}
+@keyframes mark{from{background-size:0 42%}}
+.mark{background:linear-gradient(#E3F35A,#E3F35A) no-repeat 0 86%/100% 42%;animation:mark .8s .35s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes settle{from{font-weight:200;letter-spacing:.03em}}
+.settle{animation:settle 1.2s .3s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.pop{animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+.grow{transform-origin:left;animation:grow .9s .4s cubic-bezier(.2,.8,.2,1) backwards}
+.hov:hover{background:#ECEEE7}
+.wt{transition:font-weight .55s cubic-bezier(.2,.8,.2,1)}
+.lift{transition:transform .2s,box-shadow .2s}.lift:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(20,23,26,.12)}
+@media (prefers-reduced-motion:reduce){.mark,.rise,.settle,.pop,.grow{animation:none}.lift,.wt{transition:none}}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #14171A; background: #F4F5F1; min-height: 100vh">
+<dc-import name="TopBar" active="library" peek="" hint-size="100%,68px"></dc-import>
+<main style="max-width: 1264px; margin: 0 auto; padding: 40px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 class="rise" style="margin: 0; font-size: 44px; line-height: 56px; font-weight: 700; letter-spacing: -0.03em">지금 <span class="mark">읽을 수 있는 책</span>부터</h1>
+<p class="rise" style="margin: 0; font-size: 17px; line-height: 26px; color: #4A5057; animation-delay: .08s">내 단계 V4에 맞춰 도서 802권을 다시 줄 세웠어요.</p>
+</div>
+<div role="tablist" aria-label="서가" class="rise" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 999px; background: #E9ECE4; animation-delay: .12s">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font: inherit; font-size: 15px; font-weight: 600; color: #14171A; cursor: pointer; background: {{t.bg}}">{{t.label}} <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 500; color: #4A5057">{{t.n}}</span></button>
+</sc-for>
+</div>
+</header>
+<a href="Session.dc.html" class="lift rise" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 32px; padding: 32px; border-radius: 28px; background: #14171A; color: #FFFFFF; text-decoration: none; animation-delay: .18s">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; font-weight: 600; color: #C8CEC2">읽던 책 · A2 · 3분 남음</div>
+<div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 64px; line-height: 64px; font-weight: 800; letter-spacing: -0.03em">The Soil</div>
+<div style="font-size: 15px; color: #C8CEC2">Shannon David</div>
+<div aria-hidden="true" style="margin-top: auto; height: 10px; border-radius: 5px; background: #3A4047"><div class="grow" style="width: 62%; height: 10px; border-radius: 5px; background: #E3F35A"></div></div>
+<div style="display: flex; align-items: center; gap: 16px"><span style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; background: #E3F35A; color: #14171A; font-size: 16px; font-weight: 700">이어 읽기 <span aria-hidden="true">→</span></span><span style="font-size: 15px; color: #C8CEC2">62% 읽음</span></div>
+</div>
+<div style="padding: 28px; border-radius: 20px; background: #FFFFFF; color: #14171A; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #4A5057">멈춘 곳</div>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; line-height: 40px; font-weight: 400; letter-spacing: -0.01em">Dark <span style="font-weight: 800; background: #9FE8C8; padding: 0 4px; border-radius: 4px">soil</span> holds water longer than sand, so every <span style="font-weight: 300; background: #A6D6FF; padding: 0 4px; border-radius: 4px">seedling</span> finds the <span style="font-weight: 380; background: #FFB3CF; padding: 0 4px; border-radius: 4px">moisture</span> it needs.</p>
+<div style="font-size: 13px; line-height: 20px; color: #4A5057">모아 둔 단어는 책 안에서도 기억 상태의 색과 굵기로 보여요.</div>
+</div>
+</a>
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em">새로 들어온 책</h2>
+<div role="group" aria-label="수준" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{l.sel}}" onClick="{{l.pick}}" style="height: 44px; min-width: 52px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid {{l.bd}}; background: {{l.bg}}; color: {{l.fg}}">{{l.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px">
+<sc-for list="{{books}}" as="b" hint-placeholder-count="4">
+<a href="Session.dc.html" class="lift rise" style="display: flex; flex-direction: column; gap: 14px; padding: 14px 14px 18px; border-radius: 24px; background: #FFFFFF; border: 1px solid #DDE0DA; color: #14171A; text-decoration: none; animation-delay: {{b.delay}}">
+<div aria-hidden="true" style="aspect-ratio: 4 / 5; border-radius: 14px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; background: {{b.c}}">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 600">{{b.level}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; line-height: 36px; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance">{{b.title}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 0 6px">
+<div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; line-height: 24px; font-weight: 600">{{b.title}}</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #4A5057"><span>{{b.by}}</span><span style="white-space: nowrap">{{b.min}}분이면 읽어요</span></div>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'books', level: 'A2' }; }
+  renderVals() {
+    const tabs = [['books','도서','802'],['texts','글','607'],['decks','단어장','40'],['textbooks','교재',''],['comics','만화',''],['mine','내 책장','']].map(([k, label, n]) => ({ label, n, sel: k === this.state.tab ? 'true' : 'false', bg: k === this.state.tab ? '#FFFFFF' : 'transparent', pick: () => this.setState({ tab: k }) }));
+    const levels = ['전체','A1','A2','B1','B2','C1'].map((label) => { const on = label === this.state.level; return { label, sel: on ? 'true' : 'false', bg: on ? '#14171A' : '#FFFFFF', fg: on ? '#FFFFFF' : '#14171A', bd: on ? '#14171A' : '#C9CEC3', pick: () => this.setState({ level: label }) }; });
+    const books = [
+      { title: 'Emotions come and go', by: 'Mimi Werna', level: 'A2', min: 2, c: '#FFB3CF' },
+      { title: 'The Soil', by: 'Shannon David', level: 'A2', min: 1, c: '#9FE8C8' },
+      { title: 'The Day All Colours Disappeared', by: 'Nondlela Mthimkhulu', level: 'A2', min: 3, c: '#A6D6FF' },
+      { title: 'Waters of Mulunguzi River', by: 'Zomba Library Reading Group', level: 'A2', min: 2, c: '#FFD27A' }
+    ].map((b, i) => ({ ...b, delay: (0.24 + i * 0.06) + 's' }));
+    return { tabs, levels, books };
+  }
+}
+</script>
+</body>
+</html>

@@ -24,6 +24,24 @@ const config: Config = {
         "p-light": "var(--p-light)",
         "p-dark": "var(--p-dark)",
         ti: "var(--ti)",
+        // ── 2026-12-20 리뉴얼 — 형광(글자 뒤 면) · 옅은 짝 · 형광 위 먹 · 남은 칸 ──
+        hl: "var(--hl)",
+        "hl-mint": "var(--hl-mint)",
+        "hl-amber": "var(--hl-amber)",
+        "hl-pink": "var(--hl-pink)",
+        "hl-sky": "var(--hl-sky)",
+        "hl-soft": "var(--hl-soft)",
+        "hl-mint-soft": "var(--hl-mint-soft)",
+        "hl-amber-soft": "var(--hl-amber-soft)",
+        "hl-pink-soft": "var(--hl-pink-soft)",
+        "hl-sky-soft": "var(--hl-sky-soft)",
+        "hl-ink": "var(--hl-ink)",
+        "hl-ink-2": "var(--hl-ink-2)",
+        "hl-mint-rest": "var(--hl-mint-rest)",
+        "hl-amber-rest": "var(--hl-amber-rest)",
+        "hl-pink-rest": "var(--hl-pink-rest)",
+        "hl-sky-rest": "var(--hl-sky-rest)",
+        "on-p": "var(--on-p)",
         bde: "var(--bde)",
         accent: "var(--accent)",
         "accent-hover": "var(--accent-hover)",
@@ -161,6 +179,8 @@ const config: Config = {
           "system-ui",
           "sans-serif",
         ],
+        // en: 영어 단어 · 책 제목 · 숫자(2026-12-20 리뉴얼). 굵기 축 200–800 = 기억의 단단함.
+        en: ["var(--font-en)", "var(--font-display)", "IBM Plex Sans KR", "system-ui", "sans-serif"],
         // english: 영어 원문 전용 — 한글이 섞이면 안 되는 자리(지문·예문)라 Hahmlet 를 넣지 않는다.
         english: ["var(--font-serif)", "Lora", "Iowan Old Style", "Georgia", "serif"],
         serif: ["var(--font-serif)", "var(--font-ko-display)", "Lora", "Hahmlet", "serif"],
@@ -224,8 +244,24 @@ const config: Config = {
         soft: "var(--sh-soft)",
         drop: "var(--sh-drop)",
         overlay: "var(--sh-overlay)",
+        // 2026-12-20 리뉴얼 — 그림자 둘(뜬 패널 · hover)
+        panel: "var(--sh-panel)",
+        hover: "var(--sh-hover)",
       },
 
+      // 2026-12-20 리뉴얼 — 타입 스케일 8단계 + 표시용 둘(56 · 120). `text-fs-15` 꼴로 쓴다(임의 text-[Npx] 대신).
+      fontSize: {
+        "fs-12": "var(--fs-12)",
+        "fs-13": "var(--fs-13)",
+        "fs-15": "var(--fs-15)",
+        "fs-17": "var(--fs-17)",
+        "fs-20": "var(--fs-20)",
+        "fs-24": "var(--fs-24)",
+        "fs-32": "var(--fs-32)",
+        "fs-44": "var(--fs-44)",
+        "fs-56": "var(--fs-56)",
+        "fs-120": "var(--fs-120)",
+      },
       borderRadius: {
         // ─── v07 「주묵 판면」 — Tailwind 기본 반경도 토큰 램프로 끌어온다 ───
         //  ⚠️ 실측 2026-09-16: 토큰(`--r-*`)을 2~8px 로 내렸는데도 화면에 **12px 이 남아 있었다**.
@@ -255,6 +291,11 @@ const config: Config = {
         "ios-3xl": "var(--r-ios-3xl)",
         "ios-modal": "var(--r-ios-modal)",
         "ios-pill": "var(--r-ios-pill)",
+        // 2026-12-20 리뉴얼 — 카드 24 · 작은 카드 16 · 알약 · 표지 14
+        card: "var(--r-card)",
+        "card-sm": "var(--r-card-sm)",
+        pill: "var(--r-pill)",
+        cover: "var(--r-cover)",
       },
 
       transitionTimingFunction: {

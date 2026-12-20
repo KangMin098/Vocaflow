@@ -1459,3 +1459,40 @@ body.studying .sidebar:hover { opacity: 1; }
 /* 시차만은 **끈다** — 스크롤 위치에 묶인 값이라 「어느 시각」이 없다.
    `animation: none` 이면 fill 도 사라져 요소가 offset 0 으로 돌아간다(transform 을 직접 손대지 않는다). */
 [data-motion-freeze] .vf-parallax { animation: none !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-20 리뉴얼 「형광펜과 글자 굵기」 — 모션 일곱(SPEC §3 · packages/design-tokens/src/motion.ts `marks`)
+
+   움직임은 「표시가 남는 순간」에만 — 형광이 그어지고(mark), 단어가 제 굵기로 자리 잡고(settle),
+   답한 단어가 굵어진다(thicken). 장식 반복(떠다니기 · 숨쉬기 · 마퀴)은 여기 없다.
+   ⚠️ 끝 상태가 기본 스타일이고 keyframes 는 `from` 만 갖는다 — 줄이기(§4.4 전역 규칙 ·
+   data-reduced-motion)에서 애니메이션이 꺼지면 그대로 끝 상태가 보인다.
+   ══════════════════════════════════════════════════════════════ */
+@keyframes hl-mark { from { background-size: 0 var(--hl-band, 42%); } }
+@keyframes hl-settle { from { font-weight: 200; letter-spacing: .03em; } }
+@keyframes hl-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes hl-pop { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes hl-grow { from { transform: scaleX(0); } }
+
+/* 형광 밑칠 — 먹 글자 아래 42% 높이의 면. 글자를 칠하지 않는다. */
+.hl-mark {
+  background: linear-gradient(var(--hl-mark-color, var(--hl)), var(--hl-mark-color, var(--hl))) no-repeat 0 86% / 100% var(--hl-band, 42%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: hl-mark var(--dur-mark) var(--ease-mark) var(--mark-delay, .35s) backwards;
+}
+.hl-settle { animation: hl-settle var(--dur-settle) var(--ease-mark) var(--settle-delay, .3s) backwards; }
+/* 차례로 올라오기 — 부모가 --i(0,1,2…)를 준다 */
+.hl-rise { animation: hl-rise var(--dur-rise) var(--ease-mark) calc(var(--i, 0) * var(--rise-step)) backwards; }
+.hl-pop { animation: hl-pop var(--dur-pop) var(--ease-mark); }
+.hl-grow { transform-origin: left center; animation: hl-grow var(--dur-grow) var(--ease-mark) var(--grow-delay, .4s) backwards; }
+.hl-thicken { transition: font-weight var(--dur-thicken) var(--ease-mark); }
+.hl-lift { transition: transform var(--dur-lift) var(--ease-mark), box-shadow var(--dur-lift) var(--ease-mark); }
+.hl-lift:hover { transform: translateY(-4px); box-shadow: var(--sh-hover); }
+@media (prefers-reduced-motion: reduce) {
+  .hl-mark, .hl-settle, .hl-rise, .hl-pop, .hl-grow { animation: none; }
+  .hl-thicken, .hl-lift { transition: none; }
+  .hl-lift:hover { transform: none; }
+}
+:root[data-reduced-motion="on"] :is(.hl-mark, .hl-settle, .hl-rise, .hl-pop, .hl-grow) { animation: none; }
+:root[data-reduced-motion="on"] :is(.hl-thicken, .hl-lift) { transition: none; }

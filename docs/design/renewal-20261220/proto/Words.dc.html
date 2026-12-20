@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>단어</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F1}
+@keyframes mark{from{background-size:0 42%}}
+.mark{background:linear-gradient(#E3F35A,#E3F35A) no-repeat 0 86%/100% 42%;animation:mark .8s .35s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes settle{from{font-weight:200;letter-spacing:.03em}}
+.settle{animation:settle 1.2s .3s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.pop{animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+.grow{transform-origin:left;animation:grow .9s .4s cubic-bezier(.2,.8,.2,1) backwards}
+.hov:hover{background:#ECEEE7}
+.wt{transition:font-weight .55s cubic-bezier(.2,.8,.2,1)}
+.lift{transition:transform .2s,box-shadow .2s}.lift:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(20,23,26,.12)}
+@media (prefers-reduced-motion:reduce){.mark,.rise,.settle,.pop,.grow{animation:none}.lift,.wt{transition:none}}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #14171A; background: #F4F5F1; min-height: 100vh">
+<dc-import name="TopBar" active="words" peek="" hint-size="100%,68px"></dc-import>
+<main style="max-width: 1264px; margin: 0 auto; padding: 40px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 class="rise" style="margin: 0; font-size: 44px; line-height: 56px; font-weight: 700; letter-spacing: -0.03em">내 단어 <span class="mark" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">248</span></h1>
+<p class="rise" style="margin: 0; font-size: 17px; line-height: 26px; color: #4A5057; animation-delay: .08s">복습할수록 글자가 굵어져요. 굵은 단어는 오래 남는 단어예요.</p>
+</div>
+<a href="Session.dc.html" class="rise" style="display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; background: #14171A; color: #FFFFFF; font-size: 17px; font-weight: 600; text-decoration: none; animation-delay: .12s">오늘 12개 복습 시작<span aria-hidden="true">→</span></a>
+</header>
+<section class="rise" style="padding: 24px; border-radius: 24px; background: #FFFFFF; border: 1px solid #DDE0DA; display: flex; flex-direction: column; gap: 16px; animation-delay: .16s">
+<div aria-hidden="true" class="grow" style="display: flex; gap: 6px; height: 28px">
+<span style="flex: 96; border-radius: 8px; background: #9FE8C8"></span><span style="flex: 71; border-radius: 8px; background: #FFD27A"></span><span style="flex: 33; border-radius: 8px; background: #FFB3CF"></span><span style="flex: 48; border-radius: 8px; background: #A6D6FF"></span>
+</div>
+<div role="group" aria-label="기억 상태로 고르기" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{f.sel}}" onClick="{{f.pick}}" style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; color: #14171A; cursor: pointer; background: #FFFFFF; border: 2px solid {{f.bd}}">
+<span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 4px; background: {{f.c}}"></span>
+<span>{{f.label}}</span>
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: {{f.wght}}">{{f.n}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+<sc-for list="{{words}}" as="w" hint-placeholder-count="8">
+<a href="Session.dc.html" class="lift" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 20px; background: #FFFFFF; border: 1px solid #DDE0DA; color: #14171A; text-decoration: none">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: {{w.c}}">{{w.state}}</span>
+<span style="font-size: 13px; color: #4A5057">{{w.next}}</span>
+</div>
+<div class="settle" style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; line-height: 60px; letter-spacing: -0.02em; font-weight: {{w.wght}}">{{w.en}}</div>
+<div style="font-size: 17px; line-height: 24px">{{w.ko}}</div>
+<div style="font-size: 13px; color: #4A5057">{{w.from}}에서 만남</div>
+</a>
+</sc-for>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":810}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all' }; }
+  renderVals() {
+    const C = { firm: '#9FE8C8', shaky: '#FFD27A', faint: '#FFB3CF', fresh: '#A6D6FF' };
+    const L = { firm: '단단함', shaky: '흔들림', faint: '흐릿함', fresh: '새 단어' };
+    const all = [
+      ['soil','흙, 토양','firm',800,'2주 뒤'], ['root','뿌리','firm',740,'9일 뒤'], ['harvest','수확하다','shaky',560,'오늘'], ['nutrient','영양분','shaky',500,'오늘'],
+      ['fertile','기름진, 비옥한','shaky',460,'내일'], ['moisture','수분, 습기','faint',340,'오늘'], ['decay','썩다, 부패','faint',300,'오늘'], ['seedling','묘목, 모종','fresh',220,'오늘 처음']
+    ].map(([en, ko, s, wght, next]) => ({ en, ko, s, wght, next: '다음 복습 · ' + next, state: L[s], c: C[s], from: 'The Soil' }));
+    const cur = this.state.f;
+    const filters = [['all','전체','248','#14171A',700],['firm',L.firm,'96',C.firm,800],['shaky',L.shaky,'71',C.shaky,560],['faint',L.faint,'33',C.faint,340],['fresh',L.fresh,'48',C.fresh,220]].map(([k, label, n, c, wght]) => ({ label, n, c, wght, sel: k === cur ? 'true' : 'false', bd: k === cur ? '#14171A' : '#DDE0DA', pick: () => this.setState({ f: k }) }));
+    return { filters, words: cur === 'all' ? all : all.filter((w) => w.s === cur) };
+  }
+}
+</script>
+</body>
+</html>

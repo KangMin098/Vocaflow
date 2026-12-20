@@ -1,332 +1,246 @@
 /* packages/design-tokens/src/skins/learner-pc.css */
-/* 2026-10-31: measured tines.com home, Library, University, Security and demo form.
-   (2026-12-14) 글자는 중립 먹으로 바꿨다 — 아래 --t1~--t4 주석. 면 · 행동 색의 P3 값은 그대로 둔다.
-   This PC overlay also reaches body portals. CSAT uses its separate 3B reference. */
+/* 2026-12-20 리뉴얼 「형광펜과 글자 굵기」 — docs/design/renewal-20261220/SPEC.md §3 값으로 교체했다.
+   Tines 크림·보라 언어는 학습자 화면에서 끝낸다(SPEC 머리 · DESIGN.md §0). 이 파일은 tines.css 의
+   값을 읽지 않는다 — 학습자 표식이 있는 화면의 색·서체·모서리는 전부 여기서 정해진다.
+   켜지는 곳: LearnerColorScope 가 표식([data-learner-pc-color])을 그리는 학습자 경로(모든 폭).
+   CSAT(3B) · Admin · Play 는 표식이 없어 이 값이 닿지 않는다. */
+
+:root[data-skin="tines"]:has([data-learner-pc-color]) {
+  /* ── 지면 · 글자 · 선 ── */
+  --bg: #F4F5F1;
+  --bg2: #FFFFFF;
+  --bg3: #ECEEE7;
+  --canvas: var(--bg);
+  --ti: var(--bg);
+  --t1: #14171A;
+  --t2: #4A5057;
+  --t3: #646A71;
+  --t4: color-mix(in srgb, #14171A 18%, transparent);
+  --bd: #DDE0DA;
+  --bd-input: #C9CEC3;
+  --bd-strong: #C9CEC3;
+  --bdf: #14171A;
+
+  /* ── 행동 · 강조 — 보라를 지우고 먹색으로 잇는다. 주 버튼은 먹색 알약 하나. ── */
+  --p: var(--t1);
+  --p-hover: #2B3035;
+  --p-light: var(--bg3);
+  --p-dark: var(--t1);
+  --on-p: #FFFFFF;
+  --on-p-tint: var(--t1);
+  --ju: var(--t1);
+  --ju-ink: var(--t1);
+  --ju-light: var(--hl-soft);
+  --ju-wash: color-mix(in srgb, var(--hl) 45%, transparent);
+  --on-ju: #FFFFFF;
+  --accent-plum: var(--t1);
+  --chip-cover-ink: var(--t1);
+  --chip-cover-brand: var(--t1);
+
+  /* ── 옛 틴트 이름은 형광의 옅은 짝으로 별칭만 남긴다. 위 글자는 언제나 먹. ── */
+  --tint-lavender: var(--hl-soft);
+  --tint-green: var(--hl-mint-soft);
+  --tint-peach: var(--hl-amber-soft);
+  --tint-yellow: var(--hl-soft);
+  --tint-pink: var(--hl-pink-soft);
+  --tint-teal: var(--hl-sky-soft);
+  --tint-lavender-ink: var(--hl-ink);
+  --tint-green-ink: var(--hl-ink);
+  --tint-peach-ink: var(--hl-ink);
+  --tint-yellow-ink: var(--hl-ink);
+  --tint-pink-ink: var(--hl-ink);
+  --tint-teal-ink: var(--hl-ink);
+  /* 진한 면 — 먹 하나(「이어 읽기」 띠 · 끝 화면). 위 글자는 지면색. */
+  --deep-purple: #14171A;
+  --deep-ink: #14171A;
+  --deep-charcoal: #14171A;
+  --deep-green: #14171A;
+  --deep-orange: #14171A;
+  --deep-magenta: #14171A;
+  --on-deep: #F4F5F1;
+
+  /* ── 서체 — 한국어 UI·본문 IBM Plex Sans KR, 영어 단어·책 제목·숫자 Bricolage(--font-en · fonts.css).
+        --font-serif 는 읽기 본문(Lora)이 쓰므로 바꾸지 않는다(SPEC §3 「독서 화면 글꼴 유지」). ── */
+  --font-display: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+
+  /* ── 모서리 · 그림자 ── */
+  --r-lg: 12px;
+  --r-xl: var(--r-cover);
+  --r-2xl: var(--r-card);
+  --sh-float: var(--sh-panel);
+  --sh-soft: none;
+  --dialog-backdrop: color-mix(in srgb, var(--bg) 72%, transparent);
+  --dialog-blur: 6px;
+
+  /* ── 구역 면 — 이전 팔레트 회전 대신 중립 하나. 구역 색은 형광 면이 맡는다. ── */
+  --area-ink: var(--t1);
+  --area-tint: var(--bg3);
+  --area-surface: var(--bg3);
+  --learner-text: var(--t1);
+  --learner-meta: var(--t2);
+  --learner-line: var(--bd);
+  --learner-popup-bg: var(--bg2);
+  --learner-popup-ink: var(--t1);
+  --learner-popup-copy: var(--t2);
+  --learner-popup-border: var(--bd);
+  --learner-popup-shadow: var(--sh-panel);
+  --learner-brief-surface: #14171A;
+  --learner-brief-accent: var(--hl);
+}
+
+:root[data-skin="tines"][data-theme="dark"]:has([data-learner-pc-color]) {
+  --bg: #14171A;
+  --bg2: #1D2126;
+  --bg3: #262B31;
+  --t1: #F4F5F1;
+  --t2: #C8CEC2;
+  --t3: #9AA1A8;
+  --t4: color-mix(in srgb, #F4F5F1 18%, transparent);
+  --bd: #30363D;
+  --bd-input: #4A5158;
+  --bd-strong: #4A5158;
+  --bdf: #F4F5F1;
+  /* 어두운 면 위의 주 버튼은 형광 채움 — 위 글자는 먹 */
+  --p: var(--hl);
+  --p-hover: #EEF88A;
+  --p-light: var(--bg3);
+  --p-dark: var(--hl);
+  --on-p: #14171A;
+  --on-p-tint: var(--t1);
+  --ju: var(--t1);
+  --ju-ink: var(--t1);
+  --ju-light: var(--bg3);
+  --ju-wash: color-mix(in srgb, var(--hl) 22%, transparent);
+  --on-ju: #14171A;
+  --deep-purple: #262B31;
+  --deep-ink: #262B31;
+  --deep-charcoal: #262B31;
+  --deep-green: #262B31;
+  --deep-orange: #262B31;
+  --deep-magenta: #262B31;
+  --on-deep: #F4F5F1;
+  --learner-brief-surface: #262B31;
+}
+
+/* 제목은 먹 — 면 위 제목도 같은 먹(형광 위 글자는 언제나 --hl-ink). */
+:root:has([data-learner-pc-color]):not(:has([data-learner-pc-mode="game"])) h1:not(:where([class*="tone-"] *)) { color: var(--t1); }
+:root:has([data-learner-pc-color]) [data-dialog-title]:not(:where([class*="tone-"] *)) { color: var(--t1); }
+/* 형광 면 위에서는 상속 글자색도 먹으로 다시 계산한다(사용자 지정 속성만으로는 조상 color 가 안 바뀐다). */
+:root:has([data-learner-pc-color]) :is(.tone-lavender, .tone-green, .tone-peach, .tone-yellow, .tone-pink, .tone-teal) {
+  --t1: var(--hl-ink); --t2: var(--hl-ink-2); --t3: var(--hl-ink-2);
+  color: var(--hl-ink);
+}
+:root:has([data-learner-pc-color]) :is(.tone-deep-purple, .tone-deep-green, .tone-deep-orange, .tone-deep-magenta, .tone-deep-ink, .tone-deep-charcoal) {
+  --t1: var(--on-deep); --t2: color-mix(in srgb, var(--on-deep) 78%, transparent); --t3: var(--t2);
+  color: var(--on-deep);
+}
+
+/* 떠 있는 것(검색 · 메뉴 · 팝오버 · 토스트) — 흰 면 + 선 + 뜬 그림자 하나. */
+:root:has([data-learner-pc-color]) [data-learner-popup-backdrop] {
+  background: var(--dialog-backdrop);
+  backdrop-filter: blur(var(--dialog-blur));
+}
+:root:has([data-learner-pc-color]) :is([data-learner-popup-surface], .vf-popover-menu, .vf-popover-card, [data-learner-toast]) {
+  --bg: var(--learner-popup-bg);
+  --t1: var(--learner-popup-ink);
+  --t2: var(--learner-popup-copy);
+  --t3: var(--t2);
+  --bd: var(--learner-popup-border);
+  --ju-ink: var(--t1);
+  background: var(--bg);
+  color: var(--t1);
+  border-color: var(--bd);
+  box-shadow: var(--learner-popup-shadow);
+}
+:root:has([data-learner-pc-color]) [data-learner-toast] { border: 1px solid var(--bd); }
+:root:has([data-learner-pc-color]) [data-learner-toast="success"] { border-left-color: var(--success); }
+:root:has([data-learner-pc-color]) [data-learner-toast="error"] { border-left-color: var(--error); }
+:root:has([data-learner-pc-color]) [data-learner-toast="info"] { border-left-color: var(--info); }
+:root:has([data-learner-pc-color]) [data-learner-toast="warning"] { border-left-color: var(--warning); }
+:root:has([data-learner-pc-color]) [data-learner-tooltip="default"] {
+  background: var(--t1);
+  color: var(--bg);
+  box-shadow: var(--sh-panel);
+}
+:root:has([data-learner-pc-color]) [data-search-overlay] { background: var(--dialog-backdrop); backdrop-filter: blur(var(--dialog-blur)); }
+:root:has([data-learner-pc-color]) [data-search-panel] {
+  background: var(--bg2); color: var(--t1); border-radius: var(--r-card);
+  border-color: var(--bd); box-shadow: var(--sh-panel); backdrop-filter: none;
+}
+:root:has([data-learner-pc-color]) [data-search-input-row] { background: var(--bg2); }
+:root:has([data-learner-pc-color]) [data-learner-brief-mark] {
+  background: var(--learner-brief-surface) !important;
+  border-color: var(--learner-popup-border) !important;
+}
+:root:has([data-learner-pc-color]) [data-image-lightbox] { background: color-mix(in srgb, #14171A 90%, transparent); }
+:root:has([data-learner-pc-color]) [data-image-lightbox] > button {
+  width: 44px; height: 44px; background: var(--learner-popup-bg); color: var(--learner-popup-ink); --tw-ring-color: var(--t1);
+}
+:root:has([data-learner-pc-color]) [data-image-lightbox] > p { color: #F4F5F1; }
+
+/* 근거 찾기 판(.bf-stage) — 보라 판 대신 먹 판 + 형광 선택. 구조는 그대로. */
+:root:has([data-learner-pc-color]) .bf-stage {
+  background: #14171A; color: #F4F5F1;
+  border-color: color-mix(in srgb, #F4F5F1 14%, transparent);
+}
+:root:has([data-learner-pc-color]) .bf-stage :is(.bb, .bb-prompt, .bb-doc, .bb-ev-col, .bf-trial-box, .bf-type-in) { background: #1D2126; }
+:root:has([data-learner-pc-color]) .bf-stage :is(.bf-sec-title, .bf-sec-note, .bf-fig-cap, .bf-trial-title, .bf-trial-msg, .bf-type-in, .bb-prompt-label, .bb-prompt-value, .bb-prompt-note, .bb-head, .bb-doc-row dt, .bb-doc-row dd, .bb-tile-sub, .bb-ch-line) { color: #F4F5F1; }
+:root:has([data-learner-pc-color]) .bf-stage :is(.bb-tile, .bb-ch):not([data-state="good"], [data-state="bad"], [data-tone="danger"]) {
+  background: #262B31; color: #F4F5F1;
+  border-color: color-mix(in srgb, #F4F5F1 20%, transparent);
+}
+:root:has([data-learner-pc-color]) .bf-stage :is(.bb-tile, .bb-ch)[data-state="on"] {
+  background: var(--hl); color: var(--hl-ink); border-color: var(--hl);
+}
+
+/* 게임 판 — 기하는 그대로, 분위기 칠만 지면으로. */
+:root:has([data-learner-pc-mode="game"]) .gk-root { --combo: var(--t1); --streak: var(--t1); }
+:root:has([data-learner-pc-mode="game"]) .gk-atmos-grad { background: var(--bg); }
+:root:has([data-learner-pc-mode="game"]) .gk-atmos-glow { background: var(--hl-soft); opacity: .25; }
+:root:has([data-learner-pc-mode="game"]) .gk-atmos-vig { box-shadow: none; }
+
+/* 활동 · 자료 정체 — 이전 6색 회전은 형광의 옅은 짝으로. 위 글자는 먹. */
+[data-learner-tone="lavender"] { --learning-surface: var(--hl-soft); }
+[data-learner-tone="green"] { --learning-surface: var(--hl-mint-soft); }
+[data-learner-tone="peach"] { --learning-surface: var(--hl-amber-soft); }
+[data-learner-tone="yellow"] { --learning-surface: var(--hl-soft); }
+[data-learner-tone="pink"] { --learning-surface: var(--hl-pink-soft); }
+[data-learner-tone="teal"] { --learning-surface: var(--hl-sky-soft); }
+:root:has([data-learner-pc-color]) [data-learner-tone] {
+  --learning-ink: var(--hl-ink);
+  --t1: var(--hl-ink);
+  --t2: var(--hl-ink-2);
+  --t3: var(--hl-ink-2);
+  --bd: color-mix(in srgb, var(--hl-ink) 12%, transparent);
+  background: var(--learning-surface);
+  color: var(--t1);
+}
+:root:has([data-learner-pc-color]) [data-learning-material="article"] {
+  --t1: var(--hl-ink); --t2: var(--hl-ink-2); --t3: var(--hl-ink-2);
+  background: var(--hl-amber-soft); color: var(--t1); background-image: none;
+}
+:root:has([data-learner-pc-color]) [data-learner-facet] :is(h2, [data-facet-label]) { color: var(--t1); }
+:root:has([data-learner-pc-color]) [data-learner-stage]:not([aria-current="step"]) { background: var(--bg2); }
+:root:has([data-learner-pc-color]) [data-learner-stage] { border-color: var(--bd); }
+:root:has([data-learner-pc-color]) [data-learner-stage][aria-current="step"] { border-color: var(--t1); --tw-ring-color: var(--t1); background: var(--hl-soft); }
+
+/* 단어장 회전 묶음 · 이미지 상자 */
+:root:has([data-learner-pc-color]) [data-vocab-carousel] { --vocab-category-tint: var(--hl-pink-soft); --vocab-category-ink: var(--hl-ink); }
+:root:has([data-learner-pc-color]) [data-vocab-carousel] :is(h2, p) { color: var(--t1); }
+:root:has([data-learner-pc-color]) [data-vocab-action] { background: var(--p); color: var(--on-p); border-radius: var(--r-pill); }
+:root:has([data-learner-pc-color]) [data-vocab-action]:hover { background: var(--p-hover); }
+:root:has([data-learner-pc-color]) [data-vocab-preview] { background: var(--bg3); color: var(--t1); border-radius: var(--r-pill); }
+
 @media screen and (min-width: 1024px) {
-  :root[data-skin="tines"]:has([data-learner-pc-color="tines"]) {
-    --tines-purple-5: color(display-p3 .9191 .9094 .9823);
-    --tines-purple-10: color(display-p3 .8552 .843 .9926);
-    --tines-purple-15: color(display-p3 .7908 .7766 1);
-    --tines-purple-20: color(display-p3 .728 .7102 1);
-    --tines-purple-50: color(display-p3 .4583 .3429 .848);
-    --tines-purple-55: color(display-p3 .4203 .3017 .7863);
-    --tines-purple-60: color(display-p3 .3827 .2622 .7236);
-    --tines-purple-65: color(display-p3 .3454 .2253 .6586);
-    --tines-purple-70: color(display-p3 .3082 .192 .5906);
-    --tines-cream: #fcf9f5;
-    --p: var(--tines-purple-70);
-    --p-hover: var(--tines-purple-60);
-    --p-light: var(--tines-purple-5);
-    --p-dark: var(--tines-purple-70);
-    --on-p: var(--tines-cream);
-    --on-p-tint: var(--tines-purple-65);
-    --ju: var(--tines-purple-55);
-    --ju-light: var(--tines-purple-5);
-    --ju-wash: color-mix(in srgb, var(--tines-purple-55) 13%, transparent);
-    --on-ju: var(--tines-cream);
-    /* 2026-12-14 사용자 결정 · 벤치마크 4~8회차 3인 공통: 글자까지 보라면 「보라 하나가 모든 역할」이 된다.
-       글자는 중립 먹(살짝 보랏빛 회색), 보라는 행동(--p)·선택·브랜드에만. tines 를 근거로 되돌리지 않는다. */
-    --t1: #1f1b2b;
-    --t2: #4f4a5c;
-    --t3: #625d70;
-    --t4: color-mix(in srgb, #4f4a5c 20%, transparent);
-    /* 2026-12-17 두 명 채점 공통: 모든 카드·알약의 연보라 1px 테두리 = 기본 템플릿 인상. 선은 먹 기반 중립, 보라는 행동에만. */
-    --bd: color-mix(in srgb, #1f1b2b 11%, transparent);
-    --bd-input: color-mix(in srgb, #1f1b2b 22%, transparent);
-    --bd-strong: color-mix(in srgb, #1f1b2b 20%, transparent);
-    --tint-lavender: var(--tines-purple-5);
-    --tint-lavender-ink: var(--tines-purple-65);
-    --tint-green: color(display-p3 .8767 .9214 .8862);
-    --tint-green-ink: color(display-p3 0 .3565 .219);
-    --tint-peach: color(display-p3 .9833 .8834 .8064);
-    --tint-peach-ink: color(display-p3 .498 .2115 .1111);
-    --tint-pink: color(display-p3 .9751 .8875 .9121);
-    --tint-pink-ink: color(display-p3 .5302 .2122 .3733);
-    --tint-teal: color(display-p3 .8417 .9497 .93);
-    --tint-teal-ink: color(display-p3 0 .3461 .3529);
-    --tint-yellow: color(display-p3 .9894 .918 .8083);
-    --tint-yellow-ink: color(display-p3 .4767 .3036 .1367);
-    --deep-purple: var(--tines-purple-55);
-    --deep-ink: color(display-p3 .2329 .1436 .4384);
-    --deep-green: color(display-p3 0 .4901 .3084);
-    --deep-orange: color(display-p3 .7212 .3264 .1443);
-    --deep-magenta: color(display-p3 .5302 .2122 .3733);
-    --on-deep: var(--tines-cream);
-    --dialog-backdrop: color-mix(in srgb, var(--tines-cream) 72%, transparent);
-    --dialog-blur: 6px;
-    --sh-float: 0 20px 60px color-mix(in srgb, var(--tines-purple-65) 5%, transparent);
-    --area-ink: var(--t1);
-    --area-tint: var(--bg3);
-    --area-surface: var(--area-tint);
-    --ju-ink: var(--t1);
-    --learner-text: var(--t1);
-    --learner-meta: var(--t2);
-    --learner-line: var(--bd);
-  }
-  :root[data-skin="tines"][data-theme="dark"]:has([data-learner-pc-color="tines"]) {
-    /* Dark presentation uses the reference purple ladder; its light surface values are not inverted. */
-    --bg: color(display-p3 .0937 .0727 .1432);
-    --bg2: color(display-p3 .1215 .09 .1987);
-    --bg3: color(display-p3 .1576 .1093 .2748);
-    --canvas: var(--bg);
-    --p: var(--tines-purple-20);
-    --p-hover: var(--tines-purple-15);
-    --p-light: var(--bg3);
-    --p-dark: var(--tines-purple-10);
-    --on-p: var(--bg);
-    --on-p-tint: var(--tines-purple-10);
-    --ju: var(--tines-purple-20);
-    --ju-light: var(--bg3);
-    --ju-wash: color-mix(in srgb, var(--tines-purple-20) 16%, transparent);
-    --on-ju: var(--bg);
-    --t1: var(--tines-purple-10);
-    --t2: var(--tines-purple-15);
-    --t3: var(--tines-purple-20);
-    --t4: color-mix(in srgb, var(--tines-purple-10) 20%, transparent);
-    --bd: color(display-p3 .2712 .1627 .5198);
-    --bd-input: var(--bd);
-    --bd-strong: var(--tines-purple-60);
-    --tint-lavender: var(--bg3);
-    --tint-lavender-ink: var(--tines-purple-10);
-    --tint-green: #0a221b; --tint-green-ink: #a8dcbd;
-    --tint-peach: #2d1812; --tint-peach-ink: #ffc79c;
-    --tint-pink: #3e192a; --tint-pink-ink: #ffb3d6;
-    --tint-teal: #0c1d21; --tint-teal-ink: #9fe0dc;
-    --tint-yellow: #2c1912; --tint-yellow-ink: #ffd88c;
-    --dialog-backdrop: color-mix(in srgb, var(--bg) 72%, transparent);
-  }
-  /* Assign the same role to list/detail/session siblings; do not recolor the brand or game boards. */
-  :root[data-skin="tines"]:has([data-learner-pc-palette="green"]) { --area-ink: var(--tint-green-ink); --area-tint: var(--tint-green); }
-  :root[data-skin="tines"]:has([data-learner-pc-palette="peach"]) { --area-ink: var(--tint-peach-ink); --area-tint: var(--tint-peach); }
-  :root[data-skin="tines"]:has([data-learner-pc-palette="pink"]) { --area-ink: var(--tint-pink-ink); --area-tint: var(--tint-pink); }
-  :root[data-skin="tines"]:has([data-learner-pc-palette="teal"]) { --area-ink: var(--tint-teal-ink); --area-tint: var(--tint-teal); }
-  :root[data-skin="tines"]:has([data-learner-pc-palette="yellow"]) { --area-ink: var(--tint-yellow-ink); --area-tint: var(--tint-yellow); }
-  :root[data-skin="tines"]:has([data-learner-pc-palette="lavender"]) { --area-ink: var(--tint-lavender-ink); --area-tint: var(--tint-lavender); }
-  /* Use the measured surface, without an additional app-specific white/gray wash. */
-  :root[data-skin="tines"]:has([data-learner-pc-cadence="frequent"]) { --area-surface: var(--area-tint); }
-  :root:has([data-learner-pc-color="tines"]):not(:has([data-learner-pc-mode="game"])) h1:not(:where([class*="tone-"] *)) { color: var(--t1); }
-  :root:has([data-learner-pc-color="tines"]) [data-dialog-title]:not(:where([class*="tone-"] *)) { color: var(--t1); }
-  :root:has([data-learner-pc-color="tines"]) [data-dialog-title] [data-learning-activity="recall"] { color: var(--tint-lavender-ink); }
-  :root:has([data-learner-pc-color="tines"]) [data-dialog-title] [data-learning-activity="produce"] { color: var(--tint-yellow-ink); }
-  :root:has([data-learner-pc-color="tines"]) [data-dialog-title] [data-learning-activity="reason"] { color: var(--tint-peach-ink); }
-  :root:has([data-learner-pc-attention="focus"]):not(:has([data-learner-pc-mode="game"])) h1:not(:where([class*="tone-"] *)) { color: var(--t1); }
-  /* Custom properties alone do not recompute an ancestor's inherited color on a tint surface. */
-  :root:has([data-learner-pc-color="tines"]) :is(.tone-lavender, .tone-green, .tone-peach, .tone-yellow, .tone-pink, .tone-teal, .tone-deep-purple, .tone-deep-green, .tone-deep-orange, .tone-deep-magenta, .tone-deep-ink, .tone-deep-charcoal) { color: var(--t1); }
-
-  /* Home uses acc55 for both headline and copy; Library/University use acc65. */
-  /* hub-reference 의 보라 본문 재정의는 2026-12-14 제거 — 글자는 중립 먹(위 --t1). */
-  /* 인증 화면은 대문과 같은 크림 지면·먹 글자(2026-12-17 두 명 채점: 연보라 지면+보라 글자 = AI 템플릿 인상). */
-  :root[data-skin="tines"]:not([data-theme="dark"]) .auth-reference__form { background: #fff; }
-  :root[data-skin="tines"]:not([data-theme="dark"]) .auth-reference__form input:not([type="checkbox"]) { background: #fff; }
-  :root[data-skin="tines"][data-theme="dark"] .auth-reference__form { background: var(--bg2); }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu] {
-    border: 1px solid color-mix(in srgb, var(--t1) 14%, transparent);
-    --bdf: var(--t1);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="library"] {
-    --t1: var(--tint-lavender-ink); --t2: var(--t1); --t3: var(--t1);
-    background: var(--tint-lavender);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="practice"] {
-    --t1: var(--tines-cream); --t2: var(--t1); --t3: var(--t1); --p: var(--t1); --menu-step-ink: var(--t1);
-    background: var(--tines-purple-50);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="practice"] > div:first-child > div {
-    background: var(--tines-purple-60);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="growth"] {
-    --t1: var(--tint-green-ink); --t2: var(--t1); --t3: var(--t1);
-    background: var(--tint-green);
-  }
-  :root:has([data-learner-pc-color="tines"]) header[aria-label="주 메뉴"] :is(button[aria-controls], button[aria-label="검색 (Ctrl+K)"]):is(:hover, [aria-expanded="true"]) { background: var(--tint-lavender); }
-  :root:has([data-learner-pc-color="tines"]) header[aria-label="주 메뉴"] { --ju: var(--t1); }
-  :root:has([data-learner-pc-color="tines"]) header[aria-label="주 메뉴"] button[aria-label="검색 (Ctrl+K)"] { background: var(--tint-lavender); }
-  :root:has([data-learner-pc-color="tines"]) :is(.books-reference__rail, .catalog-reference__rail) { --ju: var(--t1); --t2: var(--t1); }
-  :root:has([data-learner-pc-color="tines"]) [data-search-overlay] { background: transparent; backdrop-filter: none; }
-  :root:has([data-learner-pc-color="tines"]) [data-search-panel] {
-    background: var(--bg); color: var(--t1); border-radius: 16px;
-    border-color: color-mix(in srgb, var(--ju) 14%, transparent);
-    box-shadow: var(--sh-float); backdrop-filter: none;
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-search-input-row] { background: color-mix(in srgb, var(--tint-lavender) 25%, var(--bg)); }
-  :root:has([data-learner-pc-color="tines"]) [data-vocab-carousel] {
-    --vocab-category-tint: var(--tint-pink);
-    --vocab-category-ink: var(--tint-pink-ink);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-vocab-carousel] :is(h2, p) { color: var(--t1); }
-  :root:has([data-learner-pc-color="tines"]) [data-vocab-action] { background: var(--p); color: var(--on-p); }
-  :root:has([data-learner-pc-color="tines"]) [data-vocab-action]:hover { background: var(--p-hover); }
-  :root:has([data-learner-pc-color="tines"]) :is([data-vocab-action], [data-vocab-preview]):focus-visible { outline-color: var(--p); }
-  :root:has([data-learner-pc-color="tines"]) [data-vocab-preview] { background: var(--tint-lavender); color: var(--tint-lavender-ink); }
-  :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] { background: color-mix(in srgb, var(--deep-ink) 90%, transparent); }
-  :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] > button {
-    width: 44px; height: 44px; background: var(--learner-popup-bg); color: var(--learner-popup-ink); --tw-ring-color: var(--p);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] > img { box-shadow: var(--learner-popup-shadow); }
-  :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] > p { color: var(--tines-cream); }
-  /* Portals and locally tinted readers share the measured search/menu paint.
-     Resolve these at the route root so a green card or dim reader cannot turn
-     an independently floating cream popup's text green or cream-on-cream. */
-  :root:has([data-learner-pc-color="tines"]) {
-    --learner-popup-bg: var(--bg);
-    --learner-popup-ink: var(--t1);
-    --learner-popup-copy: var(--t2);
-    --learner-popup-border: color-mix(in srgb, var(--ju) 14%, transparent);
-    --learner-popup-shadow: var(--sh-float);
-    --learner-brief-surface: var(--tines-purple-60);
-    --learner-brief-accent: var(--tines-purple-10);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-popup-backdrop] {
-    background: var(--dialog-backdrop);
-    backdrop-filter: blur(var(--dialog-blur));
-  }
-  :root:has([data-learner-pc-color="tines"]) :is([data-learner-popup-surface], .vf-popover-menu, .vf-popover-card, [data-learner-toast]) {
-    --bg: var(--learner-popup-bg);
-    --t1: var(--learner-popup-ink);
-    --t2: var(--learner-popup-copy);
-    --t3: var(--t2);
-    --bd: var(--learner-popup-border);
-    --ju-ink: var(--t1);
-    background: var(--bg);
-    color: var(--t1);
-    border-color: var(--bd);
-    box-shadow: var(--learner-popup-shadow);
-  }
-  :root:has([data-learner-pc-color="tines"]) .vf-popover-menu {
-    border-color: color-mix(in srgb, var(--learner-popup-ink) 12%, transparent);
-    box-shadow: none;
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-toast] {
-    border-top: 1px solid var(--bd);
-    border-right: 1px solid var(--bd);
-    border-bottom: 1px solid var(--bd);
-    /* The original semantic left stripe and icon remain distinguishable. */
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-tooltip="default"] {
-    --t1: var(--p);
-    background: var(--p);
-    color: var(--on-p);
-    box-shadow: var(--learner-popup-shadow);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-toast="success"] { border-left-color: var(--success); }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-toast="error"] { border-left-color: var(--error); }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-toast="info"] { border-left-color: var(--info); }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-toast="warning"] { border-left-color: var(--warning); }
-  /* Product's dark purple inset remains distinct from its cream modal shell. */
-  :root:has([data-learner-pc-color="tines"]) [data-learner-brief-mark] {
-    background: var(--tines-purple-60) !important;
-    border-color: var(--learner-popup-border) !important;
-  }
-  :root:has([data-learner-pc-color="tines"]) .bf-stage {
-    background: var(--tines-purple-50); color: var(--tines-cream);
-    border-color: color-mix(in srgb, var(--tines-cream) 14%, transparent);
-  }
-  :root:has([data-learner-pc-color="tines"]) .bf-stage :is(.bb, .bb-prompt, .bb-doc, .bb-ev-col, .bf-trial-box, .bf-type-in) {
-    background: var(--tines-purple-60);
-  }
-  :root:has([data-learner-pc-color="tines"]) .bf-stage :is(.bf-sec-title, .bf-sec-note, .bf-fig-cap, .bf-trial-title, .bf-trial-msg, .bf-type-in, .bb-prompt-label, .bb-prompt-value, .bb-prompt-note, .bb-head, .bb-doc-row dt, .bb-doc-row dd, .bb-tile-sub, .bb-ch-line) { color: var(--tines-cream); }
-  :root:has([data-learner-pc-color="tines"]) .bf-stage :is(.bb-tile, .bb-ch):not([data-state="good"], [data-state="bad"], [data-tone="danger"]) {
-    background: var(--tines-purple-65); color: var(--tines-cream);
-    border-color: color-mix(in srgb, var(--tines-cream) 20%, transparent);
-  }
-  :root:has([data-learner-pc-color="tines"]) .bf-stage :is(.bb-tile, .bb-ch)[data-state="on"] {
-    background: var(--tines-purple-70); border-color: var(--tines-cream);
-  }
-  /* Native game geometry remains; its atmospheric paint now uses the same learning-site surfaces. */
-  :root:has([data-learner-pc-mode="game"]) .gk-root { --combo: var(--p); --streak: var(--tint-green-ink); }
-  :root:has([data-learner-pc-mode="game"]) .gk-atmos-grad { background: var(--bg); }
-  :root:has([data-learner-pc-mode="game"]) .gk-atmos-glow { background: var(--area-tint); opacity: .25; }
-  :root:has([data-learner-pc-mode="game"]) .gk-atmos-vig { box-shadow: none; }
-
-  /* Reading recommendations are small content surfaces, not a single colored hero block. */
-  :root:has([data-learner-pc-color="tines"]) .book-feature-card {
-    --t1: var(--tint-green-ink);
-    --t2: var(--t1);
-    --t3: var(--t1);
-    background: var(--tint-green);
-    border: 0;
-    border-radius: 18px;
-    padding: 24px;
-  }
-  :root:has([data-learner-pc-color="tines"]) .book-feature-card h3,
-  :root:has([data-learner-pc-color="tines"]) .book-feature-card__cover { color: var(--tint-green-ink); }
-  :root:has([data-learner-pc-color="tines"]) .book-feature-card__top > svg { right: 20px; top: 24px; }
-
-  /* Recall/history and vocabulary are different tasks; their content has different ink/surface pairs. */
-  :root:has([data-learner-pc-color="tines"]) .dashboard-reference__memory {
-    --t1: var(--tint-teal-ink); --t2: var(--t1); --t3: var(--t1);
-    --ju-ink: var(--tint-teal-ink);
-    padding: 28px; border-radius: 18px; background: var(--tint-teal);
-  }
-  :root:has([data-learner-pc-color="tines"]) .dashboard-reference__memory .growth-memory-detail {
-    --t1: var(--tint-teal-ink); --t2: var(--t1); --t3: var(--t1);
-    --ju: var(--tint-teal-ink); --ju-ink: var(--tint-teal-ink);
-  }
-  :root:has([data-learner-pc-color="tines"]) .dashboard-reference__history > div > section:first-child {
-    --t1: inherit; --t2: inherit; --t3: inherit;
-    background: var(--bg2); border: 0; border-radius: 18px;
-  }
-  :root:has([data-learner-pc-color="tines"]) .vault-reference > .vault-reference__identity {
-    --t1: inherit; --t2: inherit; --t3: inherit;
-    --ju: var(--tint-pink-ink); --ju-ink: var(--tint-pink-ink);
-    padding: 0; border-radius: 0; background: transparent;
-  }
-  :root:has([data-learner-pc-color="tines"]) .vault-reference > .vault-reference__identity > .grid {
-    --t1: var(--tint-pink-ink); --t2: var(--t1); --t3: var(--t1);
-    padding: 24px; border-radius: 18px; background: var(--tint-pink);
-  }
-  :root:has([data-learner-pc-color="tines"]) .vault-reference > section[aria-label="단어 수준 지도"] {
-    --t1: inherit; --t2: inherit; --t3: inherit;
-    padding: 28px; border-radius: 18px; background: var(--bg2);
-  }
-  :root:has([data-learner-pc-color="tines"]) .vault-reference > section[aria-label="다음 한 단계"] {
-    --t1: inherit; --t2: inherit; --t3: inherit;
-    padding: 28px; border-radius: 18px; background: var(--bg2); border-top: 2px solid var(--p);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learning-material="article"] {
-    --t1: var(--tint-peach-ink); --t2: var(--t1); --t3: var(--t1);
-    background: var(--tint-peach);
-    color: var(--t1); background-image: none;
-  }
-  :root:has([data-learner-pc-color="tines"]) .hub-reference [data-hub-benefits] a[data-learning-palette] {
-    --t1: var(--tines-cream); --t2: var(--t1); --t3: var(--t1);
-    background: var(--tines-purple-55); color: var(--t1);
-    border-color: color-mix(in srgb, var(--t1) 14%, transparent);
-  }
-
-  /* Activity/material identity is explicit; the old rotation remains a small-screen compatibility layer. */
-  [data-learner-tone="lavender"] { --learning-surface: var(--tint-lavender); --learning-ink: var(--tint-lavender-ink); }
-  [data-learner-tone="green"] { --learning-surface: var(--tint-green); --learning-ink: var(--tint-green-ink); }
-  [data-learner-tone="peach"] { --learning-surface: var(--tint-peach); --learning-ink: var(--tint-peach-ink); }
-  [data-learner-tone="yellow"] { --learning-surface: var(--tint-yellow); --learning-ink: var(--tint-yellow-ink); }
-  [data-learner-tone="pink"] { --learning-surface: var(--tint-pink); --learning-ink: var(--tint-pink-ink); }
-  [data-learner-tone="teal"] { --learning-surface: var(--tint-teal); --learning-ink: var(--tint-teal-ink); }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-tone] {
-    --t1: var(--learning-ink);
-    --t2: var(--t1);
-    --t3: var(--t1);
-    --bd: var(--learner-line);
-    --ju: var(--p);
-    --on-ju: var(--on-p);
-    --p-light: color-mix(in srgb, var(--p) 12%, transparent);
-    --on-p-tint: var(--p);
-    background: var(--learning-surface);
-    color: var(--t1);
-  }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-facet] :is(h2, [data-facet-label]) { color: var(--learning-ink); }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-stage]:not([aria-current="step"]) { background: var(--bg2); }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-stage] { border-color: var(--bd); }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-stage][aria-current="step"] { border-color: var(--learning-ink); --tw-ring-color: var(--learning-ink); }
-
-  /* Both faces occupy one intrinsic grid cell: a long explanation determines a stable, unclipped height. */
-  :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] { display: grid; height: auto; min-height: 380px; }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] > [data-card-face] { position: relative; inset: auto; grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; }
+  /* 뒷면이 긴 카드도 한 칸 높이에 — 두 면이 같은 격자 칸에 선다. */
+  :root:has([data-learner-pc-color]) [data-learner-flashcard] { display: grid; height: auto; min-height: 380px; }
+  :root:has([data-learner-pc-color]) [data-learner-flashcard] > [data-card-face] { position: relative; inset: auto; grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; }
   /* 1440×900 실측(2026-12-15): 뒷면 631px 로 평가 바가 첫 화면 밖(940px). 면 여백·머리 간격을 줄여 한 화면에 넣는다. */
-  :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] > [data-card-face] { padding: 20px 28px; }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] > [data-card-face] > :first-child { margin-bottom: 12px; }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] [data-card-meta] { opacity: 1; font-size: 12px; }
-  :root:has([data-learner-pc-color="tines"]) [data-learner-flashcard] [data-card-instruction] { opacity: 1; font-size: 12px; }
-  :root:has([data-learner-pc-color="tines"]) [data-card-illustration] { margin: 0 0 16px; border: 0; border-radius: 12px; background: var(--bg2); }
-  :root:has([data-learner-pc-color="tines"]) [data-card-illustration] > button > img { height: 160px; object-fit: contain; }
-  :root:has([data-learner-pc-color="tines"]) [data-example-audio] { position: static; display: flex; width: fit-content; margin-bottom: 8px; }
+  :root:has([data-learner-pc-color]) [data-learner-flashcard] > [data-card-face] { padding: 20px 28px; }
+  :root:has([data-learner-pc-color]) [data-learner-flashcard] > [data-card-face] > :first-child { margin-bottom: 12px; }
+  :root:has([data-learner-pc-color]) [data-learner-flashcard] [data-card-meta] { opacity: 1; font-size: var(--fs-12); }
+  :root:has([data-learner-pc-color]) [data-learner-flashcard] [data-card-instruction] { opacity: 1; font-size: var(--fs-12); }
+  :root:has([data-learner-pc-color]) [data-card-illustration] { margin: 0 0 16px; border: 0; border-radius: 12px; background: var(--bg3); }
+  :root:has([data-learner-pc-color]) [data-card-illustration] > button > img { height: 160px; object-fit: contain; }
+  :root:has([data-learner-pc-color]) [data-example-audio] { position: static; display: flex; width: fit-content; margin-bottom: 8px; }
 }

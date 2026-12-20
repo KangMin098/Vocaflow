@@ -34,6 +34,10 @@
 .vf-font-tines-mono {
   --font-tines-mono: 'Space Mono', 'Courier New';
 }
+.vf-font-en {
+  /* 2026-12-20 리뉴얼 — 영어 단어 · 책 제목 · 숫자. 가변 굵기 200–800(OFL). 한글은 뒤 스택이 받는다. */
+  --font-en: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', Arial;
+}
 .vf-font-admin-sans {
   --font-admin-sans: 'Inter Variable', Arial;
 }
