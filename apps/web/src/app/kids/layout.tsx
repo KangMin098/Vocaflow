@@ -14,6 +14,8 @@ import '@/components/kids/play-library.css'
 import '@/components/kids/play-screens.css'
 import '@/components/kids/play-landscape.css'
 import '@/components/kids/play-motion.css'
+import '@/components/kids/play-rotate.css'
+import { PlayRotateGate } from '@/components/kids/PlayRotateGate'
 import { KidsUsageSession } from '@/components/kids/KidsUsage'
 import { PlayLocalRecordingsProvider } from '@/components/kids/PlayLocalRecordings'
 import { PlayRecallProvider } from '@/components/kids/PlayRecall'
@@ -33,9 +35,9 @@ export const metadata: Metadata = {
 }
 
 export default async function KidsLayout({ children }: { children: React.ReactNode }) {
-  if (!kidsRewardsEnabled()) return <div className="kids-root"><PlayAccessibilityProvider>{children}</PlayAccessibilityProvider></div>
+  if (!kidsRewardsEnabled()) return <div className="kids-root"><PlayRotateGate /><PlayAccessibilityProvider>{children}</PlayAccessibilityProvider></div>
   const account = await loadKidsAccount()
-  if (!account.selectedId) return <div className="kids-root"><PlayAccessibilityProvider>{children}</PlayAccessibilityProvider></div>
+  if (!account.selectedId) return <div className="kids-root"><PlayRotateGate /><PlayAccessibilityProvider>{children}</PlayAccessibilityProvider></div>
   const state = await loadKidsRewards(account.selectedId)
-  return <div className="kids-root"><PlayAccessibilityProvider><PlayLocalRecordingsProvider key={account.selectedId} childId={account.selectedId}><KidsUsageSession key={account.selectedId} childId={account.selectedId} initialBudget={state.available ? state.timeBudget : null}><PlayRecallProvider childId={account.selectedId} submit={submitPlayRecall}>{children}</PlayRecallProvider></KidsUsageSession></PlayLocalRecordingsProvider></PlayAccessibilityProvider></div>
+  return <div className="kids-root"><PlayRotateGate /><PlayAccessibilityProvider><PlayLocalRecordingsProvider key={account.selectedId} childId={account.selectedId}><KidsUsageSession key={account.selectedId} childId={account.selectedId} initialBudget={state.available ? state.timeBudget : null}><PlayRecallProvider childId={account.selectedId} submit={submitPlayRecall}>{children}</PlayRecallProvider></KidsUsageSession></PlayLocalRecordingsProvider></PlayAccessibilityProvider></div>
 }

@@ -485,7 +485,8 @@ export default defineConfig({
     },
     {
       name: 'galaxy-tab-chromium-portrait',
-      testMatch: /(?:kids|play)-.*\.ipad\.spec\.ts/,
+      // Play 는 가로 패드 전용(2026-12-20) — 세로에서는 「가로로 돌려 주세요」 문만 확인한다.
+      testMatch: /play-rotate-gate\.ipad\.spec\.ts/,
       use: { ...devices['Galaxy Tab S9'] },
     },
     {
@@ -502,6 +503,8 @@ export default defineConfig({
     {
       name: 'ipad-webkit-portrait',
       testMatch: /.*\.ipad\.spec\.ts/,
+      // Play(kids-*·play-*) 는 세로에서 「가로로 돌려 주세요」 문만 확인한다 — 다른 웹 화면은 그대로 세로도 본다.
+      testIgnore: /(?:kids|play)-(?!rotate-gate).*\.ipad\.spec\.ts/,
       use: {
         ...devices['iPad Pro 11'],
         defaultBrowserType: 'webkit',

@@ -53,7 +53,7 @@ test.beforeAll(async () => {
   const result = await build({ entryPoints: [path.join(__dirname, 'fixtures/play-expansion-entry.tsx')], outfile: 'play-expansion-fixture.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { ...playActionAliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = result.outputFiles.find(file => file.path.endsWith('.js'))!.text
   const tokens = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8')
-  css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'play-board.css', 'kids-course-trail.css', 'kids-home-dock.css', 'play-library.css', 'play-screens.css', 'play-landscape.css', 'play-motion.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
+  css = 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-guardian.css', 'kids-delight.css', 'kids-world.css', 'play-board.css', 'kids-course-trail.css', 'kids-home-dock.css', 'play-library.css', 'play-screens.css', 'play-landscape.css', 'play-motion.css', 'play-rotate.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n') + result.outputFiles.filter(file => file.path.endsWith('.css')).map(file => file.text).join('\n')
   css = tokens + css
 })
 test.afterAll(async () => {
@@ -80,16 +80,16 @@ async function setup(page: Page) {
     return route.continue()
   })
   await page.goto(origin)
-  await page.setContent(`<html lang="ko"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div id="root"></div></body></html>`)
+  await page.setContent(`<html lang="ko"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body><div class="play-rotate-gate" lang="en"><p class="play-rotate-text">Turn your pad sideways</p></div><div id="root"></div></body></html>`)
   await page.evaluate(() => { (window as unknown as { playExpansionFixture: Partial<Observation> }).playExpansionFixture = { attempts: [], played: [], errors: [], closed: 0 } })
   await page.addScriptTag({ content: script })
   return { errors, unexpected }
 }
 test('home controls are reachable and all thirty unit previews open beside their level', async ({ page }, info) => {
-  test.slow() // four viewports × thirty unit tiles; WebKit needs more than the default 30s.
+  test.slow() // four landscape pad viewports × thirty unit tiles; WebKit needs more than the default 30s.
   const observation = await setup(page)
   await mount(page, { home: true, fullMap: true, missionDays: 1 })
-  for (const [width, height] of [[1440, 740], [1024, 768], [768, 1024], [390, 844]]) {
+  for (const [width, height] of [[1440, 740], [1180, 820], [1024, 768], [1024, 640]]) {
     await page.setViewportSize({ width, height })
     await expect(page.locator('.play-dock-place')).toHaveCount(6)
     // Landscape pads keep one navigation edge: practice and extra tools open from More, and the profile button is the parent door.
@@ -586,7 +586,7 @@ test('actual Play home: six-place dock, world map and five-question placement UI
   await page.close({ runBeforeUnload: false })
 })
 
-test('tablet touch and rotation preserve the first choice and keep home destinations reachable', async ({ page, hasTouch }, info) => {
+test('tablet touch and rotation preserve the first choice; portrait shows only the turn-sideways gate', async ({ page, hasTouch }, info) => {
   test.skip(!hasTouch, 'Requires an emulated touch tablet; desktop regression is covered separately')
   const observation = await setup(page)
   const original = page.viewportSize()!
@@ -601,15 +601,22 @@ test('tablet touch and rotation preserve the first choice and keep home destinat
   await mount(page, { activity: 'listen-order' })
   await tap('해')
   await expect(page.locator('.play-sequence [data-filled="true"]')).toHaveCount(1)
+  // Play 는 가로 패드 전용 — 세로로 돌리면 문만 보이고 앱은 가려진다. 다시 가로로 돌리면 고른 것이 그대로다.
   await page.setViewportSize(rotated)
+  await expect(page.locator('.play-rotate-gate')).toBeVisible()
+  await expect(page.locator('#root')).toBeHidden()
+  await page.setViewportSize(original)
+  await expect(page.locator('.play-rotate-gate')).toBeHidden()
   await expect(page.locator('.play-sequence [data-filled="true"]')).toHaveCount(1)
   await expect(page.getByRole('button', { name: '해', exact: true })).toBeDisabled()
   await tap('달')
   await tap('다음 활동')
   await expect.poll(() => page.evaluate(() => (window as unknown as { playExpansionFixture: Observation }).playExpansionFixture.attempts.length)).toBe(1)
   await mount(page, { home: true })
-  for (const size of [rotated, original]) {
-    await page.setViewportSize(size)
+  await page.setViewportSize(rotated)
+  await expect(page.locator('.play-rotate-gate')).toBeVisible()
+  await page.setViewportSize(original)
+  {
     const dock = page.locator('.play-expansion-dock button')
     await expect(dock).toHaveCount(6)
     await expect.poll(() => dock.evaluateAll(buttons => buttons.filter(button => button.checkVisibility()).every(button => {

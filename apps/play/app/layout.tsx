@@ -13,11 +13,14 @@ import '@/components/kids/kids-home-dock.css'
 import '@/components/kids/play-library.css'
 import '@/components/kids/play-screens.css'
 import '@/components/kids/play-landscape.css'
+import '@/components/kids/play-motion.css'
+import '@/components/kids/play-rotate.css'
+import { PlayRotateGate } from '@/components/kids/PlayRotateGate'
 import { Shell } from '../lib/Shell'
 
 export const metadata: Metadata = { title: 'everyEn Play', robots: { index: false, follow: false } }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, userScalable: false, viewportFit: 'cover', themeColor: '#a5e4e3' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="ko"><head><meta httpEquiv="Content-Security-Policy" content={process.env.PLAY_SHELL_CSP} /></head><body><Shell>{children}</Shell></body></html>
+  return <html lang="ko"><head><meta httpEquiv="Content-Security-Policy" content={process.env.PLAY_SHELL_CSP} /></head><body><PlayRotateGate /><Shell>{children}</Shell></body></html>
 }
