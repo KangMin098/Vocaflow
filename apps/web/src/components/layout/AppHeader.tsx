@@ -451,7 +451,7 @@ function Feature({
       aria-current={isCurrent ? 'page' : undefined}
       aria-label={feature.item.ariaLabel ?? feature.title}
       onClick={onNavigate}
-      className={`${feature.deep} group relative flex h-[244px] w-[222px] shrink-0 flex-col overflow-hidden rounded-[14px] p-4 text-[var(--t1)] transition-[filter] duration-[var(--dur-quick)] hover:brightness-[1.06] ${FOCUS}`}
+      className={`${feature.deep} group relative flex h-[244px] [--menu-step-ink:var(--t1)] w-[222px] shrink-0 flex-col overflow-hidden rounded-[14px] p-4 text-[var(--t1)] transition-[filter] duration-[var(--dur-quick)] hover:brightness-[1.06] ${FOCUS}`}
     >
       {(feature.step || feature.tag || isCurrent) && (
         <span className="mb-1.5 flex items-center gap-1.5">

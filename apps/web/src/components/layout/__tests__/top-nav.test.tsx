@@ -280,12 +280,14 @@ describe('학습자 막대 — 현재 위치를 정확히 한 번 말한다', ()
 })
 
 describe('두 번째 줄 — 구역 ▸ 지금 화면 · 같은 묶음의 형제', () => {
-  it('서가 화면은 Library 구역, 형제는 서가 묶음(도서 · 글 · …)이다', () => {
-    const t = sectionTrail(navEntries(learnerNav('middle')), '/library/books')
-    expect(t?.section).toBe('Library')
-    expect(t?.here.href).toBe('/library/books')
-    const shelf = NAV_GROUPS[0].items.find((i) => i.href === '/library')!.children!.map((c) => c.href)
-    expect(t?.siblings.map((s) => s.href)).toEqual(shelf)
+  it('서가 · 내 책장 화면은 자기 탭 줄이 있으니 두 번째 줄을 그리지 않는다', () => {
+    const entries = navEntries(learnerNav('middle'))
+    for (const href of ['/library', '/library/books', '/text']) expect(sectionTrail(entries, href)).toBeNull()
+  })
+  it('기록 화면은 Progress 구역, 형제는 같은 묶음(기록 · 단계 점검)이다', () => {
+    const t = sectionTrail(navEntries(learnerNav('middle')), '/dashboard')
+    expect(t?.section).toBe('Progress')
+    expect(t?.siblings.map((s) => s.href)).toEqual(['/dashboard', '/diagnostic'])
   })
   it('연습 화면의 형제는 흐름 순서를 지킨다', () => {
     const t = sectionTrail(navEntries(learnerNav('high')), '/scriptquiz')
