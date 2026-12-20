@@ -1,5 +1,9 @@
 # DB Schema
 
+## 2026-12-20 Story 판본 검증과 서가 조회
+
+개발 DB 원장 `20261220113805`에 [판본 검증 SQL](../supabase/migrations/20261220210000_story_reader_fingerprints.sql)을 적용했다. SHA-256은 `6a8217821421db6d8efca9ef5dd6da3f343d84a7347441d59f178782dd4cf5ec`이다. 비공개 `story.reader_fingerprints`에 기존 자산 포함 판본과 이후 등록 판본의 활동 제외 본문 해시, 정본 해시, 원화 상속 여부만 보관한다. 판본과 검증값은 수정·삭제할 수 없다. 읽을 때 본문 해시가 다르거나 행이 없으면 정본 해시를 다시 계산한다. 원화 상속 여부가 없으면 원본 자산에서 판정한다. 원서 공개 상태와 권리 결정은 열람 시마다 검사한다. `public.story_discovery`는 기존 서가 순서와 필드를 유지한 채 단일 쿼리로 집계한다. [복구 SQL](../scripts/db/lcp-story-inherited-illustrations/rollback-fingerprints.sql)은 조회 함수 4개를 복원하고 등록 트리거를 비활성화하며 검증값은 보존한다. 복구는 별도 승인 후 회차 조회 복구보다 먼저 실행한다.
+
 ## 2026-12-20 Story 장편 회차 조회
 
 개발 DB 원장 `20261220084533`에 [회차 조회 SQL](../supabase/migrations/20261220190000_story_reader_unit_lookup.sql)을 적용했다. SHA-256은 `e8ecb6964589dd63b292c8bfc5f6db8e90ede665d4ed6537873933cadc4109ca`이다. `story.readable_artifact`는 순서에 따라 발행 회차와 원본 배열을 대조하고, `story.require_publishable_illustrations`는 회차별 문단 수를 한 번 집계한다. 삽화가 있으면 중복 ID와 문자열이 아닌 ID·본문도 거부한다. 기존 권리·해시 검사와 접근 권한은 유지한다. [조회 변경 복구 SQL](../scripts/db/lcp-story-inherited-illustrations/rollback-unit-lookup.sql)은 기존 원화 상속 SQL을 복구하기 전에 먼저 적용하며 별도 승인이 필요하다.

@@ -344,6 +344,38 @@ create table public.funnel_events(event text constraint funnel_events_event_chec
     const key = release.release_key
 
     const media = async () => anon('select public.story_unit_media($1,0) m', [key])
+    stage = 'reader fingerprints'
+    const discovery = () => anon('select public.story_discovery() as shelf')
+    const beforeShelf = await discovery()
+    const beforeMedia = await media()
+    const fast = read('supabase/migrations/20261220210000_story_reader_fingerprints.sql')
+    const undoFast = read('scripts/db/lcp-story-inherited-illustrations/rollback-fingerprints.sql')
+    await db.exec('begin;' + fast)
+    assert.deepEqual(await discovery(), beforeShelf)
+    assert.deepEqual(await media(), beforeMedia)
+    assert.equal((await one(`select bool_and(
+      story.reader_edition_sha(ev.id,ev.artifact-'activities')=ev.edition_sha256
+      and story.reader_edition_sha(ev.id,ev.artifact-'activities'-'units')<>ev.edition_sha256
+      and fp.inherited is true) ok
+      from story.edition_versions ev join story.reader_fingerprints fp on fp.version_id=ev.id
+      where ev.id=$1`, [version.edition_version_id])).ok, true)
+    for (const role of ['anon','authenticated','service_role']) {
+      assert.equal((await one("select has_table_privilege($1,'story.reader_fingerprints','select') ok", [role])).ok, false)
+    }
+    await db.exec('savepoint undo_fast;' + undoFast)
+    assert.deepEqual(await discovery(), beforeShelf)
+    assert.deepEqual(await media(), beforeMedia)
+    await db.exec('rollback to undo_fast')
+    const later = await submit({ ...art, assets: [{ ...asset, rights_evidence_ref: 'later-test' }] })
+    assert.notEqual(later, version.edition_version_id)
+    assert.equal((await one('select inherited from story.reader_fingerprints where version_id=$1', [later])).inherited, true)
+    await db.exec('rollback to undo_fast')
+    await rights('hold')
+    assert.deepEqual(await discovery(), [{ shelf: [] }])
+    await db.exec('rollback to undo_fast')
+    await db.exec("update public.library_books set status='archived'")
+    assert.deepEqual(await discovery(), [{ shelf: [] }])
+    await db.exec('rollback')
     assert.equal((await media())[0].m.illustrations.length, 1)
     assert.equal((await anon('select * from public.story_catalog()')).length, 1)
     await denied(() => anon('select public.story_unit_media($1,1)', [key]), /story:/)
