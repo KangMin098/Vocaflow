@@ -3,6 +3,7 @@
 // 날짜는 level_events 에 있는 칸만 적는다. 읽기 시작한 책·연습한 글 수는 실측(못 읽으면 그 줄을 뺀다).
 // 모션: 막대가 차오르는 전이는 motion-safe 에서만(줄인 모션이면 정지 상태로 바로 보인다).
 
+import type { CSSProperties } from 'react'
 import type { RecordLadderData } from '@/lib/learner/record-ladder-query'
 import type { RungState } from '@/lib/learner/record-ladder'
 
@@ -42,8 +43,8 @@ export function RecordLadder({ data }: { data: RecordLadderData }) {
             </span>
             <span
               aria-hidden
-              className={`w-full rounded-t-[4px] motion-safe:transition-[height] motion-safe:duration-[var(--dur-3,400ms)] ${FILL[r.state]}`}
-              style={{ height: `${18 + r.level * 10}px` }}
+              className={`hl-grow-up w-full rounded-t-[4px] motion-safe:transition-[height] motion-safe:duration-[var(--dur-3,400ms)] ${FILL[r.state]}`}
+              style={{ height: `${18 + r.level * 10}px`, '--i': r.level } as CSSProperties}
             />
             <span aria-hidden className={`font-mono text-[10px] tabular-nums ${r.state === 'current' ? 'font-[700] text-[var(--ju-ink)]' : 'text-[var(--t3)]'}`}>
               V{r.level}

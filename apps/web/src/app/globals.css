@@ -1474,6 +1474,7 @@ body.studying .sidebar:hover { opacity: 1; }
 @keyframes hl-pop { from { opacity: 0; transform: translateY(-8px); } }
 @keyframes hl-grow { from { transform: scaleX(0); } }
 @keyframes hl-fade { from { opacity: 0; } }
+@keyframes hl-grow-up { from { transform: scaleY(0); } }
 
 /* 형광 밑칠 — 먹 글자 아래 42% 높이의 면. 글자를 칠하지 않는다. */
 .hl-mark {
@@ -1493,6 +1494,8 @@ body.studying .sidebar:hover { opacity: 1; }
 .hl-stagger > :nth-child(4) { animation-delay: calc(3 * var(--rise-step)); }
 .hl-stagger > :nth-child(5) { animation-delay: calc(4 * var(--rise-step)); }
 .hl-stagger > :nth-child(n+6) { animation-delay: calc(5 * var(--rise-step)); }
+/* 세로 막대가 바닥에서 자라기 — --i(칸 번호)마다 40ms 늦게 */
+.hl-grow-up { transform-origin: center bottom; animation: hl-grow-up var(--dur-grow) var(--ease-mark) calc(var(--grow-delay, .4s) + var(--i, 0) * 40ms) backwards; }
 .hl-thicken { transition: font-weight var(--dur-thicken) var(--ease-mark); }
 .hl-lift { transition: transform var(--dur-lift) var(--ease-mark), box-shadow var(--dur-lift) var(--ease-mark); }
 .hl-lift:hover { transform: translateY(-4px); box-shadow: var(--sh-hover); }
@@ -1500,9 +1503,9 @@ body.studying .sidebar:hover { opacity: 1; }
   .hl-mark, .hl-settle, .hl-rise, .hl-pop, .hl-grow { animation: none; }
   .hl-thicken, .hl-lift { transition: none; }
   .hl-lift:hover { transform: none; }
-  .hl-stagger > * { animation-name: hl-fade; }
+  .hl-stagger > *, .hl-grow-up { animation-name: hl-fade; }
 }
 :root[data-reduced-motion="on"] :is(.hl-mark, .hl-settle, .hl-rise, .hl-pop, .hl-grow) { animation: none; }
 :root[data-reduced-motion="on"] :is(.hl-thicken, .hl-lift) { transition: none; }
 /* 줄이기는 끄기가 아니라 낮추기 — 차례 등장은 이동을 빼고 페이드만 남긴다 */
-:root[data-reduced-motion="on"] .hl-stagger > * { animation-name: hl-fade; }
+:root[data-reduced-motion="on"] :is(.hl-stagger > *, .hl-grow-up) { animation-name: hl-fade; }
