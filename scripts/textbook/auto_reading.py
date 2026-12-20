@@ -347,7 +347,7 @@ def request(actor, data):
             folder.mkdir()
             low, limit = estimate(spec["count"])
             s = dict(id=uid,owner=actor,created=now(),spec=spec,attempt=0,checked=0,total=4*spec["count"],
-                     elapsed=0,limit=limit,estimate=low,pipeline=3,cues=CUES)
+                     elapsed=0,limit=limit,estimate=low,pipeline=3,cues=CUES,split=1)
             arrange(folder,s,secret)
             return public(s,actor,secret)
         uid = data["id"]
@@ -570,7 +570,7 @@ class Unit:
         self.steps = Steps(order.folder/"units"/f"{n:02d}", order.secret)
         self.content = self.proof = self.entry = None
         self.status, self.open = "waiting", {}
-        self.budget = {k: dict(major=0, minor=0) for k in unit_keys(n)}
+        self.budget = {k: dict(major=0, minor=0, structure=0) for k in unit_keys(n)}
         self.reworks = 0
         self.m = dict(selfChanges=0, firstReview=None, major=0, minor=0, reviews=0, rechecks=0, holds=[])
 
@@ -583,12 +583,12 @@ class Unit:
             self.m["holds"].append(dict(unit=self.n, item=k, stage=stage, grade=grade(text) if text.startswith("hold:") else "major",
                                         kind=classify(text), text=text[:1200]))
 
-    def charge(self, issues, kind):
+    def charge(self, issues, kind, metric=None):
         if any(self.budget[k][kind] >= REPAIRS for k in issues):
             return False
         for k in issues:
             self.budget[k][kind] += 1
-        self.m[kind] += 1
+        self.m[metric or kind] += 1
         return True
 
     def rework(self, issues):
@@ -597,7 +597,7 @@ class Unit:
             return False
         self.steps("rework", lambda: dict(issues=issues))
         self.reworks += 1
-        self.budget = {k: dict(major=0, minor=0) for k in unit_keys(self.n)}
+        self.budget = {k: dict(major=0, minor=0, structure=0) for k in unit_keys(self.n)}
         return True
 
     def mark(self, status):
@@ -623,9 +623,14 @@ class Unit:
             self.m["selfChanges"] += len(found["changes"])
             self.m["selfFailed"] = self.m.get("selfFailed", 0) + bool(found.get("failed"))
         pending = dict(opening or {})
+        structural = False
         while True:
             if pending:
-                if not self.charge(pending, "major"):
+                # Orders made with split budgets (2026-12-20) pay structural-check rewrites from
+                # their own per-item budget, so a cue caught before review does not use up the
+                # repairs that review holds need. Older orders replay with the shared budget.
+                kind = "structure" if structural and o.split else "major"
+                if not self.charge(pending, kind, "major"):
                     if self.rework(pending):
                         continue
                     return self.fail(pending)
@@ -636,12 +641,12 @@ class Unit:
                 # Items outside the holds never change. An unchanged rewrite is simply held again.
                 require(set(changed) <= set(asked) and (not header or len(asked) == 4), "unexpected repair scope")
                 self.keep(found)
-                pending = {}
+                pending, structural = {}, False
             self.mark("checking")
             issues = s("inspect", lambda: inspect_unit(o.spec, n, self.content, o.prior, o.cues))
             if issues:
                 self.note("구조 검사", issues)
-                pending = issues
+                pending, structural = issues, True
                 continue
             self.mark("reviewing")
             reviewed = self.content
@@ -720,6 +725,7 @@ class Order:
         self.spec = spec_of(state["spec"])
         self.reworks = state.get("reworks", 0)
         self.cues = state.get("cues") or 0
+        self.split = state.get("split") == 1
         self.prior = passages(prior_units(self.spec, secret))
         self.lock = threading.Lock()
         clock = folder/"timing.json"
