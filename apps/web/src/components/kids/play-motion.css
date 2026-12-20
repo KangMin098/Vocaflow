@@ -36,6 +36,14 @@
   .kids-home.play-board :is(.play-world-tools, .play-practice-launchers) .kids-button:nth-child(n):not(:disabled):active { transition-duration: var(--play-press-down); }
   .kids-root .play-hub-tabs [role=tab]:active { scale: .95; }
 
+  /* 활동 화면의 듣기·그림·책 핫스팟, 낱말 카드, 성장 화면 단추 — 공용 묶음 밖이라 따로 잇는다 */
+  .kids-root :is(.kids-prompt, .kids-picture, .kids-book-hotspot, .course-switch, .play-care-dock-btn, .play-wish-replay, .play-tree-tap, .play-companion-pet),
+  .kids-root .play-space[data-space="words"] .play-space-card { transition: var(--play-press-transition); }
+  .kids-root :is(.kids-prompt, .kids-picture, .kids-book-hotspot, .course-switch, .play-care-dock-btn, .play-wish-replay, .play-tree-tap, .play-companion-pet):not(:disabled):active,
+  .kids-root .play-space[data-space="words"] .play-space-card:not(:disabled):active { transition-duration: var(--play-press-down); }
+  .kids-root :is(.kids-prompt, .kids-picture, .kids-book-hotspot, .course-switch, .play-care-dock-btn, .play-wish-replay):not(:disabled):active { scale: .94; }
+  .kids-root :is(.play-tree-tap, .play-companion-pet):active { scale: .97; }
+
   /* ② 대화상자 진입 */
   .kids-root dialog[open] {
     transition: opacity 220ms var(--ease-out, ease-out), scale var(--play-spring-ms) var(--play-spring), translate var(--play-spring-ms) var(--play-spring);
@@ -72,3 +80,6 @@ html[data-reduced-motion=on] .kids-root .play-hub-tabs [role=tab]:active { scale
 html[data-reduced-motion=on] .kids-root dialog[open] { transition: opacity 200ms var(--ease-out, ease-out); scale: none; translate: none; }
 html[data-reduced-motion=on] .kids-home.play-board .play-expansion-dock .play-dock-place,
 html[data-reduced-motion=on] .kids-home.play-board :is(.play-world-tools, .play-practice-launchers) .kids-button:nth-child(n) { transition-property: opacity; }
+html[data-reduced-motion=on] .kids-root :is(.kids-prompt, .kids-picture, .kids-book-hotspot, .course-switch, .play-care-dock-btn, .play-wish-replay, .play-tree-tap, .play-companion-pet),
+html[data-reduced-motion=on] .kids-root .play-space[data-space="words"] .play-space-card { transition-property: opacity; }
+html[data-reduced-motion=on] .kids-root :is(.kids-prompt, .kids-picture, .kids-book-hotspot, .course-switch, .play-care-dock-btn, .play-wish-replay, .play-tree-tap, .play-companion-pet):not(:disabled):active { scale: 1; }

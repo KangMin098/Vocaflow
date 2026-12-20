@@ -816,3 +816,49 @@ test('landscape motion layer: real spring, dialog entry and view transitions', a
   expect(map.springy).toBe(map.total)
   expect((report.reducedSpring as { springy: number }).springy).toBe(0)
 })
+async function springMiss(page: Page) {
+  await page.waitForTimeout(250)
+  return page.evaluate(() => {
+    const nodes = [...document.querySelectorAll<HTMLElement>('button,a[href],[role=tab],summary')].filter(node => { const box = node.getBoundingClientRect(); return node.checkVisibility({ visibilityProperty: true }) && box.width >= 40 && box.height >= 40 && box.top < innerHeight && box.bottom > 0 })
+    const springy = (node: HTMLElement) => { const style = getComputedStyle(node); const props = style.transitionProperty.split(',').map(value => value.trim()); const index = props.indexOf('scale'); return index >= 0 && /^linear\(/.test(style.transitionTimingFunction.split(/,(?![^(]*\))/)[index]?.trim() ?? '') }
+    const miss = nodes.filter(node => !springy(node)).map(node => `${node.tagName.toLowerCase()}.${[...node.classList].join('.')}<${node.parentElement?.className ?? ''}`.slice(0, 80))
+    return { total: nodes.length, springy: nodes.length - miss.length, miss: [...new Set(miss)] }
+  })
+}
+test('landscape motion coverage: spaces, activities and growth tabs', async ({ page }, info) => {
+  test.skip(!/landscape/.test(info.project.name), 'Play is designed for landscape pads only')
+  test.setTimeout(180_000)
+  await setup(page)
+  const report: Record<string, { total: number; springy: number; miss: string[] }> = {}
+  const entry: Record<string, string> = {}
+  for (const space of ['theater', 'chant', 'words', 'games', 'stickers', 'inbox']) {
+    await mount(page, { space }); await expect(page.locator(`dialog[data-space="${space}"]`)).toBeVisible()
+    report[`space:${space}`] = await springMiss(page)
+    entry[space] = await page.locator(`dialog[data-space="${space}"]`).evaluate(node => getComputedStyle(node).transitionProperty)
+  }
+  for (const kind of ['listen', 'trace', 'initial', 'repeat', 'book', 'listen-order', 'word-find', 'picture-match', 'word-bingo', 'sound-compare', 'chant']) {
+    await mount(page, { activity: kind })
+    await expect(page.locator('main[data-fixture-activity]')).toHaveAttribute('data-fixture-activity', kind)
+    report[`activity:${kind}`] = await springMiss(page)
+  }
+  await mount(page, { home: true, growth: true })
+  await page.getByRole('button', { name: 'Growth' }).click()
+  await expect(page.locator('.play-growth')).toBeVisible()
+  report.growth = await springMiss(page)
+  // 성장 탭 전환 — 탭이 보이는 두 칸 화면에서 View Transition 으로 바뀐다
+  const tabs = page.locator('.play-hub-tabs [role=tab]')
+  let tabVT: number | null = null
+  if (await tabs.count() > 1 && await tabs.nth(1).isVisible()) {
+    await page.evaluate(() => { const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown; vtCount?: number }; doc.vtCount = 0; const native = doc.startViewTransition?.bind(doc); if (native) doc.startViewTransition = (cb: () => void) => { doc.vtCount = (doc.vtCount ?? 0) + 1; return native(cb) } })
+    await tabs.nth(1).click()
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
+    tabVT = await page.evaluate(() => (document as Document & { vtCount?: number }).vtCount ?? 0)
+    expect(tabVT).toBe(1)
+  }
+  let total = 0, springy = 0
+  for (const entry of Object.values(report)) { total += entry.total; springy += entry.springy }
+  const misses = Object.fromEntries(Object.entries(report).filter(([, entry]) => entry.miss.length).map(([key, entry]) => [key, entry.miss]))
+  console.log('COVERAGE', info.project.name, JSON.stringify({ total, springy, misses, tabVT, entry }))
+  expect(springy).toBe(total)
+  for (const value of Object.values(entry)) expect(value).toMatch(/scale.*translate|translate.*scale/)
+})
