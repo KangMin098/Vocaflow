@@ -8,6 +8,7 @@
 // 지도의 초점 카드가 그대로 첫 제안이다 — 홈이 같은 판정을 다시 쓰지 않는다.
 // 기출 탐구는 언제나 열려 있다(진단이 탐구의 입장권이 아니다). 지도를 못 읽으면 오류로 말하고 기록 0 으로 추정하지 않는다.
 
+import { SceneArt } from '@/components/layout/SceneArt'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -138,7 +139,10 @@ export function HomeLanding({
           </Link>
         </header>
 
-        <JourneyHeader kind="explore" title="기출분석공간" description="문항에서 고른 근거를 풀이 기준으로 바꾸고, 새 문항에 적용해 봐요."/>
+        <div className="flex items-center justify-between gap-4">
+          <JourneyHeader kind="explore" title="기출분석공간" description="문항에서 고른 근거를 풀이 기준으로 바꾸고, 새 문항에 적용해 봐요." />
+          <SceneArt src="/illustrations/tines/scene-reason-v5.png" sizes="156px" className="hidden w-[156px] shrink-0 lg:block" />
+        </div>
         <div className={`${styles.canvas} ${l.canvas}`}>
           {navV3 ? <TodayTopV3 due={recordUnavailable ? null : due} itemResume={itemResume ?? null} /> : null}
           {/* ① 첫 제안 — 지도 초점이 맡는 경우에는 짧은 안내만 두고 지도 카드로 보낸다 */}

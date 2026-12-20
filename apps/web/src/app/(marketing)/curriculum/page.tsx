@@ -4,6 +4,7 @@
 // 공개 커리큘럼 지도(구간 설계 ⑥-1). 로그인은 선택 — 로그인하면 내 칸(진단된 경우)과 지나온 칸이 겹친다.
 // 칸 이름·기준선·공급·준비 상태는 전부 DB 실측(`lib/curriculum/load.ts`). 공급을 못 읽으면 「집계 준비 중」.
 
+import { SceneArt } from '@/components/layout/SceneArt'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -46,32 +47,30 @@ export default async function CurriculumPage() {
   const explainer = buildExplainerInput(data, excerpts)
 
   return (
-    <div className={`${WRAP} py-10 lg:py-14`}>
+    <div className={`${WRAP} py-6 lg:py-8`}>
       <CurriculumViewBeacon page="map" signedIn={!!my?.signedIn} />
-      <header className="max-w-[46rem]">
-        <p className="font-display text-[14px] font-[700] text-[var(--ju)]">커리큘럼</p>
-        <h1 className="mt-3 break-keep font-display text-[34px] font-[500] leading-[1.1] tracking-[-0.02em] text-[var(--t1)] md:text-[48px]">
-          열두 칸의 사다리
-        </h1>
-        <p className="mt-4 break-keep font-serif text-[18px] leading-[1.5] text-[var(--t2)]">
-          한 칸은 「이 칸에 서면 글의 낱말 95%를 안다」는 하나의 자입니다. 칸을 눌러 그 칸에서 할 수 있는 것과 지금 준비된 자료를 보세요.
-        </p>
-        {my?.signedIn && my.level === null && (
-          <p className="mt-4 break-keep font-body text-[14px] text-[var(--t1)]">
-            아직 내 칸을 찾지 않았어요.{' '}
-            <Link href="/diagnostic" className="inline-flex min-h-[44px] items-center font-[600] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">
-              내 위치 찾기
-            </Link>
+      <header className="grid items-center gap-6 md:grid-cols-[1fr_30%]">
+        <div>
+          <p className="font-display text-[14px] font-[700] text-[var(--ju)]">커리큘럼</p>
+          <h1 className="mt-3 break-keep font-display text-[34px] font-[500] leading-[1.1] tracking-[-0.02em] text-[var(--t1)] md:text-[48px]">
+            열두 칸의 사다리
+          </h1>
+          <p className="mt-4 break-keep font-serif text-[18px] leading-[1.5] text-[var(--t2)]">
+            글 속 낱말의 95%를 알면 그 칸의 글을 읽을 수 있어요. 칸을 골라 예문과 읽을거리를 확인하세요.
           </p>
-        )}
+          {my?.signedIn && my.level === null && (
+            <p className="mt-4 break-keep font-body text-[14px] text-[var(--t1)]">
+              아직 내 칸을 찾지 않았어요.{' '}
+              <Link href="/diagnostic" className="inline-flex min-h-[44px] items-center font-[600] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">
+                내 위치 찾기
+              </Link>
+            </p>
+          )}
+        </div>
+        <SceneArt src="/illustrations/tines/scene-journey-v5.png" sizes="320px" priority className="hidden max-h-[200px] w-full object-contain md:block" />
       </header>
 
       {courseProgress.viewerId && <CourseProgressSurface snapshot={courseProgress} variant="map" />}
-
-      <section aria-label="설명 영상" className="mt-8 grid gap-6 lg:grid-cols-2">
-        <ExplainerPlayer videoKey="ladder" input={explainer} />
-        <ExplainerPlayer videoKey="readable" input={explainer} />
-      </section>
 
       <nav aria-label="구간별 안내" className="mt-8 flex flex-wrap gap-2">
         {BANDS.map((b) => (
@@ -95,6 +94,11 @@ export default async function CurriculumPage() {
           <LadderMap rungs={data.rungs} supplyAvailable={data.supplyAvailable} excerpts={excerpts} my={my && my.level !== null ? my : null} />
         )}
       </div>
+
+      <section aria-label="설명 영상" className="mt-8 grid gap-6 lg:grid-cols-2">
+        <ExplainerPlayer videoKey="ladder" input={explainer} />
+        <ExplainerPlayer videoKey="readable" input={explainer} />
+      </section>
 
       <p className="mt-10 break-keep font-body text-[13px] text-[var(--t2)]">
         칸을 어떻게 재는지, 무엇이 잠정값인지는{' '}

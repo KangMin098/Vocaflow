@@ -26,7 +26,7 @@ const doubles: Record<string, string> = {
 const entry = `import {createRoot} from 'react-dom/client'
 import {BookSpotlight} from '@/components/library/browse/BookSpotlight'
 const first={id:'first',title:'First book',author:null,cefr_level:'A2',cefr_band:null,book_v_level:2,word_count:100,chapter_count:1,reading_minutes:2,cover_image_url:'/first.webp'}
-const second={...first,id:'second',title:'Second book'}
+const second={...first,id:'second',title:'The Extraordinary Adventures of a Traveller Through the Mountains and Across the Sea'}
 window.opened=[]
 createRoot(document.getElementById('root')).render(<BookSpotlight books={[first,second]} recommended={first}
  artwork={[{bookId:'second',src:'/scene.webp',position:'center'}]} onOpen={book=>window.opened.push(book.id)} />)`
@@ -98,4 +98,25 @@ it('removes featured artwork when returning to the illustration wall', async () 
   await page.getByRole('button', { name: '삽화 모아보기', exact: true }).click()
   expect(await page.locator('section').getAttribute('data-view')).toBe('gallery')
   expect(await page.locator('.book-spotlight__featured-art').count()).toBe(0)
+})
+
+it('keeps a long title and both action rows separate on a short desktop', async () => {
+  await page.setViewportSize({ width: 1024, height: 639 })
+  const next = page.getByRole('button', { name: '다음 추천 화면' })
+  await next.click()
+  await next.click()
+  expect(await page.locator('h2').textContent()).toContain('Extraordinary')
+  const bounds = await page.locator('section').evaluate(section => {
+    const box = (selector: string) => section.querySelector(selector)!.getBoundingClientRect()
+    return {
+      title: box('h2').top,
+      start: section.getBoundingClientRect().top,
+      actions: box('.book-spotlight__actions').bottom,
+      controls: box('.book-spotlight__controls').top,
+      end: section.getBoundingClientRect().bottom,
+    }
+  })
+  expect(bounds.title).toBeGreaterThan(bounds.start)
+  expect(bounds.actions).toBeLessThan(bounds.controls)
+  expect(bounds.end).toBeLessThanOrEqual(639)
 })

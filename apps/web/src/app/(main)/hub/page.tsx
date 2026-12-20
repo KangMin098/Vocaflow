@@ -20,11 +20,10 @@
 //   · 「오늘」 정본은 셸 나침반 모델(`buildWayfinder`) 하나 — 액자 레일은 같은 모델을 그린다(e2e 22-H · 23-②).
 //   · 수치 · 표지 · 제목은 발행 게이트를 지난 DB 실물(I5 · `hub-portal-query`). 못 센 수는 문장째 뺀다.
 
+import { SceneArt } from '@/components/layout/SceneArt'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import Image from 'next/image'
 import { editorialScene } from '@/lib/design/editorial-art'
-import type { CSSProperties } from 'react'
 
 import { Screen } from '@/components/ui/ios'
 import { ToneTabs } from '@/components/ui/ToneTabs'
@@ -76,9 +75,9 @@ export default async function HubPage() {
 
   return (
     <Screen width="full" background="bg" padX="none">
-      <div className="hub-reference mx-auto flex w-full max-w-[1360px] flex-col gap-24 px-4 pb-24 pt-6 md:gap-[156px] md:pt-10 lg:px-10">
+      <div className="hub-reference mx-auto flex w-full max-w-[1360px] flex-col gap-16 px-4 pb-24 pt-6 md:gap-24 md:pt-10 lg:px-10">
         {/* ── 히어로 + 서명 줄 + 제품 액자 (참조 ThreeBHero 세 칸) ── */}
-        <div className="flex flex-col gap-10 md:gap-12">
+        <div className="flex flex-col gap-6 md:gap-8">
           <HubBandTop data={band} />
           <section aria-label="오늘" className="hub-reference__intro">
             {/* 기출 한 줄 — 할 차례인 기출 일(다시 확인 · 대조 · 적용)이 있으면 그 줄, 없으면 기존 「기출 이어서」(멈춘 세트 · 오늘 복습이 있을 때만) */}
@@ -98,24 +97,15 @@ export default async function HubPage() {
                 </span>
               </PromoLink>
             )}
-            <h1
-              className="vf-rise mt-7 max-w-[22ch] break-keep [text-wrap:balance] font-display text-[32px] sm:text-[length:var(--fs-44)] font-[400] leading-[1.06] tracking-[-0.03em] text-[var(--t1)] md:text-[64px]"
-              style={{ '--rise-delay': '50ms' } as CSSProperties}
-            >
-              <span className="lg:hidden">읽을 것, 외울 것, <br className="sm:hidden" />
-              풀 것이
-              <br />
-              한 서가에 있습니다.</span>
-              {/* 로그인 학습자에겐 오늘 할 일이 제목이다 — 슬로건은 행동이 아니다(20회차 3관점: 115개가 작은 부제에 묻힘). */}
-              <span className="hidden lg:inline">{model ? model.now.headline : <>읽고, 담고,<br />다시 만나요.</>}</span>
+            <h1 className="mt-4 max-w-[22ch] break-keep text-balance font-display text-[32px] font-[500] leading-[1.22] tracking-[-0.03em] text-[var(--t1)] md:text-[44px]">
+              {model ? model.now.headline : '내가 읽을 수 있는 영어책을 찾아보세요'}
             </h1>
-            <p
-              className="vf-rise mt-6 max-w-[56ch] break-keep font-serif text-[length:var(--fs-20)] leading-[1.35] text-[var(--ju)] md:text-[length:var(--fs-32)]"
-              style={{ '--rise-delay': '100ms' } as CSSProperties}
-            >
-              {model ? <><span className="lg:hidden">{model.now.headline}</span><span className="hidden lg:inline">읽고, 담고, 다시 만나요.</span></> : 'everyEn은 내가 아는 비율을 재고, 지금 읽을 수 있는 것부터 꺼내 줍니다.'}
-            </p>
-            <div className="vf-rise mt-8 flex flex-wrap gap-3" style={{ '--rise-delay': '150ms' } as CSSProperties}>
+            {!model && (
+              <p className="mt-4 break-keep font-body text-[16px] leading-relaxed text-[var(--t2)]">
+                아는 단어의 비율로 지금 읽기 좋은 책을 골라 드려요.
+              </p>
+            )}
+            <div className="mt-6 flex flex-wrap gap-3">
               <PromoLink href={primary.href} slot="hero" index={1} className={`${BTN.primary} lg:min-h-[52px] lg:px-7 lg:text-[16px]`}>
                 {primary.label}
               </PromoLink>
@@ -125,13 +115,13 @@ export default async function HubPage() {
             </div>
           </section>
 
-          {!model && <TitleMarquee books={portal.newBooks} />}
           <div aria-hidden className="hub-reference__art hidden lg:block">
-            <Image src={editorialScene('scene-journey-v4')} alt="" width={660} height={346} sizes="(min-width: 1440px) 700px, 50vw" className="h-full w-full object-contain [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)]" priority />
+            <SceneArt src={editorialScene('scene-journey-v4')} sizes="(min-width: 1024px) 440px, 100px" className="h-full w-full object-contain [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)]" priority />
           </div>
 
           <ProductFrame model={model} books={portal.newBooks} facts={portal.facts} />
           <CourseToday />
+          {!model && <TitleMarquee books={portal.newBooks} />}
         </div>
 
         {/* 아래 띠는 방문자용 홍보다 — 로그인 학습자에게는 그리지 않는다(act6 #14 · hub-sections.ts). */}

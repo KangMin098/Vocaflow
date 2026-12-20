@@ -3,6 +3,7 @@
 // 파닉스 화면 골격 — 왼쪽(넓은 화면)·위(좁은 화면)에 단원 표, 그 옆에 고른 단원 하나의 동작판.
 // 숫자는 사전 실측 낱말 수뿐이다. 낱말이 없는 단원은 「준비 중」으로 정직하게 둔다.
 
+import { SceneArt } from '@/components/layout/SceneArt'
 import Link from 'next/link'
 
 import { STAGE_LABEL, STAGE_ORDER, UNITS, type PhonicsUnitId, type UnitTable } from '@/lib/phonics/units'
@@ -25,12 +26,17 @@ export function PhonicsScreen({ table, unit, loadError }: Props) {
   return (
     <section aria-labelledby="phonics-title" className="mx-auto w-full max-w-[1080px] px-4 py-8 lg:px-10">
       <PhonicsViewed units={filled} unit={unit} />
-      <p className="break-keep font-mono text-[11px] font-[700] uppercase tracking-[0.07em] text-[var(--t2)]">
-        초등 과정 · V1~V2
-      </p>
-      <h1 id="phonics-title" className="mt-1 break-keep font-display text-[28px] font-[600] text-[var(--ju)]">
-        파닉스
-      </h1>
+      <header className="flex items-center justify-between gap-4">
+        <div>
+          <p className="break-keep font-mono text-[13px] font-[700] uppercase tracking-[0.07em] text-[var(--t2)]">
+            초등 과정 · V1~V2
+          </p>
+          <h1 id="phonics-title" className="mt-1 break-keep font-display text-[32px] font-[600] text-[var(--t1)]">
+            파닉스
+          </h1>
+        </div>
+        {!current && <SceneArt src="/illustrations/tines/scene-listen-v5.png" sizes="156px" className="w-1/4 max-w-[156px]" />}
+      </header>
 
       {loadError && (
         <p role="alert" className="mt-4 break-keep font-body text-[14px] text-[var(--t1)]">

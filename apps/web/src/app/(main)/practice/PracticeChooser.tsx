@@ -24,6 +24,7 @@
 
 'use client'
 
+import { SceneArt } from '@/components/layout/SceneArt'
 import { ArrowRight, Gamepad2 } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -119,13 +120,13 @@ export function PracticeChooser({
   const rest = orderFacetsByNeed(FACET_ORDER.filter((f) => f !== lead), progressOf)
 
   return (
-    <div className="flex flex-col gap-6 py-8 md:py-10">
+    <div className="flex flex-col gap-5 py-6">
       <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h1 className="font-editorial text-[30px] font-[500] leading-[1.15] tracking-[-0.014em] text-[var(--t1)] md:text-[36px]">
           연습
         </h1>
         {ownedTotal != null && (
-          <span className="font-mono text-[12px] tabular-nums text-[var(--t2)]">
+          <span className="font-mono text-[13px] tabular-nums text-[var(--t2)]">
             내 단어 {ownedTotal.toLocaleString()}개
           </span>
         )}
@@ -159,10 +160,10 @@ export function PracticeChooser({
             않으면 안 보였다. 조용하되 **보이는 곳**에 둔다.
             글자는 12px, 누를 곳은 44px(프로젝트 하한). */}
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-4">
-          <h2 className="font-body text-[12px] text-[var(--t2)]">다른 쪽도 연습할 수 있어요</h2>
+          <h2 className="font-body text-[13px] text-[var(--t2)]">다른 쪽도 연습할 수 있어요</h2>
           <Link
             href={GAME_LAB_HREF}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-2 font-body text-[12px] text-[var(--t2)] no-underline transition-colors hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-2 font-body text-[13px] text-[var(--t2)] no-underline transition-colors hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
           >
             <Gamepad2 size={13} aria-hidden className="shrink-0" />
             Game Lab {GAME_COUNT}종 전부
@@ -221,11 +222,11 @@ function LeadCard({
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         {/* 자간을 주지 않는다 — 라틴 eyebrow 관습(0.16em)을 한글에 그대로 쓰면
             "지 금  가 장  무 른  곳" 으로 벌어져 낱글자로 읽힌다(실측). */}
-        <p className="font-body text-[11px] font-[700] text-[var(--t3)]">
+        <p className="font-body text-[13px] font-[700] text-[var(--t3)]">
           {isMeasured ? '지금 가장 무른 곳' : '여기서부터'}
         </p>
         {progress && (
-          <p className="font-mono text-[11px] tabular-nums text-[var(--t2)]">
+          <p className="font-mono text-[13px] tabular-nums text-[var(--t2)]">
             {progress.passed}/{progress.tried} 통과
           </p>
         )}
@@ -254,7 +255,7 @@ function LeadCard({
               style={{ width: `${Math.round((progress.passed / progress.tried) * 100)}%` }}
             />
           </div>
-          <span className="font-mono text-[12px] font-[700] tabular-nums text-[var(--t1)]">
+          <span className="font-mono text-[13px] font-[700] tabular-nums text-[var(--t1)]">
             {Math.round((progress.passed / progress.tried) * 100)}%
           </span>
         </div>
@@ -272,7 +273,7 @@ function LeadCard({
           {/* 라벨이 "대기" 인 이유: 이 수는 **큐 전체**다. 도구 화면의 "This Session 20" 은
               거기서 고른 세션 길이라 다른 수다 — "이번에 50개" 로 쓰면 정면으로 어긋난다. */}
           {amount != null && amount > 0 && (
-            <span className="font-mono text-[12px] tabular-nums text-[var(--t2)]">
+            <span className="font-mono text-[13px] tabular-nums text-[var(--t2)]">
               대기 {amount}개
             </span>
           )}
@@ -288,7 +289,7 @@ function LeadCard({
         height={1328}
         className="hidden w-[220px] select-none rounded-[var(--r-xl)] md:block lg:hidden"
       />
-      <Image src={PRACTICE_EDITORIAL_ART[facet]} alt="" width={1536} height={1024} sizes="(min-width: 1440px) 440px, 36vw" className="practice-editorial-lead hidden h-auto w-[440px] max-w-[40vw] select-none object-contain lg:block" />
+      <SceneArt src={PRACTICE_EDITORIAL_ART[facet]} sizes="(min-width: 1360px) 440px, 36vw" className="practice-editorial-lead hidden h-auto w-[360px] max-w-[40vw] select-none object-contain lg:block" />
     </section>
   )
 }
@@ -383,7 +384,7 @@ function ToolRow({ tools, className = '' }: { tools: PracticeTool[]; className?:
         <li key={t.href}>
           <Link
             href={t.href}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--t2)_12%,transparent)] px-3 font-mono text-[12px] text-[var(--t2)] no-underline hover:text-[var(--t1)] hover:ring-1 hover:ring-[var(--t2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] motion-safe:transition-colors"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--t2)_12%,transparent)] px-3 font-mono text-[13px] text-[var(--t2)] no-underline hover:text-[var(--t1)] hover:ring-1 hover:ring-[var(--t2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] motion-safe:transition-colors"
           >
             {t.isGame && <Gamepad2 size={12} aria-hidden className="shrink-0" />}
             {t.label}

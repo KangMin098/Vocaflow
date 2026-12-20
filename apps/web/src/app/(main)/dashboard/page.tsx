@@ -32,6 +32,7 @@
 // 조치 표면이 둘로 남아 있었다. 4상태는 "지금 뭘 할까"(forward)라 띠의 소관이고,
 // 이 화면은 "얼마나 오래 가나"(backward)를 맡는다.
 
+import { SceneArt } from '@/components/layout/SceneArt'
 import Image from 'next/image'
 import { editorialScene } from '@/lib/design/editorial-art'
 import { ChartNoAxesCombined, History, Hourglass, PanelsTopLeft, Signpost, type LucideIcon } from 'lucide-react'
@@ -148,9 +149,9 @@ export default async function DashboardPage() {
             <span className="font-display text-[14px] font-[700] tracking-[0.04em] text-[var(--ju)]">
               {kstDateLabel(now)}
             </span>
-            <h1 className="mt-3 break-keep font-display text-[36px] font-[400] leading-[1.06] tracking-[-0.03em] text-[var(--t1)] md:text-[52px]">
-              <span className="text-[var(--ju-ink)]">{overview.userName}</span>
-              <span>님이 지나온 길</span>
+            <h1 className="mt-3 break-keep font-display text-[36px] font-[400] leading-[1.2] tracking-[-0.03em] text-[var(--t1)] md:text-[52px]">
+              <span className="[overflow-wrap:anywhere]">{overview.userName}</span>
+              <span>님의 학습 기록</span>
             </h1>
           </div>
           <Image
@@ -161,7 +162,7 @@ export default async function DashboardPage() {
             priority
             className="hidden w-[120px] shrink-0 select-none md:block lg:hidden"
           />
-          <Image src={editorialScene('scene-growth-v4')} alt="" width={960} height={640} priority sizes="280px" className="reference-scene hidden h-auto w-[280px] [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)] shrink-0 select-none lg:block" />
+          <SceneArt src={editorialScene('scene-growth-v4')} priority sizes="280px" className="reference-scene hidden h-auto w-[280px] [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_78%)] shrink-0 select-none lg:block" />
         </header>
 
         {/* ── v07 「주묵 판면」 ────────────────────────────────────────────────

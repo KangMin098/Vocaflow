@@ -94,7 +94,7 @@
   .dashboard-reference { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px 72px; padding-top: 18px; }
   .dashboard-reference > header { grid-column: 1 / -1; min-height: 0; align-items: center; }
   .dashboard-reference > header h1 { max-width: 20ch; font-size: 44px; }
-  .dashboard-reference > header .reference-scene { width: 320px; } /* v2 원화는 사람이 있어 180px 이면 얼굴이 안 보였다(2026-12-15) */
+  .dashboard-reference > header .reference-scene { width: 280px; max-height: 152px; object-fit: contain; }
   .dashboard-reference > div > h2 { font-size: 26px; }
   .dashboard-reference h2 { margin-top: 0; }
   .dashboard-reference__memory > h2,
@@ -109,7 +109,7 @@
   .dashboard-reference__history { grid-column: 1 / -1; }
   /* 「지금 할 1가지」 — 첫 화면 전체 폭 한 줄: 왼쪽 행동(제목·이유·시작) · 오른쪽 기억 4상태·실제 단어.
      카드들이 같은 무게로 나란히 서서 다음 행동 위계가 약했다(2026-12-15 독립 채점 구성 7.0) */
-  .dashboard-reference > [data-testid="dashboard-today-focus"] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 56px; align-content: start; padding: 36px 40px; background: var(--tint-lavender); border-color: transparent; }
+  .dashboard-reference > [data-testid="dashboard-today-focus"] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 40px; align-content: start; padding: 24px 32px; background: var(--tint-lavender); border-color: transparent; }
   /* 명시 슬롯 — 형제 순서에 기대지 않는다(독립 채점 §11-9 지적) */
   .dashboard-reference > [data-testid="dashboard-today-focus"] > [data-slot="memory"] { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
   .dashboard-reference > [data-testid="dashboard-today-focus"] > [data-slot="memory"] > ul { margin: 0; }
@@ -161,11 +161,11 @@
   /* Home: 장식은 실제 자체 선화 띠 한 장, 오늘의 실제 데이터는 열린 작업면. */
   .hub-reference { max-width: 1440px; }
   .hub-reference { padding-top: 18px; }
-  .hub-reference > div:first-child { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: center; }
-  .hub-reference__intro { grid-column: 1; grid-row: 1; }
-  .hub-reference__intro h1 { font-size: 48px; }
+  .hub-reference > div:first-child { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; }
+  .hub-reference__intro { grid-column: 1; grid-row: 1; padding-block: 16px; }
+  .hub-reference__intro h1 { font-size: clamp(36px, 3vw, 44px); }
   .hub-reference__intro > p { font-size: 20px; }
-  .hub-reference__art { grid-column: 2; grid-row: 1; height: 300px; margin: 0; overflow: hidden; }
+  .hub-reference__art { grid-column: 2; grid-row: 1; height: clamp(208px, 30vh, 264px); margin: 0; overflow: hidden; }
   .hub-reference__art img { object-fit: contain; }
   .hub-reference > div:first-child > :not(.hub-reference__intro):not(.hub-reference__art) { grid-column: 1 / -1; }
   .hub-reference > section { position: relative; }

@@ -211,6 +211,25 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
 .books-reference-page :is(a, button, input, select):focus-visible,
 :is(.book-detail-sheet, .book-preview-sheet, .book-confirm-sheet) :is(a, button, input, select):focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; }
 
+/* Let a long title increase the height instead of clipping the action row. */
+@media (min-width: 701px) {
+  .book-spotlight {
+    display: grid;
+    align-items: center;
+    min-height: clamp(396px, 50svh, 524px);
+    padding-block: 32px 84px;
+  }
+  .book-spotlight__copy { position: relative; bottom: auto; min-width: 0; overflow-wrap: anywhere; }
+  .book-spotlight h2 { font-size: clamp(28px, 2.8vw, 44px); }
+  .book-spotlight__eyebrow { margin-bottom: 12px; }
+  .book-spotlight__meta { margin-top: 12px; font-size: 13px; }
+  .book-spotlight__description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 12px; }
+  .book-spotlight__actions { margin-top: 20px; }
+  .book-spotlight__cover { inset: 6% 6% 14% 52%; }
+  .book-spotlight__controls { bottom: 16px; }
+  .books-page-heading__nav a[aria-current="page"] { box-shadow: inset 0 -3px var(--p); }
+}
+
 @media (max-width: 1023px) {
   .books-reference-page { padding: 0 0 48px; }
   .books-reference-page .books-reference__catalogue-layout { grid-template-columns: 190px minmax(0, 1fr); gap: 24px; }
