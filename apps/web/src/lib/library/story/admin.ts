@@ -502,30 +502,46 @@ export async function registerStoryCandidate(deps: StoryDeps, form: StoryFormLik
   ])
   if (!up.ok) return up
 
+  return registerFiles(deps, auth.viewer, step, up.json)
+}
+
+// 서버 내부에서 생성한 대형 판본 전용. HTTP 요청은 위 업로드 한도를 그대로 적용한다.
+export async function registerLocalStoryEdition(
+  deps: StoryDeps,
+  files: Record<'source' | 'policy' | 'edition', unknown>,
+): Promise<StoryResult<StoryRegisterResult>> {
+  const auth = await requireStoryStaff(deps.client, 'curator')
+  if (!auth.ok) return auth
+  return registerFiles(deps, auth.viewer, 'edition', files)
+}
+
+async function registerFiles(
+  deps: StoryDeps, viewer: StoryViewer, step: StoryRegisterStep, files: UploadJson,
+): Promise<StoryResult<StoryRegisterResult>> {
   // 첫 변경 전에 전체 입력을 끝까지 다시 검증한다.
-  const ev = evaluateCandidate(up.json, deps.now())
+  const ev = evaluateCandidate(files, deps.now())
   if (ev.blocked) return failStory(ev.blocked.code, ev.blocked.stage, ev.blocked.issues)
   if (!ev.source) return failStory('validation_failed', 'snapshot')
 
   const client = deps.client
-  const srcRes = await callStoryRpc(client, 'story_admin_register_source', { p_snapshot: up.json.source })
+  const srcRes = await callStoryRpc(client, 'story_admin_register_source', { p_snapshot: files.source })
   if (!srcRes.ok) return srcRes
   const source = parseSourceRow(srcRes.data)
   if (!source) return unexpected()
   if (source.identity_sha256 !== ev.source.identity_sha256 || source.text_sha256 !== ev.source.sha256) {
     return failStory('source_identity_mismatch', 'rpc', [], { step, source })
   }
-  if (step === 'source') return success(auth.viewer, { step, source, policy: null, edition: null })
+  if (step === 'source') return success(viewer, { step, source, policy: null, edition: null })
 
   if (!ev.policy) return failStory('validation_failed', 'policy', [], { step, source })
-  const polRes = await callStoryRpc(client, 'story_admin_register_policy', { p_source_id: source.source_id, p_policy: up.json.policy })
+  const polRes = await callStoryRpc(client, 'story_admin_register_policy', { p_source_id: source.source_id, p_policy: files.policy })
   if (!polRes.ok) return { ...polRes, partial: { step, source } }
   const policy = parsePolicyRows(polRes.data)
   if (!policy) return unexpected({ step, source })
   if (policy.policy_sha256 !== ev.policy.policy_sha256) {
     return failStory('policy_hash_mismatch', 'rpc', [], { step, source, policy })
   }
-  if (step === 'policy') return success(auth.viewer, { step, source, policy, edition: null })
+  if (step === 'policy') return success(viewer, { step, source, policy, edition: null })
 
   if (!ev.edition || !ev.decision) return failStory('validation_failed', 'edition', [], { step, source, policy })
   const editionKey = ev.edition.edition.edition_key
@@ -537,7 +553,7 @@ export async function registerStoryCandidate(deps: StoryDeps, form: StoryFormLik
       policy,
     })
   }
-  const edRes = await callStoryRpc(client, 'story_admin_submit_edition', { p_slot_id: slot.slot_id, p_artifact: up.json.edition })
+  const edRes = await callStoryRpc(client, 'story_admin_submit_edition', { p_slot_id: slot.slot_id, p_artifact: files.edition })
   if (!edRes.ok) return { ...edRes, partial: { step, source, policy } }
   const row = firstRow(edRes.data)
   if (!row || !isUuid(row.edition_version_id) || !str(row.edition_sha256) || !str(row.activities_sha256) || typeof row.created !== 'boolean') {
@@ -555,7 +571,7 @@ export async function registerStoryCandidate(deps: StoryDeps, form: StoryFormLik
   if (edition.edition_sha256 !== ev.edition.edition_sha256 || edition.activities_sha256 !== ev.edition.activities_sha256) {
     return failStory('edition_hash_mismatch', 'rpc', [], { step, source, policy, edition })
   }
-  return success(auth.viewer, { step, source, policy, edition })
+  return success(viewer, { step, source, policy, edition })
 }
 
 export async function listStorySlots(deps: StoryDeps): Promise<StoryResult<{ slots: StorySlotRow[] }>> {

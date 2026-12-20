@@ -1,0 +1,916 @@
+{
+  "entryEnd": 3,
+  "schema": "classic-draft@1",
+  "bookId": "b7706416-107f-4758-9402-f90603c7310c",
+  "sourceHash": "f844689edc99275f01093be3389b5ff95981b223f9163a3de78323a3bc3a2b8e",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "A Study in Scarlet",
+  "hook": "A war wound sent me home to England. With my money running out in London, where was I going to live?",
+  "units": [
+    {
+      "title": "Two Men with One Problem",
+      "observation": "군 경력은 머리의 지식보다 몸에 남은 단서인 부상과 햇볕으로 압축했다. 두 사람이 방을 구한다는 우연을 살리고 실험 이야기를 먼저 전한다.",
+      "rationale": "독자는 왓슨의 과거를 알고 있어 처음 만난 홈스가 무엇을 볼지 나중에 되짚을 수 있다.",
+      "reader_expectation": "스탬퍼드가 소개를 해 주고도 책임지지 않겠다는 이유가 뭘까?",
+      "paragraphs": [
+        "In 1878 I became a doctor. I joined the army and went to war in Afghanistan. A bullet broke my shoulder. Murray, the man who looked after me, threw me across a horse and got me safely away. At the hospital at Peshawar I was just strong enough to sit outside in the sunshine when a fever nearly killed me. The army sent me home to England with nine months to get well.",
+        "London was eating up my money. One day an old friend, Stamford, tapped me on the shoulder. I told him over lunch at the Holborn that I needed someone to share rooms with. “That’s odd,” he said. “You’re the second man today who’s told me that.” “Who’s the first?” “A fellow at the hospital. Sherlock Holmes.” “Then introduce us!” Stamford gave me a long look over his glass. “You haven’t met him yet.”",
+        "As we walked to the hospital, Stamford tried to explain. “He’s mad about finding things out. I could imagine him giving a friend some strange drug just to see what happened. Mind you, he’d try it himself too.” “That seems fair,” I said. “And you should see him beating bodies with a stick.” “Beating people?” “Dead ones, Watson. He wants to know whether you can leave marks on a body after death.”"
+      ],
+      "first_paragraph": 0,
+      "last_paragraph": 29
+    },
+    {
+      "title": "A Drop of Blood",
+      "observation": "화학 실험 절차는 한 방울의 피와 얼룩의 의미로 줄였다. 손의 상처와 동거 조건을 차례로 보여 준다.",
+      "rationale": "작은 흔적에 몰두하는 인물이 상대의 과거도 한눈에 읽어 냈다는 궁금증을 남긴다.",
+      "reader_expectation": "왓슨이 한마디도 하기 전에 홈스는 무엇을 알아챘을까?",
+      "paragraphs": [
+        "We found him among bottles and little blue flames. “I’ve got it!” he cried, running toward us holding up a glass tube. “Dr. Watson, Mr. Sherlock Holmes,” said Stamford. “How do you do? You’ve been in Afghanistan, I see.” “How on earth ...?” He’d already turned back to his table. A drop of blood in a great deal of water, a little of this and that, and the clear liquid turned brown.",
+        "“Think of a brown spot on a coat,” Holmes said. “Is it mud? Fruit juice? Old blood? Now I can tell!” He looked as pleased as a boy with a new toy. He held out his hand. Little bits of plaster covered his fingers, and chemicals had left marks all over them. “I work with poisons. Best to be careful.” Then Stamford mentioned rooms. Holmes knew of just the place in Baker Street.",
+        "First we had to tell each other the worst. Holmes smoked, did experiments and sometimes went days without saying a word. I kept a dog, got up at strange hours and couldn’t stand noise. “Does a violin count as noise?” he asked. “That depends on the player.” We shook hands and agreed to see the rooms at noon next day. Outside I had one question for Stamford. “How did he know about Afghanistan?”"
+      ],
+      "first_paragraph": 30,
+      "last_paragraph": 68
+    },
+    {
+      "title": "The List I Burned",
+      "observation": "홈스가 모르는 천문 지식과 잘 아는 진흙을 짝지었다. 왓슨이 만든 목록의 빈칸을 의뢰인 출입과 바이올린으로 잇는다.",
+      "rationale": "탐정의 첫 수수께끼를 본인의 직업으로 만들어 왓슨과 함께 추론하게 한다.",
+      "reader_expectation": "홈스가 일부러 비워 둔 머릿속 공간에는 무슨 지식이 필요할까?",
+      "paragraphs": [
+        "We took the rooms at 221B Baker Street at once. Our sitting room had two big windows and plenty of light. As I unpacked, I watched Holmes handle a piece of glass as thin as ice. Those stained fingers could be very gentle. In the weeks that followed I learned a great many things about my tall, thin companion. One thing I couldn’t discover was what he did for a living.",
+        "I made a list. Chemistry, excellent. Crime, knows every case. Soil, can tell which part of London he’s visited by the mud on his trousers. The stars, nothing! He scarcely cared that the earth went round the sun. “My head is a little room,” he said. “Why fill it with things I don’t need?” I threw the list into the fire. What possible job needed all that mud and none of the stars?",
+        "Some evenings Holmes sat with his eyes closed and his violin across his knee. Strange bits of music came out. When I asked, he could play a beautiful tune too. During the day all kinds of people called. A little sharp looking man, a fine young lady, an old woman. I always had to leave the room. Then one morning I found a magazine on the breakfast table. Someone had marked an article in pencil."
+      ],
+      "first_paragraph": 69,
+      "last_paragraph": 97
+    },
+    {
+      "title": "The Man Across the Street",
+      "observation": "소설 속 탐정과의 비교를 줄이고 잡지의 주장 바로 뒤에 아프가니스탄 질문의 답과 푸른 봉투 실험을 붙였다.",
+      "rationale": "이미 아는 사실을 설명하는 데 그치지 않고 눈앞의 낯선 사람에게 같은 방법을 시험한다.",
+      "reader_expectation": "파란 봉투를 든 남자에게서는 어떤 단서가 보일까?",
+      "paragraphs": [
+        "The writer claimed that a stranger’s nails, sleeves and boots could tell you his whole history. “What nonsense!” I pointed with my egg spoon. “I’d like to put this fellow on a train and have him tell me what every passenger does.” “You’re welcome to try,” said Holmes. “I wrote it.” I put the spoon down. “You see, Watson, I’m a detective. Other detectives come to me when they’re stuck.”",
+        "“So those visitors ...” “My clients.” Holmes lit his pipe. “Remember Afghanistan? You look like a doctor, but you stand like a soldier. An army doctor, then. Your face is brown, your wrists are pale. You’ve been somewhere hot. You’ve been ill, and you hold your left arm very stiffly. Where might a British army doctor have had such a hard time lately?” Of course! It sounded so easy now.",
+        "Across the street a strong man carrying a large blue envelope looked up at the house numbers. “What’s that fellow looking for?” I asked. “You mean the retired sergeant from the Marines?” said Holmes. A fine guess when nobody could check it! Then the man came straight to our door. “What did you do before this?” I asked as he handed over the letter. “Sergeant, sir. Royal Marines.” He gave us a smart salute and left."
+      ],
+      "first_paragraph": 98,
+      "last_paragraph": 130
+    },
+    {
+      "title": "A Letter for Holmes",
+      "observation": "문신의 답과 그렉슨의 편지를 잇고 공을 누가 차지할지에 대한 농담을 남긴다. 현장에 닿기 전 내린 이유는 진흙길에서 보여 준다.",
+      "rationale": "집 안의 시신보다 먼저 보존해야 할 단서를 독자도 발견하게 한다.",
+      "reader_expectation": "이미 경찰이 지나간 길에서 홈스는 어떤 자국을 골라낼까?",
+      "paragraphs": [
+        "“An anchor on his hand,” Holmes explained. “A sailor’s mark. And he walks like a soldier who’s used to giving orders. Now, what does Gregson want?” I read the letter aloud. A policeman had seen a light in an empty house at 3 Lauriston Gardens. Inside lay a dead American named Enoch Drebber. There was blood in the room but no wound on the body. Inspector Gregson wanted help. Holmes suddenly looked much more awake.",
+        "“Gregson and Lestrade are the best men at Scotland Yard,” said Holmes. “They’ll each try to beat the other. If I solve it, they’ll take the credit.” Still, he called a cab. Would I come? I had my hat on almost before he’d finished asking. He stopped the driver early and we walked the last hundred yards. A dark house stood behind a narrow garden. People crowded against the low wall.",
+        "I expected Holmes to hurry inside. Instead he looked up and down the street, then walked along the edge of the grass. His eyes never left the muddy path. Twice he stopped. “Nothing out there,” Gregson told him at the door. “I wish you’d noticed that before you marched half the police force across it,” Holmes replied. He followed the inspector into a large room with no furniture and a thick coat of dust."
+      ],
+      "first_paragraph": 131,
+      "last_paragraph": 174
+    },
+    {
+      "title": "What Fell to the Floor",
+      "observation": "시신의 상세 묘사를 줄이고 입술과 구두와 결혼반지에 시선을 머물게 했다. 소지품은 동행자의 이름과 출항 계획 중심으로 남겼다.",
+      "rationale": "아무 상처도 없는 남자 곁의 피와 주인 없는 반지를 다른 종류의 수수께끼로 구분한다.",
+      "reader_expectation": "반지 주인과 편지에 쓰인 스탠거슨은 어떤 사이일까?",
+      "paragraphs": [
+        "The man on the floor had died in great fear. As a doctor I’d seen plenty of death, but that face stayed with me. Holmes examined him quickly, smelled his lips and looked at the bottoms of his shining boots. As the men lifted the body, something hit the floor with a little music of its own. Lestrade caught it. In his open hand lay a gold wedding ring. “A woman’s!” he cried.",
+        "On the bottom step outside the room Gregson had laid out the contents of the man’s pockets. There was a gold watch and chain. Whoever had killed Drebber hadn’t come for money. Letters from a shipping company spoke of a trip home to America. One was for Drebber. The other was for Joseph Stangerson, his secretary. Gregson had already sent a message to Cleveland. Then Lestrade called us back into the room."
+      ],
+      "first_paragraph": 175,
+      "last_paragraph": 217
+    },
+    {
+      "title": "Five Letters",
+      "observation": "벽 글씨의 상반된 해석 사이에 재를 모으고 길이를 재는 동작을 배치했다. 독살이라는 대답은 문간까지 늦췄다.",
+      "rationale": "홈스와 레스트레이드의 설명 중 어느 쪽이 증거를 더 많이 설명하는지 비교하게 한다.",
+      "reader_expectation": "피로 쓴 단어가 독일어라면 정말 독일 사람이 남겼을까?",
+      "paragraphs": [
+        "Where the paper had fallen off the wall, someone had written RACHE in blood. “Rachel!” said Lestrade. “The writer never finished her name!” Holmes got out a tape and a round glass. He measured the floor, studied the wall and swept a little grey ash into a little envelope. At last he spoke. “Look for a tall man with small feet, square boots and long nails on his right hand. Probably a red face too.”",
+        "“He came here with Drebber in a four-wheeled cab. One of the horse’s shoes is new.” The two inspectors stared at him in surprise. “What killed the man?” “Poison.” Holmes turned at the door. “One more thing, Lestrade. Rache is a German word. It means revenge. I shouldn’t spend too much time looking for Miss Rachel.” We left them standing there, both with their mouths open."
+      ],
+      "first_paragraph": 218,
+      "last_paragraph": 230
+    },
+    {
+      "title": "The Man Who Found the Body",
+      "observation": "발자국과 글씨 높이를 나란히 보여 주고 전보와 방문의 순서를 유지했다. 새로운 말발굽 자국과 붉은 얼굴의 확신 정도를 구분한다.",
+      "rationale": "추리의 근거를 하나씩 확인하면서 아직 설명하지 않은 단서에도 관심을 두게 한다.",
+      "reader_expectation": "현장을 가장 먼저 본 순경이 그 붉은 얼굴을 기억할까?",
+      "paragraphs": [
+        "Holmes sent a long telegram. In the cab I demanded answers. “The wheel marks were deep, Watson. It hadn’t rained for a week until last night. One hoof left a much sharper mark than the others. A new shoe. And look how far apart those muddy footprints were. A tall man. People write at eye level too. That word was six feet up the wall.” “And his nail?” “It scratched the wall.”",
+        "The ash told Holmes what sort of cigar the man smoked. He wouldn’t tell me about the red face. “Let’s hear what John Rance has to say.” Rance was the policeman who’d found the body. We left the cab and went down a narrow passage, past a crowd of children and under rows of washing. At number 46 we learned that Rance was in bed. We sat down to wait."
+      ],
+      "first_paragraph": 231,
+      "last_paragraph": 250
+    },
+    {
+      "title": "A Drunk at the Gate",
+      "observation": "되돌아선 순경과 가짜 술꾼을 함께 제시하고 귀가하는 홈스의 노래와 왓슨의 고민을 대비했다.",
+      "rationale": "잃어버린 반지가 범인을 현장으로 다시 부른 이유와 다음 유인책을 연결한다.",
+      "reader_expectation": "잃어버린 반지를 찾으러 한 번 더 올 만큼 절실한 이유는 뭘까?",
+      "paragraphs": [
+        "Holmes turned a small gold coin between his fingers. Rance watched it closely as he told us about the light. “I went straight to the door ...” “Then back to the gate,” said Holmes. Rance stared. “Were you hiding somewhere?” “No. Go on.” Rance admitted he’d gone back to look for company. The house had a bad name. Finally he went in alone, found the body and blew his whistle.",
+        "Had anyone come? Only a drunk so bad Rance and another officer had to hold him up. Tall fellow. Red face. “You had our man in your hands!” cried Holmes. In the cab I asked why a killer would come back. “For the ring, Watson. We’ll use it to fish for him again. A murder leaves a bright red thread, Watson. A scarlet thread. Pull it free and see where it leads.” Holmes sang to himself all the way home. I sat wondering how he could enjoy a tune with that dead face still before my eyes."
+      ],
+      "first_paragraph": 251,
+      "last_paragraph": 287
+    },
+    {
+      "title": "Found on the Road",
+      "observation": "연주회 후의 음악론은 줄이고 기사에 없던 반지를 광고에 쓰는 이유를 부각했다. 미국 답전의 내용은 숨긴다.",
+      "rationale": "왓슨과 함께 덫을 준비하며 범인만 알고 있는 사실을 구별하게 한다.",
+      "reader_expectation": "광고를 읽은 사람 중 누가 자기 반지라고 주장할까?",
+      "paragraphs": [
+        "While Holmes went to a concert, I lay on the sofa. Every time I closed my eyes I saw Drebber. Could a smell on his lips really tell Holmes he’d been poisoned? When Holmes came home he had news. The answer from America agreed with his ideas. He opened the evening paper. The story of the murder said nothing about the ring. But there it was in another part of the paper.",
+        "“Found on the Brixton Road. A gold wedding ring. Ask for Dr. Watson between eight and nine.” My own name! “But Holmes, I haven’t got a ring.” He dropped a ring into my hand. “A very good copy. He risked going back to the house for it. He’ll certainly try an advertisement.” I had my old army gun ready. A bell rang downstairs. We heard the front door open."
+      ],
+      "first_paragraph": 288,
+      "last_paragraph": 320
+    },
+    {
+      "title": "A Visitor Who Could Run",
+      "observation": "소여 부인의 가족사를 반지를 걱정할 사정으로 줄였다. 마차의 빈 객석을 보여 준 뒤에야 홈스의 변장 추측을 들려준다.",
+      "rationale": "홈스가 틀릴 수 있다는 점을 웃으며 보여 주고 도망을 도운 사람의 존재를 남긴다.",
+      "reader_expectation": "범인이 믿고 일을 맡길 수 있는 이 친구는 누구일까?",
+      "paragraphs": [
+        "Instead of a tall, dangerous man, we saw a bent old woman. “It’s my Sally’s ring!” The old woman pointed at the paper. Her daughter’s husband was away at sea. What would he say if he came home and found the ring gone? At a sign from Holmes I let Mrs. Sawyer have it. She could hardly walk down the stairs. The moment she left, Holmes grabbed his coat and followed.",
+        "It was late when he returned. I took one look at his face and tried not to smile. Then Holmes burst out laughing. “Don’t tell the police! She called a cab. I rode on the back. When we stopped the driver opened the door. Empty! And nobody at that address had heard of Mrs. Sawyer.” “She jumped out on the way?” “She was a young man, Watson. A wonderful actor. Our friend has friends of his own.”"
+      ],
+      "first_paragraph": 321,
+      "last_paragraph": 341
+    },
+    {
+      "title": "Six Pairs of Eyes",
+      "observation": "신문 세 곳의 논평을 한 아침으로 줄이고 계단에서 울리는 소리를 통해 새 조사팀을 소개한다.",
+      "rationale": "이름난 형사에게 돌아갈 공과 보이지 않게 일하는 거리 아이들의 몫을 비교하게 한다.",
+      "reader_expectation": "아이들이 찾는 대상을 그렉슨이 먼저 찾아냈을까?",
+      "paragraphs": [
+        "Over breakfast we read the morning papers. One writer saw politics behind the murder. Another had a different idea. They all agreed that the police were doing a wonderful job. Gregson had even found the house where Drebber had stayed. Holmes enjoyed every word. I was beginning to feel cross on his behalf when we heard a great rush of feet on the stairs and our landlady’s voice rising above the noise.",
+        "“Attention!” said Holmes. In a flash six boys stood in a line, their faces and clothes full of London dirt. “Any luck, Wiggins?” “No, sir.” “Keep looking.” He handed Wiggins and the others a shilling each. The boys were gone in a second. “People stop talking when a policeman appears,” Holmes told me. “Those boys can go anywhere.” Just then a very pleased Inspector Gregson arrived. He’d made an arrest!"
+      ],
+      "first_paragraph": 342,
+      "last_paragraph": 375
+    },
+    {
+      "title": "The Name Inside a Hat",
+      "observation": "모자에서 하숙집으로 가는 경로와 어머니가 말을 바꾼 이유를 보존했다. 아서의 진술과 형사의 가설은 분리했다.",
+      "rationale": "관찰한 사실과 그 위에 세운 그럴듯한 이야기가 새 소식으로 갈라지는 순간을 만든다.",
+      "reader_expectation": "아서가 붙잡힌 뒤에도 사건이 이어졌다면 첫 번째 설명에 무엇이 빠졌을까?",
+      "paragraphs": [
+        "“Arthur Charpentier, a young navy officer,” Gregson announced. “Remember the hat by the body?” “Made by John Underwood and Sons,” said Holmes. Gregson’s face fell. “You’ve been there?” Holmes hadn’t. The shop’s records had led Gregson to Mrs. Charpentier’s house. Drebber had rented rooms there. The poor woman said she’d last seen him leaving to catch a train. Then her daughter Alice spoke up. “Mother, Arthur would want us to tell the truth.”",
+        "Gregson took notes as Mrs. Charpentier slowly got the words out. Drebber had behaved so badly toward Alice that she’d asked him to leave. But he’d missed his train. He came back drunk and tried to drag Alice away with him. Her brother Arthur threw him out. Then Arthur picked up a heavy stick and followed him into the street. It was hours before he came home.",
+        "Arthur said Drebber had got away in a cab. Gregson had another idea. “A blow from that stick could kill a man without leaving a mark.” Gregson was still very much enjoying his success when Lestrade came in, turning his hat in his hands. “Well?” Gregson asked. “Did you find Joseph Stangerson?” “Yes,” said Lestrade. “Someone murdered him at his hotel about six this morning.”"
+      ],
+      "first_paragraph": 376,
+      "last_paragraph": 429
+    },
+    {
+      "title": "The Box on the Window",
+      "observation": "두 죽음의 차이를 상처와 글씨로 요약하고 이니셜이 든 전보와 약 상자를 이어 놓았다. 반려견이 이미 위중했음을 밝혔다.",
+      "rationale": "같은 모양이 같은 작용을 뜻하지 않는다는 반전에서 첫 현장의 독살 추정을 다시 검토하게 한다.",
+      "reader_expectation": "살인자가 굳이 해가 없는 알약 한 개도 갖고 다닌 이유는 뭘까?",
+      "paragraphs": [
+        "Gregson knocked over his drink. Lestrade had gone to the hotel hoping to catch Stangerson before he got up. Blood was running out under the door. They’d broken in and found the secretary dead from a knife wound to the heart. Outside, a boy had seen a tall man coming down a ladder from the open window. “And above the body,” Lestrade said, “what do you think we found?”",
+        "“RACHE,” said Holmes. Lestrade stared. The money was still there. So was a telegram sent from Cleveland a month earlier. It warned that someone called J. H. was in Europe. “Anything else?” “A glass of water. A box with two pills on the window ledge.” Holmes jumped out of his chair. “Have you got them?” Lestrade held up a small white box. “I hardly thought these would interest you.”",
+        "I held two pale grey pills to the light. I could almost see through them. Our landlady’s little dog was dying, and she’d asked me to end its pain. Holmes tried part of one pill on the dog. Nothing happened. I watched his confidence disappear. Then his face cleared. He tried the other pill. The dog died at once. “One harmless, one deadly,” he said quietly. “I should have known.”"
+      ],
+      "first_paragraph": 430,
+      "last_paragraph": 469
+    },
+    {
+      "title": "A Cab at the Door",
+      "observation": "이름을 밝히기 주저하는 홈스와 마차를 불렀다는 위긴스의 보고를 나란히 배치했다. 짐끈을 채우는 시점에 체포한다.",
+      "rationale": "평범한 심부름이 수사의 결말로 바뀌면서 이제 범행 동기가 가장 궁금해진다.",
+      "reader_expectation": "런던의 마부는 두 미국인과 언제 어떤 일로 얽혔을까?",
+      "paragraphs": [
+        "“Enough games,” Gregson said. “Who killed them?” Holmes walked up and down, his head bent. For once he seemed unsure what to say. “I know the man’s name. But if he hears we’re after him, we may never see him again. I have a plan.” He took a pair of steel handcuffs from a drawer and showed us how quickly they closed. Wiggins appeared at the door. “Your cab’s here, sir.”",
+        "“Send the driver up to help with my luggage.” Holmes pulled out a bag and went down on one knee. Were we going somewhere? A big man came in. Without turning his head Holmes said, “Give me a hand with this buckle, will you?” The driver bent down and held out his hands. Click! Holmes sprang to his feet. “Gentlemen, meet Jefferson Hope. He killed Enoch Drebber and Joseph Stangerson.”",
+        "Hope stared at the cuffs on his wrists. Then he threw himself at the window. Glass and wood broke. It took all four of us to pull him back and hold him still. For a moment even Holmes had to stop to catch his breath. “We can take him to Scotland Yard in his own cab,” he said. How had an American story ended in our sitting room? To understand that, we must go back many years."
+      ],
+      "first_paragraph": 470,
+      "last_paragraph": 487
+    },
+    {
+      "title": "The Bundle That Spoke",
+      "observation": "미국 서부 묘사를 물을 찾아 올라간 언덕으로 압축한다. 아이가 빛나는 돌에서 어머니의 죽음으로 옮아가는 대화와 기도를 남겼다.",
+      "rationale": "독자가 런던 수사에서 잠시 벗어나 처음 보는 두 사람의 생존을 걱정하게 한다.",
+      "reader_expectation": "사람이 한 명도 보이지 않던 벌판에 기도를 들을 누군가가 있을까?",
+      "paragraphs": [
+        "On May 4, 1847, a man leaned on his long gun and looked out across a great American plain. White dust covered the ground as far as he could see. Salt. No water anywhere. John Ferrier had used the last of his strength to climb this hill. He let a bundle slip from his shoulder. “You hurt me!” said the bundle. He quickly opened the grey cloth. Inside sat a little girl in a pink dress.",
+        "Lucy picked up two shining pieces of stone. How pretty! Would her mother like them? Ferrier had to tell her. Their people had missed the river. The water had run out. Her mother and all the others were dead. Only Lucy and Ferrier were left. Lucy cried into her dress. Then she had a thought. If they died too, wouldn’t Mother meet them in heaven with a big jug of water?",
+        "“Why haven’t you said your prayers?” Lucy asked. Ferrier hadn’t said them since he was half the height of his gun. “You start,” he said. “I’ll join in when I can.” Side by side they knelt on the grey cloth beside a rock. Great birds waited above them. When the prayer was over, Lucy curled up against him. His tired head fell against her golden hair, and they slept."
+      ],
+      "first_paragraph": 488,
+      "last_paragraph": 525
+    },
+    {
+      "title": "A Place in the Wagons",
+      "observation": "정찰대의 대화를 줄이고 분홍색 한 조각에서 구조까지 이어 간다. 아이를 딸로 삼는 결정과 영이 내건 조건을 분리한다.",
+      "rationale": "자발적으로 맺은 가족과 조건을 받아들여야 들어갈 수 있는 공동체의 차이를 기억하게 한다.",
+      "reader_expectation": "이날 받아들인 조건이 부녀의 삶에 어떤 영향을 줄까?",
+      "paragraphs": [
+        "Half an hour later a thin line of dust rose at the far edge of the plain. It grew wider. Horses and wagons appeared in the dust, hundreds of them, rolling west. A rider out in front suddenly pointed toward the rocks. Something pink was moving in the wind. Several men took their guns and rode closer. Then they saw what the great birds were waiting for.",
+        "One man lifted Lucy high on his shoulders. The others helped Ferrier down toward the wagons. “There were twenty-one of us,” he told them. “Now there’s just us two.” Was the child his? “She is from today. Lucy Ferrier. That’s her name.” The travelers told him they were Mormons, looking for a place to build a new home. Their leader would decide whether the two could come with them.",
+        "Six horses pulled the biggest wagon. A man riding on it put down a brown book to listen. This was Brigham Young. “You may come with us,” he told Ferrier, “but you must join our church. We can’t take people who won’t live by our rules.” Ferrier would have agreed to almost anything for a drink. He gave his word. There would be food, water and a place for Lucy among the wagons."
+      ],
+      "first_paragraph": 526,
+      "last_paragraph": 555
+    },
+    {
+      "title": "A Gap in the Herd",
+      "observation": "도시 건설과 농장 확장을 밀밭으로 압축했다. 아버지의 심부름을 맡을 만큼 자란 루시가 스스로 고른 길로 들어가게 했다.",
+      "rationale": "말을 능숙하게 다루던 사람에게도 위기가 올 수 있음을 보여 주고 다음 만남을 준비한다.",
+      "reader_expectation": "소 떼 한가운데서 말이 놀라면 루시는 어디로 피할까?",
+      "paragraphs": [
+        "The wagons reached a valley in Utah. Together the travelers built Salt Lake City. Ferrier put up a log house on his own land. Year by year he added rooms. Where he’d once seen dry ground, he now saw fields of golden wheat. He grew rich. There was just one thing his neighbors couldn’t understand. Many men in the group had several wives. John Ferrier wouldn’t take even one.",
+        "Lucy grew up working beside her father. One June morning he sent her into town on business. She rode his little mustang down the road, her brown hair flying behind her. The streets were full of men heading west to look for gold. Mules carried their bags and tools. At the edge of town a great herd of cattle blocked the road. Lucy saw a gap between two long pairs of horns and rode straight in."
+      ],
+      "first_paragraph": 556,
+      "last_paragraph": 563
+    },
+    {
+      "title": "Two Months at Most",
+      "observation": "호프의 모험담은 광산과 집안의 인연으로 줄였다. 루시가 먼저 초대하고 아버지의 허락에 조건이 붙은 점을 살렸다.",
+      "rationale": "체포된 마부를 젊은 시절의 선택과 약속으로 다시 만나게 한다.",
+      "reader_expectation": "두 달 뒤 돌아온다는 약속을 방해할 일이 생길까?",
+      "paragraphs": [
+        "The gap closed. A horn struck the horse. Up went its front feet. Lucy held on, but the dust filled her eyes. Just then a hand caught the reins. A young rider led her out of the herd. “Aren’t you John Ferrier’s daughter? I’m Jefferson Hope. Our fathers were friends.” “Then you must visit us!” “I’ve spent two months in the mountains. Look at me!” “Father won’t mind,” Lucy said, and off she went.",
+        "Hope had been looking for silver in Nevada. He came to the farm with stories for John and soon came back just to see Lucy. One evening he met her at the gate and held both her hands. “I have to go back. Two months at most. Then we’ll get married.” “What about Father?” “He says yes if we get the mines working.” “Well, if you two have arranged everything!” She stood smiling at the gate long after he’d gone."
+      ],
+      "first_paragraph": 564,
+      "last_paragraph": 586
+    },
+    {
+      "title": "Less Time Than They Thought",
+      "observation": "공동체의 위협은 작품 안에서 떠도는 이야기와 이웃의 침묵으로 보여 준다. 영이 정한 한 달과 호프가 약속한 두 달을 맞세운다.",
+      "rationale": "강압 아래 형식만 남은 선택을 드러내고 부녀가 농장까지 포기하려는 동기를 분명히 한다.",
+      "reader_expectation": "멀리 있는 호프에게 기한 안에 소식이 닿을까?",
+      "paragraphs": [
+        "Three weeks passed. John would miss Lucy terribly when she married, but he was glad she’d chosen Hope. There was one great danger. Hope didn’t belong to their church. In the valley people whispered about men who had spoken against the leaders and disappeared in the night. At his gate John saw how quickly his neighbors looked away. Who would dare to tell him if the leaders were watching his house?",
+        "Brigham Young himself came to call. Did John remember his promise in the desert? John turned the riding whip across his knees. “The council has heard about this stranger,” Young said. “Your daughter must marry one of our people. She can choose between two young men. Drebber or Stangerson.” John asked for time. “One month,” Young said. At the door he warned John that it would be a terrible mistake to fight the council.",
+        "Lucy had heard everything. Her father stroked her brown hair and took her hand. “We’ll send word to Jefferson. He’ll come back fast enough to wear the shoes off his horse.” Lucy laughed through her tears. “It’s you I’m afraid for, Father.” John looked round the house he’d spent years building. They would take what money they could and leave Utah. That night, before bed, he cleaned the old gun that hung on his wall."
+      ],
+      "first_paragraph": 587,
+      "last_paragraph": 623
+    },
+    {
+      "title": "Numbers in a Locked House",
+      "observation": "구혼자들이 세는 아내의 수에서 침실을 침범한 숫자로 넘어간다. 달력이 줄어드는 동안 전달자의 소식은 닿지 않는다.",
+      "rationale": "숫자의 의미가 남은 날로 바뀌며 집에서도 안전하지 않은 공포를 읽게 한다.",
+      "reader_expectation": "문을 잠가도 숫자가 남는다면 누가 집 안으로 들어오는 걸까?",
+      "paragraphs": [
+        "Next morning John found a man going to Nevada and gave him a message for Hope. When John got home, Stangerson was sitting with his boots on the fireplace. Drebber stood by the window. “I have only four wives,” Stangerson said. “He has seven. I should have Lucy.” “I can afford more,” said Drebber. John told them they could leave by the door or the window. They chose the door.",
+        "John locked the house that night. In the morning he found a note pinned to his bed. He had twenty-nine days left to change his mind. The next day Lucy spotted a black 28 on the ceiling. John stayed up with his gun. Still the numbers came, on a floor, a wall, a gate. Twenty. Fifteen. Ten. No word from Nevada. When the count reached three, John put his head on the table and cried."
+      ],
+      "first_paragraph": 624,
+      "last_paragraph": 650
+    },
+    {
+      "title": "A Knock Close to the Ground",
+      "observation": "문 앞에 아무도 안 보이던 긴장을 낮은 곳의 움직임으로 푼다. 식량과 물을 나눈 뒤 울타리에서 들은 숫자를 들려준다.",
+      "rationale": "숨어 들어온 방법을 늦게 보여 주며 바깥 감시망의 강도와 탈출의 실마리를 함께 알린다.",
+      "reader_expectation": "경비가 나눈 숫자 두 쌍은 무엇을 뜻할까?",
+      "paragraphs": [
+        "Late one night John heard a soft knock. He opened the door. Nobody at the gate. Nobody on the road. Then something moved at his feet and a man crawled inside. Jefferson Hope got up and shut the door. “They’re watching every side of the house,” he said. “Got anything to eat?” He attacked the cold supper on the table. Only when he’d finished could he ask, “How’s Lucy?”",
+        "Hope had horses waiting. They woke Lucy. John took his money, Hope carried food and water, and Lucy brought a little bundle of things she loved. Under cover of a cloud they slipped out through a window. Suddenly Hope pulled them down into the shadow of the hedge. Two men were talking. “Tomorrow at midnight. Listen for three bird calls.” Then came a curious exchange. “Nine to seven!” “Seven to five!” The men went separate ways."
+      ],
+      "first_paragraph": 651,
+      "last_paragraph": 671
+    },
+    {
+      "title": "One Last Question",
+      "observation": "긴 이동을 좁은 고갯길에 집중하고 아버지가 아는 조직과 호프가 기억하는 암호를 번갈아 쓰게 했다.",
+      "rationale": "한 사람의 기지로 끝내지 않고 두 사람의 서로 다른 지식이 모두 필요했던 탈출을 보여 준다.",
+      "reader_expectation": "감시선을 넘었어도 뒤따르는 사람들을 따돌릴 시간이 충분할까?",
+      "paragraphs": [
+        "They crossed a field and soon left the town behind. Lucy rode a mule. John had one horse, and Hope led the other along a path so narrow they had to go one behind another. Suddenly Lucy pointed up at the cliff. A man stood against the sky with a gun in his hands. “Who goes there?” “Travelers for Nevada,” Hope called. “By whose orders?” “The Holy Four,” John answered. Nobody could give a higher order.",
+        "The man still had a finger on his gun. “Nine from seven,” he called. Hope heard again the voices in the garden. “Seven from five!” he answered at once. A pause. “Pass, and may the Lord go with you.” The path grew wide enough for Hope to ride. All three looked back at the guard high above them. They’d passed the last post. For the first time that night they let themselves think about freedom."
+      ],
+      "first_paragraph": 672,
+      "last_paragraph": 687
+    },
+    {
+      "title": "A Fire Gone Cold",
+      "observation": "식량이 떨어진 둘째 날을 분명히 하고 사냥감을 구한 기쁨을 돌아왔을 때의 침묵과 맞댄다.",
+      "rationale": "독자가 호프와 함께 같은 장소를 두 번 보며 사라진 것부터 셀 수 있게 한다.",
+      "reader_expectation": "말발굽은 어느 쪽으로 향하며 누가 그들과 함께 갔을까?",
+      "paragraphs": [
+        "By the middle of their second day in the mountains there was almost nothing left to eat. Hope took his gun and went hunting. Looking back, he saw Lucy and John beside the fire, warming their hands. The two horses and the mule stood behind them. A few more steps and the rocks hid the little camp. Hope walked for miles before he spotted a wild sheep high above him.",
+        "He came back in the dark with enough meat to last them the rest of the way. “Lucy!” His voice came back from the rocks. He called louder. No answer. He dropped the meat and ran. Only ashes remained where the fire had been. The animals were gone. Hoof marks covered the ground. A large party had ridden in and turned back toward Salt Lake City. Perhaps they’d taken both his friends alive."
+      ],
+      "first_paragraph": 688,
+      "last_paragraph": 695
+    },
+    {
+      "title": "What the Ring Meant",
+      "observation": "캠프에 남은 무덤과 카우퍼가 전하는 추격대의 행적을 연결한다. 강요된 결혼과 사망 뒤 호프가 반지를 되찾는 장면을 보존했다.",
+      "rationale": "초반에 주인 없이 바닥에 떨어진 반지가 개인의 기억을 품게 한다.",
+      "reader_expectation": "호프는 그 반지를 누구에게 다시 보여 주려 할까?",
+      "paragraphs": [
+        "A few steps away lay a mound of red earth. Hope picked up a burning stick and knelt beside it. On a piece of paper he read John Ferrier’s name and the date of his death, August 4, 1860. There was only one grave. Lucy! He started back through the mountains on foot. Near the city he met a rider he knew. “Cowper, for the sake of our friendship, tell me what happened!”",
+        "Both young men had gone after them. Stangerson had shot John. But Drebber had more friends on the council, and Lucy had been forced to marry him. What Drebber wanted most was the farm. Within a month Lucy died. Two women sitting beside her body saw a rough man come into the room. Hope bent down, kissed Lucy’s forehead and slipped the gold ring off her finger. She wouldn’t be buried wearing his ring."
+      ],
+      "first_paragraph": 696,
+      "last_paragraph": 715
+    },
+    {
+      "title": "The Face at the Window",
+      "observation": "산중 복수 시도와 생계를 위한 광산 일을 나눴다. 클리블랜드에서는 쫓는 이도 목격되었다는 사실을 남긴다.",
+      "rationale": "추적이 오래 걸린 현실적인 이유를 보여 주고 경찰이 이름을 알게 되는 경위를 미리 심는다.",
+      "reader_expectation": "낯선 도시에서 돈을 벌면서도 두 사람을 따라다닐 수 있는 직업은 무엇일까?",
+      "paragraphs": [
+        "For months Hope lived in the mountains, waiting for a chance to get at Drebber and Stangerson. But cold and hunger were killing him. Who would make them pay if he died? He went back to the silver mines in Nevada. As he tipped each load of rock into a cart, he thought of the day he’d return. When he finally did, both men had left the church and disappeared. Stangerson now worked for Drebber.",
+        "Years later Hope saw Drebber’s face in a window in Cleveland. Drebber saw him too. He asked the police for protection. While they held Hope, the two men sailed for Europe. Hope had to earn his fare. He missed them in Russia, in Paris and again in Copenhagen. At last he stood in the rain in London, his hair turning grey and a worn bag in his hand. Here he found them. Now we return to Dr. Watson’s journal."
+      ],
+      "first_paragraph": 716,
+      "last_paragraph": 720
+    },
+    {
+      "title": "Before the Trial",
+      "observation": "수사를 맡은 사람이 아니라 의사인 왓슨이 호프의 남은 시간을 먼저 알게 한다. 재판에 관한 호프의 판단과 실제 자백을 분리한다.",
+      "rationale": "변명인지 설명인지 판단할 수 있도록 과거 사건의 해석을 호프의 입으로 돌려준다.",
+      "reader_expectation": "호프는 두 사람이 함께 있는 동안 무엇을 기다렸을까?",
+      "paragraphs": [
+        "At the police station Hope asked to tell his story. He didn’t expect to live until the trial. “You’re a doctor? Feel here.” He pointed with his hands still locked together. I put my hand against his chest. A terrible beat shook it. The great blood vessel near his heart had grown dangerously wide. It could burst at any moment. “Now you understand,” he said. “I don’t want people to remember me as a man who killed for fun.”",
+        "Hope leaned back in his chair. A police officer began to write. “No court would punish them for what happened to Lucy and her father. I decided to be my own judge. I had her ring. I meant Drebber to see it before he died. In London I got work driving a cab. For two weeks I followed them. Every day I waited for one of them to go out alone.”"
+      ],
+      "first_paragraph": 721,
+      "last_paragraph": 745
+    },
+    {
+      "title": "The Driver He Chose",
+      "observation": "역에서 갈라진 이유와 숙소에서 마부를 고른 우연을 보여 준다. 미리 확보한 열쇠로 빈집에 들어간 과정을 연결한다.",
+      "rationale": "왓슨이 들은 아서의 진술이 다른 시점에서 확인되며 각 단서가 제자리를 찾는다.",
+      "reader_expectation": "술에 취한 드레버는 자기를 태워 준 사람을 언제 알아볼까?",
+      "paragraphs": [
+        "“One evening they left their rooms with all their bags. I followed them to the station. They’d missed a train. Drebber said he had some private business. Stangerson tried to stop him, but Drebber waved him away. ‘You work for me, remember?’ If they missed each other, they’d meet at Halliday’s Hotel. Drebber promised to be back before eleven. Then he walked out of the station alone.”",
+        "“He went back to the house where he’d been staying. I waited in the street. Out he came with a young fellow holding him by the collar. Drebber saw me, hurried over and stepped into my cab. Mine! I was so pleased I thought my heart would burst. He stopped for another drink. By the time he came out again he’d hardly have known his own street.”",
+        "“A passenger had once left a key in my cab. Before giving it back I’d had time to get a copy. It opened an empty house on the Brixton Road. I drove there in the rain, smoking a cigar. I woke Drebber and helped him inside. In the empty room I held a candle to my face. ‘Remember me? Remember Lucy Ferrier?’ He drew back. My heart was beating so hard my nose began to bleed.”"
+      ],
+      "first_paragraph": 746,
+      "last_paragraph": 761
+    },
+    {
+      "title": "A Choice of Two",
+      "observation": "되돌아간 이유와 피로 쓴 글씨가 의도한 오해를 정리한다. 두 번째 희생자는 약을 선택하지 않았다는 차이를 유지한다.",
+      "rationale": "첫 사건의 단서와 두 번째 사건의 차이를 호프의 자기 정당화와 나누어 판단하게 한다.",
+      "reader_expectation": "호프가 말하지 않은 자신의 이름을 홈스는 어떻게 알았을까?",
+      "paragraphs": [
+        "“I gave him a choice of two pills. One would kill him. I’d take the one he left. Let God decide between us! I made him choose at the point of a knife. We swallowed the pills and waited. When the pain came I held Lucy’s ring before his eyes. After he died I copied a trick from a New York case and wrote RACHE in my blood to confuse the police. Outside I missed the ring. I went back and had to play drunk to fool a policeman.”",
+        "“At dawn I climbed a ladder to Stangerson’s hotel window. I offered him the same choice. He went for my throat instead. I stabbed him.” Asked who had collected the ring, Hope smiled. “I’ll tell my own secrets, not a friend’s.” He’d kept driving until a boy asked for Jefferson Hope by name. A gentleman at 221B Baker Street wanted a cab. Hope had driven straight into Holmes’s hands."
+      ],
+      "first_paragraph": 762,
+      "last_paragraph": 776
+    },
+    {
+      "title": "From the End to the Beginning",
+      "observation": "호프가 법정에 서지 못한 이유를 밝히고 마차 폭에서 발자국 순서와 입술의 냄새까지 탐색 경로를 거꾸로 잇는다.",
+      "rationale": "독자가 이미 아는 범행과 홈스가 그때 확인할 수 있었던 흔적을 비교하게 한다.",
+      "reader_expectation": "마차가 있었다는 사실로 마부가 살인범이라는 결론까지 갈 수 있을까?",
+      "paragraphs": [
+        "Hope never came before a judge. That night the blood vessel burst. They found him in his cell next morning with a quiet smile on his face. Back at home I asked Holmes how he’d known. “Most people can tell you what comes next in a story.” Holmes moved his hand backward. “Start at the end, Watson. What had to happen first? Those wheel marks were too close together for a private carriage. So we had a cab.”",
+        "I could see him again beside the muddy path. “Under the police boots were two sets of footprints. The neat shoes belonged to Drebber. The long steps belonged to his companion. No wound, a strange smell on the lips, a face full of fear. He’d been forced to take poison. The blood suggested a nosebleed. And why show a man a wedding ring before killing him? I asked Cleveland about his marriage.”"
+      ],
+      "first_paragraph": 777,
+      "last_paragraph": 791
+    },
+    {
+      "title": "Who Gets the Credit",
+      "observation": "클리블랜드 답전으로 이름을, 말발굽으로 직업을 얻는 과정을 나눴다. 아침 신문의 공적 배분과 왓슨의 일지를 마지막에 맞댄다.",
+      "rationale": "독자가 직접 읽은 기록이 왜 쓰였는지 결말의 선택으로 돌아오게 한다.",
+      "reader_expectation": "신문 독자와 왓슨의 기록을 읽은 사람은 누구를 사건의 해결자로 기억할까?",
+      "paragraphs": [
+        "“Drebber had asked for protection from Jefferson Hope, an old rival now in Europe. I had my name. The horse had wandered about outside. Where was the driver? Inside with Drebber! Who could follow a man all day without being noticed? I sent the boys round the cab yards asking for Hope.” I told Holmes he deserved to be famous. He smiled and pointed to a story in the paper. “Read this.”",
+        "According to the paper, the whole success belonged to Gregson and Lestrade. They’d made the arrest in the rooms of a certain Mr. Sherlock Holmes. With such fine teachers the young man might make a name for himself one day! “Let them have their names in the paper,” Holmes said with a laugh. I picked up my pen. I had the facts in my journal. It was time the public knew them too."
+      ],
+      "first_paragraph": 792,
+      "last_paragraph": 803
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 13,
+      "unit": 0,
+      "after": 0,
+      "reveal": "the hospital at Peshawar"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 14,
+      "unit": 0,
+      "after": 1,
+      "reveal": "over lunch at the Holborn"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 15,
+      "unit": 0,
+      "after": 2,
+      "reveal": "we walked to the hospital"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 16,
+      "unit": 1,
+      "after": 0,
+      "reveal": "holding up a glass tube"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 17,
+      "unit": 1,
+      "after": 1,
+      "reveal": "He held out his hand"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 18,
+      "unit": 1,
+      "after": 2,
+      "reveal": "We shook hands"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 1,
+      "unit": 2,
+      "after": 0,
+      "reveal": "two big windows"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 2,
+      "unit": 2,
+      "after": 1,
+      "reveal": "I threw the list into the fire"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 3,
+      "unit": 2,
+      "after": 2,
+      "reveal": "his violin across his knee"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 4,
+      "unit": 3,
+      "after": 0,
+      "reveal": "pointed with my egg spoon"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 5,
+      "unit": 3,
+      "after": 1,
+      "reveal": "Holmes lit his pipe"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 6,
+      "unit": 3,
+      "after": 2,
+      "reveal": "a large blue envelope"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 1,
+      "unit": 4,
+      "after": 0,
+      "reveal": "I read the letter aloud"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 2,
+      "unit": 4,
+      "after": 1,
+      "reveal": "we walked the last hundred yards"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 3,
+      "unit": 4,
+      "after": 2,
+      "reveal": "along the edge of the grass"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 4,
+      "unit": 5,
+      "after": 0,
+      "reveal": "a gold wedding ring"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 5,
+      "unit": 5,
+      "after": 1,
+      "reveal": "a gold watch and chain"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 6,
+      "unit": 6,
+      "after": 0,
+      "reveal": "a little envelope"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 7,
+      "unit": 6,
+      "after": 1,
+      "reveal": "Holmes turned at the door"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 1,
+      "unit": 7,
+      "after": 0,
+      "reveal": "In the cab"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 2,
+      "unit": 7,
+      "after": 1,
+      "reveal": "under rows of washing"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 3,
+      "unit": 8,
+      "after": 0,
+      "reveal": "a small gold coin"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 4,
+      "unit": 8,
+      "after": 1,
+      "reveal": "Holmes sang to himself"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 1,
+      "unit": 9,
+      "after": 0,
+      "reveal": "I lay on the sofa"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 2,
+      "unit": 9,
+      "after": 1,
+      "reveal": "a ring into my hand"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 3,
+      "unit": 10,
+      "after": 0,
+      "reveal": "The old woman pointed at the paper"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 4,
+      "unit": 10,
+      "after": 1,
+      "reveal": "Holmes burst out laughing"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 1,
+      "unit": 11,
+      "after": 0,
+      "reveal": "the morning papers"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 2,
+      "unit": 11,
+      "after": 1,
+      "reveal": "six boys stood in a line"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 3,
+      "unit": 12,
+      "after": 0,
+      "reveal": "Gregson’s face fell"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 4,
+      "unit": 12,
+      "after": 1,
+      "reveal": "Gregson took notes"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 5,
+      "unit": 12,
+      "after": 2,
+      "reveal": "turning his hat in his hands"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 1,
+      "unit": 13,
+      "after": 0,
+      "reveal": "Gregson knocked over his drink"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 2,
+      "unit": 13,
+      "after": 1,
+      "reveal": "a small white box"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 3,
+      "unit": 13,
+      "after": 2,
+      "reveal": "two pale grey pills"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 4,
+      "unit": 14,
+      "after": 0,
+      "reveal": "Holmes walked up and down"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 5,
+      "unit": 14,
+      "after": 1,
+      "reveal": "a hand with this buckle"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 6,
+      "unit": 14,
+      "after": 2,
+      "reveal": "the cuffs on his wrists"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 1,
+      "unit": 15,
+      "after": 0,
+      "reveal": "leaned on his long gun"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 2,
+      "unit": 15,
+      "after": 1,
+      "reveal": "two shining pieces of stone"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 3,
+      "unit": 15,
+      "after": 2,
+      "reveal": "knelt on the grey cloth"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 4,
+      "unit": 16,
+      "after": 0,
+      "reveal": "wagons appeared in the dust"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 5,
+      "unit": 16,
+      "after": 1,
+      "reveal": "Lucy high on his shoulders"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 6,
+      "unit": 16,
+      "after": 2,
+      "reveal": "put down a brown book"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 1,
+      "unit": 17,
+      "after": 0,
+      "reveal": "fields of golden wheat"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 2,
+      "unit": 17,
+      "after": 1,
+      "reveal": "her brown hair flying"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 3,
+      "unit": 18,
+      "after": 0,
+      "reveal": "a hand caught the reins"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 4,
+      "unit": 18,
+      "after": 1,
+      "reveal": "held both her hands"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 1,
+      "unit": 19,
+      "after": 0,
+      "reveal": "his neighbors looked away"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 2,
+      "unit": 19,
+      "after": 1,
+      "reveal": "the riding whip across his knees"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 3,
+      "unit": 19,
+      "after": 2,
+      "reveal": "stroked her brown hair"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 1,
+      "unit": 20,
+      "after": 0,
+      "reveal": "his boots on the fireplace"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 2,
+      "unit": 20,
+      "after": 1,
+      "reveal": "a note pinned to his bed"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 3,
+      "unit": 21,
+      "after": 0,
+      "reveal": "a man crawled inside"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 4,
+      "unit": 21,
+      "after": 1,
+      "reveal": "into the shadow of the hedge"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 5,
+      "unit": 22,
+      "after": 0,
+      "reveal": "Lucy pointed up at the cliff"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 6,
+      "unit": 22,
+      "after": 1,
+      "reveal": "looked back at the guard"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 1,
+      "unit": 23,
+      "after": 0,
+      "reveal": "Lucy and John beside the fire"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 2,
+      "unit": 23,
+      "after": 1,
+      "reveal": "Only ashes remained"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 3,
+      "unit": 24,
+      "after": 0,
+      "reveal": "a mound of red earth"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 4,
+      "unit": 24,
+      "after": 1,
+      "reveal": "slipped the gold ring off her finger"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 5,
+      "unit": 25,
+      "after": 0,
+      "reveal": "the silver mines in Nevada"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 6,
+      "unit": 25,
+      "after": 1,
+      "reveal": "a worn bag in his hand"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 1,
+      "unit": 26,
+      "after": 0,
+      "reveal": "my hand against his chest"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 2,
+      "unit": 26,
+      "after": 1,
+      "reveal": "Hope leaned back in his chair"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 3,
+      "unit": 27,
+      "after": 0,
+      "reveal": "Drebber waved him away"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 4,
+      "unit": 27,
+      "after": 1,
+      "reveal": "stepped into my cab"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 5,
+      "unit": 27,
+      "after": 2,
+      "reveal": "held a candle to my face"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 6,
+      "unit": 28,
+      "after": 0,
+      "reveal": "held Lucy’s ring before his eyes"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 7,
+      "unit": 28,
+      "after": 1,
+      "reveal": "I climbed a ladder"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 1,
+      "unit": 29,
+      "after": 0,
+      "reveal": "Holmes moved his hand backward"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 2,
+      "unit": 29,
+      "after": 1,
+      "reveal": "two sets of footprints"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 3,
+      "unit": 30,
+      "after": 0,
+      "reveal": "pointed to a story in the paper"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 4,
+      "unit": 30,
+      "after": 1,
+      "reveal": "I picked up my pen"
+    }
+  ]
+}

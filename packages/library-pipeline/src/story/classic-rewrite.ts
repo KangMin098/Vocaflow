@@ -53,6 +53,7 @@ const inputSchema = z.object({
   book: bookSchema,
   title: text,
   hook: text,
+  entryEnd: z.number().int().nonnegative().optional(),
   units: z.array(unitSchema).min(1),
   illustrations: z.array(illustrationSchema).optional(),
   staffId: text,
@@ -85,6 +86,10 @@ export function buildClassicRewrite(input: ClassicRewriteInput): ClassicRewriteR
   const { book, title, hook, units, illustrations = [], now, staffId } = parsed.value
   const last = book.paragraphs.length - 1
   const issues: Issue[] = []
+  const entryEnd = parsed.value.entryEnd ?? 0
+  if (entryEnd > units[0]!.last_paragraph) {
+    issues.push({ code: 'classic_range_invalid', path: 'classic.entryEnd', message: '도입 근거는 첫 장면 안에 있어야 합니다.' })
+  }
   let next = 0
   units.forEach((unit, index) => {
     if (unit.first_paragraph !== next || unit.last_paragraph < unit.first_paragraph || unit.last_paragraph > last) {
@@ -168,7 +173,7 @@ export function buildClassicRewrite(input: ClassicRewriteInput): ClassicRewriteR
     },
     changeable: ['원작의 사건 순서와 동기를 유지하며 어휘와 문장 구조를 조정한다.'],
     sensitive_content: [],
-    entry_scene: { anchors: [anchors[0]!], spoiler_free: true, rationale: units[0]!.rationale },
+    entry_scene: { anchors: anchors.slice(0, entryEnd + 1), spoiler_free: true, rationale: units[0]!.rationale },
     review_concerns: [
       '첫 문단을 넘어서는 정보가 도입에 노출되는지, 인물의 동기와 민감한 표현이 달라졌는지 대조한다.',
       ...units.map((u, i) => `${i + 1}번째 장면의 독자 기대 — ${u.reader_expectation}`),

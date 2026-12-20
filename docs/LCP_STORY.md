@@ -4,14 +4,14 @@
 
 2026-12-20 개발 DB에서 [캐럴 1회차](http://localhost:3000/library/stories/lsr_38abad8e26dacd7bd84da6294afbb71f?unit=0)를 발행했다. 독립 AI 검수자가 수정된 판본의 14개 항목을 확인했다. [원문 및 원화 근거](lcp-story/A_CHRISTMAS_CAROL_RIGHTS.md)와 관리자 결정을 별도로 기록했다. 원화는 학습자 리더에서 ‘원서 삽화’로 표시한다.
 
-`/admin/curation?line=story&story_panel=files`의 **고전 리라이팅**은 활성 curator/admin 세션으로 공개 영어 원서와 검수된 Reader 삽화를 다시 읽는다. [분석 기준](lcp-story/CLASSIC_REWRITE.md)에 따라 사람이 검토할 각색 초안을 만든다. [캐럴 시안](../apps/web/src/app/admin/curation/carol-draft.json)은 해당 원서를 열 때 불러온다. 다른 책은 장별 빈 양식으로 시작한다.
+`/admin/curation?line=story&story_panel=files`의 **고전 리라이팅**은 활성 curator/admin 세션으로 공개 영어 원서와 검수된 Reader 삽화를 다시 읽는다. [분석 기준](lcp-story/CLASSIC_REWRITE.md)에 따라 사람이 검토할 각색 초안을 만든다. [캐럴 시안](../apps/web/src/app/admin/curation/carol-draft.json)은 해당 원서를 열 때 불러온다. 다른 책은 장별 빈 양식으로 시작한다. [저장한 초안](../scripts/lcp/story/pilot/classics)은 해당 원서를 연 뒤 불러온다. 첫 문단이 표제나 등장인물 목록이면 초안의 `entryEnd`로 도입 근거를 첫 장면 안에서 연장할 수 있다. 0부터 세고 끝 문단을 포함하며 생략하면 첫 문단만 쓴다.
 
 1. 원서와 초안을 저장한다. 원문은 대조용으로만 사용한다. 원작 언어와 번역자, 제목과 결말을 숨긴 도입 질문을 채운다. 장면 경계는 인물의 선택과 그 결과를 기준으로 정한다. 원서의 모든 문단을 순서대로 한 번씩 배정한다. 장 표식을 제외한 책 전체에서 0부터 시작하며 끝 문단도 포함한다.
 2. 각 장면에 독립적으로 쓴 영어 문단, 생략·추가·변형한 구체적 사실, 이유와 독자가 다음에 궁금해할 점을 남긴다. 동기가 달라 보이면 motivation을 명시한다. 기존 그림은 장·쪽 순서를 유지하고 해당 장면에서 그림을 이해할 수 있게 된 영문 문구를 reveal에 옮긴다. unit과 after는 각각 0부터 센 장면과 장면 안 문단이다. 그 문단을 읽은 뒤 그림을 보여준다. 문구의 존재와 위치는 자동으로, 실제 의미와 반전 노출은 편집자가 대조한다.
 3. 편집한 초안을 열고 원서 재확인을 실행한다. 원문·삽화 버전 불일치 시 기존 초안을 보존하고 새 양식과 대조한다. 열기·검사·파일 생성은 DB 쓰기가 없고 반복 가능하다. 생성 시점은 달라지므로 등록을 시작한 뒤에는 저장해 둔 동일한 파일 세 개를 사용한다.
 4. **학습자 읽기 화면 미리보기**에서 실제 StoryUnitText로 회차별 본문과 그림을 확인한다. 저장·완료·발행은 없다. 서가 수록분 전체의 대응만 확인하므로 원작 완전판 판정은 보류한다. B1은 편집 목표다.
 5. 그림 전체를 포괄하는 재사용 증빙과 배치 확인을 입력해 재생성한다. 그림별 근거가 다르면 판본 파일에서 각 자산에 올바른 근거를 개별 기재한다. 근거가 없으면 미확인으로 남긴다. **판본 후보를 파일 검사로 넘기기**로 검사·등록하고 다른 스태프가 그림과 본문을 함께 검수한다. 제출 후 그림 근거·배치를 바꾸면 새 판과 검수가 필요하다.
-6. 캐럴 원화 48점은 검수한 Reader 720 WebP 그대로 사용한다. 원화는 `inherited_from_source`로 기록하며 등록 검사와 증인에서 책·순서·실제 파일 해시·규격·대체 텍스트를 대조한다. 다른 원서는 동일한 검수 목록 등록이 필요하다. 판본의 해시 경로는 식별자다. 읽기 권한 검사 후 해당 회차에만 원서 저장소 URL을 연결한다.
+6. 캐럴 원화 48점은 검수한 Reader 720 WebP 그대로 사용한다. 원화는 `inherited_from_source`로 기록하며 등록 검사와 증인에서 책·순서·실제 파일 해시·규격·대체 텍스트를 대조한다. [다른 34권의 사용 범위](lcp-story/CLASSIC_ART_RIGHTS.md)는 책별로 한정한다. 서버 색인은 `scripts/books/generate-classic-art.py`로 생성하며 등록 여부만으로 사용을 승인하지 않는다. 합계 900,000바이트를 넘는 서버 생성 후보는 서버 내부 `registerLocalStoryEdition`에 원천·정책·판본 객체를 전달한다. 웹 업로드 한도와 동일한 스태프 인증·후보 검사·독립 검수·발행 절차는 유지한다. 판본의 해시 경로는 식별자다. 읽기 권한 검사 후 해당 회차에만 원서 저장소 URL을 연결한다.
 7. [회차 미디어 SQL](../supabase/migrations/20261129040000_story_caption_illustration_reader.sql)과 [상속 삽화 SQL](../supabase/migrations/20261220160000_story_inherited_illustrations.sql)을 순서대로 적용한 뒤에만 원화 재사용 판본을 등록한다. 기존 상속판이 있으면 새 SQL 적용이 중단된다. 원화 재사용 판본만 원서 공개 상태와 최신 삽화 권리 결정까지 요구한다. 본문 권리, 자산별 증빙과 정합 확인, 독립 검수, 증인, 제출자와 다른 관리자의 발행은 그대로 필요하다. 권리 보류는 판본의 후속 조회를 막는다. 원서 공개 파일 자체를 삭제하거나 이미 전달된 파일을 회수하지 않는다. 아래 과거 신규 삽화 전용 계약보다 이 절이 우선한다.
 
 격리 검증은 저장소 루트에서 `pnpm exec tsx scripts/db/lcp-story-inherited-illustrations/verify-isolated.ts`로 실행한다. 복구는 별도 승인 뒤 [상속 삽화](../scripts/db/lcp-story-inherited-illustrations/rollback.sql), [회차 미디어](../scripts/db/lcp-story-inherited-illustrations/rollback-caption.sql) 순으로 진행한다. 활성 상속판이 있으면 먼저 정상 철회해야 하며 기존 형식과 호환되지 않는 판본 자리가 남으면 복구를 중단한다.

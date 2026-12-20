@@ -37,6 +37,7 @@ import {
   publishStory,
   recordStoryRights,
   registerStoryCandidate,
+  registerLocalStoryEdition,
   submitStoryReview,
   withdrawStory,
   type StoryDbError,
@@ -306,6 +307,7 @@ const ALL_ACTIONS: Array<[string, Runner]> = [
   ['bundle', (d) => loadStoryBundle(d, VERSION_ID)],
   ['check', (d) => checkStoryCandidate(d, form({ source: jsonFile(W.snapshot) }))],
   ['register', (d) => registerStoryCandidate(d, form({ step: 'source', source: jsonFile(W.snapshot) }))],
+  ['local edition', (d) => registerLocalStoryEdition(d, { source: W.snapshot, policy: W.policy, edition: W.story })],
   ['review', (d) => submitStoryReview(d, form({ edition_version_id: VERSION_ID, review: jsonFile(review(W)) }))],
   ['rights', (d) => recordStoryRights(d, { source_id: SOURCE_ID, asset: 'source_text', status: 'confirmed', basis: 'b', evidence_ref: 'e' })],
   ['attest', (d, factory) => attestStoryValidation({ ...d, createServiceClient: factory }, VERSION_ID)],
@@ -525,6 +527,16 @@ describe('후보 등록 — 매번 전체 재검증 후 멱등 RPC 순서대로'
       expect(f.code).toBe('synthetic_not_allowed')
       expect(rpcCalls(log)).toEqual([])
     }
+  })
+
+  it('서버 생성 판본도 전체 검사 후에만 등록한다', async () => {
+    const log: Call[] = []
+    const d = deps(cookieClient(log, { rpc: registerHandlers(W) }))
+    const files = { source: W.snapshot, policy: W.policy, edition: W.story }
+    expectFailure(await registerLocalStoryEdition(d, { ...files, edition: {} }))
+    expect(rpcCalls(log)).toEqual([])
+    expectOk(await registerLocalStoryEdition(d, files))
+    expect(rpcCalls(log)).toEqual(['story_admin_register_source', 'story_admin_register_policy', 'story_admin_submit_edition'])
   })
 
   it('실제 원천에 합성 판본을 붙이면 검증 실패(RPC 0)', async () => {

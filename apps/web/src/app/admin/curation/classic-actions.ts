@@ -52,7 +52,7 @@ export async function prepareClassicAction(id: string, json: string, review?: { 
         revision: source.sourceHash, paragraphs: source.chapters.flatMap(ch => ch.paragraphs),
         originalLanguage: draft.originalLanguage, translator: draft.translator,
       },
-      title: draft.title, hook: draft.hook, units: draft.units, illustrations, staffId, now: new Date(),
+      title: draft.title, hook: draft.hook, entryEnd: draft.entryEnd, units: draft.units, illustrations, staffId, now: new Date(),
     })
     if (!result.ok) return { error: result.issues.slice(0, 3).map(i => i.path + ' · ' + i.message).join('\n') } as const
     const files = {

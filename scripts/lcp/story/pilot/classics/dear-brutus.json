@@ -1,0 +1,414 @@
+{
+  "schema": "classic-draft@1",
+  "bookId": "36941bfa-3402-420e-9b28-231f673f885a",
+  "sourceHash": "6f6f5f3c2e7bb0419c8b8cc3686f228fe268acc88ae0d8f7bdb1e65943852af6",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "Dear Brutus",
+  "hook": "In a dark room, moonlight waits outside the windows. Which side will make the first move?",
+  "units": [
+    {
+      "title": "A Message for the Police",
+      "observation": "어둠과 빛을 맞수로 소개한 뒤 인물 소개를 다섯 사람의 말투와 행동으로 바꿨다. 전보를 소리 내 읽히는 순서를 보존했다.",
+      "rationale": "누가 들어오는지 발밑 계단부터 살피게 하고 도둑을 잡고도 전보를 간직한 이유로 관심을 옮긴다.",
+      "reader_expectation": "반지가 다 돌아왔는데 앨리스는 왜 전보를 찢지 않을까?",
+      "paragraphs": [
+        "Inside the country house, the dark held its breath. Outside, moonlight ran about the garden, giving the flowers their last orders. It looked ready to slip in through the long windows and whisper a word to Lob, the owner of the house. Instead, a door opened. Warm light spilled into the room. “You go first, Coady.” “Why me?” “The nicest person always goes first.” “Then this IS a strange house. Careful! Two steps down.”",
+        "Five women came in. Mrs. Coade, the oldest, looked as if she might take care of them all. Lady Caroline held her head high enough to look down on everybody. Joanna Trout looked ready for an adventure. Mabel Purdie had a soft voice that made you want to give her what she asked for. Alice Dearth had a different way of getting things. Tonight the others were counting on it.",
+        "The men were still in the dining room. Joanna watched the door while Alice wrote a telegram. They rang for Matey, the butler. “Please send this, Matey. Can you read my writing? Try it aloud.” Matey turned pale. “To the police. Please send a man tomorrow morning to arrest Matey for stealing rings.” Out of his clothes came three rings, one after another. “May I tear up the message now?” “Certainly not.”"
+      ],
+      "first_paragraph": 0,
+      "last_paragraph": 51
+    },
+    {
+      "title": "The Butler’s Advice",
+      "observation": "주인의 나이와 면도기 이야기를 모으고 체포를 피하려는 집사가 손님을 경고하는 쪽으로 돌아서는 순간을 살렸다.",
+      "rationale": "마을 사람들의 잠긴 문과 보이지 않는 숲을 대비해 경고를 시험해 보고 싶은 마음을 키운다.",
+      "reader_expectation": "나무 한 그루 보이지 않는 곳에서 어디에 숲이 있다는 말일까?",
+      "paragraphs": [
+        "The women closed in around him. “Why did Lob invite us? We hardly know him. He says we all have something in common. What is it?” Matey looked from face to face. “You poor ladies. You should never have come.” For a moment he seemed to forget all about the police. “How old is your master?” asked Lady Caroline. “People here remember him seventy years ago. He looked just the same then.”",
+        "“Think of his bathroom,” Matey went on. “There’s a whole row of razors. Start at one end and you’ll see the latest kind. At the other end you’ll find things you’d expect to see in a museum.” Alice had a question. Had Lob asked them all to come for this particular week? Every head nodded. “He likes to have people here on Midsummer Eve,” said Matey. “That’s tonight. Everyone in the village has locked their doors.”",
+        "“I took a wrong turn in life,” Matey told them. “If only I could start again!” Lady Caroline thought a good place to start would be jail. “Wait! I’ll give you some advice worth those rings. If Lob asks you out tonight, stay in the garden.” Alice tore up the message. At the door Matey added softly, “Above all, stay out of the wood.” A wood? They hadn’t seen a tree for miles."
+      ],
+      "first_paragraph": 52,
+      "last_paragraph": 159
+    },
+    {
+      "title": "A Walk for Two",
+      "observation": "발판을 가져오는 코우드와 둘씩 걷자고 제안하는 잭을 나란히 놓고 롭이 돌보는 꽃을 잭의 비유로 잇는다.",
+      "rationale": "설명 없이도 두 남편이 아내를 대하는 차이를 보게 하고 잭의 자기 연민을 가볍게 웃어넘길 틈을 준다.",
+      "reader_expectation": "조애나의 위로가 필요하다는 잭은 아내에게 무엇을 숨기고 있을까?",
+      "paragraphs": [
+        "In came Lob, a tiny old man. He offered Mrs. Coade a chair and nearly pulled it away as she sat down. He’d played that trick every evening. She laughed, and he kicked his feet with joy. Her husband came up carrying a footstool for her sore foot. Behind him came Jack Purdie with big news. They were going out to look for a wood. Five pairs of eyes turned to Lob.",
+        "“Village nonsense,” Lob said. “On Midsummer Eve a wood appears somewhere near here.” “We’ll search in pairs,” Jack suggested. Joanna was ready to go. “Has anybody ever been inside?” Alice asked. “Oh yes.” “What did they see?” “Nobody knows. By morning the wood was gone. So were they.” Joanna sat down again. When the women mentioned Matey’s warning, little Lob looked ready to cry. “Oh, come along,” said Mrs. Coade. “Let’s find his wood.”",
+        "Off they went for their coats. Lob gave a little dance of joy. Then he knelt beside some fallen flowers. Poor things! He bent close to see what he could do for them. Soon another voice was asking for a little kindness. Jack was alone with Joanna. “My wife doesn’t understand me,” he said. He took both of Joanna’s hands. “I’m like a flower that’s never had a drop of rain or a moment of sunshine.”"
+      ],
+      "first_paragraph": 160,
+      "last_paragraph": 246
+    },
+    {
+      "title": "Something Lost in the Garden",
+      "observation": "선물마다 숨은 의미를 짧은 대화로 드러내고 메이블의 분실물 질문을 남긴다. 잭과 집사의 후회는 같은 표현으로 묶었다.",
+      "rationale": "뒤에 상대가 바뀌어도 잭의 말버릇을 독자가 알아차릴 수 있도록 두 사람은 하나라는 대사를 반복할 준비를 한다.",
+      "reader_expectation": "아내를 잘못 골랐다는 잭이 다시 선택한다면 정말 달라질까?",
+      "paragraphs": [
+        "“How lonely you must be!” Joanna moved her arms like a bird with a broken wing. Jack rather enjoyed being lonely. Every time Joanna was kind to him, he bought Mabel a present. “Those earrings? The day you first called me Jack. The dress with the beads? Our first kiss.” “She doesn’t wear them much now,” Joanna said. Was someone listening in the garden? She called out, “Mabel! What are you doing out there?”",
+        "“I’ve lost my husband’s love,” said Mabel. “Did you find it, Joanna? I’d like the pieces back.” For once Jack had nothing to say. Then he explained how perfectly he and Joanna understood each other. “We think the same thoughts. We’re one person.” When Mabel left, Jack took Joanna in his arms. “I took a wrong turn in life. If only I could start again!” Joanna looked up. “Do you know who else said that? Matey.”",
+        "More footsteps. “Oh, it’s you, Mrs. Dearth!” Jack cried with relief as Alice walked in. “How kind of you to tell me,” said Alice. Had she come between them? Joanna had a sharp answer ready. But Alice had business of her own. Would Jack send her husband in? Will Dearth was finishing a glass of brandy. Once he’d sung as he painted. These days he could hardly hold a glass steady."
+      ],
+      "first_paragraph": 247,
+      "last_paragraph": 342
+    },
+    {
+      "title": "The Other Side of the Window",
+      "observation": "앨리스의 옛 구혼자와 두 사람이 갖지 못한 아이를 한 대화로 엮었다. 커튼이 열린 뒤 자발적으로 향하는 사람과 떠밀리는 집사를 구별했다.",
+      "rationale": "도전의 대가를 알기 전에 각자가 바꿔 보고 싶은 선택을 구체적으로 떠올리게 한다.",
+      "reader_expectation": "두 번째 기회를 얻은 사람은 예전 선택을 기억할까?",
+      "paragraphs": [
+        "“Will, I need your help. Did Lob want you here or me?” “You, of course. You’ve always been hard to resist.” “Then come and watch him for me.” “Sorry, I’ve made other plans.” “With a bottle?” “No, that’s empty. A quiet smoke in the garden.” She looked at his shaking hand. How would he light a match? For a moment they remembered the days when they had been madly in love. “Too late to try again?” Will asked.",
+        "“Too late,” Alice said. “If we’d had children, perhaps ...” “With a father like you?” Will fell silent. Alice might have chosen Freddy instead. Will thought Freddy was bad news. “My heart told me to choose you,” she said. “Look how much help that was!” The others returned, ready for their walk. Will stood by the curtains. “What do people get in that wood, Lob?” At last Lob told them. “The thing nearly everyone here wants. A second chance.”",
+        "“So that’s what we have in common!” “Why go by the door?” Will pulled the curtains apart. The garden was gone. Trees stood against the glass, dark and deep in the moonlight. Will stepped out first, his hands flying to his head. Mrs. Coade went up to bed. Mabel went into the wood. Jack and Joanna followed, then the others. Even Lob looked frightened. When Matey leaned out to see what was happening, Lob gave him a push."
+      ],
+      "first_paragraph": 343,
+      "last_paragraph": 437
+    },
+    {
+      "title": "Two Mrs. Purdies",
+      "observation": "숲에서 직업과 결혼 상대가 바뀐 사실을 담요와 휘파람과 거울 질문으로 차례차례 드러낸다. 잭이 사랑을 고백할 때 앞 장면의 문장을 되풀이한다.",
+      "rationale": "주인공은 모르는 두 인생을 독자가 비교하며 달라진 사건 속에 남은 성격을 찾아내게 한다.",
+      "reader_expectation": "잭의 고백을 뒤에서 듣던 조애나는 지금 누구의 자리에 서 있을까?",
+      "paragraphs": [
+        "Deep in the wood Lady Caroline lay beside her new husband. “Listen to that bird, Jim. He’s just married too!” Jim lifted the cloth off his face. It was Matey. Here he’d started as a clerk and made a fortune. “I’d get to the top anywhere,” he said. “Never mind who I step on!” “I hope the ground wasn’t wet, dear.” “I wouldn’t know. I had the rug.” He’d been lying on her rug the whole time. She’d had the bare ground.",
+        "“Have you seen my husband?” a woman asked them. It was Joanna, but nobody knew anybody here. Along came Mr. Coade, dancing between the trees and playing a little whistle. “Would your husband be dancing?” “I hope not.” “Then I’d hardly notice him. What’s his name?” “Purdie. I’m Mrs. Purdie.” Suddenly she saw him. Lady Caroline only had to look at Joanna’s face to know that Jack had company.",
+        "Mabel sat beside a pool of water with the moon shining in it. “What would your wife say if she saw us, Jack?” “A wife should never be jealous.” “Oh, is there a woman she should be jealous of? Have I seen her?” “Every time you look in a mirror.” Mabel looked down. Once Jack had thought he would never know real love. Then he’d met Mabel. Too late, of course. He’d already married Joanna.",
+        "“Why me?” Mabel asked. “Because you’re so like me.” Jack took her hand. They sat close together on the leaves. “We think the same thoughts. We’re one person.” He believed every word. So did she. As they went deeper into the wood, Joanna followed them. Somewhere nearby a bird was singing a love song. Joanna had her doubts about that bird. But it was singing for quite another pair. And they were having a race."
+      ],
+      "first_paragraph": 438,
+      "last_paragraph": 548
+    },
+    {
+      "title": "The Best Age for a Daughter",
+      "observation": "화가와 딸의 긴 장난 가운데 다른 가능성을 가리키는 말을 앞세우고 머리를 올리는 놀이와 과자 묘기를 맞붙였다. 첫 기억을 설계한 별 이야기도 남겼다.",
+      "rationale": "사라질지 모르는 시간을 딸이 자라며 되풀이할 작은 약속으로 체감하게 한다.",
+      "reader_expectation": "마거릿이 어른이 되면 아버지와 어떤 약속을 지킬 수 있을까?",
+      "paragraphs": [
+        "“I won!” called a girl up a tree. Nuts came flying down. Will Dearth laughed and looked up. He’d lost the race because he’d been singing all the way. Here he was a painter with a daughter called Margaret. “Daddy, what’s a might-have-been?” “A life that almost happened. I might have been a great artist. Or a poor fool with no Margaret.” She felt terribly sorry for that man. Imagine him walking about the world without her!",
+        "While Will painted the moon, Margaret covered herself with leaves and kicked them off. “What’s the best age for a daughter, Daddy?” No answer. “Daddy? DADDY?” With every guess he made, the best age got a little older. Finally he decided. “The year before she starts wearing her hair up.” “Then I’ve got a surprise for you. Don’t look!” She’d found a lovely little mirror among the trees. It was a pool of water.",
+        "“You may look now.” There she stood with her hair pinned up like a lady’s. “Of course I can’t call you Dad anymore.” Will put down his brush. “Stand still. Let me look at the Margaret of tomorrow.” “You’re looking as if you’ll never see me like this again.” She pushed against him playfully. Was he afraid she might fall in love one day? He’d been both father and mother to her. She knew just how to cheer him up.",
+        "She balanced a biscuit on her nose. “Remember, Daddy? You used to call me Rover.” “Never!” “Say the word!” “All right. Snap!” She caught it in her mouth. “If I ever have a little Margaret, come and say that to me. I’ll have the biscuit ready.” What else did she remember? The very first thing was a sky full of stars. “I planned that,” Will said. “I was poor, but I wanted to give you a good first memory.”"
+      ],
+      "first_paragraph": 549,
+      "last_paragraph": 685
+    },
+    {
+      "title": "Count to a Hundred",
+      "observation": "끼니를 찾는 앨리스가 밝힌 성으로 선택한 남자를 알리고 빈 주머니와 나눠 주는 동전을 남겼다. 두 사람의 다짐이 집을 찾는 행동으로 이어진다.",
+      "rationale": "과자 한 개에서 시작한 선의가 부녀의 이별까지 이어지는 이유를 놓치지 않게 한다.",
+      "reader_expectation": "아버지가 돌아오기 전에 마거릿은 어디까지 셀 수 있을까?",
+      "paragraphs": [
+        "A woman in old clothes was searching under the trees for bits of bread. Alice! Will didn’t know her. Here she’d married Freddy, and she was hungry. “That was my last biscuit!” cried Margaret. She took the woman’s hand. “We have five pounds, Daddy!” “And a bill to pay at the inn.” He gave Alice ten shillings and slipped a coin into Margaret’s hand so she could give something too. “Take care of that girl,” Alice said. “They’re easy to lose.”",
+        "After Alice left, they made a promise beside the pool. “When people are out of luck, let’s be kind,” Will said. “Then let’s be a little kinder.” A light shone through the trees. A house! He’d get food there and run after the woman. “Don’t go, Daddy!” “I’ll be back before you can count to a hundred.” His song grew faint. Margaret tried to count. The trees grew dark. “Daddy!” she called from the shadows. “Don’t let me be a might-have-been!”"
+      ],
+      "first_paragraph": 686,
+      "last_paragraph": 766
+    },
+    {
+      "title": "Who Is My Wife?",
+      "observation": "남의 집인 줄 알고 돌아온 잭의 혼동을 아내 찾기 질문에 집중했다. 운명 논쟁은 잭의 사과와 메이블이 내건 조건으로 압축했다.",
+      "rationale": "같은 실수를 발견하는 일과 실제로 고치는 일 사이에 거리가 있음을 메이블의 대답으로 남긴다.",
+      "reader_expectation": "숲에 들어간 나머지 사람들도 두 인생의 닮은 점을 알아볼까?",
+      "paragraphs": [
+        "A tap on the window. In the dark two hands felt about for each other. “Jack?” “Here, Mabel.” A light came on. They were back in Lob’s room, but to them it was a strange house. They tried to wake the little man asleep in his chair. Surely it was only polite to tell him they were running away together and hiding in his house. He slept on. Joanna came in behind them.",
+        "Jack was promising to love Mabel all his life when a most unpleasant feeling came over him. A little tap on the head. “Who was I talking to?” “Me,” Mabel said. “I think.” He looked from one woman to the other. “Which of you is my wife?” “I am,” Joanna began. “No, wait! It’s Mabel!” “But I was running away with her!” “Well,” Joanna said, “you can save yourself the trouble now.”",
+        "Jack looked down. He’d always thought so well of himself. “Two chances. Two different wives. And each time I fell in love with somebody else.” “Fate?” Joanna suggested. “No. Something in me. I’m sorry, Joanna. I mean Mabel. I mean both of you.” If he did it again, would Mabel whisper “Lob’s wood” in his ear? “Perhaps,” she said. “As long as I still care enough to bother. How long that is depends on you.”"
+      ],
+      "first_paragraph": 767,
+      "last_paragraph": 871
+    },
+    {
+      "title": "A Tray of Coffee Cups",
+      "observation": "늦게 돌아오는 손님을 기다리던 일행이 집사의 은행 사건을 알아내는 대목과 쟁반을 든 손을 이어 붙였다.",
+      "rationale": "작은 도둑질과 큰돈을 둘러싼 의혹을 연결하되 판결을 단정하지 않는다. 집사의 정체는 말보다 손이 먼저 알아본다.",
+      "reader_expectation": "손에 든 쟁반을 알아본 남자와 그를 사랑하는 여자는 서로를 어떻게 부를까?",
+      "paragraphs": [
+        "“Well, let’s laugh,” said Joanna. The women managed a very odd little laugh. Jack couldn’t quite join in. What about the others? Would they come back at all? There were footsteps on the stairs. Mrs. Coade wanted to know where her husband was. They’d been married thirty years. He’d gone out without his scarf. Suddenly their own troubles seemed small. Jack went to look out for him. “Oh! It’s Matey!”",
+        "“Who’s the owner of this house?” asked the butler. Jack was only too pleased to welcome the visitor. Matey turned to the window. “May I introduce my wife, Lady Caroline Matey?” Mabel gave her a warm welcome. Jack offered to be her servant. Hadn’t this lady wanted Matey sent to jail? Joanna wondered aloud if the gentleman was a thief. “On a very large scale, I mean.” “If you mean that business with the bank, they never proved a thing!”",
+        "“Another one!” cried Joanna. “You took a different road and went the same way!” Lady Caroline stood beside him. “I adore my Jim!” But Jim had picked up the tray of coffee cups. “Funny how right this feels in my hands.” Jack asked for hot water to shave at seven thirty. “Very good, sir.” “Sir?” Lady Caroline stared. “It’s Matey! The butler!” Matey carried his tray downstairs. From the garden came the merry sound of a whistle."
+      ],
+      "first_paragraph": 872,
+      "last_paragraph": 1021
+    },
+    {
+      "title": "The Man with the Whistle",
+      "observation": "두 번의 구혼과 한 줄도 못 쓴 책을 엮고 첫 장면의 발판을 다시 놓았다.",
+      "rationale": "재회가 반가운 아내도 남편이 혼자 행복했다는 말 앞에서 잠깐 멈춘다. 익숙한 친절이 전과 다르게 읽힌다.",
+      "reader_expectation": "아내에게 건넨 발판은 처음과 같은 뜻일까?",
+      "paragraphs": [
+        "Mr. Coade appeared in the doorway. “I was playing my whistle when I saw your light.” “Don’t you know me?” his wife asked. “No, madam. But what a lovely, kind face you have!” He’d waited all his life to meet someone like her. Would she mind an old man? “Oh, Coady!” cried Joanna. “He’s going to ask you to marry him all over again!” Then he remembered her. And he remembered the great book he’d always meant to write.",
+        "“I thought having enough money made me lazy. This time I had nothing. I still didn’t write a word!” His wife had a question. “Were you happy without me?” “I’m rather surprised, Emma, but I’m afraid I was.” Perhaps he was the kind of man who could be happy anywhere. “You won’t miss your whistle?” He brought her the footstool. “You’re all I need.” “I’m not quite as pleased to hear that as I used to be.”"
+      ],
+      "first_paragraph": 1022,
+      "last_paragraph": 1106
+    },
+    {
+      "title": "An Hour to Keep",
+      "observation": "샌드위치와 동전을 건넸다고 뒤집어 말하는 앨리스와 케이크를 청하는 윌을 대조했다. 손의 떨림과 감사와 아침 식사로 끝내며 재결합을 확정하지 않았다.",
+      "rationale": "마거릿을 잃은 슬픔과 함께한 한 시간의 가치를 남기고 실제로 바뀔 가능성은 독자에게 열어 둔다.",
+      "reader_expectation": "아침이 돌아온 뒤에도 윌과 앨리스가 기억할 작은 행동은 무엇일까?",
+      "paragraphs": [
+        "Alice arrived in her fine dress, still sure she was Mrs. Finch-Fallowe. She’d met such a happy painter! She’d given him sandwiches and his daughter a coin. Just then Will came in singing, his eyes bright. “My daughter and I met a hungry woman. Could I have some of that cake for her?” He stopped. “It’s you! Were you playing a trick on me?” Alice put a hand over the money. “Have you come to take it back?”",
+        "“You’re my husband!” They held on to each other. “Alice, I didn’t know you when I was with Margaret. Margaret ...” Will covered his face. Alice pressed his shoulder and went out. His hand was shaking again. “Thank you for that hour, Lob.” “Breakfast!” called Matey. Morning already? “Does it ever change anyone for good?” Joanna asked him. “Once in a while, miss.” Lob’s chair was empty. Beyond the windows the garden was back. In the summer sunlight Lob was tending his flowers."
+      ],
+      "first_paragraph": 1107,
+      "last_paragraph": 1187
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 1,
+      "unit": 0,
+      "after": 0,
+      "reveal": "Two steps down"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 2,
+      "unit": 0,
+      "after": 1,
+      "reveal": "Five women came in"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 3,
+      "unit": 0,
+      "after": 2,
+      "reveal": "Alice wrote a telegram"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 4,
+      "unit": 1,
+      "after": 0,
+      "reveal": "The women closed in"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 5,
+      "unit": 1,
+      "after": 1,
+      "reveal": "a whole row of razors"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 6,
+      "unit": 1,
+      "after": 2,
+      "reveal": "stay out of the wood"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 7,
+      "unit": 2,
+      "after": 0,
+      "reveal": "carrying a footstool"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 8,
+      "unit": 2,
+      "after": 1,
+      "reveal": "On Midsummer Eve"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 9,
+      "unit": 2,
+      "after": 2,
+      "reveal": "knelt beside some fallen flowers"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 10,
+      "unit": 3,
+      "after": 0,
+      "reveal": "like a bird with a broken wing"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 11,
+      "unit": 3,
+      "after": 1,
+      "reveal": "I’ve lost my husband’s love"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 12,
+      "unit": 3,
+      "after": 2,
+      "reveal": "Alice walked in"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 13,
+      "unit": 4,
+      "after": 0,
+      "reveal": "Did Lob want you here or me"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 14,
+      "unit": 4,
+      "after": 1,
+      "reveal": "If we’d had children"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 15,
+      "unit": 4,
+      "after": 2,
+      "reveal": "Trees stood against the glass"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 1,
+      "unit": 5,
+      "after": 0,
+      "reveal": "lying on her rug"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 2,
+      "unit": 5,
+      "after": 1,
+      "reveal": "dancing between the trees"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 3,
+      "unit": 5,
+      "after": 2,
+      "reveal": "beside a pool of water"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 4,
+      "unit": 5,
+      "after": 3,
+      "reveal": "took her hand"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 5,
+      "unit": 6,
+      "after": 0,
+      "reveal": "Nuts came flying down"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 6,
+      "unit": 6,
+      "after": 1,
+      "reveal": "kicked them off"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 7,
+      "unit": 6,
+      "after": 2,
+      "reveal": "her hair pinned up"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 8,
+      "unit": 6,
+      "after": 3,
+      "reveal": "a biscuit on her nose"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 9,
+      "unit": 7,
+      "after": 0,
+      "reveal": "A woman in old clothes"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 10,
+      "unit": 7,
+      "after": 1,
+      "reveal": "they made a promise"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 1,
+      "unit": 8,
+      "after": 0,
+      "reveal": "A tap on the window"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 2,
+      "unit": 8,
+      "after": 1,
+      "reveal": "Which of you is my wife"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 3,
+      "unit": 8,
+      "after": 2,
+      "reveal": "Jack looked down"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 4,
+      "unit": 9,
+      "after": 0,
+      "reveal": "let’s laugh"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 5,
+      "unit": 9,
+      "after": 1,
+      "reveal": "my wife, Lady Caroline Matey"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 6,
+      "unit": 9,
+      "after": 2,
+      "reveal": "I adore my Jim"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 7,
+      "unit": 10,
+      "after": 0,
+      "reveal": "Mr. Coade appeared in the doorway"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 8,
+      "unit": 10,
+      "after": 1,
+      "reveal": "happy without me"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 9,
+      "unit": 11,
+      "after": 0,
+      "reveal": "Will came in singing"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 10,
+      "unit": 11,
+      "after": 1,
+      "reveal": "They held on to each other"
+    }
+  ],
+  "entryEnd": 6
+}

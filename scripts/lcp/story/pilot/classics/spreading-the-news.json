@@ -1,0 +1,115 @@
+{
+  "schema": "classic-draft@1",
+  "bookId": "5bcb38b8-6eb2-4032-8a89-87140008b36d",
+  "sourceHash": "f5932cb118274414e3ce1e722b431acde70f79fe7d042bf92c9bec9edc6310e0",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "Spreading the News",
+  "hook": "News travels fast. Can you still recognize a story after everyone has had a turn at telling it?",
+  "units": [
+    {
+      "title": "A Fork and a Falling Basket",
+      "observation": "새 치안판사의 부임지 이야기를 줄이고 사과를 쏟은 경찰과 설탕을 쏟은 바틀리를 잇는다. 잭의 머리색과 노래 제목은 먼저 들려준다.",
+      "rationale": "서로 다른 사람이 떨어뜨린 물건과 그 사이에 못 본 일을 알려 주어 독자가 소문보다 한발 앞서게 한다.",
+      "reader_expectation": "아내가 짧게 전한 심부름에 팀이 어떤 원인을 덧붙일까?",
+      "paragraphs": [
+        "The new judge arrived at the fair looking for trouble. All he could see was mud, sheep and cows. “What’s under that apple stall? Look for bottles of strong drink!” Officer Muldoon bent down and knocked over a pile of apples. No bottles. The judge turned to the old woman at the stall. “Do you know this town?” Mrs. Tarpey held out some apples. “Six for a penny!” She was rather deaf. He tried again. “What do people do here?” “Talk,” she said.",
+        "Bartley Fallon had a complaint for every day of the year. Even on a fine day he expected rain. Red-haired Jack Smith laughed at him and sang a song called “The Red-haired Man’s Wife.” Then a horse needed a hand in the crowd, and Jack hurried away. “His hayfork!” cried Mary, Bartley’s wife. “Quick, take it to him!” Bartley picked it up, and the fork knocked over their basket. Out rolled the egg cups. Two pounds of sugar spilled into the road.",
+        "Mary was off to buy more sugar when Tim Casey asked where her husband was. “Up the road, following Jack Smith with a hayfork.” Tim stared after her. In another moment he was telling Mrs. Tarpey that Bartley was chasing Jack with a hayfork. They must have had a fight! She had been busy picking up apples. When she looked up, both men were gone. That settled it for Tim. Jack had knocked over the basket himself. Just look at the sugar!"
+      ],
+      "first_paragraph": 0,
+      "last_paragraph": 88
+    },
+    {
+      "title": "A Sheet on the Hedge",
+      "observation": "장례 준비로 둔갑한 빨래와 실제 아내로 둔갑한 노래를 두 번의 오해로 연결한다. 메리의 긴 재산 자랑은 남편을 두둔하는 반어로 줄인다.",
+      "rationale": "말이 잘못 전해질 때마다 죽음과 동기가 차례로 생긴다. 돌아온 바틀리는 그 이야기를 가장 늦게 듣는다.",
+      "reader_expectation": "바틀리는 남들이 지어낸 살인자의 정체를 언제 눈치챌까?",
+      "paragraphs": [
+        "Jack had been on his way to the Five Acre Meadow. Now the news flew from one end of the fair to the other. Had anybody seen Kitty, Jack’s wife? Shawn Early had. She was putting a sheet out to dry on the hedge. “Laying out a sheet?” cried Mrs. Tarpey. “For the dead!” By the time Tim came back, she could tell him exactly where the body lay. In the Five Acre Meadow, of course.",
+        "“Why would Bartley kill him?” Mrs. Tully asked. Mrs. Tarpey remembered Bartley listening to “The Red-haired Man’s Wife.” “Listening to Jack’s wife!” cried Mrs. Tully. “Whispering with her!” Soon Kitty had run away with Bartley to America. Then Mary came back. How dare they tell such lies about her gentle husband? Why, if he hit a few of them now, she wouldn’t blame him a bit! She went to look for him. In came Bartley, still carrying the fork.",
+        "“Shawn! Will you keep this for Jack?” Shawn backed away. Bartley tried the apple stall. No luck there either. “Maybe I should give it to the police.” That got a laugh. Then Mrs. Tarpey wondered who would pay for Jack’s funeral. “Jack’s dead?” Bartley cried. “How?” “A hayfork,” they told him. “And all because of Kitty!” Bartley sank into a seat. The judge and the officer were coming. Suddenly none of his friends wanted anything to do with the story."
+      ],
+      "first_paragraph": 89,
+      "last_paragraph": 166
+    },
+    {
+      "title": "The Dead Man Objects",
+      "observation": "사후 세계 논쟁을 유령 질문으로 압축한다. 바틀리의 귓속말이 자백이 되는 과정을 보여 주고 잭의 등장 뒤에도 두 사람을 연행하는 결말을 유지한다.",
+      "rationale": "진실이 눈앞에 나타나도 믿던 이야기를 지키려는 판사의 태도를 첫 장면과 맞댄다.",
+      "reader_expectation": "마지막 살인 예고는 소문일까, 처음으로 현실이 될 법한 걱정일까?",
+      "paragraphs": [
+        "Bartley sat alone with the fork. Had everyone told the same story? the judge asked Muldoon. Well, nobody had told a smaller one. “Where is Jack Smith?” the judge demanded. Bartley wondered where people went after death. Wait! Hadn’t he seen Jack near the blacksmith’s shop? “Was it his ghost? If only I’d run faster! He’d have had his fork to defend himself.” The judge took out a notebook. At last the man was beginning to feel guilty.",
+        "“Why was Jack killed? Money?” “The only things Jack ever put in his pockets were his hands.” “Then why?” Bartley hated to repeat such a story. The judge bent down, and Bartley whispered in his ear. “It was all because of Kitty, Jack’s wife.” “Put the handcuffs on him!” ordered the judge. “He’s admitted it.” Mary came running to defend her husband. Murder? Never! Then she heard the name of the other woman. “After all I’ve done for you, Bartley!”",
+        "In walked Jack Smith. Alive! Who said his wife had run away with Bartley? Every finger pointed at Bartley. Jack rushed at him. “I see it all!” cried the judge. “This man is pretending to be Jack Smith. Arrest him too! We’ll show them both the real Jack’s body.” Jack promised to hit anyone who found his body. Bartley sighed. “Put us in one cell tonight and take those cuffs off Jack, and then you really will have a murder!”"
+      ],
+      "first_paragraph": 167,
+      "last_paragraph": 252
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 1,
+      "unit": 0,
+      "after": 0,
+      "reveal": "Mrs. Tarpey held out some apples"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 2,
+      "unit": 0,
+      "after": 1,
+      "reveal": "the fork knocked over their basket"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 3,
+      "unit": 0,
+      "after": 2,
+      "reveal": "Bartley was chasing Jack with a hayfork"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 4,
+      "unit": 1,
+      "after": 0,
+      "reveal": "a sheet out to dry on the hedge"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 5,
+      "unit": 1,
+      "after": 1,
+      "reveal": "Kitty had run away with Bartley"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 6,
+      "unit": 1,
+      "after": 2,
+      "reveal": "Shawn backed away"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 7,
+      "unit": 2,
+      "after": 0,
+      "reveal": "Bartley sat alone with the fork"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 8,
+      "unit": 2,
+      "after": 1,
+      "reveal": "Bartley whispered in his ear"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 9,
+      "unit": 2,
+      "after": 2,
+      "reveal": "In walked Jack Smith"
+    }
+  ]
+}

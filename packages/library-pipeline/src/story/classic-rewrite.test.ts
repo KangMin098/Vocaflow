@@ -37,6 +37,16 @@ function build(data = input()) {
 }
 
 describe('classic rewrite admin files', () => {
+  it('binds the hook through the opening stage direction within the first scene', () => {
+    expect(build().edition.hook.source_anchors).toHaveLength(1)
+    const { edition, policy } = build({ ...input(), entryEnd: 1 })
+    expect(edition.hook.source_anchors).toEqual(edition.units[0]!.source_anchors)
+    expect(policy.entry_scene.anchors).toEqual(edition.hook.source_anchors)
+    expect(buildClassicRewrite({ ...input(), entryEnd: 2 })).toMatchObject({
+      ok: false, issues: [{ code: 'classic_range_invalid', path: 'classic.entryEnd' }],
+    })
+  })
+
   it('round-trips normalized source, policy and edition through the existing validators', () => {
     const data = input()
     const result = build(data)

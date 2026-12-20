@@ -1,0 +1,115 @@
+{
+  "schema": "classic-draft@1",
+  "bookId": "939dd962-129b-4742-bf52-462756b47917",
+  "sourceHash": "aad355981b7e72665466ae1bcb4589c41c77d947134158eb38b3d2f274480d1e",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "Trifles",
+  "hook": "Trifles. That’s what you call little things that hardly matter. But who decides which things are little?",
+  "units": [
+    {
+      "title": "The Empty Chair",
+      "observation": "증언에 앞선 보안관의 업무 설명을 덜고 문가의 두 여자에서 빈 의자와 끈적한 선반으로 시선을 옮긴다.",
+      "rationale": "사건 경위를 묻는 사람과 손에 닿는 생활의 흔적을 살피는 사람의 차이를 드러낸다.",
+      "reader_expectation": "남자들이 위층으로 간 뒤 부엌에 남은 두 사람은 무엇을 알아볼까?",
+      "paragraphs": [
+        "On a bitter winter morning, five people came into John Wright’s kitchen. The sheriff, Mr. Peters, went straight to the stove. So did Mr. Hale, a neighbor, and young Mr. Henderson, the lawyer who would take the case to court. Their coats were still on. Behind them, the two women stood close together by the door. “Come and get warm,” said Henderson. Mrs. Peters took one step. “I’m not cold.” The sheriff turned to Mr. Hale. “Tell Mr. Henderson what you saw yesterday.”",
+        "Every eye turned to the empty rocking chair. “Mrs. Wright was sitting there,” Hale said. “I came to ask John about sharing a telephone line. She kept folding her apron, over and over.” When he asked to see John, she laughed. John was upstairs, dead, with a rope around his neck. She had been asleep beside him. Hadn’t she felt a thing? She said she slept deeply. Hale thought she looked frightened. Then he saw Henderson writing. “Well, I can’t be sure.”",
+        "“Anything in the kitchen that might tell us why someone killed him?” Henderson asked. The sheriff shook his head. Henderson reached up to a shelf, and his hand came away sticky. The jars of fruit had frozen and broken. Mrs. Peters caught Mrs. Hale’s eye. In jail, Mrs. Wright had worried about just that. The men laughed. A woman might face a murder trial and still worry about fruit! Women were always worrying about little things. The men went upstairs."
+      ],
+      "first_paragraph": 0,
+      "last_paragraph": 109
+    },
+    {
+      "title": "One Bad Piece",
+      "observation": "빵과 반죽, 끝내지 못한 바느질, 새장의 부서진 문을 차례로 연결한다. 퀼트 가장자리를 꿰매는 일과 매듭짓는 일의 차이를 대화로 푼다.",
+      "rationale": "수사에 쓸모없다던 집안일을 아는 사람만 읽어 내는 흔적을 보여 주고 마지막 농담에 필요한 낱말을 미리 들려준다.",
+      "reader_expectation": "늘 고르게 바느질하던 미니의 손이 왜 한 조각에서만 흔들렸을까?",
+      "paragraphs": [
+        "Mrs. Peters lifted a cloth over a bowl. Bread dough. Beside her, Mrs. Hale picked up the bread still lying outside its box. “She meant to put this away.” One jar of cherries had survived. Mrs. Hale remembered the heat of her own kitchen last summer, making jars just like it. They had come to fetch clothes for the prisoner. She wanted an apron, too. “What use is an apron in jail?” Mrs. Peters wondered. Perhaps she just wanted something familiar.",
+        "In a basket lay pieces of a quilt. “Will she sew the layers together or just tie little knots?” The men came down in time to hear. “Sew it or knot it!” the sheriff repeated. They went out laughing. But look at this one piece of the quilt. Everywhere else the stitches ran in neat lines. Here they jumped about wildly. Mrs. Hale pulled out a few. “We shouldn’t touch anything,” Mrs. Peters whispered. The needle was already in Mrs. Hale’s hand.",
+        "“What made her so nervous?” Mrs. Hale asked. “I sew badly when I’m tired,” said Mrs. Peters. Looking for wrapping paper, she found an empty birdcage with a broken door. Someone had pulled it hard. Mrs. Hale wished she had visited more often. No children. And John, though honest, was as cold as a winter wind. A bird would have been good company in this house. Mrs. Peters moved the little door back and forth. Where was the bird?"
+      ],
+      "first_paragraph": 110,
+      "last_paragraph": 232
+    },
+    {
+      "title": "What the Men Missed",
+      "observation": "죽은 새와 남편의 목을 나란히 놓되 범인을 단정하지 않는다. 어린 시절의 고양이 회상을 줄이고 아이를 잃은 기억과 이웃을 찾지 않은 후회는 남긴다.",
+      "rationale": "법을 지켜야 한다던 보안관 아내가 먼저 상자를 숨기려는 선택이 납득되도록 두 여자의 상실과 책임을 연결한다.",
+      "reader_expectation": "마지막 매듭이라는 대답을 들은 검사와 독자는 각각 무엇을 떠올릴까?",
+      "paragraphs": [
+        "Before she married John, Minnie Foster had sung in the church choir. “She was like a bird herself,” Mrs. Hale said. Why not take her the quilt to work on? Looking for scissors, they opened a pretty box. There were yellow feathers inside a piece of silk. The bird’s head was turned the wrong way. Someone had twisted its neck. Footsteps! Mrs. Hale covered the box with the quilt. When Henderson asked about the cage, she suggested a cat had caught the bird.",
+        "When the men stepped away, Mrs. Hale said, “John stopped Minnie singing too.” “We don’t know who killed that bird,” Mrs. Peters warned. But she knew how quiet a house could be. She had lost her only child at two. Standing beside the empty cage, she insisted the law must punish a crime. “I lived so close and never came to see her,” Mrs. Hale said. “Who will punish me for that?” The men came back. They still needed a reason for the murder.",
+        "Henderson hardly looked at the things they were taking to Minnie. Surely a sheriff’s wife could be trusted. She was married to the law! As the men turned away, Mrs. Peters tried to hide the box in her bag. Too big. She couldn’t bring herself to touch the bird. Mrs. Hale slipped the box into her coat just in time. “So she won’t sew that quilt. What do you call it, ladies?” Mrs. Hale held her hand against her pocket. “We call it knot it, Mr. Henderson.”"
+      ],
+      "first_paragraph": 233,
+      "last_paragraph": 333
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 1,
+      "unit": 0,
+      "after": 0,
+      "reveal": "the two women stood close together by the door"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 2,
+      "unit": 0,
+      "after": 1,
+      "reveal": "the empty rocking chair"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 3,
+      "unit": 0,
+      "after": 2,
+      "reveal": "his hand came away sticky"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 4,
+      "unit": 1,
+      "after": 0,
+      "reveal": "Mrs. Hale picked up the bread"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 5,
+      "unit": 1,
+      "after": 1,
+      "reveal": "one piece of the quilt"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 6,
+      "unit": 1,
+      "after": 2,
+      "reveal": "an empty birdcage with a broken door"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 7,
+      "unit": 2,
+      "after": 0,
+      "reveal": "yellow feathers inside a piece of silk"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 8,
+      "unit": 2,
+      "after": 1,
+      "reveal": "beside the empty cage"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 9,
+      "unit": 2,
+      "after": 2,
+      "reveal": "her hand against her pocket"
+    }
+  ]
+}

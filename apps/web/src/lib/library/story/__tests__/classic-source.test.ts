@@ -1,9 +1,15 @@
 // apps/web/src/lib/library/story/__tests__/classic-source.test.ts
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, it, vi } from 'vitest'
 import carol from '@/lib/reader/__fixtures__/illustrated-books/a-christmas-carol-ch1.json'
 import manifest from '@/lib/reader/books/a-christmas-carol.json'
+import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
+import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
+import scarletChapters from '@/lib/reader/scarlet/chapters.json'
+import { resolveScarletIllustratedPages, SCARLET_BOOK_ID } from '@/lib/reader/illustrated-pages'
+import artIndex from '../classic-art.generated.json'
 import * as reviewed from '@/lib/reader/reviewed-book-illustrations'
 import { readerWebpEvidence } from '@/lib/reader/__tests__/reader-delivery-evidence'
 import { classicArtUrl, matchesClassicArt, resolveClassicArt } from '../classic-art'
@@ -34,6 +40,69 @@ function mockClient(book: typeof defaults | null = defaults, chapters = [carol],
 }
 
 describe('loadClassicSource', () => {
+  it('binds every indexed edition to its Reader files, reviewed captions and chapter hashes', () => {
+    const origin = 'https://example.supabase.co'
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', origin)
+    const sourceHash = createHash('sha256').update(scarlet.content).digest('hex')
+    const pages = resolveScarletIllustratedPages(scarlet.content, sourceHash,
+      buildParagraphsFromContent(scarlet.content, scarlet.paragraph_offsets))
+    const scarletBook = { bookId: SCARLET_BOOK_ID, chapters: [{ chapter: 1, sourceHash, pages }, ...scarletChapters] }
+    const books = new Map<string, { origin: string; illustration: { sha256: string; alt_ko: string; width: number; height: number } }[]>()
+    let count = 0
+    try {
+      for (const { bookId, name } of artIndex.editions) {
+        const book: {
+          bookId: string
+          chapters: { chapter: number; sourceHash: string; pages: { number: number; imageBase: string | null; alt: string }[] }[]
+        } = name === 'scarlet' ? scarletBook :
+          JSON.parse(readFileSync('src/lib/reader/books/' + name + '.json', 'utf8'))
+        expect(book.bookId).toEqual(bookId)
+        const chapters = book.chapters.map(c => ({
+          chapterIndex: c.chapter, sourceHash: c.sourceHash, paragraphs: [], title: null, sourceUrl: null,
+        }))
+        const illustrations = book.chapters.flatMap(c => c.pages.flatMap(p => {
+          if (!p.imageBase) return []
+          const imageBase = origin + '/storage/v1/object/public/book-reader-assets/reader-illustrations/' + digestOf(p.imageBase)
+          return [{ chapterIndex: c.chapter, pageNumber: p.number, alt: p.alt, imageBase, imageUrl: imageBase + '-720.webp',
+            startParagraph: 0, endParagraph: 0, clueParagraph: 0, imagePosition: 'center' }]
+        }))
+        const assets = book.chapters.flatMap(c => c.pages.flatMap(p => p.imageBase ? [{
+          origin: 'inherited_from_source',
+          illustration: { sha256: readerWebpEvidence(p.imageBase, 720).sha256, alt_ko: p.alt, width: 720, height: 1080 },
+        }] : []))
+        count += assets.length
+        if (bookId === '7a154ba3-57f1-45c6-b09a-d456bb5de9d1') {
+          expect(matchesClassicArt(bookId, assets)).toBe(false)
+          const revised = resolveClassicArt(
+            { ...defaults, bookId, chapters, illustrations, sourceHash, sourceId: null, sourceUrl: null, attribution: null },
+            illustrations.map((p, unit) => ({ ...p, unit, after: 0 })),
+          )
+          expect(revised.filter((p, i) => p.alt !== assets[i]!.illustration.alt_ko)).toHaveLength(15)
+          revised.forEach(({ alt }, i) => {
+            expect(alt).not.toContain('Birdalone')
+            assets[i]!.illustration.alt_ko = alt
+          })
+        }
+        expect(matchesClassicArt(bookId, assets), name).toBe(true)
+        const other = books.get(bookId)
+        if (other) expect(matchesClassicArt(bookId, [other[0]!, ...assets.slice(1)]), name).toBe(false)
+        books.set(bookId, assets)
+        const source = { ...defaults, bookId, chapters, illustrations, sourceHash, sourceId: null, sourceUrl: null, attribution: null }
+        const placements = illustrations.map((p, i) => ({ ...p, unit: i, after: 0 }))
+        expect(resolveClassicArt(source, placements), name).toEqual(assets.map(({ illustration }, unit) => ({
+          unit, after: 0, sha256: illustration.sha256, alt: illustration.alt_ko, width: 720, height: 1080,
+        })))
+        const first = book.chapters.flatMap(c => c.pages).find(p => !!p.imageBase)!
+        const small = readerWebpEvidence(first.imageBase!, 480).sha256
+        expect(matchesClassicArt(null, [{ origin: 'newly_produced', illustration: { ...assets[0]!.illustration, sha256: small } }])).toBe(false)
+        expect(classicArtUrl(small)).toBeNull()
+      }
+      expect([books.size, artIndex.editions.length, count]).toEqual([35, 40, 5071])
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  }, 30000)
+
   it('requires every inherited file in reviewed order, with its exact metadata and source book', () => {
     const assets = manifest.chapters.flatMap(chapter => chapter.pages.map(page => ({
       origin: 'inherited_from_source',

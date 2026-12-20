@@ -11,6 +11,7 @@ export type ClassicDraft = {
   translator: string | null
   title: string
   hook: string
+  entryEnd?: number
   units: ClassicRewriteUnit[]
   placements: { chapterIndex: number; pageNumber: number; unit: number; after: number; reveal: string }[]
 }

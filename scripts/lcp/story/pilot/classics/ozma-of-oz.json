@@ -1,0 +1,773 @@
+{
+  "schema": "classic-draft@1",
+  "bookId": "8e299351-da9c-47ab-827d-9badd9084fd4",
+  "sourceHash": "92c6082aca7f6109aef7f9818a8959f83a87e7023413f86a572a3ace5d05ff8c",
+  "originalLanguage": "en",
+  "translator": null,
+  "title": "Ozma of Oz",
+  "hook": "The wind made ripples, then waves as high as houses. What could possibly stay afloat between two mountains of water?",
+  "units": [
+    {
+      "title": "The Empty Seat",
+      "observation": "선장의 항해 경험과 배의 움직임 설명을 줄이고 사라진 삼촌의 자리와 갑판 위 그림자를 연결했다.",
+      "rationale": "삼촌은 침대에 있다는 사실을 독자만 먼저 알아 도로시를 말리고 싶게 한다.",
+      "reader_expectation": "배가 보이지 않는 밤에 닭장은 어디까지 떠내려갈까?",
+      "paragraphs": [
+        "A wave rose higher than a house. The next one looked as tall as a tree. The ship leaned over on its side, and the people in the cabin held on tight. Dorothy was traveling with Uncle Henry for his health. She had once flown all the way from Kansas to Oz in a storm. She gave everyone some good advice. “Stay inside!”",
+        "Then she noticed Uncle Henry was gone. He had gone to bed, but Dorothy thought she saw him by a tall pole on deck. Aunt Em had asked her to take good care of him. Out she went. She caught hold of a chicken coop. The wind broke the ropes that held it down. Up went the coop, Dorothy and all!",
+        "They landed in the ocean. At the top of each wave Dorothy looked for the ship. Where could a whole ship hide? Soon it was too dark to see. The wind died down and the stars came out above the coop. Dorothy was wet and very tired. She gave the stars a little nod and went to sleep."
+      ],
+      "first_paragraph": 0,
+      "last_paragraph": 21
+    },
+    {
+      "title": "Breakfast Has a Name",
+      "observation": "암탉과 사람의 식성 논쟁을 짧게 살리고 이름을 둘러싼 대화와 부리의 감각을 나란히 놓았다.",
+      "rationale": "늘 자신이 옳다고 생각하는 도로시가 새 친구에게 두 번이나 배워야 하는 아침을 보여 준다.",
+      "reader_expectation": "돌과 쇠를 구별하는 데 눈과 부리 중 어느 쪽이 더 나을까?",
+      "paragraphs": [
+        "A loud cry woke her. In the morning light she saw a yellow hen beside a fresh egg. “Did you lay that?” Dorothy asked. The hen said she had. Dorothy had another question ready before she realized something much more important. Here was a hen who could answer questions. They must be close to a magic country!",
+        "The hen offered her the egg. Dorothy had no fire to cook it on, so they talked instead. “My name is Bill,” the hen told Dorothy. A boy on the farm had named her when she was too small for him to tell if she was a boy or a girl. By the time she laid an egg, everyone knew her as Bill.",
+        "“Would Billina do?” Dorothy asked. It would. They reached land, and Billina began eating little bugs. Dorothy made a face. “Well, you eat chickens that eat bugs,” said Billina. Dorothy had to think about that. Suddenly Billina jumped back from the sand. Her beak had hit metal. Dorothy was sure it was only a stone. She offered to prove it.",
+        "Billina pointed out the spot. Dorothy dug until her fingers touched something hard. Out came a large gold key. “Well?” said Billina. Dorothy agreed that it was metal. Now she wanted to know what it opened. The hen left that question to Dorothy. At least one of them had eaten breakfast. It was time to find some food for the other."
+      ],
+      "first_paragraph": 22,
+      "last_paragraph": 101
+    },
+    {
+      "title": "Dinner on the Run",
+      "observation": "나무 종류와 도시락 메뉴는 덜고 경고문을 읽는 순간부터 바퀴가 지나갈 수 없는 곳을 찾는 과정으로 좁혔다.",
+      "rationale": "바퀴가 달린 적의 속도와 갈 수 없는 지형을 한 장면에서 대비한다.",
+      "reader_expectation": "길이 끝나는 곳에서도 바퀴가 다리를 이길 수 있을까?",
+      "paragraphs": [
+        "Someone had made large marks in the sand. Dorothy read them aloud. “Look out for the Wheelers!” Neither friend knew what a Wheeler was. Behind the beach stood a tree with paper boxes growing on it. The biggest boxes had a word on them too. “Lunch!” said Dorothy. Here at last was a message she understood. She picked a box and ate everything inside.",
+        "Another tree grew little metal dinner pails. Dorothy picked a heavy one for later. Just then a man came out of the trees on all fours. In place of hands and feet he had wheels. He gave a terrible cry and came rolling straight at Dorothy. Billina ran ahead. Dorothy ran after her, still carrying her dinner.",
+        "More Wheelers poured out of the woods. Billina led the way up a hill of sharp stones. Dorothy climbed over the rocks and looked back. Every wheel had stopped at the bottom. Their leader shouted that anyone who took a dinner pail without asking must die. He would wait until hunger drove them down. Dorothy looked at her pail. They could wait too."
+      ],
+      "first_paragraph": 102,
+      "last_paragraph": 159
+    },
+    {
+      "title": "The Man With Three Working Parts",
+      "observation": "제품 설명서를 세 번의 동작으로 바꾸고 왕의 실종과 열쇠의 내력을 기계인의 대사에 압축했다.",
+      "rationale": "말할 수 있어도 걷지 못하는 조합을 먼저 보여 줘 나중에 어떤 기능이 멎을지 예측하게 한다.",
+      "reader_expectation": "생각하고 말하는 기계에게 마지막으로 무엇이 더 필요할까?",
+      "paragraphs": [
+        "A narrow path led along the hill. At one end a great rock blocked the way. In its side Dorothy noticed a round hole. She took out the key from the beach. One turn, and the rock opened like a door. In the dark little room stood a man with a round copper body. He looked right through her.",
+        "A card told Dorothy how to make him work. She found a little clock key on his back. First she wound up his power to think. Nothing happened. Perhaps he was thinking very hard. She turned the key again in another hole. The copper man’s lips moved. “Good morning,” he said to each of them. The rest of him stood perfectly still.",
+        "The cruel King of Ev had sold his wife and ten children to the Nome King, who turned them into decorations. Full of shame, the king had locked his copper servant away, thrown the gold key into the sea and drowned himself. Dorothy wound the third part. The copper man walked out and bowed. His name was Tik-Tok, after the sound inside him."
+      ],
+      "first_paragraph": 160,
+      "last_paragraph": 239
+    },
+    {
+      "title": "Whose Dinner Is It?",
+      "observation": "두 발명가의 후일담을 덜고 잃어버린 태엽 열쇠와 도시락 바닥에 새긴 글자를 단서로 남겼다.",
+      "rationale": "처벌받게 된 원인을 뒤집는 물건이 처음부터 도로시의 손에 있었다는 재미를 준다.",
+      "reader_expectation": "도시락이 왕실 소유라면 휠러들은 무슨 권리로 길을 막을까?",
+      "paragraphs": [
+        "Dorothy asked about the Wheelers. “They are very d-d-d—” said Tik-Tok. He waved his arms, then stopped with one arm in the air. Dorothy reached for the little key. It was gone! “He made a very low bow,” Billina said. They searched among the stones. Deep in a crack, Dorothy found the key and this time turned it as far as it would go.",
+        "While Dorothy tried the dinner in her pail, Tik-Tok explained that the food trees belonged to the royal family. With the family gone, the Wheelers had started calling the trees their own. “Look underneath,” he said. Dorothy turned the pail over. Sure enough, the letter E was there. It was the royal mark of Ev.",
+        "Dorothy told them about a friend who could think even better than Tik-Tok. He was a scarecrow filled with straw. Billina gave Dorothy a doubtful look. “You talk,” Dorothy reminded her. “Why shouldn’t a scarecrow think?” Tik-Tok knew that almost anything could happen in Oz. After a little more thought he offered to take them safely past the Wheelers."
+      ],
+      "first_paragraph": 240,
+      "last_paragraph": 306
+    },
+    {
+      "title": "All That Noise",
+      "observation": "길을 막은 이들의 무기와 궁전의 장식 설명을 줄이고 손발이 바퀴라는 사실에서 허세를 드러냈다.",
+      "rationale": "공포를 일으켰던 소리를 다시 들을 때 전과 달리 웃을 수 있게 한다.",
+      "reader_expectation": "소리만으로 겁주던 휠러가 이번에는 누구를 두려워할까?",
+      "paragraphs": [
+        "Three Wheelers stood guard below. Dorothy held Billina close as they came racing up with their terrible cries. Tik-Tok swung the dinner pail. Down went a Wheeler. Before their leader could roll away, a copper hand caught his coat. “You have no hands to hit us with,” said Tik-Tok, “and no feet to kick us with. What else can you do?”",
+        "The leader began to cry. If people knew how little harm the Wheelers could do, no one would fear them. Dorothy felt sorry for him. She asked him to show them the way to the palace. As they came out of the woods, a green valley opened before them. Wide, smooth roads ran between little farms. What fine roads for wheels!",
+        "At the end of the road the Wheeler pointed to the palace. Its doors were locked. A princess named Langwidere lived there now. She was a relative of the missing king. The travelers let their guide go, and a maid named Nanda came to the door. She left them waiting while she climbed two long sets of stairs to tell her lady."
+      ],
+      "first_paragraph": 307,
+      "last_paragraph": 369
+    },
+    {
+      "title": "Number Twenty-Six",
+      "observation": "공주의 머리 목록을 하나의 거래로 줄였다. 도시락이 다시 무기가 되지만 태엽에는 한계가 있다는 사실을 되살렸다.",
+      "rationale": "머리도 모자처럼 바꿀 수 있는 공주와 자기 머리는 하나뿐인 도로시의 입장 차이를 웃음과 위기로 잇는다.",
+      "reader_expectation": "도움을 청하러 왔는데 공주가 원하는 것이 도로시의 머리라면 어떻게 거절할까?",
+      "paragraphs": [
+        "Nanda found the princess looking at herself in a room of mirrors. There were mirrors on the walls, on the ceiling and even on the floor. Langwidere could see her face from every side. If she grew tired of it, she could choose another. She had thirty heads, and she kept each one in a little cupboard of its own.",
+        "Langwidere used a little red key to change heads before seeing the visitors. She looked hard at Dorothy. Here was a face she didn’t have! She offered to give Dorothy number twenty-six in exchange. She had hardly used it. Dorothy liked the head she had. “Then you can sit in a tower until you change your mind,” said the princess.",
+        "In came the army, one fat officer and ten thin soldiers. Tik-Tok swung his pail again. Soldiers fell all around him. Then his power to move ran out. They took Dorothy up to the tower and carried Billina off to the kitchen. The hen quickly explained that her kind was dangerous for princesses to eat. She could stay and lay eggs instead."
+      ],
+      "first_paragraph": 370,
+      "last_paragraph": 427
+    },
+    {
+      "title": "A Road in the Air",
+      "observation": "원정대 소개를 탑에서 알아볼 수 있는 친구들로 좁히고 기계인이 발을 밟히는 대화를 살렸다.",
+      "rationale": "움직이지 못하는 기계인도 말은 할 수 있다는 앞 장의 규칙을 독자가 허수아비보다 먼저 알아차리게 한다.",
+      "reader_expectation": "감옥 창문 아래를 지나가는 옛 친구에게 어떻게 신호를 보낼까?",
+      "paragraphs": [
+        "High in the tower, Dorothy saw a strange green line crossing the deadly desert. It was a carpet rolling out in front of a golden carriage. A lion and a tiger pulled it. Behind them a man of straw rode a wooden horse. Dorothy pressed her nose to the window. She knew that lion. And that was her old friend the Scarecrow!",
+        "“Up here!” Dorothy called. The Scarecrow looked up and nearly fell off his horse. The young girl in the carriage was Ozma, ruler of Oz. She listened as Dorothy explained why she was in the tower. Asking a person to give away her only head seemed very unfair to Ozma. She promised to get Dorothy out.",
+        "Langwidere wanted someone to bring her aunt and cousins home. Ozma had come to help them, but first the princess must let Dorothy go. While the girls talked, the Scarecrow leaned on a copper foot. A voice asked him to move. What a surprise! He had taken Tik-Tok for a statue. Only the part for walking had stopped.",
+        "The Scarecrow was quite proud of having brains that never needed winding. His friend the Tin Woodman had a heart that beat all day long. Tik-Tok could be useful without either of those things. The Scarecrow would have liked to look inside him to see how. Just then Ozma came back holding Dorothy’s hand, and the lesson had to wait."
+      ],
+      "first_paragraph": 428,
+      "last_paragraph": 501
+    },
+    {
+      "title": "Who Won the Fight?",
+      "observation": "사자와 호랑이의 소개를 짧게 하고 친구를 구하러 간 도로시가 오히려 수탉을 걱정할 상황을 강조했다.",
+      "rationale": "병아리로만 보이던 암탉이 스스로 싸울 줄 아는 존재임을 보여 준다.",
+      "reader_expectation": "수탉을 이긴 빌리나는 배고픈 호랑이 앞에서도 당당할까?",
+      "paragraphs": [
+        "Dorothy hugged her two friends. Then she wound up Tik-Tok so that he could bow to them. They thanked him for keeping her safe. But where was Billina? Outside, Dorothy met the Cowardly Lion and his friend the Hungry Tiger. She stopped only long enough to learn that the Tiger was hungry even after a very large meal.",
+        "A terrible noise came from the chicken house. Through the door Dorothy could see a flying ball of yellow feathers. Had some great bird attacked her friend? The feathers stopped spinning. Billina stood on top of a big rooster. All the other chickens were hiding in one corner. Billina lifted her head proudly. Now everyone knew who was in charge.",
+        "Dorothy picked her up and went back to the others. The Hungry Tiger looked at Billina with great interest. “She’s my friend,” Dorothy said, holding her close. He agreed to leave her alone. One little hen would only stop him feeling hungry for a moment anyway. Inside the palace, Ozma was ready to discuss a much bigger problem."
+      ],
+      "first_paragraph": 502,
+      "last_paragraph": 553
+    },
+    {
+      "title": "A Princess Who Remembered",
+      "observation": "오즈마의 옛 모험 인물 목록은 덜고 마법으로 다른 모습이었던 어린 시절을 이번 구출 목적 곁에 놓았다.",
+      "rationale": "처음 보는 나라의 가족을 돕기 위해 왜 위험을 감수하는지 짐작하게 한다.",
+      "reader_expectation": "구하러 가는 일행 가운데 정작 왕실의 가족인 공주는 어떤 선택을 할까?",
+      "paragraphs": [
+        "The Tin Woodman told the company why Ozma had brought them across the desert. Somewhere under the mountains the Queen of Ev and her ten children stood on shelves in the Nome King’s palace. He ruled the world under their feet. They would have to ask him to give up eleven of his treasures in the very place where he was strongest.",
+        "The underground fires could melt metal and burn straw. Still, Ozma and her friends decided to go. Langwidere had other plans. She wanted to change her head again. Perhaps a doctor could do something for the Hungry Tiger too. A dentist, he thought, might pull something out for him. “A tooth?” asked Dorothy. “No,” said the Tiger. “My hunger.”",
+        "Dorothy learned that a witch had once turned little Ozma into a boy. For years Ozma hadn’t even known who she was. Someone had helped her become herself again. At dinner Dorothy sat beside Ozma. Down on the floor the Lion and the Tiger shared a great pot of food. Billina found plenty of crumbs.",
+        "At first light the doors opened. Dorothy held Billina in the golden carriage beside Ozma. The Scarecrow rode the wooden Sawhorse. The Tin Woodman and Tik-Tok walked, and the bright army of Oz followed them. Long before the sun climbed over the hills, they were on their way into the valley that led to the Nome King."
+      ],
+      "first_paragraph": 554,
+      "last_paragraph": 605
+    },
+    {
+      "title": "Between Two Thumps",
+      "observation": "군대가 망설이는 대화를 줄이고 망치의 박자와 나무 귀와 짚의 쓰임을 연달아 보여 주었다.",
+      "rationale": "싸움에 유리해 보이지 않는 각자의 몸이 어떻게 동료를 돕는지 추측하게 한다.",
+      "reader_expectation": "거인의 팔 위까지 올라간 병사가 안전하게 내려올 자리는 어디일까?",
+      "paragraphs": [
+        "Billina stopped the army to lay her morning egg. The Scarecrow saved it in his pocket. A deep hole across the road stopped them again. Ozma’s green carpet stretched across the empty space as easily as it had rolled over sand. They crossed safely. On the other side the rocks came so close together that everyone had to walk in a line.",
+        "Thump. Thump. The rocks shook. Around the corner a giant made of iron was hitting the narrow road with an enormous hammer. There was no room for the carriage to pass. The Lion watched the hammer go up and down. Ozma climbed onto his back. There was time to get through if they picked the right moment.",
+        "The Lion jumped as the hammer rose. The Tiger carried Dorothy after them. Then the two animals went back for the frightened officers. The Sawhorse went to fetch the last soldier. One jump came a little too late. Both wooden ears were gone. A piece of string held his left knee together. And where was the soldier?",
+        "He was going up and down on the giant’s arm! The Scarecrow had an idea. He lay flat under the arm. When it came near the ground, the soldier jumped onto the Scarecrow. A bed of soft straw made a fine landing place. By then the Tin Woodman had made two new ears. They left the giant to his work."
+      ],
+      "first_paragraph": 606,
+      "last_paragraph": 667
+    },
+    {
+      "title": "Ask Him Nicely",
+      "observation": "장교들의 소동은 계급을 바꾸겠다는 한마디로 줄이고 명령과 부탁에 대한 다른 반응을 강조했다.",
+      "rationale": "무력보다 말의 선택이 중요해지는 지하 세계의 규칙을 느끼게 한다.",
+      "reader_expectation": "오즈마가 아무리 정중하게 부탁해도 왕이 보물을 내줄까?",
+      "paragraphs": [
+        "At the foot of the mountain faces moved across the rock. The laughter seemed to come from inside the stone. Tik-Tok told Dorothy these were Nomes, the king’s little helpers. The officers began to turn back. The Tin Woodman had a cure for that. How would the twenty-six officers like to take orders from their one ordinary soldier?",
+        "Ozma ordered the king to appear. More laughter. Tik-Tok suggested asking him instead. This time the way opened into the mountain. There sat a round little king on a stone seat covered with jewels. Dorothy whispered that he looked like Santa Claus in a different color. The king had very good ears. He laughed louder than ever.",
+        "He gave the girls soft seats. Ozma explained that the queen and her children belonged at home in Ev. The king said he had bought them fairly and taken good care of them. Ozma offered ten new decorations for every person he set free. That would give him a hundred and ten beautiful things in place of eleven."
+      ],
+      "first_paragraph": 668,
+      "last_paragraph": 741
+    },
+    {
+      "title": "Eleven Chances",
+      "observation": "왕의 병력 설명을 문이 열리는 동작으로 줄이고 열한 번의 규칙과 마지막 선택을 분리했다.",
+      "rationale": "오즈마가 직접 고른 물건이 모두 틀린 뒤 우연에 맡길지 독자도 함께 판단하게 한다.",
+      "reader_expectation": "그 많은 장식품 가운데 열한 명을 찾을 공통점이 있을까?",
+      "paragraphs": [
+        "When an offer failed, Ozma tried a threat. She could take his country by force. The king smiled. Doors of bright metal opened and rows of armed Nomes appeared. Behind them stood more rows. Ozma looked at her own small army. The king closed the doors. If she wanted something from him, he said, she should try to win him over.",
+        "They agreed to speak as friends. The king offered Ozma a game. She could go in alone, touch eleven things and say “Ev” each time. Every right guess would bring someone back. Her friends could try after her. Only as she thanked him did he add one small rule. With no right guesses, she would become a decoration herself.",
+        "The rooms beyond the door shone with pink light. There were thousands of pretty things. Ozma touched a silver candle holder with ten branches. Perhaps those stood for ten children. “Ev!” Nothing happened. A little white lamb stayed a lamb. She counted on her fingers. Eight more wrong answers. She could touch just one more thing.",
+        "This time she shut her eyes. She walked slowly with one hand held out until she felt something on a little round table. “Ev,” she whispered. The room was quite still. Where was Ozma? On the edge of the table sat a tiny green grasshopper made of a bright stone. Outside, the Tin Woodman went in to take his turn."
+      ],
+      "first_paragraph": 742,
+      "last_paragraph": 797
+    },
+    {
+      "title": "One Guest Is Missing",
+      "observation": "반복되는 오답을 줄이고 모두가 병사를 보는 사이 닭이 숨는 위치를 독자에게만 공개했다.",
+      "rationale": "도로시의 걱정과 독자가 알고 있는 자리를 엇갈리게 해 밤새 누가 무엇을 들을지 궁금하게 한다.",
+      "reader_expectation": "왕의 의자 밑에서는 잠든 손님들이 모르는 어떤 말을 들을 수 있을까?",
+      "paragraphs": [
+        "The king laughed again. The Tin Woodman had failed too. “Who’s next?” he asked. Dorothy looked at the Scarecrow. An officer went through the doorway. The stone closed behind him. One after another, the officers followed. Each time the king had another treasure to add to his rooms. He offered the waiting guests some cake.",
+        "Billina picked up the crumbs. By the time the last soldier went in, she was ready for bed. There was a nice dark hole under the king’s stone seat. In she went. Nobody noticed her. The king was happy to wait until morning for more treasures. His chief helper took the guests away to their rooms.",
+        "At bedtime Dorothy missed Billina. She went back, but a heavy stone door kept her out. The Lion stood at her bedroom door and tried to make her feel better. A hen could look after herself. Dorothy lay down and thought of her friends in the palace. How could anyone sleep in such a place? Soon she was fast asleep."
+      ],
+      "first_paragraph": 798,
+      "last_paragraph": 841
+    },
+    {
+      "title": "The Purple Kitten",
+      "observation": "왕의 말에서 색깔 단서를 먼저 공개하고 태엽을 감아도 추측 기능은 생기지 않는다는 농담을 남겼다.",
+      "rationale": "정답을 아는 독자가 도로시의 선택을 보면서 다음 물건의 색에 주목하게 한다.",
+      "reader_expectation": "보라색 하나를 고른 도로시는 다른 장식품을 고를 때도 그 이유를 알까?",
+      "paragraphs": [
+        "Billina listened under the seat. The king’s helper thought the game much too easy. Every person from Ev was purple. There was nothing else purple in the whole palace! Most visitors from Oz were green. Tik-Tok and the Scarecrow would be gold. Who would ever notice, the king asked, when the shapes were so different? His magic belt did wonderful work. Under him a hen smiled.",
+        "In the morning Tik-Tok went in. A long time passed. The king finally reported that his visitor had stopped. Dorothy went to help. She turned the key in all three places. Tik-Tok had one guess left. His makers had given him a way to think, he said sadly, but they had forgotten to give him a way to guess.",
+        "He touched a yellow vase and disappeared. Dorothy wondered how Aunt Em would feel if her niece spent the rest of her life on a shelf. Then she saw a pretty little animal. She touched a purple kitten and said “Ev”. A fair-haired boy appeared. Dorothy had found Prince Evring! She was almost as surprised as he was.",
+        "Nothing else she tried worked. Still, one right answer was enough to keep her off a shelf. Dorothy took the little prince by the hand and went back the way she had come. The heavy doors opened all by themselves. Together they stepped into the room where the king was waiting. Someone had finally beaten him at his game."
+      ],
+      "first_paragraph": 842,
+      "last_paragraph": 913
+    },
+    {
+      "title": "A Very Dangerous Breakfast",
+      "observation": "왕좌 밑에 낳은 달걀과 길에서 모은 달걀을 두 주머니로 나눴다. 도로시의 귀환과 겹치는 시점을 밝혀 두었다.",
+      "rationale": "암탉이 협상에 쓸 수 있는 것이 무엇인지 알고 왕이 약속을 지킬지 지켜보게 한다.",
+      "reader_expectation": "빌리나가 요구한 권리는 도로시가 받은 기회와 어떻게 다를까?",
+      "paragraphs": [
+        "While Dorothy was still guessing, a loud cry had come from under the throne. Billina had laid an egg. The king jumped up. Eggs were poison to Nomes! Before she would let anyone remove it, Billina made him promise her a turn at the game. She must be allowed to bring back her own friends too. He agreed at once.",
+        "The Scarecrow put the new egg in his other pocket so the two wouldn’t break. Dorothy came back with Evring. Then the Scarecrow went in and became a gold tray for visiting cards. Billina stepped up to the door. Dorothy begged her to stay. The hen saw no reason to say goodbye when she would be back so soon.",
+        "Cluck, cluck! Billina marched through the doorway. The king sat down and wiped his wet face. He hoped he would never see that bird again. Dorothy knew her friend sometimes forgot her good manners. But there was no one she would rather have on her side. In the next room a very sharp pair of eyes went to work."
+      ],
+      "first_paragraph": 914,
+      "last_paragraph": 977
+    },
+    {
+      "title": "A Rather Hard Grasshopper",
+      "observation": "색깔별 탐색은 보랏빛 발판과 초록 메뚜기를 중심으로 재배치하고 끝내 찾지 못한 한 사람을 남겼다.",
+      "rationale": "곤충을 좋아하는 습관이 단서가 되고 색깔을 알아도 풀리지 않는 수수께끼가 생긴다.",
+      "reader_expectation": "색과 주문이 모두 맞는데 양철 나무꾼만 사라진 까닭은 무엇일까?",
+      "paragraphs": [
+        "Billina counted ten purple things. She touched a purple footstool and said “Ev.” There stood the queen! Then Billina saw a little green grasshopper. Without thinking, she picked it up in her beak. How hard it was! She dropped it. Of course there were no real grasshoppers down here. There wasn’t even any grass.",
+        "First the hen finished her work with purple. The queen hugged her daughter Evanna, then one child after another. Next came the green soldiers and the little grasshopper. It was Ozma! Together they found the two golden friends, Tik-Tok and the Scarecrow. But one friend was still missing. Nobody could find the Tin Woodman anywhere.",
+        "They searched the rooms again. No luck. At last Ozma led them back to the great doors. Billina rode on the Scarecrow’s shoulder. The stone doors opened. Everyone stopped. An army stood perfectly still in front of them. Beyond the soldiers sat the king. All the laughter had gone out of his round little face."
+      ],
+      "first_paragraph": 978,
+      "last_paragraph": 1019
+    },
+    {
+      "title": "Two Good Pockets",
+      "observation": "승리의 종소리를 도로시 쪽에서 다시 들려주고 말의 나무 몸과 달걀 두 개를 공격과 방어에 각각 사용했다.",
+      "rationale": "올 때 사소해 보이던 달걀을 따로 보관한 이유를 결정적 순간에 떠올리게 한다.",
+      "reader_expectation": "왕이 눈을 뜨기 전에 누가 마법을 막을 수 있을까?",
+      "paragraphs": [
+        "Outside, a bell had rung for every person Billina saved. Dorothy laughed each time it rang. The angry king ordered his army to take her. The Lion and Tiger showed their teeth. Then the Sawhorse kicked the king from behind. He pointed his magic belt at the wooden horse and ordered it to stand still for good.",
+        "The Sawhorse walked right over to guard Dorothy. The belt had no power over wood! Now that the others were back, the king announced a new rule. They could leave the palace but never his country. The one ordinary soldier of Oz ran at the front row of Nomes. The Scarecrow reached into his jacket and took careful aim.",
+        "One egg broke over the king’s left eye. The second hit his right eye. The soldiers ran from the terrible yellow mess. Billina flew to Dorothy on the Lion’s back. “His belt!” she cried. “Get it off him while he can’t see you!” Dorothy looked at the great jewels in front. “Around the back!” called Billina. “Hurry!”"
+      ],
+      "first_paragraph": 1020,
+      "last_paragraph": 1065
+    },
+    {
+      "title": "A Noise in a Pocket",
+      "observation": "통로를 여는 마법과 적을 달걀로 바꾸는 마법은 성공시키고 친구를 찾는 데만 실패시켰다. 왕자의 주머니를 답으로 남겼다.",
+      "rationale": "어디서부터 찾아야 할지 모르면 마법도 무용하다는 사실을 작은 소리로 뒤집는다.",
+      "reader_expectation": "모두가 찾던 물건을 왕자는 언제부터 가지고 있었을까?",
+      "paragraphs": [
+        "Dorothy ran behind the king. By the time his helper had cleaned his face, Dorothy was wearing the magic belt. Ozma welcomed the queen and her children. Then everyone went looking for the Tin Woodman. Dorothy even tried using the belt to bring him back. Nothing happened. The king began to enjoy himself again.",
+        "Perhaps the king would help if they returned his belt? Dorothy kept it. She wished for a way out, and a path opened through solid rock. Then she sent the king to look for their friend. He came back shaking. He knew exactly where he had put the little thing. It wasn’t there. They had to leave without the Tin Woodman.",
+        "The army came running after them. Dorothy had an idea. At her order the first Nomes turned into eggs and rolled along the floor. The rest ran back in terror. Outside, the great hammer was still falling and rising. Dorothy stopped it in the air. This time everyone walked safely between the giant’s legs.",
+        "The carpet took them across the deep hole. When the palace of Ev came into sight, Evring was so happy that he blew a little green whistle. The Sawhorse jumped. Billina nearly fell off its head. Where had the boy found that tin whistle shaped like a pig? In the Nome King’s rooms, while Dorothy was busy guessing.",
+        "Billina touched the whistle with one claw. “Ev!” There stood the Tin Woodman, shining in the sun. Everyone was happy except Evring, who wanted his whistle back. Billina promised he could have another. At home the queen placed a crown on her oldest son’s head. Even the Wheelers promised to obey the new king."
+      ],
+      "first_paragraph": 1066,
+      "last_paragraph": 1157
+    },
+    {
+      "title": "A Picture for Saturdays",
+      "observation": "환영 행사와 궁전 소개를 줄이고 제복값과 식욕에 관한 농담 뒤 마법 그림으로 삼촌을 다시 보여 주었다.",
+      "rationale": "떠날 때의 약속과 돌아온 이유를 이어 마법 허리띠를 넘기는 결정이 이별과 재회의 길이 되게 한다.",
+      "reader_expectation": "직접 허리띠를 차고 돌아가면 사라질 마법을 어떻게 지킬 수 있을까?",
+      "paragraphs": [
+        "Early one morning the friends set out for Oz. Dorothy wound Tik-Tok up carefully before he stepped onto the carpet. He walked along so well that nobody had to carry him across the deadly sand. Far ahead the hills turned green. Soon Dorothy would see the Emerald City again, this time with a hen and a copper man beside her.",
+        "At the palace that evening Ozma called the ordinary soldier forward. His name was Omby Amby. For his brave work she made him Captain General and put him in charge of her palace guards. He looked worried. How could he pay for so many uniforms? Ozma told him the palace would pay. At last he could sit down and enjoy his dinner.",
+        "Or could he? A girl named Jellia Jamb pointed to the empty dishes on the table. The Hungry Tiger had eaten everything. Everyone looked at him. He looked just as surprised as they were. Something dreadful had happened, he said. Somewhere between the first dish and the last, he had actually lost his hunger!",
+        "One day Dorothy saw Uncle Henry in Ozma’s magic picture. He was thin and alone in a room in Sydney. She had promised to look after him! They went to Glinda for help. Dorothy could use the belt to go to Australia. But magic like that belonged in a fairy country. If she wore it away, the belt would be lost.",
+        "Dorothy gave Ozma the belt instead. Every Saturday Ozma would check the picture. A special sign would mean Dorothy wanted to visit. Billina stayed for the wonderful bugs. Ozma made a wish, and a moment later Uncle Henry held Dorothy close. She promised to take care of him until he was well. He smiled. She had already begun to help."
+      ],
+      "first_paragraph": 1158,
+      "last_paragraph": 1230
+    }
+  ],
+  "placements": [
+    {
+      "chapterIndex": 1,
+      "pageNumber": 1,
+      "unit": 0,
+      "after": 0,
+      "reveal": "The ship leaned over on its side"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 2,
+      "unit": 0,
+      "after": 1,
+      "reveal": "She caught hold of a chicken coop"
+    },
+    {
+      "chapterIndex": 1,
+      "pageNumber": 3,
+      "unit": 0,
+      "after": 2,
+      "reveal": "the stars came out above the coop"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 1,
+      "unit": 1,
+      "after": 0,
+      "reveal": "a yellow hen beside a fresh egg"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 2,
+      "unit": 1,
+      "after": 1,
+      "reveal": "the hen told Dorothy"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 3,
+      "unit": 1,
+      "after": 2,
+      "reveal": "Billina jumped back from the sand"
+    },
+    {
+      "chapterIndex": 2,
+      "pageNumber": 4,
+      "unit": 1,
+      "after": 3,
+      "reveal": "a large gold key"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 1,
+      "unit": 2,
+      "after": 0,
+      "reveal": "large marks in the sand"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 2,
+      "unit": 2,
+      "after": 1,
+      "reveal": "came rolling straight at Dorothy"
+    },
+    {
+      "chapterIndex": 3,
+      "pageNumber": 3,
+      "unit": 2,
+      "after": 2,
+      "reveal": "Dorothy climbed over the rocks"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 1,
+      "unit": 3,
+      "after": 0,
+      "reveal": "the rock opened like a door"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 2,
+      "unit": 3,
+      "after": 1,
+      "reveal": "The copper man’s lips moved"
+    },
+    {
+      "chapterIndex": 4,
+      "pageNumber": 3,
+      "unit": 3,
+      "after": 2,
+      "reveal": "The copper man walked out and bowed"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 1,
+      "unit": 4,
+      "after": 0,
+      "reveal": "stopped with one arm in the air"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 2,
+      "unit": 4,
+      "after": 1,
+      "reveal": "Dorothy turned the pail over"
+    },
+    {
+      "chapterIndex": 5,
+      "pageNumber": 3,
+      "unit": 4,
+      "after": 2,
+      "reveal": "Billina gave Dorothy a doubtful look"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 1,
+      "unit": 5,
+      "after": 0,
+      "reveal": "Tik-Tok swung the dinner pail"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 2,
+      "unit": 5,
+      "after": 1,
+      "reveal": "a green valley opened before them"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 3,
+      "unit": 5,
+      "after": 2,
+      "reveal": "the Wheeler pointed to the palace"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 4,
+      "unit": 6,
+      "after": 0,
+      "reveal": "looking at herself in a room of mirrors"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 5,
+      "unit": 6,
+      "after": 1,
+      "reveal": "a little red key"
+    },
+    {
+      "chapterIndex": 6,
+      "pageNumber": 6,
+      "unit": 6,
+      "after": 2,
+      "reveal": "Tik-Tok swung his pail again"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 1,
+      "unit": 7,
+      "after": 0,
+      "reveal": "a carpet rolling out in front of a golden carriage"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 2,
+      "unit": 7,
+      "after": 1,
+      "reveal": "The Scarecrow looked up"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 3,
+      "unit": 7,
+      "after": 2,
+      "reveal": "the Scarecrow leaned on a copper foot"
+    },
+    {
+      "chapterIndex": 7,
+      "pageNumber": 4,
+      "unit": 7,
+      "after": 3,
+      "reveal": "Ozma came back holding Dorothy’s hand"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 1,
+      "unit": 8,
+      "after": 0,
+      "reveal": "wound up Tik-Tok"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 2,
+      "unit": 8,
+      "after": 1,
+      "reveal": "Billina stood on top of a big rooster"
+    },
+    {
+      "chapterIndex": 8,
+      "pageNumber": 3,
+      "unit": 8,
+      "after": 2,
+      "reveal": "The Hungry Tiger looked at Billina"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 1,
+      "unit": 9,
+      "after": 0,
+      "reveal": "The Tin Woodman told the company"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 2,
+      "unit": 9,
+      "after": 1,
+      "reveal": "Ozma and her friends decided to go"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 3,
+      "unit": 9,
+      "after": 2,
+      "reveal": "Dorothy sat beside Ozma"
+    },
+    {
+      "chapterIndex": 9,
+      "pageNumber": 4,
+      "unit": 9,
+      "after": 3,
+      "reveal": "Dorothy held Billina in the golden carriage"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 1,
+      "unit": 10,
+      "after": 0,
+      "reveal": "green carpet stretched across the empty space"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 2,
+      "unit": 10,
+      "after": 1,
+      "reveal": "a giant made of iron"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 3,
+      "unit": 10,
+      "after": 2,
+      "reveal": "Both wooden ears were gone"
+    },
+    {
+      "chapterIndex": 10,
+      "pageNumber": 4,
+      "unit": 10,
+      "after": 3,
+      "reveal": "the soldier jumped onto the Scarecrow"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 1,
+      "unit": 11,
+      "after": 0,
+      "reveal": "faces moved across the rock"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 2,
+      "unit": 11,
+      "after": 1,
+      "reveal": "a round little king on a stone seat"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 3,
+      "unit": 11,
+      "after": 2,
+      "reveal": "Ozma offered ten new decorations"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 4,
+      "unit": 12,
+      "after": 0,
+      "reveal": "rows of armed Nomes appeared"
+    },
+    {
+      "chapterIndex": 11,
+      "pageNumber": 5,
+      "unit": 12,
+      "after": 1,
+      "reveal": "The king offered Ozma a game"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 1,
+      "unit": 12,
+      "after": 2,
+      "reveal": "Ozma touched a silver candle holder"
+    },
+    {
+      "chapterIndex": 12,
+      "pageNumber": 2,
+      "unit": 12,
+      "after": 3,
+      "reveal": "a tiny green grasshopper"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 1,
+      "unit": 13,
+      "after": 0,
+      "reveal": "Dorothy looked at the Scarecrow"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 2,
+      "unit": 13,
+      "after": 1,
+      "reveal": "under the king’s stone seat"
+    },
+    {
+      "chapterIndex": 13,
+      "pageNumber": 3,
+      "unit": 13,
+      "after": 2,
+      "reveal": "The Lion stood at her bedroom door"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 1,
+      "unit": 14,
+      "after": 0,
+      "reveal": "Billina listened under the seat"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 2,
+      "unit": 14,
+      "after": 1,
+      "reveal": "She turned the key in all three places"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 3,
+      "unit": 14,
+      "after": 2,
+      "reveal": "a purple kitten and said “Ev”"
+    },
+    {
+      "chapterIndex": 14,
+      "pageNumber": 4,
+      "unit": 14,
+      "after": 3,
+      "reveal": "Dorothy took the little prince by the hand"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 1,
+      "unit": 15,
+      "after": 0,
+      "reveal": "Billina had laid an egg"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 2,
+      "unit": 15,
+      "after": 1,
+      "reveal": "Billina stepped up to the door"
+    },
+    {
+      "chapterIndex": 15,
+      "pageNumber": 3,
+      "unit": 15,
+      "after": 2,
+      "reveal": "Billina marched through the doorway"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 1,
+      "unit": 16,
+      "after": 0,
+      "reveal": "a little green grasshopper"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 2,
+      "unit": 16,
+      "after": 1,
+      "reveal": "The queen hugged her daughter Evanna"
+    },
+    {
+      "chapterIndex": 16,
+      "pageNumber": 3,
+      "unit": 16,
+      "after": 2,
+      "reveal": "Billina rode on the Scarecrow’s shoulder"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 1,
+      "unit": 17,
+      "after": 0,
+      "reveal": "the Sawhorse kicked the king from behind"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 2,
+      "unit": 17,
+      "after": 1,
+      "reveal": "The Scarecrow reached into his jacket"
+    },
+    {
+      "chapterIndex": 17,
+      "pageNumber": 3,
+      "unit": 17,
+      "after": 2,
+      "reveal": "Billina flew to Dorothy on the Lion’s back"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 1,
+      "unit": 18,
+      "after": 0,
+      "reveal": "Dorothy was wearing the magic belt"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 2,
+      "unit": 18,
+      "after": 1,
+      "reveal": "a path opened through solid rock"
+    },
+    {
+      "chapterIndex": 18,
+      "pageNumber": 3,
+      "unit": 18,
+      "after": 2,
+      "reveal": "the first Nomes turned into eggs"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 1,
+      "unit": 18,
+      "after": 3,
+      "reveal": "he blew a little green whistle"
+    },
+    {
+      "chapterIndex": 19,
+      "pageNumber": 2,
+      "unit": 18,
+      "after": 4,
+      "reveal": "Billina touched the whistle with one claw"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 1,
+      "unit": 19,
+      "after": 0,
+      "reveal": "Dorothy wound Tik-Tok up carefully"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 2,
+      "unit": 19,
+      "after": 1,
+      "reveal": "Ozma called the ordinary soldier forward"
+    },
+    {
+      "chapterIndex": 20,
+      "pageNumber": 3,
+      "unit": 19,
+      "after": 2,
+      "reveal": "the empty dishes on the table"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 1,
+      "unit": 19,
+      "after": 3,
+      "reveal": "Uncle Henry in Ozma’s magic picture"
+    },
+    {
+      "chapterIndex": 21,
+      "pageNumber": 2,
+      "unit": 19,
+      "after": 4,
+      "reveal": "Uncle Henry held Dorothy close"
+    }
+  ]
+}
