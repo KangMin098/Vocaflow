@@ -389,6 +389,21 @@ class SurfaceCues(Base):
         self.assertEqual(record["cues"], 2)
         ar.validate_result(folder, ar.read_state(folder, self.secret), self.secret)
 
+    def test_structural_rewrites_do_not_spend_review_repairs(self):
+        # Real order d57b8e0d (2026-12-20): cue rewrites before review used up the two
+        # repairs review holds needed, leaving 8 of 12 units unconfirmed.
+        spec = {**SPEC, "count": 1}
+        holds = lambda n, r, unit: {"1-A": "hold: [major] 오답 제목이 본문과 맞습니다."} if r < 2 else {}
+        engine = FakeEngine(spec, holds=holds, shape=self.copying({1}))
+        uid, folder, state = self.order(spec)
+        self.assertEqual(state["split"], 1)
+        ar.produce(folder, state["run"], self.secret, engine, fake_render)
+        self.assertEqual(settle(folder, state, self.secret)["stage"], "awaiting")
+        self.assertEqual(self.reviews(engine), {1: 3})
+        m = ar.READ(folder/"metrics.json", self.secret)
+        self.assertEqual(m["units"], dict(total=1, confirmed=1, unconfirmed=[]))
+        self.assertEqual(m["major"], 3)                                    # 1 structural + 2 review rewrites
+
     def test_editions_made_before_the_rule_stay_valid(self):
         spec = {**SPEC, "count": 1}
         engine = FakeEngine(spec, shape=self.copying({1}))
