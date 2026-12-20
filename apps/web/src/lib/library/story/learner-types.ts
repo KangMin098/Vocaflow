@@ -183,6 +183,8 @@ export interface StoryUnitBody {
   text: string
   /** Published unit-bound media only. Timed source readers require this payload. */
   media?: StoryUnitMedia | null
+  /** Transient failure only. A successful empty response is a text-only unit. */
+  mediaUnavailable?: true
 }
 
 export interface StoryCaptionCue {

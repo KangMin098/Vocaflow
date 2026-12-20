@@ -333,7 +333,7 @@ function reader(f: Fake, unitParam: string | string[] | undefined = undefined, r
 }
 
 describe('source caption reader media boundary', () => {
-  it('retries temporary media failures once for the same unit and respects a subsequent denial', async () => {
+  it('retries temporary media failures for the same unit and respects a subsequent denial', async () => {
     for (const allowed of [true, false]) {
       const mediaRpc = vi.fn().mockReturnValueOnce(dbError('gateway unavailable')).mockReturnValue(
         allowed ? ok({ release_key: RK, unit_index: 1, format: null, fps: null, attribution: null, cues: [], illustrations: [] })
@@ -349,6 +349,20 @@ describe('source caption reader media boundary', () => {
     const denied = fake({ rpc: { story_unit_media: () => dbError('story:release_unavailable') } })
     await reader(denied, '1')
     expect(rpcNames(denied).filter(name => name === 'story_unit_media')).toHaveLength(1)
+  })
+
+  it('recovers after two timeouts and marks persistent outages without marking text-only units', async () => {
+    const timeout = dbError('canceling statement due to statement timeout', '57014')
+    const empty = ok({ release_key: RK, unit_index: 1, format: null, fps: null, attribution: null, cues: [], illustrations: [] })
+    const media = vi.fn().mockReturnValueOnce(timeout).mockReturnValueOnce(timeout).mockReturnValue(empty)
+    const failed = vi.fn().mockReturnValue(timeout)
+    const [recovered, outage] = await Promise.all([media, failed].map(story_unit_media =>
+      reader(fake({ rpc: { story_unit_media } }), '1')))
+    expect(recovered).toMatchObject({ status: 'ready', unit: { media: { illustrations: [] } } })
+    expect(recovered).not.toHaveProperty('unit.mediaUnavailable')
+    expect(outage).toMatchObject({ status: 'ready', unit: { text: BODY, mediaUnavailable: true } })
+    expect(media).toHaveBeenCalledTimes(3)
+    expect(failed).toHaveBeenCalledTimes(3)
   })
 
   it('허가된 회차만 원서의 720 WebP로 연결하고 접근 철회 시 본문도 숨긴다', async () => {

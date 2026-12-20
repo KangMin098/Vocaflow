@@ -42,6 +42,7 @@ export interface StoryWordLookupProps {
 export interface StoryUnitTextProps {
   text: string
   media?: StoryUnitMedia | null
+  mediaUnavailable?: boolean
   /** 원문 대응 인용을 고른 동안 본문 옆 대응 표시. */
   tracing: boolean
   /** 사전 툴팁 주입(기본 WordLookupPopover) — 시험 · 하네스용. */
@@ -62,7 +63,7 @@ export interface StoryUnitTextProps {
 
 type Opener = 'word' | 'picker'
 
-export function StoryUnitText({ text, media, tracing, lookup: Lookup = WordLookupPopover, defaultWordMode = false, tools, save, returnWordIndex = null, revisit = null, onRevisitReturn }: StoryUnitTextProps) {
+export function StoryUnitText({ text, media, mediaUnavailable, tracing, lookup: Lookup = WordLookupPopover, defaultWordMode = false, tools, save, returnWordIndex = null, revisit = null, onRevisitReturn }: StoryUnitTextProps) {
   const [wordMode, setWordMode] = useState(defaultWordMode)
   const [active, setActive] = useState(0)
   const [open, setOpen] = useState<{ surface: string; rect: DOMRect; index: number; opener: Opener } | null>(null)
@@ -179,6 +180,14 @@ export function StoryUnitText({ text, media, tracing, lookup: Lookup = WordLooku
           ) : null}
         </div>
       ) : null}
+      {mediaUnavailable ? (
+        <div className={styles.wordTools} role="status">
+          <span className={styles.meta}>삽화를 확인하지 못했어요. 본문은 계속 읽을 수 있어요.</span>
+          <button type="button" className={styles.toolButton} onClick={() => window.location.reload()}>
+            이 회차 다시 불러오기
+          </button>
+        </div>
+      ) : null}
       <div
         ref={bodyRef}
         className={styles.unitBody}
@@ -267,7 +276,12 @@ function IllustrationFigure({ image }: { image: StoryIllustration }) {
   const [failed, setFailed] = useState(false)
   return (
     <figure className={image.role === 'cover' ? styles.illustrationCover : styles.illustration} lang="ko" data-story-illustration={image.assetId}>
-      {failed ? <p role="status" className={styles.mediaAttribution}>삽화를 불러오지 못했어요. {image.altKo}</p> : (
+      {failed ? (
+        <div role="status" className={styles.mediaAttribution}>
+          삽화를 불러오지 못했어요.{' '}
+          <button type="button" className={styles.toolButton} onClick={() => setFailed(false)}>삽화 다시 불러오기</button>
+        </div>
+      ) : (
         <Image src={image.url} alt={image.altKo} width={image.width} height={image.height} unoptimized onError={() => setFailed(true)} />
       )}
       <figcaption>{image.inherited ? '원서 삽화 · ' : image.role === 'character_reference' ? '인물 기준화 · ' : '새로 제작한 삽화 · '}{image.altKo}</figcaption>

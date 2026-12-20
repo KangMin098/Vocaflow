@@ -2,6 +2,8 @@
 
 ## 공개 영어 고전의 B1 리라이팅
 
+PC 리더는 삽화 조회가 일시적으로 실패하면 같은 계정과 회차로 두 번까지 재시도한다. 계속 실패하면 본문과 함께 회차를 다시 여는 버튼을 표시한다. 개별 이미지 전송 실패 때는 해당 그림만 다시 불러올 수 있다. 정상적인 무삽화 회차에는 경고를 표시하지 않는다. 권리·인증 거부나 판본 불일치가 확인되면 본문도 표시하지 않는다.
+
 2026-12-20 개발 DB에서 [캐럴 1회차](http://localhost:3000/library/stories/lsr_38abad8e26dacd7bd84da6294afbb71f?unit=0)를 발행했다. 독립 AI 검수자가 수정된 판본의 14개 항목을 확인했다. [원문 및 원화 근거](lcp-story/A_CHRISTMAS_CAROL_RIGHTS.md)와 관리자 결정을 별도로 기록했다. 원화는 학습자 리더에서 ‘원서 삽화’로 표시한다.
 
 `/admin/curation?line=story&story_panel=files`의 **고전 리라이팅**은 활성 curator/admin 세션으로 공개 영어 원서와 검수된 Reader 삽화를 다시 읽는다. [분석 기준](lcp-story/CLASSIC_REWRITE.md)에 따라 사람이 검토할 각색 초안을 만든다. [캐럴 시안](../apps/web/src/app/admin/curation/carol-draft.json)은 해당 원서를 열 때 불러온다. 다른 책은 장별 빈 양식으로 시작한다. [저장한 초안](../scripts/lcp/story/pilot/classics)은 해당 원서를 연 뒤 불러온다. 첫 문단이 표제나 등장인물 목록이면 초안의 `entryEnd`로 도입 근거를 첫 장면 안에서 연장할 수 있다. 0부터 세고 끝 문단을 포함하며 생략하면 첫 문단만 쓴다.

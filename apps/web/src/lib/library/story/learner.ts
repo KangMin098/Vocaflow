@@ -819,12 +819,20 @@ export function parseStoryUnitMedia(data: unknown, body: StoryUnitBody, kind: St
 
 async function loadUnitMedia(client: StoryLearnerClient, body: StoryUnitBody, kind: StoryKind): Promise<StoryLearnerResult<StoryUnitBody>> {
   const args = { p_release_key: body.releaseKey, p_unit_index: body.unitIndex }
-  // 일시적인 게이트웨이 오류로 삽화가 빠지기 전에 같은 세션·회차로 읽기만 한 번 더 시도한다.
-  const first = await callRpc(client, 'story_unit_media', args)
-  const result = !first.ok && first.retryable ? await callRpc(client, 'story_unit_media', args) : first
+  // 일시적인 조회 장애만 같은 세션·회차로 최대 두 번 재시도한다. 접근 거부 시에는 즉시 중단한다.
+  let result = await callRpc(client, 'story_unit_media', args)
+  for (const delay of [250, 1000]) {
+    if (result.ok || !result.retryable) break
+    await new Promise<void>(resolve => setTimeout(resolve, delay))
+    result = await callRpc(client, 'story_unit_media', args)
+  }
   // Legacy deployments can keep reading their existing text. A source reader cannot lose its original cue clock silently.
-  if (!result.ok) return kind === 'source_reader' || ['release_unavailable', 'auth_required', 'account_blocked', 'reader_data_invalid'].includes(result.code)
-    ? result : { ok: true, data: body }
+  if (!result.ok) {
+    if (kind === 'source_reader') return result
+    if (result.code === 'reader_not_ready') return { ok: true, data: body }
+    if (result.retryable) return { ok: true, data: { ...body, mediaUnavailable: true } }
+    return result
+  }
   const media = parseStoryUnitMedia(result.data, body, kind)
   if (!media) return kind === 'source_reader' || result.data !== null
     ? fail('reader_data_invalid') : { ok: true, data: body }

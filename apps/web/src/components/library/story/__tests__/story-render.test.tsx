@@ -407,6 +407,12 @@ describe('작품 입구 — 시작 전 학습자 정보 · 완료 뒤 다음 이
 })
 
 describe('요청형 단어 뜻 — 본문 낱말에만 · 기본은 숨김', () => {
+  it('삽화 조회 장애일 때만 본문 옆에 회차 재시도를 제공한다', () => {
+    const render = (failed: boolean) => renderToString(<StoryUnitText text={UNIT_TEXT} tracing={false} mediaUnavailable={failed} />)
+    expect(render(true)).toContain('이 회차 다시 불러오기')
+    expect(render(true)).toContain('The tide came in fast.')
+    expect(render(false)).not.toContain('이 회차 다시 불러오기')
+  })
   it('기본: 본문은 글자 그대로 · 낱말 버튼 · 툴팁 없음 · 켜기 버튼만', () => {
     const html = renderToString(<StoryUnitText text={UNIT_TEXT} tracing={false} lookup={() => <div data-lookup />} />)
     expect(html).toContain('data-story-word-mode="off"')

@@ -542,8 +542,9 @@ function ReadyReader({
             <>
               <StoryUnitText
                 key={`${releaseKey}:${unit.unitIndex}`}
-                  text={unit.text}
-                  media={unit.media}
+                text={unit.text}
+                media={unit.media}
+                mediaUnavailable={unit.mediaUnavailable}
                 tracing={sourceOpen && selectedAnchor !== null}
                 lookup={wordLookup}
                 tools={notesEntry}
@@ -1179,7 +1180,7 @@ function PreviewReader({ state, emit, lookup }: { state: Extract<StoryReaderPage
       <p className={styles.meta}>첫 회차 · {KIND_NAME_KO[state.release.kind]}</p>
       <StoryGuidance view={state.guidance} />
     </header>
-    <StoryUnitText text={state.unit.text} media={state.unit.media} tracing={false} lookup={lookup} />
+    <StoryUnitText text={state.unit.text} media={state.unit.media} mediaUnavailable={state.unit.mediaUnavailable} tracing={false} lookup={lookup} />
     <StoryReadingSupports view={state.readingSupports} releaseKey={state.release.releaseKey} unitIndex={0} />
     <p className={styles.statusText}>{state.unit.unitCount > 1 ? '다음 회차도 읽어 보세요. 로그인하면 읽은 위치와 단어를 저장할 수 있어요.' : '이야기를 읽었어요. 로그인하면 읽음 표시와 단어를 저장할 수 있어요.'}</p>
     <Link className={styles.cta} href={state.loginHref}>{state.unit.unitCount > 1 ? '로그인하고 2회차 읽기' : '로그인하고 기록 남기기'}</Link>
