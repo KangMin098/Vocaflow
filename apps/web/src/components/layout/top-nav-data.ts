@@ -84,6 +84,9 @@ const TAB_SAYS = new Map<string, string>(
   [...LIBRARY_TABS, ...MY_LIBRARY_TABS].map((t) => [t.href, t.says]),
 )
 
+/** 화면이 자기 탭 줄을 가진 주소 — 두 번째 줄(`sectionTrail`)을 그리지 않는다. */
+const OWN_TAB_ROW = new Set<string>(['/library', '/text', ...[...LIBRARY_TABS, ...MY_LIBRARY_TABS].map((t) => t.href.split('?')[0])])
+
 export const blurb = (href: string): string => TAB_SAYS.get(href) ?? BLURB[href] ?? ''
 
 /** 그림 — 카드 아래에 앉는 투명 소품. 메뉴 얼굴 카드는 전용 그림(`menu-*`, 2026-12-20 생성), 나머지는 경로의 소품. */
@@ -504,6 +507,8 @@ export interface SectionTrail {
  */
 export function sectionTrail(entries: readonly TopEntry[], current: string | null): SectionTrail | null {
   if (!current) return null
+  // 서가 · 내 책장은 화면이 자기 탭 줄(서가 · Books · …)을 이미 그린다 — 같은 목록을 두 번 세우지 않는다(2026-12-20 실화면).
+  if (OWN_TAB_ROW.has(current.split('?')[0])) return null
   for (const e of entries) {
     if (e.kind !== 'menu' || e.key === 'profile') continue
     const first = e.panel.columns[0]?.features[0]?.item ?? e.panel.columns[0]?.rows[0]?.item
