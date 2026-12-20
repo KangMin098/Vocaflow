@@ -31,7 +31,7 @@ describe('TodayFocus — 화면', () => {
     const html = renderToStaticMarkup(<TodayFocus memory={{ stable: 5, shaky: 2, risk: 1, fresh: 3 }} />)
     expect(html.match(/<a /g)?.length).toBe(1)
     for (const shape of ['filled', 'half', 'ring', 'dashed']) expect(html).toContain(`data-shape="${shape}"`)
-    for (const label of ['단단함', '흔들림', '흐릿함', '새 단어']) expect(html).toContain(label)
+    for (const label of ['안정', '흔들림', '흐릿함', '새 단어']) expect(html).toContain(label)
     expect(html).toContain('var(--memory-risk)')
     expect(html).toContain('min-h-[48px]')
   })

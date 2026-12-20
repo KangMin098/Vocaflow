@@ -99,3 +99,18 @@ hexLiterals 7974 → 7974 · learner hex 1277 → 1277 · arbitraryRadius 32 →
 ### 막힌 것
 
 - **캡처**: 작업 공간(`Vocaflow-renewal-20261220`)에 `.env.local` 이 없어 개발 서버를 띄울 수 없다. main 의 `.env.local` 을 복사 · 읽어 쓰는 것은 권한 규칙이 막았다(비밀값 보호). 사용자가 ① 이 작업 공간 `apps/web/.env.local` 을 놓아 주거나 ② 이 가지를 main 작업 공간(3000)에서 볼 수 있게 허락하면 P1 · P2 캡처를 같이 찍는다.
+
+---
+
+## 되돌림(2026-12-20 사용자 판정) — 스타일은 Tines 그대로, 모션만 남긴다
+
+사용자 판정: 「다시 AI 화면으로 돌아갔다. 상단 메뉴도 이전 버전이 좋았다. 스타일은 tines.com 과 동일하게, 화면 모션은 진행.」
+→ 「형광펜과 글자 굵기」 **시각 언어는 채택하지 않는다**. P0 · P1 의 스타일 · 메뉴 변경을 main 직전(`2e90a5224`) 상태로 되돌렸다.
+
+| 구분 | 파일 | 처리 |
+|---|---|---|
+| 되돌림(28) | `skins/learner-pc.css` · `AppHeader` · `top-nav-data` · `sidebar-config` · `MobileTabBar` · `MobileUtilityBar` · `(main)/layout`(LadderRibbon 복귀) · `SessionFrame` · `SearchDialog` · `Button` · `Card` · `ToneTabs` · `ProgressBar` · `Badge` · `ios/PrimaryButton` · `tines-kit` · `memory-labels`(「안정」 복귀) · `prescription-actions` · `wayfinder-query` · `DESIGN.md` · 관련 테스트 7 · `menu-now.ts` · `shell-now.ts`(삭제) | 기준 커밋과 바이트 단위 동일 28/28 |
+| `globals.css` | 하단 탭 경계 1024 → 768 복귀 | 모션 블록만 남김 |
+| 유지(모션 층 · 화면을 바꾸지 않는 추가분) | `tokens.css` 모션 · 형광 토큰 · `motion.ts` `marks` · `globals.css` keyframes 일곱(`hl-mark/settle/thicken/rise/pop/grow/lift`) · `tailwind.config` 유틸리티 · `cn.ts` · `MemoryWord` · Bricolage 글꼴 | 쓰는 화면이 없으면 보이지 않는다 |
+
+다음 할 일: 모션을 **Tines 스타일 화면 위에** 얹는다 — 색 · 모양은 그대로 두고 움직임(차례로 올라오기 · 패널 열림 · 막대 자라기 · 카드 들림)만. 형광 밑칠(`hl-mark`)은 Tines 시각 언어가 아니므로 쓰지 않는다.

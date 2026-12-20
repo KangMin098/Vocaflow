@@ -1,25 +1,28 @@
 // apps/web/src/components/layout/top-nav-data.ts
 //
-// **상단 메뉴의 배치** — 목록이 아니라 자리다(docs/design/renewal-20261220/SPEC.md §4 「바로 보기」).
+// **상단 메뉴의 체계와 모양**(DD-68 · tines-mapping §27) — 목록이 아니라 배치다.
 //
 // 항목·주소·순서·소유(`owns`)·보이는 구간(`stages`)의 정본은 `sidebar-config.ts` 다. 이 파일은
-// 그 정본을 막대 여섯 칸과 패널 세 칸에 **앉히는 일만** 한다 — 주소를 여기서 새로 적지 않는다
+// 그 정본을 메가메뉴 골격에 **앉히는 일만** 한다 — 주소를 여기서 새로 적지 않는다
 // (적는 순간 같은 셸이 두 목록을 갖고 조용히 갈라진다).
 //
-// ── 2026-12-20 리뉴얼 ────────────────────────────────────────────────────
+// ── 2026-12-05 구간별 다섯 칸(segment-design ⑤) ─────────────────────────────
 //
-//   everyEn · 오늘 · 과정 · 서재 · 단어 · 연습 · 기록 ｜ 검색 · 이어 읽기 · 복습 N · 계정(V단계)
+//   오늘(링크) · 과정 ▾ · 서재 ▾ · 연습 ▾ · 기록 ▾   + 오른쪽 「보호자·교사 ↗」 · 프로필 메뉴
 //
-//   · 칸을 누르면 그 칸의 대표 화면으로 **바로 간다**(`item`). 패널은 올려놓기 · 포커스로 열린다.
-//   · 패널은 모든 칸이 같은 세 칸: ① 지금(내 상태 · `menu-now.ts`) ② 바로 가기(`rows`) ③ 칸별 보조 목록(`side`).
-//   · 오늘은 패널이 없다(누르면 오늘 화면이다). 계획은 기록 칸으로 옮겼다.
-//   · 「보호자·교사」 · 설정 · 전체 보기는 계정 메뉴 안(`account`) — 학습자 동선이 아니다.
-//   · 흐름 번호(①~⑤) 표식은 막대에서 뺐다 — 패널의 이름 + 한 줄이 무엇을 하는지 말한다.
-//   · 미취학 = 오늘 · 소리 놀이 · 그림책 세 링크, 오른쪽은 계정뿐.
+//   · 과정  = 구간의 과정 하나(미취학 소리 놀이 · 초등 파닉스 · 중등 구문독해 · 고등 Cast ·
+//             일반 목적 트랙) + 아래 줄에 다음 구간의 과정. 구간이 없으면 「커리큘럼」 링크.
+//   · 서재  = 이전 Read 패널. 만화는 여전히 열 밖 하단 줄(읽는 방식이지 단계가 아니다).
+//   · 연습  = 이전 Practice 패널. **흐름 번호는 이 패널 안에만** 있다.
+//   · 기록  = 이전 Growth 패널 + 내 지도 + 단계 점검. 설정 · 전체 보기는 프로필 메뉴로 갔다.
+//   · 미취학 = 오늘 · 소리 놀이 · 그림책 세 링크뿐이다.
 //
+// 번호는 여전히 순서일 뿐 진도·자격·잠금이 아니다(LEARNING_FRAMEWORK §4①).
 // 한 줄 설명(`blurb`)은 면 안에서 읽히는 copy 라 여기 산다. 이미 정본이 있는 것
 // (서가 · 내 책장 면)은 `lib/library/tabs.ts` 의 `says` 를 그대로 읽는다.
 
+import { routeArt } from '@/lib/design/route-art'
+import { TINT_CLASS } from '@/lib/design/tone'
 import type { AudienceBand } from '@/lib/learner/audience'
 import { LIBRARY_TABS, MY_LIBRARY_TABS } from '@/lib/library/tabs'
 
@@ -31,14 +34,13 @@ import {
   META_ITEMS,
   MY_MAP_ITEM,
   NAV_GROUPS,
+  NEXT_BAND,
   PICTURE_BOOK_ITEM,
   PROFILE_ITEMS,
   ROLE_ITEM,
-  WORD_STATE_ITEMS,
   learnerSlots,
   visibleTo,
   type NavItem,
-  type SlotKey,
 } from './sidebar-config'
 
 // ── 면 안에서 읽히는 한 줄 ────────────────────────────────────────────────
@@ -52,16 +54,11 @@ const BLURB: Record<string, string> = {
   '/curriculum': '열두 칸 사다리 위에서 내 칸을 봐요.',
   '/library': '고전 · 짧은 글 · 단어장 · 교재를 골라 읽기 시작합니다.',
   '/text': '담은 책 · 낱개 본문 · 구독 단어장이 모인 내 책장.',
-  '/wordvault': '담은 단어를 기억 네 상태로 봅니다.',
-  '/wordvault/browse': '모은 단어 전체를 거르고 찾기',
-  '/flashcard': '뜻을 떠올리고 넘겨 보기',
-  '/spellforge': '듣고 철자를 짜 맞추기',
-  '/pairflip': '뒤집어 단어와 뜻 짝 찾기',
-  '/wordblitz': '제한 시간 안에 뜻 고르기',
-  '/practice': '약한 쪽을 고르면 방식이 따라와요',
-  '/arcade': '단어 게임 19종',
-  '/scriptquiz': '읽은 글로 돌아가 문항으로 확인',
-  '/dictate': '듣고 통째로 다시 쓰기',
+  '/wordvault': '담은 단어를 기억 네 색으로 봅니다.',
+  '/practice': '어느 쪽이 무른지 고르면 방식이 따라옵니다.',
+  '/arcade': '단어 게임 19종 — 기억을 놀이로 굴립니다.',
+  '/scriptquiz': '읽던 본문으로 돌아가 문항으로 확인합니다.',
+  '/dictate': '들은 것을 통째로 다시 써 봅니다.',
   '/comics/adapted': '읽는 책을 같은 이야기 만화로',
   '/comics/restored': '1940~50년대 옛 만화책을 복원해서',
   '/csat': '두 문항을 나란히 놓고 출제자의 설계를 읽습니다.',
@@ -81,25 +78,61 @@ const TAB_SAYS = new Map<string, string>(
 
 export const blurb = (href: string): string => TAB_SAYS.get(href) ?? BLURB[href] ?? ''
 
-/** ② 바로 가기 한 줄 — 이름 + 무엇을 하는지 */
+/** 그림 — 타일(앱 아이콘 모양)과 소품(투명 물건). 경로가 이미 가진 것을 쓴다. */
+const tileOf = (href: string): string | null => routeArt(href.split('?')[0])?.tile ?? null
+const spotOf = (href: string): string | null => routeArt(href.split('?')[0])?.spot ?? null
+
+/** 흐름 번호 표식 — 순서이지 진도가 아니다. */
+export interface Step {
+  n: number
+  /** 단계 이름 — sr-only 문장이 쓴다 */
+  stage: string
+  accent: string
+}
+
+/** 큰 블록 — 제목 + 한 줄 + 그림. */
+export interface PanelFeature {
+  item: NavItem
+  title: string
+  body: string
+  art: string | null
+  step?: Step
+  arrow: 'in' | 'out'
+}
+
+/** 목록 행 — 선 아이콘 + 제목 + 한 줄. 행 사이는 얇은 가로선. */
 export interface PanelRow {
   item: NavItem
   title: string
   body: string
+  step?: Step
+}
+
+/** 열 — 눈썹 하나 + 큰 블록들 + 목록. 열 사이는 얇은 세로선. */
+export interface PanelColumn {
+  eyebrow: string
+  /** 눈썹 자체가 그 구역의 입구가 되기도 한다(부모 주소를 잃지 않으려고) */
+  eyebrowHref?: string
+  step?: Step
+  features: PanelFeature[]
+  rows: PanelRow[]
+  /** 이 열을 넓게(첫 열) */
+  wide?: boolean
 }
 
 export interface MenuPanel {
-  /** ① 지금 칸의 형광 옅은 면(토큰 이름) — 칸마다 다르다 */
-  surface: string
-  /** ② 바로 가기 */
-  rows: PanelRow[]
-  /** ③ 칸별 보조 목록 — 내 책장 · 기억 상태 · 다른 구간의 과정 · 방식 */
-  side?: { title: string; items: NavItem[] }
+  /** 면 한 장의 색 — 메뉴마다 다르다(둘째 열 카드) */
+  tone: string
+  /** 셋째 열 이후 카드 색 — 참조(tines)처럼 열마다 면이 갈린다. 없으면 tone. */
+  alt?: string
+  columns: PanelColumn[]
+  /** 하단 텍스트 링크 줄 */
+  links?: { eyebrow: string; items: NavItem[] }
 }
 
 export type TopEntry =
-  | { kind: 'link'; key: SlotKey; label: string; item: NavItem; says?: string }
-  | { kind: 'menu'; key: SlotKey; label: string; item: NavItem; says?: string; panel: MenuPanel }
+  | { kind: 'link'; key: string; label: string; item: NavItem; says?: string }
+  | { kind: 'menu'; key: string; label: string; says?: string; panel: MenuPanel }
 
 const [READ, WORDS, PRACTICE, CONQUER, COMPLETE] = NAV_GROUPS
 
@@ -110,9 +143,32 @@ function pick(items: readonly NavItem[], href: string): NavItem {
   return hit
 }
 
-const row = (item: NavItem): PanelRow => ({ item, title: item.label, body: blurb(item.href) })
+const stepOf = (g: (typeof NAV_GROUPS)[number]): Step => ({
+  n: g.step,
+  stage: g.label,
+  accent: g.accent,
+})
 
-const link = (key: SlotKey, item: NavItem, label = item.label): TopEntry => ({
+const feature = (
+  item: NavItem,
+  opts: { step?: Step; arrow?: 'in' | 'out'; art?: string } = {},
+): PanelFeature => ({
+  item,
+  title: item.label,
+  body: blurb(item.href),
+  art: opts.art ?? tileOf(item.href),
+  step: opts.step,
+  arrow: opts.arrow ?? 'in',
+})
+
+const row = (item: NavItem, step?: Step): PanelRow => ({
+  item,
+  title: item.label,
+  body: blurb(item.href),
+  step,
+})
+
+const link = (key: string, item: NavItem, label = item.label): TopEntry => ({
   kind: 'link',
   key,
   label,
@@ -122,118 +178,191 @@ const link = (key: SlotKey, item: NavItem, label = item.label): TopEntry => ({
 
 const library = pick(READ.items, '/library')
 const myLibrary = pick(READ.items, '/text')
-const vault = pick(WORDS.items, '/wordvault')
-const practice = pick(PRACTICE.items, '/practice')
 const today = pick(META_ITEMS, '/hub')
 const growth = pick(META_ITEMS, '/dashboard')
-const modes = practice.children ?? []
+/** 계획은 「오늘」이 판다 — 하루를 여는 자리다. 기록 패널에서는 뺀다(같은 주소를 두 번 팔지 않는다). */
+const PLAN = pick(growth.children ?? [], '/plan')
 
-/** 구간에게 보이는 항목만 — 빈 보조 목록은 칸째로 빠진다. */
+/** 구간에게 보이는 항목만 — 빈 열은 열째로 빠진다. */
 function onlyVisible(panel: MenuPanel, band: AudienceBand | null): MenuPanel {
-  const rows = panel.rows.filter((r) => visibleTo(r.item, band))
-  const side = panel.side ? panel.side.items.filter((i) => visibleTo(i, band)) : []
-  return { ...panel, rows, side: panel.side && side.length > 0 ? { ...panel.side, items: side } : undefined }
+  const columns = panel.columns
+    .map((c) => ({
+      ...c,
+      features: c.features.filter((f) => visibleTo(f.item, band)),
+      rows: c.rows.filter((r) => visibleTo(r.item, band)),
+    }))
+    .filter((c) => c.features.length + c.rows.length > 0)
+  const items = panel.links?.items.filter((i) => visibleTo(i, band)) ?? []
+  return {
+    ...panel,
+    columns,
+    links: panel.links && items.length > 0 ? { ...panel.links, items } : undefined,
+  }
 }
 
-/** 과정 — 대표 화면은 구간의 과정. ② 내 지도 ③ 다른 구간의 과정(다음 구간부터). */
+/** 오늘 — 오늘 화면 + 바로 이어 갈 곳. */
+function todayEntry(band: AudienceBand | null): TopEntry {
+  return {
+    kind: 'menu',
+    key: 'today',
+    label: '오늘',
+    says: '지금 할 학습을 한 화면에서',
+    panel: onlyVisible(
+      {
+        tone: TINT_CLASS.teal,
+        columns: [
+          { eyebrow: 'Today', wide: true, features: [feature(today)], rows: [] },
+          { eyebrow: '오늘의 계획', features: [], rows: [row(PLAN)] },
+        ],
+      },
+      band,
+    ),
+  }
+}
+
+/** 과정 — 구간의 과정 하나 + 아래 줄에 다음 구간의 과정. */
 function courseEntry(band: Exclude<AudienceBand, 'preschool'>): TopEntry {
   const course = COURSE_BY_BAND[band]
-  const order: AudienceBand[] = ['elementary', 'middle', 'high', 'general']
-  const at = order.indexOf(band)
-  // 다음 구간부터 돌아 읽는다 — 「다음에 갈 곳」이 맨 위에 선다.
-  const others = [...order.slice(at + 1), ...order.slice(0, at)].map((b) => COURSE_BY_BAND[b])
+  const next = NEXT_BAND[band]
   return {
     kind: 'menu',
     key: 'course',
     label: '과정',
-    item: course,
     says: `${BAND_LABEL[band]} 구간의 과정`,
     panel: {
-      surface: 'var(--hl-amber-soft)',
-      rows: [row(MY_MAP_ITEM)],
-      side: { title: '다른 구간의 과정', items: others },
+      tone: TINT_CLASS.yellow,
+      columns: [
+        {
+          eyebrow: `${BAND_LABEL[band]} 과정`,
+          wide: true,
+          features: [feature(course, { art: spotOf(course.href) ?? undefined })],
+          rows: [],
+        },
+      ],
+      links: next ? { eyebrow: `다음 구간 · ${BAND_LABEL[next]}`, items: [COURSE_BY_BAND[next]] } : undefined,
     },
   }
 }
 
-/** 서재 — 대표 화면은 서가. ② 서가 면 + 만화 ③ 내 책장. */
+/** 서재 — 이전 Read 패널. 번호는 없다(흐름 번호는 연습 패널 안에만). */
 function libraryEntry(band: AudienceBand | null): TopEntry {
   return {
     kind: 'menu',
     key: 'library',
     label: '서재',
-    item: library,
     says: READ.says,
     panel: onlyVisible(
       {
-        surface: 'var(--hl-mint-soft)',
-        rows: [...(library.children ?? []), ...ASIDE_GROUP.items].map(row),
-        side: { title: '내 책장', items: [myLibrary, ...(myLibrary.children ?? [])] },
+        tone: TINT_CLASS.green,
+        alt: TINT_CLASS.peach,
+        columns: [
+          {
+            eyebrow: '읽을 곳',
+            wide: true,
+            features: [feature(library), feature(myLibrary, { art: 'spot-reading' })],
+            rows: [],
+          },
+          // 눈썹에 링크를 달지 않는다 — 부모 주소(/library · /text)는 첫 열의 큰 블록이 이미 판다.
+          { eyebrow: '서가', features: [], rows: (library.children ?? []).map((c) => row(c)) },
+          { eyebrow: '내 책장', features: [], rows: (myLibrary.children ?? []).map((c) => row(c)) },
+        ],
+        // 만화는 열 밖 · 번호 밖 — 단계가 아니라 읽는 방식이다(2026-08-16 결정).
+        links: { eyebrow: ASIDE_GROUP.says, items: [...ASIDE_GROUP.items] },
       },
       band,
     ),
   }
 }
 
-/** 단어 — 대표 화면은 내 단어. ② 전체 · 카드 ③ 기억 네 상태. */
-function wordsEntry(band: AudienceBand | null): TopEntry {
-  return {
-    kind: 'menu',
-    key: 'words',
-    label: '단어',
-    item: vault,
-    says: WORDS.says,
-    panel: onlyVisible(
-      {
-        surface: 'var(--hl-soft)',
-        rows: [...(vault.children ?? []), pick(modes, '/flashcard')].map(row),
-        side: { title: '기억 상태', items: WORD_STATE_ITEMS },
-      },
-      band,
-    ),
-  }
-}
-
-/** 연습 — 대표 화면은 연습 고르기. ② 게임 · 본문 퀴즈 · 받아쓰기 ③ 나머지 방식. */
+/** 연습 — 흐름 ②~⑤ 가 한 패널에서 번호 순으로 읽힌다. */
 function practiceEntry(band: AudienceBand | null): TopEntry {
   return {
     kind: 'menu',
     key: 'practice',
     label: '연습',
-    item: practice,
-    says: PRACTICE.says,
+    says: '모아서 익히고, 본문으로 확인해요',
     panel: onlyVisible(
       {
-        surface: 'var(--hl-pink-soft)',
-        rows: [pick(PRACTICE.items, '/arcade'), pick(CONQUER.items, '/scriptquiz'), pick(COMPLETE.items, '/dictate')].map(row),
-        side: { title: '방식 고르기', items: modes.filter((m) => m.href !== '/flashcard') },
+        tone: TINT_CLASS.peach,
+        alt: TINT_CLASS.yellow,
+        columns: [
+          {
+            eyebrow: '모으고 익히기',
+            wide: true,
+            features: [
+              feature(pick(WORDS.items, '/wordvault'), { step: stepOf(WORDS) }),
+              feature(pick(PRACTICE.items, '/practice'), { step: stepOf(PRACTICE) }),
+            ],
+            rows: [],
+          },
+          // ⚠️ 열 순서 = 번호 순서. 놀이(③)를 ④⑤ 뒤에 두면 번호가 되돌아간다(회귀가 잡는다).
+          {
+            eyebrow: '놀이로',
+            features: [
+              feature(pick(PRACTICE.items, '/arcade'), {
+                step: stepOf(PRACTICE),
+                art: spotOf('/arcade') ?? undefined,
+              }),
+            ],
+            rows: [],
+          },
+          {
+            eyebrow: '확인하고 완성하기',
+            features: [],
+            rows: [
+              row(pick(CONQUER.items, '/scriptquiz'), stepOf(CONQUER)),
+              row(pick(COMPLETE.items, '/dictate'), stepOf(COMPLETE)),
+            ],
+          },
+        ],
       },
       band,
     ),
   }
 }
 
-/** 기록 — 대표 화면은 기록. ② 단계 점검 · 계획 · 리포트. 구간이 없으면 내 지도는 과정 자리가 판다. */
+/** 기록 — 이전 Growth 패널 + 내 지도 + 단계 점검. 구간이 없으면 내 지도는 과정 자리가 판다. */
 function recordsEntry(band: AudienceBand | null): TopEntry {
+  const manage = [...(growth.children ?? []).filter((c) => c.href !== PLAN.href), ...(band ? [MY_MAP_ITEM] : [])]
   return {
     kind: 'menu',
     key: 'records',
     label: '기록',
-    item: growth,
     says: '자란 기록과 학습 관리',
-    panel: onlyVisible({ surface: 'var(--hl-sky-soft)', rows: (growth.children ?? []).map(row) }, band),
+    panel: onlyVisible(
+      {
+        tone: TINT_CLASS.pink,
+        columns: [
+          { eyebrow: '기록', wide: true, features: [feature(growth)], rows: [] },
+          { eyebrow: '학습 관리', features: [], rows: manage.map((c) => row(c)) },
+        ],
+      },
+      band,
+    ),
   }
 }
 
-export interface LearnerNav {
-  /** 가운데 칸 — 미취학 셋, 나머지 여섯 */
-  bar: TopEntry[]
-  /** 계정 메뉴 — 보호자·교사 · 설정 · 전체 보기 */
-  account: NavItem[]
+/** 프로필 메뉴 — 설정 · 전체 보기. 막대 오른쪽에 선다. */
+export const PROFILE_ENTRY: TopEntry = {
+  kind: 'menu',
+  key: 'profile',
+  label: '내 계정',
+  says: '설정과 전체 화면 지도',
+  panel: {
+    tone: TINT_CLASS.lavender,
+    columns: [{ eyebrow: '내 계정', features: [], rows: PROFILE_ITEMS.map((i) => row(i)) }],
+  },
 }
 
-/** 계정 메뉴 항목 — 역할(보호자·교사)이 먼저, 그다음 설정 · 전체 보기. */
-export const ACCOUNT_ITEMS: NavItem[] = [ROLE_ITEM, ...PROFILE_ITEMS]
+/** 막대 오른쪽 「보호자·교사 ↗」 — 학습자 동선이 아니라 역할이 바뀌는 곳이다. */
+export const ROLE_ENTRY: TopEntry = link('role', ROLE_ITEM)
+
+export interface LearnerNav {
+  /** 가운데 칸 — 미취학 셋, 나머지 다섯 */
+  bar: TopEntry[]
+  role: TopEntry
+  profile: TopEntry
+}
 
 /** 구간별 막대 — 칸 이름·순서는 `learnerSlots` 를 그대로 따른다. */
 export function learnerNav(band: AudienceBand | null): LearnerNav {
@@ -244,40 +373,42 @@ export function learnerNav(band: AudienceBand | null): LearnerNav {
     bar = [link('today', today), link('course', COURSE_BY_BAND.preschool), link('library', PICTURE_BOOK_ITEM)]
   } else {
     bar = [
-      link('today', today),
+      todayEntry(band),
       band ? courseEntry(band) : link('course', CURRICULUM_ITEM),
       libraryEntry(band),
-      wordsEntry(band),
       practiceEntry(band),
       recordsEntry(band),
     ]
   }
-  // 칸 이름은 `learnerSlots` 가 정본 — 데스크톱과 하단 탭이 같은 이름을 쓴다.
+  // 칸 이름은 `learnerSlots` 가 정본 — 데스크톱과 모바일 하단 탭이 같은 이름을 쓴다.
   bar = bar.map((e, i) => ({ ...e, label: heads[i].label }))
-  return { bar, account: ACCOUNT_ITEMS }
+  return { bar, role: ROLE_ENTRY, profile: PROFILE_ENTRY }
+}
+
+/** 한 막대가 그리는 모든 칸(가운데 + 오른쪽 둘). */
+export function navEntries(nav: LearnerNav): TopEntry[] {
+  return [...nav.bar, nav.role, nav.profile]
 }
 
 /**
- * 막대·패널·계정 메뉴가 실제로 그리는 **모든 항목** — 현재 위치 판정(`pickCurrent`)과
+ * 막대·패널이 실제로 그리는 **모든 항목** — 현재 위치 판정(`pickCurrent`)과
  * 회귀 테스트(`__tests__/top-nav.test.tsx`)가 읽는다. 목록을 손으로 적지 않는다.
  */
-export function allEntryItems(entries: readonly TopEntry[], account: readonly NavItem[] = []): NavItem[] {
+export function allEntryItems(entries: readonly TopEntry[]): NavItem[] {
   const out: NavItem[] = []
+  const parents = [...META_ITEMS, ...NAV_GROUPS.flatMap((g) => g.items)]
   for (const e of entries) {
-    out.push(e.item)
-    if (e.kind === 'link') continue
-    out.push(...e.panel.rows.map((r) => r.item))
-    if (e.panel.side) out.push(...e.panel.side.items)
+    if (e.kind === 'link') {
+      out.push(e.item)
+      continue
+    }
+    for (const c of e.panel.columns) {
+      const parent = c.eyebrowHref ? parents.find((i) => i.href === c.eyebrowHref) : undefined
+      if (parent && !out.includes(parent)) out.push(parent)
+      out.push(...c.features.map((f) => f.item))
+      out.push(...c.rows.map((r) => r.item))
+    }
+    if (e.panel.links) out.push(...e.panel.links.items)
   }
-  out.push(...account)
   return out
-}
-
-/** 지금 위치를 품은 막대 칸의 key — 메뉴 칸은 **자기 패널 안의 주소까지** 자기 것으로 센다. */
-export function entryHolding(entries: readonly TopEntry[], current: string | null): SlotKey | null {
-  if (!current) return null
-  for (const e of entries) {
-    if (allEntryItems([e]).some((i) => i.href === current)) return e.key
-  }
-  return null
 }

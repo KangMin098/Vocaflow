@@ -44,8 +44,7 @@ export interface MemoryLabel {
 }
 
 export const MEMORY_LABEL: Record<MemoryState, MemoryLabel> = {
-  // 2026-12-20 리뉴얼(SPEC §3 「기억 굵기」) — 굵기가 말하는 이름. 안정 → 단단함(새 단어 · 흐릿함 · 흔들림과 같은 감각의 말).
-  stable: { label: '단단함', says: '잘 기억해요', token: '--memory-stable' },
+  stable: { label: '안정', says: '잘 기억해요', token: '--memory-stable' },
   shaky: { label: '흔들림', says: '가끔 헷갈려요', token: '--memory-shaky' },
   risk: { label: '흐릿함', says: '곧 잊을 수 있어요', token: '--memory-risk' },
   new: { label: '새 단어', says: '처음 만나요', token: '--memory-new' },

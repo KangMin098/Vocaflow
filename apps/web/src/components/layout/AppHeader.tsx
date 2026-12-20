@@ -1,54 +1,81 @@
 // apps/web/src/components/layout/AppHeader.tsx
-// ai-slop-ok: 굵기 양 끝(로고 every 300 · En 800, 복습 수 800)은 「굵기 = 기억」 표식이다(SPEC §2 · 시안 TopBar).
 //
-// 학습자 셸의 **상단 메뉴 「바로 보기」**(docs/design/renewal-20261220/SPEC.md §4 · proto/TopBar.dc.html).
+// 학습자 셸의 **상단 메뉴**(DD-68 · tines-mapping §27) — 참조 사이트(Tines)의
+// 「가운데 알약 다섯 + 옅은 면 한 장짜리 메가메뉴」 골격.
 //
-//   everyEn · 오늘 · 과정 · 서재 · 단어 · 연습 · 기록 ｜ 검색(Ctrl K) · 이어 읽기 · 복습 N · 계정(V단계)
+// ── 왜 위로 올렸나 ────────────────────────────────────────────────────────
+// 사이드바는 1440 화면에서 **가로 240px(17%)** 를 상시 점유하면서 열세 개 주소를 늘 펴 놓고
+// 있었다. 읽기·본문 화면은 그만큼 좁아졌는데(우리 학습의 주 화면이 본문이다) 정작 그 목록은
+// 화면마다 같은 것을 반복했다. 상단 막대는 같은 IA 를 64px 한 줄에 담고, 깊이는
+// **열 때만** 보여 준다(Progressive Disclosure).
 //
-// · 막대 68px. 지금 칸은 **형광 밑칠**(`hl-mark` — 화면이 바뀌면 다시 그어진다) + 굵게.
-// · 칸을 누르면 그 칸의 대표 화면으로 바로 간다. 패널은 올려놓기 · 포커스로 열리고(`hl-pop`),
-//   막대에서 마우스가 나가면 닫힌다. Escape · 바깥 누름으로도 닫히고, 패널 안에서 Esc 면 칸으로 포커스가 돌아간다.
-// · 패널은 칸 링크 **바로 뒤**에 있다 — 칸에 포커스하면 열리고, Tab 한 번이면 패널 안으로 들어간다.
-// · 패널 세 칸: ① 지금(`menu-now.ts`) ② 바로 가기 ③ 칸별 보조 목록. 닫힌 패널도 DOM 에 남는다(`hidden`).
-// · 오른쪽 칩: 이어 읽기(마지막 본문 + 진행 고리) · 복습 N(0 이면 숨김). 「어휘 단계」 12칸 띠는 없다 —
-//   단계는 계정 단추의 `V4` 와 기록 화면이 말한다.
-// · 1024px 미만: 가운데 칸 · 계정은 숨고(하단 탭 · 유틸리티 줄이 맡는다) 로고 · 검색 · 이어 읽기 · 복습만 남는다.
+// ── v08.7 — 「더 보기」를 없앴다 ─────────────────────────────────────────
+// 체계·근거는 `top-nav-data.ts` 머리 주석. 여기서는 **모양**만 맡는다:
+//   · 막대 = 로고 · 가운데 다섯 칸(오늘 · 과정 ▾ · 서재 ▾ · 연습 ▾ · 기록 ▾ — 미취학은 세 링크)
+//            · 오른쪽 「보호자·교사 ↗」 · 내 계정 ▾(설정 · 전체 보기) · 검색. 칸 구성은 구간(`band`)이 정한다.
+//   · 패널 = 옅은 면 **한 장**(메뉴마다 색이 다르다) 안에 2~3열, 열 사이 얇은 세로선,
+//            첫 열은 큰 블록(제목 + 한 줄 + 그림), 나머지는 선 아이콘 목록(행 사이 얇은 가로선),
+//            맨 아래 텍스트 링크 줄(참조 Resources 의 Events · Podcast … 자리).
+//   · 원색 카드(1차 구현)는 쓰지 않는다 — 참조의 이 메뉴들은 **면 하나 + 구분선**이다.
 //
-// 지킨 것: 항목·주소·순서·`owns` 의 정본은 `sidebar-config.ts`. 현재 위치 표식(`aria-current`)은
-// 화면 전체에 정확히 하나(`nav-match.ts` 의 `pickCurrent`). 학습 세션(풀스크린)에서는 셸을 걷어낸다.
+// ── 지킨 것 ──────────────────────────────────────────────────────────────
+// · 항목·주소·순서·`owns` 의 정본은 `sidebar-config.ts`(여기서 목록을 새로 적지 않는다).
+// · 흐름 다섯 단계의 **번호 = 순서**. 진도도 자격도 잠금도 아니다(LEARNING_FRAMEWORK §4①).
+// · 만화는 열 밖 · 번호 밖(하단 링크 줄) — 학습 단계가 아니라 읽는 방식이다.
+// · 현재 위치 표식은 화면 전체에 **정확히 하나**(`nav-match.ts` 의 `pickCurrent`).
+//
+// ── 왜 모바일에는 그리지 않나 ────────────────────────────────────────────
+// 사이드바도 `hidden md:flex` 였다. 폰의 셸은 이미 세 줄(유틸리티 바 · 나침반 띠 · 하단 탭)이고,
+// 그 위에 메가메뉴 서랍을 더하면 같은 주소가 두 벌이 된다(`MobileUtilityBar` 머리 주석의
+// "같은 링크가 두 번" 문제). 폰의 길은 하단 탭 + 유틸리티 바가 그대로 맡는다.
 
 'use client'
 
+import { CourseIndex } from '@/components/curriculum/Atlas'
+import atlas from '@/components/curriculum/atlas.module.css'
+import { Sun, Map, Library, Layers, ChartNoAxesColumn, ArrowRight, ArrowUpRight, ChevronDown, type LucideIcon } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
-import { MEMORY_SURFACE_VAR } from '@/components/ui/MemoryWord'
+import { LogoMark } from '@/components/marketing/site/LogoMark'
 import { SearchButton } from '@/components/marketing/site/SearchDialog'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
 import type { AudienceBand } from '@/lib/learner/audience'
-import type { ShellNow } from '@/lib/learner/shell-now'
-import { cn } from '@/lib/utils/cn'
 
-import { nowCard, type NowBar, type NowCard } from './menu-now'
+import { DEEP_CLASS } from '@/lib/design/tone'
+
 import { pickCurrent } from './nav-match'
 import { ShortcutsHelp } from './ShortcutsHelp'
-import { SHELL_ACTIONS, shellBandForPath, type NavItem } from './sidebar-config'
-import { allEntryItems, entryHolding, learnerNav, type MenuPanel, type TopEntry } from './top-nav-data'
+import { shellBandForPath } from './sidebar-config'
+import {
+  allEntryItems,
+  learnerNav,
+  navEntries,
+  type MenuPanel,
+  type PanelFeature,
+  type PanelRow,
+  type Step,
+  type TopEntry,
+} from './top-nav-data'
 
+const ILLO = '/illustrations/tines'
 const FOCUS =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--t1)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]'
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--bg)]'
+/** 모노 대문자 눈썹 — 참조 「BY TEAM」 자리 */
+const EYEBROW = 'font-mono text-[11px] font-[700] uppercase tracking-[0.07em] text-[var(--t1)]'
+/** 면 위의 얇은 선 — 열 사이 세로선 · 행 사이 가로선(참조는 면 글자색의 아주 옅은 값) */
 
 export interface AppHeaderProps {
   /** 학습자 구간 — 없으면(미입장·비로그인) 과정 자리가 「커리큘럼」이다 */
   band?: AudienceBand | null
-  /** 「지금」 — 칩 · 패널 첫 칸 · 계정 단계. 비로그인이면 null(첫 행동을 말한다) */
-  now?: ShellNow | null
 }
 
-export function AppHeader({ band = null, now = null }: AppHeaderProps) {
+export function AppHeader({ band = null }: AppHeaderProps) {
   const pathname = usePathname() ?? ''
-  // `/text?view=` 자식의 활성 판정용 — (main) 세그먼트는 레이아웃이 쿠키를 읽어 전부 동적이다.
+  // `/text?view=` 자식의 활성 판정용 — (main) 세그먼트는 레이아웃이 쿠키를 읽어 전부 동적이라
+  // 정적 프리렌더 Suspense 요건에 걸리지 않는다.
   const searchParams = useSearchParams()
   const [open, setOpen] = useState<string | null>(null)
   const root = useRef<HTMLElement>(null)
@@ -57,11 +84,13 @@ export function AppHeader({ band = null, now = null }: AppHeaderProps) {
   // 미취학 놀이 화면은 보는 사람의 구간과 상관없이 세 칸 메뉴(shellBandForPath).
   const shellBand = shellBandForPath(pathname, band)
   const nav = useMemo(() => learnerNav(shellBand), [shellBand])
-  const preschool = shellBand === 'preschool'
+  const entries = useMemo(() => navEntries(nav), [nav])
 
   const close = useCallback(() => setOpen(null), [])
 
-  // 사이드바가 쓰던 자리 폭을 0 으로 알린다 — fixed 오버레이(하단 player)가 그 값을 읽는다.
+  // 사이드바가 쓰던 자리 폭을 0 으로 알린다 — fixed 오버레이(하단 player)가
+  // `md:left-[var(--sidebar-w,240px)]` 로 그 값을 읽는다. 안 넣으면 기본값 240px 만큼
+  // 화면 왼쪽이 비어 보인다(`components/workspace/FloatingAudioPlayer`).
   useEffect(() => {
     document.documentElement.style.setProperty('--sidebar-w', '0px')
   }, [])
@@ -69,12 +98,14 @@ export function AppHeader({ band = null, now = null }: AppHeaderProps) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      const host = root.current?.querySelector<HTMLElement>('[aria-expanded="true"][aria-controls]')
-      const panelId = host?.getAttribute('aria-controls')
+      const trigger = root.current?.querySelector<HTMLButtonElement>(
+        'button[aria-expanded="true"][aria-controls]',
+      )
+      const panelId = trigger?.getAttribute('aria-controls')
       const panel = panelId ? document.getElementById(panelId) : null
       const focusInPanel = panel?.contains(document.activeElement)
       setOpen(null)
-      if (focusInPanel) host?.focus()
+      if (focusInPanel) trigger?.focus()
     }
     const onDown = (e: MouseEvent) => {
       if (root.current && !root.current.contains(e.target as Node)) setOpen(null)
@@ -92,396 +123,417 @@ export function AppHeader({ band = null, now = null }: AppHeaderProps) {
     setOpen(null)
   }, [pathname])
 
-  // 학습 세션(풀스크린)에서는 셸을 걷어낸다 — 하단 탭 · 유틸리티 줄과 **같은 판정**.
+  // 학습 세션(풀스크린)에서는 셸을 걷어낸다 — 나침반 띠 · 하단 탭과 **같은 판정**.
   if (isFullScreenRoute(pathname)) return null
 
-  const hoverOpen = (key: string | null) => {
+  const hoverOpen = (key: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
     setOpen(key)
   }
-  // 칸에서 패널로 마우스가 내려가는 사이에 닫히지 않게 조금 기다린다(140ms).
+  // 단추에서 패널로 마우스가 내려가는 사이에 닫히지 않게 조금 기다린다(참조와 같은 140ms).
   const hoverClose = () => {
     closeTimer.current = setTimeout(() => setOpen(null), 140)
   }
 
-  /** 현재 위치를 말할 주소 — 막대 · 패널 · 계정 메뉴를 통틀어 하나만 고른다. */
-  const current = pickCurrent(pathname, allEntryItems(nav.bar, nav.account), searchParams)
-  /** 그 주소를 품은 막대 칸 */
-  const hereKey = entryHolding(nav.bar, current)
-  const due = now?.due ?? 0
+  /** 현재 위치를 말할 주소 — 막대·패널을 통틀어 하나만 고른다. */
+  const current = pickCurrent(pathname, allEntryItems(entries), searchParams)
+  /** 그 주소를 품은 막대 칸(메뉴 포함) */
+  const hereKey = entryHolding(entries, current)
+  const role = nav.role
 
   return (
     <header
       ref={root}
       aria-label="주 메뉴"
-      data-learner-topbar
       onMouseLeave={hoverClose}
-      onBlur={(e) => {
-        // 포커스가 막대 밖으로 나가면 닫는다(키보드로 패널을 지나간 뒤 남지 않게).
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(null)
-      }}
-      className="sticky top-0 z-40 bg-[var(--bg)]"
+      className="sticky top-0 z-40 hidden bg-[var(--bg)] md:block"
     >
-      <div className="relative mx-auto flex h-[68px] w-full max-w-[1264px] items-center gap-4 px-4 lg:gap-7 lg:px-8">
+      {/* 2026-10-19 재참조(tines.com 1440 실캡처): 막대는 공개 화면 `SiteHeader` 와 같은 틀 —
+          1360 · 좌우 40 · 높이 72 · **로고 바로 옆 왼쪽 글자 메뉴**(가운데 알약 묶음 · 네모 「V」 는 참조에 없다) ·
+          오른쪽 끝 진한 모노 대문자 알약 + 검색 원 · 아래 가는 선은 틀 폭 안에서만. */}
+      <div data-app-nav-row className="mx-auto flex h-[72px] w-full max-w-[1360px] items-center gap-6 border-b border-[color-mix(in_srgb,var(--ju)_16%,transparent)] px-4 lg:px-10">
         <Link
           href="/hub"
           aria-label="everyEn 홈"
-          onMouseEnter={() => hoverOpen(null)}
-          className={`inline-flex min-h-[44px] shrink-0 items-center rounded-pill font-en text-fs-24 tracking-[-0.02em] text-[var(--t1)] ${FOCUS}`}
+          className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full transition-opacity duration-[var(--dur-normal)] hover:opacity-90 ${FOCUS}`}
         >
-          <span className="font-light">every</span>
-          <span className="font-extrabold">En</span>
+          <LogoMark />
+          <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">everyEn</span>
         </Link>
 
-        {/* 가운데 칸 — 오늘 · 과정 · 서재 · 단어 · 연습 · 기록(미취학 셋). 1024 미만은 하단 탭이 맡는다. */}
-        <nav aria-label="주요 화면 메뉴" className="hidden min-w-0 flex-1 items-center gap-0.5 lg:flex">
+        {/* 글자 메뉴 — 오늘 · 과정 · 서재 · 연습 · 기록(미취학은 셋). 순서가 곧 화면의 순서다. */}
+        <nav
+          aria-label="주요 화면 메뉴"
+          className="flex min-w-0 flex-1 items-center gap-1"
+        >
           {nav.bar.map((e) => (
-            <Slot
+            <BarEntry
               key={e.key}
               entry={e}
               current={current}
-              here={hereKey === e.key}
-              open={open === e.key}
-              panelId={`${baseId}-${e.key}`}
-              now={now}
-              band={shellBand}
-              pathname={pathname}
+              hereKey={hereKey}
+              open={open}
+              baseId={baseId}
               onOpen={hoverOpen}
+              onToggle={setOpen}
               onNavigate={close}
             />
           ))}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2">
-          {!preschool && <SearchButton variant="bar" />}
-          {!preschool && now?.reading && <ResumeChip reading={now.reading} />}
-          {!preschool && due > 0 && (
-            <Link
-              href={SHELL_ACTIONS.review}
-              aria-label={`복습 — 오늘 다시 볼 단어 ${due}개`}
-              onMouseEnter={() => hoverOpen(null)}
-              className={`inline-flex h-11 items-center gap-2 rounded-pill bg-hl px-4 font-display text-fs-15 font-semibold text-hl-ink ${FOCUS}`}
-            >
-              복습
-              <span className="font-en text-fs-17 font-extrabold tabular-nums">{due}</span>
-            </Link>
-          )}
-          <Account
-            items={nav.account}
+        {/* 오른쪽 — 참조의 「Book a demo」 자리. 학습자 동선이 아니라 역할이 바뀌는 곳이라
+            가운데 다섯에 끼우지 않는다. */}
+        <div className="flex shrink-0 items-center justify-end gap-3">
+          <Link
+            href={role.kind === 'link' ? role.item.href : '/teacher'}
+            aria-current={role.kind === 'link' && current === role.item.href ? 'page' : undefined}
+            aria-label={role.kind === 'link' ? role.item.ariaLabel : undefined}
+            onMouseEnter={close}
+            /* 학습자 화면의 주 버튼과 경쟁했다(2026-12-14 10회차 3인 공통) — 채움 보라는 화면의 주 행동 하나에만 두고 여기는 외곽선. */
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 break-keep rounded-full border border-[var(--bd)] px-5 font-display text-[length:var(--fs-13)] font-[700] text-[var(--t1)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg2)] ${FOCUS}`}
+          >
+            {role.label}
+            <ArrowUpRight size={14} aria-hidden className="shrink-0" />
+          </Link>
+          {/* 프로필 메뉴 — 설정 · 전체 보기. 막대 칸이 아니라 계정의 일이다. */}
+          <BarEntry
+            entry={nav.profile}
             current={current}
-            vLevel={now?.vLevel ?? null}
-            open={open === 'profile'}
-            panelId={`${baseId}-profile`}
-            onToggle={() => hoverOpen(open === 'profile' ? null : 'profile')}
+            hereKey={hereKey}
+            open={open}
+            baseId={baseId}
+            onOpen={hoverOpen}
+            onToggle={setOpen}
             onNavigate={close}
           />
+          {/* 전역 검색 — 참조 헤더 맨 오른쪽 「Open search」 원(tines-ref-recheck 2026-10-18).
+              공개 화면과 같은 부품·같은 API(`/api/search`)를 쓴다. 세션 화면은 이 헤더가 통째로
+              빠지므로(위 isFullScreenRoute) Ctrl/⌘+K 가 학습 중 단축키를 가로채지 않는다. */}
+          <SearchButton />
           <ShortcutsHelp />
         </div>
       </div>
+
+      {/* 메가메뉴 — 막대 바로 아래, 화면 위로 뜬다. 닫혀 있어도 DOM 에 남는다(`hidden`):
+          링크가 사라지지 않아야 스크린리더가 목록을 잃지 않고, 회귀 테스트도 주소를 셀 수 있다. */}
+      {entries.filter((e) => e.kind === 'menu').map((e) =>
+        e.kind === 'menu' ? (
+          <div
+            key={e.key}
+            id={`${baseId}-${e.key}`}
+            hidden={open !== e.key}
+            onMouseEnter={() => hoverOpen(e.key)}
+            className="absolute inset-x-0 top-full px-4 pb-6 lg:px-10"
+          >
+            <Panel
+              menuKey={e.key}
+              panel={e.panel}
+              label={e.label}
+              says={e.says}
+              current={current}
+              onNavigate={close}
+            />
+          </div>
+        ) : null,
+      )}
     </header>
   )
 }
 
-// ── 막대 한 칸 — 링크 + (메뉴면) 바로 뒤의 패널 ───────────────────────────────
-interface SlotProps {
+/** 지금 위치를 품은 막대 칸의 key — 메뉴 칸은 **자기 패널 안의 주소까지** 자기 것으로 센다. */
+function entryHolding(entries: readonly TopEntry[], current: string | null): string | null {
+  if (!current) return null
+  for (const e of entries) {
+    if (e.kind === 'link') {
+      if (e.item.href === current) return e.key
+      continue
+    }
+    if (allEntryItems([e]).some((i) => i.href === current)) return e.key
+  }
+  return null
+}
+
+// ── 막대 한 칸 — 링크이거나, 패널을 여는 단추이거나 ─────────────────────────
+interface BarEntryProps {
   entry: TopEntry
   current: string | null
-  here: boolean
-  open: boolean
-  panelId: string
-  now: ShellNow | null
-  band: AudienceBand | null
-  pathname: string
-  onOpen: (key: string | null) => void
+  hereKey: string | null
+  open: string | null
+  baseId: string
+  onOpen: (key: string) => void
+  onToggle: (fn: (prev: string | null) => string | null) => void
   onNavigate: () => void
 }
 
-function Slot({ entry, current, here, open, panelId, now, band, pathname, onOpen, onNavigate }: SlotProps) {
-  const isMenu = entry.kind === 'menu'
-  const exact = current === entry.item.href
-  const enter = () => onOpen(isMenu ? entry.key : null)
-  return (
-    <>
+const sectionIcons: Partial<Record<string, LucideIcon>> = {
+  today: Sun, course: Map, library: Library, practice: Layers, records: ChartNoAxesColumn,
+}
+
+function BarEntry({
+  entry,
+  current,
+  hereKey,
+  open,
+  baseId,
+  onOpen,
+  onToggle,
+  onNavigate,
+}: BarEntryProps) {
+  const Icon = sectionIcons[entry.key]
+  const here = hereKey === entry.key
+  // 지금 있는 구역은 **면**이 찬다(참조도 고른 알약만 면을 갖는다). 색만으로 알리지 않으므로
+  // 글자도 굵어지고, 메뉴 칸에는 sr-only 「(현재 구역)」 이 붙는다.
+  // 참조 막대 글자 메뉴: 면 없는 보라 글자 14/600 · 호버에만 옅은 면. 현재 구역은 색만으로 알리지 않게 밑줄 + 굵게.
+  const base = `inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3.5 font-display text-[13.5px] tracking-[-0.005em] text-[var(--p)] transition-colors duration-[var(--dur-quick)] hover:bg-[color-mix(in_srgb,var(--p)_10%,transparent)] aria-expanded:bg-[color-mix(in_srgb,var(--p)_14%,transparent)] ${
+    here ? 'bg-[color-mix(in_srgb,var(--p)_12%,transparent)] font-[700]' : 'font-[600]'
+  } ${FOCUS}`
+
+  if (entry.kind === 'link') {
+    return (
       <Link
         href={entry.item.href}
-        aria-current={exact ? 'page' : undefined}
-        aria-controls={isMenu ? panelId : undefined}
-        aria-expanded={isMenu ? open : undefined}
+        aria-current={current === entry.item.href ? 'page' : undefined}
+        aria-label={entry.item.ariaLabel ?? entry.label}
         title={entry.says}
-        data-slot={entry.key}
-        onMouseEnter={enter}
-        onFocus={enter}
+        onMouseEnter={() => onToggle(() => null)}
         onClick={onNavigate}
-        className={cn(
-          'inline-flex min-h-[44px] shrink-0 items-center rounded-pill px-4 font-display text-fs-17 text-[var(--t1)] transition-colors duration-[var(--dur-quick)]',
-          open ? 'bg-bg3' : 'hover:bg-bg3',
-          here ? 'font-bold' : 'font-medium',
-          FOCUS,
-        )}
+        className={base + " " + atlas.navItem}
+        data-active={here}
       >
-        {/* 화면이 바뀌면 key 가 바뀌어 형광이 다시 그어진다(mark). 색만으로 말하지 않게 굵기도 바뀐다. */}
-        <span key={here ? pathname : 'idle'} className={here ? 'hl-mark' : undefined}>
-          {entry.label}
-        </span>
-        {here && !exact && <span className="sr-only"> (현재 구역)</span>}
+        {Icon && <Icon size={17} aria-hidden />}
+        {entry.label}
       </Link>
-      {entry.kind === 'menu' && (
-        <div
-          id={panelId}
-          hidden={!open}
-          data-learner-megamenu={entry.key}
-          onMouseEnter={() => onOpen(entry.key)}
-          className="absolute inset-x-0 top-full z-10 px-4 pt-1 lg:px-8"
-        >
-          <Panel
-            entry={entry}
-            panel={entry.panel}
-            card={nowCard(entry.key, now, band, entry.item.href)}
-            now={now}
-            current={current}
-            onNavigate={onNavigate}
-          />
-        </div>
-      )}
-    </>
+    )
+  }
+
+  const expanded = open === entry.key
+  return (
+    <button
+      type="button"
+      aria-expanded={expanded}
+      aria-controls={`${baseId}-${entry.key}`}
+      onMouseEnter={() => onOpen(entry.key)}
+      onClick={() => onToggle((o) => (o === entry.key ? null : entry.key))}
+      className={base + " " + atlas.navItem}
+      data-active={here}
+    >
+      {Icon && <Icon size={17} aria-hidden />}
+      {entry.label}
+      {here && <span className="sr-only">(현재 구역)</span>}
+      <ChevronDown
+        size={13}
+        aria-hidden
+        className={`shrink-0 transition-transform duration-[var(--dur-quick)] ${
+          expanded ? 'rotate-180' : ''
+        }`}
+      />
+    </button>
   )
 }
 
-// ── 패널 — ① 지금 ② 바로 가기 ③ 보조 목록 ──────────────────────────────────
+// ── 패널 — 옅은 면 한 장 + 열 + 얇은 선(참조 Solutions · Resources · Company 공통 골격) ──
 function Panel({
-  entry,
+  menuKey,
   panel,
-  card,
-  now,
+  label,
+  says,
   current,
   onNavigate,
 }: {
-  entry: Extract<TopEntry, { kind: 'menu' }>
+  menuKey: string
   panel: MenuPanel
-  card: NowCard | null
-  now: ShellNow | null
+  label: string
+  says?: string
   current: string | null
   onNavigate: () => void
 }) {
   return (
     <div
-      role="group"
-      aria-label={`${entry.label} 메뉴`}
-      className="hl-pop mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-3 rounded-card border border-bd bg-bg2 p-3 shadow-panel"
+      data-learner-megamenu={menuKey}
+      className={`${
+        menuKey === 'profile' ? 'ml-auto max-w-[320px]' : 'mx-auto max-w-[1080px]'
+      } w-full rounded-[22px] bg-[var(--bg)] p-2 shadow-[0_18px_48px_-24px_color-mix(in_srgb,var(--p)_45%,transparent)] motion-safe:animate-[vf-dropdown-in_var(--dur-slow)_var(--ease-out-quint)_both]`}
     >
-      {card && <NowCell card={card} surface={panel.surface} onNavigate={onNavigate} />}
-
-      <div className="flex flex-col px-1 py-2">
-        <p className="px-3 pb-2 pt-1.5 font-display text-fs-13 font-semibold text-[var(--t3)]">바로 가기</p>
-        <ul>
-          {panel.rows.map((r) => (
-            <li key={r.item.href}>
-              <ItemLink item={r.item} current={current} onNavigate={onNavigate} className="items-baseline">
-                <span className="whitespace-nowrap font-display text-fs-15 font-semibold">{r.title}</span>
-                <span className="min-w-0 flex-1 break-keep font-display text-fs-13 text-[var(--t3)]">{r.body}</span>
-              </ItemLink>
-            </li>
-          ))}
-        </ul>
+      {menuKey === 'course' && <CourseIndex onNavigate={onNavigate} />}
+      {/* 참조(tines) 골격 — 열마다 따로 선 카드. 첫 열은 진한 면(구역의 얼굴), 나머지는 옅은 면이 번갈아. */}
+      <div className="flex items-stretch gap-2">
+        {panel.columns.map((c, i) => {
+          const many = panel.columns.length > 1
+          const tone = i === 0 && many ? DEEP_CLASS.purple : i <= 1 ? panel.tone : panel.alt ?? panel.tone
+          return (
+            <div
+              key={c.eyebrow}
+              className={`${tone} min-w-0 rounded-[16px] p-4 ${c.wide ? 'flex-[1.5]' : 'flex-1'}`}
+            >
+              <p className={`${EYEBROW} flex items-center gap-1.5 px-1 opacity-80 ${i === 0 && says ? '' : 'mb-2'}`}>
+                {c.step && <StepBadge step={c.step} />}
+                {c.eyebrow}
+                {/* 열만 훑는 스크린리더가 어느 메뉴 안인지 잃지 않게 — 화면에는 나오지 않는다. */}
+                <span className="sr-only">{` — ${label}`}</span>
+              </p>
+              {i === 0 && says && (
+                <p className="mb-2 mt-1 break-keep px-1 font-body text-[12.5px] leading-snug text-[var(--t1)] opacity-80">
+                  {says}
+                </p>
+              )}
+              {c.features.map((f) => (
+                <Feature key={f.item.href} feature={f} current={current} onNavigate={onNavigate} />
+              ))}
+              {c.rows.length > 0 && (
+                <ul className="flex flex-col gap-0.5">
+                  {c.rows.map((r) => (
+                    <li key={r.item.href}>
+                      <Row row={r} current={current} onNavigate={onNavigate} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )
+        })}
       </div>
 
-      {panel.side && (
-        <div className="flex flex-col px-1 py-2">
-          <p className="px-3 pb-2 pt-1.5 font-display text-fs-13 font-semibold text-[var(--t3)]">{panel.side.title}</p>
-          <ul>
-            {panel.side.items.map((i) => (
-              <li key={i.href}>
-                <ItemLink item={i} current={current} onNavigate={onNavigate} className="items-center">
-                  <span
-                    aria-hidden
-                    className="h-2.5 w-2.5 shrink-0 rounded-sm"
-                    style={{ background: i.memoryState ? MEMORY_SURFACE_VAR[i.memoryState] : 'var(--bd-strong)' }}
-                  />
-                  <span className="min-w-0 flex-1 break-keep font-display text-fs-15 font-medium">{i.label}</span>
-                  {i.memoryState && now && (
-                    <span className="font-en text-fs-15 font-semibold tabular-nums text-[var(--t2)]">
-                      {countOf(now.memory, i.memoryState)}
-                    </span>
-                  )}
-                </ItemLink>
-              </li>
-            ))}
-          </ul>
+      {/* 하단 텍스트 링크 줄 — 열 밖 · 번호 밖이라 흐름 단계로 읽히지 않는다(만화가 여기 산다). */}
+      {panel.links && (
+        <div className={`${panel.tone} mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 rounded-[14px] px-4 py-1`}>
+          <span className={`${EYEBROW} opacity-70`}>{panel.links.eyebrow}</span>
+          {panel.links.items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={current === item.href ? 'page' : undefined}
+              aria-label={item.ariaLabel ?? item.label}
+              onClick={onNavigate}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 font-display text-[13.5px] text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_10%,transparent)] ${
+                current === item.href ? 'font-[700]' : 'font-[500]'
+              } ${FOCUS}`}
+            >
+              {item.label}
+              <ArrowRight size={13} aria-hidden className="shrink-0 opacity-70" />
+            </Link>
+          ))}
         </div>
       )}
     </div>
   )
 }
 
-const countOf = (m: ShellNow['memory'], s: NonNullable<NavItem['memoryState']>) =>
-  s === 'new' ? m.fresh : m[s]
-
-function ItemLink({
-  item,
-  current,
-  onNavigate,
-  className,
-  children,
-}: {
-  item: NavItem
-  current: string | null
-  onNavigate: () => void
-  className?: string
-  children: React.ReactNode
-}) {
-  const here = current === item.href
+/** 흐름 번호 — 순서이지 진도가 아니다. 화면에선 배지가, 스크린리더에선 문장이 말한다. */
+function StepBadge({ step }: { step: Step }) {
+  const accent = `var(--menu-step-ink, ${step.accent})`
   return (
-    <Link
-      href={item.href}
-      aria-current={here ? 'page' : undefined}
-      aria-label={item.ariaLabel}
-      onClick={onNavigate}
-      className={cn(
-        'flex min-h-[44px] gap-3 rounded-xl px-3 py-2.5 text-[var(--t1)] transition-colors duration-[var(--dur-quick)] hover:bg-bg3',
-        here && 'bg-bg3',
-        FOCUS,
-        className,
-      )}
-    >
-      {children}
-    </Link>
-  )
-}
-
-/** ① 지금 — 형광 옅은 면 위 눈썹 · 제목 · 설명 · 막대 하나 · 주 버튼 하나. 면 위 글자는 언제나 먹. */
-function NowCell({ card, surface, onNavigate }: { card: NowCard; surface: string; onNavigate: () => void }) {
-  return (
-    <div data-menu-now className="flex flex-col gap-2.5 rounded-card-sm p-6 text-hl-ink" style={{ background: surface }}>
-      <p className="font-display text-fs-13 font-semibold text-hl-ink-2">{card.eyebrow}</p>
-      <p className="break-keep font-display text-fs-24 font-bold leading-snug tracking-[-0.01em] [text-wrap:balance]">
-        {card.title}
-      </p>
-      <p className="break-keep font-display text-fs-15 text-hl-ink-2">{card.sub}</p>
-      {card.bar && <NowBarView bar={card.bar} />}
-      <Link
-        href={card.cta.href}
-        onClick={onNavigate}
-        className={`mt-1 inline-flex h-11 items-center gap-2 self-start rounded-pill bg-hl-ink px-5 font-display text-fs-15 font-semibold text-[var(--hl-soft)] ${FOCUS}`}
-      >
-        {card.cta.label}
-        <span aria-hidden>→</span>
-      </Link>
-    </div>
-  )
-}
-
-function NowBarView({ bar }: { bar: NowBar }) {
-  const cls = 'my-1.5 flex h-2.5 gap-1'
-  if (bar.kind === 'cells') {
-    return (
-      <div role="img" aria-label={bar.label} className={cls}>
-        {bar.cells.map((on, i) => (
-          <span key={i} className={cn('hl-grow flex-1 rounded-sm', on ? 'bg-hl-ink' : 'bg-[color-mix(in_srgb,var(--hl-ink)_15%,transparent)]')} />
-        ))}
-      </div>
-    )
-  }
-  if (bar.kind === 'progress') {
-    return (
-      <div role="img" aria-label={bar.label} className={cls}>
-        <span className="hl-grow rounded-sm bg-hl-ink" style={{ flex: Math.max(bar.percent, 2) }} />
-        <span className="rounded-sm bg-[color-mix(in_srgb,var(--hl-ink)_15%,transparent)]" style={{ flex: Math.max(100 - bar.percent, 0) }} />
-      </div>
-    )
-  }
-  const parts = bar.parts.filter((p) => p.value > 0)
-  return (
-    <div role="img" aria-label={bar.label} className={cls}>
-      {parts.map((p) => (
-        <span
-          key={p.state}
-          className="hl-grow rounded-sm border border-[color-mix(in_srgb,var(--hl-ink)_10%,transparent)]"
-          style={{ flex: p.value, background: MEMORY_SURFACE_VAR[p.state] } as CSSProperties}
-        />
-      ))}
-    </div>
-  )
-}
-
-// ── 오른쪽 칩 · 계정 ───────────────────────────────────────────────────────
-function ResumeChip({ reading }: { reading: NonNullable<ShellNow['reading']> }) {
-  const p = reading.percent
-  return (
-    <Link
-      href={reading.href}
-      aria-label={`이어 읽기 — ${reading.title}, ${p}% 읽음`}
-      className={`inline-flex h-11 max-w-[280px] items-center gap-2.5 rounded-pill border border-bd-strong bg-bg2 pl-2 pr-4 font-display text-fs-15 text-[var(--t1)] ${FOCUS}`}
-    >
-      {/* 진행 고리 — 먹 채움 + 남은 칸(선 색) */}
+    <>
       <span
-        aria-hidden
-        className="grid h-7 w-7 shrink-0 place-items-center rounded-full"
-        style={{ background: `conic-gradient(var(--t1) 0 ${p}%, var(--bd) ${p}% 100%)` }}
+        aria-hidden="true"
+        className="inline-flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full border font-mono text-[9.5px] font-[700] tabular-nums"
+        style={{
+          borderColor: `color-mix(in srgb, ${accent} 60%, transparent)`,
+          color: accent,
+          backgroundColor: `color-mix(in srgb, ${accent} 12%, transparent)`,
+        }}
       >
-        <span className="h-5 w-5 rounded-full bg-bg2" />
+        {step.n}
       </span>
-      <span aria-hidden className="whitespace-nowrap">이어 읽기</span>
-      <span aria-hidden className="hidden min-w-0 truncate font-en font-semibold xl:inline">
-        {reading.title}
+      {/* 「잠김/불가」 류 어휘를 쓰지 않는다 — 막는 것이 아니라 순서다. */}
+      <span className="sr-only">{`흐름 ${step.n}번째 · ${step.stage} · `}</span>
+    </>
+  )
+}
+
+/** 큰 블록 — 제목 + 한 줄 + 그림(참조 첫 열의 「By product」 자리). */
+function Feature({
+  feature,
+  current,
+  onNavigate,
+}: {
+  feature: PanelFeature
+  current: string | null
+  onNavigate: () => void
+}) {
+  const isCurrent = current === feature.item.href
+  return (
+    <Link
+      href={feature.item.href}
+      aria-current={isCurrent ? 'page' : undefined}
+      aria-label={feature.item.ariaLabel ?? feature.title}
+      onClick={onNavigate}
+      className={`group relative flex min-h-[112px] items-start gap-3 rounded-[14px] p-3 pr-2 text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_8%,transparent)] ${
+        isCurrent ? 'bg-[color-mix(in_srgb,var(--t1)_10%,transparent)]' : ''
+      } ${FOCUS}`}
+    >
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center gap-1.5">
+          {feature.step && <StepBadge step={feature.step} />}
+          <span className="break-keep font-serif text-[21px] font-[500] leading-tight">
+            {feature.title}
+          </span>
+          {isCurrent && (
+            <span className="ml-1 inline-flex h-[18px] items-center rounded-full bg-[color-mix(in_srgb,var(--t1)_18%,transparent)] px-1.5 font-mono text-[9.5px] font-[700] uppercase tracking-[0.04em]">
+              지금
+            </span>
+          )}
+        </span>
+        <span className="mt-1.5 block max-w-[30ch] break-keep font-body text-[12.5px] leading-snug opacity-85">
+          {feature.body}
+        </span>
+        <span className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-[700] uppercase tracking-[0.04em] opacity-0 transition-opacity duration-[var(--dur-quick)] group-hover:opacity-80">
+          열기 {feature.arrow === 'out' ? <ArrowUpRight size={12} /> : <ArrowRight size={12} />}
+        </span>
       </span>
+      {feature.art && (
+        <Image
+          loading="eager"
+          src={`${ILLO}/${feature.art}.webp`}
+          alt=""
+          width={1328}
+          height={1328}
+          className="mt-1 w-[76px] shrink-0 select-none rounded-[12px]"
+        />
+      )}
     </Link>
   )
 }
 
-function Account({
-  items,
+/** 목록 행 — 선 아이콘 + 제목 + 한 줄. 행 사이 얇은 가로선(참조와 같다). 누르는 자리 44px. */
+function Row({
+  row,
   current,
-  vLevel,
-  open,
-  panelId,
-  onToggle,
   onNavigate,
 }: {
-  items: NavItem[]
+  row: PanelRow
   current: string | null
-  vLevel: number | null
-  open: boolean
-  panelId: string
-  onToggle: () => void
   onNavigate: () => void
 }) {
-  const here = items.some((i) => i.href === current)
+  const isCurrent = current === row.item.href
+  const Icon: LucideIcon = row.item.icon
   return (
-    <div className="relative hidden lg:block">
-      <button
-        type="button"
-        aria-label={vLevel != null ? `내 계정 — 단계 V${vLevel}` : '내 계정'}
-        aria-controls={panelId}
-        aria-expanded={open}
-        onClick={onToggle}
-        className={cn(
-          'grid h-11 w-11 place-items-center rounded-full bg-[var(--t1)] font-en text-fs-15 font-bold text-[var(--bg)]',
-          here && 'ring-2 ring-hl ring-offset-2 ring-offset-[var(--bg)]',
-          FOCUS,
+    <Link
+      href={row.item.href}
+      aria-current={isCurrent ? 'page' : undefined}
+      aria-label={row.item.ariaLabel ?? row.title}
+      onClick={onNavigate}
+      className={`flex min-h-[44px] items-center gap-2.5 rounded-[10px] px-2 py-2 text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_9%,transparent)] ${
+        isCurrent ? 'bg-[color-mix(in_srgb,var(--t1)_11%,transparent)]' : ''
+      } ${FOCUS}`}
+    >
+      <span className="inline-flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[8px] bg-[color-mix(in_srgb,var(--t1)_12%,transparent)]">
+        {row.step ? <StepBadge step={row.step} /> : <Icon size={15} strokeWidth={1.75} aria-hidden />}
+      </span>
+      <span className="min-w-0">
+        <span
+          className={`block font-display text-[13.5px] leading-tight ${
+            isCurrent ? 'font-[700]' : 'font-[600]'
+          }`}
+        >
+          {row.title}
+          {isCurrent && <span className="sr-only"> (현재 화면)</span>}
+        </span>
+        {row.body && (
+          <span className="mt-0.5 block break-keep font-body text-[12px] leading-snug opacity-80">
+            {row.body}
+          </span>
         )}
-      >
-        {vLevel != null ? `V${vLevel}` : '나'}
-      </button>
-      <div
-        id={panelId}
-        hidden={!open}
-        data-learner-megamenu="profile"
-        className="hl-pop absolute right-0 top-full mt-2 w-72 rounded-card-sm border border-bd bg-bg2 p-2 shadow-panel"
-      >
-        <p className="px-3 pb-2 pt-2 font-display text-fs-13 font-semibold text-[var(--t3)]">
-          {vLevel != null ? `지금 단계 V${vLevel}` : '단계 점검 전이에요'}
-        </p>
-        <ul>
-          {items.map((i) => (
-            <li key={i.href}>
-              <ItemLink item={i} current={current} onNavigate={onNavigate} className="items-center">
-                <span className="min-w-0 flex-1 font-display text-fs-15 font-medium">{i.label}</span>
-              </ItemLink>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+      </span>
+    </Link>
   )
 }
-

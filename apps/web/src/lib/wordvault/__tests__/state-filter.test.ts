@@ -195,7 +195,7 @@ describe('이름은 화면에서 짓지 않는다', () => {
     expect(stateFilterLabel('new')).toBe('새 단어')
     expect(stateFilterLabel('risk')).toBe('흐릿함')
     expect(stateFilterLabel('shaky')).toBe('흔들림')
-    expect(stateFilterLabel('stable')).toBe('단단함')
+    expect(stateFilterLabel('stable')).toBe('안정')
   })
 
   it('attention 은 4상태 중 하나의 이름을 빌리지 않는다 — 합계에 구성요소 이름을 붙이면 수가 어긋난다', () => {
