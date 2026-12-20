@@ -1488,6 +1488,19 @@ body.studying .sidebar:hover { opacity: 1; }
   .vf-count, .vf-wipe, .vf-pop, .vf-newword, .vf-scan { animation: none !important; }
 }
 [data-reduced-motion='on'] :is(.vf-count, .vf-wipe, .vf-pop, .vf-newword, .vf-scan) { animation: none; }
+/* 소리 막대 — 재생 중(data-sound-bars=on)에만 흔들린다. 멈추면 낮은 막대로 가라앉는다.
+   줄이기에서는 흔들림 대신 높이만 바뀐다(움직임은 낮추되 「재생 중」이라는 사실은 남긴다). */
+.vf-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.vf-bars > i { display: block; width: 2px; height: 3px; border-radius: 1px; background: currentColor; opacity: .45; transition: height var(--dur-fast, 150ms) ease; }
+.vf-bars[data-sound-bars='on'] > i { opacity: 1; height: 10px; transform-origin: bottom; animation: vf-bar 900ms ease-in-out infinite; }
+.vf-bars[data-sound-bars='on'] > i:nth-child(2) { animation-delay: -300ms; }
+.vf-bars[data-sound-bars='on'] > i:nth-child(3) { animation-delay: -600ms; }
+.vf-bars[data-sound-bars='on'] > i:nth-child(4) { animation-delay: -150ms; }
+.vf-bars[data-sound-bars='on'] > i:nth-child(5) { animation-delay: -450ms; }
+@keyframes vf-bar { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .vf-bars[data-sound-bars='on'] > i { animation: none !important; } }
+[data-reduced-motion='on'] .vf-bars[data-sound-bars='on'] > i { animation: none; }
+
 
 /* 캡처 결정론 — 끄지 않고 세운다. `--scene-time` 초 지점의 한 프레임이 찍힌다.
 
