@@ -59,7 +59,7 @@ export const STORY_RIGHTS_ASSET_LABEL: Record<StoryRightsAsset, string> = {
   illustration: '삽화',
 }
 
-/** 이 화면에서 권리를 결정할 수 있는 자산 — 본문을 이루는 둘뿐이다(오디오 · 삽화는 지원하지 않는다). */
+/** 원서 삽화를 이어 쓰는 판본에서는 이 목록에 삽화를 추가한다. */
 export const STORY_TEXT_RIGHTS_ASSETS = ['source_text', 'translation'] as const satisfies readonly StoryRightsAsset[]
 
 export const STORY_PLAN_LABEL: Record<StoryPlanStatus, string> = {
@@ -143,12 +143,22 @@ export interface ViewAnchor {
 }
 
 export interface ViewUnit {
+  pictures: ViewPicture[]
   unit_id: string
   order: number
   title: string | null
   text: string
   anchors: ViewAnchor[]
   preserves: string[]
+}
+
+export interface ViewPicture {
+  url: string
+  alt: string
+  after: number
+  inherited: boolean
+  evidence: string | null
+  aligned: boolean
 }
 
 export interface ViewChange {
@@ -168,6 +178,9 @@ export interface ViewArtifact {
   units: ViewUnit[]
   changes: ViewChange[]
   asset_count: number
+  picture_count: number
+  inherited_count: number
+  pending_pictures: number
   activity_count: number
   /** 파일이 주장한 생산자 — 권한 근거가 아니다. */
   producer_claim: { agent: string; provenance: string } | null
@@ -198,6 +211,7 @@ export function readStoryArtifact(artifact: Record<string, unknown> | null | und
   const units: ViewUnit[] = (Array.isArray(a.units) ? a.units : [])
     .filter(isRecord)
     .map((unit, index) => ({
+      pictures: [],
       unit_id: str(unit.unit_id) ?? `unit-${index + 1}`,
       order: int(unit.order) ?? index + 1,
       title: str(unit.title),
@@ -206,6 +220,31 @@ export function readStoryArtifact(artifact: Record<string, unknown> | null | und
       preserves: Array.isArray(unit.preserves) ? unit.preserves.filter((p): p is string => typeof p === 'string') : [],
     }))
     .sort((left, right) => left.order - right.order)
+  const assets = Array.isArray(a.assets) ? a.assets : []
+  let pictureCount = 0
+  let inheritedCount = 0
+  let pendingPictures = 0
+  for (const asset of assets) {
+    if (!isRecord(asset) || asset.kind !== 'illustration') continue
+    const inherited = asset.origin === 'inherited_from_source'
+    if (inherited) inheritedCount++
+    const pic = asset.illustration
+    if ((!inherited && asset.origin !== 'newly_produced') || !isRecord(pic) ||
+      !Array.isArray(asset.unit_ids) || !asset.unit_ids.length) continue
+    const url = str(pic.url)
+    const alt = str(pic.alt_ko)?.trim()
+    const after = int(pic.after_paragraph)
+    if (!url || !/^\/reading-illustrations\/[0-9a-f]{64}\.webp$/.test(url) ||
+        url !== `/reading-illustrations/${str(pic.sha256)}.webp` || !alt || after === null || after < -1) continue
+    const ids = asset.unit_ids
+    const linked = units.filter(unit => ids.includes(unit.unit_id))
+    if (linked.length !== asset.unit_ids.length || linked.some(u => after >= u.text.split('\n\n').length)) continue
+    const evidence = asset.rights_status === 'confirmed' ? str(asset.rights_evidence_ref)?.trim() || null : null
+    const aligned = asset.alignment === 'verified'
+    if (!evidence || !aligned) pendingPictures++
+    pictureCount++
+    for (const unit of linked) unit.pictures.push({ url, alt, after, inherited, evidence, aligned })
+  }
   const changes: ViewChange[] = (Array.isArray(a.change_log) ? a.change_log : [])
     .filter(isRecord)
     .map((change, index) => ({
@@ -225,7 +264,10 @@ export function readStoryArtifact(artifact: Record<string, unknown> | null | und
     hook,
     units,
     changes,
-    asset_count: Array.isArray(a.assets) ? a.assets.length : 0,
+    asset_count: assets.length,
+    picture_count: pictureCount,
+    inherited_count: inheritedCount,
+    pending_pictures: pendingPictures,
     activity_count: Array.isArray(a.activities) ? a.activities.length : 0,
     producer_claim: produced
       ? { agent: str(produced.agent) ?? '', provenance: str(produced.provenance) ?? '' }
@@ -416,13 +458,15 @@ export function requiredStoryRights(source: Pick<StoryBundle['source'], 'meta'>)
 }
 
 export interface RightsRow {
-  asset: 'source_text' | 'translation'
+  asset: 'source_text' | 'translation' | 'illustration'
   decision: StoryBundle['rights'][number] | null
   confirmed: boolean
 }
 
-export function storyRightsRows(bundle: Pick<StoryBundle, 'source' | 'rights'>): RightsRow[] {
-  return requiredStoryRights(bundle.source).map((asset) => {
+export function storyRightsRows(bundle: Pick<StoryBundle, 'source' | 'rights' | 'version'>): RightsRow[] {
+  const required: RightsRow['asset'][] = requiredStoryRights(bundle.source)
+  if (readStoryArtifact(bundle.version.artifact).inherited_count) required.push('illustration')
+  return required.map((asset) => {
     const decision = bundle.rights.find((item) => item.asset === asset) ?? null
     return { asset, decision, confirmed: decision?.status === 'confirmed' }
   })
@@ -592,11 +636,13 @@ export function nextStoryAction(input: {
     }
   }
   const artifact = readStoryArtifact(bundle.version.artifact)
-  if (artifact.asset_count > 0) {
+  if (artifact.asset_count !== artifact.picture_count || artifact.pending_pictures) {
     return {
       kind: 'resubmit_edition',
-      title: '글 판본으로 새 판 제출',
-      reason: '자산(오디오 · 삽화 · 퀴즈)을 선언한 판본은 발행할 수 없습니다. 지금은 글 판본만 발행합니다.',
+      title: '자산을 확인하고 새 판 제출',
+      reason: artifact.asset_count !== artifact.picture_count
+        ? '지원하지 않는 자산이나 잘못된 그림 경로·배치가 있습니다. 본문과 검증된 삽화만 제출하세요.'
+        : `삽화 ${artifact.pending_pictures}점의 권리 증빙 또는 배치 확인이 빠졌습니다. 그림별 기록을 보완해 새 판을 제출하세요.`,
       blocked: null,
     }
   }
@@ -626,11 +672,13 @@ export function nextStoryAction(input: {
       blocked: null,
     }
   }
-  if (!bundle.rights_ok) {
+  if (!bundle.rights_ok || (artifact.inherited_count > 0 && bundle.rights.find(r => r.asset === 'illustration')?.status !== 'confirmed')) {
     return {
       kind: 'record_rights',
       title: 'admin 권리 결정',
-      reason: '본문을 이루는 권리(원문, 필요하면 번역)의 최신 결정이 모두 확인이어야 발행할 수 있습니다. 파일의 권리 기록은 주장일 뿐입니다.',
+      reason: artifact.inherited_count
+        ? '원문과 필요한 번역 권리에 더해 원서 삽화 권리도 확인하세요. 그림별 증빙과 별도로 관리자 결정이 필요합니다.'
+        : '원문과 필요한 번역 권리의 최신 결정이 모두 확인이어야 발행할 수 있습니다.',
       blocked: isAdmin ? null : STORY_ADMIN_ONLY,
     }
   }
@@ -645,7 +693,9 @@ export function nextStoryAction(input: {
   return {
     kind: 'publish',
     title: 'admin 발행',
-    reason: '검수 · 권리 · 검증 증명이 지금 판에 맞습니다. 발행하면 학습자 서가에 텍스트 판본이 열립니다.',
+    reason: artifact.picture_count
+      ? `검수 · 권리 · 검증 증명이 지금 판에 맞습니다. 발행하면 본문과 삽화 ${artifact.picture_count}점이 함께 열립니다.`
+      : '검수 · 권리 · 검증 증명이 지금 판에 맞습니다. 발행하면 학습자 서가에 텍스트 판본이 열립니다.',
     blocked: !isAdmin ? STORY_ADMIN_ONLY : submittedByViewer ? STORY_PRODUCER_BLOCK : null,
   }
 }

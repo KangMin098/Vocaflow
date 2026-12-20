@@ -10,10 +10,12 @@ import {
   formatStoryTime,
   isStaleStoryFailure,
   nextStoryAction,
+  readStoryArtifact,
   requiredStoryRights,
   safeSourceHref,
   segmentParagraph,
   storyParagraphSpans,
+  storyRightsRows,
   storyRegisterGate,
   storySlotHistory,
   storySlotOrigin,
@@ -313,9 +315,44 @@ describe('다음 행동 하나', () => {
     expect(nextStoryAction({ slot: SLOT, bundle: attested, viewer: CURATOR }).blocked).toContain('admin 전용')
   })
 
-  it('자산이 있는 판은 글 판본으로 새 판 제출', () => {
+  it('지원하지 않는 자산이 있는 판은 새 판 제출', () => {
     const b = bundle({}, { artifact: artifact({ assets: [{ asset_id: 'a' }] }) })
     expect(nextStoryAction({ slot: SLOT, bundle: b, viewer: ADMIN }).kind).toBe('resubmit_edition')
+  })
+
+  const sha256 = 'f'.repeat(64)
+  const illustration = { sha256, url: `/reading-illustrations/${sha256}.webp`, after_paragraph: 0, alt_ko: '시계' }
+  const asset = {
+    kind: 'illustration', origin: 'inherited_from_source', unit_ids: ['u-clock'], illustration,
+    rights_status: 'confirmed', rights_evidence_ref: 'proof', alignment: 'verified',
+  }
+
+  it('원서 삽화는 그림별 확인 후에도 관리자의 원천 권리 결정을 요구한다', () => {
+    const b = bundle({ reviews: [review(true)], rights_ok: true }, { artifact: artifact({ assets: [asset] }) })
+    const next = () => nextStoryAction({ slot: SLOT, bundle: b, viewer: ADMIN })
+    expect(storyRightsRows(b).map(r => r.asset)).toEqual(['source_text', 'illustration'])
+    expect(next().kind).toBe('record_rights')
+    b.rights.push({ asset: 'illustration', status: 'confirmed', decided_by: ADMIN.uid,
+      basis: '검토', evidence_ref: 'record', decided_at: '2026-10-25T03:00:00Z' })
+    expect(next().kind).toBe('attest')
+    b.validation.attested = true
+    expect(next().kind).toBe('publish')
+    expect(next().reason).toContain('삽화 1점')
+    for (const patch of [{ rights_evidence_ref: null }, { alignment: 'unverified' }]) {
+      b.version.artifact = artifact({ assets: [{ ...asset, ...patch }] })
+      expect(next().kind).toBe('resubmit_edition')
+    }
+  })
+
+  it('새 삽화에는 원서 삽화 결정을 요구하지 않고 잘못된 경로와 배치는 노출하지 않는다', () => {
+    const b = bundle({}, { artifact: artifact({ assets: [{ ...asset, origin: 'newly_produced' }] }) })
+    expect(storyRightsRows(b).map(r => r.asset)).toEqual(['source_text'])
+    expect(nextStoryAction({ slot: SLOT, bundle: b, viewer: ADMIN }).kind).toBe('submit_review')
+    for (const patch of [{ url: 'https://example.org/image' }, { sha256: 'b'.repeat(64) }, { after_paragraph: 1 }]) {
+      b.version.artifact = artifact({ assets: [{ ...asset, illustration: { ...illustration, ...patch } }] })
+      expect(readStoryArtifact(b.version.artifact).picture_count).toBe(0)
+      expect(nextStoryAction({ slot: SLOT, bundle: b, viewer: ADMIN }).kind).toBe('resubmit_edition')
+    }
   })
 
   it('발행 중 — 권리가 확인이면 철회, 아니면 권리 다시 결정', () => {

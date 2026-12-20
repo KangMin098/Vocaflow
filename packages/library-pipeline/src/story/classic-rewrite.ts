@@ -3,7 +3,7 @@
 
 import { z } from 'zod'
 
-import { LIBRARY_BOOK_SOURCES, PLACEHOLDER_RE, type EditionArtifact, type EditorialPolicy, type SourceSnapshot } from './schema'
+import { LIBRARY_BOOK_SOURCES, PLACEHOLDER_RE, SHA256_RE, type EditionArtifact, type EditorialPolicy, type SourceSnapshot } from './schema'
 import { normalizeSourceText, sourceTextSha256, TEXT_NORMALIZATION } from './text'
 import { parseSchema, validateEdition, validatePolicy, validateSnapshot, type Issue } from './validate'
 
@@ -37,11 +37,24 @@ const unitSchema = z.object({
   motivation: text.optional(),
 }).strict()
 
+// 서버가 원서에서 확인한 파일 정보와 별도로 수집한 그림별 검토 기록만 전달한다.
+const illustrationSchema = z.object({
+  unit: z.number().int().nonnegative(),
+  after: z.number().int().nonnegative(),
+  sha256: z.string().regex(SHA256_RE),
+  alt: text,
+  width: z.number().int(),
+  height: z.number().int(),
+  evidenceRef: text.optional(),
+  alignmentVerified: z.boolean().optional(),
+}).strict()
+
 const inputSchema = z.object({
   book: bookSchema,
   title: text,
   hook: text,
   units: z.array(unitSchema).min(1),
+  illustrations: z.array(illustrationSchema).optional(),
   staffId: text,
   now: z.date(),
 }).strict()
@@ -49,6 +62,8 @@ const inputSchema = z.object({
 export type ClassicRewriteBook = Omit<z.input<typeof bookSchema>, 'source'> & { source: string }
 /** 원문 문단 번호는 0부터 시작하며 양 끝을 포함한다. */
 export type ClassicRewriteUnit = z.input<typeof unitSchema>
+/** unit과 after는 각각 장면 및 장면 내 각색 문단의 0 기반 번호다. */
+export type ClassicRewriteIllustration = z.input<typeof illustrationSchema>
 export type ClassicRewriteInput = Omit<z.input<typeof inputSchema>, 'book'> & { book: ClassicRewriteBook }
 export type ClassicRewriteResult =
   | { ok: true; source: SourceSnapshot; policy: EditorialPolicy; edition: EditionArtifact }
@@ -56,18 +71,18 @@ export type ClassicRewriteResult =
 
 const key = 'easy-b1'
 
-function unverified(asset: 'source_text' | 'translation'): SourceSnapshot['rights'][number] {
+function unverified(asset: 'source_text' | 'translation' | 'illustration'): SourceSnapshot['rights'][number] {
   return {
     asset, status: 'unverified', basis: '작품과 판본별 이용 권리 확인이 필요합니다.',
     evidence_ref: null, checked_by: null, checked_at: null,
   }
 }
 
-/** 본문 해시와 원천 판본 정체를 다시 계산한다. 외부에서 권리·해시·완독 여부를 받지 않는다. */
+/** 본문 해시와 원천 판본 정체를 다시 계산한다. 그림별 검토 기록으로 원천 권리를 승인하지 않는다. */
 export function buildClassicRewrite(input: ClassicRewriteInput): ClassicRewriteResult {
   const parsed = parseSchema(inputSchema, input, 'classic')
   if (!parsed.value) return { ok: false, issues: parsed.errors }
-  const { book, title, hook, units, now, staffId } = parsed.value
+  const { book, title, hook, units, illustrations = [], now, staffId } = parsed.value
   const last = book.paragraphs.length - 1
   const issues: Issue[] = []
   let next = 0
@@ -83,6 +98,15 @@ export function buildClassicRewrite(input: ClassicRewriteInput): ClassicRewriteR
   if (next !== last + 1) {
     issues.push({ code: 'alignment_gap', path: 'classic.units', message: '마지막 원문 문단까지 연결하세요.' })
   }
+  illustrations.forEach(({ unit, after }, i) => {
+    const previous = illustrations[i - 1]
+    const path = `classic.illustrations[${i}]`
+    if (!units[unit]?.paragraphs[after]) {
+      issues.push({ code: 'asset_position_invalid', path, message: '그림을 표시할 장면과 각색 문단을 확인하세요.' })
+    } else if (previous && (unit < previous.unit || (unit === previous.unit && after <= previous.after))) {
+      issues.push({ code: 'asset_order_invalid', path, message: '장면과 문단 순서대로 한 문단에 한 점씩 연결하세요.' })
+    }
+  })
   if (issues.length) return { ok: false, issues }
 
   const sourceText = book.paragraphs.join('\n\n')
@@ -104,7 +128,11 @@ export function buildClassicRewrite(input: ClassicRewriteInput): ClassicRewriteR
     coverage_note: '서가에서 불러온 원문 문단 전체를 사용했습니다. 원작 전권 수록 여부는 별도로 확인합니다.',
     text: sourceText,
     text_sha256: sourceTextSha256(sourceText),
-    rights: [unverified('source_text'), ...(book.originalLanguage === 'en' ? [] : [unverified('translation')])],
+    rights: [
+      unverified('source_text'),
+      ...(book.originalLanguage === 'en' ? [] : [unverified('translation')]),
+      ...(illustrations.length ? [unverified('illustration')] : []),
+    ],
   }
   const checkedSource = validateSnapshot(snapshot, now)
   if (!checkedSource.value) return { ok: false, issues: checkedSource.errors }
@@ -176,7 +204,20 @@ export function buildClassicRewrite(input: ClassicRewriteInput): ClassicRewriteR
       unit_ids: [scenes[i]!.unit_id], source_anchors: boundaries[i]!,
       rationale: u.rationale, sensitive_ref: null, learner_note: null,
     })),
-    activities: [], assets: [],
+    activities: [],
+    assets: illustrations.map(({ unit, after, sha256, alt, width, height, evidenceRef, alignmentVerified }, i) => ({
+      asset_id: `illustration-${i + 1}`,
+      kind: 'illustration',
+      origin: 'inherited_from_source',
+      unit_ids: [scenes[unit]!.unit_id],
+      rights_status: evidenceRef ? 'confirmed' : 'unverified',
+      rights_evidence_ref: evidenceRef ?? null,
+      alignment: alignmentVerified === true ? 'verified' : 'unverified',
+      illustration: {
+        url: `/reading-illustrations/${sha256}.webp`, sha256, alt_ko: alt, width, height,
+        role: 'scene', after_paragraph: after, character_ids: [], stage: scenes[unit]!.unit_id,
+      },
+    })),
   }
   const checked = validateEdition(edition, { source, policy: context, task_id: taskId, edition_key: key })
   if (!checked.value) return { ok: false, issues: checked.errors }

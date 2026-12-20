@@ -15,6 +15,7 @@
 // 발행은 이 증인과 별개로 쿠키 세션의 story_admin_publish 가 하며, 그 사이의 검수 · 권리 변경은 DB 가 다시 막는다.
 
 import 'server-only'
+import { matchesClassicArt } from './classic-art'
 
 import { buildValidationAttestation, type AttestationResult } from '@vocaflow/library-pipeline/story'
 
@@ -62,6 +63,13 @@ export async function attestStoryValidation(deps: StoryWitnessDeps, editionVersi
   const build = deps.buildAttestation ?? buildValidationAttestation
   const result = build({ validationInput, now: deps.now() })
   if (!result.ok) return failStory('validation_failed', result.stage, toIssues(result.errors))
+  // 관리자 파일 업로드를 거치지 않고 RPC로 제출된 판도 저장된 원서와 다시 대조한다.
+  const { artifact, snapshot } = validationInput
+  if (isRecord(artifact) && Array.isArray(artifact.assets)) {
+    const bookId = isRecord(snapshot) && isRecord(snapshot.edition) && snapshot.edition.source_kind === 'library_book' &&
+      typeof snapshot.edition.library_book_id === 'string' ? snapshot.edition.library_book_id : null
+    if (!matchesClassicArt(bookId, artifact.assets)) return failStory('assets_not_supported', 'edition')
+  }
 
   const res = await callStoryRpc(service, 'story_service_attest_validation', {
     p_edition_version_id: editionVersionId,

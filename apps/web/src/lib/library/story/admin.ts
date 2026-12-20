@@ -15,6 +15,7 @@
 // 로그 · 텔레메트리를 남기지 않는다(본문 · id · URL 이 새지 않게).
 
 import 'server-only'
+import { classicArtUrl, matchesClassicArt } from './classic-art'
 
 import {
   decideEdition,
@@ -412,8 +413,10 @@ export function evaluateCandidate(json: UploadJson, now: Date): CandidateEvaluat
           plan_status: decision.status,
           plan_reasons: decision.reasons.map((x) => ({ code: x.code, blocks: x.blocks, message: x.message })),
         }
-        if (r.value.edition.assets.some((asset) => asset.kind !== 'illustration' || asset.origin !== 'newly_produced' || !asset.illustration)) {
-          const issue = { code: 'assets_not_supported', path: 'edition.assets', message: '검증된 새 삽화만 지원한다 — 오디오·퀴즈·상속 자산은 발행할 수 없다' }
+        const assets = r.value.edition.assets
+        if (assets.some(asset => asset.kind !== 'illustration' || !asset.illustration) ||
+          !matchesClassicArt(source.snapshot.edition.source_kind === 'library_book' ? source.snapshot.edition.library_book_id : null, assets)) {
+          const issue = { code: 'assets_not_supported', path: 'edition.assets', message: '검증된 새 삽화 또는 이 원서의 검수 목록과 일치하는 원화만 지원합니다.' }
           issues.push(issue)
           block('assets_not_supported', 'edition', [issue])
         }
@@ -680,7 +683,15 @@ export async function loadStoryBundle(deps: StoryDeps, editionVersionId: unknown
   if (!res.ok) return res
   const bundle = parseStoryBundle(res.data)
   if (!bundle || bundle.version.id !== editionVersionId) return unexpected()
-  return success(auth.viewer, { ...bundle, prospective_release_key: prospectiveReleaseKey(bundle) })
+  const urls: Record<string, string> = {}
+  const assets = bundle.version.artifact.assets
+  if (Array.isArray(assets)) for (const asset of assets) {
+    if (asset?.origin !== 'inherited_from_source') continue
+    const hash = asset.illustration?.sha256
+    const url = classicArtUrl(hash)
+    if (url) urls[`/reading-illustrations/${hash}.webp`] = url
+  }
+  return success(auth.viewer, { ...bundle, ...(Object.keys(urls).length ? { inheritedUrls: urls } : {}), prospective_release_key: prospectiveReleaseKey(bundle) })
 }
 
 const BINDING_FIELD_LABEL: Readonly<Record<string, string>> = {

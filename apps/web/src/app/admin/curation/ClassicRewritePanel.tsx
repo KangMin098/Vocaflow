@@ -2,6 +2,7 @@
 'use client'
 
 import { useState } from 'react'
+import { ClassicReaderPreview } from './ClassicReaderPreview'
 import type { ClassicSource } from '@/lib/library/story/classic-source'
 import { STORY_UPLOAD_MAX_BYTES } from '@/lib/library/story/types'
 import { openClassicAction, prepareClassicAction } from './classic-actions'
@@ -25,9 +26,13 @@ export function ClassicRewritePanel({ disabled, onPrepare }: { disabled: boolean
   const [json, setJson] = useState('')
   const [scene, setScene] = useState(0)
   const [busy, setBusy] = useState(false)
+  const [evidence, setEvidence] = useState('')
+  const [aligned, setAligned] = useState(false)
   const [message, setMessage] = useState('')
   const [files, setFiles] = useState<Record<keyof Files, string>>()
   const change = (text: string) => {
+    setAligned(false)
+    setEvidence('')
     setJson(text)
     setFiles(undefined)
     setMessage('')
@@ -70,7 +75,7 @@ export function ClassicRewritePanel({ disabled, onPrepare }: { disabled: boolean
     if (!source || !draft || issue) return
     const input = JSON.stringify(draft)
     if (new Blob([input]).size > STORY_UPLOAD_MAX_BYTES) return setMessage('초안이 전송 한도를 초과했습니다.')
-    const result = await prepareClassicAction(source.bookId, input)
+    const result = await prepareClassicAction(source.bookId, input, { evidenceRef: evidence, aligned })
     if (!result.files) return setMessage(result.error)
     setFiles(result.files)
     setMessage('후보 파일을 만들었습니다. 아래 검사로 넘기면 이전 파일 선택을 교체합니다.')
@@ -164,15 +169,26 @@ export function ClassicRewritePanel({ disabled, onPrepare }: { disabled: boolean
             <p>독자의 예상 · {current.reader_expectation}</p>
           </>}
           {issue && <p role="alert">{issue}</p>}
-          <p>원화 위치는 초안에 보존됩니다. 기존 판본 등록은 본문만 받습니다. 삽화 재사용 권리와 발행 검증은 별도입니다.</p>
+          {source.illustrations.length > 0 && <>
+            <p>검수 목록에 등록된 원화가 판본에 포함됩니다. 근거가 없으면 비워 두고 미리보기만 확인하세요. 발행에는 그림별 검증과 별도 관리자 권리 결정이 필요합니다.</p>
+            <label>전 삽화 재사용을 허용하는 근거 문서 번호 또는 경로
+              <input maxLength={500} className={control + ' block w-full'} value={evidence}
+                onChange={e => { setEvidence(e.target.value); setFiles(undefined); setMessage('') }} />
+            </label>
+            <label className="flex min-h-11 items-center gap-2">
+              <input type="checkbox" checked={aligned} onChange={e => { setAligned(e.target.checked); setFiles(undefined); setMessage('') }} />
+              모든 원화의 인물·사건·공개 위치를 각색본과 직접 대조했습니다
+            </label>
+          </>}
           <button type="button" className={control} disabled={!draft || !!issue} onClick={() => void run(prepare)}>원서 재확인 및 후보 파일 만들기</button>
           {files && <div className="flex flex-wrap gap-2">
+            <ClassicReaderPreview edition={JSON.parse(files.edition)} urls={source.illustrations.map(pic => pic.imageUrl)} />
             {(['source', 'policy', 'edition'] as const).map(k => <button key={k} type="button" className={control} onClick={() => save(k + '.json', files[k])}>{k} 저장</button>)}
             <button type="button" className={control} onClick={() => {
               const file = (k: keyof Files) => new File([files[k]], k + '.json', { type: 'application/json' })
               onPrepare({ source: file('source'), policy: file('policy'), edition: file('edition') })
-              setMessage('본문 후보를 아래에 넣었습니다. 파일 검사를 눌러 확인하세요.')
-            }}>본문 후보를 파일 검사로 넘기기</button>
+              setMessage('판본 후보를 아래에 넣었습니다. 파일 검사를 눌러 확인하세요.')
+            }}>판본 후보를 파일 검사로 넘기기</button>
           </div>}
         </>}
         <p role="status" className="whitespace-pre-line">{busy ? '확인 중…' : message}</p>

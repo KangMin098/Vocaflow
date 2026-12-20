@@ -10,7 +10,8 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { readerWebpEvidence } from '@/lib/reader/__tests__/reader-delivery-evidence'
 
 import {
   STORY_LEARNER_MESSAGES,
@@ -331,6 +332,21 @@ function reader(f: Fake, unitParam: string | string[] | undefined = undefined, r
 }
 
 describe('source caption reader media boundary', () => {
+  it('허가된 회차만 원서의 720 WebP로 연결하고 접근 철회 시 본문도 숨긴다', async () => {
+    const hash = readerWebpEvidence('/reading-illustrations/a-christmas-carol/ch01-p01', 720).sha256
+    const image = { asset_id: 'illustration-1', url: '/reading-illustrations/' + hash + '.webp',
+      sha256: hash, alt_ko: '겨울 거리', width: 720, height: 1080, role: 'scene', after_paragraph: 0 }
+    vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co')
+    try {
+      const f = fake({ rpc: { story_unit_media: () => ok({ release_key: RK, unit_index: 1,
+        format: null, fps: null, attribution: null, cues: [], illustrations: [image] }) } })
+      expect(await reader(f, '1')).toMatchObject({ status: 'ready', unit: { media: {
+        illustrations: [{ sha256: hash, url: expect.stringMatching(/^https:\/\/example\.supabase\.co\/.+-720\.webp$/) }],
+      } } })
+      const revoked = fake({ rpc: { story_unit_media: () => dbError('story:release_unavailable') } })
+      expect((await reader(revoked, '1')).status).toBe('unavailable')
+    } finally { vi.unstubAllEnvs() }
+  })
   const captionText = '[man] Who was there?\n\n[thunder rumbling]'
   const original = { kind: 'source_reader', coverage: 'excerpt', completion_label: 'adapted_partial', counts_as_work_completion: false }
   function media(unitIndex = 1) {

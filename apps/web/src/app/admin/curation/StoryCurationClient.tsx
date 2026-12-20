@@ -79,6 +79,7 @@ import {
   type StoryActionKind,
   type StoryUploadSlot,
   type ViewChange,
+  type ViewUnit,
 } from './story-view'
 import styles from './story-curation.module.css'
 import { StoryBatchPanel, StoryMeasurementPanel, StoryProductionBoard, StoryReaderReview, StorySeriesPanel } from './StoryOperations'
@@ -722,12 +723,35 @@ function ChangeItem({ change }: { change: ViewChange }) {
   )
 }
 
+function ReviewParagraphs({ unit, urls }: { unit: ViewUnit; urls?: Record<string, string> }) {
+  const pictures = (after: number) => unit.pictures.filter(p => p.after === after).map((picture, i) => (
+    <figure className="my-3" key={i}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- 해시로 검증한 로컬 원화의 실제 배치를 검수한다. */}
+      <img src={urls?.[picture.url] ?? picture.url} alt={picture.alt} className="h-auto w-full" loading="lazy" />
+      <figcaption className={HINT}>
+        {picture.inherited ? '원서 삽화' : '새 삽화'} · {after < 0 ? '첫 문단 앞' : `${after + 1}번째 문단 뒤`} · {picture.alt}
+        <br />
+        {picture.aligned ? '배치 확인' : '배치 미확인'} · 그림별 권리 근거 {picture.evidence ?? '미확인'}
+      </figcaption>
+    </figure>
+  ))
+  return <>
+    {pictures(-1)}
+    {unit.text.split('\n\n').map((paragraph, i) => (
+      <div key={i}>
+        <p lang="en" className={`${styles.english} text-[15px] text-[var(--t1)]`}>{paragraph}</p>
+        {pictures(i)}
+      </div>
+    ))}
+  </>
+}
+
 export function StoryComparisonView({
   bundle,
   unitId,
   onSelectUnit,
 }: {
-  bundle: Pick<StoryBundle, 'source' | 'version'>
+  bundle: Pick<StoryBundle, 'source' | 'version' | 'inheritedUrls'>
   unitId: string | null
   onSelectUnit: (unitId: string) => void
 }) {
@@ -794,9 +818,7 @@ export function StoryComparisonView({
                 <h5 className={H4}>
                   판본 · {comparison.unit.order}. {comparison.unit.title ?? comparison.unit.unit_id}
                 </h5>
-                <p lang="en" className={`${styles.english} text-[15px] text-[var(--t1)]`}>
-                  {comparison.unit.text}
-                </p>
+                <ReviewParagraphs unit={comparison.unit} urls={bundle.inheritedUrls} />
                 {comparison.unit.preserves.length > 0 && (
                   <p className={HINT}>
                     보존 요소 · <span className={styles.mono}>{comparison.unit.preserves.join(', ')}</span>
@@ -980,7 +1002,10 @@ export function StoryBundleStatus({ bundle, viewer }: { bundle: StoryBundle; vie
         </section>
 
         <section aria-label="권리" className="flex min-w-0 flex-col gap-2 border-t border-[var(--bd)] pt-3">
-          <h5 className={H4}>권리 · {bundle.rights_ok ? '필요 권리 모두 확인' : '확인 안 된 권리 있음'}</h5>
+          <h5 className={H4}>권리 · {bundle.rights_ok && !rights.some(r => r.asset === 'illustration' && !r.confirmed) ? '필요 권리 모두 확인' : '확인 안 된 권리 있음'}</h5>
+          {artifact.picture_count > 0 && <p className={HINT}>
+            삽화 {artifact.picture_count}점 중 원서 삽화 {artifact.inherited_count}점 · 그림별 권리 근거나 배치 미확인 {artifact.pending_pictures}점
+          </p>}
           <ul className="flex flex-col gap-2">
             {rights.map((row) => (
               <li key={row.asset} className="flex min-w-0 flex-col gap-0.5 text-[13px]">
@@ -1072,7 +1097,6 @@ export function StoryBundleStatus({ bundle, viewer }: { bundle: StoryBundle; vie
 
 // ── 행동 ───────────────────────────────────────────────────────────────────
 
-const TEXT_ONLY_NOTE = '텍스트 판본만 발행합니다 — 오디오 · 삽화 자산과 그 권리는 지원하지 않습니다.'
 
 export function StoryBundleView({
   slot,
@@ -1104,7 +1128,7 @@ export function StoryBundleView({
   // 입력값 — 실패해도 남긴다(성공한 폼만 비운다).
   const [reviewFile, setReviewFile] = useState<File | null>(null)
   const [reviewKey, setReviewKey] = useState(0)
-  const [rightsAsset, setRightsAsset] = useState<'source_text' | 'translation'>('source_text')
+  const [rightsAsset, setRightsAsset] = useState<'source_text' | 'translation' | 'illustration'>('source_text')
   const [rightsStatus, setRightsStatus] = useState<StoryRightsStatus>('confirmed')
   const [rightsBasis, setRightsBasis] = useState('')
   const [rightsEvidence, setRightsEvidence] = useState('')
@@ -1117,6 +1141,8 @@ export function StoryBundleView({
   const submittedByViewer = viewer !== null && viewer.uid === bundle.version.submitted_by
   const live = bundle.releases.find((release) => !release.withdrawn_at) ?? null
   const required = storyRightsRows(bundle).map((row) => row.asset)
+  const artifact = readStoryArtifact(bundle.version.artifact)
+  const selectable = required.includes('illustration') ? [...STORY_TEXT_RIGHTS_ASSETS, 'illustration'] as const : STORY_TEXT_RIGHTS_ASSETS
   const busy = pending !== null
 
   async function perform<T>(kind: StoryActionKind, label: string, run: () => Promise<StoryResult<T>>, success: (data: T) => string, after?: () => void) {
@@ -1157,6 +1183,7 @@ export function StoryBundleView({
   }
 
   const submitRights = () => {
+    if (rightsAsset === 'illustration' && !required.includes('illustration')) return setRightsError('이 판본에는 원서 삽화가 없습니다.')
     const basis = rightsBasis.trim()
     const evidence = rightsEvidence.trim()
     if (!basis) return setRightsError('근거를 적으세요.')
@@ -1271,14 +1298,19 @@ export function StoryBundleView({
         <fieldset className="flex flex-col gap-1">
           <legend className={LABEL}>자산</legend>
           <div className="flex flex-wrap gap-x-4">
-            {STORY_TEXT_RIGHTS_ASSETS.map((asset) => (
+            {selectable.map((asset) => (
               <label key={asset} className="inline-flex min-h-11 items-center gap-2 text-sm break-keep">
                 <input
                   type="radio"
                   name={`${formId}-asset`}
                   value={asset}
                   checked={rightsAsset === asset}
-                  onChange={() => setRightsAsset(asset)}
+                  onChange={() => {
+                    setRightsAsset(asset)
+                    setRightsBasis('')
+                    setRightsEvidence('')
+                    setRightsError(null)
+                  }}
                   disabled={busy}
                   className={`h-4 w-4 ${FOCUS}`}
                 />
@@ -1359,7 +1391,13 @@ export function StoryBundleView({
     ),
     publish: (
       <div className="flex flex-col gap-2">
-        <p className="text-[13px] text-[var(--t1)] break-keep">{TEXT_ONLY_NOTE}</p>
+        <p className="text-[13px] text-[var(--t1)] break-keep">
+          {artifact.asset_count !== artifact.picture_count || artifact.pending_pictures
+            ? '자산 정보와 각 그림의 권리 근거·배치를 확인한 뒤 수정한 판본을 다시 제출하세요.'
+            : artifact.picture_count
+              ? `본문과 삽화 ${artifact.picture_count}점을 발행합니다. 그림별 권리 근거와 공개 위치를 대조하세요.`
+              : '이 판본에는 본문만 포함됩니다.'}
+        </p>
         {!isAdmin ? (
           <p className={HINT}>발행은 admin 전용입니다.</p>
         ) : submittedByViewer ? (
@@ -1445,7 +1483,6 @@ export function StoryBundleView({
       : (['submit_review', 'record_rights', 'attest', 'publish', 'resubmit_edition'] as StoryActionKind[])
   ).filter((kind) => next.kind !== 'reload_latest' && kind !== next.kind && forms[kind])
 
-  const artifact = readStoryArtifact(bundle.version.artifact)
   const meta = metaRecord(bundle.source.meta)
   const workTitle = metaText(metaRecord(meta.work).title)
 

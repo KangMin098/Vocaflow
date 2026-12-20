@@ -81,6 +81,7 @@ export interface StorySlotRow {
 
 /** public.story_admin_get_bundle(version) 응답. */
 export interface StoryBundle {
+  inheritedUrls?: Record<string, string>
   source: {
     id: string
     meta: Record<string, unknown>

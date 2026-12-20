@@ -235,6 +235,29 @@ describe('번들 — 비교 · 상태 · 다음 작업', () => {
     expect(markup).not.toMatch(/오디오 \(|삽화 \(/)
   })
 
+  it('원서 삽화는 해당 문단 뒤에 표시하고 관리자 권리 결정에 추가한다', () => {
+    const b = bundle({ reviews: [goodReview] })
+    const sha256 = 'a'.repeat(64)
+    const url = `/reading-illustrations/${sha256}.webp`
+    b.version.artifact.assets = [{
+      kind: 'illustration', origin: 'inherited_from_source', unit_ids: ['u-cold'],
+      rights_status: 'confirmed', rights_evidence_ref: 'proof-1', alignment: 'verified',
+      illustration: { sha256, url, alt_ko: '창문에 서리가 내렸다.', after_paragraph: 0 },
+    }]
+    const render = (viewer: StoryViewer) => html(createElement(StoryBundleView, {
+      slot: SLOT, bundle: b, viewer, onRefresh: noop, onOpenFiles: () => {},
+    }))
+    const admin = render(ADMIN)
+    expect(admin).toContain(`src="${url}"`)
+    expect(admin).toContain('alt="창문에 서리가 내렸다."')
+    expect(admin.indexOf('It was cold.')).toBeGreaterThan(-1)
+    expect(admin.indexOf('It was cold.')).toBeLessThan(admin.indexOf(`src="${url}"`))
+    expect(text(admin)).toContain('삽화 (필요)')
+    expect(text(admin)).toContain('원서 삽화 1점')
+    expect(text(admin)).toContain('본문과 삽화 1점을 발행합니다.')
+    expect(render(CURATOR)).not.toContain('value="illustration"')
+  })
+
   it('다 갖추면 admin 발행 — 텍스트 판본 안내가 발행 옆에 있다', () => {
     const ready = bundle({
       reviews: [goodReview],
@@ -243,7 +266,7 @@ describe('번들 — 비교 · 상태 · 다음 작업', () => {
     })
     const markup = text(html(createElement(StoryBundleView, { slot: SLOT, bundle: ready, viewer: ADMIN, onRefresh: noop, onOpenFiles: () => {} })))
     expect(markup).toContain('admin 발행')
-    expect(markup).toContain('텍스트 판본만 발행합니다')
+    expect(markup).toContain('이 판본에는 본문만 포함됩니다.')
   })
 
   it('옛 판의 살아 있는 발행본은 자리 단위로 말하고 철회 대상 키를 그대로 보인다', () => {

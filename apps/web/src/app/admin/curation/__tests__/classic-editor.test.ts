@@ -5,6 +5,9 @@ import type { ClassicSource } from '@/lib/library/story/classic-source'
 import { openClassicAction, prepareClassicAction } from '../classic-actions'
 import { CAROL_ID, classicTemplate, placementError, type ClassicDraft } from '../classic-editor'
 import pilot from '../carol-draft.json'
+import { readerWebpEvidence } from '@/lib/reader/__tests__/reader-delivery-evidence'
+import manifest from '@/lib/reader/books/a-christmas-carol.json'
+import { classicArtUrl } from '@/lib/library/story/classic-art'
 
 const mock = vi.hoisted(() => ({ load: vi.fn(), user: vi.fn() }))
 vi.mock('@/lib/library/story/classic-source', () => ({ loadClassicSource: mock.load }))
@@ -72,7 +75,8 @@ it('그림 누락, 교체, 선공개, 잘못된 문구와 순서를 거부한다
 })
 
 it('실제 후보 파일 검사까지 연결하며 삽화 권리를 자동 부여하지 않는다', async () => {
-  const result = await prepareClassicAction(CAROL_ID, JSON.stringify(filled()))
+  mock.load.mockResolvedValue({ ...source, illustrations: [] })
+  const result = await prepareClassicAction(CAROL_ID, JSON.stringify({ ...filled(), placements: [] }))
   if (!result.files) throw new Error(result.error)
   const form = new FormData()
   for (const [name, text] of Object.entries(result.files)) form.append(name, new Blob([text]), name + '.json')
@@ -80,6 +84,47 @@ it('실제 후보 파일 검사까지 연결하며 삽화 권리를 자동 부�
   if (!checked.ok) throw new Error(checked.code)
   expect(checked.data.importable).toBe(true)
   expect(JSON.parse(result.files.edition).assets).toEqual([])
+})
+
+it('원서 검수 목록에 없는 그림은 후보로 만들지 않는다', async () => {
+  expect((await prepareClassicAction(CAROL_ID, JSON.stringify(filled()))).error).toBeTruthy()
+})
+
+it('원화 48점을 서버에서 연결하고 파일 검사에서 원화 교체를 거부한다', async () => {
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://example.supabase.co')
+  try {
+    const book = {
+      ...source, sourceHash: pilot.sourceHash,
+      chapters: manifest.chapters.map(ch => ({
+        chapterIndex: ch.chapter, sourceHash: ch.sourceHash, title: null, sourceUrl: null,
+        paragraphs: Array.from({ length: [173, 151, 148, 166, 71][ch.chapter - 1]! }, (_, i) => 'Chapter ' + ch.chapter + ' paragraph ' + i),
+      })),
+      illustrations: manifest.chapters.flatMap(ch => ch.pages.map(page => {
+        const sha = readerWebpEvidence(page.imageBase, 720).sha256
+        const imageUrl = classicArtUrl(sha)!
+        const placement = pilot.placements.find(p => p.chapterIndex === ch.chapter && p.pageNumber === page.number)!
+        return { chapterIndex: ch.chapter, pageNumber: page.number, imageUrl, imageBase: imageUrl.replace('-720.webp', ''),
+          alt: page.alt, clueParagraph: pilot.units[placement.unit]!.first_paragraph - [0,173,324,472,638][ch.chapter - 1]! }
+      })),
+    }
+    mock.load.mockResolvedValue(book)
+    const { files, error } = await prepareClassicAction(CAROL_ID, JSON.stringify(pilot))
+    if (!files) throw new Error(error)
+    const edition = JSON.parse(files.edition)
+    expect(edition.assets).toHaveLength(48)
+    expect(edition.assets[0]).toMatchObject({ origin: 'inherited_from_source', rights_status: 'unverified', alignment: 'unverified' })
+    const inspect = async () => {
+      const form = new FormData()
+      for (const [name, text] of Object.entries(files)) form.append(name, new Blob([text]), name + '.json')
+      const result = await checkStoryCandidate({ client, now: () => new Date(JSON.parse(files.source).captured_at) }, form)
+      if (!result.ok) throw new Error(result.code)
+      return result.data
+    }
+    expect((await inspect()).importable).toBe(true)
+    edition.assets[0].illustration.alt_ko = '다른 그림'
+    files.edition = JSON.stringify(edition)
+    expect((await inspect()).importable).toBe(false)
+  } finally { vi.unstubAllEnvs() }
 })
 
 it('캐럴 시안의 모든 원화가 해당 장면의 공개 문구와 연결된다', () => {

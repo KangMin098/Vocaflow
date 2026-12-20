@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { buildClassicRewrite, type ClassicRewriteInput } from './classic-rewrite'
+import { decideEdition } from './plan'
 import { validateEdition, validatePolicy, validateSnapshot } from './validate'
 
 function input(): ClassicRewriteInput {
@@ -70,6 +71,86 @@ describe('classic rewrite admin files', () => {
     expect(build(data).source.rights).toMatchObject([
       { asset: 'source_text', status: 'unverified' }, { asset: 'translation', status: 'unverified' },
     ])
+  })
+
+  const picture = { unit: 0, after: 1, sha256: 'a'.repeat(64), alt: '아이가 연을 쫓아간다.', width: 720, height: 480 }
+
+  it('places all 48 inherited pictures after the chosen paragraphs without approving source or edition rights', () => {
+    const data = input()
+    data.units[0]!.paragraphs = Array.from({ length: 47 }, (_, n) => `The kite rose higher. Flight ${n + 1}.`)
+    data.illustrations = Array.from({ length: 48 }, (_, n) => ({
+      ...picture, unit: n === 47 ? 1 : 0, after: n === 47 ? 0 : n, sha256: n.toString(16).padStart(64, '0'),
+    }))
+    const result = build(data)
+    expect(result.source.rights.map(r => [r.asset, r.status])).toEqual([
+      ['source_text', 'unverified'], ['illustration', 'unverified'],
+    ])
+    expect(result.edition.assets).toHaveLength(48)
+    data.illustrations.forEach(({ unit, after, sha256 }, i) => {
+      const scene = result.edition.units[unit]!
+      expect(result.edition.assets[i]).toMatchObject({
+        asset_id: `illustration-${i + 1}`, kind: 'illustration', origin: 'inherited_from_source',
+        unit_ids: [scene.unit_id], rights_status: 'unverified', rights_evidence_ref: null, alignment: 'unverified',
+        illustration: { sha256, url: `/reading-illustrations/${sha256}.webp`, after_paragraph: after,
+          alt_ko: picture.alt, width: 720, height: 480, role: 'scene' },
+      })
+      expect(scene.source_anchors[0]!.paragraph).toBe(data.units[unit]!.first_paragraph)
+    })
+    const source = validateSnapshot(result.source, data.now).value!
+    const policy = validatePolicy(result.policy, source).value!
+    const ctx = { source, policy, edition_key: 'easy-b1', task_id: result.edition.task_id }
+    const edition = validateEdition(result.edition, ctx).value!
+    const decision = decideEdition({ ...ctx, edition, edition_state: 'valid', reviews: [] })
+    expect(decision.release).toBeNull()
+    expect(decision.reasons.map(r => r.code)).toEqual(expect.arrayContaining([
+      'asset_rights_unconfirmed:illustration-1', 'asset_source_rights_unconfirmed:illustration-48',
+      'asset_alignment_unverified:illustration-48',
+    ]))
+  })
+
+  it.each([
+    { unit: -1 }, { unit: 2 }, { after: -1 }, { after: 2 }, { after: 0.5 },
+    { sha256: 'not-a-hash' }, { alt: ' ' }, { width: 0 }, { height: 4097 },
+    { url: '/custom.webp' }, { alignment: 'verified' }, { rights_status: 'confirmed' },
+    { evidenceRef: '  ' }, { alignmentVerified: 'true' },
+  ])('refuses invalid or untrusted picture metadata %o', patch => {
+    const data = input()
+    data.illustrations = [{ ...picture }]
+    Object.assign(data.illustrations[0]!, patch)
+    expect(buildClassicRewrite(data).ok).toBe(false)
+  })
+
+  it('binds individual rights evidence and alignment independently while source and review gates stay closed', () => {
+    const data = input()
+    data.illustrations = [
+      { ...picture, after: 0, evidenceRef: '  proof-1  ' },
+      { ...picture, alignmentVerified: true },
+      { ...picture, unit: 1, after: 0, evidenceRef: 'proof-3', alignmentVerified: true },
+    ]
+    const result = build(data)
+    expect(result.edition.assets).toMatchObject([
+      { rights_status: 'confirmed', rights_evidence_ref: 'proof-1', alignment: 'unverified' },
+      { rights_status: 'unverified', rights_evidence_ref: null, alignment: 'verified' },
+      { rights_status: 'confirmed', rights_evidence_ref: 'proof-3', alignment: 'verified' },
+    ])
+    const source = validateSnapshot(result.source, data.now).value!
+    const policy = validatePolicy(result.policy, source).value!
+    const ctx = { source, policy, edition_key: 'easy-b1', task_id: result.edition.task_id }
+    const edition = validateEdition(result.edition, ctx).value!
+    const decision = decideEdition({ ...ctx, edition, edition_state: 'valid', reviews: [] })
+    expect(decision.release).toBeNull()
+    expect(decision.reasons.map(r => r.code)).toEqual(expect.arrayContaining([
+      'asset_alignment_unverified:illustration-1', 'asset_rights_unconfirmed:illustration-2',
+      'asset_source_rights_unconfirmed:illustration-3', 'review_missing',
+    ]))
+  })
+
+  it('rejects repeated or backwards placements, and preserves text-only output when pictures are absent', () => {
+    for (const after of [0, 1]) {
+      expect(buildClassicRewrite({ ...input(), illustrations: [picture, { ...picture, after }] }))
+        .toMatchObject({ ok: false, issues: [{ code: 'asset_order_invalid' }] })
+    }
+    expect(build({ ...input(), illustrations: [] })).toEqual(build())
   })
 
   it('retains every source paragraph in the edition but avoids repeating the entire book in review records', () => {

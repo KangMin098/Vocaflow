@@ -4,6 +4,7 @@
 import { buildClassicRewrite } from '@vocaflow/library-pipeline/story'
 import { requireStoryStaff, type StoryRpcClient } from '@/lib/library/story/admin'
 import { loadClassicSource } from '@/lib/library/story/classic-source'
+import { resolveClassicArt } from '@/lib/library/story/classic-art'
 import { STORY_UPLOAD_MAX_BYTES } from '@/lib/library/story/types'
 import { createClient } from '@/lib/supabase/server'
 import { CAROL_ID, placementError, type ClassicDraft } from './classic-editor'
@@ -29,7 +30,7 @@ export async function openClassicAction(id: string) {
   }
 }
 
-export async function prepareClassicAction(id: string, json: string) {
+export async function prepareClassicAction(id: string, json: string, review?: { evidenceRef: string; aligned: boolean }) {
   try {
     if (typeof json !== 'string' || Buffer.byteLength(json) > STORY_UPLOAD_MAX_BYTES)
       return { error: '초안 파일 용량을 확인하세요.' } as const
@@ -39,6 +40,11 @@ export async function prepareClassicAction(id: string, json: string) {
     const draft: ClassicDraft = JSON.parse(json)
     const error = placementError(source, draft)
     if (error) return { error } as const
+    if (review && (typeof review.evidenceRef !== 'string' || review.evidenceRef.length > 500 || typeof review.aligned !== 'boolean'))
+      return { error: '삽화 검토 입력을 확인하세요.' } as const
+    const illustrations = resolveClassicArt(source, draft.placements).map(pic => ({
+      ...pic, evidenceRef: review?.evidenceRef.trim() || undefined, alignmentVerified: review?.aligned === true,
+    }))
     const result = buildClassicRewrite({
       book: {
         bookId: source.bookId, source: source.source, sourceId: source.sourceId ?? '',
@@ -46,7 +52,7 @@ export async function prepareClassicAction(id: string, json: string) {
         revision: source.sourceHash, paragraphs: source.chapters.flatMap(ch => ch.paragraphs),
         originalLanguage: draft.originalLanguage, translator: draft.translator,
       },
-      title: draft.title, hook: draft.hook, units: draft.units, staffId, now: new Date(),
+      title: draft.title, hook: draft.hook, units: draft.units, illustrations, staffId, now: new Date(),
     })
     if (!result.ok) return { error: result.issues.slice(0, 3).map(i => i.path + ' · ' + i.message).join('\n') } as const
     const files = {
