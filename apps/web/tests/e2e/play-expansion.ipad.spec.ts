@@ -732,7 +732,7 @@ test('landscape growth screen: few first-view controls and no Korean text', asyn
   await page.screenshot({ path: info.outputPath('growth.png') })
   console.log('GROWTH', JSON.stringify({ controls: controls.length, list: controls, korean: korean.length, sample: korean.slice(0, 60) }))
   // 첫 화면 조작 — 한 칸(갤럭시탭): 9 → 4(누를 수 없는 방울·0개 아이템 정리) · 두 칸(iPad 1194): 오른쪽 동료 패널 포함 18 기준선(회귀만 막는다)
-  expect(controls.length).toBeLessThanOrEqual(/ipad/.test(info.project.name) ? 18 : 4)
+  expect(controls.length).toBeLessThanOrEqual(/ipad/.test(info.project.name) ? 17 : 4)
   expect(korean).toEqual([])
 })
 test('landscape child screens show no Korean text', async ({ page }, info) => {

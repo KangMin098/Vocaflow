@@ -130,6 +130,8 @@
   .kids-root .kids-home.play-board .play-tile-title small {font:800 clamp(15px,1.6vw,23px) system-ui;opacity:1}
   .kids-root .kids-home.play-board .play-tile-mark {opacity:.72;width:clamp(48px,4.6vw,64px);height:clamp(48px,4.6vw,64px);stroke-width:2.4}
   .kids-root .play-tree-orbs li[hidden] {display:none}
+  /* Two-column hub: the buddy stage sits beside the tree, so the tree scene drops its copy of the same pet (one pet, one tap target). */
+  .kids-root .play-hub:has(.play-hub-tabs):has(.play-buddy-stage) .play-tree-stage-box .play-companion-pet {display:none}
   /* Every activity kind gets a themed scene, grouped by skill family (listen, letters, say, read, write, word games). */
   .kids-root .kids-course:is([data-scene="listen-color"],[data-scene="listen-story"],[data-scene="sound-compare"],[data-scene="rhyme-match"],[data-scene="listen-find"],[data-scene="listen-move"],[data-scene="listen-order"]) {background:url(/kids/scene/listen-stump.webp) center 70%/cover no-repeat #43b8f0}
   .kids-root .kids-course:is([data-scene="letter-tiles"],[data-scene="missing-letter"],[data-scene="spell-pick"],[data-scene="word-change"]) {background:url(/kids/scene/letter-raft.webp) center 70%/cover no-repeat #43b8f0}
