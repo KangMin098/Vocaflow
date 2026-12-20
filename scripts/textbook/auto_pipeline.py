@@ -89,6 +89,10 @@ UNIT_SECONDS = (150, 350)
 CROSS_SECONDS = 180
 GRADE_NOTE = (" 보류에는 등급을 붙인다. 'hold: [minor] 사유'는 정답·지문·선택지·발문이 유효하고 그 문항 해설(why)의 표현 결함"
               "(오역, 본문을 넘는 서술, 지칭 불일치)만 있을 때다. 그 밖의 결함은 'hold: [major] 사유'로 쓴다.")
+# Surface cues (2026-12-20 ChatGPT review of 8b000bea: 34 major holds, most of them this).
+CUE_NOTE = (" 표면 단서도 본다: 정답 제목이 근거 문장을 거의 그대로 옮겼거나, 본문·단원명의 핵심어·숫자·활동 표현이 정답 선택지에만 있어 "
+            "본문을 이해하지 않고 문구 대조만으로 풀리면 'hold: [major] 표면 단서 · 사유'로 쓴다. 같은 단원에서 정답만 같은 표현 유형을 "
+            "되풀이하는 것도 포함한다. 핵심어가 오답에도 고르게 쓰인 단순 어휘 중복은 결함이 아니다.")
 
 
 def grade(reason):
@@ -227,10 +231,46 @@ def _evidence_issue(passage, parsed):
     return None
 
 
-def inspect(spec, units, prior=(), legacy=False):
+# Surface cue (2026-12-20): the right title copies the evidence sentence. Calibrated on
+# order 8b000bea against an independent ChatGPT review of all 48 items: at 0.75 the rule
+# flags 21 items, 20 of them held by that review (the one other, 4-2, is a borderline title).
+# Titles marked by a key word only they carry are a judgement call and stay with reviewers.
+CUE_COPY = 0.75
+CUE_STOP = frozenset("""a an the of for to in on at by with from and or but our their his her its my your we they he
+she it is are was were be been this that these those as into onto about over under after before up down out off how
+what why when who all each more most some than then them us""".split())
+
+
+def _stem(word):
+    word = word.lower().strip("'’")
+    for suffix in ("ing", "ies", "es", "ed", "s"):
+        if len(word) > len(suffix) + 2 and word.endswith(suffix):
+            return word[: -len(suffix)] + ("y" if suffix == "ies" else "")
+    return word
+
+
+def _content(text):
+    return [w for w in map(_stem, re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?", text)) if w not in CUE_STOP and len(w) > 2]
+
+
+def surface_cue(title, evidence):
+    """Issue text when the right title mostly repeats the evidence sentence's content words."""
+    words = _content(title)
+    if len(words) < 2:
+        return None
+    seen = set(_content(evidence))
+    copied = sum(w in seen for w in words)
+    if copied / len(words) < CUE_COPY:
+        return None
+    return (f"정답 제목이 근거 문장의 낱말을 거의 그대로 옮겼습니다(내용어 {len(words)}개 중 {copied}개). "
+            "글 전체를 묶는 다른 말로 제목을 쓰고, 본문 핵심어는 오답 제목에도 고르게 넣어 문구 대조만으로 풀리지 않게 하세요.")
+
+
+def inspect(spec, units, prior=(), legacy=False, cues=False):
     """Unparseable shapes fail closed. Repairable issues carry stable item IDs.
 
     legacy=True re-reads editions made before answer lists existed (two-line keys).
+    cues=True adds the surface-cue rule; editions record whether they were made with it.
     """
     require(type(units) is list and len(units) == spec["count"])
     activity = (spec.get("origin") or {}).get("kind") == "activity"
@@ -262,13 +302,15 @@ def inspect(spec, units, prior=(), legacy=False):
             if not parsed or parsed["title"] != lines["ABC".index(parsed["choice"])+1][3:]:
                 issues[k] = "정답 기호·제목·근거 예시·함께 인정·불인정 줄을 규격대로 쓰세요."
             else:
-                problem = _evidence_issue(passage, parsed)
+                problem = _evidence_issue(passage, parsed) or (cues and surface_cue(parsed["title"], parsed["example"]))
                 if problem:
                     issues[k] = problem
         else:
             match = re.fullmatch(r"([ABC]) · ([^\n]+)\n근거 예시 · ([^\n]+)", t["answer"])
             if not match or match[2] != lines["ABC".index(match[1])+1][3:] or match[3] not in passage:
                 issues[k] = "정답 기호와 제목을 대조하고 본문의 근거 문장 전체를 정확히 인용하세요."
+            elif cues and surface_cue(match[2], match[3]):
+                issues[k] = surface_cue(match[2], match[3])
         seen.add(norm)
     return issues
 
@@ -306,7 +348,7 @@ def review(spec, units, directory, secret, numbers=None):
     fn.__globals__["PROFILE"] = dict(id=22, **{k: spec[k] for k in sorted(BASE)},
         name="중등 독해 소책자 · 글 제목과 근거" + (" · " + origin_label(spec) if origin else ""),
         required="주제·학년·난도·선지 및 인용의 정확성, 오답 이유, 교사 지시, 단원 간 반복과 평가 독립성 확인. 무음 인쇄본." + extra
-                 + (GRADE_NOTE if numbers is not None else ""))
+                 + (GRADE_NOTE + CUE_NOTE if numbers is not None else ""))
     block = {}
     for key,t in tasks(units):
         if numbers is not None and int(key.split("-")[0]) not in numbers:
