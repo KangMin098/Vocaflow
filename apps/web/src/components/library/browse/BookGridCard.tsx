@@ -70,6 +70,8 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
           </p>
           {fit ? <p className="book-title-card__fit book-title-card__fit--pill" data-fit={fit.tier} style={{ color: fit.color }} title={`V${userVLevel} 학습자가 아는 단어 ${fit.coverage}%`}>
             <strong>{fit.label}</strong> · 아는 단어 {fit.coverage}%
+            {/* 내용 모션 — 카드가 화면에 들어올 때 아는 단어 비율까지 막대가 찬다(스크롤 타임라인 · CSS 만). 같은 값이 글자로 있어 화면 읽기에서는 숨긴다. */}
+            <span className="book-title-card__fit-meter" aria-hidden><span style={{ width: `${Math.max(0, Math.min(100, fit.coverage))}%` }} /></span>
           </p> : readable && readable.count > 0 ? <p className="book-title-card__fit">지금 읽을 수 있는 장 {readable.count}개</p>
             : reasons.length > 0 ? <p className="book-title-card__fit">{reasons[0]}</p> : null}
         </div>
