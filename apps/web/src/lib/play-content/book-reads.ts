@@ -7,6 +7,7 @@
 import { analyzeTextFit } from '@/lib/textfit/coverage'
 import type { KidsWord } from '@/components/kids/contracts'
 import { COVERAGE, GRADUATION, type BookMaterials, type BookQuestion, type MottoSkill } from './motto'
+import type { ReadSource, ReadWay } from './reading-amount'
 
 /** 읽기 방식 — 쉬운 순: aloud(읽어 주기) < together(같이 읽기: 줄을 누르면 소리) < alone(혼자 읽기). */
 export type TodayBookMode = 'alone' | 'together' | 'aloud'
@@ -63,6 +64,12 @@ export interface TodayBook {
   guardian?: BookMaterials['guardian']
   /** 큐레이터 표시: 그림으로 이해되는 책(섬 1~2 의 고르기 기준, §8.3). */
   pictureLed?: boolean
+  /** 꾸러미 elements.word_count(본문 낱말 수) — 없으면 쪽 글에서 센다(reading-amount bookWordCount). */
+  wordCount?: number
+  /** 꾸러미 elements.series(같은 주인공·글쓴이·주제 묶음) — 한 권 더 순서(§3.3). */
+  series?: string
+  /** library_books.author — series 가 없을 때 같은 글쓴이로 대신한다. */
+  author?: string
 }
 
 export type RereadBook = Pick<TodayBook, 'id' | 'revision' | 'title' | 'level' | 'cover' | 'pages'>
@@ -98,6 +105,13 @@ export interface BookReadRecord {
   at: string
   /** 고를 때 잰 적합도(0~1) — 혼자 읽기 근거(98%) 판정에 쓴다. */
   coverage?: number
+  /** 읽은 양(§3.4) — play_book_reads 새 칸. 옛 기록·칸 없는 DB 에는 없다. */
+  way?: ReadWay
+  source?: ReadSource
+  wordCount?: number
+  listenedSeconds?: number
+  pageCount?: number
+  quickPages?: number
 }
 
 export interface BookReadsPort {

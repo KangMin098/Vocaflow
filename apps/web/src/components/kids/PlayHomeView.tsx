@@ -5,7 +5,7 @@ import { KidsHome } from './KidsApp'
 import { bindHome, type PlayHomeData } from '@/lib/play-port/home'
 import type { PlayCommands } from '@/lib/play-port/contract'
 import { PlayTodayBook } from './PlayTodayBook'
-import { checkTodayBookAnswer, loadTodayRereads, recordTodayBookRead } from '@/app/kids/_data/today-book-actions'
+import { checkTodayBookAnswer, loadMoreBooks, loadTodayRereads, recordListenOnly, recordTodayBookRead } from '@/app/kids/_data/today-book-actions'
 import { checkGuideDictation, checkGuideFirstResponse, loadGuideBooksFor, loadGuideMail, loadGuideReadBooks, markGuideLinkDone, resumeGuide, saveGuideMoments } from '@/app/kids/_data/guide-actions'
 import { GuideHomeShelf, type GuideHomeActions } from './guide/GuideHomeShelf'
 import { finishStemTrial } from '@/app/kids/_data/guide-actions'
@@ -14,6 +14,8 @@ import { finishStemTrial } from '@/app/kids/_data/guide-actions'
 function guideActions(childId: string): GuideHomeActions {
   return {
     rereads: () => loadTodayRereads(childId),
+    listened: bookId => recordListenOnly(childId, bookId),
+    rereadDone: (bookId, mode, pageSeconds) => recordTodayBookRead(childId, bookId, mode, [], { source: 'shelf', pageSeconds }),
     books: () => loadGuideBooksFor(childId),
     explore: (bookId, response) => finishStemTrial(childId, bookId, response),
     mail: () => loadGuideMail(childId),
@@ -40,10 +42,10 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
   if (!todayBook) return home
   return <>
     <div ref={todaySlot} className="kids-today-book-first" data-slot="next-day-first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
-      <PlayTodayBook key={childId} childId={childId} pick={todayBook} onRecord={childId ? (bookId, mode, responses) => recordTodayBookRead(childId, bookId, mode, responses).then(result => {
+      <PlayTodayBook key={childId} childId={childId} pick={todayBook} onRecord={childId ? (bookId, mode, responses, reading) => recordTodayBookRead(childId, bookId, mode, responses, reading).then(result => {
         setReadVersion(n => n + 1)
         return result
-      }) : undefined} onCheck={childId ? (bookId, index, choice) => checkTodayBookAnswer(childId, bookId, index, choice) : undefined} />
+      }) : undefined} onCheck={childId ? (bookId, index, choice) => checkTodayBookAnswer(childId, bookId, index, choice) : undefined} onMore={childId ? (afterId, bookmarkId) => loadMoreBooks(childId, afterId, bookmarkId) : undefined} />
     </div>
     {home}
   </>

@@ -9,7 +9,9 @@ import { guardianClient, ownedChild } from './profiles'
 import type { MetScene } from './guide-server'
 import { loadKidsCourse } from './load-course'
 import { confirmationKey } from '@/lib/play-content/output-confirmations'
-import { createSupabaseOutputConfirmations } from './play-motto-db'
+import { createSupabaseBookReads, createSupabaseOutputConfirmations } from './play-motto-db'
+import { passedMilestones, readingTotals, readShelfIds } from '@/lib/play-content/reading-amount'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { kstDayStartOf, metReviewDue, sceneReviewDue, newWordsToday, REVIEW_DAILY_MIN, receiptEvidence, reviewChoiceCount, reviewWords, wordMemory, type WordEvidence } from './word-memory'
 import { computeGrowth, independentStair, independentWeekGain, knownWordList, learnedWordList, SKILL_OF, SKILLS, type GrowthReceipt, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 
@@ -213,8 +215,28 @@ export async function countRecallCorrect(db: SupabaseClient, guardianId: string,
   } catch { return null }
 }
 
+/**
+ * 나무 Read 가지의 책장 한 줄과 지나온 낱말 이정표(§3.4). 읽은 책 표지·제목은 공개 도서 자료(library_books)에서 id 로만 읽는다.
+ * 못 읽으면 null — 책장을 그리지 않는다(없는 기록을 0 으로 그리지 않는다). 계단·보상 계산에는 쓰지 않는다.
+ */
+async function readReadingShelf(db: SupabaseClient, guardianId: string, childId: string): Promise<NonNullable<PlayGrowth['readingShelf']> | null> {
+  try {
+    const reads = await createSupabaseBookReads(db, guardianId).list(childId)
+    const ids = readShelfIds(reads)
+    const milestones = passedMilestones(readingTotals(reads).words)
+    if (!ids.length) return { books: [], milestones }
+    const admin = createAdminClient() as unknown as SupabaseClient
+    const { data, error } = await admin.from('library_books').select('id,title,cover_image_url').in('id', ids)
+    if (error || !Array.isArray(data)) return { books: [], milestones }
+    const byId = new Map((data as { id: string; title: string | null; cover_image_url: string | null }[]).map(row => [row.id, row]))
+    const books = ids.flatMap(id => { const row = byId.get(id); return row?.title ? [{ id, title: row.title, cover: row.cover_image_url || null }] : [] })
+    return { books, milestones }
+  } catch { return null }
+}
+
 /** 소유 확인을 마친 뒤의 나무 계산. 실패는 던진다(부르는 쪽이 null 로 숨긴다). */
 async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: string, now: Date): Promise<PlayGrowth> {
+  const shelfRequest = readReadingShelf(db, guardianId, childId)
   const [{ evidence, missing }, receipts, confirmedActivityIds, guideReceipts, metWords, metToday] = await Promise.all([
     readPlayWordEvidence(db, guardianId, childId),
     readNewestRows<GrowthRow>((from, to) => db.from('play_activity_receipts').select('course_id,revision,response,created_at').eq('child_id', childId).eq('guardian_id', guardianId)
@@ -240,5 +262,6 @@ async function readPlayGrowth(db: SupabaseClient, guardianId: string, childId: s
   // 낱말 박물관은 기억한 낱말 이름이 있어야 실제 낱말로 진열한다 — 같은 보호자 소유 확인·같은 기록에서 같은 기준으로만 뽑는다.
   // 읽지 못한 영수증이 있으면 알린다(없으면 필드 생략) — 기기 쪽 바닥값(useGrowthFloor)이 줄어든 수를 그대로 그리지 않는다.
   // 네 모습 계단 — 말하기는 보호자 「들었어요」(play_output_confirmations)로 확인된 활동만 오른다.
-  return { ...growth, stairs: independentStair(growthReceipts, confirmedActivityIds), selfWeek: independentWeekGain(growthReceipts, confirmedActivityIds, now), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), newToday: newWordsToday(evidence, metToday, now), ...(missing > 0 ? { degraded: { missing } } : {}) }
+  const readingShelf = await shelfRequest
+  return { ...growth, ...(readingShelf ? { readingShelf } : {}), stairs: independentStair(growthReceipts, confirmedActivityIds), selfWeek: independentWeekGain(growthReceipts, confirmedActivityIds, now), knownWords: knownWordList(memory), learnedWords: learnedWordList(memory), newToday: newWordsToday(evidence, metToday, now), ...(missing > 0 ? { degraded: { missing } } : {}) }
 }

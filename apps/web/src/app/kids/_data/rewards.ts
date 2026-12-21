@@ -5,6 +5,7 @@ import { kstDate, type CurriculumProgress, type CurriculumQuizReceipt, type Kids
 import { projectGuardianNotifications, unavailableGuardianNotifications, type GuardianNotificationFeed } from './guardian-notifications'
 import { projectPlayMission, type PlayMission } from './missions'
 import { MOTTO_SKILLS, type MottoSkill } from '@/lib/play-content/motto'
+import type { ReadingWeek } from '@/lib/play-content/reading-amount'
 
 export const ROOM_ITEMS = [
   { id: 'shell-seat', title: '조개 의자', slot: 'seat', price: 3 },
@@ -20,7 +21,7 @@ export interface KidsUsageReceipt { session_id: string; sequence: number; active
 export interface KidsGuardianSettings { daily_limit: DailyLimit; equipped: Partial<Record<RoomSlot, string>> }
 export interface KidsTimeBudget { limitMinutes: DailyLimit; usedSeconds: number; remainingSeconds: number; limitReached: boolean; mayStartCourse: boolean; mayContinueCourse: boolean; mayStartFreeActivity: boolean; /** 오늘의 책(PLAY_MOTTO_DESIGN §5.2)은 코스 책 칸처럼 자유 활동 시간 문에서 면제 — 하루의 정식 순서다. */ mayStartTodayBook?: boolean }
 export interface KidsReportPeriod { from: string; to: string; activeSeconds: number; completedCourses: number; finishedBooks: number; unitPasses: number; exposedWords: string[]; independentCorrectWords: string[]; /** §7.4 네 칸 — null = 아직 재지 않음(근거 출처 없음). */ motto?: Record<MottoSkill, number | null> }
-export interface KidsGuardianReport { today: KidsReportPeriod; lastWeek: KidsReportPeriod; month?: KidsReportPeriod; calendar?: { date: string; completedCourses: number; finishedBooks: number; activeSeconds: number }[]; bookReadCounts?: Record<string,number>; currentWords: string[]; nextWords: string[]; exposureOnly: true }
+export interface KidsGuardianReport { today: KidsReportPeriod; lastWeek: KidsReportPeriod; month?: KidsReportPeriod; calendar?: { date: string; completedCourses: number; finishedBooks: number; activeSeconds: number }[]; bookReadCounts?: Record<string,number>; /** 읽은 양(§3.4): 리포트 주와 그 앞 주. 기록을 못 읽으면 없다. 별·계단 조건이 아니다. */ reading?: ReadingWeek; currentWords: string[]; nextWords: string[]; exposureOnly: true }
 export interface KidsRewardsState { available: boolean; earnedStars: number; spentStars: number; balance: number; purchasedItemIds: string[]; equipped: Partial<Record<RoomSlot, string>>; items: typeof ROOM_ITEMS; timeBudget: KidsTimeBudget; report: KidsGuardianReport; notifications?: GuardianNotificationFeed; mission?: PlayMission }
 export interface KidsRewardInput { courses: readonly KidsCourse[]; progress: readonly CurriculumProgress[]; quizzes: readonly CurriculumQuizReceipt[]; books: readonly KidsBookReceipt[]; purchases: readonly KidsPurchaseReceipt[]; usage: readonly KidsUsageReceipt[]; starts: readonly KidsCourseStart[]; settings: KidsGuardianSettings | null; curriculum: KidsCurriculumState; quizKeys: readonly { unitId: string; revision?: string; questions: readonly { id: string; answer: string }[] }[]; /** 「스스로」 근거 한 건씩(처음 듣고 이해·혼자 읽은 책·확인된 말·맞게 쓴 문장). 없으면 네 칸 모두 「아직 재지 않아요」. */ mottoEvents?: readonly MottoEvent[] }
 export interface MottoEvent { skill: MottoSkill; at: string }

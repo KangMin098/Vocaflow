@@ -14,6 +14,7 @@ import { PLAY_APP_PATH } from '@/lib/brand'
 import { PlayLearningPlan } from './PlayLearningPlan'
 import { PlayCurriculumPreview } from './PlayCurriculumPreview'
 import { PlayAccessibilitySettings } from './PlayAccessibilitySettings'
+import { PlayListenOnlySetting } from './PlayListenOnlySetting'
 import { PlayGuardianWorksheets } from './PlayGuardianWorksheets'
 import { PlayWeeklyReport } from './PlayWeeklyReport'
 import { GuideWeekReport, type GuideWeekData } from './guide/GuideWeekReport'
@@ -43,6 +44,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
     <GuideWeekReport load={guideWeekLoader(bindings.childId)} />
     <PlayMonthlyCollection key={`month-${bindings.childId}`} childId={bindings.childId}/>
     <PlayAccessibilitySettings />
+    <PlayListenOnlySetting />
     <PlayOfflinePreparationPanel key={`offline-${bindings.childId}`} childId={bindings.childId}/>
     <PlayLearningPlan state={bindings.learningSchedule} onSave={bindings.onSaveSchedule}/>
     <PlayCurriculumPreview preview={bindings.curriculumPreview} currentUnitId={bindings.currentUnitId}/>

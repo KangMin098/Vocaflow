@@ -10,6 +10,7 @@ import { stairOfCourse } from './receipt-response'
 import { loadKidsCourse } from './load-course'
 import { guardianClient, ownedChild } from './profiles'
 import { createSupabaseBookReads } from './play-motto-db'
+import { isTodayBookRead } from '@/lib/play-content/reading-amount'
 import { kidsCurriculumContext } from './curriculum-server'
 import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
 
@@ -43,7 +44,7 @@ export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty'): 
     const rows = readableBundleRows(bundles.data as ShelfBundleRow[], releaseEnvFromProcess())
     if (!rows.length) return []
     const ids = [...new Set(rows.map(row => row.book_id))]
-    const books = await db.from('library_books').select('id,title,cover_image_url,illustrations').in('id', ids)
+    const books = await db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', ids)
     if (books.error || !Array.isArray(books.data)) throw new Error('books unavailable')
     return todayBookShelf(rows, (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] })))
   } catch {
@@ -67,7 +68,7 @@ async function dailyLimitOf(childId: string): Promise<number> {
 export async function loadTodayBookFor(place: 'complete' | 'home', childId: string, now: Date): Promise<TodayBookPick | null> {
   const [context, reads, limitMinutes] = await Promise.all([kidsCurriculumContext(childId, now), loadBookReads(childId), dailyLimitOf(childId)])
   const courseCompletedAt = context.progress.flatMap(row => row.completed_at ? [row.completed_at] : [])
-  const slot = todayBookSlot({ limitMinutes, courseCompletedAt, bookReadAt: reads.map(read => read.at), now }, place)
+  const slot = todayBookSlot({ limitMinutes, courseCompletedAt, bookReadAt: reads.filter(isTodayBookRead).map(read => read.at), now }, place)
   if (slot === 'none') return null
   const [learnedWords, shelf] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), loadTodayBookShelf()])
   const island = context.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined

@@ -4,7 +4,8 @@
 // 읽은 책 판정은 우편이 아니라 책 읽기 기록(readBooks — 끝까지 읽은 읽기)에서 한다(N2). 책장에서 다시 열면 열기·짚기 없이 읽기와 받아쓰기만.
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { BookOpen, Compass, Ear, Hourglass, RotateCw, FileText, Highlighter, LayoutGrid, Library, Mic, Play, Search, Text, X } from 'lucide-react'
-import type { RereadBook } from '@/lib/play-content/book-reads'
+import type { RereadBook, TodayBookMode } from '@/lib/play-content/book-reads'
+import { createPageClock } from '@/lib/play-content/reading-amount'
 import { flatArt } from '@/lib/play-content/flat-art'
 import { rememberArtRatio } from './ReaderArt'
 import { shelfListeningPlace } from './useListeningPlace'
@@ -24,6 +25,7 @@ const withTimeout = <T,>(work: Promise<T>, ms = 10000) => Promise.race([work, ne
 import './guide.css'
 import './guide-flow.css'
 import { BookLibrary } from './BookLibrary'
+import { ListenOnlyEntry } from './PlayListenOnly'
 
 export interface GuideMailView { bookId: string; readAt: string; title: string; en: string; pipKo: string; done: boolean; reply?: string | null }
 export interface GuideHomeActions extends GuideFlowActions {
@@ -33,6 +35,10 @@ export interface GuideHomeActions extends GuideFlowActions {
   /** 끝까지 읽은 책 id(최근부터) — 책 읽기 기록에서 */
   readBooks: () => Promise<string[]>
   linkDone: (bookId: string, readAt: string) => Promise<unknown>
+  /** 내 책장 다시 읽기를 끝까지 넘겼다(읽은 양 §3.3·§3.4 — 같은 책은 하루 한 번만 센다). 쪽마다 머문 초를 함께 보낸다. */
+  rereadDone?: (bookId: string, mode: TodayBookMode, pageSeconds: number[]) => Promise<unknown>
+  /** 듣기만(§3.6)으로 한 권을 끝까지 들었다 — 들은 시간만 기록 */
+  listened?: (bookId: string) => Promise<unknown>
 }
 
 /** 홈 우편 자리에 보이는 카드 수 */
@@ -52,8 +58,13 @@ export function shelfBooks(books: readonly GuideBook[], readIds: readonly string
   return readIds.flatMap(id => byId.get(id) ?? [])
 }
 
-function RereadDialog({ book, childId, close, shelfMode }: { shelfMode?: ShelfMode; book: RereadBook; childId: string; close: () => void }) {
+function RereadDialog({ book, childId, close, shelfMode, onDone }: { shelfMode?: ShelfMode; book: RereadBook; childId: string; close: () => void; onDone?: (mode: TodayBookMode, pageSeconds: number[]) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  // 읽은 양: 쪽마다 머문 시간(시각은 여기서 주입) · 듣기로 열었거나 도움으로 바꾸면 더 쉬운 방식으로 기록한다(서버가 섬 기본을 넘지 못하게 다시 정한다).
+  const [clock] = useState(() => createPageClock(book.pages.length, () => performance.now()))
+  const way = useRef<TodayBookMode>(shelfMode === 'listen' ? 'aloud' : 'alone')
+  const onPage = useCallback((page: number) => clock.at(page), [clock])
+  const onMode = useCallback((mode: TodayBookMode) => { if (mode === 'aloud' || way.current === 'alone') way.current = mode }, [])
   useLayoutEffect(() => {
     const el = dialog.current!
     el.showModal()
@@ -62,7 +73,7 @@ function RereadDialog({ book, childId, close, shelfMode }: { shelfMode?: ShelfMo
   return <dialog ref={dialog} className="kids-today-book play-guide-flow" aria-label={book.title} onCancel={close}
     style={{ width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none', border: 0, margin: 0 }}>
     <button type="button" className="play-guide-close" aria-label="책 닫기" onClick={close}><X size={32} /></button>
-    <TodayBookReader reread shelfMode={shelfMode} book={book} childId={childId} onFinish={close} />
+    <TodayBookReader reread shelfMode={shelfMode} book={book} childId={childId} onPage={onPage} onMode={onMode} onFinish={() => { onDone?.(way.current, clock.finish()); close() }} />
   </dialog>
 }
 
@@ -257,6 +268,7 @@ export function GuideHomeShelf({ childId, actions, today, readVersion = 0 }: { t
             if (list.current) list.current.scrollLeft = 0
           }}><Icon aria-hidden size={26} />{items.length}</button>)}
       </div>
+      <ListenOnlyEntry books={past} childId={childId} onListened={actions.listened} />
       <div className="shelf-search">
         <label>
           <Search size={24} aria-hidden />
@@ -307,7 +319,8 @@ export function GuideHomeShelf({ childId, actions, today, readVersion = 0 }: { t
       {mail.slice(0, GUIDE_MAIL_SHOWN).map(item => <li key={`${item.bookId}-${item.readAt}`}><PlayGuideMailCard title={item.title} en={item.en} pipKo={item.pipKo} done={item.done} reply={item.reply ?? null}
         onDidIt={() => { setMail(list => list.map(m => m === item ? { ...m, done: true } : m)); void actions.linkDone(item.bookId, item.readAt).catch(() => undefined) }} /></li>)}
     </ul>}
-    {reading && <RereadDialog shelfMode={launchMode} book={reading} childId={childId} close={() => setReading(null)} />}
+    {reading && <RereadDialog shelfMode={launchMode} book={reading} childId={childId} close={() => setReading(null)}
+      onDone={actions.rereadDone ? (mode, pageSeconds) => { void actions.rereadDone?.(reading.id, mode, pageSeconds).catch(() => undefined) } : undefined} />}
     {open && <GuideBookFlow shelfMode={open.reread ? launchMode : undefined} key={`${open.book.id}-${open.reread}-${open.explore}`} book={open.book} explore={open.explore} reread={open.reread} childId={childId} actions={actions} onClose={() => {
       setOpen(null)
       refresh()

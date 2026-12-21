@@ -7,6 +7,7 @@ import type { PlayReviewWeekItem } from '@/app/kids/_data/word-memory-server'
 import { track } from '@/lib/analytics/client'
 import { learnedCount, nextSkillToGrow, SKILLS, skillStage, type GrowthWeek, STAGE_NAMES, type PlayGrowth, type Skill } from '@/lib/play-content/growth'
 import { MOTTO_SKILLS, type MottoSkill } from '@/lib/play-content/motto'
+import { aloneShare } from '@/lib/play-content/reading-amount'
 import './play-weekly-report.css'
 
 /** §7.4 첫 줄 네 칸 — 비교·등급 없이 수만. 근거 출처가 없으면 「아직 재지 않아요」. */
@@ -44,6 +45,25 @@ export function weeklyReportRows(report: KidsGuardianReport, reviews: readonly P
   }
 }
 
+const diff = (now: number, before: number, unit: string) => now === before ? '그 전 주와 같아요' : `그 전 주보다 ${now > before ? '+' : '−'}${Math.abs(now - before).toLocaleString('ko-KR')}${unit}`
+const minutesOf = (seconds: number) => Math.round(seconds / 60)
+
+/**
+ * 읽은 양(PLAY_METHOD_ALIGNMENT §3.4) — 리포트 주의 읽은 책·읽은 낱말·들은 시간·방식 비율과 그 전 주와의 차이.
+ * 다른 아이와 비교하지 않고, 목표·남은 수를 적지 않는다. 기록이 없으면 null(칸을 그리지 않는다).
+ */
+export function readingRows(reading: KidsGuardianReport['reading']) {
+  if (!reading) return null
+  const { week, before } = reading
+  const share = aloneShare(week), shareBefore = aloneShare(before)
+  return [
+    { label: '읽은 책', value: `${week.books}권`, note: diff(week.books, before.books, '권'), detail: week.books ? `혼자 ${week.byWay.alone} · 같이 ${week.byWay.together} · 읽어 주기 ${week.byWay.aloud}` : null },
+    { label: '읽은 낱말', value: `${week.words.toLocaleString('ko-KR')}개`, note: diff(week.words, before.words, '개'), detail: '혼자 읽기·같이 읽기로 끝까지 읽은 책만' },
+    { label: '들은 시간', value: `${minutesOf(week.listenedSeconds)}분`, note: diff(minutesOf(week.listenedSeconds), minutesOf(before.listenedSeconds), '분'), detail: '읽어 주기·듣기만' },
+    { label: '혼자 읽은 비율', value: share === null ? '기록 없음' : `${Math.round(share * 100)}%`, note: shareBefore === null ? '그 전 주 기록 없음' : `그 전 주 ${Math.round(shareBefore * 100)}%`, detail: null },
+  ]
+}
+
 /**
  * 보호자 코칭 한 줄(지난주 수치로 고른다). 근거: 부모 참여 읽기 개입은 단순 격려보다 「아이가 읽는 것을 듣는 법」을
  * 가르칠 때 효과가 크다(PLAY_GROWTH_DESIGN §4·§6). 효과를 약속하지 않고 할 일 하나만 제안한다.
@@ -57,6 +77,7 @@ export function coachingTip(rows: ReturnType<typeof weeklyReportRows>, activeSec
 
 export function PlayWeeklyReport({ name, report, reviews = [], growth }: { name: string; report: KidsGuardianReport; reviews?: readonly PlayReviewWeekItem[]; growth?: PlayGrowth | null }) {
   const rows = weeklyReportRows(report, reviews)
+  const reading = readingRows(report.reading)
   const section = useRef<HTMLElement>(null)
   function print() {
     track({ name: 'kids_action', props: { action: 'guardian_report', activity: 'none' } })
@@ -76,6 +97,11 @@ export function PlayWeeklyReport({ name, report, reviews = [], growth }: { name:
       <button type="button" className="play-weekly-print" onClick={print}><Printer aria-hidden size={22} /><span>인쇄 · PDF 저장</span></button></header>
     <dl className="play-weekly-stats play-weekly-motto" aria-label="스스로 한 것">{rows.motto.map(cell => <div key={cell.skill} data-measured={cell.measured}><dt>{cell.label}</dt><dd>{cell.value}</dd></div>)}</dl>
     <dl className="play-weekly-stats">{rows.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>
+    {reading && <>
+      <h4>읽은 양</h4>
+      <dl className="play-weekly-stats play-weekly-reading-amount" aria-label="읽은 양">{reading.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd><dd className="play-weekly-note">{row.note}{row.detail && ` · ${row.detail}`}</dd></div>)}</dl>
+      <p className="play-weekly-note">같은 책은 하루 한 번만 세고, 쪽을 너무 빨리 넘긴 책(쪽당 2초 미만이 절반 이상)은 세지 않습니다. 읽은 양은 별·계단과 상관없습니다.</p>
+    </>}
     <h4>첫 퀴즈에서 스스로 고른 낱말 {rows.independent.length}개</h4>
     {rows.independent.length ? <p lang="en">{rows.independent.join(' · ')}</p> : <p>지난주 기록이 없어요.</p>}
     <h4>그림과 소리로 만난 낱말 {rows.exposed.length}개</h4>

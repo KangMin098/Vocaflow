@@ -32,9 +32,13 @@ interface Props {
   initial?: TodayBookMode
   onMode?: (mode: TodayBookMode) => void
   onFinish: () => void
+  /** 쪽을 펼칠 때마다 알린다(읽은 양 §3.4 — 쪽마다 머문 시간). 시각은 부르는 쪽이 주입한 시계로 잰다. */
+  onPage?: (page: number) => void
+  /** 책갈피로 이어 읽을 쪽 */
+  startPage?: number
 }
 
-export function TodayBookReader({ book, childId, reread, shelfMode, initial, onMode, onFinish }: Props) {
+export function TodayBookReader({ book, childId, reread, shelfMode, initial, onMode, onFinish, onPage, startPage }: Props) {
   const reader = useMemo(() => todayReaderBook(book), [book])
   const audio = useBookAudio(reader, childId ?? '')
   const change = useCallback((mode: BookReadMode) => {
@@ -47,7 +51,7 @@ export function TodayBookReader({ book, childId, reread, shelfMode, initial, onM
       if (initial === 'alone') onMode?.('together')
       audio.play(src, options)
     }}
-    onMode={change} onFinish={onFinish}
+    onMode={change} onFinish={onFinish} onPage={onPage} startPage={startPage}
     pageArt={i => {
       const page = book.pages[i]
       if (!page.words?.length) return null
