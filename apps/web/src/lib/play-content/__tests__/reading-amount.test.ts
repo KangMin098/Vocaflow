@@ -104,7 +104,9 @@ describe('책 값(서버가 정한다)', () => {
   it('낱말 수: 꾸러미 값 우선, 없으면 본문', () => {
     expect(bookWordCount({ pages })).toBe(9)
     expect(bookWordCount({ pages, wordCount: 120 })).toBe(120)
-    expect(bookWordCount({ pages, wordCount: 0 })).toBe(9)
+    // 계약 판 8 §21: 꾸러미 0 = 글 없는 책 — 쪽 글(그림 설명)로 다시 세지 않는다
+    expect(bookWordCount({ pages, wordCount: 0 })).toBe(0)
+    expect(bookWordCount({ pages, wordCount: -3 })).toBe(9)
     expect(bookWordCount({ pages, wordCount: 1.5 })).toBe(9)
   })
   it('낭독 길이: 이야기 소리, 없으면 또렷한 소리 · 문장 소리 없는 쪽이 있으면 null', () => {

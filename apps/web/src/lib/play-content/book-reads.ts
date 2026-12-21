@@ -51,6 +51,9 @@ export function todayBookQuestions(book: Pick<TodayBook, 'level' | 'questions'>)
 export interface ReaderClip { url: string; sha256: string; seconds: number }
 export interface ReaderSentence { text: string; story: ReaderClip | null; clear: ReaderClip | null }
 
+/** 한 권 더 순서에 쓰는 묶음 값(BundleSeries 의 id·order) — 이름·판정 기록은 아이 화면으로 보내지 않는다. */
+export interface TodayBookSeries { id: string; order: number }
+
 export interface TodayBook {
   revision?: number
   id: string
@@ -64,10 +67,10 @@ export interface TodayBook {
   guardian?: BookMaterials['guardian']
   /** 큐레이터 표시: 그림으로 이해되는 책(섬 1~2 의 고르기 기준, §8.3). */
   pictureLed?: boolean
-  /** 꾸러미 elements.word_count(본문 낱말 수) — 없으면 쪽 글에서 센다(reading-amount bookWordCount). */
+  /** 꾸러미 elements.word_count(계약 판 8 §21 본문 낱말 수, 글 없는 책 0) — 없으면 쪽 글에서 센다(reading-amount bookWordCount). */
   wordCount?: number
-  /** 꾸러미 elements.series(같은 주인공·글쓴이·주제 묶음) — 한 권 더 순서(§3.3). */
-  series?: string
+  /** 꾸러미 elements.series(계약 판 8 §22 — 두 AI 가 일치한 묶음 id·묶음 안 차례) — 한 권 더 순서(§3.3). */
+  series?: TodayBookSeries
   /** library_books.author — series 가 없을 때 같은 글쓴이로 대신한다. */
   author?: string
 }

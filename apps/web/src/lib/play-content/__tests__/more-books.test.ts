@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/more-books.test.ts
 import { describe, expect, it } from 'vitest'
-import { moreBookRank, pickMoreBooks } from '../more-books'
+import { moreBookRank, pickMoreBooks, seriesStep } from '../more-books'
 import type { TodayBook } from '../book-reads'
 
 const now = new Date('2026-12-21T00:00:00Z')
@@ -18,8 +18,8 @@ describe('한 권 더 고르기', () => {
     expect(picks[0].independentEligible).toBe(true)
   })
   it('세 권까지, 같은 묶음 먼저, 그다음 같은 단계', () => {
-    const books = [book('a', easy, { level: 4 }), book('b', easy), book('c', easy, { series: 'Pip' }), book('d', easy, { level: 6 }), book('e', easy)]
-    const picks = pickMoreBooks(books, { learnedWords: learned, readBookIds: [], after: { id: 'x', level: 5, series: 'pip' }, now })
+    const books = [book('a', easy, { level: 4 }), book('b', easy), book('c', easy, { series: { id: 'hero:pip', order: 2 } }), book('d', easy, { level: 6 }), book('e', easy)]
+    const picks = pickMoreBooks(books, { learnedWords: learned, readBookIds: [], after: { id: 'x', level: 5, series: { id: 'hero:pip', order: 1 } }, now })
     expect(picks.map(p => p.book.id)).toEqual(['c', 'b', 'e'])
   })
   it('묶음이 없으면 같은 글쓴이·같은 단계로 대신', () => {
@@ -27,11 +27,11 @@ describe('한 권 더 고르기', () => {
     expect(moreBookRank({ id: 'a', level: 4, author: 'Ann' }, { id: 'x', level: 5, author: 'Ann' })).toBe(3)
     expect(moreBookRank({ id: 'a', level: 5, author: 'Bo' }, { id: 'x', level: 5, author: 'Ann' })).toBe(2)
     // 묶음이 있는 책 뒤에는 글쓴이가 같아도 묶음이 달라 1순위가 아니다
-    expect(moreBookRank({ id: 'a', level: 5, author: 'Ann', series: 'Q' }, { id: 'x', level: 5, author: 'Ann', series: 'P' })).toBe(2)
+    expect(moreBookRank({ id: 'a', level: 5, author: 'Ann', series: { id: 'theme:q', order: 1 } }, { id: 'x', level: 5, author: 'Ann', series: { id: 'theme:p', order: 1 } })).toBe(2)
   })
   it('책갈피 책이 맨 앞', () => {
-    const books = [book('a', easy, { series: 'P' }), book('mark', easy, { level: 3 })]
-    const picks = pickMoreBooks(books, { learnedWords: learned, readBookIds: [], after: { id: 'x', level: 5, series: 'P' }, bookmarkId: 'mark', now })
+    const books = [book('a', easy, { series: { id: 'theme:p', order: 2 } }), book('mark', easy, { level: 3 })]
+    const picks = pickMoreBooks(books, { learnedWords: learned, readBookIds: [], after: { id: 'x', level: 5, series: { id: 'theme:p', order: 1 } }, bookmarkId: 'mark', now })
     expect(picks[0].book.id).toBe('mark')
     expect(picks[0].mode).toBe('together')
   })
@@ -39,6 +39,14 @@ describe('한 권 더 고르기', () => {
     const books = [book('p', 'The zebra jumps.', { level: 1, pictureLed: true }), book('q', easy, { level: 1 })]
     const picks = pickMoreBooks(books, { learnedWords: [], readBookIds: [], after: null, island: 2, now })
     expect(picks.map(p => [p.book.id, p.mode, p.independentEligible])).toEqual([['p', 'aloud', false]])
+  })
+  it('같은 묶음 안에서는 바로 다음 차례부터, 앞 차례는 뒤로(계약 판 8 §22)', () => {
+    const s = (order: number) => ({ series: { id: 'hero:pip', order } })
+    const books = [book('p1', easy, s(1)), book('p4', easy, s(4)), book('p3', easy, s(3)), book('other', easy, { series: { id: 'hero:bo', order: 3 } })]
+    const picks = pickMoreBooks(books, { learnedWords: learned, readBookIds: [], after: { id: 'p2', level: 5, series: { id: 'hero:pip', order: 2 } }, now })
+    expect(picks.map(p => p.book.id)).toEqual(['p3', 'p4', 'p1'])
+    expect(seriesStep({ series: { id: 'hero:pip', order: 3 } }, { id: 'p2', level: 5, series: { id: 'hero:pip', order: 2 } })).toBe(1)
+    expect(seriesStep({}, { id: 'p2', level: 5, series: { id: 'hero:pip', order: 2 } })).toBe(Number.MAX_SAFE_INTEGER)
   })
   it('후보가 없으면 빈 목록', () => {
     expect(pickMoreBooks([], { learnedWords: [], readBookIds: [], after: null, now })).toEqual([])

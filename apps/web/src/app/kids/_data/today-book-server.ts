@@ -3,7 +3,8 @@
 import 'server-only'
 import { activityWords } from '@/components/kids/contracts'
 import { pickTodayBook, todayBookSlot, withoutAnswers, type TodayBookPick } from '@/lib/play-content/book-reads'
-import { todayBookShelf, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
+import { todayBookShelf, withDevOpenRows, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
+import { loadDevOpenBooks } from '@/lib/play-factory/band-stock-server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { stairOfCourse } from './receipt-response'
@@ -23,6 +24,25 @@ export function readableBundleRows<T extends { elements?: unknown }>(rows: reado
   return rows.filter(row => isReadableRelease(bundleRelease(row.elements), env))
 }
 
+/** 개발에서 열리는 책 목록을 다시 셀 간격 — 목록은 꾸러미 전부를 읽어 세므로(어드민 재고와 같은 계산) 요청마다 읽지 않는다. */
+export const DEV_OPEN_TTL_MS = 5 * 60_000
+let devOpenMemo: { at: number; ids: Promise<ReadonlySet<string>> } | null = null
+
+/**
+ * 계약 판 9 §27 — 개발 환경에서만 loadDevOpenBooks() 의 책 id(조건 넷: 아이용·권리 · 또렷한 벌 모든 문장 · 개발 쓰임 판정 · 승인 또는 release:'dev').
+ * 운영·시험 환경은 빈 집합(운영은 승인·isReadableRelease 그대로). 읽지 못하면 빈 집합 — 오늘의 책은 지금처럼 승인 꾸러미만.
+ * nowMs 는 주입(DEV_OPEN_TTL_MS 동안 같은 목록을 쓴다).
+ */
+export async function devOpenBookIds(env: ReleaseEnv, nowMs: number, load: () => Promise<{ bookId: string }[]> = loadDevOpenBooks): Promise<ReadonlySet<string>> {
+  if (env !== 'development') return new Set()
+  if (devOpenMemo && nowMs - devOpenMemo.at >= 0 && nowMs - devOpenMemo.at < DEV_OPEN_TTL_MS) return devOpenMemo.ids
+  const ids = load().then(books => new Set(books.map(book => book.bookId)) as ReadonlySet<string>, () => new Set<string>() as ReadonlySet<string>)
+  devOpenMemo = { at: nowMs, ids }
+  return ids
+}
+/** 시험용 — 기억한 개발 열림 목록을 지운다. */
+export function resetDevOpenBookIds(): void { devOpenMemo = null }
+
 /** 이 아이가 읽은 오늘의 책 기록(보호자 소유 확인 뒤 play_book_reads). */
 export async function loadBookReads(childId: string) {
   const { db, guardianId } = await guardianClient()
@@ -39,18 +59,25 @@ export async function learnedWordsOf(completedCourseIds: readonly string[]): Pro
  * 승인된 책 꾸러미에서 오늘의 책 후보를 읽는다(F2 — fixture 대신 실제 재료). 꾸러미에는 정답이 있어 인증된 클라이언트로 직접 읽지 않고,
  * 보호자 확인 뒤 서버 전용 관리 클라이언트로 읽는다(bundle-server.ts 와 같은 원칙). 조회 실패 시 오늘의 책 추천은 건너뛰고, 다시 읽기 책장은 재시도를 제공한다.
  */
-export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty'): Promise<ReturnType<typeof todayBookShelf>> {
+export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty', nowMs: number = Date.now()): Promise<ReturnType<typeof todayBookShelf>> {
   try {
     const db = createAdminClient() as unknown as SupabaseClient
+    const env = releaseEnvFromProcess()
     const bundles = await db.from('play_book_bundles').select('book_id,status,revision,elements').eq('status', 'approved').order('book_id').order('revision', { ascending: false }).limit(2000)
     if (bundles.error || !Array.isArray(bundles.data)) throw new Error('bundles unavailable')
-    if (!bundles.data.length) return []
-    const rows = readableBundleRows(bundles.data as ShelfBundleRow[], releaseEnvFromProcess())
+    let rows = readableBundleRows(bundles.data as ShelfBundleRow[], env)
+    // 개발에서만: 열리는 책(§27)의 최신 개정이 승인 전 개발 발행(release:'dev')이면 그 판도 후보로 합친다. 승인 꾸러미는 위 질의에 이미 있다. 읽지 못하면 지금처럼 승인 꾸러미만.
+    const devOpen = await devOpenBookIds(env, nowMs)
+    const devIds = [...devOpen]
+    if (devIds.length) {
+      const dev = await db.from('play_book_bundles').select('book_id,status,revision,elements').in('book_id', devIds).is('edition_id', null).neq('status', 'approved').order('revision', { ascending: false }).limit(500)
+      if (!dev.error && Array.isArray(dev.data)) rows = withDevOpenRows(rows, readableBundleRows(dev.data as ShelfBundleRow[], env).filter(row => bundleRelease(row.elements) === 'dev'), devOpen)
+    }
     if (!rows.length) return []
     const ids = [...new Set(rows.map(row => row.book_id))]
     const books = await db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', ids)
     if (books.error || !Array.isArray(books.data)) throw new Error('books unavailable')
-    return todayBookShelf(rows, (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] })))
+    return todayBookShelf(rows, (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] })), { devOpen })
   } catch {
     if (failure === 'retry') throw new Error('책장을 불러오지 못했어요.')
     return []
