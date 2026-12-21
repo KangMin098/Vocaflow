@@ -8,6 +8,7 @@ import { loadKidsAccount } from './profiles'
 import { loadKidsProgress } from '../actions'
 import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
 import { kidsRewardsEnabled } from './rewards-server'
+import { loadUnitCheckFor } from './unit-check-server'
 
 export async function loadPlayCourse(): Promise<PlayCourseData> {
   const account = await loadKidsAccount()
@@ -23,6 +24,9 @@ export async function loadPlayCourse(): Promise<PlayCourseData> {
   if (state.promotionLevelId) return { view: 'redirect', to: `${PLAY_APP_PATH}/assessment?kind=promotion&level=${encodeURIComponent(state.promotionLevelId)}` }
   if (state.status === 'quiz' && state.quiz) return { view: 'quiz', key: `${child}:${state.quiz.id}:${state.quiz.revision}:${state.quizAttemptNo}`, childId: child, quiz: state.quiz, attemptNo: state.quizAttemptNo }
   if (state.status === 'support' && state.quiz && state.lastQuiz) return { view: 'support', key: `${child}:${state.quiz.id}:${state.quiz.revision}:${state.lastQuiz.attemptId}:${state.supportIndex ?? 0}`, childId: child, quiz: state.quiz, supportIndex: state.supportIndex, lastQuiz: state.lastQuiz }
+  // 섬 2~3 유닛 들머리 확인(§3.5) — 뜨는 아이·때만. 읽기 실패·표 없음이면 끈다(코스가 바로 열린다).
+  const check = await loadUnitCheckFor(child, state)
+  if (check.due) return { view: 'unit-check', key: `${child}:${check.due.quiz.id}:${check.due.quiz.revision}`, childId: child, quiz: check.due.quiz }
   const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined, state.courseRevision)
   if (!availability.course) return { view: 'home', availability, curriculum: state }
   const course = availability.course

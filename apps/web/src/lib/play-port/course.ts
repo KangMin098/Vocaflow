@@ -13,6 +13,8 @@ export type PlayCourseData =
   | { view: 'home'; availability: ComponentProps<typeof KidsHome>['availability']; curriculum?: ComponentProps<typeof KidsHome>['curriculum'] }
   | { view: 'legacy-player'; key: string; childId: string; course: Course; initialProgress: number }
   | { view: 'quiz'; key: string; childId: string; quiz: ComponentProps<typeof KidsUnitQuiz>['quiz']; attemptNo: number }
+  /** 유닛 들머리 확인(섬 2~3, 한 번). 문항 모양은 유닛 퀴즈와 같다(정답 없음). */
+  | { view: 'unit-check'; key: string; childId: string; quiz: ComponentProps<typeof KidsUnitQuiz>['quiz'] }
   | { view: 'support'; key: string; childId: string; quiz: Support['quiz']; supportIndex: Support['supportIndex']; lastQuiz: NonNullable<KidsCurriculumState['lastQuiz']> }
   | { view: 'complete'; key: string; childId: string; course: Course; rewardsEnabled: boolean }
   | { view: 'player'; key: string; childId: string; course: Course; rewardsEnabled: boolean; initialProgress: number | undefined }
