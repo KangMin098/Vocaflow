@@ -18,6 +18,8 @@ import { startCueSrc } from '@/lib/play-content/guide-cue'
 
 const now = () => new Date()
 const guide = (name: string) => `/kids/media/expansion/offline-${name}-v1.wav`
+// 저장 오류는 한국어 소리를 자동으로 틀지 않는다(방법 정렬 2차 §1.3) — 맞는 영어 한마디가 없으므로 조용히, 그림(구름·다시 화살표)으로 알린다.
+const SAVE_FAILED = '기기에 저장하지 못했어요. 다른 창을 닫고 같은 단추로 다시 시도해 주세요.'
 const visit = (action: 'offline_prepare' | 'offline_unlock' | 'offline_sync' | 'start' | 'advance' | 'exit') => track({ name: 'kids_action', props: { action, activity: 'none' } })
 
 /** Parent-only preparation. Private data never goes to Cache Storage. */
@@ -111,7 +113,7 @@ function OfflineDevice() {
     try {
       const next = await appendOfflineAttempt(stored, index + 1, attempt, now())
       if (alive.current && request === generation.current) { stop(); update(next); setStarted(false); setCapturing(false); visit('advance') }
-    } catch (error) { if (alive.current && request === generation.current) { setMessage('기기에 저장하지 못했어요. 다른 창을 닫고 같은 단추로 다시 시도해 주세요.'); void play(guide('error')) } throw error }
+    } catch (error) { if (alive.current && request === generation.current) { setMessage(SAVE_FAILED) } throw error }
     finally { pending.current = false; if (alive.current && request === generation.current) setBusy(false) }
   }
   async function clearConfirmed() {
@@ -171,6 +173,6 @@ function OfflineDevice() {
     {!started && <footer className="play-offline-controls">{waiting > 0 && <button className="kids-button" aria-label="보관한 응답 보내기" disabled={busy} aria-busy={busy} onClick={() => void sync()}><CloudUpload size={38} /><RotateCcw size={24} /></button>}<a className="kids-button" href="/everyen/play" aria-label="온라인 홈으로"><Home size={38} /></a></footer>}
     {!started && !waiting && <details className="play-offline-device-settings"><summary>보호자 기기 자료 관리</summary><p>서버에서 확인한 응답만 이 기기에서 지울 수 있어요. 온라인 학습 기록은 그대로예요.</p><label>자료 관리 암호<input type="password" value={clearPassword} onChange={event => setClearPassword(event.target.value)} disabled={busy} /></label><label><input type="checkbox" checked={clearConsent} disabled={busy} onChange={event => setClearConsent(event.target.checked)} />이 기기의 확인된 자료를 지우고 다른 자료를 준비할게요.</label><button disabled={busy || !clearConsent || clearPassword.length < 8} onClick={() => void clearConfirmed()}>확인된 기기 자료 지우기</button></details>}
     {!started && conflict && <details className="play-offline-device-settings"><summary>보호자: 다른 기기와 응답 충돌</summary><p>서버의 처음 응답은 바꾸지 않아요. 이 기기의 다른 응답은 암호화 보관함으로 옮기고 온라인 홈에서 새 자료를 준비할 수 있어요.</p><label>자료 관리 암호<input type="password" value={clearPassword} onChange={event => setClearPassword(event.target.value)} disabled={busy}/></label><label><input type="checkbox" checked={clearConsent} onChange={event => setClearConsent(event.target.checked)} disabled={busy}/>서버 기록은 유지하고 충돌 응답을 기기에 따로 보관할게요.</label><button disabled={busy || !clearConsent || clearPassword.length < 8} onClick={() => void archive()}>충돌 응답 보관하고 다시 준비</button></details>}
-    {message && <p role="status" className="play-offline-message">{message}</p>}
+    {message && <p role="status" className="play-offline-message">{message === SAVE_FAILED && <span className="play-offline-save-failed" aria-hidden="true"><CloudDownload size={44} /><RotateCcw size={28} /></span>}{message}</p>}
   </main>
 }

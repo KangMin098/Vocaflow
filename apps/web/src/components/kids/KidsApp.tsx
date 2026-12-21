@@ -43,6 +43,7 @@ import { PlayGuardianAccount } from './PlayGuardianAccount'
 import { useKidsUsage } from './KidsUsage'
 import type { DailyLimit, KidsRewardsState, RoomSlot } from '@/app/kids/_data/rewards'
 import { autoCueSrc, replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
+import { PipDemoLayer } from './PipDemoLayer'
 
 export interface KidsRewardBindings {
   state: KidsRewardsState
@@ -279,6 +280,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span className="kids-course-combo"><PlayCombo count={comboOf(session.attempts)} /></span>{(() => { const moment = begun ? runMoment(session.index, course.activities.length) : null; return moment ? <span key={session.index} className="play-run-moment play-course-moment break-keep" data-moment={moment.id} aria-hidden="true">{moment.text}</span> : null })()}</header>
     <section className="kids-activity-stage" aria-label={activity.instruction}>
       {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <PlayClipCourseProvider courseId={course.id} revision={course.revision}><KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} audioPosition={position} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} /></PlayClipCourseProvider>}
+      {begun && <PipDemoLayer key={activity.id} kind={activity.kind} />}
     </section>
     <aside className="kids-guide" data-speaking={playing && activeSrc === replayCueSrc(activity)} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === replayCueSrc(activity)} onClick={() => void play(replayCueSrc(activity))}><Ear size={40} /></button><ListenSlowToggle /></aside>
     {failed && !saveError && <AudioRecovery onRetry={retry} />}
