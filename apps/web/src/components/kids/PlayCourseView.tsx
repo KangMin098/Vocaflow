@@ -11,6 +11,7 @@ export function PlayCourseView({ data, port }: { data: Exclude<PlayCourseData, {
   const child = data.childId
   if (data.view === 'legacy-player') return <KidsCoursePlayer course={data.course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, data.course.id, data.course.revision)} />
   if (data.view === 'quiz') return <KidsUnitQuiz quiz={data.quiz} onSubmit={port.submitUnitQuiz.bind(null, child, data.quiz.unitId, data.quiz.revision, data.attemptNo)} />
+  if (data.view === 'unit-check') return <KidsUnitQuiz quiz={data.quiz} onSubmit={port.submitUnitCheck.bind(null, child, data.quiz.unitId)} />
   if (data.view === 'support') return <KidsQuizSupport quiz={data.quiz} supportIndex={data.supportIndex} lastQuiz={data.lastQuiz} onContinue={port.submitQuizSupportStep.bind(null, child, data.quiz.unitId, data.lastQuiz.attemptId)} />
   const course = data.course
   const book = data.rewardsEnabled ? { onBookBegin: port.beginBookRead.bind(null, child, course.id, course.revision), onBookPage: port.recordBookPage.bind(null, child, course.id, course.revision) } : {}
