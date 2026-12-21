@@ -61,3 +61,15 @@ test('question pilot excludes cheers and stays separate from ordinary production
   assert.ok(pilot.every(c => c.role === 'model' && c.lang === 'en' && c.id.startsWith('book-questions/')))
   assert.ok(inventory().every(c => !c.id.startsWith('book-questions/')))
 })
+
+test('N5 셈 그림책 — 숫자+수 낱말 한 번 읽기 · + = 는 plus equals', async () => {
+  const { sameSpeech } = await import('../gemini-tts.mjs')
+  assert.equal(sameSpeech('0 Zero cats.', 'zero cats', 'en'), true)
+  assert.equal(sameSpeech('1 One cat.', 'One. One cat.', 'en'), true)
+  assert.equal(sameSpeech('Snail + Fish + Butterfly + Pig + Ant + Worm', 'snail plus fish plus butterfly plus pig plus ant plus worm', 'en'), true)
+  assert.equal(sameSpeech('1 + 1 + 1 + 1 + 1 + 1 = 6', 'one plus one plus one plus one plus one plus one equals six', 'en'), true)
+  // 실제로 다른 말은 여전히 걸린다
+  assert.equal(sameSpeech('Spider has eight legs.', 'A spider has eight legs.', 'en'), false)
+  assert.equal(sameSpeech('2 Two cats.', 'three cats', 'en'), false)
+  assert.equal(sameSpeech('Snail + Fish', 'snail fish', 'en'), false)
+})

@@ -188,8 +188,14 @@ export function normalizeWords(text) {
   t = t.replace(/(\p{L})\1{2,}/gu, '$1$1').replace(/\bs+h+\b/g, 'shh').replace(/\bh+m+\b/g, 'hmm')
   // N4 수: 붙임표·띄어 쓴 두 자리 수(twenty-one·twenty one)는 통째로 21 — 「201」과는 여전히 다르다.
   t = t.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[-\s](one|two|three|four|five|six|seven|eight|nine)\b/g, (_, a, b) => String(TENS[a] + NUMBER_WORDS.indexOf(b)))
+  // N5 셈 기호(2026-12-21 · 셈 그림책 「Snail + Fish」 「1 + 1 = 2」): 띄어 쓴 + = 는 소리 그대로 plus · equals.
+  t = t.replace(/(^|\s)\+(?=\s|$)/g, '$1plus').replace(/(^|\s)=(?=\s|$)/g, '$1equals')
   // 홀로 선 수 낱말만 숫자로(someone·one-way 처럼 붙은 것은 그대로).
   t = t.replace(/(?<![-\w])[a-z]+(?![-\w])/g, (w) => WORD_NUMBERS.get(w) ?? w)
+  // N5 숫자와 그 수 낱말을 나란히 쓴 책 글(「0 Zero cats.」 「3 Three」)은 한 번 읽힌다 — 바로 이어진 같은 수 둘은 하나로.
+  // 글에서 숫자 뒤 같은 수 낱말만 모인다(「one one」처럼 소리로 두 번 읽히는 글은 들은 쪽도 둘이라 그대로 같다).
+  // 두 쪽(글·들은 말) 모두에 같게 적용한다 — 「One. One cat.」 처럼 사이에 마침표가 끼어도 하나로.
+  t = t.replace(/(?<![\w.])(\d+)[\s,.!?]+\1(?![\w])/g, '$1')
   return t.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 }
 export const normalize = (text) => normalizeWords(text).join('')
