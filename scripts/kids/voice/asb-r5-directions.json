@@ -1,0 +1,617 @@
+{
+ "source": "library_books african_storybook play-open-books-r4 ready (열리는 책 5차)",
+ "directions": [
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "3c3cb594-cf48-44fc-8283-1bde5e9b83e5",
+   "title": "Day with my doll",
+   "flavor": "bedtime",
+   "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is my doll, Lungile.",
+     "say_text": "This is my doll, Lungile.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I like to play with her hair.",
+     "say_text": "I like to play with her hair.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "We eat together.",
+     "say_text": "We eat together.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Today, we pick up flowers.",
+     "say_text": "Today, we pick up flowers.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Lungile loves flowers.",
+     "say_text": "Lungile loves flowers.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "It is time for Lungile to bath.",
+     "say_text": "It is time for Lungile to bath.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "We are wearing our pyjamas.",
+     "say_text": "We are wearing our pyjamas.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "It is time to sleep, goodnight.",
+     "say_text": "It is time to sleep, goodnight.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "dfbcf2c4-00eb-4900-8ea3-7d8ee2bf5250",
+   "title": "I like",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "hello my name is Lulu I like skipping rope.",
+     "say_text": "hello my name is Lulu I like skipping rope.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Because it helps me to exercise my body",
+     "say_text": "Because it helps me to exercise my body",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I like to share my things.",
+     "say_text": "I like to share my things.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I like to read a book.",
+     "say_text": "I like to read a book.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I like to have friends.",
+     "say_text": "I like to have friends.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I like to wash dishes.",
+     "say_text": "I like to wash dishes.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "I like to write.",
+     "say_text": "I like to write.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "I like to eat fruits.",
+     "say_text": "I like to eat fruits.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "I like to sleep enough.",
+     "say_text": "I like to sleep enough.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "I like the songs my mom sing for me.",
+     "say_text": "I like the songs my mom sing for me.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "46ea5250-0d41-4b94-ac0c-5fd7f416864f",
+   "title": "I Lost My Puppy",
+   "flavor": "call_response",
+   "line": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "I have a puppy.",
+     "say_text": "I have a puppy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "His name is Olly.",
+     "say_text": "His name is Olly.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Oh no.",
+     "say_text": "Oh no.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I lost my puppy.",
+     "say_text": "I lost my puppy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "No, it's a cat.",
+     "say_text": "No, it's a cat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "No, it's a chicken.",
+     "say_text": "No, it's a chicken.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "No, it's a cow.",
+     "say_text": "No, it's a cow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "No, it's a donkey.",
+     "say_text": "No, it's a donkey.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "No, it's a duck.",
+     "say_text": "No, it's a duck.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "No, it's a goat.",
+     "say_text": "No, it's a goat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "No, it's a horse.",
+     "say_text": "No, it's a horse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "No, it's a pig.",
+     "say_text": "No, it's a pig.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p11s1",
+     "page": 11,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p11s2",
+     "page": 11,
+     "text": "No, it's a rabbit.",
+     "say_text": "No, it's a rabbit.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p12s1",
+     "page": 12,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p12s2",
+     "page": 12,
+     "text": "No, it's a sheep.",
+     "say_text": "No, it's a sheep.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p13s1",
+     "page": 13,
+     "text": "Is that my puppy?",
+     "say_text": "Is that my puppy?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+     "refrain_of": "p03s1"
+    },
+    {
+     "id": "p13s2",
+     "page": 13,
+     "text": "Yes, I've found Olly.",
+     "say_text": "Yes, I've found Olly.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p14s1",
+     "page": 14,
+     "text": "I love my puppy.",
+     "say_text": "I love my puppy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [
+    "p03s1"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "fd2d88a0-8df9-41e9-bbef-c523b15b3963",
+   "title": "My school uniform",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "My sister's dress is too big for me!",
+     "say_text": "My sister's dress is too big for me!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "My brother's jersey is also too big for me.",
+     "say_text": "My brother's jersey is also too big for me.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "My school bag is big.",
+     "say_text": "My school bag is big.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "But it is not too bad!",
+     "say_text": "But it is not too bad!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "This old belt, is very small.",
+     "say_text": "This old belt, is very small.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This hat is literally for my doll.",
+     "say_text": "This hat is literally for my doll.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "My socks are a perfect fit.",
+     "say_text": "My socks are a perfect fit.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "The only problem is the color!",
+     "say_text": "The only problem is the color!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "These are my new pair of shoes.",
+     "say_text": "These are my new pair of shoes.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "They fit me perfectly.",
+     "say_text": "They fit me perfectly.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "655bb0f3-2072-4b2c-90f0-cd9bcd181d57",
+   "title": "We Play to Learn",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "slow",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Ball.",
+     "say_text": "Ball.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Rope.",
+     "say_text": "Rope.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "T-Shirt.",
+     "say_text": "T-Shirt.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Netball goal post.",
+     "say_text": "Netball goal post.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Football goal post.",
+     "say_text": "Football goal post.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "See-Saw.",
+     "say_text": "See-Saw.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Swing.",
+     "say_text": "Swing.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 1
+  }
+ ]
+}
