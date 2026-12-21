@@ -1,5 +1,24 @@
 # everyEn Play — 어드민 세션 진행 기록
 
+**실행자(12-22 08:00 KST)**: 오늘 몫(17:00 시작) 아직 안 돎 · 마지막 실행 12-21 몫 90요청(통과 409쪽/실패 126 ≈76%) · 대기 승인 항목 r4 53(자체 이야기 또렷한 벌) · 이 세션 `run` 0 · 17:30 에 다시 봄(안 돌았으면 「오늘 몫이 쓰이지 않았다」+ 아래 명령).
+
+## 열리는 책 5차(2026-12-22 아침) — 관문 나눔 · 두 AI 판정 · 쓰기 계획
+
+- **관문 나눔**(144b20b4a · 계약 판 11): 읽어 줄 책 관문 일곱 · 그림 산책 관문 · 이끎은 읽어 줄 책 통과 위에만(`dev_gates`). 재고·대시보드·`loadDevOpenBooks`(guide-server `guideReadable`)·개발 발행이 같은 판정을 쓴다. 권리는 `openBookRightsOk`(CC BY 또는 manual 자체 저작물 정확한 표기, c105bb300) — 이끎 권리는 그대로.
+- **두 AI 판정**(ai_review, Claude claude-opus-5-5 · Codex GPT-6): 1회차 따로(아이용·쓰임 aloud 1-2·글그림 대조·질문 둘·가리킬 것) → 2회차 교차(Codex 가 Claude 질문을 정답 모른 채 풀기 54문항 · 서로의 가리킬 것 71쪽 확인).
+  - 자체 이야기 30 → **22 통과**. 탈락 8: Animals·Colors·Things(쪽마다 같은 그림 → Claude 쓰임 disagree) · Numbers(컵 수 어긋남, 둘 다 reject) · Dress Up·First Picnic·My Room·Outside Review(Codex 글그림 reject — 이유 글이 깨져 다시 판정 필요).
+  - 새 본문 16 → **5 통과**(I like · My school uniform · Day with my doll · We Play to Learn · I Lost My Puppy). 11권은 두 AI 모두 글그림 reject(그중 5권 쓰임 disagree) → 낭독 몫 안 씀.
+  - 그림 산책 12(My parents 제외) → **10 통과**. 한 쪽씩 갈린 2권: I know colours(1쪽 hand/arm) · Lost Toy(6쪽 watermelon/market) — 3회차 감.
+- **쓰기 계획**(`scripts/play/open-books/build-r5.mts` dry-run, 실제 `checkBundleAgainstBook`·`evalOpenBook`): 꾸러미 37(읽어 줄 책 27 새 꾸러미 + 산책 10 새 revision) 모두 검사 통과 · 읽어 줄 책 남은 조건 = 낭독(또렷한 벌)뿐 · 산책 10 관문 통과 · 카탈로그 새 행 22(자체 이야기 쓰임) + play_usage 5(새 본문) · 산책 개발 발행 10. 계획 sha `dd1205e3…` — **승인 대기, 쓰기 0**.
+  - 미리 만나기: 자체 이야기 9편(go·look·like·have·drink·moo)은 클립이 없어 `point_only`(가리키기만)로 연다. 다음 음성 범위에 `word/{drink,go,have,like,look,moo}` 포함.
+  - 낱말 수: 두 셈 일치 26권, We Play to Learn 만 13/11 로 갈려 `word_count` 비움.
+- **새 음성 범위**(`voice-scope-r5.mts --only` 5권): 9요청(낭독 6 · 이끎 영어 2 = 7권 21클립 · 낱말 1 = 6클립) · 약 5.2분 · 약 $0.07 · sha `b9916ea7…` — **승인 대기, 대기열 넣기 0**.
+- **12-31 어림**(하루 생산 70요청 기준, 실측 통과율 76~80%): r4 53 + r5 9 = 63요청이 하루 몫 안 → 실행자가 12-22 17시 몫을 쓰면 12-23 고침 몫까지 자체 이야기 22·새 본문 5의 또렷한 벌 대부분, 12-24 안팎 개발 발행 가능. 12-31 까지 남는 몫 ≈ 6일 × 70. 실행이 하루 밀릴 때마다 하루씩 밀린다.
+- **main 겹침**: 이 가지가 고친 `scripts/kids/voice/queue/**` 10파일·`gemini-tts.mjs`(+테스트)·`own-story-directions.json` — main 은 merge-base 91717328 이후 `scripts/kids/voice` 를 고치지 않음 → 작은 가지로 깨끗이 합칠 수 있음(`loadOrder` 는 main 에 `scripts/play/stock` 이 없으면 null). 합치지 않음.
+- **구간 가**: 읽어 줄 책 개발 열림 0(낭독 대기) · 그림 산책은 승인 뒤 10.
+- 실행자 예약 명령(사용자가 돌림, main-serving): `VOICE_GEN_APPROVED=1 node scripts/kids/voice/queue/cli.mjs run` (한국 17시 뒤).
+
+
 **2026-12-22 아침 · 4차(답 받음): 마 적용(자체 이야기 30권 DB·쪽 그림 165객체) · 다 대기열 53항목 승인(sha 0ef2a0b0, 사용자 실행자가 보냄) · 라 16권 들여옴 · 나 막힘(그림 산책 이끎 꾸러미·소리 없음) · 바 보류 · 개발 열림 가 읽어 줄 책 0**
 **하루 낭독 완성 책 수(두 벌·모든 문장): 0** (12-22 이 세션 TTS 0) · 또렷한 벌만 끝난 책 7권(12-17 2 · 12-18 3 · 12-19 2).
 
