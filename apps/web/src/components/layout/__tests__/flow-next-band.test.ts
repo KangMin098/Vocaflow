@@ -1,7 +1,7 @@
 // apps/web/src/components/layout/__tests__/flow-next-band.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { nextFlow } from '@/components/layout/FlowNextBand'
+import { nextFlow, wantsFlowBand } from '@/components/layout/FlowNextBand'
 import { NAV_GROUPS } from '@/components/layout/sidebar-config'
 
 describe('nextFlow — 다음 흐름 단계', () => {
@@ -31,5 +31,10 @@ describe('nextFlow — 다음 흐름 단계', () => {
   it('하위 경로도 같은 단계로 본다', () => {
     const g = NAV_GROUPS[1]
     expect(nextFlow(g.items[0].href + '/x')!.label).toBe(NAV_GROUPS[2].label)
+  })
+
+  it('허브 · 서가 · 기록에만 띠를 두고 세션 · 플레이 · 작업 공간에는 두지 않는다', () => {
+    for (const p of ['/hub', '/curriculum', '/library', '/library/books', '/wordvault', '/practice', '/dashboard', '/reports']) expect(wantsFlowBand(p)).toBe(true)
+    for (const p of ['/text/abc', '/wordvault/study', '/play/cascade', '/dictate/session', '/library/books/xyz', '/csat']) expect(wantsFlowBand(p)).toBe(false)
   })
 })
