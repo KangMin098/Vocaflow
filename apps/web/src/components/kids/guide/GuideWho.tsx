@@ -9,12 +9,12 @@ export function GuideWho({ onPick }: GuideWhoProps) {
   return <div className="guide-who" role="group" aria-label="누구랑 읽을까요">
     <button type="button" className="guide-who-button" data-lead="adult" onClick={() => onPick('adult')}>
       <Users aria-hidden="true" />
-      <span>어른이랑</span>
+      <span lang="en" aria-hidden="true">Grown-up</span><span className="kids-sr">어른이랑</span>
     </button>
     <button type="button" className="guide-who-button" data-lead="pip" onClick={() => onPick('pip')}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/kids/pip-guide.svg" alt="" />
-      <span>핍이랑</span>
+      <span lang="en" aria-hidden="true">Pip</span><span className="kids-sr">핍이랑</span>
     </button>
   </div>
 }
