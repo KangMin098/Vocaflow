@@ -48,10 +48,19 @@ describe('bundleToGuideBook — narration_v2', () => {
     expect(out.twoVoice).toBe(true)
     expect(out.clearMissing).toBe(false)
     expect(out.narrationMissing).toBe(false)
+    // 계약 판 9 §25: 이야기 벌이 일부 문장에만 있고 또렷한 벌은 모든 문장 → 듣기도 또렷한 벌(이야기 클립을 섞지 않는다)
     expect(out.pages[0].voice).toEqual([
-      { text: 'Hello bird.', story: { url: 'https://store/s1.wav', sha256: 'a'.repeat(64), seconds: 2 }, clear: { url: 'https://store/c1.wav', sha256: 'a'.repeat(64), seconds: 2 } },
+      { text: 'Hello bird.', story: null, clear: { url: 'https://store/c1.wav', sha256: 'a'.repeat(64), seconds: 2 } },
       { text: 'I fly.', story: null, clear: { url: 'https://store/c2.wav', sha256: 'a'.repeat(64), seconds: 2 } },
     ])
+  })
+  it('이야기 벌이 모든 문장에 있으면 이야기 클립을 남긴다', () => {
+    const out = bundleToGuideBook(row([
+      { id: 'p01s1', page: 1, text: 'Hello bird.', speaker: 'narrator', story: clip('s1'), clear: clip('c1') },
+      { id: 'p01s2', page: 1, text: 'I fly.', speaker: 'c1', story: clip('s2'), clear: clip('c2') },
+      { id: 'p02s1', page: 2, text: 'Night.', speaker: 'narrator', story: clip('s3'), clear: clip('c3') },
+    ]) as never, book, true)!
+    expect(out.pages.flatMap(p => p.voice ?? []).map(v => v.story?.url)).toEqual(['https://store/s1.wav', 'https://store/s2.wav', 'https://store/s3.wav'])
   })
   it('a sentence with no clip leaves the page unvoiced; missing clear is flagged', () => {
     const out = bundleToGuideBook(row([

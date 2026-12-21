@@ -103,3 +103,40 @@ describe('withoutAnswers — 아이 화면으로 나가는 오늘의 책', () =>
     expect(JSON.stringify(out)).not.toContain('"answer":"x"')
   })
 })
+
+describe('계약 판 8·9 꾸러미 값 — 낱말 수·묶음·듣기 벌', () => {
+  const clip = (name: string) => ({ url: `https://example.org/${name}.wav`, sha256: 'c'.repeat(64), seconds: 1 })
+  const sentences = (story: [boolean, boolean]) => [
+    { id: '1', page: 1, text: 'A cat.', clear: clip('c1'), ...(story[0] ? { story: clip('s1') } : {}) },
+    { id: '2', page: 2, text: 'The cat runs.', clear: clip('c2'), ...(story[1] ? { story: clip('s2') } : {}) },
+  ]
+  const make = (over: Record<string, unknown>) => bundleToTodayBook(row({ elements: elements(over) }), book)!
+  const v2 = (story: [boolean, boolean]) => ({ schema: 'vocaflow/play-narration@2', direction: {}, sentences: sentences(story) })
+  const urls = (b: ReturnType<typeof make>) => b.pages.flatMap(p => p.voice ?? []).map(v => [v.story?.url ?? null, v.clear?.url ?? null])
+
+  it('word_count 는 readWordCount 로 — 0(글 없는 책)도 꾸러미 값, 꼴이 틀리면 없음', () => {
+    expect(make({ word_count: 37 }).wordCount).toBe(37)
+    expect(make({ word_count: 0 }).wordCount).toBe(0)
+    expect(make({ word_count: -1 }).wordCount).toBeUndefined()
+    expect(make({ word_count: 2.5 }).wordCount).toBeUndefined()
+    expect(make({ word_count: '37' }).wordCount).toBeUndefined()
+    expect(make({ word_count: 100001 }).wordCount).toBeUndefined()
+  })
+  it('series 는 readSeries 객체에서 id·차례만 — 옛 문자열 꼴·모양이 틀린 값은 없음', () => {
+    const series = { id: 'hero:pip', kind: 'hero', order: 2, name: 'Pip', judged: [{ model: 'a', at: 'x' }, { model: 'b', at: 'y' }] }
+    expect(make({ series }).series).toEqual({ id: 'hero:pip', order: 2 })
+    expect(make({ series: 'Pip' }).series).toBeUndefined()
+    expect(make({ series: { ...series, kind: 'genre' } }).series).toBeUndefined()
+    expect(make({ series: { ...series, order: 0 } }).series).toBeUndefined()
+  })
+  it('이야기 벌이 모든 문장에 있으면 이야기 클립을 남긴다', () => {
+    expect(urls(make({ narration_v2: v2([true, true]) }))).toEqual([[clip('s1').url, clip('c1').url], [clip('s2').url, clip('c2').url]])
+  })
+  it('이야기 벌이 일부 문장에만 있으면 듣기도 또렷한 벌 — 이야기 클립을 모두 뺀다(목소리를 섞지 않는다)', () => {
+    expect(urls(make({ narration_v2: v2([true, false]) }))).toEqual([[null, clip('c1').url], [null, clip('c2').url]])
+  })
+  it('narration_sets 가 또렷한 벌만이면 이야기 클립이 다 있어도 쓰지 않는다 · 칸 없음은 다시 센 값', () => {
+    expect(urls(make({ narration_v2: v2([true, true]), narration_sets: ['clear'] })).every(([story]) => story === null)).toBe(true)
+    expect(urls(make({ narration_v2: v2([true, true]), narration_sets: ['clear', 'story'] })).every(([story]) => story !== null)).toBe(true)
+  })
+})

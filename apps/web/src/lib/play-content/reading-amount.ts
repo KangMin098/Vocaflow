@@ -79,9 +79,12 @@ export function dwellSummary(pageCount: number, pageSeconds: readonly unknown[] 
   return { pageCount: count, quickPages: Math.min(count, quick) }
 }
 
-/** 본문 낱말 수: 꾸러미 값(wordCount)이 있으면 그것, 없으면 쪽 글에서 센다(영어 낱말 토큰). */
+/**
+ * 본문 낱말 수: 꾸러미 값(계약 판 8 §21 word_count — 판권·제목 쪽을 뺀 두 셈 일치 값)이 있으면 그것, 없으면 쪽 글에서 센다(영어 낱말 토큰).
+ * 꾸러미 값 0 은 글 없는 책(그림 설명은 세지 않는다)이라 그대로 0 — 쪽 글(그림 설명)로 다시 세지 않는다.
+ */
 export function bookWordCount(book: Pick<TodayBook, 'pages'> & { wordCount?: number }): number {
-  if (typeof book.wordCount === 'number' && Number.isInteger(book.wordCount) && book.wordCount > 0) return Math.min(READING_LIMITS.wordCount, book.wordCount)
+  if (typeof book.wordCount === 'number' && Number.isInteger(book.wordCount) && book.wordCount >= 0) return Math.min(READING_LIMITS.wordCount, book.wordCount)
   let total = 0
   for (const page of book.pages) total += (page.text.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) ?? []).length
   return Math.min(READING_LIMITS.wordCount, total)

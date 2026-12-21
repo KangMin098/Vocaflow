@@ -9,9 +9,17 @@ import { kidsCurriculumContext } from './curriculum-server'
 import type { CurriculumQuizReceipt, KidsCurriculumState } from './curriculum'
 import { publicKidsQuiz, type AuthoredKidsQuiz } from './quiz-catalog'
 import { islandOfLevel, islandOfUnit, knownUnitIds, pickUnitCheckQuestions, unitCheckDue, unitCheckEligible, unitCheckSchemaMissing, type UnitCheckRow } from './unit-check'
+import { loadUnitPrecheck, type UnitPrecheckDue } from './unit-precheck-server'
 
 export type UnitCheckContext = { db: SupabaseClient; guardianId: string; state: KidsCurriculumState; quizzes: readonly CurriculumQuizReceipt[]; catalog: PlayCatalog }
-export type UnitCheckSnapshot = { enabled: boolean; rows: UnitCheckRow[]; knownUnitIds: string[]; due: { unitId: string; authored: AuthoredKidsQuiz; quiz: KidsUnitQuiz } | null }
+export type UnitCheckSnapshot = {
+  enabled: boolean; rows: UnitCheckRow[]; knownUnitIds: string[]; due: { unitId: string; authored: AuthoredKidsQuiz; quiz: KidsUnitQuiz } | null
+  /**
+   * 계약 판 8 §24 unit_precheck 묶음의 들머리 확인(catalog.unitChecks 가 없는 유닛만) — 기능 플래그 PLAY_UNIT_PRECHECK 기본 꺼짐이라 지금은 늘 없다.
+   * 화면에 아직 붙지 않았다: course-view 는 due 만 본다. 붙일 때 아이에게는 precheck.screen 만 보내고 precheck.unit(정답)은 서버 판정(gradePrecheck)에만 쓴다.
+   */
+  precheck?: UnitPrecheckDue | null
+}
 
 const OFF: UnitCheckSnapshot = { enabled: false, rows: [], knownUnitIds: [], due: null }
 
@@ -61,12 +69,15 @@ export async function loadUnitCheck(childId: string, context: UnitCheckContext):
     if (!unitId || state.status !== 'course') return snapshot
     const island = islandOfUnit(unitId, catalog.islands)
     const questions = unitCheckQuiz(catalog, unitId)
+    // 발행 문항(catalog.unitChecks)이 먼저. 없을 때만 들머리 묶음 어댑터(플래그 꺼짐이면 null — 지금처럼).
+    const precheck = questions ? null : loadUnitPrecheck(unitId)
     const checked = new Set(rows.map(row => row.unit_id))
     // 자격 읽기는 문항·섬·때가 맞을 때만(쓸데없는 조회를 줄인다).
-    if (!unitCheckDue({ state, island, eligible: true, checkedUnitIds: checked, hasQuestions: !!questions })) return snapshot
+    if (!unitCheckDue({ state, island, eligible: true, checkedUnitIds: checked, hasQuestions: !!questions || !!precheck })) return snapshot
     const [schoolGrade, islands] = await Promise.all([childSchoolGrade(context.db, context.guardianId, childId), placementIslands(context.db, context.guardianId, childId, catalog)])
     const eligible = unitCheckEligible({ schoolGrade, placementIslands: islands, unitIds: catalog.units.map(unit => unit.id), unitId, quizzes: context.quizzes })
-    if (!eligible || !questions) return snapshot
+    if (!eligible) return snapshot
+    if (!questions) return precheck ? { ...snapshot, precheck } : snapshot
     return { ...snapshot, due: { unitId, ...questions } }
   } catch {
     return OFF

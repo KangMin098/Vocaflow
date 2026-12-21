@@ -11,7 +11,7 @@ import { readPremeet } from '@/lib/play-factory/story-words'
 import { planStoryMeet, sceneChoices, STORY_MEET, type StoryMeetWord } from '@/lib/play-content/story-meet'
 import { bookCoverage } from '@/lib/play-content/book-reads'
 import { wordClipSrc } from '@/lib/play-content/voice'
-import { readNarrationV2 } from '@/lib/play-content/narration'
+import { listenVoiceSet, readNarrationV2 } from '@/lib/play-content/narration'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { bundleRelease, currentReleaseEnv, isReadableRelease } from '@/lib/play-factory/dev-release'
 
@@ -83,8 +83,10 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
   // 쪽 글: 꾸러미의 쪽 글이 있으면 그것, 없으면 원작 쪽 글(StoryWeaver 삽화 alt = 그 쪽 본문).
   // 두 벌 낭독: 쪽마다 문장 목록. 해시·길이가 없는 클립은 readNarrationV2 가 버린다.
   const clip = (c: { url: string; sha256: string; seconds: number } | undefined): GuideVoiceClip | null => c && /^https?:\/\//.test(c.url) ? { url: c.url, sha256: c.sha256.toLowerCase(), seconds: c.seconds } : null
+  // 계약 판 9 §25: 이야기 벌이 모든 문장에 없으면 듣기도 또렷한 벌(한 책 안에서 두 목소리를 섞지 않는다).
+  const storyOk = listenVoiceSet(row.elements) !== 'clear'
   const voiceOf = (page: number): GuideVoiceSentence[] | undefined => {
-    const list = v2?.sentences.filter(s => s.page === page).map(s => ({ text: s.text, story: clip(s.story), clear: clip(s.clear) }))
+    const list = v2?.sentences.filter(s => s.page === page).map(s => ({ text: s.text, story: storyOk ? clip(s.story) : null, clear: clip(s.clear) }))
     return list && list.length ? list : undefined
   }
   const pages = ills.map((ill, i) => {
