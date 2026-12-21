@@ -753,7 +753,7 @@ export function PlanClient({
           자료를 고르고 — 챕터·활동·요일을 클릭, 주간 보드에 쌓여요.
         </p>
         {/* eslint-disable-next-line @next/next/no-img-element -- 자체 장면, PC 머리에서만 표시. */}
-        <img src="/illustrations/tines/scene-plan-board-v1.webp" alt="" width={1200} height={800} className="account-reference__scene hidden lg:block" />
+        <img src="/illustrations/tines/scene-plan-board-v1.webp" alt="" width={1200} height={800} className="account-reference__scene vf-illo hidden lg:block" />
       </header>
 
       {error && (
