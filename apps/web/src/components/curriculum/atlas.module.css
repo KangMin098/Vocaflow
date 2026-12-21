@@ -345,7 +345,13 @@
   letter-spacing: -0.03em;
   margin: 36px 0 8px;
 }
-.mapPage [data-testid='course-progress'],
+/* 과정 구획은 Tines 옅은 초록 면(CourseProgress variant=map) — 흰 상자만 이어지던 지도에 색 구획 리듬 */
+.mapPage [data-testid='course-progress'] {
+  background: var(--tint-green);
+  border: 0;
+  border-radius: 20px;
+  padding: 28px 32px;
+}
 .mapBlock {
   background: var(--bg);
   border: 1px solid var(--atlas-edge);
