@@ -16,7 +16,6 @@ import { useKidsAudio } from './useKidsAudio'
 import { rememberArtRatio } from './guide/ReaderArt'
 import { TodayBookReader } from './guide/TodayBookReader'
 import { TodayChoiceArt } from './TodayChoiceArt'
-import { koreanChildText } from '@/lib/play-content/scope'
 import { createPageClock, type PageClock } from '@/lib/play-content/reading-amount'
 import { MORE_QUESTION_COUNT } from '@/lib/play-content/more-books'
 import { clearBookmark, readBookmark, saveBookmark } from '@/lib/play-device/more-bookmark'
@@ -53,7 +52,6 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
   const [mode, setMode] = useState<TodayBookMode>(pick.mode)
   const turn = useRef(0)
   const pending = useRef(false)
-  const korean = koreanChildText(book.level)
   useEffect(() => {
     const active = turn
     return () => { active.current++ }
@@ -136,7 +134,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
 
   if (!open) return <button type="button" className="kids-button kids-complete-choice" data-destination="today-book" aria-label={`오늘의 책 ${book.title} 읽기`} onClick={begin}>
     <span className="kids-complete-book-cover" aria-hidden="true"><Image src={flatArt(book.cover)} onLoad={event => rememberArtRatio(flatArt(book.cover), event.currentTarget)} alt="" width={160} height={100} /><BookOpen size={40} /></span>
-    <span className="break-keep" lang={korean ? 'ko' : 'en'}>{korean ? '오늘의 책' : 'Today’s book'}</span>
+    <span className="break-keep" lang="en">Today’s book</span>
   </button>
 
   return <section className="kids-today-book play-guide-flow" role="dialog" aria-modal="true" aria-label={`오늘의 책 ${book.title}`} data-step={step} data-mode={mode}>
@@ -144,7 +142,7 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
     {step === 'read' && <TodayBookReader key={`${source}-${book.id}`} book={book} childId={childId} initial={mode} onMode={assist} onPage={onPage} startPage={current.startPage}
       onFinish={finishReading} />}
     {step === 'ask' && question && <div style={{ display: 'grid', gap: 16, justifyItems: 'center', maxWidth: 820, width: '100%' }}>
-      <p className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 22, fontWeight: 700 }}>{korean && '질문 '}{answers.length + 1} / {questions.length}</p>
+      <p className="break-keep" style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 22, fontWeight: 700 }}>{answers.length + 1} / {questions.length}</p>
       {question.prompt && <p lang="en" style={{ fontSize: 34, fontWeight: 700, color: 'var(--kids-ink, #1f2d3d)', textAlign: 'center' }}>{question.prompt}</p>}
       <button type="button" className="kids-button" aria-label="질문 듣기" onClick={() => void play(question.promptAudio)}><Ear size={36} /></button>
       <div role="group" aria-label="그림 고르기" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -153,12 +151,12 @@ export function PlayTodayBook({ pick: todayPick, childId = null, onRecord, onChe
           <TodayChoiceArt image={choice.image} />
         </button>)}
       </div>
-      <p aria-live="polite" className={korean ? 'break-keep' : 'kids-sr'} style={{ color: 'var(--kids-ink, #1f2d3d)', fontSize: 24 }}>{picked && shown ? (picked === shown ? '맞았어요!' : '이 그림이었어요.') : ''}</p>
+      <p aria-live="polite" className="kids-sr">{picked && shown ? (picked === shown ? '맞았어요!' : '이 그림이었어요.') : ''}</p>
     </div>}
     {step === 'done' && <div style={{ display: 'grid', gap: 16, justifyItems: 'center' }}>
       <BookOpen size={64} aria-hidden="true" />
-      <p className={korean ? 'break-keep' : 'kids-sr'} style={{ fontSize: 28, color: 'var(--kids-ink, #1f2d3d)' }}>오늘의 책을 다 읽었어요!</p>
-      <button type="button" className="kids-button" aria-label="닫기" onClick={close}>{korean ? '닫기' : <Check size={32} aria-hidden />}</button>
+      <p className="kids-sr">오늘의 책을 다 읽었어요!</p>
+      <button type="button" className="kids-button" aria-label="닫기" onClick={close}><Check size={32} aria-hidden /></button>
       {onMore && childId && <PlayMoreBooks key={book.id} load={loadMore} bookmarkId={readBookmark(childId)?.bookId ?? null} onPick={startMore} />}
     </div>}
     {step === 'bookmark' && <div role="status" style={{ display: 'grid', gap: 16, justifyItems: 'center' }}>

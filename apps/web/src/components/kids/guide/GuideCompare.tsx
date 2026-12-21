@@ -4,7 +4,6 @@
 // 어림이 맞든 다르든 같은 크기의 축하 — 빨강·가위표·「틀렸다」 없음. 말 한마디는 건너뛸 수 있고 점수가 없다.
 import { useState } from 'react'
 import { ArrowRight, Lightbulb, Search, SkipForward } from 'lucide-react'
-import { koreanChildText } from '@/lib/play-content/scope'
 import { PlayBurst } from '../PlayBurst'
 import { SpeakCheck } from '../activities/SpeakCheck'
 import type { GuideCompareProps } from './guide-types'
@@ -26,16 +25,15 @@ export function sayOneLine(island: number, checked: string): { en: string; targe
 export function GuideCompare({ estimate, checked, island, onSay, onDone }: GuideCompareProps) {
   const [step, setStep] = useState<'compare' | 'say'>('compare')
   const say = sayOneLine(island, checked)
-  const korean = koreanChildText(island)
   const finish = (result: 'heard' | 'tried' | 'skipped') => { onSay(result); onDone() }
   if (step === 'compare') return <section className="guide-compare" aria-live="polite">
     <div className="guide-compare-cheer"><PlayBurst pieces={14} /></div>
     <div className="guide-compare-pair">
-      <div className="guide-compare-cell" data-cell="estimate" aria-label={`미리 ${estimate ?? '없음'}`}>{korean ? <span className="guide-compare-label break-keep">미리</span> : <Lightbulb className="guide-compare-label" size={32} aria-hidden />}<b>{estimate ?? '—'}</b></div>
+      <div className="guide-compare-cell" data-cell="estimate" aria-label={`미리 ${estimate ?? '없음'}`}><Lightbulb className="guide-compare-label" size={32} aria-hidden /><b>{estimate ?? '—'}</b></div>
       <ArrowRight aria-hidden className="guide-compare-arrow" />
-      <div className="guide-compare-cell" data-cell="checked" aria-label={`알아보니 ${checked}`}>{korean ? <span className="guide-compare-label break-keep">알아보니</span> : <Search className="guide-compare-label" size={32} aria-hidden />}<b>{checked}</b></div>
+      <div className="guide-compare-cell" data-cell="checked" aria-label={`알아보니 ${checked}`}><Search className="guide-compare-label" size={32} aria-hidden /><b>{checked}</b></div>
     </div>
-    <p className={korean ? 'guide-compare-line break-keep' : 'kids-sr'}>{/* 어림은 채점하지 않는다 — 같든 다르든 같은 말 */ '어떻게 알아봤는지 봤지!'}</p>
+    <p className="kids-sr">{/* 어림은 채점하지 않는다 — 같든 다르든 같은 말 */ '어떻게 알아봤는지 봤지!'}</p>
     <button type="button" className="kids-button guide-next" onClick={() => setStep('say')} aria-label="다음"><ArrowRight size={32} aria-hidden /></button>
   </section>
   return <section className="guide-say" aria-label="같이 말해 보기">

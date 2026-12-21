@@ -78,7 +78,7 @@ export function KidsCourseCards({ course, cursor, known, play, playingAudio }: {
       return <li key={activity.id} className="kids-course-card" data-state={state} data-kind={activity.kind}>
         <button type="button" data-speaking={playingAudio === activity.instructionAudio} aria-current={state === 'current' ? 'step' : undefined} aria-label={`${name}${state === 'done' ? ', 지나온 활동' : state === 'current' ? ', 이어할 활동' : ''}, 안내 듣기`} onClick={() => play(activity.instructionAudio)}>
           <span className="kids-card-thumb" aria-hidden="true"><ActivityThumb activity={activity} avoid={thumbs[index]} /></span>
-          <span className="kids-card-label" aria-hidden="true"><Icon size={20} /><span className="course-native">{name}</span><span className="course-en" lang="en">{activityTitles[activity.kind]}</span></span>
+          <span className="kids-card-label" aria-hidden="true"><Icon size={20} /><span lang="en">{activityTitles[activity.kind]}</span></span>
           <span className="kids-card-order" aria-hidden="true">{index + 1}</span>
           {state === 'done' && <Check className="kids-card-check" size={26} aria-hidden="true" />}
         </button>

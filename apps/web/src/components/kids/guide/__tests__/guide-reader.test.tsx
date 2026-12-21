@@ -149,7 +149,7 @@ describe('GuideBookReader', () => {
     play.mockClear()
     await act(async () => button('그림 산책').click())
     expect(host.querySelector('.guide-reader-text')).toBeNull()
-    expect(host.textContent).toContain('그림에서 무엇이 보여')
+    expect(host.querySelector('.guide-reader-walk')?.getAttribute('aria-label')).toContain('그림에서 무엇이 보여')
     await act(async () => button('다음 쪽').click())
     expect(play).not.toHaveBeenCalled()
     expect(onMode).toHaveBeenLastCalledWith('walk')

@@ -32,7 +32,7 @@ export function PlayOnceMore({ words, pool, play, stop, onDone }: { words: KidsW
   const word = words[index]
   if (!word) return null
   return <main className="kids-world kids-course" aria-label="한 번 더" data-scene="listen">
-    <header className="kids-course-header"><span className="play-review-title">한 번 더 · {index + 1}/{words.length}</span><span className="play-once-dots" aria-hidden="true">{words.map((item, at) => <i key={item.word} data-state={at < index ? 'done' : at === index ? 'now' : 'next'} />)}</span></header>
+    <header className="kids-course-header"><span className="play-review-title" lang="en">Once more · {index + 1}/{words.length}</span><span className="play-once-dots" aria-hidden="true">{words.map((item, at) => <i key={item.word} data-state={at < index ? 'done' : at === index ? 'now' : 'next'} />)}</span></header>
     <section className="kids-activity-stage" aria-label="아까 헷갈린 낱말을 한 번 더 들어요">
       <KidsActivityView key={word.word} activity={reviewActivity(word, pool, 2)} play={play} stopAudio={stop} onComplete={() => {
         stop(); track({ name: 'kids_action', props: { action: 'once_more', activity: 'listen' } })

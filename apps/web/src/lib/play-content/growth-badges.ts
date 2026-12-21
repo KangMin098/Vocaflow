@@ -133,6 +133,18 @@ export interface BadgeFamilyView { family: BadgeFamily; title: string; earned: B
 export interface BadgeBoard { families: BadgeFamilyView[]; earned: number; total: number; next: BadgeNext | null }
 
 const FAMILY_TITLE: Record<BadgeFamily, string> = { words: '낱말 사다리', days: '논 날', skills: '가지 꽃·열매', listen: '듣기 한 번에', recall: '다시 떠올리기' }
+/** 아이 화면에 보이는 묶음 이름·배지 이름(영어) — 한국어 title·name 은 화면 읽기용(방법 정렬 3차 §5). */
+export const FAMILY_TITLE_EN: Record<BadgeFamily, string> = { words: 'Words', days: 'Play days', skills: 'Branches', listen: 'Listening', recall: 'Recall' }
+const SKILL_NAME_EN: Record<Skill, string> = { listen: 'Listen', speak: 'Speak', read: 'Read', write: 'Write' }
+export function badgeNameEn(badge: BadgeDef): string {
+  switch (badge.family) {
+    case 'words': return `${badge.at} words`
+    case 'days': return `${badge.at} days`
+    case 'skills': return `${SKILL_NAME_EN[badge.skill as Skill]} ${badge.at === 4 ? 'flower' : 'fruit'}`
+    case 'listen': return badge.at === 1 ? `Listen ${LISTEN_STAGE_GATE}% · week 1` : `Listen ${LISTEN_STAGE_GATE}% · ${badge.at} weeks`
+    case 'recall': return `Recall ${badge.at}`
+  }
+}
 const FAMILIES: readonly BadgeFamily[] = ['words', 'days', 'skills', 'listen', 'recall']
 
 function nextOf(family: BadgeFamily, badges: readonly BadgeDef[], floor: BadgeFloor, record: BadgeRecord): BadgeNext | null {

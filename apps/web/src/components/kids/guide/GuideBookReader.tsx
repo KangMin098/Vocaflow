@@ -7,7 +7,6 @@
 // 두 벌(이야기·또렷한 낭독, narration_v2)이 있으면 처음 듣기 = story, 눌러 다시 듣기·따라 읽기 = clear. 없으면 한 벌(쪽 소리)로 두 자리를 채우고 data-single-voice 로 표시.
 import { rememberPage } from './reading-place'
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { koreanChildText } from '@/lib/play-content/scope'
 import { ArrowLeftRight, BookOpen, ChevronLeft, ChevronRight, Ear, ListMusic, Pilcrow, Image as PictureIcon, EyeOff, Mic, Play, Pointer, Repeat, Snail, Square, Users } from 'lucide-react'
 import { wordClipSrc } from '@/lib/play-content/voice'
 import { GUIDE_FLOW } from '@/lib/play-content/guide-flow'
@@ -585,9 +584,9 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
   if (resting !== null) {
     const part = parts.indexOf(resting) + 1
     return <section className="guide-reader guide-reader-rest" aria-label="쉬어 가기" data-part={part}>
-      <p className={koreanChildText(island) ? 'break-keep' : 'kids-sr'} role="status">{parts.length}부분 중 {part - 1}부분을 읽었어. 여기서 쉬었다 가도 돼.</p>
-      {!koreanChildText(island) && <p className="guide-reader-parts" aria-hidden>{Array.from({ length: parts.length }, (_, i) => <span key={i} data-done={i < part - 1 || undefined} />)}</p>}
-      <button type="button" className="guide-next" aria-label="이어 읽기" onClick={() => { setPage(resting); setResting(null) }}>{koreanChildText(island) ? '이어 읽기' : <ChevronRight size={36} aria-hidden />}</button>
+      <p className="kids-sr" role="status">{parts.length}부분 중 {part - 1}부분을 읽었어. 여기서 쉬었다 가도 돼.</p>
+      {<p className="guide-reader-parts" aria-hidden>{Array.from({ length: parts.length }, (_, i) => <span key={i} data-done={i < part - 1 || undefined} />)}</p>}
+      <button type="button" className="guide-next" aria-label="이어 읽기" onClick={() => { setPage(resting); setResting(null) }}><ChevronRight size={36} aria-hidden /></button>
     </section>
   }
   const steps = continuous ? narrationSteps(book.pages, page, Math.max(0, queue ?? 0), byParagraph, segments, cuts[page - 1]) : null
@@ -712,7 +711,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
       {modes.map(item => {
         const ok = audioMode(item.mode)
         return <button key={item.mode} type="button" role="radio" aria-checked={mode === item.mode} disabled={!ok} data-unavailable={!ok || undefined} className="guide-reader-mode" onClick={() => { choose(item.mode); setToolsOpen(false) }} aria-label={ok ? item.label : `${item.label} — 아직 소리가 없어요`}>
-          {item.icon(30)}{!koreanChildText(island) && <span className="folio-label" aria-hidden>{({ listen: 'Listen', together: 'Together', echo: 'Read aloud', alone: 'Read', walk: 'Pictures' })[item.mode]}</span>}{koreanChildText(island) && <span aria-hidden>{item.label}</span>}
+          {item.icon(30)}<span className="folio-label" aria-hidden>{({ listen: 'Listen', together: 'Together', echo: 'Read aloud', alone: 'Read', walk: 'Pictures' })[item.mode]}</span>
         </button>
       })}
     </div>
@@ -727,8 +726,7 @@ export function GuideBookReader({ book, island, play, stop, reread = false, shel
             if (!controls.paused) void controls.togglePause()
           } else interrupt()
         }} />)}
-      {mode === 'walk' && (koreanChildText(island) ? <p className="guide-reader-walk break-keep" role="note">그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐.</p>
-        : <p className="guide-reader-walk" role="note" aria-label="그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐."><Pointer size={40} aria-hidden /></p>)}
+      {mode === 'walk' && <p className="guide-reader-walk" role="note" aria-label="그림에서 무엇이 보여? 손가락으로 짚으며 말해 봐."><Pointer size={40} aria-hidden /></p>}
       {visibleText && <figcaption ref={rangeText} className="guide-reader-text" lang="en" data-lit={lit === -1 || undefined} style={{ fontSize: `calc(clamp(${minFont}px, 3vw, 34px) * ${prefs.size})` }}>
         {range ? <div className="reader-range" role="group" aria-label={canRepeat ? '되풀이할 문장 고르기' : '읽을 구간 나누기'}>
           {sentences.map((sentence, i) => {

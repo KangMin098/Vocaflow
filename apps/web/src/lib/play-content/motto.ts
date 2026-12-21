@@ -14,6 +14,9 @@ export const STAIRS: readonly Stair[] = [1, 2, 3, 4, 5, 6]
 export const STAIR_NAMES: Record<Stair, string> = { 1: '씨앗', 2: '새싹', 3: '줄기', 4: '잎', 5: '꽃', 6: '열매' }
 /** 화면·리포트 표기: 「3계단 · 줄기」. */
 export const stairLabel = (stair: Stair) => `${stair}계단 · ${STAIR_NAMES[stair]}`
+/** 아이 화면에 보이는 계단 이름(영어) — 한국어 stairLabel 은 화면 읽기·보호자용(방법 정렬 3차 §5). */
+export const STAIR_NAMES_EN: Record<Stair, string> = { 1: 'Seed', 2: 'Sprout', 3: 'Stem', 4: 'Leaf', 5: 'Flower', 6: 'Fruit' }
+export const stairLabelEn = (stair: Stair) => `Step ${stair} · ${STAIR_NAMES_EN[stair]}`
 
 /** §1 모토 — 모습마다 한 문장 정의와 세는 것. */
 export const MOTTO: Record<MottoSkill, { title: string; line: string; counts: string; notCounted: string }> = {

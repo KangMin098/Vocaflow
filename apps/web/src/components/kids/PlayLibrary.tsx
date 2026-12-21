@@ -2,7 +2,7 @@
 'use client'
 import { flatArt } from '@/lib/play-content/flat-art'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { BookOpen, Ear, Heart, Mic, Moon, Search, X } from 'lucide-react'
+import { BookOpen, Ear, Heart, Mic, Moon, RotateCcw, Search, X } from 'lucide-react'
 import type { KidsActivity, KidsBookPosition } from './contracts'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 import { KidsBookReplay } from './KidsJourney'
@@ -46,11 +46,11 @@ export function PlayLibrary({ books, originals = [], canRead, play, stop, onClos
   useEffect(() => { const element = dialog.current; element?.showModal(); return () => element?.close() }, [])
   return <>
     <dialog ref={dialog} className="kids-library-dialog" aria-label="그림책 도서관" onCancel={onClose}>
-      <header className="kids-library-header"><span className="play-space-badge" aria-hidden="true"><BookOpen size={34} /></span><h2 className="play-space-title break-keep" aria-hidden="true">그림책 도서관</h2><button type="button" className="kids-button" aria-label="도서관 닫기" onClick={onClose}><X size={36} /></button></header>
+      <header className="kids-library-header"><span className="play-space-badge" aria-hidden="true"><BookOpen size={34} /></span><h2 className="play-space-title break-keep" aria-hidden="true" lang="en">Books</h2><button type="button" className="kids-button" aria-label="도서관 닫기" onClick={onClose}><X size={36} /></button></header>
       <div className="play-read-aloud-modes" role="group" aria-label="그림책 읽는 방법">
-        <button className="kids-button" aria-label="그림책 소리 듣기" aria-pressed={mode === 'listen'} onClick={() => { stop(); setMode('listen') }}><Ear size={38} /><span>듣기</span></button>
-        <button className="kids-button" aria-label="그림책 소리 내어 읽기" aria-pressed={mode === 'read_aloud'} onClick={() => { stop(); setMode('read_aloud'); track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: 'book' } }) }}><Mic size={38} /><span>내 목소리</span></button>
-        {playingAudio !== undefined && <button className="kids-button" aria-label="잠자리 이야기: 어둡게 하고 끝까지 읽어 주기" aria-pressed={mode === 'bedtime'} onClick={() => { stop(); setMode('bedtime'); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><Moon size={38} /><span>잠자리</span></button>}
+        <button className="kids-button" aria-label="그림책 소리 듣기" aria-pressed={mode === 'listen'} onClick={() => { stop(); setMode('listen') }}><Ear size={38} /><span lang="en">Listen</span></button>
+        <button className="kids-button" aria-label="그림책 소리 내어 읽기" aria-pressed={mode === 'read_aloud'} onClick={() => { stop(); setMode('read_aloud'); track({ name: 'kids_action', props: { action: 'read_aloud_open', activity: 'book' } }) }}><Mic size={38} /><span lang="en">Read aloud</span></button>
+        {playingAudio !== undefined && <button className="kids-button" aria-label="잠자리 이야기: 어둡게 하고 끝까지 읽어 주기" aria-pressed={mode === 'bedtime'} onClick={() => { stop(); setMode('bedtime'); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><Moon size={38} /><span lang="en">Bedtime</span></button>}
       </div>
       {expansion&&<><div className="play-library-search"><button className="kids-button" aria-label="모든 그림책 보기" aria-pressed={!favoriteOnly} onClick={()=>{setFavoriteOnly(false);setTopic(null)}}><BookOpen/></button><button className="kids-button" aria-label="즐겨찾는 그림책 보기" aria-pressed={favoriteOnly} onClick={()=>setFavoriteOnly(!favoriteOnly)}><Heart fill={favoriteOnly?'currentColor':'none'}/></button><label><Search aria-hidden="true"/><span className="kids-sr">그림책 낱말 검색</span><input value={query} onChange={event=>setQuery(event.target.value)} aria-label="그림책 낱말 검색"/></label></div><div className="play-library-topics" role="group" aria-label="그림 주제로 찾기">{topics.map(word=><button className="kids-button" key={word.word} aria-label={`${word.ko} 그림책 찾기`} aria-pressed={topic===word.word} onClick={()=>{setTopic(topic===word.word?null:word.word);play(word.audio)}}><KidsFigure word={word} size={54}/></button>)}</div></>}
       <div className="kids-library-shelves" role="group" aria-label="다시 만나는 그림책">{visible.map(book => <div className="play-library-entry" key={`${book.courseId}:${book.revision}`} data-book={identity(book)}><button type="button" className="kids-button kids-library-book" disabled={!canRead} aria-label={`${book.activity.pages[0].imageAlt} 그림책 읽기`} onClick={() => { stop(); setSelected(book); const cue = startCueSrc(book.activity); if (cue) play(cue) }}>
@@ -63,7 +63,7 @@ export function PlayLibrary({ books, originals = [], canRead, play, stop, onClos
       </button>{expansion&&<div className="play-library-record"><button className="kids-button" aria-label={`${book.activity.pages[0].imageAlt} ${favorites.includes(bookId(book))?'즐겨찾기 해제':'즐겨찾기'}`} aria-pressed={favorites.includes(bookId(book))} disabled={saving!==null} onClick={()=>void favorite(book)}><Heart fill={favorites.includes(bookId(book))?'currentColor':'none'}/></button><span aria-label={`끝까지 읽은 횟수 ${bookReadCounts[bookId(book)]??0}번`}><BookOpen size={20}/>{bookReadCounts[bookId(book)]??0}</span></div>}</div>)}</div>
       {originals.length > 0 && <PlayOriginalBooks books={originals} canRead={canRead} />}
       {visible.length===0&&<div className="play-library-empty" role="status"><BookOpen size={65}/><button className="kids-button" aria-label="모든 책 다시 보기" onClick={()=>{setTopic(null);setFavoriteOnly(false);setQuery('')}}><Search/></button></div>}
-      {error&&<p role="alert">즐겨찾기를 저장하지 못했어요. 같은 하트를 다시 눌러요.</p>}
+      {error&&<p role="alert"><RotateCcw size={28} aria-hidden /><span className="kids-sr">즐겨찾기를 저장하지 못했어요. 같은 하트를 다시 눌러요.</span></p>}
       {!selected && audioRecovery}
     </dialog>
     {currentBook && mode === 'bedtime' && playingAudio !== undefined ? <PlayBedtimeStory key={`bed:${currentBook.courseId}:${currentBook.revision}`} activity={currentBook.activity} play={play} stop={stop} playingAudio={playingAudio} onClose={() => { stop(); setSelected(null) }} /> : currentBook && (mode === 'read_aloud' ? <PlayReadAloud key={`${currentBook.courseId}:${currentBook.revision}`} activity={currentBook.activity} canRead={canRead} play={play} stop={stop} onClose={() => { stop(); setSelected(null) }} audioRecovery={audioRecovery} /> : <KidsBookReplay key={`${currentBook.courseId}:${currentBook.revision}`} activity={currentBook.activity} play={play} stopAudio={stop} playingAudio={playingAudio} audioPosition={audioPosition} onClose={() => { stop(); setSelected(null) }} onBookBegin={currentBook.onBegin} onBookPage={currentBook.onPage ? async (readId, page) => { await currentBook.onPage!(readId, page) } : undefined} audioRecovery={audioRecovery} />)}
