@@ -15,7 +15,11 @@ export function parseWalkSeen(raw: string | null): WalkSeen[] {
     if (!Array.isArray(value)) return []
     return value.filter((item): item is WalkSeen => !!item && typeof item === 'object'
       && typeof (item as WalkSeen).bookId === 'string' && (item as WalkSeen).bookId.length <= 64
-      && typeof (item as WalkSeen).at === 'string' && Number.isFinite(Date.parse((item as WalkSeen).at))).slice(-CAP)
+      && typeof (item as WalkSeen).at === 'string' && Number.isFinite(Date.parse((item as WalkSeen).at)))
+      .map(item => ({ bookId: item.bookId, at: item.at,
+        ...(typeof item.title === 'string' ? { title: item.title.slice(0, 200) } : {}),
+        ...(typeof item.cover === 'string' && /^(https?:\/\/|\/)/.test(item.cover) ? { cover: item.cover.slice(0, 500) } : {}) }))
+      .slice(-CAP)
   } catch { return [] }
 }
 
@@ -24,20 +28,25 @@ export function readWalkSeen(): WalkSeen[] {
   catch { return [] }
 }
 
-/** 그림 산책을 끝까지 넘겼다고 적는다. at 은 주입(ISO). */
-export function markWalkSeen(bookId: string, at: string): void {
+/** 그림 산책을 끝까지 넘겼다고 적는다. at 은 주입(ISO). 책장 「본 책」 줄에 쓸 제목·표지를 함께 둔다. */
+export function markWalkSeen(bookId: string, at: string, book: { title?: string; cover?: string } = {}): void {
   try {
-    const next = [...parseWalkSeen(localStorage.getItem(WALK_SEEN_KEY)), { bookId, at }].slice(-CAP)
+    const item: WalkSeen = { bookId, at, ...(book.title ? { title: book.title.slice(0, 200) } : {}), ...(book.cover && /^(https?:\/\/|\/)/.test(book.cover) ? { cover: book.cover.slice(0, 500) } : {}) }
+    const next = [...parseWalkSeen(localStorage.getItem(WALK_SEEN_KEY)), item].slice(-CAP)
     localStorage.setItem(WALK_SEEN_KEY, JSON.stringify(next))
   } catch { /* 저장소 없음 — 책장에 꽂히지 않을 뿐 */ }
 }
 
 /** 책장 「본 책」 줄: 최근에 본 순서, 중복 없이. */
 export function seenWalkIds(seen: readonly WalkSeen[], limit = 12): string[] {
-  const out: string[] = []
+  return seenWalkBooks(seen, limit).map(item => item.bookId)
+}
+/** 책장 「본 책」 줄의 책(최근 순, 중복 없이) — 제목·표지는 본 때 적은 것. */
+export function seenWalkBooks(seen: readonly WalkSeen[], limit = 12): WalkSeen[] {
+  const out: WalkSeen[] = []
   for (const item of [...seen].sort((a, b) => b.at.localeCompare(a.at))) {
-    if (out.includes(item.bookId)) continue
-    out.push(item.bookId)
+    if (out.some(other => other.bookId === item.bookId)) continue
+    out.push(item)
     if (out.length >= limit) break
   }
   return out

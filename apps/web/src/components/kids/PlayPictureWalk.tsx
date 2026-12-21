@@ -31,7 +31,7 @@ export function PlayPictureWalk({ walks, now = () => new Date(), onDone }: { wal
   const last = page === book.pages.length - 1
   const close = () => { audio.current?.pause(); setOpen(false); setPage(0) }
   const finish = () => {
-    markWalkSeen(book.id, now().toISOString())
+    markWalkSeen(book.id, now().toISOString(), { title: book.title, cover: book.cover })
     close()
     setBook(null)
     onDone?.(book.id)

@@ -5,6 +5,7 @@ import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PlayPictureWalk } from '../PlayPictureWalk'
+import { PlayReadShelf } from '../PlayReadShelf'
 import { WALK_SEEN_KEY } from '@/lib/play-device/walk-seen'
 import type { PictureWalkBook } from '@/lib/play-content/picture-walk'
 
@@ -50,7 +51,7 @@ describe('그림 산책 화면', () => {
     expect(control(/^dog$/)?.disabled).toBe(true)
     await click(/^그림 산책 마치기$/)
     expect(done).toHaveBeenCalledWith('walk-1')
-    expect(JSON.parse(localStorage.getItem(WALK_SEEN_KEY)!)).toEqual([{ bookId: 'walk-1', at: '2026-12-22T01:00:00.000Z' }])
+    expect(JSON.parse(localStorage.getItem(WALK_SEEN_KEY)!)).toEqual([{ bookId: 'walk-1', at: '2026-12-22T01:00:00.000Z', title: 'Dog Day', cover: '/c.png' }])
     expect(control(/그림 산책/)).toBeUndefined()
   })
   it('오늘 이미 걸었으면 책 자리를 그리지 않는다', async () => {
@@ -66,5 +67,16 @@ describe('그림 산책 화면', () => {
     const open = host.cloneNode(true) as HTMLElement
     open.querySelectorAll('.kids-sr').forEach(node => node.remove())
     expect(open.textContent).not.toMatch(/[가-힣ㄱ-ㆎ]/)
+  })
+  it('본 책은 책장의 따로 된 줄에만 — 읽은 책 목록·이정표와 섞이지 않는다', async () => {
+    localStorage.setItem(WALK_SEEN_KEY, JSON.stringify([{ bookId: 'walk-1', at: '2026-12-21T01:00:00Z', title: 'Dog Day', cover: '/c.png' }]))
+    await render(<PlayReadShelf shelf={{ books: [], milestones: [] }} />)
+    const seen = host.querySelector('.play-read-shelf-seen')
+    expect(seen?.querySelectorAll('li')).toHaveLength(1)
+    expect(host.querySelectorAll('.play-read-shelf > .play-read-shelf-books')).toHaveLength(0)
+    expect(host.querySelector('.play-read-shelf-flags')).toBeNull()
+    const visible = host.cloneNode(true) as HTMLElement
+    visible.querySelectorAll('.kids-sr').forEach(node => node.remove())
+    expect(visible.textContent).not.toMatch(/[가-힣ㄱ-ㆎ]/)
   })
 })

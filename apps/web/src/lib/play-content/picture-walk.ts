@@ -86,7 +86,7 @@ export function pictureWalkOffer(input: { stageIsGa: boolean; slotOpen: boolean;
 }
 
 /** 이 기기에서 본 그림 산책 기록 한 줄. */
-export interface WalkSeen { bookId: string; at: string }
+export interface WalkSeen { bookId: string; at: string; title?: string; cover?: string }
 
 const kstDay = (at: string | Date) => new Date(new Date(at).getTime() + 9 * 3600000).toISOString().slice(0, 10)
 
