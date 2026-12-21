@@ -36,6 +36,19 @@ export function illustrationContext(source: ClassicSource, chapterIndex: number,
   return null
 }
 
+/** 원화가 포괄하는 원문 전체. 단서 앞뒤 한 문장만 보면 다른 사건으로 오인할 수 있다. */
+export function picturePassage(source: ClassicSource, chapterIndex: number, pageNumber: number) {
+  const pic = source.illustrations.find(p => p.chapterIndex === chapterIndex && p.pageNumber === pageNumber)
+  const chapter = source.chapters.find(ch => ch.chapterIndex === chapterIndex)
+  if (!pic || !chapter || !Number.isSafeInteger(pic.startParagraph) || !Number.isSafeInteger(pic.endParagraph)
+    || pic.startParagraph < 0 || pic.endParagraph >= chapter.paragraphs.length
+    || pic.startParagraph > pic.clueParagraph || pic.clueParagraph > pic.endParagraph) return []
+  const offset = source.chapters.slice(0, source.chapters.indexOf(chapter)).reduce((n, ch) => n + ch.paragraphs.length, 0)
+  return chapter.paragraphs.slice(pic.startParagraph, pic.endParagraph + 1).map((text, n) => ({
+    number: offset + pic.startParagraph + n, text, clue: pic.startParagraph + n === pic.clueParagraph,
+  }))
+}
+
 export function classicTemplate(source: ClassicSource): ClassicDraft {
   let offset = 0
   const placements: ClassicDraft['placements'] = []
@@ -126,6 +139,7 @@ export function sceneIssue(original: string[], d: ClassicDraft, i: number): stri
     if (!p.reveal?.trim() || !u.paragraphs[p.after]?.includes(p.reveal))
       return (p.after + 1) + '번째 문단에 있는 공개 문구를 지정하세요.'
   }
+  if (!u.paragraphs.length || u.paragraphs.some(p => !p.trim())) return '빈 영문 문단을 먼저 작성하세요.'
   if (c.conflict) return '원작과 그림, 제목, 앞뒤 장면이 일치하는지 확인하세요.'
   return null
 }

@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { checkStoryCandidate, type StoryRpcClient } from '@/lib/library/story/admin'
 import type { ClassicSource } from '@/lib/library/story/classic-source'
 import { openClassicAction, prepareClassicAction, previewClassicAction } from '../classic-actions'
-import { CAROL_ID, classicTemplate, illustrationContext, placementError, pendingScenes, sceneStamp, type ClassicDraft } from '../classic-editor'
+import { CAROL_ID, classicTemplate, illustrationContext, placementError, pendingScenes, picturePassage, sceneStamp, type ClassicDraft } from '../classic-editor'
 import pilot from '../carol-draft.json'
 import { readerWebpEvidence } from '@/lib/reader/__tests__/reader-delivery-evidence'
 import manifest from '@/lib/reader/books/a-christmas-carol.json'
@@ -81,6 +81,11 @@ it('대조 후 본문과 회차 경계 변경을 감지하고 원문 외 인용�
   expect(pending[1]?.issue).toContain('일치')
   d.checks![1]!.pictures = {}
   expect((await pendingScenes(source, d))[1]?.issue).toContain('실제 그림')
+})
+
+it('그림의 원문 전체 범위와 단서 위치는 전권 번호로 일치해야 한다', () => {
+  expect(picturePassage(source, 2, 1).map(p => [p.number, p.clue])).toEqual([[2, false], [3, true]])
+  expect(picturePassage({ ...source, illustrations: [{ ...source.illustrations[0]!, endParagraph: 0 }] }, 1, 1)).toEqual([])
 })
 
 beforeEach(() => {

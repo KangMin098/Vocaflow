@@ -6,7 +6,7 @@ import { ClassicReaderPreview } from './ClassicReaderPreview'
 import type { ClassicSource } from '@/lib/library/story/classic-source'
 import { STORY_UPLOAD_MAX_BYTES } from '@/lib/library/story/types'
 import { openClassicAction, prepareClassicAction, previewClassicAction } from './classic-actions'
-import { CAROL_ID, classicTemplate, illustrationContext, pendingScenes, placementError, sceneIssue, sceneNotes, sceneStamp, type ClassicDraft, type SceneCheck } from './classic-editor'
+import { CAROL_ID, classicTemplate, illustrationContext, pendingScenes, picturePassage, placementError, sceneIssue, sceneNotes, sceneStamp, type ClassicDraft, type SceneCheck } from './classic-editor'
 
 const control = 'min-h-11 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50'
 
@@ -165,10 +165,16 @@ export function ClassicRewritePanel({ disabled, onPrepare }: { disabled: boolean
                   const position = Array.isArray(draft.placements) ? draft.placements.find(a => a?.unit === index && a.after === i) : undefined
                   const pic = position && source.illustrations.find(a => a.chapterIndex === position.chapterIndex && a.pageNumber === position.pageNumber)
                   return <div key={i} className="grid gap-2">
-                    <label>영문 문단 {i}
+                    <label>영문 문단 {i + 1}
                       <textarea className={control + ' block min-h-32 w-full'} value={p}
                         onChange={e => editScene(u => { u.paragraphs[i] = e.target.value })} />
                     </label>
+                    {position && pic && <button type="button" className={control} onClick={e => {
+                      const field = e.currentTarget.parentElement?.querySelector('textarea')
+                      const phrase = field?.value.slice(field.selectionStart, field.selectionEnd).trim()
+                      if (!phrase || phrase.length < 3) return setMessage('바로 위 영문 문단에서 그림 단서가 드러나는 구절을 세 글자 이상 선택하세요.')
+                      editScene(() => { position.reveal = phrase })
+                    }}>선택한 영문을 공개 문구로 지정</button>}
                     {position && pic && <details>
                       <summary className="min-h-11 cursor-pointer py-3 focus-visible:outline">원문 단서와 앞뒤 발화 대조</summary>
                       {illustrationContext(source, pic.chapterIndex, pic.pageNumber)?.map(line =>
@@ -196,12 +202,20 @@ export function ClassicRewritePanel({ disabled, onPrepare }: { disabled: boolean
                 {current.paragraphs.map((p, i) => {
                   const position = Array.isArray(draft.placements) && draft.placements.find(a => a?.unit === index && a.after === i)
                   const pic = position && source.illustrations.find(a => a.chapterIndex === position.chapterIndex && a.pageNumber === position.pageNumber)
+                  const phrase = position && typeof position.reveal === 'string' ? position.reveal : ''
+                  const start = phrase ? p.indexOf(phrase) : -1
                   return <div key={i} className="mb-4">
-                    <p lang="en">{p}</p>
+                    <p lang="en">{start < 0 ? p : <>{p.slice(0, start)}<mark>{phrase}</mark>{p.slice(start + phrase.length)}</>}</p>
                     {pic && <figure>
+                      <details>
+                        <summary className="min-h-11 cursor-pointer py-3 focus-visible:outline">이 원화에 해당하는 원작 전체 · 시간과 장소, 인물 대조</summary>
+                        {picturePassage(source, pic.chapterIndex, pic.pageNumber).map(line =>
+                          <p key={line.number} className="mb-2">{line.clue && <strong>그림 단서 · </strong>}{line.number} <span lang="en">{line.text}</span></p>)}
+                      </details>
                       {/* eslint-disable-next-line @next/next/no-img-element -- Reader의 검수된 원본 파일을 그대로 표시한다. */}
                       <img src={pic.imageUrl} alt={pic.alt} loading="lazy" className="mt-3 h-auto w-full" />
-                      <figcaption className="text-sm">{pic.chapterIndex}장 {pic.pageNumber}쪽 ·  공개 문구 · {typeof position.reveal === 'string' && position.reveal && p.includes(position.reveal) ? position.reveal : '문단에서 다시 지정하세요'}</figcaption>
+                      <figcaption className="text-sm">{pic.chapterIndex}장 {pic.pageNumber}쪽 · 공개 문구 · {start >= 0 ? phrase : '문단에서 다시 지정하세요'}</figcaption>
+                      <a className="inline-flex min-h-11 items-center underline focus-visible:outline" href={pic.imageUrl} target="_blank" rel="noreferrer">원화 크게 확인</a>
                       {check && <label>그림에서 직접 확인한 인물·수량·행동과 이때 보여 줄 이유
                         <input className={control + ' block w-full'} value={check.pictures[i] ?? ''}
                           onChange={e => note({ pictures: { ...check.pictures, [i]: e.target.value } })} />
