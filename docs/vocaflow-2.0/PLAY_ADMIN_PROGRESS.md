@@ -1,7 +1,52 @@
 # everyEn Play — 어드민 세션 진행 기록
 
-**2026-12-21 밤 · 3차: 이 세션 TTS 0 · 자체 이야기 두 AI 통과 30편(DB 밖) · 개발 열림 가 읽어 줄 책 0 · 나 16 · 다 0 · 라 섬6 0 · 라 열린 바다 16 · 승인 여섯 대기**
-**하루 낭독 완성 책 수(두 벌·모든 문장): 아직 0** · 또렷한 벌만 끝난 책 7권(12-17 2 · 12-18 3 · 12-19 2). 열림 조건은 이제 또렷한 벌이다(보완 1).
+**2026-12-22 · 4차: 승인 답 빈칸(여섯 모두 미답) → DB·음성·계정·내려받기 0 · 개발 열림 가 읽어 줄 책 0 · 자체 이야기 30편 중 읽어 주기 적합(뜻 낱말 95%) 19편 · main 통합 못 함(다른 세션 잠금)**
+**하루 낭독 완성 책 수(두 벌·모든 문장): 0** (12-22 TTS 0) · 또렷한 벌만 끝난 책 7권(12-17 2 · 12-18 3 · 12-19 2).
+
+## 열리는 책 4차(2026-12-22 · CLAUDE_CODE_PLAY_OPEN_BOOKS_ROUND4_INSTRUCTION)
+
+### 받은 답과 한 일
+
+사용자 메시지 「승인 답: 가 __ / 나 __ / 다 __ / 라 __ / 마 __ / 바 __」 — **여섯 모두 빈칸이라 답이 없는 것으로 보았다.** 지시문 0 「이 지시문 자체는 승인이 아니다」대로 가~바 아무것도 하지 않았다(마 SQL·Storage 190장·바 DDL·큐 실행·들여오기·개발 발행 0). 준비물은 3차 표 그대로(sha 변경 없음).
+
+DB 확인(읽기만 · 12-22): `own-island1-%` 행 0 · `play_bundle_releases` check `channel = 'default'` · 발행 행 1 · `play_book_bundles` 마지막 갱신 2026-12-20 08:53 UTC — 이 차례 DB 쓰기 0.
+
+### 정한 것 반영(보완 2026-12-22)
+
+1. **읽어 주기 기능어 목록** `scripts/play/own-stories/read-aloud-function-words.json` — 39개(대명사·한정사·지시어·be/조동사·전치사·접속사 + 정본이 보기로 든 `see`). like·look·have·go·up·down 같은 뜻 낱말은 넣지 않았다. `known-ratio.mjs` 에 `readAloudRatio`(기능어 뺀 뜻 낱말 비율) 추가 · `--file` 출력에 함께 표시. 혼자 읽기 `knownRatio`(모든 낱말)는 그대로. 회귀 `__tests__/read-aloud-ratio.test.mjs` 3/3.
+   - 자체 이야기 30편 읽어 주기 적합도: **95% 이상 19편** · 밑 11편 — 뜻 낱말 have(첫 소풍 65.0% · 세는 소풍 73.7%) · like(가족 61.5% · 간식 파티 64.3%) · go(함께 움직이기 81.8% · 발 68.8% · 가족 나들이 86.7% · 반대말 놀이 90.5%) · look(정원 77.8% · 섬 복습 75.0%) · drink(핍 간식 88.9%) · moo(동물 소리 90.9%). 이 동사들은 섬 1 에서 가르치지 않는 뜻 낱말이라 목록에 넣지 않았다. 11편은 그 낱말을 빼고 고쳐 써 두 AI 재검수하거나, 섬 1 뒤 구간으로 둘지 정해야 한다(미정).
+2. 탈락 2편(핍 소풍 · 밤낮)은 버렸다(통과 파일에 없음 · 되살리지 않음).
+3. 앞 단계 DB 쓰기(낱말 수 597 · 묶음 223 · 그림 산책 13행)는 그대로 둔다. **「삭제 외 쓰기 자동 승인」 메모의 자리**: Claude Code 자동 메모리 `C:\Users\kille\.claude\projects\d--workspace-Vocaflow-main-serving\memory\auto-approve-recommended.md`(2026-12-08 다른 Claude 세션 `905db383…` 이 사용자 지시를 받아 적음 — 「같은 날 후속 지시: DB 작업도 삭제 외에는 자동 승인」). 저장소 문서가 아니라 이 PC 의 Claude 메모리다. 12-22 이 메모를 고쳐 「DB 쓰기는 종류 무관 쓰기 전 승인」으로 바꿨다(인덱스 MEMORY.md 한 줄도).
+
+### 구간 가 읽어 줄 책 수
+
+| 출처 | 운영 | 개발 | 초안 |
+| --- | --- | --- | --- |
+| 섬 1 자체 이야기 | 0 | 0 | 30(DB 밖 · 읽어 주기 적합 19 · 낭독 0) |
+| 기존 섬 1 글 있는 책 | 0 | 0 | 3(낭독 미완) |
+| 그림 산책(글 없음 · 읽어 줄 책 아님) | 0 | 0 | 13 |
+| 새 본문(라) | 0 | 0 | 0(들여오지 않음) |
+
+10권이 안 돼 운영 후보 묶음·「검수 한 장」 맨 위 올림은 하지 않았다.
+
+### main 통합 — 못 함
+
+- `Vocaflow-main-serving` 잠금: `claude` pid 15392(살아 있음 · 2026-12-22 02:56 KST 시작 · 이 세션 프로세스 아님) → 남의 잠금이라 읽기 전용. **① 문서 커밋도 하지 않았다.**
+- ① 조율 세션 문서 43개(대기): 수정 `PLAY_EXPANSION_DESIGN.md` · `PLAY_GROWTH_DESIGN.md` + 미추적 `CLAUDE_CODE_PLAY_*_INSTRUCTION.md` 26 · `PLAY_*_DESIGN.md` 14 · `PLAY_GAME_ART_PROMPTS.md`.
+- ② 그 밖(건드리지 않음): 추적 수정 33 — `apps/web/src/app/(main)/library/books/page.tsx`·`lib/library/{genres,catalog/rights-apply,__tests__/recommend-books.test}`(도서관 · 소유 모름) · `lib/textbook/range/*` 4 + `scripts/textbook/full-review.py`(교재 범위 · 모름) · `scripts/lcp/sourcing/**` 4(LCP 소싱 세션) · `scripts/kids/letter-island/{letter-island-release.bundle.json,review-request.json}`(섬 2 꾸러미 고치는 세션 · 모름) · `apps/web/src/lib/play-content/voice-g1.json` · `apps/web/tsconfig.json` · `docs/proposals/segment-design.inbox.md`(구간 설계 세션) · `docs/reports/vcb-compose-*.md` 2 · `docs/vocaflow-2.0/{PLAY_CONTRACT_HANDOFF,PLAY_VISUAL_STYLE,PLAY_VOICE}.md` · `output/claude-team/**` 8 · `scripts/audit/*.result.json` 2. 미추적 약 29,300개(`.local/` · `output/codex/**` · `.vfc-runs/**` 등).
+- `PLAY_CONTRACT_HANDOFF.md` 겹침: main 미커밋 13줄(판 4 `elements.next_app` · 12-16 요청 두 행 · 판 기록 4행)은 **이 브랜치에 이미 커밋된 내용의 일부 사본**이다(판 4 를 넣은 커밋 `af44456be` · 이 브랜치 판에 판 4·next_app·두 요청 행 모두 있음, 그 뒤 판 6~7·§28 까지 더 있음). **맞는 판 = 이 브랜치(feat/play-method-admin)**. main 미커밋 사본은 병합 때 같은 줄 충돌을 낼 수 있어 그 주인이 버리거나 커밋해야 한다. push 없음.
+
+### 독립 검토(4차) — 아래 「독립 검토 4차」 줄
+
+### 남은 것
+- 승인 여섯의 실제 답(가~바). 마 → 다 → 라 → 나 → 가 → 바 차례(지시 2).
+- 읽어 주기 95% 밑 자체 이야기 11편 처리 결정.
+- main 잠금(pid 15392) 풀림 + ② 정리 뒤 ① 문서 커밋·통합.
+
+### 모름
+- pid 15392(main 잠금)·pid 22812(대기열 실행자)·승인 sha `e016f72a…` 를 누가 걸었는지.
+- ② 파일 대부분의 소유 세션.
+
 
 ## 열리는 책 3차(2026-12-21 밤 · CLAUDE_CODE_PLAY_OPEN_BOOKS_ROUND3_INSTRUCTION)
 

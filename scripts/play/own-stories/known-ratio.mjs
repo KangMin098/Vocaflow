@@ -61,16 +61,33 @@ export function knownRatio(unitId, text, sight = []) {
   return { ratio: t.length ? (t.length - unknown.length) / t.length : 0, total: t.length, known: t.length - unknown.length, unknown: [...new Set(unknown)] }
 }
 
+/** 읽어 주기 기능어(정본 보완 2026-12-22 · 40개 이내 · 파일 하나로 정함). */
+export const READ_ALOUD_FUNCTION_WORDS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/play/own-stories/read-aloud-function-words.json'), 'utf8')).words)
+if (READ_ALOUD_FUNCTION_WORDS.size > 40) throw new Error(`읽어 주기 기능어는 40개 이내: ${READ_ALOUD_FUNCTION_WORDS.size}`)
+
+/**
+ * 읽어 주기 적합도(구간 가·나 읽어 줄 책) — 기능어 목록을 뺀 뜻 낱말에서 아는 비율. 사이트 워드 선언은 쓰지 않는다.
+ * 혼자 읽기·같이 읽기 적합도는 knownRatio(모든 낱말)를 그대로 쓴다.
+ */
+export function readAloudRatio(unitId, text) {
+  const known = knownThrough(unitId)
+  const t = tokens(text).filter((w) => !READ_ALOUD_FUNCTION_WORDS.has(w))
+  const unknown = t.filter((w) => !isKnown(w, known))
+  return { ratio: t.length ? (t.length - unknown.length) / t.length : 0, total: t.length, known: t.length - unknown.length, unknown: [...new Set(unknown)] }
+}
+
 function main() {
   const a = process.argv.slice(2)
   if (a[0] === '--known') { console.log([...knownThrough(a[1])].sort().join(' ')); return }
   if (a[0] === '--file') {
     const j = JSON.parse(fs.readFileSync(a[1], 'utf8'))
     for (const s of j.stories) {
+      if (!s.pages) continue
       const text = s.pages.map((p) => p.text).join(' ')
       const r = knownRatio(s.unit, text, s.sight_words ?? [])
       const bare = knownRatio(s.unit, text)
-      console.log(`${s.id}\t${s.unit}\t${(r.ratio * 100).toFixed(1)}%\t${r.known}/${r.total}\t사이트워드 빼면 ${(bare.ratio * 100).toFixed(1)}%\t모름: ${r.unknown.join(',')}`)
+      const ra = readAloudRatio(s.unit, text)
+      console.log(`${s.id}\t${s.unit}\t${(r.ratio * 100).toFixed(1)}%\t${r.known}/${r.total}\t사이트워드 빼면 ${(bare.ratio * 100).toFixed(1)}%\t읽어 주기(뜻 낱말) ${(ra.ratio * 100).toFixed(1)}% ${ra.known}/${ra.total}\t모름: ${r.unknown.join(',')}${ra.unknown.length ? `\t뜻 낱말 모름: ${ra.unknown.join(',')}` : ''}`)
     }
     return
   }
