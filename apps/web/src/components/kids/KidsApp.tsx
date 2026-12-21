@@ -42,6 +42,7 @@ import { PlayGuardianExpansion } from './PlayGuardianExpansion'
 import { PlayGuardianAccount } from './PlayGuardianAccount'
 import { useKidsUsage } from './KidsUsage'
 import type { DailyLimit, KidsRewardsState, RoomSlot } from '@/app/kids/_data/rewards'
+import { replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
 
 export interface KidsRewardBindings {
   state: KidsRewardsState
@@ -168,7 +169,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   function refreshRewards() { if (rewards) void rewards.onReload().then(changed).catch(() => { /* The explicit report/room reload remains available. */ }) }
   async function bookPage(readId: string, page: number) { if (rewards?.onBookPage) changed(await rewards.onBookPage(readId, page)) }
   function openAdult() { stop(); setGate(true) }
-  function openBook() { if (canFree && hasLibrary) { stop(); setLibraryOpen(true); track({ name: 'kids_action', props: { action: 'start', activity: 'book' } }) } else if (book && canFree) { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) } else if (rewards) void play('/kids/media/curriculum/time-goodbye.wav') }
+  function openBook() { if (canFree && hasLibrary) { stop(); setLibraryOpen(true); track({ name: 'kids_action', props: { action: 'start', activity: 'book' } }) } else if (book && canFree) { setBookOpen(true); const cue = startCueSrc(book); if (cue) void play(cue); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) } else if (rewards) void play('/kids/media/curriculum/time-goodbye.wav') }
   const recovery = failed ? <AudioRecovery onRetry={retry} /> : null
   // 학습 보드(확장 허브가 켜진 환경): 레벨·DAY 머리띠와 활동 카드. 섬 길은 기본 화면으로 남긴다.
   const boardSpot = expansion && curriculum?.unitId ? expansion.islands.flatMap(island => island.levels.map(level => ({ island, level }))).find(entry => entry.level.unitIds.includes(curriculum.unitId!)) : undefined
@@ -243,7 +244,9 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     const token = generation.current
     starting.current = true; setOpening(true); setSaveError(false); setFeedback('idle')
     // Audio starts within the tap's activation window on WebKit; the activity waits for authorization.
-    void play(activity.instructionAudio)
+    // §3.7: 한국어 안내를 자동으로 틀지 않는다 — 영어 한마디(없으면 목표 영어 소리), 없으면 조용히.
+    const cue = startCueSrc(activity)
+    if (cue) void play(cue)
     try { if (onCourseBegin) await onCourseBegin(); if (token === generation.current) setBegun(true) }
     catch { if (token === generation.current) { stop(); setSaveError(true); void play('/kids/media/curriculum/room-error.wav') } }
     finally { if (token === generation.current) { starting.current = false; setOpening(false) } }
@@ -274,7 +277,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     <section className="kids-activity-stage" aria-label={activity.instruction}>
       {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <PlayClipCourseProvider courseId={course.id} revision={course.revision}><KidsActivityView onCaptureChange={setCapturing} stopAudio={stop} key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} audioPosition={position} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} /></PlayClipCourseProvider>}
     </section>
-    <aside className="kids-guide" data-speaking={playing && activeSrc === activity.instructionAudio} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === activity.instructionAudio} onClick={() => void play(activity.instructionAudio)}><Ear size={40} /></button><ListenSlowToggle /></aside>
+    <aside className="kids-guide" data-speaking={playing && activeSrc === replayCueSrc(activity)} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === replayCueSrc(activity)} onClick={() => void play(replayCueSrc(activity))}><Ear size={40} /></button><ListenSlowToggle /></aside>
     {failed && !saveError && <AudioRecovery onRetry={retry} />}
     {saveError && <div className="kids-audio-error" role="alert"><button className="kids-button kids-save-retry" aria-label="이어할 위치 다시 저장" disabled={saving || opening} onClick={() => { if (retryAttempt.current) void advance(retryAttempt.current); else void startActivity() }}><RotateCcw size={40} /></button><span className="kids-sr">아직 저장하지 못했어요. 동그란 화살표로 다시 시도해 주세요.</span></div>}
     {exit && <ExitDialog onClose={() => setExit(false)} onExit={() => track({ name: 'kids_action', props: { action: 'exit', activity: activity.kind } })} />}
@@ -318,7 +321,7 @@ export function KidsComplete({ course, onBookBegin, onBookPage, todayBook, metBe
     <p className="kids-sr">오늘 놀이를 마쳤어요. 맞힌 개수와 관계없이 코스 완료 별 세 개예요.</p>
     <div className="kids-complete-tools">
       <button className="kids-button kids-complete-choice" data-destination="hello" aria-label="핍 인사 듣기" onClick={() => void play(course.completeAudio)}><Ear size={40} /></button>
-      {book && <button className="kids-button kids-complete-choice" data-destination="book" disabled={!canFree} aria-label="그림책 다시 읽기" onClick={() => { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><span className="kids-complete-book-cover" aria-hidden="true"><Image src={flatArt(book.pages[0].image)} alt="" width={160} height={100} /><BookOpen size={40} /></span></button>}
+      {book && <button className="kids-button kids-complete-choice" data-destination="book" disabled={!canFree} aria-label="그림책 다시 읽기" onClick={() => { setBookOpen(true); const cue = startCueSrc(book); if (cue) void play(cue); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><span className="kids-complete-book-cover" aria-hidden="true"><Image src={flatArt(book.pages[0].image)} alt="" width={160} height={100} /><BookOpen size={40} /></span></button>}
       {todayBook}
       {praiseChild && <PlayPraiseButton childId={praiseChild} play={src => void play(src)} />}
       <a className="kids-button kids-complete-choice" data-destination="home" href={PLAY_APP_PATH} aria-label="섬으로 돌아가기"><Home size={40} /></a>

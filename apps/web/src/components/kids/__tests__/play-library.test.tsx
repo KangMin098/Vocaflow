@@ -55,7 +55,7 @@ describe('Play picture-book library', () => {
     expect(host.querySelector('[aria-label="그림책 다시 읽기"] [aria-label="5장 중 2장"]')).not.toBeNull()
     await click('다음 활동')
     expect(page).toHaveBeenCalledWith('past-book-read', 1)
-    expect(mocks.play).toHaveBeenCalledWith(entries[1].activity.instructionAudio)
+    expect(mocks.play).not.toHaveBeenCalledWith(entries[1].activity.instructionAudio)
     await click('그림책 닫기')
     expect(host.querySelector('dialog[aria-label="그림책 도서관"]')).not.toBeNull()
     expect(host.querySelector('dialog[aria-label="그림책 다시 읽기"]')).toBeNull()

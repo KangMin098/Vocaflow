@@ -102,8 +102,8 @@ button.play-museum-case-art:focus-visible { outline: 3px solid #1f6feb; outline-
 .play-museum-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .play-museum-choices button[data-state="right"] { background: #2e7d5a; border-color: #2e7d5a; color: #fff; }
 .play-museum-choices button[data-state="wrong"] { background: #fbe9e6; border-color: #9c3a30; color: #9c3a30; }
-.play-museum-choices button[data-state="wrong"]::before { content: '다시 · '; }
-.play-museum-choices button[data-state="right"]::before { content: '정답 · '; }
+.play-museum-choices button[data-state="wrong"]::before { content: 'Again · '; }
+.play-museum-choices button[data-state="right"]::before { content: 'Yes · '; }
 .play-museum-feedback { min-height: 1.5em; }
 /* 다음 전시실 미리보기 */
 .play-museum-next { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 2px dashed #b89c6e; background: repeating-linear-gradient(135deg, #efe3cc 0 12px, #e8dabd 12px 24px); color: #3b2a1a; }

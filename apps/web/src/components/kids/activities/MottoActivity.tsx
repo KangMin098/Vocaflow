@@ -83,7 +83,7 @@ function ReadAlone({ activity, play, stopAudio, onComplete, onFeedback }: Props 
         <figcaption lang="en" className="kids-read-text">{current.text}</figcaption>
       </figure>
       <div className="kids-tools">
-        <button type="button" className="kids-button kids-read-aloud" aria-pressed={aloud} onClick={toggle}><Volume2 size={32} aria-hidden="true" /><span className="break-keep">읽어 주기</span></button>
+        <button type="button" className="kids-button kids-read-aloud" aria-pressed={aloud} onClick={toggle}><Volume2 size={32} aria-hidden="true" /><span className="break-keep" lang="en" aria-hidden="true">Read to me</span><span className="kids-sr">읽어 주기</span></button>
         <button type="button" className="kids-button kids-next" aria-label={page + 1 < activity.pages.length ? `다음 쪽 (${page + 1}/${activity.pages.length})` : '질문으로 가기'} onClick={turn}><ChevronRight size={44} aria-hidden="true" /></button>
       </div>
       <p className="kids-sr" role="status">{used ? '읽어 주기를 썼어요. 이번은 연습으로 세요.' : activity.instruction}</p>

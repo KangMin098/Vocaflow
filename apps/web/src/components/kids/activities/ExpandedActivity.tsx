@@ -9,6 +9,7 @@ import { Next } from './Next'
 import { ListenMoveScene } from './ListenMoveScene'
 import { ListenFindScene } from './ListenFindScene'
 import { ListenColorScene } from './ListenColorScene'
+import { startCueSrc } from '@/lib/play-content/guide-cue'
 
 type Expanded = Exclude<KidsActivityProps['activity'], { kind: 'listen' | 'initial' | 'final' | 'case-match' | 'trace' | 'repeat' | 'book' | 'missing-letter' | 'letter-tiles' | 'spell-pick' | 'sentence-picture' | 'rhyme-match' | 'read-pick' | 'scene-order' | 'sentence-blank' | 'odd-one-out' | 'word-change' | 'sentence-build' | 'read-match' | 'word-sort' | 'sight-pop' | 'listen-story' | 'read-alone' | 'say-picture' | 'say-frame' | 'write-picture' | 'write-frame' }>
 
@@ -37,7 +38,7 @@ export function ExpandedActivity({ activity, play, onComplete, onFeedback }: Kid
     const correct = next.every((entry, index) => entry === expected[index])
     if (firstResponse.current === null) { firstResponse.current = [...next]; firstCorrect.current = correct }
     if (correct) { solvedRef.current = true; setSolved(true); onFeedback?.('correct') }
-    else { misses.current += 1; setMistakes(misses.current); responseRef.current = []; setResponse([]); onFeedback?.(misses.current >= 2 ? 'help' : 'retry'); play(activity.instructionAudio) }
+    else { misses.current += 1; setMistakes(misses.current); responseRef.current = []; setResponse([]); onFeedback?.(misses.current >= 2 ? 'help' : 'retry'); const cue = startCueSrc(activity); if (cue) play(cue) }
   }
   function finish() {
     const attempt: KidsAttempt = { independent: true, activityId: activity.id, kind: activity.kind, firstCorrect: exposure || activity.kind === 'picture-match' || activity.kind === 'word-bingo' ? null : firstCorrect.current, assisted: misses.current >= 2 }

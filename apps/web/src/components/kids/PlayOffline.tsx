@@ -14,6 +14,7 @@ import { appendOfflineAttempt, clearOfflineSession, assertOfflineFresh, createOf
 import { prepareOfflineCache, registerOfflineWorker } from './offline/cache'
 import { offlineAudioSupported, prepareOfflineAudio, type OfflineAudioBank } from './offline/audio'
 import './play-offline.css'
+import { startCueSrc } from '@/lib/play-content/guide-cue'
 
 const now = () => new Date()
 const guide = (name: string) => `/kids/media/expansion/offline-${name}-v1.wav`
@@ -164,7 +165,7 @@ function OfflineDevice() {
   return <main className="kids-world kids-course play-offline-course" data-offline-index={index}>
     <header className="kids-course-header"><button className="kids-button" aria-label="자료 닫기" disabled={busy || capturing} onClick={close}><Home size={36} /></button>{course && activity ? <KidsActivityTrail activities={course.activities} index={index} /> : <span aria-hidden><WifiOff size={40} /></span>}<button className="kids-button" aria-label="연결 없이 이어하기 안내" disabled={capturing} onClick={() => void play(guide(activity && fresh ? 'start' : waiting ? 'pending' : 'connect'))}><Ear size={36} /></button></header>
     <section className="kids-activity-stage">
-      {activity && fresh ? started ? <KidsActivityView key={activity.id} activity={activity} play={src => void play(src)} stopAudio={stop} playingAudio={activeSrc} onCaptureChange={setCapturing} onComplete={complete} /> : <button className="kids-button kids-start" aria-label="준비한 활동 시작" onClick={() => { setStarted(true); void play(activity.instructionAudio); visit('start') }}><Play size={68} /></button> : <div className="play-offline-finish" role="status" aria-label={waiting ? '응답을 이 기기에 보관했어요. 연결되면 보내요.' : finished ? '온라인 홈에서 다음 코스를 확인해요.' : '연결해서 자료를 다시 준비해요.'}>{waiting ? <CloudUpload size={112} aria-hidden /> : finished ? <CloudCheck size={112} aria-hidden /> : <WifiOff size={112} aria-hidden />}<button className="kids-button" aria-label="연결 안내 듣기" onClick={() => void play(guide(waiting ? 'pending' : 'connect'))}><Ear size={44} /></button></div>}
+      {activity && fresh ? started ? <KidsActivityView key={activity.id} activity={activity} play={src => void play(src)} stopAudio={stop} playingAudio={activeSrc} onCaptureChange={setCapturing} onComplete={complete} /> : <button className="kids-button kids-start" aria-label="준비한 활동 시작" onClick={() => { setStarted(true); const cue = startCueSrc(activity); if (cue) void play(cue); visit('start') }}><Play size={68} /></button> : <div className="play-offline-finish" role="status" aria-label={waiting ? '응답을 이 기기에 보관했어요. 연결되면 보내요.' : finished ? '온라인 홈에서 다음 코스를 확인해요.' : '연결해서 자료를 다시 준비해요.'}>{waiting ? <CloudUpload size={112} aria-hidden /> : finished ? <CloudCheck size={112} aria-hidden /> : <WifiOff size={112} aria-hidden />}<button className="kids-button" aria-label="연결 안내 듣기" onClick={() => void play(guide(waiting ? 'pending' : 'connect'))}><Ear size={44} /></button></div>}
     </section>
     {failed && <AudioRecovery onRetry={retry} />}
     {!started && <footer className="play-offline-controls">{waiting > 0 && <button className="kids-button" aria-label="보관한 응답 보내기" disabled={busy} aria-busy={busy} onClick={() => void sync()}><CloudUpload size={38} /><RotateCcw size={24} /></button>}<a className="kids-button" href="/everyen/play" aria-label="온라인 홈으로"><Home size={38} /></a></footer>}
