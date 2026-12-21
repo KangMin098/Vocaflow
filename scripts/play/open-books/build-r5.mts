@@ -4,7 +4,7 @@
 //              + word_count(두 셈 일치) + series(자체 이야기만 · 섬 1 단원 차례). 쓰임: 카탈로그 play_usage 두 AI 일치(aloud 1-2).
 //   그림 산책: 기존 꾸러미 새 revision 에 walk 층(쪽마다 가리킬 것 · 두 AI 기록) + 판권·제목 쪽 excluded → 관문 통과면 개발 발행.
 // 기본은 계획만(쓰기 0) — 실제 검사(checkBundleAgainstBook · evalOpenBook)를 돌리고 계획 sha 를 낸다.
-// 쓰기: --commit --confirm-sha <계획 sha> --actor <개발 제작자 uid> (sha 가 같을 때만 · 새 revision 만 · 삭제 없음).
+// 쓰기: --commit --confirm-sha <계획 sha> --actor <개발 제작자 uid> --backup <앞 모습 파일> (sha 가 같을 때만 · 산책은 그 draft 행 UPDATE — 앞 모습을 먼저 파일로 · 삭제 없음 · 어긋나면 멈춤).
 // 실행(apps/web):
 //   node --env-file=<.env.local> --tls-max-v1.2 <tsx> --tsconfig tsconfig.json ../../scripts/play/open-books/build-r5.mts \
 //     --decisions <r5/decisions.json> --own <r5/bundle-own> --asb <r5/bundle-asb> [--plan-out <파일>]
@@ -15,6 +15,7 @@ import { createRequire } from 'node:module'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { checkBundleAgainstBook, savePlayBundle } from '../../../apps/web/src/lib/play-factory/book-shelf-server'
 import { BUNDLE_SCHEMA, type PlayBookBundleElements } from '../../../apps/web/src/lib/play-factory/book-bundle'
+import { bundleSha256 } from '../../../apps/web/src/lib/play-factory/book-bundle-hash'
 import { splitPremeet, type PremeetCandidate } from '../../../apps/web/src/lib/play-factory/premeet-split'
 import { wordClipIds } from '../../../apps/web/src/lib/play-factory/story-words'
 import { englishTokens } from '../../../apps/web/src/lib/play-factory/guide-words'
@@ -139,16 +140,20 @@ for (const d of dec.walk) {
   const { data: rows, error } = await db.from('play_book_bundles').select('id,revision,status,elements').eq('book_id', d.bookId).is('edition_id', null).order('revision', { ascending: false }).limit(1)
   if (error || !rows?.length) { fail.push(`${d.bookId.slice(0, 8)} ${d.title}: 꾸러미 없음`); continue }
   const cur = rows[0] as { id: string; revision: number; status: string; elements: Record<string, unknown> }
+  // 저장 RPC 는 revision>0 이면 그 행을 UPDATE 한다(새 행 아님) — 초안·검수 대기이고 아직 발행 표시 없는 행만 고친다.
+  if (!['draft', 'in_review'].includes(cur.status) || cur.elements.release !== undefined || cur.elements.dev_gates !== undefined) { fail.push(`${d.bookId.slice(0, 8)} ${d.title}: 지금 행이 ${cur.status}${cur.elements.release ? ` · release ${String(cur.elements.release)}` : ''} — 고치지 않음`); continue }
   const basis = (cur.elements.word_count_basis ?? {}) as Record<string, unknown>
   const walk: WalkLayer = { version: 1, points: d.points, judges: d.judges.map((j) => agree(j, walkPointsSha(d.points))) }
-  const elements = { ...cur.elements, walk, word_count_basis: { ...basis, excluded: d.title_pages } } as unknown as PlayBookBundleElements & Record<string, unknown>
+  const { release: _r, dev_gates: _g, ...base } = cur.elements
+  void _r; void _g
+  const elements = { ...base, walk, word_count_basis: { ...basis, excluded: d.title_pages } } as unknown as PlayBookBundleElements & Record<string, unknown>
   const check = await checkBundleAgainstBook(d.bookId, elements, db)
   const { data: cat } = await db.from('library_seed_catalog').select('curation_meta').eq('imported_book_id', d.bookId).limit(1)
   const usageOk = !!readPlayUsage(cat?.[0]?.curation_meta)?.ai_agreement
   const gate = evalOpenBook(elements, { license_ok: openBookRightsOk(b.source, b.license), age_band: b.age_band, illustrations: b.illustrations }, usageOk)
   report.push(`walk ${d.bookId.slice(0, 8)} ${d.title}: 검사 ${check.passed ? '통과' : check.issues.join(' | ')} · 관문 ${gate.ok ? '통과' : gate.reasons.join(',')} · 가리킬 것 ${d.points.length}쪽 · 뺀 쪽 ${d.title_pages.join(',') || '-'}`)
   if (!check.passed || !gate.ok) { fail.push(`${d.bookId.slice(0, 8)} ${d.title}: ${[...(check.passed ? [] : check.issues), ...gate.reasons].join(' | ')}`); continue }
-  plan.bundles.push({ op: 'save', bookId: d.bookId, title: d.title, expectedRevision: cur.revision, elements })
+  plan.bundles.push({ op: 'save', bookId: d.bookId, title: d.title, expectedRevision: cur.revision, before_sha: bundleSha256(cur.elements as unknown as PlayBookBundleElements), elements })
   plan.releases.push({ op: 'dev_release', bookId: d.bookId, title: d.title, revision: cur.revision + 1 })
 }
 
@@ -163,6 +168,15 @@ if (planOut) fs.writeFileSync(planOut, JSON.stringify({ sha, plan }, null, 1) + 
 if (args.includes('--commit')) {
   if (val('confirm-sha') !== sha) { console.error(`계획 sha 가 다르다: 지금 ${sha}`); process.exit(2) }
   const actor = need('actor')
+  // 되돌리기용 앞 모습 — 고칠 꾸러미 행(그림 산책)·카탈로그 행을 쓰기 전에 파일로 남긴다(UPDATE 는 옛 내용을 지운다)
+  const backupFile = need('backup')
+  const walkIds = (plan.bundles as { bookId: string; expectedRevision: number }[]).filter((b) => b.expectedRevision > 0).map((b) => b.bookId)
+  const asbIds = (plan.catalog as { op: string; imported_book_id?: string }[]).filter((c) => c.op === 'update_play_usage').map((c) => c.imported_book_id!)
+  const { data: preB, error: eb } = await db.from('play_book_bundles').select('*').in('book_id', walkIds).is('edition_id', null)
+  const { data: preC, error: ec } = await db.from('library_seed_catalog').select('id,imported_book_id,curation_meta').in('imported_book_id', asbIds)
+  if (eb || ec) throw new Error(`앞 모습을 읽지 못함: ${eb?.message ?? ec?.message}`)
+  fs.writeFileSync(backupFile, JSON.stringify({ plan_sha: sha, at: new Date().toISOString(), bundles: preB, catalog: preC }, null, 1) + '\n')
+  console.log(`앞 모습 저장 ${backupFile} (꾸러미 ${preB?.length} · 카탈로그 ${preC?.length})`)
   // ① 쓰임(카탈로그) — 새 본문은 play_usage 키 하나만 바꾸고, 자체 이야기는 새 행
   for (const c of plan.catalog as ({ op: 'insert'; row: Record<string, unknown> } | { op: 'update_play_usage'; imported_book_id: string; play_usage: PlayUsage })[]) {
     if (c.op === 'insert') {
@@ -178,14 +192,23 @@ if (args.includes('--commit')) {
     }
   }
   // ② 꾸러미 — 새 revision(draft · 제출 안 함)
-  for (const s of plan.bundles as { bookId: string; title: string; expectedRevision: number; elements: PlayBookBundleElements }[]) {
+  const saved = new Map<string, { id: string; sha: string }>()
+  for (const s of plan.bundles as { bookId: string; title: string; expectedRevision: number; before_sha?: string; elements: PlayBookBundleElements }[]) {
+    if (s.before_sha) { // 계획 뒤에 행이 바뀌었으면 고치지 않는다
+      const { data: now } = await db.from('play_book_bundles').select('elements_sha256,revision,status').eq('book_id', s.bookId).is('edition_id', null).eq('revision', s.expectedRevision).single()
+      if (!now || now.elements_sha256 !== s.before_sha) throw new Error(`계획 뒤 행이 바뀜 ${s.title} — 멈춤`)
+    }
     const r = await savePlayBundle(actor, s.bookId, s.expectedRevision, s.elements, false, db)
-    console.log(`저장 ${s.bookId.slice(0, 8)} ${s.title}: ${r.bundle ? `r${r.bundle.revision}` : `거절 ${r.check.issues.join(' | ')}`}`)
+    if (!r.bundle) throw new Error(`저장 거절 ${s.title}: ${r.check.issues.join(' | ')} — 멈춤`)
+    const want = bundleSha256(s.elements)
+    if (r.bundle.elements_sha256 !== want) throw new Error(`저장된 내용이 계획과 다름 ${s.title} — 멈춤`)
+    saved.set(s.bookId, { id: r.bundle.id, sha: r.bundle.elements_sha256 })
+    console.log(`저장 ${s.bookId.slice(0, 8)} ${s.title}: r${r.bundle.revision}`)
   }
   // ③ 그림 산책 개발 발행 — 관문을 다시 돌린다(우회 없음)
   for (const rel of plan.releases as { bookId: string; title: string; revision: number }[]) {
-    const { data } = await db.from('play_book_bundles').select('id,revision,elements_sha256').eq('book_id', rel.bookId).eq('revision', rel.revision).single()
-    if (!data) { console.log(`발행 건너뜀(새 revision 없음) ${rel.title}`); continue }
-    try { const x = await setDevRelease(data.id, data.elements_sha256, 'release', db); console.log(`개발 발행 ${rel.title}: ${x.release}`) } catch (e) { console.log(`발행 거절 ${rel.title}: ${(e as Error).message}`) }
+    const s = saved.get(rel.bookId) // 이번에 저장한 행·해시에만 — 다른 손이 바꿨으면 setDevRelease 가 해시 불일치로 거절
+    if (!s) { console.log(`발행 건너뜀(저장 안 됨) ${rel.title}`); continue }
+    try { const x = await setDevRelease(s.id, s.sha, 'release', db); console.log(`개발 발행 ${rel.title}: ${x.release}`) } catch (e) { console.log(`발행 거절 ${rel.title}: ${(e as Error).message}`) }
   }
 }

@@ -113,6 +113,9 @@ describe('plate 1 reading rule', () => {
     expect(guideReadable({ status: 'in_review', revision: 2, elements: { release: 'dev', dev_gates: ['read_aloud'], guide: unreviewed } }, 'kid', dev).ok).toBe(false)
     expect(guideReadable({ status: 'in_review', revision: 2, elements: { release: 'dev', dev_gates: ['read_aloud', 'guide'], guide: unreviewed } }, 'kid', dev).ok).toBe(true)
     expect(guideReadable({ status: 'in_review', revision: 2, elements: { release: 'dev', guide: unreviewed } }, 'kid', dev).ok).toBe(true)
+    // 검수된 draft 라도 이끎 관문 없이 개발 발행된 것(dev_gates 에 'guide' 없음)은 draft 길로 열지 않는다
+    expect(guideReadable({ status: 'draft', revision: 2, elements: { release: 'dev', dev_gates: ['read_aloud'], guide: reviewed } }, 'kid', dev).ok).toBe(false)
+    expect(guideReadable({ status: 'draft', revision: 2, elements: { release: 'dev', dev_gates: 'guide', guide: reviewed } }, 'kid', dev).ok).toBe(false)
   })
   it('judges each encoded response with loop-check', () => {
     const find = { ...countPack(), loop: { ...countPack().loop!, check: { method: 'tap_find' as const, answer: 'fish' } } }

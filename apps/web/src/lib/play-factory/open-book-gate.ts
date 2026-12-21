@@ -194,8 +194,10 @@ export function readWalkLayer(e: unknown): WalkLayer | null {
 
 /** elements.dev_gates — 개발 발행 때 통과한 관문. release 'dev' 인데 칸이 없으면 옛 개발 발행 = ['guide']. dev 가 아니면 빈 배열. */
 export function readDevGates(e: unknown): DevGate[] {
-  const el = e as { release?: unknown; dev_gates?: unknown } | null
+  const el = e as { release?: unknown; dev_gates?: unknown; guide?: unknown } | null
   if (el?.release !== 'dev') return []
-  if (!Array.isArray(el.dev_gates)) return ['guide']
+  // 칸 없는 옛 개발 발행 = 옛 관문(이끎)뿐 — 이끎 꾸러미가 있을 때만. 칸이 있는데 배열이 아니면(잘못된 모양) 아무 관문도 아니다.
+  if (el.dev_gates === undefined) return el.guide ? ['guide'] : []
+  if (!Array.isArray(el.dev_gates)) return []
   return DEV_GATES.filter((g) => (el.dev_gates as unknown[]).includes(g))
 }

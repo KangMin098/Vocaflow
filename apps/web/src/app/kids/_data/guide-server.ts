@@ -66,7 +66,10 @@ export function guideReadable(row: { status: string; revision: number; elements:
   if (row.status === 'approved' && release === 'prod') return { ok: true, devOnly: false }
   if (!devGuideBranchOpen(childId, env)) return { ok: false, devOnly: true }
   // 계약 판 11 — 개발 발행이 이끎 관문을 통과한 것일 때만(dev_gates 에 'guide', 칸 없는 옛 발행 = 이끎 관문). 읽어 줄 책·그림 산책만 통과한 발행은 이끎이 아니다.
-  return { ok: (release === 'dev' && readDevGates(row.elements).includes('guide')) || (row.status === 'draft' && isDevReviewedDraft(row.elements.guide, row.revision)), devOnly: true }
+  // 이끎 관문을 통과하지 않은 개발 발행(dev_gates 에 'guide' 없음)은 검수된 draft 길로도 열지 않는다.
+  const guideGate = readDevGates(row.elements).includes('guide')
+  if (release === 'dev') return { ok: guideGate, devOnly: true }
+  return { ok: row.status === 'draft' && isDevReviewedDraft(row.elements.guide, row.revision), devOnly: true }
 }
 
 interface BundleRow { book_id: string; status: string; revision: number; elements: { release?: unknown; level?: unknown; guide?: PlayGuidePack; narration?: { page: number; audio: string }[]; page_words?: { page: number; text: string }[] } }

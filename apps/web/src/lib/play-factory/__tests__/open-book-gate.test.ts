@@ -65,8 +65,11 @@ describe('walkGate — 그림 산책', () => {
 })
 
 describe('readDevGates', () => {
-  it('옛 개발 발행(칸 없음)은 이끎 관문뿐, dev 가 아니면 빈 배열', () => {
-    expect(readDevGates({ release: 'dev' })).toEqual(['guide'])
+  it('옛 개발 발행(칸 없음)은 이끎 꾸러미가 있을 때만 이끎 관문, dev 가 아니면 빈 배열', () => {
+    expect(readDevGates({ release: 'dev', guide: {} })).toEqual(['guide'])
+    expect(readDevGates({ release: 'dev' })).toEqual([])
+    expect(readDevGates({ release: 'dev', dev_gates: null, guide: {} })).toEqual([])
+    expect(readDevGates({ release: 'dev', dev_gates: 'guide', guide: {} })).toEqual([])
     expect(readDevGates({ release: 'dev', dev_gates: ['read_aloud'] })).toEqual(['read_aloud'])
     expect(readDevGates({ dev_gates: ['read_aloud'] })).toEqual([])
   })

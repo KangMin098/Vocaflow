@@ -137,7 +137,8 @@ export async function loadDevReleaseBoard(client = createAdminClient() as unknow
   const rows: DevBoardRow[] = []
   for (const r of latest.values()) {
     let gate: GateResult
-    try { gate = await devGateFor(r, client) } catch (e) { gate = { ok: false, reasons: [`read_error:${e instanceof Error ? e.message : 'unknown'}`] } }
+    // 이끎 현황판 — 통과 = 열리는 책 관문과 이끎 관문 모두(gates 에 'guide'). 이끎 실패 까닭은 reasons 로 올린다.
+    try { const g = await devGateFor(r, client); gate = { ok: g.gates.includes('guide'), reasons: [...g.reasons, ...(g.guide && !g.guide.ok ? g.guide.reasons.map((x) => `guide:${x}`) : [])], warnings: g.guide?.ok ? g.guide.warnings ?? [] : [] } } catch (e) { gate = { ok: false, reasons: [`read_error:${e instanceof Error ? e.message : 'unknown'}`] } }
     rows.push(devBoardRow({ id: r.id, book_id: r.book_id, title: r.book?.title ?? '', revision: r.revision, status: r.status, elements: r.elements as unknown as Record<string, unknown> }, gate, VOICE_GUIDE))
   }
   return rows.sort((a, b) => a.title.localeCompare(b.title))
