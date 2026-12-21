@@ -1,0 +1,390 @@
+{
+ "chunk": 1,
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "books": [
+  {
+   "book_id": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "kinds": {
+    "read": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "ad41a3ae-05e5-4069-8d56-63500541b120",
+   "kinds": {
+    "aloud": {
+     "verdict": "disagree",
+     "why": "섬 1~2 읽어 주기에 안 맞음: 4쪽 \"Cows and goats are paid as bride price in Uganda\"(혼인 대가 — 어른 문화 개념, 그림으로 못 받침) · 6쪽 \"source of security\" 추상 설명. 되풀이 문형 약함(3·5쪽 소리만).",
+     "suggest": {
+      "bands": [
+       "3-4"
+      ]
+     }
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": false,
+    "repeated_pattern": false,
+    "ok": false,
+    "why": "4쪽 bride price·6쪽 source of security 가 장면이 아닌 설명"
+   }
+  },
+  {
+   "book_id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+   "kinds": {
+    "aloud": {
+     "verdict": "disagree",
+     "why": "8쪽 \"Amos Quito\"(mosquito 말장난)가 이야기의 핵심인데 섬 1~2 한국 아이는 못 잡는다. 대화체로 그림이 뜻을 받치지 않고(어두운 방 목소리) 되풀이 문형 없음.",
+     "suggest": {
+      "bands": [
+       "3-4"
+      ]
+     }
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": false,
+    "repeated_pattern": false,
+    "ok": false,
+    "why": "말장난 반전·대화체 — 그림 받침·되풀이 없음"
+   }
+  },
+  {
+   "book_id": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+   "kinds": {
+    "aloud": {
+     "verdict": "disagree",
+     "why": "추상 개념 설명책: 4쪽 \"Coding is like a super secret language\" · 9쪽 \"It helps make amazing things\" · 12쪽 self-driving cars 등 — 쪽 글이 장면이 아니라 개념이라 섬 1~2 읽어 주기에 그림이 뜻을 받치지 못함.",
+     "suggest": {
+      "bands": [
+       "3-4"
+      ]
+     }
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": false,
+    "repeated_pattern": false,
+    "ok": false,
+    "why": "개념 설명 위주(4·9·13~15쪽)"
+   }
+  },
+  {
+   "book_id": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "1b061424-e11b-4b1b-955c-c09efff60681",
+   "kinds": {
+    "aloud": {
+     "verdict": "disagree",
+     "why": "쪽당 3문장이 많다(1·2·4·6·7쪽) · 6쪽 \"Fruits are different to vegetables\" · 7쪽 \"Fruits grow from flowers\" 등 과학 설명, 3쪽 \"When is an orange the colour green?\" 은 그림 없이 답 불가. 섬 1~2 읽어 주기엔 무겁다.",
+     "suggest": {
+      "bands": [
+       "3-4"
+      ]
+     }
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": false,
+    "picture_supports": false,
+    "repeated_pattern": true,
+    "ok": false,
+    "why": "쪽당 3문장·과학 설명; \"What colour is…?\" 문형은 있음"
+   }
+  },
+  {
+   "book_id": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "쪽마다 낱말 하나뿐(Man/Woman/Slow/Fast…) — 그림의 대비만으로 같은 경험이 선다. 그림 산책을 따로 열 만함.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "41147272-6773-4441-99dd-b742efded9d9",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "쪽마다 동물 이름표 하나(Dog, Duck, Cow…) — 글을 빼도 그림 보며 이름 말하기로 같은 경험.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "kinds": {
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "\"Uh-oh! Gappu … Gappu can't dance!\" 되풀이 · 동작(손 들기·점프)이 그림에 보임 · 10쪽만 길다"
+   }
+  },
+  {
+   "book_id": "161650de-9cbc-4c32-a96b-98768c7badf7",
+   "kinds": {
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": false,
+    "ok": true,
+    "why": "쪽당 한 문장·구체 장면(기침·마스크·손 씻기); 되풀이는 없으나 짧고 그림 받침 충분"
+   }
+  },
+  {
+   "book_id": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "쪽마다 감정 낱말 하나(Happy? Sad?…) — 표정 그림만으로 같은 이야기 나누기가 된다.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+   "kinds": {
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "\"Let us …\" 되풀이·행동 장면; 4쪽만 두 긴 문장(서빙 스푼)이라 나눠 읽기 무방"
+   }
+  },
+  {
+   "book_id": "88fc47ae-f153-421b-a823-87ddef9b3117",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    },
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": false,
+    "ok": true,
+    "why": "짧은 문장·고양이 장면; 3·5쪽 세 문장이지만 단순"
+   }
+  },
+  {
+   "book_id": "19e020eb-4813-47cd-b602-a54854dcc72f",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "68763f98-394f-43eb-bff6-3b5c1387e806",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "\"My aunt sells N fish\" 숫자만 바뀌는 셈 책 — 그림 속 생선 세기만으로 같은 경험.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "b610a058-76d0-46f2-af07-064fd7e37a90",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "\"one apple two apples\" 이름표+셈뿐 — 그림의 과일 세기로 같은 경험.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "쪽마다 이름표 하나(The kitchen, The door…) — 그림만으로 집 둘러보기가 선다.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+   "kinds": {
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": false,
+    "ok": true,
+    "why": "쪽당 한 문장·길 건너기 장면; 되풀이 없음"
+   }
+  },
+  {
+   "book_id": "98c15dac-6d2c-4081-bc58-0072dd474453",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    },
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "\"Selemeng has N … cats\" 셈 문형 · 164낱말이라 split 맞음"
+   }
+  },
+  {
+   "book_id": "631d996a-2584-4b27-ab8a-3d721da35368",
+   "kinds": {
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "\"I use my X to Y / I can Y …\" 되풀이가 중심; 0·12·13쪽 추상 문장(gates of consciousness)은 짧아 감수"
+   }
+  },
+  {
+   "book_id": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  }
+ ]
+}

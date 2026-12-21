@@ -1,0 +1,374 @@
+{
+ "chunk": 2,
+ "review": "ai_review",
+ "ai_model": "claude-opus-5-5",
+ "books": [
+  {
+   "book_id": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+   "kinds": {
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "\"X uses the Y to Z\" 되풀이·도구가 그림에 보임"
+   }
+  },
+  {
+   "book_id": "386316fb-2460-4342-afb1-8c7f080c7da9",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    },
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "\"This is a … / Who is in the …?\" 되풀이"
+   }
+  },
+  {
+   "book_id": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+   "kinds": {
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "\"We use… / Trees give us…\" 되풀이; 10쪽만 추상"
+   }
+  },
+  {
+   "book_id": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "쪽마다 동작 낱말 하나(Driving, Kicking…) — 그림의 동작만으로 같은 경험.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "\"Where is the X?\" 찾기 놀이 — 그림 속 동물 찾기 자체가 경험이라 글 없이도 선다.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    },
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": true,
+    "ok": true,
+    "why": "\"No, X. You are not big… I am big!\" 되풀이·점점 큰 동물; 6쪽만 길다"
+   }
+  },
+  {
+   "book_id": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    },
+    "read": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "글 있는 설명책(101낱말) — picture_only_assumed 는 틀림. 0쪽 \"Moving air is called wind… carries energy\" · 2~3쪽 에너지 축적·방출 개념은 그림만으로 서지 않는다. 그림 산책을 따로 줄 근거 없음.",
+     "suggest": {
+      "bands": []
+     }
+    },
+    "aloud": {
+     "verdict": "agree"
+    },
+    "read": {
+     "verdict": "disagree",
+     "why": "3~4 같이 읽기엔 어휘·개념이 무겁다: 2쪽 \"resists the wind's movement… energy can build up\" · 3쪽 \"violent burst\" · 5쪽 \"transform wind energy into electrical energy\". 읽어 주기(3-4)로 듣고, 아이가 읽는 것은 5-6부터.",
+     "suggest": {
+      "bands": [
+       "5-6",
+       "open"
+      ],
+      "mode": "together_to_alone"
+     }
+    }
+   }
+  },
+  {
+   "book_id": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    },
+    "aloud": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "글 있는 책(211낱말) — \"A drone is not a dragonfly/bird/kangaroo…\"(0~4쪽) 수수께끼 구조와 7~9쪽 미래 설명이 글에 있어 그림만으로 서지 않는다. picture_only_assumed 오판.",
+     "suggest": {
+      "bands": []
+     }
+    },
+    "read": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "글 없는 책(쪽 글 전부 빈칸) — 이 책이 줄 수 있는 쓰임은 그림 산책뿐이고 글을 빼는 손실이 없다. 판정자는 그림을 직접 볼 수 없어 \"그림만으로 이해되지 않음\" 근거를 확인할 수 없음(초안도 쪽 글 근거 없음). 그림 확인 전 거부보다 섬 1~2 그림 산책이 맞음.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "글 없는 책(쪽 글 전부 빈칸) — 이 책이 줄 수 있는 쓰임은 그림 산책뿐이고 글을 빼는 손실이 없다. 판정자는 그림을 직접 볼 수 없어 \"그림만으로 이해되지 않음\" 근거를 확인할 수 없음(초안도 쪽 글 근거 없음). 그림 확인 전 거부보다 섬 1~2 그림 산책이 맞음.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "글 없는 책(쪽 글 전부 빈칸) — 이 책이 줄 수 있는 쓰임은 그림 산책뿐이고 글을 빼는 손실이 없다. 판정자는 그림을 직접 볼 수 없어 \"그림만으로 이해되지 않음\" 근거를 확인할 수 없음(초안도 쪽 글 근거 없음). 그림 확인 전 거부보다 섬 1~2 그림 산책이 맞음.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "글 없는 책(쪽 글 전부 빈칸) — 이 책이 줄 수 있는 쓰임은 그림 산책뿐이고 글을 빼는 손실이 없다. 판정자는 그림을 직접 볼 수 없어 \"그림만으로 이해되지 않음\" 근거를 확인할 수 없음(초안도 쪽 글 근거 없음). 그림 확인 전 거부보다 섬 1~2 그림 산책이 맞음.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "글 없는 책(쪽 글 전부 빈칸) — 이 책이 줄 수 있는 쓰임은 그림 산책뿐이고 글을 빼는 손실이 없다. 판정자는 그림을 직접 볼 수 없어 \"그림만으로 이해되지 않음\" 근거를 확인할 수 없음(초안도 쪽 글 근거 없음). 그림 확인 전 거부보다 섬 1~2 그림 산책이 맞음.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "글 없는 책(쪽 글 전부 빈칸) — 이 책이 줄 수 있는 쓰임은 그림 산책뿐이고 글을 빼는 손실이 없다. 판정자는 그림을 직접 볼 수 없어 \"그림만으로 이해되지 않음\" 근거를 확인할 수 없음(초안도 쪽 글 근거 없음). 그림 확인 전 거부보다 섬 1~2 그림 산책이 맞음.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "글 없는 책(쪽 글 전부 빈칸) — 이 책이 줄 수 있는 쓰임은 그림 산책뿐이고 글을 빼는 손실이 없다. 판정자는 그림을 직접 볼 수 없어 \"그림만으로 이해되지 않음\" 근거를 확인할 수 없음(초안도 쪽 글 근거 없음). 그림 확인 전 거부보다 섬 1~2 그림 산책이 맞음.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "book_id": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "2321c86b-a6f0-4280-bf85-113c07070005",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "d49c80e3-06fb-4c99-9913-1df6fefd2a3b",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    },
+    "aloud": {
+     "verdict": "agree"
+    }
+   },
+   "aloud_fit": {
+    "per_page_ok": true,
+    "picture_supports": true,
+    "repeated_pattern": false,
+    "ok": true,
+    "why": "쪽당 한 문장·등교와 망고 세기 장면; 되풀이 약함"
+   }
+  },
+  {
+   "book_id": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+   "kinds": {
+    "walk": {
+     "verdict": "agree"
+    }
+   }
+  },
+  {
+   "book_id": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+   "kinds": {
+    "walk": {
+     "verdict": "disagree",
+     "why": "\"This is my X\" 몸 이름표뿐 — 그림 가리키며 이름 말하기로 같은 경험.",
+     "suggest": {
+      "bands": [
+       "1-2"
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

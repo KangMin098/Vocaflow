@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-21T04:09:06.369Z",
+  "measured_at": "2026-12-21T10:23:02.627Z",
   "books": 597,
   "rows": [
     {
@@ -31,10 +31,10 @@
       "label": "나 · 글 깨치기 (섬 2~3)",
       "min": 40,
       "prod": 0,
-      "dev": 15,
-      "draft": 342,
+      "dev": 16,
+      "draft": 341,
       "gapProd": 40,
-      "gapDev": 25,
+      "gapDev": 24,
       "byLevel": [
         {
           "level": 2,
@@ -45,14 +45,14 @@
         {
           "level": 3,
           "prod": 0,
-          "dev": 3,
-          "draft": 165
+          "dev": 4,
+          "draft": 164
         }
       ],
       "blocked": {
         "kids_rights": 0,
         "narration": 334,
-        "usage": 289,
+        "usage": 288,
         "gate": 326
       }
     },
@@ -108,10 +108,10 @@
       "label": "라 · 열린 바다",
       "min": 150,
       "prod": 0,
-      "dev": 15,
-      "draft": 450,
+      "dev": 16,
+      "draft": 449,
       "gapProd": 150,
-      "gapDev": 135,
+      "gapDev": 134,
       "byLevel": [
         {
           "level": 1,
@@ -122,8 +122,8 @@
         {
           "level": 2,
           "prod": 0,
-          "dev": 3,
-          "draft": 135
+          "dev": 4,
+          "draft": 134
         },
         {
           "level": 3,
@@ -141,7 +141,7 @@
       "blocked": {
         "kids_rights": 0,
         "narration": 444,
-        "usage": 394,
+        "usage": 393,
         "gate": 433
       }
     }
@@ -2712,9 +2712,7 @@
         "na",
         "ra_sea"
       ],
-      "unmet": [
-        "usage"
-      ],
+      "unmet": [],
       "narration": {
         "sentences": 11,
         "clearDone": 11,
@@ -9986,7 +9984,7 @@
     },
     {
       "band": "na",
-      "devClearAll": 15
+      "devClearAll": 16
     },
     {
       "band": "da",
@@ -9998,7 +9996,7 @@
     },
     {
       "band": "ra_sea",
-      "devClearAll": 15
+      "devClearAll": 16
     }
   ]
 }
