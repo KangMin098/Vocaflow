@@ -184,6 +184,18 @@ function HouseDoor() {
 
 /** 오늘의 책 — 표지가 25° 열린 오린 종이 책(뒤판 · 책장 가장자리 · 표지 그림) */
 function TodayBook({ cover }: { cover: string | null }) {
+  const blank = useLayer('prop-bookblank')
+  if (blank) {
+    // 게임 그림: 두꺼운 종이 공예 책(빈 앞면)이 서 있고, 진짜 표지는 앞면 자리(그림을 재서 정한 사각형)에 그대로 붙는다 — 표지 그림은 고치지 않는다(3차 §1)
+    return (
+      <span className="ph-tbook ph-tbook-art" data-papercut-book="today">
+        <img className="ph-tbook-blank" src={blank.src} alt="" aria-hidden="true" data-game-layer={blank.key} draggable={false} />
+        <span className="ph-tbook-art-front">
+          {cover ? <Image src={cover} alt="" width={240} height={300} /> : null}
+        </span>
+      </span>
+    )
+  }
   return (
     <span className="ph-tbook" data-papercut-book="today">
       <span className="ph-tbook-back" />
@@ -245,6 +257,9 @@ function NextIsland() {
 
 /** 지금 돌의 빛 — 오린 종이 후광 두 겹이 숨쉬듯 밝아졌다 흐려진다(SVG, 점선 고리 아님) */
 function NowRing() {
+  // 게임 그림 켬: 종이 잎·꽃 고리 그림(3차 지시 §2 — CSS·벡터 후광 대신 같은 재료). 그림이 없으면 옛 후광.
+  const art = useLayer('prop-ring')
+  if (art) return <img className="ph-ring ph-ring-art" src={art.src} width={art.w} height={art.h} alt="" aria-hidden="true" data-game-layer={art.key} draggable={false} />
   return (
     <svg className="ph-ring" viewBox="0 0 200 70" width="200" height="70" aria-hidden="true" focusable="false">
       <path className="ph-halo-outer" d="M8 37 C 10 18 52 6 100 7 C 150 6 192 17 193 35 C 195 54 152 65 101 64 C 48 66 6 56 8 37 Z" fill="var(--pc-paper)" />
@@ -481,13 +496,13 @@ function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked,
             </button>
           </span>
           {onMap
-            ? <span className="ph-at ph-place ph-boat" style={at(94, 56, '12vmin')}>
+            ? <span className="ph-at ph-place ph-boat" style={at(artOn ? 90 : 94, 56, '12vmin')}>
                 <button type="button" className="ph-btn pc-touch" aria-label="배 타고 지도 보기" data-destination="map" onClick={event => place(event, onMap, 'boat')}>
                   <span className="ph-art"><Boat /></span>
                   <Tag text="Map" show={labels} />
                 </button>
               </span>
-            : <span className="ph-at ph-art ph-boat" data-react="boat" style={at(94, 56, '12vmin')}><Boat /></span>}
+            : <span className="ph-at ph-art ph-boat" data-react="boat" style={at(artOn ? 90 : 94, 56, '12vmin')}><Boat /></span>}
         </div>
       </div>
 
@@ -538,7 +553,7 @@ function PaperHomeScene({ course, cursor, complete, stars, startHref, onBlocked,
           </ol>
 
           <span className="ph-at ph-art ph-book-hill" data-react="hill" style={at(bookAt.x, bookAt.y - 5, '10vmin')}><BookMound /></span>
-          <span className="ph-at ph-bookspot" style={at(bookAt.x, bookAt.y + 2, '37vmin')}>
+          <span className="ph-at ph-bookspot" style={at(bookAt.x, bookAt.y + (artOn ? 0 : 2), artOn ? '23vmin' : '37vmin')}>
             {bookIsCurrent && startHref
               ? <Link ref={bookLink} href={startHref} className="ph-btn pc-touch ph-book-btn" aria-label={startLabel} data-destination="start" onClick={openCurrentBook}><span className="ph-book ph-book-glint" data-open={opening || undefined}>{bookArt}</span></Link>
               : bookIsCurrent ? go(<span className="ph-book ph-book-glint">{bookArt}</span>, 'ph-book-btn', startLabel)

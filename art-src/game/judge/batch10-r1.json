@@ -1,0 +1,27 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 10, "date": "2026-12-22" },
+  "pip-sheet-walk-jump.r3": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This fixes the single r2 failure. The sheet is 1252x1364 = 4x4 cells of 313x341, matching r3.json. A sharp scan of every cell finds 0 pixels with alpha>8 on the top row, the bottom row, the left column or the right column, in all 16 cells. The topmost alpha>8 row per cell is y 23-45, so even the airborne frames 10-11 (y 23) keep 23 px of clearance. The sheet's border alpha is 0. At 3x on #111, the yellow scalloped shell on the beanie is whole, with its fan ribs and rounded top, in the previously clipped cells 3, 7, 10 and 11. About the source: the original B/pip-sheet-walk-jump.png is an opaque 1254x1254 RGB sheet on near-white (254,254,254), with min alpha 255. At 2x/3x every one of its 16 cells shows a complete shell with white space above it. So the source generation was not clipped, and the r2 cut came only from the alignment shift, which r3's headroom resolves. Consistency is unchanged from r2: it is the same side-view Pip in every cell (green beanie with two cream stripes and a yellow shell, pink frond gills, yellow vest with compass, navy shorts with toggles, curled tail, dot-eye smile). The walk frames 0-7 have a common baseline (bottom y 321 in every walk cell) and steady heights (alpha>8 h 292-296), so the loop will not pop. The jump reads as crouch (8), push-off (9), airborne with arms up (10-11), descent (12), landing crouch (13) and recovery (14-15), and the airborne frames rise off the baseline (bottom 295/279). On #111 there is no solid white fringe, only the faint speckled light tail rim already noted in r2, which is negligible at sprite size. Semi-transparent pixels are 3.4% of visible pixels."
+  },
+  "prop-grass": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This matches the brief: one upright tuft of about eight curved paper blades of different heights in lime and leaf green. The tallest blade is in the centre, and the side blades curl outward with a folded centre crease and a lighter cut edge. It is matte paper/felt with a fine fibre and crinkle texture and no stitching, the same material as prop-flower's leaves. It sits well in a row with star, flower, sun and snail. There is no face and no text, and it is a generic design. The alpha is clean: 1254x1254, 71.5% transparent, semi-transparent pixels 6.4% of visible, and border alpha 1. The margins are L10.0 T10.7 R8.6 B10.9%, so nothing is cropped. Zoomed at 2x on white and teal, the blade tips show no halo or dark fringe. The soft contact shadow under the base is dark olive (mean RGB 76,84,27, max alpha 127), like the passed props."
+  },
+  "prop-butterfly": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This is a front-view paper butterfly with four rounded wings. The upper wings are sky-blue felt with lemon-yellow teardrop insets and pale-blue dot discs. The lower wings are yellow with pale-blue teardrop insets. It has a slim brown wrapped-paper body and two short antennae with curled tips. The layering is clear thick felt card with no stitching, and the palette sits with the passed props. A minor point that does not fail: the brief says 'wings half open', but the wings are spread fully flat, so it reads as a front-on symmetric butterfly rather than a three-quarter fold. For a small home-screen decoration that reads well and is not a concrete defect. It has no face and no text, and it is generic. The alpha is clean: 58.8% transparent, semi-transparent pixels 5.8% of visible, and border alpha 1. The margins are L4.8 T20.7 R4.9 B16.6%. Those are wide-shape margins, the same pattern as prop-snail, and nothing is cropped. Zoomed at 2x on teal, the antenna curls and wing rims are clean, with no light halo."
+  },
+  "prop-bookmound": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "This matches the brief: a small rounded hill of three to four layered wavy green felt-paper strips, with three closed books (red, blue and yellow) half tucked into the slope and small paper grass sprouts between them. Zoomed at 2x, the covers and spines are completely blank, showing only felt texture and a spine fold, with no letters, marks or logo-like shapes. The page blocks are plain cream. The material and colour saturation match the passed props, and the grass sprouts echo prop-grass. It has no face and is generic. The alpha is clean: 60.6% transparent, semi-transparent pixels 4.6% of visible, and border alpha 1. The margins are L4.5 T23.4 R4.7 B18.2%, the wide-shape pattern, with nothing cropped. On #111 at 2x the base shows a faint soft shadow. That shadow is dark olive (mean RGB 79,93,5 at mean alpha 33, max 99), not a light matte halo, and it matches the contact shadows of the passed snail and flower."
+  }
+}

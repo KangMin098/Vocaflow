@@ -10,7 +10,7 @@ import { ITEMS } from './prompts.mjs'
 
 const GAME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const judgeDir = path.join(GAME, 'judge')
-const judgeFiles = fs.existsSync(judgeDir) ? fs.readdirSync(judgeDir).filter((f) => f.endsWith('.json')).sort() : []
+const judgeFiles = fs.existsSync(judgeDir) ? fs.readdirSync(judgeDir).filter((f) => f.endsWith('.json')).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) : [] // batch4 < batch13(숫자 차례 — 글자 차례면 옛 판정이 마지막이 된다)
 const rounds = judgeFiles.map((f) => ({ file: f, data: JSON.parse(fs.readFileSync(path.join(judgeDir, f), 'utf8')) }))
 const extra = fs.existsSync(path.join(GAME, 'retries.json')) ? JSON.parse(fs.readFileSync(path.join(GAME, 'retries.json'), 'utf8')) : {}
 

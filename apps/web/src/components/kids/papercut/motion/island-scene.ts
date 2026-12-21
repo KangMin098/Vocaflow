@@ -17,7 +17,9 @@ export type IslandSceneInput = {
   nodes: IslandSceneNode[]
   /** 그림 높이 대비 자리 크기(%) — 길 너비의 1.2배쯤 */
   nodeSize: number
-  pip: { idle: string; walkA: string; walkB: string; /** 눈 감은 기본 자세(통과했을 때만) — 서 있을 때 2.5~5초마다 120ms 깜박임 */ blink?: string; /** 다음 자리 가리키기 — 도착 뒤 1.8초, 그 뒤 6초마다 1.5초 */ point?: string }
+  pip: { idle: string; walkA: string; walkB: string; /** 눈 감은 기본 자세(통과했을 때만) — 서 있을 때 2.5~5초마다 120ms 깜박임 */ blink?: string; /** 다음 자리 가리키기 — 도착 뒤 1.8초, 그 뒤 6초마다 1.5초 */ point?: string
+    /** 걷기 시트(모션 지시 (가) 단계 · 판정 통과했을 때만) — 있으면 걷기는 두 장 바꾸기 대신 시트 칸을 돈다. fig = 칸 높이 중 몸이 차지하는 비율(자세 그림과 같은 키로 맞춘다) */
+    sheet?: { url: string; cols: number; rows: number; walk: readonly number[]; anchor: readonly [number, number]; fig: number } }
   /** 핍이 걸을 길(마지막 점 = 지금 자리) */
   walk: Pt[]
   listening: () => boolean
@@ -78,7 +80,7 @@ type Live = { p: Particle; vx: number; vy: number; life: number; max: number; sp
 
 export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInput): Promise<IslandSceneHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const urls = [input.bg, ...Object.values(input.nodeArt), input.pip.idle, input.pip.walkA, input.pip.walkB, ...(input.pip.blink ? [input.pip.blink] : []), ...(input.pip.point ? [input.pip.point] : []), ...input.nodes.flatMap(n => (n.flag ? [n.flag] : []))]
+  const urls = [input.bg, ...Object.values(input.nodeArt), input.pip.idle, input.pip.walkA, input.pip.walkB, ...(input.pip.blink ? [input.pip.blink] : []), ...(input.pip.point ? [input.pip.point] : []), ...(input.pip.sheet ? [input.pip.sheet.url] : []), ...input.nodes.flatMap(n => (n.flag ? [n.flag] : []))]
   const unique = [...new Set(urls)]
   await PIXI.Assets.load(unique)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u)
@@ -168,16 +170,31 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
   // 핍(걷기 두 장 번갈아 + 위아래 + 발 먼지, 서면 숨) — 그물(무게 지도: 머리·깃·꼬리)로 그린다. 기준점 = 자세마다 잰 발 가운데.
   const pip: MeshPlane = new PIXI.MeshPlane({ texture: tex(input.pip.idle), verticesX: PIP_MESH_COLS, verticesY: PIP_MESH_ROWS })
   camera.addChild(pip)
+  // 첫 배치(크기·자리) 전에는 숨긴다 — 배치 전 한 프레임이라도 원래 텍스처 크기로 그려지면 핍이 몇 배로 보인다(3차 §5)
+  pip.visible = false
   const pipPos = pip.geometry.getBuffer('aPosition')
   const pipRest = Float32Array.from(pipPos.data as Float32Array)
   const pipOut = new Float32Array(pipRest.length)
+  // 그물 꼭짓점은 첫 자세 그림(픽셀) 크기로 만들어졌다 — 시트 칸(313×341)처럼 크기가 다른 그림으로 바꾸면 꼭짓점도 그 크기로 맞춘다(안 맞추면 핍이 약 2배로 그려진다 · 독립 채점 r1)
+  const restW = pip.texture.width, restH = pip.texture.height
+  const pipFit = new Float32Array(pipRest.length)
+  const restFor = (w: number, h: number): Float32Array => {
+    if (w === restW && h === restH) return pipRest
+    const kx = w / restW, ky = h / restH
+    for (let i = 0; i < pipRest.length; i += 2) { pipFit[i] = pipRest[i] * kx; pipFit[i + 1] = pipRest[i + 1] * ky }
+    return pipFit
+  }
   let pipUrl = ''
   let pipParts: PipPart[] | null = null
   const pipSquash = new Spring(1, SPRINGS.pop)
+  // 자세 그림은 몸이 높이의 약 96%(가장자리 2% 여백) — 시트 칸은 fig 만큼. 키를 맞추는 배율
+  const POSE_FIG = 0.96
+  let pipFig = POSE_FIG
   const setPip = (url: string) => {
     if (url === pipUrl) return
     pipUrl = url
     pip.texture = tex(url)
+    pipFig = POSE_FIG
     const pose = poseOf(url)
     const w = pose ? PIP_WEIGHTS[pose] : null
     pipParts = w ? vertexParts(w) : null
@@ -185,12 +202,31 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
     const feet = w?.anchors.feet ?? [50, 96]
     pip.pivot.set((feet[0] / 100) * t.width, (feet[1] / 100) * t.height)
   }
+  // 시트 칸 텍스처(한 번 잘라 둔다) — 칸은 무게 지도가 없어 그물 휨 없이 그대로 그린다
+  const sheet = input.pip.sheet
+  const sheetFrames: Texture[] = []
+  if (sheet) {
+    const base = tex(sheet.url)
+    const cw = base.width / sheet.cols, ch = base.height / sheet.rows
+    for (let i = 0; i < sheet.cols * sheet.rows; i++) {
+      sheetFrames.push(new PIXI.Texture({ source: base.source, frame: new PIXI.Rectangle((i % sheet.cols) * cw, Math.floor(i / sheet.cols) * ch, cw, ch) }))
+    }
+  }
+  const setPipFrame = (i: number) => {
+    const key = `sheet#${i}`
+    if (!sheet || key === pipUrl) return
+    pipUrl = key
+    pip.texture = sheetFrames[i]
+    pipParts = null
+    pipFig = sheet.fig
+    pip.pivot.set(sheet.anchor[0] * pip.texture.width, sheet.anchor[1] * pip.texture.height)
+  }
   setPip(input.pip.idle)
   if (!reduced && pipParts) ambient.push('pip-mesh')
   let nextBlink = 2.5 + rnd() * 2.5
   let arriveAt = -1
   let standPose = ''
-  if (input.pip.blink) ambient.push('pip-blink')
+  if (input.pip.blink && !reduced) ambient.push('pip-blink')
   const walkPath = input.walk.length >= 2 ? new PathFollower(input.walk) : null
   const WALK_S = reduced ? 0 : 1.6
   let walkT = walkPath ? (reduced ? 1 : 0) : 1
@@ -260,8 +296,8 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
     const pose = poseOf(pipUrl)
     const w = pose ? PIP_WEIGHTS[pose] : null
     const data = pipPos.data as Float32Array
-    if (!w || !pipParts || reduced || off.has('mesh')) { data.set(pipRest); pipPos.update(); return }
-    deformPip(pipRest, pipParts, w, pip.texture.width, pip.texture.height, { now, lookX: parallax.x.value, amount: amb }, pipOut)
+    if (!w || !pipParts || reduced || off.has('mesh')) { data.set(restFor(pip.texture.width, pip.texture.height)); pipPos.update(); return }
+    deformPip(restFor(pip.texture.width, pip.texture.height), pipParts, w, pip.texture.width, pip.texture.height, { now, lookX: parallax.x.value, amount: amb }, pipOut)
     data.set(pipOut)
     pipPos.update()
   }
@@ -372,23 +408,28 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
       for (const m of memoryFlowers) m.s.rotation = reduced ? 0 : Math.sin(now * 1.2 + m.phase) * 0.08 * amb
 
       // 핍: 걷기 → 서서 숨
-      const pk = (H * 0.16) / pip.texture.height
+      // 키 배율은 이번 프레임의 그림을 고른 「뒤」에 잰다 — 고르기 전 텍스처(서기 그림 ↔ 시트 칸, 높이가 다르다)로 재면 그 프레임만 핍이 몇 배가 된다
+      const pkOf = () => (H * 0.16 * (POSE_FIG / pipFig)) / pip.texture.height
       const sq = pipSquash.step(dt)
       if (walkPath && walkT < 1) {
         walkT = Math.min(1, walkT + dt / WALK_S)
         const p = walkPath.at(walkT)
         stepPhase += dt
         const step = Math.floor(stepPhase / 0.18)
-        setPip(step % 2 ? input.pip.walkB : input.pip.walkA)
+        // 시트가 있으면 걷기 여덟 칸을 0.09초씩(한 바퀴 0.72초 = 두 걸음), 없으면 두 장 바꾸기
+        if (sheet && sheet.walk.length) setPipFrame(sheet.walk[Math.floor(stepPhase / 0.09) % sheet.walk.length])
+        else setPip(step % 2 ? input.pip.walkB : input.pip.walkA)
+        const pk = pkOf()
         pip.scale.set(pk * (Math.cos(p.angle) < 0 ? -1 : 1), pk)
         // 도착: 찌그러짐 → 서는 자세로 바꿈 → 튐
         if (walkT >= 1 && !reduced) { pipSquash.value = 0.86; pipSquash.kick(3) }
         pip.position.set((p.x / 100) * W, (p.y / 100) * H - Math.abs(Math.sin(stepPhase * Math.PI / 0.18)) * H * 0.008)
+        pip.visible = true
         if (step !== Math.floor((stepPhase - dt) / 0.18)) spawn('dust', pip.x, pip.y, (rnd() - 0.5) * 40, -20, 0.5)
       } else if (input.walk.length) {
         const end = input.walk[input.walk.length - 1]
-        // 깜박임: 눈 감은 그림을 120ms 끼운다(움직임 줄이기에서도 깜박임은 남긴다 — 이동이 아니다)
-        const blinking = !!input.pip.blink && now >= nextBlink && now < nextBlink + 0.12
+        // 깜박임: 눈 감은 그림을 120ms 끼운다. 움직임 줄이기에서는 늘 움직임 0 을 지키려고 끈다(측정 §6 — 깜박임도 늘 움직임으로 센다)
+        const blinking = !reduced && !!input.pip.blink && now >= nextBlink && now < nextBlink + 0.12
         if (input.pip.blink && now >= nextBlink + 0.12) nextBlink = now + 2.5 + rnd() * 2.5
         if (arriveAt < 0) arriveAt = now
         const since = now - arriveAt
@@ -400,8 +441,10 @@ export async function buildIslandScene(ctx: SceneContext, input: IslandSceneInpu
         standPose = wantPose
         setPip(want)
         const breath = reduced ? 0 : Math.sin(now * (Math.PI * 2 / 3)) * 0.02 * amb
+        const pk = pkOf()
         pip.scale.set(pk / Math.sqrt(Math.max(0.5, sq)), pk * (1 + breath) * sq)
         pip.position.set((end.x / 100) * W, (end.y / 100) * H)
+        pip.visible = true
       }
       drawPip(now, amb)
 

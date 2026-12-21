@@ -13,9 +13,9 @@ import { buildIslandScene, type IslandSceneHandle } from '../motion/island-scene
 import { buildSeaScene } from '../motion/sea-scene'
 import { ISLAND_OPEN } from '../motion/timelines'
 import { Boat, CloudPuff, Flag, IslandLandmark, PipFigure, PipHouse, Stepstone, type FlagPicture, type IslandNo } from '../art'
-import { reducedMotion } from '../PapercutRoot'
+import { reducedMotion, wobble } from '../PapercutRoot'
 import { gameAsset } from './context'
-import { SEA7_SLOTS } from './sea7-slots'
+import { SEA7_ASPECT, SEA7_SLOTS } from './sea7-slots'
 import { ISLAND1_SPOTS, ISLAND1_SUMMIT } from './island1-spots'
 import { ISLAND1_PATH_DOCK, ISLAND1_PATH_GATES, ISLAND1_PATH_LINE, ISLAND1_PATH_SPOTS, ISLAND1_PATH_SUMMIT, ISLAND1_PATH_WIDTH_PCT } from './island1-path'
 import { PathFollower } from '../motion/core'
@@ -39,17 +39,19 @@ export function GameStage({ bg, className, children, label, canvas }: { bg: stri
 
 export type SeaIsland = { name: string; ready: boolean; here: boolean; peek: boolean; peekN: number }
 type CloudBit = { variant: 0 | 1 | 2; x: number; y: number; z: number; flip?: boolean }
-/** 잠긴 섬 구름 — 세 가지 구름 그림을 섬마다 다르게 섞는다(섬 상자 안 %, z = 섬 크기 비) */
+/** 잠긴 섬 구름 — 섬마다 두 덩어리를 아래쪽 가장자리에(상징물 꼭대기가 보이게 · 2차 지시 §3 · 독립 채점 r1 「구름 더미」) */
+// 3차 지시 §4: 잠긴 섬마다 구름 한두 덩이로 섬의 아래 절반만(위 56% 이하) 가린다 — 상징물과 섬 윤곽이 보이고, 덩이는 섬 상자 안(오른끝 ≤ 82%)이라 이웃 섬 구름과 띠가 되지 않는다
 const GAME_CLOUDS: readonly (readonly CloudBit[])[] = [
-  [{ variant: 0, x: 2, y: 22, z: 0.75 }, { variant: 1, x: 40, y: 14, z: 0.7, flip: true }, { variant: 2, x: 18, y: 44, z: 0.8 }],
-  [{ variant: 1, x: -2, y: 26, z: 0.8 }, { variant: 2, x: 44, y: 20, z: 0.7 }, { variant: 0, x: 20, y: 48, z: 0.75, flip: true }],
-  [{ variant: 2, x: 4, y: 18, z: 0.8, flip: true }, { variant: 0, x: 42, y: 30, z: 0.75 }, { variant: 1, x: 14, y: 46, z: 0.7 }],
-  [{ variant: 0, x: -4, y: 30, z: 0.8 }, { variant: 2, x: 38, y: 16, z: 0.75 }, { variant: 1, x: 24, y: 46, z: 0.8, flip: true }],
-  [{ variant: 1, x: 6, y: 16, z: 0.75, flip: true }, { variant: 0, x: 44, y: 34, z: 0.8 }, { variant: 2, x: 8, y: 46, z: 0.7 }],
-  [{ variant: 2, x: 0, y: 24, z: 0.8 }, { variant: 1, x: 40, y: 22, z: 0.75 }, { variant: 0, x: 22, y: 48, z: 0.75, flip: true }],
-  [{ variant: 0, x: 4, y: 24, z: 0.8, flip: true }, { variant: 2, x: 42, y: 18, z: 0.7 }, { variant: 1, x: 18, y: 46, z: 0.8 }],
+  [{ variant: 0, x: 16, y: 56, z: 0.8 }],
+  [{ variant: 1, x: 26, y: 58, z: 0.76, flip: true }],
+  [{ variant: 2, x: 14, y: 56, z: 0.8, flip: true }, { variant: 0, x: 58, y: 64, z: 0.4 }],
+  [{ variant: 0, x: 24, y: 57, z: 0.78, flip: true }],
+  [{ variant: 1, x: 12, y: 58, z: 0.8 }, { variant: 2, x: 60, y: 64, z: 0.4, flip: true }],
+  [{ variant: 2, x: 20, y: 56, z: 0.8, flip: true }],
+  [{ variant: 0, x: 22, y: 58, z: 0.78 }],
 ]
-
+// 등대 불빛: 열린 바다 섬(자리 7) 그림 안 등불 = 그림의 (50%, 18%) — 자리 상자 폭 2r/0.84, 그림 비 697×720, 바탕 비 1536×1024 로 바탕 % 로 옮긴다
+const SEA_LAMP = (() => { const s = SEA7_SLOTS[6]; const w = (s.r * 2) / 0.84; const h = w * SEA7_ASPECT * (720 / 697); return { x: s.x, y: s.y + (0.18 - 0.5) * h } })()
 const SEA_SEEN_KEY = 'everyen-play-sea-seen-ready'
 /** 지난번 본 뒤 새로 열린 섬(가장 앞의 하나) — 처음 보는 기기는 없음 */
 export function freshlyOpened(ready: readonly boolean[], seenCount: number | null): number | null {
@@ -58,6 +60,12 @@ export function freshlyOpened(ready: readonly boolean[], seenCount: number | nul
   return count > seenCount ? ready.lastIndexOf(true) : null
 }
 const SAIL_MS = 480
+
+/** 핍 걷기·뛰기 시트(4×4 · 10차 판정 통과 · sheet-prep.cjs 가 칸 313×341, 발밑 = 칸의 (0.5, 0.94)) — 걷기 여덟 칸이 위 두 줄. 몸 키 ≈ 칸의 86% */
+const PIP_SHEET = () => {
+  const a = gameAsset('pip-sheet-walk')
+  return a ? { url: a.src, cols: 4, rows: 4, walk: [0, 1, 2, 3, 4, 5, 6, 7], anchor: [0.5, 0.94] as const, fig: 0.865 } : undefined
+}
 
 export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, onPoke, listening = false }: {
   islands: readonly SeaIsland[]
@@ -73,7 +81,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
   const [canvas, setCanvas] = useState<'on' | 'fallback' | undefined>(undefined)
   const listeningRef = useRef(listening)
   listeningRef.current = listening
-  const buildSea = useCallback((ctx: Parameters<typeof buildSeaScene>[0]) => buildSeaScene(ctx, { bg: gameAsset('map-sea-bg7')?.src ?? '', listening: () => listeningRef.current }), [])
+  const buildSea = useCallback((ctx: Parameters<typeof buildSeaScene>[0]) => buildSeaScene(ctx, { bg: gameAsset('map-sea-bg7')?.src ?? '', listening: () => listeningRef.current, beam: SEA_LAMP }), [])
   // 배 타고 들어가기: 누른 섬으로 카메라가 당겨진 뒤(0.48초) 섬 안으로. 그 사이 다시 누르면 바로.
   const [sail, setSail] = useState<number | null>(null)
   const sailTimer = useRef<number | undefined>(undefined)
@@ -104,14 +112,16 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
   const here = Math.max(0, islands.findIndex(i => i.here))
   const slot = (i: number) => SEA7_SLOTS[i]
   const spotStyle = (i: number): CSSProperties => at([slot(i).x, slot(i).y], { width: `${(slot(i).r * 2) / 0.84}%` })
-  // 배는 지금 섬 자리의 오른쪽 아래 물 위(반지름은 그림 너비 % → 높이 % 는 ×1.5)
+  // 배는 지금 섬 자리의 오른쪽 아래 물 위(반지름은 그림 너비 % → 높이 % 는 ×1.5).
+  // 배 상자의 왼변이 섬 가운데보다 오른쪽에 오게 — 섬 가운데를 누르는 손가락이 배에 먹히지 않는다(검사에서 섬 1 누름이 배 상자에 가로막혔다)
   const boatAt = sail ?? here
-  const boat: [number, number] = [slot(boatAt).x + slot(boatAt).r * 0.95, slot(boatAt).y + slot(boatAt).r * 1.5 * 0.85]
+  const boat: [number, number] = [Math.min(95, slot(boatAt).x + slot(boatAt).r * 1.7), Math.min(92, slot(boatAt).y + slot(boatAt).r * 1.5 * 0.85 + 2)]
   return (
     <GameStage bg="map-sea-bg7" className="gm-sea" label="바다 지도 그림" canvas={canvas}>
-      <PixiStage name="sea" build={buildSea} reduced={reducedMotion()} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />
       <div className="gm-sea-camera" data-sail={sail ?? undefined} data-opening={opening ?? undefined} onPointerDownCapture={skipOpening}
         style={sail !== null ? { transformOrigin: `${slot(sail).x}% ${slot(sail).y}%` } : opening !== null ? { transformOrigin: `${slot(opening).x}% ${slot(opening).y}%` } : undefined}>
+      {/* 바탕(물·빈 자리·뱃길 점)을 그리는 장면 층도 같은 카메라 안 — 당겨 들어갈 때 섬만 미끄러져 빈 자리가 남지 않는다(독립 채점 r1) */}
+      <PixiStage name="sea" build={buildSea} reduced={reducedMotion()} onReady={() => setCanvas('on')} onFallback={() => setCanvas('fallback')} />
       <ol className="pm-islands gm-islands" aria-label="섬 여섯">
         {islands.map((island, index) => {
           const no = (index + 1) as IslandNo
@@ -150,8 +160,11 @@ export function GameSea({ islands, openSea, pipState, onIsland, onBoat, onHome, 
           </button>
         </li>
       </ol>
-      <button type="button" tabIndex={-1} className="pm-boat gm-boat pc-touch" data-boat="here" aria-label="핍의 배" style={at(boat)} onClick={e => onBoat(e.currentTarget.querySelector('.pm-boat-ride') as HTMLElement)}>
+      <SeaLife />
+      <button type="button" tabIndex={-1} className="pm-boat gm-boat pc-touch" data-boat="here" aria-label="핍의 배" style={at(boat)}
+        onPointerDown={e => wobble(e.currentTarget.querySelector('.gm-boat-ride'), 'paper-flap')} onClick={e => onBoat(e.currentTarget.querySelector('.pm-boat-ride') as HTMLElement)}>
         <span className="pm-boat-ride gm-boat-ride">
+          <BoatSpray />
           <PipFigure state={pipState} size={150} base={false} className="pm-boat-pip gm-boat-pip" />
           <Boat size={150} />
         </span>
@@ -308,7 +321,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
       nodes: nodes.map(n => { const [x, y] = spot(n); return { id: n.id, x, y, state: n.state } }),
       // 자리 지름 = 길 폭의 1.2배(ROUND2 §2) — 잰 폭(그림 너비 %)을 화면 높이 % 로(그림 3:2)
       nodeSize: onPath ? ISLAND1_PATH_WIDTH_PCT * 1.2 * 1.5 : 7.2,
-      pip: { idle: src('pip-pose-idle', 'pip-pose-point'), point: gameAsset('pip-pose-point')?.src, blink: gameAsset('pip-eyes-closed')?.src, walkA: src('pip-pose-walk-a', 'pip-pose-walk-b'), walkB: src('pip-pose-walk-b', 'pip-pose-idle') },
+      pip: { idle: src('pip-pose-idle', 'pip-pose-point'), point: gameAsset('pip-pose-point')?.src, blink: gameAsset('pip-eyes-closed')?.src, walkA: src('pip-pose-walk-a', 'pip-pose-walk-b'), walkB: src('pip-pose-walk-b', 'pip-pose-idle'), sheet: PIP_SHEET() },
       walk: walk.map(([x, y]) => ({ x, y })),
       listening: () => listeningRef.current,
       gates: onPath ? ISLAND1_PATH_GATES.map(([x, y]) => ({ x, y })) : undefined,
@@ -341,7 +354,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
                       <span className="gm-node-art" aria-hidden="true"><Stepstone look={node.state} size={64} /></span>
                       {node.state === 'done' && (
                         <span className="gm-node-flag" aria-hidden="true">
-                          <Flag size={78} variant={variant} seed={node.seed} picture={node.picture} pictureSpot={cloth} />
+                          <Flag size={78} variant={variant} seed={node.seed} picture={node.picture ?? gameAsset('prop-star')?.src} pictureSpot={cloth} />
                         </span>
                       )}
                     </>
@@ -368,5 +381,37 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
         <span className="pm-back-boat"><Boat size={110} /></span>
       </button>
     </GameStage>
+  )
+}
+
+/** 바다의 늘 움직임(3차 지시 §4) — 갈매기 둘(하늘을 가로지르며 날갯짓), 섬 1 모래톱의 게(집게 흔들기). 판정 통과 그림이 있을 때만(없으면 없음 · 대신 평면을 그리지 않는다). */
+function SeaLife() {
+  const gull = gameAsset('prop-gull')
+  const crab = gameAsset('prop-crab')
+  const s1 = SEA7_SLOTS[0]
+  return (
+    <div className="gm-sea-life" aria-hidden="true">
+      {gull && [0, 1].map(i => (
+        <span key={i} className="gm-gull" style={{ ['--gm-g' as string]: i }}>
+          <img src={gull.src} alt="" draggable={false} data-game-layer={gull.key} />
+        </span>
+      ))}
+      {crab && (
+        <span className="gm-crab" style={{ left: `${s1.x + s1.r * 0.95}%`, top: `${s1.y + s1.r * 1.5 * 0.62}%` }}>
+          <img src={crab.src} alt="" draggable={false} data-game-layer={crab.key} />
+        </span>
+      )}
+    </div>
+  )
+}
+
+/** 배 뒤 물보라 — 종이 구름 조각(판정 통과 map-cloud-a)을 작게 써서 거품으로. 늘 작게 일었다 사라진다. */
+function BoatSpray() {
+  const foam = gameAsset('map-cloud-a')
+  if (!foam) return null
+  return (
+    <span className="gm-spray" aria-hidden="true">
+      {[0, 1, 2].map(i => <img key={i} src={foam.src} alt="" draggable={false} data-game-layer={foam.key} style={{ ['--gm-s' as string]: i }} />)}
+    </span>
   )
 }

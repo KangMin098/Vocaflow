@@ -20,7 +20,8 @@ function sizeFor(id) {
   return 640
 }
 // 같은 몸의 다른 칸(입 모양·눈 감기) — 바탕 자세와 똑같이 잘라 같은 크기로 줄여야 바꿔 끼울 때 몸이 안 튄다
-const FRAME_OF = (id) => (/^pip-(mouth-|eyes-closed)/.test(id) ? 'pip-pose-idle' : null)
+// 같은 몸·같은 캔버스 묶음은 바탕 그림의 상자로 함께 자른다(입 모양 = 핍 바탕 자세 · 나무 1~5단계 = 6단계: grid-cut --common 캔버스라 같은 축척으로 자라 보인다)
+const FRAME_OF = (id) => (/^pip-(mouth-|eyes-closed)/.test(id) ? 'pip-pose-idle' : /^tree-stage-[1-5]$/.test(id) ? 'tree-stage-6' : null)
 async function cropBox(src) {
   const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   let x0 = info.width, y0 = info.height, x1 = 0, y1 = 0
@@ -62,6 +63,25 @@ const LAYER = (id) => /^home1-(mid|front)$/.test(id) // 투명이지만 화면 �
     total += bytes
     assets[e.id] = { src: `/kids/papercut/${e.id}.webp`, w: m.width, h: m.height, bytes, source: { w: meta.width, h: meta.height } }
     console.log(`${e.id.padEnd(24)} ${m.width}x${m.height} ${(bytes / 1024).toFixed(0)}KB`)
+  }
+  // 핍 걷기·뛰기 시트(4×4 칸) — 원장 항목이 아니라 판정 파일에서 마지막 판정이 pass 인 시도만(칸 크기를 지키려고 자르지 않는다)
+  {
+    const verdicts = {}
+    for (const f of fs.readdirSync(path.join(GAME, 'judge')).filter(f => f.endsWith('.json')).sort()) {
+      const j = JSON.parse(fs.readFileSync(path.join(GAME, 'judge', f), 'utf8'))
+      for (const [k, v] of Object.entries(j)) if (k.startsWith('pip-sheet-walk-jump') && v && v.verdict) verdicts[k] = v.verdict
+    }
+    const best = Object.keys(verdicts).filter(k => verdicts[k] === 'pass').sort().pop()
+    if (best) {
+      const file = path.join(GAME, 'B', `${best}.png`)
+      const dest = path.join(OUT, 'pip-sheet-walk.webp')
+      await sharp(file).webp({ quality: 82, alphaQuality: 90 }).toFile(dest)
+      const m = await sharp(dest).metadata()
+      const bytes = fs.statSync(dest).size
+      total += bytes
+      assets['pip-sheet-walk'] = { src: '/kids/papercut/pip-sheet-walk.webp', w: m.width, h: m.height, bytes }
+      console.log(`${'pip-sheet-walk'.padEnd(24)} ${m.width}x${m.height} ${(bytes / 1024).toFixed(0)}KB (${best})`)
+    }
   }
   // 통과에서 빠진 옛 webp 는 지운다(앱이 낡은 그림을 쓰지 않게)
   for (const f of fs.readdirSync(OUT)) if (f.endsWith('.webp') && !assets[f.replace(/\.webp$/, '')]) fs.unlinkSync(path.join(OUT, f))

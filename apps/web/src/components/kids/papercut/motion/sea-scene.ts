@@ -11,6 +11,8 @@ import type { SceneContext, SceneHandle } from './PixiStage'
 export type SeaSceneInput = {
   bg: string
   listening: () => boolean
+  /** 등대 불빛 자리(그림 %) — 있으면 빛줄기 둘이 천천히 돈다(3차 지시 §4 늘 움직임) */
+  beam?: { x: number; y: number }
 }
 
 export async function buildSeaScene(ctx: SceneContext, input: SeaSceneInput): Promise<SceneHandle> {
@@ -51,6 +53,24 @@ export async function buildSeaScene(ctx: SceneContext, input: SeaSceneInput): Pr
   })
   if (!reduced) ambient.push('cloud-shadows')
 
+  // 등대 빛 — 따뜻한 빛 쐐기 둘(마주 보게)을 한 번 구워 두고 돌린다. 빛은 물건이 아니라 효과라 장면 층(캔버스)에 둔다.
+  const beam = input.beam ? (() => {
+    const g = new PIXI.Graphics()
+    g.poly([0, 0, 220, -34, 220, 34]).fill({ color: 0xfff1b8, alpha: 0.32 })
+    g.poly([0, 0, -220, -34, -220, 34]).fill({ color: 0xfff1b8, alpha: 0.32 })
+    const blur = new PIXI.BlurFilter({ strength: 10, quality: 2 })
+    g.filters = [blur]
+    const t = ctx.app.renderer.generateTexture({ target: g, resolution: 1, frame: new PIXI.Rectangle(-240, -60, 480, 120) })
+    g.destroy(); blur.destroy()
+    const sp = new PIXI.Sprite(t)
+    sp.anchor.set(0.5)
+    sp.blendMode = 'add'
+    root.addChild(sp)
+    return { sp, t, at: input.beam }
+  })() : null
+  if (beam && !reduced) ambient.push('lighthouse-beam')
+  if (beam) beam.sp.visible = !reduced
+
   const parallax = { x: new Spring(0, SPRINGS.follow), y: new Spring(0, SPRINGS.follow) }
   const rootEl = ctx.app.canvas.closest<HTMLElement>('.pc-root')
   let W = 1, H = 1
@@ -81,7 +101,12 @@ export async function buildSeaScene(ctx: SceneContext, input: SeaSceneInput): Pr
         sh.s.scale.set((W / 900) * sh.k)
         sh.s.position.set((sh.x / 100) * W + px * maxShift, (sh.y / 100) * H + py * maxShift * 0.5)
       }
+      if (beam && !reduced) {
+        beam.sp.rotation = (now / 1000) * 0.55
+        beam.sp.scale.set(W / 1400)
+        beam.sp.position.set((beam.at.x / 100) * W + px * maxShift * 0.6, (beam.at.y / 100) * H + py * maxShift * 0.3)
+      }
     },
-    destroy: () => { shadowTex.destroy(true) },
+    destroy: () => { shadowTex.destroy(true); beam?.t.destroy(true) },
   }
 }

@@ -309,9 +309,35 @@ function domMeasure(screen: string) {
     ...[...document.querySelectorAll('img[data-game-layer]')].map(el => ({ key: el.getAttribute('data-game-layer') ?? '', kind: 'layer' as const, visible: visible(el) })),
   ]
   const tempSvgs = [...document.querySelectorAll('svg.pc-art[data-papercut-art]:not(.pc-art-raster)')].filter(el => { const r = el.getBoundingClientRect(); return r.width * r.height > 0 && visible(el) }).map(el => el.getAttribute('data-papercut-art') ?? '?')
+  // 10b 평면 조각(3차 지시 §2) — 새 그림(래스터)이 아닌데 화면에 색 면을 칠하는 것: 인라인 svg 그림, 칠한 배경·테두리·그라데이션,
+  //     옛 그림 파일(img · 배경 그림 중 /kids/papercut/ 밖). 책·책장([data-papercut-book])과 숨은 글·글자만 있는 줄은 뺀다.
+  //     넓이가 화면의 0.15% 이상이고 화면 절반보다 작은 것만(바탕 판은 장면 그림이 덮는다).
+  const inRaster = (el: Element) => !!el.closest('svg.pc-art-raster, img[data-game-layer], [data-papercut-book], .kids-sr')
+  const area = (el: Element) => { const r = el.getBoundingClientRect(); const w = Math.max(0, Math.min(vw, r.right) - Math.max(0, r.left)), h = Math.max(0, Math.min(vh, r.bottom) - Math.max(0, r.top)); return w * h }
+  const sized = (el: Element) => { const a = area(el); return a >= vw * vh * 0.0015 && a < vw * vh * 0.5 }
+  const paints = (el: Element) => {
+    const cs = getComputedStyle(el)
+    const bg = cs.backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0]
+    const bgA = bg.length > 3 ? bg[3] : 1
+    if (bgA > 0.3 && cs.backgroundColor !== 'transparent') return 'fill'
+    const img = cs.backgroundImage
+    if (img && img !== 'none') { if (/gradient\(/.test(img)) return 'gradient'; if (/url\(/.test(img) && !/\/kids\/papercut\//.test(img)) return 'old-art' }
+    const bw = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderLeftWidth)
+    if (bw >= 2 && !/rgba\([^)]*,\s*0\)/.test(cs.borderTopColor)) return 'border'
+    return null
+  }
+  const flats: string[] = []
+  for (const el of all) {
+    if (!visible(el) || inRaster(el) || !sized(el)) continue
+    if (el.matches('svg') && !el.matches('.pc-art-raster') && !(el.parentElement && el.parentElement.closest('svg'))) { if (el.getAttribute('data-paper') === 'matched') continue; const shapes = [...el.querySelectorAll('path, ellipse, circle, rect, polygon, line, polyline, image, text, use')]; if (shapes.length && shapes.every(sh => { const c = getComputedStyle(sh); return c.visibility === 'hidden' || c.display === 'none' || Number(c.opacity) === 0 })) continue; flats.push(`svg:${label(el)}`); continue }
+    if (el.matches('img') && !el.matches('[data-game-layer]')) { flats.push(`old-img:${label(el)}`); continue }
+    if (el.matches('svg *, canvas')) continue
+    const why = paints(el)
+    if (why) flats.push(`${why}:${label(el)}`)
+  }
   return {
     present: !!root, parallax: root?.dataset.parallax ?? null,
-    rects, lucide, hangul, numerals, texts, pictures, pressables, rasters, tempSvgs,
+    rects, lucide, hangul, numerals, texts, pictures, pressables, rasters, tempSvgs, flats,
     touch: { total: interactive.length, small },
     tabbable: interactive.filter(el => (el as HTMLElement).tabIndex >= 0).length,
   }
@@ -438,7 +464,7 @@ function loadArtSources(): { assetKeys: Set<string>; assetsNote: string | null; 
 }
 const ART = loadArtSources()
 /** 화면 하나의 원화 일치: 래스터마다 GAME_ASSETS 에 있는가 · 원장 판정이 pass 인가 + 임시 SVG 자리 */
-function artConsistency(rasters: { key: string; kind: string; visible: boolean }[], tempSvgs: string[]) {
+function artConsistency(rasters: { key: string; kind: string; visible: boolean }[], tempSvgs: string[], flats: string[] = []) {
   const byKey = new Map<string, { key: string; kinds: Set<string>; count: number; visible: number }>()
   for (const r of rasters) {
     const row = byKey.get(r.key) ?? { key: r.key, kinds: new Set<string>(), count: 0, visible: 0 }
@@ -458,12 +484,14 @@ function artConsistency(rasters: { key: string; kind: string; visible: boolean }
   const pass0 = notInAssets.length ? false : ART.ledger ? notPass.length === 0 : (list.length ? null : true)
   // 스타일 섞임(그림 보완 §1): 보이는 새 그림과 보이는 임시 SVG가 한 화면에 함께 있으면 실패 — 화면은 한 가지 출처로만 그린다
   const visibleRasters = list.reduce((n, r) => n + r.visible, 0)
-  const mixed = visibleRasters > 0 && tempSvgs.length > 0
-  const pass = mixed ? false : pass0
+  // 평면 조각(3차 §2)도 섞임으로 센다 — 새 그림 화면 안에 남은 CSS 면·인라인 svg·옛 그림
+  const mixed = visibleRasters > 0 && (tempSvgs.length > 0 || flats.length > 0)
+  // 그림이 켜진 실행에서 새 그림이 하나도 없는 화면은 「섞임 없음」이 아니라 아직 안 바뀐 화면 — 통과로 세지 않는다(독립 채점 r1: 영어 나무의 빈 통과)
+  const pass = mixed ? false : visibleRasters === 0 && GAMEART === 'on' ? false : pass0
   return {
     pass, mixed, visibleRasters, rasters: list, rasterCount: list.length, notInAssets, notPass,
     ledger: ART.ledgerNote ?? `${ART.ledger!.size} entries`, assets: ART.assetsNote ?? `${ART.assetKeys.size} keys`,
-    tempSvgCount: tempSvgs.length, tempSvgs: temp,
+    tempSvgCount: tempSvgs.length, tempSvgs: temp, flatCount: flats.length, flats: flats.slice(0, 40),
   }
 }
 
@@ -1038,7 +1066,7 @@ if (browser) try {
       const shot = await rawShot(page)
       const colors = dominantColors(shot)
       const saturation = pressableSaturation(shot, dom.pressables)
-      const art = artConsistency(dom.rasters, dom.tempSvgs)
+      const art = artConsistency(dom.rasters, dom.tempSvgs, dom.flats)
       const contrastResult = await contrast(page, dom.texts)
       const focus = await focusCheck(page, rootOf(screen))
       const v: any = {
@@ -1167,7 +1195,7 @@ for (const screen of Object.keys(report.screens)) {
     // 누름 채도 > 배경: 크기 하나라도 FAIL 이면 FAIL, 판정된 크기가 없으면 —(누름 상자 없음). 여유는 최악 크기의 (누름 − 배경).
     satPass: live.some(([, v]) => v.saturation?.pass === false) ? false : live.some(([, v]) => v.saturation?.pass === true) ? true : null,
     satMargin: (() => { const d = live.map(([, v]) => v.saturation).filter((x: any) => x && x.pressable !== null).map((x: any) => x.pressable - x.background); return d.length ? +Math.min(...d).toFixed(3) : null })(),
-    artPass: def.art ? def.art.pass : null, artRasters: def.art?.rasterCount ?? null, artTemp: def.art?.tempSvgCount ?? null, artMixed: def.art ? def.art.mixed : null,
+    artPass: def.art ? def.art.pass : null, artRasters: def.art?.rasterCount ?? null, artTemp: def.art?.tempSvgCount ?? null, artMixed: def.art ? def.art.mixed : null, artFlat: def.art?.flatCount ?? null,
     touchSmall: max(v => v.touchSmall.length), noRing: max(v => v.focus.noRing.length + v.focus.unreached.length),
     reduced: entry.reducedMotion?.moving ? entry.reducedMotion.moving.length : null,
     contrastFails: max(v => v.contrast.failCount),
@@ -1203,7 +1231,7 @@ if (FIXTURES_ONLY) {
   if (picks.at(-1)!.route === 'FIXTURE' && report.screens.complete) picks.push({ row: 'complete — empty day', key: 'complete', route: 'real' })
 }
 const notes: string[] = []
-const artCell = (s: any) => s.artPass === undefined || (s.artPass === null && s.artRasters === null) ? '—' : cell(s.artPass, `${s.artMixed ? 'MIXED · ' : s.artRasters ? 'all-new · ' : 'all-SVG · '}${s.artRasters} raster · ${s.artTemp} temp SVG`)
+const artCell = (s: any) => s.artPass === undefined || (s.artPass === null && s.artRasters === null) ? '—' : cell(s.artPass, `${s.artMixed ? 'MIXED · ' : s.artRasters ? 'all-new · ' : 'not switched (0 raster) · '}${s.artRasters} raster · ${s.artTemp} temp SVG · ${s.artFlat ?? 0} flat`)
 const satCell = (s: any) => s.satPass === undefined || (s.satPass === null && s.satMargin === null) ? '—' : cell(s.satPass, s.satMargin === null ? 'no pressables' : `Δ ${s.satMargin}`)
 const rows = picks.map(p => {
   const s = summary[p.key]
@@ -1266,13 +1294,13 @@ if (OUT !== OUT_ROOT) {
 const artMd = [
   '## 원화 일치(1194×834)', '',
   `GAME_ASSETS: ${ART.assetsNote ?? `${ART.assetKeys.size} keys`} · ledger(art-src/game/ledger.json): ${ART.ledgerNote ?? `${ART.ledger!.size} entries`}. 래스터 = svg.pc-art-raster[data-raster] · img[data-game-layer]. 임시 SVG = 보이는 svg.pc-art[data-papercut-art]:not(.pc-art-raster).`, '',
-  '| 화면 | 판정 | 래스터(이름 · 판정) | GAME_ASSETS 에 없음 | 원장 pass 아님 | 임시 SVG 자리(이름 ×수) |', '| --- | --- | --- | --- | --- | --- |',
+  '| 화면 | 판정 | 래스터(이름 · 판정) | GAME_ASSETS 에 없음 | 원장 pass 아님 | 임시 SVG 자리(이름 ×수) | 평면 조각(§2 · 수: 앞 40개) |', '| --- | --- | --- | --- | --- | --- | --- |',
   ...picks.map(p => {
     const a = report.screens[p.key]?.viewports['1194x834']?.art
-    if (!a) return `| ${p.row} | — | not measured | — | — | — |`
+    if (!a) return `| ${p.row} | — | not measured | — | — | — | — |`
     const rasters = a.rasters.map((r: any) => `${r.key}${r.verdict ? `[${r.verdict}]` : ''}${r.visible ? '' : ' (hidden)'}`).join(', ') || '없음'
     const temp = Object.entries(a.tempSvgs).map(([k, v]) => `${k} ×${v}`).join(', ') || '없음'
-    return `| ${p.row} | ${a.pass === null ? `— (${a.ledger})` : a.pass ? 'PASS' : 'FAIL'} | ${rasters} | ${a.notInAssets.join(', ') || '—'} | ${ART.ledger ? a.notPass.join(', ') || '—' : a.ledger} | ${a.tempSvgCount}: ${temp} |`
+    return `| ${p.row} | ${a.pass === null ? `— (${a.ledger})` : a.pass ? 'PASS' : 'FAIL'} | ${rasters} | ${a.notInAssets.join(', ') || '—'} | ${ART.ledger ? a.notPass.join(', ') || '—' : a.ledger} | ${a.tempSvgCount}: ${temp} | ${a.flatCount ?? 0}: ${(a.flats ?? []).join(', ').replace(/\|/g, '/') || '없음'} |`
   }),
 ]
 

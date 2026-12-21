@@ -24,6 +24,11 @@ const REF_A = {
   'ref-props': 'Next image, landscape 1536x1024, same STYLE: A neat lineup of five separate papercraft props on a plain cream paper backdrop, evenly spaced, each with its own soft contact shadow, same camera height (slightly above eye level): 1) an orange round bird whose beak is a small golden paper trumpet, 2) a chunky purple crayon standing upright with a wrapped paper label (blank, no text), 3) a striped orange-and-pink conch seashell, 4) a blue paper megaphone on a small stand, 5) a small open picture book with blank cream pages and a red cover. All clearly made of cut and folded paper. No text, no numbers.',
 }
 
+/** 3차 지시 §3 — 영어 나무: 같은 나무의 여섯 계단(씨앗 → 열매)을 한 장에(3×2) 그려 잘라 쓴다(따로 그리면 나무가 달라진다). 가지 넷 = 네 기능 */
+export const TREE_SHEET = `${head(LS)}A 3x2 sheet showing SIX growth stages of the SAME papercraft tree, in reading order (top row left to right, then bottom row left to right), each standing on its own small round grassy paper mound, with wide empty transparent gaps so the six never touch: 1) a single seed in a little brown soil mound, 2) a tiny two-leaf sprout, 3) a small sapling with four leaves, 4) a young tree with a thin trunk and exactly FOUR branches with a few leaves, 5) a full tree with the same exactly FOUR clear branches and a round leafy crown, no fruit, 6) the same full tree with FOUR branches carrying many round colorful paper fruits. Same trunk color and leaf style in every stage. Transparent background (PNG with alpha), soft contact shadow only. No text, no numbers, no characters.`
+/** 나무 아래 집 넷(이번에는 문만 — 안은 다음 차례) */
+export const HOUSE_SHEET = `${head(SQ)}A 2x2 sheet of FOUR separate tiny papercraft houses with wide empty transparent gaps so they never touch, each about the same size, each with a clearly visible round front door: TOP-LEFT: a friends house with two small chairs and a bench by the door; TOP-RIGHT: a cozy bedroom cottage with a round window and a little lamp; BOTTOM-LEFT: a garden shed with flower pots and a watering can by the door; BOTTOM-RIGHT: a little market stall house with a striped awning (blank, no text) and a basket of fruit. Same material, light and camera as the references, front view from slightly above. Transparent background (PNG with alpha), soft contact shadow only. No text, no letters, no numbers, no characters.`
+
 export const ITEMS = [
   ...Object.entries(REF_A).map(([id, prompt]) => ({ id, batch: 'ref', file: `ref/${id}.png`, prompt, refs: false })),
   ...[
@@ -116,6 +121,21 @@ export const ITEMS = [
     ['prop-butterfly', 'One small paper butterfly with four rounded wings of layered sky-blue and lemon-yellow paper, tiny dark body, two short curled antennae, wings half open, seen from the front.'],
     ['prop-bookmound', 'A small grassy hill made of layered green paper with a few closed paper books (blank covers, no text) half tucked into its slope, seen from the front.'],
   ].map(([id, c]) => ({ id, batch: 'G', file: `G/${id}.png`, prompt: obj(c) })),
+  // 3차 지시 §2 — 화면에 남은 평면 조각(홈 무지개 · 이름 꼬리표 · 「지금」 고리 · 활동 진행 띠)을 같은 재료로
+  ...[
+    ['prop-rainbow', 'One small paper rainbow arch made of five thick curved cardstock bands (red, orange, yellow, green, blue) glued edge to edge, each band showing its paper thickness, with a small fluffy paper cloud at each foot, standing upright, front view.'],
+    ['prop-tag', 'One blank cream cardstock gift tag with rounded corners and a punched hole on the left threaded with a short loop of red string, lying slightly tilted, completely blank (no writing).'],
+    ['prop-ring', 'A flat oval ring of small cut-paper leaves and tiny yellow paper flowers lying on the ground like a garland, seen from slightly above, the middle of the ring empty.'],
+    ['prop-ribbon', 'One long horizontal strip of torn cream paper tape with ragged ends, gently wavy, lying flat, completely blank (no marks).'],
+    ['prop-bookblank', 'One thick papercraft hardcover picture book standing upright facing the viewer straight on (no tilt, no perspective on the front), its front cover a completely plain flat light-cream rectangle with no picture and no text, a red cloth spine edge on the left and thick cream page edges visible on the right side and top, standing on a small round grassy paper mound.'],
+    ['prop-fruit', 'One single round shiny-free paper fruit like a small red apple made of folded red cardstock with a tiny green paper leaf on a short stem.'],
+    ['prop-gull', 'One small white paper seagull with grey-tipped folded wings spread wide in flight, small yellow beak, simple dot eye, seen from the side slightly below.'],
+    ['prop-crab', 'One small friendly coral-red paper crab standing on the sand, one big claw raised high as if waving hello, the other claw down, simple dot eyes on short stalks, front view.'],
+  ].map(([id, c]) => ({ id, batch: 'R3', file: `R3/${id}.png`, prompt: obj(c) })),
+  // 종이 결(생성이 아니라 판정 통과 그림 R3/prop-tag.png 에서 오린 것(r1 은 리본) — tools/grain-crop.cjs)
+  { id: 'paper-grain', batch: 'R3', file: 'R3/paper-grain.png', prompt: '[derived: tools/grain-crop.cjs from R3/prop-tag.png (r2; r1 came from prop-ribbon) — no new generation]', derived: 'R3/prop-tag.png' },
+  ...[1, 2, 3, 4, 5, 6].map((n) => ({ id: `tree-stage-${n}`, batch: 'R3', file: `R3/tree-stage-${n}.png`, prompt: `${TREE_SHEET} [cut: stage ${n} of R3/tree-sheet.png]`, sheet: 'R3/tree-sheet.png' })),
+  ...['friends', 'room', 'garden', 'market'].map((h) => ({ id: `house-${h}`, batch: 'R3', file: `R3/house-${h}.png`, prompt: `${HOUSE_SHEET} [cut: ${h} of R3/house-sheet.png]`, sheet: 'R3/house-sheet.png' })),
   ...[
     ['pip-eyes-closed', 'standing relaxed, both eyes gently closed as curved lines (a blink), small smile'],
     ['pip-mouth-o', 'standing relaxed, mouth a small round open O as if saying "oo"'],

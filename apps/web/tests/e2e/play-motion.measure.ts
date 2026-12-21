@@ -32,7 +32,7 @@ const pixiOnly = await build({ stdin: { contents: "export * from 'pixi.js'", res
 const pixiBytes = pixiOnly.outputFiles[0].contents
 const bundleKB = { minKB: Math.round(pixiBytes.length / 1024), gzipKB: Math.round(gzipSync(pixiBytes).length / 1024) }
 
-const browser = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] })
+const browser = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu', '--autoplay-policy=no-user-gesture-required'] })
 type Run = { viewport: string; cpu: number; avgFps: number; minFps: number; p5Fps: number; renderer: string; shed: string[]; ambient: string[]; initMs: number; heapMB: number | null; textures: number }
 
 async function open(w: number, h: number, query = '', reduced = false) {
@@ -214,12 +214,74 @@ const avSync = await (async () => {
   const offs = cues.map(c => ({ id: c.id, ms: Math.round(c.firedMs - c.at * 1000) }))
   return { cues: offs, maxMs: offs.length ? Math.max(...offs.map(o => Math.abs(o.ms))) : null }
 })()
+// 3차 §5: 고르기 「듣는 중」 — 실제 소리가 재생되는 동안(재생 중인 Audio 가 있는 순간)의 배경 움직임
+const chooseListen = await (async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+  const page = await ctx.newPage()
+  await page.addInitScript(() => {
+    const w = window as any; w.__aud = [] as HTMLMediaElement[]
+    const orig = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) { w.__aud.push(this); return orig.call(this) }
+  })
+  await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+  await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#player`)
+  await page.waitForTimeout(2500)
+  const start = page.locator('button[aria-label="안내 듣고 활동 시작"]')
+  if (await start.count()) await start.first().click()
+  const replay = page.locator('.pc-choice-replay').first()
+  const sample = () => page.evaluate(() => {
+    const aud = ((window as any).__aud as HTMLMediaElement[]).filter(a => !a.paused && a.currentTime > 0)
+    const choice = document.querySelector('.pc-choice')
+    let running = 0, paused = 0
+    for (const a of document.getAnimations()) {
+      const t = (a.effect as KeyframeEffect | null)?.target as Element | null
+      if (!t || !choice?.contains(t) || a.effect?.getComputedTiming().iterations !== Infinity) continue
+      if (!t.closest('.pc-layer-far, .pc-layer-mid, .pc-choice-stump, .pc-choice-ground, .pc-choice-standees')) continue
+      if (a.playState === 'running') running++; else if (a.playState === 'paused') paused++
+    }
+    return { audio: aud.map(a => a.currentSrc.split('/').pop()), listening: choice?.hasAttribute('data-listening') ?? false, bgRunning: running, bgPaused: paused, art: choice?.getAttribute('data-art-on') ?? null }
+  })
+  let during = null as Awaited<ReturnType<typeof sample>> | null
+  for (let i = 0; i < 40 && !during; i++) { const v = await sample(); if (v.audio.length) during = v; else await page.waitForTimeout(100) }
+  if (!during && await replay.count()) { await replay.click(); for (let i = 0; i < 40 && !during; i++) { const v = await sample(); if (v.audio.length) during = v; else await page.waitForTimeout(100) } }
+  await page.waitForTimeout(4000)
+  const after = await sample()
+  await ctx.close()
+  return { during, after }
+})()
+// 3차 §5: 화면마다 누름 → 다음 그린 프레임까지(눌림 움직임이 시작되었는지 함께)
+const pressScreens = [] as { scene: string; target: string; ms: number; started: boolean }[]
+for (const [scene, sel] of [['home', '.pc-root button, .pc-root a'], ['player', '.pc-choice button.pc-choice-card, .pc-choice button'], ['complete', '.pc-complete button, .pc-complete a'], ['map', '.gm-node, .pc-root button'], ['tree', '.gt-house, .pc-root button']] as const) {
+  const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+  const page = await ctx.newPage()
+  await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+  await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#${scene}`)
+  await page.waitForTimeout(2500)
+  const start = page.locator('button[aria-label="안내 듣고 활동 시작"]')
+  if (scene === 'player' && await start.count()) { await start.first().click(); await page.waitForTimeout(1500) }
+  const v = await page.evaluate((selector: string) => new Promise<{ target: string; ms: number; started: boolean } | null>(resolve => {
+    const el = [...document.querySelectorAll<HTMLElement>(selector)].find(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && r.top >= 0 && r.bottom <= innerHeight })
+    if (!el) return resolve(null)
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2
+    const before = new Set(document.getAnimations())
+    const t0 = performance.now()
+    el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y }))
+    requestAnimationFrame(() => requestAnimationFrame(t => {
+      const fresh = document.getAnimations().filter(a => !before.has(a))
+      const transform = getComputedStyle(el).transform !== 'none' || getComputedStyle(el).scale !== 'none'
+      el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: x, clientY: y }))
+      resolve({ target: (el.getAttribute('aria-label') ?? el.className.toString()).slice(0, 28), ms: +(t - t0).toFixed(1), started: fresh.length > 0 || transform })
+    }))
+  }), sel)
+  if (v) pressScreens.push({ scene, ...v })
+  await ctx.close()
+}
 const dom = [] as Awaited<ReturnType<typeof domAmbient>>[]
-for (const scene of ['home', 'map', 'player', 'complete']) for (const r of [false, true]) dom.push(await domAmbient(scene, r))
+for (const scene of ['home', 'map', 'island', 'player', 'complete', 'book', 'tree']) for (const r of [false, true]) dom.push(await domAmbient(scene, r))
 await browser.close()
 
 const pass = (b: boolean) => (b ? 'PASS' : 'FAIL')
-const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu: 'headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)', bundleKB, runs, press, listening, reduced, hidden, fallback, sea, reward, avSync }
+const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu: 'headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)', bundleKB, runs, press, listening, reduced, hidden, fallback, sea, reward, avSync, chooseListen, pressScreens }
 writeFileSync(path.join(OUT, 'measure.json'), JSON.stringify(result, null, 2))
 const lines = [
   '# 모션 측정 — 섬 안 지도 장면 층(Pixi)', '',
@@ -236,10 +298,16 @@ const lines = [
   '', '## 바다 지도 장면 층(1194×834)', '', '| CPU | 평균 fps | 최저(1초 창) | 하위 5% | 렌더러 | 늘 움직임 |', '| --- | --- | --- | --- | --- | --- |',
   ...sea.map(r => `| ×${r.cpu} | ${r.avgFps} | ${r.minFps} | ${r.p5Fps} | ${r.renderer} | ${r.ambient.join(', ')} |`), '',
   `- 바다 프레임 기준: ${sea.map(r => `×${r.cpu} ${pass(r.avgFps >= 55 && r.minFps >= 45)}`).join(' · ')}`,
-  `- 보상 길이(책·도장·쿵·별): 마지막 보상 움직임 끝 ${reward.endMs} ms · ${pass(reward.endMs <= 2500)}${reward.other ? ` · 보상 밖 한 번 움직임 중 가장 늦은 것 ${Math.round(reward.other.end)} ms(${reward.other.name} · ${reward.other.cls})` : ''} · 누른 뒤 끝 상태까지 ${reward.skipMs} ms · ${pass(reward.skipMs <= 200)}`,
+  `- 보상 길이(책·도장·쿵·별): 마지막 보상 움직임 끝 ${reward.endMs} ms · ${pass(reward.endMs <= 2500)}${reward.other ? ` · 보상 밖 한 번 움직임 중 가장 늦은 것 ${Math.round(reward.other.end)} ms(${reward.other.name} · ${reward.other.cls})` : ''} · 누른 뒤 끝 상태까지 ${reward.skipMs} ms · ${pass(reward.skipMs <= 150)}`,
   `- 소리·움직임 어긋남(보상 소리 큐 ${avSync.cues.length}개): ${avSync.cues.map(c => `${c.id} ${c.ms}ms`).join(', ') || '없음'} · 최대 ${avSync.maxMs ?? '—'} ms · ${pass(avSync.maxMs !== null && avSync.maxMs <= 50)}`,
   '', '## 임시 SVG 화면(DOM·CSS 움직임) — 늘 움직이는 것', '', '| 화면 | 움직임 줄이기 | 그림 | 종류 수 | 요소 수 | 종류 |', '| --- | --- | --- | --- | --- | --- |',
   ...dom.map(d => `| ${d.scene} | ${d.reduced ? '켬' : '끔'} | ${d.artOn ?? '—'} | ${d.kinds.length} | ${d.elements} | ${d.kinds.join(', ')} |`), '',
+  `- 늘 움직이는 것 ≥5(홈·고르기·마침, 움직임 줄이기 끔): ${['home', 'player', 'complete'].map(n => { const d = dom.find(x => x.scene === n && !x.reduced)!; return `${n} ${d.elements} ${pass(d.elements >= 5)}` }).join(' · ')}`,
+  `- 움직임 줄이기에서 홈 「지금」 고리 멈춤: ${(() => { const d = dom.find(x => x.scene === 'home' && x.reduced)!; const ring = d.kinds.filter((k: string) => /ring/i.test(k)); return `${ring.join(', ') || '고리 반복 없음'} · ${pass(ring.length === 0)}` })()}`,
+  `- 고르기 듣는 중(실제 소리 재생 중): ${chooseListen.during ? `재생 ${chooseListen.during.audio.join(', ')} · data-listening=${chooseListen.during.listening} · 배경 반복 돌아감 ${chooseListen.during.bgRunning} / 멈춤 ${chooseListen.during.bgPaused} · ${pass(chooseListen.during.listening && chooseListen.during.bgRunning === 0)}` : '재생 중인 소리를 잡지 못함 · FAIL'} · 소리 뒤: 돌아감 ${chooseListen.after.bgRunning} / 멈춤 ${chooseListen.after.bgPaused}`,
+  '', '## 화면마다 누름 → 다음 그린 프레임', '', '| 화면 | 누른 것 | ms | 눌림 움직임 시작 |', '| --- | --- | --- | --- |',
+  ...pressScreens.map(p => `| ${p.scene} | ${p.target} | ${p.ms} | ${p.started ? '예' : '아니오'} |`), '',
+  `- 화면 누름 기준(≤100ms): ${pass(pressScreens.length >= 4 && pressScreens.every(p => p.ms <= 100))}`,
   `- WebGL 없음: renderer=${fallback.renderer} · data-canvas=${fallback.canvas} · DOM 배경 ${fallback.domBgVisible} · ${pass(fallback.renderer === 'fallback' && fallback.domBgVisible === 'visible')}`,
 ]
 writeFileSync(path.join(OUT, 'measure.md'), lines.join('\n') + '\n')

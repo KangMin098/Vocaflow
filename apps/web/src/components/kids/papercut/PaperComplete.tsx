@@ -104,7 +104,7 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, 
   useEffect(() => { const t = window.setTimeout(() => setReward(r => (r === 'play' ? undefined : r)), 2500); return () => window.clearTimeout(t) }, [])
   const player = useRewardSounds()
   return (
-    <main className="pc-complete" {...artSceneAttrs('complete', artOn)} data-reward={reward} onPointerDownCapture={() => { setReward(r => (r === 'play' ? 'skip' : r)); player.current?.skip() }} aria-label={`오늘 코스를 마쳤어요. 오늘 만난 낱말 ${wordsToday}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`} data-course={course.id}>
+    <main className="pc-complete" {...artSceneAttrs('complete', artOn)} data-reward={reward} onPointerDownCapture={event => { if (event.currentTarget.dataset.reward === 'play') { event.currentTarget.dataset.reward = 'skip'; finishReward(event.currentTarget) } setReward(r => (r === 'play' ? 'skip' : r)); player.current?.skip() }} aria-label={`오늘 코스를 마쳤어요. 오늘 만난 낱말 ${wordsToday}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`} data-course={course.id}>
       <h1 className="pc-sr">핍과 한 바퀴!</h1>
       {backdrop.node}
       <div className="pc-layer pc-layer-far">
@@ -167,6 +167,15 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, 
 }
 
 /** 끝낸 것이 없는 하루 마침 — 언덕 위 덮인 오늘의 책(반짝) · 그 책을 가리키는 핍 · 집. 보이는 글·숫자 없음, 누를 것 9개 이하. */
+/** 누르면 같은 프레임에 보상 움직임을 끝 상태로(0.2초 안 — 모션 정본 §6). CSS 길이 바꾸기만으로는 다음 스타일 계산까지 기다린다. */
+const REWARD_PARTS = '.pc-complete-book-open, .pc-complete-book-closed, .pc-complete-stamp, .pc-complete-star'
+function finishReward(root: HTMLElement) {
+  for (const a of root.getAnimations({ subtree: true })) {
+    const t = (a.effect as KeyframeEffect | null)?.target as Element | null
+    if (t?.matches(REWARD_PARTS) && a.effect?.getComputedTiming().iterations !== Infinity) a.finish()
+  }
+}
+
 export function PaperCompleteEmpty({ homeHref }: { homeHref: string }) {
   const backdrop = useBackdrop()
   return (

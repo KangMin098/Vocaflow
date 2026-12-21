@@ -154,7 +154,7 @@ export function ambientScale(listening: boolean, reduced: boolean): number {
 /* ── 보상 장면 길이 상한 ── */
 export const REWARD_LIMIT_S = 2.5
 export const ISLAND_OPEN_LIMIT_S = 6
-export const SKIP_WITHIN_S = 0.2
+export const SKIP_WITHIN_S = 0.15 // 3차 §5: 건너뛰기 ≤150ms
 
 /* ── 작은 결정적 잡음(시드) — 늘 움직임의 위상이 물건마다 다르게 ── */
 export function seeded(seed: number): () => number {

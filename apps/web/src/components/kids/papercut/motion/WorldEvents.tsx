@@ -6,6 +6,7 @@
 import './world-events.css'
 import { useEffect, useState } from 'react'
 import { seeded } from './core'
+import { useLayer } from '../game-art/context'
 
 export type Weather = 'clear' | 'breeze' | 'rainbow' | 'petals'
 export const WEATHERS: readonly Weather[] = ['clear', 'breeze', 'rainbow', 'petals']
@@ -60,7 +61,7 @@ export function WorldEvents({ today, word, play, reduced, guestAfterMs = 8000 }:
   }
   return (
     <div className="pw-events" data-weather={weather} data-reduced={reduced || undefined}>
-      {weather === 'rainbow' && <span className="pw-rainbow" aria-hidden="true" />}
+      {weather === 'rainbow' && <Rainbow />}
       {(weather === 'breeze' || weather === 'petals') && !reduced && (
         <span className="pw-drift" aria-hidden="true">
           {Array.from({ length: 9 }, (_, i) => <i key={i} style={{ ['--i' as string]: i }} />)}
@@ -74,4 +75,11 @@ export function WorldEvents({ today, word, play, reduced, guestAfterMs = 8000 }:
       )}
     </div>
   )
+}
+
+/** 무지개 — 게임 그림 켬이고 종이 무지개 그림(판정 통과)이 있으면 그 그림, 아니면 옛 띠(3차 지시 §2: 반투명 평면 띠를 같은 재료로) */
+function Rainbow() {
+  const art = useLayer('prop-rainbow')
+  if (art) return <img className="pw-rainbow pw-rainbow-art" src={art.src} width={art.w} height={art.h} alt="" aria-hidden="true" data-game-layer={art.key} draggable={false} />
+  return <span className="pw-rainbow" aria-hidden="true" />
 }

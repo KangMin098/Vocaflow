@@ -23,6 +23,8 @@ import { playTransition } from '../play-view-transition'
 import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
 import { sceneReady } from './game-art/scenes'
 import { GameIsland1, GameSea, type IslandNode } from './game-art/GameMap'
+import { SEA7_SLOTS } from './game-art/sea7-slots'
+import { wordArt } from './game-art/word-art'
 
 /** 화면 읽기 전용 이름(보이지 않는다) */
 const ISLAND_NAMES = ['소리 섬', '글자 섬', '파닉스 섬', '낱말 섬', '문장 섬', '이야기 섬'] as const
@@ -351,13 +353,16 @@ function safeWords(activity: KidsCourse['activities'][number]): KidsWord[] {
   try { return activityWords(activity).filter(word => !!word?.word) } catch { return [] }
 }
 /** 유닛의 낱말 그림 — 유닛 낱말(없으면 그 유닛 코스의 낱말) 가운데 검토된 그림이 있는 첫 낱말 */
-function unitPictures(units: readonly KidsUnit[] | undefined, courses: readonly KidsCourse[] | undefined): Map<string, FlagPicture> {
+function unitPictures(units: readonly KidsUnit[] | undefined, courses: readonly KidsCourse[] | undefined, gameArt = false): Map<string, FlagPicture> {
   const out = new Map<string, FlagPicture>()
   for (const unit of units ?? []) {
     const words: KidsWord[] = [
       ...unit.wordIds.flatMap(id => PLAY_WORDS[id] ?? []),
       ...(courses ?? []).filter(course => course.unitId === unit.id).flatMap(course => course.activities.flatMap(safeWords)),
     ]
+    // 게임 그림 켬 + 낱말 그림 표 완성: 깃발에도 같은 재료의 낱말 그림(3차 §1). 아니면 옛 그림.
+    const game = gameArt ? words.map(word => wordArt(word.word, true)).find(Boolean) : null
+    if (game) { out.set(unit.id, game); continue }
     const art = words.map(withArt).find(word => word.picture)?.picture
     if (art) out.set(unit.id, { ...art, src: flatArt(art.src) })
   }
@@ -464,7 +469,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
     const n = Math.max(bends.length - 1, 1)
     const halfW = (i: number) => 3.8 - (i * 1.8) / n
     const marks = bendMarks(island.levels, courses)
-    const pictures = unitPictures(units, courses)
+    const pictures = unitPictures(units, courses, !!island1Art)
     const ribbons = bends.map((bend, i) => ribbonPath(bend, halfW(i), halfW(i + 1), seedOf(island.levels[i].id)))
     const terraces = bends.map((bend, i) => ribbonPath(bend, 11 - i * 1.2, 10 - i * 1.2, seedOf(`${island.levels[i].id}:t`), 0.5))
     if (no === 1 && island1Art && island.levels.length <= 5 && island.levels.every(level => level.unitIds.length <= 6)) {
@@ -476,7 +481,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         return { id, name: unitTitle.get(id) ?? id, level: li, index: ui, state, picture: pictures.get(id), seed: seedOf(id) }
       }))
       return (
-        <ArtScene name="island"><div className={`pm-root pm-inside pm-game pm-tone-${no} pc-page-turn`} data-map-view="island" data-island-no={no} data-game-art="on" {...artSceneAttrs('island', true)} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
+        <ArtScene name="island"><div className={`pm-root pm-inside pm-game pm-tone-${no} gm-zoom-in`} style={{ transformOrigin: `${SEA7_SLOTS[inside]?.x ?? 50}% ${SEA7_SLOTS[inside]?.y ?? 50}%` }} data-map-view="island" data-island-no={no} data-game-art="on" {...artSceneAttrs('island', true)} role="dialog" aria-label={`${ISLAND_NAMES[inside]} 길`}>
           <GameIsland1
             nodes={nodes}
             currentHref={startHref ?? undefined}

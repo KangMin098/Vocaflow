@@ -5,6 +5,7 @@
 import { forwardRef, useId, type CSSProperties, type ReactNode, type ButtonHTMLAttributes, type HTMLAttributes } from 'react'
 import { cutPath, tagHole, tiltOf, type CutKind } from './cut-shapes'
 import { grainOf, shiftPath } from './art/paper'
+import { useLayer } from './game-art/context'
 
 type Common = {
   kind: CutKind
@@ -30,10 +31,19 @@ function Paper({ kind, seed, fill, aspect = 2, depth = 'near' }: Pick<Common, 'k
   const W = Math.round(100 * aspect), H = 100
   const d = cutPath(kind, W, H, seed)
   const hole = kind === 'tag' ? tagHole(W, H) : null
+  // 게임 그림 켬(3차 지시 §2): 같은 재료로 맞춘다 — 생성 종이(판정 통과 그림에서 오린 결)를 곱해 얹고, 바깥 두께(아래로 4 단위 어두운 겹)를 더한다.
+  // 맞춘 면은 data-paper="matched" — 원화 일치 검사가 이것만 평면 조각에서 뺀다. 투명 칠(낱말 그림이 바로 서는 보기)은 그리지 않는다.
+  const grain = useLayer('paper-grain')
+  const matched = !!grain && fill !== 'transparent'
   return (
-    <svg className="pc-cut-bg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false" data-papercut="shape" data-cut={kind} data-depth={depth}>
-      <defs><clipPath id={`c${raw}`}><path d={d} /></clipPath></defs>
+    <svg className="pc-cut-bg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false" data-papercut="shape" data-cut={kind} data-depth={depth} data-paper={matched ? 'matched' : undefined} overflow="visible">
+      <defs>
+        <clipPath id={`c${raw}`}><path d={d} /></clipPath>
+        {matched && <pattern id={`g${raw}`} patternUnits="userSpaceOnUse" width={64} height={64}><image href={grain.src} width={64} height={64} preserveAspectRatio="xMidYMid slice" /></pattern>}
+      </defs>
+      {matched && <path d={shiftPath(d, 4)} fill="var(--pc-edge-dark)" className="pc-edge-thick" />}
       <path d={d} fill={fill} />
+      {matched && <rect width={W} height={H} fill={`url(#g${raw})`} clipPath={`url(#c${raw})`} className="pc-grain-raster" />}
       <rect width={W} height={H} fill={`url(#${depth === 'far' ? 'pc-grain' : grainOf(fill)})`} clipPath={`url(#c${raw})`} className="pc-grain-fill" />
       {/* 종이 두께 — 위쪽 안 밝은 선 + 아래쪽 어두운 선(원래 모양 XOR 옮긴 모양) */}
       <path d={`${d}${shiftPath(d, 2)}`} fillRule="evenodd" fill="var(--pc-edge-light)" clipPath={`url(#c${raw})`} className="pc-edge-top" />

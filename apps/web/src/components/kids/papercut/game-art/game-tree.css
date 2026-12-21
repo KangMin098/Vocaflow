@@ -1,0 +1,26 @@
+/* apps/web/src/components/kids/papercut/game-art/game-tree.css
+   영어 나무(게임 그림) — 나무 한 그루가 화면 가운데 · 나무 아래 집 넷(문) · 숫자는 종이 꼬리표 하나. 탭·카드·막대 없음(3차 지시 §3). */
+.gt-root { position: absolute; inset: 0; overflow: hidden; background: #F6E3C8; container-type: size; }
+.gt-far { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8); }
+.gt-tree { position: absolute; left: 50%; bottom: 17cqh; width: min(62cqh, 52cqw); aspect-ratio: 1; translate: -50% 0; }
+.gt-tree-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; animation: gt-sway 7s ease-in-out infinite; }
+.gt-branch-sign { position: absolute; width: 13%; translate: -50% -50%; animation: gt-bob 3.4s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(90, 50, 30, 0.28)); }
+.gt-branch[data-skill='speak'] .gt-branch-sign { animation-delay: -0.8s; }
+.gt-branch[data-skill='read'] .gt-branch-sign { animation-delay: -1.7s; }
+.gt-branch[data-skill='write'] .gt-branch-sign { animation-delay: -2.5s; }
+.gt-fruit { position: absolute; width: 8.5%; translate: -50% -50%; transform-origin: 50% 0; animation: gt-dangle 3s ease-in-out infinite; animation-delay: calc(var(--gt-i) * -0.45s); filter: drop-shadow(0 3px 3px rgba(90, 50, 30, 0.3)); }
+.gt-count { position: absolute; right: 6cqw; top: 6cqh; width: 15cqh; display: grid; place-items: center; rotate: -6deg; }
+.gt-count img { width: 100%; height: auto; filter: drop-shadow(0 5px 5px rgba(90, 50, 30, 0.28)); }
+.gt-count b { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 14%; font: 800 5.6cqh/1 var(--font-play, system-ui); color: #3B2A1E; }
+.gt-houses { position: absolute; left: 0; right: 0; bottom: 3cqh; display: flex; justify-content: center; gap: 4cqw; margin: 0; padding: 0; list-style: none; }
+.gt-house { display: block; width: 17cqh; min-width: 64px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; }
+.gt-house img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 6px 6px rgba(90, 50, 30, 0.28)); transform-origin: 50% 100%; animation: gt-sway 6s ease-in-out infinite; animation-delay: calc(var(--gt-h) * -1.3s); }
+.gt-house:focus-visible, .gt-back:focus-visible { outline: 4px solid #3B2A1E; outline-offset: 4px; border-radius: 30%; }
+.gt-back { position: absolute; left: 2.5cqw; top: 3cqh; width: 13cqh; min-width: 64px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; }
+.gt-back img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 5px rgba(90, 50, 30, 0.28)); }
+@keyframes gt-sway { 0%, 100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
+@keyframes gt-bob { 0%, 100% { translate: -50% -50%; } 50% { translate: -50% -62%; } }
+@keyframes gt-dangle { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .gt-tree-art, .gt-branch-sign, .gt-fruit, .gt-house img { animation: none; }
+}

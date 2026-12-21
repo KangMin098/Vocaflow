@@ -4,6 +4,7 @@
 import './fonts/play-fonts.css'
 import './play-papercut.css'
 import './paper-tree.css'
+import './game-art/ambient.css'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PaperDefs } from './CutPaper'
 import { sfx } from '@/lib/play-content/sfx'

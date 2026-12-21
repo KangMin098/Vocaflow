@@ -4,7 +4,7 @@
 // GAME_ASSETS 는 원장(ledger)에서 판정 통과한 그림만 담는다(tools/build-webp.cjs) — 여기 있으면 통과한 그림이다.
 import { GAME_ASSETS } from './assets.generated'
 
-export type ArtSceneName = 'home' | 'sea' | 'island' | 'choose' | 'complete' | 'book' | 'tree'
+export type ArtSceneName = 'home' | 'sea' | 'island' | 'choose' | 'complete' | 'book' | 'tree' | 'speak' | 'write'
 
 const PIP_CORE = ['pip-pose-idle', 'pip-pose-point', 'pip-pose-wave', 'pip-pose-cheer', 'pip-pose-nope', 'pip-pose-think', 'pip-pose-listen'] as const
 const PIP_WALK = ['pip-pose-walk-a', 'pip-pose-walk-b'] as const
@@ -21,6 +21,8 @@ export const SCENE_ART: Record<ArtSceneName, readonly string[]> = {
     ...PIP_CORE, ...PIP_WALK,
     // 하늘 해·별(빈 별은 별 그림을 흐리게)·풀·꽃·달팽이·나비·책 언덕
     'prop-sun', 'prop-star', 'prop-grass', 'prop-flower', 'prop-snail', 'prop-butterfly', 'prop-bookmound',
+    // 3차: 평면 조각 대신(무지개·지금 고리) · 오늘의 책 빈 책
+    'prop-rainbow', 'prop-ring', 'prop-bookblank', 'paper-grain',
   ],
   // 바다: 배경(빈 자리 일곱), 섬 여섯 + 열린 바다, 구름 셋(잠긴 섬 덮개), 배, 핍, 홈 단추의 집
   sea: [
@@ -38,13 +40,16 @@ export const SCENE_ART: Record<ArtSceneName, readonly string[]> = {
     'map-boat',
   ],
   // 듣고 고르기: 그루터기 무대, 나팔새, 핍(듣기·기뻐·갸웃), 발자국·집, 느린 듣기 달팽이, 맞힌 뒤 하늘에 피는 해·꽃
-  choose: ['stage-stump-island1', 'prop-hornbird', 'prop-footprint', 'home-piphouse', ...PIP_CORE, 'prop-snail', 'prop-sun', 'prop-flower'],
+  choose: ['stage-stump-island1', 'prop-hornbird', 'prop-footprint', 'home-piphouse', ...PIP_CORE, 'prop-snail', 'prop-sun', 'prop-flower', 'paper-grain'],
   // 하루 마침: 새벽 층 셋, 펼친 책, 도장·별, 핍 기뻐하기, 집, 꽃, 구름
-  complete: ['home1-far', 'home1-mid', 'home1-front', 'prop-openbook', 'prop-stamp', 'prop-star', 'home-piphouse', 'pip-pose-cheer', 'pip-pose-wave', 'prop-flower', 'map-cloud-a'],
+  complete: ['home1-far', 'home1-mid', 'home1-front', 'prop-openbook', 'prop-stamp', 'prop-star', 'home-piphouse', 'pip-pose-cheer', 'pip-pose-wave', 'prop-flower', 'map-cloud-a', 'paper-grain'],
   // 책 읽기: 책 무대, 나팔새, 핍 읽기·가리키기, 발자국·집, 느린 듣기 달팽이
-  book: ['stage-book-island1', 'prop-hornbird', 'prop-footprint', 'home-piphouse', 'pip-pose-read', 'pip-pose-point', 'prop-snail'],
-  // 영어 나무(겹 화면): 뒷배경 한 장 — 판 자체는 래스터 없는 종이 옷
-  tree: ['home1-far'],
+  book: ['stage-book-island1', 'prop-hornbird', 'prop-footprint', 'home-piphouse', 'pip-pose-read', 'pip-pose-point', 'prop-snail', 'paper-grain'],
+  // 3차 §3: 따라 말하기 시작(동굴 무대) · 따라 쓰기 시작(책상 무대) — 활동 본문은 소유 밖(KidsApp 활동 부품), 시작 화면만 같은 방식
+  speak: ['stage-cave-island1', 'prop-megaphone', 'prop-footprint', 'home-piphouse', ...PIP_CORE, 'prop-snail'],
+  write: ['stage-desk-island1', 'prop-crayon', 'prop-footprint', 'home-piphouse', ...PIP_CORE, 'prop-snail'],
+  // 영어 나무(3차 §3): 같은 나무의 계단 여섯 · 가지 표시 물건 넷 · 열매 · 숫자 꼬리표 · 나무 아래 집 넷 · 돌아가기 집 · 뒷배경
+  tree: ['home1-far', 'tree-stage-1', 'tree-stage-2', 'tree-stage-3', 'tree-stage-4', 'tree-stage-5', 'tree-stage-6', 'prop-hornbird', 'prop-megaphone', 'prop-openbook', 'prop-crayon', 'prop-fruit', 'prop-tag', 'house-friends', 'house-room', 'house-garden', 'house-market', 'home-piphouse'],
 }
 
 const HAVE = GAME_ASSETS as Record<string, unknown>

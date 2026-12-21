@@ -15,6 +15,7 @@ import { wordCount, wordMotion } from './motion/word-motion'
 import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
 import { useRegisterActiveScene } from './game-art/active-scene'
 import { useMouthPose } from './game-art/lipsync'
+import { wordArt } from './game-art/word-art'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import './paper-activity.css'
 
@@ -218,16 +219,18 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
           const state = stateOf(word.word)
           const out = state === 'out'
           const seed = seedOf(word.word)
+          // 3차 §1: 게임 그림 켬 + 섬 1 낱말 그림 완성이면 종이 공예 물건이 흰 받침 없이 무대에 바로 선다
+          const pic = wordArt(word.word, artOn)
           return (
             <span key={word.word} className="pc-standee-slot pc-stand" style={{ ['--pc-stand-i' as string]: 5 + i }}>
               <CutButton
                 ref={el => { if (el) standees.current.set(word.word, el); else standees.current.delete(word.word) }}
                 kind={seed % 2 ? 'leaf' : 'pebble'} seed={seed} aspect={1} lift={state === 'solved' ? 3 : 2}
-                fill={out ? 'var(--pc-retry)' : 'var(--pc-paper)'}
+                fill={pic ? 'transparent' : out ? 'var(--pc-retry)' : 'var(--pc-paper)'} data-word-art={pic ? 'on' : undefined}
                 className={`pc-standee${state === 'hint' ? ' pc-glint' : ''}`}
                 data-choice-state={state} aria-label={word.ko} disabled={solved || out}
                 onClick={event => pick(word.word, event.currentTarget)}>
-                <span className="pc-standee-art" aria-hidden="true" style={{ ['--pc-mask' as string]: maskOf(seed) }}><KidsFigure word={word} size={118} /></span>
+                <span className="pc-standee-art" aria-hidden="true" style={{ ['--pc-mask' as string]: maskOf(seed) }}>{pic ? <img className="pc-word-art" data-game-layer="word" src={pic} alt="" draggable={false} decoding="async" /> : <KidsFigure word={word} size={118} />}</span>
                 <svg className="pc-standee-base" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="12,0 88,0 100,40 0,40" fill="var(--pc-ground-deep)" /></svg>
               </CutButton>
             </span>

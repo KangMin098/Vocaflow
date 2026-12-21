@@ -1,0 +1,75 @@
+{
+  "_meta": { "judge": "claude-subagent-independent", "round": 12, "date": "2026-12-22" },
+  "prop-ring": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": false, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "Wrong file: R3/prop-ring.png is a 1536x1024 copy of a six-stage tree sheet, not a garland ring. Regenerate the actual prop-ring (flat oval garland of paper leaves and small yellow flowers, empty middle, square canvas), then cut and defringe it.",
+    "note": "The file shows the 3x2 tree growth sheet: six alpha components, each a tree stage, and no ring anywhere. It also carries a large green and orange low-alpha glow halo (about 137k pixels at alpha below 24, plus about 14k semi-transparent), which is clearly visible on dark backgrounds."
+  },
+  "paper-grain.r2": {
+    "verdict": "fail",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": false },
+    "fix": "Rebuild as a true 512px tile with no internal period. Derive it from a larger source, or offset and blend the seams instead of duplicating a 256px tile. Remove or randomise the distinctive chevron crease strokes so they do not recur on a grid. Keep the current contrast (sd about 5 around mean 240).",
+    "note": "There is no mirroring and no hard seam at the 512 edge. However, the 512px tile is a 256px tile repeated 2x2 exactly: the mean absolute difference is 0.00 at shifts of (256,0), (0,256) and (256,256). Its chevron-shaped crease marks therefore repeat every 256px and are easy to see as a grid in the 2x2 and 3x3 multiply tiling over cream. The contrast is subtle and appropriate, and R3/paper-grain.png is byte-identical to r2 (same SHA-256)."
+  },
+  "tree-stage-1": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A seed on a crumbly soil mound sitting on a thick felt grass disc with visible edge thickness. There is one alpha component, it is bottom-centred on the shared 442px canvas, and it shows no fringe on dark or teal. No piece of a neighbouring stage is included."
+  },
+  "tree-stage-2": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A two-leaf felt sprout on the same disc and mound, at the same scale and baseline as stage 1. There is a single clean alpha component with no fringe."
+  },
+  "tree-stage-3": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A four-leaf sapling with a thin brown trunk, consistent with the later stages. There is one clean component with no neighbouring fragments."
+  },
+  "tree-stage-4": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "The trunk forks twice into exactly four clearly separated branches, each tipped with a leaf, so the four skill branches read well. The trunk texture is a crumpled kraft or clay-like sculpt, which is borderline on material but consistent across all stages. The alpha is clean, with one component."
+  },
+  "tree-stage-5": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A round felt-leaf crown with no fruit. The same four branches, two on each side, stay clearly visible in front of the foliage. It has the same canvas and baseline and one clean component."
+  },
+  "tree-stage-6": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "The same crown and branches now carry about 12 round felt fruits in red, yellow, purple and orange. Fruit appears only in this stage, and the four branches are still partly readable. One clean component with no stray pieces."
+  },
+  "house-friends": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A yellow felt house with a scalloped pink roof, a large round green door, two blue chairs and a bench, so its purpose is clear. There is one alpha component, and at 4x on teal and dark the coloured fringe dust from the sheet is gone."
+  },
+  "house-room": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A peach house with a blue roof, a round coral door, a round curtained window showing a bed, and a glowing lamp on a stool, so it reads as a bedroom. There is one clean component and no halo at 4x."
+  },
+  "house-garden": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A sage house with a green roof, a round yellow door, potted daisies and a blue watering can, so it reads as a garden. There is one clean component, and the chimney and roof edges are clean at 4x on dark."
+  },
+  "house-market": {
+    "verdict": "pass",
+    "checks": { "paper": true, "match": true, "pip": true, "no-text": true, "original": true, "edges": true },
+    "fix": "",
+    "note": "A yellow house with a red roof, a blank red-and-cream striped awning, a round green door and a woven basket of apples and oranges, so it reads as a market. There is one clean component and no fringe on teal or dark."
+  }
+}

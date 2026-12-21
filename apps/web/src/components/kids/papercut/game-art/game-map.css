@@ -67,6 +67,8 @@
 /* ── 바다 ── */
 /* 섬 자리 너비는 잰 빈 물자리 지름에 맞춰 인라인으로(sea7-slots) */
 .gm-sea .gm-open-sea { width: 15%; }
+/* 섬 목록(.pm-islands)은 겹친 빈 자리가 누름을 먹지 않게 pointer-events:none — 섬 단추와 열린 바다는 다시 켠다(옛 .pm-island-spot 이 하던 일) */
+.gm-islands .gm-island, .gm-islands .gm-open-sea { pointer-events: auto; }
 .gm-island { position: relative; width: 100%; aspect-ratio: 1; }
 .gm-island-art { display: grid; place-items: center; width: 100%; height: 100%; }
 .gm-island-art svg { width: 100%; height: auto; }
@@ -92,8 +94,11 @@
 .gm-island[data-here='true'] .gm-island-art { filter: drop-shadow(0 0 1.2vmin rgba(255, 236, 160, 0.95)); }
 .gm-boat { width: 10%; aspect-ratio: 1; }
 .gm-boat-ride { position: relative; display: block; width: 100%; height: 100%; animation: gm-rock 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+/* 배를 누르면 흔들림이 잠깐 늘 흔들림(gm-rock)을 대신한다 */
+.gm-boat-ride.pc-wobble { animation: pc-wobble 520ms var(--play-spring-bouncy, ease-out); }
 .gm-boat-ride > svg:last-child { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
-.gm-boat-pip { position: absolute; left: 22%; bottom: 34%; width: 56% !important; height: auto; }
+/* 옛 .pm-boat-pip 의 margin-bottom:-70px 이 남아 핍이 배 아래로 내려갔다 — 여백을 풀어 배 안(아래 34%)에 앉힌다 */
+.gm-boat-pip { position: absolute; left: 22%; top: auto; bottom: 34%; margin: 0; width: 56% !important; height: auto; }
 @keyframes gm-rock { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
 .gm-home { width: 9%; }
 .gm-home svg, .gm-back svg { width: 100%; height: auto; }
@@ -104,7 +109,7 @@
 .gm-node { position: relative; width: 100%; aspect-ratio: 1; }
 .gm-node-art { position: absolute; left: 50%; top: 50%; width: var(--gm-node-art, 150%); transform: translate(-50%, -38%); pointer-events: none; }
 .gm-node-art svg { width: 100%; height: auto; }
-.gm-node-flag { position: absolute; left: 48%; bottom: 34%; width: 135%; pointer-events: auto; cursor: pointer; animation: gm-flag-sway 3.6s ease-in-out infinite; transform-origin: 20% 100%; }
+.gm-node-flag { position: absolute; left: 14%; bottom: 40%; width: 135%; pointer-events: auto; cursor: pointer; animation: gm-flag-sway 3.6s ease-in-out infinite; transform-origin: 20% 100%; }
 .gm-node-flag svg { width: 100%; height: auto; }
 /* 누르면 깃발이 장대를 축으로 한 번 펄럭인다(늘 흔들림 위에 겹친다) */
 .gm-node-flag.gm-flag-poke svg { animation: gm-flag-poke 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 1; transform-origin: 20% 100%; }
@@ -166,3 +171,29 @@
   .gm-sea-camera[data-sail], .gm-sea-camera[data-opening] { transform: none; animation: none; }
 }
 :root[data-reduced-motion='true'] .gm-sea-camera { transition: none; transform: none !important; animation: none !important; }
+/* 자리 단추의 가운데 = 길 위 자리 가운데(옛 .pm-flag-spot 의 translate -50% -94% 가 겹쳐 단추가 자리보다 약 64px 위에 있었다 · 독립 채점 r1) */
+.gm-stage .gm-node-spot { translate: none; }
+/* 게임 그림 바다(독립 채점 r1 그림 기준 2·9): 섬 뒤 평면 후광 원판을 없앤다(줌 중 섬만 미끄러져 빈 원판이 남았다) · 뱃길 점은 크림 펠트 땀(그림자) */
+.pm-game .pm-halos { display: none; }
+.pm-game.pm-sea { --pm-wake: #F3DDB0; }
+.pm-game.pm-sea .pm-wake, .pm-game.pm-sea polyline[stroke='var(--pm-wake)'] { filter: drop-shadow(0 2px 0 rgba(110, 70, 30, 0.35)); }
+/* 바다 → 섬: 덮개로 갈아 끼우지 않는다 — 바다 카메라가 섬 자리로 당겨진 뒤, 섬 안 지도가 그 자리(섬의 빈 자리 가운데)에서 커지며 이어진다(3차 지시 §4) */
+.gm-zoom-in { animation: gm-zoom-in 620ms cubic-bezier(0.3, 0.7, 0.3, 1) both; will-change: transform; }
+@keyframes gm-zoom-in { from { transform: scale(0.2); opacity: 0.35; border-radius: 50%; } 35% { opacity: 1; } to { transform: none; opacity: 1; border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .gm-zoom-in { animation: pc-fade 280ms ease-out both; } }
+:root[data-reduced-motion='true'] .gm-zoom-in { animation: pc-fade 280ms ease-out both; }
+
+/* 3차 §4 — 바다 늘 움직임: 갈매기(가로지르기 + 날갯짓) · 게(집게 흔들기) · 배 뒤 물보라(종이 구름 조각) */
+.gm-sea-life { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.gm-gull { position: absolute; left: -8%; top: calc(14% + var(--gm-g) * 6%); width: 5.5%; animation: gm-gull-cross calc(26s + var(--gm-g) * 9s) linear infinite; animation-delay: calc(var(--gm-g) * -13s); }
+.gm-gull img { display: block; width: 100%; height: auto; transform-origin: 50% 60%; animation: gm-gull-flap 0.9s ease-in-out infinite; filter: drop-shadow(0 8px 6px rgba(20, 60, 80, 0.22)); }
+.gm-crab { position: absolute; width: 3.6%; translate: -50% -50%; }
+.gm-crab img { display: block; width: 100%; height: auto; transform-origin: 50% 95%; animation: gm-crab-wave 1.6s ease-in-out infinite; filter: drop-shadow(0 3px 3px rgba(90, 50, 30, 0.3)); }
+.gm-spray { position: absolute; left: -6%; bottom: 4%; width: 40%; height: 30%; pointer-events: none; }
+.gm-spray img { position: absolute; bottom: 0; left: calc(var(--gm-s) * 26%); width: 38%; height: auto; opacity: 0; animation: gm-spray-puff 1.8s ease-out infinite; animation-delay: calc(var(--gm-s) * 0.6s); }
+@keyframes gm-gull-cross { 0% { translate: 0 0; } 25% { translate: 30vw -1.5vh; } 50% { translate: 60vw 0.5vh; } 75% { translate: 90vw -1vh; } 100% { translate: 118vw 0; } }
+@keyframes gm-gull-flap { 0%, 100% { scale: 1 1; } 50% { scale: 1 0.55; } }
+@keyframes gm-crab-wave { 0%, 100% { rotate: -8deg; } 25% { rotate: 6deg; } 50% { rotate: -6deg; } 75% { rotate: 8deg; } }
+@keyframes gm-spray-puff { 0% { opacity: 0; scale: 0.4; translate: 0 0; } 25% { opacity: 0.9; } 100% { opacity: 0; scale: 1.1; translate: -40% -20%; } }
+@media (prefers-reduced-motion: reduce) { .gm-gull, .gm-gull img, .gm-crab img, .gm-spray img { animation: none; } .gm-gull { display: none; } .gm-spray { display: none; } }
+:root[data-reduced-motion='true'] :is(.gm-gull, .gm-spray) { display: none; }

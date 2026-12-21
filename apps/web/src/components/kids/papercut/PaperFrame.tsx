@@ -54,14 +54,16 @@ export function PaperSnail({ size, className, title }: ArtProps) {
   )
 }
 
-/** 시작 화면이 따르는 게임 그림 화면 — 듣고 고르기·책만 새 그림이 있다(나머지 활동은 임시 SVG 그대로, 다음 화면과 같은 출처). */
+/** 시작 화면이 따르는 게임 그림 화면 — 듣고 고르기·책, 3차 §3 부터 따라 말하기(동굴)·따라 쓰기(책상) 시작 화면도 새 그림(활동 본문은 소유 밖이라 그대로). */
 export function invitationSceneOf(kind: KidsActivity['kind']): ArtSceneName | null {
   const Art = activityArtOf(kind)
   if (Art === OpenBook) return 'book'
   if (Art === HornBird) return 'choose'
+  if (Art === Megaphone) return 'speak'
+  if (Art === Crayon) return 'write'
   return null
 }
-const INVITE_STAGE: Partial<Record<ArtSceneName, string>> = { choose: 'stage-stump-island1', book: 'stage-book-island1' }
+const INVITE_STAGE: Partial<Record<ArtSceneName, string>> = { choose: 'stage-stump-island1', book: 'stage-book-island1', speak: 'stage-cave-island1', write: 'stage-desk-island1' }
 
 /** 활동 시작 — 그 활동의 물건이 조약돌 위에서 반짝인다. 누름 의미는 옛 시작 단추와 같다.
  *  이어지는 활동 화면의 그림이 다 모였으면 그 화면과 같은 새 그림(무대 한 장 + 핍·물건 그림)으로 그린다 — 시작에서 활동으로 넘어갈 때 그림 출처가 바뀌지 않게. */

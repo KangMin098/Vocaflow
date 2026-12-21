@@ -137,3 +137,17 @@
   .pc-root .pb-tools .kids-next .pc-art { animation: none; }
   .pc-root .pb-spot[data-active] .pb-spot-dot, .pc-root .pb-spot[data-art][data-active] { scale: 1; }
 }
+
+/* 게임 그림 켬(독립 채점 r1 그림 기준 10): 장면 누름 자리 = 그림을 가리는 과녁 고리 대신 작은 오린 금별 반짝임(누를 수 있음은 반짝임으로) */
+.pc-root .pb-scene[data-art-on='on'] .pb-spot-dot {
+  width: 30px; height: 30px; border-radius: 0; box-shadow: none;
+  background: #FFF6D8;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 0.5px #C98A12) drop-shadow(0 0 0.5px #C98A12) drop-shadow(0 2px 0 rgba(120, 70, 30, 0.5));
+  animation: pb-spot-twinkle 2.4s ease-in-out infinite;
+}
+.pc-root .pb-scene[data-art-on='on'] .pb-spot:nth-of-type(2n) .pb-spot-dot { animation-delay: -1.1s; }
+.pc-root .pb-scene[data-art-on='on'] .pb-spot[data-active] .pb-spot-dot { background: #FFD34E; }
+@keyframes pb-spot-twinkle { 0%, 100% { scale: 0.85; rotate: 0deg; opacity: 0.75; } 50% { scale: 1.1; rotate: 18deg; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pc-root .pb-scene[data-art-on='on'] .pb-spot-dot { animation: none; } }
+.pc-root .pb-tools :is(.pb-back, .pb-read):focus-visible { outline: 4px solid var(--pc-ink); outline-offset: 4px; }

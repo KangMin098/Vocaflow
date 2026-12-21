@@ -19,6 +19,7 @@ import { PaperHome } from '../../../src/components/kids/papercut/PaperHome'
 import { GameIsland1, GameSea, type IslandNode, type SeaIsland } from '../../../src/components/kids/papercut/game-art/GameMap'
 import { GameArtContext } from '../../../src/components/kids/papercut/game-art/context'
 import { PlayGrowthTree } from '../../../src/components/kids/PlayGrowthTree'
+import { GameTreeOr } from '../../../src/components/kids/papercut/game-art/GameTree'
 import { KIDS_COURSES, KIDS_UNITS } from '../../../src/app/kids/_data/catalog'
 import { flatArt } from '../../../src/lib/play-content/flat-art'
 import type { PlayIsland } from '../../../src/app/kids/_data/bundles'
@@ -108,7 +109,8 @@ function Scene() {
   if (scene === 'book') return <KidsCoursePlayer course={bookCourse} initialProgress={bookIndex} />
   if (scene === 'tree') return (
     <PapercutRoot screen="home">
-      <div className="pc-sheet" role="dialog" aria-label="핍의 집"><PlayGrowthTree growth={growth} onNextPlay={noop} /></div>
+      {/* 게임 그림 켬 + 나무 그림이 다 모이면 종이 공예 나무(GameTree) — 실제 화면(KidsApp 겹 화면) 연결은 소유 밖이라 고정 화면에서만 */}
+      <GameTreeOr growth={growth} onOpen={noop} onClose={noop}><div className="pc-sheet" role="dialog" aria-label="핍의 집"><PlayGrowthTree growth={growth} onNextPlay={noop} /></div></GameTreeOr>
     </PapercutRoot>
   )
   return <KidsCoursePlayer course={course} initialProgress={0} />

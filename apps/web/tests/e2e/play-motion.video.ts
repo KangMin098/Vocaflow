@@ -62,6 +62,11 @@ async function enter(page: any, scene: string): Promise<string> {
     await page.locator('.kids-root').waitFor({ timeout: 15000 })
   }
   await wait(600)
+  // 활동 화면은 시작 안내(초대)가 먼저 뜬다 — 아이처럼 시작을 눌러 실제 듣고 고르기 장면을 찍는다
+  if (scene === 'player' || scene === 'book') {
+    const start = page.locator('button[aria-label="안내 듣고 활동 시작"]')
+    if (await start.count()) { await start.first().click(); await wait(1800) }
+  }
   return page.evaluate(() => {
     const s = document.querySelector('[data-art-scene]')
     const canvas = document.querySelector('canvas') ? ' · canvas' : ''
@@ -81,6 +86,16 @@ async function pokes(page: any, n: number, gapMs: number) {
   }
 }
 
+/** 고르기: 틀린 보기 → 정답 순서로 눌러 틀림·맞음 연기가 둘 다 영상에 남게(3차 §5). 고정 화면이 정답·오답 뜻을 data-fixture-* 로 알려 준다 */
+async function wrongThenRight(page: any, gapMs: number) {
+  const { answer, wrong } = await page.evaluate(() => { const k = document.querySelector('.kids-root'); return { answer: k?.getAttribute('data-fixture-answer') ?? '', wrong: k?.getAttribute('data-fixture-wrong') ?? '' } })
+  for (const label of [wrong, answer]) {
+    if (!label) continue
+    await page.locator(`[data-choice-state][aria-label="${label}"]`).first().click().catch(() => {})
+    await wait(gapMs)
+  }
+}
+
 // 1) 화면마다 20초
 const SCREENS: { name: string; scene: string }[] = [
   { name: 'home', scene: 'home' },
@@ -96,10 +111,23 @@ for (const s of SCREENS) {
   const t0 = Date.now()
   const what = await enter(r.page, s.scene).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
   await wait(8000)
-  await pokes(r.page, 4, 1500)
+  if (s.scene === 'player') {
+    // 고르기: 보기를 하나씩 눌러 틀림·맞음 연기가 영상에 남게(독립 채점 r1 — 맞음·틀림이 영상에 없었다)
+    await wrongThenRight(r.page, 2600)
+  } else await pokes(r.page, 4, 1500)
   await wait(Math.max(0, 20000 - (Date.now() - t0)))
   await r.finish()
   log.push(`| ${s.name}.webm | ${s.scene} | ${what} | 20s |`)
+}
+
+// 1b) 섬 열림(새로 열린 섬이 있을 때 바다 지도에서 한 번 — 구름 걷힘 → 햇빛 → 섬이 솟으며 인사, 5초 이하). 본 섬 수를 0 으로 두고 들어간다
+{
+  const r = await recorder('island-open', false)
+  await r.page.addInitScript(() => { try { window.localStorage.setItem('everyen-play-sea-seen-ready', '0') } catch { /* 없음 */ } })
+  const what = await enter(r.page, 'map').catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
+  await wait(9000)
+  await r.finish()
+  log.push(`| island-open.webm | map(새로 열린 섬) | ${what} | 약 10s |`)
 }
 
 // 2) 흐름 한 편 + 3) 움직임 줄이기로 같은 흐름
@@ -112,8 +140,7 @@ for (const reduced of [false, true]) {
     steps.push(`${scene}(${what})`)
     await wait(2500)
     if (scene === 'player') {
-      const choice = r.page.locator('[data-choice-state]')
-      for (let k = 0; k < Math.min(2, await choice.count()); k++) { await choice.nth(k).click().catch(() => {}); await wait(1600) }
+      await wrongThenRight(r.page, 1600)
     } else await pokes(r.page, 2, 900)
     await wait(scene === 'complete' ? 3500 : 1200)
   }

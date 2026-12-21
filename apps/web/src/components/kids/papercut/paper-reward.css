@@ -12,6 +12,6 @@
 .pc-root .pc-complete[data-reward='play'] { animation: pc-thud 140ms linear 1500ms 1; }
 @keyframes pc-thud { 0% { translate: 0 0; } 25% { translate: 0 2px; } 50% { translate: 0 -2px; } 75% { translate: 0 1px; } 100% { translate: 0 0; } }
 /* 건너뛰기 — 모든 보상 움직임을 끝 상태로 */
-.pc-root .pc-complete[data-reward='skip'] :is(.pc-complete-book-open, .pc-complete-book-closed, .pc-complete-stamp, .pc-complete-star) { animation-delay: 0s !important; animation-duration: 120ms !important; }
+.pc-root .pc-complete[data-reward='skip'] :is(.pc-complete-book-open, .pc-complete-book-closed, .pc-complete-stamp, .pc-complete-star) { animation-delay: 0s !important; animation-duration: 1ms !important; }
 @media (prefers-reduced-motion: reduce) { .pc-root .pc-complete[data-reward] { animation: none !important; } }
 :root[data-reduced-motion='true'] .pc-root .pc-complete[data-reward] { animation: none !important; }

@@ -246,3 +246,34 @@ html[data-reduced-motion='true'] .pc-root .pc-choice-pip[data-pip='cheer'] { ani
 /* 하루 마침 뒷배경 — 홈과 같은 섬 1 새벽 그림 */
 .pc-root .pc-complete > .pc-game-far { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; z-index: 0; user-select: none; }
 .pc-root .pc-complete > .pc-game-mid { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62%; object-fit: cover; object-position: 50% 0; z-index: 0; user-select: none; }
+
+/* 게임 그림 켬(독립 채점 r1 그림 기준 2·6): 보기 = 무대 위 큰 종이 물건 — 평면 사다리꼴 받침 대신 종이 접지 그림자, 크기 1.3배 */
+.pc-root .pc-choice[data-art-on='on'] { --choice: min(32vh, 30cqw); }
+.pc-root .pc-choice[data-art-on='on'] .pc-standee-base { display: none; }
+.pc-root .pc-choice[data-art-on='on'] .pc-standee { filter: drop-shadow(0 6px 0 rgba(120, 70, 40, 0.22)) drop-shadow(0 14px 14px rgba(90, 50, 30, 0.22)); }
+/* 바탕 그림은 누를 것보다 덜 진하게(정본 §2 「만질 수 있는 것은 더 진하게」) */
+.pc-root :is(.pc-choice-stage, .pb-stage, .pc-invite-stage, .pc-game-far, .pc-game-mid) { filter: saturate(0.78); }
+/* 게임 그림 켬 — 마침(독립 채점 r1 그림 기준 6·7·9): 낱말 타일을 화면 안 안전 영역으로, 책은 언덕 위에 내려 받침 그림자, 하늘의 별을 크게 */
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-met { bottom: max(28px, 4.5cqh); }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-book { bottom: 15cqh; filter: drop-shadow(0 10px 10px rgba(90, 50, 30, 0.3)); }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-star { scale: 1.35; }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-star-0 { top: 22cqh; }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-star-2 { top: 22cqh; }
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-star-1 { top: 9cqh; }
+
+/* 3차 §2 — 소리 실패 때 왼쪽 아래 둥근 나팔새 단추를 따로 두지 않는다(무대 위 나팔새 하나가 다시 듣기 = play() 가 실패를 지운다).
+   알림 글(role=alert · 숨은 글)은 그대로 남기고, 무대 나팔새가 들썩여 「여기를 눌러」를 보인다. 그림 끔 화면은 그대로. */
+:root:has(.pc-root [data-art-scene='choose'][data-art-on='on'], .pc-root [data-art-scene='book'][data-art-on='on']) .kids-audio-recovery-button { display: none; }
+@keyframes pc-recover-call { 0%, 100% { translate: 0 0; scale: 1; } 30% { translate: 0 -1.4vmin; scale: 1.06; } 55% { translate: 0 0; scale: 1; } }
+:root:has(.kids-audio-recovery) .pc-root [data-art-on='on'] :is(.pc-choice-replay, .pb-read) { animation: pc-recover-call 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.kids-audio-recovery) .pc-root [data-art-on='on'] :is(.pc-choice-replay, .pb-read) { animation: none; outline: 4px solid #F6C34A; outline-offset: 6px; border-radius: 40%; }
+}
+
+/* 3차 §1 — 낱말 그림(종이 공예 물건)이 흰 받침 없이 무대에 바로 선다. 보기 크기 --choice ≥ 화면 높이 22%(32vh 상한 · 좁으면 30cqw). */
+.pc-root .pc-choice[data-art-on='on'] .pc-standee[data-word-art='on'] { --choice: max(22vh, min(32vh, 30cqw)); }
+.pc-root .pc-standee[data-word-art='on'] > svg:not(.pc-standee-base) { visibility: hidden; }
+.pc-root .pc-standee[data-word-art='on'] .pc-standee-art { -webkit-mask: none; mask: none; width: 100%; place-items: end center; }
+.pc-root .pc-word-art { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; pointer-events: none; user-select: none; }
+.pc-root .pc-standee[data-word-art='on'][data-choice-state='out'] .pc-word-art { filter: grayscale(0.85) opacity(0.55); }
+.pc-root .pc-standee[data-word-art='on'][data-choice-state='solved'] .pc-word-art { filter: drop-shadow(0 0 10px rgba(255, 214, 90, 0.9)); }
