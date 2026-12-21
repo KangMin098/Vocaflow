@@ -550,3 +550,14 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* 오늘 화면 머리 — Tines 제품 화면의 머리 면처럼 큰 색 면 안에 제목과 그림을 둔다(PC).
+   바로 아래 무늬 띠가 라벤더라 머리는 복숭아로 갈라 둔다. 줄 대신 면이 경계라 아래 선은 지운다. */
+@media (min-width: 1024px) {
+  .hero[data-scene='today']:not([data-compact='true']) {
+    padding: 40px 48px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--tint-peach);
+  }
+}
