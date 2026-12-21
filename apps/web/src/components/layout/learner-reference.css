@@ -125,6 +125,11 @@
   .dashboard-reference__reach, .dashboard-reference__manage { grid-column: 1 / -1; }
   .dashboard-reference [data-design-card] { border-radius: 0; border-width: 1px 0 0; padding: 24px 0; background: transparent; box-shadow: none; }
   .dashboard-reference [data-design-card] h3 { font-size: 24px; font-weight: 500; }
+  /* 학습 관리 세 카드 — 선 하나로 납작했던 줄을 Tines 옅은 색 면 셋으로(색 구획 리듬 · 2026-12-21 눈 채점 「여백·정렬」 감점) */
+  .dashboard-reference__manage [data-design-card] { min-height: 168px; padding: 28px; border: 0; border-radius: 20px; }
+  .dashboard-reference__manage [data-design-card]:not([data-alert]) { --t1: var(--tint-peach-ink); --t2: var(--tint-peach-ink); background: var(--tint-peach); }
+  .dashboard-reference__manage section:nth-of-type(2)[data-design-card]:not([data-alert]) { --t1: var(--tint-teal-ink); --t2: var(--tint-teal-ink); background: var(--tint-teal); }
+  .dashboard-reference__manage section:nth-of-type(3)[data-design-card]:not([data-alert]) { --t1: var(--tint-yellow-ink); --t2: var(--tint-yellow-ink); background: var(--tint-yellow); }
 
   /* Vault: 한 화면 폭의 머리 + 열린 자산/분포 + 두 열의 실제 자료 목록. */
   [data-vault-hero="hub"] { max-width: 1440px; padding: 18px 40px 0; }
