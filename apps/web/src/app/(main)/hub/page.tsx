@@ -96,8 +96,8 @@ export default async function HubPage() {
               </PromoLink>
             )}
             {model && (
-              <p className="font-display text-[15px] font-semibold text-[var(--t2)]">
-                오늘의 학습
+              <p className="font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">
+                Today · 오늘의 학습
               </p>
             )}
             <h1>

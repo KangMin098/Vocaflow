@@ -199,8 +199,8 @@
   .hub-reference .hub-reference__today-content { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); padding: 0; gap: 24px 32px; align-items: start; }
   .hub-reference__today-content > * { border: 0; border-radius: 0; background: transparent; }
   .hub-reference__today-content > [data-hub-kpi] { grid-column: 1 / -1; padding: 12px 20px 16px; background: var(--bg2); border-radius: var(--r-lg); }
-  .hub-reference__today-content > [data-hub-memory] { grid-column: 1; grid-row: 2; border-radius: 0; padding: 24px 0; border-top: 1px solid var(--bd); background: transparent; }
-  .hub-reference__today-content > [data-hub-forecast] { grid-column: 1; grid-row: 3; border-radius: 0; padding: 24px 0; border-top: 1px solid var(--bd); background: transparent; }
+  .hub-reference__today-content > [data-hub-memory] { grid-column: 1; grid-row: 2; border-radius: 20px; padding: 24px 28px; background: var(--tint-lavender); }
+  .hub-reference__today-content > [data-hub-forecast] { grid-column: 1; grid-row: 3; border-radius: 20px; padding: 24px 28px; background: var(--tint-peach); }
   .hub-reference__today-content > [data-hub-memory] h3,
   .hub-reference__today-content > [data-hub-forecast] h3 { font-size: 20px; font-weight: 500; }
   .hub-reference__today-content > [data-hub-books] { grid-column: 2; grid-row: 2 / span 2; padding: 24px 0 0; border-top: 1px solid var(--bd); }

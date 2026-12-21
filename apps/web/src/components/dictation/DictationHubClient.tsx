@@ -214,8 +214,8 @@ export function DictationHubClient({ data, viewerId }: { data: DictationHubData;
       {/* ─── 최근 세션 ─── */}
       {recent.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h2 className="font-display text-[15px] font-[700] text-[var(--t1)]">최근 받아쓰기</h2>
-          <ul className="flex flex-col divide-y divide-[var(--bg3)] rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)]">
+          <h2 className="font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--p)]">Recent · 최근 받아쓰기</h2>
+          <ul className="flex flex-col divide-y divide-[var(--bg3)] rounded-[20px] border border-[var(--bd)] bg-[var(--bg)]">
             {recent.map((s) => {
               const acc = s.avgAccuracy
               const accColor =
@@ -326,20 +326,17 @@ function DailyCard({
 
   return (
     <section
-      className="flex flex-col gap-4 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)]"
+      className="tone-green flex flex-col gap-5 rounded-[20px] p-6 md:p-8"
       aria-labelledby="daily-dictation-title"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <span
-            className="font-display text-[11px] font-[600] tracking-[0.04em]"
-            style={{ color: DICTATION_ACCENT }}
-          >
-            오늘의 받아쓰기
+          <span className="font-mono text-[12px] font-[700] uppercase tracking-[0.08em] text-[var(--t1)]">
+            Today · 오늘의 받아쓰기
           </span>
           <h2
             id="daily-dictation-title"
-            className="font-display text-[19px] font-[700] text-[var(--t1)]"
+            className="font-display text-[26px] font-[800] leading-tight text-[var(--t1)] md:text-[32px]"
           >
             {daily.sentences.length}문장 · 약 {minutes}분
           </h2>
