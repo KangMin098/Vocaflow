@@ -46,7 +46,7 @@ export async function loadStockBooks(client = createAdminClient() as unknown as 
   return ids.flatMap((id): StockBook[] => {
     const r = latest.get(id)!, b = books.get(id)
     if (!b) return []
-    const meta = usageMetaOf(usage.get(id) ?? null, b)
+    const meta = usageMetaOf(usage.get(id) ?? null, b) as Record<string, unknown> | null
     const lvl = Number(r.elements.level)
     const sw = (b.curation_metadata?.storyweaver as { level?: unknown } | undefined)?.level
     const swLevel = sw == null || sw === '' ? null : Number(sw)
