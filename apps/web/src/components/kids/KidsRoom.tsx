@@ -61,8 +61,8 @@ function RoomDialog({ state, onPurchase, onEquip, onReload, onChange, onClose, p
       if (!mounted.current) return
       if (!next.available) throw new Error('Unavailable receipt')
       setSnapshot(next); onChange?.(next)
-      if (action !== 'reload') { play(action === 'buy' ? audio.buy : audio.equipped); onInteraction?.(action === 'buy' ? 'room_buy' : 'room_equip') }
-    } catch { if (mounted.current) { setError(true); play(audio.error) } }
+      if (action !== 'reload') { const cue = autoCueSrc('well-done'); if (cue) play(cue); onInteraction?.(action === 'buy' ? 'room_buy' : 'room_equip') }
+    } catch { if (mounted.current) { setError(true); const cue = autoCueSrc('try-again'); if (cue) play(cue) } }
     finally { sending.current = false; if (mounted.current) setBusy(false) }
   }
   return <dialog ref={dialog} className="kids-room-dialog kids-room-shop" aria-label="핍의 방" onCancel={onClose} aria-busy={busy}>
