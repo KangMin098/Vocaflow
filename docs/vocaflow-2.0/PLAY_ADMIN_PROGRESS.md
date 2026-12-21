@@ -36,7 +36,9 @@ DB 확인(읽기만 · 12-22): `own-island1-%` 행 0 · `play_bundle_releases` c
 - ② 그 밖(건드리지 않음): 추적 수정 33 — `apps/web/src/app/(main)/library/books/page.tsx`·`lib/library/{genres,catalog/rights-apply,__tests__/recommend-books.test}`(도서관 · 소유 모름) · `lib/textbook/range/*` 4 + `scripts/textbook/full-review.py`(교재 범위 · 모름) · `scripts/lcp/sourcing/**` 4(LCP 소싱 세션) · `scripts/kids/letter-island/{letter-island-release.bundle.json,review-request.json}`(섬 2 꾸러미 고치는 세션 · 모름) · `apps/web/src/lib/play-content/voice-g1.json` · `apps/web/tsconfig.json` · `docs/proposals/segment-design.inbox.md`(구간 설계 세션) · `docs/reports/vcb-compose-*.md` 2 · `docs/vocaflow-2.0/{PLAY_CONTRACT_HANDOFF,PLAY_VISUAL_STYLE,PLAY_VOICE}.md` · `output/claude-team/**` 8 · `scripts/audit/*.result.json` 2. 미추적 약 29,300개(`.local/` · `output/codex/**` · `.vfc-runs/**` 등).
 - `PLAY_CONTRACT_HANDOFF.md` 겹침: main 미커밋 13줄(판 4 `elements.next_app` · 12-16 요청 두 행 · 판 기록 4행)은 **이 브랜치에 이미 커밋된 내용의 일부 사본**이다(판 4 를 넣은 커밋 `af44456be` · 이 브랜치 판에 판 4·next_app·두 요청 행 모두 있음, 그 뒤 판 6~7·§28 까지 더 있음). **맞는 판 = 이 브랜치(feat/play-method-admin)**. main 미커밋 사본은 병합 때 같은 줄 충돌을 낼 수 있어 그 주인이 버리거나 커밋해야 한다. push 없음.
 
-### 독립 검토(4차) — 아래 「독립 검토 4차」 줄
+### 독립 검토 4차(Codex GPT-6 · ai_review · 커밋 e02355de9)
+
+1 PASS(기능어 39개 · see 는 정본 보기 · 뜻 낱말 없음 · knownRatio 본문 변경 0) · 2 PASS(대상 없음 — 읽어 줄 책 운영·개발 0) · 3 PASS(diff 에 DB·계정·내려받기·음성 없음 · DB 읽기 확인과 일치) · 4 PASS(letter-island·play-content·public/kids/media 변경 0) · 5 해당 없음(main-serving 문서 커밋 안 함 · 그 사이 main 에 다른 세션 커밋 9e20f5f14·566dafdaa).
 
 ### 남은 것
 - 승인 여섯의 실제 답(가~바). 마 → 다 → 라 → 나 → 가 → 바 차례(지시 2).
