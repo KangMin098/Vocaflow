@@ -1,0 +1,35 @@
+// apps/web/src/components/layout/__tests__/flow-next-band.test.ts
+import { describe, expect, it } from 'vitest'
+
+import { nextFlow } from '@/components/layout/FlowNextBand'
+import { NAV_GROUPS } from '@/components/layout/sidebar-config'
+
+describe('nextFlow — 다음 흐름 단계', () => {
+  it('흐름 밖(오늘 · 기록)이면 첫 단계로 잇는다', () => {
+    for (const p of ['/hub', '/dashboard', '/plan']) {
+      const n = nextFlow(p)!
+      expect(n.step).toBe(1)
+      expect(n.label).toBe(NAV_GROUPS[0].label)
+      expect(n.href).toBe(NAV_GROUPS[0].items[0].href)
+    }
+  })
+
+  it('각 단계는 바로 다음 단계를 가리키고 문구는 그 단계의 says 그대로다', () => {
+    NAV_GROUPS.slice(0, -1).forEach((g, i) => {
+      const n = nextFlow(g.items[0].href)!
+      expect(n.step).toBe(i + 2)
+      expect(n.label).toBe(NAV_GROUPS[i + 1].label)
+      expect(n.says).toBe(NAV_GROUPS[i + 1].says)
+    })
+  })
+
+  it('마지막 단계는 기록으로 잇는다', () => {
+    const last = NAV_GROUPS[NAV_GROUPS.length - 1]
+    expect(nextFlow(last.items[0].href)!.href).toBe('/dashboard')
+  })
+
+  it('하위 경로도 같은 단계로 본다', () => {
+    const g = NAV_GROUPS[1]
+    expect(nextFlow(g.items[0].href + '/x')!.label).toBe(NAV_GROUPS[2].label)
+  })
+})
