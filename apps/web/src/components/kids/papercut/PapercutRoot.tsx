@@ -8,7 +8,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PaperDefs } from './CutPaper'
 import { sfx } from '@/lib/play-content/sfx'
 import { PaperScreenContext } from './screen-context'
-import { GameArtSwitchContext, gameAsset } from './game-art/context'
+import { FollowScene, GameArtSwitchContext, gameAsset } from './game-art/context'
+import { useActiveScene } from './game-art/active-scene'
 import { sceneReady } from './game-art/scenes'
 import { useGameArt } from './game-art/switch'
 
@@ -102,11 +103,13 @@ export function PapercutRoot({ screen, island = 1, children, className }: { scre
   const gameArt = useGameArt()
   // 겹 화면(핍의 집 · 영어 나무)의 뒷배경 — 홈과 같은 섬 1 새벽 그림(있을 때만)
   const backdrop = gameArt && sceneReady('tree') ? gameAsset('home1-far') : null
+  // 활동 틀(집 단추·발자국·달팽이·안내 핍)은 지금 떠 있는 게임 그림 화면(듣고 고르기·책·그 시작)을 따른다 — 한 화면에 두 스타일이 섞이지 않게
+  const activeScene = useActiveScene()
   return (
     <div ref={ref} className={`pc-root pc-stage${className ? ` ${className}` : ''}`} data-island={String(island)} data-papercut-screen={screen} data-parallax={parallax ? 'on' : 'off'} data-game-art={gameArt ? 'on' : 'off'} style={backdrop ? { ['--gm-backdrop' as string]: `url(${backdrop.src})` } : undefined}>
       <PaperDefs />
       <GameArtSwitchContext.Provider value={gameArt}>
-        <PaperScreenContext.Provider value={screen}>{children}</PaperScreenContext.Provider>
+        <PaperScreenContext.Provider value={screen}><FollowScene name={screen === 'activity' ? activeScene : null}>{children}</FollowScene></PaperScreenContext.Provider>
       </GameArtSwitchContext.Provider>
     </div>
   )

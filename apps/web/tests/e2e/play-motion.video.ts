@@ -1,0 +1,127 @@
+// apps/web/tests/e2e/play-motion.video.ts
+/* eslint-disable @typescript-eslint/no-explicit-any -- 촬영 전용 스크립트: Playwright·esbuild 원시 객체를 그대로 다룬다 */
+// 모션 동영상(정본 PLAY_GAME_MOTION_DESIGN §6 · 모션 지시 §5) — 고정 화면(DB·로그인 없음)을 1194×834 가로 패드 크기로 찍는다.
+//   화면마다 20초(가만히 + 몇 번 누름) · 흐름 한 편(홈 → 바다 → 섬 1 → 듣고 고르기 → 하루 마침) · 움직임 줄이기로 같은 흐름 한 편.
+//   화면 단위 그림 스위치(scenes.ts)는 제품 경로 그대로 — 그림이 모자란 화면은 임시 SVG 로 찍힌다(파일 이름에 그대로 남긴다).
+//   바다는 그림이 다 모이기 전까지 제품 경로에서 임시 SVG 이므로, 장면 층만 따로 찍는다(motion-sea, 측정 전용 화면).
+// 실행: cd apps/web && node --experimental-strip-types tests/e2e/play-motion.video.ts [--out <dir>]   (개발 서버 3100 — 주소만 빌린다)
+import { createRequire } from 'node:module'
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+
+const web = path.resolve(import.meta.dirname, '../..')
+const root = path.resolve(web, '../..')
+const requireWeb = createRequire(path.join(web, 'package.json'))
+const { chromium } = requireWeb('@playwright/test')
+const { build } = requireWeb(requireWeb.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
+const BASE = 'http://localhost:3100'
+const outArg = process.argv.indexOf('--out')
+const OUT = outArg > 0 ? path.resolve(process.argv[outArg + 1]) : path.join(root, 'output/play-papercut/motion/video')
+mkdirSync(OUT, { recursive: true })
+
+const shim = path.join(import.meta.dirname, 'fixtures/kids-curriculum-shims.tsx')
+const aliases = Object.fromEntries(['guide', 'scope', 'output-confirmation', 'monthly-collection', 'today-book'].map(name => [`@/app/kids/_data/${name}-actions`, path.join(import.meta.dirname, 'fixtures/play-server-actions.ts')]))
+const bundle = await build({ entryPoints: [path.join(import.meta.dirname, 'fixtures/play-papercut-entry.tsx')], outfile: 'p.js', external: ['/kids/*'], bundle: true, write: false, format: 'iife', jsx: 'automatic', loader: { '.woff2': 'dataurl', '.woff': 'dataurl' }, alias: { ...aliases, '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' }, logLevel: 'silent' })
+const kidsCss = ['kids.css', 'kids-tablet.css', 'play-motion.css'].map(n => path.join(web, 'src/components/kids', n)).filter(existsSync).map(f => readFileSync(f, 'utf8')).join('\n')
+const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + 'html,body{margin:0;padding:0}*{box-sizing:border-box}' + kidsCss + bundle.outputFiles.filter((f: any) => f.path.endsWith('.css')).map((f: any) => f.text).join('\n')
+const js = bundle.outputFiles.find((f: any) => f.path.endsWith('.js')).text
+const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${css}</style></head><body><div id="root"></div><script>window.process={env:{NODE_ENV:'development'}}</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
+
+const VIEW = { width: 1194, height: 834 }
+const browser = await chromium.launch({ args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] })
+const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
+const log: string[] = []
+
+async function recorder(name: string, reduced: boolean) {
+  const dir = path.join(OUT, `.tmp-${name}`)
+  rmSync(dir, { recursive: true, force: true })
+  const ctx = await browser.newContext({ viewport: VIEW, reducedMotion: reduced ? 'reduce' : 'no-preference', recordVideo: { dir, size: VIEW } })
+  await ctx.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+  const page = await ctx.newPage()
+  const finish = async () => {
+    const video = page.video()
+    await ctx.close()
+    const src = video ? await video.path() : null
+    if (src) { renameSync(src, path.join(OUT, `${name}.webm`)); rmSync(dir, { recursive: true, force: true }) }
+  }
+  return { page, finish }
+}
+
+const go = (page: any, scene: string) => page.goto(`${BASE}/__motion?play_art=default&play_gameart=on&n=${Date.now()}#${scene}`)
+
+/** 화면에 들어가 실제로 그려진 상태가 될 때까지. 섬은 아이처럼 섬 1 을 눌러 들어간다. 무엇이 찍혔는지 돌려준다. */
+async function enter(page: any, scene: string): Promise<string> {
+  if (scene === 'island') {
+    await go(page, 'island')
+    const island1 = page.locator('.pm-island[data-island-no="1"][data-ready=true]')
+    await island1.first().waitFor({ timeout: 15000 })
+    await island1.first().click()
+    await page.locator('[data-map-view=island][data-island-no="1"]').waitFor({ timeout: 15000 })
+  } else {
+    await go(page, scene)
+    await page.locator('.kids-root').waitFor({ timeout: 15000 })
+  }
+  await wait(600)
+  return page.evaluate(() => {
+    const s = document.querySelector('[data-art-scene]')
+    const canvas = document.querySelector('canvas') ? ' · canvas' : ''
+    return s ? `${s.getAttribute('data-art-scene')} art=${s.getAttribute('data-art-on')}${canvas}` : `no art scene${canvas}`
+  })
+}
+
+/** 화면 가운데 근처 그림을 몇 번 누른다(누름 반응·입자를 보이게) — 이동하는 단추는 누르지 않는다 */
+async function pokes(page: any, n: number, gapMs: number) {
+  const pts = [[0.3, 0.55], [0.62, 0.42], [0.48, 0.7], [0.78, 0.6], [0.2, 0.35]]
+  for (let i = 0; i < n; i++) {
+    const [x, y] = pts[i % pts.length]
+    await page.mouse.move(VIEW.width * x, VIEW.height * y, { steps: 8 })
+    const hit = await page.evaluate(([px, py]: number[]) => { const el = document.elementFromPoint(px, py); return !el || !el.closest('a[href], button[type=submit], [data-destination]') }, [VIEW.width * x, VIEW.height * y])
+    if (hit) await page.mouse.click(VIEW.width * x, VIEW.height * y)
+    await wait(gapMs)
+  }
+}
+
+// 1) 화면마다 20초
+const SCREENS: { name: string; scene: string }[] = [
+  { name: 'home', scene: 'home' },
+  { name: 'sea-layer', scene: 'motion-sea' },
+  { name: 'map', scene: 'map' },
+  { name: 'island', scene: 'island' },
+  { name: 'choose', scene: 'player' },
+  { name: 'complete', scene: 'complete' },
+  { name: 'book', scene: 'book' },
+]
+for (const s of SCREENS) {
+  const r = await recorder(s.name, false)
+  const t0 = Date.now()
+  const what = await enter(r.page, s.scene).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
+  await wait(8000)
+  await pokes(r.page, 4, 1500)
+  await wait(Math.max(0, 20000 - (Date.now() - t0)))
+  await r.finish()
+  log.push(`| ${s.name}.webm | ${s.scene} | ${what} | 20s |`)
+}
+
+// 2) 흐름 한 편 + 3) 움직임 줄이기로 같은 흐름
+for (const reduced of [false, true]) {
+  const name = reduced ? 'flow-reduced' : 'flow'
+  const r = await recorder(name, reduced)
+  const steps: string[] = []
+  for (const scene of ['home', 'map', 'island', 'player', 'complete']) {
+    const what = await enter(r.page, scene).catch((e: Error) => `ERROR ${e.message.split('\n')[0]}`)
+    steps.push(`${scene}(${what})`)
+    await wait(2500)
+    if (scene === 'player') {
+      const choice = r.page.locator('[data-choice-state]')
+      for (let k = 0; k < Math.min(2, await choice.count()); k++) { await choice.nth(k).click().catch(() => {}); await wait(1600) }
+    } else await pokes(r.page, 2, 900)
+    await wait(scene === 'complete' ? 3500 : 1200)
+  }
+  await r.finish()
+  log.push(`| ${name}.webm | ${reduced ? '움직임 줄이기' : '보통'} | ${steps.join(' → ')} | — |`)
+}
+
+await browser.close()
+const md = ['# 모션 동영상', '', `- ${new Date().toISOString()} · 1194×834 · headless chromium(ANGLE D3D11) · 고정 화면(DB·로그인 없음)`, '', '| 파일 | 화면 | 찍힌 것(그림 스위치 상태) | 길이 |', '| --- | --- | --- | --- |', ...log, ''].join('\n')
+writeFileSync(path.join(OUT, 'videos.md'), md)
+console.log(md)

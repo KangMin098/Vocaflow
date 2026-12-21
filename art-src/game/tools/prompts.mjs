@@ -108,6 +108,13 @@ export const ITEMS = [
     ['prop-footprint', 'A small pair of pink paper footprints cut from cardstock, slightly overlapping, lying flat on the ground, seen from above at an angle.'],
     ['prop-stamp', 'A round wooden-handled paper stamp with a blank round coral face, standing upright.'],
     ['prop-star', 'One chunky folded golden-yellow paper star with visible fold creases, slightly tilted.'],
+    // 3차(ROUND2 §1 섞임 0) — 홈·하루 마침·활동 틀에 남은 임시 SVG 자리
+    ['prop-snail', 'One small friendly paper snail with a curled spiral shell of layered orange and cream paper strips, soft green body, two short antennae with round tips, simple dot eyes, crawling to the right, side view.'],
+    ['prop-flower', 'One small paper flower: five rounded coral-pink petals around a round yellow center, on a short curled green paper stem with two leaves, standing upright.'],
+    ['prop-grass', 'One small tuft of grass made of seven or eight curled and folded green paper blades of different heights, standing upright on the ground.'],
+    ['prop-sun', 'One round paper sun: a warm yellow-orange disc with a ring of short rounded folded paper rays, gentle smile and dot eyes, facing the viewer, floating.'],
+    ['prop-butterfly', 'One small paper butterfly with four rounded wings of layered sky-blue and lemon-yellow paper, tiny dark body, two short curled antennae, wings half open, seen from the front.'],
+    ['prop-bookmound', 'A small grassy hill made of layered green paper with a few closed paper books (blank covers, no text) half tucked into its slope, seen from the front.'],
   ].map(([id, c]) => ({ id, batch: 'G', file: `G/${id}.png`, prompt: obj(c) })),
   ...[
     ['pip-eyes-closed', 'standing relaxed, both eyes gently closed as curved lines (a blink), small smile'],

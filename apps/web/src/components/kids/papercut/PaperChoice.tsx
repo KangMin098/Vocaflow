@@ -13,6 +13,8 @@ import { PaperCutWord } from './PaperCutWord'
 import './paper-word-motion.css'
 import { wordCount, wordMotion } from './motion/word-motion'
 import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
+import { useRegisterActiveScene } from './game-art/active-scene'
+import { useMouthPose } from './game-art/lipsync'
 import { sfx, sfxStep } from '@/lib/play-content/sfx'
 import './paper-activity.css'
 
@@ -168,6 +170,8 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
   }, [anySpeaking, solved, mistakes])
   const saying = solved && speaking
   const pip = choicePipState({ cheering, shaking, speaking: anySpeaking, prompting: prompting && !solved, saying })
+  // 핍이 말하는 동안(안내 · 맞힌 낱말 따라 말하기) 입이 움직인다 — 게임 그림의 입 셋이 있을 때만
+  const mouth = useMouthPose(instructionSpeaking || saying)
 
   return (
     <div className="pc-choice" {...artSceneAttrs('choose', artOn)} data-count={activity.choices.length} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'} data-hinting={hinting || undefined} data-scene-change={solved ? change : undefined}
@@ -205,7 +209,7 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
       <span className="pc-choice-pip-slot pc-stand" style={{ ['--pc-stand-i' as string]: 4 }}>
         <button type="button" className="pc-touch pc-sized pc-choice-pip" data-pip={pip} data-saying={saying || undefined} data-speaking={instructionSpeaking}
           aria-label="핍 안내 다시 듣기" aria-pressed={instructionSpeaking} onClick={event => { wobble(event.currentTarget, 'paper-flap'); onInstruction?.() }}>
-          <PipFigure state={pip} />
+          <PipFigure state={pip} pose={mouth} />
         </button>
       </span>
 
@@ -245,5 +249,6 @@ const WORD_COLORS: Record<string, string> = { red: '#e0483a', blue: '#3a7be0', p
 
 /** 화면 단위 그림 스위치 — choose 화면의 그림이 다 모였을 때만 새 그림, 아니면 임시 SVG 전부 */
 export function PaperChoice(props: PaperChoiceProps) {
+  useRegisterActiveScene('choose')
   return <ArtScene name="choose"><PaperChoiceScene {...props} /></ArtScene>
 }

@@ -21,6 +21,7 @@ import {
   OpenBook, PaperStar, PaperSun, PipFigure, PipHouse, PondPlayground, Snail, Stepstone, Stump, TreeBookHouse,
   type PipState,
 } from './art'
+import { ArtSvg } from './art/paper'
 
 type Kind = KidsActivity['kind']
 type Thing = 'listen' | 'sound' | 'write' | 'speak' | 'read' | 'flower'
@@ -111,16 +112,16 @@ function ThingArt({ thing, singing, variant }: { thing: Thing; singing: boolean;
 /** 빈 별 — 아직 못 딴 오늘 별은 오린 자리 윤곽만 */
 function EmptyStar() {
   return (
-    <svg className="pc-art ph-star-empty" data-papercut-art="EmptyStar" data-style="papercut" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true" focusable="false">
+    <ArtSvg name="EmptyStar" w={100} h={100} defaultSize={100} className="ph-star-empty" anchor="center">
       <path d="M50 7 L62 37 L94 39 L69 59 L78 91 L50 73 L22 91 L31 59 L6 39 L38 37 Z" fill="none" stroke="var(--pc-paper)" strokeWidth="5" strokeLinejoin="round" strokeDasharray="9 7" />
-    </svg>
+    </ArtSvg>
   )
 }
 
 /** 앞 풀 한 포기 — 오린 잎 여러 장 */
 function GrassTuft() {
   return (
-    <svg className="pc-art ph-tuft" data-papercut-art="GrassTuft" data-style="papercut" viewBox="0 0 120 90" width="120" height="90" aria-hidden="true" focusable="false">
+    <ArtSvg name="GrassTuft" w={120} h={90} defaultSize={90} className="ph-tuft">
       <g className="pc-art-shadow">
         <path d="M8 90 C 10 60 18 34 30 14 C 30 44 34 66 40 90 Z" fill="var(--ph-ground-front)" />
         <path d="M30 90 C 34 56 46 28 62 6 C 58 40 58 66 62 90 Z" fill="var(--pc-ground)" />
@@ -128,7 +129,7 @@ function GrassTuft() {
         <path d="M74 90 C 82 70 96 56 116 48 C 104 64 98 76 98 90 Z" fill="var(--pc-ground)" />
         <path d="M30 14 C 30 44 34 66 40 90 M62 6 C 58 40 58 66 62 90 M98 24 C 86 50 80 70 80 90" fill="none" stroke="var(--pc-edge-light)" strokeWidth="1.5" />
       </g>
-    </svg>
+    </ArtSvg>
   )
 }
 
@@ -255,12 +256,12 @@ function NowRing() {
 /** 길 끝 책이 서는 작은 언덕 — 둥근 오린 둔덕 */
 function BookMound() {
   return (
-    <svg className="pc-art ph-mound" data-papercut-art="BookMound" data-style="papercut" viewBox="0 0 200 70" width="200" height="70" aria-hidden="true" focusable="false">
+    <ArtSvg name="BookMound" w={200} h={70} defaultSize={70} className="ph-mound">
       <g className="pc-art-shadow">
         <path d="M4 70 C 18 34 60 8 104 8 C 148 8 184 36 196 70 Z" fill="var(--pc-ground)" />
         <path d="M4 70 C 18 34 60 8 104 8 C 148 8 184 36 196 70" fill="none" stroke="var(--pc-edge-light)" strokeWidth="2" />
       </g>
-    </svg>
+    </ArtSvg>
   )
 }
 

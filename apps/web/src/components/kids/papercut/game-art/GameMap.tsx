@@ -264,9 +264,12 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
   listeningRef.current = listening
   const order = new Map(nodes.map((n, i) => [n.id, i]))
   // 눌림은 손가락이 닿는 순간(pointerdown) — 찌그러짐 + 자리 순서대로 오르는 음. 동작(onNode)은 누름이 끝날 때(click).
-  const down = (node: IslandNode) => {
+  const down = (node: IslandNode, el?: HTMLElement) => {
     scene.current?.press(node.id)
     sfxStep('paper-tick', (order.get(node.id) ?? 0) % 5)
+    // 마친 깃발은 DOM 그림이라 장면 층의 눌림이 닿지 않는다 — 깃발 자체가 흔들린다(소리는 위에서 한 번)
+    const flag = el?.querySelector<HTMLElement>('.gm-node-flag')
+    if (flag) { flag.classList.remove('gm-flag-poke'); void flag.offsetWidth; flag.classList.add('gm-flag-poke') }
   }
   const press = (node: IslandNode, el: HTMLElement) => onNode(node, el)
   const now = nodes.find(n => n.state === 'now')
@@ -347,9 +350,9 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg = '
                   return (
                     <li key={node.id} className="pm-flag-spot gm-node-spot" data-current={node.state === 'now' || undefined} data-fresh={celebrate.bloom.includes(node.id) || undefined} style={at(s)}>
                       {node.state === 'now' && currentHref ? (
-                        <a href={currentHref} {...common} onPointerDown={() => down(node)} className={`${common.className} pc-glint`} aria-current="step" aria-label={`${node.name} 지금 시작`} onClick={e => { e.preventDefault(); press(node, e.currentTarget) }}>{inner}</a>
+                        <a href={currentHref} {...common} onPointerDown={e => down(node, e.currentTarget)} className={`${common.className} pc-glint`} aria-current="step" aria-label={`${node.name} 지금 시작`} onClick={e => { e.preventDefault(); press(node, e.currentTarget) }}>{inner}</a>
                       ) : (
-                        <button type="button" {...common} onPointerDown={() => down(node)} aria-current={node.state === 'now' ? 'step' : undefined} aria-label={node.state === 'done' ? `${node.name} 마친 깃발` : node.state === 'locked' ? `${node.name} 접힌 자리` : `${node.name} 자리`}
+                        <button type="button" {...common} onPointerDown={e => down(node, e.currentTarget)} aria-current={node.state === 'now' ? 'step' : undefined} aria-label={node.state === 'done' ? `${node.name} 마친 깃발` : node.state === 'locked' ? `${node.name} 접힌 자리` : `${node.name} 자리`}
                           onClick={e => press(node, e.currentTarget)}>{inner}</button>
                       )}
                     </li>

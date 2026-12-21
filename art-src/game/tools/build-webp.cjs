@@ -19,6 +19,18 @@ function sizeFor(id) {
   if (id.startsWith('node-')) return 320
   return 640
 }
+// 같은 몸의 다른 칸(입 모양·눈 감기) — 바탕 자세와 똑같이 잘라 같은 크기로 줄여야 바꿔 끼울 때 몸이 안 튄다
+const FRAME_OF = (id) => (/^pip-(mouth-|eyes-closed)/.test(id) ? 'pip-pose-idle' : null)
+async function cropBox(src) {
+  const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  let x0 = info.width, y0 = info.height, x1 = 0, y1 = 0
+  for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
+    if (data[(y * info.width + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y }
+  }
+  const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.02)
+  const left = Math.max(0, x0 - pad), top = Math.max(0, y0 - pad)
+  return { left, top, width: Math.min(info.width, x1 + pad + 1) - left, height: Math.min(info.height, y1 + pad + 1) - top }
+}
 const OPAQUE = (id) => /^(map-sea-bg|island1-level-map|island1-path-map|home1-far|stage-)/.test(id)
 const LAYER = (id) => /^home1-(mid|front)$/.test(id) // 투명이지만 화면 전체 층 — 자르지 않는다
 
@@ -38,16 +50,10 @@ const LAYER = (id) => /^home1-(mid|front)$/.test(id) // 투명이지만 화면 �
     } else if (LAYER(e.id)) {
       img = img.webp({ quality: 80, alphaQuality: 85 })
     } else {
-      // 알파 테두리 자르기
-      const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-      let x0 = info.width, y0 = info.height, x1 = 0, y1 = 0
-      for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
-        if (data[(y * info.width + x) * 4 + 3] > 12) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y }
-      }
-      const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.02)
-      const left = Math.max(0, x0 - pad), top = Math.max(0, y0 - pad)
-      const width = Math.min(info.width, x1 + pad + 1) - left, height = Math.min(info.height, y1 + pad + 1) - top
-      const long = sizeFor(e.id)
+      // 알파 테두리 자르기(같은 몸의 칸은 바탕 자세의 상자 그대로)
+      const base = FRAME_OF(e.id) && ledger.entries.find(x => x.id === FRAME_OF(e.id) && x.verdict === 'pass' && x.exists)
+      const { left, top, width, height } = await cropBox(base ? path.join(GAME, base.file) : src)
+      const long = sizeFor(base ? base.id : e.id)
       img = sharp(src).extract({ left, top, width, height }).resize({ width: width >= height ? long : undefined, height: height > width ? long : undefined, withoutEnlargement: true }).webp({ quality: 82, alphaQuality: 90 })
     }
     await img.toFile(dest)

@@ -1,0 +1,34 @@
+{
+ "_meta": {
+  "judge": "claude-subagent-independent",
+  "round": 5,
+  "date": "2026-12-22",
+  "source": "batch5-r1.json bellSweep (ROUND2 §5: passed images showing bells are regenerated)"
+ },
+ "map-island-6": {
+  "verdict": "fail",
+  "checks": {
+   "paper": true,
+   "match": false,
+   "pip": true,
+   "no-text": true,
+   "original": true,
+   "edges": true
+  },
+  "fix": "Regenerate with no bells anywhere; trees carry small round red paper fruit like ref-island1; less stitching.",
+  "note": "Bell sweep: The six path lanterns are glowing yellow bell-shaped shades hanging from curled hooks and read as bells. The two curled trees (teal and navy) carry no fruit."
+ },
+ "island1-level-map": {
+  "verdict": "fail",
+  "checks": {
+   "paper": true,
+   "match": false,
+   "pip": true,
+   "no-text": true,
+   "original": true,
+   "edges": true
+  },
+  "fix": "Regenerate with no bells anywhere; trees carry small round red paper fruit like ref-island1; less stitching.",
+  "note": "Bell sweep: The brief itself asked for 'trees hung with tiny paper bells'. Five trees carry about ten yellow paper bells and no fruit. The bubble-disc path is also the old design superseded by island1-path-map."
+ }
+}

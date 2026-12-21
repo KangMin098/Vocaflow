@@ -27,6 +27,9 @@
 /* ── 시작: 핍이 가리키는 조약돌 위 활동 물건 ── */
 .pc-root .pc-invite { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(16px, 4vw, 56px); min-height: min(520px, calc(100dvh - 220px)); padding-bottom: 24px; }
 .pc-root .pc-invite-pip { display: block; cursor: pointer; }
+/* 새 그림 화면: 활동 화면과 같은 무대 한 장을 뒤에 깐다(화면 가득) — 핍·시작 조약돌은 그 위에 선다 */
+.pc-root .pc-invite-stage { position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; object-position: 50% 70%; z-index: 0; user-select: none; pointer-events: auto; }
+.pc-root .pc-invite:has(.pc-invite-stage) > :not(.pc-invite-stage) { position: relative; z-index: 1; }
 .pc-root .pc-invite-start { width: 220px; height: 176px; }
 .pc-root .pc-invite-start .pc-cut-body { display: grid; place-items: center; }
 .pc-root .pc-invite-start[disabled] { cursor: progress; opacity: 0.8; }

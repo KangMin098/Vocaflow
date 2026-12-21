@@ -8,6 +8,7 @@ import { KidsFigure } from '../KidsFigure'
 import type { KidsWord } from '../contracts'
 import { wobble } from './PapercutRoot'
 import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
+import { useRegisterActiveScene } from './game-art/active-scene'
 import { Footprint, HornBird, PipFigure } from './art'
 import './paper-book.css'
 
@@ -75,5 +76,6 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
 
 /** 화면 단위 그림 스위치 — book 화면의 그림이 다 모였을 때만 새 그림, 아니면 임시 SVG 전부 */
 export function PaperBook(props: PaperBookProps) {
+  useRegisterActiveScene('book')
   return <ArtScene name="book"><PaperBookScene {...props} /></ArtScene>
 }

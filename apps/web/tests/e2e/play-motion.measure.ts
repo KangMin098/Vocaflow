@@ -159,12 +159,67 @@ async function domAmbient(scene: string, reducedMode: boolean) {
   await ctx.close()
   return { scene, reduced: reducedMode, ...v }
 }
+// 바다 지도 장면 층(물·구름 그림자) — 같은 기준
+const sea = [] as { cpu: number; avgFps: number; minFps: number; p5Fps: number; renderer: string; ambient: string[]; listening: number }[]
+for (const cpu of [1, 4]) {
+  const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+  const page = await ctx.newPage()
+  await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+  await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#motion-sea`)
+  await page.waitForFunction(() => (window.__pcMotion?.sea?.frames ?? 0) > 20 || window.__pcMotion?.sea?.renderer === 'fallback', null, { timeout: 30000 }).catch(() => undefined)
+  const cdp = await ctx.newCDPSession(page)
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu })
+  const dts = await frames(page, 5000)
+  const m = await page.evaluate(() => { const v = window.__pcMotion?.sea; return { renderer: v?.renderer ?? 'none', ambient: v?.ambient ?? [], listening: v?.ambientScale ?? -1 } })
+  sea.push({ cpu, ...fpsOf(dts), ...m })
+  await ctx.close()
+}
+// 보상(하루 마침): 끝나는 시각(마지막 보상 움직임 끝) ≤ 2.5초 · 누르면 0.2초 안에 끝 상태
+const reward = await (async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+  const page = await ctx.newPage()
+  await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+  await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#complete`)
+  await page.waitForSelector('.pc-complete', { timeout: 15000 })
+  const ends = await page.evaluate(() => {
+    const R = '.pc-complete-book-open, .pc-complete-book-closed, .pc-complete-stamp, .pc-complete-star, .pc-complete'
+    const list = document.getAnimations().map(a => { const t = (a.effect as KeyframeEffect)?.target as Element | null; const c = a.effect!.getComputedTiming(); return { t, end: typeof c.endTime === 'number' && c.iterations !== Infinity ? c.endTime : -1, name: (a as any).animationName ?? 'waapi' } }).filter(x => x.t && x.t.closest('.pc-complete') && x.end >= 0)
+    const rw = list.filter(x => x.t!.matches(R)), other = list.filter(x => !x.t!.matches(R)).sort((a, b) => b.end - a.end)
+    return { reward: Math.max(0, ...rw.map(x => x.end)), other: other[0] ? { end: other[0].end, name: other[0].name, cls: (other[0].t!.getAttribute('class') ?? '').slice(0, 40) } : null }
+  })
+  await page.waitForTimeout(150)
+  const skipMs = await page.evaluate(() => new Promise<number>(resolve => {
+    const root = document.querySelector('.pc-complete')!
+    const t0 = performance.now()
+    root.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+    const check = () => {
+      const live = document.getAnimations().filter(a => { const t = (a.effect as KeyframeEffect)?.target as Element | null; return a.playState === 'running' && !!t && t.matches('.pc-complete-book-open, .pc-complete-book-closed, .pc-complete-stamp, .pc-complete-star') })
+      if (live.length === 0 || performance.now() - t0 > 2000) resolve(performance.now() - t0); else requestAnimationFrame(check)
+    }
+    requestAnimationFrame(check)
+  }))
+  await ctx.close()
+  return { endMs: Math.round(ends.reward), other: ends.other, skipMs: Math.round(skipMs) }
+})()
+// 소리·움직임 어긋남(정본 §6 ≤ 50ms): 보상 소리 큐가 낸 시각 − 같은 시계의 움직임 시각(CSS 지연 = 시간표 at, 검사 timelines.test 가 묶음)
+const avSync = await (async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1194, height: 834 } })
+  const page = await ctx.newPage()
+  await page.route(`${BASE}/__motion*`, (route: any) => route.fulfill({ status: 200, contentType: 'text/html', body: html }))
+  await page.goto(`${BASE}/__motion?play_art=default&play_gameart=on#complete`)
+  await page.waitForSelector('.pc-complete', { timeout: 15000 })
+  await page.waitForTimeout(2800)
+  const cues = await page.evaluate(() => (window as any).__pcRewardCues ?? []) as { id: string; at: number; firedMs: number }[]
+  await ctx.close()
+  const offs = cues.map(c => ({ id: c.id, ms: Math.round(c.firedMs - c.at * 1000) }))
+  return { cues: offs, maxMs: offs.length ? Math.max(...offs.map(o => Math.abs(o.ms))) : null }
+})()
 const dom = [] as Awaited<ReturnType<typeof domAmbient>>[]
 for (const scene of ['home', 'map', 'player', 'complete']) for (const r of [false, true]) dom.push(await domAmbient(scene, r))
 await browser.close()
 
 const pass = (b: boolean) => (b ? 'PASS' : 'FAIL')
-const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu: 'headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)', bundleKB, runs, press, listening, reduced, hidden, fallback }
+const result = { dom, at: new Date().toISOString(), pixi: 'pixi.js 8.23.0', gpu: 'headless chromium · ANGLE D3D11 · Intel Iris Xe(노트북 내장 GPU — 기준 패드 실기기 아님)', bundleKB, runs, press, listening, reduced, hidden, fallback, sea, reward, avSync }
 writeFileSync(path.join(OUT, 'measure.json'), JSON.stringify(result, null, 2))
 const lines = [
   '# 모션 측정 — 섬 안 지도 장면 층(Pixi)', '',
@@ -178,6 +233,11 @@ const lines = [
   `- 듣는 동안 배경 움직임 크기: ${listening} · ${pass(listening <= 0.5)}`,
   `- 움직임 줄이기: 늘 움직임 ${reduced.ambient.length} · 누른 뒤 입자 ${reduced.particles} · 크기 ${reduced.ambientScale} · 자리 단추 ${reduced.nodeButtons} · ${pass(reduced.ambient.length === 0 && reduced.particles === 0 && reduced.nodeButtons === 30)}`,
   `- 가려졌을 때: 가려진 1.5초 동안 그린 프레임 ${hidden.framesWhileHidden} · running=${hidden.running} · ${pass(hidden.framesWhileHidden === 0 && !hidden.running)}`,
+  '', '## 바다 지도 장면 층(1194×834)', '', '| CPU | 평균 fps | 최저(1초 창) | 하위 5% | 렌더러 | 늘 움직임 |', '| --- | --- | --- | --- | --- | --- |',
+  ...sea.map(r => `| ×${r.cpu} | ${r.avgFps} | ${r.minFps} | ${r.p5Fps} | ${r.renderer} | ${r.ambient.join(', ')} |`), '',
+  `- 바다 프레임 기준: ${sea.map(r => `×${r.cpu} ${pass(r.avgFps >= 55 && r.minFps >= 45)}`).join(' · ')}`,
+  `- 보상 길이(책·도장·쿵·별): 마지막 보상 움직임 끝 ${reward.endMs} ms · ${pass(reward.endMs <= 2500)}${reward.other ? ` · 보상 밖 한 번 움직임 중 가장 늦은 것 ${Math.round(reward.other.end)} ms(${reward.other.name} · ${reward.other.cls})` : ''} · 누른 뒤 끝 상태까지 ${reward.skipMs} ms · ${pass(reward.skipMs <= 200)}`,
+  `- 소리·움직임 어긋남(보상 소리 큐 ${avSync.cues.length}개): ${avSync.cues.map(c => `${c.id} ${c.ms}ms`).join(', ') || '없음'} · 최대 ${avSync.maxMs ?? '—'} ms · ${pass(avSync.maxMs !== null && avSync.maxMs <= 50)}`,
   '', '## 임시 SVG 화면(DOM·CSS 움직임) — 늘 움직이는 것', '', '| 화면 | 움직임 줄이기 | 그림 | 종류 수 | 요소 수 | 종류 |', '| --- | --- | --- | --- | --- | --- |',
   ...dom.map(d => `| ${d.scene} | ${d.reduced ? '켬' : '끔'} | ${d.artOn ?? '—'} | ${d.kinds.length} | ${d.elements} | ${d.kinds.join(', ')} |`), '',
   `- WebGL 없음: renderer=${fallback.renderer} · data-canvas=${fallback.canvas} · DOM 배경 ${fallback.domBgVisible} · ${pass(fallback.renderer === 'fallback' && fallback.domBgVisible === 'visible')}`,

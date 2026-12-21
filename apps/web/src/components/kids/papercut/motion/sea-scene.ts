@@ -32,18 +32,19 @@ export async function buildSeaScene(ctx: SceneContext, input: SeaSceneInput): Pr
   if (!reduced) ambient.push('water-shader')
 
   // 구름 그림자 — 흐린 타원 넷이 왼쪽 → 오른쪽으로 천천히(바다 위만 지나가게 위 15%는 비운다)
+  // 흐림은 처음 한 번만 그림에 구워 넣는다(프레임마다 흐림 필터를 돌리지 않는다 — 느린 기기에서 바다 프레임이 떨어졌다).
   const shadowTex = (() => {
     const g = new PIXI.Graphics()
     for (let i = 0; i < 6; i++) g.ellipse((i - 2.5) * 18, Math.sin(i) * 8, 46 - Math.abs(i - 2.5) * 6, 26).fill({ color: 0x1d3c52, alpha: 0.18 })
-    const t = ctx.app.renderer.generateTexture({ target: g, resolution: 1 })
-    g.destroy()
+    const blur = new PIXI.BlurFilter({ strength: 18, quality: 2 })
+    g.filters = [blur]
+    const t = ctx.app.renderer.generateTexture({ target: g, resolution: 1, frame: new PIXI.Rectangle(-120, -80, 240, 160) })
+    g.destroy(); blur.destroy()
     return t
   })()
-  const blur = new PIXI.BlurFilter({ strength: 18, quality: 2 })
   const shadows = Array.from({ length: 4 }, (_, i) => {
     const s = new PIXI.Sprite(shadowTex)
     s.anchor.set(0.5)
-    s.filters = [blur]
     s.alpha = 0.7
     root.addChild(s)
     return { s, x: rnd() * 100, y: 25 + i * 17 + rnd() * 8, speed: 0.6 + rnd() * 0.5, k: 1.6 + rnd() * 1.2 }

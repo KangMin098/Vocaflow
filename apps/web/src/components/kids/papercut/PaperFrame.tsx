@@ -12,6 +12,10 @@ import { seedOf } from './cut-shapes'
 import { ArtSvg, Piece, blob, capsule, C, type ArtProps } from './art/paper'
 import { Crayon, HornBird, Megaphone, OpenBook, PipFigure } from './art'
 import type { KidsActivity } from '../contracts'
+import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
+import { useRegisterActiveScene } from './game-art/active-scene'
+import type { ArtSceneName } from './game-art/scenes'
+import { press } from './PaperChoice'
 
 /** 활동 종류 → 그 활동의 물건(듣기=나팔새 · 말하기=확성기 · 쓰기=크레용 · 읽기=펼친 책). */
 export function activityArtOf(kind: KidsActivity['kind']): ComponentType<ArtProps> {
@@ -50,11 +54,30 @@ export function PaperSnail({ size, className, title }: ArtProps) {
   )
 }
 
-/** 활동 시작 — 그 활동의 물건이 조약돌 위에서 반짝인다. 누름 의미는 옛 시작 단추와 같다. */
-export function PaperInvitation({ activity, onStart, busy }: { activity: KidsActivity; onStart: () => void; busy: boolean }) {
+/** 시작 화면이 따르는 게임 그림 화면 — 듣고 고르기·책만 새 그림이 있다(나머지 활동은 임시 SVG 그대로, 다음 화면과 같은 출처). */
+export function invitationSceneOf(kind: KidsActivity['kind']): ArtSceneName | null {
+  const Art = activityArtOf(kind)
+  if (Art === OpenBook) return 'book'
+  if (Art === HornBird) return 'choose'
+  return null
+}
+const INVITE_STAGE: Partial<Record<ArtSceneName, string>> = { choose: 'stage-stump-island1', book: 'stage-book-island1' }
+
+/** 활동 시작 — 그 활동의 물건이 조약돌 위에서 반짝인다. 누름 의미는 옛 시작 단추와 같다.
+ *  이어지는 활동 화면의 그림이 다 모였으면 그 화면과 같은 새 그림(무대 한 장 + 핍·물건 그림)으로 그린다 — 시작에서 활동으로 넘어갈 때 그림 출처가 바뀌지 않게. */
+export function PaperInvitation(props: { activity: KidsActivity; onStart: () => void; busy: boolean }) {
+  const scene = invitationSceneOf(props.activity.kind)
+  useRegisterActiveScene(scene)
+  return scene ? <ArtScene name={scene}><InvitationScene {...props} scene={scene} /></ArtScene> : <InvitationScene {...props} scene={null} />
+}
+
+function InvitationScene({ activity, onStart, busy, scene }: { activity: KidsActivity; onStart: () => void; busy: boolean; scene: ArtSceneName | null }) {
   const Art = activityArtOf(activity.kind)
+  const artOn = useGameArtOn()
+  const stage = useLayer(scene ? INVITE_STAGE[scene] ?? '' : '')
   return (
-    <div className="pc-invite" data-kind={activity.kind} data-testid="kids-activity-invitation">
+    <div className="pc-invite" data-kind={activity.kind} data-testid="kids-activity-invitation" {...(scene ? artSceneAttrs(scene, artOn) : {})}>
+      {stage && <img className="pc-invite-stage" src={stage.src} width={stage.w} height={stage.h} alt="" draggable={false} data-game-layer={stage.key} aria-hidden="true" onPointerDown={event => press(event.currentTarget)} />}
       <span className="pc-invite-pip pc-stand" style={{ ['--pc-stand-i' as string]: 0 }} onClick={e => wobble(e.currentTarget, 'paper-flap')}>
         <PipFigure state="point" size={190} />
       </span>

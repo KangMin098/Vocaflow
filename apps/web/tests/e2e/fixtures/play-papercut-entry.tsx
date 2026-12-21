@@ -7,7 +7,8 @@
 //   #island   PaperMap whose island 1 has ≤5 levels × ≤6 units, so the island-1 game view (GameIsland1) can render — the check
 //             script enters it by tapping island 1 ([data-island-no="1"]), the same way a child does
 //   #book     KidsCoursePlayer opened on a course's book activity (PaperBook when the game art is on)
-//   #motion-island  측정 전용: GameIsland1 의 장면 층(Pixi)을 그림 판정과 상관없이 바로 그린다(배경은 판정 통과한 옛 지도 그림을 대역으로).
+//   #motion-island  측정 전용: GameIsland1 의 장면 층(Pixi)을 그림 판정과 상관없이 바로 그린다(배경 = 판정 통과한 섬 1 길 그림).
+//   #motion-sea     측정 전용: GameSea 의 장면 층(물·구름 그림자) — 섬 일곱 중 둘 열림, 지금 섬 1.
 //             화면 단위 그림 스위치를 우회하는 것은 이 측정 화면뿐 — 제품 경로는 scenes.ts 그대로.
 //   #tree     PlayGrowthTree inside the home sheet (.pc-sheet), with a local growth sample (same shape as growth-tree.test.tsx)
 import { createRoot } from 'react-dom/client'
@@ -15,7 +16,7 @@ import { KidsCoursePlayer, KidsComplete } from '../../../src/components/kids/Kid
 import { PapercutRoot } from '../../../src/components/kids/papercut/PapercutRoot'
 import { PaperMap } from '../../../src/components/kids/papercut/PaperMap'
 import { PaperHome } from '../../../src/components/kids/papercut/PaperHome'
-import { GameIsland1, type IslandNode } from '../../../src/components/kids/papercut/game-art/GameMap'
+import { GameIsland1, GameSea, type IslandNode, type SeaIsland } from '../../../src/components/kids/papercut/game-art/GameMap'
 import { GameArtContext } from '../../../src/components/kids/papercut/game-art/context'
 import { PlayGrowthTree } from '../../../src/components/kids/PlayGrowthTree'
 import { KIDS_COURSES, KIDS_UNITS } from '../../../src/app/kids/_data/catalog'
@@ -77,11 +78,20 @@ const motionNodes: IslandNode[] = Array.from({ length: 30 }, (_, i) => {
   return { id: `m${i}`, name: `자리 ${i + 1}`, level, index, state, seed: i * 7919 }
 })
 
+const motionSea: SeaIsland[] = Array.from({ length: 7 }, (_, i) => ({ name: `섬 ${i + 1}`, ready: i < 2, here: i === 1, peek: i === 2, peekN: i === 2 ? 1 : 0 }))
+
 function Scene() {
+  if (scene === 'motion-sea') return (
+    <PapercutRoot screen="map"><GameArtContext.Provider value={true}>
+      <div className="pm-root pm-game" data-map-view="sea" data-art-scene="sea" data-art-on="on" style={{ position: 'fixed', inset: 0 }}>
+        <GameSea islands={motionSea} openSea={false} pipState="idle" onIsland={noop} onBoat={noop} onHome={noop} onPoke={noop} listening={new URLSearchParams(location.search).get('listening') === '1'} />
+      </div>
+    </GameArtContext.Provider></PapercutRoot>
+  )
   if (scene === 'motion-island') return (
     <PapercutRoot screen="map"><GameArtContext.Provider value={true}>
       <div className="pm-root pm-inside pm-game" data-map-view="island" data-art-scene="island" data-art-on="on" style={{ position: 'fixed', inset: 0 }}>
-        <GameIsland1 nodes={motionNodes} bg="island1-level-map" currentHref="#island-start" onNode={noop} onPoke={noop} onBack={noop} listening={new URLSearchParams(location.search).get('listening') === '1'} />
+        <GameIsland1 nodes={motionNodes} currentHref="#island-start" onNode={noop} onPoke={noop} onBack={noop} listening={new URLSearchParams(location.search).get('listening') === '1'} />
       </div>
     </GameArtContext.Provider></PapercutRoot>
   )

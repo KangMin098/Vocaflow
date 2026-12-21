@@ -12,9 +12,11 @@ import { useFirstTimes, wobble } from './PapercutRoot'
 import { press } from './PaperChoice'
 import { PaperCutWord } from './PaperCutWord'
 import './paper-reward.css'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Bush, ClosedBook, CloudPuff, Flower, Hill, OpenBook, PaperStar, PipFigure, PipHouse, Stamp } from './art'
-import { sfx } from '@/lib/play-content/sfx'
+import { sfx, type SfxName } from '@/lib/play-content/sfx'
+import { TimelinePlayer } from './motion/core'
+import { REWARD_COMPLETE } from './motion/timelines'
 import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/context'
 import './paper-activity.css'
 
@@ -59,6 +61,38 @@ export function metWordsOf(course: PaperCompleteProps['course']): string[] {
   return seen
 }
 
+/**
+ * 보상 소리 — 시간표(REWARD_COMPLETE)의 소리 큐를 CSS 움직임과 같은 시계(장면이 붙은 순간 = 애니메이션 시작)로 낸다.
+ * 바깥 시계는 requestAnimationFrame 의 시각 — 큐마다 어긋남은 한 프레임(≈17ms) 이하. 누르면 남은 소리는 내지 않는다(건너뛰기).
+ * 잰 값은 window.__pcRewardCues 에 남긴다(측정 스크립트가 소리·움직임 어긋남을 읽는다).
+ */
+type RewardCueLog = { id: string; at: number; firedMs: number }
+declare global { interface Window { __pcRewardCues?: RewardCueLog[] } }
+function useRewardSounds() {
+  const ref = useRef<TimelinePlayer | null>(null)
+  useEffect(() => {
+    const t0 = performance.now()
+    let last = t0
+    let raf = 0
+    const log: RewardCueLog[] = []
+    window.__pcRewardCues = log
+    const player = new TimelinePlayer(REWARD_COMPLETE, event => {
+      if (event.type !== 'cue' || !event.cue.sound) return
+      log.push({ id: event.cue.id, at: event.cue.at, firedMs: performance.now() - t0 })
+      sfx(event.cue.sound as SfxName)
+    })
+    ref.current = player
+    const step = (now: number) => {
+      player.advance((now - last) / 1000)
+      last = now
+      if (!player.finished) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => { cancelAnimationFrame(raf); ref.current = null }
+  }, [])
+  return ref
+}
+
 function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, onBook, todayBook, praise, homeHref }: PaperCompleteProps) {
   const artOn = useGameArtOn()
   const labels = useFirstTimes('complete')
@@ -68,8 +102,9 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, 
   // 보상 장면(2.5초) — 그 안에 누르면 0.2초 안에 끝 상태로(건너뛰기). 끝나면 표식을 지운다.
   const [reward, setReward] = useState<'play' | 'skip' | undefined>('play')
   useEffect(() => { const t = window.setTimeout(() => setReward(r => (r === 'play' ? undefined : r)), 2500); return () => window.clearTimeout(t) }, [])
+  const player = useRewardSounds()
   return (
-    <main className="pc-complete" {...artSceneAttrs('complete', artOn)} data-reward={reward} onPointerDownCapture={() => setReward(r => (r === 'play' ? 'skip' : r))} aria-label={`오늘 코스를 마쳤어요. 오늘 만난 낱말 ${wordsToday}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`} data-course={course.id}>
+    <main className="pc-complete" {...artSceneAttrs('complete', artOn)} data-reward={reward} onPointerDownCapture={() => { setReward(r => (r === 'play' ? 'skip' : r)); player.current?.skip() }} aria-label={`오늘 코스를 마쳤어요. 오늘 만난 낱말 ${wordsToday}개${fresh !== null ? `, 처음 만난 낱말 ${fresh}개` : ''}`} data-course={course.id}>
       <h1 className="pc-sr">핍과 한 바퀴!</h1>
       {backdrop.node}
       <div className="pc-layer pc-layer-far">
@@ -96,7 +131,8 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, onHello, 
 
       {/* 오늘 만난 낱말 — 앞 땅에 받침을 대고 선 오린 글자(정본 §4.4) · 누르면 글자가 연기한다 */}
       <div className="pc-complete-met" lang="en" aria-hidden="true">
-        {met.map((word, i) => <PaperCutWord key={word} word={word} base standDelay={2000 + i * 220} className={`pc-complete-met-word pc-complete-met-${i}`} />)}
+        {/* 오린 글자는 도장과 함께 일어서 보상 2.5초 안에 다 선다(정본 §6 보상 길이) */}
+        {met.map((word, i) => <PaperCutWord key={word} word={word} base standDelay={1300 + i * 120} standStep={30} className={`pc-complete-met-word pc-complete-met-${i}`} />)}
       </div>
 
       <nav className="pc-complete-actions" aria-label="다음에 할 것">

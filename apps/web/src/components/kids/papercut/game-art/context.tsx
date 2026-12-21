@@ -37,6 +37,22 @@ export function ArtScene({ name, children }: { name: ArtSceneName; children: Rea
   )
 }
 
+/**
+ * 이름이 바뀌어도 나무 모양이 그대로인 화면 감싸기 — name 이 null 이면 바깥 값을 그대로 이어 준다(안쪽이 다시 붙지 않는다).
+ * 활동 틀(집 단추·발자국·달팽이·안내 핍)이 지금 떠 있는 게임 그림 화면(active-scene)을 따를 때 쓴다.
+ */
+export function FollowScene({ name, children }: { name: ArtSceneName | null; children: ReactNode }) {
+  const parentOn = useContext(GameArtContext)
+  const parentName = useContext(SceneNameContext)
+  const sw = useGameArtSwitch()
+  const on = name ? sw && sceneReady(name) : parentOn
+  return (
+    <SceneNameContext.Provider value={name ?? parentName}>
+      <GameArtContext.Provider value={on}>{children}</GameArtContext.Provider>
+    </SceneNameContext.Provider>
+  )
+}
+
 /** 화면 뿌리 요소에 붙이는 표식 — 검사·CSS가 화면별 그림 상태를 읽는다. */
 export function artSceneAttrs(name: ArtSceneName, on: boolean): Record<string, string> {
   return { 'data-art-scene': name, 'data-art-on': on ? 'on' : 'off' }

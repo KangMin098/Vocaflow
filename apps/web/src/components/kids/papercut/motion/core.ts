@@ -121,7 +121,8 @@ export class FrameGovernor {
   private recent: number[] = []
   private lowFor = 0
   readonly off = new Set<Feature>()
-  constructor(private readonly opts: { minFps: number; holdSeconds: number; sample: number } = { minFps: 45, holdSeconds: 1, sample: 60 }) {}
+  // 기본값: 측정 기준(평균 55 · 최저 45)보다 먼저 움직이도록 지난 1초가 50 밑에 0.6초 머물면 하나를 끈다 — 짧게 튀는 저하도 잡는다.
+  constructor(private readonly opts: { minFps: number; holdSeconds: number; sample: number } = { minFps: 50, holdSeconds: 0.6, sample: 60 }) {}
   /** 한 프레임의 길이(초)를 넣는다. 지난 1초 평균이 기준 밑으로 holdSeconds 넘게 머물면 다음 기능을 끄고 돌려준다. */
   frame(dt: number): Feature | null {
     if (dt <= 0) return null

@@ -19,6 +19,8 @@ export const SCENE_ART: Record<ArtSceneName, readonly string[]> = {
     'node-done', 'node-now', 'node-next', 'node-locked',
     'map-cloud-a', 'map-cloud-b', 'map-cloud-c', 'map-boat',
     ...PIP_CORE, ...PIP_WALK,
+    // 하늘 해·별(빈 별은 별 그림을 흐리게)·풀·꽃·달팽이·나비·책 언덕
+    'prop-sun', 'prop-star', 'prop-grass', 'prop-flower', 'prop-snail', 'prop-butterfly', 'prop-bookmound',
   ],
   // 바다: 배경(빈 자리 일곱), 섬 여섯 + 열린 바다, 구름 셋(잠긴 섬 덮개), 배, 핍, 홈 단추의 집
   sea: [
@@ -35,12 +37,12 @@ export const SCENE_ART: Record<ArtSceneName, readonly string[]> = {
     'pip-pose-idle', 'pip-pose-point', 'pip-pose-cheer', ...PIP_WALK,
     'map-boat',
   ],
-  // 듣고 고르기: 그루터기 무대, 나팔새, 핍(듣기·기뻐·갸웃), 발자국·집
-  choose: ['stage-stump-island1', 'prop-hornbird', 'prop-footprint', 'home-piphouse', ...PIP_CORE],
-  // 하루 마침: 새벽 층 셋, 펼친 책, 도장·별, 핍 기뻐하기, 집
-  complete: ['home1-far', 'home1-mid', 'home1-front', 'prop-openbook', 'prop-stamp', 'prop-star', 'home-piphouse', 'pip-pose-cheer', 'pip-pose-wave'],
-  // 책 읽기: 책 무대, 나팔새, 핍 읽기·가리키기, 발자국·집
-  book: ['stage-book-island1', 'prop-hornbird', 'prop-footprint', 'home-piphouse', 'pip-pose-read', 'pip-pose-point'],
+  // 듣고 고르기: 그루터기 무대, 나팔새, 핍(듣기·기뻐·갸웃), 발자국·집, 느린 듣기 달팽이, 맞힌 뒤 하늘에 피는 해·꽃
+  choose: ['stage-stump-island1', 'prop-hornbird', 'prop-footprint', 'home-piphouse', ...PIP_CORE, 'prop-snail', 'prop-sun', 'prop-flower'],
+  // 하루 마침: 새벽 층 셋, 펼친 책, 도장·별, 핍 기뻐하기, 집, 꽃, 구름
+  complete: ['home1-far', 'home1-mid', 'home1-front', 'prop-openbook', 'prop-stamp', 'prop-star', 'home-piphouse', 'pip-pose-cheer', 'pip-pose-wave', 'prop-flower', 'map-cloud-a'],
+  // 책 읽기: 책 무대, 나팔새, 핍 읽기·가리키기, 발자국·집, 느린 듣기 달팽이
+  book: ['stage-book-island1', 'prop-hornbird', 'prop-footprint', 'home-piphouse', 'pip-pose-read', 'pip-pose-point', 'prop-snail'],
   // 영어 나무(겹 화면): 뒷배경 한 장 — 판 자체는 래스터 없는 종이 옷
   tree: ['home1-far'],
 }

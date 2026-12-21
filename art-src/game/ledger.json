@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:49:10.652Z",
+  "generated_at": "2026-12-21T16:55:10.457Z",
   "canon": "docs/vocaflow-2.0/PLAY_GAME_ART_DESIGN.md §7 (여섯 가지 판정)",
   "note": "기준 그림(ref/)이 바뀌면 그 뒤 그림은 모두 다시 만든다.",
   "entries": [
@@ -42,9 +42,25 @@
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [],
       "prompt": "Next image, landscape 1536x1024, same STYLE: A single small floating island diorama seen from a 35-degree top-down three-quarter game camera, sitting on a calm paper sea. Dawn light, peach-to-cream sky. The island has layered cardboard cliffs, rolling bright-green paper grass hills, a winding cream paper path that spirals from a little beach dock up to the island's landmark: a giant coral-pink paper conch seashell on the hilltop. A few curled-paper trees carrying small round red paper fruit (no bells anywhere), paper flowers, a folded paper boat at the dock. Stepping-stone discs along the path. Cozy, inviting, readable at a glance like a world-map level of a top-tier family video game. No characters. Sea made of overlapping translucent teal paper waves. No text.",
-      "attempts": 1,
+      "attempts": 2,
       "verdict": "pass",
       "judgements": [
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "ref/ref-island1.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This is the same composition as ref/try/ref-island1.r1-bells.png: the conch, the S-path with eight yellow stepping discs, the dock, the paper boat, the cliffs, the flowers, the clouds and all four trees are in the same positions. The only change is that the eight hanging yellow bells are now red round fruit hanging from the same short threads. There are no bells anywhere. The fruit are round red paper spheres with faint vertical segment lines and a small green cap, and at full size they could be read as tiny red paper lanterns. They are clearly not bells and are acceptable as 'small round red paper fruit'. This file is byte-identical to ref/ref-island1.png (same MD5), so the active reference has already been replaced. It is an opaque 1536x1024 scene with dawn sky, matte paper, cardboard cliffs and teal paper waves. The light dashed stitching on the conch and grass is unchanged from the approved original."
+        },
         {
           "judge_file": "ref-r1.json",
           "judge": "claude-subagent-independent",
@@ -198,7 +214,7 @@
     {
       "id": "pip-pose-listen",
       "batch": "B",
-      "file": "B/pip-pose-listen.png",
+      "file": "B/pip-pose-listen.r2.png",
       "canonical_file": "B/pip-pose-listen.png",
       "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
@@ -208,8 +224,8 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: leaning slightly, one hand cupped behind the head gills as if listening carefully, eyes wide",
-      "attempts": 1,
-      "verdict": "fail",
+      "attempts": 2,
+      "verdict": "pass",
       "judgements": [
         {
           "judge_file": "batch4-r1.json",
@@ -226,6 +242,22 @@
           },
           "fix": "Regenerate with 'Pip leaning and tilting the whole head clearly to one side, one hand cupped open behind the gills with the palm facing forward toward the sound, eyes wide and round, mouth a small o, the other hand on the knee' so the pose cannot be read as a wave.",
           "note": "Pip stands with one hand half-cupped beside the lowest left gill, the head upright, ordinary dot eyes and the same closed smile as idle. There is no lean, no head tilt and no wide eyes. At game size the raised hand reads as a small wave (compare B/pip-pose-wave.png, where the hand is at shoulder height), and the image is nearly identical to pip-pose-cheer. Identity is correct (three gill pairs per side, beanie with stripes and shell, compass, top, shorts, tail). Alpha: 55.4% transparent, 2.5% partial, border 0%, top margin 2.0%."
+        },
+        {
+          "judge_file": "batch6-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "B/pip-pose-listen.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This now reads clearly as listening, not waving. Pip leans forward with the body bent at the hips and the head tilted toward the raised hand. That hand is cupped right behind the left-side gills at ear height, palm turned toward the head. The other hand rests on the knee. The eyes are wide dark dots and the mouth is a tiny round dot, so the expression is attentive. It is the right file for the brief. Identity matches the reference: a green ribbed beanie with two cream stripes and a yellow shell, three pink gill fronds per side (on the left, partly behind the hand), a yellow sleeveless top, the compass pendant on a yellow ribbon, navy cuffed shorts with toggles, and the thick tail. The material is the same matte paper/card with the light seam lines of the approved Pip poses. There is no text. Alpha: 1254x1254, 49.0% transparent, 4.8% semi-alpha, border max alpha 1, margins L4.3 T3.4 R4.9 B3.7%. The margins are tighter than 8%, but nothing is cropped. There is a faint reddish low-alpha fringe around the gill tips, the same as in the earlier passed Pip poses."
         }
       ]
     },
@@ -266,7 +298,7 @@
     {
       "id": "pip-pose-cheer",
       "batch": "B",
-      "file": "B/pip-pose-cheer.png",
+      "file": "B/pip-pose-cheer.r2.png",
       "canonical_file": "B/pip-pose-cheer.png",
       "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
@@ -276,8 +308,8 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: jumping with both arms up, eyes closed happily, gills flared",
-      "attempts": 1,
-      "verdict": "fail",
+      "attempts": 2,
+      "verdict": "pass",
       "judgements": [
         {
           "judge_file": "batch4-r1.json",
@@ -294,6 +326,22 @@
           },
           "fix": "Regenerate with 'Pip jumping in the air, both feet off the ground, BOTH arms raised straight up overhead with open hands, eyes squeezed shut as happy upside-down arcs, big open smile, gills flared outward' and state 'not waving, not one hand'.",
           "note": "Pip stands flat-footed with one hand raised beside the head next to the lowest left gill and the other arm down. The eyes are open dots and the mouth is a small closed smile. This is not a cheer: there is no jump, no two arms up and no closed happy eyes. It reads as a wave or listen and is almost the same image as pip-pose-listen. Identity is correct (three gill pairs per side, a striped green beanie with a yellow shell, the compass, the yellow top, navy shorts and the tail). Alpha: 58.1% transparent, 2.2% partial, border 0%. The top margin is tight (1.8%) but nothing is cropped."
+        },
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "B/pip-pose-cheer.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This now clearly reads as a cheer, not a wave. Both arms are raised straight overhead with open hands, and Pip is mid-jump with both feet off the ground and a separate floating contact shadow below. The eyes are squeezed into happy upside-down arcs, the mouth is wide open and the gills are flared. Identity is correct: three gill pairs per side, a striped green beanie with a yellow shell, the compass, the yellow top, navy shorts with toggles, and the tail. Alpha: 54.1% transparent, border max alpha 1 (effectively clean), margins L8.7 T1.2 R8.6 B2.3%. The top margin is tight because the hands reach the top, but nothing is cropped. There is a faint reddish low-alpha fringe around the gill tips, the same as in the other Pip poses. It is not visible on light game backgrounds."
         }
       ]
     },
@@ -336,7 +384,7 @@
       "batch": "B",
       "file": "B/pip-pose-walk-a.png",
       "canonical_file": "B/pip-pose-walk-a.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -345,8 +393,25 @@
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: mid-step walking to the right, side three-quarter view, left foot forward, arms swinging",
       "attempts": 1,
-      "verdict": "missing",
-      "judgements": []
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "B/pip-pose-walk-a.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Pip walks to the right in a side three-quarter view with a clear stride. The near (right) arm swings forward across the chest and the far arm swings back. In walk-b the near arm swings back and the far arm swings forward, so the arm swing is clearly opposite and the two frames alternate as a walk cycle. The leg silhouettes of the two frames are almost the same (back leg left, front leg right), so which foot is forward is read mainly from the arm swing, not from the leg depth. That is acceptable for a 2-frame cycle. Identity is correct: three gill pairs per side, a green beanie with two cream stripes and a yellow shell, the compass pendant, the yellow sleeveless top, navy shorts and the thick tail. This frame has fewer stitch details on the shorts than walk-b, which is good. Alpha: 57.5% transparent, border 0%, margins L12.5 T1.4 R15.1 B2.6%. The top margin is tight, but the shell is not cropped."
+        }
+      ]
     },
     {
       "id": "pip-pose-walk-b",
@@ -657,7 +722,7 @@
     {
       "id": "map-island-6",
       "batch": "C",
-      "file": "C/map-island-6.png",
+      "file": "C/map-island-6.r3.png",
       "canonical_file": "C/map-island-6.png",
       "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
@@ -667,7 +732,7 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: deep blue starry night with warm lanterns. ISLAND: a lantern-lit path, landmark: a castle built from giant stacked books (blank spines)",
-      "attempts": 1,
+      "attempts": 4,
       "verdict": "pass",
       "judgements": [
         {
@@ -685,13 +750,61 @@
           },
           "fix": "",
           "note": "Book castle at starry night, with a lantern path, dock and foam ring. Same 35-degree diorama camera and layered cardboard cliffs as ref-island1. The book spines are blank. Clean cut-out on teal and white."
+        },
+        {
+          "judge_file": "batch5-r2-bells.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-island-6.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Regenerate with no bells anywhere; trees carry small round red paper fruit like ref-island1; less stitching.",
+          "note": "Bell sweep: The six path lanterns are glowing yellow bell-shaped shades hanging from curled hooks and read as bells. The two curled trees (teal and navy) carry no fruit."
+        },
+        {
+          "judge_file": "batch7-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-island-6.r2.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Keep this composition, globe lanterns and fruit trees, but regenerate or colour-grade it to the brief's 'deep blue starry night' so the grass, cliffs, castle and foam take cool blue-indigo night shading and the warm light comes only from the globe lanterns and lit windows.",
+          "note": "This is the correct island-6 content: a castle of stacked giant books with blank spines and blue curled-tip roofs, a cream path winding from a small dock to the castle door, a dock, a foam ring, and no characters. The bell problem is fixed. All 11 path lights are round glowing globes on short wooden posts. None hang and none are bell-shaped. Both curled-paper trees carry small round red fruit in the ref-island1 style, and nothing hangs that is not fruit. The material is the same matte layered paper and card as ref-island1, with very little stitching. The spines and windows have no text. The design does not resemble any known brand. The problem is the brief's TIME OF DAY LIGHT, 'deep blue starry night with warm lanterns'. The island is lit like a sunny day: bright lime grass, warm orange cliffs and saturated castle colours, with no blue or indigo night tone anywhere. Only five floating paper stars and the glowing lamps and windows hint at night. Island 6 sits at the indigo night end of the sea map, so this daylight island would clash there. The rejected r1 did read as night. Alpha: 1254x1254, 42.0% transparent, 1.9% semi-alpha, border max alpha 1, margins L3.0 T4.1 R2.8 B2.2%. The margins are tighter than 8%, but nothing is cropped and there is no halo."
+        },
+        {
+          "judge_file": "batch8-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-island-6.r3.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "The colour grade fixes r2's only failure. On the navy sea (#101c40) the island now reads clearly as a deep blue night. The castle books are indigo, violet and plum, the roofs are deep blue, and the grass and cliffs are dimmed and shifted cool (mean opaque luminance 104 vs 118 in r2; mean B-R -6 vs -93 in r2 and about -124 on islands 1 and 5). The warm light comes from the 11 round globe lamps on short wooden posts, the yellow-lit castle windows and door, and the lamp-lit cream path. The small grass patches near the lamps take a warm rim, which is plausible lamp spill. Gold paper stars float above the castle. There are no bells. Both curled-paper trees carry small round red fruit, as in ref-island1. The spines and windows have no text, and there are no characters. In a row with islands 1-5 it keeps the same layered paper material, curled trees, dock, layered cliffs and foam ring, and it sits as the night end of the sequence. Alpha is identical in shape to r2 (only RGB was graded): 1254x1254, 42.0% fully transparent, border max alpha 1, no RGB in alpha-0 pixels. Margins with alpha>127 are L3.0 T4.1 R2.9 B2.3%. Zoomed at 2x on navy, the foam and cliff edges show no light halo or fringe. The opaque pixels are mostly alpha 192-254 rather than 255, the same as the passed idle and island files, so this is not a new defect. Minor and not failing: the grass is still olive-green rather than strongly blue, but in context it reads as night."
         }
       ]
     },
     {
       "id": "map-island-open-sea",
       "batch": "C",
-      "file": "C/map-island-open-sea.png",
+      "file": "C/map-island-open-sea.r2.png",
       "canonical_file": "C/map-island-open-sea.png",
       "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
@@ -701,8 +814,8 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small island diorama only, 35-degree top-down three-quarter game camera, transparent background (PNG with alpha), with a thin ring of paper water foam around its base and a soft contact shadow. Centered, 8% margin. A cream paper path winds from a tiny dock to the landmark. No characters. TIME OF DAY LIGHT: aurora night. ISLAND: several tiny floating book-shaped islets around a striped paper lighthouse whose light beam is a solid pale-yellow cut-paper cone (folded cardstock, not glowing light)",
-      "attempts": 1,
-      "verdict": "fail",
+      "attempts": 2,
+      "verdict": "pass",
       "judgements": [
         {
           "judge_file": "batch2-r1.json",
@@ -719,6 +832,22 @@
           },
           "fix": "Make the lighthouse beam a cut-paper cone of translucent pale-yellow tissue paper with crisp hand-cut edges and visible paper layers, not a soft airbrushed glow that fades into nothing.",
           "note": "Lighthouse, floating book islets, aurora ribbons, dock and camera all fit the style. The large light beam is a smooth digital gradient that fades out. It reads as a CG glow rather than paper and is the most prominent non-paper element in the batch. Alpha has no fringe."
+        },
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-island-open-sea.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "A striped red-and-cream paper lighthouse with a navy cap stands on a small layered island with a winding cream path, a dock and a ring of teal paper foam. The light beam is now a solid pale-yellow folded-cardstock cone with visible fold ribs and a flat end face. It has no glow, bloom or translucency, which fixes the previous fail. Three tiny book-shaped islets (red, purple and blue covers) float around it, each topped with a curled-paper tree carrying small round red and orange fruit. There are no bells. The aurora is shown as purple and teal cut-paper ribbons, and the night feel comes from the dark blue and purple grass. The scene itself is not very dark, but it reads as the aurora island. There is no text: the lighthouse windows and door are plain. Alpha: 49.9% transparent, border max alpha 1, margins about 7-9%."
         }
       ]
     },
@@ -795,7 +924,7 @@
       "batch": "C",
       "file": "C/map-cloud-c.png",
       "canonical_file": "C/map-cloud-c.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -804,13 +933,30 @@
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A fluffy pile of cotton-and-paper clouds, big enough to cover a small island, lopsided arrangement leaning to the right with many small puffs, transparent background (PNG with alpha), soft contact shadow only. Centered, 8% margin.",
       "attempts": 1,
-      "verdict": "missing",
-      "judgements": []
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch6-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-cloud-c.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This is the correct cloud-c content. It is a lopsided cloud pile that rises from a low thin tail on the left to a tall mass on the right, so it leans right. It is built from many small puffs: layered cream cut-paper cloud shapes with curled paper swirl accents, pale-blue paper underlayers, and tufts of real-looking cotton fluff tucked between them. The cotton matches the 'cotton-and-paper' brief. The paper layers are matte with visible thickness and there is no gloss. There is no text. Alpha: 1254x1254, 66.2% transparent, 1.4% semi-alpha, border max alpha 1, bbox x 11-1239, y 247-959. The cloud spans almost the full width: the left tail tip and the rightmost lobe come within about 12-15 px of the canvas edges, far below the 8% margin target. Both ends look naturally finished, not cut off, so I pass it. If it needs margin in the engine, scale it to about 85%. There are a few tiny stray cotton specks floating just above the left tail (around x 300-600, y 430-600) that could be cleaned up."
+        }
+      ]
     },
     {
       "id": "map-boat",
       "batch": "C",
-      "file": "C/map-boat.png",
+      "file": "C/map-boat.r2.png",
       "canonical_file": "C/map-boat.png",
       "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
@@ -820,8 +966,8 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A folded origami paper boat in magenta and white on a tiny patch of paper waves, three-quarter view, transparent background (PNG with alpha). Centered, 8% margin. No characters.",
-      "attempts": 1,
-      "verdict": "fail",
+      "attempts": 2,
+      "verdict": "pass",
       "judgements": [
         {
           "judge_file": "batch4-r1.json",
@@ -838,6 +984,22 @@
           },
           "fix": "Regenerate map-boat as 'one folded origami paper boat in magenta and white cardstock with crisp fold creases, sitting on a small patch of layered teal paper waves, three-quarter view, transparent background; no clouds, no cotton'.",
           "note": "The file has the wrong content. It is a large cloud built from fluffy cotton-wool puffs with a few cardstock cloud and swirl cut-outs, not an origami boat. The cotton-wool material does not match the matte cardstock and felt-paper of the references, so 'paper' also fails. Alpha is clean: 1396x1127, 59.9% transparent, 4.0% partial (soft cotton fringe), border 0%."
+        },
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "C/map-boat.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This is now a paper boat, not a cloud. A classic folded origami boat with a magenta outside and a white/cream inside and sail sits on a small patch of layered teal cut-paper waves with pale highlight strips, in a three-quarter view. Crisp fold creases and paper fibre are visible, matching the brief and the boat in ref-island1. Alpha: 57.9% transparent, border max alpha 1, margins L4.1 T17.9 R3.2 B13.8%. The side margins are under 8%, but the wave tips are not cut off."
         }
       ]
     },
@@ -854,7 +1016,7 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A close game-level-map view of the Sound Island from the attached island reference, 35-degree camera, filling the frame. One continuous cream paper path starts at the beach dock in the lower left and winds upward through FIVE visually distinct zones to the giant conch shell at the top right: (1) sandy beach with shells, (2) flower meadow, (3) grove of curled-paper trees hung with tiny paper bells, (4) little pond with a paper bridge, (5) hilltop terrace under the conch. Along the path leave 30 evenly spaced empty round flat clearings (six per zone) where stepping stones will be placed later; keep the clearings plain and unobstructed. A small paper gate arch stands at the end of each zone. Dawn light. No characters, no flags, no text.",
-      "attempts": 1,
+      "attempts": 2,
       "verdict": "pass",
       "override": {
         "verdict": "pass",
@@ -877,6 +1039,22 @@
           },
           "fix": "Make the path one continuous route from the dock to the conch with no side branches or dead ends, and do not paint arches on the path (gates are placed as separate overlays).",
           "note": "Style matches ref well and has ~30 empty clearings, but fails fit for purpose: a two-clearing dead-end spur branches off below the left bridge, and five baked-in arches would clash with node-gate overlays."
+        },
+        {
+          "judge_file": "batch5-r2-bells.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "D/island1-level-map.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Regenerate with no bells anywhere; trees carry small round red paper fruit like ref-island1; less stitching.",
+          "note": "Bell sweep: The brief itself asked for 'trees hung with tiny paper bells'. Five trees carry about ten yellow paper bells and no fruit. The bubble-disc path is also the old design superseded by island1-path-map."
         }
       ]
     },
@@ -1275,7 +1453,7 @@
       "batch": "E",
       "file": "E/home-bookhouse.png",
       "canonical_file": "E/home-bookhouse.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -1283,16 +1461,49 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A cozy treehouse library: a round paper tree with a little blue house built among the leaves, the roof is an open red book, a paper ladder leaning on the trunk. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
-      "attempts": 1,
-      "verdict": "missing",
-      "judgements": []
+      "attempts": 2,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "E/home-bookhouse.r1.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Regenerate home-bookhouse with the same composition but hang several small round red paper fruit in the curled-paper canopy (no bells), and drop the dashed stitch line on the book roof.",
+          "note": "This does show the bookhouse brief: a round curled-paper tree with a blue house among the leaves, an open red book as the roof with a yellow ribbon bookmark, a bookshelf doorway, a round window, a corrugated platform with a rope rail and a ladder leaning on the trunk. It is not misfiled. However, the tree carries no fruit at all, which breaks the round-2 rule that trees must carry small round fruit. The book roof also has a prominent dashed stitch line, against the 'less stitching' brief. The material and edges are fine: 49.7% transparent, border max alpha 1, margins L7.2 T5.7 R7.8 B5.1%. There are no bells. The sibling file E/home-bookhouse.png satisfies the fruit rule and should be preferred."
+        },
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "E/home-bookhouse.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This is the correct bookhouse brief: a round curled-paper tree with a light-blue house built among the leaves, an open red book as the roof with fanned cream pages and a yellow ribbon, an arched bookshelf doorway with blank book spines, a round window, a corrugated-cardboard platform and a paper ladder leaning on the trunk. The canopy carries five round orange paper fruit with leaves, so it satisfies the fruit rule. The fruit are orange rather than the reference's red and are a bit larger than 'small', but they read clearly as round fruit. There are no bells and no stitching on the roof. Alpha: 40.6% transparent, border max alpha 1, margins L6.3 T3.2 R6.0 B2.7%. The margins are tight, but the canopy and the base are not cropped."
+        }
+      ]
     },
     {
       "id": "home-playground",
       "batch": "E",
-      "file": "E/home-playground.png",
+      "file": "E/home-playground.r2.png",
       "canonical_file": "E/home-playground.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -1300,8 +1511,8 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A tiny playground by a round blue paper pond: a small slide, a swing, lily pads. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
-      "attempts": 1,
-      "verdict": "fail",
+      "attempts": 2,
+      "verdict": "pass",
       "judgements": [
         {
           "judge_file": "batch3-r1.json",
@@ -1318,6 +1529,22 @@
           },
           "fix": "Draw a tiny playground beside a round blue paper pond with lily pads, including a small paper slide and a swing; no treehouse, no book roof, no house.",
           "note": "Wrong subject. This is the treehouse library from the home-bookhouse brief: a blue house with an open-red-book roof, a ladder and swirl-leaf tree. It has no slide, no swing, no pond and no lily pads. As a picture it is on-style with clean alpha, so it could be kept as home-bookhouse.png if that file is still missing, but it cannot be the playground."
+        },
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "E/home-playground.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "A round grassy paper base with a corrugated-cardboard rim holds a red-and-yellow slide with a blue ladder, a teal A-frame swing with an orange seat on twisted rope, and a round blue paper pond with three notched lily pads and a pink water lily, plus grass tufts and cream daisies. Every item in the brief is present: a playground by a round blue pond with a slide, a swing and lily pads. There are no trees, so the fruit rule does not apply, and there are no bells. The material is matte cut paper/cardstock consistent with the references. The slide is a little puffy, but it does not read as plastic. Alpha: 43.0% transparent, border max alpha 1, margins L3.7 T14.5 R3.8 B8.8%. The side margins are below the 8% target but nothing is cut off."
         }
       ]
     },
@@ -1614,7 +1841,7 @@
       "batch": "F",
       "file": "F/stage-line-island1.png",
       "canonical_file": "F/stage-line-island1.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -1623,8 +1850,25 @@
       ],
       "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: a clothesline strung between two paper trees with empty wooden clothespins, meadow below",
       "attempts": 1,
-      "verdict": "missing",
-      "judgements": []
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch6-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/stage-line-island1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This is the correct clothesline stage, not a misfiled item. A twisted cream paper rope is strung between two curled-paper trees with spiral-curl canopies that frame the left and right edges. Five empty tan wooden-look clothespins are clipped along the rope, and a wide empty green meadow lies below with rolling hills behind it. The centre playing area is clear. The sky is a peach-to-pink dawn sky with a light from the upper left and a few cut-paper clouds. Each tree carries two round red segmented paper fruit with leaves, in the same style as the approved ref-island1 fruit. There are no bells. The fruit are slightly larger than 'small', but they clearly read as fruit. The material is matte paper and card with wrapped-paper trunks and paper flowers at the tree bases. There is no text. The format is correct: an opaque RGB 1536x1024 landscape scene, with the camera slightly above eye level and no borders or frames."
+        }
+      ]
     },
     {
       "id": "stage-desk-island1",
@@ -1665,7 +1909,7 @@
       "batch": "F",
       "file": "F/stage-pond-island1.png",
       "canonical_file": "F/stage-pond-island1.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -1674,13 +1918,30 @@
       ],
       "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: a round pond with six empty lily pads arranged in two rows",
       "attempts": 1,
-      "verdict": "missing",
-      "judgements": []
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch9-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/stage-pond-island1.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This is an opaque 1536x1024 RGB stage, the same size as the passed line and cave stages. It shows a big round teal paper pond with exactly six large empty lily pads in two rows of three. Each pad is a thick cut-card disc with a notch and pressed veins, and there is nothing on them, so the pads themselves form the empty play area for the UI. The banks have a layered green felt-paper edge with a thin corrugated-card rim. Curled-paper trees frame the upper corners, with paper flowers, grass tufts and paper rocks in the lower corners. There is a peach dawn sky with paper clouds and the sun at the upper left. Zoomed at 4x, the fruit are the same ribbed round red paper fruit on short twig stems used in the passed stage-line-island1 and stage-cave-island1.r2. They are fruit, not bells, and there are no footprints, characters or text. The material, palette and tree design match the passed island-1 stages, with very little stitching. Minor and not failing: the fruit stems are a little longer than in the line stage, but they are the same fruit design used in cave.r2."
+        }
+      ]
     },
     {
       "id": "stage-cave-island1",
       "batch": "F",
-      "file": "F/stage-cave-island1.png",
+      "file": "F/stage-cave-island1.r2.png",
       "canonical_file": "F/stage-cave-island1.png",
       "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
@@ -1690,9 +1951,42 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (landscape 1536x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A game activity stage, camera slightly above eye level, the playing area in the center clearly empty and uncluttered so objects can be placed on it later, scenery framing the left and right edges, dawn light. No characters, no text. STAGE: the mouth of a friendly paper cave with soft echo rings made of layered paper arcs inside, an empty flat rock in front",
-      "attempts": 1,
-      "verdict": "unjudged",
-      "judgements": []
+      "attempts": 2,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/stage-cave-island1.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": false,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Regenerate stage-cave-island1 as its own landscape 1536x1024 opaque stage scene: 'the mouth of a friendly paper cave with soft echo rings made of layered paper arcs inside, an empty flat rock in front, meadow and curled-paper trees with small round red fruit framing the left and right edges, dawn light' with no footprints.",
+          "note": "The file has the wrong content and format. It is a pair of pink paper footprints on a transparent 1254x1254 square, the same subject as prop-footprint and the earlier bad prop-stamp, not a cave stage. The brief needs a landscape opaque stage with a cave mouth, layered paper echo arcs and an empty flat rock. The material is fine paper and the alpha is clean (51.8% transparent, border 0%, margins about 4-7%), so it fails only on match. This looks like another misfiled footprint output."
+        },
+        {
+          "judge_file": "batch7-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "F/stage-cave-island1.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "The content is now correct. It is a cave stage, not footprints. The file is an opaque RGB 1536x1024 landscape with no alpha channel, as a stage should be. A friendly cave mouth is built from rounded tan paper boulders under a grassy paper hill. Inside, nested layered paper arcs run from teal to deep blue and read as the soft echo rings. In front, a large empty flat sandstone slab fills the centre as the playing area. Curled-paper trees frame the left and right edges and carry round red segmented fruit with leaves, matching ref-island1; there are no bells. Paper flowers fill the corners. The sky is a peach-to-pink dawn sky with a sun in the upper left and cut-paper clouds, and the camera sits slightly above eye level. The material is matte paper and card with visible layer edges and no gloss. There is no text and no characters. The fruit are a bit larger than 'small', the same as on the passed stage-line-island1."
+        }
+      ]
     },
     {
       "id": "stage-book-island1",
@@ -1833,7 +2127,7 @@
     {
       "id": "prop-stamp",
       "batch": "G",
-      "file": "G/prop-stamp.png",
+      "file": "G/prop-stamp.r2.png",
       "canonical_file": "G/prop-stamp.png",
       "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
@@ -1843,8 +2137,8 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A round wooden-handled paper stamp with a blank round coral face, standing upright. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
-      "attempts": 1,
-      "verdict": "fail",
+      "attempts": 2,
+      "verdict": "pass",
       "judgements": [
         {
           "judge_file": "batch4-r1.json",
@@ -1861,6 +2155,22 @@
           },
           "fix": "Regenerate prop-stamp as its own image: 'A single round rubber-stamp shape made of paper: a chunky rounded wooden-look cardstock handle on top of a round coral paper base whose blank face is turned slightly toward the viewer, standing upright; no footprints, no other objects.'",
           "note": "The file has the wrong content. It is a second pair of pink paper footprints (a different file hash from prop-footprint.png, but the same subject), not a stamp with a wooden handle and a coral face. The material and alpha are fine: 57.9% transparent, 38.9% opaque, 3.2% partial, border 0%, margins L7.2 T6.7 R7.8 B3.3%. It fails only because it does not match its brief."
+        },
+        {
+          "judge_file": "batch5-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/prop-stamp.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This is now a stamp, not footprints. A chunky round wooden-look handle made of layered tan/orange cardstock bands sits on a collar above a thick round coral paper base, standing upright. The blank coral face is turned slightly toward the viewer. The material is matte layered paper with visible cut edges. Alpha: 59.2% transparent, border max alpha 1, margins L14.0 T3.9 R15.5 B2.4%. The bottom margin is tight, but the base and the contact shadow are not cropped."
         }
       ]
     },
@@ -1899,11 +2209,164 @@
       ]
     },
     {
+      "id": "prop-snail",
+      "batch": "G",
+      "file": "G/prop-snail.png",
+      "canonical_file": "G/prop-snail.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small friendly paper snail with a curled spiral shell of layered orange and cream paper strips, soft green body, two short antennae with round tips, simple dot eyes, crawling to the right, side view. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch9-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/prop-snail.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This is exactly the brief: one small friendly snail in side view, crawling to the right. Its spiral shell is made of layered orange and cream paper strips, it has a soft lime-green layered felt-paper body, and it has two short antennae with round disc tips. The face is a simple dot eye, a small curved smile and a pink cheek disc, all cut-paper, with no realistic eye and no teeth, which the style allows. It is matte felt or paper with a faint edge stitch only, the same material as prop-star and prop-footprint. It is a generic paper snail and does not resemble a known brand character. The alpha is clean: 1254x1254, 58.1% transparent, semi-transparent pixels 5.1% of visible, and border alpha 1. The bbox margins are L8.5 T19.0 R6.2 B15.7%, so nothing is cropped, and the wide shape explains the larger top and bottom margins. Zoomed at 2x on both teal and white, the antennae tips and tail edge show no halo or fringe. There is only a soft contact shadow."
+        }
+      ]
+    },
+    {
+      "id": "prop-flower",
+      "batch": "G",
+      "file": "G/prop-flower.png",
+      "canonical_file": "G/prop-flower.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small paper flower: five rounded coral-pink petals around a round yellow center, on a short curled green paper stem with two leaves, standing upright. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch9-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/prop-flower.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This matches the brief: five rounded coral-pink petals around a round raised yellow centre disc, on a short curled green paper stem with two leaves, standing upright. The petals are thick felt card with pressed vein creases and a slightly lighter cut edge. It is the same flower family as the paper flowers on the island-1 stages, so it sits well with the passed props. There is no face, no text, and it is a generic design. The alpha is clean: 62.8% transparent, semi-transparent pixels 4.1% of visible, and border alpha 1. The margins are L13.2 T4.9 R15.2 B4.8%. Those are tight at the top and bottom but not cropped, and the scale is close to prop-star (5-6.5%). Zoomed at 2x on teal, the light rim on the left petal is the paper's own cut edge inside the opaque area, not a matte halo. On white, the leaves show no dark fringe."
+        }
+      ]
+    },
+    {
+      "id": "prop-grass",
+      "batch": "G",
+      "file": "G/prop-grass.png",
+      "canonical_file": "G/prop-grass.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small tuft of grass made of seven or eight curled and folded green paper blades of different heights, standing upright on the ground. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "unjudged",
+      "judgements": []
+    },
+    {
+      "id": "prop-sun",
+      "batch": "G",
+      "file": "G/prop-sun.png",
+      "canonical_file": "G/prop-sun.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One round paper sun: a warm yellow-orange disc with a ring of short rounded folded paper rays, gentle smile and dot eyes, facing the viewer, floating. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch9-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/prop-sun.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "This matches the brief: a warm yellow felt-paper disc with an orange rim, facing the viewer. Around it is a ring of 16 short rounded rays in alternating yellow and orange, each folded down the centre with a visible crease. The face is two brown dot eyes, a small curved smile and pink cheek discs, all flat cut-paper, with no realistic eyes or teeth, which is within the style. The only shadow is a faint soft floating shadow below. The material and stitch level match prop-star. It is a generic smiling paper sun and does not resemble any brand mascot. The alpha is clean: 46.3% transparent, semi-transparent pixels 3.6% of visible, and border alpha 1. The margins are L5.5 T3.0 R6.1 B8.5%, so the top ray clears the edge, and the scale is close to prop-star. Zoomed at 2x on teal and white, the ray tips and the gaps between rays are clean, with no halo or fringe."
+        }
+      ]
+    },
+    {
+      "id": "prop-butterfly",
+      "batch": "G",
+      "file": "G/prop-butterfly.png",
+      "canonical_file": "G/prop-butterfly.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. One small paper butterfly with four rounded wings of layered sky-blue and lemon-yellow paper, tiny dark body, two short curled antennae, wings half open, seen from the front. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "unjudged",
+      "judgements": []
+    },
+    {
+      "id": "prop-bookmound",
+      "batch": "G",
+      "file": "G/prop-bookmound.png",
+      "canonical_file": "G/prop-bookmound.png",
+      "exists": true,
+      "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
+      "refs_attached": [
+        "ref/ref-pip.png",
+        "ref/ref-island1.png",
+        "ref/ref-props.png"
+      ],
+      "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. A small grassy hill made of layered green paper with a few closed paper books (blank covers, no text) half tucked into its slope, seen from the front. Transparent background (PNG with alpha), soft contact shadow only, centered, 8% margin. No text, no characters.",
+      "attempts": 1,
+      "verdict": "unjudged",
+      "judgements": []
+    },
+    {
       "id": "pip-eyes-closed",
       "batch": "G",
-      "file": "G/pip-eyes-closed.png",
+      "file": "G/pip-eyes-closed.r2.png",
       "canonical_file": "G/pip-eyes-closed.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -1911,16 +2374,49 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: standing relaxed, both eyes gently closed as curved lines (a blink), small smile",
-      "attempts": 1,
-      "verdict": "missing",
-      "judgements": []
+      "attempts": 2,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch6-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/pip-eyes-closed.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": false
+          },
+          "fix": "Re-cut the alpha of pip-eyes-closed with a hard threshold and defringe, or regenerate it, so that the red/pink glow around the gills and tail and the yellow-green glow above the shell are removed and only the clean paper silhouette remains.",
+          "note": "The content is correct for the brief. Pip stands relaxed in a front three-quarter view with his arms at his sides and both eyes closed as downward-curved dark lines, with a small closed smile. This fits Pip's face style and works as the blink frame. Identity matches: a green beanie with two cream stripes and a yellow shell, three gill fronds per side, a yellow sleeveless top, the compass pendant, navy cuffed shorts with toggles, and the tail. The material is matte paper/card with light seam lines, like the other poses. There is no text. However, the cut-out is not usable as a sprite. A large soft glow halo surrounds the gills and the tail: a saturated red outline plus a pink haze, and there is a yellow-green haze above the beanie shell. 20.1% of all pixels are semi-transparent (alpha 1-199), and their mean colour is reddish (RGB about 166,90,82). An approved pose has about 5%. Border max alpha 13, margins L9.3 T1.4 R13.6 B3.7%. On any light game background this halo would show as a red glow around Pip."
+        },
+        {
+          "judge_file": "batch7-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/pip-eyes-closed.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "The defringe worked on the visible result. Flattened on teal and on white, the silhouette is clean, with no red, pink or yellow-green halo around the gills, tail or shell. Alpha: 60.8% transparent (it was 40.2%), 0.0% semi-alpha (it was 20.1%; idle has 3.6%), border max alpha 0, margins L9.4 T2.3 R13.8 B4.3%. The gill tips and tail are intact, not eaten. The edge is now a hard binary cut, slightly aliased, but it looks fine at game scale. Caveat: 17.5% of the pixels have alpha 0 but still hold the old glow colour in RGB. Idle has 0% such pixels. A straight-alpha bilinear or mipmapped pipeline can bleed a faint red line at the edges. Zeroing RGB where alpha is 0 (or exporting premultiplied) would remove that risk. The content is correct: eyes closed as downward-curved lines and a small closed smile. Identity matches the reference: a green beanie with two cream stripes and a yellow shell, three pink gill fronds per side, a yellow sleeveless top, the compass pendant, navy cuffed shorts and the tail. The material is matte paper. Alignment with B/pip-pose-idle.png: the same canvas, the same pose and the same scale. The bbox is within 1-5 px of idle (idle x119-1079 y29-1194, this x118-1080 y29-1199). In the silhouette overlay the beanie, face, body and feet are within about 4 px, and the mask IoU is 0.922. The only differences are the gill fronds, which are angled slightly differently (the tips are off by up to about 10-15 px), and the feet, which are a few px lower. For a short blink this is acceptable. A face-patch composite onto idle would make the swap perfect."
+        }
+      ]
     },
     {
       "id": "pip-mouth-o",
       "batch": "G",
-      "file": "G/pip-mouth-o.png",
+      "file": "G/pip-mouth-o.r2.png",
       "canonical_file": "G/pip-mouth-o.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -1928,16 +2424,49 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: standing relaxed, mouth a small round open O as if saying \"oo\"",
-      "attempts": 1,
-      "verdict": "missing",
-      "judgements": []
+      "attempts": 2,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch7-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/pip-mouth-o.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": false,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Make the lip-sync frame from pip-pose-idle.png itself by compositing only this file's 'O' mouth patch (shifted by about -12 px x, +4 px y) onto the idle face, instead of swapping the whole regenerated sprite.",
+          "note": "The content is correct for the brief: the mouth is a small dark round 'O', the dot eyes are open and the cheeks are coral. Identity, the paper material and the no-text check are all fine, and the sprite is clean. Alpha: 56.6% transparent, 3.7% semi-alpha, border max alpha 1, margins L10.2 T2.1 R12.0 B3.7%, and there is no halo. It is not registered to idle, though. The whole figure sits about 12 px to the right, and the bbox differs (idle x119-1079 y29-1194, this x128-1102 y26-1206, so it is about 1.3% larger). The mask IoU with idle is 0.878, rising only to 0.906 at the best shift. The best region shifts are 12/-4 px for the head and 12/+10 px for the body. The gill fronds are also re-drawn: the right-side gills spread about 20 px further out and the angles differ. The arms and tail outline sit differently too. Swapping it in for lip-sync would make the whole body visibly jitter about 1% each mouth change, and the gills would twitch."
+        },
+        {
+          "judge_file": "batch8-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/pip-mouth-o.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Registration is fixed. Against B/pip-pose-idle.png the alpha mask IoU is 1.0000 and the bbox at alpha>127 is identical (x119-1079 y29-1194). Only 4,148 pixels differ by more than 8 in any channel, all inside x587-704 y481-542, so the body, gills, tail, beanie and eyes are pixel-identical to idle and there will be no jitter during lip-sync. The idle smile is fully erased. At 4x zoom the pink felt-paper fibre texture runs continuously across the patch area with no visible rectangle, seam, colour shift or smudge. The new mouth is a small dark-brown round 'oo' hole with a soft cut-paper rim and a slight inner shading. It sits centred between the eyes where the smile was, at a natural size for 'O'. It is still the same matte paper and has no halo, because the patch is interior to the face and the silhouette is unchanged."
+        }
+      ]
     },
     {
       "id": "pip-mouth-a",
       "batch": "G",
-      "file": "G/pip-mouth-a.png",
+      "file": "G/pip-mouth-a.r2.png",
       "canonical_file": "G/pip-mouth-a.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -1945,16 +2474,49 @@
         "ref/ref-props.png"
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: standing relaxed, mouth wide open as if saying \"ah\"",
-      "attempts": 1,
-      "verdict": "missing",
-      "judgements": []
+      "attempts": 2,
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch7-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/pip-mouth-a.png",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": false,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "Make the lip-sync frame from pip-pose-idle.png itself by compositing only this file's open 'ah' mouth patch (shifted by about -12 px x) onto the idle face, instead of swapping the whole regenerated sprite.",
+          "note": "The content is correct for the brief: a wide open 'ah' mouth with a dark inside and a pink tongue, no teeth, and dot eyes. Identity, the paper material and the no-text check are fine, and the sprite is clean. Alpha: 57.4% transparent, 4.4% semi-alpha, border max alpha 1, margins L10.2 T2.8 R13.0 B4.9%, and there is no halo. It is not registered to idle. The figure is shifted about 12-14 px to the right (the bbox is x128-1090 y35-1191, against idle x119-1079 y29-1194). The mask IoU is 0.908, rising to 0.934 at the best shift. The tail is drawn noticeably narrower, so idle's tail edge shows about 15-20 px outside it in the overlay. The gill fronds differ in angle by about 10-20 px. A whole-sprite swap during lip-sync would show a visible jump in the body, tail and gills."
+        },
+        {
+          "judge_file": "batch8-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/pip-mouth-a.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Registration is fixed. The alpha mask IoU against idle is 1.0000, the bbox is identical, and all 14,898 differing pixels lie inside x565-726 y450-574 (the mouth region only). The body, the tail (which r1 drew narrower) and the gills now match idle exactly. The old smile is fully erased, and at 4x zoom the felt texture is continuous around the patch with no seam or smudge. The new mouth is a wide open 'ah'. It is a rounded inverted-D cut-out with a dark-brown inside and a coral-pink tongue disc at the bottom, with no teeth, in the same cut-paper language as the cheeks. It is centred between the eyes and follows the face's slight tilt. It is large, but its top edge stays below the right eye and clear of both eyes and cheeks, which suits a peak 'ah' frame. There is no halo, and the silhouette is unchanged."
+        }
+      ]
     },
     {
       "id": "pip-mouth-e",
       "batch": "G",
-      "file": "G/pip-mouth-e.png",
+      "file": "G/pip-mouth-e.r2.png",
       "canonical_file": "G/pip-mouth-e.png",
-      "exists": false,
+      "exists": true,
       "tool": "chatgpt-web (Chrome, 로그인된 ChatGPT 이미지 생성)",
       "refs_attached": [
         "ref/ref-pip.png",
@@ -1963,8 +2525,25 @@
       ],
       "prompt": "Please create an image (square 1024x1024). Use the attached three images as the exact style, material, lighting and camera reference. STYLE: A handcrafted papercraft diorama world, rendered like a high-end stylized video game. Everything is made of thick matte colored paper, cardstock and corrugated cardboard: cut, folded, curled and glued by hand. Visible paper thickness on every edge (1-2 mm), soft fold creases, tiny imperfections, very few stitch details, less stitching (paper, not felt). No bells anywhere; trees carry small round fruit. No plastic, no clay, no metal, no glass, no glossy highlights. SHAPES: chunky, rounded, friendly. Nothing sharp. No rectangles except books. LIGHT: one warm sun from the upper left plus soft sky fill; crisp soft-edged contact shadows; gentle ambient occlusion in the folds; miniature tilt-shift feeling with shallow depth of field only in the far background. COLOR: saturated colored-paper palette, clean and bright, never muddy, never pastel-only. FACES: simple dot eyes, tiny mouth, round paper-sticker cheeks. No realistic eyes or teeth. NEVER include: any text, letters, numbers, logos, signatures, watermarks, UI, borders, humans, or anything resembling an existing game, cartoon or brand character. PIP, exactly the same character as in the attached reference (pink axolotl, three pairs of side gills, green beanie with two white stripes and a tiny yellow seashell on top, yellow sleeveless top, navy shorts, compass pendant, thick tail). Full body, front three-quarter view, same proportions and colors. No cardboard base. Transparent background (PNG with alpha), only a small soft contact shadow under the feet. Centered with 8% margin. POSE: standing relaxed, mouth wide flat smile showing no teeth as if saying \"ee\"",
       "attempts": 1,
-      "verdict": "missing",
-      "judgements": []
+      "verdict": "pass",
+      "judgements": [
+        {
+          "judge_file": "batch9-r1.json",
+          "judge": "claude-subagent-independent",
+          "attempt_file": "G/pip-mouth-e.r2.png",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true
+          },
+          "fix": "",
+          "note": "Registration is exact. Against B/pip-pose-idle.png the alpha mask IoU at alpha>127 is 1.0000. Only 3,677 pixels differ by more than 8 in any channel, and all of them lie inside x566-727 y481-542, the mouth region only. The bbox, gills, beanie, eyes, cheeks, vest, compass and tail are pixel-identical to idle, so there will be no jitter during lip-sync. The idle U-shaped smile is fully erased. At about 4x zoom, the pink felt fibre texture runs continuously across the patch, with no rectangle, seam, colour shift or smudge. The new mouth is a wider, nearly flat dark-brown cut-paper strip with rounded ends and a very slight upturn, and it shows no teeth. It reads as an 'ee' spread next to the idle smile, and it sits centred between the eyes at the same height. The silhouette is unchanged, so there is no edge risk (semi-transparent share 4.7% of visible pixels, the same as idle; border alpha 0)."
+        }
+      ]
     }
   ]
 }
