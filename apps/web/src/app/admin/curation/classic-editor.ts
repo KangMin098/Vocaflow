@@ -13,6 +13,7 @@ export type ClassicDraft = {
   hook: string
   entryEnd?: number
   units: ClassicRewriteUnit[]
+  checks?: Record<number, SceneCheck>
   placements: { chapterIndex: number; pageNumber: number; unit: number; after: number; reveal: string }[]
 }
 
@@ -89,4 +90,63 @@ export function placementError(source: ClassicSource, draft: ClassicDraft): stri
     lastAfter = p.after
   }
   return null
+}
+
+export type SceneCheck = {
+  quote: string
+  speaker: string
+  cause: string
+  suspense: string
+  pictures: Record<number, string>
+  conflict: boolean
+  confirmed?: string
+}
+
+export function sceneNotes(d: ClassicDraft, i: number): SceneCheck {
+  const c = d.checks?.[i]
+  const text = (s: unknown) => typeof s === 'string' ? s : ''
+  return {
+    quote: text(c?.quote), speaker: text(c?.speaker), cause: text(c?.cause), suspense: text(c?.suspense),
+    pictures: Object.fromEntries(d.units[i]!.paragraphs.map((_, n) => [n, text(c?.pictures?.[n])])),
+    conflict: c?.conflict !== false, confirmed: text(c?.confirmed),
+  }
+}
+
+export function sceneIssue(original: string[], d: ClassicDraft, i: number): string | null {
+  const u = d.units[i]!
+  const c = sceneNotes(d, i)
+  const quote = c.quote.trim()
+  if (quote.length < 3 || !original.slice(u.first_paragraph, u.last_paragraph + 1).some(p => p.includes(quote)))
+    return '이 회차 원문에서 화자나 행동을 확인할 수 있는 구절을 그대로 옮기세요.'
+  const notes = [c.speaker, c.cause, c.suspense].map(s => s.trim())
+  if (notes.some(s => !s) || new Set(notes).size !== notes.length)
+    return '화자와 시점, 행동의 이유, 다음 장면을 궁금하게 하는 단서를 각각 적으세요.'
+  for (const p of d.placements.filter(p => p.unit === i)) {
+    if (!c.pictures[p.after]?.trim()) return (p.after + 1) + '번째 문단의 실제 그림에서 인물·동작이나 사물을 확인하세요.'
+    if (!p.reveal?.trim() || !u.paragraphs[p.after]?.includes(p.reveal))
+      return (p.after + 1) + '번째 문단에 있는 공개 문구를 지정하세요.'
+  }
+  if (c.conflict) return '원작과 그림, 제목, 앞뒤 장면이 일치하는지 확인하세요.'
+  return null
+}
+
+// 편집 확인의 유효 범위. 독립 승인이나 권리 판정을 대신하지 않는다.
+export async function sceneStamp(d: ClassicDraft, i: number): Promise<string> {
+  const c = sceneNotes(d, i)
+  const payload = [d.bookId, d.sourceHash, d.title, d.hook, d.entryEnd, i, d.units[i],
+    d.units[i - 1]?.paragraphs.at(-1), d.units[i + 1]?.paragraphs[0],
+    d.placements.filter(p => p.unit === i), { ...c, confirmed: undefined }]
+  const bytes = new TextEncoder().encode(JSON.stringify(payload))
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('')
+}
+
+export async function pendingScenes(source: ClassicSource, d: ClassicDraft) {
+  const original = source.chapters.flatMap(ch => ch.paragraphs)
+  const issues = await Promise.all(d.units.map(async (_, i) => {
+    const issue = sceneIssue(original, d, i)
+    if (issue) return issue
+    return d.checks?.[i]?.confirmed === await sceneStamp(d, i) ? null : '현재 본문과 앞뒤 장면을 다시 확인하세요.'
+  }))
+  return issues.flatMap((issue, index) => issue ? [{ index, issue }] : [])
 }
