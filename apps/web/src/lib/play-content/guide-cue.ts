@@ -34,6 +34,7 @@ export const GUIDE_CUES = {
   'same-different': { en: 'Same or different?', ko: '같은지 다른지 골라요.' },
   'tap-listen': { en: 'Tap and listen.', ko: '눌러서 들어요.' },
   color: { en: 'Color it.', ko: '색칠해요.' },
+  'well-done': { en: 'Well done!', ko: '잘했어요!' },
 } as const satisfies Record<string, { en: string; ko: string }>
 
 export type GuideCueId = keyof typeof GUIDE_CUES
@@ -87,6 +88,14 @@ export function startCueSrc(activity: KidsActivity, lookup: CueClipLookup = defa
  * 귀 단추(아이가 직접 누른 다시 듣기). 영어 한마디 녹음이 있으면 그것, 없으면 기존 한국어 안내 녹음을 도움으로 들려준다.
  * 자동 재생이 아니라 아이가 고른 도움이므로 기존 녹음을 지운 채 무음으로 두지 않는다.
  */
+/**
+ * 활동이 아닌 자리(평가 시작·끝, 공간 열기)의 자동 재생. 영어 한마디 녹음이 있을 때만 그것, 없으면 null(조용히).
+ * 그 자리의 한국어 녹음은 귀 단추에만 남긴다.
+ */
+export function autoCueSrc(id: GuideCueId, lookup: CueClipLookup = defaultLookup): string | null {
+  return lookup(`cue/${id}`)
+}
+
 export function replayCueSrc(activity: KidsActivity, lookup: CueClipLookup = defaultLookup): string {
   return lookup(`cue/${CUE_OF_KIND[activity.kind]}`) ?? activity.instructionAudio
 }

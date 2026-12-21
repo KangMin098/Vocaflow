@@ -24,6 +24,7 @@ import { PlayMagazine } from './PlayMagazine'
 import { PlayFriendsBook } from './PlayFriendsBook'
 import type { PlayStory } from '@/lib/play-content/stories'
 import { playTransition } from './play-view-transition'
+import { autoCueSrc } from '@/lib/play-content/guide-cue'
 
 export interface PlayExpansionBindings {
   childId: string
@@ -78,11 +79,11 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
   const pending=useRef(false), mounted=useRef(true), epoch=useRef(0)
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
   useEffect(()=>setPraise(bindings.state.praise),[bindings.state.praise])
-  function open(kind:PlaySpaceKind){if(!canFree)return;epoch.current++;stop();setSpace(kind);play(audio(`space-${kind}`));visit('space_open')}
+  function open(kind:PlaySpaceKind){if(!canFree)return;epoch.current++;stop();setSpace(kind);visit('space_open')}
   function close(){epoch.current++;stop();setSpace(null);setMap(false);setAssessment(null);setError(false);setUnitPreview(null);setMagazine(false);setFriends(false)}
   async function assess(kind:'placement'|'promotion',levelId?:string){
     if(pending.current)return;const generation=epoch.current;pending.current=true;setBusy(true);setError(false)
-    try {const next=await bindings.onLoadAssessment(kind,levelId);if(!mounted.current||generation!==epoch.current)return;if(!next)throw new Error('Assessment unavailable');stop();setAssessment(next);setMap(false);play(audio(kind));visit('assessment_open')}
+    try {const next=await bindings.onLoadAssessment(kind,levelId);if(!mounted.current||generation!==epoch.current)return;if(!next)throw new Error('Assessment unavailable');stop();setAssessment(next);setMap(false);{const cue=autoCueSrc('listen-tap');if(cue)play(cue)};visit('assessment_open')}
     catch{if(mounted.current&&generation===epoch.current)setError(true)}finally{pending.current=false;if(mounted.current)setBusy(false)}
   }
   const current=bindings.islands.flatMap(i=>i.levels).find(l=>l.unitIds.includes(bindings.currentUnitId??''))
@@ -148,6 +149,6 @@ export function PlayAssessmentView({childId,assessment,onSubmit,onClose,play,sto
   const sending=useRef(false),picked=useRef<string|null>(null),live=useRef(true)
   useEffect(()=>{live.current=true;try{const saved=JSON.parse(sessionStorage.getItem(key)??'[]') as QuizAnswer[];if(Array.isArray(saved)&&saved.length<5&&saved.every((a,i)=>a.questionId===assessment.quiz.questions[i].id&&assessment.quiz.questions[i].choices.some(w=>w.word===a.choiceWord)))setAnswers(saved)}catch{/* A denied cache never changes server grading. */}return()=>{live.current=false}},[key,assessment.quiz])
   const question=assessment.quiz.questions[answers.length]
-  async function next(){if(sending.current||!picked.current)return;const result=[...answers,{questionId:question.id,choiceWord:picked.current}];if(result.length<5){try{sessionStorage.setItem(key,JSON.stringify(result))}catch{/* Session-only fallback. */}setAnswers(result);setSelected(null);picked.current=null;play(assessment.quiz.questions[result.length].promptAudio);return}sending.current=true;setBusy(true);setError(false);try{await onSubmit(assessment.id,result);if(!live.current)return;try{sessionStorage.removeItem(key)}catch{/* Server receipt is authoritative. */}setDone(true);stop();play(audio('assessment-done'));router.refresh()}catch{if(live.current)setError(true)}finally{sending.current=false;if(live.current)setBusy(false)}}
+  async function next(){if(sending.current||!picked.current)return;const result=[...answers,{questionId:question.id,choiceWord:picked.current}];if(result.length<5){try{sessionStorage.setItem(key,JSON.stringify(result))}catch{/* Session-only fallback. */}setAnswers(result);setSelected(null);picked.current=null;play(assessment.quiz.questions[result.length].promptAudio);return}sending.current=true;setBusy(true);setError(false);try{await onSubmit(assessment.id,result);if(!live.current)return;try{sessionStorage.removeItem(key)}catch{/* Server receipt is authoritative. */}setDone(true);stop();{const cue=autoCueSrc('well-done');if(cue)play(cue)}router.refresh()}catch{if(live.current)setError(true)}finally{sending.current=false;if(live.current)setBusy(false)}}
   return <Sheet label={assessment.kind==='placement'?'처음 소리 여행':'레벨 소리 찾기'} onClose={onClose}><div className="play-assessment">{done?<><Heart size={100}/><button className="kids-button" aria-label="소리 여행 홈으로" onClick={onClose}><Home size={46}/></button></>:!begun?<button className="kids-button kids-start" aria-label="평가 소리 듣기 시작" onClick={()=>{stop();setBegun(true);play(question.promptAudio)}}><Play size={65}/></button>:<><div className="kids-progress">{assessment.quiz.questions.map((q,i)=><span key={q.id} data-active={i===answers.length} data-done={i<answers.length}/>)}</div><button className="kids-button" aria-label="평가 소리 다시 듣기" onClick={()=>play(question.promptAudio)}><Ear size={55}/></button><div className="kids-choices">{question.choices.map(word=><button className="kids-answer" key={word.word} aria-label={word.ko} aria-pressed={selected===word.word} disabled={selected!==null||busy} onClick={()=>{if(picked.current!==null)return;picked.current=word.word;setSelected(word.word)}}><KidsFigure word={word} quiz size={145}/></button>)}</div>{selected&&<button className="kids-button kids-next" aria-label={error?'평가 응답 다시 저장':'다음 평가 소리'} disabled={busy} onClick={()=>void next()}><ArrowRight size={44}/></button>}{error&&<span className="kids-sr" role="alert">저장하지 못했어요. 같은 응답을 다시 보내요.</span>}</>}{audioRecovery}</div></Sheet>
 }

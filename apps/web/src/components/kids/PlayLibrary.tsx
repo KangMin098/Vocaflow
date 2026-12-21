@@ -15,6 +15,7 @@ import { PlayOriginalBooks } from './PlayOriginalBooks'
 import type { PlayOriginalBook } from '@/lib/play-content/original-books'
 import { track } from '@/lib/analytics/client'
 import './play-read-aloud.css'
+import { startCueSrc } from '@/lib/play-content/guide-cue'
 
 export interface PlayLibraryBook {
   courseId: string
@@ -52,7 +53,7 @@ export function PlayLibrary({ books, originals = [], canRead, play, stop, onClos
         {playingAudio !== undefined && <button className="kids-button" aria-label="잠자리 이야기: 어둡게 하고 끝까지 읽어 주기" aria-pressed={mode === 'bedtime'} onClick={() => { stop(); setMode('bedtime'); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><Moon size={38} /><span>잠자리</span></button>}
       </div>
       {expansion&&<><div className="play-library-search"><button className="kids-button" aria-label="모든 그림책 보기" aria-pressed={!favoriteOnly} onClick={()=>{setFavoriteOnly(false);setTopic(null)}}><BookOpen/></button><button className="kids-button" aria-label="즐겨찾는 그림책 보기" aria-pressed={favoriteOnly} onClick={()=>setFavoriteOnly(!favoriteOnly)}><Heart fill={favoriteOnly?'currentColor':'none'}/></button><label><Search aria-hidden="true"/><span className="kids-sr">그림책 낱말 검색</span><input value={query} onChange={event=>setQuery(event.target.value)} aria-label="그림책 낱말 검색"/></label></div><div className="play-library-topics" role="group" aria-label="그림 주제로 찾기">{topics.map(word=><button className="kids-button" key={word.word} aria-label={`${word.ko} 그림책 찾기`} aria-pressed={topic===word.word} onClick={()=>{setTopic(topic===word.word?null:word.word);play(word.audio)}}><KidsFigure word={word} size={54}/></button>)}</div></>}
-      <div className="kids-library-shelves" role="group" aria-label="다시 만나는 그림책">{visible.map(book => <div className="play-library-entry" key={`${book.courseId}:${book.revision}`} data-book={identity(book)}><button type="button" className="kids-button kids-library-book" disabled={!canRead} aria-label={`${book.activity.pages[0].imageAlt} 그림책 읽기`} onClick={() => { stop(); setSelected(book); play(book.activity.instructionAudio) }}>
+      <div className="kids-library-shelves" role="group" aria-label="다시 만나는 그림책">{visible.map(book => <div className="play-library-entry" key={`${book.courseId}:${book.revision}`} data-book={identity(book)}><button type="button" className="kids-button kids-library-book" disabled={!canRead} aria-label={`${book.activity.pages[0].imageAlt} 그림책 읽기`} onClick={() => { stop(); setSelected(book); const cue = startCueSrc(book.activity); if (cue) play(cue) }}>
         {!failedCovers.includes(book.courseId) ? <>
           {/* The published page artwork identifies this exact book, not decorative stock art. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}

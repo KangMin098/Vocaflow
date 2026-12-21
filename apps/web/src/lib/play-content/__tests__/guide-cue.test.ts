@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/guide-cue.test.ts
 import { describe, expect, it } from 'vitest'
 import type { KidsActivity, KidsWord } from '@/components/kids/contracts'
-import { CUE_OF_KIND, GUIDE_CUES, guideCueOf, replayCueSrc, startCueSrc } from '../guide-cue'
+import { autoCueSrc, CUE_OF_KIND, GUIDE_CUES, guideCueOf, replayCueSrc, startCueSrc } from '../guide-cue'
 
 const KO = '/kids/media/curriculum/listen.wav'
 const sun: KidsWord = { word: 'sun', audio: '/kids/media/curriculum/sun.wav' } as KidsWord
@@ -53,5 +53,14 @@ describe('guideCueOf', () => {
       expect(cue.ko).toMatch(/[가-힣]/)
     }
     expect(Object.values(CUE_OF_KIND).every(id => id in GUIDE_CUES)).toBe(true)
+  })
+})
+
+describe('autoCueSrc — 평가 시작·끝 같은 활동 밖 자리', () => {
+  it('영어 한마디 녹음이 있을 때만 그것', () => {
+    expect(autoCueSrc('well-done', id => id === 'cue/well-done' ? '/done.wav' : null)).toBe('/done.wav')
+  })
+  it('없으면 null — 한국어 자동 재생으로 돌아가지 않는다', () => {
+    expect(autoCueSrc('listen-tap', none)).toBeNull()
   })
 })
