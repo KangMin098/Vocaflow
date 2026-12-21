@@ -29,7 +29,7 @@ function guideActions(childId: string): GuideHomeActions {
 /** 홈 스냅샷 + 데이터 입구(웹: 서버 액션 · 패드 앱: HTTP) → 같은 Play 홈 화면. */
 export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCommands }) {
   const childId = data.selectedProfileId
-  // 예산 15분이라 어제 미룬 오늘의 책 — 오늘 홈의 첫 순서(§5.2).
+  // 홈 첫 순서의 오늘의 책 — 구간 다·라, 또는 가·나에서 마지막 활동을 내일로 넘기는 날(PLAY_METHOD_ALIGNMENT_DESIGN §3.2).
   const todayBook = data.mode === 'curriculum' && data.todayBook ? data.todayBook : null
   const actions = useMemo(() => childId ? guideActions(childId) : null, [childId])
   const [readVersion, setReadVersion] = useState(0)
@@ -39,7 +39,7 @@ export function PlayHomeView({ data, port }: { data: PlayHomeData; port: PlayCom
   const home = <>{guide}<KidsHome key={childId ?? 'none'} {...bindHome(data, port)} /></>
   if (!todayBook) return home
   return <>
-    <div ref={todaySlot} className="kids-today-book-first" data-slot="next-day-first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
+    <div ref={todaySlot} className="kids-today-book-first" data-slot="first" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
       <PlayTodayBook key={childId} childId={childId} pick={todayBook} onRecord={childId ? (bookId, mode, responses) => recordTodayBookRead(childId, bookId, mode, responses).then(result => {
         setReadVersion(n => n + 1)
         return result

@@ -11,6 +11,7 @@ import { PlayGuardianMission } from './PlayMission'
 import { PlayGuardianExport } from './PlayGuardianExport'
 import type { KidsRewardsState } from '@/app/kids/_data/rewards'
 import { SKILLS, type Skill } from '@/lib/play-content/growth'
+import { stageLabelKo } from '@/lib/play-content/stages'
 
 export type KidsB5Interaction = 'room_open' | 'room_buy' | 'room_equip' | 'guardian_report' | 'guardian_limit'
 export interface KidsGuardianProps {
@@ -52,11 +53,14 @@ function guardianGuideActions(childId: string): GuardianGuideActions {
   return found
 }
 
+/** 보호자가 고른 예산(라디오 선택값). 구간 기본으로 도는 중이면 null — 고르기 전까지 아무 칸도 고르지 않은 상태(§3.2). */
+const chosenLimit = (state: KidsRewardsState | null | undefined): 15 | 30 | 45 | null => state?.available ? state.timeBudget.budgetSource === 'stage' ? null : state.timeBudget.limitMinutes : null
+
 export function KidsGuardian(props: KidsGuardianProps) { return <GuardianPanel key={props.profileId} {...props} /> }
 function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, onChange, onInteraction, selfWeek }: KidsGuardianProps) {
   const [snapshot, setSnapshot] = useState(state)
   const [period, setPeriod] = useState<'today' | 'lastWeek'>('today')
-  const [limit, setLimit] = useState<15 | 30 | 45 | null>(state?.available ? state.timeBudget.limitMinutes : null)
+  const [limit, setLimit] = useState<15 | 30 | 45 | null>(chosenLimit(state))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -64,7 +68,7 @@ function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, on
   const dirtyLimit = useRef(false)
   const mounted = useRef(true)
   useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
-  useEffect(() => { setSnapshot(state); if (!dirtyLimit.current) setLimit(state?.available ? state.timeBudget.limitMinutes : null) }, [state])
+  useEffect(() => { setSnapshot(state); if (!dirtyLimit.current) setLimit(chosenLimit(state)) }, [state])
   async function update(kind: 'limit' | 'reload'): Promise<KidsRewardsState | null> {
     if (sending.current || (kind === 'reload' && !onReload) || (kind === 'limit' && limit === null)) return null
     sending.current = true; setBusy(true); setError(false); setSaved(false)
@@ -73,7 +77,7 @@ function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, on
       if (!mounted.current) return null
       if (!next.available) throw new Error('Unavailable receipt')
       if (kind === 'limit') dirtyLimit.current = false
-      setSnapshot(next); if (!dirtyLimit.current) setLimit(next.timeBudget.limitMinutes); onChange?.(next)
+      setSnapshot(next); if (!dirtyLimit.current) setLimit(chosenLimit(next)); onChange?.(next)
       if (kind === 'limit') { setSaved(true); onInteraction?.('guardian_limit') }
       return next
     } catch { if (mounted.current && (kind === 'limit' || !snapshot?.available)) setError(true); return null }
@@ -112,9 +116,10 @@ function GuardianPanel({ profileId, profileName, state, onSetLimit, onReload, on
     <p className="kids-guardian-note">화면이 보이고 최근 조작한 구간을 최대 30초씩 기록한 이용 시간 추정치예요. 보호자 화면·백그라운드·오래 멈춘 구간은 제외하며, 이전 이용 시간은 채우지 않아요.</p>
     <details className="kids-guardian-upcoming"><summary>지금과 다음에 만날 낱말</summary><h4>지금 만나는 낱말</h4><WordList words={report.currentWords} empty="현재 준비된 낱말이 없어요." /><h4>다음에 만날 낱말</h4><WordList words={report.nextWords} empty="다음 낱말은 아직 없어요." /></details>
     <form className="kids-guardian-settings" onSubmit={event => { event.preventDefault(); void update('limit') }}>
-      <h4><Settings2 aria-hidden="true" />하루 사용 시간</h4><p>시간이 되어도 하던 활동과 오늘 코스는 마칠 수 있어요.</p>
+      <h4><Settings2 aria-hidden="true" />하루 사용 시간</h4><p className="break-keep">{snapshot.timeBudget.dayOrder === 'book-first' ? '책을 먼저 읽고 남은 시간만큼 코스를 해요. 남은 코스는 다음 날 이어서 해요.' : '시간이 되어도 하던 활동과 오늘 코스는 마칠 수 있어요. 시간이 모자라는 날은 코스 마지막 활동을 다음 날로 넘기고 책을 읽어요.'}</p>
+      {snapshot.timeBudget.budgetSource === 'stage' && snapshot.timeBudget.stage && <p className="break-keep" data-testid="guardian-stage-budget">지금은 {stageLabelKo(snapshot.timeBudget.stage)} 구간의 권장 시간 하루 {snapshot.timeBudget.planMinutes}분으로 해요. 시간을 고르면 고른 값을 써요.</p>}
       <fieldset disabled={busy}><legend className="kids-sr">하루 사용 시간 선택</legend>{([15, 30, 45] as const).map(minutes => <label key={minutes}><input type="radio" name="kids-daily-limit" checked={limit === minutes} value={minutes} onChange={() => { dirtyLimit.current = true; setLimit(minutes); setSaved(false) }} /><span>{minutes}분</span></label>)}</fieldset>
-      <button className="kids-guardian-action" type="submit" disabled={busy || limit === null || limit === snapshot.timeBudget.limitMinutes}>{busy ? '저장 중…' : '사용 시간 저장'}</button>
+      <button className="kids-guardian-action" type="submit" disabled={busy || limit === null || limit === chosenLimit(snapshot)}>{busy ? '저장 중…' : '사용 시간 저장'}</button>
       {saved && <p role="status">하루 {snapshot.timeBudget.limitMinutes}분으로 저장했어요.</p>}
       {error && <p role="alert">저장하지 못했어요. 선택한 시간으로 다시 시도해 주세요.</p>}
     </form>

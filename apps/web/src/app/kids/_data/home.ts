@@ -55,7 +55,7 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
     mode: 'curriculum', ...base, availability, curriculum, books, originals, expansion, review, rewardsEnabled,
     growth: hub.growth, recallCorrect: hub.recallCorrect,
     rewards: rewardsEnabled && child ? await loadKidsRewards(child) : undefined,
-    // 예산 15분: 어제 코스 뒤 못 읽은 오늘의 책을 오늘 첫 순서로(§5.2). 실패해도 홈은 연다.
+    // 오늘의 책 홈 첫 순서(§3.2 하루 순서). 실패해도 홈은 연다.
     todayBook: child && curriculum && curriculum.status !== 'unavailable' ? await loadTodayBookFor('home', child, now).catch(() => null) : null,
   }
 }

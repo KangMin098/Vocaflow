@@ -5,6 +5,8 @@ import { kstDate, type CurriculumProgress, type CurriculumQuizReceipt, type Kids
 import { projectGuardianNotifications, unavailableGuardianNotifications, type GuardianNotificationFeed } from './guardian-notifications'
 import { projectPlayMission, type PlayMission } from './missions'
 import { MOTTO_SKILLS, type MottoSkill } from '@/lib/play-content/motto'
+import { STAGE_INFO, type DayOrder, type PlayStage } from '@/lib/play-content/stages'
+import { dayBudget, mayContinueCourse, planDay, type DayBudget } from '@/lib/play-content/day-plan'
 
 export const ROOM_ITEMS = [
   { id: 'shell-seat', title: '조개 의자', slot: 'seat', price: 3 },
@@ -17,12 +19,12 @@ export interface KidsCourseStart { course_id: string; revision: string; started_
 export interface KidsBookReceipt { read_id: string; course_id: string; revision: string; book_id: string; page_count: number; page_receipts: { page: number; at: string }[]; opened_at: string; completed_at: string | null }
 export interface KidsPurchaseReceipt { item_id: string; price: number; purchased_at: string }
 export interface KidsUsageReceipt { session_id: string; sequence: number; active: boolean; received_at: string; interval_start: string | null; interval_end: string | null }
-export interface KidsGuardianSettings { daily_limit: DailyLimit; equipped: Partial<Record<RoomSlot, string>> }
-export interface KidsTimeBudget { limitMinutes: DailyLimit; usedSeconds: number; remainingSeconds: number; limitReached: boolean; mayStartCourse: boolean; mayContinueCourse: boolean; mayStartFreeActivity: boolean; /** 오늘의 책(PLAY_MOTTO_DESIGN §5.2)은 코스 책 칸처럼 자유 활동 시간 문에서 면제 — 하루의 정식 순서다. */ mayStartTodayBook?: boolean }
+export interface KidsGuardianSettings { daily_limit: DailyLimit; equipped: Partial<Record<RoomSlot, string>>; /** 보호자가 직접 고른 예산인가(마이그레이션 20261221100000). 옛 DB 에는 없다. */ daily_limit_chosen?: boolean | null }
+export interface KidsTimeBudget { limitMinutes: DailyLimit; usedSeconds: number; remainingSeconds: number; limitReached: boolean; mayStartCourse: boolean; mayContinueCourse: boolean; mayStartFreeActivity: boolean; /** 오늘의 책(PLAY_MOTTO_DESIGN §5.2)은 코스 책 칸처럼 자유 활동 시간 문에서 면제 — 하루의 정식 순서다. */ mayStartTodayBook?: boolean; /** 앱이 쓰는 하루 예산(분, PLAY_METHOD_ALIGNMENT_DESIGN §3.2) — limitMinutes(서버 값)보다 길지 않다. 없으면 limitMinutes. */ planMinutes?: number; /** planMinutes 의 출처 */ budgetSource?: DayBudget['source']; /** 지금 구간(모르면 없음) */ stage?: PlayStage; dayOrder?: DayOrder }
 export interface KidsReportPeriod { from: string; to: string; activeSeconds: number; completedCourses: number; finishedBooks: number; unitPasses: number; exposedWords: string[]; independentCorrectWords: string[]; /** §7.4 네 칸 — null = 아직 재지 않음(근거 출처 없음). */ motto?: Record<MottoSkill, number | null> }
 export interface KidsGuardianReport { today: KidsReportPeriod; lastWeek: KidsReportPeriod; month?: KidsReportPeriod; calendar?: { date: string; completedCourses: number; finishedBooks: number; activeSeconds: number }[]; bookReadCounts?: Record<string,number>; currentWords: string[]; nextWords: string[]; exposureOnly: true }
 export interface KidsRewardsState { available: boolean; earnedStars: number; spentStars: number; balance: number; purchasedItemIds: string[]; equipped: Partial<Record<RoomSlot, string>>; items: typeof ROOM_ITEMS; timeBudget: KidsTimeBudget; report: KidsGuardianReport; notifications?: GuardianNotificationFeed; mission?: PlayMission }
-export interface KidsRewardInput { courses: readonly KidsCourse[]; progress: readonly CurriculumProgress[]; quizzes: readonly CurriculumQuizReceipt[]; books: readonly KidsBookReceipt[]; purchases: readonly KidsPurchaseReceipt[]; usage: readonly KidsUsageReceipt[]; starts: readonly KidsCourseStart[]; settings: KidsGuardianSettings | null; curriculum: KidsCurriculumState; quizKeys: readonly { unitId: string; revision?: string; questions: readonly { id: string; answer: string }[] }[]; /** 「스스로」 근거 한 건씩(처음 듣고 이해·혼자 읽은 책·확인된 말·맞게 쓴 문장). 없으면 네 칸 모두 「아직 재지 않아요」. */ mottoEvents?: readonly MottoEvent[] }
+export interface KidsRewardInput { courses: readonly KidsCourse[]; progress: readonly CurriculumProgress[]; quizzes: readonly CurriculumQuizReceipt[]; books: readonly KidsBookReceipt[]; purchases: readonly KidsPurchaseReceipt[]; usage: readonly KidsUsageReceipt[]; starts: readonly KidsCourseStart[]; settings: KidsGuardianSettings | null; curriculum: KidsCurriculumState; quizKeys: readonly { unitId: string; revision?: string; questions: readonly { id: string; answer: string }[] }[]; /** 「스스로」 근거 한 건씩(처음 듣고 이해·혼자 읽은 책·확인된 말·맞게 쓴 문장). 없으면 네 칸 모두 「아직 재지 않아요」. */ mottoEvents?: readonly MottoEvent[]; /** 하루 계획 재료(§3.2) — 없으면 지금처럼 서버 예산 그대로 */ day?: { stage: PlayStage | null; schoolGrade: number | null } }
 export interface MottoEvent { skill: MottoSkill; at: string }
 
 /** §7.4 네 칸 집계 — 출처가 없으면 null(0 으로 꾸미지 않는다). */
@@ -100,10 +102,18 @@ export function projectKidsRewards(input: KidsRewardInput, now: Date): KidsRewar
   if (spentStars > earnedStars) throw new Error('Invalid reward balance')
   const equipped = input.settings?.equipped ?? {}
   for (const [slot, itemId] of Object.entries(equipped)) if (!purchasedItemIds.includes(itemId) || !ROOM_ITEMS.some(item => item.id === itemId && item.slot === slot)) throw new Error('Invalid equipment')
-  const usedSeconds = usageSeconds(usage, today, today), limitReached = usedSeconds >= limit * 60
+  // 앱 예산(§3.2): 보호자가 고른 값 > 구간 기본(5~6세 20분 상한) — 서버 값(limit)보다 길지 않다. 구간을 모르면 서버 값 그대로.
+  const stage = input.day?.stage ?? null
+  const budget = dayBudget({ stage, storedLimit: input.settings?.daily_limit ?? null, chosen: input.settings?.daily_limit_chosen ?? null, schoolGrade: input.day?.schoolGrade ?? null })
+  const usedSeconds = usageSeconds(usage, today, today), limitReached = usedSeconds >= budget.minutes * 60
+  const remainingSeconds = Math.max(0, budget.minutes * 60 - usedSeconds)
   const currentCourse = courses.find(course => course.id === curriculum.courseId)
   const hasStarted = input.starts.some(row => row.course_id === currentCourse?.id && row.revision === currentCourse.revision)
-  const timeBudget: KidsTimeBudget = { limitMinutes: limit, usedSeconds, remainingSeconds: Math.max(0, limit * 60 - usedSeconds), limitReached, mayStartCourse: !limitReached, mayContinueCourse: !limitReached || (curriculum.status === 'course' && (curriculum.activityIndex > 0 || hasStarted)) || ['quiz', 'support'].includes(curriculum.status), mayStartFreeActivity: !limitReached, mayStartTodayBook: true }
+  // 시간 문은 책이 있다고 보고 센다(책 재고는 오늘의 책 고르기가 따로 본다). 구간을 모르면 지금처럼 코스 먼저·넘김 없음.
+  const plan = stage ? planDay(stage, budget.minutes, { hasCourse: !!currentCourse, hasBook: true }) : null
+  const dayOrder: DayOrder = stage ? STAGE_INFO[stage].order : 'course-first'
+  const continueCourse = mayContinueCourse({ order: dayOrder, deferLastActivity: plan?.deferLastActivity ?? false, bookMinutes: plan?.bookMinutes ?? 0, limitReached, remainingSeconds, status: curriculum.status, activityIndex: curriculum.activityIndex, activityCount: currentCourse?.activities.length ?? 0, started: hasStarted })
+  const timeBudget: KidsTimeBudget = { limitMinutes: limit, usedSeconds, remainingSeconds, limitReached, mayStartCourse: !limitReached, mayContinueCourse: continueCourse, mayStartFreeActivity: !limitReached, mayStartTodayBook: true, planMinutes: budget.minutes, budgetSource: budget.source, ...(stage ? { stage } : {}), dayOrder }
   function period(from: string, to: string): KidsReportPeriod {
     const included = (at: string | null) => at !== null && kstDate(at) >= from && kstDate(at) <= to
     const courseRows = completed.filter(row => included(row.completed_at))

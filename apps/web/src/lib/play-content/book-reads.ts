@@ -210,24 +210,32 @@ export function pickTodayBook(books: readonly TodayBook[], input: { learnedWords
   return { book: best.book, coverage: best.coverage, mode, independentEligible: mode === 'alone' && best.coverage >= COVERAGE.independent, levelShortage: !fits }
 }
 
-// ── 하루 예산 15분: 다음 날 첫 순서로 넘기기 ─────────────────────────────────
+// ── 하루 순서 속 오늘의 책 자리(PLAY_METHOD_ALIGNMENT_DESIGN §3.2) ──────────────
 
 const kstDay = (at: string | Date) => new Date(new Date(at).getTime() + 9 * 3600000).toISOString().slice(0, 10)
 
+export interface TodayBookSlotInput {
+  /** 구간의 하루 순서(day-plan). 구간을 모르면 'course-first'(지금처럼 코스 뒤). */
+  order: 'course-first' | 'book-first'
+  /** 가·나에서 예산이 모자라 그날 코스의 마지막 활동을 다음 날로 넘기는 날(planDay.deferLastActivity) */
+  deferLastActivity?: boolean
+  /** 오늘 코스의 마지막 활동에 와 있는가 */
+  atLastActivity?: boolean
+  bookReadAt: readonly string[]
+  now: Date
+}
+
 /**
- * 오늘의 책을 어디에 둘지(§5.2 하루 시간 예산).
- * - 예산 30·45분: 코스 완료 화면 뒤('after-course').
- * - 예산 15분: 완료 화면에는 두지 않고, 전날(이전 KST 날짜)에 끝낸 코스 뒤로 책을 읽지 않았으면 다음 날 홈 첫 순서('next-day-first').
- *   그 밖에는 'none'(오늘 코스를 막 끝냄 → 내일로, 또는 이미 읽음).
+ * 오늘의 책을 어디에 둘지. 책은 어떤 예산에서도 다음 날로 밀리지 않는다(옛 「예산 15분이면 다음 날 첫 순서」를 없앴다).
+ * - 다·라(책 먼저): 오늘(KST) 아직 읽지 않았으면 홈 첫 순서('first'), 코스를 먼저 끝냈으면 완료 화면 뒤('after-course').
+ * - 가·나(코스 먼저): 완료 화면 뒤. 예산이 모자라 마지막 활동을 넘기는 날에는 마지막 활동 앞에서 홈 첫 순서로.
+ * - 오늘 이미 읽었으면 'none'.
  * now 는 주입한다(로직 안에서 시계를 읽지 않는다).
  */
-export function todayBookSlot(input: { limitMinutes: number; courseCompletedAt: readonly string[]; bookReadAt: readonly string[]; now: Date }, place: 'complete' | 'home'): 'after-course' | 'next-day-first' | 'none' {
-  if (input.limitMinutes !== 15) return place === 'complete' ? 'after-course' : 'none'
-  if (place === 'complete') return 'none'
+export function todayBookSlot(input: TodayBookSlotInput, place: 'complete' | 'home'): 'first' | 'after-course' | 'none' {
   const today = kstDay(input.now)
-  // 오늘 이전에 끝낸 마지막 코스(오늘 끝낸 코스의 책은 내일로 넘어간다).
-  const last = input.courseCompletedAt.filter(at => kstDay(at) < today).map(at => Date.parse(at)).sort((a, b) => b - a)[0]
-  if (last === undefined) return 'none'
-  if (input.bookReadAt.some(at => Date.parse(at) >= last)) return 'none'
-  return 'next-day-first'
+  if (input.bookReadAt.some(at => Number.isFinite(Date.parse(at)) && kstDay(at) === today)) return 'none'
+  if (place === 'complete') return 'after-course'
+  if (input.order === 'book-first') return 'first'
+  return input.deferLastActivity && input.atLastActivity ? 'first' : 'none'
 }

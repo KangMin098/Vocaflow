@@ -7,6 +7,7 @@ import { kidsRewardsContext, kidsRewardsEnabled, loadKidsRewards, REWARDS_ERROR 
 import { loadKidsCourse } from './load-course'
 import { ROOM_ITEMS, kidsBookIdentity, type DailyLimit, type KidsRewardsState, type KidsTimeBudget, type RoomSlot } from './rewards'
 import { playBundlesEnabled } from './bundle-server'
+import { markDailyLimitChosen } from './day-plan-server'
 
 /** Every service invocation is preceded by cookie authentication + owned child validation. */
 async function write(guardianId: string, childId: string, args: Record<string, unknown>) {
@@ -62,6 +63,8 @@ export async function setKidsDailyLimit(childId: string, minutes: DailyLimit): P
   const context = await kidsRewardsContext(childId)
   if (![15, 30, 45].includes(minutes)) throw new Error(REWARDS_ERROR)
   await write(context.guardianId, childId, { p_operation: 'limit', p_index: minutes })
+  // 보호자가 직접 고른 값이 구간 기본(§3.2)보다 앞선다 — 표시 RPC 가 없는 옛 DB 에서는 조용히 넘긴다.
+  await markDailyLimitChosen((await guardianClient()).db, childId)
   const actual = await confirmed(childId, context.guardianId)
   if (actual.state.timeBudget.limitMinutes !== minutes) throw new Error(REWARDS_ERROR)
   return actual.state

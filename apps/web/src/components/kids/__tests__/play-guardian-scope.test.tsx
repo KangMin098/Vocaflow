@@ -24,7 +24,12 @@ describe('PlayGuardianScope (P1·P2·P3·P5)', () => {
     expect(host.querySelector('a[href], button')).toBeNull()
     expect((host.querySelector('#kids-scope-grade') as HTMLSelectElement).disabled).toBe(true) // saveGrade 없으면 고를 수 없음 // exportCarry 없으면 버튼 없음
     // P1 현실선 나이대: 일곱 구역(섬 1~6 + 열린 바다)
-    expect(host.querySelectorAll('tbody tr')).toHaveLength(7)
+    expect(host.querySelectorAll('tbody tr[data-zone]')).toHaveLength(7)
+    // 네 구간(PLAY_METHOD_ALIGNMENT §3.1) · 끝 지점은 근거 원천이 없어 「아직 재지 않음」
+    expect([...host.querySelectorAll('[data-testid="scope-stages"] tbody tr')].map(row => row.getAttribute('data-stage'))).toEqual(['가', '나', '다', '라'])
+    expect(host.querySelector('[aria-current]')).toBeNull()
+    expect(text('scope-end-point')).toBe('아직 재지 않음')
+    expect(host.textContent).toContain('5세~초4')
     expect(host.textContent).toContain('보통 5~6세')
     expect(host.textContent).not.toMatch(/초6|공교육/)
   })
@@ -36,6 +41,13 @@ describe('PlayGuardianScope (P1·P2·P3·P5)', () => {
     expect(text('scope-school')).toContain('789개 가운데 120개(15.2%)')
     expect(text('scope-sea')).toContain('4권')
     expect(text('scope-next')).toContain('권유')
+  })
+  it('marks the current stage and the end-point reading when measured', async () => {
+    const report: GuardianScopeReport = { reading: null, school: null, openSea: { open: false, reason: 'no-books' }, nextApp: { show: false, because: 'not-yet' }, rereads: 0, schoolGrade: 2, stage: '다', endPoint: { reached: false, days: 3, passedDays: 1 } }
+    await act(async () => root.render(<PlayGuardianScope load={async () => report} />))
+    expect(host.querySelector('[aria-current="step"]')?.getAttribute('data-stage')).toBe('다')
+    expect(host.querySelector('[aria-current="step"]')?.textContent).toContain('읽기 시작')
+    expect(text('scope-end-point')).toBe('최근 3날 가운데 1날 넘었어요')
   })
 })
 

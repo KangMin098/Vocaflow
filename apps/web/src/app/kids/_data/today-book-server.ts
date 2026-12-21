@@ -11,6 +11,9 @@ import { loadKidsCourse } from './load-course'
 import { guardianClient, ownedChild } from './profiles'
 import { createSupabaseBookReads } from './play-motto-db'
 import { kidsCurriculumContext } from './curriculum-server'
+import { STAGE_INFO } from '@/lib/play-content/stages'
+import { dayBudget, planDay } from '@/lib/play-content/day-plan'
+import { currentStage, loadSchoolGrade } from './day-plan-server'
 import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
 
 /** 개발 발행(release:'dev') 꾸러미는 개발 환경에서만 오늘의 책 후보가 된다(PLAY_CONTRACT_HANDOFF 요청-to-app). */
@@ -52,25 +55,35 @@ export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty'): 
   }
 }
 
-/** 보호자 하루 예산(15·30·45분, 없으면 30). 읽지 못하면 30 으로 본다(책을 숨기지 않는 쪽). */
-async function dailyLimitOf(childId: string): Promise<number> {
+/** 보호자 설정의 예산 칸(daily_limit · daily_limit_chosen). 칸이 없는 옛 DB(42703)면 daily_limit 만 다시 읽는다. 읽지 못하면 행 없음. */
+async function guardianLimitOf(childId: string): Promise<{ storedLimit: number | null; chosen: boolean | null }> {
   const { db, guardianId } = await guardianClient()
-  const { data, error } = await db.from('kids_guardian_settings').select('daily_limit').eq('child_id', childId).eq('guardian_id', guardianId).maybeSingle()
-  const limit = !error && data ? Number((data as { daily_limit: unknown }).daily_limit) : 30
-  return [15, 30, 45].includes(limit) ? limit : 30
+  const read = (columns: string) => db.from('kids_guardian_settings').select(columns).eq('child_id', childId).eq('guardian_id', guardianId).maybeSingle()
+  let { data, error } = await read('daily_limit,daily_limit_chosen')
+  if (error && (error as { code?: string }).code === '42703') ({ data, error } = await read('daily_limit'))
+  if (error || !data) return { storedLimit: null, chosen: null }
+  const row = data as unknown as { daily_limit: unknown; daily_limit_chosen?: unknown }
+  return { storedLimit: Number(row.daily_limit), chosen: typeof row.daily_limit_chosen === 'boolean' ? row.daily_limit_chosen : null }
 }
 
 /**
- * 오늘의 책을 이 자리(완료 화면·홈)에 둘지 정해 고른다(§5.2 예산 15분 → 다음 날 첫 순서).
- * 둘 자리가 아니면 null.
+ * 오늘의 책을 이 자리(완료 화면·홈)에 둘지 정해 고른다(PLAY_METHOD_ALIGNMENT_DESIGN §3.2 — 책은 다음 날로 밀리지 않는다).
+ * 구간 다·라는 홈 첫 순서, 가·나는 코스 뒤(예산이 모자라는 날은 마지막 활동 앞에서 홈 첫 순서). 둘 자리가 아니면 null.
  */
 export async function loadTodayBookFor(place: 'complete' | 'home', childId: string, now: Date): Promise<TodayBookPick | null> {
-  const [context, reads, limitMinutes] = await Promise.all([kidsCurriculumContext(childId, now), loadBookReads(childId), dailyLimitOf(childId)])
-  const courseCompletedAt = context.progress.flatMap(row => row.completed_at ? [row.completed_at] : [])
-  const slot = todayBookSlot({ limitMinutes, courseCompletedAt, bookReadAt: reads.map(read => read.at), now }, place)
+  const [context, reads, limit] = await Promise.all([kidsCurriculumContext(childId, now), loadBookReads(childId), guardianLimitOf(childId)])
+  const island = context.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined
+  const stage = currentStage(context.state.unitId, context.catalog.islands)
+  const course = context.state.status === 'course' && context.state.courseId ? context.catalog.courses.find(item => item.id === context.state.courseId) : undefined
+  const plan = stage ? planDay(stage, dayBudget({ stage, ...limit, schoolGrade: await loadSchoolGrade(context.db, context.guardianId, childId) }).minutes, { hasCourse: !!course, hasBook: true }) : null
+  const slot = todayBookSlot({
+    order: stage ? STAGE_INFO[stage].order : 'course-first',
+    deferLastActivity: plan?.deferLastActivity ?? false,
+    atLastActivity: !!course && course.activities.length > 1 && context.state.activityIndex === course.activities.length - 1,
+    bookReadAt: reads.map(read => read.at), now,
+  }, place)
   if (slot === 'none') return null
   const [learnedWords, shelf] = await Promise.all([learnedWordsOf(context.state.completedCourseIds), loadTodayBookShelf()])
-  const island = context.state.unitId ? stairOfCourse({ unitId: context.state.unitId }, context.catalog.islands) : undefined
   // 아이 화면으로 나가는 값 — 정답은 지운다(채점·정답 보여 주기는 서버 액션).
   const pick = pickTodayBook(shelf, { learnedWords, readBookIds: reads.map(read => read.bookId), now, island: island ?? (context.catalog.islands.length ? undefined : 1) })
   return pick ? withoutAnswers(pick) : null
