@@ -202,7 +202,7 @@ html[data-reduced-motion=on] .kids-root .kids-answer[data-choice-state=solved],h
 .kids-root .play-map-island:nth-child(6n+1){background:#22b573}.kids-root .play-map-island:nth-child(6n+2){background:#ff4f8b}.kids-root .play-map-island:nth-child(6n+3){background:#7b3fe4}
 .kids-root .play-map-island:nth-child(6n+4){background:#ff8a1f}.kids-root .play-map-island:nth-child(6n+5){background:#2f80ed}.kids-root .play-map-island:nth-child(6n){background:#1fb5c9}
 .kids-root .play-map-island[data-ready="false"]{filter:saturate(.3) brightness(.85);opacity:1}
-.kids-root .play-map-island[data-ready="false"]::after{content:"준비 중";position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.35);font-size:.8rem;font-weight:900}
+.kids-root .play-map-island[data-ready="false"]::after{content:"Soon";position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.35);font-size:.8rem;font-weight:900}
 .kids-root .play-map-name{font-size:1.35rem;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .kids-root .play-map-island svg:last-child:not(:first-child){padding:6px;border-radius:50%;background:#ffd23f;color:#2a2070;box-sizing:content-box}
 @media(prefers-reduced-motion:no-preference){.kids-root .play-map-island[data-ready="true"]{transition:transform var(--dur-fast,150ms) var(--ease-out,ease-out)}.kids-root .play-map-island[data-ready="true"]:hover{transform:translateY(-4px)}}
@@ -348,7 +348,7 @@ html[data-reduced-motion=on] .kids-root .play-burst{display:none}
 .kids-root .kids-prompt[data-speaking=true]::before{content:"";position:absolute;inset:-6px;border-radius:inherit;border:4px solid #ffd23f;pointer-events:none;animation:play-wave 1.1s ease-out infinite}
 @keyframes play-wave{from{transform:scale(1);opacity:.9}to{transform:scale(1.18);opacity:0}}
 /* 틀렸을 때: 벌칙 대신 다시 듣자는 말풍선 */
-.kids-root .kids-activity-board[data-state=retry] .kids-prompt::after{content:"다시 들어 봐!";position:absolute;left:50%;bottom:calc(100% + 8px);padding:5px 14px;border-radius:12px;background:#fff;color:#2a2070;font-size:1rem;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #00000030;transform:translateX(-50%);pointer-events:none;animation:play-bubble 420ms var(--ease-out,ease-out) both}
+.kids-root .kids-activity-board[data-state=retry] .kids-prompt::after{content:"Listen again!";position:absolute;left:50%;bottom:calc(100% + 8px);padding:5px 14px;border-radius:12px;background:#fff;color:#2a2070;font-size:1rem;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #00000030;transform:translateX(-50%);pointer-events:none;animation:play-bubble 420ms var(--ease-out,ease-out) both}
 @keyframes play-bubble{from{transform:translate(-50%,8px) scale(.7);opacity:0}to{transform:translateX(-50%);opacity:1}}
 /* 힌트: 정답 카드가 통통 손짓한다 */
 /* 힌트가 떠도 답을 누르는 위치는 바뀌지 않는다. */
@@ -449,7 +449,7 @@ html[data-reduced-motion=on] .kids-root :is(.kids-choices>.kids-answer,.play-gam
 .kids-root .play-space-sticker:nth-child(2){animation-delay:80ms}.kids-root .play-space-sticker:nth-child(3){animation-delay:160ms}.kids-root .play-space-sticker:nth-child(n+4){animation-delay:240ms}
 @keyframes play-stamp{0%{transform:scale(1.6);opacity:0}60%{transform:scale(.92);opacity:1}100%{transform:none}}
 .kids-root .play-mail{position:relative}
-.kids-root .play-mail[data-opened="false"]::after{content:"새!";position:absolute;top:-10px;right:-10px;padding:4px 10px;border-radius:999px;background:#ff4f8b;color:#fff;font-weight:900;font-size:1rem;box-shadow:0 3px 0 #b52a5e}
+.kids-root .play-mail[data-opened="false"]::after{content:"New!";position:absolute;top:-10px;right:-10px;padding:4px 10px;border-radius:999px;background:#ff4f8b;color:#fff;font-weight:900;font-size:1rem;box-shadow:0 3px 0 #b52a5e}
 .kids-root .play-friend{animation:play-flip-in 480ms var(--ease-out,ease-out) backwards}
 .kids-root .play-friend:nth-child(2){animation-delay:70ms}.kids-root .play-friend:nth-child(3){animation-delay:140ms}.kids-root .play-friend:nth-child(n+4){animation-delay:210ms}
 @keyframes play-flip-in{from{transform:perspective(600px) rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
@@ -757,7 +757,7 @@ html[data-reduced-motion=on] .kids-root :is(.play-map-island,.play-map-island[da
 .kids-root .play-exposure-cards > .kids-answer[data-active="true"]{animation:play-chant-bounce .45s var(--ease-out,ease-out)}
 .kids-root .play-exposure-cards > .kids-answer[data-visited="true"]::after{content:"♪";position:absolute;top:-10px;right:-10px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffd23f;color:#2a2070;font-weight:900;font-size:1.2rem;box-shadow:0 3px 0 #c99a00;animation:play-chant-stamp .4s cubic-bezier(.2,1.6,.4,1) backwards}
 .kids-root .play-magazine-mail{position:relative;animation:play-mag-wiggle 3s ease-in-out 1s infinite}
-.kids-root .play-magazine-mail::after{content:"이번 주!";position:absolute;top:-12px;left:-10px;padding:4px 12px;border-radius:999px;background:#ff4f8b;color:#fff;font-weight:900;font-size:1rem;rotate:-8deg;box-shadow:0 3px 0 #b8235a}
+.kids-root .play-magazine-mail::after{content:"This week!";position:absolute;top:-12px;left:-10px;padding:4px 12px;border-radius:999px;background:#ff4f8b;color:#fff;font-weight:900;font-size:1rem;rotate:-8deg;box-shadow:0 3px 0 #b8235a}
 .kids-root .play-magazine-mail > svg:last-child{animation:play-hint-bob 1.2s ease-in-out infinite}
 .kids-root .play-magazine-mail:hover{translate:0 -4px}
 @keyframes play-chant-bounce{40%{translate:0 -12px;scale:1.04}}
@@ -1175,7 +1175,7 @@ html[data-reduced-motion=on] .kids-root .kids-activity-trail .kids-trail-goal{an
 .kids-root .play-chant-hint{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:4px auto 0;padding:8px 18px;border-radius:999px;background:#fff;color:#b4307a;font-size:18px;font-weight:900;box-shadow:0 4px 0 #00000026;word-break:keep-all}
 /* 비교 우위 52 — 스티커북: 다음 스티커를 흐린 그림자 대신 실제 색 미리보기로, 첫 빈 칸은 금빛 「다음」 칸 */
 .kids-root .play-sticker-next{position:relative;filter:none;opacity:1;outline:4px solid #ffd23f;outline-offset:4px;background:#ffffff33}
-.kids-root .play-sticker-next::after{content:"다음";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);padding:1px 10px;border-radius:999px;background:#ffd23f;color:#2a2070;font-size:14px;font-weight:900;white-space:nowrap}
+.kids-root .play-sticker-next::after{content:"Next";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);padding:1px 10px;border-radius:999px;background:#ffd23f;color:#2a2070;font-size:14px;font-weight:900;white-space:nowrap}
 .kids-root .play-sticker-pages .play-sticker-slot:first-of-type{border-color:#ffc93c;background:#fff8e1}
 .kids-root .play-sticker-pages .play-sticker-slot:first-of-type::after{content:"?";display:grid;place-items:center;height:100%;color:#f0a800;font-size:56px;font-weight:900}
 /* 비교 우위 53 — 이야기 극장: 두 표지를 더 크게, 화면 가운데에(빈 하늘 축소) */

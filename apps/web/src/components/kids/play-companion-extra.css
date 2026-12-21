@@ -113,7 +113,7 @@
 .play-gift-options button { display: grid; justify-items: center; gap: 4px; min-height: 44px; padding: 10px; border-radius: 16px; border: 2px solid #f2b23e; background: #fff; color: #2b2118; cursor: pointer; }
 .play-gift-options button b { color: #2b2118; }
 .play-gift-options button small { color: #5c554d; }
-.play-gift-options button::after { content: '고르기'; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; border-radius: 12px; background: #ff7ab8; color: #fff; font-weight: 800; }
+.play-gift-options button::after { content: 'Pick'; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; border-radius: 12px; background: #ff7ab8; color: #fff; font-weight: 800; }
 .play-gift-options button:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
 .kids-root .play-hub-panel .play-gift-done { color: #fff; }
 
