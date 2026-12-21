@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-factory/__tests__/band-stock.test.ts
 import { describe, expect, it } from 'vitest'
-import { bandStock, bandsOf, isWordless, walkUnmet, narrationSets, narrationStateOf, unmet, type StockBook } from '../band-stock'
+import { bandStock, bandsOf, devOpenOf, isWordless, walkUnmet, narrationSets, narrationStateOf, unmet, type StockBook } from '../band-stock'
 
 const clip = { url: 'https://x/a.wav', sha256: 'a'.repeat(64), seconds: 1.2 }
 const usageOk = { read: { status: 'confirmed', bands: ['1-2'] } } as unknown as StockBook['usage']
@@ -109,5 +109,17 @@ describe('narrationStateOf', () => {
   it('해시가 없는 클립은 통과가 아니다 · 칸이 없으면 null', () => {
     expect(narrationStateOf({ narration_v2: { sentences: [{ id: 'a', clear: { url: 'u', seconds: 1 } }] } })).toEqual({ sentences: 1, clearDone: 0, storyDone: 0 })
     expect(narrationStateOf({})).toBeNull()
+  })
+})
+
+describe('devOpenOf — 개발에서 열리는 책(계약 판 10 §27)', () => {
+  it('글 있는 책은 읽어 줄 책(조건 넷), 글 없는 책은 낭독 없이 그림 산책으로', () => {
+    const open = devOpenOf([
+      book({ bookId: 'r', title: 'Read' }),
+      book({ bookId: 'w', title: 'Walk', wordCount: 0, narration: null }),
+      book({ bookId: 'x', title: 'NoNarr', narration: null }),
+      book({ bookId: 'g', title: 'WalkGate', wordCount: 0, narration: null, status: 'draft', release: undefined }),
+    ])
+    expect(open.map((b) => [b.bookId, b.kind])).toEqual([['r', 'read_aloud'], ['w', 'picture_walk']])
   })
 })

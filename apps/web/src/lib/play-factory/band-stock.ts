@@ -181,3 +181,11 @@ export function narrationStateOf(elements: unknown): NarrationState | null {
   for (const id of ids) { if (has(id, 'clear')) clearDone++; if (has(id, 'story')) storyDone++ }
   return { sentences: ids.length, clearDone, storyDone }
 }
+
+/** 개발에서 열리는 책(계약 판 10 §27) — 읽어 줄 책은 조건 넷, 글 없는 책은 낭독을 뺀 셋으로 그림 산책. 순수 함수(loadDevOpenBooks 가 쓴다). */
+export type DevOpenBook = { bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>; kind: 'read_aloud' | 'picture_walk' }
+export function devOpenOf(books: StockBook[]): DevOpenBook[] {
+  return books
+    .filter((b) => (isWordless(b) ? walkUnmet(b, 'dev') : unmet(b, 'dev')).length === 0)
+    .map((b) => ({ bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud' }))
+}

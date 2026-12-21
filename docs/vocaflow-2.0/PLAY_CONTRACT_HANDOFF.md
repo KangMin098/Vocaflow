@@ -289,7 +289,8 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 
 ### 27. 개발에서 열리는 책 목록 받기
 
-- 서버 함수 `loadDevOpenBooks()`(`apps/web/src/lib/play-factory/band-stock-server.ts`, server-only) → `{ bookId, title, island, bands, narrationSets }[]`. 개발 환경에서만 쓴다(운영은 판 1 §4 `isReadableRelease` 그대로).
+- 서버 함수 `loadDevOpenBooks()`(`apps/web/src/lib/play-factory/band-stock-server.ts`, server-only) → `{ bookId, title, island, bands, narrationSets, kind }[]`. 개발 환경에서만 쓴다(운영은 판 1 §4 `isReadableRelease` 그대로).
+- 판 10(2026-12-21 저녁 보완): `kind` = `'read_aloud'`(읽어 줄 책 — 조건 넷) | `'picture_walk'`(글 없는 책 — 낭독 조건 없이 아이용·권리·쓰임 walk 판정·관문 셋). 그림 산책은 읽어 주기 화면이 아니라 그림 보며 이야기 나누기로 연다(`narrationSets` 는 빈 배열). 섬 1 읽어 줄 책 30권에는 세지 않는다. 칸을 모르는 앱은 `narrationSets` 가 비었으니 읽어 주기로 열지 않는다(앞 판 그대로 안전).
 - 같은 목록의 날짜별 사본: `scripts/play/stock/band-stock.latest.json` 의 `bookBands`(unmet 가 빈 책) — 어드민이 다시 셀 때마다 덮어쓴다.
 
 ## 요청 (앱 세션이 적는다)
@@ -319,3 +320,4 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 7 | 2026-12-17 | 글 없는 그림책 그림 설명 `elements.wordless`(scenes·judged, `isWordlessBook`·`checkWordlessLayer`) — 낱말 근거 = 그림 설명, 선택 칸, 앞 판 그대로 |
 | 8 | 2026-12-21 | 본문 낱말 수 `word_count`(+`word_count_basis`)·묶음 `series` — 해시에서 뺌(옛 해시 그대로), 들머리 확인 `unit_precheck` 별도 묶음(정답·들을 낱말은 서버 전용, `precheckForScreen`) — 모두 선택 칸 |
 | 9 | 2026-12-21 | 낭독 벌 `narration_sets`(해시에서 뺌, 이야기 벌 없으면 듣기도 또렷한 벌) · 열림 조건 낭독 = 또렷한 벌 모든 문장 · 개발 쓰임 판정 `play_usage.ai_agreement`(두 AI 일치, 운영은 사용자 확정 그대로) · 개발에서 열리는 책 `loadDevOpenBooks()` — 모두 선택 칸 |
+| 10 | 2026-12-21 | 개발 열림 목록 `kind`(read_aloud · picture_walk) — 글 없는 책은 그림 산책으로 연다(낭독 조건 없음) · 선택 칸 |

@@ -8,7 +8,7 @@ import { bundleRelease } from './release-marker'
 import { playLicenseOk } from './play-license'
 import { openSeaStage } from './open-sea-stage'
 import { readWordCount } from './book-bundle'
-import { bandsOf, narrationSets, narrationStateOf, unmet, type StockBook } from './band-stock'
+import { devOpenOf, narrationStateOf, type DevOpenBook, type StockBook } from './band-stock'
 
 interface BundleRow { book_id: string; edition_id: string | null; revision: number; status: string; elements: Record<string, unknown> }
 interface BookRow { id: string; title: string; source: string | null; age_band: string | null; license: string | null; word_count: number | null; curation_metadata: Record<string, unknown> | null }
@@ -62,8 +62,8 @@ export async function loadStockBooks(client = createAdminClient() as unknown as 
 /**
  * 개발에서 열리는 책 목록(계약 판 9 §25) — 조건 넷(아이용·권리 · 또렷한 벌 모든 문장 · 개발 쓰임 판정 · 승인 또는 개발 발행 표시)을 모두 채운 책.
  * 앱은 이 목록을 개발 환경에서만 쓴다(운영은 운영 관문·isReadableRelease 그대로). 읽기만.
+ * 계약 판 10 §27(2026-12-21 저녁 보완): 글 없는 책은 낭독 조건 없이 나머지 셋으로 「그림 산책」(kind picture_walk)으로 연다 — 읽어 주기 책이 아니다.
  */
-export async function loadDevOpenBooks(client = createAdminClient() as unknown as SupabaseClient): Promise<{ bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets> }[]> {
-  const books = await loadStockBooks(client)
-  return books.filter((b) => unmet(b, 'dev').length === 0).map((b) => ({ bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration) }))
+export async function loadDevOpenBooks(client = createAdminClient() as unknown as SupabaseClient): Promise<DevOpenBook[]> {
+  return devOpenOf(await loadStockBooks(client))
 }
