@@ -1,0 +1,8901 @@
+{
+  "measured_at": "2026-12-21T02:38:34.636Z",
+  "books": 597,
+  "rows": [
+    {
+      "band": "ga",
+      "label": "가 · 소리 (섬 1)",
+      "min": 30,
+      "prod": 0,
+      "dev": 0,
+      "draft": 16,
+      "gapProd": 30,
+      "gapDev": 30,
+      "byLevel": [
+        {
+          "level": 1,
+          "prod": 0,
+          "dev": 0,
+          "draft": 16
+        }
+      ],
+      "blocked": {
+        "kids_rights": 0,
+        "narration": 16,
+        "usage": 16,
+        "gate": 13
+      }
+    },
+    {
+      "band": "na",
+      "label": "나 · 글 깨치기 (섬 2~3)",
+      "min": 40,
+      "prod": 0,
+      "dev": 0,
+      "draft": 357,
+      "gapProd": 40,
+      "gapDev": 40,
+      "byLevel": [
+        {
+          "level": 2,
+          "prod": 0,
+          "dev": 0,
+          "draft": 189
+        },
+        {
+          "level": 3,
+          "prod": 0,
+          "dev": 0,
+          "draft": 168
+        }
+      ],
+      "blocked": {
+        "kids_rights": 0,
+        "narration": 357,
+        "usage": 357,
+        "gate": 326
+      }
+    },
+    {
+      "band": "da",
+      "label": "다 · 읽기 시작 (섬 4~5)",
+      "min": 80,
+      "prod": 0,
+      "dev": 0,
+      "draft": 223,
+      "gapProd": 80,
+      "gapDev": 80,
+      "byLevel": [
+        {
+          "level": 4,
+          "prod": 0,
+          "dev": 0,
+          "draft": 122
+        },
+        {
+          "level": 5,
+          "prod": 0,
+          "dev": 0,
+          "draft": 101
+        }
+      ],
+      "blocked": {
+        "kids_rights": 0,
+        "narration": 223,
+        "usage": 223,
+        "gate": 223
+      }
+    },
+    {
+      "band": "ra_island",
+      "label": "라 · 섬 6",
+      "min": 60,
+      "prod": 0,
+      "dev": 0,
+      "draft": 0,
+      "gapProd": 60,
+      "gapDev": 60,
+      "byLevel": [],
+      "blocked": {
+        "kids_rights": 0,
+        "narration": 0,
+        "usage": 0,
+        "gate": 0
+      }
+    },
+    {
+      "band": "ra_sea",
+      "label": "라 · 열린 바다",
+      "min": 150,
+      "prod": 0,
+      "dev": 0,
+      "draft": 460,
+      "gapProd": 150,
+      "gapDev": 150,
+      "byLevel": [
+        {
+          "level": 1,
+          "prod": 0,
+          "dev": 0,
+          "draft": 131
+        },
+        {
+          "level": 2,
+          "prod": 0,
+          "dev": 0,
+          "draft": 138
+        },
+        {
+          "level": 3,
+          "prod": 0,
+          "dev": 0,
+          "draft": 109
+        },
+        {
+          "level": 4,
+          "prod": 0,
+          "dev": 0,
+          "draft": 82
+        }
+      ],
+      "blocked": {
+        "kids_rights": 0,
+        "narration": 460,
+        "usage": 460,
+        "gate": 431
+      }
+    }
+  ],
+  "worst": "ra_sea",
+  "candidates": [
+    {
+      "bookId": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+      "title": "Different Occupations",
+      "level": 2,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 4,
+      "wordCount": null
+    },
+    {
+      "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+      "title": "Let's Count Legs",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 6,
+      "wordCount": null
+    },
+    {
+      "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+      "title": "The Mango Tree",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 7,
+      "wordCount": null
+    },
+    {
+      "bookId": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+      "title": "Hide-and-Seek",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 8,
+      "wordCount": null
+    },
+    {
+      "bookId": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+      "title": "Small and Big",
+      "level": 2,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 8,
+      "wordCount": null
+    },
+    {
+      "bookId": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+      "title": "I Like to Read",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 9,
+      "wordCount": null
+    },
+    {
+      "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+      "title": "Bed-Time Stories",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 10,
+      "wordCount": null
+    },
+    {
+      "bookId": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+      "title": "The Rainbow",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 10,
+      "wordCount": null
+    },
+    {
+      "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+      "title": "Where Is...?",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 10,
+      "wordCount": null
+    },
+    {
+      "bookId": "161650de-9cbc-4c32-a96b-98768c7badf7",
+      "title": "Granddad is Sick",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 11,
+      "wordCount": null
+    },
+    {
+      "bookId": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+      "title": "How to Catch the Wind",
+      "level": 2,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 11,
+      "wordCount": null
+    },
+    {
+      "bookId": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+      "title": "Namu's bicycle",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 12,
+      "wordCount": null
+    },
+    {
+      "bookId": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+      "title": "How Do You Sleep?",
+      "level": 2,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 13,
+      "wordCount": null
+    },
+    {
+      "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
+      "title": "Eat Fruit of All Colours!",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 20,
+      "wordCount": null
+    },
+    {
+      "bookId": "8eac6478-452e-48ab-8373-567159745c22",
+      "title": "How Do You Eat?",
+      "level": 2,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 20,
+      "wordCount": null
+    },
+    {
+      "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+      "title": "Hugs in the City",
+      "level": 2,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 22,
+      "wordCount": null
+    },
+    {
+      "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+      "title": "Tell Me, What is a Drone?",
+      "level": 2,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 30,
+      "wordCount": null
+    },
+    {
+      "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+      "title": "How Many?",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 36,
+      "wordCount": null
+    },
+    {
+      "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+      "title": "Can We Count Our Cats?",
+      "level": 1,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 40,
+      "wordCount": null
+    },
+    {
+      "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+      "title": "Cube Cat, Cone Cat",
+      "level": 2,
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narrationLeft": 47,
+      "wordCount": null
+    }
+  ],
+  "bookBands": [
+    {
+      "bookId": "004d08b1-6b07-418c-b040-5d1a9d3e473c",
+      "title": "Aruta and the golden ring",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "00eb6508-90ec-4b38-9c48-db6734b9da62",
+      "title": "Anansi and wisdom",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
+      "title": "Bicycle Race",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+      "title": "Visiting grandmother",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
+      "title": "Secret Owner",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "02b2a7e2-1ecd-4f38-8ea5-d242e93e7d9c",
+      "title": "The Greedy Mouse",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0362bbe7-7a5c-40be-908c-b8617675f06c",
+      "title": "AAAAAHHH!!!! Mmawe!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0374a2d8-1260-4198-b510-78abe4c318aa",
+      "title": "The Flying Cake",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "03b46439-cbee-4386-805c-9493300e6719",
+      "title": "Ghum-Ghum Gharial’s Glorious Adventure",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "03c8ab1a-1c26-4b24-93fb-0f22effeaf0b",
+      "title": "The Scavenger Hunt",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "03cb7789-291d-4e62-864a-68e653d7d1ac",
+      "title": "Akatope",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "03ddf053-e972-4518-a73f-9f164dbde336",
+      "title": "Bako goes hunting",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0415e553-45f7-49aa-8fd5-a22e47cf60ff",
+      "title": "Aku the Sun Maker",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+      "title": "Chameleon Races Rabbit",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "059ebcf9-758d-4dc5-99dc-debb44774d56",
+      "title": "How do you sleep?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+      "title": "Aku and her ice cream",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "06d57882-16fb-4000-8e44-db64d79e5eba",
+      "title": "Tig’s World",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+      "title": "Why are flamingos pink?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0793464b-8211-455e-963f-045fc98ce301",
+      "title": "Sleepy Mr Sloth",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 39,
+        "clearDone": 15,
+        "storyDone": 3
+      }
+    },
+    {
+      "bookId": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+      "title": "The Great Tidy Up",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "08997361-f0ff-4379-abff-4be5d28953e7",
+      "title": "Pranav the Pattern Detective",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+      "title": "Bohlale's adventure",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0a2c67d8-01f9-46b4-9735-60d2446cd8d4",
+      "title": "The lost laugh",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0a36bf90-2883-4ed8-906a-98f0e36cab79",
+      "title": "Ape and Crocodile",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0a567106-bcbe-483a-b62e-4a923ff87783",
+      "title": "Dog's Day",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0a8f8486-2705-4c86-a075-9db2e40d0ff5",
+      "title": "Leela Learns to Ride!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0b1473ce-4021-45e7-a9b4-c93183fcd20b",
+      "title": "Beam's break from brushing",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0b36c65c-2919-4225-8543-57e9f79d80f5",
+      "title": "Why Do Bees Buzz?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+      "title": "An Umbrella for Druvi",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+      "title": "Why Do Bees Buzz?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0c805b4b-b109-4376-9e83-42bc04ca6439",
+      "title": "26 Letter Sign Language Alphabet",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0caeaf5b-7808-4a1d-9960-6614b2635733",
+      "title": "My school clothes",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "0caed661-e4cc-4a64-a2d0-4e83ba54f0e8",
+      "title": "Why Frog is so ugly",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0cf29784-ccba-4392-a6f9-a713e44da64c",
+      "title": "It’s MY book!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+      "title": "The Moon and the Cap",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0d655f86-599e-4073-bf94-a6b5c6857d76",
+      "title": "It's a Ghost!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0d6f3491-56cc-4553-b223-b70ee5488561",
+      "title": "Stick Your Tongue Out",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0dbd25b2-1b28-4f7a-8149-7ee655de1a30",
+      "title": "Thembi and the Singing Tree",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0dce36b7-d02a-4e41-9703-6016b14447e1",
+      "title": "Hen and Eagle",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0ef16b81-746b-4b52-b9e8-34fee9114538",
+      "title": "Dance, Khuzwayo, dance!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0f22bcdf-f5b4-46c7-95de-9cf76d9ce52b",
+      "title": "I can do it!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+      "title": "Why Can't We Glow Like Fireflies?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "0f7b5b0c-cf1c-42fc-b1bd-dd326b2eba59",
+      "title": "Day and Night",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+      "title": "Goby's Noisy Best Friend",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "11838814-3021-46a5-a0f4-d3933d683743",
+      "title": "What Am I?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "11b79b03-08cb-4343-9306-d1367e051a48",
+      "title": "Cat & Dog and the Yam",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "11d3c43c-25fe-494b-b1f7-78cb4ac10dce",
+      "title": "Festival Food: Aalum",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "12167955-503d-45ca-a5b3-3293b16369b9",
+      "title": "The Boy Who Always Hears \"Don't!\"",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
+      "title": "Gagan Visits Kamal",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "128ac0d4-1a0e-4e32-9187-2c19bada1e83",
+      "title": "Have You Ever Climbed a Tree?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "129db02b-7be0-4c85-94d1-fac3f0c7824d",
+      "title": "Rats!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "13e85ba4-5c09-44a8-8723-3b3f53c2f893",
+      "title": "Counting on Moru",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1405cec3-121e-4249-928e-24eda19ef1fe",
+      "title": "Stage Fright",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "14864840-f6f9-4b15-9e8e-f139c4354967",
+      "title": "Singing the Truth",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+      "title": "Josias goes shopping",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "161650de-9cbc-4c32-a96b-98768c7badf7",
+      "title": "Granddad is Sick",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 11,
+        "clearDone": 11,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "168bd317-f05d-4f35-945d-5dea82f77ae6",
+      "title": "Colours",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 16,
+        "clearDone": 7,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "17adc1e2-a80d-4ddb-ac77-ad5cec4e2f9e",
+      "title": "Zanele Situ: My Story",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "17c37f08-3c94-4d58-aa2e-f8e560513151",
+      "title": "Emotions come and go",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "17dd0de8-d50e-437c-93b0-2905bdf7d4a5",
+      "title": "A garden in Congo",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1847787b-0b02-43b5-a3ea-ea17dc63781c",
+      "title": "Shhhhh!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "185fd3c6-c911-45b9-9b12-b92130e40f1d",
+      "title": "Protect our environment",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1874a123-392c-4cc5-a2f9-198af8fb2126",
+      "title": "Rain",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 9,
+        "clearDone": 5,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "18836498-cbfe-4ced-aa2f-6eb4dc861c98",
+      "title": "Namu's bicycle",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 12,
+        "clearDone": 12,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "18a72f75-a6f7-48ad-bb28-1d8e1a417cdd",
+      "title": "Sweet Sunday",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "19ce45fb-d2e2-44ec-9d42-ba8b34c64f6e",
+      "title": "How the Insects Got Their Colors",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 24,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "19e020eb-4813-47cd-b602-a54854dcc72f",
+      "title": "Muna and Milan's Game",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 11,
+        "clearDone": 8,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+      "title": "What's Ameena Up To?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1a0f7f9b-a097-49dc-84ff-e13dc136a77a",
+      "title": "Friends",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1a20867a-0a98-407b-bcbf-e362080e3ed7",
+      "title": "Creatures of Old",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1a291673-8770-4f1b-9447-f68c167d83fd",
+      "title": "Sister! Sister! Why is the Sky So Blue?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1b061424-e11b-4b1b-955c-c09efff60681",
+      "title": "Eat Fruit of All Colours!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 20,
+        "clearDone": 20,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
+      "title": "The Best Nest",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+      "title": "Bath Time for Chunnu and Munnu",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1c62d5be-f0b1-4606-990f-01c0e3871cb1",
+      "title": "Cat & Dog and the Hat",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1ce1b505-7d8e-47e7-a05a-802a4ff154a3",
+      "title": "The fish that couldn’t swim",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1ce22216-9c56-4f0b-96f3-d048822fd7d8",
+      "title": "I Want That One!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1ce5152a-ead4-4d06-8591-b5ca3be32842",
+      "title": "Abebech, the female bajaj driver",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1d3a80f9-86fa-40b9-9c3b-e12dbbdc42ec",
+      "title": "Making Friends with Snakes (But from a Distance)",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1d66f456-e0f0-4cef-92ff-e257560f7293",
+      "title": "Put it Here",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 6,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "1e2448ba-a5b6-432c-8439-04d098209c8b",
+      "title": "The Day It Rained Fish",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1e4549a2-2327-4ca5-8e7c-25720ba3f333",
+      "title": "Turtle Story",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1e608cea-13ac-4a16-ad77-a5b918f9dd91",
+      "title": "The Bounce",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "1effbe88-337f-4151-ac5c-614c31ad0968",
+      "title": "The Village Leader",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "211f2b73-3f44-48c0-b5ac-d9430319e362",
+      "title": "The Biscuit Jar Must Fall",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "21b7d884-6bfd-4883-8f80-151d4798bdb3",
+      "title": "Turtle Dove",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 8,
+        "clearDone": 5,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "21c1471d-5314-417c-93f8-e2c1e2fa5b79",
+      "title": "Why Fly pesters Cow",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "21f776d3-0004-46fd-80f4-e5da72b4e621",
+      "title": "The 3 Doof-Doofs",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+      "title": "The Queen",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2321c86b-a6f0-4280-bf85-113c07070005",
+      "title": "Counting animals",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+      "title": "Under My Bed",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+      "title": "Sister! Sister! Where Does the Sun Go at Night?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+      "title": "Water",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 9,
+        "clearDone": 7,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "25a1a127-719c-4834-a446-3c5617489b72",
+      "title": "Goodnight, Tinku!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "25abd9d1-6153-4ca0-927c-3554c6af1cad",
+      "title": "Bathtub Safari",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "25c70240-3c88-447e-82e3-05836d986d23",
+      "title": "Bunty and Bubbly",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+      "title": "Anaya's Thumb",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "26a80bc5-3d73-41ec-a9f2-623f781364e4",
+      "title": "One, Three, Five, HELP!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "28385485-3cc3-4fbd-88c2-beac0c81f33e",
+      "title": "Where Is...?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 10,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "289b569d-c728-493b-96f1-7b3d04c87243",
+      "title": "The Lottery",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "28bd18d7-f163-4459-ac3e-3fd854521a80",
+      "title": "Luntha's banana garden",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "294f4ba2-305b-46ae-9965-7421250583a3",
+      "title": "I’m the Colour of Honey",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "295504f6-bf1a-4be7-8af7-63ff1db09f54",
+      "title": "Rabbit Becomes a Chef",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2a531db8-c4d7-4f2c-81b5-efcfe58608eb",
+      "title": "Many Mangoes to Share",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2b4b8bc9-c7a1-499f-a2e3-23561f118e5a",
+      "title": "Tara Finds Her Stars",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2b53bb21-ab0c-4555-8aee-51284c568f0e",
+      "title": "The Novel Coronavirus: We Can Stay Safe",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2ba486c7-b28a-40e7-900b-a4f8390501e7",
+      "title": "Sister, Sister, Why Don't Things Fall Up?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+      "title": "Grandpa’s Gold",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2c9b5aff-c44b-4dfb-8758-8f9992ceec3d",
+      "title": "Naughty Dog",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2cc5ebe1-fd16-4803-bf9e-3b3168b14a85",
+      "title": "How Hen Got Her Cluck",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+      "title": "My Street",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+      "title": "Funny story",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2e33da2d-0eda-48f5-a269-78acaf9ccf1e",
+      "title": "Big-Eyed Bee",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "2ec1e781-a6be-458a-9615-25f330039358",
+      "title": "The Girl Who Could Not Stop Laughing",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+      "title": "Every Minute Counts",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "30ccd09b-db7f-4f91-84c2-b0b49192c1a3",
+      "title": "Seven Colours in a Rainbow",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 17,
+        "clearDone": 4,
+        "storyDone": 6
+      }
+    },
+    {
+      "bookId": "317ba182-4ea9-4d94-ae85-348673881866",
+      "title": "The Pig With The Runaway Tail",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+      "title": "Fat King Thin Dog",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "328f98f6-fa75-4dc7-a73a-2eaeab02a857",
+      "title": "Elemental Master",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+      "title": "The boy who only ate pancakes",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+      "title": "The Storybook Princess",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3487bfc6-2afd-427e-a84e-3eec4d0cf887",
+      "title": "Clever Rabbit",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3688f9f0-057a-418b-abba-831a265f6f0e",
+      "title": "Not a dream",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+      "title": "Cube Cat, Cone Cat",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 33,
+        "clearDone": 11,
+        "storyDone": 8
+      }
+    },
+    {
+      "bookId": "37358cfa-aacf-40b4-b54f-3d859bf66150",
+      "title": "A Walk Among Trees",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "377135ae-9190-43dd-8583-6846a180ed57",
+      "title": "Samoosas!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3778cc04-957e-4514-a562-091e1571ca13",
+      "title": "Ann-Nem-Oh-Nee finds Adventure",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "38155502-537b-4a7f-89fa-56e63a849363",
+      "title": "Mother Nature's Bad Hair Day",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3819a121-ff22-47af-a52a-60585a61b52f",
+      "title": "Our environment, our responsibility!",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "38215e15-e68d-45e1-85d9-31036008d353",
+      "title": "Grandma's Glasses",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "386316fb-2460-4342-afb1-8c7f080c7da9",
+      "title": "Transport",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 19,
+        "clearDone": 16,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "38ceb721-7061-417e-a224-bafe783e78ba",
+      "title": "Dudu’s Hat",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+      "title": "Different Houses",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+      "title": "My first day at the market",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3ac32861-1a32-44d2-ac2d-829590c8855c",
+      "title": "Thimba to the rescue!",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+      "title": "ABCD - A Nature Alphabet Book",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+      "title": "Jock and Me",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3bc9bf8f-3eaf-4ca5-98c1-84b11b188021",
+      "title": "The dancing goat",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3c295726-e3de-41d8-a4f9-59afc71fb38a",
+      "title": "And Also!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3c9e9117-850c-4218-9c85-11d08aa7fef2",
+      "title": "The staring game",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3cb09564-f895-4872-b195-bf4208076210",
+      "title": "Snail Speeds Up!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3cdbd420-b696-4a8a-9eb6-c95e5ae4c37d",
+      "title": "Toto Imitates Grandpa",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3ceacdef-a465-4cff-9ad7-7fc1204320ad",
+      "title": "Brushing Is No Fun!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3cecc35e-16fb-42bf-ad5f-b50a4a2e9e60",
+      "title": "The Little Bird in the Big Mountains",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3e15e79f-e2d5-43c1-81c5-c71632c46e20",
+      "title": "What Shall I Wear Today?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+      "title": "Ah! Football!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3f1d245b-3f5e-462b-8444-6526800fa2cc",
+      "title": "Safety",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 10,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "3f4b342b-0e34-41cb-bd8f-c5cfc707ab51",
+      "title": "How to Catch the Wind",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 11,
+        "clearDone": 11,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "3f6699dd-4271-4b35-aca4-cfb20294c5f3",
+      "title": "How Zebra got his stripes",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "3fe3b57d-ca71-4f52-9b84-dc667d5341ed",
+      "title": "Wiggle Jiggle",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 16,
+        "clearDone": 7,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "4067c7e2-f3ab-4d3c-a3b3-a1accece52ed",
+      "title": "Drake the Magical Dragon",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+      "title": "Anansi and Vulture",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "411320d6-bf84-4e7f-855a-4e3da47d6a5d",
+      "title": "Tra's Red Bean Plant",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "41147272-6773-4441-99dd-b742efded9d9",
+      "title": "Farm animals",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "416602f2-dedd-45af-9269-b917f83817fc",
+      "title": "Adun, the Beautiful",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "42070e98-efd0-490b-9d14-8d933bf64b24",
+      "title": "In the End, She is Dead",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "43af7784-23ad-4a99-b664-cd0ed7c608c6",
+      "title": "My Body",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 12,
+        "clearDone": 12,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "44e90ebc-345d-4336-b287-424df24b5547",
+      "title": "My mother planted",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "45664c07-d4a6-4d91-af5b-be1ee4ffc621",
+      "title": "Welcome to the Forest",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "458dd71c-7055-493d-bc08-16905004d333",
+      "title": "ACHOO!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "45d22bb7-a34b-40c2-bb75-cf4ba0466dd1",
+      "title": "Why Don't Birds Comb Their Hair?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "469c59e5-a452-4d51-ae6f-398794bade2b",
+      "title": "Come stay with me",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+      "title": "Ammachi's Amazing Machines",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 42,
+        "clearDone": 6,
+        "storyDone": 5
+      }
+    },
+    {
+      "bookId": "475d9b8c-d563-4cca-a37f-599f51363613",
+      "title": "Why do we need bees?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+      "title": "The Biggest Pumpkin",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4782384e-d827-4dcd-ba8e-974883e70dfd",
+      "title": "Cow with one horn",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+      "title": "Where is my bat?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "486237fd-371c-4395-9da4-dd0418b2af5f",
+      "title": "Otium : A sacrifice",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "48fec0bc-6451-4e6e-b8c3-991843cd37ef",
+      "title": "How far?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+      "title": "Foxy Joxy Plays a Trick",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "49114885-94d2-467a-806e-a28d846d81ce",
+      "title": "DIVE!",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4922e16a-0030-4027-afeb-4843e414758a",
+      "title": "Inside the World Wide Web",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "497fbb3e-321c-4a14-9cde-2c77854b04ca",
+      "title": "Skillful musicians",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "49b7e962-a0f7-466b-acd3-e7b909994969",
+      "title": "I Like",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+      "title": "An A-maize-ing Story",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4a41bf84-47de-4ea5-a0d5-311d1293eaaa",
+      "title": "Hippo Wants to Dance",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4a7d0990-4ec1-4925-91db-16b051062235",
+      "title": "Where the Grass Is Red",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4aa98a6f-7e2f-4fff-8e0e-fb193501374a",
+      "title": "Myriad of Possibilities",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4b200f47-8aa1-493a-af10-f2a8d793c79c",
+      "title": "The Magic Letter",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4b63c1a6-1e6a-438a-a2e7-0bcd64f3209d",
+      "title": "Gul in Space",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+      "title": "We Are All Nepali",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4cd652fa-d087-4bfa-9169-36f58ab38957",
+      "title": "Amara and animals",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4d20bb6a-5c12-40a4-8875-af7500f2da70",
+      "title": "Tools for Rice Farming",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 9,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "4d83e570-9438-44c7-8904-5c189bcea7cc",
+      "title": "Let's Go Seed Collecting!",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+      "title": "The Hare & the Tortoise (Again!)",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "50b0d840-42a3-40e3-9e54-d92c167367a4",
+      "title": "Body",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "50d06c38-8a96-44c3-9199-f9a828f0e548",
+      "title": "Circles",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "50e1932d-f34a-4347-a90e-1e455b791e43",
+      "title": "Sister! Sister! Where Does the Sun Go at Night?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "50f7823d-da12-41ef-aa1e-5fdf4fc35bae",
+      "title": "The Journalist",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "51359b7a-99ef-4efc-98da-42971f07caa6",
+      "title": "Teaching Pa",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+      "title": "How Do You Sleep?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 23,
+        "clearDone": 22,
+        "storyDone": 11
+      }
+    },
+    {
+      "bookId": "517afe70-3165-4256-9e04-651f4d7b8b32",
+      "title": "Puppy's Birthday Party",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "52ac5857-f96c-4446-b8bb-068443891f83",
+      "title": "The Deviants",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "52e4a5cb-f0b2-4b8a-a8aa-d75f44c9b8ef",
+      "title": "The Night the Moon Went Missing",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+      "title": "Playtime",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "543cbe15-1661-403f-a45c-8a1b2ab4bc74",
+      "title": "The Last Hope",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "54a314dd-6261-40cf-996c-ffd9b65dc22c",
+      "title": "Clean Cat",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 31,
+        "clearDone": 28,
+        "storyDone": 5
+      }
+    },
+    {
+      "bookId": "54a620df-93ad-4c2b-98cf-d27e5c389407",
+      "title": "Keeping Clean",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "54aa8425-c9fc-41a5-aa49-e3389723522c",
+      "title": "Animals compete",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "54f4385a-4302-4aed-887d-e0fe738f3ab7",
+      "title": "Let’s Party!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5548ad13-3b0e-49b8-af66-2757e63dd028",
+      "title": "Everyone is Different",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 10,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "55ace5f6-5110-4b8c-ade3-b23484ceac47",
+      "title": "Searching for the Spirit of Spring",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+      "title": "Abel and his sister's doll",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "579fd9ec-0e4b-4121-8092-df0180caa841",
+      "title": "Abebe and the English boys",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+      "title": "The Tree",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "582d036f-0dcf-4823-a569-aad0235345fa",
+      "title": "Banzi’s Busy Bees",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "58ea5bac-5712-410d-ab71-453ec7c0243e",
+      "title": "Monkey business",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "59654648-761a-4d26-b9c4-b1a053b2749d",
+      "title": "Curious baby elephant",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "597e5ce3-f3b8-41fb-8cb6-7d911aa9a99b",
+      "title": "Cat & Dog: Dog Is Cold",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "59e22338-c304-4520-b1fd-c1ac4c0ea014",
+      "title": "Under the Invisibility Cloak",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "59e51357-18a5-49e1-a6e5-020a5819c2a5",
+      "title": "Fifi and Teddy",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+      "title": "The Big Mess",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+      "title": "How Many?",
+      "bands": [
+        "ga",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 22,
+        "clearDone": 5,
+        "storyDone": 3
+      }
+    },
+    {
+      "bookId": "5ab8286f-941a-49ce-97ca-a459d21baeac",
+      "title": "Who is big?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 22,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "5b59c278-808f-4ed7-b65c-7ecf29475b7b",
+      "title": "Dolly and Her Little Red Umbrella",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+      "title": "My cat is hiding",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5c146c63-ae43-4283-a107-d102a0d080e3",
+      "title": "Walking Together",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 26,
+        "clearDone": 26,
+        "storyDone": 5
+      }
+    },
+    {
+      "bookId": "5c25657f-f52d-4e96-be8b-175c5df6c546",
+      "title": "The Soil",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+      "title": "Whose Voice is This?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5d893a79-698c-4b0e-abd2-fc7bd301c4c3",
+      "title": "Ama and the Golden River",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5d8c292f-2cdf-414c-acab-90716d09f4ce",
+      "title": "A Dancer’s Tale",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+      "title": "When Will Amma Be Back?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+      "title": "My first pair of shoes",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5e618b00-0d72-4d43-b74f-c906ceda39dd",
+      "title": "The Pumpkin Chase",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5edb2f85-d159-4c82-8f39-ce2e61e00136",
+      "title": "Dance, Mihlali!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5ee9e949-a241-43e0-afb9-acc2ad9ace03",
+      "title": "Prach and Sathae",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "5f21e71c-8555-4c88-9dc5-4781f569b964",
+      "title": "My Red Skirt",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "603f8c5d-cc26-40e7-a800-32b40f4d41e4",
+      "title": "Where is Thabo?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6069c13f-8217-4e71-9218-1710c2c9c229",
+      "title": "The Animals Meeting",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "60f94026-43b7-48ec-90ef-d9ea07a5c975",
+      "title": "The Auto That Flew",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6158b723-82ae-464e-afd2-7ffbc479ea1d",
+      "title": "Anton goes to school",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+      "title": "Let's Play Cricket",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "631d996a-2584-4b27-ab8a-3d721da35368",
+      "title": "Senses",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 23,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "63da0bb6-8d1b-4401-ba91-cdf57f18776d",
+      "title": "The Missing Bat",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
+      "title": "Do and don't",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6485f1e5-3c3f-409e-9a22-67caabaac3cb",
+      "title": "Cockroaches Fighting Humans",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6585e1cc-da30-4230-b057-0e11cfb8d7e2",
+      "title": "Peter's Peanuts",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "667854a6-4962-41c5-b3a9-77450b73c9b8",
+      "title": "I Spy!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "67fa7124-e200-4f1e-8c86-7f574a2cb124",
+      "title": "The fish and chicken’s wedding",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+      "title": "Come back, cat!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "68763f98-394f-43eb-bff6-3b5c1387e806",
+      "title": "My Aunt Sells Fish",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "689f3734-8b8a-4264-9ad7-f7bf9bcfea3d",
+      "title": "The Lion Runs and the Cow Walks",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "68ddeac1-3709-48f6-a962-cb94a571cf64",
+      "title": "What Are They Doing?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 10,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "69814471-8933-43d9-b18e-873627fb5cd2",
+      "title": "The Voyage for the Sea Beast",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "69985581-b57e-4f1a-ac58-04895ecb524d",
+      "title": "The best thing ever",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6a2a278a-d870-4d39-a2d6-f5f60fce0dae",
+      "title": "I love forests",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 9,
+        "clearDone": 8,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+      "title": "Three Gifts",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+      "title": "I know colours",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6aa5d9a4-3aa6-437b-82d7-8d81e6d8133f",
+      "title": "The Timid Train",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6aa8efc9-d046-41ae-aa81-4a8c1242ddcb",
+      "title": "How to Tame a Monster",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6aab24e8-62cb-4f61-b3a3-18fb8756d829",
+      "title": "How Heavy is Heavy",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6b7c1520-0214-45be-ae87-86c928e77e50",
+      "title": "Have you ever seen?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6c2bc602-31d9-4cf3-b45d-7895dabd2ba8",
+      "title": "Aliko the Farmer",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6c3687fb-67cb-4760-99bf-0bb9bea36959",
+      "title": "Lost in the Internet",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6d28e2d2-6f21-4112-bab1-fc530c664a09",
+      "title": "Joanna’s Grannies",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1",
+      "title": "Now I've Got You!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 31,
+        "clearDone": 13,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "6d6d0949-30f6-4f6a-a846-5bb4d00f0f01",
+      "title": "What are you doing?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6df7c5b6-3a76-4893-8c45-b42dfa0e293e",
+      "title": "Noisy Crows",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6e008663-b074-453e-ab01-475ec2012b84",
+      "title": "How Heavy is Heavy",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6e6c6cad-6877-4570-9412-64458bfddba3",
+      "title": "Ariana wants to visit Kenya",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6e8af588-0c28-46dd-8b1a-6a62d6bb9028",
+      "title": "Mme Maneo\\'s Pumpkin",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6e8b3442-1404-4172-865b-3dcd6c5848d9",
+      "title": "Tell Me, What is a Drone?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 30,
+        "clearDone": 30,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "6ef152b5-db3f-4246-a28c-83298b1328c7",
+      "title": "More or Less? Need to Guess!",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6f012016-832e-4256-8acc-029a3d3f0485",
+      "title": "The Weird Storyteller",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "6f90c3f1-a37c-4065-bd74-5a389b503799",
+      "title": "Flower Garden",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 10,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "70744de7-e574-4399-b392-e3668bdeb9f5",
+      "title": "The Elephant in the Room",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "70d4dff6-8d65-4ab0-b436-cae963cf7a52",
+      "title": "I Can Smell...",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 12,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+      "title": "Sister Where Does the Sun Go at Night?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "72391f26-4d4e-4966-8abf-5fa5e6a5ab7e",
+      "title": "Grandma\\'s bananas",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+      "title": "Grandson Wants to Draw",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "72e4f5b5-e8ae-4bdb-a70a-7d03d7ed5bcc",
+      "title": "Let's Ride on Raindrops",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "73115851-7307-4b76-9c04-0e69cc3fc740",
+      "title": "How Hen Got Her Cluck",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "73f7a0c5-a99e-4792-ab4c-ed2eaac9c3a1",
+      "title": "Adventure around South Africa",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+      "title": "A Fish and a Gift",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7599d2a0-2404-4cad-8826-da6ee0288391",
+      "title": "The Red Raincoat",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 39,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "76d2bd7b-c064-4601-990c-827b716647a5",
+      "title": "I Can Dress Myself!",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+      "title": "Sentence Street",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7724bc5b-0ad7-4b2d-a722-56df31f2476e",
+      "title": "Run Rabbit run!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 20,
+        "clearDone": 13,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "77ac1259-9c45-4cdc-a2cc-2c9ff2fcfb3d",
+      "title": "Best Foot Forward",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+      "title": "The Little Red String",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "785b82a2-93bc-46e1-8b26-158411b3c29a",
+      "title": "Amazing Daisy",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+      "title": "Billy to the Rescue",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "78e1b240-246b-44f0-b461-3dce8708eac6",
+      "title": "Alidu's family visits the zoo",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7a251404-9fc9-4787-99e7-195dc3560675",
+      "title": "Tine and the Faraway Mountain",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+      "title": "Palm tree",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7af5ad7b-d782-4ecd-b955-d29e8d4a437a",
+      "title": "The race",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+      "title": "The Nun",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+      "title": "Lost Toy",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7d1d7aea-2e30-4ec5-9b06-52462948b18c",
+      "title": "Baby Babble",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7e992739-0bd6-4482-8e56-597f9b279442",
+      "title": "Bon and Butter",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7f38a7db-b3d9-495c-bd5c-e3490b52d908",
+      "title": "How to help someone in water",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7fb9c888-bd08-4d15-b4bc-083d0b7bdfb5",
+      "title": "Share it fair!",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "7fe45b97-674c-4d36-a0ee-ba47ffb12fc9",
+      "title": "Tikky! Boom! Tish!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 12,
+        "clearDone": 7,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "80bd46bd-8071-477f-b051-0295c1e1a014",
+      "title": "The Drawing Game",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "81d6bbec-84f2-4495-ae80-e98247108071",
+      "title": "Nema buys thread",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "81d846f7-5426-470a-88ec-6bcd1603b4c7",
+      "title": "How do you want your eggs?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 12,
+        "clearDone": 11,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "81f30f9e-a5b8-4f74-b9d1-0053a22b5065",
+      "title": "City of Stories",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "81f89d13-c1cb-41e1-a392-8875b9d94950",
+      "title": "Baby Mosquito",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "822d01d2-f987-43d7-a8c9-82f59f163ea5",
+      "title": "The Archer",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "822f3a3f-79ea-4115-a9ac-f272e7f5e9e9",
+      "title": "Trees",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 14,
+        "clearDone": 3,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "824b1201-7acd-45b7-8dc9-b024470c8eb3",
+      "title": "Tone’s Big Drop",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+      "title": "Little mouse with fur",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "82961406-6392-4372-9a3f-6c2c3a589be7",
+      "title": "Feet, hands and head!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+      "title": "Lost and Found",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "843ea655-b8cb-4553-a736-2481c4fd27da",
+      "title": "Waters of Mulunguzi River",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "84548a25-b29a-463e-a88b-d8324fdd6cdf",
+      "title": "Talking about the earth",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "84ec641d-6266-4a10-853a-2b2608da2d21",
+      "title": "A Butterfly Smile",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "85a09f29-f626-488b-8bcf-a8536156989f",
+      "title": "CHOCOLATE COMPETION",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "863d9314-232a-4915-b9ce-b845bfc83eba",
+      "title": "Satya, Watch Out!",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a",
+      "title": "A Very Tall Man",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+      "title": "Everyone Eats",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8711b5de-35b4-4995-bb35-5260ee84b33f",
+      "title": "The Fascinating Fibonaccis",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+      "title": "Grandpa Farouk’s Garden",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "87c3c351-dbc1-49b4-aa78-5ee0613bfcda",
+      "title": "Goplu's Train Ride",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "87db475d-762b-438f-9d68-6400b248008a",
+      "title": "King of the birds",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "87dd160c-4b51-45f1-ba6c-ee1c8243eb51",
+      "title": "It's All the Cat's Fault!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "885191f7-8b6d-4bf0-9210-14529f6f43e0",
+      "title": "The Best Gift",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "88b1d706-0218-4d78-b90a-9c684478ab8d",
+      "title": "The Day All Colours Disappeared",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
+      "title": "The Adventures of Mboza and her Rooster",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "88d2ca92-acfc-45bd-ad78-f3e70be83714",
+      "title": "When We Are Home",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 11,
+        "clearDone": 5,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "88e1b262-12cf-439e-a051-f388be3c40d8",
+      "title": "Avani and the Pea Plant",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "88fc47ae-f153-421b-a823-87ddef9b3117",
+      "title": "Maggy and Doris the Cat",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 12,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "89029426-c127-407f-ba7d-ab1cce075831",
+      "title": "Who Took My Shoe?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8930eb45-b561-4949-8eef-d5e89f31137a",
+      "title": "Adjoa and the Magic Bubble",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+      "title": "Tortoise Finds His Home",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "89e1a2e9-04a5-4a3d-8988-9ca971c906fd",
+      "title": "The Doctor",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "89ea0adc-c2a5-46ba-9e00-d3cc178b19ec",
+      "title": "A house for Mouse",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8a44f75f-f1c5-4e8f-8437-49a7f841979d",
+      "title": "Lazy Anansi",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+      "title": "Topsy Turvy",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8ae9af8f-0299-4af5-a55f-5759c70f2710",
+      "title": "Gul in Space",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8bff431a-7376-4213-82af-94bba46c3020",
+      "title": "Amahi gets a Library",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8d3528ac-193a-455b-a9e5-ce759074d289",
+      "title": "Anina makes lemonade juice",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8d8c62c0-1a17-4677-9db3-45e6984daf5f",
+      "title": "The Rainbow",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 10,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+      "title": "The Day the Vegetables Came to School",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8e39e46a-c228-4a3e-ae32-beea952019a8",
+      "title": "Auntie Boi’s Gift",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8e715a86-0ffc-46a7-b6fc-6d4c33bc3d38",
+      "title": "THE TRAITOR",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+      "title": "The Birthday Chocolate",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8eac6478-452e-48ab-8373-567159745c22",
+      "title": "How Do You Eat?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 28,
+        "clearDone": 21,
+        "storyDone": 15
+      }
+    },
+    {
+      "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+      "title": "Knock! Knock! Knock!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+      "title": "Where is the kitten?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "8fc3c188-0c24-479d-a560-c551c6aa93ca",
+      "title": "The Big City",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9068c946-3273-4d20-9850-ea5a2e941174",
+      "title": "My red ball",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "915bceb9-b20f-436f-9f50-44a1c69f17ee",
+      "title": "Can Duck Jump?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 8,
+        "clearDone": 5,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "92f4469b-d30a-4df2-b350-a759b6b79f30",
+      "title": "What type of teeth?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 9,
+        "clearDone": 4,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+      "title": "Africa Unity Race",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "93dfbdba-83aa-4034-b100-35b09eed6494",
+      "title": "Animal Hide-and-Seek",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9409cb46-cce8-4572-abbb-d423daa5a7de",
+      "title": "That’s Not Thabi, That’s a Hippopotamus",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "94b26c7e-7435-4632-a0ab-aa8284525545",
+      "title": "Miss Helen’s Magical World",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9596ecf5-efe0-4044-9519-f08e1e5b8ad6",
+      "title": "Rhyming Grandpa",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "96ee90d7-a78b-4cf6-9e29-1a1e5b5d50b6",
+      "title": "LONE WARRIOR",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "97722ec6-3c7f-41b3-a5d8-11c6d2e54c92",
+      "title": "What Does The Firefly Have?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "97746e60-ec7d-4432-bd2f-080452c288b9",
+      "title": "Where is Gogo?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "97e546ff-c82b-4da0-8bce-675718f87812",
+      "title": "Brave Bora",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "97fe6567-83e1-497e-9531-205a10f40e58",
+      "title": "Bobby falls",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "98856c27-de2a-4e66-8e05-c178d87ba375",
+      "title": "The Adventure of the Three Mice",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "98c15dac-6d2c-4081-bc58-0072dd474453",
+      "title": "Selemeng's cats",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 30,
+        "clearDone": 10,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "98f28883-74ec-4356-8666-dc444f22f4ab",
+      "title": "Why Hippos Have No Hair",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9940464d-4438-4ed5-bb1e-23a3f586c95e",
+      "title": "Get Down, Rocky!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "99444b9e-34de-4c72-b02f-f07fceb41853",
+      "title": "Lynne\\'s birthday surprise",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+      "title": "A Book for Puchku",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "99fcd964-56bf-41a4-8959-b1c2504fcdba",
+      "title": "Tlotlego’s Tea Party",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9b625b58-c3db-49f0-bf69-14152dffac5e",
+      "title": "What Is It?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9bee19a5-50f0-4ae7-997e-f901f71f0a9e",
+      "title": "The King of Mkolokolo",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9c2a5650-e605-45dc-bf2a-ca84b0d17732",
+      "title": "We Are All Animals",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+      "title": "Can We Count Our Cats?",
+      "bands": [
+        "ga",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 35,
+        "clearDone": 14,
+        "storyDone": 16
+      }
+    },
+    {
+      "bookId": "9d3eeaf6-cfa1-47f4-9124-f48290260401",
+      "title": "Drum",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9d7e925c-62ea-4f62-995e-147a074582a7",
+      "title": "Papa and the Snake",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9dda6f2a-ae40-4136-9aae-823e056b3df7",
+      "title": "The Cat in the Ghat!",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+      "title": "The Box",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a0879b4f-810c-470f-ac7d-037d25b54206",
+      "title": "Types of shoes",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+      "title": "Ann interviews AI",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+      "title": "About Birds",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+      "title": "Waiting for baby",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a0d6eb4e-acfd-4ad7-b835-7a092db138f4",
+      "title": "Little Jojo\\'s long tall tale",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+      "title": "The Dream Pillow",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a19bfe12-cb12-4e24-907d-a8a6aecc636d",
+      "title": "Busy Ants",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 22,
+        "clearDone": 7,
+        "storyDone": 3
+      }
+    },
+    {
+      "bookId": "a2b28136-e43a-44f0-bba5-a86c5c6f0eb1",
+      "title": "Cheep Cheep Drip Drip",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a2b6ac8f-e963-4452-8bae-c62e89db96be",
+      "title": "The Great Cake Contest",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+      "title": "Devi and Bonda",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a307dc4e-b92d-44e1-bea1-0c6cb298294e",
+      "title": "Who Threw the Shoe?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a31185db-5f2d-4c1a-a54c-f3cf9312ef60",
+      "title": "Devi and Bonda",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a39f0e90-d4b3-47e0-adbf-bffbf6e75cca",
+      "title": "Is it salt or sugar",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 7,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "a3f51da8-8d50-4b22-a311-ac996c5f448c",
+      "title": "Did You Steal My Chestnuts?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a40d49a5-ca6e-46fb-a7fe-9205623003a9",
+      "title": "How Stories Came to People",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a44f15fe-4deb-4393-b7bf-c6dcafdb54c0",
+      "title": "Listen to my body",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 31,
+        "clearDone": 17,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "a460a914-5e94-4fc8-aed0-32b8ef9f0e2a",
+      "title": "My parents",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a5108dec-b1e6-4a17-b27a-2e50fee8dcb4",
+      "title": "Sister! Sister! Where Does Thunder Come From?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+      "title": "My Big Sister Can See Dragons",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a6811909-b026-4dc1-9369-02ec2988f750",
+      "title": "A trip to the tap",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a744ab5d-5911-40d2-940f-2f8e14a941af",
+      "title": "Dira and Chaku",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
+      "title": "Polygon family",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+      "title": "Who is Faster?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+      "title": "Khalai talks to plants",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+      "title": "The Generous Crow",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+      "title": "Busy Mother Hen",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a8d094fe-f44c-481b-aa70-d0bddce6214b",
+      "title": "Colorful Birds",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a95a8569-cf54-4828-b4ad-d1297a36dd14",
+      "title": "Buttons",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29",
+      "title": "Different Occupations",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 24,
+        "clearDone": 24,
+        "storyDone": 20
+      }
+    },
+    {
+      "bookId": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
+      "title": "African Day at my School",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ab0ae0d8-1031-4e7e-bd43-ee85485bcbd8",
+      "title": "Dum Dum-a-Dum Biryani!",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ab37f9a3-72fd-46f0-871a-ecf52669a619",
+      "title": "Manimaala",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+      "title": "Gappu Can't Dance",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 34,
+        "clearDone": 19,
+        "storyDone": 2
+      }
+    },
+    {
+      "bookId": "ad27fc90-c32e-44bd-b496-09755c5901d3",
+      "title": "Esuuk Builds a Bridge",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 25,
+        "clearDone": 9,
+        "storyDone": 4
+      }
+    },
+    {
+      "bookId": "ad41a3ae-05e5-4069-8d56-63500541b120",
+      "title": "Animals, Animals",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 8,
+        "clearDone": 8,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+      "title": "A Tiny Seed",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ada23d92-0008-4d36-817d-d9b263a6dc96",
+      "title": "Sniffles",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "adac154e-ecad-4785-b932-da4571da49aa",
+      "title": "Adiza's Journey",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+      "title": "Akai's special mat",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+      "title": "Akadeli's Lucky Day",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "aefd852c-53f4-4b07-80b9-417cabe2fc11",
+      "title": "Who is our friend?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "af176340-f002-487a-bd62-8d0fcc6c52e7",
+      "title": "I Hate Winter",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b0041690-5994-46aa-b46f-eff9bf36173b",
+      "title": "Is This My Home?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+      "title": "This is Mara's family",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b0cfe86a-9950-41d5-a574-729bf69e4221",
+      "title": "The Race",
+      "bands": [
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b11f28f9-baa9-4312-84bd-c652bd979eeb",
+      "title": "Message in the Sand",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b1f9c641-444c-4a05-8f15-bb9b6e94693b",
+      "title": "All About Nepal",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b28326dd-a4e3-4098-987f-2dc209dda889",
+      "title": "Sister! Sister! Why is the Sky So Blue?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b2f170ee-4658-4fd8-85e0-2f0a3c05497a",
+      "title": "Mina and the Birthday Dress",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b3326127-e2e1-4eb7-87d3-8a9db47e641a",
+      "title": "THE LIFE CHANGING LESSONS",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b3e9bd4f-c73b-4996-8975-2bcbcd534028",
+      "title": "The electric fish",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b3faaf04-b3c3-45d7-be61-9850a3de9479",
+      "title": "Maddy Moona’s Menagerie",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024",
+      "title": "Going Places",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+      "title": "Soccer skills",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b555f495-bd1d-4b42-a24e-d1aa3d0338f4",
+      "title": "It Wasn’t Me!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b5c1341c-2cd5-487d-9e65-70686bb48ade",
+      "title": "All the Darkness that We See",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+      "title": "Is There Anyone Like Me?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b610a058-76d0-46f2-af07-064fd7e37a90",
+      "title": "One fruit, two fruits",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 16,
+        "clearDone": 1,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "b6a7e778-8087-4934-8573-abaaae2e5e76",
+      "title": "Together We're Strong",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b74c2d65-0565-4c71-8a48-8200c8181d1c",
+      "title": "Caterpillar Lives in Our Garden",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 7,
+        "clearDone": 7,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+      "title": "A Day Out",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b97850a8-48d2-4006-9ce3-1d4607c2fbab",
+      "title": "Abby and Layla",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 8,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+      "title": "Mr Mkhize\\'s quarters",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "b9ef7bdf-6fb9-4262-a104-174222254081",
+      "title": "The blacksmith's dilemma",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ba9c8f31-9939-45fb-b766-a6448f316163",
+      "title": "Clever Pig",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "baddfef6-9fd9-4c2f-826d-869d0b8069d9",
+      "title": "Run, Run, Run!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "bafd3447-4b64-46a1-a924-13d8ff3049bc",
+      "title": "Fruits and Vegetables",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "bb0bd7fd-f2d4-4aa4-a8be-de720d5b1ba0",
+      "title": "Ruthless king, Jake",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+      "title": "Bountong's New Hat",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "bb97b3bf-cc6d-4b0c-b58c-6aba726abd36",
+      "title": "Mr Motaung's thirds",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+      "title": "I Am a Girl",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+      "title": "The Magical Glasses",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "bd6730ff-079b-4b8e-89a8-7dc0be63a293",
+      "title": "Refiloe and the washed chickens",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "beb45a7e-559b-4260-8f6f-8a477d8954d4",
+      "title": "The Walking Mountain",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "becf49ab-e277-42ce-a3b0-c29453997c31",
+      "title": "Rain for Nomvula",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+      "title": "Grumpy Cloud",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+      "title": "Aaloo-Maaloo-Kaaloo",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+      "title": "Elephant's nose",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+      "title": "The Humanitarian",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+      "title": "Let's fly!",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c30e21db-b9ee-4e45-935b-8cabd703118f",
+      "title": "Unni's Wish",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c33be27e-539f-41af-a4ad-f7cc341bec1f",
+      "title": "Learning to Count",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c3d828c7-f99e-46d4-ae56-923b5549d7e7",
+      "title": "Pig that wouldn't listen",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c57fa0b6-0377-4b20-ba80-aaa4ed5bb67a",
+      "title": "Hello",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 29,
+        "clearDone": 21,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "c677ec7c-a00d-4d7c-bcbf-902b2810547f",
+      "title": "Small and Big",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 8,
+        "clearDone": 8,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "c6e38829-1d9c-4bf3-930e-b855822f768d",
+      "title": "What’s In The Pot?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c7232226-1e71-44fd-96ea-c6f72e323683",
+      "title": "The Bee and the Elephant",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+      "title": "The Magic Block",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c7685ea7-6764-482c-ba30-95dc6ce99c15",
+      "title": "Graca’s Dream",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c7bd71c5-a3a1-4308-864c-78d7b4825ffd",
+      "title": "Andzani, the astronaut",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c7dee930-2ba2-479b-b9bd-b5efc8acc068",
+      "title": "Can We Eat a Rainbow?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+      "title": "How Ant Saved Dove",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ca06ef75-0bec-40db-ab6e-1bc8a59389ed",
+      "title": "Jadav and The Tree-Place",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "cb1e5a11-2ad7-4efb-a2e5-8286fb3530ca",
+      "title": "Keeping Clean",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 16,
+        "clearDone": 11,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+      "title": "A Beautiful Day",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "cb763542-a8dd-4233-9798-9220589cc919",
+      "title": "I Love My Planet",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "cc836a33-e9ea-473c-a232-9a65862c4126",
+      "title": "I Will Help You",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+      "title": "May Searches for the Sea",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "cd37c73c-2b79-4eaf-9bbc-5c7f506ee832",
+      "title": "How Does the Toothpaste Get into the Tube?",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "cdfd2b46-6ed5-4bbb-befc-017b99bee502",
+      "title": "Amara and the magic tree",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ce7fe65c-ca85-444d-ba99-61c9dab36354",
+      "title": "The Boink Mystery",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "cecc5f26-cade-4f2a-9623-4c70db9330fe",
+      "title": "Woof-woof!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "cfafc275-8cd3-4032-8f23-26cd21f31f59",
+      "title": "The Amazing Adventure",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "cfb98590-fca4-455b-9b44-6835ac25c706",
+      "title": "Aki finds a kitten",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+      "title": "Tiger, Tiger, Where Are You?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d026c878-88b5-4215-9085-68fdd1982dcb",
+      "title": "How Do Aeroplanes Fly?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d0f39472-519e-4f50-8d11-3915e4653df7",
+      "title": "Sekuru Mkuku",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
+      "title": "The Case of the Missing Water",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d0fd637b-c836-45db-a33a-8c7ce232f06a",
+      "title": "The Vindicate",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d11b9e75-0b2a-4382-a400-92f0a7634d54",
+      "title": "Lazy Mama",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d1b7c707-19c0-41cd-ba2e-2487487e2ccd",
+      "title": "Anansi and Turtle",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d1c234f4-b1ea-41c3-b10f-f667c042faad",
+      "title": "There’s an alien in my house!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d21a7da3-4ae7-413b-bfbd-fd6659e502f1",
+      "title": "Catch That Cat!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d28d9c03-49c1-40f7-8b17-ea29fd47ee0d",
+      "title": "Baby’s First Family Photo",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+      "title": "Let's Count Legs",
+      "bands": [
+        "ga",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 8,
+        "clearDone": 7,
+        "storyDone": 3
+      }
+    },
+    {
+      "bookId": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+      "title": "Day with my doll",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d4637211-1f34-4978-a734-4f6c9faead69",
+      "title": "Fire! Fire!",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d46b3d1c-9ca8-4007-926b-f2e47d10ca3d",
+      "title": "Tara Finds Her Stars",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d49c80e3-06fb-4c99-9913-1df6fefd2a3b",
+      "title": "Counting Together",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 11,
+        "clearDone": 5,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "d49dbc88-1818-485f-bb7b-3ce4b4bc731d",
+      "title": "My Special Hair",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d618616f-429a-4f55-8dea-3a00b0cdd3e1",
+      "title": "How do Airplanes Fly?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d686d8c2-176f-493b-b2e4-6e9683074ea4",
+      "title": "Lion and Warthog",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d74daf84-0582-4c06-917d-c2587ae6dd7e",
+      "title": "The Golden Bird",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d77adddb-4e32-482e-b3fa-896a3330c2e9",
+      "title": "Busy Busy Sun",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d7a36175-7d2b-4840-ad28-87c25bc32aef",
+      "title": "The day the Sun went away",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d7fbca52-f443-4171-8950-f715744cf912",
+      "title": "Who is following Orok?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
+      "title": "Elders",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "d8a70d68-05b5-406f-a33d-d4c25dfbc6b2",
+      "title": "How Do You Feel?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 8,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "d8ddc18e-ccdc-4d8a-8de1-15e4134903c4",
+      "title": "Bed-Time Stories",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 10,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
+      "title": "My Egg",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "db59b22b-343f-4256-a7bc-98678bc638d2",
+      "title": "My Little Garden",
+      "bands": [
+        "ga"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "db745a7a-d6a8-483e-bb3a-5b4b8375822e",
+      "title": "You! Yes You!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+      "title": "Julia Loves Books",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "dc6ec1fd-1cc1-4546-bc8c-10be2f9d56ed",
+      "title": "Big-Eyed Bee",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "dc8d4101-6bb5-43ba-84ed-dccfec0c9d22",
+      "title": "ACT OF AMENDS",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+      "title": "Ga-Mohana – The Hill of Wonders",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ddcf0624-4474-4080-b7f7-b8a4101d814f",
+      "title": "26 Letter Alphabet",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+      "title": "Bo's Treasure",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ded52abe-9fa2-4255-a315-c618b288b397",
+      "title": "What shall I use to travel?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "df514a71-9a30-4d25-be06-91000b96c385",
+      "title": "Abike\\'s day",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "df9fd7ef-7540-4466-a47f-81b4e333d948",
+      "title": "What’s happened to our water?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+      "title": "Just Like Me",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+      "title": "Thato’s Birthday Surprise",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e09451b5-9d35-4b54-9481-694b2cac9951",
+      "title": "Leo's Planetary Parade",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e0cdb440-3900-4741-9293-a0a7c20be2c0",
+      "title": "Humanity Changes With Time.",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e18f8c0b-3a16-4012-ae6b-b00fc76c4036",
+      "title": "One Summer Afternoon",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+      "title": "What If?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+      "title": "Angry Akku",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 120,
+        "clearDone": 22,
+        "storyDone": 8
+      }
+    },
+    {
+      "bookId": "e2a0bd45-e138-4c4e-9e37-de1a7c8344bf",
+      "title": "Fana and her animals",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e2a18ad0-fc00-459d-80b9-2ba62e69a5b7",
+      "title": "Creatures of Old",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e2d692c0-4c39-4626-b38d-5042046a9ad4",
+      "title": "Brave Rima",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+      "title": "Ali’s Little Star",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e4886200-0a88-4863-9324-b004f98238be",
+      "title": "The Mango Tree",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 12,
+        "clearDone": 12,
+        "storyDone": 5
+      }
+    },
+    {
+      "bookId": "e4887731-f54e-4a29-9bf3-a0cca32e7301",
+      "title": "Mango Lick!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e4a0f22b-7744-4dfd-8b00-697322eca512",
+      "title": "The Abominable",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+      "title": "Keeper and His Nursery",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e4caa924-c01e-4acf-8111-b989d546b359",
+      "title": "How I Feel",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e5872c12-5805-4caf-ba76-a07ae88f4c5f",
+      "title": "The Royal Toothache",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+      "title": "I Am Not Afraid!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
+      "title": "Going to the city",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+      "title": "Bheema, the Sleepyhead",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e61f2d27-9c2a-4eb0-a2e8-641ec2ea1347",
+      "title": "The Magic Block",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+      "title": "We Visit Siem Reap",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e68631eb-7731-4772-9d0c-2aa09d275e3e",
+      "title": "The Humanitarian",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e690cc6e-ebfa-4c3f-b767-1d117a95df18",
+      "title": "Who Ate My Hat?",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+      "title": "Who's That Baby?",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e71836df-f36a-4724-b618-a8806812fa04",
+      "title": "Disobedience!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e7439829-20fa-44d8-8938-88d67b4beffe",
+      "title": "Annual Haircut Day",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e7a3aba6-abff-41b2-ba1c-2aed7d222314",
+      "title": "The Bone Puzzle",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e7c9dfa6-f464-4b6e-abaa-fcca26418a9d",
+      "title": "Kaka and Munni: A Folktale from Punjab",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+      "title": "Same Same or Different",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+      "title": "Azizi the doll",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+      "title": "This is How You Count Eggs",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e8d7609a-b683-4da4-a38e-a7ecea393683",
+      "title": "In My Garden",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "e94651f3-ed43-46c3-a581-8acded2a547c",
+      "title": "Baby Talk",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+      "title": "I don’t want to go to sleep!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "eaadd220-9a0d-4784-b103-b8de5e12dbe9",
+      "title": "Coding Is Everywhere",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 19,
+        "clearDone": 6,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+      "title": "Annoying mosquito",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 23,
+        "clearDone": 1,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "eb3680ba-b854-4a55-ad6c-01d92c7fc117",
+      "title": "Baby Giraffe and the Sun",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "eb4feef0-0bb3-44d9-b196-e2834430764d",
+      "title": "Who Stole Bhaiya's Smile?",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
+      "title": "\"My Fish!\" \"No, My Fish!\"",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+      "title": "The Grand Patch Up",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ebddcc53-8058-43e5-90d1-11a1b2eb0ccb",
+      "title": "I Dabble, Waddle, Wiggle, Quack",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ec01da46-45ac-4907-ab42-f4bbf4ae59c7",
+      "title": "Amo and the missing mielies",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ec67c339-60b2-426f-b6ad-38baa97eb238",
+      "title": "The Auto That Flew",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+      "title": "Kaushik, the Kind Detective",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ecf67ca5-42a2-4097-a154-627ef8640738",
+      "title": "Let’s have an inside day!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 13,
+        "clearDone": 13,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "ed59866c-0955-415d-a449-3db29aa588a0",
+      "title": "THE KING OF THE GOLDEN MOUNTAIN",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+      "title": "A Friend for Little Goat",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ee8c8337-7b9b-4d67-9dbf-6bf194abffad",
+      "title": "Why Does A Poori Puff Up?",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "eede8127-0c75-4323-bba4-1f18cacc260c",
+      "title": "The Hat Seller",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ef7302a3-bc1f-4ea7-a090-78f1ac683132",
+      "title": "Ann's Extraordinary Experiment",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f00e1c99-6922-4b28-9361-0e033b3989a7",
+      "title": "The Big Game: Friendship and Football",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+      "title": "The Birthday Present",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f097d5f0-5479-4106-a53c-73503b9262e4",
+      "title": "Counting cabbages",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f1a5c7a9-1860-4af8-b42e-75ab8142aed1",
+      "title": "Animals we saw",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 11,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "f1d12e4e-aa4c-4691-875c-6d2255d3ca7a",
+      "title": "The Houses That Grew from the Earth",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+      "title": "Animals of Uganda",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f1e26d10-3c4f-4163-b392-555fa5b20fed",
+      "title": "Spot and Spike",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+      "title": "Hatchu! Ha-aaa-tchu!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+      "title": "Little Ant's Big Plan",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f2b56fc2-d646-4e71-832d-0a0ea5b80482",
+      "title": "Big blue bus",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f46199a1-4415-45c2-97e9-a7f1982d5158",
+      "title": "Our home",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 10,
+        "clearDone": 6,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "f4c65b5f-3d5f-4cc5-a8c2-faa447b8f182",
+      "title": "Look Up",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f560ced9-f718-41ae-9f2f-3c3350ba2aa8",
+      "title": "Sakura Sato's Mysterious Adventure with Wonder Pets",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+      "title": "Baci Ceremony for Grandma",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f5d27c64-3be8-4b19-8c6e-5c22f5461728",
+      "title": "Amahle wants to help!",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+      "title": "Teacher Akinyi",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f82c355f-44cd-41c0-a7e5-29f78467bf23",
+      "title": "I Like to Read",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 9,
+        "clearDone": 9,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "f8d86f8b-e2df-4676-a97f-44918ecdf473",
+      "title": "Achiodem's School Tour: A Day of Discovery",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f93a77fc-7911-489f-ac97-48e614ca1f38",
+      "title": "Anansi, the Crows, and the Crocodiles",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+      "title": "The Ok Om Bok Festival",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f99d2ef1-2430-42b7-8f2b-f0331a136e51",
+      "title": "Fire",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": {
+        "sentences": 8,
+        "clearDone": 4,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "f9a848e5-64a9-4c32-b8ae-db06d29a4033",
+      "title": "Best Friends",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+      "title": "I Can See Clearly",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "f9f3a826-45f0-4e75-8f51-96c24cb9c8b0",
+      "title": "Eagle\\'s needle",
+      "bands": [
+        "da"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+      "title": "It’s my birthday!",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+      "title": "Alake loves visitors",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+      "title": "3…2…1… Blast Off",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "fb67ff70-19c9-4a2b-900b-33c209ef2e12",
+      "title": "The Cottonwool Doctor",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+      "title": "Hugs in the City",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 24,
+        "clearDone": 18,
+        "storyDone": 8
+      }
+    },
+    {
+      "bookId": "fbb6ac34-ad10-4f6f-af10-351481727ccc",
+      "title": "Hide-and-Seek",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage"
+      ],
+      "narration": {
+        "sentences": 8,
+        "clearDone": 8,
+        "storyDone": 0
+      }
+    },
+    {
+      "bookId": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+      "title": "When Mama is Away",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "fc83a0f0-33db-482c-ae76-5f8da9beb2dd",
+      "title": "Bhabho the Buffalo",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "fced0d2e-1dbc-4763-be59-5d29326c475c",
+      "title": "The Birthday Menu",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "fd86b405-f943-45d6-9e2a-b62cbfefcec7",
+      "title": "Wind",
+      "bands": [
+        "na"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "fe881492-7c15-4aaa-8670-4f6d3d79952d",
+      "title": "Face",
+      "bands": [
+        "na",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    },
+    {
+      "bookId": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
+      "title": "Reitumetse teaches her mother about AI",
+      "bands": [
+        "da",
+        "ra_sea"
+      ],
+      "unmet": [
+        "narration",
+        "usage",
+        "gate"
+      ],
+      "narration": null
+    }
+  ],
+  "clearOnly": [
+    {
+      "band": "ga",
+      "devClearAll": 0
+    },
+    {
+      "band": "na",
+      "devClearAll": 0
+    },
+    {
+      "band": "da",
+      "devClearAll": 0
+    },
+    {
+      "band": "ra_island",
+      "devClearAll": 0
+    },
+    {
+      "band": "ra_sea",
+      "devClearAll": 0
+    }
+  ]
+}

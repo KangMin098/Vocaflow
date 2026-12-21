@@ -1,6 +1,7 @@
 // scripts/play/stock/band-stock.mts
 // 구간별 재고(/admin/play 와 같은 함수)를 읽기만 해서 JSON 으로 낸다 — 진행 기록·음성 대기열 차례(A4)에 쓴다.
 // 실행: pnpm --filter web exec tsx --conditions=react-server --tsconfig tsconfig.json ../../scripts/play/stock/band-stock.mts [--out <file>]
+// 음성 대기열 차례(cli run --stock)의 기본 입력 = scripts/play/stock/band-stock.latest.json — --out 으로 그 파일을 덮어 새로 잰다(없으면 옛 차례).
 import fs from 'node:fs'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { loadStockBooks } from '../../../apps/web/src/lib/play-factory/band-stock-server'
