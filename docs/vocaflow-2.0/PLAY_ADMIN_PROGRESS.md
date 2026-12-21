@@ -9,7 +9,8 @@
   - 자체 이야기 30 → **22 통과**. 탈락 8: Animals·Colors·Things(쪽마다 같은 그림 → Claude 쓰임 disagree) · Numbers(컵 수 어긋남, 둘 다 reject) · Dress Up·First Picnic·My Room·Outside Review(Codex 글그림 reject — 이유 글이 깨져 다시 판정 필요).
   - 새 본문 16 → **5 통과**(I like · My school uniform · Day with my doll · We Play to Learn · I Lost My Puppy). 11권은 두 AI 모두 글그림 reject(그중 5권 쓰임 disagree) → 낭독 몫 안 씀.
   - 그림 산책 12(My parents 제외) → **10 통과**. 한 쪽씩 갈린 2권: I know colours(1쪽 hand/arm) · Lost Toy(6쪽 watermelon/market) — 3회차 감.
-- **쓰기 계획**(`scripts/play/open-books/build-r5.mts` dry-run, 실제 `checkBundleAgainstBook`·`evalOpenBook`): 꾸러미 37(읽어 줄 책 27 새 꾸러미 + 산책 10 새 revision) 모두 검사 통과 · 읽어 줄 책 남은 조건 = 낭독(또렷한 벌)뿐 · 산책 10 관문 통과 · 카탈로그 새 행 22(자체 이야기 쓰임) + play_usage 5(새 본문) · 산책 개발 발행 10. 계획 sha `dd1205e3…` — **승인 대기, 쓰기 0**.
+- **쓰기 계획**(`scripts/play/open-books/build-r5.mts` dry-run, 실제 `checkBundleAgainstBook`·`evalOpenBook`): 꾸러미 37(읽어 줄 책 27 새 꾸러미 + 산책 10 새 revision) 모두 검사 통과 · 읽어 줄 책 남은 조건 = 낭독(또렷한 벌)뿐 · 산책 10 관문 통과 · 카탈로그 새 행 22(자체 이야기 쓰임) + play_usage 5(새 본문) · 산책 개발 발행 10. 계획 sha `1fb36977…` — **승인 대기, 쓰기 0**. 산책 10권은 저장 RPC 가 r1 행을 UPDATE(새 행 아님) — 앞 모습을 파일로 남긴 뒤 고친다.
+- **독립 검토(Codex GPT-6, ai_review)**: (2) 운영 관문·이끎 권리 PASS, 이끎 관문 표시 FAIL 3건 · (3) 무작위 10권 질문 근거 PASS · (5) 섬 1~2 코스·옛 녹음 해시 PASS · 쓰기 경로 FAIL 2건(산책 행 덮어쓰기 보호·발행 결속) → 46928836e 에서 모두 고침(테스트 113 통과). (1)(4)는 쓰기 뒤.
   - 미리 만나기: 자체 이야기 9편(go·look·like·have·drink·moo)은 클립이 없어 `point_only`(가리키기만)로 연다. 다음 음성 범위에 `word/{drink,go,have,like,look,moo}` 포함.
   - 낱말 수: 두 셈 일치 26권, We Play to Learn 만 13/11 로 갈려 `word_count` 비움.
 - **새 음성 범위**(`voice-scope-r5.mts --only` 5권): 9요청(낭독 6 · 이끎 영어 2 = 7권 21클립 · 낱말 1 = 6클립) · 약 5.2분 · 약 $0.07 · sha `b9916ea7…` — **승인 대기, 대기열 넣기 0**.
